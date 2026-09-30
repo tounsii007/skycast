@@ -42,6 +42,11 @@ export interface ProInsights {
    *  every `series` below (they all start at the current hour). Lets a chart
    *  label a hovered point with its wall-clock time. Up to 24 entries. */
   times: string[];
+  /** Tageslicht je Stunde, gleich indiziert wie `times`. Jede Kurve des Boards laeuft ueber
+   *  dieselben Stunden; ohne diese Reihe konnte keine von ihnen zeigen, WARUM Solarertrag und
+   *  UV-Index nachts auf null liegen — die Null stand da wie ein Ausfall. Die Diagramme
+   *  hinterlegen die Nachtstunden damit als dunkles Band. */
+  isDay: boolean[];
   /** Glanceable 48-hour strips powering the aggregate visualizations (a
    *  temperature heatmap ribbon + a precipitation-window bar series). All four
    *  arrays are index-aligned and start at the current hour. */
@@ -431,6 +436,7 @@ export async function getProfessional(
 
   return {
     times: hourTimes,
+    isDay: isDayStrip.slice(0, 24),
     outlook: { times: stripTimes, temp: tempStrip, pop: popStrip, isDay: isDayStrip },
     solar: { nowGHI, peakGHI, kWhPerKWp, peakSunHours, series: ghiSeries },
     wind: { now100, capacityFactorNow, avgCF24h, series: cfSeries, rose: windRose },

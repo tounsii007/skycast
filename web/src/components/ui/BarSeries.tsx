@@ -23,6 +23,15 @@ interface Props {
   /** Sparse axis ticks under the bars. */
   tickEvery?: number;
   tickLabel?: (i: number) => string;
+  /** Tageslicht je Balken, gleich lang wie `values` — die Nachtstunden bekommen einen dunklen
+   *  Streifen hinter sich. Dieselbe Zeitauskunft wie in der Sparkline: ohne sie steht eine
+   *  Balkenreihe ueber 24 Stunden ohne jeden Anhalt, welche davon im Dunkeln liegen. */
+  daylight?: boolean[];
+  /** Waagerechte Hilfslinien bei diesen Werten (in der Einheit der Reihe), jeweils beschriftet.
+   *  Ein Balkendiagramm ohne Skala laesst nur „mehr" und „weniger" ablesen — auf einem
+   *  Profi-Board ist der ABSOLUTWERT die Auskunft. */
+  gridAt?: number[];
+  gridLabel?: (v: number) => string;
   height?: number;
   className?: string;
 }
@@ -48,6 +57,9 @@ export function BarSeries({
   ariaLabel,
   tickEvery,
   tickLabel,
+  daylight,
+  gridAt,
+  gridLabel,
   height = 44,
   className,
 }: Props) {
@@ -84,11 +96,57 @@ export function BarSeries({
     at(ni, rect);
   }
 
+  // Nachtlaeufe als zusammenhaengende Bloecke — je ein Streifen, nicht 24 einzelne hinter den
+  // Balken. Die Kante liegt auf der Balkengrenze, weil ein Balken eine ganze Stunde MEINT
+  // (anders als der Punkt einer Kurve, der einen Zeitpunkt meint).
+  const nightRuns: Array<[number, number]> = [];
+  if (daylight?.length === n) {
+    for (let i = 0; i < n; i++) {
+      if (daylight[i]) continue;
+      const a = i;
+      while (i + 1 < n && !daylight[i + 1]) i++;
+      nightRuns.push([a, i]);
+    }
+  }
+  const allNight = nightRuns.length === 1 && nightRuns[0][0] === 0 && nightRuns[0][1] === n - 1;
+
   return (
     <div className={cn("relative", className)}>
+      <div className="relative" style={{ height }}>
+        {/* Nachtstreifen und Hilfslinien liegen HINTER den Balken, in derselben Box. */}
+        {!allNight &&
+          nightRuns.map(([a, b]) => (
+            <span
+              key={`n${a}`}
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0"
+              style={{
+                left: `${(a / n) * 100}%`,
+                width: `${((b - a + 1) / n) * 100}%`,
+                background: "var(--color-night-band)",
+              }}
+            />
+          ))}
+        {gridAt?.map((g) => {
+          if (g <= 0 || g >= top) return null;
+          return (
+            <span
+              key={`g${g}`}
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 border-t border-dashed border-[var(--color-border)]"
+              style={{ bottom: `${(g / top) * 100}%` }}
+            >
+              {gridLabel && (
+                <span className="tnum absolute end-0 -top-[7px] bg-[var(--color-panel)] ps-1 text-[9px] leading-none text-ink-dim">
+                  {gridLabel(g)}
+                </span>
+              )}
+            </span>
+          );
+        })}
       <div
         ref={barsRef}
-        className="flex cursor-crosshair items-end gap-px outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+        className="relative flex cursor-crosshair items-end gap-px outline-none focus-visible:ring-2 focus-visible:ring-white/40"
         style={{ height, touchAction: "pan-y" }}
         role={ariaLabel ? "img" : undefined}
         aria-label={ariaLabel}
@@ -116,6 +174,10 @@ export function BarSeries({
             </div>
           );
         })}
+      </div>
+      {/* Grundlinie: ohne sie schwebt die Balkenreihe, und ein Balken mit dem Mindestanteil von
+          2 % sieht aus wie ein Wert, nicht wie die Null, die er ist. */}
+      <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-[var(--color-border-strong)]" />
       </div>
 
       {tickEvery && tickLabel && (

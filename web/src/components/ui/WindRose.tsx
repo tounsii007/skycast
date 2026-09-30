@@ -29,6 +29,10 @@ interface Props {
 
 /** Indices of N, E, S and W in the sixteen-point rose. */
 const CARDINAL_AT = [0, 4, 8, 12] as const;
+/** Die vier Zwischenrichtungen (NO, SO, SW, NW). Sie stehen kleiner und blasser als die
+ *  Haupthimmelsrichtungen, damit die Rose feiner ablesbar wird, ohne ihre Achsen zu verlieren:
+ *  mit nur vier Beschriftungen musste man jede Bluete gegen 90°-Sektoren schaetzen. */
+const INTERCARDINAL_AT = [2, 6, 10, 14] as const;
 
 /**
  * A wind rose — 16 petals radiating from the centre, petal length = how often
@@ -86,13 +90,28 @@ export function WindRose({ rose, colorFor, size = 132, className, label, tip, la
         role="img"
         aria-label={label}
       >
-        {/* Concentric guide rings + cardinal spokes. */}
+        {/* Concentric guide rings + cardinal spokes. Der aeussere Ring traegt jetzt die
+            Haeufigkeit, auf die er sich bezieht (die des staerksten Sektors) — vorher waren die
+            drei Ringe reine Zierde: man sah, dass eine Bluete „lang" ist, aber gegen nichts. */}
         {[0.34, 0.67, 1].map((f) => (
-          <circle key={f} cx={cx} cy={cy} r={maxR * f} fill="none" stroke="var(--color-border)" strokeWidth={1} />
+          <circle
+            key={f}
+            cx={cx}
+            cy={cy}
+            r={maxR * f}
+            fill="none"
+            stroke="var(--color-border)"
+            strokeWidth={1}
+            strokeDasharray={f === 1 ? undefined : "2 3"}
+          />
         ))}
         {[0, 4, 8, 12].map((i) => {
           const [x, y] = polar(i * step, maxR);
           return <line key={i} x1={cx} y1={cy} x2={x} y2={y} stroke="var(--color-border)" strokeWidth={1} />;
+        })}
+        {INTERCARDINAL_AT.map((i) => {
+          const [x, y] = polar(i * step, maxR);
+          return <line key={`d${i}`} x1={cx} y1={cy} x2={x} y2={y} stroke="var(--color-border)" strokeWidth={0.6} strokeDasharray="2 4" />;
         })}
 
         {/* Petals — one wedge per sector, length ∝ frequency, colour ∝ mean speed.
@@ -131,7 +150,15 @@ export function WindRose({ rose, colorFor, size = 132, className, label, tip, la
         {CARDINAL_AT.map((i) => {
           const [x, y] = polar(i * step, maxR + 8);
           return (
-            <text key={i} x={x} y={y + 3} textAnchor="middle" fontSize="9" fontWeight="600" fill="var(--color-ink-dim)">
+            <text key={i} x={x} y={y + 3} textAnchor="middle" fontSize="9" fontWeight="600" fill="var(--color-ink-soft)">
+              {cardinals[i]}
+            </text>
+          );
+        })}
+        {INTERCARDINAL_AT.map((i) => {
+          const [x, y] = polar(i * step, maxR + 7);
+          return (
+            <text key={`t${i}`} x={x} y={y + 2.5} textAnchor="middle" fontSize="7" fontWeight="500" fill="var(--color-ink-dim)" opacity={0.75}>
               {cardinals[i]}
             </text>
           );

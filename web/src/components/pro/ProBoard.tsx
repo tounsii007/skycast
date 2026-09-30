@@ -28,7 +28,7 @@ import {
 import { getProfessional, BAND, type ProInsights } from "@/lib/professional";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
-import { compass, fmtClock, fmtNum, fmtPercent, fmtSpeed, fmtTemp, tempColor, tempInk, toDistance, unitsFor } from "@/lib/units";
+import { compass, fmtClock, fmtNum, fmtPercent, fmtSpeed, fmtTemp, tempInk, toDistance, unitsFor } from "@/lib/units";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { IconTile } from "@/components/ui/IconTile";
 import { Gauge } from "@/components/ui/Gauge";
@@ -127,6 +127,11 @@ export function ProBoard() {
   // Localized wall-clock labels parallel to every series (all start at the
   // current hour), so the Sparkline scrub tooltip can show "value · time".
   const hourLabels = data.times.map((s) => fmtClock(s, tag));
+  // Tageslicht, auf die Laenge der jeweiligen Reihe zugeschnitten (die Karten zeichnen 24, 12
+  // oder 6 Stunden aus demselben Zeitraster). Ist die Reihe laenger als die Tageslichtdaten —
+  // etwa die Platzhalterreihe [0,0] ohne Antwort der Quelle —, entfaellt das Band, statt es
+  // gegen die falschen Stunden zu legen.
+  const dayl = (len: number) => (data.isDay.length >= len ? data.isDay.slice(0, len) : undefined);
 
   // Aggregate-strip derivations: the next-hours temperature tiles + the 24h
   // precipitation-window bars share the outlook block's localized hour labels.
@@ -184,15 +189,40 @@ export function ProBoard() {
         animate="show"
         className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
       >
-      {/* Next 6 hours — six hour tiles (time · colour chip · temperature), the warmest and the
-          coldest ringed and named, with their hour repeated in the line below. */}
+      {/* Die naechsten sechs Stunden — eine Temperaturkurve ueber die volle Breite, darunter die
+          sechs Stunden als Achsenkacheln.
+          VORHER standen hier nur die sechs Kacheln, jede mit einem 24 px breiten Farbstrich, und
+          darunter eine Zeile, die Tief und Hoch mit ihrer Stunde ein ZWEITES Mal nannte. Auf
+          1440 px war jede Kachel 330 px breit fuer eine zweistellige Zahl, und der Verlauf — die
+          eigentliche Auskunft einer Stundenvorhersage — war auf sechs Farbstriche verteilt, die
+          nebeneinander keine Linie ergeben. Jetzt traegt die Kurve die Form, die Kacheln tragen
+          die Zahlen, und die Kurve beschriftet Tief und Hoch selbst (Sparkline-Vorgabe) — die
+          doppelte Fusszeile entfaellt. */}
       <motion.div variants={card} className="sm:col-span-2 lg:col-span-3">
-        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
+        <GlassCard className="group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.temp6.title")}</CardLabel>
             <IconTile icon={Thermometer} color={ACCENTS.warn} size="sm" />
           </div>
-          <ol className="mt-3 grid grid-cols-6 gap-1.5" aria-label={t("pro.temp6.title")}>
+          <Sparkline
+            values={next.length > 1 ? next : [0, 0]}
+            daylight={outlook.isDay.length >= next.length ? outlook.isDay.slice(0, next.length) : undefined}
+            restLabel={t("pro.dd.trendSteady")}
+            color={ACCENTS.warn}
+            height={72}
+            strokeWidth={2.5}
+            interactive
+            dot={false}
+            live={false}
+            ariaLabel={t("pro.temp6.title")}
+            times={outlookLabels}
+            className="mt-3"
+            formatValue={(n) => fmtTemp(n, units, true, tag)}
+          />
+          {/* Achsenkacheln: EINE Zeile unter der Kurve, auf deren Stuetzpunkte ausgerichtet. Die
+              waermste und die kaelteste Stunde behalten ihren Ring — auf einem Telefon gibt es
+              keinen Zeiger, der die Kurve abtasten koennte. */}
+          <ol className="mt-1 grid grid-cols-6 gap-1.5" aria-label={t("pro.temp6.title")}>
             {next.map((v, i) => {
               const hi = !flat && i === nextMax;
               const lo = !flat && i === nextMin;
@@ -200,36 +230,22 @@ export function ProBoard() {
                 <li
                   key={i}
                   className={cn(
-                    "inset-surface relative flex min-w-0 flex-col items-center gap-1.5 rounded-2xl px-1 pb-2 pt-2.5",
-                    hi && "ring-1 ring-warn/60",
-                    lo && "ring-1 ring-cold/60",
-                    outlook.isDay[i] === false && "opacity-90",
+                    "inset-surface flex min-w-0 flex-col items-center gap-0.5 rounded-xl px-1 py-1.5",
+                    // Ein 1-px-Ring bei 60 % Deckkraft war auf einer 330 px breiten Kachel nicht
+                    // zu sehen — gemessen am 30.09.2026 auf 1440 px. Die Tuchung traegt die
+                    // Auszeichnung, der Ring schaerft nur noch die Kante.
+                    hi && "bg-warn/10 ring-1 ring-warn/70",
+                    lo && "bg-cold/10 ring-1 ring-cold/70",
                   )}
                 >
                   <span className="tnum text-[10px] font-medium text-ink-dim">{outlookLabels[i]}</span>
-                  <span className="h-1 w-6 rounded-full" style={{ background: tempColor(v) }} aria-hidden="true" />
-                  <span className="tnum text-base font-semibold leading-none" style={{ color: tempInk(v) }}>
+                  <span className="tnum text-sm font-semibold leading-none" style={{ color: tempInk(v) }}>
                     {fmtTemp(v, units, false, tag)}°
                   </span>
-                  {(hi || lo) && (
-                    <span className={cn("text-[10px] font-semibold leading-none", hi ? "text-warn" : "text-cold")}>
-                      {hi ? t("chart.high") : t("chart.low")}
-                    </span>
-                  )}
                 </li>
               );
             })}
           </ol>
-          {!flat && (
-            <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-ink-dim">
-              <span className="tnum whitespace-nowrap">
-                {t("chart.low")} <span className="font-semibold text-ink-soft">{fmtTemp(next[nextMin], units, true, tag)}</span> · {outlookLabels[nextMin]}
-              </span>
-              <span className="tnum whitespace-nowrap">
-                {t("chart.high")} <span className="font-semibold text-ink-soft">{fmtTemp(next[nextMax], units, true, tag)}</span> · {outlookLabels[nextMax]}
-              </span>
-            </div>
-          )}
         </GlassCard>
       </motion.div>
 
@@ -237,7 +253,7 @@ export function ProBoard() {
 
       {/* Renewable summary */}
       <motion.div variants={card}>
-        <GlassCard strong className="group h-full transition-[box-shadow,border-color] duration-300">
+        <GlassCard strong className="group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <CardLabel>{t("pro.sec.renewable")}</CardLabel>
           {/* Modern dual 24h generation profile: solar (amber, filled area) and
               wind (cyan line) overlaid — each scaled to its own range so the
@@ -247,11 +263,14 @@ export function ProBoard() {
               carries BOTH values at the hovered hour (solar W/m² + wind %). */}
           {/* No fixed height on the wrapper: the min/max label bands (v1.26.5) grow the chart
               box around its 60 px curve, and a pinned h-[60px] let them run into the legend. */}
-          <div className="relative mt-3">
+          {/* Der Behaelter muss selbst wachsen, sonst hat die Kurve darin nichts zu fuellen. */}
+          <div className="relative mt-3 flex min-h-0 flex-1 flex-col">
             <Sparkline
               values={solar.series.length ? solar.series : [0, 0]}
+              daylight={dayl(solar.series.length)}
               color={ACCENTS.mod}
               height={60}
+              grow
               interactive
               ariaLabel={t("pro.sec.renewable")}
               times={hourLabels}
@@ -281,7 +300,7 @@ export function ProBoard() {
           <p className="mt-3 text-sm leading-relaxed text-ink-soft">
             {summaryText(t, solar.kWhPerKWp, wind.avgCF24h)}
           </p>
-          <div className="mt-3 flex gap-2">
+          <div className="mt-auto flex gap-2 pt-3">
             <div className="metric-tile flex-1 p-3 text-center">
               <div className="text-lg font-semibold text-mod">{fmtNum(solar.kWhPerKWp, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })}</div>
               <div className="text-xs text-ink-dim">{t("pro.renewable.solar")}</div>
@@ -296,7 +315,7 @@ export function ProBoard() {
 
       {/* Solar */}
       <motion.div variants={card}>
-        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
+        <GlassCard className="group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.solar")}</CardLabel>
             <IconTile icon={Sun} color={ACCENTS.mod} size="sm" />
@@ -307,9 +326,9 @@ export function ProBoard() {
             </span>
             <span className="mb-1 text-sm text-ink-soft">{t("pro.solar.yield")}</span>
           </div>
-          <Sparkline values={solar.series.length ? solar.series : [0, 0]} color={ACCENTS.mod} height={56} interactive ariaLabel={t("pro.sec.solar")} times={hourLabels} zeroBaseline className="mt-2" formatValue={(n) => `${fmtNum(Math.round(n), tag)} W/m²`} />
+          <Sparkline restLabel={t("pro.dd.trendSteady")} daylight={dayl(solar.series.length)} values={solar.series.length ? solar.series : [0, 0]} color={ACCENTS.mod} height={56} interactive ariaLabel={t("pro.sec.solar")} times={hourLabels} zeroBaseline grow className="mt-2" formatValue={(n) => `${fmtNum(Math.round(n), tag)} W/m²`} />
           <PeakNote label={t("pro.sec.solar")} values={solar.series} times={hourLabels} peakWord={t("chart.peak")} format={(n) => `${fmtNum(Math.round(n), tag)} W/m²`} />
-          <div className="mt-2 grid grid-cols-3 gap-2 text-center text-xs text-ink-dim">
+          <div className="mt-auto grid grid-cols-3 gap-2 pt-2 text-center text-xs text-ink-dim">
             <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(solar.nowGHI), tag)}</div>{t("pro.solar.now")}</div>
             <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(solar.peakGHI), tag)}</div>{t("pro.lbl.peak")}</div>
             <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(solar.peakSunHours, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })}</div>{t("pro.solar.sunHrs")}</div>
@@ -319,7 +338,7 @@ export function ProBoard() {
 
       {/* Wind energy */}
       <motion.div variants={card}>
-        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
+        <GlassCard className="group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.wind")}</CardLabel>
             <IconTile icon={Wind} color={BRAND} size="sm" />
@@ -330,9 +349,9 @@ export function ProBoard() {
             </span>
             <span className="mb-1 text-sm text-ink-soft">{t("pro.wind.capacityNow")}</span>
           </div>
-          <Sparkline values={wind.series.length ? wind.series : [0, 0]} color={BRAND} height={56} interactive ariaLabel={t("pro.sec.wind")} times={hourLabels} zeroBaseline className="mt-2" formatValue={(n) => `${fmtNum(Math.round(n), tag)} %`} />
+          <Sparkline restLabel={t("pro.dd.trendSteady")} daylight={dayl(wind.series.length)} values={wind.series.length ? wind.series : [0, 0]} color={BRAND} height={56} interactive ariaLabel={t("pro.sec.wind")} times={hourLabels} zeroBaseline grow className="mt-2" formatValue={(n) => `${fmtNum(Math.round(n), tag)} %`} />
           <PeakNote label={t("pro.sec.wind")} values={wind.series} times={hourLabels} peakWord={t("chart.peak")} format={(n) => `${fmtNum(Math.round(n), tag)} %`} />
-          <div className="mt-2 grid grid-cols-2 gap-2 text-center text-xs text-ink-dim">
+          <div className="mt-auto grid grid-cols-2 gap-2 pt-2 text-center text-xs text-ink-dim">
             <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtSpeed(wind.now100, units, tag)} {spd}</div>{t("pro.wind.hubWind")}</div>
             <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(wind.avgCF24h * 100), tag)}%</div>{t("pro.wind.avg24h")}</div>
           </div>
@@ -342,12 +361,12 @@ export function ProBoard() {
       {/* Wind direction — a 24h wind rose. Petal length = how often the wind blew
           from each sector; petal colour = mean speed. A NEW directional viz. */}
       <motion.div variants={card}>
-        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
+        <GlassCard className="group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
             <CardLabel>{t("m.wind")}</CardLabel>
             <IconTile icon={Compass} color={ACCENTS.cold} size="sm" />
           </div>
-          <div className="mt-2 flex items-center gap-3">
+          <div className="mt-2 flex flex-1 items-center gap-3">
             <WindRose
               rose={wind.rose}
               colorFor={windColor}
@@ -375,7 +394,7 @@ export function ProBoard() {
 
       {/* Degree days (energy demand) */}
       <motion.div variants={card}>
-        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
+        <GlassCard className="group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.degreeDays")}</CardLabel>
             <IconTile icon={Thermometer} color={ACCENTS.warn} size="sm" />
@@ -392,13 +411,13 @@ export function ProBoard() {
           </div>
           {/* Taller curve with its low and high marked (value + hour, Sparkline default), and the
               mode + trend as a status pill with a direction arrow instead of a bare text line. */}
-          <Sparkline values={degreeDays.series.length ? degreeDays.series : [0, 0]} color={degreeDays.mode === "heating" ? ACCENTS.bad : BRAND} height={64} strokeWidth={2.5} interactive ariaLabel={t("pro.sec.degreeDays")} times={hourLabels} zeroBaseline className="mt-3" formatValue={(n) => fmtNum(n, tag, { maximumFractionDigits: 1 })} />
+          <Sparkline restLabel={t("pro.dd.trendSteady")} daylight={dayl(degreeDays.series.length)} values={degreeDays.series.length ? degreeDays.series : [0, 0]} color={degreeDays.mode === "heating" ? ACCENTS.bad : BRAND} height={64} strokeWidth={2.5} interactive ariaLabel={t("pro.sec.degreeDays")} times={hourLabels} zeroBaseline grow className="mt-3" formatValue={(n) => fmtNum(n, tag, { maximumFractionDigits: 1 })} />
           {(() => {
             const TrendIcon = degreeDays.trend === "rising" ? TrendingUp : degreeDays.trend === "falling" ? TrendingDown : MoveRight;
             const c = degreeDays.mode === "heating" ? ACCENTS.bad : BRAND;
             return (
               <div
-                className="mt-2 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium"
+                className="mt-auto inline-flex items-center gap-1.5 self-start rounded-full px-2.5 py-1 text-xs font-medium"
                 style={{ background: tint(c, 12), color: c }}
               >
                 <TrendIcon className="size-3.5" strokeWidth={2.2} aria-hidden="true" />
@@ -418,7 +437,7 @@ export function ProBoard() {
 
       {/* Aviation */}
       <motion.div variants={card}>
-        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
+        <GlassCard className="group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.aviation")}</CardLabel>
             <IconTile icon={Plane} color={BRAND} size="sm" />
@@ -434,19 +453,23 @@ export function ProBoard() {
           </div>
           <div className="mt-4 grid grid-cols-3 gap-2 text-center text-xs text-ink-dim hyphens-auto [overflow-wrap:break-word]">
             <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(visibility), tag)} {distLabel}</div>{t("pro.aviation.visibility")}</div>
-            <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtSpeed(aviation.windSpeed, units, tag)} {compass(aviation.windDir, tag)}</div>{t("pro.aviation.wind")}</div>
+            {/* Die Einheit fehlte: „5 SSO" nennt eine Zahl ohne Groesse. Jede andere Windangabe
+                des Boards traegt sie (Nabenwind, Boeen, Rosenspitze) — ausgerechnet die
+                Flugwetterkarte, auf der eine Knotenangabe mit einer km/h-Angabe verwechselt
+                werden KANN, liess sie weg. */}
+            <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtSpeed(aviation.windSpeed, units, tag)} {spd} {compass(aviation.windDir, tag)}</div>{t("pro.aviation.wind")}</div>
             <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(aviation.cloudCover, tag)}%</div>{t("pro.aviation.cloud")}</div>
           </div>
           {/* 12h visibility trend — the deterioration story pilots actually fly by
               (zero-baseline so 0 km reads as worst). */}
-          <Sparkline values={aviation.series.length ? aviation.series : [0, 0]} color={CAT_COLOR[aviation.category]} height={40} interactive ariaLabel={t("pro.sec.aviation")} times={hourLabels} zeroBaseline dot={false} live={false} className="mt-3" formatValue={(n) => `${fmtNum(Math.round(toDistance(n, units)), tag)} ${distLabel}`} />
+          <Sparkline restLabel={t("pro.dd.trendSteady")} daylight={dayl(aviation.series.length)} values={aviation.series.length ? aviation.series : [0, 0]} color={CAT_COLOR[aviation.category]} height={40} interactive ariaLabel={t("pro.sec.aviation")} times={hourLabels} zeroBaseline grow dot={false} live={false} className="mt-3" formatValue={(n) => `${fmtNum(Math.round(toDistance(n, units)), tag)} ${distLabel}`} />
           <PeakNote label={t("pro.sec.aviation")} values={aviation.series} times={hourLabels} peakWord={t("chart.low")} format={(n) => `${fmtNum(Math.round(toDistance(n, units)), tag)} ${distLabel}`} mode="min" />
         </GlassCard>
       </motion.div>
 
       {/* Storm risk */}
       <motion.div variants={card}>
-        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
+        <GlassCard className="group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between gap-2">
             <CardLabel>{t("pro.sec.storm")}</CardLabel>
             <div className="flex shrink-0 items-center gap-2">
@@ -462,9 +485,9 @@ export function ProBoard() {
             </span>
             <span className="mb-1 text-sm text-ink-soft">{t("pro.storm.cape")}</span>
           </div>
-          <Sparkline values={storm.series.length ? storm.series : [0, 0]} color={storm.color} height={48} interactive ariaLabel={t("pro.sec.storm")} times={hourLabels} zeroBaseline className="mt-2" formatValue={(n) => `${fmtNum(Math.round(n), tag)} J/kg`} />
+          <Sparkline restLabel={t("pro.dd.trendSteady")} daylight={dayl(storm.series.length)} values={storm.series.length ? storm.series : [0, 0]} color={storm.color} height={48} interactive ariaLabel={t("pro.sec.storm")} times={hourLabels} zeroBaseline grow className="mt-2" formatValue={(n) => `${fmtNum(Math.round(n), tag)} J/kg`} />
           <PeakNote label={t("pro.sec.storm")} values={storm.series} times={hourLabels} peakWord={t("chart.peak")} format={(n) => `${fmtNum(Math.round(n), tag)} J/kg`} />
-          <div className="mt-2 grid grid-cols-2 gap-2 text-center text-xs text-ink-dim">
+          <div className="mt-auto grid grid-cols-2 gap-2 pt-2 text-center text-xs text-ink-dim">
             <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(storm.peakProb), tag)}%</div>{t("pro.storm.rainChance")}</div>
             <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtSpeed(storm.maxGust, units, tag)} {spd}</div>{t("pro.storm.maxGust")}</div>
           </div>
@@ -479,13 +502,13 @@ export function ProBoard() {
 
       {/* Fire weather */}
       <motion.div variants={card}>
-        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
+        <GlassCard className="group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.fire")}</CardLabel>
             <IconTile icon={Flame} color={fire.color} size="sm" />
           </div>
-          <div className="mt-2 flex items-center gap-3">
-            <Gauge value={fire.risk} max={100} color={fire.color} size={104} label={fmtNum(fire.risk, tag)} sublabel={t(fire.categoryKey)} name={t("pro.sec.fire")} />
+          <div className="mt-2 flex flex-1 items-center gap-3">
+            <Gauge ticks={4} range={["0", fmtNum(100, tag)]} value={fire.risk} max={100} color={fire.color} size={104} label={fmtNum(fire.risk, tag)} sublabel={t(fire.categoryKey)} name={t("pro.sec.fire")} />
             <div className="flex-1 space-y-1.5 text-xs text-ink-dim">
               <div><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(fire.rh), tag)}%</span> {t("pro.lbl.humidity")}</div>
               <div><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtSpeed(fire.gust, units, tag)} {spd}</span> {t("pro.lbl.gusts")}</div>
@@ -500,13 +523,13 @@ export function ProBoard() {
 
       {/* Fog risk */}
       <motion.div variants={card}>
-        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
+        <GlassCard className="group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.fog")}</CardLabel>
             <IconTile icon={CloudFog} color={fog.color} size="sm" />
           </div>
           <div className="mt-2 flex items-center gap-3">
-            <Gauge value={fog.risk} max={100} color={fog.color} size={104} label={fmtNum(fog.risk, tag)} sublabel={t(fog.categoryKey)} name={t("pro.sec.fog")} />
+            <Gauge ticks={4} range={["0", fmtNum(100, tag)]} value={fog.risk} max={100} color={fog.color} size={104} label={fmtNum(fog.risk, tag)} sublabel={t(fog.categoryKey)} name={t("pro.sec.fog")} />
             <div className="flex-1 space-y-1.5 text-xs text-ink-dim">
               <div><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(fog.spread, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })}°</span> {t("pro.fog.spread")}</div>
               <div><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(fog.rh), tag)}%</span> {t("pro.lbl.humidity")}</div>
@@ -520,7 +543,7 @@ export function ProBoard() {
           </div>
           {/* 12h temp−dewpoint spread — the real fog predictor: as the curve
               approaches the zero baseline the air saturates and fog forms. */}
-          <Sparkline values={fog.series.length ? fog.series : [0, 0]} color={fog.color} height={40} interactive ariaLabel={t("pro.sec.fog")} times={hourLabels} zeroBaseline dot={false} live={false} className="mt-3" formatValue={(n) => `${fmtNum(n, tag, { maximumFractionDigits: 1 })}°`} />
+          <Sparkline restLabel={t("pro.dd.trendSteady")} daylight={dayl(fog.series.length)} values={fog.series.length ? fog.series : [0, 0]} color={fog.color} height={40} interactive ariaLabel={t("pro.sec.fog")} times={hourLabels} zeroBaseline grow dot={false} live={false} className="mt-3" formatValue={(n) => `${fmtNum(n, tag, { maximumFractionDigits: 1 })}°`} />
           <PeakNote label={t("pro.sec.fog")} values={fog.series} times={hourLabels} peakWord={t("chart.low")} format={(n) => `${fmtNum(n, tag, { maximumFractionDigits: 1 })}°`} mode="min" />
           {fog.lowVis && (
             <div className="mt-2"><span className="rounded-full bg-warn/15 px-3 py-1 text-xs font-medium text-warn">{t("pro.fog.lowVis")} {fmtNum(Math.round(fog.visM), tag)} m</span></div>
@@ -534,13 +557,15 @@ export function ProBoard() {
           verdicts for hobby gardeners: a soil-moisture gauge + five decision
           chips (water / frost / mow / sow / fungus) + a 24h soil-moisture curve. */}
       <motion.div variants={card}>
-        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
+        <GlassCard className="group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.garden")}</CardLabel>
             <IconTile icon={Leaf} color={ACCENTS.good} size="sm" />
           </div>
           <div className="mt-2 flex items-center gap-3">
             <Gauge
+              ticks={4}
+              range={["0", fmtNum(100, tag)]}
               value={garden.soilAvailable ? garden.soilMoisture : 0}
               max={100}
               color={garden.soilMoistureColor}
@@ -568,17 +593,17 @@ export function ProBoard() {
             </div>
           </div>
           {garden.soilAvailable && (
-            <>
-              <Sparkline values={garden.soilMoistureSeries.length ? garden.soilMoistureSeries : [0, 0]} color={garden.soilMoistureColor} height={40} interactive ariaLabel={t("pro.garden.soilMoisture")} times={hourLabels} zeroBaseline band={{ from: 15, to: 35, color: BAND.good }} className="mt-3" formatValue={(n) => fmtPercent(Math.round(n), tag)} />
+            <div className="flex min-h-0 flex-1 flex-col">
+              <Sparkline restLabel={t("pro.dd.trendSteady")} daylight={dayl(garden.soilMoistureSeries.length)} values={garden.soilMoistureSeries.length ? garden.soilMoistureSeries : [0, 0]} color={garden.soilMoistureColor} height={40} interactive ariaLabel={t("pro.garden.soilMoisture")} times={hourLabels} zeroBaseline grow band={{ from: 15, to: 35, color: BAND.good }} className="mt-3" formatValue={(n) => fmtPercent(Math.round(n), tag)} />
               <PeakNote label={t("pro.garden.soilMoisture")} values={garden.soilMoistureSeries} times={hourLabels} peakWord={t("chart.low")} format={(n) => fmtPercent(Math.round(n), tag)} mode="min" />
-            </>
+            </div>
           )}
         </GlassCard>
       </motion.div>
 
       {/* Agriculture */}
       <motion.div variants={card}>
-        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
+        <GlassCard className="group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.agri")}</CardLabel>
             <IconTile icon={Sprout} color={ACCENTS.good} size="sm" />
@@ -594,26 +619,26 @@ export function ProBoard() {
           </div>
           {/* 6h rain micro-curve — growers care WHEN the rain lands, not just the
               6h total (e.g. whether a spray window stays dry). */}
-          <Sparkline values={agri.rainSeries.length ? agri.rainSeries : [0, 0]} color={BRAND} height={36} interactive ariaLabel={t("pro.sec.agri")} times={hourLabels} zeroBaseline dot={false} live={false} className="mt-3" formatValue={(n) => `${fmtNum(n, tag, { maximumFractionDigits: 1 })} mm`} />
+          <Sparkline restLabel={t("pro.dd.trendSteady")} daylight={dayl(agri.rainSeries.length)} values={agri.rainSeries.length ? agri.rainSeries : [0, 0]} color={BRAND} height={36} interactive ariaLabel={t("pro.sec.agri")} times={hourLabels} zeroBaseline grow dot={false} live={false} className="mt-3" formatValue={(n) => `${fmtNum(n, tag, { maximumFractionDigits: 1 })} mm`} />
           <PeakNote label={t("pro.sec.agri")} values={agri.rainSeries} times={hourLabels} peakWord={t("chart.peak")} format={(n) => `${fmtNum(n, tag, { maximumFractionDigits: 1 })} mm`} />
         </GlassCard>
       </motion.div>
 
       {/* Crop VPD */}
       <motion.div variants={card}>
-        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
+        <GlassCard className="group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.vpd")}</CardLabel>
             <IconTile icon={Droplets} color={vpd.color} size="sm" />
           </div>
           <div className="mt-2 flex items-center gap-3">
-            <Gauge value={vpd.now} max={2.5} color={vpd.color} size={104} label={fmtNum(vpd.now, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} sublabel={t(vpd.bandKey)} name={t("pro.sec.vpd")} />
+            <Gauge ticks={5} range={["0", fmtNum(2.5, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })]} value={vpd.now} max={2.5} color={vpd.color} size={104} label={fmtNum(vpd.now, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} sublabel={t(vpd.bandKey)} name={t("pro.sec.vpd")} />
             <div className="flex-1 space-y-1.5 text-xs text-ink-dim">
               <div><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(vpd.hoursOptimal, tag)} h</span> {t("pro.vpd.inRange")}</div>
               <div><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(vpd.peak, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} kPa</span> {t("pro.lbl.peakToday")}</div>
             </div>
           </div>
-          <Sparkline values={vpd.series.length ? vpd.series : [0, 0]} color={vpd.color} height={44} interactive ariaLabel={t("pro.sec.vpd")} times={hourLabels} zeroBaseline band={{ from: 0.8, to: 1.2, color: BAND.good }} className="mt-2" formatValue={(n) => `${fmtNum(n, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} kPa`} />
+          <Sparkline restLabel={t("pro.dd.trendSteady")} daylight={dayl(vpd.series.length)} values={vpd.series.length ? vpd.series : [0, 0]} color={vpd.color} height={44} interactive ariaLabel={t("pro.sec.vpd")} times={hourLabels} zeroBaseline grow band={{ from: 0.8, to: 1.2, color: BAND.good }} className="mt-2" formatValue={(n) => `${fmtNum(n, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} kPa`} />
           <PeakNote label={t("pro.sec.vpd")} values={vpd.series} times={hourLabels} peakWord={t("chart.peak")} format={(n) => `${fmtNum(n, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} kPa`} />
         </GlassCard>
       </motion.div>
@@ -622,13 +647,13 @@ export function ProBoard() {
 
       {/* UV & sun exposure */}
       <motion.div variants={card}>
-        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
+        <GlassCard className="group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.uv")}</CardLabel>
             <IconTile icon={SunMedium} color={uv.color} size="sm" />
           </div>
           <div className="mt-2 flex items-center gap-3">
-            <Gauge value={uv.now} max={12} color={uv.color} size={104} label={fmtNum(Math.round(uv.now), tag)} sublabel={t(uv.bandKey)} name={t("pro.sec.uv")} />
+            <Gauge ticks={6} range={["0", fmtNum(12, tag)]} value={uv.now} max={12} color={uv.color} size={104} label={fmtNum(Math.round(uv.now), tag)} sublabel={t(uv.bandKey)} name={t("pro.sec.uv")} />
             <div className="flex-1 space-y-1.5 text-xs text-ink-dim">
               {/* Burn time only makes sense in daylight — at night the badge
                   below ("After dark") carries the state instead of a bare dash. */}
@@ -638,9 +663,9 @@ export function ProBoard() {
               <div><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(uv.max), tag)}</span> {t("pro.lbl.peakToday")}</div>
             </div>
           </div>
-          <Sparkline values={uv.series.length ? uv.series : [0, 0]} color={uv.color} height={44} interactive ariaLabel={t("pro.sec.uv")} times={hourLabels} zeroBaseline className="mt-2" formatValue={(n) => `UV ${fmtNum(Math.round(n), tag)}`} />
+          <Sparkline restLabel={t("pro.dd.trendSteady")} daylight={dayl(uv.series.length)} values={uv.series.length ? uv.series : [0, 0]} color={uv.color} height={44} interactive ariaLabel={t("pro.sec.uv")} times={hourLabels} zeroBaseline grow className="mt-2" formatValue={(n) => `UV ${fmtNum(Math.round(n), tag)}`} />
           <PeakNote label={t("pro.sec.uv")} values={uv.series} times={hourLabels} peakWord={t("chart.peak")} format={(n) => `UV ${fmtNum(Math.round(n), tag)}`} />
-          <div className="mt-2">
+          <div className="mt-auto pt-2">
             <span
               className="rounded-full px-3 py-1 text-xs font-medium"
               style={{
@@ -657,7 +682,7 @@ export function ProBoard() {
       {/* Precipitation window — when rain is likely over the next 24h. A NEW
           visualization type: hourly probability bars (intensity-ramped blue). */}
       <motion.div variants={card}>
-        <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
+        <GlassCard className="group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
             <CardLabel>{t("chart.precip")}</CardLabel>
             <IconTile icon={CloudRain} color={BRAND} size="sm" />
@@ -673,8 +698,11 @@ export function ProBoard() {
             max={100}
             color={(v) => `rgba(76, 201, 255, ${(0.3 + (0.55 * Math.min(v, 100)) / 100).toFixed(2)})`}
             times={outlookLabels}
-            height={48}
-            className="mt-3"
+            daylight={outlook.isDay.slice(0, pop24.length)}
+            gridAt={[50]}
+            gridLabel={(v) => fmtPercent(v, tag)}
+            height={56}
+            className="mt-auto pt-3"
             formatValue={(v) => fmtPercent(Math.round(v), tag)}
             tickEvery={6}
             tickLabel={(i) => outlookLabels[i] ?? ""}
@@ -693,7 +721,7 @@ export function ProBoard() {
           shown as a dead "no marine data" placeholder taking a full grid cell. */}
       {marine.available && (
         <motion.div variants={card}>
-          <GlassCard className="group h-full transition-[box-shadow,border-color] duration-300">
+          <GlassCard className="group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
             <div className="flex items-center justify-between">
               <CardLabel>{t("pro.sec.marine")}</CardLabel>
               <IconTile icon={Waves} color={ACCENTS.cold} size="sm" />
@@ -704,7 +732,7 @@ export function ProBoard() {
               </span>
               <span className="mb-1 text-sm text-ink-soft">{waveUnit} {t("pro.marine.waveHeight")}</span>
             </div>
-            <div className="mt-4 grid grid-cols-2 gap-2 text-center text-xs text-ink-dim">
+            <div className="mt-auto grid grid-cols-2 gap-2 pt-4 text-center text-xs text-ink-dim">
               <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(marine.wavePeriod), tag)} s</div>{t("pro.marine.period")}</div>
               <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{compass(marine.waveDirection, tag)}</div>{t("pro.marine.direction")}</div>
             </div>
