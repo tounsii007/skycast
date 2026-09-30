@@ -108,7 +108,7 @@ const d: Record<string, Record<string, string>> = {
     ja: "ミティジャ平野の南端に位置する{name}は、ブリダ・アトラスの壁のような山なみの真下に広がり、背後にはシュレア山の杉の斜面がオレンジ畑を見下ろす。山にせり上がる空気が平野部より多くの雨をもたらし、頭上の尾根には冬になると雪が残る一方で、麓の果樹園は穏やかな気候を保つ。",
     zh: "米提贾平原南缘，{name}紧贴布利达阿特拉斯山的山墙而立，橙园背后是什雷阿雪松覆盖的山坡。气流被山墙抬升，给城镇带来的雨水比平原上多，冬季山脊积雪，山下的果园却依旧温和。",
     ko: "미티자 평야 남쪽 끝에서 {name} 시는 블리다 아틀라스산맥의 벽 바로 아래 자리하고, 오렌지 과수원 뒤로는 슈레아의 삼나무 비탈이 솟아 있다. 산맥에 부딪혀 오르는 공기가 주변 평야보다 많은 비를 이 도시에 내리고, 위쪽 능선은 겨울에 눈을 이고 있어도 아래쪽 과수원은 온화한 날씨를 유지한다.",
-    vi: "Nằm ở rìa phía nam đồng bằng Mitidja, {name} tựa sát vào vách núi của dãy Atlas Blida, phía sau các vườn cam là sườn núi tuyết tùng Chrea vươn cao. Luồng không khí bị đẩy dồn lên vách núi mang lại cho thị trấn lượng mưa nhiều hơn hẳn vùng đồng bằng xung quanh, đỉnh núi phía trên giữ tuyết suốt mùa đông trong khi các vườn cây bên dưới vẫn ôn hòa.",
+    vi: "Nằm ở rìa phía nam đồng bằng Mitidja, {name} tựa sát vào vách núi của dãy Atlas Blida, phía sau các vườn cam là sườn núi tuyết tùng Chrea vươn cao. Luồng không khí bị đẩy dồn lên vách núi mang lại cho thành phố lượng mưa nhiều hơn hẳn vùng đồng bằng xung quanh, đỉnh núi phía trên giữ tuyết suốt mùa đông trong khi các vườn cây bên dưới vẫn ôn hòa.",
   },
   "dz/batna": {
     en: "{name} occupies a high basin in the Aures, where the folded ridges of the eastern Atlas give way to the steppe. At this height the sea counts for little: summer days are hot and dry with quickly cooling nights, and winter brings hard frost and spells of snow instead of the soft rain of the coast.",
@@ -216,7 +216,7 @@ const d: Record<string, Record<string, string>> = {
     ja: "サハラ・アトラスの山並みに挟まれた高いステップに位置する{name}は、ウレド・ナイル族の牧畜地帯の中心地である。海から遠く離れ標高も高いため、気候は完全な大陸性で、夏は暑く砂ぼこりが舞い、冬は厳しい霜が降りて雪が峠道を閉ざすこともある。",
     zh: "撒哈拉阿特拉斯山脉之间的高原草原上，{name}是乌拉德奈勒游牧地区的中心。这里远离大海又地势高企，气候彻头彻尾是大陆性的：夏天又热又多尘土，冬天严寒，霜冻不断，降雪常常封住山口。",
     ko: "사하라 아틀라스산맥 줄기 사이 높은 스텝 지대에서 {name} 시는 울라드 나일 유목민 지역의 중심 역할을 한다. 바다에서 멀리 떨어진 데다 고도까지 높아 한 해가 전형적인 대륙성 기후를 따르니, 여름은 덥고 흙먼지가 일며 겨울은 고갯길을 막을 정도로 서리와 눈이 매섭다.",
-    vi: "Trên vùng thảo nguyên cao giữa các dãy núi của Atlas Sahara, {name} là trung tâm của vùng chăn thả Ouled Naïl. Ở xa biển và trên cao so với mực nước biển, thị trấn này có một năm mang đậm tính lục địa: mùa hè nóng và đầy bụi, còn mùa đông đủ lạnh để gây sương giá nặng và tuyết rơi làm tắc nghẽn các đèo núi.",
+    vi: "Trên vùng thảo nguyên cao giữa các dãy núi của Atlas Sahara, {name} là trung tâm của vùng chăn thả Ouled Naïl. Ở xa biển và trên cao so với mực nước biển, thành phố này có một năm mang đậm tính lục địa: mùa hè nóng và đầy bụi, còn mùa đông đủ lạnh để gây sương giá nặng và tuyết rơi làm tắc nghẽn các đèo núi.",
   },
   "dz/setif": {
     en: "On the high plains south of the Kabylie mountains, {name} looks out over open wheat country. Height and distance from the coast make the difference here: the summer air is dry and the nights are cool, while winter delivers cold rain, frost and days when snow lies across the plateau.",
@@ -314,7 +314,7 @@ const d: Record<string, Record<string, string>> = {
     ca: "Allà on l'Aurès s'acaba i comença el Sàhara, {name} és una ciutat d'horts de dàtils al capdamunt dels oasis del Ziban. Les muntanyes del darrere aturen la major part de la pluja i el desert del davant hi aporta la calor, de manera que els estius s'allarguen i cremen, els hiverns són suaus i clars, i vents polsosos del sud anuncien el canvi d'estació.",
     is: "Þar sem Aurès-fjöllin enda og Sahara tekur við er {name} bær döðlupálmagarða fremst í Ziban-vinjunum. Fjöllin að baki taka til sín mestalla rigninguna og eyðimörkin framundan leggur til hitann, svo að sumur verða löng og hörð, vetur mildir og bjartir, og rykugir sunnanvindar boða árstíðaskiptin.",
     tr: "Aures dağlarının bittiği, Sahra Çölü'nün başladığı noktada kurulu {name}, Ziban vahalarının girişindeki bir hurma bahçeleri kentidir. Arkasındaki dağlar yağmurun çoğunu tutar, önündeki çöl ise sıcağı sağlar; böylece yazlar uzun ve şiddetli, kışlar ılık ve aydınlık geçer, mevsim dönüşlerini de tozlu güney rüzgârları haber verir.",
-    ar: "حيث تنتهي جبال الأوراس وتبدأ الصحراء الكبرى، {name} بلدة بساتين النخيل عند رأس واحات الزيبان. تحجب الجبال خلفها معظم الأمطار وتمدّها الصحراء أمامها بالحرارة، فيطول الصيف ويشتدّ، ويعتدل الشتاء ويصفو، وتُعلن الرياح الجنوبية المغبرة تحوّل الفصول.",
+    ar: "حيث تنتهي جبال الأوراس وتبدأ الصحراء الكبرى، {name} مدينة بساتين النخيل عند رأس واحات الزيبان. تحجب الجبال خلفها معظم الأمطار وتمدّها الصحراء أمامها بالحرارة، فيطول الصيف ويشتدّ، ويعتدل الشتاء ويصفو، وتُعلن الرياح الجنوبية المغبرة تحوّل الفصول.",
     cs: "Tam, kde končí pohoří Aurès a začíná Sahara, leží {name}, město datlových zahrad v čele oáz Ziban. Hory za zády toho města zachytávají většinu deště a poušť před ním dodává teplo, takže léta jsou dlouhá a nemilosrdná, zimy mírné a jasné a přechod mezi ročními obdobími ohlašují prašné jižní větry.",
     hu: "Ott, ahol az Aurès-hegység véget ér és kezdetét veszi a Szahara, datolyáskertjeiről ismert városként fekszik {name}, a Ziban-oázisok kapujában. A mögötte húzódó hegyek fogják fel az eső nagy részét, előtte pedig a sivatag adja a hőséget, így a nyár hosszú és kegyetlen, a tél enyhe és derűs, az évszakváltást pedig poros déli szelek jelzik.",
     da: "Dér, hvor Aurès-bjergene ender og Sahara begynder, er {name} en by af daddelhaver for enden af Ziban-oaserne. Bjergene i ryggen opfanger det meste af regnen, og ørkenen foran leverer varmen, så somrene bliver lange og hidsige, vintrene milde og lyse, mens støvede sydvinde markerer årstidsskiftet.",
@@ -324,7 +324,7 @@ const d: Record<string, Record<string, string>> = {
     ja: "オーレス山地が尽きてサハラが始まる場所に、{name}はジバン・オアシス群の中心となるナツメヤシの街として広がる。背後の山が雨のほとんどを遮り、前面の砂漠が熱を供給するため、夏は長く厳しい暑さが続き、冬は穏やかで日差しに恵まれ、季節の変わり目には砂ぼこりを含んだ南風が吹く。",
     zh: "奥雷斯山脉在此终结，撒哈拉沙漠由此展开，{name}是齐班绿洲带上一座椰枣园环绕的城镇。背后的山脉截住了大部分雨水，眼前的沙漠则送来了炎热：夏季漫长酷烈，冬季温和晴朗，季节转换时常刮起多尘的南风。",
     ko: "오레스산맥이 끝나고 사하라 사막이 시작되는 지점에서 {name} 시는 지반 오아시스 지대 초입의 대추야자 마을이다. 뒤편 산맥이 비의 대부분을 가로막고 앞쪽 사막이 열기를 공급해 여름은 길고 혹독하며 겨울은 온화하고 화창하고, 흙먼지를 실은 남풍이 계절이 바뀔 때마다 분다.",
-    vi: "Nơi dãy núi Aurès kết thúc và sa mạc Sahara bắt đầu, {name} là thị trấn của những vườn chà là nằm ở đầu chuỗi ốc đảo Ziban. Dãy núi phía sau chặn lại phần lớn lượng mưa còn sa mạc phía trước cung cấp cái nóng, khiến mùa hè kéo dài và gay gắt, mùa đông thì ôn hòa và nắng ráo, trong khi những đợt gió nam đầy bụi báo hiệu lúc giao mùa.",
+    vi: "Nơi dãy núi Aurès kết thúc và sa mạc Sahara bắt đầu, {name} là thành phố của những vườn chà là nằm ở đầu chuỗi ốc đảo Ziban. Dãy núi phía sau chặn lại phần lớn lượng mưa còn sa mạc phía trước cung cấp cái nóng, khiến mùa hè kéo dài và gay gắt, mùa đông thì ôn hòa và nắng ráo, trong khi những đợt gió nam đầy bụi báo hiệu lúc giao mùa.",
   },
   "eg/shubra-al-khaymah": {
     en: "{name} is the dense industrial city that begins where Cairo ends, on the eastern bank of the Nile where the capital gives way to the Delta. Built up almost without a break to the capital, it lives through the same rainless summer and the same mild, hazy winter, with a little more moisture in the air than the desert edge further south.",
@@ -612,7 +612,7 @@ const d: Record<string, Record<string, string>> = {
     ja: "中部エジプトのナイル川西岸に位置する{name}は、谷の両側から石灰岩の崖が迫る狭い土地に築かれている。砂漠に囲まれているために昼と夜の気温差が大きく、日中は容赦なく暑いのに夜は大きく冷え込み、雨はほとんど降らず、季節の移り変わりは暑さと春の砂嵐で知られる。",
     zh: "{name}位于中埃及尼罗河西岸，石灰岩陡崖从河谷两侧逼近。四面被沙漠包围，昼夜温差极大：午后酷热难当，入夜却明显转凉；这里几乎没有降雨，标记季节更替的是暑热本身和春天多尘的风。",
     ko: "석회암 절벽이 계곡 양쪽에서 바짝 다가서는 중부 이집트의 한 구간에서 {name} 시는 나일강 서안을 차지한다. 사막에 둘러싸여 낮과 밤의 기온차가 크게 벌어지고, 비가 거의 없는 대신 무더위와 봄철 흙먼지 바람이 계절을 대신 알려준다.",
-    vi: "Bên bờ tây sông Nile ở vùng Trung Ai Cập, {name} tọa lạc giữa những vách đá vôi áp sát cả hai bên thung lũng. Bị sa mạc bao vây, thị trấn dao động mạnh giữa những buổi chiều gay gắt và những đêm mát hẳn đi, mưa gần như vắng bóng nên chính cái nóng và những đợt gió bụi mùa xuân mới là dấu hiệu chuyển mùa.",
+    vi: "Bên bờ tây sông Nile ở vùng Trung Ai Cập, {name} tọa lạc giữa những vách đá vôi áp sát cả hai bên thung lũng. Bị sa mạc bao vây, thành phố dao động mạnh giữa những buổi chiều gay gắt và những đêm mát hẳn đi, mưa gần như vắng bóng nên chính cái nóng và những đợt gió bụi mùa xuân mới là dấu hiệu chuyển mùa.",
   },
   "eg/al-fayyum": {
     en: "{name} fills a broad depression west of the Nile, watered by the Bahr Yussef and draining towards the salt lake of Qarun. The basin is a green island in the desert and behaves like one: hot, dry afternoons, nights that cool faster than in the river valley, and rainfall that hardly registers at all.",
@@ -1188,7 +1188,7 @@ const d: Record<string, Record<string, string>> = {
     ja: "中部エジプトの狭まったナイル川沿いに広がる{name}は、東側に石灰岩の崖が間近に迫る土地にある。砂漠に挟まれているため日中の暑さと夜の冷え込みの差が大きく、雨はごくわずかで、季節の節目を告げるのは春の砂ぼこりを伴うハムシーンである。",
     zh: "{name}沿着尼罗河一段狭窄的中埃及河谷延伸，石灰岩悬崖紧贴东岸。四面被沙漠围住，昼夜温差明显：午后炎热，入夜转凉；降雨微不足道，真正标志着季节转换的是春天多尘的哈姆辛风（五旬风）。",
     ko: "{name} 시는 중부 이집트의 좁은 구간에서 나일강을 따라 이어지며, 동쪽으로는 석회암 절벽이 바짝 붙어 있다. 사막에 둘러싸여 뜨거운 오후와 서늘한 밤을 오가고, 강수량은 미미하며 봄철 흙먼지를 몰고 오는 함신이야말로 계절을 알리는 사건이다.",
-    vi: "{name} men theo sông Nile qua một đoạn hẹp của vùng Trung Ai Cập, nơi các vách đá vôi áp sát dọc theo bờ đông. Bị sa mạc vây kín, thị trấn dao động giữa những buổi chiều nóng bức và những đêm mát mẻ; mưa gần như không đáng kể, và sự kiện thời tiết đáng chú ý nhất trong năm chính là gió khamsin đầy bụi của mùa xuân.",
+    vi: "{name} men theo sông Nile qua một đoạn hẹp của vùng Trung Ai Cập, nơi các vách đá vôi áp sát dọc theo bờ đông. Bị sa mạc vây kín, thành phố dao động giữa những buổi chiều nóng bức và những đêm mát mẻ; mưa gần như không đáng kể, và sự kiện thời tiết đáng chú ý nhất trong năm chính là gió khamsin đầy bụi của mùa xuân.",
   },
   "eg/bani-suwayf": {
     en: "{name} follows the west bank of the Nile at the northern end of Middle Egypt, where the cultivated strip is broad and the towns look across the river to the eastern cliffs. Desert stands within a few kilometres on either side, so the air is dry and the nights cool sharply after very warm days, while winter is short, mild and virtually rainless.",
@@ -1764,7 +1764,7 @@ const d: Record<string, Record<string, string>> = {
     ja: "セブー川沿い、大西洋の砂丘とマーモラの森のコルクガシを背にした平野に{name}はやや内陸寄りに位置する。冷たい海が近いために夏の午後は穏やかにとどまり、朝には雲が街の上に流れ込み、一年の雨は冬に大西洋からやってくる低気圧によってもたらされる。",
     zh: "{name}坐落在塞布河畔，略微深入内陆，身处沙丘与马莫拉栓皮栎林背后的大西洋平原上。清凉的海洋近在咫尺，压住了夏日午后的气温，也常把晨云带到城上；全年的雨水则随下半年的大西洋低压而来。",
     ko: "{name} 시는 세부강을 따라 내륙으로 조금 들어간 지점, 모래언덕과 마모라 코르크나무 숲 뒤편 대서양 평야에 자리한다. 차가운 대양이 가까워 여름 오후는 온화하게 유지되고 아침이면 구름이 도시 위로 밀려오며, 한 해의 비는 겨울철 대서양 저기압과 함께 찾아온다.",
-    vi: "{name} nằm hơi sâu vào đất liền bên sông Sebou, trên đồng bằng Đại Tây Dương phía sau những đụn cát và rừng sồi bần Mamora. Đại dương mát mẻ ở đủ gần để giữ các buổi chiều mùa hè ôn hòa và đẩy mây sáng sớm trôi vào thị trấn, còn lượng mưa cả năm đến cùng các đợt áp thấp Đại Tây Dương trong nửa mùa đông.",
+    vi: "{name} nằm hơi sâu vào đất liền bên sông Sebou, trên đồng bằng Đại Tây Dương phía sau những đụn cát và rừng sồi bần Mamora. Đại dương mát mẻ ở đủ gần để giữ các buổi chiều mùa hè ôn hòa và đẩy mây sáng sớm trôi vào thành phố, còn lượng mưa cả năm đến cùng các đợt áp thấp Đại Tây Dương trong nửa mùa đông.",
   },
   "ma/tetouan": {
     en: "Below the northern wall of the Rif, {name} looks down the Martil valley towards the Mediterranean a few kilometres away. Mountains and sea in such close company make it one of the wetter corners of Morocco in winter, when fronts pile up against the range, while summers are warm and comparatively humid rather than parched.",
@@ -2078,7 +2078,7 @@ const d: Record<string, Record<string, string>> = {
     ca: "{name} és una ciutat planificada sobre l'altiplà de l'interior de Salé, enretirada de la ribera atlàntica. Prou lluny de l'aigua perquè les tardes d'estiu hi pugin més que a la platja, i prou a prop perquè l'aire de l'oceà hi arribi al capvespre, conserva els hiverns suaus i humits i els estius secs i lluminosos de la costa nord del Marroc.",
     is: "{name} er skipulagsbær á hásléttunni inn af Salé og stendur aftur frá Atlantshafsströndinni. Nógu langt frá vatninu til að síðdegishiti sumarsins verði hærri en á ströndinni, en nógu nærri til að hafgolan nái bænum að kvöldi, heldur staðurinn í mildum, votum vetrum og þurrum, björtum sumrum norðurstrandar Marokkó.",
     tr: "{name}, Sale'nin iç kesimindeki platoda, Atlantik kıyısından biraz geride kurulmuş planlı bir kenttir. Sudan yaz öğleden sonralarının plajdakinden daha sıcak olmasına yetecek kadar uzak, akşamları okyanus havasının ulaşmasına yetecek kadar yakın olan kent, Fas'ın kuzey kıyısına özgü ılık ve yağışlı kışları, kurak ve aydınlık yazları korur.",
-    ar: "{name} بلدة مخططة على هضبة داخلية بعيدا عن سلا، بمنأى عن شاطئ الأطلسي. وهي بعيدة بما يكفي عن الماء ليكون عصر الصيف فيها أدفأ منه على الشاطئ، وقريبة بما يكفي ليصلها هواء المحيط عند المساء، فتحتفظ بشتاء المغرب الشمالي اللطيف الممطر وصيفه الجاف الصافي.",
+    ar: "{name} مدينة مخططة على هضبة داخلية بعيدا عن سلا، بمنأى عن شاطئ الأطلسي. وهي بعيدة بما يكفي عن الماء ليكون عصر الصيف فيها أدفأ منه على الشاطئ، وقريبة بما يكفي ليصلها هواء المحيط عند المساء، فتحتفظ بشتاء المغرب الشمالي اللطيف الممطر وصيفه الجاف الصافي.",
     cs: "{name} je plánované město na plošině ve vnitrozemí od Salé, odsazené od atlantického pobřeží. Dost daleko od vody na to, aby letní odpoledne byla teplejší než na pláži, a dost blízko na to, aby k večeru dorazil oceánský vzduch, si toto město udržuje mírné vlhké zimy a suchá jasná léta severního marockého pobřeží.",
     hu: "{name} egy tervezett település Salétól beljebb, a fennsíkon, az atlanti parttól visszahúzódva. Elég távol a víztől ahhoz, hogy a nyári délutánok melegebbek legyenek, mint a tengerparton, de elég közel ahhoz, hogy estére óceáni levegő érkezzen, megőrzi Marokkó északi partvidékének enyhe, csapadékos telét és száraz, napfényes nyarát.",
     da: "{name} er en planlagt by på plateauet inde bag Salé, trukket tilbage fra Atlanterhavskysten. Langt nok fra vandet til at sommereftermiddagene bliver varmere end ved stranden, men tæt nok på til at havluften når frem ved aftenstid, bevarer byen de milde, våde vintre og tørre, lyse somre, der kendetegner Marokkos nordkyst.",
@@ -2088,7 +2088,7 @@ const d: Record<string, Record<string, string>> = {
     ja: "サレの内陸、大西洋岸からやや退いた台地に計画的に建設されたのが{name}である。海からは離れているため夏の午後は浜辺より暖かくなるが、夕方には海の空気が届く程度には近く、モロッコ北部沿岸らしい穏やかで雨の多い冬と乾いた明るい夏を保っている。",
     zh: "{name}是内陆萨莱高原上的一座规划新城，退居在大西洋岸线之后。离海足够远，夏日午后比海滩更热；又离海足够近，傍晚仍能等到海洋的空气，保留着摩洛哥北部海岸温和多雨的冬天和干燥晴朗的夏天。",
     ko: "{name} 시는 살레에서 내륙으로 들어간 고원 위, 대서양 해안에서 한 발 물러나 계획적으로 조성된 도시다. 바다에서 멀어 여름 오후는 해변보다 따뜻해지지만 저녁이면 대양의 공기가 닿을 만큼은 가까워, 모로코 북부 해안 특유의 온화하고 습한 겨울과 건조하고 화창한 여름을 그대로 지닌다.",
-    vi: "{name} là một thị trấn quy hoạch trên cao nguyên nằm sâu trong đất liền so với Salé, lùi lại khỏi bờ Đại Tây Dương. Đủ xa mặt nước để các buổi chiều mùa hè nóng hơn ngoài bãi biển, nhưng cũng đủ gần để không khí đại dương kịp tràn về vào buổi tối, nơi đây vẫn giữ được mùa đông ẩm ôn hòa và mùa hè khô ráo, nắng ráo đặc trưng của bờ biển phía bắc Maroc.",
+    vi: "{name} là một đô thị quy hoạch trên cao nguyên nằm sâu trong đất liền so với Salé, lùi lại khỏi bờ Đại Tây Dương. Đủ xa mặt nước để các buổi chiều mùa hè nóng hơn ngoài bãi biển, nhưng cũng đủ gần để không khí đại dương kịp tràn về vào buổi tối, nơi đây vẫn giữ được mùa đông ẩm ôn hòa và mùa hè khô ráo, nắng ráo đặc trưng của bờ biển phía bắc Maroc.",
   },
   "tn/sfax": {
     en: "{name} faces the Gulf of Gabes across shallow water, with the Kerkennah islands offshore and olive plains reaching inland. The shallow sea warms strongly by late summer and keeps the nights close, while the country behind the city is dry steppe, so rain is sparse and belongs almost entirely to the cooler months.",
