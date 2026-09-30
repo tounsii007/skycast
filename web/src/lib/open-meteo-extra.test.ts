@@ -298,13 +298,43 @@ describe("getMarine", () => {
   it("reports available + wave data when present", async () => {
     stub({ current: { wave_height: 1.4, wave_direction: 220, wave_period: 7 } });
     const m = await getMarine(36, -5);
-    expect(m).toEqual({ waveHeight: 1.4, waveDirection: 220, wavePeriod: 7, available: true });
+    expect(m).toEqual({ waveHeight: 1.4, waveDirection: 220, wavePeriod: 7, series: [], available: true });
   });
 
   it("reports unavailable (height null) for an inland point", async () => {
     stub({ current: {} });
     const m = await getMarine(48, 11);
-    expect(m).toEqual({ waveHeight: 0, waveDirection: 0, wavePeriod: 0, available: false });
+    expect(m).toEqual({ waveHeight: 0, waveDirection: 0, wavePeriod: 0, series: [], available: false });
+  });
+
+  // Die stuendliche Reihe beginnt bei der laufenden Stunde der QUELLE, nicht bei der des
+  // Rechners: mit `timezone=auto` liefert Open-Meteo Ortszeit ohne Zeitzonenangabe, und ein
+  // Anker aus `new Date().toISOString()` haette die Reihe in jeder Zeitzone ausser UTC um
+  // Stunden verschoben.
+  it("schneidet die Stundenreihe an der Ortszeit der Quelle an", async () => {
+    stub({
+      current: { time: "2026-09-30T14:00", wave_height: 1.4, wave_direction: 220, wave_period: 7 },
+      hourly: {
+        time: ["2026-09-30T12:00", "2026-09-30T13:00", "2026-09-30T14:00", "2026-09-30T15:00"],
+        wave_height: [0.9, 1.1, 1.4, 1.6],
+      },
+    });
+    const m = await getMarine(36, -5);
+    expect(m.series).toEqual([1.4, 1.6]);
+  });
+
+  // Luecken der Quelle (null) werden zu 0, damit die Kurve nicht auf undefined laeuft; eine
+  // ganz fehlende Reihe bleibt LEER, damit die Karte gar kein Diagramm zeichnet statt einer
+  // Nullreihe, die eine glatte See behauptet.
+  it("fuellt Luecken mit 0, laesst eine fehlende Reihe aber leer", async () => {
+    stub({
+      current: { time: "2026-09-30T00:00", wave_height: 1 },
+      hourly: { time: ["2026-09-30T00:00", "2026-09-30T01:00"], wave_height: [1.2, null] },
+    });
+    expect((await getMarine(36, -5)).series).toEqual([1.2, 0]);
+
+    stub({ current: { time: "2026-09-30T00:00", wave_height: 1 } });
+    expect((await getMarine(36, -5)).series).toEqual([]);
   });
 
   it("degrades gracefully to unavailable when the marine route errors", async () => {

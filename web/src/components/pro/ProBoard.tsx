@@ -875,6 +875,29 @@ export function ProBoard() {
               </span>
               <span className="mb-1 text-sm text-ink-soft">{waveUnit} {t("pro.marine.waveHeight")}</span>
             </div>
+            {/* 24-Stunden-Seegang. Die Seewetter-Karte war die EINZIGE des Boards ohne
+                Diagramm — Hero-Wert und zwei Fusszahlen, sonst nichts — und damit halb so
+                hoch wie jede andere. Dabei ist gerade beim Seegang der Verlauf die Auskunft:
+                ob die See auflaeuft oder abflaut, entscheidet ueber das Auslaufen, nicht die
+                Hoehe im Augenblick. Fehlt die stuendliche Reihe (die Quelle liefert sie nicht
+                ueberall), bleibt die Karte wie bisher — kein Diagramm ist besser als eine
+                Nullreihe, die eine glatte See behauptet. */}
+            {marine.series.length > 1 && (
+              <Sparkline
+                values={waveImperial ? marine.series.map((v) => v * 3.28084) : marine.series}
+                daylight={dayl(marine.series.length)}
+                restLabel={t("pro.dd.trendSteady")}
+                color={ACCENTS.cold}
+                height={48}
+                grow
+                interactive
+                ariaLabel={t("pro.sec.marine")}
+                times={hourLabels}
+                zeroBaseline
+                className="mt-3"
+                formatValue={(n) => `${fmtNum(n, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} ${waveUnit}`}
+              />
+            )}
             <div className="mt-auto grid grid-cols-2 gap-2 pt-4 text-center text-xs text-ink-dim">
               <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(marine.wavePeriod), tag)} s</div>{t("pro.marine.period")}</div>
               <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{compass(marine.waveDirection, tag)}</div>{t("pro.marine.direction")}</div>
