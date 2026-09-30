@@ -77,7 +77,13 @@ export interface ProInsights {
     gdd: number; // growing degree days (base 10)
     sprayOk: boolean;
     rainNext6h: number; // mm
-    rainSeries: number[]; // next-6h hourly precipitation (mm) — WHEN rain lands
+    /** Stuendlicher Niederschlag der naechsten 24 Stunden (mm) — WANN der Regen faellt.
+     *
+     *  Sechs Stunden waren zu kurz: in einer trockenen Nacht ist die Reihe sechs Mal null und
+     *  das Diagramm eine waagerechte Linie ueber ein Drittel der Karte. Der Zeitraum, den ein
+     *  Anbauer plant — ein Spritzfenster, ein Schnitt —, reicht ohnehin ueber den Tag. Die
+     *  6-Stunden-SUMME (`rainNext6h`) bleibt unveraendert, sie steht in der Fussleiste. */
+    rainSeries: number[];
   };
   /** Consumer gardening decision-support — the same Open-Meteo fields the agri
    *  block reads, reframed as plain "should I …?" verdicts for hobby gardeners. */
@@ -455,7 +461,7 @@ export async function getProfessional(
       gdd,
       sprayOk: windNow < 15 && rainNext6h < 0.2,
       rainNext6h,
-      rainSeries: next24(d.hourly.precipitation).slice(0, 6),
+      rainSeries: next24(d.hourly.precipitation),
     },
     garden: {
       soilMoisture: soilMoisturePct,

@@ -32,12 +32,17 @@ interface Props {
    *  Profi-Board ist der ABSOLUTWERT die Auskunft. */
   gridAt?: number[];
   gridLabel?: (v: number) => string;
+  /** Die Balken fuellen die uebrige Hoehe ihrer Karte statt auf `height` festzustehen —
+   *  dieselbe Absicht wie `grow` an der Sparkline. `height` bleibt die Mindesthoehe. */
+  grow?: boolean;
   height?: number;
   className?: string;
 }
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
+/** Breite der Achsenspalte fuer die Hilfslinien-Beschriftung, px. */
+const AXIS_GUTTER = 26;
 
 type Hot = { i: number; x: number; top: number; bottom: number } | null;
 
@@ -60,6 +65,7 @@ export function BarSeries({
   daylight,
   gridAt,
   gridLabel,
+  grow = false,
   height = 44,
   className,
 }: Props) {
@@ -70,13 +76,22 @@ export function BarSeries({
   const n = values.length;
   const top = max ?? Math.max(1, ...values);
   const colAt = (v: number, i: number) => (typeof color === "function" ? color(v, i) : color);
+  // Breite der Achsenspalte. Nur reserviert, wenn es ueberhaupt eine beschriftete Hilfslinie
+  // gibt — ohne sie soll ein schlichtes Balkenband die volle Breite behalten.
+  const hasAxis = !!(gridAt?.length && gridLabel);
 
-  const at = (i: number, rect: DOMRect) =>
-    setHot({ i, x: rect.left + ((i + 0.5) / n) * rect.width, top: rect.top, bottom: rect.bottom });
+  // Der Zeiger rechnet gegen die BALKENbreite, nicht gegen die Kastenbreite: die Achsenspalte
+  // gehoert keinem Balken, und ohne den Abzug waere jeder getroffene Balken um eine knappe
+  // Stunde verschoben.
+  const at = (i: number, rect: DOMRect) => {
+    const gut = hasAxis ? AXIS_GUTTER : 0;
+    setHot({ i, x: rect.left + gut + ((i + 0.5) / n) * (rect.width - gut), top: rect.top, bottom: rect.bottom });
+  };
 
   function onMove(e: React.PointerEvent<HTMLDivElement>) {
     const rect = e.currentTarget.getBoundingClientRect();
-    const frac = clamp((e.clientX - rect.left) / rect.width, 0, 0.9999);
+    const gut = hasAxis ? AXIS_GUTTER : 0;
+    const frac = clamp((e.clientX - rect.left - gut) / Math.max(1, rect.width - gut), 0, 0.9999);
     at(Math.floor(frac * n), rect);
   }
   function onKey(e: React.KeyboardEvent<HTMLDivElement>) {
@@ -111,8 +126,11 @@ export function BarSeries({
   const allNight = nightRuns.length === 1 && nightRuns[0][0] === 0 && nightRuns[0][1] === n - 1;
 
   return (
-    <div className={cn("relative", className)}>
-      <div className="relative" style={{ height }}>
+    <div className={cn("relative", grow && "flex min-h-0 flex-1 flex-col", className)}>
+      <div
+        className={grow ? "relative min-h-0 flex-1" : "relative"}
+        style={grow ? { minHeight: height } : { height }}
+      >
         {/* Nachtstreifen und Hilfslinien liegen HINTER den Balken, in derselben Box. */}
         {!allNight &&
           nightRuns.map(([a, b]) => (
@@ -121,23 +139,31 @@ export function BarSeries({
               aria-hidden="true"
               className="pointer-events-none absolute inset-y-0"
               style={{
-                left: `${(a / n) * 100}%`,
-                width: `${((b - a + 1) / n) * 100}%`,
+                insetInlineStart: `calc(${hasAxis ? `${AXIS_GUTTER}px + ` : ""}(100% - ${hasAxis ? AXIS_GUTTER : 0}px) * ${a / n})`,
+                width: `calc((100% - ${hasAxis ? AXIS_GUTTER : 0}px) * ${(b - a + 1) / n})`,
                 background: "var(--color-night-band)",
               }}
             />
           ))}
+        {/* Hilfslinien mit ihrer Beschriftung in einer eigenen Achsenspalte LINKS (logisch:
+            am Anfang) statt auf der Linie liegend. Mittig auf der Linie stand die Zahl vor den
+            Balken und war gegen sie kaum zu lesen — ein Traeger in Kartenfarbe half nicht, weil
+            die Balken darunter durchscheinen. Die Spalte kostet `AXIS_GUTTER` Breite; dafuer
+            liegt die Skala dort, wo eine Skala hingehoert. */}
         {gridAt?.map((g) => {
           if (g <= 0 || g >= top) return null;
           return (
             <span
               key={`g${g}`}
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 border-t border-dashed border-[var(--color-border)]"
-              style={{ bottom: `${(g / top) * 100}%` }}
+              className="pointer-events-none absolute end-0 border-t border-dashed border-[var(--color-border)]"
+              style={{ bottom: `${(g / top) * 100}%`, insetInlineStart: hasAxis ? AXIS_GUTTER : 0 }}
             >
               {gridLabel && (
-                <span className="tnum absolute end-0 -top-[7px] bg-[var(--color-panel)] ps-1 text-[9px] leading-none text-ink-dim">
+                <span
+                  className="tnum absolute bottom-[-4px] text-[9px] leading-none text-ink-dim"
+                  style={{ insetInlineEnd: "100%", paddingInlineEnd: 4 }}
+                >
                   {gridLabel(g)}
                 </span>
               )}
@@ -147,7 +173,7 @@ export function BarSeries({
       <div
         ref={barsRef}
         className="relative flex cursor-crosshair items-end gap-px outline-none focus-visible:ring-2 focus-visible:ring-white/40"
-        style={{ height, touchAction: "pan-y" }}
+        style={{ height: grow ? "100%" : height, touchAction: "pan-y", paddingInlineStart: hasAxis ? AXIS_GUTTER : undefined }}
         role={ariaLabel ? "img" : undefined}
         aria-label={ariaLabel}
         tabIndex={ariaLabel ? 0 : undefined}
@@ -177,11 +203,15 @@ export function BarSeries({
       </div>
       {/* Grundlinie: ohne sie schwebt die Balkenreihe, und ein Balken mit dem Mindestanteil von
           2 % sieht aus wie ein Wert, nicht wie die Null, die er ist. */}
-      <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-[var(--color-border-strong)]" />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute end-0 bottom-0 h-px bg-[var(--color-border-strong)]"
+        style={{ insetInlineStart: hasAxis ? AXIS_GUTTER : 0 }}
+      />
       </div>
 
       {tickEvery && tickLabel && (
-        <div className="mt-1 flex text-[10px] text-ink-dim">
+        <div className="mt-1 flex text-[10px] text-ink-dim" style={{ paddingInlineStart: hasAxis ? AXIS_GUTTER : undefined }}>
           {values.map((_, i) =>
             i % tickEvery === 0 ? (
               <span key={i} className="tnum" style={{ flex: tickEvery, minWidth: 0 }}>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { m as motion } from "framer-motion";
 import {
   Bug,
@@ -150,10 +150,23 @@ export function ProBoard() {
   }
 
   if (loading || !data) {
+    // Der Ladezustand bildet den AUFBAU ab, den er ersetzt: die breite Stundenkarte, dann zwei
+    // Sektionen mit ihrer Trennlinie und je drei Karten. Fuenf gleich hohe graue Kaesten in
+    // einem Raster hatten mit dem, was danach kommt, nichts gemeinsam — die Seite sprang beim
+    // Eintreffen der Daten in eine voellig andere Form. Kein Text, also keine Uebersetzung.
     return (
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {Array.from({ length: 5 }).map((_, i) => (
-          <Skeleton key={i} className="h-52 rounded-3xl glass" />
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-hidden="true">
+        <Skeleton className="h-40 rounded-3xl glass sm:col-span-2 lg:col-span-3" />
+        {[0, 1].map((sec) => (
+          <Fragment key={sec}>
+            <div className="col-span-full mt-4 flex items-center gap-3">
+              <Skeleton className="h-3.5 w-28 rounded-full" />
+              <span className="h-px flex-1 rounded-full bg-gradient-to-r from-white/15 to-transparent" />
+            </div>
+            {[0, 1, 2].map((i) => (
+              <Skeleton key={i} className="h-60 rounded-3xl glass" />
+            ))}
+          </Fragment>
         ))}
       </div>
     );
@@ -452,16 +465,34 @@ export function ProBoard() {
             <CardLabel>{t("pro.sec.degreeDays")}</CardLabel>
             <IconTile icon={Thermometer} color={ACCENTS.warn} size="sm" />
           </div>
-          <div className="mt-3 grid grid-cols-2 gap-2 text-center">
-            <div className="rounded-2xl bg-bad/10 py-2">
-              <div className="text-3xl font-semibold text-bad"><CountUp value={degreeDays.hdd} format={(n) => fmtNum(Math.round(n), tag)} /></div>
-              <div className="text-xs text-ink-dim">{t("pro.dd.hdd")}</div>
-            </div>
-            <div className="rounded-2xl bg-brand/10 py-2">
-              <div className="text-3xl font-semibold text-brand"><CountUp value={degreeDays.cdd} format={(n) => fmtNum(Math.round(n), tag)} /></div>
-              <div className="text-xs text-ink-dim">{t("pro.dd.cdd")}</div>
-            </div>
-          </div>
+          {/* Heiz- und Kuehlgradtage schliessen einander aus: an einem Tag ist genau EINER von
+              beiden ungleich null (`ddMode` entscheidet das im Rechenteil). Die Karte stellte
+              sie trotzdem als gleichrangiges Paar nebeneinander, beide in einer 3xl-Zahl auf
+              getoentem Grund — die Haelfte davon war jeden Tag eine rot hinterlegte Null.
+              Jetzt traegt die geltende Groesse den Hero-Wert wie auf jeder anderen Karte des
+              Boards, die andere steht klein daneben, damit der Nullwert nachpruefbar bleibt. */}
+          {(() => {
+            const heating = degreeDays.mode === "heating";
+            const main = heating ? degreeDays.hdd : degreeDays.cdd;
+            const other = heating ? degreeDays.cdd : degreeDays.hdd;
+            const mainKey = heating ? "pro.dd.hdd" : "pro.dd.cdd";
+            const otherKey = heating ? "pro.dd.cdd" : "pro.dd.hdd";
+            const mainColor = heating ? ACCENTS.bad : BRAND;
+            return (
+              <div className="mt-3 flex items-end justify-between gap-3">
+                <div className="flex items-end gap-2">
+                  <span className="tnum text-4xl font-semibold leading-none" style={{ color: mainColor }}>
+                    <CountUp value={main} format={(n) => fmtNum(Math.round(n), tag)} />
+                  </span>
+                  <span className="mb-0.5 text-sm text-ink-soft">{t(mainKey)}</span>
+                </div>
+                <div className="text-end text-xs text-ink-dim">
+                  <div className="tnum font-semibold text-ink-soft">{fmtNum(Math.round(other), tag)}</div>
+                  <div>{t(otherKey)}</div>
+                </div>
+              </div>
+            );
+          })()}
           {/* Taller curve with its low and high marked (value + hour, Sparkline default), and the
               mode + trend as a status pill with a direction arrow instead of a bare text line. */}
           <Sparkline restLabel={t("pro.dd.trendSteady")} daylight={dayl(degreeDays.series.length)} values={degreeDays.series.length ? degreeDays.series : [0, 0]} color={degreeDays.mode === "heating" ? ACCENTS.bad : BRAND} height={64} strokeWidth={2.5} interactive ariaLabel={t("pro.sec.degreeDays")} times={hourLabels} zeroBaseline grow className="mt-3" formatValue={(n) => fmtNum(n, tag, { maximumFractionDigits: 1 })} />
@@ -689,17 +720,29 @@ export function ProBoard() {
             <CardLabel>{t("pro.sec.agri")}</CardLabel>
             <IconTile icon={Sprout} color={ACCENTS.good} size="sm" />
           </div>
+          {/* ET₀ als Hero-Wert. Die Karte hatte als einzige der Sektion keinen — drei gleich
+              grosse Fusszahlen unter zwei Pillen, darunter ein 36 px hohes Kurvenband und dann
+              zwei Drittel Leere (gemessen 30.09.2026, 1440 px). Die Referenz-Verdunstung ist
+              die agronomische Kopfzahl dieser Karte: sie sagt, wie viel Wasser der Bestand
+              heute verliert. Wachstumsgradtage und der 6-Stunden-Regen bleiben in der
+              Fussleiste. */}
+          <div className="mt-3 flex items-end gap-2">
+            <span className="tnum text-4xl font-semibold text-ink">
+              <CountUp value={agri.et0Today} format={(n) => fmtNum(n, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} />
+            </span>
+            <span className="mb-1 text-sm text-ink-soft">mm {t("pro.agri.et0")}</span>
+          </div>
           <div className="mt-3 flex flex-wrap gap-2">
             <Pill ok={!agri.frostRisk} okText={t("pro.agri.noFrost")} badText={`${t("pro.agri.frostRisk")} · ${fmtNum(Math.round(agri.minTonight), tag)}°`} />
             <Pill ok={agri.sprayOk} okText={t("pro.agri.sprayOk")} badText={t("pro.agri.sprayPoor")} />
           </div>
-          <div className="mt-4 grid grid-cols-3 gap-2 text-center text-xs text-ink-dim hyphens-auto [overflow-wrap:break-word]">
-            <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(agri.et0Today, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} mm</div>{t("pro.agri.et0")}</div>
+          <div className="mt-3 grid grid-cols-2 gap-2 text-center text-xs text-ink-dim hyphens-auto [overflow-wrap:break-word]">
             <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(agri.gdd, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })}</div>{t("pro.agri.gdd")}</div>
             <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(agri.rainNext6h, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} mm</div>{t("pro.agri.rain6h")}</div>
           </div>
-          {/* 6h rain micro-curve — growers care WHEN the rain lands, not just the
-              6h total (e.g. whether a spray window stays dry). */}
+          {/* 24-Stunden-Regenkurve — Anbauer planen nach dem ZEITPUNKT, nicht nach der Summe
+              (bleibt das Spritzfenster trocken?). Sechs Stunden waren dafuer zu kurz; in einer
+              trockenen Nacht war die Reihe sechs Mal null. */}
           <Sparkline restLabel={t("pro.dd.trendSteady")} daylight={dayl(agri.rainSeries.length)} values={agri.rainSeries.length ? agri.rainSeries : [0, 0]} color={BRAND} height={36} interactive ariaLabel={t("pro.sec.agri")} times={hourLabels} zeroBaseline grow dot={false} live={false} className="mt-3" formatValue={(n) => `${fmtNum(n, tag, { maximumFractionDigits: 1 })} mm`} />
           <PeakNote label={t("pro.sec.agri")} values={agri.rainSeries} times={hourLabels} peakWord={t("chart.peak")} format={(n) => `${fmtNum(n, tag, { maximumFractionDigits: 1 })} mm`} />
         </GlassCard>
@@ -783,7 +826,8 @@ export function ProBoard() {
             gridAt={[50]}
             gridLabel={(v) => fmtPercent(v, tag)}
             height={56}
-            className="mt-auto pt-3"
+            grow
+            className="mt-3"
             formatValue={(v) => fmtPercent(Math.round(v), tag)}
             tickEvery={6}
             tickLabel={(i) => outlookLabels[i] ?? ""}
