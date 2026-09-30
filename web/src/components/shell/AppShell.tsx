@@ -12,6 +12,7 @@ import { pagePlaceStore } from "@/lib/page-place";
 import { isPollenCoverage } from "@/lib/pollen-region";
 import { useLocale } from "@/lib/i18n";
 import { localePath } from "@/lib/seo-url";
+import { localViewPath } from "@/lib/local-view-path";
 import { weatherKind } from "@/lib/weather-codes";
 import type { WeatherKind } from "@/lib/types";
 import { BRAND, ACCENTS } from "@/lib/colors";
@@ -181,11 +182,11 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
             return (
               <Link
                 key={href}
-                href={localePath(href, code)}
+                href={localePath(localViewPath(href, place), code)}
                 prefetch={false}
-                onTouchStart={() => prefetchIntent(localePath(href, code))}
-                onMouseEnter={() => prefetchIntent(localePath(href, code))}
-                onFocus={() => prefetchIntent(localePath(href, code))}
+                onTouchStart={() => prefetchIntent(localePath(localViewPath(href, place), code))}
+                onMouseEnter={() => prefetchIntent(localePath(localViewPath(href, place), code))}
+                onFocus={() => prefetchIntent(localePath(localViewPath(href, place), code))}
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "group relative flex w-full flex-col items-center gap-1 rounded-2xl px-1 py-1.5 text-[10.5px] font-medium transition",
@@ -238,16 +239,16 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
           return (
             <Link
               key={href}
-              href={localePath(href, code)}
+              href={localePath(localViewPath(href, place), code)}
               // See Sidebar: the bottom nav is always on screen, so default prefetch
               // pulled every vertical's heavy route tree on load. Load on click instead —
               // aber bei ABSICHT vorab holen (Finger aufgesetzt / Zeiger darüber / Fokus):
               // das ist genau EINE Route statt sechs, und der Vorabruf läuft in der Zeit
               // zwischen Berührung und Loslassen.
               prefetch={false}
-              onTouchStart={() => prefetchIntent(localePath(href, code))}
-              onMouseEnter={() => prefetchIntent(localePath(href, code))}
-              onFocus={() => prefetchIntent(localePath(href, code))}
+              onTouchStart={() => prefetchIntent(localePath(localViewPath(href, place), code))}
+              onMouseEnter={() => prefetchIntent(localePath(localViewPath(href, place), code))}
+              onFocus={() => prefetchIntent(localePath(localViewPath(href, place), code))}
               aria-label={label}
               aria-current={active ? "page" : undefined}
               className={cn(
@@ -371,11 +372,11 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
                         return (
                           <Link
                             key={href}
-                            href={localePath(href, code)}
+                            href={localePath(localViewPath(href, place), code)}
                             prefetch={false}
-                            onTouchStart={() => prefetchIntent(localePath(href, code))}
-                            onMouseEnter={() => prefetchIntent(localePath(href, code))}
-                            onFocus={() => prefetchIntent(localePath(href, code))}
+                            onTouchStart={() => prefetchIntent(localePath(localViewPath(href, place), code))}
+                            onMouseEnter={() => prefetchIntent(localePath(localViewPath(href, place), code))}
+                            onFocus={() => prefetchIntent(localePath(localViewPath(href, place), code))}
                             aria-current={active ? "page" : undefined}
                             onClick={() => setMoreOpen(false)}
                             className={cn(

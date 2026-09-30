@@ -6,6 +6,8 @@
 // present as the crawl bridge; the client then localizes names, sorts A–Z by localized country
 // name, and layers on three personal sections — Cities near you (from geolocation), Recently
 // viewed (search history) and Popular cities. The JSON-LD is emitted server-side by the page.
+import { ViewRecovery } from "./ViewRecovery";
+import { statusCopy } from "@/lib/status-copy";
 import { ViewTitle } from "@/components/shell/ViewTitle";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { tint } from "@/lib/colors";
@@ -199,10 +201,11 @@ export function CitiesDirectory({ groups, popular, lang, live }: { groups: DirGr
       {/* Derselbe Kopf wie jede Ansicht (ViewTitle: Menue-Symbol + h1, die h1 zuerst im DOM), 22.09.2026. */}
       <ViewTitle view="cities" title={h("dir.h1")} summary={h("dir.intro")} />
 
-      {live}
-
       {/* Search */}
       <SearchField value={query} label={h("dir.search")} onChange={(v) => setQuery(v)} />
+      {groups.length === 0 && <ViewRecovery lang={code} message={statusCopy(code).searchUnavailable} />}
+
+      {live}
 
       {searching ? (
         <section aria-label={h("dir.h1")}>
@@ -400,7 +403,7 @@ export function CitiesDirectory({ groups, popular, lang, live }: { groups: DirGr
               left the obvious question ("why isn't my town here?") unanswered and gave the URL
               nothing of its own to rank for. The counts are derived from the groups already
               rendered, so this costs no extra query. */}
-          <section className="rounded-3xl glass p-5" aria-labelledby="dir-about">
+          {groups.length > 0 && <section className="rounded-3xl glass p-5" aria-labelledby="dir-about">
             <h2 id="dir-about" className="text-sm font-semibold text-ink">{h("dir.aboutTitle")}</h2>
             <p className="mt-2 text-sm leading-relaxed text-ink-soft">{h("dir.about")}</p>
             <dl className="mt-4 grid grid-cols-3 gap-2">
@@ -428,7 +431,7 @@ export function CitiesDirectory({ groups, popular, lang, live }: { groups: DirGr
                 </li>
               ))}
             </ul>
-          </section>
+          </section>}
 
           {/* FAQ */}
           <FaqList heading={h("dir.faqTitle")} faqs={[1, 2, 3, 4, 5].map((n) => ({ q: h(`dir.faqQ${n}`), a: h(`dir.faqA${n}`) }))} />

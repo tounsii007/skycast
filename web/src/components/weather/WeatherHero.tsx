@@ -185,7 +185,7 @@ export function WeatherHero({
 
       {/* 5 — der Inhalt. */}
       <div
-        className="relative flex min-h-[430px] flex-col justify-between gap-6 p-5 sm:min-h-[470px] sm:p-7 lg:min-h-[440px] xl:min-h-[500px]"
+        className="relative flex min-h-0 flex-col justify-between gap-4 p-4 sm:gap-6 sm:min-h-[470px] sm:p-7 lg:min-h-[440px] xl:min-h-[500px]"
         style={{ color: surface.primaryText }}
       >
         {/* Unter 360 px stehen Ort und Zeit UNTEREINANDER. Nebeneinander nimmt die Zeitangabe
@@ -313,7 +313,7 @@ export function WeatherHero({
                   // liegt, steht diese Farbe als leerer dunkler Block. Gesehen am 20.09.2026 in
                   // Marburg — der Anbieter lieferte keine Sichtweite, also drei Werte in vier
                   // Feldern. Dieselbe Regel hatte die fruehere Faktenkarte schon.
-                  className={`px-3.5 py-3${metrics.length % 2 === 1 && i === metrics.length - 1 ? " @max-lg:col-span-2" : ""} ${spanAb(metrics.length, i)}`}
+                  className={`px-3 py-2 sm:px-3.5 sm:py-3${metrics.length % 2 === 1 && i === metrics.length - 1 ? " @max-lg:col-span-2" : ""} ${spanAb(metrics.length, i)}`}
                   style={{ background: surface.glassBackground }}
                 >
                   {/* SYMBOL IN DER WERTZEILE, nicht in der Beschriftungszeile.

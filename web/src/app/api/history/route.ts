@@ -47,7 +47,7 @@ async function __GET(req: Request): Promise<Response> {
   // local midnight (the History view buckets/labels by local day).
   const upstream =
     `${OM.forecast}?latitude=${lat}&longitude=${lon}` +
-    `&daily=${DAILY_VARS}&past_days=${days}&forecast_days=1&timezone=auto`;
+    `&daily=${DAILY_VARS}&past_days=${days - 1}&forecast_days=1&timezone=auto`;
 
   // History is the recent PAST — it barely changes, so a generous cache (15 min)
   // is safe and makes the resilient stale-serve effective during a throttle.

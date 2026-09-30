@@ -8,7 +8,9 @@ import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { wideRange } from "@/lib/i18n-punctuation";
 import { useSevere } from "@/lib/hooks";
-import { fetchOfficialWarnings } from "@/lib/warnings";
+import { useOfficialWarnings } from "@/lib/use-official-warnings";
+import { WarningStatus } from "@/components/weather/WarningStatus";
+import type { WarningResult } from "@/lib/warnings";
 import { severityColor as alertSeverityColor, type WeatherAlert } from "@/lib/alerts";
 import {
   CONVECTIVE_TIERS,
@@ -110,23 +112,13 @@ export function SevereView() {
   const { t, tag, code } = useLocale();
   const { data: sv, loading, error, retry, staleTs } = useSevere(place.latitude, place.longitude);
 
-  // Official government warnings (NWS / Meteoalarm) — best-effort, never blocks.
-  const [warnings, setWarnings] = useState<WeatherAlert[]>([]);
-  // Never fetch for the San-Francisco placeholder — wait for the real place.
-  const deferred = useLocationGate(place.latitude, place.longitude);
-
-  useEffect(() => {
-    if (deferred) return;
-    const ctrl = new AbortController();
-    fetchOfficialWarnings(place, code, ctrl.signal)
-      .then((w) => { if (!ctrl.signal.aborted) setWarnings(w); })
-      .catch(() => { if (!ctrl.signal.aborted) setWarnings([]); });
-    return () => ctrl.abort();
-  }, [place, code]);
+  const warningResult = useOfficialWarnings(place, code);
+  const warningPanel = <Warnings result={warningResult} lang={code} onRetry={warningResult.retry} t={t} tag={tag} />;
 
   if (loading) {
     return (
       <div className="space-y-4 sm:space-y-5">
+        {warningPanel}
         <Skeleton className="h-44 rounded-3xl glass" />
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
           <Skeleton className="h-56 rounded-3xl glass lg:col-span-2" />
@@ -142,7 +134,7 @@ export function SevereView() {
       </div>
     );
   }
-  if (error || !sv) return <ErrorState onRetry={retry} />;
+  if (error || !sv) return <div className="space-y-4">{warningPanel}<ErrorState onRetry={retry} /></div>;
 
   // Dieselbe Schwelle, die das Konvektionsband darueber zeigt oder weglaesst: verlaesst in den
   // naechsten zwoelf Stunden keine Stunde das unterste CAPE-Band, gibt es kein Gewitter - und
@@ -156,6 +148,7 @@ export function SevereView() {
           <StaleBadge ts={staleTs} />
         </div>
       )}
+      {warningPanel}
       <ConvectiveOutlook sv={sv} t={t} tag={tag} units={units} />
 
       {/* ZUGBAHN NUR, WENN ES ETWAS ZU ZIEHEN GIBT.
@@ -180,7 +173,6 @@ export function SevereView() {
 
       <SeverityTimeline sv={sv} t={t} tag={tag} />
 
-      <Warnings warnings={warnings} t={t} tag={tag} />
 
       <Notice tone="warn">{t("sev.disclaimer")}</Notice>
     </div>
@@ -679,7 +671,8 @@ function SeverityTimeline({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
 
 /* -------------------------------- warnings --------------------------------- */
 
-function Warnings({ warnings, t, tag }: { warnings: WeatherAlert[]; t: T; tag: string }) {
+function Warnings({ result, lang, onRetry, t, tag }: { result: WarningResult; lang: string; onRetry: () => void; t: T; tag: string }) {
+  const { warnings } = result;
   const reduce = useReducedMotion();
   return (
     <GlassCard edge="ring">
@@ -697,7 +690,8 @@ function Warnings({ warnings, t, tag }: { warnings: WeatherAlert[]; t: T; tag: s
           </motion.span>
         )}
       </div>
-      {warnings.length === 0 ? (
+      <WarningStatus {...result} lang={lang} onRetry={onRetry} />
+      {warnings.length === 0 && result.status === "ok" ? (
         <div className="mt-3 flex items-center gap-3">
           <IconTile icon={ShieldCheck} color={ACCENTS.good} size="md" />
           <p className="text-sm font-medium text-ink-soft">{t("sev.noWarnings")}</p>

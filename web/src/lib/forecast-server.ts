@@ -782,6 +782,7 @@ export async function getBriefsSparse(
 export interface MarineBrief {
   waterTemp: number | null;
   waveHeight: number | null;
+  wavePeriod?: number | null;
 }
 
 export async function getMarineSparse(
@@ -797,7 +798,7 @@ export async function getMarineSparse(
     const slice = points.slice(i, i + CHUNK);
     const url = applyOpenMeteoKey(
       `${OM.marine}?latitude=${slice.map((p) => p.lat).join(",")}&longitude=${slice.map((p) => p.lon).join(",")}` +
-        `&current=sea_surface_temperature,wave_height&timezone=auto`,
+        `&current=sea_surface_temperature,wave_height,wave_period&timezone=auto`,
     );
     try {
       const res = await ssrFetch(url, { revalidate });
@@ -805,8 +806,8 @@ export async function getMarineSparse(
       const data = (await res.json()) as unknown;
       const arr = Array.isArray(data) ? data : [data];
       for (let k = 0; k < slice.length; k++) {
-        const c = (arr[k] as { current?: { sea_surface_temperature?: number; wave_height?: number } } | undefined)?.current;
-        out.push(c ? { waterTemp: finite(c.sea_surface_temperature), waveHeight: finite(c.wave_height) } : null);
+        const c = (arr[k] as { current?: { sea_surface_temperature?: number; wave_height?: number; wave_period?: number } } | undefined)?.current;
+        out.push(c ? { waterTemp: finite(c.sea_surface_temperature), waveHeight: finite(c.wave_height), wavePeriod: finite(c.wave_period) } : null);
       }
     } catch {
       for (const _ of slice) out.push(null);

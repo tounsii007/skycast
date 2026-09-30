@@ -29,10 +29,10 @@
  * bringt die Route bereits lokalisiert mit (sie bekommt `lang`), also braucht dieses Bauteil
  * ueberhaupt keine Uebersetzungsfunktion.
  */
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import { mergeAlerts, type WeatherAlert as AlertModel } from "@/lib/alerts";
-import { fetchOfficialWarnings } from "@/lib/warnings";
-import { useLocationGate } from "@/lib/location-gate";
+import { useOfficialWarnings } from "@/lib/use-official-warnings";
+import { WarningStatus } from "@/components/weather/WarningStatus";
 import { WeatherAlertBanner, type AlertBannerItem, type AlertTier } from "./WeatherAlertBanner";
 import type { GeoPlace } from "@/lib/types";
 
@@ -71,28 +71,16 @@ function toItems(alerts: AlertModel[]): AlertBannerItem[] {
 }
 
 export function WeatherAlerts({ place, initial, lang, label, tierLabels, moreHref, moreLabel }: Props) {
-  const [official, setOfficial] = useState<AlertModel[]>([]);
-  // Nie fuer den Platzhalterort abrufen — erst wenn der echte Ort feststeht.
-  const deferred = useLocationGate(place.latitude, place.longitude);
-
-  useEffect(() => {
-    if (deferred) return;
-    const ctrl = new AbortController();
-    // `true`: die abgeleiteten Meldungen bringt der Aufrufer schon mit, das Backend braucht
-    // seinen Weg dafuer nicht zu gehen.
-    fetchOfficialWarnings(place, lang, ctrl.signal, true)
-      .then(setOfficial)
-      .catch(() => setOfficial([]));
-    return () => ctrl.abort();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [place.id, place.latitude, place.longitude, lang, deferred]);
+  const warningResult = useOfficialWarnings(place, lang);
+  const official = warningResult.warnings;
 
   const items = useMemo(() => toItems(mergeAlerts(official, initial)), [official, initial]);
 
-  if (items.length === 0) return null;
+  if (items.length === 0) return <WarningStatus {...warningResult} lang={lang} onRetry={warningResult.retry} />;
 
   return (
     <>
+      <WarningStatus {...warningResult} lang={lang} onRetry={warningResult.retry} />
       {/*
         Die Ansage laeuft ueber einen EIGENEN, knappen Live-Bereich, nicht ueber den Kasten.
         Eine ganze Region als `aria-live` zu setzen heisst, bei jedem Neuzeichnen den ganzen
