@@ -445,16 +445,31 @@ export function ProBoard() {
               tip={(i) => {
                 const total = wind.rose.reduce((s, r) => s + r.freq, 0) || 1;
                 return {
-                  label: `${compass(i * 22.5, tag)} · ${t("wind.from")}`,
+                  // Dieselbe Wortstellung wie die Karte darunter und wie der Rest der App; der
+                  // Mittelpunkt dazwischen machte aus Partikel und Richtung zwei Angaben statt
+                  // einer Fuegung.
+                  label: `${t("wind.from")} ${compass(i * 22.5, tag)}`,
                   value: `${fmtSpeed(wind.rose[i].speed, units, tag)} ${spd}`,
                   sub: `${fmtNum(Math.round((wind.rose[i].freq / total) * 100), tag)} %`,
                   accent: windColor(wind.rose[i].speed),
                 };
               }}
             />
+            {/* Richtung und Partikel auf EINER Zeile, in der Wortstellung des Hauses.
+                Gestapelt stand hier die Richtung oben und `wind.from` darunter — zu lesen also
+                „S / aus". Das Partikel ist in 26 der 30 Sprachen eine PRAEPOSITION (aus, from,
+                de, z, с, من) und gehoert davor; in vier (hu felől, fi suunnasta, et suunast,
+                tr yönünden) ist es eine Postposition und gehoert dahinter. Die uebrigen drei
+                Stellen der App — CurrentHero, Metrics und die Sprechblase dieser Rose selbst —
+                schreiben seit jeher `{wind.from} {Richtung}`. Diese Karte war der einzige
+                Ausreisser, und sie wird hier zum Regelfall, statt dass ich eine eigene
+                Stellungsregel erfinde: ob die Hausstellung fuer hu/fi/et/tr richtig ist, ist
+                EINE app-weite Frage fuer Muttersprachler, kein Sonderfall dieser Karte. */}
             <div className="flex-1 text-xs text-ink-dim">
-              <div className="tnum text-3xl font-semibold text-ink">{prevailingDir}</div>
-              <div className="mt-0.5">{t("wind.from")}</div>
+              <div className="leading-tight">
+                {t("wind.from")}{" "}
+                <span className="tnum text-3xl font-semibold text-ink">{prevailingDir}</span>
+              </div>
               <div className="mt-2"><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtSpeed(prevailingSpeed, units, tag)} {spd}</span> {t("pro.lbl.peak")}</div>
             </div>
           </div>

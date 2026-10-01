@@ -248,7 +248,8 @@ export function BarSeries({
           className="pointer-events-none absolute end-0 bottom-0 whitespace-nowrap text-[11px] font-medium leading-none"
           style={{ translate: "0 calc(-100% - 6px)", color: colAt(0, 0) }}
         >
-          <span className="opacity-80">{restLabel} </span>
+          {/* Mittelpunkt wie an der Ruhelinie der Sparkline — siehe die Begruendung dort. */}
+          <span className="opacity-80">{restLabel} · </span>
           <span className="font-semibold tabular-nums">{formatValue(0)}</span>
         </span>
       )}

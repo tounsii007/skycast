@@ -156,16 +156,19 @@ export function WindRose({ rose, colorFor, size = 132, className, label, tip, la
             keine Achsenbeschriftung steht. Ein Traeger in Kartenfarbe nimmt die Ringlinie
             unter der Zahl weg, damit sie nicht durchgestrichen wirkt. */}
         {ringLabel && (() => {
-          // Die Stelle wird ueber dieselbe Polarabbildung wie die Blueten bestimmt — der Text
-          // selbst bleibt dabei AUFRECHT. Ihn mitzudrehen haette die Zahl schraeg gestellt.
-          const [lx, ly] = polar(337.5, maxR);
+          // AUSSERHALB des aeusseren Rings, auf der NNW-Flanke zwischen der Nord- und der
+          // Nordwest-Beschriftung. Innen lag die Zahl auf den Blueten: ein Traeger in
+          // Kartenfarbe half nicht, weil `--color-panel` durchscheinend ist und die Bluete
+          // darunter durchkam (gemessen 01.10.2026, Rose mit langer NNW-Bluete). Eine Bluete
+          // reicht hoechstens bis `maxR`, hier draussen kann keine mehr stoeren — und der Platz
+          // ist frei, weil dort keine Himmelsrichtung steht.
+          //
+          // Der Text bleibt AUFRECHT; ihn mitzudrehen haette die Zahl schraeg gestellt.
+          const [lx, ly] = polar(337.5, maxR + 7);
           return (
-            <g>
-              <rect x={lx - 13} y={ly - 5.5} width={26} height={11} rx={3} fill="var(--color-panel)" />
-              <text x={lx} y={ly + 3} textAnchor="middle" fontSize="8" fontWeight="600" fill="var(--color-ink-dim)">
-                {ringLabel}
-              </text>
-            </g>
+            <text x={lx} y={ly + 3} textAnchor="middle" fontSize="8" fontWeight="600" fill="var(--color-ink-dim)">
+              {ringLabel}
+            </text>
           );
         })()}
 

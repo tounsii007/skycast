@@ -527,13 +527,20 @@ export function Sparkline({
       {/* Die Ruhelinie beschriftet sich selbst: Wort + gleichbleibender Wert, rechtsbuendig auf
           der Linie. Sie tritt an die Stelle der Hoch-/Tief-Marken, die eine Reihe ohne Spanne
           nicht hat. */}
+          {/* Wort und Wert durch den Mittelpunkt getrennt, nicht nur durch ein Leerzeichen.
+              `pro.dd.trendSteady` ist nicht ueberall ein blankes Adverb: pl „bez zmian" und bg
+              „без промяна" sind Praepositionalphrasen, cs „setrvalý stav" ist eine
+              Nominalphrase. Direkt vor eine Zahl gestellt ergaebe das „bez zmian 0 mm" — zwei
+              Bruchstuecke. Mit dem Mittelpunkt bleiben es zwei Angaben nebeneinander, genau wie
+              an seiner urspruenglichen Stelle („Kuehllast · gleichbleibend") und wie an den
+              Hoch-/Tief-Marken („17° · 02:00"). */}
       {restLine && restLabel && formatValue && (
         <span
           aria-hidden="true"
           className="pointer-events-none absolute end-0 whitespace-nowrap text-[11px] font-medium leading-none"
           style={{ top: `${pts[0][1]}px`, translate: "0 calc(-100% - 6px)", color }}
         >
-          <span className="opacity-80">{restLabel} </span>
+          <span className="opacity-80">{restLabel} · </span>
           <span className="font-semibold tabular-nums">{formatValue(values[0])}</span>
         </span>
       )}
