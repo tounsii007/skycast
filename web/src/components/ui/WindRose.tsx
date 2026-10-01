@@ -56,7 +56,10 @@ export function WindRose({ rose, colorFor, size = 132, className, label, tip, la
   const [anchor, setAnchor] = useState<{ x: number; top: number; bottom: number } | null>(null);
   const cx = size / 2;
   const cy = size / 2;
-  const pad = 14; // room for the N/E/S/W labels
+  // Platz fuer die Beschriftungen aussen. Mit 14 px passten nur 9er- und 7er-Schriften; die
+  // sind unter der Hausgrenze (das Board schreibt sonst nirgends kleiner als 9 px, und 7 px
+  // waren auf dem Telefon nicht mehr zu lesen — gemessen 01.10.2026 ueber 14 Breiten).
+  const pad = 17;
   const maxR = size / 2 - pad;
   const maxFreq = Math.max(1, ...rose.map((r) => r.freq));
   const n = rose.length || 16;
@@ -166,7 +169,7 @@ export function WindRose({ rose, colorFor, size = 132, className, label, tip, la
           // Der Text bleibt AUFRECHT; ihn mitzudrehen haette die Zahl schraeg gestellt.
           const [lx, ly] = polar(337.5, maxR + 7);
           return (
-            <text x={lx} y={ly + 3} textAnchor="middle" fontSize="8" fontWeight="600" fill="var(--color-ink-dim)">
+            <text x={lx} y={ly + 3} textAnchor="middle" fontSize="9" fontWeight="600" fill="var(--color-ink-dim)">
               {ringLabel}
             </text>
           );
@@ -176,7 +179,7 @@ export function WindRose({ rose, colorFor, size = 132, className, label, tip, la
         {CARDINAL_AT.map((i) => {
           const [x, y] = polar(i * step, maxR + 8);
           return (
-            <text key={i} x={x} y={y + 3} textAnchor="middle" fontSize="9" fontWeight="600" fill="var(--color-ink-soft)">
+            <text key={i} x={x} y={y + 3.5} textAnchor="middle" fontSize="10" fontWeight="600" fill="var(--color-ink-soft)">
               {cardinals[i]}
             </text>
           );
@@ -184,7 +187,7 @@ export function WindRose({ rose, colorFor, size = 132, className, label, tip, la
         {INTERCARDINAL_AT.map((i) => {
           const [x, y] = polar(i * step, maxR + 7);
           return (
-            <text key={`t${i}`} x={x} y={y + 2.5} textAnchor="middle" fontSize="7" fontWeight="500" fill="var(--color-ink-dim)" opacity={0.75}>
+            <text key={`t${i}`} x={x} y={y + 3} textAnchor="middle" fontSize="9" fontWeight="500" fill="var(--color-ink-dim)" opacity={0.8}>
               {cardinals[i]}
             </text>
           );

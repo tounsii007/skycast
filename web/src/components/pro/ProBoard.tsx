@@ -257,7 +257,7 @@ export function ProBoard() {
           die Zahlen, und die Kurve beschriftet Tief und Hoch selbst (Sparkline-Vorgabe) — die
           doppelte Fusszeile entfaellt. */}
       <motion.div variants={card} className="sm:col-span-2 lg:col-span-3">
-        <GlassCard className="group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
+        <GlassCard className="@container group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.temp6.title")}</CardLabel>
             <IconTile icon={Thermometer} color={ACCENTS.warn} size="sm" />
@@ -321,7 +321,7 @@ export function ProBoard() {
 
       {/* Renewable summary */}
       <motion.div variants={card}>
-        <GlassCard strong className="group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
+        <GlassCard strong className="@container group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <CardLabel>{t("pro.sec.renewable")}</CardLabel>
           {/* Modern dual 24h generation profile: solar (amber, filled area) and
               wind (cyan line) overlaid — each scaled to its own range so the
@@ -371,11 +371,11 @@ export function ProBoard() {
           <div className="mt-auto flex gap-2 pt-3">
             <div className="metric-tile flex-1 p-3 text-center">
               <div className="text-lg font-semibold text-mod">{fmtNum(solar.kWhPerKWp, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })}</div>
-              <div className="text-xs text-ink-dim">{t("pro.renewable.solar")}</div>
+              <div className="text-xs text-ink-dim hyphens-auto [overflow-wrap:break-word]">{t("pro.renewable.solar")}</div>
             </div>
             <div className="metric-tile flex-1 p-3 text-center">
               <div className="text-lg font-semibold text-brand">{fmtNum(Math.round(wind.avgCF24h * 100), tag)}%</div>
-              <div className="text-xs text-ink-dim">{t("pro.renewable.wind")}</div>
+              <div className="text-xs text-ink-dim hyphens-auto [overflow-wrap:break-word]">{t("pro.renewable.wind")}</div>
             </div>
           </div>
         </GlassCard>
@@ -383,7 +383,7 @@ export function ProBoard() {
 
       {/* Solar */}
       <motion.div variants={card}>
-        <GlassCard className="group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
+        <GlassCard className="@container group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.solar")}</CardLabel>
             <IconTile icon={Sun} color={ACCENTS.mod} size="sm" />
@@ -406,7 +406,7 @@ export function ProBoard() {
 
       {/* Wind energy */}
       <motion.div variants={card}>
-        <GlassCard className="group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
+        <GlassCard className="@container group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.wind")}</CardLabel>
             <IconTile icon={Wind} color={BRAND} size="sm" />
@@ -429,12 +429,20 @@ export function ProBoard() {
       {/* Wind direction — a 24h wind rose. Petal length = how often the wind blew
           from each sector; petal colour = mean speed. A NEW directional viz. */}
       <motion.div variants={card}>
-        <GlassCard className="group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
+        <GlassCard className="@container group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
             <CardLabel>{t("m.wind")}</CardLabel>
             <IconTile icon={Compass} color={ACCENTS.cold} size="sm" />
           </div>
-          <div className="mt-2 flex flex-1 items-center gap-3">
+          {/* Stapelt sich, solange die KARTE schmaler als 20rem ist — nach ihrer eigenen Breite,
+              nicht nach dem Viewport. Das ist hier der Unterschied: die Karten sind nicht auf
+              dem Telefon am schmalsten, sondern bei genau 1024 px, wo `lg:` auf drei Spalten
+              schaltet, der Viewport aber der kleinste der dreispaltigen ist (ueber 14 Breiten
+              gemessen: 263 px dort gegen 417 px bei 834 px und 403 px bei 1440 px). Eine
+              Rundanzeige von 104 px liess dort 140 px fuer die Treiber, und „Luftfeuchtigkeit"
+              verlor 41 px an die Auslassungspunkte. Ein Viewport-Breakpoint kann das nicht
+              ausdruecken, ohne die Aussage zu verdrehen — `lg:` hiesse hier „schmal". */}
+          <div className="mt-2 flex flex-1 flex-col items-stretch gap-3 @[20rem]:flex-row @[20rem]:items-center">
             <WindRose
               rose={wind.rose}
               colorFor={windColor}
@@ -482,7 +490,7 @@ export function ProBoard() {
 
       {/* Degree days (energy demand) */}
       <motion.div variants={card}>
-        <GlassCard className="group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
+        <GlassCard className="@container group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.degreeDays")}</CardLabel>
             <IconTile icon={Thermometer} color={ACCENTS.warn} size="sm" />
@@ -543,7 +551,7 @@ export function ProBoard() {
 
       {/* Aviation */}
       <motion.div variants={card}>
-        <GlassCard className="group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
+        <GlassCard className="@container group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.aviation")}</CardLabel>
             <IconTile icon={Plane} color={BRAND} size="sm" />
@@ -563,7 +571,7 @@ export function ProBoard() {
                 des Boards traegt sie (Nabenwind, Boeen, Rosenspitze) — ausgerechnet die
                 Flugwetterkarte, auf der eine Knotenangabe mit einer km/h-Angabe verwechselt
                 werden KANN, liess sie weg. */}
-            <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtSpeed(aviation.windSpeed, units, tag)} {spd} {compass(aviation.windDir, tag)}</div>{t("pro.aviation.wind")}</div>
+            <div><div className="font-semibold text-ink-soft tnum"><span className="whitespace-nowrap">{fmtSpeed(aviation.windSpeed, units, tag)} {spd}</span> {compass(aviation.windDir, tag)}</div>{t("pro.aviation.wind")}</div>
             {/* Untergrenze STATT Bewoelkung. Die Flugkategorie ist die schlechtere aus
                 Untergrenze und Sicht; die Karte nannte nur die Sicht und daneben die
                 Gesamtbewoelkung in Prozent. Genau die lud zum Fehlschluss ein: am 30.09.2026
@@ -592,7 +600,7 @@ export function ProBoard() {
 
       {/* Storm risk */}
       <motion.div variants={card}>
-        <GlassCard className="group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
+        <GlassCard className="@container group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between gap-2">
             <CardLabel>{t("pro.sec.storm")}</CardLabel>
             <div className="flex shrink-0 items-center gap-2">
@@ -625,19 +633,34 @@ export function ProBoard() {
 
       {/* Fire weather */}
       <motion.div variants={card}>
-        <GlassCard className="group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
+        <GlassCard className="@container group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.fire")}</CardLabel>
             <IconTile icon={Flame} color={fire.color} size="sm" />
           </div>
-          <div className="mt-2 flex flex-1 items-center gap-3">
+          {/* Stapelt sich, solange die KARTE schmaler als 20rem ist — nach ihrer eigenen Breite,
+              nicht nach dem Viewport. Das ist hier der Unterschied: die Karten sind nicht auf
+              dem Telefon am schmalsten, sondern bei genau 1024 px, wo `lg:` auf drei Spalten
+              schaltet, der Viewport aber der kleinste der dreispaltigen ist (ueber 14 Breiten
+              gemessen: 263 px dort gegen 417 px bei 834 px und 403 px bei 1440 px). Eine
+              Rundanzeige von 104 px liess dort 140 px fuer die Treiber, und „Luftfeuchtigkeit"
+              verlor 41 px an die Auslassungspunkte. Ein Viewport-Breakpoint kann das nicht
+              ausdruecken, ohne die Aussage zu verdrehen — `lg:` hiesse hier „schmal". */}
+          <div className="mt-2 flex flex-1 flex-col items-stretch gap-3 @[20rem]:flex-row @[20rem]:items-center">
             <Gauge ticks={4} range={["0", fmtNum(100, tag)]} value={fire.risk} max={100} color={fire.color} size={104} label={fmtNum(fire.risk, tag)} sublabel={t(fire.categoryKey)} name={t("pro.sec.fire")} />
             {/* Die drei Treiber als BALKEN auf einer gemeinsamen Skala, mit ihrem Rohwert
                 daneben. Vorher standen hier drei Zahlen in drei Einheiten (56 %, 4 km/h,
                 14,4 mm) — daraus liest niemand ab, welche von ihnen den Gesamtwert treibt,
                 und genau das ist bei einem zusammengesetzten Index die Frage. Die Teilwerte
                 kommen aus derselben Rechnung wie die Rundanzeige. */}
-            <div className="flex-1 space-y-2">
+            {/* `min-w-0`: ein Flex-Kind schrumpft ohne das nicht unter seinen Inhalt
+                (min-width: auto ist die Vorgabe), und die Werte hier tragen `whitespace-nowrap`.
+                Bei 1024 px — dort schaltet lg: auf drei Spalten, die Karte ist also an ihrer
+                SCHMALSTEN — schob der Block sich 19 px ueber die Kartenkante und wurde von deren
+                overflow-hidden hart abgeschnitten: „12 kr…", „Regen 48…". Mit min-w-0 kuerzt
+                stattdessen die Beschriftung mit Auslassungspunkten, und der Wert bleibt ganz —
+                genau die Rangfolge, die DriverBar schon vorsieht. */}
+            <div className="min-w-0 flex-1 space-y-2">
               <DriverBar label={t("chart.temp")} share={fire.drivers.temp} value={fmtTemp(fire.tempNow, units, true, tag)} color={fire.color} />
               <DriverBar label={t("pro.lbl.humidity")} share={fire.drivers.rh} value={`${fmtNum(Math.round(fire.rh), tag)} %`} color={fire.color} />
               <DriverBar label={t("pro.lbl.gusts")} share={fire.drivers.wind} value={`${fmtSpeed(fire.gust, units, tag)} ${spd}`} color={fire.color} />
@@ -664,7 +687,7 @@ export function ProBoard() {
           Breite ohnehin mehr zeigt als in einem Drittel. Unter lg gibt es kein Loch (zwei bzw.
           eine Spalte), dort bleibt der gestapelte Aufbau. */}
       <motion.div variants={card} className="lg:col-span-3">
-        <GlassCard className="group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
+        <GlassCard className="@container group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.fog")}</CardLabel>
             <IconTile icon={CloudFog} color={fog.color} size="sm" />
@@ -672,7 +695,7 @@ export function ProBoard() {
           <div className="mt-2 flex min-h-0 flex-1 flex-col gap-3 lg:flex-row lg:items-stretch lg:gap-6">
             <div className="flex items-center gap-3 lg:w-[300px] lg:shrink-0">
               <Gauge ticks={4} range={["0", fmtNum(100, tag)]} value={fog.risk} max={100} color={fog.color} size={104} label={fmtNum(fog.risk, tag)} sublabel={t(fog.categoryKey)} name={t("pro.sec.fog")} />
-              <div className="flex-1 space-y-1.5 text-xs text-ink-dim">
+              <div className="min-w-0 flex-1 space-y-1.5 text-xs text-ink-dim">
                 <div><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(fog.spread, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })}°</span> {t("pro.fog.spread")}</div>
                 <div><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(fog.rh), tag)}%</span> {t("pro.lbl.humidity")}</div>
                 {/* "--" means no fog onset in the window — show a real state, not a dash. */}
@@ -702,12 +725,20 @@ export function ProBoard() {
           verdicts for hobby gardeners: a soil-moisture gauge + five decision
           chips (water / frost / mow / sow / fungus) + a 24h soil-moisture curve. */}
       <motion.div variants={card}>
-        <GlassCard className="group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
+        <GlassCard className="@container group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.garden")}</CardLabel>
             <IconTile icon={Leaf} color={ACCENTS.good} size="sm" />
           </div>
-          <div className="mt-2 flex items-center gap-3">
+          {/* Stapelt sich, solange die KARTE schmaler als 20rem ist — nach ihrer eigenen Breite,
+              nicht nach dem Viewport. Das ist hier der Unterschied: die Karten sind nicht auf
+              dem Telefon am schmalsten, sondern bei genau 1024 px, wo `lg:` auf drei Spalten
+              schaltet, der Viewport aber der kleinste der dreispaltigen ist (ueber 14 Breiten
+              gemessen: 263 px dort gegen 417 px bei 834 px und 403 px bei 1440 px). Eine
+              Rundanzeige von 104 px liess dort 140 px fuer die Treiber, und „Luftfeuchtigkeit"
+              verlor 41 px an die Auslassungspunkte. Ein Viewport-Breakpoint kann das nicht
+              ausdruecken, ohne die Aussage zu verdrehen — `lg:` hiesse hier „schmal". */}
+          <div className="mt-2 flex flex-col items-stretch gap-3 @[20rem]:flex-row @[20rem]:items-center">
             <Gauge
               ticks={4}
               range={["0", fmtNum(100, tag)]}
@@ -719,13 +750,13 @@ export function ProBoard() {
               sublabel={garden.soilAvailable ? t(garden.soilMoistureBandKey) : t("pro.garden.soilMoisture")}
               name={t("pro.garden.soilMoisture")}
             />
-            <div className="flex-1 space-y-1.5 text-xs text-ink-dim">
+            <div className="min-w-0 flex-1 space-y-1.5 text-xs text-ink-dim">
               <div><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{garden.soilAvailable ? fmtTemp(garden.soilTemp, units, true, tag) : "—"}</span> {t("pro.garden.soilTemp")}</div>
               <div><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(garden.rainNext24h, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} mm</span> {t("pro.garden.rain24h")}</div>
               <div><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(garden.humidityNow), tag)}%</span> {t("pro.lbl.humidity")}</div>
             </div>
           </div>
-          <div className="mt-3 grid grid-cols-2 gap-2">
+          <div className="mt-3 grid grid-cols-1 gap-2 @[20rem]:grid-cols-2">
             <VerdictChip icon={Droplets} label={t("pro.garden.water")} value={gWater.text} color={gWater.color} />
             {/* Frost chip: the overnight low IS the verdict — the FROST label + the
                 green/red colour carry the risk, so the value stays a compact number
@@ -733,7 +764,7 @@ export function ProBoard() {
             <VerdictChip icon={Snowflake} label={t("pro.garden.frost")} value={fmtTemp(agri.minTonight, units, true, tag)} color={agri.frostRisk ? BAND.bad : BAND.good} />
             <VerdictChip icon={Scissors} label={t("pro.garden.mow")} value={garden.mowOk ? t("pro.garden.mowYes") : t("pro.garden.mowNo")} color={garden.mowOk ? BAND.good : BAND.warn} />
             <VerdictChip icon={Sprout} label={t("pro.garden.sow")} value={garden.sowOk ? t("pro.garden.sowYes") : t("pro.garden.sowNo")} color={garden.sowOk ? BAND.good : BAND.info} />
-            <div className="col-span-2">
+            <div className="@[20rem]:col-span-2">
               <VerdictChip icon={Bug} label={t("pro.garden.fungus")} value={gFungus.text} color={gFungus.color} />
             </div>
           </div>
@@ -748,7 +779,7 @@ export function ProBoard() {
 
       {/* Agriculture */}
       <motion.div variants={card}>
-        <GlassCard className="group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
+        <GlassCard className="@container group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.agri")}</CardLabel>
             <IconTile icon={Sprout} color={ACCENTS.good} size="sm" />
@@ -783,14 +814,22 @@ export function ProBoard() {
 
       {/* Crop VPD */}
       <motion.div variants={card}>
-        <GlassCard className="group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
+        <GlassCard className="@container group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.vpd")}</CardLabel>
             <IconTile icon={Droplets} color={vpd.color} size="sm" />
           </div>
-          <div className="mt-2 flex items-center gap-3">
+          {/* Stapelt sich, solange die KARTE schmaler als 20rem ist — nach ihrer eigenen Breite,
+              nicht nach dem Viewport. Das ist hier der Unterschied: die Karten sind nicht auf
+              dem Telefon am schmalsten, sondern bei genau 1024 px, wo `lg:` auf drei Spalten
+              schaltet, der Viewport aber der kleinste der dreispaltigen ist (ueber 14 Breiten
+              gemessen: 263 px dort gegen 417 px bei 834 px und 403 px bei 1440 px). Eine
+              Rundanzeige von 104 px liess dort 140 px fuer die Treiber, und „Luftfeuchtigkeit"
+              verlor 41 px an die Auslassungspunkte. Ein Viewport-Breakpoint kann das nicht
+              ausdruecken, ohne die Aussage zu verdrehen — `lg:` hiesse hier „schmal". */}
+          <div className="mt-2 flex flex-col items-stretch gap-3 @[20rem]:flex-row @[20rem]:items-center">
             <Gauge ticks={5} range={["0", fmtNum(2.5, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })]} value={vpd.now} max={2.5} color={vpd.color} size={104} label={fmtNum(vpd.now, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} sublabel={t(vpd.bandKey)} name={t("pro.sec.vpd")} />
-            <div className="flex-1 space-y-1.5 text-xs text-ink-dim">
+            <div className="min-w-0 flex-1 space-y-1.5 text-xs text-ink-dim">
               <div><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(vpd.hoursOptimal, tag)} h</span> {t("pro.vpd.inRange")}</div>
               <div><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(vpd.peak, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} kPa</span> {t("pro.lbl.peakToday")}</div>
             </div>
@@ -804,14 +843,22 @@ export function ProBoard() {
 
       {/* UV & sun exposure */}
       <motion.div variants={card}>
-        <GlassCard className="group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
+        <GlassCard className="@container group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.sec.uv")}</CardLabel>
             <IconTile icon={SunMedium} color={uv.color} size="sm" />
           </div>
-          <div className="mt-2 flex items-center gap-3">
+          {/* Stapelt sich, solange die KARTE schmaler als 20rem ist — nach ihrer eigenen Breite,
+              nicht nach dem Viewport. Das ist hier der Unterschied: die Karten sind nicht auf
+              dem Telefon am schmalsten, sondern bei genau 1024 px, wo `lg:` auf drei Spalten
+              schaltet, der Viewport aber der kleinste der dreispaltigen ist (ueber 14 Breiten
+              gemessen: 263 px dort gegen 417 px bei 834 px und 403 px bei 1440 px). Eine
+              Rundanzeige von 104 px liess dort 140 px fuer die Treiber, und „Luftfeuchtigkeit"
+              verlor 41 px an die Auslassungspunkte. Ein Viewport-Breakpoint kann das nicht
+              ausdruecken, ohne die Aussage zu verdrehen — `lg:` hiesse hier „schmal". */}
+          <div className="mt-2 flex flex-col items-stretch gap-3 @[20rem]:flex-row @[20rem]:items-center">
             <Gauge ticks={6} range={["0", fmtNum(12, tag)]} value={uv.now} max={12} color={uv.color} size={104} label={fmtNum(Math.round(uv.now), tag)} sublabel={t(uv.bandKey)} name={t("pro.sec.uv")} />
-            <div className="flex-1 space-y-1.5 text-xs text-ink-dim">
+            <div className="min-w-0 flex-1 space-y-1.5 text-xs text-ink-dim">
               {/* Burn time only makes sense in daylight — at night the badge
                   below ("After dark") carries the state instead of a bare dash. */}
               {uv.isDay && (
@@ -839,7 +886,7 @@ export function ProBoard() {
       {/* Precipitation window — when rain is likely over the next 24h. A NEW
           visualization type: hourly probability bars (intensity-ramped blue). */}
       <motion.div variants={card}>
-        <GlassCard className="group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
+        <GlassCard className="@container group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
             <CardLabel>{t("chart.precip")}</CardLabel>
             <IconTile icon={CloudRain} color={BRAND} size="sm" />
@@ -886,7 +933,7 @@ export function ProBoard() {
         // sich dafuer quer — Hoehe und Fusszahlen links, der Seegang-Verlauf daneben, der auf
         // der vollen Breite ohnehin mehr zeigt als in einem Drittel.
         <motion.div variants={card} className="lg:col-span-3">
-          <GlassCard className="group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
+          <GlassCard className="@container group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
             <div className="flex items-center justify-between">
               <CardLabel>{t("pro.sec.marine")}</CardLabel>
               <IconTile icon={Waves} color={ACCENTS.cold} size="sm" />
