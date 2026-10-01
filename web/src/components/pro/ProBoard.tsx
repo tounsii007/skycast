@@ -1,9 +1,10 @@
 "use client";
 
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { m as motion } from "framer-motion";
 import {
   Bug,
+  ChevronDown,
   CloudFog,
   CloudLightning,
   CloudRain,
@@ -45,6 +46,8 @@ import { AdRectangle } from "@/components/ads";
 import { BRAND, ACCENTS, tint } from "@/lib/colors";
 import { cn } from "@/lib/cn";
 import { useLocationGate } from "@/lib/location-gate";
+import { useSmallViewport } from "@/lib/use-small-viewport";
+import { SECTION_DEFAULT, SECTION_KEY, mergeStoredSections, sectionIsOpen } from "./pro-sections";
 
 // Aviation flight categories are international ICAO/FAA abbreviations (VFR,
 // MVFR, IFR, LIFR) — not translated, but their color comes from the shared ramp.
@@ -113,6 +116,43 @@ export function ProBoard() {
   const [error, setError] = useState(false);
   const [staleTs, setStaleTs] = useState<number | null>(null);
   const [nonce, setNonce] = useState(0);
+
+  // Einklappbare Gruppen — nur auf dem Telefon. `useSmallViewport` antwortet auf dem Server und
+  // durch die Hydration hindurch `false`; das ist hier gefahrlos, weil das Board server-seitig
+  // ohnehin nur Platzhalter zeichnet (geolocation-gated) und es keine Auslieferung gibt, die
+  // nach der Hydration zusammenfallen koennte.
+  const small = useSmallViewport();
+  // Die Wahl ueberdauert den Besuch: wer auf dem Profi-Board regelmaessig nach dem Flugwetter
+  // sieht, klappt es EINMAL auf.
+  //
+  // Gelesen wird beim ANLEGEN des Zustands, nicht in einem Effekt. Das ist hier gefahrlos,
+  // obwohl `localStorage` auf dem Server fehlt: solange die Daten nicht da sind, zeichnet das
+  // Board nur Platzhalter und kehrt vorher zurueck — der Wert beruehrt also nichts, was
+  // hydriert wird. Ein Effekt mit `setState` waere das Gegenteil von gefahrlos: er zeichnet
+  // erst die Vorgabe und raeumt sie dann weg (und `react-hooks/set-state-in-effect` verbietet
+  // ihn zu Recht).
+  const [openSections, setOpenSections] = useState<Record<string, boolean>>(() => {
+    try {
+      if (typeof localStorage === "undefined") return SECTION_DEFAULT;
+      const raw = localStorage.getItem(SECTION_KEY);
+      return raw ? mergeStoredSections(SECTION_DEFAULT, JSON.parse(raw)) : SECTION_DEFAULT;
+    } catch {
+      /* privates Fenster, gesperrter Speicher, kaputtes JSON — die Vorgabe traegt */
+      return SECTION_DEFAULT;
+    }
+  });
+  const toggleSection = (id: string) =>
+    setOpenSections((vorher) => {
+      const naechste = { ...vorher, [id]: !vorher[id] };
+      try {
+        localStorage.setItem(SECTION_KEY, JSON.stringify(naechste));
+      } catch {
+        /* nicht speichern zu koennen darf das Aufklappen nicht verhindern */
+      }
+      return naechste;
+    });
+  /** Ab `sm` ist jede Gruppe offen und ihr Kopf kein Schalter (siehe pro-sections). */
+  const sectionOpen = (id: string) => sectionIsOpen(id, openSections, small);
 
   // Never fetch for the San-Francisco placeholder — wait for the real place.
 
@@ -245,7 +285,7 @@ export function ProBoard() {
         variants={container}
         initial="hidden"
         animate="show"
-        className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+        className="flex flex-col gap-4"
       >
       {/* Die naechsten sechs Stunden — eine Temperaturkurve ueber die volle Breite, darunter die
           sechs Stunden als Achsenkacheln.
@@ -256,7 +296,7 @@ export function ProBoard() {
           nebeneinander keine Linie ergeben. Jetzt traegt die Kurve die Form, die Kacheln tragen
           die Zahlen, und die Kurve beschriftet Tief und Hoch selbst (Sparkline-Vorgabe) — die
           doppelte Fusszeile entfaellt. */}
-      <motion.div variants={card} className="sm:col-span-2 lg:col-span-3">
+      <motion.div variants={card}>
         <GlassCard className="@container group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.temp6.title")}</CardLabel>
@@ -317,12 +357,12 @@ export function ProBoard() {
         </GlassCard>
       </motion.div>
 
-      <SectionHeader label={t("pro.grp.energy")} tone={ACCENTS.mod} />
+      <Section id="energy" label={t("pro.grp.energy")} tone={ACCENTS.mod} open={sectionOpen("energy")} collapsible={small} onToggle={() => toggleSection("energy")}>
 
       {/* Renewable summary */}
       <motion.div variants={card}>
         <GlassCard strong className="@container group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
-          <CardLabel>{t("pro.sec.renewable")}</CardLabel>
+          <CardLabel as="h3">{t("pro.sec.renewable")}</CardLabel>
           {/* Modern dual 24h generation profile: solar (amber, filled area) and
               wind (cyan line) overlaid — each scaled to its own range so the
               SHAPE/timing of both renewables reads at a glance. */}
@@ -385,7 +425,7 @@ export function ProBoard() {
       <motion.div variants={card}>
         <GlassCard className="@container group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
-            <CardLabel>{t("pro.sec.solar")}</CardLabel>
+            <CardLabel as="h3">{t("pro.sec.solar")}</CardLabel>
             <IconTile icon={Sun} color={ACCENTS.mod} size="sm" />
           </div>
           <div className="mt-3 flex items-end gap-2">
@@ -408,7 +448,7 @@ export function ProBoard() {
       <motion.div variants={card}>
         <GlassCard className="@container group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
-            <CardLabel>{t("pro.sec.wind")}</CardLabel>
+            <CardLabel as="h3">{t("pro.sec.wind")}</CardLabel>
             <IconTile icon={Wind} color={BRAND} size="sm" />
           </div>
           <div className="mt-3 flex items-end gap-2">
@@ -431,7 +471,7 @@ export function ProBoard() {
       <motion.div variants={card}>
         <GlassCard className="@container group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
-            <CardLabel>{t("m.wind")}</CardLabel>
+            <CardLabel as="h3">{t("m.wind")}</CardLabel>
             <IconTile icon={Compass} color={ACCENTS.cold} size="sm" />
           </div>
           {/* Stapelt sich, solange die KARTE schmaler als 20rem ist — nach ihrer eigenen Breite,
@@ -492,7 +532,7 @@ export function ProBoard() {
       <motion.div variants={card}>
         <GlassCard className="@container group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
-            <CardLabel>{t("pro.sec.degreeDays")}</CardLabel>
+            <CardLabel as="h3">{t("pro.sec.degreeDays")}</CardLabel>
             <IconTile icon={Thermometer} color={ACCENTS.warn} size="sm" />
           </div>
           {/* Heiz- und Kuehlgradtage schliessen einander aus: an einem Tag ist genau EINER von
@@ -547,13 +587,15 @@ export function ProBoard() {
           nichts, wenn Ads aus sind → nie eine leere Kachel. */}
       <AdRectangle visibilityClassName="block" className="!my-0 h-full w-full max-w-none" />
 
-      <SectionHeader label={t("pro.grp.hazards")} tone={ACCENTS.bad} />
+      </Section>
+
+      <Section id="hazards" label={t("pro.grp.hazards")} tone={ACCENTS.bad} open={sectionOpen("hazards")} collapsible={small} onToggle={() => toggleSection("hazards")}>
 
       {/* Aviation */}
       <motion.div variants={card}>
         <GlassCard className="@container group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
-            <CardLabel>{t("pro.sec.aviation")}</CardLabel>
+            <CardLabel as="h3">{t("pro.sec.aviation")}</CardLabel>
             <IconTile icon={Plane} color={BRAND} size="sm" />
           </div>
           {/* Die Flugkategorie als LEITER statt als einzelner Farbchip. Der Chip nannte die
@@ -602,7 +644,7 @@ export function ProBoard() {
       <motion.div variants={card}>
         <GlassCard className="@container group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between gap-2">
-            <CardLabel>{t("pro.sec.storm")}</CardLabel>
+            <CardLabel as="h3">{t("pro.sec.storm")}</CardLabel>
             <div className="flex shrink-0 items-center gap-2">
               {/* Tier badge lives in the header (not the value row) so a 4-digit
                   CAPE + a long localized tier word can never collide. */}
@@ -635,7 +677,7 @@ export function ProBoard() {
       <motion.div variants={card}>
         <GlassCard className="@container group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
-            <CardLabel>{t("pro.sec.fire")}</CardLabel>
+            <CardLabel as="h3">{t("pro.sec.fire")}</CardLabel>
             <IconTile icon={Flame} color={fire.color} size="sm" />
           </div>
           {/* Stapelt sich, solange die KARTE schmaler als 20rem ist — nach ihrer eigenen Breite,
@@ -689,7 +731,7 @@ export function ProBoard() {
       <motion.div variants={card} className="lg:col-span-3">
         <GlassCard className="@container group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
-            <CardLabel>{t("pro.sec.fog")}</CardLabel>
+            <CardLabel as="h3">{t("pro.sec.fog")}</CardLabel>
             <IconTile icon={CloudFog} color={fog.color} size="sm" />
           </div>
           <div className="mt-2 flex min-h-0 flex-1 flex-col gap-3 lg:flex-row lg:items-stretch lg:gap-6">
@@ -719,7 +761,9 @@ export function ProBoard() {
         </GlassCard>
       </motion.div>
 
-      <SectionHeader label={t("pro.grp.garden")} tone={ACCENTS.good} />
+      </Section>
+
+      <Section id="garden" label={t("pro.grp.garden")} tone={ACCENTS.good} open={sectionOpen("garden")} collapsible={small} onToggle={() => toggleSection("garden")}>
 
       {/* Garden & watering — the agri fields reframed as plain "should I …?"
           verdicts for hobby gardeners: a soil-moisture gauge + five decision
@@ -727,7 +771,7 @@ export function ProBoard() {
       <motion.div variants={card}>
         <GlassCard className="@container group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
-            <CardLabel>{t("pro.sec.garden")}</CardLabel>
+            <CardLabel as="h3">{t("pro.sec.garden")}</CardLabel>
             <IconTile icon={Leaf} color={ACCENTS.good} size="sm" />
           </div>
           {/* Stapelt sich, solange die KARTE schmaler als 20rem ist — nach ihrer eigenen Breite,
@@ -781,7 +825,7 @@ export function ProBoard() {
       <motion.div variants={card}>
         <GlassCard className="@container group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
-            <CardLabel>{t("pro.sec.agri")}</CardLabel>
+            <CardLabel as="h3">{t("pro.sec.agri")}</CardLabel>
             <IconTile icon={Sprout} color={ACCENTS.good} size="sm" />
           </div>
           {/* ET₀ als Hero-Wert. Die Karte hatte als einzige der Sektion keinen — drei gleich
@@ -816,7 +860,7 @@ export function ProBoard() {
       <motion.div variants={card}>
         <GlassCard className="@container group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
-            <CardLabel>{t("pro.sec.vpd")}</CardLabel>
+            <CardLabel as="h3">{t("pro.sec.vpd")}</CardLabel>
             <IconTile icon={Droplets} color={vpd.color} size="sm" />
           </div>
           {/* Stapelt sich, solange die KARTE schmaler als 20rem ist — nach ihrer eigenen Breite,
@@ -839,13 +883,15 @@ export function ProBoard() {
         </GlassCard>
       </motion.div>
 
-      <SectionHeader label={t("pro.grp.sky")} tone={BRAND} />
+      </Section>
+
+      <Section id="sky" label={t("pro.grp.sky")} tone={BRAND} open={sectionOpen("sky")} collapsible={small} onToggle={() => toggleSection("sky")}>
 
       {/* UV & sun exposure */}
       <motion.div variants={card}>
         <GlassCard className="@container group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
-            <CardLabel>{t("pro.sec.uv")}</CardLabel>
+            <CardLabel as="h3">{t("pro.sec.uv")}</CardLabel>
             <IconTile icon={SunMedium} color={uv.color} size="sm" />
           </div>
           {/* Stapelt sich, solange die KARTE schmaler als 20rem ist — nach ihrer eigenen Breite,
@@ -888,7 +934,7 @@ export function ProBoard() {
       <motion.div variants={card}>
         <GlassCard className="@container group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
-            <CardLabel>{t("chart.precip")}</CardLabel>
+            <CardLabel as="h3">{t("chart.precip")}</CardLabel>
             <IconTile icon={CloudRain} color={BRAND} size="sm" />
           </div>
           <div className="mt-3 flex items-end gap-2">
@@ -921,21 +967,23 @@ export function ProBoard() {
           Niederschlag-Sektion (2 Karten → auf 3 Spalten bleibt eine Zelle frei). */}
       <AdRectangle visibilityClassName="block" className="!my-0 h-full w-full max-w-none" />
 
-      {marine.available && <SectionHeader label={t("pro.sec.marine")} tone={ACCENTS.cold} />}
+      </Section>
+
+      {marine.available && (
+        <Section id="marine" label={t("pro.sec.marine")} tone={ACCENTS.cold} open={sectionOpen("marine")} collapsible={small} onToggle={() => toggleSection("marine")}>
 
       {/* Marine — coastal only. Inland the card is omitted entirely rather than
           shown as a dead "no marine data" placeholder taking a full grid cell. */}
-      {marine.available && (
-        // Die EINZIGE Karte ihrer Sektion — und damit auf drei Spalten allein in der Zeile, mit
+      {/* Die EINZIGE Karte ihrer Sektion — und damit auf drei Spalten allein in der Zeile, mit
         // zwei leeren Zellen daneben. Dasselbe Loch wie beim Nebelrisiko, nur sieht man es
-        // ausschliesslich an der Kueste; eine Abnahme im Binnenland zeigt die Sektion gar nicht.
-        // Gemessen 30.09.2026 an Lissabon. Dieselbe Loesung: die Karte fuellt die Zeile und legt
-        // sich dafuer quer — Hoehe und Fusszahlen links, der Seegang-Verlauf daneben, der auf
-        // der vollen Breite ohnehin mehr zeigt als in einem Drittel.
+          ausschliesslich an der Kueste; eine Abnahme im Binnenland zeigt die Sektion gar nicht.
+          Gemessen 30.09.2026 an Lissabon. Dieselbe Loesung: die Karte fuellt die Zeile und legt
+          sich dafuer quer — Hoehe und Fusszahlen links, der Seegang-Verlauf daneben, der auf
+          der vollen Breite ohnehin mehr zeigt als in einem Drittel. */}
         <motion.div variants={card} className="lg:col-span-3">
           <GlassCard className="@container group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
             <div className="flex items-center justify-between">
-              <CardLabel>{t("pro.sec.marine")}</CardLabel>
+              <CardLabel as="h3">{t("pro.sec.marine")}</CardLabel>
               <IconTile icon={Waves} color={ACCENTS.cold} size="sm" />
             </div>
             <div className="mt-2 flex min-h-0 flex-1 flex-col gap-3 lg:flex-row lg:items-stretch lg:gap-6">
@@ -977,6 +1025,7 @@ export function ProBoard() {
             </div>
           </GlassCard>
         </motion.div>
+        </Section>
       )}
     </motion.div>
     </>
@@ -1019,9 +1068,46 @@ function PeakNote({
   return <p className="sr-only">{`${label}: ${peakWord} ${format(values[i])} ${times[i]}`}</p>;
 }
 
-function SectionHeader({ label, tone }: { label: string; tone: string }) {
-  return (
-    <motion.div variants={card} className="col-span-full mt-4 flex items-center gap-2.5 first:mt-0">
+/**
+ * Eine Themengruppe des Boards — Kopfzeile plus eigenes Raster.
+ *
+ * AUF DEM TELEFON EINKLAPPBAR. Das Board sind sechzehn Fachkarten; einspaltig untereinander
+ * ergibt das einen sehr langen Lauf, und wer wegen EINES Fachs gekommen ist — Solarertrag,
+ * Flugwetter, Garten — scrollt an allem anderen vorbei. Eingeklappt steht statt der Gruppe
+ * ihre Zeile, und der Leser springt in zwei Bewegungen dorthin, wo er hinwollte.
+ *
+ * Ab `sm` (zwei Spalten) bleibt alles offen und der Kopf ist kein Schalter: dort ist der Lauf
+ * halb so lang, und eine Schaltflaeche, die nichts tut, waere schlimmer als keine.
+ *
+ * KEIN neuer Uebersetzungsschluessel: der zugaengliche Name des Schalters IST die
+ * Gruppenbezeichnung, und den Zustand traegt `aria-expanded` — das spricht jede Assistenz in
+ * ihrer eigenen Sprache aus.
+ *
+ * Der Kopf ist jetzt eine `h2`; die Karten darunter ruecken deshalb auf `h3`. Vorher war er
+ * ein blankes `span`, damit die Gliederung nicht von h1 auf h3 sprang — als Schalter eines
+ * Ausklappers gehoert er nach dem ARIA-Muster in eine Ueberschrift, und CardLabel sieht die
+ * Ausnahme ausdruecklich vor.
+ */
+function Section({
+  id,
+  label,
+  tone,
+  open,
+  collapsible,
+  onToggle,
+  children,
+}: {
+  id: string;
+  label: string;
+  tone: string;
+  open: boolean;
+  collapsible: boolean;
+  onToggle: () => void;
+  children: ReactNode;
+}) {
+  const panelId = `pro-sec-${id}`;
+  const kopf = (
+    <>
       {/* Ein Farbpunkt im Ton der Sektion. Die Karten darunter tragen ihre Farben laengst —
           Solar bernstein, Luftfahrt blau, Garten gruen —, der Sektionskopf war als einziger
           Teil des Boards farblos und band die Gruppe deshalb nur ueber die Naehe zusammen.
@@ -1036,7 +1122,49 @@ function SectionHeader({ label, tone }: { label: string; tone: string }) {
         // 1440 px, helles Thema). Das Rand-Token dreht sich mit dem Thema mit.
         style={{ background: "linear-gradient(to right, var(--color-border-strong), transparent)" }}
       />
-    </motion.div>
+      {collapsible && (
+        <ChevronDown
+          aria-hidden="true"
+          className={cn("size-4 shrink-0 text-ink-dim transition-transform duration-200 motion-reduce:transition-none", open && "rotate-180")}
+          strokeWidth={2.2}
+        />
+      )}
+    </>
+  );
+
+  return (
+    <motion.section variants={card}>
+      <h2 className="m-0">
+        {collapsible ? (
+          <button
+            type="button"
+            onClick={onToggle}
+            aria-expanded={open}
+            aria-controls={panelId}
+            // Die ganze Zeile ist die Trefferflaeche, nicht nur der Pfeil — mit `py-2` misst
+            // sie ueber 44 px und bleibt damit auch mit dem Daumen sicher zu treffen.
+            className="flex w-full items-center gap-2.5 rounded-xl py-2 text-start outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+          >
+            {kopf}
+          </button>
+        ) : (
+          <span className="flex items-center gap-2.5">{kopf}</span>
+        )}
+      </h2>
+      {/* `variants={container}`: der aeussere Behaelter staffelt jetzt die GRUPPEN, nicht mehr
+          die Karten — die sind seit dem Umbau keine direkten Kinder von ihm mehr. Ohne diese
+          zweite Staffel-Ebene erschienen alle Karten einer Gruppe gleichzeitig. */}
+      <motion.div
+        variants={container}
+        id={panelId}
+        // `hidden` statt Ausbauen: der eingeklappte Zustand behaelt seine Diagramme samt
+        // gemessener Breite, und das Aufklappen zeigt sie sofort statt sie neu zu vermessen.
+        hidden={!open}
+        className="mt-2 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+      >
+        {children}
+      </motion.div>
+    </motion.section>
   );
 }
 
