@@ -22,6 +22,14 @@ interface Props {
   /** Personalized hover/focus tooltip (header + value + qualitative sub +
    *  accent). When set the gauge surfaces its driving numbers on interaction. */
   tip?: TipContent;
+  /** Anzahl der Skalenstriche auf dem Bogen (Abschnitte, nicht Striche: 4 ergibt 5 Marken von
+   *  0 bis `max`). Ohne sie ist der Bogen eine Fuellstandsanzeige ohne Skala — man sieht, dass
+   *  etwas „ziemlich voll" ist, aber nicht, gegen WELCHEN Bereich. Auf einem Profi-Board ist
+   *  genau das die Auskunft: UV 8 von 12, VPD 1,3 von 2,5. */
+  ticks?: number;
+  /** Die Enden der Skala als Text (z. B. "0" und "12"). Nur zusammen mit `ticks` sinnvoll;
+   *  die Beschriftung sitzt unter den beiden Bogenenden, wo der 270°-Bogen offen ist. */
+  range?: [string, string];
 }
 
 const EASE = [0.2, 0.8, 0.2, 1] as const;
@@ -38,6 +46,8 @@ export function Gauge({
   sublabel,
   name,
   tip,
+  ticks,
+  range,
 }: Props) {
   const reduce = useReducedMotion() ?? false;
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -102,6 +112,28 @@ export function Gauge({
           </linearGradient>
         </defs>
         <g transform={`rotate(${start} ${cx} ${cy})`}>
+          {/* Skalenstriche auf dem Bogen. Gezeichnet VOR der Bahn, damit der farbige Wertbogen
+              sie ueberdeckt, wo er hinreicht — der Strich markiert dann die Grenze, ueber die
+              der Wert schon hinaus ist, statt sie zu durchschneiden. */}
+          {ticks
+            ? Array.from({ length: ticks + 1 }, (_, i) => {
+                const a = ((i / ticks) * sweep * Math.PI) / 180;
+                const inner = r - thickness / 2 - 1;
+                const outer = r + thickness / 2 + 1;
+                return (
+                  <line
+                    key={i}
+                    x1={cx + inner * Math.cos(a)}
+                    y1={cy + inner * Math.sin(a)}
+                    x2={cx + outer * Math.cos(a)}
+                    y2={cy + outer * Math.sin(a)}
+                    stroke="var(--color-border-strong)"
+                    strokeWidth={i === 0 || i === ticks ? 1.6 : 1}
+                    strokeLinecap="round"
+                  />
+                );
+              })
+            : null}
           <circle
             cx={cx}
             cy={cy}
@@ -130,6 +162,30 @@ export function Gauge({
           />
         </g>
       </svg>
+      {/* Skalenenden. Der 270°-Bogen ist unten offen — genau dort ist Platz fuer die beiden
+          Grenzen, ohne den Mittelwert oder das Bandwort zu beruehren. Sie stehen innerhalb des
+          Quadrats, damit die Kachel keinen zusaetzlichen Platz braucht. */}
+      {range && ticks ? (
+        <>
+          <span
+            aria-hidden="true"
+            className="tnum pointer-events-none absolute text-[9px] font-medium leading-none text-ink-dim"
+            // Unter der Bogenkappe, nicht daneben. Bei 0,13/0,86 lag die Marke im Kasten der
+            // runden Kappe (Mittelpunkt bei 0,18·size, Radius thickness/2) und klebte am
+            // Bogenende — bei gefuelltem Bogen sah die Null aus wie ein Teil davon.
+            style={{ left: size * 0.05, top: size * 0.905 }}
+          >
+            {range[0]}
+          </span>
+          <span
+            aria-hidden="true"
+            className="tnum pointer-events-none absolute text-[9px] font-medium leading-none text-ink-dim"
+            style={{ right: size * 0.05, top: size * 0.905 }}
+          >
+            {range[1]}
+          </span>
+        </>
+      ) : null}
       <div className="absolute inset-0 grid place-items-center text-center">
         <div>
           {(labelNode ?? label) != null && (

@@ -14,7 +14,12 @@ async function __GET(req: Request): Promise<Response> {
 
   const upstream =
     `${OM.marine}?latitude=${lat}&longitude=${lon}` +
-    `&current=wave_height,wave_direction,wave_period&timezone=auto`;
+    `&current=wave_height,wave_direction,wave_period` +
+    // Dazu die stuendliche Wellenhoehe. Die Seewetter-Karte war die einzige des Boards ohne
+    // Diagramm — Hero-Wert und zwei Fusszahlen, sonst nichts —, und der Seegang ist gerade
+    // die Groesse, deren VERLAUF ueber den Tag zaehlt. `forecast_days=2` deckelt die Antwort
+    // auf 48 Stunden; ohne die Angabe liefert die Quelle sieben Tage.
+    `&hourly=wave_height&forecast_days=2&timezone=auto`;
   return proxyJson(upstream, CACHE.WEATHER, req.signal);
 }
 

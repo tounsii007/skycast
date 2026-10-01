@@ -25,10 +25,20 @@ interface Props {
    *  the axis of the same diagram. The axis letters are the rose's own 0/4/8/12, so the
    *  two can no longer drift apart. */
   lang?: string;
+  /** Beschriftung des AEUSSEREN Rings — der Anteil, den der haeufigste Sektor auf sich
+   *  vereint, schon formatiert (z. B. „38 %"). Die drei Ringe waren reine Zierde: man sah,
+   *  dass eine Bluete lang ist, aber gegen NICHTS. Mit der Zahl am aeusseren Ring wird die
+   *  Rose ablesbar — so, wie eine Windrose es ueberall sonst auch ist. Die Zahl kommt vom
+   *  Aufrufer, damit sie in seiner Sprache formatiert ist. */
+  ringLabel?: string;
 }
 
 /** Indices of N, E, S and W in the sixteen-point rose. */
 const CARDINAL_AT = [0, 4, 8, 12] as const;
+/** Die vier Zwischenrichtungen (NO, SO, SW, NW). Sie stehen kleiner und blasser als die
+ *  Haupthimmelsrichtungen, damit die Rose feiner ablesbar wird, ohne ihre Achsen zu verlieren:
+ *  mit nur vier Beschriftungen musste man jede Bluete gegen 90°-Sektoren schaetzen. */
+const INTERCARDINAL_AT = [2, 6, 10, 14] as const;
 
 /**
  * A wind rose — 16 petals radiating from the centre, petal length = how often
@@ -38,7 +48,7 @@ const CARDINAL_AT = [0, 4, 8, 12] as const;
  * how hard" at a glance. Pure SVG; with `tip`, each petal reveals a personalized
  * hover chip (direction · speed · share). Idle state stays compositor-free.
  */
-export function WindRose({ rose, colorFor, size = 132, className, label, tip, lang }: Props) {
+export function WindRose({ rose, colorFor, size = 132, className, label, tip, lang, ringLabel }: Props) {
   const cardinals = compassRose(lang);
   const reduce = useReducedMotion() ?? false;
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -86,13 +96,28 @@ export function WindRose({ rose, colorFor, size = 132, className, label, tip, la
         role="img"
         aria-label={label}
       >
-        {/* Concentric guide rings + cardinal spokes. */}
+        {/* Concentric guide rings + cardinal spokes. Der aeussere Ring traegt jetzt die
+            Haeufigkeit, auf die er sich bezieht (die des staerksten Sektors) — vorher waren die
+            drei Ringe reine Zierde: man sah, dass eine Bluete „lang" ist, aber gegen nichts. */}
         {[0.34, 0.67, 1].map((f) => (
-          <circle key={f} cx={cx} cy={cy} r={maxR * f} fill="none" stroke="var(--color-border)" strokeWidth={1} />
+          <circle
+            key={f}
+            cx={cx}
+            cy={cy}
+            r={maxR * f}
+            fill="none"
+            stroke="var(--color-border)"
+            strokeWidth={1}
+            strokeDasharray={f === 1 ? undefined : "2 3"}
+          />
         ))}
         {[0, 4, 8, 12].map((i) => {
           const [x, y] = polar(i * step, maxR);
           return <line key={i} x1={cx} y1={cy} x2={x} y2={y} stroke="var(--color-border)" strokeWidth={1} />;
+        })}
+        {INTERCARDINAL_AT.map((i) => {
+          const [x, y] = polar(i * step, maxR);
+          return <line key={`d${i}`} x1={cx} y1={cy} x2={x} y2={y} stroke="var(--color-border)" strokeWidth={0.6} strokeDasharray="2 4" />;
         })}
 
         {/* Petals — one wedge per sector, length ∝ frequency, colour ∝ mean speed.
@@ -127,11 +152,36 @@ export function WindRose({ rose, colorFor, size = 132, className, label, tip, la
 
         <circle cx={cx} cy={cy} r={2.4} fill="var(--color-ink-soft)" />
 
+        {/* Ringbeschriftung: auf der NNW-Flanke zwischen Nordspeiche und Nordwestspeiche, wo
+            keine Achsenbeschriftung steht. Ein Traeger in Kartenfarbe nimmt die Ringlinie
+            unter der Zahl weg, damit sie nicht durchgestrichen wirkt. */}
+        {ringLabel && (() => {
+          // Die Stelle wird ueber dieselbe Polarabbildung wie die Blueten bestimmt — der Text
+          // selbst bleibt dabei AUFRECHT. Ihn mitzudrehen haette die Zahl schraeg gestellt.
+          const [lx, ly] = polar(337.5, maxR);
+          return (
+            <g>
+              <rect x={lx - 13} y={ly - 5.5} width={26} height={11} rx={3} fill="var(--color-panel)" />
+              <text x={lx} y={ly + 3} textAnchor="middle" fontSize="8" fontWeight="600" fill="var(--color-ink-dim)">
+                {ringLabel}
+              </text>
+            </g>
+          );
+        })()}
+
         {/* Cardinal labels. */}
         {CARDINAL_AT.map((i) => {
           const [x, y] = polar(i * step, maxR + 8);
           return (
-            <text key={i} x={x} y={y + 3} textAnchor="middle" fontSize="9" fontWeight="600" fill="var(--color-ink-dim)">
+            <text key={i} x={x} y={y + 3} textAnchor="middle" fontSize="9" fontWeight="600" fill="var(--color-ink-soft)">
+              {cardinals[i]}
+            </text>
+          );
+        })}
+        {INTERCARDINAL_AT.map((i) => {
+          const [x, y] = polar(i * step, maxR + 7);
+          return (
+            <text key={`t${i}`} x={x} y={y + 2.5} textAnchor="middle" fontSize="7" fontWeight="500" fill="var(--color-ink-dim)" opacity={0.75}>
               {cardinals[i]}
             </text>
           );
