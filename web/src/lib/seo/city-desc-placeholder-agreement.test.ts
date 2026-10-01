@@ -95,7 +95,13 @@ const AGREEMENT: Record<string, Spec> = {
   },
   pl: {
     suffixes: ["", "a", "o"],
-    heads: w("miasto Miasto miasta mieście miastem"),
+    // `port` is a head noun here for the same reason `miasto` is: it names the settlement and
+    // brings its own gender (`{name} to port w murach`, `{name}, port i stolica Kantabrii`).
+    // It has to be listed explicitly because Polish suffixes are ["", "a", "o"], so the sibling
+    // test pairs the common noun `port` with the PROPER NAME `porto` — Porto Alegre in batch-19
+    // plus Porto Grande in batch-25 put `porto` at two attestations and invented a paradigm that
+    // does not exist. Two correct corpus paragraphs were flagged by that alone.
+    heads: w("miasto Miasto miasta mieście miastem port"),
     copulas: w("jest to pozostaje"),
     locatives: w("w we na przy pod nad wokół koło"),
     followers: w(`i na w we a z ze od do nad przez po niż gdzie tu tam między nie u za znad
@@ -274,9 +280,22 @@ const BASELINE: Record<string, number> = {
   lt: 1,
   lv: 14,
   nb: 47,
-  pl: 9,
+  // pl 9 → 10 and ro 39 → 40 with batch 25, and both additions are this guard's own blind spots,
+  // not new defects. Read in the sentence before the numbers were raised:
+  //   • pl `mx/cozumel`: `{name} to niska, płaska wyspa wapienna` — `niska` is ATTRIBUTIVE to
+  //     `wyspa`. The attributive filter below cannot see it: WORD excludes the comma, so `gap`
+  //     comes back empty, `next` undefined, and `if (next && …)` never fires. Same shape as
+  //     `ca/repentigny` in the sv backlog (`flack, lågt liggande mark`). Widening the gap to
+  //     swallow punctuation would fix both and LOSE real hits — `{name} jest ciepły, wilgotny i
+  //     suchy` has the same surface and does agree — so the filter stays as it is.
+  //   • ro `jp/ishigaki`: `destul de înaltă ca pâraiele să se nască` — `destul de` is the fixed
+  //     invariable adverbial ("enough"), and `înaltă` agrees with `partea`, not with the name.
+  //     `de` has to stay in ro.followers: `{name} este ferit de vânt` is a real agreement.
+  // Both paragraphs were read by two native readers each and both are correct Polish/Romanian.
+  // Lower these again if the filter ever learns to look past a comma to the noun that follows.
+  pl: 10,
   pt: 20,
-  ro: 39,
+  ro: 40,
   ru: 15,
   sk: 26,
   sl: 40,
