@@ -32,6 +32,12 @@ interface Props {
    *  Profi-Board ist der ABSOLUTWERT die Auskunft. */
   gridAt?: number[];
   gridLabel?: (v: number) => string;
+  /** Ein Wort fuer den Fall, dass JEDER Wert der Reihe null ist (bereits uebersetzt — die
+   *  Komponente bringt keinen eigenen Text mit). Es steht dann zusammen mit dem Wert an der
+   *  Grundlinie, an Stelle der 24 Balken auf dem Mindestanteil. Ohne das bleibt ein leeres
+   *  Feld mit einem Streifen am Boden stehen, und der Leser weiss nicht, ob die Reihe null ist
+   *  oder die Quelle nichts geliefert hat. */
+  restLabel?: string;
   /** Die Balken fuellen die uebrige Hoehe ihrer Karte statt auf `height` festzustehen —
    *  dieselbe Absicht wie `grow` an der Sparkline. `height` bleibt die Mindesthoehe. */
   grow?: boolean;
@@ -43,6 +49,8 @@ const EASE = [0.2, 0.8, 0.2, 1] as const;
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 /** Breite der Achsenspalte fuer die Hilfslinien-Beschriftung, px. */
 const AXIS_GUTTER = 26;
+/** Hoehe der Ruhezeile, px — gerade so viel, dass Grundlinie und Beschriftung Luft haben. */
+const REST_HEIGHT = 22;
 
 type Hot = { i: number; x: number; top: number; bottom: number } | null;
 
@@ -65,6 +73,7 @@ export function BarSeries({
   daylight,
   gridAt,
   gridLabel,
+  restLabel,
   grow = false,
   height = 44,
   className,
@@ -79,6 +88,14 @@ export function BarSeries({
   // Breite der Achsenspalte. Nur reserviert, wenn es ueberhaupt eine beschriftete Hilfslinie
   // gibt — ohne sie soll ein schlichtes Balkenband die volle Breite behalten.
   const hasAxis = !!(gridAt?.length && gridLabel);
+  // Eine Balkenreihe, in der JEDER Wert null ist, ist kein Diagramm, sondern ein Zustand:
+  // „kein Niederschlag im ganzen Zeitraum". Gezeichnet wurde sie trotzdem als volle Reihe —
+  // 24 Balken auf dem Mindestanteil von 2 %, also ein leeres Feld mit einem Streifen am Boden
+  // (gemessen 30.09.2026 an Lissabon, 0 % Regenrisiko). Dieselbe Entscheidung wie bei der
+  // Sparkline: der Ruhezustand bekommt seine eigene Gestalt und waechst NICHT mit — viel Platz
+  // laesst ihn nach Ausfall aussehen, gerade weil er leer ist.
+  const restRow = values.every((v) => v === 0);
+  const canGrow = grow && !restRow;
 
   // Der Zeiger rechnet gegen die BALKENbreite, nicht gegen die Kastenbreite: die Achsenspalte
   // gehoert keinem Balken, und ohne den Abzug waere jeder getroffene Balken um eine knappe
@@ -126,13 +143,13 @@ export function BarSeries({
   const allNight = nightRuns.length === 1 && nightRuns[0][0] === 0 && nightRuns[0][1] === n - 1;
 
   return (
-    <div className={cn("relative", grow && "flex min-h-0 flex-1 flex-col", className)}>
+    <div className={cn("relative", canGrow && "flex min-h-0 flex-1 flex-col", className)}>
       <div
-        className={grow ? "relative min-h-0 flex-1" : "relative"}
-        style={grow ? { minHeight: height } : { height }}
+        className={canGrow ? "relative min-h-0 flex-1" : "relative"}
+        style={canGrow ? { minHeight: height, maxHeight: height * 2 } : { height: restRow ? REST_HEIGHT : height }}
       >
         {/* Nachtstreifen und Hilfslinien liegen HINTER den Balken, in derselben Box. */}
-        {!allNight &&
+        {!allNight && !restRow &&
           nightRuns.map(([a, b]) => (
             <span
               key={`n${a}`}
@@ -150,7 +167,7 @@ export function BarSeries({
             Balken und war gegen sie kaum zu lesen — ein Traeger in Kartenfarbe half nicht, weil
             die Balken darunter durchscheinen. Die Spalte kostet `AXIS_GUTTER` Breite; dafuer
             liegt die Skala dort, wo eine Skala hingehoert. */}
-        {gridAt?.map((g) => {
+        {(restRow ? undefined : gridAt)?.map((g) => {
           if (g <= 0 || g >= top) return null;
           return (
             <span
@@ -173,7 +190,7 @@ export function BarSeries({
       <div
         ref={barsRef}
         className="relative flex cursor-crosshair items-end gap-px outline-none focus-visible:ring-2 focus-visible:ring-white/40"
-        style={{ height: grow ? "100%" : height, touchAction: "pan-y", paddingInlineStart: hasAxis ? AXIS_GUTTER : undefined }}
+        style={{ height: canGrow ? "100%" : restRow ? REST_HEIGHT : height, touchAction: "pan-y", paddingInlineStart: hasAxis ? AXIS_GUTTER : undefined }}
         role={ariaLabel ? "img" : undefined}
         aria-label={ariaLabel}
         tabIndex={ariaLabel ? 0 : undefined}
@@ -183,7 +200,9 @@ export function BarSeries({
         onKeyDown={ariaLabel ? onKey : undefined}
         onBlur={() => setHot(null)}
       >
-        {values.map((v, i) => {
+        {restRow
+          ? null
+          : values.map((v, i) => {
           const h = `${clamp((v / top) * 100, 2, 100)}%`;
           return (
             <div key={i} className="flex h-full flex-1 items-end">
@@ -202,12 +221,37 @@ export function BarSeries({
         })}
       </div>
       {/* Grundlinie: ohne sie schwebt die Balkenreihe, und ein Balken mit dem Mindestanteil von
-          2 % sieht aus wie ein Wert, nicht wie die Null, die er ist. */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute end-0 bottom-0 h-px bg-[var(--color-border-strong)]"
-        style={{ insetInlineStart: hasAxis ? AXIS_GUTTER : 0 }}
-      />
+          2 % sieht aus wie ein Wert, nicht wie die Null, die er ist.
+          Im Ruhezustand IST sie die Darstellung — gestrichelt, halbe Deckkraft, mit dem Ruhewort
+          daneben. Dieselbe Gestalt wie die Ruhelinie der Sparkline, damit ein Board, auf dem
+          beides nebeneinander steht, zweimal dasselbe sagt und nicht zweierlei. */}
+      {restRow ? (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute end-0 bottom-0 border-t border-dashed"
+          style={{
+            insetInlineStart: hasAxis ? AXIS_GUTTER : 0,
+            borderColor: colAt(0, 0),
+            opacity: 0.7,
+          }}
+        />
+      ) : (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute end-0 bottom-0 h-px bg-[var(--color-border-strong)]"
+          style={{ insetInlineStart: hasAxis ? AXIS_GUTTER : 0 }}
+        />
+      )}
+      {restRow && restLabel && formatValue && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute end-0 bottom-0 whitespace-nowrap text-[11px] font-medium leading-none"
+          style={{ translate: "0 calc(-100% - 6px)", color: colAt(0, 0) }}
+        >
+          <span className="opacity-80">{restLabel} </span>
+          <span className="font-semibold tabular-nums">{formatValue(0)}</span>
+        </span>
+      )}
       </div>
 
       {tickEvery && tickLabel && (

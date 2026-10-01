@@ -841,6 +841,7 @@ export function ProBoard() {
             color={(v) => `rgba(76, 201, 255, ${(0.3 + (0.55 * Math.min(v, 100)) / 100).toFixed(2)})`}
             times={outlookLabels}
             daylight={outlook.isDay.slice(0, pop24.length)}
+            restLabel={t("pro.dd.trendSteady")}
             gridAt={[50]}
             gridLabel={(v) => fmtPercent(v, tag)}
             height={56}
@@ -863,44 +864,54 @@ export function ProBoard() {
       {/* Marine — coastal only. Inland the card is omitted entirely rather than
           shown as a dead "no marine data" placeholder taking a full grid cell. */}
       {marine.available && (
-        <motion.div variants={card}>
+        // Die EINZIGE Karte ihrer Sektion — und damit auf drei Spalten allein in der Zeile, mit
+        // zwei leeren Zellen daneben. Dasselbe Loch wie beim Nebelrisiko, nur sieht man es
+        // ausschliesslich an der Kueste; eine Abnahme im Binnenland zeigt die Sektion gar nicht.
+        // Gemessen 30.09.2026 an Lissabon. Dieselbe Loesung: die Karte fuellt die Zeile und legt
+        // sich dafuer quer — Hoehe und Fusszahlen links, der Seegang-Verlauf daneben, der auf
+        // der vollen Breite ohnehin mehr zeigt als in einem Drittel.
+        <motion.div variants={card} className="lg:col-span-3">
           <GlassCard className="group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
             <div className="flex items-center justify-between">
               <CardLabel>{t("pro.sec.marine")}</CardLabel>
               <IconTile icon={Waves} color={ACCENTS.cold} size="sm" />
             </div>
-            <div className="mt-3 flex items-end gap-2">
-              <span className="text-4xl font-semibold text-ink">
-                <CountUp value={waveValue} format={(n) => fmtNum(n, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} />
-              </span>
-              <span className="mb-1 text-sm text-ink-soft">{waveUnit} {t("pro.marine.waveHeight")}</span>
-            </div>
-            {/* 24-Stunden-Seegang. Die Seewetter-Karte war die EINZIGE des Boards ohne
-                Diagramm — Hero-Wert und zwei Fusszahlen, sonst nichts — und damit halb so
-                hoch wie jede andere. Dabei ist gerade beim Seegang der Verlauf die Auskunft:
-                ob die See auflaeuft oder abflaut, entscheidet ueber das Auslaufen, nicht die
-                Hoehe im Augenblick. Fehlt die stuendliche Reihe (die Quelle liefert sie nicht
-                ueberall), bleibt die Karte wie bisher — kein Diagramm ist besser als eine
-                Nullreihe, die eine glatte See behauptet. */}
-            {marine.series.length > 1 && (
-              <Sparkline
-                values={waveImperial ? marine.series.map((v) => v * 3.28084) : marine.series}
-                daylight={dayl(marine.series.length)}
-                restLabel={t("pro.dd.trendSteady")}
-                color={ACCENTS.cold}
-                height={48}
-                grow
-                interactive
-                ariaLabel={t("pro.sec.marine")}
-                times={hourLabels}
-                zeroBaseline
-                className="mt-3"
-                formatValue={(n) => `${fmtNum(n, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} ${waveUnit}`}
-              />
-            )}
-            <div className="mt-auto grid grid-cols-2 gap-2 pt-4 text-center text-xs text-ink-dim">
-              <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(marine.wavePeriod), tag)} s</div>{t("pro.marine.period")}</div>
-              <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{compass(marine.waveDirection, tag)}</div>{t("pro.marine.direction")}</div>
+            <div className="mt-2 flex min-h-0 flex-1 flex-col gap-3 lg:flex-row lg:items-stretch lg:gap-6">
+              <div className="lg:flex lg:w-[300px] lg:shrink-0 lg:flex-col lg:justify-center">
+                <div className="flex items-end gap-2">
+                  <span className="text-4xl font-semibold text-ink">
+                    <CountUp value={waveValue} format={(n) => fmtNum(n, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} />
+                  </span>
+                  <span className="mb-1 text-sm text-ink-soft">{waveUnit} {t("pro.marine.waveHeight")}</span>
+                </div>
+                <div className="mt-4 grid grid-cols-2 gap-2 text-center text-xs text-ink-dim">
+                  <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(marine.wavePeriod), tag)} s</div>{t("pro.marine.period")}</div>
+                  <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{compass(marine.waveDirection, tag)}</div>{t("pro.marine.direction")}</div>
+                </div>
+              </div>
+              {/* 24-Stunden-Seegang. Die Karte war die EINZIGE des Boards ohne Diagramm — Hero-Wert
+                  und zwei Fusszahlen, sonst nichts. Dabei ist gerade beim Seegang der Verlauf die
+                  Auskunft: ob die See auflaeuft oder abflaut, entscheidet ueber das Auslaufen,
+                  nicht die Hoehe im Augenblick. Fehlt die stuendliche Reihe (die Quelle liefert
+                  sie nicht ueberall), bleibt die Karte ohne Diagramm — kein Diagramm ist besser
+                  als eine Nullreihe, die eine glatte See behauptet. */}
+              {marine.series.length > 1 && (
+                <div className="flex min-h-0 min-w-0 flex-1 flex-col justify-center">
+                  <Sparkline
+                    values={waveImperial ? marine.series.map((v) => v * 3.28084) : marine.series}
+                    daylight={dayl(marine.series.length)}
+                    restLabel={t("pro.dd.trendSteady")}
+                    color={ACCENTS.cold}
+                    height={56}
+                    grow
+                    interactive
+                    ariaLabel={t("pro.sec.marine")}
+                    times={hourLabels}
+                    zeroBaseline
+                    formatValue={(n) => `${fmtNum(n, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} ${waveUnit}`}
+                  />
+                </div>
+              )}
             </div>
           </GlassCard>
         </motion.div>
