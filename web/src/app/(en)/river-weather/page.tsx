@@ -1,5 +1,6 @@
 import { PageHeading } from "@/components/shell/PageHeading";
 import { ViewIntro } from "@/components/seo/ViewIntro";
+import { HubGuide } from "@/components/seo/HubGuide";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewHubLive } from "@/components/seo/ViewHubLive";
@@ -21,6 +22,11 @@ export default async function RiverWeatherIndexPage() {
       <AdBanner />
       <AdMobileBanner />
       <ViewHubLive view="river-weather" lang="en" />
+      {/* Der Lesehilfe-Block. Er stand bis zum 02.10.2026 nur auf der englischen Route und
+          war hartes Englisch, weshalb die lokalisierten Zwillinge rund die Haelfte ihres
+          Inhalts verloren (/de/air-quality 412 gegen 747 Woerter). Sprachen ohne eigene
+          Fassung bekommen ihn weiterhin nicht — lieber kein Block als ein englischer. */}
+      <HubGuide view="river-weather" lang="en" />
       <ViewIntro view="river-weather" />
       <ViewFaq view="river-weather" />
       <ViewExplore view="river-weather" />

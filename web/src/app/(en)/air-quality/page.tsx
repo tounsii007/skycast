@@ -32,7 +32,7 @@ export default function AirQualityIndexPage() {
         <HubPlaceNow kind="air-quality" lang="en" />
         <HubAirCities kind="air-quality" lang="en" prefix="" />
       </div>
-      <HubGuide view="air-quality" />
+      <HubGuide view="air-quality" lang="en" />
       <AdBanner />
       <AdMobileBanner />
       <ViewIntro view="air-quality" />

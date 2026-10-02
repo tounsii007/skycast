@@ -4,6 +4,7 @@ import { isSeoLang } from "@/lib/seo/i18n-seo";
 import { localizedViewMetadata } from "@/lib/seo/app-view-meta";
 import { PageHeading } from "@/components/shell/PageHeading";
 import { ViewIntro } from "@/components/seo/ViewIntro";
+import { HubGuide } from "@/components/seo/HubGuide";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
@@ -69,6 +70,11 @@ export default async function LocalizedPollenHubPage({ params }: { params: Promi
       </div>
       <AdBanner />
       <AdMobileBanner />
+      {/* Der Lesehilfe-Block. Er stand bis zum 02.10.2026 nur auf der englischen Route und
+          war hartes Englisch, weshalb die lokalisierten Zwillinge rund die Haelfte ihres
+          Inhalts verloren (/de/air-quality 412 gegen 747 Woerter). Sprachen ohne eigene
+          Fassung bekommen ihn weiterhin nicht — lieber kein Block als ein englischer. */}
+      <HubGuide view="pollen" lang={lang} />
       <ViewIntro view="pollen" lang={lang} />
       <ViewFaq view="pollen" lang={lang} />
       {/* Unten, bei der uebrigen Prosa (Nutzerwunsch 18.09.2026): oben gehoert der Platz

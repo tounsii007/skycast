@@ -5,6 +5,7 @@ import { localizedViewMetadata } from "@/lib/seo/app-view-meta";
 import { ClimateView } from "@/components/climate/ClimateView";
 import { PageHeading } from "@/components/shell/PageHeading";
 import { ViewIntro } from "@/components/seo/ViewIntro";
+import { HubGuide } from "@/components/seo/HubGuide";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
@@ -13,7 +14,7 @@ import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
 
 // Localized twin of the /climate HUB. Its intro + FAQ ship in all 33 languages, so it gets a native
-// title, a self-canonical and a reciprocal hreflang cluster. HubGuide is English-only, so omitted.
+// title, a self-canonical and a reciprocal hreflang cluster.
 //
 // This comment used to end "Per-place /climate/<city> pages stay EN-consolidated (the proxy rewrites
 // /<lang>/climate/<city> to the English sub-page)." That has not been true for some time and the
@@ -38,6 +39,11 @@ export default async function LocalizedClimatePage({ params }: { params: Promise
       <ClimateView />
       <AdBanner />
       <AdMobileBanner />
+      {/* Der Lesehilfe-Block. Bis zum 02.10.2026 stand hier der Vermerk, er sei englisch und
+          werde deshalb weggelassen — richtig entschieden, aber der Preis war die Haelfte des
+          Seiteninhalts auf 33 Sprachfassungen. Jetzt hat er ein Sprachtor: eigene Fassung oder
+          gar nichts, nie Englisch unter fremdem hreflang. */}
+      <HubGuide view="climate" lang={lang} />
       <ViewIntro view="climate" lang={lang} />
       <AdRectangle />
       <AdMobileBanner />

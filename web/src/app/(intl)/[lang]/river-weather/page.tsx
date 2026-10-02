@@ -4,6 +4,7 @@ import { isSeoLang } from "@/lib/seo/i18n-seo";
 import { localizedViewMetadata } from "@/lib/seo/app-view-meta";
 import { PageHeading } from "@/components/shell/PageHeading";
 import { ViewIntro } from "@/components/seo/ViewIntro";
+import { HubGuide } from "@/components/seo/HubGuide";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewHubLive } from "@/components/seo/ViewHubLive";
@@ -49,10 +50,14 @@ export default async function LocalizedRiverWeatherHubPage({ params }: { params:
       <ViewBreadcrumb titleKey="page.riverWeatherTitle" className="mb-2" lang={lang} />
       <PageHeading view="river" titleKey="page.riverWeatherTitle" descKey="page.riverWeatherDesc" lang={lang} withPlace />
       <LocalCityCta kind="river-weather" labelKey="page.riverWeatherLocalCta" />
-      {/* No HubGuide here: its copy is English-only (see the localized /flood-risk hub). */}
       <AdBanner />
       <AdMobileBanner />
       <ViewHubLive view="river-weather" lang={lang} />
+      {/* Der Lesehilfe-Block. Bis zum 02.10.2026 stand hier der Vermerk, er sei englisch und
+          werde deshalb weggelassen — richtig entschieden, aber der Preis war die Haelfte des
+          Seiteninhalts auf 33 Sprachfassungen. Jetzt hat er ein Sprachtor: eigene Fassung oder
+          gar nichts, nie Englisch unter fremdem hreflang. */}
+      <HubGuide view="river-weather" lang={lang} />
       <ViewIntro view="river-weather" lang={lang} />
       <ViewFaq view="river-weather" lang={lang} />
       <ViewExplore view="river-weather" lang={lang} />

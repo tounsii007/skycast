@@ -34,7 +34,7 @@ export default function PollenIndexPage() {
         <HubPlaceNow kind="pollen" lang="en" />
         <HubAirCities kind="pollen" lang="en" prefix="" />
       </div>
-      <HubGuide view="pollen" />
+      <HubGuide view="pollen" lang="en" />
       <AdBanner />
       <AdMobileBanner />
       <ViewIntro view="pollen" />
