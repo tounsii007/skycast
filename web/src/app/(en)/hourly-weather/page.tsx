@@ -3,6 +3,7 @@ import { HourlyTable } from "@/components/dashboard/HourlyTable";
 import { DashboardGate } from "@/components/dashboard/DashboardGate";
 import { PageHeading } from "@/components/shell/PageHeading";
 import { ViewIntro } from "@/components/seo/ViewIntro";
+import { ViewExampleForecast } from "@/components/seo/ViewExampleForecast";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewHubLive } from "@/components/seo/ViewHubLive";
@@ -56,6 +57,11 @@ export default async function HourlyPage() {
       </DashboardGate>
       {/* Distributor: crawlable city index → per-city /weather/<city>/hourly leaves. */}
       <CityDistributor lang="en" kind="hourly" />
+      {/* Die Beispielvorhersage: echte Messwerte im ausgelieferten HTML, statt einer
+          Beschreibung dessen, was der standortgebundene Block darueber zeigen WIRD.
+          Sie verschwindet, sobald der Standort feststeht (ExampleUntilLocated). Seit
+          v1.36.11 spricht sie die Sprache der Seite, kostet also keine Uebersetzung. */}
+      <ViewExampleForecast variant="conditions" lang="en" />
       <ViewHubLive view="hourly" lang="en" />
       <ViewIntro view="hourly" />
       <ViewFaq view="hourly" />

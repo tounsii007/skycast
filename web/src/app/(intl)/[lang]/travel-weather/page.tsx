@@ -5,6 +5,7 @@ import { localizedViewMetadata } from "@/lib/seo/app-view-meta";
 import { TravelExplorer } from "@/components/travel/TravelExplorer";
 import { PageHeading } from "@/components/shell/PageHeading";
 import { ViewIntro } from "@/components/seo/ViewIntro";
+import { ViewExampleForecast } from "@/components/seo/ViewExampleForecast";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewHubLive } from "@/components/seo/ViewHubLive";
@@ -38,6 +39,11 @@ export default async function LocalizedTravelPage({ params }: { params: Promise<
       <CityDistributor lang={lang} kind="travel" />
       <AdBanner />
       <AdMobileBanner />
+      {/* Die Beispielvorhersage: echte Messwerte im ausgelieferten HTML, statt einer
+          Beschreibung dessen, was der standortgebundene Block darueber zeigen WIRD.
+          Sie verschwindet, sobald der Standort feststeht (ExampleUntilLocated). Seit
+          v1.36.11 spricht sie die Sprache der Seite, kostet also keine Uebersetzung. */}
+      <ViewExampleForecast variant="outlook" days={14} lang={lang} />
       <ViewHubLive view="travel" lang={lang} />
       <ViewIntro view="travel" lang={lang} />
       <ViewFaq view="travel" lang={lang} />

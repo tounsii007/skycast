@@ -10,6 +10,7 @@ import { OutlookCountryLinks } from "@/components/outlook/OutlookCountryLinks";
 import { outlookCc, isServableOutlookSlug } from "@/lib/seo/outlook-route";
 import { PageHeading } from "@/components/shell/PageHeading";
 import { ViewIntro } from "@/components/seo/ViewIntro";
+import { ViewExampleForecast } from "@/components/seo/ViewExampleForecast";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
@@ -61,6 +62,11 @@ export default async function LocalizedOutlookPage({ params }: { params: Promise
       <OutlookView routeCc={slug?.[0]} routeDay={slug?.[1]} />
       <AdBanner />
       <AdMobileBanner />
+      {/* Die Beispielvorhersage: echte Messwerte im ausgelieferten HTML, statt einer
+          Beschreibung dessen, was der standortgebundene Block darueber zeigen WIRD.
+          Sie verschwindet, sobald der Standort feststeht (ExampleUntilLocated). Seit
+          v1.36.11 spricht sie die Sprache der Seite, kostet also keine Uebersetzung. */}
+      <ViewExampleForecast variant="outlook" lang={lang} />
       <ViewIntro view="outlook" lang={lang} />
       {/* The only crawlable path to the other country outlooks — see OutlookCountryLinks. */}
       <OutlookCountryLinks lang={lang} current={slug?.[0]} />

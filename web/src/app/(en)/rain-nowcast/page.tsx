@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ViewIntro } from "@/components/seo/ViewIntro";
+import { ViewExampleForecast } from "@/components/seo/ViewExampleForecast";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewHubLive } from "@/components/seo/ViewHubLive";
@@ -56,6 +57,11 @@ export default async function MountainHubPage() {
       <ViewMyPlace view="nowcast" segment="rain-nowcast" label={ps("en", "nowcast.breadcrumb")} lang="en" />
       <AdBanner />
       <AdMobileBanner />
+      {/* Die Beispielvorhersage: echte Messwerte im ausgelieferten HTML, statt einer
+          Beschreibung dessen, was der standortgebundene Block darueber zeigen WIRD.
+          Sie verschwindet, sobald der Standort feststeht (ExampleUntilLocated). Seit
+          v1.36.11 spricht sie die Sprache der Seite, kostet also keine Uebersetzung. */}
+      <ViewExampleForecast variant="conditions" lang="en" />
       <ViewHubLive view="nowcast" lang="en" />
       <ViewIntro view="nowcast" lang="en" />
       <ViewFaq view="nowcast" lang="en" />
