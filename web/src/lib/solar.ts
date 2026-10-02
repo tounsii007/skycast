@@ -382,6 +382,32 @@ const POA_TILT_GAIN = 1.12;
 const NOMINAL_TEMP_FACTOR = 0.95;
 const DAYS_IN_MONTH = [31, 28.25, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 
+/** MJ/m² → kWh/m². Open-Meteo gibt `shortwave_radiation_sum` in MJ/m², die PV-Rechnung laeuft
+ *  in kWh. Eine Kilowattstunde sind 3,6 Megajoule. */
+export const MJ_PER_KWH = 3.6;
+
+/**
+ * Indikativer Tagesertrag (kWh/kWp) aus der TAGESSUMME der Globalstrahlung.
+ *
+ * Fuer den Werteblock der /solar-weather-Einstiegsseite: dort stehen 24 Orte, und deren
+ * Stundenreihen einzeln zu holen waeren 24 Anfragen je Zwischenspeicher-Fenster. Eine gebuendelte
+ * Mehrpunkt-Anfrage liefert `shortwave_radiation_sum` (MJ/m²) fuer alle 24 in EINER — und daraus
+ * rechnet diese Funktion mit DENSELBEN Faktoren wie estimateClimatology.
+ *
+ * Bewusst dieselben Faktoren und NICHT das Tagesmodell der Ortsseite: das rechnet mit der echten
+ * geneigten Einstrahlung und einem stuendlichen Temperatur-Abschlag, was eine Stundenreihe
+ * braucht. Der Wert hier ist deshalb eine Schaetzung in derselben Groessenordnung, nicht derselbe
+ * Wert — er steht auf der Uebersicht neben einem Ortsnamen, nicht als Ertragsprognose. Wer die
+ * genaue Zahl will, folgt dem Verweis; genau dafuer ist der Block da.
+ *
+ * `null` bei fehlender oder unsinniger Eingabe — eine Zeile ohne Wert, nie eine Null.
+ */
+export function dailyYieldFromGhiSumMj(shortwaveSumMj: number | null | undefined, performanceRatio = 0.8): number | null {
+  if (typeof shortwaveSumMj !== "number" || !Number.isFinite(shortwaveSumMj) || shortwaveSumMj < 0) return null;
+  const ghiKwh = shortwaveSumMj / MJ_PER_KWH;
+  return round2(ghiKwh * POA_TILT_GAIN * performanceRatio * NOMINAL_TEMP_FACTOR);
+}
+
 /**
  * Turn a 12-month typical daily GHI climatology (kWh/m²/day) into typical PV specific yield —
  * per month and per year — for the given system. Approximate but defensible; surfaced as an

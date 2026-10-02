@@ -75,6 +75,57 @@ export interface FireData {
 /** Wet-day threshold (mm) that resets the days-since-rain counter. */
 const WET_DAY_MM = 1.0;
 
+/**
+ * Heutiger Gefahrenwert aus TAGESREIHEN — fuer den Werteblock der /fire-weather-Einstiegsseite.
+ *
+ * Dort stehen 24 Orte. Deren Reihen einzeln ueber getFireDirect zu holen waeren 24 Anfragen je
+ * Zwischenspeicher-Fenster; eine gebuendelte Mehrpunkt-Anfrage liefert alle 24 in EINER. Die
+ * SCHWELLEN und die Gewichtung muessen dann aber dieselben bleiben wie auf der Ortsseite — eine
+ * zweite Ableitung waere genau die Drift, die den Hub anders urteilen laesst als die Seite
+ * dahinter. Deshalb steht diese Funktion HIER, neben fireScore und WET_DAY_MM, und nicht im
+ * Hub-Modul.
+ *
+ * Ein Unterschied bleibt und ist gewollt: `rhMin` kommt hier aus dem Tagesfeld
+ * `relative_humidity_2m_min`, waehrend getFireDirect das Minimum selbst aus der Stundenreihe
+ * bildet. Dieselbe Groesse, zehnmal kleinere Nutzlast — und bei 24 Punkten ueber elf Tage ist das
+ * der Unterschied zwischen 50 KB und einem halben Megabyte je Abruf.
+ *
+ * `null`, wenn der heutige Tag in den Reihen nicht vorkommt oder kein Wert traegt — eine Zeile
+ * ohne Wert, nie eine Null.
+ */
+export function fireTodayFromDaily(
+  dates: string[],
+  tMax: Array<number | null>,
+  rhMin: Array<number | null>,
+  windMax: Array<number | null>,
+  precip: Array<number | null>,
+  today: string | undefined,
+): { score: number; danger: FireDanger; rhMinPct: number | null; windMaxKmh: number | null; daysSinceRain: number } | null {
+  if (!dates.length) return null;
+  const todayKey = (today ?? dates[dates.length - 1] ?? "").slice(0, 10);
+  if (!todayKey) return null;
+  // Dieselbe Wanderung wie in getFireDirect: der Zaehler traegt die Trockenheit der
+  // Vortage in den heutigen Wert, deshalb muss er von vorn laufen und nicht nur heute lesen.
+  let dsr = 0;
+  let idx = -1;
+  for (let i = 0; i < dates.length; i++) {
+    const p = precip[i];
+    if (finite(p) && p >= WET_DAY_MM) dsr = 0;
+    else dsr += 1;
+    if (dates[i].slice(0, 10) === todayKey) {
+      idx = i;
+      break;
+    }
+  }
+  if (idx < 0) return null;
+  const rh = round(rhMin[idx]);
+  const wind = round(windMax[idx]);
+  const score = fireScore(round1(tMax[idx]), rh, wind, dsr, precip[idx] ?? null);
+  const danger = dangerFromScore(score);
+  if (score == null || danger == null) return null;
+  return { score, danger, rhMinPct: rh, windMaxKmh: wind, daysSinceRain: dsr };
+}
+
 export async function getFireDirect(lat: number, lon: number, revalidate = 1800): Promise<FireData> {
   const url = applyOpenMeteoKey(
     `${OM.forecast}?latitude=${lat}&longitude=${lon}` +

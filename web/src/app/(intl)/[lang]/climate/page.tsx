@@ -39,13 +39,18 @@ export default async function LocalizedClimatePage({ params }: { params: Promise
       <AdBanner />
       <AdMobileBanner />
       <ViewIntro view="climate" lang={lang} />
-      <ViewFaq view="climate" lang={lang} />
       <AdRectangle />
       <AdMobileBanner />
       {/* Canonical home of the CMIP6 methodology — the per-city sub-pages link here
           instead of repeating the full text. */}
       <ClimateMethodology lang={lang} />
       <ViewExplore view="climate" lang={lang} />
+      {/* Die FAQ steht ZULETZT. Sie beantwortet Fragen, die beim Lesen entstehen, und kann
+          deshalb nicht vor dem Inhalt stehen, auf den sie sich bezieht - weder fuer einen
+          Leser noch als erstes Gliederungssignal: bis zum 02.10.2026 war die FAQ-Ueberschrift
+          auf fuenfzehn Hubs das erste <h2> der Seite. Das FAQPage-JSON-LD ist davon
+          unberuehrt - nur die Stelle im DOM aendert sich. */}
+      <ViewFaq view="climate" lang={lang} />
       <AdBanner visibilityClassName="hidden lg:block" />
     </div>
   );

@@ -24,8 +24,14 @@ import { nearbyAirports, isIndexableAirport } from "@/lib/seo/airports";
 import { airportLabel } from "@/lib/seo/airport-label";
 import { nearbyDestinations } from "@/lib/seo/curated";
 import { curatedSlug } from "@/lib/seo/curated";
+import { curatedHubCities } from "@/lib/seo/hub-city-pool";
+import { nearbyCities } from "@/lib/db/seo";
+import { hubMetrics } from "@/lib/seo/hub-metrics";
+import { hasHubMetric } from "@/lib/seo/hub-metric-views";
+import { viewCityTarget } from "@/lib/seo/internal-links";
+import { cityPath, countryName } from "@/lib/seo/place-format";
 import { distanceKm } from "@/lib/travel";
-import { localizedCity } from "@/lib/place-i18n";
+import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { localizedMountainName } from "@/lib/seo/mountains-l10n";
 import { localizedBeachName } from "@/lib/seo/beach-names-l10n";
 import { localizedSkiName } from "@/lib/seo/ski-names-l10n";
@@ -50,7 +56,12 @@ interface NearItem {
   elevationM?: number;
 }
 
-const KINDS = new Set(["summit", "beach", "ski", "airport"]);
+const KINDS = new Set(["summit", "beach", "ski", "airport", "city"]);
+
+/** Nur Orte, deren eigene Unterseite ueberhaupt Inhalt tragen kann — unterhalb fuehrt der Block
+ *  auf duenne Seiten, und „in der Naehe" meint den Ort, in dem man wohnt, nicht jedes Dorf
+ *  dazwischen. Dieselbe Groessenordnung, die die Staedtelisten der Ortsseiten benutzen. */
+const NEARBY_CITY_MIN_POP = 20_000;
 
 async function __GET(req: Request): Promise<Response> {
   const u = new URL(req.url);
@@ -90,6 +101,45 @@ async function __GET(req: Request): Promise<Response> {
         countryCode: a.countryCode,
         km: Math.round(distanceKm(lat, lon, a.lat, a.lon)),
       }));
+  } else if (kind === "city") {
+    // Der Nahbereich der sechs Vertikalen-Hubs: die naechsten Staedte MIT der Kennzahl dieser
+    // Ansicht. Der Wert kommt aus derselben Funktion wie der Werteblock der Seite
+    // (lib/seo/hub-metrics) — eine zweite Ableitung waere genau die Drift, die den Hub anders
+    // urteilen laesst als die Seite dahinter. EIN gebuendelter Abruf fuer alle Zeilen.
+    const view = (u.searchParams.get("view") ?? "").trim();
+    if (!hasHubMetric(view)) return jsonError("bad_request", 400);
+    // `excludeName` leer: der eigene Ort IST hier eine gueltige Antwort — ViewMyPlace darueber
+    // verlinkt ihn, dieser Block nennt ihn mit seinem Wert.
+    //
+    // ZWEI QUELLEN, wie ueberall in dieser Vertikale: der Ortsspeicher ist die bessere (er kennt
+    // jede Stadt), aber er darf ausfallen, und dann gibt er eine LEERE Liste zurueck statt eines
+    // Fehlers — der Block waere wortlos verschwunden. Die kuratierte Reserve ist gebuendelt, steht
+    // also immer, und ihre 119 Ziele im Betreiberzuschnitt liegen fuer Westeuropa, Nordamerika und
+    // Japan dicht genug, dass „in der Naehe" etwas Sinnvolles trifft.
+    const stored = await nearbyCities({ name: "", countryCode: "", lat, lon, pop: 0 }, n, NEARBY_CITY_MIN_POP);
+    // Beide Quellen auf EINE Form bringen — der Pfad kommt dort her, wo er verlaesslich ist: beim
+    // Ortsspeicher aus cityPath (es kann ein Exonym-Slug oder ein region-qualifizierter sein),
+    // bei der Reserve aus dem Eintrag selbst.
+    const near: Array<{ name: string; countryCode: string; lat: number; lon: number; path: string }> = stored.length
+      ? stored.map((c) => ({ name: c.name, countryCode: c.countryCode, lat: c.lat, lon: c.lon, path: cityPath(c) }))
+      : curatedHubCities(view, 200, 99)
+          .map((c) => ({ ...c, km: distanceKm(lat, lon, c.lat, c.lon) }))
+          .sort((a, b) => a.km - b.km)
+          .slice(0, n);
+    if (!near.length) return Response.json({ items: [] }, { headers: { "cache-control": CACHE_LIVE } });
+    const metrics = await hubMetrics(view, near.map((c) => ({ lat: c.lat, lon: c.lon })), lang);
+    const cityItems = near.map((c, i) => ({
+      href: `${prefix}${viewCityTarget(view, c.path)}`,
+      name: localizedCity(c.name, lang, c.countryCode),
+      country: localizedCountry(c.countryCode, lang, countryName(c.countryCode)),
+      countryCode: c.countryCode,
+      km: Math.round(distanceKm(lat, lon, c.lat, c.lon)),
+      value: metrics.rows[i]?.value ?? null,
+      band: metrics.rows[i]?.band ?? null,
+    }));
+    // MIT Live-Werten: die kurze Frist, nicht die Tagesfrist — eine gefuehlte Temperatur und ein
+    // Wellengang kippen binnen einer Stunde.
+    return Response.json({ items: cityItems }, { headers: { "cache-control": CACHE_LIVE } });
   } else if (kind === "summit") {
     items = nearbyMountains(lat, lon, n).map((m) => ({
       slug: m.slug,

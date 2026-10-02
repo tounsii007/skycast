@@ -45,8 +45,13 @@ export default async function LongrangePage() {
       <AdMobileBanner />
       <ViewHubLive view="longrange" lang="en" />
       <ViewIntro view="longrange" />
-      <ViewFaq view="longrange" />
       <ViewExplore view="longrange" />
+      {/* Die FAQ steht ZULETZT. Sie beantwortet Fragen, die beim Lesen entstehen, und kann
+          deshalb nicht vor dem Inhalt stehen, auf den sie sich bezieht - weder fuer einen
+          Leser noch als erstes Gliederungssignal: bis zum 02.10.2026 war die FAQ-Ueberschrift
+          auf fuenfzehn Hubs das erste <h2> der Seite. Das FAQPage-JSON-LD ist davon
+          unberuehrt - nur die Stelle im DOM aendert sich. */}
+      <ViewFaq view="longrange" />
       {/* Datenhinweis am Ende wie auf der Wetterseite (22.09.2026), nicht zwischen Kopf und Daten. */}
       <FreshnessNote lang="en" className="mt-6" />
     </div>

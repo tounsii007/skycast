@@ -28,7 +28,6 @@ export default function CopilotPage() {
       <AdBanner />
       <AdMobileBanner />
       <ViewIntro view="copilot" />
-      <ViewFaq view="copilot" />
       {/* Ad zone 2 — a tablet/desktop rectangle between FAQ and the explore links. */}
       <AdRectangle />
 
@@ -38,6 +37,12 @@ export default function CopilotPage() {
           interrupting one. */}
       <AdMobileBanner />
       <ViewExplore view="copilot" />
+      {/* Die FAQ steht ZULETZT. Sie beantwortet Fragen, die beim Lesen entstehen, und kann
+          deshalb nicht vor dem Inhalt stehen, auf den sie sich bezieht - weder fuer einen
+          Leser noch als erstes Gliederungssignal: bis zum 02.10.2026 war die FAQ-Ueberschrift
+          auf fuenfzehn Hubs das erste <h2> der Seite. Das FAQPage-JSON-LD ist davon
+          unberuehrt - nur die Stelle im DOM aendert sich. */}
+      <ViewFaq view="copilot" />
       {/* Ad zone 3 — desktop-only before-footer leaderboard (the 3rd unit large screens get). */}
       <AdBanner visibilityClassName="hidden lg:block" />
     </div>

@@ -86,6 +86,27 @@ export interface FarmingDay {
 }
 
 export type SprayWindow = "good" | "marginal" | "poor";
+
+/**
+ * Spritz- und Feldarbeitsfenster aus aktuellem Wind und Tagesregen: Windstille und Trockenheit
+ * sind guenstig, Wind verwehht das Mittel, Regen waescht es ab.
+ *
+ * Als eigene Funktion, weil der Werteblock der /farming-weather-Einstiegsseite dieselbe
+ * Einstufung neben 24 Ortsnamen zeigt und sie dort aus einer gebuendelten Mehrpunkt-Anfrage
+ * rechnet (eine statt 24). Zwei Schwellenpaare fuer dieselbe Auskunft waeren genau die Drift,
+ * die den Hub anders urteilen laesst als die Ortsseite dahinter.
+ *
+ * `null`, wenn WEDER Wind NOCH Regen vorliegt. Fehlt nur eines, traegt das andere die
+ * Einstufung — mit 0 als Annahme fuer das fehlende, wie bisher.
+ */
+export function sprayWindowOf(windKmh: number | null | undefined, precipTodayMm: number | null | undefined): SprayWindow | null {
+  const w = finite(windKmh) ? windKmh : null;
+  const r = finite(precipTodayMm) ? precipTodayMm : null;
+  if (w == null && r == null) return null;
+  const ws = w ?? 0;
+  const rs = r ?? 0;
+  return ws >= 25 || rs >= 5 ? "poor" : ws >= 15 || rs >= 1 ? "marginal" : "good";
+}
 export type IrrigationHint = "deficit" | "balanced" | "surplus";
 
 export interface FarmingData {
@@ -268,12 +289,7 @@ export async function getFarmingDirect(lat: number, lon: number, revalidate = 18
   const et0Today = days[0]?.et0 ?? null;
   const precipToday = days[0]?.precipSum ?? null;
   const windNow = cn("wind_speed_10m");
-  let sprayWindow: SprayWindow | null = null;
-  if (windNow != null || precipToday != null) {
-    const w = windNow ?? 0;
-    const r = precipToday ?? 0;
-    sprayWindow = w >= 25 || r >= 5 ? "poor" : w >= 15 || r >= 1 ? "marginal" : "good";
-  }
+  const sprayWindow = sprayWindowOf(windNow, precipToday);
 
   // Frost watch: how many of the outlook nights dip to or below 0 °C, and the coldest.
   let minTMinC: number | null = null;

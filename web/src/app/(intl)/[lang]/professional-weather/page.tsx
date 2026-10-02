@@ -64,8 +64,13 @@ export default async function LocalizedProPage({ params }: { params: Promise<{ l
           before the first reading (live, 12.09.2026). */}
       <ProBoard />
       <ProIntro lang={lang} />
-      <ProFaq lang={lang} />
       <ViewExplore view="pro" lang={lang} />
+      {/* Die FAQ steht ZULETZT. Sie beantwortet Fragen, die beim Lesen entstehen, und kann
+          deshalb nicht vor dem Inhalt stehen, auf den sie sich bezieht - weder fuer einen
+          Leser noch als erstes Gliederungssignal: bis zum 02.10.2026 war die FAQ-Ueberschrift
+          auf fuenfzehn Hubs das erste <h2> der Seite. Das FAQPage-JSON-LD ist davon
+          unberuehrt - nur die Stelle im DOM aendert sich. */}
+      <ProFaq lang={lang} />
     </div>
   );
 }

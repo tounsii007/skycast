@@ -32,7 +32,6 @@ export default async function LocalizedCopilotPage({ params }: { params: Promise
       <AdBanner />
       <AdMobileBanner />
       <ViewIntro view="copilot" lang={lang} />
-      <ViewFaq view="copilot" lang={lang} />
       <AdRectangle />
 
       {/* Second mobile unit — the rectangle above is tablet/desktop only, so without this the
@@ -41,6 +40,12 @@ export default async function LocalizedCopilotPage({ params }: { params: Promise
           interrupting one. */}
       <AdMobileBanner />
       <ViewExplore view="copilot" lang={lang} />
+      {/* Die FAQ steht ZULETZT. Sie beantwortet Fragen, die beim Lesen entstehen, und kann
+          deshalb nicht vor dem Inhalt stehen, auf den sie sich bezieht - weder fuer einen
+          Leser noch als erstes Gliederungssignal: bis zum 02.10.2026 war die FAQ-Ueberschrift
+          auf fuenfzehn Hubs das erste <h2> der Seite. Das FAQPage-JSON-LD ist davon
+          unberuehrt - nur die Stelle im DOM aendert sich. */}
+      <ViewFaq view="copilot" lang={lang} />
       <AdBanner visibilityClassName="hidden lg:block" />
     </div>
   );

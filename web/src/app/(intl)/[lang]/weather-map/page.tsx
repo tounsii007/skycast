@@ -77,8 +77,13 @@ export default async function LocalizedMapPage({ params }: { params: Promise<{ l
       <AdMobileBanner />
       <MajorCitiesTable rows={cityRows} lang={lang} />
       <ViewIntro view="map" lang={lang} />
-      <ViewFaq view="map" lang={lang} />
       <ViewExplore view="map" lang={lang} />
+      {/* Die FAQ steht ZULETZT. Sie beantwortet Fragen, die beim Lesen entstehen, und kann
+          deshalb nicht vor dem Inhalt stehen, auf den sie sich bezieht - weder fuer einen
+          Leser noch als erstes Gliederungssignal: bis zum 02.10.2026 war die FAQ-Ueberschrift
+          auf fuenfzehn Hubs das erste <h2> der Seite. Das FAQPage-JSON-LD ist davon
+          unberuehrt - nur die Stelle im DOM aendert sich. */}
+      <ViewFaq view="map" lang={lang} />
     </div>
   );
 }
