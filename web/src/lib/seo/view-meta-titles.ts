@@ -29,6 +29,7 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
     flood: "Flood Risk — River Discharge & Return Levels",
     river: "River Weather — Discharge, Trend & Season",
     history: "Weather History — Past Months & Yearly Trends",
+    records: "Weather Records — Hottest & Coldest Cities Now",
   },
   de: {
     hourly: "Stündliches Wetter – 48 Stunden im Überblick",
@@ -42,6 +43,7 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
     flood: "Hochwasserrisiko – Abfluss & Wiederkehrwerte",
     river: "Flusswetter – Abfluss, Trend & Jahresgang",
     history: "Wetterrückblick – Monate, Jahre & Trends",
+    records: "Wetterextreme – heißeste und kälteste Städte",
   },
   fr: {
     hourly: "Météo heure par heure — les 48 prochaines heures",
@@ -55,6 +57,7 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
     flood: "Risque de crue — débit et niveaux de retour",
     river: "Météo des rivières — débit, tendance, saison",
     history: "Historique météo — mois passés et tendances",
+    records: "Extrêmes météo — villes plus chaudes et froides",
   },
   es: {
     hourly: "El tiempo por horas — las próximas 48 horas",
@@ -68,6 +71,7 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
     flood: "Riesgo de crecida — caudal y periodos de retorno",
     river: "Meteo de ríos — caudal, tendencia y estación",
     history: "Historial del tiempo — meses y tendencias",
+    records: "Extremos del tiempo — ciudades cálidas y frías",
   },
   it: {
     hourly: "Meteo ora per ora — le prossime 48 ore",
@@ -81,6 +85,7 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
     flood: "Rischio piena — portata e tempi di ritorno",
     river: "Meteo fiumi — portata, tendenza e stagione",
     history: "Storico meteo — mesi passati e tendenze",
+    records: "Estremi meteo — città più calde e più fredde ora",
   },
   ar: {
     hourly: "الطقس ساعة بساعة — الـ48 ساعة القادمة",
@@ -94,6 +99,7 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
     flood: "خطر الفيضان — تصريف النهر ومستويات العودة",
     river: "طقس الأنهار — التصريف والاتجاه والموسم",
     history: "سجل الطقس — الأشهر الماضية والاتجاهات",
+    records: "أرقام الطقس القياسية — أحر المدن وأبردها الآن",
   },
   bg: {
     hourly: "Времето по часове – следващите 48 часа",
@@ -107,6 +113,7 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
     flood: "Риск от наводнение – отток и нива на връщане",
     river: "Речно време – отток, тенденция и сезон",
     history: "История на времето – месеци и тенденции",
+    records: "Климатични крайности – най-топли и най-студени",
   },
   ca: {
     hourly: "El temps hora a hora — les pròximes 48 hores",
@@ -120,6 +127,7 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
     flood: "Risc d'inundació — cabal i períodes de retorn",
     river: "Meteo de rius — cabal, tendència i estació",
     history: "Històric del temps — mesos i tendències",
+    records: "Extrems meteorològics — ciutats càlides i fredes",
   },
   cs: {
     hourly: "Počasí po hodinách – nejbližších 48 hodin",
@@ -133,6 +141,7 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
     flood: "Riziko povodně – průtok a doby opakování",
     river: "Počasí na řekách – průtok, trend, sezona",
     history: "Historie počasí – minulé měsíce a trendy",
+    records: "Teplotní extrémy – nejteplejší a nejchladnější",
   },
   da: {
     hourly: "Vejr time for time – de næste 48 timer",
@@ -146,6 +155,7 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
     flood: "Oversvømmelsesrisiko – vandføring og niveauer",
     river: "Flodvejr – vandføring, tendens og sæson",
     history: "Vejrhistorik – tidligere måneder og trends",
+    records: "Vejrekstremer – varmeste og koldeste byer nu",
   },
   el: {
     hourly: "Καιρός ανά ώρα — οι επόμενες 48 ώρες αναλυτικά",
@@ -159,6 +169,7 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
     flood: "Κίνδυνος πλημμύρας — παροχή και στάθμες",
     river: "Καιρός ποταμών — παροχή, τάση και εποχή",
     history: "Ιστορικό καιρού — περασμένοι μήνες και τάσεις",
+    records: "Ακραίες τιμές καιρού — ζεστές και κρύες πόλεις",
   },
   et: {
     hourly: "Ilm tunni kaupa – järgmised 48 tundi täpselt",
@@ -172,6 +183,7 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
     flood: "Üleujutusoht – vooluhulk ja kordusajad",
     river: "Jõeilm – vooluhulk, trend ja hooajalisus",
     history: "Ilma ajalugu – möödunud kuud ja trendid",
+    records: "Ilmaekstreemid – soojimad ja külmimad linnad",
   },
   fa: {
     hourly: "آب‌وهوای ساعتی — 48 ساعت آینده، ساعت به ساعت",
@@ -185,6 +197,7 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
     flood: "خطر سیلاب — دبی رودخانه و دوره بازگشت",
     river: "هوای رودخانه — دبی، روند و تغییرات فصلی",
     history: "تاریخچه هوا — ماه‌های گذشته و روندهای سالانه",
+    records: "رکوردهای آب‌وهوا — گرم‌ترین و سردترین شهرها",
   },
   fi: {
     hourly: "Sää tunneittain – seuraavat 48 tuntia",
@@ -198,6 +211,7 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
     flood: "Tulvariski – virtaama ja toistuvuustasot",
     river: "Jokisää – virtaama, trendi ja vuodenaika",
     history: "Säähistoria – menneet kuukaudet ja trendit",
+    records: "Sääääripäät – lämpimimmät ja kylmimmät kaupungit",
   },
   hr: {
     hourly: "Vrijeme po satima – sljedećih 48 sati uživo",
@@ -211,6 +225,7 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
     flood: "Rizik od poplave – protok i povratna razdoblja",
     river: "Vrijeme na rijekama – protok, trend, sezona",
     history: "Povijest vremena – prošli mjeseci i trendovi",
+    records: "Vremenski ekstremi – najtopliji i najhladniji",
   },
   hu: {
     hourly: "Óránkénti időjárás – a következő 48 óra",
@@ -224,6 +239,7 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
     flood: "Árvízkockázat – vízhozam és visszatérési szint",
     river: "Folyóidőjárás – vízhozam, trend és évszak",
     history: "Időjárás-archívum – elmúlt hónapok, trendek",
+    records: "Időjárási szélsőségek – legmelegebb, leghidegebb",
   },
   is: {
     hourly: "Veður klukkustund fyrir klukkustund – 48 tímar",
@@ -237,6 +253,7 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
     flood: "Flóðahætta – rennsli og endurkomustig",
     river: "Árveður – rennsli, þróun og árstíðasveifla",
     history: "Veðursaga – liðnir mánuðir og langtímaþróun",
+    records: "Veðuröfgar – heitustu og köldustu borgirnar núna",
   },
   ja: {
     hourly: "時間別天気予報——48時間を1時間きざみで",
@@ -250,6 +267,7 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
     flood: "洪水リスク——河川流量と再現期間の目安を表示",
     river: "河川の天気——流量・傾向・季節変化を表示",
     history: "天気の履歴——過去の月ごとの推移と長期の傾向",
+    records: "気象の極値——いま最も暑い都市と最も寒い都市",
   },
   ko: {
     hourly: "시간별 일기예보 — 앞으로 48시간 상세 예보",
@@ -263,6 +281,7 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
     flood: "홍수 위험 — 하천 유량과 재현 기간 안내",
     river: "하천 날씨 — 유량, 추세, 계절 변화 확인",
     history: "날씨 기록 — 지난달과 연도별 추세 비교",
+    records: "기상 극값 — 지금 가장 덥고 가장 추운 도시 순위",
   },
   lt: {
     hourly: "Orai kas valandą – artimiausios 48 valandos",
@@ -276,6 +295,7 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
     flood: "Potvynio rizika – debitas ir pasikartojimo lygiai",
     river: "Upių orai – debitas, tendencija ir sezonas",
     history: "Orų istorija – praėję mėnesiai ir tendencijos",
+    records: "Orų kraštutinumai – šilčiausi ir šalčiausi",
   },
   lv: {
     hourly: "Laikapstākļi pa stundām – nākamās 48 stundas",
@@ -289,6 +309,7 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
     flood: "Plūdu risks – caurplūdums un atkārtošanās",
     river: "Upju laiks – caurplūdums, tendence, sezona",
     history: "Laika vēsture – iepriekšējie mēneši un tendences",
+    records: "Laika ekstrēmi – siltākās un aukstākās pilsētas",
   },
   nb: {
     hourly: "Vær time for time – de neste 48 timene",
@@ -302,6 +323,7 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
     flood: "Flomrisiko – vannføring og gjentaksnivåer",
     river: "Elvevær – vannføring, trend og sesong",
     history: "Værhistorikk – tidligere måneder og trender",
+    records: "Værekstremer – varmeste og kaldeste byer nå",
   },
   nl: {
     hourly: "Weer per uur – de komende 48 uur in beeld",
@@ -315,6 +337,7 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
     flood: "Overstromingsrisico – afvoer en herhalingstijden",
     river: "Rivierweer – afvoer, trend en seizoen",
     history: "Weerhistorie – afgelopen maanden en trends",
+    records: "Weerextremen – heetste en koudste steden nu",
   },
   pl: {
     hourly: "Pogoda godzinowa – najbliższe 48 godzin",
@@ -328,6 +351,7 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
     flood: "Ryzyko powodzi – przepływ i poziomy powrotu",
     river: "Pogoda na rzekach – przepływ, trend, sezon",
     history: "Historia pogody – minione miesiące i trendy",
+    records: "Ekstrema pogodowe – najcieplejsze i najzimniejsze",
   },
   pt: {
     hourly: "Meteorologia hora a hora — as próximas 48 horas",
@@ -341,6 +365,7 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
     flood: "Risco de cheia — caudal e períodos de retorno",
     river: "Meteo dos rios — caudal, tendência e estação",
     history: "Histórico do tempo — meses e tendências",
+    records: "Extremos do tempo — cidades mais quentes e frias",
   },
   ro: {
     hourly: "Vremea din oră în oră — următoarele 48 de ore",
@@ -354,6 +379,7 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
     flood: "Risc de inundații — debit și perioade de revenire",
     river: "Meteo pe râuri — debit, tendință și sezon",
     history: "Istoric meteo — lunile trecute și tendințe",
+    records: "Extreme meteo — cele mai calde și reci orașe",
   },
   ru: {
     hourly: "Погода по часам — прогноз на 48 часов",
@@ -367,6 +393,7 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
     flood: "Риск паводка — расход воды и уровни возврата",
     river: "Погода на реках — расход, тренд и сезон",
     history: "История погоды — прошлые месяцы и тренды",
+    records: "Погодные экстремумы — самые жаркие и холодные",
   },
   sk: {
     hourly: "Počasie po hodinách – najbližších 48 hodín",
@@ -380,6 +407,7 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
     flood: "Riziko povodne – prietok a doby opakovania",
     river: "Počasie na riekach – prietok, trend, sezóna",
     history: "História počasia – minulé mesiace a trendy",
+    records: "Teplotné extrémy – najteplejšie a najchladnejšie",
   },
   sl: {
     hourly: "Vreme po urah – naslednjih 48 ur natančno",
@@ -393,6 +421,7 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
     flood: "Nevarnost poplav – pretok in povratne dobe",
     river: "Vreme na rekah – pretok, trend in sezona",
     history: "Zgodovina vremena – pretekli meseci in trendi",
+    records: "Vremenski ekstremi – najtoplejša in najhladnejša",
   },
   sv: {
     hourly: "Väder timme för timme – de närmaste 48 timmarna",
@@ -406,6 +435,7 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
     flood: "Översvämningsrisk – vattenföring och nivåer",
     river: "Flodväder – vattenföring, trend och säsong",
     history: "Väderhistorik – tidigare månader och trender",
+    records: "Väderextremer – varmaste och kallaste städerna",
   },
   tr: {
     hourly: "Saatlik hava durumu – önümüzdeki 48 saat",
@@ -419,6 +449,7 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
     flood: "Taşkın riski – akım ve tekerrür seviyeleri",
     river: "Nehir hava durumu – akım, eğilim ve mevsim",
     history: "Hava geçmişi – geçmiş aylar ve eğilimler",
+    records: "Hava uç değerleri – en sıcak ve en soğuk şehirler",
   },
   uk: {
     hourly: "Погода погодинно — найближчі 48 годин",
@@ -432,6 +463,7 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
     flood: "Ризик повені — витрата води та рівні повені",
     river: "Погода на річках — витрата, тренд, сезон",
     history: "Історія погоди — минулі місяці та тренди",
+    records: "Погодні екстремуми — найтепліші та найхолодніші",
   },
   vi: {
     hourly: "Thời tiết theo giờ — 48 giờ tới chi tiết",
@@ -445,6 +477,7 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
     flood: "Nguy cơ lũ — lưu lượng sông và mức tái hiện",
     river: "Thời tiết sông — lưu lượng, xu hướng, mùa",
     history: "Lịch sử thời tiết — tháng trước và xu hướng",
+    records: "Kỷ lục thời tiết — thành phố nóng và lạnh nhất",
   },
   zh: {
     hourly: "逐小时天气预报——未来48小时逐时详细预报",
@@ -458,6 +491,7 @@ export const VIEW_META_TITLES: Record<string, Record<string, string>> = {
     flood: "洪水风险——河流流量与重现期水位的参考值",
     river: "河流天气——流量、趋势与季节变化的总览表",
     history: "天气历史——过去各月变化与长期趋势的对比",
+    records: "天气极值——当前最热与最冷城市的实时排行",
   },
 };
 

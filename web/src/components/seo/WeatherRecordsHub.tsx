@@ -5,6 +5,9 @@ import { SITE_URL } from "@/lib/site";
 import { allCountriesDetailed } from "@/lib/db/seo";
 import { localizedCountry } from "@/lib/place-i18n";
 import { tstr } from "@/lib/i18n-server";
+import { viewMetaTitle } from "@/lib/seo/view-meta-titles";
+import { absoluteTitle, fullWidthTitle } from "@/lib/seo/title-clamp";
+import { weatherRecordsHubDesc } from "@/lib/seo/weather-records-hub-i18n";
 import { localizedHreflang } from "@/lib/seo/i18n-seo";
 import { hasWeatherRecordsLocale } from "@/lib/seo/weather-records-i18n";
 import { hubStrings } from "@/lib/seo/hub-i18n";
@@ -44,15 +47,24 @@ export function weatherRecordsHubMetadata(lang: string): Metadata {
   const translated = recordsHubTranslated(lang);
   // Bare title — the root layout's `%s — Weathervio` template adds the brand suffix to the
   // document <title>; OG/Twitter get the branded form explicitly (no template applies there).
-  const title = tstr(lang, "nav.records");
-  const branded = `${title} — Weathervio`;
-  const description = `Live weather extremes by country — the hottest, coldest, windiest and wettest cities right now, ranked. Pick a country for its current records.`;
+  // Der Titel kam aus `nav.records` — einem NAVIGATIONSETIKETT von 15 Zeichen („Weather records").
+  // Ausgeliefert waren damit 30 Zeichen inklusive Marke, also die halbe SERP-Zeile leer und kein
+  // Begriff, den jemand tippt (gemessen an der Produktion, 02.10.2026). VIEW_META_TITLES traegt
+  // jetzt eine eigene Snippet-Zeile; die Ueberschrift der Seite behaelt ihr kurzes Etikett.
+  const heading = tstr(lang, "nav.records");
+  const rawTitle = viewMetaTitle(lang, "records") ?? heading;
+  const title = absoluteTitle(rawTitle);
+  // Die Social-Felder bekommen keine Marke angehaengt, also auch keinen Markenabzug.
+  const branded = fullWidthTitle(rawTitle);
+  // Die Beschreibung stand hier als englisches Literal — auf allen 34 Sprachfassungen.
+  const description = weatherRecordsHubDesc(lang);
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${PATH}`;
   // The hub shipped no og:image (an openGraph block without `images` also suppresses the
   // root card), so a share of the extremes hub previewed as plain text.
-  const images = ogCityImage(title, "", lang, branded, { kind: "records" });
+  const images = ogCityImage(heading, "", lang, branded, { kind: "records" });
   return {
-    title,
+    // `absolute`, weil absoluteTitle schon entschieden hat, ob die Marke passt.
+    title: { absolute: title },
     description,
     alternates: { canonical, languages: localizedHreflang(PATH, SITE_URL, recordsHubTranslated) },
     openGraph: { title: branded, description, url: canonical, siteName: "Weathervio", type: "website", images },

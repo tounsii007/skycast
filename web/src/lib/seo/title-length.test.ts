@@ -21,7 +21,7 @@ const SUFFIX = TITLE_SUFFIX_WIDTH;
 // Am 02.10.2026 um sechs erweitert: /air-quality, /pollen, /climate, /flood-risk,
 // /river-weather und /weather-history lieferten 23-30 Zeichen Titel ("Flood Risk — Weathervio")
 // und warfen damit die halbe Snippet-Zeile weg.
-const VIEWS = ["hourly", "copilot", "pro", "severe", "flight", "air", "pollen", "climate", "flood", "river", "history"] as const;
+const VIEWS = ["hourly", "copilot", "pro", "severe", "flight", "air", "pollen", "climate", "flood", "river", "history", "records"] as const;
 const HEADING_KEY: Record<string, string> = {
   hourly: "page.hourlyTitle",
   copilot: "page.copilotTitle",
@@ -34,6 +34,8 @@ const HEADING_KEY: Record<string, string> = {
   flood: "page.floodRiskTitle",
   river: "page.riverWeatherTitle",
   history: "page.historyTitle",
+  // /weather-records traegt kein `page.*Title` — seine Ueberschrift ist das Navigationsetikett.
+  records: "nav.records",
 };
 
 describe("every configured language covers every view", () => {

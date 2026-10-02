@@ -393,6 +393,28 @@ export function hasHubLocale(lang: string): boolean {
  *
  * `vars` is optional, so the 35 call sites that pass a plain key are unaffected.
  */
+/**
+ * Derselbe Nachschlag OHNE die Klammer — fuer Aufrufer, die den Titel selbst budgetieren.
+ *
+ * `hubStrings` klammert jeden Titelschluessel auf das Koerperbudget von 49 Spalten, weil die
+ * Titelvorlage " — Weathervio" anfuegt. Das ist fuer die meisten Seiten richtig und fuer die
+ * Verzeichnis-Hubs falsch: deren uebersetzter Titel traegt den Suchbegriff im SCHWANZ, und die
+ * Klammer wirft genau den weg.
+ *
+ * Gemessen an der Produktion am 02.10.2026: `dir.metaTitle` steht in 34 Sprachen als
+ * „Weather by City — City Directory for Every Country" (49 Spalten) in der Tabelle — ausgeliefert
+ * wurde „Weather by City — Weathervio", also 30 Zeichen, der halbe Platz leer und kein einziger
+ * Begriff aus dem Schwanz. Nicht die Uebersetzung fehlte, die Klammer hat sie abgeschnitten.
+ *
+ * Der Aufrufer nimmt dann `absoluteTitle`: das budgetiert den eigenen Text auf die volle
+ * SERP-Breite und haengt die Marke nur an, wenn sie noch passt. Dieselbe Entscheidung wie in
+ * components/seo/ActivityRanking, dort steht die Messung dahinter.
+ */
+export function hubStringRaw(lang: string, key: string): string {
+  const M = T[hasHubLocale(lang) ? lang : "en"];
+  return M[key] ?? T.en[key] ?? key;
+}
+
 export function hubStrings(lang: string) {
   const M = T[hasHubLocale(lang) ? lang : "en"];
   const EN = T.en;
