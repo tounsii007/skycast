@@ -44,13 +44,22 @@ describe("cityVerticalLinks", () => {
     expect(cityVerticalLinks(village, "de")).toEqual([]);
   });
 
-  // GSC 16.09.2026: 60,721 URLs "Excluded by noindex", 169 of 180 samples localized twins. A 77k
-  // town's German vertical pages answer noindex (localized floor 500k), so a German page must not
-  // link them — while its English page, which IS indexable, keeps every chip.
-  it("gates by the page LANGUAGE: a 77k town gets no localized vertical links, its English page does", () => {
-    expect(cityVerticalLinks(marburg, "de")).toEqual([]);
+  // GSC 16.09.2026: 60,721 URLs "Excluded by noindex", 169 of 180 samples localized twins — ein
+  // Verweis auf eine noindex-Seite hilft ihr nicht, er laedt Googlebot nur ein.
+  //
+  // SEIT 02.10.2026 entscheidet nicht mehr „lokalisiert ja/nein", sondern ob die Sprache die
+  // Sprache VOR ORT ist (lang-country.ts). Marburg ist eine DEUTSCHE Stadt ueber 50k: „Regenradar
+  // Marburg" ist eine echte deutsche Anfrage, die deutsche Seite ist indexierbar und wird
+  // verlinkt. Die 500k-Schranke gilt unveraendert fuer jede FREMDE Sprache — und genau das ist
+  // der Fall, fuer den sie geschrieben wurde.
+  it("gates by the page LANGUAGE: die Sprache vor Ort wird verlinkt, die fremde nicht", () => {
+    expect(cityVerticalLinks(marburg, "de").length).toBeGreaterThan(0);
     expect(cityVerticalLinks(marburg, "en").length).toBeGreaterThan(0);
+    expect(cityVerticalLinks(marburg, "ja")).toEqual([]);
+    expect(cityVerticalLinks(marburg, "fi")).toEqual([]);
+    // Ueber 500k traegt auch die fremde Sprache.
     expect(cityVerticalLinks(metro, "de").length).toBeGreaterThan(0);
+    expect(cityVerticalLinks(metro, "ja").length).toBeGreaterThan(0);
   });
 
   it("targets the vertical route, not /weather, and keeps the language prefix", () => {
@@ -99,8 +108,11 @@ describe("cityMoreForLinks", () => {
     expect(keys).not.toContain("nowcast");
   });
 
-  it("keeps only the PRIMARY-tier exits on a localized page below the 500k floor", () => {
-    expect(cityMoreForLinks(marburg, "de", "nowcast").map((l) => l.view)).toEqual(["weather", "hourly"]);
+  it("keeps only the PRIMARY-tier exits on a FOREIGN-language page below the 500k floor", () => {
+    // Seit 02.10.2026 ist „lokalisiert" nicht mehr die Frage, sondern „fremd": die japanische
+    // Seite einer 77k-Stadt in Deutschland bleibt noindex, ihre deutsche nicht.
+    expect(cityMoreForLinks(marburg, "ja", "nowcast").map((l) => l.view)).toEqual(["weather", "hourly"]);
+    expect(cityMoreForLinks(marburg, "de", "nowcast").map((l) => l.view).length).toBeGreaterThan(2);
   });
 
   it("keeps the PRIMARY-tier exits on a place below every secondary gate", () => {

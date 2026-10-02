@@ -58,6 +58,7 @@ import { surfContinentParams, surfCountryParams } from "@/lib/seo/surf-region";
 import { bestTimeContinentParams, bestTimeCountryParams } from "@/lib/seo/besttime-region";
 import { riverPaths } from "@/lib/seo/flood-rivers";
 import { countryCcFromSlug } from "@/lib/seo/country-slug";
+import { langMatchesCountry } from "@/lib/seo/lang-country";
 import { MA } from "@/lib/warnings/sources/meteoalarm";
 import { COUNTRY_CODES } from "@/lib/country-geo";
 import { isRetiredPath } from "@/lib/seo/retired-views";
@@ -290,6 +291,19 @@ let cachedLocalizable: Set<string> | null = null;
 // single-segment ones (/climate/<slug>, /climate-risk/<slug>, /best-time-to-visit/<slug>).
 let cachedLocalizedTwinPaths: Set<string> | null = null;
 let cachedLocalizedTwinSlugs: Set<string> | null = null;
+// Die ZWEITE Haelfte desselben Tores, seit cityDataRobotsLang die Sprache vor Ort kennt
+// (02.10.2026, lang-country.ts): passt die Sprache zum Land des Ortes, gilt nicht die
+// 500k-Schranke, sondern die englische 50k-Schranke — der Zwilling ist dann indexierbar und sein
+// <xhtml:link> gehoert beworben.
+//
+// Beide Mengen halten genau das fest, was man dafuer wissen muss und aus dem PFAD allein nicht
+// ableiten kann: welche Orte die 50k-Schranke STRIKT bestehen. Es waere verlockend, sich die
+// Mengen zu sparen und aus der blossen Anwesenheit im Sitemap auf „also ueber 50k" zu schliessen
+// — aber nicht jede Vertikalenliste stammt aus `topCitiesStrict`, und eine Verwaltungssitz-Liste
+// enthaelt Orte unter 50k, die `cityDataRobots` (ohne Sitz-Ausnahme) noindexiert. Genau so
+// entstuende wieder das Ueberbewerben, gegen das cityHreflang geschrieben wurde.
+let cachedSecondaryTwinPaths: Set<string> | null = null;
+let cachedEditorialSlugCc: Map<string, string> | null = null;
 
 // Memoize the PROMISE (the source arrays now stream from the Java-primary lib/db/seo), so the
 // whole build/revalidation shares one computation.
@@ -413,6 +427,9 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   // admin-seat exemption, so the non-strict query would hand back ~46k admin seats whose localized
   // twins are noindex — exactly the over-advertising this set exists to stop.
   cachedLocalizedTwinPaths = new Set(await cityPathsAbovePop(LOCALIZED_SECONDARY_MIN_POP, 100_000, true));
+  // Dieselbe Quelle wie die Vertikalenlisten unten (STRIKT, also ohne Verwaltungssitze): wer hier
+  // drinsteht, besteht die englische 50k-Schranke — und damit auch die Sprache-vor-Ort-Ausnahme.
+  cachedSecondaryTwinPaths = new Set(topCitiesStrict);
   const airQuality = topCitiesStrict.map((p) => p.replace("/weather/", "/air-quality/")); // ⭐⭐⭐⭐
   // Solar / PV forecast per-city pages (⭐⭐⭐⭐). Worldwide coverage (forecast-model irradiance),
   // so the same substantial-city floor as air-quality applies.
@@ -501,6 +518,13 @@ async function computeCategories(): Promise<SitemapCategory[]> {
     editorialCities
       .filter((c) => c.pop >= LOCALIZED_SECONDARY_MIN_POP)
       .map((c) => (c.slug && c.slug.length ? c.slug : citySlug(c))),
+  );
+  // Derselbe Slug, aber mit dem Laendercode: die einsegmentigen Vertikalen (/climate/<slug>)
+  // tragen das Land nicht im Pfad, und ohne Land kann die Sprache-vor-Ort-Frage nicht gestellt
+  // werden. `editorialCities` ist bereits auf >= 50k UND citySecondaryIndexable gefiltert, die
+  // blosse Mitgliedschaft hier ist also zugleich der Nachweis der englischen Schranke.
+  cachedEditorialSlugCc = new Map(
+    editorialCities.map((c) => [c.slug && c.slug.length ? c.slug : citySlug(c), c.countryCode]),
   );
   const pollen = editorialCities
     .filter((c) => isPollenCoverage(c.lat, c.lon))
@@ -935,6 +959,10 @@ const SECONDARY_HUB_VIEW: Record<string, string> = {
 // LOWER bar than the 500k the far broader secondary verticals apply — the inconsistency behind a
 // large share of the "Crawled - currently not indexed" bucket. microNicheRobots now takes the
 // language, so the sitemap has to collapse their clusters at the same point the page does.
+/** Die drei Micro-Niche-Praefixe aus der Liste unten — sie folgen microNicheGate, nicht
+ *  cityDataRobotsLang, und bleiben deshalb von der Sprache-vor-Ort-Ausnahme ausgenommen. */
+const MICRO_NICHE_PREFIXES = ["/soaring-weather/", "/forecast-confidence/", "/air-quality-history/"];
+
 const LOCALIZED_FLOOR_CITY_VERTICALS = [
   "/soaring-weather/",
   "/forecast-confidence/",
@@ -994,6 +1022,46 @@ async function localizedTwinsIndexable(path: string): Promise<boolean> {
   return true;
 }
 
+/**
+ * Ist der `/<lang>/`-Zwilling dieser URL in DIESER EINEN Sprache indexierbar?
+ *
+ * `localizedTwinsIndexable` beantwortet die Frage fuer alle Sprachen zugleich (500k-Schranke).
+ * Seit dem 02.10.2026 reicht das nicht mehr: eine Stadt zwischen 50k und 500k ist in der Sprache
+ * ihres eigenen Landes indexierbar und in den uebrigen 32 nicht. Diese Funktion ist das
+ * Sitemap-Gegenstueck zu `cityHreflang` — beide muessen dieselbe Antwort geben, sonst widerspricht
+ * die Datei der Seite, und Google liest beide.
+ *
+ * Die 500k-Antwort bleibt der erste Zweig: was ohnehin fuer alle Sprachen gilt, braucht keinen
+ * Laendervergleich.
+ */
+async function localizedTwinIndexableForLang(path: string, lang: string): Promise<boolean> {
+  if (await localizedTwinsIndexable(path)) return true;
+  // Die MICRO-NICHE-Familie steht zwar in LOCALIZED_FLOOR_CITY_VERTICALS, hat die
+  // Sprache-vor-Ort-Ausnahme aber ausdruecklich NICHT (microNicheGate, dort begruendet: die drei
+  // Ansichten sind stillgelegt). Ohne diese Zeile wuerde die Sitemap fuer sie Alternates bewerben,
+  // die die Seite als noindex beantwortet — genau der Widerspruch zwischen Datei und Seite, gegen
+  // den localizedTwinsIndexable ueberhaupt geschrieben wurde.
+  if (MICRO_NICHE_PREFIXES.some((v) => path.startsWith(v))) return false;
+  const prefix = LOCALIZED_FLOOR_CITY_VERTICALS.find((v) => path.startsWith(v));
+  if (prefix) {
+    const rest = path.slice(prefix.length);
+    const parts = rest.split("/");
+    if (parts.length !== 2) return false;
+    await buildCategories();
+    // Die 50k-Schranke zuerst, der Laendervergleich danach: ein Ort, der die englische Schranke
+    // nicht besteht, ist in KEINER Sprache indexierbar, auch nicht in seiner eigenen.
+    if (!cachedSecondaryTwinPaths!.has(`/weather/${rest}`)) return false;
+    return langMatchesCountry(lang, countryCcFromSlug(parts[0]));
+  }
+  const m = LOCALIZED_FLOOR_SLUG_VERTICAL.exec(path);
+  if (m) {
+    await buildCategories();
+    const cc = cachedEditorialSlugCc!.get(m[1]);
+    return cc ? langMatchesCountry(lang, cc) : false;
+  }
+  return false;
+}
+
 export async function sitemapHreflang(path: string, siteUrl: string): Promise<Record<string, string> | null> {
   const cluster = await hreflangCluster(path, siteUrl);
   // Der Floor wird am ENGLISCHEN Pfad entschieden, auch wenn hier ein /<lang>-Zwilling ankommt:
@@ -1004,10 +1072,14 @@ export async function sitemapHreflang(path: string, siteUrl: string): Promise<Re
   const m = /^\/([a-z]{2})(\/.*)$/.exec(path);
   const forFloor = m && (SEO_LANGS as readonly string[]).includes(m[1]) ? m[2] : path;
   if (!cluster || (await localizedTwinsIndexable(forFloor))) return cluster;
-  // Below the localized floor the cluster collapses to the English self-reference — the same
-  // shape cityHreflang leaves on the page, so sitemap and <head> stay byte-for-byte in agreement.
+  // Unterhalb der 500k-Schranke faellt der Cluster NICHT mehr pauschal auf die englische
+  // Selbstreferenz zusammen: seit dem 02.10.2026 ueberlebt die Sprache des eigenen Landes. Fuer
+  // /rain-nowcast/germany/kassel bleiben damit en, x-default und de — denselben Satz emittiert
+  // cityHreflang auf der Seite, Datei und <head> bleiben Zeichen fuer Zeichen einig.
   const gated: Record<string, string> = {};
-  for (const [lang, href] of Object.entries(cluster)) if (lang === "en" || lang === "x-default") gated[lang] = href;
+  for (const [lang, href] of Object.entries(cluster)) {
+    if (lang === "en" || lang === "x-default" || (await localizedTwinIndexableForLang(forFloor, lang))) gated[lang] = href;
+  }
   return gated;
 }
 

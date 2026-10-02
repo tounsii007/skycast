@@ -33,9 +33,19 @@ vi.mock("@/lib/db/seo", () => ({
     Array.from({ length: Math.min(n, 50) }, (_, i) => `/weather/germany/city${i}`),
   // Honour minPop: the 500k call (LOCALIZED_SECONDARY_MIN_POP) must return a STRICTLY smaller set
   // than the 50k one, or the localized-floor gate is untested — every path would look eligible.
-  cityPathsAbovePop: async (minPop: number, cap: number) => {
+  //
+  // Und `strict` ebenfalls. Der Mock hat das dritte Argument bis zum 02.10.2026 verschluckt,
+  // obwohl die Quelle an drei Stellen betont, dass es tragend ist („STRICT is load-bearing, not
+  // decoration"): ohne Ausnahme liefert die Abfrage alle ~46k Verwaltungssitze unabhaengig von
+  // ihrer Einwohnerzahl. Genau das beschreibt der Kopfkommentar oben fuer „secu" — ein
+  // rumaenisches Dorf, das nur ueber die Sitz-Ausnahme in die 50k-Liste geraet. Solange der Mock
+  // das nicht abbildet, sieht jede Pruefung, die auf STRIKT baut, eine Welt ohne Sitze und
+  // bestaetigt sich selbst.
+  cityPathsAbovePop: async (minPop: number, cap: number, strict?: boolean) => {
     const base = Array.from({ length: Math.min(cap, 30) }, (_, i) => `/weather/germany/city${i}`);
-    return minPop >= 500_000
+    if (minPop >= 500_000) return [...base, ...BIG_CITY_PATHS].slice(0, cap);
+    // Nur die NICHT-strikte 50k-Abfrage traegt den Sitz mit.
+    return strict
       ? [...base, ...BIG_CITY_PATHS].slice(0, cap)
       : [...base, ...BIG_CITY_PATHS, ...SMALL_CITY_PATHS].slice(0, cap);
   },
@@ -305,10 +315,19 @@ describe("sitemapHreflang — routes each path to the RIGHT locale gate", () => 
   );
 
   // Sitemap and <head> must not disagree: cityHreflang applies the identical filter on the page.
-  it("the localized floor collapses /climate + /climate-risk to the English self-reference", async () => {
+  it("the localized floor collapses /climate + /climate-risk to English PLUS die Sprache vor Ort", async () => {
     // city20 sits between the two floors; city1 clears the localized one.
-    expect(Object.keys((await sitemapHreflang("/climate/city20", URL))!).sort()).toEqual(["en", "x-default"]);
-    expect(Object.keys((await sitemapHreflang("/climate-risk/city20", URL))!).sort()).toEqual(["en", "x-default"]);
+    //
+    // SEIT 02.10.2026: die Fixture-Staedte tragen countryCode "DE", city20 ist also eine deutsche
+    // Stadt von ~100k. Ihre DEUTSCHE Seite indexiert (Sprache vor Ort, 50k-Schranke), ihre
+    // japanische nicht — der Cluster faellt daher auf en + x-default + de zusammen statt auf
+    // en + x-default. Das ist die Korrektur, nicht ein Leck: cityHreflang filtert auf der Seite
+    // identisch, Datei und <head> bleiben einig.
+    expect(Object.keys((await sitemapHreflang("/climate/city20", URL))!).sort()).toEqual(["de", "en", "x-default"]);
+    expect(Object.keys((await sitemapHreflang("/climate-risk/city20", URL))!).sort()).toEqual(["de", "en", "x-default"]);
+    // Die fremde Sprache bleibt im selben Band draussen — der urspruengliche Zweck der Schranke.
+    expect((await sitemapHreflang("/climate/city20", URL))!["ja"]).toBeUndefined();
+    expect((await sitemapHreflang("/climate-risk/city20", URL))!["fr"]).toBeUndefined();
     expect((await sitemapHreflang("/climate/city1", URL))!["de"]).toBe(`${URL}/de/climate/city1`);
     expect((await sitemapHreflang("/climate-risk/city1", URL))!["de"]).toBe(`${URL}/de/climate-risk/city1`);
     // city0 never reaches the editorial floor at all, so it has no cluster to gate in the first
@@ -437,13 +456,17 @@ describe("localized-<lang> Kategorien — eigene <loc> fuer die Zwillinge", () =
   });
 
   it("laesst den Floor am ENGLISCHEN Pfad entscheiden", async () => {
-    // city15+ liegt zwischen den beiden Floors: die englische Seite indexiert, die Zwillinge sind
-    // noindex. Der Cluster faellt deshalb auf en + x-default zusammen — und zwar fuer den
-    // Zwilling genauso wie fuer das Original, sonst widersprechen sich die beiden.
+    // city15+ liegt zwischen den beiden Floors: die englische Seite indexiert, die FREMDsprachigen
+    // Zwillinge sind noindex. Der Cluster faellt deshalb auf en + x-default + die Sprache vor Ort
+    // zusammen (city15 traegt countryCode "DE") — und zwar fuer den Zwilling genauso wie fuer das
+    // Original, sonst widersprechen sich die beiden. DAS ist der eigentliche Gegenstand dieser
+    // Pruefung: dass der `/ja/`-Pfad denselben Cluster bekommt wie sein englisches Original, statt
+    // seinen eigenen zu erfinden.
     const en = "/climate/city15";
     const enCluster = await sitemapHreflang(en, URL);
     if (!enCluster) return;
-    expect(Object.keys(enCluster).sort()).toEqual(["en", "x-default"]);
+    expect(Object.keys(enCluster).sort()).toEqual(["de", "en", "x-default"]);
+    expect(enCluster["ja"]).toBeUndefined();
     expect(await sitemapHreflang(`/ja${en}`, URL)).toEqual(enCluster);
   });
 });

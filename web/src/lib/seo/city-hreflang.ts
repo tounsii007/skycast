@@ -18,9 +18,14 @@ import { citySecondaryIndexableLang } from "@/lib/seo/robots";
  * from 103k to 28k requests/day.
  *
  * Filtering per language (rather than returning the whole map or `selfHreflang`) keeps this
- * correct if the localized gate ever stops being uniform across languages: today
- * cityDataRobotsLang ignores WHICH non-English language it is handed, so a city either keeps
- * every alternate or none, but nothing here depends on that.
+ * correct if the localized gate ever stops being uniform across languages — und genau das ist am
+ * 02.10.2026 eingetreten: `cityDataRobotsLang` fragt seither, ob die Sprache die Sprache VOR ORT
+ * ist (lang-country.ts), also haengt die Antwort jetzt an der Sprache UND am Land des Ortes.
+ * Eine Stadt behaelt damit nicht mehr alle Alternates oder keine, sondern genau die ihres
+ * Landes: `/rain-nowcast/germany/kassel` wirbt fuer `de`, nicht mehr fuer `ja`. Diese Funktion
+ * musste dafuer nicht angefasst werden — sie war fuer diesen Fall geschrieben. Voraussetzung ist
+ * allein, dass der Aufrufer die VOLLE Stadt durchreicht: ohne `countryCode` faellt die Antwort
+ * auf die 500k-Schranke zurueck und die Alternates verschwinden wieder.
  *
  * `en` and `x-default` always survive — they point at the bare English path, which is the
  * page doing the advertising. A gated city therefore ends up with exactly the annotation
@@ -28,7 +33,7 @@ import { citySecondaryIndexableLang } from "@/lib/seo/robots";
  */
 export function cityHreflang(
   languages: Record<string, string>,
-  city: { pop: number; shadowed?: boolean },
+  city: { pop: number; shadowed?: boolean; slug?: string; featureCode?: string; countryCode?: string },
 ): Record<string, string> {
   const out: Record<string, string> = {};
   for (const [lang, href] of Object.entries(languages)) {

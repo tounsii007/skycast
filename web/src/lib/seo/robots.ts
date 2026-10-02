@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { indexDecision } from "./index-value-score";
+import { langMatchesCountry } from "./lang-country";
 import { PRIMARY_CITY_MIN_POP, isAdminSeat } from "./place-format";
 import { RETIRED_ROBOTS, isRetiredView } from "./retired-views";
 
@@ -277,6 +278,11 @@ export function microNicheGate(
   // is not a substitute for the rule — it is a different rule, and these slugs clear it.
   if (isGenericDistrictName(city) || isCompassDistrictSlug(city) || isNumberedDistrictSlug(city.slug)) return { index: false, follow: true };
   if (city.shadowed || !(city.pop >= MICRO_NICHE_MIN_POP)) return { index: false, follow: true };
+  // BEWUSST OHNE die Sprache-vor-Ort-Ausnahme, die cityDataRobotsLang seit dem 02.10.2026 kennt.
+  // Alle drei Ansichten dieser Familie sind STILLGELEGT (retired-views.ts: 17 Impressionen ueber
+  // 5.913 Sitemap-URLs in der gesamten Lebenszeit), microNicheRobots gibt also RETIRED_ROBOTS
+  // zurueck, bevor diese Zeile ueberhaupt erreicht wird. Die Ausnahme hier nachzuziehen waere eine
+  // Verhaltensaenderung an totem Code — wer eine der Ansichten reaktiviert, zieht sie mit.
   if (lang !== "en" && !(city.pop >= LOCALIZED_SECONDARY_MIN_POP)) return { index: false, follow: true };
   return hasData ? undefined : { index: false, follow: true };
 }
@@ -329,13 +335,44 @@ export const LOCALIZED_SECONDARY_MIN_POP = 500_000;
  * the crawled-not-indexed tail is dominated by tiny administrative seats (district
  * capitals) whose localized copies carry no in-language demand. Shadow + data gates
  * still apply. Feed it the SAME `lang` the page renders in.
+ *
+ * ── DIE AUSNAHME: SPRACHE VOR ORT (02.10.2026) ────────────────────────────────────────────────
+ *
+ * Die 500k-Schranke wurde gegen den maschinell uebersetzten Zwilling eines FREMDEN Ortes
+ * geschrieben. Sie traf aber auch den Fall, fuer den sie nie gedacht war — die Landessprache fuer
+ * den EIGENEN Ort —, und liess gleichzeitig dessen englischen Zwilling stehen:
+ *
+ *     /rain-nowcast/germany/kassel      indexierbar   niemand sucht das auf Englisch
+ *     /de/rain-nowcast/germany/kassel   noindex       „Regenradar Kassel" IST die Anfrage
+ *
+ * In der Search Console gemessen (3 Monate bis 29.09.2026): 21 der 30 Seiten mit Impressionen
+ * oder Klicks standen auf noindex. `/uk/climate/poznan/heat-risk` — 346 Impressionen auf
+ * Position 4,8. `/rain-nowcast/south-africa/bergville` — Position 2,3. Alle vier finnischen
+ * `sadetutka`-Seiten, obwohl das Wort zu den meistgeklickten Anfragen der Domain zaehlt.
+ * Deutschland traegt 198 der 479 Klicks und ist damit der beste Markt der Seite — und genau dort
+ * waren die deutschen Sekundaerseiten deutscher Orte unter 500k abgeschaltet.
+ *
+ * Passt die Sprache zum Land des Ortes (lang-country.ts), gilt deshalb dieselbe Regel wie fuer
+ * die englische Seite: `cityDataRobots` mit der 50k-Schranke, ohne Verwaltungssitz-Ausnahme
+ * (deren Vorgabewert `false` bleibt hier wie dort). Passt sie nicht, bleibt es bei 500k — der
+ * urspruengliche Zweck der Schranke ist damit NICHT aufgeweicht, sondern zum ersten Mal auf
+ * genau den Fall beschraenkt, den er beschreibt.
+ *
+ * OHNE `countryCode` passiert nichts: `langMatchesCountry` antwortet dann `false` und die
+ * 500k-Schranke greift wie bisher. Ein Aufrufer, der den Code nicht durchreicht, kann also keine
+ * Seite versehentlich oeffnen.
+ *
+ * STELLSCHRAUBE, falls der Zuwachs das Crawl-Budget ueberfordert (am 02.10.2026 warteten 78.780
+ * entdeckte URLs auf ihren ersten Crawl): nicht die Ausnahme zuruecknehmen, sondern ihr eine
+ * eigene Schranke zwischen 50k und 500k geben. Die Regel bleibt dann richtig, nur enger.
  */
 export function cityDataRobotsLang(
-  city: { pop: number; shadowed?: boolean; slug?: string; featureCode?: string },
+  city: { pop: number; shadowed?: boolean; slug?: string; featureCode?: string; countryCode?: string },
   hasData: boolean,
   lang: string,
 ): Metadata["robots"] {
   if (lang === "en") return cityDataRobots(city, hasData);
+  if (langMatchesCountry(lang, city.countryCode)) return cityDataRobots(city, hasData);
   const ok =
     !city.shadowed && Number.isFinite(city.pop) && city.pop >= LOCALIZED_SECONDARY_MIN_POP && hasData;
   return ok ? undefined : { index: false, follow: true };
@@ -345,7 +382,7 @@ export function cityDataRobotsLang(
  *  needs to know "is this exact language's page indexable?" to gate internal links + ads,
  *  staying in lockstep with the robots meta so link-emission never drifts from indexability. */
 export function citySecondaryIndexableLang(
-  city: { pop: number; shadowed?: boolean; slug?: string; featureCode?: string },
+  city: { pop: number; shadowed?: boolean; slug?: string; featureCode?: string; countryCode?: string },
   lang: string,
 ): boolean {
   return cityDataRobotsLang(city, true, lang) === undefined;
