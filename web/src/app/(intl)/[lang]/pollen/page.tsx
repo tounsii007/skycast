@@ -47,6 +47,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     titleKey: "page.pollenTitle",
     descKey: "page.pollenDesc",
     path: "/pollen",
+    metaTitleView: "pollen",
     ogEyebrow: "Pollen & Allergy",
     ogSubtitle: "Grass · birch · ragweed · risk & outlook",
   });

@@ -35,6 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     titleKey: "page.floodRiskTitle",
     descKey: "page.floodRiskDesc",
     path: "/flood-risk",
+    metaTitleView: "flood",
     ogEyebrow: "Flood Risk",
     ogSubtitle: "GloFAS discharge · ensemble · return levels",
   });

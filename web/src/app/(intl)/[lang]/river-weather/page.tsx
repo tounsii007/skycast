@@ -35,6 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     titleKey: "page.riverWeatherTitle",
     descKey: "page.riverWeatherDesc",
     path: "/river-weather",
+    metaTitleView: "river",
     ogEyebrow: "River Weather",
     ogSubtitle: "Discharge · flow vs. normal · ensemble",
   });

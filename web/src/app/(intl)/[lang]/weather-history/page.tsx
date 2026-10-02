@@ -16,7 +16,7 @@ import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
 // ship in all 33 languages. Per-place /weather-history/<city> pages stay EN-consolidated.
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
-  return localizedViewMetadata({ view: "history", lang, titleKey: "page.historyTitle", descKey: "page.historyDesc", path: "/weather-history", ogEyebrow: "Weather History", ogSubtitle: "Recent conditions · past weeks" });
+  return localizedViewMetadata({ view: "history", lang, titleKey: "page.historyTitle", descKey: "page.historyDesc", path: "/weather-history", metaTitleView: "history", ogEyebrow: "Weather History", ogSubtitle: "Recent conditions · past weeks" });
 }
 
 export default async function LocalizedHistoryPage({ params }: { params: Promise<{ lang: string }> }) {

@@ -44,6 +44,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     titleKey: "page.airQualityTitle",
     descKey: "page.airQualityDesc",
     path: "/air-quality",
+    metaTitleView: "air",
     ogEyebrow: "Air Quality",
     ogSubtitle: "EAQI · PM2.5 · health read · 24-h trend",
   });

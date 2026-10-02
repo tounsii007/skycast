@@ -18,17 +18,26 @@ import { titleWidth, TITLE_SUFFIX_WIDTH } from "./title-clamp";
 // The same `.length` assumption sat in app-view-meta's brand gate until v1.24.92, where it let
 // /ja/climate-risk ship 75 columns.
 const SUFFIX = TITLE_SUFFIX_WIDTH;
-const VIEWS = ["hourly", "copilot", "pro", "severe", "flight"] as const;
+// Am 02.10.2026 um sechs erweitert: /air-quality, /pollen, /climate, /flood-risk,
+// /river-weather und /weather-history lieferten 23-30 Zeichen Titel ("Flood Risk — Weathervio")
+// und warfen damit die halbe Snippet-Zeile weg.
+const VIEWS = ["hourly", "copilot", "pro", "severe", "flight", "air", "pollen", "climate", "flood", "river", "history"] as const;
 const HEADING_KEY: Record<string, string> = {
   hourly: "page.hourlyTitle",
   copilot: "page.copilotTitle",
   pro: "page.proTitle",
   severe: "page.severeTitle",
   flight: "page.flightTitle",
+  air: "page.airQualityTitle",
+  pollen: "page.pollenTitle",
+  climate: "page.climateTitle",
+  flood: "page.floodRiskTitle",
+  river: "page.riverWeatherTitle",
+  history: "page.historyTitle",
 };
 
 describe("every configured language covers every view", () => {
-  it.each(Object.keys(VIEW_META_TITLES))("%s has all five views", (lang) => {
+  it.each(Object.keys(VIEW_META_TITLES))("%s fuehrt jede Ansicht", (lang) => {
     // A partial language would silently fall back to the short title for the missing views —
     // no error, just a wasted snippet. Either a language is in, or it is absent entirely.
     expect(Object.keys(VIEW_META_TITLES[lang]).sort()).toEqual([...VIEWS].sort());

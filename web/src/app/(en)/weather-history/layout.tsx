@@ -11,6 +11,7 @@ export const metadata: Metadata = localizedViewMetadata({
   titleKey: "page.historyTitle",
   descKey: "page.historyDesc",
   path: "/weather-history",
+  metaTitleView: "history",
   hasChildren: true,
   ogEyebrow: "Weather History",
   ogSubtitle: "Recent conditions · past weeks",

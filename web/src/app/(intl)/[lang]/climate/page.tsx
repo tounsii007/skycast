@@ -25,7 +25,7 @@ import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
 // translation work for the per-city climate pages on the grounds that nobody sees it.
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
-  return localizedViewMetadata({ view: "climate", lang, titleKey: "page.climateTitle", descKey: "page.climateDesc", path: "/climate", ogEyebrow: "Climate & Averages", ogSubtitle: "Temperature · rainfall · records · trend" });
+  return localizedViewMetadata({ view: "climate", lang, titleKey: "page.climateTitle", descKey: "page.climateDesc", path: "/climate", metaTitleView: "climate", ogEyebrow: "Climate & Averages", ogSubtitle: "Temperature · rainfall · records · trend" });
 }
 
 export default async function LocalizedClimatePage({ params }: { params: Promise<{ lang: string }> }) {
