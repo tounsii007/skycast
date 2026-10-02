@@ -51,6 +51,17 @@ interface Props {
     color: string;
     /** Formats the overlay's own min/max labels. Without it the overlay gets no extremes. */
     format?: (n: number) => string;
+    /** Beide Reihen auf EINER y-Skala statt je einer eigenen.
+     *
+     *  Zwei y-Skalen in einem Diagramm sind der haeufigste Diagrammfehler ueberhaupt: die
+     *  Ausrichtung der beiden Skalen ist willkuerlich, und das Bild behauptet damit einen
+     *  Zusammenhang, der in den Daten nicht steht — zwei Kurven kreuzen sich an einer Stelle,
+     *  die allein daher kommt, wie man die Achsen uebereinandergelegt hat.
+     *
+     *  Erlaubt ist die Ueberlagerung nur, wenn beide Reihen auf EINER Skala vergleichbar sind.
+     *  Der Aufrufer muss sie also vorher auf eine gemeinsame Groesse bringen; diese Eigenschaft
+     *  sagt der Komponente, dass er das getan hat. */
+    sharedScale?: boolean;
   };
   /** Tageslicht je Datenpunkt, gleich lang wie `values`. Die Nachtstunden werden als dunkles
    *  Band hinter der Kurve gezeichnet. Ohne das erklaert nichts, warum Solarertrag und UV-Index
@@ -213,8 +224,11 @@ export function Sparkline({
     : height + bandPx * 2;
   const geom = useMemo(() => {
     if (!values.length) return null;
-    const dataMin = Math.min(...values);
-    const dataMax = Math.max(...values);
+    // Bei gemeinsamer Skala spannen BEIDE Reihen die Achse auf — sonst liefe die
+    // Ueberlagerung oben oder unten aus dem Bild, sobald sie weiter reicht als die erste.
+    const ovAll = overlaySeries?.sharedScale ? (overlaySeries.values ?? []) : [];
+    const dataMin = Math.min(...values, ...ovAll);
+    const dataMax = Math.max(...values, ...ovAll);
     const min = zeroBaseline ? Math.min(0, dataMin) : dataMin;
     const max = dataMax;
     const span = max - min || 1;
@@ -235,6 +249,11 @@ export function Sparkline({
     const ovPts: [number, number][] | null =
       overlaySeries && ovVals.length
         ? (() => {
+            // Gemeinsame Skala: dieselbe Abbildung wie die Hauptreihe. Sonst je eine eigene —
+            // das bleibt fuer Aufrufer erhalten, die bewusst nur die FORM vergleichen.
+            if (overlaySeries.sharedScale) {
+              return ovVals.map((v, i) => [pad + i * stepX, padY + (1 - (v - min) / span) * plotH] as [number, number]);
+            }
             const oMin0 = Math.min(...ovVals);
             const oMax = Math.max(...ovVals);
             const oMin = zeroBaseline ? Math.min(0, oMin0) : oMin0;
@@ -359,8 +378,8 @@ export function Sparkline({
       >
         <defs>
           <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={color} stopOpacity="0.34" />
-            <stop offset="55%" stopColor={color} stopOpacity="0.10" />
+            <stop offset="0%" stopColor={color} stopOpacity="0.12" />
+            <stop offset="55%" stopColor={color} stopOpacity="0.05" />
             <stop offset="100%" stopColor={color} stopOpacity="0" />
           </linearGradient>
         </defs>
@@ -516,7 +535,7 @@ export function Sparkline({
       )}
       {showEndDot && (
         <motion.span
-          className="pointer-events-none absolute size-1.5 rounded-full"
+          className="pointer-events-none absolute size-2 rounded-full"
           style={{ left: leftPct(values.length - 1), top: topPx(values.length - 1), translate: "-50% -50%", background: color, boxShadow: `0 0 0 3px ${tint(color, 20)}, 0 0 8px 1px ${color}` }}
           initial={animated ? { scale: 0, opacity: 0 } : false}
           animate={{ scale: 1, opacity: 1 }}
@@ -595,7 +614,7 @@ export function Sparkline({
           return (
             <span key={m.key} aria-hidden="true">
               <span
-                className="pointer-events-none absolute size-2 rounded-full ring-2 ring-white/80"
+                className="pointer-events-none absolute size-2 rounded-full ring-2 ring-[var(--color-panel)]"
                 style={{ left: `${(m.x / w) * 100}%`, top: `${m.y}px`, translate: "-50% -50%", background: m.c }}
               />
               <span

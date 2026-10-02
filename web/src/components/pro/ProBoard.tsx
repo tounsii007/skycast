@@ -228,6 +228,11 @@ export function ProBoard() {
   // etwa die Platzhalterreihe [0,0] ohne Antwort der Quelle —, entfaellt das Band, statt es
   // gegen die falschen Stunden zu legen.
   const dayl = (len: number) => (data.isDay.length >= len ? data.isDay.slice(0, len) : undefined);
+  // Solarstrahlung als Anteil der Nennleistung: 1.000 W/m² sind die
+  // Standard-Testbedingungen einer PV-Anlage, also ist W/m² geteilt durch zehn der
+  // Prozentwert. Erst damit steht die Solarkurve auf derselben Achse wie die
+  // Windauslastung, die genau dasselbe schon ist.
+  const solarShare = solar.series.map((v) => v / 10);
 
   // Aggregate-strip derivations: the next-hours temperature tiles + the 24h
   // precipitation-window bars share the outlook block's localized hour labels.
@@ -366,16 +371,27 @@ export function ProBoard() {
           {/* Modern dual 24h generation profile: solar (amber, filled area) and
               wind (cyan line) overlaid — each scaled to its own range so the
               SHAPE/timing of both renewables reads at a glance. */}
-          {/* ONE interactive chart: solar (amber, filled) + wind (cyan) overlaid
-              on their own scales. A scrub now marks BOTH curves and the tooltip
-              carries BOTH values at the hovered hour (solar W/m² + wind %). */}
-          {/* No fixed height on the wrapper: the min/max label bands (v1.26.5) grow the chart
-              box around its 60 px curve, and a pinned h-[60px] let them run into the legend. */}
+          {/* EINE Achse fuer beide Reihen — beide als Anteil ihrer NENNLEISTUNG in Prozent.
+
+              Vorher lagen hier zwei y-Skalen uebereinander: Solarstrahlung in W/m² auf ihrer
+              eigenen Spanne, Windauslastung in Prozent auf ihrer. Das ist der haeufigste
+              Diagrammfehler ueberhaupt, und zwar kein kosmetischer: wo zwei Skalen willkuerlich
+              uebereinandergelegt werden, behauptet das Bild einen Zusammenhang, der in den
+              Daten nicht steht. Der Kreuzungspunkt der beiden Kurven kam allein daher, wie die
+              Achsen zufaellig zueinander standen — nicht daher, dass Wind und Sonne dort
+              gleich viel liefern.
+
+              Die gemeinsame Groesse ist nicht erfunden, sondern die der Branche: die
+              Solarstrahlung geteilt durch die 1.000 W/m² der Standard-Testbedingungen ergibt
+              den Anteil der Nennleistung einer PV-Anlage — genau das, was der
+              Kapazitaetsfaktor beim Wind schon ist. 675 W/m² sind damit 68 % und stehen neben
+              40 % Windauslastung auf DERSELBEN Achse. Die absoluten W/m² bleiben in der
+              Sprechblase und auf der Solarkarte daneben. */}
           {/* Der Behaelter muss selbst wachsen, sonst hat die Kurve darin nichts zu fuellen. */}
           <div className="relative mt-3 flex min-h-0 flex-1 flex-col">
             <Sparkline
-              values={solar.series.length ? solar.series : [0, 0]}
-              daylight={dayl(solar.series.length)}
+              values={solarShare.length ? solarShare : [0, 0]}
+              daylight={dayl(solarShare.length)}
               color={ACCENTS.mod}
               height={60}
               grow
@@ -385,18 +401,24 @@ export function ProBoard() {
               zeroBaseline
               dot={false}
               live={false}
-              // Both curves carry their own max/min (with the hour): solar in W/m², wind in %.
-              formatValue={(n) => `${fmtNum(Math.round(n), tag)} W/m²`}
+              formatValue={(n) => fmtPercent(Math.round(n), tag)}
               overlaySeries={{
                 values: wind.series.length ? wind.series : [0, 0],
                 color: BRAND,
-                format: (n) => `${fmtNum(Math.round(n), tag)} %`,
+                sharedScale: true,
+                // KEINE eigenen Hoch-/Tief-Marken fuer die zweite Reihe. Auf einer gemeinsamen
+                // Achse liegt die schwaechere Reihe nah an der Null, und ihre beiden Marken
+                // landen dort, wo die staerkere ihre Tiefpunkte hat — vier Beschriftungen auf
+                // zwei Zentimetern, die einander ueberschreiben. Beschriftet wird sparsam und
+                // an der Reihe, um die es geht; die zweite traegt Legende und Sprechblase.
               }}
               tip={(i) => ({
                 label: hourLabels[i],
-                value: `${fmtNum(Math.round(solar.series[i] ?? 0), tag)} W/m² · ${t("pro.sec.solar")}`,
+                // In der Sprechblase steht der Anteil UND der Rohwert — die gemeinsame Achse
+                // nimmt der Kurve die Einheit, nicht der Auskunft.
+                value: `${fmtPercent(Math.round(solarShare[i] ?? 0), tag)} · ${fmtNum(Math.round(solar.series[i] ?? 0), tag)} W/m²`,
                 accent: ACCENTS.mod,
-                delta: `${fmtNum(Math.round(wind.series[i] ?? 0), tag)} % · ${t("pro.sec.wind")}`,
+                delta: `${fmtPercent(Math.round(wind.series[i] ?? 0), tag)} · ${t("pro.sec.wind")}`,
                 deltaColor: BRAND,
               })}
             />
@@ -516,7 +538,7 @@ export function ProBoard() {
             <div className="flex-1 text-xs text-ink-dim">
               <div className="leading-tight">
                 {t("wind.from")}{" "}
-                <span className="tnum text-3xl font-semibold text-ink">{prevailingDir}</span>
+                <span className="text-3xl font-semibold text-ink">{prevailingDir}</span>
               </div>
               <div className="mt-2"><span className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtSpeed(prevailingSpeed, units, tag)} {spd}</span> {t("pro.lbl.peak")}</div>
             </div>
@@ -551,7 +573,7 @@ export function ProBoard() {
             return (
               <div className="mt-3 flex items-end justify-between gap-3">
                 <div className="flex items-end gap-2">
-                  <span className="tnum text-4xl font-semibold leading-none" style={{ color: mainColor }}>
+                  <span className="text-4xl font-semibold leading-none" style={{ color: mainColor }}>
                     <CountUp value={main} format={(n) => fmtNum(Math.round(n), tag)} />
                   </span>
                   <span className="mb-0.5 text-sm text-ink-soft">{t(mainKey)}</span>
@@ -653,7 +675,7 @@ export function ProBoard() {
             </div>
           </div>
           <div className="mt-3 flex items-end gap-2">
-            <span className="tnum text-4xl font-semibold text-ink">
+            <span className="text-4xl font-semibold text-ink">
               <CountUp value={storm.maxCape} format={(n) => fmtNum(Math.round(n), tag)} />
             </span>
             <span className="mb-1 text-sm text-ink-soft">{t("pro.storm.cape")}</span>
@@ -835,7 +857,7 @@ export function ProBoard() {
               heute verliert. Wachstumsgradtage und der 6-Stunden-Regen bleiben in der
               Fussleiste. */}
           <div className="mt-3 flex items-end gap-2">
-            <span className="tnum text-4xl font-semibold text-ink">
+            <span className="text-4xl font-semibold text-ink">
               <CountUp value={agri.et0Today} format={(n) => fmtNum(n, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} />
             </span>
             <span className="mb-1 text-sm text-ink-soft">mm {t("pro.agri.et0")}</span>
@@ -946,7 +968,12 @@ export function ProBoard() {
           <BarSeries
             values={pop24}
             max={100}
-            color={(v) => `rgba(76, 201, 255, ${(0.3 + (0.55 * Math.min(v, 100)) / 100).toFixed(2)})`}
+            // EIN Farbton fuer alle Balken. Vorher stieg die Deckkraft mit dem Wert — ein
+            // Wert-Verlauf auf einer Reihe, deren Wert die BALKENHOEHE schon traegt. Das
+            // verbrennt den einzigen freien Kanal fuer eine Auskunft, die das Diagramm ohnehin
+            // zeigt, und laesst die kleinen Balken gleichzeitig blasser werden, also schlechter
+            // sichtbar — doppelt verkehrt herum.
+            color={BRAND}
             times={outlookLabels}
             daylight={outlook.isDay.slice(0, pop24.length)}
             restLabel={t("pro.dd.trendSteady")}

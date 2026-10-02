@@ -173,7 +173,7 @@ export function BarSeries({
             <span
               key={`g${g}`}
               aria-hidden="true"
-              className="pointer-events-none absolute end-0 border-t border-dashed border-[var(--color-border)]"
+              className="pointer-events-none absolute end-0 border-t border-[var(--color-border)]"
               style={{ bottom: `${(g / top) * 100}%`, insetInlineStart: hasAxis ? AXIS_GUTTER : 0 }}
             >
               {gridLabel && (
@@ -189,7 +189,7 @@ export function BarSeries({
         })}
       <div
         ref={barsRef}
-        className="relative flex cursor-crosshair items-end gap-px outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+        className="relative flex cursor-crosshair items-end gap-0.5 outline-none focus-visible:ring-2 focus-visible:ring-white/40"
         style={{ height: canGrow ? "100%" : restRow ? REST_HEIGHT : height, touchAction: "pan-y", paddingInlineStart: hasAxis ? AXIS_GUTTER : undefined }}
         role={ariaLabel ? "img" : undefined}
         aria-label={ariaLabel}
@@ -207,7 +207,7 @@ export function BarSeries({
           return (
             <div key={i} className="flex h-full flex-1 items-end">
               <motion.div
-                className="w-full rounded-[2px]"
+                className="w-full rounded-t-[4px]"
                 style={{
                   background: colAt(v, i),
                   opacity: hot === null || hot.i === i ? 1 : 0.55,

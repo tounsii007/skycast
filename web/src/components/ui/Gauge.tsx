@@ -139,7 +139,12 @@ export function Gauge({
             cy={cy}
             r={r}
             fill="none"
-            stroke="rgba(148,168,214,0.26)"
+            // Die leere Bahn ist eine HELLERE STUFE der Wertfarbe, kein neutrales Grau. Eine
+            // Anzeige, deren Bahn grau ist, zeigt den Zustand nur dort, wo der Bogen schon
+            // gefuellt ist; mit der eigenen Farbe im Hintergrund liest die Lage ueber die
+            // ganze Skala — bei einem Wert von 3 von 100 war der farbige Teil sonst ein
+            // Fleck in einem grauen Ring und das Band dahinter nicht zu erkennen.
+            stroke={tint(color, 14)}
             strokeWidth={thickness}
             strokeLinecap="round"
             strokeDasharray={dash}
@@ -189,7 +194,11 @@ export function Gauge({
       <div className="absolute inset-0 grid place-items-center text-center">
         <div>
           {(labelNode ?? label) != null && (
-            <div className="tnum text-3xl font-semibold leading-none text-ink">{labelNode ?? label}</div>
+            // PROPORTIONALE Ziffern. Gleich breite Ziffern sind dafuer da, dass Zahlen
+            // UNTEREINANDER fluchten — in Tabellenzeilen und an Achsen. Die Zahl in der Mitte
+            // einer Rundanzeige flucht mit nichts; `tnum` gab dort jeder Ziffer den Platz der
+            // breitesten und liess die Zahl auseinanderfallen.
+            <div className="text-3xl font-semibold leading-none text-ink">{labelNode ?? label}</div>
           )}
           {sublabel && (
             // The sublabel sits BELOW the centre, where the ring's inner opening is a chord and

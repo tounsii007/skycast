@@ -111,7 +111,6 @@ export function WindRose({ rose, colorFor, size = 132, className, label, tip, la
             fill="none"
             stroke="var(--color-border)"
             strokeWidth={1}
-            strokeDasharray={f === 1 ? undefined : "2 3"}
           />
         ))}
         {[0, 4, 8, 12].map((i) => {
