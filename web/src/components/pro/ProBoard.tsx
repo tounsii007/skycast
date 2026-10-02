@@ -302,7 +302,16 @@ export function ProBoard() {
           die Zahlen, und die Kurve beschriftet Tief und Hoch selbst (Sparkline-Vorgabe) — die
           doppelte Fusszeile entfaellt. */}
       <motion.div variants={card}>
-        <GlassCard className="@container group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
+        {/* `strong` — die EINE betonte Karte des Boards.
+            Im Haus steht diese Glasstufe fuer die Leitkarte einer Ansicht (Uebersicht:
+            KI-Karte und Warnungen). Auf dem Profi-Board trug sie bis v1.36.5 den „Ausblick
+            Erneuerbare" — die ZWEITE Karte der ersten Gruppe, mitten im Raster. Damit gab es
+            zwei Betonungen, die miteinander konkurrierten, und das Board las sich flach: alle
+            sechzehn Fachkarten gleich laut, keine davon zuerst.
+            Die Stundenkarte ist die Leitkarte: sie steht ueber allen Gruppen, laeuft ueber die
+            volle Breite, bleibt auf dem Telefon immer sichtbar, und sie ist die einzige, die
+            JEDEN angeht — die uebrigen fuenfzehn sind Fachkarten. Alles andere bleibt leise. */}
+        <GlassCard strong className="@container group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <div className="flex items-center justify-between">
             <CardLabel>{t("pro.temp6.title")}</CardLabel>
             <IconTile icon={Thermometer} color={ACCENTS.warn} size="sm" />
@@ -366,7 +375,7 @@ export function ProBoard() {
 
       {/* Renewable summary */}
       <motion.div variants={card}>
-        <GlassCard strong className="@container group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
+        <GlassCard className="@container group flex h-full flex-col transition-[box-shadow,border-color] duration-300">
           <CardLabel as="h3">{t("pro.sec.renewable")}</CardLabel>
           {/* Modern dual 24h generation profile: solar (amber, filled area) and
               wind (cyan line) overlaid — each scaled to its own range so the
