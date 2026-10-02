@@ -819,6 +819,48 @@ const EXONYM_CC: Record<string, string> = {
   Podgorica: "ME", Kutaisi: "GE", Cairns: "AU",
 };
 
+/**
+ * Country-specific rows for a name that exists in TWO countries with DIFFERENT established
+ * exonyms. CITY_LOOKUP is keyed by NAME and holds exactly one row per spelling, so the second
+ * city cannot have its own entry there — EXONYM_CC only stops it from wearing the FIRST city's
+ * name, after which it falls back to Latin. That is the right failure (a Latin name beats the
+ * wrong city) but it is still a gap: `/ja/weather/japan/kochi` printed "Kochi" in the middle of
+ * a Japanese sentence. This map is consulted BEFORE CITY_LOOKUP whenever a country is known.
+ *
+ * Keyed `<spelling>|<CC>`, lowercased spelling, upper-case country. Register EVERY spelling the
+ * place store and the region tables can hand in — the diacritic-folding last resort in
+ * localizedCity runs much later and would be reached only after this map has already missed.
+ *
+ * Kōchi, Japan is the first entry, and it is the ONLY name in the corpus where the two cities
+ * carry genuinely different established forms: a cross of EXONYM_CC against the place store found
+ * 24 names in more than one country, and for all the others (Barcelona ES/VE, London GB/CA,
+ * Tripoli LY/LB, Sydney AU/CA …) the second city's form is the SAME, so the gate costs a
+ * localization, not a correctness. Sources are per language, verified at the article text:
+ *   ja/zh 高知 — the city writes the same kanji in both (zh.wikipedia 高知市)
+ *   ko 고치  — Korean renders the Japanese reading with plain ㄱ/ㅊ and reserves 코치 for the
+ *             Indian city, which is exactly the collision we are escaping (ko.wikipedia keeps
+ *             고치시 and 코치 (인도) apart). The Sino-Korean reading 고지 is NOT in use.
+ *   ru Коти  — Polivanov ち = ти (ru.wikipedia Коти (город)); Cochin is Кочин, no overlap
+ *   uk Коті  — the titles of both the city and the prefecture use Коті; uk.wikipedia's own lead
+ *             sentences write Кочі, which is its title for the INDIAN city, so Коті is the form
+ *             that keeps them apart and matches the ru transcription
+ *   bg Кочи  — bg.wikipedia Кочи; Cochin is Кочин there
+ *   ar/fa    — genuinely homographic: both cities are كوتشي / کوچی. The values have to be
+ *             REPEATED here anyway, because without them the country gate suppresses the row
+ *             and the page falls back to Latin.
+ * NO `el`: Greek has no established form (el.wikipedia has no article, and Κοτσί is taken by
+ * Cochin). An invented transcription looks like knowledge; the Latin name is worse but honest.
+ */
+const CC_EXONYMS = new Map<string, Names>();
+for (const [spellings, cc, names] of [
+  [["Kochi", "K\u014dchi"], "JP",
+   { en: "Kochi", ja: "\u9ad8\u77e5", zh: "\u9ad8\u77e5", ko: "\uace0\uce58", ru: "\u041a\u043e\u0442\u0438",
+     uk: "\u041a\u043e\u0442\u0456", bg: "\u041a\u043e\u0447\u0438", ar: "\u0643\u0648\u062a\u0634\u064a",
+     fa: "\u06a9\u0648\u0686\u06cc" }],
+] as [string[], string, Names][]) {
+  for (const spelling of spellings) CC_EXONYMS.set(`${spelling.toLowerCase()}|${cc}`, names);
+}
+
 /** Does this entry's exonym apply in `cc`? A caller without a country gets the old behaviour. */
 function appliesIn(entry: Names, cc: string | undefined): boolean {
   if (!cc) return true;
@@ -846,6 +888,12 @@ function appliesIn(entry: Names, cc: string | undefined): boolean {
 export function localizedCity(name: string | undefined, locale: string, cc?: string): string {
   const raw = (name || "").trim();
   if (!raw) return raw;
+  // A name that belongs to two countries with different exonyms: the country decides, and this
+  // has to come FIRST — CITY_LOOKUP holds the other city's row under the same key.
+  if (cc) {
+    const own = CC_EXONYMS.get(`${raw.toLowerCase()}|${cc.toUpperCase()}`);
+    if (own) return own[locale] ?? own.en ?? raw;
+  }
   const entry = CITY_LOOKUP.get(raw.toLowerCase());
   if (entry) return appliesIn(entry, cc) ? entry[locale] ?? entry.en ?? raw : raw;
   const base = raw.replace(LOCATIVE, "").trim();

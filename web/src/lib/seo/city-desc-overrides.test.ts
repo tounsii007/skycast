@@ -141,34 +141,51 @@ describe("city profiles (city-desc-overrides)", () => {
     expect(gaps).toEqual([]);
   });
 
+  // COLLECTS instead of asserting per paragraph, and the reason is the clock: at 1,645 places x
+  // 34 languages this loop ran SIX expect() calls per paragraph — 335,580 assertions — and took
+  // ~22 s against vitest's 20 s testTimeout. It only passed because the sibling tests in this file
+  // warmed the module first; filtered with `-t` it timed out every time, and the next batch would
+  // have tipped it for good. One assertion at the end is an order of magnitude cheaper AND names
+  // every offender instead of stopping at the first.
   it("substitutes the localized city name and stays a short paragraph, in EVERY language", () => {
     // Two bands, as in ski-desc-overrides: CJK carries far more meaning per character. The
     // profile is two to three sentences (the ski lead is one), so both bands sit higher than
     // the ski test's — measured on the first batch and asserted with headroom.
+    const CTRL = /[\u0000-\u0008\u000b\u000c\u000e-\u001f]/;
+    const bad: string[] = [];
+    let seen = 0;
     for (const key of CITY_DESC_OVERRIDE_KEYS) {
       for (const lang of ALL) {
         const s = cityDescOverride(placeOf(key), lang, "Testort")!;
-        expect(s, `${key}/${lang}`).toContain("Testort");
-        expect(s, `${key}/${lang}`).not.toContain("{name}");
-        expect(s, `${key}/${lang} carries a straight ASCII quote`).not.toMatch(/"/);
-        expect(s, `${key}/${lang} carries a control character`).not.toMatch(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/);
+        seen++;
+        if (!s.includes("Testort")) bad.push(`${key}/${lang}: the name was not substituted`);
+        if (s.includes("{name}")) bad.push(`${key}/${lang}: an unsubstituted {name} is left`);
+        if (s.includes('"')) bad.push(`${key}/${lang} carries a straight ASCII quote`);
+        if (CTRL.test(s)) bad.push(`${key}/${lang} carries a control character`);
         const [lo, hi] = CJK.has(lang) ? [60, 360] : [160, 640];
-        expect(s.length, `${key}/${lang} length ${s.length}`).toBeGreaterThan(lo);
-        expect(s.length, `${key}/${lang} length ${s.length}`).toBeLessThan(hi);
+        if (s.length <= lo) bad.push(`${key}/${lang} length ${s.length} is at or below ${lo}`);
+        if (s.length >= hi) bad.push(`${key}/${lang} length ${s.length} is at or above ${hi}`);
       }
     }
+    // A loop that silently iterated nothing would pass the assertion below.
+    expect(seen, "the loop saw no paragraphs — the probe, not the corpus, is broken")
+      .toBeGreaterThan(1000 * ALL.length);
+    expect(bad.slice(0, 40).join("\n"), `${bad.length} paragraph(s) out of band`).toBe("");
   });
 
+  // Collects for the same reason as the test above: one expect() per paragraph is 55,930 calls.
   it("never gives two cities the same paragraph, in any language", () => {
+    const bad: string[] = [];
     for (const lang of ALL) {
       const seen = new Map<string, string>();
       for (const key of CITY_DESC_OVERRIDE_KEYS) {
         const s = cityDescOverride(placeOf(key), lang, "X")!;
         const prior = seen.get(s);
-        expect(prior, `${lang}: ${key} repeats ${prior}`).toBeUndefined();
-        seen.set(s, key);
+        if (prior !== undefined) bad.push(`${lang}: ${key} repeats ${prior}`);
+        else seen.set(s, key);
       }
     }
+    expect(bad.slice(0, 40).join("\n"), `${bad.length} duplicate paragraph(s)`).toBe("");
   });
 
   it("does not open the same way over and over — no opening shared by more than 15 % of the pool", () => {

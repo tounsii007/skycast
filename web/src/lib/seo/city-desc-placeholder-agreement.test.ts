@@ -330,7 +330,23 @@ const BASELINE: Record<string, number> = {
   // Lower this number to 36 once that narrow check replaces the blanket one.
   fr: 45,
   hr: 31,
-  // is 27 → 28 with batch 23, both additions adverbial. `klífur {name} bratt frá árflötunum` and
+  // is 28 → 14 after the repair of 02.10., and the repair is NOT the one that was first proposed.
+  // A second Icelandic reader rejected the neuter direction with the decisive argument: `heitt` is
+  // the SAME claim with a different value. Icelandic kept the full three-gender system WITH number
+  // agreement, so there is no unmarked predicative slot — and this app fills the slot with all
+  // three genders and a PLURAL: its own Icelandic exonyms include Stokkhólmur (m.), Róm (f.),
+  // Haag/Búkarest (n.) and Feneyjar (Venice, f. PLURAL). No singular form can be right for every
+  // value. The proof was already live: se/stockholm wrote `er {name} byggð`, which renders
+  // "Stokkhólmur er byggð" — a masculine name with a feminine participle, and `byggt` would have
+  // been just as wrong. That is why the earlier note's "zero neuter predicatives at a place name"
+  // is not a gap to be filled but the answer itself.
+  // The remedy is the HEAD NOUN, which has 15 positive attestations here (`Bærinn {name} er
+  // þéttbyggður`, `Borgin {name} flýtur` — the latter for Venice, where the plural name makes any
+  // singular impossible) and is exactly what `is.heads` below already lists. `borg` is invariably
+  // feminine, so every adjective form stayed untouched: 33 places got one word inserted, nothing
+  // else. The guard sees 14 of what is left; the 5 cases with a PREPOSED participle it cannot see
+  // at all, because it reads forward from {name} — the same blind spot as za/cape-town in `fr`.
+  // Earlier history: is 27 → 28 with batch 23, both additions adverbial. `klífur {name} bratt frá árflötunum` and
   // `klifrar {name} bratt frá höfninni` use `bratt` as the invariable MANNER ADVERB to klífa /
   // klifra ("climbs steeply"), which Icelandic builds out of the neuter — so it asserts no
   // gender at all, and a feminine name would still take `bratt`, not `brött`. Note the reason
@@ -341,7 +357,7 @@ const BASELINE: Record<string, number> = {
   // 7 attributive, 5 the preterite `reis` wrongly paired with the participle `reist`, 3 adverbial.
   // The trigger was again a 1 → 2 crossing: `brattur` occurs twice, both ATTRIBUTIVE to a
   // masculine noun (batch-22 `Brattur fjallgarður`, batch-23 `Brattur höfði`).
-  is: 28,
+  is: 14,
   it: 69,
   lt: 1,
   lv: 14,
@@ -352,6 +368,17 @@ const BASELINE: Record<string, number> = {
   // which is the known open nb backlog. From batch 05 on it is 44 neuter to 0. `åpen` never
   // occurs in that slot at all. Icelandic above looks like the same rule and is not: there the
   // reading was adverbial and the neuter predicative has no attestation whatsoever.
+  // AND it STAYS 48 after the 22 Norwegian places were repaired on 02.10. — do not try to lower it.
+  // The repair swapped `varm` for `varmt` and `het` for `hett`, which is the correct Bokmål at a
+  // bare place name (a third reader measured 46 neuter against 22 common gender, with all 22 inside
+  // batches 01–04 in one template, and 44:0 from batch 05 on). But `varmt` has `varm` as an attested
+  // sibling just as `varm` had `varmt`, so the paragraph is still a hit — the guard now flags text
+  // that is RIGHT. That is the same conclusion the Swedish reading reached for sv 22: what is wrong
+  // there is the specification, not the text. Repairing Norwegian therefore moves the number by
+  // zero, and a future attempt to "clean up" this baseline would be chasing correct paragraphs.
+  // Still open, and deliberately NOT in this round: six more places in other constructions
+  // (bs/nassau, kh/phnom-penh, pa/panama-city, jm/montego-bay, th/krabi, br/recife) which the
+  // V2-inversion probe cannot see. They have one gate so far.
   nb: 48,
   // pl 9 → 10 with batch 25, and the addition is this guard's own blind spot, not a new defect.
   // (ro went the other way: it was raised to 40 for `jp/ishigaki` and is now back down to 35,

@@ -738,10 +738,20 @@ describe("localisation typography", () => {
     // does not know which side is wrong, and the answer here was the older one.
     const MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
       "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
-    const DUAL_SENSE = new Set(["Ada", "Dağlar", "Deniz", "Doğu", "Dünya", ...MONTHS]);
+    // `Orman` and `Güney` joined the list on 02.10., when 136 apostrophes were set in the Turkish
+    // mountain blurbs and the new apostrophe forms paired with bare forms that had been sitting
+    // there unseen — the same threshold effect, running the other way. Both are everyday nouns:
+    //   • `Ormanın koruduğu bu yöre` (batch-09) and `Ormanın Karayipler ile buluştuğu yer`
+    //     (travel-blurbs-data-tr) are "the forest's", while `Orman'ın` is right for Kara Orman.
+    //   • `Güneyin Matterhorn'u` (mountains-l10n) is "the Matterhorn OF THE SOUTH" — `güney` is a
+    //     common noun exactly as `doğu` already in this list is.
+    const DUAL_SENSE = new Set(["Ada", "Dağlar", "Deniz", "Doğu", "Dünya", "Orman", "Güney", ...MONTHS]);
     // Accidental look-alikes: the bare genitive -ın/-in/-un/-ün collides with everyday
     // Turkish words. "Baskın" is "raid/dominant", NOT "Bask" + "ın".
-    const HOMONYM = new Set(["Baskın", "Karın", "Yakın", "Sakın", "Takın", "Bakın", "Çıkın", "Satın"]);
+    // `Ayın` is "of the MONTH" (`ay` + genitive, hub-faq-locales: "Ayın ortalama yağış toplamı"),
+    // not "of the Moon" — `Ay'ın` with the apostrophe is the celestial body. Same accidental
+    // look-alike as `Karın`/`Yakın` below, and it only surfaced once `Ay'ın` existed to pair with.
+    const HOMONYM = new Set(["Baskın", "Karın", "Yakın", "Sakın", "Takın", "Bakın", "Çıkın", "Satın", "Ayın"]);
 
     const withA = new Map<string, number>(), without = new Map<string, number>();
     const rw = new RegExp(`(?<![${T}])([A-ZÇĞİÖŞÜ][${T}]*)['’](${SUF})(?![${T}])`, "gu");
@@ -757,16 +767,28 @@ describe("localisation typography", () => {
           // proper noun: "Vadinin biçimi…" (the valley's shape) is correct Turkish and must
           // not be read as a missing apostrophe on a name. Only mid-sentence capitals count.
           if (/(?:^|[.!?:][»”“'")\]]?\s*|[«„“”'"(\[]\s*)$/u.test(text.slice(0, m.index))) continue;
-          const k = `${m[1]}|${m[2]}`;
-          without.set(k, (without.get(k) ?? 0) + 1);
+          // Keyed on the WHOLE WORD, not on stem|suffix, and that is the whole point: the two
+          // regexes do not split at the same place, so a stem|suffix key could never pair them.
+          // `rw` splits at the APOSTROPHE and yields ("Dağları", "na"); `rn` is non-greedy and
+          // pulls the possessive -ı into the ending, yielding ("Dağlar", "ına"). Two keys that
+          // never meet — so every inconsistency on a proper noun ending in -ları/-leri was
+          // systematically invisible, and making `rn` greedy does not help either (it would read
+          // "Havzasının" as ("Havzasın", "ın") while `rw` says ("Havzası", "nın")).
+          // Measured when this was found: the phrase is app-wide 320x WITH the apostrophe and
+          // exactly 1x without, and the guard was green. `Dağlar` additionally sits in
+          // DUAL_SENSE, which hid the gap a second time.
+          without.set(m[0], (without.get(m[0]) ?? 0) + 1);
         }
       }
     }
     const bad: string[] = [];
     for (const [k, n] of withA) {
       const [w, s] = k.split("|");
-      if (DUAL_SENSE.has(w) || HOMONYM.has(w + s) || !without.has(k)) continue;
-      bad.push(`[tr] ${w}'${s} (${n}x) and ${w}${s} (${without.get(k)}x) both occur — one of them is wrong`);
+      // The apostrophe-less counterpart is looked up as the FULL WORD (see the comment at the
+      // `without` map): `w + s` is split-independent and pairs the two regexes correctly.
+      const plain = w + s;
+      if (DUAL_SENSE.has(w) || HOMONYM.has(plain) || !without.has(plain)) continue;
+      bad.push(`[tr] ${w}'${s} (${n}x) and ${plain} (${without.get(plain)}x) both occur — one of them is wrong`);
     }
     expect([...new Set(bad)].slice(0, 12).join("\n")).toBe("");
   });

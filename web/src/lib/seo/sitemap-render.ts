@@ -55,8 +55,17 @@ export async function urlset(entries: Entry[], lastmod: string, changefreq: stri
             .map(([lang, href]) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${esc(href)}"/>`)
             .join("")
         : "";
+      // The ROOT entry's path is "/", which would make its <loc> `${SITE_URL}/` — and that is the
+      // one URL in the file that was NOT in its own hreflang cluster. sitemap-source deliberately
+      // builds the homepage cluster from the EMPTY path (`pathHreflang("", siteUrl)`, with the
+      // reason written at that line), so its x-default and en alternates read `${SITE_URL}` without
+      // the slash, as does the page's own <link rel="canonical">. Two against one, live:
+      //   <loc>https://weathervio.com/</loc>  …  hreflang="en" href="https://weathervio.com"
+      // A reciprocal cluster must list every version INCLUDING itself, so the <loc> has to match.
+      // Only the root is affected: every other path already starts with "/" and carries it.
+      const loc = SITE_URL + (e.path === "/" ? "" : e.path);
       return (
-        `<url><loc>${esc(SITE_URL + e.path)}</loc><lastmod>${lastmod}</lastmod>` +
+        `<url><loc>${esc(loc)}</loc><lastmod>${lastmod}</lastmod>` +
         `<changefreq>${changefreq}</changefreq><priority>${e.priority}</priority>${alts}</url>`
       );
     })
