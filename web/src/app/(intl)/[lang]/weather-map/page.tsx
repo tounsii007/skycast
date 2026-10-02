@@ -6,6 +6,7 @@ import { localizedViewMetadata } from "@/lib/seo/app-view-meta";
 import { WeatherMapLoader } from "@/components/map/WeatherMapLoader";
 import { PageHeading } from "@/components/shell/PageHeading";
 import { ViewIntro } from "@/components/seo/ViewIntro";
+import { ViewExampleForecast } from "@/components/seo/ViewExampleForecast";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
@@ -76,6 +77,12 @@ export default async function LocalizedMapPage({ params }: { params: Promise<{ l
       <AdBanner />
       <AdMobileBanner />
       <MajorCitiesTable rows={cityRows} lang={lang} />
+      {/* Die Beispielvorhersage. Sie stand bis zum 02.10.2026 nur auf der englischen Route
+          und war durchgehend hartes Englisch - Spaltennamen, Wochentage, Wetterlage. Damit
+          fehlte dem lokalisierten Zwilling genau dieser Block: /de dieser Ansicht trug
+          deutlich weniger Woerter als die Vorlage. Jetzt tragen beide ihn, jeder in seiner
+          Sprache. */}
+      <ViewExampleForecast variant="conditions" lang={lang} />
       <ViewIntro view="map" lang={lang} />
       <ViewExplore view="map" lang={lang} />
       {/* Die FAQ steht ZULETZT. Sie beantwortet Fragen, die beim Lesen entstehen, und kann

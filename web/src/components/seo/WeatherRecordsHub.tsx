@@ -103,10 +103,12 @@ export async function WeatherRecordsHub({ lang }: { lang: string }) {
       <ViewTitle view="records" title={title} summary={t("records.hubIntro")} />
 
       {/* SSR live example so the hub carries real forecast DATA (non-thin), like the severe hub.
-          English only: ViewExampleForecast is written in English ("Example for Berlin …", "Day",
-          "Conditions", English weekdays), and the 34 localized hubs showed it verbatim (15.09.2026).
-          The localized severe hub has no example either. */}
-      {lang === "en" && <ViewExampleForecast variant="conditions" heading={title} />}
+          Hier stand bis zum 02.10.2026 ein `lang === "en"`-Tor: der Block war durchgehend
+          englisch geschrieben („Example for Berlin …", „Day", „Conditions", englische
+          Wochentage), und die 34 lokalisierten Hubs haetten ihn wortwoertlich uebernommen
+          (Befund 15.09.2026). Seit er seine Sprache kennt, faellt das Tor weg — und damit auch
+          der Grund, warum die Zwillinge hier weniger trugen als die Vorlage. */}
+      <ViewExampleForecast variant="conditions" lang={lang} />
 
       {/* Und fuer die anderen 33 Sprachen: derselbe Zweck, aber lokalisiert.
           Am 19.09.2026 live nachgemessen trug /de/weather-records 126 Woerter Fliesstext und

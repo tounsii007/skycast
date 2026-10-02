@@ -27,7 +27,7 @@ export default async function LongrangePage() {
       <ViewBreadcrumb titleKey="page.longrangeTitle" className="mb-2" />
       <PageHeading titleKey="page.longrangeTitle" descKey="page.longrangeDesc" withPlace />
       {/* SSR two-week outlook so the page carries real temperature/rain figures. */}
-      <ViewExampleForecast variant="outlook" days={14} heading="Example 14-day outlook" />
+      <ViewExampleForecast variant="outlook" days={14} lang="en" />
       {cityLinks.length > 0 && (
         <section className="mb-4 rounded-3xl glass p-5" aria-label="Long-range forecasts by city">
           <h2 className="text-sm font-semibold text-ink">Long-range forecasts by city</h2>

@@ -5,6 +5,7 @@ import { localizedViewMetadata } from "@/lib/seo/app-view-meta";
 import { SevereView } from "@/components/severe/SevereView";
 import { PageHeading } from "@/components/shell/PageHeading";
 import { ViewIntro } from "@/components/seo/ViewIntro";
+import { ViewExampleForecast } from "@/components/seo/ViewExampleForecast";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
 import { SevereCountryBoard } from "@/components/seo/SevereCountryBoard";
@@ -32,6 +33,12 @@ export default async function LocalizedSeverePage({ params }: { params: Promise<
           hatten damit keinen einzigen Verweis auf die Seiten, fuer die dieser Hub der
           Verteiler ist. /de/severe-weather: 0 Messwerte, 0 Laenderlinks. */}
       <SevereCountryBoard lang={lang} />
+      {/* Die Beispielvorhersage. Sie stand bis zum 02.10.2026 nur auf der englischen Route
+          und war durchgehend hartes Englisch - Spaltennamen, Wochentage, Wetterlage. Damit
+          fehlte dem lokalisierten Zwilling genau dieser Block: /de dieser Ansicht trug
+          deutlich weniger Woerter als die Vorlage. Jetzt tragen beide ihn, jeder in seiner
+          Sprache. */}
+      <ViewExampleForecast variant="hazard" lang={lang} />
       <SevereView />
       <AdBanner />
       <AdMobileBanner />

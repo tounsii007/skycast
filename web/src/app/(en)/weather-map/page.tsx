@@ -64,7 +64,7 @@ export default async function MapPage() {
       {/* Crawlable intro + FAQ BELOW the map, in the SSR HTML. */}
       {/* SSR daily strip via getForecastDirect (met.no fallback) — carries data even when
           the city-strip batch above returns empty on an exhausted Open-Meteo quota. */}
-      <ViewExampleForecast variant="conditions" heading="Example daily conditions" />
+      <ViewExampleForecast variant="conditions" lang="en" />
       {/* SSR data + no-JS alternative to the WebGL map: current conditions in major cities. */}
       <MajorCitiesTable rows={cityRows} lang="en" />
       <ViewIntro view="map" />

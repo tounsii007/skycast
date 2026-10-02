@@ -5,6 +5,7 @@ import { localizedViewMetadata } from "@/lib/seo/app-view-meta";
 import { CopilotClient } from "@/components/copilot/CopilotClient";
 import { PageHeading } from "@/components/shell/PageHeading";
 import { ViewIntro } from "@/components/seo/ViewIntro";
+import { ViewExampleForecast } from "@/components/seo/ViewExampleForecast";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
@@ -28,6 +29,12 @@ export default async function LocalizedCopilotPage({ params }: { params: Promise
       <PageHeading titleKey="page.copilotTitle" descKey="page.copilotDesc" className="mb-3" lang={lang} />
       <FreshnessNote lang={lang} className="mb-4" />
       <CopilotClient />
+      {/* Die Beispielvorhersage. Sie stand bis zum 02.10.2026 nur auf der englischen Route
+          und war durchgehend hartes Englisch - Spaltennamen, Wochentage, Wetterlage. Damit
+          fehlte dem lokalisierten Zwilling genau dieser Block: /de dieser Ansicht trug
+          deutlich weniger Woerter als die Vorlage. Jetzt tragen beide ihn, jeder in seiner
+          Sprache. */}
+      <ViewExampleForecast variant="conditions" lang={lang} />
       {/* Ad count scales with the viewport (phone 1 · tablet 2 · desktop 3) — see /weather-copilot. */}
       <AdBanner />
       <AdMobileBanner />

@@ -16,7 +16,7 @@ export default function SeverePage() {
       <ViewBreadcrumb titleKey="page.severeTitle" className="mb-2" />
       <PageHeading titleKey="page.severeTitle" descKey="page.severeDesc" withPlace />
       {/* SSR wind/gust/UV example so a crawler sees hazard DATA, not just a description. */}
-      <ViewExampleForecast variant="hazard" heading="Example 10-day hazard outlook" />
+      <ViewExampleForecast variant="hazard" lang="en" />
       {/* Das Laenderverzeichnis - lokalisiert und mit Messwerten. Es stand bis zum
           02.10.2026 nur auf der englischen Seite, festverdrahtet mit englischer Ueberschrift
           und englischen Laendernamen; die 33 lokalisierten Zwillinge trugen es gar nicht und

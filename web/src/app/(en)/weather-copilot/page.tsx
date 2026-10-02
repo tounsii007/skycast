@@ -19,7 +19,7 @@ export default function CopilotPage() {
       <ViewBreadcrumb titleKey="page.copilotTitle" className="mb-2" />
       <PageHeading titleKey="page.copilotTitle" descKey="page.copilotDesc" className="mb-3" />
       {/* SSR daily conditions so the copilot page is not a data-free description. */}
-      <ViewExampleForecast variant="conditions" heading="Example conditions the copilot reads" />
+      <ViewExampleForecast variant="conditions" lang="en" />
       {/* Visible data-source + freshness cue (SSR EN, the indexable surface). */}
       <FreshnessNote lang="en" className="mb-4" />
       <CopilotClient />

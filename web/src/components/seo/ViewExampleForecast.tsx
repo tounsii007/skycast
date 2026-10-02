@@ -4,6 +4,11 @@ import { hasForecastData } from "@/lib/seo/data-quality";
 import { DEFAULT_ANCHOR } from "@/lib/weather/anchor-cities";
 import { conditionLabel, weatherInfo } from "@/lib/weather-codes";
 import { ExampleUntilLocated } from "@/components/dashboard/ExampleUntilLocated";
+import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { fmtNum, fmtPercent, fmtTemp, speedUnit } from "@/lib/units";
+import { tstr } from "@/lib/i18n-server";
+import { ps } from "@/lib/seo/i18n-seo-pages";
+import { BCP47, SEO_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
 
 /**
  * Server-rendered example forecast for the geolocation-gated app views.
@@ -26,12 +31,21 @@ import { ExampleUntilLocated } from "@/components/dashboard/ExampleUntilLocated"
 export async function ViewExampleForecast({
   variant,
   days = 10,
-  heading,
+  lang: langProp,
 }: {
   variant: "outlook" | "hazard" | "conditions";
   days?: number;
-  heading: string;
+  /**
+   * Sprache der Seite. OHNE sie war dieser Block durchgehend hartes Englisch — Spaltennamen,
+   * Wochentage, Wetterlage und der Beispielsatz — und stand deshalb nur auf den `(en)`-Routen.
+   * Gemessen am 02.10.2026 gegen die Produktion kostete das die lokalisierten Zwillinge genau
+   * diesen Block: /de/long-range-forecast trug 304 von 474 Woertern (64 %), /de/weather-map 334
+   * von 436 (77 %), /de/weather-copilot 251 von 321 (78 %), /de/severe-weather 520 von 648 (80 %).
+   */
+  lang?: string;
 }) {
+  const lang: PageLang = langProp && (SEO_LANGS as readonly string[]).includes(langProp) ? (langProp as PageLang) : "en";
+  const tag = BCP47[lang];
   const a = DEFAULT_ANCHOR;
   let fc;
   try {
@@ -47,44 +61,68 @@ export async function ViewExampleForecast({
   const rows = fc.daily.slice(0, days);
   if (rows.length === 0) return null;
 
+  // Wochentage in der Sprache der Seite. Hier stand fest "en", also las auch /ja und /ar
+  // "Mon Tue Wed" — eine Tabelle, die in jeder Zelle uebersetzt ist, aber in der ersten Spalte
+  // nicht, sieht kaputter aus als eine, die ganz englisch ist.
   const dow = (iso: string) =>
-    new Date(`${iso}T00:00:00Z`).toLocaleDateString("en", { weekday: "short", timeZone: "UTC" });
+    new Date(`${iso}T00:00:00Z`).toLocaleDateString(tag, { weekday: "short", timeZone: "UTC" });
+
+  // ALLE Beschriftungen kommen aus Tabellen, die es in allen 34 Sprachen schon gibt — keine neue
+  // abdeckungsgepruefte Zeichenkette. `cmp.condition` beschriftet dieselbe Spalte auf der
+  // Vergleichsseite, `confidence.colDay` dieselbe erste Spalte auf /forecast-confidence.
+  // Spaltenueberschriften in Satzanfangsschreibung. Die Tabellen fuehren einige dieser Woerter
+  // klein, weil sie dort MITTEN in einem Satz stehen ("wind.gusts" ist englisch „gusts"), und
+  // „Wind | gusts | Precipitation" nebeneinander liest sich wie ein Versehen. `toLocaleUpperCase`
+  // und nicht `toUpperCase`: im Tuerkischen wird aus „i" ein „İ", nicht ein „I".
+  const t = (k: string) => {
+    const s = tstr(lang, k);
+    return s ? s[0].toLocaleUpperCase(tag) + s.slice(1) : s;
+  };
+  const unit = speedUnit("metric", lang);
+  const n0 = (v: number) => fmtNum(Math.round(v), tag);
+  const cond = (d: (typeof rows)[number]) => conditionLabel(weatherInfo(d.weatherCode).kind, lang);
+  const wind = (d: (typeof rows)[number]) => `${n0(d.windSpeedMax)} ${unit}`;
+  const rain = (d: (typeof rows)[number]) => fmtPercent(Math.round(d.precipitationProbability), tag);
 
   const cols: { key: string; label: string; cell: (d: (typeof rows)[number]) => string }[] =
     variant === "hazard"
       ? [
-          { key: "cond", label: "Conditions", cell: (d) => conditionLabel(weatherInfo(d.weatherCode).kind, "en") },
-          { key: "wind", label: "Wind", cell: (d) => `${Math.round(d.windSpeedMax)} km/h` },
-          { key: "gust", label: "Gusts", cell: (d) => `${Math.round(d.windGustsMax)} km/h` },
-          { key: "rain", label: "Rain", cell: (d) => `${Math.round(d.precipitationProbability)}%` },
-          { key: "uv", label: "UV", cell: (d) => `${Math.round(d.uvIndexMax)}` },
+          { key: "cond", label: t("cmp.condition"), cell: cond },
+          { key: "wind", label: t("m.wind"), cell: wind },
+          { key: "gust", label: t("wind.gusts"), cell: (d) => `${n0(d.windGustsMax)} ${unit}` },
+          { key: "rain", label: t("chart.precip"), cell: rain },
+          { key: "uv", label: t("m.uvIndex"), cell: (d) => n0(d.uvIndexMax) },
         ]
       : variant === "outlook"
         ? [
-            { key: "cond", label: "Conditions", cell: (d) => conditionLabel(weatherInfo(d.weatherCode).kind, "en") },
-            { key: "hi", label: "High", cell: (d) => `${Math.round(d.tempMax)}°` },
-            { key: "lo", label: "Low", cell: (d) => `${Math.round(d.tempMin)}°` },
-            { key: "rain", label: "Rain", cell: (d) => `${Math.round(d.precipitationProbability)}%` },
+            { key: "cond", label: t("cmp.condition"), cell: cond },
+            { key: "hi", label: t("chart.high"), cell: (d) => fmtTemp(d.tempMax, "metric", true, tag) },
+            { key: "lo", label: t("chart.low"), cell: (d) => fmtTemp(d.tempMin, "metric", true, tag) },
+            { key: "rain", label: t("chart.precip"), cell: rain },
           ]
         : [
-            { key: "cond", label: "Conditions", cell: (d) => conditionLabel(weatherInfo(d.weatherCode).kind, "en") },
-            { key: "hi", label: "High", cell: (d) => `${Math.round(d.tempMax)}°` },
-            { key: "lo", label: "Low", cell: (d) => `${Math.round(d.tempMin)}°` },
-            { key: "wind", label: "Wind", cell: (d) => `${Math.round(d.windSpeedMax)} km/h` },
+            { key: "cond", label: t("cmp.condition"), cell: cond },
+            { key: "hi", label: t("chart.high"), cell: (d) => fmtTemp(d.tempMax, "metric", true, tag) },
+            { key: "lo", label: t("chart.low"), cell: (d) => fmtTemp(d.tempMin, "metric", true, tag) },
+            { key: "wind", label: t("m.wind"), cell: wind },
           ];
+
+  // Die Ueberschrift nennt den Ort und die Laenge — statt eines Satzes „Example for London,
+  // United Kingdom — allow location above for your own place", fuer den es in keiner der drei
+  // Tabellen eine Entsprechung gibt und der eine neue Zeichenkette in 34 Sprachen gekostet
+  // haette. Der Hinweis ging dabei nicht verloren: der Block verschwindet ohnehin, sobald der
+  // Standort feststeht (ExampleUntilLocated), und der Knopf „Mein Standort" steht darueber.
+  const heading = `${localizedCity(a.name, lang, a.countryCode)}, ${localizedCountry(a.countryCode, lang, a.country)} · ${fmtNum(rows.length, tag)} ${tstr(lang, "clim.daysUnit")}`;
 
   return (
     <ExampleUntilLocated>
       <section className="my-4 overflow-hidden rounded-3xl glass p-5" aria-label={heading}>
-        <h2 className="mb-1 text-sm font-semibold text-ink">{heading}</h2>
-        <p className="mb-3 text-xs text-ink-dim">
-          Example for {a.name}, {a.country} — allow location above for your own place.
-        </p>
+        <h2 className="mb-3 text-sm font-semibold text-ink">{heading}</h2>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[420px] border-collapse text-sm">
             <thead>
               <tr className="text-start text-xs font-medium text-ink-dim">
-                <th className="py-1.5 pe-3 font-semibold">Day</th>
+                <th className="py-1.5 pe-3 font-semibold">{ps(lang, "confidence.colDay")}</th>
                 {cols.map((c) => (
                   <th key={c.key} className="py-1.5 pe-3 font-semibold">{c.label}</th>
                 ))}
