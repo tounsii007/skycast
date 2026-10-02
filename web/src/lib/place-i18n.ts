@@ -1041,13 +1041,19 @@ const REGION_PREFIX = /^(Emirate of|Governorate of|Province of|Muhafazat|Mintaqa
  * emirate/province named exactly like its city, e.g. "Dubai" → دبي, "Isfahan" →
  * اصفهان). Returns the input unchanged when nothing matches — so the common case
  * (a region with no curated/city translation) is a no-op, never a wrong guess.
+ *
+ * `cc` is the ISO country of the region, and the two city fallbacks need it for the same reason
+ * localizedCity does: an exonym bound to ANOTHER country applies when no country is passed. The
+ * bare-name fallback made that concrete — `localizedRegion("Kochi", "zh")` returned 科钦, which is
+ * Cochin in Kerala, for Kōchi Prefecture in Japan, and "Kōchi" and "Kochi Prefecture" both fell
+ * through to it as well. As with localizedCity, omitting it keeps the previous behaviour.
  */
 /** Base subtag of a locale ("de-AT" → "de") so a regional code finds its language's row. */
 function base_lang(locale: string): string {
   return locale.split("-")[0];
 }
 
-export function localizedRegion(name: string | undefined, locale: string): string {
+export function localizedRegion(name: string | undefined, locale: string, cc?: string): string {
   const raw = (name || "").trim();
   if (!raw) return raw;
   // A row's `en` doubles as its LOOKUP KEY, so for rows keyed on the store's wrapped name
@@ -1070,14 +1076,14 @@ export function localizedRegion(name: string | undefined, locale: string): strin
   if (base && base.toLowerCase() !== raw.toLowerCase()) {
     const stripped = REGION_LOOKUP.get(base.toLowerCase());
     if (stripped) return pick(stripped) ?? base;
-    const c = localizedCity(base, locale);
+    const c = localizedCity(base, locale, cc);
     if (c !== base) return c;
     // The wrapper is not part of the name in ANY language ("State of Berlin"), so an
     // untranslated region is still better off without it.
     return base;
   }
   // Bare emirate/province spelled exactly like its city (e.g. "Dubai", "Isfahan").
-  const c2 = localizedCity(raw, locale);
+  const c2 = localizedCity(raw, locale, cc);
   if (c2 !== raw) return c2;
   return raw;
 }
@@ -1085,9 +1091,11 @@ export function localizedRegion(name: string | undefined, locale: string): strin
 /** The localized admin1 region, but "" when it just REPEATS the city name — city-states
  *  (Berlin/Hamburg/Bremen) have region == city, so the sub-line should read "Berlin,
  *  Deutschland", not "Berlin, Berlin, Deutschland". `displayCity` is the already-localized
- *  city name the header shows. */
-export function regionIfNotCity(admin1: string | undefined, displayCity: string, locale: string): string {
-  const region = localizedRegion(admin1, locale);
+ *  city name the header shows. `cc` is the country of the place, and localizedRegion needs it:
+ *  a region named after its capital falls back to the city table, where an exonym bound to
+ *  ANOTHER country applies when no country is passed — Kōchi Prefecture read as Cochin. */
+export function regionIfNotCity(admin1: string | undefined, displayCity: string, locale: string, cc?: string): string {
+  const region = localizedRegion(admin1, locale, cc);
   if (!region) return "";
   return region.trim().toLowerCase() === (displayCity || "").trim().toLowerCase() ? "" : region;
 }

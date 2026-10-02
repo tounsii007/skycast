@@ -78,7 +78,7 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
     show: { opacity: 1, y: 0, transition: { duration: reduce ? 0 : 0.4, ease: [0.2, 0.8, 0.2, 1] as const } },
   };
 
-  const lCity = localizedCity(venue.city, code);
+  const lCity = localizedCity(venue.city, code, venue.countryCode);
   const lCountry = localizedCountry(venue.countryCode, code, venue.country);
 
   const dfLong = dtf(tag, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });

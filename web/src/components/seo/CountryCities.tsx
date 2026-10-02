@@ -124,7 +124,7 @@ export function CountryCities({
                     <span className="min-w-0">
                     <span className="block truncate text-sm text-ink-soft transition group-hover:text-ink">{localizedCity(p.name, code, p.countryCode)}</span>
                     {(() => {
-                      const sub = [placeContext(p), localizedRegion(p.admin1, code)].filter(Boolean).join(", ");
+                      const sub = [placeContext(p), localizedRegion(p.admin1, code, p.countryCode)].filter(Boolean).join(", ");
                       return sub ? <span className="block truncate text-[11px] text-ink-dim">{sub}</span> : null;
                     })()}
                     </span>

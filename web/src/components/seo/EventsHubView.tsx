@@ -221,7 +221,7 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
         c.name.toLowerCase().includes(q) ||
         c.city.toLowerCase().includes(q) ||
         c.country.toLowerCase().includes(q) ||
-        localizedCity(c.city, code).toLowerCase().includes(q) ||
+        localizedCity(c.city, code, c.countryCode).toLowerCase().includes(q) ||
         localizedCountry(c.countryCode, code, c.country).toLowerCase().includes(q),
     );
   }, [cards, filter, q, code]);
@@ -330,7 +330,7 @@ export function EventsHubView({ cards, children, lang, regionName, related, intr
                     Wort endet, ebenso. Die Zeile steht ohnehin allein, sobald die Karte schmal
                     wird, also kostet die zweite Zeile nur die Faelle, die sie brauchen.
                     One string, not two JSX pieces: React separates adjacent text with <!-- -->. */}
-                <span suppressHydrationWarning className="line-clamp-2">{`${localizedCity(c.city, code)}, ${localizedCountry(c.countryCode, code, c.country)}`}</span>
+                <span suppressHydrationWarning className="line-clamp-2">{`${localizedCity(c.city, code, c.countryCode)}, ${localizedCountry(c.countryCode, code, c.country)}`}</span>
               </span>
             </div>
           </div>

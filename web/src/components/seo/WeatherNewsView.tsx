@@ -123,16 +123,16 @@ export function isAnyNewsSlug(s: string): boolean {
   return isNewsTopic(s) || isBundeslandNewsSlug(s);
 }
 
-export type NewsRow = { name: string; value: number; temp?: number; tempMax?: number; tempMin?: number; wind?: number; code?: number; href?: string };
+export type NewsRow = { name: string; cc?: string; value: number; temp?: number; tempMax?: number; tempMin?: number; wind?: number; code?: number; href?: string };
 
 /** The curated coordinate pool for a national topic's geography, each row carrying its forecast link. */
-async function poolFor(geo: Geo): Promise<Array<{ name: string; lat: number; lon: number; href?: string }>> {
+async function poolFor(geo: Geo): Promise<Array<{ name: string; lat: number; lon: number; href?: string; cc?: string }>> {
   if (geo === "germany") {
     const cities = await topCitiesOf("DE", 30);
-    return cities.map((c) => ({ name: c.name, lat: c.lat, lon: c.lon, href: cityPath(c) }));
+    return cities.map((c) => ({ name: c.name, lat: c.lat, lon: c.lon, href: cityPath(c), cc: "DE" }));
   }
   const list = geo === "alps" ? ALPS_RESORTS : EUROPE_CITIES;
-  return list.map((c) => ({ name: c.name, lat: c.lat, lon: c.lon, href: cityWeatherPath(c.name, c.cc) }));
+  return list.map((c) => ({ name: c.name, lat: c.lat, lon: c.lon, href: cityWeatherPath(c.name, c.cc), cc: c.cc }));
 }
 
 /** A Bundesland's cities: the English-named admin1 region, falling back to the German-named slug when
@@ -151,7 +151,8 @@ async function bundeslandCities(bl: BundeslandTopic): Promise<Awaited<ReturnType
  *  first, rain/snow/uv/pollen/… all handled centrally. Rows carry the value plus secondary columns. */
 async function bundeslandRows(bl: BundeslandTopic): Promise<NewsRow[]> {
   const cities = await bundeslandCities(bl);
-  const pool = cities.map((c) => ({ name: c.name, lat: c.lat, lon: c.lon, href: cityPath(c) }));
+  const cc = bundeslandCountry(bl);
+  const pool = cities.map((c) => ({ name: c.name, lat: c.lat, lon: c.lon, href: cityPath(c), cc }));
   try {
     return await metricRows(pool, BUNDESLAND_METRIC[bl.kind]);
   } catch {
@@ -163,10 +164,10 @@ async function bundeslandRows(bl: BundeslandTopic): Promise<NewsRow[]> {
  *  empties and sort by the metric's direction. Shared by the national topics (curated geo pools) and
  *  the per-country/region topics (the region's cities). Non-brief metrics load their (single-point)
  *  helper lazily so the module graph — and the SSR unit test — stays lean. */
-async function metricRows(pool: Array<{ name: string; lat: number; lon: number; href?: string }>, metric: NewsMetric): Promise<NewsRow[]> {
+async function metricRows(pool: Array<{ name: string; lat: number; lon: number; href?: string; cc?: string }>, metric: NewsMetric): Promise<NewsRow[]> {
   if (!pool.length) return [];
   const pts = pool.map((c) => ({ lat: c.lat, lon: c.lon }));
-  const at = (i: number, value: number, extra: Partial<NewsRow> = {}): NewsRow => ({ name: pool[i].name, value, href: pool[i].href, ...extra });
+  const at = (i: number, value: number, extra: Partial<NewsRow> = {}): NewsRow => ({ name: pool[i].name, cc: pool[i].cc, value, href: pool[i].href, ...extra });
   const wx = (b: { temperature: number; tempMax: number; tempMin: number; windSpeed: number; weatherCode: number }) => ({ temp: b.temperature, tempMax: b.tempMax, tempMin: b.tempMin, wind: b.windSpeed, code: b.weatherCode });
   let rows: NewsRow[] = [];
 
@@ -444,7 +445,7 @@ export async function WeatherNewsView({ slug, lang }: { slug: string; lang: Page
   // inside otherwise native sentences. The 658 lead templates interpolate whatever `city` holds,
   // so localizing HERE fixes all of them at once — and it is the same call ActivityRanking and the
   // city views already make.
-  const topName = ranked[0] ? localizedCity(ranked[0].name, lang) : "";
+  const topName = ranked[0] ? localizedCity(ranked[0].name, lang, ranked[0].cc) : "";
   if (ranked[0]) {
     lead = bl
       ? bundeslandCopy(bl, lang).lead({ city: topName, value: round(ranked[0].value), count: ranked.length })
@@ -540,7 +541,7 @@ export async function WeatherNewsView({ slug, lang }: { slug: string; lang: Page
           server — NewsRanking is a client component, and importing localizedCity there would ship
           the whole exonym table to every news reader. The href keeps its canonical slug. */}
       {metric && ranked.length > 0 && (
-        <NewsRanking rows={ranked.slice(0, 30).map((r) => ({ ...r, name: localizedCity(r.name, lang) }))} metric={metric} lang={heroLang} />
+        <NewsRanking rows={ranked.slice(0, 30).map((r) => ({ ...r, name: localizedCity(r.name, lang, r.cc) }))} metric={metric} lang={heroLang} />
       )}
 
       {hasExplainer && (

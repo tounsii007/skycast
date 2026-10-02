@@ -328,7 +328,7 @@ export function WeatherMap() {
   const [grid, setGrid] = useState<GridPoint[]>([]);
   const [citiesLoading, setCitiesLoading] = useState(false);
   const [centerNow, setCenterNow] = useState<PointNow | null>(null);
-  const [centerName, setCenterName] = useState<string | null>(null);
+  const [centerName, setCenterName] = useState<{ name: string; cc?: string } | null>(null);
 
   const [zoom, setZoom] = useState(6);
   // True while the camera is mid-zoom — fades the app-rendered labels/pills so they
@@ -859,13 +859,13 @@ export function WeatherMap() {
       setCenterNow(cw[0] ?? null);
       setCityMarks(marks);
 
-      let nearest: string | null = null;
+      let nearest: { name: string; cc?: string } | null = null;
       let best = Infinity;
       for (const mk of marks) {
         const d = (mk.city.lon - c0.lng) ** 2 + (mk.city.lat - c0.lat) ** 2;
         if (d < best) {
           best = d;
-          nearest = mk.city.name;
+          nearest = { name: mk.city.name, cc: mk.city.countryCode };
         }
       }
       setCenterName(nearest);
@@ -1336,7 +1336,7 @@ export function WeatherMap() {
           <div className="min-w-0 leading-tight">
             <div className="flex items-baseline gap-1.5">
               <span className={hotCls("text-base font-bold tnum text-ink md:text-lg", centerNow.temperature)} style={hotStyle(centerNow.temperature)}>{fmtTemp(centerNow.temperature, units, true, tag)}</span>
-              <span className="min-w-0 max-w-[150px] truncate text-xs font-medium text-ink-soft md:text-sm">{centerName ? localizedCity(centerName, code) : t("cities.nowCenter")}</span>
+              <span className="min-w-0 max-w-[150px] truncate text-xs font-medium text-ink-soft md:text-sm">{centerName ? localizedCity(centerName.name, code, centerName.cc) : t("cities.nowCenter")}</span>
             </div>
             <div className="hidden text-[11px] text-ink-dim md:block">{localizedCondition(centerNow.weatherCode, code)}</div>
           </div>

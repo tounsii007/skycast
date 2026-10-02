@@ -246,7 +246,7 @@ export function CityPicker({ label, flagCode, onSelect }: { label: string; flagC
                         {/* localizedRegion, not the raw admin1 — the header search localizes the
                             region and this one did not, so the same place read differently on
                             two screens of the same app. */}
-                        {[placeContext(p), localizedRegion(p.admin1, code), localizedCountry(p.countryCode, code, p.country)]
+                        {[placeContext(p), localizedRegion(p.admin1, code, p.countryCode), localizedCountry(p.countryCode, code, p.country)]
                           .filter(Boolean)
                           .join(", ")}
                       </span>

@@ -149,6 +149,10 @@ export function CompareHubView({ lang }: { lang?: string } = {}) {
             <SuggestRow className="flex flex-wrap gap-2">
               {g.pairs.map((p) => (
                 <Link key={p.slug} href={localePath(`/weather-compare/${p.slug}`, code)} className="group chip-icon">
+                  {/* Two arguments is safe here because COMPARE_GROUPS is curated to major,
+                      unambiguous cities (compare-showcase.ts says so in its header). Without a
+                      country, localizedCity applies an exonym even when EXONYM_CC binds it to
+                      another country — so a pair naming a city that exists twice needs its cc. */}
                   {localizedCity(p.a, code)} <span className="text-ink-dim">vs</span> {localizedCity(p.b, code)}
                   <HoverArrow className="hover-arrow" />
                 </Link>

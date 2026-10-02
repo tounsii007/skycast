@@ -109,7 +109,7 @@ export function EventView({ slug, name, displayName, blurb, copy, city, countryC
     show: { opacity: 1, y: 0, transition: { duration: reduce ? 0 : 0.4, ease: [0.2, 0.8, 0.2, 1] as const } },
   };
 
-  const lCity = localizedCity(city, code);
+  const lCity = localizedCity(city, code, countryCode);
   const lCountry = localizedCountry(countryCode, code, country);
   const monthLong = (m: number) => dtf(tag, { month: "long", timeZone: "UTC" }).format(Date.UTC(2001, m - 1, 1));
   const monthsLabel = months.map(monthLong).join("–");
@@ -287,6 +287,14 @@ export function EventView({ slug, name, displayName, blurb, copy, city, countryC
             {hosts.map((h) => (
               <div key={h.city} className="inset-surface flex items-center justify-between gap-3 rounded-2xl px-4 py-3">
                 <div className="min-w-0">
+                  {/* NO country code here, on purpose. A multi-venue event can span countries:
+                      the 2026 World Cup lists Mexico City and Toronto under an event whose own
+                      countryCode is US, Euro 2028 lists Dublin under GB, and World Cup 2030 lists
+                      Lisbon and Casablanca under ES. Passing `countryCode` would SUPPRESS those
+                      exonyms (EXONYM_CC binds Mexico City to MX). EventLoc carries no country of
+                      its own, and all 17 host rows in events.ts are either unbound or bound to
+                      their real country, so two arguments is the correct call today. Give EventLoc
+                      a `cc` before adding a host whose name belongs to another country. */}
                   <div className="truncate text-sm font-medium text-ink">{localizedCity(h.city, code)}</div>
                   <div className="truncate text-xs text-ink-dim">{localizedCondition(weatherCodeFromKind(h.kind), code)} · {fmtNum(round(h.precip), tag)}%</div>
                 </div>

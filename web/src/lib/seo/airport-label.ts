@@ -117,7 +117,7 @@ export function airportLabel(
 ): string {
   const name = localizedAirportName(a.name, lang, a.countryCode);
   if (!a.regionName) return name;
-  const region = localizedRegion(a.regionName, lang);
+  const region = localizedRegion(a.regionName, lang, a.countryCode);
   // A bare name beats an empty parenthesis, and beats one that merely repeats the name.
   return region && region !== name ? parenthesize(name, region, lang) : name;
 }

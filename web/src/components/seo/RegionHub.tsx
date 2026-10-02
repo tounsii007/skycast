@@ -42,7 +42,7 @@ export async function RegionHub({ region, lang }: { region: ResolvedRegion; lang
   });
   // The REGION name is English in the place store just like the country name was, so the
   // localized hub read "Top-Städte in Bavaria". Localize it for every rendered string.
-  const regionLoc = localizedRegion(region.regionName, lang);
+  const regionLoc = localizedRegion(region.regionName, lang, region.countryCode);
   const vars = { region: regionLoc, country };
   const regionPath = `${prefix}/weather/${region.countrySlug}/${region.regionSlug}`;
   const faqs = [1, 2, 3].map((n) => ({ q: ps(lang, `region.faqQ${n}`, vars), a: ps(lang, `region.faqA${n}`, vars) }));
@@ -86,6 +86,7 @@ export async function RegionHub({ region, lang }: { region: ResolvedRegion; lang
             cities={cities.map((c) => ({ name: c.name, path: cityPath(c), lat: c.lat, lon: c.lon, pop: c.pop }))}
             temps={temps}
             prefix={prefix}
+            cc={region.countryCode}
           />
         </div>
       </section>

@@ -88,13 +88,13 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
         // Neutral placeholder while the place resolves — never the SF default.
         <span className="h-3.5 w-28 animate-pulse rounded bg-veil-strong" aria-hidden="true" />
       ) : (
-        <span className="truncate font-semibold text-ink">{localizedCity(barCityName, code)}</span>
+        <span className="truncate font-semibold text-ink">{localizedCity(barCityName, code, place.countryCode)}</span>
       )}
       {(pageCity ? !pageCity.isCountry : resolved) && (
         <span className="truncate text-ink-dim">
           {pageCity
-            ? [placeContext(pageCity), regionIfNotCity(pageCity.admin1, localizedCity(pageCity.name, code, pageCity.countryCode), code), localizedCountry(pageCity.countryCode, code, "")].filter(Boolean).join(", ")
-            : [placeContext(place), regionIfNotCity(place.admin1, localizedCity(barCityName, code), code), localizedCountry(place.countryCode, code, place.country)].filter(Boolean).join(", ")}
+            ? [placeContext(pageCity), regionIfNotCity(pageCity.admin1, localizedCity(pageCity.name, code, pageCity.countryCode), code, pageCity.countryCode), localizedCountry(pageCity.countryCode, code, "")].filter(Boolean).join(", ")
+            : [placeContext(place), regionIfNotCity(place.admin1, localizedCity(barCityName, code, place.countryCode), code, place.countryCode), localizedCountry(place.countryCode, code, place.country)].filter(Boolean).join(", ")}
         </span>
       )}
       {info && !pageCity && resolved && (

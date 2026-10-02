@@ -85,6 +85,9 @@ export function geoQueryAliases(query: string, lang?: string): string[] {
 
   const canonical = canonicalEnglishName(q);
   push(canonical);
+  // No country here and none knowable: this is free search text, and the aliases only WIDEN
+  // the query. An exonym that belongs to another country costs a wasted candidate, not a wrong
+  // page — the three candidates are matched against the store, which decides.
   if (lang) push(localizedCity(canonical ?? q, lang));
 
   const aliasSlug = SEARCH_ALIASES[slugify(q)];

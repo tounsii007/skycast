@@ -389,4 +389,26 @@ describe("exonyms belong to a country, not to a spelling", () => {
     // The Indian city keeps its exonyms — the guard narrows the entry, it does not remove it.
     expect(localizedCity("Kochi", "ru", "IN")).toBe("\u041a\u043e\u0447\u0438\u043d");
   });
+
+  // The city table was narrowed by EXONYM_CC, but the REGION path walked around it: for a region
+  // named after its capital localizedRegion falls back to localizedCity, and it passed no country.
+  // So Kōchi PREFECTURE — a real Japanese admin1 — still read as Cochin on the region sub-line,
+  // the region hub, the breadcrumb and the picker, in the same nine languages. Measured before the
+  // fix: localizedRegion("Kochi", "zh") = 科钦, and "Kōchi" and "Kochi Prefecture" both fell
+  // through to it as well, because the probe strips the qualifier and folds diacritics.
+  it("does not give a Japanese prefecture the Indian city's name either", () => {
+    for (const name of ["Kochi", "K\u014dchi", "Kochi Prefecture"]) {
+      for (const lang of ["ja", "zh", "ko", "ru", "uk", "bg", "ar", "fa", "el"]) {
+        expect(localizedRegion(name, lang, "JP"), `${name}/JP in ${lang}`).not.toBe(
+          localizedCity("Kochi", lang, "IN"),
+        );
+      }
+    }
+    // Kerala's region keeps its name, and the regions that are NOT ambiguous keep theirs.
+    expect(localizedRegion("Kochi", "ru", "IN")).toBe("\u041a\u043e\u0447\u0438\u043d");
+    expect(localizedRegion("Valencia", "de", "ES")).toBe("Valencianische Gemeinschaft");
+    expect(localizedRegion("Quebec", "ar", "CA")).toBe("\u0643\u064a\u0628\u064a\u0643");
+    // The bare emirate/province fallback still works when it SHOULD — Dubai is bound to AE.
+    expect(localizedRegion("Dubai", "ar", "AE")).toBe("\u062f\u0628\u064a");
+  });
 });

@@ -64,6 +64,12 @@ const COUNTRY_POOL: Array<[string, string, string]> = [
 // Best-time-to-visit example pool (countries + famous islands), rotated into the Explore
 // column. Labels reuse the localized best-time crumb ("Best time to visit · {name}"). `cc`
 // set → localize as a country name; empty → localize as a city/island exonym.
+// All three pools below call localizedCity with TWO arguments, which is safe only because they
+// are curated: every name in them is bound to the country it actually names (London->GB,
+// Bali->ID, Sydney->AU, all 42 bound entries of CITY_POOL and 14 of COMPARE_POOL check out).
+// A caller without a country gets an exonym even when EXONYM_CC binds it elsewhere, so a NEW
+// entry whose name also exists in another country (Kochi IN/JP, Worcester GB/US) must not be
+// added here without carrying its country.
 const BESTTIME_POOL: Array<[string, string, string]> = [
   ["ES", "Spain", "spain"], ["IT", "Italy", "italy"], ["JP", "Japan", "japan"], ["TH", "Thailand", "thailand"],
   ["GR", "Greece", "greece"], ["PT", "Portugal", "portugal"], ["MX", "Mexico", "mexico"], ["TR", "Turkey", "turkey"],

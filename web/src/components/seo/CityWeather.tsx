@@ -93,7 +93,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   const countryLoc = localizedCountry(city.countryCode, lang, country);
   // admin1 arrives in English from the place store ("State of Berlin", "Bavaria"), which
   // left the middle breadcrumb rung untranslated on every localized page.
-  const regionLoc = localizedRegion(city.regionName, lang);
+  const regionLoc = localizedRegion(city.regionName, lang, city.countryCode);
   // Where another settlement in this country holds the same slug, the bare name is not enough:
   // both Friedbergs rendered "Weather in Friedberg, Germany". Naming the region tells the visitor
   // which town this is and stops the two pages reading as duplicates of each other.

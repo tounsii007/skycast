@@ -453,7 +453,7 @@ export function CommandSearch({ open, onClose }: Props) {
                               text actually needs it. Desktop keeps single-line truncation (measured
                               302-388px available there, nothing clipped). */}
                           <span className="block truncate text-xs text-ink-dim max-sm:overflow-hidden max-sm:whitespace-normal max-sm:[display:-webkit-box] max-sm:[-webkit-box-orient:vertical] max-sm:[-webkit-line-clamp:2]">
-                            {[placeContext(p), localizedRegion(p.admin1, lang), localizedCountry(p.countryCode, lang, p.country)].filter(Boolean).join(", ")}
+                            {[placeContext(p), localizedRegion(p.admin1, lang, p.countryCode), localizedCountry(p.countryCode, lang, p.country)].filter(Boolean).join(", ")}
                           </span>
                         </span>
                         {/* Population + place-type badge are secondary, but on a phone they

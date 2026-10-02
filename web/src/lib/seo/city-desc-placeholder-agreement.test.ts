@@ -316,8 +316,17 @@ const BASELINE: Record<string, number> = {
   // where the article governs instead (`Le Havre est situé`). In the corpus that is six places —
   // fr/le-havre, fr/le-mans, tn/le-bardo, tn/le-kram by slug, plus eg/cairo (Le Caire) and
   // za/cape-town (Le Cap) through CITY_EXONYMS. Five are already solved with a finite verb.
-  // The sixth, za/cape-town, really is wrong (`Blottie` for masculine Le Cap) and is filed open:
-  // it is a corpus repair in another batch and wants its own second reader, not this change.
+  // The sixth, za/cape-town, really was wrong (`Blottie` for masculine Le Cap) and is now fixed —
+  // but NOT the way it was first proposed, and the reason is this guard's own threshold. Turning
+  // the participle around to `Blotti` would have given `blotti` its SECOND attestation (the first
+  // is tn/mahdia `le port de pêche blotti`, where it agrees with `port`), and that would have
+  // retroactively made the CORRECT `mn/ulan-bator` (`{name} est blottie dans la vallée`) a finding:
+  // 45 → 46. The second reader measured it before it was written. The repair therefore REMOVES the
+  // agreement instead of reversing it — `Blottie entre` became `Entre`, a purely prepositional
+  // opening — which is also what the house rule above actually demands: nothing that agrees may
+  // hang off a bare {name}, and a masculine participle still agrees. The number stays 45; this
+  // guard never saw za/cape-town at all, because it reads forward from {name} and the participle
+  // stood in front of it.
   // Lower this number to 36 once that narrow check replaces the blanket one.
   fr: 45,
   hr: 31,

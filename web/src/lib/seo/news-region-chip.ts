@@ -1,5 +1,5 @@
 import { localizedRegion } from "@/lib/place-i18n";
-import type { BundeslandTopic } from "@/lib/seo/bundesland-news";
+import { bundeslandCountry, type BundeslandTopic } from "@/lib/seo/bundesland-news";
 
 /**
  * ── Der Chip-Text einer subnationalen Region in einer Sprache, die das Thema nicht schreibt ──
@@ -152,7 +152,7 @@ export function regionChipLabel(topic: BundeslandTopic, lang: string): string | 
   if (Object.prototype.hasOwnProperty.call(topic.copy, lang)) return undefined;
   const noun = NEWS_REGION_METRIC[topic.kind as ChipMetric]?.[lang];
   if (!noun) return undefined;
-  const region = localizedRegion(topic.regionEn, lang);
+  const region = localizedRegion(topic.regionEn, lang, bundeslandCountry(topic));
   if (!region) return undefined;
   return `${region}${SEP}${noun}`;
 }

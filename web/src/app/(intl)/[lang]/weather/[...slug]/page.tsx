@@ -114,7 +114,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // (measured live 22.08.2026 on /de/weather/germany/bavaria) because both the region and the
     // country came through raw. localizedRegion is the same helper the city label already uses.
     const country = localizedCountry(reg.countryCode, lang, countryName(reg.countryCode));
-    const vars = { region: localizedRegion(reg.regionName, lang) || reg.regionName, country };
+    const vars = { region: localizedRegion(reg.regionName, lang, reg.countryCode) || reg.regionName, country };
     const path = `/weather/${reg.countrySlug}/${reg.regionSlug}`;
     const canonical = `${SITE_URL}/${lang}${path}`;
     const title = ps(lang, "region.metaTitle", vars);

@@ -117,7 +117,7 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
                 auch den englischen Verwaltungszusatz weg ("Free State of Saxony" -> "Sachsen"). */}
             {regions.map((r) => (
               <Link key={r.slug} href={`${prefix}/weather/${cs}/${r.slug}`} className="chip">
-                {localizedRegion(r.name, lang)}
+                {localizedRegion(r.name, lang, countryCode)}
               </Link>
             ))}
           </div>

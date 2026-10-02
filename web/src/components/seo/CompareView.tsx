@@ -205,8 +205,8 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
   // Card label disambiguates a district with its parent city ("Höchst, Frankfurt am
   // Main"); the short name stays for titles/breadcrumb/FAQ. The CityPicker wraps it
   // to a second line when long, so it never overflows.
-  const aLabel = a.context ? `${aName}, ${localizedCity(a.context, code)}` : aName;
-  const bLabel = b.context ? `${bName}, ${localizedCity(b.context, code)}` : bName;
+  const aLabel = a.context ? `${aName}, ${localizedCity(a.context, code, a.countryCode)}` : aName;
+  const bLabel = b.context ? `${bName}, ${localizedCity(b.context, code, b.countryCode)}` : bName;
 
   const cmp = (x: number, y: number): Better => (Math.abs(x - y) < 0.5 ? "none" : x < y ? "a" : "b"); // lower is better (rain/wind)
   const tmp = (n: number) => fmtTemp(n, units, true, tag);
@@ -292,8 +292,8 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
   const qaRecommend = tie
     ? interp(qaT.recommendTie, { a: aName, b: bName, na: fmtNum(aWins, tag), nb: fmtNum(bWins, tag) }, code)
     : interp(qaT.recommend, {
-        w: localizedCity(winner!.name, code),
-        l: localizedCity((winner === a ? b : a).name, code),
+        w: localizedCity(winner!.name, code, winner!.countryCode),
+        l: localizedCity((winner === a ? b : a).name, code, (winner === a ? b : a).countryCode),
         nw: fmtNum(winner === a ? aWins : bWins, tag),
         nl: fmtNum(winner === a ? bWins : aWins, tag),
       }, code);
@@ -550,7 +550,7 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
               className="chip-icon"
             >
               <Flag code={cc} className="text-sm" />
-              {localizedCity(name, code)}
+              {localizedCity(name, code, cc)}
             </Link>
           );
         };

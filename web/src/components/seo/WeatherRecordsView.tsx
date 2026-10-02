@@ -141,7 +141,7 @@ export async function WeatherRecordsView({ slug, lang }: { slug: string; lang: P
           <ExploreGroup label={country}>
             <Link href={`${prefix}/country/${cs}`} className="chip">{ps(lang, "common.weatherForecast")}</Link>
             {scored.filter((c) => c.path).slice(0, 4).map((c) => (
-              <Link key={c.name} href={`${prefix}${c.path}`} className="chip">{localizedCity(c.name, lang)}</Link>
+              <Link key={c.name} href={`${prefix}${c.path}`} className="chip">{localizedCity(c.name, lang, cc)}</Link>
             ))}
           </ExploreGroup>
         </ExploreMore>
@@ -156,19 +156,19 @@ export async function WeatherRecordsView({ slug, lang }: { slug: string; lang: P
   const ranked = [...scored].sort((a, b) => b.temp - a.temp);
 
   const extremes: Array<{ label: string; city: string; value: string; accent: string }> = [
-    { label: p("records.ex.hottest"), city: localizedCity(hottest.name, lang), value: `${num(hottest.temp)} °C`, accent: ACCENTS.bad },
-    { label: p("records.ex.coldest"), city: localizedCity(coldest.name, lang), value: `${num(coldest.temp)} °C`, accent: "var(--color-cold)" },
-    { label: p("records.ex.windiest"), city: localizedCity(windiest.name, lang), value: `${num(windiest.wind)} ${speedUnit("metric", lang)}`, accent: ACCENTS.warn },
-    { label: p("records.ex.wettest"), city: localizedCity(wettest.name, lang), value: `${num(wettest.precip)} %`, accent: ACCENTS.mod },
+    { label: p("records.ex.hottest"), city: localizedCity(hottest.name, lang, cc), value: `${num(hottest.temp)} °C`, accent: ACCENTS.bad },
+    { label: p("records.ex.coldest"), city: localizedCity(coldest.name, lang, cc), value: `${num(coldest.temp)} °C`, accent: "var(--color-cold)" },
+    { label: p("records.ex.windiest"), city: localizedCity(windiest.name, lang, cc), value: `${num(windiest.wind)} ${speedUnit("metric", lang)}`, accent: ACCENTS.warn },
+    { label: p("records.ex.wettest"), city: localizedCity(wettest.name, lang, cc), value: `${num(wettest.precip)} %`, accent: ACCENTS.mod },
   ];
 
   const summary = p("records.summary", {
-    country, hot: localizedCity(hottest.name, lang), hotT: num(hottest.temp),
-    cold: localizedCity(coldest.name, lang), coldT: num(coldest.temp),
+    country, hot: localizedCity(hottest.name, lang, cc), hotT: num(hottest.temp),
+    cold: localizedCity(coldest.name, lang, cc), coldT: num(coldest.temp),
     spread: num(hottest.temp - coldest.temp), n: num(scored.length),
   });
   const faqs = [
-    { q: p("records.faq.extremeQ", { country }), a: p("records.faq.extremeA", { summary, windy: localizedCity(windiest.name, lang), windT: num(windiest.wind), wet: localizedCity(wettest.name, lang), wetT: num(wettest.precip) }) },
+    { q: p("records.faq.extremeQ", { country }), a: p("records.faq.extremeA", { summary, windy: localizedCity(windiest.name, lang, cc), windT: num(windiest.wind), wet: localizedCity(wettest.name, lang, cc), wetT: num(wettest.precip) }) },
     { q: p("records.faq.measuredQ", { country }), a: p("records.faq.measuredA", { country }) },
     { q: p("records.faq.updateQ"), a: p("records.faq.updateA") },
     { q: p("records.faq.allTimeQ", { country }), a: p("records.faq.allTimeA", { country }) },
@@ -221,7 +221,7 @@ export async function WeatherRecordsView({ slug, lang }: { slug: string; lang: P
           min={coldest.temp}
           max={hottest.temp}
           rows={ranked.filter((r) => r.path).slice(0, 20).map((r, i) => ({
-            city: localizedCity(r.name, lang),
+            city: localizedCity(r.name, lang, cc),
             cc,
             cond: conditionLabel(weatherInfo(r.code).kind, lang),
             temp: r.temp,
@@ -237,7 +237,7 @@ export async function WeatherRecordsView({ slug, lang }: { slug: string; lang: P
         <p className="mt-1 text-sm text-ink-soft">{p("records.allTimeIntro")}</p>
         <div className="mt-3 flex flex-wrap gap-2 suggest-row">
           {ranked.filter((r) => r.climatePath).slice(0, 12).map((r) => (
-            <Link key={r.climatePath} href={`${prefix}${r.climatePath}`} className="chip-icon"><Flag code={cc} className="-ms-0.5" />{localizedCity(r.name, lang)}</Link>
+            <Link key={r.climatePath} href={`${prefix}${r.climatePath}`} className="chip-icon"><Flag code={cc} className="-ms-0.5" />{localizedCity(r.name, lang, cc)}</Link>
           ))}
         </div>
       </section>

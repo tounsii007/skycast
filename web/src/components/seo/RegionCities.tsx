@@ -55,10 +55,15 @@ export function RegionCities({
   cities,
   temps,
   prefix,
+  cc,
 }: {
   cities: RegionCityData[];
   temps?: Record<string, { min: number; max: number }>;
   prefix: string;
+  /** ISO country of the region. Every city in the list is in it, and localizedCity NEEDS it:
+   *  without a country an exonym bound to another country still applies, so a Japanese Kōchi
+   *  would print Cochin's exonym (zh 科钦, ru Кочин). See EXONYM_CC in place-i18n. */
+  cc: string;
 }) {
   const { t, code } = useLocale();
   const { units } = useLocation();
@@ -66,10 +71,10 @@ export function RegionCities({
   const [sortMode, setSortMode] = useState<CitySortMode | null>(null);
 
   const shown = useMemo(() => {
-    const named = cities.map((c) => ({ ...c, display: localizedCity(c.name, code) }));
+    const named = cities.map((c) => ({ ...c, display: localizedCity(c.name, code, cc) }));
     const filtered = named.filter((c) => matchesCity(c.display, c.name, q));
     return sortMode ? sortCities(filtered, temps, sortMode, (c) => c.display) : filtered;
-  }, [cities, temps, sortMode, code, q]);
+  }, [cities, temps, sortMode, code, cc, q]);
 
   // Temperaturen liegen nur vor, wenn der Server sie mitgeliefert hat. Ohne sie waeren die beiden
   // Temperatur-Knoepfe eine Sortierung nach Nichts — dann lieber gar nicht anbieten.
