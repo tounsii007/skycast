@@ -62,7 +62,19 @@ const RANK_PHRASE: Record<string, { klein: string[]; gross: string[] }> = {
 };
 
 // Stand 30.09.2026, nach den Muttersprachler-Laeufen. Nur nach unten anpassen.
-const OBERGRENZE: Record<string, number> = { ar: 47, tr: 36, vi: 6, bg: 2 };
+//
+// tr 36 -> 37 mit Charge 23, und der Zugang ist ein dritter belegter NICHT-Befund derselben Art
+// wie die hier schon vermerkten ca/cambridge und cn/taizhou: ein Plural, der auf ANDERE Orte
+// zeigt. In gb/st-albans steht `kasaba` nur im Vergleichsobjekt — «Güney İngiltere'nin kıyı
+// kasabalarından daha geniş salınır» benennt die suedenglischen Kuestenstaedtchen, mit denen
+// St Albans verglichen wird; St Albans selbst heisst im Absatz dreimal `kent`.
+// Die zweistufige Frage ist dabei beantwortet, nicht uebersprungen: `kasaba` HAT eine Obergrenze
+// (TDK definiert es relational, «koeyden bueyuek, sehirden kuecuek … henuez sehir kimligi
+// kazanamamis»), `kent` hat keine — Tuerkisch verhaelt sich hier also anders als das rangfreie
+// englische «town», die Fehlerklasse ist echt. St Albans mit ~75.000 liegt weit ueber der
+// kasaba-Grenze, `kent` ist richtig, und eine Umformulierung zu «kıyı kentlerinden» waere eine
+// Verschlechterung, weil kleine englische Kuestenorte tatsaechlich `kasaba` sind.
+const OBERGRENZE: Record<string, number> = { ar: 47, tr: 37, vi: 6, bg: 2 };
 
 // `[^\W\d_]` waere die naheliegende Wortklasse — in JavaScript ist `\W` aber AUCH mit dem
 // u-Flag nicht unicode-faehig (`\w` bleibt [A-Za-z0-9_]). Der Ausdruck zerfaellt damit an

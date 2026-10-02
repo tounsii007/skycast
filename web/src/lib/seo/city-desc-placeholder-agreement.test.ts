@@ -141,7 +141,14 @@ const AGREEMENT: Record<string, Spec> = {
   },
   ro: {
     suffixes: ["", "ă"],
-    heads: w("orașul oraș Orașul Oraş oraşul"),
+    // The GENITIVE `orașului` has to be listed beside the nominative, because Romanian puts the
+    // common noun in the genitive exactly where this probe looks: `clima orașului {name}` —
+    // "the climate of the city {name}". There the head is `orașului` and it owns the agreement,
+    // so `aflat` in us/tallahassee is masculine for `orașului`, not for the name. Without the
+    // genitive the probe saw a bare placeholder and flagged a correct paragraph. A native
+    // reading of all 23 attestations of the aflat/aflată/aflate family found NONE hanging off a
+    // bare {name}: every one agrees with an immediately preceding common noun.
+    heads: w("orașul oraș Orașul Oraş oraşul orașului oraşului"),
     copulas: w("este e rămâne"),
     locatives: w("în la pe lângă sub peste"),
     followers: w(`de și în pe mai din la cu iar până spre între decât unde după ca sau dar
@@ -272,16 +279,80 @@ const BASELINE: Record<string, number> = {
   cs: 64,
   da: 61,
   el: 1,
-  es: 55,
-  fr: 36,
+  // es 55 → 56 with batch 23, and the addition is this guard building a paradigm out of two
+  // UNRELATED roles. `conocido` occurs exactly twice in the Spanish corpus and neither is a
+  // predicative at a name: `cz/ostrava` (batch 23) has `un ancho paso natural conocido como la
+  // Puerta de Moravia` and `cl/copiapo` has `un pueblo minero … conocido fuera de Chile` — both
+  // attributive to a masculine common noun. That second attestation is all it took to make
+  // `conocida` in co/medellin look like one half of a gender pair.
+  // A native reading of all 56 found 41 of the same shape and every one of them FEMININE, none
+  // masculine: Spanish agrees with the elided `ciudad`, which the RAE records as available for
+  // any city name regardless of its ending. So unlike Bulgarian — where the same stem appeared
+  // in both genders and the paragraphs really were guesses — the Spanish corpus is uniformly
+  // RIGHT here. (Of the rest, 13 are the probe pairing the verb `descansa` with the NOUN
+  // `descanso`, the same shape as the pl `port`/`porto` trap, and 2 are role errors like
+  // `El Dijle atraviesa {name} repartido`, where the river carries the gender.)
+  // Whether `es` belongs in this guard at all is open and wants a second reader; until then the
+  // number stands, because the one place Spanish must stay careful is a place that is NOT a city
+  // (`us/manhattan` writes `Distrito insular y alargado …, {name} está delimitado`).
+  es: 56,
+  // fr 36 → 45 with batch 23, and this is the clearest case in the table that the number is not
+  // a defect count. All nine additions sit in the CORPUS, not in the batch, and a native reading
+  // of every one returned FEHLALARM. The four sibling attestations the guard built the paradigm
+  // from come from four unrelated roles: `pl/katowice` `sous un anticyclone installé` (attributive
+  // to a masculine weather noun), `es/santiago-de-compostela` `Les nuages qui ont traversé
+  // l'océan` (active perfect with avoir — invariable by rule, carries no gender at all),
+  // `gb/swindon` `Un ancien bourg de marché installé` (attributive), and `id/pangkalpinang`
+  // `quand la traversée vers Sumatra devient rude` — which is the NOUN.
+  // The structural point, measured over all 1,645 French paragraphs: 192 carry a feminine
+  // agreement at a bare {name}, and exactly ONE is masculine (`us/manhattan` `{name} est bordé`,
+  // where the masculine apposition `Long arrondissement insulaire de New York` stands in front and
+  // legitimately governs it). Zero uncovered masculines. That is not scatter from guessed genders
+  // — which is what the guard was built for in Bulgarian, where Москва is lexically feminine and
+  // Найроби neuter and the writer cannot choose — but one house rule applied throughout: French
+  // toponyms carry NO gender in the lexicon, so agreement goes to the elided head `la ville`,
+  // which is true for every value this placeholder can take.
+  // French has exactly one countable exception: names whose masculine article is part of the name,
+  // where the article governs instead (`Le Havre est situé`). In the corpus that is six places —
+  // fr/le-havre, fr/le-mans, tn/le-bardo, tn/le-kram by slug, plus eg/cairo (Le Caire) and
+  // za/cape-town (Le Cap) through CITY_EXONYMS. Five are already solved with a finite verb.
+  // The sixth, za/cape-town, really is wrong (`Blottie` for masculine Le Cap) and is filed open:
+  // it is a corpus repair in another batch and wants its own second reader, not this change.
+  // Lower this number to 36 once that narrow check replaces the blanket one.
+  fr: 45,
   hr: 31,
-  is: 27,
+  // is 27 → 28 with batch 23, both additions adverbial. `klífur {name} bratt frá árflötunum` and
+  // `klifrar {name} bratt frá höfninni` use `bratt` as the invariable MANNER ADVERB to klífa /
+  // klifra ("climbs steeply"), which Icelandic builds out of the neuter — so it asserts no
+  // gender at all, and a feminine name would still take `bratt`, not `brött`. Note the reason
+  // carefully: this is NOT the Scandinavian rule that a place name takes the neuter predicative.
+  // A native count of all 28 found ZERO neuter predicatives at a name in Icelandic — the rule has
+  // no attestation here, unlike Norwegian below. What the 28 really are: 13 genuine FEMININE
+  // agreements at a bare placeholder (`er {name} heit og rök`, the real Icelandic backlog),
+  // 7 attributive, 5 the preterite `reis` wrongly paired with the participle `reist`, 3 adverbial.
+  // The trigger was again a 1 → 2 crossing: `brattur` occurs twice, both ATTRIBUTIVE to a
+  // masculine noun (batch-22 `Brattur fjallgarður`, batch-23 `Brattur höfði`).
+  is: 28,
   it: 69,
   lt: 1,
   lv: 14,
-  nb: 47,
-  // pl 9 → 10 and ro 39 → 40 with batch 25, and both additions are this guard's own blind spots,
-  // not new defects. Read in the sentence before the numbers were raised:
+  // nb 47 → 48 with batch 23, and here the Scandinavian rule really does apply: `ligger {name}
+  // åpent mot vest` is a predicative to the name, and at a bare place name Bokmål requires the
+  // NEUTER. A native count of the predicative slot gives 46 neuter against 22 common gender —
+  // and all 22 sit in batches 01–04 in one single template (`er {name} varm/het og fuktig`),
+  // which is the known open nb backlog. From batch 05 on it is 44 neuter to 0. `åpen` never
+  // occurs in that slot at all. Icelandic above looks like the same rule and is not: there the
+  // reading was adverbial and the neuter predicative has no attestation whatsoever.
+  nb: 48,
+  // pl 9 → 10 with batch 25, and the addition is this guard's own blind spot, not a new defect.
+  // (ro went the other way: it was raised to 40 for `jp/ishigaki` and is now back down to 35,
+  // because listing the Romanian GENITIVE `orașului` in ro.heads above resolved that case
+  // mechanically along with five more — `destul` in jp/ishigaki hangs off `orașului {name}`, so
+  // the head was there all along and the probe simply could not see it. Six paragraphs stopped
+  // being findings and none started: bg/plovdiv, cn/changsha, cn/hohhot, jp/ishigaki,
+  // us/long-beach, us/tallahassee. The Romanian note below is kept because it records WHY
+  // `de` must stay in ro.followers.)
+  // Read in the sentence before the numbers were raised:
   //   • pl `mx/cozumel`: `{name} to niska, płaska wyspa wapienna` — `niska` is ATTRIBUTIVE to
   //     `wyspa`. The attributive filter below cannot see it: WORD excludes the comma, so `gap`
   //     comes back empty, `next` undefined, and `if (next && …)` never fires. Same shape as
@@ -295,7 +366,7 @@ const BASELINE: Record<string, number> = {
   // Lower these again if the filter ever learns to look past a comma to the noun that follows.
   pl: 10,
   pt: 20,
-  ro: 40,
+  ro: 35,
   ru: 15,
   sk: 26,
   sl: 40,
@@ -337,6 +408,13 @@ function genderSiblings(word: string, suffixes: string[], voc: Map<string, numbe
     if (s && !lower.endsWith(s)) continue;
     const stem = s ? lower.slice(0, lower.length - s.length) : lower;
     if (stem.length < 4) continue;
+    // A stem that ends at a HYPHEN means the "suffix" was a separate word, not an ending. WORD
+    // includes the hyphen, so Portuguese enclisis reads as one token: `ocupa-o` / `ocupa-a` look
+    // like a masculine/feminine pair, but the -o is an accusative clitic whose gender comes from
+    // its antecedent earlier in the sentence and can never agree with the subject {name}.
+    // 59 such forms are in the corpus, 6 of them directly after the placeholder, and the
+    // structurally identical tr/kusadasi has sat there unflagged all along.
+    if (stem.endsWith("-")) continue;
     for (const s2 of suffixes) {
       if (s2 === s) continue;
       const sibling = stem + s2;

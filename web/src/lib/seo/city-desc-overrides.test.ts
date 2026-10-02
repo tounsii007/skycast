@@ -236,15 +236,28 @@ describe("city profiles (city-desc-overrides)", () => {
   // batch-20 — same town, same harbour on East Falkland, and Falkland is FK, not GB. Two portraits
   // of one place under two URLs is the duplicate-content class we fixed once already with 301s.
   //
-  // A name-only check cannot be a hard failure: 21 cross-country name pairs in the corpus are
+  // A name-only check cannot be a hard failure: 23 cross-country name pairs in the corpus are
   // genuinely DIFFERENT towns (Birmingham GB/US, London CA/GB, Sydney AU/CA, Córdoba AR/ES …).
   // So this is an allowlist. A new pair means one of two things, and both want a human:
   //   • another real same-name place  → add it to the list below;
   //   • one place under two codes     → fix the batch, do not add it.
+  //
+  // `kochi` and `worcester` came with batch 23 and are both real pairs: Kochi in Kerala (the
+  // former Cochin) against Kōchi on Shikoku, and Worcester in the West Midlands against
+  // Worcester, Massachusetts. Kochi carries a consequence the slug check cannot see, so it is
+  // written down here: place-major-exonyms has ONE row for the name "Kochi" and it means the
+  // Indian city (zh 科钦, ja コーチ, ru Кочин — all transcriptions of Cochin). What keeps the
+  // Japanese page off that row is EXONYM_CC ("Kochi": "IN") plus the country code at the call
+  // site, and `appliesIn` returns TRUE when no country is passed. The profile path does pass it
+  // (weather/[...slug]/page.tsx:70, CityWeather.tsx:92), so the portrait below is safe — but
+  // some two-argument callers do not, and there the Japanese city would print Cochin's exonym.
+  // The table also has no entry for Kōchi itself (高知), because CITY_LOOKUP is keyed by NAME
+  // and cannot hold two rows for one spelling; so in ja/zh/ko the Japanese city prints "Kochi"
+  // in Latin. Both are filed as open; neither is caused by this batch.
   const SAME_NAME_IN_TWO_COUNTRIES = [
     "birmingham", "brest", "cambridge", "cartagena", "concepcion", "cordoba", "george-town",
-    "hamilton", "hyderabad", "kingston", "lagos", "lincoln", "london", "peterborough", "richmond",
-    "san-jose", "san-juan", "sydney", "toledo", "valencia", "victoria",
+    "hamilton", "hyderabad", "kingston", "kochi", "lagos", "lincoln", "london", "peterborough",
+    "richmond", "san-jose", "san-juan", "sydney", "toledo", "valencia", "victoria", "worcester",
   ];
   it("files no place under two country codes", () => {
     const dir = join(process.cwd(), "src/lib/seo/city-desc-overrides");

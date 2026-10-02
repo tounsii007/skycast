@@ -77,6 +77,7 @@ import batch19 from "./city-desc-overrides/batch-19";
 import batch20 from "./city-desc-overrides/batch-20";
 import batch21 from "./city-desc-overrides/batch-21";
 import batch22 from "./city-desc-overrides/batch-22";
+import batch23 from "./city-desc-overrides/batch-23";
 import batch25 from "./city-desc-overrides/batch-25";
 
 export type CityDescMap = Record<string, string>;
@@ -86,7 +87,7 @@ export type CityDescMap = Record<string, string>;
 const BATCHES: Array<Record<string, CityDescMap>> = [
   batch01, batch02, batch03, batch04, batch05, batch06, batch07, batch08, batch09,
   batch10, batch11, batch12, batch13, batch14, batch15, batch16, batch17, batch18,
-  batch19, batch20, batch21, batch22, batch25,
+  batch19, batch20, batch21, batch22, batch23, batch25,
 ];
 
 const OVERRIDES: Record<string, CityDescMap> = Object.assign({}, ...BATCHES);
