@@ -22,6 +22,8 @@ import { FaqList } from "@/components/seo/FaqList";
 import type { RelatedHubs } from "@/lib/seo/region-related";
 import { SuggestRow } from "@/components/ui/SuggestRow";
 import { SearchField } from "@/components/ui/SearchField";
+import { ExploreGroup, ExploreMore } from "@/components/seo/ExploreMore";
+import { SEA_COMFORT_ORDER, SEA_COMFORT_RAMP, seaComfortOf } from "@/lib/seo/sea-comfort";
 
 export interface BeachSeed {
   slug: string;
@@ -43,6 +45,7 @@ export function BeachRegionHub({
   related,
   latSpan = null,
   live,
+  liveValues,
   liveLabel,
   prose,
 }: {
@@ -57,6 +60,16 @@ export function BeachRegionHub({
    *  (seo/collection-live.ts). Bis 18.09.2026 trug diese Liste NUR Namen — die FAQ versprach
    *  „jeder Strand traegt einen Live-Score", und auf der Seite stand keine einzige Zahl. */
   live?: Array<string | null>;
+  /**
+   * Index-gleich zu `live`: derselbe Wert als ROHE Zahl.
+   *
+   * Ohne sie konnte diese Seite ihre eigene Frage nicht beantworten. Die FAQ darunter fragt
+   * „Wo ist das Strandwetter in {region} gerade am besten?" — und die Liste stand in der
+   * kuratierten Reihenfolge, also in keiner, die darauf antwortet. Die formatierte
+   * Zeichenkette hilft nicht: je nach Sprache Dezimalkomma, arabische Einheit, nachgestelltes
+   * Gradzeichen.
+   */
+  liveValues?: Array<number | null>;
   /** Wofuer der Wert im Chip steht, fertig uebersetzt — nur fuer Screenreader sichtbar. */
   liveLabel?: string;
   /** Der Absatz aus den Werten DIESER Seite, serverseitig formuliert und variiert. */
@@ -82,16 +95,30 @@ export function BeachRegionHub({
   const [query, setQuery] = useState("");
   const q = query.trim().toLowerCase();
 
-  const rows = useMemo(
-    () =>
-      beaches.map((b, i) => ({
-        ...b,
-        label: localizedBeachName(b.slug, localizedCity(b.name, lang, b.cc), lang),
-        countryLabel: localizedCountry(b.cc, lang, b.country),
-        now: live?.[i] ?? null,
-      })),
-    [beaches, lang, live],
-  );
+  // DIE LISTE BEANTWORTET JETZT IHRE EIGENE FRAGE. Sie stand in der kuratierten Reihenfolge,
+  // waehrend die FAQ darunter „Wo ist das Strandwetter in {region} gerade am besten?" fragte.
+  // Waermstes Wasser zuerst; wo keine Messung vorliegt, bleibt der Eintrag in seiner alten
+  // Reihenfolge am Ende stehen, statt als „0 Grad" nach unten sortiert zu werden.
+  const rows = useMemo(() => {
+    const mapped = beaches.map((b, i) => ({
+      ...b,
+      label: localizedBeachName(b.slug, localizedCity(b.name, lang, b.cc), lang),
+      countryLabel: localizedCountry(b.cc, lang, b.country),
+      now: live?.[i] ?? null,
+      value: liveValues?.[i] ?? null,
+      order: i,
+    }));
+    const measured = mapped.some((r) => r.value != null);
+    if (!measured) return mapped;
+    return mapped.sort((a, b) => {
+      if (a.value == null && b.value == null) return a.order - b.order;
+      if (a.value == null) return 1;
+      if (b.value == null) return -1;
+      // Gleichstand nach kuratierter Reihenfolge — sonst springt die Liste bei jedem
+      // Zwischenspeicher-Fenster, obwohl sich nichts geaendert hat.
+      return b.value - a.value || a.order - b.order;
+    });
+  }, [beaches, lang, live, liveValues]);
   const filtered = q ? rows.filter((r) => r.label.toLowerCase().includes(q) || r.countryLabel.toLowerCase().includes(q)) : rows;
 
   // Three region-specific questions, rendered on the page AND fed to the FAQPage node below.
@@ -119,7 +146,9 @@ export function BeachRegionHub({
     hubUrl: `${prefix}/beach-weather`,
     regionName,
     listName: tv("beach.regionH1", { region: regionName }),
-    items: beaches.map((b) => ({ name: localizedBeachName(b.slug, localizedCity(b.name, lang, b.cc), lang), url: `${prefix}/beach-weather/${b.slug}` })),
+    // In derselben Reihenfolge wie die sichtbare Liste: eine ItemList, deren Positionen von dem
+    // abweichen, was auf der Seite steht, beschreibt eine andere Seite.
+    items: rows.map((r) => ({ name: r.label, url: `${prefix}/beach-weather/${r.slug}` })),
     faqs,
   });
 
@@ -150,76 +179,82 @@ export function BeachRegionHub({
       ) : (
         <section className="rounded-3xl glass p-5">
           <SuggestRow className="flex flex-wrap gap-2" forceOpen={query.trim() !== ""}>
-            {filtered.map((r) => (
-              <Link
-                key={r.slug}
-                href={`${prefix}/beach-weather/${r.slug}`}
-                className="group chip-lead"
-              >
-                <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-white/10 transition group-hover:ring-brand/30">
-                  <Flag code={r.cc} />
-                </span>
-                <span className="font-medium">{r.label}</span>
-                {showCountry && <span suppressHydrationWarning className="text-ink-dim">· {r.countryLabel}</span>}
-                {r.now && (
-                  <span className="tnum text-ink-dim">
-                    · {r.now}
-                    {liveLabel && <span className="sr-only"> {liveLabel}</span>}
-                  </span>
-                )}
-              </Link>
-            ))}
+            {filtered.map((r) => {
+              const key = seaComfortOf(r.value);
+              const band = key ? SEA_COMFORT_RAMP[SEA_COMFORT_ORDER.indexOf(key)] : null;
+              return (
+                <Link
+                  key={r.slug}
+                  href={`${prefix}/beach-weather/${r.slug}`}
+                  className="group chip-lead"
+                >
+                  {/* DIE FLAGGE NUR, WO SIE ETWAS SAGT. Auf einer Laenderseite trug jeder der
+                      65 Chips dieselbe spanische Flagge — 65-mal dieselbe Auskunft, die schon
+                      in der Ueberschrift und im Brotkrumenpfad steht. Auf den Kontinentseiten
+                      wechselt sie je Eintrag, dort bleibt sie. */}
+                  {showCountry && (
+                    <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-white/10 transition group-hover:ring-brand/30">
+                      <Flag code={r.cc} />
+                    </span>
+                  )}
+                  <span className="font-medium">{r.label}</span>
+                  {showCountry && <span suppressHydrationWarning className="text-ink-dim">· {r.countryLabel}</span>}
+                  {r.now && (
+                    // Der Wert traegt sein Band — dieselben vier Stufen und dieselben Farben
+                    // wie auf der Strandseite und in der Weltreihe des Hubs. Vorher standen
+                    // 26 Grad und 16 Grad in derselben gedaempften Tinte nebeneinander.
+                    <span dir="ltr" className="tnum font-semibold" style={band ? { color: band } : undefined}>
+                      {r.now}
+                      {liveLabel && <span className="sr-only"> {liveLabel}</span>}
+                    </span>
+                  )}
+                </Link>
+              );
+            })}
           </SuggestRow>
         </section>
       )}
 
       {/* Related beach hubs — foot-of-page internal linking: neighbouring countries (non-European
           hubs only), European country hubs, and the continent hubs. */}
+      {/* Der Navigationsschwanz als EINE Karte mit benannten Untergruppen — die Hausform der
+          Nebenansichten (components/seo/ExploreMore). Hier standen drei Chipreihen, deren
+          Ueberschriften blosse `<p>` waren: optisch eine Gliederung, in der Gliederung der
+          Seite nichts. Jetzt ein h2 mit h3-Zeilen, wie auf den 14 Ansichten daneben. */}
       {related && (related.neighbors.length > 0 || related.european.length > 0 || related.continents.length > 0) && (
-        <section className="rounded-3xl glass p-5">
-          <h2 className="text-sm font-semibold text-ink">{t("beach.regionExplore")}</h2>
-
+        <ExploreMore heading={t("beach.regionExplore")}>
           {related.neighbors.length > 0 && (
-            <>
-              <p className="mb-3 mt-2 text-xs font-semibold text-ink-soft">{t("beach.neighborHubs")}</p>
-              <SuggestRow className="flex flex-wrap gap-2">
-                {related.neighbors.map((c) => (
-                  <Link key={c.slug} href={`${prefix}/beach-weather/country/${c.slug}`} className="group chip-lead">
-                    <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-white/10"><Flag code={c.cc} /></span>
-                    <span suppressHydrationWarning>{localizedCountry(c.cc, lang, c.name)}</span> <span className="text-ink-dim">{fmtNum(c.count, bcp, { maximumFractionDigits: 0 })}</span>
-                  </Link>
-                ))}
-              </SuggestRow>
-            </>
+            <ExploreGroup label={t("beach.neighborHubs")}>
+              {related.neighbors.map((c) => (
+                <Link key={c.slug} href={`${prefix}/beach-weather/country/${c.slug}`} className="group chip-lead">
+                  <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-white/10"><Flag code={c.cc} /></span>
+                  <span suppressHydrationWarning>{localizedCountry(c.cc, lang, c.name)}</span> <span className="text-ink-dim">{fmtNum(c.count, bcp, { maximumFractionDigits: 0 })}</span>
+                </Link>
+              ))}
+            </ExploreGroup>
           )}
 
           {related.european.length > 0 && (
-            <>
-              <p className="mb-3 mt-4 text-xs font-semibold text-ink-soft">{t("beach.europeHubs")}</p>
-              <SuggestRow className="flex flex-wrap gap-2">
-                {related.european.map((c) => (
-                  <Link key={c.slug} href={`${prefix}/beach-weather/country/${c.slug}`} className="group chip-lead">
-                    <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-white/10"><Flag code={c.cc} /></span>
-                    <span suppressHydrationWarning>{localizedCountry(c.cc, lang, c.name)}</span> <span className="text-ink-dim">{fmtNum(c.count, bcp, { maximumFractionDigits: 0 })}</span>
-                  </Link>
-                ))}
-              </SuggestRow>
-            </>
+            <ExploreGroup label={t("beach.europeHubs")}>
+              {related.european.map((c) => (
+                <Link key={c.slug} href={`${prefix}/beach-weather/country/${c.slug}`} className="group chip-lead">
+                  <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-white/10"><Flag code={c.cc} /></span>
+                  <span suppressHydrationWarning>{localizedCountry(c.cc, lang, c.name)}</span> <span className="text-ink-dim">{fmtNum(c.count, bcp, { maximumFractionDigits: 0 })}</span>
+                </Link>
+              ))}
+            </ExploreGroup>
           )}
 
           {related.continents.length > 0 && (
-            <>
-              <p className="mb-3 mt-4 text-xs font-semibold text-ink-soft">{t("beach.byContinent")}</p>
-              <SuggestRow className="flex flex-wrap gap-2">
-                {related.continents.map((c) => (
-                  <Link key={c.slug} href={`${prefix}/beach-weather/continent/${c.slug}`} className="chip">
-                    {t(`beach.continent.${c.key}`)} <span className="text-ink-dim">{fmtNum(c.count, bcp, { maximumFractionDigits: 0 })}</span>
-                  </Link>
-                ))}
-              </SuggestRow>
-            </>
+            <ExploreGroup label={t("beach.byContinent")}>
+              {related.continents.map((c) => (
+                <Link key={c.slug} href={`${prefix}/beach-weather/continent/${c.slug}`} className="chip">
+                  {t(`beach.continent.${c.key}`)} <span className="text-ink-dim">{fmtNum(c.count, bcp, { maximumFractionDigits: 0 })}</span>
+                </Link>
+              ))}
+            </ExploreGroup>
           )}
-        </section>
+        </ExploreMore>
       )}
 
       <FaqList faqs={faqs} lang={lang} />
