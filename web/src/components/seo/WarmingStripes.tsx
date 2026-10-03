@@ -13,7 +13,7 @@ type Props = {
   firstLabel: string;
   lastLabel: string;
   /** BCP-47-Tag der Seite. Das Dezimaltrennzeichen der Jahrestemperaturen gehoert der Sprache:
-   *  `toFixed(1)` schrieb bis v1.36.42 "10.4 °C" in den Streifen-Tooltip UND in die sr-only-
+   *  `toFixed(1)` schrieb bis v1.36.60 "10.4 °C" in den Streifen-Tooltip UND in die sr-only-
    *  Tabelle darunter — in 28 Sprachen, die ein Komma schreiben. Die Tabelle wiegt dabei
    *  schwerer als der Tooltip: sie ist der Text, den Vorleser und Crawler sehen. */
   tag: string;

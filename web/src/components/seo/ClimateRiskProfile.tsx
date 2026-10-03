@@ -33,7 +33,7 @@ import { placeLabels } from "@/lib/seo/ld-place-labels";
 import { listJoin, paren } from "@/lib/i18n-punctuation";
 import { forecastConfidenceCopy } from "@/lib/weather/forecast-confidence-copy";
 
-// DAS DEZIMALTRENNZEICHEN GEHOERT DER SPRACHE. Beide Helfer schrieben bis v1.36.42 immer
+// DAS DEZIMALTRENNZEICHEN GEHOERT DER SPRACHE. Beide Helfer schrieben bis v1.36.60 immer
 // einen Punkt — "+1.8 °C" im Aufmacher, "10.4 °C" im Streifen-Tooltip und in der
 // sr-only-Tabelle, und ueber `climateRiskFaqs` auch im FAQPage-Markup. Das Vorzeichen bleibt
 // handgesetzt (typografisches Minus U+2212, das Intl nicht ueberall so liefert); lokalisiert

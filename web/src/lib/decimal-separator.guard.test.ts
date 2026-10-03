@@ -130,7 +130,7 @@ describe("Dezimaltrennzeichen", () => {
   });
 
   it("das Muster der Klasse 2 greift ueberhaupt — die drei echten Helfer werden erkannt", () => {
-    // Wortwoertlich die Zeilen, die bis v1.36.41 in ChangeUI.tsx, ClimateRiskProfile.tsx und
+    // Wortwoertlich die Zeilen, die bis v1.36.60 in ChangeUI.tsx, ClimateRiskProfile.tsx und
     // climate-change-content.ts standen. Sie sind der Grund, dass es diese zweite Regel gibt:
     // Klasse 1 fand sie nicht, weil die Einheit erst an der Aufrufstelle folgte.
     const echte = [
