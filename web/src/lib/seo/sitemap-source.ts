@@ -63,6 +63,12 @@ import { MA } from "@/lib/warnings/sources/meteoalarm";
 import { COUNTRY_CODES } from "@/lib/country-geo";
 import { isRetiredPath } from "@/lib/seo/retired-views";
 import { SUPPRESSED_CATEGORIES, COMPARE_PICKS_SITEMAP_CAP, isNoindexPath } from "@/lib/seo/search-surface";
+import {
+  REPORTED_CATEGORY,
+  REPORTED_CLIMATE,
+  REPORTED_VARIANTS,
+  reportedWithoutHome,
+} from "@/lib/seo/sitemap-reported";
 
 // Google caps a sitemap at 50 000 URLs AND 50 MB (uncompressed) per file. For the
 // hreflang-heavy categories the BYTE ceiling binds first, and it binds far more widely than
@@ -279,6 +285,9 @@ export function __resetCategoryMemo(): void {
   // seine eigene Voraussetzung.
   cachedLocalized = null;
   cachedLocalizedFor = -1;
+  // Und die Einzelmeldungen, aus demselben Grund: sie sind die Differenz gegen genau diese
+  // beiden Ergebnisse.
+  cachedReported = null;
 }
 // The subset of EN paths that have /<lang>/ variants — these entries carry hreflang
 // <xhtml:link> alternates instead of being emitted as N separate localized URLs.
@@ -587,6 +596,11 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   // only a second, louder invitation to crawl them.
   const variantCities = await cityPathsAbovePop(VARIANT_SITEMAP_MIN_POP, 500_000, true);
   for (const p of variantCities) for (const v of FORECAST_VARIANTS) variants.push(`${p}/${v}`);
+  // Die vier namentlich von Bing gemeldeten Varianten UNTER der Schranke (sitemap-reported.ts).
+  // Sie stehen hier und nicht in einer eigenen Datei, weil die Schranke das einzige ist, was sie
+  // von dieser Liste trennt — dieselbe Seitenart, dieselbe taegliche Frische, dieselben
+  // lokalisierten Zwillinge. `uniq` unten faengt die Zeile ab, sobald die Schranke sie einholt.
+  variants.push(...REPORTED_VARIANTS);
 
   // Weather maps (⭐⭐⭐), News (⭐⭐⭐), Events (⭐⭐⭐).
   const maps = MAP_LAYERS.map((m) => `/weather-maps/${m}`);
@@ -645,6 +659,10 @@ async function computeCategories(): Promise<SitemapCategory[]> {
     for (const seg of CLIMATE_CHANGE_SEGS) climateChange.push(`/climate/${s}/${seg}`);
     travel.push(`/best-time-to-visit/${s}`);
   }
+  // Die zwei von Bing namentlich gemeldeten Klimaseiten unterhalb von `editorialCities`
+  // (sitemap-reported.ts). Nur /climate/<ort> — gemeldet ist genau diese Seite, nicht die
+  // climate-risk/climate-change/best-time-Geschwister, die derselbe Durchlauf oben mitzieht.
+  climate.push(...REPORTED_CLIMATE);
   for (const s of skiSlugs()) travel.push(`/ski-weather/${s}`);
   for (const s of beachSlugs()) travel.push(`/beach-weather/${s}`);
   // Named surf breaks (curated entity vertical, EN-canonical for now → no hreflang cluster yet).
@@ -764,7 +782,7 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   //      Ein Waechter prueft sie ueber den ganzen Bestand.
   //
   // Danach die Deckel: 2.000 kuratierte Vergleichspaare statt 24.024. Der Rest bleibt erreichbar.
-  return defs
+  const built = defs
     .filter(([key]) => !isRetiredPath(`/${key}/`) && !SUPPRESSED_CATEGORIES.has(key))
     .map(([key, priority, arr]) => {
       let list = uniq(arr).filter((path) => !isNoindexPath(path));
@@ -774,6 +792,28 @@ async function computeCategories(): Promise<SitemapCategory[]> {
     // Eine Kategorie, von der nichts uebrig bleibt, gehoert nicht in den Index: sonst steht eine
     // Datei darin, die 404 antwortet.
     .filter((c) => c.build().length > 0);
+  return built;
+}
+
+/**
+ * ── Die Einzelmeldungen als eigene Kategorie (sitemap-reported.ts) ────────────────────────────
+ *
+ * Erst hier, nach Basis UND lokalisierten Kategorien, weil die Zugehoerigkeit vom BESTAND
+ * abhaengt und nicht von der Liste: aufgenommen wird nur, was nach allen Sieben in keiner
+ * anderen Datei steht. Das gilt in beide Richtungen — waechst ein Deckel ueber eine dieser
+ * Zeilen hinaus (LOCALIZED_LOC_TOP_CITIES ueber Pattaya, editorialCities ueber Lae), verschwindet
+ * sie hier von selbst, und keine URL steht je in zwei Dateien. Umgekehrt bleibt die eine
+ * namentlich gemeldete Zeile einer STILLGELEGTEN Kategorie eingereicht
+ * (/fr/air-quality/china/beijing), weil die Unterdrueckung der Kategorie gilt, nicht ihr.
+ *
+ * Priority 0.7 fuer alle sechs: die Leiter ist RELATIV, und ein gemischter Satz — eine
+ * Stadtseite (0.9), zwei Klima-Zwillinge (0.9), eine Luftguete-Seite (0.8), zwei Varianten
+ * (0.7) — kann keine Stufe fuer sich beanspruchen. Die niedrigste ist die einzige, die keine
+ * Zeile ueberschaetzt.
+ */
+function reportedCategories(listedElsewhere: ReadonlySet<string>): SitemapCategory[] {
+  const reported = reportedWithoutHome(listedElsewhere).filter((path) => !isNoindexPath(path));
+  return reported.length ? [{ key: REPORTED_CATEGORY, priority: 0.7, build: () => reported }] : [];
 }
 
 // Die lokalisierten Kategorien, memoisiert an DERSELBEN Uhr wie die Basis (cachedCategoriesAt):
@@ -781,6 +821,8 @@ async function computeCategories(): Promise<SitemapCategory[]> {
 // Bestand. Neu berechnet wird, sobald die Basis neu berechnet wurde.
 let cachedLocalized: Promise<SitemapCategory[]> | null = null;
 let cachedLocalizedFor = -1;
+/** Die Einzelmeldungs-Kategorie — dieselbe Uhr, weil sie eine Differenz gegen die beiden ist. */
+let cachedReported: SitemapCategory[] | null = null;
 
 /**
  * Die `localized-<lang>-<basis>`-Kategorien: fuer jeden Eintrag der Basis-Kategorie, dessen
@@ -834,8 +876,17 @@ export async function nonCityCategories(): Promise<SitemapCategory[]> {
   if (!cachedLocalized || cachedLocalizedFor !== cachedCategoriesAt) {
     cachedLocalizedFor = cachedCategoriesAt;
     cachedLocalized = localizedCategories(base);
+    cachedReported = null;
   }
-  return [...base, ...(await cachedLocalized)];
+  const localized = await cachedLocalized;
+  // An DERSELBEN Uhr memoisiert wie die lokalisierten Kategorien: die Liste ist eine Differenz
+  // gegen beide, ihre Berechnung geht also ueber alle ~141.000 Eintraege und gehoert nicht in
+  // jeden Aufruf (die Route fragt mehrfach je Anfrage).
+  if (!cachedReported) {
+    const all = [...base, ...localized];
+    cachedReported = reportedCategories(new Set(all.flatMap((c) => c.build())));
+  }
+  return [...base, ...localized, ...cachedReported];
 }
 
 /** Chunk count for one named category (0 if the key is unknown). */

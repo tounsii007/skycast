@@ -83,6 +83,14 @@ import {
   LOCALIZED_LOC_LANGS,
   CHUNK, STATIC,
 } from "./sitemap-source";
+import {
+  REPORTED_CATEGORY,
+  REPORTED_CLIMATE,
+  REPORTED_MISSING,
+  REPORTED_NO_HOME,
+  REPORTED_VARIANTS,
+} from "./sitemap-reported";
+import { sitemapReady } from "./sitemap-gate";
 import { pathHreflang } from "./i18n-seo";
 import { hasBeachLocale } from "./beach-i18n";
 import { hasSkiLocale } from "./ski-i18n";
@@ -723,5 +731,67 @@ describe("die Sitemap bewirbt nichts, was noindex traegt", () => {
     expect(all.filter((p) => /^\/climate\/[^/]+\/(future|heat-risk|temperature-change|rainfall-change)$/.test(p)).length).toBe(0);
     // Gegenprobe: /climate/<ort> selbst ist noch da.
     expect(all.some((p) => /^\/climate\/[^/]+$/.test(p)), "/climate/<ort> ist mit weggefallen").toBe(true);
+  });
+});
+
+// ── Die Einzelmeldungen der Suchkonsolen (03.10.2026) ────────────────────────────────────────
+//
+// Gegenstand ist nicht die LISTE — die ist von Hand gefuehrt und live geprueft, das kann kein
+// Test nachholen. Gegenstand ist der MECHANISMUS: jede gemeldete Zeile steht hinterher in genau
+// einer Datei, und sie steht dort nur, solange keine Regel sie schon traegt.
+describe("Bings Einzelmeldungen landen genau einmal in der Sitemap", () => {
+  it("jede gemeldete URL steht in genau EINER Kategorie", async () => {
+    __resetCategoryMemo();
+    const all = (await nonCityCategories()).flatMap((c) => c.build());
+    for (const p of REPORTED_MISSING) {
+      expect(all.filter((q) => q === p).length, `${p} steht ${all.filter((q) => q === p).length}x drin`).toBe(1);
+    }
+  });
+
+  it("die mit eigener Heimat stehen DORT, nicht in der Sammeldatei", async () => {
+    __resetCategoryMemo();
+    const cats = await nonCityCategories();
+    const climate = cats.find((c) => c.key === "climate")!.build();
+    const variants = cats.find((c) => c.key === "variants")!.build();
+    for (const p of REPORTED_CLIMATE) expect(climate, `${p} fehlt in climate`).toContain(p);
+    for (const p of REPORTED_VARIANTS) expect(variants, `${p} fehlt in variants`).toContain(p);
+    const reported = cats.find((c) => c.key === REPORTED_CATEGORY)?.build() ?? [];
+    for (const p of [...REPORTED_CLIMATE, ...REPORTED_VARIANTS]) {
+      expect(reported, `${p} ist doppelt untergebracht`).not.toContain(p);
+    }
+  });
+
+  it("die heimatlosen stehen in der eigenen Datei — und tragen ihren Sprachpraefix", async () => {
+    __resetCategoryMemo();
+    const reported = (await nonCityCategories()).find((c) => c.key === REPORTED_CATEGORY)!.build();
+    expect(reported.sort()).toEqual([...REPORTED_NO_HOME].sort());
+    // Die fuenf lokalisierten Zwillinge sind der Grund dieser Datei: ein Alternate zaehlt Bing
+    // nicht als eingereicht. Als <loc> steht er damit genau hier.
+    expect(reported.filter((p) => /^\/(?:ja|es|uk|fr)\//.test(p)).length).toBe(5);
+  });
+
+  it("weicht, sobald eine Regel die Zeile selbst traegt — keine URL in zwei Dateien", async () => {
+    __resetCategoryMemo();
+    const cats = await nonCityCategories();
+    const others = new Set(cats.filter((c) => c.key !== REPORTED_CATEGORY).flatMap((c) => c.build()));
+    const reported = cats.find((c) => c.key === REPORTED_CATEGORY)!.build();
+    const both = reported.filter((p) => others.has(p));
+    expect(both, `doppelt gefuehrt: ${both.join(", ")}`).toEqual([]);
+  });
+
+  it("die Sammeldatei traegt NUR Gemeldetes (kein Platz fuer Beifang)", async () => {
+    __resetCategoryMemo();
+    const reported = (await nonCityCategories()).find((c) => c.key === REPORTED_CATEGORY)!.build();
+    const fremd = reported.filter((p) => !REPORTED_MISSING.includes(p));
+    expect(fremd, `ungemeldete Pfade in der Sammeldatei: ${fremd.join(", ")}`).toEqual([]);
+  });
+
+  it("jede gemeldete Zeile ueberlebt das Ausgangsgatter (kein noindex, kein Umzug)", async () => {
+    for (const p of REPORTED_MISSING) {
+      expect(isNoindexPath(p), `${p} traegt noindex`).toBe(false);
+      expect(sitemapReady([{ path: p, priority: 0.7 }]), `${p} wuerde umgezogen oder verworfen`).toEqual([
+        { path: p, priority: 0.7 },
+      ]);
+    }
   });
 });

@@ -101,6 +101,12 @@ KEY_RE = re.compile(r"^[a-zA-Z0-9-]{8,128}$")
 CITY_TOP_CHUNKS = 3
 # Rangfolge der Kategorien. Nicht genannte folgen danach in Index-Reihenfolge.
 PRIORITY = [
+    # Die Einzelmeldungen ganz vorn — sechs URLs, die Bing am 03.10.2026 namentlich als fehlend
+    # gemeldet hat (Regel 105 ist woertlich „nicht per IndexNow eingereicht"). Ungenannte
+    # Kategorien folgen erst nach dieser Liste, und bei 10.000 URLs am Tag gegen ~141.000 im
+    # Bestand haette die Datei dort Wochen gewartet — fuer die Zeilen, die ausdruecklich
+    # angefragt sind. Kosten: sechs von 10.000 Meldungen eines Tages.
+    "reported-missing",
     "core", "cities-top", "countries", "region-hubs", "airports", "air-quality", "pollen",
     "news", "events", "climate", "best-weather", "travel", "mountains", "maps", "cities",
 ]
