@@ -172,6 +172,22 @@ describe("altitudeLadder", () => {
     expect(rows.map((r) => r.altitudeM)).toEqual([10, 60]);
   });
 
+  it("vertraegt ein Tal UNTER dem Meeresspiegel", () => {
+    // Telescope Peak: 3.366 m Gipfel, -85 m Talboden (Death Valley, der tiefste Punkt
+    // Nordamerikas). Der einzige Gipfel des Datensatzes mit negativem Talboden - und der Fall,
+    // den eine Messung mit `valleyM: (\d+)` gar nicht sehen kann.
+    const rows = altitudeLadder({
+      summitM: 3366, summitTempC: 4, summitWindKmh: 20, summitWindDir: 250,
+      valleyM: -85, gridElevationM: 1800, gridTempC: 14,
+      levels: [{ altitudeM: 760, tempC: 24, windKmh: 10, windDir: 250 }, { altitudeM: 1460, tempC: 18, windKmh: 14, windDir: 250 }],
+      tempAt: lapse,
+    });
+    expect(rows[0].kind).toBe("valley");
+    expect(rows[0].altitudeM).toBe(-85);
+    expect(rows.at(-1)!.altitudeM).toBe(3366);
+    for (let i = 1; i < rows.length; i++) expect(rows[i].altitudeM).toBeGreaterThan(rows[i - 1].altitudeM);
+  });
+
   it("traegt den Gipfel immer, auch ohne jede andere Angabe", () => {
     const rows = altitudeLadder({ summitM: 800, summitTempC: null, summitWindKmh: null, summitWindDir: null, levels: [], tempAt: () => null });
     expect(rows).toHaveLength(1);
