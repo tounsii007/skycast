@@ -41,6 +41,7 @@ import type { HolidayComparePair } from "@/lib/seo/compare-pairs";
 import type { GeoPlace } from "@/lib/types";
 import { FaqList } from "@/components/seo/FaqList";
 import { ViewProse } from "@/components/seo/ViewProse";
+import { Breadcrumb } from "@/components/seo/Breadcrumb";
 import { ExploreMore, ExploreGroup } from "@/components/seo/ExploreMore";
 import { frInterpolate } from "@/lib/seo/fr-liaison";
 
@@ -119,7 +120,7 @@ type Better = "a" | "b" | "none";
 // Die Zeichenketten sind unveraendert umgezogen, keine davon ist neu uebersetzt.
 
 export type CompareMonthly = { aTemp: (number | null)[]; aPrecip: (number | null)[]; bTemp: (number | null)[]; bPrecip: (number | null)[] };
-export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lang, holidayPool = [], holidayInitial = [], popularLabels = {}, sectionLabels = {}, monthly = null, prose = [] }: { a: CompareSide; b: CompareSide; countryCities?: Array<[string, string]>; suggestTargets?: Record<string, string>; lang?: string; holidayPool?: HolidayComparePair[]; holidayInitial?: HolidayComparePair[]; popularLabels?: Record<string, string>; sectionLabels?: Record<string, { weather: string; holiday: string }>; monthly?: CompareMonthly | null; prose?: Array<string | null> }) {
+export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lang, holidayPool = [], holidayInitial = [], popularLabels = {}, sectionLabels = {}, monthly = null, prose = [] }: { a: CompareSide; b: CompareSide; countryCities?: Array<[string, string]>; suggestTargets?: Record<string, string>; lang?: string; holidayPool?: HolidayComparePair[]; holidayInitial?: HolidayComparePair[]; popularLabels?: Record<string, string>; sectionLabels?: Record<string, { weather: string; holiday: string; crumb: string }>; monthly?: CompareMonthly | null; prose?: Array<string | null> }) {
   // On the /<lang>/ SEO twin a `lang` is forced so the comparison SSRs in that language
   // (labels, verdict, table, FAQ) — matching the localized metadata + JSON-LD — instead of
   // the client-locale default. `tstr(lang, …)` is the one language-explicit lookup that
@@ -154,7 +155,7 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
   };
   // Die Ueberschriften der Vorschlagskarte. Wie `popularLabels` vom Server gereicht: die
   // Tabelle dahinter fuehrt 34 Sprachen und darf deshalb nicht in das Browser-Buendel wandern.
-  const sectionLabel = (k: "weather" | "holiday") => sectionLabels[code]?.[k] ?? sectionLabels.en?.[k] ?? (k === "weather" ? "Weather comparisons" : "Holiday comparisons");
+  const sectionLabel = (k: "weather" | "holiday" | "crumb") => sectionLabels[code]?.[k] ?? sectionLabels.en?.[k] ?? { weather: "Weather comparisons", holiday: "Holiday comparisons", crumb: "Compare" }[k];
   const { units } = useLocation();
   const reduce = useReducedMotion() ?? false;
   const router = useRouter();
@@ -427,11 +428,22 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
 
   return (
     <div className="space-y-4 pb-6">
-      <nav className="text-xs text-ink-dim" aria-label={t("lbl.breadcrumb")}>
-        <Link href="/" className="crumb-link">{t("ev.home")}</Link>
-        <span className="mx-1.5">/</span>
-        <span className="text-ink-soft">{aName} vs {bName}</span>
-      </nav>
+      {/* Zwei Dinge auf einmal.
+          ERSTENS die SPROSSE ZUM EIGENEN HUB. Der Pfad lautete „Start / London vs Paris" — über
+          zehntausend Vergleichsseiten, und keine davon verwies auf /weather-compare, von dem sie
+          alle handeln. Der Hub hing allein an Fuss- und Menüzeile. Jetzt steht er zwischen beiden,
+          sichtbar wie im BreadcrumbList-Knoten der Route.
+          ZWEITENS die FORM: hier stand ein eigener <nav> aus <Link> und <span> mit einem Schrägstrich
+          dazwischen — ohne Listensemantik und ohne aria-current. Der gemeinsame Baustein, den die
+          Hub-Ansicht und die übrigen Nebenansichten längst benutzen, bringt beides mit. */}
+      <Breadcrumb
+        ariaLabel={t("lbl.breadcrumb")}
+        items={[
+          { label: t("ev.home"), href: "/" },
+          { label: sectionLabel("crumb"), href: localePath("/weather-compare", code) },
+          { label: `${aName} vs ${bName}` },
+        ]}
+      />
 
       <header className="flex items-start justify-between gap-3">
         <div className="min-w-0">

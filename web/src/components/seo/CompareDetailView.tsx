@@ -36,6 +36,7 @@ import { compareSuggestLabels } from "@/lib/seo/compare-suggest-i18n";
 import { allPopularCities } from "@/lib/seo/compare-popular-suggest";
 import { composeMetaDesc } from "@/lib/seo/meta-description";
 import { CompareView, type CompareSide } from "@/components/seo/CompareView";
+import { Breadcrumb } from "@/components/seo/Breadcrumb";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { frInterpolate } from "@/lib/seo/fr-liaison";
@@ -220,15 +221,24 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLdScript([
-            trailLd([{ name: home, url: `${prefix}/` }, { name: `${aLoc} vs ${bLoc}`, url: `${prefix}/weather-compare/${slug}` }]),
+            trailLd([
+              { name: home, url: `${prefix}/` },
+              { name: hubStrings(lang)("cmp.crumb"), url: `${prefix}/weather-compare` },
+              { name: `${aLoc} vs ${bLoc}`, url: `${prefix}/weather-compare/${slug}` },
+            ]),
             webPageLd({ path: `${prefix}/weather-compare/${slug}`, name: `${aLoc} vs ${bLoc}`, description: interp(tstr(lang, "cmp.metaDesc"), { a: aLoc, b: bLoc }, lang), dateModified: new Date().toISOString(), inLanguage }),
           ]) }}
         />
-        <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
-          <Link href={`${prefix}/`} className="crumb-link">{home}</Link>
-          <span className="mx-1.5">/</span>
-          <span className="text-ink-soft">{aLoc} vs {bLoc}</span>
-        </nav>
+        {/* Derselbe Pfad und derselbe Baustein wie auf der gelungenen Seite — auch der
+            Ausfallzweig fuehrt zum Hub zurueck, und gerade er sollte es. */}
+        <Breadcrumb
+          ariaLabel={ps(lang, "common.breadcrumb")}
+          items={[
+            { label: home, href: `${prefix}/` },
+            { label: hubStrings(lang)("cmp.crumb"), href: `${prefix}/weather-compare` },
+            { label: `${aLoc} vs ${bLoc}` },
+          ]}
+        />
         <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{aLoc} vs {bLoc}</h1>
         <p className="text-sm text-ink-dim">{tstr(lang, "cmp.unavailable")}</p>
         <div className="flex gap-2">
@@ -317,7 +327,13 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
     ).items,
   ];
   const ld = jsonLdScript([
-    trailLd([{ name: tstr(lang, "nav.home"), url: `${prefix}/` }, { name: `${aLoc} vs ${bLoc}`, url: `${prefix}/weather-compare/${slug}` }]),
+    // Dieselben drei Sprossen, die die Seite sichtbar zeigt — ein BreadcrumbList-Knoten darf
+    // keinen anderen Pfad behaupten als die Krume darueber.
+    trailLd([
+      { name: tstr(lang, "nav.home"), url: `${prefix}/` },
+      { name: hubStrings(lang)("cmp.crumb"), url: `${prefix}/weather-compare` },
+      { name: `${aLoc} vs ${bLoc}`, url: `${prefix}/weather-compare/${slug}` },
+    ]),
     webPageLd({ path: `${prefix}/weather-compare/${slug}`, name: `${aLoc} vs ${bLoc}`, description: interp(tstr(lang, "cmp.metaDesc"), { a: aLoc, b: bLoc }, lang), dateModified: new Date().toISOString(), inLanguage }),
     faqLd(faqs),
   ]);
@@ -373,7 +389,7 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
   // Sprache reisen als Daten, die Tabelle bleibt auf dem Server.
   const sectionLabels = Object.fromEntries(["en", ...TRANSLATION_LANGS].map((l) => {
     const x = compareSuggestLabels(l);
-    return [l, { weather: x.weather, holiday: x.holiday }];
+    return [l, { weather: x.weather, holiday: x.holiday, crumb: hubStrings(l)("cmp.crumb") }];
   }));
 
   // The one thing a comparison can say that neither city page can, and that no live reading can
