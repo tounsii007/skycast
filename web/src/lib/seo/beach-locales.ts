@@ -71,7 +71,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "sea.pleasant": "مريح للسباحة",
     "sea.warm": "دافئ",
     "limiting": "ما يخفض تقييم اليوم: {part}.",
-    "scoreName": "تقييم الشاطئ",
+    "scoreName": "مؤشر الشاطئ",
     "outlookTodayNote": "العمود الأول هو اليوم، وهو يحمل الدرجة الحية المعروضة في أعلى الصفحة.",
   },
   "bg": {
@@ -144,7 +144,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "sea.pleasant": "Приятна за плуване",
     "sea.warm": "Топла",
     "limiting": "Какво сваля оценката днес: {part}.",
-    "scoreName": "Плажен рейтинг",
+    "scoreName": "Оценка на плажа",
     "outlookTodayNote": "Първата колона е днес и носи оценката на живо от горната част на страницата.",
   },
   "ca": {
@@ -290,7 +290,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "sea.pleasant": "Příjemná na plavání",
     "sea.warm": "Teplá",
     "limiting": "Co dnes hodnocení sráží: {part}.",
-    "scoreName": "Plážové skóre",
+    "scoreName": "Skóre pláže",
     "outlookTodayNote": "První sloupec je dnešek a nese živé hodnocení z horní části stránky.",
   },
   "da": {
@@ -1020,7 +1020,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "sea.pleasant": "Þægilegt til sunds",
     "sea.warm": "Hlýtt",
     "limiting": "Það sem dregur daginn niður: {part}.",
-    "scoreName": "Strandeinkunn",
+    "scoreName": "Strandstig",
     "outlookTodayNote": "Fyrsti dálkurinn er dagurinn í dag og ber rauntímaeinkunnina efst á síðunni.",
   },
   "it": {
@@ -1093,7 +1093,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "sea.pleasant": "Piacevole per nuotare",
     "sea.warm": "Calda",
     "limiting": "Ciò che penalizza oggi: {part}.",
-    "scoreName": "Indice spiaggia",
+    "scoreName": "Punteggio spiaggia",
     "outlookTodayNote": "La prima colonna è oggi e riporta l'indice in tempo reale mostrato in cima alla pagina.",
   },
   "ja": {
@@ -1453,7 +1453,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "verdict.fair": "Middels",
     "verdict.poor": "Dårlig",
     "todayLabel": "I dag",
-    "sea.cold": "Kaldt – våtdraktvann",
+    "sea.cold": "Kaldt – våtdraktsvann",
     "sea.bracing": "Friskt – for en kort dukkert",
     "sea.pleasant": "Behagelig å svømme i",
     "sea.warm": "Varmt",
@@ -1604,7 +1604,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "sea.pleasant": "Przyjemna do pływania",
     "sea.warm": "Ciepła",
     "limiting": "Co dziś najbardziej obniża ocenę: {part}.",
-    "scoreName": "Wskaźnik plażowy",
+    "scoreName": "Ocena plaży",
     "outlookTodayNote": "Pierwsza kolumna to dziś i pokazuje tę samą ocenę na żywo, co u góry strony.",
   },
   "pt": {
@@ -1677,7 +1677,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "sea.pleasant": "Agradável para nadar",
     "sea.warm": "Quente",
     "limiting": "O que mais penaliza hoje: {part}.",
-    "scoreName": "Índice de praia",
+    "scoreName": "Pontuação de praia",
     "outlookTodayNote": "A primeira coluna é hoje e apresenta o índice ao vivo do topo da página.",
   },
   "ro": {
@@ -1823,7 +1823,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "sea.pleasant": "Приятная для плавания",
     "sea.warm": "Тёплая",
     "limiting": "Что сильнее всего снижает оценку сегодня: {part}.",
-    "scoreName": "Пляжный балл",
+    "scoreName": "Оценка пляжа",
     "outlookTodayNote": "Первый столбец — сегодня; в нём та же оценка в реальном времени, что и вверху страницы.",
   },
   "sk": {
@@ -1896,7 +1896,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "sea.pleasant": "Príjemná na plávanie",
     "sea.warm": "Teplá",
     "limiting": "Čo dnes zráža hodnotenie: {part}.",
-    "scoreName": "Plážové skóre",
+    "scoreName": "Skóre pláže",
     "outlookTodayNote": "Prvý stĺpec je dnešok a nesie živé hodnotenie z hornej časti stránky.",
   },
   "sl": {
@@ -2188,7 +2188,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "sea.pleasant": "Приємна для плавання",
     "sea.warm": "Тепла",
     "limiting": "Що найбільше знижує оцінку сьогодні: {part}.",
-    "scoreName": "Пляжний бал",
+    "scoreName": "Оцінка пляжу",
     "outlookTodayNote": "Перший стовпець — сьогодні; у ньому та сама оцінка в реальному часі, що й угорі сторінки.",
   },
   "vi": {
