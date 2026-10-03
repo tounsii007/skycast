@@ -43,7 +43,7 @@ interface NearItem {
   countryCode: string;
   km: number;
   elevationM?: number;
-  /** Nur am Strand (`live=1`): der fertig formatierte Live-Wert, z. B. „24 °C". Fertig
+  /** Am Strand UND am Gipfel (`live=1`): der fertig formatierte Live-Wert, z. B. „24 °C". Fertig
    *  formatiert, damit im Browser-Bundle keine Einheitenlogik landet — dieselbe Form, in der
    *  der Stadt- und der Flughafen-Nahbereich ihre Werte bekommen. */
   value?: string | null;
@@ -110,7 +110,7 @@ export function HubNearby({
     // `live=1` fuer Flughaefen UND Straende: dort traegt der Block Messwerte wie die Reihe
     // darueber. Gipfel und Skigebiete bleiben beim reinen Namens-und-Abstand-Chip — und damit
     // bei der langen Zwischenspeicherung, die ein Ergebnis ohne Live-Werte erlaubt.
-    const live = kind === "airport" || kind === "beach" ? "&live=1" : "";
+    const live = kind === "airport" || kind === "beach" || kind === "summit" ? "&live=1" : "";
     fetch(`/api/hubs/nearby?kind=${kind}&lat=${coarsenCoord(lat)}&lon=${coarsenCoord(lon)}&n=${kind === "airport" ? 6 : 8}&lang=${lang}${live}`, { signal: ctrl.signal })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
       .then((j: { items?: NearItem[]; tiles?: AirportTile[] }) => {

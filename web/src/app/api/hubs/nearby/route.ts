@@ -37,7 +37,9 @@ import { localizedBeachName } from "@/lib/seo/beach-names-l10n";
 import { localizedSkiName } from "@/lib/seo/ski-names-l10n";
 import { SEO_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
 import { finiteNum, jsonError } from "../../_upstream";
-import { getMarineSparse } from "@/lib/forecast-server";
+import { getMarineSparse, getBriefsSparse } from "@/lib/forecast-server";
+import { summitTempColor } from "@/lib/seo/mountain-bands";
+import { ps } from "@/lib/seo/i18n-seo-pages";
 import { SEA_COMFORT_ORDER, SEA_COMFORT_RAMP, seaComfortOf } from "@/lib/seo/sea-comfort";
 import { beachStrings } from "@/lib/seo/beach-i18n";
 import { BCP47 } from "@/lib/seo/i18n-seo";
@@ -90,6 +92,9 @@ async function __GET(req: Request): Promise<Response> {
   /** Die kuratierten Ziele dieses Laufs — festgehalten, damit der Meeresabruf unten
    *  index-gleich zu den Zeilen ist und nicht zu einer zweiten Berechnung. */
   let curated: ReturnType<typeof nearbyDestinations> = [];
+  /** Dieselbe Rolle wie `curated` fuer Straende und Skigebiete: die Zeilen des Gipfel-Zweigs
+   *  mit ihren Koordinaten, damit der Live-Abruf unten index-gleich dazu passt. */
+  let summits: ReturnType<typeof nearbyMountains> = [];
   // Das Sprach-Praefix wird aus `lang` ABGELEITET, nicht aus der Anfrage uebernommen: ein
   // Parameter, der ungeprueft in ein href wandert, ist eine offene Weiterleitung.
   const prefix = lang === "en" ? "" : `/${lang}`;
@@ -149,7 +154,10 @@ async function __GET(req: Request): Promise<Response> {
     // Wellengang kippen binnen einer Stunde.
     return Response.json({ items: cityItems }, { headers: { "cache-control": CACHE_LIVE } });
   } else if (kind === "summit") {
-    items = nearbyMountains(lat, lon, n).map((m) => ({
+    // Die Koordinaten FESTHALTEN, nicht neu rechnen: der gebuendelte Abruf unten muss genau zu
+    // diesen Zeilen gehoeren, und Index-Gleichheit soll eine Tatsache sein, keine Annahme.
+    summits = nearbyMountains(lat, lon, n);
+    items = summits.map((m) => ({
       slug: m.slug,
       name: localizedMountainName(m.slug, m.name, lang),
       countryCode: m.countryCode,
@@ -198,6 +206,30 @@ async function __GET(req: Request): Promise<Response> {
     });
     // Mit Live-Werten die kurze Frist, nicht die Tagesfrist.
     return Response.json({ items: withWater }, { headers: { "cache-control": CACHE_LIVE } });
+  }
+
+  // „Gipfel in deiner Naehe" trug Namen, Hoehen und Entfernungen — und stand damit als
+  // einziger Block des Hubs ohne die Groesse da, um die es geht. Die Reihe DARUEBER nennt die
+  // Gipfeltemperatur von zwoelf Gipfeln der Welt, der Block darunter nicht die der sechs vor
+  // der eigenen Haustuer. Dieselbe Form wie bei Strand und Flughafen: fertig formatierter
+  // Wert, uebersetztes Wort fuer den Screenreader, Bandfarbe aus der Frostgrenze.
+  //
+  // Die Modellzelle statt des Gipfels ist dabei kein Problem: gemessen an 16 kuratierten
+  // Gipfeln liegt sie im Mittel 83 m unter dem Gipfel (04.10.2026), also 0,5 bis 1,4 K.
+  if (kind === "summit" && u.searchParams.get("live") === "1" && summits.length) {
+    const briefs = await getBriefsSparse(summits.map((m) => ({ lat: m.lat, lon: m.lon }))).catch(() => []);
+    const tag = BCP47[lang];
+    const label = ps(lang, "summit.summitTemp");
+    const withTemp = items.map((it, i) => {
+      const t = briefs[i]?.temperature ?? null;
+      return {
+        ...it,
+        value: t == null ? null : fmtTemp(t, "metric", true, tag),
+        band: t == null ? null : label,
+        bandColor: summitTempColor(t),
+      };
+    });
+    return Response.json({ items: withTemp }, { headers: { "cache-control": CACHE_LIVE } });
   }
 
   // Der Flughafen-Hub will die Kacheln MIT Messwerten — „Flughaefen in deiner Naehe" stand
