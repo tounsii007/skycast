@@ -262,7 +262,16 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
         <dl className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
           {stats.map((s) => (
             <div key={s.label} className="inset-surface rounded-2xl px-3 py-3">
-              <dt className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide" style={{ color: s.accent }}>{s.icon}<span className="truncate text-ink-dim">{s.label}</span>{s.tip && <InfoTip label={s.tip} place="bottom" className="ms-auto" />}</dt>
+              {/* KEINE Versalien mehr, und der Name wird nicht mehr abgeschnitten.
+                  Beides haengt zusammen: `uppercase tracking-wide` macht denselben Text rund ein
+                  Achtel breiter, und `truncate` schnitt ihn dann ab — auf 390 px stand hier
+                  „Neuschnee (7 T…", „Schneefallgrenz…" und „Tag/Nacht-Tem…" (gemessen
+                  03.10.2026). Die Versalien sind ausserdem Bestand aus der Zeit vor v1.33.42,
+                  die 182 solcher Etiketten app-weit auf normale Schreibung gebracht hat; die
+                  Skiseite war eine der uebriggebliebenen.
+                  `leading-tight` statt `truncate`: zwei kurze Zeilen sagen den ganzen Namen,
+                  ein abgeschnittener sagt ihn nicht. */}
+              <dt className="flex items-start gap-1.5 text-[10px] font-semibold" style={{ color: s.accent }}>{s.icon}<span className="hyphens-auto leading-tight text-ink-dim [overflow-wrap:break-word]">{s.label}</span>{s.tip && <InfoTip label={s.tip} place="bottom" className="ms-auto" />}</dt>
               <dd className="tnum mt-1 text-lg font-semibold text-ink">{s.value}</dd>
             </div>
           ))}
