@@ -321,7 +321,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
     }
   };
 
-  const ScoreCard = ({ s }: { s: ActivityScore }) => {
+  const ScoreCard = ({ s, lead = false }: { s: ActivityScore; lead?: boolean }) => {
     const color = BAND_COLOR[s.band];
     const window = s.best ? p("bestWindow", { start: s.best.start, end: s.best.end }) : null;
     const cause = limitWord(s);
@@ -337,10 +337,10 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
         ariaLabel={`${p(`act.${s.key}`)}: ${s.score}/100 · ${p(`band.${s.band}`)}`}
         tip={{ label: p(`act.${s.key}`), value: `${s.score}/100 · ${p(`band.${s.band}`)}`, sub: [second, third].filter(Boolean).join(" · "), accent: color }}
       >
-        <div className="metric-tile h-full px-3.5 py-3" style={{ borderInlineStartColor: color, borderInlineStartWidth: 3 }}>
+        <div className="metric-tile h-full px-3.5 py-3" style={{ borderInlineStartColor: color, borderInlineStartWidth: lead ? 4 : 3 }}>
           <div className="text-[11px] font-medium text-ink-dim">{p(`act.${s.key}`)}</div>
           <div className="mt-1 flex items-baseline gap-1">
-            <span className="tnum text-2xl font-semibold text-ink">{s.score}</span>
+            <span className={`tnum font-semibold text-ink ${lead ? "text-4xl" : "text-2xl"}`}>{s.score}</span>
             <span className="text-[11px] text-ink-dim">/100</span>
           </div>
           {/* DIE ZAHL TRAEGT IHRE LAENGE. Acht Kacheln zeigten acht Zahlen in derselben Groesse
@@ -356,6 +356,14 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
       </HoverTip>
     );
   };
+
+  // Die Rangfolge der Aktivitaeten: bester Wert zuerst, bei Gleichstand die Hausordnung.
+  const ranked = ACTIVITY_ORDER.map((k, i) => ({ ...scores[k], order: i }))
+    .sort((a, b) => b.score - a.score || a.order - b.order);
+  // Eine Leitkachel nur, wenn der beste Wert ueberhaupt eine Empfehlung ist. Auf einem Gipfel,
+  // an dem alles schlecht ist, waere eine doppelt breite Kachel mit einer 12 darin eine
+  // Hervorhebung ohne Gegenstand — dieselbe Regel wie beim besten Tag am Strand.
+  const leadWorthIt = (ranked[0]?.band ?? 0) >= 2;
 
   const moonName = p(`moonPhase.${data.moon.phaseIndex}`);
   const today = data.days[0];
@@ -483,9 +491,16 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
           </div>
         )}
 
+        {/* NACH WERT GEORDNET. Die Reihenfolge war fest — Wandern, Klettern, Laufen, Ski,
+            Powder, Fotografie, Sterne — und damit stand auf einem Viertausender im Winter
+            "Wandern 5" oben und "Ski 55" an vierter Stelle. Die Frage, mit der jemand auf
+            eine Gipfelseite kommt, ist "was geht hier heute?", und die Antwort darauf ist
+            eine Rangfolge. Bei Gleichstand bleibt die Hausordnung. */}
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {ACTIVITY_ORDER.map((k) => (
-            <ScoreCard key={k} s={scores[k]} />
+          {ranked.map((s, i) => (
+            <div key={s.key} className={i === 0 && leadWorthIt ? "sm:col-span-2" : undefined}>
+              <ScoreCard s={s} lead={i === 0 && leadWorthIt} />
+            </div>
           ))}
         </div>
       </section>
