@@ -6,6 +6,7 @@ import { dtf } from "@/lib/intl-cache";
 import { fmtNum, lengthUnit } from "@/lib/units";
 import { BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import { ACCENTS, tint } from "@/lib/colors";
+import { rangeDash } from "@/lib/i18n-punctuation";
 import { SEA_COMFORT_ORDER, SEA_COMFORT_RAMP, seaComfortOf } from "@/lib/seo/sea-comfort";
 
 export interface SeaTideHour {
@@ -52,6 +53,28 @@ const clampPct = (p: number) => Math.max(9, Math.min(91, p));
  * Mikro-Tidenhub aussehen wie einen Springtidenhub.
  */
 export const SEA_MIN_SPAN_K = 3;
+
+/**
+ * Die Spanne ueber dem Wassertemperatur-Diagramm.
+ *
+ * Zwei Dinge auf einmal, und beide sind schon einmal falsch gewesen:
+ *
+ * EINE SPANNE BRAUCHT ZWEI VERSCHIEDENE ZAHLEN. Beide Enden werden einzeln auf ganze Grad
+ * gerundet; in den Tropen bewegt sich das Wasser ueber 24 Stunden oft um weniger als ein halbes
+ * Grad, und dann stand dort „30°–30 °C" — eine Spanne, die keine ist. Fallen beide auf dieselbe
+ * Zahl, nennt das Etikett sie einmal. (Das ist der haeufige Fall: auf Tulum und Scheveningen
+ * gemessen trifft er beide Male zu.)
+ *
+ * UND DER STRICH GEHOERT DER SPRACHE. Das Japanische zieht einen Zahlenbereich mit der
+ * Wellenlinie 〜, nicht mit dem Halbgeviertstrich — der eigene Bestand schreibt es an derselben
+ * Seite so („海面水温：24〜28 °C前後なら…"), nur dieses in JSX zusammengesetzte Etikett nicht.
+ * Genau die Luecke, fuer die es `rangeDash` gibt und die 27 andere Bausteine schon schliessen.
+ */
+export function seaSpanLabel(tMin: number, tMax: number, lang: string): string {
+  const lo = Math.round(tMin);
+  const hi = Math.round(tMax);
+  return lo === hi ? `${hi} °C` : `${lo}°${rangeDash(lang)}${hi} °C`;
+}
 export const TIDE_MIN_SPAN_M = 0.6;
 
 /**
@@ -401,11 +424,7 @@ export function SeaTideChart({ hours, nowIndex, showTide, labels = EN_LABELS, la
       {/* Sea temperature */}
       <div className="mb-1 flex items-center justify-between text-[11px] text-ink-dim tnum">
         <span className="font-medium text-ink-soft">{labels.seaTemp}</span>
-        {/* EINE SPANNE BRAUCHT ZWEI VERSCHIEDENE ZAHLEN. Beide Enden werden einzeln auf ganze
-            Grad gerundet; in den Tropen bewegt sich das Wasser ueber 24 Stunden oft um weniger
-            als ein halbes Grad, und dann stand dort „30°–30 °C" — eine Spanne, die keine ist.
-            Fallen beide auf dieselbe Zahl, nennt das Etikett sie einmal. */}
-        <span dir="ltr">{Math.round(tMin) === Math.round(tMax) ? `${Math.round(tMax)} °C` : `${Math.round(tMin)}°–${Math.round(tMax)} °C`}</span>
+        <span dir="ltr">{seaSpanLabel(tMin, tMax, lang)}</span>
       </div>
       <div className="relative">
         {/* `aria-hidden`: ein `role="img"` mit dem blossen Wort „Wassertemperatur" wiederholt
