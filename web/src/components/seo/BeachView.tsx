@@ -38,13 +38,13 @@ import { InfoTip } from "@/components/ui/InfoTip";
 import { BeachScene } from "@/components/seo/BeachScene";
 import { SeaTideChart, type SeaTideHour } from "@/components/seo/SeaTideChart";
 import { seaComfortOf, type SeaComfortKey } from "@/lib/seo/sea-comfort";
+import { BEACH_PART_WEIGHTS, BEACH_VERDICT_HERO_COLOR, beachScoreParts, beachVerdict, comfortBand, showsLimiting } from "@/lib/seo/beach-score";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 import { AdInArticle, AdBanner, AdMobileBanner } from "@/components/ads";
 import { countryLabel } from "@/lib/seo/ld-place-labels";
 
 const round = (n: number) => Math.round(n);
-const band = (v: number, lo: number, hi: number, f: number) => (v >= lo && v <= hi ? 100 : Math.max(0, 100 - (v < lo ? lo - v : v - hi) * f));
 // Eight points here rather than the sixteen of lib/units — a beach card does not need the
 // half-quarters. Every second point of the language's own sixteen-point rose: French reads
 // O/SO/NO, Czech/Slovak/Slovene S/V/J/Z and Croatian S/I/J/Z (S is NORTH there).
@@ -52,7 +52,10 @@ const compass = (deg: number, lang?: string) =>
   compassRose(lang)[(Math.round(((((deg % 360) + 360) % 360) / 45)) % 8) * 2];
 const hhmm = (iso?: string) => (iso && iso.length >= 16 ? iso.slice(11, 16) : "—");
 const minsOfDay = (iso?: string) => { const t = hhmm(iso); if (t === "—") return null; const [h, m] = t.split(":").map(Number); return h * 60 + m; };
-const scoreColor = (s: number) => (s >= 80 ? ACCENTS.good : s >= 60 ? ACCENTS.mod : s >= 40 ? ACCENTS.warn : ACCENTS.bad);
+// Die Farbe eines 0-100-Werts kommt jetzt aus derselben Quelle wie sein WORT (lib/seo/beach-score).
+// Vorher standen hier eigene Schnitte (80/60/40) neben den Schnitten des Hausvokabulars
+// (80/65/50/35) — dieselbe Zahl bekam also je nach Stelle eine andere Farbe als Bedeutung.
+const scoreColor = (s: number) => beachVerdict(s).color;
 // Die vier Wasserstufen als Farben. Kalt ist bewusst die Kaelte-Farbe und nicht "schlecht":
 // Kaltwasserschwimmen ist kein Mangel, sondern eine andere Absicht.
 const SEA_BAND_COLOR: Record<SeaComfortKey, string> = {
@@ -146,12 +149,14 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
   const water = marine?.waterTemp ?? null;
   const night = !c.isDay;
 
-  const airScore = band(c.temperature, 24, 32, 6);
-  const waterScore = water != null ? band(water, 22, 28, 6) : airScore;
-  const sunScore = Math.max(0, 100 - c.cloudCover);
-  const waveScore = marine?.waveHeight != null ? Math.max(0, 100 - marine.waveHeight * 40) : 80;
-  const score = Math.round(Math.max(0, Math.min(100, airScore * 0.3 + waterScore * 0.3 + sunScore * 0.25 + waveScore * 0.15)));
-  const col = scoreColor(score);
+  // EINE Rechnung fuer den ganzen Seitenlauf — Kopf, Aufschluesselung, Ausblick und FAQ lesen
+  // alle aus diesem Ergebnis. Vorher rechnete der Ausblick seinen heutigen Wert eigenstaendig
+  // und schrieb am 03.10.2026 in Tulum 69 unter die 66 des Kopfes.
+  const parts = beachScoreParts({ airC: c.temperature, waterC: water, cloudPct: c.cloudCover, waveM: marine?.waveHeight ?? null });
+  const score = parts.score;
+  const verdict = beachVerdict(score);
+  const heroCol = BEACH_VERDICT_HERO_COLOR[verdict.key];
+  const verdictWord = t(`verdict.${verdict.key}`);
 
   const stats: Array<{ label: string; value: string; icon: React.ReactNode; accent?: string; tip?: string }> = [
     { label: t("seaTemperature"), value: water != null ? `${round(water)} °C` : "—", icon: <Waves className="size-3.5" aria-hidden="true" />, accent: "var(--color-cold)", tip: t("tipSea") },
@@ -201,18 +206,34 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
     : null;
   const tideLabels = { seaTemp: t("seaTemperature"), tide: t("chartTide"), range: t("chartRange"), high: t("chartHigh"), low: t("chartLow") };
 
-  const outlook = fc.daily.slice(0, 5).map((d) => {
-    const air = band(d.tempMax, 24, 33, 6);
+  // Der Ausblick. Die erste Spalte IST heute und traegt deshalb den Wert von oben, nicht eine
+  // zweite Rechnung aus Tageshoechstwert und Regenwahrscheinlichkeit: zwei Zahlen fuer einen Tag
+  // auf einer Seite sind fuer den Leser ein Fehler, egal wie gut beide begruendet sind. Die
+  // Folgetage haben kein Meeresmodell und keine Live-Bewoelkung, die bleiben bei ihrer Rechnung
+  // — die Fussnote darunter sagt das.
+  const outlook = fc.daily.slice(0, 5).map((d, i) => {
+    const air = comfortBand(d.tempMax, 24, 33, 6);
     const dry = 100 - d.precipitationProbability;
-    return { date: new Date(`${d.date}T00:00:00Z`), code: d.weatherCode, hi: round(d.tempMax), lo: round(d.tempMin), s: Math.round(Math.max(0, Math.min(100, air * 0.6 + dry * 0.4))) };
+    const s = i === 0 ? score : Math.round(Math.max(0, Math.min(100, air * 0.6 + dry * 0.4)));
+    return { date: new Date(`${d.date}T00:00:00Z`), code: d.weatherCode, hi: round(d.tempMax), lo: round(d.tempMin), s, today: i === 0 };
   });
+  // Der beste Tag der Woche — und nur dann hervorgehoben, wenn er nicht heute ist und sich
+  // deutlich abhebt. „Der beste Tag ist heute" ist keine Nachricht, und ein Vorsprung von zwei
+  // Punkten ist innerhalb der Modellunschaerfe kein Rat.
+  const bestIdx = outlook.reduce((b, d, i) => (d.s > outlook[b].s ? i : b), 0);
+  const bestDay = bestIdx > 0 && outlook[bestIdx].s - outlook[0].s >= 8 ? bestIdx : -1;
 
   const breakdown = [
-    { label: t("bdAir"), v: Math.round(airScore) },
-    { label: water != null ? t("bdWater") : t("bdWaterEst"), v: Math.round(waterScore) },
-    { label: t("bdSun"), v: Math.round(sunScore) },
-    { label: t("bdWaves"), v: Math.round(waveScore) },
+    { key: "air" as const, label: t("bdAir"), v: Math.round(parts.air) },
+    { key: "water" as const, label: water != null ? t("bdWater") : t("bdWaterEst"), v: Math.round(parts.water) },
+    { key: "sun" as const, label: t("bdSun"), v: Math.round(parts.sun) },
+    { key: "waves" as const, label: t("bdWaves"), v: Math.round(parts.waves) },
   ];
+  // Welcher Teil den Wert am staerksten drueckt — gewichtet, nicht roh. Der Satz steht nur da,
+  // wenn er etwas sagt (siehe showsLimiting): an einem Tag mit 94 Punkten waere „was heute
+  // bremst" ein erfundenes Problem.
+  const limitingLabel = breakdown.find((b) => b.key === parts.limiting)?.label ?? "";
+  const limitingText = showsLimiting(parts) ? t("limiting", { part: limitingLabel }) : null;
 
   // The nine beaches that ARE their country (Maldives, Mauritius, St. Barts …) would read
   // "Maldives, Maldives" here and "Maldives (Maldives)" in the lead — see lib/seo/repeated-country.
@@ -269,9 +290,22 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
           <div className="absolute inset-0 flex flex-col justify-between p-5">
             <div className="flex items-start justify-between gap-3">
               <span className="rounded-full bg-black/35 px-2.5 py-1 text-[11px] font-medium text-white/90 backdrop-blur-sm">{country}</span>
-              <span className="relative grid place-items-center drop-shadow">
-                <RingGauge value={score} max={100} color={col} size={64} />
-                <span className="absolute text-xl font-bold tnum" style={{ color: col }}>{score}</span>
+              {/* DIE ZAHL BEKOMMT IHR WORT. Hier stand eine 64-px-Scheibe mit „66" und sonst
+                  nichts — wer nicht weiss, dass 80 die Schwelle fuer „ausgezeichnet" ist, liest
+                  daraus gar nichts. Das Wort kommt aus dem Hausvokabular fuer 0-100-Werte
+                  (score.excellent … score.poor), also sagt dieselbe Zahl hier dasselbe wie auf
+                  der Reisewetter-Seite.
+                  Zahl und Ring tragen die Bandfarbe, das Wort bleibt weiss: die Bandfarben sind
+                  Design-Token und im HELLEN Thema abgedunkelt, damit sie auf weissem Glas halten
+                  — hier liegen sie auf einem dunklen Schleier ueber einer festen Illustration.
+                  Deshalb die eigene, themenunabhaengige Leiter aus beach-score. */}
+              <span className="rounded-2xl bg-black/45 px-3 py-2 text-center backdrop-blur-sm">
+                <span className="relative grid place-items-center">
+                  <RingGauge value={score} max={100} color={heroCol} size={56} />
+                  <span className="absolute text-lg font-bold tnum" style={{ color: heroCol }}>{score}</span>
+                </span>
+                <span className="mt-1 block text-[11px] font-semibold leading-tight text-white">{verdictWord}</span>
+                <span className="sr-only">{t("scoreName")}</span>
               </span>
             </div>
             <div>
@@ -280,7 +314,10 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
                 <span className="inline-flex items-center gap-1"><Thermometer className="size-4" aria-hidden="true" />{round(c.temperature)} °C</span>
                 {water != null && <span className="inline-flex items-center gap-1"><Waves className="size-4" aria-hidden="true" />{t("heroSea", { water: round(water) })}</span>}
                 <span className="inline-flex items-center gap-1"><Sun className="size-4" aria-hidden="true" />UV {round(uvMax)}</span>
-                <span className="text-white/80">· {cond}</span>
+                {/* Ohne fuehrenden Trennpunkt. Die Zeile bricht bei 390 px um, und der Punkt
+                    stand dann allein am Anfang der zweiten Zeile — er sah aus wie ein
+                    Aufzaehlungszeichen. Die uebrigen Angaben trennt ohnehin nur der Abstand. */}
+                <span className="text-white/80">{cond}</span>
               </div>
             </div>
           </div>
@@ -358,9 +395,15 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
         <div className="mt-3 grid grid-cols-5 gap-2">
           {outlook.map((d, i) => {
             const dc = scoreColor(d.s);
+            // Heute und der beste Tag heben sich ab — der Rest bleibt ruhig. Eine Reihe, in der
+            // jede Kachel gleich laut ist, laesst den Leser fuenf Zahlen vergleichen; eine, in
+            // der zwei markiert sind, beantwortet „wann denn nun?".
+            const marked = d.today || i === bestDay;
             return (
-              <div key={i} className="flex flex-col items-center gap-1.5 rounded-2xl bg-veil py-3">
-                <span className="text-[11px] font-medium text-ink-dim">{dtf(lang, { weekday: "short", timeZone: "UTC" }).format(d.date)}</span>
+              <div key={i} className={`flex flex-col items-center gap-1.5 rounded-2xl py-3 ${marked ? "bg-veil-strong" : "bg-veil"}`} style={marked ? { boxShadow: `inset 0 0 0 1px ${tint(dc, 35)}` } : undefined}>
+                <span className={`text-[11px] font-medium ${marked ? "text-ink" : "text-ink-dim"}`}>
+                  {d.today ? t("todayLabel") : dtf(lang, { weekday: "short", timeZone: "UTC" }).format(d.date)}
+                </span>
                 <AnimatedWeatherIcon code={d.code} isDay temp={d.hi} className="size-8" />
                 <span className="text-sm font-semibold text-ink tnum" style={hotStyle(d.hi)}>{d.hi}°</span>
                 <span className="text-[10px] text-ink-dim tnum">{d.lo}°</span>
@@ -369,22 +412,49 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
             );
           })}
         </div>
-        <p className="mt-3 text-[11px] text-ink-dim">{t("outlookNote")}</p>
+        <p className="mt-3 text-[11px] text-ink-dim">{t("outlookNote")} {t("outlookTodayNote")}</p>
       </section>
 
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{t("scoreTitle", { score })}</h2>
-        <div className="mt-3 space-y-2.5">
+        {/* Der Satz, der die Karte erst zu einer Antwort macht: WELCHER Teil den Wert drueckt.
+            Er steht nur da, wenn der Verlust mindestens sechs Punkte des Gesamtwerts ausmacht —
+            sonst waere er ein erfundenes Problem (siehe showsLimiting). */}
+        {limitingText && <p className="mt-2 text-sm text-ink-soft">{limitingText}</p>}
+
+        {/* EINE SCHIENE, VIER ABSCHNITTE — und die Fuellung IST der Wert aus der Ueberschrift.
+            Hier standen vier gleich lange Balken untereinander. Die zeigten vier Zahlen, die
+            unterschiedlich viel zaehlen, als waeren sie gleichwertig: ein Sonnenwert von 18
+            kostet den Tag 20 Punkte, eine ruhige See von 50 nur 7,5. Jetzt ist jeder Abschnitt
+            so breit wie sein Gewicht (30/30/25/15) und so weit gefuellt wie sein Teilwert —
+            die gefuellte Flaeche der ganzen Schiene ist damit genau der Gesamtwert.
+            Die Zahlen stehen in der Legende darunter; die Schiene allein soll man lesen
+            koennen, ohne eine einzige Zahl zu entziffern. */}
+        <div className="mt-4 flex h-2.5 w-full gap-0.5 overflow-hidden rounded-full" role="img" aria-label={`${t("scoreTitle", { score })} — ${breakdown.map((b) => `${b.label} ${b.v}`).join(", ")}`}>
           {breakdown.map((b) => (
-            <div key={b.label} className="flex items-center gap-3">
-              <span className="w-24 shrink-0 text-xs text-ink-soft">{b.label}</span>
-              <span className="h-2 flex-1 overflow-hidden rounded-full bg-veil-strong">
-                <span className="block h-full rounded-full" style={{ width: `${b.v}%`, background: scoreColor(b.v) }} />
-              </span>
-              <span className="w-8 shrink-0 text-end text-xs font-semibold tnum text-ink">{b.v}</span>
-            </div>
+            <span key={b.key} className="h-full overflow-hidden rounded-full bg-veil-strong" style={{ flexGrow: BEACH_PART_WEIGHTS[b.key] * 100, flexBasis: 0 }}>
+              <span className="block h-full rounded-full" style={{ width: `${b.v}%`, background: scoreColor(b.v) }} />
+            </span>
           ))}
         </div>
+
+        <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-4">
+          {breakdown.map((b) => {
+            const limits = limitingText != null && b.key === parts.limiting;
+            return (
+              <div key={b.key} className="flex items-baseline gap-1.5">
+                <span className="mt-0.5 size-2 shrink-0 self-center rounded-full" style={{ background: scoreColor(b.v) }} aria-hidden="true" />
+                {/* Genau EINE der vier Beschriftungen traegt mehr Gewicht — die, die der Satz
+                    darueber nennt. Dafuer ist Schriftgewicht da. */}
+                {/* Etikett und Zahl bleiben BEIEINANDER. Mit `flex-1` am Etikett schob die Zahl
+                    bei 1440 px an den rechten Rand ihrer Spalte — 400 px Luft zwischen
+                    „Luftwärme" und „100", und die beiden lasen sich wie zwei Dinge. */}
+                <dt className={`min-w-0 truncate text-xs ${limits ? "font-semibold text-ink" : "text-ink-soft"}`}>{b.label}</dt>
+                <dd className="shrink-0 text-xs font-semibold tnum text-ink">{b.v}</dd>
+              </div>
+            );
+          })}
+        </dl>
       </section>
 
       {/* Second unit, placed AFTER the score breakdown — the page's last data block, so nothing is
