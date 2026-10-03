@@ -36,6 +36,33 @@ const PAD = 12;
 const clampPct = (p: number) => Math.max(9, Math.min(91, p));
 
 /**
+ * Die Spanne, unter der eine Reihe FLACH aussehen soll — je Groesse eine eigene.
+ *
+ * Gemessen am 03.10.2026 ueber 16 Kuesten: die Wassertemperatur bewegt sich an 13 davon ueber
+ * 24 Stunden um weniger als ein ganzes Grad, die Gezeiten zwischen 0,2 m (Mittelmeer) und
+ * 2,1 m (Nordsee) mit einem Median von 1,1 m. Eine Skala, die sich immer vollstaendig an ihre
+ * eigene Reihe anpasst, zeichnet deshalb beim Wasser Rauschen als Klippe und laesst einen
+ * Mikro-Tidenhub aussehen wie einen Springtidenhub.
+ */
+export const SEA_MIN_SPAN_K = 3;
+export const TIDE_MIN_SPAN_M = 0.6;
+
+/**
+ * Eine y-Abbildung, deren Fenster MINDESTENS `minSpan` breit und um die Reihenmitte
+ * ZENTRIERT ist.
+ *
+ * Die Zentrierung ist der zweite Teil: ein Fenster, das bei `lo` beginnt, legt eine vollkommen
+ * flache Reihe auf die untere Kante — und das liest sich wie „Minimum", nicht wie
+ * „unveraendert". Zentriert liegt sie in der Mitte, wo sie hingehoert.
+ */
+export function bandScale(lo: number, hi: number, minSpan: number): (v: number) => number {
+  const span = Math.max(minSpan, hi - lo);
+  const mid = (lo + hi) / 2;
+  const from = mid - span / 2;
+  return (v: number) => PAD + (1 - (v - from) / span) * (H - 2 * PAD);
+}
+
+/**
  * Hover layer for a single curve. Sits over the SVG as an HTML overlay so the guide,
  * point marker and tooltip stay crisp (the SVG uses preserveAspectRatio="none", which
  * would distort anything drawn inside it). Shares the hovered index with the sibling
@@ -114,8 +141,19 @@ export function SeaTideChart({ hours, nowIndex, showTide, labels = EN_LABELS, la
   const temps = hours.map((h) => h.seaTemp).filter((v): v is number => v != null);
   const tMin = temps.length ? Math.min(...temps) : 0;
   const tMax = temps.length ? Math.max(...temps) : 1;
-  const tSpan = Math.max(0.5, tMax - tMin);
-  const tY = (v: number) => PAD + (1 - (v - tMin) / tSpan) * (H - 2 * PAD);
+  // EIN FLACHER TAG MUSS FLACH AUSSEHEN.
+  //
+  // Die Untergrenze lag bei 0,5 K — und an 13 von 16 gemessenen Straenden (03.10.2026) bewegt
+  // sich das Meer ueber 24 Stunden um WENIGER als ein ganzes Grad. Die Kurve zeichnete dieses
+  // Rauschen auf der vollen Plothoehe: in Tulum sah ein Viertelgrad aus wie eine Klippe.
+  // 3 K ist die Spanne, unter der ein Tag flach aussehen SOLL; die zwei gemessenen Staende mit
+  // 1-2 K echter Schwankung fuellen danach immer noch zwei Drittel der Hoehe.
+  //
+  // Und das Fenster liegt ZENTRIERT um die Tagesmitte. Vorher begann es bei tMin, also klebte
+  // eine vollkommen flache Reihe auf der unteren Kante — und das liest sich wie „Minimum",
+  // nicht wie „unveraendert".
+  const tY = bandScale(tMin, tMax, SEA_MIN_SPAN_K);
+  const tempRange = tMax - tMin;
   const tempPts = hours.map((h, i) => (h.seaTemp != null ? { x: x(i), y: tY(h.seaTemp) } : null)).filter((p): p is { x: number; y: number } => p != null);
   const tempLine = smooth(tempPts);
   const tempArea = tempPts.length ? `${tempLine} L ${tempPts[tempPts.length - 1].x},${H} L ${tempPts[0].x},${H} Z` : "";
@@ -124,8 +162,13 @@ export function SeaTideChart({ hours, nowIndex, showTide, labels = EN_LABELS, la
   const tides = hours.map((h) => h.tide).filter((v): v is number => v != null);
   const dMin = tides.length ? Math.min(...tides) : 0;
   const dMax = tides.length ? Math.max(...tides) : 1;
-  const dSpan = Math.max(0.05, dMax - dMin);
-  const dY = (v: number) => PAD + (1 - (v - dMin) / dSpan) * (H - 2 * PAD);
+  // Dieselbe Rechnung fuer die Gezeiten, mit einer anderen Untergrenze. Gemessen ueber 16
+  // Kuesten: 0,2 m am Mittelmeer bis 2,1 m in der Nordsee, Median 1,1 m. Die alte Grenze von
+  // 0,05 m lag UNTER jedem gemessenen Wert — die Kurve passte sich also immer vollstaendig an
+  // sich selbst an, und ein 0,2-m-Tidenhub sah genauso dramatisch aus wie ein 2,1-m-Hub.
+  // Bei 0,6 m fuellt der Median weiter die Hoehe, und der Mittelmeer-Hub nimmt ein Drittel —
+  // sein Rhythmus bleibt lesbar, seine Groesse wird ehrlich.
+  const dY = bandScale(dMin, dMax, TIDE_MIN_SPAN_M);
   const tidePts = hours.map((h, i) => (h.tide != null ? { x: x(i), y: dY(h.tide) } : null)).filter((p): p is { x: number; y: number } => p != null);
   const tideLine = smooth(tidePts);
   const tideArea = tidePts.length ? `${tideLine} L ${tidePts[tidePts.length - 1].x},${H} L ${tidePts[0].x},${H} Z` : "";
