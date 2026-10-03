@@ -236,7 +236,10 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
         <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-32" style={{ background: `linear-gradient(to bottom, ${tint(freezeColor, 12)}, transparent)` }} />
         <h2 className="relative mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
         <div className="relative grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <HoverTip className="block" ariaLabel={p("freezingLevel")} tip={{ label: p("freezingLevel"), value: m(freezing), sub: p("freezingLevelNote"), accent: ACCENTS.info }}>
+          {/* `HoverTip` setzt `role="img"`: der Inhalt der Kachel ist damit fuer einen
+              Screenreader praesentationell, gelesen wird nur dieses Etikett. Es nannte den
+              NAMEN der Groesse und nicht ihren Wert — "Nullgradgrenze", und dann nichts. */}
+          <HoverTip className="block" ariaLabel={[`${p("freezingLevel")}: ${m(freezing)}`, aboveBase != null ? `${aboveBase > 0 ? "+" : ""}${m(aboveBase)}` : null].filter(Boolean).join(" · ")} tip={{ label: p("freezingLevel"), value: m(freezing), sub: p("freezingLevelNote"), accent: ACCENTS.info }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("freezingLevel")}</div>
               <div className="tnum mt-1 text-2xl font-semibold" style={{ color: freezeColor }}>{m(freezing)}</div>
@@ -248,7 +251,7 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
               )}
             </div>
           </HoverTip>
-          <HoverTip className="block" ariaLabel={p("snowLine")} tip={{ label: p("snowLine"), value: m(snowLine), sub: p("snowLineNote"), accent: "#dbe7ff" }}>
+          <HoverTip className="block" ariaLabel={`${p("snowLine")}: ${m(snowLine)}`} tip={{ label: p("snowLine"), value: m(snowLine), sub: p("snowLineNote"), accent: "#dbe7ff" }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("snowLine")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{m(snowLine)}</div>
@@ -301,7 +304,7 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
               <li key={i}>
                 <HoverTip
                   className="block"
-                  ariaLabel={`${m(b.altitudeM)} · ${n(b.tempC, 1)} °C`}
+                  ariaLabel={[`${m(b.altitudeM)}${b.base ? ` · ${p("baseShort")}` : ""}`, `${n(b.tempC, 1)} °C`, b.windKmh != null ? `${p("wind")} ${n(b.windKmh)} ${speedUnit("metric", lang)}` : null].filter(Boolean).join(" · ")}
                   tip={{ label: m(b.altitudeM), value: `${n(b.tempC, 1)} °C`, sub: b.windKmh != null ? `${p("wind")} ${n(b.windKmh)} ${speedUnit("metric", lang)} ${b.windDir != null ? compass(b.windDir, lang) : ""}`.trim() : undefined, accent: cold ? FROST : ACCENTS.info }}
                 >
                   <div className="flex items-center gap-3">
