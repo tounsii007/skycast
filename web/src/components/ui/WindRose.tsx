@@ -119,7 +119,12 @@ export function WindRose({ rose, colorFor, size = 132, className, label, tip, la
         })}
         {INTERCARDINAL_AT.map((i) => {
           const [x, y] = polar(i * step, maxR);
-          return <line key={`d${i}`} x1={cx} y1={cy} x2={x} y2={y} stroke="var(--color-border)" strokeWidth={0.6} strokeDasharray="2 4" />;
+          // DURCHGEZOGEN, nur duenner und blasser als die Hauptspeichen. Gestrichelt waren sie
+          // bis v1.36.20 — eine Strichelung liest sich als Prognose oder Schwellwert, und eine
+          // Hilfsachse ist beides nicht. Zurueckgenommen wird sie ueber Staerke und Deckkraft,
+          // nicht ueber ein Muster. (Eigene Zutat aus v1.35.90; auf /de/weather-history waren
+          // es die vier einzigen gestrichelten Linien der ganzen Ansicht.)
+          return <line key={`d${i}`} x1={cx} y1={cy} x2={x} y2={y} stroke="var(--color-border)" strokeWidth={0.6} strokeOpacity={0.6} />;
         })}
 
         {/* Petals — one wedge per sector, length ∝ frequency, colour ∝ mean speed.

@@ -37,7 +37,13 @@ export function AirportTileGrid({ tiles }: { tiles: AirportTile[] }) {
             <span className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1.5">
               {t.facts.map((f) => (
                 <span key={f.label} className="flex flex-col gap-0.5 text-[13px]" title={f.note}>
-                  <span className="text-[11px] leading-tight text-ink-dim">{f.label}</span>
+                  {/* Silbentrennung am Etikett. Gestapelt (siehe oben) hat es die volle
+                      Spaltenbreite — „Wolkenuntergrenze" ist aber EIN deutsches Kompositum ohne
+                      Umbruchstelle und lief bei 1024 px trotzdem 2 px darueber hinaus, zwoelf
+                      Mal je Seite (gemessen 03.10.2026 auf /de/airport-weather und
+                      /de/aviation-weather). Zwei Pixel sind wenig — aber es ist dieselbe
+                      Ursache wie die 43 px auf der Surfseite, und die Behandlung ist dieselbe. */}
+                  <span className="hyphens-auto text-[11px] leading-tight text-ink-dim [overflow-wrap:break-word]">{f.label}</span>
                   {/* Ein fehlender Wert wird BENANNT, nicht durch einen Strich ersetzt — und er
                       steht dann im Fliesstext-Stil, nicht im Ziffernsatz: „keine Meldung" in
                       tnum neben „36 km" liest sich wie ein weiterer Messwert. Die Begruendung

@@ -619,7 +619,13 @@ function Highlight({
 }) {
   return (
     <div className="metric-tile px-3.5 py-3">
-      <div className="relative truncate text-[11px] font-medium text-ink-dim">{caption}</div>
+      {/* Der Name darf UMBRECHEN statt abzubrechen. Mit `truncate` stand auf 1024 px
+          „Regenreichster Tag" als „Regenreichster T…" (35 px verloren) und „Windigster Tag" als
+          „Windigster T…" — und genau dort ist die Karte am schmalsten, weil die Ansicht ab `lg`
+          in zwei Spalten geht. Eine Kachel, deren Ueberschrift nicht mehr sagt, WELCHER Tag
+          gemeint ist, hat ihren Zweck verloren; zwei kurze Zeilen kosten dagegen nichts, weil
+          der Wert darunter ohnehin eine eigene Zeile hat. */}
+      <div className="relative hyphens-auto text-[11px] font-medium leading-tight text-ink-dim [overflow-wrap:break-word]">{caption}</div>
       <div className="relative mt-1.5 flex items-center gap-2">
         <Icon className="size-4 shrink-0" style={{ color }} aria-hidden="true" />
         <span className="tnum text-base font-semibold text-ink">{value}</span>
