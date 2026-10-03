@@ -374,3 +374,37 @@ describe("das Fenster traegt seinen Tag", () => {
     expect(scoreActivity("hiking", hrs, CTX, 3).best!.startDate).toBe("2026-07-15");
   });
 });
+
+describe("der Gefahrenindex saettigt nicht mehr", () => {
+  it("eine einzelne Groesse am Anschlag erreicht die 100 NICHT", () => {
+    // Nebel allein: 200 m Sicht, sonst mild und windstill. Vorher 100 von 100 - und damit
+    // nicht zu unterscheiden von einem Achttausender im Sturm.
+    const fog = hazardHour(idealHour({ visibilityM: 150, tempC: 8, apparentC: 8, windKmh: 4, gustKmh: 8 }));
+    expect(fog.drivers).toContain("whiteout");
+    expect(fog.index).toBeGreaterThan(60);
+    expect(fog.index).toBeLessThan(90);
+  });
+
+  it("mehrere Gefahren zugleich erreichen sie", () => {
+    const everest = hazardHour(idealHour({ visibilityM: 100, tempC: -40, apparentC: -55, windKmh: 95, gustKmh: 130, cloudCover: 100 }));
+    expect(everest.index).toBe(100);
+    expect(everest.drivers.length).toBeGreaterThanOrEqual(3);
+  });
+
+  it("unterscheidet den Nebel im Flachland vom Sturm am Achttausender", () => {
+    const fog = hazardHour(idealHour({ visibilityM: 150, tempC: 8, apparentC: 8, windKmh: 4, gustKmh: 8 }));
+    const storm = hazardHour(idealHour({ visibilityM: 150, tempC: -30, apparentC: -45, windKmh: 90, gustKmh: 120 }));
+    expect(storm.index).toBeGreaterThanOrEqual(fog.index + 20);
+  });
+
+  it("die gefuehlte Kaelte saettigt erst unter -45 Grad", () => {
+    const minus34 = hazardHour(idealHour({ tempC: -30, apparentC: -34, windKmh: 10, gustKmh: 15, visibilityM: 30000 }));
+    const minus50 = hazardHour(idealHour({ tempC: -45, apparentC: -50, windKmh: 10, gustKmh: 15, visibilityM: 30000 }));
+    expect(minus50.index).toBeGreaterThan(minus34.index);
+    expect(minus34.index).toBeLessThan(80);
+  });
+
+  it("ein ruhiger, klarer, milder Tag bleibt bei null", () => {
+    expect(hazardHour(idealHour()).index).toBe(0);
+  });
+});

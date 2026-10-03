@@ -245,13 +245,26 @@ export function hazardHour(h: ScoreHour): HazardHour {
   drivers.push({ k: "thunder", v: isThunder(h.weatherCode) ? 1 : 0 });
   drivers.push({ k: "whiteout", v: fall(num(h.visibilityM, 20000), 200, 1200) });
   const app = num(h.apparentC, num(h.tempC, 5));
-  drivers.push({ k: "cold", v: ramp(-app, 8, 32) }); // windchill below ~ -8 → -32 °C
+  // Die Obergrenze lag bei -32 °C gefuehlter Temperatur, und dort saettigt der Faktor. Auf
+  // einem Achttausender ist das der Normalzustand: der Everest stand damit bei 1,0 und war von
+  // einem Nebelfeld im Flachland nicht zu unterscheiden. -45 °C laesst oben Platz.
+  drivers.push({ k: "cold", v: ramp(-app, 8, 45) });
   drivers.push({ k: "heat", v: ramp(app, 28, 40) });
   drivers.push({ k: "snow", v: ramp(num(h.snowfallCm, 0), 3, 20) }); // heavy snowfall / loading
   drivers.push({ k: "uv", v: ramp(num(h.uvIndex, 0), 8, 12) });
-  // Combine: the worst single hazard dominates, others add a little. Bounded to 100.
+  // EINE Groesse allein erreicht die 100 NICHT.
+  //
+  // Vorher war das Gewicht der schlimmsten Gefahr 1,0, und weil `whiteout` bei 200 m Sicht und
+  // `thunder` ueberhaupt nur 0 oder 1 kennen, stand der Index bei JEDEM Nebel auf 100 —
+  // gemessen am 03.10.2026 an 18 Gipfeln: zwoelf Maxima von genau 100, darunter der Holterberg
+  // (60 m hoch, Nebel) und der Snowdon neben dem Everest. Drei verschiedene Werte auf achtzehn
+  // Bergen ist kein Index, sondern eine Lampe.
+  //
+  // Mit 0,8 erreicht eine einzelne Groesse 80 — ernst, aber unterscheidbar — und die 100
+  // braucht, was sie behauptet: mehrere Gefahren zugleich, wie am Everest (Kaelte UND Sturm UND
+  // Sicht). Die Rangfolge bleibt dieselbe, nur der Kopf der Skala ist wieder frei.
   const sorted = drivers.map((d) => d.v).sort((a, b) => b - a);
-  const combined = clamp01(sorted[0] + 0.35 * sorted[1] + 0.15 * sorted[2]);
+  const combined = clamp01(0.8 * sorted[0] + 0.35 * sorted[1] + 0.15 * sorted[2]);
   return {
     time: h.time,
     index: Math.round(combined * 100),
