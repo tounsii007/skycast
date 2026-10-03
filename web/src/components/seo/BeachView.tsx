@@ -522,9 +522,17 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
             umzubauen — drei frei positionierte Etiketten wuerden bei 390 px kollidieren
             (gerechnet: „07:29" spannt 69-129 px, „UV 0 · Niedrig" 117-227). */}
         <div className="relative mt-5 h-2 rounded-full bg-veil-strong">
-          <div className="absolute inset-y-0 rounded-full" style={{ left: `${srPct}%`, width: `${Math.max(0, ssPct - srPct)}%`, background: "linear-gradient(90deg, #ffb24c, #ffd24c 50%, #ff9f43)" }} />
-          {[{ at: srPct, c: ACCENTS.mod }, { at: ssPct, c: ACCENTS.warn }].map((m, i) => (
-            <span key={i} aria-hidden="true" className="absolute -bottom-1 -top-1 w-px -translate-x-1/2 rounded-full" style={{ left: `${m.at}%`, background: m.c }} />
+          {/* TOKEN STATT HEXWERT. Der Verlauf stand fest auf #ffb24c/#ffd24c/#ff9f43 — das sind
+              die DUNKELMODUS-Toene, und im hellen Thema lag dieses helle Amber auf einer hellen
+              Schiene: an den gerenderten Pixeln gemessen 1,17:1, waehrend es im dunklen Thema
+              9,41:1 hat. SC 1.4.11 verlangt 3:1 fuer ein bedeutungstragendes Grafikelement
+              gegen seinen Nachbarn, und der Balken IST die Aussage dieser Karte.
+              Die Token kippen mit dem Farbmodus; genau dafuer gibt es sie (lib/colors.ts). */}
+          <div className="absolute inset-y-0 rounded-full" style={{ left: `${srPct}%`, width: `${Math.max(0, ssPct - srPct)}%`, background: `linear-gradient(90deg, ${ACCENTS.warn}, ${ACCENTS.mod} 50%, ${ACCENTS.warn})` }} />
+          {/* Die Kerben in der KARTENfarbe, nicht in der Balkenfarbe: sie sollen den Balken
+              einschneiden, nicht in ihm verschwinden. */}
+          {[srPct, ssPct].map((at, i) => (
+            <span key={i} aria-hidden="true" className="absolute -bottom-1 -top-1 w-0.5 -translate-x-1/2 rounded-full" style={{ left: `${at}%`, background: "var(--color-bg-soft)" }} />
           ))}
           <div className="absolute -top-1 size-4 -translate-x-1/2 rounded-full ring-2 ring-white/70" style={{ left: `${noonPct}%`, background: uv.color }} title={`UV ${round(uvMax)}`} />
         </div>
