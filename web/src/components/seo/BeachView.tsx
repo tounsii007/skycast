@@ -334,7 +334,15 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
       ]} />
 
       <section className="animate-rise relative overflow-hidden rounded-3xl ring-1 ring-white/10" aria-label={t("h1", { name })}>
-        <div className="relative h-56 sm:h-64">
+        {/* MINDESTHOEHE, NICHT FESTE HOEHE.
+            `h-56` plus `overflow-hidden` schnitt den Kopf an jedem Strand ab, dessen Name die
+            H1 bei 390 px umbrechen laesst: auf /de/beach-weather/whitehaven-beach lag „Teils
+            bewölkt" unterhalb der Kante und war schlicht weg (gemessen 1,12:1 — die Sonde las
+            den SEITENhintergrund, weil dort kein Kopf mehr war). Betroffen ist jeder laengere
+            Name: Playa del Carmen, Bloemendaal aan Zee, Whitehaven Beach.
+            Der Schwester-Kopf `components/ui/SceneHero` macht es laengst richtig
+            (`min-h-52 sm:min-h-56`) — dort liegt der Inhalt im Fluss und treibt die Hoehe. */}
+        <div className="relative flex min-h-56 flex-col sm:min-h-64">
           <BeachScene night={night} />
           {/* Der Schleier. `via-black/10` war zu duenn genau dort, wo die H1 steht: gemessen
               3,19:1 bei 390 px gegen eine Schwelle von 3:1 — bestanden, aber mit zwei
@@ -353,7 +361,9 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
             className="absolute inset-0"
             style={{ background: "linear-gradient(to top, rgba(0,0,0,.72) 0%, rgba(0,0,0,.52) 35%, rgba(0,0,0,.10) 56%, rgba(0,0,0,.04) 100%)" }}
           />
-          <div className="absolute inset-0 flex flex-col justify-between p-5">
+          {/* `relative` statt `absolute`: nur was im Fluss liegt, kann die Mindesthoehe
+              ueberhaupt ueberschreiten. */}
+          <div className="relative flex flex-1 flex-col justify-between p-5">
             <div className="flex items-start justify-between gap-3">
               {/* Gemessen am 03.10.2026 gegen die Illustration (nicht gegen die Seitenfarbe, die hier
                   gar nicht liegt): 3,48:1 bei 390 px, 3,85:1 bei 1440 — unter den 4,5:1, die
