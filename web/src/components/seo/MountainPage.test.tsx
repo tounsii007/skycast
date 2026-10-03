@@ -133,3 +133,26 @@ describe("Zahlen: EINE Schreibweise je Zahl", () => {
     expect(html).not.toMatch(/(?<![\d.,])4808(?![\d])/);
   });
 });
+
+describe("Vorlesetext der Werte-Kacheln", () => {
+  it("nennt Wert, Band UND die zweite Zeile", async () => {
+    // `HoverTip` setzt role="img": der Inhalt der Kachel ist fuer einen Screenreader damit
+    // praesentationell, gelesen wird nur das aria-label. Es nannte Wert und Band und hoerte
+    // dort auf - Fenster und Ursache standen daneben und wurden nie vorgelesen.
+    const html = await render([0, 12, 3, 0, 0, 0, 0]);
+    const labels = [...html.matchAll(/aria-label="([^"]*)"/g)].map((m) => m[1]);
+    const act = labels.filter((l) => /\/100/.test(l));
+    expect(act.length, "keine Aktivitaetskachel gefunden").toBeGreaterThanOrEqual(5);
+    // Jede traegt mindestens drei durch Mittelpunkt getrennte Teile: Wert, Band, und das
+    // Fenster oder die Ursache.
+    for (const l of act) expect(l.split("·").length, l).toBeGreaterThanOrEqual(3);
+  });
+
+  it("die Hoehenleiter nennt auch den Wind", async () => {
+    const html = await render([0, 12, 3, 0, 0, 0, 0]);
+    const labels = [...html.matchAll(/aria-label="([^"]*)"/g)].map((m) => m[1]);
+    const rungs = labels.filter((l) => /\d\s*m\b/.test(l) && /°C/.test(l));
+    expect(rungs.length, "keine Leitersprosse gefunden").toBeGreaterThanOrEqual(2);
+    expect(rungs.some((l) => /km\/h/.test(l)), rungs.join(" | ")).toBe(true);
+  });
+});

@@ -456,7 +456,11 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
     return (
       <HoverTip
         className="block"
-        ariaLabel={`${p(`act.${s.key}`)}: ${s.score}/100 · ${p(`band.${s.band}`)}`}
+        /* `HoverTip` setzt `role="img"`, und damit wird der Inhalt der Kachel fuer einen
+           Screenreader PRAESENTATIONELL — gelesen wird nur dieses Etikett. Es nannte Wert und
+           Band, aber nicht das Fenster und nicht die Ursache: "Wandern: 5/100, schlecht" und
+           dann nichts mehr, obwohl daneben "extreme Kaelte" steht. */
+        ariaLabel={[`${p(`act.${s.key}`)}: ${s.score}/100`, p(`band.${s.band}`), second, third].filter(Boolean).join(" · ")}
         tip={{ label: p(`act.${s.key}`), value: `${s.score}/100 · ${p(`band.${s.band}`)}`, sub: [second, third].filter(Boolean).join(" · "), accent: color }}
       >
         <div className="metric-tile h-full px-3.5 py-3" style={{ borderInlineStartColor: color, borderInlineStartWidth: lead ? 4 : 3 }}>
@@ -537,7 +541,9 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
             <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(now.summitWindKmh)} <span className="text-xs font-normal text-ink-dim">{speedUnit("metric", lang)}</span></div>
             <div className="mt-0.5 text-[11px] text-ink-dim">{now.windDir != null ? compass(now.windDir, lang) : "—"} · {p("gusts")} {n(now.summitGustKmh)}</div>
           </div>
-          <HoverTip className="block" ariaLabel={p("freezingLevel")} tip={{ label: p("freezingLevel"), value: m(now.freezingLevelM), sub: `${p("snowLine")}: ${m(now.snowLineM)}`, accent: ACCENTS.info }}>
+          {/* Auch hier verdeckt `role="img"` die Kachel: das Etikett nannte nur "Nullgradgrenze",
+              nicht ihre Hoehe und nicht die Schneefallgrenze darunter. */}
+          <HoverTip className="block" ariaLabel={`${p("freezingLevel")}: ${m(now.freezingLevelM)} · ${p("snowLine")}: ${m(now.snowLineM)}`} tip={{ label: p("freezingLevel"), value: m(now.freezingLevelM), sub: `${p("snowLine")}: ${m(now.snowLineM)}`, accent: ACCENTS.info }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("freezingLevel")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{m(now.freezingLevelM)}</div>
@@ -682,7 +688,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
               <li key={i}>
                 <HoverTip
                   className="block"
-                  ariaLabel={`${m(b.altitudeM)} · ${n(b.tempC, 0)} °C`}
+                  ariaLabel={[`${m(b.altitudeM)}${label ? ` · ${label}` : ""}`, `${n(b.tempC, 0)} °C`, b.windKmh != null ? `${p("wind")} ${n(b.windKmh)} ${speedUnit("metric", lang)}` : null].filter(Boolean).join(" · ")}
                   tip={{ label: m(b.altitudeM), value: `${n(b.tempC, 0)} °C`, sub: b.windKmh != null ? `${p("wind")} ${n(b.windKmh)} ${speedUnit("metric", lang)} ${b.windDir != null ? compass(b.windDir, lang) : ""}`.trim() : undefined, accent: c }}
                 >
                   <div className="flex items-center gap-3">
