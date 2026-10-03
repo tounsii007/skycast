@@ -18,6 +18,9 @@ import { localizedHreflang, OG_LOCALE, seoDict, isRtlLang, type PageLang } from 
 import { beachStrings, hasBeachLocale } from "@/lib/seo/beach-i18n";
 import { dropRepeatedCountry } from "@/lib/seo/repeated-country";
 import { bestTimeStrings } from "@/lib/seo/best-time-i18n";
+import { nearbyStrings } from "@/lib/seo/nearby-i18n";
+import { ps } from "@/lib/seo/i18n-seo-pages";
+import { ExploreGroup, ExploreMore } from "@/components/seo/ExploreMore";
 import { localizedBlurb } from "@/lib/seo/blurb-i18n";
 import { beachDescOverride } from "@/lib/seo/beach-desc-overrides";
 import { composeMetaDesc } from "@/lib/seo/meta-description";
@@ -296,6 +299,8 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
   const placeDesc = leadSentence;
   const metaDescription = dropRepeatedCountry(t("metaDesc", { name, country }), name, country);
   const pageDesc = r.blurb ? `${locBlurb} — ${metaDescription}` : metaDescription;
+  // Die Stadtkarte des Navigationsschwanzes vorab aufloesen — siehe unten, warum.
+  const nearbyChips = await NearbyCityLink({ lat: r.lat, lon: r.lon, countryCode: r.countryCode, lang, prefix, bare: true });
   const ld = jsonLdScript([
     trailLd([{ name: t("crumbHome"), url: prefix || "/" }, { name: hubStrings(lang)("beach.crumb"), url: `${prefix}/beach-weather` }, { name: t("crumb", { name }), url: `${prefix}/beach-weather/${slug}` }]),
     geoPlaceLd({ type: ["Beach", "TouristAttraction"], name, path: `/beach-weather/${slug}`, lat: r.lat, lon: r.lon, countryCode: r.countryCode, countryLabel: countryLabel(r.countryCode, lang), description: placeDesc, touristAttraction: true }),
@@ -532,15 +537,26 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
       <AdBanner />
 
       <DestinationSuggestions kind="beach" lat={r.lat} lon={r.lon} excludeName={r.name} heading={t("suggestionsHeading")} prefix={prefix} lang={lang} />
-      <NearbyCityLink lat={r.lat} lon={r.lon} countryCode={r.countryCode} lang={lang} prefix={prefix} />
 
-      {/* Cross-vertical link for the SAME destination — reciprocal with BestTimeView's beach chip.
-          Reuses the localized best-time crumb label (no extra i18n). Strengthens internal linking. */}
-      <div className="flex flex-wrap gap-2">
-        <Link href={`${prefix}/best-time-to-visit/${slug}`} className="inset-surface rounded-full px-3.5 py-2 text-[13px] text-ink-soft transition hover:-translate-y-0.5 hover:text-ink hover:ring-1 hover:ring-brand/30">
-          {bestTimeStrings(lang)("crumb", { name })}
-        </Link>
-      </div>
+      {/* EINE KARTE FUER DEN NAVIGATIONSSCHWANZ statt einer Karte und eines nackten Chips.
+          Hier standen die Stadtkarte (eigene Glaskarte, eigene h2, zwei Chips) und darunter ein
+          einzelner Chip ganz ohne Rahmen — der sah aus, als haette er seinen Kasten verloren.
+          Jetzt die Hausform der Nebenansichten (components/seo/ExploreMore): ein h2, darunter
+          benannte h3-Zeilen. Dieselbe Umstellung wie auf den Regionsseiten (v1.36.28). */}
+      <ExploreMore heading={ps(lang as PageLang, "common.exploreMore")}>
+        <ExploreGroup label={ps(lang as PageLang, "common.moreFor", { city: name })}>
+          {/* Dieselbe Ansicht fuer DIESEN Ort — Gegenstueck zum Strand-Chip der Reisezeit-Seite.
+              Nutzt die uebersetzte Brotkrumen-Beschriftung, also keine neue Zeichenkette. */}
+          <Link href={`${prefix}/best-time-to-visit/${slug}`} className="chip">
+            {bestTimeStrings(lang)("crumb", { name })}
+          </Link>
+        </ExploreGroup>
+        {/* ERST AUFLOESEN, DANN BESCHRIFTEN. `NearbyCityLink` liest den Ortsspeicher und gibt
+            `null` zurueck, wenn er keine Stadt findet — als Kind einer `ExploreGroup` haette die
+            Gruppe dann ihre Ueberschrift ueber eine leere Zeile gestellt. Eine Server-Komponente
+            ist eine async Funktion; sie laesst sich aufrufen und das Ergebnis pruefen. */}
+        {nearbyChips && <ExploreGroup label={nearbyStrings(lang)("heading")}>{nearbyChips}</ExploreGroup>}
+      </ExploreMore>
       {holidayPool.length > 0 && (
         <HolidayCompareStrip pool={holidayPool} initial={holidayInitial} lang={lang} />
       )}
