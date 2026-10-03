@@ -7,7 +7,7 @@ import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { numRange } from "@/lib/i18n-punctuation";
-import { fmtNum, fmtPercent, fmtSpeed, fmtTemp, fmtZoned, speedUnit } from "@/lib/units";
+import { fmtNum, fmtPercent, fmtPrecip, fmtSpeed, fmtTemp, fmtZoned, speedUnit } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCondition, effectivePop } from "@/lib/weather-codes";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
@@ -148,7 +148,12 @@ export function HourlyStrip() {
             <div className="grid grid-cols-3 gap-3 gap-y-3 text-xs sm:grid-cols-6">
               <Stat icon={Thermometer} caption={t("lbl.feelsLike")} value={fmtTemp(sh.apparentTemperature, units, true, tag)} />
               <Stat icon={Wind} caption={t("m.wind")} value={sh.windGusts > sh.windSpeed ? `${numRange(fmtSpeed(sh.windSpeed, units, tag), fmtSpeed(sh.windGusts, units, tag), tag)} ${spd}` : `${fmtSpeed(sh.windSpeed, units, tag)} ${spd}`} />
-              <Stat icon={CloudRain} caption={`${sh.precipitation.toFixed(1)} mm`} value={fmtPercent(sh.precipitationProbability, tag)} />
+              {/* DAS DEZIMALTRENNZEICHEN GEHOERT DER SPRACHE, und die EINHEIT auch. `toFixed(1)`
+                  schrieb hier immer einen Punkt ("0.1 mm") — auf /de gemessen am 03.10.2026, in
+                  jeder der 28 Sprachen mit Dezimalkomma genau einmal. Dazu stand "mm" fest, wo
+                  ru/uk/bg "мм" schreiben, und ein Nutzer mit imperialen Einheiten bekam Millimeter
+                  mit dem Etikett "mm" statt Zoll. `fmtPrecip` loest alle drei auf einmal. */}
+              <Stat icon={CloudRain} caption={fmtPrecip(sh.precipitation, units, tag, 1)} value={fmtPercent(sh.precipitationProbability, tag)} />
               <Stat icon={Droplets} caption={t("m.humidity")} value={fmtPercent(sh.humidity, tag)} />
               <Stat icon={SunMedium} caption={t("m.uvIndex")} value={fmtNum(Math.round(sh.uvIndex), tag)} />
               <Stat icon={Cloud} caption={t("m.cloud")} value={fmtPercent(sh.cloudCover, tag)} />

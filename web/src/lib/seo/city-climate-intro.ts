@@ -43,6 +43,13 @@ export function cityClimateIntro(name: string, country: string, lat: number, lon
   const wM = south ? "June to August" : "December to February";
   const latKey = String(Math.round(lat * 10));
   const lonKey = String(Math.round(lon * 10));
+  // DER PUNKT IST HIER RICHTIG, und das ist kein Versehen: diese Funktion rendert
+  // ausschliesslich auf der englischen Flaeche (CityWeather.tsx gated sie mit `lang === "en"`),
+  // und Englisch schreibt den Punkt. Ihr lokalisierter Zwilling ist `formatCoord` in
+  // city-page-locales.ts — der schreibt "50,1°N, 8,7°O", also Komma UND eigene
+  // Himmelsrichtungsbuchstaben, und wird ueber climateIntroLocalized() fuer alle anderen
+  // 33 Sprachen gerufen. Am 03.10.2026 beim Dezimaltrennzeichen-Durchgang geprueft: nicht
+  // anfassen, sonst steht auf der x-default-Flaeche ein Komma mitten im englischen Satz.
   const coordinate = `${Math.abs(lat).toFixed(1)}°${lat >= 0 ? "N" : "S"}, ${Math.abs(lon).toFixed(1)}°${lon >= 0 ? "E" : "W"}`;
   const latitudePosition = lat === 0 ? "on the equator" : `${lat > 0 ? "north" : "south"} of the equator`;
   const longitudePosition = lon === 0 ? "on the Greenwich meridian" : `${lon > 0 ? "east" : "west"} of Greenwich`;

@@ -7,7 +7,7 @@ import { useState } from "react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
-import { fmtNum, fmtPercent, fmtSpeed, fmtTemp, fmtZoned, speedUnit } from "@/lib/units";
+import { fmtNum, fmtPercent, fmtPrecip, fmtSpeed, fmtTemp, fmtZoned, speedUnit } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCondition } from "@/lib/weather-codes";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
@@ -165,7 +165,9 @@ export function TenDay() {
                         {localizedCondition(d.weatherCode, code)}
                       </div>
                       <div className="grid grid-cols-2 gap-3 gap-y-3 text-xs sm:grid-cols-3">
-                        <Stat icon={Droplets} caption={`${d.precipitationSum.toFixed(1)} mm`} value={fmtPercent(d.precipitationProbability, tag)} />
+                        {/* Punkt statt Komma, festes "mm" statt "мм", und keine Umrechnung auf
+                            Zoll — dieselbe Dreifachstelle wie im Stundenstreifen. `fmtPrecip`. */}
+                        <Stat icon={Droplets} caption={fmtPrecip(d.precipitationSum, units, tag, 1)} value={fmtPercent(d.precipitationProbability, tag)} />
                         <Stat icon={Wind} caption={t("m.wind")} value={`${fmtSpeed(d.windSpeedMax, units, tag)} ${spd}`} />
                         <Stat icon={SunMedium} caption={t("m.uvIndex")} value={fmtNum(Math.round(d.uvIndexMax), tag)} />
                         <Stat icon={Sunrise} caption={t("m.sunrise")} value={fmtTime(d.sunrise)} />

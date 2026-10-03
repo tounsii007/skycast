@@ -138,7 +138,11 @@ export function HourlyTable() {
                     </td>
                     <td className={`py-1.5 pe-3 text-ink-soft ${COL.feels}`}>{fmtTemp(h.apparentTemperature, units, true, tag)}</td>
                     <td className="py-1.5 pe-3 text-brand">{fmtNum(Math.round(effectivePop(h.precipitationProbability, h.weatherCode, h.precipitation)), tag)}%</td>
-                    <td className="py-1.5 pe-3 text-ink-soft">{h.precipitation >= 0.1 ? h.precipitation.toFixed(1) : "–"}</td>
+                    {/* Die Einheit steht in der Spaltenkopfzeile, die Zahl gehoert trotzdem der
+                        Sprache: `toFixed(1)` schrieb "0.4" in eine Tabelle, deren Nachbarspalten
+                        laengst durch fmtNum laufen. Nicht in der Auftragsliste, beim Vermessen
+                        aufgefallen (03.10.2026). */}
+                    <td className="py-1.5 pe-3 text-ink-soft">{h.precipitation >= 0.1 ? fmtNum(h.precipitation, tag, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : "–"}</td>
                     <td className={`py-1.5 pe-3 text-ink-soft ${COL.wind}`}>{fmtSpeed(h.windSpeed, units, tag)}</td>
                     <td className={`py-1.5 pe-3 text-ink-soft ${COL.gusts}`}>{fmtSpeed(h.windGusts, units, tag)}</td>
                     <td className={`py-1.5 pe-3 text-ink-soft ${COL.pressure}`}>{h.pressure ? fmtNum(Math.round(h.pressure), tag) : "–"}</td>

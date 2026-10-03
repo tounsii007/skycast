@@ -395,7 +395,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
           <h2 className="text-sm font-semibold text-ink">{p("climate.city.warmingTrend")}</h2>
           {trend.annualMeans.length > 2 && (
             <div className="mt-3">
-              <WarmingStripes stripes={trend.annualMeans} ariaLabel={p("climate.city.warmingTrend")} firstLabel={String(trend.firstYear)} lastLabel={String(trend.lastYear)} />
+              <WarmingStripes stripes={trend.annualMeans} ariaLabel={p("climate.city.warmingTrend")} firstLabel={String(trend.firstYear)} lastLabel={String(trend.lastYear)} tag={bcp} />
             </div>
           )}
           <p className="mt-3 text-sm text-ink-soft">

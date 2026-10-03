@@ -11,15 +11,31 @@ import { EN_DICT, fmt, type ClimateChangeDict } from "@/lib/seo/climate-change-i
 import { ScrubOverlay, type ScrubCol } from "@/components/ui/ScrubOverlay";
 import { HoverTip } from "@/components/ui/chart-tooltip";
 import { numRange } from "@/lib/i18n-punctuation";
+import { fmtNum } from "@/lib/units";
+import { BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import { monthName } from "@/lib/seo/month-name";
 
 export { anomalyColor };
 
 /* --------------------------------- format ---------------------------------- */
 
-export const signed = (v: number, digits = 1): string => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(digits)}`;
-const signedInt = (v: number): string => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(Math.round(v))}`;
-const num1 = (v: number): string => (Math.abs(v) >= 10 ? Math.round(v).toString() : v.toFixed(1));
+// DAS DEZIMALTRENNZEICHEN GEHOERT DER SPRACHE. `toFixed` schreibt immer einen Punkt; auf
+// /de/climate/<ort>/future stand deshalb "+1.8 °C" in der Kennzahlkachel, "10.4 °C" im
+// Trajektorien-Tooltip und "Modelle +1.2 °C … +2.4 °C" in der Spannweite — mitten in einer
+// Seite, deren uebriger Text durchweg das Komma benutzt. Das Vorzeichen bleibt handgesetzt
+// (typografisches Minus U+2212); lokalisiert wird nur der ABSOLUTE Wert.
+//
+// `lang` steht VORN und ist Pflicht: die drei Helfer wurden an 15 Stellen gerufen, und eine
+// per Vorgabewert still auf Englisch zu lassen waere genau der Fehler, der hier behoben wird.
+const nz = (lang: string, v: number, digits: number): string =>
+  fmtNum(Math.abs(v), BCP47[lang as PageLang] ?? "en", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+export const signed = (lang: string, v: number, digits = 1): string =>
+  `${v > 0 ? "+" : v < 0 ? "−" : ""}${nz(lang, v, digits)}`;
+const signedInt = (lang: string, v: number): string =>
+  `${v > 0 ? "+" : v < 0 ? "−" : ""}${nz(lang, Math.round(v), 0)}`;
+/** Eine Nachkommastelle unter 10, darueber gerundet — so bleibt "9.8 °C" genau und "312 mm"
+ *  lesbar. Die Rundungsregel ist unveraendert, nur die Schreibweise ist jetzt die der Sprache. */
+const num1 = (lang: string, v: number): string => (Math.abs(v) >= 10 ? nz(lang, Math.round(v), 0) : nz(lang, v, 1));
 
 /** Sentiment of a change, for colour: warming/more-heat/less-cold reads "hot", the
  *  reverse "cold"; precip changes are neutral-informational. */
@@ -34,8 +50,8 @@ const toneColor: Record<Tone, string> = {
 
 /* --------------------------------- chips ----------------------------------- */
 
-export function DeltaChip({ metric, unit, tone, pct = false }: { metric: ProjMetric; unit: string; tone: Tone; pct?: boolean }) {
-  const value = pct && metric.pctChange != null ? `${signedInt(metric.pctChange)} %` : `${signed(metric.delta)}${unit}`;
+export function DeltaChip({ metric, unit, tone, lang, pct = false }: { metric: ProjMetric; unit: string; tone: Tone; lang: string; pct?: boolean }) {
+  const value = pct && metric.pctChange != null ? `${signedInt(lang, metric.pctChange)} %` : `${signed(lang, metric.delta)}${unit}`;
   const color = metric.delta === 0 ? "var(--color-m-neutral)" : toneColor[tone];
   return (
     <span className="tnum inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold" style={{ color, background: `color-mix(in srgb, ${color} 14%, transparent)` }}>
@@ -75,33 +91,36 @@ export interface ChangeCardProps {
   tone: Tone;
   models: number;
   pct?: boolean;
-  /** How to render the baseline/future numbers (default one decimal). */
-  format?: (v: number) => string;
+  /** How to render the baseline/future numbers (default one decimal).
+   *  Nimmt die SPRACHE als ersten Parameter — die Vorgabe `num1` und die beiden Varianten
+   *  aus climate-change-content (`round`, `oneDp`) teilen dieselbe Signatur. */
+  format?: (lang: string, v: number) => string;
+  lang: string;
   d?: ClimateChangeDict;
 }
 
 /** A single indicator's baseline → future story: the two period values, the change
  *  chip, the model-spread range, and the ensemble-agreement meter. */
-export function ChangeCard({ label, sub, metric, unit, tone, models, pct = false, format = num1, d = EN_DICT }: ChangeCardProps) {
+export function ChangeCard({ label, sub, metric, unit, tone, models, lang, pct = false, format = num1, d = EN_DICT }: ChangeCardProps) {
   return (
     <div className="inset-surface flex flex-col rounded-2xl p-4">
       <div className="flex items-baseline justify-between gap-2">
         <span className="text-xs font-semibold text-ink-soft">{label}</span>
-        <DeltaChip metric={metric} unit={unit} tone={tone} pct={pct} />
+        <DeltaChip metric={metric} unit={unit} tone={tone} lang={lang} pct={pct} />
       </div>
       <div dir="ltr" className="mt-2 flex items-baseline gap-1.5">
-        <span className="tnum text-lg font-semibold text-ink-soft">{format(metric.baseline)}{unit}</span>
+        <span className="tnum text-lg font-semibold text-ink-soft">{format(lang, metric.baseline)}{unit}</span>
         <span className="text-ink-dim" aria-hidden>→</span>
-        <span className="tnum text-2xl font-bold text-ink">{format(metric.future)}{unit}</span>
+        <span className="tnum text-2xl font-bold text-ink">{format(lang, metric.future)}{unit}</span>
       </div>
       <p className="mt-0.5 text-[11px] text-ink-soft">{sub}</p>
       <div className="mt-3 flex items-center justify-between gap-2 border-t border-white/5 pt-2">
         {!pct ? (
           <span className="tnum text-[10px] text-ink-dim">
-            {fmt(d.ui.modelsRange, { low: `${signed(metric.deltaLow)}${unit}`, high: `${signed(metric.deltaHigh)}${unit}` })}
+            {fmt(d.ui.modelsRange, { low: `${signed(lang, metric.deltaLow)}${unit}`, high: `${signed(lang, metric.deltaHigh)}${unit}` }, lang)}
           </span>
         ) : (
-          <span className="text-[10px] text-ink-dim">{fmt(d.ui.baselineTag, { value: `${metric.baseline}${unit}` })}</span>
+          <span className="text-[10px] text-ink-dim">{fmt(d.ui.baselineTag, { value: `${num1(lang, metric.baseline)}${unit}` }, lang)}</span>
         )}
         <AgreementMeter agreement={metric.agreement} models={models} d={d} />
       </div>
@@ -113,7 +132,7 @@ export function ChangeCard({ label, sub, metric, unit, tone, models, pct = false
 
 /** The iconic "warming stripes": one vertical band per year, coloured by that year's
  *  temperature anomaly against the baseline mean. Pure SVG, fully server-rendered. */
-export function WarmingStripes({ trajectory, baselineMean, height = 56 }: { trajectory: Array<{ year: number; temp: number }>; baselineMean: number; height?: number }) {
+export function WarmingStripes({ trajectory, baselineMean, lang, height = 56 }: { trajectory: Array<{ year: number; temp: number }>; baselineMean: number; lang: string; height?: number }) {
   if (!trajectory.length) return null;
   const first = trajectory[0].year;
   const last = trajectory[trajectory.length - 1].year;
@@ -128,7 +147,7 @@ export function WarmingStripes({ trajectory, baselineMean, height = 56 }: { traj
     return {
       xPct: ((d.year - first + 0.5) / (span + 1)) * 100,
       accent,
-      content: { label: String(d.year), value: `${num1(d.temp)} °C`, delta: `${signed(anom)}°`, deltaColor: accent, accent },
+      content: { label: String(d.year), value: `${num1(lang, d.temp)} °C`, delta: `${signed(lang, anom)}°`, deltaColor: accent, accent },
     };
   });
   return (
@@ -151,12 +170,14 @@ export function TrajectoryChart({
   trajectory,
   baselineMean,
   futureMean,
+  lang,
   height = 220,
   d = EN_DICT,
 }: {
   trajectory: Array<{ year: number; temp: number }>;
   baselineMean: number;
   futureMean: number;
+  lang: string;
   height?: number;
   d?: ClimateChangeDict;
 }) {
@@ -190,12 +211,12 @@ export function TrajectoryChart({
       xPct: (sx(dp.year) / w) * 100,
       yPct: (sy(dp.temp) / height) * 100,
       accent,
-      content: { label: String(dp.year), value: `${num1(dp.temp)} °C`, accent },
+      content: { label: String(dp.year), value: `${num1(lang, dp.temp)} °C`, accent },
     };
   });
 
   return (
-    <ScrubOverlay cols={cols} ariaLabel={fmt(d.ui.trajektorieAria, { from: x0, to: x1, a: baselineMean.toFixed(1), b: futureMean.toFixed(1) })}>
+    <ScrubOverlay cols={cols} ariaLabel={fmt(d.ui.trajektorieAria, { from: x0, to: x1, a: num1(lang, baselineMean), b: num1(lang, futureMean) }, lang)}>
     <svg viewBox={`0 0 ${w} ${height}`} className="w-full" aria-hidden="true">
       {/* baseline & future reference bands */}
       <line x1={padL} x2={w - padR} y1={sy(baselineMean)} y2={sy(baselineMean)} stroke="var(--color-cold)" strokeWidth={1} strokeDasharray="4 4" opacity={0.7} />
@@ -242,7 +263,7 @@ export function seasonLabels(lang: string): Record<Season, string> {
 }
 
 /** Horizontal bars of per-season warming (°C) — a compact "when does the warming land". */
-export function SeasonWarmingBars({ seasons, labels }: { seasons: SeasonChange[]; labels: Record<Season, string> }) {
+export function SeasonWarmingBars({ seasons, labels, lang }: { seasons: SeasonChange[]; labels: Record<Season, string>; lang: string }) {
   const maxDelta = Math.max(0.1, ...seasons.map((s) => Math.abs(s.tempDelta)));
   return (
     <div className="space-y-2">
@@ -251,15 +272,15 @@ export function SeasonWarmingBars({ seasons, labels }: { seasons: SeasonChange[]
           <span className="w-16 shrink-0 text-[11px] text-ink-dim">{labels[s.season]}</span>
           <HoverTip
             className="relative h-5 flex-1 overflow-hidden rounded bg-veil"
-            ariaLabel={`${labels[s.season]} ${signed(s.tempDelta)}°`}
-            tip={{ label: labels[s.season], value: `${signed(s.tempDelta)} °C`, accent: anomalyColor(s.tempDelta) }}
+            ariaLabel={`${labels[s.season]} ${signed(lang, s.tempDelta)}°`}
+            tip={{ label: labels[s.season], value: `${signed(lang, s.tempDelta)} °C`, accent: anomalyColor(s.tempDelta) }}
           >
             <div
               className="absolute inset-y-0 start-0 rounded"
               style={{ width: `${(Math.abs(s.tempDelta) / maxDelta) * 100}%`, background: anomalyColor(s.tempDelta) }}
             />
           </HoverTip>
-          <span className="tnum w-12 shrink-0 text-end text-xs font-semibold text-ink">{signed(s.tempDelta)}°</span>
+          <span className="tnum w-12 shrink-0 text-end text-xs font-semibold text-ink">{signed(lang, s.tempDelta)}°</span>
         </div>
       ))}
     </div>
@@ -270,7 +291,7 @@ export function SeasonWarmingBars({ seasons, labels }: { seasons: SeasonChange[]
 
 /** Horizontal bar spanning the model range (deltaLow…deltaHigh) with the ensemble-mean
  *  marker — a compact "how much do the models disagree" visual for the deep pages. */
-export function ModelRangeBar({ metric, unit, d = EN_DICT }: { metric: ProjMetric; unit: string; d?: ClimateChangeDict }) {
+export function ModelRangeBar({ metric, unit, lang, d = EN_DICT }: { metric: ProjMetric; unit: string; lang: string; d?: ClimateChangeDict }) {
   const lo = Math.min(metric.deltaLow, 0);
   const hi = Math.max(metric.deltaHigh, 0);
   const span = Math.max(0.001, hi - lo);
@@ -279,10 +300,10 @@ export function ModelRangeBar({ metric, unit, d = EN_DICT }: { metric: ProjMetri
     <div dir="ltr">
       <HoverTip
         className="relative h-6 rounded-full bg-veil"
-        ariaLabel={fmt(d.ui.modelAgreeMeanLabel, { value: `${signed(metric.delta)}${unit}` })}
+        ariaLabel={fmt(d.ui.modelAgreeMeanLabel, { value: `${signed(lang, metric.delta)}${unit}` }, lang)}
         tip={{
-          value: fmt(d.ui.modelAgreeMeanLabel, { value: `${signed(metric.delta)}${unit}` }),
-          sub: fmt(d.ui.modelsRange, { low: `${signed(metric.deltaLow)}${unit}`, high: `${signed(metric.deltaHigh)}${unit}` }),
+          value: fmt(d.ui.modelAgreeMeanLabel, { value: `${signed(lang, metric.delta)}${unit}` }, lang),
+          sub: fmt(d.ui.modelsRange, { low: `${signed(lang, metric.deltaLow)}${unit}`, high: `${signed(lang, metric.deltaHigh)}${unit}` }, lang),
           accent: "var(--color-hot)",
         }}
       >
@@ -299,9 +320,9 @@ export function ModelRangeBar({ metric, unit, d = EN_DICT }: { metric: ProjMetri
         </div>
       </HoverTip>
       <div className="mt-1 flex justify-between text-[10px] text-ink-dim">
-        <span className="tnum">{signed(metric.deltaLow)}{unit}</span>
-        <span className="tnum font-semibold text-ink-soft">{fmt(d.ui.modelAgreeMeanLabel, { value: `${signed(metric.delta)}${unit}` })}</span>
-        <span className="tnum">{signed(metric.deltaHigh)}{unit}</span>
+        <span className="tnum">{signed(lang, metric.deltaLow)}{unit}</span>
+        <span className="tnum font-semibold text-ink-soft">{fmt(d.ui.modelAgreeMeanLabel, { value: `${signed(lang, metric.delta)}${unit}` }, lang)}</span>
+        <span className="tnum">{signed(lang, metric.deltaHigh)}{unit}</span>
       </div>
     </div>
   );

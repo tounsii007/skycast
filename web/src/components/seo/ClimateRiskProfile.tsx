@@ -18,6 +18,7 @@ import { METRIC_GROUPS, fmtMetric, riskColor, senseBadgeClass, senseLabel, strip
 import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript, viewPagePath } from "@/lib/seo/jsonld";
 import { dsVars } from "@/lib/seo/dataset-variables";
 import { BCP47, type PageLang } from "@/lib/seo/i18n-seo";
+import { fmtNum } from "@/lib/units";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { tstr } from "@/lib/i18n-server";
 import { FaqList } from "@/components/seo/FaqList";
@@ -32,7 +33,16 @@ import { placeLabels } from "@/lib/seo/ld-place-labels";
 import { listJoin, paren } from "@/lib/i18n-punctuation";
 import { forecastConfidenceCopy } from "@/lib/weather/forecast-confidence-copy";
 
-const signed = (n: number, digits = 0) => `${n >= 0 ? "+" : "−"}${Math.abs(n).toFixed(digits)}`;
+// DAS DEZIMALTRENNZEICHEN GEHOERT DER SPRACHE. Beide Helfer schrieben bis v1.36.42 immer
+// einen Punkt — "+1.8 °C" im Aufmacher, "10.4 °C" im Streifen-Tooltip und in der
+// sr-only-Tabelle, und ueber `climateRiskFaqs` auch im FAQPage-Markup. Das Vorzeichen bleibt
+// handgesetzt (typografisches Minus U+2212, das Intl nicht ueberall so liefert); lokalisiert
+// wird nur der ABSOLUTE Wert. `lang` steht vorn und ist Pflicht, damit der Compiler jede
+// Aufrufstelle anmahnt statt eine still auf Englisch zu lassen.
+const oneDp = (lang: string, v: number) =>
+  fmtNum(v, inLang(lang), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const signed = (lang: string, n: number, digits = 0) =>
+  `${n >= 0 ? "+" : "−"}${fmtNum(Math.abs(n), inLang(lang), { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
 const inLang = (lang: string) => (BCP47 as Record<string, string>)[lang] ?? lang ?? "en";
 
 /** "Hot days sharply up" — label and trend word, glued the way the page language glues them. */
@@ -71,7 +81,7 @@ export function climateRiskFaqs(city: City, brief: ClimateRiskBrief, lang: strin
   const trop = byKey.get("tropicalNights");
   const cooling = byKey.get("cooling");
   const model = modelPhrase(t, brief);
-  const base = { city: localizedCity(city.name, lang, city.countryCode), warming: signed(brief.warming, 1), b1: brief.baselinePeriod.start, b2: brief.baselinePeriod.end, f1: brief.futurePeriod.start, f2: brief.futurePeriod.end, model };
+  const base = { city: localizedCity(city.name, lang, city.countryCode), warming: signed(lang, brief.warming, 1), b1: brief.baselinePeriod.start, b2: brief.baselinePeriod.end, f1: brief.futurePeriod.start, f2: brief.futurePeriod.end, model };
   return [
     { q: fillCr(t.faqWarmQ, base), a: fillCr(t.faqWarmA, base) },
     ...(heat ? [{ q: fillCr(t.faqHeatQ, base), a: fillCr(t.faqHeatA, { ...base, base: fmtMetric("heat", heat.baseline, lang), fut: fmtMetric("heat", heat.future, lang), word: t.trend[heat.trend].word }) }] : []),
@@ -139,7 +149,7 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
     // against all fifteen metric labels and all nine trend words.
     .map((m) => moverPhrase(t.metrics[m.key].label, t.trend[m.trend].word, lang));
   const summary =
-    fillCr(t.summaryLead, { city: cityLoc, country, warming: signed(warming, 1), b1: brief.baselinePeriod.start, b2: brief.baselinePeriod.end, f1: brief.futurePeriod.start, f2: brief.futurePeriod.end, model: modelPhrase(t, brief) }) +
+    fillCr(t.summaryLead, { city: cityLoc, country, warming: signed(lang, warming, 1), b1: brief.baselinePeriod.start, b2: brief.baselinePeriod.end, f1: brief.futurePeriod.start, f2: brief.futurePeriod.end, model: modelPhrase(t, brief) }) +
     (movers.length ? fillCr(t.summaryShifts, { movers: listJoin(movers, lang) }) : "");
 
   // Dynamic assessment: a data-driven synthesis that names the sharpest RISING hazards and any
@@ -366,8 +376,8 @@ function WarmingHero({ brief, t, lang, nAdverse, nBenign, cityName }: { brief: C
                 accent: c,
                 content: {
                   label: String(s.year),
-                  value: `${s.temp.toFixed(1)} °C`,
-                  delta: `${signed(anomaly, 1)} °C`,
+                  value: `${oneDp(lang, s.temp)} °C`,
+                  delta: `${signed(lang, anomaly, 1)} °C`,
                   deltaColor: c,
                   accent: c,
                 },
@@ -399,8 +409,8 @@ function WarmingHero({ brief, t, lang, nAdverse, nBenign, cityName }: { brief: C
               {stripes.map((s) => (
                 <tr key={s.year}>
                   <th scope="row">{s.year}</th>
-                  <td>{s.temp.toFixed(1)} °C</td>
-                  <td>{signed(s.temp - baseMean, 1)} °C</td>
+                  <td>{oneDp(lang, s.temp)} °C</td>
+                  <td>{signed(lang, s.temp - baseMean, 1)} °C</td>
                 </tr>
               ))}
             </tbody>
@@ -411,7 +421,7 @@ function WarmingHero({ brief, t, lang, nAdverse, nBenign, cityName }: { brief: C
         <div>
           <div className="text-xs font-semibold text-ink-soft">{fillCr(t.heroEyebrow, { year: brief.futurePeriod.end + 1 })}</div>
           <div className="tnum mt-1 text-4xl font-bold tracking-tight" style={{ color: meanTemp ? riskColor(meanTemp) : "#e2593d" }}>
-            {signed(brief.warming, 1)} °C
+            {signed(lang, brief.warming, 1)} °C
           </div>
           <div className="mt-1 text-xs text-ink-soft">
             {fillCr(t.heroSub, { b1: brief.baselinePeriod.start, b2: brief.baselinePeriod.end, f1: brief.futurePeriod.start, f2: brief.futurePeriod.end })}
@@ -468,7 +478,7 @@ function MetricCard({ m, t, lang, nModels }: { m: RiskMetric; t: CrStrings; lang
         <span className="tnum text-lg font-bold text-ink" style={{ color }}>{fmtMetric(m.key, m.future, lang)}</span>
         <span className="text-[11px] text-ink-dim">{fillCr(t.fromLabel, { v: fmtMetric(m.key, m.baseline, lang) })}</span>
         {m.deltaPct != null && Math.abs(m.deltaPct) >= 1 && (
-          <span className="tnum ms-auto text-[11px] font-medium" style={{ color }}>{signed(m.deltaPct, 0)}%</span>
+          <span className="tnum ms-auto text-[11px] font-medium" style={{ color }}>{signed(lang, m.deltaPct, 0)}%</span>
         )}
       </div>
 
@@ -479,7 +489,7 @@ function MetricCard({ m, t, lang, nModels }: { m: RiskMetric; t: CrStrings; lang
           label: t.metrics[m.key].label,
           value: `${fmtMetric(m.key, m.baseline, lang)} → ${fmtMetric(m.key, m.future, lang)}`,
           sub: phrase,
-          delta: m.deltaPct != null && Math.abs(m.deltaPct) >= 1 ? `${signed(m.deltaPct, 0)}%` : undefined,
+          delta: m.deltaPct != null && Math.abs(m.deltaPct) >= 1 ? `${signed(lang, m.deltaPct, 0)}%` : undefined,
           deltaColor: color,
           accent: color,
         }}
