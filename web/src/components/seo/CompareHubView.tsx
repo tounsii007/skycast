@@ -7,16 +7,18 @@ import { ViewTitle } from "@/components/shell/ViewTitle";
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { CalendarCheck, CalendarDays, CloudRain, Droplets, Sun, Thermometer, type LucideIcon } from "lucide-react";
+import { ArrowLeftRight, CalendarCheck, CalendarDays, CloudRain, Droplets, Sun, Thermometer, type LucideIcon } from "lucide-react";
 import { HoverArrow } from "@/components/ui/HoverArrow";
 import { useLocale } from "@/lib/i18n";
 import { localePath } from "@/lib/seo-url";
 import { useLocation, PLACE_KEY } from "@/lib/location-context";
 import { localizedCity } from "@/lib/place-i18n";
 import { slugify, countrySlugFromCode } from "@/lib/slug";
+import { stableHash } from "@/lib/seo/stable-hash";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { seoDict, type PageLang } from "@/lib/seo/i18n-seo";
 import { COMPARE_GROUPS } from "@/lib/seo/compare-showcase";
+import { Flag } from "@/components/ui/Flag";
 import { Breadcrumb } from "@/components/seo/Breadcrumb";
 import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
 import type { GeoPlace } from "@/lib/types";
@@ -69,7 +71,15 @@ export function CompareHubView({ lang }: { lang?: string } = {}) {
     } catch { /* use context */ }
     const mine = tokenFor(p.name, p.countryCode);
     const pool = EURO_CAPITALS.filter(([n, cc]) => tokenFor(n, cc) !== mine);
-    const [cn, cc] = pool[Math.floor(pool.length / 2)] ?? ["Paris", "FR"];
+    // Der Partner haengt am eigenen Ort, nicht an der Mitte der Liste.
+    //
+    // Hier stand `pool[Math.floor(pool.length / 2)]` — eine feste Stelle in einer festen Liste,
+    // also fuer JEDEN Besucher dieselbe Stadt (Lissabon, bzw. Amsterdam fuer die ersten fuenf der
+    // Liste selbst). Der Knopf verspricht „vergleiche deine Stadt mit einem beliebten Reiseziel"
+    // und lieferte zehntausendfach dasselbe Ziel. Ein stabiler Streuwert ueber den eigenen Ort
+    // streut die Ziele ueber die ganze Liste und bleibt fuer denselben Ort derselbe — die
+    // entstehende URL ist teilbar und der Zurueck-Knopf fuehrt dorthin, wo man war.
+    const [cn, cc] = pool[stableHash(mine) % pool.length] ?? ["Paris", "FR"];
     // Both sides must be non-empty — a name that slugifies to nothing (non-Latin script) would
     // otherwise build "/weather-compare/-vs-…", which the server refuses. `mine` already falls
     // back to London below; the partner needs the same net.
@@ -90,12 +100,30 @@ export function CompareHubView({ lang }: { lang?: string } = {}) {
       {/* Derselbe Kopf wie jede Ansicht (ViewTitle: Menue-Symbol + h1, die h1 zuerst im DOM), 22.09.2026. */}
       <ViewTitle view="compare" title={t("cmp.h1")} summary={t("cmp.intro")} />
 
-      <section className="grid gap-3 rounded-3xl glass p-4 sm:grid-cols-[1fr_1fr_auto]" aria-label={t("cmp.h1")}>
+      {/* Das Werkzeug der Seite. Zwischen den beiden Feldern steht derselbe Tauschknopf wie auf
+          der Vergleichsseite selbst — wer die Reihenfolge aendern will, soll nicht zweimal suchen
+          muessen —, und der Vergleichsknopf traegt einen Pfeil, weil er die Seite verlaesst.
+          `relative z-20`: die Suchliste der Felder ist `absolute z-40`, und dieser z-Index zaehlt
+          nur INNERHALB des Stapelkontexts dieser Karte; ohne das Anheben verdeckt die naechste
+          Karte die Treffer, die ueber den unteren Rand hinausragen (vgl. CompareView). */}
+      <section className="relative z-20 grid gap-3 rounded-3xl glass p-4 sm:grid-cols-[1fr_auto_1fr_auto]" aria-label={t("cmp.h1")}>
         <CityPicker label={first ? localizedCity(first.name, code, first.countryCode) : statusCopy(code).choosePlace + " · 1"} flagCode={first?.countryCode} onSelect={setFirst} />
+        <button
+          type="button"
+          onClick={() => { const f = first; setFirst(second); setSecond(f); }}
+          disabled={!first && !second}
+          aria-label={`${first ? localizedCity(first.name, code, first.countryCode) : "1"} ⇄ ${second ? localizedCity(second.name, code, second.countryCode) : "2"}`}
+          className="group mx-auto grid size-9 shrink-0 cursor-pointer select-none place-items-center self-center rounded-full bg-veil text-ink-dim outline-none transition hover:bg-veil-strong hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/60 active:scale-90 disabled:pointer-events-none disabled:opacity-40"
+        >
+          <ArrowLeftRight className="size-4 transition-transform duration-300 group-hover:rotate-180" aria-hidden="true" />
+        </button>
         <CityPicker label={second ? localizedCity(second.name, code, second.countryCode) : statusCopy(code).choosePlace + " · 2"} flagCode={second?.countryCode} onSelect={setSecond} />
-        <button type="button" disabled={!first || !second || first.id === second.id} className="min-h-11 rounded-xl bg-brand px-4 text-on-brand disabled:opacity-50" onClick={() => {
+        <button type="button" disabled={!first || !second || first.id === second.id} className="group inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-brand px-4 font-medium text-on-brand transition hover:brightness-110 disabled:opacity-50 disabled:hover:brightness-100" onClick={() => {
           if (first && second) router.push(localePath(`/weather-compare/${tokenFor(first.name, first.countryCode)}-vs-${tokenFor(second.name, second.countryCode)}`, code));
-        }}>{t("cmp.crumb")}</button>
+        }}>
+          {t("cmp.crumb")}
+          <HoverArrow className="hover-arrow" />
+        </button>
       </section>
 
       {/* Compare-your-location CTA */}
@@ -147,16 +175,23 @@ export function CompareHubView({ lang }: { lang?: string } = {}) {
         {COMPARE_GROUPS.map((g) => (
           <ExploreGroup key={g.key} label={t(CAT_LABEL[g.key])} raw>
             <SuggestRow className="flex flex-wrap gap-2">
-              {g.pairs.map((p) => (
-                <Link key={p.slug} href={localePath(`/weather-compare/${p.slug}`, code)} className="group chip-icon">
-                  {/* Two arguments is safe here because COMPARE_GROUPS is curated to major,
-                      unambiguous cities (compare-showcase.ts says so in its header). Without a
-                      country, localizedCity applies an exonym even when EXONYM_CC binds it to
-                      another country — so a pair naming a city that exists twice needs its cc. */}
-                  {localizedCity(p.a, code)} <span className="text-ink-dim">vs</span> {localizedCity(p.b, code)}
-                  <HoverArrow className="hover-arrow" />
-                </Link>
-              ))}
+              {g.pairs.map((p) => {
+                // Die Flagge steht nur, wo sie zwei LAENDER unterscheidet. „Berlin vs Muenchen"
+                // zweimal dieselbe Fahne voranzustellen ist kein Hinweis, sondern Geraeusch —
+                // dieselbe Regel wie bei den Nachbarstraenden (v1.36.30). Damit traegt die Reihe
+                // nebenbei die Auskunft, die ihre Ueberschrift behauptet: die Staedteduelle sind
+                // inlaendisch, die Hauptstaedte stehen gegeneinander ueber Grenzen.
+                const cross = p.aCc !== p.bCc;
+                return (
+                  <Link key={p.slug} href={localePath(`/weather-compare/${p.slug}`, code)} className="group chip-icon">
+                    {cross && <Flag code={p.aCc} className="text-sm" />}
+                    {localizedCity(p.a, code, p.aCc)} <span className="text-ink-dim">vs</span>
+                    {cross && <Flag code={p.bCc} className="text-sm" />}
+                    {localizedCity(p.b, code, p.bCc)}
+                    <HoverArrow className="hover-arrow" />
+                  </Link>
+                );
+              })}
             </SuggestRow>
           </ExploreGroup>
         ))}

@@ -87,7 +87,9 @@ function inComment(text: string, at: number): boolean {
  *
  * `geo-query-alias`  — free search text, no country exists; the aliases only WIDEN the query.
  * `SeoFooter`        — three curated pools; every name is bound to the country it names.
- * `CompareHubView`   — COMPARE_GROUPS, curated to major unambiguous cities.
+ * `CompareHubView`   — ERLEDIGT 03.10.2026: COMPARE_GROUPS traegt jetzt `aCc`/`bCc`, die Ansicht
+ *                      reicht sie durch. Die Begruendung war „kuratiert genug", und das ist keine
+ *                      Eigenschaft, die ein Eintrag in dieser Liste pruefen kann.
  * `EventView`        — host rows span countries. The 2026 World Cup lists Mexico City and Toronto
  *                      under an event whose countryCode is US; passing it would SUPPRESS those
  *                      exonyms. EventLoc has no country of its own, so two arguments is right.
@@ -95,7 +97,6 @@ function inComment(text: string, at: number): boolean {
 const NO_COUNTRY_BY_DESIGN: Record<string, number> = {
   "lib/geo-query-alias.ts": 1,
   "components/seo/SeoFooter.tsx": 4,
-  "components/seo/CompareHubView.tsx": 2,
   "components/seo/EventView.tsx": 1,
 };
 

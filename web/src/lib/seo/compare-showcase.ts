@@ -6,44 +6,54 @@ export interface CmpPair {
   a: string;
   b: string;
   slug: string;
+  /** ISO-3166 alpha-2 der beiden Orte.
+   *
+   *  Zwei Gruende, warum das nicht optional ist. Erstens braucht `localizedCity` den Laendercode,
+   *  sonst greift ein Exonym auch dort, wo EXONYM_CC es an ein anderes Land bindet — die Liste
+   *  war bisher „kuratiert genug", dass es gutging, und genau diese Begruendung stand als
+   *  Kommentar in der Hub-Ansicht. Zweitens sagt der VERGLEICH der beiden Codes etwas: ein
+   *  Staedteduell im selben Land ist eine andere Frage als zwei Hauptstaedte, und die Flagge
+   *  steht deshalb nur dort, wo sie zwei verschiedene Laender unterscheidet. */
+  aCc: string;
+  bCc: string;
 }
 
 export const COMPARE_GROUPS: Array<{ key: "rivals" | "holiday" | "capitals"; pairs: CmpPair[] }> = [
   {
     key: "rivals",
     pairs: [
-      { a: "Berlin", b: "Munich", slug: "berlin-vs-munich" },
-      { a: "Barcelona", b: "Madrid", slug: "barcelona-vs-madrid" },
-      { a: "Milan", b: "Rome", slug: "milan-vs-rome" },
-      { a: "Los Angeles", b: "New York", slug: "los-angeles-vs-new-york-city" },
-      { a: "Kyoto", b: "Tokyo", slug: "kyoto-vs-tokyo" },
-      { a: "Melbourne", b: "Sydney", slug: "melbourne-vs-sydney" },
-      { a: "Lyon", b: "Marseille", slug: "lyon-vs-marseille" },
-      { a: "London", b: "Manchester", slug: "london-vs-manchester" },
+      { a: "Berlin", b: "Munich", slug: "berlin-vs-munich", aCc: "DE", bCc: "DE" },
+      { a: "Barcelona", b: "Madrid", slug: "barcelona-vs-madrid", aCc: "ES", bCc: "ES" },
+      { a: "Milan", b: "Rome", slug: "milan-vs-rome", aCc: "IT", bCc: "IT" },
+      { a: "Los Angeles", b: "New York", slug: "los-angeles-vs-new-york-city", aCc: "US", bCc: "US" },
+      { a: "Kyoto", b: "Tokyo", slug: "kyoto-vs-tokyo", aCc: "JP", bCc: "JP" },
+      { a: "Melbourne", b: "Sydney", slug: "melbourne-vs-sydney", aCc: "AU", bCc: "AU" },
+      { a: "Lyon", b: "Marseille", slug: "lyon-vs-marseille", aCc: "FR", bCc: "FR" },
+      { a: "London", b: "Manchester", slug: "london-vs-manchester", aCc: "GB", bCc: "GB" },
     ],
   },
   {
     key: "holiday",
     pairs: [
-      { a: "Antalya", b: "Dubai", slug: "antalya-vs-dubai" },
-      { a: "Cancún", b: "Miami", slug: "cancun-vs-miami" },
-      { a: "Dubai", b: "Singapore", slug: "dubai-vs-singapore" },
-      { a: "Bangkok", b: "Phuket", slug: "bangkok-vs-phuket" },
-      { a: "Barcelona", b: "Nice", slug: "barcelona-vs-nice" },
-      { a: "Málaga", b: "Palma", slug: "malaga-vs-palma" },
+      { a: "Antalya", b: "Dubai", slug: "antalya-vs-dubai", aCc: "TR", bCc: "AE" },
+      { a: "Cancún", b: "Miami", slug: "cancun-vs-miami", aCc: "MX", bCc: "US" },
+      { a: "Dubai", b: "Singapore", slug: "dubai-vs-singapore", aCc: "AE", bCc: "SG" },
+      { a: "Bangkok", b: "Phuket", slug: "bangkok-vs-phuket", aCc: "TH", bCc: "TH" },
+      { a: "Barcelona", b: "Nice", slug: "barcelona-vs-nice", aCc: "ES", bCc: "FR" },
+      { a: "Málaga", b: "Palma", slug: "malaga-vs-palma", aCc: "ES", bCc: "ES" },
     ],
   },
   {
     key: "capitals",
     pairs: [
-      { a: "London", b: "Paris", slug: "london-vs-paris" },
-      { a: "Athens", b: "Rome", slug: "athens-vs-rome" },
-      { a: "Lisbon", b: "Madrid", slug: "lisbon-vs-madrid" },
-      { a: "Amsterdam", b: "Berlin", slug: "amsterdam-vs-berlin" },
-      { a: "Prague", b: "Vienna", slug: "prague-vs-vienna" },
-      { a: "Copenhagen", b: "Stockholm", slug: "copenhagen-vs-stockholm" },
-      { a: "Dublin", b: "London", slug: "dublin-vs-london" },
-      { a: "New York", b: "Tokyo", slug: "new-york-city-vs-tokyo" },
+      { a: "London", b: "Paris", slug: "london-vs-paris", aCc: "GB", bCc: "FR" },
+      { a: "Athens", b: "Rome", slug: "athens-vs-rome", aCc: "GR", bCc: "IT" },
+      { a: "Lisbon", b: "Madrid", slug: "lisbon-vs-madrid", aCc: "PT", bCc: "ES" },
+      { a: "Amsterdam", b: "Berlin", slug: "amsterdam-vs-berlin", aCc: "NL", bCc: "DE" },
+      { a: "Prague", b: "Vienna", slug: "prague-vs-vienna", aCc: "CZ", bCc: "AT" },
+      { a: "Copenhagen", b: "Stockholm", slug: "copenhagen-vs-stockholm", aCc: "DK", bCc: "SE" },
+      { a: "Dublin", b: "London", slug: "dublin-vs-london", aCc: "IE", bCc: "GB" },
+      { a: "New York", b: "Tokyo", slug: "new-york-city-vs-tokyo", aCc: "US", bCc: "JP" },
     ],
   },
 ];
