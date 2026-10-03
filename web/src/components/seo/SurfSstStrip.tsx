@@ -11,7 +11,16 @@ export function SurfSstStrip({ monthly, minM, maxM, bcp, ariaLabel }: { monthly:
   const narrow = (m: number) => dtf(bcp, { month: "narrow" }).format(new Date(2020, m, 1));
   return (
     <div role="img" aria-label={ariaLabel}>
-      <div className="flex items-end gap-1" style={{ height: 72 }}>
+      {/* KEIN `items-end` auf der Zeile.
+          Mit `align-items: flex-end` werden die Spalten nicht gestreckt — sie sind dann nur so
+          hoch wie ihr Inhalt (gemessen am 03.10.2026 auf /de/surf-spots/nazare: 19 px, also
+          genau die Zahl darueber). Die prozentuale Hoehe der Balken hat damit keine
+          Bezugsgroesse mehr und faellt auf 0: das Diagramm zeichnete GAR NICHTS, waehrend die
+          Monatszahlen und die Monatsbuchstaben weiter dastanden. Die Karte sah aus wie eine
+          Zahlenreihe, und niemand vermisst ein Diagramm, das er nie gesehen hat.
+          Gestreckt (die Vorgabe) fuellt jede Spalte die 72 px, und ihr eigenes `justify-end`
+          setzt Zahl und Balken weiterhin an den unteren Rand. */}
+      <div className="flex gap-1" style={{ height: 72 }}>
         {monthly.map((t, i) => {
           const warmth = Math.max(0, Math.min(1, (t - minM) / (maxM - minM || 1)));
           const h = Math.max(8, ((t - lo) / span) * 100);

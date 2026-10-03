@@ -53,4 +53,38 @@ describe("AnimatedBars inline unit", () => {
     const { container } = render(<AnimatedBars bars={mk(12)} tipUnit="µg/m³" />);
     expect(container.querySelectorAll("span span").length).toBe(0);
   });
+
+  // Der Ruhezustand: jeder Wert null. Das ist kein Diagramm, sondern eine Lage — eine Skiseite
+  // im Sommer, ein Monat ohne Niederschlag. In voller Hoehe gezeichnet sind das sieben leere
+  // graue Kaesten, die wie ein Ladefehler aussehen. Geprueft wird die SPUR (`bg-veil`), nicht
+  // die Balkenhoehe: die ist in jsdom ohnehin 0, auch wenn alles stimmt.
+  describe("Ruhezustand bei lauter Nullen", () => {
+    const nullen = (n: number) =>
+      Array.from({ length: n }, (_, i) => ({ label: `T${i}`, value: 0, color: "#09f" }));
+
+    it("laesst die Spuren weg", () => {
+      const { container } = render(<AnimatedBars bars={nullen(7)} unit=" cm" />);
+      expect(container.querySelectorAll(".bg-veil").length).toBe(0);
+    });
+
+    it("behaelt die Beschriftungen, damit die Zeitachse lesbar bleibt", () => {
+      const { container } = render(<AnimatedBars bars={nullen(7)} unit=" cm" />);
+      expect(container.textContent).toContain("T0");
+      expect(container.textContent).toContain("T6");
+    });
+
+    it("zeichnet die Spuren weiterhin, sobald EIN Wert ungleich null ist", () => {
+      const eins = [...nullen(6), { label: "T6", value: 3, color: "#09f" }];
+      const { container } = render(<AnimatedBars bars={eins} unit=" cm" />);
+      expect(container.querySelectorAll(".bg-veil").length).toBe(7);
+    });
+
+    it("bleibt bei einer leeren Reihe ohne Ruhezustand", () => {
+      // `every` auf einer leeren Liste ist true — ohne die Laengenpruefung waere eine Reihe
+      // ganz ohne Daten faelschlich ein „Ruhezustand" und nicht schlicht nichts.
+      const { container } = render(<AnimatedBars bars={[]} />);
+      expect(container.querySelectorAll(".bg-veil").length).toBe(0);
+      expect(container.textContent).toBe("");
+    });
+  });
 });
