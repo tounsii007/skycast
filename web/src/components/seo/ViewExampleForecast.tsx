@@ -9,6 +9,7 @@ import { fmtNum, fmtPercent, fmtTemp, speedUnit } from "@/lib/units";
 import { tstr } from "@/lib/i18n-server";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { BCP47, SEO_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
+import { dtf } from "@/lib/intl-cache";
 
 /**
  * Server-rendered example forecast for the geolocation-gated app views.
@@ -64,8 +65,14 @@ export async function ViewExampleForecast({
   // Wochentage in der Sprache der Seite. Hier stand fest "en", also las auch /ja und /ar
   // "Mon Tue Wed" — eine Tabelle, die in jeder Zelle uebersetzt ist, aber in der ersten Spalte
   // nicht, sieht kaputter aus als eine, die ganz englisch ist.
-  const dow = (iso: string) =>
-    new Date(`${iso}T00:00:00Z`).toLocaleDateString(tag, { weekday: "short", timeZone: "UTC" });
+  //
+  // Ueber `dtf`, nicht ueber `toLocaleDateString(tag, …)`: seit der Tag VARIABEL ist, umginge der
+  // direkte Aufruf `stableCalendarTag` — und dann stuenden auf /ar arabisch-indische Ziffern
+  // neben lateinischen und auf /fa der persische Kalender neben dem gregorianischen. Genau das
+  // misst locale-digit-policy.guard. Nebeneffekt des Helfers: der Formatierer wird
+  // zwischengespeichert und einmal statt je Zeile gebaut.
+  const dowFmt = dtf(tag, { weekday: "short", timeZone: "UTC" });
+  const dow = (iso: string) => dowFmt.format(new Date(`${iso}T00:00:00Z`));
 
   // ALLE Beschriftungen kommen aus Tabellen, die es in allen 34 Sprachen schon gibt — keine neue
   // abdeckungsgepruefte Zeichenkette. `cmp.condition` beschriftet dieselbe Spalte auf der
