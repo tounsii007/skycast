@@ -4329,3 +4329,14 @@ for (const [lang, m] of Object.entries(REGION_HUB_FAQ_LOCALES)) {
 for (const [lang, m] of Object.entries(RECORDS_NEWS_FAQ_LOCALES)) {
   LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
 }
+
+/**
+ * Die englische QUELLTABELLE dieser Datei, exportiert fuer die Abdeckungs-Waechter.
+ *
+ * Warum: ein Waechter, der die Sprachen UNTEREINANDER vergleicht, sieht einen Schluessel nicht,
+ * der in EN steht und in KEINER Sprache — alle 32 fehlen ihn dann einvernehmlich, der Test
+ * bleibt gruen, und die Seite rendert englisch. Genau so standen `summit.freshTotal` und
+ * `summit.snowiestDay` auf 32 Sprachen englisch im Wochenausblick jeder der 1.550 Gipfelseiten
+ * (gemessen 03.10.2026). Gegen die Quelle gemessen faellt das beim ersten Lauf auf.
+ */
+export const EN_PAGE_STRINGS: Readonly<Record<string, string>> = EN;
