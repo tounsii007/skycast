@@ -45,9 +45,19 @@ export interface ScoreContext {
 export type ActivityKey = "hiking" | "climbing" | "trailRunning" | "skiing" | "powder" | "photography" | "stargazing";
 
 export interface BestWindow {
-  /** Start/end ISO times of the best contiguous window (inclusive of the last hour). */
+  /**
+   * Anfang und ENDE des Fensters als Wanduhrzeit "HH:MM", das Ende EXKLUSIV.
+   *
+   * Vorher war `end` die Startstunde der letzten Stunde im Fenster. Ein Fenster von einer
+   * Stunde kam damit als "08:00–08:00" heraus — eine Spanne mit zwei gleichen Enden, gemessen
+   * am 03.10.2026 auf der Mont-Blanc-Seite — und ein Fenster von zwei Stunden als
+   * "11:00–12:00", was eine Stunde behauptet. Exklusiv gelesen stimmt beides: eine Stunde ab
+   * 08:00 ist "08:00–09:00".
+   */
   start: string;
   end: string;
+  /** Wie viele Stunden das Fenster umfasst. */
+  hours: number;
   /** Average score across the window (0–100, rounded). */
   score: number;
 }
@@ -61,6 +71,13 @@ export interface ActivityScore {
   best: BestWindow | null;
   /** Qualitative band: 0 poor · 1 fair · 2 moderate · 3 good · 4 excellent. */
   band: 0 | 1 | 2 | 3 | 4;
+  /**
+   * Die Groesse, die den Wert am staerksten drueckt — oder `null`, wenn keine es tut.
+   *
+   * Sie ist die Antwort, die der Seite fehlte: eine 5 von 100 war bisher "schlecht" und sonst
+   * nichts, obwohl das Produktmodell die Ursache kennt.
+   */
+  limiting: { key: FactorKey; factor: number } | null;
 }
 
 export interface HazardHour {
@@ -105,82 +122,110 @@ function wetness(h: ScoreHour): number {
 }
 
 // ── Per-hour activity factors (each 0..1) ────────────────────────────────────
-function hikingHour(h: ScoreHour): number {
+//
+// WARUM DIE FAKTOREN BENANNT SIND. Der Wert ist ein PRODUKT, also ist der kleinste Faktor genau
+// die Ursache: eine Bewertung von 5 von 100 entsteht nicht aus "ein bisschen alles", sondern aus
+// einer Groesse, die fast null ist. Vorher kannte die Seite nur das Ergebnis und konnte zu einer
+// 5 nichts weiter sagen als "schlecht" — und schrieb trotzdem ein "bestes Fenster" dazu.
+//
+// `k: null` heisst: zaehlt ins Produkt, wird aber NIE als Ursache genannt. Das sind die
+// Bonusfaktoren, die nach unten gedeckelt sind (das Panorama endet bei 0,78, die Hoehenlage beim
+// Sternehimmel bei 0,85) — sie koennen den Tag nicht ruinieren, also sind sie keine Ursache,
+// auch wenn sie rechnerisch der kleinste Posten sind.
+export type FactorKey = "cold" | "heat" | "wind" | "gust" | "rain" | "whiteout" | "thunder" | "snow" | "snowBase" | "freshSnow" | "cloud" | "humidity" | "moon";
+
+export interface Factor {
+  k: FactorKey | null;
+  v: number;
+}
+
+/** Auf welcher Seite des Wohlfuehlbandes die Temperatur liegt — zu kalt oder zu warm. */
+const tempSide = (x: number, plateauLow: number, plateauHigh: number): FactorKey => (x > plateauHigh ? "heat" : x < plateauLow ? "cold" : "cold");
+
+function hikingHour(h: ScoreHour): Factor[] {
   const app = num(h.apparentC, num(h.tempC, 10));
-  const fTemp = trap(app, -10, 5, 18, 30); // comfortable exertion band
-  const fWind = fall(num(h.windKmh, 0), 18, 60);
-  const fGust = fall(num(h.gustKmh, num(h.windKmh, 0)), 28, 80);
-  const fDry = 0.15 + 0.85 * (1 - wetness(h));
-  const fVis = trap(num(h.visibilityM, 20000), 200, 2000, 100000, 100001); // fog is dangerous underfoot
-  // Half the reward of a summit hike is the panorama — a hazy/socked-in day still scores, but less.
-  const fView = 0.78 + 0.22 * ramp(num(h.visibilityM, 20000), 4000, 25000);
-  const fThunder = isThunder(h.weatherCode) ? 0.08 : 1;
-  return fTemp * fWind * fGust * fDry * fVis * fView * fThunder;
+  const vis = num(h.visibilityM, 20000);
+  return [
+    { k: tempSide(app, 5, 18), v: trap(app, -10, 5, 18, 30) }, // comfortable exertion band
+    { k: "wind", v: fall(num(h.windKmh, 0), 18, 60) },
+    { k: "gust", v: fall(num(h.gustKmh, num(h.windKmh, 0)), 28, 80) },
+    { k: "rain", v: 0.15 + 0.85 * (1 - wetness(h)) },
+    { k: "whiteout", v: trap(vis, 200, 2000, 100000, 100001) }, // fog is dangerous underfoot
+    // Half the reward of a summit hike is the panorama — a hazy/socked-in day still scores, but less.
+    { k: null, v: 0.78 + 0.22 * ramp(vis, 4000, 25000) },
+    { k: "thunder", v: isThunder(h.weatherCode) ? 0.08 : 1 },
+  ];
 }
 
-function climbingHour(h: ScoreHour): number {
+function climbingHour(h: ScoreHour): Factor[] {
   const app = num(h.apparentC, num(h.tempC, 5));
-  const fTemp = trap(app, -22, -6, 14, 26); // alpinists tolerate cold better than heat
-  const fWind = fall(num(h.windKmh, 0), 12, 45); // wind is critical on exposed rock/ice
-  const fGust = fall(num(h.gustKmh, num(h.windKmh, 0)), 20, 60);
-  const fDry = 0.05 + 0.95 * (1 - wetness(h)); // wet/iced rock is a hard no
-  const fSnow = fall(num(h.snowfallCm, 0), 0.5, 6); // fresh snow → verglas, loaded slopes
-  const fVis = trap(num(h.visibilityM, 20000), 300, 3000, 100000, 100001);
-  // Rock friction: very humid air leaves damp, greasy holds even without rain — a climbing-specific
-  // sensitivity that keeps a muggy-but-dry day from scoring as a perfect one.
-  const fRock = 0.7 + 0.3 * fall(num(h.humidity, 60), 85, 100);
-  const fThunder = isThunder(h.weatherCode) ? 0.03 : 1;
-  return fTemp * fWind * fGust * fDry * fSnow * fVis * fRock * fThunder;
+  return [
+    { k: tempSide(app, -6, 14), v: trap(app, -22, -6, 14, 26) }, // alpinists tolerate cold better than heat
+    { k: "wind", v: fall(num(h.windKmh, 0), 12, 45) }, // wind is critical on exposed rock/ice
+    { k: "gust", v: fall(num(h.gustKmh, num(h.windKmh, 0)), 20, 60) },
+    { k: "rain", v: 0.05 + 0.95 * (1 - wetness(h)) }, // wet/iced rock is a hard no
+    { k: "snow", v: fall(num(h.snowfallCm, 0), 0.5, 6) }, // fresh snow -> verglas, loaded slopes
+    { k: "whiteout", v: trap(num(h.visibilityM, 20000), 300, 3000, 100000, 100001) },
+    // Rock friction: very humid air leaves damp, greasy holds even without rain - a climbing-specific
+    // sensitivity that keeps a muggy-but-dry day from scoring as a perfect one.
+    { k: "humidity", v: 0.7 + 0.3 * fall(num(h.humidity, 60), 85, 100) },
+    { k: "thunder", v: isThunder(h.weatherCode) ? 0.03 : 1 },
+  ];
 }
 
-function trailRunningHour(h: ScoreHour): number {
+function trailRunningHour(h: ScoreHour): Factor[] {
   const app = num(h.apparentC, num(h.tempC, 8));
-  const fTemp = trap(app, -8, 2, 14, 26); // cooler ideal; heat hits runners hard
-  const fWind = fall(num(h.windKmh, 0), 22, 65);
-  const fGust = fall(num(h.gustKmh, num(h.windKmh, 0)), 32, 85);
-  const fDry = 0.2 + 0.8 * (1 - wetness(h)); // mud slows but rarely stops
-  const fVis = trap(num(h.visibilityM, 20000), 200, 1500, 100000, 100001);
-  const fThunder = isThunder(h.weatherCode) ? 0.1 : 1;
-  return fTemp * fWind * fGust * fDry * fVis * fThunder;
+  return [
+    { k: tempSide(app, 2, 14), v: trap(app, -8, 2, 14, 26) }, // cooler ideal; heat hits runners hard
+    { k: "wind", v: fall(num(h.windKmh, 0), 22, 65) },
+    { k: "gust", v: fall(num(h.gustKmh, num(h.windKmh, 0)), 32, 85) },
+    { k: "rain", v: 0.2 + 0.8 * (1 - wetness(h)) }, // mud slows but rarely stops
+    { k: "whiteout", v: trap(num(h.visibilityM, 20000), 200, 1500, 100000, 100001) },
+    { k: "thunder", v: isThunder(h.weatherCode) ? 0.1 : 1 },
+  ];
 }
 
-function skiingHour(h: ScoreHour, ctx: ScoreContext): number {
+function skiingHour(h: ScoreHour, ctx: ScoreContext): Factor[] {
   const app = num(h.apparentC, num(h.tempC, -3));
-  const fTemp = trap(app, -22, -12, -1, 6); // groomed skiing sweet spot just below freezing
-  const fWind = fall(num(h.windKmh, 0), 20, 55); // lifts hold / wind-scoured snow
-  const fGust = fall(num(h.gustKmh, num(h.windKmh, 0)), 30, 70);
-  const fDry = 0.35 + 0.65 * (1 - clamp01(wetness(h) - clamp01(num(h.snowfallCm, 0) / 4))); // rain bad, snow fine
-  const fVis = trap(num(h.visibilityM, 20000), 300, 2500, 100000, 100001); // flat light / whiteout
   // Needs snow to ski on: ground snow or a recent fall.
   const snow = num(ctx.snowDepthCm, 0) + num(ctx.recentSnowfallCm, 0) * 2;
-  const fBase = ramp(snow, 5, 40);
-  return fTemp * fWind * fGust * fDry * fVis * fBase;
+  return [
+    { k: tempSide(app, -12, -1), v: trap(app, -22, -12, -1, 6) }, // groomed skiing sweet spot just below freezing
+    { k: "wind", v: fall(num(h.windKmh, 0), 20, 55) }, // lifts hold / wind-scoured snow
+    { k: "gust", v: fall(num(h.gustKmh, num(h.windKmh, 0)), 30, 70) },
+    { k: "rain", v: 0.35 + 0.65 * (1 - clamp01(wetness(h) - clamp01(num(h.snowfallCm, 0) / 4))) }, // rain bad, snow fine
+    { k: "whiteout", v: trap(num(h.visibilityM, 20000), 300, 2500, 100000, 100001) }, // flat light / whiteout
+    { k: "snowBase", v: ramp(snow, 5, 40) },
+  ];
 }
 
-function powderHour(h: ScoreHour, ctx: ScoreContext): number {
-  const fFresh = ramp(num(ctx.recentSnowfallCm, 0), 5, 35); // needs recent dumps
+function powderHour(h: ScoreHour, ctx: ScoreContext): Factor[] {
   const app = num(h.apparentC, num(h.tempC, -6));
-  const fCold = fall(app, -2, 4); // warm → heavy, sticky snow; cold keeps it light
-  const fWind = fall(num(h.gustKmh, num(h.windKmh, 0)), 15, 45); // wind wrecks powder
-  const fVis = trap(num(h.visibilityM, 20000), 400, 2500, 100000, 100001);
-  return fFresh * fCold * fWind * fVis;
+  return [
+    { k: "freshSnow", v: ramp(num(ctx.recentSnowfallCm, 0), 5, 35) }, // needs recent dumps
+    { k: "heat", v: fall(app, -2, 4) }, // warm -> heavy, sticky snow; cold keeps it light
+    { k: "wind", v: fall(num(h.gustKmh, num(h.windKmh, 0)), 15, 45) }, // wind wrecks powder
+    { k: "whiteout", v: trap(num(h.visibilityM, 20000), 400, 2500, 100000, 100001) },
+  ];
 }
 
-function photographyHour(h: ScoreHour): number {
-  const fVis = ramp(num(h.visibilityM, 20000), 1500, 12000);
+function photographyHour(h: ScoreHour): Factor[] {
   const cc = num(h.cloudCover, 40);
-  const fCloud = trap(cc, 0, 15, 65, 100); // some cloud = drama; total overcast = flat
-  const fDry = 0.3 + 0.7 * (1 - wetness(h));
-  return fVis * fCloud * fDry;
+  return [
+    { k: "whiteout", v: ramp(num(h.visibilityM, 20000), 1500, 12000) },
+    { k: "cloud", v: trap(cc, 0, 15, 65, 100) }, // some cloud = drama; total overcast = flat
+    { k: "rain", v: 0.3 + 0.7 * (1 - wetness(h)) },
+  ];
 }
 
-function stargazingHour(h: ScoreHour, ctx: ScoreContext): number {
-  const fClear = fall(num(h.cloudCover, 50), 8, 55); // needs a clear sky
-  const fDry = fall(num(h.humidity, 60), 70, 98); // humid haze dims stars
-  const fMoon = 0.55 + 0.45 * (1 - clamp01(num(ctx.moonIllumination, 0.5))); // dark moon darker sky
-  const fAlt = 0.85 + 0.15 * ramp(ctx.summitM, 800, 3500); // thinner, cleaner air up high
-  const fDry2 = h.weatherCode != null && h.weatherCode >= 45 ? 0.4 : 1; // fog/precip codes
-  return fClear * fDry * fMoon * fAlt * fDry2;
+function stargazingHour(h: ScoreHour, ctx: ScoreContext): Factor[] {
+  return [
+    { k: "cloud", v: fall(num(h.cloudCover, 50), 8, 55) }, // needs a clear sky
+    { k: "humidity", v: fall(num(h.humidity, 60), 70, 98) }, // humid haze dims stars
+    { k: "moon", v: 0.55 + 0.45 * (1 - clamp01(num(ctx.moonIllumination, 0.5))) }, // dark moon darker sky
+    { k: null, v: 0.85 + 0.15 * ramp(ctx.summitM, 800, 3500) }, // thinner, cleaner air up high
+    { k: "whiteout", v: h.weatherCode != null && h.weatherCode >= 45 ? 0.4 : 1 }, // fog/precip codes
+  ];
 }
 
 // ── Hazard index (higher = worse) ────────────────────────────────────────────
@@ -206,16 +251,60 @@ export function hazardHour(h: ScoreHour): HazardHour {
 }
 
 // ── Per-hour dispatch ────────────────────────────────────────────────────────
-function hourScore(key: ActivityKey, h: ScoreHour, ctx: ScoreContext): number {
+export function hourFactors(key: ActivityKey, h: ScoreHour, ctx: ScoreContext): Factor[] {
   switch (key) {
-    case "hiking": return hikingHour(h) * 100;
-    case "climbing": return climbingHour(h) * 100;
-    case "trailRunning": return trailRunningHour(h) * 100;
-    case "skiing": return skiingHour(h, ctx) * 100;
-    case "powder": return powderHour(h, ctx) * 100;
-    case "photography": return photographyHour(h) * 100;
-    case "stargazing": return stargazingHour(h, ctx) * 100;
+    case "hiking": return hikingHour(h);
+    case "climbing": return climbingHour(h);
+    case "trailRunning": return trailRunningHour(h);
+    case "skiing": return skiingHour(h, ctx);
+    case "powder": return powderHour(h, ctx);
+    case "photography": return photographyHour(h);
+    case "stargazing": return stargazingHour(h, ctx);
   }
+}
+
+function hourScore(key: ActivityKey, h: ScoreHour, ctx: ScoreContext): number {
+  let product = 1;
+  for (const f of hourFactors(key, h, ctx)) product *= f.v;
+  return product * 100;
+}
+
+/**
+ * Ab welchem Faktorwert eine Groesse ueberhaupt als Ursache gilt.
+ *
+ * Ueber 0,8 ist sie kein Hemmschuh, sondern nur die kleinste von mehreren guten Zahlen — sie
+ * als Ursache zu nennen waere eine erfundene Erklaerung fuer einen guten Tag.
+ */
+const LIMIT_CUT = 0.8;
+
+/**
+ * Welche Groesse den Wert am staerksten drueckt, gemittelt ueber die Stunden, die zaehlen.
+ *
+ * Bei einem Produkt ist das der kleinste Faktor — und anders als an der Kueste, wo die Teile
+ * GEWICHTET zusammengerechnet werden und der kleinste rohe Teilwert deshalb die falsche Auskunft
+ * ist, ist er hier die richtige: ein Faktor von 0,05 deckelt das Ergebnis auf 5 von 100, ganz
+ * egal, was die anderen sagen.
+ */
+export function limitingFactor(key: ActivityKey, hours: ScoreHour[], ctx: ScoreContext, eligible: boolean[]): { key: FactorKey; factor: number } | null {
+  const sums = new Map<FactorKey, { sum: number; n: number }>();
+  for (let i = 0; i < hours.length; i++) {
+    if (!eligible[i]) continue;
+    for (const f of hourFactors(key, hours[i], ctx)) {
+      if (f.k == null) continue;
+      const cur = sums.get(f.k) ?? { sum: 0, n: 0 };
+      cur.sum += f.v;
+      cur.n++;
+      sums.set(f.k, cur);
+    }
+  }
+  let worst: { key: FactorKey; factor: number } | null = null;
+  for (const [k, { sum, n }] of sums) {
+    if (n === 0) continue;
+    const avg = sum / n;
+    if (avg >= LIMIT_CUT) continue;
+    if (!worst || avg < worst.factor) worst = { key: k, factor: avg };
+  }
+  return worst;
 }
 
 const DAY_ACTIVITIES: ActivityKey[] = ["hiking", "climbing", "trailRunning", "skiing", "powder", "photography"];
@@ -230,9 +319,19 @@ function bandOf(score: number): 0 | 1 | 2 | 3 | 4 {
 
 const hhmm = (t: string): string => (t.length >= 16 ? t.slice(11, 16) : t);
 
-/** Best contiguous window (max average over any run of ≥ minLen eligible hours). */
+/**
+ * Das beste zusammenhaengende Fenster — und unter den gleich guten das LAENGSTE.
+ *
+ * Nur "hoechster Mittelwert" zu nehmen war eine falsche Auskunft an einem gleichmaessig guten
+ * Tag: wenn vier Stunden denselben Wert tragen, verbessert eine fuenfte den Mittelwert nicht,
+ * also blieb das Fenster bei der Mindestlaenge stehen und die Seite schrieb "beste Zeit
+ * 10–12 Uhr" unter einen Tag, der von 10 bis 14 Uhr gut war. Jetzt gewinnt unter allen
+ * Fenstern innerhalb eines Punktes vom Besten das laengste, bei Gleichstand das fruehere.
+ */
+const WINDOW_TIE_C = 1;
+
 function bestWindow(hours: ScoreHour[], scores: number[], eligible: boolean[], minLen: number): BestWindow | null {
-  let best: { i: number; j: number; avg: number } | null = null;
+  const runs: Array<{ i: number; j: number; avg: number }> = [];
   for (let i = 0; i < hours.length; i++) {
     if (!eligible[i]) continue;
     let sum = 0;
@@ -240,14 +339,31 @@ function bestWindow(hours: ScoreHour[], scores: number[], eligible: boolean[], m
     for (let j = i; j < hours.length && eligible[j]; j++) {
       sum += scores[j];
       count++;
-      if (count >= minLen) {
-        const avg = sum / count;
-        if (!best || avg > best.avg + 0.001) best = { i, j, avg };
-      }
+      if (count >= minLen) runs.push({ i, j, avg: sum / count });
     }
   }
+  const top = runs.reduce<number>((mx, r) => (r.avg > mx ? r.avg : mx), -Infinity);
+  let best: { i: number; j: number; avg: number } | null = null;
+  for (const r of runs) {
+    if (r.avg < top - WINDOW_TIE_C) continue;
+    const len = r.j - r.i;
+    if (!best || len > best.j - best.i) best = r;
+  }
   if (!best) return null;
-  return { start: hhmm(hours[best.i].time), end: hhmm(hours[best.j].time), score: Math.round(best.avg) };
+  // Das Ende ist die Stunde NACH der letzten im Fenster, auf der Wanduhr weitergerechnet. So
+  // liest sich auch ein Fenster von einer Stunde richtig, statt als Spanne mit zwei gleichen
+  // Enden. NICHT aus der naechsten Reihe genommen: hat die Reihe eine Luecke, behauptet deren
+  // Zeitstempel ein Fenster, das die fehlende Stunde mitnimmt.
+  const after = plusHour(hours[best.j].time);
+  return { start: hhmm(hours[best.i].time), end: hhmm(after), hours: best.j - best.i + 1, score: Math.round(best.avg) };
+}
+
+/** "YYYY-MM-DDTHH:MM" plus eine Stunde, rein auf der Wanduhr — ohne Zeitzone und ohne Date. */
+function plusHour(t: string): string {
+  const m = t.match(/^(.*T)(\d{2}):(\d{2})/);
+  if (!m) return t;
+  const h = (Number(m[2]) + 1) % 24;
+  return `${m[1]}${String(h).padStart(2, "0")}:${m[3]}`;
 }
 
 /**
@@ -262,12 +378,19 @@ export function scoreActivity(key: ActivityKey, hours: ScoreHour[], ctx: ScoreCo
   const eligible = window.map((h) => (wantDay ? h.isDay : !h.isDay));
   const elig = scores.filter((_, i) => eligible[i]);
   const average = elig.length ? Math.round(elig.reduce((a, b) => a + b, 0) / elig.length) : 0;
-  const best = bestWindow(window, scores, eligible, key === "photography" ? 1 : 2);
+  const found = bestWindow(window, scores, eligible, key === "photography" ? 1 : 2);
   // Representative score blends the best window with the day average, so a day that is only
   // briefly good scores below one that stays good — and two activities on the same day diverge
   // by how their day-averages respond, instead of both pinning at the single best hour.
-  const score = best ? Math.round(0.55 * best.score + 0.45 * average) : average;
-  return { key, score, average, best, band: bandOf(score) };
+  const score = found ? Math.round(0.55 * found.score + 0.45 * average) : average;
+  const band = bandOf(score);
+  // KEIN "bestes Fenster" auf einem schlechten Tag. Der Mont Blanc trug am 03.10.2026 "Powder
+  // 0/100 · Poor · Best 12:00–13:00" und "Photography 0/100 · Poor · Best 08:00–08:00" —
+  // eine Empfehlung fuer eine Null, die zweite davon als Spanne mit zwei gleichen Enden. Das
+  // beste Fenster eines durchweg schlechten Tages ist kein Fenster, sondern der am wenigsten
+  // schlechte Moment. Dieselbe Regel wie am Strand (v1.36.41).
+  const best = band === 0 ? null : found;
+  return { key, score, average, best, band, limiting: limitingFactor(key, window, ctx, eligible) };
 }
 
 /** Score every activity in one pass. */

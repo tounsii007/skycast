@@ -294,6 +294,7 @@ const EN: Record<string, string> = {
   "summit.faqA1": "This page interpolates the weather model's temperatures to the real summit height of {mountain} ({height}). Right now the summit is about {summitTemp} while the valley floor is nearer {valleyTemp} — the gap is the lapse rate over the mountain's vertical relief.",
   "summit.faqQ2": "When is the best time to hike {mountain}?",
   "summit.faqA2": "The hiking score for {mountain} is currently {score}/100, and conditions look best around {window}. The score weighs summit temperature, wind and gusts, precipitation, visibility and thunderstorm risk — so it flags a gale or an afternoon storm even when the temperature looks pleasant.",
+  "summit.faqA2Poor": "There is no good window for the next day or so: the score for {mountain} stands at only {score}/100, and a single bad factor is enough to pull it down that far.",
   "summit.faqQ3": "How are the activity scores calculated?",
   "summit.faqA3": "Each score multiplies together how suitable every weather factor is (temperature, wind, gusts, precipitation, visibility, snow and storm risk), scaled 0–100. Multiplication is deliberate: on a mountain a single bad factor ruins the day, so any severe condition drags the whole score down rather than being averaged away. Scores are model guidance, not a substitute for local avalanche and mountain-safety bulletins.",
   // Hub
@@ -1565,6 +1566,7 @@ const LOCALES: Partial<Record<PageLang, Record<string, string>>> = {
     "summit.faqA1": "Diese Seite interpoliert die Temperaturen des Wettermodells auf die echte Gipfelhöhe des {mountain} ({height}). Gerade liegt der Gipfel bei etwa {summitTemp}, der Talboden näher bei {valleyTemp} – der Unterschied ist der Höhengradient über die vertikale Erstreckung des Berges.",
     "summit.faqQ2": "Wann ist die beste Zeit für eine Tour auf den {mountain}?",
     "summit.faqA2": "Der Wander-Score für den {mountain} liegt derzeit bei {score}/100, am besten sieht es gegen {window} aus. Der Score wägt Gipfeltemperatur, Wind und Böen, Niederschlag, Sicht und Gewitterrisiko ab – er warnt also vor Sturm oder Nachmittagsgewitter, selbst wenn die Temperatur angenehm wirkt.",
+    "summit.faqA2Poor": "Für den kommenden Tag gibt es kein gutes Fenster: Der Score für {mountain} liegt bei nur {score}/100, und ein einziger schlechter Faktor genügt, um ihn so weit zu drücken.",
     "summit.faqQ3": "Wie werden die Aktivitäts-Scores berechnet?",
     "summit.faqA3": "Jeder Score multipliziert, wie geeignet jeder Wetterfaktor ist (Temperatur, Wind, Böen, Niederschlag, Sicht, Schnee und Gewitterrisiko), skaliert auf 0–100. Die Multiplikation ist bewusst gewählt: Am Berg ruiniert ein einziger schlechter Faktor den Tag, also zieht jede kritische Bedingung den ganzen Score nach unten, statt weggemittelt zu werden. Die Scores sind modellgestützte Orientierung, kein Ersatz für lokale Lawinen- und Bergsicherheits-Lageberichte.",
     "summit.hubMetaTitle": "Bergwetter – Gipfelprognosen & Wander-Scores weltweit",

@@ -94,7 +94,10 @@ describe("hiking score", () => {
     const s = scoreActivity("hiking", [...morning, ...afternoon], CTX, 12);
     expect(s.best).not.toBeNull();
     expect(s.best!.start).toBe("08:00");
-    expect(Number(s.best!.end.slice(0, 2))).toBeLessThanOrEqual(11);
+    // Das Ende ist EXKLUSIV (seit 03.10.2026): die vier ruhigen Morgenstunden 08-11 enden
+    // um 12:00, nicht um 11:00. Die Aussage des Tests bleibt dieselbe - der Sturm ab 13 Uhr
+    // liegt ausserhalb.
+    expect(Number(s.best!.end.slice(0, 2))).toBeLessThanOrEqual(12);
   });
 });
 
@@ -225,5 +228,127 @@ describe("interpToAltitude", () => {
   });
   it("returns null with no usable samples", () => {
     expect(interpToAltitude(1000, null, [{ altM: null, val: null }], 2000)).toBeNull();
+  });
+});
+
+// ── Die Ursache und das ehrliche Fenster (03.10.2026) ────────────────────────
+describe("limiting factor", () => {
+  it("nennt den Sturm, wenn alles andere stimmt", () => {
+    const gale = idealHour({ windKmh: 70, gustKmh: 95 });
+    const s = scoreActivity("hiking", [gale, gale, gale], CTX, 3);
+    expect(s.limiting).not.toBeNull();
+    expect(["wind", "gust"]).toContain(s.limiting!.key);
+    expect(s.limiting!.factor).toBeLessThan(0.3);
+  });
+
+  it("nennt die Kaelte am Gipfel, nicht den Wind", () => {
+    // Der gemessene Mont-Blanc-Fall: -8 Grad, 2 km/h, klar. Wandern 5 von 100 - und die Ursache
+    // ist die Temperatur, nicht der Wind, der an diesem Tag gar keiner war.
+    const cold = idealHour({ tempC: -8, apparentC: -8, windKmh: 2, gustKmh: 12 });
+    const s = scoreActivity("hiking", [cold, cold, cold], CTX, 3);
+    expect(s.limiting?.key).toBe("cold");
+  });
+
+  it("nennt die Hitze auf der anderen Seite desselben Bandes", () => {
+    const hot = idealHour({ tempC: 36, apparentC: 38 });
+    const s = scoreActivity("trailRunning", [hot, hot, hot], CTX, 3);
+    expect(s.limiting?.key).toBe("heat");
+  });
+
+  it("nennt die fehlende Schneedecke beim Skifahren", () => {
+    const cold = idealHour({ tempC: -5, apparentC: -8 });
+    const s = scoreActivity("skiing", [cold, cold, cold], { ...CTX, snowDepthCm: 0, recentSnowfallCm: 0 }, 3);
+    expect(s.limiting?.key).toBe("snowBase");
+  });
+
+  it("nennt den fehlenden Neuschnee beim Powder", () => {
+    const cold = idealHour({ tempC: -8, apparentC: -10 });
+    const s = scoreActivity("powder", [cold, cold], { ...CTX, recentSnowfallCm: 0 }, 2);
+    expect(s.limiting?.key).toBe("freshSnow");
+  });
+
+  it("nennt an einem guten Tag gar keine Ursache", () => {
+    const h = idealHour();
+    const s = scoreActivity("hiking", [h, h, h, h], CTX, 4);
+    expect(s.band).toBeGreaterThanOrEqual(3);
+    expect(s.limiting).toBeNull();
+  });
+
+  it("nennt NIE einen Bonusfaktor als Ursache", () => {
+    // Die Hoehenlage beim Sternehimmel endet bei 0,85 und die Fernsicht beim Wandern bei 0,78:
+    // sie koennen den Tag nicht ruinieren, also sind sie keine Erklaerung fuer ihn.
+    const night = idealHour({ isDay: false, cloudCover: 0, humidity: 30, weatherCode: 0 });
+    const s = scoreActivity("stargazing", [night, night], { ...CTX, summitM: 800, moonIllumination: 0 }, 2);
+    expect(s.limiting).toBeNull();
+    const low = scoreActivity("hiking", [idealHour({ visibilityM: 30000 })], { ...CTX, summitM: 400 }, 1);
+    expect(low.limiting).toBeNull();
+  });
+});
+
+describe("kein Fenster auf einem schlechten Tag", () => {
+  it("laesst das beste Fenster weg, sobald das Band 0 ist", () => {
+    // Gemessen: "Powder 0/100 - Poor - Best 12:00-13:00" und "Photography 0/100 - Poor -
+    // Best 08:00-08:00". Eine Empfehlung fuer eine Null, die zweite als Spanne mit zwei
+    // gleichen Enden.
+    const h = idealHour({ tempC: -8, apparentC: -10 });
+    const s = scoreActivity("powder", [h, h, h], { ...CTX, recentSnowfallCm: 0 }, 3);
+    expect(s.band).toBe(0);
+    expect(s.best).toBeNull();
+  });
+
+  it("behaelt es, sobald der Tag ueberhaupt etwas hergibt", () => {
+    const hrs = [10, 11, 12, 13].map((hh) => idealHour({ time: `2026-07-15T${hh}:00` }));
+    const s = scoreActivity("hiking", hrs, CTX, 4);
+    expect(s.band).toBeGreaterThan(0);
+    expect(s.best).not.toBeNull();
+    expect(s.best!.start).toBe("10:00");
+    // Vier Stunden ab 10:00 enden um 14:00 — exklusiv gelesen.
+    expect(s.best!.end).toBe("14:00");
+  });
+
+  it("ein Fenster von einer Stunde ist keine Spanne mit zwei gleichen Enden", () => {
+    // Fotografie darf ein Fenster von einer Stunde haben (minLen 1). Gemessen stand dort
+    // "Best 08:00-08:00".
+    const good = idealHour({ time: "2026-07-15T08:00", cloudCover: 30, visibilityM: 40000 });
+    const flat = idealHour({ time: "2026-07-15T09:00", cloudCover: 100, visibilityM: 800 });
+    const s = scoreActivity("photography", [good, flat, flat], CTX, 3);
+    expect(s.best).not.toBeNull();
+    expect(s.best!.hours).toBe(1);
+    expect(s.best!.start).toBe("08:00");
+    expect(s.best!.end).toBe("09:00");
+  });
+
+  it("rechnet ueber Mitternacht weiter, ohne eine Zeitzone zu brauchen", () => {
+    const night = (hh: number) => idealHour({ time: `2026-07-15T${String(hh).padStart(2, "0")}:00`, isDay: false, cloudCover: 0, humidity: 30, weatherCode: 0 });
+    const s = scoreActivity("stargazing", [night(22), night(23)], { ...CTX, moonIllumination: 0 }, 2);
+    expect(s.best?.start).toBe("22:00");
+    expect(s.best?.end).toBe("00:00");
+  });
+
+  it("nimmt unter gleich guten Fenstern das laengste", () => {
+    // Ein gleichmaessig guter Tag: eine fuenfte gute Stunde verbessert den Mittelwert nicht,
+    // also blieb das Fenster vorher bei der Mindestlaenge von zwei Stunden stehen.
+    const hrs = [10, 11, 12, 13].map((hh) => idealHour({ time: `2026-07-15T${hh}:00` }));
+    const s = scoreActivity("hiking", hrs, CTX, 4);
+    expect(s.best!.hours).toBe(4);
+    expect(s.best!.start).toBe("10:00");
+    expect(s.best!.end).toBe("14:00");
+  });
+
+  it("nimmt NICHT das laengste, wenn es wirklich schlechter ist", () => {
+    const good = (hh: number) => idealHour({ time: `2026-07-15T${hh}:00` });
+    const bad = (hh: number) => idealHour({ time: `2026-07-15T${hh}:00`, windKmh: 55, gustKmh: 75 });
+    const s = scoreActivity("hiking", [good(10), good(11), bad(12), bad(13)], CTX, 4);
+    expect(s.best!.hours).toBe(2);
+    expect(s.best!.end).toBe("12:00");
+  });
+
+  it("der Wert selbst bleibt unberuehrt - nur die Empfehlung faellt weg", () => {
+    const h = idealHour({ tempC: -8, apparentC: -10 });
+    const bad = scoreActivity("powder", [h, h, h], { ...CTX, recentSnowfallCm: 0 }, 3);
+    const good = scoreActivity("powder", [h, h, h], { ...CTX, recentSnowfallCm: 40 }, 3);
+    expect(bad.score).toBe(0);
+    expect(good.score).toBeGreaterThan(40);
+    expect(good.best).not.toBeNull();
   });
 });

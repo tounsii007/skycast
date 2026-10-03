@@ -246,7 +246,15 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
 
   const faqs = [
     { q: p("faqQ1", { mountain: displayName }), a: p("faqA1", { mountain: displayName, height: m(mt.summitM), summitTemp: `${n(now.summitTempC, 0)} °C`, valleyTemp: `${n(now.valleyTempC, 0)} °C` }) },
-    { q: p("faqQ2", { mountain: displayName }), a: p("faqA2", { mountain: displayName, score: n(scores.hiking.score), window: scores.hiking.best ? numRange(scores.hiking.best.start, scores.hiking.best.end, lang) : "—" }) },
+    // Die Antwort versprach ein bestes Fenster auch dann, wenn der Tag keines hat — und
+    // schrieb bei fehlendem Fenster woertlich "conditions look best around —" in das
+    // FAQPage-Markup. Auf einem Viertausender ist das der NORMALFALL, nicht die Ausnahme.
+    {
+      q: p("faqQ2", { mountain: displayName }),
+      a: scores.hiking.best
+        ? p("faqA2", { mountain: displayName, score: n(scores.hiking.score), window: numRange(scores.hiking.best.start, scores.hiking.best.end, lang) })
+        : p("faqA2Poor", { mountain: displayName, score: n(scores.hiking.score) }),
+    },
     { q: p("faqQ3"), a: p("faqA3") },
   ];
 
@@ -279,13 +287,46 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
     faqLd(faqs),
   ]);
 
+  // Was eine Aktivitaetskachel sagt, wenn der Tag nichts hergibt: die URSACHE. Der Wert ist ein
+  // Produkt benannter Faktoren, also ist der kleinste davon die Antwort — vorher stand unter
+  // einer 5 von 100 nur "schlecht", und daneben ein erfundenes bestes Fenster.
+  const limitWord = (s: ActivityScore): string | null => {
+    const k = s.limiting?.key;
+    if (!k) return null;
+    switch (k) {
+      case "cold": return p("driver.cold");
+      case "heat": return p("driver.heat");
+      case "wind": return p("driver.wind");
+      case "gust": return p("gusts");
+      case "thunder": return p("driver.thunder");
+      case "whiteout": return p("driver.whiteout");
+      case "snow": return p("driver.snow");
+      case "rain": return ps(lang, "nowcast.phase_rain");
+      case "cloud": return p("cloud");
+      case "humidity": return p("humidity");
+      case "moon": return p("moon");
+      // Fehlende Schneedecke und fehlender Neuschnee haben kein eigenes Wort im Hausvokabular,
+      // und ein geborgtes ("Schneefall") wuerde das Gegenteil behaupten. Das Bandwort traegt es.
+      case "snowBase":
+      case "freshSnow": return null;
+    }
+  };
+
   const ScoreCard = ({ s }: { s: ActivityScore }) => {
     const color = BAND_COLOR[s.band];
+    const window = s.best ? p("bestWindow", { start: s.best.start, end: s.best.end }) : null;
+    const cause = limitWord(s);
+    // Die zweite Zeile ist das Fenster, wo es eines gibt. Wo keines ist, sagt das Bandwort
+    // darueber schon "schlecht" — dann steht hier die URSACHE, und nur wenn die Seite auch die
+    // nicht kennt, der Satz "fuer den naechsten Tag unguenstig". Vorher standen alle drei
+    // untereinander: "Poor" / "Poor for the next day" / "extreme cold".
+    const second = window ?? cause ?? p("noWindow");
+    const third = window && cause ? cause : null;
     return (
       <HoverTip
         className="block"
-        ariaLabel={`${p(`act.${s.key}`)}: ${s.score}/100`}
-        tip={{ label: p(`act.${s.key}`), value: `${s.score}/100 · ${p(`band.${s.band}`)}`, sub: s.best ? p("bestWindow", { start: s.best.start, end: s.best.end }) : p("noWindow"), accent: color }}
+        ariaLabel={`${p(`act.${s.key}`)}: ${s.score}/100 · ${p(`band.${s.band}`)}`}
+        tip={{ label: p(`act.${s.key}`), value: `${s.score}/100 · ${p(`band.${s.band}`)}`, sub: [second, third].filter(Boolean).join(" · "), accent: color }}
       >
         <div className="metric-tile h-full px-3.5 py-3" style={{ borderInlineStartColor: color, borderInlineStartWidth: 3 }}>
           <div className="text-[11px] font-medium text-ink-dim">{p(`act.${s.key}`)}</div>
@@ -293,8 +334,15 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
             <span className="tnum text-2xl font-semibold text-ink">{s.score}</span>
             <span className="text-[11px] text-ink-dim">/100</span>
           </div>
-          <div className="mt-0.5 text-[11px] font-medium" style={{ color }}>{p(`band.${s.band}`)}</div>
-          <div className="mt-0.5 text-[10px] text-ink-dim">{s.best ? p("bestWindow", { start: s.best.start, end: s.best.end }) : p("noWindow")}</div>
+          {/* DIE ZAHL TRAEGT IHRE LAENGE. Acht Kacheln zeigten acht Zahlen in derselben Groesse
+              und Farbe; 51 und 5 unterschieden sich nur im Lesen. Der Balken ist der Wert, seine
+              Farbe das Band — dieselben fuenf Stufen wie das Wort darunter. */}
+          <div className="mt-2 h-1.5 overflow-hidden rounded-full" style={{ background: tint(color, 14) }}>
+            <div className="h-full rounded-full" style={{ width: `${Math.max(2, s.score)}%`, background: color }} />
+          </div>
+          <div className="mt-1.5 text-[11px] font-medium" style={{ color }}>{p(`band.${s.band}`)}</div>
+          <div className="mt-0.5 text-[10px]" style={second === cause ? { color } : { color: "var(--color-ink-dim)" }}>{second}</div>
+          {third && <div className="mt-0.5 text-[10px] font-medium" style={{ color }}>{third}</div>}
         </div>
       </HoverTip>
     );
