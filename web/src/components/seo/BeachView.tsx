@@ -239,7 +239,11 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
   // Diagramm, aber nicht den Weg dazwischen. Gelesen wird jede dritte Stunde - bei 24 Stunden
   // ist alles andere eine Zahlenkette.
   const seaCurveText = hasSeaSeries
-    ? seaHours.filter((h, i) => i % 3 === 0 && h.seaTemp != null).map((h) => `${h.label}: ${round(h.seaTemp as number)} °C`).join(", ")
+    // EINE NACHKOMMASTELLE, sonst liest der Vorlesetext an 13 von 16 gemessenen Straenden
+    // achtmal dieselbe Zahl vor: das Meer bewegt sich ueber 24 Stunden meist um weniger als
+    // ein ganzes Grad. Gerundet war die Reihe „30 °C, 30 °C, 30 °C, …" — eine Aufzaehlung
+    // ohne Aussage. Die Kurve daneben zeigt genau diese Bewegung.
+    ? seaHours.filter((h, i) => i % 3 === 0 && h.seaTemp != null).map((h) => `${h.label}: ${one(h.seaTemp as number)} °C`).join(", ")
     : null;
   const tideCurveText = showTide
     ? seaHours.filter((h, i) => i % 3 === 0 && h.tide != null).map((h) => `${h.label}: ${one(h.tide as number)} ${lengthUnit(lang)}`).join(", ")
@@ -402,7 +406,12 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
           this SEO landing page (keeps the animated hero uncluttered). */}
       <AdInArticle />
 
-      <section className="rounded-3xl glass p-5" aria-label={t("h1", { name })}>
+      {/* OHNE eigenes Etikett. Diese Karte trug `aria-label={t("h1")}` — denselben Namen wie
+          der Kopfbereich darueber, also hoerte ein Screenreader zweimal hintereinander
+          „Strandwetter Tulum, Bereich". Zwei Landmarken mit identischem Namen sind nicht
+          auseinanderzuhalten. Ohne Etikett ist das `<section>` gar keine Landmarke mehr, und
+          die Werte darin lesen sich ueber ihre eigene Definitionsliste. */}
+      <section className="rounded-3xl glass p-5">
         <dl className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
           {stats.map((s) => (
             <div key={s.label} className="inset-surface rounded-2xl px-3 py-3">
@@ -449,6 +458,10 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
             <SeaTideChart hours={seaHours} nowIndex={0} showTide={showTide} labels={tideLabels} lang={lang} />
           </div>
           {/* Beide Kurven als Satz - der Verlauf existierte nur als Zeichnung. */}
+          {/* Die Kurven ALS TEXT. Die beiden SVGs sind `aria-hidden` (siehe SeaTideChart):
+              ein `role="img"` mit dem blossen Wort „Wassertemperatur" wiederholt nur die
+              sichtbare Beschriftung daneben und traegt keine Zahl. Diese zwei Absaetze tragen
+              sie, jede dritte Stunde. */}
           {seaCurveText && <p className="sr-only">{`${t("seaTemperature")}: ${seaCurveText}`}</p>}
           {tideCurveText && <p className="sr-only">{`${t("chartTide")}: ${tideCurveText}`}</p>}
           <p className="mt-3 text-[11px] text-ink-dim">{showTide ? t("tideNoteHigh") : t("tideNoteNone")}</p>

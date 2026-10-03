@@ -358,7 +358,11 @@ export function SeaTideChart({ hours, nowIndex, showTide, labels = EN_LABELS, la
         <span dir="ltr">{Math.round(tMin) === Math.round(tMax) ? `${Math.round(tMax)} °C` : `${Math.round(tMin)}°–${Math.round(tMax)} °C`}</span>
       </div>
       <div className="relative">
-        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-16 w-full" role="img" aria-label={labels.seaTemp}>
+        {/* `aria-hidden`: ein `role="img"` mit dem blossen Wort „Wassertemperatur" wiederholt
+              nur die sichtbare Beschriftung zwei Zeilen darueber und traegt keine einzige Zahl.
+              Die Werte stehen als Vorlesetext unter der Karte (BeachView) — dort, wo sie etwas
+              nuetzen. */}
+          <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-16 w-full" aria-hidden="true">
           <defs>
             {/* Waagerechter Verlauf fuer die LINIE: er traegt die Baender ueber die Zeit. */}
             <linearGradient id={`stcL${uid}`} x1="0" y1="0" x2="1" y2="0">
@@ -387,7 +391,7 @@ export function SeaTideChart({ hours, nowIndex, showTide, labels = EN_LABELS, la
             <span dir="ltr">{labels.range.replace("{x}", one(dMax - dMin))}</span>
           </div>
           <div className="relative">
-            <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-16 w-full" role="img" aria-label={labels.tide}>
+            <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-16 w-full" aria-hidden="true">
               <defs>
                 <linearGradient id={`stcD${uid}`} x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0" stopColor={ACCENTS.info} stopOpacity="0.4" />
