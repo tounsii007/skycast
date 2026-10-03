@@ -26,10 +26,11 @@ import { fmtNum, fmtPercent, fmtSpeed, fmtTemp, speedUnit } from "@/lib/units";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { localizedCondition } from "@/lib/weather-codes";
 import { slugify, countrySlugFromCode } from "@/lib/slug";
-import { ACCENTS, METRIC, tint } from "@/lib/colors";
+import { ACCENT, ACCENTS, BRAND, METRIC, tint } from "@/lib/colors";
 import { SCORE_PART_WEIGHTS, scoreVerdict, weatherScoreParts, type ScorePartKey } from "@/lib/seo/weather-score";
 import { COMPARE_METRIC_BANDS, metricBandColor, metricBetter, type CompareMetricKey } from "@/lib/seo/compare-metric-bands";
 import { BandScale } from "@/components/seo/BandScale";
+import { Sparkline } from "@/components/ui/Sparkline";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 import { CityPicker } from "@/components/seo/CityPicker";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
@@ -81,6 +82,19 @@ const SCORE_PART_ORDER: readonly ScorePartKey[] = ["temp", "dry", "sky"] as cons
 const PART_COLOR: Record<ScorePartKey, string> = { temp: METRIC.temp, dry: METRIC.precip, sky: ACCENTS.mod };
 const PART_ICON: Record<ScorePartKey, LucideIcon> = { temp: Thermometer, dry: Umbrella, sky: CloudSun };
 const verdictOf = (s: number) => scoreVerdict(s);
+// Die beiden Hausfarben als IDENTITAET der zwei Staedte in den Jahresdiagrammen — nicht als
+// Wertung. Dort ist keiner der beiden Orte der bessere; das entscheidet erst der gewaehlte Monat.
+const SERIES_A = BRAND;
+const SERIES_B = ACCENT;
+const MONTHS = Array.from({ length: 12 }, (_, i) => i);
+/** Die x-Stelle des i-ten von zwoelf Monatspunkten im Diagramm darunter.
+ *
+ *  Zwoelf Punkte liegen auf elf Abstaenden — der vierte also bei 27,3 % und nicht bei 25 %, wo
+ *  ein `justify-between` ihn hingesetzt haette. Und die Sparkline haelt links wie rechts einen
+ *  Rand von `strokeWidth + 2` px frei, damit der Strich nicht angeschnitten wird; die Punkte
+ *  liegen also nicht auf 0 % und 100 %, sondern 4 px darin. Beides steckt in diesem calc. */
+const CHART_PAD = 4; // = strokeWidth (2) + 2, die Vorgabe der Sparkline
+const monthX = (i: number) => `calc(${CHART_PAD}px + ${(i / 11) * 100}% - ${((i / 11) * 2 * CHART_PAD).toFixed(2)}px)`;
 // Die Wetterlage war die eine Zeile ohne Urteil: zwei Wörter und ein „vs" dazwischen, und ein
 // Leser musste selbst wissen, dass „teils bewölkt" heller ist als „bewölkt". Die Rangfolge
 // steht längst in der Rechnung, die den Gesamtwert bildet — dieselbe Himmelsleiter, hier nur
@@ -624,12 +638,82 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
           { label: monthT.avgTemp, av: tmp(ta), bv: tmp(tb), aw: warmA, bw: !warmA },
           { label: monthT.rainfall, av: `${fmtNum(round(pa), tag)} mm`, bv: `${fmtNum(round(pb), tag)} mm`, aw: dryA, bw: !dryA },
         ];
+        // Das ganze Jahr, zwei Diagramme. Die Karte trug zwoelf Monatsmittel je Stadt und zeigte
+        // davon ZWEI Zahlen — die des gewaehlten Monats. Wo dieser Monat im Jahr der beiden Orte
+        // liegt (Sommerspitze? Regenzeit? ueberhaupt ein Jahresgang?), stand nirgends, obwohl die
+        // Reihen dafuer schon da waren.
+        //
+        // ZWEI Diagramme, nicht eines mit zwei Achsen: Grad und Millimeter sind nicht dieselbe
+        // Groesse, und zwei y-Skalen uebereinander behaupten einen Zusammenhang, der allein aus
+        // der Achsenwahl kommt. Innerhalb eines Diagramms teilen sich die beiden STAEDTE eine
+        // Skala (`sharedScale`) — dort ist die Einheit dieselbe, und genau das ist der Vergleich.
+        //
+        // Die Farben sind die beiden Hausfarben und stehen hier fuer die STAEDTE, nicht fuer gut
+        // und schlecht: im Jahresmittel ist keiner der beiden Orte der bessere, das entscheidet
+        // erst der Monat, den jemand waehlt.
+        // Das ganze Jahr, zwei Diagramme. Die Karte trug zwoelf Monatsmittel je Stadt und zeigte
+        // davon ZWEI Zahlen — die des gewaehlten Monats. Wo dieser Monat im Jahr der beiden Orte
+        // liegt (Sommerspitze? Regenzeit? ueberhaupt ein Jahresgang?), stand nirgends, obwohl die
+        // Reihen dafuer schon da waren.
+        //
+        // ZWEI Diagramme, nicht eines mit zwei Achsen: Grad und Millimeter sind nicht dieselbe
+        // Groesse, und zwei y-Skalen uebereinander behaupten einen Zusammenhang, der allein aus
+        // der Achsenwahl kommt. Innerhalb eines Diagramms teilen sich die beiden STAEDTE eine
+        // Skala (`sharedScale`) — dort ist die Einheit dieselbe, und genau das ist der Vergleich.
+        const yearChart = (av: (number | null)[], bv: (number | null)[], fmt: (n: number) => string, zero: boolean, label: string) => {
+          // Eine Luecke im Klimamittel wird mit dem naechsten vorhandenen Wert gefuellt, damit die
+          // Kurve nicht auf null faellt und einen Monat ohne Niederschlag behauptet.
+          const fill = (xs: (number | null)[]) => xs.map((v, i) => v ?? xs.find((x, j) => x != null && j >= i) ?? 0) as number[];
+          return (
+            <div className="relative mt-2">
+              <Sparkline
+                values={fill(av)}
+                overlaySeries={{ values: fill(bv), color: SERIES_B, sharedScale: true }}
+                color={SERIES_A}
+                height={64}
+                fill={false}
+                dot={false}
+                live={false}
+                interactive
+                times={MONTHS.map((i) => monthLabel(i, "short"))}
+                formatValue={fmt}
+                zeroBaseline={zero}
+                extremes={false}
+                ariaLabel={`${label} — ${aName}, ${bName}`}
+                className="w-full"
+              />
+              {/* Der gewaehlte Monat als Strich IM Diagramm. Ohne ihn standen Schalter und Kurve
+                  nebeneinander, ohne dass ein Klick in der Kurve etwas bewegt haette — und die
+                  Zahlen darueber gehoeren zu genau dieser Stelle im Jahr. */}
+              <span
+                className="pointer-events-none absolute inset-y-0 w-px bg-brand/50"
+                style={{ insetInlineStart: monthX(m) }}
+                aria-hidden="true"
+              />
+              {/* Vier Marken statt zwoelf — zwoelf Monatskuerzel stehen auf 358 px ineinander —
+                  und jede an IHRER Stelle auf der Achse, nicht gleichmaessig verteilt: der dritte
+                  von zwoelf Punkten liegt bei 27,3 %, `justify-between` haette ihn auf 25 %
+                  gesetzt und die Beschriftung um gut zwanzig Pixel neben ihren Punkt. */}
+              <div className="relative mt-1 h-3 text-[10px] text-ink-dim">
+                {[0, 3, 6, 9, 11].map((i) => (
+                  <span
+                    key={i}
+                    className="absolute capitalize"
+                    style={i === 0 ? { insetInlineStart: 0 } : i === 11 ? { insetInlineEnd: 0 } : { insetInlineStart: monthX(i), transform: "translateX(-50%)" }}
+                  >
+                    {monthLabel(i, "short")}
+                  </span>
+                ))}
+              </div>
+            </div>
+          );
+        };
         return (
           <section className="rounded-3xl glass p-5" aria-label={monthT.heading}>
             <h2 className="text-sm font-semibold text-ink">{monthT.heading}</h2>
             <p className="mt-1 text-xs text-ink-dim">{monthT.subtitle}</p>
             <div className="mt-3 flex flex-wrap gap-1.5">
-              {Array.from({ length: 12 }, (_, i) => i).map((i) => (
+              {MONTHS.map((i) => (
                 <button
                   key={i}
                   type="button"
@@ -641,17 +725,36 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
                 </button>
               ))}
             </div>
+            {/* Flagge UND Farbpunkt in einer Zeile: die Flagge ordnet die Zahl links bzw. rechts
+                zu, der Punkt dieselbe Stadt in den beiden Kurven darunter. Die Farben sind die
+                beiden Hausfarben und stehen hier fuer die STAEDTE, nicht fuer gut und schlecht —
+                im Jahresmittel ist keiner der beiden Orte der bessere, das entscheidet erst der
+                Monat, den jemand waehlt. */}
             <div className="mt-4 flex items-center gap-2 px-1 text-xs font-semibold text-ink-soft">
-              <span className="w-20 text-end"><Flag code={a.countryCode} className="text-sm" /></span>
+              <span className="inline-flex w-20 items-center justify-end gap-1.5">
+                <Flag code={a.countryCode} className="text-sm" />
+                <span className="size-1.5 rounded-full" style={{ background: SERIES_A }} aria-hidden="true" />
+              </span>
               <span className="flex-1" />
-              <span className="w-20"><Flag code={b.countryCode} className="text-sm" /></span>
+              <span className="inline-flex w-20 items-center gap-1.5">
+                <span className="size-1.5 rounded-full" style={{ background: SERIES_B }} aria-hidden="true" />
+                <Flag code={b.countryCode} className="text-sm" />
+              </span>
             </div>
-            <div className="mt-1 space-y-2">
-              {rows.map((r) => (
-                <div key={r.label} className="flex items-center gap-2 text-sm">
-                  <span className={`w-20 text-end tnum ${r.aw ? "font-semibold text-good" : "text-ink-soft"}`}>{r.av}</span>
-                  <span className="flex-1 text-center text-[11px] font-medium text-ink-dim">{r.label}</span>
-                  <span className={`w-20 tnum ${r.bw ? "font-semibold text-good" : "text-ink-soft"}`}>{r.bv}</span>
+            {/* Je Messgroesse die Zahlen des gewaehlten Monats und UNMITTELBAR darunter ihr
+                Jahresverlauf. Die Diagramme standen erst unter beiden Zeilen und trugen dafuer je
+                eine eigene Ueberschrift — dieselben zwei Woerter zweimal auf engem Raum. */}
+            <div className="mt-1 space-y-4">
+              {rows.map((r, j) => (
+                <div key={r.label}>
+                  <div className="flex items-center gap-2 text-sm">
+                    <span className={`w-20 text-end tnum ${r.aw ? "font-semibold text-good" : "text-ink-soft"}`}>{r.av}</span>
+                    <span className="flex-1 text-center text-[11px] font-medium text-ink-dim">{r.label}</span>
+                    <span className={`w-20 tnum ${r.bw ? "font-semibold text-good" : "text-ink-soft"}`}>{r.bv}</span>
+                  </div>
+                  {j === 0
+                    ? yearChart(monthly.aTemp, monthly.bTemp, (n) => tmp(n), false, r.label)
+                    : yearChart(monthly.aPrecip, monthly.bPrecip, (n) => `${fmtNum(round(n), tag)} mm`, true, r.label)}
                 </div>
               ))}
             </div>
