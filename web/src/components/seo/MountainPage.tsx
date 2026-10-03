@@ -103,12 +103,120 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
   const summitPara = summitContext(lang as never, mt, displayName, country);
   const path = `${prefix}/mountains/${mt.slug}`;
 
+  // ── Suggestion pools (mutually exclusive → a peak appears in exactly ONE group; the client
+  //    component re-samples each on load for variety). Consumed by specificity so nothing repeats:
+  //    same range → same country → geographically nearby → the rest of each continent. ────────────
+  const used = new Set<string>([mt.slug]);
+  const take = <T extends Mountain>(arr: T[], cap: number): T[] => {
+    const out: T[] = [];
+    for (const x of arr) {
+      if (used.has(x.slug)) continue;
+      used.add(x.slug);
+      out.push(x);
+      if (out.length >= cap) break;
+    }
+    return out;
+  };
+  // Country list = PRIMARY country only (a border peak whose primary country is elsewhere must not
+  // show under this country's heading, e.g. Canadian peaks under "Highest peaks in United States").
+  const rangePool = mt.range ? take(mountainsByRange(mt.range), 18) : [];
+  const countryPool = take(mountainsByCountry(mt.countryCode).filter((x) => x.countryCode === mt.countryCode), 18);
+  const nearbyPool = take(nearbyMountains(mt.lat, mt.lon, 80, mt.slug).filter((x) => x.km < 4000), 14);
+
+  // Diversify a continent's remaining peaks across COUNTRIES (round-robin, highest-first within each)
+  // so a continent list spans many nations instead of one range. Capped — client samples from this.
+  const diversifyByCountry = (list: Mountain[], cap: number): Mountain[] => {
+    const by = new Map<string, Mountain[]>();
+    for (const x of list) {
+      const l = by.get(x.countryCode);
+      if (l) l.push(x);
+      else by.set(x.countryCode, [x]);
+    }
+    const ccs = [...by.keys()].sort((a, b) => by.get(b)![0].summitM - by.get(a)![0].summitM);
+    const out: Mountain[] = [];
+    let round = 0;
+    let added = true;
+    while (out.length < cap && added) {
+      added = false;
+      for (const cc of ccs) {
+        const it = by.get(cc)![round];
+        if (it) {
+          out.push(it);
+          added = true;
+          if (out.length >= cap) break;
+        }
+      }
+      round++;
+    }
+    return out;
+  };
+
+  const chip = (x: Mountain): SuggestItem => ({ slug: x.slug, name: localizedMountainName(x.slug, x.name, lang), cc: x.countryCode, meta: m(x.summitM), rank: -x.summitM });
+  // EIN gebuendelter Abruf fuer alle Nachbargipfel, Schluessel sind die Koordinaten — also
+  // teilen sich die 34 Sprachfassungen derselben Gipfelseite denselben Abruf. Dieselbe Rechnung
+  // wie bei den Nachbarstraenden (v1.36.30). Nie fatal: ohne Werte stehen die Karten wie zuvor.
+  //
+  // Die Zelle statt des Gipfels ist hier KEIN Problem: gemessen am 04.10.2026 an 16 kuratierten
+  // Gipfeln liegt die Modellzelle im Mittel 83 m unter dem Gipfel (Maximum 215 m am Matterhorn),
+  // weil ein kuratierter Gipfel das bestimmende Gelaende seiner Zelle IST. Das sind 0,5 bis
+  // 1,4 K — eine Hoehenkorrektur waere Rauschen.
+  const countryChips: SuggestItem[] = countryPool.map(chip);
+  const rangeChips: SuggestItem[] = rangePool.map(chip);
+  const continentPools: ContinentGroup[] = mountainsByContinentGroups()
+    .map((g) => ({ key: CONTINENT_KEY[g.continent] ?? "europe", title: p(`continent.${CONTINENT_KEY[g.continent] ?? "europe"}`), peaks: diversifyByCountry(g.peaks.filter((x) => !used.has(x.slug)), 24) }))
+    .filter((g) => g.peaks.length > 0)
+    .map((g) => ({ key: g.key, title: g.title, items: g.peaks.map(chip) }));
+
   const data = await getSummitCached(mt);
 
   if (!data || !hasSummitData(data)) {
+    // ─────────────────────────────────────────────────────────────────────────────────────
+    // DER AUSFALLZWEIG WARF ALLES WEG, AUCH WAS GAR NICHT AM WETTER HAENGT.
+    //
+    // Er bestand aus einer Ueberschrift und dem Satz "voruebergehend nicht verfuegbar". Dabei
+    // steht die Haelfte dieser Seite im DATENSATZ und nicht in der Vorhersage: Hoehe,
+    // Schartenhoehe, Gebirge, Land, Koordinaten, der handgeschriebene oder aus dem eigenen
+    // Datensatz gebildete Absatz, und die Nachbargipfel. Wer waehrend eines Ausfalls kam, sah
+    // von einem Viertausender nichts als seinen Namen.
+    //
+    // Am 04.10.2026 reproduzierbar: Open-Meteo drosselte mit 429, und alle 1.550 Gipfelseiten
+    // standen gleichzeitig leer. Die robots-Sperre bleibt (summit-meta.ts setzt noindex, wenn
+    // der Abruf ausfaellt) - eine Seite ohne Messwerte soll nicht in den Index. Aber ein
+    // Besucher, der schon da ist, bekommt jetzt den Berg.
+    // ─────────────────────────────────────────────────────────────────────────────────────
     return (
-      <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
-        <ViewTitle view="summit" title={p("h1", { mountain: displayName })} summary={p("unavailable")} />
+      <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6">
+        <SetPagePlace name={displayName} countryCode={mt.countryCode} />
+        <nav className="text-xs text-ink-dim" aria-label={ps(lang, "common.breadcrumb")}>
+          <Link href={prefix || "/"} className="crumb-link">{ps(lang, "common.weatherForecast")}</Link>
+          <span className="mx-1.5">/</span>
+          <Link href={`${prefix}/mountains`} className="crumb-link">{p("breadcrumb")}</Link>
+          <span className="mx-1.5">/</span>
+          <span className="text-ink-soft">{displayName}</span>
+        </nav>
+        <ViewHero view="summit" title={p("h1", { mountain: displayName })} summary={displayBlurb ?? p("unavailable")} />
+        <p className="px-1 text-[13px] text-ink-soft" dir="ltr">
+          <span className="tnum font-semibold">{m(mt.summitM)}</span>
+          {rangeName ? <> · {rangeName}</> : null} · {country}
+          {mt.prominenceM ? <> · {p("prominence")} {m(mt.prominenceM)}</> : null}
+          <> · {n(mt.lat, 3)}°, {n(mt.lon, 3)}°</>
+        </p>
+        {summitPara && <p className="px-1 text-[13px] leading-relaxed text-ink-soft">{summitPara}</p>}
+        {displayBlurb && <p role="status" className="px-1 text-[12px] text-ink-dim">{p("unavailable")}</p>}
+        <MountainSuggestions
+          prefix={prefix}
+          regionTitle={p("regionExplore")}
+          continentTitle={p("byContinent")}
+          nearbyTitle={p("nearby")}
+          nearby={nearbyPool.map((x) => ({ slug: x.slug, name: localizedMountainName(x.slug, x.name, lang), cc: x.countryCode, elev: m(x.summitM), dist: `${n(x.km)} km`, rank: x.km }))}
+          countryTitle={p("inCountry", { country })}
+          country={countryChips}
+          rangeTitle={p("inRange", { range: rangeName ?? "" })}
+          range={rangeChips}
+          continents={continentPools}
+          show={{ nearby: 6, country: 8, range: 8, continent: 8 }}
+        />
+        <p className="px-1 text-[11px] leading-relaxed text-ink-dim">{p("source")}</p>
       </div>
     );
   }
@@ -230,55 +338,6 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
     return parts.join(" ");
   })();
 
-  // ── Suggestion pools (mutually exclusive → a peak appears in exactly ONE group; the client
-  //    component re-samples each on load for variety). Consumed by specificity so nothing repeats:
-  //    same range → same country → geographically nearby → the rest of each continent. ────────────
-  const used = new Set<string>([mt.slug]);
-  const take = <T extends Mountain>(arr: T[], cap: number): T[] => {
-    const out: T[] = [];
-    for (const x of arr) {
-      if (used.has(x.slug)) continue;
-      used.add(x.slug);
-      out.push(x);
-      if (out.length >= cap) break;
-    }
-    return out;
-  };
-  // Country list = PRIMARY country only (a border peak whose primary country is elsewhere must not
-  // show under this country's heading, e.g. Canadian peaks under "Highest peaks in United States").
-  const rangePool = mt.range ? take(mountainsByRange(mt.range), 18) : [];
-  const countryPool = take(mountainsByCountry(mt.countryCode).filter((x) => x.countryCode === mt.countryCode), 18);
-  const nearbyPool = take(nearbyMountains(mt.lat, mt.lon, 80, mt.slug).filter((x) => x.km < 4000), 14);
-
-  // Diversify a continent's remaining peaks across COUNTRIES (round-robin, highest-first within each)
-  // so a continent list spans many nations instead of one range. Capped — client samples from this.
-  const diversifyByCountry = (list: Mountain[], cap: number): Mountain[] => {
-    const by = new Map<string, Mountain[]>();
-    for (const x of list) {
-      const l = by.get(x.countryCode);
-      if (l) l.push(x);
-      else by.set(x.countryCode, [x]);
-    }
-    const ccs = [...by.keys()].sort((a, b) => by.get(b)![0].summitM - by.get(a)![0].summitM);
-    const out: Mountain[] = [];
-    let round = 0;
-    let added = true;
-    while (out.length < cap && added) {
-      added = false;
-      for (const cc of ccs) {
-        const it = by.get(cc)![round];
-        if (it) {
-          out.push(it);
-          added = true;
-          if (out.length >= cap) break;
-        }
-      }
-      round++;
-    }
-    return out;
-  };
-
-  const chip = (x: Mountain): SuggestItem => ({ slug: x.slug, name: localizedMountainName(x.slug, x.name, lang), cc: x.countryCode, meta: m(x.summitM), rank: -x.summitM });
   // EIN gebuendelter Abruf fuer alle Nachbargipfel, Schluessel sind die Koordinaten — also
   // teilen sich die 34 Sprachfassungen derselben Gipfelseite denselben Abruf. Dieselbe Rechnung
   // wie bei den Nachbarstraenden (v1.36.30). Nie fatal: ohne Werte stehen die Karten wie zuvor.
@@ -304,12 +363,6 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
       nowLabel: p("summitTemp"),
     };
   });
-  const countryChips: SuggestItem[] = countryPool.map(chip);
-  const rangeChips: SuggestItem[] = rangePool.map(chip);
-  const continentPools: ContinentGroup[] = mountainsByContinentGroups()
-    .map((g) => ({ key: CONTINENT_KEY[g.continent] ?? "europe", title: p(`continent.${CONTINENT_KEY[g.continent] ?? "europe"}`), peaks: diversifyByCountry(g.peaks.filter((x) => !used.has(x.slug)), 24) }))
-    .filter((g) => g.peaks.length > 0)
-    .map((g) => ({ key: g.key, title: g.title, items: g.peaks.map(chip) }));
   const updatedIso = new Date().toISOString();
 
   const faqs = [
