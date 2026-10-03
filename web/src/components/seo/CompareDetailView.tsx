@@ -38,6 +38,7 @@ import { composeMetaDesc } from "@/lib/seo/meta-description";
 import { CompareView, type CompareSide } from "@/components/seo/CompareView";
 import { Breadcrumb } from "@/components/seo/Breadcrumb";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
+import { ViewProse } from "@/components/seo/ViewProse";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { frInterpolate } from "@/lib/seo/fr-liaison";
 import { ps } from "@/lib/seo/i18n-seo-pages";
@@ -213,6 +214,22 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
     ? { aTemp: climA.monthlyTempNormal, aPrecip: climA.monthlyPrecipNormal, bTemp: climB.monthlyTempNormal, bPrecip: climB.monthlyPrecipNormal }
     : null;
 
+  // The one thing a comparison can say that neither city page can, and that no live reading can
+  // change: how the two places sit relative to each other and to the sun. See compare-context.ts.
+  const compareGeometry = compareContext(inLanguage as PageLang, { name: aLoc, lat: a.lat, lon: a.lon }, { name: bLoc, lat: b.lat, lon: b.lon });
+  // …and what their thirty-year normals say about each other. The month table below already has
+  // this data; here it is READ — annual gap, continentality, where the rain sits in the year —
+  // and the two most telling facts for THIS pair are the ones that get written. Which facts those
+  // are differs from pair to pair, which is the point: see compare-climate-facts.ts.
+  const climateStory = monthly
+    ? compareClimateParagraph(
+        inLanguage as PageLang,
+        { name: aLoc, lat: a.lat, temp: monthly.aTemp, precip: monthly.aPrecip },
+        { name: bLoc, lat: b.lat, temp: monthly.bTemp, precip: monthly.bPrecip },
+      )
+    : null;
+
+
   if (!ba || !bb) {
     const home = tstr(lang, "nav.home");
     return (
@@ -245,6 +262,12 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
           <Link href={cityPath(a)} className="chip">{aLoc}</Link>
           <Link href={cityPath(b)} className="chip">{bLoc}</Link>
         </div>
+        {/* Was AUCH OHNE Live-Daten gilt, stand hier bisher nicht: die Geometrie des Paares
+            (Entfernung, Breitengrad-Abstand, Halbkugel) und was die dreissigjährigen Normale der
+            beiden übereinander sagen. Beides ist reine Rechnung aus Koordinaten und Klimamittel
+            — es war schon da, der Zweig hat es nur weggeworfen und den Leser mit einem Satz
+            „gerade nicht verfügbar" und zwei Chips stehen lassen. */}
+        <ViewProse paragraphs={[compareGeometry, climateStory]} />
       </div>
     );
   }
@@ -391,21 +414,6 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
     const x = compareSuggestLabels(l);
     return [l, { weather: x.weather, holiday: x.holiday, crumb: hubStrings(l)("cmp.crumb") }];
   }));
-
-  // The one thing a comparison can say that neither city page can, and that no live reading can
-  // change: how the two places sit relative to each other and to the sun. See compare-context.ts.
-  const compareGeometry = compareContext(inLanguage as PageLang, { name: aLoc, lat: a.lat, lon: a.lon }, { name: bLoc, lat: b.lat, lon: b.lon });
-  // …and what their thirty-year normals say about each other. The month table below already has
-  // this data; here it is READ — annual gap, continentality, where the rain sits in the year —
-  // and the two most telling facts for THIS pair are the ones that get written. Which facts those
-  // are differs from pair to pair, which is the point: see compare-climate-facts.ts.
-  const climateStory = monthly
-    ? compareClimateParagraph(
-        inLanguage as PageLang,
-        { name: aLoc, lat: a.lat, temp: monthly.aTemp, precip: monthly.aPrecip },
-        { name: bLoc, lat: b.lat, temp: monthly.bTemp, precip: monthly.bPrecip },
-      )
-    : null;
 
   return (
     <AdsAllowedProvider value={compareIndexable}>

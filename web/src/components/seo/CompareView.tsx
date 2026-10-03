@@ -629,7 +629,40 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
           climate) each answered from the live data, capped with an overall recommendation. */}
       <div className="space-y-2">
         <FaqList faqs={qa} lang={code} heading={qaT.heading} />
-        <p className="rounded-2xl bg-veil px-3 py-2 text-sm font-medium text-ink">{qaRecommend}</p>
+        {/* Der Satz sagt, wie die fuenf Messwerte AUSGEHEN („gewinnt 4 der fuenf, London 1").
+            Die Schiene darueber zeigt es: ein Feld je Frage, in der Farbe der Seite, die es
+            gewonnen hat, und in der Reihenfolge der Fragen darueber — wer die Liste ueberflogen
+            hat, sieht hier dasselbe Ergebnis noch einmal als Bild. Neutral grau bleibt, was
+            unentschieden ausging; die Summe der farbigen Felder IST die Zahl im Satz. */}
+        <div className="rounded-2xl bg-veil px-3 py-2">
+          <div className="flex items-center gap-2">
+            <span className="flex h-1.5 flex-1 gap-0.5" role="img" aria-label={qaRecommend}>
+              {qa.map((it, i) => (
+                <span
+                  key={i}
+                  className="h-full flex-1 rounded-full"
+                  style={{ background: it.winner === "none" ? tint(METRIC.dew, 25) : it.winner === "a" ? SERIES_A : SERIES_B }}
+                />
+              ))}
+            </span>
+            {/* Farbpunkt UND Flagge: der Punkt bindet die Felder der Schiene an eine Stadt, die
+                Flagge sagt an welche. Ohne den Punkt waeren die Farben unerklaert, ohne die
+                Flagge die Farben unbenannt. */}
+            <span className="flex shrink-0 items-center gap-2 text-[11px] font-medium text-ink-soft" aria-hidden="true">
+              <span className="inline-flex items-center gap-1">
+                <span className="size-1.5 rounded-full" style={{ background: SERIES_A }} />
+                <Flag code={a.countryCode} className="text-[11px]" />
+                <span className="tnum">{fmtNum(aWins, tag)}</span>
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <span className="size-1.5 rounded-full" style={{ background: SERIES_B }} />
+                <Flag code={b.countryCode} className="text-[11px]" />
+                <span className="tnum">{fmtNum(bWins, tag)}</span>
+              </span>
+            </span>
+          </div>
+          <p className="mt-1.5 text-sm font-medium text-ink">{qaRecommend}</p>
+        </div>
       </div>
 
       {/* "When to go?" — Destination × Destination × travel-month. Long-term climate normals per
