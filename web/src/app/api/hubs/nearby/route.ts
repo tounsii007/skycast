@@ -37,6 +37,11 @@ import { localizedBeachName } from "@/lib/seo/beach-names-l10n";
 import { localizedSkiName } from "@/lib/seo/ski-names-l10n";
 import { SEO_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
 import { finiteNum, jsonError } from "../../_upstream";
+import { getMarineSparse } from "@/lib/forecast-server";
+import { SEA_COMFORT_ORDER, SEA_COMFORT_RAMP, seaComfortOf } from "@/lib/seo/sea-comfort";
+import { beachStrings } from "@/lib/seo/beach-i18n";
+import { BCP47 } from "@/lib/seo/i18n-seo";
+import { fmtTemp } from "@/lib/units";
 
 const CACHE = "public, max-age=600, s-maxage=86400, stale-while-revalidate=86400";
 // Mit Live-Werten darf NICHT einen Tag lang zwischengespeichert werden: die Kacheln des
@@ -82,6 +87,9 @@ async function __GET(req: Request): Promise<Response> {
   let items: NearItem[];
   // Nur im Flughafen-Zweig belegt: der Live-Zweig unten baut daraus die Kacheln.
   let nearby: ReturnType<typeof nearbyAirports> = [];
+  /** Die kuratierten Ziele dieses Laufs — festgehalten, damit der Meeresabruf unten
+   *  index-gleich zu den Zeilen ist und nicht zu einer zweiten Berechnung. */
+  let curated: ReturnType<typeof nearbyDestinations> = [];
   // Das Sprach-Praefix wird aus `lang` ABGELEITET, nicht aus der Anfrage uebernommen: ein
   // Parameter, der ungeprueft in ein href wandert, ist eine offene Weiterleitung.
   const prefix = lang === "en" ? "" : `/${lang}`;
@@ -151,7 +159,12 @@ async function __GET(req: Request): Promise<Response> {
   } else {
     // nearbyDestinations liefert die Ziele bereits nach Abstand sortiert, aber ohne die
     // Zahl — die rechnen wir hier nach, damit der Block sie anzeigen kann.
-    items = nearbyDestinations(kind as "beach" | "ski", lat, lon, n).map((d) => {
+    //
+    // Die Zielliste wird FESTGEHALTEN, nicht zweimal berechnet: der Meeresabruf unten muss
+    // genau zu diesen Zeilen gehoeren. Ein zweiter Aufruf waere zwar deterministisch, aber die
+    // Index-Gleichheit waere dann eine Annahme statt einer Tatsache.
+    curated = nearbyDestinations(kind as "beach" | "ski", lat, lon, n);
+    items = curated.map((d) => {
       const slug = curatedSlug(d.name);
       // Wie BeachView/SkiView ihre eigene H1 bilden: Vertikalen-Tabelle, dann die Ortstabelle.
       const city = localizedCity(d.name, lang, d.countryCode);
@@ -162,6 +175,29 @@ async function __GET(req: Request): Promise<Response> {
         km: Math.round(distanceKm(lat, lon, d.lat, d.lon)),
       };
     });
+  }
+
+  // „Straende in deiner Naehe" trug Namen und Entfernungen — und stand damit als einziger
+  // Block des Hubs ohne die Groesse da, um die es auf dieser Seite geht. Die Reihe DARUEBER
+  // nennt die Wassertemperatur von zwoelf Straenden der Welt, der Block darunter nicht die der
+  // sechs vor der eigenen Haustuer. EIN gebuendelter Abruf, dieselbe Form wie beim Stadt- und
+  // Flughafen-Nahbereich: fertig formatierter Wert, uebersetztes Bandwort, Bandfarbe.
+  if (kind === "beach" && u.searchParams.get("live") === "1" && curated.length) {
+    const marine = await getMarineSparse(curated.map((d) => ({ lat: d.lat, lon: d.lon })));
+    const tag = BCP47[lang];
+    const t = beachStrings(lang);
+    const withWater = items.map((it, i) => {
+      const w = marine[i]?.waterTemp ?? null;
+      const key = seaComfortOf(w);
+      return {
+        ...it,
+        value: w != null ? fmtTemp(w, "metric", true, tag) : null,
+        band: key ? t(`sea.${key}`) : null,
+        bandColor: key ? SEA_COMFORT_RAMP[SEA_COMFORT_ORDER.indexOf(key)] : null,
+      };
+    });
+    // Mit Live-Werten die kurze Frist, nicht die Tagesfrist.
+    return Response.json({ items: withWater }, { headers: { "cache-control": CACHE_LIVE } });
   }
 
   // Der Flughafen-Hub will die Kacheln MIT Messwerten — „Flughaefen in deiner Naehe" stand
