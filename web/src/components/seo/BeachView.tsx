@@ -265,7 +265,11 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
   // deutlich abhebt. „Der beste Tag ist heute" ist keine Nachricht, und ein Vorsprung von zwei
   // Punkten ist innerhalb der Modellunschaerfe kein Rat.
   const bestIdx = outlook.reduce((b, d, i) => (d.s > outlook[b].s ? i : b), 0);
-  const bestDay = bestIdx > 0 && outlook[bestIdx].s - outlook[0].s >= 8 ? bestIdx : -1;
+  // Und er muss ueberhaupt ein guter Tag SEIN. Auf /de/beach-weather/reynisfjara lauten die
+  // fuenf Werte 13, 8, 7, 26, 25 — der Dienstag war damit „der beste Tag der Woche" und bekam
+  // eine Hervorhebung, obwohl 26 von 100 niemanden an den Strand holt. Eine Markierung ist
+  // eine Empfehlung; unterhalb des Bandes „gut" gibt es nichts zu empfehlen.
+  const bestDay = bestIdx > 0 && outlook[bestIdx].s >= 50 && outlook[bestIdx].s - outlook[0].s >= 8 ? bestIdx : -1;
 
   const breakdown = [
     { key: "air" as const, label: t("bdAir"), v: Math.round(parts.air) },
