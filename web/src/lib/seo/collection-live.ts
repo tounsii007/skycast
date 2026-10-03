@@ -24,6 +24,15 @@ export interface CollectionLive {
   /** Index-gleich zur Eingabe: der fertig formatierte Wert je Eintrag, `null` ohne Messung.
    *  Geht als Prop in die Listen-Ansicht, damit die Werte im GECRAWLTEN HTML stehen. */
   chips: Array<string | null>;
+  /**
+   * Index-gleich zu `chips`: dieselbe Groesse als ROHE Zahl.
+   *
+   * Die formatierte Zeichenkette ist je Sprache anders (Dezimalkomma, arabische Einheit,
+   * nachgestelltes Gradzeichen) und laesst sich nicht zurueckrechnen. Wer die Werte einstufen
+   * oder ordnen will — „welcher Strand hat gerade das waermste Wasser?" ist die Frage, mit der
+   * Leute auf diese Seite kommen — braucht die Zahl selbst.
+   */
+  values: Array<number | null>;
   /** Was in den Chips steht — „Wassertemperatur" bei Straenden und Surfspots, sonst die
    *  Lufttemperatur. Geht als sr-only-Wort mit, sonst ist „24 °C" neben einem Ortsnamen
    *  fuer einen Screenreader eine Zahl ohne Gegenstand. */
@@ -71,7 +80,6 @@ export async function collectionLive(opts: {
   const { entries, lang, vertical, region, seedKey } = opts;
   const total = opts.total === null ? null : opts.total ?? entries.length;
   const tag = BCP47[lang];
-  const dict = collectionTemplates(lang);
   const points = entries.slice(0, MAX_POINTS);
 
   const coords = points.map((p) => ({ lat: p.lat, lon: p.lon }));
@@ -91,13 +99,19 @@ export async function collectionLive(opts: {
   // bleibt — dann stimmt allerdings auch das sr-only-Wort nicht mehr, weshalb die Beschriftung
   // dem GEWAEHLTEN Wert folgt und nicht der Vertikale.
   const seaOf = (i: number) => (wantsSea ? marine[i]?.waterTemp ?? null : null);
-  const chips: Array<string | null> = entries.map((_, i) => {
+  // Die rohe Zahl hinter dem Chip — dieselbe Auswahllogik, nur ohne Formatierung.
+  const values: Array<number | null> = entries.map((_, i) => {
     const sea = seaOf(i);
-    if (vertical === "surf") return marine[i]?.waveHeight != null ? `${fmtNum(marine[i]!.waveHeight!, tag, { maximumFractionDigits: 1 })} m` : null;
+    if (vertical === "surf") return marine[i]?.waveHeight ?? null;
     if (wantsSea && sea == null) return null;
-    if (sea != null) return fmtTemp(sea, "metric", true, tag);
-    const b = briefs[i];
-    return b ? fmtTemp(b.temperature, "metric", true, tag) : null;
+    if (sea != null) return sea;
+    return briefs[i]?.temperature ?? null;
+  });
+  const chips: Array<string | null> = entries.map((_, i) => {
+    const v = values[i];
+    if (v == null) return null;
+    if (vertical === "surf") return `${fmtNum(v, tag, { maximumFractionDigits: 1 })} m`;
+    return fmtTemp(v, "metric", true, tag);
   });
   const anySea = entries.some((_, i) => seaOf(i) != null);
 
@@ -112,6 +126,7 @@ export async function collectionLive(opts: {
 
   return {
     chips,
+    values,
     // Die zweite Zeile traegt, was der Chip NICHT schon zeigt: am Strand steht oben das Wasser,
     // also darunter Wellenhoehe und Periode; am Surfspot steht oben die Wellenhoehe, also
     // darunter Periode und Wasser. Ohne Meer bleibt der Wind.

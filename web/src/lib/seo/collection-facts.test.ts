@@ -144,3 +144,41 @@ describe("collectionFacts", () => {
     expect(composeCollectionProse(collectionTemplates("de"), [], "x", 3)).toBe("");
   });
 });
+
+describe("Spannensatz: die Differenz der ANGEZEIGTEN Zahlen", () => {
+  // Befund vom 03.10.2026 auf /de/beach-weather/country/spain: „Menorca meldet 26°, Playa de
+  // Rodas nur 16° – 11° Unterschied." Die Endpunkte werden einzeln auf ganze Grad gerundet
+  // (fmtTemp), die Differenz kam aus den Rohwerten: 26,4 − 15,6 = 10,8 → 11. Der Leser rechnet
+  // 26 − 16 = 10 und sieht einen Satz, der sich selbst widerspricht.
+  const seaEntries = (a: number, b: number) => [
+    { name: "Menorca", lat: 39.9, lon: 4.1, brief: null, seaTempC: a },
+    { name: "Playa de Rodas", lat: 42.2, lon: -8.9, brief: null, seaTempC: b },
+  ];
+
+  it("rechnet aus den gerundeten Endpunkten, nicht aus den Messwerten", () => {
+    const f = collectionFacts(seaEntries(26.4, 15.6), { ...O, sea: true });
+    const spread = f.find((x) => x.kind === "seaSpread");
+    expect(spread).toBeTruthy();
+    expect(spread!.vars.warmT).toBe("26°");
+    expect(spread!.vars.coolT).toBe("16°");
+    expect(spread!.vars.delta).toBe("10°");
+  });
+
+  it("bleibt bei glatten Werten unveraendert", () => {
+    const f = collectionFacts(seaEntries(34, 16), { ...O, sea: true });
+    const spread = f.find((x) => x.kind === "seaSpread");
+    expect(spread!.vars.delta).toBe("18°");
+  });
+
+  it("die drei Zahlen des Satzes gehen in JEDER Stichprobe auf", () => {
+    const num = (s: string) => parseInt(String(s).replace(/[^\d-]/g, ""), 10);
+    for (let i = 0; i < 200; i++) {
+      const a = 5 + Math.random() * 25;
+      const b = 5 + Math.random() * 25;
+      const f = collectionFacts(seaEntries(Math.max(a, b), Math.min(a, b)), { ...O, sea: true });
+      const spread = f.find((x) => x.kind === "seaSpread");
+      if (!spread) continue; // unter der Schwelle — dann steht der Satz gar nicht da
+      expect(num(spread.vars.warmT as string) - num(spread.vars.coolT as string)).toBe(num(spread.vars.delta as string));
+    }
+  });
+});

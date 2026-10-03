@@ -24,6 +24,8 @@ import { Flag } from "@/components/ui/Flag";
 import { stableHash } from "@/lib/seo/stable-hash";
 import { collectionLive, type CollectionVertical } from "@/lib/seo/collection-live";
 import { ps } from "@/lib/seo/i18n-seo-pages";
+import { SEA_COMFORT_ORDER, SEA_COMFORT_RAMP, seaComfortOf } from "@/lib/seo/sea-comfort";
+import { SEA_STATE_RAMP, WAVE_CUTS, bandIndexOf } from "@/lib/seo/beach-score";
 import { localizedCountry } from "@/lib/place-i18n";
 import { countryName } from "@/lib/seo/place-format";
 import type { PageLang } from "@/lib/seo/i18n-seo";
@@ -110,30 +112,68 @@ export async function CollectionHubLive({
   // Dieselbe Karte wie "Weltweit" auf der Wetterseite und in ViewHubLive (22.09.2026):
   // sichtbare Ueberschrift, Flagge, Name, Wert fett in Tintenfarbe.
   const headingId = `hub-live-${vertical}`;
+
+  // NACH WERT GEORDNET, wo die Ordnung eine Frage beantwortet. Die Auswahl der zwoelf bleibt
+  // die geografische Streuung (siehe spreadSample) — nur die Reihenfolge wechselt. Am Meer ist
+  // "waermstes Wasser zuerst" bzw. "groesste Welle zuerst" genau die Frage, mit der Leute auf
+  // diese Seite kommen; am Berg waere "waermster Gipfel zuerst" das Gegenteil einer Auskunft,
+  // deshalb behalten ski und mountain ihre Reihenfolge.
+  const ranked = vertical === "beach" || vertical === "surf";
+
+  // DIE ZAHL TRAEGT IHRE EINSTUFUNG. Vorher standen 34 °C und 16 °C in derselben Tintenfarbe
+  // nebeneinander — der eine ist badewannenwarm, der andere braucht einen Neoprenanzug, und
+  // die Reihe sagte darueber nichts. Dieselben Baender wie auf der Strandseite, damit die
+  // Farbe hier und dort dasselbe heisst.
+  const bandColor: ((v: number | null) => string | null) | null =
+    vertical === "beach"
+      ? (v) => {
+          const k = seaComfortOf(v);
+          return k ? SEA_COMFORT_RAMP[SEA_COMFORT_ORDER.indexOf(k)] : null;
+        }
+      : vertical === "surf"
+        ? (v) => {
+            const i = bandIndexOf(v, WAVE_CUTS);
+            return i == null ? null : SEA_STATE_RAMP[i];
+          }
+        : null;
+
+  const order = picked.map((_, i) => i);
+  if (ranked) order.sort((a, b) => (live.values[b] ?? -Infinity) - (live.values[a] ?? -Infinity));
+
   return (
     <section className="rounded-3xl glass p-5" aria-labelledby={headingId}>
-      {/* Nicht "Weltweit": der Zaehlsatz darunter beginnt selbst mit "Weltweit: 2.405 Straende …"
-          — die Ueberschrift nennt, was die Chips zeigen (die Werte von jetzt). */}
-      <h2 id={headingId} className="text-sm font-semibold text-ink">{ps(lang, "common.worldwide")} ? {live.chipLabel}</h2>
+      {/* Die Ueberschrift nennt, was die Chips zeigen — und NUR das. Hier stand
+          `{Weltweit} ? {Wassertemperatur}`: ein woertliches Fragezeichen als Trennzeichen, auf
+          allen vier Sammel-Hubs in 34 Sprachen. „Weltweit" faellt mit weg, denn der Zaehlsatz
+          direkt darunter beginnt selbst mit „Weltweit: 2.405 Strände auf dieser Seite" — genau
+          das stand auch schon im Kommentar, der hier vorher gegen den Code sprach. */}
+      <h2 id={headingId} className="text-sm font-semibold text-ink">{live.chipLabel}</h2>
       {live.prose && <p className="mt-2 text-sm leading-relaxed text-ink-soft">{live.prose}</p>}
       <ul className="mt-3 flex flex-wrap gap-2">
-        {picked.map((e, i) => (
-          <li key={e.href}>
-            <Link href={`${prefix}${e.href}`} className="chip-icon">
-              <Flag code={e.countryCode} className="-ms-0.5" />
-              {e.label ?? e.name}
-              {live.chips[i] && (
-                <span className="tnum font-semibold text-ink">
-                  {live.chips[i]}
-                  <span className="ms-1 text-xs font-normal text-ink-dim">{live.chipLabel}</span>
-                </span>
-              )}
-              {live.details?.[i] && <span className="block text-xs text-ink-soft">{live.details[i]}</span>}
-              {/* Die Flagge traegt das Land visuell; ein Screenreader braucht es ausgeschrieben. */}
-              <span className="sr-only">{localizedCountry(e.countryCode, lang, countryName(e.countryCode))}</span>
-            </Link>
-          </li>
-        ))}
+        {order.map((i) => {
+          const e = picked[i];
+          const band = bandColor?.(live.values[i] ?? null) ?? null;
+          return (
+            <li key={e.href}>
+              <Link href={`${prefix}${e.href}`} className="chip-icon">
+                <Flag code={e.countryCode} className="-ms-0.5" />
+                {e.label ?? e.name}
+                {live.chips[i] && (
+                  <span dir="ltr" className="tnum font-semibold" style={band ? { color: band } : undefined}>
+                    {live.chips[i]}
+                    {/* Die Groesse steht EINMAL in der Ueberschrift darueber, nicht zwoelfmal
+                        in der Reihe. Fuer einen Screenreader bleibt sie an jedem Wert: „30 °C"
+                        neben einem Ortsnamen ist sonst eine Zahl ohne Gegenstand. */}
+                    <span className="sr-only"> {live.chipLabel}</span>
+                  </span>
+                )}
+                {live.details?.[i] && <span className="block text-xs text-ink-soft">{live.details[i]}</span>}
+                {/* Die Flagge traegt das Land visuell; ein Screenreader braucht es ausgeschrieben. */}
+                <span className="sr-only">{localizedCountry(e.countryCode, lang, countryName(e.countryCode))}</span>
+              </Link>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );

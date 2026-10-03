@@ -154,7 +154,12 @@ export function collectionFacts(entries: CollectionEntry[], o: FactOptions): Col
   if (tempPool.length >= 2) {
     const warm = tempPool.reduce((a, b) => (b.t > a.t ? b : a));
     const cool = tempPool.reduce((a, b) => (b.t < a.t ? b : a));
-    const delta = Math.round(warm.t - cool.t);
+    // DIE DIFFERENZ DER ANGEZEIGTEN ZAHLEN, nicht der gemessenen. `o.temp()` rundet jeden
+    // Endpunkt auf eine ganze Zahl (fmtTemp), die Differenz wurde aber aus den Rohwerten
+    // gebildet. Auf /de/beach-weather/country/spain stand dadurch am 03.10.2026: „Menorca
+    // meldet 26°, Playa de Rodas nur 16° – 11° Unterschied." 26 minus 16 ist 10; der Leser
+    // rechnet mit, und der Satz widerspricht sich selbst. (26,4 − 15,6 = 10,8 → 11.)
+    const delta = Math.round(warm.t) - Math.round(cool.t);
 
     if (delta >= MIN_SPREAD_K && warm.name !== cool.name) {
       // Der Spannungs-Satz ist der staerkste, den eine Landesliste hat: er sagt etwas, das auf
