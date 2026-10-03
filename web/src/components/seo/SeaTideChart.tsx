@@ -4,6 +4,7 @@ import { useId, useState } from "react";
 import { fmtNum, lengthUnit } from "@/lib/units";
 import { BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import { ACCENTS, tint } from "@/lib/colors";
+import { SEA_COMFORT_ORDER, SEA_COMFORT_RAMP, seaComfortOf } from "@/lib/seo/sea-comfort";
 
 export interface SeaTideHour {
   label: string; // "14:00"
@@ -55,6 +56,26 @@ export const TIDE_MIN_SPAN_M = 0.6;
  * flache Reihe auf die untere Kante — und das liest sich wie „Minimum", nicht wie
  * „unveraendert". Zentriert liegt sie in der Mitte, wo sie hingehoert.
  */
+/**
+ * Das gemeinsame Zeitraster beider Kurven.
+ *
+ * Die Stundenbeschriftung stand nur unter der UNTEREN Kurve — die Wassertemperatur darueber
+ * hatte damit ueberhaupt keinen Zeitbezug, und ihre Delle „irgendwo rechts" liess sich keiner
+ * Uhrzeit zuordnen. Dieselben Sechs-Stunden-Linien in beiden Plots binden sie zusammen und
+ * geben der oberen ihre Achse, ohne eine zweite Beschriftung zu brauchen.
+ *
+ * Bewusst sehr leise: ein Raster, das mit der Kurve um Aufmerksamkeit ringt, ist Dekoration.
+ */
+function TimeGrid({ ticks, x }: { ticks: Array<{ i: number }>; x: (i: number) => number }) {
+  return (
+    <g aria-hidden="true">
+      {ticks.map(({ i }) => (
+        <line key={i} x1={x(i)} y1={PAD} x2={x(i)} y2={H - PAD} stroke="var(--color-ink)" strokeOpacity="0.07" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+      ))}
+    </g>
+  );
+}
+
 export function bandScale(lo: number, hi: number, minSpan: number): (v: number) => number {
   const span = Math.max(minSpan, hi - lo);
   const mid = (lo + hi) / 2;
@@ -153,7 +174,30 @@ export function SeaTideChart({ hours, nowIndex, showTide, labels = EN_LABELS, la
   // eine vollkommen flache Reihe auf der unteren Kante — und das liest sich wie „Minimum",
   // nicht wie „unveraendert".
   const tY = bandScale(tMin, tMax, SEA_MIN_SPAN_K);
-  const tempRange = tMax - tMin;
+  // DIE KURVE TRAEGT IHR BAND. Sie war durchweg `--color-cold` — dieselbe Farbe fuer 4 °C
+  // Island und 30 °C Karibik. Die Kachel darueber stuft das Wasser laengst ein (kalt / frisch /
+  // angenehm / warm); die Kurve sagte darueber nichts. Jetzt faerbt sie sich nach derselben
+  // Leiter, mit HARTEN Uebergaengen an den Schwellen: wo die Reihe 20 °C kreuzt, wechselt die
+  // Farbe sichtbar, statt zu verlaufen — eine Schwelle ist eine Kante, kein Verlauf.
+  const seaColorAt = (v: number | null) => {
+    const k = seaComfortOf(v);
+    return k ? SEA_COMFORT_RAMP[SEA_COMFORT_ORDER.indexOf(k)] : "var(--color-cold)";
+  };
+  const seaStops: Array<{ at: number; color: string }> = [];
+  for (let i = 0; i < hours.length; i++) {
+    const v = hours[i].seaTemp;
+    if (v == null) continue;
+    const c = seaColorAt(v);
+    const at = (i / Math.max(1, hours.length - 1)) * 100;
+    const prev = seaStops[seaStops.length - 1];
+    if (!prev) { seaStops.push({ at: 0, color: c }); continue; }
+    if (prev.color !== c) {
+      // Zwei Haltepunkte an derselben Stelle = eine Kante statt eines Verlaufs.
+      seaStops.push({ at, color: prev.color }, { at, color: c });
+    }
+  }
+  if (seaStops.length) seaStops.push({ at: 100, color: seaStops[seaStops.length - 1].color });
+  const seaMainColor = seaStops.length ? seaStops[0].color : "var(--color-cold)";
   const tempPts = hours.map((h, i) => (h.seaTemp != null ? { x: x(i), y: tY(h.seaTemp) } : null)).filter((p): p is { x: number; y: number } => p != null);
   const tempLine = smooth(tempPts);
   const tempArea = tempPts.length ? `${tempLine} L ${tempPts[tempPts.length - 1].x},${H} L ${tempPts[0].x},${H} Z` : "";
@@ -222,15 +266,23 @@ export function SeaTideChart({ hours, nowIndex, showTide, labels = EN_LABELS, la
       <div className="relative">
         <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-16 w-full" role="img" aria-label={labels.seaTemp}>
           <defs>
+            {/* Waagerechter Verlauf fuer die LINIE: er traegt die Baender ueber die Zeit. */}
+            <linearGradient id={`stcL${uid}`} x1="0" y1="0" x2="1" y2="0">
+              {seaStops.map((st, i) => (
+                <stop key={i} offset={`${st.at}%`} stopColor={st.color} />
+              ))}
+            </linearGradient>
+            {/* Senkrechter Verlauf fuer die FLAECHE, in der Farbe des ersten Bandes. */}
             <linearGradient id={`stcT${uid}`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="var(--color-cold)" stopOpacity="0.35" />
-              <stop offset="1" stopColor="var(--color-cold)" stopOpacity="0" />
+              <stop offset="0" stopColor={seaMainColor} stopOpacity="0.35" />
+              <stop offset="1" stopColor={seaMainColor} stopOpacity="0" />
             </linearGradient>
           </defs>
+          <TimeGrid ticks={ticks} x={x} />
           <path className={`stc-area-${uid}`} d={tempArea} fill={`url(#stcT${uid})`} />
-          <path className={`stc-line-${uid}`} d={tempLine} fill="none" stroke="var(--color-cold)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+          <path className={`stc-line-${uid}`} d={tempLine} fill="none" stroke={seaStops.length ? `url(#stcL${uid})` : seaMainColor} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
           {nowIndex >= 0 && hours[nowIndex]?.seaTemp != null && (
-            <circle cx={x(nowIndex)} cy={tY(hours[nowIndex].seaTemp as number)} r="3.5" fill="var(--color-cold)" stroke="#fff" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+            <circle cx={x(nowIndex)} cy={tY(hours[nowIndex].seaTemp as number)} r="3.5" fill={seaColorAt(hours[nowIndex].seaTemp)} stroke="#fff" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
           )}
         </svg>
         <HoverLayer rows={tempRows} n={n} color="var(--color-cold)" fmt={tempFmt} hi={hi} setHi={setHi} />
@@ -250,6 +302,7 @@ export function SeaTideChart({ hours, nowIndex, showTide, labels = EN_LABELS, la
                   <stop offset="1" stopColor={ACCENTS.info} stopOpacity="0" />
                 </linearGradient>
               </defs>
+              <TimeGrid ticks={ticks} x={x} />
               <path className={`stc-area-${uid}`} d={tideArea} fill={`url(#stcD${uid})`} />
               <path className={`stc-line-${uid}`} d={tideLine} fill="none" stroke={ACCENTS.info} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
               {extrema.map((e, k) => (
