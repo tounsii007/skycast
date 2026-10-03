@@ -40,12 +40,10 @@ import { dayColumnLabel } from "@/lib/day-column";
 import type { City } from "@/lib/world-cities";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
 import { isRetiredView } from "@/lib/seo/retired-views";
+import { windAloftColor, snowColor, FROST, TEMP_SCALE_C } from "@/lib/seo/mountain-bands";
 
 // `slug` (the requested segments) is still accepted for route parity but deliberately NOT read:
 // every URL this page publishes about itself is derived from the RESOLVED `city`.
-// Feste Achse fuer die Temperaturbalken der Hoehenleiter (± °C um die Null) und die Frostfarbe.
-const TEMP_SCALE_C = 25;
-const FROST = "#7fb2ff";
 
 export async function MountainWeather({ city, lang }: { city: City; lang: PageLang; slug: string[] }) {
   const bcp = BCP47[lang];
@@ -468,21 +466,4 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
     </div>
     </AdsAllowedProvider>
   );
-}
-
-/** Farbe des Windes auf Hoehe: ab 25 km/h spuerbar, ab 40 anstrengend, ab 60 am Grat gefaehrlich. */
-function windAloftColor(kmh: number | null): string {
-  if (kmh == null) return "var(--color-ink-dim)";
-  if (kmh >= 60) return ACCENTS.bad;
-  if (kmh >= 40) return ACCENTS.warn;
-  if (kmh >= 25) return ACCENTS.mod;
-  return "var(--color-ink-dim)";
-}
-
-/** Farbe der Neuschneesaeule nach Menge — ab 5 cm wird es fuer eine Tour relevant, ab 20 cm
- *  aendert es die Lage (Spuren, Lawinensituation). */
-function snowColor(cm: number): string {
-  if (cm >= 20) return "#8b7bff";
-  if (cm >= 5) return "#7fb2ff";
-  return "#bcd4f6";
 }

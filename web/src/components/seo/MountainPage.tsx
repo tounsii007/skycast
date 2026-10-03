@@ -36,6 +36,7 @@ import { summitContext } from "@/lib/seo/summit-context";
 import { MountainSuggestions, type SuggestCard, type SuggestItem, type ContinentGroup } from "@/components/seo/MountainSuggestions";
 import type { Mountain } from "@/lib/mountains-data";
 import { numRange } from "@/lib/i18n-punctuation";
+import { altitudeLadder, windAloftColor, FROST, TEMP_SCALE_C } from "@/lib/seo/mountain-bands";
 
 const ACTIVITY_ORDER: ActivityKey[] = ["hiking", "climbing", "trailRunning", "skiing", "powder", "photography", "stargazing"];
 
@@ -92,15 +93,6 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
   });
   const hazard = peakHazard(data.scoreHours);
 
-  // Altitude bands: valley (grid elevation) → each pressure level up to the summit → the summit itself.
-  const bands = [
-    ...(data.gridElevationM != null ? [{ altitudeM: data.gridElevationM, tempC: now.valleyTempC, windKmh: null as number | null, windDir: null as number | null, kind: "valley" as const }] : []),
-    ...data.levels
-      .filter((L) => L.altitudeM != null && L.altitudeM > (data.gridElevationM ?? 0) + 150 && L.altitudeM < mt.summitM - 150)
-      .map((L) => ({ altitudeM: L.altitudeM, tempC: L.tempC, windKmh: L.windKmh, windDir: L.windDir, kind: "level" as const })),
-    { altitudeM: mt.summitM, tempC: now.summitTempC, windKmh: now.summitWindKmh, windDir: now.windDir, kind: "summit" as const },
-  ];
-  const maxAlt = Math.max(1, ...bands.map((b) => b.altitudeM ?? 0));
 
   // ── Was der Wochenausblick eigentlich zeigt ───────────────────────────────────────────
   // Die Balkenhoehe misst den SCHNEE, die Zahl ueber dem Balken die Temperatur. Wer die Saeulen
@@ -128,8 +120,31 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
     const v = interpToAltitude(data.gridElevationM ?? alt, now.valleyTempC, levelsForInterp, alt);
     return v != null ? Math.round(v * 10) / 10 : null;
   };
+  // Dasselbe fuer den Wind — eine gerechnete Zwischenstufe der Hoehenleiter soll keine leere
+  // Windspalte tragen, und der Wind auf Hoehe ist genau die Zahl, die am Grat entscheidet.
+  const windLevelsForInterp = data.levels.map((L) => ({ altM: L.altitudeM, val: L.windKmh }));
+  const windAt = (alt: number): number | null => {
+    const v = interpToAltitude(data.gridElevationM ?? alt, null, windLevelsForInterp, alt);
+    return v != null ? Math.round(v) : null;
+  };
   const valleyAltM = mt.valleyM ?? data.gridElevationM;
   const valleyStageTempC = mt.valleyM != null ? tempAt(mt.valleyM) : now.valleyTempC;
+
+  // Die Hoehenleiter Tal → Gipfel. Sie stand auf dem MODELLGITTER und war damit auf jedem
+  // gemessenen Gipfel zwei Zeilen lang, deren untere „Tal" hiess und 9 bis 158 m unter dem
+  // Gipfel lag — siehe lib/seo/mountain-bands.ts.
+  const ladder = altitudeLadder({
+    summitM: mt.summitM,
+    summitTempC: now.summitTempC,
+    summitWindKmh: now.summitWindKmh,
+    summitWindDir: now.windDir,
+    valleyM: mt.valleyM,
+    gridElevationM: data.gridElevationM,
+    gridTempC: now.valleyTempC,
+    levels: data.levels,
+    tempAt,
+    windAt,
+  });
 
   const summary = p("summary", {
     mountain: displayName,
@@ -415,31 +430,64 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
         <h2 className="mb-1 text-sm font-semibold text-ink">{p("altitudeHeading")}</h2>
         <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("altitudeNote")}</p>
         <ul className="space-y-2.5" dir="ltr">
-          {bands.slice().reverse().map((b, i) => {
-            const widthPct = Math.max(6, ((b.altitudeM ?? 0) / maxAlt) * 100);
-            const cold = b.tempC != null && b.tempC <= 0;
-            const label = b.kind === "summit" ? p("summitShort") : b.kind === "valley" ? p("valleyShort") : null;
+          {ladder.slice().reverse().map((b, i) => {
+            // Der Balken misst die TEMPERATUR, nicht die Hoehe — und waechst von der NULLLINIE,
+            // nach rechts ueber null, nach links darunter. Vorher war seine Laenge
+            // `altitudeM / maxAlt`: der oberste Balken war immer der laengste, egal ob −12 °C
+            // oder +3 °C an ihm standen, und die Hoehe stand links ohnehin als Zahl. Dieselbe
+            // Darstellung wie auf der Ortsseite (MountainWeather), die diesen Fehler schon
+            // hinter sich hat.
+            const t = b.tempC;
+            const cold = t != null && t <= 0;
+            const half = (t == null ? 0 : Math.min(1, Math.abs(t) / TEMP_SCALE_C)) * 50;
+            const c = cold ? FROST : ACCENTS.info;
+            const label = b.kind === "summit" ? p("summitShort") : b.kind === "valley" ? p("valleyShort") : b.kind === "mid" ? p("midShort") : null;
             return (
               <li key={i}>
                 <HoverTip
                   className="block"
-                  ariaLabel={`${m(b.altitudeM)} · ${n(b.tempC, 1)} °C`}
-                  tip={{ label: m(b.altitudeM), value: `${n(b.tempC, 1)} °C`, sub: b.windKmh != null ? `${p("wind")} ${n(b.windKmh)} ${speedUnit("metric", lang)} ${b.windDir != null ? compass(b.windDir, lang) : ""}`.trim() : undefined, accent: cold ? "#7fb2ff" : ACCENTS.info }}
+                  ariaLabel={`${m(b.altitudeM)} · ${n(b.tempC, 0)} °C`}
+                  tip={{ label: m(b.altitudeM), value: `${n(b.tempC, 0)} °C`, sub: b.windKmh != null ? `${p("wind")} ${n(b.windKmh)} ${speedUnit("metric", lang)} ${b.windDir != null ? compass(b.windDir, lang) : ""}`.trim() : undefined, accent: c }}
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-20 shrink-0 text-end text-[11px] font-semibold tabular-nums text-ink-soft">{m(b.altitudeM)}{label && <span className="ms-1 text-[10px] font-normal text-ink-dim">·{label}</span>}</div>
-                    <div className="h-6 flex-1 overflow-hidden rounded-md" style={{ background: tint(cold ? "#7fb2ff" : ACCENTS.info, 10) }}>
-                      <div className="flex h-full min-w-fit items-center rounded-md px-2" style={{ width: `${widthPct}%`, background: `linear-gradient(to right, ${tint(cold ? "#7fb2ff" : ACCENTS.info, 40)}, ${cold ? "#7fb2ff" : ACCENTS.info})` }}>
-                        <span className="tnum text-[11px] font-bold text-white/95 [text-shadow:0_1px_2px_rgba(0,0,0,0.4)]">{n(b.tempC, 1)}°</span>
-                      </div>
+                    <div className="w-24 shrink-0 text-end text-[11px] font-semibold tabular-nums text-ink-soft">{m(b.altitudeM)}{label && <span className="ms-1 text-[10px] font-normal text-ink-dim">·{label}</span>}</div>
+                    <div className="relative h-6 flex-1 overflow-hidden rounded-md" style={{ background: tint(c, 8) }}>
+                      {/* Die Nulllinie in der Mitte — die einzige Grenze, die am Berg zaehlt. */}
+                      <span aria-hidden="true" className="absolute inset-y-0 left-1/2 w-px" style={{ background: "var(--color-ink)", opacity: 0.3 }} />
+                      <div
+                        className="absolute inset-y-0 rounded-md"
+                        style={{
+                          left: cold ? `${50 - half}%` : "50%",
+                          width: `${Math.max(1.5, half)}%`,
+                          background: `linear-gradient(to ${cold ? "left" : "right"}, ${tint(c, 45)}, ${c})`,
+                        }}
+                      />
+                      <span
+                        className="absolute top-1/2 -translate-y-1/2 tnum text-[11px] font-bold text-ink"
+                        style={cold ? { right: "51%", paddingRight: "0.35rem" } : { left: "51%", paddingLeft: "0.35rem" }}
+                      >
+                        {n(b.tempC, 0)}°
+                      </span>
                     </div>
-                    <div className="w-24 shrink-0 text-[11px] tabular-nums text-ink-dim">{b.windKmh != null ? `${n(b.windKmh)} ${speedUnit("metric", lang)} ${b.windDir != null ? compass(b.windDir, lang) : ""}` : "—"}</div>
+                    {/* Der Wind auf Hoehe trug keine Einstufung: 2 km/h und 90 km/h standen in
+                        derselben grauen Zahl. Dieselben Schnitte wie auf der Ortsseite. */}
+                    <div className="w-24 shrink-0 text-[11px] font-medium tabular-nums" style={{ color: windAloftColor(b.windKmh) }}>
+                      {b.windKmh != null ? `${n(b.windKmh)} ${speedUnit("metric", lang)} ${b.windDir != null ? compass(b.windDir, lang) : ""}` : "—"}
+                    </div>
                   </div>
                 </HoverTip>
               </li>
             );
           })}
         </ul>
+        {/* Die Leiter als Satz: Balkenlaengen und Farben sind fuer einen Screenreader nichts. */}
+        <p className="sr-only">
+          {ladder
+            .slice()
+            .reverse()
+            .map((b) => `${m(b.altitudeM)}: ${n(b.tempC, 0)} °C${b.windKmh != null ? `, ${p("wind")} ${n(b.windKmh)} ${speedUnit("metric", lang)}` : ""}`)
+            .join(". ")}
+        </p>
       </section>
 
       {/* ── Multi-day outlook (7 d tier 1 · 16 d tier 2/3) ──────────────────── */}

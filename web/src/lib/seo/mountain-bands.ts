@@ -1,0 +1,169 @@
+// Die gemeinsamen SCHWELLEN der Berg-Ansichten — eine Quelle fuer /mountain-weather (Ort) und
+// /mountains/<slug> (benannter Gipfel), damit dieselbe Zahl auf beiden Seiten dasselbe heisst.
+//
+// Vorher stand jede Schwelle in genau einer der beiden Dateien: `windAloftColor` und `snowColor`
+// als lokale Funktionen am Fuss von MountainWeather.tsx, die Gipfelseite ohne jede Schwelle
+// (jeder Wind grau, jede Hoehenzeile dieselbe Farbe). Dieselbe Boee bekam deshalb auf der
+// Ortsseite Rot und auf der Gipfelseite nichts.
+//
+// Dazu die HOEHENLEITER als reine Funktion. Sie ist der Grund, dass es diese Datei gibt:
+// Die Gipfelseite baute ihre Leiter aus den Druckflaechen zwischen `gridElevationM + 150` und
+// `summitM - 150` — dem MODELLGITTER, nicht dem Tal. Fuer einen Gipfel liegt die Gitterzelle
+// aber fast auf dem Gipfel: am Mont Blanc 4.792 m gegen 4.806 m. Das Fenster war damit leer, und
+// uebrig blieben zwei Zeilen, 14 m und 0,1 °C auseinander, von denen die untere „Tal" hiess —
+// waehrend die Kachel darueber das echte Tal mit 1.035 m und 17 °C nannte. Gemessen am
+// 03.10.2026: 16 von 16 gepruefen Gipfeln trugen genau diese zwei Zeilen (9 bis 158 m Abstand).
+// Der Fuss der Leiter ist jetzt das KURATIERTE Tal (`valleyM`, bei 1.322 von 1.427 Gipfeln
+// vorhanden), und erst dessen Fenster laesst die Druckflaechen wieder herein.
+
+import { ACCENTS } from "@/lib/colors";
+
+/** Frostblau — die Farbe aller Werte, die am Berg unter null liegen. */
+export const FROST = "#7fb2ff";
+
+/** Halbe Breite der Temperaturachse der Leiter (± °C um die Nulllinie). */
+export const TEMP_SCALE_C = 25;
+
+/**
+ * Wind auf Hoehe, km/h: ab 25 spuerbar, ab 40 anstrengend, ab 60 ist ein ausgesetzter Grat
+ * kein Ort mehr zum Sein. Die Schnitte stehen hier, damit Ortsseite und Gipfelseite dieselben
+ * nehmen.
+ */
+export const WIND_CUTS = [25, 40, 60] as const;
+
+export function windAloftColor(kmh: number | null | undefined): string {
+  if (kmh == null || !Number.isFinite(kmh)) return "var(--color-ink-dim)";
+  if (kmh >= WIND_CUTS[2]) return ACCENTS.bad;
+  if (kmh >= WIND_CUTS[1]) return ACCENTS.warn;
+  if (kmh >= WIND_CUTS[0]) return ACCENTS.mod;
+  return "var(--color-ink-dim)";
+}
+
+/** Neuschnee, cm: ab 5 fuer eine Tour relevant, ab 20 aendert es die Lage (Spuren, Lawine). */
+export const SNOW_CUTS = [5, 20] as const;
+
+export function snowColor(cm: number): string {
+  if (cm >= SNOW_CUTS[1]) return "#8b7bff";
+  if (cm >= SNOW_CUTS[0]) return FROST;
+  return "#bcd4f6";
+}
+
+// ── Die Hoehenleiter ────────────────────────────────────────────────────────────────────────
+export type LadderKind = "valley" | "mid" | "level" | "summit";
+
+export interface LadderRow {
+  altitudeM: number;
+  tempC: number | null;
+  windKmh: number | null;
+  windDir: number | null;
+  kind: LadderKind;
+}
+
+export interface LadderLevel {
+  altitudeM: number | null;
+  tempC: number | null;
+  windKmh: number | null;
+  windDir: number | null;
+}
+
+/** Mindestabstand zweier Sprossen — darunter sind es zwei Namen fuer dieselbe Hoehe. */
+const MIN_GAP_M = 250;
+
+/**
+ * Ab wie viel Relief der kuratierte Talboden eine eigene Zeile bekommt.
+ *
+ * Niedrig, weil der Datensatz niedrige Berge wirklich fuehrt: 54 der 1.445 Gipfel mit `valleyM`
+ * haben unter 700 m Relief, 25 unter 500, und der Holterberg steigt 50 m aus seinem Tal
+ * (gemessen 03.10.2026). Zwei Zeilen mit derselben Temperatur sind dort die richtige Auskunft —
+ * auf 60 m Hoehenunterschied GIBT es keinen Temperaturunterschied.
+ */
+const FOOT_MIN_RELIEF_M = 50;
+
+/**
+ * Ab wie viel Abstand die MODELLGITTERZELLE als Fuss eintritt, wenn kein Tal kuratiert ist.
+ *
+ * Deutlich hoeher: eine Zelle, die 9 m unter dem Gipfel liegt (Mount Washington 1.917/1.908),
+ * ist kein Tal, und genau diese Zeile hiess vorher so.
+ */
+const GRID_MIN_RELIEF_M = 400;
+
+/**
+ * Baut die Leiter Tal → Gipfel.
+ *
+ * `valleyM` ist der kuratierte Talboden des Gipfels; fehlt er, tritt die Gitterhoehe ein, und
+ * fehlt auch die oder liegt sie zu dicht unter dem Gipfel, hat die Leiter keinen Fuss und
+ * beginnt 3.000 m unter dem Gipfel — dann traegt sie nur Druckflaechen und den Gipfel, aber
+ * nennt KEINE davon „Tal".
+ *
+ * Sprossen sind zuerst die echten Druckflaechen im Fenster. Bleiben davon weniger als zwei und
+ * ist das Relief gross genug, treten abgeleitete Zwischenstufen ein (gleichmaessig geteilt,
+ * Temperatur und Wind aus der Interpolation des Aufrufers) — besser eine gerechnete Stufe als
+ * eine Leiter mit zwei Zeilen.
+ */
+export function altitudeLadder(input: {
+  summitM: number;
+  summitTempC: number | null;
+  summitWindKmh: number | null;
+  summitWindDir: number | null;
+  /** Kuratierter Talboden (mountains-data `valleyM`). */
+  valleyM?: number | null;
+  /** Hoehe der Modellgitterzelle und ihre 2-m-Temperatur. */
+  gridElevationM?: number | null;
+  gridTempC?: number | null;
+  levels: LadderLevel[];
+  /** Temperatur auf beliebiger Hoehe (Aufrufer interpoliert ueber die Druckflaechen). */
+  tempAt: (altM: number) => number | null;
+  /** Wind auf beliebiger Hoehe; fehlt er, bleibt die abgeleitete Stufe ohne Windzahl. */
+  windAt?: (altM: number) => number | null;
+}): LadderRow[] {
+  const { summitM, levels, tempAt } = input;
+  const valley = num(input.valleyM);
+  const grid = num(input.gridElevationM);
+
+  // Der Fuss: das kuratierte Tal, sonst die Gitterzelle — aber nur, wenn sie wirklich UNTEN
+  // liegt. Eine Gitterzelle 14 m unter dem Gipfel ist kein Tal.
+  const footM = valley != null && summitM - valley >= FOOT_MIN_RELIEF_M
+    ? valley
+    : grid != null && summitM - grid >= GRID_MIN_RELIEF_M
+      ? grid
+      : null;
+  const footTempC = footM == null ? null : footM === grid ? (num(input.gridTempC) ?? tempAt(footM)) : tempAt(footM);
+
+  const lowBound = (footM ?? Math.max(0, summitM - 3000)) + MIN_GAP_M;
+  const highBound = summitM - MIN_GAP_M;
+
+  const rungs: LadderRow[] = levels
+    .filter((L): L is LadderLevel & { altitudeM: number } => num(L.altitudeM) != null)
+    .filter((L) => L.altitudeM > lowBound && L.altitudeM < highBound)
+    .map((L) => ({ altitudeM: Math.round(L.altitudeM), tempC: L.tempC, windKmh: L.windKmh, windDir: L.windDir, kind: "level" as const }))
+    .sort((a, b) => a.altitudeM - b.altitudeM);
+
+  // Zu wenige echte Sprossen fuer ein Relief, das welche verdient: gerechnete Zwischenstufen.
+  const relief = footM == null ? 0 : summitM - footM;
+  if (rungs.length < 2 && relief >= 700 && footM != null) {
+    const parts = relief >= 1600 ? 3 : 2; // 2 Stufen bei grossem, 1 bei mittlerem Relief
+    for (let k = 1; k < parts; k++) {
+      const alt = Math.round(footM + (relief * k) / parts);
+      rungs.push({ altitudeM: alt, tempC: tempAt(alt), windKmh: input.windAt?.(alt) ?? null, windDir: null, kind: "mid" });
+    }
+    rungs.sort((a, b) => a.altitudeM - b.altitudeM);
+  }
+
+  const out: LadderRow[] = [];
+  if (footM != null) out.push({ altitudeM: Math.round(footM), tempC: footTempC, windKmh: null, windDir: null, kind: "valley" });
+  for (const r of rungs) {
+    const prev = out[out.length - 1];
+    if (prev && r.altitudeM - prev.altitudeM < MIN_GAP_M) continue;
+    out.push(r);
+  }
+  const top: LadderRow = { altitudeM: Math.round(summitM), tempC: input.summitTempC, windKmh: input.summitWindKmh, windDir: input.summitWindDir, kind: "summit" };
+  // Die oberste SPROSSE weicht dem Gipfel, wenn sie ihm zu nah kommt — der Gipfel ist der Grund
+  // der Seite und darf nie wegfallen. Der Talboden weicht nicht: beim Holterberg (60 m Gipfel,
+  // 10 m Tal) ist er nur 50 m entfernt, und dass es auf 50 m keinen Unterschied gibt, ist genau
+  // die Auskunft dieser Leiter.
+  while (out.length && out[out.length - 1].kind !== "valley" && summitM - out[out.length - 1].altitudeM < MIN_GAP_M) out.pop();
+  out.push(top);
+  return out;
+}
+
+const num = (v: number | null | undefined): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
