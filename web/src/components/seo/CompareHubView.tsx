@@ -4,7 +4,7 @@ import { CityPicker } from "./CityPicker";
 import { statusCopy } from "@/lib/status-copy";
 import { IconTile } from "@/components/ui/IconTile";
 import { ViewTitle } from "@/components/shell/ViewTitle";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeftRight, CalendarCheck, CalendarDays, CloudRain, Droplets, Sun, Thermometer, type LucideIcon } from "lucide-react";
@@ -17,7 +17,7 @@ import { slugify, countrySlugFromCode } from "@/lib/slug";
 import { stableHash } from "@/lib/seo/stable-hash";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { seoDict, type PageLang } from "@/lib/seo/i18n-seo";
-import { COMPARE_GROUPS } from "@/lib/seo/compare-showcase";
+import { COMPARE_GROUPS, hubPairSlug } from "@/lib/seo/compare-showcase";
 import { Flag } from "@/components/ui/Flag";
 import { Breadcrumb } from "@/components/seo/Breadcrumb";
 import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
@@ -52,7 +52,7 @@ const CAT_LABEL: Record<string, string> = { rivals: "cmp.catRivals", holiday: "c
  *  page. A "Compare my city" CTA starts a live comparison from the user's location. */
 // `lang` (optional): the localized /<lang>/weather-compare hub passes it so the SSR H1, intro
 // and pair list render in the route language (useLocale() returns "en" during SSR).
-export function CompareHubView({ lang }: { lang?: string } = {}) {
+export function CompareHubView({ lang, featured }: { lang?: string; featured?: ReactNode } = {}) {
   const loc = useLocale();
   const code = lang ?? loc.code;
   const { place } = useLocation();
@@ -137,6 +137,11 @@ export function CompareHubView({ lang }: { lang?: string } = {}) {
         </button>
       </div>
 
+      {/* Ein echter Vergleich, bevor die Seite erklaert, was ein Vergleich ist. Der Baustein ist
+          eine SERVER-Komponente und kommt deshalb als Kind herein — er liest den Ortsspeicher und
+          holt die Werte eines kuratierten Paares; faellt eines davon aus, steht hier nichts. */}
+      {featured}
+
       <AdBanner />
       <AdMobileBanner />
 
@@ -183,7 +188,7 @@ export function CompareHubView({ lang }: { lang?: string } = {}) {
                 // inlaendisch, die Hauptstaedte stehen gegeneinander ueber Grenzen.
                 const cross = p.aCc !== p.bCc;
                 return (
-                  <Link key={p.slug} href={localePath(`/weather-compare/${p.slug}`, code)} className="group chip-icon">
+                  <Link key={p.slug} href={localePath(`/weather-compare/${hubPairSlug(p)}`, code)} className="group chip-icon">
                     {cross && <Flag code={p.aCc} className="text-sm" />}
                     {localizedCity(p.a, code, p.aCc)} <span className="text-ink-dim">vs</span>
                     {cross && <Flag code={p.bCc} className="text-sm" />}

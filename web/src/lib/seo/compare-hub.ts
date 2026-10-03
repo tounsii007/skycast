@@ -8,7 +8,7 @@ import { hubStrings, hasHubLocale } from "@/lib/seo/hub-i18n";
 import { localizedHreflang, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
 import { collectionPageLd, itemListLd, trailLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { ogCityImage } from "@/lib/seo/og-url";
-import { ALL_COMPARE_PAIRS } from "@/lib/seo/compare-showcase";
+import { ALL_COMPARE_PAIRS, hubPairSlug } from "@/lib/seo/compare-showcase";
 
 const PATH = "/weather-compare";
 
@@ -36,7 +36,7 @@ export function compareHubLd(lang: string): string {
     trailLd([{ name: t("home"), url: prefix ? `${prefix}/` : "/" }, { name: t("cmp.crumb"), url: `${prefix}${PATH}` }]),
     collectionPageLd({ path: `${prefix}${PATH}`, name: t("cmp.h1"), description: t("cmp.intro"), inLanguage: translated ? lang : "en" }),
     // The pair detail pages stay EN-consolidated, so their links are NOT prefixed here.
-    itemListLd(t("cmp.popularTitle"), ALL_COMPARE_PAIRS.map((p) => ({ name: `${p.a} vs ${p.b}`, url: `${PATH}/${p.slug}` }))),
+    itemListLd(t("cmp.popularTitle"), ALL_COMPARE_PAIRS.map((p) => ({ name: `${p.a} vs ${p.b}`, url: `${PATH}/${hubPairSlug(p)}` }))),
     faqLd([1, 2, 3].map((n) => ({ q: t(`cmp.faqQ${n}`), a: t(`cmp.faqA${n}`) }))),
   ]);
 }

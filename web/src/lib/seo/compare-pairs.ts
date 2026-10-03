@@ -21,32 +21,12 @@ import { ISLAND_REGION_SLUGS, localizeHolidayLabel } from "@/lib/seo/holiday-lab
 import { localizedDestinationName } from "@/lib/seo/destination-name";
 import type { City } from "@/lib/world-cities";
 
-// Established, already-known comparison URLs — kept as the canonical form for their pair.
-export const SHOWCASE_PAIRS = [
-  "london-vs-paris",
-  "new-york-city-vs-los-angeles",
-  "tokyo-vs-singapore",
-  "dubai-vs-doha",
-  "barcelona-vs-rome",
-];
-
-// Some showcase slugs are stored in NON-alphabetical order (e.g. "tokyo-vs-singapore", whose
-// canonical alphabetical form is "singapore-vs-tokyo") because that URL may already rank. Their
-// alphabetical twin is the SAME comparison and must consolidate onto the showcase URL — otherwise
-// BOTH get indexed self-canonical (duplicate content). This maps the alphabetical twin slug →
-// its showcase slug so the page canonicalizes the twin to the showcase form + noindexes it, and
-// isIndexableComparePair rejects the twin (it is represented by the showcase entry, which the
-// generator already emits in its place via the showcase skip-set).
-export const SHOWCASE_CANONICAL: Record<string, string> = (() => {
-  const m: Record<string, string> = {};
-  for (const s of SHOWCASE_PAIRS) {
-    const [a, b] = s.split("-vs-");
-    if (!a || !b) continue;
-    const bare = comparePairSlug(a, b);
-    if (bare !== s) m[bare] = s; // non-alphabetical showcase → alphabetical twin maps to it
-  }
-  return m;
-})();
+// SHOWCASE_PAIRS / SHOWCASE_CANONICAL liegen seit 04.10.2026 in lib/seo/compare-showcase, neben
+// der kuratierten Hub-Liste, die sie betreffen — diese Datei importiert `@/lib/db/seo` und ist
+// damit serverseitig, die Hub-Ansicht braucht sie aber auch. Re-Export, damit kein Aufrufer
+// umziehen muss.
+export { SHOWCASE_PAIRS, SHOWCASE_CANONICAL } from "./compare-showcase";
+import { SHOWCASE_PAIRS, SHOWCASE_CANONICAL, ALL_COMPARE_PAIRS } from "./compare-showcase";
 
 // Size of the global city pool that gets paired exhaustively. Keep this deliberately small:
 // 100 cities produce 4,950 unordered pairs, enough to cover internationally meaningful
@@ -530,6 +510,29 @@ export async function curatedComparePairs(): Promise<string[]> {
     const bare = comparePairSlug(a, b);
     out.push(SHOWCASE_CANONICAL[bare] ?? bare);
   };
+
+  // DIE KURATIERTEN HUB-PAARE ZUERST, und ungedeckelt.
+  //
+  // Der Hub zeigt zweiundzwanzig Paare als seine Auswahl. Ob sie im indexierbaren Korpus landen,
+  // hat bis zum 04.10.2026 niemand geprueft — gemessen an der Produktion antworteten SIEBEN
+  // davon mit `noindex, follow`. Die Listen waren schlicht unverbunden: die eine haendisch
+  // gepflegt, die andere generiert und budgetiert.
+  //
+  // Sie stehen vor dem Deckel, weil der Deckel die GENERIERTE Masse begrenzen soll, nicht eine
+  // Auswahl von zweiundzwanzig, die ein Mensch getroffen und auf einer Hub-Seite ausgestellt hat.
+  // `add` setzt dabei von selbst die richtige Richtung (SHOWCASE_CANONICAL) und ueberspringt, was
+  // der Ortsspeicher nicht aufloest.
+  {
+    const wasCapped = capped;
+    capped = false;
+    for (const p of ALL_COMPARE_PAIRS) {
+      const i = p.slug.indexOf("-vs-");
+      if (i < 0) continue;
+      const [x, y] = [p.slug.slice(0, i), p.slug.slice(i + 4)];
+      if (ok(x) && ok(y)) add(x, y);
+    }
+    capped = wasCapped;
+  }
 
   // Home market × destination. Two things happen here that did not before.
   //

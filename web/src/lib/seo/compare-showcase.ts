@@ -1,7 +1,43 @@
 // Curated popular /compare/<a>-vs-<b> pairs for the compare hub, grouped by theme.
-// Slugs are the CANONICAL alphabetical bare-slug form (a < b) so they hit the indexed
-// direction (compare-pairs.ts). City names are English (localized for display via
-// localizedCity). All are major, globally-resolvable cities so no link 404s.
+// Slugs are the CANONICAL alphabetical bare-slug form (a < b). City names are English (localized
+// for display via localizedCity). All are major, globally-resolvable cities so no link 404s.
+//
+// ALPHABETISCH IST NICHT DASSELBE WIE INDEXIERT — hier stand, die alphabetische Form treffe
+// "die indexierte Richtung", und das stimmt nur, solange das Paar nicht als Showcase in der
+// ANDEREN Reihenfolge gefuehrt wird. `new-york-city-vs-los-angeles` ist so eine: der Hub
+// verwies auf den alphabetischen Zwilling, und den beantwortet die Route mit `noindex` plus
+// einem Canonical auf die Showcase-Form. Deshalb liegen `SHOWCASE_PAIRS` und
+// `SHOWCASE_CANONICAL` jetzt HIER, neben der Liste, die sie betreffen, und `hubPairSlug` ist
+// die eine Stelle, die den Verweis bildet. compare-pairs.ts reicht beide unveraendert weiter —
+// dort sind sie serverseitig, hier sind sie auch in einer Client-Ansicht benutzbar.
+import { comparePairSlug } from "@/lib/slug";
+
+// Established, already-known comparison URLs — kept as the canonical form for their pair.
+export const SHOWCASE_PAIRS = [
+  "london-vs-paris",
+  "new-york-city-vs-los-angeles",
+  "tokyo-vs-singapore",
+  "dubai-vs-doha",
+  "barcelona-vs-rome",
+];
+
+// Some showcase slugs are stored in NON-alphabetical order (e.g. "tokyo-vs-singapore", whose
+// canonical alphabetical form is "singapore-vs-tokyo") because that URL may already rank. Their
+// alphabetical twin is the SAME comparison and must consolidate onto the showcase URL — otherwise
+// BOTH get indexed self-canonical (duplicate content). This maps the alphabetical twin slug →
+// its showcase slug so the page canonicalizes the twin to the showcase form + noindexes it, and
+// isIndexableComparePair rejects the twin (it is represented by the showcase entry, which the
+// generator already emits in its place via the showcase skip-set).
+export const SHOWCASE_CANONICAL: Record<string, string> = (() => {
+  const m: Record<string, string> = {};
+  for (const s of SHOWCASE_PAIRS) {
+    const [a, b] = s.split("-vs-");
+    if (!a || !b) continue;
+    const bare = comparePairSlug(a, b);
+    if (bare !== s) m[bare] = s; // non-alphabetical showcase → alphabetical twin maps to it
+  }
+  return m;
+})();
 export interface CmpPair {
   a: string;
   b: string;
@@ -60,3 +96,13 @@ export const COMPARE_GROUPS: Array<{ key: "rivals" | "holiday" | "capitals"; pai
 
 /** Flat list of all pairs (for the ItemList / count). */
 export const ALL_COMPARE_PAIRS: CmpPair[] = COMPARE_GROUPS.flatMap((g) => g.pairs);
+
+/**
+ * Die URL, auf die ein Hub-Paar zeigen MUSS.
+ *
+ * Steht das Paar als Showcase in der nicht-alphabetischen Reihenfolge, ist der alphabetische
+ * Slug der Zwilling — `noindex`, kanonisiert auf die Showcase-Form. Ein Hub, der seine eigene
+ * Auswahl dorthin verlinkt, schickt Googlebot auf eine Seite, die „nicht indexieren" sagt.
+ * Jeder Verweis auf ein Hub-Paar geht durch diese Funktion.
+ */
+export const hubPairSlug = (p: CmpPair): string => SHOWCASE_CANONICAL[p.slug] ?? p.slug;
