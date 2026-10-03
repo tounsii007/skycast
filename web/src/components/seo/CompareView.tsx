@@ -516,6 +516,17 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
             const emph = (side: "a" | "b") => (r.better === "none" ? 0.85 : r.better === side ? 1 : 0.32);
             const valCls = (hot?: boolean, win?: boolean) => `${hasBar ? "w-[4.25rem] shrink-0" : "flex-1 min-w-0 truncate"} text-sm tnum ${hot ? "weathervio-alarm font-semibold" : win ? "font-semibold" : "text-ink-soft"}`;
             const valColor = (hot?: boolean, win?: boolean) => (hot ? ACCENTS.bad : win ? ACCENTS.good : undefined);
+            // Ein Zeichen fuer „guenstiger", das NICHT an der Farbe des Werts haengt.
+            //
+            // Gruen zu faerben reichte, solange die Farbe frei war. Seit die Baender die Farbe
+            // bestimmen, ist sie das nicht mehr: an einem Hitzetag stehen beide Temperaturen in
+            // Rot (ab 33 Grad), der guenstigere Wert verlor sein Gruen, und am Balken blieb als
+            // einziger Hinweis die Deckkraft — wo dann ausgerechnet das KRAEFTIGERE Rot die
+            // bessere Seite meint. Der Unterstrich sagt es unabhaengig davon, in jeder Zeile
+            // gleich, und macht den Satz unter der Tabelle („Gruen markiert den guenstigeren
+            // Wert") auch an so einem Tag wahr.
+            const winMark = (win?: boolean) =>
+              win ? <span className="mt-0.5 block h-0.5 w-5 rounded-full" style={{ background: ACCENTS.good }} aria-hidden="true" /> : null;
             return (
               <motion.div
                 key={r.label}
@@ -532,6 +543,7 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
                 <div className="flex items-center gap-2.5">
                   <span className={`${valCls(r.aHot, r.better === "a")} flex flex-col items-end`}>
                     <span style={valColor(r.aHot, r.better === "a") ? { color: valColor(r.aHot, r.better === "a") } : undefined}>{r.a}</span>
+                    {winMark(r.better === "a")}
                     {ladder(r, r.va)}
                   </span>
                   {r.range ? (
@@ -602,6 +614,7 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
                   )}
                   <span className={`${valCls(r.bHot, r.better === "b")} flex flex-col items-start`}>
                     <span style={valColor(r.bHot, r.better === "b") ? { color: valColor(r.bHot, r.better === "b") } : undefined}>{r.b}</span>
+                    {winMark(r.better === "b")}
                     {ladder(r, r.vb)}
                   </span>
                 </div>

@@ -97,24 +97,30 @@ export function metricBandColor(key: CompareMetricKey, v: number | null | undefi
  * Gesamtwert der Seite rechnet (Scheitel 24 °C) — sonst könnte die Tabelle eine Seite
  * bevorzugen, die der Ring daneben abstraft.
  */
+/** 0–100, beidseitig. Nach OBEN zu kappen ist nicht Zierde: ein negativer Messwert — den keine
+ *  dieser Größen kennen sollte, den eine kaputte Quelle aber liefern kann — ergäbe sonst eine
+ *  Gunst über 100, und `metricBetter` vergliche zwei Zahlen außerhalb der Skala, auf der seine
+ *  Gleichstandsschwelle gedacht ist. Ein Unit-Test hat genau das gefunden (Wind bei −40). */
+const clamp01 = (n: number) => Math.max(0, Math.min(100, n));
+
 export function metricFavour(key: CompareMetricKey, v: number): number {
   switch (key) {
     // Dieselbe Komfortkurve wie seo/weather-score: Scheitel 24 °C, 3,5 Punkte je Grad daneben.
     case "temp":
-      return Math.max(0, 100 - Math.abs(v - 24) * 3.5);
+      return clamp01(100 - Math.abs(v - 24) * 3.5);
     // Weniger ist besser.
     case "rain":
-      return 100 - Math.max(0, Math.min(100, v));
+      return 100 - clamp01(v);
     case "wind":
-      return Math.max(0, 100 - v * 2);
+      return clamp01(100 - v * 2);
     // Weniger Wolken ist sonniger — dieselbe Richtung wie der Himmelsteil des Gesamtwerts.
     case "cloud":
-      return 100 - Math.max(0, Math.min(100, v));
+      return 100 - clamp01(v);
     case "uv":
-      return Math.max(0, 100 - v * 9);
+      return clamp01(100 - v * 9);
     // Das Wohlfühlfenster liegt in der Mitte: 45 % ist angenehmer als 20 % und als 90 %.
     case "humidity":
-      return Math.max(0, 100 - Math.abs(v - 45) * 2.2);
+      return clamp01(100 - Math.abs(v - 45) * 2.2);
   }
 }
 
