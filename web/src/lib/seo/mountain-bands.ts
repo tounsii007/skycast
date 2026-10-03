@@ -245,10 +245,17 @@ export const SUMMIT_TEMP_CUTS = [-15, 0] as const;
  *
  * `null` oberhalb von null Grad ist Absicht: eine Auszeichnung fuer "nicht kalt" waere eine
  * Aussage ohne Inhalt, und die Reihe soll nicht bunt werden, sondern die Frostgrenze zeigen.
+ *
+ * EINGESTUFT WIRD DIE ANGEZEIGTE ZAHL, nicht die gemessene. Die Ansichten drucken ganze Grade
+ * (`fmtTemp`), und am Mont Blanc standen deshalb am 04.10.2026 zwei Nachbargipfel mit demselben
+ * "0 Grad" in VERSCHIEDENEN Farben nebeneinander — der eine hatte -0,2, der andere +0,4. Wer
+ * zwei gleiche Zahlen in zwei Farben sieht, haelt es fuer einen Fehler, und hat recht. Dieselbe
+ * Lehre wie beim Spannensatz am Strand: die Rechnung muss der Anzeige folgen.
  */
 export function summitTempColor(c: number | null | undefined): string | null {
   if (c == null || !Number.isFinite(c)) return null;
-  if (c <= SUMMIT_TEMP_CUTS[0]) return FROST_HARD;
-  if (c <= SUMMIT_TEMP_CUTS[1]) return FROST;
+  const shown = Math.round(c);
+  if (shown <= SUMMIT_TEMP_CUTS[0]) return FROST_HARD;
+  if (shown <= SUMMIT_TEMP_CUTS[1]) return FROST;
   return null;
 }

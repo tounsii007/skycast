@@ -15,7 +15,7 @@ import { localizedCountry } from "@/lib/place-i18n";
 import { rangePhraseIn, localizedRangeName } from "@/lib/seo/range-locatives";
 import { getSummitCached } from "@/lib/seo/summit-cached";
 import { hasSummitData } from "@/lib/seo/data-quality";
-import { compass, fmtNum, speedUnit } from "@/lib/units";
+import { compass, fmtNum, fmtTemp, speedUnit } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
 import { HoverTip } from "@/components/ui/chart-tooltip";
 import { ScrubOverlay } from "@/components/ui/ScrubOverlay";
@@ -36,7 +36,8 @@ import { summitContext } from "@/lib/seo/summit-context";
 import { MountainSuggestions, type SuggestCard, type SuggestItem, type ContinentGroup } from "@/components/seo/MountainSuggestions";
 import type { Mountain } from "@/lib/mountains-data";
 import { numRange } from "@/lib/i18n-punctuation";
-import { altitudeLadder, windAloftColor, tempAtAltitude, snowColor, FROST, TEMP_SCALE_C, WIND_CUTS } from "@/lib/seo/mountain-bands";
+import { altitudeLadder, windAloftColor, tempAtAltitude, snowColor, summitTempColor, FROST, TEMP_SCALE_C, WIND_CUTS } from "@/lib/seo/mountain-bands";
+import { getBriefsSparse } from "@/lib/forecast-server";
 
 const ACTIVITY_ORDER: ActivityKey[] = ["hiking", "climbing", "trailRunning", "skiing", "powder", "photography", "stargazing"];
 
@@ -258,7 +259,31 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
   };
 
   const chip = (x: Mountain): SuggestItem => ({ slug: x.slug, name: localizedMountainName(x.slug, x.name, lang), cc: x.countryCode, meta: m(x.summitM), rank: -x.summitM });
-  const nearbyCards: SuggestCard[] = nearbyPool.map((x) => ({ slug: x.slug, name: localizedMountainName(x.slug, x.name, lang), cc: x.countryCode, elev: m(x.summitM), dist: `${n(x.km)} km`, rank: x.km }));
+  // EIN gebuendelter Abruf fuer alle Nachbargipfel, Schluessel sind die Koordinaten — also
+  // teilen sich die 34 Sprachfassungen derselben Gipfelseite denselben Abruf. Dieselbe Rechnung
+  // wie bei den Nachbarstraenden (v1.36.30). Nie fatal: ohne Werte stehen die Karten wie zuvor.
+  //
+  // Die Zelle statt des Gipfels ist hier KEIN Problem: gemessen am 04.10.2026 an 16 kuratierten
+  // Gipfeln liegt die Modellzelle im Mittel 83 m unter dem Gipfel (Maximum 215 m am Matterhorn),
+  // weil ein kuratierter Gipfel das bestimmende Gelaende seiner Zelle IST. Das sind 0,5 bis
+  // 1,4 K — eine Hoehenkorrektur waere Rauschen.
+  const nearbyBriefs = nearbyPool.length
+    ? await getBriefsSparse(nearbyPool.map((x) => ({ lat: x.lat, lon: x.lon }))).catch(() => [])
+    : [];
+  const nearbyCards: SuggestCard[] = nearbyPool.map((x, i) => {
+    const t = nearbyBriefs[i]?.temperature ?? null;
+    return {
+      slug: x.slug,
+      name: localizedMountainName(x.slug, x.name, lang),
+      cc: x.countryCode,
+      elev: m(x.summitM),
+      dist: `${n(x.km)} km`,
+      rank: x.km,
+      now: t == null ? null : fmtTemp(t, "metric", true, bcp),
+      nowColor: summitTempColor(t),
+      nowLabel: p("summitTemp"),
+    };
+  });
   const countryChips: SuggestItem[] = countryPool.map(chip);
   const rangeChips: SuggestItem[] = rangePool.map(chip);
   const continentPools: ContinentGroup[] = mountainsByContinentGroups()

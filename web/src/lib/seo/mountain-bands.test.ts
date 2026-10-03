@@ -264,9 +264,18 @@ describe("summitTempColor", () => {
   it("faerbt an den Schnitten und nicht daneben", () => {
     expect(summitTempColor(1)).toBeNull();
     expect(summitTempColor(0)).toBe(FROST);
-    expect(summitTempColor(-14.9)).toBe(FROST);
+    expect(summitTempColor(-14)).toBe(FROST); // -14,9 rundet auf -15 und ist damit harter Frost
     expect(summitTempColor(-15)).toBe(FROST_HARD);
     expect(summitTempColor(-30)).toBe(FROST_HARD);
+  });
+
+  it("stuft die ANGEZEIGTE Zahl ein, nicht die gemessene", () => {
+    // Am Mont Blanc standen zwei Nachbargipfel mit demselben "0 Grad" in verschiedenen Farben
+    // nebeneinander: -0,2 wurde zu Frost, +0,4 zu nichts, und beide druckten "0 Grad".
+    expect(summitTempColor(-0.2)).toBe(summitTempColor(0.4));
+    expect(summitTempColor(0.4)).toBe(FROST);
+    expect(summitTempColor(0.6)).toBeNull(); // rundet auf 1 - und 1 Grad ist kein Frost
+    expect(summitTempColor(-14.6)).toBe(summitTempColor(-15.4));
   });
 
   it("laesst fehlende und unsinnige Werte ungefaerbt", () => {

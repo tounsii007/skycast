@@ -17,7 +17,20 @@ import { Mountain as MountainIcon, MapPin, ChevronRight } from "lucide-react";
 import { Flag } from "@/components/ui/Flag";
 import { SuggestRow } from "@/components/ui/SuggestRow";
 
-export interface SuggestCard { slug: string; name: string; cc: string; elev: string; dist: string; rank: number }
+export interface SuggestCard {
+  slug: string;
+  name: string;
+  cc: string;
+  elev: string;
+  dist: string;
+  rank: number;
+  /** Der fertig formatierte Live-Wert des Nachbargipfels, serverseitig geholt. */
+  now?: string | null;
+  /** Seine Farbe nach der Frostgrenze, oder null fuer "keine Auszeichnung". */
+  nowColor?: string | null;
+  /** Wofuer der Wert steht, fertig uebersetzt — nur fuer Screenreader. */
+  nowLabel?: string;
+}
 export interface SuggestItem { slug: string; name: string; cc: string; meta: string; rank: number }
 export interface ContinentGroup { key: string; title: string; items: SuggestItem[] }
 
@@ -154,6 +167,18 @@ export function MountainSuggestions(props: MountainSuggestionsProps) {
                         <span className="opacity-40">·</span>
                         <MapPin className="size-3 opacity-70" aria-hidden="true" />
                         <span className="tnum">{x.dist}</span>
+                        {/* Die sechs Nachbarn trugen Name, Hoehe und Entfernung — keinen
+                            Messwert, obwohl die Seite von Wetter handelt. Dieselbe Frostgrenze
+                            wie die Leiter darueber und die Chips auf den Hubs. */}
+                        {x.now && (
+                          <>
+                            <span className="opacity-40">·</span>
+                            <span className="tnum font-semibold" style={x.nowColor ? { color: x.nowColor } : undefined}>
+                              {x.now}
+                              {x.nowLabel && <span className="sr-only"> {x.nowLabel}</span>}
+                            </span>
+                          </>
+                        )}
                       </span>
                     </span>
                     <ChevronRight className="size-4 shrink-0 text-ink-dim transition group-hover:translate-x-0.5 group-hover:text-brand rtl:rotate-180" aria-hidden="true" />
