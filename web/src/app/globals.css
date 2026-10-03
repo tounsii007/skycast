@@ -78,6 +78,18 @@
   --color-bad: #ff5d6c;
   --color-cold: #6fd6ff;
   --color-hot: #ff8a5b;
+  /* DIE BERGRAMPE. Frost und Neuschnee trugen in lib/seo/mountain-bands.ts feste Hex-Werte
+     (#7fb2ff, #5b8def, #bcd4f6, #8b7bff), und das ging nur im dunklen Thema auf: gemessen am
+     04.10.2026 auf /mountains/matterhorn im HELLEN Thema lagen die Tagestiefs bei 2,1:1 und
+     die Schneemengen bei 1,47 bis 1,88:1 - unter der Schwelle von 4,5 fuer 10-px-Text, und
+     zwar flaechendeckend, weil jede Spalte des Wochenausblicks sie traegt. Als Token kippen
+     sie mit dem Thema; die helle Fassung ist in src/test/contrast-light.test.ts mit
+     eingeratscht. */
+  --color-frost: #7fb2ff;
+  --color-frost-hard: #5b8def;
+  --color-snow-light: #bcd4f6;
+  --color-snow-mid: #7fb2ff;
+  --color-snow-heavy: #8b7bff;
   /* Die Nachtstunden HINTER einer Kurve (Sparkline `daylight`). Kein Ink-Ton: im dunklen Thema
      ist `ink` nahezu weiss, ein Band daraus HELLT die Nacht also auf — genau verkehrt herum.
      Dieses Token verdunkelt in beiden Themen und bleibt dabei leicht blau, damit es neben den
@@ -196,6 +208,13 @@ html[data-theme="light"] {
   --color-bad: #bb2e43;
   --color-cold: #0a6b98;
   --color-hot: #ac431a;
+  /* Die Bergrampe, auf AA gebracht: dieselben fuenf Stufen, nur dunkel genug fuer 10-px-Text
+     auf hellem Glas - auch ueber dem schlimmsten Fall, dem Heatmap-Gelb. */
+  --color-frost: #15537f;
+  --color-frost-hard: #26327d;
+  --color-snow-light: #3f6490;
+  --color-snow-mid: #1f5c94;
+  --color-snow-heavy: #4b2bb0;
   /* Helles Thema: dieselbe Richtung (verdunkeln), nur schwaecher — ueber hellem Glas genuegt
      ein Hauch, sonst frisst das Band die Kurve. */
   --color-night-band: rgba(24, 45, 94, 0.055);

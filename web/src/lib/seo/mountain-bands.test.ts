@@ -210,7 +210,7 @@ describe("Schwellen", () => {
   it("faerbt den Neuschnee an seinen Schnitten", () => {
     expect(snowColor(SNOW_CUTS[0] - 0.1)).not.toBe(snowColor(SNOW_CUTS[0]));
     expect(snowColor(SNOW_CUTS[1] - 0.1)).not.toBe(snowColor(SNOW_CUTS[1]));
-    expect(snowColor(0)).toBe("#bcd4f6");
+    expect(snowColor(0)).toBe("var(--color-snow-light)");
   });
 });
 

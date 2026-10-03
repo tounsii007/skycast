@@ -47,13 +47,33 @@ const CONTINENT_KEY: Record<string, string> = {
   Africa: "africa", Oceania: "oceania", Antarctica: "antarctica",
 };
 
-// Band → colour. band 4 excellent (green) … 0 poor (red). Hazard uses its own red ramp.
-const BAND_COLOR = ["#9aa4b2", "#e07a3e", "#d9a441", "#3fa7c4", "#3fbf6f"] as const;
+/**
+ * Band → Farbe, 0 schlecht bis 4 ausgezeichnet — ueber die HAUSRAMPE.
+ *
+ * Vorher feste Hex-Werte (#9aa4b2, #e07a3e, #d9a441, #3fa7c4, #3fbf6f). Gemessen am
+ * 04.10.2026 auf /mountains/matterhorn im HELLEN Thema trugen die Bandwoerter damit 2,29:1
+ * ("Excellent"), 2,45:1 ("Poor") und 2,71:1 ("Good") bei 11 px — jedes von ihnen unter der
+ * Schwelle, und das waren dieselben Farben, die auch die Ursachenzeile und der Messbalken
+ * nehmen. `ACCENTS` zeigt auf Token, die je Thema eigens gesetzt und in
+ * src/test/contrast-light.test.ts eingeratscht sind; die Rampe schlecht→rot bis
+ * ausgezeichnet→gruen ist ausserdem die, mit der die uebrige App Guete faerbt.
+ */
+const BAND_COLOR = [ACCENTS.bad, ACCENTS.warn, ACCENTS.mod, ACCENTS.teal, ACCENTS.good] as const;
+/**
+ * Farbe des Gefahrenindex — ueber die THEME-MARKEN, nicht ueber feste Hex-Werte.
+ *
+ * Vorher standen hier `#e0483e`, `#e07a3e`, `#d9a441`, `#3fbf6f`. Gemessen am 04.10.2026 auf
+ * /ar/mountains/mont-blanc im DUNKELMODUS: das rote `#e0483e` erreichte auf dem getoenten
+ * Streifen 4,08:1 — unter der Schwelle von 4,5 fuer 11-px- und 16-px-Text, und zwar genau an
+ * der Zahl und dem Treiberwort, also an den beiden Stellen, die der Streifen ueberhaupt hat.
+ * Die Marken `--color-bad` und Geschwister sind je Theme eigens gesetzt (hell #bb2e43, dunkel
+ * #ff5d6c) und loesen das, ohne eine zweite Palette zu pflegen.
+ */
 function hazardColor(index: number): string {
-  if (index >= 70) return "#e0483e";
-  if (index >= 45) return "#e07a3e";
-  if (index >= 25) return "#d9a441";
-  return "#3fbf6f";
+  if (index >= 70) return ACCENTS.bad;
+  if (index >= 45) return ACCENTS.warn;
+  if (index >= 25) return ACCENTS.mod;
+  return ACCENTS.good;
 }
 
 export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain; lang: PageLang }) {
@@ -651,12 +671,12 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
               eigentlich zeigen, lag damit nur im Tooltip. Zwei Chips sagen es. */}
           {freshTotalCm > 0 ? (
             <div className="mb-4 mt-2 flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: tint("#7fb2ff", 16), color: "#7fb2ff" }}>
+              <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: tint(FROST, 16), color: FROST }}>
                 {p("freshTotal")}
                 <span className="tnum font-medium opacity-80" dir="ltr">{n(freshTotalCm, 0)} cm</span>
               </span>
               {snowiestDay && (
-                <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: tint("#7fb2ff", 16), color: "#7fb2ff" }}>
+                <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: tint(FROST, 16), color: FROST }}>
                   {p("snowiestDay")}
                   <span className="font-medium capitalize opacity-80">{wd(snowiestDay.date)}</span>
                   <span className="tnum font-medium opacity-80" dir="ltr">{n(snowiestDay.snowfallCm, 1)} cm</span>

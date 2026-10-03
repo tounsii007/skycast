@@ -135,7 +135,12 @@ describe("light theme token contrast (WCAG 2.1 AA)", () => {
   // `accent`, `brand-2` und `azure` fehlten hier. Alle drei tragen sichtbaren Kleintext
   // (Rubriken-Beschriftungen, Verzeichnis-Kacheln, Vergleichs-Hub) — `accent` wurde live
   // mit 4,36:1 gemessen, während dieser Test grün war.
-  for (const tok of ["brand", "brand-2", "accent", "azure", "good", "mod", "warn", "bad", "cold", "hot", "info", "teal", "extreme", "m-wind", "m-neutral", "hazard", "medal-gold", "medal-silver", "medal-bronze"] as const) {
+  for (const tok of ["brand", "brand-2", "accent", "azure", "good", "mod", "warn", "bad", "cold", "hot", "info", "teal", "extreme", "m-wind", "m-neutral", "hazard", "medal-gold", "medal-silver", "medal-bronze",
+    // Die Bergrampe (Frost, harter Frost, drei Neuschneestufen). Sie traegt auf den Gipfel-
+    // und Ortsseiten KLEINTEXT: Tagestief, Schneemenge je Spalte, Gipfeltemperatur der
+    // Nachbarn, die Chips der Hubs. Vorher waren es feste Hex-Werte, die nur im dunklen
+    // Thema aufgingen - 1,47:1 fuer "1,5 cm" im hellen (gemessen 04.10.2026).
+    "frost", "frost-hard", "snow-light", "snow-mid", "snow-heavy"] as const) {
     const rgb = readHexToken(tok);
     for (const s of surfaces) {
       it(`${tok} bare on ${s.name} clears AA`, () => {

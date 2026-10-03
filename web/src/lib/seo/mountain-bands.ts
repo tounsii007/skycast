@@ -18,8 +18,11 @@
 
 import { ACCENTS } from "@/lib/colors";
 
-/** Frostblau — die Farbe aller Werte, die am Berg unter null liegen. */
-export const FROST = "#7fb2ff";
+/** Frostblau — die Farbe aller Werte, die am Berg unter null liegen.
+ *
+ *  Als THEME-MARKE, nicht als Hex: `#7fb2ff` auf hellem Glas ergab fuer 10-px-Text 2,1:1
+ *  (gemessen 04.10.2026). Siehe --color-frost in globals.css. */
+export const FROST = "var(--color-frost)";
 
 /** Halbe Breite der Temperaturachse der Leiter (± °C um die Nulllinie). */
 export const TEMP_SCALE_C = 25;
@@ -43,9 +46,9 @@ export function windAloftColor(kmh: number | null | undefined): string {
 export const SNOW_CUTS = [5, 20] as const;
 
 export function snowColor(cm: number): string {
-  if (cm >= SNOW_CUTS[1]) return "#8b7bff";
-  if (cm >= SNOW_CUTS[0]) return FROST;
-  return "#bcd4f6";
+  if (cm >= SNOW_CUTS[1]) return "var(--color-snow-heavy)";
+  if (cm >= SNOW_CUTS[0]) return "var(--color-snow-mid)";
+  return "var(--color-snow-light)";
 }
 
 // ── Die Hoehenleiter ────────────────────────────────────────────────────────────────────────
@@ -230,7 +233,7 @@ const round1 = (v: number): number => Math.round(v * 10) / 10;
 
 // ── Die Gipfeltemperatur als Band ───────────────────────────────────────────────────────────
 /** Harter Frost — die Stufe, auf der sich am Berg die Ausruestung aendert. */
-export const FROST_HARD = "#5b8def";
+export const FROST_HARD = "var(--color-frost-hard)";
 
 /** Schnitte der Gipfeltemperatur in Grad: unter -15 harter Frost, unter 0 Frost, darueber nichts. */
 export const SUMMIT_TEMP_CUTS = [-15, 0] as const;
