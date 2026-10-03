@@ -1466,6 +1466,22 @@ button:is(.chip, .chip-icon, .chip-lead):focus-visible {
   .dense-cols {
     column-gap: 0.25rem;
   }
+  /* UND DIE 16 px REICHEN FUER DIE BESCHRIFTUNG SELBST NICHT.
+     Gemessen am 04.10.2026 auf einem 390-px-Telefon: die Spalte ist 16 px breit, das englische
+     "Mon" und "Wed" sind 21 px — fuenf Pixel Ueberhang, und die Reihe liest sich als
+     "Sat SunMon Tue Wed". Die Regel oben half nur den Sprachen, deren KURZE Form laenger als
+     vier Zeichen ist (Arabisch, Persisch, Lettisch, Polnisch); "Mon" hat drei und passt trotzdem
+     nicht. Jede zweite Beschriftung weicht, wie es die Werte darueber schon tun — damit hat
+     jede sichtbare 36 px und die Achse laeuft in Zweitagesschritten. */
+  .dense-cols > :nth-child(even) .col-day {
+    visibility: hidden;
+  }
+  /* Die ZUSATZwerte einer Spalte (Schneemenge, Boee) gar nicht: fuenf Zahlen untereinander in
+     einer 16 px breiten Spalte brechen um und schieben die Reihen gegeneinander. Hoechstwert,
+     Saeule, Wochentag und Tagestief bleiben. */
+  .dense-cols .col-extra {
+    display: none;
+  }
 }
 
 /* The one live difference between the two drifted forms, now the whole family's:

@@ -681,15 +681,15 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
                         }}
                       />
                     </div>
-                    <span className="text-[10px] font-medium capitalize text-ink-soft">{dayColumnLabel(d.date, bcp)}</span>
+                    <span className="col-day text-[10px] font-medium capitalize text-ink-soft">{dayColumnLabel(d.date, bcp)}</span>
                     {/* Was die Saeule MISST, als Zahl darunter. Vorher stand ueber ihr die
                         Temperatur und in ihr der Schnee — zwei Groessen in einer Spalte, von
                         denen nur eine beschriftet war. */}
-                    <span className="col-val tnum text-[10px]" style={{ color: snow > 0 ? snowColor(snow) : "var(--color-ink-dim)" }}>{snow > 0 ? `${n(snow, 1)} cm` : "—"}</span>
+                    <span className="col-extra col-val tnum whitespace-nowrap text-[10px]" style={{ color: snow > 0 ? snowColor(snow) : "var(--color-ink-dim)" }}>{snow > 0 ? `${n(snow, 1)} cm` : "—"}</span>
                     {/* Das Tagestief entscheidet, ob der Neuschnee liegen bleibt. */}
                     <span className="col-val tnum text-[10px]" style={{ color: (d.tMinC ?? 99) <= 0 ? FROST : "var(--color-ink-dim)" }}>{d.tMinC == null ? "—" : `${n(d.tMinC, 0)}°`}</span>
                     {gusty && (
-                      <span className="tnum inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[9px] font-semibold" style={{ background: tint(ACCENTS.bad, 14), color: ACCENTS.bad }} title={p("gusts")}>
+                      <span className="col-extra tnum inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[9px] font-semibold" style={{ background: tint(ACCENTS.bad, 14), color: ACCENTS.bad }} title={p("gusts")}>
                         {n(d.gustMaxKmh)}
                       </span>
                     )}
