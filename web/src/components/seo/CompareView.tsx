@@ -41,6 +41,7 @@ import type { HolidayComparePair } from "@/lib/seo/compare-pairs";
 import type { GeoPlace } from "@/lib/types";
 import { FaqList } from "@/components/seo/FaqList";
 import { ViewProse } from "@/components/seo/ViewProse";
+import { ExploreMore, ExploreGroup } from "@/components/seo/ExploreMore";
 import { frInterpolate } from "@/lib/seo/fr-liaison";
 
 export interface CompareSide {
@@ -171,7 +172,7 @@ const SHARE_I18N: Record<string, { share: string; copied: string }> = {
 };
 
 export type CompareMonthly = { aTemp: (number | null)[]; aPrecip: (number | null)[]; bTemp: (number | null)[]; bPrecip: (number | null)[] };
-export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lang, holidayPool = [], holidayInitial = [], popularLabels = {}, monthly = null, prose = [] }: { a: CompareSide; b: CompareSide; countryCities?: Array<[string, string]>; suggestTargets?: Record<string, string>; lang?: string; holidayPool?: HolidayComparePair[]; holidayInitial?: HolidayComparePair[]; popularLabels?: Record<string, string>; monthly?: CompareMonthly | null; prose?: Array<string | null> }) {
+export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lang, holidayPool = [], holidayInitial = [], popularLabels = {}, sectionLabels = {}, monthly = null, prose = [] }: { a: CompareSide; b: CompareSide; countryCities?: Array<[string, string]>; suggestTargets?: Record<string, string>; lang?: string; holidayPool?: HolidayComparePair[]; holidayInitial?: HolidayComparePair[]; popularLabels?: Record<string, string>; sectionLabels?: Record<string, { weather: string; holiday: string }>; monthly?: CompareMonthly | null; prose?: Array<string | null> }) {
   // On the /<lang>/ SEO twin a `lang` is forced so the comparison SSRs in that language
   // (labels, verdict, table, FAQ) — matching the localized metadata + JSON-LD — instead of
   // the client-locale default. `tstr(lang, …)` is the one language-explicit lookup that
@@ -205,6 +206,9 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
       /* clipboard blocked (insecure context / permissions) — no-op */
     }
   };
+  // Die Ueberschriften der Vorschlagskarte. Wie `popularLabels` vom Server gereicht: die
+  // Tabelle dahinter fuehrt 34 Sprachen und darf deshalb nicht in das Browser-Buendel wandern.
+  const sectionLabel = (k: "weather" | "holiday") => sectionLabels[code]?.[k] ?? sectionLabels.en?.[k] ?? (k === "weather" ? "Weather comparisons" : "Holiday comparisons");
   const { units } = useLocation();
   const reduce = useReducedMotion() ?? false;
   const router = useRouter();
@@ -810,35 +814,36 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
         const popularPills = popularPicks(seed, ([n, c]) => pill(n, c, true) != null)
           .map(([n, c]) => pill(n, c, true))
           .filter(Boolean);
+        if (countryPills.length === 0 && popularPills.length === 0 && holidayPool.length === 0) return null;
         return (
-          <>
+          /* EINE Karte statt drei. Am Fuss der Seite standen drei eigenstaendige Glaskarten
+             hintereinander — Staedte des Landes, Top-Vergleiche, Urlaubsvergleiche —, jede mit
+             einer h2 derselben Rangstufe, jede mit einer einzigen Chipzeile darin. Drei Rahmen,
+             drei Ueberschriften, EIN Gedanke: welchen Vergleich als Naechstes. Die Hub-Ansicht
+             hat denselben Schwanz am 22.09.2026 schon zu einer Karte mit benannten Zeilen
+             zusammengefasst; hier blieb er stehen. Aus drei gleichrangigen h2 wird dabei eine h2
+             mit h3-Zeilen, was auch die Gliederung richtigstellt. */
+          <ExploreMore heading={sectionLabel("weather")}>
             {countryPills.length > 0 && (
-              <section className="rounded-3xl glass p-5" aria-label={countryLabel}>
-                <h2 className="flex items-center gap-2 text-sm font-semibold text-ink">
-                  <Flag code={a.countryCode} className="text-base shrink-0" />
-                  {countryLabel}
-                </h2>
-                <div className="mt-3 flex flex-wrap gap-2 suggest-row-6">{countryPills}</div>
-              </section>
+              <ExploreGroup label={<span className="inline-flex items-center gap-1.5"><Flag code={a.countryCode} className="text-sm" />{countryLabel}</span>} raw>
+                <div className="flex flex-wrap gap-2 suggest-row-6">{countryPills}</div>
+              </ExploreGroup>
             )}
             {popularPills.length > 0 && (
-              <section className="rounded-3xl glass p-5" aria-label={popularLabel}>
-                <h2 className="flex items-center gap-2 text-sm font-semibold text-ink">
-                  <Globe2 className="size-4 shrink-0 text-brand" aria-hidden="true" />
-                  {popularLabel}
-                </h2>
-                <div className="mt-3 flex flex-wrap gap-2 suggest-row-6">{popularPills}</div>
-              </section>
+              <ExploreGroup label={<span className="inline-flex items-center gap-1.5"><Globe2 className="size-3.5 shrink-0 text-brand" aria-hidden="true" />{popularLabel}</span>} raw>
+                <div className="flex flex-wrap gap-2 suggest-row-6">{popularPills}</div>
+              </ExploreGroup>
             )}
-          </>
+            {/* Rotating holiday-destination comparisons. Hybrid: SSR seeded-sample (crawlable,
+                rotates per ISR bucket) + client re-shuffle per visit, each place flagged. */}
+            {holidayPool.length > 0 && (
+              <ExploreGroup label={sectionLabel("holiday")} raw>
+                <HolidayCompareStrip pool={holidayPool} initial={holidayInitial} lang={lang} label={sectionLabel("holiday")} bare />
+              </ExploreGroup>
+            )}
+          </ExploreMore>
         );
       })()}
-
-      {/* Rotating holiday-destination comparisons — BEFORE the FAQ. Hybrid: SSR seeded-sample
-          (crawlable, rotates per ISR bucket) + client re-shuffle per visit, each place flagged. */}
-      {holidayPool.length > 0 && (
-        <HolidayCompareStrip pool={holidayPool} initial={holidayInitial} lang={lang} />
-      )}
 
       {/* Two mobile ads on this content-heavy page: the native in-article unit
           before the FAQ + a mobile banner right after it. */}

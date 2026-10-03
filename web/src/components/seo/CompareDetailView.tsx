@@ -32,6 +32,7 @@ import { compareClimateParagraph } from "@/lib/seo/compare-climate-facts";
 import { fmtPercent } from "@/lib/units";
 import { stableHash } from "@/lib/seo/stable-hash";
 import { compareSuggestTargets } from "@/lib/seo/compare-suggest-targets";
+import { compareSuggestLabels } from "@/lib/seo/compare-suggest-i18n";
 import { allPopularCities } from "@/lib/seo/compare-popular-suggest";
 import { composeMetaDesc } from "@/lib/seo/meta-description";
 import { CompareView, type CompareSide } from "@/components/seo/CompareView";
@@ -367,6 +368,13 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
   // it lives in carries all 34 languages (~350 KB) and must not ride into the client bundle for one
   // short string. CompareView picks the entry for the locale it actually renders in.
   const popularLabels = Object.fromEntries(["en", ...TRANSLATION_LANGS].map((l) => [l, hubStrings(l)("cmp.popularTitle")]));
+  // Dieselbe Ueberlegung fuer die beiden Ueberschriften der Vorschlagskarte: `compareSuggestLabels`
+  // fuehrt 34 Sprachen, und die Ansicht ist eine Client-Komponente. Zwei kurze Zeichenketten je
+  // Sprache reisen als Daten, die Tabelle bleibt auf dem Server.
+  const sectionLabels = Object.fromEntries(["en", ...TRANSLATION_LANGS].map((l) => {
+    const x = compareSuggestLabels(l);
+    return [l, { weather: x.weather, holiday: x.holiday }];
+  }));
 
   // The one thing a comparison can say that neither city page can, and that no live reading can
   // change: how the two places sit relative to each other and to the sun. See compare-context.ts.
@@ -392,7 +400,7 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
           swing that follows from them — followed by what the two climate normals say about each
           other. Computed here on the server and handed to CompareView, which renders it as the
           prose card right before the FAQ (it used to open the page, above the breadcrumb). */}
-      <CompareView a={mkSide(a, ba, sa, parentOf(a, ra))} b={mkSide(b, bb, sb, parentOf(b, rb))} countryCities={countryCities} suggestTargets={suggestTargets} lang={viewLang} holidayPool={holidayPool} holidayInitial={holidayInitial} popularLabels={popularLabels} monthly={monthly} prose={[compareGeometry, climateStory]} />
+      <CompareView a={mkSide(a, ba, sa, parentOf(a, ra))} b={mkSide(b, bb, sb, parentOf(b, rb))} countryCities={countryCities} suggestTargets={suggestTargets} lang={viewLang} holidayPool={holidayPool} holidayInitial={holidayInitial} popularLabels={popularLabels} sectionLabels={sectionLabels} monthly={monthly} prose={[compareGeometry, climateStory]} />
       <FreshnessNote lang={inLanguage} />
     </>
     </AdsAllowedProvider>
