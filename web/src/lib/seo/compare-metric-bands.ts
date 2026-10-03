@@ -27,7 +27,7 @@ import { uvBandIndexOf } from "@/lib/weather/uv-scale";
 import { bandIndexOf, WIND_CUTS } from "./beach-score";
 
 /** Die Größen, für die die Vergleichstabelle eine Einstufung kennt. */
-export type CompareMetricKey = "temp" | "rain" | "wind" | "humidity" | "uv";
+export type CompareMetricKey = "temp" | "rain" | "wind" | "humidity" | "uv" | "cloud";
 
 /** Eine Leiter: die Schnitte (aufsteigend) und eine Farbe je Stufe. */
 export interface MetricBand {
@@ -63,7 +63,15 @@ const WIND_RAMP = [ACCENTS.good, ACCENTS.mod, ACCENTS.warn, ACCENTS.bad] as cons
 const HUM_CUTS = [30, 60, 80] as const;
 const HUM_RAMP = [ACCENTS.mod, ACCENTS.good, ACCENTS.mod, ACCENTS.warn] as const;
 
+/* ── Bewoelkung ───────────────────────────────────────────────────────────────
+ * Vier Stufen nach der Oktas-Einteilung, die jeder Wetterdienst benutzt: heiter bis 25 %,
+ * leicht bewoelkt bis 50, stark bewoelkt bis 85, bedeckt darueber. Weniger ist sonniger —
+ * dieselbe Richtung, die auch der Himmelsteil des Gesamtwerts annimmt. */
+const CLOUD_CUTS = [25, 50, 85] as const;
+const CLOUD_RAMP = [ACCENTS.good, ACCENTS.mod, ACCENTS.warn, ACCENTS.bad] as const;
+
 export const COMPARE_METRIC_BANDS: Readonly<Record<CompareMetricKey, MetricBand>> = {
+  cloud: { ramp: CLOUD_RAMP, indexOf: (v) => bandIndexOf(v, CLOUD_CUTS) },
   temp: { ramp: TEMP_RAMP, indexOf: (v) => bandIndexOf(v, TEMP_CUTS) },
   rain: { ramp: RAIN_RAMP, indexOf: (v) => bandIndexOf(v, RAIN_CUTS) },
   wind: { ramp: WIND_RAMP, indexOf: (v) => bandIndexOf(v, WIND_CUTS) },
@@ -99,6 +107,9 @@ export function metricFavour(key: CompareMetricKey, v: number): number {
       return 100 - Math.max(0, Math.min(100, v));
     case "wind":
       return Math.max(0, 100 - v * 2);
+    // Weniger Wolken ist sonniger — dieselbe Richtung wie der Himmelsteil des Gesamtwerts.
+    case "cloud":
+      return 100 - Math.max(0, Math.min(100, v));
     case "uv":
       return Math.max(0, 100 - v * 9);
     // Das Wohlfühlfenster liegt in der Mitte: 45 % ist angenehmer als 20 % und als 90 %.

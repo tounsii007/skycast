@@ -9,7 +9,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { m as motion, useReducedMotion } from "framer-motion";
-import { ArrowLeftRight, Check, CloudSun, Crown, Droplets, Globe2, Share2, SunMedium, Thermometer, ThermometerSun, Umbrella, Wind } from "lucide-react";
+import { ArrowLeftRight, Check, Cloud, CloudSun, Crown, Droplets, Globe2, Share2, SunMedium, Thermometer, ThermometerSun, Umbrella, Wind } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { compareShareText } from "@/lib/share";
 import { compareQA, compareQaItems } from "@/lib/seo/compare-qa-i18n";
@@ -61,6 +61,11 @@ export interface CompareSide {
   precip: number;
   wind: number;
   humidity: number;
+  /** Bewoelkung in Prozent. Der Hub verspricht seit jeher „Bewoelkung und Sonne"; die Zahl lag
+   *  im Kurzbericht bereit und erschien auf der Vergleichsseite nirgends. Sie ist ausserdem die
+   *  messbare Seite des Himmelsteils, den der Gesamtwert mit 20 % gewichtet — die Wetterlage
+   *  nennt ihn nur als Wort. Optional, weil aeltere Aufrufer sie nicht mitgeben. */
+  cloud?: number;
   uv: number;
   score: number;
   /** Current UTC offset of the place's zone, in hours. Computed on the SERVER (see seo/tz-offset)
@@ -209,6 +214,9 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
     { icon: ThermometerSun, label: t("cmp.feelsLike"), a: tmp(a.apparent), b: tmp(b.apparent), better: bt("temp", a.apparent, b.apparent, 0.5), aHot: a.apparent >= 33, bHot: b.apparent >= 33, va: a.apparent, vb: b.apparent, lo: -15, hi: 45, band: "temp" },
     { icon: Thermometer, label: t("cmp.highLow"), a: `${tmp(a.tempMax)} / ${tmp(a.tempMin)}`, b: `${tmp(b.tempMax)} / ${tmp(b.tempMin)}`, better: bt("temp", a.tempMax, b.tempMax, 0.5), aHot: a.tempMax >= 33, bHot: b.tempMax >= 33, va: a.tempMax, vb: b.tempMax, lo: -15, hi: 45, band: "temp", range: { aLo: a.tempMin, aHi: a.tempMax, bLo: b.tempMin, bHi: b.tempMax } },
     { icon: CloudSun, label: t("cmp.condition"), a: localizedCondition(a.code, code), b: localizedCondition(b.code, code), better: skyBetter(a.code, b.code) },
+    ...(a.cloud != null && b.cloud != null
+      ? [{ icon: Cloud, label: t("m.cloud"), a: fmtPercent(round(a.cloud), tag), b: fmtPercent(round(b.cloud), tag), better: bt("cloud", a.cloud, b.cloud, 2), va: a.cloud, vb: b.cloud, lo: 0, hi: 100, band: "cloud" as const }]
+      : []),
     { icon: Umbrella, label: t("cmp.rain"), a: fmtPercent(round(a.precip), tag), b: fmtPercent(round(b.precip), tag), better: bt("rain", a.precip, b.precip, 1), va: a.precip, vb: b.precip, lo: 0, hi: 100, band: "rain" },
     { icon: Wind, label: t("m.wind"), a: `${fmtSpeed(a.wind, units, tag)} ${spd}`, b: `${fmtSpeed(b.wind, units, tag)} ${spd}`, better: bt("wind", a.wind, b.wind, 1), va: a.wind, vb: b.wind, lo: 0, hi: 50, band: "wind" },
     { icon: Droplets, label: t("m.humidity"), a: fmtPercent(round(a.humidity), tag), b: fmtPercent(round(b.humidity), tag), better: bt("humidity", a.humidity, b.humidity, 1), va: a.humidity, vb: b.humidity, lo: 0, hi: 100, band: "humidity" },
@@ -658,7 +666,7 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
                 values={fill(av)}
                 overlaySeries={{ values: fill(bv), color: SERIES_B, sharedScale: true }}
                 color={SERIES_A}
-                height={64}
+                height={76}
                 fill={false}
                 dot={false}
                 live={false}
@@ -666,6 +674,23 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
                 times={MONTHS.map((i) => monthLabel(i, "short"))}
                 formatValue={fmt}
                 zeroBaseline={zero}
+                /* Der waermste und der kuehlste Monat je Stadt, mit ihrem Wert daneben — und im
+                   zweiten Diagramm der nasseste und der trockenste. Der Hub verspricht auf jeder
+                   Sprache, „jeder Vergleich hebt die waermsten, trockensten und angenehmsten
+                   Monate hervor"; bis zu diesen Kurven hob er gar keinen hervor, und der Satz
+                   steht als FAQPage-Markup in den strukturierten Daten. Die Marken kosten nichts
+                   extra: die Reihe liegt ohnehin da, die Sparkline schreibt sie seit v1.26.5
+                   ueberall dort, wo sie ihre Werte formatieren kann. */
+/* KEINE Hoch-/Tief-Marken, und das ist eine Entscheidung gegen den ersten Entwurf.
+                   Er hatte sie an beiden Reihen, weil der Hub verspricht, jeder Vergleich hebe
+                   „die waermsten, trockensten und angenehmsten Monate hervor". Gemessen auf
+                   375 px sah man, warum das hier nicht geht: auf einer GEMEINSAMEN Skala liegt
+                   die schwaechere Reihe nahe am Rand, und ihre beiden Marken landen genau dort,
+                   wo die staerkere verlaeuft — „25 mm · Feb" stand durchgestrichen auf der
+                   anderen Kurve. Vier Beschriftungen auf zwei Zentimetern, und die
+                   Kollisionslogik der Sparkline kennt nur Marke-gegen-Marke, nicht
+                   Marke-gegen-Kurve. Der Jahresverlauf zeigt Hoch und Tief ohnehin als FORM; wer
+                   die Zahl will, faehrt die Kurve ab. */
                 extremes={false}
                 ariaLabel={`${label} — ${aName}, ${bName}`}
                 className="w-full"

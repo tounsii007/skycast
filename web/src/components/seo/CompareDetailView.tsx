@@ -265,7 +265,7 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
   const mkSide = (city: City, brief: typeof ba, score: number, context?: string): CompareSide => ({
     name: holidayLabel(citySlug(city), lang) ?? city.name, context, countryCode: city.countryCode, country: countryName(city.countryCode), path: cityPath(city), slug: city.slug,
     temp: brief.temperature, apparent: brief.apparentTemperature, tempMax: brief.tempMax, tempMin: brief.tempMin,
-    code: brief.weatherCode, precip: brief.precipProbMax, wind: brief.windSpeed, humidity: brief.humidity, uv: brief.uvIndexMax, score,
+    code: brief.weatherCode, precip: brief.precipProbMax, wind: brief.windSpeed, humidity: brief.humidity, cloud: brief.cloudCover, uv: brief.uvIndexMax, score,
     // Resolved HERE rather than in the view: a zone's offset changes at a DST boundary, and two
     // sides computing it at slightly different instants would disagree for that hour.
     utcOffsetHours: utcOffsetHours(brief.timezone) ?? undefined,
