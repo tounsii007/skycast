@@ -475,8 +475,19 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
           <h2 className="text-sm font-semibold text-ink">{t("sunTitle")}</h2>
           {dayLen != null && <span className="shrink-0 text-[11px] leading-5 text-ink-dim tnum">{t("daylightLen", { h: Math.floor(dayLen / 60), m: dayLen % 60 })}</span>}
         </div>
+        {/* DER BALKEN IST EIN GANZER TAG, nicht die Helligkeitsspanne.
+            Die drei Angaben darunter stehen in einer `justify-between`-Zeile, also am linken
+            Rand, in der Mitte und am rechten — der Leser ordnet „07:29" damit dem ANFANG des
+            Balkens zu. Tatsaechlich liegt der Sonnenaufgang auf Island heute bei 31 % und der
+            Untergang bei 78 % der Breite; der Balken beginnt um 00:00 und endet um 24:00.
+            Die zwei Striche setzen die Zeiten an ihre Stelle, ohne die Zeile darunter
+            umzubauen — drei frei positionierte Etiketten wuerden bei 390 px kollidieren
+            (gerechnet: „07:29" spannt 69-129 px, „UV 0 · Niedrig" 117-227). */}
         <div className="relative mt-5 h-2 rounded-full bg-veil-strong">
           <div className="absolute inset-y-0 rounded-full" style={{ left: `${srPct}%`, width: `${Math.max(0, ssPct - srPct)}%`, background: "linear-gradient(90deg, #ffb24c, #ffd24c 50%, #ff9f43)" }} />
+          {[{ at: srPct, c: ACCENTS.mod }, { at: ssPct, c: ACCENTS.warn }].map((m, i) => (
+            <span key={i} aria-hidden="true" className="absolute -bottom-1 -top-1 w-px -translate-x-1/2 rounded-full" style={{ left: `${m.at}%`, background: m.c }} />
+          ))}
           <div className="absolute -top-1 size-4 -translate-x-1/2 rounded-full ring-2 ring-white/70" style={{ left: `${noonPct}%`, background: uv.color }} title={`UV ${round(uvMax)}`} />
         </div>
         <div className="mt-2 flex justify-between text-[11px] text-ink-dim tnum">
