@@ -16,6 +16,7 @@ import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { fmtNum } from "@/lib/units";
 import { localizedMountainName } from "@/lib/seo/mountains-l10n";
 import { localizedCountry } from "@/lib/place-i18n";
+import { summitTempColor } from "@/lib/seo/mountain-bands";
 import { regionHubLd } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 import type { RelatedHubs } from "@/lib/seo/region-related";
@@ -41,6 +42,7 @@ export function MountainRegionHub({
   showCountry = false,
   related,
   live,
+  liveValues,
   liveLabel,
   prose,
 }: {
@@ -51,6 +53,15 @@ export function MountainRegionHub({
   related?: RelatedHubs;
   /** Index-gleich zur Liste: der fertig formatierte Live-Wert, serverseitig geholt. */
   live?: Array<string | null>;
+  /**
+   * Index-gleich zu `live`: dieselbe Groesse als ROHE Zahl, nur zum Einstufen.
+   *
+   * Die formatierte Zeichenkette ist je Sprache anders (Dezimalkomma, nachgestelltes
+   * Gradzeichen, arabische Einheit) und laesst sich nicht zurueckrechnen — wer -22 Grad von
+   * +12 Grad unterscheiden will, braucht die Zahl selbst. Dieselbe Trennung wie in
+   * CollectionLive.
+   */
+  liveValues?: Array<number | null>;
   /** Wofuer der Wert steht, fertig uebersetzt — nur fuer Screenreader. */
   liveLabel?: string;
   /** Der Absatz aus den Werten DIESER Seite, serverseitig formuliert und variiert. */
@@ -77,9 +88,10 @@ export function MountainRegionHub({
         ...pk,
         label: localizedMountainName(pk.slug, pk.name, lang),
         now: live?.[__i] ?? null,
+        nowColor: summitTempColor(liveValues?.[__i] ?? null),
         countryLabel: localizedCountry(pk.cc, lang, pk.country),
       })),
-    [peaks, lang, live],
+    [peaks, lang, live, liveValues],
   );
   const filtered = q ? rows.filter((r) => r.label.toLowerCase().includes(q) || r.countryLabel.toLowerCase().includes(q)) : rows;
 
@@ -162,7 +174,7 @@ export function MountainRegionHub({
                 <span className="font-medium">{r.label}</span>
                 <span suppressHydrationWarning className="text-ink-dim">· {showCountry ? `${r.countryLabel} · ${m(r.summitM)}` : m(r.summitM)}</span>
                 {r.now && (
-                  <span className="tnum text-ink-dim">
+                  <span className="tnum" style={r.nowColor ? { color: r.nowColor } : { color: "var(--color-ink-dim)" }}>
                     · {r.now}
                     {liveLabel && <span className="sr-only"> {liveLabel}</span>}
                   </span>

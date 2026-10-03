@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { altitudeLadder, windAloftColor, snowColor, WIND_CUTS, SNOW_CUTS } from "./mountain-bands";
+import { altitudeLadder, windAloftColor, snowColor, summitTempColor, WIND_CUTS, SNOW_CUTS, FROST, FROST_HARD } from "./mountain-bands";
 
 /** Die echten Druckflaechen-Hoehen eines Alpen-Gitterpunkts (geopotential height, gerundet). */
 const ALPINE_LEVELS = [
@@ -219,5 +219,21 @@ describe("tempAtAltitude", () => {
 
   it("gibt null ohne jede Stuetzstelle", () => {
     expect(at(null, null, [], 500)).toBeNull();
+  });
+});
+
+describe("summitTempColor", () => {
+  it("faerbt an den Schnitten und nicht daneben", () => {
+    expect(summitTempColor(1)).toBeNull();
+    expect(summitTempColor(0)).toBe(FROST);
+    expect(summitTempColor(-14.9)).toBe(FROST);
+    expect(summitTempColor(-15)).toBe(FROST_HARD);
+    expect(summitTempColor(-30)).toBe(FROST_HARD);
+  });
+
+  it("laesst fehlende und unsinnige Werte ungefaerbt", () => {
+    expect(summitTempColor(null)).toBeNull();
+    expect(summitTempColor(undefined)).toBeNull();
+    expect(summitTempColor(Number.NaN)).toBeNull();
   });
 });

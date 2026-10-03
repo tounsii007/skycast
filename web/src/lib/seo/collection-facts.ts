@@ -242,8 +242,9 @@ const fill = (tpl: string, vars: Record<string, string>, lang?: string) =>
  * der Startwert kommt vom Seitenschluessel, also bekommt Spanien eine andere Fassung als
  * Griechenland — und behaelt sie ueber jeden Abruf hinweg, weil nichts an der Uhr haengt.
  */
-export function pickPhrasing(dict: Record<string, string>, kind: string, seedKey: string): string | null {
-  const forms = [dict[kind], dict[`${kind}.2`], dict[`${kind}.3`]].filter(Boolean) as string[];
+export function pickPhrasing(dict: Record<string, string>, kind: string, seedKey: string, skip?: ReadonlySet<string>): string | null {
+  const keys = [kind, `${kind}.2`, `${kind}.3`].filter((k) => !skip?.has(k));
+  const forms = keys.map((k) => dict[k]).filter(Boolean) as string[];
   if (!forms.length) return null;
   return forms[stableHash(seedKey, kind) % forms.length];
 }
@@ -268,8 +269,20 @@ export function composeCollectionProse(
   glue = " ",
   /** Nur fuer die franzoesische Verschmelzung vor dem Platzhalter noetig — siehe fr-liaison. */
   lang = "en",
+  /**
+   * Formulierungen, die diese Seite NICHT nehmen darf — volle Variantenschluessel wie
+   * `uvTop.2`.
+   *
+   * Der Grund ist Grammatik, nicht Geschmack: ein Teil der Vorlagen setzt eine
+   * ORTSPRAEPOSITION vor den Platzhalter, weil sie fuer Staedte geschrieben wurden. Auf einer
+   * Gipfelseite kommt daraus "In Mount Everest steigt der UV-Index" und "Am windigsten ist es
+   * in Glittertind" — im Deutschen falsch (am Everest, auf dem Glittertind), und in jeder
+   * Sprache mit Kasus oder Artikel ebenso. Die Vorlagen, deren Platzhalter im Subjekt oder
+   * hinter dem Nomen steht, tragen dasselbe ohne diese Annahme.
+   */
+  skip?: ReadonlySet<string>,
 ): string {
-  const usable = facts.filter((f) => dict[f.kind] || dict[`${f.kind}.2`]);
+  const usable = facts.filter((f) => [f.kind, `${f.kind}.2`, `${f.kind}.3`].some((k) => !skip?.has(k) && dict[k]));
   if (!usable.length) return "";
   const seed = stableHash(seedKey);
   const ranked = usable
@@ -286,7 +299,7 @@ export function composeCollectionProse(
   }
   return picked
     .map((f) => {
-      const tpl = pickPhrasing(dict, f.kind, seedKey);
+      const tpl = pickPhrasing(dict, f.kind, seedKey, skip);
       return tpl ? fill(tpl, f.vars, lang) : "";
     })
     .filter(Boolean)

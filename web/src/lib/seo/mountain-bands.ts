@@ -224,3 +224,28 @@ export function tempAtAltitude(o: {
 }
 
 const round1 = (v: number): number => Math.round(v * 10) / 10;
+
+// ── Die Gipfeltemperatur als Band ───────────────────────────────────────────────────────────
+/** Harter Frost — die Stufe, auf der sich am Berg die Ausruestung aendert. */
+export const FROST_HARD = "#5b8def";
+
+/** Schnitte der Gipfeltemperatur in Grad: unter -15 harter Frost, unter 0 Frost, darueber nichts. */
+export const SUMMIT_TEMP_CUTS = [-15, 0] as const;
+
+/**
+ * Farbe einer Gipfeltemperatur, oder `null` fuer "keine Auszeichnung".
+ *
+ * Auf den Sammel- und Regions-Hubs stand jede Zahl in derselben Tintenfarbe: -22 Grad am
+ * Gipfel und +12 Grad am naechsten sahen gleich aus, obwohl das der Unterschied zwischen
+ * Steigeisen und Turnschuh ist. Dieselben Farben wie auf der Detailseite, damit die Farbe hier
+ * und dort dasselbe heisst.
+ *
+ * `null` oberhalb von null Grad ist Absicht: eine Auszeichnung fuer "nicht kalt" waere eine
+ * Aussage ohne Inhalt, und die Reihe soll nicht bunt werden, sondern die Frostgrenze zeigen.
+ */
+export function summitTempColor(c: number | null | undefined): string | null {
+  if (c == null || !Number.isFinite(c)) return null;
+  if (c <= SUMMIT_TEMP_CUTS[0]) return FROST_HARD;
+  if (c <= SUMMIT_TEMP_CUTS[1]) return FROST;
+  return null;
+}

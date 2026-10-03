@@ -64,6 +64,48 @@ export interface CollectionLive {
 /** Mehr Punkte holt keine Landesliste; darueber schneidet die Seite ohnehin ab. */
 const MAX_POINTS = 120;
 
+/**
+ * Welche Faktenarten eine Vertikale in ihren Absatz laesst — als LISTE, nicht als Regex.
+ *
+ * Vorher stand hier `/wind|rain|snow|elevation/i.test(f.kind)` fuer Berg und Ski. Das ist ein
+ * Muster auf NAMEN, und die Namen heissen `highest`, `spread`, `spanNS`, `wetOne`, `dryCount`,
+ * `uvTop`, `windTop`: getroffen hat es genau EINEN, `windTop`. Der Hoehenfakt — der
+ * bergrelevanteste von allen, "am hoechsten liegt X mit Y m" — fiel durch, weil er `highest`
+ * heisst und nicht `elevation`.
+ *
+ * Folge: der Absatz der Gipfel-Laenderseiten bestand aus dem Zaehlsatz, und nur wenn irgendwo
+ * stark Wind war, kam ein zweiter dazu. /mountains/country/switzerland trug am 03.10.2026 den
+ * einen Satz "This page follows 53 summits." unter einer Liste von 53 Gipfeln zwischen 4.634
+ * und 2.000 m.
+ *
+ * `warmest` bleibt am Berg ausdruecklich DRAUSSEN: "der waermste Gipfel fuehrt die Seite" ist
+ * das Gegenteil einer Auskunft (dieselbe Entscheidung wie bei der Rangfolge der Chips). Der
+ * SPANNEN-Satz dagegen ist der staerkste, den eine Gipfelliste hat — er zeigt genau den
+ * Hoehengradienten, den die FAQ daneben erklaert.
+ */
+const SEA_KINDS = ["seaSpread", "seaTop"];
+const MOUNTAIN_KINDS = ["highest", "spanNS", "spread", "windTop", "uvTop", "wetOne", "dryCount"];
+const KEEP: Record<Exclude<CollectionVertical, "city">, (kind: string) => boolean> = {
+  beach: (k) => SEA_KINDS.includes(k) || /sea|water|wave/i.test(k),
+  surf: (k) => SEA_KINDS.includes(k) || /sea|water|wave/i.test(k),
+  mountain: (k) => MOUNTAIN_KINDS.includes(k),
+  ski: (k) => MOUNTAIN_KINDS.includes(k),
+};
+
+/**
+ * Formulierungen, die eine Gipfel- oder Skiseite nicht nehmen darf — siehe
+ * `composeCollectionProse(..., skip)`. Alle setzen eine ORTSPRAEPOSITION vor den Namen:
+ *
+ *   uvTop.2   "In {name} steigt der UV-Index heute auf {uv}."      -> "In Mount Everest"
+ *   windTop   "Am windigsten ist es in {name} mit {wind}."         -> "in Glittertind"
+ *   spread.3  "Wer heute die Waerme sucht, ist in {warm} richtig"  -> "in Mont Blanc"
+ *
+ * Im Deutschen falsch (am Everest, auf dem Glittertind), und in jeder Sprache mit Kasus oder
+ * Artikel ebenso. `windTop` war die EINZIGE Art, die der alte Regex-Filter am Berg durchliess —
+ * der Fehler stand also schon auf jeder Gipfel- und Skiseite, lange vor dieser Aenderung.
+ */
+const MOUNTAIN_SKIP: ReadonlySet<string> = new Set(["uvTop.2", "windTop", "spread.3", "warmest", "warmest.2", "warmest.3"]);
+
 export async function collectionLive(opts: {
   entries: Array<{ name: string; lat: number; lon: number; elevationM?: number }>;
   lang: PageLang;
@@ -215,7 +257,16 @@ export function collectionProse(
   // Der Zaehlsatz fuehrt: er sagt, WAS diese Seite ist, bevor die Werte kommen. Er ist der
   // einzige Satz, der die Gattung nennt, und steht deshalb je Vertikale in seiner eigenen,
   // fertig gebeugten Zeile.
-  const facts = vertical === "city" ? allFacts : allFacts.filter(f => vertical === "mountain" || vertical === "ski" ? /wind|rain|snow|elevation/i.test(f.kind) : /sea|water|wave/i.test(f.kind));
+  const byVertical = vertical === "city" ? allFacts : allFacts.filter((f) => KEEP[vertical](f.kind));
+  // DER ZAEHLSATZ UEBER EINE STICHPROBE IST EINE FALSCHE ZAHL.
+  //
+  // `dryCount` nennt eine Zahl aus den GEMESSENEN Eintraegen ("fuer heute stehen 120 von 120
+  // ohne nennenswerten Regen"), und gemessen werden hoechstens 120 — auf
+  // /de/mountains/continent/europe stand dieser Satz am 03.10.2026 unter einer Liste von 416
+  // Gipfeln. Nord-Sued-Spanne und Hoechstwert rechnen laengst ueber die volle Liste (`geoAll`);
+  // dieser Satz kann das nicht, weil er Messwerte braucht. Dann schweigt er besser.
+  const sampled = o.total != null && o.total > entries.length;
+  const facts = sampled ? byVertical.filter((f) => f.kind !== "dryCount") : byVertical;
   const countTpl = o.total === null ? null : pickPhrasing(dict, `${vertical}.count`, seedKey);
   const lead = countTpl
     ? countTpl
@@ -225,5 +276,6 @@ export function collectionProse(
 
   // Koreanisch setzt zwischen Saetzen sehr wohl ein Leerzeichen — nur ja und zh nicht.
   const glue = lang === "ja" || lang === "zh" ? "" : " ";
-  return [lead, composeCollectionProse(dict, facts, seedKey, 3, glue, lang)].filter(Boolean).join(glue);
+  const skip = vertical === "mountain" || vertical === "ski" ? MOUNTAIN_SKIP : undefined;
+  return [lead, composeCollectionProse(dict, facts, seedKey, 3, glue, lang, skip)].filter(Boolean).join(glue);
 }

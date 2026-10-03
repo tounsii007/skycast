@@ -26,6 +26,7 @@ import { collectionLive, type CollectionVertical, type DetailPart } from "@/lib/
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { SEA_COMFORT_ORDER, SEA_COMFORT_RAMP, seaComfortOf } from "@/lib/seo/sea-comfort";
 import { SEA_STATE_RAMP, WAVE_CUTS, bandIndexOf } from "@/lib/seo/beach-score";
+import { summitTempColor } from "@/lib/seo/mountain-bands";
 import { localizedCountry } from "@/lib/place-i18n";
 import { countryName } from "@/lib/seo/place-format";
 import type { PageLang } from "@/lib/seo/i18n-seo";
@@ -147,7 +148,12 @@ export async function CollectionHubLive({
             const i = bandIndexOf(v, WAVE_CUTS);
             return i == null ? null : SEA_STATE_RAMP[i];
           }
-        : null;
+        : vertical === "mountain" || vertical === "ski"
+          // Am Berg ist die Frostgrenze das Band. Die Reihe stand in einer Tintenfarbe: -22 Grad
+          // am Gipfel und +12 Grad am naechsten sahen gleich aus. Geordnet wird trotzdem nicht
+          // ("waermster Gipfel zuerst" waere das Gegenteil einer Auskunft) - nur eingestuft.
+          ? (v) => summitTempColor(v)
+          : null;
 
   const order = picked.map((_, i) => i);
   if (ranked) order.sort((a, b) => (live.values[b] ?? -Infinity) - (live.values[a] ?? -Infinity));

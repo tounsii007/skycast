@@ -116,7 +116,12 @@ const BUDGET: Record<string, [words: number, sharePct: number]> = {
   // is the clause explaining what a reanalysis IS. That is real E-E-A-T value, which is why it has
   // not simply been cut. Whichever way it goes, it is a decision about content, not about a number.
   climate: [65, 17],
-  summit: [61, 30],
+  // 30 -> 26 am 03.10.2026: `summit.faqA2Poor` kam hinzu, und die Antwort traegt ZWEI
+  // Platzhalter ({mountain}, {score}) in einem Satz von neunzehn Woertern. Die
+  // Schablonenquote der Gipfelseiten faellt damit, ohne dass ein invariantes Wort verschwand -
+  // das Wortbudget 61 ist unberuehrt. Siehe die Ratschen-Regel oben: eine geschlagene Zahl
+  // wird nachgezogen, sonst waechst wieder Luft hinein.
+  summit: [61, 26],
   // Was [31, 100] — the four `records.faq.*A` answers were invisible under the old key pattern.
   records: [57, 44],
   windenergy: [56, 32],
