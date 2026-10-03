@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { tideExtrema } from "./SeaTideChart";
+import { tideExtrema, tideTrendAt } from "./SeaTideChart";
 
 /**
  * Der Hoch-/Niedrigwasser-Finder.
@@ -88,5 +88,40 @@ describe("tideExtrema", () => {
   it("vertraegt NaN wie eine Luecke", () => {
     expect(() => tideExtrema([0, NaN, 1, 2, 1, 0])).not.toThrow();
     expect(tideExtrema([0, NaN, 1, 2, 1, 0]).every((e) => Number.isFinite(e.v))).toBe(true);
+  });
+});
+
+describe("tideTrendAt", () => {
+  it("liest den naechsten Wert, der sich UNTERSCHEIDET — ein Plateau ist keine Richtung", () => {
+    //                       0  1  2  3  4
+    expect(tideTrendAt([1, 1, 1, 2, 3], 0)).toBe("rising");
+    expect(tideTrendAt([3, 3, 3, 2, 1], 0)).toBe("falling");
+  });
+
+  it("liest rueckwaerts, wenn die Jetzt-Marke am Ende steht", () => {
+    expect(tideTrendAt([1, 2, 3], 2)).toBe("rising");
+    expect(tideTrendAt([3, 2, 1], 2)).toBe("falling");
+  });
+
+  it("steigt bei einer durchweg flachen Reihe aus", () => {
+    expect(tideTrendAt([2, 2, 2, 2], 1)).toBeNull();
+  });
+
+  it("vertraegt Luecken, NaN und einen Index daneben", () => {
+    expect(tideTrendAt([1, null, 2], 0)).toBe("rising");
+    expect(tideTrendAt([1, NaN, 0], 0)).toBe("falling");
+    expect(tideTrendAt([], 0)).toBeNull();
+    expect(tideTrendAt([1, 2], -1)).toBeNull();
+    expect(tideTrendAt([1, 2], 9)).toBeNull();
+    expect(tideTrendAt([null, null], 0)).toBeNull();
+  });
+
+  it("stimmt mit dem naechsten Extremum ueberein", () => {
+    // Steigt die Reihe auf ein Hochwasser zu, muss die Richtung „rising" sein.
+    const v = [0, 0.3, 0.7, 1, 0.7, 0.3, 0];
+    const e = tideExtrema(v);
+    expect(e[0].type).toBe("high");
+    expect(tideTrendAt(v, 0)).toBe("rising");
+    expect(tideTrendAt(v, 5)).toBe("falling");
   });
 });

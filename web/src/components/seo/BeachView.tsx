@@ -264,7 +264,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
   const tideCurveText = showTide
     ? seaHours.filter((h, i) => i % 3 === 0 && h.tide != null).map((h) => `${h.label}: ${one(h.tide as number)} ${lengthUnit(lang)}`).join(", ")
     : null;
-  const tideLabels = { seaTemp: t("seaTemperature"), tide: t("chartTide"), range: t("chartRange"), high: t("chartHigh"), low: t("chartLow") };
+  const tideLabels = { seaTemp: t("seaTemperature"), tide: t("chartTide"), range: t("chartRange"), high: t("chartHigh"), low: t("chartLow"), rising: t("tideRising"), falling: t("tideFalling") };
 
   // Der Ausblick. Die erste Spalte IST heute und traegt deshalb den Wert von oben, nicht eine
   // zweite Rechnung aus Tageshoechstwert und Regenwahrscheinlichkeit: zwei Zahlen fuer einen Tag

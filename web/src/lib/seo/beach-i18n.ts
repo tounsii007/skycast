@@ -83,6 +83,8 @@ const BASE: Record<string, Record<string, string>> = {
     "limiting": "Holding today back: {part}.",
     "scoreName": "Beach score",
     "outlookTodayNote": "The first column is today and carries the live score from the top of the page.",
+    "tideRising": "Rising",
+    "tideFalling": "Falling",
   },
   de: {
     metaTitle: "Strandwetter {name} – Wassertemperatur, UV & Wellen",
@@ -156,6 +158,8 @@ const BASE: Record<string, Record<string, string>> = {
     "limiting": "Was heute bremst: {part}.",
     "scoreName": "Strand-Score",
     "outlookTodayNote": "Die erste Spalte ist heute und trägt den Live-Wert vom Seitenkopf.",
+    "tideRising": "Steigend",
+    "tideFalling": "Fallend",
   },
 };
 

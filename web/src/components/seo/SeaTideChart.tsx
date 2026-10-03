@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
+import { ArrowDown, ArrowUp } from "lucide-react";
 import { fmtNum, lengthUnit } from "@/lib/units";
 import { BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import { ACCENTS, tint } from "@/lib/colors";
@@ -107,6 +108,32 @@ function TimeGrid({ ticks, x }: { ticks: Array<{ i: number }>; x: (i: number) =>
       ))}
     </g>
   );
+}
+
+/**
+ * Laeuft das Wasser gerade auf oder ab?
+ *
+ * Das ist die Frage, fuer die man eine Gezeitenkurve ansieht — und die Karte beantwortete sie
+ * nur als Form. Der Jetzt-Punkt sagt WO man ist, die Richtung sagt WOHIN.
+ *
+ * Gelesen wird der naechste Wert, der sich ueberhaupt UNTERSCHEIDET: auf einer auf 0,1 m
+ * gerundeten Reihe steht neben dem Scheitel oft ein Plateau, und „gleich" ist keine Richtung.
+ * Steht die Jetzt-Marke am Ende der Reihe, wird rueckwaerts gelesen.
+ */
+export function tideTrendAt(values: Array<number | null | undefined>, nowIndex: number): "rising" | "falling" | null {
+  const at = values[nowIndex];
+  if (nowIndex < 0 || at == null || !Number.isFinite(at)) return null;
+  for (let k = nowIndex + 1; k < values.length; k++) {
+    const v = values[k];
+    if (v == null || !Number.isFinite(v) || v === at) continue;
+    return v > at ? "rising" : "falling";
+  }
+  for (let k = nowIndex - 1; k >= 0; k--) {
+    const v = values[k];
+    if (v == null || !Number.isFinite(v) || v === at) continue;
+    return at > v ? "rising" : "falling";
+  }
+  return null;
 }
 
 /** Ein Hoch- oder Niedrigwasser: der Index in der Stundenreihe, die Art und der Pegel. */
@@ -252,8 +279,8 @@ function HoverLayer({
  * time. If every tide value is null (no tidal model at that coast) the tide panel is
  * omitted by the caller.
  */
-export interface SeaTideLabels { seaTemp: string; tide: string; range: string; high: string; low: string }
-const EN_LABELS: SeaTideLabels = { seaTemp: "Sea temperature", tide: "Tide", range: "range {x} m", high: "High", low: "Low" };
+export interface SeaTideLabels { seaTemp: string; tide: string; range: string; high: string; low: string; rising?: string; falling?: string }
+const EN_LABELS: SeaTideLabels = { seaTemp: "Sea temperature", tide: "Tide", range: "range {x} m", high: "High", low: "Low", rising: "Rising", falling: "Falling" };
 
 export function SeaTideChart({ hours, nowIndex, showTide, labels = EN_LABELS, lang = "en" }: { hours: SeaTideHour[]; nowIndex: number; showTide: boolean; labels?: SeaTideLabels; lang?: string }) {
   const uid = useId().replace(/[:]/g, "");
@@ -323,6 +350,14 @@ export function SeaTideChart({ hours, nowIndex, showTide, labels = EN_LABELS, la
 
   const extrema = tideExtrema(hours.map((h) => h.tide));
 
+  // LAEUFT DAS WASSER GERADE AUF ODER AB? Das ist die Frage, fuer die man eine Gezeitenkurve
+  // ansieht — und die Karte beantwortete sie nur als Form. Der Jetzt-Punkt sagt WO man ist, die
+  // Richtung sagt WOHIN. Gelesen wird der naechste Wert, der sich ueberhaupt unterscheidet: auf
+  // einer auf 0,1 m gerundeten Reihe steht neben dem Scheitel oft ein Plateau, und „gleich" ist
+  // keine Richtung. Am Ende der Reihe wird rueckwaerts gelesen.
+  const tideTrend = tideTrendAt(hours.map((h) => h.tide), nowIndex);
+  const trendLabel = tideTrend === "rising" ? labels.rising : tideTrend === "falling" ? labels.falling : null;
+
   const ticks = hours.map((h, i) => ({ i, h })).filter(({ h }) => h.hour % 6 === 0);
   // DAS DEZIMALTRENNZEICHEN GEHOERT DER SPRACHE. `toFixed` schreibt immer einen Punkt — auf
   // /de stand deshalb "Spanne 0.2 m", "+0.2 m" und "30.1 °C" in einer Karte, deren uebriger
@@ -387,8 +422,16 @@ export function SeaTideChart({ hours, nowIndex, showTide, labels = EN_LABELS, la
       {showTide && (
         <>
           <div className="mb-1 mt-3 flex items-center justify-between text-[11px] text-ink-dim tnum">
-            <span className="font-medium text-ink-soft">{labels.tide}</span>
-            <span dir="ltr">{labels.range.replace("{x}", one(dMax - dMin))}</span>
+            <span className="flex min-w-0 items-center gap-1.5">
+              <span className="font-medium text-ink-soft">{labels.tide}</span>
+              {trendLabel && (
+                <span className="inline-flex shrink-0 items-center gap-0.5 font-medium" style={{ color: ACCENTS.info }}>
+                  {tideTrend === "rising" ? <ArrowUp className="size-3" aria-hidden="true" /> : <ArrowDown className="size-3" aria-hidden="true" />}
+                  {trendLabel}
+                </span>
+              )}
+            </span>
+            <span dir="ltr" className="shrink-0">{labels.range.replace("{x}", one(dMax - dMin))}</span>
           </div>
           <div className="relative">
             <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-16 w-full" aria-hidden="true">

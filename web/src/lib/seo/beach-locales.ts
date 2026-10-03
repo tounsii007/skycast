@@ -73,6 +73,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "limiting": "ما يخفض تقييم اليوم: {part}.",
     "scoreName": "مؤشر الشاطئ",
     "outlookTodayNote": "العمود الأول هو اليوم، وهو يحمل الدرجة الحية المعروضة في أعلى الصفحة.",
+    "tideRising": "في ارتفاع",
+    "tideFalling": "في انخفاض",
   },
   "bg": {
     "season": "Най-надеждните месеци за почивка на плажа {name}: {from}–{to}.",
@@ -146,6 +148,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "limiting": "Какво сваля оценката днес: {part}.",
     "scoreName": "Оценка на плажа",
     "outlookTodayNote": "Първата колона е днес и носи оценката на живо от горната част на страницата.",
+    "tideRising": "Покачва се",
+    "tideFalling": "Спада",
   },
   "ca": {
     "season": "Els mesos de platja més fiables a {name} van de {from} a {to}.",
@@ -219,6 +223,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "limiting": "Què frena la jornada d'avui: {part}.",
     "scoreName": "Puntuació de platja",
     "outlookTodayNote": "La primera columna és avui i porta la puntuació en directe del capdamunt de la pàgina.",
+    "tideRising": "Pujant",
+    "tideFalling": "Baixant",
   },
   "cs": {
     "season": "Nejspolehlivější měsíce na pláži {name}: {from}–{to}.",
@@ -292,6 +298,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "limiting": "Co dnes hodnocení sráží: {part}.",
     "scoreName": "Skóre pláže",
     "outlookTodayNote": "První sloupec je dnešek a nese živé hodnocení z horní části stránky.",
+    "tideRising": "Stoupá",
+    "tideFalling": "Klesá",
   },
   "da": {
     "season": "De mest pålidelige strandmåneder i {name} er fra {from} til {to}.",
@@ -365,6 +373,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "limiting": "Det, der trækker ned i dag: {part}.",
     "scoreName": "Strandscore",
     "outlookTodayNote": "Den første søjle er i dag og viser live-scoren fra toppen af siden.",
+    "tideRising": "Stigende",
+    "tideFalling": "Faldende",
   },
   "el": {
     "season": "Οι καλύτεροι μήνες για την παραλία {name}: {from}–{to}.",
@@ -438,6 +448,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "limiting": "Τι ρίχνει τη σημερινή βαθμολογία: {part}.",
     "scoreName": "Βαθμολογία παραλίας",
     "outlookTodayNote": "Η πρώτη στήλη είναι η σημερινή και φέρει τη ζωντανή βαθμολογία από την κορυφή της σελίδας.",
+    "tideRising": "Αυξανόμενη",
+    "tideFalling": "Μειούμενη",
   },
   "es": {
     "season": "Los meses de playa más fiables en {name} van de {from} a {to}.",
@@ -511,6 +523,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "limiting": "Lo que más resta hoy: {part}.",
     "scoreName": "Puntuación de playa",
     "outlookTodayNote": "La primera columna es hoy y lleva la puntuación en directo de la parte superior de la página.",
+    "tideRising": "En aumento",
+    "tideFalling": "En descenso",
   },
   "et": {
     "season": "Kõige kindlamad rannakuud sihtkohas {name}: {from}–{to}.",
@@ -584,6 +598,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "limiting": "Mis tänast hinnet alla veab: {part}.",
     "scoreName": "Rannaskoor",
     "outlookTodayNote": "Esimene veerg on tänane ja kannab lehe ülaosas näidatud reaalajas hinnet.",
+    "tideRising": "Tõusev",
+    "tideFalling": "Langev",
   },
   "fa": {
     "season": "بهترین ماه‌های ساحلی در {name}: از {from} تا {to}.",
@@ -657,6 +673,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "limiting": "آنچه امتیاز امروز را پایین می‌آورد: {part}.",
     "scoreName": "امتیاز ساحل",
     "outlookTodayNote": "ستون نخست مربوط به امروز است و همان امتیاز زنده‌ی بالای صفحه را نشان می‌دهد.",
+    "tideRising": "رو به افزایش",
+    "tideFalling": "رو به کاهش",
   },
   "fi": {
     "season": "Luotettavimmat rantakuukaudet kohteessa {name}: {from}–{to}.",
@@ -730,6 +748,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "limiting": "Mikä laskee tämän päivän pisteitä: {part}.",
     "scoreName": "Rantapisteet",
     "outlookTodayNote": "Ensimmäinen sarake on tämä päivä ja kantaa sivun yläosan reaaliaikaista pistemäärää.",
+    "tideRising": "Nouseva",
+    "tideFalling": "Laskeva",
   },
   "fr": {
     "season": "Les mois de plage les plus fiables à {name} vont de {from} à {to}.",
@@ -803,6 +823,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "limiting": "Ce qui pénalise la journée : {part}.",
     "scoreName": "Indice plage",
     "outlookTodayNote": "La première colonne correspond à aujourd'hui et reprend l'indice en direct affiché en haut de page.",
+    "tideRising": "En hausse",
+    "tideFalling": "En baisse",
   },
   "hr": {
     "season": "Najpouzdaniji mjeseci za kupanje na plaži {name}: {from}–{to}.",
@@ -876,6 +898,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "limiting": "Što danas spušta ocjenu: {part}.",
     "scoreName": "Ocjena plaže",
     "outlookTodayNote": "Prvi stupac je danas i nosi ocjenu uživo s vrha stranice.",
+    "tideRising": "Raste",
+    "tideFalling": "Pada",
   },
   "hu": {
     "season": "A legmegbízhatóbb strandhónapok itt: {name} – {from}–{to}.",
@@ -949,6 +973,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "limiting": "Ami ma lehúzza az értéket: {part}.",
     "scoreName": "Strandpontszám",
     "outlookTodayNote": "Az első oszlop a mai nap, és az oldal tetején látható élő értéket mutatja.",
+    "tideRising": "Emelkedő",
+    "tideFalling": "Süllyedő",
   },
   "is": {
     "season": "{name}: áreiðanlegustu strandmánuðirnir eru frá {from} til {to}.",
@@ -1022,6 +1048,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "limiting": "Það sem dregur daginn niður: {part}.",
     "scoreName": "Strandstig",
     "outlookTodayNote": "Fyrsti dálkurinn er dagurinn í dag og ber rauntímaeinkunnina efst á síðunni.",
+    "tideRising": "Hækkandi",
+    "tideFalling": "Lækkandi",
   },
   "it": {
     "season": "I mesi da spiaggia più affidabili a {name} vanno da {from} a {to}.",
@@ -1095,6 +1123,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "limiting": "Ciò che penalizza oggi: {part}.",
     "scoreName": "Punteggio spiaggia",
     "outlookTodayNote": "La prima colonna è oggi e riporta l'indice in tempo reale mostrato in cima alla pagina.",
+    "tideRising": "In aumento",
+    "tideFalling": "In calo",
   },
   "ja": {
     "season": "{name}のベストな海水浴シーズンは{from}から{to}です。",
@@ -1168,6 +1198,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "limiting": "今日の評価を下げている要素：{part}。",
     "scoreName": "ビーチスコア",
     "outlookTodayNote": "左端の列は今日で、ページ上部のリアルタイム評価をそのまま表示しています。",
+    "tideRising": "上昇",
+    "tideFalling": "下降",
   },
   "ko": {
     "season": "{name}에서 가장 안정적인 해변 시즌은 {from}부터 {to}까지입니다.",
@@ -1241,6 +1273,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "limiting": "오늘 점수를 낮추는 요소: {part}.",
     "scoreName": "해변 점수",
     "outlookTodayNote": "첫 번째 열은 오늘이며, 페이지 상단의 실시간 점수를 그대로 보여 줍니다.",
+    "tideRising": "상승",
+    "tideFalling": "하강",
   },
   "lt": {
     "season": "Patikimiausi mėnesiai paplūdimyje {name}: {from}–{to}.",
@@ -1314,6 +1348,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "limiting": "Kas šiandien mažina įvertinimą: {part}.",
     "scoreName": "Paplūdimio įvertis",
     "outlookTodayNote": "Pirmasis stulpelis – šiandiena; jame rodomas tas pats tiesioginis įvertis kaip puslapio viršuje.",
+    "tideRising": "Kyla",
+    "tideFalling": "Krinta",
   },
   "lv": {
     "season": "Uzticamākie peldsezonas mēneši pludmalē {name}: {from}–{to}.",
@@ -1387,6 +1423,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "limiting": "Kas šodien pazemina vērtējumu: {part}.",
     "scoreName": "Pludmales vērtējums",
     "outlookTodayNote": "Pirmā kolonna ir šodiena, un tajā rādīts tas pats tiešsaistes vērtējums, kas lapas augšā.",
+    "tideRising": "Pieaug",
+    "tideFalling": "Krītas",
   },
   "nb": {
     "season": "De mest pålitelige strandmånedene i {name} er fra {from} til {to}.",
@@ -1460,6 +1498,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "limiting": "Det som trekker ned i dag: {part}.",
     "scoreName": "Strandscore",
     "outlookTodayNote": "Den første kolonnen er i dag og viser sanntidsscoren fra toppen av siden.",
+    "tideRising": "Stigende",
+    "tideFalling": "Fallende",
   },
   "nl": {
     "season": "De betrouwbaarste strandmaanden in {name} lopen van {from} tot {to}.",
@@ -1533,6 +1573,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "limiting": "Wat vandaag het meest afdoet: {part}.",
     "scoreName": "Strandscore",
     "outlookTodayNote": "De eerste kolom is vandaag en toont de live score van boven aan de pagina.",
+    "tideRising": "Stijgend",
+    "tideFalling": "Dalend",
   },
   "pl": {
     "season": "Najbardziej niezawodne miesiące na plaży {name}: {from}–{to}.",
@@ -1606,6 +1648,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "limiting": "Co dziś najbardziej obniża ocenę: {part}.",
     "scoreName": "Ocena plaży",
     "outlookTodayNote": "Pierwsza kolumna to dziś i pokazuje tę samą ocenę na żywo, co u góry strony.",
+    "tideRising": "Rośnie",
+    "tideFalling": "Spada",
   },
   "pt": {
     "season": "{name}: os meses de praia mais fiáveis vão de {from} a {to}.",
@@ -1679,6 +1723,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "limiting": "O que mais penaliza hoje: {part}.",
     "scoreName": "Pontuação de praia",
     "outlookTodayNote": "A primeira coluna é hoje e apresenta o índice ao vivo do topo da página.",
+    "tideRising": "A subir",
+    "tideFalling": "A descer",
   },
   "ro": {
     "season": "Cele mai sigure luni de plajă la {name} sunt din {from} până în {to}.",
@@ -1752,6 +1798,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "limiting": "Ce scade nota de azi: {part}.",
     "scoreName": "Scor de plajă",
     "outlookTodayNote": "Prima coloană este ziua de azi și preia scorul live din partea de sus a paginii.",
+    "tideRising": "În creștere",
+    "tideFalling": "În scădere",
   },
   "ru": {
     "season": "Самые надёжные месяцы для отдыха на пляже {name}: {from}–{to}.",
@@ -1825,6 +1873,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "limiting": "Что сильнее всего снижает оценку сегодня: {part}.",
     "scoreName": "Оценка пляжа",
     "outlookTodayNote": "Первый столбец — сегодня; в нём та же оценка в реальном времени, что и вверху страницы.",
+    "tideRising": "Растёт",
+    "tideFalling": "Падает",
   },
   "sk": {
     "season": "Najspoľahlivejšie mesiace na pláži {name}: {from}–{to}.",
@@ -1898,6 +1948,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "limiting": "Čo dnes zráža hodnotenie: {part}.",
     "scoreName": "Skóre pláže",
     "outlookTodayNote": "Prvý stĺpec je dnešok a nesie živé hodnotenie z hornej časti stránky.",
+    "tideRising": "Stúpa",
+    "tideFalling": "Klesá",
   },
   "sl": {
     "season": "Najzanesljivejši meseci za kopanje na plaži {name}: {from}–{to}.",
@@ -1971,6 +2023,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "limiting": "Kaj danes znižuje oceno: {part}.",
     "scoreName": "Ocena plaže",
     "outlookTodayNote": "Prvi stolpec je danes in prikazuje isto oceno v živo kot na vrhu strani.",
+    "tideRising": "Naraščajoče",
+    "tideFalling": "Padajoče",
   },
   "sv": {
     "season": "De mest pålitliga strandmånaderna vid {name} är från {from} till {to}.",
@@ -2044,6 +2098,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "limiting": "Det som drar ner i dag: {part}.",
     "scoreName": "Strandpoäng",
     "outlookTodayNote": "Den första kolumnen är i dag och visar livepoängen från sidans topp.",
+    "tideRising": "Stigande",
+    "tideFalling": "Fallande",
   },
   "tr": {
     "season": "{name} için en iyi plaj ayları: {from}–{to}.",
@@ -2117,6 +2173,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "limiting": "Bugünkü puanı en çok düşüren: {part}.",
     "scoreName": "Plaj puanı",
     "outlookTodayNote": "İlk sütun bugünü gösterir ve sayfanın üstündeki canlı puanı taşır.",
+    "tideRising": "Yükseliyor",
+    "tideFalling": "Düşüyor",
   },
   "uk": {
     "season": "Найнадійніші місяці для відпочинку на пляжі {name}: {from}–{to}.",
@@ -2190,6 +2248,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "limiting": "Що найбільше знижує оцінку сьогодні: {part}.",
     "scoreName": "Оцінка пляжу",
     "outlookTodayNote": "Перший стовпець — сьогодні; у ньому та сама оцінка в реальному часі, що й угорі сторінки.",
+    "tideRising": "Зростає",
+    "tideFalling": "Падає",
   },
   "vi": {
     "season": "Những tháng biển đẹp nhất ở {name} kéo dài từ {from} đến {to}.",
@@ -2263,6 +2323,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "limiting": "Điều kéo điểm hôm nay xuống: {part}.",
     "scoreName": "Điểm bãi biển",
     "outlookTodayNote": "Cột đầu tiên là hôm nay và hiển thị đúng điểm trực tiếp ở đầu trang.",
+    "tideRising": "Đang tăng",
+    "tideFalling": "Đang giảm",
   },
   "zh": {
     "season": "{name}最可靠的海滩月份为{from}至{to}。",
@@ -2336,5 +2398,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "limiting": "今天拉低评分的是：{part}。",
     "scoreName": "海滩评分",
     "outlookTodayNote": "第一列是今天，显示的就是页面顶部的实时评分。",
+    "tideRising": "上升",
+    "tideFalling": "下降",
   },
 };
