@@ -243,7 +243,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
     let start = marineHourly.time.findIndex((tt) => tt.slice(0, 13) === cur13);
     if (start < 0) start = 0;
     const end = Math.min(marineHourly.time.length, start + 24);
-    seaHours = marineHourly.time.slice(start, end).map((tt, k) => ({ label: tt.slice(11, 16), hour: parseInt(tt.slice(11, 13), 10) || 0, seaTemp: marineHourly.seaTemp[start + k] ?? null, tide: marineHourly.tide[start + k] ?? null }));
+    seaHours = marineHourly.time.slice(start, end).map((tt, k) => ({ label: tt.slice(11, 16), hour: parseInt(tt.slice(11, 13), 10) || 0, day: tt.slice(0, 10), seaTemp: marineHourly.seaTemp[start + k] ?? null, tide: marineHourly.tide[start + k] ?? null }));
     showTide = seaHours.filter((h) => h.tide != null).length >= 6;
   }
   const hasSeaSeries = seaHours.some((h) => h.seaTemp != null);

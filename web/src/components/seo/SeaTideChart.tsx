@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import { ArrowDown, ArrowUp } from "lucide-react";
+import { dtf } from "@/lib/intl-cache";
 import { fmtNum, lengthUnit } from "@/lib/units";
 import { BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import { ACCENTS, tint } from "@/lib/colors";
@@ -12,6 +13,10 @@ export interface SeaTideHour {
   hour: number; // 0-23 (for tick logic)
   seaTemp: number | null; // °C
   tide: number | null; // m vs MSL
+  /** Das Datum dieser Stunde als "YYYY-MM-DD" — nur fuer die Tagesunterscheidung unten.
+   *  Das Fenster laeuft 24 Stunden AB JETZT und ueberschreitet damit fast immer Mitternacht;
+   *  „Hoch 04:00" meinte dann morgen, und nichts sagte das. */
+  day?: string;
 }
 
 /** Catmull-Rom → cubic-bézier smooth path through the points. */
@@ -372,6 +377,16 @@ export function SeaTideChart({ hours, nowIndex, showTide, labels = EN_LABELS, la
   const UM = lengthUnit(lang);
   const signedMeters = (v: number) => { const n = parseFloat(v.toFixed(1)) || 0; return `${n > 0 ? "+" : ""}${one(n)} ${UM}`; };
   const tideFmt = signedMeters;
+  // WELCHER TAG IST 04:00? Das Fenster laeuft 24 Stunden AB JETZT und ueberschreitet damit fast
+  // immer Mitternacht. „Hoch 04:00" stand damit ohne Datum da und meinte morgen. Der Wochentag
+  // kommt aus Intl (dtf) — keine neue Zeichenkette, und er erscheint NUR, wo der Tag wechselt;
+  // an einem Fenster, das vor Mitternacht endet, bleibt die Legende, wie sie war.
+  const firstDay = hours.find((h) => h.day)?.day;
+  const dayPrefix = (i: number) => {
+    const d = hours[i]?.day;
+    if (!d || !firstDay || d === firstDay) return "";
+    return `${dtf(lang, { weekday: "short", timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`))} `;
+  };
 
   return (
     <div className="w-full">
@@ -472,7 +487,7 @@ export function SeaTideChart({ hours, nowIndex, showTide, labels = EN_LABELS, la
           {extrema.map((e, k) => (
             <span key={k} className="inline-flex items-center gap-1">
               <span className="size-1.5 rounded-full" style={{ background: e.type === "high" ? ACCENTS.good : ACCENTS.mod }} />
-              {e.type === "high" ? labels.high : labels.low} {hours[e.i].label} · {signedMeters(e.v)}
+              {e.type === "high" ? labels.high : labels.low} {dayPrefix(e.i)}{hours[e.i].label} · {signedMeters(e.v)}
             </span>
           ))}
         </div>
