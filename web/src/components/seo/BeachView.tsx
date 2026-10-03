@@ -425,12 +425,20 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
         </div>
       </section>
 
-      {leadSentence && <p className="text-sm font-medium text-ink">{leadSentence}</p>}
-      <p className="text-sm text-ink-soft">{summary}</p>
-      <p className="text-sm text-ink-soft">{seasonText}</p>
-      {/* Evergreen, per-beach sun geometry. The hand-written lead sentence above covers 1,213 of
-          the 2,405 curated beaches; this covers ALL of them and never repeats the live numbers. */}
-      {sunContext && <p className="text-sm leading-relaxed text-ink-soft">{sunContext}</p>}
+      {/* VIER SAETZE SIND EIN BLOCK, NICHT VIER KARTEN.
+          Sie standen einzeln im `space-y-4` der Seite — also mit demselben Abstand wie zwei
+          ganze Glaskarten zueinander. `probe-perception` nannte es beim Namen: „identical
+          spacing throughout — no visual grouping is expressed". Acht Pixel innen, sechzehn zur
+          naechsten Karte: der Abstand druckt aus, was ohnehin gilt. Kein Satz entfaellt — alle
+          vier sind indexierter, pro Strand einzigartiger Text. */}
+      <div className="space-y-2">
+        {leadSentence && <p className="text-sm font-medium text-ink">{leadSentence}</p>}
+        <p className="text-sm text-ink-soft">{summary}</p>
+        <p className="text-sm text-ink-soft">{seasonText}</p>
+        {/* Evergreen, per-beach sun geometry. The hand-written lead sentence above covers 1,213 of
+            the 2,405 curated beaches; this covers ALL of them and never repeats the live numbers. */}
+        {sunContext && <p className="text-sm leading-relaxed text-ink-soft">{sunContext}</p>}
+      </div>
 
       {/* Single native in-article unit right after the hero + intro — the only ad on
           this SEO landing page (keeps the animated hero uncluttered). */}
