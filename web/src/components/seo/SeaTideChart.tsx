@@ -203,7 +203,15 @@ function HoverLayer({
   const active = hi != null && rows[hi]?.v != null ? hi : null;
   return (
     <div
-      className="absolute inset-0 cursor-crosshair touch-none"
+      // `touch-pan-y` statt `touch-none` — die senkrechte Geste gehoert der SEITE.
+      //
+      // `touch-none` stand in der ganzen App genau EINMAL, naemlich hier; jedes
+      // Geschwister-Diagramm nimmt `touch-pan-y`, und NextHoursCurve begruendet es im
+      // Kommentar ("gibt die senkrechte Geste an die Seite ab und behaelt die waagerechte").
+      // Gemessen bei 390 px: zwei Baender von 316 x 64 px quer ueber eine lange Strandseite,
+      // auf denen ein Wischen zum Scrollen NICHTS tat. Rund drei Viertel des Verkehrs sind
+      // Telefone.
+      className="absolute inset-0 cursor-crosshair touch-pan-y"
       onPointerMove={(e) => {
         const r = e.currentTarget.getBoundingClientRect();
         if (r.width === 0) return;
