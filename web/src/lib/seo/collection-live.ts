@@ -20,6 +20,15 @@ import { collectionTemplates } from "./collection-facts-locales";
 
 export type CollectionVertical = "beach" | "ski" | "mountain" | "surf" | "city";
 
+/** Ein Teil der zweiten Chipzeile: Etikett, fertiger Wert, und die rohe Zahl zum Einstufen. */
+export interface DetailPart {
+  /** Stabil ueber alle Sprachen — daran erkennt die Ansicht, welche Teile ueberall vorkommen. */
+  key: "waveHeight" | "period" | "waterTemp" | "wind";
+  label: string;
+  value: string;
+  raw: number;
+}
+
 export interface CollectionLive {
   /** Index-gleich zur Eingabe: der fertig formatierte Wert je Eintrag, `null` ohne Messung.
    *  Geht als Prop in die Listen-Ansicht, damit die Werte im GECRAWLTEN HTML stehen. */
@@ -37,9 +46,17 @@ export interface CollectionLive {
    *  Lufttemperatur. Geht als sr-only-Wort mit, sonst ist „24 °C" neben einem Ortsnamen
    *  fuer einen Screenreader eine Zahl ohne Gegenstand. */
   chipLabel: string;
-  /** Index-gleich zu `chips`: die zweite, kleinere Zeile je Eintrag — Wellenhoehe/Periode am
-   *  Meer, sonst der Wind. `null`, wo keine der Groessen gemessen wurde. */
-  details?: Array<string | null>;
+  /**
+   * Index-gleich zu `chips`: die zweite, kleinere Zeile je Eintrag — Wellenhoehe/Periode am
+   * Meer, sonst der Wind. Leer, wo keine der Groessen gemessen wurde.
+   *
+   * ZERLEGT, nicht als fertiger Satz. Gemessen am 03.10.2026 auf /de/beach-weather bei 390 px:
+   * die Zeile stand als `Wellenhöhe: 0,6 m · Periode: 10 s` zwoelfmal untereinander — 252
+   * Zeichen Etikett gegen 97 Zeichen Messwert, also 72 % Etikett, und sechs der zwoelf Chips
+   * brachen allein deswegen auf zwei Zeilen um. Wer die Teile einzeln bekommt, kann die
+   * Etiketten einmal ueber die Reihe schreiben und die Zahl ihre Einstufung tragen lassen.
+   */
+  details?: Array<DetailPart[]>;
   /** Der Absatz dieser Seite — Zaehlsatz plus bis zu drei Fakten aus den Werten. */
   prose: string;
 }
@@ -134,19 +151,19 @@ export async function collectionLive(opts: {
     // „1,2 m" und direkt darunter „1 m", und der Leser haelt es fuer zwei Messungen.
     details: entries.map((_, i) => {
       const sea = marine[i];
+      const out: DetailPart[] = [];
       if (wantsSea) {
-        return [
-          vertical === "beach" && sea?.waveHeight != null
-            ? `${ps(lang, "surf.waveHeight")}: ${fmtNum(sea.waveHeight, tag, { maximumFractionDigits: 1 })} m`
-            : null,
-          sea?.wavePeriod != null ? `${ps(lang, "surf.period")}: ${fmtNum(sea.wavePeriod, tag)} s` : null,
-          vertical === "surf" && sea?.waterTemp != null
-            ? `${ps(lang, "surf.waterTemp")}: ${fmtTemp(sea.waterTemp, "metric", true, tag)}`
-            : null,
-        ].filter(Boolean).join(" · ") || null;
+        if (vertical === "beach" && sea?.waveHeight != null)
+          out.push({ key: "waveHeight", label: ps(lang, "surf.waveHeight"), value: `${fmtNum(sea.waveHeight, tag, { maximumFractionDigits: 1 })} m`, raw: sea.waveHeight });
+        if (sea?.wavePeriod != null)
+          out.push({ key: "period", label: ps(lang, "surf.period"), value: `${fmtNum(sea.wavePeriod, tag)} s`, raw: sea.wavePeriod });
+        if (vertical === "surf" && sea?.waterTemp != null)
+          out.push({ key: "waterTemp", label: ps(lang, "surf.waterTemp"), value: fmtTemp(sea.waterTemp, "metric", true, tag), raw: sea.waterTemp });
+        return out;
       }
       const b = briefs[i];
-      return b ? `${ps(lang, "mountain.wind")}: ${fmtNum(b.windSpeed, tag)} ${speedUnit("metric", lang)}` : null;
+      if (b) out.push({ key: "wind", label: ps(lang, "mountain.wind"), value: `${fmtNum(b.windSpeed, tag)} ${speedUnit("metric", lang)}`, raw: b.windSpeed });
+      return out;
     }),
     chipLabel: vertical === "surf" ? ps(lang, "surf.waveHeight") : anySea ? ps(lang, "surf.waterTemp") : ps(lang, "nowcast.temperature"),
     prose: collectionProse(withLive, {

@@ -22,7 +22,7 @@
 import Link from "next/link";
 import { Flag } from "@/components/ui/Flag";
 import { stableHash } from "@/lib/seo/stable-hash";
-import { collectionLive, type CollectionVertical } from "@/lib/seo/collection-live";
+import { collectionLive, type CollectionVertical, type DetailPart } from "@/lib/seo/collection-live";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { SEA_COMFORT_ORDER, SEA_COMFORT_RAMP, seaComfortOf } from "@/lib/seo/sea-comfort";
 import { SEA_STATE_RAMP, WAVE_CUTS, bandIndexOf } from "@/lib/seo/beach-score";
@@ -74,6 +74,18 @@ export function spreadSample<T extends { countryCode: string }>(items: T[], n: n
     out.push(c);
   }
   return out;
+}
+
+/** Legenden-Groessen zuerst, in der Reihenfolge der Legende; alles Uebrige dahinter. */
+function detailOrder(parts: DetailPart[], legendKeys: DetailPart["key"][]): DetailPart[] {
+  const named = legendKeys.map((k) => parts.find((p) => p.key === k)).filter((p): p is DetailPart => !!p);
+  return [...named, ...parts.filter((p) => !legendKeys.includes(p.key))];
+}
+
+/** Die Wellenhoehe in derselben Einstufung wie auf der Strandseite. */
+function waveColor(v: number): { color: string } | undefined {
+  const i = bandIndexOf(v, WAVE_CUTS);
+  return i == null ? undefined : { color: SEA_STATE_RAMP[i] };
 }
 
 export async function CollectionHubLive({
@@ -140,6 +152,24 @@ export async function CollectionHubLive({
   const order = picked.map((_, i) => i);
   if (ranked) order.sort((a, b) => (live.values[b] ?? -Infinity) - (live.values[a] ?? -Infinity));
 
+  // DAS ETIKETT STEHT EINMAL UEBER DER REIHE, NICHT ZWOELFMAL DARIN.
+  //
+  // Gemessen am 03.10.2026 auf /de/beach-weather bei 390 px: die zweite Chipzeile lautete
+  // zwoelfmal „Wellenhöhe: 0,6 m · Periode: 10 s" — 252 Zeichen Etikett gegen 97 Zeichen
+  // Messwert, 72 % Etikett. Sechs der zwoelf Chips brachen allein deswegen auf zwei Zeilen um.
+  // Dieselbe Begruendung wie bei der Groesse am Hauptwert, nur eine Zeile tiefer.
+  //
+  // Nur Groessen, die in JEDER gezeigten Zeile vorkommen, duerfen nach oben: sonst stimmt die
+  // Zuordnung nach Stellung nicht mehr. Was nur manchmal gemessen wurde, behaelt sein Etikett
+  // an der Zahl. Die Reihenfolge der Legende ist die Reihenfolge in den Zeilen.
+  const rows = order.map((i) => live.details?.[i] ?? []).filter((d) => d.length > 0);
+  const legendKeys = rows.length >= 4
+    ? (rows[0] ?? []).map((p) => p.key).filter((k) => rows.every((r) => r.some((p) => p.key === k)))
+    : [];
+  const legend = legendKeys
+    .map((k) => rows[0].find((p) => p.key === k)!.label)
+    .join(" · ");
+
   return (
     <section className="rounded-3xl glass p-5" aria-labelledby={headingId}>
       {/* Die Ueberschrift nennt, was die Chips zeigen — und NUR das. Hier stand
@@ -149,7 +179,11 @@ export async function CollectionHubLive({
           das stand auch schon im Kommentar, der hier vorher gegen den Code sprach. */}
       <h2 id={headingId} className="text-sm font-semibold text-ink">{live.chipLabel}</h2>
       {live.prose && <p className="mt-2 text-sm leading-relaxed text-ink-soft">{live.prose}</p>}
-      <ul className="mt-3 flex flex-wrap gap-2">
+      {/* Fuer das Auge: die Zuordnung der zweiten Zeile. Fuer einen Screenreader NICHT — dort
+          haengt das Etikett an jeder einzelnen Zahl, und eine blosse Wortliste davor waere
+          eine zweite, gegenstandslose Ansage. */}
+      {legend && <p aria-hidden="true" className="mt-3 text-xs text-ink-dim">{legend}</p>}
+      <ul className="mt-2 flex flex-wrap gap-2">
         {order.map((i) => {
           const e = picked[i];
           const band = bandColor?.(live.values[i] ?? null) ?? null;
@@ -167,7 +201,30 @@ export async function CollectionHubLive({
                     <span className="sr-only"> {live.chipLabel}</span>
                   </span>
                 )}
-                {live.details?.[i] && <span className="block text-xs text-ink-soft">{live.details[i]}</span>}
+                {/* Kein `block` am Textknoten: der Chip ist ein inline-flex, das Kind also ein
+                    Flex-Element — die Klasse stand hier, tat aber nie etwas. Die zweite Zeile
+                    entstand frueher dadurch, dass der LANGE Text im Element selbst umbrach. */}
+                {(live.details?.[i]?.length ?? 0) > 0 && (
+                  <span className="text-xs text-ink-soft">
+                    {detailOrder(live.details![i], legendKeys).map((p, k) => (
+                      <span key={p.key}>
+                        {k > 0 && " · "}
+                        {/* Was die Legende nicht traegt, nennt sich selbst. */}
+                        {!legendKeys.includes(p.key) && `${p.label}: `}
+                        <span
+                          dir="ltr"
+                          className="tnum"
+                          // Und die Welle traegt ihre Einstufung, mit DEMSELBEN Band wie auf der
+                          // Strandseite: 0,2 m und 1,8 m standen hier in derselben Farbe.
+                          style={p.key === "waveHeight" ? waveColor(p.raw) : undefined}
+                        >
+                          {p.value}
+                        </span>
+                        {legendKeys.includes(p.key) && <span className="sr-only"> {p.label}</span>}
+                      </span>
+                    ))}
+                  </span>
+                )}
                 {/* Die Flagge traegt das Land visuell; ein Screenreader braucht es ausgeschrieben. */}
                 <span className="sr-only">{localizedCountry(e.countryCode, lang, countryName(e.countryCode))}</span>
               </Link>
