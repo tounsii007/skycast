@@ -16,7 +16,7 @@ import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { fmtNum } from "@/lib/units";
 import { localizedMountainName } from "@/lib/seo/mountains-l10n";
 import { localizedCountry } from "@/lib/place-i18n";
-import { summitTempColor } from "@/lib/seo/mountain-bands";
+import { summitTempColor, LAPSE_C_PER_KM } from "@/lib/seo/mountain-bands";
 import { regionHubLd } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 import type { RelatedHubs } from "@/lib/seo/region-related";
@@ -104,7 +104,14 @@ export function MountainRegionHub({
   // derived FROM the stated rule, not from a model, which is why the sentence says "on that rule
   // alone". Silent under 500 m of spread, where the answer would be about three degrees and the
   // list is effectively one altitude band.
-  const LAPSE_C_PER_KM = 6;
+  // DIE ZAHL, DIE DER SATZ DARUEBER NENNT.
+  //
+  // Hier stand eine eigene 6, waehrend `rhub.mountain.faqA2` zwei Zeilen darueber "etwa 6,5
+  // Grad je 1.000 m Aufstieg" sagt und der angehaengte Satz mit "nach dieser Regel allein"
+  // ausdruecklich darauf verweist. Gemessen am 04.10.2026: Schweiz 1.798 bis 4.634 m, gedruckt
+  // "etwa 17 Grad" statt 18; Frankreich 20 statt 22; Nepal 21 statt 23. Eine Antwort, die ihre
+  // eigene Regel um ein bis zwei Grad verfehlt - und sie wandert als FAQPage-Markup in die
+  // strukturierten Daten, auf rund 36 Regions-Hubs in 34 Sprachen.
   const summits = peaks.map((p) => p.summitM).filter((v) => Number.isFinite(v));
   const band = summits.length >= 2 ? { low: Math.min(...summits), high: Math.max(...summits) } : null;
   const elevSpan = band && band.high - band.low >= 500 ? band : null;

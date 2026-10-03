@@ -30,9 +30,17 @@ import { rangePhraseIn, isSingleMountainRange } from "./range-locatives";
 import { SUMMIT_CONTEXT_DATA } from "./summit-context-locales";
 import { MOUNTAINS } from "../mountains-data";
 import { frInterpolate } from "./fr-liaison";
+import { LAPSE_C_PER_KM } from "./mountain-bands";
 
-/** Standard atmospheric lapse rate, °C per 1,000 m — the textbook figure the prose names. */
-export const LAPSE_RATE_C_PER_KM = 6.5;
+/**
+ * Standard atmospheric lapse rate, °C per 1,000 m — the textbook figure the prose names.
+ *
+ * Die Zahl steht in `mountain-bands.ts`, weil sie von BEIDEN Seiten gebraucht wird und dieses
+ * Modul den ganzen Gipfeldatensatz mitzieht — eine Client-Komponente darf es nicht importieren.
+ * Der Regions-Hub rechnete seinen Lapse-Rate-Satz deshalb mit einer EIGENEN Konstante von 6,0,
+ * waehrend die Antwort darueber "etwa 6,5 Grad je 1.000 m" sagte (siehe MountainRegionHub).
+ */
+export const LAPSE_RATE_C_PER_KM = LAPSE_C_PER_KM;
 
 export interface SummitContextDict {
   /** Needs a valley height. Placeholders: {name} {summitM} {valleyM} {relief} {lapse}. */
