@@ -27,7 +27,7 @@ import { ps } from "@/lib/seo/i18n-seo-pages";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { dayColumnLabel } from "@/lib/day-column";
 import { SITE_URL } from "@/lib/site";
-import { scoreAllActivities, peakHazard, interpToAltitude, type ActivityKey, type ActivityScore } from "@/lib/mountain-scores";
+import { scoreAllActivities, peakHazard, hazardHour, interpToAltitude, type ActivityKey, type ActivityScore } from "@/lib/mountain-scores";
 import { SummitProfile, type ProfileStage } from "@/components/seo/SummitProfile";
 import { nearbyMountains, mountainsByCountry, mountainsByRange, mountainsByContinentGroups } from "@/lib/seo/mountains";
 import { localizedMountainName, localizedMountainBlurb } from "@/lib/seo/mountains-l10n";
@@ -91,7 +91,16 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
     recentSnowfallCm: data.recentSnowfallCm,
     moonIllumination: data.moon.illumination,
   });
+  // Die Gefahr JETZT und ihre SPITZE sind zwei verschiedene Zahlen, und die Seite zeigte nur
+  // die Spitze — ohne zu sagen, dass sie eine ist. Am Mont Blanc stand "Gefahrenindex 100"
+  // neben einer Sichtweite von 14,3 km: die 100 gehoerte einer Stunde, die 15 Stunden entfernt
+  // lag. Ohne den Zeitpunkt ist das keine Auskunft, sondern ein Widerspruch.
+  const hazardNow = data.scoreHours.length ? hazardHour(data.scoreHours[0]) : null;
   const hazard = peakHazard(data.scoreHours);
+  const hazardPeakAt = hazard.time.length >= 16 ? hazard.time.slice(11, 16) : null;
+  // Die Spitze eigens zu nennen lohnt nur, wenn sie deutlich ueber dem Jetzt liegt — sonst
+  // stehen zwei fast gleiche Zahlen nebeneinander und behaupten einen Verlauf, den es nicht gibt.
+  const showHazardPeak = hazardNow != null && hazard.index - hazardNow.index >= 10;
 
 
   // ── Was der Wochenausblick eigentlich zeigt ───────────────────────────────────────────
@@ -429,21 +438,55 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
       <section className="rounded-3xl glass p-5" aria-label={p("scoresHeading")}>
         <h2 className="mb-1 text-sm font-semibold text-ink">{p("scoresHeading")}</h2>
         <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("scoresNote")}</p>
+
+        {/* ── Die Gefahr steht NICHT im Aktivitaetsraster ──────────────────────
+            Sie lag dort als achte, gleich geformte Kachel — mit umgekehrter Polarei:
+            "Gefahrenindex 100" neben "Ski 55" liest sich beim Ueberfliegen wie der beste
+            Wert der Seite. Als eigener Streifen ueber dem Raster ist sie das, was sie ist:
+            die Bedingung fuer alles darunter. Dazu die beiden Zahlen, die sie eigentlich hat
+            — jetzt und Maximum, letzteres mit seiner Stunde — und ALLE Treiber statt zwei. */}
+        {hazardNow != null && (
+          <div className="mb-4 rounded-2xl px-4 py-3" style={{ background: tint(hazardColor(Math.max(hazardNow.index, showHazardPeak ? hazard.index : 0)), 12) }}>
+            <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1" aria-hidden="true">
+              <span className="text-[11px] font-semibold text-ink">{p("hazard")}</span>
+              <span className="flex items-baseline gap-1.5">
+                <span className="text-[10px] text-ink-dim">{ps(lang, "surfspot.tide.now")}</span>
+                <span className="tnum text-xl font-semibold" style={{ color: hazardColor(hazardNow.index) }}>{n(hazardNow.index)}</span>
+                <span className="text-[10px] text-ink-dim">/100</span>
+              </span>
+              {showHazardPeak && (
+                <span className="flex items-baseline gap-1.5">
+                  <span className="text-[10px] text-ink-dim">{ps(lang, "soaring.peak")}</span>
+                  <span className="tnum text-base font-semibold" style={{ color: hazardColor(hazard.index) }}>{n(hazard.index)}</span>
+                  {hazardPeakAt && <span className="tnum text-[10px] text-ink-dim" dir="ltr">· {hazardPeakAt}</span>}
+                </span>
+              )}
+            </div>
+            {/* Der Balken misst die Gefahr — jetzt satt, die Spitze als blasse Spur dahinter. */}
+            <div className="relative mt-2 h-1.5 overflow-hidden rounded-full" style={{ background: tint(hazardColor(hazard.index), 16) }}>
+              {showHazardPeak && <div className="absolute inset-y-0 start-0 rounded-full" style={{ width: `${Math.max(2, hazard.index)}%`, background: tint(hazardColor(hazard.index), 45) }} />}
+              <div className="absolute inset-y-0 start-0 rounded-full" style={{ width: `${Math.max(2, hazardNow.index)}%`, background: hazardColor(hazardNow.index) }} />
+            </div>
+            <p className="mt-1.5 text-[11px] font-medium" aria-hidden="true" style={{ color: hazardColor(Math.max(hazardNow.index, hazard.index)) }}>
+              {(showHazardPeak ? hazard.drivers : hazardNow.drivers).length
+                ? (showHazardPeak ? hazard.drivers : hazardNow.drivers).map((d) => p(`driver.${d}`)).join(" · ")
+                : p("hazardLow")}
+            </p>
+            {/* Linear gelesen war der Streifen eine Folge von Bruchstuecken: "Gefahrenindex /
+                Jetzt / 0 / /100 / Maximum / 100 / 07:00 / Whiteout". Ein Satz traegt dieselbe
+                Auskunft; die Teile darueber sind fuer das AUGE und stehen deshalb aria-hidden. */}
+            <p className="sr-only">
+              {`${p("hazard")}: ${ps(lang, "surfspot.tide.now")} ${n(hazardNow.index)}/100`}
+              {showHazardPeak ? `. ${ps(lang, "soaring.peak")} ${n(hazard.index)}/100${hazardPeakAt ? `, ${hazardPeakAt}` : ""}` : ""}
+              {`. ${(showHazardPeak ? hazard.drivers : hazardNow.drivers).length ? (showHazardPeak ? hazard.drivers : hazardNow.drivers).map((d) => p(`driver.${d}`)).join(", ") : p("hazardLow")}`}
+            </p>
+          </div>
+        )}
+
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {ACTIVITY_ORDER.map((k) => (
             <ScoreCard key={k} s={scores[k]} />
           ))}
-          {/* Hazard index — higher is worse. */}
-          <HoverTip className="block" ariaLabel={p("hazard")} tip={{ label: p("hazard"), value: `${hazard.index}/100`, sub: hazard.drivers.length ? hazard.drivers.map((d) => p(`driver.${d}`)).join(" · ") : p("hazardLow"), accent: hazardColor(hazard.index) }}>
-            <div className="metric-tile h-full px-3.5 py-3" style={{ borderInlineStartColor: hazardColor(hazard.index), borderInlineStartWidth: 3 }}>
-              <div className="text-[11px] font-medium text-ink-dim">{p("hazard")}</div>
-              <div className="mt-1 flex items-baseline gap-1">
-                <span className="tnum text-2xl font-semibold text-ink">{hazard.index}</span>
-                <span className="text-[11px] text-ink-dim">/100</span>
-              </div>
-              <div className="mt-0.5 text-[10px] text-ink-dim">{hazard.drivers.length ? hazard.drivers.slice(0, 2).map((d) => p(`driver.${d}`)).join(" · ") : p("hazardLow")}</div>
-            </div>
-          </HoverTip>
         </div>
       </section>
 
