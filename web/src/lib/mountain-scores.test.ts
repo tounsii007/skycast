@@ -352,3 +352,25 @@ describe("kein Fenster auf einem schlechten Tag", () => {
     expect(good.best).not.toBeNull();
   });
 });
+
+describe("das Fenster traegt seinen Tag", () => {
+  it("nennt den Kalendertag des Fensterbeginns", () => {
+    // Wer um 22 Uhr auf die Seite kommt, bekommt fuer einen Tagessport zwangslaeufig MORGEN -
+    // und die Uhrzeit allein sah aus wie heute.
+    const hrs = [
+      idealHour({ time: "2026-07-15T22:00", isDay: false }),
+      idealHour({ time: "2026-07-15T23:00", isDay: false }),
+      idealHour({ time: "2026-07-16T08:00" }),
+      idealHour({ time: "2026-07-16T09:00" }),
+      idealHour({ time: "2026-07-16T10:00" }),
+    ];
+    const s = scoreActivity("hiking", hrs, CTX, 5);
+    expect(s.best!.startDate).toBe("2026-07-16");
+    expect(s.best!.start).toBe("08:00");
+  });
+
+  it("nennt heute, wenn es heute ist", () => {
+    const hrs = [10, 11, 12].map((hh) => idealHour({ time: `2026-07-15T${hh}:00` }));
+    expect(scoreActivity("hiking", hrs, CTX, 3).best!.startDate).toBe("2026-07-15");
+  });
+});

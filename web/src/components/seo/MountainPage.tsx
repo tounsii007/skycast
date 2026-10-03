@@ -62,6 +62,15 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
   const n = (v: number | null | undefined, digits = 0) => (v == null ? "—" : fmtNum(v, bcp, { maximumFractionDigits: digits }));
   const m = (v: number | null | undefined) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 0 })} m`);
   const wd = (date: string) => dtf(bcp, { weekday: "short" }).format(new Date(`${date}T12:00:00`));
+  /**
+   * Der Wochentag vor eine Uhrzeit — aber nur, wenn sie nicht heute ist.
+   *
+   * "Beste Zeit 08:00–20:00" nannte keinen Tag. Der Horizont der Werte ist 36 Stunden und fuer
+   * einen Tagessport sind nur Tagstunden zulaessig: wer abends auf die Seite kommt, sieht
+   * zwangslaeufig das Fenster von MORGEN, mit derselben Uhrzeit wie heute. Dasselbe galt fuer
+   * die Stunde des Gefahrenmaximums.
+   */
+  const dayPrefix = (dateISO: string): string => (today && dateISO && dateISO !== today.date ? `${wd(dateISO)} ` : "");
   const country = localizedCountry(mt.countryCode, lang, countryName(mt.countryCode));
   const displayName = localizedMountainName(mt.slug, mt.name, lang);
   const displayBlurb = mountainDescOverride(mt.slug, lang, displayName) ?? localizedMountainBlurb(mt.slug, mt.blurb, lang);
@@ -84,6 +93,8 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
   }
 
   const now = data.now;
+  // Der erste Vorhersagetag in der ORTSZEIT des Gipfels — der Bezugspunkt fuer "heute".
+  const today = data.days[0];
   const scores = scoreAllActivities(data.scoreHours, {
     summitM: mt.summitM,
     lat: mt.lat,
@@ -97,7 +108,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
   // lag. Ohne den Zeitpunkt ist das keine Auskunft, sondern ein Widerspruch.
   const hazardNow = data.scoreHours.length ? hazardHour(data.scoreHours[0]) : null;
   const hazard = peakHazard(data.scoreHours);
-  const hazardPeakAt = hazard.time.length >= 16 ? hazard.time.slice(11, 16) : null;
+  const hazardPeakAt = hazard.time.length >= 16 ? `${dayPrefix(hazard.time.slice(0, 10))}${hazard.time.slice(11, 16)}` : null;
   // Die Spitze eigens zu nennen lohnt nur, wenn sie deutlich ueber dem Jetzt liegt — sonst
   // stehen zwei fast gleiche Zahlen nebeneinander und behaupten einen Verlauf, den es nicht gibt.
   const showHazardPeak = hazardNow != null && hazard.index - hazardNow.index >= 10;
@@ -261,7 +272,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
     {
       q: p("faqQ2", { mountain: displayName }),
       a: scores.hiking.best
-        ? p("faqA2", { mountain: displayName, score: n(scores.hiking.score), window: numRange(scores.hiking.best.start, scores.hiking.best.end, lang) })
+        ? p("faqA2", { mountain: displayName, score: n(scores.hiking.score), window: `${dayPrefix(scores.hiking.best.startDate)}${numRange(scores.hiking.best.start, scores.hiking.best.end, lang)}` })
         : p("faqA2Poor", { mountain: displayName, score: n(scores.hiking.score) }),
     },
     { q: p("faqQ3"), a: p("faqA3") },
@@ -323,7 +334,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
 
   const ScoreCard = ({ s, lead = false }: { s: ActivityScore; lead?: boolean }) => {
     const color = BAND_COLOR[s.band];
-    const window = s.best ? p("bestWindow", { start: s.best.start, end: s.best.end }) : null;
+    const window = s.best ? p("bestWindow", { start: `${dayPrefix(s.best.startDate)}${s.best.start}`, end: s.best.end }) : null;
     const cause = limitWord(s);
     // Die zweite Zeile ist das Fenster, wo es eines gibt. Wo keines ist, sagt das Bandwort
     // darueber schon "schlecht" — dann steht hier die URSACHE, und nur wenn die Seite auch die
@@ -366,7 +377,6 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
   const leadWorthIt = (ranked[0]?.band ?? 0) >= 2;
 
   const moonName = p(`moonPhase.${data.moon.phaseIndex}`);
-  const today = data.days[0];
 
   return (
     <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6">

@@ -58,6 +58,15 @@ export interface BestWindow {
   end: string;
   /** Wie viele Stunden das Fenster umfasst. */
   hours: number;
+  /**
+   * Der KALENDERTAG des Fensterbeginns ("YYYY-MM-DD"), in der Ortszeit des Gipfels.
+   *
+   * Der Horizont ist 36 Stunden, und fuer ein Tagessport-Fenster sind nur die Tagstunden
+   * zulaessig: wer um 22 Uhr auf die Seite kommt, bekommt zwangslaeufig MORGEN. "Beste Zeit
+   * 08:00–20:00" ohne Tag war damit auf der halben Welt — ueberall, wo es gerade dunkel ist —
+   * eine Uhrzeit ohne Datum. Die Ansicht setzt den Wochentag davor, sobald er nicht heute ist.
+   */
+  startDate: string;
   /** Average score across the window (0–100, rounded). */
   score: number;
 }
@@ -355,7 +364,7 @@ function bestWindow(hours: ScoreHour[], scores: number[], eligible: boolean[], m
   // Enden. NICHT aus der naechsten Reihe genommen: hat die Reihe eine Luecke, behauptet deren
   // Zeitstempel ein Fenster, das die fehlende Stunde mitnimmt.
   const after = plusHour(hours[best.j].time);
-  return { start: hhmm(hours[best.i].time), end: hhmm(after), hours: best.j - best.i + 1, score: Math.round(best.avg) };
+  return { start: hhmm(hours[best.i].time), end: hhmm(after), hours: best.j - best.i + 1, startDate: hours[best.i].time.slice(0, 10), score: Math.round(best.avg) };
 }
 
 /** "YYYY-MM-DDTHH:MM" plus eine Stunde, rein auf der Wanduhr — ohne Zeitzone und ohne Date. */
