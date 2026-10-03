@@ -317,10 +317,31 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
       <section className="animate-rise relative overflow-hidden rounded-3xl ring-1 ring-white/10" aria-label={t("h1", { name })}>
         <div className="relative h-56 sm:h-64">
           <BeachScene night={night} />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/5" />
+          {/* Der Schleier. `via-black/10` war zu duenn genau dort, wo die H1 steht: gemessen
+              3,19:1 bei 390 px gegen eine Schwelle von 3:1 — bestanden, aber mit zwei
+              Hundertsteln Luft, und die H1 liegt quer ueber der Kante zwischen Meer und Sand
+              (rgb(13,98,122) bis rgb(157,143,107)). Die Mitte traegt jetzt black/35; der obere
+              Rand bleibt fast klar, damit die Illustration nicht zum Nebelfeld wird. */}
+          {/* Der Schleier, nach der Stelle geformt, an der die Schrift steht.
+              Vorher `from-black/70 via-black/10 to-black/5`: die H1 bekam 3,19:1 bei 390 px
+              gegen eine Schwelle von 3:1 — bestanden, aber mit zwei Hundertsteln Luft, und sie
+              liegt quer ueber der Kante zwischen Meer und Sand (gemessener Untergrund
+              rgb(13,98,122) bis rgb(157,143,107)).
+              Ein gleichmaessiges `via-black/35` haette es geloest und die ganze Illustration
+              mattiert: `via` sitzt bei 50 %, die Schrift aber im unteren Drittel. Der Verlauf
+              traegt deshalb eigene Haltepunkte — dunkel bis 35 % Hoehe, darueber fast klar. */}
+          <div
+            className="absolute inset-0"
+            style={{ background: "linear-gradient(to top, rgba(0,0,0,.72) 0%, rgba(0,0,0,.52) 35%, rgba(0,0,0,.10) 56%, rgba(0,0,0,.04) 100%)" }}
+          />
           <div className="absolute inset-0 flex flex-col justify-between p-5">
             <div className="flex items-start justify-between gap-3">
-              <span className="rounded-full bg-black/35 px-2.5 py-1 text-[11px] font-medium text-white/90 backdrop-blur-sm">{country}</span>
+              {/* Gemessen am 03.10.2026 gegen die Illustration (nicht gegen die Seitenfarbe, die hier
+                  gar nicht liegt): 3,48:1 bei 390 px, 3,85:1 bei 1440 — unter den 4,5:1, die
+                  SC 1.4.3 fuer 11-px-Schrift verlangt. Der Schleier liegt am OBEREN Rand des
+                  Kopfes, wo der Verlauf nur black/5 bis black/10 traegt; der Chip muss seinen
+                  Untergrund also selbst mitbringen. */}
+              <span className="rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-medium text-white backdrop-blur-sm">{country}</span>
               {/* DIE ZAHL BEKOMMT IHR WORT. Hier stand eine 64-px-Scheibe mit „66" und sonst
                   nichts — wer nicht weiss, dass 80 die Schwelle fuer „ausgezeichnet" ist, liest
                   daraus gar nichts. Das Wort kommt aus dem Hausvokabular fuer 0-100-Werte
@@ -330,7 +351,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
                   Design-Token und im HELLEN Thema abgedunkelt, damit sie auf weissem Glas halten
                   — hier liegen sie auf einem dunklen Schleier ueber einer festen Illustration.
                   Deshalb die eigene, themenunabhaengige Leiter aus beach-score. */}
-              <span className="rounded-2xl bg-black/45 px-3 py-2 text-center backdrop-blur-sm">
+              <span className="rounded-2xl bg-black/60 px-3 py-2 text-center backdrop-blur-sm">
                 <span className="relative grid place-items-center">
                   <RingGauge value={score} max={100} color={heroCol} size={56} />
                   <span className="absolute text-lg font-bold tnum" style={{ color: heroCol }}>{score}</span>
@@ -352,7 +373,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
                 {/* Ohne fuehrenden Trennpunkt. Die Zeile bricht bei 390 px um, und der Punkt
                     stand dann allein am Anfang der zweiten Zeile — er sah aus wie ein
                     Aufzaehlungszeichen. Die uebrigen Angaben trennt ohnehin nur der Abstand. */}
-                <span className="text-white/80">{cond}</span>
+                <span className="text-white/95">{cond}</span>
               </div>
             </div>
           </div>

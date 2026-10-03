@@ -6,6 +6,21 @@
  * the sun glows, clouds drift, the sea shimmers, palm fronds sway and the parasol
  * gently tilts. `night` swaps the sunny palette for a moonlit one. Respects
  * prefers-reduced-motion. Purely presentational → aria-hidden.
+ *
+ * ── DER SICHTBARE STREIFEN AUF DEM TELEFON ────────────────────────────────────────────────
+ * Die Szene steht in einem Kopf, der auf dem Telefon 358x224 misst und auf dem Schreibtisch
+ * 1168x256 — Seitenverhaeltnis 1,6 gegen 4,6. `slice` beschneidet deshalb unten die SEITEN und
+ * oben den Rand. Am 03.10.2026 gemessen: bei 390 px bleibt von den 800 viewBox-Einheiten nur
+ * x = 144 bis 656 stehen (Faktor 0,7).
+ *
+ * Und genau dort standen BEIDE Palmen ausserhalb: bei x = 4 bis 142 und 131 bis 230. Auf rund
+ * drei Vierteln des Verkehrs zeigte der Kopf also Himmel, einen Streifen Meer, Sand, einen
+ * Sonnenschirm und einen Ball — und kein einziges Element, das diese Szene von jeder anderen
+ * unterscheidet. Die Sonne lag mit cx = 646 zur Haelfte ausserhalb UND hinter der Wertplatte.
+ *
+ * Alles Kennzeichnende liegt deshalb jetzt innerhalb von x = 150 bis 650. Auf dem Schreibtisch
+ * steht die Palme damit ein Stueck vom Rand weg statt daran zu kleben — die Komposition
+ * gewinnt dort ebenfalls.
  */
 export function BeachScene({ night = false, className = "" }: { night?: boolean; className?: string }) {
   return (
@@ -91,9 +106,9 @@ export function BeachScene({ night = false, className = "" }: { night?: boolean;
 
         {/* sun / moon with pulsing glow, upper-right */}
         <g>
-          <circle className="bsun" cx="646" cy="86" r="74" fill="url(#bsunglow)" />
-          <circle cx="646" cy="86" r="30" fill={night ? "#eef3ff" : "#ffdf6b"} />
-          {night && <circle cx="632" cy="78" r="30" fill="#123a5e" />}
+          <circle className="bsun" cx="596" cy="86" r="74" fill="url(#bsunglow)" />
+          <circle cx="596" cy="86" r="30" fill={night ? "#eef3ff" : "#ffdf6b"} />
+          {night && <circle cx="582" cy="78" r="30" fill="#123a5e" />}
         </g>
 
         {/* stars (night only) */}
@@ -132,6 +147,13 @@ export function BeachScene({ night = false, className = "" }: { night?: boolean;
         </g>
 
         {/* palm trees leaning in from the left */}
+        {/* EIN AEUSSERER TRAEGER FUER DIE VERSCHIEBUNG, ein innerer fuer die Animation.
+            Die Klasse `.bpalm` setzt per Keyframe `transform: rotate(...)` — und eine
+            CSS-Transformation ERSETZT das SVG-Attribut `transform` vollstaendig. Ein
+            `transform="translate(150 0)"` an derselben Gruppe waere also wirkungslos; genau
+            das war der Grund, warum die zweite Palme (siehe unten) ihre eigene Verschiebung
+            seit jeher verloren hat und deckungsgleich auf der ersten lag. */}
+        <g transform="translate(150 0)">
         <g className="bpalm">
           <path d="M64 300 C 58 250 66 214 72 190 C 74 214 74 250 78 300 Z" fill={night ? "#5a4327" : "#7a5a2e"} />
           <g fill={night ? "#1f7a4d" : "#2fae63"}>
@@ -142,7 +164,14 @@ export function BeachScene({ night = false, className = "" }: { night?: boolean;
             <path d="M72 189 C 70 160 72 140 74 120 C 78 142 78 166 78 190 Z" />
           </g>
         </g>
-        <g className="bpalm-b" transform="translate(128 24) scale(0.72)">
+        </g>
+        {/* DIE ZWEITE PALME HAT ES NIE GEGEBEN. Sie trug `className="bpalm-b"` UND
+            `transform="translate(128 24) scale(0.72)"` an derselben Gruppe — die Sway-Animation
+            hat das Attribut ueberschrieben, also lag sie unverschoben und unverkleinert exakt
+            auf der ersten. Im Bild war immer nur EINE Palme zu sehen, in jeder Breite und seit
+            die Szene existiert. Jetzt traegt der aeussere Traeger die Verschiebung. */}
+        <g transform="translate(262 24) scale(0.72)">
+        <g className="bpalm-b">
           <path d="M64 300 C 58 250 66 214 72 190 C 74 214 74 250 78 300 Z" fill={night ? "#4d3a22" : "#6b4e28"} />
           <g fill={night ? "#1a6b43" : "#279a55"}>
             <path d="M72 190 C 40 176 22 176 4 186 C 26 182 48 186 72 196 Z" />
@@ -150,6 +179,8 @@ export function BeachScene({ night = false, className = "" }: { night?: boolean;
             <path d="M72 190 C 52 160 40 142 34 120 C 52 142 66 164 76 190 Z" />
             <path d="M72 190 C 92 160 104 144 112 122 C 96 144 82 166 74 190 Z" />
           </g>
+        </g>
+
         </g>
 
         {/* beach parasol on the sand, centre-right */}

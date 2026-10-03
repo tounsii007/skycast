@@ -800,7 +800,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "sea.bracing": "Fraîche – pour une baignade courte",
     "sea.pleasant": "Agréable pour nager",
     "sea.warm": "Chaude",
-    "limiting": "Ce qui pénalise la journée : {part}.",
+    "limiting": "Ce qui pénalise la journée : {part}.",
     "scoreName": "Indice plage",
     "outlookTodayNote": "La première colonne correspond à aujourd'hui et reprend l'indice en direct affiché en haut de page.",
   },
