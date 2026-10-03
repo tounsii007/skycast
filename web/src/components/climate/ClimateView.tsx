@@ -354,7 +354,13 @@ function AnomalyHero({ c, units, t, tag, monthLabels, monthLong }: { c: Climate;
               .filter(Boolean)
               .join(". ")}
           </p>
-          <div className="mt-1 flex text-[10px] text-ink-dim">
+          {/* 9 px auf dem Telefon, wie in AnimatedBars: bei 320 px fehlten den dreibuchstabigen
+              Monaten rund zwei Pixel, und `truncate` machte daraus „Mär…", „Sep…", „Okt…",
+              „Nov…" (gemessen 03.10.2026). Die zweite Monatszeile dieser Ansicht loest dasselbe
+              seit dem 24.09.2026 anders — sie blendet jeden zweiten Monat aus —, weil ihre
+              Spalten nur 13 px breit sind; hier reichen 9 px Schrift, und alle zwoelf Monate
+              bleiben stehen. */}
+          <div className="mt-1 flex text-[9px] text-ink-dim sm:text-[10px]">
             {monthLabels.slice(0, visibleMonths).map((l, m) => (
               <span key={m} className={`flex-1 truncate text-center transition ${hover === m ? "font-semibold text-ink-soft" : ""}`}>{l}</span>
             ))}
@@ -548,7 +554,11 @@ function MonthlyBand({
             <span
               key={m}
               className={cn(
-                "flex-1 truncate text-center text-[10px] leading-tight",
+                // 9 px auf dem Telefon, wie in der Anomaliezeile darueber und in AnimatedBars.
+                // Das Ausblenden jedes zweiten Monats (unten) allein reichte nicht: den
+                // verbliebenen fehlten bei 320 px immer noch zwei Pixel, und `truncate` machte
+                // daraus „Mär…", „Sep…", „Okt…", „Nov…" (gemessen 03.10.2026).
+                "flex-1 truncate text-center text-[9px] leading-tight sm:text-[10px]",
                 // Nur jeder zweite Monat unter sm: bei 320 px sind je Spalte 13 px da, ein
                 // dreibuchstabiger Name braucht 20 (gemessen 24.09.2026). Der aktuelle Monat
                 // bleibt immer stehen.

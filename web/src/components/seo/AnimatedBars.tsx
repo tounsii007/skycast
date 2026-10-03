@@ -41,7 +41,14 @@ export function AnimatedBars({ bars, height = 60, unit = "", tipUnit }: { bars: 
   // Karte sagt die Lage ohnehin in Worten — es braucht also KEINEN neuen Schluessel.
   const ruht = bars.length > 0 && bars.every((b) => b.value === 0);
   return (
-    <div className="flex items-end gap-1.5">
+    // Enger Abstand auf dem Telefon. Zwoelf Monatsbalken teilen sich bei 320 px rund 248 px;
+    // mit 6 px Abstand bleiben 15 px je Zelle, und darin passt kein Monatsname — die Achse
+    // zeigte dort „J… F… M… A… M… J… Jul A…", und „J…" kann Januar, Juni oder Juli heissen
+    // (gemessen 03.10.2026 auf /de/best-time-to-visit/bali). Mit 2 px bleiben rund 19 px, und
+    // der Name steht wieder ganz da. Zwei Pixel sind ausserdem genau der Abstand, den eine
+    // Balkenreihe laut Lehrbuch zwischen beruehrenden Marken haelt; ab `sm` ist Platz fuer die
+    // luftigere Teilung.
+    <div className="flex items-end gap-0.5 sm:gap-1.5">
       {bars.map((b, i) => (
         <HoverTip
           key={i}
@@ -68,7 +75,11 @@ export function AnimatedBars({ bars, height = 60, unit = "", tipUnit }: { bars: 
               />
             </div>
           )}
-          <span className="w-full truncate text-center text-[10px] text-ink-dim transition group-hover:text-ink-soft">{b.label}</span>
+          {/* 9 px auf dem Telefon — die kleinste Groesse, die das Haus sonst auch fuehrt — und
+              erst ab `sm` die gewohnten 10 px. Zusammen mit dem engeren Abstand oben reicht
+              das fuer einen ganzen Monatsnamen; `truncate` bleibt als letzte Bremse, damit in
+              einer Sprache mit laengeren Monatsnamen nichts aus der Karte laeuft. */}
+          <span className="w-full truncate text-center text-[9px] text-ink-dim transition group-hover:text-ink-soft sm:text-[10px]">{b.label}</span>
         </HoverTip>
       ))}
     </div>
