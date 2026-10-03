@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { countryName } from "@/lib/seo/place-format";
 import { SITE_URL } from "@/lib/site";
 import { ps, summitLanguages, isSummitTranslated } from "@/lib/seo/i18n-seo-pages";
-import { OG_LOCALE, altLocales, type PageLang } from "@/lib/seo/i18n-seo";
+import { OG_LOCALE, altLocales, BCP47, type PageLang } from "@/lib/seo/i18n-seo";
+import { latinNumber } from "@/lib/seo/latin-number";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { getSummitCached } from "@/lib/seo/summit-cached";
 import { hasSummitData } from "@/lib/seo/data-quality";
@@ -30,7 +31,13 @@ export async function summitMetadata(mt: Mountain, lang: PageLang): Promise<Meta
   // height and country swapped. Same precedence as the body: the hand-written lead where one
   // exists (120 peaks), otherwise the generated relief/daylight paragraph — which is derived
   // from this peak's own record, so all 1,550 get a per-place opening rather than 120 of them.
-  const baseDesc = ps(lang, "summit.metaDesc", { mountain: name, country, height: `${mt.summitM} m` });
+  // Die Hoehe mit DEMSELBEN Formatierer wie der Vorspann darunter — `latinNumber` gruppiert,
+  // `${mt.summitM}` nicht. Gemessen am 04.10.2026 stand in der deutschen Meta-Description
+  // beides in EINEM Satz: "Mont Blanc gipfelt auf 4.806 m, 3.771 m ueber dem Talgrund … —
+  // Gipfelwetter fuer Mont Blanc (4806 m), Frankreich". Der Vorspann kommt aus
+  // summit-context.ts (latinNumber), die Vorlage dahinter hatte die rohe Zahl. Das ist das
+  // EINE Feld, das als Suchergebnis erscheint.
+  const baseDesc = ps(lang, "summit.metaDesc", { mountain: name, country, height: `${latinNumber(BCP47[lang] ?? "en", mt.summitM, 0)} m` });
   const lead = mountainDescOverride(mt.slug, lang, name) ?? summitContext(lang, mt, name, country);
   const description = composeMetaDesc(lead, baseDesc);
   const enPath = `/mountains/${mt.slug}`;

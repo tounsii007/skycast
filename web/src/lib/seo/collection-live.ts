@@ -207,7 +207,17 @@ export async function collectionLive(opts: {
       if (b) out.push({ key: "wind", label: ps(lang, "mountain.wind"), value: `${fmtNum(b.windSpeed, tag)} ${speedUnit("metric", lang)}`, raw: b.windSpeed });
       return out;
     }),
-    chipLabel: vertical === "surf" ? ps(lang, "surf.waveHeight") : anySea ? ps(lang, "surf.waterTemp") : ps(lang, "nowcast.temperature"),
+    // Am Berg heisst die Zahl "Gipfeltemperatur", nicht "Temperatur": die Chips stehen neben
+    // einer Gipfelhoehe, und das Wort ist in allen 34 Sprachen gepflegt (summit.summitTemp).
+    // Fuer Skigebiete bleibt es die Lufttemperatur — dort ist der Wert der des Ortes, nicht
+    // eines Gipfels.
+    chipLabel: vertical === "surf"
+      ? ps(lang, "surf.waveHeight")
+      : anySea
+        ? ps(lang, "surf.waterTemp")
+        : vertical === "mountain"
+          ? ps(lang, "summit.summitTemp")
+          : ps(lang, "nowcast.temperature"),
     prose: collectionProse(withLive, {
       lang,
       vertical,

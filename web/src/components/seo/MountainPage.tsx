@@ -81,7 +81,17 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
   const prefix = lang === "en" ? "" : `/${lang}`;
   const p = (k: string, vars?: Record<string, string | number>) => ps(lang, `summit.${k}`, vars);
   const n = (v: number | null | undefined, digits = 0) => (v == null ? "—" : fmtNum(v, bcp, { maximumFractionDigits: digits }));
-  const m = (v: number | null | undefined) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 0 })} m`);
+  /**
+   * Eine Hoehe in Metern — MIT Tausendertrennung.
+   *
+   * `fmtNum` hat `useGrouping` standardmaessig AUS. Die Seite schrieb deshalb "4806 m" in der
+   * Kennzeile, der Hoehenleiter, dem Querschnitt und den Nachbarkarten, waehrend der
+   * Fliesstext zwei Zeilen darueber "4.806 m" schrieb (summit-context formatiert ueber
+   * latinNumber, und das gruppiert). Gemessen am 04.10.2026 auf /de/mountains/mont-blanc UND
+   * auf der englischen Fassung: viermal die eine Schreibweise, viermal die andere, auf
+   * derselben Seite.
+   */
+  const m = (v: number | null | undefined) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 0, useGrouping: true })} m`);
   const wd = (date: string) => dtf(bcp, { weekday: "short" }).format(new Date(`${date}T12:00:00`));
   /**
    * Der Wochentag vor eine Uhrzeit — aber nur, wenn sie nicht heute ist.

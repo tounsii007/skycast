@@ -73,9 +73,11 @@ describe("MountainPage (SSR)", () => {
   it("speaks the altitude cross-section, which is otherwise a drawing with no numbers", async () => {
     const passages = spoken(await render([0, 12, 3, 0, 0, 0, 0]));
     const profile = passages.find((t) => t.includes("m,")) ?? "";
-    expect(profile).toContain("4808 m");
+    // Seit v1.36.80 mit Tausendertrennung - die Seite druckte dieselbe Hoehe sonst in zwei
+    // Schreibweisen (siehe "Zahlen: EINE Schreibweise je Zahl" unten).
+    expect(profile).toContain("4,808");
     // The freezing level is the line the whole drawing is read against.
-    expect(profile).toContain("3100 m");
+    expect(profile).toContain("3,100");
     expect(profile).toContain("°C");
   });
 
@@ -111,5 +113,23 @@ describe("MountainPage (SSR)", () => {
     expect(html).toContain("Neuschnee");
     expect(html).toContain("Schneereichster Tag");
     expect(html).not.toContain("summit.");
+  });
+});
+
+describe("Zahlen: EINE Schreibweise je Zahl", () => {
+  it("druckt die Gipfelhoehe nie ohne Tausendertrennung", async () => {
+    // Gemessen am 04.10.2026 auf /de/mountains/mont-blanc UND der englischen Fassung: viermal
+    // "4806 m" (Kennzeile, Leiter, Querschnitt, Nachbarkarten) gegen viermal "4.806 m"
+    // (Fliesstext, der ueber latinNumber formatiert). `fmtNum` hat `useGrouping` standardmaessig
+    // AUS - deshalb muss es ausdruecklich dabeistehen.
+    const html = await render([0, 12, 3, 0, 0, 0, 0]);
+    expect(html).toContain("4,808");
+    expect(html).not.toMatch(/(?<![\d.,])4808(?![\d])/);
+  });
+
+  it("dasselbe in einer Sprache mit Punkt als Tausendertrenner", async () => {
+    const html = await render([0, 12, 3, 0, 0, 0, 0], "de");
+    expect(html).toContain("4.808");
+    expect(html).not.toMatch(/(?<![\d.,])4808(?![\d])/);
   });
 });

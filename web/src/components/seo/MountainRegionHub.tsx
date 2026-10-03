@@ -71,7 +71,8 @@ export function MountainRegionHub({
   const rtl = isRtlLang(lang);
   const prefix = lang === "en" ? "" : `/${lang}`;
   const p = (k: string, vars?: Record<string, string | number>) => ps(lang, `summit.${k}`, vars);
-  const m = (v: number) => `${fmtNum(Math.round(v), bcp, { maximumFractionDigits: 0 })} m`;
+  /** Hoehe in Metern, mit Tausendertrennung — `fmtNum` hat `useGrouping` standardmaessig AUS. */
+  const m = (v: number) => `${fmtNum(Math.round(v), bcp, { maximumFractionDigits: 0, useGrouping: true })} m`;
 
   // Country names are localized on the SERVER. They used to be gated on a mount effect, to hide
   // the handful of regions whose Intl.DisplayNames spelling differs between Node and the browser
@@ -146,7 +147,7 @@ export function MountainRegionHub({
         <span className="text-ink-soft">{regionName}</span>
       </nav>
 
-      <ViewHero view="summit" title={p("regionH1", { region: regionName })} summary={p("regionLead", { region: regionName, count: peaks.length })} />
+      <ViewHero view="summit" title={p("regionH1", { region: regionName })} summary={p("regionLead", { region: regionName, count: fmtNum(peaks.length, bcp, { maximumFractionDigits: 0, useGrouping: true }) })} />
 
       {prose && (
         <section className="rounded-3xl glass p-5">

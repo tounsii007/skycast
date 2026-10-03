@@ -55,7 +55,10 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
   const prefix = lang === "en" ? "" : `/${lang}`;
   const p = (k: string, vars?: Record<string, string | number>) => ps(lang, `mountain.${k}`, vars);
   const n = (v: number | null, digits = 0) => (v == null ? "—" : fmtNum(v, bcp, { maximumFractionDigits: digits }));
-  const m = (v: number | null) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 0 })} m`);
+  /** Hoehe in Metern, mit Tausendertrennung und geschuetztem Leerzeichen vor der Einheit —
+   *  `fmtNum` hat `useGrouping` standardmaessig AUS, und "4.806" darf nicht von seinem "m"
+   *  getrennt umbrechen. */
+  const m = (v: number | null) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 0, useGrouping: true })} m`);
 
   const data = await getMountainCached(city.lat, city.lon);
 

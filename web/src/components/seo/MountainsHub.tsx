@@ -44,7 +44,20 @@ export function MountainsHub({ lang, live }: { lang: PageLang; live?: ReactNode 
   const bcp = BCP47[lang];
   const prefix = lang === "en" ? "" : `/${lang}`;
   const p = (k: string, vars?: Record<string, string | number>) => ps(lang, `summit.${k}`, vars);
-  const m = (v: number) => `${fmtNum(v, bcp, { maximumFractionDigits: 0 })} m`;
+  /** Hoehe in Metern, mit Tausendertrennung — `fmtNum` hat `useGrouping` standardmaessig AUS. */
+  const m = (v: number) => `${fmtNum(v, bcp, { maximumFractionDigits: 0, useGrouping: true })} m`;
+  /**
+   * Die Zahl der Gipfel, in der Schreibweise der Sprache.
+   *
+   * Vorher ging sie als ROHE Zahl in die Vorlage, und `ps()` setzt `String(vars[k])`. Auf
+   * /de/mountains stand deshalb "1550 der hoechsten Berge" im Vorspann und in der
+   * FAQ-Antwort — waehrend der Absatz zwei Zeilen darunter "1.550 Gipfel auf dieser Seite"
+   * schrieb, weil der aus collection-live kommt und dort formatiert wird. Gemessen am
+   * 04.10.2026: achtmal "1550", zweimal "1.550", auf einer Seite.
+   *
+   * `useGrouping` muss ausdruecklich dabeistehen — `fmtNum` hat es standardmaessig AUS.
+   */
+  const peakCount = fmtNum(MOUNTAIN_COUNT, bcp, { maximumFractionDigits: 0, useGrouping: true });
   const path = `${prefix}/mountains`;
 
   const national = nationalPeaks();
@@ -53,7 +66,7 @@ export function MountainsHub({ lang, live }: { lang: PageLang; live?: ReactNode 
   const regionLinks = regionHubLinks(lang);
 
   const faqs = [
-    { q: p("hubFaqQ1"), a: p("hubFaqA1", { count: MOUNTAIN_COUNT }) },
+    { q: p("hubFaqQ1"), a: p("hubFaqA1", { count: peakCount }) },
     { q: p("hubFaqQ2"), a: p("hubFaqA2") },
     { q: p("hubFaqQ3"), a: p("hubFaqA3") },
   ];
@@ -76,7 +89,7 @@ export function MountainsHub({ lang, live }: { lang: PageLang; live?: ReactNode 
         <span className="text-ink-soft">{p("breadcrumb")}</span>
       </nav>
 
-      <ViewHero view="summit" title={p("hubH1")} summary={p("hubLead", { count: MOUNTAIN_COUNT })} />
+      <ViewHero view="summit" title={p("hubH1")} summary={p("hubLead", { count: peakCount })} />
 
       {/* ZUERST DIE ANTWORT, dann das Verzeichnis. Bis v1.24.13 begann diese Seite direkt
           mit dem Weltatlas darunter: sechs Kontinente und ueber sechzig Laender als Chips,
