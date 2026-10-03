@@ -15,6 +15,12 @@ import { resolve } from "node:path";
 // This gate walks CompareView's own imports (one hop — enough, because a table big enough to
 // matter is declared in the module the view names) and fails on any module that declares an
 // object keyed by twenty or more two-letter language codes.
+//
+// SEIT 03.10.2026 LIEST ES AUCH DIE ANSICHT SELBST. Das war die Luecke: der Waechter prueft die
+// importierten Module, und CompareView trug zwei eigene 34-Sprachen-Tabellen im Datei-Rumpf
+// (`SUGGEST_LABELS` fuer die Ueberschrift "Weitere Staedte in {Land}", `SHARE_I18N` fuer die
+// zwei Woerter am Teilen-Knopf). Beide liefen genau in die Falle, die dieser Test beschreibt —
+// nur eine Dateiebene naeher, als er geschaut hat. Sie liegen jetzt in i18n-extra.
 const HERE = resolve(__dirname);
 const SRC = resolve(HERE, "..", "..");
 const view = readFileSync(resolve(HERE, "CompareView.tsx"), "utf8");
@@ -60,6 +66,9 @@ describe("CompareView's client bundle carries no language tables", () => {
 
   it("imports no module that declares 20+ language blocks", () => {
     const offenders: string[] = [];
+    // Die Ansicht selbst zuerst: eine Tabelle IN der Datei kostet dasselbe wie eine importierte.
+    const own = languageKeys(view);
+    if (own >= 20) offenders.push(`CompareView.tsx: ${own} languages declared in the view itself`);
     for (const f of files) {
       const name = f.split(/[\\/]/).pop()!;
       if (EXEMPT.has(name)) continue;

@@ -108,68 +108,15 @@ const skyBetter = (ca: number, cb: number): Better => {
 
 type Better = "a" | "b" | "none";
 
-// Heading for the "more cities in <country>" suggestion block, localized via a local table (no
-// app-i18n coverage gate), the same pattern as BestWeatherRanking TITLES. The "Top
-// comparisons" block below takes its heading from the server (popularLabels, see
-// CompareDetailView) and its pool from lib/seo/compare-popular-suggest.
-const SUGGEST_LABELS: Record<string, { country: string }> = {
-  en: { country: "More cities in {country}" },
-  de: { country: "Weitere Städte in {country}" },
-  fr: { country: "Plus de villes en {country}" },
-  es: { country: "Más ciudades en {country}" },
-  it: { country: "{country}: altre città" },
-  pt: { country: "Mais cidades em {country}" },
-  nl: { country: "Meer steden in {country}" },
-  pl: { country: "Więcej miast – {country}" },
-  ru: { country: "Другие города — {country}" },
-  uk: { country: "Інші міста — {country}" },
-  ro: { country: "Mai multe orașe în {country}" },
-  el: { country: "Περισσότερες πόλεις — {country}" },
-  cs: { country: "Další města – {country}" },
-  sk: { country: "Ďalšie mestá – {country}" },
-  hu: { country: "További városok – {country}" },
-  sv: { country: "Fler städer i {country}" },
-  da: { country: "Flere byer i {country}" },
-  fi: { country: "Lisää kaupunkeja – {country}" },
-  nb: { country: "Flere byer i {country}" },
-  bg: { country: "Още градове – {country}" },
-  hr: { country: "Više gradova – {country}" },
-  sl: { country: "Več mest – {country}" },
-  lt: { country: "Daugiau miestų – {country}" },
-  lv: { country: "Vairāk pilsētu – {country}" },
-  et: { country: "Veel linnu – {country}" },
-  ca: { country: "Més ciutats a {country}" },
-  is: { country: "Fleiri borgir – {country}" },
-  tr: { country: "{country} şehirleri" },
-  ar: { country: "مزيد من المدن — {country}" },
-  fa: { country: "شهرهای دیگر در {country}" },
-  ja: { country: "{country}の他の都市" },
-  zh: { country: "{country}的更多城市" },
-  ko: { country: "{country}의 다른 도시" },
-  vi: { country: "Thêm thành phố ở {country}" },
-};
-
-// Local 30-locale labels for the share button + copied feedback (avoids a new
-// app-i18n key for two short words; mirrors the BestWeatherRanking TITLES pattern).
-const SHARE_I18N: Record<string, { share: string; copied: string }> = {
-  en: { share: "Share", copied: "Copied!" }, de: { share: "Teilen", copied: "Kopiert!" },
-  fr: { share: "Partager", copied: "Copié\u00a0!" }, es: { share: "Compartir", copied: "¡Copiado!" },
-  it: { share: "Condividi", copied: "Copiato!" }, pt: { share: "Partilhar", copied: "Copiado!" },
-  nl: { share: "Delen", copied: "Gekopieerd!" }, pl: { share: "Udostępnij", copied: "Skopiowano!" },
-  ru: { share: "Поделиться", copied: "Скопировано!" }, uk: { share: "Поділитися", copied: "Скопійовано!" },
-  ro: { share: "Distribuie", copied: "Copiat!" }, el: { share: "Κοινοποίηση", copied: "Αντιγράφηκε!" },
-  cs: { share: "Sdílet", copied: "Zkopírováno!" }, sk: { share: "Zdieľať", copied: "Skopírované!" },
-  hu: { share: "Megosztás", copied: "Másolva!" }, sv: { share: "Dela", copied: "Kopierat!" },
-  da: { share: "Del", copied: "Kopieret!" }, fi: { share: "Jaa", copied: "Kopioitu!" },
-  nb: { share: "Del", copied: "Kopiert!" }, bg: { share: "Сподели", copied: "Копирано!" },
-  hr: { share: "Podijeli", copied: "Kopirano!" }, sl: { share: "Deli", copied: "Kopirano!" },
-  lt: { share: "Bendrinti", copied: "Nukopijuota!" }, lv: { share: "Kopīgot", copied: "Nokopēts!" },
-  et: { share: "Jaga", copied: "Kopeeritud!" }, ca: { share: "Comparteix", copied: "Copiat!" },
-  is: { share: "Deila", copied: "Afritað!" }, tr: { share: "Paylaş", copied: "Kopyalandı!" },
-  ar: { share: "مشاركة", copied: "تم النسخ!" }, fa: { share: "اشتراک‌گذاری", copied: "کپی شد!" },
-  ja: { share: "共有", copied: "コピーしました！" }, zh: { share: "分享", copied: "已复制！" },
-  ko: { share: "공유", copied: "복사됨!" }, vi: { share: "Chia sẻ", copied: "Đã sao chép!" },
-};
+// Die beiden 34-Sprachen-Tabellen, die hier standen, sind am 03.10.2026 ins App-Woerterbuch
+// umgezogen (`cmp.moreCities`, `cmp.share`, `cmp.copied`). Sie waren der Rest derselben Sache,
+// die compare-client-bundle.test.ts seit v1.22 verhindert: eine Ansicht mit "use client" nimmt
+// jede Tabelle, die sie zur LAUFZEIT nach Sprache indiziert (`L[lang]`), vollstaendig ins
+// Browser-Buendel mit — 34 Sprachen ausgeliefert, damit eine davon erscheint. Der Waechter
+// davor lief die IMPORTE der Ansicht ab und sah die Tabellen in der Ansicht selbst nie; er
+// liest sie jetzt mit.
+//
+// Die Zeichenketten sind unveraendert umgezogen, keine davon ist neu uebersetzt.
 
 export type CompareMonthly = { aTemp: (number | null)[]; aPrecip: (number | null)[]; bTemp: (number | null)[]; bPrecip: (number | null)[] };
 export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lang, holidayPool = [], holidayInitial = [], popularLabels = {}, sectionLabels = {}, monthly = null, prose = [] }: { a: CompareSide; b: CompareSide; countryCities?: Array<[string, string]>; suggestTargets?: Record<string, string>; lang?: string; holidayPool?: HolidayComparePair[]; holidayInitial?: HolidayComparePair[]; popularLabels?: Record<string, string>; sectionLabels?: Record<string, { weather: string; holiday: string }>; monthly?: CompareMonthly | null; prose?: Array<string | null> }) {
@@ -184,7 +131,6 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
   const tag = lang ? (BCP47[lang as keyof typeof BCP47] ?? lang) : loc.tag;
   const t = lang ? tRoute : loc.t;
   const [copied, setCopied] = useState(false);
-  const share = SHARE_I18N[code] ?? SHARE_I18N.en;
   const onShare = async () => {
     const { title, text } = compareShareText(a.name, b.name);
     const url = typeof window !== "undefined" ? window.location.href : "";
@@ -495,12 +441,12 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
         <button
           type="button"
           onClick={onShare}
-          aria-label={share.share}
-          title={share.share}
+          aria-label={t("cmp.share")}
+          title={t("cmp.share")}
           className="group inline-flex shrink-0 items-center gap-1.5 self-start rounded-full bg-veil px-3 py-1.5 text-xs font-medium text-ink-soft outline-none transition hover:bg-veil-strong hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/60 active:scale-95"
         >
           {copied ? <Check className="size-3.5 text-good" aria-hidden="true" /> : <Share2 className="size-3.5" aria-hidden="true" />}
-          <span className="hidden sm:inline">{copied ? share.copied : share.share}</span>
+          <span className="hidden sm:inline">{copied ? t("cmp.copied") : t("cmp.share")}</span>
         </button>
       </header>
 
@@ -804,7 +750,6 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
           NOT repeated below. Both rows render at most six and `.suggest-row-6` shows 3 / 4 / 5 / 6 by
           width. Which picks appear rotates with the pair hash, so pages do not share one link set. */}
       {(() => {
-        const labels = SUGGEST_LABELS[code] ?? SUGGEST_LABELS.en;
         const aTok = tok(a.name, a.countryCode, a.slug);
         const bTok = tok(b.name, b.countryCode, b.slug);
         // Tokens already shown in the country list — deduped out of the Europe / WC lists.
@@ -832,7 +777,7 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
           );
         };
         const countryPills = countryCities.map(([n, c]) => pill(n, c)).filter(Boolean).slice(0, POPULAR_COUNT);
-        const countryLabel = interp(labels.country, { country: localizedCountry(a.countryCode, code, a.country) }, code);
+        const countryLabel = interp(t("cmp.moreCities"), { country: localizedCountry(a.countryCode, code, a.country) }, code);
         const seed = pairSeed(aTok, bTok);
         const popularLabel = popularLabels[code] ?? popularLabels.en ?? "Popular comparisons";
         // `keep` is the pill test itself (skips the pair and the country block's cities), so a
