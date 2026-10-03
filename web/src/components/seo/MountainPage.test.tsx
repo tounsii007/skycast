@@ -19,11 +19,15 @@ import { MountainPage } from "@/components/seo/MountainPage";
 const D0 = Date.parse("2026-09-24T00:00:00Z");
 const iso = (i: number) => new Date(D0 + i * 86_400_000).toISOString().slice(0, 10);
 
-/** Mont Blanc-ish: a high summit with a real valley below it, so the cross-section renders
- *  (it needs tier ≥ 2 and more than 600 m between valley and summit). */
+/** Mont Blanc-ish: a high summit with a real valley below it, so the cross-section renders.
+ *
+ *  Das Tor war `tier >= 2` und ein Talboden, der notfalls aus der Modellgitterzelle kam. Seit
+ *  v1.36.65 ist es der KURATIERTE Talboden (`valleyM`) plus mehr als 600 m Relief — eine
+ *  Gitterzelle dicht unter dem Gipfel ist kein Tal, und die Stufe heisst so. Die Vorlage traegt
+ *  deshalb jetzt den echten Talboden von Chamonix. */
 const mountain = {
   slug: "mont-blanc", name: "Mont Blanc", countryCode: "FR",
-  lat: 45.83, lon: 6.86, summitM: 4808, range: "Alps", tier: 3,
+  lat: 45.83, lon: 6.86, summitM: 4808, valleyM: 1035, range: "Alps", tier: 3,
   blurb: "The highest summit in the Alps.",
 } as never;
 

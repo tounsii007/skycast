@@ -175,3 +175,49 @@ describe("Schwellen", () => {
     expect(snowColor(0)).toBe("#bcd4f6");
   });
 });
+
+// ── Die Extrapolation unter die tiefste Stuetzstelle ────────────────────────
+import { tempAtAltitude, LAPSE_C_PER_KM, DRY_ADIABAT_C_PER_KM } from "./mountain-bands";
+import { interpToAltitude } from "../mountain-scores";
+
+const at = (surfaceM: number | null, surfaceTempC: number | null, levels: Array<{ altM: number | null; val: number | null }>, targetM: number) =>
+  tempAtAltitude({ surfaceM, surfaceTempC, levels, targetM, interp: interpToAltitude });
+
+describe("tempAtAltitude", () => {
+  it("verlaengert eine Inversion NICHT nach unten", () => {
+    // Der gemessene Snowdon-Fall: Gitterzelle 1045 m, darueber waermer. Die alte Rechnung
+    // machte daraus ein Tal von 0 Grad auf 100 m - kaelter als der Gipfel auf 1.085 m.
+    const levels = [{ altM: 1460, val: 7 }, { altM: 3000, val: -1 }];
+    const v = at(1045, 5, levels, 100)!;
+    expect(v).toBeGreaterThan(5); // unten waermer, nicht kaelter
+    expect(v).toBeCloseTo(5 + (LAPSE_C_PER_KM / 1000) * 945, 1);
+    // Und dasselbe Ergebnis ohne Inversion darueber: die Regel haengt nicht an ihr.
+    expect(at(1045, 5, [{ altM: 1460, val: 2 }], 100)).toBeCloseTo(v, 1);
+  });
+
+  it("nimmt nach unten IMMER den Standardgradienten, nicht den der Schicht darueber", () => {
+    // Am Ben Nevis ergab der Gradient der Schicht ueber der Gitterzelle 0,75 Grad je Kilometer
+    // und damit ein Tal auf Meereshoehe, das nur ein Grad waermer war als der Gipfel.
+    const weak = [{ altM: 2000, val: 9.25 }]; // -0,75 Grad/km
+    const steep = [{ altM: 2000, val: -10 }]; // -20 Grad/km
+    expect(at(1000, 10, weak, 0)).toBeCloseTo(10 + LAPSE_C_PER_KM, 1);
+    expect(at(1000, 10, steep, 0)).toBeCloseTo(10 + LAPSE_C_PER_KM, 1);
+  });
+
+  it("der trockenadiabatische Gradient ist die genannte Obergrenze", () => {
+    expect(DRY_ADIABAT_C_PER_KM).toBeGreaterThan(LAPSE_C_PER_KM);
+  });
+
+  it("rechnet oberhalb genau wie vorher", () => {
+    const levels = [{ altM: 1460, val: 10 }, { altM: 3000, val: 1 }];
+    expect(at(760, 15, levels, 2000)).toBeCloseTo(interpToAltitude(760, 15, levels, 2000)!, 3);
+  });
+
+  it("traegt eine einzige Stuetzstelle mit dem Standardgradienten nach unten", () => {
+    expect(at(1000, 5, [], 0)).toBeCloseTo(5 + LAPSE_C_PER_KM, 1);
+  });
+
+  it("gibt null ohne jede Stuetzstelle", () => {
+    expect(at(null, null, [], 500)).toBeNull();
+  });
+});

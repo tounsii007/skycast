@@ -36,7 +36,7 @@ import { summitContext } from "@/lib/seo/summit-context";
 import { MountainSuggestions, type SuggestCard, type SuggestItem, type ContinentGroup } from "@/components/seo/MountainSuggestions";
 import type { Mountain } from "@/lib/mountains-data";
 import { numRange } from "@/lib/i18n-punctuation";
-import { altitudeLadder, windAloftColor, FROST, TEMP_SCALE_C } from "@/lib/seo/mountain-bands";
+import { altitudeLadder, windAloftColor, tempAtAltitude, FROST, TEMP_SCALE_C } from "@/lib/seo/mountain-bands";
 
 const ACTIVITY_ORDER: ActivityKey[] = ["hiking", "climbing", "trailRunning", "skiing", "powder", "photography", "stargazing"];
 
@@ -136,10 +136,11 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
   // Used for the curated valley elevation and the mid-station, so the Tal→Gipfel contrast is real
   // even where the coarse model cell already sits near the summit.
   const levelsForInterp = data.levels.map((L) => ({ altM: L.altitudeM, val: L.tempC }));
-  const tempAt = (alt: number): number | null => {
-    const v = interpToAltitude(data.gridElevationM ?? alt, now.valleyTempC, levelsForInterp, alt);
-    return v != null ? Math.round(v * 10) / 10 : null;
-  };
+  // UNTER der Gitterzelle wird nicht mit dem Gradienten der Schicht darueber gerechnet: liegt
+  // dort eine Inversion, kam das Tal KAELTER heraus als der Gipfel (Snowdon, Table Mountain).
+  // Siehe tempAtAltitude in lib/seo/mountain-bands.ts.
+  const tempAt = (alt: number): number | null =>
+    tempAtAltitude({ surfaceM: data.gridElevationM, surfaceTempC: now.valleyTempC, levels: levelsForInterp, targetM: alt, interp: interpToAltitude });
   // Dasselbe fuer den Wind — eine gerechnete Zwischenstufe der Hoehenleiter soll keine leere
   // Windspalte tragen, und der Wind auf Hoehe ist genau die Zahl, die am Grat entscheidet.
   const windLevelsForInterp = data.levels.map((L) => ({ altM: L.altitudeM, val: L.windKmh }));
@@ -517,11 +518,20 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
 
       <AdInArticle />
 
-      {/* ── Temperature by altitude stage (SVG cross-section) — richer peaks ── */}
-      {mt.tier >= 2 && valleyAltM != null && mt.summitM - valleyAltM > 600 && (() => {
-        const midM = Math.round((valleyAltM + mt.summitM) / 2);
+      {/* ── Temperature by altitude stage (SVG cross-section) ──────────────────
+          Das Tor war `mt.tier >= 2` — eine KURATIONSSTUFE, nicht eine Dateneigenschaft. Gemessen
+          am 03.10.2026: 259 Gipfel bekamen den Querschnitt, 1.151 WEITERE haetten die Daten
+          dafuer (kuratierter Talboden, Relief ueber 600 m) und bekamen ihn nicht.
+
+          Das Tor ist jetzt die Datenlage selbst, und zwar der KURATIERTE Talboden, nicht der
+          Rueckfall auf die Modellgitterzelle: die Stufe heisst "Tal", und eine Gitterzelle 14 m
+          unter dem Gipfel ist keines — derselbe Fehler, der die Hoehenleiter zwei Zeilen lang
+          gemacht hat. 1.410 der 1.550 Gipfel tragen den Querschnitt damit, 140 nicht. */}
+      {mt.valleyM != null && mt.summitM - mt.valleyM > 600 && (() => {
+        const valleyM = mt.valleyM;
+        const midM = Math.round((valleyM + mt.summitM) / 2);
         const stages: ProfileStage[] = [
-          { altM: valleyAltM, tempC: valleyStageTempC, kind: "valley", label: p("valleyShort") },
+          { altM: valleyM, tempC: tempAt(valleyM), kind: "valley", label: p("valleyShort") },
           { altM: midM, tempC: tempAt(midM), kind: "mid", label: p("midShort") },
           { altM: mt.summitM, tempC: now.summitTempC, kind: "summit", label: p("summitShort") },
         ];

@@ -167,3 +167,60 @@ export function altitudeLadder(input: {
 }
 
 const num = (v: number | null | undefined): number | null => (typeof v === "number" && Number.isFinite(v) ? v : null);
+
+// ── Temperatur auf einer Hoehe UNTER der tiefsten Stuetzstelle ──────────────────────────────
+/** Standardgradient der freien Atmosphaere, Grad je 1.000 m. Dieselbe Zahl nennt der
+ *  Fliesstext der Gipfelseiten (summit-context.ts) mit 6,5. */
+export const LAPSE_C_PER_KM = 6.5;
+
+/** Trockenadiabatischer Gradient — die physikalische Obergrenze fuer ein Absinken. */
+export const DRY_ADIABAT_C_PER_KM = 9.8;
+
+/**
+ * Temperatur auf `targetM`, aus der Bodenmessung und den Druckflaechen.
+ *
+ * DER UNTERSCHIED ZU `interpToAltitude`: unter der tiefsten Stuetzstelle wird NICHT mit dem
+ * Gradienten der Schicht darueber weitergerechnet. Fuer einen Gipfel ist die tiefste
+ * Stuetzstelle die Modellgitterzelle, und die liegt oft fast auf dem Gipfel — liegt darueber
+ * eine Inversion, verlaengert die alte Rechnung sie nach unten und macht das Tal KAELTER als
+ * den Gipfel. Gemessen am 03.10.2026: 2 von 36 Querschnitten behaupteten genau das (Snowdon
+ * Tal 0 Grad auf 100 m gegen Gipfel 5 Grad auf 1.085 m; Table Mountain Tal 9 gegen Gipfel 11).
+ *
+ * Unterhalb gilt deshalb der STANDARDGRADIENT, immer. Nicht nur bei einer Inversion: die
+ * beiden tiefsten Punkte sind die 2-m-Messung am Boden und die Druckflaeche darueber, und die
+ * Luft direkt ueber einer Bergkuppe ist von ihr entkoppelt — diesen Gradienten ueber mehr als
+ * einen Kilometer nach unten zu verlaengern ist nicht genauer als die Lehrbuchzahl, nur
+ * unruhiger. Am Ben Nevis ergab er 0,75 Grad je Kilometer und damit ein Tal auf Meereshoehe,
+ * das nur ein Grad waermer war als der Gipfel 1.345 m darueber.
+ *
+ * Nebenwirkung, und ein Grund mehr: der Fliesstext derselben Seite rechnet den Hoehenunterschied
+ * schon mit 6,5 Grad je Kilometer vor ("entspricht etwa 24,5 Grad zwischen Talboden und Gipfel").
+ * Jetzt sagen Kachel und Satz dasselbe.
+ *
+ * Oberhalb bleibt alles, wie es war — dort stuetzt sich die Rechnung auf echte Messpunkte.
+ */
+export function tempAtAltitude(o: {
+  /** Hoehe der Bodenmessung (Modellgitterzelle). */
+  surfaceM: number | null;
+  surfaceTempC: number | null;
+  /** Die Druckflaechen, Hoehe und Temperatur. */
+  levels: Array<{ altM: number | null; val: number | null }>;
+  targetM: number;
+  /** Interpolation fuer alles ab der tiefsten Stuetzstelle — in der Regel `interpToAltitude`. */
+  interp: (surfaceM: number, surfaceVal: number | null, levels: Array<{ altM: number | null; val: number | null }>, targetM: number) => number | null;
+}): number | null {
+  const pts = [{ altM: o.surfaceM, val: o.surfaceTempC }, ...o.levels]
+    .filter((p): p is { altM: number; val: number } => typeof p.altM === "number" && Number.isFinite(p.altM) && typeof p.val === "number" && Number.isFinite(p.val))
+    .sort((a, b) => a.altM - b.altM);
+  if (pts.length === 0) return null;
+  if (o.targetM >= pts[0].altM || pts.length < 2) {
+    if (pts.length < 2 && o.targetM < pts[0].altM) {
+      return round1(pts[0].val + (LAPSE_C_PER_KM / 1000) * (pts[0].altM - o.targetM));
+    }
+    return o.interp(o.surfaceM ?? o.targetM, o.surfaceTempC, o.levels, o.targetM);
+  }
+  const p0 = pts[0];
+  return round1(p0.val + (LAPSE_C_PER_KM / 1000) * (p0.altM - o.targetM));
+}
+
+const round1 = (v: number): number => Math.round(v * 10) / 10;
