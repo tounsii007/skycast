@@ -138,15 +138,18 @@ export function altitudeLadder(input: {
     .map((L) => ({ altitudeM: Math.round(L.altitudeM), tempC: L.tempC, windKmh: L.windKmh, windDir: L.windDir, kind: "level" as const }))
     .sort((a, b) => a.altitudeM - b.altitudeM);
 
-  // Zu wenige echte Sprossen fuer ein Relief, das welche verdient: gerechnete Zwischenstufen.
+  // GAR KEINE echte Sprosse, aber Relief, das eine verdient: EINE gerechnete Zwischenstufe.
+  //
+  // Vorher hiess die Bedingung `rungs.length < 2` und setzte bis zu ZWEI Stufen. Zwei Folgen,
+  // beide am 04.10.2026 am Matterhorn gemessen: die Leiter trug zwei Zeilen mit demselben
+  // Etikett ("Mittelstation" auf 3.525 m UND auf 2.573 m), und an der Zugspitze verdraengte
+  // eine gerechnete Stufe auf 1.454 m die ECHTE Druckflaeche auf 1.460 m, weil der
+  // Mindestabstand von 250 m die naeher stehende der beiden wegwarf. Eine gerechnete Stufe darf
+  // eine gemessene nicht ersetzen — sie ist der Ersatz fuer NICHTS.
   const relief = footM == null ? 0 : summitM - footM;
-  if (rungs.length < 2 && relief >= 700 && footM != null) {
-    const parts = relief >= 1600 ? 3 : 2; // 2 Stufen bei grossem, 1 bei mittlerem Relief
-    for (let k = 1; k < parts; k++) {
-      const alt = Math.round(footM + (relief * k) / parts);
-      rungs.push({ altitudeM: alt, tempC: tempAt(alt), windKmh: input.windAt?.(alt) ?? null, windDir: null, kind: "mid" });
-    }
-    rungs.sort((a, b) => a.altitudeM - b.altitudeM);
+  if (rungs.length === 0 && relief >= 700 && footM != null) {
+    const alt = Math.round(footM + relief / 2);
+    rungs.push({ altitudeM: alt, tempC: tempAt(alt), windKmh: input.windAt?.(alt) ?? null, windDir: null, kind: "mid" });
   }
 
   const out: LadderRow[] = [];

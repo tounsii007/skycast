@@ -36,7 +36,7 @@ import { summitContext } from "@/lib/seo/summit-context";
 import { MountainSuggestions, type SuggestCard, type SuggestItem, type ContinentGroup } from "@/components/seo/MountainSuggestions";
 import type { Mountain } from "@/lib/mountains-data";
 import { numRange } from "@/lib/i18n-punctuation";
-import { altitudeLadder, windAloftColor, tempAtAltitude, FROST, TEMP_SCALE_C } from "@/lib/seo/mountain-bands";
+import { altitudeLadder, windAloftColor, tempAtAltitude, snowColor, FROST, TEMP_SCALE_C, WIND_CUTS } from "@/lib/seo/mountain-bands";
 
 const ACTIVITY_ORDER: ActivityKey[] = ["hiking", "climbing", "trailRunning", "skiing", "powder", "photography", "stargazing"];
 
@@ -119,6 +119,8 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
   // ansieht, liest also zwei verschiedene Groessen uebereinander - und die Summe, wegen der man
   // im Winter ueberhaupt herschaut, stand nirgends.
   const freshTotalCm = data.days.reduce((sum, d) => sum + (d.snowfallCm ?? 0), 0);
+  // Einmal, nicht je Spalte: `Math.max(...)` stand IM map und lief damit sechzehnmal.
+  const maxSnowCm = Math.max(1, ...data.days.map((x) => x.snowfallCm ?? 0));
   const snowDays = data.days.filter((d) => (d.snowfallCm ?? 0) > 0);
   // Nur genannt, wenn sich ein Tag wirklich heraushebt: bei gleichmaessigem Schneefall ueber die
   // ganze Woche ist "der schneereichste Tag" keine Auskunft, sondern eine Zufallsauswahl.
@@ -129,7 +131,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
       })()
     : snowDays[0] ?? null;
   const outlookText = data.days
-    .map((d) => `${wd(d.date)}: ${d.tMaxC == null ? "—" : `${n(d.tMaxC, 0)} °C`} / ${d.tMinC == null ? "—" : `${n(d.tMinC, 0)} °C`}${(d.snowfallCm ?? 0) > 0 ? `, ${p("snowfall")} ${n(d.snowfallCm, 1)} cm` : ""}`)
+    .map((d) => `${wd(d.date)}: ${d.tMaxC == null ? "—" : `${n(d.tMaxC, 0)} °C`} / ${d.tMinC == null ? "—" : `${n(d.tMinC, 0)} °C`}${(d.snowfallCm ?? 0) > 0 ? `, ${p("snowfall")} ${n(d.snowfallCm, 1)} cm` : ""}${d.gustMaxKmh != null ? `, ${p("gusts")} ${n(d.gustMaxKmh)} ${speedUnit("metric", lang)}` : ""}`)
     .join(". ");
 
   // Temperature interpolated to any altitude, from the surface (grid) reading + the pressure levels.
@@ -655,15 +657,42 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
             <div className={`flex items-end justify-between gap-1.5${data.days.length > 10 ? " dense-cols" : ""}`} dir="ltr">
               {data.days.map((d) => {
                 const snow = d.snowfallCm ?? 0;
-                const maxSnow = Math.max(1, ...data.days.map((x) => x.snowfallCm ?? 0));
+                // Die staerkste Boee des Tages liegt seit jeher vor und stand nirgends. Ab
+                // 60 km/h ist sie die Nachricht des Tages — dieselbe Schwelle wie auf der
+                // Ortsseite, dort seit v1.33.
+                const gusty = (d.gustMaxKmh ?? 0) >= WIND_CUTS[2];
+                const snowiest = snowiestDay?.date === d.date;
                 return (
                   <div key={d.date} className="flex flex-1 flex-col items-center gap-1.5">
                     {/* "—", not "—°": a day without a value is not a temperature. */}
                     <span className="col-val tnum text-[10px] font-semibold text-ink">{d.tMaxC == null ? "—" : `${n(d.tMaxC, 0)}°`}</span>
                     <div className="flex h-24 w-full items-end justify-center">
-                      <div className="w-full max-w-[2rem] rounded-t-md" style={{ height: `${Math.max(4, (snow / maxSnow) * 100)}%`, background: snow > 0 ? "linear-gradient(to top, #7fb2ff, #dbe7ff)" : tint(ACCENTS.info, 30) }} />
+                      {/* Die Saeule traegt ihre MENGE als Farbe, nicht nur als Hoehe: zwei
+                          Zentimeter und fuenfundzwanzig sahen gleich blau aus, und die Hoehe
+                          ist relativ zum groessten Tag der Woche — eine Woche mit 2 cm
+                          Hoechstwert zeichnete dieselbe vollhohe Saeule wie eine mit 40 cm.
+                          Die Schnitte stehen in mountain-bands (5 und 20 cm). */}
+                      <div
+                        className={`w-full max-w-[2rem] rounded-t-md${snowiest ? " ring-1 ring-inset" : ""}`}
+                        style={{
+                          height: `${Math.max(4, (snow / maxSnowCm) * 100)}%`,
+                          background: snow > 0 ? `linear-gradient(to top, ${snowColor(snow)}, ${tint(snowColor(snow), 45)})` : tint(ACCENTS.info, 30),
+                          ...(snowiest ? { ["--tw-ring-color" as string]: snowColor(snow) } : {}),
+                        }}
+                      />
                     </div>
                     <span className="text-[10px] font-medium capitalize text-ink-soft">{dayColumnLabel(d.date, bcp)}</span>
+                    {/* Was die Saeule MISST, als Zahl darunter. Vorher stand ueber ihr die
+                        Temperatur und in ihr der Schnee — zwei Groessen in einer Spalte, von
+                        denen nur eine beschriftet war. */}
+                    <span className="col-val tnum text-[10px]" style={{ color: snow > 0 ? snowColor(snow) : "var(--color-ink-dim)" }}>{snow > 0 ? `${n(snow, 1)} cm` : "—"}</span>
+                    {/* Das Tagestief entscheidet, ob der Neuschnee liegen bleibt. */}
+                    <span className="col-val tnum text-[10px]" style={{ color: (d.tMinC ?? 99) <= 0 ? FROST : "var(--color-ink-dim)" }}>{d.tMinC == null ? "—" : `${n(d.tMinC, 0)}°`}</span>
+                    {gusty && (
+                      <span className="tnum inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[9px] font-semibold" style={{ background: tint(ACCENTS.bad, 14), color: ACCENTS.bad }} title={p("gusts")}>
+                        {n(d.gustMaxKmh)}
+                      </span>
+                    )}
                   </div>
                 );
               })}

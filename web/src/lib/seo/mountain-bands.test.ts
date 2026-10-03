@@ -74,7 +74,7 @@ describe("altitudeLadder", () => {
     expect(rows[1].windKmh).toBe(20);
   });
 
-  it("gibt bei grossem Relief zwei gerechnete Stufen", () => {
+  it("gibt hoechstens EINE gerechnete Stufe, nie zwei mit demselben Etikett", () => {
     const rows = altitudeLadder({
       summitM: 3000,
       summitTempC: -1,
@@ -84,8 +84,45 @@ describe("altitudeLadder", () => {
       levels: [],
       tempAt: lapse,
     });
-    expect(rows.map((r) => r.kind)).toEqual(["valley", "mid", "mid", "summit"]);
-    expect(rows.map((r) => r.altitudeM)).toEqual([500, 1333, 2167, 3000]);
+    expect(rows.map((r) => r.kind)).toEqual(["valley", "mid", "summit"]);
+    expect(rows.map((r) => r.altitudeM)).toEqual([500, 1750, 3000]);
+  });
+
+  it("laesst eine ECHTE Druckflaeche nicht von einer gerechneten verdraengen", () => {
+    // Zugspitze: Tal 700 m, Gipfel 2.962 m, EINE Flaeche im Fenster (1.460 m). Vorher setzte
+    // die Leiter zwei gerechnete Stufen auf 1.454 und 2.208 m dazu - und der Mindestabstand
+    // warf dann die echte 1.460 weg, weil sie nur 6 m von der gerechneten entfernt lag.
+    const rows = altitudeLadder({
+      summitM: 2962,
+      summitTempC: 3,
+      summitWindKmh: 18,
+      summitWindDir: 270,
+      valleyM: 700,
+      gridElevationM: 2924,
+      gridTempC: 3,
+      levels: [{ altitudeM: 1460, tempC: 10, windKmh: 14, windDir: 260 }],
+      tempAt: lapse,
+    });
+    expect(rows.map((r) => [r.kind, r.altitudeM])).toEqual([["valley", 700], ["level", 1460], ["summit", 2962]]);
+    expect(rows.filter((r) => r.kind === "mid")).toHaveLength(0);
+  });
+
+  it("traegt nie zwei Sprossen mit demselben Etikett", () => {
+    // Der gemessene Matterhorn-Fall: "Mittelstation" stand auf 3.525 m UND auf 2.573 m.
+    const rows = altitudeLadder({
+      summitM: 4478,
+      summitTempC: -5,
+      summitWindKmh: 4,
+      summitWindDir: 200,
+      valleyM: 1620,
+      gridElevationM: 4263,
+      gridTempC: -4,
+      levels: [{ altitudeM: 3213, tempC: -1, windKmh: 5, windDir: 200 }],
+      tempAt: lapse,
+    });
+    const mids = rows.filter((r) => r.kind === "mid");
+    expect(mids.length).toBeLessThanOrEqual(1);
+    expect(rows.map((r) => r.altitudeM)).toEqual([1620, 3213, 4478]);
   });
 
   it("laesst keine Sprosse naeher als 250 m an eine andere", () => {
@@ -102,6 +139,7 @@ describe("altitudeLadder", () => {
         { altitudeM: 3000, tempC: 1, windKmh: 22, windDir: 0 },
         { altitudeM: 4700, tempC: -7, windKmh: 10, windDir: 0 }, // 106 m unter dem Gipfel
       ],
+
       tempAt: lapse,
     });
     expect(rows.map((r) => r.altitudeM)).toEqual([1035, 1460, 3000, 4806]);
