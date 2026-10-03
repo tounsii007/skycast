@@ -87,6 +87,12 @@ describe("MountainPage (SSR)", () => {
     expect(week).toContain("Snowfall");
     // Only the days that actually get snow carry a snowfall clause.
     expect((week.match(/Snowfall/g) ?? []).length).toBe(2);
+    // UND DIE BOEE. Sie steht in der Spalte als Chip, verschwindet auf dem Telefon aber mit
+    // `col-extra` (v1.36.74) - ein Wert, den die Ansicht aus Platzgruenden versteckt, muss
+    // woanders stehen, sonst ist er geloescht. Im Tooltip ist er seit v1.36.88, und hier im
+    // Vorlesesatz, der auch ohne Zeigegeraet zu erreichen ist.
+    expect(week).toContain("gusts");
+    expect(week).toMatch(/gusts \d+ km\/h/);
   });
 
   it("totals the fresh snow — the number the bars cannot be added up by eye", async () => {

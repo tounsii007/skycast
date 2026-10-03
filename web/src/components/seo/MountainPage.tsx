@@ -757,13 +757,23 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
           )}
           <ScrubOverlay
             ariaLabel={p("outlookHeading", { days: data.days.length })}
+            // DER TOOLTIP MUSS ALLES TRAGEN, WAS DIE SPALTE TRAGEN KANN.
+            //
+            // Auf dem Telefon verschwinden Schneemenge und Boee aus der Spalte (`col-extra`,
+            // seit v1.36.74) — fuenf Zahlen untereinander brechen in 16 px um. Damit ist der
+            // Tooltip dort der EINZIGE Weg zu diesen beiden Werten, und er nannte die Boee
+            // ueberhaupt nicht. Ein Wert, den die Ansicht aus Platzgruenden versteckt, muss
+            // woanders stehen, sonst ist er geloescht.
             cols={data.days.map((d, i) => ({
               xPct: ((i + 0.5) / data.days.length) * 100,
               accent: ACCENTS.info,
               content: {
                 label: dtf(bcp, { weekday: "short" }).format(new Date(`${d.date}T12:00:00`)),
                 value: `${d.tMaxC == null ? "—" : `${n(d.tMaxC, 0)}°`} / ${d.tMinC == null ? "—" : `${n(d.tMinC, 0)}°`}`,
-                sub: d.snowfallCm != null && d.snowfallCm > 0 ? `${p("snowfall")}: ${n(d.snowfallCm, 1)} cm` : d.precipSumMm != null && d.precipSumMm > 0 ? `${n(d.precipSumMm, 1)} mm` : undefined,
+                sub: [
+                  d.snowfallCm != null && d.snowfallCm > 0 ? `${p("snowfall")}: ${n(d.snowfallCm, 1)} cm` : d.precipSumMm != null && d.precipSumMm > 0 ? `${n(d.precipSumMm, 1)} mm` : null,
+                  d.gustMaxKmh != null ? `${p("gusts")}: ${n(d.gustMaxKmh)} ${speedUnit("metric", lang)}` : null,
+                ].filter(Boolean).join(" · ") || undefined,
                 accent: ACCENTS.info,
               },
             }))}
