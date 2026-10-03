@@ -9,12 +9,12 @@ import { getMarineDirect, getMarineHourly } from "@/lib/forecast-server";
 import { getForecastCached, timezoneForCoords } from "@/lib/seo/air-cached";
 import { hasForecastData } from "@/lib/seo/data-quality";
 import { conditionLabel, inlineCondition, weatherInfo } from "@/lib/weather-codes";
-import { UV_COLORS, compassRose, lengthUnit, speedUnit, uvBand } from "@/lib/units";
+import { UV_COLORS, compassRose, fmtNum, lengthUnit, speedUnit, uvBand } from "@/lib/units";
 import { uvBandIndexOf } from "@/lib/weather/uv-scale";
 import { ACCENTS, tint } from "@/lib/colors";
 import { hotStyle } from "@/lib/hot";
 import { SITE_URL } from "@/lib/site";
-import { localizedHreflang, OG_LOCALE, seoDict, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
+import { BCP47, localizedHreflang, OG_LOCALE, seoDict, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { beachStrings, hasBeachLocale } from "@/lib/seo/beach-i18n";
 import { dropRepeatedCountry } from "@/lib/seo/repeated-country";
 import { bestTimeStrings } from "@/lib/seo/best-time-i18n";
@@ -154,6 +154,12 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
   const verdict = beachVerdict(score);
   const heroCol = BEACH_VERDICT_HERO_COLOR[verdict.key];
   const verdictWord = t(`verdict.${verdict.key}`);
+  // DAS DEZIMALTRENNZEICHEN GEHOERT DER SPRACHE. `toFixed(1)` schreibt immer einen Punkt; auf
+  // /de stand deshalb "1.2 m" in der Wellenkachel UND im FAQ-Satz — letzterer wandert als
+  // FAQPage-Markup auch in die strukturierten Daten. Gemessen: 14 solche Zahlen je Seite in 28
+  // Sprachen mit Dezimalkomma.
+  const bcp = BCP47[(lang as PageLang)] ?? "en";
+  const one = (v: number) => fmtNum(v, bcp, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
   // Die Einstufung des Wassers in Worten — sie stand bisher als Chip in der Gezeitenkarte,
   // also drei Karten entfernt von der Zahl, auf die sie sich bezieht.
@@ -188,7 +194,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
     },
     {
       label: t("waves"),
-      value: marine?.waveHeight != null ? `${marine.waveHeight.toFixed(1)} ${lengthUnit(lang)}${marine.wavePeriod != null ? ` · ${round(marine.wavePeriod)}s` : ""}` : "—",
+      value: marine?.waveHeight != null ? `${one(marine.waveHeight)} ${lengthUnit(lang)}${marine.wavePeriod != null ? ` · ${round(marine.wavePeriod)}s` : ""}` : "—",
       icon: <Waves className="size-3.5" aria-hidden="true" />,
       accent: "var(--color-cold)",
       tip: t("tipWaves"),
@@ -236,7 +242,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
     ? seaHours.filter((h, i) => i % 3 === 0 && h.seaTemp != null).map((h) => `${h.label}: ${round(h.seaTemp as number)} °C`).join(", ")
     : null;
   const tideCurveText = showTide
-    ? seaHours.filter((h, i) => i % 3 === 0 && h.tide != null).map((h) => `${h.label}: ${(h.tide as number).toFixed(1)} ${lengthUnit(lang)}`).join(", ")
+    ? seaHours.filter((h, i) => i % 3 === 0 && h.tide != null).map((h) => `${h.label}: ${one(h.tide as number)} ${lengthUnit(lang)}`).join(", ")
     : null;
   const tideLabels = { seaTemp: t("seaTemperature"), tide: t("chartTide"), range: t("chartRange"), high: t("chartHigh"), low: t("chartLow") };
 
@@ -284,7 +290,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
     { q: t("faqQ2", { name }), a: t("faqA2", { name, score, air: round(c.temperature), cond: inlineCondition(c.weatherCode, lang) }) },
     { q: t("faqQ1", { name }), a: water != null ? t("faqA1", { name, water: round(water), air: round(c.temperature) }) : t("faqA1none", { name, air: round(c.temperature) }) },
     { q: t("faqQ3", { name }), a: t("faqA3", { name, uv: round(uvMax), uvlabel: uv.label.toLowerCase() }) + (uvMax >= 6 ? ` ${t("spfAdvice")}` : "") },
-    ...(marine?.waveHeight != null ? [{ q: t("faqQ5", { name }), a: t("faqA5", { name, wave: marine.waveHeight.toFixed(1) }) }] : []),
+    ...(marine?.waveHeight != null ? [{ q: t("faqQ5", { name }), a: t("faqA5", { name, wave: one(marine.waveHeight) }) }] : []),
     { q: t("faqQ4", { name }), a: t("faqA4", { name }) },
   ];
   // Unique per-beach descriptions for the structured data: the curated blurb sentence

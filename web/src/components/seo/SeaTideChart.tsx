@@ -1,7 +1,8 @@
 "use client";
 
 import { useId, useState } from "react";
-import { lengthUnit } from "@/lib/units";
+import { fmtNum, lengthUnit } from "@/lib/units";
+import { BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import { ACCENTS, tint } from "@/lib/colors";
 
 export interface SeaTideHour {
@@ -142,12 +143,18 @@ export function SeaTideChart({ hours, nowIndex, showTide, labels = EN_LABELS, la
   }
 
   const ticks = hours.map((h, i) => ({ i, h })).filter(({ h }) => h.hour % 6 === 0);
-  const tempFmt = (v: number) => `${v.toFixed(1)} °C`;
+  // DAS DEZIMALTRENNZEICHEN GEHOERT DER SPRACHE. `toFixed` schreibt immer einen Punkt — auf
+  // /de stand deshalb "Spanne 0.2 m", "+0.2 m" und "30.1 °C" in einer Karte, deren uebriger
+  // Text laengst das Komma benutzt. Gemessen am 03.10.2026: 14 solche Zahlen je Strandseite in
+  // 28 Sprachen mit Dezimalkomma. `fmtNum` nimmt den Tag und loest es auf.
+  const tag = BCP47[(lang as PageLang)] ?? "en";
+  const one = (v: number) => fmtNum(v, tag, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const tempFmt = (v: number) => `${one(v)} °C`;
   // `|| 0` collapses a rounded -0.0 back to 0 so the tooltip never shows "-0.0 m".
   // `labels.range` traegt seine Einheit schon lokalisiert ("размах {x} м"); der Tooltip
   // darunter stand fest auf "m" — in derselben Karte, zwei Zeilen auseinander.
   const UM = lengthUnit(lang);
-  const signedMeters = (v: number) => { const n = parseFloat(v.toFixed(1)) || 0; return `${n > 0 ? "+" : ""}${n.toFixed(1)} ${UM}`; };
+  const signedMeters = (v: number) => { const n = parseFloat(v.toFixed(1)) || 0; return `${n > 0 ? "+" : ""}${one(n)} ${UM}`; };
   const tideFmt = signedMeters;
 
   return (
@@ -190,7 +197,7 @@ export function SeaTideChart({ hours, nowIndex, showTide, labels = EN_LABELS, la
         <>
           <div className="mb-1 mt-3 flex items-center justify-between text-[11px] text-ink-dim tnum">
             <span className="font-medium text-ink-soft">{labels.tide}</span>
-            <span>{labels.range.replace("{x}", (dMax - dMin).toFixed(1))}</span>
+            <span dir="ltr">{labels.range.replace("{x}", one(dMax - dMin))}</span>
           </div>
           <div className="relative">
             <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-16 w-full" role="img" aria-label={labels.tide}>
