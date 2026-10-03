@@ -132,3 +132,38 @@ describe("compare key questions", () => {
     expect(leaks.slice(0, 5)).toEqual([]);
   });
 });
+
+describe("compare-qa — der Sieger je Frage ist der, den die Antwort nennt", () => {
+  // Das Siegerzeichen in der zugeklappten Zeile (CompareView) zeigt `winner`; der Satz darunter
+  // nennt einen Ort beim Namen. Zeigen die beiden auf verschiedene Staedte, widerspricht die
+  // Seite sich selbst — und zwar sichtbar, weil beides nebeneinander steht.
+  it("in jeder Sprache und fuer jede der fuenf Fragen", () => {
+    let checked = 0;
+    for (const lang of LANGS) {
+      const { items } = compareQaItems(dict(lang), BCP47[lang] ?? lang, "metric",
+        // Fuenf Groessen, fuenf klare Abstaende, kein Gleichstand: waermer A, trockener B,
+        // windstiller B, niedrigeres UV A, trockenere Luft B.
+        side("Aplace", { temp: 28, precip: 70, wind: 30, uv: 2, humidity: 85 }),
+        side("Bplace", { temp: 14, precip: 10, wind: 6, uv: 9, humidity: 40 }));
+      const expected = ["a", "b", "b", "a", "b"];
+      items.forEach((it, i) => {
+        expect(it.winner, `${lang} #${i}`).toBe(expected[i]);
+        const named = it.winner === "a" ? "Aplace" : "Bplace";
+        const other = it.winner === "a" ? "Bplace" : "Aplace";
+        expect(it.a, `${lang} #${i} nennt ${named}`).toContain(named);
+        // Und der Verlierer steht NICHT im Satz — sonst sagt die Zeile nichts aus.
+        expect(it.a, `${lang} #${i} nennt ${other} nicht`).not.toContain(other);
+        checked++;
+      });
+    }
+    expect(checked).toBe(LANGS.length * 5);
+  });
+
+  it("ein Gleichstand kuert niemanden", () => {
+    const { items, aWins, bWins } = compareQaItems(dict("en"), "en", "metric",
+      side("Aplace", { temp: 20, precip: 30, wind: 12, uv: 4, humidity: 60 }),
+      side("Bplace", { temp: 20.2, precip: 30.5, wind: 12.4, uv: 4.2, humidity: 61 }));
+    expect(items.map((i) => i.winner)).toEqual(["none", "none", "none", "none", "none"]);
+    expect([aWins, bWins]).toEqual([0, 0]);
+  });
+});

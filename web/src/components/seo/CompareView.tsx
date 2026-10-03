@@ -234,7 +234,7 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
   // `va/vb` (raw) + `lo/hi` (a sensible fixed scale per metric) drive a head-to-head
   // bar; `band` names the metric's own ladder, from which the bar takes its COLOUR and the
   // scale under the row its active step. Rows without va/vb (condition) render no bar.
-  type Row = { icon: LucideIcon; label: string; a: string; b: string; better: Better; aHot?: boolean; bHot?: boolean; va?: number; vb?: number; lo?: number; hi?: number; band?: CompareMetricKey };
+  type Row = { icon: LucideIcon; label: string; a: string; b: string; better: Better; aHot?: boolean; bHot?: boolean; va?: number; vb?: number; lo?: number; hi?: number; band?: CompareMetricKey; range?: { aLo: number; aHi: number; bLo: number; bHi: number } };
   // Die Schwellen für einen Gleichstand, je in der EINHEIT der Größe: ein halbes Grad, ein
   // Prozentpunkt Regenrisiko, ein km/h, ein Prozentpunkt Feuchte, ein halber UV-Index. Darunter
   // beschreibt der Unterschied die Rundung der Vorhersage, nicht das Wetter.
@@ -242,7 +242,7 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
   const rows: Row[] = [
     { icon: Thermometer, label: t("cmp.temperature"), a: tmp(a.temp), b: tmp(b.temp), better: bt("temp", a.temp, b.temp, 0.5), aHot: a.temp >= 33, bHot: b.temp >= 33, va: a.temp, vb: b.temp, lo: -15, hi: 45, band: "temp" },
     { icon: ThermometerSun, label: t("cmp.feelsLike"), a: tmp(a.apparent), b: tmp(b.apparent), better: bt("temp", a.apparent, b.apparent, 0.5), aHot: a.apparent >= 33, bHot: b.apparent >= 33, va: a.apparent, vb: b.apparent, lo: -15, hi: 45, band: "temp" },
-    { icon: Thermometer, label: t("cmp.highLow"), a: `${tmp(a.tempMax)} / ${tmp(a.tempMin)}`, b: `${tmp(b.tempMax)} / ${tmp(b.tempMin)}`, better: bt("temp", a.tempMax, b.tempMax, 0.5), aHot: a.tempMax >= 33, bHot: b.tempMax >= 33, va: a.tempMax, vb: b.tempMax, lo: -15, hi: 45, band: "temp" },
+    { icon: Thermometer, label: t("cmp.highLow"), a: `${tmp(a.tempMax)} / ${tmp(a.tempMin)}`, b: `${tmp(b.tempMax)} / ${tmp(b.tempMin)}`, better: bt("temp", a.tempMax, b.tempMax, 0.5), aHot: a.tempMax >= 33, bHot: b.tempMax >= 33, va: a.tempMax, vb: b.tempMax, lo: -15, hi: 45, band: "temp", range: { aLo: a.tempMin, aHi: a.tempMax, bLo: b.tempMin, bHi: b.tempMax } },
     { icon: CloudSun, label: t("cmp.condition"), a: localizedCondition(a.code, code), b: localizedCondition(b.code, code), better: skyBetter(a.code, b.code) },
     { icon: Umbrella, label: t("cmp.rain"), a: fmtPercent(round(a.precip), tag), b: fmtPercent(round(b.precip), tag), better: bt("rain", a.precip, b.precip, 1), va: a.precip, vb: b.precip, lo: 0, hi: 100, band: "rain" },
     { icon: Wind, label: t("m.wind"), a: `${fmtSpeed(a.wind, units, tag)} ${spd}`, b: `${fmtSpeed(b.wind, units, tag)} ${spd}`, better: bt("wind", a.wind, b.wind, 1), va: a.wind, vb: b.wind, lo: 0, hi: 50, band: "wind" },
@@ -311,7 +311,20 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
   const nm = (x: CompareSide) => localizedCity(x.name, code, x.countryCode);
   // Built by the shared builder so the FAQPage node the route emits lists exactly these answers.
   const qaSide = (x: CompareSide, label: string) => ({ label, temp: x.temp, precip: x.precip, wind: x.wind, uv: x.uv, humidity: x.humidity, score: x.score });
-  const { items: qa, aWins, bWins } = compareQaItems(t, tag, units, qaSide(a, nm(a)), qaSide(b, nm(b)));
+  const { items: qaRaw, aWins, bWins } = compareQaItems(t, tag, units, qaSide(a, nm(a)), qaSide(b, nm(b)));
+  // Der Sieger je Frage als Zeichen in der zugeklappten Zeile. Die Liste stand bis dahin ohne
+  // eine einzige Auskunft da — fuenf Fragen, fuenf Klicks; der ganze Satz steht weiterhin
+  // darunter und unveraendert im FAQPage-Markup.
+  const qa = qaRaw.map((it) => ({
+    ...it,
+    badge:
+      it.winner === "none" ? null : (
+        <span className="inline-flex items-center gap-1 rounded-full bg-veil px-2 py-0.5 text-[11px] font-medium text-ink-soft">
+          <Flag code={it.winner === "a" ? a.countryCode : b.countryCode} className="text-[10px]" />
+          <span className="max-w-24 truncate">{it.winner === "a" ? aName : bName}</span>
+        </span>
+      ),
+  }));
   // The recommendation says how the five measures SPLIT rather than repeating the comfort score
   // the verdict above and the first FAQ answer both already give. See compare-qa-i18n's header.
   const qaRecommend = tie
@@ -345,8 +358,10 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
   // ihre Felder einzeln vorzulesen sagte nichts.
   // Die Leiter steht UNTER ihrer eigenen Zahl, nicht als eigene Zeile: als dritte Zeile las sie
   // sich wie ein zweiter Balken und verdoppelte die Höhe der Tabelle.
-  const ladder = (r: { band?: CompareMetricKey }, v?: number) =>
-    r.band && v != null ? (
+  const ladder = (r: { band?: CompareMetricKey; range?: unknown }, v?: number) =>
+    // Die Spannenzeile bekommt keine: ihr Verlauf trägt die Bänder beider Endpunkte schon, eine
+    // Leiter darunter zeigte nur das des Höchstwerts und ließe den Tiefstwert ein zweites Mal weg.
+    r.band && v != null && !r.range ? (
       <BandScale className="!mt-1 w-full" colors={COMPARE_METRIC_BANDS[r.band].ramp} active={COMPARE_METRIC_BANDS[r.band].indexOf(v)} />
     ) : null;
   const partsAria = (s: CompareSide) => {
@@ -509,7 +524,48 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
                     <span style={valColor(r.aHot, r.better === "a") ? { color: valColor(r.aHot, r.better === "a") } : undefined}>{r.a}</span>
                     {ladder(r, r.va)}
                   </span>
-                  {hasBar ? (
+                  {r.range ? (
+                    /* Die Tagesspanne ist die EINE Zeile mit zwei Zahlen je Seite — und der Balken
+                       zeigte bis dahin nur den Höchstwert. Der Tiefstwert fiel still weg, obwohl
+                       er direkt daneben in der Zeile stand.
+
+                       Die Geometrie bleibt die der übrigen Zeilen: vom Mittelstrich nach außen,
+                       links die eine Stadt, rechts die andere — nur ist es hier eine STRECKE vom
+                       Tiefst- zum Höchstwert statt eines Balkens ab null. Der Abstand vom
+                       Mittelstrich ist wie überall der Wert, die Länge der Strecke die Spanne des
+                       Tages. Eine gemeinsame Achse wäre die genauere Grafik gewesen und hätte die
+                       Zuordnung gekostet: auf ihr sagt die Lage nicht mehr, welche Spur zu welcher
+                       Stadt gehört, und die Zeile hätte als einzige der Tabelle eine Legende
+                       gebraucht. Der Verlauf läuft vom Band des Tiefst- zum Band des Höchstwerts,
+                       ein Tag von 9 auf 16 Grad also von kühl nach mild. */
+                    <span className="relative h-2 flex-1 rounded-full bg-veil" aria-hidden="true">
+                      <span className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-white/15" />
+                      {([["a", r.range.aLo, r.range.aHi], ["b", r.range.bLo, r.range.bHi]] as const).map(([side, vlo, vhi]) => {
+                        const near = Math.min(frac(vlo), frac(vhi)) * 50;
+                        const len = Math.max(1.5, Math.abs(frac(vhi) - frac(vlo)) * 50);
+                        const col = metricBandColor("temp", vhi) ?? METRIC.dew;
+                        // Der Verlauf zeigt bei der linken Stadt nach außen, bei der rechten nach
+                        // innen — beide Male also vom kühlen zum warmen Ende.
+                        const ramp = `linear-gradient(${side === "a" ? 270 : 90}deg, ${metricBandColor("temp", vlo) ?? METRIC.dew}, ${col})`;
+                        return (
+                          <motion.span
+                            key={side}
+                            className="absolute top-1/2 h-1.5 -translate-y-1/2 rounded-full"
+                            style={{
+                              [side === "a" ? "insetInlineEnd" : "insetInlineStart"]: `calc(50% + ${near}%)`,
+                              background: ramp,
+                              opacity: emph(side),
+                              boxShadow: r.better === side ? `0 0 8px ${tint(col, 67)}` : "none",
+                            }}
+                            initial={reduce ? false : { width: 0 }}
+                            whileInView={{ width: `${len}%` }}
+                            viewport={{ once: true, margin: "-20px" }}
+                            transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1], delay: reduce ? 0 : 0.1 }}
+                          />
+                        );
+                      })}
+                    </span>
+                  ) : hasBar ? (
                     <span className="relative h-2 flex-1 rounded-full bg-veil" aria-hidden="true">
                       <span className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-white/15" />
                       {/* Bars grow out from the centre when the row scrolls into view, each in the

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { SUMMARY_ROW, SummaryChevron } from "@/components/ui/summary";
 import { PROSE_CAP } from "@/components/seo/ViewProse";
 
@@ -69,7 +70,12 @@ export function FaqList({
   lang = "en",
   heading,
 }: {
-  faqs: Array<{ q: string; a: string }>;
+  /** `badge` ist das einzige Zugestaendnis an die zugeklappte Form: ein kurzes Zeichen in der
+   *  Zeile, das die Antwort ANDEUTET, ohne sie zu wiederholen (auf der Vergleichsseite die
+   *  Flagge und der Name der Stadt, die diese Frage gewinnt). Fuenf Fragen ohne jede Auskunft
+   *  sind fuenf Klicks; fuenf Fragen mit Sieger sind eine Liste, die man ueberfliegt — und der
+   *  ganze Satz steht beim Klick weiterhin darunter, unveraendert und im FAQPage-Markup. */
+  faqs: Array<{ q: string; a: string; badge?: ReactNode }>;
   lang?: string;
   /** Override the section heading (e.g. a view-specific "Event weather — FAQ"). */
   heading?: string;
@@ -85,7 +91,8 @@ export function FaqList({
         {faqs.map((f, i) => (
           <details key={i} className="faq-item group py-1">
             <summary className={SUMMARY_ROW}>
-              <h3 className="text-sm font-medium text-ink">{f.q}</h3>
+              <h3 className="min-w-0 text-sm font-medium text-ink">{f.q}</h3>
+              {f.badge ? <span className="ms-auto shrink-0">{f.badge}</span> : null}
               <SummaryChevron />
             </summary>
             {/* DER 75-ZEICHEN-DECKEL GILT FUER JEDE ANTWORT — auch fuer die langen.
