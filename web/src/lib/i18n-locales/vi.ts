@@ -180,7 +180,7 @@ export const ui: Record<string, string> = {
  "cmp.summary": "So sánh thời tiết trực tiếp ở {a} và {b} ngay bây giờ.",
  "cmp.verdict": "{winner} có thời tiết tốt hơn ngay bây giờ — {sw}/100 so với {sl}/100.",
  "cmp.tie": "{a} và {b} gần như ngang nhau hôm nay — {sa}/100 so với {sb}/100.",
- "cmp.scoreNote": "Màu xanh đánh dấu giá trị thuận lợi hơn (ít mưa hơn, gió nhẹ hơn). Điểm số tổng hợp nhiệt độ dễ chịu, khả năng mưa thấp và bầu trời quang đãng.",
+ "cmp.scoreNote": "Màu xanh đánh dấu giá trị thuận lợi hơn. Điểm số tổng hợp nhiệt độ dễ chịu, khả năng mưa thấp và bầu trời quang đãng.",
  "cmp.unavailable": "So sánh trực tiếp tạm thời không khả dụng. Bạn có thể xem riêng từng thành phố:",
  "cmp.faqQ1": "Thời tiết ở {a} hay {b} tốt hơn?",
  "cmp.faqQ2": "Nhiệt độ ở {a} so với {b} là bao nhiêu?",

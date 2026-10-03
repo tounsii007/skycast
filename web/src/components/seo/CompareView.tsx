@@ -27,6 +27,9 @@ import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { localizedCondition } from "@/lib/weather-codes";
 import { slugify, countrySlugFromCode } from "@/lib/slug";
 import { ACCENTS, METRIC, tint } from "@/lib/colors";
+import { SCORE_PART_WEIGHTS, scoreVerdict, weatherScoreParts, type ScorePartKey } from "@/lib/seo/weather-score";
+import { COMPARE_METRIC_BANDS, metricBandColor, metricBetter, type CompareMetricKey } from "@/lib/seo/compare-metric-bands";
+import { BandScale } from "@/components/seo/BandScale";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 import { CityPicker } from "@/components/seo/CityPicker";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
@@ -71,6 +74,22 @@ const round = (n: number) => Math.round(n);
 const interp = (s: string, p: Record<string, string>, lang?: string) =>
   lang === "fr" ? frInterpolate(s, p, false) : s.replace(/\{(\w+)\}/g, (_, k) => p[k] ?? "");
 const scoreColorOf = (s: number) => (s >= 80 ? ACCENTS.good : s >= 65 ? ACCENTS.mod : s >= 50 ? ACCENTS.warn : ACCENTS.bad);
+// Die Reihenfolge der Teile in der Schiene — schwerstes Gewicht zuerst, damit die Schiene von
+// links nach rechts an Bedeutung verliert statt zu springen.
+const SCORE_PART_ORDER: readonly ScorePartKey[] = ["temp", "dry", "sky"] as const;
+// Die Kategoriefarben, die die Tabelle unten für dieselben drei Größen schon verwendet.
+const PART_COLOR: Record<ScorePartKey, string> = { temp: METRIC.temp, dry: METRIC.precip, sky: ACCENTS.mod };
+const PART_ICON: Record<ScorePartKey, LucideIcon> = { temp: Thermometer, dry: Umbrella, sky: CloudSun };
+const verdictOf = (s: number) => scoreVerdict(s);
+// Die Wetterlage war die eine Zeile ohne Urteil: zwei Wörter und ein „vs" dazwischen, und ein
+// Leser musste selbst wissen, dass „teils bewölkt" heller ist als „bewölkt". Die Rangfolge
+// steht längst in der Rechnung, die den Gesamtwert bildet — dieselbe Himmelsleiter, hier nur
+// einmal ausgelesen statt ein zweites Mal geschnitten.
+const skyOf = (code: number) => weatherScoreParts({ tempMax: 24, precipProbMax: 0, weatherCode: code }).sky;
+const skyBetter = (ca: number, cb: number): Better => {
+  const [sa, sb] = [skyOf(ca), skyOf(cb)];
+  return sa === sb ? "none" : sa > sb ? "a" : "b";
+};
 
 type Better = "a" | "b" | "none";
 
@@ -208,21 +227,27 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
   const aLabel = a.context ? `${aName}, ${localizedCity(a.context, code, a.countryCode)}` : aName;
   const bLabel = b.context ? `${bName}, ${localizedCity(b.context, code, b.countryCode)}` : bName;
 
-  const cmp = (x: number, y: number): Better => (Math.abs(x - y) < 0.5 ? "none" : x < y ? "a" : "b"); // lower is better (rain/wind)
   const tmp = (n: number) => fmtTemp(n, units, true, tag);
   // `va/vb` (raw) + `lo/hi` (a sensible fixed scale per metric) drive a head-to-head
   // bar; `color` is the metric's category accent. Rows without va/vb (condition)
   // render no bar.
-  type Row = { icon: LucideIcon; label: string; a: string; b: string; better: Better; aHot?: boolean; bHot?: boolean; va?: number; vb?: number; lo?: number; hi?: number; color?: string };
+  // `va/vb` (raw) + `lo/hi` (a sensible fixed scale per metric) drive a head-to-head
+  // bar; `band` names the metric's own ladder, from which the bar takes its COLOUR and the
+  // scale under the row its active step. Rows without va/vb (condition) render no bar.
+  type Row = { icon: LucideIcon; label: string; a: string; b: string; better: Better; aHot?: boolean; bHot?: boolean; va?: number; vb?: number; lo?: number; hi?: number; band?: CompareMetricKey };
+  // Die Schwellen für einen Gleichstand, je in der EINHEIT der Größe: ein halbes Grad, ein
+  // Prozentpunkt Regenrisiko, ein km/h, ein Prozentpunkt Feuchte, ein halber UV-Index. Darunter
+  // beschreibt der Unterschied die Rundung der Vorhersage, nicht das Wetter.
+  const bt = (k: CompareMetricKey, x: number, y: number, eps: number): Better => metricBetter(k, x, y, eps);
   const rows: Row[] = [
-    { icon: Thermometer, label: t("cmp.temperature"), a: tmp(a.temp), b: tmp(b.temp), better: "none", aHot: a.temp >= 33, bHot: b.temp >= 33, va: a.temp, vb: b.temp, lo: -15, hi: 45, color: METRIC.temp },
-    { icon: ThermometerSun, label: t("cmp.feelsLike"), a: tmp(a.apparent), b: tmp(b.apparent), better: "none", aHot: a.apparent >= 33, bHot: b.apparent >= 33, va: a.apparent, vb: b.apparent, lo: -15, hi: 45, color: METRIC.temp },
-    { icon: Thermometer, label: t("cmp.highLow"), a: `${tmp(a.tempMax)} / ${tmp(a.tempMin)}`, b: `${tmp(b.tempMax)} / ${tmp(b.tempMin)}`, better: "none", aHot: a.tempMax >= 33, bHot: b.tempMax >= 33, va: a.tempMax, vb: b.tempMax, lo: -15, hi: 45, color: METRIC.temp },
-    { icon: CloudSun, label: t("cmp.condition"), a: localizedCondition(a.code, code), b: localizedCondition(b.code, code), better: "none" },
-    { icon: Umbrella, label: t("cmp.rain"), a: fmtPercent(round(a.precip), tag), b: fmtPercent(round(b.precip), tag), better: cmp(a.precip, b.precip), va: a.precip, vb: b.precip, lo: 0, hi: 100, color: METRIC.precip },
-    { icon: Wind, label: t("m.wind"), a: `${fmtSpeed(a.wind, units, tag)} ${spd}`, b: `${fmtSpeed(b.wind, units, tag)} ${spd}`, better: cmp(a.wind, b.wind), va: a.wind, vb: b.wind, lo: 0, hi: 50, color: METRIC.wind },
-    { icon: Droplets, label: t("m.humidity"), a: fmtPercent(round(a.humidity), tag), b: fmtPercent(round(b.humidity), tag), better: "none", va: a.humidity, vb: b.humidity, lo: 0, hi: 100, color: METRIC.humidity },
-    { icon: SunMedium, label: t("m.uvIndex"), a: fmtNum(round(a.uv), tag), b: fmtNum(round(b.uv), tag), better: "none", va: a.uv, vb: b.uv, lo: 0, hi: 11, color: METRIC.uv },
+    { icon: Thermometer, label: t("cmp.temperature"), a: tmp(a.temp), b: tmp(b.temp), better: bt("temp", a.temp, b.temp, 0.5), aHot: a.temp >= 33, bHot: b.temp >= 33, va: a.temp, vb: b.temp, lo: -15, hi: 45, band: "temp" },
+    { icon: ThermometerSun, label: t("cmp.feelsLike"), a: tmp(a.apparent), b: tmp(b.apparent), better: bt("temp", a.apparent, b.apparent, 0.5), aHot: a.apparent >= 33, bHot: b.apparent >= 33, va: a.apparent, vb: b.apparent, lo: -15, hi: 45, band: "temp" },
+    { icon: Thermometer, label: t("cmp.highLow"), a: `${tmp(a.tempMax)} / ${tmp(a.tempMin)}`, b: `${tmp(b.tempMax)} / ${tmp(b.tempMin)}`, better: bt("temp", a.tempMax, b.tempMax, 0.5), aHot: a.tempMax >= 33, bHot: b.tempMax >= 33, va: a.tempMax, vb: b.tempMax, lo: -15, hi: 45, band: "temp" },
+    { icon: CloudSun, label: t("cmp.condition"), a: localizedCondition(a.code, code), b: localizedCondition(b.code, code), better: skyBetter(a.code, b.code) },
+    { icon: Umbrella, label: t("cmp.rain"), a: fmtPercent(round(a.precip), tag), b: fmtPercent(round(b.precip), tag), better: bt("rain", a.precip, b.precip, 1), va: a.precip, vb: b.precip, lo: 0, hi: 100, band: "rain" },
+    { icon: Wind, label: t("m.wind"), a: `${fmtSpeed(a.wind, units, tag)} ${spd}`, b: `${fmtSpeed(b.wind, units, tag)} ${spd}`, better: bt("wind", a.wind, b.wind, 1), va: a.wind, vb: b.wind, lo: 0, hi: 50, band: "wind" },
+    { icon: Droplets, label: t("m.humidity"), a: fmtPercent(round(a.humidity), tag), b: fmtPercent(round(b.humidity), tag), better: bt("humidity", a.humidity, b.humidity, 1), va: a.humidity, vb: b.humidity, lo: 0, hi: 100, band: "humidity" },
+    { icon: SunMedium, label: t("m.uvIndex"), a: fmtNum(round(a.uv), tag), b: fmtNum(round(b.uv), tag), better: bt("uv", a.uv, b.uv, 0.5), va: a.uv, vb: b.uv, lo: 0, hi: 11, band: "uv" },
   ];
 
   const tie = Math.abs(a.score - b.score) < 4;
@@ -312,6 +337,23 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
   const monthLabel = (m: number, style: "short" | "long") => monthName(tag, m, style);
   const monthScore = (t: number, p: number) => t - p / 15; // warm + dry = better beach month
 
+  // Die drei Teile des Werts — Beschriftung aus dem vorhandenen Vokabular der Seite, keine neue
+  // Zeichenkette: die Tabelle darunter nennt dieselben drei Größen genauso.
+  const PART_LABEL: Record<ScorePartKey, string> = { temp: t("cmp.temperature"), dry: t("cmp.rain"), sky: t("cmp.condition") };
+  const briefOf = (s: CompareSide) => ({ tempMax: s.tempMax, precipProbMax: s.precip, weatherCode: s.code });
+  // Vorlesetext der Schiene: die drei Teilwerte als Zahlen. Die Schiene selbst ist eine Grafik,
+  // ihre Felder einzeln vorzulesen sagte nichts.
+  // Die Leiter steht UNTER ihrer eigenen Zahl, nicht als eigene Zeile: als dritte Zeile las sie
+  // sich wie ein zweiter Balken und verdoppelte die Höhe der Tabelle.
+  const ladder = (r: { band?: CompareMetricKey }, v?: number) =>
+    r.band && v != null ? (
+      <BandScale className="!mt-1 w-full" colors={COMPARE_METRIC_BANDS[r.band].ramp} active={COMPARE_METRIC_BANDS[r.band].indexOf(v)} />
+    ) : null;
+  const partsAria = (s: CompareSide) => {
+    const p = weatherScoreParts(briefOf(s));
+    return SCORE_PART_ORDER.map((k) => `${PART_LABEL[k]} ${fmtNum(Math.round(p[k]), tag)}`).join(" · ");
+  };
+
   const head = (side: CompareSide, label: string, isWinner: boolean, onPick: (p: GeoPlace) => void) => {
     const col = scoreColorOf(side.score);
     return (
@@ -342,7 +384,37 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
             <RingGauge value={side.score} max={100} color={col} size={72} />
             <span className="absolute text-xl font-bold tnum" style={{ color: col }}>{fmtNum(side.score, tag)}</span>
           </span>
-          <span className="mt-1 text-[10px] text-ink-dim">/100</span>
+          {/* Das Urteilswort statt „/100". Die blanke Ziffer war keine Auskunft: wer nicht weiß,
+              dass 80 die Schwelle für „ausgezeichnet" ist, liest aus 58 nichts heraus. Das
+              Vokabular ist das der ganzen App (score.excellent … score.poor), die Bänder sind
+              Zahl für Zahl dieselben wie auf der Reisewetter-Seite — siehe seo/weather-score. */}
+          <span className="mt-1 text-[11px] font-semibold leading-tight" style={{ color: col }}>{t(verdictOf(side.score).labelKey)}</span>
+          <span className="text-[10px] text-ink-dim">/100</span>
+        </div>
+        {/* Woraus die Zahl besteht. Drei Abschnitte, jeder so BREIT wie sein Gewicht (45/35/20)
+            und so weit gefüllt wie sein Teilwert — die gefüllte Fläche ist damit unmittelbar der
+            Beitrag zur Zahl darüber. Drei gleich lange Balken hätten drei Größen, die
+            unterschiedlich viel zählen, als gleichwertig gezeigt. */}
+        <div className="mt-2.5 flex h-1.5 w-full gap-0.5" aria-label={partsAria(side)} role="img">
+          {SCORE_PART_ORDER.map((k) => (
+            <span key={k} className="relative h-full overflow-hidden rounded-full" style={{ flexGrow: SCORE_PART_WEIGHTS[k], background: tint(PART_COLOR[k], 14) }}>
+              <span className="absolute inset-y-0 start-0 rounded-full" style={{ width: `${weatherScoreParts(briefOf(side))[k]}%`, background: PART_COLOR[k] }} />
+            </span>
+          ))}
+        </div>
+        {/* Symbole statt Wörter unter der Schiene. Die Namen standen hier als Text und waren auf
+            375 px abgeschnitten — „Rain cha…", „Con…" sagen nichts. Dieselben drei Symbole
+            beschriften zwei Karten weiter unten dieselben drei Größen, mit ausgeschriebenem
+            Namen daneben; die Zuordnung wird also auf derselben Seite gelehrt. */}
+        <div className="mt-1 flex w-full gap-0.5" aria-hidden="true">
+          {SCORE_PART_ORDER.map((k) => {
+            const Icon = PART_ICON[k];
+            return (
+              <span key={k} className="grid min-w-0 place-items-center" style={{ flexGrow: SCORE_PART_WEIGHTS[k], flexBasis: 0 }} title={PART_LABEL[k]}>
+                <Icon className="size-3 text-ink-dim" />
+              </span>
+            );
+          })}
         </div>
       </div>
     );
@@ -406,6 +478,17 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
             const span = r.hi != null && r.lo != null ? r.hi - r.lo : 1;
             const frac = (v: number) => Math.max(0.03, Math.min(1, (v - (r.lo ?? 0)) / (span || 1)));
             const hasBar = r.va != null && r.vb != null;
+            // Die Farbe kommt jetzt aus dem Band des jeweiligen WERTS, nicht aus einer festen
+            // Kategoriefarbe der Zeile: 14 °C und 31 °C sind nicht dieselbe Auskunft und waren
+            // bis dahin derselbe Orangeton. Fällt der Wert aus jeder Leiter (keine Messung),
+            // bleibt die neutrale Tönung.
+            const colA = r.band && r.va != null ? metricBandColor(r.band, r.va) ?? METRIC.dew : METRIC.dew;
+            const colB = r.band && r.vb != null ? metricBandColor(r.band, r.vb) ?? METRIC.dew : METRIC.dew;
+            // Und die BETONUNG folgt der Gunst, nicht der Größe. Vorher trug der höhere Wert die
+            // volle Farbe samt Schein — bei „Regenrisiko 55 % gegen 10 %" also die nasse Seite,
+            // während die Zahl daneben die trockene grün markierte. Zwei Signale, die in
+            // entgegengesetzte Richtungen zeigten.
+            const emph = (side: "a" | "b") => (r.better === "none" ? 0.85 : r.better === side ? 1 : 0.32);
             const valCls = (hot?: boolean, win?: boolean) => `${hasBar ? "w-[4.25rem] shrink-0" : "flex-1 min-w-0 truncate"} text-sm tnum ${hot ? "weathervio-alarm font-semibold" : win ? "font-semibold" : "text-ink-soft"}`;
             const valColor = (hot?: boolean, win?: boolean) => (hot ? ACCENTS.bad : win ? ACCENTS.good : undefined);
             return (
@@ -422,16 +505,18 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
                   {r.label}
                 </div>
                 <div className="flex items-center gap-2.5">
-                  <span className={`${valCls(r.aHot, r.better === "a")} text-end`} style={valColor(r.aHot, r.better === "a") ? { color: valColor(r.aHot, r.better === "a") } : undefined}>{r.a}</span>
+                  <span className={`${valCls(r.aHot, r.better === "a")} flex flex-col items-end`}>
+                    <span style={valColor(r.aHot, r.better === "a") ? { color: valColor(r.aHot, r.better === "a") } : undefined}>{r.a}</span>
+                    {ladder(r, r.va)}
+                  </span>
                   {hasBar ? (
                     <span className="relative h-2 flex-1 rounded-full bg-veil" aria-hidden="true">
                       <span className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-white/15" />
-                      {/* Bars grow out from the centre when the row scrolls into view. The
-                          side with the HIGHER value gets the full, glowing colour; the
-                          lower side is muted — so the difference reads at a glance. */}
+                      {/* Bars grow out from the centre when the row scrolls into view, each in the
+                          colour of ITS OWN band; the more favourable side is the solid one. */}
                       <motion.span
                         className="absolute end-1/2 top-1/2 h-1.5 -translate-y-1/2 rounded-s-full"
-                        style={{ background: r.color, opacity: r.va! >= r.vb! ? 1 : 0.3, boxShadow: r.va! > r.vb! ? `0 0 8px ${tint(r.color ?? "transparent", 67)}` : "none" }}
+                        style={{ background: colA, opacity: emph("a"), boxShadow: r.better === "a" ? `0 0 8px ${tint(colA, 67)}` : "none" }}
                         initial={reduce ? false : { width: 0 }}
                         whileInView={{ width: `${frac(r.va!) * 50}%` }}
                         viewport={{ once: true, margin: "-20px" }}
@@ -439,7 +524,7 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
                       />
                       <motion.span
                         className="absolute start-1/2 top-1/2 h-1.5 -translate-y-1/2 rounded-e-full"
-                        style={{ background: r.color, opacity: r.vb! >= r.va! ? 1 : 0.3, boxShadow: r.vb! > r.va! ? `0 0 8px ${tint(r.color ?? "transparent", 67)}` : "none" }}
+                        style={{ background: colB, opacity: emph("b"), boxShadow: r.better === "b" ? `0 0 8px ${tint(colB, 67)}` : "none" }}
                         initial={reduce ? false : { width: 0 }}
                         whileInView={{ width: `${frac(r.vb!) * 50}%` }}
                         viewport={{ once: true, margin: "-20px" }}
@@ -449,7 +534,10 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
                   ) : (
                     <span className="shrink-0 px-2 text-[11px] font-medium text-ink-dim">vs</span>
                   )}
-                  <span className={valCls(r.bHot, r.better === "b")} style={valColor(r.bHot, r.better === "b") ? { color: valColor(r.bHot, r.better === "b") } : undefined}>{r.b}</span>
+                  <span className={`${valCls(r.bHot, r.better === "b")} flex flex-col items-start`}>
+                    <span style={valColor(r.bHot, r.better === "b") ? { color: valColor(r.bHot, r.better === "b") } : undefined}>{r.b}</span>
+                    {ladder(r, r.vb)}
+                  </span>
                 </div>
               </motion.div>
             );

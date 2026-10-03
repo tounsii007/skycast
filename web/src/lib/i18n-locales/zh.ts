@@ -180,7 +180,7 @@ export const ui: Record<string, string> = {
  "cmp.summary": "对比 {a} 与 {b} 当前的实时天气。",
  "cmp.verdict": "{winner} 目前天气更好——{sw}/100 对 {sl}/100。",
  "cmp.tie": "{a} 与 {b} 今天几乎不相上下——{sa}/100 对 {sb}/100。",
- "cmp.scoreNote": "绿色标注更有利的数值（雨更少、风更轻）。评分综合了舒适气温、低降雨概率和晴朗天空。",
+ "cmp.scoreNote": "绿色标注更有利的数值。评分综合了舒适气温、低降雨概率和晴朗天空。",
  "cmp.unavailable": "实时对比暂时不可用。请分别查看各城市：",
  "cmp.faqQ1": "{a} 与 {b}，哪里天气更好？",
  "cmp.faqQ2": "{a} 与 {b} 的气温分别是多少？",
