@@ -77,3 +77,21 @@ describe("compare-showcase — die kuratierte Hub-Liste", () => {
     expect(missing).toEqual([]);
   }, 60_000);
 });
+
+describe("compare-showcase — das vorgefuehrte Paar", () => {
+  it("wandert ueber die GANZE Liste, nicht ueber einen Ausschnitt", async () => {
+    const { featuredHubPair } = await import("./compare-showcase");
+    const seen = new Set<string>();
+    for (let seed = 0; seed < ALL_COMPARE_PAIRS.length * 3; seed++) seen.add(featuredHubPair(seed)!.slug);
+    expect(seen.size).toBe(ALL_COMPARE_PAIRS.length);
+  });
+
+  it("ist innerhalb eines ISR-Fensters stabil und haelt sich an die Liste", async () => {
+    const { featuredHubPair } = await import("./compare-showcase");
+    expect(featuredHubPair(7)!.slug).toBe(featuredHubPair(7)!.slug);
+    expect(featuredHubPair(7 + ALL_COMPARE_PAIRS.length)!.slug).toBe(featuredHubPair(7)!.slug);
+    // Eine Uhr, die vor 1970 steht, oder ein Bucket als Gleitkommazahl darf keinen
+    // undefined-Zugriff ergeben — der Hub rendert sonst eine Karte ohne Paar.
+    for (const seed of [-1, -999, 0.5, 1e9 + 0.7]) expect(featuredHubPair(seed)).toBeTruthy();
+  });
+});

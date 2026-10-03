@@ -106,3 +106,18 @@ export const ALL_COMPARE_PAIRS: CmpPair[] = COMPARE_GROUPS.flatMap((g) => g.pair
  * Jeder Verweis auf ein Hub-Paar geht durch diese Funktion.
  */
 export const hubPairSlug = (p: CmpPair): string => SHOWCASE_CANONICAL[p.slug] ?? p.slug;
+
+/**
+ * Welches Paar der Hub gerade vorfuehrt.
+ *
+ * `seed` ist das ISR-Fenster, nicht der Zufall: innerhalb eines Fensters zeigen alle Abrufe
+ * dasselbe Paar (der Crawler sieht, was der Leser sieht), ueber den Tag wandert es durch die
+ * ganze Liste. Eine eigene Funktion, weil die naheliegende Alternative — eine feste Stelle in
+ * einer festen Liste — auf derselben Seite schon einmal dazu gefuehrt hat, dass jeder Besucher
+ * dieselbe Stadt bekam (der „Meine Stadt vergleichen"-Knopf, bis v1.36.53).
+ */
+export function featuredHubPair(seed: number): CmpPair | null {
+  if (!ALL_COMPARE_PAIRS.length) return null;
+  const i = ((Math.trunc(seed) % ALL_COMPARE_PAIRS.length) + ALL_COMPARE_PAIRS.length) % ALL_COMPARE_PAIRS.length;
+  return ALL_COMPARE_PAIRS[i];
+}

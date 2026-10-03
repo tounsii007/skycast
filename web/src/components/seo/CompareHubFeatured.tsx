@@ -24,7 +24,7 @@ import { parseComparePair } from "@/components/seo/CompareDetailView";
 import { localizedCity } from "@/lib/place-i18n";
 import { localizedCondition } from "@/lib/weather-codes";
 import { weatherScore, scoreVerdict, scoreMargin } from "@/lib/seo/weather-score";
-import { ALL_COMPARE_PAIRS } from "@/lib/seo/compare-showcase";
+import { featuredHubPair, hubPairSlug } from "@/lib/seo/compare-showcase";
 import { isrRotationSeed } from "@/lib/seo/compare-pairs";
 import { localePath } from "@/lib/seo-url";
 import { tstr } from "@/lib/i18n-server";
@@ -33,9 +33,8 @@ import { BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 import { Flag } from "@/components/ui/Flag";
 
 export async function CompareHubFeatured({ lang }: { lang: PageLang }) {
-  const pairs = ALL_COMPARE_PAIRS;
-  if (!pairs.length) return null;
-  const pick = pairs[isrRotationSeed() % pairs.length];
+  const pick = featuredHubPair(isrRotationSeed());
+  if (!pick) return null;
 
   // DERSELBE Auflöser wie die Zielseite, nicht ein zweiter: `parseComparePair` kennt die
   // länderbezogene Tokenform, die kuratierten Ziele und die Stadtstaaten, und es lehnt genau
@@ -43,7 +42,7 @@ export async function CompareHubFeatured({ lang }: { lang: PageLang }) {
   // für ein Paar bauen, dessen Verweis ins Leere führt.
   let pair, briefs;
   try {
-    pair = await parseComparePair(pick.slug);
+    pair = await parseComparePair(hubPairSlug(pick));
     if (!pair) return null;
     briefs = await getBriefsDirect([{ lat: pair[0].lat, lon: pair[0].lon }, { lat: pair[1].lat, lon: pair[1].lon }]);
   } catch {
@@ -63,7 +62,7 @@ export async function CompareHubFeatured({ lang }: { lang: PageLang }) {
 
   return (
     <Link
-      href={localePath(`/weather-compare/${pick.slug}`, lang)}
+      href={localePath(`/weather-compare/${hubPairSlug(pick)}`, lang)}
       className="group block rounded-3xl glass p-5 outline-none transition hover:bg-veil focus-visible:ring-2 focus-visible:ring-brand/60"
       aria-label={`${sides[0].name} vs ${sides[1].name}`}
     >
