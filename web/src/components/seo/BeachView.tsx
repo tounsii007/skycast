@@ -9,7 +9,8 @@ import { getMarineDirect, getMarineHourly } from "@/lib/forecast-server";
 import { getForecastCached, timezoneForCoords } from "@/lib/seo/air-cached";
 import { hasForecastData } from "@/lib/seo/data-quality";
 import { conditionLabel, inlineCondition, weatherInfo } from "@/lib/weather-codes";
-import { compassRose, lengthUnit, speedUnit, uvBand } from "@/lib/units";
+import { UV_COLORS, compassRose, lengthUnit, speedUnit, uvBand } from "@/lib/units";
+import { uvBandIndexOf } from "@/lib/weather/uv-scale";
 import { ACCENTS, tint } from "@/lib/colors";
 import { hotStyle } from "@/lib/hot";
 import { SITE_URL } from "@/lib/site";
@@ -37,8 +38,9 @@ import { DestinationSuggestions } from "@/components/seo/DestinationSuggestions"
 import { InfoTip } from "@/components/ui/InfoTip";
 import { BeachScene } from "@/components/seo/BeachScene";
 import { SeaTideChart, type SeaTideHour } from "@/components/seo/SeaTideChart";
-import { seaComfortOf, type SeaComfortKey } from "@/lib/seo/sea-comfort";
-import { BEACH_PART_WEIGHTS, BEACH_VERDICT_HERO_COLOR, beachScoreParts, beachVerdict, comfortBand, showsLimiting } from "@/lib/seo/beach-score";
+import { SEA_COMFORT_ORDER, SEA_COMFORT_RAMP, seaComfortOf } from "@/lib/seo/sea-comfort";
+import { BandScale } from "@/components/seo/BandScale";
+import { BEACH_PART_WEIGHTS, BEACH_VERDICT_HERO_COLOR, SEA_STATE_RAMP, WAVE_CUTS, WIND_CUTS, bandIndexOf, beachScoreParts, beachVerdict, comfortBand, showsLimiting } from "@/lib/seo/beach-score";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 import { AdInArticle, AdBanner, AdMobileBanner } from "@/components/ads";
@@ -56,14 +58,6 @@ const minsOfDay = (iso?: string) => { const t = hhmm(iso); if (t === "—") retu
 // Vorher standen hier eigene Schnitte (80/60/40) neben den Schnitten des Hausvokabulars
 // (80/65/50/35) — dieselbe Zahl bekam also je nach Stelle eine andere Farbe als Bedeutung.
 const scoreColor = (s: number) => beachVerdict(s).color;
-// Die vier Wasserstufen als Farben. Kalt ist bewusst die Kaelte-Farbe und nicht "schlecht":
-// Kaltwasserschwimmen ist kein Mangel, sondern eine andere Absicht.
-const SEA_BAND_COLOR: Record<SeaComfortKey, string> = {
-  cold: "var(--color-cold)",
-  bracing: ACCENTS.info,
-  pleasant: ACCENTS.good,
-  warm: ACCENTS.hot,
-};
 
 /** Rough warm-beach window from latitude: tropics (|lat|<23.5) are year-round; temperate zones
  *  peak in their hemisphere's summer; high latitudes (|lat|>55) get a short mid-summer window.
@@ -158,12 +152,53 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
   const heroCol = BEACH_VERDICT_HERO_COLOR[verdict.key];
   const verdictWord = t(`verdict.${verdict.key}`);
 
-  const stats: Array<{ label: string; value: string; icon: React.ReactNode; accent?: string; tip?: string }> = [
-    { label: t("seaTemperature"), value: water != null ? `${round(water)} °C` : "—", icon: <Waves className="size-3.5" aria-hidden="true" />, accent: "var(--color-cold)", tip: t("tipSea") },
+  // Die Einstufung des Wassers in Worten — sie stand bisher als Chip in der Gezeitenkarte,
+  // also drei Karten entfernt von der Zahl, auf die sie sich bezieht.
+  const seaBandKey = seaComfortOf(water);
+
+  // ── Die Kacheln ──────────────────────────────────────────────────────────────────────────
+  // Vier der acht tragen jetzt eine Leiter unter dem Wert: Wasser, UV, Wellen und Wind haben
+  // Stufen, in denen eine Zahl liegen kann. Luftfeuchte, Sonnenauf- und -untergang haben keine
+  // — die bleiben bewusst ruhig. Genau DAS ist die Rangordnung, die der Karte vorher fehlte:
+  // alle acht sahen gleich wichtig aus, obwohl „93 %" eine Randnotiz ist und „UV 8" ein Grund,
+  // mittags in den Schatten zu gehen.
+  type Stat = { label: string; value: string; icon: React.ReactNode; accent?: string; tip?: string; band?: string; scale?: { colors: readonly string[]; active: number | null } };
+  const stats: Stat[] = [
+    {
+      label: t("seaTemperature"),
+      value: water != null ? `${round(water)} °C` : "—",
+      icon: <Waves className="size-3.5" aria-hidden="true" />,
+      accent: "var(--color-cold)",
+      tip: t("tipSea"),
+      band: seaBandKey ? t(`sea.${seaBandKey}`) : undefined,
+      scale: { colors: SEA_COMFORT_RAMP, active: seaBandKey ? SEA_COMFORT_ORDER.indexOf(seaBandKey) : null },
+    },
     { label: t("feelsLike"), value: `${round(c.apparentTemperature)} °C`, icon: <Thermometer className="size-3.5" aria-hidden="true" />, accent: ACCENTS.hot, tip: t("tipFeels") },
-    { label: t("uvIndex"), value: `${round(uvMax)} · ${uv.label}`, icon: <Sun className="size-3.5" aria-hidden="true" />, accent: uv.color, tip: t("tipUv") },
-    { label: t("waves"), value: marine?.waveHeight != null ? `${marine.waveHeight.toFixed(1)} ${lengthUnit(lang)}${marine.wavePeriod != null ? ` · ${round(marine.wavePeriod)}s` : ""}` : "—", icon: <Waves className="size-3.5" aria-hidden="true" />, accent: "var(--color-cold)", tip: t("tipWaves") },
-    { label: t("wind"), value: `${round(c.windSpeed)} ${speedUnit("metric", lang)} ${compass(c.windDirection, lang)}`, icon: <Wind className="size-3.5" aria-hidden="true" />, accent: ACCENTS.teal, tip: t("tipWind") },
+    {
+      label: t("uvIndex"),
+      value: `${round(uvMax)}`,
+      icon: <Sun className="size-3.5" aria-hidden="true" />,
+      accent: uv.color,
+      tip: t("tipUv"),
+      band: uv.label,
+      scale: { colors: UV_COLORS, active: uvBandIndexOf(uvMax, 0) },
+    },
+    {
+      label: t("waves"),
+      value: marine?.waveHeight != null ? `${marine.waveHeight.toFixed(1)} ${lengthUnit(lang)}${marine.wavePeriod != null ? ` · ${round(marine.wavePeriod)}s` : ""}` : "—",
+      icon: <Waves className="size-3.5" aria-hidden="true" />,
+      accent: "var(--color-cold)",
+      tip: t("tipWaves"),
+      scale: { colors: SEA_STATE_RAMP, active: bandIndexOf(marine?.waveHeight ?? null, WAVE_CUTS) },
+    },
+    {
+      label: t("wind"),
+      value: `${round(c.windSpeed)} ${speedUnit("metric", lang)} ${compass(c.windDirection, lang)}`,
+      icon: <Wind className="size-3.5" aria-hidden="true" />,
+      accent: ACCENTS.teal,
+      tip: t("tipWind"),
+      scale: { colors: SEA_STATE_RAMP, active: bandIndexOf(c.windSpeed, WIND_CUTS) },
+    },
     { label: t("humidity"), value: `${round(c.humidity)}%`, icon: <Droplets className="size-3.5" aria-hidden="true" />, accent: ACCENTS.info },
     { label: t("sunrise"), value: hhmm(day0?.sunrise), icon: <Sunrise className="size-3.5" aria-hidden="true" />, accent: ACCENTS.mod },
     { label: t("sunset"), value: hhmm(day0?.sunset), icon: <Sunset className="size-3.5" aria-hidden="true" />, accent: ACCENTS.warn },
@@ -188,12 +223,8 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
   }
   const hasSeaSeries = seaHours.some((h) => h.seaTemp != null);
   // ── Was die Wassertemperatur bedeutet ─────────────────────────────────────────────────
-  // Die Seite rechnete das Wasser in ihren 0-100-Wert ein und druckte die Zahl in eine Kachel -
-  // sagte aber nie das eine, weswegen man herkommt. "21 Grad" ist eine Tatsache; ob das ein
-  // angenehmer Nachmittag im Wasser ist oder zwei Minuten Zaehneklappern, ist die Frage. Und
-  // ein Wert von 68 antwortet auch nicht darauf: er mischt Wasser, Luft, Sonne und Wellen und
-  // laesst sich deshalb nicht als Aussage ueber das Wasser zurueckliefern.
-  const seaBand = seaComfortOf(water);
+  // (Die Einstufung des Wassers steht jetzt in der Kachel neben der Zahl, auf die sie sich
+  // bezieht — siehe `seaBandKey` oben. Hier stand sie als Chip, drei Karten weiter unten.)
   // Die beiden Kurven vorgelesen. Bei der Wassertemperatur stand bisher nur die Spanne als Text
   // (tMin-tMax), der Verlauf gar nicht; die Gezeiten nennen ihre Hoch- und Tiefpunkte unter dem
   // Diagramm, aber nicht den Weg dazwischen. Gelesen wird jede dritte Stunde - bei 24 Stunden
@@ -311,7 +342,11 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
             <div>
               <h1 data-speakable className="text-2xl font-bold tracking-tight text-white drop-shadow-md text-balance hyphens-auto break-words sm:text-3xl">{t("h1", { name })}</h1>
               <div data-speakable className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-white/95 drop-shadow tnum">
-                <span className="inline-flex items-center gap-1"><Thermometer className="size-4" aria-hidden="true" />{round(c.temperature)} °C</span>
+                {/* Die beiden reinen Messwerte mit `dir="ltr"` — Zahl und Einheit gehoeren
+                    zusammen und stehen in jeder Sprache in dieser Reihenfolge. Die Wasserangabe
+                    dazwischen NICHT: die ist ein uebersetzter Satzbaustein („{water} °C Wasser"),
+                    und eine LTR-Grundrichtung wuerde ihr arabisches Wort verschieben. */}
+                <span dir="ltr" className="inline-flex items-center gap-1"><Thermometer className="size-4" aria-hidden="true" />{round(c.temperature)} °C</span>
                 {water != null && <span className="inline-flex items-center gap-1"><Waves className="size-4" aria-hidden="true" />{t("heroSea", { water: round(water) })}</span>}
                 <span className="inline-flex items-center gap-1"><Sun className="size-4" aria-hidden="true" />UV {round(uvMax)}</span>
                 {/* Ohne fuehrenden Trennpunkt. Die Zeile bricht bei 390 px um, und der Punkt
@@ -339,8 +374,26 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
         <dl className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
           {stats.map((s) => (
             <div key={s.label} className="inset-surface rounded-2xl px-3 py-3">
-              <dt className="flex items-center gap-1.5 text-[11px] font-medium text-ink-dim" style={{ color: s.accent }}>{s.icon}<span className="truncate text-ink-dim">{s.label}</span>{s.tip && <InfoTip label={s.tip} place="bottom" className="ms-auto" />}</dt>
-              <dd className="tnum mt-1 text-base font-semibold text-ink">{s.value}</dd>
+              <dt className="flex items-center gap-1.5 text-[11px] font-medium text-ink-dim" style={{ color: s.accent }}>{s.icon}
+                {/* KEIN DECKEL AUF DER BESCHRIFTUNG. Mit `truncate` stand bei 390 px
+                    „Wassertempera…" da: der Kachel bleiben nach Polsterung, Symbol und
+                    Infozeichen 160 px, und das deutsche Wort braucht mehr. Die Kacheln stehen
+                    in einem Raster mit freier Zeilenhoehe — es wandert nichts, die Reihe wird
+                    hoeher. Dieselbe Entscheidung wie bei den Laendernamen der Hubs. */}
+                <span className="min-w-0 hyphens-auto break-words text-ink-dim">{s.label}</span>{s.tip && <InfoTip label={s.tip} place="bottom" className="ms-auto shrink-0" />}</dt>
+              <dd className="mt-1">
+                {/* `dir="ltr"` am Messwert — die Hausform, die auch der alte Wasser-Chip
+                    benutzte. `.tnum` traegt zwar `unicode-bidi: isolate`, aber das schuetzt nur
+                    die NACHBARN; innerhalb der Isolation gilt weiter die Grundrichtung der
+                    Seite. Auf /ar las sich „11 km/h SE" deshalb als „11 SE km/h" und
+                    „1.2 m · 6s" als „1.2 6s · m" — Einheit und Himmelsrichtung vertauscht.
+                    Das Bandwort daneben bleibt ausserhalb, es ist ja uebersetzt. */}
+                <span dir="ltr" className="tnum inline-block text-base font-semibold text-ink">{s.value}</span>
+                {/* Das Bandwort steht NEBEN der Zahl, nicht drei Karten weiter unten. „30 °C"
+                    ist die Tatsache, „Warm" die Auskunft — der Leser kommt wegen der zweiten. */}
+                {s.band && <span className="ms-1.5 text-[11px] font-medium text-ink-soft">{s.band}</span>}
+                <BandScale colors={s.scale?.colors ?? []} active={s.scale?.active ?? null} />
+              </dd>
             </div>
           ))}
         </dl>
@@ -353,16 +406,9 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
             <h2 className="flex items-center gap-1.5 text-sm font-semibold text-ink">{t("tideTitle")}<InfoTip label={t("tideTip")} /></h2>
             <span className="text-[11px] text-ink-dim">{t("hourly")}</span>
           </div>
-          {/* Die Einstufung des Wassers als Chip - die Antwort auf "kann man rein?", die auf
-              dieser Seite nirgends in Worten stand. */}
-          {seaBand && (
-            <div className="mt-3 flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: tint(SEA_BAND_COLOR[seaBand], 14), color: SEA_BAND_COLOR[seaBand] }}>
-                {t(`sea.${seaBand}`)}
-                <span className="tnum font-medium opacity-80" dir="ltr">{round(water as number)} °C</span>
-              </span>
-            </div>
-          )}
+          {/* Der Einstufungs-Chip stand hier und wiederholte Wort und Zahl, die jetzt oben in
+              der Wassertemperatur-Kachel zusammenstehen. Eine Aussage, zwei Orte — und der
+              zweite drei Karten von der Zahl entfernt, auf die er sich bezog. */}
           <div className="mt-4">
             <SeaTideChart hours={seaHours} nowIndex={0} showTide={showTide} labels={tideLabels} lang={lang} />
           </div>

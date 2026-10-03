@@ -14,6 +14,13 @@
 // (lib/travel.ts scoreLabel → score.excellent … score.poor, in allen 34 Sprachen gepflegt).
 // Dieselbe Zahl heißt damit auf der Reisewetter-Seite und am Strand dasselbe.
 
+/* Die Token-Namen einmal, damit die Leitern unten lesbar bleiben. Token und nicht Hex: im
+ * hellen Thema sind diese Farben abgedunkelt, damit sie auf weißem Glas AA halten. */
+const ACCENT_GOOD = "var(--color-good)";
+const ACCENT_MOD = "var(--color-mod)";
+const ACCENT_WARN = "var(--color-warn)";
+const ACCENT_BAD = "var(--color-bad)";
+
 /** Die vier Teile, aus denen sich ein Strandtag zusammensetzt. */
 export type BeachPartKey = "air" | "water" | "sun" | "waves";
 
@@ -144,6 +151,34 @@ export function beachScoreParts(i: BeachScoreInput): BeachScoreParts {
   }
 
   return { air, water, sun, waves, score, waterEstimated, limiting, limitingLoss };
+}
+
+/* ───────────────────────── Bänder der einzelnen Messwerte ─────────────────────────────────
+ *
+ * Wassertemperatur und UV tragen ihre Einstufung längst als WORT (lib/seo/sea-comfort,
+ * lib/units uvBand) — Wellenhöhe und Wind nicht. Für die beiden gibt es hier bewusst nur
+ * Schnitte und Farben, kein Vokabular: acht kurze Etiketten in 34 Sprachen wären 272 neue
+ * Zeichenketten, und die Zahl daneben sagt die Tatsache ohnehin. Was fehlte, war WO die Zahl
+ * in ihrem Bereich steht, und das zeigt eine Skala besser als ein Wort.
+ *
+ * Die Schnitte sind die, die auch in den Erklärtexten der Seite stehen (tipWaves, tipWind) —
+ * sie sind also schon in allen 34 Sprachen begründet, nur nicht als Etikett.
+ */
+
+/** Wellenhöhe in Metern → Index 0–3 (ruhig, leicht, kabbelig, grob). */
+export const WAVE_CUTS = [0.5, 1, 2] as const;
+/** Windgeschwindigkeit in km/h → Index 0–3 (still, Brise, frisch, stark). */
+export const WIND_CUTS = [12, 25, 40] as const;
+
+/** Farbleiter der Wellen- und Windskala — von „gut zum Schwimmen" nach „lieber zusehen". */
+export const SEA_STATE_RAMP = [ACCENT_GOOD, ACCENT_MOD, ACCENT_WARN, ACCENT_BAD] as const;
+
+/** Index in einer aufsteigenden Schnittliste; `null` ohne Messung. */
+export function bandIndexOf(v: number | null | undefined, cuts: readonly number[]): number | null {
+  if (v == null || !Number.isFinite(v)) return null;
+  let i = 0;
+  while (i < cuts.length && v >= cuts[i]) i++;
+  return i;
 }
 
 /**

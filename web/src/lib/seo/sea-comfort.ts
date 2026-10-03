@@ -24,6 +24,29 @@ export const SEA_COMFORT_CUTS: ReadonlyArray<{ key: SeaComfortKey; atC: number }
   { key: "cold", atC: -Infinity },
 ];
 
+/**
+ * Dieselben vier Bänder, aber AUFSTEIGEND — von kalt nach warm.
+ *
+ * `SEA_COMFORT_CUTS` steht wärmstes zuerst, weil `find` von oben sucht. Eine Skala unter dem
+ * Wert muss aber in der Richtung laufen, in der das Thermometer läuft, sonst zeigt sie nach
+ * links, wenn es wärmer wird.
+ */
+export const SEA_COMFORT_ORDER: ReadonlyArray<SeaComfortKey> = ["cold", "bracing", "pleasant", "warm"];
+
+/**
+ * Die Farbe je Band, in derselben Reihenfolge.
+ *
+ * Kalt ist bewusst die KÄLTE-Farbe und nicht „schlecht": Kaltwasserschwimmen ist kein Mangel,
+ * sondern eine andere Absicht. Deshalb ist diese Leiter auch keine Gut-Schlecht-Rampe wie die
+ * von Wellen und Wind — sie läuft von kalt über neutral nach warm.
+ */
+export const SEA_COMFORT_RAMP: readonly string[] = [
+  "var(--color-cold)",
+  "var(--color-info)",
+  "var(--color-good)",
+  "var(--color-hot)",
+];
+
 /** Band for a sea-surface temperature in °C, or null when there is no reading.
  *
  *  null rather than a guess: many beaches sit outside the marine model's coverage, and the page

@@ -2,12 +2,17 @@ import { describe, expect, it } from "vitest";
 import {
   BEACH_PART_WEIGHTS,
   BEACH_VERDICT_CUTS,
+  SEA_STATE_RAMP,
+  WAVE_CUTS,
+  WIND_CUTS,
+  bandIndexOf,
   beachScoreParts,
   beachVerdict,
   comfortBand,
   LIMITING_MIN_LOSS,
   showsLimiting,
 } from "./beach-score";
+import { SEA_COMFORT_ORDER, SEA_COMFORT_RAMP, seaComfortOf } from "./sea-comfort";
 import { scoreLabel } from "@/lib/travel";
 
 describe("comfortBand", () => {
@@ -43,6 +48,47 @@ describe("beachVerdict", () => {
 
   it("has a colour for every cut", () => {
     for (const c of BEACH_VERDICT_CUTS) expect(beachVerdict(c.at === -Infinity ? 0 : c.at).color).toMatch(/^(var|color-mix)\(/);
+  });
+});
+
+describe("bandIndexOf", () => {
+  it("places a value in its step, the cut itself counting upward", () => {
+    expect(bandIndexOf(0.2, WAVE_CUTS)).toBe(0);
+    expect(bandIndexOf(0.5, WAVE_CUTS)).toBe(1);
+    expect(bandIndexOf(0.9, WAVE_CUTS)).toBe(1);
+    expect(bandIndexOf(1.2, WAVE_CUTS)).toBe(2);
+    expect(bandIndexOf(4, WAVE_CUTS)).toBe(3);
+    expect(bandIndexOf(0, WIND_CUTS)).toBe(0);
+    expect(bandIndexOf(11, WIND_CUTS)).toBe(0);
+    expect(bandIndexOf(12, WIND_CUTS)).toBe(1);
+    expect(bandIndexOf(80, WIND_CUTS)).toBe(3);
+  });
+
+  it("stays null without a reading, so the scale disappears instead of pointing at step 0", () => {
+    expect(bandIndexOf(null, WAVE_CUTS)).toBeNull();
+    expect(bandIndexOf(undefined, WIND_CUTS)).toBeNull();
+    expect(bandIndexOf(NaN, WAVE_CUTS)).toBeNull();
+  });
+
+  it("never returns an index outside its ramp", () => {
+    // Die Leiter hat genau cuts.length + 1 Felder; ein Index darueber waere eine leere Stufe.
+    for (const v of [-5, 0, 0.49, 0.5, 1, 1.99, 2, 99]) {
+      const i = bandIndexOf(v, WAVE_CUTS) as number;
+      expect(i).toBeGreaterThanOrEqual(0);
+      expect(i).toBeLessThan(SEA_STATE_RAMP.length);
+    }
+    expect(SEA_STATE_RAMP.length).toBe(WAVE_CUTS.length + 1);
+    expect(SEA_STATE_RAMP.length).toBe(WIND_CUTS.length + 1);
+  });
+
+  it("keeps the sea ramp as long as the sea bands and in the same, ASCENDING order", () => {
+    expect(SEA_COMFORT_RAMP.length).toBe(SEA_COMFORT_ORDER.length);
+    expect(SEA_COMFORT_ORDER).toEqual(["cold", "bracing", "pleasant", "warm"]);
+    // Jede Stufe muss im Band-Finder auch wirklich vorkommen, sonst zeigt die Skala auf -1.
+    for (const k of SEA_COMFORT_ORDER) expect(SEA_COMFORT_ORDER.indexOf(k)).toBeGreaterThanOrEqual(0);
+    for (const [c, key] of [[4, "cold"], [17, "bracing"], [22, "pleasant"], [28, "warm"]] as const) {
+      expect(SEA_COMFORT_ORDER.indexOf(seaComfortOf(c)!)).toBe(SEA_COMFORT_ORDER.indexOf(key));
+    }
   });
 });
 

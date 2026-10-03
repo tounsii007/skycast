@@ -15,7 +15,10 @@ import { ACCENTS, inkSafe } from "./colors";
 // Safe as `var()` because these two arrays never reach a <canvas>, which cannot resolve them —
 // the map raster uses TEMP_RAMP_HEX instead. Keep it that way.
 const AQI_COLORS = [ACCENTS.good, ACCENTS.mod, ACCENTS.warn, ACCENTS.bad, ACCENTS.extreme, "var(--color-hazard)"];
-const UV_COLORS = [ACCENTS.good, ACCENTS.mod, ACCENTS.warn, ACCENTS.bad, ACCENTS.extreme];
+/** Die fuenf UV-Stufen als Farbleiter. Exportiert, damit eine Skala unter dem Wert dieselbe
+ *  Rampe zeichnet, die `uvBand` fuer den einzelnen Wert zurueckgibt — zwei Leitern fuer
+ *  dieselbe Groesse waeren zwei Aussagen. */
+export const UV_COLORS = [ACCENTS.good, ACCENTS.mod, ACCENTS.warn, ACCENTS.bad, ACCENTS.extreme];
 
 /**
  * Metric unit LABELS per language.
