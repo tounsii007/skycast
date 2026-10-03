@@ -434,9 +434,13 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
 
       {hasSeaSeries && (
         <section className="rounded-3xl glass p-5">
-          <div className="flex items-center justify-between">
+          {/* `justify-between` ohne Abstand und ohne Schrumpfsperre: bei 390 px bricht die
+              deutsche Ueberschrift auf zwei Zeilen um, und das Infozeichen am Ende der zweiten
+              stiess direkt an das „stuendlich" daneben — „ⓘstündlich", ohne Luecke. Der
+              Abstand gehoert an den Behaelter, die Sperre an die Nebenangabe. */}
+          <div className="flex items-start justify-between gap-3">
             <h2 className="flex items-center gap-1.5 text-sm font-semibold text-ink">{t("tideTitle")}<InfoTip label={t("tideTip")} /></h2>
-            <span className="text-[11px] text-ink-dim">{t("hourly")}</span>
+            <span className="shrink-0 text-[11px] leading-5 text-ink-dim">{t("hourly")}</span>
           </div>
           {/* Der Einstufungs-Chip stand hier und wiederholte Wort und Zahl, die jetzt oben in
               der Wassertemperatur-Kachel zusammenstehen. Eine Aussage, zwei Orte — und der
@@ -452,9 +456,11 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
       )}
 
       <section className="rounded-3xl glass p-5">
-        <div className="flex items-center justify-between">
+        {/* Dieselbe Falle wie bei der Gezeitenkarte darueber: Abstand an den Behaelter,
+            Schrumpfsperre an die Nebenangabe. */}
+        <div className="flex items-start justify-between gap-3">
           <h2 className="text-sm font-semibold text-ink">{t("sunTitle")}</h2>
-          {dayLen != null && <span className="text-[11px] text-ink-dim tnum">{t("daylightLen", { h: Math.floor(dayLen / 60), m: dayLen % 60 })}</span>}
+          {dayLen != null && <span className="shrink-0 text-[11px] leading-5 text-ink-dim tnum">{t("daylightLen", { h: Math.floor(dayLen / 60), m: dayLen % 60 })}</span>}
         </div>
         <div className="relative mt-5 h-2 rounded-full bg-veil-strong">
           <div className="absolute inset-y-0 rounded-full" style={{ left: `${srPct}%`, width: `${Math.max(0, ssPct - srPct)}%`, background: "linear-gradient(90deg, #ffb24c, #ffd24c 50%, #ff9f43)" }} />

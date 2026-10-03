@@ -66,6 +66,39 @@ export const TIDE_MIN_SPAN_M = 0.6;
  *
  * Bewusst sehr leise: ein Raster, das mit der Kurve um Aufmerksamkeit ringt, ist Dekoration.
  */
+/**
+ * Die Markierungspunkte als HTML-Overlay statt als `<circle>` im SVG.
+ *
+ * Die Plots laufen mit `preserveAspectRatio="none"`, strecken x und y also VERSCHIEDEN — und
+ * ein `<circle>` wird dabei zur Ellipse. Gemessen am 03.10.2026 an denselben Punkten:
+ *
+ *     390 px   3,1 x 4,9 px   (hoeher als breit)
+ *    1440 px  10,9 x 4,9 px   (2,2-mal breiter als hoch)
+ *    1920 px  12,9 x 4,9 px   (2,6-mal)
+ *
+ * Sie waren also nie rund, und ihre Form haengt an der Fensterbreite. `HoverLayer` loest genau
+ * das seit jeher ueber ein Overlay — der Kommentar dort nennt den Grund beim Namen; fuer die
+ * festen Punkte war es nur nie angewandt worden.
+ */
+function Dots({ points, n }: { points: Array<{ i: number; topPct: number; color: string }>; n: number }) {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+      {points.map((p, k) => (
+        <span
+          key={k}
+          className="absolute size-[7px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+          style={{
+            left: `${(p.i / Math.max(1, n - 1)) * 100}%`,
+            top: `${p.topPct}%`,
+            background: p.color,
+            boxShadow: "0 0 0 1.5px var(--color-bg-soft)",
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
 function TimeGrid({ ticks, x }: { ticks: Array<{ i: number }>; x: (i: number) => number }) {
   return (
     <g aria-hidden="true">
@@ -334,11 +367,9 @@ export function SeaTideChart({ hours, nowIndex, showTide, labels = EN_LABELS, la
           <TimeGrid ticks={ticks} x={x} />
           <path className={`stc-area-${uid}`} d={tempArea} fill={`url(#stcT${uid})`} />
           <path className={`stc-line-${uid}`} d={tempLine} fill="none" stroke={seaStops.length ? `url(#stcL${uid})` : seaMainColor} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-          {nowIndex >= 0 && hours[nowIndex]?.seaTemp != null && (
-            <circle cx={x(nowIndex)} cy={tY(hours[nowIndex].seaTemp as number)} r="3.5" fill={seaColorAt(hours[nowIndex].seaTemp)} stroke="var(--color-bg-soft)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
-          )}
         </svg>
-        <HoverLayer rows={tempRows} n={n} color="var(--color-cold)" fmt={tempFmt} hi={hi} setHi={setHi} />
+        <Dots n={n} points={nowIndex >= 0 && hours[nowIndex]?.seaTemp != null ? [{ i: nowIndex, topPct: (tY(hours[nowIndex].seaTemp as number) / H) * 100, color: seaColorAt(hours[nowIndex].seaTemp) }] : []} />
+        <HoverLayer rows={tempRows} n={n} color={seaMainColor} fmt={tempFmt} hi={hi} setHi={setHi} />
       </div>
 
       {showTide && (
@@ -358,17 +389,17 @@ export function SeaTideChart({ hours, nowIndex, showTide, labels = EN_LABELS, la
               <TimeGrid ticks={ticks} x={x} />
               <path className={`stc-area-${uid}`} d={tideArea} fill={`url(#stcD${uid})`} />
               <path className={`stc-line-${uid}`} d={tideLine} fill="none" stroke={ACCENTS.info} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
-              {/* WO IST JETZT? Die Wasserkurve darueber trug diesen Punkt, die Gezeitenkurve
-                  nicht — und „laeuft das Wasser gerade auf oder ab?" ist die Frage, fuer die
-                  man eine Gezeitenkurve ueberhaupt ansieht. Ohne den Punkt musste der Leser
-                  aus den Uhrzeiten der Hoch- und Niedrigwasser darunter zurueckrechnen. */}
-              {nowIndex >= 0 && hours[nowIndex]?.tide != null && (
-                <circle cx={x(nowIndex)} cy={dY(hours[nowIndex].tide as number)} r="3.5" fill={ACCENTS.info} stroke="var(--color-bg-soft)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
-              )}
-              {extrema.map((e, k) => (
-                <circle key={k} cx={x(e.i)} cy={dY(e.v)} r="3.5" fill={e.type === "high" ? ACCENTS.good : ACCENTS.mod} stroke="var(--color-bg-soft)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
-              ))}
             </svg>
+            {/* WO IST JETZT? Die Wasserkurve trug diesen Punkt, die Gezeitenkurve nicht — und
+                „laeuft das Wasser gerade auf oder ab?" ist die Frage, fuer die man eine
+                Gezeitenkurve ueberhaupt ansieht. Dazu die Hoch- und Niedrigwasser. */}
+            <Dots
+              n={n}
+              points={[
+                ...(nowIndex >= 0 && hours[nowIndex]?.tide != null ? [{ i: nowIndex, topPct: (dY(hours[nowIndex].tide as number) / H) * 100, color: ACCENTS.info }] : []),
+                ...extrema.map((e) => ({ i: e.i, topPct: (dY(e.v) / H) * 100, color: e.type === "high" ? ACCENTS.good : ACCENTS.mod })),
+              ]}
+            />
             <HoverLayer rows={tideRows} n={n} color={ACCENTS.info} fmt={tideFmt} hi={hi} setHi={setHi} />
           </div>
         </>
