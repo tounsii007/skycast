@@ -76,6 +76,68 @@ function TimeGrid({ ticks, x }: { ticks: Array<{ i: number }>; x: (i: number) =>
   );
 }
 
+/** Ein Hoch- oder Niedrigwasser: der Index in der Stundenreihe, die Art und der Pegel. */
+export interface TideExtremum { i: number; type: "high" | "low"; v: number }
+
+/**
+ * Hoch- und Niedrigwasser aus einer stuendlichen Pegelreihe.
+ *
+ * Die alte Fassung pruefte nur drei benachbarte Punkte mit `b >= a && b > c`. Auf einer auf
+ * 0,1 m gerundeten Reihe erzeugt jedes Plateau damit einen Treffer — und auf
+ * /de/beach-weather/scheveningen stand am 03.10.2026 wortwoertlich:
+ *
+ *     Niedrig 02:00 · −0,7 m      Hoch 03:00 · −0,7 m
+ *
+ * Ein „Hochwasser" eine Stunde nach dem Niedrigwasser, auf demselben Pegel. Die Karte zeichnete
+ * sieben Punkte, die Liste darunter zeigte vier (`slice(0, 4)`) — die Deckelung versteckte, wie
+ * viele es wirklich waren. Ein halbtaegiger Tidenhub hat in 24 Stunden VIER Extrema.
+ *
+ * Zwei Regeln beheben es:
+ *  1. **Richtungsumkehr statt Punktvergleich.** Ein Plateau ist EIN Ereignis; der Extremwert
+ *     liegt in seiner Mitte, nicht an beiden Enden.
+ *  2. **Mindesthub.** Zwei aufeinanderfolgende Extrema muessen sich um mindestens 20 % der
+ *     Tagesspanne unterscheiden, mindestens aber um 0,1 m — die Aufloesung, in der die Zahl
+ *     ueberhaupt angezeigt wird. Was darunter liegt, ist Rauschen und kein Gezeitenwechsel.
+ */
+export function tideExtrema(values: Array<number | null | undefined>): TideExtremum[] {
+  const pts: Array<{ i: number; v: number }> = [];
+  values.forEach((v, i) => { if (v != null && Number.isFinite(v)) pts.push({ i, v }); });
+  if (pts.length < 3) return [];
+
+  // 1) Richtungsumkehren finden, Plateaus als EIN Ereignis.
+  const raw: TideExtremum[] = [];
+  let dir = 0;
+  let runStart = 0;
+  for (let k = 1; k < pts.length; k++) {
+    const d = Math.sign(pts[k].v - pts[k - 1].v);
+    if (d === 0) continue; // gleicher Pegel: das Plateau laeuft weiter
+    if (dir !== 0 && d !== dir) {
+      const mid = Math.round((runStart + (k - 1)) / 2);
+      raw.push({ i: pts[mid].i, type: dir > 0 ? "high" : "low", v: pts[mid].v });
+    }
+    dir = d;
+    runStart = k;
+  }
+  if (!raw.length) return [];
+
+  // 2) Mindesthub. Die Spanne stammt aus der ganzen Reihe, nicht aus den Extrema allein.
+  const all = pts.map((p) => p.v);
+  const minSwing = Math.max(0.1, (Math.max(...all) - Math.min(...all)) * 0.2);
+  const kept: TideExtremum[] = [];
+  for (const e of raw) {
+    const last = kept[kept.length - 1];
+    if (!last) { kept.push(e); continue; }
+    if (last.type === e.type) {
+      // Zwei gleiche hintereinander (weil dazwischen eines verworfen wurde): das extremere gilt.
+      if ((e.type === "high" && e.v > last.v) || (e.type === "low" && e.v < last.v)) kept[kept.length - 1] = e;
+      continue;
+    }
+    if (Math.abs(e.v - last.v) < minSwing) { kept.pop(); continue; }
+    kept.push(e);
+  }
+  return kept;
+}
+
 export function bandScale(lo: number, hi: number, minSpan: number): (v: number) => number {
   const span = Math.max(minSpan, hi - lo);
   const mid = (lo + hi) / 2;
@@ -218,16 +280,7 @@ export function SeaTideChart({ hours, nowIndex, showTide, labels = EN_LABELS, la
   const tideArea = tidePts.length ? `${tideLine} L ${tidePts[tidePts.length - 1].x},${H} L ${tidePts[0].x},${H} Z` : "";
   const tideRows = hours.map((h) => ({ label: h.label, v: h.tide, topPct: h.tide != null ? (dY(h.tide) / H) * 100 : 0 }));
 
-  // High/low water = local extrema of the tide series.
-  const extrema: Array<{ i: number; type: "high" | "low"; v: number }> = [];
-  for (let i = 1; i < n - 1; i++) {
-    const a = hours[i - 1].tide;
-    const b = hours[i].tide;
-    const c = hours[i + 1].tide;
-    if (a == null || b == null || c == null) continue;
-    if (b >= a && b > c) extrema.push({ i, type: "high", v: b });
-    else if (b <= a && b < c) extrema.push({ i, type: "low", v: b });
-  }
+  const extrema = tideExtrema(hours.map((h) => h.tide));
 
   const ticks = hours.map((h, i) => ({ i, h })).filter(({ h }) => h.hour % 6 === 0);
   // DAS DEZIMALTRENNZEICHEN GEHOERT DER SPRACHE. `toFixed` schreibt immer einen Punkt — auf
@@ -282,7 +335,7 @@ export function SeaTideChart({ hours, nowIndex, showTide, labels = EN_LABELS, la
           <path className={`stc-area-${uid}`} d={tempArea} fill={`url(#stcT${uid})`} />
           <path className={`stc-line-${uid}`} d={tempLine} fill="none" stroke={seaStops.length ? `url(#stcL${uid})` : seaMainColor} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
           {nowIndex >= 0 && hours[nowIndex]?.seaTemp != null && (
-            <circle cx={x(nowIndex)} cy={tY(hours[nowIndex].seaTemp as number)} r="3.5" fill={seaColorAt(hours[nowIndex].seaTemp)} stroke="#fff" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+            <circle cx={x(nowIndex)} cy={tY(hours[nowIndex].seaTemp as number)} r="3.5" fill={seaColorAt(hours[nowIndex].seaTemp)} stroke="var(--color-bg-soft)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
           )}
         </svg>
         <HoverLayer rows={tempRows} n={n} color="var(--color-cold)" fmt={tempFmt} hi={hi} setHi={setHi} />
@@ -305,8 +358,15 @@ export function SeaTideChart({ hours, nowIndex, showTide, labels = EN_LABELS, la
               <TimeGrid ticks={ticks} x={x} />
               <path className={`stc-area-${uid}`} d={tideArea} fill={`url(#stcD${uid})`} />
               <path className={`stc-line-${uid}`} d={tideLine} fill="none" stroke={ACCENTS.info} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
+              {/* WO IST JETZT? Die Wasserkurve darueber trug diesen Punkt, die Gezeitenkurve
+                  nicht — und „laeuft das Wasser gerade auf oder ab?" ist die Frage, fuer die
+                  man eine Gezeitenkurve ueberhaupt ansieht. Ohne den Punkt musste der Leser
+                  aus den Uhrzeiten der Hoch- und Niedrigwasser darunter zurueckrechnen. */}
+              {nowIndex >= 0 && hours[nowIndex]?.tide != null && (
+                <circle cx={x(nowIndex)} cy={dY(hours[nowIndex].tide as number)} r="3.5" fill={ACCENTS.info} stroke="var(--color-bg-soft)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+              )}
               {extrema.map((e, k) => (
-                <circle key={k} cx={x(e.i)} cy={dY(e.v)} r="3" fill={e.type === "high" ? ACCENTS.good : ACCENTS.mod} stroke="#0b1220" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+                <circle key={k} cx={x(e.i)} cy={dY(e.v)} r="3.5" fill={e.type === "high" ? ACCENTS.good : ACCENTS.mod} stroke="var(--color-bg-soft)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
               ))}
             </svg>
             <HoverLayer rows={tideRows} n={n} color={ACCENTS.info} fmt={tideFmt} hi={hi} setHi={setHi} />
@@ -323,7 +383,7 @@ export function SeaTideChart({ hours, nowIndex, showTide, labels = EN_LABELS, la
 
       {showTide && extrema.length > 0 && (
         <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-ink-dim tnum">
-          {extrema.slice(0, 4).map((e, k) => (
+          {extrema.map((e, k) => (
             <span key={k} className="inline-flex items-center gap-1">
               <span className="size-1.5 rounded-full" style={{ background: e.type === "high" ? ACCENTS.good : ACCENTS.mod }} />
               {e.type === "high" ? labels.high : labels.low} {hours[e.i].label} · {signedMeters(e.v)}
