@@ -27,7 +27,7 @@ import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { localizedCondition } from "@/lib/weather-codes";
 import { slugify, countrySlugFromCode } from "@/lib/slug";
 import { ACCENT, ACCENTS, BRAND, METRIC, tint } from "@/lib/colors";
-import { SCORE_PART_WEIGHTS, scoreVerdict, weatherScoreParts, type ScorePartKey } from "@/lib/seo/weather-score";
+import { SCORE_PART_WEIGHTS, scoreMargin, scoreVerdict, weatherScoreParts, type ScorePartKey } from "@/lib/seo/weather-score";
 import { COMPARE_METRIC_BANDS, metricBandColor, metricBetter, type CompareMetricKey } from "@/lib/seo/compare-metric-bands";
 import { BandScale } from "@/components/seo/BandScale";
 import { Sparkline } from "@/components/ui/Sparkline";
@@ -268,7 +268,11 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
     { icon: SunMedium, label: t("m.uvIndex"), a: fmtNum(round(a.uv), tag), b: fmtNum(round(b.uv), tag), better: bt("uv", a.uv, b.uv, 0.5), va: a.uv, vb: b.uv, lo: 0, hi: 11, band: "uv" },
   ];
 
-  const tie = Math.abs(a.score - b.score) < 4;
+  // Die Gleichstandsschwelle steht in seo/weather-score und nur dort — sie entscheidet, ob die
+  // Seite einen Sieger nennt UND ob der FAQPage-Knoten der Route denselben nennt. Bis dahin stand
+  // die 4 an beiden Stellen, in der Route mit dem Kommentar „has to stay in step with it" daneben.
+  const margin = scoreMargin(a.score, b.score);
+  const tie = margin.key === "tie";
   const winner = tie ? null : a.score > b.score ? a : b;
   const verdict = winner
     ? interp(t("cmp.verdict"), { winner: localizedCity(winner.name, code, winner.countryCode), sw: fmtNum(Math.max(a.score, b.score), tag), sl: fmtNum(Math.min(a.score, b.score), tag) }, code)
@@ -389,18 +393,37 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
 
   const head = (side: CompareSide, label: string, isWinner: boolean, onPick: (p: GeoPlace) => void) => {
     const col = scoreColorOf(side.score);
+    // Wie laut der Sieg gefeiert wird, haengt am ABSTAND.
+    //
+    // Vorher war das ein Schalter: ab vier Punkten Vorsprung dieselbe goldene Krone, derselbe
+    // Schein, dieselbe Tönung — ob der Vorsprung nun vier Punkte betrug oder vierzig. Vier Punkte
+    // sind gut zweieinhalb Grad Temperaturunterschied und damit kaum mehr als die Rundung der
+    // Vorhersage; vierzig sind zwei Bänder. Die Seite behauptete beide Male dasselbe.
+    //
+    // Jetzt drei Stufen (seo/weather-score scoreMargin): ein knapper Vorsprung bekommt die
+    // Tönung und den Haarstrich, aber keine Krone — die ist für einen Sieg reserviert, den man
+    // auch an den Zahlen sieht; ein deutlicher bekommt sie, ein überragender zusätzlich ihren
+    // Schein und die doppelte Tönung.
+    const loud = isWinner && margin.key !== "slight";
+    const tintPct = !isWinner ? 0 : margin.key === "slight" ? 5 : margin.key === "clear" ? 9 : 14;
     return (
       <div
         className={`relative min-w-0 flex-1 rounded-2xl p-2 text-center transition sm:p-4 ${isWinner ? "ring-1 ring-white/20" : ""}`}
-        style={{ background: isWinner ? `${tint(col, 8)}` : undefined }}
+        style={{ background: isWinner ? tint(col, tintPct) : undefined }}
       >
-        {/* Winner gets a soft accent hairline across the top + a gold crown badge. */}
+        {/* Winner gets a soft accent hairline across the top; a clear win also gets the crown. */}
         {isWinner && (
           <>
             <span className="pointer-events-none absolute inset-x-0 top-0 h-px" style={{ background: `linear-gradient(90deg, transparent, ${col}, transparent)` }} aria-hidden="true" />
-            <span className="absolute -top-2.5 left-1/2 grid size-5 -translate-x-1/2 place-items-center rounded-full" style={{ background: "var(--color-medal-gold)", boxShadow: "0 0 12px color-mix(in srgb, var(--color-medal-gold) 60%, transparent)" }} aria-hidden="true">
-              <Crown className="size-3 text-on-gold" />
-            </span>
+            {loud && (
+              <span
+                className="absolute -top-2.5 left-1/2 grid size-5 -translate-x-1/2 place-items-center rounded-full"
+                style={{ background: "var(--color-medal-gold)", boxShadow: margin.key === "decisive" ? "0 0 12px color-mix(in srgb, var(--color-medal-gold) 60%, transparent)" : "none" }}
+                aria-hidden="true"
+              >
+                <Crown className="size-3 text-on-gold" />
+              </span>
+            )}
           </>
         )}
         {/* City name (with flag) is an inline picker — tap to search + swap in any city worldwide.
@@ -409,7 +432,10 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
         <div className="flex min-h-[2.9rem] w-full items-center">
           <CityPicker label={label} flagCode={side.countryCode} onSelect={onPick} />
         </div>
-        <Link href={side.path} className="mx-auto mt-0.5 block max-w-full truncate text-[11px] text-ink-dim transition hover:text-ink-soft">{localizedCountry(side.countryCode, code, side.country)}</Link>
+        {/* `min-h-6`: 16,5 px hoch gemessen, also unter der Mindestgroesse einer Trefferflaeche
+            (WCAG 2.5.8). Dieselbe Form, die der Fussbereich fuer seine Verweise schon benutzt —
+            eine Mindesthoehe mit mittig gesetztem Text, kein zusaetzliches Polster. */}
+        <Link href={side.path} className="mx-auto mt-0.5 flex min-h-6 max-w-full items-center justify-center truncate text-[11px] text-ink-dim transition hover:text-ink-soft">{localizedCountry(side.countryCode, code, side.country)}</Link>
         {/* Comfort score as a radial gauge — the same ring language as the overview,
             Travel and air-quality pages. Two heads = a head-to-head of rings. */}
         <div className="mt-2 grid place-items-center">
