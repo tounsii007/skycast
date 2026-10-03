@@ -172,7 +172,13 @@ export function WeatherHero({
           sizes={HERO_SIZES}
           objectPosition={hero.objectPosition ?? "center"}
           filter={theme.photoFilter}
-          alt={photoAlt ?? ""}
+          // NIE LEER, auch wenn die Aufrufstelle nichts mitgibt: `photoAlt` ist optional, und
+          // ein Foto mit `alt=""` meldet Bing Webmasters als fehlendes Attribut (03.10.2026,
+          // dieselbe Eigenheit wie bei den Flaggen und den Kartenkacheln). Heute uebergeben
+          // alle drei Aufrufstellen einen Text, und `hasPhoto` prueft dieselbe Bedingung wie
+          // sie — die Luecke ist also die naechste Aufrufstelle, nicht der Bestand. `place`
+          // ist Pflicht und fertig lokalisiert, und der Ort ist, was das Foto zeigt (§39).
+          alt={photoAlt?.trim() || place}
           priority={priority}
         />
       )}

@@ -69,6 +69,51 @@ describe("WeatherRadarPreview", () => {
     expect(dunkel.querySelector("img")?.getAttribute("src")).toContain("graydark");
   });
 
+  describe("Alternativtext der Kacheln", () => {
+    // 03.10.2026: die neun Kacheln trugen `alt=""`. Bing Webmasters zaehlt das als FEHLENDES
+    // Attribut ("The <img> tag does not have an ALT attribute defined") — dieselbe Eigenheit,
+    // die am 17.09. fuer die Flaggen abgestellt wurde. Gemessen: 144 solche Bilder auf 16 von
+    // 149 Seiten, und zwar genau auf den Ortsseiten, an denen es gerade REGNET: das Modul ist
+    // serverseitig gegated, also wandert der Befund mit dem Wetter und ist mit einer Sonde
+    // gegen Produktion nicht zuverlaessig zu finden. Darum steht er hier.
+    it("gibt JEDER Kachel einen nicht leeren Text", () => {
+      const { container } = render(<WeatherRadarPreview {...BASIS} />);
+      const imgs = [...container.querySelectorAll("img")];
+      expect(imgs.length).toBe(9);
+      for (const img of imgs) {
+        expect(img.getAttribute("alt")).toBeTruthy();
+        expect(img.getAttribute("alt")?.trim()).not.toBe("");
+      }
+    });
+
+    it("nennt darin den Ort und die Lage, nicht den Dateinamen", () => {
+      // §39: "View of Marburg, Germany", nicht "weather background image123". Beide Teile
+      // kommen aus Props, die fertig lokalisiert hereinkommen — damit ist der Text in allen
+      // 34 Sprachen richtig, ohne einen neuen Schluessel.
+      const { container } = render(<WeatherRadarPreview {...BASIS} />);
+      const alt = container.querySelector("img")?.getAttribute("alt");
+      expect(alt).toContain("Marburg");
+      expect(alt).toContain("Niederschlag");
+      // EHRLICH (§52): die Vorschau traegt kein Radarbild, also behauptet der Text keines.
+      expect(alt).not.toMatch(/radar/i);
+    });
+
+    it("bleibt fuer Vorleseprogramme stumm — der Text ist fuer Bing, nicht fuer sie", () => {
+      // Die Umschliessung traegt `aria-hidden`, der Link daneben den echten Namen. Ohne das
+      // waere der Preis fuer die Suchmaschine neun Ansagen "Niederschlag — Marburg".
+      const { container } = render(<WeatherRadarPreview {...BASIS} />);
+      const kachel = container.querySelector("img")!;
+      expect(kachel.closest("[aria-hidden]")).not.toBeNull();
+    });
+
+    it("nimmt den Text als Prop, wie jede andere Zeile dieses Bauteils", () => {
+      const { container } = render(<WeatherRadarPreview {...BASIS} tileAlt="Kartenausschnitt um Marburg" />);
+      for (const img of container.querySelectorAll("img")) {
+        expect(img.getAttribute("alt")).toBe("Kartenausschnitt um Marburg");
+      }
+    });
+  });
+
   describe("Kartennachweis", () => {
     // Der Nachweis muss den Anbieter nennen, der WIRKLICH liefert. Nach dem Wechsel auf Esri
     // stand hier weiter CARTO; die Teilkorrektur nannte dann Esri, aber nicht die
