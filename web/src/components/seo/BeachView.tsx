@@ -130,10 +130,26 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
   const marineHourly = marHRes.status === "fulfilled" ? marHRes.value : null;
 
   if (!fc || !hasForecastData(fc)) {
+    // KEINE SACKGASSE. Der Ersatzstand war eine Ueberschrift, ein Satz und sonst nichts —
+    // kein Brotkrumenpfad, kein Weg zum Hub, kein Nachbarstrand. Die Seite traegt in diesem
+    // Zustand `noindex,follow` (siehe beachMetadata), ein Crawler folgt also ihren Links; es
+    // gab nur keine ausser der Huelle. Und ein Leser, dem die Live-Daten gerade fehlen, will
+    // genau eins: den naechsten Strand, an dem sie da sind.
+    //
+    // Alles hier steht ohnehin schon auf der Seite und braucht keine Vorhersage. Die
+    // Nachbarkarten holen ihre Wassertemperatur gebuendelt; faellt sie mit aus, stehen sie
+    // wie frueher mit Namen und Entfernung da.
     return (
-      <div dir={dir} className="pb-6">
+      <div dir={dir} className="space-y-4 pb-6">
         <SetPagePlace name={name} countryCode={r.countryCode} />
+        <Breadcrumb ariaLabel={seoDict(lang as PageLang).breadcrumb} items={[
+          { label: t("crumbHome"), href: `${prefix}/` },
+          { label: hubStrings(lang)("beach.crumb"), href: `${prefix}/beach-weather` },
+          { label: t("crumb", { name }) },
+        ]} />
         <ViewTitle view="beach" title={t("h1", { name })} summary={t("unavailableBody")} />
+        <DestinationSuggestions kind="beach" lat={r.lat} lon={r.lon} excludeName={r.name} heading={t("suggestionsHeading")} prefix={prefix} lang={lang} />
+        <Link href={`${prefix}/beach-weather`} className="inline-flex min-h-6 items-center px-1 text-[12px] text-ink-dim transition hover:text-ink-soft">← {hubStrings(lang)("beach.h1")}</Link>
       </div>
     );
   }
