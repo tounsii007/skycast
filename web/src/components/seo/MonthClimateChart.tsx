@@ -97,9 +97,12 @@ export function MonthClimateChart({
               className="pointer-events-none absolute inset-x-0 border-t border-dashed border-border-strong"
               style={{ top: `${pct(0)}%` }}
             />
+            {/* text-ink-soft, not text-ink-dim: the dim token measured 3.98:1 on bg-veil-strong in
+                the DARK theme (04.10.2026), and 9 px needs 4.5. Caught by the contrast probe on a
+                label this round had just introduced. */}
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute start-0 z-10 -translate-y-1/2 rounded bg-veil-strong px-1 text-[9px] font-medium leading-tight text-ink-dim tnum"
+              className="pointer-events-none absolute start-0 z-10 -translate-y-1/2 rounded bg-veil-strong px-1 text-[9px] font-medium leading-tight text-ink-soft tnum"
               style={{ top: `${pct(0)}%` }}
               dir="ltr"
             >

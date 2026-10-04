@@ -13,6 +13,7 @@ import {
   bestWindow,
   dryScore,
   DRY_CAP_FLOOR,
+  DRY_SCALE_MM,
   evalMonth,
   evalYear,
   humidityScore,
@@ -74,8 +75,32 @@ describe("factors", () => {
 
   it("dryness falls with the monthly total", () => {
     expect(dryScore(0)).toBe(100);
-    expect(dryScore(100)).toBeCloseTo(45, 6);
-    expect(dryScore(400)).toBe(0);
+    expect(dryScore(-5)).toBe(100);
+    expect(Math.round(dryScore(DRY_SCALE_MM))).toBe(37); // 100/e
+    expect(dryScore(50)).toBeGreaterThan(dryScore(100));
+  });
+
+  // The defect the exponential replaces: a straight line clamped at zero stopped telling the
+  // months apart at 182 mm, and in the wet tropics every month is past that. Bali's twelve ERA5
+  // totals (152…394 mm) all scored exactly 0, so the rainfall carried no information and the
+  // ranking fell to temperature — which in Bali recommends the monsoon, because its warmest
+  // months are its wettest.
+  it("dryness still discriminates deep in the wet tropics", () => {
+    const bali = [370, 394, 357, 207, 174, 152, 181, 159];
+    const scores = bali.map(dryScore);
+    expect(new Set(scores.map((v) => Math.round(v))).size).toBe(bali.length);
+    expect(dryScore(152)).toBeGreaterThan(dryScore(394) * 3);
+    // The driest of those months must rank clearly above the wettest.
+    expect(Math.round(dryScore(152))).toBeGreaterThan(Math.round(dryScore(370)) + 15);
+  });
+
+  // ...and the temperate range the old straight line was tuned for barely moves, so no European
+  // destination's window shifts because of this change.
+  it("dryness is within a few points of the old straight line in the temperate range", () => {
+    for (const mm of [0, 10, 20, 30, 40, 50, 60, 70]) {
+      const oldLine = Math.max(0, 100 - mm * 0.55);
+      expect(Math.abs(dryScore(mm) - oldLine), `${mm} mm`).toBeLessThan(6);
+    }
   });
 
   it("rainy DAYS is a different question from the total", () => {
@@ -203,10 +228,10 @@ describe("evalMonth", () => {
 
   // And the other way round: ten millimetres of rain a day is not "Pleasant" at any temperature.
   it("rain caps the score — a perfect thermometer cannot buy out a monsoon", () => {
-    const monsoon = evalMonth(6, row({ mean: 24, high: 27, rain: 300 }), 320);
+    const monsoon = evalMonth(6, row({ mean: 24, high: 27, rain: 700 }), 720);
     expect(monsoon.factors.find((f) => f.key === "warmth")?.value).toBe(100);
-    expect(monsoon.factors.find((f) => f.key === "dry")?.value).toBe(0);
-    expect(monsoon.score).toBeLessThanOrEqual(DRY_CAP_FLOOR);
+    expect(monsoon.factors.find((f) => f.key === "dry")?.value).toBeLessThan(2);
+    expect(monsoon.score).toBeLessThanOrEqual(DRY_CAP_FLOOR + 1);
     expect(monsoon.band).toBe("fair");
   });
 
@@ -281,13 +306,25 @@ describe("bestWindow", () => {
     expect(w.months).toHaveLength(12);
   });
 
-  // Singapore: twelve months that are the same month, and none of them better than fair. "The
-  // best time to visit is January … December" is not a recommendation, and neither is picking
-  // whichever three happen to top a flat list by noise.
+  // A cool, wet, seasonless ocean island: twelve months that are the same month, and none of them
+  // better than fair. "The best time to visit is January … December" is not a recommendation, and
+  // neither is picking whichever three happen to top a flat list by noise.
   it("a flat year that is merely fair reports kind=flat", () => {
-    const evals = evalYear(year(() => ({ mean: 27, high: 31, rain: 170, wetDays: 14, daysInMonth: 30, sun: 5.5, humidity: 84 })));
+    const evals = evalYear(year(() => ({ mean: 8, high: 11, rain: 90, wetDays: 20, daysInMonth: 30, sun: 2.8, humidity: 86 })));
+    expect(seasonSpread(evals)).toBeLessThan(FLAT_SPREAD);
     const w = bestWindow(evals);
     expect(w.kind).toBe("flat");
+    expect(hasRecommendation(w.kind)).toBe(false);
+  });
+
+  // Singapore: hot, humid and wet in equal measure for twelve months, and genuinely visitable in
+  // all of them. "Any time" is the right answer, and it is a DIFFERENT answer from "no month
+  // stands out and none is good" above — which is why the two kinds exist.
+  it("a flat year that is genuinely visitable reports kind=year", () => {
+    const evals = evalYear(year(() => ({ mean: 27, high: 31, rain: 170, wetDays: 14, daysInMonth: 30, sun: 5.5, humidity: 84 })));
+    expect(seasonSpread(evals)).toBeLessThan(FLAT_SPREAD);
+    const w = bestWindow(evals);
+    expect(w.kind).toBe("year");
     expect(hasRecommendation(w.kind)).toBe(false);
   });
 

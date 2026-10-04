@@ -158,9 +158,32 @@ export function warmthScore(dayHigh: number): number {
   return clamp100(100 - off * PER_DEGREE);
 }
 
-/** Dryness from the monthly total. 0 mm → 100; the slope is the long-standing 0.55/mm. */
+/**
+ * Millimetres at which the dryness factor falls to 1/e of its best. The curve is exponential, and
+ * that is the whole point — see dryScore().
+ */
+export const DRY_SCALE_MM = 140;
+
+/**
+ * Dryness from the monthly total, as an exponential decay rather than a straight line.
+ *
+ * THE DEFECT THIS REPLACES. The old rule was `100 − mm × 0.55`, clamped at zero — so dryness hit
+ * zero at 182 mm and stayed there. In a wet-tropical climate EVERY month is past that line, which
+ * means rainfall contributed exactly nothing to the ranking and the whole year was decided on
+ * temperature alone. Measured on /best-time-to-visit/bali (04.10.2026, ERA5 at the island
+ * centroid): 370, 394, 357, 207, 174, 152, 181, 159 mm — twelve months, twelve zeros. And since
+ * Bali's warmest months are the WET ones (27 °C in January against 24 °C in July), a ranking left
+ * to temperature recommends the monsoon. The old page escaped that only by accident: it estimated
+ * the daily high as `mean + 7`, which pushed January past the "too hot" line.
+ *
+ * An exponential keeps resolving where the straight line had flattened — 150 mm scores 34, 180
+ * scores 27, 300 scores 12, 400 scores 6 — while staying within a few points of the old curve in
+ * the temperate range the line was tuned for (50 mm: 70 against 72.5; 20 mm: 87 against 89). So
+ * no temperate destination's window moves, and the wet tropics get a rainfall signal at all.
+ */
 export function dryScore(rainMm: number): number {
-  return clamp100(100 - rainMm * 0.55);
+  if (!Number.isFinite(rainMm) || rainMm <= 0) return 100;
+  return clamp100(100 * Math.exp(-rainMm / DRY_SCALE_MM));
 }
 
 /** Dryness from the COUNT of rainy days — a different question from the total, and the one a

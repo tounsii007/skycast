@@ -74,21 +74,26 @@ function FactorRail({ factors, labels }: { factors: Factor[]; labels: VerdictLab
   if (factors.length < 2) return null;
   return (
     <div className="mt-4" aria-hidden="true">
-      <div className="flex h-7 w-full gap-1 overflow-hidden">
+      <div className="flex w-full items-end gap-1">
         {factors.map((f) => (
-          <div
-            key={f.key}
-            className="relative flex min-w-0 items-end overflow-hidden rounded-md bg-veil-strong"
-            style={{ flexGrow: f.weight, flexBasis: 0 }}
-            title={`${labels.factor[f.key]} ${f.value}`}
-          >
-            <div
-              className="absolute inset-x-0 bottom-0 rounded-md transition-[height] duration-500"
-              style={{ height: `${Math.max(4, f.value)}%`, background: `linear-gradient(0deg, ${FACTOR_COLOR[f.key]}, ${tint(FACTOR_COLOR[f.key], 55)})` }}
-            />
-            {f.weight >= 0.07 && (
-              <span className="relative z-10 mx-auto mb-1 text-ink-soft [&>svg]:size-3">{FACTOR_ICON[f.key]}</span>
-            )}
+          <div key={f.key} className="flex min-w-0 flex-col items-center gap-1" style={{ flexGrow: f.weight, flexBasis: 0 }} title={`${labels.factor[f.key]} ${f.value}`}>
+            {/* The track is drawn to FULL height whatever the value, so the empty part of a weak
+                factor is visible as a gap. A fill-only bar reads as a progress indicator — one
+                long coloured strip — and loses the very thing the rail is for: the distance
+                between what this factor gave and what it could have. */}
+            <div className="relative h-5 w-full overflow-hidden rounded-[5px] bg-veil-strong">
+              <div
+                className="absolute inset-x-0 bottom-0 rounded-[5px]"
+                style={{ height: `${Math.max(4, f.value)}%`, background: `linear-gradient(0deg, ${FACTOR_COLOR[f.key]}, ${tint(FACTOR_COLOR[f.key], 55)})` }}
+              />
+            </div>
+            {/* The icon sits UNDER its bar, like an axis label — inside the fill it was a size-3
+                glyph in ink-soft on a saturated gradient, which at 12 px is a smudge rather than
+                a label. Segments narrower than 7 % of the rail get none: at 320 px that is 19 px
+                of track, too little to hold one legibly. */}
+            <span className="flex h-3 items-center justify-center text-ink-dim [&>svg]:size-3">
+              {f.weight >= 0.07 ? FACTOR_ICON[f.key] : null}
+            </span>
           </div>
         ))}
       </div>

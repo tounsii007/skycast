@@ -63,6 +63,7 @@ import { getClimateDict } from "@/lib/seo/climate-change-i18n";
 import {
   BAND_COLOR,
   TAG_COLOR,
+  bandOf,
   bestWindow,
   evalYear,
   hasRecommendation,
@@ -74,8 +75,10 @@ import {
 } from "@/lib/seo/best-time-bands";
 import { BestTimeVerdict, type VerdictLabels } from "@/components/seo/BestTimeVerdict";
 import { MonthClimateChart, type ClimateColumn } from "@/components/seo/MonthClimateChart";
+import { BestTimeSeasons, type SeasonTile } from "@/components/seo/BestTimeSeasons";
 import { wideRange, labelSep } from "@/lib/i18n-punctuation";
 import { fmtNum } from "@/lib/units";
+import { dominantLimit, factorLabels, limitLabel } from "@/lib/seo/best-time-factor-labels";
 
 const round = (n: number) => Math.round(n);
 const mean = (a: number[]) => (a.length ? a.reduce((s, x) => s + x, 0) / a.length : 0);
@@ -414,31 +417,34 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
     ? { DJF: "Summer", MAM: "Autumn", JJA: "Winter", SON: "Spring" }
     : { DJF: "Winter", MAM: "Spring", JJA: "Summer", SON: "Autumn" };
   const seasonKeys: Season[] = south ? ["JJA", "SON", "DJF", "MAM"] : ["DJF", "MAM", "JJA", "SON"];
-  const seasons = seasonKeys.map((k) => {
+  const seasons: SeasonTile[] = seasonKeys.map((k) => {
     const ms = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].filter((m) => seasonOf(m) === k);
     const st = ms.map((m) => temps[m]).filter(nn);
+    const sh = ms.map((m) => clim.monthlyMaxNormal?.[m] ?? null).filter(nn);
     const sr = ms.map((m) => precs[m]).filter(nn);
     const sc = Math.round(mean(ms.map((m) => evals[m].score)));
-    const band: Band = sc >= 75 ? "ideal" : sc >= 55 ? "good" : sc >= 38 ? "fair" : "avoid";
-    return { name: t(`season.${seasonEn[k]}`), months: ms, avgTemp: st.length ? Math.round(mean(st)) : null, rain: sr.length ? Math.round(sr.reduce((s, x) => s + x, 0)) : null, score: sc, band };
+    // bandOf, not four inline thresholds. The season band and the month band used to be two
+    // copies of the same ladder in one file; a hub that grades differently from the page behind
+    // it is worse than a hub with no grade, and the same goes for two blocks of one page.
+    const band = bandOf(sc);
+    // The season's own weakest point: the factor most of its months are held back by. A season
+    // the page is RECOMMENDING says so instead (see BestTimeSeasons) — never both.
+    const limit = dominantLimit(lang, ms.map((m) => evals[m]));
+    return {
+      name: t(`season.${seasonEn[k]}`),
+      monthNames: ms.map((m) => MONTHS_SHORT[m]),
+      band,
+      score: sc,
+      high: sh.length ? Math.round(mean(sh)) : null,
+      mean: st.length ? Math.round(mean(st)) : null,
+      rain: sr.length ? Math.round(mean(sr)) : null,
+      windowMonths: ms.filter((m) => bestMonths.includes(m)).length,
+      limit,
+    };
   });
 
   const beachT = beachStrings(lang);
-  // Factor names, every one BORROWED from a vertical that already carries it in all 34 languages —
-  // the month tags for temperature and rain, the climate-change metrics for wet days, the beach
-  // view for wind, sunshine and humidity. This round therefore names the reason a month is weak
-  // without adding a single string to translate.
-  const factorLabel: Record<FactorKey, string> = {
-    warmth: t("tag.Hot"),
-    dry: t("tag.Rainy"),
-    rainDays: getClimateDict(lang).metrics.wetDays,
-    sun: beachT("bdSun"),
-    humidity: beachT("humidity"),
-    wind: beachT("wind"),
-  };
-  /** The word for what holds a month back. Warmth splits by side: too hot vs. too cold. */
-  const limitLabelOf = (e: MonthEval): string | null =>
-    e.limiting == null ? null : e.limiting === "warmth" ? t(e.limitingSide === "cold" ? "tag.Cold" : "tag.Hot") : factorLabel[e.limiting];
+  const factorLabel = factorLabels(lang);
   // The twelve-month temperature chart. A CLIMOGRAPH (daily low → daily high per month) on an
   // axis that includes zero, not twelve bars rising from a zero floor: the old `AnimatedBars`
   // strip was handed `Math.max(0, mean)` and therefore drew nothing at all for any month at or
@@ -475,7 +481,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
     tagColor: TAG_COLOR[e.tag] ?? BAND_COLOR[e.band],
     best: bestMonths.includes(e.m),
     score: e.score,
-    limit: limitLabelOf(e),
+    limit: limitLabel(lang, e),
   }));
   const monthLabels: MonthLabels = {
     bestWindow: t("bestWindow"),
@@ -504,8 +510,12 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
     light: tint(ACCENTS.info, 45),
     dry: tint(ACCENTS.info, 22),
   };
-  const bandOf = (r: number | null) => rainBandOf(r, rainMax);
-  const rainBars = precs.map((r, m) => ({ label: MONTHS_SHORT[m], value: nn(r) ? Math.max(0, round(r)) : 0, color: RAIN_BAND_COLOR[bandOf(r)] }));
+  // NOT `bandOf` — that is the comfort ladder, imported above. The two names collided, and
+  // because this one is a `const` declared further down the function the season block above
+  // would have reached it in its temporal dead zone: a ReferenceError at render, not a
+  // type error. tsc caught it only because the two return different unions.
+  const rainBandFor = (r: number | null) => rainBandOf(r, rainMax);
+  const rainBars = precs.map((r, m) => ({ label: MONTHS_SHORT[m], value: nn(r) ? Math.max(0, round(r)) : 0, color: RAIN_BAND_COLOR[rainBandFor(r)] }));
   // Der trockenste und der nassesteste Monat - die zwei Werte, wegen derer man eine
   // Niederschlagsreihe ueberhaupt ansieht, und die nirgends auf der Seite standen.
   const rainMonths = precs.map((r, m) => ({ m, r })).filter((x) => nn(x.r)) as Array<{ m: number; r: number }>;
@@ -516,7 +526,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
   // sondern das Wort zur Farbe, das es bisher nirgends gab.
   const rainBandText = rainMonths.length >= 2
     // Monate ohne Messwert werden uebersprungen, statt still als "trocken" durchzugehen.
-    ? precs.map((r, m) => (nn(r) ? `${MONTHS_LONG[m]}${labelSep(lang)}${t(`rainBand.${bandOf(r)}`)}` : null)).filter(Boolean).join(". ")
+    ? precs.map((r, m) => (nn(r) ? `${MONTHS_LONG[m]}${labelSep(lang)}${t(`rainBand.${rainBandFor(r)}`)}` : null)).filter(Boolean).join(". ")
     : null;
 
   const outlook = (forecast?.daily ?? []).slice(0, 16).map((d) => ({ date: new Date(`${d.date}T00:00:00Z`), code: d.weatherCode, hi: round(d.tempMax), lo: round(d.tempMin), pop: round(d.precipitationProbability) }));
@@ -666,27 +676,18 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
         <p className="mt-3 text-[11px] text-ink-dim">{t("rainNote")}</p>
       </section>
 
-      <section className="rounded-3xl glass p-5">
-        <h2 className="text-sm font-semibold text-ink">{t("seasonBySeason")}</h2>
-        <div className="mt-3 grid grid-cols-2 gap-2.5 lg:grid-cols-4">
-          {seasons.map((s) => {
-            const col = BAND_COLOR[s.band];
-            return (
-              <div key={s.name} className="metric-tile p-3.5">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm font-semibold text-ink">{s.name}</span>
-                  <span className="rounded-full px-2 py-0.5 text-[10px] font-semibold" style={{ background: `${tint(col, 12)}`, color: col }}>{t(`band.${s.band}`)}</span>
-                </div>
-                <div className="mt-2 flex items-baseline gap-1 tnum">
-                  <span className="text-2xl font-bold" style={hotStyle(s.avgTemp ?? 0)}>{s.avgTemp != null ? `${s.avgTemp}°` : "—"}</span>
-                  <span className="text-[11px] text-ink-dim">{t("avg")}</span>
-                </div>
-                <div className="mt-1 flex items-center gap-1 text-[11px] text-ink-dim tnum"><Droplets className="size-3" aria-hidden="true" />{s.rain != null ? `${s.rain} mm` : "—"} · {s.months.map((m) => MONTHS_SHORT[m]).join(" ")}</div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
+      <BestTimeSeasons
+        seasons={seasons}
+        fmt={(v) => intFmt.format(v)}
+        labels={{
+          heading: t("seasonBySeason"),
+          bandLabel: { ideal: t("band.ideal"), good: t("band.good"), fair: t("band.fair"), avoid: t("band.avoid") },
+          high: monthLabels.high,
+          avg: t("avg"),
+          rain: monthLabels.rain,
+          bestWindow: t("bestWindow"),
+        }}
+      />
 
       {/* De-duplicated vs. /climate: this page owns the TRAVEL-TIMING angle (warmest/coolest
           month), while the all-time records + long-term warming trend — pure climate-reference —
