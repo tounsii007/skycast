@@ -260,14 +260,19 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
   const startIdx = data.startsInMin != null ? steps.findIndex((s) => s.minFromNow >= (data.startsInMin as number)) : -1;
   const stopIdx = data.stopsInMin != null ? steps.findIndex((s) => s.minFromNow >= (data.stopsInMin as number)) : -1;
 
-  // ── Die trockenste Strecke ───────────────────────────────────────────────────────────
+  // ── Die laengste trockene Strecke ────────────────────────────────────────────────────
   // Die Karte nannte bisher nur die SPITZE — die Stunde, in der es am ehesten regnet. Wer einen
   // Spaziergang legen will, fragt das Gegenteil: welche zusammenhaengenden Stunden bleiben
   // verlaesslich trocken. Unter 20 % Regenwahrscheinlichkeit ist die Schwelle, unter der eine
   // Stunde als planbar trocken gilt; gemeldet wird die LAENGSTE solche Strecke, und nur wenn sie
   // mindestens zwei Stunden traegt (eine einzelne Stunde ist kein Fenster).
+  //
+  // Der Name hiess vor dieser Korrektur `driestRun`, und genau daraus wurde das falsche
+  // Etikett: 33 der 34 Fassungen versprachen die TROCKENSTE Strecke, waehrend hier die
+  // laengste gewaehlt wird — eine kurze Strecke bei 2 % verliert gegen eine lange bei 19 %.
+  // Nur das Arabische beschrieb, was der Code tut. Der Name ist deshalb Teil der Korrektur.
   const DRY_PROB_MAX = 20;
-  const driestRun = (() => {
+  const longestDryRun = (() => {
     let best: { from: string; to: string; len: number } | null = null;
     let run: { from: string; to: string; len: number } | null = null;
     for (const hr of hours) {
@@ -513,9 +518,9 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
                   ein Loch, das wie ein Ausfall aussieht. Die Schwesteransicht
                   (ForecastConfidence, `reliableNone`) macht es genau so; `dryHoursNone` war in
                   34 Sprachen uebersetzt und hatte bis v1.37.32 keine Rendering-Stelle. */}
-              {driestRun ? (
+              {longestDryRun ? (
                 <StatusPill color={ACCENTS.good}>
-                  {p("dryHours")} <span className="tnum" dir="ltr">{numRange(hourClock(driestRun.from), hourClock(driestRun.to), lang)}</span>
+                  {p("dryHours")} <span className="tnum" dir="ltr">{numRange(hourClock(longestDryRun.from), hourClock(longestDryRun.to), lang)}</span>
                 </StatusPill>
               ) : (
                 <StatusPill color={ACCENTS.bad}>{p("dryHoursNone")}</StatusPill>

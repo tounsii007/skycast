@@ -2,7 +2,7 @@ import type { PageLang } from "@/lib/seo/i18n-seo";
 
 // Die ZUSAMMENFASSUNGS-CHIPS der Fachansichten — die kleine Zeile, die ueber einem Diagramm sagt,
 // worauf man schauen soll: „Bester Tag · Donnerstag · 2,1 m", „Verlaesslich bis · Samstag",
-// „Schlimmster Tag · Dienstag", „Trockenste Strecke · 14-17 Uhr", „Tiefster Wert · 42 cm".
+// „Schlimmster Tag · Dienstag", „Laengste trockene Strecke · 14-17 Uhr", „Tiefster Wert · 42 cm".
 //
 // ALLE ZEHN GAB ES NUR AUF EN UND DE. Gemessen am 04.10.2026 ueber `ps()`, also an dem, was die
 // Seite tatsaechlich aufloest: 10 Schluessel x 32 Sprachen = 320 Zeichenketten fielen auf
@@ -27,7 +27,7 @@ export const SUMMARY_CHIP_LOCALES: Partial<Record<PageLang, Record<string, strin
   "ar": {
     "nowcast.totalLabel": "الإجمالي",
     "nowcast.dryHours": "أطول فترة جافة",
-    "nowcast.dryHoursNone": "لا توجد ساعة في هذه النافذة تبقى جافة بشكل موثوق.",
+    "nowcast.dryHoursNone": "لا تبقى ساعتان متتاليتان جافتين بشكل موثوق.",
     "surf.bestDay": "أفضل يوم",
     "confidence.reliableThrough": "موثوق حتى",
     "confidence.reliableNone": "حتى الأيام القريبة غير مؤكدة فعلاً هنا.",
@@ -38,8 +38,8 @@ export const SUMMARY_CHIP_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   "bg": {
     "nowcast.totalLabel": "Общо",
-    "nowcast.dryHours": "Най-сух период",
-    "nowcast.dryHoursNone": "Нито един час в този интервал не остава надеждно сух.",
+    "nowcast.dryHours": "Най-дълъг сух период",
+    "nowcast.dryHoursNone": "Няма два поредни часа, които да останат надеждно сухи.",
     "surf.bestDay": "Най-добър ден",
     "confidence.reliableThrough": "Надеждно до",
     "confidence.reliableNone": "Дори близките дни тук са наистина несигурни.",
@@ -50,8 +50,8 @@ export const SUMMARY_CHIP_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   "ca": {
     "nowcast.totalLabel": "Total",
-    "nowcast.dryHours": "Tram més sec",
-    "nowcast.dryHoursNone": "Cap hora d'aquesta finestra no es manté seca de manera fiable.",
+    "nowcast.dryHours": "Tram sec més llarg",
+    "nowcast.dryHoursNone": "No hi ha dues hores seguides que es mantinguin seques de manera fiable.",
     "surf.bestDay": "Millor dia",
     "confidence.reliableThrough": "Fiable fins",
     "confidence.reliableNone": "Fins i tot els pròxims dies són realment incerts aquí.",
@@ -62,8 +62,8 @@ export const SUMMARY_CHIP_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   "cs": {
     "nowcast.totalLabel": "Celkem",
-    "nowcast.dryHours": "Nejsušší úsek",
-    "nowcast.dryHoursNone": "Žádná hodina v tomto okně nezůstane spolehlivě suchá.",
+    "nowcast.dryHours": "Nejdelší suchý úsek",
+    "nowcast.dryHoursNone": "Ani dvě hodiny za sebou nezůstanou spolehlivě suché.",
     "surf.bestDay": "Nejlepší den",
     "confidence.reliableThrough": "Spolehlivé do",
     "confidence.reliableNone": "I nejbližší dny jsou tu opravdu nejisté.",
@@ -74,8 +74,8 @@ export const SUMMARY_CHIP_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   "da": {
     "nowcast.totalLabel": "I alt",
-    "nowcast.dryHours": "Tørreste periode",
-    "nowcast.dryHoursNone": "Ingen time i dette vindue forbliver pålideligt tør.",
+    "nowcast.dryHours": "Længste tørre periode",
+    "nowcast.dryHoursNone": "Ingen to timer i træk forbliver pålideligt tørre.",
     "surf.bestDay": "Bedste dag",
     "confidence.reliableThrough": "Pålideligt til og med",
     "confidence.reliableNone": "Selv de nærmeste dage er reelt usikre her.",
@@ -86,8 +86,8 @@ export const SUMMARY_CHIP_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   "el": {
     "nowcast.totalLabel": "Σύνολο",
-    "nowcast.dryHours": "Πιο στεγνό διάστημα",
-    "nowcast.dryHoursNone": "Καμία ώρα σε αυτό το διάστημα δεν παραμένει αξιόπιστα στεγνή.",
+    "nowcast.dryHours": "Μεγαλύτερο στεγνό διάστημα",
+    "nowcast.dryHoursNone": "Ούτε δύο διαδοχικές ώρες δεν παραμένουν αξιόπιστα στεγνές.",
     "surf.bestDay": "Καλύτερη μέρα",
     "confidence.reliableThrough": "Αξιόπιστο έως",
     "confidence.reliableNone": "Ακόμη και οι επόμενες μέρες είναι πραγματικά αβέβαιες εδώ.",
@@ -98,8 +98,8 @@ export const SUMMARY_CHIP_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   "es": {
     "nowcast.totalLabel": "Total",
-    "nowcast.dryHours": "Tramo más seco",
-    "nowcast.dryHoursNone": "Ninguna hora de esta ventana se mantiene seca de forma fiable.",
+    "nowcast.dryHours": "Tramo seco más largo",
+    "nowcast.dryHoursNone": "No hay dos horas seguidas que se mantengan secas de forma fiable.",
     "surf.bestDay": "Mejor día",
     "confidence.reliableThrough": "Fiable hasta el",
     "confidence.reliableNone": "Incluso los próximos días son realmente inciertos aquí.",
@@ -110,8 +110,8 @@ export const SUMMARY_CHIP_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   "et": {
     "nowcast.totalLabel": "Kokku",
-    "nowcast.dryHours": "Kuivim lõik",
-    "nowcast.dryHoursNone": "Ükski tund selles aknas ei püsi kindlalt kuiv.",
+    "nowcast.dryHours": "Pikim kuiv periood",
+    "nowcast.dryHoursNone": "Pole kahte kindlalt kuiva tundi järjest.",
     "surf.bestDay": "Parim päev",
     "confidence.reliableThrough": "Usaldusväärne",
     "confidence.reliableNone": "Isegi lähipäevad on siin tõeliselt ebakindlad.",
@@ -122,8 +122,8 @@ export const SUMMARY_CHIP_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   "fa": {
     "nowcast.totalLabel": "مجموع",
-    "nowcast.dryHours": "خشک‌ترین بازه",
-    "nowcast.dryHoursNone": "هیچ ساعتی در این بازه به‌طور مطمئن خشک نمی‌ماند.",
+    "nowcast.dryHours": "طولانی‌ترین بازهٔ خشک",
+    "nowcast.dryHoursNone": "هیچ بازهٔ دوساعته‌ای به‌طور قابل اتکا خشک نمی‌ماند.",
     "surf.bestDay": "بهترین روز",
     "confidence.reliableThrough": "قابل اتکا تا",
     "confidence.reliableNone": "حتی روزهای نزدیک هم اینجا واقعاً نامطمئن‌اند.",
@@ -134,8 +134,8 @@ export const SUMMARY_CHIP_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   "fi": {
     "nowcast.totalLabel": "Yhteensä",
-    "nowcast.dryHours": "Kuivin jakso",
-    "nowcast.dryHoursNone": "Yksikään tunti tässä jaksossa ei pysy luotettavasti kuivana.",
+    "nowcast.dryHours": "Pisin poutajakso",
+    "nowcast.dryHoursNone": "Pouta ei kestä luotettavasti kahta peräkkäistä tuntia.",
     "surf.bestDay": "Paras päivä",
     "confidence.reliableThrough": "Luotettava",
     "confidence.reliableNone": "Jopa lähipäivät ovat täällä aidosti epävarmoja.",
@@ -146,8 +146,8 @@ export const SUMMARY_CHIP_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   "fr": {
     "nowcast.totalLabel": "Cumul",
-    "nowcast.dryHours": "Période la plus sèche",
-    "nowcast.dryHoursNone": "Aucune heure de cette fenêtre ne reste vraiment au sec.",
+    "nowcast.dryHours": "Créneau sec le plus long",
+    "nowcast.dryHoursNone": "Il n'y a pas deux heures d'affilée qui restent au sec de façon fiable.",
     "surf.bestDay": "Meilleur jour",
     "confidence.reliableThrough": "Fiable jusqu'à",
     "confidence.reliableNone": "Même les prochains jours sont vraiment incertains ici.",
@@ -158,8 +158,8 @@ export const SUMMARY_CHIP_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   "hr": {
     "nowcast.totalLabel": "Ukupno",
-    "nowcast.dryHours": "Najsuši dio",
-    "nowcast.dryHoursNone": "Nijedan sat u ovom razdoblju ne ostaje pouzdano suh.",
+    "nowcast.dryHours": "Najduže suho razdoblje",
+    "nowcast.dryHoursNone": "Ni dva sata zaredom ne ostaju pouzdano suha.",
     "surf.bestDay": "Najbolji dan",
     "confidence.reliableThrough": "Pouzdano do",
     "confidence.reliableNone": "Čak su i najbliži dani ovdje uistinu neizvjesni.",
@@ -170,8 +170,8 @@ export const SUMMARY_CHIP_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   "hu": {
     "nowcast.totalLabel": "Összesen",
-    "nowcast.dryHours": "Legszárazabb szakasz",
-    "nowcast.dryHoursNone": "Ebben az ablakban egyetlen óra sem marad megbízhatóan száraz.",
+    "nowcast.dryHours": "Leghosszabb száraz szakasz",
+    "nowcast.dryHoursNone": "Két egymást követő óra sem marad megbízhatóan száraz.",
     "surf.bestDay": "Legjobb nap",
     "confidence.reliableThrough": "Megbízható",
     "confidence.reliableNone": "Itt még a közeli napok is igazán bizonytalanok.",
@@ -182,8 +182,8 @@ export const SUMMARY_CHIP_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   "is": {
     "nowcast.totalLabel": "Samtals",
-    "nowcast.dryHours": "Þurrasti kaflinn",
-    "nowcast.dryHoursNone": "Engin klukkustund á þessu tímabili helst áreiðanlega þurr.",
+    "nowcast.dryHours": "Lengsti þurri kaflinn",
+    "nowcast.dryHoursNone": "Engar tvær klukkustundir í röð haldast áreiðanlega þurrar.",
     "surf.bestDay": "Besti dagurinn",
     "confidence.reliableThrough": "Áreiðanlegt til",
     "confidence.reliableNone": "Jafnvel næstu dagar eru raunverulega óvissir hér.",
@@ -194,8 +194,8 @@ export const SUMMARY_CHIP_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   "it": {
     "nowcast.totalLabel": "Totale",
-    "nowcast.dryHours": "Intervallo più asciutto",
-    "nowcast.dryHoursNone": "Nessuna ora di questa finestra resta asciutta in modo affidabile.",
+    "nowcast.dryHours": "Periodo asciutto più lungo",
+    "nowcast.dryHoursNone": "Non ci sono due ore consecutive che restino asciutte in modo affidabile.",
     "surf.bestDay": "Giorno migliore",
     "confidence.reliableThrough": "Affidabile fino a",
     "confidence.reliableNone": "Anche i prossimi giorni sono davvero incerti qui.",
@@ -206,8 +206,8 @@ export const SUMMARY_CHIP_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   "ja": {
     "nowcast.totalLabel": "合計",
-    "nowcast.dryHours": "最も乾いた時間帯",
-    "nowcast.dryHoursNone": "この時間帯に確実に雨が降らない時間はありません。",
+    "nowcast.dryHours": "雨なし最長時間帯",
+    "nowcast.dryHoursNone": "雨の降りにくい時間が2時間以上続くことはありません。",
     "surf.bestDay": "ベストな日",
     "confidence.reliableThrough": "信頼できるのは",
     "confidence.reliableNone": "ここでは直近の数日でさえ本当に不確実です。",
@@ -220,8 +220,8 @@ export const SUMMARY_CHIP_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   "ko": {
     "nowcast.totalLabel": "합계",
-    "nowcast.dryHours": "가장 건조한 구간",
-    "nowcast.dryHoursNone": "이 구간에서 확실히 건조한 시간은 없습니다.",
+    "nowcast.dryHours": "비 없는 최장 구간",
+    "nowcast.dryHoursNone": "비 올 확률이 낮은 시간대가 2시간 이상 이어지지 않습니다.",
     "surf.bestDay": "가장 좋은 날",
     "confidence.reliableThrough": "신뢰 가능 기간",
     "confidence.reliableNone": "이곳은 가까운 날짜조차 정말 불확실합니다.",
@@ -234,8 +234,8 @@ export const SUMMARY_CHIP_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   "lt": {
     "nowcast.totalLabel": "Iš viso",
-    "nowcast.dryHours": "Sausiausias tarpsnis",
-    "nowcast.dryHoursNone": "Nė viena šio laikotarpio valanda neišlieka patikimai sausa.",
+    "nowcast.dryHours": "Ilgiausias sausas tarpsnis",
+    "nowcast.dryHoursNone": "Nėra dviejų patikimai sausų valandų iš eilės.",
     "surf.bestDay": "Geriausia diena",
     "confidence.reliableThrough": "Patikima iki",
     "confidence.reliableNone": "Net artimiausios dienos čia tikrai neaiškios.",
@@ -246,8 +246,8 @@ export const SUMMARY_CHIP_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   "lv": {
     "nowcast.totalLabel": "Kopā",
-    "nowcast.dryHours": "Sausākais posms",
-    "nowcast.dryHoursNone": "Neviena stunda šajā periodā nepaliek droši sausa.",
+    "nowcast.dryHours": "Ilgākais sausais posms",
+    "nowcast.dryHoursNone": "Nav divu droši sausu stundu pēc kārtas.",
     "surf.bestDay": "Labākā diena",
     "confidence.reliableThrough": "Uzticami līdz",
     "confidence.reliableNone": "Pat tuvākās dienas šeit ir patiesi nenoteiktas.",
@@ -258,8 +258,8 @@ export const SUMMARY_CHIP_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   "nb": {
     "nowcast.totalLabel": "Totalt",
-    "nowcast.dryHours": "Tørreste periode",
-    "nowcast.dryHoursNone": "Ingen time i dette vinduet holder seg pålitelig tørr.",
+    "nowcast.dryHours": "Lengste tørre periode",
+    "nowcast.dryHoursNone": "Ingen to timer på rad holder seg pålitelig tørre.",
     "surf.bestDay": "Beste dag",
     "confidence.reliableThrough": "Pålitelig til og med",
     "confidence.reliableNone": "Selv de nærmeste dagene er reelt usikre her.",
@@ -270,8 +270,8 @@ export const SUMMARY_CHIP_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   "nl": {
     "nowcast.totalLabel": "Totaal",
-    "nowcast.dryHours": "Droogste periode",
-    "nowcast.dryHoursNone": "Geen enkel uur in deze periode blijft betrouwbaar droog.",
+    "nowcast.dryHours": "Langste droge periode",
+    "nowcast.dryHoursNone": "Het blijft geen twee uur op rij betrouwbaar droog.",
     "surf.bestDay": "Beste dag",
     "confidence.reliableThrough": "Betrouwbaar tot en met",
     "confidence.reliableNone": "Zelfs de komende dagen zijn hier echt onzeker.",
@@ -282,8 +282,8 @@ export const SUMMARY_CHIP_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   "pl": {
     "nowcast.totalLabel": "Łącznie",
-    "nowcast.dryHours": "Najsuchszy odcinek",
-    "nowcast.dryHoursNone": "Żadna godzina w tym oknie nie pozostaje niezawodnie sucha.",
+    "nowcast.dryHours": "Najdłuższy suchy okres",
+    "nowcast.dryHoursNone": "Nie ma dwóch suchych godzin z rzędu, na które można liczyć.",
     "surf.bestDay": "Najlepszy dzień",
     "confidence.reliableThrough": "Wiarygodne do",
     "confidence.reliableNone": "Nawet najbliższe dni są tu naprawdę niepewne.",
@@ -294,8 +294,8 @@ export const SUMMARY_CHIP_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   "pt": {
     "nowcast.totalLabel": "Total",
-    "nowcast.dryHours": "Período mais seco",
-    "nowcast.dryHoursNone": "Nenhuma hora desta janela permanece seca de forma fiável.",
+    "nowcast.dryHours": "Intervalo seco mais longo",
+    "nowcast.dryHoursNone": "Não há duas horas seguidas que permaneçam secas de forma fiável.",
     "surf.bestDay": "Melhor dia",
     "confidence.reliableThrough": "Fiável até",
     "confidence.reliableNone": "Mesmo os próximos dias são realmente incertos aqui.",
@@ -306,8 +306,8 @@ export const SUMMARY_CHIP_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   "ro": {
     "nowcast.totalLabel": "Total",
-    "nowcast.dryHours": "Intervalul cel mai uscat",
-    "nowcast.dryHoursNone": "Nicio oră din acest interval nu rămâne cu adevărat uscată.",
+    "nowcast.dryHours": "Cel mai lung interval uscat",
+    "nowcast.dryHoursNone": "Nu există două ore consecutive care să rămână uscate în mod fiabil.",
     "surf.bestDay": "Cea mai bună zi",
     "confidence.reliableThrough": "De încredere până",
     "confidence.reliableNone": "Chiar și zilele următoare sunt cu adevărat incerte aici.",
@@ -318,8 +318,8 @@ export const SUMMARY_CHIP_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   "ru": {
     "nowcast.totalLabel": "Всего",
-    "nowcast.dryHours": "Самый сухой период",
-    "nowcast.dryHoursNone": "Ни один час в этом окне не остаётся надёжно сухим.",
+    "nowcast.dryHours": "Самый длинный сухой отрезок",
+    "nowcast.dryHoursNone": "Нет двух надёжно сухих часов подряд.",
     "surf.bestDay": "Лучший день",
     "confidence.reliableThrough": "Надёжно до",
     "confidence.reliableNone": "Здесь даже ближайшие дни по-настоящему неопределённы.",
@@ -330,8 +330,8 @@ export const SUMMARY_CHIP_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   "sk": {
     "nowcast.totalLabel": "Spolu",
-    "nowcast.dryHours": "Najsuchší úsek",
-    "nowcast.dryHoursNone": "Žiadna hodina v tomto okne nezostane spoľahlivo suchá.",
+    "nowcast.dryHours": "Najdlhší suchý úsek",
+    "nowcast.dryHoursNone": "Ani dve hodiny po sebe nezostanú spoľahlivo suché.",
     "surf.bestDay": "Najlepší deň",
     "confidence.reliableThrough": "Spoľahlivé do",
     "confidence.reliableNone": "Aj najbližšie dni sú tu naozaj neisté.",
@@ -342,8 +342,8 @@ export const SUMMARY_CHIP_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   "sl": {
     "nowcast.totalLabel": "Skupaj",
-    "nowcast.dryHours": "Najbolj suh odsek",
-    "nowcast.dryHoursNone": "Nobena ura v tem oknu ne ostane zanesljivo suha.",
+    "nowcast.dryHours": "Najdaljše suho obdobje",
+    "nowcast.dryHoursNone": "Niti dve zaporedni uri ne ostaneta zanesljivo suhi.",
     "surf.bestDay": "Najboljši dan",
     "confidence.reliableThrough": "Zanesljivo do",
     "confidence.reliableNone": "Tu so tudi najbližji dnevi zares negotovi.",
@@ -354,8 +354,8 @@ export const SUMMARY_CHIP_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   "sv": {
     "nowcast.totalLabel": "Totalt",
-    "nowcast.dryHours": "Torraste perioden",
-    "nowcast.dryHoursNone": "Ingen timme i det här fönstret förblir pålitligt torr.",
+    "nowcast.dryHours": "Längsta torra perioden",
+    "nowcast.dryHoursNone": "Inga två timmar i rad förblir pålitligt torra.",
     "surf.bestDay": "Bästa dagen",
     "confidence.reliableThrough": "Tillförlitligt till och med",
     "confidence.reliableNone": "Även de närmaste dagarna är verkligt osäkra här.",
@@ -366,8 +366,8 @@ export const SUMMARY_CHIP_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   "tr": {
     "nowcast.totalLabel": "Toplam",
-    "nowcast.dryHours": "En kurak aralık",
-    "nowcast.dryHoursNone": "Bu aralıkta güvenilir şekilde kuru kalan bir saat yok.",
+    "nowcast.dryHours": "En uzun yağışsız aralık",
+    "nowcast.dryHoursNone": "Üst üste iki saat bile güvenilir şekilde yağışsız kalmıyor.",
     "surf.bestDay": "En iyi gün",
     "confidence.reliableThrough": "Güvenilir",
     "confidence.reliableNone": "Burada yakın günler bile gerçekten belirsiz.",
@@ -378,8 +378,8 @@ export const SUMMARY_CHIP_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   "uk": {
     "nowcast.totalLabel": "Разом",
-    "nowcast.dryHours": "Найсухіший відрізок",
-    "nowcast.dryHoursNone": "Жодна година в цьому вікні не лишається надійно сухою.",
+    "nowcast.dryHours": "Найдовший сухий відрізок",
+    "nowcast.dryHoursNone": "Немає двох надійно сухих годин поспіль.",
     "surf.bestDay": "Найкращий день",
     "confidence.reliableThrough": "Надійно до",
     "confidence.reliableNone": "Тут навіть найближчі дні справді непевні.",
@@ -390,8 +390,8 @@ export const SUMMARY_CHIP_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   "vi": {
     "nowcast.totalLabel": "Tổng",
-    "nowcast.dryHours": "Khoảng khô nhất",
-    "nowcast.dryHoursNone": "Không có giờ nào trong khoảng này chắc chắn khô ráo.",
+    "nowcast.dryHours": "Khoảng khô dài nhất",
+    "nowcast.dryHoursNone": "Không có hai giờ liên tiếp nào đủ khô ráo.",
     "surf.bestDay": "Ngày đẹp nhất",
     "confidence.reliableThrough": "Đáng tin đến",
     "confidence.reliableNone": "Ở đây ngay cả những ngày sắp tới cũng thực sự khó đoán.",
@@ -404,8 +404,8 @@ export const SUMMARY_CHIP_LOCALES: Partial<Record<PageLang, Record<string, strin
   },
   "zh": {
     "nowcast.totalLabel": "合计",
-    "nowcast.dryHours": "最干燥的时段",
-    "nowcast.dryHoursNone": "该时段内没有哪个小时能确保无雨。",
+    "nowcast.dryHours": "最长无雨时段",
+    "nowcast.dryHoursNone": "该时段内没有连续两小时都无雨。",
     "surf.bestDay": "最佳日期",
     "confidence.reliableThrough": "可靠至",
     "confidence.reliableNone": "这里连最近几天都确实难以确定。",

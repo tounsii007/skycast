@@ -12,7 +12,7 @@
 // niederlaendisches „Total", ein italienisches „Home", ein spanisches „Asia" sind echte
 // Uebersetzungen, und 69 der 82 Treffer der ersten Messung waren genau das. Gezaehlt wird nur,
 // was auch in drei oder mehr der neun nicht lateinisch schreibenden Sprachen Zeichen fuer Zeichen
-// englisch ist. „Driest stretch" ist kein japanisches Wort.
+// englisch ist. „Longest dry stretch" ist kein japanisches Wort.
 import { describe, expect, it } from "vitest";
 import { SEO_LANGS } from "./i18n-seo";
 import { CR_I18N } from "./climate-risk-i18n";
@@ -90,13 +90,13 @@ describe("das Kriterium selbst", () => {
   };
 
   it("meldet einen Schluessel, der in den nicht-lateinischen Sprachen englisch bleibt", () => {
-    const leck: Record<string, Record<string, string>> = { en: { a: "Driest stretch" } };
+    const leck: Record<string, Record<string, string>> = { en: { a: "Longest dry stretch" } };
     // ja/zh/ko/ar/fa/el/ru/uk/bg fehlen -> der Lookup faellt auf EN zurueck.
     expect(probe(leck)).toEqual(["a"]);
   });
 
   it("meldet NICHT, was uebersetzt ist", () => {
-    const ok: Record<string, Record<string, string>> = { en: { a: "Driest stretch" } };
+    const ok: Record<string, Record<string, string>> = { en: { a: "Longest dry stretch" } };
     for (const l of NON_LATIN) ok[l] = { a: `uebersetzt-${l}` };
     expect(probe(ok)).toEqual([]);
   });

@@ -14,7 +14,7 @@
 // niederlaendisches „Total", ein italienisches „Home", ein spanisches „Asia" sind echte
 // Uebersetzungen. Das Kriterium ist deshalb die SCHRIFT: ist ein Schluessel auch in drei oder
 // mehr Sprachen, die nicht lateinisch schreiben, Zeichen fuer Zeichen englisch, dann kann das
-// keine Uebersetzung sein — „Driest stretch" ist kein japanisches Wort. Damit faellt der ganze
+// keine Uebersetzung sein — „Longest dry stretch" ist kein japanisches Wort. Damit faellt der
 // Fehlalarm weg und der Befund bleibt stehen.
 import { describe, expect, it } from "vitest";
 import { ps, EN_PAGE_STRINGS } from "./i18n-seo-pages";
