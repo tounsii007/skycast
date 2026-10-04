@@ -270,3 +270,25 @@ describe("severity alert-text contrast — AlertsCard title/badge (WCAG 2.1 AA)"
     });
   }
 });
+
+// ── Die Hoehenrampe der Gipfel-Rangliste, dunkles Thema ──────────────────────
+//
+// Das Gegenstueck zu dem Block in contrast-light.test.ts. Die vier Farben faerben BALKEN, also
+// gilt 3:1 (WCAG 1.4.11, "Non-text Contrast"), und zwar gegen ihr EIGENES Gleis: die Balken
+// liegen in `veil-strong` auf dem Glas, nicht direkt auf der Karte.
+//
+// Im dunklen Thema war die Rampe immer in Ordnung (gemessen 04.10.2026: 12,0 / 7,8 / 4,4 /
+// 4,3) — sie wurde dafuer entworfen. Rot war allein das helle Thema. Dieser Block haelt fest,
+// dass die Reparatur dort die Lage hier nicht verschiebt.
+describe("dark theme: Hoehenrampe der Rangliste (Nicht-Text-Kontrast)", () => {
+  const veilStrong = readRgbaToken("veil-strong");
+  const glass = over(panel.rgb, panel.alpha, bg);
+  const trackRgb = over(veilStrong.rgb, veilStrong.alpha, glass);
+  for (const tok of ["alt-veg", "alt-rock", "alt-rock-high", "alt-snow"] as const) {
+    const rgb = readHexToken(tok);
+    it(`${tok} clears 3:1 on its own track`, () => {
+      const ratio = contrastRatio(rgb, trackRgb);
+      expect(ratio, `${tok} on veil-strong track = ${round2(ratio)}:1 (need >= 3:1)`).toBeGreaterThanOrEqual(3);
+    });
+  }
+});
