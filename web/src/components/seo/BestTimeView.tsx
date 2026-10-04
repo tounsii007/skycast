@@ -60,6 +60,22 @@ import { getTravelNormalsCached } from "@/lib/seo/travel-normals";
 // climate-change view (wet days) — so the new columns needed no new translations at all.
 import { histStr } from "@/lib/seo/history-locales";
 import { getClimateDict } from "@/lib/seo/climate-change-i18n";
+import {
+  BAND_COLOR,
+  TAG_COLOR,
+  bestWindow,
+  evalYear,
+  hasRecommendation,
+  seasonSpread,
+  type Band,
+  type FactorKey,
+  type MonthEval,
+  type MonthInput,
+} from "@/lib/seo/best-time-bands";
+import { BestTimeVerdict, type VerdictLabels } from "@/components/seo/BestTimeVerdict";
+import { MonthClimateChart, type ClimateColumn } from "@/components/seo/MonthClimateChart";
+import { wideRange } from "@/lib/i18n-punctuation";
+import { fmtNum } from "@/lib/units";
 
 const round = (n: number) => Math.round(n);
 const mean = (a: number[]) => (a.length ? a.reduce((s, x) => s + x, 0) / a.length : 0);
@@ -162,23 +178,9 @@ export async function bestTimeMetadata(segments: string[], lang: string): Promis
   };
 }
 
-type Band = "ideal" | "good" | "fair" | "avoid";
-const BAND_COLOR: Record<Band, string> = { ideal: ACCENTS.good, good: ACCENTS.teal, fair: ACCENTS.mod, avoid: "#7c89a6" };
-const TAG_COLOR: Record<string, string> = { Ideal: ACCENTS.good, Pleasant: ACCENTS.teal, Mild: ACCENTS.mod, Hot: ACCENTS.hot, Cold: ACCENTS.cold, Rainy: ACCENTS.info, Cool: "#7c89a6", "—": "#7c89a6" };
-
-interface MonthEval { m: number; temp: number | null; rain: number | null; score: number; band: Band; tag: string }
-
-function evalMonth(m: number, temp: number | null, rain: number | null, maxRain: number): MonthEval {
-  if (!nn(temp)) return { m, temp: null, rain, score: 0, band: "avoid", tag: "—" };
-  const highEst = temp + 7;
-  const tScore = highEst >= 20 && highEst <= 28 ? 100 : Math.max(0, 100 - (highEst < 20 ? 20 - highEst : highEst - 28) * 6);
-  const rScore = !nn(rain) ? 80 : Math.max(0, 100 - rain * 0.55);
-  const score = Math.round(tScore * 0.62 + rScore * 0.38);
-  const band: Band = score >= 75 ? "ideal" : score >= 55 ? "good" : score >= 38 ? "fair" : "avoid";
-  const wet = nn(rain) && rain >= Math.max(95, maxRain * 0.8);
-  const tag = highEst >= 33 ? "Hot" : temp < 7 ? "Cold" : wet ? "Rainy" : band === "ideal" ? "Ideal" : band === "good" ? "Pleasant" : band === "fair" ? "Mild" : "Cool";
-  return { m, temp, rain, score, band, tag };
-}
+// The rating itself lives in lib/seo/best-time-bands — pure, unit-tested and importable by the
+// region hubs, which previously could not say a word about WHEN to go because the only copy of
+// this logic was inline in this file. See that module's header for what changed and why.
 
 export async function BestTimeView({ segments, lang }: { segments: string[]; lang: string }) {
   const p = await resolveBestTime(segments);
@@ -271,6 +273,11 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
   const MONTHS_LONG = Array.from({ length: 12 }, (_, m) => monthLabel(m, "long"));
   const MONTHS_SHORT = Array.from({ length: 12 }, (_, m) => monthLabel(m, "short"));
   const listMonths = (names: string[]) => { try { return new Intl.ListFormat(lang, { type: "conjunction" }).format(names); } catch { return names.join(", "); } };
+  // Integers through the house formatter, not a bare Intl.NumberFormat(lang): `fmtNum` routes via
+  // stableCalendarTag, which pins ar/fa to Latin digits — the standing product decision for every
+  // locale (lib/units, localizeDigits). A chart that built its own formatter would be the one
+  // place on the page that quietly opted out of it.
+  const intFmt = { format: (v: number) => fmtNum(v, lang) };
 
   const year = new Date().getUTCFullYear();
   const [clim, forecast, travel] = await Promise.all([
@@ -345,13 +352,58 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
   const tMin = validTemps.length ? Math.min(...validTemps) : 0;
   const tMax = validTemps.length ? Math.max(...validTemps) : 0;
 
-  const evals = temps.map((tm, m) => evalMonth(m, tm, precs[m], maxRain));
-  let best = evals.filter((e) => e.band === "ideal");
-  if (!best.length) best = [...evals].sort((a, b) => b.score - a.score).slice(0, 3).sort((a, b) => a.m - b.m);
-  const bestMonths = best.map((e) => e.m);
+  // One MonthInput per month, carrying everything the page already shows: the daily maximum and
+  // minimum normals (so the rating stops running on `mean + 7`), the rainfall total, the wet-day
+  // count and — when the optional travel pull came back — wind, sunshine and humidity.
+  const daysIn = (m: number) => new Date(Date.UTC(2001, m + 1, 0)).getUTCDate();
+  const monthInputs: MonthInput[] = temps.map((tm, m) => ({
+    mean: tm,
+    high: clim.monthlyMaxNormal?.[m] ?? null,
+    low: clim.monthlyMinNormal?.[m] ?? null,
+    rain: precs[m] ?? null,
+    wetDays: clim.monthlyWetDays?.[m] ?? null,
+    daysInMonth: daysIn(m),
+    wind: travel?.windMax[m] ?? null,
+    sun: travel?.sunHours[m] ?? null,
+    humidity: travel?.humidity[m] ?? null,
+  }));
+  const evals: MonthEval[] = evalYear(monthInputs);
+  // The window is a RUN, and the year is a circle — see bestWindow(). `kind` says what sort of
+  // answer this place even has, and the page is shaped by it: a destination with no decent month
+  // gets no window card and no "comfortable, drier conditions" sentence.
+  const win = bestWindow(evals);
+  const recommend = hasRecommendation(win.kind);
+  const bestMonths = recommend ? win.months : [];
   const bestNames = bestMonths.map((m) => MONTHS_LONG[m]);
+  const bestEvals = bestMonths.map((m) => evals[m]);
+  // The 24-hour mean of the window — the figure `summaryBest` and `avgAbout` have always quoted.
   const avgBest = bestMonths.length ? Math.round(mean(bestMonths.map((m) => temps[m] ?? 0))) : null;
-  const bestScore = best.length ? Math.round(mean(best.map((e) => e.score))) : 0;
+  // The average daily HIGH of the window. New, and the reason the hero no longer contradicts the
+  // tiles one card below it: both numbers are on the page, each under its own label.
+  const windowHighs = bestMonths.map((m) => clim.monthlyMaxNormal?.[m] ?? null).filter(nn);
+  const avgBestHigh = windowHighs.length ? Math.round(mean(windowHighs)) : null;
+  const bestScore = recommend ? win.score : 0;
+  const bestBand: Band = recommend ? (evals[bestMonths[0]]?.band ?? "fair") : "fair";
+  // A run of three months or more reads as a range; one or two stay a list, because
+  // "July – August" is no easier to read than "July, August".
+  const rangeLabel = bestMonths.length >= 3
+    ? wideRange(MONTHS_LONG[bestMonths[0]], MONTHS_LONG[bestMonths[bestMonths.length - 1]], lang)
+    : null;
+  // Mean factor profile of the window, for the rail on the verdict card. Averaged factor by
+  // factor across the window's months; the weights are identical for every month of one place
+  // (they depend only on WHICH figures exist), so averaging them is averaging a constant.
+  const windowFactors = (() => {
+    if (!bestEvals.length) return [];
+    const byKey = new Map<FactorKey, { value: number; weight: number; n: number }>();
+    for (const e of bestEvals) {
+      for (const f of e.factors) {
+        const cur = byKey.get(f.key) ?? { value: 0, weight: f.weight, n: 0 };
+        byKey.set(f.key, { value: cur.value + f.value, weight: f.weight, n: cur.n + 1 });
+      }
+    }
+    return [...byKey.entries()].map(([key, v]) => ({ key, value: Math.round(v.value / v.n), weight: v.weight }));
+  })();
+  const spread = seasonSpread(evals);
 
   const driest = validPrec.length ? evals.filter((e) => nn(e.rain)).sort((a, b) => (a.rain as number) - (b.rain as number))[0] : null;
   const warmestMonth = validTemps.length ? evals.filter((e) => nn(e.temp)).sort((a, b) => (b.temp as number) - (a.temp as number))[0] : null;
@@ -371,12 +423,39 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
     return { name: t(`season.${seasonEn[k]}`), months: ms, avgTemp: st.length ? Math.round(mean(st)) : null, rain: sr.length ? Math.round(sr.reduce((s, x) => s + x, 0)) : null, score: sc, band };
   });
 
-  const tempBars = temps.map((tm, m) => ({ label: MONTHS_SHORT[m], value: nn(tm) ? Math.max(0, round(tm)) : 0, color: BAND_COLOR[evals[m].band] }));
+  const beachT = beachStrings(lang);
+  // Factor names, every one BORROWED from a vertical that already carries it in all 34 languages —
+  // the month tags for temperature and rain, the climate-change metrics for wet days, the beach
+  // view for wind, sunshine and humidity. This round therefore names the reason a month is weak
+  // without adding a single string to translate.
+  const factorLabel: Record<FactorKey, string> = {
+    warmth: t("tag.Hot"),
+    dry: t("tag.Rainy"),
+    rainDays: getClimateDict(lang).metrics.wetDays,
+    sun: beachT("bdSun"),
+    humidity: beachT("humidity"),
+    wind: beachT("wind"),
+  };
+  /** The word for what holds a month back. Warmth splits by side: too hot vs. too cold. */
+  const limitLabelOf = (e: MonthEval): string | null =>
+    e.limiting == null ? null : e.limiting === "warmth" ? t(e.limitingSide === "cold" ? "tag.Cold" : "tag.Hot") : factorLabel[e.limiting];
+  // The twelve-month temperature chart. A CLIMOGRAPH (daily low → daily high per month) on an
+  // axis that includes zero, not twelve bars rising from a zero floor: the old `AnimatedBars`
+  // strip was handed `Math.max(0, mean)` and therefore drew nothing at all for any month at or
+  // below freezing. See MonthClimateChart's header for the measurement.
+  const tempColumns: ClimateColumn[] = evals.map((e) => ({
+    label: MONTHS_SHORT[e.m],
+    long: MONTHS_LONG[e.m],
+    mean: e.temp,
+    high: clim.monthlyMaxNormal?.[e.m] ?? null,
+    low: clim.monthlyMinNormal?.[e.m] ?? null,
+    color: BAND_COLOR[e.band],
+    bandLabel: t(`band.${e.band}`),
+    best: bestMonths.includes(e.m),
+  }));
   // Month-by-month block (BestTimeMonths). Highs, lows and wet days come from the brief — absent on
   // a brief cached before 13.09.2026, in which case the table falls back to the 24-h mean — and wind,
-  // sunshine and humidity from the separate, optional travel pull. The comfort rating itself is
-  // unchanged (evalMonth), so which months count as "best" does not move with this redesign.
-  const daysIn = (m: number) => new Date(Date.UTC(2001, m + 1, 0)).getUTCDate();
+  // sunshine and humidity from the separate, optional travel pull.
   const monthRows: MonthRow[] = evals.map((e) => ({
     m: e.m,
     short: MONTHS_SHORT[e.m],
@@ -395,8 +474,9 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
     tagLabel: t(`tag.${e.tag}`),
     tagColor: TAG_COLOR[e.tag] ?? BAND_COLOR[e.band],
     best: bestMonths.includes(e.m),
+    score: e.score,
+    limit: limitLabelOf(e),
   }));
-  const beachT = beachStrings(lang);
   const monthLabels: MonthLabels = {
     bestWindow: t("bestWindow"),
     low: histStr(lang, "thLow"),
@@ -415,7 +495,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
   // eine Skala, die beide gleich nennt, beschreibt den Breitengrad statt den Monat.
   //
   // Die Temperaturreihe braucht das nicht: sie traegt seit jeher BAND_COLOR, also die
-  // Komfortbewertung aus evalMonth().
+  // Komfortbewertung aus evalMonth() — jetzt aus lib/seo/best-time-bands.
   const rainMax = Math.max(0, ...precs.filter(nn).map((r) => r as number));
   // Die Regel selbst liegt rein in lib/seo/rain-band; hier haengt nur die Farbe daran.
   const RAIN_BAND_COLOR: Record<RainBandKey, string> = {
@@ -441,14 +521,23 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
 
   const outlook = (forecast?.daily ?? []).slice(0, 16).map((d) => ({ date: new Date(`${d.date}T00:00:00Z`), code: d.weatherCode, hi: round(d.tempMax), lo: round(d.tempMin), pop: round(d.precipitationProbability) }));
 
-  const summary = bestNames.length
-    ? t("summaryBest", { name: p.name, months: listMonths(bestNames), temp: String(avgBest) })
+  // A SENTENCE THAT COULD NOT BE TRUE. `summaryBest` says the recommended months are "comfortable,
+  // drier conditions" — and the old code reached it for every place on earth, because when no
+  // month made the ideal band it simply took the top three by score. For an Antarctic station that
+  // produced "The best time to visit X is January, February, March, when average temperatures sit
+  // around −38 °C with comfortable, drier conditions". `summaryNone` — which has existed in all 34
+  // languages the whole time and was unreachable — is the honest answer there, and it is also the
+  // right answer for a place whose twelve months are genuinely alike (Singapore).
+  const summary = recommend && bestNames.length
+    ? t("summaryBest", { name: p.name, months: rangeLabel ?? listMonths(bestNames), temp: String(avgBest) })
     : t("summaryNone", { name: p.name });
 
   const th = clim.thresholdNormal;
   const faqs = [
     // Own answer instead of the page summary verbatim.
-    { q: t("faqQ1", { name: p.name }), a: bestNames.length ? t("faqA1", { name: p.name, months: listMonths(bestNames), temp: String(avgBest) }) : t("faqA1none", { name: p.name }) },
+    // Same gate as the summary: `faqA1` promises "at their driest and most comfortable", and
+    // `faqA1none` is the sentence for a place where no window stands out.
+    { q: t("faqQ1", { name: p.name }), a: recommend && bestNames.length ? t("faqA1", { name: p.name, months: rangeLabel ?? listMonths(bestNames), temp: String(avgBest) }) : t("faqA1none", { name: p.name }) },
     { q: t("faqQ2", { name: p.name }), a: t("faqA2", { name: p.name, min: round(tMin), coolMonth: coolestMonth ? MONTHS_LONG[coolestMonth.m] : "", max: round(tMax), warmMonth: warmestMonth ? MONTHS_LONG[warmestMonth.m] : "", summer: round(th.summer), hot: round(th.hot) }) },
     { q: t("faqQ3", { name: p.name }), a: driest ? t("faqA3", { name: p.name, month: MONTHS_LONG[driest.m], mm: round(driest.rain as number) }) : t("faqA3none", { name: p.name }) },
   ];
@@ -467,37 +556,35 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <p data-speakable className="animate-rise -mt-1 text-sm text-ink-soft">{summary}</p>
 
-      {bestNames.length > 0 && (
-        <section className="animate-rise relative overflow-hidden rounded-3xl glass p-5 sm:p-6" style={{ boxShadow: `inset 0 0 0 1px ${tint(ACCENTS.good, 19)}` }}>
-          <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-12 size-52 rounded-full opacity-20 blur-3xl" style={{ background: ACCENTS.good }} />
-          <span aria-hidden="true" className="pointer-events-none absolute -bottom-16 left-1/4 size-40 rounded-full opacity-[0.08] blur-3xl" style={{ background: ACCENTS.teal }} />
-          <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-            <div className="min-w-0">
-              <div className="flex items-center gap-1.5 text-sm font-semibold" style={{ color: ACCENTS.good }}>
-                <Sparkles className="size-3.5" aria-hidden="true" /> {t("bestWindow")}
-              </div>
-              <div className="mt-2.5 flex flex-wrap gap-1.5">
-                {bestNames.map((n, i) => (
-                  <span key={n} className="animate-rise rounded-full px-3 py-1 text-sm font-semibold transition duration-200 hover:brightness-125" style={{ background: tint(ACCENTS.good, 10), color: ACCENTS.good, boxShadow: `inset 0 0 0 1px ${tint(ACCENTS.good, 24)}`, animationDelay: `${i * 0.04}s` }}>{n}</span>
-                ))}
-              </div>
-              {avgBest != null && (
-                <div className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-medium text-ink-soft tnum">
-                  <span className="inline-flex items-center gap-1.5"><Thermometer className="size-3.5 text-hot" aria-hidden="true" />{t("avgAbout", { temp: avgBest })}</span>
-                  {driest && <span className="inline-flex items-center gap-1.5"><Umbrella className="size-3.5" style={{ color: ACCENTS.info }} aria-hidden="true" />{t("driest", { month: MONTHS_SHORT[driest.m] })}</span>}
-                  <span className="inline-flex items-center gap-1.5"><Sun className="size-3.5" style={{ color: ACCENTS.mod }} aria-hidden="true" />{t("warmDaysYr", { n: round(th.summer) })}</span>
-                </div>
-              )}
-            </div>
-            <div className="flex shrink-0 items-center gap-5 sm:gap-6">
-              <span aria-hidden="true" className="hidden h-24 w-px bg-gradient-to-b from-transparent via-white/12 to-transparent sm:block" />
-              <div className="text-center">
-                <ComfortGauge value={bestScore} color={ACCENTS.good} />
-                <div className="-mt-0.5 inline-flex items-center gap-1 text-[11px] font-medium text-ink-dim">{t("comfort")}<InfoTip label={t("comfortTip")} /></div>
-              </div>
-            </div>
-          </div>
-        </section>
+      {/* The verdict card. Rendered ONLY where there is a verdict to give — see bestWindow():
+          a place whose twelve months are alike, or whose best month is still poor, gets the
+          month-by-month block and the season cards instead of a green card recommending three
+          months picked out of a flat list by noise. */}
+      {recommend && bestNames.length > 0 && (
+        <BestTimeVerdict
+          band={bestBand}
+          score={bestScore}
+          monthNames={bestNames}
+          rangeLabel={rangeLabel}
+          factors={windowFactors}
+          figures={[
+            ...(avgBestHigh != null
+              ? [{ key: "high", icon: <Thermometer className="size-3.5 text-hot" aria-hidden="true" />, text: `${monthLabels.high} ~${avgBestHigh} °C` }]
+              : []),
+            ...(avgBest != null
+              ? [{ key: "mean", icon: <Sparkles className="size-3.5" style={{ color: BAND_COLOR[bestBand] }} aria-hidden="true" />, text: t("avgAbout", { temp: avgBest }) }]
+              : []),
+            ...(driest ? [{ key: "driest", icon: <Umbrella className="size-3.5" style={{ color: ACCENTS.info }} aria-hidden="true" />, text: t("driest", { month: MONTHS_SHORT[driest.m] }) }] : []),
+            { key: "warm", icon: <Sun className="size-3.5" style={{ color: ACCENTS.mod }} aria-hidden="true" />, text: t("warmDaysYr", { n: round(th.summer) }) },
+          ]}
+          labels={{
+            heading: t("bestWindow"),
+            comfort: t("comfort"),
+            comfortTip: t("comfortTip"),
+            verdict: t(`band.${bestBand}`),
+            factor: factorLabel,
+          } satisfies VerdictLabels}
+        />
       )}
 
       {outlook.length > 0 && (
@@ -540,7 +627,12 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:items-start">
         <section className="min-w-0 rounded-3xl glass p-5">
           <h2 className="flex items-center gap-1.5 text-sm font-semibold text-ink"><Thermometer className="size-4 text-hot" aria-hidden="true" />{t("avgTemperature")}</h2>
-          <div className="mt-3"><AnimatedBars bars={tempBars} unit="°" height={72} /></div>
+          <MonthClimateChart
+            columns={tempColumns}
+            height={118}
+            lang={lang}
+            labels={{ high: monthLabels.high, low: monthLabels.low, freezing: `${intFmt.format(0)} °C`, bestWindow: t("bestWindow") }}
+          />
           <p className="mt-3 text-[11px] text-ink-dim">{t("tempNote")}</p>
         </section>
         <AdRectangle className="!my-0" />
