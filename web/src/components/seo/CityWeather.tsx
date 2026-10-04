@@ -1080,8 +1080,8 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
               </dl>
             </section>
             {tmHours.length > 0 && (
-              <section className="rounded-3xl glass p-5" aria-label={tempLabel}>
-                <h2 className="text-sm font-semibold text-ink">{tempLabel}</h2>
+              <section className="rounded-3xl glass p-5" aria-labelledby="city-weather-temp-label-2">
+                <h2 id="city-weather-temp-label-2" className="text-sm font-semibold text-ink">{tempLabel}</h2>
                 <dl className="mt-3 grid grid-cols-3 gap-2">
                   {tmDayparts.map((p) => (
                     <div key={p.key} className="inset-surface rounded-2xl px-3 py-2 text-center">
@@ -1151,8 +1151,8 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
                 {highlightTile(SunMedium, ACCENTS.extreme, t.facts.uv, `${round(dUv.uvMax)}`, dUv.dayLabel, "uv", "col-span-2 sm:col-span-1")}
               </dl>
             </section>
-            <section className="rounded-3xl glass p-5" aria-label={tempLabel}>
-              <h2 className="text-sm font-semibold text-ink">{tempLabel}</h2>
+            <section className="rounded-3xl glass p-5" aria-labelledby="city-weather-temp-label">
+              <h2 id="city-weather-temp-label" className="text-sm font-semibold text-ink">{tempLabel}</h2>
               {/* 14-day temperature trend + rain-probability outlook. */}
               <TempTrend
                 maxVals={days14.map((d) => d.tempMax)}
@@ -1167,8 +1167,8 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
                 <PrecipBars values={days14.map((d) => d.precipProb)} labels={days14.map((d) => d.dayLabel)} label={precipLabel} />
               )}
             </section>
-            <section className="rounded-3xl glass p-5" aria-label={t.facts.wind}>
-              <h2 className="text-sm font-semibold text-ink">{t.facts.wind}</h2>
+            <section className="rounded-3xl glass p-5" aria-labelledby="city-weather-facts-wind">
+              <h2 id="city-weather-facts-wind" className="text-sm font-semibold text-ink">{t.facts.wind}</h2>
               {/* The next six days only: fourteen bars made the day labels run into each other
                   ("Sept.Mo., 21. Sept.") and the far days are the least certain anyway. */}
               <WindBars values={days14.slice(0, 6).map((d) => d.windMax)} labels={days14.slice(0, 6).map((d) => d.dayLabel)} label={t.facts.wind} unit={kmh} showLabel={false} />
@@ -1265,8 +1265,8 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         )}
 
         {nearChips.length > 0 && (
-        <section className="rounded-3xl glass p-5" aria-label={t.nearbyCities}>
-          <h2 className="text-sm font-semibold text-ink">{t.nearbyCities}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="city-weather-nearby-cities">
+          <h2 id="city-weather-nearby-cities" className="text-sm font-semibold text-ink">{t.nearbyCities}</h2>
           <div className="mt-3 flex flex-wrap gap-2 suggest-row">
             {nearChips.map((n) => {
               const b = briefByCity.get(n);
@@ -1780,8 +1780,8 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       {/* Ad — after the hourly + air/pollen blocks, before the 16-day forecast. */}
       <AdBanner />
 
-      <section className="rounded-3xl glass p-5" aria-label={t.forecast16}>
-        <h2 className="text-sm font-semibold text-ink">{t.forecast16}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="city-weather-forecast16">
+        <h2 id="city-weather-forecast16" className="text-sm font-semibold text-ink">{t.forecast16}</h2>
         <CityForecastDays days={forecastDays} labels={dayLabels} kmh={kmh} tag={bcp} />
       </section>
 

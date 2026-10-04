@@ -284,8 +284,8 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
       <ViewHero view="windenergy" title={p("h1", { city: cityLabel, country })} summary={summary} />
 
       {/* ── Now: hub-height wind, capacity factor, gusts, direction ──────────── */}
-      <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>
-        <h2 className="mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="wind-energy-now-heading">
+        <h2 id="wind-energy-now-heading" className="mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {/* MIT der Hoehe — `p("hubWind")` ohne Variable hiess hier woertlich „Wind at {height}",
               und das war der zugaengliche Name der Kachel, nicht nur ein Tooltip-Text. Dieselbe
@@ -323,8 +323,8 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
       </section>
 
       {/* ── Wind profile by height (the shear hero) ─────────────────────────── */}
-      <section className="rounded-3xl glass p-5" aria-label={p("profileHeading")}>
-        <h2 className="mb-1 text-sm font-semibold text-ink">{p("profileHeading")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="wind-energy-profile-heading">
+        <h2 id="wind-energy-profile-heading" className="mb-1 text-sm font-semibold text-ink">{p("profileHeading")}</h2>
         <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("profileNote")}</p>
         <ul className="space-y-2.5" dir="ltr">
           {bands.slice().reverse().map((b) => {
@@ -374,8 +374,8 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
 
       {/* ── Ertragsverlauf der naechsten 24 Stunden (die eigentliche Heldengrafik) ───── */}
       {hourBars.length >= 4 && (
-        <section className="rounded-3xl glass p-5" aria-label={aqiUi(lang, "next24h")}>
-          <h2 className="mb-1 text-sm font-semibold text-ink">{aqiUi(lang, "next24h")}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="wind-energy-next24h">
+          <h2 id="wind-energy-next24h" className="mb-1 text-sm font-semibold text-ink">{aqiUi(lang, "next24h")}</h2>
           <p className="mb-3 text-[12px] leading-relaxed text-ink-dim">{p("capacityFactorNote")}</p>
           {/* Drei Chips aus derselben Reihe: tragende Stunden, Flaute, Sturmabschaltung. Jeder
               nur, wenn er etwas zu melden hat — eine "0 h Sturmabschaltung" ist keine Auskunft. */}
@@ -410,8 +410,8 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
       )}
 
       {/* ── Turbine power curve, with the current wind marked ───────────────── */}
-      <section className="rounded-3xl glass p-5" aria-label={p("powerCurveHeading")}>
-        <h2 className="mb-1 text-sm font-semibold text-ink">{p("powerCurveHeading")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="wind-energy-power-curve-heading">
+        <h2 id="wind-energy-power-curve-heading" className="mb-1 text-sm font-semibold text-ink">{p("powerCurveHeading")}</h2>
         <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("powerCurveNote")}</p>
         <ScrubOverlay ariaLabel={p("powerCurveHeading")} cols={curveCols}>
           <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" style={{ height: "9rem" }} preserveAspectRatio="none" role="img" aria-hidden="true">
@@ -473,8 +473,8 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
 
       {/* ── 7-day generation outlook ────────────────────────────────────────── */}
       {data.days.length >= 2 && (
-        <section className="rounded-3xl glass p-5" aria-label={p("outlookHeading")}>
-          <h2 className="mb-4 text-sm font-semibold text-ink">{p("outlookHeading")}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="wind-energy-outlook-heading">
+          <h2 id="wind-energy-outlook-heading" className="mb-4 text-sm font-semibold text-ink">{p("outlookHeading")}</h2>
           <ScrubOverlay
             ariaLabel={p("outlookHeading")}
             cols={data.days.map((d, i) => ({

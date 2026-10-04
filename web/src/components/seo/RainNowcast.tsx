@@ -343,8 +343,8 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
       <ViewHero view="nowcast" title={p(tk("h1"), { city: cityLabel, country })} summary={summary} />
 
       {/* ── Big status tile: is it raining NOW? ─────────────────────────────── */}
-      <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>
-        <h2 className="mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="rain-nowcast-now-heading">
+        <h2 id="rain-nowcast-now-heading" className="mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <HoverTip
             className="block sm:col-span-2 lg:col-span-2"
@@ -419,9 +419,9 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
 
       {/* ── Nowcast timeline (the hero) ─────────────────────────────────────── */}
       {steps.length >= 2 && (
-        <section className="rounded-3xl glass p-5" aria-label={p("timelineHeading")}>
+        <section className="rounded-3xl glass p-5" aria-labelledby="rain-nowcast-timeline-heading">
           <div className="mb-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
-            <h2 className="text-sm font-semibold text-ink">{p("timelineHeading")}</h2>
+            <h2 id="rain-nowcast-timeline-heading" className="text-sm font-semibold text-ink">{p("timelineHeading")}</h2>
             <div className="flex flex-wrap items-center gap-2">
               {/* Die Summe ueber das Fenster — aus zwoelf Balken nicht abzulesen, und die Zahl,
                   nach der man entscheidet, ob der Schirm mitkommt. */}
@@ -503,9 +503,9 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
 
       {/* ── Hourly rain probability ─────────────────────────────────────────── */}
       {hours.length >= 3 && (
-        <section className="rounded-3xl glass p-5" aria-label={p("probHeading")}>
+        <section className="rounded-3xl glass p-5" aria-labelledby="rain-nowcast-prob-heading">
           <div className="mb-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
-            <h2 className="text-sm font-semibold text-ink">{p("probHeading")}</h2>
+            <h2 id="rain-nowcast-prob-heading" className="text-sm font-semibold text-ink">{p("probHeading")}</h2>
             <div className="flex flex-wrap items-center gap-2">
               {/* Das Gegenstueck zur Spitze: die laengste Strecke, die planbar trocken bleibt. */}
               {driestRun && (

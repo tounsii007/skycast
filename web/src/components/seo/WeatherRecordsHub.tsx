@@ -136,8 +136,8 @@ export async function WeatherRecordsHub({ lang }: { lang: string }) {
 
       {/* Country grid grouped by continent, each pill a flag + name with a continent-accent edge. */}
       {groups.map((g, gi) => (
-        <section key={g.key} className="animate-rise rounded-3xl glass p-5" style={{ animationDelay: `${gi * 0.05}s` }} aria-label={g.label}>
-          <h2 className="mb-3 text-sm font-semibold text-ink">{g.label}</h2>
+        <section key={g.key} className="animate-rise rounded-3xl glass p-5" style={{ animationDelay: `${gi * 0.05}s` }} aria-labelledby="weather-records-hub-label">
+          <h2 id="weather-records-hub-label" className="mb-3 text-sm font-semibold text-ink">{g.label}</h2>
           {/* Das geteilte Ortsnamen-Raster (lib/place-grid), nicht zwei feste Spalten. Zwei Spalten
               auf dem Telefon sind genau der Fehler, fuer den place-grid geschrieben wurde: bei
               320 px ist eine Kachel 140 px breit, und nach Flagge, Streifen und Polsterung bleiben

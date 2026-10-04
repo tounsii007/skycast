@@ -320,9 +320,9 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
       {/* Iteration 12 — die Flugkategorie im Verlauf. Steht direkt unter der Kachel, die sie fuer
           JETZT nennt: wer "MVFR" gelesen hat, fragt als naechstes, wie lange das so bleibt. */}
       {catHours.length >= 3 && (
-        <section className="rounded-3xl glass p-5" aria-label={s("flightCategory")}>
+        <section className="rounded-3xl glass p-5" aria-labelledby="airport-weather-view-flight-category">
           <div className="mb-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
-            <h2 className="text-sm font-semibold text-ink">{s("flightCategory")}</h2>
+            <h2 id="airport-weather-view-flight-category" className="text-sm font-semibold text-ink">{s("flightCategory")}</h2>
             {/* Der Umschlagpunkt als Chip - stumm, wenn die Kategorie das ganze Fenster haelt. */}
             {catFlip && (
               <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: tint(categoryColor(catFlip.cat), 14), color: categoryColor(catFlip.cat) }}>
@@ -346,8 +346,8 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
       )}
 
       {/* Iteration 2 — animated wind compass. */}
-      <section className="rounded-3xl glass p-5" aria-label={s("windTitle")}>
-        <h2 className="text-sm font-semibold text-ink">{s("windTitle")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="airport-weather-view-wind-title">
+        <h2 id="airport-weather-view-wind-title" className="text-sm font-semibold text-ink">{s("windTitle")}</h2>
         <div className="mt-3">
           <WindRose
             deg={c.windDirection}
@@ -379,8 +379,8 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
         <AirportRunways lang={lang} kind={a.kind} iata={a.iata} data={rwyData} lat={a.lat} lon={a.lon} tzLabel={fc.timezone} windDir={c.windDirection} windKmh={c.windSpeed} />
       )}
 
-      <section className="rounded-3xl glass p-5" aria-label={s("nearbyAirports")}>
-        <h2 className="text-sm font-semibold text-ink">{s("nearbyAirports")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="airport-weather-view-nearby-airports">
+        <h2 id="airport-weather-view-nearby-airports" className="text-sm font-semibold text-ink">{s("nearbyAirports")}</h2>
         <div className="mt-3 flex flex-wrap gap-2 suggest-row">
           {near.map((n) => (
             <Link key={n.iata} href={`${prefix}${airportPath(n)}`} className="chip">{airportLabel(n, lang)} ({n.iata})</Link>
@@ -389,8 +389,8 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
       </section>
 
       {nearCity && (
-        <section className="rounded-3xl glass p-5" aria-label={s("weatherNear", { airport: a.name })}>
-          <h2 className="text-sm font-semibold text-ink">{s("weatherNear", { airport: a.name })}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="airport-weather-view-near">
+          <h2 id="airport-weather-view-near" className="text-sm font-semibold text-ink">{s("weatherNear", { airport: a.name })}</h2>
           <div className="mt-3 flex flex-wrap gap-2">
             <Link href={`${prefix}${cityPath(nearCity)}`} className="chip">{s("linkCityWeather", { city: localizedCity(nearCity.name, lang, nearCity.countryCode) })}</Link>
             <Link href={`${prefix}/country/${countrySlug(a.countryCode)}`} className="chip">{s("linkAllCities", { country })}</Link>

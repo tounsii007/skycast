@@ -55,8 +55,8 @@ export async function ClimateRiskHub({ lang = "en" }: { lang?: string }) {
       <ViewIntro view="climate-risk" lang={lang} />
 
       {cities.length > 0 && (
-        <section className="mt-6" aria-label={t.hubCities}>
-          <h2 className="text-sm font-semibold text-ink">{t.hubCities}</h2>
+        <section className="mt-6" aria-labelledby="climate-risk-hub-cities">
+          <h2 id="climate-risk-hub-cities" className="text-sm font-semibold text-ink">{t.hubCities}</h2>
           <ul className={`mt-3 grid ${PLACE_GRID_COLS} gap-x-4 gap-y-1.5`}>
             {cities.map((d) => (
               <li key={`${d.cc}/${d.slug}`}>

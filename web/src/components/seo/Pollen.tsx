@@ -511,11 +511,11 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
       {/* Die Stundenreihe nur, wenn in diesen Stunden ueberhaupt etwas fliegt: 24 Balken der
           Hoehe null sind ein Diagramm ohne Aussage. */}
       {hasData && hourly.length > 1 && hourly.some((h) => h.total > 0) && (
-        <section className="rounded-3xl glass p-5" aria-label={aqiUi(lang, "next24h")}>
+        <section className="rounded-3xl glass p-5" aria-labelledby="pollen-next24h">
           {/* Die Karte bekommt ihre Ueberschrift wie jede andere (22.09.2026). Vorher begann sie
               mit einem leeren Band und einer 11-px-Unterzeile, die der Balkenstreifen selbst
               mitbrachte — als einzige Karte der Seite ohne Titel. */}
-          <h2 className="text-sm font-semibold text-ink">{aqiUi(lang, "next24h")}</h2>
+          <h2 id="pollen-next24h" className="text-sm font-semibold text-ink">{aqiUi(lang, "next24h")}</h2>
           {(peakRange || lowRange) && (
             <div className="mt-3 flex flex-wrap gap-2">
               {peakRange && peakTypeLabel && (
@@ -550,8 +550,8 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
         </section>
       )}
 
-      <section className="rounded-3xl glass p-5" aria-label={ps(lang, "pollen.heading")}>
-        <h2 className="mb-3 text-sm font-semibold text-ink">{ps(lang, "pollen.heading")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="pollen-heading">
+        <h2 id="pollen-heading" className="mb-3 text-sm font-semibold text-ink">{ps(lang, "pollen.heading")}</h2>
         <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
           {rankedRows.map((row) => {
             const Icon = TYPE_ICON[row.key];

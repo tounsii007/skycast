@@ -76,8 +76,8 @@ export async function RegionHub({ region, lang }: { region: ResolvedRegion; lang
         <p className="mt-2 text-sm text-ink-soft">{ps(lang, "region.metaDesc", vars)}</p>
       </header>
 
-      <section className="rounded-3xl glass p-5" aria-label={ps(lang, "region.cities", vars)}>
-        <h2 className="text-sm font-semibold text-ink">{ps(lang, "region.cities", vars)}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="region-hub-cities">
+        <h2 id="region-hub-cities" className="text-sm font-semibold text-ink">{ps(lang, "region.cities", vars)}</h2>
         {/* Suche + Sortierung laufen im Browser ueber die hier vollstaendig gerenderte Liste.
             Die Pfade werden SERVERSEITIG berechnet, damit die Client-Komponente weder den
             Ortsdatensatz noch die Slug-Logik importieren muss. */}

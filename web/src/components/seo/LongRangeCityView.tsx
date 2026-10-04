@@ -176,16 +176,16 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
         {sunContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{sunContext}</p>}
       </ViewTitle>
 
-      <section className="rounded-3xl glass p-5" aria-label={s("dayByDay")}>
-        <h2 className="text-sm font-semibold text-ink">{s("dayByDay")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="long-range-city-view-day-by-day">
+        <h2 id="long-range-city-view-day-by-day" className="text-sm font-semibold text-ink">{s("dayByDay")}</h2>
         <div className="mt-4"><DayRangeChart days={rangeDays} ariaLabel={s("dayByDay")} colLabels={{ day: s("thDay"), high: s("thHigh"), low: s("thLow"), precip: s("thRain") }} /></div>
       </section>
 
       <AdInArticle />
 
       {lr.outlook.length > 0 && (
-        <section className="rounded-3xl glass p-5" aria-label={s("outlookTitle")}>
-          <h2 className="text-sm font-semibold text-ink">{s("outlookTitle")}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="long-range-city-view-outlook-title">
+          <h2 id="long-range-city-view-outlook-title" className="text-sm font-semibold text-ink">{s("outlookTitle")}</h2>
           <p className="mt-1 text-sm text-ink-soft">{s("outlookNote", { city: cityLoc })}</p>
           <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
             {lr.outlook.map((w, i) => (

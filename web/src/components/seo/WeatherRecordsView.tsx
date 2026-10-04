@@ -212,8 +212,8 @@ export async function WeatherRecordsView({ slug, lang }: { slug: string; lang: P
 
       <AdInArticle />
 
-      <section className="rounded-3xl glass p-5" aria-label={p("records.byTemp")}>
-        <h2 className="mb-3 text-sm font-semibold text-ink">{p("records.byTemp")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="weather-records-view-by-temp">
+        <h2 id="weather-records-view-by-temp" className="mb-3 text-sm font-semibold text-ink">{p("records.byTemp")}</h2>
         {/* Every row of this ranking IS a link (RecordsRanking keys on href), so a place without a
             publishable URL is filtered out BEFORE the slice — the list keeps its 20 entries. */}
         <RecordsRanking
@@ -232,8 +232,8 @@ export async function WeatherRecordsView({ slug, lang }: { slug: string; lang: P
         />
       </section>
 
-      <section className="rounded-3xl glass p-5" aria-label={p("records.allTime")}>
-        <h2 className="text-sm font-semibold text-ink">{p("records.allTime")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="weather-records-view-all-time">
+        <h2 id="weather-records-view-all-time" className="text-sm font-semibold text-ink">{p("records.allTime")}</h2>
         <p className="mt-1 text-sm text-ink-soft">{p("records.allTimeIntro")}</p>
         <div className="mt-3 flex flex-wrap gap-2 suggest-row">
           {ranked.filter((r) => r.climatePath).slice(0, 12).map((r) => (

@@ -123,8 +123,8 @@ export async function ViewExampleForecast({
 
   return (
     <ExampleUntilLocated>
-      <section className="my-4 overflow-hidden rounded-3xl glass p-5" aria-label={heading}>
-        <h2 className="mb-3 text-sm font-semibold text-ink">{heading}</h2>
+      <section className="my-4 overflow-hidden rounded-3xl glass p-5" aria-labelledby="view-example-forecast-heading">
+        <h2 id="view-example-forecast-heading" className="mb-3 text-sm font-semibold text-ink">{heading}</h2>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[420px] border-collapse text-sm">
             <thead>

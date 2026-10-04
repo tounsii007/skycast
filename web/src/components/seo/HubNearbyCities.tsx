@@ -103,8 +103,8 @@ export function HubNearbyCities({
     // Temperatur traegt das Gradzeichen die Auskunft, beim UV-Index und beim Gefahrenwert traegt
     // sie niemand. Dieselbe Loesung wie im Werteblock darunter (ViewHubBoard), damit beide
     // Bloecke einer Seite dieselbe Zahl gleich benennen.
-    <section className="mt-3 rounded-3xl glass p-5" aria-label={heading}>
-      <h2 className="text-sm font-semibold text-ink">{heading}</h2>
+    <section className="mt-3 rounded-3xl glass p-5" aria-labelledby="hub-nearby-cities-heading">
+      <h2 id="hub-nearby-cities-heading" className="text-sm font-semibold text-ink">{heading}</h2>
       {lat == null || lon == null ? (
         <button
           type="button"

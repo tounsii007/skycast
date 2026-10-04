@@ -198,8 +198,8 @@ export async function FireWeather({ city, lang }: { city: City; lang: PageLang; 
       <ViewHero view="fire" title={p("h1", { city: cityLabel, country })} summary={summary} />
 
       {/* ── Danger gauge ────────────────────────────────────────────────────── */}
-      <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>
-        <h2 className="mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="fire-weather-now-heading">
+        <h2 id="fire-weather-now-heading" className="mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
           <div className="shrink-0">
             <div className="flex items-baseline gap-2">
@@ -245,8 +245,8 @@ export async function FireWeather({ city, lang }: { city: City; lang: PageLang; 
           und der Tag, an dem die Gefahr erstmals "hoch" erreicht. Beide lagen in den Balken und
           mussten abgezaehlt werden. Siehe peakDay / firstHigh oben. */}
       {days.length >= 2 && (
-        <section className="rounded-3xl glass p-5" aria-label={p("outlookHeading")}>
-          <h2 className="mb-1 text-sm font-semibold text-ink">{p("outlookHeading")}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="fire-weather-outlook-heading">
+          <h2 id="fire-weather-outlook-heading" className="mb-1 text-sm font-semibold text-ink">{p("outlookHeading")}</h2>
           <p className="mb-3 text-[12px] leading-relaxed text-ink-dim">{p("outlookNote")}</p>
           {(peakDay || firstHighDay) && (
             <div className="mb-4 flex flex-wrap items-center gap-2">

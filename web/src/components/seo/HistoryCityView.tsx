@@ -191,14 +191,14 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
 
       {year && (
         <>
-          <section className="rounded-3xl glass p-5" aria-label={s("monthByMonth", { city: cityLoc })}>
-            <h2 className="text-sm font-semibold text-ink">{s("monthByMonth", { city: cityLoc })}</h2>
+          <section className="rounded-3xl glass p-5" aria-labelledby="history-city-view-month-by-month">
+            <h2 id="history-city-view-month-by-month" className="text-sm font-semibold text-ink">{s("monthByMonth", { city: cityLoc })}</h2>
             <div className="mt-4"><DayRangeChart days={monthRange} ariaLabel={s("monthByMonth", { city: cityLoc })} colLabels={{ day: s("thMonth"), high: s("thHigh"), low: s("thLow"), precip: s("thRain") }} /></div>
           </section>
 
           {yearRecords.length > 0 && (
-            <section className="rounded-3xl glass p-5" aria-label={s("extremesTitle")}>
-              <h2 className="text-sm font-semibold text-ink">{s("extremesTitle")}</h2>
+            <section className="rounded-3xl glass p-5" aria-labelledby="history-city-view-extremes-title">
+              <h2 id="history-city-view-extremes-title" className="text-sm font-semibold text-ink">{s("extremesTitle")}</h2>
               <p className="mt-1 text-xs text-ink-dim">{s("extremesHint")}</p>
               <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                 {yearRecords.map((rec, i) => (
@@ -220,15 +220,15 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
 
       {hasRecent && (
         <>
-          <section className="rounded-3xl glass p-5" aria-label={s("last3wTitle")}>
-            <h2 className="text-sm font-semibold text-ink">{s("last3wTitle")}</h2>
+          <section className="rounded-3xl glass p-5" aria-labelledby="history-city-view-last3w-title">
+            <h2 id="history-city-view-last3w-title" className="text-sm font-semibold text-ink">{s("last3wTitle")}</h2>
             {recentSummary && <p className="mt-1 text-sm text-ink-soft">{recentSummary}</p>}
             <div className="mt-4"><DayRangeChart days={recentRange} ariaLabel={s("last3wTitle")} colLabels={{ high: s("thHigh"), low: s("thLow") }} /></div>
           </section>
 
           {recentRecords.length > 0 && (
-            <section className="rounded-3xl glass p-5" aria-label={s("notableTitle")}>
-              <h2 className="text-sm font-semibold text-ink">{s("notableTitle")}</h2>
+            <section className="rounded-3xl glass p-5" aria-labelledby="history-city-view-notable-title">
+              <h2 id="history-city-view-notable-title" className="text-sm font-semibold text-ink">{s("notableTitle")}</h2>
               <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                 {recentRecords.map((rec, i) => (
                   <div key={rec.label} className={`metric-tile px-3.5 py-3${recentRecords.length % 2 === 1 && i === recentRecords.length - 1 ? " max-sm:col-span-2" : ""}`}>

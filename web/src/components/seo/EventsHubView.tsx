@@ -136,8 +136,8 @@ function RegionBlock({
   const [offen, setOffen] = useState(false);
   const versteckt = Math.max(0, items.length - 6);
   return (
-    <motion.section id={`reg-${region}`} variants={itemVariants} className="scroll-mt-20" aria-label={heading}>
-      <h2 className="mb-2.5 text-sm font-semibold text-ink">{heading}</h2>
+    <motion.section id={`reg-${region}`} variants={itemVariants} className="scroll-mt-20" aria-labelledby="events-hub-view-heading">
+      <h2 id="events-hub-view-heading" className="mb-2.5 text-sm font-semibold text-ink">{heading}</h2>
       {/* grid-cols-1 (= minmax(0,1fr)), not the implicit `auto` track: an auto column sizes to
           its widest card's max-content, so one long event name made every card 439 px wide on a
           390 px phone and the whole page scrolled sideways (measured v1.26.1: 624 px). */}

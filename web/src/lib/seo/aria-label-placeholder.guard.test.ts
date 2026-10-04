@@ -192,3 +192,106 @@ describe("Tor 2 — der aufgeloeste Etikettentext", () => {
     expect(blind).toEqual([]);
   });
 });
+
+// ── Tor 4: eine Landmarke schreibt ihre Ueberschrift nicht ab ───────────────────────────────
+/**
+ * Die Bauform selbst, app-weit verboten. Am 04.10.2026 standen 131 Abschnitte so da:
+ * `<section aria-label={X}>` mit einem `<h2>{X}</h2>` als erstem Kind — zwei Quellen fuer einen
+ * Namen. Keiner leckte in dem Moment einen Platzhalter; dass einer es tun WUERDE, war nur eine
+ * Frage der Zeit, und auf den Gipfelseiten war die Zeit schon um (v1.36.93). Alle 131 zeigen
+ * jetzt mit `aria-labelledby` auf ihre eigene Ueberschrift.
+ *
+ * Dieses Tor ist der Grund, warum das nicht zurueckkommt: es liest nur die FORM, braucht kein
+ * Woerterbuch und trifft `<section>`, `<aside>`, `<motion.section>` und jedes `<div role=…>`.
+ */
+const LANDMARK = /<(section|aside|motion\.section|motion\.aside|div)\b/g;
+
+/** Balancierter `{…}`-Ausdruck ab der oeffnenden Klammer. */
+function braced(s: string, i: number): string | null {
+  let d = 0;
+  for (let j = i; j < s.length; j++) {
+    if (s[j] === "{") d++;
+    else if (s[j] === "}") { d--; if (!d) return s.slice(i + 1, j); }
+  }
+  return null;
+}
+
+function duplicatedNames(src: string, file: string): string[] {
+  const code = stripComments(src);
+  const out: string[] = [];
+  for (const m of code.matchAll(LANDMARK)) {
+    const gt = code.indexOf(">", m.index!);
+    if (gt < 0) continue;
+    const open = code.slice(m.index!, gt + 1);
+    const al = /aria-label=\{/.exec(open);
+    if (!al) continue;
+    if (m[1] === "div" && !/role="(region|complementary|navigation|search|form|main)"/.test(open)) continue;
+    const label = braced(open, al.index + "aria-label=".length);
+    if (label == null) continue;
+    const after = code.slice(gt + 1, gt + 1 + 500);
+    const h = /<h([1-6])\b[^>]*>\s*\{/.exec(after);
+    if (!h) continue;
+    const head = braced(code, gt + 1 + h.index! + h[0].length - 1);
+    if (head == null || head.trim() !== label.trim()) continue;
+    out.push(`${file}:${code.slice(0, m.index!).split("\n").length}  aria-label={${label.trim()}} neben <h${h[1]}> mit demselben Ausdruck → aria-labelledby`);
+  }
+  return out;
+}
+
+describe("Tor 4 — die Landmarke zeigt auf ihre Ueberschrift, statt sie abzuschreiben", () => {
+  it("findet keinen Abschnitt, der seinen eigenen Namen zweimal fuehrt", () => {
+    const hits = FILES.flatMap((f) => duplicatedNames(readFileSync(f, "utf8"), f));
+    expect(hits).toEqual([]);
+  });
+
+  it("wuerde die alte Bauform erkennen", () => {
+    const alt = '<section className="glass" aria-label={p("nowHeading")}>\n  <h2 className="x">{p("nowHeading")}</h2>\n</section>';
+    expect(duplicatedNames(alt, "probe.tsx")).toHaveLength(1);
+    // und das Behobene NICHT
+    const neu = '<section aria-labelledby="x-now">\n  <h2 id="x-now">{p("nowHeading")}</h2>\n</section>';
+    expect(duplicatedNames(neu, "probe.tsx")).toEqual([]);
+  });
+});
+
+// ── Tor 5: der Verweis trifft ein Ziel, und das Ziel ist eindeutig ──────────────────────────
+/**
+ * `aria-labelledby` auf eine id, die es nicht gibt, ist schlimmer als kein Etikett: die Landmarke
+ * bleibt namenlos UND sieht im Quelltext benannt aus. Und zwei Elemente mit derselben id sind
+ * ungueltiges HTML — der Verweis loest dann auf das ERSTE auf, der zweite Abschnitt traegt also
+ * den Namen des ersten, ohne dass irgendwo etwas rot wird. Genau deshalb bekamen
+ * BestWeatherRanking (`pool`) und ClimateRiskProfile (`group.titleKey`) Kennungen je Instanz:
+ * beide stehen mehrfach in EINEM Seitenbaum.
+ *
+ * Geprueft wird nur, was statisch entscheidbar ist — Zeichenketten-Kennungen. Berechnete
+ * Kennungen (`{headingDomId}`, Vorlagen mit `${…}`) pruefen ihre Render-Tests.
+ */
+describe("Tor 5 — jede Zeichenketten-Kennung trifft genau ein Ziel", () => {
+  const perFile = FILES.map((f) => {
+    const code = stripComments(readFileSync(f, "utf8"));
+    return {
+      file: f,
+      refs: [...code.matchAll(/aria-labelledby="([^"]+)"/g)].map((m) => m[1]),
+      ids: [...code.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]),
+    };
+  });
+
+  it("hat zu jedem Verweis ein Ziel in derselben Datei", () => {
+    const dangling = perFile.flatMap(({ file, refs, ids }) =>
+      refs.filter((r) => !ids.includes(r)).map((r) => `${file}  aria-labelledby="${r}" ohne id="${r}"`),
+    );
+    expect(dangling).toEqual([]);
+  });
+
+  it("vergibt keine Kennung zweimal in derselben Datei", () => {
+    const dupes = perFile.flatMap(({ file, ids }) => {
+      const seen = new Set<string>(), bad = new Set<string>();
+      for (const i of ids) (seen.has(i) ? bad : seen).add(i);
+      return [...bad].map((i) => `${file}  id="${i}" zweimal`);
+    });
+    expect(dupes).toEqual([]);
+  });
+
+  it("prueft ueberhaupt etwas — sonst waere die leere Liste oben ein Selbstbefund", () => {
+    expect(perFile.reduce((n, p) => n + p.refs.length, 0)).toBeGreaterThan(120);
+  });
+});

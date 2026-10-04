@@ -224,8 +224,8 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
       <WarmingHero brief={brief} t={t} lang={lang} nAdverse={nAdverse} nBenign={nBenign} cityName={cityLoc} />
 
       {assessment && (
-        <section className="rounded-3xl glass p-5" aria-label={fillCr(t.assessTitle, { city: cityLoc })}>
-          <h2 className="text-sm font-semibold text-ink">{fillCr(t.assessTitle, { city: cityLoc })}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="climate-risk-assessment">
+          <h2 id="climate-risk-assessment" className="text-sm font-semibold text-ink">{fillCr(t.assessTitle, { city: cityLoc })}</h2>
           <p className="mt-1 text-sm text-ink-soft">{assessment}</p>
         </section>
       )}
@@ -234,8 +234,8 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
         const items = group.keys.map((k) => byKey.get(k)).filter((m): m is RiskMetric => !!m);
         if (items.length === 0) return null;
         return (
-          <section key={group.titleKey} className="rounded-3xl glass p-5" aria-label={t[group.titleKey]}>
-            <h2 className="text-sm font-semibold text-ink">{t[group.titleKey]}</h2>
+          <section key={group.titleKey} className="rounded-3xl glass p-5" aria-labelledby={`climate-risk-${group.titleKey}`}>
+            <h2 id={`climate-risk-${group.titleKey}`} className="text-sm font-semibold text-ink">{t[group.titleKey]}</h2>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               {items.map((m) => (
                 <MetricCard key={m.key} m={m} t={t} lang={lang} nModels={nModels} />
@@ -245,8 +245,8 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
         );
       })}
 
-      <section className="rounded-3xl glass p-5" aria-label={t.howTitle}>
-        <h2 className="text-sm font-semibold text-ink">{t.howTitle}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="climate-risk-profile-how-title">
+        <h2 id="climate-risk-profile-how-title" className="text-sm font-semibold text-ink">{t.howTitle}</h2>
         <p className="mt-1 text-sm text-ink-soft">
           {fillCr(t.howBody, {
             city: cityLoc,
@@ -289,8 +289,8 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
       )}
 
       {world.length > 0 && (
-        <section className="rounded-3xl glass p-5" aria-label={ps(lang as PageLang, "common.worldwide")}>
-          <h2 className="text-sm font-semibold text-ink">{ps(lang as PageLang, "common.worldwide")}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="climate-risk-profile-common-worldwide">
+          <h2 id="climate-risk-profile-common-worldwide" className="text-sm font-semibold text-ink">{ps(lang as PageLang, "common.worldwide")}</h2>
           <div className="mt-3 flex flex-wrap gap-2 suggest-row">
             {world.map(({ c, href }) => (
               <Link key={href} href={href} className="chip-icon">

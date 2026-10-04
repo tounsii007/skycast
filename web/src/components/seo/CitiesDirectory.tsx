@@ -315,9 +315,9 @@ export function CitiesDirectory({ groups, popular, lang, live }: { groups: DirGr
           {/* Browse by country — the main crawl bridge. Only with groups: an empty one left a heading
               and an A–Z rail over nothing. */}
           {visibleGroups.length > 0 && (
-          <section aria-label={h("dir.byCountry")} className="space-y-4">
+          <section aria-labelledby="cities-directory-dir-by-country" className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="text-sm font-semibold text-ink">{h("dir.byCountry")}</h2>
+              <h2 id="cities-directory-dir-by-country" className="text-sm font-semibold text-ink">{h("dir.byCountry")}</h2>
               {/* A–Z rail */}
               {letters.length > 3 && (
                 <div className="flex flex-wrap gap-1" role="group" aria-label="A–Z">

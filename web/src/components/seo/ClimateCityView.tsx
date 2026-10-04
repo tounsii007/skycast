@@ -342,8 +342,8 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
       </section>
 
       {precipAnomalyText && precipPct != null && (
-        <section className="rounded-3xl glass p-5" aria-label={p("climate.city.precipHeading")}>
-          <h2 className="text-sm font-semibold text-ink">{p("climate.city.precipHeading")}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="climate-city-view-precip-heading">
+          <h2 id="climate-city-view-precip-heading" className="text-sm font-semibold text-ink">{p("climate.city.precipHeading")}</h2>
           <div className="mt-3 flex items-center gap-4">
             <div className="tnum shrink-0 text-3xl font-bold" style={{ color: precipAccent }}>
               {precipPct >= 0 ? "+" : "−"}{num(Math.abs(precipPct))}%
@@ -358,8 +358,8 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
         </section>
       )}
 
-      <section className="rounded-3xl glass p-5" aria-label={p("climate.city.records")}>
-        <h2 className="text-sm font-semibold text-ink">{p("climate.city.records")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="climate-city-view-records">
+        <h2 id="climate-city-view-records" className="text-sm font-semibold text-ink">{p("climate.city.records")}</h2>
         <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
           {records.map(({ label, rec, unit, accent }) => (
             <div key={label} className="inset-surface rounded-2xl px-3 py-3">
@@ -376,8 +376,8 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
       </section>
 
       {dayStats.length > 0 && (
-        <section className="rounded-3xl glass p-5" aria-label={p("climate.city.typicalYear", { city: cityLoc })}>
-          <h2 className="text-sm font-semibold text-ink">{p("climate.city.typicalYear", { city: cityLoc })}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="climate-city-view-typical-year">
+          <h2 id="climate-city-view-typical-year" className="text-sm font-semibold text-ink">{p("climate.city.typicalYear", { city: cityLoc })}</h2>
           <p className="mt-1 text-sm text-ink-soft">{p("climate.city.typicalIntro", { baseline })}</p>
           <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
             {dayStats.map((d) => (
@@ -392,8 +392,8 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
       )}
 
       {trend && (
-        <section className="rounded-3xl glass p-5" aria-label={p("climate.city.warmingTrend")}>
-          <h2 className="text-sm font-semibold text-ink">{p("climate.city.warmingTrend")}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="climate-city-view-warming-trend">
+          <h2 id="climate-city-view-warming-trend" className="text-sm font-semibold text-ink">{p("climate.city.warmingTrend")}</h2>
           {trend.annualMeans.length > 2 && (
             <div className="mt-3">
               <WarmingStripes stripes={trend.annualMeans} ariaLabel={p("climate.city.warmingTrend")} firstLabel={String(trend.firstYear)} lastLabel={String(trend.lastYear)} tag={bcp} />
@@ -410,8 +410,8 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
         </section>
       )}
 
-      <section className="rounded-3xl glass p-5" aria-label={p("climate.city.howCalc")}>
-        <h2 className="text-sm font-semibold text-ink">{p("climate.city.howCalc")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="climate-city-view-how-calc">
+        <h2 id="climate-city-view-how-calc" className="text-sm font-semibold text-ink">{p("climate.city.howCalc")}</h2>
         <p className="mt-1 text-sm text-ink-soft">{p("climate.city.methodology", { baseline })}</p>
       </section>
 

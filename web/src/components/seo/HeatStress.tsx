@@ -292,8 +292,8 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
       <ViewHero view="heatstress" title={p("h1", { city: cityLabel, country })} summary={summary} />
 
       {/* ── Now: heat-stress status ─────────────────────────────────────────── */}
-      <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>
-        <h2 className="mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="heat-stress-now-heading">
+        <h2 id="heat-stress-now-heading" className="mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
         {/* Zwei Spalten auch am Telefon, wie "Heute" auf Uebersicht und Wetterseite — vorher
             stand jede Kachel einzeln in voller Breite untereinander (22.09.2026). */}
         <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
@@ -387,8 +387,8 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
 
       {/* ── Hourly heat-stress timeline (the hero) ──────────────────────────── */}
       {win.length >= 4 && (apparentLine || wetBulbLine) && (
-        <section className="rounded-3xl glass p-5" aria-label={p("timelineHeading")}>
-          <h2 className="mb-1 text-sm font-semibold text-ink">{p("timelineHeading")}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="heat-stress-timeline-heading">
+          <h2 id="heat-stress-timeline-heading" className="mb-1 text-sm font-semibold text-ink">{p("timelineHeading")}</h2>
           <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("timelineNote")}</p>
           <ScrubOverlay ariaLabel={p("timelineHeading")} cols={scrubCols}>
             <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="block h-40 w-full overflow-visible" role="presentation">
@@ -454,8 +454,8 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
 
       {/* ── 5-day heat-stress outlook (daily maxima) ────────────────────────── */}
       {data.days.length >= 2 && (
-        <section className="rounded-3xl glass p-5" aria-label={p("outlookHeading")}>
-          <h2 className="mb-4 text-sm font-semibold text-ink">{p("outlookHeading")}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="heat-stress-outlook-heading">
+          <h2 id="heat-stress-outlook-heading" className="mb-4 text-sm font-semibold text-ink">{p("outlookHeading")}</h2>
           <ScrubOverlay
             ariaLabel={p("outlookHeading")}
             cols={data.days.map((d, i) => ({

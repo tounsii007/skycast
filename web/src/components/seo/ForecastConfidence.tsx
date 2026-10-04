@@ -201,8 +201,8 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
       <ViewHero view="confidence" title={p("h1", { city: cityLabel, country })} summary={summary} />
 
       {/* ── Now: near-term confidence headline ──────────────────────────────── */}
-      <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>
-        <h2 className="mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="forecast-confidence-now-heading">
+        <h2 id="forecast-confidence-now-heading" className="mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <HoverTip className="block" ariaLabel={`${p("confidenceLevel")}${labelSep(lang)}${levelLabel} · ${p("nearTermLabel")}`} tip={{ label: p("confidenceLevel"), value: levelLabel, sub: level ? p(`levelNote.${level}`) : undefined, accent: levelAccent }}>
             <div className="metric-tile px-3.5 py-3">
@@ -227,8 +227,8 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
       </section>
 
       {/* ── Temperature uncertainty cone ────────────────────────────────────── */}
-      <section className="rounded-3xl glass p-5" aria-label={p("coneHeading")}>
-        <h2 className="mb-1 text-sm font-semibold text-ink">{p("coneHeading")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="forecast-confidence-cone-heading">
+        <h2 id="forecast-confidence-cone-heading" className="mb-1 text-sm font-semibold text-ink">{p("coneHeading")}</h2>
         <p className="mb-3 text-[12px] leading-relaxed text-ink-dim">{p("coneNote")}</p>
         {/* Die eine Auskunft, wegen der man auf diese Seite kommt: wie weit die Vorhersage traegt.
             Sie liess sich aus der Tabelle herauslesen - jetzt steht sie da. */}
@@ -266,8 +266,8 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
       <AdInArticle />
 
       {/* ── Rain agreement ──────────────────────────────────────────────────── */}
-      <section className="rounded-3xl glass p-5" aria-label={p("rainHeading")}>
-        <h2 className="mb-1 text-sm font-semibold text-ink">{p("rainHeading")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="forecast-confidence-rain-heading">
+        <h2 id="forecast-confidence-rain-heading" className="mb-1 text-sm font-semibold text-ink">{p("rainHeading")}</h2>
         <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("rainNote")}</p>
         <ScrubOverlay
           ariaLabel={p("rainHeading")}
@@ -312,8 +312,8 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
       </section>
 
       {/* ── Per-day confidence table ────────────────────────────────────────── */}
-      <section className="rounded-3xl glass p-5" aria-label={p("tableHeading")}>
-        <h2 className="mb-4 text-sm font-semibold text-ink">{p("tableHeading")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="forecast-confidence-table-heading">
+        <h2 id="forecast-confidence-table-heading" className="mb-4 text-sm font-semibold text-ink">{p("tableHeading")}</h2>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[30rem] text-start text-[12px]">
             <thead>

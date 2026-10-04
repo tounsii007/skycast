@@ -241,7 +241,8 @@ describe("SurfSpotView", () => {
     getSurfCached.mockResolvedValue(surfData(true));
     getSurfTideCached.mockResolvedValue(tideFixture);
     const html = renderToStaticMarkup(await SurfSpotView({ slug: "uluwatu", lang: "en" }));
-    expect(html).toContain('aria-label="Tide"'); // module heading section
+    expect(html).toContain('aria-labelledby="surf-spot-view-surfspot-tide-heading"');
+    expect(html).toMatch(/<h2 id="surf-spot-view-surfspot-tide-heading"[^>]*>Tide</); // der Verweis trifft diese Ueberschrift
     expect(html).toContain("Rising"); // trend
     expect(html).toContain("Next high");
     expect(html).toContain("<polyline"); // the tide curve
@@ -258,7 +259,8 @@ describe("SurfSpotView", () => {
     getSurfCached.mockResolvedValue(surfData(true));
     getSurfCurrentCached.mockResolvedValue({ velKmh: 4.2, dirTo: 180 }); // strong
     const html = renderToStaticMarkup(await SurfSpotView({ slug: "uluwatu", lang: "en" }));
-    expect(html).toContain('aria-label="Ocean current"');
+    expect(html).toContain('aria-labelledby="surf-spot-view-surfspot-current-heading"');
+    expect(html).toMatch(/<h2 id="surf-spot-view-surfspot-current-heading"[^>]*>Ocean current</);
     expect(html).toContain("Strong");
     expect(html).toContain("4.2 km/h");
   });
@@ -267,7 +269,7 @@ describe("SurfSpotView", () => {
     getSurfCached.mockResolvedValue(surfData(true));
     getSurfCurrentCached.mockResolvedValue(null);
     const html = renderToStaticMarkup(await SurfSpotView({ slug: "uluwatu", lang: "en" }));
-    expect(html).not.toContain('aria-label="Ocean current"');
+    expect(html).not.toContain('surf-spot-view-surfspot-current-heading');
   });
 
   it("renders the water-temperature climatology module (strip + warmest/coldest)", async () => {

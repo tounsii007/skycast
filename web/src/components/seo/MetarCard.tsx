@@ -15,10 +15,10 @@ export function MetarCard({ lang, code, category, categoryColor }: {
   const s = (k: string, v?: Record<string, string | number>) => apStr(lang, k, v);
   const groups = code.split(" ");
   return (
-    <section className="rounded-3xl glass p-5" aria-label={s("metarTitle")}>
+    <section className="rounded-3xl glass p-5" aria-labelledby="metar-card-title">
       <div className="flex items-center justify-between gap-3">
         {/* Ohne Symbol vor der Ueberschrift, wie jede Karte auf Uebersicht und Wetterseite (22.09.2026). */}
-        <h2 className="text-sm font-semibold text-ink">{s("metarTitle")}</h2>
+        <h2 id="metar-card-title" className="text-sm font-semibold text-ink">{s("metarTitle")}</h2>
         {/* Normale Schreibung wie die Pillen der Wetterseite (Prognosesicherheit, Warnstufe). */}
         <span className="rounded-full px-2 py-0.5 text-[11px] font-semibold" style={{ background: tint(ACCENTS.warn, 14), color: ACCENTS.warn }}>{s("metarModel")}</span>
       </div>

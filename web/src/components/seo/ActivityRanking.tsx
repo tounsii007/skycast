@@ -357,8 +357,8 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
           Die Liste ist je Aktivitaet eine ANDERE, weil die Rangfolge es ist — das ist dieselbe
           Unterscheidung, die auch die Tabelle darueber traegt, nur verdichtet. */}
       {rankedCountries.length > 0 && (
-        <section className="rounded-3xl glass p-5" aria-label={S.crumbBest(act)}>
-          <h2 className="text-sm font-semibold text-ink">{S.crumbBest(act)}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="activity-ranking-best-countries">
+          <h2 id="activity-ranking-best-countries" className="text-sm font-semibold text-ink">{S.crumbBest(act)}</h2>
           <div className="mt-3 flex flex-wrap gap-2 suggest-row">
             {rankedCountries.map((c) => (
               <Link key={c.cc} href={`${prefix}/best-weather/${c.slug}`} className="chip">

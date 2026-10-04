@@ -32,9 +32,9 @@ export function ExploreGroup({ label, children, raw = false }: { label: ReactNod
 
 export function ExploreMore({ heading, children }: { heading: string; children: ReactNode }) {
   return (
-    <section className="rounded-3xl glass p-5" aria-label={heading}>
+    <section className="rounded-3xl glass p-5" aria-labelledby="explore-more-heading">
       {/* Ohne Symbol vor der Ueberschrift, wie jede Karte auf Uebersicht und Wetterseite. */}
-      <h2 className="text-sm font-semibold text-ink">{heading}</h2>
+      <h2 id="explore-more-heading" className="text-sm font-semibold text-ink">{heading}</h2>
       <div className="mt-3 divide-y divide-white/5">{children}</div>
     </section>
   );

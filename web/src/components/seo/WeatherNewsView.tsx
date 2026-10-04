@@ -573,8 +573,8 @@ export async function WeatherNewsView({ slug, lang }: { slug: string; lang: Page
           (each prefixed with the active /<lang>). Gives the news hub a geographic onward tier. */}
       <WorldViewStrip lang={lang} view="weather" heading={ps(lang, "common.worldwide")} prefix={prefix} />
 
-      <section className="rounded-3xl glass p-5" aria-label={p("news.more")}>
-        <h2 className="text-sm font-semibold text-ink">{p("news.more")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="weather-news-view-more">
+        <h2 id="weather-news-view-more" className="text-sm font-semibold text-ink">{p("news.more")}</h2>
         <div className="mt-3 flex flex-wrap gap-2 suggest-row">
           {moreLinks.map((l) => (
             <Link key={l.slug} href={`${prefix}/weather-news/${l.slug}`} className="chip">{l.label}</Link>

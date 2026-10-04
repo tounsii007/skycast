@@ -45,8 +45,8 @@ export async function DestinationSuggestions({ kind, lat, lon, excludeName, head
   const mixedCountries = new Set(near.map((d) => d.countryCode)).size > 1;
 
   return (
-    <section className="rounded-3xl glass p-5" aria-label={heading}>
-      <h2 className="text-sm font-semibold text-ink">{heading}</h2>
+    <section className="rounded-3xl glass p-5" aria-labelledby="destination-suggestions-heading">
+      <h2 id="destination-suggestions-heading" className="text-sm font-semibold text-ink">{heading}</h2>
       <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {near.map((d, i) => {
           const slug = curatedSlug(d.name);

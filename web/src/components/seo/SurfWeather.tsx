@@ -263,10 +263,10 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
       {/* ── Now: quality + wave / swell / wind-wave / temperature ───────────── */}
       {/* Die Karte traegt die Bewertung: Schleier und Guetepille in der Farbe der Stufe. Vorher
           war die Pille immer dieselbe (tint(SEA)) — "flach" sah aus wie "episch". */}
-      <section className="relative overflow-hidden rounded-3xl glass p-5" aria-label={p("nowHeading")}>
+      <section className="relative overflow-hidden rounded-3xl glass p-5" aria-labelledby="surf-weather-now-heading">
         <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-32" style={{ background: `linear-gradient(to bottom, ${tint(qColor, 14)}, transparent)` }} />
         <div className="relative mb-4 flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-sm font-semibold text-ink">{p("nowHeading")}</h2>
+          <h2 id="surf-weather-now-heading" className="text-sm font-semibold text-ink">{p("nowHeading")}</h2>
           <span className="rounded-full px-2.5 py-1 text-[11px] font-semibold" style={{ background: tint(qColor, 16), color: qColor }}>
             {p("qualityLabel")}{labelSep(lang)}{qLabel}
             {q != null && <span className="ms-1.5 tnum font-medium opacity-80">{n(q.score)}</span>}
@@ -328,11 +328,11 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
 
       {/* ── Der Tagesverlauf: die Stunden, in denen man tatsaechlich ins Wasser geht ───── */}
       {hourBars.length >= 4 && (
-        <section className="rounded-3xl glass p-5" aria-label={aqiUi(lang, "next24h")}>
+        <section className="rounded-3xl glass p-5" aria-labelledby="surf-weather-next24h">
           {/* Keine Unterzeile: der Satz, der hier gestanden haette (splitNote), steht wortgleich
               in der Karte darueber. Zwei Karten hintereinander mit demselben Satz lesen sich wie
               ein Fehler; Ueberschrift und Chips sagen ohnehin, was die Reihe zeigt. */}
-          <h2 className="mb-3 text-sm font-semibold text-ink">{aqiUi(lang, "next24h")}</h2>
+          <h2 id="surf-weather-next24h" className="mb-3 text-sm font-semibold text-ink">{aqiUi(lang, "next24h")}</h2>
           {/* Zwei Chips aus derselben Reihe: die brauchbaren Stunden und die flachen. Jeder nur,
               wenn er etwas zu melden hat. */}
           <div className="mb-3 flex flex-wrap items-center gap-2">
@@ -356,8 +356,8 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
 
       {/* ── 5-day wave outlook (the hero) ───────────────────────────────────── */}
       {days.length >= 2 && (
-        <section className="rounded-3xl glass p-5" aria-label={p("outlookHeading")}>
-          <h2 className="mb-1 text-sm font-semibold text-ink">{p("outlookHeading")}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="surf-weather-outlook-heading">
+          <h2 id="surf-weather-outlook-heading" className="mb-1 text-sm font-semibold text-ink">{p("outlookHeading")}</h2>
           <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("outlookNote")}</p>
           <ScrubOverlay ariaLabel={p("outlookHeading")} cols={outlookCols}>
             <div className="flex items-end justify-between gap-2" dir="ltr">

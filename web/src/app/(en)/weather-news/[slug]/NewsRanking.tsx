@@ -120,8 +120,8 @@ export function NewsRanking({ rows, metric, lang }: { rows: NewsRow[]; metric: N
   const barPct = (v: number) => 15 + (cfg.dir === "asc" ? (vMax - v) / span : (v - vMin) / span) * 85;
 
   return (
-    <section className="overflow-hidden rounded-3xl glass" aria-label={section}>
-      <h2 className="px-5 pb-1 pt-5 text-sm font-semibold text-ink">{section}</h2>
+    <section className="overflow-hidden rounded-3xl glass" aria-labelledby="news-ranking-section">
+      <h2 id="news-ranking-section" className="px-5 pb-1 pt-5 text-sm font-semibold text-ink">{section}</h2>
       <table className="w-full text-sm">
         <thead>
           <tr className="text-start text-[10px] uppercase tracking-wide text-ink-dim">

@@ -136,9 +136,9 @@ export function HubNearby({
   if (items != null && items.length === 0) return null;
 
   return (
-    <section className="rounded-3xl glass p-5" aria-label={title}>
+    <section className="rounded-3xl glass p-5" aria-labelledby="hub-nearby-title">
       {/* Ohne Symbol vor der Ueberschrift, wie jede Karte auf Uebersicht und Wetterseite (22.09.2026). */}
-      <h2 className="text-sm font-semibold text-ink">{title}</h2>
+      <h2 id="hub-nearby-title" className="text-sm font-semibold text-ink">{title}</h2>
 
       {lat == null || lon == null ? (
         <button

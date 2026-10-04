@@ -24,8 +24,8 @@ export function PollenSeasonCalendar({ lang }: { lang: PageLang }) {
   const color = RANK_COLOR[2];
 
   return (
-    <section className="rounded-3xl glass p-5" aria-label={pollenHubCopy(lang, "seasonTitle")}>
-      <h2 className="text-sm font-semibold text-ink">{pollenHubCopy(lang, "seasonTitle")}</h2>
+    <section className="rounded-3xl glass p-5" aria-labelledby="pollen-season-calendar-title">
+      <h2 id="pollen-season-calendar-title" className="text-sm font-semibold text-ink">{pollenHubCopy(lang, "seasonTitle")}</h2>
       {/* Keine Breitenbremse: der Absatz steht ueber einer randbreiten Grafik, und ein Text,
           der bei 768 px umbricht, waehrend die Balken darunter 1326 px nutzen, sieht aus wie
           ein Fehler im Aufbau — gemessen am 23.09.2026 auf einem 1700-px-Schirm. Die Karte

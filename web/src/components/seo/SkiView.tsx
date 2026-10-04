@@ -279,9 +279,9 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
         </dl>
       </section>
 
-      <section className="rounded-3xl glass p-5" aria-label={t("avTitle")}>
+      <section className="rounded-3xl glass p-5" aria-labelledby="ski-view-av-title">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="flex items-center gap-1.5 text-sm font-semibold text-ink">{t("avTitle")} <span className="font-normal text-ink-dim">· {t("avEstimated")}</span><InfoTip label={t("avTip")} /></h2>
+          <h2 id="ski-view-av-title" className="flex items-center gap-1.5 text-sm font-semibold text-ink">{t("avTitle")} <span className="font-normal text-ink-dim">· {t("avEstimated")}</span><InfoTip label={t("avTip")} /></h2>
           <span className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: `${tint(avColor, 12)}`, color: avColor }}>
             {avLevel > 0 ? t("avScore", { n: avLevel, label: avLabel }) : avLabel}
           </span>

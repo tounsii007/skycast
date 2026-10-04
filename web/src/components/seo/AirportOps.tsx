@@ -46,8 +46,8 @@ export function AirportOps({
   return (
     <>
       {/* ── Takeoff / landing operability — a traffic light + the limiting factors ── */}
-      <section className="rounded-3xl glass p-5" aria-label={s("opsTitle")}>
-        <h2 className="text-sm font-semibold text-ink">{s("opsTitle")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="airport-ops-title">
+        <h2 id="airport-ops-title" className="text-sm font-semibold text-ink">{s("opsTitle")}</h2>
         <div className="mt-4 flex items-center gap-5">
           {/* Real 3-lamp traffic light; only the active level's lamp is lit (glowing). */}
           <div className="flex shrink-0 flex-col gap-1.5 rounded-2xl bg-black/25 p-2 ring-1 ring-white/10" aria-hidden="true">
@@ -97,9 +97,9 @@ export function AirportOps({
            "no scheduled passenger service"; a delay meter three centimetres below it
            contradicts that in the same breath. ── */}
       {delay ? (
-        <section className="rounded-3xl glass p-5" aria-label={s("delayTitle")}>
+        <section className="rounded-3xl glass p-5" aria-labelledby="airport-ops-delay-title">
           <div className="flex items-baseline justify-between gap-3">
-            <h2 className="text-sm font-semibold text-ink">{s("delayTitle")}</h2>
+            <h2 id="airport-ops-delay-title" className="text-sm font-semibold text-ink">{s("delayTitle")}</h2>
             <span className="text-sm font-semibold" style={{ color: DELAY_COLOR[delay.level] }}>{s(DELAY_LABEL[delay.level])}</span>
           </div>
           <p className="mt-1 text-[11px] text-ink-dim">{s("delayCaption")}</p>
@@ -123,8 +123,8 @@ export function AirportOps({
       ) : null}
 
       {/* ── Weather warnings — animated banners; severe ones pulse ── */}
-      <section className="rounded-3xl glass p-5" aria-label={s("warnTitle")}>
-        <h2 className="text-sm font-semibold text-ink">{s("warnTitle")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="airport-ops-warn-title">
+        <h2 id="airport-ops-warn-title" className="text-sm font-semibold text-ink">{s("warnTitle")}</h2>
         {warnings.length === 0 ? (
           <div className="mt-3 inline-flex items-center gap-2 rounded-2xl px-3 py-2 text-sm"
             style={{ background: tint(ACCENTS.good, 10), color: ACCENTS.good }}>

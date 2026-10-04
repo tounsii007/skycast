@@ -72,15 +72,15 @@ export async function AviationHubBoard({ lang: langProp }: { lang?: string }) {
   return (
     <>
       {tiles.length > 0 && (
-        <section className="mb-4 rounded-3xl glass p-5" aria-label={airportHubCopy(lang, "popularTitle")}>
-          <h2 className="text-sm font-semibold text-ink">{airportHubCopy(lang, "popularTitle")}</h2>
+        <section className="mb-4 rounded-3xl glass p-5" aria-labelledby="aviation-hub-board-popular-title">
+          <h2 id="aviation-hub-board-popular-title" className="text-sm font-semibold text-ink">{airportHubCopy(lang, "popularTitle")}</h2>
           <AirportTileGrid tiles={tiles} />
           <p className="mt-3 text-xs text-ink-dim">{apStr(lang, "estimateNote")}</p>
         </section>
       )}
       {index.length > 0 && (
-        <section className="mb-4 rounded-3xl glass p-5" aria-label={airportHubCopy(lang, "directoryTitle")}>
-          <h2 className="text-sm font-semibold text-ink">{airportHubCopy(lang, "directoryTitle")}</h2>
+        <section className="mb-4 rounded-3xl glass p-5" aria-labelledby="aviation-hub-board-directory-title">
+          <h2 id="aviation-hub-board-directory-title" className="text-sm font-semibold text-ink">{airportHubCopy(lang, "directoryTitle")}</h2>
           <SuggestRow className="mt-3 flex flex-wrap gap-1.5">
             {index.map((a) => (
               <Link key={a.iata} href={`${prefix}/airport-weather/${a.iata.toLowerCase()}`} className="chip-icon">

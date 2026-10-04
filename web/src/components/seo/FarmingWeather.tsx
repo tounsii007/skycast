@@ -272,11 +272,11 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
       {/* Die Karte traegt die Bewertung der Feldarbeit: ein Schleier in der Farbe des
           Spritzurteils. "gut" und "schlecht" unterschieden sich vorher nur in einem
           Nebensatz unter den Kacheln. */}
-      <section className="relative overflow-hidden rounded-3xl glass p-5" aria-label={p("nowHeading")}>
+      <section className="relative overflow-hidden rounded-3xl glass p-5" aria-labelledby="farming-weather-now-heading">
         {sprayColorNow && (
           <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-32" style={{ background: `linear-gradient(to bottom, ${tint(sprayColorNow, 12)}, transparent)` }} />
         )}
-        <h2 className="relative mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
+        <h2 id="farming-weather-now-heading" className="relative mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
         <div className="relative grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <HoverTip className="block" ariaLabel={`${p("soilTempSurface")}${labelSep(lang)}${n(cur.soilTempSurfaceC, 1)} °C`} tip={{ label: p("soilTempSurface"), value: `${n(cur.soilTempSurfaceC, 1)} °C`, sub: p("soilTempSurfaceNote"), accent: SOIL }}>
             <div className="metric-tile px-3.5 py-3">
@@ -328,8 +328,8 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
 
       {/* ── Spritzfenster der naechsten 24 Stunden ─────────────────────────── */}
       {sprayBars.length >= 4 && (
-        <section className="rounded-3xl glass p-5" aria-label={aqiUi(lang, "next24h")}>
-          <h2 className="mb-3 text-sm font-semibold text-ink">{aqiUi(lang, "next24h")}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="farming-weather-next24h">
+          <h2 id="farming-weather-next24h" className="mb-3 text-sm font-semibold text-ink">{aqiUi(lang, "next24h")}</h2>
           <div className="mb-3 flex flex-wrap items-center gap-2">
             {nextWin && (
               <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: tint(SPRAY_COLOR.good, 14), color: SPRAY_COLOR.good }}>
@@ -374,8 +374,8 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
       )}
 
       {/* ── Soil profile (the farming hero): temperature & moisture by depth ── */}
-      <section className="rounded-3xl glass p-5" aria-label={p("profileHeading")}>
-        <h2 className="mb-1 text-sm font-semibold text-ink">{p("profileHeading")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="farming-weather-profile-heading">
+        <h2 id="farming-weather-profile-heading" className="mb-1 text-sm font-semibold text-ink">{p("profileHeading")}</h2>
         <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("profileNote")}</p>
 
         <div className="grid gap-6 lg:grid-cols-2">
@@ -470,9 +470,9 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
 
       {/* ── 7-day water balance: ET0 vs precipitation ───────────────────────── */}
       {et0Days.length >= 2 && (
-        <section className="rounded-3xl glass p-5" aria-label={p("balanceHeading")}>
+        <section className="rounded-3xl glass p-5" aria-labelledby="farming-weather-balance-heading">
           <div className="mb-1 flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-sm font-semibold text-ink">{p("balanceHeading")}</h2>
+            <h2 id="farming-weather-balance-heading" className="text-sm font-semibold text-ink">{p("balanceHeading")}</h2>
             {/* Der Bewaesserungshinweis stand nur im Einleitungssatz ganz oben. Er ist das
                 Ergebnis dieser Karte und gehoert an sie — in der Farbe seiner Richtung. */}
             {data.irrigationHint && (

@@ -322,8 +322,8 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
       <ViewHero view="solar" title={ps(lang, "solar.h1", { city: cityLabel, country })} summary={summary} />
 
       {/* ── Solar radiation NOW ─────────────────────────────────────────────── */}
-      <section className="rounded-3xl glass p-5" aria-label={ps(lang, "solar.nowHeading")}>
-        <h2 className="mb-4 text-sm font-semibold text-ink">{ps(lang, "solar.nowHeading")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="solar-weather-now-heading">
+        <h2 id="solar-weather-now-heading" className="mb-4 text-sm font-semibold text-ink">{ps(lang, "solar.nowHeading")}</h2>
         <div className="flex flex-wrap items-center gap-4">
           {/* Clear-sky index as a ring (how close to a clear sky the sun is right now). */}
           <HoverTip
@@ -471,8 +471,8 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
 
       {/* ── Typical output & annual yield (climatology) ─────────────────────── */}
       {climo && (
-        <section className="rounded-3xl glass p-5" aria-label={ps(lang, "solar.climoHeading")}>
-          <h2 className="mb-1 text-sm font-semibold text-ink">{ps(lang, "solar.climoHeading")}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="solar-weather-climo-heading">
+          <h2 id="solar-weather-climo-heading" className="mb-1 text-sm font-semibold text-ink">{ps(lang, "solar.climoHeading")}</h2>
           <p className="mb-3 text-[12px] leading-relaxed text-ink-dim">{ps(lang, "solar.climoNote", { years: climo.years })}</p>
           <div className="grid gap-2.5 sm:grid-cols-2">
             <Tile label={ps(lang, "solar.annualYield")} value={fmtNum(climo.annualYieldKwhPerKwp, bcp, { maximumFractionDigits: 0 })} unit="kWh/kWp" color={ACCENTS.hot} big />

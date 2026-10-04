@@ -278,8 +278,8 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
       <ViewHero view="uv" title={p("h1", { city: cityLabel, country })} summary={summary} />
 
       {/* ── UV gauge ────────────────────────────────────────────────────────── */}
-      <section className="rounded-3xl glass p-5" aria-label={showingPeak ? p("peakLabel") : p("nowHeading")}>
-        <h2 className="mb-4 text-sm font-semibold text-ink">{showingPeak ? p("peakLabel") : p("nowHeading")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="uv-index-gauge">
+        <h2 id="uv-index-gauge" className="mb-4 text-sm font-semibold text-ink">{showingPeak ? p("peakLabel") : p("nowHeading")}</h2>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
           <div className="shrink-0">
             <div className="text-[11px] font-medium text-ink-dim">{showingPeak ? p("peakLabel") : uvUi(lang, "now")}</div>
@@ -420,8 +420,8 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
 
       {/* ── Today's hourly UV curve ─────────────────────────────────────────── */}
       {hrs.length >= 4 && (
-        <section className="rounded-3xl glass p-5" aria-label={p("todayHeading")}>
-          <h2 className="mb-1 text-sm font-semibold text-ink">{p("todayHeading")}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="uv-index-today-heading">
+          <h2 id="uv-index-today-heading" className="mb-1 text-sm font-semibold text-ink">{p("todayHeading")}</h2>
           <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("todayNote", { city: cityName, peak: n(data.peakUv, 1), clear: n(clearPeak || null, 1) })}</p>
           <ScrubOverlay ariaLabel={p("todayHeading")} cols={curveCols}>
             <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" style={{ height: "8.5rem" }} preserveAspectRatio="none" role="img" aria-hidden="true">
@@ -491,8 +491,8 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
 
       {/* ── 7-day UV-max outlook ────────────────────────────────────────────── */}
       {days.length >= 2 && (
-        <section className="rounded-3xl glass p-5" aria-label={p("outlookHeading")}>
-          <h2 className="mb-1 text-sm font-semibold text-ink">{p("outlookHeading")}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="uv-index-outlook-heading">
+          <h2 id="uv-index-outlook-heading" className="mb-1 text-sm font-semibold text-ink">{p("outlookHeading")}</h2>
           <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("outlookNote", { city: cityName, lowUv: n(weakDay?.uvMax ?? null, 1), lowDay: weakDay ? wd(weakDay.date) : "—", hiUv: n(strongDay?.uvMax ?? null, 1), hiDay: strongDay ? wd(strongDay.date) : "—" })}</p>
           <ScrubOverlay
             ariaLabel={p("outlookHeading")}

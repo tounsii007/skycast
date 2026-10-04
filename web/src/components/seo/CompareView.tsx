@@ -768,8 +768,8 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
           );
         };
         return (
-          <section className="rounded-3xl glass p-5" aria-label={monthT.heading}>
-            <h2 className="text-sm font-semibold text-ink">{monthT.heading}</h2>
+          <section className="rounded-3xl glass p-5" aria-labelledby="compare-view-heading">
+            <h2 id="compare-view-heading" className="text-sm font-semibold text-ink">{monthT.heading}</h2>
             <p className="mt-1 text-xs text-ink-dim">{monthT.subtitle}</p>
             <div className="mt-3 flex flex-wrap gap-1.5">
               {MONTHS.map((i) => (

@@ -146,8 +146,8 @@ export function CompareHubView({ lang, featured }: { lang?: string; featured?: R
       <AdMobileBanner />
 
       {/* What you can compare */}
-      <section className="rounded-3xl glass p-5" aria-label={t("cmp.whatTitle")}>
-        <h2 className="text-sm font-semibold text-ink">{t("cmp.whatTitle")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="compare-hub-view-cmp-what-title">
+        <h2 id="compare-hub-view-cmp-what-title" className="text-sm font-semibold text-ink">{t("cmp.whatTitle")}</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {DIMS.map((d) => {
             const Icon = d.icon;

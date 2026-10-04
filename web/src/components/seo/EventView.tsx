@@ -281,8 +281,8 @@ export function EventView({ slug, name, displayName, blurb, copy, city, countryC
       )}
 
       {hosts.length > 0 && (
-        <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={t("ev.hosts")}>
-          <h2 className="text-sm font-semibold text-ink">{t("ev.hosts")}</h2>
+        <motion.section variants={item} className="rounded-3xl glass p-5" aria-labelledby="event-view-ev-hosts">
+          <h2 id="event-view-ev-hosts" className="text-sm font-semibold text-ink">{t("ev.hosts")}</h2>
           <div className="mt-3 grid gap-2 sm:grid-cols-2">
             {hosts.map((h) => (
               <div key={h.city} className="inset-surface flex items-center justify-between gap-3 rounded-2xl px-4 py-3">
@@ -312,9 +312,9 @@ export function EventView({ slug, name, displayName, blurb, copy, city, countryC
       {/* "What weather to expect" — fest-wide averages + the best day to go. Only shown when a
           per-day series is available; reuses the localized okt.* labels. */}
       {days.length > 0 && avgMax != null && (
-        <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={t("okt.expectTitle")}>
+        <motion.section variants={item} className="rounded-3xl glass p-5" aria-labelledby="event-view-okt-expect-title">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold text-ink">{t("okt.expectTitle")}</h2>
+            <h2 id="event-view-okt-expect-title" className="text-sm font-semibold text-ink">{t("okt.expectTitle")}</h2>
             {verdict && <span className="rounded-full bg-brand/15 px-2.5 py-1 text-[11px] font-semibold text-brand">{verdict}</span>}
           </div>
           <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
@@ -345,8 +345,8 @@ export function EventView({ slug, name, displayName, blurb, copy, city, countryC
           present, so the page has substance even months out (and framed as climate, not a
           forecast, by the note above). */}
       {(days.length > 0 || climate.length > 0) && (
-        <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={interp(t("ev.typicalDated"), { dates: datesLabel }, code)}>
-          <h2 className="text-sm font-semibold text-ink">{interp(t("ev.typicalDated"), { dates: datesLabel }, code)}</h2>
+        <motion.section variants={item} className="rounded-3xl glass p-5" aria-labelledby="event-view-ev-typical-dated">
+          <h2 id="event-view-ev-typical-dated" className="text-sm font-semibold text-ink">{interp(t("ev.typicalDated"), { dates: datesLabel }, code)}</h2>
           <p className="mt-1 text-xs text-ink-dim">{interp(t("ev.typicalDatedSub"), { city: lCity, baseline: baseline ? ` · ${baseline}` : "" }, code)}</p>
           {days.length > 0 ? (
             // Day-by-day series for the whole edition (the Oktoberfest treatment, generalised).

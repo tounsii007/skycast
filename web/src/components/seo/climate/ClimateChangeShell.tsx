@@ -199,8 +199,8 @@ export function ClimateChangeShell({
 
       <AdInArticle />
 
-      <section className="rounded-3xl glass p-5" aria-label={d.method.title}>
-        <h2 className="text-sm font-semibold text-ink">{d.method.title}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="climate-change-shell-method-title">
+        <h2 id="climate-change-shell-method-title" className="text-sm font-semibold text-ink">{d.method.title}</h2>
         {/* The full 113-word methodology lives once, on the /climate hub, and is linked from
             here. Repeating it verbatim on every city × sub-page was the largest single block of
             duplicate text on the site; the summary keeps the E-E-A-T signal on the page. */}

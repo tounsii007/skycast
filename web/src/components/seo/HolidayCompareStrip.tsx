@@ -78,8 +78,8 @@ export function HolidayCompareStrip({
   );
   if (bare) return row;
   return (
-    <section className="rounded-3xl glass p-5" aria-label={label}>
-      <h2 className="text-sm font-semibold text-ink">{label}</h2>
+    <section className="rounded-3xl glass p-5" aria-labelledby="holiday-compare-strip-label">
+      <h2 id="holiday-compare-strip-label" className="text-sm font-semibold text-ink">{label}</h2>
       {row}
     </section>
   );

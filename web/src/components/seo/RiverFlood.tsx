@@ -299,8 +299,8 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
   // outlook (movement toward the flood thresholds), river-weather leads with the seasonal pattern
   // (what the river is typically like now), then the other follows.
   const secEnsemble = (
-    <section key="ensemble" className="rounded-3xl glass p-5" aria-label={h("ensembleSection")}>
-      <h2 className="mb-1 text-sm font-semibold text-ink">{h("ensembleSection")}</h2>
+    <section key="ensemble" className="rounded-3xl glass p-5" aria-labelledby="river-flood-ensemble-section">
+      <h2 id="river-flood-ensemble-section" className="mb-1 text-sm font-semibold text-ink">{h("ensembleSection")}</h2>
       <p className="mb-3 text-[12px] leading-relaxed text-ink-dim">{hasFan ? h("ensembleFanNote") : h("ensembleNote")}</p>
       {hasFan ? (
         <EnsembleFanChart dates={members!.dates} members={members!.members} bcp={bcp} unit={data.units} medianLabel={h("median")} membersLabel={h("members")} rangeLabel={h("range")} />
@@ -313,8 +313,8 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
     </section>
   );
   const secSeason = (
-    <section key="season" className="rounded-3xl glass p-5" aria-label={h("seasonSection")}>
-      <h2 className="mb-1 text-sm font-semibold text-ink">{h("seasonSection")}</h2>
+    <section key="season" className="rounded-3xl glass p-5" aria-labelledby="river-flood-season-section">
+      <h2 id="river-flood-season-section" className="mb-1 text-sm font-semibold text-ink">{h("seasonSection")}</h2>
       <p className="mb-3 text-[12px] leading-relaxed text-ink-dim">{h("seasonNote", { start: data.climoStartYear, end: data.climoEndYear })}</p>
       <MonthlyFlowChart
         monthlyNormal={data.monthlyNormal}
@@ -401,8 +401,8 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
       </Notice>
 
       {/* RISK / FLOW STATUS */}
-      <section className="rounded-3xl glass p-5" aria-label={pv("riskSection")}>
-        <h2 className="mb-4 text-sm font-semibold text-ink">{pv("riskSection")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="river-flood-risk-section">
+        <h2 id="river-flood-risk-section" className="mb-4 text-sm font-semibold text-ink">{pv("riskSection")}</h2>
         <div className="flex items-center gap-4">
           <HoverTip
             className="shrink-0"
@@ -423,8 +423,8 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
       </section>
 
       {/* CURRENT LEVEL + SCALE */}
-      <section className="rounded-3xl glass p-5" aria-label={h("currentSection")}>
-        <h2 className="mb-4 text-sm font-semibold text-ink">{h("currentSection")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="river-flood-current-section">
+        <h2 id="river-flood-current-section" className="mb-4 text-sm font-semibold text-ink">{h("currentSection")}</h2>
         {/* Zwei Spalten am Telefon wie "Heute"; der aktuelle Abfluss fuellt dort die erste
             Zeile allein (22.09.2026 — vorher drei Kacheln einzeln in voller Breite). */}
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
@@ -463,8 +463,8 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
       </section>
 
       {/* TREND */}
-      <section className="rounded-3xl glass p-5" aria-label={h("trendSection")}>
-        <h2 className="mb-4 text-sm font-semibold text-ink">{h("trendSection")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="river-flood-trend-section">
+        <h2 id="river-flood-trend-section" className="mb-4 text-sm font-semibold text-ink">{h("trendSection")}</h2>
         {/* Ein Raster ueber die volle Breite statt drei 112-px-Kacheln, die links klebten und am
             Telefon zu 2 + 1 umbrachen (22.09.2026). */}
         <div className="grid grid-cols-3 gap-2.5">
@@ -496,8 +496,8 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
 
       {/* METEOROLOGICAL DRIVERS — the "why" behind the discharge (rain / soil / snow). */}
       {drivers && (
-        <section className="rounded-3xl glass p-5" aria-label={h("driverSection")}>
-          <h2 className="mb-1 text-sm font-semibold text-ink">{h("driverSection")}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="river-flood-driver-section">
+          <h2 id="river-flood-driver-section" className="mb-1 text-sm font-semibold text-ink">{h("driverSection")}</h2>
           <p className="mb-3 text-[12px] leading-relaxed text-ink-dim">{h("driverNote")}</p>
           {/* Die Kacheln sind bedingt (Schnee nur mit Schneedecke) — eine ungerade letzte fuellt
               am Telefon beide Spalten, per Selektor statt per Zaehlung. */}

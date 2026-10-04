@@ -254,8 +254,8 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
       <SurfWaveHero eyebrow={p("surfspot.breadcrumb")} title={p("surfspot.h1", { spot: spotName })} summary={summary} dir={rtl ? "rtl" : "ltr"} />
 
       {/* ── About the break ─────────────────────────────────────────────────── */}
-      <section className="rounded-3xl glass p-5" aria-label={p("surfspot.breakInfo")}>
-        <h2 className="text-sm font-semibold text-ink">{p("surfspot.breakInfo")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="surf-spot-view-surfspot-break-info">
+        <h2 id="surf-spot-view-surfspot-break-info" className="text-sm font-semibold text-ink">{p("surfspot.breakInfo")}</h2>
         <p className="mt-1.5 text-[13px] leading-relaxed text-ink-dim">{descOverride ?? localizedSurfBlurb(spot.blurb, lang)}</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-ink" style={{ background: tint(SEA, 16) }}>
@@ -272,9 +272,9 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
 
       {/* ── Best season ─────────────────────────────────────────────────────── */}
       {season && (
-        <section className="rounded-3xl glass p-5" aria-label={p("surfspot.season.heading")}>
+        <section className="rounded-3xl glass p-5" aria-labelledby="surf-spot-view-surfspot-season-heading">
           <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-sm font-semibold text-ink">{p("surfspot.season.heading")}</h2>
+            <h2 id="surf-spot-view-surfspot-season-heading" className="text-sm font-semibold text-ink">{p("surfspot.season.heading")}</h2>
             {seasonLabel && (
               <span className="rounded-full px-2.5 py-1 text-[11px] font-semibold text-ink" style={{ background: tint(SWELL, 18) }}>{seasonLabel}</span>
             )}
@@ -288,8 +288,8 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
 
       {/* ── Water temperature by month (SST climatology) ────────────────────── */}
       {climate && (
-        <section className="rounded-3xl glass p-5" aria-label={p("surfspot.sst.heading")}>
-          <h2 className="mb-3 text-sm font-semibold text-ink">{p("surfspot.sst.heading")}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="surf-spot-view-surfspot-sst-heading">
+          <h2 id="surf-spot-view-surfspot-sst-heading" className="mb-3 text-sm font-semibold text-ink">{p("surfspot.sst.heading")}</h2>
           <div className="text-ink-soft">
             <SurfSstStrip monthly={climate.monthly} minM={climate.minM} maxM={climate.maxM} bcp={bcp} ariaLabel={p("surfspot.sst.heading")} />
           </div>
@@ -310,9 +310,9 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
       )}
 
       {/* ── Now: quality + wave / swell / wind-wave / temperature ───────────── */}
-      <section className="rounded-3xl glass p-5" aria-label={s("nowHeading")}>
+      <section className="rounded-3xl glass p-5" aria-labelledby="surf-spot-view-now-heading">
         <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-sm font-semibold text-ink">{s("nowHeading")}</h2>
+          <h2 id="surf-spot-view-now-heading" className="text-sm font-semibold text-ink">{s("nowHeading")}</h2>
           <span className="rounded-full px-2.5 py-1 text-[11px] font-semibold text-ink" style={{ background: tint(SEA, 18) }}>
             {s("qualityLabel")}{labelSep(lang)}{qLabel}
           </span>
@@ -352,8 +352,8 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
 
       {/* ── Wind vs swell: offshore / onshore ───────────────────────────────── */}
       {(windFrom != null || sh) && (
-        <section className="rounded-3xl glass p-5" aria-label={p("surfspot.wind.heading")}>
-          <h2 className="mb-4 text-sm font-semibold text-ink">{p("surfspot.wind.heading")}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="surf-spot-view-surfspot-wind-heading">
+          <h2 id="surf-spot-view-surfspot-wind-heading" className="mb-4 text-sm font-semibold text-ink">{p("surfspot.wind.heading")}</h2>
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
             {sh && swellFrom != null && windFrom != null && shMeta && (
               <div className="mx-auto text-ink-soft sm:mx-0" dir="ltr">
@@ -394,9 +394,9 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
 
       {/* ── Tide ────────────────────────────────────────────────────────────── */}
       {tide && (
-        <section className="rounded-3xl glass p-5" aria-label={p("surfspot.tide.heading")}>
+        <section className="rounded-3xl glass p-5" aria-labelledby="surf-spot-view-surfspot-tide-heading">
           <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-sm font-semibold text-ink">{p("surfspot.tide.heading")}</h2>
+            <h2 id="surf-spot-view-surfspot-tide-heading" className="text-sm font-semibold text-ink">{p("surfspot.tide.heading")}</h2>
             <span className="rounded-full px-2.5 py-1 text-[11px] font-semibold text-ink" style={{ background: tint(SEA, 18) }}>
               {p(`surfspot.tide.${tide.trend}`)}
             </span>
@@ -435,9 +435,9 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
 
       {/* ── Ocean current ───────────────────────────────────────────────────── */}
       {current && curStrength && curColor && (
-        <section className="rounded-3xl glass p-5" aria-label={p("surfspot.current.heading")}>
+        <section className="rounded-3xl glass p-5" aria-labelledby="surf-spot-view-surfspot-current-heading">
           <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-sm font-semibold text-ink">{p("surfspot.current.heading")}</h2>
+            <h2 id="surf-spot-view-surfspot-current-heading" className="text-sm font-semibold text-ink">{p("surfspot.current.heading")}</h2>
             <span className="rounded-full px-2.5 py-1 text-[11px] font-semibold text-ink" style={{ background: tint(curColor, 20) }}>
               {p(`surfspot.current.band.${curStrength}`)}
             </span>
@@ -460,8 +460,8 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
 
       {/* ── 5-day wave outlook ──────────────────────────────────────────────── */}
       {days.length >= 2 && (
-        <section className="rounded-3xl glass p-5" aria-label={s("outlookHeading")}>
-          <h2 className="mb-1 text-sm font-semibold text-ink">{s("outlookHeading")}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="surf-spot-view-outlook-heading">
+          <h2 id="surf-spot-view-outlook-heading" className="mb-1 text-sm font-semibold text-ink">{s("outlookHeading")}</h2>
           <p className="mb-3 text-[12px] leading-relaxed text-ink-dim">{s("outlookNote")}</p>
           {bestDay && (
             <div className="mb-4 flex flex-wrap items-center gap-2">

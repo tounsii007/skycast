@@ -120,8 +120,8 @@ export function HubPlaceNow({ kind, lang: langProp }: { kind: "pollen" | "air-qu
   }
 
   return (
-    <section className="rounded-3xl glass p-5" aria-label={block.title}>
-      <h2 className="text-sm font-semibold text-ink">{block.title}</h2>
+    <section className="rounded-3xl glass p-5" aria-labelledby="hub-place-now-title">
+      <h2 id="hub-place-now-title" className="text-sm font-semibold text-ink">{block.title}</h2>
 
       {/* Der Satz. Er steht ueber den Kacheln, weil er die Kacheln ausspricht — fuer einen
           Screenreader, fuer ein Snippet und fuer jeden, der lieber liest als entziffert. */}

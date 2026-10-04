@@ -240,9 +240,9 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
       {/* ── Now: thermal top, strength, energy, wind ────────────────────────── */}
       {/* Die Karte traegt die Bewertung: ein Schleier in der Farbe der Thermikstufe, damit
           "schwach" und "stark" sich vor der ersten Zahl unterscheiden. */}
-      <section className="relative overflow-hidden rounded-3xl glass p-5" aria-label={p("nowHeading")}>
+      <section className="relative overflow-hidden rounded-3xl glass p-5" aria-labelledby="soaring-weather-now-heading">
         <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-36" style={{ background: `linear-gradient(to bottom, ${tint(curColor, 14)}, transparent)` }} />
-        <h2 className="relative mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
+        <h2 id="soaring-weather-now-heading" className="relative mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
         <div className="relative grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <HoverTip className="block" ariaLabel={[`${p("thermalTop")}${labelSep(lang)}${m(cur.thermalTopM)}`, cur.cloudBaseM != null ? `${p("cloudBase")}${labelSep(lang)}${m(cur.cloudBaseM)}` : null].filter(Boolean).join(" · ")} tip={{ label: p("thermalTop"), value: m(cur.thermalTopM), sub: p("thermalTopNote"), accent: SOAR }}>
             <div className="metric-tile px-3.5 py-3">
@@ -297,8 +297,8 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
       </section>
 
       {/* ── Thermal profile through the day (the hero chart) ─────────────────── */}
-      <section className="rounded-3xl glass p-5" aria-label={p("profileHeading")}>
-        <h2 className="mb-1 text-sm font-semibold text-ink">{p("profileHeading")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="soaring-weather-profile-heading">
+        <h2 id="soaring-weather-profile-heading" className="mb-1 text-sm font-semibold text-ink">{p("profileHeading")}</h2>
         <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("profileNote")}</p>
         <ScrubOverlay ariaLabel={p("profileHeading")} cols={profileCols} className="w-full">
           <div className="relative h-40 w-full" dir="ltr">
@@ -367,8 +367,8 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
       <AdInArticle />
 
       {/* ── Wind at flight levels ───────────────────────────────────────────── */}
-      <section className="rounded-3xl glass p-5" aria-label={p("windHeading")}>
-        <h2 className="mb-1 text-sm font-semibold text-ink">{p("windHeading")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="soaring-weather-wind-heading">
+        <h2 id="soaring-weather-wind-heading" className="mb-1 text-sm font-semibold text-ink">{p("windHeading")}</h2>
         <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("windNote")}</p>
         {/* Jede Ebene traegt ihre Einordnung (siehe lib/seo/soaring-wind): drei nackte Zahlen
             ueberliessen dem Leser genau die Entscheidung, wegen der er hier ist. Die Woerter

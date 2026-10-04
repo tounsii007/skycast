@@ -168,8 +168,8 @@ export function CityWeatherFallback({
 
       {/* Next 24 h */}
       {hours.length > 2 && (
-        <section className="rounded-3xl glass p-5" aria-label={labels.hourlyForecast}>
-          <h2 className="text-sm font-semibold text-ink">{labels.hourlyForecast}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="city-weather-fallback-hourly-forecast">
+          <h2 id="city-weather-fallback-hourly-forecast" className="text-sm font-semibold text-ink">{labels.hourlyForecast}</h2>
           <div className="mt-3">
             <CityHourly times={hours.map((h) => h.time)} temps={hours.map((h) => h.temperature)} timezone={tz} ariaLabel={labels.hourlyAria} peakRain={null} />
           </div>
@@ -178,8 +178,8 @@ export function CityWeatherFallback({
 
       {/* 16-day outlook */}
       {fc.daily.length > 0 && (
-        <section className="rounded-3xl glass p-5" aria-label={labels.forecast16}>
-          <h2 className="text-sm font-semibold text-ink">{labels.forecast16}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="city-weather-fallback-forecast16">
+          <h2 id="city-weather-fallback-forecast16" className="text-sm font-semibold text-ink">{labels.forecast16}</h2>
           <ul className="mt-3 divide-y divide-veil-strong">
             {fc.daily.slice(0, 16).map((d) => {
               const dc = conditionLabel(weatherInfo(d.weatherCode).kind, lang as never);

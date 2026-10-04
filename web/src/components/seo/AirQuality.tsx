@@ -275,7 +275,7 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
       {/* Die Indexkarte traegt den Befund: ein Farbschleier in der Bandfarbe liegt ueber ihrem
           Kopf, damit "Gut" und "Sehr ungesund" sich schon vor der ersten Zahl unterscheiden.
           `overflow-hidden`, weil der Schleier bis an die Rundung laeuft. */}
-      <section className="relative overflow-hidden rounded-3xl glass p-5" aria-label={ps(lang, "aqi.indexSection")}>
+      <section className="relative overflow-hidden rounded-3xl glass p-5" aria-labelledby="air-quality-aqi-index-section">
         <span
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-36"
@@ -283,7 +283,7 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
         />
         {/* Visible H2 over the AQI block — the section previously led straight into the
             gauge with only an aria-label, so the outline had no heading here (K6). */}
-        <h2 className="relative mb-4 text-sm font-semibold text-ink">{ps(lang, "aqi.indexSection")}</h2>
+        <h2 id="air-quality-aqi-index-section" className="relative mb-4 text-sm font-semibold text-ink">{ps(lang, "aqi.indexSection")}</h2>
         {/* Wraps: ring, text and the EU box in one fixed row left the text ~110 px on a phone, and
             the Russian "Умеренное" / "чувствительным" ran out of it (15.09.2026). The text keeps
             at least 11rem beside the ring; the EU box drops to its own line when it would not fit. */}

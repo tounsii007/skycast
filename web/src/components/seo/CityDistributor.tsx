@@ -50,8 +50,8 @@ export function CityDistributor({ lang, kind }: { lang: string; kind: "hourly" |
       : `${prefix}/best-time-to-visit/${c.slug}`;
 
   return (
-    <section dir={rtl ? "rtl" : "ltr"} className="mt-4 rounded-3xl glass p-5" aria-label={heading}>
-      <h2 className="text-sm font-semibold text-ink">{heading}</h2>
+    <section dir={rtl ? "rtl" : "ltr"} className="mt-4 rounded-3xl glass p-5" aria-labelledby="city-distributor-heading">
+      <h2 id="city-distributor-heading" className="text-sm font-semibold text-ink">{heading}</h2>
       <p className="mt-1 text-xs text-ink-dim">{intro}</p>
       <div className="mt-4 space-y-4">
         {(kind === "travel"
