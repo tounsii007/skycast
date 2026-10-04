@@ -278,27 +278,27 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
         )}
         <h2 className="relative mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
         <div className="relative grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <HoverTip className="block" ariaLabel={p("soilTempSurface")} tip={{ label: p("soilTempSurface"), value: `${n(cur.soilTempSurfaceC, 1)} °C`, sub: p("soilTempSurfaceNote"), accent: SOIL }}>
+          <HoverTip className="block" ariaLabel={`${p("soilTempSurface")}: ${n(cur.soilTempSurfaceC, 1)} °C`} tip={{ label: p("soilTempSurface"), value: `${n(cur.soilTempSurfaceC, 1)} °C`, sub: p("soilTempSurfaceNote"), accent: SOIL }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("soilTempSurface")}</div>
               {/* Dieselbe Schwellenfarbe wie im Profil darunter: kalt, Uebergang, warm genug. */}
               <div className="tnum mt-1 text-2xl font-semibold" style={{ color: soilTempColor(cur.soilTempSurfaceC) }}>{n(cur.soilTempSurfaceC, 1)}<span className="text-sm">°</span></div>
             </div>
           </HoverTip>
-          <HoverTip className="block" ariaLabel={p("soilMoistureSurface")} tip={{ label: p("soilMoistureSurface"), value: `${vwc(cur.soilMoistureSurface)} m³/m³`, sub: soilStateLabel, accent: WATER }}>
+          <HoverTip className="block" ariaLabel={`${p("soilMoistureSurface")}: ${vwc(cur.soilMoistureSurface)} m³/m³ · ${soilStateLabel}`} tip={{ label: p("soilMoistureSurface"), value: `${vwc(cur.soilMoistureSurface)} m³/m³`, sub: soilStateLabel, accent: WATER }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("soilMoistureSurface")}</div>
               <div className="tnum mt-1 text-2xl font-semibold" style={{ color: moistColor(cur.soilMoistureSurface) }}>{vwc(cur.soilMoistureSurface)}</div>
               <div className="mt-0.5 text-[11px] font-medium" style={{ color: moistColor(cur.soilMoistureSurface) }}>{soilStateLabel}</div>
             </div>
           </HoverTip>
-          <HoverTip className="block" ariaLabel={p("et0Today")} tip={{ label: p("et0Today"), value: mm(data.et0Today), sub: p("et0Note"), accent: ACCENTS.hot }}>
+          <HoverTip className="block" ariaLabel={`${p("et0Today")}: ${mm(data.et0Today)}`} tip={{ label: p("et0Today"), value: mm(data.et0Today), sub: p("et0Note"), accent: ACCENTS.hot }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("et0Today")}</div>
               <div className="tnum mt-1 text-2xl font-semibold " style={{ color: et0Color(data.et0Today) }}>{n(data.et0Today, 1)} <span className="text-xs font-normal text-ink-dim">mm</span></div>
             </div>
           </HoverTip>
-          <HoverTip className="block" ariaLabel={p("rainToday")} tip={{ label: p("rainToday"), value: mm(data.precipToday), sub: todayBalance != null ? `${todayBalance > 0 ? "+" : ""}${mm(todayBalance)}` : p("rainNote"), accent: WATER }}>
+          <HoverTip className="block" ariaLabel={[`${p("rainToday")}: ${mm(data.precipToday)}`, todayBalance != null ? `${todayBalance > 0 ? "+" : ""}${mm(todayBalance)}` : null].filter(Boolean).join(" · ")} tip={{ label: p("rainToday"), value: mm(data.precipToday), sub: todayBalance != null ? `${todayBalance > 0 ? "+" : ""}${mm(todayBalance)}` : p("rainNote"), accent: WATER }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("rainToday")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(data.precipToday, 1)} <span className="text-xs font-normal text-ink-dim">mm</span></div>

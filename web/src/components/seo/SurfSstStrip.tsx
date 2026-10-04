@@ -26,6 +26,9 @@ const VB_H = 40;
 
 export function SurfSstStrip({ monthly, minM, maxM, bcp, ariaLabel }: { monthly: number[]; minM: number; maxM: number; bcp: string; ariaLabel: string }) {
   const narrow = (m: number) => dtf(bcp, { month: "narrow" }).format(new Date(2020, m, 1));
+  // Fuer die gesprochene Fassung: der Monat ausgeschrieben. Ein narrow-Monatsname ist in den
+  // meisten Sprachen EIN Buchstabe und als Zeilenkopf einer Tabelle wertlos ("J, F, M, A, M …").
+  const monat = (m: number) => dtf(bcp, { month: "long" }).format(new Date(2020, m, 1));
   const n = monthly.length;
   if (n < 2) return null;
 
@@ -43,7 +46,28 @@ export function SurfSstStrip({ monthly, minM, maxM, bcp, ariaLabel }: { monthly:
   const waerme = (t: number) => Math.max(0, Math.min(1, (t - minM) / (maxM - minM || 1)));
 
   return (
-    <div role="img" aria-label={ariaLabel}>
+    <>
+      {/* Gesprochene Fassung der Kurve, und zwar NEBEN dem Bild und nicht darin: `role="img"`
+          macht den Inhalt des Bereichs praesentationell, also wuerde eine Tabelle INNERHALB des
+          Bildes genauso verschluckt wie die zwoelf Zahlen unter der Kurve, die im Markup stehen
+          und von keinem Screenreader gelesen werden — angesagt wird dort allein das aria-label,
+          also die Ueberschrift. Dieselbe Abhilfe und dieselbe Stellung wie bei DayRangeChart und
+          WarmingStripes: dieselben Werte als Tabelle, als Geschwister davor.
+          Bewusst OHNE Spaltenkoepfe — ein "Month"/"Temperature" waere englischer Text an einer
+          Seite, die in 31 Sprachen ausgeliefert wird; zwei Spalten mit Zeilenkopf lesen sich
+          ohnehin als "Januar, 15 Grad". */}
+      <table className="sr-only">
+        <caption>{ariaLabel}</caption>
+        <tbody>
+          {monthly.map((t, i) => (
+            <tr key={i}>
+              <th scope="row">{monat(i)}</th>
+              <td>{fmtNum(Math.round(t), bcp)}°</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div role="img" aria-label={ariaLabel}>
       <svg viewBox={`0 0 ${VB_W} ${VB_H}`} preserveAspectRatio="none" className="block h-[72px] w-full" aria-hidden="true">
         <defs>
           <linearGradient id="sst-area" x1="0" y1="0" x2="0" y2="1">
@@ -78,6 +102,7 @@ export function SurfSstStrip({ monthly, minM, maxM, bcp, ariaLabel }: { monthly:
           </div>
         ))}
       </div>
-    </div>
+      </div>
+    </>
   );
 }

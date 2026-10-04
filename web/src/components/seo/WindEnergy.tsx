@@ -290,22 +290,25 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
           {/* MIT der Hoehe — `p("hubWind")` ohne Variable hiess hier woertlich „Wind at {height}",
               und das war der zugaengliche Name der Kachel, nicht nur ein Tooltip-Text. Dieselbe
               Falle wie bei `summit.outlookHeading` (v1.36.93); seit v1.37.0 haelt
-              aria-label-placeholder.guard.test.ts sie app-weit fest. */}
-          <HoverTip className="block" ariaLabel={p("hubWind", { height: `${data.hubHeightM} m` })} tip={{ label: p("hubWind", { height: `${data.hubHeightM} m` }), value: kmh(cur.hubWindKmh), sub: p("hubWindNote", { height: `${data.hubHeightM} m` }), accent: ACCENTS.teal }}>
+              aria-label-placeholder.guard.test.ts sie app-weit fest.
+              UND mit dem WERT: `role="img"` macht den Inhalt der Kachel praesentationell, also
+              blieb auch nach dem Einsetzen der Hoehe nur „Wind in 100 m" zu hoeren — ohne Zahl,
+              ohne Einheit, ohne die zweite Zeile. Siehe hovertip-speech.guard.test.ts. */}
+          <HoverTip className="block" ariaLabel={`${p("hubWind", { height: `${data.hubHeightM} m` })}: ${kmh(cur.hubWindKmh)} · ${cur.windDir != null ? compass(cur.windDir, lang) : "—"} · ${p("surface")} ${kmh(cur.surfaceWindKmh)}`} tip={{ label: p("hubWind", { height: `${data.hubHeightM} m` }), value: kmh(cur.hubWindKmh), sub: p("hubWindNote", { height: `${data.hubHeightM} m` }), accent: ACCENTS.teal }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("hubWind", { height: `${data.hubHeightM} m` })}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.hubWindKmh)} <span className="text-xs font-normal text-ink-dim">{speedUnit("metric", lang)}</span></div>
               <div className="mt-0.5 text-[11px] text-ink-dim">{cur.windDir != null ? compass(cur.windDir, lang) : "—"} · {p("surface")} {n(cur.surfaceWindKmh)}</div>
             </div>
           </HoverTip>
-          <HoverTip className="block" ariaLabel={p("capacityFactor")} tip={{ label: p("capacityFactor"), value: pct(cur.capacityFactor), sub: p("capacityFactorNote"), accent: rating?.accent ?? ACCENTS.teal }}>
+          <HoverTip className="block" ariaLabel={`${p("capacityFactor")}: ${pct(cur.capacityFactor)} · ${ratingLabel}`} tip={{ label: p("capacityFactor"), value: pct(cur.capacityFactor), sub: p("capacityFactorNote"), accent: rating?.accent ?? ACCENTS.teal }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("capacityFactor")}</div>
               <div className="tnum mt-1 text-2xl font-semibold" style={{ color: rating?.accent ?? undefined }}>{pct(cur.capacityFactor)}</div>
               <div className="mt-0.5 text-[11px] font-medium" style={{ color: rating?.accent ?? undefined }}>{ratingLabel}</div>
             </div>
           </HoverTip>
-          <HoverTip className="block" ariaLabel={p("gusts")} tip={{ label: p("gusts"), value: kmh(cur.gustKmh), sub: p("gustsNote"), accent: ACCENTS.info }}>
+          <HoverTip className="block" ariaLabel={`${p("gusts")}: ${kmh(cur.gustKmh)}`} tip={{ label: p("gusts"), value: kmh(cur.gustKmh), sub: p("gustsNote"), accent: ACCENTS.info }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("gusts")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.gustKmh)} <span className="text-xs font-normal text-ink-dim">{speedUnit("metric", lang)}</span></div>

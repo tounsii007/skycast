@@ -148,7 +148,7 @@ export async function FireWeather({ city, lang }: { city: City; lang: PageLang; 
   ]);
 
   const tile = (label: string, value: string, sub: string, tipSub: string, accent: string = ACCENTS.info) => (
-    <HoverTip className="block" ariaLabel={label} tip={{ label, value, sub: tipSub, accent }}>
+    <HoverTip className="block" ariaLabel={`${label}: ${value} · ${sub}`} tip={{ label, value, sub: tipSub, accent }}>
       <div className="metric-tile px-3.5 py-3">
         <div className="text-[11px] font-medium text-ink-dim">{label}</div>
         <div className="tnum mt-1 text-2xl font-semibold text-ink">{value}</div>

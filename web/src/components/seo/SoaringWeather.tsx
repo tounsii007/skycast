@@ -244,20 +244,20 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
         <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-36" style={{ background: `linear-gradient(to bottom, ${tint(curColor, 14)}, transparent)` }} />
         <h2 className="relative mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
         <div className="relative grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <HoverTip className="block" ariaLabel={p("thermalTop")} tip={{ label: p("thermalTop"), value: m(cur.thermalTopM), sub: p("thermalTopNote"), accent: SOAR }}>
+          <HoverTip className="block" ariaLabel={[`${p("thermalTop")}: ${m(cur.thermalTopM)}`, cur.cloudBaseM != null ? `${p("cloudBase")}: ${m(cur.cloudBaseM)}` : null].filter(Boolean).join(" · ")} tip={{ label: p("thermalTop"), value: m(cur.thermalTopM), sub: p("thermalTopNote"), accent: SOAR }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("thermalTop")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{m(cur.thermalTopM)}</div>
               {cur.cloudBaseM != null && <div className="mt-0.5 text-[11px] text-ink-dim">{p("cloudBase")}: {m(cur.cloudBaseM)}</div>}
             </div>
           </HoverTip>
-          <HoverTip className="block" ariaLabel={p("strength.label")} tip={{ label: p("strength.label"), value: strengthLabel(cur.strength), sub: p("strengthNote"), accent: SOAR }}>
+          <HoverTip className="block" ariaLabel={`${p("strength.label")}: ${strengthLabel(cur.strength)}`} tip={{ label: p("strength.label"), value: strengthLabel(cur.strength), sub: p("strengthNote"), accent: SOAR }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("strength.label")}</div>
               <div className="mt-1 text-2xl font-semibold" style={{ color: curColor }}>{strengthLabel(cur.strength)}</div>
             </div>
           </HoverTip>
-          <HoverTip className="block" ariaLabel={p("instability")} tip={{ label: p("instability"), value: `${n(cur.cape)} J/kg`, sub: p("instabilityNote"), accent: ACCENTS.info }}>
+          <HoverTip className="block" ariaLabel={[`${p("instability")}: ${n(cur.cape)} J/kg`, `${p("liftedIndex")}: ${n(cur.liftedIndex, 1)}`, cinNow != null && cinNow >= 25 ? `${soarUi(lang, "cin")}: ${n(cinNow)} J/kg` : null].filter(Boolean).join(" · ")} tip={{ label: p("instability"), value: `${n(cur.cape)} J/kg`, sub: p("instabilityNote"), accent: ACCENTS.info }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("instability")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.cape)} <span className="text-xs font-normal text-ink-dim">J/kg</span></div>

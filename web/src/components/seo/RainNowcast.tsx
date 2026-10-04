@@ -348,7 +348,7 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <HoverTip
             className="block sm:col-span-2 lg:col-span-2"
-            ariaLabel={cur.rainingNow ? precipStatusLabel : p("statusDry")}
+            ariaLabel={`${cur.rainingNow ? precipStatusLabel : p("statusDry")}: ${cur.rainingNow ? precipHeadline : p("statusDryHeadline")} · ${outlookLine}`}
             tip={{ label: cur.rainingNow ? precipStatusLabel : p("statusDry"), value: cur.rainingNow ? precipHeadline : p("statusDry"), sub: cur.rainingNow ? p("precipNow", { mm: nMm(cur.precipMm) }) : p("dryNote"), accent: statusColor }}
           >
             <div className="metric-tile flex h-full items-center gap-4 px-4 py-4 sm:px-5" style={{ borderColor: tint(statusColor, 35) }}>

@@ -381,7 +381,7 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
         {clearSky > 0 && (
           <HoverTip
             className="mt-5 block"
-            ariaLabel={ps(lang, "solar.cloudLoss")}
+            ariaLabel={`${ps(lang, "solar.specificYield")}: ${n1(yieldToday)} kWh/kWp · ${ps(lang, "solar.clearSkyPotential")} ${n1(clearSky)} kWh/kWp · −${loss}% ${ps(lang, "solar.cloudLoss")}`}
             tip={{ label: ps(lang, "solar.specificYield"), value: `${n1(yieldToday)} kWh/kWp`, sub: `${ps(lang, "solar.clearSkyPotential")} ${n1(clearSky)} kWh/kWp`, delta: `−${loss}% ${ps(lang, "solar.cloudLoss")}`, deltaColor: ACCENTS.warn, accent: ACCENTS.hot }}
           >
           <div dir="ltr">

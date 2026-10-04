@@ -204,14 +204,14 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
       <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>
         <h2 className="mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <HoverTip className="block" ariaLabel={p("confidenceLevel")} tip={{ label: p("confidenceLevel"), value: levelLabel, sub: level ? p(`levelNote.${level}`) : undefined, accent: levelAccent }}>
+          <HoverTip className="block" ariaLabel={`${p("confidenceLevel")}: ${levelLabel} · ${p("nearTermLabel")}`} tip={{ label: p("confidenceLevel"), value: levelLabel, sub: level ? p(`levelNote.${level}`) : undefined, accent: levelAccent }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("confidenceLevel")}</div>
               <div className="mt-1 text-2xl font-semibold" style={{ color: levelAccent }}>{levelLabel}</div>
               <div className="mt-0.5 text-[11px] text-ink-dim">{p("nearTermLabel")}</div>
             </div>
           </HoverTip>
-          <HoverTip className="block" ariaLabel={p("spreadLabel")} tip={{ label: p("spreadLabel"), value: data.nearTermSpread != null ? `${n(data.nearTermSpread, 1)} °C` : "—", sub: p("spreadNote"), accent: levelAccent }}>
+          <HoverTip className="block" ariaLabel={`${p("spreadLabel")}: ±${n(data.nearTermSpread != null ? data.nearTermSpread / 2 : null, 1)} °C · ${p("spreadRange", { spread: `${n(data.nearTermSpread, 1)} °C` })}`} tip={{ label: p("spreadLabel"), value: data.nearTermSpread != null ? `${n(data.nearTermSpread, 1)} °C` : "—", sub: p("spreadNote"), accent: levelAccent }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("spreadLabel")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">±{n(data.nearTermSpread != null ? data.nearTermSpread / 2 : null, 1)}<span className="text-sm"> °C</span></div>

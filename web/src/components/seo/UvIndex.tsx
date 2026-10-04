@@ -348,7 +348,7 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
               Kopie auf derselben Karte. Dann beantwortet sie die Frage, die abends wirklich
               ansteht: was bringt morgen? Der Wochentag kommt aus Intl. */}
           {showingPeak && tomorrow?.uvMax != null ? (
-            <HoverTip className="block" ariaLabel={uvUi(lang, "tomorrow")} tip={{ label: uvUi(lang, "tomorrow"), value: `UV ${n(tomorrow.uvMax, 1)}`, sub: tomorrow.band ? p(`band.${tomorrow.band}`) : undefined, accent: tomorrowColor }}>
+            <HoverTip className="block" ariaLabel={`${uvUi(lang, "tomorrow")}: UV ${n(tomorrow.uvMax, 1)} · ${tomorrow.band ? p(`band.${tomorrow.band}`) : wd(tomorrow.date)}`} tip={{ label: uvUi(lang, "tomorrow"), value: `UV ${n(tomorrow.uvMax, 1)}`, sub: tomorrow.band ? p(`band.${tomorrow.band}`) : undefined, accent: tomorrowColor }}>
               <div className="metric-tile px-3.5 py-3">
                 <div className="text-[11px] font-medium text-ink-dim">{uvUi(lang, "tomorrow")}</div>
                 <div className="tnum mt-1 text-2xl font-semibold" style={{ color: tomorrowColor }}>{n(tomorrow.uvMax, 1)}</div>
@@ -356,7 +356,7 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
               </div>
             </HoverTip>
           ) : (
-            <HoverTip className="block" ariaLabel={p("peakLabel")} tip={{ label: p("peakLabel"), value: `UV ${n(data.peakUv, 1)}`, sub: data.peakTime ? p("peakAt", { time: data.peakTime }) : undefined, accent: data.peakBand ? UV_COLOR[data.peakBand] : ACCENTS.info }}>
+            <HoverTip className="block" ariaLabel={`${p("peakLabel")}: UV ${n(data.peakUv, 1)} · ${data.peakTime ? p("peakAt", { time: data.peakTime }) : "—"}`} tip={{ label: p("peakLabel"), value: `UV ${n(data.peakUv, 1)}`, sub: data.peakTime ? p("peakAt", { time: data.peakTime }) : undefined, accent: data.peakBand ? UV_COLOR[data.peakBand] : ACCENTS.info }}>
               <div className="metric-tile px-3.5 py-3">
                 <div className="text-[11px] font-medium text-ink-dim">{p("peakLabel")}</div>
                 <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(data.peakUv, 1)}</div>
@@ -367,7 +367,7 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
           {/* Der Vergleichswert gehoert zu dem, was daneben steht: nachts also zum Tageshoechstwert
               und nicht zur Stunde nach Mitternacht, in der beide 0 sind. "0 — was ein wolkenloser
               Himmel gaebe" war eine Zeile ohne Aussage. */}
-          <HoverTip className="block" ariaLabel={p("clearSky")} tip={{ label: p("clearSky"), value: `UV ${n(clearShown, 1)}`, sub: p("clearSkyNote"), accent: ACCENTS.info }}>
+          <HoverTip className="block" ariaLabel={`${p("clearSky")}: UV ${n(clearShown, 1)} · ${p("clearSkyNote")}`} tip={{ label: p("clearSky"), value: `UV ${n(clearShown, 1)}`, sub: p("clearSkyNote"), accent: ACCENTS.info }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("clearSky")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(clearShown, 1)}</div>

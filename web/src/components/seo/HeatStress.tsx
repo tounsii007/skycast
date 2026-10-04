@@ -310,14 +310,14 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
               ))}
             </div>
           </div>
-          <HoverTip className="block" ariaLabel={p("apparent")} tip={{ label: p("apparent"), value: deg(cur.apparentC, 0), sub: p("apparentNote"), accent }}>
+          <HoverTip className="block" ariaLabel={`${p("apparent")}: ${deg(cur.apparentC, 0)} · ${p("airTemp")}: ${deg(cur.tempC, 0)}`} tip={{ label: p("apparent"), value: deg(cur.apparentC, 0), sub: p("apparentNote"), accent }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("apparent")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.apparentC, 0)}<span className="text-sm">°</span></div>
               <div className="mt-0.5 text-[11px] text-ink-dim">{p("airTemp")}: {deg(cur.tempC, 0)}</div>
             </div>
           </HoverTip>
-          <HoverTip className="block" ariaLabel={p("wetBulb")} tip={{ label: p("wetBulb"), value: deg(cur.wetBulbC, 0), sub: p("wetBulbNote"), accent: ACCENTS.info }}>
+          <HoverTip className="block" ariaLabel={`${p("wetBulb")}: ${deg(cur.wetBulbC, 0)} · ${p("wetBulbNote")}`} tip={{ label: p("wetBulb"), value: deg(cur.wetBulbC, 0), sub: p("wetBulbNote"), accent: ACCENTS.info }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("wetBulb")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.wetBulbC, 0)}<span className="text-sm">°</span></div>

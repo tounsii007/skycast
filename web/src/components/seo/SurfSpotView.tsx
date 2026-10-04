@@ -318,28 +318,28 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
           </span>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <HoverTip className="block" ariaLabel={s("waveHeight")} tip={{ label: s("waveHeight"), value: mtr(cur.waveH), sub: s("waveHeightNote"), accent: SEA }}>
+          <HoverTip className="block" ariaLabel={`${s("waveHeight")}: ${mtr(cur.waveH)} · ${s("period")}: ${sec(cur.waveP)} · ${dir(cur.waveDir)}`} tip={{ label: s("waveHeight"), value: mtr(cur.waveH), sub: s("waveHeightNote"), accent: SEA }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="hyphens-auto text-[11px] font-medium text-ink-dim [overflow-wrap:break-word]">{s("waveHeight")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{mtr(cur.waveH)}</div>
               <div className="mt-0.5 text-[11px] text-ink-dim">{s("period")}: {sec(cur.waveP)} · {dir(cur.waveDir)}</div>
             </div>
           </HoverTip>
-          <HoverTip className="block" ariaLabel={s("swell")} tip={{ label: s("swell"), value: mtr(cur.swellH), sub: s("swellNote"), accent: SWELL }}>
+          <HoverTip className="block" ariaLabel={`${s("swell")}: ${mtr(cur.swellH)} · ${sec(cur.swellP)} · ${dir(cur.swellDir)}`} tip={{ label: s("swell"), value: mtr(cur.swellH), sub: s("swellNote"), accent: SWELL }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="hyphens-auto text-[11px] font-medium text-ink-dim [overflow-wrap:break-word]">{s("swell")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{mtr(cur.swellH)}</div>
               <div className="mt-0.5 text-[11px] text-ink-dim">{sec(cur.swellP)} · {dir(cur.swellDir)}</div>
             </div>
           </HoverTip>
-          <HoverTip className="block" ariaLabel={s("windWave")} tip={{ label: s("windWave"), value: mtr(cur.windWaveH), sub: s("windWaveNote"), accent: ACCENTS.mod }}>
+          <HoverTip className="block" ariaLabel={`${s("windWave")}: ${mtr(cur.windWaveH)} · ${cur.windWaveP != null ? sec(cur.windWaveP) : "—"}`} tip={{ label: s("windWave"), value: mtr(cur.windWaveH), sub: s("windWaveNote"), accent: ACCENTS.mod }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="hyphens-auto text-[11px] font-medium text-ink-dim [overflow-wrap:break-word]">{s("windWave")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{mtr(cur.windWaveH)}</div>
               <div className="mt-0.5 text-[11px] text-ink-dim">{cur.windWaveP != null ? sec(cur.windWaveP) : "—"}</div>
             </div>
           </HoverTip>
-          <HoverTip className="block" ariaLabel={s("waterTemp")} tip={{ label: s("waterTemp"), value: `${n(cur.sst, 1)} °C`, sub: s("waterTempNote"), accent: ACCENTS.info }}>
+          <HoverTip className="block" ariaLabel={`${s("waterTemp")}: ${n(cur.sst, 1)} °C · ${s("direction")}: ${dir(cur.waveDir)}`} tip={{ label: s("waterTemp"), value: `${n(cur.sst, 1)} °C`, sub: s("waterTempNote"), accent: ACCENTS.info }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="hyphens-auto text-[11px] font-medium text-ink-dim [overflow-wrap:break-word]">{s("waterTemp")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.sst, 1)}<span className="text-sm">°</span></div>
