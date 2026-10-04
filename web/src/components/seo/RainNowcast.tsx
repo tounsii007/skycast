@@ -41,7 +41,7 @@ import { nowcastSiteParagraph } from "@/lib/seo/nowcast-site-facts";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
-import { numRange } from "@/lib/i18n-punctuation";
+import { numRange, labelSep } from "@/lib/i18n-punctuation";
 
 /**
  * Qualitative-intensity → BAR colour (light → heavy), from theme tokens since 22.09.2026. Until
@@ -280,7 +280,7 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
   })();
   // Die Stundenreihe als Satz: je Stunde die Wahrscheinlichkeit, und wo etwas faellt, die Menge.
   const probText = hours
-    .map((hr) => `${hourClock(hr.time)}: ${hr.probabilityPct != null ? `${n(hr.probabilityPct)} %` : "—"}${hr.precipMm != null && hr.precipMm > 0 ? `, ${nMm(hr.precipMm)} ${p("mm")}` : ""}`)
+    .map((hr) => `${hourClock(hr.time)}${labelSep(lang)}${hr.probabilityPct != null ? `${n(hr.probabilityPct)} %` : "—"}${hr.precipMm != null && hr.precipMm > 0 ? `, ${nMm(hr.precipMm)} ${p("mm")}` : ""}`)
     .join(". ");
 
   const statusColor = cur.rainingNow
@@ -348,7 +348,7 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <HoverTip
             className="block sm:col-span-2 lg:col-span-2"
-            ariaLabel={`${cur.rainingNow ? precipStatusLabel : p("statusDry")}: ${cur.rainingNow ? precipHeadline : p("statusDryHeadline")} · ${outlookLine}`}
+            ariaLabel={`${cur.rainingNow ? precipStatusLabel : p("statusDry")}${labelSep(lang)}${cur.rainingNow ? precipHeadline : p("statusDryHeadline")} · ${outlookLine}`}
             tip={{ label: cur.rainingNow ? precipStatusLabel : p("statusDry"), value: cur.rainingNow ? precipHeadline : p("statusDry"), sub: cur.rainingNow ? p("precipNow", { mm: nMm(cur.precipMm) }) : p("dryNote"), accent: statusColor }}
           >
             <div className="metric-tile flex h-full items-center gap-4 px-4 py-4 sm:px-5" style={{ borderColor: tint(statusColor, 35) }}>

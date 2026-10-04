@@ -33,7 +33,7 @@ import { aht } from "@/lib/seo/air-history-i18n";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
-import { numRange } from "@/lib/i18n-punctuation";
+import { numRange, labelSep } from "@/lib/i18n-punctuation";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 
 const round = (n: number) => Math.round(n);
@@ -147,13 +147,13 @@ export async function AirQualityHistory({ city, lang }: { city: City; lang: Page
   const pmBand = (v: number | null) => (v == null ? null : aqLevelLabel(lang, pollutantLevel("pm25", v)));
   const monthlyText = h.monthly.some((m) => m.pm25 != null)
     ? h.monthly
-        .map((m) => `${monthShort(m.month)}: ${m.pm25 == null ? "—" : `${fmtNum(round1(m.pm25), bcp)} µg/m³ — ${pmBand(m.pm25)}`}`)
+        .map((m) => `${monthShort(m.month)}${labelSep(bcp)}${m.pm25 == null ? "—" : `${fmtNum(round1(m.pm25), bcp)} µg/m³ — ${pmBand(m.pm25)}`}`)
         .join(". ")
     : null;
   // Der Tagesgang: 24 Balken, deren Hoehe die ganze Aussage war.
   const cycleText = h.hourOfDay.some((x) => x.pm25 != null)
     ? h.hourOfDay
-        .map((x) => `${hourLabel(x.hour)}: ${x.pm25 == null ? "—" : `${fmtNum(round1(x.pm25), bcp)} µg/m³`}`)
+        .map((x) => `${hourLabel(x.hour)}${labelSep(bcp)}${x.pm25 == null ? "—" : `${fmtNum(round1(x.pm25), bcp)} µg/m³`}`)
         .join(", ")
     : null;
   // Die drei Grenzwertbalken: der Wert, die beiden Marken, und ob er darunter liegt. Die Marken
@@ -588,7 +588,7 @@ function AirCalendar({ days, lang }: { days: AirHistory["calendar"]; lang: PageL
           Label, und nacheinander abgehoert waeren sie Rauschen, keine Auskunft. Was eine
           Waermekarte tatsaechlich zeigt, ist die VERTEILUNG — wie viele Tage in welcher Stufe
           lagen. Genau das steht hier, in der Reihenfolge der Stufen und ohne die leeren. */}
-      {bandTally.length > 0 && <p className="sr-only">{bandTally.map(([label, n]) => `${label}: ${fmtNum(n, bcp)}`).join(". ")}</p>}
+      {bandTally.length > 0 && <p className="sr-only">{bandTally.map(([label, n]) => `${label}${labelSep(bcp)}${fmtNum(n, bcp)}`).join(". ")}</p>}
       <div className="mt-3 flex items-center gap-1.5 text-[10px] text-ink-dim">
         <span>{aqiBand(20, lang).label}</span>
         {[20, 75, 125, 175, 250].map((a) => <span key={a} className="rounded-sm" style={{ width: CELL, height: CELL, background: aqiBand(a, lang).color }} aria-hidden="true" />)}

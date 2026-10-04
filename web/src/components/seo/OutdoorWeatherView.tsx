@@ -218,7 +218,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
         </div>
       </ViewTitle>
 
-      <OutdoorBoard items={items} bestDayLabel={p("outdoor.bestDay")} />
+      <OutdoorBoard items={items} bestDayLabel={p("outdoor.bestDay")} lang={lang} />
 
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{p("common.moreFor", { city: cityName })}</h2>

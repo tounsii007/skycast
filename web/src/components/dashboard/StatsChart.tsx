@@ -17,6 +17,7 @@ import { popForCode, weatherInfo } from "@/lib/weather-codes";
 import { factLevel } from "@/lib/seo/fact-levels";
 import { ChartTip, type TipContent } from "@/components/ui/chart-tooltip";
 import type { DayPoint } from "@/lib/types";
+import { labelSep } from "@/lib/i18n-punctuation";
 
 type Tab = "temp" | "precip" | "wind";
 
@@ -152,7 +153,7 @@ export function StatsChart() {
     if (tab === "temp") {
       const hi = Math.max(...days.map((d) => toTemp(d.tempMax, units)));
       const lo = Math.min(...days.map((d) => toTemp(d.tempMin, units)));
-      svgLabel = `${t("chart.temp")}: ${t("chart.high")} ${fmtNum(Math.round(hi), tag)}${degUnit}, ${t("chart.low")} ${fmtNum(Math.round(lo), tag)}${degUnit}`;
+      svgLabel = `${t("chart.temp")}${labelSep(tag)}${t("chart.high")} ${fmtNum(Math.round(hi), tag)}${degUnit}, ${t("chart.low")} ${fmtNum(Math.round(lo), tag)}${degUnit}`;
       srRows = days.map((d, i) => ({
         day: labels[i],
         value: `${t("chart.high")} ${fmtNum(Math.round(toTemp(d.tempMax, units)), tag)}${degUnit}, ${t("chart.low")} ${fmtNum(Math.round(toTemp(d.tempMin, units)), tag)}${degUnit}`,
@@ -165,7 +166,7 @@ export function StatsChart() {
       }));
     } else if (tab === "precip") {
       const hi = Math.max(...days.map((d) => (d.precipitationProbability > 0 ? d.precipitationProbability : popForCode(d.weatherCode))));
-      svgLabel = `${t("chart.precip")}: ${t("chart.peak")} ${fmtPercent(hi, tag)}`;
+      svgLabel = `${t("chart.precip")}${labelSep(tag)}${t("chart.peak")} ${fmtPercent(hi, tag)}`;
       srRows = days.map((d, i) => {
         const pp = d.precipitationProbability > 0 ? d.precipitationProbability : popForCode(d.weatherCode);
         return { day: labels[i], value: `${fmtPercent(pp, tag)} · ${fmtPrecip(d.precipitationSum, units, tag)}` };
@@ -181,7 +182,7 @@ export function StatsChart() {
       });
     } else {
       const hi = Math.max(...days.map((d) => toSpeed(d.windSpeedMax, units)));
-      svgLabel = `${t("chart.wind")}: ${t("chart.peak")} ${fmtNum(Math.round(hi), tag)} ${spdUnit}`;
+      svgLabel = `${t("chart.wind")}${labelSep(tag)}${t("chart.peak")} ${fmtNum(Math.round(hi), tag)} ${spdUnit}`;
       srRows = days.map((d, i) => ({ day: labels[i], value: `${fmtNum(Math.round(toSpeed(d.windSpeedMax, units)), tag)} ${spdUnit}` }));
       tips = days.map((d) => ({
         label: fmtZoned(d.date, tag, { weekday: "long" }),

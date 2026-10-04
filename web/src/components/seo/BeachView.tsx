@@ -48,6 +48,7 @@ import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 import { AdInArticle, AdBanner, AdMobileBanner } from "@/components/ads";
 import { countryLabel } from "@/lib/seo/ld-place-labels";
+import { labelSep } from "@/lib/i18n-punctuation";
 
 const round = (n: number) => Math.round(n);
 // Eight points here rather than the sixteen of lib/units — a beach card does not need the
@@ -286,10 +287,10 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
     // achtmal dieselbe Zahl vor: das Meer bewegt sich ueber 24 Stunden meist um weniger als
     // ein ganzes Grad. Gerundet war die Reihe „30 °C, 30 °C, 30 °C, …" — eine Aufzaehlung
     // ohne Aussage. Die Kurve daneben zeigt genau diese Bewegung.
-    ? seaHours.filter((h, i) => i % 3 === 0 && h.seaTemp != null).map((h) => `${h.label}: ${one(h.seaTemp as number)} °C`).join(", ")
+    ? seaHours.filter((h, i) => i % 3 === 0 && h.seaTemp != null).map((h) => `${h.label}${labelSep(lang)}${one(h.seaTemp as number)} °C`).join(", ")
     : null;
   const tideCurveText = showTide
-    ? seaHours.filter((h, i) => i % 3 === 0 && h.tide != null).map((h) => `${h.label}: ${one(h.tide as number)} ${lengthUnit(lang)}`).join(", ")
+    ? seaHours.filter((h, i) => i % 3 === 0 && h.tide != null).map((h) => `${h.label}${labelSep(lang)}${one(h.tide as number)} ${lengthUnit(lang)}`).join(", ")
     : null;
   const tideLabels = { seaTemp: t("seaTemperature"), tide: t("chartTide"), range: t("chartRange"), high: t("chartHigh"), low: t("chartLow"), rising: t("tideRising"), falling: t("tideFalling") };
 
@@ -527,8 +528,8 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
               ein `role="img"` mit dem blossen Wort „Wassertemperatur" wiederholt nur die
               sichtbare Beschriftung daneben und traegt keine Zahl. Diese zwei Absaetze tragen
               sie, jede dritte Stunde. */}
-          {seaCurveText && <p className="sr-only">{`${t("seaTemperature")}: ${seaCurveText}`}</p>}
-          {tideCurveText && <p className="sr-only">{`${t("chartTide")}: ${tideCurveText}`}</p>}
+          {seaCurveText && <p className="sr-only">{`${t("seaTemperature")}${labelSep(lang)}${seaCurveText}`}</p>}
+          {tideCurveText && <p className="sr-only">{`${t("chartTide")}${labelSep(lang)}${tideCurveText}`}</p>}
           <p className="mt-3 text-[11px] text-ink-dim">{showTide ? t("tideNoteHigh") : t("tideNoteNone")}</p>
         </section>
       )}

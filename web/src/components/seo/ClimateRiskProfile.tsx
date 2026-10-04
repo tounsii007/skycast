@@ -30,7 +30,7 @@ import { ViewHero } from "@/components/seo/ViewHero";
 import { ScrubOverlay } from "@/components/ui/ScrubOverlay";
 import { HoverTip } from "@/components/ui/chart-tooltip";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
-import { listJoin, paren } from "@/lib/i18n-punctuation";
+import { listJoin, paren, labelSep } from "@/lib/i18n-punctuation";
 import { forecastConfidenceCopy } from "@/lib/weather/forecast-confidence-copy";
 
 // DAS DEZIMALTRENNZEICHEN GEHOERT DER SPRACHE. Beide Helfer schrieben bis v1.36.60 immer
@@ -461,7 +461,7 @@ function MetricCard({ m, t, lang, nModels }: { m: RiskMetric; t: CrStrings; lang
   const pct = (mag / 4) * 50;
   const agreeN = m.agreement != null ? Math.round(m.agreement * nModels) : null;
   const agreeNoun = (forecastConfidenceCopy(lang) ?? forecastConfidenceCopy("en"))?.agreement;
-  const agreeText = agreeNoun ? `${agreeNoun}: ${agreeN}/${nModels}` : `${agreeN}/${nModels}`;
+  const agreeText = agreeNoun ? `${agreeNoun}${labelSep(lang)}${agreeN}/${nModels}` : `${agreeN}/${nModels}`;
   const phrase = t.trend[m.trend].phrase;
 
   return (
@@ -484,7 +484,7 @@ function MetricCard({ m, t, lang, nModels }: { m: RiskMetric; t: CrStrings; lang
 
       <HoverTip
         className="mt-2.5 block"
-        ariaLabel={`${t.metrics[m.key].label}: ${phrase}`}
+        ariaLabel={`${t.metrics[m.key].label}${labelSep(lang)}${phrase}`}
         tip={{
           label: t.metrics[m.key].label,
           value: `${fmtMetric(m.key, m.baseline, lang)} → ${fmtMetric(m.key, m.future, lang)}`,

@@ -78,7 +78,7 @@ import { type ForecastVariant, variantStrings, variantNavLabels } from "@/lib/se
 import type { City } from "@/lib/world-cities";
 import type { GeoPlace } from "@/lib/types";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
-import { numRange } from "@/lib/i18n-punctuation";
+import { numRange, labelSep } from "@/lib/i18n-punctuation";
 import { ExploreMore, ExploreGroup } from "@/components/seo/ExploreMore";
 
 const round = (n: number) => Math.round(n);
@@ -1565,7 +1565,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
             code={lang}
             units="metric"
             labels={{ low: appStr("chart.low"), high: appStr("chart.high"), now: appS["lbl.now"] }}
-            ariaLabel={`${appStr("pro.temp48.title")}: ${appStr("chart.low")} ${fmtNum(round(tief), bcp)}°, ${appStr("chart.high")} ${fmtNum(round(hoch), bcp)}°`}
+            ariaLabel={`${appStr("pro.temp48.title")}${labelSep(bcp)}${appStr("chart.low")} ${fmtNum(round(tief), bcp)}°, ${appStr("chart.high")} ${fmtNum(round(hoch), bcp)}°`}
           />
           {/* Die Reihe zusaetzlich als Tabelle fuer Vorleseprogramme — eine Kurve ist ein Bild,
               und ein Bild kann man nicht durchblaettern. Sie kam bis v1.35.61 aus der Karte in

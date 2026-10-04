@@ -20,6 +20,7 @@ import { ErrorState } from "@/components/ui/ErrorState";
 import { ACCENTS, tint } from "@/lib/colors";
 import { pollenReading } from "@/lib/copilot-i18n";
 import { svgCoord } from "@/lib/svg-coord";
+import { labelSep } from "@/lib/i18n-punctuation";
 
 /* ------------------------------ Air quality ------------------------------ */
 export function AirQualityCard() {
@@ -700,7 +701,7 @@ export function WindCard() {
           role="img"
           aria-label={`${t("chart.low")} ${fmtSpeed(wMin, units, tag)} ${spd}, ${t("chart.high")} ${fmtSpeed(wMax, units, tag)} ${spd}`}
         >
-          <Tip label={`${t("chart.low")} ${t("m.wind")}: ${fmtSpeed(wMin, units, tag)} ${spd}`}>
+          <Tip label={`${t("chart.low")} ${t("m.wind")}${labelSep(tag)}${fmtSpeed(wMin, units, tag)} ${spd}`}>
             <span className="flex items-center gap-0.5" aria-hidden="true">
               <ArrowDown className="size-3 text-ink-dim" />
               {fmtSpeed(wMin, units, tag)}
@@ -710,7 +711,7 @@ export function WindCard() {
               carries "km/h") so a two-digit high like "↑ 14 {speedUnit("metric", code)}" can never spill
               past this narrow half-width card and clip to "14 km/". The full unit
               stays in the tooltip + aria-label. */}
-          <Tip label={`${t("chart.high")} ${t("m.wind")}: ${fmtSpeed(wMax, units, tag)} ${spd}`}>
+          <Tip label={`${t("chart.high")} ${t("m.wind")}${labelSep(tag)}${fmtSpeed(wMax, units, tag)} ${spd}`}>
             <span className="flex items-center gap-0.5" aria-hidden="true" style={{ color: windColor(wMax) }}>
               <ArrowUp className="size-3" />
               {fmtSpeed(wMax, units, tag)}

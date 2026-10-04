@@ -39,6 +39,7 @@ import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 import { AdInArticle, AdBanner, AdMobileBanner } from "@/components/ads";
 import { countryLabel } from "@/lib/seo/ld-place-labels";
+import { labelSep } from "@/lib/i18n-punctuation";
 
 const round = (n: number) => Math.round(n);
 const clamp = (n: number) => Math.max(0, Math.min(100, n));
@@ -153,7 +154,7 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
   const snowBars = snow.days.map((d) => ({ label: fmtDay(d.date), value: d.snowfallCm, color: SNOW_BAND_COLOR[snowBandOf(d.snowfallCm)] }));
   // Vorgelesen wird die STUFE je Tag, nicht die Zentimeter: die stehen als sichtbarer Text im
   // Ausblicksraster direkt darunter. Was fehlte, war das Wort zur Farbe.
-  const snowBandText = snow.days.map((d) => `${fmtDay(d.date)}: ${t(`snowBand.${snowBandOf(d.snowfallCm)}`)}`).join(". ");
+  const snowBandText = snow.days.map((d) => `${fmtDay(d.date)}${labelSep(lang)}${t(`snowBand.${snowBandOf(d.snowfallCm)}`)}`).join(". ");
   const powder =
     snow.freshSnow7dCm >= 25 ? { text: t("powderAlert", { cm: snow.freshSnow7dCm }), color: ACCENTS.good }
     : snow.freshSnow7dCm >= 8 ? { text: t("powderSome", { cm: snow.freshSnow7dCm }), color: "var(--color-cold)" }

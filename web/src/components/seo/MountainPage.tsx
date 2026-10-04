@@ -35,7 +35,7 @@ import { mountainDescOverride } from "@/lib/seo/mountain-desc-overrides";
 import { summitContext } from "@/lib/seo/summit-context";
 import { MountainSuggestions, type SuggestCard, type SuggestItem, type ContinentGroup } from "@/components/seo/MountainSuggestions";
 import type { Mountain } from "@/lib/mountains-data";
-import { numRange } from "@/lib/i18n-punctuation";
+import { numRange, labelSep } from "@/lib/i18n-punctuation";
 import { altitudeLadder, windAloftColor, tempAtAltitude, snowColor, summitTempColor, FROST, TEMP_SCALE_C, WIND_CUTS } from "@/lib/seo/mountain-bands";
 import { getBriefsSparse } from "@/lib/forecast-server";
 
@@ -270,7 +270,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
       })()
     : snowDays[0] ?? null;
   const outlookText = data.days
-    .map((d) => `${wd(d.date)}: ${d.tMaxC == null ? "—" : `${n(d.tMaxC, 0)} °C`} / ${d.tMinC == null ? "—" : `${n(d.tMinC, 0)} °C`}${(d.snowfallCm ?? 0) > 0 ? `, ${p("snowfall")} ${n(d.snowfallCm, 1)} cm` : ""}${d.gustMaxKmh != null ? `, ${p("gusts")} ${n(d.gustMaxKmh)} ${speedUnit("metric", lang)}` : ""}`)
+    .map((d) => `${wd(d.date)}${labelSep(lang)}${d.tMaxC == null ? "—" : `${n(d.tMaxC, 0)} °C`} / ${d.tMinC == null ? "—" : `${n(d.tMinC, 0)} °C`}${(d.snowfallCm ?? 0) > 0 ? `, ${p("snowfall")} ${n(d.snowfallCm, 1)} cm` : ""}${d.gustMaxKmh != null ? `, ${p("gusts")} ${n(d.gustMaxKmh)} ${speedUnit("metric", lang)}` : ""}`)
     .join(". ");
 
   // Temperature interpolated to any altitude, from the surface (grid) reading + the pressure levels.
@@ -468,7 +468,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
            Screenreader PRAESENTATIONELL — gelesen wird nur dieses Etikett. Es nannte Wert und
            Band, aber nicht das Fenster und nicht die Ursache: "Wandern: 5/100, schlecht" und
            dann nichts mehr, obwohl daneben "extreme Kaelte" steht. */
-        ariaLabel={[`${p(`act.${s.key}`)}: ${s.score}/100`, p(`band.${s.band}`), second, third].filter(Boolean).join(" · ")}
+        ariaLabel={[`${p(`act.${s.key}`)}${labelSep(lang)}${s.score}/100`, p(`band.${s.band}`), second, third].filter(Boolean).join(" · ")}
         tip={{ label: p(`act.${s.key}`), value: `${s.score}/100 · ${p(`band.${s.band}`)}`, sub: [second, third ?? causeForTip].filter(Boolean).join(" · "), accent: color }}
       >
         <div className="metric-tile h-full px-3.5 py-3" style={{ borderInlineStartColor: color, borderInlineStartWidth: lead ? 4 : 3 }}>
@@ -551,7 +551,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
           </div>
           {/* Auch hier verdeckt `role="img"` die Kachel: das Etikett nannte nur "Nullgradgrenze",
               nicht ihre Hoehe und nicht die Schneefallgrenze darunter. */}
-          <HoverTip className="block" ariaLabel={`${p("freezingLevel")}: ${m(now.freezingLevelM)} · ${p("snowLine")}: ${m(now.snowLineM)}`} tip={{ label: p("freezingLevel"), value: m(now.freezingLevelM), sub: `${p("snowLine")}: ${m(now.snowLineM)}`, accent: ACCENTS.info }}>
+          <HoverTip className="block" ariaLabel={`${p("freezingLevel")}${labelSep(lang)}${m(now.freezingLevelM)} · ${p("snowLine")}${labelSep(lang)}${m(now.snowLineM)}`} tip={{ label: p("freezingLevel"), value: m(now.freezingLevelM), sub: `${p("snowLine")}${labelSep(lang)}${m(now.snowLineM)}`, accent: ACCENTS.info }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("freezingLevel")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{m(now.freezingLevelM)}</div>
@@ -619,7 +619,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
                 Jetzt / 0 / /100 / Maximum / 100 / 07:00 / Whiteout". Ein Satz traegt dieselbe
                 Auskunft; die Teile darueber sind fuer das AUGE und stehen deshalb aria-hidden. */}
             <p className="sr-only">
-              {`${p("hazard")}: ${ps(lang, "surfspot.tide.now")} ${n(hazardNow.index)}/100`}
+              {`${p("hazard")}${labelSep(lang)}${ps(lang, "surfspot.tide.now")} ${n(hazardNow.index)}/100`}
               {showHazardPeak ? `. ${ps(lang, "soaring.peak")} ${n(hazard.index)}/100${hazardPeakAt ? `, ${hazardPeakAt}` : ""}` : ""}
               {`. ${(showHazardPeak ? hazard.drivers : hazardNow.drivers).length ? (showHazardPeak ? hazard.drivers : hazardNow.drivers).map((d) => p(`driver.${d}`)).join(", ") : p("hazardLow")}`}
             </p>
@@ -668,8 +668,8 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
             {/* Der Querschnitt traegt ein einziges aria-label und darin keine Zahl - die drei
                 Stufen und die Nullgradgrenze existieren nur als Zeichnung. */}
             <p className="sr-only">
-              {stages.map((st) => `${st.label}: ${m(st.altM)}, ${st.tempC == null ? "—" : `${n(st.tempC, 0)} °C`}`).join(". ")}
-              {now.freezingLevelM != null ? `. ${p("freezingLevel")}: ${m(now.freezingLevelM)}` : ""}
+              {stages.map((st) => `${st.label}${labelSep(lang)}${m(st.altM)}, ${st.tempC == null ? "—" : `${n(st.tempC, 0)} °C`}`).join(". ")}
+              {now.freezingLevelM != null ? `. ${p("freezingLevel")}${labelSep(lang)}${m(now.freezingLevelM)}` : ""}
             </p>
           </section>
         );
@@ -735,7 +735,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
           {ladder
             .slice()
             .reverse()
-            .map((b) => `${m(b.altitudeM)}: ${n(b.tempC, 0)} °C${b.windKmh != null ? `, ${p("wind")} ${n(b.windKmh)} ${speedUnit("metric", lang)}` : ""}`)
+            .map((b) => `${m(b.altitudeM)}${labelSep(lang)}${n(b.tempC, 0)} °C${b.windKmh != null ? `, ${p("wind")} ${n(b.windKmh)} ${speedUnit("metric", lang)}` : ""}`)
             .join(". ")}
         </p>
       </section>
@@ -779,8 +779,8 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
                 label: dtf(bcp, { weekday: "short" }).format(new Date(`${d.date}T12:00:00`)),
                 value: `${d.tMaxC == null ? "—" : `${n(d.tMaxC, 0)}°`} / ${d.tMinC == null ? "—" : `${n(d.tMinC, 0)}°`}`,
                 sub: [
-                  d.snowfallCm != null && d.snowfallCm > 0 ? `${p("snowfall")}: ${n(d.snowfallCm, 1)} cm` : d.precipSumMm != null && d.precipSumMm > 0 ? `${n(d.precipSumMm, 1)} mm` : null,
-                  d.gustMaxKmh != null ? `${p("gusts")}: ${n(d.gustMaxKmh)} ${speedUnit("metric", lang)}` : null,
+                  d.snowfallCm != null && d.snowfallCm > 0 ? `${p("snowfall")}${labelSep(lang)}${n(d.snowfallCm, 1)} cm` : d.precipSumMm != null && d.precipSumMm > 0 ? `${n(d.precipSumMm, 1)} mm` : null,
+                  d.gustMaxKmh != null ? `${p("gusts")}${labelSep(lang)}${n(d.gustMaxKmh)} ${speedUnit("metric", lang)}` : null,
                 ].filter(Boolean).join(" · ") || undefined,
                 accent: ACCENTS.info,
               },

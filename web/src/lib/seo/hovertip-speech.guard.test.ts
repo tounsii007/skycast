@@ -42,7 +42,7 @@ const TRAEGT_SCHON_EINEN_WERT: Array<{ file: string; expr: string; why: string }
   {
     file: "src/components/seo/ClimateRiskProfile.tsx",
     expr: "agreeText",
-    why: '`${agreeNoun}: ${agreeN}/${nModels}` — Nomen UND Zaehlung, und die Kachel zeigt nur "3/5"',
+    why: '`${agreeNoun}${labelSep(lang)}${agreeN}/${nModels}` — Nomen UND Zaehlung, und die Kachel zeigt nur "3/5"',
   },
   {
     file: "src/components/seo/climate/ChangeUI.tsx",

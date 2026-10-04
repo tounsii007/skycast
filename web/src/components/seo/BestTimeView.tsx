@@ -74,7 +74,7 @@ import {
 } from "@/lib/seo/best-time-bands";
 import { BestTimeVerdict, type VerdictLabels } from "@/components/seo/BestTimeVerdict";
 import { MonthClimateChart, type ClimateColumn } from "@/components/seo/MonthClimateChart";
-import { wideRange } from "@/lib/i18n-punctuation";
+import { wideRange, labelSep } from "@/lib/i18n-punctuation";
 import { fmtNum } from "@/lib/units";
 
 const round = (n: number) => Math.round(n);
@@ -516,7 +516,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
   // sondern das Wort zur Farbe, das es bisher nirgends gab.
   const rainBandText = rainMonths.length >= 2
     // Monate ohne Messwert werden uebersprungen, statt still als "trocken" durchzugehen.
-    ? precs.map((r, m) => (nn(r) ? `${MONTHS_LONG[m]}: ${t(`rainBand.${bandOf(r)}`)}` : null)).filter(Boolean).join(". ")
+    ? precs.map((r, m) => (nn(r) ? `${MONTHS_LONG[m]}${labelSep(lang)}${t(`rainBand.${bandOf(r)}`)}` : null)).filter(Boolean).join(". ")
     : null;
 
   const outlook = (forecast?.daily ?? []).slice(0, 16).map((d) => ({ date: new Date(`${d.date}T00:00:00Z`), code: d.weatherCode, hi: round(d.tempMax), lo: round(d.tempMin), pop: round(d.precipitationProbability) }));

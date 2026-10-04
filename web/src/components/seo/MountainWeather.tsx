@@ -30,7 +30,7 @@ import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { HourlyBarStrip, type HourBar } from "@/components/seo/HourlyBarStrip";
-import { numRange } from "@/lib/i18n-punctuation";
+import { numRange, labelSep } from "@/lib/i18n-punctuation";
 import { Mountain, Wind } from "lucide-react";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
@@ -206,7 +206,7 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
   const fzMin = fzWin.length ? Math.min(...fzWin.map((h) => h.freezingLevelM as number)) : null;
   const fzPeak = fzWin.length ? Math.max(...fzWin.map((h) => h.freezingLevelM as number)) : null;
   const fzText = fzWin.length
-    ? fzWin.map((h) => `${hm(h.time)}: ${m(h.freezingLevelM)}`).filter((_, i) => i % 3 === 0).join(". ")
+    ? fzWin.map((h) => `${hm(h.time)}${labelSep(lang)}${m(h.freezingLevelM)}`).filter((_, i) => i % 3 === 0).join(". ")
     : "";
 
   // Evergreen, per-place context (place-sun-geometry.ts) — see city-vertical-context.ts.
@@ -239,7 +239,7 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
           {/* `HoverTip` setzt `role="img"`: der Inhalt der Kachel ist damit fuer einen
               Screenreader praesentationell, gelesen wird nur dieses Etikett. Es nannte den
               NAMEN der Groesse und nicht ihren Wert — "Nullgradgrenze", und dann nichts. */}
-          <HoverTip className="block" ariaLabel={[`${p("freezingLevel")}: ${m(freezing)}`, aboveBase != null ? `${aboveBase > 0 ? "+" : ""}${m(aboveBase)}` : null].filter(Boolean).join(" · ")} tip={{ label: p("freezingLevel"), value: m(freezing), sub: p("freezingLevelNote"), accent: ACCENTS.info }}>
+          <HoverTip className="block" ariaLabel={[`${p("freezingLevel")}${labelSep(lang)}${m(freezing)}`, aboveBase != null ? `${aboveBase > 0 ? "+" : ""}${m(aboveBase)}` : null].filter(Boolean).join(" · ")} tip={{ label: p("freezingLevel"), value: m(freezing), sub: p("freezingLevelNote"), accent: ACCENTS.info }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("freezingLevel")}</div>
               <div className="tnum mt-1 text-2xl font-semibold" style={{ color: freezeColor }}>{m(freezing)}</div>
@@ -251,7 +251,7 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
               )}
             </div>
           </HoverTip>
-          <HoverTip className="block" ariaLabel={`${p("snowLine")}: ${m(snowLine)}`} tip={{ label: p("snowLine"), value: m(snowLine), sub: p("snowLineNote"), accent: "#dbe7ff" }}>
+          <HoverTip className="block" ariaLabel={`${p("snowLine")}${labelSep(lang)}${m(snowLine)}`} tip={{ label: p("snowLine"), value: m(snowLine), sub: p("snowLineNote"), accent: "#dbe7ff" }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("snowLine")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{m(snowLine)}</div>
@@ -260,7 +260,7 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
           <div className="metric-tile px-3.5 py-3">
             <div className="text-[11px] font-medium text-ink-dim">{p("baseTemp")}</div>
             <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.tempC, 0)}<span className="text-sm">°</span></div>
-            <div className="mt-0.5 text-[11px] text-ink-dim">{p("baseElevation")}: {m(data.elevationM)}</div>
+            <div className="mt-0.5 text-[11px] text-ink-dim">{p("baseElevation")}{labelSep(lang)}{m(data.elevationM)}</div>
           </div>
           <div className="metric-tile px-3.5 py-3">
             <div className="text-[11px] font-medium text-ink-dim">{p("wind")}</div>
@@ -345,7 +345,7 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
           {bands
             .slice()
             .reverse()
-            .map((b) => `${m(b.altitudeM)}: ${n(b.tempC, 1)} °C${b.windKmh != null ? `, ${p("wind")} ${n(b.windKmh)} ${speedUnit("metric", lang)}` : ""}`)
+            .map((b) => `${m(b.altitudeM)}${labelSep(lang)}${n(b.tempC, 1)} °C${b.windKmh != null ? `, ${p("wind")} ${n(b.windKmh)} ${speedUnit("metric", lang)}` : ""}`)
             .join(". ")}
         </p>
       </section>
@@ -395,7 +395,7 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
               content: {
                 label: dtf(bcp, { weekday: "short" }).format(new Date(`${d.date}T12:00:00`)),
                 value: `${n(d.tMaxC, 0)}° / ${n(d.tMinC, 0)}°`,
-                sub: [d.snowfallCm != null && d.snowfallCm > 0 ? `${p("snowfall")}: ${n(d.snowfallCm, 1)} cm` : null, d.gustMaxKmh != null ? `${p("gusts")}: ${n(d.gustMaxKmh)} ${speedUnit("metric", lang)}` : null].filter(Boolean).join(" · ") || undefined,
+                sub: [d.snowfallCm != null && d.snowfallCm > 0 ? `${p("snowfall")}${labelSep(lang)}${n(d.snowfallCm, 1)} cm` : null, d.gustMaxKmh != null ? `${p("gusts")}${labelSep(lang)}${n(d.gustMaxKmh)} ${speedUnit("metric", lang)}` : null].filter(Boolean).join(" · ") || undefined,
                 accent: ACCENTS.info,
               },
             }))}
@@ -430,7 +430,7 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
           {/* Die Woche als Satz: Hoechst- und Tiefstwert, Neuschnee, Boee. */}
           <p className="sr-only">
             {data.days
-              .map((d) => `${dayColumnLabel(d.date, bcp)}: ${n(d.tMaxC, 0)}° / ${n(d.tMinC, 0)}°${d.snowfallCm != null && d.snowfallCm > 0 ? `, ${p("snowfall")} ${n(d.snowfallCm, 1)} cm` : ""}${d.gustMaxKmh != null ? `, ${p("gusts")} ${n(d.gustMaxKmh)} ${speedUnit("metric", lang)}` : ""}`)
+              .map((d) => `${dayColumnLabel(d.date, bcp)}${labelSep(lang)}${n(d.tMaxC, 0)}° / ${n(d.tMinC, 0)}°${d.snowfallCm != null && d.snowfallCm > 0 ? `, ${p("snowfall")} ${n(d.snowfallCm, 1)} cm` : ""}${d.gustMaxKmh != null ? `, ${p("gusts")} ${n(d.gustMaxKmh)} ${speedUnit("metric", lang)}` : ""}`)
               .join(". ")}
           </p>
           <div className="mt-2 text-[10px] text-ink-dim">{p("snowfall")} · °C</div>

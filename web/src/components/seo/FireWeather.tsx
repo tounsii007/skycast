@@ -25,7 +25,7 @@ import { HoverTip } from "@/components/ui/chart-tooltip";
 import { ScrubOverlay } from "@/components/ui/ScrubOverlay";
 import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript, viewPagePath } from "@/lib/seo/jsonld";
 import { dsVars } from "@/lib/seo/dataset-variables";
-import { numRange } from "@/lib/i18n-punctuation";
+import { numRange, labelSep } from "@/lib/i18n-punctuation";
 import { FaqList } from "@/components/seo/FaqList";
 import { ViewProse } from "@/components/seo/ViewProse";
 import { Flag } from "@/components/ui/Flag";
@@ -105,7 +105,7 @@ export async function FireWeather({ city, lang }: { city: City; lang: PageLang; 
   const days = data.days.slice(0, 7);
   // Die Woche als Satz: je Tag der Wert, seine Stufe und die drei Treiber, aus denen er kommt.
   const outlookText = days
-    .map((day) => `${wd(day.date)}: ${n(day.score)}, ${day.danger ? p(`danger.${day.danger}`) : "—"}. ${n(day.tMaxC, 0)} °C, ${p("humidity")} ${n(day.rhMinPct)} %, ${p("wind")} ${n(day.windMaxKmh)} ${speedUnit("metric", lang)}`)
+    .map((day) => `${wd(day.date)}${labelSep(lang)}${n(day.score)}, ${day.danger ? p(`danger.${day.danger}`) : "—"}. ${n(day.tMaxC, 0)} °C, ${p("humidity")} ${n(day.rhMinPct)} %, ${p("wind")} ${n(day.windMaxKmh)} ${speedUnit("metric", lang)}`)
     .join(". ");
 
   const summary = p("summary", { level: dangerLabel.toLowerCase(), score: n(data.score) });
@@ -148,7 +148,7 @@ export async function FireWeather({ city, lang }: { city: City; lang: PageLang; 
   ]);
 
   const tile = (label: string, value: string, sub: string, tipSub: string, accent: string = ACCENTS.info) => (
-    <HoverTip className="block" ariaLabel={`${label}: ${value} · ${sub}`} tip={{ label, value, sub: tipSub, accent }}>
+    <HoverTip className="block" ariaLabel={`${label}${labelSep(lang)}${value} · ${sub}`} tip={{ label, value, sub: tipSub, accent }}>
       <div className="metric-tile px-3.5 py-3">
         <div className="text-[11px] font-medium text-ink-dim">{label}</div>
         <div className="tnum mt-1 text-2xl font-semibold text-ink">{value}</div>

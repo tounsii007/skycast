@@ -6,7 +6,7 @@ import { m as motion, useReducedMotion } from "framer-motion";
 import { CloudRain, Droplets, Flame, Navigation, ShieldCheck, Snowflake, UmbrellaOff, Wind, Zap } from "lucide-react";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
-import { wideRange } from "@/lib/i18n-punctuation";
+import { wideRange, labelSep } from "@/lib/i18n-punctuation";
 import { useSevere } from "@/lib/hooks";
 import { useOfficialWarnings } from "@/lib/use-official-warnings";
 import { WarningStatus } from "@/components/weather/WarningStatus";
@@ -451,7 +451,7 @@ function StormMotion({ sv, t, tag, units }: { sv: Severe; t: T; tag: string; uni
     <GlassCard edge="aurora" edgeColor={ACCENTS.info} className="flex flex-col">
       <CardLabel>{t("sev.stormMotion")}</CardLabel>
       <div className="mt-3 flex flex-1 flex-wrap items-center justify-center gap-x-6 gap-y-3">
-        <svg viewBox="0 0 120 120" width={128} height={128} role="img" aria-label={`${t("sev.stormMotion")}: ${compass(bearingDeg, tag)} ${Math.round(bearingDeg)}° · ${fmtWind(speedKmh, units, tag)}`}>
+        <svg viewBox="0 0 120 120" width={128} height={128} role="img" aria-label={`${t("sev.stormMotion")}${labelSep(tag)}${compass(bearingDeg, tag)} ${Math.round(bearingDeg)}° · ${fmtWind(speedKmh, units, tag)}`}>
           <defs>
             <radialGradient id="stormDial" cx="50%" cy="50%" r="50%">
               <stop offset="0%" stopColor={ACCENTS.info} stopOpacity="0.16" />
@@ -652,7 +652,7 @@ function SeverityTimeline({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
           es am schlimmsten ist und was es treibt. Achtundvierzig Stunden einzeln vorzulesen
           hilft niemandem. */}
       <p className="sr-only">
-        {`${t("sev.timeline")}: ${lvl[hazardTier(peak)]} ${peakDay} ${labels[peakIdx]}${leading ? `, ${t(`sev.haz.${leading}`)}` : ""}.`}
+        {`${t("sev.timeline")}${labelSep(tag)}${lvl[hazardTier(peak)]} ${peakDay} ${labels[peakIdx]}${leading ? `, ${t(`sev.haz.${leading}`)}` : ""}.`}
         {win
           ? ` ${lvl[2]} ${win.from === win.to ? `${dayOf(win.from)} ${labels[win.from]}` : wideRange(`${dayOf(win.from)} ${labels[win.from]}`, `${dayOf(win.to)} ${labels[win.to]}`, tag)}.`
           : ""}

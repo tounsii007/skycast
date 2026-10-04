@@ -35,6 +35,7 @@ import { useOfficialWarnings } from "@/lib/use-official-warnings";
 import { WarningStatus } from "@/components/weather/WarningStatus";
 import { WeatherAlertBanner, type AlertBannerItem, type AlertTier } from "./WeatherAlertBanner";
 import type { GeoPlace } from "@/lib/types";
+import { labelSep } from "@/lib/i18n-punctuation";
 
 interface Props {
   place: GeoPlace;
@@ -88,7 +89,7 @@ export function WeatherAlerts({ place, initial, lang, label, tierLabels, moreHre
         dieselbe Warnung steht. `assertive`, weil eine Unwetterwarnung unterbrechen darf.
       */}
       <div className="sr-only" role="alert" aria-live="assertive">
-        {`${label}: ${items[0].title}`}
+        {`${label}${labelSep(lang)}${items[0].title}`}
       </div>
       <WeatherAlertBanner label={label} items={items} tierLabels={tierLabels} moreHref={moreHref} moreLabel={moreLabel} />
     </>

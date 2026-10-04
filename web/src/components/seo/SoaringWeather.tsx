@@ -39,7 +39,7 @@ import { flightWindVerdict, strongShear } from "@/lib/seo/soaring-wind";
 import type { AirVerdict } from "@/lib/seo/air-guidance";
 import { Clock3, TrendingUp, ArrowRight } from "lucide-react";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
-import { numRange } from "@/lib/i18n-punctuation";
+import { numRange, labelSep } from "@/lib/i18n-punctuation";
 
 const SOAR = "#f0a04b"; // warm thermal accent
 
@@ -192,7 +192,7 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
       if (last && last.k === k) last.to = h.time;
       else spans.push({ k, from: h.time, to: h.time });
     });
-    return spans.map((sp) => `${p(`strength.${sp.k}`)}: ${numRange(hhmm(sp.from), hhmm(sp.to), lang)}`).join(". ");
+    return spans.map((sp) => `${p(`strength.${sp.k}`)}${labelSep(lang)}${numRange(hhmm(sp.from), hhmm(sp.to), lang)}`).join(". ");
   })();
 
   const profileCols: ScrubCol[] = chartHours.map((h, i) => ({
@@ -244,28 +244,28 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
         <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-36" style={{ background: `linear-gradient(to bottom, ${tint(curColor, 14)}, transparent)` }} />
         <h2 className="relative mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
         <div className="relative grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <HoverTip className="block" ariaLabel={[`${p("thermalTop")}: ${m(cur.thermalTopM)}`, cur.cloudBaseM != null ? `${p("cloudBase")}: ${m(cur.cloudBaseM)}` : null].filter(Boolean).join(" · ")} tip={{ label: p("thermalTop"), value: m(cur.thermalTopM), sub: p("thermalTopNote"), accent: SOAR }}>
+          <HoverTip className="block" ariaLabel={[`${p("thermalTop")}${labelSep(lang)}${m(cur.thermalTopM)}`, cur.cloudBaseM != null ? `${p("cloudBase")}${labelSep(lang)}${m(cur.cloudBaseM)}` : null].filter(Boolean).join(" · ")} tip={{ label: p("thermalTop"), value: m(cur.thermalTopM), sub: p("thermalTopNote"), accent: SOAR }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("thermalTop")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{m(cur.thermalTopM)}</div>
-              {cur.cloudBaseM != null && <div className="mt-0.5 text-[11px] text-ink-dim">{p("cloudBase")}: {m(cur.cloudBaseM)}</div>}
+              {cur.cloudBaseM != null && <div className="mt-0.5 text-[11px] text-ink-dim">{p("cloudBase")}{labelSep(lang)}{m(cur.cloudBaseM)}</div>}
             </div>
           </HoverTip>
-          <HoverTip className="block" ariaLabel={`${p("strength.label")}: ${strengthLabel(cur.strength)}`} tip={{ label: p("strength.label"), value: strengthLabel(cur.strength), sub: p("strengthNote"), accent: SOAR }}>
+          <HoverTip className="block" ariaLabel={`${p("strength.label")}${labelSep(lang)}${strengthLabel(cur.strength)}`} tip={{ label: p("strength.label"), value: strengthLabel(cur.strength), sub: p("strengthNote"), accent: SOAR }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("strength.label")}</div>
               <div className="mt-1 text-2xl font-semibold" style={{ color: curColor }}>{strengthLabel(cur.strength)}</div>
             </div>
           </HoverTip>
-          <HoverTip className="block" ariaLabel={[`${p("instability")}: ${n(cur.cape)} J/kg`, `${p("liftedIndex")}: ${n(cur.liftedIndex, 1)}`, cinNow != null && cinNow >= 25 ? `${soarUi(lang, "cin")}: ${n(cinNow)} J/kg` : null].filter(Boolean).join(" · ")} tip={{ label: p("instability"), value: `${n(cur.cape)} J/kg`, sub: p("instabilityNote"), accent: ACCENTS.info }}>
+          <HoverTip className="block" ariaLabel={[`${p("instability")}${labelSep(lang)}${n(cur.cape)} J/kg`, `${p("liftedIndex")}${labelSep(lang)}${n(cur.liftedIndex, 1)}`, cinNow != null && cinNow >= 25 ? `${soarUi(lang, "cin")}${labelSep(lang)}${n(cinNow)} J/kg` : null].filter(Boolean).join(" · ")} tip={{ label: p("instability"), value: `${n(cur.cape)} J/kg`, sub: p("instabilityNote"), accent: ACCENTS.info }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("instability")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.cape)} <span className="text-xs font-normal text-ink-dim">J/kg</span></div>
-              <div className="mt-0.5 text-[11px] text-ink-dim">{p("liftedIndex")}: {n(cur.liftedIndex, 1)}</div>
+              <div className="mt-0.5 text-[11px] text-ink-dim">{p("liftedIndex")}{labelSep(lang)}{n(cur.liftedIndex, 1)}</div>
               {/* Der Deckel: ohne ihn ausgeloest zu haben, nuetzt die beste Grenzschicht nichts.
                   cin liegt je Stunde vor und stand bisher nirgends. */}
               {cinNow != null && cinNow >= 25 && (
-                <div className="mt-0.5 text-[11px] font-medium" style={{ color: ACCENTS.warn }}>{soarUi(lang, "cin")}: {n(cinNow)} J/kg</div>
+                <div className="mt-0.5 text-[11px] font-medium" style={{ color: ACCENTS.warn }}>{soarUi(lang, "cin")}{labelSep(lang)}{n(cinNow)} J/kg</div>
               )}
             </div>
           </HoverTip>
@@ -359,7 +359,7 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
         </div>
         <div className="mt-2 flex justify-between text-[10px] text-ink-dim" dir="ltr">
           <span>{chartHours.length ? hhmm(chartHours[0].time) : ""}</span>
-          <span>{p("thermalTop")} (m) · {p("peak")}: {m(maxBL)}</span>
+          <span>{p("thermalTop")} (m) · {p("peak")}{labelSep(lang)}{m(maxBL)}</span>
           <span>{chartHours.length ? hhmm(chartHours[chartHours.length - 1].time) : ""}</span>
         </div>
       </section>
@@ -396,9 +396,9 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
             wird zerrissen und der Versatz gross. Ohne neues Wort — zwei Zahlen und ein Pfeil. */}
         {shearWarn && (
           <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px]" style={{ color: WIND_VERDICT_COLOR.avoid }}>
-            <span className="tnum">{p("windSurface")}: {n(windBands[0].v)}</span>
+            <span className="tnum">{p("windSurface")}{labelSep(lang)}{n(windBands[0].v)}</span>
             <ArrowRight className="size-3.5 shrink-0" aria-hidden="true" />
-            <span className="tnum font-semibold">{p("wind850")}: {n(windBands[2].v)} {speedUnit("metric", lang)}</span>
+            <span className="tnum font-semibold">{p("wind850")}{labelSep(lang)}{n(windBands[2].v)} {speedUnit("metric", lang)}</span>
           </p>
         )}
       </section>

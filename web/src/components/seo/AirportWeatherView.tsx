@@ -36,6 +36,7 @@ import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { FaqList } from "@/components/seo/FaqList";
 import { AirportKindBadge } from "@/components/seo/AirportKindBadge";
 import { ps } from "@/lib/seo/i18n-seo-pages";
+import { labelSep } from "@/lib/i18n-punctuation";
 
 const round = (n: number) => Math.round(n);
 const CAT_KEY: Record<string, string> = { VFR: "catVFR", MVFR: "catMVFR", IFR: "catIFR", LIFR: "catLIFR" };
@@ -180,7 +181,7 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
   const hhmmOf = (iso: string) => iso.slice(11, 16);
   // Vorgelesen: Stunde und Kategorie, und - wo er existiert - der Umschlagpunkt vorneweg.
   const catOutlookText = catHours.length >= 3
-    ? `${catFlip ? `${hhmmOf(catFlip.time)}: ${catFlip.cat}. ` : ""}${catHours.map((h) => `${hhmmOf(h.time)}: ${h.cat}`).join(", ")}`
+    ? `${catFlip ? `${hhmmOf(catFlip.time)}${labelSep(lang)}${catFlip.cat}. ` : ""}${catHours.map((h) => `${hhmmOf(h.time)}${labelSep(lang)}${h.cat}`).join(", ")}`
     : null;
 
   // Iteration 1 — operational status derived from the surface forecast (pure, tested).
@@ -272,6 +273,7 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
           <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{s("h1", { airport: label, iata: a.iata })}</h1>
           {a.kind && kindLabel ? (
             <AirportKindBadge
+              lang={lang}
               kind={a.kind}
               label={kindLabel.label}
               note={kindLabel.note}

@@ -34,7 +34,7 @@ import { ps } from "@/lib/seo/i18n-seo-pages";
 import { aqiUi } from "@/lib/seo/seo-page-labels";
 import { HourlyBarStrip, type HourBar } from "@/components/seo/HourlyBarStrip";
 import { formatHours } from "@/lib/seo/tz-offset";
-import { wideRange } from "@/lib/i18n-punctuation";
+import { wideRange, labelSep } from "@/lib/i18n-punctuation";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
@@ -172,7 +172,7 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
       if (last && last.key === k) last.to = h.time;
       else spans.push({ key: k, from: h.time, to: h.time });
     }
-    return spans.map((sp) => `${p(`rating.${sp.key}`)}: ${wideRange(hm(sp.from), hm(sp.to), lang)}`).join(". ");
+    return spans.map((sp) => `${p(`rating.${sp.key}`)}${labelSep(lang)}${wideRange(hm(sp.from), hm(sp.to), lang)}`).join(". ");
   })();
 
   // ── Turbine power-curve samples (0 → 28 m/s). cf(v) via the shared model, so the illustration
@@ -294,21 +294,21 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
               UND mit dem WERT: `role="img"` macht den Inhalt der Kachel praesentationell, also
               blieb auch nach dem Einsetzen der Hoehe nur „Wind in 100 m" zu hoeren — ohne Zahl,
               ohne Einheit, ohne die zweite Zeile. Siehe hovertip-speech.guard.test.ts. */}
-          <HoverTip className="block" ariaLabel={`${p("hubWind", { height: `${data.hubHeightM} m` })}: ${kmh(cur.hubWindKmh)} · ${cur.windDir != null ? compass(cur.windDir, lang) : "—"} · ${p("surface")} ${kmh(cur.surfaceWindKmh)}`} tip={{ label: p("hubWind", { height: `${data.hubHeightM} m` }), value: kmh(cur.hubWindKmh), sub: p("hubWindNote", { height: `${data.hubHeightM} m` }), accent: ACCENTS.teal }}>
+          <HoverTip className="block" ariaLabel={`${p("hubWind", { height: `${data.hubHeightM} m` })}${labelSep(lang)}${kmh(cur.hubWindKmh)} · ${cur.windDir != null ? compass(cur.windDir, lang) : "—"} · ${p("surface")} ${kmh(cur.surfaceWindKmh)}`} tip={{ label: p("hubWind", { height: `${data.hubHeightM} m` }), value: kmh(cur.hubWindKmh), sub: p("hubWindNote", { height: `${data.hubHeightM} m` }), accent: ACCENTS.teal }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("hubWind", { height: `${data.hubHeightM} m` })}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.hubWindKmh)} <span className="text-xs font-normal text-ink-dim">{speedUnit("metric", lang)}</span></div>
               <div className="mt-0.5 text-[11px] text-ink-dim">{cur.windDir != null ? compass(cur.windDir, lang) : "—"} · {p("surface")} {n(cur.surfaceWindKmh)}</div>
             </div>
           </HoverTip>
-          <HoverTip className="block" ariaLabel={`${p("capacityFactor")}: ${pct(cur.capacityFactor)} · ${ratingLabel}`} tip={{ label: p("capacityFactor"), value: pct(cur.capacityFactor), sub: p("capacityFactorNote"), accent: rating?.accent ?? ACCENTS.teal }}>
+          <HoverTip className="block" ariaLabel={`${p("capacityFactor")}${labelSep(lang)}${pct(cur.capacityFactor)} · ${ratingLabel}`} tip={{ label: p("capacityFactor"), value: pct(cur.capacityFactor), sub: p("capacityFactorNote"), accent: rating?.accent ?? ACCENTS.teal }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("capacityFactor")}</div>
               <div className="tnum mt-1 text-2xl font-semibold" style={{ color: rating?.accent ?? undefined }}>{pct(cur.capacityFactor)}</div>
               <div className="mt-0.5 text-[11px] font-medium" style={{ color: rating?.accent ?? undefined }}>{ratingLabel}</div>
             </div>
           </HoverTip>
-          <HoverTip className="block" ariaLabel={`${p("gusts")}: ${kmh(cur.gustKmh)}`} tip={{ label: p("gusts"), value: kmh(cur.gustKmh), sub: p("gustsNote"), accent: ACCENTS.info }}>
+          <HoverTip className="block" ariaLabel={`${p("gusts")}${labelSep(lang)}${kmh(cur.gustKmh)}`} tip={{ label: p("gusts"), value: kmh(cur.gustKmh), sub: p("gustsNote"), accent: ACCENTS.info }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("gusts")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.gustKmh)} <span className="text-xs font-normal text-ink-dim">{speedUnit("metric", lang)}</span></div>
@@ -483,7 +483,7 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
               content: {
                 label: dtf(bcp, { weekday: "short" }).format(new Date(`${d.date}T12:00:00`)),
                 value: pct(d.capacityFactorMean),
-                sub: `${p("meanWind")}: ${kmh(d.hubWindMeanKmh)}${d.windDirDominant != null ? ` ${compass(d.windDirDominant, lang)}` : ""}${(d.gustMaxKmh ?? 0) / 3.6 >= 25 ? ` · ${p("rating.shutdown")} (${p("gusts")} ${kmh(d.gustMaxKmh)})` : ""}`,
+                sub: `${p("meanWind")}${labelSep(lang)}${kmh(d.hubWindMeanKmh)}${d.windDirDominant != null ? ` ${compass(d.windDirDominant, lang)}` : ""}${(d.gustMaxKmh ?? 0) / 3.6 >= 25 ? ` · ${p("rating.shutdown")} (${p("gusts")} ${kmh(d.gustMaxKmh)})` : ""}`,
                 accent: ACCENTS.teal,
               },
             }))}

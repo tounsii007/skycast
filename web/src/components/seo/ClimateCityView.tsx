@@ -35,6 +35,7 @@ import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
 import { monthName } from "@/lib/seo/month-name";
 import { dtf } from "@/lib/intl-cache";
+import { labelSep } from "@/lib/i18n-punctuation";
 
 const round = (n: number) => Math.round(n);
 const monthsShort = (bcp: string) => Array.from({ length: 12 }, (_, m) => monthName(bcp, m, "short"));
@@ -189,7 +190,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
   // Monate ohne Messwert werden uebersprungen: die Balken zeichnen sie als Null, und "Januar:
   // 0 Grad" vorzulesen waere eine Temperaturangabe, wo keine vorliegt.
   const monthlyTempText = valid.length
-    ? temps.map((t, m) => (t == null ? null : `${MONTHS_LONG[m]}: ${num(round(t))} °C`)).filter(Boolean).join(", ")
+    ? temps.map((t, m) => (t == null ? null : `${MONTHS_LONG[m]}${labelSep(lang)}${num(round(t))} °C`)).filter(Boolean).join(", ")
     : null;
 
   const anomaly = clim.annualAnomaly;

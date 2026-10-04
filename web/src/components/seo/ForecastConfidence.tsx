@@ -35,7 +35,7 @@ import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { dayColumnLabel } from "@/lib/day-column";
 import type { City } from "@/lib/world-cities";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
-import { numRange } from "@/lib/i18n-punctuation";
+import { numRange, labelSep } from "@/lib/i18n-punctuation";
 
 const CONF_ACCENT: Record<ConfidenceLevel, string> = { high: ACCENTS.good, medium: ACCENTS.mod, low: ACCENTS.bad };
 
@@ -138,13 +138,13 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
   // darunter, und die ist ihre vorgelesene Fassung; sie hier zu wiederholen waere Doppelung.
   const coneText = days.some((d) => d.tHighP10 != null && d.tHighP90 != null)
     ? days
-        .map((d) => `${wd(d.date)}: ${deg(d.tHighMedian)}${d.tHighP10 != null && d.tHighP90 != null ? ` (${p("range")} ${numRange(deg(d.tHighP10), deg(d.tHighP90), lang)})` : ""}`)
+        .map((d) => `${wd(d.date)}${labelSep(lang)}${deg(d.tHighMedian)}${d.tHighP10 != null && d.tHighP90 != null ? ` (${p("range")} ${numRange(deg(d.tHighP10), deg(d.tHighP90), lang)})` : ""}`)
         .join(". ")
     : null;
   // Die Regenreihe: die Wahrscheinlichkeit steht zwar in der Tabelle, die MENGE aber nicht -
   // die lag ausschliesslich im Tooltip der Balken.
   const rainText = days.some((d) => d.rainProb != null)
-    ? days.map((d) => `${wd(d.date)}: ${pctOf(d.rainProb)}, ${p("rainMedian")} ${n(d.rainMedianMm, 1)} mm`).join(". ")
+    ? days.map((d) => `${wd(d.date)}${labelSep(lang)}${pctOf(d.rainProb)}, ${p("rainMedian")} ${n(d.rainMedianMm, 1)} mm`).join(". ")
     : null;
 
   // Cross-links: this country's other cities' confidence pages.
@@ -204,7 +204,7 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
       <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>
         <h2 className="mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <HoverTip className="block" ariaLabel={`${p("confidenceLevel")}: ${levelLabel} · ${p("nearTermLabel")}`} tip={{ label: p("confidenceLevel"), value: levelLabel, sub: level ? p(`levelNote.${level}`) : undefined, accent: levelAccent }}>
+          <HoverTip className="block" ariaLabel={`${p("confidenceLevel")}${labelSep(lang)}${levelLabel} · ${p("nearTermLabel")}`} tip={{ label: p("confidenceLevel"), value: levelLabel, sub: level ? p(`levelNote.${level}`) : undefined, accent: levelAccent }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("confidenceLevel")}</div>
               <div className="mt-1 text-2xl font-semibold" style={{ color: levelAccent }}>{levelLabel}</div>
@@ -277,7 +277,7 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
             content: {
               label: wd(d.date),
               value: pctOf(d.rainProb),
-              sub: `${p("rainMedian")}: ${n(d.rainMedianMm, 1)} mm`,
+              sub: `${p("rainMedian")}${labelSep(lang)}${n(d.rainMedianMm, 1)} mm`,
               accent: ACCENTS.info,
             },
           }))}

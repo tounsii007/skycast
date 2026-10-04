@@ -24,7 +24,7 @@ import { localizeWarning } from "@/lib/warn-i18n";
 import { iconFor, SEV_RANK, type Severity } from "@/lib/warnings/types";
 import { fmtNum } from "@/lib/units";
 import { monthName } from "@/lib/seo/month-name";
-import { numRange } from "@/lib/i18n-punctuation";
+import { numRange, labelSep } from "@/lib/i18n-punctuation";
 import { ACCENTS, tint } from "@/lib/colors";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 import { HoverTip } from "@/components/ui/chart-tooltip";
@@ -151,14 +151,14 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
         .map((d) => {
           const band = floodBandOf(d.max ?? d.median, levels);
           const mid = d.median ?? d.discharge;
-          return `${dayLabel(d.date)}: ${mid != null ? dnum(mid, bcp) : "—"} ${data.units}${d.min != null && d.max != null ? ` (${numRange(dnum(d.min, bcp), dnum(d.max, bcp), lang)})` : ""} — ${h(`risk.${band}`)}`;
+          return `${dayLabel(d.date)}${labelSep(bcp)}${mid != null ? dnum(mid, bcp) : "—"} ${data.units}${d.min != null && d.max != null ? ` (${numRange(dnum(d.min, bcp), dnum(d.max, bcp), lang)})` : ""} — ${h(`risk.${band}`)}`;
         })
         .join(". ")
     : null;
   // Das Monatsmuster als Satz — zwoelf Balken, die sonst nur eine Silhouette sind.
   const seasonText = data.monthlyNormal.some((v) => v != null)
     ? data.monthlyNormal
-        .map((v, i) => `${monthName(bcp, i)}: ${v != null ? dnum(v, bcp) : "—"}${data.monthlyHigh[i] != null ? ` / ${dnum(data.monthlyHigh[i] as number, bcp)}` : ""} ${data.units}`)
+        .map((v, i) => `${monthName(bcp, i)}${labelSep(bcp)}${v != null ? dnum(v, bcp) : "—"}${data.monthlyHigh[i] != null ? ` / ${dnum(data.monthlyHigh[i] as number, bcp)}` : ""} ${data.units}`)
         .join(", ")
     : null;
   // Die 90-Tage-Ganglinie: vorgelesen wird nicht jeder Tag, sondern was man an ihr abliest —
@@ -171,10 +171,10 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
         const first = pastVals[0];
         const last = pastVals[pastVals.length - 1];
         return [
-          `${dayLabel(first.date)}: ${dnum(first.discharge, bcp)} ${data.units}`,
+          `${dayLabel(first.date)}${labelSep(bcp)}${dnum(first.discharge, bcp)} ${data.units}`,
           `${h("lowest")} ${dnum(lo.discharge, bcp)} ${data.units} (${dayLabel(lo.date)})`,
           `${h("highest")} ${dnum(hi.discharge, bcp)} ${data.units} (${dayLabel(hi.date)})`,
-          `${dayLabel(last.date)}: ${dnum(last.discharge, bcp)} ${data.units}`,
+          `${dayLabel(last.date)}${labelSep(bcp)}${dnum(last.discharge, bcp)} ${data.units}`,
         ].join(". ");
       })()
     : null;
@@ -437,7 +437,7 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
             <div className="tnum mt-1 text-2xl font-semibold" style={{ color: dev == null || Math.abs(dev) < 10 ? ACCENTS.info : dev > 0 ? ACCENTS.warn : ACCENTS.good }}>
               {dev == null ? "—" : `${dev > 0 ? "+" : ""}${round(dev)}%`}
             </div>
-            {data.seasonalNormal != null && <div className="mt-0.5 text-[11px] text-ink-dim tnum">{h("seasonalNormal")}: {dnum(data.seasonalNormal, bcp)} {data.units}</div>}
+            {data.seasonalNormal != null && <div className="mt-0.5 text-[11px] text-ink-dim tnum">{h("seasonalNormal")}{labelSep(bcp)}{dnum(data.seasonalNormal, bcp)} {data.units}</div>}
           </div>
           <div className="metric-tile px-3.5 py-3">
             <div className="text-[11px] font-medium text-ink-dim">{h("percentile")}</div>

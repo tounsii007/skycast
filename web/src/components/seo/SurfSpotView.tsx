@@ -47,7 +47,7 @@ import { BCP47, isRtlLang, localizedHreflang, OG_LOCALE, type PageLang } from "@
 import { dayColumnLabel } from "@/lib/day-column";
 import { hasSurfSpotLocale } from "@/lib/seo/surfspot-i18n";
 import { SITE_URL } from "@/lib/site";
-import { wideRange } from "@/lib/i18n-punctuation";
+import { wideRange, labelSep } from "@/lib/i18n-punctuation";
 
 const SEA = ACCENTS.teal;
 const SWELL = ACCENTS.info;
@@ -219,7 +219,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
       label: wd(d.date),
       // Die Stufe steht in der Unterzeile: die Balkenfarbe bekommt damit ihr Wort.
       value: `${mtr(d.waveMaxM)} · ${s(`quality.${dayTier(d)}`)}`,
-      sub: `${s("period")}: ${sec(d.wavePeriodMaxS)}${d.waveDirDeg != null ? ` · ${dir(d.waveDirDeg)}` : ""}`,
+      sub: `${s("period")}${labelSep(lang)}${sec(d.wavePeriodMaxS)}${d.waveDirDeg != null ? ` · ${dir(d.waveDirDeg)}` : ""}`,
       accent: dayColor(d),
     },
   }));
@@ -235,7 +235,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
   const bestDay = days.length >= 2 && bestIdx > 0 ? days[bestIdx] : null;
   // Der Ausblick als Satz: je Tag Hoehe, Periode, Richtung und Stufe.
   const outlookText = days
-    .map((d) => `${wd(d.date)}: ${mtr(d.waveMaxM)}, ${s("period")} ${sec(d.wavePeriodMaxS)}${d.waveDirDeg != null ? `, ${dir(d.waveDirDeg)}` : ""} — ${s(`quality.${dayTier(d)}`)}`)
+    .map((d) => `${wd(d.date)}${labelSep(lang)}${mtr(d.waveMaxM)}, ${s("period")} ${sec(d.wavePeriodMaxS)}${d.waveDirDeg != null ? `, ${dir(d.waveDirDeg)}` : ""} — ${s(`quality.${dayTier(d)}`)}`)
     .join(". ");
 
   return (
@@ -314,36 +314,36 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
         <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="text-sm font-semibold text-ink">{s("nowHeading")}</h2>
           <span className="rounded-full px-2.5 py-1 text-[11px] font-semibold text-ink" style={{ background: tint(SEA, 18) }}>
-            {s("qualityLabel")}: {qLabel}
+            {s("qualityLabel")}{labelSep(lang)}{qLabel}
           </span>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <HoverTip className="block" ariaLabel={`${s("waveHeight")}: ${mtr(cur.waveH)} · ${s("period")}: ${sec(cur.waveP)} · ${dir(cur.waveDir)}`} tip={{ label: s("waveHeight"), value: mtr(cur.waveH), sub: s("waveHeightNote"), accent: SEA }}>
+          <HoverTip className="block" ariaLabel={`${s("waveHeight")}${labelSep(lang)}${mtr(cur.waveH)} · ${s("period")}${labelSep(lang)}${sec(cur.waveP)} · ${dir(cur.waveDir)}`} tip={{ label: s("waveHeight"), value: mtr(cur.waveH), sub: s("waveHeightNote"), accent: SEA }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="hyphens-auto text-[11px] font-medium text-ink-dim [overflow-wrap:break-word]">{s("waveHeight")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{mtr(cur.waveH)}</div>
-              <div className="mt-0.5 text-[11px] text-ink-dim">{s("period")}: {sec(cur.waveP)} · {dir(cur.waveDir)}</div>
+              <div className="mt-0.5 text-[11px] text-ink-dim">{s("period")}{labelSep(lang)}{sec(cur.waveP)} · {dir(cur.waveDir)}</div>
             </div>
           </HoverTip>
-          <HoverTip className="block" ariaLabel={`${s("swell")}: ${mtr(cur.swellH)} · ${sec(cur.swellP)} · ${dir(cur.swellDir)}`} tip={{ label: s("swell"), value: mtr(cur.swellH), sub: s("swellNote"), accent: SWELL }}>
+          <HoverTip className="block" ariaLabel={`${s("swell")}${labelSep(lang)}${mtr(cur.swellH)} · ${sec(cur.swellP)} · ${dir(cur.swellDir)}`} tip={{ label: s("swell"), value: mtr(cur.swellH), sub: s("swellNote"), accent: SWELL }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="hyphens-auto text-[11px] font-medium text-ink-dim [overflow-wrap:break-word]">{s("swell")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{mtr(cur.swellH)}</div>
               <div className="mt-0.5 text-[11px] text-ink-dim">{sec(cur.swellP)} · {dir(cur.swellDir)}</div>
             </div>
           </HoverTip>
-          <HoverTip className="block" ariaLabel={`${s("windWave")}: ${mtr(cur.windWaveH)} · ${cur.windWaveP != null ? sec(cur.windWaveP) : "—"}`} tip={{ label: s("windWave"), value: mtr(cur.windWaveH), sub: s("windWaveNote"), accent: ACCENTS.mod }}>
+          <HoverTip className="block" ariaLabel={`${s("windWave")}${labelSep(lang)}${mtr(cur.windWaveH)} · ${cur.windWaveP != null ? sec(cur.windWaveP) : "—"}`} tip={{ label: s("windWave"), value: mtr(cur.windWaveH), sub: s("windWaveNote"), accent: ACCENTS.mod }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="hyphens-auto text-[11px] font-medium text-ink-dim [overflow-wrap:break-word]">{s("windWave")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{mtr(cur.windWaveH)}</div>
               <div className="mt-0.5 text-[11px] text-ink-dim">{cur.windWaveP != null ? sec(cur.windWaveP) : "—"}</div>
             </div>
           </HoverTip>
-          <HoverTip className="block" ariaLabel={`${s("waterTemp")}: ${n(cur.sst, 1)} °C · ${s("direction")}: ${dir(cur.waveDir)}`} tip={{ label: s("waterTemp"), value: `${n(cur.sst, 1)} °C`, sub: s("waterTempNote"), accent: ACCENTS.info }}>
+          <HoverTip className="block" ariaLabel={`${s("waterTemp")}${labelSep(lang)}${n(cur.sst, 1)} °C · ${s("direction")}${labelSep(lang)}${dir(cur.waveDir)}`} tip={{ label: s("waterTemp"), value: `${n(cur.sst, 1)} °C`, sub: s("waterTempNote"), accent: ACCENTS.info }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="hyphens-auto text-[11px] font-medium text-ink-dim [overflow-wrap:break-word]">{s("waterTemp")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.sst, 1)}<span className="text-sm">°</span></div>
-              <div className="mt-0.5 text-[11px] text-ink-dim">{s("direction")}: {dir(cur.waveDir)}</div>
+              <div className="mt-0.5 text-[11px] text-ink-dim">{s("direction")}{labelSep(lang)}{dir(cur.waveDir)}</div>
             </div>
           </HoverTip>
         </div>

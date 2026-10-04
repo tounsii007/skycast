@@ -6,6 +6,7 @@
 // the diverging colour is computed here. Reduced-motion aware.
 import { m as motion, useReducedMotion } from "framer-motion";
 import { fmtNum } from "@/lib/units";
+import { labelSep } from "@/lib/i18n-punctuation";
 
 type Props = {
   stripes: { year: number; value: number }[];
@@ -60,7 +61,7 @@ export function WarmingStripes({ stripes, ariaLabel, firstLabel, lastLabel, tag 
             key={d.year}
             className="h-full flex-1"
             style={{ background: divColor((d.value - mean) / maxAbs) }}
-            title={`${d.year}: ${oneDp(d.value)} °C`}
+            title={`${d.year}${labelSep(tag)}${oneDp(d.value)} °C`}
             {...(reduce ? {} : { variants: { hidden: { opacity: 0 }, show: { opacity: 1 } }, transition: { duration: 0.35 } })}
           />
         ))}

@@ -17,7 +17,7 @@ import { getFarmingCached } from "@/lib/seo/farming-cached";
 import { hasFarmingData } from "@/lib/seo/data-quality";
 import { fmtNum, speedUnit } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
-import { numRange } from "@/lib/i18n-punctuation";
+import { numRange, labelSep } from "@/lib/i18n-punctuation";
 import { HoverTip } from "@/components/ui/chart-tooltip";
 import { ScrubOverlay } from "@/components/ui/ScrubOverlay";
 import { trailLd, placeLd, webPageLd, datasetLd, faqLd, jsonLdScript, viewPagePath } from "@/lib/seo/jsonld";
@@ -231,7 +231,7 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
       if (last && last.k === k) last.to = h.time;
       else spans.push({ k, from: h.time, to: h.time });
     }
-    return spans.map((sp) => `${p(`spray.${sp.k}`)}: ${numRange(hm(sp.from), hm(sp.to), lang)}`).join(". ");
+    return spans.map((sp) => `${p(`spray.${sp.k}`)}${labelSep(lang)}${numRange(hm(sp.from), hm(sp.to), lang)}`).join(". ");
   })();
 
   const et0Days = data.days.filter((d) => d.et0 != null || d.precipSum != null);
@@ -278,27 +278,27 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
         )}
         <h2 className="relative mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
         <div className="relative grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <HoverTip className="block" ariaLabel={`${p("soilTempSurface")}: ${n(cur.soilTempSurfaceC, 1)} °C`} tip={{ label: p("soilTempSurface"), value: `${n(cur.soilTempSurfaceC, 1)} °C`, sub: p("soilTempSurfaceNote"), accent: SOIL }}>
+          <HoverTip className="block" ariaLabel={`${p("soilTempSurface")}${labelSep(lang)}${n(cur.soilTempSurfaceC, 1)} °C`} tip={{ label: p("soilTempSurface"), value: `${n(cur.soilTempSurfaceC, 1)} °C`, sub: p("soilTempSurfaceNote"), accent: SOIL }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("soilTempSurface")}</div>
               {/* Dieselbe Schwellenfarbe wie im Profil darunter: kalt, Uebergang, warm genug. */}
               <div className="tnum mt-1 text-2xl font-semibold" style={{ color: soilTempColor(cur.soilTempSurfaceC) }}>{n(cur.soilTempSurfaceC, 1)}<span className="text-sm">°</span></div>
             </div>
           </HoverTip>
-          <HoverTip className="block" ariaLabel={`${p("soilMoistureSurface")}: ${vwc(cur.soilMoistureSurface)} m³/m³ · ${soilStateLabel}`} tip={{ label: p("soilMoistureSurface"), value: `${vwc(cur.soilMoistureSurface)} m³/m³`, sub: soilStateLabel, accent: WATER }}>
+          <HoverTip className="block" ariaLabel={`${p("soilMoistureSurface")}${labelSep(lang)}${vwc(cur.soilMoistureSurface)} m³/m³ · ${soilStateLabel}`} tip={{ label: p("soilMoistureSurface"), value: `${vwc(cur.soilMoistureSurface)} m³/m³`, sub: soilStateLabel, accent: WATER }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("soilMoistureSurface")}</div>
               <div className="tnum mt-1 text-2xl font-semibold" style={{ color: moistColor(cur.soilMoistureSurface) }}>{vwc(cur.soilMoistureSurface)}</div>
               <div className="mt-0.5 text-[11px] font-medium" style={{ color: moistColor(cur.soilMoistureSurface) }}>{soilStateLabel}</div>
             </div>
           </HoverTip>
-          <HoverTip className="block" ariaLabel={`${p("et0Today")}: ${mm(data.et0Today)}`} tip={{ label: p("et0Today"), value: mm(data.et0Today), sub: p("et0Note"), accent: ACCENTS.hot }}>
+          <HoverTip className="block" ariaLabel={`${p("et0Today")}${labelSep(lang)}${mm(data.et0Today)}`} tip={{ label: p("et0Today"), value: mm(data.et0Today), sub: p("et0Note"), accent: ACCENTS.hot }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("et0Today")}</div>
               <div className="tnum mt-1 text-2xl font-semibold " style={{ color: et0Color(data.et0Today) }}>{n(data.et0Today, 1)} <span className="text-xs font-normal text-ink-dim">mm</span></div>
             </div>
           </HoverTip>
-          <HoverTip className="block" ariaLabel={[`${p("rainToday")}: ${mm(data.precipToday)}`, todayBalance != null ? `${todayBalance > 0 ? "+" : ""}${mm(todayBalance)}` : null].filter(Boolean).join(" · ")} tip={{ label: p("rainToday"), value: mm(data.precipToday), sub: todayBalance != null ? `${todayBalance > 0 ? "+" : ""}${mm(todayBalance)}` : p("rainNote"), accent: WATER }}>
+          <HoverTip className="block" ariaLabel={[`${p("rainToday")}${labelSep(lang)}${mm(data.precipToday)}`, todayBalance != null ? `${todayBalance > 0 ? "+" : ""}${mm(todayBalance)}` : null].filter(Boolean).join(" · ")} tip={{ label: p("rainToday"), value: mm(data.precipToday), sub: todayBalance != null ? `${todayBalance > 0 ? "+" : ""}${mm(todayBalance)}` : p("rainNote"), accent: WATER }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("rainToday")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(data.precipToday, 1)} <span className="text-xs font-normal text-ink-dim">mm</span></div>
@@ -460,9 +460,9 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
         {/* Beide Profile als Satz — Balkenlaengen und Farben sind fuer einen Screenreader
             nichts, und die Zahlen stehen ohnehin schon fest. */}
         <p className="sr-only">
-          {data.soilTemps.map((l) => `${depth(l.depthCm)}: ${n(l.tempC, 1)} °C`).join(". ")}
+          {data.soilTemps.map((l) => `${depth(l.depthCm)}${labelSep(lang)}${n(l.tempC, 1)} °C`).join(". ")}
           {". "}
-          {data.soilMoisture.map((l) => `${band(l.topCm, l.bottomCm)}: ${vwc(l.value)} m³/m³, ${moistStateLabel(l.value)}`).join(". ")}
+          {data.soilMoisture.map((l) => `${band(l.topCm, l.bottomCm)}${labelSep(lang)}${vwc(l.value)} m³/m³, ${moistStateLabel(l.value)}`).join(". ")}
         </p>
       </section>
 
@@ -492,8 +492,8 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
               accent: WATER,
               content: {
                 label: dtf(bcp, { weekday: "short" }).format(new Date(`${dgc.date}T12:00:00`)),
-                value: `${p("rainShort")}: ${mm(dgc.precipSum)}`,
-                sub: `${p("et0Short")}: ${mm(dgc.et0)}${dgc.precipSum != null && dgc.et0 != null ? ` · ${dgc.precipSum - dgc.et0 > 0 ? "+" : ""}${mm(Math.round((dgc.precipSum - dgc.et0) * 10) / 10)}` : ""}`,
+                value: `${p("rainShort")}${labelSep(lang)}${mm(dgc.precipSum)}`,
+                sub: `${p("et0Short")}${labelSep(lang)}${mm(dgc.et0)}${dgc.precipSum != null && dgc.et0 != null ? ` · ${dgc.precipSum - dgc.et0 > 0 ? "+" : ""}${mm(Math.round((dgc.precipSum - dgc.et0) * 10) / 10)}` : ""}`,
                 accent: WATER,
               },
             }))}
@@ -531,7 +531,7 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
           {/* Die Saeulen als Satz: eine Farbreihe ist fuer einen Screenreader keine Auskunft. */}
           <p className="sr-only">
             {et0Days
-              .map((dgc) => `${dayColumnLabel(dgc.date, bcp)}: ${p("rainShort")} ${mm(dgc.precipSum)}, ${p("et0Short")} ${mm(dgc.et0)}`)
+              .map((dgc) => `${dayColumnLabel(dgc.date, bcp)}${labelSep(lang)}${p("rainShort")} ${mm(dgc.precipSum)}, ${p("et0Short")} ${mm(dgc.et0)}`)
               .join(". ")}
           </p>
           <div className="mt-2 flex items-center gap-4 text-[10px] text-ink-dim">

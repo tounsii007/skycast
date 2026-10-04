@@ -43,6 +43,7 @@ import { HoverTip } from "@/components/ui/chart-tooltip";
 import { Flag } from "@/components/ui/Flag";
 import type { City } from "@/lib/world-cities";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
+import { labelSep } from "@/lib/i18n-punctuation";
 
 const HOME_KWP = 5; // the household example the copy multiplies the specific yield by
 
@@ -166,7 +167,7 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
   const curveText = curvePoints.length >= 2
     ? `${ps(lang, "solar.peakPower")} ${n1(a.today.peakPowerKwPerKwp)} kW/kWp${a.today.peakTime ? ` ${ps(lang, "solar.at", { time: hm(a.today.peakTime) })}` : ""}. ${curvePoints
         .filter((_, i) => i % 2 === 0)
-        .map((pt) => `${pt.label}: ${n1(pt.actual)} kW/kWp`)
+        .map((pt) => `${pt.label}${labelSep(lang)}${n1(pt.actual)} kW/kWp`)
         .join(", ")}`
     : null;
 
@@ -187,7 +188,7 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
     return sk ? SKY_COLOR[sk] : tint(ACCENTS.hot, 45);
   };
   const outlookText = a.daily
-    .map((d, i) => `${dayName(d.date)}: ${n1(d.productionKwhPerKwp)} kWh/kWp, ${ps(lang, "solar.sunshine")} ${n1(d.sunshineHours)} h${daySkies[i] ? `. ${ps(lang, `solar.sky.${daySkies[i]}`)}` : ""}`)
+    .map((d, i) => `${dayName(d.date)}${labelSep(lang)}${n1(d.productionKwhPerKwp)} kWh/kWp, ${ps(lang, "solar.sunshine")} ${n1(d.sunshineHours)} h${daySkies[i] ? `. ${ps(lang, `solar.sky.${daySkies[i]}`)}` : ""}`)
     .join(". ");
 
   // Long-run CLIMATOLOGY → typical monthly output + an annual-yield estimate (best-effort ERA5
@@ -213,7 +214,7 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
   // Die Monatsreihe als Satz — zwoelf Balken in einer Reihe sind fuer einen Screenreader zwoelf
   // Nichts. Der laufende Monat steht vorn, weil ihn die Karte als einzigen Balken hervorhebt.
   const climoText = climo
-    ? climo.monthlyYieldKwhPerKwp.map((y, i) => `${monthLongFmt.format(mDate(i))}: ${n1(y)} kWh/kWp`).join(", ")
+    ? climo.monthlyYieldKwhPerKwp.map((y, i) => `${monthLongFmt.format(mDate(i))}${labelSep(lang)}${n1(y)} kWh/kWp`).join(", ")
     : null;
 
   // Irradiance components (now).
@@ -381,7 +382,7 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
         {clearSky > 0 && (
           <HoverTip
             className="mt-5 block"
-            ariaLabel={`${ps(lang, "solar.specificYield")}: ${n1(yieldToday)} kWh/kWp · ${ps(lang, "solar.clearSkyPotential")} ${n1(clearSky)} kWh/kWp · −${loss}% ${ps(lang, "solar.cloudLoss")}`}
+            ariaLabel={`${ps(lang, "solar.specificYield")}${labelSep(lang)}${n1(yieldToday)} kWh/kWp · ${ps(lang, "solar.clearSkyPotential")} ${n1(clearSky)} kWh/kWp · −${loss}% ${ps(lang, "solar.cloudLoss")}`}
             tip={{ label: ps(lang, "solar.specificYield"), value: `${n1(yieldToday)} kWh/kWp`, sub: `${ps(lang, "solar.clearSkyPotential")} ${n1(clearSky)} kWh/kWp`, delta: `−${loss}% ${ps(lang, "solar.cloudLoss")}`, deltaColor: ACCENTS.warn, accent: ACCENTS.hot }}
           >
           <div dir="ltr">
@@ -438,7 +439,7 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
                 value: `${n1(d.productionKwhPerKwp)} kWh/kWp`,
                 // Die Stufe steht in der Unterzeile, wo vorher nur die Sonnenstunden standen: die
                 // Farbe des Balkens bekommt damit ihr Wort, statt geraten werden zu muessen.
-                sub: `${ps(lang, "solar.sunshine")}: ${n1(d.sunshineHours)} h${daySkies[i] ? ` · ${ps(lang, `solar.sky.${daySkies[i]}`)}` : ""}`,
+                sub: `${ps(lang, "solar.sunshine")}${labelSep(lang)}${n1(d.sunshineHours)} h${daySkies[i] ? ` · ${ps(lang, `solar.sky.${daySkies[i]}`)}` : ""}`,
                 accent: dayColor(i),
               },
             }))}

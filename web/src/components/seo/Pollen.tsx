@@ -40,7 +40,7 @@ import { HourlyBarStrip, type HourBar } from "@/components/seo/HourlyBarStrip";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
-import { listJoin, nameJoin, labelColon, numRange } from "@/lib/i18n-punctuation";
+import { listJoin, nameJoin, labelColon, numRange, labelSep } from "@/lib/i18n-punctuation";
 
 const round = (n: number) => Math.round(n);
 
@@ -185,8 +185,8 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
     return from < 0 || to < 0 ? null : { from, to, color, label };
   };
   const stripSpans = [
-    spanOf(insights.peak, RANK_COLOR[3], `${pp(lang, "peakToday")}: ${peakRange ?? ""}`),
-    spanOf(insights.low, RANK_COLOR[1], `${pp(lang, "lowestToday")}: ${lowRange ?? ""}`),
+    spanOf(insights.peak, RANK_COLOR[3], `${pp(lang, "peakToday")}${labelSep(lang)}${peakRange ?? ""}`),
+    spanOf(insights.low, RANK_COLOR[1], `${pp(lang, "lowestToday")}${labelSep(lang)}${lowRange ?? ""}`),
   ].filter((x) => x != null);
 
   // Rain relief (the pollen × weather combination that sets this page apart): the first upcoming
@@ -414,7 +414,7 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
                   .map((r) => (
                     <span
                       key={r.key}
-                      title={`${r.label}: ${r.riskLabel}, ${fmtGrains(r.grains as number)}/m³`}
+                      title={`${r.label}${labelSep(lang)}${r.riskLabel}, ${fmtGrains(r.grains as number)}/m³`}
                       style={{ width: `${((r.grains as number) / grainTotal) * 100}%`, background: r.color }}
                     />
                   ))}
@@ -422,7 +422,7 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
               <p className="sr-only">
                 {rankedRows
                   .filter((r) => (r.grains ?? 0) > 0)
-                  .map((r) => `${r.label}: ${Math.round(((r.grains as number) / grainTotal) * 100)}%`)
+                  .map((r) => `${r.label}${labelSep(lang)}${Math.round(((r.grains as number) / grainTotal) * 100)}%`)
                   .join(", ")}
               </p>
             </>
@@ -490,10 +490,10 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
                         key={c.date}
                         className="rounded-lg py-1.5 text-center font-semibold tnum"
                         style={{ background: tint(c.color, c.rank > 0 ? 14 : 7), color: c.rank > 0 ? c.color : "var(--color-ink-dim)" }}
-                        title={`${weekday(c.date)} · ${r.label}: ${c.riskLabel}`}
+                        title={`${weekday(c.date)} · ${r.label}${labelSep(lang)}${c.riskLabel}`}
                       >
                         <span aria-hidden="true">{c.grains != null ? fmtGrains(c.grains) : "—"}</span>
-                        <span className="sr-only">{`${r.label} ${weekday(c.date)}: ${c.riskLabel}${c.grains != null ? `, ${fmtGrains(c.grains)}/m³` : ""}`}</span>
+                        <span className="sr-only">{`${r.label} ${weekday(c.date)}${labelSep(lang)}${c.riskLabel}${c.grains != null ? `, ${fmtGrains(c.grains)}/m³` : ""}`}</span>
                       </td>
                     ))}
                   </tr>
@@ -545,7 +545,7 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
             bare
             markFirst
             spans={stripSpans}
-            marks={rainMarkIndex >= 0 ? [{ index: rainMarkIndex, color: ACCENTS.info, label: `${pp(lang, "rainRelief")}: ${pp(lang, "fromTime", { t: rainReliefLabel as string })}` }] : []}
+            marks={rainMarkIndex >= 0 ? [{ index: rainMarkIndex, color: ACCENTS.info, label: `${pp(lang, "rainRelief")}${labelSep(lang)}${pp(lang, "fromTime", { t: rainReliefLabel as string })}` }] : []}
           />
         </section>
       )}

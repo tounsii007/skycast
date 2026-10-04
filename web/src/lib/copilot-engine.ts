@@ -6,6 +6,7 @@ import { CopilotL10n } from "./copilot-i18n";
 import { localeTag } from "./i18n";
 import { latnDigits } from "./intl-cache";
 import { uvBandOf, type UvBand } from "./weather/uv-scale";
+import { labelSep } from "./i18n-punctuation";
 
 export interface CopilotContext {
   place: GeoPlace;
@@ -163,7 +164,7 @@ function pollenAdvice(air: AirQuality | null | undefined, l: CopilotL10n): Recom
       const levelKey = x.v > 50 ? "High" : x.v > 20 ? "Moderate" : "Low";
       return rec(
         levelKey === "High" ? "🤧" : "🌼",
-        `${l.pollenType(x.k)} ${l.pollenLevel("pollen")}: ${l.pollenLevel(levelKey)}`,
+        `${l.pollenType(x.k)} ${l.pollenLevel("pollen")}${labelSep(l.tag)}${l.pollenLevel(levelKey)}`,
         l.pollenLevel("grain").replace("{n}", fmtNum(Math.round(x.v), l.tag)),
       );
     });

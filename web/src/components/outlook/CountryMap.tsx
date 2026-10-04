@@ -12,7 +12,7 @@ import { layerSpec, type OutlookLayer } from "@/lib/outlook-layers";
 import { localizedCondition } from "@/lib/weather-codes";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { useLocale } from "@/lib/i18n";
-import { wideRange } from "@/lib/i18n-punctuation";
+import { wideRange, labelSep } from "@/lib/i18n-punctuation";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { WindStreaks } from "./WindStreaks";
 import { AmbientFx } from "./AmbientFx";
@@ -286,19 +286,19 @@ export function CountryMap({
       parts.push(
         // min – Mittel – max: zweimal geschachtelt, damit die Kette im Japanischen die enge
         // Wellenlinie bekommt und lateinisch den Strich mit Luft auf beiden Seiten.
-        `${t(spec.labelKey)}: ${wideRange(spec.fmt(fieldStats.min, units, tag), wideRange(spec.fmt(fieldStats.mean, units, tag), spec.fmt(fieldStats.max, units, tag), tag), tag)}`,
+        `${t(spec.labelKey)}${labelSep(tag)}${wideRange(spec.fmt(fieldStats.min, units, tag), wideRange(spec.fmt(fieldStats.mean, units, tag), spec.fmt(fieldStats.max, units, tag), tag), tag)}`,
       );
     }
     // Warmest/coldest CITY only frames the temperature layer (the others already
     // read their own value in the per-city list below).
     if (layer === "temp" && cityExtremes.warm) {
       parts.push(
-        `${t("outlook.hottest")}: ${cityExtremes.warm.name} ${fmtTemp(cityExtremes.warm.t, units, true, tag)}`,
+        `${t("outlook.hottest")}${labelSep(tag)}${cityExtremes.warm.name} ${fmtTemp(cityExtremes.warm.t, units, true, tag)}`,
       );
     }
     if (layer === "temp" && cityExtremes.cold) {
       parts.push(
-        `${t("outlook.coldest")}: ${cityExtremes.cold.name} ${fmtTemp(cityExtremes.cold.t, units, true, tag)}`,
+        `${t("outlook.coldest")}${labelSep(tag)}${cityExtremes.cold.name} ${fmtTemp(cityExtremes.cold.t, units, true, tag)}`,
       );
     }
     return parts.join(". ");
@@ -625,7 +625,7 @@ export function CountryMap({
             if (!now) return null;
             return (
               <li key={`${city.name}|${city.lat}|${city.lon}`}>
-                {localizedCity(city.name, code, city.countryCode)}: {spec.fmt(pillValues[i] ?? 0, units, tag)}, {localizedCondition(now.weatherCode, code)}
+                {localizedCity(city.name, code, city.countryCode)}{labelSep(tag)}{spec.fmt(pillValues[i] ?? 0, units, tag)}, {localizedCondition(now.weatherCode, code)}
               </li>
             );
           })}
@@ -716,7 +716,7 @@ export function CountryMap({
         <div
           className="pointer-events-none absolute bottom-3 left-3 z-[4] flex items-center gap-2 rounded-xl glass px-2.5 py-1.5"
           role="img"
-          aria-label={`${t(spec.labelKey)}: ${fieldStats
+          aria-label={`${t(spec.labelKey)}${labelSep(tag)}${fieldStats
             ? wideRange(spec.fmt(tMin, units, tag), wideRange(spec.fmt(fieldStats.mean, units, tag), spec.fmt(tMax, units, tag), tag), tag)
             : wideRange(spec.fmt(tMin, units, tag), spec.fmt(tMax, units, tag), tag)}`}
         >

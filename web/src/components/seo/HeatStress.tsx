@@ -46,7 +46,7 @@ import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { dayColumnLabel } from "@/lib/day-column";
 import type { City } from "@/lib/world-cities";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
-import { wideRange } from "@/lib/i18n-punctuation";
+import { wideRange, labelSep } from "@/lib/i18n-punctuation";
 
 // Die drei Fragen der "Was das heisst"-Reihe, in der Reihenfolge, in der sie kippen. Die
 // Beschriftungen kommen aus den Tabellen, die die Luftqualitaets- und die Pollenseite schon in
@@ -179,7 +179,7 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
       if (last && last.lv === hh.level) last.to = hh.time;
       else spans.push({ lv: hh.level, from: hh.time, to: hh.time });
     }
-    return spans.map((sp) => `${levelName(sp.lv)}: ${wideRange(hm(sp.from), hm(sp.to), lang)}`).join(". ");
+    return spans.map((sp) => `${levelName(sp.lv)}${labelSep(lang)}${wideRange(hm(sp.from), hm(sp.to), lang)}`).join(". ");
   })();
 
   const scrubCols: ScrubCol[] = win.map((hh, i) => ({
@@ -310,14 +310,14 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
               ))}
             </div>
           </div>
-          <HoverTip className="block" ariaLabel={`${p("apparent")}: ${deg(cur.apparentC, 0)} · ${p("airTemp")}: ${deg(cur.tempC, 0)}`} tip={{ label: p("apparent"), value: deg(cur.apparentC, 0), sub: p("apparentNote"), accent }}>
+          <HoverTip className="block" ariaLabel={`${p("apparent")}${labelSep(lang)}${deg(cur.apparentC, 0)} · ${p("airTemp")}${labelSep(lang)}${deg(cur.tempC, 0)}`} tip={{ label: p("apparent"), value: deg(cur.apparentC, 0), sub: p("apparentNote"), accent }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("apparent")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.apparentC, 0)}<span className="text-sm">°</span></div>
-              <div className="mt-0.5 text-[11px] text-ink-dim">{p("airTemp")}: {deg(cur.tempC, 0)}</div>
+              <div className="mt-0.5 text-[11px] text-ink-dim">{p("airTemp")}{labelSep(lang)}{deg(cur.tempC, 0)}</div>
             </div>
           </HoverTip>
-          <HoverTip className="block" ariaLabel={`${p("wetBulb")}: ${deg(cur.wetBulbC, 0)} · ${p("wetBulbNote")}`} tip={{ label: p("wetBulb"), value: deg(cur.wetBulbC, 0), sub: p("wetBulbNote"), accent: ACCENTS.info }}>
+          <HoverTip className="block" ariaLabel={`${p("wetBulb")}${labelSep(lang)}${deg(cur.wetBulbC, 0)} · ${p("wetBulbNote")}`} tip={{ label: p("wetBulb"), value: deg(cur.wetBulbC, 0), sub: p("wetBulbNote"), accent: ACCENTS.info }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("wetBulb")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.wetBulbC, 0)}<span className="text-sm">°</span></div>
@@ -327,7 +327,7 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
           <div className="metric-tile col-span-2 px-3.5 py-3 lg:col-span-1">
             <div className="text-[11px] font-medium text-ink-dim">{p("humidity")}</div>
             <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.humidity)} <span className="text-xs font-normal text-ink-dim">%</span></div>
-            <div className="mt-0.5 text-[11px] text-ink-dim">{cur.windKmh != null ? `${p("wind")}: ${n(cur.windKmh)} ${speedUnit("metric", lang)}` : ""}</div>
+            <div className="mt-0.5 text-[11px] text-ink-dim">{cur.windKmh != null ? `${p("wind")}${labelSep(lang)}${n(cur.windKmh)} ${speedUnit("metric", lang)}` : ""}</div>
           </div>
         </div>
         {/* Spitze und Entspannung als Chips: die Kacheln sagen, wie es JETZT ist — diese Zeile

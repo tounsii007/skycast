@@ -18,7 +18,7 @@ import {
 import { useLocation } from "@/lib/location-context";
 import { dtf } from "@/lib/intl-cache";
 import { useLocale } from "@/lib/i18n";
-import { numRange, wideRange } from "@/lib/i18n-punctuation";
+import { numRange, wideRange, labelSep } from "@/lib/i18n-punctuation";
 import { conditionLabel, weatherInfo } from "@/lib/weather-codes";
 import { useHistory } from "@/lib/hooks";
 import { historyTrends, windRose, type HistoryDay } from "@/lib/history";
@@ -231,7 +231,7 @@ export function HistoryView() {
               {fmtTemp(trends.warmest?.tempMax ?? 0, units, true, tag)}
             </span>
           </div>
-          <TempRangeChart days={d} units={units} tag={tag} labels={dayLabels} tickEvery={tickEvery} tickLabel={tickLabel} feelsLabel={t("lbl.feelsLike")} ariaLabel={`${t("hist.temperature")}: ${wideRange(fmtTemp(trends.coldest?.tempMin ?? 0, units, true, tag), fmtTemp(trends.warmest?.tempMax ?? 0, units, true, tag), tag)}`} />
+          <TempRangeChart days={d} units={units} tag={tag} labels={dayLabels} tickEvery={tickEvery} tickLabel={tickLabel} feelsLabel={t("lbl.feelsLike")} ariaLabel={`${t("hist.temperature")}${labelSep(tag)}${wideRange(fmtTemp(trends.coldest?.tempMin ?? 0, units, true, tag), fmtTemp(trends.warmest?.tempMax ?? 0, units, true, tag), tag)}`} />
         </GlassCard>
 
         <GlassCard edge="aurora" edgeColor={windColor(prevailing?.speed ?? 0)}>
@@ -242,7 +242,7 @@ export function HistoryView() {
               colorFor={windColor}
               lang={tag}
               size={150}
-              label={`${t("hist.prevailing")}: ${compass(prevailingDeg, tag)}, ${fmtSpeed(prevailing?.speed ?? 0, units, tag)} ${spdUnit}`}
+              label={`${t("hist.prevailing")}${labelSep(tag)}${compass(prevailingDeg, tag)}, ${fmtSpeed(prevailing?.speed ?? 0, units, tag)} ${spdUnit}`}
               tip={(i) => {
                 const total = rose.reduce((s, r) => s + r.freq, 0) || 1;
                 return {
@@ -434,7 +434,7 @@ export function HistoryView() {
           <ul className="sr-only">
             {d.map((x) => (
               <li key={`spoken-${x.date}`}>
-                {`${fmtDay(x.date)}: ${fmtTemp(x.tempMean, units, true, tag)}, ${conditionLabel(weatherInfo(x.weatherCode).kind, code)}, ${fmtPrecip(x.precipitationSum, units, tag)}`}
+                {`${fmtDay(x.date)}${labelSep(tag)}${fmtTemp(x.tempMean, units, true, tag)}, ${conditionLabel(weatherInfo(x.weatherCode).kind, code)}, ${fmtPrecip(x.precipitationSum, units, tag)}`}
               </li>
             ))}
           </ul>

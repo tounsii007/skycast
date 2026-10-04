@@ -9,7 +9,7 @@ import { dtf } from "@/lib/intl-cache";
 import { useLocale } from "@/lib/i18n";
 import { useClimate } from "@/lib/hooks";
 import { baselineLabel, type Climate, type ClimateRecord, type PercentileClass } from "@/lib/climate";
-import { numRange } from "@/lib/i18n-punctuation";
+import { numRange, labelSep } from "@/lib/i18n-punctuation";
 import { fmtNum, fmtPrecip, fmtTemp, tempColor } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
@@ -271,7 +271,7 @@ function AnomalyHero({ c, units, t, tag, monthLabels, monthLong }: { c: Climate;
             role="img"
             tabIndex={0}
             style={{ touchAction: "pan-y" }}
-            aria-label={`${t("clim.anomaly")} ${fmtNum(c.refYear, tag, { useGrouping: false })}: ${noData ? "—" : (c.annualAnomaly >= 0 ? "+" : "") + fmtNum(Math.round(anomDisp * 10) / 10, tag, { maximumFractionDigits: 1 }) + "°, " + t(`clim.${c.anomalyClass}`)}`}
+            aria-label={`${t("clim.anomaly")} ${fmtNum(c.refYear, tag, { useGrouping: false })}${labelSep(tag)}${noData ? "—" : (c.annualAnomaly >= 0 ? "+" : "") + fmtNum(Math.round(anomDisp * 10) / 10, tag, { maximumFractionDigits: 1 }) + "°, " + t(`clim.${c.anomalyClass}`)}`}
             onPointerMove={(e) => {
               const r = e.currentTarget.getBoundingClientRect();
               const frac = Math.max(0, Math.min(0.9999, (e.clientX - r.left) / r.width));
@@ -431,7 +431,7 @@ function MonthlyBand({
     .map((m, i) =>
       minN[i] == null || maxN[i] == null
         ? null
-        : `${m}: ${numRange(fmtTemp(minN[i] as number, units, true, tag), fmtTemp(maxN[i] as number, units, true, tag), tag)}`,
+        : `${m}${labelSep(tag)}${numRange(fmtTemp(minN[i] as number, units, true, tag), fmtTemp(maxN[i] as number, units, true, tag), tag)}`,
     )
     .filter(Boolean)
     .join(". ");
@@ -536,7 +536,7 @@ function MonthlyBand({
                     ].filter(Boolean).join(" · ") || undefined,
                     delta:
                       thisYear[hover] != null && mean[hover] != null
-                        ? `${fmtNum(c.refYear, tag, { useGrouping: false })}: ${fmtTemp(thisYear[hover] as number, units, true, tag)}`
+                        ? `${fmtNum(c.refYear, tag, { useGrouping: false })}${labelSep(tag)}${fmtTemp(thisYear[hover] as number, units, true, tag)}`
                         : undefined,
                     deltaColor: thisYear[hover] != null && mean[hover] != null && (thisYear[hover] as number) >= (mean[hover] as number) ? WARM : COLD,
                     accent: tempColor((mean[hover] ?? maxN[hover]) as number),
@@ -571,7 +571,7 @@ function MonthlyBand({
           ))}
         </div>
       </div>
-      <p className="sr-only">{`${t("clim.normals")} ${baseline}: ${spoken}`}</p>
+      <p className="sr-only">{`${t("clim.normals")} ${baseline}${labelSep(tag)}${spoken}`}</p>
     </div>
   );
 }
@@ -759,7 +759,7 @@ function DegreeDays({ c, t, tag }: { c: Climate; t: T; tag: string }) {
             <HoverTip
               key={r.key}
               className="rounded-[1rem]"
-              ariaLabel={`${t(`clim.${r.key}`)}: ${fmtNum(Math.round(r.year), tag)} · ${t("clim.normalShort")} ${fmtNum(r.normal, tag)} (${delta >= 0 ? "+" : ""}${fmtNum(delta, tag)})`}
+              ariaLabel={`${t(`clim.${r.key}`)}${labelSep(tag)}${fmtNum(Math.round(r.year), tag)} · ${t("clim.normalShort")} ${fmtNum(r.normal, tag)} (${delta >= 0 ? "+" : ""}${fmtNum(delta, tag)})`}
               tip={{
                 label: t(`clim.${r.key}`),
                 value: fmtNum(Math.round(r.year), tag),
@@ -842,7 +842,7 @@ function ThresholdDays({ c, t, tag }: { c: Climate; t: T; tag: string }) {
               // Fuenf Kenntage in zwei Spalten: die letzte fuellt am Telefon beide, statt ein Loch
               // zu lassen (Regel aus "Heute", 22.09.2026).
               className={`rounded-[1rem]${items.length % 2 === 1 && i === items.length - 1 ? " max-sm:col-span-2" : ""}`}
-              ariaLabel={`${t(`clim.${it.key}`)}: ${fmtNum(Math.round(it.year), tag)} · ${t("clim.normalShort")} ${fmtNum(it.normal, tag)} (${delta >= 0 ? "+" : ""}${fmtNum(delta, tag)})`}
+              ariaLabel={`${t(`clim.${it.key}`)}${labelSep(tag)}${fmtNum(Math.round(it.year), tag)} · ${t("clim.normalShort")} ${fmtNum(it.normal, tag)} (${delta >= 0 ? "+" : ""}${fmtNum(delta, tag)})`}
               tip={{
                     label: t(`clim.${it.key}`),
                     value: `${fmtNum(Math.round(it.year), tag)} ${t("clim.daysUnit")}`,
@@ -929,7 +929,7 @@ function Records({ c, units, t, tag }: { c: Climate; units: "metric" | "imperial
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: reduce ? 0 : i * 0.07, duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
               tabIndex={tile.rec ? 0 : undefined}
-              aria-label={tile.rec ? `${t(tile.key)}: ${tile.rec.top.map((o) => `${tile.fmt(o.value)} ${fmtDate(o.date)}`).join(", ")}` : undefined}
+              aria-label={tile.rec ? `${t(tile.key)}${labelSep(tag)}${tile.rec.top.map((o) => `${tile.fmt(o.value)} ${fmtDate(o.date)}`).join(", ")}` : undefined}
             >
               {/* Hidden on coarse pointers: a tap on Android sticks :hover and
                   satisfies :focus-within, leaving the tip pinned over the tile.

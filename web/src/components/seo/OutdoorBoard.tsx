@@ -4,6 +4,7 @@ import { m as motion } from "framer-motion";
 import { Activity, Bike, Flame, Footprints, Tent } from "lucide-react";
 import { Gauge } from "@/components/ui/Gauge";
 import type { Activity as Act } from "@/lib/seo/activity-score";
+import { labelSep } from "@/lib/i18n-punctuation";
 
 const ICONS: Record<Act, typeof Activity> = {
   hiking: Footprints,
@@ -23,7 +24,7 @@ export interface OutdoorItem {
   days: Array<{ label: string; score: number; color: string }>;
 }
 
-export function OutdoorBoard({ items, bestDayLabel = "Best day:" }: { items: OutdoorItem[]; bestDayLabel?: string }) {
+export function OutdoorBoard({ items, bestDayLabel = "Best day:", lang }: { items: OutdoorItem[]; bestDayLabel?: string; lang: string }) {
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       {items.map((it, idx) => {
@@ -56,7 +57,7 @@ export function OutdoorBoard({ items, bestDayLabel = "Best day:" }: { items: Out
                 {/* 7-day score strip — animated bars, height = score. */}
                 <div className="mt-2 flex items-end gap-1" aria-hidden="true">
                   {it.days.map((d, di) => (
-                    <div key={di} className="flex flex-1 flex-col items-center gap-1" title={`${d.label}: ${d.score}/100`}>
+                    <div key={di} className="flex flex-1 flex-col items-center gap-1" title={`${d.label}${labelSep(lang)}${d.score}/100`}>
                       <div className="flex h-10 w-full items-end overflow-hidden rounded-[3px] bg-veil">
                         <motion.div
                           className="w-full rounded-[3px]"

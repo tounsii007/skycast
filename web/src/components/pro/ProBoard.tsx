@@ -48,6 +48,7 @@ import { cn } from "@/lib/cn";
 import { useLocationGate } from "@/lib/location-gate";
 import { useSmallViewport } from "@/lib/use-small-viewport";
 import { SECTION_DEFAULT, SECTION_KEY, mergeStoredSections, sectionIsOpen } from "./pro-sections";
+import { labelSep } from "@/lib/i18n-punctuation";
 
 // Aviation flight categories are international ICAO/FAA abbreviations (VFR,
 // MVFR, IFR, LIFR) — not translated, but their color comes from the shared ramp.
@@ -466,7 +467,7 @@ export function ProBoard() {
             <span className="mb-1 text-sm text-ink-soft">{t("pro.solar.yield")}</span>
           </div>
           <Sparkline restLabel={t("pro.dd.trendSteady")} daylight={dayl(solar.series.length)} values={solar.series.length ? solar.series : [0, 0]} color={ACCENTS.mod} height={56} interactive ariaLabel={t("pro.sec.solar")} times={hourLabels} zeroBaseline grow className="mt-2" formatValue={(n) => `${fmtNum(Math.round(n), tag)} W/m²`} />
-          <PeakNote label={t("pro.sec.solar")} values={solar.series} times={hourLabels} peakWord={t("chart.peak")} format={(n) => `${fmtNum(Math.round(n), tag)} W/m²`} />
+          <PeakNote lang={tag} label={t("pro.sec.solar")} values={solar.series} times={hourLabels} peakWord={t("chart.peak")} format={(n) => `${fmtNum(Math.round(n), tag)} W/m²`} />
           <div className="mt-auto grid grid-cols-3 gap-2 pt-2 text-center text-xs text-ink-dim">
             <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(solar.nowGHI), tag)}</div>{t("pro.solar.now")}</div>
             <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(solar.peakGHI), tag)}</div>{t("pro.lbl.peak")}</div>
@@ -489,7 +490,7 @@ export function ProBoard() {
             <span className="mb-1 text-sm text-ink-soft">{t("pro.wind.capacityNow")}</span>
           </div>
           <Sparkline restLabel={t("pro.dd.trendSteady")} daylight={dayl(wind.series.length)} values={wind.series.length ? wind.series : [0, 0]} color={BRAND} height={56} interactive ariaLabel={t("pro.sec.wind")} times={hourLabels} zeroBaseline grow className="mt-2" formatValue={(n) => `${fmtNum(Math.round(n), tag)} %`} />
-          <PeakNote label={t("pro.sec.wind")} values={wind.series} times={hourLabels} peakWord={t("chart.peak")} format={(n) => `${fmtNum(Math.round(n), tag)} %`} />
+          <PeakNote lang={tag} label={t("pro.sec.wind")} values={wind.series} times={hourLabels} peakWord={t("chart.peak")} format={(n) => `${fmtNum(Math.round(n), tag)} %`} />
           <div className="mt-auto grid grid-cols-2 gap-2 pt-2 text-center text-xs text-ink-dim">
             <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtSpeed(wind.now100, units, tag)} {spd}</div>{t("pro.wind.hubWind")}</div>
             <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(wind.avgCF24h * 100), tag)}%</div>{t("pro.wind.avg24h")}</div>
@@ -667,7 +668,7 @@ export function ProBoard() {
           {/* 12h visibility trend — the deterioration story pilots actually fly by
               (zero-baseline so 0 km reads as worst). */}
           <Sparkline restLabel={t("pro.dd.trendSteady")} daylight={dayl(aviation.series.length)} values={aviation.series.length ? aviation.series : [0, 0]} color={CAT_COLOR[aviation.category]} height={40} interactive ariaLabel={t("pro.sec.aviation")} times={hourLabels} zeroBaseline grow dot={false} live={false} className="mt-3" formatValue={(n) => `${fmtNum(Math.round(toDistance(n, units)), tag)} ${distLabel}`} />
-          <PeakNote label={t("pro.sec.aviation")} values={aviation.series} times={hourLabels} peakWord={t("chart.low")} format={(n) => `${fmtNum(Math.round(toDistance(n, units)), tag)} ${distLabel}`} mode="min" />
+          <PeakNote lang={tag} label={t("pro.sec.aviation")} values={aviation.series} times={hourLabels} peakWord={t("chart.low")} format={(n) => `${fmtNum(Math.round(toDistance(n, units)), tag)} ${distLabel}`} mode="min" />
         </GlassCard>
       </motion.div>
 
@@ -690,7 +691,7 @@ export function ProBoard() {
             <span className="mb-1 text-sm text-ink-soft">{t("pro.storm.cape")}</span>
           </div>
           <Sparkline restLabel={t("pro.dd.trendSteady")} daylight={dayl(storm.series.length)} values={storm.series.length ? storm.series : [0, 0]} color={storm.color} height={48} interactive ariaLabel={t("pro.sec.storm")} times={hourLabels} zeroBaseline grow bands={STORM_BANDS} className="mt-2" formatValue={(n) => `${fmtNum(Math.round(n), tag)} J/kg`} />
-          <PeakNote label={t("pro.sec.storm")} values={storm.series} times={hourLabels} peakWord={t("chart.peak")} format={(n) => `${fmtNum(Math.round(n), tag)} J/kg`} />
+          <PeakNote lang={tag} label={t("pro.sec.storm")} values={storm.series} times={hourLabels} peakWord={t("chart.peak")} format={(n) => `${fmtNum(Math.round(n), tag)} J/kg`} />
           <div className="mt-auto grid grid-cols-2 gap-2 pt-2 text-center text-xs text-ink-dim">
             <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtNum(Math.round(storm.peakProb), tag)}%</div>{t("pro.storm.rainChance")}</div>
             <div><div className="whitespace-nowrap font-semibold text-ink-soft tnum">{fmtSpeed(storm.maxGust, units, tag)} {spd}</div>{t("pro.storm.maxGust")}</div>
@@ -786,7 +787,7 @@ export function ProBoard() {
                 approaches the zero baseline the air saturates and fog forms. */}
             <div className="flex min-h-0 min-w-0 flex-1 flex-col justify-center">
               <Sparkline restLabel={t("pro.dd.trendSteady")} daylight={dayl(fog.series.length)} values={fog.series.length ? fog.series : [0, 0]} color={fog.color} height={56} interactive ariaLabel={t("pro.sec.fog")} times={hourLabels} zeroBaseline grow dot={false} live={false} formatValue={(n) => `${fmtNum(n, tag, { maximumFractionDigits: 1 })}°`} />
-              <PeakNote label={t("pro.sec.fog")} values={fog.series} times={hourLabels} peakWord={t("chart.low")} format={(n) => `${fmtNum(n, tag, { maximumFractionDigits: 1 })}°`} mode="min" />
+              <PeakNote lang={tag} label={t("pro.sec.fog")} values={fog.series} times={hourLabels} peakWord={t("chart.low")} format={(n) => `${fmtNum(n, tag, { maximumFractionDigits: 1 })}°`} mode="min" />
             </div>
           </div>
         </GlassCard>
@@ -846,7 +847,7 @@ export function ProBoard() {
           {garden.soilAvailable && (
             <div className="flex min-h-0 flex-1 flex-col">
               <Sparkline restLabel={t("pro.dd.trendSteady")} daylight={dayl(garden.soilMoistureSeries.length)} values={garden.soilMoistureSeries.length ? garden.soilMoistureSeries : [0, 0]} color={garden.soilMoistureColor} height={40} interactive ariaLabel={t("pro.garden.soilMoisture")} times={hourLabels} zeroBaseline grow band={{ from: 15, to: 35, color: BAND.good }} className="mt-3" formatValue={(n) => fmtPercent(Math.round(n), tag)} />
-              <PeakNote label={t("pro.garden.soilMoisture")} values={garden.soilMoistureSeries} times={hourLabels} peakWord={t("chart.low")} format={(n) => fmtPercent(Math.round(n), tag)} mode="min" />
+              <PeakNote lang={tag} label={t("pro.garden.soilMoisture")} values={garden.soilMoistureSeries} times={hourLabels} peakWord={t("chart.low")} format={(n) => fmtPercent(Math.round(n), tag)} mode="min" />
             </div>
           )}
         </GlassCard>
@@ -883,7 +884,7 @@ export function ProBoard() {
               (bleibt das Spritzfenster trocken?). Sechs Stunden waren dafuer zu kurz; in einer
               trockenen Nacht war die Reihe sechs Mal null. */}
           <Sparkline restLabel={t("pro.dd.trendSteady")} daylight={dayl(agri.rainSeries.length)} values={agri.rainSeries.length ? agri.rainSeries : [0, 0]} color={BRAND} height={36} interactive ariaLabel={t("pro.sec.agri")} times={hourLabels} zeroBaseline grow dot={false} live={false} className="mt-3" formatValue={(n) => `${fmtNum(n, tag, { maximumFractionDigits: 1 })} mm`} />
-          <PeakNote label={t("pro.sec.agri")} values={agri.rainSeries} times={hourLabels} peakWord={t("chart.peak")} format={(n) => `${fmtNum(n, tag, { maximumFractionDigits: 1 })} mm`} />
+          <PeakNote lang={tag} label={t("pro.sec.agri")} values={agri.rainSeries} times={hourLabels} peakWord={t("chart.peak")} format={(n) => `${fmtNum(n, tag, { maximumFractionDigits: 1 })} mm`} />
         </GlassCard>
       </motion.div>
 
@@ -910,7 +911,7 @@ export function ProBoard() {
             </div>
           </div>
           <Sparkline restLabel={t("pro.dd.trendSteady")} daylight={dayl(vpd.series.length)} values={vpd.series.length ? vpd.series : [0, 0]} color={vpd.color} height={44} interactive ariaLabel={t("pro.sec.vpd")} times={hourLabels} zeroBaseline grow band={{ from: 0.8, to: 1.2, color: BAND.good }} className="mt-2" formatValue={(n) => `${fmtNum(n, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} kPa`} />
-          <PeakNote label={t("pro.sec.vpd")} values={vpd.series} times={hourLabels} peakWord={t("chart.peak")} format={(n) => `${fmtNum(n, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} kPa`} />
+          <PeakNote lang={tag} label={t("pro.sec.vpd")} values={vpd.series} times={hourLabels} peakWord={t("chart.peak")} format={(n) => `${fmtNum(n, tag, { maximumFractionDigits: 1, minimumFractionDigits: 1 })} kPa`} />
         </GlassCard>
       </motion.div>
 
@@ -945,7 +946,7 @@ export function ProBoard() {
             </div>
           </div>
           <Sparkline restLabel={t("pro.dd.trendSteady")} daylight={dayl(uv.series.length)} values={uv.series.length ? uv.series : [0, 0]} color={uv.color} height={44} interactive ariaLabel={t("pro.sec.uv")} times={hourLabels} zeroBaseline grow bands={UV_BANDS_CHART} className="mt-2" formatValue={(n) => `UV ${fmtNum(Math.round(n), tag)}`} />
-          <PeakNote label={t("pro.sec.uv")} values={uv.series} times={hourLabels} peakWord={t("chart.peak")} format={(n) => `UV ${fmtNum(Math.round(n), tag)}`} />
+          <PeakNote lang={tag} label={t("pro.sec.uv")} values={uv.series} times={hourLabels} peakWord={t("chart.peak")} format={(n) => `UV ${fmtNum(Math.round(n), tag)}`} />
           <div className="mt-auto pt-2">
             <span
               className="rounded-full px-3 py-1 text-xs font-medium"
@@ -1089,6 +1090,7 @@ function PeakNote({
   times,
   format,
   peakWord,
+  lang,
   mode = "max",
 }: {
   label: string;
@@ -1096,12 +1098,13 @@ function PeakNote({
   times: string[];
   format: (v: number) => string;
   peakWord: string;
+  lang: string;
   mode?: "max" | "min";
 }) {
   if (values.length < 2 || times.length === 0) return null;
   const i = values.reduce((best, v, j, a) => ((mode === "min" ? v < a[best] : v > a[best]) ? j : best), 0);
   if (times[i] == null) return null;
-  return <p className="sr-only">{`${label}: ${peakWord} ${format(values[i])} ${times[i]}`}</p>;
+  return <p className="sr-only">{`${label}${labelSep(lang)}${peakWord} ${format(values[i])} ${times[i]}`}</p>;
 }
 
 /**

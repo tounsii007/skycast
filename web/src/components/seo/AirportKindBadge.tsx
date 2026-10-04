@@ -1,4 +1,5 @@
 import type { AirportKind } from "@/lib/seo/airports";
+import { labelSep } from "@/lib/i18n-punctuation";
 
 /** What the place actually is, said once, under the heading.
  *
@@ -16,12 +17,13 @@ const TONE: Record<AirportKind, string> = {
   closed: "border-line bg-surface-2 text-ink-dim",
 };
 
-export function AirportKindBadge({ kind, label, note, officialName, officialLabel }: {
+export function AirportKindBadge({ kind, label, note, officialName, officialLabel, lang }: {
   kind: AirportKind;
   label: string;
   note: string;
   officialName?: string;
   officialLabel: string;
+  lang: string;
 }) {
   return (
     <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
@@ -31,7 +33,7 @@ export function AirportKindBadge({ kind, label, note, officialName, officialLabe
       {note ? <span className="text-ink-dim">{note}</span> : null}
       {officialName ? (
         <span className="text-ink-dim">
-          {officialLabel}: {officialName}
+          {officialLabel}{labelSep(lang)}{officialName}
         </span>
       ) : null}
     </div>

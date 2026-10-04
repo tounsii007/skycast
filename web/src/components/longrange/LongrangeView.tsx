@@ -7,7 +7,7 @@ import { area as d3area, curveMonotoneX, line as d3line } from "d3-shape";
 import { Droplet, Layers, Sparkles } from "lucide-react";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
-import { numRange, wideRange } from "@/lib/i18n-punctuation";
+import { numRange, wideRange, labelSep } from "@/lib/i18n-punctuation";
 import { useLongrange } from "@/lib/hooks";
 import { confidenceBand, trendWord, trimToSentence, WET_DAY_MM, type ConeDay, type Longrange, type LrDay } from "@/lib/longrange";
 import { countAtLeast, dryRuns, longestRun, planableDays, temperaturePhases, wetRuns, type Phase, type Run } from "@/lib/longrange-phases";
@@ -222,7 +222,7 @@ function PhaseStrip({ days, t, tag }: { days: LrDay[]; t: T; tag: string }) {
         {wet && runChip(wet, true)}
         {dry && runChip(dry, false)}
       </div>
-      <p className="sr-only">{`${t("lr.phases")}: ${spoken}`}</p>
+      <p className="sr-only">{`${t("lr.phases")}${labelSep(tag)}${spoken}`}</p>
     </div>
   );
 }
@@ -437,7 +437,7 @@ function Spine({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "imperi
       <ul className="sr-only">
         {days.map((d) => (
           <li key={d.date}>
-            {`${fmtWd(d.date)} ${fmtDay(d.date)}: ${numRange(fmtTemp(d.tmin, units, true, tag), fmtTemp(d.tmax, units, true, tag), tag)}, ${localizedCondition(d.weatherCode, tag)}, ${t("lr.precipProb")} ${fmtNum(Math.round(d.precipProb), tag)} %`}
+            {`${fmtWd(d.date)} ${fmtDay(d.date)}${labelSep(tag)}${numRange(fmtTemp(d.tmin, units, true, tag), fmtTemp(d.tmax, units, true, tag), tag)}, ${localizedCondition(d.weatherCode, tag)}, ${t("lr.precipProb")} ${fmtNum(Math.round(d.precipProb), tag)} %`}
           </li>
         ))}
       </ul>
@@ -500,7 +500,7 @@ function ConfidenceCone({ lr, units, t, tag }: { lr: Longrange; units: "metric" 
   const planIdx = planable > 0 && planable < N ? planable - 1 : null;
   const last = cone[N - 1];
   const ariaLabel =
-    `${t("lr.cone")}: ${t("lr.likely")} ${n0(conv(cone[0].p50), tag)}° → ${n0(conv(last.p50), tag)}°, ` +
+    `${t("lr.cone")}${labelSep(tag)}${t("lr.likely")} ${n0(conv(cone[0].p50), tag)}° → ${n0(conv(last.p50), tag)}°, ` +
     `${t("lr.range80")} ${numRange(n0(conv(last.p10), tag), n0(conv(last.p90), tag), tag)}°, ⌀ ${t("lr.spread")} ${n0(lr.meanSpreadK, tag)} K`;
 
   // Week-by-week read-out of the cone: the real numbers behind the shape.
@@ -639,7 +639,7 @@ function ConfidenceCone({ lr, units, t, tag }: { lr: Longrange; units: "metric" 
                       content={{
                         label: fmtDay(c.date),
                         value: `${n0(conv(c.p50), tag)}°`,
-                        sub: `${t("lr.range80")}: ${numRange(n0(conv(c.p10), tag), n0(conv(c.p90), tag), tag)}°`,
+                        sub: `${t("lr.range80")}${labelSep(tag)}${numRange(n0(conv(c.p10), tag), n0(conv(c.p90), tag), tag)}°`,
                         delta: hover > 0 ? `${dd >= 0 ? "+" : ""}${n0(dd, tag)}° ${t("lr.vsDay")} ${fmtDay(cone[0].date)}` : undefined,
                         deltaColor: dd >= 0 ? tempColor(28) : tempColor(0),
                         accent: tempColor(c.p50),
@@ -692,7 +692,7 @@ function ConfidenceCone({ lr, units, t, tag }: { lr: Longrange; units: "metric" 
       <ul className="sr-only">
         {weeks.map((w) => (
           <li key={`spoken-${w.from}`}>
-            {`${wideRange(fmtDay(w.from), fmtDay(w.to), tag)}: ${t("lr.likely")} ${fmtTemp(w.med, units, true, tag)}, ${t("lr.range80")} ${numRange(fmtTemp(w.lo, units, true, tag), fmtTemp(w.hi, units, true, tag), tag)}, ${t("lr.spread")} ${n0(w.spread, tag)} K`}
+            {`${wideRange(fmtDay(w.from), fmtDay(w.to), tag)}${labelSep(tag)}${t("lr.likely")} ${fmtTemp(w.med, units, true, tag)}, ${t("lr.range80")} ${numRange(fmtTemp(w.lo, units, true, tag), fmtTemp(w.hi, units, true, tag), tag)}, ${t("lr.spread")} ${n0(w.spread, tag)} K`}
           </li>
         ))}
       </ul>
@@ -754,7 +754,7 @@ function PrecipProb({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "i
       {/* Das Balkenfeld traegt nur ein aria-label. Was man daraus liest - wo die Spitze liegt
           und an wie vielen Tagen es ueberhaupt nass werden kann -, steht hier als Satz. */}
       <p className="sr-only">
-        {`${t("lr.precipProb")}: ${t("chart.peak")} ${n0(peak, tag)} % ${times[peakIdx] ?? ""} · ≥ 50 %: ${fmtNum(countAtLeast(lr.precipProb, 50), tag)} / ${fmtNum(lr.precipProb.length, tag)}`}
+        {`${t("lr.precipProb")}${labelSep(tag)}${t("chart.peak")} ${n0(peak, tag)} % ${times[peakIdx] ?? ""} · ≥ 50 %${labelSep(tag)}${fmtNum(countAtLeast(lr.precipProb, 50), tag)} / ${fmtNum(lr.precipProb.length, tag)}`}
       </p>
       <div className="relative mt-3">
         <BarSeries
