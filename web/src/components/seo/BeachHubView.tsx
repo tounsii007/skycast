@@ -20,7 +20,7 @@ import { LetterBar } from "@/components/ui/LetterBar";
 import { SearchField } from "@/components/ui/SearchField";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { localizedBeachName } from "@/lib/seo/beach-names-l10n";
-import { hubStrings } from "@/lib/seo/hub-i18n";
+import { beachCountLabel, hubStrings } from "@/lib/seo/hub-i18n";
 import { indexBucket, indexLetters } from "@/lib/letter-index";
 import { HubNearby } from "@/components/seo/HubNearby";
 import { seoDict, isRtlLang, SEO_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
@@ -226,9 +226,14 @@ export function BeachHubView({ lang, places, live }: { lang: string; places: Pla
                   <Flag code={g.cc} className="size-4 shrink-0 rounded-[3px]" />
                   <span suppressHydrationWarning className="hyphens-auto text-sm font-semibold leading-snug text-ink">{g.country}</span>
                 </h3>
+                {/* DIE ZAHL BRAUCHT EINEN GEGENSTAND. Hier stand ein Wellensymbol und „25", sonst
+                    nichts; das Symbol ist `aria-hidden`, wie es sich gehoert, und damit las ein
+                    Screenreader „Ägypten 25" (SC 1.3.1). Das Wort kommt aus der Zeile, die auf
+                    derselben Seite schon steht — siehe `beachCountLabel`, keine neue Uebersetzung. */}
                 <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-veil px-2 py-0.5 text-[11px] font-semibold tabular-nums text-ink-dim">
                   <SpriteIcon id={WAVES_ID} className="size-3" />
-                  {g.items.length}
+                  <span aria-hidden="true">{g.items.length}</span>
+                  <span className="sr-only">{beachCountLabel(loc, g.items.length)}</span>
                 </span>
               </div>
 

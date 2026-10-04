@@ -425,3 +425,25 @@ export function hubStrings(lang: string) {
     return maybeClampTitle(key, s, entityOf(vars));
   };
 }
+
+/**
+ * „25 Straende" in der Seitensprache — die ZAHL ALLEIN hat keinen Gegenstand.
+ *
+ * Befund vom 04.10.2026 auf /de/beach-weather: jede der 178 Laenderkarten traegt oben rechts
+ * ein Wellensymbol und eine Zahl, sonst nichts. Ein Screenreader liest dort „Ägypten 25" — 25
+ * was? Das Symbol ist `aria-hidden`, wie es sich fuer ein Symbol gehoert, und damit ist die
+ * Zahl nackt (SC 1.3.1: was das Bild sagt, muss auch im Text stehen).
+ *
+ * KEINE NEUE UEBERSETZUNG. Dieselbe Seite schreibt zwei Bildschirme weiter oben
+ * `beach.countCountries` — „{countries} Länder · {beaches} Strände" —, und in allen 34
+ * Sprachen trennt derselbe Mittelpunkt zwei fuer sich stehende Haelften: „الشواطئ: {beaches}",
+ * „pláže: {beaches}", 「{beaches}ビーチ」, „{beaches} 个海滩". Also wird die Haelfte mit
+ * `{beaches}` genommen statt ein 35. Wort erfunden. `hub-i18n.beach-count.test.ts` prueft
+ * Sprache fuer Sprache, dass die Teilung genau eine solche Haelfte ergibt.
+ */
+export function beachCountLabel(lang: string, n: number): string {
+  const raw = hubStrings(lang)("beach.countCountries");
+  const half = raw.split("·").map((s) => s.trim()).find((s) => s.includes("{beaches}"));
+  // Ohne Mittelpunkt (oder ohne Platzhalter) lieber die Zahl allein als ein halber Satz.
+  return half ? half.split("{beaches}").join(String(n)) : String(n);
+}
