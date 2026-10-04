@@ -5,6 +5,7 @@
 // agreement, and a per-day confidence table. All copy localized.
 import { ViewTitle } from "@/components/shell/ViewTitle";
 import { dtf } from "@/lib/intl-cache";
+import { weekdayShortInPhrase } from "@/lib/weekday-in-phrase";
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
@@ -53,7 +54,11 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
   const n = (v: number | null, digits = 0) => (v == null ? "—" : fmtNum(v, bcp, { maximumFractionDigits: digits }));
   const deg = (v: number | null) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 0 })}°`);
   const pctOf = (v: number | null) => (v == null ? "—" : `${Math.round(v * 100)}%`);
-  const wd = (date: string) => dtf(bcp, { weekday: "short" }).format(new Date(`${date}T12:00:00`));
+  // `weekdayShortInPhrase`, nicht `dtf(..., {weekday:"short"})`: der Tag steht hier HINTER
+  // einem Etikett bzw. einer Praeposition, also in Satzstellung. CLDR haelt dafuer eine
+  // eigene Form, und in Lettisch unterscheidet sie sich in der Grossschreibung
+  // („ceturtd." statt „Ceturtd."). Siehe lib/weekday-in-phrase.ts.
+  const wd = (date: string) => weekdayShortInPhrase(new Date(`${date}T12:00:00`), bcp);
 
   const data = await getEnsembleCached(city.lat, city.lon);
   // ONE canonical path per render, built from the RESOLVED place: the breadcrumb leaf, the WebPage

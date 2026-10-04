@@ -7,6 +7,7 @@
 // chrome from surfspot.*. English is canonical; untranslated languages fall back through ps().
 import Link from "next/link";
 import { dtf } from "@/lib/intl-cache";
+import { weekdayShortInPhrase } from "@/lib/weekday-in-phrase";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { nearestNamedPlace } from "@/lib/db/seo";
@@ -209,7 +210,11 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
   // in fuenf Stufen, wie die Schwester-Ansicht es fuer ihre Stundenreihe tut.
   const days = data.days.filter((d) => d.waveMaxM != null);
   const maxWave = Math.max(0.5, ...days.map((d) => d.waveMaxM ?? 0));
-  const wd = (date: string) => dtf(bcp, { weekday: "short" }).format(new Date(`${date}T12:00:00`));
+  // `weekdayShortInPhrase`, nicht `dtf(..., {weekday:"short"})`: der Tag steht hier HINTER
+  // einem Etikett bzw. einer Praeposition, also in Satzstellung. CLDR haelt dafuer eine
+  // eigene Form, und in Lettisch unterscheidet sie sich in der Grossschreibung
+  // („ceturtd." statt „Ceturtd."). Siehe lib/weekday-in-phrase.ts.
+  const wd = (date: string) => weekdayShortInPhrase(new Date(`${date}T12:00:00`), bcp);
   const dayTier = (d: { waveMaxM: number | null; wavePeriodMaxS: number | null }) => surfQuality(d.waveMaxM, d.wavePeriodMaxS)?.tier ?? "flat";
   const dayColor = (d: { waveMaxM: number | null; wavePeriodMaxS: number | null }) => TIER_COLOR[dayTier(d)];
   const outlookCols: ScrubCol[] = days.map((d, i) => ({

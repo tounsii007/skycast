@@ -55,8 +55,18 @@ describe("der Wochentag am Praepositions-Etikett", () => {
     const src = read(file);
     const wd = src.match(/const wd = \([^)]*\) =>[^;]*;/)?.[0];
     expect(wd, `${file}: kein wd-Formatierer gefunden`).toBeTruthy();
-    expect(wd, `${file}: ${wd}`).toContain('weekday: "short"');
-    expect(wd, `${file}: 'long' bricht die Praeposition in cs pl sk sl hr ru uk lv lt`).not.toContain('weekday: "long"');
+    expect(wd, `${file}: 'long' bricht die Praeposition in cs pl sk sl hr ru uk lv lt is`).not.toContain('weekday: "long"');
+    // Seit v1.37.39 geht die Abkuerzung durch `weekdayShortInPhrase` — der Helfer liefert die
+    // SATZ-Schreibung (fuer Lettisch klein). Der Waechter nimmt beide Wege, prueft aber beim
+    // Helfer, dass DORT die Kurzform festgenagelt ist. Sonst waere die Ratsche umgangen,
+    // indem man den Formatierer eine Datei weiter verschiebt.
+    if (wd!.includes("weekdayShortInPhrase")) {
+      const helper = readFileSync(join(process.cwd(), "src", "lib", "weekday-in-phrase.ts"), "utf8");
+      expect(helper, "weekday-in-phrase.ts: keine Kurzform").toContain('weekday: "short"');
+      expect(helper, "weekday-in-phrase.ts: 'long' hat dort nichts zu suchen").not.toContain('weekday: "long"');
+    } else {
+      expect(wd, `${file}: ${wd}`).toContain('weekday: "short"');
+    }
   });
 
   it("die Sonde laesst sich nicht von einem umbenannten Formatierer taeuschen", () => {
