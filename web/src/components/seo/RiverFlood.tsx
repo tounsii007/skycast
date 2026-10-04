@@ -170,10 +170,18 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
         const hi = pastVals.reduce((a, b) => (b.discharge > a.discharge ? b : a));
         const first = pastVals[0];
         const last = pastVals[pastVals.length - 1];
+        // Alle VIER Satzteile nehmen dieselbe Fuge. Die beiden mittleren hatten ein blankes
+        // Leerzeichen, also rendert Franzoesisch — wo `labelSep` das geschuetzte Leerzeichen
+        // plus Doppelpunkt setzt — eine Haelfte des Satzes nach der Doppelpunktregel und die
+        // andere ganz ohne: „lundi : 120 m³/s. Valeur la plus basse 95 m³/s (mardi)."
+        // Ein Etikett, das unmittelbar an eine Zahl stoesst, liest in allen romanischen
+        // Sprachen wie ein verschluckter Doppelpunkt; im Ungarischen fehlt der Nullkopula
+        // das Bindeglied. Von zwei Gegenlesern unabhaengig gemeldet (fr, hu), beide mit
+        // derselben Abhilfe. Die Etiketten selbst sind richtig — der Befund lag im Code.
         return [
           `${dayLabel(first.date)}${labelSep(bcp)}${dnum(first.discharge, bcp)} ${data.units}`,
-          `${h("lowest")} ${dnum(lo.discharge, bcp)} ${data.units} (${dayLabel(lo.date)})`,
-          `${h("highest")} ${dnum(hi.discharge, bcp)} ${data.units} (${dayLabel(hi.date)})`,
+          `${h("lowest")}${labelSep(bcp)}${dnum(lo.discharge, bcp)} ${data.units} (${dayLabel(lo.date)})`,
+          `${h("highest")}${labelSep(bcp)}${dnum(hi.discharge, bcp)} ${data.units} (${dayLabel(hi.date)})`,
           `${dayLabel(last.date)}${labelSep(bcp)}${dnum(last.discharge, bcp)} ${data.units}`,
         ].join(". ");
       })()
