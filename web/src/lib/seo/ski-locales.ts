@@ -2,9 +2,9 @@
 // EN + DE live inline in the sibling *-i18n.ts as the hand-authored source.
 export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   "ar": {
-    "snowBand.powder": "يوم بودرة",
+    "snowBand.powder": "يوم ثلج مسحوق",
     "snowBand.fresh": "طبقة جديدة",
-    "snowBand.dusting": "رذاذ خفيف",
+    "snowBand.dusting": "ثلج خفيف",
     "snowBand.none": "لا ثلج",
     "blurbLead": "{name} مشهورة بـ {blurb}.",
     "season": "موسم التزلج في {name} عادةً: {from}–{to}.",
@@ -88,7 +88,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   },
   "bg": {
     "snowBand.powder": "Пухкав сняг",
-    "snowBand.fresh": "Пресен слой",
+    "snowBand.fresh": "Пресен сняг",
     "snowBand.dusting": "Лек снеговалеж",
     "snowBand.none": "Без сняг",
     "blurbLead": "Курортът {name} е известен с {blurb}.",
@@ -257,7 +257,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "wind": "Vent",
   },
   "cs": {
-    "snowBand.powder": "Prašanový den",
+    "snowBand.powder": "Hluboký prašan",
     "snowBand.fresh": "Čerstvá vrstva",
     "snowBand.dusting": "Poprašek",
     "snowBand.none": "Bez sněhu",
@@ -428,7 +428,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   },
   "el": {
     "snowBand.powder": "Μέρα με πούδρα",
-    "snowBand.fresh": "Φρέσκο στρώμα",
+    "snowBand.fresh": "Φρέσκο χιόνι",
     "snowBand.dusting": "Ελαφρύ χιόνι",
     "snowBand.none": "Χωρίς χιόνι",
     "blurbLead": "Το χιονοδρομικό {name} φημίζεται για {blurb}.",
@@ -597,7 +597,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "wind": "Viento",
   },
   "et": {
-    "snowBand.powder": "Pulbrilume päev",
+    "snowBand.powder": "Kohev lumi",
     "snowBand.fresh": "Värske kiht",
     "snowBand.dusting": "Kerge lumi",
     "snowBand.none": "Lumeta",
@@ -767,8 +767,8 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "wind": "باد",
   },
   "fi": {
-    "snowBand.powder": "Puuterilumipäivä",
-    "snowBand.fresh": "Tuore kerros",
+    "snowBand.powder": "Puuterilumi",
+    "snowBand.fresh": "Tuore lumikerros",
     "snowBand.dusting": "Kevyt lumisade",
     "snowBand.none": "Ei lunta",
     "blurbLead": "{name} on tunnettu hiihtokohde – {blurb}.",
@@ -937,7 +937,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "wind": "Vent",
   },
   "hr": {
-    "snowBand.powder": "Dan praška",
+    "snowBand.powder": "Duboki snijeg",
     "snowBand.fresh": "Svježi sloj",
     "snowBand.dusting": "Lagani snijeg",
     "snowBand.none": "Bez snijega",
@@ -1022,7 +1022,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "wind": "Vjetar",
   },
   "hu": {
-    "snowBand.powder": "Porhós nap",
+    "snowBand.powder": "Porhó",
     "snowBand.fresh": "Friss réteg",
     "snowBand.dusting": "Hólepel",
     "snowBand.none": "Nincs hó",
@@ -1279,7 +1279,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   "ja": {
     "snowBand.powder": "パウダーデー",
     "snowBand.fresh": "新雪あり",
-    "snowBand.dusting": "うっすら",
+    "snowBand.dusting": "うっすら積雪",
     "snowBand.none": "降雪なし",
     "blurbLead": "{name}は{blurb}で知られています。",
     "season": "{name}のスキーシーズンは通常{from}から{to}です。",
@@ -1364,7 +1364,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   "ko": {
     "snowBand.powder": "파우더 데이",
     "snowBand.fresh": "신설",
-    "snowBand.dusting": "살짝",
+    "snowBand.dusting": "살짝 쌓임",
     "snowBand.none": "눈 없음",
     "blurbLead": "{name} 지역이 유명한 이유는 {blurb}입니다.",
     "season": "{name}의 스키 시즌은 보통 {from}부터 {to}까지입니다.",
@@ -1447,7 +1447,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "wind": "바람",
   },
   "lt": {
-    "snowBand.powder": "Puraus sniego diena",
+    "snowBand.powder": "Purus sniegas",
     "snowBand.fresh": "Šviežias sluoksnis",
     "snowBand.dusting": "Lengvas sniegas",
     "snowBand.none": "Sniego nėra",
@@ -1532,7 +1532,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "wind": "Vėjas",
   },
   "lv": {
-    "snowBand.powder": "Pūkaina sniega diena",
+    "snowBand.powder": "Irdens sniegs",
     "snowBand.fresh": "Svaiga kārta",
     "snowBand.dusting": "Viegls sniegs",
     "snowBand.none": "Nav sniega",
@@ -1787,7 +1787,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "wind": "Wind",
   },
   "pl": {
-    "snowBand.powder": "Dzień puchu",
+    "snowBand.powder": "Głęboki puch",
     "snowBand.fresh": "Świeża warstwa",
     "snowBand.dusting": "Lekki opad",
     "snowBand.none": "Bez śniegu",
@@ -2043,7 +2043,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   },
   "ru": {
     "snowBand.powder": "День пухляка",
-    "snowBand.fresh": "Свежий слой",
+    "snowBand.fresh": "Свежий снег",
     "snowBand.dusting": "Небольшой снег",
     "snowBand.none": "Снега нет",
     "blurbLead": "Курорт {name}: {blurb}.",
@@ -2127,7 +2127,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "wind": "Ветер",
   },
   "sk": {
-    "snowBand.powder": "Prašanový deň",
+    "snowBand.powder": "Hlboký prašan",
     "snowBand.fresh": "Čerstvá vrstva",
     "snowBand.dusting": "Poprašok",
     "snowBand.none": "Bez snehu",
@@ -2212,9 +2212,9 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "wind": "Vietor",
   },
   "sl": {
-    "snowBand.powder": "Dan s puhastim snegom",
+    "snowBand.powder": "Globok pršič",
     "snowBand.fresh": "Svež sloj",
-    "snowBand.dusting": "Rahel sneg",
+    "snowBand.dusting": "Poprh",
     "snowBand.none": "Brez snega",
     "blurbLead": "Smučišče {name} je znano po {blurb}.",
     "season": "Smučarska sezona na smučišču {name} običajno traja: {from}–{to}.",
@@ -2382,7 +2382,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "wind": "Vind",
   },
   "tr": {
-    "snowBand.powder": "Pudra günü",
+    "snowBand.powder": "Toz kar",
     "snowBand.fresh": "Taze kar",
     "snowBand.dusting": "Hafif kar",
     "snowBand.none": "Kar yok",
@@ -2468,7 +2468,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   },
   "uk": {
     "snowBand.powder": "День пухкого снігу",
-    "snowBand.fresh": "Свіжий шар",
+    "snowBand.fresh": "Свіжий сніг",
     "snowBand.dusting": "Легкий сніг",
     "snowBand.none": "Снігу немає",
     "blurbLead": "Курорт {name}: {blurb}.",
