@@ -577,7 +577,7 @@ export async function WeatherNewsView({ slug, lang }: { slug: string; lang: Page
         <h2 id="weather-news-view-more" className="text-sm font-semibold text-ink">{p("news.more")}</h2>
         <div className="mt-3 flex flex-wrap gap-2 suggest-row">
           {moreLinks.map((l) => (
-            <Link key={l.slug} href={`${prefix}/weather-news/${l.slug}`} className="chip">{l.label}</Link>
+            <Link key={l.slug} href={`${l.en ? "" : prefix}/weather-news/${l.slug}`} className="chip">{l.label}</Link>
           ))}
         </div>
       </section>
@@ -591,17 +591,28 @@ function buildMoreLinks(
   slug: string,
   bl: BundeslandTopic | undefined,
   lang: PageLang,
-): Array<{ slug: string; label: string }> {
+): Array<{ slug: string; label: string; en?: boolean }> {
   const p = (k: string) => ps(lang, k);
   const nationalLabel = (tp: NewsTopic) => p(`${TOPIC_KEY[tp]}.label`);
-  const links: Array<{ slug: string; label: string }> = [];
+  // EIN VERWEIS, DEN DIE SEITE SOFORT WIEDER ABGIBT.
+  //
+  // 110 der 432 Bundesland-Themen tragen fuer 26 Sprachen gar keine eigene Fassung;
+  // `bundeslandCopy` faellt dann auf das Englische zurueck. Das Sprachtor behandelt das richtig —
+  // /ja/weather-news/heatwave-bayern kanonisiert auf die englische Adresse (an der Produktion
+  // geprueft). Der Chip bewarb aber trotzdem die /ja/-Adresse, und zwar mit englischem Etikett:
+  // eine japanische Seite verwies auf eine japanische URL, die sich selbst wieder abgibt, unter
+  // dem Namen „Heatwave in Bavaria". Traegt das Thema in dieser Sprache nichts, zeigt der Verweis
+  // jetzt dorthin, wo der Text steht — auf die englische Adresse. Etikett und Ziel sagen damit
+  // dasselbe, und kein /<lang>/-Pfad wird beworben, den der Canonical gleich darauf verwirft.
+  const blLink = (t: BundeslandTopic) => ({ slug: t.slug, label: bundeslandCopy(t, lang).label, en: !bundeslandHasLocale(t, lang) });
+  const links: Array<{ slug: string; label: string; en?: boolean }> = [];
   if (bl) {
     // Region page → national counterpart (if any), same-country same-kind siblings, own metric twin.
     const nat = nationalCounterpart(bl);
     if (nat) links.push({ slug: nat, label: nationalLabel(nat as NewsTopic) });
-    for (const s of siblingBundesland(bl)) links.push({ slug: s.slug, label: bundeslandCopy(s, lang).label });
+    for (const s of siblingBundesland(bl)) links.push(blLink(s));
     const twin = getBundeslandTopic(`${bl.kind === "storm" ? "heatwave" : "storm"}-${bl.slug.replace(/^(storm|heatwave)-/, "")}`);
-    if (twin) links.push({ slug: twin.slug, label: bundeslandCopy(twin, lang).label });
+    if (twin) links.push(blLink(twin));
     return links;
   }
   // National topic → the other national topics, plus the matching-kind Bundesland pages (storm-germany
@@ -612,7 +623,7 @@ function buildMoreLinks(
     // Only the German regions roll up under the German/Europe national topics (Dutch provinces form
     // their own cluster, reached via the sitemap + their intra-province sibling links).
     for (const t of BUNDESLAND_TOPICS.filter((t) => t.kind === kind && bundeslandCountry(t) === "DE")) {
-      links.push({ slug: t.slug, label: bundeslandCopy(t, lang).label });
+      links.push(blLink(t));
     }
   }
   return links;
