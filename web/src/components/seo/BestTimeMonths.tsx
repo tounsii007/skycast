@@ -12,6 +12,7 @@
 import { Droplet, Droplets, Minus, Sparkles, Sun, Umbrella, Wind } from "lucide-react";
 import { ACCENTS, tint } from "@/lib/colors";
 import { hotStyle } from "@/lib/hot";
+import { labelSep } from "@/lib/i18n-punctuation";
 
 export interface MonthRow {
   m: number;
@@ -195,11 +196,14 @@ function TempRange({ r, min, max, f }: { r: MonthRow; min: number; max: number; 
 /** One cell that is a pill on mobile and a right-aligned table cell from `xl` up. */
 // dir="ltr" on every value: "43 mm", "23 km/h", "8,1 h" are LTR runs, and inside an RTL page (ar, fa)
 // the bidi algorithm otherwise renders them unit-first — "mm 43" — as measured on /ar on 13.09.2026.
-function Metric({ icon, label, value, sub, compact }: { icon: React.ReactNode; label: string; value: string; sub?: string; compact?: string }) {
+function Metric({ icon, label, value, sub, compact, lang }: { icon: React.ReactNode; label: string; value: string; sub?: string; compact?: string; lang: string }) {
   return (
     <span className="inline-flex items-center gap-1 rounded-full bg-veil-strong px-2 py-0.5 text-[11px] text-ink-soft tnum xl:flex xl:flex-col xl:items-end xl:gap-0 xl:rounded-none xl:bg-transparent xl:p-0 xl:text-xs">
       <span className="xl:hidden" aria-hidden="true">{icon}</span>
-      <span className="sr-only">{label}: </span>
+      {/* labelSep, not a hardcoded ": " — French sets a narrow no-break space before the colon,
+          and this label is the ONLY thing a screen reader gets for the pill (the icon is
+          decorative). The visible text of the app went through labelSep; this did not. */}
+      <span className="sr-only">{label}{labelSep(lang)}</span>
       {compact != null ? (
         <>
           <span dir="ltr" className="font-medium text-ink-soft xl:hidden">{compact}</span>
@@ -291,17 +295,18 @@ export function MonthTable({ rows, labels, lang }: { rows: MonthRow[]; labels: M
                 </span>
               </span>
               <div className="col-span-3 flex flex-wrap gap-1.5 xl:contents">
-                <Metric icon={<Droplets className="size-3 text-cold" />} label={labels.rain} value={nn(r.rain) ? `${f.int(r.rain)} mm` : "—"} />
+                <Metric lang={lang} icon={<Droplets className="size-3 text-cold" />} label={labels.rain} value={nn(r.rain) ? `${f.int(r.rain)} mm` : "—"} />
                 <Metric
+                  lang={lang}
                   icon={<Umbrella className="size-3" style={{ color: ACCENTS.info }} />}
                   label={labels.wetDays}
                   value={nn(r.wetDays) ? f.int(r.wetDays) : "—"}
                   sub={chance != null ? f.pct(chance) : undefined}
                   compact={chance != null ? f.pct(chance) : undefined}
                 />
-                {hasTravel && <Metric icon={<Wind className="size-3 text-ink-dim" />} label={labels.wind} value={nn(r.wind) ? `${f.int(r.wind)} km/h` : "—"} />}
-                {hasTravel && <Metric icon={<Sun className="size-3" style={{ color: ACCENTS.mod }} />} label={labels.sun} value={nn(r.sun) ? `${f.one(r.sun)} h` : "—"} />}
-                {hasTravel && <Metric icon={<Droplet className="size-3 text-ink-dim" />} label={labels.humidity} value={nn(r.humidity) ? f.pct(r.humidity / 100) : "—"} />}
+                {hasTravel && <Metric lang={lang} icon={<Wind className="size-3 text-ink-dim" />} label={labels.wind} value={nn(r.wind) ? `${f.int(r.wind)} km/h` : "—"} />}
+                {hasTravel && <Metric lang={lang} icon={<Sun className="size-3" style={{ color: ACCENTS.mod }} />} label={labels.sun} value={nn(r.sun) ? `${f.one(r.sun)} h` : "—"} />}
+                {hasTravel && <Metric lang={lang} icon={<Droplet className="size-3 text-ink-dim" />} label={labels.humidity} value={nn(r.humidity) ? f.pct(r.humidity / 100) : "—"} />}
               </div>
             </li>
           );
