@@ -29,12 +29,18 @@ const CONTINENT_KEY: Record<string, string> = {
 // Defined at module scope rather than inside the hub. A component created during render is a fresh
 // type on every pass, so React tears the subtree down and rebuilds it instead of updating in place.
 // The peak chips themselves live in PeakChipList (compact rows instead of ~1.800 element trees).
-function SectionHead({ title, note }: { title: string; note?: string }) {
+function SectionHead({ id, title, note }: { id: string; title: string; note?: string }) {
   return (
     <>
       {/* Ohne Symbol vor der Ueberschrift, wie jede Karte auf Uebersicht und Wetterseite; das
-          Berg-Symbol steht einmal im Seitenkopf (22.09.2026). */}
-      <h2 className="text-sm font-semibold text-ink">{title}</h2>
+          Berg-Symbol steht einmal im Seitenkopf (22.09.2026).
+
+          Die `id` ist der Name des Abschnitts: ein `<section>` OHNE zugaenglichen Namen ist
+          keine Landmarke, und damit waren die neun Abschnitte dieser Seite — nationale
+          Hoehepunkte, hoechste Gipfel und sieben Kontinente — fuer einen Screenreader kein
+          Geruest, sondern eine Folge von 1.747 Verweisen. Jetzt zeigt jeder Abschnitt auf
+          seine eigene Ueberschrift. */}
+      <h2 id={id} className="text-sm font-semibold text-ink">{title}</h2>
       {note && <p className="mb-3 mt-0.5 text-[12px] text-ink-dim">{note}</p>}
     </>
   );
@@ -112,8 +118,8 @@ export function MountainsHub({ lang, live }: { lang: PageLang; live?: ReactNode 
       />
 
       {/* National highpoints */}
-      <section className="rounded-3xl glass p-5">
-        <SectionHead title={p("hubNational")} note={p("hubNationalNote")} />
+      <section className="rounded-3xl glass p-5" aria-labelledby="hub-national">
+        <SectionHead id="hub-national" title={p("hubNational")} note={p("hubNationalNote")} />
         <PeakChipList
           className="flex flex-wrap gap-2"
           base={path}
@@ -122,8 +128,8 @@ export function MountainsHub({ lang, live }: { lang: PageLang; live?: ReactNode 
       </section>
 
       {/* Highest summits — ranked by elevation with an altitude-tinted bar chart. */}
-      <section className="rounded-3xl glass p-5">
-        <SectionHead title={p("hubHighest")} />
+      <section className="rounded-3xl glass p-5" aria-labelledby="hub-highest">
+        <SectionHead id="hub-highest" title={p("hubHighest")} />
         <ElevationRanking
           ariaLabel={p("hubHighest")}
           max={highest.length ? highest[0].summitM : 1}
@@ -142,8 +148,8 @@ export function MountainsHub({ lang, live }: { lang: PageLang; live?: ReactNode 
 
       {/* By continent */}
       {groups.map((g) => (
-        <section key={g.continent} className="rounded-3xl glass p-5 [content-visibility:auto] [contain-intrinsic-size:auto_244px]">
-          <SectionHead title={p(`continent.${CONTINENT_KEY[g.continent] ?? "europe"}`)} />
+        <section key={g.continent} className="rounded-3xl glass p-5 [content-visibility:auto] [contain-intrinsic-size:auto_244px]" aria-labelledby={`hub-c-${CONTINENT_KEY[g.continent] ?? "europe"}`}>
+          <SectionHead id={`hub-c-${CONTINENT_KEY[g.continent] ?? "europe"}`} title={p(`continent.${CONTINENT_KEY[g.continent] ?? "europe"}`)} />
           <PeakChipList className="mt-3 flex flex-wrap gap-2" base={path} rows={g.peaks.map((mt) => [mt.slug, mt.countryCode, localizedMountainName(mt.slug, mt.name, lang), m(mt.summitM)])} />
         </section>
       ))}

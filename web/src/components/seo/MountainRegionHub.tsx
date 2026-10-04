@@ -196,8 +196,8 @@ export function MountainRegionHub({
       {/* Related mountain hubs — foot-of-page internal linking: neighbouring countries (non-European
           hubs only), European country hubs, and the continent hubs. */}
       {related && (related.neighbors.length > 0 || related.european.length > 0 || related.continents.length > 0) && (
-        <section className="rounded-3xl glass p-5">
-          <h2 className="text-sm font-semibold text-ink">{p("regionExplore")}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="rhub-explore">
+          <h2 id="rhub-explore" className="text-sm font-semibold text-ink">{p("regionExplore")}</h2>
 
           {related.neighbors.length > 0 && (
             <>
