@@ -1,5 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
 import { continentSkiHub, countrySkiHub, skiContinentParams, skiCountryParams } from "./ski-region";
+import { continentHub, countryHub, continentParams, countryParams } from "./mountains-region";
 import type { RelatedHubs } from "./region-related";
 
 /**
@@ -22,6 +23,11 @@ const CASES: Case[] = [
     name: "ski",
     continents: async () => skiContinentParams().map((p) => [p.continent, continentSkiHub(p.continent, "en")!.related]),
     country: async () => countrySkiHub(skiCountryParams()[0].country, "en")!.related,
+  },
+  {
+    name: "mountains",
+    continents: async () => continentParams().map((p) => [p.continent, continentHub(p.continent, "en")!.related]),
+    country: async () => countryHub(countryParams()[0].country, "en")!.related,
   },
 ];
 
