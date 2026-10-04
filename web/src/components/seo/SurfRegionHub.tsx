@@ -94,11 +94,34 @@ export async function SurfRegionHub({
 
       <SurfSpotSearch lang={lang} spots={spotsWithNow} showCountry={showCountry} liveLabel={live.chipLabel} />
 
-      {/* Related surf hubs — foot-of-page internal linking: neighbouring countries (non-European
-          hubs only), European country hubs, and the continent hubs. */}
-      {related && (related.neighbors.length > 0 || related.european.length > 0 || related.continents.length > 0) && (
+      {/* Related surf hubs — foot-of-page internal linking: on a CONTINENT page the country hubs
+          of that continent, on a COUNTRY page its neighbours plus the European country hubs,
+          and in both cases the continent hubs. */}
+      {related && (related.neighbors.length > 0 || related.european.length > 0 || related.sameContinent.length > 0 || related.continents.length > 0) && (
         <section className="rounded-3xl glass p-5">
           <h2 className="text-sm font-semibold text-ink">{p("surfspot.regionExplore")}</h2>
+
+          {/* AUF EINER KONTINENTSEITE DIE LAENDER DIESES KONTINENTS. Derselbe Befund wie auf
+              /de/beach-weather/continent/* (04.10.2026, v1.36.99): `related.european` wird ohne
+              Blick auf den Kontinent gebaut, also standen auf JEDER Kontinentseite dieselben
+              europaeischen Laender — und die Laender-Hubs des eigenen Kontinents bekamen von
+              ihrer eigenen Kontinentseite keinen Link. Das Etikett ist `summit.byCountry` — dieselbe
+              vertikal-neutrale Beschriftung, die hier schon ueber den Kontinenten steht; es stimmt
+              fuer jeden Kontinent und steht in allen 34 Sprachen, waehrend „Surfspots in
+              europaeischen Laendern" auf der Asien-Seite auch mit richtigen Links noch falsch waere. */}
+          {related.sameContinent.length > 0 && (
+            <>
+              <p className="mb-3 mt-2 text-xs font-semibold text-ink-soft">{p("summit.byCountry")}</p>
+              <SuggestRow className="flex flex-wrap gap-2">
+                {related.sameContinent.map((c) => (
+                  <Link key={c.slug} href={`${prefix}${HUB_PATH}/country/${c.slug}`} className="group chip-lead">
+                    <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-white/10"><Flag code={c.cc} /></span>
+                    <span suppressHydrationWarning>{localizedCountry(c.cc, lang, c.name)}</span> <span className="text-ink-dim">{c.count}</span>
+                  </Link>
+                ))}
+              </SuggestRow>
+            </>
+          )}
 
           {related.neighbors.length > 0 && (
             <>
@@ -114,7 +137,10 @@ export async function SurfRegionHub({
             </>
           )}
 
-          {related.european.length > 0 && (
+          {/* Die europaeische Liste bleibt, wo sie hingehoert: auf den LAENDERseiten. Auf einer
+              Kontinentseite steht jetzt die Liste darueber, und beide zugleich waeren auf der
+              Europa-Seite dieselben Laender zweimal. */}
+          {related.sameContinent.length === 0 && related.european.length > 0 && (
             <>
               <p className="mb-3 mt-4 text-xs font-semibold text-ink-soft">{p("surfspot.europeHubs")}</p>
               <SuggestRow className="flex flex-wrap gap-2">
