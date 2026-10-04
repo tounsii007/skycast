@@ -41,7 +41,8 @@ export interface VerdictLabels {
 export interface VerdictFigure {
   key: string;
   icon: ReactNode;
-  text: string;
+  /** A fully localized phrase — a translator's own template, which orders its own number. */
+  text: ReactNode;
 }
 
 const FACTOR_ICON: Record<FactorKey, ReactNode> = {
@@ -129,16 +130,29 @@ export function BestTimeVerdict({
     >
       <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-12 size-52 rounded-full opacity-20 blur-3xl" style={{ background: col }} />
       <span aria-hidden="true" className="pointer-events-none absolute -bottom-16 left-1/4 size-40 rounded-full opacity-[0.08] blur-3xl" style={{ background: col }} />
+      {/* THE DIAL SITS BESIDE THE WINDOW ON A PHONE, NOT UNDER IT. A single stacking column put
+          the heading, the range, six month chips, the figures and the factor rail above the score —
+          measured on a 375 px viewport, the dial started 310 px down, below the fold of its own
+          card. The score is the headline of this card; it belongs in the first row at every width.
+          From `sm` the dial moves to the right of the whole block and centres on it, as before. */}
       <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0 flex-1">
-          <h2 id="bt-verdict-h" className="flex items-center gap-1.5 text-sm font-semibold" style={{ color: col }}>
-            <Sparkles className="size-3.5" aria-hidden="true" /> {labels.heading}
-          </h2>
-          {/* The window itself. A range when it is one — a reader planning a trip wants the span,
-              not a list to re-assemble. The month chips stay below it as the detail. */}
-          {rangeLabel && (
-            <p className="mt-2 text-xl font-bold leading-tight text-ink sm:text-2xl" dir="auto">{rangeLabel}</p>
-          )}
+          <div className="flex items-start justify-between gap-4 sm:block">
+            <div className="min-w-0">
+              <h2 id="bt-verdict-h" className="flex items-center gap-1.5 text-sm font-semibold" style={{ color: col }}>
+                <Sparkles className="size-3.5 shrink-0" aria-hidden="true" /> {labels.heading}
+              </h2>
+              {/* The window itself. A range when it is one — a reader planning a trip wants the
+                  span, not a list to re-assemble. The chips stay below it as the detail. */}
+              {rangeLabel && (
+                <p className="mt-2 text-xl font-bold leading-tight text-ink sm:text-2xl" dir="auto">{rangeLabel}</p>
+              )}
+            </div>
+            <div className="shrink-0 text-center sm:hidden">
+              <ComfortGauge value={score} color={col} verdict={labels.verdict} size={84} />
+              <div className="-mt-0.5 inline-flex items-center gap-1 text-[11px] font-medium text-ink-dim">{labels.comfort}<InfoTip label={labels.comfortTip} /></div>
+            </div>
+          </div>
           {monthNames.length > 0 && (
             <div className={`${rangeLabel ? "mt-2" : "mt-2.5"} flex flex-wrap gap-1.5`}>
               {monthNames.map((n, i) => (
@@ -161,8 +175,8 @@ export function BestTimeVerdict({
           )}
           <FactorRail factors={factors} labels={labels} />
         </div>
-        <div className="flex shrink-0 items-center gap-5 sm:gap-6">
-          <span aria-hidden="true" className="hidden h-24 w-px bg-gradient-to-b from-transparent via-white/12 to-transparent sm:block" />
+        <div className="hidden shrink-0 items-center gap-5 sm:flex sm:gap-6">
+          <span aria-hidden="true" className="h-24 w-px bg-gradient-to-b from-transparent via-white/12 to-transparent" />
           <div className="text-center">
             <ComfortGauge value={score} color={col} verdict={labels.verdict} />
             <div className="-mt-0.5 inline-flex items-center gap-1 text-[11px] font-medium text-ink-dim">{labels.comfort}<InfoTip label={labels.comfortTip} /></div>

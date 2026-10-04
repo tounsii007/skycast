@@ -85,7 +85,10 @@ export function ComfortGauge({
         >
           {value}
         </motion.span>
-        <span className="mt-0.5 text-[10px] font-medium text-ink-dim tnum">/100</span>
+        {/* dir="ltr": "/100" is a neutral-plus-digits run, and inside an RTL page the bidi
+            algorithm moves the slash to the other end — measured on /ar as "100/" (04.10.2026).
+            The same rule the month table already applies to "43 mm" and "23 km/h". */}
+        <span dir="ltr" className="mt-0.5 text-[10px] font-medium text-ink-dim tnum">/100</span>
         {verdict && (
           <span className="mt-1 max-w-[6.5rem] truncate text-center text-[11px] font-semibold" style={{ color }} title={verdict}>
             {verdict}

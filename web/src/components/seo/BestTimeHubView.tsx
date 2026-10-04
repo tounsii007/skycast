@@ -95,7 +95,10 @@ export function BestTimeHubView({ lang, dests }: { lang: string; dests: Dest[] }
           base={`${prefix}/best-time-to-visit`}
       />
 
-      <section aria-label={t("bt.h1")}>
+      {/* The grid has no heading of its own — the h1 above IS its heading — so it takes the
+          crumb label as its name rather than transcribing the whole page title into a second
+          place where it can drift. */}
+      <section aria-label={t("bt.crumb")}>
         <div className={PLACE_GRID}>
           {dests.map((d) => {
             const accent = continentAccent(d.cc);

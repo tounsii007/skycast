@@ -105,7 +105,7 @@ export function BestTimeRegionHub({
       {filtered.length === 0 ? (
         <p role="status" className="py-12 text-center text-sm text-ink-dim">{t("dir.none")}</p>
       ) : (
-        <section className="rounded-3xl glass p-5">
+        <section className="rounded-3xl glass p-5" aria-label={tv("bt.regionH1", { region: regionName })}>
           <SuggestRow className="flex flex-wrap gap-2" forceOpen={query.trim() !== ""}>
             {filtered.map((r) => (
               <Link
@@ -125,8 +125,8 @@ export function BestTimeRegionHub({
       )}
 
       {related && (related.neighbors.length > 0 || related.european.length > 0 || related.sameContinent.length > 0 || related.continents.length > 0) && (
-        <section className="rounded-3xl glass p-5">
-          <h2 className="text-sm font-semibold text-ink">{t("bt.regionExplore")}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="bt-explore-h">
+          <h2 id="bt-explore-h" className="text-sm font-semibold text-ink">{t("bt.regionExplore")}</h2>
 
           {/* AUF EINER KONTINENTSEITE DIE LAENDER DIESES KONTINENTS. Derselbe Befund wie auf
               /de/beach-weather/continent/* (04.10.2026, v1.36.99): `related.european` wird ohne

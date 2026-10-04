@@ -121,7 +121,10 @@ export function MonthStrip({ rows, labels, lang }: { rows: MonthRow[]; labels: M
                 animationDelay: `${Math.min(i * 0.025, 0.3)}s`,
               }}
             >
-              {r.best && <Sparkles className="absolute end-1 top-1 hidden size-2.5 sm:block" style={{ color: r.bandColor }} aria-hidden="true" />}
+              {/* Shown at EVERY width. It was `hidden sm:block`, so on a phone the legend below
+                  announced a sparkle that the strip never drew — a key to a mark that is not
+                  there. The glyph is 10 px in a ~45 px tile at 375 px, which fits. */}
+              {r.best && <Sparkles className="absolute end-1 top-1 size-2.5" style={{ color: r.bandColor }} aria-hidden="true" />}
               <span className="max-w-full truncate text-[11px] font-semibold text-ink-soft">{r.short}</span>
               <span className="mt-0.5 text-[15px] font-bold leading-none tnum" style={nn(top) ? hotStyle(top) : undefined}>
                 {nn(top) ? `${f.int(top)}°` : "—"}
@@ -129,7 +132,10 @@ export function MonthStrip({ rows, labels, lang }: { rows: MonthRow[]; labels: M
               <span className="mt-0.5 h-3 text-[10px] leading-3 text-ink-dim tnum">{nn(r.low) ? `${f.int(r.low)}°` : ""}</span>
               {chance != null && (
                 <span className="mt-1.5 h-1 w-4/5 overflow-hidden rounded-full bg-veil-strong" aria-hidden="true">
-                  <span className="block h-full rounded-full" style={{ width: `${Math.max(6, Math.round(chance * 100))}%`, background: ACCENTS.info }} />
+                  {/* A month with NO rainy days gets an empty track, not the 6 % minimum: a visible
+                      mark for zero is a mark that says something happened. The minimum still
+                      applies to any month that does have rainy days, so one day does not vanish. */}
+                  {chance > 0 && <span className="block h-full rounded-full" style={{ width: `${Math.max(6, Math.round(chance * 100))}%`, background: ACCENTS.info }} />}
                 </span>
               )}
             </li>

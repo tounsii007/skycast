@@ -347,8 +347,8 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
         <OutlookStrip days={fbOutlook} lang={lang} heading={t("nextTwoWeeks", { name: p.name })} badge={t("liveForecast")} />
         <CitySuggestions lat={p.lat} lon={p.lon} basePath={`${prefix}/best-time-to-visit`} heading={t("nearbyHeading", { country: localizedCountry(p.countryCode, lang) })} lang={lang} countryCode={p.countryCode} excludeSlug={p.slug} />
         {fbDests.length > 0 && (
-          <section className="rounded-3xl glass p-5" aria-label={t("worldHeading")}>
-            <h2 className="flex items-center gap-1.5 text-sm font-semibold text-ink"><Sparkles className="size-4" style={{ color: ACCENTS.info }} aria-hidden="true" />{t("worldHeading")}</h2>
+          <section className="rounded-3xl glass p-5" aria-labelledby="bt-world-h">
+            <h2 id="bt-world-h" className="flex items-center gap-1.5 text-sm font-semibold text-ink"><Sparkles className="size-4" style={{ color: ACCENTS.info }} aria-hidden="true" />{t("worldHeading")}</h2>
             <p className="mt-1 text-[11px] text-ink-dim">{t("worldNote")}</p>
             <div className="mt-3"><ShuffledDestinations items={fbDests} basePath={`${prefix}/best-time-to-visit`} count={12} /></div>
           </section>
@@ -585,6 +585,29 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
     faqLd(faqs),
   ]);
 
+  // THE PAGE IS SHAPED BY THE KIND OF ANSWER IT HAS.
+  //
+  // Where there is a window, the verdict card leads and the seasons follow the charts, as a
+  // summary of what has already been shown. Where there is NOT — a year whose twelve months are
+  // alike, or one where no month is any good — the page used to lose its lead card and gain
+  // nothing in its place, so it opened on a two-week forecast and left the reader to assemble the
+  // answer out of a month table. There the four seasons ARE the answer, and they move to the top.
+  // No new string for either arrangement: it is the same block in a different place.
+  const seasonsBlock = (
+    <BestTimeSeasons
+      seasons={seasons}
+      fmt={(v) => intFmt.format(v)}
+      labels={{
+        heading: t("seasonBySeason"),
+        bandLabel: { ideal: t("band.ideal"), good: t("band.good"), fair: t("band.fair"), avoid: t("band.avoid") },
+        high: monthLabels.high,
+        avg: t("avg"),
+        rain: monthLabels.rain,
+        bestWindow: t("bestWindow"),
+      }}
+    />
+  );
+
   const destinations = await popularDestinations(lang);
 
   return (
@@ -592,6 +615,9 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <p data-speakable className="animate-rise -mt-1 text-sm text-ink-soft">{summary}</p>
+
+      {/* Where there is NO window, the four seasons take the lead position. See seasonsBlock. */}
+      {!recommend && seasonsBlock}
 
       {/* The verdict card. Rendered ONLY where there is a verdict to give — see bestWindow():
           a place whose twelve months are alike, or whose best month is still poor, gets the
@@ -606,7 +632,12 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
           factors={windowFactors}
           figures={[
             ...(avgBestHigh != null
-              ? [{ key: "high", icon: <Thermometer className="size-3.5 text-hot" aria-hidden="true" />, text: `${monthLabels.high} ~${avgBestHigh} °C` }]
+              // The VALUE in its own dir="ltr" run. Concatenating a localized label with a
+              // latin measurement makes one mixed string, and on /ar the bidi algorithm put the
+              // unit first: "C° 28~" instead of "~28 °C" (measured 04.10.2026). The three figures
+              // below need no such treatment — they come from translated templates, which order
+              // their own number (Arabic's `avgAbout` starts with it).
+              ? [{ key: "high", icon: <Thermometer className="size-3.5 text-hot" aria-hidden="true" />, text: <>{monthLabels.high} <span dir="ltr">~{intFmt.format(avgBestHigh)} °C</span></> }]
               : []),
             ...(avgBest != null
               ? [{ key: "mean", icon: <Sparkles className="size-3.5" style={{ color: BAND_COLOR[bestBand] }} aria-hidden="true" />, text: t("avgAbout", { temp: avgBest }) }]
@@ -626,8 +657,8 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
 
       <OutlookStrip days={outlook} lang={lang} heading={t("nextTwoWeeks", { name: p.name })} badge={t("liveForecast")} />
 
-      <section className="rounded-3xl glass p-5">
-        <h2 className="flex items-center gap-1.5 text-sm font-semibold text-ink">{t("monthByMonth")}<InfoTip label={t("monthTip")} /></h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="bt-months-h">
+        <h2 id="bt-months-h" className="flex items-center gap-1.5 text-sm font-semibold text-ink">{t("monthByMonth")}<InfoTip label={t("monthTip")} /></h2>
         <p className="mt-1 text-[11px] text-ink-dim">{t("monthByMonthSub", { baseline: baselineLabel(clim, lang) })}</p>
         {/* 12 comfort tiles (6×2 on phones, one row from sm) + a month table that is a card list
             on phones and a real grid with a header row from md — see BestTimeMonths.tsx. */}
@@ -641,8 +672,8 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
           width as the column minimum and pushed a 320 px page 13 px sideways (live probe 17.09.2026),
           while the same bars in the rainfall card below — outside a grid — fit. */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:items-start">
-        <section className="min-w-0 rounded-3xl glass p-5">
-          <h2 className="flex items-center gap-1.5 text-sm font-semibold text-ink"><Thermometer className="size-4 text-hot" aria-hidden="true" />{t("avgTemperature")}</h2>
+        <section className="min-w-0 rounded-3xl glass p-5" aria-labelledby="bt-temp-h">
+          <h2 id="bt-temp-h" className="flex items-center gap-1.5 text-sm font-semibold text-ink"><Thermometer className="size-4 text-hot" aria-hidden="true" />{t("avgTemperature")}</h2>
           <MonthClimateChart
             columns={tempColumns}
             height={118}
@@ -655,8 +686,8 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
       </div>
 
       {/* Rainfall gets its OWN full-width row so all 12 months + values fit (no overflow). */}
-      <section className="rounded-3xl glass p-5">
-        <h2 className="flex items-center gap-1.5 text-sm font-semibold text-ink"><Umbrella className="size-4" style={{ color: ACCENTS.info }} aria-hidden="true" />{t("avgRainfall")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="bt-rain-h">
+        <h2 id="bt-rain-h" className="flex items-center gap-1.5 text-sm font-semibold text-ink"><Umbrella className="size-4" style={{ color: ACCENTS.info }} aria-hidden="true" />{t("avgRainfall")}</h2>
         {(driestMonth || wettestMonth) && (
           <div className="mt-3 flex flex-wrap items-center gap-2">
             {driestMonth && (
@@ -682,25 +713,14 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
         <p className="mt-3 text-[11px] text-ink-dim">{t("rainNote")}</p>
       </section>
 
-      <BestTimeSeasons
-        seasons={seasons}
-        fmt={(v) => intFmt.format(v)}
-        labels={{
-          heading: t("seasonBySeason"),
-          bandLabel: { ideal: t("band.ideal"), good: t("band.good"), fair: t("band.fair"), avoid: t("band.avoid") },
-          high: monthLabels.high,
-          avg: t("avg"),
-          rain: monthLabels.rain,
-          bestWindow: t("bestWindow"),
-        }}
-      />
+      {recommend && seasonsBlock}
 
       {/* De-duplicated vs. /climate: this page owns the TRAVEL-TIMING angle (warmest/coolest
           month), while the all-time records + long-term warming trend — pure climate-reference —
           live on /climate/<city> (linked below + at the page foot). Keeping both blocks here made
           two indexable pages for the same city share a large ERA5 body; this keeps them distinct. */}
-      <section className="rounded-3xl glass p-5">
-        <h2 className="text-sm font-semibold text-ink">{t("climateDetail")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="bt-climate-h">
+        <h2 id="bt-climate-h" className="text-sm font-semibold text-ink">{t("climateDetail")}</h2>
         <p className="mt-3 flex items-center gap-1.5 text-sm text-ink-dim">
           <ArrowUp className="size-3.5" aria-hidden="true" />{t("warmestCoolest", { warm: warmestMonth ? `${MONTHS_LONG[warmestMonth.m]} (${round(warmestMonth.temp as number)} °C)` : "—", cool: coolestMonth ? `${MONTHS_LONG[coolestMonth.m]} (${round(coolestMonth.temp as number)} °C)` : "—" })}
         </p>
@@ -717,8 +737,8 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
 
       {/* Popular worldwide destinations — a fresh, shuffled pick each refresh (SEO + discovery). */}
       {destinations.length > 0 && (
-        <section className="rounded-3xl glass p-5" aria-label={t("worldHeading")}>
-          <h2 className="flex items-center gap-1.5 text-sm font-semibold text-ink"><Sparkles className="size-4" style={{ color: ACCENTS.info }} aria-hidden="true" />{t("worldHeading")}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="bt-world-h">
+          <h2 id="bt-world-h" className="flex items-center gap-1.5 text-sm font-semibold text-ink"><Sparkles className="size-4" style={{ color: ACCENTS.info }} aria-hidden="true" />{t("worldHeading")}</h2>
           <p className="mt-1 text-[11px] text-ink-dim">{t("worldNote")}</p>
           <div className="mt-3">
             <ShuffledDestinations items={destinations} basePath={`${prefix}/best-time-to-visit`} count={12} />
