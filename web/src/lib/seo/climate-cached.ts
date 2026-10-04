@@ -30,12 +30,22 @@ export const getClimateCoreCached = cache(async (lat: number, lon: number, year:
   }
 });
 
-/** Direct ERA5 loader for SSR travel pages. The underlying climate loader also keeps a shared
- * stale-capable cache, so metadata and the streamed body reuse the same substantive payload. */
-export const getClimateDirectCached = cache(async (lat: number, lon: number, year: number) => {
-  try {
-    return await getClimateBriefDirect(lat, lon, year);
-  } catch {
-    return null;
-  }
-});
+/**
+ * Direct ERA5 loader for SSR travel pages, reporting WHY the brief is missing. The underlying
+ * climate loader also keeps a shared stale-capable cache, so metadata and the streamed body reuse
+ * the same substantive payload — and, through react's `cache`, the same verdict about the fetch.
+ *
+ * The probe is the point. `getClimateDirectCached` below swallows a failure into `null`, and
+ * /best-time-to-visit fed that straight into its robots gate: one hiccup in the archive and the
+ * page went `noindex, follow` — frozen there by ISR for the full 24-hour revalidate window. See
+ * lib/seo/data-probe for the measurement that named this (fifteen million-cities on /climate-risk)
+ * and for why an outage must never gate.
+ */
+export const getClimateDirectProbeCached = cache(
+  (lat: number, lon: number, year: number): Promise<DataProbe<Awaited<ReturnType<typeof getClimateBriefDirect>>>> =>
+    probeUpstream(() => getClimateBriefDirect(lat, lon, year)),
+);
+
+/** Just the brief — for renderers, which show their fallback when there is none. */
+export const getClimateDirectCached = async (lat: number, lon: number, year: number) =>
+  (await getClimateDirectProbeCached(lat, lon, year)).data;

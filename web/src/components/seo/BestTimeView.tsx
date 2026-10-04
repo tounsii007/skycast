@@ -12,7 +12,8 @@ import { localizedCountry, localizedCity } from "@/lib/place-i18n";
 import { resolveVacation, vacationAlias, curatedSlug, resolveBeach, resolveSki } from "@/lib/seo/curated";
 import { beachStrings } from "@/lib/seo/beach-i18n";
 import { skiStrings } from "@/lib/seo/ski-i18n";
-import { getClimateDirectCached } from "@/lib/seo/climate-cached";
+import { getClimateDirectCached, getClimateDirectProbeCached } from "@/lib/seo/climate-cached";
+import { gateHasData } from "@/lib/seo/data-probe";
 import { hasClimateData } from "@/lib/seo/climate-quality";
 import { getForecastDirect } from "@/lib/forecast-server";
 import { timezoneForCoords } from "@/lib/seo/air-cached";
@@ -155,7 +156,7 @@ export async function bestTimeMetadata(segments: string[], lang: string): Promis
   const t = bestTimeStrings(lang);
   const p = await resolveBestTime(segments);
   if (!p) return { title: hubStrings(lang)("bt.metaTitle") };
-  const climate = await getClimateDirectCached(p.lat, p.lon, new Date().getUTCFullYear());
+  const climProbe = await getClimateDirectProbeCached(p.lat, p.lon, new Date().getUTCFullYear());
   localizeName(p, lang);
   const title = t("metaTitle", { name: p.name });
   // Lead with the same evergreen, per-place paragraph the body opens with (localizeName ran
@@ -168,7 +169,13 @@ export async function bestTimeMetadata(segments: string[], lang: string): Promis
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
   const ogLocale = OG_LOCALE[(translated ? lang : "en") as PageLang];
   const images = ogCityImage(p.name, p.isCountry ? "" : localizedCountry(p.countryCode, lang), lang, title, { kind: "besttime", cc: p.countryCode });
-  const robots = cityDataRobotsLang(p, hasClimateData(climate), lang);
+  // gateHasData, not the bare fetch result: "the archive had nothing for this coordinate" and
+  // "the archive did not answer" arrived here as the same `null`, and the gate read both as thin
+  // content. ISR then freezes whichever render hit the blip — `noindex, follow` for the whole
+  // 24-hour window, on a page that was never thin. See lib/seo/data-probe. The POPULATION half of
+  // the gate is untouched, so a small town stays out of the index either way; only a place that
+  // already earned its page keeps it through an outage.
+  const robots = cityDataRobotsLang(p, gateHasData(hasClimateData(climProbe.data), climProbe), lang);
   return {
     title,
     description,
@@ -224,6 +231,36 @@ function BestTimeSkeleton() {
       <div className="h-64 animate-pulse rounded-3xl glass" />
       <div className="grid gap-4 md:grid-cols-2"><div className="h-40 animate-pulse rounded-3xl glass" /><div className="h-40 animate-pulse rounded-3xl glass" /></div>
     </div>
+  );
+}
+
+interface OutlookDay { date: Date; code: number; hi: number; lo: number; pop: number }
+
+/** The live 16-day strip. ONE copy: the full page and the degraded branch rendered the same
+ *  twenty lines of JSX twice, which is how two surfaces of one page drift apart. */
+function OutlookStrip({ days, lang, heading, badge }: { days: OutlookDay[]; lang: string; heading: string; badge: string }) {
+  if (!days.length) return null;
+  return (
+    <section className="rounded-3xl glass p-5" aria-labelledby="bt-outlook-h">
+      <div className="flex items-center gap-2">
+        <h2 id="bt-outlook-h" className="text-sm font-semibold text-ink">{heading}</h2>
+        <span className="rounded-full bg-veil-strong px-2 py-0.5 text-[10px] font-medium text-ink-dim">{badge}</span>
+      </div>
+      <div className="mt-3 -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
+        {days.map((d, i) => {
+          const cond = conditionLabel(weatherInfo(d.code).kind, lang);
+          return (
+            <div key={i} className="flex w-[52px] shrink-0 flex-col items-center gap-1 rounded-xl bg-veil py-2">
+              <span className="text-[10px] font-medium text-ink-dim">{dtf(lang, { weekday: "short", timeZone: "UTC" }).format(d.date)}</span>
+              <AnimatedWeatherIcon code={d.code} isDay temp={d.hi} label={cond} className="size-7" />
+              <span className="text-xs font-semibold text-ink tnum"><span className={hotCls("", d.hi)} style={hotStyle(d.hi)}>{d.hi}°</span></span>
+              <span className="text-[10px] text-ink-dim tnum">{d.lo}°</span>
+              <span className="inline-flex items-center gap-0.5 text-[10px] text-cold tnum"><Droplets className="size-2.5" aria-hidden="true" />{d.pop}%</span>
+            </div>
+          );
+        })}
+      </div>
+    </section>
   );
 }
 
@@ -307,28 +344,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
       <>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
         <p data-speakable className="text-sm text-ink-soft">{t("unavailableBody", { name: p.name })}</p>
-        {fbOutlook.length > 0 && (
-          <section className="rounded-3xl glass p-5">
-            <div className="flex items-center gap-2">
-              <h2 className="text-sm font-semibold text-ink">{t("nextTwoWeeks", { name: p.name })}</h2>
-              <span className="rounded-full bg-veil-strong px-2 py-0.5 text-[10px] font-medium text-ink-dim">{t("liveForecast")}</span>
-            </div>
-            <div className="mt-3 -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
-              {fbOutlook.map((d, i) => {
-                const cond = conditionLabel(weatherInfo(d.code).kind, lang);
-                return (
-                  <div key={i} className="flex w-[52px] shrink-0 flex-col items-center gap-1 rounded-xl bg-veil py-2">
-                    <span className="text-[10px] font-medium text-ink-dim">{dtf(lang, { weekday: "short", timeZone: "UTC" }).format(d.date)}</span>
-                    <AnimatedWeatherIcon code={d.code} isDay temp={d.hi} label={cond} className="size-7" />
-                    <span className="text-xs font-semibold text-ink tnum"><span className={hotCls("", d.hi)} style={hotStyle(d.hi)}>{d.hi}°</span></span>
-                    <span className="text-[10px] text-ink-dim tnum">{d.lo}°</span>
-                    <span className="inline-flex items-center gap-0.5 text-[10px] text-cold tnum"><Droplets className="size-2.5" aria-hidden="true" />{d.pop}%</span>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-        )}
+        <OutlookStrip days={fbOutlook} lang={lang} heading={t("nextTwoWeeks", { name: p.name })} badge={t("liveForecast")} />
         <CitySuggestions lat={p.lat} lon={p.lon} basePath={`${prefix}/best-time-to-visit`} heading={t("nearbyHeading", { country: localizedCountry(p.countryCode, lang) })} lang={lang} countryCode={p.countryCode} excludeSlug={p.slug} />
         {fbDests.length > 0 && (
           <section className="rounded-3xl glass p-5" aria-label={t("worldHeading")}>
@@ -337,12 +353,23 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
             <div className="mt-3"><ShuffledDestinations items={fbDests} basePath={`${prefix}/best-time-to-visit`} count={12} /></div>
           </section>
         )}
+        <NearbyCityLink lat={p.lat} lon={p.lon} countryCode={p.countryCode} lang={lang} prefix={prefix} />
+        {holidayPool.length > 0 && <HolidayCompareStrip pool={holidayPool} initial={holidayInitial} lang={lang} />}
+        {/* The place's own evergreen paragraph (sun geometry, latitude, day length). It needs no
+            climate brief at all and was being thrown away with it — the degraded page is where a
+            paragraph of real, place-specific text is worth MOST, not least. */}
+        <ViewProse paragraphs={[sunContext]} />
         <div className="flex flex-wrap gap-2">
           {climateHref && secondaryIndexable && (
             <Link href={climateHref} className="chip">{t("unavailableLink")}</Link>
           )}
           {liveWeatherHref && <Link href={liveWeatherHref} className="chip">{t("liveWeather", { name: p.name })}</Link>}
+          {/* Reciprocal with the marine / snow pages, exactly as on the full render: a curated
+              beach keeps its beach link whether or not ERA5 answered this minute. */}
+          {resolveBeach(p.slug) && <Link href={`${prefix}/beach-weather/${p.slug}`} className="chip">{beachStrings(lang)("crumb", { name: p.name })}</Link>}
+          {resolveSki(p.slug) && <Link href={`${prefix}/ski-weather/${p.slug}`} className="chip">{skiStrings(lang)("crumb", { name: p.name })}</Link>}
         </div>
+        <Link href={`${prefix}/about`} className="block px-1 py-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{t("sourceNote")}</Link>
       </>
     );
   }
@@ -597,28 +624,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
         />
       )}
 
-      {outlook.length > 0 && (
-        <section className="rounded-3xl glass p-5">
-          <div className="flex items-center gap-2">
-            <h2 className="text-sm font-semibold text-ink">{t("nextTwoWeeks", { name: p.name })}</h2>
-            <span className="rounded-full bg-veil-strong px-2 py-0.5 text-[10px] font-medium text-ink-dim">{t("liveForecast")}</span>
-          </div>
-          <div className="mt-3 -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1">
-            {outlook.map((d, i) => {
-              const cond = conditionLabel(weatherInfo(d.code).kind, lang);
-              return (
-                <div key={i} className="flex w-[52px] shrink-0 flex-col items-center gap-1 rounded-xl bg-veil py-2">
-                  <span className="text-[10px] font-medium text-ink-dim">{dtf(lang, { weekday: "short", timeZone: "UTC" }).format(d.date)}</span>
-                  <AnimatedWeatherIcon code={d.code} isDay temp={d.hi} label={cond} className="size-7" />
-                  <span className="text-xs font-semibold text-ink tnum"><span className={hotCls("", d.hi)} style={hotStyle(d.hi)}>{d.hi}°</span></span>
-                  <span className="text-[10px] text-ink-dim tnum">{d.lo}°</span>
-                  <span className="inline-flex items-center gap-0.5 text-[10px] text-cold tnum"><Droplets className="size-2.5" aria-hidden="true" />{d.pop}%</span>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-      )}
+      <OutlookStrip days={outlook} lang={lang} heading={t("nextTwoWeeks", { name: p.name })} badge={t("liveForecast")} />
 
       <section className="rounded-3xl glass p-5">
         <h2 className="flex items-center gap-1.5 text-sm font-semibold text-ink">{t("monthByMonth")}<InfoTip label={t("monthTip")} /></h2>
