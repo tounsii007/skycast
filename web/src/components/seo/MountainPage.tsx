@@ -523,8 +523,8 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
       {summitPara && <p className="px-1 text-[13px] leading-relaxed text-ink-soft">{summitPara}</p>}
 
       {/* ── Now: summit vs valley, wind, freezing, snow line ─────────────────── */}
-      <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>
-        <h2 className="mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="summit-now">
+        <h2 id="summit-now" className="mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div className="metric-tile px-3.5 py-3">
             <div className="text-[11px] font-medium text-ink-dim">{p("summitTemp")}</div>
@@ -570,8 +570,8 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
       </section>
 
       {/* ── Activity scores (the headline feature) ──────────────────────────── */}
-      <section className="rounded-3xl glass p-5" aria-label={p("scoresHeading")}>
-        <h2 className="mb-1 text-sm font-semibold text-ink">{p("scoresHeading")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="summit-scores">
+        <h2 id="summit-scores" className="mb-1 text-sm font-semibold text-ink">{p("scoresHeading")}</h2>
         <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("scoresNote")}</p>
 
         {/* ── Die Gefahr steht NICHT im Aktivitaetsraster ──────────────────────
@@ -652,8 +652,8 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
           { altM: mt.summitM, tempC: now.summitTempC, kind: "summit", label: p("summitShort") },
         ];
         return (
-          <section className="rounded-3xl glass p-5" aria-label={p("profileHeading")}>
-            <h2 className="mb-3 text-sm font-semibold text-ink">{p("profileHeading")}</h2>
+          <section className="rounded-3xl glass p-5" aria-labelledby="summit-profile">
+            <h2 id="summit-profile" className="mb-3 text-sm font-semibold text-ink">{p("profileHeading")}</h2>
             <div className="text-ink-soft">
               <SummitProfile stages={stages} freezingLevelM={now.freezingLevelM} freezingLabel={p("freezingLevel")} fmtTemp={(v) => `${n(v, 0)} °C`} fmtAlt={(v) => m(v)} label={p("profileHeading")} />
             </div>
@@ -668,8 +668,8 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
       })()}
 
       {/* ── Conditions by altitude (valley → summit) ────────────────────────── */}
-      <section className="rounded-3xl glass p-5" aria-label={p("altitudeHeading")}>
-        <h2 className="mb-1 text-sm font-semibold text-ink">{p("altitudeHeading")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="summit-altitude">
+        <h2 id="summit-altitude" className="mb-1 text-sm font-semibold text-ink">{p("altitudeHeading")}</h2>
         <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("altitudeNote")}</p>
         <ul className="space-y-2.5" dir="ltr">
           {ladder.slice().reverse().map((b, i) => {
@@ -734,8 +734,8 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
 
       {/* ── Multi-day outlook (7 d tier 1 · 16 d tier 2/3) ──────────────────── */}
       {data.days.length >= 2 && (
-        <section className="rounded-3xl glass p-5" aria-label={p("outlookHeading")}>
-          <h2 className="mb-1 text-sm font-semibold text-ink">{p("outlookHeading", { days: data.days.length })}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="summit-outlook">
+          <h2 id="summit-outlook" className="mb-1 text-sm font-semibold text-ink">{p("outlookHeading", { days: data.days.length })}</h2>
           {/* Die Balkenhoehe misst den SCHNEE, die Zahl darueber die Temperatur - was die Saeulen
               eigentlich zeigen, lag damit nur im Tooltip. Zwei Chips sagen es. */}
           {freshTotalCm > 0 ? (
@@ -830,8 +830,8 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
 
       {/* ── Astronomy: sun & moon ───────────────────────────────────────────── */}
       {today && (
-        <section className="rounded-3xl glass p-5" aria-label={p("astroHeading")}>
-          <h2 className="mb-4 text-sm font-semibold text-ink">{p("astroHeading")}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="summit-astro">
+          <h2 id="summit-astro" className="mb-4 text-sm font-semibold text-ink">{p("astroHeading")}</h2>
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="inset-surface rounded-xl px-3 py-2">
               <div className="text-[11px] font-medium text-ink-dim">{p("sunrise")}</div>

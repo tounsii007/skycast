@@ -162,3 +162,28 @@ describe("Vorlesetext der Werte-Kacheln", () => {
     expect(rungs.some((l) => /km\/h/.test(l)), rungs.join(" | ")).toBe(true);
   });
 });
+
+describe("Abschnittsnamen", () => {
+  it("traegt keinen unersetzten Platzhalter im Vorlesenamen", async () => {
+    // `<section aria-label={p("outlookHeading")}>` rief die Vorlage OHNE die Variable auf,
+    // waehrend die Ueberschrift zwei Zeilen darunter `p("outlookHeading", { days })` nahm. Der
+    // Abschnittsname lautete damit woertlich "{days}-day outlook" - auf allen 1.550
+    // Gipfelseiten in 34 Sprachen.
+    const html = await render([0, 12, 3, 0, 0, 0, 0]);
+    const labels = [...html.matchAll(/aria-label="([^"]*)"/g)].map((m) => m[1]);
+    expect(labels.length).toBeGreaterThan(3);
+    for (const l of labels) expect(l, `Platzhalter im aria-label: ${l}`).not.toMatch(/\{\w+\}/);
+    // Und die Abschnitte DIESER Ansicht zeigen auf ihre Ueberschrift, statt den Text ein
+    // zweites Mal zu fuehren. Gezaehlt, nicht erschoepfend geprueft: `FaqList` ist app-weit
+    // geteilt und traegt weiter ein `aria-label` - das ist eine eigene Aufgabe, keine
+    // Nebenwirkung dieser Runde.
+    const sections = [...html.matchAll(/<section[^>]*>/g)].map((x) => x[0]);
+    const byHeading = sections.filter((x) => /aria-labelledby="/.test(x));
+    expect(byHeading.length, "zu wenige Abschnitte zeigen auf ihre Ueberschrift").toBeGreaterThanOrEqual(6);
+    // Und jede id, auf die gezeigt wird, existiert auch.
+    for (const x of byHeading) {
+      const id = /aria-labelledby="([^"]+)"/.exec(x)![1];
+      expect(html, `id ${id} fehlt`).toContain(`id="${id}"`);
+    }
+  });
+});

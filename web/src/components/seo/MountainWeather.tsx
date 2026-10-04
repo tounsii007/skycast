@@ -232,9 +232,9 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
       {/* Die Karte traegt die eine Bewertung, die am Berg zaehlt: liegt die Null ueber oder
           unter mir? Vorher waren alle vier Kacheln gleich grau, egal ob die Grenze 2000 m
           ueber dem Ort lag oder 300 m darunter. */}
-      <section className="relative overflow-hidden rounded-3xl glass p-5" aria-label={p("nowHeading")}>
+      <section className="relative overflow-hidden rounded-3xl glass p-5" aria-labelledby="mtn-now">
         <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-32" style={{ background: `linear-gradient(to bottom, ${tint(freezeColor, 12)}, transparent)` }} />
-        <h2 className="relative mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
+        <h2 id="mtn-now" className="relative mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
         <div className="relative grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {/* `HoverTip` setzt `role="img"`: der Inhalt der Kachel ist damit fuer einen
               Screenreader praesentationell, gelesen wird nur dieses Etikett. Es nannte den
@@ -281,8 +281,8 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
       </section>
 
       {/* ── Conditions by altitude (the mountain hero) ──────────────────────── */}
-      <section className="rounded-3xl glass p-5" aria-label={p("altitudeHeading")}>
-        <h2 className="mb-1 text-sm font-semibold text-ink">{p("altitudeHeading")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="mtn-altitude">
+        <h2 id="mtn-altitude" className="mb-1 text-sm font-semibold text-ink">{p("altitudeHeading")}</h2>
         <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("altitudeNote")}</p>
         <ul className="space-y-2.5" dir="ltr">
           {bands.slice().reverse().map((b, i) => {
@@ -352,8 +352,8 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
 
       {/* ── Die Nullgradgrenze der naechsten 24 Stunden ────────────────────── */}
       {fzBars.length >= 4 && (
-        <section className="rounded-3xl glass p-5" aria-label={p("freezingLevel")}>
-          <h2 className="mb-1 text-sm font-semibold text-ink">{p("freezingLevel")}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="mtn-freezing">
+          <h2 id="mtn-freezing" className="mb-1 text-sm font-semibold text-ink">{p("freezingLevel")}</h2>
           <p className="mb-3 text-[12px] leading-relaxed text-ink-dim">{p("freezingLevelNote")}</p>
           <div className="mb-3 flex flex-wrap items-center gap-2">
             {fzMin != null && fzPeak != null && (
@@ -385,8 +385,8 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
 
       {/* ── 7-day snowfall + temperature outlook ────────────────────────────── */}
       {data.days.length >= 2 && (
-        <section className="rounded-3xl glass p-5" aria-label={p("outlookHeading")}>
-          <h2 className="mb-4 text-sm font-semibold text-ink">{p("outlookHeading")}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="mtn-outlook">
+          <h2 id="mtn-outlook" className="mb-4 text-sm font-semibold text-ink">{p("outlookHeading")}</h2>
           <ScrubOverlay
             ariaLabel={p("outlookHeading")}
             cols={data.days.map((d, i) => ({

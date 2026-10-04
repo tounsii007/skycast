@@ -142,9 +142,11 @@ export function MountainSuggestions(props: MountainSuggestionsProps) {
   return (
     <>
       {hasRegion && (
-        <section className="rounded-3xl glass p-5" aria-label={props.regionTitle}>
+        // Der Abschnitt nennt sich NACH SEINER UEBERSCHRIFT, statt den Text ein zweites Mal als
+        // `aria-label` zu fuehren — eine Quelle fuer den Namen.
+        <section className="rounded-3xl glass p-5" aria-labelledby="summit-explore">
           {/* Ohne Symbol vor der Ueberschrift, wie jede Karte auf Uebersicht und Wetterseite (22.09.2026). */}
-          <h2 className="text-sm font-semibold text-ink">{props.regionTitle}</h2>
+          <h2 id="summit-explore" className="text-sm font-semibold text-ink">{props.regionTitle}</h2>
 
           {nearby.length > 0 && (
             <div className="mt-4">
@@ -205,8 +207,8 @@ export function MountainSuggestions(props: MountainSuggestionsProps) {
       )}
 
       {continents.length > 0 && (
-        <section className="rounded-3xl glass p-5" aria-label={props.continentTitle}>
-          <h2 className="text-sm font-semibold text-ink">{props.continentTitle}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="summit-continents">
+          <h2 id="summit-continents" className="text-sm font-semibold text-ink">{props.continentTitle}</h2>
           <div className="mt-4 space-y-5">
             {continents.map((g) => (
               <div key={g.key}>
