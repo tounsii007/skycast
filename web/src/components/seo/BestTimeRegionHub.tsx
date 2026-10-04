@@ -23,6 +23,7 @@ import type { BestTimeSeed } from "@/lib/seo/besttime-region";
 import type { RelatedHubs } from "@/lib/seo/region-related";
 import { SuggestRow } from "@/components/ui/SuggestRow";
 import { SearchField } from "@/components/ui/SearchField";
+import { BestTimeMethod } from "@/components/seo/BestTimeMethod";
 
 export function BestTimeRegionHub({
   lang,
@@ -195,6 +196,19 @@ export function BestTimeRegionHub({
           )}
         </section>
       )}
+
+      {/* The same account of the method the main hub carries. A country hub was a search field,
+          six chips, a row of neighbour links and three questions — plenty of crawl paths, and
+          nothing that answered the question in its own title. Every string is already translated
+          into all 34 languages, so it costs nothing to say here. */}
+      <BestTimeMethod
+        labels={{
+          title: t("bt.methodTitle"),
+          lead: t("bt.method"),
+          factors: [["bt.f1L", "bt.f1"], ["bt.f2L", "bt.f2"], ["bt.f3L", "bt.f3"]].map(([l, x]) => ({ label: t(l), text: t(x) })),
+          limits: t("bt.limits"),
+        }}
+      />
 
       <FaqList faqs={faqs} lang={lang} />
 
