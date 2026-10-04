@@ -13,21 +13,11 @@
 // could not.
 import type { FactorKey, MonthEval } from "./best-time-bands";
 import { bestTimeStrings } from "./best-time-i18n";
-import { beachStrings } from "./beach-i18n";
-import { getClimateDict } from "./climate-change-i18n";
 
-/** All six factor names in `lang`. */
+/** Both factor names in `lang`, borrowed from this page's own month tags. */
 export function factorLabels(lang: string): Record<FactorKey, string> {
   const t = bestTimeStrings(lang);
-  const beach = beachStrings(lang);
-  return {
-    warmth: t("tag.Hot"),
-    dry: t("tag.Rainy"),
-    rainDays: getClimateDict(lang).metrics.wetDays,
-    sun: beach("bdSun"),
-    humidity: beach("humidity"),
-    wind: beach("wind"),
-  };
+  return { warmth: t("tag.Hot"), dry: t("tag.Rainy") };
 }
 
 /**

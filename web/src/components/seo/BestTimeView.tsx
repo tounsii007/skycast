@@ -382,20 +382,17 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
   const tMin = validTemps.length ? Math.min(...validTemps) : 0;
   const tMax = validTemps.length ? Math.max(...validTemps) : 0;
 
-  // One MonthInput per month, carrying everything the page already shows: the daily maximum and
-  // minimum normals (so the rating stops running on `mean + 7`), the rainfall total, the wet-day
-  // count and — when the optional travel pull came back — wind, sunshine and humidity.
+  // One MonthInput per month. The daily maximum normal is the point of this block: the rating
+  // used to run on `mean + 7` even where the brief carried the real figure. Wet days, wind,
+  // sunshine and humidity are NOT passed — they are shown as columns of the month table, and the
+  // page's published method says in every language that the score does not include them. See
+  // FACTOR_WEIGHT and best-time-method.guard.test.ts.
   const daysIn = (m: number) => new Date(Date.UTC(2001, m + 1, 0)).getUTCDate();
   const monthInputs: MonthInput[] = temps.map((tm, m) => ({
     mean: tm,
     high: clim.monthlyMaxNormal?.[m] ?? null,
     low: clim.monthlyMinNormal?.[m] ?? null,
     rain: precs[m] ?? null,
-    wetDays: clim.monthlyWetDays?.[m] ?? null,
-    daysInMonth: daysIn(m),
-    wind: travel?.windMax[m] ?? null,
-    sun: travel?.sunHours[m] ?? null,
-    humidity: travel?.humidity[m] ?? null,
   }));
   const evals: MonthEval[] = evalYear(monthInputs);
   // The window is a RUN, and the year is a circle — see bestWindow(). `kind` says what sort of

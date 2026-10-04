@@ -16,15 +16,11 @@ import {
   DRY_SCALE_MM,
   evalMonth,
   evalYear,
-  humidityScore,
   LIMITING_MIN,
-  rainDayScore,
   hasRecommendation,
   seasonSpread,
-  sunScore,
   warmthScore,
   WARMTH_CAP_FLOOR,
-  windScore,
   type MonthInput,
 } from "./best-time-bands";
 
@@ -102,35 +98,6 @@ describe("factors", () => {
       expect(Math.abs(dryScore(mm) - oldLine), `${mm} mm`).toBeLessThan(6);
     }
   });
-
-  it("rainy DAYS is a different question from the total", () => {
-    expect(rainDayScore(0, 31)).toBe(100);
-    expect(rainDayScore(31, 31)).toBe(0);
-    // 60 mm over two storms vs. over twenty afternoons: same total, different answer.
-    expect(rainDayScore(2, 30)).toBeGreaterThan(rainDayScore(20, 30));
-  });
-
-  it("sunshine saturates at 9 h", () => {
-    expect(sunScore(0)).toBe(0);
-    expect(sunScore(9)).toBe(100);
-    expect(sunScore(13)).toBe(100);
-  });
-
-  // The whole point of the humidity factor: 85 % in a Scottish January is a damp day, 85 % in a
-  // Bangkok April is why people say the place is unbearable.
-  it("humidity only counts where it is a travel problem", () => {
-    expect(humidityScore(95, 8)).toBe(100);
-    expect(humidityScore(95, 20)).toBe(100);
-    expect(humidityScore(60, 34)).toBe(100);
-    expect(humidityScore(95, 34)).toBeLessThan(20);
-    expect(humidityScore(95, 34)).toBeLessThan(humidityScore(80, 34));
-  });
-
-  it("wind is calm to 20 km/h", () => {
-    expect(windScore(12)).toBe(100);
-    expect(windScore(20)).toBe(100);
-    expect(windScore(45)).toBe(0);
-  });
 });
 
 describe("evalMonth", () => {
@@ -157,17 +124,11 @@ describe("evalMonth", () => {
     expect(e.factors).toEqual([]);
     expect(e.limiting).toBeNull();
   });
-
-  it("missing optional figures neither help nor hurt the scale", () => {
-    const bare = evalMonth(5, row({ mean: 24, high: 26, rain: 20 }), 100);
-    const full = evalMonth(5, row({ mean: 24, high: 26, rain: 20, wetDays: 3, daysInMonth: 30, sun: 9, humidity: 55, wind: 12 }), 100);
-    // Both are perfect months; the extra factors must not drag the richer one below the barer.
-    expect(bare.score).toBeGreaterThan(90);
-    expect(full.score).toBeGreaterThan(90);
-    expect(bare.factors).toHaveLength(2);
-    expect(full.factors).toHaveLength(6);
-    expect(full.factors.reduce((s, f) => s + f.weight, 0)).toBeCloseTo(1, 5);
-    expect(bare.factors.reduce((s, f) => s + f.weight, 0)).toBeCloseTo(1, 5);
+  it("the two factors are the whole score, on one 0-100 scale", () => {
+    const e = evalMonth(5, row({ mean: 24, high: 26, rain: 20 }), 100);
+    expect(e.factors.map((f) => f.key)).toEqual(["warmth", "dry"]);
+    expect(e.factors.reduce((s, f) => s + f.weight, 0)).toBeCloseTo(1, 6);
+    expect(e.score).toBeGreaterThan(90);
   });
 
   it("names the limiting factor, and which side of warmth it is on", () => {
@@ -199,7 +160,7 @@ describe("evalMonth", () => {
   });
 
   it("an excellent month names nothing — a caveat on a perfect month explains nothing", () => {
-    const e = evalMonth(4, row({ mean: 23, high: 25, rain: 8, wetDays: 2, daysInMonth: 31, sun: 10, humidity: 50, wind: 14 }), 200);
+    const e = evalMonth(4, row({ mean: 23, high: 25, rain: 8 }), 200);
     expect(e.band).toBe("ideal");
     expect(e.limiting).toBeNull();
   });
@@ -220,7 +181,7 @@ describe("evalMonth", () => {
 
   // Being dry does not make −30 °C a fair time to visit.
   it("warmth caps the score — dryness alone cannot lift a frozen month into a band", () => {
-    const frozen = evalMonth(6, row({ mean: -24, high: -19, rain: 14, wetDays: 9, daysInMonth: 31 }), 18);
+    const frozen = evalMonth(6, row({ mean: -24, high: -19, rain: 14 }), 18);
     expect(frozen.factors.find((f) => f.key === "warmth")?.value).toBe(0);
     expect(frozen.score).toBeLessThanOrEqual(WARMTH_CAP_FLOOR);
     expect(frozen.band).toBe("avoid");
@@ -248,7 +209,7 @@ describe("evalMonth", () => {
 
   it("a 3 %-weight factor is never the reason", () => {
     // Wind at 45 km/h can cost at most 3 points; naming it would explain a score it cannot move.
-    const e = evalMonth(4, row({ mean: 23, high: 25, rain: 8, wind: 45 }), 200);
+    const e = evalMonth(4, row({ mean: 23, high: 25, rain: 8 }), 200);
     expect(e.limiting).not.toBe("wind");
   });
 
@@ -299,7 +260,7 @@ describe("bestWindow", () => {
   });
 
   it("a flat year that is genuinely pleasant reports kind=year", () => {
-    const evals = evalYear(year(() => ({ mean: 24, high: 26, rain: 30, wetDays: 4, daysInMonth: 30, sun: 8.5, humidity: 58 })));
+    const evals = evalYear(year(() => ({ mean: 24, high: 26, rain: 30 })));
     expect(seasonSpread(evals)).toBeLessThan(FLAT_SPREAD);
     const w = bestWindow(evals);
     expect(w.kind).toBe("year");
@@ -310,7 +271,7 @@ describe("bestWindow", () => {
   // better than fair. "The best time to visit is January … December" is not a recommendation, and
   // neither is picking whichever three happen to top a flat list by noise.
   it("a flat year that is merely fair reports kind=flat", () => {
-    const evals = evalYear(year(() => ({ mean: 8, high: 11, rain: 90, wetDays: 20, daysInMonth: 30, sun: 2.8, humidity: 86 })));
+    const evals = evalYear(year(() => ({ mean: 8, high: 11, rain: 90 })));
     expect(seasonSpread(evals)).toBeLessThan(FLAT_SPREAD);
     const w = bestWindow(evals);
     expect(w.kind).toBe("flat");
@@ -321,7 +282,7 @@ describe("bestWindow", () => {
   // all of them. "Any time" is the right answer, and it is a DIFFERENT answer from "no month
   // stands out and none is good" above — which is why the two kinds exist.
   it("a flat year that is genuinely visitable reports kind=year", () => {
-    const evals = evalYear(year(() => ({ mean: 27, high: 31, rain: 170, wetDays: 14, daysInMonth: 30, sun: 5.5, humidity: 84 })));
+    const evals = evalYear(year(() => ({ mean: 27, high: 31, rain: 170 })));
     expect(seasonSpread(evals)).toBeLessThan(FLAT_SPREAD);
     const w = bestWindow(evals);
     expect(w.kind).toBe("year");

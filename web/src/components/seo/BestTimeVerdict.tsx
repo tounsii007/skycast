@@ -20,7 +20,7 @@
 //    while the month tiles above the same fold said 25°, because one was the 24-hour mean and
 //    the other the daily maximum and neither said so. Both are here now, each labelled.
 import type { ReactNode } from "react";
-import { Droplet, Droplets, Sparkles, Sun, Thermometer, Umbrella, Wind } from "lucide-react";
+import { Sparkles, Thermometer, Umbrella } from "lucide-react";
 import { ACCENTS, tint } from "@/lib/colors";
 import { ComfortGauge } from "@/components/seo/ComfortGauge";
 import { InfoTip } from "@/components/ui/InfoTip";
@@ -48,19 +48,11 @@ export interface VerdictFigure {
 const FACTOR_ICON: Record<FactorKey, ReactNode> = {
   warmth: <Thermometer className="size-3" aria-hidden="true" />,
   dry: <Umbrella className="size-3" aria-hidden="true" />,
-  rainDays: <Droplets className="size-3" aria-hidden="true" />,
-  sun: <Sun className="size-3" aria-hidden="true" />,
-  humidity: <Droplet className="size-3" aria-hidden="true" />,
-  wind: <Wind className="size-3" aria-hidden="true" />,
 };
 
 const FACTOR_COLOR: Record<FactorKey, string> = {
   warmth: ACCENTS.hot,
   dry: ACCENTS.info,
-  rainDays: ACCENTS.cold,
-  sun: ACCENTS.mod,
-  humidity: ACCENTS.teal,
-  wind: "var(--color-m-wind)",
 };
 
 /**

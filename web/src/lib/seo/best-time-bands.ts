@@ -69,15 +69,30 @@ export const TAG_COLOR: Record<Tag, string> = {
  * 0–100 scale as one with them — otherwise simply adding factors would have pushed every
  * normals-less destination down a band.
  */
-export type FactorKey = "warmth" | "dry" | "rainDays" | "sun" | "humidity" | "wind";
+export type FactorKey = "warmth" | "dry";
 
+/**
+ * THE WEIGHTS ARE PUBLISHED COPY, NOT A FREE PARAMETER.
+ *
+ * /best-time-to-visit states its own method on the hub, in all 34 languages: "Typical daytime
+ * highs between 20 and 28 °C score full marks … Temperature carries roughly 60% of the score",
+ * "The month's average rainfall total makes up the remaining 40%", and — in `bt.limits` — "what
+ * the score does not include: … humidity, wind and short-lived extremes".
+ *
+ * A first pass of this round added wet days, sunshine, humidity and wind as scoring factors and
+ * reweighted temperature to 46%. Each was defensible on its own; together they made four
+ * sentences of the page's own description false, one of them a direct contradiction (the page
+ * said it excluded humidity and wind while scoring on them). Either the sentence goes or the
+ * code does, and translating four paragraphs into 34 languages to license a 5 %-weight humidity
+ * term is the wrong trade. Wind, sunshine and humidity are still PULLED and still SHOWN, as three
+ * columns of the month table — displayed, not scored, which is exactly what `bt.limits` says.
+ *
+ * `best-time-method.guard.test.ts` reads the numbers out of the copy and fails if either side
+ * moves without the other.
+ */
 export const FACTOR_WEIGHT: Record<FactorKey, number> = {
-  warmth: 0.46,
-  dry: 0.26,
-  rainDays: 0.13,
-  sun: 0.07,
-  humidity: 0.05,
-  wind: 0.03,
+  warmth: 0.6,
+  dry: 0.4,
 };
 
 export interface Factor {
@@ -96,15 +111,6 @@ export interface MonthInput {
   low?: number | null;
   /** Monthly precipitation total, mm. */
   rain: number | null;
-  /** Days with measurable rain in the month. */
-  wetDays?: number | null;
-  daysInMonth?: number;
-  /** Mean daily maximum wind, km/h. */
-  wind?: number | null;
-  /** Mean sunshine, hours per day. */
-  sun?: number | null;
-  /** Mean relative humidity, %. */
-  humidity?: number | null;
 }
 
 export interface MonthEval {
@@ -126,8 +132,8 @@ export interface MonthEval {
   limitingSide: "hot" | "cold" | null;
 }
 
-/** The pleasant daytime band, °C. Outside it the warmth factor falls off per degree. */
-export const PLEASANT_LOW = 21;
+/** The pleasant daytime band, °C — the "between 20 and 28 °C" of the published method. */
+export const PLEASANT_LOW = 20;
 export const PLEASANT_HIGH = 28;
 /** Points lost per degree outside the pleasant band. 6 is the long-standing house figure. */
 const PER_DEGREE = 6;
@@ -186,36 +192,6 @@ export function dryScore(rainMm: number): number {
   return clamp100(100 * Math.exp(-rainMm / DRY_SCALE_MM));
 }
 
-/** Dryness from the COUNT of rainy days — a different question from the total, and the one a
- *  traveller actually feels: 60 mm in two storms beats 60 mm spread over twenty afternoons. */
-export function rainDayScore(wetDays: number, daysInMonth: number): number {
-  const share = Math.max(0, Math.min(1, wetDays / Math.max(1, daysInMonth)));
-  return clamp100(100 - share * 115);
-}
-
-/** Sunshine hours per day. 9 h and up is full marks; 0 h is 0. */
-export function sunScore(hours: number): number {
-  return clamp100((hours / 9) * 100);
-}
-
-/**
- * Humidity, but only where it is a travel problem. 85 % at 5 °C is a damp winter day; 85 % at
- * 32 °C is the reason people say a place is unbearable. The penalty therefore scales with how
- * warm the month is and does not exist at all below 22 °C.
- */
-export function humidityScore(rh: number, dayHigh: number): number {
-  if (dayHigh < 22) return 100;
-  const mugginess = Math.max(0, rh - 60) / 40; // 0 at 60 %, 1 at 100 %
-  const heat = Math.min(1, (dayHigh - 22) / 10); // 0 at 22 °C, 1 from 32 °C
-  return clamp100(100 - mugginess * heat * 100);
-}
-
-/** Mean daily maximum wind, km/h. Calm up to 20; 20→45 falls away linearly. */
-export function windScore(kmh: number): number {
-  if (kmh <= 20) return 100;
-  return clamp100(100 - ((kmh - 20) / 25) * 100);
-}
-
 /**
  * Score one month. `maxRain` is the same place's wettest month, used only for the "Rainy" TAG —
  * the SCORE is on an absolute mm scale, because 300 mm is a lot of rain whether or not a
@@ -235,14 +211,7 @@ export function evalMonth(m: number, input: MonthInput, maxRain: number): MonthE
     // No reading means no opinion, not a dry month: 80 is the long-standing neutral stand-in.
     { key: "dry", value: rain == null ? 80 : dryScore(rain) },
   ];
-  const days = input.daysInMonth && input.daysInMonth > 0 ? input.daysInMonth : 30;
-  if (nn(input.wetDays)) raw.push({ key: "rainDays", value: rainDayScore(input.wetDays, days) });
-  if (nn(input.sun)) raw.push({ key: "sun", value: sunScore(input.sun) });
-  if (nn(input.humidity)) raw.push({ key: "humidity", value: humidityScore(input.humidity, dayHigh) });
-  if (nn(input.wind)) raw.push({ key: "wind", value: windScore(input.wind) });
-
-  const total = raw.reduce((s, f) => s + FACTOR_WEIGHT[f.key], 0);
-  const factors: Factor[] = raw.map((f) => ({ key: f.key, value: Math.round(f.value), weight: FACTOR_WEIGHT[f.key] / total }));
+  const factors: Factor[] = raw.map((f) => ({ key: f.key, value: Math.round(f.value), weight: FACTOR_WEIGHT[f.key] }));
   // The weighted sum, then TWO CEILINGS.
   //
   // Temperature and rain are not two considerations among several — each is close to a necessary
@@ -279,9 +248,7 @@ export function evalMonth(m: number, input: MonthInput, maxRain: number): MonthE
                 : "Cool";
 
   // The limiting factor: the lowest one that is both below LIMITING_MIN and carries enough weight
-  // to matter. A 3 %-weight wind factor at 40 cannot move the score by more than two points, so
-  // naming it would be an explanation of nothing — the threshold is "could this factor alone have
-  // cost a band", i.e. weight × shortfall ≥ 8 points.
+  // to matter — "could this factor alone have cost a band", i.e. weight × shortfall ≥ 8 points.
   const candidates = factors
     .filter((f) => f.value < LIMITING_MIN && f.weight * (100 - f.value) >= 8)
     .sort((a, b) => a.weight * (100 - a.value) - b.weight * (100 - b.value));
