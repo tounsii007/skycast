@@ -43,16 +43,20 @@ const ALLOWED = new Set(["#6b7280", "#4b5563", "#eaf2ff", "#fff", "#dbe7ff"]);
  * Kommentare entfernen — mit Zusicherung, dass dabei kein CODE verschwindet.
  *
  * Nicht ueber die Laenge: `mountain-bands.ts` besteht zu zwei Dritteln aus Begruendung, eine
- * Schwelle von 50 % der Zeichen waere dort sofort rot. Gezaehlt wird stattdessen, was nur im
- * Code vorkommt — bleiben die `export`-Woerter und die Anweisungen vollzaehlig, hat der Filter
- * nichts gefressen. (Einem Waechter hat ein Blockkommentar-Anfang im Fliesstext schon einmal
- * 2.675 Zeichen weggenommen, ohne dass es auffiel.)
+ * Schwelle von 50 % der Zeichen waere dort sofort rot. Gezaehlt wird stattdessen, was NUR im
+ * Code vorkommt — bleiben `export` und die Pfeilfunktionen vollzaehlig, hat der Filter nichts
+ * gefressen. (Einem Waechter hat ein Blockkommentar-Anfang im Fliesstext schon einmal 2.675
+ * Zeichen weggenommen, ohne dass es auffiel.)
+ *
+ * NICHT das Semikolon: die erste Fassung zaehlte es, und ein deutscher Kommentar mit zwei
+ * Semikolons darin machte den Waechter rot, obwohl kein Code fehlte. Ein Zeichen, das in Prosa
+ * vorkommt, taugt nicht als Code-Marke — derselbe Fehler eine Ebene hoeher.
  */
 function stripComments(src: string, file: string): string {
   const out = src.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/(^|[^:"'`])\/\/[^\n]*/g, "$1");
   const count = (t: string, re: RegExp) => (t.match(re) ?? []).length;
   expect(count(out, /\bexport\b/g), `${file}: Kommentarfilter hat export-Zeilen gefressen`).toBe(count(src, /\bexport\b/g));
-  expect(count(out, /;/g), `${file}: Kommentarfilter hat Anweisungen gefressen`).toBeGreaterThanOrEqual(Math.floor(count(src, /;/g) * 0.95));
+  expect(count(out, /=>/g), `${file}: Kommentarfilter hat Pfeilfunktionen gefressen`).toBe(count(src, /=>/g));
   return out;
 }
 
