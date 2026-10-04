@@ -9,7 +9,7 @@
 //               wrapper switches to `display: contents` and its children turn into grid cells.
 // Every label is an existing, already translated key (history: avg high/low/rainfall, beach: wind/
 // humidity/sunshine, climate-change: wet days) — nothing here needs a new translation.
-import { Droplet, Droplets, Sparkles, Sun, Umbrella, Wind } from "lucide-react";
+import { Droplet, Droplets, Minus, Sparkles, Sun, Umbrella, Wind } from "lucide-react";
 import { ACCENTS, tint } from "@/lib/colors";
 import { hotStyle } from "@/lib/hot";
 
@@ -32,6 +32,15 @@ export interface MonthRow {
   tagLabel: string;
   tagColor: string;
   best: boolean;
+  /** 0-100 travel-comfort score. */
+  score: number;
+  /**
+   * The already-localized word for what holds this month back ("Rainy", "Hot", "Humidity", …), or
+   * null when nothing is. A weak month used to wear a colour and a band word and say nothing about
+   * WHY — and the colour is the one part of a rating a reader cannot act on. See `limiting` in
+   * lib/seo/best-time-bands for which factors are even allowed to be named.
+   */
+  limit: string | null;
 }
 
 export interface MonthLabels {
@@ -87,11 +96,15 @@ export function MonthStrip({ rows, labels, lang }: { rows: MonthRow[]; labels: M
         {rows.map((r, i) => {
           const top = nn(r.high) ? r.high : r.mean;
           const chance = chanceOf(r);
+          // The spoken label carries what the tile SHOWS plus what its colour MEANS — the band
+          // word, and the reason behind a weak one. The colour and the ring are the two things a
+          // screen reader cannot see, so they are the two things that have to be in words.
           const aria = [
             r.long,
             r.bandLabel,
             nn(r.high) && nn(r.low) ? `${labels.high} ${f.int(r.high)}°, ${labels.low} ${f.int(r.low)}°` : nn(r.mean) ? `${f.int(r.mean)}°` : "",
             nn(r.rain) ? `${labels.rain} ${f.int(r.rain)} mm` : "",
+            r.limit ?? "",
             r.best ? labels.bestWindow : "",
           ].filter(Boolean).join(" · ");
           return (
@@ -233,11 +246,24 @@ export function MonthTable({ rows, labels, lang }: { rows: MonthRow[]; labels: M
             >
               <span className="text-xs font-semibold text-ink-soft" title={r.long}>{r.short}</span>
               <TempRange r={r} min={min} max={max} f={f} />
-              <span
-                className="justify-self-end rounded-full px-2.5 py-1 text-[11px] font-semibold xl:order-last"
-                style={{ background: tint(r.tagColor, 12), color: r.tagColor }}
-              >
-                {r.tagLabel}
+              {/* The rating, and — new — what holds it back. A month that reads "Mild 48" with
+                  no reason beside it leaves the reader with a colour they cannot act on; "Mild ·
+                  Rainy" is the sentence a travel decision is actually made on. The word comes
+                  from the single weakest FACTOR that could have cost the month a band (see
+                  `limiting`), never from a factor too light to matter. */}
+              <span className="flex flex-col items-end justify-self-end gap-0.5 xl:order-last">
+                <span
+                  className="rounded-full px-2.5 py-1 text-[11px] font-semibold"
+                  style={{ background: tint(r.tagColor, 12), color: r.tagColor }}
+                >
+                  {r.tagLabel}
+                </span>
+                {r.limit && (
+                  <span className="inline-flex max-w-[6rem] items-center gap-0.5 truncate text-[10px] leading-tight text-ink-dim" title={r.limit}>
+                    <Minus className="size-2.5 shrink-0" aria-hidden="true" />
+                    {r.limit}
+                  </span>
+                )}
               </span>
               <div className="col-span-3 flex flex-wrap gap-1.5 xl:contents">
                 <Metric icon={<Droplets className="size-3 text-cold" />} label={labels.rain} value={nn(r.rain) ? `${f.int(r.rain)} mm` : "—"} />
