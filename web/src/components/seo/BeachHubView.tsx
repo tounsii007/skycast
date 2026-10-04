@@ -50,7 +50,22 @@ export interface PlaceSeed {
   lon: number;
 }
 
-export function BeachHubView({ lang, places, live }: { lang: string; places: PlaceSeed[]; live?: ReactNode }) {
+export function BeachHubView({
+  lang,
+  places,
+  live,
+  liveByCc,
+  liveLabel = "",
+}: {
+  lang: string;
+  places: PlaceSeed[];
+  live?: ReactNode;
+  /** Je Land EIN gemessener Strand — Wert, Bandfarbe und der Slug, dem beides gehoert. */
+  liveByCc?: Record<string, { slug: string; chip: string; color: string | null }>;
+  /** Das Vorlesewort dazu. Steht in der ROUTENsprache, wie der Live-Block darueber: beide
+   *  kommen vom Server und wandern nicht mit der App-Sprache mit. */
+  liveLabel?: string;
+}) {
   const { code, tag, t: tApp } = useLocale();
   // SSR + first paint use the route language (deterministic, crawlable); after mount reflect
   // the app locale — gated on `mounted` so there is no hydration mismatch.
@@ -241,10 +256,26 @@ export function BeachHubView({ lang, places, live }: { lang: string; places: Pla
                   fuehrt DIESES Land vollstaendig und schreibt seine Zahl ins Abzeichen
                   daneben; drei von 25 ohne Weg zum Rest waeren ein abgeschnittener Satz. */}
               <SuggestRow className="relative mt-3 flex flex-wrap gap-2" tight labelMore={tApp("nav.more")} labelLess={showLessLabel(code)} tag={tag}>
-                {g.items.map((it) => (
-                  <Link key={it.slug} href={`${prefix}/beach-weather/${it.slug}`} className="group link-chip">
-                    {it.name}                  </Link>
-                ))}
+                {g.items.map((it) => {
+                  // DER WERT GEHOERT AN DEN STRAND, NICHT AN DAS LAND: „Spanien 21°" waere
+                  // erfunden, die Kueste reicht von den Kanaren bis ans Kantabrische Meer.
+                  // Zugeordnet ueber den Slug, nicht ueber die Stellung — Suche und
+                  // Buchstabenfilter ordnen die Chips um.
+                  const l = liveByCc?.[g.cc];
+                  const hit = l && l.slug === it.slug ? l : null;
+                  return (
+                    <Link key={it.slug} href={`${prefix}/beach-weather/${it.slug}`} className="group link-chip">
+                      {it.name}
+                      {hit && (
+                        <>
+                          {" "}
+                          <span dir="ltr" className="tnum font-semibold" style={hit.color ? { color: hit.color } : undefined}>{hit.chip}</span>
+                          <span className="sr-only"> {liveLabel}</span>
+                        </>
+                      )}
+                    </Link>
+                  );
+                })}
               </SuggestRow>
             </section>
           );

@@ -6,6 +6,7 @@ import { BeachHubView } from "@/components/seo/BeachHubView";
 import { CollectionHubLive } from "@/components/seo/CollectionHubLive";
 import { hubEntries } from "@/lib/seo/collection-hub-entries";
 import { beachHubMetadata, beachHubLd, beachSeeds } from "@/lib/seo/beach-hub";
+import { beachCountryLive } from "@/lib/seo/beach-country-live";
 
 export const revalidate = 1800;
 
@@ -36,10 +37,14 @@ export default async function LocalizedBeachHubPage({ params }: Props) {
   // Untranslated hub chrome → EN copy (canonical already points to EN); the beach
   // NAMES stay localized via localizedCity regardless.
   const seed = hasHubLocale(lang) ? lang : "en";
+  const seeds = beachSeeds();
+  // Das Vorlesewort in der ROUTENsprache, nicht in der Hub-Ersatzsprache: der Wert steht
+  // in einer Seite mit `lang={lang}`, und `surf.waterTemp` gibt es in allen 34.
+  const { byCc, label } = await beachCountryLive(seeds, lang);
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: beachHubLd(seed) }} />
-      <BeachHubView lang={seed} places={beachSeeds()} live={<CollectionHubLive vertical="beach" lang={lang} prefix={`/${lang}`} entries={hubEntries("beach", lang)} />} />
+      <BeachHubView lang={seed} places={seeds} liveByCc={byCc} liveLabel={label} live={<CollectionHubLive vertical="beach" lang={lang} prefix={`/${lang}`} entries={hubEntries("beach", lang)} />} />
     </>
   );
 }
