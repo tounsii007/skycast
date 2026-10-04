@@ -122,6 +122,11 @@ export async function countryBestTimeHub(slug: string, lang: PageLang): Promise<
   return { regionName: localizedCountry(cc, lang, countryName(cc)), dests: dests.map(toSeed), showCountry: false, related: await btRelated({ countryCc: cc }) };
 }
 
+/** Jeder Kontinent-Slug, den diese Vertikale UEBERHAUPT bedienen kann — die Vokabel-Liste, nicht
+ *  die der Seiten, die das Mengentor passieren. `lib/seo/subhub-vocab.ts` haelt dieselbe Liste als
+ *  reine Zeichenketten fuer den Proxy nach; `subhub-vocab.test.ts` haelt beide gleich. */
+export const BT_CONTINENT_SLUGS: readonly string[] = Object.keys(SLUG_REGION);
+
 export async function bestTimeContinentParams(): Promise<Array<{ continent: string }>> {
   const by = await destsByRegion();
   return (Object.keys(SLUG_REGION) as string[])

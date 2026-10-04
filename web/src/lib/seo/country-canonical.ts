@@ -94,6 +94,33 @@ const COUNTRY_AT_2_MULTI = new Set([
 const COUNTRY_AT_2_HUB = new Set(["country", "best-weather", "severe-weather", "weather-records"]);
 
 /**
+ * Die REISE-UNTERHUBS: `/<view>/country/<slug>` — das Land steht an Segment 3, nicht an 2.
+ *
+ * Diese Familie fehlte, und das kostete einen Soft-404 je abweichender Schreibweise. Die Seiten
+ * loesen ueber `countryCcFromSlug` auf, also ueber den Intl-Slug; der Ortsspeicher indexiert ~30
+ * Laender unter einem anderen englischen Namen, und genau diese Adressen sind im Umlauf. Gemessen
+ * am 04.10.2026 am Dev-Server, VOR dieser Zeile:
+ *
+ *     /beach-weather/country/turkey            200   205.014 B   0 h1
+ *     /event-weather/country/the-netherlands   200   204.209 B   0 h1
+ *     /beach-weather/country/turkiye           200   250.188 B   1 h1   (der kanonische Zwilling)
+ *
+ * Ein 404 waere hier falsch: der Slug IST ein Land, nur in der anderen Schreibweise — dieselbe
+ * Lage, die fuer /country/turkey und /weather/turkey/<ort> seit dem 31.08.2026 ein 301 ist. Die
+ * Regel hier eingetragen heilt wieder beide Haelften auf einmal (echter 301 durch den Proxy, und
+ * `wouldRedirect()` haelt die alte Adresse aus der Sitemap).
+ */
+const COUNTRY_AT_3_SUBHUB = new Set([
+  "airport-weather",
+  "beach-weather",
+  "best-time-to-visit",
+  "event-weather",
+  "mountains",
+  "ski-weather",
+  "surf-spots",
+]);
+
+/**
  * Whether segment 2 of this path is a country slug (and may therefore be re-keyed).
  *
  * A MULTI family needs the trailing place segment to be there. /weather/turkey with nothing after
@@ -104,6 +131,18 @@ function hasCountryAtSegment2(seg: string[]): boolean {
   if (seg.length >= 4) return COUNTRY_AT_2_MULTI.has(seg[1]);
   if (seg.length === 3) return COUNTRY_AT_2_HUB.has(seg[1]);
   return false;
+}
+
+/** `/<view>/country/<slug>` und nichts weiter — das Land steht an Segment 3. */
+function hasCountryAtSegment3(seg: string[]): boolean {
+  return seg.length === 4 && seg[2] === "country" && COUNTRY_AT_3_SUBHUB.has(seg[1]);
+}
+
+/** Das Segment, das ein Land traegt — oder 0, wenn dieser Pfad keines traegt. */
+function countrySegment(seg: string[]): 0 | 2 | 3 {
+  if (hasCountryAtSegment3(seg)) return 3;
+  if (hasCountryAtSegment2(seg)) return 2;
+  return 0;
 }
 
 /**
@@ -118,9 +157,10 @@ function hasCountryAtSegment2(seg: string[]): boolean {
  */
 export function canonicalCountryPath(path: string): string {
   const seg = path.split("/");
-  if (!hasCountryAtSegment2(seg)) return path;
-  const canonical = canonicalCountrySlug(seg[2]);
-  if (canonical === seg[2]) return path;
-  seg[2] = canonical;
+  const at = countrySegment(seg);
+  if (at === 0) return path;
+  const canonical = canonicalCountrySlug(seg[at]);
+  if (canonical === seg[at]) return path;
+  seg[at] = canonical;
   return seg.join("/");
 }

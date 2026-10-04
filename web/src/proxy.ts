@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { canonicalPath } from "@/lib/seo/canonical-path";
+import { isUnknownSubhubPath } from "@/lib/seo/subhub-vocab";
 
 // App-wide language routing (Next 16 "proxy" = former middleware). Goal: the
 // active language is ALWAYS visible in the URL for the in-app views (dashboard,
@@ -365,6 +366,18 @@ export function isUnsupportedLocalePrefix(seg1: string): boolean {
 /** Two segments, and no app/(intl)/[lang]/<child> named like the second — matches NO route. */
 export const UNSUPPORTED_LOCALE_TARGET = "/_unsupported-locale/404";
 
+/**
+ * Dasselbe Mittel fuer einen Unterhub-Slug, der nie eine Seite sein kann (siehe
+ * lib/seo/subhub-vocab.ts): auf einen Pfad umschreiben, den keine Route trifft, damit Next mit
+ * app/global-not-found.tsx antwortet — **Status 404, vor dem ersten Byte**. Im Baum selbst ist es
+ * dafuer zu spaet, denn `notFound()` im Seitenkoerper liegt unter der loading.tsx-Grenze.
+ *
+ * Eigenes Ziel, nicht UNSUPPORTED_LOCALE_TARGET: im Zugriffslog sollen die beiden Ursachen
+ * auseinanderzuhalten sein. Die Bedingung ist dieselbe — zwei Segmente, und kein
+ * app/(intl)/[lang]/<child> heisst wie das zweite.
+ */
+export const UNKNOWN_SUBHUB_TARGET = "/_unknown-subhub/404";
+
 function route(req: NextRequest): NextResponse {
   const url = req.nextUrl;
   const parts = url.pathname.split("/"); // ["", seg1, seg2, …]
@@ -411,6 +424,22 @@ function route(req: NextRequest): NextResponse {
     const dest = url.clone();
     dest.pathname = parts.length <= 2 ? "/" : "/" + parts.slice(2).join("/");
     return stampLocale(NextResponse.redirect(dest, 301), req, seg1);
+  }
+
+  // EIN UNTERHUB-SLUG, DER NIE EINE SEITE SEIN KANN → echter 404, hier und nicht im Baum.
+  //
+  // Nach dem /en-301 (der Zwilling wird erst kanonisch) und nach movedTo (ein umbenannter Slug
+  // behaelt seinen 301), vor der Sprachbehandlung: die Pruefung gilt fuer die un-prefixierte
+  // Adresse genauso wie fuer alle 34 Sprachpraefixe, und das sind dieselben drei Pfadsegmente.
+  // Reine Zeichenketten-Suche, kein Datenzugriff — siehe lib/seo/subhub-vocab.ts.
+  {
+    const unprefixed = LOCALES.has(seg1) ? "/" + parts.slice(2).join("/") : url.pathname;
+    if (isUnknownSubhubPath(unprefixed)) {
+      const dest = url.clone();
+      dest.pathname = UNKNOWN_SUBHUB_TARGET;
+      dest.search = "";
+      return NextResponse.rewrite(dest);
+    }
   }
 
   // A bare parent path with no page of its own → the hub that owns its children. Before the

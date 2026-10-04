@@ -97,6 +97,11 @@ export function countrySurfHub(slug: string, lang: PageLang): SurfRegionData | n
   return { regionName: localizedCountry(cc, lang, countryName(cc)), spots, showCountry: false, related: surfRelated({ countryCc: cc }) };
 }
 
+/** Jeder Kontinent-Slug, den diese Vertikale UEBERHAUPT bedienen kann — die Vokabel-Liste, nicht
+ *  die der Seiten, die das Mengentor passieren. `lib/seo/subhub-vocab.ts` haelt dieselbe Liste als
+ *  reine Zeichenketten fuer den Proxy nach; `subhub-vocab.test.ts` haelt beide gleich. */
+export const SURF_CONTINENT_SLUGS: readonly string[] = Object.keys(SLUG_REGION);
+
 export function surfContinentParams(): Array<{ continent: string }> {
   const by = spotsByRegion();
   return (Object.keys(SLUG_REGION) as string[])

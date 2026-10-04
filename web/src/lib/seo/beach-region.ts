@@ -98,6 +98,11 @@ export function countryBeachHub(slug: string, lang: PageLang): BeachRegionData |
   return { regionName: localizedCountry(cc, lang, countryName(cc)), beaches: seeds, showCountry: false, related: beachRelated({ countryCc: cc }), latSpan: latSpanOf(seeds, lang) };
 }
 
+/** Jeder Kontinent-Slug, den diese Vertikale UEBERHAUPT bedienen kann — die Vokabel-Liste, nicht
+ *  die der Seiten, die das Mengentor passieren. `lib/seo/subhub-vocab.ts` haelt dieselbe Liste als
+ *  reine Zeichenketten fuer den Proxy nach; `subhub-vocab.test.ts` haelt beide gleich. */
+export const BEACH_CONTINENT_SLUGS: readonly string[] = Object.keys(SLUG_REGION);
+
 export function beachContinentParams(): Array<{ continent: string }> {
   const by = beachesByRegion();
   return (Object.keys(SLUG_REGION) as string[])

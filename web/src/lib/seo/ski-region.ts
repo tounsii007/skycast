@@ -93,6 +93,11 @@ export function countrySkiHub(slug: string, lang: PageLang): SkiRegionData | nul
   return { regionName: localizedCountry(cc, lang, countryName(cc)), resorts, showCountry: false, related: skiRelated({ countryCc: cc }), latSpan: latSpanOf(resorts, lang) };
 }
 
+/** Jeder Kontinent-Slug, den diese Vertikale UEBERHAUPT bedienen kann — die Vokabel-Liste, nicht
+ *  die der Seiten, die das Mengentor passieren. `lib/seo/subhub-vocab.ts` haelt dieselbe Liste als
+ *  reine Zeichenketten fuer den Proxy nach; `subhub-vocab.test.ts` haelt beide gleich. */
+export const SKI_CONTINENT_SLUGS: readonly string[] = Object.keys(SLUG_REGION);
+
 export function skiContinentParams(): Array<{ continent: string }> {
   const by = resortsByRegion();
   return (Object.keys(SLUG_REGION) as string[])
