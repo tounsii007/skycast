@@ -172,7 +172,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "wind": "Вятър",
   },
   "ca": {
-    "snowBand.powder": "Dia de pols",
+    "snowBand.powder": "Neu pols",
     "snowBand.fresh": "Capa fresca",
     "snowBand.dusting": "Lleugera nevada",
     "snowBand.none": "Sense neu",
@@ -343,7 +343,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   },
   "da": {
     "snowBand.powder": "Pudderdag",
-    "snowBand.fresh": "Frisk lag",
+    "snowBand.fresh": "Nysne",
     "snowBand.dusting": "Let drys",
     "snowBand.none": "Ingen sne",
     "blurbLead": "{name} er kendt for {blurb}.",
@@ -512,7 +512,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "wind": "Άνεμος",
   },
   "es": {
-    "snowBand.powder": "Día de nieve polvo",
+    "snowBand.powder": "Nieve polvo",
     "snowBand.fresh": "Capa fresca",
     "snowBand.dusting": "Ligera nevada",
     "snowBand.none": "Sin nieve",
@@ -852,7 +852,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "wind": "Tuuli",
   },
   "fr": {
-    "snowBand.powder": "Jour de poudreuse",
+    "snowBand.powder": "Poudreuse",
     "snowBand.fresh": "Couche fraîche",
     "snowBand.dusting": "Fine couche",
     "snowBand.none": "Pas de neige",
@@ -1192,7 +1192,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "wind": "Vindur",
   },
   "it": {
-    "snowBand.powder": "Giornata di polvere",
+    "snowBand.powder": "Neve farinosa",
     "snowBand.fresh": "Strato fresco",
     "snowBand.dusting": "Spolverata",
     "snowBand.none": "Niente neve",
@@ -1618,7 +1618,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   },
   "nb": {
     "snowBand.powder": "Pudderdag",
-    "snowBand.fresh": "Ferskt lag",
+    "snowBand.fresh": "Nysnø",
     "snowBand.dusting": "Lett snødryss",
     "snowBand.none": "Ingen snø",
     "blurbLead": "{name} er kjent for {blurb}.",
@@ -1703,7 +1703,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   },
   "nl": {
     "snowBand.powder": "Poederdag",
-    "snowBand.fresh": "Verse laag",
+    "snowBand.fresh": "Verse sneeuw",
     "snowBand.dusting": "Dun laagje",
     "snowBand.none": "Geen sneeuw",
     "blurbLead": "{name} staat bekend om {blurb}.",
@@ -1872,7 +1872,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "wind": "Wiatr",
   },
   "pt": {
-    "snowBand.powder": "Dia de neve pó",
+    "snowBand.powder": "Neve em pó",
     "snowBand.fresh": "Camada nova",
     "snowBand.dusting": "Leve nevada",
     "snowBand.none": "Sem neve",
@@ -1957,7 +1957,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "wind": "Vento",
   },
   "ro": {
-    "snowBand.powder": "Zi cu zăpadă pufoasă",
+    "snowBand.powder": "Zăpadă pufoasă",
     "snowBand.fresh": "Strat proaspăt",
     "snowBand.dusting": "Ninsoare slabă",
     "snowBand.none": "Fără zăpadă",
@@ -2298,7 +2298,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
   },
   "sv": {
     "snowBand.powder": "Puderdag",
-    "snowBand.fresh": "Färskt lager",
+    "snowBand.fresh": "Nysnö",
     "snowBand.dusting": "Lätt snöfall",
     "snowBand.none": "Ingen snö",
     "blurbLead": "{name} är känt för {blurb}.",
