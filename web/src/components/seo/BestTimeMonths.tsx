@@ -245,12 +245,24 @@ export function MonthTable({ rows, labels, lang }: { rows: MonthRow[]; labels: M
         {rows.map((r) => {
           const chance = chanceOf(r);
           return (
+            // THE TABLE NEVER SAID WHICH MONTHS WERE THE ANSWER. Twelve rows, each with a
+            // coloured edge and a rating word, and nothing to mark the ones the card at the top
+            // of the page is recommending — while the tile strip five lines above marks them
+            // with a ring and a sparkle. A reader who scrolls past the tiles lost the window.
             <li
               key={r.m}
-              className={`grid grid-cols-[2.75rem_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 rounded-2xl border-s-[3px] bg-veil px-3 py-2.5 transition duration-200 hover:bg-veil-strong ${grid}`}
-              style={{ borderInlineStartColor: r.bandColor }}
+              className={`grid grid-cols-[2.75rem_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 rounded-2xl border-s-[3px] px-3 py-2.5 transition duration-200 hover:bg-veil-strong ${r.best ? "" : "bg-veil"} ${grid}`}
+              style={{
+                borderInlineStartColor: r.bandColor,
+                ...(r.best
+                  ? { background: `linear-gradient(90deg, ${tint(r.bandColor, 9)}, var(--color-veil))`, boxShadow: `inset 0 0 0 1px ${tint(r.bandColor, 20)}` }
+                  : null),
+              }}
             >
-              <span className="text-xs font-semibold text-ink-soft" title={r.long}>{r.short}</span>
+              <span className="flex items-center gap-1 text-xs font-semibold text-ink-soft" title={r.long}>
+                {r.best && <Sparkles className="size-2.5 shrink-0" style={{ color: r.bandColor }} aria-hidden="true" />}
+                {r.short}
+              </span>
               <TempRange r={r} min={min} max={max} f={f} />
               {/* The rating, and — new — what holds it back. A month that reads "Mild 48" with
                   no reason beside it leaves the reader with a colour they cannot act on; "Mild ·
@@ -270,6 +282,13 @@ export function MonthTable({ rows, labels, lang }: { rows: MonthRow[]; labels: M
                     {r.limit}
                   </span>
                 )}
+                {/* The score itself, as a rail rather than a number: a band word alone cannot
+                    tell a 56 from a 74, and the difference between two "Pleasant" months is the
+                    choice the reader is making. Graphics only — the word above it is what gets
+                    read out, and the aria-label of the tile strip already carries the figures. */}
+                <span className="h-1 w-14 overflow-hidden rounded-full bg-veil-strong" aria-hidden="true">
+                  <span className="block h-full rounded-full" style={{ width: `${Math.max(3, Math.min(100, r.score))}%`, background: r.tagColor }} />
+                </span>
               </span>
               <div className="col-span-3 flex flex-wrap gap-1.5 xl:contents">
                 <Metric icon={<Droplets className="size-3 text-cold" />} label={labels.rain} value={nn(r.rain) ? `${f.int(r.rain)} mm` : "—"} />
