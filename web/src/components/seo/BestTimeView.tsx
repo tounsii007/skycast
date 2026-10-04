@@ -347,8 +347,11 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
         <OutlookStrip days={fbOutlook} lang={lang} heading={t("nextTwoWeeks", { name: p.name })} badge={t("liveForecast")} />
         <CitySuggestions lat={p.lat} lon={p.lon} basePath={`${prefix}/best-time-to-visit`} heading={t("nearbyHeading", { country: localizedCountry(p.countryCode, lang) })} lang={lang} countryCode={p.countryCode} excludeSlug={p.slug} />
         {fbDests.length > 0 && (
-          <section className="rounded-3xl glass p-5" aria-labelledby="bt-world-h">
-            <h2 id="bt-world-h" className="flex items-center gap-1.5 text-sm font-semibold text-ink"><Sparkles className="size-4" style={{ color: ACCENTS.info }} aria-hidden="true" />{t("worldHeading")}</h2>
+          <section className="rounded-3xl glass p-5" aria-labelledby="bt-world-fb-h">
+            {/* Its own id: this block and the one on the full render are exclusive branches, so
+                the document never carries the pair — but a FILE that defines one id twice is a
+                trap waiting for someone to render both, and the guard is right to say so. */}
+            <h2 id="bt-world-fb-h" className="flex items-center gap-1.5 text-sm font-semibold text-ink"><Sparkles className="size-4" style={{ color: ACCENTS.info }} aria-hidden="true" />{t("worldHeading")}</h2>
             <p className="mt-1 text-[11px] text-ink-dim">{t("worldNote")}</p>
             <div className="mt-3"><ShuffledDestinations items={fbDests} basePath={`${prefix}/best-time-to-visit`} count={12} /></div>
           </section>

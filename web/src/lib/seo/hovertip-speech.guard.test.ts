@@ -49,6 +49,11 @@ const TRAEGT_SCHON_EINEN_WERT: Array<{ file: string; expr: string; why: string }
     expr: "consensus",
     why: 'fmt(d.ui.agreeTitle, { n, total }) — "3 von 5 Modellen", die Kachel zeigt die Prozentform',
   },
+  {
+    file: "src/components/seo/MonthClimateChart.tsx",
+    expr: "aria",
+    why: 'Unmittelbar darueber aus vier Teilen zusammengesetzt — Monatsname, Bandwort, "Avg high 17°, Avg low 4°" und das Fensterwort — und mit " · " verbunden. Die Saeule selbst zeigt nur den Hoechstwert, das Etikett traegt also mehr als sie.',
+  },
 ];
 
 function tsxFiles(dir: string): string[] {
