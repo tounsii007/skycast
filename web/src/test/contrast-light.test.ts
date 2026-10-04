@@ -170,3 +170,23 @@ describe("light theme token contrast (WCAG 2.1 AA)", () => {
     });
   }
 });
+
+// ── Die Hoehenrampe der Gipfel-Rangliste ─────────────────────────────────────
+//
+// Sie faerbt BALKEN, keinen Text, und braucht deshalb 3:1 statt 4,5:1 (WCAG 1.4.11,
+// "Non-text Contrast") — aber gegen ihr EIGENES Gleis, nicht gegen die Karte: die Balken liegen
+// in `bg-veil-strong`. Gemessen am 04.10.2026 im hellen Thema lag die oberste Stufe bei 1,11:1,
+// und das ist die Stufe der zwoelf Achttausender, also die Kopfzeile von /mountains.
+describe("light theme: Hoehenrampe der Rangliste (Nicht-Text-Kontrast)", () => {
+  const veilStrong = readRgbaToken("veil-strong");
+  // Das Gleis: `--color-veil-strong` auf dem Glas der Karte auf dem Seitenhintergrund.
+  const glass = over(panel.rgb, panel.alpha, bg);
+  const trackRgb = over(veilStrong.rgb, veilStrong.alpha, glass);
+  for (const tok of ["alt-veg", "alt-rock", "alt-rock-high", "alt-snow"] as const) {
+    const rgb = readHexToken(tok);
+    it(`${tok} clears 3:1 on its own track`, () => {
+      const ratio = contrastRatio(rgb, trackRgb);
+      expect(ratio, `${tok} on veil-strong track = ${round2(ratio)}:1 (need >= 3:1)`).toBeGreaterThanOrEqual(3);
+    });
+  }
+});
