@@ -154,7 +154,20 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
   const snowBars = snow.days.map((d) => ({ label: fmtDay(d.date), value: d.snowfallCm, color: SNOW_BAND_COLOR[snowBandOf(d.snowfallCm)] }));
   // Vorgelesen wird die STUFE je Tag, nicht die Zentimeter: die stehen als sichtbarer Text im
   // Ausblicksraster direkt darunter. Was fehlte, war das Wort zur Farbe.
-  const snowBandText = snow.days.map((d) => `${fmtDay(d.date)}${labelSep(lang)}${t(`snowBand.${snowBandOf(d.snowfallCm)}`)}`).join(". ");
+  //
+  // DER TAG WIRD HIER AUSGESCHRIEBEN, nicht abgekuerzt wie in den Balken. `fmtDay` ist
+  // `weekday: "short"`, weil eine Balkenspalte 52 px breit ist — aber dieser Satz ist
+  // `sr-only` und hat keine Breite. Zwei Gegenleser haben unabhaengig voneinander gemeldet,
+  // was die Abkuerzung dort anrichtet: ICU liefert fuer Japanisch 「木」 und fuer Koreanisch
+  // 「목」, je ein einzelnes Zeichen, und eine Vorlesestimme liest das isolierte 木 als „ki"
+  // — also „Baum: Pulverschnee". Estnisch bekommt den blanken Buchstaben „N", Litauisch
+  // „kt", Finnisch „to". In einem Raster traegt die Reihe diese Formen; allein vor einem
+  // Doppelpunkt tragen sie nichts.
+  //
+  // Die Regenleiter macht es seit immer richtig: `BestTimeView` baut ihren gesprochenen Satz
+  // aus `MONTHS_LONG`, nicht aus `MONTHS_SHORT`. Die Schneeleiter war die Abweichung.
+  const spokenDay = (iso: string) => dtf(lang, { weekday: "long", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+  const snowBandText = snow.days.map((d) => `${spokenDay(d.date)}${labelSep(lang)}${t(`snowBand.${snowBandOf(d.snowfallCm)}`)}`).join(". ");
   const powder =
     snow.freshSnow7dCm >= 25 ? { text: t("powderAlert", { cm: snow.freshSnow7dCm }), color: ACCENTS.good }
     : snow.freshSnow7dCm >= 8 ? { text: t("powderSome", { cm: snow.freshSnow7dCm }), color: "var(--color-cold)" }
