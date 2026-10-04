@@ -26,7 +26,7 @@ import { collectionLive, type CollectionVertical, type DetailPart } from "@/lib/
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { SEA_COMFORT_ORDER, SEA_COMFORT_RAMP, seaComfortOf } from "@/lib/seo/sea-comfort";
 import { SEA_STATE_RAMP, WAVE_CUTS, bandIndexOf } from "@/lib/seo/beach-score";
-import { summitTempColor } from "@/lib/seo/mountain-bands";
+import { summitTempColor, windAloftColor } from "@/lib/seo/mountain-bands";
 import { localizedCountry } from "@/lib/place-i18n";
 import { countryName } from "@/lib/seo/place-format";
 import type { PageLang } from "@/lib/seo/i18n-seo";
@@ -87,6 +87,20 @@ function detailOrder(parts: DetailPart[], legendKeys: DetailPart["key"][]): Deta
 function waveColor(v: number): { color: string } | undefined {
   const i = bandIndexOf(v, WAVE_CUTS);
   return i == null ? undefined : { color: SEA_STATE_RAMP[i] };
+}
+
+/**
+ * Der Wind in derselben Einstufung wie auf der Berg-Ortsseite und der Gipfelseite.
+ *
+ * Am Meer ist er eine Nebenangabe; am Berg ist er DIE Zahl, an der eine Tour umkehrt — ab
+ * 25 km/h spuerbar, ab 40 anstrengend, ab 60 ist ein ausgesetzter Grat kein Ort mehr zum Sein.
+ * Die zweite Chipzeile fuehrte ihn in derselben Tintenfarbe, ob 5 oder 70 km/h dranstand.
+ * Die Schnitte stehen in lib/seo/mountain-bands.ts, damit die Farbe hier und auf der
+ * Detailseite dasselbe heisst.
+ */
+function windTint(v: number): { color: string } | undefined {
+  const c = windAloftColor(v);
+  return c === "var(--color-ink-dim)" ? undefined : { color: c };
 }
 
 export async function CollectionHubLive({
@@ -222,7 +236,7 @@ export async function CollectionHubLive({
                           className="tnum"
                           // Und die Welle traegt ihre Einstufung, mit DEMSELBEN Band wie auf der
                           // Strandseite: 0,2 m und 1,8 m standen hier in derselben Farbe.
-                          style={p.key === "waveHeight" ? waveColor(p.raw) : undefined}
+                          style={p.key === "waveHeight" ? waveColor(p.raw) : p.key === "wind" && (vertical === "mountain" || vertical === "ski") ? windTint(p.raw) : undefined}
                         >
                           {p.value}
                         </span>
