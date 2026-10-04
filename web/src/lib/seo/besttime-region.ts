@@ -86,7 +86,9 @@ async function btRelated(ctx: { countryCc?: string; continentKey?: string }): Pr
     .map((slug) => ({ slug, region: SLUG_REGION[slug], count: by.get(SLUG_REGION[slug])?.length ?? 0 }))
     .filter((c) => c.count >= BT_CONTINENT_MIN)
     .map((c) => ({ key: REGION_KEY[c.region], slug: c.slug, count: c.count }));
-  return buildRelatedHubs({ countryHubs, continentHubs, ctx });
+  // Dieselbe Einteilung, aus der die Kontinentseite ihre Ziele zaehlt (lib/travel), nicht die
+  // von lib/continents — sonst stuende ein Land unter einem Kontinent, dessen Liste es nicht fuehrt.
+  return buildRelatedHubs({ countryHubs, continentHubs, ctx, continentKeyOfCc: (cc) => { const r = continentOf(cc); return r ? REGION_KEY[r] : null; } });
 }
 
 /** Title + description for a best-time region hub (hubStrings has no {token} interpolation). */

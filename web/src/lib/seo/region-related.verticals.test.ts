@@ -2,6 +2,12 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { continentSkiHub, countrySkiHub, skiContinentParams, skiCountryParams } from "./ski-region";
 import { continentHub, countryHub, continentParams, countryParams } from "./mountains-region";
 import { continentSurfHub, countrySurfHub, surfContinentParams, surfCountryParams } from "./surf-region";
+import {
+  continentBestTimeHub,
+  countryBestTimeHub,
+  bestTimeContinentParams,
+  bestTimeCountryParams,
+} from "./besttime-region";
 import type { RelatedHubs } from "./region-related";
 
 /**
@@ -34,6 +40,16 @@ const CASES: Case[] = [
     name: "surf",
     continents: async () => surfContinentParams().map((p) => [p.continent, continentSurfHub(p.continent, "en")!.related]),
     country: async () => countrySurfHub(surfCountryParams()[0].country, "en")!.related,
+  },
+  {
+    name: "besttime",
+    continents: async () => {
+      const slugs = await bestTimeContinentParams();
+      const out: Array<[string, RelatedHubs]> = [];
+      for (const { continent } of slugs) out.push([continent, (await continentBestTimeHub(continent, "en"))!.related]);
+      return out;
+    },
+    country: async () => (await countryBestTimeHub((await bestTimeCountryParams())[0].country, "en"))!.related,
   },
 ];
 
