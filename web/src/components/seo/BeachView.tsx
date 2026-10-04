@@ -62,6 +62,33 @@ const minsOfDay = (iso?: string) => { const t = hhmm(iso); if (t === "—") retu
 // (80/65/50/35) — dieselbe Zahl bekam also je nach Stelle eine andere Farbe als Bedeutung.
 const scoreColor = (s: number) => beachVerdict(s).color;
 
+/**
+ * Das Schutzfenster um den SONNENHOECHSTSTAND, nicht um 13:00 Uhr.
+ *
+ * Der Hinweis nannte in allen 34 Sprachen fest „zwischen etwa 11:00 und 15:00" — ein Fenster
+ * um 13:00. Der Hoechststand liegt aber fast nirgends um 13:00, denn er haengt davon ab, wo ein
+ * Ort INNERHALB seiner Zeitzone liegt. Aus den Sonnenzeiten, die diese Seite selbst anzeigt,
+ * gemessen am 04.10.2026: Tulum 12:38, Dubrovnik 12:36, Sylt 13:15, Tavira 13:19, Scheveningen
+ * 13:31. Am westlichen Rand einer breiten Zeitzone wird daraus mehr als eine Stunde — Spanien
+ * liegt im Sommer auf UTC+2 (Meridian 30° O), A Coruña auf 8,4° W hat seinen Hoechststand
+ * gegen 14:20. Der Satz empfahl dort Schatten ab 11:00, zwei Stunden zu frueh, und liess ihn
+ * um 15:00 enden, 40 Minuten NACH dem Hoechststand.
+ *
+ * KEIN SATZ WIRD UMFORMULIERT. Die beiden Zeiten stehen in allen 34 Sprachen als „11:00" und
+ * „15:00" — ASCII, 24 Stunden, mit Doppelpunkt, genau wie `hhmm` Sonnenauf- und -untergang
+ * schreibt (geprueft in `beach-spf-window.test.ts`). Also wird eingesetzt, nicht uebersetzt.
+ */
+export function spfWindow(note: string, sunriseMin: number | null, sunsetMin: number | null): string {
+  if (sunriseMin == null || sunsetMin == null || sunsetMin - sunriseMin < 120) return note;
+  const noon = (sunriseMin + sunsetMin) / 2;
+  const half = (m: number) => Math.round(m / 30) * 30;
+  const from = Math.max(sunriseMin, half(noon - 120));
+  const to = Math.min(sunsetMin, half(noon + 120));
+  if (to - from < 120) return note;
+  const fmt = (m: number) => `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(Math.round(m % 60)).padStart(2, "0")}`;
+  return note.replace("11:00", fmt(from)).replace("15:00", fmt(to));
+}
+
 /** Rough warm-beach window from latitude: tropics (|lat|<23.5) are year-round; temperate zones
  *  peak in their hemisphere's summer; high latitudes (|lat|>55) get a short mid-summer window.
  *  Months are 1-based; a wrap (e.g. Dec→Mar for the south) is fine for display. */
@@ -541,7 +568,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
           <span className="inline-flex items-center gap-1"><Sun className="size-3.5" style={{ color: uv.color }} aria-hidden="true" />UV {round(uvMax)} · {uv.label}</span>
           <span className="inline-flex items-center gap-1"><Sunset className="size-3.5" style={{ color: ACCENTS.warn }} aria-hidden="true" />{hhmm(day0?.sunset)}</span>
         </div>
-        {uvMax >= 6 && <p className="mt-3 text-[11px] text-ink-dim">{t("spfNote", { uvlabel: uv.label.toLowerCase() })}</p>}
+        {uvMax >= 6 && <p className="mt-3 text-[11px] text-ink-dim">{spfWindow(t("spfNote", { uvlabel: uv.label.toLowerCase() }), sr, ss)}</p>}
       </section>
 
       <section className="rounded-3xl glass p-5">
