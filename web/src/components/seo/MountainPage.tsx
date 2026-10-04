@@ -446,7 +446,15 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
   const ScoreCard = ({ s, lead = false }: { s: ActivityScore; lead?: boolean }) => {
     const color = BAND_COLOR[s.band];
     const window = s.best ? p("bestWindow", { start: `${dayPrefix(s.best.startDate)}${s.best.start}`, end: s.best.end }) : null;
-    const cause = limitWord(s);
+    // DIE URSACHE NUR, WO SIE EINE IST.
+    //
+    // `limitingFactor` nennt jeden Faktor unter 0,8 — bei einem Wert von 84 ist das ein
+    // Nebenbefund, und am 04.10.2026 stand auf der Dachstein-Seite "Klettern 84 ·
+    // Ausgezeichnet · whiteout". Drei Kacheln trugen das, und neben einem ausgezeichneten Wert
+    // liest sich ein Treiberwort wie eine Warnung. Ab Band 3 ("gut") steht die Ursache
+    // deshalb nur noch im Tooltip; sichtbar wird sie, wo der Wert sie erklaert.
+    const cause = s.band <= 2 ? limitWord(s) : null;
+    const causeForTip = limitWord(s);
     // Die zweite Zeile ist das Fenster, wo es eines gibt. Wo keines ist, sagt das Bandwort
     // darueber schon "schlecht" — dann steht hier die URSACHE, und nur wenn die Seite auch die
     // nicht kennt, der Satz "fuer den naechsten Tag unguenstig". Vorher standen alle drei
@@ -461,7 +469,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
            Band, aber nicht das Fenster und nicht die Ursache: "Wandern: 5/100, schlecht" und
            dann nichts mehr, obwohl daneben "extreme Kaelte" steht. */
         ariaLabel={[`${p(`act.${s.key}`)}: ${s.score}/100`, p(`band.${s.band}`), second, third].filter(Boolean).join(" · ")}
-        tip={{ label: p(`act.${s.key}`), value: `${s.score}/100 · ${p(`band.${s.band}`)}`, sub: [second, third].filter(Boolean).join(" · "), accent: color }}
+        tip={{ label: p(`act.${s.key}`), value: `${s.score}/100 · ${p(`band.${s.band}`)}`, sub: [second, third ?? causeForTip].filter(Boolean).join(" · "), accent: color }}
       >
         <div className="metric-tile h-full px-3.5 py-3" style={{ borderInlineStartColor: color, borderInlineStartWidth: lead ? 4 : 3 }}>
           <div className="text-[11px] font-medium text-ink-dim">{p(`act.${s.key}`)}</div>
