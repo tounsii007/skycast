@@ -235,8 +235,17 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
         <div className="mb-4 flex flex-wrap items-center gap-2">
           {reliableThrough ? (
             <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: tint(ACCENTS.good, 14), color: ACCENTS.good }}>
+              {/* KEIN `capitalize` am Wochentag. Die Klasse veraendert genau die 21 Sprachen,
+                  in denen ICU die Abkuerzung kleinschreibt — und Englisch und Deutsch, die
+                  beiden, deren Rechtschreibung den Grossbuchstaben WILL, bekommen ihn schon von
+                  ICU und sind unberuehrt. Sie wirkte also ausschliesslich dort, wo sie falsch
+                  ist: „Fiable jusqu'a Jeu.", „Spolehlive do Ct", „Tillforlitligt till Tors".
+                  Hier steht der Wochentag mitten in der Phrase, hinter einer Praeposition.
+                  Fuenf der sechs Gegenleser-Gruppen haben es unabhaengig gemeldet (04.10.2026).
+                  Die Spaltenkoepfe weiter unten behalten `capitalize`: dort steht der Tag ALLEIN
+                  in einer Zelle, und eine Zelle darf satzinitial sein. */}
               {p("reliableThrough")}
-              <span className="font-medium capitalize opacity-80">{wd(reliableThrough.date)}</span>
+              <span className="font-medium opacity-80">{wd(reliableThrough.date)}</span>
             </span>
           ) : (
             <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: tint(ACCENTS.bad, 14), color: ACCENTS.bad }}>

@@ -253,14 +253,14 @@ export async function FireWeather({ city, lang }: { city: City; lang: PageLang; 
               {peakDay && (
                 <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: tint(peakColor, 14), color: peakColor }}>
                   {p("peakDay")}
-                  <span className="font-medium capitalize opacity-80">{wd(peakDay.date)}</span>
+                  <span className="font-medium opacity-80">{wd(peakDay.date)}</span>
                   <span className="tnum font-medium opacity-80">{n(peakDay.score)}</span>
                 </span>
               )}
               {firstHighDay && (
                 <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: tint(ACCENTS.warn, 14), color: ACCENTS.warn }}>
                   {p("firstHigh")}
-                  <span className="font-medium capitalize opacity-80">{wd(firstHighDay.date)}</span>
+                  <span className="font-medium opacity-80">{wd(firstHighDay.date)}</span>
                 </span>
               )}
             </div>

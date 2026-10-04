@@ -467,7 +467,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
             <div className="mb-4 flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: tint(dayColor(bestDay), 14), color: dayColor(bestDay) }}>
                 {s("bestDay")}
-                <span className="font-medium capitalize opacity-80">{wd(bestDay.date)}</span>
+                <span className="font-medium opacity-80">{wd(bestDay.date)}</span>
                 <span className="tnum font-medium opacity-80">{mtr(bestDay.waveMaxM)}</span>
               </span>
             </div>
