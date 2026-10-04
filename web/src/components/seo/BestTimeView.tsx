@@ -551,9 +551,20 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
   // Die Stufe je Monat vorgelesen. Die Millimeter selbst stehen schon im aria-label der
   // Monatskacheln darueber und in der Monatstabelle - wiederholt wird hier NICHT die Zahl,
   // sondern das Wort zur Farbe, das es bisher nirgends gab.
+  //
+  // EIN SUPERLATIV, DER VIERMAL VORKOMMT, IST KEINER. `rainBand.wettest` heisst "am nassesten",
+  // bezeichnet aber das oberste VIERTEL — auf /best-time-to-visit/santorini sagte die
+  // vorgelesene Zeile deshalb "Januar: Am nassesten. Februar: Am nassesten. Maerz: Am nassesten.
+  // … Dezember: Am nassesten", und zwar unmittelbar nach dem sichtbaren Chip "Am nassesten:
+  // Dezember, 54 mm". Zwei Aussagen derselben Karte, die einander widersprechen. Das Wort bleibt
+  // jetzt dem EINEN nassesten Monat; die uebrigen Monate des obersten Bandes lesen "Nass".
+  const spokenBand = (m: number, r: number) => {
+    const key = rainBandFor(r);
+    return t(`rainBand.${key === "wettest" && m !== wettestMonth?.m ? "wet" : key}`);
+  };
   const rainBandText = rainMonths.length >= 2
     // Monate ohne Messwert werden uebersprungen, statt still als "trocken" durchzugehen.
-    ? precs.map((r, m) => (nn(r) ? `${MONTHS_LONG[m]}${labelSep(lang)}${t(`rainBand.${rainBandFor(r)}`)}` : null)).filter(Boolean).join(". ")
+    ? precs.map((r, m) => (nn(r) ? `${MONTHS_LONG[m]}${labelSep(lang)}${spokenBand(m, r)}` : null)).filter(Boolean).join(". ")
     : null;
 
   const outlook = (forecast?.daily ?? []).slice(0, 16).map((d) => ({ date: new Date(`${d.date}T00:00:00Z`), code: d.weatherCode, hi: round(d.tempMax), lo: round(d.tempMin), pop: round(d.precipitationProbability) }));

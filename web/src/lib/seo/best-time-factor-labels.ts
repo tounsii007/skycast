@@ -29,7 +29,14 @@ export function factorLabels(lang: string): Record<FactorKey, string> {
  */
 export function limitLabel(lang: string, e: MonthEval): string | null {
   if (e.limiting == null) return null;
-  if (e.limiting === "warmth") return bestTimeStrings(lang)(e.limitingSide === "cold" ? "tag.Cold" : "tag.Hot");
+  // COOL, NOT COLD, on the cold side.
+  //
+  // `tag.Cold` is a TAG — it means a monthly mean under 7 °C — and using the same word as the
+  // limiting reason put two band words next to each other that read as a contradiction: Santorini
+  // in January came out "Pleasant · Cold" (a 14 °C day, held back by being under the pleasant
+  // band). `tag.Cool` is the milder word, exists in all 34 languages, and is never a tag on the
+  // same row: the engine suppresses the warmth limit whenever the month is already tagged Cold.
+  if (e.limiting === "warmth") return bestTimeStrings(lang)(e.limitingSide === "cold" ? "tag.Cool" : "tag.Hot");
   return factorLabels(lang)[e.limiting];
 }
 
