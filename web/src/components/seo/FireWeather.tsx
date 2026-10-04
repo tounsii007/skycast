@@ -67,6 +67,12 @@ export async function FireWeather({ city, lang }: { city: City; lang: PageLang; 
   // eigene Form, und in Lettisch unterscheidet sie sich in der Grossschreibung
   // („ceturtd." statt „Ceturtd."). Siehe lib/weekday-in-phrase.ts.
   const wd = (date: string) => weekdayShortInPhrase(new Date(`${date}T12:00:00`), bcp);
+  // Der AUSGESCHRIEBENE Tag fuer die nur VORGELESENEN Saetze. `wd` ist die Abkuerzung,
+  // weil eine Spalte oder Pille schmal ist — ein sr-only-Absatz hat keine Breite. ICU
+  // liefert fuer Japanisch 「木」 und Koreanisch 「목」, je ein einzelnes Zeichen, und eine
+  // Vorlesestimme liest das isolierte 木 als „ki": „Baum". Estnisch bekommt den blanken
+  // Buchstaben „N", Litauisch „kt". Siehe v1.37.34, wo dasselbe fuer SkiView behoben wurde.
+  const spokenDay = (date: string) => dtf(bcp, { weekday: "long" }).format(new Date(`${date}T12:00:00`));
 
   const data = await getFireCached(city.lat, city.lon);
   // ONE canonical path per render, built from the RESOLVED place: the breadcrumb leaf, the WebPage
@@ -110,7 +116,7 @@ export async function FireWeather({ city, lang }: { city: City; lang: PageLang; 
   const days = data.days.slice(0, 7);
   // Die Woche als Satz: je Tag der Wert, seine Stufe und die drei Treiber, aus denen er kommt.
   const outlookText = days
-    .map((day) => `${wd(day.date)}${labelSep(lang)}${n(day.score)}, ${day.danger ? p(`danger.${day.danger}`) : "—"}. ${n(day.tMaxC, 0)} °C, ${p("humidity")} ${n(day.rhMinPct)} %, ${p("wind")} ${n(day.windMaxKmh)} ${speedUnit("metric", lang)}`)
+    .map((day) => `${spokenDay(day.date)}${labelSep(lang)}${n(day.score)}, ${day.danger ? p(`danger.${day.danger}`) : "—"}. ${n(day.tMaxC, 0)} °C, ${p("humidity")} ${n(day.rhMinPct)} %, ${p("wind")} ${n(day.windMaxKmh)} ${speedUnit("metric", lang)}`)
     .join(". ");
 
   const summary = p("summary", { level: dangerLabel.toLowerCase(), score: n(data.score) });

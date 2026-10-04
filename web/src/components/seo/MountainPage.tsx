@@ -93,6 +93,12 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
    */
   const m = (v: number | null | undefined) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 0, useGrouping: true })} m`);
   const wd = (date: string) => dtf(bcp, { weekday: "short" }).format(new Date(`${date}T12:00:00`));
+  // Der AUSGESCHRIEBENE Tag fuer die nur VORGELESENEN Saetze. `wd` ist die Abkuerzung,
+  // weil eine Spalte oder Pille schmal ist — ein sr-only-Absatz hat keine Breite. ICU
+  // liefert fuer Japanisch 「木」 und Koreanisch 「목」, je ein einzelnes Zeichen, und eine
+  // Vorlesestimme liest das isolierte 木 als „ki": „Baum". Estnisch bekommt den blanken
+  // Buchstaben „N", Litauisch „kt". Siehe v1.37.34, wo dasselbe fuer SkiView behoben wurde.
+  const spokenDay = (date: string) => dtf(bcp, { weekday: "long" }).format(new Date(`${date}T12:00:00`));
   /**
    * Der Wochentag vor eine Uhrzeit — aber nur, wenn sie nicht heute ist.
    *
@@ -270,7 +276,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
       })()
     : snowDays[0] ?? null;
   const outlookText = data.days
-    .map((d) => `${wd(d.date)}${labelSep(lang)}${d.tMaxC == null ? "—" : `${n(d.tMaxC, 0)} °C`} / ${d.tMinC == null ? "—" : `${n(d.tMinC, 0)} °C`}${(d.snowfallCm ?? 0) > 0 ? `, ${p("snowfall")} ${n(d.snowfallCm, 1)} cm` : ""}${d.gustMaxKmh != null ? `, ${p("gusts")} ${n(d.gustMaxKmh)} ${speedUnit("metric", lang)}` : ""}`)
+    .map((d) => `${spokenDay(d.date)}${labelSep(lang)}${d.tMaxC == null ? "—" : `${n(d.tMaxC, 0)} °C`} / ${d.tMinC == null ? "—" : `${n(d.tMinC, 0)} °C`}${(d.snowfallCm ?? 0) > 0 ? `, ${p("snowfall")} ${n(d.snowfallCm, 1)} cm` : ""}${d.gustMaxKmh != null ? `, ${p("gusts")} ${n(d.gustMaxKmh)} ${speedUnit("metric", lang)}` : ""}`)
     .join(". ");
 
   // Temperature interpolated to any altitude, from the surface (grid) reading + the pressure levels.
@@ -755,7 +761,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
               {snowiestDay && (
                 <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: tint(FROST, 16), color: FROST }}>
                   {p("snowiestDay")}
-                  <span className="font-medium capitalize opacity-80">{wd(snowiestDay.date)}</span>
+                  <span className="font-medium opacity-80">{wd(snowiestDay.date)}</span>
                   <span className="tnum font-medium opacity-80" dir="ltr">{n(snowiestDay.snowfallCm, 1)} cm</span>
                 </span>
               )}

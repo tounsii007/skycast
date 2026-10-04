@@ -215,6 +215,12 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
   // eigene Form, und in Lettisch unterscheidet sie sich in der Grossschreibung
   // („ceturtd." statt „Ceturtd."). Siehe lib/weekday-in-phrase.ts.
   const wd = (date: string) => weekdayShortInPhrase(new Date(`${date}T12:00:00`), bcp);
+  // Der AUSGESCHRIEBENE Tag fuer die nur VORGELESENEN Saetze. `wd` ist die Abkuerzung,
+  // weil eine Spalte oder Pille schmal ist — ein sr-only-Absatz hat keine Breite. ICU
+  // liefert fuer Japanisch 「木」 und Koreanisch 「목」, je ein einzelnes Zeichen, und eine
+  // Vorlesestimme liest das isolierte 木 als „ki": „Baum". Estnisch bekommt den blanken
+  // Buchstaben „N", Litauisch „kt". Siehe v1.37.34, wo dasselbe fuer SkiView behoben wurde.
+  const spokenDay = (date: string) => dtf(bcp, { weekday: "long" }).format(new Date(`${date}T12:00:00`));
   const dayTier = (d: { waveMaxM: number | null; wavePeriodMaxS: number | null }) => surfQuality(d.waveMaxM, d.wavePeriodMaxS)?.tier ?? "flat";
   const dayColor = (d: { waveMaxM: number | null; wavePeriodMaxS: number | null }) => TIER_COLOR[dayTier(d)];
   const outlookCols: ScrubCol[] = days.map((d, i) => ({
@@ -240,7 +246,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
   const bestDay = days.length >= 2 && bestIdx > 0 ? days[bestIdx] : null;
   // Der Ausblick als Satz: je Tag Hoehe, Periode, Richtung und Stufe.
   const outlookText = days
-    .map((d) => `${wd(d.date)}${labelSep(lang)}${mtr(d.waveMaxM)}, ${s("period")} ${sec(d.wavePeriodMaxS)}${d.waveDirDeg != null ? `, ${dir(d.waveDirDeg)}` : ""} — ${s(`quality.${dayTier(d)}`)}`)
+    .map((d) => `${spokenDay(d.date)}${labelSep(lang)}${mtr(d.waveMaxM)}, ${s("period")} ${sec(d.wavePeriodMaxS)}${d.waveDirDeg != null ? `, ${dir(d.waveDirDeg)}` : ""} — ${s(`quality.${dayTier(d)}`)}`)
     .join(". ");
 
   return (

@@ -59,6 +59,12 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
   // eigene Form, und in Lettisch unterscheidet sie sich in der Grossschreibung
   // („ceturtd." statt „Ceturtd."). Siehe lib/weekday-in-phrase.ts.
   const wd = (date: string) => weekdayShortInPhrase(new Date(`${date}T12:00:00`), bcp);
+  // Der AUSGESCHRIEBENE Tag fuer die nur VORGELESENEN Saetze. `wd` ist die Abkuerzung,
+  // weil eine Spalte oder Pille schmal ist — ein sr-only-Absatz hat keine Breite. ICU
+  // liefert fuer Japanisch 「木」 und Koreanisch 「목」, je ein einzelnes Zeichen, und eine
+  // Vorlesestimme liest das isolierte 木 als „ki": „Baum". Estnisch bekommt den blanken
+  // Buchstaben „N", Litauisch „kt". Siehe v1.37.34, wo dasselbe fuer SkiView behoben wurde.
+  const spokenDay = (date: string) => dtf(bcp, { weekday: "long" }).format(new Date(`${date}T12:00:00`));
 
   const data = await getEnsembleCached(city.lat, city.lon);
   // ONE canonical path per render, built from the RESOLVED place: the breadcrumb leaf, the WebPage
@@ -143,13 +149,13 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
   // darunter, und die ist ihre vorgelesene Fassung; sie hier zu wiederholen waere Doppelung.
   const coneText = days.some((d) => d.tHighP10 != null && d.tHighP90 != null)
     ? days
-        .map((d) => `${wd(d.date)}${labelSep(lang)}${deg(d.tHighMedian)}${d.tHighP10 != null && d.tHighP90 != null ? ` (${p("range")} ${numRange(deg(d.tHighP10), deg(d.tHighP90), lang)})` : ""}`)
+        .map((d) => `${spokenDay(d.date)}${labelSep(lang)}${deg(d.tHighMedian)}${d.tHighP10 != null && d.tHighP90 != null ? ` (${p("range")} ${numRange(deg(d.tHighP10), deg(d.tHighP90), lang)})` : ""}`)
         .join(". ")
     : null;
   // Die Regenreihe: die Wahrscheinlichkeit steht zwar in der Tabelle, die MENGE aber nicht -
   // die lag ausschliesslich im Tooltip der Balken.
   const rainText = days.some((d) => d.rainProb != null)
-    ? days.map((d) => `${wd(d.date)}${labelSep(lang)}${pctOf(d.rainProb)}, ${p("rainMedian")} ${n(d.rainMedianMm, 1)} mm`).join(". ")
+    ? days.map((d) => `${spokenDay(d.date)}${labelSep(lang)}${pctOf(d.rainProb)}, ${p("rainMedian")} ${n(d.rainMedianMm, 1)} mm`).join(". ")
     : null;
 
   // Cross-links: this country's other cities' confidence pages.
