@@ -38,7 +38,9 @@ const FAMOUS_ORDER: Array<string | string[]> = [
 // Named through localizedDestinationName, not localizedCity: most of these are not settlements,
 // and on /ar the city table alone left Koh Samui, Maui, Amalfi and Punta Cana in Latin although
 // their own beach pages name them natively.
-const ISLANDS: Array<{ slug: string; en: string; cc: string }> = [
+/** Exported for island-exonyms.guard.test.ts, which checks every one of them renders
+ *  natively in the nine non-Latin-script languages. */
+export const ISLANDS: Array<{ slug: string; en: string; cc: string }> = [
   { slug: "bali", en: "Bali", cc: "ID" }, { slug: "maldives", en: "Maldives", cc: "MV" }, { slug: "tenerife", en: "Tenerife", cc: "ES" },
   { slug: "mallorca", en: "Mallorca", cc: "ES" }, { slug: "ibiza", en: "Ibiza", cc: "ES" }, { slug: "gran-canaria", en: "Gran Canaria", cc: "ES" },
   { slug: "lanzarote", en: "Lanzarote", cc: "ES" }, { slug: "fuerteventura", en: "Fuerteventura", cc: "ES" }, { slug: "santorini", en: "Santorini", cc: "GR" },
