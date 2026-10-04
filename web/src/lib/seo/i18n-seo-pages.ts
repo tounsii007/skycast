@@ -42,6 +42,7 @@ import { UV_PS_LOCALES } from "./uv-locales";
 import { I18N_GAPFILL_LOCALES } from "./i18n-gapfill-locales";
 import { REGION_HUB_FAQ_LOCALES } from "./region-hub-faq-locales";
 import { RECORDS_NEWS_FAQ_LOCALES } from "./records-news-faq-locales";
+import { SUMMARY_CHIP_LOCALES } from "./summary-chip-locales";
 
 const EN: Record<string, string> = {
   "home.metaTitle": "Weather Today, 16-Day Forecast & Rain Radar — Weathervio",
@@ -4329,6 +4330,14 @@ for (const [lang, m] of Object.entries(REGION_HUB_FAQ_LOCALES)) {
 
 // records.hub.* + news.faq* — the two families that shipped with no FAQ at all.
 for (const [lang, m] of Object.entries(RECORDS_NEWS_FAQ_LOCALES)) {
+  LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
+}
+
+// Die Zusammenfassungs-Chips der Fachansichten (nowcast.* / surf.bestDay / confidence.* /
+// fire.* / hydro.*). Alle zehn gab es nur auf EN und DE, und `ps()` faellt je SCHLUESSEL
+// zurueck — also standen sie auf 32 Sprachen sichtbar englisch da, auf Seiten mit eigenem
+// hreflang. Siehe summary-chip-locales.ts.
+for (const [lang, m] of Object.entries(SUMMARY_CHIP_LOCALES)) {
   LOCALES[lang as PageLang] = { ...(LOCALES[lang as PageLang] ?? {}), ...m };
 }
 
