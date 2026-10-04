@@ -79,6 +79,7 @@ export function BeachRegionHub({
   const bcp = BCP47[lang];
   const prefix = lang === "en" ? "" : `/${lang}`;
   const t = hubStrings(lang);
+  const listHeadingId = "beach-region-list";
   /** hubStrings has no placeholder interpolation — fill {tokens} here. */
   const tv = (k: string, vars: Record<string, string | number>) => {
     let s = t(k);
@@ -177,7 +178,21 @@ export function BeachRegionHub({
       {filtered.length === 0 ? (
         <p role="status" className="py-12 text-center text-sm text-ink-dim">{t("beach.none")}</p>
       ) : (
-        <section className="rounded-3xl glass p-5">
+        <section className="rounded-3xl glass p-5" aria-labelledby={listHeadingId}>
+          {/* DIE LISTE, FUER DIE ES DIESE SEITE GIBT, HATTE KEINE UEBERSCHRIFT. Gemessen am
+              04.10.2026 auf /de/beach-weather/continent/europe: die Gliederung sprang von der
+              H1 direkt auf „Strände nach Region entdecken" — der Block mit allen 601
+              Strandlinks dazwischen kam darin gar nicht vor. Wer nach Ueberschriften
+              navigiert, kann ihn so nicht erreichen (SC 2.4.6), und fuer die Seite selbst
+              steht ihr Hauptinhalt ohne Benennung da.
+
+              Das Wort kommt von der Schwesterkarte auf /beach-weather, die ueber genau so
+              einer Reihe schon „Wassertemperatur" schreibt — und es sagt mehr als „Strände",
+              denn es erklaert, warum Antalya oben steht. Traegt KEIN Chip einen Messwert,
+              waere es eine Luege; dann nennt die Ueberschrift schlicht die Straende. */}
+          <h2 id={listHeadingId} className="mb-3 text-sm font-semibold text-ink">
+            {filtered.some((r) => r.now) ? ps(lang, "surf.waterTemp") : t("beach.crumb")}
+          </h2>
           <SuggestRow className="flex flex-wrap gap-2" forceOpen={query.trim() !== ""}>
             {filtered.map((r) => {
               const key = seaComfortOf(r.value);
@@ -221,8 +236,28 @@ export function BeachRegionHub({
           Nebenansichten (components/seo/ExploreMore). Hier standen drei Chipreihen, deren
           Ueberschriften blosse `<p>` waren: optisch eine Gliederung, in der Gliederung der
           Seite nichts. Jetzt ein h2 mit h3-Zeilen, wie auf den 14 Ansichten daneben. */}
-      {related && (related.neighbors.length > 0 || related.european.length > 0 || related.continents.length > 0) && (
+      {related && (related.neighbors.length > 0 || related.european.length > 0 || related.sameContinent.length > 0 || related.continents.length > 0) && (
         <ExploreMore heading={t("beach.regionExplore")}>
+          {/* AUF EINER KONTINENTSEITE DIE LAENDER DIESES KONTINENTS. Gemessen am 04.10.2026:
+              die einzigen Laenderlinks der Asien-Seite waren Spanien, Griechenland, Italien,
+              Portugal, Kroatien und Frankreich — unter der Ueberschrift „Strände in
+              europäischen Ländern". Dieselben sechs auf Afrika und auf Amerika. Thailand,
+              Indonesien und die Philippinen bekamen von ihrer eigenen Kontinentseite keinen
+              einzigen Link, und jede Kontinentseite schob dieselben sechs europaeischen
+              Seiten nach oben. Das Etikett ist `beach.byCountry` — es stimmt fuer jeden
+              Kontinent und steht in allen 34 Sprachen; „europäische Länder" waere auf der
+              Asien-Seite auch mit richtigen Links noch falsch. */}
+          {related.sameContinent.length > 0 && (
+            <ExploreGroup label={t("beach.byCountry")}>
+              {related.sameContinent.map((c) => (
+                <Link key={c.slug} href={`${prefix}/beach-weather/country/${c.slug}`} className="group chip-lead">
+                  <span className="grid size-6 shrink-0 place-items-center overflow-hidden rounded-full bg-veil text-[13px] ring-1 ring-white/10"><Flag code={c.cc} /></span>
+                  <span suppressHydrationWarning>{localizedCountry(c.cc, lang, c.name)}</span> <span className="text-ink-dim">{fmtNum(c.count, bcp, { maximumFractionDigits: 0 })}</span>
+                </Link>
+              ))}
+            </ExploreGroup>
+          )}
+
           {related.neighbors.length > 0 && (
             <ExploreGroup label={t("beach.neighborHubs")}>
               {related.neighbors.map((c) => (
@@ -234,7 +269,10 @@ export function BeachRegionHub({
             </ExploreGroup>
           )}
 
-          {related.european.length > 0 && (
+          {/* Die europaeische Liste bleibt, wo sie hingehoert: auf den LAENDERseiten. Auf einer
+              Kontinentseite steht jetzt die Liste darueber, und beide zugleich waeren auf der
+              Europa-Seite dieselben Laender zweimal. */}
+          {related.sameContinent.length === 0 && related.european.length > 0 && (
             <ExploreGroup label={t("beach.europeHubs")}>
               {related.european.map((c) => (
                 <Link key={c.slug} href={`${prefix}/beach-weather/country/${c.slug}`} className="group chip-lead">
