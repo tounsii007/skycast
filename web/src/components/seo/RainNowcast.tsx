@@ -507,11 +507,18 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
           <div className="mb-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
             <h2 id="rain-nowcast-prob-heading" className="text-sm font-semibold text-ink">{p("probHeading")}</h2>
             <div className="flex flex-wrap items-center gap-2">
-              {/* Das Gegenstueck zur Spitze: die laengste Strecke, die planbar trocken bleibt. */}
-              {driestRun && (
+              {/* Das Gegenstueck zur Spitze: die laengste Strecke, die planbar trocken bleibt.
+                  Und wenn es KEINE gibt, steht das auch da: wer einen Spaziergang legen will,
+                  braucht die negative Antwort genauso, und ohne sie fehlt die Pille einfach —
+                  ein Loch, das wie ein Ausfall aussieht. Die Schwesteransicht
+                  (ForecastConfidence, `reliableNone`) macht es genau so; `dryHoursNone` war in
+                  34 Sprachen uebersetzt und hatte bis v1.37.32 keine Rendering-Stelle. */}
+              {driestRun ? (
                 <StatusPill color={ACCENTS.good}>
                   {p("dryHours")} <span className="tnum" dir="ltr">{numRange(hourClock(driestRun.from), hourClock(driestRun.to), lang)}</span>
                 </StatusPill>
+              ) : (
+                <StatusPill color={ACCENTS.bad}>{p("dryHoursNone")}</StatusPill>
               )}
               <StatusPill color={peakProb > 0 ? probInk(peakProb) : ACCENTS.good}>
                 {p("peakLabel")} <span className="tnum" dir="ltr">{n(peakProb)} %</span>
