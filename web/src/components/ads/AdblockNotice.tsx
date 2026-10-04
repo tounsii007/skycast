@@ -24,6 +24,10 @@ import {
 } from "@/lib/ads/adblock";
 
 const BRAND = "Weathervio";
+
+/** Die Kennung, auf die `aria-labelledby` des Kastens zeigt. Der Kasten steht genau einmal je
+ *  Seite (ein Hinweis, kein Baustein), eine feste Kennung ist hier also eindeutig. */
+const TITLE_ID = "adblock-notice-title";
 // Give the afterInteractive AdSense loader time to run before the network signal is
 // read, so a slow connection isn't mistaken for a blocker.
 const DETECT_DELAY_MS = 3500;
@@ -72,7 +76,12 @@ export function AdblockNotice() {
   return (
     <div
       role="region"
-      aria-label={t.title}
+      // Zeigt auf den Titel, statt ihn abzuschreiben: `aria-label={t.title}` stand hier, waehrend
+      // der Absatz unten dasselbe `t.title` rendert — dieselbe Bauform wie in FaqList, und die ist
+      // auf den Gipfelseiten zu einem Etikett „{days}-day outlook" geworden (v1.36.93). Das Ziel
+      // ist ein <p>, kein <h2>: der Kasten ist eine Bitte am Seitenende, keine Gliederungsebene,
+      // und `aria-labelledby` darf auf jedes Element zeigen.
+      aria-labelledby={TITLE_ID}
       // Steht IM Fluss am Seitenende, nicht mehr als fester Streifen ueber dem Inhalt: auf dem
       // Telefon nahm der schwebende Kasten zusammen mit Kopfbereich und Wetterkarte einen
       // Grossteil des ersten Bildschirms weg, fuer eine Bitte, die keine Antwort erzwingt.
@@ -94,7 +103,7 @@ export function AdblockNotice() {
             </svg>
           </span>
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-semibold text-ink">{t.title}</p>
+            <p id={TITLE_ID} className="text-sm font-semibold text-ink">{t.title}</p>
             <p className="mt-0.5 text-xs leading-relaxed text-ink-soft">{t.body}</p>
             {showHow && <p className="mt-2 text-xs leading-relaxed text-ink-soft">{t.howBody}</p>}
             <div className="mt-2.5 flex flex-wrap items-center gap-2">

@@ -287,7 +287,11 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
       <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>
         <h2 className="mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <HoverTip className="block" ariaLabel={p("hubWind")} tip={{ label: p("hubWind", { height: `${data.hubHeightM} m` }), value: kmh(cur.hubWindKmh), sub: p("hubWindNote", { height: `${data.hubHeightM} m` }), accent: ACCENTS.teal }}>
+          {/* MIT der Hoehe — `p("hubWind")` ohne Variable hiess hier woertlich „Wind at {height}",
+              und das war der zugaengliche Name der Kachel, nicht nur ein Tooltip-Text. Dieselbe
+              Falle wie bei `summit.outlookHeading` (v1.36.93); seit v1.37.0 haelt
+              aria-label-placeholder.guard.test.ts sie app-weit fest. */}
+          <HoverTip className="block" ariaLabel={p("hubWind", { height: `${data.hubHeightM} m` })} tip={{ label: p("hubWind", { height: `${data.hubHeightM} m` }), value: kmh(cur.hubWindKmh), sub: p("hubWindNote", { height: `${data.hubHeightM} m` }), accent: ACCENTS.teal }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("hubWind", { height: `${data.hubHeightM} m` })}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.hubWindKmh)} <span className="text-xs font-normal text-ink-dim">{speedUnit("metric", lang)}</span></div>
