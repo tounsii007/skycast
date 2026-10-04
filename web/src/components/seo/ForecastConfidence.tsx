@@ -286,7 +286,10 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
               below its content, so the strip ran 26 px out of the card (342 in 316, 15.09.2026).
               Same cure as the mountain outlook: `dense-cols` (globals.css) lets columns shrink and,
               below sm, prints every other day's `col-val` only — every value stays one tap away in
-              the scrub tooltip. */}
+              the scrub tooltip. Die Beschriftung darunter traegt dieselbe Marke: 16 px Spalte gegen
+              ein 21 px breites "Mon" lasen sich als "Sat SunMon Tue Wed" (390 px, 04.10.2026), und
+              `col-day` laesst in `dense-cols` jede zweite weichen — je 36 px, Achse in
+              Zweitagesschritten, in derselben Paritaet wie die Werte darueber. */}
           <div className={`flex items-end justify-between gap-1.5${days.length > 10 ? " dense-cols" : ""}`} dir="ltr">
             {days.map((d) => {
               const prob = d.rainProb ?? 0;
@@ -297,7 +300,7 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
                   <div className="flex h-20 w-full items-end justify-center">
                     <div className="w-full max-w-[1.75rem] rounded-t-md" style={{ height: `${Math.max(3, prob * 100)}%`, background: `linear-gradient(to top, ${strong ? ACCENTS.info : tint(ACCENTS.info, 45)}, ${tint(ACCENTS.info, 70)})` }} />
                   </div>
-                  <span className="text-[10px] font-medium capitalize text-ink-soft">{dayColumnLabel(d.date, bcp)}</span>
+                  <span className="col-day text-[10px] font-medium capitalize text-ink-soft">{dayColumnLabel(d.date, bcp)}</span>
                 </div>
               );
             })}
