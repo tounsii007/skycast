@@ -4,10 +4,13 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   CONTINENT_SUBHUB_VOCAB,
+  COUNTRY_HUB_VERTICALS,
   COUNTRY_SUBHUB_VERTICALS,
   isKnownCountrySubhubSlug,
   isUnknownSubhubPath,
 } from "./subhub-vocab";
+import { COUNTRY_AT_2_HUB } from "./country-canonical";
+import { intlCountrySlugs } from "./country-slug";
 import { BEACH_CONTINENT_SLUGS, beachContinentParams, beachCountryParams } from "./beach-region";
 import { SKI_CONTINENT_SLUGS, skiContinentParams, skiCountryParams } from "./ski-region";
 import { SURF_CONTINENT_SLUGS, surfContinentParams, surfCountryParams } from "./surf-region";
@@ -135,6 +138,40 @@ describe("country sub-hub vocabulary", () => {
   });
 });
 
+describe("two-segment country hubs", () => {
+  // Dieselbe Aussage, zwei Orte: „Segment 2 ist ein Land". Laufen die Listen auseinander, wird
+  // entweder ein Alias nicht umgeschluesselt oder ein gueltiges Land hart auf 404 gelegt.
+  it("carries the same list as COUNTRY_AT_2_HUB", () => {
+    expect([...COUNTRY_HUB_VERTICALS].sort()).toEqual([...COUNTRY_AT_2_HUB].sort());
+  });
+
+  it("cuts an invented slug in every family", () => {
+    for (const view of COUNTRY_HUB_VERTICALS) {
+      expect(isUnknownSubhubPath(`/${view}/atlantis`), view).toBe(true);
+    }
+  });
+
+  it("leaves every real country alone, in both spellings", () => {
+    for (const view of COUNTRY_HUB_VERTICALS) {
+      for (const slug of ["germany", "france", "turkiye", "turkey", "netherlands", "the-netherlands", "japan", "brazil"]) {
+        expect(isUnknownSubhubPath(`/${view}/${slug}`), `${view}/${slug}`).toBe(false);
+      }
+    }
+  });
+
+  // Die Intl-Karte ist der Rueckfall von `countryCodeForSlug` — sie muss VOLLSTAENDIG durch, nicht
+  // als 248er-Teilmenge: sie laeuft ueber alle AA..ZZ, die CLDR als Region fuehrt.
+  it("accepts the WHOLE Intl map, not a 248-code subset", () => {
+    const intl = [...intlCountrySlugs()];
+    expect(intl.length).toBeGreaterThan(240);
+    for (const slug of intl) {
+      expect(isKnownCountrySubhubSlug(slug), slug).toBe(true);
+      expect(isUnknownSubhubPath(`/country/${slug}`), slug).toBe(false);
+      expect(isUnknownSubhubPath(`/beach-weather/country/${slug}`), slug).toBe(false);
+    }
+  });
+});
+
 describe("the probe keeps its hands off everything else", () => {
   it("leaves other segment counts and other families alone", () => {
     for (const path of [
@@ -144,8 +181,6 @@ describe("the probe keeps its hands off everything else", () => {
       "/weather/germany/berlin",
       "/climate/berlin/future",
       "/weather-maps/radar",
-      "/country/atlantis",
-      "/severe-weather/atlantis",
       "/air-quality/germany/berlin",
       "/continent/europe/x",
     ]) {

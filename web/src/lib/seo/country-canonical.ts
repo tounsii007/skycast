@@ -91,7 +91,9 @@ const COUNTRY_AT_2_MULTI = new Set([
   "wind-energy",
 ]);
 
-const COUNTRY_AT_2_HUB = new Set(["country", "best-weather", "severe-weather", "weather-records"]);
+/** Exportiert fuer subhub-vocab.test.ts: die Proxy-Sonde fuehrt dieselbe Liste und darf nicht
+ *  davon abweichen — „Segment 2 ist ein Land" ist in beiden Faellen dieselbe Aussage. */
+export const COUNTRY_AT_2_HUB = new Set(["country", "best-weather", "severe-weather", "weather-records"]);
 
 /**
  * Die REISE-UNTERHUBS: `/<view>/country/<slug>` — das Land steht an Segment 3, nicht an 2.

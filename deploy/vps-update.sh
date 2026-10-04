@@ -484,6 +484,27 @@ if [ -z "$DRY_RUN" ]; then
   fi
   rm -f "$nf_file"
 
+  # ── Die Unterhub-Sonde muss einen ECHTEN 404 senden ───────────────────────────────────────
+  # Die Gegenprobe zur Zeile darueber, und sie prueft das Umgekehrte: fuer die Hub-Familien mit
+  # einem Vokabular im Repo (lib/seo/subhub-vocab.ts) schreibt der Proxy einen unmoeglichen Slug
+  # auf /_unknown-subhub/404 um, also VOR dem Streamen — Status 404. Faellt diese Sonde aus, ist
+  # das nicht sichtbar: die Seite antwortet wieder 200 + noindex und sieht damit genau aus wie
+  # die Zeile darueber, nur dass der Crawler je Muell-Adresse ~200 KB zieht.
+  #
+  # /country/<erfunden> ist der Zeuge: eine Adresse, die kein Land sein kann, auf einer Familie,
+  # deren Slug-Vorrat eine Tabelle im Repo ist. Gemessen 04.10.2026 (v1.37.22/27): 200 -> 404.
+  sh_file="$(mktemp)"
+  sh_status="$(probe_get "https://127.0.0.1/country/kein-land-mit-diesem-namen-xyz" "$sh_file")"
+  sh_bytes="$(wc -c < "$sh_file" 2>/dev/null | tr -d ' ' || echo 0)"
+  if [ "$sh_status" = "404" ]; then
+    log "subhub guard — unmoeglicher Laender-Slug: echter 404 vor dem Streamen"
+  elif [ -z "$sh_status" ] || [ "${sh_bytes:-0}" -lt 1000 ]; then
+    warn "subhub guard NICHT MESSBAR: status=${sh_status:-<leer>}, Rumpf nur ${sh_bytes:-0} Byte — Kaltstart oder eigene Bremse; von Hand nachmessen"
+  else
+    warn "SUBHUB-SONDE WEG: unmoeglicher Laender-Slug antwortet ${sh_status} statt 404 — die Proxy-Pruefung greift nicht mehr, jede Muell-Adresse zieht wieder ~200 KB"
+  fi
+  rm -f "$sh_file"
+
   # Every app container must run the image this deploy left behind, and each image must be current
   # for the checkout: skycast-app carries exactly its revision (it is rebuilt on every run), the api
   # has no api/ change since its stamp. Unlike the served version this cannot lag behind a cache,

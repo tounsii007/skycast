@@ -4,6 +4,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { NextRequest } from "next/server";
 import { proxy, UNKNOWN_SUBHUB_TARGET, UNSUPPORTED_LOCALE_TARGET } from "./proxy";
+import { COUNTRY_HUB_VERTICALS } from "@/lib/seo/subhub-vocab";
 
 /**
  * Ein Unterhub-Slug, der nie eine Seite sein kann, muss ein ECHTER 404 sein — nicht ein 200 ohne
@@ -38,6 +39,11 @@ describe("unknown sub-hub slugs", () => {
     "/beach-weather/continent/atlantis",
     "/airport-weather/country/atlantis",
     "/mountains/country/atlantis",
+    // Die zwei-segmentigen Laender-Hubs — dieselbe Grenze, ein Segment weniger.
+    "/country/atlantis",
+    "/best-weather/atlantis",
+    "/weather-records/atlantis",
+    "/severe-weather/atlantis",
   ]) {
     it(`sends ${path} to the 404`, () => {
       expect(rewrittenTo(path)).toBe(UNKNOWN_SUBHUB_TARGET);
@@ -96,6 +102,24 @@ describe("the valid sub-hubs stay untouched", () => {
       expect(rewrittenTo(path)).not.toBe(UNKNOWN_SUBHUB_TARGET);
     });
   }
+
+  // Die vier Laender-Hubs loesen ueber den Ortsspeicher auf; die Sonde darf nur das Vokabular
+  // schneiden, nicht das Mengentor nachbilden. /severe-weather/<land> verlangt zusaetzlich ein
+  // MeteoAlarm-Land — ein Land ohne Warndienst bleibt deshalb bei seinem 200 + noindex.
+  it("leaves the country hubs' own gate alone", () => {
+    for (const view of COUNTRY_HUB_VERTICALS) {
+      for (const slug of ["germany", "japan", "brazil", "turkiye", "netherlands"]) {
+        expect(rewrittenTo(`/${view}/${slug}`), `${view}/${slug}`).not.toBe(UNKNOWN_SUBHUB_TARGET);
+      }
+    }
+  });
+
+  it("applies behind a language prefix on the country hubs too", () => {
+    for (const lang of ["de", "ar", "ja"]) {
+      expect(rewrittenTo(`/${lang}/country/atlantis`), lang).toBe(UNKNOWN_SUBHUB_TARGET);
+      expect(rewrittenTo(`/${lang}/country/france`), lang).not.toBe(UNKNOWN_SUBHUB_TARGET);
+    }
+  });
 
   it("keeps the localized twins reachable too", () => {
     for (const path of ["/de/beach-weather/continent/europe", "/ar/mountains/country/nepal", "/zh/event-weather/continent/asia"]) {
