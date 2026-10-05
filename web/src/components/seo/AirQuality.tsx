@@ -5,6 +5,7 @@ import { ViewTitle } from "@/components/shell/ViewTitle";
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
+import { deCityCopy } from "@/lib/seo/de-city-copy";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
@@ -81,6 +82,9 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
   const cityLabel = cityLabelWithRegion(cityName, city, lang);
   const prefix = lang === "en" ? "" : `/${lang}`;
   const airContext = cityVerticalContext("air", lang, city);
+  // Deutscher Zusatzabsatz, nur für deutsche Orte auf der deutschen Fassung dieser Seite
+  // (lib/seo/de-city-copy). Gibt überall sonst undefined zurück; ViewProse verwirft das.
+  const deContext = deCityCopy("air", lang, city);
   // Built ONCE and reused by the breadcrumb crumb below, which rebuilt it: cityPath() costs
   // 13.1 us per call (a fresh Intl.DisplayNames per country slug; node 25, measured 30.08.2026).
   const weatherHref = `${prefix}${cityPath(city)}`;
@@ -536,7 +540,7 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
           mobile banner here (the desktop banner is hidden on mobile). */}
       <AdInArticle />
     {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-    <ViewProse paragraphs={[airContext]} />
+    <ViewProse paragraphs={[airContext, deContext]} />
     <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

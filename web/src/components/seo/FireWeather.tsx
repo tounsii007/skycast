@@ -10,6 +10,7 @@ import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
+import { deCityCopy } from "@/lib/seo/de-city-copy";
 import { fireSiteParagraph } from "@/lib/seo/fire-site-facts";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
@@ -191,6 +192,9 @@ export async function FireWeather({ city, lang }: { city: City; lang: PageLang; 
 
   // Evergreen, per-place context (place-sun-geometry.ts) — see city-vertical-context.ts.
   const sunContext = cityVerticalContext("fire", lang as never, city);
+  // Deutscher Zusatzabsatz, nur für deutsche Orte auf der deutschen Fassung dieser Seite
+  // (lib/seo/de-city-copy). Gibt überall sonst undefined zurück; ViewProse verwirft das.
+  const deContext = deCityCopy("fire", lang, city);
 
   return (
     <AdsAllowedProvider value={secondaryIndexable}>
@@ -340,7 +344,7 @@ export async function FireWeather({ city, lang }: { city: City; lang: PageLang; 
 
 
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[sunContext, siteStory]} />
+      <ViewProse paragraphs={[sunContext, siteStory, deContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

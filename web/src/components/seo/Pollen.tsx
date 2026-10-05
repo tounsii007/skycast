@@ -21,6 +21,8 @@ import { fmtNum } from "@/lib/units";
 import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript, viewPagePath } from "@/lib/seo/jsonld";
 import { dsVars } from "@/lib/seo/dataset-variables";
 import { FaqList } from "@/components/seo/FaqList";
+import { ViewProse } from "@/components/seo/ViewProse";
+import { deCityCopy } from "@/lib/seo/de-city-copy";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { PollutantMeter } from "@/components/seo/PollutantMeter";
@@ -62,6 +64,9 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
   const bcp = BCP47[lang];
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
   const cityName = localizedCity(city.name, lang, city.countryCode);
+  // Deutscher Zusatzabsatz, nur für deutsche Orte auf der deutschen Fassung dieser Seite
+  // (lib/seo/de-city-copy). Gibt überall sonst undefined zurück; ViewProse verwirft das.
+  const deContext = deCityCopy("pollen", lang, city);
   // Same-name places carry their region in the HEADING here too, exactly as the /weather page
   // does — "UV Index in Friedberg" is as ambiguous as "Weather in Friedberg" was.
   const cityLabel = cityLabelWithRegion(cityName, city, lang);
@@ -612,6 +617,9 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
           thin/empty state (matches the early-return-without-ads of the sibling
           air-quality / outdoor / mountain views). */}
       {hasData && <AdInArticle />}
+    {/* Ortsabsatz direkt vor den Fragen – derselbe Platz wie auf den übrigen Ansichten
+        (ViewProse, v1.26.11). Diese Seite trug als einzige Stadtansicht gar keinen. */}
+    <ViewProse paragraphs={[deContext]} />
     <FaqList faqs={faqs} lang={lang} />
       {hasData && (
         <>

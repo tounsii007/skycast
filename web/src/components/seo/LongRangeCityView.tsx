@@ -28,6 +28,7 @@ import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
+import { deCityCopy } from "@/lib/seo/de-city-copy";
 import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
 import { numRange, wideRange } from "@/lib/i18n-punctuation";
@@ -156,6 +157,9 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
 
   // Evergreen, per-place context (place-sun-geometry.ts) — see city-vertical-context.ts.
   const sunContext = cityVerticalContext("longrange", lang as never, city);
+  // Deutscher Zusatzabsatz, nur für deutsche Orte auf der deutschen Fassung dieser Seite
+  // (lib/seo/de-city-copy). Gibt überall sonst undefined zurück.
+  const deContext = deCityCopy("longrange", lang, city);
   return (
     <AdsAllowedProvider value={secondaryIndexable}>
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-4 pb-6">
@@ -174,6 +178,7 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
         {/* Evergreen, per-place paragraph: how much of a 35-day outlook is simply the season
             turning at this latitude. Derived from geometry — see city-vertical-context.ts. */}
         {sunContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{sunContext}</p>}
+        {deContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{deContext}</p>}
       </ViewTitle>
 
       <section className="rounded-3xl glass p-5" aria-labelledby="long-range-city-view-day-by-day">

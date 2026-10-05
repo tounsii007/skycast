@@ -41,6 +41,7 @@ import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { localizedCondition } from "@/lib/weather-codes";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
+import { deCityCopy } from "@/lib/seo/de-city-copy";
 import { heatStressSiteParagraph } from "@/lib/seo/heatstress-site-facts";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { dayColumnLabel } from "@/lib/day-column";
@@ -274,6 +275,9 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
 
   // Evergreen, per-place context (place-sun-geometry.ts) — see city-vertical-context.ts.
   const sunContext = cityVerticalContext("heat", lang as never, city);
+  // Deutscher Zusatzabsatz, nur für deutsche Orte auf der deutschen Fassung dieser Seite
+  // (lib/seo/de-city-copy). Gibt überall sonst undefined zurück; ViewProse verwirft das.
+  const deContext = deCityCopy("heat", lang, city);
 
   return (
     <AdsAllowedProvider value={secondaryIndexable}>
@@ -519,7 +523,7 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
 
 
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[siteStory, sunContext]} />
+      <ViewProse paragraphs={[siteStory, sunContext, deContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

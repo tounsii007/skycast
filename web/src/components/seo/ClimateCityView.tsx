@@ -36,6 +36,7 @@ import { placeLabels } from "@/lib/seo/ld-place-labels";
 import { monthName } from "@/lib/seo/month-name";
 import { dtf } from "@/lib/intl-cache";
 import { labelSep } from "@/lib/i18n-punctuation";
+import { deCityCopy } from "@/lib/seo/de-city-copy";
 
 const round = (n: number) => Math.round(n);
 const monthsShort = (bcp: string) => Array.from({ length: 12 }, (_, m) => monthName(bcp, m, "short"));
@@ -225,6 +226,10 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
   // supports nothing worth saying and in any language without copy. Deliberately blind to every
   // value printed elsewhere on the page — including the trend's slope and span, which appear twice
   // over, so only the FIT of that line is available here. See lib/seo/climate-city-facts.
+  // Deutscher Zusatzabsatz, nur für deutsche Orte auf der deutschen Fassung dieser Seite
+  // (lib/seo/de-city-copy). Gibt überall sonst undefined zurück; ViewProse verwirft das.
+  const deContext = deCityCopy("climate", lang, city);
+
   const cityStory = climateCityParagraph(lang, {
     name: cityLoc,
     // `degreeDaysNormal` is deliberately NOT passed. It is period-matched — accumulated only over
@@ -442,7 +447,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
       />
       <AdInArticle />
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[cityStory]} />
+      <ViewProse paragraphs={[cityStory, deContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

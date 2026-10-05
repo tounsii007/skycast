@@ -8,6 +8,7 @@ import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
+import { deCityCopy } from "@/lib/seo/de-city-copy";
 import { uvSiteParagraph } from "@/lib/seo/uv-site-facts";
 import { sunGeometry } from "@/lib/seo/place-sun-geometry";
 import { countryName, cityPath } from "@/lib/seo/place-format";
@@ -199,6 +200,9 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
 
   // Evergreen, per-place sun geometry (place-sun-geometry.ts) — see city-vertical-context.ts.
   const sunContext = cityVerticalContext("uv", lang as never, city);
+  // Deutscher Zusatzabsatz, nur für deutsche Orte auf der deutschen Fassung dieser Seite
+  // (lib/seo/de-city-copy). Gibt überall sonst undefined zurück; ViewProse verwirft das.
+  const deContext = deCityCopy("uv", lang, city);
 
   // What today and this week make of what the latitude allows — where true solar noon actually
   // falls against the clock, how broad the day's dose is against the peak the page prints five
@@ -572,7 +576,7 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
 
 
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[sunContext, uvStory]} />
+      <ViewProse paragraphs={[sunContext, uvStory, deContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

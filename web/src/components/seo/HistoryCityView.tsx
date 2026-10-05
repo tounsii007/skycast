@@ -23,6 +23,8 @@ import { trailLd, placeLd, webPageLd, faqLd, datasetLd, jsonLdScript } from "@/l
 import { dsVars } from "@/lib/seo/dataset-variables";
 import { ViewTitle } from "@/components/shell/ViewTitle";
 import { FaqList } from "@/components/seo/FaqList";
+import { ViewProse } from "@/components/seo/ViewProse";
+import { deCityCopy } from "@/lib/seo/de-city-copy";
 import { NearbyInView } from "@/components/seo/NearbyInView";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
@@ -83,6 +85,9 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
   const s = (k: string, v?: Record<string, string | number>) => histStr(lang, k, v);
   const num = (n: number) => fmtNum(n, bcp, { maximumFractionDigits: 0 });
   const cityLoc = localizedCity(city.name, lang, city.countryCode);
+  // Deutscher Zusatzabsatz, nur für deutsche Orte auf der deutschen Fassung dieser Seite
+  // (lib/seo/de-city-copy). Gibt überall sonst undefined zurück; ViewProse verwirft das.
+  const deContext = deCityCopy("history", lang, city);
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
   // The /weather leaf of the RESOLVED place, built ONCE: every crumb, breadcrumb link and sibling
   // path below rewrites this one string instead of calling cityPath() again — it cost 13.1 us a
@@ -258,6 +263,9 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
         </div>
       </section>
       <NearbyInView city={city} lang={lang} hrefFor={(c) => `${prefix}${cityPath(c).replace("/weather/", "/weather-history/")}`} />
+      {/* Ortsabsatz direkt vor den Fragen – derselbe Platz wie auf den übrigen Ansichten
+          (ViewProse, v1.26.11). Diese Seite trug als einzige Stadtansicht gar keinen. */}
+      <ViewProse paragraphs={[deContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />
