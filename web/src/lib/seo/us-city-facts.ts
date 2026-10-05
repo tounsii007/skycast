@@ -177,6 +177,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     hottest: "July and August",
     coldest: "January",
   },
+  "altoona": {
+    state: "Pennsylvania",
+    setting: "in a valley below the Allegheny Front in central Pennsylvania",
+    signature: "the front rises sharply west of the town and wrings the moisture out",
+    second: "the valley collects cold air and holds it below the ridge tops",
+    hottest: "July",
+    coldest: "January",
+  },
   "amarillo": {
     state: "Texas",
     setting: "high on the flat Texas Panhandle with nothing to break the horizon",
@@ -225,6 +233,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     hottest: "July",
     coldest: "January",
   },
+  "antelope": {
+    state: "California",
+    setting: "on the rising ground north-east of the Sacramento Valley floor",
+    signature: "the slight rise keeps the winter fog thinner than down in the valley",
+    second: "the delta breeze reaches this far inland after dark and drains the heat",
+    hottest: "July",
+    coldest: "December and January",
+  },
   "antioch": {
     state: "California",
     setting: "on the San Joaquin River where the delta begins, east of the bay hills",
@@ -232,6 +248,22 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     second: "the afternoon delta breeze is what drains the day's heat away after dark",
     hottest: "July and August",
     coldest: "December and January",
+  },
+  "apex": {
+    state: "North Carolina",
+    setting: "on the highest ground of the Piedmont ridge south-west of Raleigh",
+    signature: "the ridge line through the town is the divide between two river basins",
+    second: "the divide through the town sends its runoff into two different river systems",
+    hottest: "July",
+    coldest: "January",
+  },
+  "apopka": {
+    state: "Florida",
+    setting: "on the northern shore of Lake Apopka north-west of Orlando",
+    signature: "the big shallow lake alongside raises the humidity above the ridge average",
+    second: "the muck farmland south of the lake holds water after a heavy rain",
+    hottest: "July and August",
+    coldest: "January",
   },
   "appleton": {
     state: "Wisconsin",
@@ -277,6 +309,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     signature: "elevation rather than latitude does the cooling here",
     second: "the Blue Ridge here is among the wettest mountain country in the eastern United States",
     hottest: "July and August",
+    coldest: "January",
+  },
+  "aspen-hill": {
+    state: "Maryland",
+    setting: "on the Piedmont uplands between two creek valleys north of the District",
+    signature: "the rolling upland cools faster after dark than the tidal basin below",
+    second: "the rain-snow line in a coastal storm often settles across this county",
+    hottest: "July",
     coldest: "January",
   },
   "atlanta": {
@@ -357,6 +397,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     hottest: "July and August",
     coldest: "December and January",
   },
+  "barnstable": {
+    state: "Massachusetts",
+    setting: "on the mid-Cape shore between Cape Cod Bay and Nantucket Sound",
+    signature: "the surrounding water holds the range tighter than anywhere on the mainland",
+    second: "the Cape juts far enough into the Atlantic to take a hurricane head-on",
+    hottest: "August and July",
+    coldest: "January and February",
+  },
   "baton-rouge": {
     state: "Louisiana",
     setting: "on the first high bluff above the Mississippi below the delta",
@@ -395,6 +443,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     signature: "Gulf humidity is relentless here, and the rainfall totals are among the highest in the state",
     second: "the flat, low ground drains slowly, so a tropical system floods it for days",
     hottest: "August and July",
+    coldest: "January",
+  },
+  "beavercreek": {
+    state: "Ohio",
+    setting: "on the glaciated upland east of the Great Miami valley",
+    signature: "the upland drains its cold air down into the valley rather than holding it",
+    second: "the creek valleys below the upland collect fog on a still autumn morning",
+    hottest: "July",
     coldest: "January",
   },
   "beaverton": {
@@ -484,6 +540,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     second: "the low peninsula is exposed to surge from either side of a passing storm",
     hottest: "July and August",
     coldest: "January and December",
+  },
+  "binghamton": {
+    state: "New York",
+    setting: "where the Chenango joins the Susquehanna among the Appalachian hills",
+    signature: "the valley is one of the cloudiest spots in the country outside the north-west",
+    second: "cold air pools between the hills and keeps the valley floor below the ridges",
+    hottest: "July",
+    coldest: "January and February",
   },
   "birmingham": {
     state: "Alabama",
@@ -867,6 +931,12 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     hottest: "July and August",
     coldest: "December",
   },
+  "cedar-hill": {
+    state: "Texas",
+    setting: "on the wooded Austin Chalk escarpment south-west of Dallas",
+    signature: "the escarpment is the one rise in an otherwise level prairie",
+    second: "the hills here lift a storm line just enough to strengthen it",
+  },
   "cedar-park": {
     state: "Texas",
     setting: "on the limestone shelf of the Texas hill country north-west of Austin",
@@ -904,6 +974,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     second: "snow totals swing widely because the rain-snow line often sits across this county",
     hottest: "July and August",
     coldest: "January",
+  },
+  "ceres": {
+    state: "California",
+    setting: "on the Tuolumne River plain in the northern San Joaquin Valley",
+    signature: "the orchards here stand on ground that sees no rain for five months",
+    second: "tule fog settles over the orchards and can hold for days",
+    hottest: "July",
+    coldest: "December",
   },
   "cerritos": {
     state: "California",
@@ -953,6 +1031,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     hottest: "July",
     coldest: "January",
   },
+  "charlottesville": {
+    state: "Virginia",
+    setting: "in the Rivanna valley at the eastern foot of the Blue Ridge",
+    signature: "the ridge to the west dries the air crossing it and shelters the valley",
+    second: "an upslope snow on the Blue Ridge often leaves the town itself clear",
+    hottest: "July",
+    coldest: "January",
+  },
   "chattanooga": {
     state: "Tennessee",
     setting: "in a tight bend of the Tennessee River where it cuts through the Cumberland Plateau",
@@ -984,6 +1070,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     second: "a tropical system brushing the coast pushes water up the creeks faster than the flat ground sheds it",
     hottest: "July",
     coldest: "January and February",
+  },
+  "chesterfield": {
+    state: "Missouri",
+    setting: "in the Missouri River bottomland west of St. Louis",
+    signature: "the bottomland sits low enough that the river is the defining risk",
+    second: "the levee here exists because the valley flooded to the rooftops once",
+    hottest: "July",
+    coldest: "January",
   },
   "cheyenne": {
     state: "Wyoming",
@@ -1087,6 +1181,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     hottest: "July",
     coldest: "January and February",
   },
+  "cleveland-heights": {
+    state: "Ohio",
+    setting: "on the Allegheny Plateau rim where the land climbs off the lake plain",
+    signature: "the rise onto the plateau turns a lake-effect shower heavier than on the plain",
+    second: "the escarpment here marks where the snow belt totals begin to climb",
+    hottest: "July",
+    coldest: "January and February",
+  },
   "clifton": {
     state: "New Jersey",
     setting: "on the Passaic River plain below the first Watchung ridge",
@@ -1125,6 +1227,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     signature: "the humid inland position makes for a long, sticky summer and a brief winter",
     second: "a decaying Gulf hurricane still brings a great deal of rain this far from the coast",
     hottest: "August and July",
+    coldest: "January",
+  },
+  "collierville": {
+    state: "Tennessee",
+    setting: "on the loess uplands east of Memphis towards the Mississippi line",
+    signature: "the upland position drains better and cools faster than the bluff city west",
+    second: "the Mid-South corridor brings a severe-weather season in spring and again in autumn",
+    hottest: "July and August",
     coldest: "January",
   },
   "colorado-springs": {
@@ -1262,6 +1372,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     second: "the gap in that ridge lets a cool stream of air down into the town at dusk",
     hottest: "September and August",
     coldest: "December and January",
+  },
+  "cutler-bay": {
+    state: "Florida",
+    setting: "on the limestone flats between Biscayne Bay and the Everglades",
+    signature: "this southern end of the mainland has the warmest winter it gets",
+    second: "the low ground here was swept by a hurricane once and rebuilt behind it",
+    hottest: "August and July",
+    coldest: "January",
   },
   "cuyahoga-falls": {
     state: "Ohio",
@@ -1479,6 +1597,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     hottest: "August and September",
     coldest: "December and January",
   },
+  "draper": {
+    state: "Utah",
+    setting: "at the southern end of the Salt Lake Valley where it narrows to a point",
+    signature: "the valley narrows here and funnels the canyon winds through",
+    second: "the Wasatch immediately east collects several times the valley's snow",
+    hottest: "July",
+    coldest: "January and December",
+  },
   "dubuque": {
     state: "Iowa",
     setting: "on the Mississippi bluffs where three states meet in the driftless country",
@@ -1503,6 +1629,12 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     hottest: "July and August",
     coldest: "December and January",
   },
+  "dunwoody": {
+    state: "Georgia",
+    setting: "on the Piedmont ridges above Nancy Creek north of Atlanta",
+    signature: "the ridge country sits a shade cooler than the basin the city fills",
+    second: "a winter ice storm across this tree cover does more harm than snow",
+  },
   "durham": {
     state: "North Carolina",
     setting: "on gently rolling Piedmont clay above the Eno, on a watershed divide",
@@ -1519,6 +1651,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     hottest: "July",
     coldest: "January",
   },
+  "east-brunswick": {
+    state: "New Jersey",
+    setting: "on the inner coastal plain south-east of the Raritan tidewater",
+    signature: "the plain lies between the river and the ocean and takes little from either",
+    second: "the rain-snow line in a coastal storm often runs across this township",
+    hottest: "July and August",
+    coldest: "January",
+  },
   "east-hartford": {
     state: "Connecticut",
     setting: "on the east bank of the Connecticut opposite the capital",
@@ -1527,6 +1667,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     hottest: "July",
     coldest: "January",
   },
+  "east-lansing": {
+    state: "Michigan",
+    setting: "on the Red Cedar River immediately east of the state capital",
+    signature: "the Red Cedar valley cuts just deep enough to pool the night air",
+    second: "a lake-effect snow band can reach this far inland on a hard west wind",
+    hottest: "July",
+    coldest: "January and February",
+  },
   "east-orange": {
     state: "New Jersey",
     setting: "at the foot of the first Watchung ridge west of Newark Bay",
@@ -1534,6 +1682,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     second: "the slightly higher ground turns rain to snow more often than the harbour edge",
     hottest: "July",
     coldest: "January",
+  },
+  "east-providence": {
+    state: "Rhode Island",
+    setting: "on the east bank of the Seekonk across from the state capital",
+    signature: "the bay below delays the autumn cold and holds the spring back",
+    second: "a storm tide comes up the Seekonk before the rivers behind it rise",
+    hottest: "July",
+    coldest: "January and February",
   },
   "eastvale": {
     state: "California",
@@ -1655,6 +1811,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     hottest: "July",
     coldest: "January and February",
   },
+  "elmhurst": {
+    state: "Illinois",
+    setting: "on the flat lake plain west of Chicago above Salt Creek",
+    signature: "the plain is far enough inland for the lake breeze to arrive spent",
+    second: "the creek floods the low streets when a summer storm stalls overhead",
+    hottest: "July",
+    coldest: "January",
+  },
   "elyria": {
     state: "Ohio",
     setting: "where two branches of the Black River meet south of the Lake Erie shore",
@@ -1670,6 +1834,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     second: "the marine layer sits on this coast well into most summer mornings",
     hottest: "August and September",
     coldest: "December and January",
+  },
+  "enfield": {
+    state: "Connecticut",
+    setting: "on the Connecticut River at the Massachusetts line",
+    signature: "the broad valley runs hotter in summer and colder in winter than the shore",
+    second: "the river floods the meadows in a quick spring thaw",
+    hottest: "July",
+    coldest: "January",
   },
   "enid": {
     state: "Oklahoma",
@@ -1694,6 +1866,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     second: "the backcountry setting puts it on the wrong side of the hills when the Santa Anas blow",
     hottest: "August and September",
     coldest: "December and January",
+  },
+  "euclid": {
+    state: "Ohio",
+    setting: "on the Lake Erie shore immediately north-east of Cleveland",
+    signature: "the town sits at the western end of the snow belt the lake feeds",
+    second: "a north wind drives the lake straight into this stretch of shore",
+    hottest: "July",
+    coldest: "January and February",
   },
   "eugene": {
     state: "Oregon",
@@ -2036,6 +2216,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     second: "the mountain wall behind holds the valley heat through the summer",
     hottest: "August",
     coldest: "December and January",
+  },
+  "glenview": {
+    state: "Illinois",
+    setting: "on the North Branch moraines between Chicago and the lake",
+    signature: "the town sits far enough inland that the lake breeze arrives weakened",
+    second: "the river valley holds cold air and keeps the frost season long",
+    hottest: "July",
+    coldest: "January",
   },
   "goodyear": {
     state: "Arizona",
@@ -2535,6 +2723,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     hottest: "July",
     coldest: "January",
   },
+  "jeffersonville": {
+    state: "Indiana",
+    setting: "on the Indiana bank of the Ohio opposite Louisville",
+    signature: "the river valley holds humid air and keeps the nights close",
+    second: "the falls downstream mark where the river drops over a limestone reef",
+    hottest: "July and August",
+    coldest: "January",
+  },
   "jersey-city": {
     state: "New Jersey",
     setting: "between the Hudson estuary and Newark Bay on a low rock ridge",
@@ -2607,6 +2803,12 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     hottest: "July",
     coldest: "January",
   },
+  "kannapolis": {
+    state: "North Carolina",
+    setting: "on the Piedmont above Lake Fisher north-east of Charlotte",
+    signature: "the Piedmont position lies far from both the mountains and the sea",
+    second: "an ice storm here does more across the tree cover than snow ever does",
+  },
   "kansas-city": {
     state: "Missouri",
     setting: "on bluffs above the meeting of the Missouri and Kansas rivers",
@@ -2614,6 +2816,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     second: "humid heat pushing up from the Gulf is what makes the summer afternoons",
     hottest: "July and August",
     coldest: "January",
+  },
+  "keller": {
+    state: "Texas",
+    setting: "on the Grand Prairie uplands north of Fort Worth",
+    signature: "the upland prairie leaves the town open to air from any direction",
+    second: "the upland is high enough that a hailstorm reaches it before the valley towns",
+    hottest: "August and July",
+    coldest: "January and December",
   },
   "kendall": {
     state: "Florida",
@@ -2750,6 +2960,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     second: "the hills channel the autumn offshore winds down into the basin",
     hottest: "August and September",
     coldest: "December and January",
+  },
+  "lacey": {
+    state: "Washington",
+    setting: "on the glacial prairie east of the Puget Sound inlet head",
+    signature: "the glacial gravel underfoot drains faster than any soil around the Sound",
+    second: "the gravel prairie drains fast, so a heavy rain runs off rather than ponding",
+    hottest: "August and July",
+    coldest: "February and December",
   },
   "lafayette": {
     state: "Louisiana",
@@ -2983,6 +3201,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     hottest: "July and August",
     coldest: "January",
   },
+  "littleton": {
+    state: "Colorado",
+    setting: "on the South Platte where it leaves the foothills south of Denver",
+    signature: "the river gap is the route by which mountain air reaches the plain",
+    second: "the river gap below the foothills funnels a downslope wind onto the town",
+    hottest: "July",
+    coldest: "January and December",
+  },
   "livermore": {
     state: "California",
     setting: "in a valley east of the bay hills, open to the delta at its eastern end",
@@ -3165,6 +3391,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     hottest: "August and July",
     coldest: "January",
   },
+  "maricopa": {
+    state: "Arizona",
+    setting: "on the open Sonoran Desert floor south of the Gila River",
+    signature: "the bare basin floor heats harder than the built-up valley to the north",
+    second: "the monsoon crosses this ground from the south-east before it reaches Phoenix",
+    hottest: "July and June",
+    coldest: "December and January",
+  },
   "marietta": {
     state: "Georgia",
     setting: "on the Piedmont ridges below Kennesaw Mountain north-west of Atlanta",
@@ -3187,6 +3421,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     signature: "the prairie here is open to whatever the Gulf and the Plains send over it",
     second: "ice rather than snow is the winter hazard, and it arrives with a norther",
     hottest: "July and August",
+    coldest: "January",
+  },
+  "mclean": {
+    state: "Virginia",
+    setting: "on the Piedmont bluffs above the Potomac gorge",
+    signature: "the bluffs stand high enough to cool faster than the tidal river below",
+    second: "the gorge channels a fog up from the water on a still morning",
+    hottest: "July",
     coldest: "January",
   },
   "medford": {
@@ -3220,6 +3462,12 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     second: "the surrounding brush carries the autumn fire risk that the Santa Anas drive",
     hottest: "August",
     coldest: "December and January",
+  },
+  "mentor": {
+    state: "Ohio",
+    setting: "on the Lake Erie shore east of Cleveland behind a sand barrier",
+    signature: "this stretch of shore is where the lake-effect snow belt begins in earnest",
+    second: "the marsh behind the barrier beach holds water after a storm",
   },
   "merced": {
     state: "California",
@@ -3359,6 +3607,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     signature: "the inland edge runs hotter by afternoon than the beach a few miles east",
     second: "the wet season brings thunderstorms almost daily from May into October",
     hottest: "August and July",
+    coldest: "January",
+  },
+  "mishawaka": {
+    state: "Indiana",
+    setting: "on the St. Joseph River east of South Bend",
+    signature: "the town lies inside the Lake Michigan snow belt despite the distance",
+    second: "the river valley holds fog on a still autumn morning",
+    hottest: "July",
     coldest: "January",
   },
   "mission": {
@@ -3895,6 +4151,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     hottest: "July and August",
     coldest: "January",
   },
+  "oro-valley": {
+    state: "Arizona",
+    setting: "on the bajada below the Santa Catalina Mountains north of Tucson",
+    signature: "the slope sits high enough for the nights to cool well below the basin floor",
+    second: "the mountain above holds snow in winter while the valley stays dry",
+    hottest: "June and July",
+    coldest: "December and January",
+  },
   "oshkosh": {
     state: "Wisconsin",
     setting: "where the Fox River enters Lake Winnebago in eastern Wisconsin",
@@ -4070,6 +4334,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     second: "a coastal storm reaches here as snow while the harbour takes rain",
     hottest: "July",
     coldest: "January",
+  },
+  "pearl-city": {
+    state: "Hawaii",
+    setting: "on the ridges above Pearl Harbor on the leeward side of Oahu",
+    signature: "the Koolau range east catches the rain the trades carry in",
+    second: "the trade winds are the island's air conditioning, and the still days are the hard ones",
+    hottest: "August and September",
+    coldest: "January and February",
   },
   "pearland": {
     state: "Texas",
@@ -4308,6 +4580,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     second: "an east wind out of the Columbia Gorge brings the sharpest cold the city sees",
     hottest: "August and July",
     coldest: "January and December",
+  },
+  "potomac": {
+    state: "Maryland",
+    setting: "on the Piedmont bluffs above the river north-west of the District",
+    signature: "the bluff position cools faster after dark than the tidal basin",
+    second: "the river gorge below channels fog upstream on a still morning",
+    hottest: "July and August",
+    coldest: "January",
   },
   "poway": {
     state: "California",
@@ -4683,6 +4963,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     hottest: "July",
     coldest: "January",
   },
+  "saint-louis-park": {
+    state: "Minnesota",
+    setting: "on Minnehaha Creek immediately west of Minneapolis",
+    signature: "the chain of small lakes through the town freezes early and thaws late",
+    second: "the creek chain of lakes freezes solid and stays that way for months",
+    hottest: "July",
+    coldest: "January",
+  },
   "saint-paul": {
     state: "Minnesota",
     setting: "on the bluffs above a bend of the Mississippi, deep in the interior",
@@ -4706,6 +4994,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     second: "the valley floor collects fog and a low overcast that can hold for days in midwinter",
     hottest: "August and July",
     coldest: "December and February",
+  },
+  "salina": {
+    state: "Kansas",
+    setting: "where the Smoky Hill and Saline rivers meet in central Kansas",
+    signature: "the open plains position swings hard between the seasons",
+    second: "the dryline sets up west of here in spring and sends the storms this way",
+    hottest: "July",
+    coldest: "January",
   },
   "salinas": {
     state: "California",
@@ -4779,6 +5075,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     hottest: "September and August",
     coldest: "January and December",
   },
+  "san-jacinto": {
+    state: "California",
+    setting: "on the floor of the San Jacinto Valley below the mountain of the same name",
+    signature: "the mountain wall seals the valley off from the ocean entirely",
+    second: "the peak above holds snow into spring while the valley floor bakes",
+    hottest: "August",
+    coldest: "December and January",
+  },
   "san-jose": {
     state: "California",
     setting: "in the Santa Clara Valley, in the lee of the Santa Cruz Mountains",
@@ -4794,6 +5098,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     second: "the hills behind hold back the fog that pours through the Golden Gate",
     hottest: "September",
     coldest: "January and December",
+  },
+  "san-luis-obispo": {
+    state: "California",
+    setting: "in a valley among the volcanic Nine Sisters peaks near the central coast",
+    signature: "the gap to the sea lets marine air in each afternoon and no further",
+    second: "the peaks around the town channel the fog along the valley floor",
+    hottest: "September and October",
+    coldest: "December and January",
   },
   "san-mateo": {
     state: "California",
@@ -4976,6 +5288,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     second: "the rain comes as grey, drizzly persistence rather than as downpours",
     hottest: "August and July",
     coldest: "December and January",
+  },
+  "sheboygan": {
+    state: "Wisconsin",
+    setting: "where the Sheboygan River reaches the Lake Michigan shore",
+    signature: "the lake alongside keeps the shore cool deep into the summer",
+    second: "the harbour ice in a hard winter marks when the water stops moderating anything",
+    hottest: "July",
+    coldest: "January",
   },
   "shoreline": {
     state: "Washington",
@@ -5217,6 +5537,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     hottest: "August",
     coldest: "January",
   },
+  "summerville": {
+    state: "South Carolina",
+    setting: "on the sandy pine ridge above the Ashley River inland from Charleston",
+    signature: "the ridge stands clear of the Lowcountry marsh and its fogs",
+    second: "a hurricane crossing the harbour still arrives here with most of its rain",
+    hottest: "July",
+    coldest: "January",
+  },
   "sunnyvale": {
     state: "California",
     setting: "at the southern end of San Francisco Bay on the Santa Clara Valley floor",
@@ -5337,6 +5665,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     hottest: "July and August",
     coldest: "January and February",
   },
+  "texas-city": {
+    state: "Texas",
+    setting: "on the western shore of Galveston Bay behind a hurricane levee",
+    signature: "the bay keeps the air damp and the winters almost frost-free",
+    second: "the levee along the waterfront exists because of what a surge did here",
+    hottest: "August and July",
+    coldest: "January",
+  },
   "the-bronx": {
     state: "New York",
     setting: "on the mainland north of the East River, the only New York borough not on an island",
@@ -5390,6 +5726,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     second: "the lake is too far north-east for its breeze to reach the village",
     hottest: "July",
     coldest: "January",
+  },
+  "titusville": {
+    state: "Florida",
+    setting: "on the Indian River Lagoon opposite the Cape Canaveral barrier",
+    signature: "the lagoon and the barrier island together hold the range tight",
+    second: "the launch pads across the water are sited for the weather as much as the latitude",
+    hottest: "July and August",
+    coldest: "February and January",
   },
   "toledo": {
     state: "Ohio",
@@ -5447,6 +5791,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     hottest: "July",
     coldest: "January",
   },
+  "tuckahoe": {
+    state: "Virginia",
+    setting: "on the Piedmont uplands west of the James fall line",
+    signature: "the rise above the river keeps the nights cooler than the city below",
+    second: "snow and ice both occur because the rain-snow line sits so often nearby",
+    hottest: "July",
+    coldest: "January",
+  },
   "tucson": {
     state: "Arizona",
     setting: "in a broad Sonoran Desert basin ringed by forested mountain ranges",
@@ -5491,6 +5843,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     signature: "the foothill position runs warmer than the shore and cooler than the inland valleys",
     second: "the canyon mouths above funnel the offshore winds each autumn",
     hottest: "August",
+    coldest: "December and January",
+  },
+  "twin-falls": {
+    state: "Idaho",
+    setting: "above the Snake River canyon in southern Idaho",
+    signature: "the canyon cuts several hundred feet below the surrounding desert plain",
+    second: "the plain is high and dry enough for a frost in almost any month",
+    hottest: "July",
     coldest: "December and January",
   },
   "tyler": {
@@ -5715,6 +6075,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     hottest: "July",
     coldest: "January",
   },
+  "wauwatosa": {
+    state: "Wisconsin",
+    setting: "in the Menomonee valley immediately west of Milwaukee",
+    signature: "the valley lies beyond the reach of the lake breeze that cools the shore",
+    second: "the river valley collects cold air and holds a morning fog",
+    hottest: "July",
+    coldest: "January",
+  },
   "wellington": {
     state: "Florida",
     setting: "on the drained Everglades margin west of the Palm Beach coast",
@@ -5777,6 +6145,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     hottest: "July",
     coldest: "January and December",
   },
+  "west-lafayette": {
+    state: "Indiana",
+    setting: "on the west bank of the Wabash across from its twin city",
+    signature: "the flat prairie around leaves the town exposed from every quarter",
+    second: "the river valley collects cold air and holds a morning fog in the autumn",
+    hottest: "July and August",
+    coldest: "January",
+  },
   "west-new-york": {
     state: "New Jersey",
     setting: "on the Palisades ridge above the Hudson opposite midtown",
@@ -5784,6 +6160,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     second: "the harbour below trims the extremes the height would otherwise sharpen",
     hottest: "July",
     coldest: "January and February",
+  },
+  "west-orange": {
+    state: "New Jersey",
+    setting: "on the first Watchung ridge above the Newark basin",
+    signature: "the ridge top runs several degrees colder on a winter night than the plain below",
+    second: "a coastal storm often turns its rain to snow right along that ridge line",
+    hottest: "July",
+    coldest: "January",
   },
   "west-palm-beach": {
     state: "Florida",
@@ -5911,6 +6295,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     signature: "the hills here sit largely out of the ocean's reach",
     second: "storms that give the coast cold rain often give these hills heavy snow instead",
     hottest: "July",
+    coldest: "January",
+  },
+  "wylie": {
+    state: "Texas",
+    setting: "between two arms of Lavon Lake on the prairie north-east of Dallas",
+    signature: "the reservoir on both sides raises the humidity above the open prairie",
+    second: "the lake arms on both sides hold the evening warmth longer than the prairie",
+    hottest: "August and July",
     coldest: "January",
   },
   "yakima": {
