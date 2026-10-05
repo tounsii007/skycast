@@ -120,6 +120,19 @@ export const edgeTtlForCategory = (category: string): number => (LIVE_GATED.has(
  *   • Ein Cache-Fehler faellt NICHT in die Abweisung. `cacheGet` beantwortet Fehlschlag und
  *     Fehltreffer beide mit `null` (kv-cache, fail-open), und daraus "eingebrochen" zu folgern
  *     wuerde die Sitemap bei einem Redis-Schluckauf abschalten. Ohne Merker wird ausgeliefert.
+ *
+ * WAS ER NICHT FAENGT, damit niemand mehr Schutz unterstellt, als da ist:
+ *
+ *   • Den ERSTEN Umfang nach einem Neustart. Der Merker entsteht beim Ausliefern, also lernt ein
+ *     frischer Prozess die Zahl, die er zuerst sieht — auch eine schlechte. Am 05.10.2026 war das
+ *     live zu sehen: dieselbe Datei lieferte binnen einer halben Stunde 1, dann 504, dann 60
+ *     Themen, waehrend die Rangberechnungen zurueckkamen. Der Waechter schuetzt also gegen den
+ *     NAECHSTEN Einbruch, nicht gegen den, in dem er eingebaut wurde.
+ *   • Den langsamen Verfall. Die Schranke steht am ZULETZT ausgelieferten Umfang, nicht an einem
+ *     Hoechststand, also laeuft eine Folge wie 382 -> 300 -> 200 -> 130 -> 80 ohne eine einzige
+ *     Abweisung durch. Das ist Absicht: ein Hoechststand, der nur beim Ausliefern erneuert wird,
+ *     zieht sich an einer echt geschrumpften Familie dauerhaft zu. Gefangen werden soll der
+ *     Zusammenbruch in Stunden, und der ist die Form, die hier zweimal gemessen wurde.
  */
 const LIVE_GATED_COUNT_TTL_S = 48 * 3600;
 
