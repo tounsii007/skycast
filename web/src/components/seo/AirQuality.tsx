@@ -6,6 +6,7 @@ import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { deCityCopy } from "@/lib/seo/de-city-copy";
+import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { countryName, cityPath } from "@/lib/seo/place-format";
@@ -90,6 +91,10 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
   // this page (lib/seo/us-city-copy). Undefined everywhere else, and the
   // caller drops that, so at worst a paragraph is missing.
   const usContext = usCityCopy("air", lang, city);
+  // Paragraphe français, uniquement pour les communes françaises sur la version
+  // française de cette page (lib/seo/fr-city-copy). undefined partout ailleurs, et
+  // l'appelant l'écarte, donc au pire il manque un paragraphe.
+  const frContext = frCityCopy("air", lang, city);
   // Built ONCE and reused by the breadcrumb crumb below, which rebuilt it: cityPath() costs
   // 13.1 us per call (a fresh Intl.DisplayNames per country slug; node 25, measured 30.08.2026).
   const weatherHref = `${prefix}${cityPath(city)}`;
@@ -545,7 +550,7 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
           mobile banner here (the desktop banner is hidden on mobile). */}
       <AdInArticle />
     {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-    <ViewProse paragraphs={[airContext, deContext, usContext]} />
+    <ViewProse paragraphs={[airContext, deContext, usContext, frContext]} />
     <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

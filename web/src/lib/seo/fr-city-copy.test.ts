@@ -1,0 +1,292 @@
+// WÄCHTER für die französische Ortsschicht (Kampagne 05.10.2026: französische Texte für
+// französische Orte, und nur dafür). Schwester von us-city-copy.test.ts.
+//
+// Die Schicht hat zwei Eigenschaften, die sie ohne Wächter still verlieren kann.
+//
+// DER UMFANG. Sie darf ausschliesslich bei lang="fr" UND einem französischen Ort greifen. Ein
+// Gabarit, das versehentlich auch für Berlin oder für die deutsche Fassung von Lyon zieht,
+// macht aus einer sauber abgegrenzten Kampagne ein Sprachleck — und genau das war die eine
+// Vorgabe. Die ersten Tests prüfen deshalb die NEGATIVFÄLLE: dass es für Lyon auf Französisch
+// etwas gibt, sieht man beim Lesen; dass es für Lyon auf Deutsch nichts gibt, sieht man nur so.
+// Besonders heikel sind die französischsprachigen NACHBARN — Belgien, die Schweiz, Monaco,
+// Luxemburg, Kanada, der Maghreb: gleiche Sprache, teils gleiche Ortsnamen (Valence liegt auch
+// in Wallonien), und ein Departement-Satz über einen belgischen Ort wäre schlicht falsch.
+//
+// DIE SPRACHE. Vier Fehlerklassen hat die erste Sonde am 05.10.2026 gefunden, alle vier
+// unsichtbar beim Lesen des Gabarits und erst im gerenderten Satz zu sehen:
+//
+//   « dans Rhône »            Ein Departementsname trägt einen Artikel, und die Präposition
+//                             verschmilzt mit ihm. Kein Gabarit darf eine Präposition direkt
+//                             vor {dep} oder {reg} setzen; dafür gibt es {depIn} und {regDe},
+//                             die ihren Artikel schon mitbringen.
+//   « parler de le mistral »  {vent} trägt seinen eigenen Artikel, also darf keine Präposition
+//                             davorstehen. Er steht nur in APPOSITION zwischen Gedankenstrichen.
+//   « les alizés se lève »    …und nie vor einem Verb: La Réunion hat alizés im Plural, Lyon
+//                             eine bise im Singular, und ein Gabarit kann nicht beides
+//                             kongruieren. Die Apposition löst beide Fälle auf einmal.
+//   841 gleiche Absätze       Von 3.003 gerenderten waren 841 wörtlich identisch. Dreiunddreissig
+//                             Gemeinden der Île-de-France teilen Departement, Region UND
+//                             Klimatyp; nur ihr `cadre` trennt sie. Seither ist {cadre} in jedem
+//                             Gabarit Pflicht — eine strukturelle Zusage, keine Ratsche.
+//
+// Die Prüfungen lesen die GABARITS und nicht nur die Ausgabe: ein Fehler, der nur bei der einen
+// Gemeinde auftritt, die gerade auf dieses Gabarit gehasht wird, wäre sonst eine Frage des
+// Zufalls statt eine Frage des Wächters.
+import { describe, it, expect } from "vitest";
+import { slugify } from "@/lib/slug";
+import {
+  FR_CC,
+  FR_VILLES,
+  CLIMAT_NOM,
+  CLIMAT_MECANIQUE,
+  CLIMAT_MECANIQUE_2,
+  depIn,
+  regDe,
+  frVilleFaits,
+  estPageFrFr,
+} from "./fr-city-facts";
+import { FR_CITY_VIEWS, FR_CITY_GABARITS, frCityCopy, frCityTitle, frGabarit } from "./fr-city-copy";
+
+const CLES = Object.keys(FR_VILLES);
+
+/** Der Ort, wie ihn die Ansichten durchreichen — Name und Slug aus dem Schlüssel. */
+function ortVon(cle: string) {
+  const [cc, slug] = cle.split("/");
+  return { name: slug, slug, countryCode: cc.toUpperCase() };
+}
+
+describe("fr-city-copy: das Tor", () => {
+  it("greift in keiner anderen Sprache als Französisch", () => {
+    const lecks: string[] = [];
+    for (const lang of ["en", "de", "es", "it", "nl", "pt", "ca", "ro", "ar", "ja"]) {
+      for (const cle of CLES.slice(0, 15)) {
+        for (const vue of FR_CITY_VIEWS) {
+          if (frCityCopy(vue, lang, ortVon(cle))) lecks.push(`${lang}/${cle}/${vue}`);
+        }
+      }
+      if (frCityTitle("Lyon", lang, { countryCode: "FR", name: "Lyon", slug: "lyon" })) {
+        lecks.push(`${lang}: Titel`);
+      }
+    }
+    expect(lecks).toEqual([]);
+    // …und auf Französisch sehr wohl, sonst misst der Test nur sich selbst.
+    expect(frCityCopy("air", "fr", { countryCode: "FR", name: "Lyon", slug: "lyon" })).toBeTruthy();
+  });
+
+  it("greift ausserhalb Frankreichs nicht, auch nicht auf Französisch", () => {
+    // Die gefährlichsten sind die französischsprachigen Nachbarn: gleiche Sprache, teils
+    // gleiche Ortsnamen, und ein Departementsatz über Lüttich wäre schlicht falsch.
+    for (const cc of ["BE", "CH", "LU", "MC", "CA", "SN", "MA", "TN", "CI", "DE", "IT", "ES"]) {
+      expect(estPageFrFr("fr", cc), `${cc} darf die Frankreich-Schicht nicht lesen`).toBe(false);
+      expect(frCityCopy("air", "fr", { countryCode: cc, name: "Valence", slug: "valence" })).toBeUndefined();
+      expect(frCityTitle("Valence", "fr", { countryCode: cc, name: "Valence", slug: "valence" })).toBeUndefined();
+    }
+    // Und die Metropole plus die fünf DROM sehr wohl.
+    for (const cc of ["FR", "RE", "MQ", "GP", "GF", "YT"]) expect(FR_CC.has(cc)).toBe(true);
+  });
+
+  it("bedient keinen verdeckten Namensvetter", () => {
+    expect(frVilleFaits({ countryCode: "FR", name: "saint-denis", slug: "saint-denis", shadowed: true }))
+      .toBeUndefined();
+    expect(frVilleFaits({ countryCode: "FR", name: "saint-denis", slug: "saint-denis" })).toBeTruthy();
+  });
+});
+
+describe("fr-city-copy: die Faktentabelle", () => {
+  it("führt jeden Schlüssel als <cc>/<slug> in Kleinschreibung, mit einem Code aus FR_CC", () => {
+    const schlecht: string[] = [];
+    for (const cle of CLES) {
+      if (cle !== cle.toLowerCase()) schlecht.push(`${cle}: nicht klein geschrieben`);
+      const [cc, slug] = cle.split("/");
+      if (!cc || !slug) schlecht.push(`${cle}: kein <cc>/<slug>`);
+      else {
+        if (!FR_CC.has(cc.toUpperCase())) schlecht.push(`${cle}: ${cc} steht nicht in FR_CC`);
+        // Der Slug muss ein Fixpunkt von slugify sein, sonst erreicht ihn der Nachschlag nie —
+        // genau die Falle, an der to/nukualofa eine ganze Charge lang nirgends gerendert hat.
+        if (slugify(slug) !== slug) schlecht.push(`${cle}: slugify("${slug}") ergibt "${slugify(slug)}"`);
+      }
+    }
+    expect(schlecht).toEqual([]);
+    expect(CLES.length, "die Tabelle ist leer — die Sonde misst sich selbst").toBeGreaterThan(100);
+  });
+
+  it("gibt jeder Zeile ein Departement und eine Region, die die Artikeltabellen kennen", () => {
+    const fehlt: string[] = [];
+    for (const [cle, f] of Object.entries(FR_VILLES)) {
+      if (!depIn(f.dep)) fehlt.push(`${cle}: Departement "${f.dep}" fehlt in DEP_IN`);
+      if (!regDe(f.reg)) fehlt.push(`${cle}: Region "${f.reg}" fehlt in REG_DE`);
+      if (!CLIMAT_NOM[f.climat] || !CLIMAT_MECANIQUE[f.climat]) fehlt.push(`${cle}: Klimatyp ohne Text`);
+      if (!f.cadre || f.cadre.length < 15) fehlt.push(`${cle}: cadre fehlt oder ist zu kurz`);
+      // Das cadre ist eine Präpositionalgruppe hinter einem Komma: ein Satzzeichen darin
+      // bricht jedes Gabarit, das danach weiterschreibt.
+      if (/[.!?]/.test(f.cadre)) fehlt.push(`${cle}: cadre enthält ein Satzzeichen`);
+      if (f.cadre[0] !== f.cadre[0].toLowerCase()) fehlt.push(`${cle}: cadre beginnt gross`);
+      if (f.vent && !/^(le|la|les|l')/.test(f.vent)) fehlt.push(`${cle}: vent ohne Artikel`);
+    }
+    expect(fehlt).toEqual([]);
+  });
+
+  it("gibt keinen zwei Gemeinden denselben Rahmen", () => {
+    // Das ist die Voraussetzung dafür, dass kein Absatz sich wiederholt — siehe unten.
+    const gesehen = new Map<string, string>();
+    const doppelt: string[] = [];
+    for (const [cle, f] of Object.entries(FR_VILLES)) {
+      const vorher = gesehen.get(f.cadre);
+      if (vorher) doppelt.push(`${cle} wiederholt ${vorher}`);
+      else gesehen.set(f.cadre, cle);
+    }
+    expect(doppelt).toEqual([]);
+  });
+});
+
+describe("fr-city-copy: die vier Sprachfallen", () => {
+  const ALLE = Object.entries(FR_CITY_GABARITS).flatMap(([vue, pool]) =>
+    [...pool.base, ...(pool.vent ?? [])].map((t) => [vue, t] as const),
+  );
+
+  it("liest überhaupt Gabarits", () => {
+    expect(ALLE.length).toBeGreaterThan(50);
+    expect(FR_CITY_VIEWS.length).toBe(19);
+  });
+
+  it("setzt nie eine Präposition direkt vor {dep} oder {reg}", () => {
+    const PRAEP = /\b(?:de|du|des|d'|dans|en|au|aux|sur|vers|pour)\s*\{(dep|reg)\}/i;
+    expect(ALLE.filter(([, t]) => PRAEP.test(t)).map(([v, t]) => `${v}: ${t.slice(0, 90)}`)).toEqual([]);
+  });
+
+  it("setzt {vent} nur in Apposition zwischen Gedankenstrichen", () => {
+    const schlecht: string[] = [];
+    for (const [vue, t] of ALLE) {
+      if (!t.includes("{vent}")) continue;
+      if (!t.includes("— {vent} —")) schlecht.push(`${vue}: {vent} nicht in Apposition — ${t.slice(0, 90)}`);
+      if (/^\{vent\}/.test(t)) schlecht.push(`${vue}: {vent} am Satzanfang, der Artikel bliebe klein`);
+    }
+    expect(schlecht).toEqual([]);
+  });
+
+  it("stellt {vent} nur in den vent-Pool, nie in den base-Pool", () => {
+    const schlecht: string[] = [];
+    for (const [vue, pool] of Object.entries(FR_CITY_GABARITS)) {
+      for (const t of pool.base) if (t.includes("{vent}")) schlecht.push(`${vue}: {vent} im base-Pool`);
+    }
+    expect(schlecht).toEqual([]);
+  });
+
+  it("trägt {cadre} in JEDEM Gabarit", () => {
+    // Der strukturelle Grund, warum es keine zwei gleichen Absätze gibt. Departement, Region
+    // und Klimatyp sind bei dreiunddreissig Gemeinden der Île-de-France identisch, das cadre
+    // bei keinen zweien. Ein Gabarit ohne {cadre} bringt die 841 Wiederholungen zurück.
+    expect(ALLE.filter(([, t]) => !t.includes("{cadre}")).map(([v, t]) => `${v}: ${t.slice(0, 80)}`)).toEqual([]);
+  });
+});
+
+describe("fr-city-copy: der gerenderte Satz", () => {
+  // EIN Durchlauf, dann eine Behauptung — 143 Gemeinden x 19 Ansichten sind 2.717 Absätze,
+  // und eine expect()-Zeile je Absatz kostet mehr als der Test wert ist.
+  const RENDU: Array<[string, string, string]> = [];
+  for (const cle of CLES) {
+    const f = FR_VILLES[cle];
+    for (const vue of FR_CITY_VIEWS) {
+      const s = frGabarit(vue, "Testville", f, `${cle}|${vue}`);
+      if (s) RENDU.push([cle, vue, s]);
+    }
+  }
+
+  it("rendert jede Ansicht für jede Gemeinde", () => {
+    // Eine runde Null — oder eine kleine Zahl — wäre ein Selbstbefund der Sonde und kein
+    // Befund über die Schicht.
+    expect(RENDU.length).toBe(CLES.length * FR_CITY_VIEWS.length);
+  });
+
+  it("lässt keine Fuge stehen und bleibt ein Absatz", () => {
+    const schlecht: string[] = [];
+    for (const [cle, vue, s] of RENDU) {
+      if (/\{\w+\}/.test(s)) schlecht.push(`${cle}/${vue}: offene Fuge — ${s.slice(0, 80)}`);
+      if (!s.includes("Testville")) schlecht.push(`${cle}/${vue}: der Ortsname wurde nicht eingesetzt`);
+      if (s.includes('"')) schlecht.push(`${cle}/${vue}: gerades ASCII-Anführungszeichen`);
+      if (s.length < 130) schlecht.push(`${cle}/${vue}: nur ${s.length} Zeichen`);
+      // Die Hauptseite traegt zwei Saetze statt einem, also ein eigenes Dach.
+      const dach = vue === "weather" ? 520 : 480;
+      if (s.length > dach) schlecht.push(`${cle}/${vue}: ${s.length} Zeichen, zu lang für einen Absatz`);
+    }
+    expect(schlecht.slice(0, 20).join("\n")).toBe("");
+  });
+
+  it("schreibt französische Typografie und keinen doppelten Doppelpunkt", () => {
+    const schlecht: string[] = [];
+    for (const [cle, vue, s] of RENDU) {
+      const nackt = s.match(/ [:;?!]/g);
+      if (nackt) schlecht.push(`${cle}/${vue}: ${nackt.length}x blankes Leerzeichen vor Satzzeichen`);
+      if ((s.match(/:/g) ?? []).length > 1) schlecht.push(`${cle}/${vue}: zwei Doppelpunkte in einem Satz`);
+      if (/\b(?:de|dans|en|pour|sur)\s+(?:le|la|les)\s+(?:le|la|les)\b/.test(s)) {
+        schlecht.push(`${cle}/${vue}: doppelter Artikel`);
+      }
+    }
+    expect(schlecht.slice(0, 20).join("\n")).toBe("");
+  });
+
+  it("gibt keinen zwei Gemeinden in derselben Ansicht denselben Satz", () => {
+    const doppelt: string[] = [];
+    for (const vue of FR_CITY_VIEWS) {
+      const gesehen = new Map<string, string>();
+      for (const [cle, v, s] of RENDU) {
+        if (v !== vue) continue;
+        const vorher = gesehen.get(s);
+        if (vorher) doppelt.push(`${vue}: ${cle} wiederholt ${vorher}`);
+        else gesehen.set(s, cle);
+      }
+    }
+    // NULL und keine Ratsche — siehe die {cadre}-Zusage oben.
+    expect(doppelt.slice(0, 15).join("\n"), `${doppelt.length} Wiederholungen`).toBe("");
+  });
+
+  it("wechselt die Klimaproposition zwischen den Ansichten einer Gemeinde", () => {
+    // Derselbe Ort erscheint auf neunzehn Ansichten. Ohne Wechsel endete Strasbourg sechs
+    // von sechs Absätzen auf derselben Proposition von 150 Zeichen — ein Leser, der vom
+    // Regenradar auf die Pollenseite wechselt, liest sie dann wörtlich wieder. Ein HASH
+    // reichte nicht (noch vier von fünf); die Alternanz hängt deshalb am Rang der Ansicht.
+    const einseitig: string[] = [];
+    for (const cle of CLES) {
+      const f = FR_VILLES[cle];
+      const texte = RENDU.filter(([c]) => c === cle).map(([, , s]) => s);
+      const erste = texte.filter((s) => s.includes(CLIMAT_MECANIQUE[f.climat])).length;
+      const zweite = texte.filter((s) => s.includes(CLIMAT_MECANIQUE_2[f.climat])).length;
+      if (erste + zweite >= 4 && (erste === 0 || zweite === 0)) {
+        einseitig.push(`${cle}: ${erste}x erste, ${zweite}x zweite Proposition`);
+      }
+    }
+    expect(einseitig).toEqual([]);
+  });
+
+  it("gibt derselben Gemeinde auf zwei Ansichten nie denselben Satz", () => {
+    // Wer vom Regenradar auf die Pollenseite derselben Stadt wechselt, darf nicht zweimal
+    // dasselbe lesen — der Grund, warum der Hash die Ansicht mit einbezieht.
+    const doppelt: string[] = [];
+    for (const cle of CLES) {
+      const gesehen = new Map<string, string>();
+      for (const [c, vue, s] of RENDU) {
+        if (c !== cle) continue;
+        const vorher = gesehen.get(s);
+        if (vorher) doppelt.push(`${cle}: ${vue} wiederholt ${vorher}`);
+        else gesehen.set(s, vue);
+      }
+    }
+    expect(doppelt.slice(0, 15).join("\n")).toBe("");
+  });
+});
+
+describe("fr-city-copy: der Titel", () => {
+  it("trägt das Wort, das die Messung oben nennt, und keine Formel, die es nicht gibt", () => {
+    const t = frCityTitle("Lyon", "fr", { countryCode: "FR", name: "Lyon", slug: "lyon" })!;
+    expect(t).toContain("demain");
+    expect(t).toContain("15 jours");
+    // « 16 jours » ist die deutsche Gewohnheit, « 14 jours » ein Kalque aus dem Englischen
+    // (Trends FR: 0), « par heure » stand bei 1 und kostete den Platz von « demain ».
+    expect(t).not.toContain("16 jours");
+    expect(t).not.toContain("14 jours");
+    expect(t).not.toContain("par heure");
+    // Und kurz genug, dass clampTitle einer Gemeinde mit langem Namen den Schwanz nimmt und
+    // nicht den Kopf: der Schnittpunkt liegt HINTER « demain ».
+    expect(t.indexOf("demain")).toBeLessThan(t.indexOf("—"));
+  });
+});

@@ -38,6 +38,7 @@ import { Clock3, Snowflake } from "lucide-react";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { deCityCopy } from "@/lib/seo/de-city-copy";
+import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
 import { farmingSiteParagraph } from "@/lib/seo/farming-site-facts";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
@@ -261,6 +262,10 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
   // this page (lib/seo/us-city-copy). Undefined everywhere else, and the
   // caller drops that, so at worst a paragraph is missing.
   const usContext = usCityCopy("farming", lang, city);
+  // Paragraphe français, uniquement pour les communes françaises sur la version
+  // française de cette page (lib/seo/fr-city-copy). undefined partout ailleurs, et
+  // l'appelant l'écarte, donc au pire il manque un paragraphe.
+  const frContext = frCityCopy("farming", lang, city);
   return (
     <AdsAllowedProvider value={secondaryIndexable}>
     <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6">
@@ -573,7 +578,7 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
 
 
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[siteStory, sunContext, deContext, usContext]} />
+      <ViewProse paragraphs={[siteStory, sunContext, deContext, usContext, frContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

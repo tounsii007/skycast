@@ -21,6 +21,7 @@ import { hasForecastData } from "@/lib/seo/data-quality";
 import { windowVariantDescription } from "@/lib/seo/city-vertical-meta";
 import { cityDescOverride } from "@/lib/seo/city-desc-overrides";
 import { deCityTitle } from "@/lib/seo/de-city-copy";
+import { frCityTitle } from "@/lib/seo/fr-city-copy";
 import { composeMetaDesc, fitMetaDesc } from "@/lib/seo/meta-description";
 
 // Split a trailing time-variant (tomorrow/weekend/14-days/hourly) off the slug.
@@ -85,7 +86,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // Begriff mit der höchsten gemessenen Nachfrage. Siehe lib/seo/de-city-copy (deCityTitle).
     // Zeitvarianten behalten ihren eigenen, absichtsgenauen Titel.
     const deTitle = variant ? undefined : deCityTitle(label, lang, r.city);
-    const title = clampTitle(deTitle ?? (vs ? vs.metaTitle[variant!](label) : t.metaTitle(label)));
+    // Même chose pour les communes françaises sur la version française : le titre commun
+    // portait « par heure et sur 16 jours », deux formules que la recherche française
+    // n'emploie pas, et il lui manquait « demain ». Voir lib/seo/fr-city-copy (frCityTitle).
+    const frTitle = variant ? undefined : frCityTitle(label, lang, r.city);
+    const title = clampTitle(deTitle ?? frTitle ?? (vs ? vs.metaTitle[variant!](label) : t.metaTitle(label)));
     const description = variant
       ? windowVariantDescription(variant, lang, r.city, vs!.metaDesc[variant](cityLoc, country))
       // Base page: lead with the hand-written profile where one exists (same rule as the (en) twin).

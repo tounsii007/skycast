@@ -30,6 +30,7 @@ import { OutdoorBoard, type OutdoorItem } from "@/components/seo/OutdoorBoard";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { deCityCopy } from "@/lib/seo/de-city-copy";
+import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
@@ -100,6 +101,10 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
   // this page (lib/seo/us-city-copy). Undefined everywhere else, and the
   // caller drops that, so at worst a paragraph is missing.
   const usContext = usCityCopy("outdoor", lang, city);
+  // Paragraphe français, uniquement pour les communes françaises sur la version
+  // française de cette page (lib/seo/fr-city-copy). undefined partout ailleurs, et
+  // l'appelant l'écarte, donc au pire il manque un paragraphe.
+  const frContext = frCityCopy("outdoor", lang, city);
   const basePath = cityPath(city);
   const outdoorPath = basePath.replace("/weather/", "/outdoor-weather/");
   const bandLabel = (b: string) => p(`outdoor.band.${b}`);
@@ -215,6 +220,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
             measured on the site (491 words) and carried no place-specific prose at all. */}
         {outdoorContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{outdoorContext}</p>}
         {deContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{deContext}</p>}
+        {frContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{frContext}</p>}
         {usContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{usContext}</p>}
         {/* Best-activity status chip — traffic-light headline driven by the top-scoring activity. */}
         <div

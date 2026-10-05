@@ -44,6 +44,7 @@ import { showLessLabel } from "@/lib/disclosure-labels";
 import { cityClimateIntro } from "@/lib/seo/city-climate-intro";
 import { cityDescOverride, cityProfileHeading } from "@/lib/seo/city-desc-overrides";
 import { usCityFaq } from "@/lib/seo/us-city-copy";
+import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { citySiteParagraph } from "@/lib/seo/city-site-facts";
 import { provenanceText, climateIntroLocalized } from "@/lib/seo/city-page-locales";
 import { ForecastFeedback } from "@/components/seo/ForecastFeedback";
@@ -750,7 +751,13 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // Hand-written city profile — the tier above the generated intro, present for capitals,
   // metropolises, islands and holiday destinations (lib/seo/city-desc-overrides). Base page only:
   // repeated across a city's forecast variants it would be five copies of one paragraph.
-  const cityProfile = variant ? null : cityDescOverride(city, lang, cityLoc);
+  // À défaut de portrait, les communes FRANÇAISES sur la version FRANÇAISE reçoivent le
+  // paragraphe de lib/seo/fr-city-copy — département, type de climat Météo-France, vent
+  // régional nommé. Quatre-vingt-quatorze des cent quarante-trois communes de cette table
+  // n'ont pas de portrait écrit à la main et ne portaient donc, en français, que le
+  // paragraphe de climat généré. Jamais les deux : le portrait passe en premier, et
+  // frCityCopy rend undefined pour toute autre langue et tout autre pays.
+  const cityProfile = variant ? null : (cityDescOverride(city, lang, cityLoc) ?? frCityCopy("weather", lang, city));
 
   // Up to two derived sentences about THIS city right now, at most one per family, silent where the
   // week supports nothing worth saying — which on this pool is the common case, by design.

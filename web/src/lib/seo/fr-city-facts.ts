@@ -1,0 +1,584 @@
+// ── LES COMMUNES FRANÇAISES, POUR LE FRANÇAIS SEULEMENT ────────────────────────────────────
+//
+// Faits stables par commune — département, numéro, région, type de climat, cadre, vent local.
+// Cette table n'alimente QUE la langue `fr` et QUE les territoires français (voir FR_CC).
+// Aucune autre langue et aucun autre pays ne la lit, et rien ici n'est traduit : c'est le point
+// de la campagne du 05.10.2026, qui a été demandée en français pour les lieux français et pour
+// rien d'autre.
+//
+// ── POURQUOI UNE COUCHE SÉPARÉE PLUTÔT QU'UNE LIGNE DE PLUS DANS city-desc-overrides ───────
+// Le corpus des portraits de villes est gardé par city-desc-overrides.test.ts:131, qui exige
+// les 34 langues pour CHAQUE clé — une entrée française seule y ferait rougir le garde-fou, et
+// écrire les 34 langues serait précisément ce que la demande exclut. La couche vit donc à côté
+// du corpus : elle le PRÉCÈDE pour `fr` + France, elle ne le remplace nulle part ailleurs.
+//
+// ── CE QUI EST ICI, ET CE QUI N'Y EST PAS ──────────────────────────────────────────────────
+// Mesuré sur la SERP française le 05.10.2026 (requêtes « météo lyon », « météo annecy 15
+// jours », « qualité de l'air lyon », « climat de bordeaux », « température de la mer nice ») :
+// Météo-France, La Chaîne Météo, MeteoConsult, Tameteo, TF1 Météo et Ouest-France portent TOUS
+// le département dans le titre ou le fil d'Ariane, et la plupart y ajoutent le code postal.
+// Le département est donc ici ; le CODE POSTAL n'y est pas, et c'est délibéré — il ne se déduit
+// pas du numéro de département (Le Havre 76600 et non 76000, Roubaix 59100, Villeurbanne 69100),
+// il faudrait le vérifier commune par commune contre une source INSEE, et la règle du corpus
+// vaut aussi ici : une donnée précise qu'on ne peut pas tenir ne se remplace pas par une autre,
+// elle s'omet. Le NUMÉRO de département, lui, est un jeton de recherche à part entière
+// (« météo 974 » est la requête en plus forte progression sur Google Trends FR, +950 % sur
+// douze mois) et il ne souffre aucune ambiguïté.
+//
+// `vent` ne porte que les vents RÉGIONAUX NOMMÉS — mistral, tramontane, autan, bise, marin,
+// galerne, alizés. Ce sont des mots que les gens tapent, ils ne changent pas d'un passage de
+// robot à l'autre, et ils disent quelque chose que les tuiles de valeurs ne diront jamais.
+// Une commune sans vent nommé n'en reçoit pas un : la règle corrige, elle n'invente pas.
+
+import { slugify } from "@/lib/slug";
+
+/** Les codes pays que « la France » recouvre ici. La métropole plus les cinq DROM : GeoNames
+ *  les range sous leur propre code (RE, MQ, GP, GF, YT), la langue de recherche y est le
+ *  français, et « météo 974 » prouve que la demande y est. Les collectivités du Pacifique
+ *  (PF, NC, WF) sont hors table : leur fuseau, leur saison et leur vocabulaire météo ne sont
+ *  pas ceux des lignes ci-dessous, et une entrée fausse vaut moins que pas d'entrée. */
+export const FR_CC: ReadonlySet<string> = new Set(["FR", "RE", "MQ", "GP", "GF", "YT"]);
+
+/** La typologie des climats de France métropolitaine telle que Météo-France la nomme, plus la
+ *  ligne tropicale des DROM. Un type, pas une température : il est vrai à chaque passage. */
+export type Climat =
+  | "oceanique"          // franc : Bretagne, Cotentin, côte landaise
+  | "oceanique-altere"   // l'arrière-pays atlantique, de Nantes à Bordeaux
+  | "oceanique-degrade"  // les plaines du Centre et du Nord, Paris compris
+  | "semi-continental"   // Est, Alsace, Lorraine, Bourgogne, couloir rhodanien
+  | "mediterraneen"
+  | "montagne"
+  | "tropical";          // DROM : saison sèche / saison des pluies, alizés, saison cyclonique
+
+export interface FrVilleFaits {
+  /** Le département, orthographié comme la SERP française l'écrit. */
+  dep: string;
+  /** Son numéro — « 69 », « 2A », « 974 ». Jeton de recherche à part entière. */
+  num: string;
+  /** La région, découpage 2016. */
+  reg: string;
+  climat: Climat;
+  /** Un groupe PRÉPOSITIONNEL qui situe la commune, prêt à être posé devant une virgule :
+   *  « au confluent du Rhône et de la Saône ». Jamais une proposition, jamais un verbe —
+   *  il est inséré dans des phrases dont le sujet est ailleurs. */
+  cadre: string;
+  /** Le vent régional nommé, au singulier et avec son article : « le mistral », « la
+   *  tramontane ». Absent là où il n'y en a pas. */
+  vent?: string;
+}
+
+/** Clés `<cc>/<slug>` en minuscules, exactement comme city-desc-overrides : le slug est celui
+ *  que slugify() produit sur le nom GeoNames de la commune. */
+export const FR_VILLES: Readonly<Record<string, FrVilleFaits>> = {
+  // ── Île-de-France ────────────────────────────────────────────────────────────────────────
+  "fr/paris": { dep: "Paris", num: "75", reg: "Île-de-France", climat: "oceanique-degrade",
+    cadre: "dans la cuvette de la Seine, à cent cinquante kilomètres de la Manche" },
+  "fr/boulogne-billancourt": { dep: "Hauts-de-Seine", num: "92", reg: "Île-de-France", climat: "oceanique-degrade",
+    cadre: "dans une boucle de la Seine, au sud-ouest de la capitale" },
+  "fr/saint-denis": { dep: "Seine-Saint-Denis", num: "93", reg: "Île-de-France", climat: "oceanique-degrade",
+    cadre: "sur la plaine basse qui borde la Seine au nord de Paris" },
+  "fr/argenteuil": { dep: "Val-d'Oise", num: "95", reg: "Île-de-France", climat: "oceanique-degrade",
+    cadre: "au pied des coteaux qui dominent la rive droite de la Seine" },
+  "fr/montreuil": { dep: "Seine-Saint-Denis", num: "93", reg: "Île-de-France", climat: "oceanique-degrade",
+    cadre: "sur le plateau qui monte à l'est de Paris" },
+  "fr/nanterre": { dep: "Hauts-de-Seine", num: "92", reg: "Île-de-France", climat: "oceanique-degrade",
+    cadre: "dans la boucle de Seine qui ouvre l'ouest parisien" },
+  "fr/vitry-sur-seine": { dep: "Val-de-Marne", num: "94", reg: "Île-de-France", climat: "oceanique-degrade",
+    cadre: "sur la rive gauche de la Seine, en amont de Paris" },
+  "fr/creteil": { dep: "Val-de-Marne", num: "94", reg: "Île-de-France", climat: "oceanique-degrade",
+    cadre: "dans la plaine alluviale de la Marne, près de son confluent" },
+  "fr/versailles": { dep: "Yvelines", num: "78", reg: "Île-de-France", climat: "oceanique-degrade",
+    cadre: "sur le plateau boisé qui ferme l'ouest de l'agglomération" },
+  "fr/asnieres-sur-seine": { dep: "Hauts-de-Seine", num: "92", reg: "Île-de-France", climat: "oceanique-degrade",
+    cadre: "sur la rive gauche de la Seine, en aval de Paris" },
+  "fr/courbevoie": { dep: "Hauts-de-Seine", num: "92", reg: "Île-de-France", climat: "oceanique-degrade",
+    cadre: "face à la Défense, dans une boucle de la Seine" },
+  "fr/colombes": { dep: "Hauts-de-Seine", num: "92", reg: "Île-de-France", climat: "oceanique-degrade",
+    cadre: "dans la plaine qui borde la Seine au nord-ouest de Paris" },
+  "fr/aulnay-sous-bois": { dep: "Seine-Saint-Denis", num: "93", reg: "Île-de-France", climat: "oceanique-degrade",
+    cadre: "en lisière de la plaine de France, au nord-est de Paris" },
+  "fr/rueil-malmaison": { dep: "Hauts-de-Seine", num: "92", reg: "Île-de-France", climat: "oceanique-degrade",
+    cadre: "entre la Seine et les hauteurs boisées de la Malmaison" },
+  "fr/aubervilliers": { dep: "Seine-Saint-Denis", num: "93", reg: "Île-de-France", climat: "oceanique-degrade",
+    cadre: "sur la plaine du canal Saint-Denis, aux portes de Paris" },
+  "fr/champigny-sur-marne": { dep: "Val-de-Marne", num: "94", reg: "Île-de-France", climat: "oceanique-degrade",
+    cadre: "dans une boucle de la Marne, à l'est de Paris" },
+  "fr/saint-maur-des-fosses": { dep: "Val-de-Marne", num: "94", reg: "Île-de-France", climat: "oceanique-degrade",
+    cadre: "au creux d'un méandre de la Marne" },
+  "fr/drancy": { dep: "Seine-Saint-Denis", num: "93", reg: "Île-de-France", climat: "oceanique-degrade",
+    cadre: "sur le plateau découvert du nord-est parisien" },
+  "fr/issy-les-moulineaux": { dep: "Hauts-de-Seine", num: "92", reg: "Île-de-France", climat: "oceanique-degrade",
+    cadre: "au bord de la Seine, au pied des coteaux de Meudon" },
+  "fr/levallois-perret": { dep: "Hauts-de-Seine", num: "92", reg: "Île-de-France", climat: "oceanique-degrade",
+    cadre: "contre la Seine, à la limite nord-ouest de Paris" },
+  "fr/noisy-le-grand": { dep: "Seine-Saint-Denis", num: "93", reg: "Île-de-France", climat: "oceanique-degrade",
+    cadre: "sur les coteaux qui dominent la vallée de la Marne" },
+  "fr/antony": { dep: "Hauts-de-Seine", num: "92", reg: "Île-de-France", climat: "oceanique-degrade",
+    cadre: "dans la vallée de la Bièvre, au sud de Paris" },
+  "fr/cergy": { dep: "Val-d'Oise", num: "95", reg: "Île-de-France", climat: "oceanique-degrade",
+    cadre: "dans une large boucle de l'Oise, à l'ouest de la plaine de France" },
+  "fr/ivry-sur-seine": { dep: "Val-de-Marne", num: "94", reg: "Île-de-France", climat: "oceanique-degrade",
+    cadre: "sur la rive gauche de la Seine, au contact de Paris" },
+  "fr/clichy": { dep: "Hauts-de-Seine", num: "92", reg: "Île-de-France", climat: "oceanique-degrade",
+    cadre: "au bord de la Seine, au nord-ouest de Paris" },
+  "fr/sarcelles": { dep: "Val-d'Oise", num: "95", reg: "Île-de-France", climat: "oceanique-degrade",
+    cadre: "dans la plaine de France, au nord de l'agglomération" },
+  "fr/villejuif": { dep: "Val-de-Marne", num: "94", reg: "Île-de-France", climat: "oceanique-degrade",
+    cadre: "sur le plateau qui domine la vallée de la Seine au sud" },
+  "fr/pantin": { dep: "Seine-Saint-Denis", num: "93", reg: "Île-de-France", climat: "oceanique-degrade",
+    cadre: "le long du canal de l'Ourcq, en bordure immédiate de Paris" },
+  "fr/maisons-alfort": { dep: "Val-de-Marne", num: "94", reg: "Île-de-France", climat: "oceanique-degrade",
+    cadre: "au confluent de la Marne et de la Seine" },
+  "fr/chelles": { dep: "Seine-et-Marne", num: "77", reg: "Île-de-France", climat: "oceanique-degrade",
+    cadre: "dans la vallée de la Marne, au pied du bois de Chelles" },
+  "fr/evry-courcouronnes": { dep: "Essonne", num: "91", reg: "Île-de-France", climat: "oceanique-degrade",
+    cadre: "sur la rive droite de la Seine, au sud de l'agglomération" },
+  "fr/marne-la-vallee": { dep: "Seine-et-Marne", num: "77", reg: "Île-de-France", climat: "oceanique-degrade",
+    cadre: "sur le plateau briard, le long de la vallée de la Marne" },
+  "fr/saint-quentin-en-yvelines": { dep: "Yvelines", num: "78", reg: "Île-de-France", climat: "oceanique-degrade",
+    cadre: "sur le plateau de Trappes, entre étangs et forêts de l'ouest francilien" },
+
+  // ── Provence-Alpes-Côte d'Azur ───────────────────────────────────────────────────────────
+  "fr/marseille": { dep: "Bouches-du-Rhône", num: "13", reg: "Provence-Alpes-Côte d'Azur", climat: "mediterraneen",
+    cadre: "au fond d'une rade que ferment l'Estaque et les Calanques", vent: "le mistral" },
+  "fr/nice": { dep: "Alpes-Maritimes", num: "06", reg: "Provence-Alpes-Côte d'Azur", climat: "mediterraneen",
+    cadre: "entre la baie des Anges et les premiers contreforts du Mercantour" },
+  "fr/toulon": { dep: "Var", num: "83", reg: "Provence-Alpes-Côte d'Azur", climat: "mediterraneen",
+    cadre: "dans une rade abritée que surplombe le mont Faron", vent: "le mistral" },
+  "fr/aix-en-provence": { dep: "Bouches-du-Rhône", num: "13", reg: "Provence-Alpes-Côte d'Azur", climat: "mediterraneen",
+    cadre: "dans le bassin que domine la Sainte-Victoire, à trente kilomètres de la mer", vent: "le mistral" },
+  "fr/avignon": { dep: "Vaucluse", num: "84", reg: "Provence-Alpes-Côte d'Azur", climat: "mediterraneen",
+    cadre: "au débouché du couloir rhodanien, face au confluent de la Durance", vent: "le mistral" },
+  "fr/antibes": { dep: "Alpes-Maritimes", num: "06", reg: "Provence-Alpes-Côte d'Azur", climat: "mediterraneen",
+    cadre: "sur la presqu'île qui sépare la baie des Anges du golfe Juan" },
+  "fr/cannes": { dep: "Alpes-Maritimes", num: "06", reg: "Provence-Alpes-Côte d'Azur", climat: "mediterraneen",
+    cadre: "au creux du golfe de la Napoule, à l'abri des collines de l'Esterel" },
+  "fr/arles": { dep: "Bouches-du-Rhône", num: "13", reg: "Provence-Alpes-Côte d'Azur", climat: "mediterraneen",
+    cadre: "là où le Rhône se divise pour entrer en Camargue", vent: "le mistral" },
+  "fr/hyeres": { dep: "Var", num: "83", reg: "Provence-Alpes-Côte d'Azur", climat: "mediterraneen",
+    cadre: "face à la rade et aux îles d'Or, au pied du massif des Maures", vent: "le mistral" },
+  "fr/frejus": { dep: "Var", num: "83", reg: "Provence-Alpes-Côte d'Azur", climat: "mediterraneen",
+    cadre: "dans la plaine de l'Argens, entre Maures et Esterel" },
+  "fr/menton": { dep: "Alpes-Maritimes", num: "06", reg: "Provence-Alpes-Côte d'Azur", climat: "mediterraneen",
+    cadre: "dans un amphithéâtre de montagnes ouvert plein sud, à la frontière italienne" },
+  "fr/saint-tropez": { dep: "Var", num: "83", reg: "Provence-Alpes-Côte d'Azur", climat: "mediterraneen",
+    cadre: "sur une pointe du golfe, adossée aux collines des Maures", vent: "le mistral" },
+  "fr/gap": { dep: "Hautes-Alpes", num: "05", reg: "Provence-Alpes-Côte d'Azur", climat: "montagne",
+    cadre: "à sept cent cinquante mètres, dans un bassin ouvert entre Dévoluy et Durance" },
+  "fr/briancon": { dep: "Hautes-Alpes", num: "05", reg: "Provence-Alpes-Côte d'Azur", climat: "montagne",
+    cadre: "à mille deux cents mètres, au carrefour de cinq vallées alpines" },
+
+  // ── Auvergne-Rhône-Alpes ─────────────────────────────────────────────────────────────────
+  "fr/lyon": { dep: "Rhône", num: "69", reg: "Auvergne-Rhône-Alpes", climat: "semi-continental",
+    cadre: "au confluent du Rhône et de la Saône, au pied de la colline de Fourvière", vent: "la bise" },
+  "fr/villeurbanne": { dep: "Rhône", num: "69", reg: "Auvergne-Rhône-Alpes", climat: "semi-continental",
+    cadre: "sur la plaine alluviale de la rive gauche du Rhône" },
+  "fr/venissieux": { dep: "Rhône", num: "69", reg: "Auvergne-Rhône-Alpes", climat: "semi-continental",
+    cadre: "sur le plateau qui ferme l'agglomération lyonnaise au sud-est" },
+  "fr/grenoble": { dep: "Isère", num: "38", reg: "Auvergne-Rhône-Alpes", climat: "montagne",
+    cadre: "au fond d'une cuvette qu'enferment le Vercors, la Chartreuse et Belledonne" },
+  "fr/saint-etienne": { dep: "Loire", num: "42", reg: "Auvergne-Rhône-Alpes", climat: "semi-continental",
+    cadre: "à cinq cents mètres, dans un couloir creusé entre le Pilat et les monts du Forez" },
+  "fr/clermont-ferrand": { dep: "Puy-de-Dôme", num: "63", reg: "Auvergne-Rhône-Alpes", climat: "semi-continental",
+    cadre: "dans la plaine de la Limagne, à l'abri de la chaîne des Puys" },
+  "fr/annecy": { dep: "Haute-Savoie", num: "74", reg: "Auvergne-Rhône-Alpes", climat: "montagne",
+    cadre: "à la pointe nord de son lac, entre le Semnoz et les Bornes", vent: "la bise" },
+  "fr/chambery": { dep: "Savoie", num: "73", reg: "Auvergne-Rhône-Alpes", climat: "montagne",
+    cadre: "dans la cluse qui sépare la Chartreuse des Bauges", vent: "la bise" },
+  "fr/valence": { dep: "Drôme", num: "26", reg: "Auvergne-Rhône-Alpes", climat: "semi-continental",
+    cadre: "sur la rive gauche du Rhône, là où le couloir s'ouvre vers le Midi", vent: "le mistral" },
+  "fr/chamonix-mont-blanc": { dep: "Haute-Savoie", num: "74", reg: "Auvergne-Rhône-Alpes", climat: "montagne",
+    cadre: "à mille mètres, au pied du Mont-Blanc et des Aiguilles Rouges" },
+
+  // ── Occitanie ────────────────────────────────────────────────────────────────────────────
+  "fr/toulouse": { dep: "Haute-Garonne", num: "31", reg: "Occitanie", climat: "oceanique-altere",
+    cadre: "dans la plaine de la Garonne, à mi-chemin de l'Atlantique et de la Méditerranée", vent: "le vent d'autan" },
+  "fr/montpellier": { dep: "Hérault", num: "34", reg: "Occitanie", climat: "mediterraneen",
+    cadre: "sur les collines qui dominent la plaine littorale, à dix kilomètres des étangs", vent: "la tramontane" },
+  "fr/nimes": { dep: "Gard", num: "30", reg: "Occitanie", climat: "mediterraneen",
+    cadre: "au pied des garrigues, là où la plaine du Rhône rencontre les Cévennes", vent: "le mistral" },
+  "fr/perpignan": { dep: "Pyrénées-Orientales", num: "66", reg: "Occitanie", climat: "mediterraneen",
+    cadre: "dans la plaine du Roussillon, entre le Canigou et la côte", vent: "la tramontane" },
+  "fr/beziers": { dep: "Hérault", num: "34", reg: "Occitanie", climat: "mediterraneen",
+    cadre: "sur une butte qui domine l'Orb, à une quinzaine de kilomètres de la mer", vent: "la tramontane" },
+  "fr/narbonne": { dep: "Aude", num: "11", reg: "Occitanie", climat: "mediterraneen",
+    cadre: "entre les étangs du littoral et les premiers reliefs des Corbières", vent: "la tramontane" },
+  "fr/carcassonne": { dep: "Aude", num: "11", reg: "Occitanie", climat: "mediterraneen",
+    cadre: "dans le seuil du Lauragais, au point de bascule entre Atlantique et Méditerranée", vent: "la tramontane" },
+  "fr/montauban": { dep: "Tarn-et-Garonne", num: "82", reg: "Occitanie", climat: "oceanique-altere",
+    cadre: "sur une terrasse qui domine le Tarn, en amont de son confluent avec la Garonne", vent: "le vent d'autan" },
+  "fr/albi": { dep: "Tarn", num: "81", reg: "Occitanie", climat: "oceanique-altere",
+    cadre: "au bord du Tarn, en lisière du Ségala et des contreforts du Massif central", vent: "le vent d'autan" },
+  "fr/tarbes": { dep: "Hautes-Pyrénées", num: "65", reg: "Occitanie", climat: "oceanique-altere",
+    cadre: "dans la plaine de l'Adour, face à la chaîne des Pyrénées" },
+  "fr/lourdes": { dep: "Hautes-Pyrénées", num: "65", reg: "Occitanie", climat: "oceanique-altere",
+    cadre: "au débouché de la vallée du gave de Pau, au pied des Pyrénées" },
+
+  // ── Nouvelle-Aquitaine ───────────────────────────────────────────────────────────────────
+  "fr/bordeaux": { dep: "Gironde", num: "33", reg: "Nouvelle-Aquitaine", climat: "oceanique-altere",
+    cadre: "dans un méandre de la Garonne, à soixante kilomètres de l'océan" },
+  "fr/merignac": { dep: "Gironde", num: "33", reg: "Nouvelle-Aquitaine", climat: "oceanique-altere",
+    cadre: "sur la terrasse qui porte l'ouest de l'agglomération bordelaise" },
+  "fr/pessac": { dep: "Gironde", num: "33", reg: "Nouvelle-Aquitaine", climat: "oceanique-altere",
+    cadre: "entre les graves et la lisière de la forêt des Landes" },
+  "fr/limoges": { dep: "Haute-Vienne", num: "87", reg: "Nouvelle-Aquitaine", climat: "oceanique-altere",
+    cadre: "à trois cents mètres, sur les premiers plateaux du Limousin" },
+  "fr/poitiers": { dep: "Vienne", num: "86", reg: "Nouvelle-Aquitaine", climat: "oceanique-altere",
+    cadre: "sur un promontoire du seuil qui relie le Bassin parisien à l'Aquitaine" },
+  "fr/la-rochelle": { dep: "Charente-Maritime", num: "17", reg: "Nouvelle-Aquitaine", climat: "oceanique",
+    cadre: "au fond du pertuis d'Antioche, abritée par les îles de Ré et d'Oléron" },
+  "fr/pau": { dep: "Pyrénées-Atlantiques", num: "64", reg: "Nouvelle-Aquitaine", climat: "oceanique-altere",
+    cadre: "sur le boulevard qui domine le gave, face au cirque des Pyrénées" },
+  "fr/bayonne": { dep: "Pyrénées-Atlantiques", num: "64", reg: "Nouvelle-Aquitaine", climat: "oceanique",
+    cadre: "au confluent de l'Adour et de la Nive, à quelques kilomètres de la côte basque", vent: "la galerne" },
+  "fr/biarritz": { dep: "Pyrénées-Atlantiques", num: "64", reg: "Nouvelle-Aquitaine", climat: "oceanique",
+    cadre: "sur une côte rocheuse exposée plein ouest, au bout du golfe de Gascogne", vent: "la galerne" },
+  "fr/niort": { dep: "Deux-Sèvres", num: "79", reg: "Nouvelle-Aquitaine", climat: "oceanique-altere",
+    cadre: "à l'entrée du Marais poitevin, sur la Sèvre Niortaise" },
+  "fr/angouleme": { dep: "Charente", num: "16", reg: "Nouvelle-Aquitaine", climat: "oceanique-altere",
+    cadre: "sur un plateau calcaire qui domine la vallée de la Charente" },
+  "fr/agen": { dep: "Lot-et-Garonne", num: "47", reg: "Nouvelle-Aquitaine", climat: "oceanique-altere",
+    cadre: "dans la plaine de la Garonne, entre coteaux du Quercy et Landes" },
+  "fr/arcachon": { dep: "Gironde", num: "33", reg: "Nouvelle-Aquitaine", climat: "oceanique",
+    cadre: "au bord d'un bassin fermé par le banc d'Arguin et la dune du Pilat" },
+  "fr/royan": { dep: "Charente-Maritime", num: "17", reg: "Nouvelle-Aquitaine", climat: "oceanique",
+    cadre: "à l'embouchure de la Gironde, face à la pointe de Grave" },
+
+  // ── Bretagne ─────────────────────────────────────────────────────────────────────────────
+  "fr/rennes": { dep: "Ille-et-Vilaine", num: "35", reg: "Bretagne", climat: "oceanique",
+    cadre: "au confluent de l'Ille et de la Vilaine, à soixante kilomètres des deux mers" },
+  "fr/brest": { dep: "Finistère", num: "29", reg: "Bretagne", climat: "oceanique",
+    cadre: "au fond d'une rade que ferme le goulet, à la pointe ouest du continent", vent: "le suroît" },
+  "fr/quimper": { dep: "Finistère", num: "29", reg: "Bretagne", climat: "oceanique",
+    cadre: "au confluent de l'Odet et du Steïr, à l'abri des Montagnes Noires", vent: "le suroît" },
+  "fr/lorient": { dep: "Morbihan", num: "56", reg: "Bretagne", climat: "oceanique",
+    cadre: "dans une rade où se rejoignent le Scorff et le Blavet", vent: "le suroît" },
+  "fr/vannes": { dep: "Morbihan", num: "56", reg: "Bretagne", climat: "oceanique",
+    cadre: "au fond du golfe du Morbihan, abritée de la haute mer par la presqu'île de Rhuys" },
+  "fr/saint-malo": { dep: "Ille-et-Vilaine", num: "35", reg: "Bretagne", climat: "oceanique",
+    cadre: "sur un rocher de la côte d'Émeraude, devant l'une des plus fortes marées d'Europe" },
+  "fr/saint-brieuc": { dep: "Côtes-d'Armor", num: "22", reg: "Bretagne", climat: "oceanique",
+    cadre: "au fond d'une baie largement découverte à marée basse" },
+
+  // ── Pays de la Loire ─────────────────────────────────────────────────────────────────────
+  "fr/nantes": { dep: "Loire-Atlantique", num: "44", reg: "Pays de la Loire", climat: "oceanique",
+    cadre: "sur la Loire, à cinquante kilomètres de son estuaire" },
+  "fr/angers": { dep: "Maine-et-Loire", num: "49", reg: "Pays de la Loire", climat: "oceanique-altere",
+    cadre: "au bord de la Maine, dans le couloir doux que les Mauges abritent du vent d'ouest" },
+  "fr/le-mans": { dep: "Sarthe", num: "72", reg: "Pays de la Loire", climat: "oceanique-altere",
+    cadre: "au confluent de la Sarthe et de l'Huisne, à la charnière du Bassin parisien" },
+  "fr/saint-nazaire": { dep: "Loire-Atlantique", num: "44", reg: "Pays de la Loire", climat: "oceanique",
+    cadre: "à l'embouchure de la Loire, face à l'Atlantique" },
+  "fr/cholet": { dep: "Maine-et-Loire", num: "49", reg: "Pays de la Loire", climat: "oceanique",
+    cadre: "sur les hauteurs bocagères des Mauges" },
+  "fr/la-roche-sur-yon": { dep: "Vendée", num: "85", reg: "Pays de la Loire", climat: "oceanique",
+    cadre: "sur un plateau du bocage vendéen, à trente kilomètres de la côte" },
+  "fr/laval": { dep: "Mayenne", num: "53", reg: "Pays de la Loire", climat: "oceanique",
+    cadre: "de part et d'autre de la Mayenne, aux confins de la Bretagne et du Maine" },
+  "fr/les-sables-dolonne": { dep: "Vendée", num: "85", reg: "Pays de la Loire", climat: "oceanique",
+    cadre: "sur une baie de sable ouverte plein sud, au bord du golfe de Gascogne" },
+
+  // ── Normandie ────────────────────────────────────────────────────────────────────────────
+  "fr/le-havre": { dep: "Seine-Maritime", num: "76", reg: "Normandie", climat: "oceanique",
+    cadre: "à l'embouchure de la Seine, sous la falaise du cap de la Hève" },
+  "fr/rouen": { dep: "Seine-Maritime", num: "76", reg: "Normandie", climat: "oceanique-degrade",
+    cadre: "au fond d'un méandre encaissé de la Seine, entre deux lignes de coteaux" },
+  "fr/caen": { dep: "Calvados", num: "14", reg: "Normandie", climat: "oceanique",
+    cadre: "dans la plaine de l'Orne, à quinze kilomètres de la Manche" },
+  "fr/cherbourg-en-cotentin": { dep: "Manche", num: "50", reg: "Normandie", climat: "oceanique",
+    cadre: "au nord du Cotentin, derrière la plus grande rade artificielle d'Europe" },
+  "fr/evreux": { dep: "Eure", num: "27", reg: "Normandie", climat: "oceanique-degrade",
+    cadre: "dans la vallée de l'Iton, au cœur du plateau de l'Évrecin" },
+  "fr/deauville": { dep: "Calvados", num: "14", reg: "Normandie", climat: "oceanique",
+    cadre: "sur la Côte Fleurie, à l'embouchure de la Touques" },
+  "fr/honfleur": { dep: "Calvados", num: "14", reg: "Normandie", climat: "oceanique",
+    cadre: "sur la rive sud de l'estuaire de la Seine, au pied de la côte de Grâce" },
+  "fr/etretat": { dep: "Seine-Maritime", num: "76", reg: "Normandie", climat: "oceanique",
+    cadre: "entre deux falaises de craie, sur la côte d'Albâtre" },
+
+  // ── Hauts-de-France ──────────────────────────────────────────────────────────────────────
+  "fr/lille": { dep: "Nord", num: "59", reg: "Hauts-de-France", climat: "oceanique-degrade",
+    cadre: "dans la plaine flamande, sans un relief pour l'abriter de la mer du Nord" },
+  "fr/roubaix": { dep: "Nord", num: "59", reg: "Hauts-de-France", climat: "oceanique-degrade",
+    cadre: "sur le versant nord de la plaine lilloise, contre la frontière belge" },
+  "fr/tourcoing": { dep: "Nord", num: "59", reg: "Hauts-de-France", climat: "oceanique-degrade",
+    cadre: "au nord de la métropole lilloise, à la lisière de la Flandre belge" },
+  "fr/dunkerque": { dep: "Nord", num: "59", reg: "Hauts-de-France", climat: "oceanique",
+    cadre: "derrière un cordon de dunes, en bord de mer du Nord" },
+  "fr/villeneuve-dascq": { dep: "Nord", num: "59", reg: "Hauts-de-France", climat: "oceanique-degrade",
+    cadre: "sur le plateau du Mélantois, à l'est de Lille" },
+  "fr/calais": { dep: "Pas-de-Calais", num: "62", reg: "Hauts-de-France", climat: "oceanique",
+    cadre: "au point le plus étroit du détroit, à trente kilomètres de l'Angleterre" },
+  "fr/amiens": { dep: "Somme", num: "80", reg: "Hauts-de-France", climat: "oceanique-degrade",
+    cadre: "dans la vallée humide de la Somme, au milieu du plateau picard" },
+  "fr/saint-quentin": { dep: "Aisne", num: "02", reg: "Hauts-de-France", climat: "oceanique-degrade",
+    cadre: "sur une butte qui domine la vallée naissante de la Somme" },
+  "fr/beauvais": { dep: "Oise", num: "60", reg: "Hauts-de-France", climat: "oceanique-degrade",
+    cadre: "au creux de la vallée du Thérain, dans le pays de Bray" },
+  "fr/le-touquet-paris-plage": { dep: "Pas-de-Calais", num: "62", reg: "Hauts-de-France", climat: "oceanique",
+    cadre: "entre la baie de la Canche et une forêt de pins plantée sur la dune" },
+
+  // ── Grand Est ────────────────────────────────────────────────────────────────────────────
+  "fr/strasbourg": { dep: "Bas-Rhin", num: "67", reg: "Grand Est", climat: "semi-continental",
+    cadre: "dans la plaine du Rhin, entre Vosges et Forêt-Noire", vent: "le foehn" },
+  "fr/mulhouse": { dep: "Haut-Rhin", num: "68", reg: "Grand Est", climat: "semi-continental",
+    cadre: "au sud de la plaine d'Alsace, à la porte de Bourgogne" },
+  "fr/colmar": { dep: "Haut-Rhin", num: "68", reg: "Grand Est", climat: "semi-continental",
+    cadre: "à l'abri du massif vosgien, dans l'un des couloirs les plus secs du pays", vent: "le foehn" },
+  "fr/metz": { dep: "Moselle", num: "57", reg: "Grand Est", climat: "semi-continental",
+    cadre: "au confluent de la Moselle et de la Seille, sur les côtes de Moselle" },
+  "fr/nancy": { dep: "Meurthe-et-Moselle", num: "54", reg: "Grand Est", climat: "semi-continental",
+    cadre: "dans la vallée de la Meurthe, au pied des côtes de Moselle" },
+  "fr/reims": { dep: "Marne", num: "51", reg: "Grand Est", climat: "oceanique-degrade",
+    cadre: "au pied de la montagne de Reims, à l'entrée de la plaine champenoise" },
+  "fr/troyes": { dep: "Aube", num: "10", reg: "Grand Est", climat: "oceanique-degrade",
+    cadre: "dans la plaine crayeuse de la Seine, en amont des grands lacs" },
+  "fr/charleville-mezieres": { dep: "Ardennes", num: "08", reg: "Grand Est", climat: "semi-continental",
+    cadre: "dans un méandre de la Meuse, à l'entrée du massif ardennais" },
+
+  // ── Bourgogne-Franche-Comté ──────────────────────────────────────────────────────────────
+  "fr/dijon": { dep: "Côte-d'Or", num: "21", reg: "Bourgogne-Franche-Comté", climat: "semi-continental",
+    cadre: "au pied de la côte viticole, au seuil de la plaine de la Saône", vent: "la bise" },
+  "fr/besancon": { dep: "Doubs", num: "25", reg: "Bourgogne-Franche-Comté", climat: "semi-continental",
+    cadre: "dans une boucle du Doubs encerclée par les premiers plis du Jura", vent: "la bise" },
+  "fr/belfort": { dep: "Territoire de Belfort", num: "90", reg: "Bourgogne-Franche-Comté", climat: "semi-continental",
+    cadre: "dans la trouée qui sépare les Vosges du Jura" },
+
+  // ── Centre-Val de Loire ──────────────────────────────────────────────────────────────────
+  "fr/tours": { dep: "Indre-et-Loire", num: "37", reg: "Centre-Val de Loire", climat: "oceanique-altere",
+    cadre: "entre Loire et Cher, au cœur du val de Loire" },
+  "fr/orleans": { dep: "Loiret", num: "45", reg: "Centre-Val de Loire", climat: "oceanique-degrade",
+    cadre: "au sommet de la grande boucle de la Loire, en lisière de Sologne" },
+  "fr/bourges": { dep: "Cher", num: "18", reg: "Centre-Val de Loire", climat: "oceanique-degrade",
+    cadre: "sur un promontoire cerné par les marais de l'Yèvre et de l'Auron" },
+  "fr/chartres": { dep: "Eure-et-Loir", num: "28", reg: "Centre-Val de Loire", climat: "oceanique-degrade",
+    cadre: "au milieu de la plaine de Beauce, sans un relief à l'horizon" },
+
+  // ── Corse ────────────────────────────────────────────────────────────────────────────────
+  "fr/ajaccio": { dep: "Corse-du-Sud", num: "2A", reg: "Corse", climat: "mediterraneen",
+    cadre: "au fond d'un golfe ouvert à l'ouest, adossée aux montagnes de l'île", vent: "le libeccio" },
+  "fr/bastia": { dep: "Haute-Corse", num: "2B", reg: "Corse", climat: "mediterraneen",
+    cadre: "sur une côte étroite, entre la mer Tyrrhénienne et la crête du Cap Corse", vent: "le libeccio" },
+  "fr/porto-vecchio": { dep: "Corse-du-Sud", num: "2A", reg: "Corse", climat: "mediterraneen",
+    cadre: "au fond d'un golfe abrité, au pied du massif de l'Ospédale", vent: "le libeccio" },
+  "fr/calvi": { dep: "Haute-Corse", num: "2B", reg: "Corse", climat: "mediterraneen",
+    cadre: "dans une baie de la Balagne que ferme la citadelle", vent: "le libeccio" },
+
+  // ── Les départements et régions d'outre-mer ──────────────────────────────────────────────
+  "re/saint-denis": { dep: "La Réunion", num: "974", reg: "La Réunion", climat: "tropical",
+    cadre: "sur la côte nord de l'île, au pied des remparts qui montent vers les cirques", vent: "les alizés" },
+  "re/saint-paul": { dep: "La Réunion", num: "974", reg: "La Réunion", climat: "tropical",
+    cadre: "sur la côte sous le vent, abritée des alizés par les Hauts", vent: "les alizés" },
+  "re/saint-pierre": { dep: "La Réunion", num: "974", reg: "La Réunion", climat: "tropical",
+    cadre: "au sud de l'île, dans la plaine littorale la plus sèche de La Réunion", vent: "les alizés" },
+  "re/le-tampon": { dep: "La Réunion", num: "974", reg: "La Réunion", climat: "tropical",
+    cadre: "sur les pentes des Hauts, entre cinq cents et mille mètres d'altitude", vent: "les alizés" },
+  "mq/fort-de-france": { dep: "Martinique", num: "972", reg: "Martinique", climat: "tropical",
+    cadre: "au fond d'une baie que domine le massif des Pitons du Carbet", vent: "les alizés" },
+  "gp/les-abymes": { dep: "Guadeloupe", num: "971", reg: "Guadeloupe", climat: "tropical",
+    cadre: "sur la plaine basse et calcaire de la Grande-Terre", vent: "les alizés" },
+  "gp/pointe-a-pitre": { dep: "Guadeloupe", num: "971", reg: "Guadeloupe", climat: "tropical",
+    cadre: "au fond du Petit Cul-de-sac Marin, entre Grande-Terre et Basse-Terre", vent: "les alizés" },
+  "gf/cayenne": { dep: "Guyane", num: "973", reg: "Guyane", climat: "tropical",
+    cadre: "sur une presqu'île de la côte, entre l'estuaire du Mahury et celui de la Cayenne", vent: "les alizés" },
+  "yt/mamoudzou": { dep: "Mayotte", num: "976", reg: "Mayotte", climat: "tropical",
+    cadre: "face à Petite-Terre, au bord du plus vaste lagon fermé de l'océan Indien", vent: "les alizés" },
+};
+
+/** Le nom du type de climat, tel que Météo-France le nomme — et tel que les gens le cherchent :
+ *  « climat océanique altéré » est la formule que meteo-bordeaux.com porte en tête de sa page
+ *  climat, premier résultat non institutionnel sur « climat de bordeaux ». */
+export const CLIMAT_NOM: Readonly<Record<Climat, string>> = {
+  oceanique: "climat océanique",
+  "oceanique-altere": "climat océanique altéré",
+  "oceanique-degrade": "climat océanique dégradé",
+  "semi-continental": "climat semi-continental",
+  mediterraneen: "climat méditerranéen",
+  montagne: "climat de montagne",
+  tropical: "climat tropical",
+};
+
+/** Ce que le type de climat fait AU TEMPS QU'IL FAIT, en une proposition. Le type seul est une
+ *  étiquette ; c'est le mécanisme derrière qui mérite d'être lu, et il ne change pas d'un
+ *  passage de robot à l'autre. */
+export const CLIMAT_MECANIQUE: Readonly<Record<Climat, string>> = {
+  oceanique:
+    "l'océan tient les écarts serrés toute l'année et la pluie se répartit sur beaucoup de jours plutôt que sur quelques averses",
+  "oceanique-altere":
+    "l'influence de l'océan domine encore mais s'émousse vers l'intérieur, avec des étés plus chauds et des gelées d'hiver plus franches",
+  "oceanique-degrade":
+    "l'air atlantique arrive appauvri de son humidité, ce qui laisse des hivers gris et peu pluvieux et des étés où les orages font une bonne part du total",
+  "semi-continental":
+    "l'éloignement de la mer creuse l'écart entre les saisons, avec des hivers froids, des étés orageux et de longues inversions qui piègent la brume au fond des vallées",
+  mediterraneen:
+    "l'été est la saison sèche et c'est l'automne qui concentre la pluie, souvent en quelques épisodes brefs et violents",
+  montagne:
+    "l'altitude commande tout, la température perd en montant et le relief force l'air à s'élever puis à précipiter sur les versants au vent",
+  tropical:
+    "l'année se partage entre une saison sèche et une saison des pluies, la température varie peu d'un mois à l'autre et c'est l'humidité qui fait la différence",
+};
+
+/** LE SECOND MÉCANISME, autre aspect du même climat.
+ *
+ *  Pourquoi deux et non un : la même commune paraît sur dix-neuf vues, et la sonde du
+ *  05.10.2026 a montré Strasbourg finissant SIX de ses paragraphes sur la même proposition de
+ *  cent cinquante caractères. Un lecteur qui passe du radar aux pollens la relisait mot pour
+ *  mot. Le tirage alterne donc entre les deux tables, sur un haché de la même graine que le
+ *  gabarit — c'est exactement la raison pour laquelle de-city-facts porte `praegung` ET
+ *  `zweitens`.
+ *
+ *  Même contrat que la première table : une proposition, pas de phrase, pas de deux-points,
+ *  aucun chiffre que la page imprime déjà. */
+export const CLIMAT_MECANIQUE_2: Readonly<Record<Climat, string>> = {
+  oceanique:
+    "les tempêtes d'ouest de l'automne et de l'hiver font l'essentiel des rafales de l'année, et la gelée reste rare au bord de l'eau",
+  "oceanique-altere":
+    "la douceur venue du large arrive émoussée, de sorte qu'une vague de chaleur d'été y mord plus franchement qu'à la côte",
+  "oceanique-degrade":
+    "les hivers sont gris sans être rudes, et c'est l'orage d'été qui apporte les cumuls les plus brutaux de l'année",
+  "semi-continental":
+    "l'hiver installe des brouillards tenaces que le soleil ne perce pas avant le milieu du jour, et l'été monte vite dès que le vent tombe",
+  mediterraneen:
+    "le ciel reste clair une grande partie de l'année, et quelques journées d'automne suffisent à faire une large part du total annuel de pluie",
+  montagne:
+    "la vallée et le sommet ne vivent pas la même journée, et une inversion peut laisser le haut au soleil pendant que le bas reste sous la grisaille",
+  tropical:
+    "la saison des pluies est aussi la saison cyclonique, et c'est le relief qui décide quel versant reçoit l'essentiel de l'eau",
+};
+
+/** La clé `<cc>/<slug>` d'un lieu, dans l'ordre où la recherche doit l'essayer : le slug
+ *  canonique de la base d'abord, puis slugify(nom) pour les lieux géocodés à la volée.
+ *  Réimplémenté ici plutôt qu'importé de city-desc-overrides : ce module-là tire 22 Mo de
+ *  portraits derrière lui, et rien de tout cela n'est nécessaire pour lire une clé. */
+function franceKeys(cc: string, name: string, slug?: string): string[] {
+  const c = cc.toLowerCase();
+  const keys: string[] = [];
+  if (slug) keys.push(`${c}/${slug.toLowerCase()}`);
+  const bySlugify = `${c}/${slugify(name)}`;
+  if (!keys.includes(bySlugify)) keys.push(bySlugify);
+  return keys;
+}
+
+export interface FrVilleRef {
+  countryCode?: string;
+  name: string;
+  slug?: string;
+  /** Un homonyme masqué dans le même pays ne doit JAMAIS hériter de la fiche du lieu principal —
+   *  même règle que city-desc-overrides, et pour la même raison : Saint-Denis de Seine-Saint-Denis
+   *  et les quinze autres Saint-Denis de métropole partagent le slug. */
+  shadowed?: boolean;
+}
+
+/** La fiche France d'un lieu, ou undefined. Ne répond QUE pour les territoires français : le
+ *  garde-fou de la langue est chez l'appelant, parce que lui seul sait dans quelle langue la
+ *  page se rend. */
+export function frVilleFaits(place: FrVilleRef): FrVilleFaits | undefined {
+  if (place.shadowed) return undefined;
+  const cc = place.countryCode;
+  if (!cc || !FR_CC.has(cc.toUpperCase())) return undefined;
+  for (const key of franceKeys(cc, place.name, place.slug)) {
+    const row = FR_VILLES[key];
+    if (row) return row;
+  }
+  return undefined;
+}
+
+/** Vrai quand cette page doit lire la couche France : la langue EST le français et le lieu est
+ *  en France. Les deux conditions, jamais une seule — c'est ce qui garde la campagne du
+ *  05.10.2026 dans les limites qu'on lui a données. */
+export function estPageFrFr(lang: string, countryCode?: string): boolean {
+  return lang === "fr" && !!countryCode && FR_CC.has(countryCode.toUpperCase());
+}
+
+// ── « DANS LE RHÔNE », JAMAIS « DANS RHÔNE » ───────────────────────────────────────────────
+//
+// Un nom de département français porte un article, et la préposition fusionne avec lui : dans
+// le Rhône, dans les Bouches-du-Rhône, en Haute-Savoie, dans l'Hérault, à Paris, à La Réunion.
+// Lequel des six, l'orthographe ne le dit pas — la Loire et le Loiret, la Marne et le Morbihan,
+// la Manche (« dans la Manche ») et la Gironde (« en Gironde ») — exactement le raisonnement
+// qui a fait écrire à la main les 248 pays de fr-liaison.ts. Les soixante-quatorze départements
+// que cette table sert sont donc listés ici un par un.
+//
+// Une ligne absente n'invente rien : depIn() renvoie alors undefined, et les gabarits qui s'en
+// servent sortent du tirage. La règle corrige, elle ne devine pas.
+const DEP_IN: Readonly<Record<string, string>> = {
+  "Aisne": "dans l'Aisne", "Alpes-Maritimes": "dans les Alpes-Maritimes",
+  "Ardennes": "dans les Ardennes", "Aube": "dans l'Aube", "Aude": "dans l'Aude",
+  "Bas-Rhin": "dans le Bas-Rhin", "Bouches-du-Rhône": "dans les Bouches-du-Rhône",
+  "Calvados": "dans le Calvados", "Charente": "en Charente",
+  "Charente-Maritime": "en Charente-Maritime", "Cher": "dans le Cher",
+  "Corse-du-Sud": "en Corse-du-Sud", "Côte-d'Or": "en Côte-d'Or",
+  "Côtes-d'Armor": "dans les Côtes-d'Armor", "Deux-Sèvres": "dans les Deux-Sèvres",
+  "Doubs": "dans le Doubs", "Drôme": "dans la Drôme", "Essonne": "dans l'Essonne",
+  "Eure": "dans l'Eure", "Eure-et-Loir": "en Eure-et-Loir", "Finistère": "dans le Finistère",
+  "Gard": "dans le Gard", "Gironde": "en Gironde", "Guadeloupe": "en Guadeloupe",
+  "Guyane": "en Guyane", "Haut-Rhin": "dans le Haut-Rhin", "Haute-Corse": "en Haute-Corse",
+  "Haute-Garonne": "en Haute-Garonne", "Haute-Savoie": "en Haute-Savoie",
+  "Haute-Vienne": "en Haute-Vienne", "Hautes-Alpes": "dans les Hautes-Alpes",
+  "Hautes-Pyrénées": "dans les Hautes-Pyrénées", "Hauts-de-Seine": "dans les Hauts-de-Seine",
+  "Hérault": "dans l'Hérault", "Ille-et-Vilaine": "en Ille-et-Vilaine",
+  "Indre-et-Loire": "en Indre-et-Loire", "Isère": "en Isère", "La Réunion": "à La Réunion",
+  "Loire": "dans la Loire", "Loire-Atlantique": "en Loire-Atlantique",
+  "Loiret": "dans le Loiret", "Lot-et-Garonne": "en Lot-et-Garonne",
+  "Maine-et-Loire": "en Maine-et-Loire", "Manche": "dans la Manche", "Marne": "dans la Marne",
+  "Martinique": "en Martinique", "Mayenne": "en Mayenne", "Mayotte": "à Mayotte",
+  "Meurthe-et-Moselle": "en Meurthe-et-Moselle", "Morbihan": "dans le Morbihan",
+  "Moselle": "en Moselle", "Nord": "dans le Nord", "Oise": "dans l'Oise", "Paris": "à Paris",
+  "Pas-de-Calais": "dans le Pas-de-Calais", "Puy-de-Dôme": "dans le Puy-de-Dôme",
+  "Pyrénées-Atlantiques": "dans les Pyrénées-Atlantiques",
+  "Pyrénées-Orientales": "dans les Pyrénées-Orientales", "Rhône": "dans le Rhône",
+  "Sarthe": "dans la Sarthe", "Savoie": "en Savoie", "Seine-Maritime": "en Seine-Maritime",
+  "Seine-Saint-Denis": "en Seine-Saint-Denis", "Seine-et-Marne": "en Seine-et-Marne",
+  "Somme": "dans la Somme", "Tarn": "dans le Tarn", "Tarn-et-Garonne": "en Tarn-et-Garonne",
+  "Territoire de Belfort": "dans le Territoire de Belfort",
+  "Val-de-Marne": "dans le Val-de-Marne", "Val-d'Oise": "dans le Val-d'Oise",
+  "Var": "dans le Var", "Vaucluse": "dans le Vaucluse", "Vendée": "en Vendée",
+  "Vienne": "dans la Vienne", "Yvelines": "dans les Yvelines",
+};
+
+/** Le département précédé de la préposition et de l'article que le français lui donne —
+ *  « dans le Rhône », « en Haute-Savoie », « à Paris ». undefined pour un département absent
+ *  de la table, et l'appelant écarte alors le gabarit qui en avait besoin. */
+export function depIn(dep: string): string | undefined {
+  return DEP_IN[dep];
+}
+
+/** Les départements classés, pour le garde-fou : chaque ligne de FR_VILLES doit en avoir un. */
+export const DEP_IN_KEYS: readonly string[] = Object.keys(DEP_IN);
+
+// ── « DU GRAND EST », PAS « DE GRAND EST » ─────────────────────────────────────────────────
+//
+// Même règle que pour les départements, et la même raison de l'écrire à la main : l'élision de
+// fr-liaison corrige « de Occitanie » en « d'Occitanie » parce que le mot suivant commence par
+// une voyelle, mais elle ne peut rien pour « de Hauts-de-France » ni pour « de Grand Est », où
+// ce qui manque n'est pas une élision mais un article contracté. Les dix-huit régions que cette
+// table sert portent donc leur « de » / « du » / « des » tout faits.
+const REG_DE: Readonly<Record<string, string>> = {
+  "Île-de-France": "d'Île-de-France",
+  "Provence-Alpes-Côte d'Azur": "de Provence-Alpes-Côte d'Azur",
+  "Auvergne-Rhône-Alpes": "d'Auvergne-Rhône-Alpes",
+  "Occitanie": "d'Occitanie",
+  "Nouvelle-Aquitaine": "de Nouvelle-Aquitaine",
+  "Bretagne": "de Bretagne",
+  "Pays de la Loire": "des Pays de la Loire",
+  "Normandie": "de Normandie",
+  "Hauts-de-France": "des Hauts-de-France",
+  "Grand Est": "du Grand Est",
+  "Bourgogne-Franche-Comté": "de Bourgogne-Franche-Comté",
+  "Centre-Val de Loire": "du Centre-Val de Loire",
+  "Corse": "de Corse",
+  "La Réunion": "de La Réunion",
+  "Martinique": "de Martinique",
+  "Guadeloupe": "de Guadeloupe",
+  "Guyane": "de Guyane",
+  "Mayotte": "de Mayotte",
+};
+
+/** La région précédée de la forme contractée que le français lui donne — « du Grand Est »,
+ *  « des Hauts-de-France », « d'Occitanie ». undefined pour une région absente de la table. */
+export function regDe(reg: string): string | undefined {
+  return REG_DE[reg];
+}
+
+/** Les régions classées, pour le garde-fou. */
+export const REG_DE_KEYS: readonly string[] = Object.keys(REG_DE);
