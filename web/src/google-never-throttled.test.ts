@@ -146,29 +146,62 @@ describe("Google wird nie gedrosselt", () => {
     // Frage schaerfer, nicht lockerer: je mehr Quellen, desto mehr Kombinationen, in denen ein
     // Tippfehler Google versehentlich in den Eimer legt. Deshalb prueft dieser Test nicht mehr
     // einzelne Muster, sondern rechnet ALLE Kombinationen durch.
-    const body = block('map "$google_verified$rl_exempt$known_browser" $globalhtml_key');
+    // Seit dem 05.10.2026 ist $bingbot_net die VIERTE Quelle — 16 Kombinationen statt 8. Der
+    // Anlass war gemessen: von 1.758 Anfragen aus Bings annoncierten Bereichen wurden waehrend
+    // der Flut 14 mit 429 abgewiesen, Google 0 von 90. Bing hing allein an $rl_exempt, und das
+    // sind fuenf /16er, waehrend Bing 28 Praefixe veroeffentlicht.
+    const body = block('map "$google_verified$rl_exempt$known_browser$bingbot_net" $globalhtml_key');
     const dflt = /^\s*default\s+"?(.*?)"?;/m.exec(body);
     expect(dflt, "die Map braucht einen default").not.toBeNull();
     const explicit = new Map(entries(body).map((e) => [e.pattern, e.value]));
     const keyFor = (combo: string) => explicit.get(combo) ?? dflt![1];
 
+    const AUS = "0".repeat(4); // keine einzige Ausnahme trifft
     for (const g of ["0", "1"]) {
       for (const r of ["0", "1"]) {
         for (const k of ["0", "1"]) {
-          const combo = `${g}${r}${k}`;
-          const value = keyFor(combo);
-          if (combo === "000") {
-            expect(value, "weder Google noch ausgenommen noch wiederkehrend gehoert in den Eimer")
-              .not.toBe("");
-          } else {
-            expect(value, `${combo}: ausgenommen, aber trotzdem im gemeinsamen Eimer`).toBe("");
+          for (const b of ["0", "1"]) {
+            const combo = `${g}${r}${k}${b}`;
+            const value = keyFor(combo);
+            if (combo === AUS) {
+              expect(value, "keine Ausnahme getroffen -> gehoert in den gemeinsamen Eimer")
+                .not.toBe("");
+            } else {
+              expect(value, `${combo}: ausgenommen, aber trotzdem im gemeinsamen Eimer`).toBe("");
+            }
           }
         }
       }
     }
     // Und die Ausnahme muss an der NETZLISTE haengen, nicht am Cookie: ein verifizierter
-    // Googlebot ist auch ohne wv_ok frei (100, 110).
-    expect(keyFor("100"), "verifiziertes Google ohne Cookie muss frei sein").toBe("");
+    // Googlebot ist auch ohne wv_ok frei (1000, 1100).
+    expect(keyFor("1000"), "verifiziertes Google ohne Cookie muss frei sein").toBe("");
+    // Dasselbe fuer Bing, und das ist der Punkt der vierten Quelle: Bing aus einem
+    // veroeffentlichten Bereich, der NICHT in $rl_exempt steht, und ohne Cookie.
+    expect(keyFor("0001"), "verifiziertes Bing ohne Cookie muss frei sein").toBe("");
+  });
+
+  it("die Bing-Ausnahme liest die veroeffentlichte Liste, nicht die fuenf Handnetze", () => {
+    // Der Fix vom 05.10.2026 darf keine ZWEITE Bing-Liste anlegen — sonst laufen sie
+    // auseinander, und die Luecke kommt an anderer Stelle zurueck. $bingbot_net ist die eine
+    // Liste; sie muss Bereiche enthalten, die in $rl_exempt NICHT vorkommen, sonst waere der
+    // Schluessel um eine Quelle reicher, die nichts hinzufuegt.
+    const bing = block("geo $bingbot_net");
+    const exempt = block("geo $rl_exempt");
+    const netze = (b: string) =>
+      [...b.matchAll(/^\s*([0-9a-f.:]+\/\d+)\s+1;/gim)].map((m) => m[1]);
+    const bingNetze = netze(bing);
+    expect(bingNetze.length, "$bingbot_net muss Bings veroeffentlichte Praefixe tragen")
+      .toBeGreaterThanOrEqual(20);
+    // Die /16er aus $rl_exempt deckeln nur 13.66, 40.77, 52.167, 157.55, 207.46.
+    const grobe = netze(exempt).map((n) => n.split("/")[0].split(".").slice(0, 2).join("."));
+    const draussen = bingNetze.filter(
+      (n) => !grobe.includes(n.split("/")[0].split(".").slice(0, 2).join(".")),
+    );
+    expect(
+      draussen.length,
+      "wenn jedes Bing-Netz schon in $rl_exempt steckte, waere die vierte Quelle sinnlos",
+    ).toBeGreaterThan(5);
   });
 
   it("der Verbindungsdeckel steht UNTER der gemessenen Last, nicht darueber", () => {
