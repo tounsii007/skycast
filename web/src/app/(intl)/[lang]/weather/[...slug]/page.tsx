@@ -20,6 +20,7 @@ import { localizedCity, localizedCountry, localizedRegion } from "@/lib/place-i1
 import { hasForecastData } from "@/lib/seo/data-quality";
 import { windowVariantDescription } from "@/lib/seo/city-vertical-meta";
 import { cityDescOverride } from "@/lib/seo/city-desc-overrides";
+import { deCityTitle } from "@/lib/seo/de-city-copy";
 import { composeMetaDesc, fitMetaDesc } from "@/lib/seo/meta-description";
 
 // Split a trailing time-variant (tomorrow/weekend/14-days/hourly) off the slug.
@@ -79,7 +80,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // built by interpolating a place name into a template, and a long place name is exactly what
     // pushes them over. Measured live 01.09.2026 on a 330-URL sample: 13 titles over 70 characters,
     // 6 of them region-qualified city pages. See lib/seo/title-clamp.
-    const title = clampTitle(vs ? vs.metaTitle[variant!](label) : t.metaTitle(label));
+    // Deutsche Orte auf der deutschen Fassung bekommen einen eigenen Titel: die gemeinsame
+    // Vorlage verlor ihren Schwanz „& 16-Tage-Vorhersage“ an den Längendeckel, und das war der
+    // Begriff mit der höchsten gemessenen Nachfrage. Siehe lib/seo/de-city-copy (deCityTitle).
+    // Zeitvarianten behalten ihren eigenen, absichtsgenauen Titel.
+    const deTitle = variant ? undefined : deCityTitle(label, lang, r.city);
+    const title = clampTitle(deTitle ?? (vs ? vs.metaTitle[variant!](label) : t.metaTitle(label)));
     const description = variant
       ? windowVariantDescription(variant, lang, r.city, vs!.metaDesc[variant](cityLoc, country))
       // Base page: lead with the hand-written profile where one exists (same rule as the (en) twin).

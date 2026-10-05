@@ -10,7 +10,8 @@
 // Ansichten, die am Ende denselben Absatz liefern. Beides macht aus einer Maßnahme gegen
 // Near-Duplicate-Inhalte ihr Gegenteil.
 import { describe, it, expect } from "vitest";
-import { deCityCopy, DE_CITY_VIEWS, DE_CITY_VORLAGEN, type DeCityView } from "./de-city-copy";
+import { deCityCopy, deCityTitle, DE_CITY_VIEWS, DE_CITY_VORLAGEN, type DeCityView } from "./de-city-copy";
+import { clampTitle, titleWidth, TITLE_BUDGET, TITLE_SUFFIX_WIDTH } from "./title-clamp";
 import { DE_STADT_FAKTEN, DE_BUNDESLAENDER, deStadtFakten } from "./de-city-facts";
 import { CITY_DESC_OVERRIDE_KEYS, cityDescOverride } from "./city-desc-overrides";
 import { composeMetaDesc } from "./meta-description";
@@ -52,6 +53,27 @@ const PRODUKTWORT: Record<DeCityView, string[]> = {
   flood: ["Hochwasser", "Pegel", "Abfluss"],
   outdoor: ["Wandern", "wandern", "Radfahren", "Rad fahren", "im Freien"],
 };
+
+/** Der ECHTE deutsche Anzeigename je Slug – und das ist der Punkt, an dem die erste Fassung
+ *  dieser Sonde sich selbst betrogen hat: sie setzte überall das kurze „STADT" ein und meldete
+ *  124 von 124 in Ordnung. Mit „Musterstadt", sechs Zeichen länger, fielen neun durch. Der
+ *  Schnitt hängt an der Namenslänge, also muss die Sonde die Namen nehmen, die wirklich
+ *  ausgeliefert werden: „Ludwigshafen am Rhein" ist 21 Zeichen lang, „Ulm" drei.
+ *
+ *  Quelle wie im Schwestertest (city-desc-overrides.test.ts): lib/outlook-cities, eingecheckt
+ *  und aus demselben GeoNames-Abzug erzeugt wie die Ortstabelle – damit läuft das hier ohne
+ *  Datenbank. Was die Teilmenge nicht führt, bekommt den aus dem Slug gebildeten Namen; der
+ *  ist etwa gleich lang und damit für diese Messung gleichwertig. */
+const DE_NAMEN = new Map(
+  OUTLOOK_CITIES.filter((c) => c.countryCode.toUpperCase() === "DE").map((c) => [slugify(c.name), c.name]),
+);
+const nameVonSlug = (slug: string): string =>
+  localizedCity(
+    DE_NAMEN.get(slug) ?? slug.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" "),
+    "de",
+    "DE",
+  );
+
 
 describe("deutscher Zusatzabsatz – das Tor", () => {
   it("liefert nichts in einer anderen Sprache als Deutsch", () => {
@@ -313,28 +335,8 @@ describe("deutscher Zusatzabsatz – der Text", () => {
 // dieselbe Messung für die übrigen 33 Sprachen und für die Nicht-DE-Orte noch aussteht, ist ein
 // offener Befund und keine Zusicherung dieses Tests.
 describe("Snippet-Lead der deutschen Stadtseiten", () => {
-  /** Der ECHTE deutsche Anzeigename je Slug – und das ist der Punkt, an dem die erste Fassung
-   *  dieser Sonde sich selbst betrogen hat: sie setzte überall das kurze „STADT" ein und meldete
-   *  124 von 124 in Ordnung. Mit „Musterstadt", sechs Zeichen länger, fielen neun durch. Der
-   *  Schnitt hängt an der Namenslänge, also muss die Sonde die Namen nehmen, die wirklich
-   *  ausgeliefert werden: „Ludwigshafen am Rhein" ist 21 Zeichen lang, „Ulm" drei.
-   *
-   *  Quelle wie im Schwestertest (city-desc-overrides.test.ts): lib/outlook-cities, eingecheckt
-   *  und aus demselben GeoNames-Abzug erzeugt wie die Ortstabelle – damit läuft das hier ohne
-   *  Datenbank. Was die Teilmenge nicht führt, bekommt den aus dem Slug gebildeten Namen; der
-   *  ist etwa gleich lang und damit für diese Messung gleichwertig. */
-  const DE_NAMEN = new Map(
-    OUTLOOK_CITIES.filter((c) => c.countryCode.toUpperCase() === "DE").map((c) => [slugify(c.name), c.name]),
-  );
-  const nameVon = (slug: string): string =>
-    localizedCity(
-      DE_NAMEN.get(slug) ?? slug.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" "),
-      "de",
-      "DE",
-    );
-
   /** Der Lead, so wie ihn die Route baut: Porträt + deutsche Vorlage, auf 160 Zeichen. */
-  const leadVon = (slug: string, name = nameVon(slug)): string => {
+  const leadVon = (slug: string, name = nameVonSlug(slug)): string => {
     const portrait = cityDescOverride({ countryCode: "DE", name, slug }, "de", name);
     return composeMetaDesc(portrait, seoDict("de").metaDesc(name, "Deutschland")).split(" — ")[0];
   };
@@ -343,7 +345,7 @@ describe("Snippet-Lead der deutschen Stadtseiten", () => {
     const ohne: string[] = [];
     for (const slug of SLUGS) {
       const lead = leadVon(slug);
-      if (!lead.includes(nameVon(slug))) ohne.push(`${slug}: ${lead}`);
+      if (!lead.includes(nameVonSlug(slug))) ohne.push(`${slug}: ${lead}`);
     }
     expect(ohne.length, "die Sonde sah keine Leads").toBeLessThan(SLUGS.length);
     expect(ohne.slice(0, 20).join("\n"), `${ohne.length} Leads ohne Ortsnamen`).toBe("");
@@ -370,7 +372,7 @@ describe("Snippet-Lead der deutschen Stadtseiten", () => {
     const schlecht: string[] = [];
     for (const slug of SLUGS) {
       const lead = leadVon(slug);
-      const eigen = lead.indexOf(nameVon(slug));
+      const eigen = lead.indexOf(nameVonSlug(slug));
       for (const g of GROSS) {
         // Mit Wortgrenze, und die ist hier nicht kosmetisch: „Am Rhein in der Kölner Bucht hat
         // Köln …" ist der richtige Lead von Köln, und „Kölner" ist der Name der LANDSCHAFT,
@@ -381,6 +383,56 @@ describe("Snippet-Lead der deutschen Stadtseiten", () => {
       }
     }
     expect(schlecht.join("\n"), `${schlecht.length} fremde Orte vor dem eigenen`).toBe("");
+  });
+});
+
+describe("Titel der deutschen Stadtseiten", () => {
+  it("gilt nur für Deutsch und nur für deutsche Orte", () => {
+    for (const lang of ["en", ...TRANSLATION_LANGS].filter((l) => l !== "de")) {
+      expect(deCityTitle("Berlin", lang, { countryCode: "DE", name: "Berlin", slug: "berlin" }), lang).toBeUndefined();
+    }
+    for (const cc of ["AT", "CH", "IT", "FR", ""]) {
+      expect(deCityTitle("Rom", "de", { countryCode: cc, name: "Rom", slug: "rome" }), cc).toBeUndefined();
+    }
+    expect(deCityTitle("Berlin", "de", { countryCode: "de", name: "Berlin", slug: "berlin" })).toBeTruthy();
+  });
+
+  it("überlebt den Längendeckel mit mindestens einem Tagesfenster", () => {
+    // Der ganze Grund für diesen Titel: der alte verlor „16-Tage-Vorhersage“ an den Deckel.
+    // Geprüft wird deshalb am GEKÜRZTEN Ergebnis und nicht an der Vorlage – die war nie das
+    // Problem. Der längste deutsche Ortsname im Korpus steht mit in der Probe; bei ihm darf
+    // der Schwanz auf „heute“ zusammenschrumpfen, aber nicht verschwinden.
+    const proben = [
+      ...SLUGS.map((s) => nameVonSlug(s)),
+      "Neustadt an der Weinstraße",
+      "Ludwigshafen am Rhein",
+      "Friedberg (Bayern)",
+    ];
+    const schlecht: string[] = [];
+    for (const label of proben) {
+      const roh = deCityTitle(label, "de", { countryCode: "DE", name: label, slug: "berlin" })!;
+      const title = clampTitle(roh);
+      if (!title.startsWith(`Wetter ${label}`)) schlecht.push(`${label}: Kopf verloren – „${title}"`);
+      if (!/heute|morgen|16-Tage/.test(title)) schlecht.push(`${label}: kein Zeitfenster übrig – „${title}"`);
+      if (titleWidth(title) + TITLE_SUFFIX_WIDTH > TITLE_BUDGET) {
+        schlecht.push(`${label}: ${titleWidth(title) + TITLE_SUFFIX_WIDTH} Einheiten über ${TITLE_BUDGET}`);
+      }
+    }
+    expect(proben.length, "die Sonde sah keine Namen").toBeGreaterThan(100);
+    expect(schlecht.slice(0, 20).join("\n"), `${schlecht.length} Titel außerhalb der Vorgaben`).toBe("");
+  });
+
+  it("behält für die meisten deutschen Städte das 16-Tage-Fenster", () => {
+    // Eine Ratsche, keine Null: ein langer Ortsname MUSS den Schwanz kürzen dürfen, und genau
+    // dafür steht das Trennzeichen vor dem 16-Tage-Trend und nicht dahinter. Gemessen am
+    // 05.10.2026 über die 124 Namen des Korpus: 105 behalten ihn, 19 sind zu lang dafür
+    // (Bergisch Gladbach, Frankfurt am Main, Ludwigshafen am Rhein, Schwäbisch Gmünd …).
+    // Vorher waren es ZWEI – Hof und Ulm, die beiden kürzesten Namen im Korpus. Bei den
+    // anderen 122 fiel der Begriff mit der höchsten gemessenen Nachfrage aus dem Titel.
+    // Die Zahl darf steigen, nie fallen.
+    const mit16 = SLUGS.map((s) => clampTitle(deCityTitle(nameVonSlug(s), "de", { countryCode: "DE", name: "X", slug: s })!))
+      .filter((t) => t.includes("16-Tage")).length;
+    expect(mit16, `nur ${mit16} von ${SLUGS.length} Titeln führen das 16-Tage-Fenster`).toBeGreaterThanOrEqual(105);
   });
 });
 

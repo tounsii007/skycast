@@ -255,6 +255,53 @@ export function deCityCopy(view: DeCityView, lang: string, place: DeCityPlace): 
   return fuellen(vorlage, localizedCity(place.name, "de", place.countryCode), f);
 }
 
+/**
+ * Der <title> der Wetterseite eines deutschen Ortes auf Deutsch – oder `undefined`.
+ *
+ * ── DER BEFUND, an der Produktion gemessen (05.10.2026) ───────────────────────────────────
+ *
+ * Die gemeinsame deutsche Vorlage lautet „Wetter {c} heute – stündlich & 16-Tage-Vorhersage“.
+ * Ausgeliefert wurde:
+ *
+ *     <title>Wetter Berlin heute – stündlich — Weathervio</title>
+ *
+ * `clampTitle` hält 62 Zeichen samt Markenzusatz ein und kürzt dafür den beschreibenden
+ * Schwanz auf das längste Listenpräfix, das noch passt. Das Präfix war „stündlich“ – und
+ * damit fiel „16-Tage-Vorhersage“ auf JEDER deutschen Stadtseite heraus. Die Vorlage selbst
+ * ist nicht zu lang; die Reihenfolge ihres Schwanzes ist für den deutschen Markt falsch.
+ *
+ * Was der deutsche Markt tatsächlich sucht (Autovervollständigung über zwölf Städte und die
+ * Trends-Liste „Ähnliche Suchanfragen“ für Berlin, beide 05.10.2026): nach „wetter <stadt>“
+ * kommen die Tagesfenster, nicht die Stunde. Für jede geprüfte Stadt standen „14 tage“,
+ * „7 tage“ und „16 tage“ auf den Plätzen 2 bis 5, „heute“ und „morgen“ dahinter; „stündlich“
+ * tauchte in keiner der zwölf Listen unter den ersten zehn auf. Trends gibt für Berlin
+ * „wetter berlin heute“ 72, „wetter berlin morgen“ 37 und „16 tage wetter berlin“ 36 – jeweils
+ * gegen 100 für die Kopfanfrage.
+ *
+ * Darum hier: „Wetter {c} heute & morgen – 16-Tage-Trend“. Drei Entscheidungen stecken darin:
+ *
+ *   • „Wetter {c} heute“ bleibt ZUSAMMENHÄNGEND. Es ist die zweithäufigste Anfrage überhaupt,
+ *     und ein Trennzeichen mittendrin („Wetter Berlin – heute“) zerschnitte genau die Phrase,
+ *     die der alte Titel richtig hatte. Verbessert werden sollte sein Schwanz, nicht sein Kopf.
+ *   • Der Schnittpunkt liegt VOR dem Tagesfenster, nicht dahinter. Der Deckel kürzt am letzten
+ *     Trennzeichen, das noch passt; steht es hier, verliert ein langer Ortsname den
+ *     16-Tage-Trend und behält „heute & morgen“ – statt umgekehrt.
+ *   • „stündlich“ fällt weg. Es stand in keiner der zwölf geprüften Autovervollständigungen
+ *     unter den ersten zehn, und der Platz, den es belegte, kostete den Begriff mit der
+ *     höchsten Nachfrage.
+ *
+ * WARUM NICHT DIE GEMEINSAME VORLAGE: sie trägt auch /de/weather/italy/rome. Eine Änderung
+ * dort wäre eine Änderung an deutschen Seiten AUSLÄNDISCHER Orte – außerhalb dessen, was
+ * dieser Lauf anfassen soll. Das Tor ist dasselbe wie bei `deCityCopy`.
+ *
+ * Der Aufrufer gibt das Ergebnis unverändert an `clampTitle` weiter; gekürzt wird hier nichts.
+ */
+export function deCityTitle(label: string, lang: string, place: DeCityPlace): string | undefined {
+  if (lang !== "de") return undefined;
+  if (place.countryCode?.toUpperCase() !== "DE") return undefined;
+  return `Wetter ${label} heute & morgen – 16-Tage-Trend`;
+}
+
 /** Die Ansichten, für die eine Vorlage existiert – für den Wächter und für Aufrufer, die
  *  wissen wollen, ob sich das Einhängen überhaupt lohnt. */
 export const DE_CITY_VIEWS = Object.keys(VORLAGEN) as DeCityView[];
