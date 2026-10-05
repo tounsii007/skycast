@@ -1,0 +1,270 @@
+// ENGLISH EXTRA PARAGRAPH FOR US PLACES — on every secondary city view, in exactly one language.
+//
+// ── THE GATE, and why it is this narrow ───────────────────────────────────────────────────
+//
+// This paragraph appears ONLY when both hold: the page language is English AND the place is in
+// the United States. No other market gets it and no other language does. That is the brief, not
+// caution: the English pages of US cities are to get better without anything changing for the
+// 33 other languages or for the English pages of cities elsewhere. Editing the shared strings
+// (i18n-seo, i18n-seo-pages, city-vertical-context) would have done exactly that — "Rome
+// weather" would have moved with it.
+//
+// `usCityCopy` is therefore the only door, and it checks four things in this order: language,
+// country, the shadowed-twin flag, the facts entry. If any fails it returns `undefined` and the
+// caller renders as before. The downside is bounded: at worst a paragraph is missing, never is a
+// wrong one anywhere. This mirrors de-city-copy, which does the same for German places on the
+// German pages; the two can never both fire, because their language gates are disjoint.
+//
+// ── WHAT THE PARAGRAPH IS FOR ─────────────────────────────────────────────────────────────
+//
+// Measured on 05.10.2026 through Google Search, Google Trends and the related-searches block,
+// for US cities:
+//
+//   • THE STATE IS A PRIMARY QUERY MODIFIER. For "phoenix weather", Trends puts "weather in
+//     phoenix" at 100 but "phoenix az weather" at 65, "arizona weather" at 55 and "phoenix
+//     arizona weather" at 55. The state appeared in NO running text on any city view.
+//   • GOOGLE'S OWN "PEOPLE ALSO ASK" ASKS FOR A MONTH. Every city checked — Phoenix, Boise,
+//     Denver, Buffalo, Oklahoma City, Miami — surfaced "what is the coldest month in …" or the
+//     hottest. The views answered neither.
+//   • THE AMERICAN HORIZON WORDS ARE 10, 14, 15 AND 30 DAYS, and the product words are "radar",
+//     "hourly", "by month", "year round", "heat index", "wind chill". Note that these are NOT
+//     the German ones: that market searches "16 Tage" and "Regenradar" (see de-city-copy).
+//   • WHAT RANKS ALONGSIDE weather.com, AccuWeather and the NWS for "<city> weather" is, of all
+//     things, visitphoenix.com with "Weather by Month in Phoenix, AZ". Climate and month
+//     content is the winnable ground; the live forecast is not.
+//
+// None of that means piling the words up. It means two things, and both are in the templates:
+//
+//   1. EACH VIEW SPEAKS ITS OWN AMERICAN PRODUCT WORD. The nowcast page says "radar", the
+//      pollen page says "pollen count" and names ragweed, the climate page says "by month" and
+//      "year round". Until now all of these carried the same latitude-derived paragraph from
+//      city-vertical-context, which contains none of those words — and which barely differs
+//      between two cities a few hundred kilometres apart.
+//   2. THE PARAGRAPH NAMES THE STATE, and where the data allows it, the hottest and coldest
+//      month.
+//
+// ── FOUR BUILD RULES ──────────────────────────────────────────────────────────────────────
+//
+// The first three are carried over from de-city-copy, where each was learnt from a defect; they
+// apply here unchanged, because they are about composition rather than about German:
+//
+//   A. A PLACE CLAUSE THAT OPENS A SENTENCE IS CAPITALISED. `signature` and `second` are
+//      complete main clauses stored lower case, so every template that puts one after a full
+//      stop uses {Signature} / {Second}. The lower-case forms are for mid-sentence positions.
+//   B. NOTHING AFTER A PLACE CLAUSE MAY REFER BACK TO ITS CONTENT. Over 128 cities no template
+//      can know what the clause said. A first draft of us-city-facts had sixteen clauses that
+//      only read correctly with a particular neighbour in front of them ("that collision is
+//      what makes the thunderstorms so reliable"); all were rewritten to stand alone.
+//   C. NO TEMPLATE REPEATS A NUMBER THE PAGE ALREADY PRINTS. The tiles carry the live values.
+//      The month names are the exception, and they are evergreen climate, not a reading.
+//   D. A TEMPLATE THAT NEEDS A MONTH IS SKIPPED WHERE NO MONTH IS VERIFIED. Laredo has no
+//      station with normals inside 150 km, and Baton Rouge's nearest is 81 km away, so neither
+//      carries `hottest`/`coldest`. `pickTemplate` filters the pool to the templates whose
+//      placeholders can all be filled rather than printing an empty slot.
+import { localizedCity } from "@/lib/place-i18n";
+import { usCityFacts, type UsCityFacts } from "./us-city-facts";
+
+/** The views this paragraph is written for — the same set de-city-copy covers, so the two
+ *  language gates sit on exactly the same surface. */
+export type UsCityView =
+  | "nowcast"
+  | "pollen"
+  | "air"
+  | "uv"
+  | "climate"
+  | "history"
+  | "longrange"
+  | "besttime"
+  | "heat"
+  | "fire"
+  | "mountain"
+  | "solar"
+  | "wind"
+  | "farming"
+  | "soaring"
+  | "confidence"
+  | "flood"
+  | "outdoor";
+
+/** What the caller has to know about the place — a subset of `City`. */
+export interface UsCityPlace {
+  countryCode: string;
+  name: string;
+  slug?: string;
+  /** A same-name twin in the same country shares the slug and must NEVER inherit the main
+   *  city's text — the same rule as the city profile. */
+  shadowed?: boolean;
+}
+
+/** Placeholders: {name} {state} {setting} {signature} {Signature} {second} {Second}
+ *  {hottest} {coldest}. */
+type Templates = readonly [string, string, string];
+
+const TEMPLATES: Record<UsCityView, Templates> = {
+  nowcast: [
+    "For the radar, what matters about {name} is that it lies {setting}. {Signature}. Whether a shower line crosses the city or passes a few miles to one side is decided in the short term, and across {state} that is a question of minutes rather than hours — which is what the next two hours of this map are for.",
+    "{name} lies {setting}, and across {state} storm cells travel broadly west to east. {Second}. The radar shows where the cells are heading, not merely that rain is somewhere in the area.",
+    "Anyone checking the radar for {name} wants to know whether the next hour stays dry. The city lies {setting}. {Signature}. Alongside the direction of travel it is worth watching which side of {state} a cell has come from, because that decides how much moisture it still carries.",
+  ],
+  pollen: [
+    "The pollen count in {name} follows the weather, and the weather follows a position {setting}. {Signature}. Across {state} tree pollen opens the year, grass takes over into high summer, and ragweed carries it through to the first frost.",
+    "{name} lies {setting}. {Second}. For anyone with allergies in {state} the timing is the point: pollen season moves with warmth and wind rather than with the calendar, so the start of the tree season shifts by weeks from one year to the next.",
+    "When the pollen season starts in {name} depends on how the spring runs. The city lies {setting}. {Signature}. A warm early spring pulls the tree count forward across {state}, a wet May holds the grasses back, and the four-day outlook names the strongest allergen for each day.",
+  ],
+  air: [
+    "For air quality in {name} what counts is how well the air gets exchanged. The city lies {setting}. {Signature}. Fine particles run highest in calm, settled weather, while ground-level ozone peaks on hot, clear afternoons — and in {state} that means a different pollutant in January than in July.",
+    "{name} lies {setting}. {Second}. The air quality index always names the pollutant currently driving it, which is why the AQI in one part of {state} can move while the weather looks unchanged.",
+    "Air quality in {name} is less a fixed property than a question of ventilation. The city lies {setting}. {Signature}. The last 24 hours show whether the reading across this part of {state} is climbing or clearing.",
+  ],
+  uv: [
+    "The UV index in {name} follows the sun's angle, but cloud has the final say. The city lies {setting}. {Signature}. Across {state} the highest readings fall between late spring and midsummer, around the middle of the day.",
+    "{name} lies {setting}. {Second}. For sun protection the rule across {state} is that a high UV index needs no heat at all: clear days in April regularly deliver more ultraviolet than a hazy, humid afternoon in August.",
+    "How strong the ultraviolet gets in {name} is settled by sun height and cloud together. The city lies {setting}. {Signature}. The hourly curve shows when the burn window opens, which in this part of {state} is earlier in the day than most people expect.",
+  ],
+  climate: [
+    "The climate averages for {name} are the mean of many years. The city lies {setting}. {Signature}. The heat peaks in {hottest} and the cold in {coldest}, and the table below shows month by month what that means for anyone planning around the weather in {state}.",
+    "{name} lies {setting}. {Second}. The monthly averages therefore look different here from elsewhere in {state}; temperature and rainfall by month are in the climate table underneath.",
+    "The weather in {name} year round is the sum of position and relief. The city lies {setting}. {Signature}. Read as climate rather than as forecast, the monthly figures are the yardstick the current conditions in this part of {state} are measured against.",
+  ],
+  history: [
+    "The weather history for {name} is what actually happened, not what was expected. The city lies {setting}. {Signature}. Comparing a single day with the long-run average for the same date in {state} is what makes a reading meaningful.",
+    "{name} lies {setting}. {Second}. Records for a single date say less about the climate of {state} than the run of years around them, which is why the archive here reaches back decade by decade rather than season by season.",
+    "What the archive gives for {name} is the record against which this week can be judged. The city lies {setting}. {Signature}. Across {state} the highest readings of the year fall in {hottest} and the lowest in {coldest}.",
+  ],
+  longrange: [
+    "A long-range forecast for {name} is a tendency rather than a day-by-day plan. The city lies {setting}. {Signature}. Beyond about ten days the useful question stops being the daily high and becomes whether the coming weeks run warmer, cooler, wetter or drier than normal for {state}.",
+    "{name} lies {setting}. {Second}. A 30-day outlook for anywhere in {state} is read as a departure from the average rather than as a forecast, and the spread between the model runs matters as much as the line drawn through them.",
+    "For the weeks ahead in {name} the signal lies in the pattern, not the detail. The city lies {setting}. {Signature}. Climatology still sets the frame: in this part of {state} the heat peaks in {hottest} and the cold in {coldest}, and no outlook moves either.",
+  ],
+  besttime: [
+    "The best time to visit {name} depends on what you are willing to put up with. The city lies {setting}. {Signature}. The heat peaks in {hottest} and the cold in {coldest}, so the shoulder seasons are usually where the comfortable weather in {state} sits.",
+    "{name} lies {setting}. {Second}. Which months suit a visit to this corner of {state} has less to do with the calendar than with that, and the monthly scores below weigh warmth, rain and humidity together rather than ranking temperature alone.",
+    "Picking the best months for {name} means trading heat against rain. The city lies {setting}. {Signature}. For most travellers to this part of {state} the answer is a spring or autumn window rather than the peak of summer.",
+  ],
+  heat: [
+    "Heat stress in {name} is a question of humidity as much as temperature. The city lies {setting}. {Signature}. The heat peaks in {hottest}, and it is the heat index rather than the thermometer that decides how a {state} afternoon actually feels.",
+    "{name} lies {setting}. {Second}. The body cools by evaporation, so a given temperature is harder work in damp air than in dry air, and that is the whole point of the heat index: two cities in {state} with identical highs can be far apart in how they actually feel.",
+    "What makes a hot day dangerous in {name} is how little the night gives back. The city lies {setting}. {Signature}. Overnight lows matter more than the peak of the heat index: across {state} it is a run of warm nights, not one hot afternoon, that turns a hot spell into a health problem.",
+  ],
+  fire: [
+    "Fire weather in {name} is a drying problem before it is a wind problem. The city lies {setting}. {Signature}. Fuels dry out through the hottest, clearest weeks, and in {state} it is the first strong wind after that drying which does the damage.",
+    "{name} lies {setting}. {Second}. Red-flag conditions anywhere in {state} are the combination rather than any single value: low humidity, cured fuel and wind arriving together.",
+    "What raises the fire risk around {name} is the sequence, not one hot day. The city lies {setting}. {Signature}. The heat peaks in {hottest} in this corner of {state}, and the weeks afterwards are usually when the fuels are driest.",
+  ],
+  mountain: [
+    "For the higher ground around {name} the constraint is the freezing level, not the valley temperature. The city lies {setting}. {Signature}. Every thousand feet of climb costs a few degrees, which is why a mild morning in {state} can still mean ice on an exposed slope.",
+    "{name} lies {setting}. {Second}. On the slopes above, daylight is the planning limit long before the cold is, and across {state} a sun-facing aspect behaves like a different mountain from the shaded side of the same ridge.",
+    "Conditions above {name} are not the conditions in it. The city lies {setting}. {Signature}. Down here the cold bottoms out in {coldest}, and higher up the freezing level sits lower and holds longer, so that season runs deeper and longer across the mountains of {state}.",
+  ],
+  solar: [
+    "Solar output at {name} tracks daylight and cloud rather than warmth. The city lies {setting}. {Signature}. Panels in {state} give their most in the long, clear days either side of midsummer, and a cool, bright day beats a hot, hazy one.",
+    "{name} lies {setting}. {Second}. Output falls with cloud, dust and heat — a panel loses efficiency as it warms, so the best yields in {state} come from bright cold rather than from the hottest afternoons.",
+    "What a solar array at {name} earns is set by the sun's angle and the sky above it. The city lies {setting}. {Signature}. In this part of {state} the cold bottoms out in {coldest}, which is also the shortest-day end of the year and where panel output is lowest.",
+  ],
+  wind: [
+    "Wind at {name} is mostly a matter of what the terrain does to it. The city lies {setting}. {Signature}. Gusts, not the mean speed, are what a {state} forecast has to be read for, because gusts are what move things.",
+    "{name} lies {setting}. {Second}. For wind energy anywhere in {state} the useful figure is the distribution across the year rather than any single reading, since output rises with the cube of the speed.",
+    "Whether {name} is a windy place depends on the season as much as the site. The city lies {setting}. {Signature}. Across {state} the strongest sustained wind speeds come in spring, when the temperature contrast over the continent is at its sharpest.",
+  ],
+  farming: [
+    "For growing anything around {name} the limits are the frost dates and the day length. The city lies {setting}. {Signature}. What sets the ends of the growing season in this part of {state} is the cold, which bottoms out in {coldest}.",
+    "{name} lies {setting}. {Second}. Photoperiod is the half of the problem that never varies: the latitude of {state} decides which crops can flower here at all, whatever a particular year does with the temperature.",
+    "What decides a season around {name} is rainfall timing more than rainfall total. The city lies {setting}. {Signature}. A wet spring and a dry one can carry the same annual rainfall and still make an entirely different growing season across {state}.",
+  ],
+  soaring: [
+    "Soaring conditions at {name} are made by the sun, so the day has a ceiling and a clock. The city lies {setting}. {Signature}. Thermals build through the morning as the ground warms, and in {state} the strongest lift comes on dry, unstable afternoons.",
+    "{name} lies {setting}. {Second}. A soaring day in {state} is bounded at both ends: too early and the ground has not warmed, too late and the lift has already collapsed.",
+    "What a soaring day at {name} offers depends on heating and stability together. The city lies {setting}. {Signature}. The heat peaks in {hottest} in this part of {state}, though the best lift often comes earlier, before the air turns humid.",
+  ],
+  confidence: [
+    "How far ahead a forecast holds for {name} depends on what carries the weather there. The city lies {setting}. {Signature}. A 10-day forecast for {state} is reliable at the start and a tendency by the end, and the drop-off is steeper in some patterns than others.",
+    "{name} lies {setting}. {Second}. Forecast confidence is not one number for the whole of {state}: a settled pattern holds for days, while a convective one can be wrong about tomorrow afternoon.",
+    "The spread between model runs is what measures a forecast for {name}. The city lies {setting}. {Signature}. Where the runs agree, the outlook for this part of {state} can be taken at face value; where they diverge, the range is the forecast.",
+  ],
+  flood: [
+    "Flood risk at {name} is about where the water goes, not only how much falls. The city lies {setting}. {Signature}. River levels in {state} respond to rain upstream rather than overhead, which is why a dry day here can still bring a rise.",
+    "{name} lies {setting}. {Second}. Flash flooding and river flooding are different problems on different clocks across {state}: one arrives within the hour, the other over days as a catchment fills.",
+    "What matters for flooding around {name} is the state of the ground before the rain. The city lies {setting}. {Signature}. Saturated or frozen soil sheds almost everything that lands on it, so the same storm over {state} can pass quietly in one week and overwhelm a creek in the next.",
+  ],
+  outdoor: [
+    "Whether it is a good day outdoors in {name} is rarely about temperature alone. The city lies {setting}. {Signature}. Humidity, wind and ultraviolet decide how a run or a ride in {state} actually feels, and the hourly view is where the window shows up.",
+    "{name} lies {setting}. {Second}. For a run or a ride the early morning is usually the best of the day in this part of {state}, and the gap between a comfortable hour outdoors and an unpleasant one can be small.",
+    "Timing matters more than the daily high for anyone active in {name}. The city lies {setting}. {Signature}. The heat peaks in {hottest} in this part of {state}, and then the usable part of the day shifts towards dawn.",
+  ],
+};
+
+/** Deterministic, order-independent hash — the same shape de-city-copy uses, so two sibling
+ *  cities on one view land on different templates without any state being kept. */
+function stableHash(...parts: string[]): number {
+  let h = 2166136261;
+  for (const p of parts) {
+    for (let i = 0; i < p.length; i++) {
+      h ^= p.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+  }
+  return Math.abs(h);
+}
+
+const upperFirst = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s);
+
+/** Fill one template. Returns `undefined` when a placeholder has no value, which is how a
+ *  month-bearing template is skipped for the two cities without verified normals. */
+function fill(t: string, name: string, f: UsCityFacts): string | undefined {
+  const values: Record<string, string | undefined> = {
+    name,
+    state: f.state,
+    setting: f.setting,
+    signature: f.signature,
+    Signature: upperFirst(f.signature),
+    second: f.second,
+    Second: upperFirst(f.second),
+    hottest: f.hottest,
+    coldest: f.coldest,
+  };
+  let missing = false;
+  const out = t.replace(/\{(\w+)\}/g, (_, k: string) => {
+    const v = values[k];
+    if (v === undefined || v === "") {
+      missing = true;
+      return "";
+    }
+    return v;
+  });
+  return missing ? undefined : out;
+}
+
+/**
+ * The English extra paragraph for a US place, or `undefined` everywhere else.
+ *
+ * Four gates in order — language, country, shadowed twin, facts entry — then a template chosen
+ * from the slug AND the view, so one city opens differently on two views and two neighbours
+ * usually differ on the same view.
+ */
+export function usCityCopy(view: UsCityView, lang: string, place: UsCityPlace): string | undefined {
+  if (lang !== "en") return undefined;
+  if (place.countryCode?.toUpperCase() !== "US") return undefined;
+  if (place.shadowed) return undefined;
+  const f = usCityFacts(place.slug);
+  if (!f) return undefined;
+  const pool = TEMPLATES[view];
+  if (!pool) return undefined;
+  // The name goes in LOCALIZED, not raw: the place store carries the canonical spelling, and
+  // for English that is what the reader expects to see.
+  const name = localizedCity(place.name, "en", place.countryCode);
+  const start = stableHash(place.slug!.toLowerCase(), view) % pool.length;
+  // Rotate from the hashed position so a city whose first choice needs an unavailable month
+  // still gets a paragraph rather than none.
+  for (let i = 0; i < pool.length; i++) {
+    const out = fill(pool[(start + i) % pool.length], name, f);
+    if (out) return out;
+  }
+  return undefined;
+}
+
+/** The views a template exists for — for the guard and for callers deciding whether to wire in. */
+export const US_CITY_VIEWS = Object.keys(TEMPLATES) as UsCityView[];
+
+/** Raw templates, for the guard only: it checks placeholders and product words without having
+ *  to infer them from 128 rendered paragraphs. */
+export const US_CITY_TEMPLATES: Readonly<Record<UsCityView, Templates>> = TEMPLATES;

@@ -38,6 +38,7 @@ import { wideRange, labelSep } from "@/lib/i18n-punctuation";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { deCityCopy } from "@/lib/seo/de-city-copy";
+import { usCityCopy } from "@/lib/seo/us-city-copy";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { dayColumnLabel } from "@/lib/day-column";
 import { windSiteParagraph } from "@/lib/seo/wind-site-facts";
@@ -271,6 +272,10 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
   // Deutscher Zusatzabsatz, nur für deutsche Orte auf der deutschen Fassung dieser Seite
   // (lib/seo/de-city-copy). Gibt überall sonst undefined zurück; ViewProse verwirft das.
   const deContext = deCityCopy("wind", lang, city);
+  // English extra paragraph, only for US places on the English version of
+  // this page (lib/seo/us-city-copy). Undefined everywhere else, and the
+  // caller drops that, so at worst a paragraph is missing.
+  const usContext = usCityCopy("wind", lang, city);
   return (
     <AdsAllowedProvider value={secondaryIndexable}>
     <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6">
@@ -555,7 +560,7 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
       <AdInArticle />
 
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[siteStory, sunContext, deContext]} />
+      <ViewProse paragraphs={[siteStory, sunContext, deContext, usContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

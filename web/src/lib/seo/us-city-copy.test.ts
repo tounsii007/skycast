@@ -1,0 +1,370 @@
+// GUARD for the English extra paragraph on US city views (us-city-copy + us-city-facts).
+//
+// Modelled on de-city-copy.test.ts, and for the same reason: this paragraph goes onto 18 views
+// times 128 places, so a defect is never one page. Three groups of checks:
+//
+//   THE GATE      — nothing may render in another language, for a place outside the US, for a
+//                   shadowed twin, or without a facts entry. These are the four conditions that
+//                   bound the risk of the whole file.
+//   THE TEXT      — every placeholder filled, every view speaking its own product word, the
+//                   state named, no two places alike on one view, no place alike on two views,
+//                   and the two composition traps de-city-copy paid for: a lower-case clause
+//                   opening a sentence, and a clause after a place clause referring back to it.
+//   THE HOUSE     — the English house style. english-house-style.guard.test.ts sweeps `en:`
+//                   blocks and bare `const EN` tables; these two files are neither, so the same
+//                   rules are applied here instead of being quietly exempt.
+import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { usCityCopy, US_CITY_VIEWS, US_CITY_TEMPLATES, type UsCityView } from "./us-city-copy";
+import { US_CITY_FACTS } from "./us-city-facts";
+import { CITY_DESC_OVERRIDE_KEYS } from "./city-desc-overrides";
+import { TRANSLATION_LANGS } from "./i18n-seo";
+
+/** A place as the page supplies it. The NAME has to be title-cased: an earlier version passed
+ *  the raw slug, and the "lower case after a full stop" check then fired on the probe's own
+ *  input ("a soaring day at amarillo") instead of on the copy. */
+const title = (slug: string) => slug.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
+const place = (slug: string) => ({ countryCode: "US", name: title(slug), slug });
+const SLUGS = Object.keys(US_CITY_FACTS);
+
+/** The 50 states plus the District — the facts table may carry nothing else. */
+const STATES = new Set([
+  "Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", "Connecticut",
+  "Delaware", "Florida", "Georgia", "Hawaii", "Idaho", "Illinois", "Indiana", "Iowa",
+  "Kansas", "Kentucky", "Louisiana", "Maine", "Maryland", "Massachusetts", "Michigan",
+  "Minnesota", "Mississippi", "Missouri", "Montana", "Nebraska", "Nevada", "New Hampshire",
+  "New Jersey", "New Mexico", "New York", "North Carolina", "North Dakota", "Ohio",
+  "Oklahoma", "Oregon", "Pennsylvania", "Rhode Island", "South Carolina", "South Dakota",
+  "Tennessee", "Texas", "Utah", "Vermont", "Virginia", "Washington", "West Virginia",
+  "Wisconsin", "Wyoming", "the District of Columbia",
+]);
+
+/** One American product word per view — the word the searcher actually types. A view whose
+ *  templates contain none of its own words is back to being interchangeable prose. */
+const PRODUCT: Record<UsCityView, RegExp> = {
+  nowcast: /\bradar\b/i,
+  pollen: /\bpollen\b/i,
+  air: /\bair quality\b|\bAQI\b|\bpollutant\b/i,
+  uv: /\bUV index\b|\bultraviolet\b/i,
+  climate: /\bclimate\b|\bby month\b|\byear round\b/i,
+  history: /\bweather history\b|\barchive\b|\brecords?\b/i,
+  longrange: /\blong-range\b|\b30-day\b|\boutlook\b/i,
+  besttime: /\bbest time to visit\b|\bbest months\b|\bvisit\b/i,
+  heat: /\bheat index\b|\bheat stress\b/i,
+  fire: /\bfire weather\b|\bred-flag\b|\bfire risk\b/i,
+  mountain: /\bfreezing level\b|\bslopes?\b|\bhigher ground\b/i,
+  solar: /\bsolar\b|\bpanels?\b/i,
+  wind: /\bwind\b|\bgusts?\b/i,
+  farming: /\bgrowing season\b|\bfrost dates\b|\bcrops?\b/i,
+  soaring: /\bsoaring\b|\bthermals?\b|\blift\b/i,
+  confidence: /\bforecast\b/i,
+  flood: /\bflood\w*\b|\briver levels\b/i,
+  outdoor: /\boutdoors?\b|\brun\b|\bride\b|\bactive\b/i,
+};
+
+describe("English extra paragraph for US places — the gate", () => {
+  it("renders nothing in any language other than English", () => {
+    for (const lang of TRANSLATION_LANGS) {
+      expect(usCityCopy("uv", lang, place("phoenix")), lang).toBeUndefined();
+    }
+  });
+
+  it("renders nothing for a place outside the United States", () => {
+    for (const cc of ["DE", "GB", "CA", "AU", "MX"]) {
+      expect(usCityCopy("uv", "en", { countryCode: cc, name: "Phoenix", slug: "phoenix" }), cc)
+        .toBeUndefined();
+    }
+  });
+
+  it("renders nothing for a shadowed twin and nothing without a facts entry", () => {
+    expect(usCityCopy("uv", "en", { ...place("phoenix"), shadowed: true })).toBeUndefined();
+    expect(usCityCopy("uv", "en", place("no-such-city-anywhere"))).toBeUndefined();
+    expect(usCityCopy("uv", "en", { countryCode: "US", name: "X" })).toBeUndefined();
+  });
+
+  it("renders a paragraph for EVERY US place on EVERY view", () => {
+    const gaps: string[] = [];
+    for (const slug of SLUGS) {
+      for (const view of US_CITY_VIEWS) {
+        if (!usCityCopy(view, "en", place(slug))) gaps.push(`${slug}/${view}`);
+      }
+    }
+    expect(gaps).toEqual([]);
+    // A loop that iterated nothing would pass the assertion above.
+    expect(SLUGS.length * US_CITY_VIEWS.length).toBeGreaterThan(2000);
+  });
+});
+
+describe("English extra paragraph for US places — the text", () => {
+  it("fills every placeholder and stays a short paragraph", () => {
+    const bad: string[] = [];
+    for (const slug of SLUGS) {
+      for (const view of US_CITY_VIEWS) {
+        const s = usCityCopy(view, "en", place(slug))!;
+        if (/\{\w+\}/.test(s)) bad.push(`${slug}/${view}: unfilled placeholder`);
+        if (s.includes('"')) bad.push(`${slug}/${view}: ASCII double quote`);
+        if (/\s{2,}/.test(s)) bad.push(`${slug}/${view}: doubled space`);
+        if (/\s[.,;]/.test(s)) bad.push(`${slug}/${view}: space before punctuation`);
+        if (s.length < 180 || s.length > 700) bad.push(`${slug}/${view}: length ${s.length}`);
+      }
+    }
+    expect(bad.slice(0, 20).join("\n")).toBe("");
+  });
+
+  it("never gives two places the same paragraph on one view", () => {
+    const bad: string[] = [];
+    for (const view of US_CITY_VIEWS) {
+      const seen = new Map<string, string>();
+      for (const slug of SLUGS) {
+        const s = usCityCopy(view, "en", place(slug))!;
+        const prior = seen.get(s);
+        if (prior) bad.push(`${view}: ${slug} repeats ${prior}`);
+        else seen.set(s, slug);
+      }
+    }
+    expect(bad.slice(0, 20).join("\n")).toBe("");
+  });
+
+  it("never gives one place the same paragraph on two views", () => {
+    const bad: string[] = [];
+    for (const slug of SLUGS) {
+      const seen = new Map<string, UsCityView>();
+      for (const view of US_CITY_VIEWS) {
+        const s = usCityCopy(view, "en", place(slug))!;
+        const prior = seen.get(s);
+        if (prior) bad.push(`${slug}: ${view} repeats ${prior}`);
+        else seen.set(s, view);
+      }
+    }
+    expect(bad.slice(0, 20).join("\n")).toBe("");
+  });
+
+  it("speaks its own American product word on every view", () => {
+    for (const view of US_CITY_VIEWS) {
+      for (const [i, t] of US_CITY_TEMPLATES[view].entries()) {
+        expect(PRODUCT[view].test(t), `${view}[${i}] carries none of its own product words`)
+          .toBe(true);
+      }
+    }
+  });
+
+  it("names the state in every template of every view", () => {
+    for (const view of US_CITY_VIEWS) {
+      for (const [i, t] of US_CITY_TEMPLATES[view].entries()) {
+        expect(t.includes("{state}"), `${view}[${i}] never names the state`).toBe(true);
+      }
+    }
+  });
+
+  it("has three templates per view, each carrying the place name", () => {
+    for (const view of US_CITY_VIEWS) {
+      const pool = US_CITY_TEMPLATES[view];
+      expect(pool.length, view).toBe(3);
+      for (const [i, t] of pool.entries()) {
+        expect(t.includes("{name}"), `${view}[${i}] never names the place`).toBe(true);
+      }
+    }
+  });
+
+  it("capitalises a place clause that opens a sentence", () => {
+    // `signature` and `second` are stored lower case. After a full stop a template must use
+    // the {Signature}/{Second} form, or the rendered paragraph reads "… desert. the summers".
+    const bad: string[] = [];
+    for (const view of US_CITY_VIEWS) {
+      for (const [i, t] of US_CITY_TEMPLATES[view].entries()) {
+        for (const m of t.matchAll(/[.!?]\s+\{(signature|second)\}/g)) {
+          bad.push(`${view}[${i}]: lower-case {${m[1]}} opens a sentence`);
+        }
+      }
+    }
+    expect(bad).toEqual([]);
+    // And the rendered text must never show it either.
+    const rendered: string[] = [];
+    for (const slug of SLUGS.slice(0, 25)) {
+      for (const view of US_CITY_VIEWS) {
+        const s = usCityCopy(view, "en", place(slug))!;
+        if (/[.!?]\s+[a-z]/.test(s)) rendered.push(`${slug}/${view}: ${s.slice(0, 70)}`);
+      }
+    }
+    expect(rendered.slice(0, 10).join("\n")).toBe("");
+  });
+
+  it("never refers back to the content of a place clause", () => {
+    // Over 128 places no template can know what `signature` or `second` said. A clause that
+    // opens with "that", "those" or "the same" asserts a connection the data cannot supply.
+    const bad: string[] = [];
+    for (const view of US_CITY_VIEWS) {
+      for (const [i, t] of US_CITY_TEMPLATES[view].entries()) {
+        for (const m of t.matchAll(/\{(signature|Signature|second|Second)\}[^.!?]*[.!?]\s*(?:and\s+)?(that|those|these|the same|such)\b/gi)) {
+          bad.push(`${view}[${i}]: "${m[2]}" points back at a place clause`);
+        }
+      }
+    }
+    expect(bad).toEqual([]);
+    for (const f of Object.entries(US_CITY_FACTS)) {
+      const [slug, v] = f;
+      for (const field of ["signature", "second"] as const) {
+        expect(/^(that|those|these|the same|such |it )/i.test(v[field]), `${slug}.${field} opens with a back-reference`)
+          .toBe(false);
+      }
+    }
+  });
+
+  // Both of the next two were found by READING the rendered paragraphs, not by any rule above.
+  // They are locked here because the next batch of cities would reintroduce them for free.
+  it("puts no singular verb on a tied month", () => {
+    // `hottest`/`coldest` hold a TIE where the normals show one — "July and August",
+    // "December and January" — which is the honest reading. Every template therefore has to
+    // phrase the month so that no verb agrees with it. The first draft wrote "{hottest} is the
+    // hottest month" and Phoenix rendered "July and August is the hottest month here".
+    const MONTH = "January|February|March|April|May|June|July|August|September|October|November|December";
+    const SINGULAR = new RegExp(`(?:${MONTH}) and (?:${MONTH})\\s+(?:is|was|carries|brings|has|sits|falls|runs)\\b`);
+    const bad: string[] = [];
+    for (const slug of SLUGS) {
+      for (const view of US_CITY_VIEWS) {
+        const s = usCityCopy(view, "en", place(slug))!;
+        const m = SINGULAR.exec(s);
+        if (m) bad.push(`${slug}/${view}: "${m[0]}"`);
+      }
+    }
+    expect(bad.slice(0, 10).join("\n")).toBe("");
+  });
+
+  it("does not open two sentences in a row with the same subject phrase", () => {
+    // The templates open with "The city lies {setting}", and thirteen place clauses used to
+    // open with "the city" as well — Buffalo rendered "The city lies at the eastern end of
+    // Lake Erie … The city stands directly downwind …", which reads like a generator.
+    const bad: string[] = [];
+    for (const slug of SLUGS) {
+      for (const view of US_CITY_VIEWS) {
+        const s = usCityCopy(view, "en", place(slug))!;
+        if ((s.match(/\bThe city\b/g) ?? []).length > 1) bad.push(`${slug}/${view}: "The city" twice`);
+        const openers = (s.match(/(?:^|[.!?]\s+)([A-Z][a-z]+ [a-z]+)/g) ?? [])
+          .map((o) => o.replace(/^[.!?]\s+/, "").toLowerCase());
+        for (let i = 1; i < openers.length; i++) {
+          if (openers[i] === openers[i - 1]) bad.push(`${slug}/${view}: repeats opener "${openers[i]}"`);
+        }
+      }
+    }
+    expect(bad.slice(0, 10).join("\n")).toBe("");
+  });
+
+  it("has a component for every view that actually calls it", () => {
+    // A template nobody renders is dead weight that still passes every other check here.
+    const dir = join(process.cwd(), "src/components/seo");
+    const files = readFileSync(join(process.cwd(), "src/lib/seo/us-city-copy.ts"), "utf8");
+    expect(files.length).toBeGreaterThan(1000);
+    const { readdirSync } = require("node:fs") as typeof import("node:fs");
+    const calls = new Set<string>();
+    for (const f of readdirSync(dir).filter((f) => f.endsWith(".tsx"))) {
+      const src = readFileSync(join(dir, f), "utf8");
+      for (const m of src.matchAll(/usCityCopy\(\s*"(\w+)"/g)) calls.add(m[1]);
+    }
+    const unused = US_CITY_VIEWS.filter((v) => !calls.has(v));
+    expect(unused, "views with a template but no caller").toEqual([]);
+  });
+});
+
+describe("US place facts", () => {
+  it("matches the US half of the city-profile corpus key for key", () => {
+    const profiled = CITY_DESC_OVERRIDE_KEYS.filter((k) => k.startsWith("us/"))
+      .map((k) => k.slice(3));
+    const missing = Object.keys(US_CITY_FACTS).filter((s) => !profiled.includes(s));
+    expect(missing, "facts for a place with no profile").toEqual([]);
+    // The corpus may legitimately run ahead of this table (a place whose city is still being
+    // resolved); the gap is asserted as a SMALL number rather than zero so adding a profile
+    // does not break the build, but a silent drift of dozens does.
+    expect(profiled.length - Object.keys(US_CITY_FACTS).length).toBeLessThanOrEqual(2);
+  });
+
+  it("carries a real state, and only one of the fifty-one", () => {
+    for (const [slug, v] of Object.entries(US_CITY_FACTS)) {
+      expect(STATES.has(v.state), `${slug}: ${v.state}`).toBe(true);
+    }
+  });
+
+  it("keeps the form rules the templates depend on", () => {
+    const bad: string[] = [];
+    for (const [slug, v] of Object.entries(US_CITY_FACTS)) {
+      for (const field of ["setting", "signature", "second"] as const) {
+        const s = v[field];
+        if (!s) bad.push(`${slug}.${field} is empty`);
+        if (/[.!?]$/.test(s)) bad.push(`${slug}.${field} ends with punctuation`);
+        if (/\{/.test(s)) bad.push(`${slug}.${field} carries a placeholder`);
+        if (s.includes('"') || s.includes("’")) bad.push(`${slug}.${field} bad quote`);
+      }
+      for (const field of ["hottest", "coldest"] as const) {
+        const s = v[field];
+        if (s !== undefined && !/^[A-Z][a-z]+( and [A-Z][a-z]+)?$/.test(s)) {
+          bad.push(`${slug}.${field}: ${s}`);
+        }
+      }
+      // Both month fields or neither — a template needing one usually needs the other.
+      if ((v.hottest === undefined) !== (v.coldest === undefined)) {
+        bad.push(`${slug}: only one month field`);
+      }
+    }
+    expect(bad.slice(0, 20).join("\n")).toBe("");
+  });
+
+  it("never repeats a place clause verbatim at another place", () => {
+    for (const field of ["setting", "signature", "second"] as const) {
+      const seen = new Map<string, string>();
+      const dups: string[] = [];
+      for (const [slug, v] of Object.entries(US_CITY_FACTS)) {
+        const prior = seen.get(v[field]);
+        if (prior) dups.push(`${field}: ${slug} repeats ${prior}`);
+        else seen.set(v[field], slug);
+      }
+      expect(dups).toEqual([]);
+    }
+  });
+
+  it("finds the facts whatever the case of the slug", () => {
+    expect(usCityCopy("uv", "en", place("PHOENIX"))).toBeTruthy();
+    expect(usCityCopy("uv", "en", place("Phoenix"))).toBeTruthy();
+  });
+});
+
+describe("the English house style, which the global sweep does not reach here", () => {
+  // english-house-style.guard.test.ts reads `en:` blocks and bare `const EN` tables. These two
+  // files are keyed differently, so without this block they would be silently exempt from the
+  // rules the rest of the English corpus is held to.
+  const RULES: [string, RegExp][] = [
+    ["-our", /\b(?:colors?|colored|coloring|colorful|favor(?:s|ed|ing|ite|able)?|neighbor\w*|harbor\w*|behavior\w*|honor(?:s|ed|ing|able)?|humor\w*|vapor\w*|odor\w*|flavor\w*|armor\w*)\b/i],
+    ["-re", /\b(?:centers?|centered|centering|kilometers?|millimeters?|liters?|theaters?|fibers?)\b/i],
+    ["metres", /\bmeters\b/i],
+    ["-ise", /\b\w*(?:organiz|realiz|recogniz|normaliz|analyz|summariz|specializ|categoriz|localiz|characteriz|stabiliz)\w*\b/i],
+    ["-ll-", /\b(?:traveled|traveling|canceled|labeled|modeling|signaled|fueled|leveled|totaled)\b/i],
+    ["single words", /\b(?:gray|cozy|deicing|windchill|nighttime|takeoffs?|minimums|airplane|sidewalk|aluminum|defense|license|catalog|dialog|skillful|fulfill)\b/i],
+    ["apostrophe", /[A-Za-z]’/],
+    ["toward", /\btoward\b/],
+    ["compass", /(?<![-\w])(?:north|south)(?:east|west)(?:ern|erly|erlies)?(?![-\w])/],
+    ["month range", /\b(?:January|February|March|April|May|June|July|August|September|October|November|December) through \w+/],
+  ];
+  /** Proper names that legitimately carry the American spelling. */
+  const PROPER = /Boston Harbor|Pearl Harbor|Colorado|Pacific Northwest|Desert Southwest|the Southwest\b|the Northeast\b|Labor Day/;
+
+  const strings = [
+    ...US_CITY_VIEWS.flatMap((v) => US_CITY_TEMPLATES[v].map((t) => [`${v} template`, t] as const)),
+    ...Object.entries(US_CITY_FACTS).flatMap(([slug, f]) =>
+      (["setting", "signature", "second"] as const).map((k) => [`${slug}.${k}`, f[k]] as const)),
+  ];
+
+  it("reads the corpus it claims to guard", () => {
+    expect(strings.length).toBeGreaterThan(400);
+  });
+
+  it("keeps one house spelling", () => {
+    const bad: string[] = [];
+    for (const [where, text] of strings) {
+      if (PROPER.test(text)) continue;
+      for (const [name, re] of RULES) {
+        const m = re.exec(text);
+        if (m) bad.push(`${where} [${name}]: ${m[0]}`);
+      }
+    }
+    expect(bad.slice(0, 20).join("\n")).toBe("");
+  });
+});

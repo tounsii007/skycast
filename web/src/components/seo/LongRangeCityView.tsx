@@ -29,6 +29,7 @@ import { ps } from "@/lib/seo/i18n-seo-pages";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { deCityCopy } from "@/lib/seo/de-city-copy";
+import { usCityCopy } from "@/lib/seo/us-city-copy";
 import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
 import { numRange, wideRange } from "@/lib/i18n-punctuation";
@@ -160,6 +161,10 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
   // Deutscher Zusatzabsatz, nur für deutsche Orte auf der deutschen Fassung dieser Seite
   // (lib/seo/de-city-copy). Gibt überall sonst undefined zurück.
   const deContext = deCityCopy("longrange", lang, city);
+  // English extra paragraph, only for US places on the English version of
+  // this page (lib/seo/us-city-copy). Undefined everywhere else, and the
+  // caller drops that, so at worst a paragraph is missing.
+  const usContext = usCityCopy("longrange", lang, city);
   return (
     <AdsAllowedProvider value={secondaryIndexable}>
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-4 pb-6">
@@ -179,6 +184,7 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
             turning at this latitude. Derived from geometry — see city-vertical-context.ts. */}
         {sunContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{sunContext}</p>}
         {deContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{deContext}</p>}
+        {usContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{usContext}</p>}
       </ViewTitle>
 
       <section className="rounded-3xl glass p-5" aria-labelledby="long-range-city-view-day-by-day">
