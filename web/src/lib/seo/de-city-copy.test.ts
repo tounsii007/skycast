@@ -10,7 +10,7 @@
 // Ansichten, die am Ende denselben Absatz liefern. Beides macht aus einer Maßnahme gegen
 // Near-Duplicate-Inhalte ihr Gegenteil.
 import { describe, it, expect } from "vitest";
-import { deCityCopy, deCityProfile, deCityTitle, deVerticalLead, DE_CITY_VIEWS, DE_CITY_VORLAGEN, type DeCityView } from "./de-city-copy";
+import { deCityCopy, deCityProfile, deCityTitle, deVerticalLead, deViewTitle, DE_CITY_VIEWS, DE_CITY_VORLAGEN, type DeCityView } from "./de-city-copy";
 import { clampTitle, titleWidth, TITLE_BUDGET, TITLE_SUFFIX_WIDTH } from "./title-clamp";
 import { DE_STADT_FAKTEN, DE_BUNDESLAENDER, deStadtFakten } from "./de-city-facts";
 import { CITY_DESC_OVERRIDE_KEYS, cityDescOverride } from "./city-desc-overrides";
@@ -566,6 +566,63 @@ describe("Titel der deutschen Stadtseiten", () => {
     const mit16 = SLUGS.map((s) => clampTitle(deCityTitle(nameVonSlug(s), "de", { countryCode: "DE", name: "X", slug: s })!))
       .filter((t) => t.includes("16-Tage")).length;
     expect(mit16, `nur ${mit16} von ${SLUGS.length} Titeln führen das 16-Tage-Fenster`).toBeGreaterThanOrEqual(105);
+  });
+});
+
+describe("Titel der deutschen Nebenansichten", () => {
+  it("gilt nur für Deutsch, nur für deutsche Orte, und nur wo eine Vorlage hinterlegt ist", () => {
+    for (const lang of ["en", ...TRANSLATION_LANGS].filter((l) => l !== "de")) {
+      expect(deViewTitle("rain", "Berlin", lang, { countryCode: "DE" }), lang).toBeUndefined();
+    }
+    for (const cc of ["AT", "IT", ""]) {
+      expect(deViewTitle("rain", "Rom", "de", { countryCode: cc }), cc).toBeUndefined();
+    }
+    // Ansichten ohne eigenen Titel bleiben bei der gemeinsamen Vorlage – das ist kein Mangel,
+    // sondern die Regel: geändert wird nur, wo der Deckel messbar etwas abschneidet.
+    for (const ohne of ["pollen", "air", "climate", "history", "besttime", "ski"]) {
+      expect(deViewTitle(ohne, "Berlin", "de", { countryCode: "DE" }), ohne).toBeUndefined();
+    }
+    expect(deViewTitle("rain", "Berlin", "de", { countryCode: "de" })).toBeTruthy();
+    expect(deViewTitle("uv", "Berlin", "de", { countryCode: "DE" })).toBeTruthy();
+  });
+
+  it("überlebt den Deckel – anders als die gemeinsame Vorlage", () => {
+    // Die Zusage ist nicht „der Titel ist schöner", sondern „der Schwanz ist noch da". Geprüft
+    // am GEKÜRZTEN Ergebnis über alle 173 Ortsnamen, und gegen die alte Vorlage gemessen.
+    const alt: Record<string, string> = {
+      rain: "Regenradar {c} – Regen in den nächsten 2 Stunden",
+      uv: "UV-Index {c} – Sonnenschutz & 7-Tage-Vorhersage",
+    };
+    const schwanz: Record<string, RegExp> = { rain: /jetzt|heute|morgen/, uv: /7-Tage|heute/ };
+    for (const view of ["rain", "uv"]) {
+      let neuOk = 0;
+      let altOk = 0;
+      for (const slug of SLUGS) {
+        const name = nameVonSlug(slug);
+        const neu = clampTitle(deViewTitle(view, name, "de", { countryCode: "DE" })!);
+        if (schwanz[view].test(neu)) neuOk++;
+        if (schwanz[view].test(clampTitle(alt[view].replace("{c}", name)))) altOk++;
+        expect(neu.startsWith(`${view === "rain" ? "Regenradar" : "UV-Index"} ${name}`), `${view}/${slug}: Kopf verloren`).toBe(true);
+        expect(titleWidth(neu) + TITLE_SUFFIX_WIDTH, `${view}/${slug} zu breit`).toBeLessThanOrEqual(TITLE_BUDGET);
+      }
+      // Gemessen am 05.10.2026: die alte Vorlage behielt ihren Schwanz bei NULL der 173 Namen
+      // (rain) bzw. nur bei den kürzesten (uv). Die neue muss deutlich darüber liegen.
+      expect(neuOk, `${view}: nur ${neuOk} von ${SLUGS.length} behalten den Schwanz`).toBeGreaterThanOrEqual(150);
+      expect(neuOk, `${view}: die neue Vorlage ist nicht besser als die alte (${neuOk} gegen ${altOk})`).toBeGreaterThan(altOk);
+    }
+  });
+
+  it("ist in beiden Routen vor die gemeinsame Vorlage gehängt", () => {
+    const stellen: [string, string][] = [
+      [join(__dirname, "..", "..", "app", "(intl)", "[lang]", "rain-nowcast", "[...slug]", "page.tsx"), "nowcastTitle"],
+      [join(__dirname, "..", "..", "app", "(intl)", "[lang]", "uv-index", "[...slug]", "page.tsx"), "ps("],
+    ];
+    for (const [datei, gemeinsam] of stellen) {
+      const src = readFileSync(datei, "utf8");
+      expect(src, `${datei}: deViewTitle nicht aufgerufen`).toContain("deViewTitle(");
+      expect(src, `${datei}: gemeinsame Vorlage verschwunden`).toContain(gemeinsam);
+      expect(src, `${datei}: Rangfolge vertauscht`).toMatch(/deTitle \?\?|deViewTitle\([^)]*\)\s*\?\?/);
+    }
   });
 });
 

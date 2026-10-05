@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { deViewTitle } from "@/lib/seo/de-city-copy";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
@@ -45,7 +46,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cityTitle = cityLabelWithRegion(cityLoc, city, lang);
   // "Rain radar" wording only where the page really shows a radar (nowcast-title.ts).
   const hasRadar = nowcastRadarProvider(city) != null;
-  const title = nowcastTitle(lang, "metaTitle", hasRadar, { city: cityTitle });
+  // Deutsche Orte auf der deutschen Fassung bekommen einen eigenen Titel: die gemeinsame
+  // Vorlage liegt mit 51 Einheiten ueber dem Deckel und verliert ihren ganzen Schwanz, sodass
+  // nur "Regenradar <Ort>" uebrig bleibt. Nur wo es wirklich ein Radar gibt - sonst gilt die
+  // noradar-Vorlage, und ein Titel mit "Regen jetzt" waere dort eine Zusage ohne Deckung.
+  const deTitle = hasRadar ? deViewTitle("rain", cityTitle, lang, city) : undefined;
+  const title = deTitle ?? nowcastTitle(lang, "metaTitle", hasRadar, { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.
   const description = cityVerticalDescription("rain", lang, city, nowcastTitle(lang, "metaDesc", hasRadar, { city: cityLoc, country: countryLoc }));

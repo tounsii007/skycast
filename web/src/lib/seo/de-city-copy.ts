@@ -118,7 +118,7 @@ type Vorlagen = readonly [string, string, string];
 
 const VORLAGEN: Record<DeCityView, Vorlagen> = {
   tomorrow: [
-    "Das Wetter morgen in {name} ist die verlässlichste Vorhersage, die ein Modell liefert – danach lässt sich planen. Der Ort liegt {lage}. {Praegung}. Der Stundenverlauf zeigt, wann die Wärme liegt und wann der Regen.",
+    "Das Wetter morgen in {name} ist die verlässlichste Vorhersage, die ein Modell liefert – danach lässt sich planen. Der Ort liegt {lage}. {Praegung}. Der Stundenverlauf zeigt, wann es am wärmsten wird und wann der Regen kommt.",
     "{name} liegt {lage}. {Zweitens}. Für das Wetter morgen heißt das: der Stundenverlauf sagt mehr über den Tag als die Spanne zwischen Höchst- und Tiefstwert, und in {land} entscheidet oft der Vormittag.",
     "Wer in {name} für morgen plant, schaut am besten stündlich und nicht auf den Tageswert. Der Ort liegt {lage}. {Praegung}. Erst danach lohnt der Blick auf den weiteren Trend.",
   ],
@@ -421,6 +421,61 @@ const ANSICHT_NAMEN: Record<string, DeCityView> = {
 export function deVerticalLead(view: string, lang: string, place: DeCityPlace): string | undefined {
   const eigen = ANSICHT_NAMEN[view];
   return eigen ? deCityCopy(eigen, lang, place) : undefined;
+}
+
+/**
+ * Der <title> einer NEBENANSICHT eines deutschen Ortes auf Deutsch – oder `undefined`.
+ *
+ * ── DERSELBE BEFUND WIE BEI DER WETTERSEITE, nur weiter unten ─────────────────────────────
+ *
+ * `clampTitle` hält 62 Einheiten samt Markenzusatz ein und kürzt dafür den beschreibenden
+ * Schwanz. Zwei deutsche Ansichtsvorlagen liegen darüber und verlieren ihn deshalb bei JEDER
+ * Stadt (gemessen am 05.10.2026, Budget für den Rumpf ist 49):
+ *
+ *     Regenradar {city} – Regen in den nächsten 2 Stunden   51 → „Regenradar Berlin – Regen"
+ *     UV-Index {city} – Sonnenschutz & 7-Tage-Vorhersage    50 → „UV-Index Berlin – Sonnenschutz"
+ *
+ * Der Regenradar-Titel endet damit auf dem nackten Wort „Regen" – der Deckel behält das
+ * längste Listenpräfix, und das ist hier ein Satzanfang ohne Fortsetzung. Ausgerechnet
+ * bei der Ansicht, die Google Trends über zwölf Monate als die mit weitem Abstand
+ * nachfragestärkste ausweist (gegen „pollenflug" und „klimatabelle"). Die UV-Seite verliert
+ * „7-Tage-Vorhersage" und behält „Sonnenschutz", ein Wort, das in keiner der geprüften
+ * Autovervollständigungen vorkam.
+ *
+ * ── WAS STATTDESSEN DRINSTEHT ─────────────────────────────────────────────────────────────
+ *
+ * Gemessen über die Autovervollständigung und „Wird auch oft gesucht":
+ *   • Regenradar: `regenradar <stadt>` plus heute · jetzt · stündlich · morgen · 7 Tage.
+ *     Die beiden Marktführer titeln „RegenRadar Köln" und „Regenradar Köln – Regnet es jetzt
+ *     in Köln?" – die Frageform ist die Suchformel selbst.
+ *   • UV: `uv index <stadt>` plus heute (häufigste Ergänzung) · morgen · stündlich.
+ *
+ * KEIN Fakteneintrag nötig: das hier hängt nur an Sprache und Land und gilt deshalb für JEDEN
+ * deutschen Ort, nicht nur für die 173 mit Ortsfakten. Die gemeinsame Vorlage bleibt
+ * unangetastet – sie trägt auch /de/rain-nowcast/italy/rome.
+ *
+ * Der Aufrufer reicht das Ergebnis an `clampTitle` weiter; gekürzt wird hier nichts.
+ */
+const ANSICHT_TITEL: Partial<Record<DeCityView, (ort: string) => string>> = {
+  nowcast: (c) => `Regenradar ${c} – Regen jetzt, heute & morgen`,
+  uv: (c) => `UV-Index ${c} heute – 7-Tage-Vorhersage`,
+};
+
+export function deViewTitle(
+  view: string,
+  ort: string,
+  lang: string,
+  // Absichtlich ENGER als DeCityPlace: diese Funktion liest nur das Land. Der Ortsname kommt
+  // als `ort` herein, weil der Aufrufer ihn ohnehin schon mit der Region qualifiziert hat
+  // (cityLabelWithRegion), und einen Fakteneintrag braucht sie gar nicht. Der schmalere Typ
+  // sagt das, statt es im Kommentar zu behaupten.
+  place: { countryCode?: string },
+): string | undefined {
+  if (lang !== "de") return undefined;
+  if (place.countryCode?.toUpperCase() !== "DE") return undefined;
+  const eigen = ANSICHT_NAMEN[view];
+  const bauer = eigen ? ANSICHT_TITEL[eigen] : undefined;
+  return bauer ? bauer(ort) : undefined;
 }
 
 /** Die Ansichten, für die eine Vorlage existiert – für den Wächter und für Aufrufer, die
