@@ -341,6 +341,55 @@ export function usCityTitle(
 /** For the guard: the states this title knows, so a missing one is visible rather than silent. */
 export const US_STATE_ABBR: Readonly<Record<string, string>> = STATE_ABBR;
 
+/**
+ * The two evergreen questions Google's own "People also ask" raises for US cities, answered —
+ * or an empty list for every other page.
+ *
+ * WHY THESE TWO AND NO MORE. Checked on 05.10.2026 across Phoenix, Boise, Denver, Buffalo,
+ * Oklahoma City, Miami, Louisville, Chattanooga and Fort Collins, Google surfaced "what is the
+ * coldest month in …" or the hottest for EVERY ONE of them. The generated city FAQ answers only
+ * live questions — what it is doing now, whether it will rain today — so the question Google
+ * actually asks had no answer on the page at all.
+ *
+ * The temptation is to add "when is the best time to visit" and "does it snow" as well, because
+ * PAA asks those too. Both are refused here, and for the same reason: neither can be DERIVED.
+ * The best month is the dry season in Miami and Key West and the shoulder season in Denver, so a
+ * mechanical rule would be wrong in the tropics; and snowfall does not follow from the frost
+ * months this table holds (a mean monthly minimum above freezing still allows the snow that
+ * closes Atlanta and Dallas). Answering them needs a written line per city, which is a content
+ * pass, not a wiring change. Guessing them would read exactly like knowing them.
+ *
+ * Both answers lead with the month, because that is the answer, and then carry the city's own
+ * clause so the two are not interchangeable between cities.
+ */
+export function usCityFaq(
+  lang: string,
+  place: UsCityPlace,
+  cityLoc?: string,
+): Array<{ q: string; a: string }> {
+  if (lang !== "en") return [];
+  if (place.countryCode?.toUpperCase() !== "US") return [];
+  if (place.shadowed) return [];
+  const f = usCityFacts(place.slug);
+  if (!f || !f.hottest || !f.coldest) return [];
+  const name = cityLoc ?? localizedCity(place.name, "en", place.countryCode);
+  const plural = (m: string) => m.includes(" and ");
+  return [
+    {
+      q: `What is the hottest month in ${name}?`,
+      a: `${f.hottest} — measured on the 1991–2020 station normals, that ${plural(f.hottest) ? "pair of months carries" : "month carries"} the highest average daily maximum of the year in ${name}, ${f.state}. ${upperFirst(f.signature)}.`,
+    },
+    {
+      // The GEOGRAPHY rather than the second clause, and that came from reading it: Phoenix's
+      // coldest-month answer ended on the summer monsoon and Miami's on the wet season, because
+      // no clause in this table knows which question it is standing under. The setting always
+      // does fit, whichever month is being asked about.
+      q: `What is the coldest month in ${name}?`,
+      a: `${f.coldest} — on the same normals, that ${plural(f.coldest) ? "pair of months has" : "month has"} the lowest average overnight minimum in ${name}, ${f.state}, which lies ${f.setting}.`,
+    },
+  ];
+}
+
 /** The views a template exists for — for the guard and for callers deciding whether to wire in. */
 export const US_CITY_VIEWS = Object.keys(TEMPLATES) as UsCityView[];
 

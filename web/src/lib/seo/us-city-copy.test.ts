@@ -16,7 +16,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { usCityCopy, usCityTitle, US_CITY_VIEWS, US_CITY_TEMPLATES, US_STATE_ABBR, type UsCityView } from "./us-city-copy";
+import { usCityCopy, usCityTitle, usCityFaq, US_CITY_VIEWS, US_CITY_TEMPLATES, US_STATE_ABBR, type UsCityView } from "./us-city-copy";
 import { clampTitle, titleWidth, TITLE_BODY_BUDGET } from "./title-clamp";
 import { US_CITY_FACTS } from "./us-city-facts";
 import { CITY_DESC_OVERRIDE_KEYS } from "./city-desc-overrides";
@@ -328,6 +328,64 @@ describe("the English title of a US city page", () => {
       join(process.cwd(), "src/app/(en)/weather/[...slug]/page.tsx"), "utf8");
     expect(route).toContain("usCityTitle(");
     expect(route).toContain('from "@/lib/seo/us-city-copy"');
+  });
+});
+
+describe("the evergreen US city FAQ", () => {
+  const us = (slug: string) => ({ countryCode: "US", name: title(slug), slug });
+
+  it("applies to English US places only", () => {
+    expect(usCityFaq("en", us("phoenix")).length).toBe(2);
+    for (const lang of TRANSLATION_LANGS) {
+      expect(usCityFaq(lang, us("phoenix")), lang).toEqual([]);
+    }
+    expect(usCityFaq("en", { countryCode: "DE", name: "Berlin", slug: "berlin" })).toEqual([]);
+    expect(usCityFaq("en", { ...us("phoenix"), shadowed: true })).toEqual([]);
+    expect(usCityFaq("en", us("no-such-place"))).toEqual([]);
+  });
+
+  it("answers with the month the facts table actually holds", () => {
+    // The whole value of this block is that the answer is the MEASURED month. A FAQ that
+    // printed a plausible month would be worse than none, so the answer is checked against
+    // the field it came from, for every city.
+    const bad: string[] = [];
+    for (const [slug, f] of Object.entries(US_CITY_FACTS)) {
+      const [hot, cold] = usCityFaq("en", us(slug));
+      if (!hot || !cold) { bad.push(`${slug}: no FAQ`); continue; }
+      if (!hot.q.startsWith("What is the hottest month in ")) bad.push(`${slug}: hot question`);
+      if (!cold.q.startsWith("What is the coldest month in ")) bad.push(`${slug}: cold question`);
+      if (!hot.a.startsWith(f.hottest!)) bad.push(`${slug}: hot answer starts "${hot.a.slice(0, 20)}", facts say ${f.hottest}`);
+      if (!cold.a.startsWith(f.coldest!)) bad.push(`${slug}: cold answer starts "${cold.a.slice(0, 20)}", facts say ${f.coldest}`);
+      if (!hot.a.includes(f.state)) bad.push(`${slug}: hot answer never names the state`);
+      // Singular verb on a tied pair of months is the defect the view paragraphs already had.
+      if (/ and [A-Z][a-z]+ month /.test(hot.a + cold.a)) bad.push(`${slug}: singular on a tied month`);
+      for (const s of [hot.a, cold.a]) {
+        if (/[.!?]\s+[a-z]/.test(s)) bad.push(`${slug}: lower case after a full stop — ${s.slice(0, 60)}`);
+        if (s.includes('"')) bad.push(`${slug}: ASCII double quote`);
+      }
+    }
+    expect(bad.slice(0, 12).join("\n")).toBe("");
+  });
+
+  it("never gives two cities the same answer", () => {
+    const seen = new Map<string, string>();
+    const dup: string[] = [];
+    for (const slug of Object.keys(US_CITY_FACTS)) {
+      for (const qa of usCityFaq("en", us(slug))) {
+        const prior = seen.get(qa.a);
+        if (prior) dup.push(`${slug} repeats ${prior}`);
+        else seen.set(qa.a, slug);
+      }
+    }
+    expect(dup.slice(0, 10).join("\n")).toBe("");
+  });
+
+  it("is wired into the city page, before the source question", () => {
+    const src = readFileSync(join(process.cwd(), "src/components/seo/CityWeather.tsx"), "utf8");
+    const faq = src.indexOf("usCityFaq(");
+    const source = src.indexOf("t.faqSourceQ(");
+    expect(faq, "usCityFaq is not called on the city page").toBeGreaterThan(0);
+    expect(faq, "the evergreen questions must come before the source question").toBeLessThan(source);
   });
 });
 

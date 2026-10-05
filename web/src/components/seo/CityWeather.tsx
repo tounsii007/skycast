@@ -43,6 +43,7 @@ import { DaylightList } from "@/components/seo/DaylightList";
 import { showLessLabel } from "@/lib/disclosure-labels";
 import { cityClimateIntro } from "@/lib/seo/city-climate-intro";
 import { cityDescOverride, cityProfileHeading } from "@/lib/seo/city-desc-overrides";
+import { usCityFaq } from "@/lib/seo/us-city-copy";
 import { citySiteParagraph } from "@/lib/seo/city-site-facts";
 import { provenanceText, climateIntroLocalized } from "@/lib/seo/city-page-locales";
 import { ForecastFeedback } from "@/components/seo/ForecastFeedback";
@@ -673,6 +674,11 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       ),
     });
   }
+  // The two evergreen questions Google's own "People also ask" raises for every US city — the
+  // hottest and the coldest month. English US places only; an empty list everywhere else, so no
+  // other market's FAQ changes. They go BEFORE the source question, which belongs last.
+  // See lib/seo/us-city-copy (usCityFaq).
+  faqs.push(...usCityFaq(lang, city, cityLoc));
   faqs.push({ q: t.faqSourceQ(cityLoc), a: t.faqSourceA(cityLoc) });
   const updatedIso = new Date().toISOString(); // ISR render/revalidation time
   const ld = jsonLdScript([
