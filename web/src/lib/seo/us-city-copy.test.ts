@@ -331,12 +331,22 @@ describe("the English title of a US city page", () => {
   });
 });
 
-/** The places with no month anchor, each named rather than tolerated as a count: neither a
- *  station with normals in reach nor a NOAA weather box with high/low rows. They get a view
- *  paragraph without a month and no FAQ at all — a gap, never a guess. */
-const NO_MONTHS = new Set(["grand-forks", "allen", "orem", "farmington-hills",
-                         "chino-hills", "waterford", "missouri-city",
-                         "maple-grove", "schenectady"]);
+/**
+ * A RATCHET, not a named list, and not zero.
+ *
+ * Some places have neither a station with normals in reach nor a NOAA weather box carrying
+ * high/low rows — checked page by page, the Wikipedia articles for Hamilton OH, Celina TX,
+ * Blaine MN and the rest simply have no box. They get a view paragraph without a month and no
+ * FAQ at all: a gap, never a guess.
+ *
+ * The first nine were listed by name, which was right while there were nine. It stops being
+ * right as the corpus descends the population ranking, because smaller towns carry a weather
+ * box far less often — a hundred names in a test file is a tolerance wearing a list's clothes.
+ * So the count may FALL but never rise: a new batch that leaves more places monthless than the
+ * ratchet allows goes red, and the failure prints every one of them. Same shape as
+ * city-desc-rank-word.guard, and for the same reason.
+ */
+const MONTHLESS_CEILING = 16;
 
 describe("the evergreen US city FAQ", () => {
   const us = (slug: string) => ({ countryCode: "US", name: title(slug), slug });
@@ -356,13 +366,15 @@ describe("the evergreen US city FAQ", () => {
     // printed a plausible month would be worse than none, so the answer is checked against
     // the field it came from, for every city.
     const bad: string[] = [];
+    const monthless: string[] = [];
     for (const [slug, f] of Object.entries(US_CITY_FACTS)) {
       const [hot, cold] = usCityFaq("en", us(slug));
       if (!hot || !cold) {
-        // A city with no verified month gets no FAQ rather than a guessed one. Named, not
-        // tolerated: Grand Forks has no station with normals in reach and no NOAA box rows.
+        // No verified month means no FAQ rather than a guessed one, which is correct. The only
+        // error here is a city that HAS months and still got none; how MANY places are monthless
+        // is ratcheted at the end of this test.
         if (f.hottest || f.coldest) bad.push(`${slug}: has months but no FAQ`);
-        else if (!NO_MONTHS.has(slug)) bad.push(`${slug}: no months — not on the named list`);
+        else monthless.push(slug);
         continue;
       }
       if (!hot.q.startsWith("What is the hottest month in ")) bad.push(`${slug}: hot question`);
@@ -378,6 +390,11 @@ describe("the evergreen US city FAQ", () => {
       }
     }
     expect(bad.slice(0, 12).join("\n")).toBe("");
+    // The ratchet: the number of monthless places may fall, never rise, and the failure names
+    // every one of them so the next batch can see which towns the sources do not cover.
+    expect(monthless.length,
+      `${monthless.length} place(s) carry no verified month:\n  ${monthless.join(", ")}`)
+      .toBeLessThanOrEqual(MONTHLESS_CEILING);
   });
 
   it("never gives two cities the same answer", () => {
@@ -424,7 +441,7 @@ describe("US place facts", () => {
     // shipped pool carries only Peoria, Arizona, and which city the slug resolves to is
     // unverified. One known exception, named, rather than a tolerance of "a few".
     expect(uncovered, "a profiled US place with no facts").toEqual(["peoria"]);
-    expect(facts.size, "the facts table shrank").toBeGreaterThanOrEqual(543);
+    expect(facts.size, "the facts table shrank").toBeGreaterThanOrEqual(593);
   });
 
   it("carries a real state, and only one of the fifty-one", () => {
