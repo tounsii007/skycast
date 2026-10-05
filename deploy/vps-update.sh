@@ -75,11 +75,20 @@ run() {
 # Deshalb: ein Aufruf, Rumpf in eine Datei, Status per -w, und bei 429 kurz warten und noch
 # einmal — eine Bremse ist ein Messartefakt, kein Befund. Gibt den Status auf stdout aus;
 # ein leerer Status heisst, dass curl selbst nicht durchkam.
+#
+#   05.10.2026  Beide Proben meldeten wieder "<not read>" bzw. "NICHT MESSBAR", und diesmal half
+#               das Wiederholen nicht: seit v1.37.44 setzt die Kante `wv_ok=1` auf der
+#               429-Antwort selbst (nginx.conf, @wv_admit), und wer das Cookie nicht
+#               ZURUECKSCHICKT, bekommt die Abweisung bei jedem Versuch erneut — dreimal 429 ist
+#               dann kein Messartefakt mehr, sondern der Normalfall. Also traegt die Probe es mit.
+#               Es verfaelscht nichts: das Cookie oeffnet allein `limit_conn globalconn`, und was
+#               hier geprueft wird (Version im Rumpf, noindex, echter 404) haengt nicht daran.
+#               Ohne diese Zeile ist die Abnahme nach dem Deploy nicht durchfuehrbar.
 probe_get() {
   local url=$1 out=$2 status="" attempt
   for attempt in 1 2 3; do
     status="$(curl -sS --max-time 25 -k -o "$out" -w '%{http_code}' \
-                   "$url" -H 'Host: weathervio.com' 2>/dev/null || true)"
+                   "$url" -H 'Host: weathervio.com' -H 'Cookie: wv_ok=1' 2>/dev/null || true)"
     case "$status" in
       429) [ "$attempt" = 3 ] || sleep 5 ;;
       *) break ;;
@@ -298,7 +307,7 @@ run $DOCKER run --rm \
 # .env holds the secrets. A warning by default; STRICT_ENV=1 stops here, before anything is built.
 if [ -f "$COMPOSE_DIR/.env" ] && [ -f "$COMPOSE_DIR/deploy/env-drift.py" ]; then
   step "Server .env vs compose defaults"
-  if ! $PYTHON "$COMPOSE_DIR/deploy/env-drift.py" --env "$COMPOSE_DIR/.env" \
+  if ! "$PYTHON" "$COMPOSE_DIR/deploy/env-drift.py" --env "$COMPOSE_DIR/.env" \
         --allow "$COMPOSE_DIR/deploy/env-overrides.allow" ${STRICT_ENV:+--strict}; then
     die "the server .env overrides compose defaults that deploy/env-overrides.allow does not list (STRICT_ENV is set) — nothing was built"
   fi
