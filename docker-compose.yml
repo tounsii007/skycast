@@ -189,6 +189,16 @@ services:
     logging: *default-logging
     volumes:
       - ./logs:/logs
+    # KEIN healthcheck-Block: dieser Dienst erbt die HEALTHCHECK des Images (Dockerfile), und das
+    # ist Absicht — es ist dieselbe Sonde, die der `frontend` unten ausdruecklich setzt. Dass es
+    # Absicht ist, war hier nie aufgeschrieben, und das hat etwas gekostet: v1.37.42 und v1.37.45
+    # haben die Fehlmessung durch den node-Start NUR im frontend-Block behoben, waehrend dieser
+    # Dienst weiter mit dem 5-s-Zeitlimit aus dem Image lief — viermal je Minute, und der
+    # Host-Waechter (deploy/healthcheck.sh) startet jeden Container neu, den Docker krank meldet.
+    # Wer hier einen Einzeiler nachtraegt, baut die Luege ein zweites Mal ein; die Logik gehoert in
+    # web/scripts/health-probe.sh. deploy/health-probe.test.sh haelt beide Aufrufstellen fest.
+    tmpfs:
+      - /tmp/skycast-health:mode=1777,size=1m
     build:
       context: .
       dockerfile: Dockerfile
@@ -279,46 +289,53 @@ services:
     logging: *default-logging
     volumes:
       - ./logs:/logs
-    # Liveness probe hits /robots.txt (static, dependency-free) so it stays honest and silent.
-    # A blocked event loop (any CPU-bound stall) makes even this static route time out, so the
-    # probe reliably catches a wedged process. The image also ships /api/healthz.
+    # Ablage fuer den Herzschlag der Sonde. tmpfs, nicht die Schreibschicht: auf einer Maschine mit
+    # 5,4 GB im Swap und 179 MB frei (gemessen 05.10.2026, 12:17 UTC) soll weder das Schreiben alle
+    # 10 s noch das Lesen je Pruefung auf die Platte warten muessen. Fehlt der Mount, legt die
+    # Anwendung das Verzeichnis selbst an — dann ist es nur langsamer, nicht kaputt.
+    tmpfs:
+      - /tmp/skycast-health:mode=1777,size=1m
+    # Die Sonde liegt als SKRIPT im Image: web/scripts/health-probe.sh. Dort steht die ganze
+    # Messung; hier nur, warum sie kein `node -e`-Einzeiler mehr ist.
+    #
+    # Die alte Sonde startete je Pruefung einen Node und mass damit die SPEICHERLAGE DES HOSTS,
+    # nicht die Anwendung: dasselbe Kommando brauchte 37,5 s / 29,5 s / 7,1 s am 05.10.2026 um
+    # 11:04 UTC (3,8 GB im Swap) und 0,08 s / 0,10 s um 12:18 UTC — Faktor ~400 auf derselben
+    # Kiste, am selben Tag. v1.37.45 hat daraufhin 5 s auf 25 s gehoben; das war die richtige
+    # Diagnose und die falsche Konsequenz, denn ein Zeitlimit verschiebt nur die Schwelle, ab der
+    # eine Messung luegt. Am 05.10. um 12:13–12:17 UTC lief sie fuenfmal hintereinander in genau
+    # dieses Limit (`exit=-1, Health check exceeded timeout (25s)`).
+    #
+    # JETZT: schneller Weg = Alter einer Herzschlag-Datei, eine busybox, kein Prozessstart. Den
+    # Schlag schreibt der Server-Prozess selbst (web/src/lib/server/health-beat.ts, alle 10 s) und
+    # erst NACH einer eigenen 2xx-Antwort auf /api/healthz — die Datei bezeugt also bedientes
+    # HTTP und nicht einen laufenden Timer. Ist der Schlag aelter als 35 s oder fehlt er, stellt
+    # die Sonde eine echte Anfrage mit busybox `wget` (im Image vorhanden; es fehlt `curl`).
+    #
+    # Zum Vergleich, gemessen am 05.10.2026 um 12:20 UTC direkt an den Container-IPs, ohne jeden
+    # node-Start: die gesunde Replica 119 antwortete auf /api/healthz mit 200 in 0,0079 s und
+    # 0,0035 s, die festsitzende 120 lieferte 3x gar nichts und lief nach 30 s in den Abbruch.
+    # Eine gesunde Anwendung antwortet in Millisekunden; was 25 s brauchte, war nie sie.
+    #
     # SECURITY: recovery is delegated to the deployment orchestrator/host monitor; no container
     # receives Docker's root-equivalent control socket merely to restart another container.
     healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/robots.txt').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
-      # 10s → 30s und 5s → 25s (05.10.2026, zweite Haelfte desselben Befundes).
-      #
-      # `start_period: 60s` darunter deckt den START. Es deckt NICHT den laufenden Betrieb, und dort
-      # lag der Rest des Problems. GEMESSEN im Ausfall, dreimal hintereinander in einem Container,
-      # der die Seite gleichzeitig mit 200 in 0,2 s bediente:
-      #
-      #   dasselbe Probe-Kommando von Hand: 37,5 s / 29,5 s / 7,1 s — und jedes Mal `status 200`
-      #
-      # Nicht die Anwendung ist langsam, sondern das STARTEN DES PROZESSES. Der Host hatte 3,8 GB
-      # im Swap und 369 MB frei; die node-Binaerdatei muss dafuer erst eingelesen werden. Ein
-      # Healthcheck, der je Pruefung einen neuen Node startet, misst auf einer auslagernden
-      # Maschine die Speicherlage, nicht die Gesundheit. Dieselbe Falle hat am 28.08. die 52
-      # Zombies am api erzeugt (siehe dessen tini-Kommentar) — dort wurde der Prozessstart als
-      # Ursache schon benannt, nur nicht hier gezogen.
-      #
-      # Die Folge war die gefaehrlichste Sorte Fehlalarm: ein gesunder Container wurde als kaputt
-      # gemeldet, der Host-Waechter startete ihn neu, der frische Node musste wieder aus dem Swap
-      # kommen — und hielt die Seite unten, waehrend sie bedienen konnte.
-      #
-      # 30 s Abstand statt 10 s senkt ausserdem die Last, die die Pruefung selbst erzeugt: zwei
-      # Replicas x 6 Prozessstarts je Minute waren auf dieser Maschine kein Messrauschen.
-      # Ein wirklich festsitzender Prozess faellt mit retries=3 nach ~105 s auf statt nach ~45 s.
-      # Das ist der Preis, und er ist richtig herum: ein falscher Neustart kostet mehr als eine
-      # Minute spaetere Erkennung.
-      interval: 30s
-      timeout: 25s
-      # 20s → 60s (05.10.2026). 20 s is enough for a cold start on an IDLE box; it is not enough on a
-      # loaded, swapping one — and that is exactly when a replica is restarted. A fresh container was
-      # therefore reported unhealthy WHILE still booting, the host monitor restarted it again, and the
-      # loop sustained itself: 132 restarts on 05.10. up to 07:30. The probe still catches a wedged
-      # process within 30 s of a container being up; it just no longer calls a booting one broken.
+      test: ["CMD", "sh", "/app/scripts/health-probe.sh"]
+      # 10 s Zeitlimit statt 25 s: der haeufige Weg kostet eine busybox, der seltene einen
+      # wget-Start (~1 ms) plus bis zu 8 s Wartezeit auf die Antwort. retries 3 -> 2 und das
+      # engere Alterslimit holen die Erkennungszeit zurueck, die v1.37.45 bezahlen musste:
+      # ein echter Wedge faellt nach ~65 s auf statt nach ~105 s. Eine FEHLmeldung braucht ab
+      # jetzt zwei unabhaengige Befunde — 35 s ohne durchgekommenen Selbstaufruf UND eine
+      # Anfrage von aussen, die auch nicht durchkommt.
+      interval: 15s
+      timeout: 10s
+      # 20s → 60s (05.10.2026). 20 s is enough for a cold start on an IDLE box; it is not enough on
+      # a loaded, swapping one — and that is exactly when a replica is restarted. A fresh container
+      # was therefore reported unhealthy WHILE still booting, the host monitor restarted it again,
+      # and the loop sustained itself: 132 restarts on 05.10. up to 07:30. 60 s also covers the
+      # first heartbeat, which the server writes ~10 s after it starts listening.
       start_period: 60s
-      retries: 3
+      retries: 2
     environment:
       NODE_ENV: production
       PORT: "3000"

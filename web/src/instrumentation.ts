@@ -7,7 +7,18 @@ import type { Instrumentation } from "next";
 // failures never block startup.
 export async function register(): Promise<void> {
   if (process.env.NEXT_RUNTIME !== "nodejs") return;
+  // Beim Bauen laeuft register() ebenfalls, aber es lauscht kein Server: ein Herzschlag haette dort
+  // nichts zu bezeugen und wuerde nur scheitern.
+  if (process.env.NEXT_PHASE === "phase-production-build") return;
   const { logApp, logError } = await import("@/lib/server-logger");
+  // ZUERST, und in eigenem try: der Herzschlag haelt die Container-Sonde am Leben
+  // (web/scripts/health-probe.sh), also darf ihn kein Fehler im Vorwaermen darunter verhindern.
+  try {
+    const { startHealthBeat } = await import("@/lib/server/health-beat");
+    startHealthBeat();
+  } catch (e) {
+    logError("health beat not armed", e, { role: process.env.APP_ROLE ?? "web" });
+  }
   try {
     await import("@/lib/nearby"); // builds the worldwide "Nearby" travel pool at module load
     logApp("server instance started", { role: process.env.APP_ROLE ?? "web" });
