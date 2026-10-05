@@ -334,7 +334,8 @@ describe("the English title of a US city page", () => {
 /** The places with no month anchor, each named rather than tolerated as a count: neither a
  *  station with normals in reach nor a NOAA weather box with high/low rows. They get a view
  *  paragraph without a month and no FAQ at all — a gap, never a guess. */
-const NO_MONTHS = new Set(["grand-forks", "allen", "orem", "farmington-hills"]);
+const NO_MONTHS = new Set(["grand-forks", "allen", "orem", "farmington-hills",
+                         "chino-hills", "waterford", "missouri-city"]);
 
 describe("the evergreen US city FAQ", () => {
   const us = (slug: string) => ({ countryCode: "US", name: title(slug), slug });
@@ -422,7 +423,7 @@ describe("US place facts", () => {
     // shipped pool carries only Peoria, Arizona, and which city the slug resolves to is
     // unverified. One known exception, named, rather than a tolerance of "a few".
     expect(uncovered, "a profiled US place with no facts").toEqual(["peoria"]);
-    expect(facts.size, "the facts table shrank").toBeGreaterThanOrEqual(443);
+    expect(facts.size, "the facts table shrank").toBeGreaterThanOrEqual(493);
   });
 
   it("carries a real state, and only one of the fifty-one", () => {
