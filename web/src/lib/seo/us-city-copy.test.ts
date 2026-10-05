@@ -200,6 +200,15 @@ describe("English extra paragraph for US places — the text", () => {
         for (const m of t.matchAll(/\{(signature|Signature|second|Second)\}[^.!?]*[.!?]\s*(?:and\s+)?(that|those|these|the same|such)\b/gi)) {
           bad.push(`${view}[${i}]: "${m[2]}" points back at a place clause`);
         }
+        // The same defect MID-SENTENCE, which the check above cannot see. Found by reading
+        // Fort Collins: "…has less to do with the calendar than with that" pointed at whatever
+        // the place clause happened to say — correct by luck there, wrong elsewhere. A bare
+        // demonstrative as the object of a preposition is the shape.
+        for (const seg of t.split(/\{(?:Signature|Second|signature|second)\}/).slice(1)) {
+          for (const m of seg.matchAll(/\b(?:with|to|of|from|by|than|about|against)\s+(?:that|those|these|it)\b/gi)) {
+            bad.push(`${view}[${i}]: mid-sentence back-reference "${m[0]}"`);
+          }
+        }
       }
     }
     expect(bad).toEqual([]);
@@ -323,15 +332,28 @@ describe("the English title of a US city page", () => {
 });
 
 describe("US place facts", () => {
-  it("matches the US half of the city-profile corpus key for key", () => {
+  it("covers every US place that has a profile, and may cover more", () => {
+    // THE COUPLING RUNS ONE WAY ONLY, and the first version of this guard had it backwards.
+    //
+    // A place with a hand-written profile must have facts, or its views are poorer than its
+    // /weather page for no reason. The reverse is NOT required, and requiring it blocked the
+    // obvious next step: a new city PROFILE needs all 34 languages (city-desc-overrides.test
+    // asserts a native paragraph per language), which this English-only campaign must not
+    // write — but a facts entry is English and gated to English, so 43 further US
+    // municipalities could be given the view paragraph without touching another language.
+    //
+    // What the facts table is still not allowed to be is a list of invented slugs: a slug the
+    // place store does not carry simply never fires, so the risk is a missing paragraph rather
+    // than a wrong one, and the floor below keeps the table honestly large instead.
     const profiled = CITY_DESC_OVERRIDE_KEYS.filter((k) => k.startsWith("us/"))
       .map((k) => k.slice(3));
-    const missing = Object.keys(US_CITY_FACTS).filter((s) => !profiled.includes(s));
-    expect(missing, "facts for a place with no profile").toEqual([]);
-    // The corpus may legitimately run ahead of this table (a place whose city is still being
-    // resolved); the gap is asserted as a SMALL number rather than zero so adding a profile
-    // does not break the build, but a silent drift of dozens does.
-    expect(profiled.length - Object.keys(US_CITY_FACTS).length).toBeLessThanOrEqual(2);
+    const facts = new Set(Object.keys(US_CITY_FACTS));
+    const uncovered = profiled.filter((s) => !facts.has(s));
+    // us/peoria is deliberately absent: its profile describes Peoria, Illinois while the
+    // shipped pool carries only Peoria, Arizona, and which city the slug resolves to is
+    // unverified. One known exception, named, rather than a tolerance of "a few".
+    expect(uncovered, "a profiled US place with no facts").toEqual(["peoria"]);
+    expect(facts.size, "the facts table shrank").toBeGreaterThanOrEqual(171);
   });
 
   it("carries a real state, and only one of the fifty-one", () => {

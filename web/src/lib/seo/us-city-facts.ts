@@ -18,11 +18,20 @@
 // `setting`, `signature` and `second` are WRITTEN per city. They have to be: three templates
 // per view times one shared fact row would be a doorway pattern. The guard counts them.
 //
-// ── WHY TWO CITIES CAN LACK THE MONTH FIELDS ──────────────────────────────────────────────
+// ── WHERE THE MONTHS COME FROM, AND WHY SOME COME FROM THE SECOND SOURCE ──────────────────
 //
-// Laredo has no station with normals inside 150 km. Baton Rouge's nearest is Lafayette, 81 km
-// away. For those two the month fields are ABSENT, and us-city-copy skips the templates that
-// need them. A blank is a result; a guess would read exactly like a fact.
+// For most places the months are read off the nearest Meteostat station with normals, preferring
+// an official airport record inside the same 15 km distance band. TEN places have no station
+// with normals anywhere near them in that bulk set -- checked one by one, the stations exist but
+// return nothing (Fort Collins/Redmond at 16 km, Murfreesboro/Haynes Haven at 3 km, McKinney at
+// 4 km, Oceanside at 3 km, and so on). Their months therefore come from Wikipedia's weather box,
+// which carries the NOAA normals and names the CITY'S OWN station -- better provenance than the
+// 45-to-81 km Meteostat proxy the distance rule rightly refused. Where both sources exist they
+// agree on the month every time.
+//
+// us-city-copy still has to cope with a missing month, because a future place may genuinely have
+// none: its template rotation skips the forms that need one. A blank is a result; a guess would
+// read exactly like a fact.
 //
 // ── FORM RULES THE TEMPLATES DEPEND ON ────────────────────────────────────────────────────
 //
@@ -73,6 +82,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     second: "the daily swing between afternoon and dawn is wider than the gap between the seasons",
     hottest: "July and June",
     coldest: "January and December",
+  },
+  "alexandria": {
+    state: "Virginia",
+    setting: "on the Potomac below Washington, on the inner edge of the coastal plain",
+    signature: "the tidal river takes a little off both ends of the year",
+    second: "snowfall varies enormously from one winter to the next because the rain-snow line sits so close",
+    hottest: "July",
+    coldest: "January",
   },
   "amarillo": {
     state: "Texas",
@@ -159,6 +176,8 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     setting: "on the first high bluff above the Mississippi below the delta",
     signature: "Gulf humidity is constant rather than seasonal",
     second: "Atlantic hurricane season reaches this far upriver",
+    hottest: "August and July",
+    coldest: "January",
   },
   "birmingham": {
     state: "Alabama",
@@ -192,6 +211,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     hottest: "July",
     coldest: "January and February",
   },
+  "brownsville": {
+    state: "Texas",
+    setting: "at the mouth of the Rio Grande on the southern tip of Texas",
+    signature: "the latitude here is the lowest in the state, and the winter barely exists",
+    second: "the subtropical setting puts it squarely in the path of Gulf tropical systems",
+    hottest: "August and July",
+    coldest: "January",
+  },
   "buffalo": {
     state: "New York",
     setting: "at the eastern end of Lake Erie where the Niagara River leaves it",
@@ -199,6 +226,22 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     second: "lake-effect bands can bury one part of the city and leave another clear",
     hottest: "July and August",
     coldest: "January and February",
+  },
+  "cape-coral": {
+    state: "Florida",
+    setting: "on a low delta of canals between the Caloosahatchee and the Gulf",
+    signature: "the tropical rhythm divides the year into a wet half and a dry half",
+    second: "the ground is barely above sea level, so a storm surge reaches a long way inland",
+    hottest: "August and July",
+    coldest: "January and February",
+  },
+  "cary": {
+    state: "North Carolina",
+    setting: "on the rolling Piedmont between Raleigh and Durham",
+    signature: "neither the Blue Ridge nor the Atlantic is close enough to shape a day here",
+    second: "a decaying Atlantic storm still carries enough rain inland to matter",
+    hottest: "July",
+    coldest: "January",
   },
   "chandler": {
     state: "Arizona",
@@ -214,6 +257,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     signature: "the middle position misses both the worst of the tropics and the mountain cold",
     second: "rain falls evenly in every month rather than gathering into a season",
     hottest: "July",
+    coldest: "January",
+  },
+  "chattanooga": {
+    state: "Tennessee",
+    setting: "in a tight bend of the Tennessee River where it cuts through the Cumberland Plateau",
+    signature: "the surrounding ridges trap air in the basin and earned it the old nickname of a smoky bowl",
+    second: "cold air pooling in the gorge makes fog and a stubborn winter inversion",
+    hottest: "July and August",
     coldest: "January",
   },
   "chesapeake": {
@@ -248,6 +299,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     hottest: "July and August",
     coldest: "January and February",
   },
+  "clarksville": {
+    state: "Tennessee",
+    setting: "on the Cumberland River near the Kentucky line, in the Highland Rim country",
+    signature: "the inland position gives four clearly separated seasons",
+    second: "late winter into spring is when this stretch of the Mid-South faces its severe-weather risk",
+    hottest: "August and July",
+    coldest: "January",
+  },
   "cleveland": {
     state: "Ohio",
     setting: "on the southern shore of Lake Erie, the shallowest of the Great Lakes",
@@ -271,6 +330,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     second: "snowfall varies widely from one winter to the next",
     hottest: "July and August",
     coldest: "January and February",
+  },
+  "corona": {
+    state: "California",
+    setting: "at the mouth of the Santa Ana Canyon where the river leaves the inland valley",
+    signature: "the canyon is the one gap that lets sea air into this valley at all",
+    second: "the offshore winds of autumn come back out through the canyon at speed",
+    hottest: "August",
+    coldest: "December and January",
   },
   "corpus-christi": {
     state: "Texas",
@@ -328,12 +395,44 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     hottest: "June and July",
     coldest: "January and December",
   },
+  "elk-grove": {
+    state: "California",
+    setting: "on the flat floor of the Sacramento Valley south of the American River confluence",
+    signature: "the valley bakes in summer and sits under still, damp air in winter",
+    second: "the delta breeze arriving after dark is what makes the summer evenings bearable",
+    hottest: "July and August",
+    coldest: "December and January",
+  },
+  "escondido": {
+    state: "California",
+    setting: "in a bowl among the hills of inland San Diego County",
+    signature: "the surrounding ridges hold the sea air out and the heat in",
+    second: "the backcountry setting puts it on the wrong side of the hills when the Santa Anas blow",
+    hottest: "August and September",
+    coldest: "December and January",
+  },
+  "eugene": {
+    state: "Oregon",
+    setting: "at the southern end of the Willamette Valley where two rivers meet",
+    signature: "the valley is walled off from the Pacific by the Coast Range",
+    second: "grass-seed farming on the valley floor makes this one of the worst places in the country for pollen",
+    hottest: "August and July",
+    coldest: "December and January",
+  },
   "fairbanks": {
     state: "Alaska",
     setting: "in a shallow basin of the Tanana valley in interior Alaska",
     signature: "the Alaska Range stands between the city and any ocean",
     second: "daylight swings from near-endless in June to a few hours in December",
     hottest: "July and June",
+    coldest: "January",
+  },
+  "fayetteville": {
+    state: "North Carolina",
+    setting: "on the sandy Cape Fear country where the Piedmont falls to the coastal plain",
+    signature: "the sandhills position makes for long, humid summers and short winters",
+    second: "a hurricane tracking inland can still drop a great deal of rain this far from the coast",
+    hottest: "July",
     coldest: "January",
   },
   "fontana": {
@@ -343,6 +442,22 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     second: "the Santa Ana winds come down the passes in autumn with the sharpest fire weather of the year",
     hottest: "August and July",
     coldest: "January and December",
+  },
+  "fort-collins": {
+    state: "Colorado",
+    setting: "at the foot of the Front Range where the Poudre leaves its canyon",
+    signature: "the altitude keeps the summer nights cool and the sun fierce",
+    second: "a Chinook pouring off the mountains can lift a midwinter afternoon above freezing within hours",
+    hottest: "July",
+    coldest: "January and December",
+  },
+  "fort-lauderdale": {
+    state: "Florida",
+    setting: "on a low barrier coast threaded with canals and inlets",
+    signature: "the tropical year has no cold season, only a wet one and a dry one",
+    second: "the Atlantic a few hundred metres away keeps the nights warmer than inland Florida",
+    hottest: "August and July",
+    coldest: "January",
   },
   "fort-wayne": {
     state: "Indiana",
@@ -376,6 +491,22 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     hottest: "July and August",
     coldest: "December and January",
   },
+  "frisco": {
+    state: "Texas",
+    setting: "on the open Blackland Prairie at the northern edge of the metroplex",
+    signature: "nothing between here and the Plains slows an air mass down",
+    second: "spring brings the hail and tornado threat of the southern Plains",
+    hottest: "August and July",
+    coldest: "January",
+  },
+  "garden-grove": {
+    state: "California",
+    setting: "inland on the flat Orange County plain, a few miles back from the shore",
+    signature: "the sea breeze arrives weakened, so afternoons run warmer than at the beach",
+    second: "autumn brings the offshore Santa Ana winds and with them the hottest days of the year",
+    hottest: "August and September",
+    coldest: "December and January",
+  },
   "garland": {
     state: "Texas",
     setting: "north-east of Dallas on level dark-soil prairie beside a reservoir",
@@ -400,6 +531,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     hottest: "July and August",
     coldest: "December and January",
   },
+  "grand-prairie": {
+    state: "Texas",
+    setting: "on level prairie between Dallas and Fort Worth, beside the Trinity floodplain",
+    signature: "nothing nearby interrupts an air mass crossing North Texas",
+    second: "hail in spring does more damage across this prairie than any winter storm",
+    hottest: "August and July",
+    coldest: "January",
+  },
   "grand-rapids": {
     state: "Michigan",
     setting: "on the Grand River, inland from Lake Michigan but still within its reach",
@@ -415,6 +554,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     second: "a decaying tropical system can reach this far inland and set the late-summer maximum",
     hottest: "July",
     coldest: "January",
+  },
+  "hayward": {
+    state: "California",
+    setting: "on the eastern shore of San Francisco Bay below the Diablo foothills",
+    signature: "marine air pushes in through the bay and holds the range remarkably narrow",
+    second: "the gap in the hills behind funnels a persistent afternoon wind off the water",
+    hottest: "September",
+    coldest: "January and December",
   },
   "henderson": {
     state: "Nevada",
@@ -488,6 +635,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     hottest: "August and July",
     coldest: "January",
   },
+  "jackson": {
+    state: "Mississippi",
+    setting: "on the Pearl River in the middle of the Mississippi hill country",
+    signature: "deep Gulf humidity reaches this far north almost undiminished",
+    second: "an ice storm here does more damage than any amount of snow",
+    hottest: "August and July",
+    coldest: "January",
+  },
   "jacksonville": {
     state: "Florida",
     setting: "where the St. Johns River loops in broad bends towards the Atlantic",
@@ -512,11 +667,37 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     hottest: "July and August",
     coldest: "January",
   },
+  "knoxville": {
+    state: "Tennessee",
+    setting: "in the Tennessee Valley between the Cumberland Plateau and the Great Smoky Mountains",
+    signature: "the valley lies in a double rain shadow, drier than the ridges on either side",
+    second: "cold air pools on the valley floor and holds fog there into the morning",
+    hottest: "July and August",
+    coldest: "January",
+  },
+  "lakewood": {
+    state: "Colorado",
+    setting: "on the High Plains immediately west of Denver, rising towards the foothills",
+    signature: "the altitude and the dry air make the sun strong and the daily swing wide",
+    second: "the foothills just west lift the upslope storms that bring the heaviest snow",
+    hottest: "July",
+    coldest: "January and December",
+  },
+  "lancaster": {
+    state: "California",
+    setting: "out on the floor of the Antelope Valley in the western Mojave",
+    signature: "the high desert setting makes for hot days, cold nights and very dry air",
+    second: "the wind through the Tehachapi gap to the west is nearly constant in spring",
+    hottest: "August and July",
+    coldest: "December and January",
+  },
   "laredo": {
     state: "Texas",
     setting: "on the north bank of the Rio Grande in the South Texas brush country",
     signature: "little Gulf moisture reaches this far inland across a semi-arid plain",
     second: "the heat sets in early and holds late, among the longest summers in the country",
+    hottest: "August and July",
+    coldest: "January",
   },
   "las-vegas": {
     state: "Nevada",
@@ -566,6 +747,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     hottest: "August and September",
     coldest: "December and January",
   },
+  "louisville": {
+    state: "Kentucky",
+    setting: "on a bend of the Ohio River at the Falls, where the river drops over a limestone reef",
+    signature: "the valley position lets humid air settle and hold",
+    second: "the river marks the boundary where southern heat meets Midwestern cold",
+    hottest: "July and August",
+    coldest: "January",
+  },
   "lubbock": {
     state: "Texas",
     setting: "high and exposed on the Llano Estacado of the Texas High Plains",
@@ -589,6 +778,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     second: "the heaviest snow arrives from coastal nor'easters rather than from continental cold",
     hottest: "July",
     coldest: "January and February",
+  },
+  "mckinney": {
+    state: "Texas",
+    setting: "on the Blackland Prairie north of Dallas, on gently rolling dark soil",
+    signature: "the prairie here is open to whatever the Gulf and the Plains send over it",
+    second: "ice rather than snow is the winter hazard, and it arrives with a norther",
+    hottest: "July and August",
+    coldest: "January",
   },
   "memphis": {
     state: "Tennessee",
@@ -630,6 +827,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     hottest: "July",
     coldest: "January",
   },
+  "mobile": {
+    state: "Alabama",
+    setting: "at the head of a bay where the Mobile River reaches the Gulf",
+    signature: "few large American cities are wetter, and the rain comes in every season",
+    second: "the bay funnels a hurricane storm surge straight at the waterfront",
+    hottest: "July and August",
+    coldest: "January",
+  },
   "modesto": {
     state: "California",
     setting: "on flat, irrigated farmland in the northern San Joaquin Valley",
@@ -653,6 +858,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     second: "the Santa Ana winds of autumn bring the hottest and most dangerous days of the year",
     hottest: "August",
     coldest: "December and January",
+  },
+  "murfreesboro": {
+    state: "Tennessee",
+    setting: "in the middle of the Nashville Basin, on the Stones River",
+    signature: "the shallow basin is ringed by a low rim of hills and far from any sea",
+    second: "the rain maximum falls in the cool half of the year, not in high summer",
+    hottest: "July and August",
+    coldest: "January",
   },
   "nashville": {
     state: "Tennessee",
@@ -686,6 +899,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     hottest: "July",
     coldest: "January",
   },
+  "newport-news": {
+    state: "Virginia",
+    setting: "along the James where it widens into Hampton Roads",
+    signature: "tidewater on two sides keeps the range narrower than anywhere inland",
+    second: "a north-east wind alone can push tidal water over the low ground",
+    hottest: "July",
+    coldest: "January and February",
+  },
   "norfolk": {
     state: "Virginia",
     setting: "on flat, low ground where the Elizabeth River opens into Hampton Roads",
@@ -710,6 +931,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     hottest: "September",
     coldest: "January and December",
   },
+  "oceanside": {
+    state: "California",
+    setting: "on an open stretch of north San Diego County coast at the mouth of a river valley",
+    signature: "cool water offshore holds the whole year inside a narrow band",
+    second: "the marine layer reaches a long way up the valley on a summer morning",
+    hottest: "August and September",
+    coldest: "December and January",
+  },
   "oklahoma-city": {
     state: "Oklahoma",
     setting: "out on the southern Plains where Gulf air meets the dry air off the high country",
@@ -726,12 +955,28 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     hottest: "July",
     coldest: "January",
   },
+  "ontario": {
+    state: "California",
+    setting: "on the floor of the inland valley east of Los Angeles, below the San Gabriel wall",
+    signature: "ocean air reaches this far only weakly and late in the day",
+    second: "the basin collects the smog the sea breeze pushes inland from the coast",
+    hottest: "August",
+    coldest: "December and January",
+  },
   "orlando": {
     state: "Florida",
     setting: "in the lake-dotted centre of the Florida peninsula",
     signature: "no coast is close enough to cool an afternoon",
     second: "lightning is more frequent over this peninsula than anywhere else in the country",
     hottest: "July and August",
+    coldest: "January",
+  },
+  "overland-park": {
+    state: "Kansas",
+    setting: "on the rolling uplands south-west of the Missouri confluence",
+    signature: "the deep continental position swings hard in both directions",
+    second: "late spring is the wettest and stormiest stretch, when Gulf and Plains air collide overhead",
+    hottest: "July",
     coldest: "January",
   },
   "oxnard": {
@@ -741,6 +986,22 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     second: "the marine layer is a near-daily visitor and often holds all morning",
     hottest: "August and September",
     coldest: "December and January",
+  },
+  "palmdale": {
+    state: "California",
+    setting: "in the Antelope Valley on the desert side of the San Gabriel Mountains",
+    signature: "the high desert gives a huge gap between afternoon and dawn",
+    second: "the mountain wall to the south is what keeps the coastal moisture out",
+    hottest: "August and July",
+    coldest: "December and January",
+  },
+  "pembroke-pines": {
+    state: "Florida",
+    setting: "on the drained edge of the Everglades, a few miles inland from the Atlantic",
+    signature: "being off the coast lets the afternoons run hotter than on the beach",
+    second: "thunderstorms fire here where the two sea breezes meet over the peninsula",
+    hottest: "August and July",
+    coldest: "January",
   },
   "philadelphia": {
     state: "Pennsylvania",
@@ -774,6 +1035,22 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     hottest: "August and July",
     coldest: "January",
   },
+  "pomona": {
+    state: "California",
+    setting: "at the eastern end of the San Gabriel Valley, where it narrows into the pass",
+    signature: "the inland valley runs hotter by day and cooler by night than the coast",
+    second: "the pass to the east is a corridor for the dry offshore winds of autumn",
+    hottest: "August",
+    coldest: "December",
+  },
+  "port-saint-lucie": {
+    state: "Florida",
+    setting: "on the Treasure Coast beside the St. Lucie River and the Indian River Lagoon",
+    signature: "this stretch marks the transition from subtropical to genuinely tropical Florida",
+    second: "the coast here has been crossed by more landfalling hurricanes than most of the state",
+    hottest: "July and August",
+    coldest: "January",
+  },
   "portland": {
     state: "Oregon",
     setting: "at the northern end of the Willamette Valley where the river meets the Columbia",
@@ -805,6 +1082,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     second: "the remains of a tropical system can reach this far inland in late summer",
     hottest: "July",
     coldest: "January",
+  },
+  "rancho-cucamonga": {
+    state: "California",
+    setting: "on the alluvial fan at the foot of the San Gabriel Mountains",
+    signature: "the mountain wall behind blocks the sea air and holds the heat in the valley",
+    second: "the canyon mouths above channel the Santa Ana winds down at their fiercest",
+    hottest: "August and July",
+    coldest: "January and December",
   },
   "reno": {
     state: "Nevada",
@@ -853,6 +1138,22 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     second: "the swing between the seasons is among the widest of any American city",
     hottest: "July",
     coldest: "January",
+  },
+  "salem": {
+    state: "Oregon",
+    setting: "on the Willamette in the middle of its valley, between the Coast Range and the Cascades",
+    signature: "two mountain ranges bracket the valley, and each Pacific front arrives already thinned",
+    second: "the valley floor collects fog and a low overcast that can hold for days in midwinter",
+    hottest: "August and July",
+    coldest: "December and February",
+  },
+  "salinas": {
+    state: "California",
+    setting: "in a valley open to Monterey Bay, running inland from the sea",
+    signature: "the valley acts as a funnel for cool marine air, which is why it grows what it grows",
+    second: "fog and a low overcast are the summer norm rather than the exception",
+    hottest: "September and October",
+    coldest: "December and January",
   },
   "salt-lake-city": {
     state: "Utah",
@@ -918,6 +1219,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     hottest: "August",
     coldest: "December and January",
   },
+  "santa-rosa": {
+    state: "California",
+    setting: "in a broad inland valley of Sonoma County, a few miles behind the coastal hills",
+    signature: "fog slips through the gaps at night and burns off by midday",
+    second: "the dry late summer and the offshore north wind together make the worst of the fire season",
+    hottest: "September and August",
+    coldest: "December and January",
+  },
   "savannah": {
     state: "Georgia",
     setting: "on a low coastal plain of tidal marsh where the river spreads into creeks",
@@ -941,6 +1250,22 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     second: "the rain comes as grey, drizzly persistence rather than as downpours",
     hottest: "August and July",
     coldest: "December and January",
+  },
+  "shreveport": {
+    state: "Louisiana",
+    setting: "on the Red River in the north-west corner of Louisiana",
+    signature: "Gulf humidity reaches this far inland almost unchecked",
+    second: "an ice storm rather than snow is what shuts this part of the state down",
+    hottest: "July and August",
+    coldest: "January and February",
+  },
+  "sioux-falls": {
+    state: "South Dakota",
+    setting: "where the Big Sioux River drops over a quartzite ledge on the eastern prairie",
+    signature: "the northern Plains position gives one of the widest annual ranges in the country",
+    second: "a blizzard here is a wind event as much as a snow event, and it closes the interstates",
+    hottest: "July",
+    coldest: "January",
   },
   "spokane": {
     state: "Washington",
@@ -966,12 +1291,28 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     hottest: "August and July",
     coldest: "January",
   },
+  "staten-island": {
+    state: "New York",
+    setting: "across the harbour from the rest of the city, between the Narrows and New Jersey",
+    signature: "open water on three sides takes the edge off both ends of the year",
+    second: "the low southern shore floods in a storm surge long before the rest of the city does",
+    hottest: "July",
+    coldest: "January",
+  },
   "stockton": {
     state: "California",
     setting: "on the flat northern floor of the San Joaquin Valley, linked to the sea by the Delta",
     signature: "delta air drawn up the waterways after dark keeps the evenings cooler than further south",
     second: "still, damp winter air makes the tule fog that can sit over the city all day",
     hottest: "July and August",
+    coldest: "December and January",
+  },
+  "sunnyvale": {
+    state: "California",
+    setting: "at the southern end of San Francisco Bay on the Santa Clara Valley floor",
+    signature: "the hills on both sides strip the moisture out of Pacific storms",
+    second: "the afternoon bay breeze is what keeps the valley off inland Californian heat",
+    hottest: "September and August",
     coldest: "December and January",
   },
   "tacoma": {
@@ -1006,6 +1347,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     hottest: "July and August",
     coldest: "December and January",
   },
+  "the-bronx": {
+    state: "New York",
+    setting: "on the mainland north of the East River, the only New York borough not on an island",
+    signature: "being off the islands lets the summer run a shade hotter and the winter a shade colder",
+    second: "the heaviest snow arrives from coastal storms rather than from continental cold",
+    hottest: "July",
+    coldest: "January and February",
+  },
   "toledo": {
     state: "Ohio",
     setting: "at the western tip of Lake Erie on the bed of a vanished glacial marsh",
@@ -1029,6 +1378,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     second: "an ice storm is the characteristic winter trouble here",
     hottest: "July and August",
     coldest: "January",
+  },
+  "vancouver": {
+    state: "Washington",
+    setting: "on the north bank of the Columbia across the river from Portland",
+    signature: "the Cascades to the east and the Coast Range to the west bracket the whole pattern",
+    second: "an east wind out of the Columbia Gorge brings the sharpest cold and the hardest frost",
+    hottest: "August and July",
+    coldest: "January and December",
   },
   "virginia-beach": {
     state: "Virginia",

@@ -139,7 +139,7 @@ const TEMPLATES: Record<UsCityView, Templates> = {
   ],
   besttime: [
     "The best time to visit {name} depends on what you are willing to put up with. The city lies {setting}. {Signature}. The heat peaks in {hottest} and the cold in {coldest}, so the shoulder seasons are usually where the comfortable weather in {state} sits.",
-    "{name} lies {setting}. {Second}. Which months suit a visit to this corner of {state} has less to do with the calendar than with that, and the monthly scores below weigh warmth, rain and humidity together rather than ranking temperature alone.",
+    "{name} lies {setting}. {Second}. Which months suit a visit to this corner of {state} has less to do with the calendar than with the local pattern, and the monthly scores below weigh warmth, rain and humidity together rather than ranking temperature alone.",
     "Picking the best months for {name} means trading heat against rain. The city lies {setting}. {Signature}. For most travellers to this part of {state} the answer is a spring or autumn window rather than the peak of summer.",
   ],
   heat: [
