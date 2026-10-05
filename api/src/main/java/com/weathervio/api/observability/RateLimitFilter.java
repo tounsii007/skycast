@@ -148,10 +148,44 @@ public class RateLimitFilter extends OncePerRequestFilter {
         try {
             InetAddress addr = InetAddress.getByName(request.getRemoteAddr());
             return addr.isLoopbackAddress() || addr.isSiteLocalAddress()
-                    || addr.isLinkLocalAddress() || addr.isAnyLocalAddress();
+                    || addr.isLinkLocalAddress() || addr.isAnyLocalAddress()
+                    || isUniqueLocalIpv6(addr);
         } catch (Exception e) {
             return false; // unresolvable → fail closed (stay limited)
         }
+    }
+
+    /**
+     * True for an IPv6 Unique Local Address, {@code fc00::/7} (RFC 4193) — the range Docker hands
+     * out on an IPv6-enabled bridge network.
+     *
+     * WHY THIS EXISTS, measured during the outage of 05.10.2026. {@link InetAddress#isSiteLocalAddress()}
+     * recognises, for IPv6, ONLY the deprecated site-local prefix {@code fec0::/10} (RFC 3879
+     * withdrew it in 2004). It returns false for {@code fd00::/8}. Our edge network is
+     * {@code fd4a:7e2b:1c3d::/64}, and {@code getent hosts api} inside a front-end answers with the
+     * IPv6 address FIRST — so every server-side call from the SSR tier arrived as
+     * {@code fd4a:7e2b:1c3d::5} and matched none of the four checks above.
+     *
+     * The consequence was not a slow path, it was an outage: the whole front-end fleet shared ONE
+     * public bucket of {@code requests-per-minute: 60}. Under a distributed scrape (19.210 distinct
+     * client IPs, one request each) every cache miss went to {@code /resolve}, the bucket stayed
+     * empty, the SSR tier threw {@code PlaceStoreUnavailableError: /resolve → 429}, and the site
+     * answered 500 behind nginx. 11.111 rate-limit warnings in five minutes, every one of them
+     * against our own container.
+     *
+     * The exemption was never missing — it was written, documented and wired into
+     * {@code shouldNotFilter}. It only failed to recognise the address family the network actually
+     * uses. The IPv4 half (172.20.0.0/16) worked the whole time, which is why this never showed up
+     * on an IPv4-only bridge.
+     *
+     * fc00::/7 covers fc00::/8 (unassigned) and fd00::/8 (locally assigned). Both are
+     * non-routable on the public internet, so treating the whole /7 as internal adds no exposure:
+     * a packet from such a source cannot reach us from outside, and a forged one would carry a
+     * forwarding header and be rejected by the check above.
+     */
+    private static boolean isUniqueLocalIpv6(InetAddress addr) {
+        byte[] b = addr.getAddress();
+        return b.length == 16 && (b[0] & 0xFE) == 0xFC;
     }
 
     @Override
