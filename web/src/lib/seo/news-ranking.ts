@@ -1,5 +1,5 @@
 import "server-only";
-import { hasLastGood } from "@/lib/seo/last-good";
+import { lastGoodFlags } from "@/lib/seo/last-good";
 
 /**
  * The contract between a news topic's PAGE and its SITEMAP entry, in one place because they used
@@ -34,6 +34,11 @@ export const NEWS_RANK_TTL_S = 3600;
  * cycle of a deploy.
  */
 export async function indexableNewsSlugs(slugs: readonly string[]): Promise<string[]> {
-  const flags = await Promise.all(slugs.map((s) => hasLastGood(newsRankingKey(s))));
+  // EIN Rundgang, nicht einer je Thema. `Promise.all(slugs.map(hasLastGood))` waren 382 einzelne
+  // GETs in einem Schwung, jeder unter dem 2-Sekunden-Deckel des Clients — unter Last reisst der
+  // Deckel, `cacheGet` antwortet fail-open `null`, und dieses Tor liest `null` als "nicht
+  // indexierbar". Die Sonde hat dann sich selbst gemessen und nicht den Bestand. Begruendung
+  // ausfuehrlich an `cacheGetMany`.
+  const flags = await lastGoodFlags(slugs.map((s) => newsRankingKey(s)));
   return slugs.filter((_, i) => flags[i]);
 }

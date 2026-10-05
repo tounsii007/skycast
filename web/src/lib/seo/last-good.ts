@@ -1,5 +1,5 @@
 import "server-only";
-import { cacheGet, cacheSet } from "@/lib/server/kv-cache";
+import { cacheGet, cacheGetMany, cacheSet } from "@/lib/server/kv-cache";
 
 /**
  * ── Last-known-good caching for data a PAGE'S INDEXABILITY depends on ─────────────────────
@@ -102,6 +102,19 @@ export async function lastGoodJson<T>(
  *  topics whose page can actually be indexed, without re-running any producer. */
 export async function hasLastGood<T>(key: string): Promise<boolean> {
   return (await cacheGet<Stamped<T>>(`lg:${key}`)) !== null;
+}
+
+/**
+ * Dieselbe Frage fuer VIELE Schluessel, in EINEM Rundgang zum Cache.
+ *
+ * `hasLastGood` je Thema aufzurufen ergab 382 einzelne GETs in einem Schwung — und damit 382
+ * Gelegenheiten, am Kommando-Deckel des Clients zu scheitern. Jedes gescheiterte Kommando
+ * antwortet fail-open `null`, und `null` heisst an diesem Tor "nicht indexierbar": die Sonde
+ * loescht dann Themen aus der Sitemap, deren Seiten in Ordnung sind. Begruendung an `cacheGetMany`.
+ */
+export async function lastGoodFlags(keys: readonly string[]): Promise<boolean[]> {
+  const hits = await cacheGetMany<Stamped<unknown>>(keys.map((k) => `lg:${k}`));
+  return hits.map((h) => h !== null);
 }
 
 /**
