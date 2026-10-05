@@ -46,7 +46,15 @@ const DECLARED_GATE: Record<string, string> = {
   travel: "curated destinations + best-time cities — cityDataRobotsLang",
   maps: "static map hubs",
   variants: "VARIANT_SITEMAP_MIN_POP (sitemap) over VARIANT_MIN_POP (page) — deliberately stricter",
-  news: "hasLastGood(topic) — the ranking page indexes only with a last-good ranking",
+  // ZWEI Fragen, nicht eine — und das ist am 05.10.2026 live auseinandergelaufen. Die Sitemap
+  // fragt, ob ein `lg:`-Zeiger EXISTIERT; die Seite fragt, ob `newsRanking(slug)` ihr am Ende
+  // >= NEWS_MIN_ROWS Zeilen liefert. Das faellt zusammen, solange der Cache antwortet, und laeuft
+  // auseinander, sobald er es nicht tut: `cacheGet` beantwortet Fehlschlag wie Fehltreffer mit
+  // `null` (kv-cache, fail-open), die beiden Tore lesen dieses eine mehrdeutige `null` in
+  // ENTGEGENGESETZTE Richtungen (Sitemap: Thema fallen lassen; Seite: noindex), und `revalidate =
+  // 3600` friert die Antwort der Seite danach eine Stunde ein. Gemessen: news-0.xml bot genau
+  // /weather-news/heatwave-australia an — die Seite trug noindex und 0 Ortslinks.
+  news: "hasLastGood(topic) ADVERTISES; die Seite indexiert erst bei newsRanking().value.length >= NEWS_MIN_ROWS — nicht dieselbe Frage, siehe den Einbruch-Waechter in sitemap-http.ts",
   events: "curated events with live copy",
   compare: "budgetedComparePairs + pairsWithLiveData — isIndexableComparePair",
   // Das eine Gatter, das nicht nachgebildet, sondern GEMESSEN wurde: jede der Zeilen in

@@ -3,7 +3,7 @@ import { CITY_SITEMAP_CAP } from "@/lib/seo/search-surface";
 import { cityChunkBoundaries, cityChunkCountSafe, indexableCityPathsAfter } from "@/lib/db/seo";
 import { sitemapReady } from "@/lib/seo/sitemap-gate";
 import { categorySitemapMeta } from "@/lib/seo/lastmod";
-import { edgeTtlForCategory, sitemapResponse } from "@/lib/seo/sitemap-http";
+import { edgeTtlForCategory, liveGatedCollapse, sitemapResponse } from "@/lib/seo/sitemap-http";
 import { type Entry, urlset, warnIfNearLimit } from "@/lib/seo/sitemap-render";
 
 /**
@@ -120,6 +120,18 @@ export async function GET(req: Request, ctx: { params: Promise<{ file: string }>
       status: 503,
       headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" },
     });
+  }
+  // Und derselbe Befund ein Stueck weiter: ein EINBRUCH gegen den letzten guten Umfang. Der
+  // Deckel oben sitzt auf der Null, das Versagen eines live-gegateten Gatters ist aber
+  // verhaeltnismaessig — am 05.10.2026 bot news-0.xml genau EINE von 382 URLs an, und die trug
+  // selbst noindex. Begruendung, Fenster und die zwei Sicherungen gegen ein Festziehen stehen an
+  // `liveGatedCollapse` (lib/seo/sitemap-http.ts).
+  const collapsedFrom = await liveGatedCollapse(category, chunk, entries.length);
+  if (collapsedFrom !== null) {
+    return new Response(
+      `Sitemap chunk ${file} collapsed from ${collapsedFrom} to ${entries.length} entries — refusing to advertise it`,
+      { status: 503, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } },
+    );
   }
   // Truthful freshness: forecast-driven categories are daily/today; structural pages carry
   // their editorial epoch + weekly/monthly changefreq (not "today" on every ISR rebuild).
