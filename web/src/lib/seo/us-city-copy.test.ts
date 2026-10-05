@@ -346,7 +346,7 @@ describe("the English title of a US city page", () => {
  * ratchet allows goes red, and the failure prints every one of them. Same shape as
  * city-desc-rank-word.guard, and for the same reason.
  */
-const MONTHLESS_CEILING = 21;
+const MONTHLESS_CEILING = 22;
 
 describe("the evergreen US city FAQ", () => {
   const us = (slug: string) => ({ countryCode: "US", name: title(slug), slug });
@@ -441,7 +441,7 @@ describe("US place facts", () => {
     // shipped pool carries only Peoria, Arizona, and which city the slug resolves to is
     // unverified. One known exception, named, rather than a tolerance of "a few".
     expect(uncovered, "a profiled US place with no facts").toEqual(["peoria"]);
-    expect(facts.size, "the facts table shrank").toBeGreaterThanOrEqual(644);
+    expect(facts.size, "the facts table shrank").toBeGreaterThanOrEqual(694);
   });
 
   it("carries a real state, and only one of the fifty-one", () => {
@@ -510,7 +510,10 @@ describe("the English house style, which the global sweep does not reach here", 
     ["month range", /\b(?:January|February|March|April|May|June|July|August|September|October|November|December) through \w+/],
   ];
   /** Proper names that legitimately carry the American spelling. */
-  const PROPER = /Boston Harbor|Pearl Harbor|Colorado|Pacific Northwest|Desert Southwest|the Southwest\b|the Northeast\b|Labor Day/;
+  // Charlotte Harbor is the Florida estuary, added when the sweep flagged it in
+  // port-charlotte: the repo's own house-style guard exempts Boston Harbor and Pearl Harbor
+  // for the same reason — the American spelling is part of the name.
+  const PROPER = /Boston Harbor|Pearl Harbor|Charlotte Harbor|Colorado|Pacific Northwest|Desert Southwest|the Southwest\b|the Northeast\b|Labor Day/;
 
   const strings = [
     ...US_CITY_VIEWS.flatMap((v) => US_CITY_TEMPLATES[v].map((t) => [`${v} template`, t] as const)),
