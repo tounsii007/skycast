@@ -351,7 +351,13 @@ describe("the evergreen US city FAQ", () => {
     const bad: string[] = [];
     for (const [slug, f] of Object.entries(US_CITY_FACTS)) {
       const [hot, cold] = usCityFaq("en", us(slug));
-      if (!hot || !cold) { bad.push(`${slug}: no FAQ`); continue; }
+      if (!hot || !cold) {
+        // A city with no verified month gets no FAQ rather than a guessed one. Named, not
+        // tolerated: Grand Forks has no station with normals in reach and no NOAA box rows.
+        if (f.hottest || f.coldest) bad.push(`${slug}: has months but no FAQ`);
+        else if (slug !== "grand-forks") bad.push(`${slug}: no months — expected only grand-forks`);
+        continue;
+      }
       if (!hot.q.startsWith("What is the hottest month in ")) bad.push(`${slug}: hot question`);
       if (!cold.q.startsWith("What is the coldest month in ")) bad.push(`${slug}: cold question`);
       if (!hot.a.startsWith(f.hottest!)) bad.push(`${slug}: hot answer starts "${hot.a.slice(0, 20)}", facts say ${f.hottest}`);
@@ -411,7 +417,7 @@ describe("US place facts", () => {
     // shipped pool carries only Peoria, Arizona, and which city the slug resolves to is
     // unverified. One known exception, named, rather than a tolerance of "a few".
     expect(uncovered, "a profiled US place with no facts").toEqual(["peoria"]);
-    expect(facts.size, "the facts table shrank").toBeGreaterThanOrEqual(241);
+    expect(facts.size, "the facts table shrank").toBeGreaterThanOrEqual(293);
   });
 
   it("carries a real state, and only one of the fifty-one", () => {
