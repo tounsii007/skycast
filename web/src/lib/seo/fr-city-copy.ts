@@ -370,6 +370,72 @@ export function frCityTitle(label: string, lang: string, place: FrVilleRef): str
   return `Météo ${label} aujourd'hui et demain — Prévisions à 15 jours`;
 }
 
+/**
+ * Les deux questions que le « Autres questions » de Google pose lui-même pour les communes
+ * françaises, répondues — et une liste vide partout ailleurs.
+ *
+ * MESURÉ LE 05.10.2026, pas supposé. Sur « quel climat à lyon », Google affiche « Quel est le
+ * climat normal de saison à Lyon ? » et « Est-ce que Lyon est une ville humide ? », et son
+ * premier résultat organique est la page Wikipédia qui répond « climat de type semi-continental
+ * à influences méditerranéennes » — exactement la typologie que porte fr-city-facts. Sur
+ * « quel vent souffle à marseille », le bloc entier est consacré au vent nommé : « Quel vent
+ * souffle actuellement à Marseille ? », « Quel est le vent provençal ? », « Quels sont les
+ * différents vents qui soufflent en Provence ? ». La FAQ générée de la page, elle, ne répond
+ * qu'à des questions VIVANTES — le temps qu'il fait, s'il pleuvra aujourd'hui — donc la question
+ * que Google pose réellement n'avait aucune réponse sur la page.
+ *
+ * DEUX, ET PAS TROIS. « Quelle est la meilleure période pour aller à … ? » sort aussi en
+ * « Autres questions » (mesuré sur Annecy), et elle est refusée ici pour la raison qui a fait
+ * refuser les mêmes côté américain : elle ne se DÉDUIT pas de cette table. Le bon mois est la
+ * saison sèche à Saint-Pierre et l'arrière-saison à Annecy ; une règle mécanique serait fausse
+ * sous les tropiques. Y répondre demande une ligne écrite par commune, c'est-à-dire une passe de
+ * contenu et non un branchement. La deviner se lirait exactement comme la savoir.
+ *
+ * LA RÉPONSE SUR LE VENT PORTE LE `cadre`, et pour la raison mesurée le 05.10.2026 : sans lui,
+ * quatorze communes rendaient une réponse mot pour mot identique — Aix et Arles celle de
+ * Marseille, Hyères et Saint-Tropez celle de Toulon, Béziers celle de Montpellier, Biarritz
+ * celle de Bayonne, Quimper celle de Brest. Un vent nommé est régional par définition, donc il
+ * ne distingue JAMAIS deux communes à lui seul. Même cause que les 841 paragraphes identiques
+ * de la première sonde, et même remède.
+ *
+ * LA CLAUSE FINALE DÉPEND DU CLIMAT, et c'est une correction de fait, pas de style : « les
+ * perturbations arrivent avec la circulation d'ouest » est juste aux latitudes moyennes et FAUX
+ * sous les tropiques, où les neuf communes des DROM sont dans la ceinture des alizes. La
+ * première sonde l'a écrit sur Saint-Pierre et sur Cayenne.
+ *
+ * La question du vent ne paraît que là où la fiche porte un vent nommé — pas de vent, pas de
+ * question. Et {vent} ne touche jamais un verbe : « les alizés » est un pluriel, « la bise » un
+ * singulier, et aucune phrase ne peut accorder les deux.
+ */
+export function frCityFaq(
+  lang: string,
+  place: FrVilleRef,
+  cityLoc?: string,
+): Array<{ q: string; a: string }> {
+  if (!estPageFrFr(lang, place.countryCode)) return [];
+  const f = frVilleFaits(place);
+  if (!f) return [];
+  const dIn = depIn(f.dep);
+  if (!dIn) return [];
+  const nom = cityLoc ?? localizedCity(place.name, "fr", place.countryCode);
+  const climat = CLIMAT_NOM[f.climat];
+  const mecanique = CLIMAT_MECANIQUE[f.climat];
+
+  const faq: Array<{ q: string; a: string }> = [
+    {
+      q: `Quel type de climat y a-t-il à ${nom} ?`,
+      a: `Un ${climat}, au sens de la typologie de Météo-France. C'est le régime où ${mecanique}. ${nom} se trouve ${dIn} (${f.num}), ${f.cadre}, et c'est à cette échelle départementale que sont publiées les vigilances et que se calculent les normales de saison auxquelles comparer une journée.`,
+    },
+  ];
+  if (f.vent) {
+    faq.push({
+      q: `Quel vent souffle à ${nom} ?`,
+      a: `Le vent régional porte ici un nom — ${f.vent} — et sa présence change une journée plus sûrement que deux degrés de plus ou de moins : il assèche l'air, dégage le ciel et fait tomber le ressenti. ${nom} se tient ${f.cadre}, ${dIn} ; ${f.climat === "tropical" ? "quand il faiblit, l'air devient lourd et les averses de relief prennent le relais." : "les autres jours, les perturbations arrivent avec la circulation d'ouest des latitudes moyennes."}`,
+    });
+  }
+  return faq;
+}
+
 /** Les vues qui ont un gabarit — pour le garde-fou et pour un appelant qui veut savoir si
  *  l'accrochage vaut la peine. */
 export const FR_CITY_VIEWS = Object.keys(GABARITS) as FrCityView[];

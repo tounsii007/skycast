@@ -370,7 +370,7 @@ export const FR_VILLES: Readonly<Record<string, FrVilleFaits>> = {
   "re/saint-paul": { dep: "La Réunion", num: "974", reg: "La Réunion", climat: "tropical",
     cadre: "sur la côte sous le vent, abritée des alizés par les Hauts", vent: "les alizés" },
   "re/saint-pierre": { dep: "La Réunion", num: "974", reg: "La Réunion", climat: "tropical",
-    cadre: "au sud de l'île, dans la plaine littorale la plus sèche de La Réunion", vent: "les alizés" },
+    cadre: "au sud de l'île, sur un littoral nettement moins arrosé que la côte au vent", vent: "les alizés" },
   "re/le-tampon": { dep: "La Réunion", num: "974", reg: "La Réunion", climat: "tropical",
     cadre: "sur les pentes des Hauts, entre cinq cents et mille mètres d'altitude", vent: "les alizés" },
   "mq/fort-de-france": { dep: "Martinique", num: "972", reg: "Martinique", climat: "tropical",
@@ -382,7 +382,7 @@ export const FR_VILLES: Readonly<Record<string, FrVilleFaits>> = {
   "gf/cayenne": { dep: "Guyane", num: "973", reg: "Guyane", climat: "tropical",
     cadre: "sur une presqu'île de la côte, entre l'estuaire du Mahury et celui de la Cayenne", vent: "les alizés" },
   "yt/mamoudzou": { dep: "Mayotte", num: "976", reg: "Mayotte", climat: "tropical",
-    cadre: "face à Petite-Terre, au bord du plus vaste lagon fermé de l'océan Indien", vent: "les alizés" },
+    cadre: "face à Petite-Terre, au bord d'un lagon que ferme une longue barrière de corail", vent: "les alizés" },
 };
 
 /** Le nom du type de climat, tel que Météo-France le nomme — et tel que les gens le cherchent :

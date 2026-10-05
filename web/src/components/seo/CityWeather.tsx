@@ -44,7 +44,7 @@ import { showLessLabel } from "@/lib/disclosure-labels";
 import { cityClimateIntro } from "@/lib/seo/city-climate-intro";
 import { cityDescOverride, cityProfileHeading } from "@/lib/seo/city-desc-overrides";
 import { usCityFaq } from "@/lib/seo/us-city-copy";
-import { frCityCopy } from "@/lib/seo/fr-city-copy";
+import { frCityCopy, frCityFaq } from "@/lib/seo/fr-city-copy";
 import { deCityCopy, deCityProfile } from "@/lib/seo/de-city-copy";
 import { citySiteParagraph } from "@/lib/seo/city-site-facts";
 import { provenanceText, climateIntroLocalized } from "@/lib/seo/city-page-locales";
@@ -687,6 +687,11 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // other market's FAQ changes. They go BEFORE the source question, which belongs last.
   // See lib/seo/us-city-copy (usCityFaq).
   faqs.push(...usCityFaq(lang, city, cityLoc));
+  // Et les deux que le « Autres questions » de Google pose pour les communes françaises : le
+  // type de climat (typologie Météo-France) et le vent régional nommé. Liste vide pour toute
+  // autre langue et tout autre pays, donc aucune autre FAQ ne change.
+  // Voir lib/seo/fr-city-copy (frCityFaq).
+  faqs.push(...frCityFaq(lang, city, cityLoc));
   faqs.push({ q: t.faqSourceQ(cityLoc), a: t.faqSourceA(cityLoc) });
   const updatedIso = new Date().toISOString(); // ISR render/revalidation time
   const ld = jsonLdScript([

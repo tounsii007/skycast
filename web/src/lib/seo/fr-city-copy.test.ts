@@ -45,7 +45,7 @@ import {
   frVilleFaits,
   estPageFrFr,
 } from "./fr-city-facts";
-import { FR_CITY_VIEWS, FR_CITY_GABARITS, frCityCopy, frCityTitle, frGabarit } from "./fr-city-copy";
+import { FR_CITY_VIEWS, FR_CITY_GABARITS, frCityCopy, frCityFaq, frCityTitle, frGabarit } from "./fr-city-copy";
 import { cityVerticalDescription } from "./city-vertical-meta";
 
 const CLES = Object.keys(FR_VILLES);
@@ -323,5 +323,64 @@ describe("fr-city-copy: die Meta-Description der Nebenansichten", () => {
     const nachher = cityVerticalDescription("tomorrow", "fr", ANNECY, BASE);
     expect(vorher).toBeTruthy();
     expect(nachher).not.toContain("Haute-Savoie");
+  });
+});
+
+describe("fr-city-copy: die FAQ", () => {
+  it("antwortet nur fuer franzoesische Orte auf Franzoesisch", () => {
+    expect(frCityFaq("fr", { countryCode: "FR", name: "Lyon", slug: "lyon" }).length).toBeGreaterThan(0);
+    for (const lang of ["en", "de", "es", "it"]) {
+      expect(frCityFaq(lang, { countryCode: "FR", name: "Lyon", slug: "lyon" })).toEqual([]);
+    }
+    for (const cc of ["BE", "CH", "DE", "CA", "MA"]) {
+      expect(frCityFaq("fr", { countryCode: cc, name: "Valence", slug: "valence" })).toEqual([]);
+    }
+    expect(frCityFaq("fr", { countryCode: "FR", name: "Saint-Denis", slug: "saint-denis", shadowed: true })).toEqual([]);
+  });
+
+  it("stellt die Windfrage nur dort, wo es einen benannten Wind gibt", () => {
+    const schlecht: string[] = [];
+    for (const [cle, f] of Object.entries(FR_VILLES)) {
+      const [cc, slug] = cle.split("/");
+      const faq = frCityFaq("fr", { countryCode: cc.toUpperCase(), name: slug, slug });
+      const erwartet = f.vent ? 2 : 1;
+      if (faq.length !== erwartet) schlecht.push(`${cle}: ${faq.length} Fragen statt ${erwartet}`);
+      if (!f.vent && faq.some((x) => /vent souffle/.test(x.q))) schlecht.push(`${cle}: Windfrage ohne Wind`);
+    }
+    expect(schlecht.slice(0, 15).join("\n")).toBe("");
+  });
+
+  it("schreibt vollstaendige, franzoesisch gesetzte Antworten", () => {
+    const schlecht: string[] = [];
+    for (const cle of CLES) {
+      const [cc, slug] = cle.split("/");
+      for (const { q, a } of frCityFaq("fr", { countryCode: cc.toUpperCase(), name: slug, slug }, "Testville")) {
+        // Franzoesische Typografie: geschuetztes Leerzeichen vor dem Fragezeichen.
+        if (/ \?$/.test(q)) schlecht.push(`${cle}: blankes Leerzeichen vor dem Fragezeichen`);
+        if (!q.endsWith("?")) schlecht.push(`${cle}: Frage ohne Fragezeichen`);
+        if (/ [:;!]/.test(a)) schlecht.push(`${cle}: blankes Leerzeichen vor Satzzeichen in der Antwort`);
+        if (!q.includes("Testville")) schlecht.push(`${cle}: Ortsname fehlt in der Frage`);
+        if (a.length < 140) schlecht.push(`${cle}: Antwort nur ${a.length} Zeichen`);
+        if (/\{\w+\}/.test(a) || /\{\w+\}/.test(q)) schlecht.push(`${cle}: offene Fuge`);
+      }
+    }
+    expect(schlecht.slice(0, 15).join("\n")).toBe("");
+  });
+
+  it("gibt keinen zwei Gemeinden dieselbe Antwort, mit MASKIERTEM Ortsnamen", () => {
+    // Die Maske ist der Punkt. Ohne sie misst dieser Test nur, dass zwei Staedte verschieden
+    // heissen — und eine Antwort, die sich allein im eingesetzten Namen unterscheidet, ist
+    // genau die Vorlagenhaftigkeit, gegen die der ganze Faktenapparat geschrieben ist.
+    const gesehen = new Map<string, string>();
+    const doppelt: string[] = [];
+    for (const cle of CLES) {
+      const [cc, slug] = cle.split("/");
+      for (const { a } of frCityFaq("fr", { countryCode: cc.toUpperCase(), name: slug, slug }, "X")) {
+        const vorher = gesehen.get(a);
+        if (vorher) doppelt.push(`${cle} wiederholt ${vorher}`);
+        else gesehen.set(a, cle);
+      }
+    }
+    expect(doppelt.slice(0, 10).join(String.fromCharCode(10)), `${doppelt.length} gleiche Antworten`).toBe("");
   });
 });
