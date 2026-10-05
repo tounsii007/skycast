@@ -417,7 +417,7 @@ describe("US place facts", () => {
     // shipped pool carries only Peoria, Arizona, and which city the slug resolves to is
     // unverified. One known exception, named, rather than a tolerance of "a few".
     expect(uncovered, "a profiled US place with no facts").toEqual(["peoria"]);
-    expect(facts.size, "the facts table shrank").toBeGreaterThanOrEqual(293);
+    expect(facts.size, "the facts table shrank").toBeGreaterThanOrEqual(343);
   });
 
   it("carries a real state, and only one of the fifty-one", () => {
