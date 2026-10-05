@@ -21,7 +21,7 @@ import { hasForecastData } from "@/lib/seo/data-quality";
 import { windowVariantDescription } from "@/lib/seo/city-vertical-meta";
 import { cityDescOverride } from "@/lib/seo/city-desc-overrides";
 import { deCityProfile, deCityTitle } from "@/lib/seo/de-city-copy";
-import { frCityTitle } from "@/lib/seo/fr-city-copy";
+import { frCityCopy, frCityTitle } from "@/lib/seo/fr-city-copy";
 import { composeMetaDesc, fitMetaDesc } from "@/lib/seo/meta-description";
 
 // Split a trailing time-variant (tomorrow/weekend/14-days/hourly) off the slug.
@@ -97,7 +97,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       // Handgeschriebenes Portraet zuerst, danach das aus den Ortsfakten gebaute. Ohne das
       // zweite bekaemen die deutschen Staedte ohne Portraet als Beschreibung die auf 160
       // Zeichen gekappte Vorlage - ein Satzfragment. Siehe lib/seo/de-city-copy.
-      : composeMetaDesc(cityDescOverride(r.city, lang, cityLoc) ?? deCityProfile(lang, r.city), t.metaDesc(cityLoc, country));
+      // Et le troisième étage pour les communes françaises : sans lui, les 94 communes de
+      // fr-city-facts qui n'ont pas de portrait écrit à la main entraient dans la SERP avec la
+      // même modèle coupé à 160 caractères, exactement comme les villes allemandes avant
+      // deCityProfile. C'est la même chaîne que CityWeather pose dans le corps de la page, donc
+      // le snippet et le premier paragraphe disent la même chose. Voir lib/seo/fr-city-copy.
+      : composeMetaDesc(
+          cityDescOverride(r.city, lang, cityLoc) ?? deCityProfile(lang, r.city) ?? frCityCopy("weather", lang, r.city),
+          t.metaDesc(cityLoc, country),
+        );
     // VERIFIED canonical — same rule as the (en) twin (lib/seo/city-canonical).
     const path = await canonicalCityPath(r.city, segs);
     const canonical = `${SITE_URL}/${lang}${path}${variant ? `/${variant}` : ""}`;
