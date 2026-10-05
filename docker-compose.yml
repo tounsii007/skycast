@@ -244,7 +244,9 @@ services:
       REDIS_URL: redis://:${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}@redis:6379
       # Headroom for SSR/ISR rendering. The former ~2.3 GB in-memory place set is gone (all place
       # data now lives in the Java api), so this is comfortable headroom, not a hard requirement.
-      NODE_OPTIONS: --max-old-space-size=2048
+      # The DNS/connect flags pin api traffic to IPv4 — docker-compose.override.yml (frontend) carries
+      # the measurement; they belong here too so a run WITHOUT the override is not silently exposed.
+      NODE_OPTIONS: --max-old-space-size=2048 --dns-result-order=ipv4first --no-network-family-autoselection
       # SOLE data tier = the Java backend. Server-side, ALL weather-provider access routes through
       # its keyless passthrough (/api/v1/om/*, /ext/*) and ALL place/SEO/app-state/telemetry through
       # /api/v1/* — the Next server never calls Open-Meteo/MET or Postgres directly. No fallback.
@@ -286,7 +288,12 @@ services:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/robots.txt').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 10s
       timeout: 5s
-      start_period: 20s
+      # 20s → 60s (05.10.2026). 20 s is enough for a cold start on an IDLE box; it is not enough on a
+      # loaded, swapping one — and that is exactly when a replica is restarted. A fresh container was
+      # therefore reported unhealthy WHILE still booting, the host monitor restarted it again, and the
+      # loop sustained itself: 132 restarts on 05.10. up to 07:30. The probe still catches a wedged
+      # process within 30 s of a container being up; it just no longer calls a booting one broken.
+      start_period: 60s
       retries: 3
     environment:
       NODE_ENV: production
@@ -297,7 +304,9 @@ services:
       REDIS_URL: redis://:${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}@redis:6379
       # Headroom for SSR/ISR rendering. No in-memory place set any more (all place data is in the
       # Java api), so this is comfortable headroom, not a hard requirement.
-      NODE_OPTIONS: --max-old-space-size=2048
+      # The DNS/connect flags pin api traffic to IPv4 — docker-compose.override.yml (frontend) carries
+      # the measurement; they belong here too so a run WITHOUT the override is not silently exposed.
+      NODE_OPTIONS: --max-old-space-size=2048 --dns-result-order=ipv4first --no-network-family-autoselection
       # SOLE data tier = the Java backend (edge network, service name `api`). The DB-less frontend
       # proxies weather (/om/*, /ext/*) AND place/SEO/app-state data (/api/v1/*) through Java, so it
       # needs no Postgres of its own. Reached over the edge network via the compose DNS name.

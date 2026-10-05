@@ -133,7 +133,18 @@ services:
     # 500s in 21:50–21:54 (20.09.). Heap profiling belongs on a staging box with headroom, not
     # here. The recycle cron still prunes logs/heap, so stale files do not accumulate.
     environment:
-      NODE_OPTIONS: --max-old-space-size=1600
+      # --dns-result-order / --no-network-family-autoselection (05.10.2026): REACH THE API OVER IPv4.
+      # The edge network carries IPv6 too (fd4a:7e2b:1c3d::/64, for the proxy's visitor-IP fix), and
+      # Node 20+ connects with Happy Eyeballs — it RACES both families, so the DNS order alone
+      # decides nothing: measured on the live api, 25 of 223 SSR connections sat on IPv6. Those were
+      # the ones the api's per-IP limiter capped at 60/min for the whole tier (it could not tell a
+      # ULA from a public address), which is what produced 190.125 × 429 on /places/resolve in 48 h,
+      # an HTTP 500 per indexed city page, and 132 forced replica restarts on 05.10. alone.
+      #
+      # The api-side fix (ClientIpResolver#isInternal) is the real one and makes the family
+      # irrelevant. This pair stays because it costs nothing and removes the race itself: one family,
+      # one address, no 250 ms attempt window per connection.
+      NODE_OPTIONS: --max-old-space-size=1600 --dns-result-order=ipv4first --no-network-family-autoselection
     deploy:
       replicas: ${WEATHERVIO_FRONTEND_REPLICAS:-2}
       resources:
@@ -152,7 +163,8 @@ services:
         reservations: { memory: 320M }
   backend:
     environment:
-      NODE_OPTIONS: --max-old-space-size=768
+      # IPv4 to the api — see the frontend's NODE_OPTIONS above for why.
+      NODE_OPTIONS: --max-old-space-size=768 --dns-result-order=ipv4first --no-network-family-autoselection
     deploy:
       resources:
         # 640→768M + heap 512→640 (2026-08-06): backend ran at ~82% of 640M. Modest bump into the
@@ -167,7 +179,8 @@ services:
         reservations: { memory: 224M }
   wetter-getter:
     environment:
-      NODE_OPTIONS: --max-old-space-size=640
+      # IPv4 to the api — see the frontend's NODE_OPTIONS above for why.
+      NODE_OPTIONS: --max-old-space-size=640 --dns-result-order=ipv4first --no-network-family-autoselection
     deploy:
       replicas: ${WETTER_GETTER_REPLICAS:-2}
       resources:
@@ -200,7 +213,8 @@ services:
     environment:
       # Heap 192→128: measured peak RSS is 151M for the WHOLE container, so a 192M heap ceiling was
       # never reachable inside a 256M cgroup anyway.
-      NODE_OPTIONS: --max-old-space-size=128
+      # IPv4 to the api — see the frontend's NODE_OPTIONS above for why.
+      NODE_OPTIONS: --max-old-space-size=128 --dns-result-order=ipv4first --no-network-family-autoselection
     deploy:
       resources:
         # 256→192M (2026-08-19): memory.peak 151M across a full sweep (2,331 URLs incl. the 328
