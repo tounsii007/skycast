@@ -169,6 +169,40 @@ printf '%s\n' "$fe" | grep -q '/tmp/skycast-health' \
   || fail "frontend hat keine tmpfs-Ablage fuer den Herzschlag"
 pass "frontend ruft die Sonde als Skript auf"
 
+# Praesenzpruefung + eigener Rueckfallweg IM Compose-Kommando. Grund: diese Datei und das Image
+# koennen auseinanderlaufen, und der dokumentierte Rollback macht das absichtlich (altes Image
+# unter neue Compose-Datei). Fehlt das Skript, waere `sh` 127 — krank, in Dauerschleife, ohne
+# dass ein Neustart eine fehlende Datei heilen koennte.
+printf '%s\n' "$fe" | grep -q 'if \[ -f /app/scripts/health-probe.sh \]' \
+  || fail "frontend-healthcheck prueft nicht, ob das Skript im Image liegt"
+printf '%s\n' "$fe" | grep -q 'wget -q -T' \
+  || fail "frontend-healthcheck hat keinen eigenen Rueckfallweg fuer ein Image ohne Skript"
+pass "frontend-healthcheck ueberlebt ein Image ohne die Sonde"
+
+# Und den else-Zweig WIRKLICH ausfuehren: ihn betritt sonst nie jemand, und dann faellt erst im
+# Rollback auf, dass er nicht laeuft. Das Kommando wird aus der Compose-Datei GELESEN, nicht
+# nachgebaut; nur die beiden Pfade werden auf die Testablage umgebogen.
+cmd="$(printf '%s\n' "$fe" | awk '/if \[ -f \/app/,/fi$/' | tr '\n' ' ')"
+[ -n "$cmd" ] || fail "Compose-Kommando nicht aus der Datei lesbar"
+probe_cmd() { # $1 = Pfad, den die Praesenzpruefung sehen soll
+  printf '%s' "$cmd" \
+    | sed -e "s|/app/scripts/health-probe.sh|$1|g" -e "s|wget |$WORK/wget |g" -e 's|\$\$|$|g'
+}
+reset
+age_beat 5
+set +e
+PATH="$WORK/bin:$PATH" STUB_DIR="$WORK" HEALTH_BEAT_FILE="$BEAT" PORT=3000 \
+  sh -c "$(probe_cmd "$PROBE")" >/dev/null 2>&1
+rc_da=$?
+PATH="$WORK/bin:$PATH" STUB_DIR="$WORK" PORT=3000 \
+  sh -c "$(probe_cmd "$WORK/gibt-es-nicht.sh")" >/dev/null 2>&1
+rc_weg=$?
+set -e
+[ "$rc_da" -eq 0 ] || fail "Compose-Kommando scheitert, obwohl Skript da und Schlag frisch ist"
+[ "$rc_weg" -ne 127 ] || fail "fehlendes Skript schlaegt als 127 durch — genau der Rollback-Fall"
+[ "$rc_weg" -eq 0 ] || fail "Rueckfallweg bei fehlendem Skript liefert $rc_weg statt 0"
+pass "Compose-Kommando: beide Zweige laufen, auch der ohne Skript"
+
 be="$(service_block backend)"
 [ -n "$be" ] || fail "backend-Block in docker-compose.yml nicht gefunden"
 printf '%s\n' "$be" | grep -qE '^    healthcheck:' \

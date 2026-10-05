@@ -320,7 +320,19 @@ services:
     # SECURITY: recovery is delegated to the deployment orchestrator/host monitor; no container
     # receives Docker's root-equivalent control socket merely to restart another container.
     healthcheck:
-      test: ["CMD", "sh", "/app/scripts/health-probe.sh"]
+      # Die Praesenzpruefung ist NICHT Zierde. Diese Compose-Datei und das Image koennen
+      # auseinanderlaufen, und der dokumentierte Rollback tut das absichtlich:
+      # `docker tag skycast-app:prev skycast-app:latest && bash deploy/rolling-frontend.sh`
+      # (vps-update.sh, letzte Zeile) setzt ein ALTES Image unter eine NEUE Compose-Datei. Fehlt
+      # das Skript dort, beendet sich `sh` mit 127, Docker liest das als krank, und der
+      # Host-Waechter startet in Dauerschleife neu, was eine fehlende Datei nicht heilt. Also:
+      # Skript da -> Skript; Skript weg -> dieselbe Frage direkt per busybox wget. `$$` haelt die
+      # Ersetzung im Container, damit nicht die Host-Umgebung PORT bestimmt.
+      test:
+        - CMD-SHELL
+        - >-
+          if [ -f /app/scripts/health-probe.sh ]; then sh /app/scripts/health-probe.sh;
+          else wget -q -T 8 -O /dev/null "http://127.0.0.1:$${PORT:-3000}/api/healthz"; fi
       # 10 s Zeitlimit statt 25 s: der haeufige Weg kostet eine busybox, der seltene einen
       # wget-Start (~1 ms) plus bis zu 8 s Wartezeit auf die Antwort. retries 3 -> 2 und das
       # engere Alterslimit holen die Erkennungszeit zurueck, die v1.37.45 bezahlen musste:
