@@ -46,6 +46,7 @@ import {
   estPageFrFr,
 } from "./fr-city-facts";
 import { FR_CITY_VIEWS, FR_CITY_GABARITS, frCityCopy, frCityTitle, frGabarit } from "./fr-city-copy";
+import { cityVerticalDescription } from "./city-vertical-meta";
 
 const CLES = Object.keys(FR_VILLES);
 
@@ -288,5 +289,39 @@ describe("fr-city-copy: der Titel", () => {
     // Und kurz genug, dass clampTitle einer Gemeinde mit langem Namen den Schwanz nimmt und
     // nicht den Kopf: der Schnittpunkt liegt HINTER « demain ».
     expect(t.indexOf("demain")).toBeLessThan(t.indexOf("—"));
+  });
+});
+
+describe("fr-city-copy: die Meta-Description der Nebenansichten", () => {
+  // cityVerticalDescription ist der EINZIGE Flaschenhals fuer die Beschreibungen aller
+  // Nebenansichten, (en)- wie (intl)-Routen. Ein Einbau deckt siebzehn Ansichten ab — und
+  // genau deshalb muss der Waechter hier das Tor pruefen und nicht nur den Text.
+  const ANNECY = { name: "Annecy", lat: 45.9, countryCode: "FR", slug: "annecy" };
+  const BERLIN = { name: "Berlin", lat: 52.5, countryCode: "DE" };
+  const BASE = "Base.";
+
+  it("fuehrt auf Franzoesisch mit dem franzoesischen Absatz", () => {
+    const d = cityVerticalDescription("air", "fr", ANNECY, BASE);
+    expect(d).toContain("Haute-Savoie");
+    expect(d).toContain("ATMO");
+    expect(d).toContain(BASE);
+  });
+
+  it("laesst jede andere Sprache und jedes andere Land unveraendert", () => {
+    // Derselbe Ort auf Deutsch: der alte Breitengrad-Absatz, kein Departement.
+    const de = cityVerticalDescription("air", "de", ANNECY, BASE);
+    expect(de).not.toContain("Haute-Savoie");
+    expect(de).not.toContain("ATMO");
+    // Und ein auslaendischer Ort auf Franzoesisch: ebenfalls unveraendert.
+    expect(cityVerticalDescription("air", "fr", BERLIN, BASE)).not.toContain("ATMO");
+  });
+
+  it("laesst die Ansichten ohne franzoesisches Gabarit unangetastet", () => {
+    // tomorrow und weekend laufen ueber windowVariantDescription und haben keinen
+    // Gemeinde-Gabarit; die Beschreibung muss dort bleiben, was sie war.
+    const vorher = cityVerticalDescription("tomorrow", "de", ANNECY, BASE);
+    const nachher = cityVerticalDescription("tomorrow", "fr", ANNECY, BASE);
+    expect(vorher).toBeTruthy();
+    expect(nachher).not.toContain("Haute-Savoie");
   });
 });

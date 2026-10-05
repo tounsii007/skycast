@@ -515,7 +515,13 @@ describe("Lead der Nebenansichts-Beschreibungen", () => {
   it("ist am gemeinsamen Bauort eingehängt, vor dem sonnengeometrischen Absatz", () => {
     const src = readFileSync(join(__dirname, "city-vertical-meta.ts"), "utf8");
     expect(src, "deVerticalLead nicht aufgerufen").toContain("deVerticalLead(");
-    expect(src, "Rangfolge vertauscht").toMatch(/deVerticalLead\([^)]*\)\s*\?\?\s*cityVerticalContext\(/);
+    // Die Absicht ist die Rangfolge: der deutsche Lead VOR dem sonnengeometrischen Absatz.
+    // Zwischen beiden duerfen weitere LAENDERTORE stehen - seit dem 05.10.2026 haengt dort
+    // auch das franzoesische (frCityCopy, lib/seo/fr-city-copy), und die Tore schliessen
+    // einander per Konstruktion aus, weil jedes SEINE Sprache UND sein Land verlangt. Die
+    // urspruengliche Regex verlangte die beiden Aufrufe unmittelbar nebeneinander und waere
+    // an jedem weiteren Tor rot geworden, ohne dass die Rangfolge verletzt waere.
+    expect(src, "Rangfolge vertauscht").toMatch(/deVerticalLead\([^)]*\)[\s\S]{0,200}?\?\?\s*cityVerticalContext\(/);
   });
 });
 

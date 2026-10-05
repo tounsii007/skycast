@@ -19,6 +19,23 @@ import { cityVerticalContext, type ContextView } from "./city-vertical-context";
 import { composeMetaDesc } from "./meta-description";
 import { deVerticalLead } from "./de-city-copy";
 import type { PageLang } from "./i18n-seo";
+import { frCityCopy, type FrCityView } from "./fr-city-copy";
+
+/** ContextView → FrCityView, pour les vues où les deux familles se recouvrent.
+ *
+ *  POURQUOI ICI ET PAS AU SITE D'APPEL : `cityVerticalDescription` est l'unique goulot par
+ *  lequel passent les descriptions de TOUTES les vues secondaires, les routes (en) comme les
+ *  routes (intl). Un seul branchement couvre les dix-sept vues d'un coup, et aucune des
+ *  dix-sept pages n'a besoin d'être touchée.
+ *
+ *  Les vues absentes de la table — tomorrow, weekend, ski, beach, surf, faq — n'ont pas de
+ *  gabarit français de commune, et la description y reste exactement ce qu'elle était. */
+const VUE_FR: Partial<Record<ContextView, FrCityView>> = {
+  air: "air", uv: "uv", solar: "solar", wind: "wind", farming: "farming", heat: "heat",
+  fire: "fire", rain: "nowcast", mountain: "mountain", soaring: "soaring",
+  confidence: "confidence", besttime: "besttime", flood: "flood", longrange: "longrange",
+  outdoor: "outdoor",
+};
 
 /** `base` is the vertical's existing metaDesc template, already interpolated and localized.
  *  `place` is the SAME object the body passes to cityVerticalContext, so the sentence a searcher
@@ -26,14 +43,33 @@ import type { PageLang } from "./i18n-seo";
 export function cityVerticalDescription(
   view: ContextView,
   lang: PageLang,
-  place: { name: string; lat: number; countryCode?: string; slug?: string },
+  place: { name: string; lat: number; countryCode?: string; slug?: string; shadowed?: boolean },
   base: string,
 ): string {
   // Deutsche Orte auf der deutschen Fassung bekommen ihren eigenen Absatz als Lead. Der
   // sonnengeometrische beginnt mit dem Breitengrad, und das ist der Satz, den composeMetaDesc
   // behaelt - auf Deutsch stand damit vor jeder Nebenansicht "Berlin liegt bei 52,5 Grad Nord".
   // Siehe lib/seo/de-city-copy (deVerticalLead). Faellt er aus, bleibt alles wie bisher.
-  return composeMetaDesc(deVerticalLead(view, lang, place) ?? cityVerticalContext(view, lang, place), base);
+  //
+  // ET LA FRANCE, EN FRANÇAIS, pour exactement la même raison : le paragraphe solaire est tiré
+  // de la LATITUDE SEULE, donc deux villes du même parallèle entrent dans la SERP avec la même
+  // phrase à deux chiffres près, et aucun des mots qu'un lecteur français tape. Là où la commune
+  // a une fiche (lib/seo/fr-city-facts), c'est le paragraphe français qui mène : département,
+  // type de climat Météo-France, vent régional nommé, et le mot propre à la vue (indice ATMO,
+  // radar de pluie, normales de saison…). C'est AUSSI un paragraphe de la page, posé par
+  // ViewProse, donc la règle de composeMetaDesc tient : ce que le chercheur lit dans la SERP est
+  // sur la page.
+  //
+  // Les deux portes s'excluent par construction — chacune exige SA langue ET son pays — et la
+  // description reste exactement ce qu'elle était partout ailleurs.
+  const vueFr = VUE_FR[view];
+  const fr = vueFr
+    ? frCityCopy(vueFr, lang, { name: place.name, countryCode: place.countryCode, slug: place.slug, shadowed: place.shadowed })
+    : undefined;
+  return composeMetaDesc(
+    deVerticalLead(view, lang, place) ?? fr ?? cityVerticalContext(view, lang, place),
+    base,
+  );
 }
 
 /**
