@@ -286,8 +286,32 @@ services:
     # receives Docker's root-equivalent control socket merely to restart another container.
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/robots.txt').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
-      interval: 10s
-      timeout: 5s
+      # 10s → 30s und 5s → 25s (05.10.2026, zweite Haelfte desselben Befundes).
+      #
+      # `start_period: 60s` darunter deckt den START. Es deckt NICHT den laufenden Betrieb, und dort
+      # lag der Rest des Problems. GEMESSEN im Ausfall, dreimal hintereinander in einem Container,
+      # der die Seite gleichzeitig mit 200 in 0,2 s bediente:
+      #
+      #   dasselbe Probe-Kommando von Hand: 37,5 s / 29,5 s / 7,1 s — und jedes Mal `status 200`
+      #
+      # Nicht die Anwendung ist langsam, sondern das STARTEN DES PROZESSES. Der Host hatte 3,8 GB
+      # im Swap und 369 MB frei; die node-Binaerdatei muss dafuer erst eingelesen werden. Ein
+      # Healthcheck, der je Pruefung einen neuen Node startet, misst auf einer auslagernden
+      # Maschine die Speicherlage, nicht die Gesundheit. Dieselbe Falle hat am 28.08. die 52
+      # Zombies am api erzeugt (siehe dessen tini-Kommentar) — dort wurde der Prozessstart als
+      # Ursache schon benannt, nur nicht hier gezogen.
+      #
+      # Die Folge war die gefaehrlichste Sorte Fehlalarm: ein gesunder Container wurde als kaputt
+      # gemeldet, der Host-Waechter startete ihn neu, der frische Node musste wieder aus dem Swap
+      # kommen — und hielt die Seite unten, waehrend sie bedienen konnte.
+      #
+      # 30 s Abstand statt 10 s senkt ausserdem die Last, die die Pruefung selbst erzeugt: zwei
+      # Replicas x 6 Prozessstarts je Minute waren auf dieser Maschine kein Messrauschen.
+      # Ein wirklich festsitzender Prozess faellt mit retries=3 nach ~105 s auf statt nach ~45 s.
+      # Das ist der Preis, und er ist richtig herum: ein falscher Neustart kostet mehr als eine
+      # Minute spaetere Erkennung.
+      interval: 30s
+      timeout: 25s
       # 20s → 60s (05.10.2026). 20 s is enough for a cold start on an IDLE box; it is not enough on a
       # loaded, swapping one — and that is exactly when a replica is restarted. A fresh container was
       # therefore reported unhealthy WHILE still booting, the host monitor restarted it again, and the
