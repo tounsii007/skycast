@@ -753,7 +753,7 @@ describe("deutsche Ortsfakten", () => {
       // Präposition braucht („über der Spree“ fiel beim Einbau von Bautzen durch),
       // trägt sie hier nach. Verboten bleibt, was mit Artikel oder Verb beginnt und damit
       // hinter „{name} liegt …“ nicht mehr trägt.
-      if (!/^(an|am|im|in|auf|über|unter|bei|zwischen|vor|dort|hoch|mitten|beiderseits|nahe|unmittelbar|rund|nördlich|südlich|östlich|westlich|oberhalb|unterhalb)\b/.test(f.lage)) {
+      if (!/^(an|am|im|in|auf|über|unter|bei|zwischen|vor|dort|hoch|mitten|beiderseits|nahe|unmittelbar|rund|nördlich|südlich|östlich|westlich|nordöstlich|nordwestlich|südöstlich|südwestlich|oberhalb|unterhalb)\b/.test(f.lage)) {
         schlecht.push(`${slug}.lage: beginnt weder mit Präposition noch mit Ortsadverb`);
       }
     }
