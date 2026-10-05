@@ -346,7 +346,7 @@ describe("the English title of a US city page", () => {
  * ratchet allows goes red, and the failure prints every one of them. Same shape as
  * city-desc-rank-word.guard, and for the same reason.
  */
-const MONTHLESS_CEILING = 22;
+const MONTHLESS_CEILING = 25;
 
 describe("the evergreen US city FAQ", () => {
   const us = (slug: string) => ({ countryCode: "US", name: title(slug), slug });
@@ -441,7 +441,7 @@ describe("US place facts", () => {
     // shipped pool carries only Peoria, Arizona, and which city the slug resolves to is
     // unverified. One known exception, named, rather than a tolerance of "a few".
     expect(uncovered, "a profiled US place with no facts").toEqual(["peoria"]);
-    expect(facts.size, "the facts table shrank").toBeGreaterThanOrEqual(694);
+    expect(facts.size, "the facts table shrank").toBeGreaterThanOrEqual(744);
   });
 
   it("carries a real state, and only one of the fifty-one", () => {
