@@ -33,6 +33,8 @@
 // Gemeinde auftritt, die gerade auf dieses Gabarit gehasht wird, wäre sonst eine Frage des
 // Zufalls statt eine Frage des Wächters.
 import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { slugify } from "@/lib/slug";
 import { OUTLOOK_CITIES } from "@/lib/outlook-cities";
 import {
@@ -110,6 +112,24 @@ describe("fr-city-copy: die Faktentabelle", () => {
     }
     expect(schlecht).toEqual([]);
     expect(CLES.length, "die Tabelle ist leer — die Sonde misst sich selbst").toBeGreaterThan(100);
+  });
+
+  it("hat keinen Schluessel, den der Quelltext anders zaehlt als die Laufzeit", () => {
+    // DER BEFUND (06.10.2026): beim Nachtragen von Saint-Leu stand ein GESCHUETZTES
+    // Leerzeichen vor dem Doppelpunkt des Schluessels — `"fr/saint-leu" :` statt `":`.
+    // TypeScript nimmt U+00A0 als Whitespace hin, also schwieg der Compiler, und alle 10.782
+    // Tests blieben gruen. Unsichtbar wurde die Zeile nur fuer die WERKZEUGE: der
+    // Schluessel-Regex, mit dem die Charge ihren Arbeitsvorrat gegen die Sitemap abgleicht,
+    // traf sie nicht mehr, und der Ort galt weiter als offen.
+    //
+    // Das geschuetzte Leerzeichen gehoert in franzoesische PROSA (vor : ; ? !) und nie in die
+    // Syntax. Dieser Vergleich sieht jede weitere Stelle dieser Art, ohne sie aufzaehlen zu
+    // muessen: was die Datei als Schluessel schreibt, muss die Laufzeit auch als Schluessel
+    // kennen.
+    const quelle = readFileSync(join(__dirname, "fr-city-facts.ts"), "utf8");
+    const imText = quelle.match(/"(?:fr|re|mq|gp|gf|yt)\/[a-z0-9-]+":/g)?.length ?? 0;
+    expect(imText, "Quelltext und Laufzeit zaehlen verschieden viele Schluessel")
+      .toBe(Object.keys(FR_VILLES).length);
   });
 
   it("gibt jeder Zeile ein Departement und eine Region, die die Artikeltabellen kennen", () => {
