@@ -20,7 +20,7 @@ import { localizedCity, localizedCountry, localizedRegion } from "@/lib/place-i1
 import { hasForecastData } from "@/lib/seo/data-quality";
 import { windowVariantDescription } from "@/lib/seo/city-vertical-meta";
 import { cityDescOverride } from "@/lib/seo/city-desc-overrides";
-import { deCityTitle } from "@/lib/seo/de-city-copy";
+import { deCityProfile, deCityTitle } from "@/lib/seo/de-city-copy";
 import { frCityTitle } from "@/lib/seo/fr-city-copy";
 import { composeMetaDesc, fitMetaDesc } from "@/lib/seo/meta-description";
 
@@ -94,7 +94,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const description = variant
       ? windowVariantDescription(variant, lang, r.city, vs!.metaDesc[variant](cityLoc, country))
       // Base page: lead with the hand-written profile where one exists (same rule as the (en) twin).
-      : composeMetaDesc(cityDescOverride(r.city, lang, cityLoc), t.metaDesc(cityLoc, country));
+      // Handgeschriebenes Portraet zuerst, danach das aus den Ortsfakten gebaute. Ohne das
+      // zweite bekaemen die deutschen Staedte ohne Portraet als Beschreibung die auf 160
+      // Zeichen gekappte Vorlage - ein Satzfragment. Siehe lib/seo/de-city-copy.
+      : composeMetaDesc(cityDescOverride(r.city, lang, cityLoc) ?? deCityProfile(lang, r.city), t.metaDesc(cityLoc, country));
     // VERIFIED canonical — same rule as the (en) twin (lib/seo/city-canonical).
     const path = await canonicalCityPath(r.city, segs);
     const canonical = `${SITE_URL}/${lang}${path}${variant ? `/${variant}` : ""}`;

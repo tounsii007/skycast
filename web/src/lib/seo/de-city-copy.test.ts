@@ -10,7 +10,7 @@
 // Ansichten, die am Ende denselben Absatz liefern. Beides macht aus einer Maßnahme gegen
 // Near-Duplicate-Inhalte ihr Gegenteil.
 import { describe, it, expect } from "vitest";
-import { deCityCopy, deCityTitle, DE_CITY_VIEWS, DE_CITY_VORLAGEN, type DeCityView } from "./de-city-copy";
+import { deCityCopy, deCityProfile, deCityTitle, deVerticalLead, DE_CITY_VIEWS, DE_CITY_VORLAGEN, type DeCityView } from "./de-city-copy";
 import { clampTitle, titleWidth, TITLE_BUDGET, TITLE_SUFFIX_WIDTH } from "./title-clamp";
 import { DE_STADT_FAKTEN, DE_BUNDESLAENDER, deStadtFakten } from "./de-city-facts";
 import { CITY_DESC_OVERRIDE_KEYS, cityDescOverride } from "./city-desc-overrides";
@@ -34,12 +34,14 @@ const ortVon = (slug: string) => ({ countryCode: "DE", name: "Musterstadt", slug
  *  Quelle: Google-Autovervollständigung und „Wird auch oft gesucht“ für deutsche Städte,
  *  gemessen am 05.10.2026. */
 const PRODUKTWORT: Record<DeCityView, string[]> = {
+  tomorrow: ["Wetter morgen", "für morgen", "stündlich"],
+  weekend: ["Wochenende", "Samstag", "Sonntag"],
   nowcast: ["Regenradar", "Niederschlagsradar"],
-  pollen: ["Pollenflug", "Pollenbelastung", "Allergiker"],
+  pollen: ["Pollenflug", "Pollenbelastung", "Heuschnupfen"],
   air: ["Luftqualität", "Feinstaub", "Luftqualitätsindex"],
   uv: ["UV-Index", "UV-Strahlung", "Sonnenschutz"],
-  climate: ["Klimatabelle", "Klimawerte", "Klimadaten", "Monatsmittel"],
-  history: ["Wetterrückblick", "Archivwerte", "Messwerte"],
+  climate: ["Klimatabelle", "Klimadiagramm", "Klimawerte", "Klimadaten"],
+  history: ["Wetterrückblick", "Wetterarchiv", "Messwerte"],
   longrange: ["Langfristtrend", "30-Tage-Trend", "Monatstrend"],
   besttime: ["beste Reisezeit", "Reiseplanung", "am besten reist"],
   heat: ["Hitzebelastung", "gefühlte Temperatur", "Hitze", "Tropennächte"],
@@ -292,11 +294,27 @@ describe("deutscher Zusatzabsatz – der Text", () => {
     // bereits das handgeschriebene Stadtporträt (city-desc-overrides), und jeder deutsche Ort
     // mit Fakten hat auch eines – der Test „deckt sich Schlüssel für Schlüssel“ oben sichert
     // genau das zu. Ein zweiter Ortsabsatz wäre dort eine Dopplung, keine Ergänzung.
+    // DER BLINDE FLECK DIESER SONDE, und er ist beim Einhängen der Zeitfenster aufgefallen:
+    // sie liest WÖRTLICHE Aufrufe. `deCityCopy(variant, lang, city)` in CityWeather übergibt
+    // eine Variable, und die Sonde meldete „tomorrow, weekend" als nie aufgerufen, obwohl
+    // genau sie dort bedient werden. Ein Regex kann nicht wissen, was in `variant` steht –
+    // also prüft die zweite Hälfte unten die UMGEBENDE Bedingung, die es festlegt. Wer eine
+    // dritte Variante über eine Variable anschließt, muss sie hier eintragen; das ist der
+    // Preis dafür, dass die Sonde überhaupt an der Wirklichkeit misst statt an einer Liste.
     const dir = join(__dirname, "..", "..", "components", "seo");
     const aufgerufen = new Set<string>();
     for (const datei of readdirSync(dir).filter((f) => f.endsWith(".tsx"))) {
       const src = readFileSync(join(dir, datei), "utf8");
       for (const m of src.matchAll(/deCityCopy\(\s*"([a-z]+)"/g)) aufgerufen.add(m[1]);
+      // Über eine Variable: NUR die Werte zählen, die in der Bedingung UNMITTELBAR VOR dem
+      // Aufruf stehen. Die erste Fassung las alle `variant === "…"` der ganzen Datei und
+      // sammelte damit „hourly" ein – eine Zeitvariante, die an ganz anderer Stelle geprüft
+      // wird und keine Vorlage hat. Der Test meldete daraufhin „Aufruf ohne Vorlage", und
+      // auch das war ein Befund über die Sonde, nicht über den Code.
+      for (const m of src.matchAll(/deCityCopy\(\s*variant\s*,/g)) {
+        const bedingung = src.slice(Math.max(0, m.index! - 220), m.index!);
+        for (const v of bedingung.matchAll(/variant === "([a-z]+)"/g)) aufgerufen.add(v[1]);
+      }
     }
     expect(aufgerufen.size, "kein einziger Aufruf gefunden – die Sonde misst sich selbst").toBeGreaterThan(10);
     const nieAufgerufen = DE_CITY_VIEWS.filter((v) => !aufgerufen.has(v));
@@ -335,6 +353,12 @@ describe("deutscher Zusatzabsatz – der Text", () => {
 // dieselbe Messung für die übrigen 33 Sprachen und für die Nicht-DE-Orte noch aussteht, ist ein
 // offener Befund und keine Zusicherung dieses Tests.
 describe("Snippet-Lead der deutschen Stadtseiten", () => {
+  // NUR die Staedte MIT Portraet. Ohne eines gibt composeMetaDesc die blosse Vorlage zurueck,
+  // und der Test maesse dann deren Schnitt statt den eines Leads. Genau das ist beim Einbau
+  // der 49 neuen Staedte passiert: zwei angebliche Haenger waren in Wahrheit das abgeschnittene
+  // Ende von "... Luftfeuchtigkeit und Wind, dazu die stuendliche und die 16-Tage-Vorhersage".
+  const MIT_PORTRAIT = SLUGS.filter((s) => CITY_DESC_OVERRIDE_KEYS.includes(`de/${s}`));
+
   /** Der Lead, so wie ihn die Route baut: Porträt + deutsche Vorlage, auf 160 Zeichen. */
   const leadVon = (slug: string, name = nameVonSlug(slug)): string => {
     const portrait = cityDescOverride({ countryCode: "DE", name, slug }, "de", name);
@@ -343,11 +367,11 @@ describe("Snippet-Lead der deutschen Stadtseiten", () => {
 
   it("nennt den Ortsnamen in JEDEM deutschen Lead", () => {
     const ohne: string[] = [];
-    for (const slug of SLUGS) {
+    for (const slug of MIT_PORTRAIT) {
       const lead = leadVon(slug);
       if (!lead.includes(nameVonSlug(slug))) ohne.push(`${slug}: ${lead}`);
     }
-    expect(ohne.length, "die Sonde sah keine Leads").toBeLessThan(SLUGS.length);
+    expect(MIT_PORTRAIT.length, "kein Ort mit Portraet gefunden").toBeGreaterThan(100);
     expect(ohne.slice(0, 20).join("\n"), `${ohne.length} Leads ohne Ortsnamen`).toBe("");
   });
 
@@ -357,7 +381,7 @@ describe("Snippet-Lead der deutschen Stadtseiten", () => {
     // Liste: sie schließen den Satz ab, statt ihn offen zu lassen.
     const HAENGT = /\s(dort|dann|dabei|und|aber|oder|die|der|das|dem|den|des|wo|als|zwischen|von|mit|bei|eine|einer|einem|eines)$/;
     const schlecht: string[] = [];
-    for (const slug of SLUGS) {
+    for (const slug of MIT_PORTRAIT) {
       const lead = leadVon(slug).replace(/…$/, "").trimEnd();
       if (HAENGT.test(lead)) schlecht.push(`${slug}: „…${lead.slice(-45)}"`);
     }
@@ -370,7 +394,7 @@ describe("Snippet-Lead der deutschen Stadtseiten", () => {
     // Nachbarstadt. Geprüft wird gegen die großen Namen, die als Bezugspunkt taugen.
     const GROSS = ["Köln", "Düsseldorf", "Frankfurt", "München", "Hamburg", "Berlin", "Stuttgart", "Duisburg", "Mannheim", "Wiesbaden", "Nürnberg", "Leipzig", "Dresden"];
     const schlecht: string[] = [];
-    for (const slug of SLUGS) {
+    for (const slug of MIT_PORTRAIT) {
       const lead = leadVon(slug);
       const eigen = lead.indexOf(nameVonSlug(slug));
       for (const g of GROSS) {
@@ -383,6 +407,115 @@ describe("Snippet-Lead der deutschen Stadtseiten", () => {
       }
     }
     expect(schlecht.join("\n"), `${schlecht.length} fremde Orte vor dem eigenen`).toBe("");
+  });
+});
+
+describe("Ortsporträt aus den Fakten (für Städte ohne handgeschriebenes)", () => {
+  const OHNE_PORTRAIT = SLUGS.filter((s) => !CITY_DESC_OVERRIDE_KEYS.includes(`de/${s}`));
+
+  it("betrifft genau die Städte, die kein handgeschriebenes Porträt haben", () => {
+    expect(OHNE_PORTRAIT.length, "keine Stadt ohne Porträt – der Lückenfüller hätte nichts zu tun")
+      .toBeGreaterThan(20);
+  });
+
+  it("gilt nur für Deutsch, nur für deutsche Orte, nie für einen Zwilling", () => {
+    for (const lang of ["en", ...TRANSLATION_LANGS].filter((l) => l !== "de")) {
+      expect(deCityProfile(lang, { countryCode: "DE", name: "Gütersloh", slug: "gutersloh" }), lang).toBeUndefined();
+    }
+    for (const cc of ["AT", "CH", "US", ""]) {
+      expect(deCityProfile("de", { countryCode: cc, name: "X", slug: "gutersloh" }), cc).toBeUndefined();
+    }
+    expect(deCityProfile("de", { countryCode: "DE", name: "X", slug: "gutersloh", shadowed: true })).toBeUndefined();
+    expect(deCityProfile("de", { countryCode: "DE", name: "X", slug: "gibtesnicht" })).toBeUndefined();
+  });
+
+  it("nennt den Ort, bleibt ein kurzer Absatz und endet als Satz", () => {
+    const schlecht: string[] = [];
+    for (const slug of SLUGS) {
+      const name = nameVonSlug(slug);
+      const s = deCityProfile("de", { countryCode: "DE", name, slug })!;
+      if (!s.startsWith(`${name} liegt `)) schlecht.push(`${slug}: beginnt nicht mit dem Ortsnamen`);
+      if (!s.endsWith(".")) schlecht.push(`${slug}: endet ohne Punkt`);
+      if (s.includes('"') || s.includes("—")) schlecht.push(`${slug}: Typografie`);
+      if (s.length < 180 || s.length > 560) schlecht.push(`${slug}: ${s.length} Zeichen`);
+    }
+    expect(schlecht.slice(0, 20).join("\n"), `${schlecht.length} Absätze außerhalb der Vorgaben`).toBe("");
+  });
+
+  it("macht aus der Beschreibung dieser Städte einen Satz statt eines Fragments", () => {
+    // Das war der Befund: ohne Lead gab composeMetaDesc die blanke Vorlage zurück, auf 160
+    // Zeichen gekappt – „… Luftfeuchtigkeit und Wind, dazu die stündliche und die". Geprüft
+    // wird deshalb am ZUSAMMENGESETZTEN Ergebnis, nicht am Lead allein.
+    const HAENGT = /\s(und|die|der|das|dem|den|des|dazu|sowie|mit|von|bei|eine|einer|einem)$/;
+    const schlecht: string[] = [];
+    for (const slug of OHNE_PORTRAIT) {
+      const name = nameVonSlug(slug);
+      const lead = deCityProfile("de", { countryCode: "DE", name, slug });
+      const desc = composeMetaDesc(lead, seoDict("de").metaDesc(name, "Deutschland"));
+      const kopf = desc.split(" — ")[0].replace(/…$/, "").trimEnd();
+      if (!kopf.includes(name)) schlecht.push(`${slug}: Ortsname fehlt – „${kopf}"`);
+      if (HAENGT.test(kopf)) schlecht.push(`${slug}: hängt – „…${kopf.slice(-40)}"`);
+    }
+    expect(OHNE_PORTRAIT.length).toBeGreaterThan(20);
+    expect(schlecht.slice(0, 20).join("\n"), `${schlecht.length} Beschreibungen mit Fragment`).toBe("");
+  });
+
+  it("ist in Route und Seite hinter das handgeschriebene Porträt gehängt, nicht davor", () => {
+    // Die Rangfolge ist der ganze Vertrag dieser Funktion, und sie steht an der Aufrufstelle,
+    // nicht in ihr. Eine vertauschte Reihenfolge würde 124 muttersprachliche Absätze durch
+    // zwei generierte Sätze ersetzen – und kein Test über die Funktion selbst sähe es.
+    const stellen = [
+      join(__dirname, "..", "..", "app", "(intl)", "[lang]", "weather", "[...slug]", "page.tsx"),
+      join(__dirname, "..", "..", "components", "seo", "CityWeather.tsx"),
+    ];
+    for (const datei of stellen) {
+      const src = readFileSync(datei, "utf8");
+      expect(src, `${datei}: ruft deCityProfile nicht auf`).toContain("deCityProfile(");
+      expect(src, `${datei}: Rangfolge vertauscht`).toMatch(/cityDescOverride\([^)]*\)\s*\?\?\s*deCityProfile\(/);
+    }
+  });
+});
+
+describe("Lead der Nebenansichts-Beschreibungen", () => {
+  it("deckt jede Ansicht ab, für die es eine Vorlage gibt", () => {
+    // Die Umsetzungstabelle ist die einzige Stelle, an der ein Name auseinanderlaufen kann –
+    // „rain" dort, „nowcast" hier. Eine Vorlage, die sie nicht kennt, würde lautlos nie als
+    // Lead erscheinen, und zwar ausgerechnet für die nachfragestärkste Ansicht.
+    const ohne = DE_CITY_VIEWS.filter(
+      (v) => !deVerticalLead(v === "nowcast" ? "rain" : v, "de", { countryCode: "DE", name: "X", slug: "berlin" }),
+    );
+    expect(ohne.join(", "), "Vorlage ohne Eintrag in der Umsetzungstabelle").toBe("");
+  });
+
+  it("liefert nichts für die kuratierten Einzelobjekte und die Zeitfenster", () => {
+    // ski/beach/surf sind Skigebiete, Strände und Surfspots – keine Städte, und der Platzhalter
+    // {city} trägt dort den Namen des Objekts. Die Zeitfenster tomorrow/weekend der Wetterseite
+    // haben seit v1.37.6x eine eigene Vorlage und stehen deshalb NICHT mehr in dieser Liste.
+    for (const fremd of ["ski", "beach", "surf", "faq"]) {
+      expect(deVerticalLead(fremd, "de", { countryCode: "DE", name: "X", slug: "berlin" }), fremd).toBeUndefined();
+    }
+  });
+
+  it("öffnet mit dem Produktwort oder dem Ortsnamen – nicht mit einem Breitengrad", () => {
+    // Der Befund, den dieser Lead behebt: der sonnengeometrische Absatz beginnt mit
+    // „<Ort> liegt bei 52,5°N" und genau dieser Satz überlebte den Schnitt.
+    const schlecht: string[] = [];
+    for (const slug of SLUGS) {
+      const name = nameVonSlug(slug);
+      for (const v of DE_CITY_VIEWS) {
+        const lead = deVerticalLead(v === "nowcast" ? "rain" : v, "de", { countryCode: "DE", name, slug })!;
+        const kopf = composeMetaDesc(lead, "BASIS").split(" — ")[0];
+        if (/\d+,\d+\s*°/.test(kopf)) schlecht.push(`${v}/${slug}: Breitengrad im Lead`);
+        if (!kopf.includes(name)) schlecht.push(`${v}/${slug}: Ortsname fehlt – „${kopf}"`);
+      }
+    }
+    expect(schlecht.slice(0, 20).join("\n"), `${schlecht.length} schwache Leads`).toBe("");
+  });
+
+  it("ist am gemeinsamen Bauort eingehängt, vor dem sonnengeometrischen Absatz", () => {
+    const src = readFileSync(join(__dirname, "city-vertical-meta.ts"), "utf8");
+    expect(src, "deVerticalLead nicht aufgerufen").toContain("deVerticalLead(");
+    expect(src, "Rangfolge vertauscht").toMatch(/deVerticalLead\([^)]*\)\s*\?\?\s*cityVerticalContext\(/);
   });
 });
 
@@ -437,18 +570,79 @@ describe("Titel der deutschen Stadtseiten", () => {
 });
 
 describe("deutsche Ortsfakten", () => {
-  it("deckt sich Schlüssel für Schlüssel mit dem deutschen Stadtporträt-Korpus", () => {
-    // Beide Tabellen sind über denselben kanonischen Slug adressiert. Driften sie
-    // auseinander, zeigt eine Seite das Porträt und keinen Zusatzabsatz oder umgekehrt –
-    // und zwar lautlos, weil beide Seiten einzeln sauber aussehen.
+  it("hat zu jedem deutschen Stadtporträt auch Fakten – aber darf darüber hinausgehen", () => {
+    // EINE TEILMENGE, KEINE GLEICHHEIT, und die Richtung ist der ganze Punkt.
+    //
+    // Das Stadtporträt (city-desc-overrides) verlangt ALLE 34 Sprachen; ein neuer Schlüssel
+    // dort kostet 34 übersetzte Absätze. Diese Fakten sind deutsch und sonst nichts, also
+    // kostet ein neuer Schlüssel hier vier Felder. Die beiden Töpfe dürfen deshalb NICHT
+    // gleich groß sein – stand 05.10.2026 sind es 124 Porträts und 173 Faktensätze, und die
+    // 49 zusätzlichen sind genau die deutschen Städte ab 50.000 Einwohnern, die bisher auf
+    // ihren Nebenansichten gar keinen ortsgenauen Text trugen.
+    //
+    // Die Richtung, die trotzdem gelten MUSS: kein Porträt ohne Fakten. Sonst hätte eine Stadt
+    // auf /weather einen handgeschriebenen Absatz und auf ihren achtzehn Nebenansichten nichts
+    // – also genau die Lücke, gegen die diese Datei gebaut wurde.
     const portraits = new Set(
       CITY_DESC_OVERRIDE_KEYS.filter((k) => k.startsWith("de/")).map((k) => k.slice(3)),
     );
     expect(portraits.size, "keine deutschen Porträts gefunden – die Sonde misst sich selbst").toBeGreaterThan(100);
-    const nurFakten = SLUGS.filter((s) => !portraits.has(s));
     const nurPortrait = [...portraits].filter((s) => !DE_STADT_FAKTEN[s]);
-    expect(nurFakten.join(", "), "Fakten ohne Porträt").toBe("");
     expect(nurPortrait.join(", "), "Porträt ohne Fakten").toBe("");
+    expect(SLUGS.length, "die Faktentabelle ist kleiner als der Porträt-Korpus").toBeGreaterThanOrEqual(portraits.size);
+  });
+
+  it("hat keinen nahen Zwilling – keine zwei Städte teilen ein Drittel ihrer Wortfolgen", () => {
+    // DER NAHE ZWILLING, den die Gleichheitsprüfung nicht sieht. Bei 173 Städten – 46 davon in
+    // Nordrhein-Westfalen – liegt die Versuchung nah, denselben Satz mit einem anderen Fluss
+    // noch einmal zu schreiben. Exakt gleich ist er dann nicht mehr, nahezu gleich schon:
+    // Herford und Osnabrück teilten 14 von 23 Sechs-Wort-Folgen, Düsseldorf und Neuss 11 von 20.
+    //
+    // ZWEI ENTSCHEIDUNGEN, und die erste war beim ersten Versuch falsch:
+    //
+    // 1. Gemessen wird der ANTEIL je Städtepaar, nicht die Zahl der geteilten Folgen. Die erste
+    //    Fassung verbot jede wiederholte Sechs-Wort-Folge und meldete 328 Treffer – darunter
+    //    „die Winter bleiben mild und nass" und „sammelt sich an klaren Nächten Kaltluft". Das
+    //    sind idiomatische deutsche Wetterwendungen; 173 Städten 173 verschiedene Umschreibungen
+    //    dafür abzuverlangen, erzwingt gestelztes Deutsch. Ein geteiltes Idiom ist kein
+    //    Zwilling, ein geteiltes Drittel schon.
+    //
+    // 2. Sechs-Wort-Folgen statt Jaccard über Einzelwörter. Jaccard misst auf deutschem
+    //    Fließtext vor allem die Stoppwörter, und zwei völlig verschiedene Sätze kommen sich
+    //    darin bereits nahe. Eine wörtliche Folge von sechs Wörtern entsteht nicht zufällig.
+    //
+    // Die Schwelle ist am entzwillingten Korpus gemessen (05.10.2026): höchstes Paar 27 %,
+    // Median der 180 Paare mit Überlappung bei 6 %. 33 % lässt Luft und fängt trotzdem jeden
+    // der fünfzehn Fälle, die dieser Lauf auseinanderschreiben musste.
+    const folgen = (s: string): Set<string> => {
+      const w = s.toLowerCase().replace(/[.,;:–]/g, " ").split(/\s+/).filter(Boolean);
+      const out = new Set<string>();
+      for (let i = 0; i + 6 <= w.length; i++) out.add(w.slice(i, i + 6).join(" "));
+      return out;
+    };
+    const proStadt = new Map<string, Set<string>>();
+    for (const slug of SLUGS) {
+      const f = DE_STADT_FAKTEN[slug];
+      proStadt.set(slug, new Set([...folgen(f.praegung), ...folgen(f.zweitens)]));
+    }
+    const zwillinge: string[] = [];
+    let verglichen = 0;
+    for (let i = 0; i < SLUGS.length; i++) {
+      for (let j = i + 1; j < SLUGS.length; j++) {
+        const a = proStadt.get(SLUGS[i])!;
+        const b = proStadt.get(SLUGS[j])!;
+        verglichen++;
+        if (!a.size || !b.size) continue;
+        let gemeinsam = 0;
+        for (const x of a) if (b.has(x)) gemeinsam++;
+        const anteil = gemeinsam / Math.min(a.size, b.size);
+        if (anteil >= 0.33) {
+          zwillinge.push(`${SLUGS[i]} ~ ${SLUGS[j]}: ${Math.round(anteil * 100)} % (${gemeinsam} Folgen)`);
+        }
+      }
+    }
+    expect(verglichen, "die Sonde hat kein Paar verglichen").toBeGreaterThan(10000);
+    expect(zwillinge.slice(0, 15).join("\n"), `${zwillinge.length} nahe Zwillinge`).toBe("");
   });
 
   it("trägt ein echtes Bundesland, und zwar eines der sechzehn", () => {

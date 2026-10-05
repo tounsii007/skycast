@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { composeMetaDesc } from "@/lib/seo/meta-description";
+import { deVerticalLead } from "@/lib/seo/de-city-copy";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
@@ -43,7 +45,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // has to match it, or the SERP row stays as ambiguous as the page used to be.
   const cityTitle = cityLabelWithRegion(cityLoc, city, lang);
   const title = ps(lang, "pollen.metaTitle", { city: cityTitle });
-  const description = ps(lang, "pollen.metaDesc", { city: cityLoc, country: countryLoc });
+  // Deutsche Orte auf der deutschen Fassung fuehren ihren eigenen Absatz als Lead; sonst steht
+  // hier fuer jede Stadt dieselbe Vorlage. Siehe lib/seo/de-city-copy (deVerticalLead).
+  const description = composeMetaDesc(deVerticalLead("pollen", lang, city), ps(lang, "pollen.metaDesc", { city: cityLoc, country: countryLoc }));
   const path = cityPath(city).replace("/weather/", "/pollen/");
   const canonical = `${SITE_URL}/${lang}${path}`;
   const covered = isPollenCoverage(city.lat, city.lon);

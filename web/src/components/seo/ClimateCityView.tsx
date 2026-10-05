@@ -1,4 +1,5 @@
 import { ViewTitle } from "@/components/shell/ViewTitle";
+import { composeMetaDesc } from "@/lib/seo/meta-description";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -36,7 +37,7 @@ import { placeLabels } from "@/lib/seo/ld-place-labels";
 import { monthName } from "@/lib/seo/month-name";
 import { dtf } from "@/lib/intl-cache";
 import { labelSep } from "@/lib/i18n-punctuation";
-import { deCityCopy } from "@/lib/seo/de-city-copy";
+import { deCityCopy, deVerticalLead } from "@/lib/seo/de-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
 
@@ -84,7 +85,8 @@ export async function climateCityMetadata(slug: string, lang: PageLang): Promise
   const country = localizedCountry(r.city.countryCode, lang, countryName(r.city.countryCode));
   const cityLoc = localizedCity(r.city.name, lang, r.city.countryCode);
   const title = p("climate.city.metaTitle", { city: cityLoc });
-  const description = p("climate.city.metaDesc", { city: cityLoc, country });
+  // Wie bei den uebrigen Ansichten: deutscher Ortsabsatz als Lead, sonst unveraendert.
+  const description = composeMetaDesc(deVerticalLead("climate", lang, r.city), p("climate.city.metaDesc", { city: cityLoc, country }));
   // THE path, from the RESOLVED place through the one shared rule (lib/seo/view-path), which takes
   // the store's CANONICAL slug — the curated exonym the sitemap lists. This was
   // `/climate/${slugify(r.city.name)}`, and the request slug never enters it: /climate/munich

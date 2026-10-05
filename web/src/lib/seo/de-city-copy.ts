@@ -80,6 +80,8 @@ import { deStadtFakten, type DeStadtFakten } from "./de-city-facts";
  *  Schlüsseln, die `city-vertical-context` und `city-vertical-links` schon benutzen, damit an
  *  der Aufrufstelle nichts übersetzt werden muss. */
 export type DeCityView =
+  | "tomorrow"
+  | "weekend"
   | "nowcast"
   | "pollen"
   | "air"
@@ -101,7 +103,9 @@ export type DeCityView =
 
 /** Was der Aufrufer über den Ort wissen muss – eine Teilmenge von `City`. */
 export interface DeCityPlace {
-  countryCode: string;
+  /** Optional, weil der gemeinsame Bauort der Nebenansichts-Beschreibung ihn so fuehrt. Das
+   *  Tor prueft ohnehin auf exakt "DE"; fehlt der Code, faellt es wie bei jedem anderen Land. */
+  countryCode?: string;
   name: string;
   slug?: string;
   /** Ein gleichnamiger Zwilling im selben Land teilt sich den Slug und darf den Text des
@@ -113,14 +117,24 @@ export interface DeCityPlace {
 type Vorlagen = readonly [string, string, string];
 
 const VORLAGEN: Record<DeCityView, Vorlagen> = {
+  tomorrow: [
+    "Das Wetter morgen in {name} ist die verlässlichste Vorhersage, die ein Modell liefert – danach lässt sich planen. Der Ort liegt {lage}. {Praegung}. Der Stundenverlauf zeigt, wann die Wärme liegt und wann der Regen.",
+    "{name} liegt {lage}. {Zweitens}. Für das Wetter morgen heißt das: der Stundenverlauf sagt mehr über den Tag als die Spanne zwischen Höchst- und Tiefstwert, und in {land} entscheidet oft der Vormittag.",
+    "Wer in {name} für morgen plant, schaut am besten stündlich und nicht auf den Tageswert. Der Ort liegt {lage}. {Praegung}. Erst danach lohnt der Blick auf den weiteren Trend.",
+  ],
+  weekend: [
+    "Das Wetter am Wochenende fällt in {name} zwischen Samstag und Sonntag oft verschieden aus. Der Ort liegt {lage}. {Praegung}. Beide Tage einzeln zu lesen sagt mehr als eine gemeinsame Wochenendnote.",
+    "{name} liegt {lage}. {Zweitens}. Fürs Wochenende heißt das: eine Wetterlage, die am Samstag noch trägt, kann am Sonntag schon gekippt sein – in {land} wechseln die Fronten im Tagesrhythmus.",
+    "Wer in {name} das Wochenende plant, liest Samstag und Sonntag am besten getrennt. Der Ort liegt {lage}. {Praegung}. Die Stundenwerte zeigen, welches der beiden Fenster das freundlichere ist.",
+  ],
   nowcast: [
     "Für das Regenradar zählt bei {name} vor allem die Lage {lage}. {Praegung}. Ob eine Schauerlinie den Ort trifft oder wenige Kilometer daneben durchzieht, entscheidet sich kurzfristig – die Karte verfolgt den Niederschlag der nächsten zwei Stunden.",
-    "{name} liegt {lage}. {Zweitens}. Das Niederschlagsradar zeigt, wohin die Zellen gerade ziehen, und nicht nur, dass es irgendwann regnet.",
+    "{name} liegt {lage}. {Zweitens}. Das Niederschlagsradar zeigt minutengenau, wohin die Zellen gerade ziehen, und nicht nur, dass es irgendwann regnet.",
     "Wer in {name} auf das Regenradar schaut, will wissen, ob die nächste Stunde trocken bleibt. Der Ort liegt {lage}. {Praegung}. Neben der Zugrichtung lohnt deshalb immer der Blick darauf, aus welcher Richtung eine Zelle kommt; über {land} ziehen sie überwiegend von West nach Ost.",
   ],
   pollen: [
-    "Der Pollenflug in {name} hängt am Wetter, und das Wetter an der Lage {lage}. {Praegung}. Erle und Birke eröffnen das Jahr, Gräser übernehmen bis in den Hochsommer, Beifuß und Ambrosia reichen bis in den Herbst.",
-    "{name} liegt {lage}. {Zweitens}. Für Allergiker heißt das: Pollenflug ist eine Frage von Wind, Wärme und Feuchte, nicht nur des Kalenders – in {land} verschiebt sich der Beginn der Birkenblüte dadurch von Jahr zu Jahr um Wochen.",
+    "Der Pollenflug in {name} hängt am Wetter, und das Wetter an der Lage {lage}. {Praegung}. Hasel und Erle eröffnen das Jahr, die Birke folgt im Frühjahr, Gräser übernehmen bis in den Hochsommer, Beifuß und Ambrosia reichen bis in den Herbst.",
+    "{name} liegt {lage}. {Zweitens}. Für Heuschnupfen heißt das: der Pollenflug ist eine Frage von Wind, Wärme und Feuchte, nicht nur des Kalenders – in {land} verschiebt sich der Beginn der Birkenblüte dadurch von Jahr zu Jahr um Wochen.",
     "Wann die Pollenbelastung in {name} einsetzt, verschiebt sich mit der Witterung. Der Ort liegt {lage}. {Praegung}. Ein warmer Vorfrühling zieht die Birkenblüte nach vorn, ein nasser Mai dämpft die Gräser; der Vier-Tage-Ausblick nennt den Höchstwert je Allergen.",
   ],
   air: [
@@ -131,16 +145,16 @@ const VORLAGEN: Record<DeCityView, Vorlagen> = {
   uv: [
     "Der UV-Index in {name} folgt dem Sonnenstand, aber die Bewölkung entscheidet mit. Der Ort liegt {lage}. {Praegung}. In {land} liegen die höchsten Werte zwischen Mai und August, jeweils um die Mittagszeit.",
     "{name} liegt {lage}. {Zweitens}. Für den Sonnenschutz gilt: ein hoher UV-Index braucht keine Hitze – klare Apriltage liefern regelmäßig mehr UV-Strahlung als ein schwüler, dunstiger Hochsommertag.",
-    "Wie stark die UV-Strahlung in {name} wird, entscheiden Sonnenhöhe und Wolken gemeinsam. Der Ort liegt {lage}. {Praegung}. Der Tagesverlauf zeigt, wann das Fenster mit der höchsten Belastung liegt.",
+    "Wie stark die UV-Strahlung in {name} wird, entscheiden Sonnenhöhe und Wolken gemeinsam. Der Ort liegt {lage}. {Praegung}. Der Tagesverlauf zeigt, wann das Fenster mit der höchsten Belastung liegt und ab wann ungeschützte Haut einen Sonnenbrand riskiert.",
   ],
   climate: [
     "Die Klimawerte für {name} sind das Mittel vieler Jahre. Der Ort liegt {lage}. {Praegung}. Die Klimatabelle unten zeigt Monat für Monat, was daraus folgt – und woran sich ablesen lässt, ob ein einzelner Monat aus der Reihe fällt.",
-    "{name} liegt {lage}. {Zweitens}. Die Monatsmittel sehen hier deshalb anders aus als anderswo in {land}; Niederschlagsmenge und Temperaturgang je Monat stehen in der Klimatabelle darunter.",
+    "{name} liegt {lage}. {Zweitens}. Die Monatsmittel sehen hier deshalb anders aus als anderswo in {land}; Durchschnittstemperatur und Niederschlagsmenge je Monat stehen in der Klimatabelle und im Klimadiagramm darunter.",
     "Das Klima in {name} ist die Summe aus Lage und Relief. Der Ort liegt {lage}. {Praegung}. Wer die Klimadaten liest, sieht darin weniger eine Prognose als den Maßstab, an dem sich das aktuelle Wetter messen lässt.",
   ],
   history: [
     "Der Wetterrückblick für {name} zeigt gemessene Werte, keine Vorhersage. Der Ort liegt {lage}. {Praegung}. Ein zu nasser oder zu trockener Monat fällt hier deshalb anders aus als im übrigen {land}.",
-    "{name} liegt {lage}. {Zweitens}. Wer rückblickend wissen will, warum ein Sommer heiß oder ein Winter schneearm war, findet in dieser Lage meist schon den halben Grund; die Archivwerte unten stehen tageweise zur Verfügung.",
+    "{name} liegt {lage}. {Zweitens}. Wer rückblickend wissen will, warum ein Sommer heiß oder ein Winter schneearm war, findet in dieser Lage meist schon den halben Grund; das Wetterarchiv unten reicht von gestern über die letzte Woche bis zu den zurückliegenden Jahren.",
     "Wie das Wetter in {name} tatsächlich war, lässt sich nur aus Messwerten beantworten. Der Ort liegt {lage}. {Praegung}. Davor wirkt jeder einzelne Monat entweder gewöhnlich oder eben auffällig.",
   ],
   longrange: [
@@ -184,7 +198,7 @@ const VORLAGEN: Record<DeCityView, Vorlagen> = {
     "Ob rund um {name} gearbeitet werden kann, entscheidet weniger die Temperatur als die Bodenfeuchte und die Abtrocknung. Der Ort liegt {lage}. {Praegung}. Spätfröste bleiben das Risiko des Frühjahrs.",
   ],
   soaring: [
-    "Thermik entsteht dort, wo der Boden sich schneller erwärmt als die Luft darüber. Rund um {name} formt die Lage {lage} genau das. {Praegung}.",
+    "Die Thermik rund um {name} entsteht dort, wo der Boden sich schneller erwärmt als die Luft darüber. Die Lage {lage} formt genau das. {Praegung}.",
     "{name} liegt {lage}. {Zweitens}. Für den Segelflug in {land} steigt die Basis mit der Erwärmung des Vormittags, und die beste Phase liegt meist zwischen dem späten Vormittag und dem frühen Nachmittag.",
     "Wie tragfähig die Thermik bei {name} wird, hängt an Einstrahlung und Schichtung. Der Ort liegt {lage}. {Praegung}. Eine Inversion deckelt den Tag, auch wenn die Sonne scheint.",
   ],
@@ -194,7 +208,7 @@ const VORLAGEN: Record<DeCityView, Vorlagen> = {
     "Die Vorhersagesicherheit für {name} ist an ruhigen Hochdrucktagen hoch und an Fronttagen niedrig. Der Ort liegt {lage}. {Praegung}. Die Modelle unten zeigen, wie weit ihre Läufe für diesen Zeitraum auseinandergehen.",
   ],
   flood: [
-    "Hochwasser entsteht selten dort, wo der Regen fällt, sondern flussaufwärts. Für {name} zählt deshalb die Lage {lage}. {Praegung}. Der Pegel reagiert darum mit Verzögerung auf das, was weiter oben im Einzugsgebiet niedergeht.",
+    "Für den Pegel bei {name} zählt weniger der Regen vor Ort als der flussaufwärts. Der Ort liegt {lage}. {Praegung}. Der Pegel reagiert darum mit Verzögerung auf das, was weiter oben im Einzugsgebiet niedergeht.",
     "{name} liegt {lage}. {Zweitens}. Ein Dauerregen im Einzugsgebiet wirkt sich am Pegel mit Verzögerung aus, Schmelzwasser im Frühjahr zusätzlich; amtliche Meldungen der für {land} zuständigen Behörde gehen jeder Modellaussage vor.",
     "Ob der Pegel bei {name} steigt, entscheidet das Einzugsgebiet oberhalb. Der Ort liegt {lage}. {Praegung}. Der Abflussverlauf unten zeigt die modellierte Entwicklung der kommenden Tage.",
   ],
@@ -256,6 +270,46 @@ export function deCityCopy(view: DeCityView, lang: string, place: DeCityPlace): 
 }
 
 /**
+ * Ein kurzes deutsches Ortsporträt aus den Fakten – für deutsche Städte, die KEIN
+ * handgeschriebenes Porträt haben. Oder `undefined`.
+ *
+ * ── WARUM ─────────────────────────────────────────────────────────────────────────────────
+ *
+ * `city-desc-overrides` deckt 124 deutsche Städte ab, und jeder weitere Schlüssel dort kostet
+ * 34 übersetzte Absätze. Die 49 Städte, die dieser Lauf hinzugenommen hat (Gütersloh, Witten,
+ * Hanau, Friedrichshafen …), haben deshalb keines – und auf ihrer Wetterseite stand damit
+ * zweierlei nicht:
+ *
+ *   • kein Ortsabsatz. Nur der aus Breitengrad und Hash gebaute Klimaeinstieg, der für jede
+ *     Stadt derselben Breite gleich ausfällt.
+ *   • kein Snippet-Lead. `composeMetaDesc` bekam `undefined` und gab die blanke Vorlage
+ *     zurück, auf 160 Zeichen gekappt: „… Luftfeuchtigkeit und Wind, dazu die stündliche
+ *     und die“. Ein Satzfragment als Google-Beschreibung, und der Ortsname kam darin nur
+ *     im ersten Drittel vor.
+ *
+ * Zwei Sätze aus Lage und Prägung lösen beides: der Ort ist benannt, der erste Teilsatz steht
+ * für sich, und der Inhalt ist ortsgenau statt aus einer Breitengradformel.
+ *
+ * ── DIE RANGFOLGE ─────────────────────────────────────────────────────────────────────────
+ *
+ * Das handgeschriebene Porträt hat IMMER Vorrang. Es ist länger, reicher und von einem
+ * Muttersprachler geschrieben; dies hier ist der Lückenfüller, nicht sein Ersatz. Der Aufrufer
+ * schreibt darum `cityDescOverride(…) ?? deCityProfile(…)` und nie umgekehrt.
+ */
+export function deCityProfile(lang: string, place: DeCityPlace): string | undefined {
+  if (lang !== "de") return undefined;
+  if (place.countryCode?.toUpperCase() !== "DE") return undefined;
+  if (place.shadowed) return undefined;
+  const f = deStadtFakten(place.slug);
+  if (!f) return undefined;
+  const name = localizedCity(place.name, "de", place.countryCode);
+  // BEIDE Praegungssaetze, nicht nur einer. Mit nur einem waere dieser Absatz eine echte
+  // Teilmenge genau der Nebenansicht, deren Vorlage denselben Satz gezogen hat - zwei Seiten
+  // derselben Stadt mit identischem Text. Mit beiden teilt jede Ansicht hoechstens die Haelfte.
+  return `${name} liegt ${f.lage}. ${grossAmAnfang(f.praegung)}. ${grossAmAnfang(f.zweitens)}.`;
+}
+
+/**
  * Der <title> der Wetterseite eines deutschen Ortes auf Deutsch – oder `undefined`.
  *
  * ── DER BEFUND, an der Produktion gemessen (05.10.2026) ───────────────────────────────────
@@ -300,6 +354,73 @@ export function deCityTitle(label: string, lang: string, place: DeCityPlace): st
   if (lang !== "de") return undefined;
   if (place.countryCode?.toUpperCase() !== "DE") return undefined;
   return `Wetter ${label} heute & morgen – 16-Tage-Trend`;
+}
+
+/**
+ * Übersetzung der Ansichtsnamen, die `city-vertical-context` benutzt, in die hiesigen.
+ *
+ * Die beiden Tabellen sind fast deckungsgleich, und genau das „fast“ ist der Grund für diese
+ * Zeile: dort heißt die Regenradarseite `rain`, hier `nowcast`. Ohne die Umsetzung bliebe
+ * ausgerechnet die Ansicht mit der höchsten gemessenen Nachfrage ohne deutschen Lead – Google
+ * Trends weist „regenradar“ über zwölf Monate ein Vielfaches von „pollenflug“ und
+ * „klimatabelle“ aus, mit dem Höhepunkt in der Gewittersaison.
+ *
+ * `undefined` für alles, wofür es hier keine Vorlage gibt: `ski`, `beach` und `surf` sind
+ * kuratierte Einzelobjekte und keine Städte, und `faq` hat eine eigene Seitenform.
+ */
+const ANSICHT_NAMEN: Record<string, DeCityView> = {
+  rain: "nowcast",
+  tomorrow: "tomorrow",
+  weekend: "weekend",
+  uv: "uv",
+  solar: "solar",
+  wind: "wind",
+  farming: "farming",
+  heat: "heat",
+  fire: "fire",
+  mountain: "mountain",
+  soaring: "soaring",
+  confidence: "confidence",
+  flood: "flood",
+  air: "air",
+  outdoor: "outdoor",
+  besttime: "besttime",
+  longrange: "longrange",
+  // Diese drei bauen ihre Beschreibung NICHT ueber cityVerticalDescription - sie haben keinen
+  // sonnengeometrischen Absatz und setzten bisher die blanke Vorlage. Ihre Routen rufen
+  // deVerticalLead darum direkt auf, und darum stehen sie hier mit.
+  pollen: "pollen",
+  climate: "climate",
+  history: "history",
+};
+
+/**
+ * Der deutsche Lead für die Meta-Beschreibung einer Nebenansicht – oder `undefined`.
+ *
+ * ── DER BEFUND ────────────────────────────────────────────────────────────────────────────
+ *
+ * `cityVerticalDescription` stellt seit jeher den sonnengeometrischen Absatz vor die Vorlage.
+ * Das war richtig, solange es nichts Besseres gab: er ist für jede Stadt exakt, bleibt über
+ * Crawls stabil und liegt in allen 34 Sprachen vor. Nur beginnt er mit dem Breitengrad, und
+ * genau dieser erste Satz ist es, den `composeMetaDesc` behält. Auf Deutsch lauteten damit die
+ * Snippets sämtlicher Nebenansichten deutscher Städte:
+ *
+ *     „Berlin liegt bei 52,5°N. Zur Sonnenwende im Juni …"
+ *     „Kiel liegt bei 54,3°N. Zur Sonnenwende im Juni …"
+ *
+ * Ein Satz, eine Zahl Unterschied – über 18 Ansichten und 173 Städte. Für die deutsche Suche
+ * sagt er nichts: niemand sucht einen Breitengrad, und das Produktwort der Ansicht
+ * („Regenradar", „Pollenflug", „Luftqualität") steht nicht darin.
+ *
+ * Der Ansichtsabsatz aus `deCityCopy` hat beides – das Produktwort und den Ort – und schon in
+ * seinem ERSTEN Teilsatz, also genau dort, wo der Schnitt fällt.
+ *
+ * Fällt etwas davon aus, kommt `undefined` zurück und der Aufrufer nimmt wie bisher den
+ * sonnengeometrischen Absatz. Für die 33 anderen Sprachen ändert sich nichts.
+ */
+export function deVerticalLead(view: string, lang: string, place: DeCityPlace): string | undefined {
+  const eigen = ANSICHT_NAMEN[view];
+  return eigen ? deCityCopy(eigen, lang, place) : undefined;
 }
 
 /** Die Ansichten, für die eine Vorlage existiert – für den Wächter und für Aufrufer, die

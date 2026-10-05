@@ -45,6 +45,7 @@ import { cityClimateIntro } from "@/lib/seo/city-climate-intro";
 import { cityDescOverride, cityProfileHeading } from "@/lib/seo/city-desc-overrides";
 import { usCityFaq } from "@/lib/seo/us-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
+import { deCityCopy, deCityProfile } from "@/lib/seo/de-city-copy";
 import { citySiteParagraph } from "@/lib/seo/city-site-facts";
 import { provenanceText, climateIntroLocalized } from "@/lib/seo/city-page-locales";
 import { ForecastFeedback } from "@/components/seo/ForecastFeedback";
@@ -579,7 +580,13 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // both questions: it sets the ceiling a single day can reach, and it is what makes the two days
   // of a weekend differ by weather rather than by season. The 14-day and hourly pages are left
   // alone — they measured 882/982 words at 0.164/0.096 similarity, i.e. neither thin nor duplicate.
-  const windowContext = variant === "tomorrow" || variant === "weekend" ? cityVerticalContext(variant, lang, city) : null;
+  // Deutsche Orte auf der deutschen Fassung fuehren auch hier ihren eigenen Absatz. "wetter
+  // <stadt> morgen" ist unter den fuenf haeufigsten verwandten Anfragen (Trends, 05.10.2026),
+  // und der sonnengeometrische Absatz nennt weder "morgen" noch "Wochenende".
+  const windowContext =
+    variant === "tomorrow" || variant === "weekend"
+      ? (deCityCopy(variant, lang, city) ?? cityVerticalContext(variant, lang, city))
+      : null;
   if (variant) {
     const vt = variantStrings(lang);
     // The condition label is title-cased for tiles ("Skýjað", "Облачно", "Nublado"), but inside
@@ -751,13 +758,14 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // Hand-written city profile — the tier above the generated intro, present for capitals,
   // metropolises, islands and holiday destinations (lib/seo/city-desc-overrides). Base page only:
   // repeated across a city's forecast variants it would be five copies of one paragraph.
-  // À défaut de portrait, les communes FRANÇAISES sur la version FRANÇAISE reçoivent le
-  // paragraphe de lib/seo/fr-city-copy — département, type de climat Météo-France, vent
-  // régional nommé. Quatre-vingt-quatorze des cent quarante-trois communes de cette table
-  // n'ont pas de portrait écrit à la main et ne portaient donc, en français, que le
-  // paragraphe de climat généré. Jamais les deux : le portrait passe en premier, et
-  // frCityCopy rend undefined pour toute autre langue et tout autre pays.
-  const cityProfile = variant ? null : (cityDescOverride(city, lang, cityLoc) ?? frCityCopy("weather", lang, city));
+  // Faellt das handgeschriebene Portraet aus, baut eine sprachEIGENE Ebene eines aus den
+  // Ortsfakten: de-city-copy fuer deutsche Orte auf Deutsch, fr-city-copy fuer franzoesische
+  // auf Franzoesisch. Beide geben fuer jede andere Sprache und jedes andere Land undefined
+  // zurueck, also schliessen sie sich gegenseitig aus und die Reihenfolge ist frei. Das
+  // handgeschriebene Portraet hat in jedem Fall Vorrang.
+  const cityProfile = variant
+    ? null
+    : (cityDescOverride(city, lang, cityLoc) ?? deCityProfile(lang, city) ?? frCityCopy("weather", lang, city));
 
   // Up to two derived sentences about THIS city right now, at most one per family, silent where the
   // week supports nothing worth saying — which on this pool is the common case, by design.

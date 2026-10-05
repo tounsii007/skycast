@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { composeMetaDesc } from "@/lib/seo/meta-description";
 import { monthName } from "@/lib/seo/month-name";
 import { retireMetadata } from "@/lib/seo/retired-views";
 import Link from "next/link";
@@ -24,7 +25,7 @@ import { dsVars } from "@/lib/seo/dataset-variables";
 import { ViewTitle } from "@/components/shell/ViewTitle";
 import { FaqList } from "@/components/seo/FaqList";
 import { ViewProse } from "@/components/seo/ViewProse";
-import { deCityCopy } from "@/lib/seo/de-city-copy";
+import { deCityCopy, deVerticalLead } from "@/lib/seo/de-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
 import { NearbyInView } from "@/components/seo/NearbyInView";
@@ -63,7 +64,8 @@ export async function historyCityMetadata(citySegs: string[], lang: PageLang): P
   const [h, year] = await Promise.all([getHistoryCached(city.lat, city.lon, 21), getYearHistoryCached(city.lat, city.lon)]);
   const robots = cityDataRobotsLang(city, hasHistoryData(h) || !!year, lang);
   const title = s("metaTitle", { city: cityLoc });
-  const description = s("metaDesc", { city: cityLoc, country });
+  // Wie bei den uebrigen Ansichten: deutscher Ortsabsatz als Lead, sonst unveraendert.
+  const description = composeMetaDesc(deVerticalLead("history", lang, city), s("metaDesc", { city: cityLoc, country }));
   const images = ogCityImage(city.name, country, (translated ? lang : "en"), title, { kind: "history", cc: city.countryCode });
   // RUHESTAND (19.09.2026): die Familie ist aus dem Index und aus der Sitemap. Die Seite bleibt
   // vollstaendig, wer sie oeffnet bekommt alles — sie wird nur nicht mehr beworben.

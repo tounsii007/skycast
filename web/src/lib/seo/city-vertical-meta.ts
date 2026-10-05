@@ -17,6 +17,7 @@
 // context copy has not landed — composeMetaDesc falls back to the plain template, unchanged.
 import { cityVerticalContext, type ContextView } from "./city-vertical-context";
 import { composeMetaDesc } from "./meta-description";
+import { deVerticalLead } from "./de-city-copy";
 import type { PageLang } from "./i18n-seo";
 
 /** `base` is the vertical's existing metaDesc template, already interpolated and localized.
@@ -25,10 +26,14 @@ import type { PageLang } from "./i18n-seo";
 export function cityVerticalDescription(
   view: ContextView,
   lang: PageLang,
-  place: { name: string; lat: number; countryCode?: string },
+  place: { name: string; lat: number; countryCode?: string; slug?: string },
   base: string,
 ): string {
-  return composeMetaDesc(cityVerticalContext(view, lang, place), base);
+  // Deutsche Orte auf der deutschen Fassung bekommen ihren eigenen Absatz als Lead. Der
+  // sonnengeometrische beginnt mit dem Breitengrad, und das ist der Satz, den composeMetaDesc
+  // behaelt - auf Deutsch stand damit vor jeder Nebenansicht "Berlin liegt bei 52,5 Grad Nord".
+  // Siehe lib/seo/de-city-copy (deVerticalLead). Faellt er aus, bleibt alles wie bisher.
+  return composeMetaDesc(deVerticalLead(view, lang, place) ?? cityVerticalContext(view, lang, place), base);
 }
 
 /**
