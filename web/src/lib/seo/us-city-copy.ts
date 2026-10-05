@@ -330,10 +330,20 @@ export function usCityTitle(
   const abbr = place.regionName ? STATE_ABBR[place.regionName.trim()] : undefined;
   if (!abbr) return undefined;
   const head = `${cityLoc}, ${abbr} Weather`;
+  // FIVE rungs, and the last two were added when the guard found "North Richland Hills": at
+  // twenty characters the name alone pushes even "— Hourly & 10-Day" to width 50 against a
+  // budget of 49, and clampTitle then cut the tail to "… Weather — Hourly", losing the horizon
+  // term that the whole title exists to carry. Where something has to go, "Hourly" goes before
+  // "10-Day" does: the ten-day form is the query that ranks (weather.com's top result for
+  // "phoenix weather" is titled "10-Day Weather Forecast for Phoenix, Arizona"), while hourly
+  // is served by the page regardless. The shortest rung still carries city, state and one
+  // intent term, which is the floor the guard asserts.
   const forms = [
     `${head} — Today, Hourly & 10-Day Forecast`,
     `${head} — Hourly & 10-Day Forecast`,
     `${head} — Hourly & 10-Day`,
+    `${head} — 10-Day Forecast`,
+    `${head} — 10-Day`,
   ];
   return forms.find((t) => titleWidth(t) <= TITLE_BODY_BUDGET) ?? forms[forms.length - 1];
 }
