@@ -331,6 +331,11 @@ describe("the English title of a US city page", () => {
   });
 });
 
+/** The places with no month anchor, each named rather than tolerated as a count: neither a
+ *  station with normals in reach nor a NOAA weather box with high/low rows. They get a view
+ *  paragraph without a month and no FAQ at all — a gap, never a guess. */
+const NO_MONTHS = new Set(["grand-forks", "allen", "orem"]);
+
 describe("the evergreen US city FAQ", () => {
   const us = (slug: string) => ({ countryCode: "US", name: title(slug), slug });
 
@@ -355,7 +360,7 @@ describe("the evergreen US city FAQ", () => {
         // A city with no verified month gets no FAQ rather than a guessed one. Named, not
         // tolerated: Grand Forks has no station with normals in reach and no NOAA box rows.
         if (f.hottest || f.coldest) bad.push(`${slug}: has months but no FAQ`);
-        else if (slug !== "grand-forks") bad.push(`${slug}: no months — expected only grand-forks`);
+        else if (!NO_MONTHS.has(slug)) bad.push(`${slug}: no months — not on the named list`);
         continue;
       }
       if (!hot.q.startsWith("What is the hottest month in ")) bad.push(`${slug}: hot question`);
@@ -417,7 +422,7 @@ describe("US place facts", () => {
     // shipped pool carries only Peoria, Arizona, and which city the slug resolves to is
     // unverified. One known exception, named, rather than a tolerance of "a few".
     expect(uncovered, "a profiled US place with no facts").toEqual(["peoria"]);
-    expect(facts.size, "the facts table shrank").toBeGreaterThanOrEqual(343);
+    expect(facts.size, "the facts table shrank").toBeGreaterThanOrEqual(393);
   });
 
   it("carries a real state, and only one of the fifty-one", () => {
