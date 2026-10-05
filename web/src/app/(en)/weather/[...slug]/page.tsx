@@ -18,6 +18,7 @@ import { primaryCityRobots } from "@/lib/seo/robots";
 import { hasForecastData } from "@/lib/seo/data-quality";
 import { windowVariantDescription } from "@/lib/seo/city-vertical-meta";
 import { cityDescOverride } from "@/lib/seo/city-desc-overrides";
+import { usCityTitle } from "@/lib/seo/us-city-copy";
 import { composeMetaDesc, fitMetaDesc } from "@/lib/seo/meta-description";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 
@@ -106,7 +107,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       };
     }
     const t = seoDict("en");
-    const title = clampTitle(t.metaTitle(label));
+    // US places get their own English title: it carries the state abbreviation, which is a
+    // primary query modifier in that market and absent from the shared template, and it names
+    // the ten-day horizon Americans actually search for instead of the sixteen-day one that
+    // belongs to the German market. Undefined everywhere else, so nothing changes outside the
+    // United States. See lib/seo/us-city-copy (usCityTitle).
+    const title = clampTitle(usCityTitle(r.city.name, "en", r.city) ?? t.metaTitle(label));
     // Lead with the hand-written profile where one exists (capitals, metropolises, holiday
     // destinations); composeMetaDesc cuts it at a clause boundary and keeps the intent template.
     const description = composeMetaDesc(cityDescOverride(r.city, "en", r.city.name), t.metaDesc(r.city.name, country));

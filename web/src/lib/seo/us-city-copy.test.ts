@@ -16,7 +16,8 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { usCityCopy, US_CITY_VIEWS, US_CITY_TEMPLATES, type UsCityView } from "./us-city-copy";
+import { usCityCopy, usCityTitle, US_CITY_VIEWS, US_CITY_TEMPLATES, US_STATE_ABBR, type UsCityView } from "./us-city-copy";
+import { clampTitle, titleWidth, TITLE_BODY_BUDGET } from "./title-clamp";
 import { US_CITY_FACTS } from "./us-city-facts";
 import { CITY_DESC_OVERRIDE_KEYS } from "./city-desc-overrides";
 import { TRANSLATION_LANGS } from "./i18n-seo";
@@ -263,6 +264,61 @@ describe("English extra paragraph for US places — the text", () => {
     }
     const unused = US_CITY_VIEWS.filter((v) => !calls.has(v));
     expect(unused, "views with a template but no caller").toEqual([]);
+  });
+});
+
+describe("the English title of a US city page", () => {
+  const us = (name: string, regionName?: string) => ({ countryCode: "US", name, regionName });
+
+  it("applies to English US places only", () => {
+    // The longest form is 53 wide and the budget is 49, so Phoenix gets the middle one. That
+    // is the function choosing a form that FITS, not the clamp amputating one that does not.
+    expect(usCityTitle("Phoenix", "en", us("Phoenix", "Arizona")))
+      .toBe("Phoenix, AZ Weather — Hourly & 10-Day Forecast");
+    for (const lang of TRANSLATION_LANGS) {
+      expect(usCityTitle("Phoenix", lang, us("Phoenix", "Arizona")), lang).toBeUndefined();
+    }
+    expect(usCityTitle("Rome", "en", { countryCode: "IT", regionName: "Lazio" })).toBeUndefined();
+    // An unrecognised region leaves the shared template in place rather than printing a gap.
+    expect(usCityTitle("Nowhere", "en", us("Nowhere", "Westeros"))).toBeUndefined();
+    expect(usCityTitle("Nowhere", "en", us("Nowhere"))).toBeUndefined();
+  });
+
+  it("covers every state the US corpus actually uses", () => {
+    // The facts table spells the state out; the title abbreviates it. A state in one and not
+    // the other means some city silently falls back to the shared template.
+    const missing = [...new Set(Object.values(US_CITY_FACTS).map((f) => f.state))]
+      .map((s) => s.replace(/^the /, ""))
+      .filter((s) => !US_STATE_ABBR[s]);
+    expect(missing, "states the title cannot abbreviate").toEqual([]);
+  });
+
+  it("fits the budget for every city in the corpus, so the clamp never cuts the intent tail", () => {
+    // THIS is the check that shaped the function. The shipped title "<City> Weather — Today,
+    // Hourly & 16-Day Forecast" is 49 wide for "Phoenix" and over budget for anything longer,
+    // and clampTitle cuts at the first separator — so every US city with a name past about
+    // eleven characters was already serving "<City> Weather — Today, Hourly" with the whole
+    // forecast tail clamped away. A title that fits carries all of it.
+    const bad: string[] = [];
+    for (const [slug, f] of Object.entries(US_CITY_FACTS)) {
+      const name = slug.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
+      const state = f.state.replace(/^the /, "");
+      const title = usCityTitle(name, "en", us(name, state))!;
+      if (!title) { bad.push(`${slug}: no title`); continue; }
+      if (titleWidth(title) > TITLE_BODY_BUDGET) bad.push(`${slug}: width ${titleWidth(title)} > ${TITLE_BODY_BUDGET}`);
+      if (clampTitle(title) !== title) bad.push(`${slug}: clamped — "${clampTitle(title)}"`);
+      if (!title.includes(`, ${US_STATE_ABBR[state]} Weather`)) bad.push(`${slug}: lost the state`);
+      // Every form must still carry an intent term; the shortest one is the floor.
+      if (!/10-Day/.test(title)) bad.push(`${slug}: lost the horizon term — "${title}"`);
+    }
+    expect(bad.slice(0, 15).join("\n")).toBe("");
+  });
+
+  it("is wired into the English weather route", () => {
+    const route = readFileSync(
+      join(process.cwd(), "src/app/(en)/weather/[...slug]/page.tsx"), "utf8");
+    expect(route).toContain("usCityTitle(");
+    expect(route).toContain('from "@/lib/seo/us-city-copy"');
   });
 });
 

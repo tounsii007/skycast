@@ -194,7 +194,11 @@ describe("the templates that build a title from a place name run it through the 
   // Grep, not execution: these live inside route modules that pull the place datasets, and the
   // point is that the CALL SITE is wrapped — which is exactly what was missing.
   const CASES: Array<[file: string, needle: RegExp]> = [
-    [join(APP_DIR, "(en)", "weather", "[...slug]", "page.tsx"), /clampTitle\(t\.metaTitle\(label\)\)/],
+    // Since v1.37.61 the English city title has a US branch in front of the shared template
+    // (lib/seo/us-city-copy, usCityTitle). BOTH have to sit inside the one clamp call, which is
+    // what this needle pins: the `??` must be INSIDE clampTitle(, not around it.
+    [join(APP_DIR, "(en)", "weather", "[...slug]", "page.tsx"),
+     /clampTitle\(usCityTitle\([^)]*\) \?\? t\.metaTitle\(label\)\)/],
     [join(APP_DIR, "(en)", "weather", "[...slug]", "page.tsx"), /clampTitle\(`\$\{reg\.regionName\}/],
     [join(APP_DIR, "(intl)", "[lang]", "weather", "[...slug]", "page.tsx"), /clampTitle\(vs \?/],
     ["src/components/seo/AirportWeatherView.tsx", /clampTitle\(s\("metaTitle"/],

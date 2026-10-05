@@ -63,6 +63,7 @@
 //      placeholders can all be filled rather than printing an empty slot.
 import { localizedCity } from "@/lib/place-i18n";
 import { usCityFacts, type UsCityFacts } from "./us-city-facts";
+import { titleWidth, TITLE_BODY_BUDGET } from "./title-clamp";
 
 /** The views this paragraph is written for — the same set de-city-copy covers, so the two
  *  language gates sit on exactly the same surface. */
@@ -261,6 +262,84 @@ export function usCityCopy(view: UsCityView, lang: string, place: UsCityPlace): 
   }
   return undefined;
 }
+
+/** Postal abbreviations, keyed by the region name the place store carries for a US city.
+ *  The abbreviation rather than the spelled-out state, for two measured reasons: Trends puts
+ *  "phoenix az weather" at 65 against "weather in phoenix" at 100, and every competitor title
+ *  in the SERP uses it ("Phoenix, AZ Weather Forecast", "Boise, ID"). It is also four to
+ *  fourteen characters shorter, which is what keeps the title inside its budget. The spelled-out
+ *  state is not lost: it is in the meta description lead and in the body paragraph. */
+const STATE_ABBR: Record<string, string> = {
+  Alabama: "AL", Alaska: "AK", Arizona: "AZ", Arkansas: "AR", California: "CA",
+  Colorado: "CO", Connecticut: "CT", Delaware: "DE", "District of Columbia": "DC",
+  Florida: "FL", Georgia: "GA", Hawaii: "HI", Idaho: "ID", Illinois: "IL", Indiana: "IN",
+  Iowa: "IA", Kansas: "KS", Kentucky: "KY", Louisiana: "LA", Maine: "ME", Maryland: "MD",
+  Massachusetts: "MA", Michigan: "MI", Minnesota: "MN", Mississippi: "MS", Missouri: "MO",
+  Montana: "MT", Nebraska: "NE", Nevada: "NV", "New Hampshire": "NH", "New Jersey": "NJ",
+  "New Mexico": "NM", "New York": "NY", "North Carolina": "NC", "North Dakota": "ND",
+  Ohio: "OH", Oklahoma: "OK", Oregon: "OR", Pennsylvania: "PA", "Rhode Island": "RI",
+  "South Carolina": "SC", "South Dakota": "SD", Tennessee: "TN", Texas: "TX", Utah: "UT",
+  Vermont: "VT", Virginia: "VA", Washington: "WA", "West Virginia": "WV", Wisconsin: "WI",
+  Wyoming: "WY",
+  // Territories the gazetteer also files under US.
+  "Puerto Rico": "PR", Guam: "GU", "U.S. Virgin Islands": "VI", "American Samoa": "AS",
+  "Northern Mariana Islands": "MP",
+};
+
+/**
+ * The `<title>` for a US city page in English, or `undefined` for every other page.
+ *
+ * WHY NOT THE SHARED TEMPLATE: `t.metaTitle` reads "<City> Weather — Today, Hourly & 16-Day
+ * Forecast" and it also carries /weather/italy/rome. Two things about it are wrong for the
+ * United States specifically, and both were measured on 05.10.2026:
+ *
+ *   • IT NEVER NAMES THE STATE. Trends ranks "phoenix az weather" 65, "az weather" 60 and
+ *     "arizona weather" 55 against "weather in phoenix" at 100, and every competing result
+ *     in that SERP names it. Ours named it nowhere.
+ *   • "16-DAY" IS NOT AN AMERICAN SEARCH TERM. The related-search blocks for Phoenix, Boise,
+ *     Denver, Buffalo, Oklahoma City and Miami return 10, 14, 15 and 30 days — never 16. The
+ *     top organic result for "phoenix weather" is literally titled "10-Day Weather Forecast
+ *     for Phoenix, Arizona". 16 days is the GERMAN horizon word ("wetter 16 tage", and the
+ *     German SERP titles read "16 Tage Trend"), which is why de-city-title keeps it there.
+ *     Naming ten days understates a page that serves sixteen; it does not misstate it, and no
+ *     American query asks for the longer number.
+ *
+ * The state ABBREVIATION also does the job the parenthesised region was doing for same-name
+ * places — "Columbus, OH" separates it from "Columbus, GA" more plainly than "Columbus (Ohio)"
+ * — so this takes the plain localized name rather than the region-qualified label.
+ *
+ * THREE LENGTHS, AND THAT IS THE POINT. The title body budget is 49 characters, and measuring
+ * what the clamp actually does to a 52-character title was the finding that shaped this
+ * function: `clampTitle` cuts at the first separator, so "Winston-Salem, NC Weather — Hourly &
+ * 10-Day Forecast" came back as "Winston-Salem, NC Weather" — the whole intent tail gone. The
+ * SHIPPED titles already had this problem without the state: every US city whose name runs past
+ * eleven characters was serving "<City> Weather — Today, Hourly", the "& 16-Day Forecast"
+ * silently clamped away. So this picks the richest form that FITS instead of handing the clamp
+ * something to amputate, and the shortest form still carries city, state and two intent words.
+ *
+ * Returns undefined when the region name is not a state we recognise, which leaves the shared
+ * template in place.
+ */
+export function usCityTitle(
+  cityLoc: string,
+  lang: string,
+  place: { countryCode: string; regionName?: string },
+): string | undefined {
+  if (lang !== "en") return undefined;
+  if (place.countryCode?.toUpperCase() !== "US") return undefined;
+  const abbr = place.regionName ? STATE_ABBR[place.regionName.trim()] : undefined;
+  if (!abbr) return undefined;
+  const head = `${cityLoc}, ${abbr} Weather`;
+  const forms = [
+    `${head} — Today, Hourly & 10-Day Forecast`,
+    `${head} — Hourly & 10-Day Forecast`,
+    `${head} — Hourly & 10-Day`,
+  ];
+  return forms.find((t) => titleWidth(t) <= TITLE_BODY_BUDGET) ?? forms[forms.length - 1];
+}
+
+/** For the guard: the states this title knows, so a missing one is visible rather than silent. */
+export const US_STATE_ABBR: Readonly<Record<string, string>> = STATE_ABBR;
 
 /** The views a template exists for — for the guard and for callers deciding whether to wire in. */
 export const US_CITY_VIEWS = Object.keys(TEMPLATES) as UsCityView[];
