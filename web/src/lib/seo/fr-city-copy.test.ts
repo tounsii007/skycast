@@ -34,6 +34,7 @@
 // Zufalls statt eine Frage des Wächters.
 import { describe, it, expect } from "vitest";
 import { slugify } from "@/lib/slug";
+import { OUTLOOK_CITIES } from "@/lib/outlook-cities";
 import {
   FR_CC,
   FR_VILLES,
@@ -382,5 +383,59 @@ describe("fr-city-copy: die FAQ", () => {
       }
     }
     expect(doppelt.slice(0, 10).join(String.fromCharCode(10)), `${doppelt.length} gleiche Antworten`).toBe("");
+  });
+});
+
+describe("fr-city-copy: erreicht die Tabelle echte Orte?", () => {
+  // DER BEFUND, DER DIESEN TEST ERZWUNGEN HAT (05.10.2026). Zwei Schluessel der ersten Charge
+  // haben NIE gerendert, und kein Waechter hat es gesehen:
+  //
+  //   "fr/dunkerque"           Der Ortsspeicher fuehrt Dunkerque unter seinem ENGLISCHEN Namen
+  //                            "Dunkirk" (86.263 Einwohner). slugify("Dunkirk") = "dunkirk".
+  //   "fr/evry-courcouronnes"  Der Speicher fuehrt "Évry" (51.900), nicht den Namen der
+  //                            fusionierten Gemeinde. slugify("Évry") = "evry".
+  //
+  // Beide Zeilen sahen beim Lesen tadellos aus. Genau die Fehlerklasse, an der `to/nukualofa`
+  // im Stadtportraet-Korpus eine ganze Charge lang still danebenlag.
+  //
+  // OUTLOOK_CITIES ist die im Repo liegende Top-200-je-Land-Teilmenge, also die einzige
+  // Ortsnamensquelle, die OHNE Datenbank zur Verfuegung steht. Fuer Frankreich reicht sie bis
+  // 42.294 Einwohner hinunter — unterhalb davon kann sie nichts bestaetigen, und ein Fehlen
+  // ist dort KEIN Befund. Oberhalb der 50.000, der Schwelle der lokalisierten Nebenansichten
+  // (SECONDARY_CITY_MIN_POP via cityDataRobotsLang), ist es einer.
+  const FR_LISTE = OUTLOOK_CITIES.filter((c) => c.countryCode === "FR");
+
+  /** Arrondissements und Pariser Quartiere sind STADTTEILE, keine Gemeinden: sie teilen das
+   *  Wetter ihrer Stadt und haben kein eigenes Departement. Der Ortsspeicher fuehrt sie mit
+   *  eigener Einwohnerzahl, was sie in jede Rangliste spuelt. */
+  const STADTTEIL = /^(Paris \d|\d+e Arrondissement|Lyon \d|Marseille \d)/i;
+  const QUARTIER = new Set(["Gare", "Maison Blanche", "Picpus", "Roquette", "Juan-les-Pins"]);
+  const GEMEINDEN = FR_LISTE.filter((c) => !STADTTEIL.test(c.name) && !QUARTIER.has(c.name));
+
+  it("liest ueberhaupt eine Liste", () => {
+    expect(FR_LISTE.length).toBeGreaterThan(150);
+    expect(GEMEINDEN.length).toBeGreaterThan(120);
+  });
+
+  it("fuehrt JEDE franzoesische Gemeinde ab 50.000 Einwohnern", () => {
+    // Das ist die Schwelle, ab der die neunzehn Nebenansichten auf Franzoesisch indexierbar
+    // sind. Eine Gemeinde darueber ohne Eintrag heisst: neunzehn Seiten ohne den Absatz.
+    const fehlt = GEMEINDEN
+      .filter((c) => c.pop >= 50_000 && !FR_VILLES[`fr/${slugify(c.name)}`])
+      .map((c) => `${c.name} (${c.pop}) -> fr/${slugify(c.name)}`);
+    expect(fehlt).toEqual([]);
+  });
+
+  it("hat keinen Schluessel, den in der Liste ein ANDERER Name belegt", () => {
+    // Die Gegenrichtung: ein Schluessel, der zwar schreibbar aussieht, aber im Speicher gar
+    // nicht existiert. Bestaetigt wird nur, was die Liste abdeckt; darunter schweigt sie.
+    const ausListe = new Set(GEMEINDEN.map((c) => slugify(c.name)));
+    const meine = Object.keys(FR_VILLES).filter((k) => k.startsWith("fr/")).map((k) => k.slice(3));
+    const bestaetigt = meine.filter((s) => ausListe.has(s));
+    // RATSCHE, keine Null: die Tabelle fuehrt bewusst auch Orte unter 42.294 (Chamonix,
+    // Saint-Tropez, Deauville, Étretat, die Korsen), die diese Liste nicht kennt. Die Zahl
+    // darf STEIGEN, und sie darf nicht fallen, ohne dass jemand nachsieht warum.
+    expect(bestaetigt.length, `nur ${bestaetigt.length} von ${meine.length} Schluesseln bestaetigt`)
+      .toBeGreaterThanOrEqual(155);
   });
 });
