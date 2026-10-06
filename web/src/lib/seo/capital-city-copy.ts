@@ -428,7 +428,7 @@ export function capitalCityTitle(
   const country = capitalCountryName(f.cc);
   const head = `${cityLoc}, ${country} Weather`;
   const forms = [
-    `${head} — Today, 14-Day & By Month`,
+    `${head} — Today, 14-Day & by Month`,
     `${head} — Today & 14-Day Forecast`,
     `${head} — 14-Day Forecast`,
     `${head} — Today & 14-Day`,
@@ -442,6 +442,108 @@ export function capitalCityTitle(
   ];
   return forms.find((t) => titleWidth(t) <= TITLE_BODY_BUDGET) ?? forms[forms.length - 1];
 }
+
+/**
+ * The `<title>` for a capital's SECONDARY view in English, or `undefined` for every other page.
+ *
+ * The weather page's title was the loudest gap but not the only one. The same probe run per view
+ * — `<city> <product> ` over all 221 capitals — says what each of these pages should be called,
+ * and in five of the seven the shipped English title names neither the country nor the phrase
+ * that is actually typed:
+ *
+ *   climate   `<city> Climate — Monthly Averages, Records & Trends`. "Monthly Averages" is the
+ *             statistician's phrase; `climate by month` came back for 188 of 221 capitals and
+ *             `average temperature by month` was the top continuation by a wide margin. This is
+ *             THE page for the finding that drives this whole layer, and it did not carry it.
+ *   air       `<city> Air Quality — AQI, PM2.5 & Pollen`. `air quality today` returned 193
+ *             continuations and `air pollution` 141; "AQI" alone draws nothing on its own.
+ *   uv        `<city> UV Index — Sun Safety & 7-Day Forecast`. `uv index today` 186,
+ *             `uv index by month` 113. "Sun Safety" and the seven-day frame draw neither.
+ *   pollen    `<city> Pollen Forecast — Grass, Birch & Ragweed`. The English product word is
+ *             `pollen count` (154 continuations) and not "pollen forecast" (29) — the mirror
+ *             image of German, where "Pollenflug" is the word and a calque of it draws nothing.
+ *   nowcast   `<city> Rain Radar — Rain in the Next 2 Hours`. "rain radar" is right (182) and
+ *             `live` is its first continuation (103); only the country is missing.
+ *   besttime  `Best Time to Visit <city> — Month-by-Month Weather` is already the measured
+ *             phrasing on both halves (`best time to visit … is` 224, `… month by month` 222).
+ *             Only the country is added.
+ * /weather-history is deliberately absent even though the probe gives it a phrasing too: the
+ * family is in RETIRED_VIEWS, so a better title there would be advertised to nobody.
+ *
+ * Each list degrades the same way and for the same reason as the weather title: `clampTitle` cuts
+ * at the FIRST separator, so a title over budget loses its whole tail rather than a word. Where a
+ * long country name will not fit, the country goes and the product phrase stays — on these pages
+ * the product phrase IS the query, which is the opposite of the weather page, where the country
+ * outranks the horizon word.
+ */
+export function capitalViewTitle(
+  view: CapitalCityView,
+  cityLoc: string,
+  lang: string,
+  place: CapitalCityPlace,
+): string | undefined {
+  const f = lookup(lang, place);
+  if (!f) return undefined;
+  const country = capitalCountryName(f.cc);
+  const h = `${cityLoc}, ${country}`;
+  const c = cityLoc;
+  const FORMS: Partial<Record<CapitalCityView, string[]>> = {
+    climate: [
+      `${h} Weather by Month — Climate Averages`,
+      `${h} Weather by Month & Averages`,
+      `${h} Weather by Month`,
+      `${c} Weather by Month — Climate Averages`,
+      `${c} Weather by Month`,
+    ],
+    air: [
+      `${h} Air Quality Today — AQI & PM2.5`,
+      `${h} Air Quality Today — AQI`,
+      `${h} Air Quality Today`,
+      `${c} Air Quality Today — AQI & PM2.5`,
+      `${c} Air Quality Today`,
+    ],
+    uv: [
+      `${h} UV Index Today — Hourly & by Month`,
+      `${h} UV Index Today — Hourly`,
+      `${h} UV Index Today`,
+      `${c} UV Index Today — Hourly & by Month`,
+      `${c} UV Index Today`,
+    ],
+    pollen: [
+      `${h} Pollen Count Today — 4-Day Forecast`,
+      `${h} Pollen Count Today — 4 Days`,
+      `${h} Pollen Count Today`,
+      `${c} Pollen Count Today — 4-Day Forecast`,
+      `${c} Pollen Count Today`,
+    ],
+    nowcast: [
+      `${h} Rain Radar — Live, Next 2 Hours`,
+      `${h} Rain Radar — Live`,
+      `${h} Rain Radar`,
+      `${c} Rain Radar — Live, Next 2 Hours`,
+      `${c} Rain Radar — Live`,
+    ],
+    besttime: [
+      `Best Time to Visit ${h} — Month by Month`,
+      `Best Time to Visit ${h} — by Month`,
+      `Best Time to Visit ${h}`,
+      `Best Time to Visit ${c} — Month by Month`,
+      `Best Time to Visit ${c}`,
+    ],
+    // NO `history` ENTRY, although the probe gives it one (`historical data` 97, `by month` 76).
+    // /weather-history is in RETIRED_VIEWS: noindex, out of the sitemap, kept whole for anyone
+    // who opens it but no longer advertised. A title fix on a noindex family buys nothing — that
+    // is a gate question, not a copy question, and the German campaign reached the same verdict
+    // about /long-range-forecast. The BODY paragraph still reaches the page through ViewProse.
+  };
+  const forms = FORMS[view];
+  if (!forms) return undefined;
+  return forms.find((t) => titleWidth(t) <= TITLE_BODY_BUDGET) ?? forms[forms.length - 1];
+}
+
+/** The views a title exists for — for the guard and for callers deciding whether to wire in. */
+export const CAPITAL_TITLE_VIEWS: CapitalCityView[] =
+  ["climate", "air", "uv", "pollen", "nowcast", "besttime"];
 
 /**
  * The evergreen questions Google's own "People also ask" raises for a capital, answered — or an

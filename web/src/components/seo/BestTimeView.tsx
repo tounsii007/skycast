@@ -38,7 +38,7 @@ import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
-import { capitalCityCopy } from "@/lib/seo/capital-city-copy";
+import { capitalCityCopy, capitalViewTitle } from "@/lib/seo/capital-city-copy";
 import { CitySuggestions } from "@/components/seo/CitySuggestions";
 import { ShuffledDestinations } from "@/components/seo/ShuffledDestinations";
 import { monthName } from "@/lib/seo/month-name";
@@ -164,7 +164,12 @@ export async function bestTimeMetadata(segments: string[], lang: string): Promis
   if (!p) return { title: hubStrings(lang)("bt.metaTitle") };
   const climProbe = await getClimateDirectProbeCached(p.lat, p.lon, new Date().getUTCFullYear());
   localizeName(p, lang);
-  const title = t("metaTitle", { name: p.name });
+  // `Best Time to Visit {name} — Month-by-Month Weather` is already the measured phrasing on
+  // both halves (`best time to visit … is` 224 continuations, `… month by month` 222). What it
+  // lacked was the country, which Trends ranks a primary query modifier and which every
+  // competing SERP title carries. See lib/seo/capital-city-copy (capitalViewTitle).
+  const title = capitalViewTitle("besttime", p.name, lang, { name: p.name, countryCode: p.countryCode, slug: p.slug })
+    ?? t("metaTitle", { name: p.name });
   // Lead with the same evergreen, per-place paragraph the body opens with (localizeName ran
   // above, so p.name is already the localized name the body uses).
   const description = cityVerticalDescription("besttime", lang as never, { name: p.name, lat: p.lat, countryCode: p.countryCode }, t("metaDesc", { name: p.name }));

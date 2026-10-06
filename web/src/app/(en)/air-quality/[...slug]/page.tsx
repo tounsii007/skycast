@@ -14,6 +14,7 @@ import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
+import { capitalViewTitle } from "@/lib/seo/capital-city-copy";
 import { AirQuality } from "@/components/seo/AirQuality";
 
 export const revalidate = 1800;
@@ -35,7 +36,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // The heading carries the region for same-name places (place-disambiguation.ts); the <title>
   // has to match it, or the SERP row stays as ambiguous as the page used to be.
   const cityTitle = cityLabelWithRegion(city.name, city, "en");
-  const title = ps("en", "aqi.metaTitle", { city: cityTitle });
+  // And the capital/world-city layer in front of it, from the per-view probe: ``<city> air quality today` returned 193 continuations and `air pollution` 141, while the shipped title led on "AQI" and named no country.`
+  // Returns undefined for every other place and every other language, so nothing else moves.
+  // See lib/seo/capital-city-copy (capitalViewTitle).
+  const title = capitalViewTitle("air", cityTitle, "en", city) ?? ps("en", "aqi.metaTitle", { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.
   const description = cityVerticalDescription("air", "en", city, ps("en", "aqi.metaDesc", { city: city.name, country }));

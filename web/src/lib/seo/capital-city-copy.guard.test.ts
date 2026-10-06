@@ -9,6 +9,8 @@ import {
   CAPITAL_SEARCH_COUNTRY,
   capitalCityCopy,
   capitalCityTitle,
+  capitalViewTitle,
+  CAPITAL_TITLE_VIEWS,
   capitalCityFaq,
   capitalCountryName,
   capitalCountryPhrase,
@@ -352,6 +354,108 @@ describe("the title", () => {
     // Typing "turkiye weather" returns "turkey weather" as Google's own first suggestion.
     expect(capitalCountryName("TR")).toBe("Turkey");
     expect(CAPITAL_SEARCH_COUNTRY.TR).toBe("Turkey");
+  });
+});
+
+describe("the secondary-view titles", () => {
+  it("fits the body budget for every place and every view", () => {
+    const over: string[] = [];
+    for (const key of CAPITAL_CITY_KEYS) {
+      const place = placeOf(key);
+      for (const v of CAPITAL_TITLE_VIEWS) {
+        const t = capitalViewTitle(v, place.name, "en", place);
+        if (!t) { over.push(`${key}/${v}: no title`); continue; }
+        if (titleWidth(t) > TITLE_BODY_BUDGET) over.push(`${key}/${v}: ${titleWidth(t)} — ${t}`);
+      }
+    }
+    expect(over).toEqual([]);
+  });
+
+  it("keeps the measured product phrase on every rung, whatever has to go", () => {
+    // On these pages the product phrase IS the query — "weather by month", "pollen count",
+    // "rain radar" — which is the opposite of the weather page, where the country outranks the
+    // horizon word. So the country may fall away for a long name and the phrase may not.
+    const PHRASE: Record<string, RegExp> = {
+      climate: /Weather by Month/,
+      air: /Air Quality Today/,
+      uv: /UV Index Today/,
+      pollen: /Pollen Count Today/,
+      nowcast: /Rain Radar/,
+      besttime: /Best Time to Visit/,
+    };
+    const bad: string[] = [];
+    for (const key of CAPITAL_CITY_KEYS) {
+      const place = placeOf(key);
+      for (const v of CAPITAL_TITLE_VIEWS) {
+        const t = capitalViewTitle(v, place.name, "en", place)!;
+        if (!PHRASE[v].test(t)) bad.push(`${key}/${v}: ${t}`);
+        if (!t.includes(place.name)) bad.push(`${key}/${v}: no city — ${t}`);
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+
+  it("names the country wherever it fits", () => {
+    // The country is dropped only under length pressure. If it is missing on a title that would
+    // still fit with it, a rung was lost.
+    const bad: string[] = [];
+    for (const key of CAPITAL_CITY_KEYS) {
+      const place = placeOf(key);
+      const country = capitalCountryName(place.countryCode);
+      for (const v of CAPITAL_TITLE_VIEWS) {
+        const t = capitalViewTitle(v, place.name, "en", place)!;
+        if (t.includes(country)) continue;
+        const withCountry = t.replace(place.name, `${place.name}, ${country}`);
+        if (titleWidth(withCountry) <= TITLE_BODY_BUDGET) bad.push(`${key}/${v}: ${t}`);
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+
+  it("offers no title for a retired view", () => {
+    // /weather-history, /long-range-forecast, /mountain-weather and the rest are noindex and out
+    // of the sitemap. A better title there would be advertised to nobody, and a dead entry is
+    // something the next reader has to rule out. The BODY paragraph still reaches those pages.
+    for (const v of ["history", "longrange", "mountain", "outdoor", "wind", "soaring", "confidence"] as const) {
+      expect(CAPITAL_TITLE_VIEWS, v).not.toContain(v);
+      expect(capitalViewTitle(v, "Cairo", "en", placeOf("eg/cairo")), v).toBeUndefined();
+    }
+  });
+
+  it("is wired at an English call site for each view it covers", () => {
+    // A title nobody calls is the same dead weight as a template nobody renders, and here it is
+    // harder to notice because the function returns a perfectly good string either way.
+    const SITES: Record<string, string> = {
+      climate: "src/components/seo/ClimateCityView.tsx",
+      air: "src/app/(en)/air-quality/[...slug]/page.tsx",
+      uv: "src/app/(en)/uv-index/[...slug]/page.tsx",
+      pollen: "src/app/(en)/pollen/[...slug]/page.tsx",
+      nowcast: "src/app/(en)/rain-nowcast/[...slug]/page.tsx",
+      besttime: "src/components/seo/BestTimeView.tsx",
+    };
+    for (const v of CAPITAL_TITLE_VIEWS) {
+      const file = SITES[v];
+      expect(file, `no call site recorded for ${v}`).toBeTruthy();
+      const src = readFileSync(join(process.cwd(), file), "utf8");
+      expect(src, `${file} does not call capitalViewTitle("${v}", …)`).toContain(`capitalViewTitle("${v}"`);
+    }
+  });
+
+  it("stands in front of the shared template, not behind it", () => {
+    // Where a title site DOES run clampTitle, the `??` chain has to sit inside the one call, and
+    // finished-title-length.test.ts pins that for the weather page. These six sites do not clamp
+    // at all — /climate ships `{city} Climate — Monthly Averages, Records & Trends` unclamped
+    // today, which is a pre-existing state of the shared template and not something this layer
+    // changes for the other 1.1M cities. What this layer guarantees instead is that its OWN
+    // rungs never exceed the budget, which the first test in this block measures over all 223
+    // places. So what is asserted here is only the precedence: the capital branch must be
+    // evaluated BEFORE the shared template, or it never shows.
+    const src = readFileSync(join(process.cwd(), "src/components/seo/ClimateCityView.tsx"), "utf8");
+    const cap = src.indexOf('capitalViewTitle("climate"');
+    const shared = src.indexOf('p("climate.city.metaTitle"');
+    expect(cap).toBeGreaterThan(-1);
+    expect(shared).toBeGreaterThan(-1);
+    expect(cap).toBeLessThan(shared);
   });
 });
 

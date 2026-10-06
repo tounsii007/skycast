@@ -42,7 +42,7 @@ import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
-import { capitalCityCopy } from "@/lib/seo/capital-city-copy";
+import { capitalCityCopy, capitalViewTitle } from "@/lib/seo/capital-city-copy";
 
 const round = (n: number) => Math.round(n);
 const monthsShort = (bcp: string) => Array.from({ length: 12 }, (_, m) => monthName(bcp, m, "short"));
@@ -90,7 +90,13 @@ export async function climateCityMetadata(slug: string, lang: PageLang): Promise
   // „Klimatabelle" ist die Suchformel, „Klima von" ist Lexikondeutsch - gemessen am 06.10.2026
   // (siehe de-city-copy, ANSICHT_TITEL.climate). Nur der <title>: der Dataset-Name im JSON-LD
   // beschreibt weiter den Datensatz und muss dem Seitentitel nicht gleichen.
-  const title = deViewTitle("climate", cityLoc, lang, r.city) ?? p("climate.city.metaTitle", { city: cityLoc });
+  // Und fuer die Hauptstaedte auf Englisch, aus derselben Art Messung: `climate by month` kam
+  // fuer 188 von 221 Hauptstaedten zurueck und `average temperature by month` war die erste
+  // Fortsetzung mit Abstand, waehrend der englische Titel "Monthly Averages" sagte und das Land
+  // nirgends nannte. Siehe lib/seo/capital-city-copy (capitalViewTitle).
+  const title = deViewTitle("climate", cityLoc, lang, r.city)
+    ?? capitalViewTitle("climate", cityLoc, lang, r.city)
+    ?? p("climate.city.metaTitle", { city: cityLoc });
   // Wie bei den uebrigen Ansichten: deutscher Ortsabsatz als Lead, sonst unveraendert.
   const description = composeMetaDesc(deVerticalLead("climate", lang, r.city), p("climate.city.metaDesc", { city: cityLoc, country }));
   // THE path, from the RESOLVED place through the one shared rule (lib/seo/view-path), which takes
