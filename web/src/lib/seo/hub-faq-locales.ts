@@ -253,7 +253,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
     "dir.pick2L": "Voorbij de lijst",
     "dir.pick2": "Miljoenen andere plaatsen hebben een eigen weerpagina, bereikbaar via de zoekbalk of via de landenpagina; er ontbreekt niets alleen omdat het hier niet is afgedrukt.",
     "dir.pick3L": "Wat elke stadspagina geeft",
-    "dir.pick3": "Een actuele verwachting, uur voor uur en tot 16 dagen, plus klimaatgemiddelden, luchtkwaliteit en pollen waar er voor die plaats gegevens zijn.",
+    "dir.pick3": "Een actuele verwachting, uur voor uur en 14 dagen vooruit (zelfs tot 16), plus klimaatgemiddelden, luchtkwaliteit en pollen waar er voor die plaats gegevens zijn.",
     "dir.statCountries": "Landen in de lijst",
     "dir.statCities": "Steden in de selectie",
     "dir.statSearch": "Via zoeken bereikbaar",

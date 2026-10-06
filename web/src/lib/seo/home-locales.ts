@@ -45,10 +45,10 @@ export const HOME_LOCALES: Record<string, Record<string, string>> = {
     "home.intro": "Previsões meteorológicas rápidas e precisas para mais de um milhão de lugares: condições atuais, previsão horária e a 16 dias, radar de chuva, vento, qualidade do ar, pólen, UV e recordes climáticos — em 34 idiomas.",
   },
   nl: {
-    "home.metaTitle": "Weer vandaag, 16-daagse verwachting & buienradar – Weathervio",
-    "home.metaDesc": "Actueel weer, uur- en 16-daagse verwachting, buienradar, wind, luchtkwaliteit, pollen en UV voor meer dan een miljoen plaatsen.",
+    "home.metaTitle": "Weer vandaag, 14-daagse verwachting & buienradar – Weathervio",
+    "home.metaDesc": "Actueel weer, uur- en 14-daagse verwachting, buienradar, wind, luchtkwaliteit, pollen en UV voor meer dan een miljoen plaatsen.",
     "home.h1": "Weathervio – live weer, radar, luchtkwaliteit en klimaat wereldwijd",
-    "home.intro": "Snelle en nauwkeurige weersverwachtingen voor meer dan een miljoen plaatsen: actuele omstandigheden, uur- en 16-daagse verwachting, buienradar, wind, luchtkwaliteit, pollen, UV en klimaatrecords – in 34 talen.",
+    "home.intro": "Snelle en nauwkeurige weersverwachtingen voor meer dan een miljoen plaatsen: actuele omstandigheden, uur- en 14-daagse verwachting die tot 16 dagen doorloopt, buienradar, wind, luchtkwaliteit, pollen, UV en klimaatrecords – in 34 talen.",
   },
   pl: {
     "home.metaTitle": "Pogoda dziś, prognoza na 16 dni i radar – Weathervio",

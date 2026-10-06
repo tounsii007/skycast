@@ -1469,7 +1469,7 @@ export const EXTRA_LOCALES: Record<string, Record<string, string>> = {
     "season.Summer": "Zomer",
     "season.Winter": "Winter",
     "seasonBySeason": "Seizoen per seizoen",
-    "sourceNote": "Advies over de reistijd op basis van 10 jaar klimaatnormalen + een live 16-daagse verwachting · Gegevens: Open-Meteo / ECMWF ERA5.",
+    "sourceNote": "Advies over de reistijd op basis van 10 jaar klimaatnormalen + een live 14-daagse verwachting die tot 16 dagen doorloopt · Gegevens: Open-Meteo / ECMWF ERA5.",
     "summaryBest": "De beste tijd om {name} te bezoeken is {months}, wanneer de gemiddelde temperatuur rond {temp} °C ligt en het aangenaam en droger is. Hieronder: een live tweewekenverwachting, een overzicht per maand en het seizoensbeeld – allemaal uit de klimaatgegevens van de afgelopen 10 jaar.",
     "summaryNone": "Een gids per maand voor temperatuur en neerslag in {name}, op basis van de klimaatgegevens van de afgelopen 10 jaar.",
     "tag.Cold": "Koud",
