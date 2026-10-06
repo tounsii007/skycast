@@ -608,6 +608,20 @@ describe("the wiring", () => {
     }
   });
 
+  it("is wired on BOTH title branches of the English weather route", () => {
+    // The route has two: the resolved-place branch and the FALLBACK, which answers when the
+    // place store is unavailable. Only the first was wired, and nothing in the test suite could
+    // see it — a local fetch could: /weather/egypt/cairo served the old title while
+    // /air-quality/egypt/cairo beside it already carried the new one. The fallback is not just a
+    // dev-environment detail, it is what a crawler gets during a store outage, and the api
+    // wedged for two and three quarter hours on 06.10.2026.
+    const src = readFileSync(join(process.cwd(), "src/app/(en)/weather/[...slug]/page.tsx"), "utf8");
+    const hits = [...src.matchAll(/capitalCityTitle\(/g)].length;
+    expect(hits, "expected the resolved branch AND the fallback branch").toBeGreaterThanOrEqual(2);
+    // And in the fallback the chain has to sit inside the one clampTitle call, like the other.
+    expect(src).toMatch(/clampTitle\(variant[\s\S]{0,260}?capitalCityTitle\(fb\.name/);
+  });
+
   it("adds the FAQ to the city page", () => {
     const src = readFileSync(join(process.cwd(), "src/components/seo/CityWeather.tsx"), "utf8");
     expect(src).toContain("capitalCityFaq(lang, city, cityLoc)");

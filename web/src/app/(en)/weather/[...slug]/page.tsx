@@ -167,7 +167,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const country = countryName(fb.countryCode);
     const basePath = cityPath(fb);
     const canonical = `${SITE_URL}${basePath}${variant ? `/${variant}` : ""}`;
-    const title = clampTitle(variant ? VARIANT_META.metaTitle[variant](fb.name) : seoDict("en").metaTitle(fb.name));
+    // The capital branch belongs HERE TOO, and local verification is what showed it: with the
+    // place store unavailable this fallback is the branch that answers, and it served
+    // "Cairo Weather — Today, Hourly & 16-Day Forecast" while /air-quality/egypt/cairo next to
+    // it already carried the new title. That is not only a dev-environment detail — this path
+    // is what a crawler gets during a store outage, and the api wedged for two and three
+    // quarter hours on 06.10.2026. A degraded render that also reverts the title is the case
+    // lib/seo (crawler-sieht-degradierten-render) exists to avoid. The variant pages keep their
+    // own template, as they do above.
+    const title = clampTitle(variant
+      ? VARIANT_META.metaTitle[variant](fb.name)
+      : (usCityTitle(fb.name, "en", fb) ?? capitalCityTitle(fb.name, "en", fb) ?? seoDict("en").metaTitle(fb.name)));
     const description = windowVariantDescription(variant, "en", fb, variant ? VARIANT_META.metaDesc[variant](fb.name, country) : seoDict("en").metaDesc(fb.name, country));
     const robots = primaryCityRobots(fb, hasForecastData(await getForecastCached(fb.lat, fb.lon, fb.timezone)), variant ? VARIANT_MIN_POP : PRIMARY_CITY_MIN_POP);
     const indexable = !robots;
