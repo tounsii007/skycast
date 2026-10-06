@@ -30,6 +30,7 @@ import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { itCityCopy, itViewTitle } from "@/lib/seo/it-city-copy";
+import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
 import { capitalCityCopy } from "@/lib/seo/capital-city-copy";
 import { NearbyInView } from "@/components/seo/NearbyInView";
@@ -125,6 +126,9 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
   // van deze pagina (lib/seo/nl-city-copy). Overal elders undefined, en de aanroeper laat
   // haar dan weg — in het slechtste geval ontbreekt er dus een alinea.
   const nlContext = nlCityCopy("history", lang, city);
+  // Y el párrafo español para los municipios españoles, con la misma puerta: lengua `es`
+  // Y país ES. Fuera de ahí devuelve undefined y ViewProse lo descarta.
+  const esContext = esCityCopy("history", lang, city);
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
   // The /weather leaf of the RESOLVED place, built ONCE: every crumb, breadcrumb link and sibling
   // path below rewrites this one string instead of calling cityPath() again — it cost 13.1 us a
@@ -302,7 +306,7 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
       <NearbyInView city={city} lang={lang} hrefFor={(c) => `${prefix}${cityPath(c).replace("/weather/", "/weather-history/")}`} />
       {/* Ortsabsatz direkt vor den Fragen – derselbe Platz wie auf den übrigen Ansichten
           (ViewProse, v1.26.11). Diese Seite trug als einzige Stadtansicht gar keinen. */}
-      <ViewProse paragraphs={[deContext, usContext, frContext, ptContext, capContext, nlContext, itContext]} />
+      <ViewProse paragraphs={[deContext, usContext, frContext, ptContext, capContext, nlContext, itContext, esContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

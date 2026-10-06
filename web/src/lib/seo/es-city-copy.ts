@@ -1,0 +1,582 @@
+// PÁRRAFO ESPAÑOL PARA LOS MUNICIPIOS ESPAÑOLES — en cada vista, en una sola lengua.
+//
+// Hermano de de-city-copy.ts, us-city-copy.ts y fr-city-copy.ts, con la misma puerta y el mismo
+// contrato: el párrafo aparece ÚNICAMENTE si la lengua de la página es el español Y el lugar está
+// en España. Ningún otro mercado, ninguna otra lengua. No es una precaución, es el encargo del
+// 06.10.2026 — mejorar las páginas españolas de las ciudades españolas sin tocar las otras
+// treinta y tres lenguas ni las páginas españolas de ciudades extranjeras. Editar las cadenas
+// comunes (i18n-seo, city-vertical-context) habría hecho exactamente eso.
+//
+// `esCityCopy` es por tanto la única puerta, y comprueba cuatro cosas en este orden: lengua,
+// país, gemelo en sombra, ficha. Si falta una devuelve `undefined` y el llamante renderiza como
+// antes. El riesgo del fichero queda acotado por arriba: como mucho falta un párrafo, nunca
+// aparece uno falso.
+//
+// ── POR QUÉ LA PUERTA ES ESPAÑA Y NO «EL ESPAÑOL» ─────────────────────────────────────────
+//
+// Es el riesgo propio de esta capa y no lo tenía ninguna de las tres hermanas en este grado. El
+// español es oficial en veintiún países y los nombres se repiten con ciudades grandes al otro
+// lado: Valencia y Barcelona están también en Venezuela, Córdoba en Argentina, León y Guadalajara
+// en México, Cartagena en Colombia, Santiago en Chile. Un párrafo sobre «la provincia de
+// Barcelona, en Cataluña» servido en la Barcelona venezolana no es una torpeza de estilo: es un
+// error de hecho. El guardián prueba los casos NEGATIVOS, no los positivos.
+//
+// ── LO QUE PIDE LA BÚSQUEDA ESPAÑOLA, MEDIDO EL 06.10.2026 ────────────────────────────────
+//
+// Google Trends España (media de doce meses, vía /trends/api/explore) y los bloques «Otras
+// personas también buscan» de google.es (hl=es, gl=es) sobre Madrid, Zaragoza, Sevilla, Valencia
+// y Málaga.
+//
+//   «EL TIEMPO»        Consultas asociadas a «tiempo madrid»: `el tiempo madrid` 100,
+//                      `tiempo madrid hoy` 17, `tiempo madrid mañana` 15,
+//                      `tiempo madrid 14 dias` 5. La forma con artículo manda.
+//   14 DÍAS, NO 16     Media de Trends ES a doce meses, todas en una sola comparación:
+//                      `tiempo 14 dias` 59,8 · `tiempo por horas` 42,5 · `tiempo 25 dias` 0,4 ·
+//                      `tiempo 16 dias` 0,1. Catorce días pesa unas SEISCIENTAS VECES más que
+//                      dieciséis, que es el horizonte alemán y entró aquí traducido. Los títulos
+//                      de la competencia lo confirman uno a uno: eltiempo.es «El Tiempo en
+//                      Madrid, Madrid - 14 días», Ventusky «Madrid - Pronóstico de 14 días»,
+//                      AEMET «Predicción 7 días».
+//   «POR HORAS»        Sí tiene demanda real, y esto separa al mercado español del alemán: allí
+//                      «stündlich» aparecía en 19 de 200 listas, aquí `tiempo por horas` es la
+//                      segunda formulación más buscada y «Tiempo: madrid horas» sale en las
+//                      búsquedas asociadas de cada ciudad probada.
+//   LA PROVINCIA       AEMET «El Tiempo: Zaragoza (Zaragoza)», eltiempo.es «en Zaragoza,
+//                      Zaragoza»; AccuWeather sube a la comunidad, «Zaragoza, Aragón, España».
+//                      Ni la una ni la otra estaban en el texto de ninguna vista de este sitio.
+//   EL ÍNDICE ICA      La calidad del aire en España no se lee en un AQI: el buscador devuelve
+//                      «Índice de la calidad del aire (ICA) de Madrid» y el portal municipal.
+//   LA CALIMA          `calima canarias` trae hoy, mapa, mañana, Tenerife, satélite, Aemet —
+//                      demanda diaria y perenne, y una palabra que ninguna traducción alcanza.
+//   LOS AVISOS         La propia tarjeta de Google para «tiempo madrid» mostraba «Aviso amarillo
+//                      por tormentas — AEMET», y el artículo del terral, «aviso naranja». Es el
+//                      vocabulario oficial de riesgo, lo que en Francia es la vigilance.
+//   EL POLEN           `polen madrid` pide gramíneas, olivo, arizónicas, «niveles de polen hoy».
+//                      El olivo es específicamente español y no estaba escrito en ningún sitio.
+//   EL AGUA DEL MAR    `temperatura del agua del mar en valencia` abre un bloque entero, y las
+//                      asociadas piden el agua POR MESES y por playa.
+//   LOS MESES          `mes más frío en madrid` devuelve «Temperatura media Madrid meses»,
+//                      «…invierno», «…enero», «Precipitaciones Madrid por meses». La demanda de
+//                      clima mensual existe igual que en el mercado estadounidense.
+//
+// De ahí NO se sigue que haya que amontonar estas palabras — hace veinte años que eso no es un
+// factor de posicionamiento y se lee como una máquina. Se siguen dos cosas, y las dos están en
+// las plantillas de abajo:
+//
+//   1. CADA VISTA HABLA SU PROPIA PALABRA ESPAÑOLA. La de radar dice «radar de lluvia» y «en
+//      directo»; la de aire, «ICA», «partículas finas» y «calima»; la de polen nombra el olivo y
+//      las gramíneas; la de clima dice «valores normales» y «precipitaciones»; la de calor,
+//      «ola de calor» y «noches tropicales»; las de riesgo, «aviso amarillo». Hasta ahora todas
+//      llevaban el mismo párrafo de geometría solar, que no contenía ninguna de ellas.
+//   2. EL PÁRRAFO NOMBRA LA PROVINCIA O LA COMUNIDAD Y SITÚA EL MUNICIPIO.
+//
+// ── LO QUE SE DEJÓ FUERA, Y POR QUÉ ESO TAMBIÉN ES UN RESULTADO ───────────────────────────
+//
+// La DANA y la gota fría. Medido en «dana valencia», las asociadas son víctimas, 2024, 2025,
+// presidente, dónde fue, mapa: es demanda de NOTICIA sobre una catástrofe con más de doscientos
+// muertos, no demanda perenne de una página de previsión. Perseguirla desde la ficha de una
+// ciudad sería a la vez mal SEO y mala educación. El mecanismo —aire frío en altura sobre un mar
+// todavía caliente— se explica donde toca, en la vista de inundación y en la de clima
+// mediterráneo, sin usar el nombre del episodio como gancho.
+//
+// ── CUATRO REGLAS DE CONSTRUCCIÓN, CADA UNA DE UN ERROR AJENO YA PAGADO ───────────────────
+//
+//   1. {entorno} ES OBLIGATORIO EN CADA PLANTILLA. En la capa francesa la primera versión
+//      rindió 841 párrafos IDÉNTICOS de 3 003, porque treinta y tres municipios de la
+//      Île-de-France comparten departamento, región y tipo de clima. Aquí pasaría igual o peor:
+//      veintiún municipios de esta tabla son de la Comunidad de Madrid con el mismo clima, y
+//      veintitrés de la provincia de Barcelona. Solo el `entorno` los distingue, así que el
+//      guardián lo exige — es una propiedad estructural, no una estadística que administrar.
+//   2. NUNCA UNA PREPOSICIÓN DELANTE DE {viento}. El nombre del viento trae su artículo puesto
+//      («el cierzo», «la galerna», «los alisios»), de modo que solo aparece en APOSICIÓN entre
+//      guiones. Eso resuelve de un golpe el segundo problema: «los alisios» va en plural y «la
+//      galerna» en singular, y una plantilla no puede concordar las dos si lleva un verbo detrás.
+//      Misma solución que `vent` en la capa francesa, por el mismo motivo.
+//   3. NINGUNA PLANTILLA REMITE AL CONTENIDO DE {entorno}. Sobre ciento cuarenta y ocho
+//      municipios por diecinueve vistas, ninguna plantilla puede saber de qué habla el entorno:
+//      «y eso es justo lo que decide si el aire se renueva» colocado detrás de «sobre un cerro
+//      que el Tajo rodea por tres lados» es una frase que no sigue. La lección es alemana y
+//      costó una muestra de seis ciudades.
+//   4. EL ÁMBITO LO PONE `ambitoEn()`, NO LA PLANTILLA. En España la provincia suele llamarse
+//      como su capital, así que «en la provincia de Zaragoza» detrás de Zaragoza sería la forma
+//      normal y no la excepción. La plantilla coloca {ambito} y no decide nada.
+//
+// TIPOGRAFÍA: raya con espacios a los dos lados ( — ), como manda la casa para el español, y
+// comillas « » si alguna vez hiciera falta (no hace falta aquí). lib/seo/typography.guard lee
+// este fichero también.
+import { stableHash } from "./stable-hash";
+import { localizedCity } from "@/lib/place-i18n";
+import {
+  CLIMA_MECANICA,
+  CLIMA_MECANICA_2,
+  CLIMA_MECANICA_3,
+  CLIMA_NOMBRE,
+  ambitoEn,
+  esMunicipioFichas,
+  esPaginaEsEs,
+  provSinTautologia,
+  type EsMunicipioFichas,
+  type EsMunicipioRef,
+} from "./es-city-facts";
+
+/** Las vistas para las que hay párrafo español. Los nombres siguen EXACTAMENTE los de
+ *  DeCityView y FrCityView: los mismos diecinueve puntos de engarce, así no hay nada que
+ *  traducir en el sitio de llamada y hay un solo lugar que releer cuando se añada una vista. */
+export type EsCityView =
+  | "weather"
+  | "nowcast"
+  | "pollen"
+  | "air"
+  | "uv"
+  | "climate"
+  | "history"
+  | "longrange"
+  | "besttime"
+  | "heat"
+  | "fire"
+  | "mountain"
+  | "solar"
+  | "wind"
+  | "farming"
+  | "soaring"
+  | "confidence"
+  | "flood"
+  | "outdoor";
+
+/** Las plantillas de una vista.
+ *
+ *  `viento` solo entra en el sorteo cuando la ficha trae viento con nombre; `mar`, solo cuando
+ *  el municipio está a orillas del mar; `calima`, solo en Canarias y el sureste árido. Un
+ *  municipio sin esos rasgos no ve esas líneas nunca, y por eso pueden ser concretas. */
+interface Plantillas {
+  base: readonly [string, string, string];
+  viento?: readonly string[];
+  mar?: readonly string[];
+  calima?: readonly string[];
+}
+
+/** Huecos disponibles en cualquier plantilla:
+ *    {nombre}     el nombre del municipio, ya localizado por el llamante
+ *    {prov}       «Cádiz», «A Coruña» — SOLO entre paréntesis o detrás de una coma
+ *    {ambito}     «en la provincia de Cádiz» o «en Andalucía» — preposición incluida, y nunca
+ *                 una tautología: lo decide ambitoEn(), no la plantilla
+ *    {clima}      «clima mediterráneo continentalizado»
+ *    {mecanica}   la oración que dice qué le hace ese clima al tiempo que hace
+ *    {entorno}    el grupo preposicional que sitúa el municipio — OBLIGATORIO
+ *    {propio}      el rasgo propio del tiempo de este municipio, oración principal en
+ *                 minúscula — OBLIGATORIO, y la razón está en es-city-facts
+ *    {viento}     «el cierzo», «los alisios» — SOLO en aposición entre rayas
+ */
+const PLANTILLAS: Record<EsCityView, Plantillas> = {
+  // ── LA PÁGINA PRINCIPAL ───────────────────────────────────────────────────────────────────
+  // Aparece SOLO donde el municipio no tiene retrato escrito a mano (city-desc-overrides): el
+  // llamante prueba primero el retrato y solo baja aquí si no hay. Así los dos no pueden quedar
+  // uno debajo del otro diciendo lo mismo. Setenta y seis de los ciento cuarenta y ocho
+  // municipios de la tabla están en ese caso — son precisamente los que en español no tenían más
+  // que el párrafo de clima generado.
+  weather: {
+    base: [
+      "El tiempo en {nombre}, {ambito}, responde a un {clima}: {mecanica}. Eso inclina la previsión a 14 días más que la lectura de esta hora, y vale {entorno}. Y algo propio de aquí: {propio}.",
+      "{nombre}, {entorno}, vive bajo un {clima}, el régimen en el que {mecanica}. Saberlo sirve para el pronóstico por horas y para la tendencia a 14 días. A eso se suma un rasgo local: {propio}.",
+      "Lo que manda en el tiempo de {nombre} ({prov}), {entorno}, es un {clima}, porque {mecanica}. Los valores de hoy cambian cada hora; ese marco no cambia. Conviene saber además que {propio}.",
+    ],
+    viento: [
+      "En {nombre}, {entorno}, un día se decide muchas veces por un solo viento — {viento} —, que seca el aire y mueve la sensación térmica sin que el termómetro acompañe. Hay también un detalle del sitio: {propio}.",
+    ],
+  },
+
+  // ── RADAR DE LLUVIA ───────────────────────────────────────────────────────────────────────
+  // «radar de lluvia» es la palabra medida (`radar de lluvia valencia`: en directo, próximas
+  // horas, tiempo real, aemet). Es también la vista de más demanda de toda la familia.
+  nowcast: {
+    base: [
+      "En el radar de lluvia de {nombre}, {entorno}, importa menos el milímetro anunciado que por dónde entra la célula, porque bajo un {clima} {mecanica}. A eso se suma un rasgo local: {propio}.",
+      "Para saber si va a llover en la próxima hora en {nombre}, {entorno}, el radar en directo adelanta el chubasco que la previsión por horas solo promedia. Conviene saber además que {propio}.",
+      "La lluvia de las próximas horas en {nombre} ({prov}) se inscribe en un {clima}, ese en el que {mecanica}, y el municipio la recibe {entorno}. Hay también un detalle del sitio: {propio}.",
+    ],
+    viento: [
+      "El radar de lluvia de {nombre}, {entorno}, se lee distinto con el viento regional — {viento} —: arrastra las células antes de que descarguen. Y en concreto: {propio}.",
+    ],
+  },
+
+  // ── POLEN ─────────────────────────────────────────────────────────────────────────────────
+  // Medido en `polen madrid`: gramíneas, olivo, arizónicas, «niveles de polen hoy», Subiza,
+  // SEAIC. El OLIVO es específicamente español y no estaba escrito en ninguna parte del sitio.
+  pollen: {
+    base: [
+      "Los niveles de polen en {nombre}, {entorno}, siguen un calendario que el {clima} adelanta o retrasa dos o tres semanas de un año a otro: las arizónicas y los cipreses en pleno invierno, el olivo entre mayo y junio, y las gramíneas encima de los dos. Conviene saber además que {propio}.",
+      "En {nombre} ({prov}), {entorno}, el polen viaja con el viento y cae con la lluvia, así que un chubasco alivia un día entero donde un tiempo seco y revuelto lo estropea. Hay también un detalle del sitio: {propio}.",
+      "Las arizónicas, el olivo y las gramíneas no molestan en las mismas fechas en {nombre}, {entorno}, y es el {clima} {ambito} el que desplaza las tres. Y en concreto: {propio}.",
+    ],
+    viento: [
+      "El polen de {nombre}, {entorno}, llega algunos días de donde no se espera: el viento regional — {viento} — levanta el grano del campo seco y lo mete en la ciudad, de modo que el recuento sube sin que haya florecido nada cerca. Y algo propio de aquí: {propio}.",
+    ],
+  },
+
+  // ── CALIDAD DEL AIRE ──────────────────────────────────────────────────────────────────────
+  // En España esto NO se lee en un AQI: el primer resultado de «calidad del aire madrid» es
+  // «Índice de la calidad del aire (ICA)». Y la calima es la palabra que ninguna traducción
+  // alcanza — `calidad del aire Madrid hoy calima` está en las búsquedas asociadas.
+  air: {
+    base: [
+      "La calidad del aire en {nombre}, {entorno}, se lee en España con el ICA, que se queda con el peor de sus contaminantes — partículas finas, ozono, dióxido de nitrógeno — y no con su media. Hay también un detalle del sitio: {propio}.",
+      "En {nombre} ({prov}), {entorno}, el aire se carga según la estación: partículas en invierno, cuando la calefacción y una inversión térmica se suman, y ozono en verano, cuando el sol trabaja lo que deja el tráfico. Y en concreto: {propio}.",
+      "El ICA clasifica el aire de {nombre} por el contaminante más degradado del día, y el municipio lo respira {entorno}, bajo un {clima} en el que {mecanica}. Y algo propio de aquí: {propio}.",
+    ],
+    viento: [
+      "Lo primero que decide si el aire de {nombre} es respirable, {entorno}, es el viento regional — {viento} — que barre las partículas en unas horas donde su ausencia las deja acumularse capa sobre capa. A eso se suma un rasgo local: {propio}.",
+    ],
+    calima: [
+      "Aquí la calima es parte del año: {nombre}, {entorno}, recibe polvo del Sahara en episodios que disparan las partículas sin que haya pasado nada en el tráfico ni en la industria, y el ICA lo refleja igual que si fuese contaminación local, porque lo que se respira es lo mismo. Conviene saber además que {propio}.",
+    ],
+  },
+
+  // ── ÍNDICE UV ─────────────────────────────────────────────────────────────────────────────
+  // «índice UV» es la forma española medida, con hoy, por horas y POR MESES.
+  uv: {
+    base: [
+      "El índice UV en {nombre}, {entorno}, sigue la altura del sol y no la temperatura del aire, así que una mañana fresca de abril puede quemar más que una tarde templada de septiembre. Y en concreto: {propio}.",
+      "En {nombre} ({prov}), {entorno}, el índice UV sube con el ángulo del sol, y la altitud y el reflejo del agua o de la arena le añaden todavía más. Y algo propio de aquí: {propio}.",
+      "Bajo un {clima}, el cielo de {nombre}, {entorno}, deja pasar un ultravioleta que depende de la estación y de la nubosidad, nunca de la sensación de calor. A eso se suma un rasgo local: {propio}.",
+    ],
+  },
+
+  // ── CLIMA ─────────────────────────────────────────────────────────────────────────────────
+  // «valores normales» es el término de AEMET, y la demanda mensual está medida: «Temperatura
+  // media Madrid meses», «Precipitaciones Madrid por meses», «Temperatura media Madrid enero».
+  climate: {
+    base: [
+      "El clima de {nombre}, {entorno}, es lo que AEMET clasifica como {clima}: el régimen en el que {mecanica}. Y algo propio de aquí: {propio}.",
+      "Los valores normales de {nombre} ({prov}), {entorno}, describen un {clima}, y es con ellos —y no con el año pasado— con los que hay que comparar un mes antes de llamarlo cálido o frío. A eso se suma un rasgo local: {propio}.",
+      "En {nombre}, {entorno}, las precipitaciones se cuentan en días de lluvia tanto como en litros, y los dos números dicen cosas distintas bajo un {clima} en el que {mecanica}. Conviene saber además que {propio}.",
+    ],
+    mar: [
+      "El agua del mar va uno o dos meses por detrás del aire, y ese retraso explica buena parte del clima de {nombre}, {entorno}: sostiene los otoños templados y deja el agua fresca en un junio soleado. Hay también un detalle del sitio: {propio}.",
+    ],
+  },
+
+  // ── HISTÓRICO ─────────────────────────────────────────────────────────────────────────────
+  history: {
+    base: [
+      "El histórico del tiempo en {nombre}, {entorno}, cobra sentido comparado con los valores normales antes que con el año anterior, porque bajo un {clima} {mecanica}. A eso se suma un rasgo local: {propio}.",
+      "Un dato suelto no dice nada en {nombre} ({prov}), {entorno}: es la serie, estación tras estación, la que muestra si un año se sale de lo corriente. Conviene saber además que {propio}.",
+      "Los registros de {nombre}, {entorno}, se leen con el {clima} {ambito} en la cabeza, ese en el que {mecanica}. Hay también un detalle del sitio: {propio}.",
+    ],
+  },
+
+  // ── TENDENCIA LARGA ───────────────────────────────────────────────────────────────────────
+  longrange: {
+    base: [
+      "Más allá de dos semanas, lo que queda en {nombre}, {entorno}, no es una previsión sino la inclinación del {clima}: {mecanica}. Conviene saber además que {propio}.",
+      "A un mes vista, en {nombre} ({prov}), {entorno}, ningún modelo acierta un día concreto; lo que sí se sostiene es si el periodo tiende a quedar por encima o por debajo de los valores normales. Hay también un detalle del sitio: {propio}.",
+      "La tendencia larga de {nombre}, {entorno}, se parece más a una estadística que a un pronóstico, y la referencia sigue siendo el {clima} {ambito}. Y en concreto: {propio}.",
+    ],
+  },
+
+  // ── MEJOR ÉPOCA ───────────────────────────────────────────────────────────────────────────
+  besttime: {
+    base: [
+      "La mejor época para {nombre}, {entorno}, sale del {clima} y no del calendario de vacaciones: {mecanica}. Hay también un detalle del sitio: {propio}.",
+      "Para elegir mes en {nombre} ({prov}), {entorno}, pesa tanto la lluvia probable como la temperatura, y bajo un {clima} las dos no mejoran en el mismo mes. Y en concreto: {propio}.",
+      "Lo que hace cómoda una semana en {nombre}, {entorno}, es el cruce de calor, lluvia y horas de sol; el {clima} {ambito} decide cuándo coinciden. Y algo propio de aquí: {propio}.",
+    ],
+    mar: [
+      "Si el viaje a {nombre}, {entorno}, es de playa, el mes se elige por el agua y no por el aire: el mar llega a su máximo al final del verano, cuando los días ya han empezado a acortar, y sigue templado en septiembre mucho después de que las tardes se hayan ido acortando. A eso se suma un rasgo local: {propio}.",
+    ],
+  },
+
+  // ── CALOR ─────────────────────────────────────────────────────────────────────────────────
+  // «ola de calor», «noche tropical» y «aviso» son el vocabulario oficial español.
+  heat: {
+    base: [
+      "El calor en {nombre}, {entorno}, se mide de noche tanto como de día: lo que agota en una ola de calor son las noches tropicales seguidas. Y en concreto: {propio}.",
+      "En {nombre} ({prov}), {entorno}, un aviso por altas temperaturas no depende solo de la máxima, sino de cuántos días seguidos se repite y de si la mínima acompaña. Y algo propio de aquí: {propio}.",
+      "La sensación de calor en {nombre}, {entorno}, cambia con la humedad a igual temperatura, y eso separa a dos municipios del mismo {clima} que marcan la misma cifra. A eso se suma un rasgo local: {propio}.",
+    ],
+    viento: [
+      "La punta de calor en {nombre}, {entorno}, la trae casi siempre el viento regional — {viento} —, que llega seco y recalentado y deja la noche sin alivio: es el día en que cambia el aviso. Conviene saber además que {propio}.",
+    ],
+  },
+
+  // ── INCENDIOS ─────────────────────────────────────────────────────────────────────────────
+  fire: {
+    base: [
+      "El riesgo de incendio en {nombre}, {entorno}, lo marcan tres cosas juntas: el combustible seco, la humedad baja y el viento. Y algo propio de aquí: {propio}.",
+      "En {nombre} ({prov}), {entorno}, lo que convierte un verano en temporada de riesgo no es la temperatura del día, sino las semanas sin lluvia que lo precedieron. A eso se suma un rasgo local: {propio}.",
+      "El estado del monte alrededor de {nombre}, {entorno}, cuenta más que el termómetro: con un {clima} el combustible se seca antes de las máximas del año. Conviene saber además que {propio}.",
+    ],
+    viento: [
+      "Con riesgo de incendio, en {nombre}, {entorno}, manda el viento regional — {viento} —: multiplica el avance y la distancia a la que salta una pavesa. Hay también un detalle del sitio: {propio}.",
+    ],
+  },
+
+  // ── MONTAÑA ───────────────────────────────────────────────────────────────────────────────
+  mountain: {
+    base: [
+      "En altura, alrededor de {nombre}, {entorno}, el tiempo no es el del valle: la cota de nieve, la temperatura y el viento cambian con cada cien metros, y bajo un {clima} {mecanica}. A eso se suma un rasgo local: {propio}.",
+      "La diferencia entre el fondo y la cumbre cerca de {nombre} ({prov}), {entorno}, puede ser de varios grados y de un tipo de precipitación distinto en el mismo día. Conviene saber además que {propio}.",
+      "Para el monte próximo a {nombre}, {entorno}, el dato que decide es la cota de nieve, y el {clima} {ambito} es el que la sube o la baja de una semana a otra. Hay también un detalle del sitio: {propio}.",
+    ],
+  },
+
+  // ── SOL ───────────────────────────────────────────────────────────────────────────────────
+  solar: {
+    base: [
+      "La radiación solar que recibe {nombre}, {entorno}, depende de la altura del sol y de la nubosidad, y por eso un {clima} en el que {mecanica} reparte las horas de sol de manera muy desigual por el año. Conviene saber además que {propio}.",
+      "En {nombre} ({prov}), {entorno}, lo que limita la producción solar en invierno no es el frío sino el ángulo del sol y los días cortos. Hay también un detalle del sitio: {propio}.",
+      "Las horas de sol de {nombre}, {entorno}, se cuentan mejor por meses que por días, porque bajo un {clima} {mecanica}. Y en concreto: {propio}.",
+    ],
+  },
+
+  // ── VIENTO ────────────────────────────────────────────────────────────────────────────────
+  wind: {
+    base: [
+      "El viento en {nombre}, {entorno}, cuenta más por sus rachas que por su media: una media moderada con rachas fuertes es la que tira mobiliario y cancela vuelos. Bajo un {clima}, {mecanica}. Hay también un detalle del sitio: {propio}.",
+      "En {nombre} ({prov}), {entorno}, la dirección del viento adelanta el tiempo que viene casi tanto como la presión. Y en concreto: {propio}.",
+      "El relieve de alrededor de {nombre}, {entorno}, canaliza el viento y le da direcciones preferentes que no son las del mapa general, y el {clima} {ambito} hace el resto. Y algo propio de aquí: {propio}.",
+    ],
+    viento: [
+      "Aquí el viento tiene nombre propio — {viento} — y en {nombre}, {entorno}, es él quien manda: cuando sopla, la dirección, las rachas y la sensación térmica dejan de parecerse a la media del mes, y cuando cesa, el aire se queda quieto y cambia todo lo demás. A eso se suma un rasgo local: {propio}.",
+    ],
+  },
+
+  // ── AGRÍCOLA ──────────────────────────────────────────────────────────────────────────────
+  farming: {
+    base: [
+      "Para el campo alrededor de {nombre}, {entorno}, las fechas que importan son la última helada de primavera y la primera de otoño, y un {clima} en el que {mecanica} las mueve más de lo que parece. Y en concreto: {propio}.",
+      "En {nombre} ({prov}), {entorno}, la humedad del suelo pesa más que la lluvia de un día: lo que decide una campaña es cuánta agua quedó del invierno. Y algo propio de aquí: {propio}.",
+      "La meteorología agrícola de {nombre}, {entorno}, se lee en el balance entre lo que llueve y lo que se evapora, y bajo un {clima} {mecanica}. A eso se suma un rasgo local: {propio}.",
+    ],
+  },
+
+  // ── VUELO SIN MOTOR ───────────────────────────────────────────────────────────────────────
+  soaring: {
+    base: [
+      "Para volar sin motor cerca de {nombre}, {entorno}, cuenta la hora a la que arrancan las térmicas y la altura a la que se cortan, y bajo un {clima} {mecanica}. Y algo propio de aquí: {propio}.",
+      "En {nombre} ({prov}), {entorno}, un día despejado no es necesariamente un buen día de vuelo: sin contraste de temperatura no hay ascendencia. A eso se suma un rasgo local: {propio}.",
+      "Las térmicas alrededor de {nombre}, {entorno}, dependen del suelo y de la insolación antes que de la temperatura del aire, y el {clima} {ambito} marca la temporada. Conviene saber además que {propio}.",
+    ],
+  },
+
+  // ── FIABILIDAD ────────────────────────────────────────────────────────────────────────────
+  confidence: {
+    base: [
+      "La fiabilidad de la previsión en {nombre}, {entorno}, no cae igual en todas las estaciones: bajo un {clima} en el que {mecanica}, los días de frente se aciertan mucho mejor que los de tormenta aislada. A eso se suma un rasgo local: {propio}.",
+      "En {nombre} ({prov}), {entorno}, cuando los modelos coinciden la previsión a cinco días vale más que la de dos días cuando discrepan. Conviene saber además que {propio}.",
+      "Lo que estrecha o ensancha el abanico de los modelos sobre {nombre}, {entorno}, es el tipo de situación, y el {clima} {ambito} dice cuál es la habitual en cada mes. Hay también un detalle del sitio: {propio}.",
+    ],
+  },
+
+  // ── INUNDACIÓN ────────────────────────────────────────────────────────────────────────────
+  // Aquí SÍ se explica el mecanismo del aire frío en altura sobre un mar caliente, porque es lo
+  // que de verdad gobierna las crecidas del Mediterráneo español — y se explica sin usar el
+  // nombre del episodio como gancho de búsqueda (véase la cabecera).
+  flood: {
+    base: [
+      "El riesgo de crecida en {nombre}, {entorno}, no lo marca el total de un día sino cuántos litros caen en una hora sobre un suelo que ya no absorbe. Bajo un {clima}, {mecanica}. Conviene saber además que {propio}.",
+      "En {nombre} ({prov}), {entorno}, un aviso por lluvias se emite por intensidad y no por cantidad: lo que desborda un cauce es el ritmo, no el acumulado del episodio. Hay también un detalle del sitio: {propio}.",
+      "Lo que decide una inundación alrededor de {nombre}, {entorno}, es la forma de la cuenca tanto como la tormenta, y el {clima} {ambito} dice en qué meses se juntan las dos cosas. Y en concreto: {propio}.",
+    ],
+    mar: [
+      "El mar aún caliente y el aire frío en altura descargan en horas lo que en otra estación costaría semanas, y eso hace de septiembre y octubre los meses de riesgo en {nombre}, {entorno}. Y algo propio de aquí: {propio}.",
+    ],
+  },
+
+  // ── AIRE LIBRE ────────────────────────────────────────────────────────────────────────────
+  outdoor: {
+    base: [
+      "Para estar al aire libre en {nombre}, {entorno}, el dato útil es la franja horaria y no el día entero: bajo un {clima} {mecanica}, y la mañana y la tarde no se parecen. Hay también un detalle del sitio: {propio}.",
+      "En {nombre} ({prov}), {entorno}, lo que estropea un plan al aire libre suele ser el viento o el índice UV antes que la lluvia. Y en concreto: {propio}.",
+      "El mejor rato del día en {nombre}, {entorno}, cambia con la estación mucho más que con el tiempo de la semana, y lo fija el {clima} {ambito}. Y algo propio de aquí: {propio}.",
+    ],
+  },
+};
+
+/** Las plantillas crudas, para que el guardián lea la FUENTE y no solo lo que el sorteo tocó. */
+export const ES_CITY_PLANTILLAS: Readonly<Record<EsCityView, Plantillas>> = PLANTILLAS;
+
+/** Las vistas que tienen plantilla — para el guardián y para quien quiera saber si merece la
+ *  pena engarzar. El orden es el de la declaración, y de él depende la alternancia de las dos
+ *  mecánicas del clima, así que no se reordena a la ligera. */
+export const ES_CITY_VIEWS = Object.keys(PLANTILLAS) as EsCityView[];
+
+/** Sustitución de huecos. Si un hueco no tiene valor, la plantilla NO se usa (se filtra antes),
+ *  de modo que aquí nunca queda una llave sin rellenar; si quedara, el guardián la ve. */
+function interpolar(plantilla: string, valores: Record<string, string | undefined>): string {
+  return plantilla.replace(/\{(\w+)\}/g, (todo, clave: string) => valores[clave] ?? todo);
+}
+
+/**
+ * El párrafo español de un municipio español para una vista, o undefined en todo lo demás.
+ *
+ * Cuatro comprobaciones en este orden: lengua, país, gemelo en sombra, ficha. La primera es la
+ * que descarta casi todas las llamadas, y la del país es la que impide que la Barcelona
+ * venezolana reciba una frase sobre Cataluña.
+ */
+export function esCityCopy(view: EsCityView, lang: string, place: EsMunicipioRef): string | undefined {
+  if (!esPaginaEsEs(lang, place.countryCode)) return undefined;
+  const f = esMunicipioFichas(place, lang);
+  if (!f) return undefined;
+  const nombre = localizedCity(place.name, "es", place.countryCode);
+  return esPlantilla(view, nombre, f, `${place.slug ?? place.name}|${view}`) ?? undefined;
+}
+
+/** El renderizado desnudo, sin la puerta — para el guardián, que necesita recorrer toda la
+ *  tabla sin construir un lugar falso por cada fila. */
+export function esPlantilla(
+  view: EsCityView,
+  nombre: string,
+  f: EsMunicipioFichas,
+  semilla: string,
+): string | null {
+  const pool = PLANTILLAS[view];
+  if (!pool) return null;
+
+  const ambito = ambitoEn(f, nombre);
+  const prov = provSinTautologia(f, nombre);
+  // Un hueco sin valor descarta la plantilla que lo usa, en lugar de escribir «en País Vasco» o
+  // «Zaragoza (Zaragoza)». La regla corrige, no adivina — y por eso cada vista tiene al menos una
+  // plantilla que no necesita ni {ambito} ni {prov}: Ceuta y Melilla se quedan sin los dos, y aun
+  // así tienen párrafo en las diecinueve vistas. El guardián lo comprueba vista por vista.
+  const usable = (t: string) =>
+    (ambito !== undefined || !t.includes("{ambito}")) && (prov !== undefined || !t.includes("{prov}"));
+
+  const todas = [
+    ...pool.base,
+    ...(f.viento ? pool.viento ?? [] : []),
+    ...(f.mar ? pool.mar ?? [] : []),
+    ...(f.calima ? pool.calima ?? [] : []),
+  ].filter(usable);
+  if (todas.length === 0) return null;
+
+  // Hash sobre el slug Y la vista: dos municipios vecinos abren pocas veces igual en la misma
+  // vista, y el mismo municipio abre forzosamente de otra manera de una vista a otra — si no, un
+  // lector que pasa del radar al polen relee la misma frase.
+  return interpolar(todas[stableHash(semilla) % todas.length], {
+    nombre,
+    prov,
+    ambito,
+    clima: CLIMA_NOMBRE[f.clima],
+    // Dos tablas para la misma oración, y la alternancia se toma del RANGO DE LA VISTA, no de un
+    // hash. El mismo municipio aparece en diecinueve vistas: con hash, en la capa francesa
+    // Estrasburgo repetía todavía cuatro veces la misma oración de ciento cincuenta caracteres
+    // de cinco. Por rango, dos vistas vecinas caen forzosamente en tablas distintas, y el
+    // municipio solo decide cuál de las dos va primero.
+    mecanica: [CLIMA_MECANICA, CLIMA_MECANICA_2, CLIMA_MECANICA_3][
+      (ES_CITY_VIEWS.indexOf(view) + stableHash(f.entorno)) % 3
+    ][f.clima],
+    entorno: f.entorno,
+    // UN campo propio por párrafo, y los dos del municipio se alternan por el RANGO DE LA VISTA.
+    // Con uno solo, el mismo municipio cerraba sus diecinueve párrafos con la misma frase y quien
+    // pasaba del radar a los pollens la releía. Por rango, dos vistas vecinas caen forzosamente
+    // en campos distintos, y el municipio solo decide cuál de los dos va primero — mismo motivo
+    // que la alternancia de las dos mecánicas del clima, y que `praegung`/`zweitens` en alemán.
+    propio: (ES_CITY_VIEWS.indexOf(view) + stableHash(f.rasgo)) % 2 === 0 ? f.rasgo : f.matiz,
+    viento: f.viento,
+  });
+}
+
+// ── EL TÍTULO DE LA PÁGINA PRINCIPAL ────────────────────────────────────────────────────────
+//
+// EL TÍTULO COMÚN DICE «El tiempo en {c}: hoy, por horas y a 16 días», y su cola es un horizonte
+// que el mercado español no teclea. Medido en Google Trends España el 06.10.2026, las cuatro
+// formulaciones en UNA sola comparación, media de doce meses:
+//
+//     tiempo 14 dias     59,8
+//     tiempo por horas   42,5
+//     tiempo 25 dias      0,4
+//     tiempo 16 dias      0,1
+//
+// Catorce días pesa unas seiscientas veces más que dieciséis. Y no es una rareza de Trends: de
+// los diez primeros resultados de «tiempo madrid», eltiempo.es titula «- 14 días», Ventusky
+// «Pronóstico de 14 días», AEMET «Predicción 7 días», y «El tiempo en Madrid 14 días» está en las
+// búsquedas asociadas de cada ciudad probada. Dieciséis días es el horizonte ALEMÁN —allí sí
+// gana, 188 listas de 200— y entró en el español traducido, sin medir.
+//
+// TRES DECISIONES, y la tercera es la que el clamp obliga a tomar:
+//
+//   1. «El tiempo en {c}» se queda ENTERO y al principio. Es la consulta de ciudad más buscada
+//      con diferencia (valor 100 frente a 17 de la siguiente) y el título común ya la tenía bien.
+//   2. «hoy y mañana» sustituye a «hoy, por horas». `tiempo madrid hoy` 17 y
+//      `tiempo madrid mañana` 15 van casi empatados, y los dos por delante de cualquier
+//      horizonte; «por horas» tiene demanda genérica fuerte pero en la consulta de CIUDAD queda
+//      por detrás de los dos. La vista por horas conserva además su propio título.
+//   3. El separador va DELANTE del horizonte, para que un nombre largo pierda «a 14 días» y
+//      conserve «hoy y mañana», y no al contrario. Eso es exactamente lo que falló en alemán:
+//      clampTitle recorta la cola en el separador más largo que quepa, y con la plantilla vieja
+//      solo Hof y Ulm —los dos nombres más cortos— conservaban el horizonte.
+//
+// Los nombres largos de esta tabla son los que deciden si la decisión 3 valía la pena:
+// «Las Palmas de Gran Canaria», «Santiago de Compostela», «Donostia / San Sebastián»,
+// «Sanlúcar de Barrameda», «San Sebastián de los Reyes», «La Línea de la Concepción»,
+// «Alcalá de Guadaira», «San Bartolomé de Tirajana».
+const TITULO = "El tiempo en {c}: hoy y mañana — 14 días";
+
+/** La plantilla cruda, para el guardián. */
+export const ES_CITY_TITULO = TITULO;
+
+/**
+ * El título de la página /weather de un municipio español, en español — o undefined en todo lo
+ * demás. Misma puerta y misma razón que `deCityTitle` y `frCityTitle`.
+ *
+ * NO exige ficha: el horizonte equivocado está en el título de TODOS los municipios españoles,
+ * también en los que esta tabla no cubre todavía, y arreglarlo solo para ciento cuarenta y ocho
+ * de quinientos dieciséis sería dejar el error en la mayoría de las páginas. La puerta es por
+ * tanto lengua + país, nada más.
+ *
+ * El llamante pasa el resultado a su clamp habitual; aquí no se recorta nada.
+ */
+export function esCityTitle(label: string, lang: string, place: EsMunicipioRef): string | undefined {
+  if (!esPaginaEsEs(lang, place.countryCode)) return undefined;
+  return TITULO.replace("{c}", label);
+}
+
+// ── LOS TÍTULOS DE LAS VISTAS SECUNDARIAS ───────────────────────────────────────────────────
+//
+// Deliberadamente corta. Los demás títulos españoles se releyeron el 06.10.2026 contra la SERP y
+// están bien: «Índice UV en {city}» usa la palabra medida, y la vista por horas conserva la suya.
+// Solo se toca lo que está medido mal.
+//
+// NUEVE VISTAS ESTÁN RETIRADAS Y HAY QUE SABERLO ANTES DE OPTIMIZAR: lib/seo/retired-views.ts
+// deja fuera de índice Y fuera de sitemap windenergy, soaring, confidence, air-history, mountain,
+// outdoor, faq, history y longrange. Siete de ellas están entre las diecinueve para las que este
+// módulo escribe párrafo — se sigue mostrando a quien abre la página, pero la página ya no se
+// ofrece a la búsqueda, y un título optimizado ahí sería trabajo perdido.
+export type EsViewTitleView = "air" | "pollen" | "nowcast";
+
+const TITULOS_VISTA: Record<EsViewTitleView, string> = {
+  // «AQI» NO ES LA PALABRA ESPAÑOLA PARA ESTO. Medido el 06.10.2026 en «calidad del aire
+  // madrid»: los primeros resultados son «Portal de Calidad del aire» y «Índice de la calidad
+  // del aire (ICA) de Madrid», y las búsquedas asociadas añaden mapa, hoy, calima y
+  // «Ayuntamiento». El ICA es además un índice NACIONAL español, igual que el ATMO en Francia:
+  // ponerlo en el título de la página española de Milán sería un error de hecho, no de estilo, y
+  // de ahí que la puerta exija el país y no solo la lengua.
+  air: "Calidad del aire en {city}: ICA, partículas y calima",
+  // «polen» va primero porque es la palabra que se teclea, y detrás las tres que la SERP pide
+  // por su nombre: gramíneas, olivo y arizónicas. El olivo es específicamente español —no sale
+  // en la lista alemana ni en la francesa— y no estaba escrito en ninguna parte del sitio.
+  pollen: "Polen en {city}: niveles de gramíneas, olivo y arizónicas",
+  // «radar de lluvia» es la forma medida, y «en directo» es lo que piden las asociadas
+  // (`radar de lluvia en directo`, `radar lluvia España tiempo real`, `próximas horas`).
+  nowcast: "Radar de lluvia en {city} en directo: próximas horas",
+};
+
+/** Las plantillas crudas, para el guardián. */
+export const ES_VISTA_TITULOS: Readonly<Record<EsViewTitleView, string>> = TITULOS_VISTA;
+
+/**
+ * El título de una vista secundaria para un municipio español, en español — o undefined.
+ *
+ * MISMA PUERTA que esCityTitle, y aquí no es cosmética sino necesaria: el ICA es un índice
+ * nacional español. Llevarlo al título de la página española de Milán o de Lisboa sería un error
+ * de hecho.
+ */
+export function esViewTitle(
+  view: EsViewTitleView,
+  label: string,
+  lang: string,
+  place: EsMunicipioRef,
+): string | undefined {
+  if (!esPaginaEsEs(lang, place.countryCode)) return undefined;
+  return TITULOS_VISTA[view].replace("{city}", label);
+}

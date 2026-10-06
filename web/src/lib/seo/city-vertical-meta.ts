@@ -24,6 +24,7 @@ import { nlVerticalLead } from "./nl-city-copy";
 import { ptCityCopy, type PtCityView } from "./pt-city-copy";
 import { itCityCopy, type ItCityView } from "./it-city-copy";
 import { capitalCityCopy, type CapitalCityView } from "./capital-city-copy";
+import { esCityCopy, type EsCityView } from "./es-city-copy";
 
 /** ContextView → FrCityView, pour les vues où les deux familles se recouvrent.
  *
@@ -34,6 +35,17 @@ import { capitalCityCopy, type CapitalCityView } from "./capital-city-copy";
  *
  *  Les vues absentes de la table — tomorrow, weekend, ski, beach, surf, faq — n'ont pas de
  *  gabarit français de commune, et la description y reste exactement ce qu'elle était. */
+/** Dieselbe Umsetzungstabelle fuer das Spanische. Die Ansichtsnamen sind in beiden Schichten
+ *  identisch, aber `ContextView` nennt die Regenradarseite `rain` — ohne diese EINE Zeile
+ *  ginge ausgerechnet die nachfragestaerkste Ansicht leer aus, genau wie es in der deutschen
+ *  Kampagne beinahe passiert ist. */
+const VISTA_ES: Partial<Record<ContextView, EsCityView>> = {
+  air: "air", uv: "uv", solar: "solar", wind: "wind", farming: "farming", heat: "heat",
+  fire: "fire", rain: "nowcast", mountain: "mountain", soaring: "soaring",
+  confidence: "confidence", besttime: "besttime", flood: "flood", longrange: "longrange",
+  outdoor: "outdoor",
+};
+
 const VUE_FR: Partial<Record<ContextView, FrCityView>> = {
   air: "air", uv: "uv", solar: "solar", wind: "wind", farming: "farming", heat: "heat",
   fire: "fire", rain: "nowcast", mountain: "mountain", soaring: "soaring",
@@ -137,11 +149,23 @@ export function cityVerticalDescription(
   const cap = viewCap
     ? capitalCityCopy(viewCap, lang, { name: place.name, countryCode: place.countryCode ?? "", slug: place.slug, shadowed: place.shadowed })
     : undefined;
+  // Y lo mismo para España, por el mismo motivo exacto: el párrafo solar se deduce de la
+  // LATITUD SOLA, de modo que dos ciudades del mismo paralelo entraban en la SERP con la misma
+  // frase a dos cifras de distancia y sin una sola de las palabras que un lector español teclea
+  // («ICA», «calima», «radar de lluvia», «valores normales», «ola de calor»).
+  //
+  // Las puertas se excluyen por construcción — cada una exige SU lengua Y su país, y la de las
+  // capitales exige el inglés y rechaza los Estados Unidos. En todo lo demás la descripción
+  // sigue siendo exactamente la que era.
+  const vistaEs = VISTA_ES[view];
+  const es = vistaEs
+    ? esCityCopy(vistaEs, lang, { name: place.name, countryCode: place.countryCode, slug: place.slug, shadowed: place.shadowed })
+    : undefined;
   return composeMetaDesc(
     // En de Nederlandse laag. Zij vertaalt de naam die city-vertical-context gebruikt zelf
     // (die noemt de radarpagina `rain`, de laag `nowcast`), zodat uitgerekend de weergave
     // met de grootste Nederlandse vraag niet als enige zonder voorzin blijft.
-    deVerticalLead(view, lang, place) ?? fr ?? pt ?? cap ?? nlVerticalLead(view, lang, place) ?? cityVerticalContext(view, lang, place),
+    deVerticalLead(view, lang, place) ?? fr ?? pt ?? cap ?? nlVerticalLead(view, lang, place) ?? es ?? cityVerticalContext(view, lang, place),
     base,
   );
 }

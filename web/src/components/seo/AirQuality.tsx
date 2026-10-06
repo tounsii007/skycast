@@ -10,6 +10,7 @@ import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { itCityCopy } from "@/lib/seo/it-city-copy";
+import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
 import { capitalCityCopy } from "@/lib/seo/capital-city-copy";
 import { ViewHero } from "@/components/seo/ViewHero";
@@ -114,6 +115,9 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
   // van deze pagina (lib/seo/nl-city-copy). Overal elders undefined, en de aanroeper laat
   // haar dan weg — in het slechtste geval ontbreekt er dus een alinea.
   const nlContext = nlCityCopy("air", lang, city);
+  // Y el párrafo español para los municipios españoles, con la misma puerta: lengua `es`
+  // Y país ES. Fuera de ahí devuelve undefined y ViewProse lo descarta.
+  const esContext = esCityCopy("air", lang, city);
   // Built ONCE and reused by the breadcrumb crumb below, which rebuilt it: cityPath() costs
   // 13.1 us per call (a fresh Intl.DisplayNames per country slug; node 25, measured 30.08.2026).
   const weatherHref = `${prefix}${cityPath(city)}`;
@@ -569,7 +573,7 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
           mobile banner here (the desktop banner is hidden on mobile). */}
       <AdInArticle />
     {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-    <ViewProse paragraphs={[airContext, deContext, usContext, frContext, ptContext, capContext, nlContext, itContext]} />
+    <ViewProse paragraphs={[airContext, deContext, usContext, frContext, ptContext, capContext, nlContext, itContext, esContext]} />
     <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

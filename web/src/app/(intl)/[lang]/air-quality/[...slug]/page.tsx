@@ -16,6 +16,7 @@ import { deViewTitle } from "@/lib/seo/de-city-copy";
 import { frViewTitle } from "@/lib/seo/fr-city-copy";
 import { nlViewTitle } from "@/lib/seo/nl-city-copy";
 import { ptViewTitle } from "@/lib/seo/pt-city-copy";
+import { esViewTitle } from "@/lib/seo/es-city-copy";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { AirQuality } from "@/components/seo/AirQuality";
 
@@ -66,6 +67,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ?? frViewTitle("air", cityTitle, lang, city)
     ?? ptViewTitle("air", cityTitle, lang, city)
     ?? nlViewTitle("air", cityTitle, lang, city)
+  // Y lo mismo en español: el título común decía «AQI», que no es la palabra española de esto.
+  // Medido el 06.10.2026 en «calidad del aire madrid», los primeros resultados son el «Índice de
+  // la calidad del aire (ICA)» y el portal municipal, y las asociadas añaden mapa, hoy y CALIMA.
+  // El ICA es un índice nacional español, así que la puerta exige el país y no solo la lengua.
+    ?? esViewTitle("air", cityTitle, lang, city)
     ?? ps(lang, "aqi.metaTitle", { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.

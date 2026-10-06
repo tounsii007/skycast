@@ -16,6 +16,7 @@ import { pathHreflang, isSeoLang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-s
 import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
+import { esViewTitle } from "@/lib/seo/es-city-copy";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { Pollen } from "@/components/seo/Pollen";
 
@@ -68,6 +69,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // e il fatto concorda, perche la parietaria tiene banco da febbraio a novembre mentre la
     // betulla in Italia conta solo in alcune zone alpine. Vedi lib/seo/it-city-copy.
     ?? itViewTitle("pollen", cityTitle, lang, city)
+  // En español el polen se busca por sus especies, y dos de ellas no salen en ninguna otra
+  // lista: medido el 06.10.2026 en «polen madrid», las asociadas piden gramíneas, OLIVO y
+  // ARIZÓNICAS, además de «niveles de polen hoy». El olivo es específicamente español y no
+  // estaba escrito en ninguna parte del sitio. Puerta lengua + país, como las hermanas.
+    ?? esViewTitle("pollen", cityTitle, lang, city)
     ?? ps(lang, "pollen.metaTitle", { city: cityTitle });
   // Deutsche Orte auf der deutschen Fassung fuehren ihren eigenen Absatz als Lead; sonst steht
   // hier fuer jede Stadt dieselbe Vorlage. Siehe lib/seo/de-city-copy (deVerticalLead).

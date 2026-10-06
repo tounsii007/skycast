@@ -34,6 +34,7 @@ import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { itCityCopy } from "@/lib/seo/it-city-copy";
+import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
 import { capitalCityCopy } from "@/lib/seo/capital-city-copy";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
@@ -124,6 +125,8 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
   // van deze pagina (lib/seo/nl-city-copy). Overal elders undefined, en de aanroeper laat
   // haar dan weg — in het slechtste geval ontbreekt er dus een alinea.
   const nlContext = nlCityCopy("outdoor", lang, city);
+  // El párrafo español para municipios españoles — misma puerta, lengua `es` y país ES.
+  const esContext = esCityCopy("outdoor", lang, city);
   const basePath = cityPath(city);
   const outdoorPath = basePath.replace("/weather/", "/outdoor-weather/");
   const bandLabel = (b: string) => p(`outdoor.band.${b}`);
@@ -243,6 +246,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
         {ptContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{ptContext}</p>}
         {itContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{itContext}</p>}
         {nlContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{nlContext}</p>}
+        {esContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{esContext}</p>}
         {usContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{usContext}</p>}
         {capContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{capContext}</p>}
         {/* Best-activity status chip — traffic-light headline driven by the top-scoring activity. */}

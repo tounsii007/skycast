@@ -49,6 +49,7 @@ import { frCityCopy, frCityFaq } from "@/lib/seo/fr-city-copy";
 import { ptCityCopy, ptCityFaq } from "@/lib/seo/pt-city-copy";
 import { itCityCopy, itCityFaq } from "@/lib/seo/it-city-copy";
 import { nlCityFaq, nlCityProfile } from "@/lib/seo/nl-city-copy";
+import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { deCityCopy, deCityProfile } from "@/lib/seo/de-city-copy";
 import { citySiteParagraph } from "@/lib/seo/city-site-facts";
 import { provenanceText, climateIntroLocalized } from "@/lib/seo/city-page-locales";
@@ -798,9 +799,14 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // auf Franzoesisch. Beide geben fuer jede andere Sprache und jedes andere Land undefined
   // zurueck, also schliessen sie sich gegenseitig aus und die Reihenfolge ist frei. Das
   // handgeschriebene Portraet hat in jedem Fall Vorrang.
+  //
+  // Und seit dem 06.10.2026 auch es-city-copy fuer spanische Orte auf Spanisch. Das ist hier
+  // der groesste der drei Faelle: von den 148 Gemeinden der spanischen Tabelle haben 76 KEIN
+  // handgeschriebenes Portraet, und die bekamen auf der Hauptseite — der einzigen Seite, die
+  // unterhalb von 50.000 Einwohnern ueberhaupt indexiert wird — bisher gar keinen eigenen Satz.
   const cityProfile = variant
     ? null
-    : (cityDescOverride(city, lang, cityLoc) ?? deCityProfile(lang, city) ?? frCityCopy("weather", lang, city) ?? ptCityCopy("weather", lang, city) ?? nlCityProfile(lang, city) ?? itCityCopy("weather", lang, city));
+    : (cityDescOverride(city, lang, cityLoc) ?? deCityProfile(lang, city) ?? frCityCopy("weather", lang, city) ?? ptCityCopy("weather", lang, city) ?? nlCityProfile(lang, city) ?? itCityCopy("weather", lang, city) ?? esCityCopy("weather", lang, city));
 
   // Up to two derived sentences about THIS city right now, at most one per family, silent where the
   // week supports nothing worth saying — which on this pool is the common case, by design.

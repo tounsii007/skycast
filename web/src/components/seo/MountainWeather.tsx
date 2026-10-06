@@ -39,6 +39,7 @@ import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { itCityCopy } from "@/lib/seo/it-city-copy";
+import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
 import { capitalCityCopy } from "@/lib/seo/capital-city-copy";
 import { mountainSiteParagraph } from "@/lib/seo/mountain-site-facts";
@@ -244,6 +245,9 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
   // van deze pagina (lib/seo/nl-city-copy). Overal elders undefined, en de aanroeper laat
   // haar dan weg — in het slechtste geval ontbreekt er dus een alinea.
   const nlContext = nlCityCopy("mountain", lang, city);
+  // Y el párrafo español para los municipios españoles, con la misma puerta: lengua `es`
+  // Y país ES. Fuera de ahí devuelve undefined y ViewProse lo descarta.
+  const esContext = esCityCopy("mountain", lang, city);
 
   return (
     <AdsAllowedProvider value={secondaryIndexable}>
@@ -496,7 +500,7 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
       <AdInArticle />
 
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[siteStory, sunContext, deContext, usContext, frContext, ptContext, capContext, nlContext, itContext]} />
+      <ViewProse paragraphs={[siteStory, sunContext, deContext, usContext, frContext, ptContext, capContext, nlContext, itContext, esContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

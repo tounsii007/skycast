@@ -1,0 +1,682 @@
+// Wächter für die spanische Ortsschicht (es-city-facts + es-city-copy).
+//
+// Die Datei ist Wächter UND Messgerät: sie rendert alle Schlüssel über alle Ansichten und prüft
+// am fertigen Satz, nicht an der Vorlage. Jede Regel hier stammt aus einem Fehler, den eine der
+// drei Schwesterschichten schon bezahlt hat — und zwei stammen aus einem, den nur das Spanische
+// hat:
+//
+//   1. DIE TAUTOLOGIE IST IM SPANISCHEN DER NORMALFALL. In Deutschland waren es drei Stadtstaaten
+//      („Hamburg liegt in Hamburg"), hier heißen über dreißig Provinzhauptstädte wie ihre
+//      Provinz. Und Ceuta und Melilla heißen zusätzlich wie ihre Autonome Gemeinschaft, also
+//      hilft das Ausweichen auf die Gemeinschaft dort gerade nicht.
+//   2. SPANISCH IST IN 21 LÄNDERN AMTSSPRACHE, und die Namen wiederholen sich mit großen Städten:
+//      Barcelona und Valencia liegen auch in Venezuela, Córdoba in Argentinien, León und
+//      Guadalajara in Mexiko, Cartagena in Kolumbien, Santiago in Chile. Geprüft werden deshalb
+//      die NEGATIVfälle, nicht die positiven — ein Satz über „la provincia de Barcelona" auf der
+//      venezolanischen Seite wäre kein Stilfehler, sondern falsch.
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { slugify } from "@/lib/slug";
+import {
+  ES_CCAA_EN,
+  ES_FICHAS,
+  ES_PROV_EN,
+  ambitoEn,
+  ccaaEn,
+  esMunicipioFichas,
+  esPaginaEsEs,
+  provSinTautologia,
+  type EsMunicipioFichas,
+} from "./es-city-facts";
+import {
+  ES_CITY_PLANTILLAS,
+  ES_CITY_TITULO,
+  ES_CITY_VIEWS,
+  ES_VISTA_TITULOS,
+  esCityCopy,
+  esCityTitle,
+  esPlantilla,
+  esViewTitle,
+  type EsCityView,
+} from "./es-city-copy";
+import { clampTitle, titleWidth, TITLE_BODY_BUDGET } from "./title-clamp";
+import { TRANSLATION_LANGS } from "./i18n-seo";
+
+/** Alle 34 ausgelieferten Sprachen. `i18n-seo` führt die 33 übersetzten; Englisch ist die
+ *  Grundsprache und steht nicht in der Liste. */
+const ALLE_SPRACHEN: readonly string[] = ["en", ...TRANSLATION_LANGS];
+
+/** Der Ortsname, mit dem gemessen wird: der Slug selbst. Das ist bewusst und nicht faul —
+ *  `ambitoEn` vergleicht über `slugify`, also trifft der Slug genau denselben Tautologie-Pfad wie
+ *  der ausgelieferte Anzeigename („a-coruna" und „A Coruña" ergeben beide „a-coruna"). */
+function ortAus(schluessel: string) {
+  const [cc, slug] = schluessel.split("/");
+  return { name: slug, slug, countryCode: cc.toUpperCase() };
+}
+
+const SCHLUESSEL = Object.keys(ES_FICHAS);
+
+/** Die spanischsprachigen Nachbarländer mit ihren kollidierenden Namen. Jede Zeile ist eine Stadt,
+ *  die es in Spanien UND dort gibt — das ist der Grund, warum das Tor das Land prüft. */
+const KOLLISIONEN: ReadonlyArray<readonly [string, string, string]> = [
+  ["VE", "Barcelona", "barcelona"],
+  ["VE", "Valencia", "valencia"],
+  ["AR", "Córdoba", "cordoba"],
+  ["MX", "León", "leon"],
+  ["MX", "Guadalajara", "guadalajara"],
+  ["MX", "Mérida", "merida"],
+  ["CO", "Cartagena", "cartagena"],
+  ["CL", "Santiago", "santiago-de-compostela"],
+  ["PE", "Toledo", "toledo"],
+  ["CU", "Palma", "palma"],
+];
+
+describe("es-city-facts: das Tor", () => {
+  it("öffnet für Spanisch + Spanien und für nichts anderes", () => {
+    expect(esPaginaEsEs("es", "ES")).toBe(true);
+    expect(esPaginaEsEs("es", "es")).toBe(true); // Kleinschreibung des Codes ist erlaubt
+    expect(esPaginaEsEs("es", undefined)).toBe(false);
+    expect(esPaginaEsEs("es", "")).toBe(false);
+    for (const lang of ALLE_SPRACHEN) {
+      if (lang === "es") continue;
+      expect(esPaginaEsEs(lang, "ES")).toBe(false);
+    }
+  });
+
+  it("gibt für spanischsprachige NACHBARLÄNDER mit gleichem Ortsnamen nichts aus", () => {
+    for (const [cc, name, slug] of KOLLISIONEN) {
+      const ort = { name, slug, countryCode: cc };
+      expect(esMunicipioFichas(ort, "es"), `${name}/${cc} Fichas`).toBeUndefined();
+      expect(esCityCopy("air", "es", ort), `${name}/${cc} Absatz`).toBeUndefined();
+      expect(esCityTitle(name, "es", ort), `${name}/${cc} Titel`).toBeUndefined();
+      expect(esViewTitle("air", name, "es", ort), `${name}/${cc} Ansichtstitel`).toBeUndefined();
+    }
+  });
+
+  it("gibt für einen spanischen Ort in einer FREMDEN Sprache nichts aus", () => {
+    const ort = ortAus("es/madrid");
+    for (const lang of ALLE_SPRACHEN) {
+      if (lang === "es") continue;
+      expect(esCityCopy("air", lang, ort), `madrid/${lang}`).toBeUndefined();
+      expect(esCityTitle("Madrid", lang, ort), `madrid/${lang} Titel`).toBeUndefined();
+    }
+    expect(esCityCopy("air", "es", ort)).toBeTruthy();
+  });
+
+  it("schweigt beim verschatteten Zwilling", () => {
+    expect(esMunicipioFichas({ ...ortAus("es/madrid"), shadowed: true }, "es")).toBeUndefined();
+    expect(esCityCopy("air", "es", { ...ortAus("es/madrid"), shadowed: true })).toBeUndefined();
+    expect(esMunicipioFichas(ortAus("es/madrid"), "es")).toBeTruthy();
+  });
+});
+
+describe("es-city-facts: die Tabelle", () => {
+  it("führt jeden Schlüssel als es/<slug>, und der Slug ist ein Fixpunkt von slugify", () => {
+    const schlecht: string[] = [];
+    for (const k of SCHLUESSEL) {
+      const [cc, slug] = k.split("/");
+      if (cc !== "es") schlecht.push(`${k}: Präfix ist nicht "es"`);
+      if (!slug) schlecht.push(`${k}: kein Slug`);
+      // Trifft der Nachschlag den Schlüssel nicht, ist die Zeile für die Laufzeit unsichtbar —
+      // genau der Fall, den die französische Schicht mit einem geschützten Leerzeichen hatte.
+      else if (slugify(slug) !== slug) schlecht.push(`${k}: slugify ergibt "${slugify(slug)}"`);
+    }
+    expect(schlecht).toEqual([]);
+  });
+
+  it("die LAUFZEIT kennt genau so viele Schlüssel, wie der QUELLTEXT schreibt", () => {
+    // Der Waechter, den der franzoesische Fall erzwungen hat: ein geschütztes Leerzeichen vor dem
+    // Doppelpunkt eines Schlüssels lässt `tsc` durchlaufen und macht die Zeile nur für die
+    // WERKZEUGE unsichtbar. Gezählt wird darum beides und verglichen.
+    const quelle = readFileSync(join(__dirname, "es-city-facts.ts"), "utf8");
+    const imQuelltext = (quelle.match(/^ {2}"es\/[a-z0-9-]+":\s*\{$/gm) ?? []).length;
+    expect(imQuelltext).toBe(SCHLUESSEL.length);
+    // Und kein Schlüssel trägt ein geschütztes Leerzeichen irgendwo in der Syntax.
+    expect(quelle.includes(" ")).toBe(false);
+  });
+
+  it("kennt jede Provinz und jede Gemeinschaft, die sie nennt", () => {
+    const schlecht: string[] = [];
+    for (const [k, f] of Object.entries(ES_FICHAS)) {
+      if (!(f.ccaa in ES_CCAA_EN)) schlecht.push(`${k}: ccaa "${f.ccaa}" fehlt in CCAA_EN`);
+      if (!(f.prov in ES_PROV_EN)) schlecht.push(`${k}: prov "${f.prov}" fehlt in PROV_EN`);
+      if (ccaaEn(f.ccaa) === undefined) schlecht.push(`${k}: ccaaEn("${f.ccaa}") ist undefined`);
+    }
+    expect(schlecht).toEqual([]);
+  });
+
+  it("das entorno ist eine Ortsangabe mit Bezugspunkt, kein Satz und kein Selbstverweis", () => {
+    const schlecht: string[] = [];
+    for (const [k, f] of Object.entries(ES_FICHAS)) {
+      const slug = k.slice(3);
+      // 25 Zeichen ist das Maß aus der deutschen Kampagne: „im Lausitzer Seenland" beantwortet
+      // nicht, WO der Ort liegt, und im fertigen Absatz steht die Angabe direkt hinter dem Namen.
+      if (f.entorno.length < 25) schlecht.push(`${k}: entorno nur ${f.entorno.length} Zeichen`);
+      if (/^[A-ZÁÉÍÓÚÑÜ]/.test(f.entorno)) schlecht.push(`${k}: entorno beginnt groß`);
+      if (/[.;:!?]$/.test(f.entorno)) schlecht.push(`${k}: entorno endet auf Satzzeichen`);
+      // Ein Präpositionalausdruck, nie eine Aussage: er wird in Sätze eingesetzt, deren Subjekt
+      // woanders steht.
+      if (!/^(en|entre|sobre|al|a |bajo|junto|frente|desde|dentro|repartida|inmediatamente)\b/.test(f.entorno))
+        schlecht.push(`${k}: entorno beginnt nicht mit einer Präposition: "${f.entorno.slice(0, 30)}"`);
+      // Der Selbstnennungs-Fall — und die erste Fassung dieser Regel war zu scharf, was selbst
+      // ein Befund ist. Sie prüfte JEDES Wort des Slugs einzeln und meldete 18 Treffer, von denen
+      // 14 richtig waren: spanische Ortsnamen tragen ihr Geländemerkmal im Namen, und es zu
+      // nennen ist genau das Richtige. „Alcalá de Henares, en la vega del Henares" benennt den
+      // Fluss, „L'Hospitalet de Llobregat, en el delta del Llobregat" ebenso, „Sant Cugat del
+      // Vallès, en el llano del Vallès" die Comarca, „Santa Cruz de Tenerife … de Tenerife" die
+      // Insel. Ein Teilwort zu verbieten hieße, dem Leser den Bezugspunkt zu nehmen, den das
+      // entorno liefern soll.
+      //
+      // Falsch ist nur der Fall, in dem der GANZE Name im entorno wiederkehrt — dann steht er
+      // zweimal im selben Satz („Valencia, en la llanura del Turia, junto al golfo de Valencia").
+      // Geprüft wird darum der vollständige Name, akzentfrei verglichen; vier Einträge fielen
+      // darunter und wurden umgeschrieben. Dieselbe Begründung wie beim `maintal`-Wächter, nur
+      // eine Stufe enger gefasst.
+      const roh = f.entorno.normalize("NFD").replace(/\p{Mn}/gu, "").toLowerCase();
+      const ganz = slug.replace(/-/g, " ");
+      if (roh.includes(ganz)) schlecht.push(`${k}: entorno nennt den ganzen Ortsnamen ("${ganz}")`);
+    }
+    expect(schlecht).toEqual([]);
+  });
+
+  it("beide eigenen Sätze sind Hauptsätze, klein geschrieben, einmalig und ohne Selbstnennung", () => {
+    const schlecht: string[] = [];
+    // EIN Topf für beide Felder: ein `matiz`, der wörtlich gleich einem `rasgo` irgendwo anders
+    // ist, wäre genau die Dublette, die die zwei Felder beheben sollen.
+    const gesehen = new Map<string, string>();
+    for (const [k, f] of Object.entries(ES_FICHAS)) {
+      const slug = k.slice(3);
+      for (const [feld, wert] of [["rasgo", f.rasgo], ["matiz", f.matiz]] as const) {
+        if (wert.length < 40) schlecht.push(`${k}: ${feld} nur ${wert.length} Zeichen`);
+        if (/^[A-ZÁÉÍÓÚÑÜ]/.test(wert)) schlecht.push(`${k}: ${feld} beginnt groß`);
+        if (/[.;:!?]$/.test(wert)) schlecht.push(`${k}: ${feld} endet auf Satzzeichen`);
+        // Ein konjugiertes Verb muss drin sein, sonst ist es kein Satz, sondern eine Wortgruppe.
+        if (!/\b\w+(a|e|an|en|ía|ían|ó|aron)\b/.test(wert)) schlecht.push(`${k}: ${feld} ohne Verb?`);
+        const roh = wert.normalize("NFD").replace(/\p{Mn}/gu, "").toLowerCase();
+        if (roh.includes(slug.replace(/-/g, " "))) schlecht.push(`${k}: ${feld} nennt den Ort selbst`);
+        const vorher = gesehen.get(wert);
+        if (vorher) schlecht.push(`${k}.${feld} wörtlich wie ${vorher}`);
+        gesehen.set(wert, `${k}.${feld}`);
+      }
+      // Und die zwei Felder desselben Orts sagen nicht dasselbe.
+      if (f.rasgo === f.matiz) schlecht.push(`${k}: rasgo und matiz sind gleich`);
+    }
+    expect(schlecht).toEqual([]);
+    expect(gesehen.size).toBe(Object.keys(ES_FICHAS).length * 2);
+  });
+
+  it("kein eigener Satz ist die UMFORMULIERUNG eines anderen", () => {
+    // Wörtliche Gleichheit allein zu prüfen reichte nicht, und das zeigte erst die seitenweise
+    // Messung: `/solar` von Málaga und von Badajoz kamen auf 78 Prozent geteilte Wortfolge, und
+    // ein Teil davon waren MEINE zwei matiz-Werte —
+    //   „el invierno concentra la lluvia y el verano no da prácticamente nada, con agosto como …"
+    //   „el invierno concentra la lluvia y el verano no da prácticamente nada, con julio y …"
+    // Zwei verschiedene Zeichenketten, ein Satz. Beim Schreiben von 296 Sätzen greift man zum
+    // selben Satzgerüst, und genau das muss gemessen werden, nicht die Identität.
+    const vier = (t: string) => {
+      const w = t.toLowerCase().normalize("NFD").replace(/\p{Mn}/gu, "")
+        .replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter(Boolean);
+      const out = new Set<string>();
+      for (let i = 0; i + 4 <= w.length; i++) out.add(w.slice(i, i + 4).join(" "));
+      return out;
+    };
+    const alle = Object.entries(ES_FICHAS).flatMap(([k, f]) => [
+      { id: `${k}.rasgo`, m: vier(f.rasgo) },
+      { id: `${k}.matiz`, m: vier(f.matiz) },
+    ]);
+    const SCHWELLE = 0.5;
+    const paare: Array<{ paar: string; anteil: number }> = [];
+    for (let i = 0; i < alle.length; i++)
+      for (let j = i + 1; j < alle.length; j++) {
+        const a = alle[i].m, b = alle[j].m;
+        if (!a.size || !b.size) continue;
+        let g = 0;
+        for (const s of a) if (b.has(s)) g++;
+        const anteil = g / Math.min(a.size, b.size);
+        if (anteil > 0) paare.push({ paar: `${alle[i].id} ~ ${alle[j].id}`, anteil });
+      }
+    paare.sort((x, y) => y.anteil - x.anteil);
+    console.log(
+      `[es eigene Sätze] ${alle.length} Sätze | Spitze ${(paare[0].anteil * 100).toFixed(0)} % (${paare[0].paar}) | ` +
+        `über ${SCHWELLE * 100} %: ${paare.filter((p) => p.anteil >= SCHWELLE).length}`,
+    );
+    expect(paare.filter((p) => p.anteil >= SCHWELLE).map((p) => `${p.paar} ${(p.anteil * 100).toFixed(0)} %`))
+      .toEqual([]);
+  });
+
+  it("beide eigenen Sätze erscheinen wirklich, über die neunzehn Ansichten verteilt", () => {
+    // Die Alternanz hängt am RANG der Ansicht. Wäre sie kaputt, käme nur eines der beiden Felder
+    // je vor — und dann hätte das zweite Feld keinen Zweck, ohne dass ein Test rot würde.
+    const schlecht: string[] = [];
+    for (const k of SCHLUESSEL) {
+      const f = ES_FICHAS[k];
+      const nombre = k.slice(3);
+      const saetze = ES_CITY_VIEWS.map((v) => esPlantilla(v, nombre, f, `${nombre}|${v}`) ?? "");
+      const mitRasgo = saetze.filter((s) => s.includes(f.rasgo)).length;
+      const mitMatiz = saetze.filter((s) => s.includes(f.matiz)).length;
+      if (mitRasgo + mitMatiz !== 19) schlecht.push(`${k}: ${mitRasgo}+${mitMatiz} von 19`);
+      if (mitRasgo < 6 || mitMatiz < 6) schlecht.push(`${k}: ungleich verteilt ${mitRasgo}/${mitMatiz}`);
+    }
+    expect(schlecht).toEqual([]);
+  });
+
+  it("der Windname trägt seinen Artikel und niemals ein Verb", () => {
+    const schlecht: string[] = [];
+    for (const [k, f] of Object.entries(ES_FICHAS)) {
+      if (!f.viento) continue;
+      if (!/^(el|la|los|las) /.test(f.viento)) schlecht.push(`${k}: viento ohne Artikel: "${f.viento}"`);
+      if (/[.,;]/.test(f.viento)) schlecht.push(`${k}: viento mit Satzzeichen: "${f.viento}"`);
+    }
+    expect(schlecht).toEqual([]);
+  });
+
+  it("die Tautologie ist strukturell ausgeschlossen, auch für Ceuta und Melilla", () => {
+    const schlecht: string[] = [];
+    for (const k of SCHLUESSEL) {
+      const f = ES_FICHAS[k];
+      const nombre = k.slice(3);
+      const a = ambitoEn(f, nombre);
+      const p = provSinTautologia(f, nombre);
+      // Verboten ist die GLEICHSETZUNG, nicht das Enthalten. Die erste Fassung prüfte
+      // `endsWith` und meldete Madrid, Murcia und León — alle drei falsch: „Madrid, en la
+      // Comunidad de Madrid", „Murcia, en la Región de Murcia" und „León, en Castilla y León"
+      // sind genau die Formulierungen, die spanische Seiten benutzen, und sie nennen ein
+      // GRÖSSERES Gebiet, in dem der Ort wirklich liegt. Tautologisch ist nur „Ceuta, en Ceuta".
+      if (a === `en ${nombre}`) schlecht.push(`${k}: ambito ist "en <Ortsname>"`);
+      if (p && slugify(p) === slugify(nombre)) schlecht.push(`${k}: prov "${p}" ist der Ortsname`);
+      // Und wenn Ort, Provinz und Gemeinschaft dasselbe Wort sind, MUSS beides undefined sein.
+      if (slugify(nombre) === slugify(f.prov) && slugify(nombre) === slugify(f.ccaa)) {
+        if (a !== undefined) schlecht.push(`${k}: ambito "${a}" trotz dreifacher Gleichheit`);
+        if (p !== undefined) schlecht.push(`${k}: prov "${p}" trotz dreifacher Gleichheit`);
+      }
+    }
+    expect(schlecht).toEqual([]);
+    // Und die beiden Fälle ausdrücklich, damit die Regel nicht still wegoptimiert wird.
+    for (const k of ["es/ceuta", "es/melilla"]) {
+      const nombre = k.slice(3);
+      expect(ambitoEn(ES_FICHAS[k], nombre), `${k} ambito`).toBeUndefined();
+      expect(provSinTautologia(ES_FICHAS[k], nombre), `${k} prov`).toBeUndefined();
+    }
+    // Gegenprobe: eine Nicht-Hauptstadt bekommt sehr wohl ihre Provinz.
+    expect(ambitoEn(ES_FICHAS["es/mostoles"], "mostoles")).toBe("en la Comunidad de Madrid");
+    expect(ambitoEn(ES_FICHAS["es/mataro"], "mataro")).toBe("en la provincia de Barcelona");
+    // Und eine Hauptstadt weicht auf die Gemeinschaft aus, statt sich selbst zu nennen.
+    expect(ambitoEn(ES_FICHAS["es/zaragoza"], "zaragoza")).toBe("en Aragón");
+    expect(ambitoEn(ES_FICHAS["es/a-coruna"], "A Coruña")).toBe("en Galicia");
+  });
+});
+
+describe("es-city-copy: die Vorlagen", () => {
+  const alleVorlagen = (v: EsCityView) => {
+    const p = ES_CITY_PLANTILLAS[v];
+    return [...p.base, ...(p.viento ?? []), ...(p.mar ?? []), ...(p.calima ?? [])];
+  };
+
+  it("deckt genau die neunzehn Ansichten ab, die die Schwesterschichten auch kennen", () => {
+    expect(ES_CITY_VIEWS.length).toBe(19);
+    expect(new Set(ES_CITY_VIEWS).size).toBe(19);
+  });
+
+  it("jede Vorlage nennt den Ort UND setzt das entorno", () => {
+    // {entorno} ist Pflicht, und das ist eine strukturelle Zusicherung, keine Statistik: in
+    // Frankreich rendete die erste Fassung 841 wörtlich gleiche Absätze von 3.003, weil 33
+    // Gemeinden Departement, Region und Klimatyp teilten. Hier sind 21 Einträge aus der
+    // Comunidad de Madrid mit demselben Klima und 23 aus der Provinz Barcelona.
+    const schlecht: string[] = [];
+    for (const v of ES_CITY_VIEWS)
+      for (const t of alleVorlagen(v)) {
+        if (!t.includes("{nombre}")) schlecht.push(`${v}: Vorlage ohne {nombre}`);
+        if (!t.includes("{entorno}")) schlecht.push(`${v}: Vorlage ohne {entorno}`);
+        // {propio} ist aus derselben Messung Pflicht geworden: ohne einen eigenen Satz lag die
+        // Spitzenüberlappung zweier Orte bei 76,6 Prozent, mit einem noch bei 67,4.
+        if (!t.includes("{propio}")) schlecht.push(`${v}: Vorlage ohne {propio}`);
+      }
+    expect(schlecht).toEqual([]);
+  });
+
+  it("der rasgo steht immer hinter Doppelpunkt oder „que\", nie am Satzanfang", () => {
+    // Er ist ein Hauptsatz in Kleinschreibung. Hinter einem Punkt stünde er klein am
+    // Satzanfang — genau der erste deutsche Fehler („… vor den Alpen. die Winter sind kalt").
+    const schlecht: string[] = [];
+    for (const v of ES_CITY_VIEWS)
+      for (const t of alleVorlagen(v)) {
+        const i = t.indexOf("{propio}");
+        if (i < 2) { schlecht.push(`${v}: {propio} zu früh`); continue; }
+        const davor = t.slice(Math.max(0, i - 6), i);
+        if (!/(: |que )$/.test(davor)) schlecht.push(`${v}: vor {propio} steht "${davor}"`);
+      }
+    expect(schlecht).toEqual([]);
+  });
+
+  it("setzt {entorno} nie an den Satzanfang", () => {
+    // Die erste deutsche Regel: ein Platzhalter in Kleinschreibung am Satzanfang ergab
+    // „… vor den Alpen. die Winter sind kalt".
+    const schlecht: string[] = [];
+    for (const v of ES_CITY_VIEWS)
+      for (const t of alleVorlagen(v)) {
+        if (t.startsWith("{entorno}")) schlecht.push(`${v}: Vorlage beginnt mit {entorno}`);
+        if (/[.:!?]\s+\{entorno\}/.test(t)) schlecht.push(`${v}: {entorno} steht nach Satzende`);
+      }
+    expect(schlecht).toEqual([]);
+  });
+
+  it("{viento} steht nur in Apposition zwischen Gedankenstrichen", () => {
+    // Löst zwei Fallen auf einmal: keine Präposition davor („hablar de el cierzo") und kein Verb
+    // danach, das zwischen „los alisios" im Plural und „la galerna" im Singular kongruieren
+    // müsste. Dieselbe Lösung wie in der französischen Schicht.
+    const schlecht: string[] = [];
+    for (const v of ES_CITY_VIEWS)
+      for (const t of alleVorlagen(v)) {
+        if (!t.includes("{viento}")) continue;
+        if (!t.includes("— {viento} —")) schlecht.push(`${v}: {viento} nicht in „— … —": ${t.slice(0, 70)}`);
+      }
+    expect(schlecht).toEqual([]);
+  });
+
+  it("jede Ansicht hat mindestens eine Vorlage ohne {prov} und ohne {ambito}", () => {
+    // Sonst gingen Ceuta und Melilla leer aus, denn dort sind beide Werte tautologisch und
+    // deshalb undefined.
+    const ohne = ES_CITY_VIEWS.filter(
+      (v) => !ES_CITY_PLANTILLAS[v].base.some((t) => !t.includes("{prov}") && !t.includes("{ambito}")),
+    );
+    expect(ohne).toEqual([]);
+  });
+});
+
+describe("es-city-copy: der gerenderte Satz", () => {
+  // Der ganze Korpus, einmal gebaut: 148 Orte x 19 Ansichten.
+  const KORPUS = SCHLUESSEL.flatMap((k) =>
+    ES_CITY_VIEWS.map((v) => {
+      const nombre = k.slice(3);
+      return { k, v, nombre, f: ES_FICHAS[k] as EsMunicipioFichas, s: esPlantilla(v, nombre, ES_FICHAS[k], `${nombre}|${v}`) };
+    }),
+  );
+
+  it("liefert für JEDES Paar aus Ort und Ansicht einen Absatz", () => {
+    const leer = KORPUS.filter((z) => !z.s).map((z) => `${z.k}/${z.v}`);
+    expect(leer).toEqual([]);
+    expect(KORPUS.length).toBe(SCHLUESSEL.length * 19);
+  });
+
+  it("lässt keine Klammer unausgefüllt und setzt Name und entorno wirklich ein", () => {
+    const schlecht: string[] = [];
+    for (const z of KORPUS) {
+      const s = z.s!;
+      if (/\{\w+\}/.test(s)) schlecht.push(`${z.k}/${z.v}: offener Platzhalter ${/\{\w+\}/.exec(s)?.[0]}`);
+      if (!s.includes(z.nombre)) schlecht.push(`${z.k}/${z.v}: Ortsname fehlt im Satz`);
+      if (!s.includes(z.f.entorno)) schlecht.push(`${z.k}/${z.v}: entorno fehlt im Satz`);
+    }
+    expect(schlecht).toEqual([]);
+  });
+
+  it("schreibt nirgends den Ort mit sich selbst gleich", () => {
+    const schlecht: string[] = [];
+    for (const z of KORPUS) {
+      const n = z.nombre;
+      if (new RegExp(`${n},? \\(${n}\\)`, "i").test(z.s!)) schlecht.push(`${z.k}/${z.v}: "${n} (${n})"`);
+      if (new RegExp(`\\b${n}, en (la (provincia|Comunidad|Región) de )?${n}\\b`, "i").test(z.s!))
+        schlecht.push(`${z.k}/${z.v}: Ort mit seinem Gebiet gleichgesetzt`);
+    }
+    expect(schlecht).toEqual([]);
+  });
+
+  it("kein Absatz ist wörtlich gleich einem anderen", () => {
+    const zaehler = new Map<string, string[]>();
+    for (const z of KORPUS) {
+      const liste = zaehler.get(z.s!) ?? [];
+      liste.push(`${z.k}/${z.v}`);
+      zaehler.set(z.s!, liste);
+    }
+    const doppelt = [...zaehler.values()].filter((l) => l.length > 1);
+    expect(doppelt.map((l) => l.join(" = "))).toEqual([]);
+  });
+
+  // ── DAS ZWILLINGSMASS, UND WARUM ES DIE SEITE VERGLEICHT UND NICHT DIE STADT ──────────────
+  //
+  // Die erste Fassung verglich die VEREINIGUNG aller neunzehn Absätze eines Orts mit der des
+  // anderen. Sie meldete eine Spitze von 76,6 Prozent, und nach zwei ortseigenen Sätzen immer
+  // noch 64,8 — also fast keine Wirkung, obwohl jeder Absatz jetzt rund 160 von 250 Zeichen
+  // eigenen Inhalt trug. Das war ein Befund über die SONDE, nicht über den Korpus: Sechs-Wort-
+  // Folgen werden als MENGE gezählt, und ein eigener Satz, der auf zehn Seiten steht, zählt in
+  // dieser Menge genau einmal. Sein Gewicht im Maß war winzig, sein Gewicht für den Leser groß.
+  //
+  // Verglichen wird darum, was Google vergleicht: ZWEI SEITEN. Die Dublettengefahr besteht
+  // zwischen `/es/uv-index/spain/burgos` und `/es/uv-index/spain/zamora`, nicht zwischen „allem,
+  // was über Burgos steht" und „allem, was über Zamora steht" — das sind neunzehn verschiedene
+  // URLs mit verschiedener Absicht und verschiedenem Umfeld.
+  //
+  // Die alte Zahl wird weiter AUSGEGEBEN, weil sie etwas anderes Richtiges misst (ob zwei Orte
+  // aus demselben kleinen Vorlagentopf schöpfen), nur ist sie nicht die Schwelle.
+  const schindeln = (text: string) => {
+    const w = text.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter(Boolean);
+    const out = new Set<string>();
+    for (let i = 0; i + 6 <= w.length; i++) out.add(w.slice(i, i + 6).join(" "));
+    return out;
+  };
+  const anteil = (a: Set<string>, b: Set<string>) => {
+    if (!a.size || !b.size) return 0;
+    let gemein = 0;
+    for (const s of a) if (b.has(s)) gemein++;
+    return gemein / Math.min(a.size, b.size);
+  };
+
+  it("jeder Absatz trägt genug ORTSEIGENEN Text — die Schranke gegen die Dublette", () => {
+    // ── WO DIE SCHWELLE SITZT, UND WARUM SIE NICHT AM GERENDERTEN ABSATZ SITZT ──────────────
+    //
+    // Erst stand sie dort: „kein Ortspaar über 33 Prozent geteilte Sechs-Wort-Folge", gemessen am
+    // fertigen Absatz. Die Zahl ging von 77,9 über 69,0 auf 64,8 Prozent und wollte nicht fallen,
+    // und der Blick auf das schlechteste Paar zeigte, warum — hier sind die beiden Absätze, die
+    // 78 Prozent teilten:
+    //
+    //   „La radiación solar que recibe Málaga, EN LA HOYA DEL GUADALHORCE…, depende de la altura
+    //    del sol y de la nubosidad, y por eso un clima mediterráneo en el que …"
+    //   „La radiación solar que recibe Badajoz, EN LA VEGA DEL GUADIANA…, depende de la altura
+    //    del sol y de la nubosidad, y por eso un clima mediterráneo en el que …"
+    //
+    // Was sie teilen, ist der VORLAGENRAHMEN. Den teilt jede Vorlagenschicht mit sich selbst, und
+    // die drei Schwesterschichten tun es genauso — eine Schwelle dort hätte keine von ihnen
+    // bestanden. Sie misst nicht die Dublette, sie misst, dass es Vorlagen gibt.
+    //
+    // Nachgelesen, wie die deutsche Kampagne es gemacht hat: ihre 33 Prozent lagen auf den
+    // KURATIERTEN Sätzen, nicht auf den gerenderten Absätzen. Ihre Beispiele verraten es —
+    // „die Winter bleiben mild und nass", „sammelt sich an klaren Nächten Kaltluft" sind Werte aus
+    // der Faktentabelle, keine Rahmen. Und ihre Zahl „193 Paare hatten Überlappung" von 181.503
+    // möglichen ist mit gerenderten Absätzen gar nicht erreichbar.
+    //
+    // Die Schwelle steht darum an zwei richtigen Stellen statt an einer falschen:
+    //   • auf den kuratierten eigenen Sätzen (Test „kein eigener Satz ist die UMFORMULIERUNG…")
+    //   • und hier, strukturell: der ortseigene Text muss einen Mindestanteil JEDES Absatzes
+    //     tragen. Das ist die Eigenschaft, die eine Dublette überhaupt verhindert, und sie ist
+    //     nicht statistisch — sie gilt für jeden einzelnen Absatz oder für keinen.
+    // Die gerenderte Zahl wird weiter gemessen und AUSGEGEBEN, nur trägt sie keine Behauptung.
+    const BODEN = 0.3;
+    const anteile = KORPUS.map((z) => {
+      // Der Satz, der WIRKLICH in diesem Absatz steht — nicht der längere der beiden. Die erste
+      // Fassung nahm `Math.max(rasgo, matiz)` und schätzte damit zu hoch, wo der kürzere
+      // eingesetzt war: eine Sonde, die den Korpus besser aussehen lässt, als er ist.
+      const propio = z.s!.includes(z.f.rasgo) ? z.f.rasgo : z.f.matiz;
+      const eigen = z.f.entorno.length + propio.length;
+      return { id: `${z.k}/${z.v}`, anteil: eigen / z.s!.length };
+    });
+    anteile.sort((a, b) => a.anteil - b.anteil);
+    const min = anteile[0];
+    console.log(
+      `[es-city-copy eigener Anteil] Minimum ${(min.anteil * 100).toFixed(1)} % (${min.id}) | ` +
+        `Median ${(anteile[Math.floor(anteile.length / 2)].anteil * 100).toFixed(1)} % | ` +
+        `Boden ${BODEN * 100} % | Abstand ${((min.anteil - BODEN) * 100).toFixed(1)} Punkte`,
+    );
+    // Wo der Anteil klein ist, ist die VORLAGE zu fett — darum nach Ansicht gruppiert melden,
+    // nicht nach Ort: der Ort ist nicht das Problem, die Vorlage ist es.
+    const jeAnsicht = ES_CITY_VIEWS.map((v) => {
+      const w = anteile.filter((a) => a.id.endsWith(`/${v}`)).map((a) => a.anteil);
+      return { v, min: Math.min(...w), mittel: w.reduce((x, y) => x + y, 0) / w.length };
+    }).sort((a, b) => a.mittel - b.mittel);
+    console.log(
+      "   fetteste Vorlagen: " +
+        jeAnsicht.slice(0, 8).map((a) => `${a.v} ${(a.mittel * 100).toFixed(0)}%`).join(" · "),
+    );
+    expect(anteile.filter((a) => a.anteil < BODEN).map((a) => `${a.id} ${(a.anteil * 100).toFixed(0)} %`))
+      .toEqual([]);
+  });
+
+  it("meldet die seitenweise Überlappung — eine Zahl ohne Behauptung, aber nicht ohne Augen", () => {
+    // Keine Schwelle (Begründung im Test darüber), aber sie darf nicht unbeobachtet wandern: der
+    // Median gehört bei 0 zu bleiben, und das Maximum ist der Griff, an dem man zieht, wenn eine
+    // neue Charge Orte denselben Klimatyp verdoppelt.
+    const SCHWELLE = 0.33;
+    const alle: Array<{ paar: string; anteil: number }> = [];
+    for (const v of ES_CITY_VIEWS) {
+      const zeilen = KORPUS.filter((z) => z.v === v);
+      const mengen = zeilen.map((z) => ({ k: z.k, m: schindeln(z.s!) }));
+      for (let i = 0; i < mengen.length; i++)
+        for (let j = i + 1; j < mengen.length; j++)
+          alle.push({ paar: `${v}: ${mengen[i].k} ~ ${mengen[j].k}`, anteil: anteil(mengen[i].m, mengen[j].m) });
+    }
+    alle.sort((x, y) => y.anteil - x.anteil);
+    const median = alle[Math.floor(alle.length / 2)].anteil;
+    const spitze = alle[0];
+    console.log(
+      `[es-city-copy seitenweise] Paare ${alle.length} | Spitze ${(spitze.anteil * 100).toFixed(1)} % (${spitze.paar}) | ` +
+        `Median ${(median * 100).toFixed(1)} % | Schwelle ${SCHWELLE * 100} % | ` +
+        `Abstand ${((SCHWELLE - spitze.anteil) * 100).toFixed(1)} Punkte`,
+    );
+    const ueber = alle.filter((a) => a.anteil >= SCHWELLE);
+    console.log(`[es-city-copy seitenweise] über ${SCHWELLE * 100} %: ${ueber.length} von ${alle.length}`);
+    // Der Median MUSS bei null bleiben: ein Paar, das gar nichts teilt, ist der Normalfall, und
+    // wenn er es nicht mehr ist, schöpfen zu viele Orte aus demselben Vorlagentopf.
+    expect(median).toBeLessThan(0.05);
+    // Und zwei Absätze dürfen nie fast gleich sein, auch wenn der Rahmen geteilt ist.
+    expect(alle.filter((a) => a.anteil > 0.9).map((a) => a.paar)).toEqual([]);
+  });
+
+  it("meldet zusätzlich, wie stark zwei Orte denselben Vorlagentopf teilen", () => {
+    // Keine Schwelle, nur eine Zahl — aber eine, die nicht verschwinden darf: steigt sie, ist der
+    // Vorlagentopf zu klein geworden, und das sieht die seitenweise Messung erst später.
+    const proOrt = new Map<string, Set<string>>();
+    for (const k of SCHLUESSEL)
+      proOrt.set(k, schindeln(KORPUS.filter((z) => z.k === k).map((z) => z.s).join(" . ")));
+    let spitze = { paar: "", anteil: 0 };
+    const werte: number[] = [];
+    for (let i = 0; i < SCHLUESSEL.length; i++)
+      for (let j = i + 1; j < SCHLUESSEL.length; j++) {
+        const a = anteil(proOrt.get(SCHLUESSEL[i])!, proOrt.get(SCHLUESSEL[j])!);
+        werte.push(a);
+        if (a > spitze.anteil) spitze = { paar: `${SCHLUESSEL[i]} ~ ${SCHLUESSEL[j]}`, anteil: a };
+      }
+    werte.sort((x, y) => x - y);
+    console.log(
+      `[es-city-copy ortsweise] Spitze ${(spitze.anteil * 100).toFixed(1)} % (${spitze.paar}) | ` +
+        `Median ${(werte[Math.floor(werte.length / 2)] * 100).toFixed(1)} %`,
+    );
+    expect(werte.length).toBe((SCHLUESSEL.length * (SCHLUESSEL.length - 1)) / 2);
+  });
+});
+
+describe("es-city-copy: die Titel", () => {
+  // Die längsten echten Anzeigenamen der Tabelle, aus dem eingecheckten Ortsbestand
+  // (lib/outlook-cities, ES-Zeilen) am 06.10.2026 gelesen. Sie entscheiden, ob die Vorlage den
+  // Clamp überlebt — die kurzen tun das immer.
+  const LANGE_NAMEN = [
+    "Las Palmas de Gran Canaria",
+    "San Bartolomé de Tirajana",
+    "San Sebastián de los Reyes",
+    "La Línea de la Concepción",
+    "Santa Coloma de Gramenet",
+    "Santiago de Compostela",
+    "L'Hospitalet de Llobregat",
+    "El Puerto de Santa María",
+    "Sanlúcar de Barrameda",
+    "Donostia / San Sebastián",
+    "Chiclana de la Frontera",
+    "Jerez de la Frontera",
+    "Vilanova i la Geltrú",
+    "Santa Cruz de Tenerife",
+    "Castelló de la Plana",
+    "Alcalá de Guadaira",
+    "Madrid",
+    "Vigo",
+  ];
+
+  it("gilt nur für Spanisch + Spanien", () => {
+    const madrid = ortAus("es/madrid");
+    expect(esCityTitle("Madrid", "es", madrid)).toBeTruthy();
+    for (const lang of ALLE_SPRACHEN) {
+      if (lang === "es") continue;
+      expect(esCityTitle("Madrid", lang, madrid)).toBeUndefined();
+    }
+    for (const [cc, name, slug] of KOLLISIONEN)
+      expect(esCityTitle(name, "es", { name, slug, countryCode: cc })).toBeUndefined();
+  });
+
+  it("trägt das gemessene Zeitfenster 14 días und nicht 16", () => {
+    expect(ES_CITY_TITULO).toContain("14 días");
+    expect(ES_CITY_TITULO).not.toContain("16 días");
+    // Und „El tiempo en" bleibt zusammenhängend am Anfang: das ist die mit Abstand häufigste
+    // Ortsanfrage (Wert 100 gegen 17 der nächsten).
+    expect(ES_CITY_TITULO.startsWith("El tiempo en {c}")).toBe(true);
+  });
+
+  it("bleibt für JEDEN Namen im Budget, behält den Ortsnamen und bricht nirgends mitten im Wort", () => {
+    // DIE ERSTE FASSUNG DIESES TESTS BEHAUPTETE ZU VIEL. Sie verlangte, dass ein Titel entweder
+    // „14 días" oder „hoy y mañana" behält — und „Las Palmas de Gran Canaria" behält weder das
+    // eine noch das andere, sondern endet bei „El tiempo en Las Palmas de Gran Canaria: hoy".
+    // Das ist aber keine Schwäche der Vorlage, sondern ARITHMETIK: das Budget ist 49 Einheiten
+    // (62 minus 13 für „ — Weathervio"), und der Name allein belegt 26. Bei einem Namen dieser
+    // Länge gibt es keinen Platz für mehr, und „El tiempo en <Ort>: hoy" ist genau die stärkste
+    // Anfrage plus die zweitstärkste.
+    //
+    // Geprüft wird darum, was wirklich eine Zusicherung sein kann: das Budget, der Ortsname, und
+    // dass die Kürzung keinen hängenden Anschluss hinterlässt. Wie viele das Zeitfenster behalten,
+    // wird GEMESSEN und ausgegeben, nicht behauptet.
+    const bericht: string[] = [];
+    let mitFenster = 0;
+    for (const name of LANGE_NAMEN) {
+      const roh = esCityTitle(name, "es", { name, slug: slugify(name), countryCode: "ES" })!;
+      const geklemmt = clampTitle(roh, TITLE_BODY_BUDGET, name);
+      expect(titleWidth(geklemmt), `${name}: ${geklemmt}`).toBeLessThanOrEqual(TITLE_BODY_BUDGET);
+      // Der Ortsname muss immer überleben — ein Titel ohne ihn wäre auf jeder Seite derselbe.
+      expect(geklemmt, `${name} verliert den Ortsnamen`).toContain(name);
+      // Kein hängender Anschluss: „… hoy y" oder „… previsión a" wäre ein abgeschnittener Satz.
+      expect(geklemmt, `${name} endet hängend`).not.toMatch(/\s(y|a|de|en|previsión|hoy y)$/);
+      if (geklemmt.includes("14 días")) mitFenster++;
+      bericht.push(`${titleWidth(geklemmt).toString().padStart(2)} ${geklemmt}`);
+    }
+    console.log(`[es-city-title] ${mitFenster} von ${LANGE_NAMEN.length} behalten „14 días"\n` + bericht.join("\n"));
+    // Die kurzen Namen MÜSSEN es behalten — sonst wäre die ganze Messung umsonst gewesen.
+    for (const name of ["Madrid", "Vigo", "Bilbao", "Murcia", "Sevilla"]) {
+      const t = clampTitle(esCityTitle(name, "es", { name, slug: slugify(name), countryCode: "ES" })!, TITLE_BODY_BUDGET, name);
+      expect(t, `${name} verliert das Zeitfenster`).toContain("14 días");
+    }
+  });
+
+  it("die Ansichtstitel nennen das gemessene spanische Produktwort", () => {
+    const madrid = ortAus("es/madrid");
+    expect(esViewTitle("air", "Madrid", "es", madrid)).toContain("ICA");
+    expect(esViewTitle("air", "Madrid", "es", madrid)).toContain("calima");
+    expect(esViewTitle("air", "Madrid", "es", madrid)).not.toContain("AQI");
+    expect(esViewTitle("pollen", "Madrid", "es", madrid)).toContain("gramíneas");
+    expect(esViewTitle("pollen", "Madrid", "es", madrid)).toContain("olivo");
+    expect(esViewTitle("nowcast", "Madrid", "es", madrid)).toContain("Radar de lluvia");
+    // Jede Vorlage trägt genau einen {city}-Platzhalter, und keine andere Klammer.
+    for (const [v, t] of Object.entries(ES_VISTA_TITULOS)) {
+      expect(t, v).toContain("{city}");
+      expect((t.match(/\{\w+\}/g) ?? []).length, v).toBe(1);
+    }
+  });
+
+  it("die Ansichtstitel bleiben für die längsten Namen im Budget", () => {
+    const bericht: string[] = [];
+    for (const [v] of Object.entries(ES_VISTA_TITULOS))
+      for (const name of LANGE_NAMEN) {
+        const roh = esViewTitle(v as keyof typeof ES_VISTA_TITULOS, name, "es", {
+          name, slug: slugify(name), countryCode: "ES",
+        })!;
+        const geklemmt = clampTitle(roh, TITLE_BODY_BUDGET, name);
+        expect(titleWidth(geklemmt), `${v}/${name}: ${geklemmt}`).toBeLessThanOrEqual(TITLE_BODY_BUDGET);
+        expect(geklemmt, `${v}/${name} verliert den Ortsnamen`).toContain(name);
+        if (name === "Las Palmas de Gran Canaria") bericht.push(`${titleWidth(geklemmt).toString().padStart(2)} ${geklemmt}`);
+      }
+    console.log("[es-view-titles] längster Name:\n" + bericht.join("\n"));
+  });
+});

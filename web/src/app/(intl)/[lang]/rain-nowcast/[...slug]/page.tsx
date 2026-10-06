@@ -14,6 +14,7 @@ import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
+import { esViewTitle } from "@/lib/seo/es-city-copy";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { RainNowcast } from "@/components/seo/RainNowcast";
 
@@ -57,7 +58,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // met 35 op Trends het grootste Nederlandse weerwoord dat er is, groter dan `weer morgen`,
   // en het stond in 135 van de 199 aanvullijsten — de gedeelde sjabloon noemde het niet.
   const nlTitle = hasRadar ? nlViewTitle("nowcast", cityTitle, lang, city) : undefined;
-  const title = deTitle ?? nlTitle ?? nowcastTitle(lang, "metaTitle", hasRadar, { city: cityTitle });
+  // Y el español, BAJO LA MISMA CONDICIÓN que el alemán y el neerlandés, y eso no es una
+  // formalidad: el título dice «radar de lluvia … en directo», y donde no hay radar sería una
+  // promesa sin cobertura. «radar de lluvia» es la forma medida el 06.10.2026, y «en directo» lo
+  // que piden las búsquedas asociadas (`radar de lluvia en directo`, `radar lluvia España tiempo
+  // real`, `próximas horas`). Es además la vista de más demanda de toda la familia en España.
+  const esTitle = hasRadar ? esViewTitle("nowcast", cityTitle, lang, city) : undefined;
+  const title = deTitle ?? nlTitle ?? esTitle ?? nowcastTitle(lang, "metaTitle", hasRadar, { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.
   const description = cityVerticalDescription("rain", lang, city, nowcastTitle(lang, "metaDesc", hasRadar, { city: cityLoc, country: countryLoc }));

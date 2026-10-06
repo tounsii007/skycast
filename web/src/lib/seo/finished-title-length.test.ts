@@ -204,7 +204,11 @@ describe("the templates that build a title from a place name run it through the 
     [join(APP_DIR, "(en)", "weather", "[...slug]", "page.tsx"), /clampTitle\(`\$\{reg\.regionName\}/],
     // Seit 06.10.2026 steht in BEIDEN Zweigen dieser Route eine deutsche Schicht vor der
     // gemeinsamen Vorlage (deCityTitle / deVariantTitle, gegated auf de+DE), inzwischen
-    // gefolgt von der franzoesischen, der portugiesischen und der niederlaendischen.
+    // gefolgt von der franzoesischen, der portugiesischen, der niederlaendischen, der
+    // japanischen, der italienischen und der spanischen. Am 06.10.2026 sind binnen einer
+    // Stunde VIER Schichten gelandet, und zweimal verlor diese Nadel beim Rebase ein Glied,
+    // ohne dass ein Konflikt entstand — wer hier ergaenzt, liest die Kette im Quelltext nach
+    // und schreibt sie ab, statt sie aus dem Gedaechtnis zu tippen.
     // Dieselbe Zusage wie beim US-Zweig darueber: das `??` gehoert INNERHALB von
     // clampTitle(, nicht darum.
     //
@@ -212,9 +216,9 @@ describe("the templates that build a title from a place name run it through the 
     // die portugiesische Schicht ptTitle/ptFbTitle ein, ohne diese Zeile nachzuziehen, und
     // main war dadurch rot. Wer hier eine Schicht ergaenzt, ergaenzt sie auch hier.
     [join(APP_DIR, "(intl)", "[lang]", "weather", "[...slug]", "page.tsx"),
-     /clampTitle\(deTitle \?\? frTitle \?\? ptTitle \?\? nlTitle \?\? jaTitle \?\? \(vs \?/],
+     /clampTitle\(deTitle \?\? frTitle \?\? ptTitle \?\? nlTitle \?\? jaTitle \?\? itTitle \?\? esTitle \?\? \(vs \?/],
     [join(APP_DIR, "(intl)", "[lang]", "weather", "[...slug]", "page.tsx"),
-     /clampTitle\(deFbTitle \?\? ptFbTitle \?\? nlFbTitle \?\? jaFbTitle \?\? \(vs \?/],
+     /clampTitle\(deFbTitle \?\? ptFbTitle \?\? nlFbTitle \?\? jaFbTitle \?\? itFbTitle \?\? esFbTitle \?\? \(vs \?/],
     ["src/components/seo/AirportWeatherView.tsx", /clampTitle\(s\("metaTitle"/],
     ["src/components/seo/CompareDetailView.tsx", /clampTitle\(interp\(tstr\(lang, "cmp\.metaTitle"\)/],
   ];
