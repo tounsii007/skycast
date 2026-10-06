@@ -723,8 +723,8 @@ export const DE_STADT_FAKTEN: Record<string, DeStadtFakten> = {
   dreieich: {
     land: "Hessen",
     lage: "südlich von Frankfurt zwischen Rhein-Main-Becken und Odenwaldrand",
-    praegung: "das Becken staut die Wärme, und die Sommer zählen regelmäßig zu den heißesten des Landes",
-    zweitens: "die Kiefernwälder auf Sand südlich der Stadt trocknen nach Regen schnell ab und heben im Sommer die Waldbrandgefahr",
+    praegung: "der Sprendlinger Horst hebt das Gelände leicht über die Mainebene, weshalb der Nebel hier seltener liegt als unten am Fluss",
+    zweitens: "nach Süden steigt das Land zum Odenwald an, und Schauer verstärken sich an diesem Anstieg, bevor sie wieder in die Ebene ziehen",
   },
   dresden: {
     land: "Sachsen",
@@ -1209,8 +1209,8 @@ export const DE_STADT_FAKTEN: Record<string, DeStadtFakten> = {
   grevenbroich: {
     land: "Nordrhein-Westfalen",
     lage: "an der Erft in der Niederrheinischen Bucht, westlich von Düsseldorf",
-    praegung: "die geschützte Bucht gehört zu den mildesten Gegenden Nordrhein-Westfalens, und strenger Frost bleibt die Ausnahme",
-    zweitens: "über der Erft bildet sich an ruhigen Herbstmorgen beständiger Nebel, der sich in der windstillen Bucht hält",
+    praegung: "die Tagebaue ringsum haben die Landschaft großflächig umgestaltet, und über ihren offenen Flächen heizt sich die Luft an Sommertagen schnell auf",
+    zweitens: "weil das Revier den Grundwasserstand abgesenkt hat, trocknen die Böden nach wenigen niederschlagsfreien Wochen merklich aus",
   },
   grimma: {
     land: "Sachsen",
@@ -1455,7 +1455,7 @@ export const DE_STADT_FAKTEN: Record<string, DeStadtFakten> = {
   herten: {
     land: "Nordrhein-Westfalen",
     lage: "zwischen Emscherzone und Münsterland am Nordrand des Ruhrgebiets",
-    praegung: "die flache Zone setzt dem Westwind nichts entgegen, und Regen fällt in jedem Monat",
+    praegung: "zwischen Emscher und Lippe wechseln sich Siedlungsbänder und Grünzüge ab, und die bebauten Streifen bleiben nachts deutlich wärmer als die Freiflächen dazwischen",
     zweitens: "die Halden des früheren Bergbaus sind die auffälligsten Erhebungen weit und breit und fangen den Wind als Erste ab",
   },
   herzogenaurach: {
@@ -1761,8 +1761,8 @@ export const DE_STADT_FAKTEN: Record<string, DeStadtFakten> = {
   kothen: {
     land: "Sachsen-Anhalt",
     lage: "in der Köthener Ackerebene zwischen Harz und Elbe",
-    praegung: "die Ebene liegt tief im Regenschatten des Harzes und zählt zu den trockensten Landschaften Deutschlands",
-    zweitens: "über der offenen Flur weht es ungebremst, und die Sommerhitze steht dort ohne Schatten",
+    praegung: "die Niederung der Fuhne nördlich ist eine flache Senke, in der sich an klaren Nächten die kalte Luft der Umgebung sammelt",
+    zweitens: "der Lössboden speichert die Winterfeuchte und trägt die Felder durch trockene Frühjahre, in denen der Regen oft wochenlang ausbleibt",
   },
   krefeld: {
     land: "Nordrhein-Westfalen",
@@ -2007,8 +2007,8 @@ export const DE_STADT_FAKTEN: Record<string, DeStadtFakten> = {
   "ludwigshafen-am-rhein": {
     land: "Rheinland-Pfalz",
     lage: "am Rhein in der Oberrheinischen Tiefebene, gegenüber von Mannheim",
-    praegung: "der Oberrheingraben ist der wärmste Landstrich Deutschlands, und die Stadt liegt mitten darin",
-    zweitens: "im Sommer staut sich in der Ebene schwüle Luft, die sich am Abend in Gewittern entlädt",
+    praegung: "der Pfälzerwald im Westen nimmt den Fronten einen Teil ihres Regens ab, sodass in der Ebene vergleichsweise wenig Niederschlag ankommt",
+    zweitens: "die dicht bebauten und versiegelten Flächen geben die Tageswärme nachts nur langsam ab, weshalb die Luft bis zum Morgen warm bleibt",
   },
   luneburg: {
     land: "Niedersachsen",
@@ -2124,6 +2124,36 @@ export const DE_STADT_FAKTEN: Record<string, DeStadtFakten> = {
     praegung: "die Moorflächen der Umgebung kühlen in klaren Nächten stärker aus als die sandige Geest daneben",
     zweitens: "das flache Land bietet dem Westwind nichts entgegen, und Regen fällt über das ganze Jahr verteilt",
   },
+  merseburg: {
+    land: "Sachsen-Anhalt",
+    lage: "an der Saale im mitteldeutschen Trockengebiet",
+    praegung: "der Harz nimmt der Westluft den Regen, sodass dieser Landstrich zu den trockensten in Deutschland gehört",
+    zweitens: "die offene Börde ringsum lässt dem Wind freien Lauf, und im Frühjahr trägt er Staub von den ausgetrockneten Ackerflächen",
+  },
+  merzig: {
+    land: "Saarland",
+    lage: "an der Saar im Saargau nahe der luxemburgischen Grenze",
+    praegung: "das Saartal wirkt als Wärmerinne, in der die Reben an den Südhängen früher austreiben als im Hochwald nördlich davon",
+    zweitens: "der Hochwald fängt die Fronten von Westen zum Teil ab, doch bei Südwestlage zieht die feuchte Luft ungehindert das Tal herauf",
+  },
+  meschede: {
+    land: "Nordrhein-Westfalen",
+    lage: "an der Ruhr im Hochsauerland",
+    praegung: "die Höhenzüge des Hochsauerlands stauen die feuchte Westluft, weshalb im Winterhalbjahr viel Niederschlag fällt und auf den Kämmen als Schnee liegen bleibt",
+    zweitens: "über der Talsperre bilden sich an kühlen Morgen Nebelfelder, die sich erst auflösen, wenn die Sonne über die Hänge steigt",
+  },
+  mettmann: {
+    land: "Nordrhein-Westfalen",
+    lage: "im Tal der Düssel am Westrand des Bergischen Landes",
+    praegung: "hier endet die flache Niederrheinische Bucht und das Bergische Land beginnt, weshalb die Niederschlagsmengen nach Osten auf wenigen Kilometern zunehmen",
+    zweitens: "im engen Kalksteintal sammelt sich nachts kalte Luft, und morgens liegt dort Nebel, wenn die Hochflächen darüber längst klar sind",
+  },
+  metzingen: {
+    land: "Baden-Württemberg",
+    lage: "am Fuß des Albtraufs im Ermstal",
+    praegung: "der Albtrauf im Süden hebt heranziehende Luft an, sodass Gewitter sich dort verstärken und anschließend den Steilrand entlangziehen",
+    zweitens: "an den Streuobsthängen bleibt die Blüte im Frühjahr frostsicherer als im Talgrund, wo sich die kalte Luft sammelt",
+  },
   minden: {
     land: "Nordrhein-Westfalen",
     lage: "an der Weser bei der Porta Westfalica, wo der Fluss das Weserbergland durchbricht",
@@ -2141,6 +2171,42 @@ export const DE_STADT_FAKTEN: Record<string, DeStadtFakten> = {
     lage: "am Niederrhein westlich des Stroms, nahe der niederländischen Grenze",
     praegung: "hier reicht das maritime Wetter der Nordseeküste weit herein: milde Winter, gemäßigte Sommer und Regen über das ganze Jahr verteilt",
     zweitens: "Sturmtiefs vom Atlantik erreichen die offene Ebene ohne nennenswerte Abschwächung",
+  },
+  "monheim-am-rhein": {
+    land: "Nordrhein-Westfalen",
+    lage: "am rechten Rheinufer zwischen Düsseldorf und Köln",
+    praegung: "die Rheinschiene gehört zu den mildesten Gegenden Deutschlands, Frosttage bleiben die Ausnahme und Schnee hält selten länger als einen Tag",
+    zweitens: "im Sommer steigt die Temperatur in der windgeschützten Flusssenke schneller als im Bergischen Land östlich davon",
+  },
+  "morfelden-walldorf": {
+    land: "Hessen",
+    lage: "im Hessischen Ried südlich von Frankfurt",
+    praegung: "die Oberrheinische Tiefebene ist eine der wärmsten Landschaften des Landes, und im Sommer kommen hier besonders viele Hitzetage zusammen",
+    zweitens: "die Sandböden speichern kaum Wasser, und in den Kiefernwäldern ringsum steigt die Waldbrandgefahr schon im Frühjahr",
+  },
+  mosbach: {
+    land: "Baden-Württemberg",
+    lage: "im Bauland am Ostrand des Odenwalds",
+    praegung: "die Mulde zwischen Odenwald und Bauland schirmt den Ort ab, sodass der Westwind hier merklich schwächer ankommt als auf den Höhen",
+    zweitens: "im Odenwald westlich fällt merklich mehr Regen, und bei Nordwestlage bleibt die Senke oft trocken, während es auf den Höhen schüttet",
+  },
+  muhlacker: {
+    land: "Baden-Württemberg",
+    lage: "an der Enz zwischen Schwarzwald und Stromberg",
+    praegung: "das Enztal leitet die Luft aus dem Gebirge heraus nach Osten, und im Regenschatten des Schwarzwalds bleibt es hier deutlich trockener",
+    zweitens: "an den Weinhängen des Strombergs hält der Kalkboden die Tageswärme und hilft den Reben über kühle Nächte hinweg",
+  },
+  muhlhausen: {
+    land: "Thüringen",
+    lage: "an der Unstrut im nordwestlichen Thüringer Becken",
+    praegung: "das Thüringer Becken liegt im Windschatten von Harz und Eichsfeld, weshalb der Sommer hier trockener ausfällt als in den Mittelgebirgen ringsum",
+    zweitens: "westlich steigt der Hainich als bewaldeter Kalkrücken auf, an dem sich Schauer häufig entladen, bevor sie das Becken erreichen",
+  },
+  "muhlheim-am-main": {
+    land: "Hessen",
+    lage: "am Main östlich von Frankfurt",
+    praegung: "die Mainniederung staut die Wärme des Ballungsraums, sodass die Nächte im Sommer oft nicht unter zwanzig Grad abkühlen",
+    zweitens: "im Herbst zieht vom Fluss Nebel über die Ufer, der sich häufig erst im Laufe des Vormittags auflöst",
   },
   mulheim: {
     land: "Nordrhein-Westfalen",
@@ -2160,11 +2226,71 @@ export const DE_STADT_FAKTEN: Record<string, DeStadtFakten> = {
     praegung: "die flache, nach Westen offene Bucht fängt die atlantische Feuchtigkeit ab, und die Stadt gilt nicht ohne Grund als regenreich",
     zweitens: "die Winter bleiben mild, und Schnee hält sich im Flachland selten lange",
   },
+  nagold: {
+    land: "Baden-Württemberg",
+    lage: "in einem engen Flusstal am Ostrand des Nordschwarzwalds",
+    praegung: "der Schwarzwald westlich nimmt der Westluft einen Teil des Regens ab, weshalb das Tal trockener bleibt als die Hänge darüber",
+    zweitens: "die steilen Hänge beschatten den Talgrund im Winter über Stunden, sodass Reif und Eis dort länger liegen als auf den Höhen",
+  },
+  naumburg: {
+    land: "Sachsen-Anhalt",
+    lage: "am Zusammenfluss von Saale und Unstrut",
+    praegung: "an den südexponierten Kalkhängen über den Flüssen reift der Wein an einer der nördlichsten Anbaugrenzen Europas",
+    zweitens: "die beiden Täler bündeln die kalte Luft der Nächte, während die Hänge darüber länger frostfrei bleiben",
+  },
+  neckarsulm: {
+    land: "Baden-Württemberg",
+    lage: "an der Mündung der Sulm in den Neckar im Württemberger Unterland",
+    praegung: "das Neckarbecken ist eine der wärmsten Senken des Südwestens, in der sich die Hitze im Sommer besonders lange hält",
+    zweitens: "am Abend ziehen Gewitter von den Löwensteiner Bergen herab, weshalb die Abkühlung oft erst nach Sonnenuntergang kommt",
+  },
+  netphen: {
+    land: "Nordrhein-Westfalen",
+    lage: "im Rothaargebirge an der oberen Sieg",
+    praegung: "im Rothaargebirge liegt die Schneegrenze im Winter häufig unterhalb der Ortslage, und der Frühling beginnt zwei bis drei Wochen später als im Siegtal weiter unten",
+    zweitens: "die Quellbäche reagieren schnell auf Dauerregen, sodass die Pegel im Tal binnen Stunden steigen können",
+  },
+  nettetal: {
+    land: "Nordrhein-Westfalen",
+    lage: "am Niederrhein an der Grenze zu den Niederlanden",
+    praegung: "die flache Grenzlandschaft ist nach Westen völlig offen, weshalb atlantische Tiefs mit mildem und feuchtem Wetter als Erstes hier ankommen",
+    zweitens: "zwischen den Seen und Bruchwiesen bleibt die Luft feucht, und an stillen Abenden kühlt es über dem Wasser schneller ab als über dem Land",
+  },
+  "neu-isenburg": {
+    land: "Hessen",
+    lage: "am Südrand des Frankfurter Stadtwalds",
+    praegung: "der angrenzende Wald wirkt als Kältereservoir, weshalb die Nächte hier kühler ausfallen als in der Frankfurter Innenstadt",
+    zweitens: "unter den Kiefern bleibt die Schwüle an windstillen Sommertagen lange stehen, weil das Kronendach den Luftaustausch bremst",
+  },
+  "neu-ulm": {
+    land: "Bayern",
+    lage: "an der Donau an der bayerisch-württembergischen Grenze",
+    praegung: "in windstillen Winternächten füllt sich die Donauniederung mit Kaltluft, und der Hochnebel darüber hält sich manchmal den ganzen Tag",
+    zweitens: "im Sommer ziehen Gewitter vom Alpenvorland nach Norden und erreichen das Donautal oft erst in den Abendstunden",
+  },
   neubrandenburg: {
     land: "Mecklenburg-Vorpommern",
     lage: "am Tollensesee in der Mecklenburgischen Seenplatte",
     praegung: "die Seenplatte liegt im Übergang zwischen maritimem und kontinentalem Wetter, und im Winter setzt sich die kalte Ostluft häufiger durch als an der Küste",
     zweitens: "die Seen dämpfen die Temperaturschwankungen und begünstigen den Nebel über dem Wasser",
+  },
+  "neuburg-an-der-donau": {
+    land: "Bayern",
+    lage: "an der Donau am Südrand des Fränkischen Jura",
+    praegung: "südlich breitet sich das Donaumoos aus, dessen Moorboden in klaren Nächten stärker auskühlt als jeder Mineralboden ringsum",
+    zweitens: "nördlich steigt das Land zur Juraplatte an, wo der Winter früher einsetzt und der Schnee länger liegen bleibt als im Flusstal",
+  },
+  "neukirchen-vluyn": {
+    land: "Nordrhein-Westfalen",
+    lage: "am linken Niederrhein westlich von Moers",
+    praegung: "der Bergbau hat den Untergrund absinken lassen, weshalb Starkregen hier schlechter abfließt als im umliegenden Land",
+    zweitens: "die sandigen Böden trocknen im Frühsommer rasch aus, während die benachbarten Niederungen feucht bleiben",
+  },
+  "neumarkt-in-der-oberpfalz": {
+    land: "Bayern",
+    lage: "in einer Mulde zwischen Fränkischer Alb und Oberpfälzer Jura",
+    praegung: "auf dem Karstboden der Jurahöhen versickert der Regen sofort, weshalb Bäche nach trockenen Wochen versiegen und nach Starkregen schnell anschwellen",
+    zweitens: "die Mulde liegt windgeschützt, doch in klaren Nächten sammelt sich dort die kalte Luft der Hochflächen",
   },
   neumunster: {
     land: "Schleswig-Holstein",
@@ -2172,11 +2298,35 @@ export const DE_STADT_FAKTEN: Record<string, DeStadtFakten> = {
     praegung: "auf der sandigen Geest versickert das Wasser rasch, und der Boden erwärmt sich schneller als die Marschen an den Küsten",
     zweitens: "keine der beiden Küsten liegt nah genug, um die Temperatur zu deckeln, und so fallen die Ausschläge größer aus als dort",
   },
+  neunkirchen: {
+    land: "Saarland",
+    lage: "an der Blies am Rand des Saarkohlenwalds",
+    praegung: "das Bliestal bildet hier einen Kessel, in dem sich bei Inversionswetter kalte Luft unter einer wärmeren Schicht fängt",
+    zweitens: "der Saarkohlenwald ringsum dämpft die Hitze der Sommertage, und von seinen Höhen fließt nachts kühle Luft in den Talgrund",
+  },
+  neuruppin: {
+    land: "Brandenburg",
+    lage: "am Ruppiner See im Nordwesten Brandenburgs",
+    praegung: "das nordwestliche Brandenburg gehört zu den niederschlagsärmsten Gegenden Deutschlands, und im Sommer reihen sich lange Trockenphasen",
+    zweitens: "der See speichert die Sommerwärme bis in den Herbst, friert in kalten Wintern aber zu und kühlt dann seine Umgebung",
+  },
+  neusass: {
+    land: "Bayern",
+    lage: "auf der Hochterrasse westlich von Augsburg",
+    praegung: "die Terrasse liegt mehrere Dutzend Meter über dem Flusstal, weshalb sich Nebel und Bodenfrost hier früher auflösen als unten",
+    zweitens: "Gewitter, die vom Allgäu heranziehen, verlieren über der offenen Platte oft an Kraft, bringen aber kräftige Böen mit",
+  },
   neuss: {
     land: "Nordrhein-Westfalen",
     lage: "am linken Rheinufer gegenüber von Düsseldorf",
     praegung: "das linke Ufer liegt flacher und windoffener als die Stadt gegenüber, und der Strom selbst dämpft die Ausschläge",
     zweitens: "über den Hafenbecken und der Erftmündung hält sich der Herbstnebel länger als über dem offenen Land",
+  },
+  "neustadt-am-rubenberge": {
+    land: "Niedersachsen",
+    lage: "an der Leine nordwestlich von Hannover",
+    praegung: "die weiten Flusswiesen dienen als Überflutungsfläche, und nach Dauerregen im Bergland steigt der Pegel hier mit Tagen Verzögerung",
+    zweitens: "nach Norden geht das Land in Moor und Geest über, wo der Boden das Wasser schlecht hält und der Wind ungebremst darüber weht",
   },
   "neustadt-an-der-weinstrasse": {
     land: "Rheinland-Pfalz",
@@ -2184,11 +2334,35 @@ export const DE_STADT_FAKTEN: Record<string, DeStadtFakten> = {
     praegung: "die Haardt schirmt die Weinberghänge nach Westen ab, und die gestaute Warmluft des Grabens macht diesen Streifen zu einem der wärmsten Deutschlands",
     zweitens: "der Frühling beginnt hier früh, und die Mandelblüte an der Weinstraße liegt Wochen vor dem Bundesdurchschnitt",
   },
+  neustrelitz: {
+    land: "Mecklenburg-Vorpommern",
+    lage: "zwischen Zierker See und der Mecklenburgischen Seenplatte",
+    praegung: "zwischen den vielen Seen bleibt die Luft im Sommer feucht, und über den Wasserflächen entstehen am Nachmittag häufiger Quellwolken als über dem Wald",
+    zweitens: "im Winter liegt die Gegend weit genug von der Küste entfernt, dass Ostwind mehrere Frosttage in Folge bringt und die Seen zufrieren",
+  },
   neuwied: {
     land: "Rheinland-Pfalz",
     lage: "im Neuwieder Becken am rechten Rheinufer, zwischen Eifel und Westerwald",
     praegung: "das Becken liegt windgeschützt zwischen zwei Mittelgebirgen und ist milder als die Höhen ringsum",
     zweitens: "über dem Strom hält sich im Herbst zäher Nebel, während der Westerwald darüber früher aufklart",
+  },
+  nienburg: {
+    land: "Niedersachsen",
+    lage: "an der Weser zwischen Hannover und Bremen",
+    praegung: "die breite Weserniederung öffnet sich nach Nordwesten, sodass Regenfronten von der See ungehindert hereinziehen",
+    zweitens: "im Winter entscheiden wenige Grad darüber, ob Niederschlag als Regen oder als Schnee fällt, denn Meeres- und Festlandsluft treffen hier aufeinander",
+  },
+  norden: {
+    land: "Niedersachsen",
+    lage: "an der ostfriesischen Küste nahe dem Wattenmeer",
+    praegung: "das Seeklima hält die Winter mild und die Sommer kühl, während der Wind von der See fast täglich spürbar bleibt",
+    zweitens: "über dem Watt bildet sich weniger Wolke als über dem Festland, weshalb die Küste im Frühjahr mehr Sonne abbekommt als das Binnenland dahinter",
+  },
+  nordenham: {
+    land: "Niedersachsen",
+    lage: "an der Unterweser gegenüber von Bremerhaven",
+    praegung: "der Fluss ist hier schon ein breiter Trichter, in dem auflandiger Wind das Wasser aufstaut und die Pegel binnen Stunden steigen lässt",
+    zweitens: "auf dem offenen Marschland gibt es keinen Windschutz, dafür bleibt der Frost wegen der Nähe zum Meer meist kurz",
   },
   norderstedt: {
     land: "Schleswig-Holstein",
@@ -2196,17 +2370,65 @@ export const DE_STADT_FAKTEN: Record<string, DeStadtFakten> = {
     praegung: "die Geest liegt offen zur Nordsee hin, und der Wind trägt deren Luft ohne Umweg bis hierher",
     zweitens: "die Wärme der Nachbarstadt reicht in windstillen Nächten bis an den Stadtrand und hält die Temperatur dort oben",
   },
+  nordhausen: {
+    land: "Thüringen",
+    lage: "am Südrand des Harzes in der Goldenen Aue",
+    praegung: "das Gebirge wirkt wie ein Riegel, hinter dem die Luft absinkt und sich erwärmt, weshalb die Aue mild und trocken bleibt",
+    zweitens: "wenige Kilometer weiter steigt der Harz steil an, und was dort als Dauerregen niedergeht, kommt hier nur noch als Rest an",
+  },
+  nordhorn: {
+    land: "Niedersachsen",
+    lage: "an der Vechte im Emsland nahe der niederländischen Grenze",
+    praegung: "die Flussniederung liegt flach und offen, sodass atlantische Tiefs ohne Hindernis durchziehen und sich der Niederschlag über das ganze Jahr verteilt",
+    zweitens: "Moor- und Sandböden kühlen in klaren Nächten stark aus, sodass die Spanne zwischen Tages- und Nachtwert größer ausfällt als an der Küste",
+  },
+  northeim: {
+    land: "Niedersachsen",
+    lage: "im Leinetal zwischen Harz und Solling",
+    praegung: "der Leinegraben leitet die Luft als Rinne zwischen den Bergländern hindurch, und bei Südwestwind beschleunigt sie im Tal",
+    zweitens: "westlich steigt der Solling auf, auf dessen Höhen deutlich mehr Regen fällt und der Schnee Wochen länger liegt",
+  },
   nuremberg: {
     land: "Bayern",
     lage: "an der Pegnitz im Mittelfränkischen Becken, zwischen Fränkischer Alb und Steigerwald",
     praegung: "das Becken liegt im Windschatten der umgebenden Höhen und bekommt weniger Niederschlag als Franken ringsum",
     zweitens: "die sandigen Böden der Gegend erwärmen sich schnell, sodass Sommertage hier heißer ausfallen als im Umland",
   },
+  nurtingen: {
+    land: "Baden-Württemberg",
+    lage: "am Neckar am Fuß der Schwäbischen Alb",
+    praegung: "nachts fließt kalte Luft von der Albhochfläche durch die Täler herab und sammelt sich in der Flusssenke",
+    zweitens: "die Alb schirmt den Süden ab, sodass Gewitter von dort erst über den Trauf hinweg und mit Verzögerung herankommen",
+  },
   oberhausen: {
     land: "Nordrhein-Westfalen",
     lage: "in der Emscherzone am Übergang vom Ruhrgebiet zum Niederrhein",
     praegung: "die flache Zone bietet dem Westwind keinen Widerstand, und der Niederschlag verteilt sich gleichmäßig über das Jahr",
     zweitens: "die dicht bebaute Fläche speichert Wärme und hält die Nächte milder als das Umland",
+  },
+  obertshausen: {
+    land: "Hessen",
+    lage: "in der Untermainebene am Rand des Rodgaus",
+    praegung: "die Untermainebene liegt im Windschatten von Taunus und Spessart und gehört damit zu den trockensten Ecken Hessens",
+    zweitens: "Schnee bleibt in der tiefen Lage selten liegen, und im Winter fällt der Niederschlag meistens als Regen",
+  },
+  oberursel: {
+    land: "Hessen",
+    lage: "am Südhang des Taunus nördlich von Frankfurt",
+    praegung: "am Taunushang steigt die Luft auf und regnet ab, weshalb hier deutlich mehr Niederschlag fällt als in der Ebene wenige Kilometer südlich",
+    zweitens: "nachts strömt kühle Luft aus den Taunustälern herab, was die Sommernächte erträglicher macht als in der Großstadt",
+  },
+  oelde: {
+    land: "Nordrhein-Westfalen",
+    lage: "in der Münsterländer Bucht am Rand der Beckumer Berge",
+    praegung: "die Münsterländer Bucht ist nach Westen offen, weshalb der Regen sich über das ganze Jahr verteilt und selten länger ganz ausbleibt",
+    zweitens: "die schweren Lehmböden halten das Wasser, sodass Felder und Wege nach Dauerregen lange nass bleiben",
+  },
+  "oer-erkenschwick": {
+    land: "Nordrhein-Westfalen",
+    lage: "am Nordrand des Ruhrgebiets vor dem Waldgebiet der Haard",
+    praegung: "die Haard im Norden ist ein ausgedehnter Kiefernwald auf Sand, über dem die Nächte im Sommer deutlich kühler ausfallen als über der bebauten Fläche davor",
+    zweitens: "von Westen ziehen die Fronten über das flache Münsterland heran und verlieren dabei kaum Kraft, Böen treffen mit voller Stärke ein",
   },
   offenbach: {
     land: "Hessen",
@@ -2220,11 +2442,29 @@ export const DE_STADT_FAKTEN: Record<string, DeStadtFakten> = {
     praegung: "die Ortenau zählt zu den wärmsten und sonnigsten Landstrichen Deutschlands, und Wein wie Obst prägen die Hänge",
     zweitens: "an Sommernachmittagen bilden sich über dem Schwarzwaldrand Gewitter, die anschließend in die Ebene ziehen",
   },
+  ohringen: {
+    land: "Baden-Württemberg",
+    lage: "im Hohenloher Land nordöstlich von Heilbronn",
+    praegung: "die Hohenloher Ebene liegt höher als das Neckarbecken, sodass es hier im Winter früher und länger kalt bleibt",
+    zweitens: "Gewitter bauen sich über dem Schwäbisch-Fränkischen Wald im Süden auf und ziehen von dort über die offene Ebene",
+  },
+  olching: {
+    land: "Bayern",
+    lage: "an der Amper nordwestlich von München",
+    praegung: "bei Föhnlage stehen die Alpen zum Greifen nah, und auf den klaren Tag folgt meist binnen eines Tages der Wetterwechsel",
+    zweitens: "im Flusstal und im angrenzenden Moos sinkt die Temperatur in klaren Nächten tiefer als auf der Schotterebene, Bodenfrost ist dort häufiger",
+  },
   oldenburg: {
     land: "Niedersachsen",
     lage: "in der norddeutschen Geest zwischen Weser und Ems, nahe der Nordsee",
     praegung: "die Nähe zur Nordsee macht das Wetter maritim: mild, feucht und windig, mit Regen in jedem Monat",
     zweitens: "in der flachen Marsch- und Geestlandschaft steht im Herbst häufig Nebel über den Wiesen",
+  },
+  olpe: {
+    land: "Nordrhein-Westfalen",
+    lage: "im Südsauerland am Biggesee",
+    praegung: "das Südsauerland fängt die feuchte Westluft an seinen ersten Höhenzügen ab, weshalb im Winterhalbjahr die größten Mengen zusammenkommen",
+    zweitens: "der Stausee im Tal mildert die Nächte in seiner Umgebung, während es auf den Höhen ringsum deutlich früher friert",
   },
   osnabruck: {
     land: "Niedersachsen",

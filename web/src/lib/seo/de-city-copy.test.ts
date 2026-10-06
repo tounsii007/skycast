@@ -690,6 +690,14 @@ describe("deutsche Ortsfakten", () => {
     // Die Schwelle ist am entzwillingten Korpus gemessen (05.10.2026): höchstes Paar 27 %,
     // Median der 180 Paare mit Überlappung bei 6 %. 33 % lässt Luft und fängt trotzdem jeden
     // der fünfzehn Fälle, die dieser Lauf auseinanderschreiben musste.
+    //
+    // NACHGEMESSEN am 06.10.2026 bei 449 Einträgen: 445 Paare mit Überlappung, Median
+    // unverändert 6 %, Spitze 28 %. Dazwischen war die Spitze auf 32 % geklettert – vier Paare
+    // ein Sechs-Wort-Stück unter der Schwelle, weil benachbarte Orte denselben Gedanken mit
+    // getauschten Synonymen tragen (emmerich ~ grevenbroich, frankenthal ~ ludwigshafen,
+    // datteln ~ herten, burg-bei-magdeburg ~ kothen). EIN GRÜNER LAUF IST HIER ALSO KEIN
+    // BEFUND: der Abstand zur Schwelle gehört mitgemessen, sonst wächst der Korpus still in
+    // sie hinein. Die Messung steht als Sonde in scratchpad/sonde_zwillinge.py.
     const folgen = (s: string): Set<string> => {
       const w = s.toLowerCase().replace(/[.,;:–]/g, " ").split(/\s+/).filter(Boolean);
       const out = new Set<string>();
