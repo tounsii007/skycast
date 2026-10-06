@@ -333,10 +333,33 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
   // place on the page that quietly opted out of it.
   const intFmt = { format: (v: number) => fmtNum(v, lang) };
 
+  // The curated world strip needs NOTHING from this place — `lang` is its only input — but it was
+  // fetched last, after the climate bundle and after every derived value above it, so a cold page
+  // paid its hop (topWorldCities(6000) + a slug lookup per pick) on top of the bundle instead of
+  // beside it. Started HERE and awaited in whichever branch renders it. Same shape as
+  // CompareDetailView, 06.10.2026.
+  const destinationsPromise = popularDestinations(lang);
+  // Both branches below await it — but the Promise.all underneath can REJECT first (only the
+  // forecast carries a catch), and an eagerly started promise that nobody awaits reports an
+  // unhandled rejection and takes the render with it. Marked handled on a DERIVED promise, which
+  // leaves the `await` further down throwing the real error exactly as the sequential version did.
+  void destinationsPromise.catch(() => {});
+
   const year = new Date().getUTCFullYear();
+  // The timezone is a real dependency OF THE FORECAST — without it the met.no fallback buckets days
+  // by a longitude-guessed offset (forecast-tz-wiring.test.ts) — but of nothing else here. Awaited
+  // INLINE in the array it suspended the whole literal mid-construction, so the travel normals
+  // below it, which need only the coordinates, did not start until the zone came back: a stage
+  // that bought nothing. Moved into an immediately-called step, all three elements are created in
+  // the same tick and only the forecast waits for the zone. Immediately-called, not hoisted to a
+  // variable: Promise.all then attaches its handlers in that same tick, so a climate or normals
+  // rejection can never land in a window where nobody is listening.
   const [clim, forecast, travel] = await Promise.all([
     getClimateDirectCached(p.lat, p.lon, year),
-    getForecastDirect(p.lat, p.lon, 1800, await timezoneForCoords(p.lat, p.lon)).catch(() => null),
+    (async () => {
+      const tz = await timezoneForCoords(p.lat, p.lon);
+      return getForecastDirect(p.lat, p.lon, 1800, tz).catch(() => null);
+    })(),
     // Optional wind / sunshine / humidity normals — never throws, null hides those columns.
     getTravelNormalsCached(p.lat, p.lon, year),
   ]);
@@ -353,7 +376,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
     // popular destinations — instead of a near-empty "unavailable" shell, so no city/island/country
     // ever shows a blank best-time page.
     const fbOutlook = (forecast?.daily ?? []).slice(0, 16).map((d) => ({ date: new Date(`${d.date}T00:00:00Z`), code: d.weatherCode, hi: round(d.tempMax), lo: round(d.tempMin), pop: round(d.precipitationProbability) }));
-    const fbDests = await popularDestinations(lang);
+    const fbDests = await destinationsPromise;
     return (
       <>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
@@ -633,7 +656,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
     />
   );
 
-  const destinations = await popularDestinations(lang);
+  const destinations = await destinationsPromise;
 
   return (
     <AdsAllowedProvider value={secondaryIndexable}>

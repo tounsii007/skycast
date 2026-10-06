@@ -54,11 +54,19 @@ const weekRange = (from: string, to: string, bcp: string) => {
 };
 
 const resolve = async (segs: string[]) => (await resolveCityLoose(segs))?.city ?? (await resolveCityServer(segs));
+/** The forecast + climate bundle for an ALREADY RESOLVED place — one network stage, not two.
+ *
+ *  Split out of `load` so the view below can start its sibling-city lookup against the resolved
+ *  country code while this runs, instead of behind it (see LongRangeCityView). The metadata half
+ *  has no such second lookup and keeps using `load` unchanged. */
+async function loadFor(city: NonNullable<Awaited<ReturnType<typeof resolve>>>) {
+  const [forecast, climate] = await Promise.all([getForecastCached(city.lat, city.lon, city.timezone), getClimateCached(city.lat, city.lon, new Date().getUTCFullYear())]);
+  return buildLongRange(forecast, climate);
+}
 async function load(segs: string[]) {
   const city = await resolve(segs);
   if (!city) return null;
-  const [forecast, climate] = await Promise.all([getForecastCached(city.lat, city.lon, city.timezone), getClimateCached(city.lat, city.lon, new Date().getUTCFullYear())]);
-  return { city, lr: buildLongRange(forecast, climate) };
+  return { city, lr: await loadFor(city) };
 }
 
 export async function longRangeMetadata(segs: string[], lang: PageLang): Promise<Metadata> {
@@ -91,9 +99,20 @@ export async function longRangeMetadata(segs: string[], lang: PageLang): Promise
 }
 
 export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: PageLang }) {
-  const r = await load(segs);
-  if (!r) notFound();
-  const { city, lr } = r;
+  const city = await resolve(segs);
+  if (!city) notFound();
+  // THREE network stages ran one behind the other: the resolve, the forecast + climate bundle, and
+  // then the sibling cities of this place's country. Only the first two chain — the sibling lookup
+  // needs the resolved COUNTRY CODE and nothing else, so it was waiting on a bundle it never reads.
+  // Started HERE and awaited where it is first needed, a cold page costs the LONGER of the two
+  // instead of the sum. Same shape as CompareDetailView, 06.10.2026.
+  const othersPromise = topCitiesOf(city.countryCode, 24);
+  // The no-forecast branch below returns WITHOUT awaiting it. An eagerly started promise that
+  // nobody awaits reports an unhandled rejection and takes the render with it, so the rejection is
+  // marked handled here — on a DERIVED promise, which leaves the `await` further down throwing the
+  // real error exactly as the sequential version did.
+  void othersPromise.catch(() => {});
+  const lr = await loadFor(city);
   const bcp = BCP47[lang];
   const rtl = isRtlLang(lang);
   const prefix = lang === "en" ? "" : `/${lang}`;
@@ -142,7 +161,7 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
   // Keep only sibling cities whose long-range page is indexable (50k gate); fetch a wider pool
   // first so small countries still fill the strip. Same predicate gates the same-city chips below.
   const secondaryIndexable = citySecondaryIndexableLang(city, lang);
-  const others = (await topCitiesOf(city.countryCode, 24)).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).filter((c) => citySecondaryIndexableLang(c, lang)).slice(0, 12);
+  const others = (await othersPromise).filter((c) => c.name.toLowerCase() !== city.name.toLowerCase()).filter((c) => citySecondaryIndexableLang(c, lang)).slice(0, 12);
 
   const faqs = [
     // Own answer instead of the page summary verbatim.

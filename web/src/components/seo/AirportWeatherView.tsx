@@ -120,12 +120,28 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
   const country = localizedCountry(a.countryCode, lang, countryName(a.countryCode));
   // Only airports whose own page is indexable get a crawlable chip (isIndexableAirport).
   const near = nearbyAirports(a.lat, a.lon, 24, a.iata).filter(isIndexableAirport).slice(0, 6);
-  const nearCity = await nearestCityToCoord(a.lat, a.lon);
+  // THREE network stages ran one behind the other here, and only the last pair had a reason to:
+  // the nearest city, the timezone and the forecast are ALL reachable from `a` alone — airportByIata
+  // is an in-memory registry lookup, so every coordinate they need is known before the first hop.
+  // The nearest city feeds nothing the forecast reads; it was simply awaited first, so a cold page
+  // paid its hop PLUS the timezone's PLUS the forecast's in sequence. Started HERE and awaited
+  // where it is first needed, it runs underneath the other two and the cold path costs the LONGER
+  // of the two chains instead of their sum — the shape CompareDetailView was put into on
+  // 06.10.2026. The timezone → forecast step below stays sequential because that IS a real
+  // dependency: without the zone the met.no fallback buckets days by a longitude-guessed offset
+  // (see forecast-tz-wiring.test.ts).
+  const nearCityPromise = nearestCityToCoord(a.lat, a.lon);
+  // The no-forecast branch below returns WITHOUT awaiting it. An eagerly started promise that
+  // nobody awaits reports an unhandled rejection and takes the render with it, so the rejection is
+  // marked handled here — on a DERIVED promise, which leaves the `await` further down throwing the
+  // real error exactly as the sequential version did.
+  void nearCityPromise.catch(() => {});
   const apath = `${prefix}${airportPath(a)}`;
   const kindLabel = airportKindLabel(lang, a.kind);
   const profile = airportProfile(a.iata, lang, a.name);
 
-  const fc = await getForecastCached(a.lat, a.lon, await timezoneForCoords(a.lat, a.lon));
+  const tz = await timezoneForCoords(a.lat, a.lon);
+  const fc = await getForecastCached(a.lat, a.lon, tz);
 
   if (!fc || !hasForecastData(fc)) {
     const apName = localizedAirportName(a.name, lang, a.countryCode);
@@ -138,6 +154,9 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
       </div>
     );
   }
+
+  // Awaited where it is first needed — the FAQ's location answer and the "weather near" block.
+  const nearCity = await nearCityPromise;
 
   const c = fc.current;
   const dew = dewPoint(c.temperature, c.humidity);
