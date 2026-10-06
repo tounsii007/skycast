@@ -386,6 +386,11 @@ describe("the English title of a US city page", () => {
  *   us/dinuba     Fresno Air Terminal at 39.3 km; no box for Dinuba and none for Reedley 11 km
  *                 away. Porterville and Tulare are already on this list for the same reason —
  *                 the southern San Joaquin has one airport station and few weather boxes.
+ *   us/windham    Groton at 42.2 km, and that is a shore station for a town twenty-five
+ *                 miles inland; no box for Willimantic, which is the borough at its
+ *                 centre, and none for Storrs 12 km north. Added one batch later, which
+ *                 is what the rule above is for: the ceiling moves one named place at a
+ *                 time, in the commit that looked.
  *
  * The same pass found the opposite case and closed it. us/fuquay-varina was rejected at 35.2 km
  * from Raleigh-Durham, 200 m outside the rule, and that airport is listed at exactly 35.9000 /
@@ -399,8 +404,17 @@ describe("the English title of a US city page", () => {
  * (neighbour_months.py) and not by the distance that let it in. All nine Raleigh-Durham places
  * were recomputed against the corrected position: every one kept the same station and the same
  * July, and only the printed distance moved.
+ *
+ * THE OWN-STATION HATCH ASKED FOR ONE WORD, and one word is not a name. The boundary match
+ * that replaced `in` still fired on a common toponym: "palm" is a word of its own in "Palm
+ * Beach International", so Palm City was handed that airport's August from 56.3 km away as
+ * though it were its own. The hatch now asks for the city's whole name, every word of it in
+ * order, and the corpus was regenerated against the stricter rule: not one shipped month
+ * changed, because Palm City was the only place the loose rule had let through and it had
+ * not shipped yet. It rests on Stuart's station, 6 km east on the same river, which says
+ * July.
  */
-const MONTHLESS_CEILING = 41;
+const MONTHLESS_CEILING = 42;
 
 describe("the evergreen US city FAQ", () => {
   const us = (slug: string) => ({ countryCode: "US", name: title(slug), slug });
@@ -500,7 +514,7 @@ describe("US place facts", () => {
     // The list is empty and must stay empty: a profile and a facts entry that disagree about
     // which city they describe is the one failure mode this gate exists to catch.
     expect(uncovered, "a profiled US place with no facts").toEqual([]);
-    expect(facts.size, "the facts table shrank").toBeGreaterThanOrEqual(1695);
+    expect(facts.size, "the facts table shrank").toBeGreaterThanOrEqual(1745);
   });
 
   it("carries a real state, and only one of the fifty-one", () => {
