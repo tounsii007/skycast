@@ -40,7 +40,7 @@
         <!-- Bucket4j: per-IP token-bucket rate limiting on the public read API. The
              jdk17-core artifact is the JDK 17+ baseline build of the 8.x line; it is NOT
              BOM-managed, so the version is pinned here. -->
-        <bucket4j.version>8.15.0</bucket4j.version>
+        <bucket4j.version>8.21.0</bucket4j.version>
         <!-- SECURITY: Boot's BOM may lag emergency driver releases. 42.7.12 fixes
              the 2026 SCRAM CPU-DoS and channel-binding authentication issues. -->
         <postgresql.version>42.7.12</postgresql.version>
