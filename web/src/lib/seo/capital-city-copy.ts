@@ -168,9 +168,45 @@ const SEARCH_COUNTRY: Record<string, string> = {
   MM: "Myanmar",
 };
 
-/** The country name this layer uses in titles, body copy and FAQ answers. */
+/** The country name as a bare label — for the title and for an apposition after a comma, both
+ *  of which drop the article in English ("Dubai, United Arab Emirates"). */
 export function capitalCountryName(cc: string): string {
   return SEARCH_COUNTRY[cc.toUpperCase()] ?? intlCountryName(cc);
+}
+
+/**
+ * The twenty-one country names that take a definite article inside a sentence.
+ *
+ * This is not a nicety. Every template here puts the country in a prepositional phrase — "across
+ * {country}", "in this part of {country}", "a trip to {country}" — and the first rendering read
+ * "the comfortable window in this part of United Arab Emirates" and "across United Kingdom".
+ * Twenty-two of the 223 places in the table are in such a country, among them Dubai, Abu Dhabi,
+ * London, Amsterdam and Manila: the most-searched end of the corpus.
+ *
+ * The rule is derived rather than listed by hand, and then checked against the whole table: a
+ * name ending in "Islands", or carrying Republic / Kingdom / Emirates / States, or appearing in
+ * the short set of plural-sounding singulars below. "Ends in -s" would have been the obvious
+ * rule and it is wrong eight times over — Barbados, Belarus, Cyprus, Honduras, Laos, Mauritius,
+ * St. Kitts & Nevis and St. Vincent & Grenadines all take none.
+ *
+ * Vatican City is deliberately absent: English says "in Vatican City" or "in the Vatican", never
+ * "in the Vatican City".
+ */
+const ARTICLE_EXTRA = new Set([
+  "Bahamas", "Gambia", "Netherlands", "Caribbean Netherlands",
+  "Philippines", "Maldives", "Comoros", "Seychelles", "Isle of Man",
+]);
+
+function takesArticle(name: string): boolean {
+  return /Islands$/.test(name)
+    || /\b(Republic|Kingdom|Emirates|States)\b/.test(name)
+    || ARTICLE_EXTRA.has(name);
+}
+
+/** The country name as it belongs inside a sentence, article and all. */
+export function capitalCountryPhrase(cc: string): string {
+  const name = capitalCountryName(cc);
+  return takesArticle(name) ? `the ${name}` : name;
 }
 
 /** Placeholders: {name} {country} {setting} {signature} {Signature} {second} {Second}
@@ -348,7 +384,7 @@ export function capitalCityCopy(
   const pool = TEMPLATES[view];
   if (!pool) return undefined;
   const name = localizedCity(place.name, "en", place.countryCode);
-  const country = capitalCountryName(f.cc);
+  const country = capitalCountryPhrase(f.cc);
   const seed = (place.slug || slugify(place.name)).toLowerCase();
   const start = stableHash(seed, view) % pool.length;
   for (let i = 0; i < pool.length; i++) {
@@ -436,7 +472,11 @@ export function capitalCityFaq(
   const f = lookup(lang, place);
   if (!f) return [];
   const name = cityLoc ?? localizedCity(place.name, "en", place.countryCode);
+  // Two forms, and they are not interchangeable: "in Dubai, United Arab Emirates" is an
+  // apposition and drops the article, while "the comfortable months in the United Arab
+  // Emirates" is a prepositional phrase and requires it.
   const country = capitalCountryName(f.cc);
+  const countryIn = capitalCountryPhrase(f.cc);
   const pair = (m: string) => m.includes(" and ");
   const out: Array<{ q: string; a: string }> = [];
   const mean = f.stat === "mean";
@@ -492,7 +532,7 @@ export function capitalCityFaq(
       // Answered from the city's own two clauses plus the months it actually has, never from a
       // rule over the temperature months: the comfortable window is the dry season in one
       // capital and the shoulder season in the next.
-      a: `It depends on what the trip is for, and the months to plan around are set by where the city is: ${f.setting}. ${upperFirst(f.signature)}.${f.hottest ? ` The heat peaks in ${f.hottest}${f.coldest ? ` and the cold in ${f.coldest}` : ""}, so the months either side of ${pair(f.hottest) ? "those" : "that"} are usually the comfortable ones in ${country}.` : ""}`,
+      a: `It depends on what the trip is for, and the months to plan around are set by where the city is: ${f.setting}. ${upperFirst(f.signature)}.${f.hottest ? ` The heat peaks in ${f.hottest}${f.coldest ? ` and the cold in ${f.coldest}` : ""}, so the months either side of ${pair(f.hottest) ? "those" : "that"} are usually the comfortable ones in ${countryIn}.` : ""}`,
     });
   }
   return out;

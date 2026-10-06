@@ -11,6 +11,7 @@ import {
   capitalCityTitle,
   capitalCityFaq,
   capitalCountryName,
+  capitalCountryPhrase,
   type CapitalCityView,
 } from "./capital-city-copy";
 import {
@@ -105,6 +106,60 @@ describe("templates", () => {
     for (const [view, words] of Object.entries(WORDS)) {
       const pool = CAPITAL_CITY_TEMPLATES[view as CapitalCityView].join(" ").toLowerCase();
       for (const w of words!) expect(pool, `${view} is missing "${w}"`).toContain(w);
+    }
+  });
+
+  it("puts the definite article on the country names that need one", () => {
+    // The first rendering said "the comfortable window in this part of United Arab Emirates" and
+    // "across United Kingdom". Every template puts the country in a prepositional phrase, and
+    // twenty-two of the 223 places are in a country that takes "the" — Dubai, Abu Dhabi, London,
+    // Amsterdam, Manila among them, i.e. the most-searched end of the corpus. Rendered, not
+    // asserted on the helper: the helper being right is no use if a call site takes the bare one.
+    const bad: string[] = [];
+    for (const key of CAPITAL_CITY_KEYS) {
+      const place = placeOf(key);
+      const texts = [
+        ...CAPITAL_CITY_VIEWS.map((v) => capitalCityCopy(v, "en", place)),
+        ...capitalCityFaq("en", place).map((x) => x.a),
+      ].filter(Boolean) as string[];
+      const bare = capitalCountryName(place.countryCode);
+      const phrase = capitalCountryPhrase(place.countryCode);
+      if (bare === phrase) continue;
+      for (const t of texts) {
+        // The bare name may only appear where "the" already precedes it or after a comma.
+        for (const m of t.matchAll(new RegExp(`(\\S+ )?${bare.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&")}`, "g"))) {
+          const before = (m[1] ?? "").trim();
+          if (before === "the" || before.endsWith(",")) continue;
+          bad.push(`${key}: "…${before} ${bare}…"`);
+        }
+      }
+    }
+    expect(bad.slice(0, 8)).toEqual([]);
+
+    // AND THE GUARD CHECKS ITSELF, because it went green on its first run — the same run in
+    // which the bug had just been fixed, which is exactly when a vacuous guard is indis-
+    // tinguishable from a working one. These two strings are the before and after of the real
+    // defect, and the matcher has to separate them.
+    const flagged = (t: string, bare: string) => {
+      for (const m of t.matchAll(new RegExp(`(\\S+ )?${bare}`, "g"))) {
+        const before = (m[1] ?? "").trim();
+        if (before !== "the" && !before.endsWith(",")) return true;
+      }
+      return false;
+    };
+    expect(flagged("the window in this part of United Arab Emirates is set", "United Arab Emirates")).toBe(true);
+    expect(flagged("the window in this part of the United Arab Emirates is set", "United Arab Emirates")).toBe(false);
+    expect(flagged("in Dubai, United Arab Emirates. The city lies", "United Arab Emirates")).toBe(false);
+  });
+
+  it("keeps the bare name in the title, where English drops the article", () => {
+    // "Dubai, the United Arab Emirates Weather" is wrong in the other direction, and it would
+    // also cost three units of a budget that is already tight for these names.
+    for (const key of ["ae/dubai", "gb/london", "nl/amsterdam", "ph/manila"]) {
+      const place = placeOf(key);
+      const t = capitalCityTitle(place.name, "en", place)!;
+      expect(t, key).toContain(`, ${capitalCountryName(place.countryCode)} Weather`);
+      expect(t, key).not.toContain(", the ");
     }
   });
 
