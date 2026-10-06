@@ -565,6 +565,10 @@ describe("Titel der deutschen Stadtseiten", () => {
       // Titel das 16-Tage-Fenster statt bisher zwei. Zwei Einheiten bei EINEM Titel gegen den
       // nachfragestärksten Begriff bei 293 – der Tausch ist die Ausnahme wert, und die Zahl
       // steht unten als Ratsche, damit eine zweite Überschreitung auffällt.
+      //
+      // NACHGEMESSEN am 06.10.2026 bei 489 Namen: weiterhin GENAU EINER überbreit (derselbe,
+      // mit 64), und 385 behalten das 16-Tage-Fenster. Die Ratsche hält also nicht, weil der
+      // Korpus stehen geblieben wäre, sondern weil 120 neue Namen alle unter dem Deckel liegen.
       if (titleWidth(title) + TITLE_SUFFIX_WIDTH > TITLE_BUDGET) {
         ueberbreit.push(`${label}: ${titleWidth(title) + TITLE_SUFFIX_WIDTH} Einheiten`);
       }
