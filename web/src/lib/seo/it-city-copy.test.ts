@@ -22,6 +22,8 @@
 //     «Padua» invece di «Padova». Misurato in lib/outlook-cities: ["Padua","IT",…].
 import { describe, expect, it } from "vitest";
 import { localizedCity } from "@/lib/place-i18n";
+import { cityDescOverride } from "./city-desc-overrides";
+import { composeMetaDesc } from "./meta-description";
 import {
   CLIMA_MECCANICA,
   CLIMA_MECCANICA_2,
@@ -663,6 +665,43 @@ describe("it-city-copy: le domande di «Altre domande»", () => {
     expect(a).toContain("Aeronautica Militare");
     expect(a).toContain("ARPA");
     expect(a).toContain("allerta");
+  });
+});
+
+// ── LO SNIPPET DELLE PAGINE /weather ITALIANE ──────────────────────────────────────────────
+describe("i ritratti italiani nello snippet", () => {
+  it("apre con il nome della citta, perche composeMetaDesc taglia alla prima frontiera", () => {
+    // MISURATO il 06.10.2026 e non supposto: 13 dei 57 ritratti italiani entravano nella SERP
+    // SENZA il nome della citta. L'italiano, come il tedesco, antepone volentieri un gruppo
+    // locativo — «Dove l'Appennino incontra la Pianura Padana, Bologna ha un clima…» — e
+    // composeMetaDesc taglia alla prima virgola utile, cioe PRIMA del nome. Tredici snippet
+    // cominciavano quindi con una frase che non diceva di quale citta si parlasse, e su
+    // Piacenza e Forli il primo nome proprio che il lettore incontrava era «Via Emilia».
+    //
+    // Tutti e tredici riscritti: il nome sta al carattere zero e il suo periodo non contiene
+    // virgole, perche la virgola E il punto di taglio. Dal lato tedesco la stessa correzione
+    // era stata fatta a mano su 64 ritratti e non era mai stata chiusa da un guardiano: il
+    // corpus dei snippet copre spiagge, vette, surf e sci, NON il bacino delle citta.
+    //
+    // Qui il controllo vale per le localita ITALIANE, che e il perimetro di questo incarico.
+    const senzaNome: string[] = [];
+    let conRitratto = 0;
+    for (const k of CHIAVI) {
+      const slug = k.slice(3);
+      const place = { name: nomeDi(slug), slug, countryCode: "IT", lat: 42, lon: 12 } as never;
+      const ritratto = cityDescOverride(place, "it", etichetta(slug));
+      if (!ritratto) continue;
+      conRitratto++;
+      const composto = composeMetaDesc(ritratto, `Meteo ${etichetta(slug)} — previsioni.`);
+      const attacco = composto.split(" — ")[0];
+      // Il confronto usa la prima parola del nome: «Reggio nell'Emilia» puo essere tagliato
+      // dopo «Reggio», e quello basta perche il lettore sappia di dove si parla.
+      const primaParola = etichetta(slug).split(/[\s'’]/)[0];
+      if (!attacco.includes(primaParola)) senzaNome.push(`${slug}: ${attacco.slice(0, 100)}`);
+    }
+    // La sonda deve aver trovato dei ritratti, altrimenti non prova nulla.
+    expect(conRitratto).toBeGreaterThan(40);
+    expect(senzaNome).toEqual([]);
   });
 });
 
