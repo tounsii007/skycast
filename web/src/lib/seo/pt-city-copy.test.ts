@@ -629,7 +629,17 @@ describe("pt-city-copy: erreicht die Tabelle echte Orte?", () => {
    *  Dieselbe Klasse wie `us/peoria`, und dieselbe wie `porto-de-mos`, dessen Koordinaten
    *  (37,09 / 8,68) in der Algarve liegen und nicht im Distrikt Leiria, wo der gleichnamige
    *  Ort steht. Lieber kein Absatz als ein falscher. */
-  const SEM_FICHA = new Set(["monsanto", "porto-de-mos"]);
+  //  Die uebrigen sieben sind Namen, die ZWEI Orte des Landes tragen und deren Koordinaten
+  //  im Speicher fuer keinen von beiden entscheiden: `lagoa` (die der Azoren und die der
+  //  Algarve), `vilar`, `laranjeiro` (Almada und Algarve, zwei eigene Zeilen in der Liste),
+  //  `areosa` (Porto und Viana), `azevedo`, `custoias` (eingetragen bei 41,11 N / 7,32 W,
+  //  also Vila Real, waehrend die Freguesia zu Matosinhos gehoert) und `pedroso`
+  //  (41,41 N / 8,75 W, also die Kueste von Vila do Conde, waehrend die Freguesia zu Gaia
+  //  gehoert).
+  const SEM_FICHA = new Set([
+    "monsanto", "porto-de-mos", "lagoa", "vilar", "laranjeiro", "areosa", "azevedo",
+    "custoias", "pedroso",
+  ]);
 
   it("liest ueberhaupt eine Liste", () => {
     expect(PT_LISTA.length).toBeGreaterThan(150);
@@ -663,6 +673,6 @@ describe("pt-city-copy: erreicht die Tabelle echte Orte?", () => {
     // RATSCHE, keine Null: die Tabelle fuehrt bewusst auch Orte, die diese Top-200-Liste nicht
     // kennt. Die Zahl darf STEIGEN und nicht fallen, ohne dass jemand nachsieht warum.
     expect(confirmadas.length, `nur ${confirmadas.length} von ${minhas.length} Schluesseln bestaetigt`)
-      .toBeGreaterThanOrEqual(105);
+      .toBeGreaterThanOrEqual(185);
   });
 });

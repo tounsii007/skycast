@@ -436,6 +436,182 @@ export const PT_CIDADES: Readonly<Record<string, PtCidadeFactos>> = {
   "pt/ponta-delgada": { distrito: "Açores", clima: "insular-acores", agua: "mar",
     posicao: "é a maior cidade dos Açores",
     enq: "na costa sul de São Miguel, ao abrigo da caldeira das Sete Cidades" },
+
+  // ── SEGUNDA LEVA (06.10.2026): o resto do que o armazém de lugares realmente serve ──────
+  //
+  // A primeira leva cobriu as 111 localidades que a sitemap lista. Esta cobre as restantes da
+  // lista de lugares do repositório acima dos treze mil habitantes — na sua maioria freguesias
+  // e subúrbios de Lisboa e do Porto, que têm página própria e, por terem distrito, clima e
+  // vento IGUAIS aos do vizinho, dependem inteiramente do seu enquadramento para não dizerem
+  // todas a mesma coisa.
+  //
+  // Ficam de fora, e com nome: `vilar`, `custoias`, `laranjeiro`, `areosa`, `azevedo` e
+  // `pedroso`. Ou o nome serve dois sítios diferentes do país, ou as coordenadas do armazém
+  // apontam para outro distrito que não o da localidade com esse nome — Pedroso é uma
+  // freguesia de Gaia e está registado a 41,41 N / 8,75 W, que é a costa de Vila do Conde.
+  // Mesma regra de monsanto e porto-de-mós: antes nenhum parágrafo do que um parágrafo falso.
+
+  // ── Distrito de Lisboa — a cidade e a primeira coroa ────────────────────────────────────
+  "pt/areeiro": { distrito: "Lisboa", clima: "mediterranico-litoral", art: "o",
+    enq: "no centro-norte de Lisboa, à volta da praça com o mesmo nome" },
+  "pt/alcantara": { distrito: "Lisboa", clima: "mediterranico-litoral",
+    enq: "no fundo do vale que desce da Estrela para a doca" },
+  "pt/belem": { distrito: "Lisboa", clima: "mediterranico-litoral",
+    enq: "na frente ribeirinha ocidental, onde o Tejo se abre para a barra" },
+  "pt/ajuda": { distrito: "Lisboa", clima: "mediterranico-litoral", art: "a",
+    enq: "no alto da encosta que domina Belém" },
+  "pt/graca": { distrito: "Lisboa", clima: "mediterranico-litoral", art: "a",
+    enq: "numa das colinas altas do Lisboa antigo, acima de Alfama" },
+  "pt/campolide": { distrito: "Lisboa", clima: "mediterranico-litoral",
+    enq: "na cabeceira do vale de Alcântara, debaixo do aqueduto" },
+  "pt/campo-grande": { distrito: "Lisboa", clima: "mediterranico-litoral", art: "o",
+    enq: "no eixo norte de Lisboa, entre Alvalade e o Lumiar" },
+  "pt/carnide": { distrito: "Lisboa", clima: "mediterranico-litoral",
+    enq: "no extremo noroeste de Lisboa, à beira da segunda circular" },
+
+  // ── Distrito de Lisboa — a Linha e o concelho de Oeiras ─────────────────────────────────
+  "pt/linda-a-velha": { distrito: "Lisboa", clima: "mediterranico-litoral",
+    enq: "na encosta de Oeiras que desce para o vale do Jamor" },
+  "pt/alges": { distrito: "Lisboa", clima: "mediterranico-litoral",
+    enq: "na foz do Jamor, onde Lisboa passa a Oeiras" },
+  "pt/carcavelos": { distrito: "Lisboa", clima: "mediterranico-litoral", agua: "mar", vento: "a nortada",
+    enq: "a meio da Linha, sobre um dos areais mais largos da costa do Estoril" },
+  "pt/parede": { distrito: "Lisboa", clima: "mediterranico-litoral", art: "a", agua: "mar",
+    enq: "entre Carcavelos e Cascais, sobre as piscinas naturais abertas na rocha" },
+  "pt/porto-salvo": { distrito: "Lisboa", clima: "mediterranico-litoral",
+    enq: "no planalto do parque de ciência, acima do vale do Jamor" },
+
+  // ── Distrito de Lisboa — Sintra, Amadora e Odivelas ─────────────────────────────────────
+  "pt/belas": { distrito: "Lisboa", clima: "mediterranico-litoral",
+    enq: "no sopé nordeste da serra de Sintra, à cabeceira do Jamor" },
+  "pt/ramada": { distrito: "Lisboa", clima: "mediterranico-litoral", art: "a",
+    enq: "no planalto de Odivelas, a norte da Pontinha" },
+  "pt/povoa-de-santo-adriao": { distrito: "Lisboa", clima: "mediterranico-litoral", art: "a",
+    enq: "entre Odivelas e a encosta que cai para o vale de Loures" },
+  "pt/alfragide": { distrito: "Lisboa", clima: "mediterranico-litoral",
+    enq: "no planalto que liga a Amadora a Oeiras" },
+  "pt/buraca": { distrito: "Lisboa", clima: "mediterranico-litoral", art: "a",
+    enq: "na encosta da Amadora que desce para Benfica" },
+  "pt/falagueira": { distrito: "Lisboa", clima: "mediterranico-litoral", art: "a",
+    enq: "no centro da Amadora, junto à Venda Nova" },
+
+  // ── Distrito de Lisboa — o arco norte do estuário ───────────────────────────────────────
+  "pt/camarate": { distrito: "Lisboa", clima: "mediterranico-litoral",
+    enq: "na planície logo a norte do aeroporto" },
+  "pt/sacavem": { distrito: "Lisboa", clima: "mediterranico-litoral",
+    enq: "na foz do Trancão, onde o estuário do Tejo se alarga" },
+  "pt/sao-joao-da-talha": { distrito: "Lisboa", clima: "mediterranico-litoral",
+    enq: "na margem norte do Tejo, a jusante de Sacavém" },
+  "pt/santa-iria-da-azoia": { distrito: "Lisboa", clima: "mediterranico-litoral",
+    enq: "na encosta que desce de Loures para a margem do Tejo" },
+  "pt/vialonga": { distrito: "Lisboa", clima: "mediterranico-litoral",
+    enq: "no vale interior que sobe de Vila Franca para Loures" },
+  "pt/vila-franca-de-xira": { distrito: "Lisboa", clima: "mediterranico-litoral",
+    enq: "na cabeceira da lezíria, onde o Tejo deixa de ser estuário" },
+  "pt/azambuja": { distrito: "Lisboa", clima: "mediterranico-interior",
+    enq: "no limite norte da lezíria, já com a planície ribatejana à volta" },
+  "pt/cadaval": { distrito: "Lisboa", clima: "atlantico-centro", art: "o",
+    enq: "no vale entre a serra de Montejunto e a bacia do Oeste" },
+
+  // ── Distrito de Setúbal ─────────────────────────────────────────────────────────────────
+  "pt/caparica": { distrito: "Setúbal", clima: "mediterranico-litoral", art: "a",
+    enq: "no alto da arriba fóssil, acima do areal da Costa" },
+  "pt/costa-da-caparica": { distrito: "Setúbal", clima: "mediterranico-litoral", art: "a", agua: "mar", vento: "a nortada",
+    enq: "no areal contínuo que corre da Trafaria à Fonte da Telha" },
+  "pt/piedade": { distrito: "Setúbal", clima: "mediterranico-litoral", art: "a",
+    enq: "na encosta de Almada virada ao Tejo e a Lisboa" },
+  "pt/moita": { distrito: "Setúbal", clima: "mediterranico-litoral", art: "a",
+    enq: "no braço sul do Mar da Palha, em frente à lezíria" },
+  "pt/palmela": { distrito: "Setúbal", clima: "mediterranico-litoral",
+    enq: "no esporão da Arrábida que domina a planície do Sado" },
+  "pt/azeitao": { distrito: "Setúbal", clima: "mediterranico-litoral",
+    enq: "no vale abrigado entre a Arrábida e a serra de São Luís" },
+
+  // ── Distrito do Porto — o arco norte e nascente ─────────────────────────────────────────
+  "pt/bougado": { distrito: "Porto", clima: "atlantico-norte",
+    enq: "no planalto da Trofa, acima do vale do Ave" },
+  "pt/trofa": { distrito: "Porto", clima: "atlantico-norte", art: "a",
+    enq: "na margem sul do Ave, no limite norte do distrito" },
+  "pt/santo-tirso": { distrito: "Porto", clima: "atlantico-norte",
+    enq: "na margem do Ave, entre a serra da Agrela e o rio" },
+  "pt/paredes": { distrito: "Porto", clima: "atlantico-norte",
+    enq: "nos montes do vale do Sousa, a nascente de Gondomar" },
+  "pt/alfena": { distrito: "Porto", clima: "atlantico-norte",
+    enq: "no planalto de Valongo, encostado ao concelho da Maia" },
+  "pt/sao-pedro-da-cova": { distrito: "Porto", clima: "atlantico-norte",
+    enq: "no vale mineiro que sobe a sul de Gondomar" },
+  "pt/baguim-do-monte": { distrito: "Porto", clima: "atlantico-norte", art: "o",
+    enq: "no alto que separa Rio Tinto da bacia do Sousa" },
+  "pt/valbom": { distrito: "Porto", clima: "atlantico-norte",
+    enq: "na margem direita do Douro, defronte das encostas de Gaia" },
+  "pt/baiao": { distrito: "Porto", clima: "atlantico-norte",
+    enq: "nas encostas do Marão que descem para o Douro" },
+
+  // ── Distrito do Porto — Matosinhos, Maia e Gaia ─────────────────────────────────────────
+  "pt/leca-da-palmeira": { distrito: "Porto", clima: "atlantico-norte", agua: "mar", vento: "a nortada",
+    enq: "a norte da foz do Leça, defronte do porto de Leixões" },
+  "pt/leca-do-bailio": { distrito: "Porto", clima: "atlantico-norte",
+    enq: "no vale alto do Leça, entre a Maia e Matosinhos" },
+  "pt/vermoim": { distrito: "Porto", clima: "atlantico-norte",
+    enq: "no planalto central da Maia, junto ao eixo para o aeroporto" },
+  "pt/sao-tiago-de-custoias": { distrito: "Porto", clima: "atlantico-norte",
+    enq: "entre Matosinhos e a Maia, no planalto que o Leça contorna" },
+  "pt/contumil": { distrito: "Porto", clima: "atlantico-norte",
+    enq: "no corredor ferroviário a nascente do Porto" },
+  "pt/vilar-de-andorinho": { distrito: "Porto", clima: "atlantico-norte",
+    enq: "no planalto de Gaia, acima da curva do Douro" },
+  "pt/vilar-do-paraiso": { distrito: "Porto", clima: "atlantico-norte",
+    enq: "no planalto sul de Gaia, entre Mafamude e Valadares" },
+  "pt/canelas": { distrito: "Porto", clima: "atlantico-norte",
+    enq: "no interior sul de Gaia, a um par de quilómetros da praia" },
+  "pt/arcozelo": { distrito: "Porto", clima: "atlantico-norte", agua: "mar", vento: "a nortada",
+    enq: "entre Valadares e o areal de Miramar" },
+
+  // ── Distrito de Braga ───────────────────────────────────────────────────────────────────
+  "pt/fafe": { distrito: "Braga", clima: "atlantico-norte",
+    enq: "nos montes a nascente de Guimarães, à entrada da Cabreira" },
+  "pt/cabeceiras-de-basto": { distrito: "Braga", clima: "atlantico-norte",
+    enq: "no alto Tâmega, debaixo da serra da Cabreira" },
+
+  // ── Distrito de Viana do Castelo ────────────────────────────────────────────────────────
+  "pt/moncao": { distrito: "Viana do Castelo", clima: "atlantico-norte",
+    enq: "na margem do Minho, de frente para a Galiza" },
+  "pt/valenza": { distrito: "Viana do Castelo", clima: "atlantico-norte",
+    enq: "na curva fortificada do Minho, em frente a Tui" },
+
+  // ── Distrito de Aveiro ──────────────────────────────────────────────────────────────────
+  "pt/ilhavo": { distrito: "Aveiro", clima: "atlantico-centro", agua: "ria",
+    enq: "no braço sul da ria, a meio caminho entre Aveiro e a barra" },
+  "pt/gafanha": { distrito: "Aveiro", clima: "atlantico-centro", art: "a", agua: "mar", vento: "a nortada",
+    enq: "no cordão de areia que separa a ria do mar da Barra" },
+  "pt/feira": { distrito: "Aveiro", clima: "atlantico-norte", art: "a",
+    enq: "no vale do Uíma, à volta do castelo de Santa Maria" },
+  "pt/arouca": { distrito: "Aveiro", clima: "atlantico-norte",
+    enq: "no vale do Arda, ao pé da serra da Freita" },
+
+  // ── Distrito de Coimbra ─────────────────────────────────────────────────────────────────
+  "pt/sao-martinho-do-bispo": { distrito: "Coimbra", clima: "atlantico-centro",
+    enq: "no Baixo Mondego, na margem esquerda a poente de Coimbra" },
+  "pt/ribeira-de-frades": { distrito: "Coimbra", clima: "atlantico-centro",
+    enq: "na várzea do Mondego, a jusante da cidade" },
+  "pt/sao-paulo-de-frades": { distrito: "Coimbra", clima: "atlantico-centro",
+    enq: "no planalto que fecha Coimbra a norte" },
+  "pt/eiras": { distrito: "Coimbra", clima: "atlantico-centro",
+    enq: "no vale que sobe de Coimbra para a saída da Figueira" },
+  "pt/condeixa-a-nova": { distrito: "Coimbra", clima: "atlantico-centro",
+    enq: "no sopé do planalto calcário, ao lado das ruínas de Conímbriga" },
+
+  // ── Distrito de Santarém e de Leiria ────────────────────────────────────────────────────
+  "pt/torres-novas": { distrito: "Santarém", clima: "mediterranico-interior",
+    enq: "na bacia do Almonda, encostada à serra de Aire" },
+  "pt/samora-correia": { distrito: "Santarém", clima: "mediterranico-interior",
+    enq: "na lezíria da margem esquerda do Tejo, em pleno campo aberto" },
+  "pt/alcobaca": { distrito: "Leiria", clima: "atlantico-centro",
+    enq: "no vale onde se juntam o Alcoa e o Baça" },
+
+  // ── Distrito de Faro ────────────────────────────────────────────────────────────────────
+  "pt/quelfes": { distrito: "Faro", clima: "algarvio", vento: "o levante",
+    enq: "no interior do concelho de Olhão, a um passo da ria Formosa" },
 };
 
 /** Chaves que o armazém de lugares escreve de outra maneira, apontadas à linha verdadeira.
@@ -446,6 +622,8 @@ export const PT_CIDADES: Readonly<Record<string, PtCidadeFactos>> = {
  *  a qual a regra do enquadramento único foi escrita. */
 export const PT_ALIAS: Readonly<Record<string, string>> = {
   "pt/bomfim": "pt/bonfim",
+  // O armazém escreve a Costa da Caparica das duas maneiras, e são o mesmo areal.
+  "pt/costa-de-caparica": "pt/costa-da-caparica",
 };
 
 /** O nome de cada tipo de clima, pronto a entrar atrás de «um» ou de «o». */
