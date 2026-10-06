@@ -1,6 +1,6 @@
 import "server-only";
 import { OM, applyOpenMeteoKey } from "@/app/api/_upstream";
-import { ssrFetch } from "@/lib/server/upstream";
+import { ssrFetch, SSR_UPSTREAM_SOLE_SOURCE_TIMEOUT_MS } from "@/lib/server/upstream";
 
 // Forecast-confidence weather for a coordinate, server-side and ISR-cached. Built on the Open-Meteo
 // ENSEMBLE API: instead of one deterministic run, a whole ensemble of members (GEFS, gfs_seamless)
@@ -92,7 +92,10 @@ export async function getEnsembleDirect(lat: number, lon: number, revalidate = 3
       `&hourly=temperature_2m,precipitation&models=${MODEL}` +
       `&timezone=auto&forecast_days=14`,
   );
-  const res = await ssrFetch(url, { revalidate });
+  // Einzige Quelle dieser Seite, und zusaetzlich hinter dem Vierer-Semaphor des api, das sechs
+  // Sekunden auf einen Platz wartet (HEAVY_GATE). Mit 4,5 s gab der Aufrufer auf, bevor der api
+  // ueberhaupt entschieden hatte. Siehe SSR_UPSTREAM_SOLE_SOURCE_TIMEOUT_MS.
+  const res = await ssrFetch(url, { revalidate, timeoutMs: SSR_UPSTREAM_SOLE_SOURCE_TIMEOUT_MS });
   if (!res.ok) throw new Error(`ensemble_${res.status}`);
   const d = (await res.json()) as { timezone?: string; hourly?: Record<string, unknown> };
   const h = d.hourly ?? {};

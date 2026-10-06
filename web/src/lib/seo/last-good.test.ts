@@ -36,6 +36,29 @@ describe("withLastGood", () => {
     await withLastGood("uv", 5, 6, async () => ({ ok: "uv" }), complete);
     expect(await withLastGood("solar", 5, 6, async () => { throw new Error("429"); }, complete)).toBeNull();
   });
+
+  /**
+   * Der Fall, der am 06.10.2026 fehlte. Ein Vorlauf muss nicht werfen, um unbrauchbar zu sein:
+   * eine 200 mit halbem Koerper, eine Antwort ohne die Felder, auf die `isComplete` schaut, ein
+   * Rasterpunkt, den das Modell in diesem Lauf nicht aufloeste. Fuer das robots-Tor der Seite
+   * ist das exakt dasselbe wie ein Fehlschlag — `hasXData(...) === false` schreibt so oder so
+   * `noindex` plus Titel-Seite in den ISR-Eintrag. Also muss auch dieser Weg den letzten guten
+   * Wert finden, und nicht nur der catch-Zweig.
+   */
+  it("serves the last complete reading when the fetch RESOLVES incomplete, not only when it throws", async () => {
+    const good = { ok: 1 };
+    await withLastGood("mountain", 7, 8, async () => good, complete);
+    const stale = await withLastGood("mountain", 7, 8, async () => ({ partial: true }), complete);
+    expect(stale).toEqual(good);
+  });
+
+  it("does not overwrite the last good value with the incomplete one it just refused", async () => {
+    const good = { ok: 1 };
+    await withLastGood("ensemble", 7, 8, async () => good, complete);
+    await withLastGood("ensemble", 7, 8, async () => ({ partial: true }), complete);
+    // Ein dritter Aufruf, diesmal mit geworfenem Fehler: er darf immer noch den GUTEN Wert sehen.
+    expect(await withLastGood("ensemble", 7, 8, async () => { throw new Error("429"); }, complete)).toEqual(good);
+  });
 });
 
 /**

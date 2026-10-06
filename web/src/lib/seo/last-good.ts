@@ -139,6 +139,27 @@ export function pointLastGoodKey(prefix: string, lat: number, lon: number): stri
   return `${prefix}:v1:${lat.toFixed(3)},${lon.toFixed(3)}`;
 }
 
+/** Hoechstens EINE Zeile je Datenfamilie und Minute. Ein Ausfall des Vorlaufs trifft JEDE
+ *  Ortsseite, die gerade neu gerendert wird — ungedrosselt waeren das Tausende identischer
+ *  Zeilen pro Minute, und ein Log, das zu laut ist, wird genauso wenig gelesen wie eines, das
+ *  schweigt. Prozesslokal, also je Replica eine Zeile; das ist gewollt (die Replicas koennen
+ *  verschiedene Vorlaeufe sehen). */
+const WARN_EVERY_MS = 60_000;
+const lastWarnAt = new Map<string, number>();
+
+function warnOnce(prefix: string, what: string, detail: unknown): void {
+  const now = Date.now();
+  const prev = lastWarnAt.get(prefix) ?? 0;
+  if (now - prev < WARN_EVERY_MS) return;
+  lastWarnAt.set(prefix, now);
+  console.warn(`[last-good] ${prefix}: ${what} —`, detail instanceof Error ? detail.message : detail);
+}
+
+/** TEST ONLY: Drosselzustand zuruecksetzen, damit Faelle sich nicht gegenseitig stummschalten. */
+export function __resetLastGoodWarnThrottle(): void {
+  lastWarnAt.clear();
+}
+
 export async function withLastGood<T>(
   prefix: string,
   lat: number,
@@ -148,11 +169,34 @@ export async function withLastGood<T>(
   ttlSeconds = POINT_LAST_GOOD_TTL_S,
 ): Promise<T | null> {
   const key = pointLastGoodKey(prefix, lat, lon);
+  let fresh: T;
   try {
-    const fresh = await fetchFresh();
-    if (isComplete(fresh)) await cacheSet(key, fresh, ttlSeconds);
-    return fresh;
-  } catch {
+    fresh = await fetchFresh();
+  } catch (e) {
+    warnOnce(prefix, "Abruf fehlgeschlagen, letzter guter Wert wird gesucht", e);
     return await cacheGet<T>(key);
   }
+
+  if (isComplete(fresh)) {
+    await cacheSet(key, fresh, ttlSeconds);
+    return fresh;
+  }
+
+  // EIN UNVOLLSTAENDIGES ERGEBNIS IST DASSELBE WIE EIN GEWORFENES — fuer das Tor, das hier
+  // bedient wird, jedenfalls. Diese Funktion fragte den letzten guten Wert nur im catch-Zweig,
+  // und damit genau in dem Fall NICHT, in dem der Vorlauf hoeflich bleibt: eine 200 mit halbem
+  // Koerper, eine Antwort ohne die Felder, auf die `isComplete` schaut, ein Rasterpunkt, den das
+  // Modell in diesem Lauf nicht aufloeste. Der Aufrufer bekam dann den unbrauchbaren frischen
+  // Wert, sein robots-Tor las `hasXData(...) === false` und schrieb `noindex` samt Titel-Seite
+  // in den ISR-Eintrag — obwohl eine vollstaendige Messung derselben Koordinate im Cache lag.
+  // `lastGoodJson` oben unterscheidet die beiden Faelle seit jeher nicht; hier fehlte es.
+  const fallback = await cacheGet<T>(key);
+  if (fallback) {
+    warnOnce(prefix, "unvollstaendige Messung, letzter guter Wert wird ausgeliefert", "incomplete");
+    return fallback;
+  }
+  // Weder brauchbar frisch noch ein letzter guter Wert: der Aufrufer degradiert. Das ist der
+  // einzige Pfad, der die duenne Seite noch erzeugt, und er braucht einen kalten Cache UND
+  // einen schweigenden Vorlauf.
+  return fresh;
 }

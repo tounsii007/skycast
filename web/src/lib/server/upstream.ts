@@ -35,6 +35,20 @@ const clampInt = (raw: string | undefined, dflt: number, lo: number, hi: number)
 export const SSR_UPSTREAM_TIMEOUT_MS = clampInt(process.env.SSR_UPSTREAM_TIMEOUT_MS, 4500, 1000, 30000);
 /** Longer budget for the heavier ERA5 archive/climatology pulls (multi-decade JSON). */
 export const SSR_UPSTREAM_ARCHIVE_TIMEOUT_MS = clampInt(process.env.SSR_UPSTREAM_ARCHIVE_TIMEOUT_MS, 6000, 1000, 30000);
+/**
+ * Budget fuer einen Abruf, der die EINZIGE Quelle seiner Seite ist — kein zweiter Anbieter,
+ * keine Wiederholung dahinter. Der enge interaktive Deckel von 4,5 s ist fuer einen Live-Aufruf
+ * richtig; hier ist er die falsche Sparsamkeit, denn was er einspart, bezahlt der ISR-Eintrag:
+ * ein Abbruch schreibt `noindex` samt Titel-Seite fuer die vollen 30 Minuten des Fensters.
+ * Dieselbe Abwaegung hat der MET-Norway-Zweig in forecast-server.ts laengst getroffen
+ * (METNO_SSR_TIMEOUT_MS = 8 s, mit derselben Begruendung im Kommentar).
+ *
+ * Das Gegengewicht bleibt unveraendert: die Frist deckt WARTESCHLANGE UND ABRUF, der Semaphor
+ * (SSR_UPSTREAM_MAX_CONCURRENCY) bleibt gleich breit, und der Schalter oeffnet nach wie vor
+ * nach fuenf Fehlschlaegen. Ein langsamer Vorlauf haelt also nicht mehr Verbindungen als
+ * vorher — die einzelnen warten nur laenger, bevor sie aufgeben.
+ */
+export const SSR_UPSTREAM_SOLE_SOURCE_TIMEOUT_MS = clampInt(process.env.SSR_UPSTREAM_SOLE_SOURCE_TIMEOUT_MS, 8000, 1000, 30000);
 /** Max concurrent in-flight upstream fetches PER PROCESS. */
 export const SSR_UPSTREAM_MAX_CONCURRENCY = clampInt(process.env.SSR_UPSTREAM_MAX_CONCURRENCY, 12, 1, 256);
 /** Consecutive failures to an endpoint before its breaker opens. */
