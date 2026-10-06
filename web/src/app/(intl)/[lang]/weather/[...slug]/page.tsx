@@ -20,7 +20,7 @@ import { localizedCity, localizedCountry, localizedRegion } from "@/lib/place-i1
 import { hasForecastData } from "@/lib/seo/data-quality";
 import { windowVariantDescription } from "@/lib/seo/city-vertical-meta";
 import { cityDescOverride } from "@/lib/seo/city-desc-overrides";
-import { deCityProfile, deCityTitle } from "@/lib/seo/de-city-copy";
+import { deCityProfile, deCityTitle, deVariantTitle } from "@/lib/seo/de-city-copy";
 import { frCityCopy, frCityTitle } from "@/lib/seo/fr-city-copy";
 import { composeMetaDesc, fitMetaDesc } from "@/lib/seo/meta-description";
 
@@ -84,8 +84,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // Deutsche Orte auf der deutschen Fassung bekommen einen eigenen Titel: die gemeinsame
     // Vorlage verlor ihren Schwanz „& 16-Tage-Vorhersage“ an den Längendeckel, und das war der
     // Begriff mit der höchsten gemessenen Nachfrage. Siehe lib/seo/de-city-copy (deCityTitle).
-    // Zeitvarianten behalten ihren eigenen, absichtsgenauen Titel.
-    const deTitle = variant ? undefined : deCityTitle(label, lang, r.city);
+    // Zeitvarianten behalten ihren eigenen, absichtsgenauen Titel — aber für deutsche Orte
+    // einen eigenen: zwei der vier gemeinsamen Vorlagen drehten die Wortstellung der Suchformel
+    // um UND trugen kein Trennzeichen, konnten also nicht gekürzt werden (37 überbreite Titel
+    // allein bei „Stündliche Wettervorhersage für {c}“). Siehe de-city-copy (deVariantTitle).
+    const deTitle = variant
+      ? deVariantTitle(variant, label, lang, r.city)
+      : deCityTitle(label, lang, r.city);
     // Même chose pour les communes françaises sur la version française : le titre commun
     // portait « par heure et sur 16 jours », deux formules que la recherche française
     // n'emploie pas, et il lui manquait « demain ». Voir lib/seo/fr-city-copy (frCityTitle).
@@ -164,7 +169,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const vs = variant ? variantStrings(lang) : null;
     const path = cityPath(fb);
     const canonical = `${SITE_URL}/${lang}${path}${variant ? `/${variant}` : ""}`;
-    const title = clampTitle(vs ? vs.metaTitle[variant!](cityLoc) : t.metaTitle(cityLoc));
+    // Der Titel gehoert mit zu diesem „same treatment": der Kommentar oben versprach die
+    // Gleichbehandlung, der Titel bekam sie nicht — ein geokodierter deutscher Ort trug weiter
+    // die gemeinsame Vorlage, waehrend der kuratierte Nachbar den deutschen Titel bekam.
+    const deFbTitle = variant
+      ? deVariantTitle(variant, cityLoc, lang, fb)
+      : deCityTitle(cityLoc, lang, fb);
+    const title = clampTitle(deFbTitle ?? (vs ? vs.metaTitle[variant!](cityLoc) : t.metaTitle(cityLoc)));
     const description = windowVariantDescription(variant, lang, fb, vs ? vs.metaDesc[variant!](cityLoc, country) : t.metaDesc(cityLoc, country));
     const robots = primaryCityRobots(fb, hasForecastData(await getForecastCached(fb.lat, fb.lon, fb.timezone)), variant ? VARIANT_MIN_POP : PRIMARY_CITY_MIN_POP);
     const indexable = !robots;

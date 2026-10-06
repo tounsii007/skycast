@@ -200,7 +200,13 @@ describe("the templates that build a title from a place name run it through the 
     [join(APP_DIR, "(en)", "weather", "[...slug]", "page.tsx"),
      /clampTitle\(usCityTitle\([^)]*\) \?\? t\.metaTitle\(label\)\)/],
     [join(APP_DIR, "(en)", "weather", "[...slug]", "page.tsx"), /clampTitle\(`\$\{reg\.regionName\}/],
-    [join(APP_DIR, "(intl)", "[lang]", "weather", "[...slug]", "page.tsx"), /clampTitle\(vs \?/],
+    // Seit 06.10.2026 steht in BEIDEN Zweigen dieser Route eine deutsche Schicht vor der
+    // gemeinsamen Vorlage (deCityTitle / deVariantTitle, gegated auf de+DE). Dieselbe Zusage
+    // wie beim US-Zweig darueber: das `??` gehoert INNERHALB von clampTitle(, nicht darum.
+    [join(APP_DIR, "(intl)", "[lang]", "weather", "[...slug]", "page.tsx"),
+     /clampTitle\(deTitle \?\? frTitle \?\? \(vs \?/],
+    [join(APP_DIR, "(intl)", "[lang]", "weather", "[...slug]", "page.tsx"),
+     /clampTitle\(deFbTitle \?\? \(vs \?/],
     ["src/components/seo/AirportWeatherView.tsx", /clampTitle\(s\("metaTitle"/],
     ["src/components/seo/CompareDetailView.tsx", /clampTitle\(interp\(tstr\(lang, "cmp\.metaTitle"\)/],
   ];

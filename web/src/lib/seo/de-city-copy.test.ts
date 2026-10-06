@@ -10,7 +10,7 @@
 // Ansichten, die am Ende denselben Absatz liefern. Beides macht aus einer Maßnahme gegen
 // Near-Duplicate-Inhalte ihr Gegenteil.
 import { describe, it, expect } from "vitest";
-import { deCityCopy, deCityProfile, deCityTitle, deVerticalLead, deViewTitle, DE_CITY_VIEWS, DE_CITY_VORLAGEN, type DeCityView } from "./de-city-copy";
+import { deCityCopy, deCityProfile, deCityTitle, deVariantTitle, deVerticalLead, deViewTitle, DE_CITY_VIEWS, DE_VARIANTEN, DE_CITY_VORLAGEN, type DeCityView } from "./de-city-copy";
 import { clampTitle, titleWidth, TITLE_BUDGET, TITLE_SUFFIX_WIDTH } from "./title-clamp";
 import { DE_STADT_FAKTEN, DE_BUNDESLAENDER, deStadtFakten } from "./de-city-facts";
 import { CITY_DESC_OVERRIDE_KEYS, cityDescOverride } from "./city-desc-overrides";
@@ -602,11 +602,18 @@ describe("Titel der deutschen Nebenansichten", () => {
     }
     // Ansichten ohne eigenen Titel bleiben bei der gemeinsamen Vorlage – das ist kein Mangel,
     // sondern die Regel: geändert wird nur, wo der Deckel messbar etwas abschneidet.
-    for (const ohne of ["pollen", "air", "climate", "history", "besttime", "ski"]) {
+    for (const ohne of ["pollen", "air", "history", "besttime", "ski"]) {
       expect(deViewTitle(ohne, "Berlin", "de", { countryCode: "DE" }), ohne).toBeUndefined();
     }
     expect(deViewTitle("rain", "Berlin", "de", { countryCode: "de" })).toBeTruthy();
     expect(deViewTitle("uv", "Berlin", "de", { countryCode: "DE" })).toBeTruthy();
+    // 06.10.2026 dazugekommen: `klimatabelle <stadt>` ist die gemessene Suchformel.
+    expect(deViewTitle("climate", "Berlin", "de", { countryCode: "DE" })).toContain("Klimatabelle");
+    // `longrange` und `history` bleiben ABSICHTLICH ohne deutschen Titel: beide Familien stehen
+    // in RETIRED_VIEWS, sind also noindex und aus der Sitemap. Die Nachfrage ist da - „30 Tage"
+    // in 153 von 200 Staedten, „wetterrückblick <stadt>" mit Jahres- und Stadtteilzusaetzen -,
+    // aber ein Titel auf einer nicht indexierten Seite kauft nichts. Das ist eine Tor-Frage.
+    expect(deViewTitle("longrange", "Berlin", "de", { countryCode: "DE" })).toBeUndefined();
   });
 
   it("überlebt den Deckel – anders als die gemeinsame Vorlage", () => {
@@ -647,6 +654,80 @@ describe("Titel der deutschen Nebenansichten", () => {
       expect(src, `${datei}: Rangfolge vertauscht`).toMatch(/deTitle \?\?|deViewTitle\([^)]*\)\s*\?\?/);
     }
   });
+  it("gibt den Zeitvarianten die Wortstellung der Suchformel – und einen kürzbaren Schwanz", () => {
+    // ZWEI ZUSAGEN, und die zweite ist die wichtigere.
+    //
+    // 1. Der Titel beginnt mit „Wetter <ort>". Das ist die Formel aus JEDER der 200 geprüften
+    //    Autovervollständigungen (`wetter <stadt> <fenster>`), und zwei der vier gemeinsamen
+    //    Vorlagen drehten sie um: „Stündliche Wettervorhersage für {c}" und
+    //    „{c} 14-Tage-Wettervorhersage".
+    //
+    // 2. Der Titel hat ein Trennzeichen, also etwas, das clampTitle abwerfen KANN. Ohne das läuft
+    //    er bei langen Ortsnamen einfach über: gemessen über alle Namen des Korpus waren das 37
+    //    überbreite Titel bei der stündlichen Vorlage und 4 bei der 14-Tage-Vorlage. Dieser Test
+    //    rechnet die alte Zahl mit, damit die Behauptung nicht unbelegt dasteht.
+    const ALT: Record<string, string> = {
+      hourly: "Stündliche Wettervorhersage für {c}",
+      "14-days": "{c} 14-Tage-Wettervorhersage",
+      weekend: "Wetter {c} am Wochenende – Vorhersage",
+      tomorrow: "Wetter {c} morgen – stündliche Vorhersage",
+    };
+    expect(DE_VARIANTEN.slice().sort()).toEqual(["14-days", "hourly", "tomorrow", "weekend"]);
+
+    let altUeber = 0;
+    for (const variant of DE_VARIANTEN) {
+      let ueber = 0;
+      for (const slug of SLUGS) {
+        const name = nameVonSlug(slug);
+        const roh = deVariantTitle(variant, name, "de", { countryCode: "DE" })!;
+        expect(roh, `${variant}/${slug}: keine Vorlage`).toBeTruthy();
+        expect(roh.startsWith(`Wetter ${name}`), `${variant}/${slug}: beginnt nicht mit „Wetter ${name}"`).toBe(true);
+        expect(/ – /.test(roh), `${variant}/${slug}: kein Trennzeichen, also nichts zum Kürzen`).toBe(true);
+        const kurz = clampTitle(roh);
+        expect(kurz.startsWith(`Wetter ${name}`), `${variant}/${slug}: Kopf verloren – „${kurz}"`).toBe(true);
+        if (titleWidth(kurz) + TITLE_SUFFIX_WIDTH > TITLE_BUDGET) ueber++;
+        if (titleWidth(clampTitle(ALT[variant].replace("{c}", name))) + TITLE_SUFFIX_WIDTH > TITLE_BUDGET) altUeber++;
+      }
+      // Eine Überschreitung ist zugelassen, und es ist die gemessene Ausnahme: der längste
+      // deutsche Ortsname des Korpus. Mehr als eine wäre ein neuer Fall.
+      expect(ueber, `${variant}: ${ueber} überbreite Titel`).toBeLessThanOrEqual(1);
+    }
+    // Gemessen am 06.10.2026: 42 überbreite Titel über die vier alten Vorlagen zusammen (37 +
+    // 4 + 1 + 0). Die Zahl steht hier, damit eine Verbesserung belegt ist und nicht behauptet.
+    expect(altUeber, `die alten Vorlagen waren ${altUeber}-mal überbreit`).toBeGreaterThanOrEqual(30);
+  });
+
+  it("verweigert die Variantentitel außerhalb von de+DE", () => {
+    for (const lang of ["en", ...TRANSLATION_LANGS].filter((l) => l !== "de")) {
+      expect(deVariantTitle("hourly", "Berlin", lang, { countryCode: "DE" }), lang).toBeUndefined();
+    }
+    for (const cc of ["AT", "CH", "IT", ""]) {
+      expect(deVariantTitle("hourly", "Zürich", "de", { countryCode: cc }), cc).toBeUndefined();
+    }
+    // Eine Variante ohne Vorlage gibt undefined zurück und nicht etwa den Ortsnamen allein.
+    expect(deVariantTitle("3-days", "Berlin", "de", { countryCode: "DE" })).toBeUndefined();
+  });
+
+  it("hängt die deutschen Titel in BEIDEN Zweigen der Wetter-Route vor die gemeinsame Vorlage", () => {
+    // Der Fallback-Zweig trug den Kommentar „Same treatment as the curated branch above" und
+    // bekam die Gleichbehandlung beim TITEL nicht – ein geokodierter deutscher Ort behielt die
+    // gemeinsame Vorlage. Dieser Test hält beide Zweige zusammen.
+    const route = readFileSync(
+      join(__dirname, "..", "..", "app", "(intl)", "[lang]", "weather", "[...slug]", "page.tsx"),
+      "utf8",
+    );
+    expect((route.match(/deVariantTitle\(/g) ?? []).length,
+      "deVariantTitle muss in beiden Zweigen stehen").toBeGreaterThanOrEqual(2);
+    expect((route.match(/deCityTitle\(/g) ?? []).length,
+      "deCityTitle muss in beiden Zweigen stehen").toBeGreaterThanOrEqual(2);
+    for (const stelle of route.split("const title = clampTitle(").slice(1)) {
+      expect(stelle.slice(0, 40), `eine Titelstelle ohne deutsche Schicht: ${stelle.slice(0, 40)}`)
+        .toMatch(/de(Fb)?Title/);
+    }
+    const klima = readFileSync(join(__dirname, "..", "..", "components", "seo", "ClimateCityView.tsx"), "utf8");
+    expect(klima, "ClimateCityView ruft deViewTitle nicht auf").toContain('deViewTitle("climate"');
+  });
+
 });
 
 describe("deutsche Ortsfakten", () => {

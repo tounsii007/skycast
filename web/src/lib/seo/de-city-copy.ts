@@ -459,7 +459,70 @@ export function deVerticalLead(view: string, lang: string, place: DeCityPlace): 
 const ANSICHT_TITEL: Partial<Record<DeCityView, (ort: string) => string>> = {
   nowcast: (c) => `Regenradar ${c} – Regen jetzt, heute & morgen`,
   uv: (c) => `UV-Index ${c} heute – 7-Tage-Vorhersage`,
+  // „Klimatabelle" statt „Klima von": gemessen am 06.10.2026 über die Autovervollständigung.
+  // `klimatabelle <stadt>` trägt eine ganze Fortsetzungsreihe (2026 · 2025 · 2024 · Oktober ·
+  // April · März), `wetter <stadt> klimatabelle` existiert ebenfalls — `klima von <stadt>` ist
+  // dagegen keine Suchformel, sondern Lexikondeutsch. Google Trends weist als Nachbaranfragen
+  // „Klimadiagramm" und „Durchschnittstemperatur" aus; beide passten nicht mehr unter den
+  // Deckel (gemessen: mit „Klimadiagramm & Monatswerte" verlieren 457 der 603 Namen den
+  // Schwanz, mit „Monatswerte & Rekorde" nur 94).
+  climate: (c) => `Klimatabelle ${c} – Monatswerte & Rekorde`,
 };
+
+/**
+ * Die Titel der vier ZEITVARIANTEN (/tomorrow, /weekend, /14-days, /hourly) für deutsche Orte.
+ *
+ * ── ZWEI BEFUNDE, EINER DAVON STRUKTURELL ─────────────────────────────────────────────────
+ *
+ * 1. Die Wortstellung war umgedreht. Gesucht wird `wetter <stadt> <fenster>` — das ist die
+ *    Formel in JEDER der 200 geprüften Autovervollständigungen. Zwei der vier Vorlagen stellten
+ *    stattdessen die Zeitangabe nach vorn und den Ortsnamen ans Ende:
+ *      „Stündliche Wettervorhersage für {c}"   statt  `wetter <stadt> stündlich`
+ *      „{c} 14-Tage-Wettervorhersage"          statt  `wetter <stadt> 14 tage`
+ *
+ * 2. UND SIE KONNTEN NICHT GEKÜRZT WERDEN. Beide tragen kein Trennzeichen, also findet
+ *    `clampTitle` keinen Schwanz zum Abwerfen und der Titel läuft einfach über: gemessen über
+ *    alle 603 deutschen Ortsnamen sind das 37 überbreite Titel bei „Stündliche
+ *    Wettervorhersage für {c}" (Bad Homburg vor der Höhe: 69 Einheiten gegen 62) und 4 bei
+ *    „{c} 14-Tage-Wettervorhersage". Mit Trennzeichen sind es null.
+ *
+ * Die Schwänze sind gemessen, nicht geraten — die häufigsten Fortsetzungen der jeweiligen
+ * Anfrage, Markennamen (rbb, wetteronline, kachelmann, accuweather) ausgenommen:
+ *   `wetter <stadt> morgen`      → stündlich · warnung · regenradar · und übermorgen · abend
+ *   `wetter <stadt> 14 tage`     → trend · vorschau
+ *   `wetter <stadt> samstag`     → sonntag · stündlich · abend
+ *   `wetter <stadt> stündlich`   → heute · morgen · 14 tage · regenradar
+ *
+ * Beim Wochenende kostet der längere Kopf etwas: 305 der 603 Namen verlieren „Samstag &
+ * Sonntag" an den Deckel. Was dann übrig bleibt, ist `Wetter <stadt> am Wochenende` — die
+ * Suchformel selbst —, und die alte Vorlage verlor an derselben Stelle nur das Füllwort
+ * „Vorhersage". Der Tausch kann also nicht schlechter sein.
+ *
+ * Gegated auf de+DE: die gemeinsame Vorlage bleibt unangetastet, sie trägt auch
+ * /de/weather/france/paris/tomorrow.
+ */
+const VARIANTEN_TITEL: Record<string, (ort: string) => string> = {
+  tomorrow: (c) => `Wetter ${c} morgen – stündlich & übermorgen`,
+  weekend: (c) => `Wetter ${c} am Wochenende – Samstag & Sonntag`,
+  "14-days": (c) => `Wetter ${c} 14 Tage – Trend & Vorschau`,
+  hourly: (c) => `Wetter ${c} stündlich – heute & morgen`,
+};
+
+/** Titel einer Zeitvariante für einen deutschen Ort – oder `undefined`. */
+export function deVariantTitle(
+  variant: string,
+  ort: string,
+  lang: string,
+  // Wie `deViewTitle` absichtlich eng: gelesen wird nur das Land.
+  place: { countryCode?: string },
+): string | undefined {
+  if (lang !== "de") return undefined;
+  if (place.countryCode?.toUpperCase() !== "DE") return undefined;
+  return VARIANTEN_TITEL[variant]?.(ort);
+}
+
+/** Nur für den Wächter: die Zeitvarianten, für die es eine deutsche Vorlage gibt. */
+export const DE_VARIANTEN = Object.keys(VARIANTEN_TITEL);
 
 export function deViewTitle(
   view: string,

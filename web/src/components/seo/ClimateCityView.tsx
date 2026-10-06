@@ -37,7 +37,7 @@ import { placeLabels } from "@/lib/seo/ld-place-labels";
 import { monthName } from "@/lib/seo/month-name";
 import { dtf } from "@/lib/intl-cache";
 import { labelSep } from "@/lib/i18n-punctuation";
-import { deCityCopy, deVerticalLead } from "@/lib/seo/de-city-copy";
+import { deCityCopy, deVerticalLead, deViewTitle } from "@/lib/seo/de-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
 
@@ -84,7 +84,10 @@ export async function climateCityMetadata(slug: string, lang: PageLang): Promise
   const p = (k: string, vars?: Record<string, string | number>) => ps(lang, k, vars);
   const country = localizedCountry(r.city.countryCode, lang, countryName(r.city.countryCode));
   const cityLoc = localizedCity(r.city.name, lang, r.city.countryCode);
-  const title = p("climate.city.metaTitle", { city: cityLoc });
+  // „Klimatabelle" ist die Suchformel, „Klima von" ist Lexikondeutsch - gemessen am 06.10.2026
+  // (siehe de-city-copy, ANSICHT_TITEL.climate). Nur der <title>: der Dataset-Name im JSON-LD
+  // beschreibt weiter den Datensatz und muss dem Seitentitel nicht gleichen.
+  const title = deViewTitle("climate", cityLoc, lang, r.city) ?? p("climate.city.metaTitle", { city: cityLoc });
   // Wie bei den uebrigen Ansichten: deutscher Ortsabsatz als Lead, sonst unveraendert.
   const description = composeMetaDesc(deVerticalLead("climate", lang, r.city), p("climate.city.metaDesc", { city: cityLoc, country }));
   // THE path, from the RESOLVED place through the one shared rule (lib/seo/view-path), which takes
