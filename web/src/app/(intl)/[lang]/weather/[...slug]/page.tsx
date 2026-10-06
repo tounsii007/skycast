@@ -189,7 +189,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // linha e o cumprimento da promessa do comentario acima — do lado alemao ela ja existia.
     const ptFbTitle = variant ? undefined : ptCityTitle(cityLoc, lang, fb);
     const title = clampTitle(deFbTitle ?? ptFbTitle ?? (vs ? vs.metaTitle[variant!](cityLoc) : t.metaTitle(cityLoc)));
-    const description = windowVariantDescription(variant, lang, fb, vs ? vs.metaDesc[variant!](cityLoc, country) : t.metaDesc(cityLoc, country));
+    // E a descricao recebe o mesmo tratamento que o titulo acaba de receber. Ate aqui este
+    // ramo entregava a vorlage crua, igual para todas as cidades que por aqui passam, enquanto
+    // o ramo curado acima ja liderava com o paragrafo proprio do lugar. Medido a 06.10.2026 no
+    // servidor local: /pt/weather/portugal/porto resolve por ESTE ramo quando o armazem de
+    // lugares nao responde, e saia com a descricao-modelo apesar de o corpo da pagina trazer o
+    // paragrafo portugues. Para a pagina base (sem variante) o lead e o mesmo que o corpo poe.
+    const fbLead = variant ? undefined : ptCityCopy("weather", lang, fb);
+    const fbBase = vs ? vs.metaDesc[variant!](cityLoc, country) : t.metaDesc(cityLoc, country);
+    const description = fbLead
+      ? composeMetaDesc(fbLead, fbBase)
+      : windowVariantDescription(variant, lang, fb, fbBase);
     const robots = primaryCityRobots(fb, hasForecastData(await getForecastCached(fb.lat, fb.lon, fb.timezone)), variant ? VARIANT_MIN_POP : PRIMARY_CITY_MIN_POP);
     const indexable = !robots;
     return {

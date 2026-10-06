@@ -67,6 +67,7 @@
 // Por isso {enq} é obrigatório em TODOS os gabaritos e o guarda exige-o — torna a ausência de
 // repetições uma propriedade estrutural e não uma estatística que um dia deixa de valer.
 import { stableHash } from "./stable-hash";
+import { TITLE_BODY_BUDGET, clampTitle } from "./title-clamp";
 import { localizedCity } from "@/lib/place-i18n";
 import {
   CLIMA_MECANICA,
@@ -399,7 +400,15 @@ export function ptGabarito(
  * comPrep: «Tempo no Porto», «Tempo em Lisboa», «Tempo na Guarda», «Tempo nos Olivais».
  *
  * O corte cai a seguir a «amanhã»: clampTitle corta no último separador que ainda cabe, e um
- * nome comprido deve perder «Previsão a 14 dias» e não «amanhã».
+ * nome comprido deve perder «14 dias» e não «amanhã».
+ *
+ * E A CAUDA É CURTA PORQUE O ORÇAMENTO É DE 49 CARACTERES (TITLE_BODY_BUDGET). Medido no
+ * servidor local a 06.10.2026: «Tempo no Porto hoje e amanhã — Previsão a 14 dias» tem 48 e
+ * passava inteiro, mas «Tempo em Lisboa hoje e amanhã — Previsão a 14 dias» tem 50 e saía
+ * cortado a meio da cauda, como «… — Previsão», que é um fragmento pendurado. Um caractere
+ * de diferença entre a capital e a segunda cidade. Com «— 14 dias» a cauda ou cabe inteira ou
+ * cai inteira, e é essa a forma que otempo.pt também escreve («O Tempo em Lisboa, Distrito de
+ * Lisboa - 14 dias»).
  *
  * PORQUE NÃO NA VORLAGE COMUM: ela serve também /pt/weather/italy/rome. Mudá-la seria mudar
  * páginas portuguesas de cidades ESTRANGEIRAS, fora do que esta passagem toca.
@@ -409,7 +418,7 @@ export function ptGabarito(
 export function ptCityTitle(label: string, lang: string, place: PtCidadeRef): string | undefined {
   if (!ehPaginaPtPt(lang, place.countryCode)) return undefined;
   const f = ptCidadeFactos(place);
-  return `Tempo ${comPrep("em", label, f?.art)} hoje e amanhã — Previsão a 14 dias`;
+  return `Tempo ${comPrep("em", label, f?.art)} hoje e amanhã — 14 dias`;
 }
 
 /**
@@ -490,7 +499,7 @@ const VISTA_TITULOS: Record<PtViewTituloVista, string> = {
   // três defeitos: um acrónimo inglês que a pesquisa portuguesa não usa, um ponto decimal onde
   // o português escreve vírgula, e «pólen» — que faz esta página concorrer com a página de
   // pólen deste mesmo sítio, que tem título próprio e responde melhor à pergunta.
-  air: "Qualidade do ar {emCity} — poluição, partículas e ozono",
+  air: "Qualidade do ar {emCity} — poluição e partículas",
   // O TÍTULO DO PÓLEN NOMEAVA AS ESPÉCIES ERRADAS, e em maiúsculas inglesas. Era «{city}:
   // Previsão de Pólen — Gramíneas, Bétula e Ambrósia». Medido a 06.10.2026 contra os boletins
   // polínicos portugueses (Rede Portuguesa de Aerobiologia, SPAIC): o que domina o ar em
@@ -499,7 +508,7 @@ const VISTA_TITULOS: Record<PtViewTituloVista, string> = {
   // portugueses. A oliveira, que está nos dados desta página, estava fora do título.
   //
   // E o português escreve títulos em caixa de frase, não em Title Case inglesa.
-  pollen: "Pólen {emCity} hoje e amanhã — gramíneas, oliveira e risco alérgico",
+  pollen: "Pólen {emCity} hoje — gramíneas, oliveira e risco",
 };
 
 /**
@@ -520,7 +529,12 @@ export function ptViewTitle(
   if (!ehPaginaPtPt(lang, place.countryCode)) return undefined;
   // Mesma contracção do título principal: «Qualidade do ar no Porto», nunca «em Porto».
   const f = ptCidadeFactos(place);
-  return VISTA_TITULOS[view].replace("{emCity}", comPrep("em", label, f?.art));
+  // E O DEFLETOR AQUI DENTRO, porque o chamador NÃO o aplica. Medido a 06.10.2026 no servidor
+  // local: a página de pólen do Porto saía com um título de 67 caracteres, contra os 49 de
+  // orçamento, porque `ps()` passa pelo maybeClampTitle e esta via — deViewTitle, frViewTitle,
+  // ptViewTitle — não passa por nada. Um título que o Google corta aos sessenta perde
+  // exactamente a cauda que o distingue, e perde-a em TODAS as cidades ao mesmo tempo.
+  return clampTitle(VISTA_TITULOS[view].replace("{emCity}", comPrep("em", label, f?.art)));
 }
 
 /** Para o guarda: os gabaritos de título em cru. */

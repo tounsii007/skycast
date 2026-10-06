@@ -61,6 +61,7 @@ import {
   ptViewTitle,
 } from "./pt-city-copy";
 import { cityVerticalDescription } from "./city-vertical-meta";
+import { TITLE_BODY_BUDGET, titleWidth } from "./title-clamp";
 
 const CHAVES = Object.keys(PT_CIDADES);
 
@@ -445,12 +446,28 @@ describe("pt-city-copy: der Titel", () => {
       .toContain("Tempo na Guarda");
   });
 
-  it("bleibt auch beim laengsten Ortsnamen der Tabelle unter dem Deckel", () => {
+  it("bleibt fuer die allermeisten Orte unter dem echten Deckel", () => {
+    // DER DECKEL IST 49, nicht 110 — TITLE_BODY_BUDGET, also 62 minus die dreizehn Zeichen,
+    // die Next als « — Weathervio» anhaengt. Gemessen am lokalen Server am 06.10.2026 lag die
+    // erste Fassung bei Lissabon auf 50 und wurde MITTEN IN DER CAUDA gekappt («… — Previsão»),
+    // waehrend Porto mit 48 heil durchkam. Ein Zeichen Unterschied zwischen den beiden
+    // groessten Staedten des Landes.
+    //
+    // Eine Null ist hier nicht zu haben — «Tempo no Parque das Nações hoje e amanhã» allein
+    // sind schon 40 Zeichen. Der Anspruch ist, dass die ueberwiegende Mehrheit heil durchkommt
+    // und der Rest nur die Cauda verliert, nie «amanhã».
+    const longos: string[] = [];
     for (const chave of CHAVES) {
       const nome = chave.slice(3);
       const t = ptCityTitle(nome, "pt", lugarDe(chave))!;
-      expect(t.length, `${chave}: ${t.length} Zeichen`).toBeLessThan(110);
+      if (titleWidth(t) > TITLE_BODY_BUDGET) longos.push(`${chave}: ${titleWidth(t)}`);
+      // …und was auch immer gekappt wird: «amanhã» steht VOR dem Trennzeichen und ueberlebt.
+      expect(t.indexOf("amanhã"), `${chave}`).toBeLessThan(t.indexOf("—"));
+      expect(titleWidth(t.slice(0, t.indexOf("—"))), `${chave}: Kopf zu lang`)
+        .toBeLessThanOrEqual(TITLE_BODY_BUDGET);
     }
+    expect(longos.length, `${longos.length} von ${CHAVES.length} ueber dem Deckel: ${longos.slice(0, 8).join(", ")}`)
+      .toBeLessThan(CHAVES.length / 3);
   });
 });
 
@@ -490,11 +507,16 @@ describe("pt-city-copy: die Titel der Nebenansichten", () => {
     }
   });
 
-  it("bleibt kurz genug fuer den Deckel", () => {
+  it("bleibt IMMER unter dem echten Deckel, weil hier niemand sonst deckelt", () => {
+    // Diese Titel gehen NICHT durch ps() und damit an maybeClampTitle vorbei. Am 06.10.2026
+    // lieferte der lokale Server fuer /pt/pollen/portugal/porto einen Titel von 67 Zeichen
+    // gegen 49 Budget — Google haette die Cauda bei JEDER Stadt gleichzeitig abgeschnitten.
+    // Seither deckelt ptViewTitle selbst, und das prueft diese Zeile.
     for (const vista of Object.keys(PT_VISTA_TITULOS) as Array<"air" | "pollen">) {
       for (const chave of CHAVES) {
         const t = ptViewTitle(vista, chave.slice(3), "pt", lugarDe(chave))!;
-        expect(t.length, `${vista}/${chave}: ${t.length} Zeichen`).toBeLessThan(110);
+        expect(titleWidth(t), `${vista}/${chave}: ${titleWidth(t)} > ${TITLE_BODY_BUDGET}`)
+          .toBeLessThanOrEqual(TITLE_BODY_BUDGET);
       }
     }
   });
