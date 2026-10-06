@@ -152,6 +152,8 @@ const SJABLONEN: Record<NlCityView, Sjablonen> = {
       "Het weer van {city} hoort bij {streek}: de plaats ligt {ligging}. {mechaniek}. Wie de verwachting per uur of over 14 dagen leest, leest in feite dat patroon.",
       "Wat het weer in {city} stuurt, is de ligging zelf – {ligging}{provIn}. {mechaniek}. Vandaag en morgen wisselen, dit niet.",
       "Voor {city} begint een goede verwachting bij de plek en niet bij het getal: de stad ligt {ligging}. {mechaniek}. Dat is wat de uurverwachting en de 14 dagen erna in hetzelfde kader zet.",
+      "De verwachting voor {city} begint bij een gegeven dat niet verandert: de plaats ligt {ligging}. {mechaniek}. Daar bewegen de cijfers van vandaag, morgen en de 14 dagen erna omheen.",
+      "Of het in {city} meevalt of tegenzit, hangt vooral af van waar de lucht vandaan komt. De plaats ligt {ligging}. {mechaniek}. Dat is wat achter de verwachting voor morgen en voor 14 dagen staat.",
     ],
     water: [
       "{city} ligt {ligging}, en {water} doet aan het weer meer dan de kaart laat zien: water warmt langzamer op dan land en koelt langzamer af, wat de uitersten aan beide kanten afvlakt. {mechaniek}.",
@@ -163,6 +165,8 @@ const SJABLONEN: Record<NlCityView, Sjablonen> = {
       "Of het de komende uren gaat regenen in {city} hangt aan de trekrichting van de bui, niet aan de kleur op de kaart alleen. De plaats ligt {ligging}. {mechaniek}.",
       "Buien boven {city} – en bij onweer ook hun verplaatsing – zijn pas te lezen met de ligging erbij: {ligging}. {mechaniek}.",
       "Hoeveel regen er de komende uren boven {city} valt, is minder voorspelbaar dan wanneer: de stad ligt {ligging}. {mechaniek}. Op de radar is dat aan de richting van de buien te zien.",
+      "Een bui die {city} nadert komt vrijwel altijd uit dezelfde hoek, en dat maakt de radar beter leesbaar dan het getal eronder. De plaats ligt {ligging}. {mechaniek}.",
+      "De komende 24 uur zijn voor {city} in uren te lezen, niet in een dagtotaal: een bui van tien minuten en een hele natte middag geven hetzelfde cijfer. De plaats ligt {ligging}. {mechaniek}.",
     ],
   },
   pollen: {
@@ -171,6 +175,8 @@ const SJABLONEN: Record<NlCityView, Sjablonen> = {
       "Pollen reizen met de wind en slaan neer met de regen, en daarom is een buiendag in {city} vaak de beste dag van de week voor wie er last van heeft. De plaats ligt {ligging}. {mechaniek}.",
       "Berk, gras en de kruiden van de nazomer pieken in {city} niet op dezelfde data. De plaats ligt {ligging}. {mechaniek}.",
       "Hoe zwaar een pollendag in {city} uitpakt, hangt evenzeer aan de wind als aan de bloei. De stad ligt {ligging}. {mechaniek}.",
+      "De pollenpiek valt rond {city} elk jaar op een andere datum, want hij hangt aan de warmte van de weken ervoor. De plaats ligt {ligging}. {mechaniek}.",
+      "Droog en winderig weer brengt de pollen in {city} tot ver boven de grond; een regenbui slaat ze binnen een uur neer. De plaats ligt {ligging}. {mechaniek}.",
     ],
   },
   air: {
@@ -179,6 +185,8 @@ const SJABLONEN: Record<NlCityView, Sjablonen> = {
       "Smog boven {city} ontstaat zelden ter plaatse: fijnstof reist met de wind mee over heel Noordwest-Europa. De plaats ligt {ligging}. {mechaniek}.",
       "Of de lucht in {city} schoon is, hangt vooral aan de wind van dat moment en pas daarna aan wat de stad zelf uitstoot. De plaats ligt {ligging}. {mechaniek}.",
       "Fijnstof en ozon pieken in {city} in verschillende seizoenen, en de index van vandaag laat alleen de hoogste van de twee zien. De stad ligt {ligging}. {mechaniek}.",
+      "Een slechte luchtdag in {city} begint meestal met weinig wind en een deksel van warme lucht erboven. De plaats ligt {ligging}. {mechaniek}.",
+      "De index voor {city} toont de slechtste stof van het moment en niet het gemiddelde, en daarom kan hij springen zonder dat er iets veranderde. De plaats ligt {ligging}. {mechaniek}.",
     ],
   },
   uv: {
@@ -187,6 +195,8 @@ const SJABLONEN: Record<NlCityView, Sjablonen> = {
       "Zonkracht, zoals het RIVM de UV-index noemt, loopt in {city} op met de hoogte van de zon, en weerkaatsing op water of zand telt er nog bij op. De plaats ligt {ligging}. {mechaniek}.",
       "Hoe snel de huid in {city} verbrandt, hangt aan de UV-index van dat uur en niet aan hoe warm het aanvoelt. De plaats ligt {ligging}. {mechaniek}.",
       "De zon staat boven {city} maar een deel van het jaar hoog genoeg om snel te laten verbranden, en juist dan voelt het vaak nog fris. De stad ligt {ligging}. {mechaniek}.",
+      "Bewolking laat meer ultraviolet door dan het aanvoelt, en dat verklaart waarom verbranden in {city} ook op een grijze dag kan. De plaats ligt {ligging}. {mechaniek}.",
+      "De UV-index in {city} is rond het middaguur het hoogst, en dat uur schuift met de zomertijd mee. De plaats ligt {ligging}. {mechaniek}.",
     ],
   },
   climate: {
@@ -195,6 +205,8 @@ const SJABLONEN: Record<NlCityView, Sjablonen> = {
       "De gemiddelde temperatuur en de neerslag per maand zeggen over {city} meer dan welke losse dag ook. De plaats ligt {ligging}. {mechaniek}.",
       "Een dag in {city} heet pas warm of nat in vergelijking met het maandgemiddelde, en niet in vergelijking met vorig jaar. De plaats ligt {ligging}. {mechaniek}.",
       "Wie het weer van {city} wil kennen, leest de maandcijfers en niet de week: de stad ligt {ligging}. {mechaniek}.",
+      "Twee jaren met hetzelfde jaargemiddelde kunnen in {city} totaal verschillend zijn verlopen; de maandcijfers laten dat zien. De plaats ligt {ligging}. {mechaniek}.",
+      "Wat in {city} normaal heet, is het gemiddelde van dertig jaar, en dat gemiddelde schuift zelf ook op. De plaats ligt {ligging}. {mechaniek}.",
     ],
   },
   history: {
@@ -203,6 +215,8 @@ const SJABLONEN: Record<NlCityView, Sjablonen> = {
       "Eén losse meting zegt over {city} niets – de reeks, seizoen na seizoen, laat zien of een jaar uit de toon valt. De plaats ligt {ligging}. {mechaniek}.",
       "Het weer van gisteren in {city} is pas te duiden met de ligging erbij: {ligging}. {mechaniek}.",
       "Wat er in {city} gisteren of vorige maand viel, zegt pas iets naast de reeks van de jaren ervoor. De stad ligt {ligging}. {mechaniek}.",
+      "Hoe uitzonderlijk een maand in {city} was, blijkt pas naast dezelfde maand van de dertig jaar ervoor. De plaats ligt {ligging}. {mechaniek}.",
+      "Een natte maand in {city} kan uit twee stortbuien bestaan of uit dertig grijze dagen, en het maandtotaal verraadt het verschil niet. De plaats ligt {ligging}. {mechaniek}.",
     ],
   },
   longrange: {
@@ -211,6 +225,8 @@ const SJABLONEN: Record<NlCityView, Sjablonen> = {
       "Verder dan een week vooruit blijft van {city} alleen het patroon leesbaar. De plaats ligt {ligging}. {mechaniek}.",
       "Op een termijn van weken vertelt {city} zich via zijn ligging – {ligging} – en niet via een datum. {mechaniek}.",
       "Hoe verder vooruit, hoe minder {city} zich in dagen laat lezen en hoe meer in patronen. De stad ligt {ligging}. {mechaniek}.",
+      "Op twee weken vooruit is de richting voor {city} bruikbaar en de dag dat niet. De plaats ligt {ligging}. {mechaniek}.",
+      "Hoe verder de verwachting voor {city} reikt, hoe meer zij over het seizoen zegt en hoe minder over de dag. De plaats ligt {ligging}. {mechaniek}.",
     ],
   },
   besttime: {
@@ -219,6 +235,8 @@ const SJABLONEN: Record<NlCityView, Sjablonen> = {
       "Wanneer {city} zich op zijn best laat zien, is af te lezen aan zon, wind en neerslag per maand samen. De plaats ligt {ligging}. {mechaniek}.",
       "Voor een reis naar {city} weegt het seizoenspatroon zwaarder dan de verwachting van deze week. De plaats ligt {ligging}. {mechaniek}.",
       "Welke maand voor {city} de beste is, hangt eerder aan wind en neerslag dan aan de maximumtemperatuur. De stad ligt {ligging}. {mechaniek}.",
+      "Het drukste seizoen in {city} valt niet altijd samen met het aangenaamste. De plaats ligt {ligging}. {mechaniek}.",
+      "Voor {city} verschilt het beste moment per bedoeling: wandelen vraagt iets anders dan terrasweer. De plaats ligt {ligging}. {mechaniek}.",
     ],
     water: [
       "Wie naar {city} gaat voor {water}, moet weten dat water de lucht met een maand of twee achterloopt: het is op zijn koudst laat in de winter en op zijn warmst laat in de zomer. De plaats ligt {ligging}. {mechaniek}.",
@@ -230,6 +248,8 @@ const SJABLONEN: Record<NlCityView, Sjablonen> = {
       "Een tropennacht – waarin het niet onder de twintig graden komt – is in {city} zwaarder te verdragen dan de middag ervoor. De plaats ligt {ligging}. {mechaniek}.",
       "Of een warme dag in {city} ook benauwd is, hangt aan het vocht in de lucht en niet aan het getal op de meter. De plaats ligt {ligging}. {mechaniek}.",
       "Twee dagen van dezelfde temperatuur voelen in {city} verschillend aan, en het verschil zit in vocht en wind. De stad ligt {ligging}. {mechaniek}.",
+      "De nacht beslist in {city} hoe zwaar een hittegolf valt, want zonder afkoeling stapelt de warmte zich op. De plaats ligt {ligging}. {mechaniek}.",
+      "Schaduw en wind doen in {city} meer tegen de hitte dan een paar graden minder op de meter. De plaats ligt {ligging}. {mechaniek}.",
     ],
   },
   fire: {
@@ -238,6 +258,8 @@ const SJABLONEN: Record<NlCityView, Sjablonen> = {
       "Droogte bouwt zich rond {city} over weken op en verdwijnt niet met één bui. De plaats ligt {ligging}. {mechaniek}.",
       "Of de begroeiing rond {city} droog genoeg is om te branden, hangt aan de neerslag van de weken ervoor. De plaats ligt {ligging}. {mechaniek}.",
       "Het brandgevaar rond {city} volgt de droogte van weken en niet de warmte van vandaag. De stad ligt {ligging}. {mechaniek}.",
+      "Een enkele bui blust de droogte rond {city} niet: de bovenlaag wordt nat, de laag eronder blijft kurkdroog. De plaats ligt {ligging}. {mechaniek}.",
+      "Wind maakt een natuurbrand rond {city} gevaarlijker dan warmte dat doet, omdat hij het vuur verplaatst. De plaats ligt {ligging}. {mechaniek}.",
     ],
   },
   mountain: {
@@ -246,6 +268,8 @@ const SJABLONEN: Record<NlCityView, Sjablonen> = {
       "Boven {city} zakt de nulgradengrens in de winter geregeld tot onder het wolkendek, en dat beslist of neerslag als regen of als natte sneeuw valt. De plaats ligt {ligging}. {mechaniek}.",
       "De wind op hoogte boven {city} staat vaak anders dan de wind op straat, in richting zowel als in kracht. De plaats ligt {ligging}. {mechaniek}.",
       "Wat er een paar honderd meter boven {city} gebeurt, bepaalt vaak wat er op straat uit de lucht komt. De stad ligt {ligging}. {mechaniek}.",
+      "De lucht boven {city} is in lagen opgebouwd, en die lagen bewegen niet met dezelfde snelheid of in dezelfde richting. De plaats ligt {ligging}. {mechaniek}.",
+      "Of neerslag {city} als regen of als natte sneeuw bereikt, wordt een paar honderd meter hoger beslist. De plaats ligt {ligging}. {mechaniek}.",
     ],
   },
   solar: {
@@ -254,6 +278,8 @@ const SJABLONEN: Record<NlCityView, Sjablonen> = {
       "Zonuren zijn in {city} ongelijk over het jaar verdeeld, en de bewolking beslist daarin meer dan de stand van de zon. De plaats ligt {ligging}. {mechaniek}.",
       "Een koude heldere dag levert in {city} meer zonnestroom op dan een warme grijze. De plaats ligt {ligging}. {mechaniek}.",
       "Een paneel in {city} telt uren zon en geen graden, en die twee lopen door het jaar heen uiteen. De stad ligt {ligging}. {mechaniek}.",
+      "Een paneel levert in {city} het meest op een heldere dag in het voorjaar, niet op de warmste dag van het jaar. De plaats ligt {ligging}. {mechaniek}.",
+      "Een dun wolkendek halveert de opbrengst in {city} nog niet; een dichte laag wel. De plaats ligt {ligging}. {mechaniek}.",
     ],
   },
   wind: {
@@ -262,6 +288,8 @@ const SJABLONEN: Record<NlCityView, Sjablonen> = {
       "De windkracht in {city} zegt meer over hoe een dag aanvoelt dan de temperatuur: twee Beaufort verschil scheelt graden in de gevoelstemperatuur. De plaats ligt {ligging}. {mechaniek}.",
       "Hoe hard het waait in {city} hangt vooral aan wat er tussen de plaats en de zee staat. De plaats ligt {ligging}. {mechaniek}.",
       "Windkracht 5 voelt in {city} anders aan naargelang de richting, want niet elke richting heeft dezelfde aanloop. De stad ligt {ligging}. {mechaniek}.",
+      "De windrichting zegt in {city} meer dan de windsnelheid, want zij bepaalt welke lucht er wordt aangevoerd. De plaats ligt {ligging}. {mechaniek}.",
+      "Windstoten liggen in {city} geregeld de helft hoger dan de gemiddelde windsnelheid, en zij richten de schade aan. De plaats ligt {ligging}. {mechaniek}.",
     ],
   },
   farming: {
@@ -270,6 +298,8 @@ const SJABLONEN: Record<NlCityView, Sjablonen> = {
       "Het groeiseizoen rond {city} begint wanneer de bodem opwarmt, niet wanneer de lucht dat doet. De plaats ligt {ligging}. {mechaniek}.",
       "Of er rond {city} het land op gegaan kan worden, hangt aan het vocht in de bovenste laag grond. De plaats ligt {ligging}. {mechaniek}.",
       "Het werkbare venster op het land rond {city} wordt eerder door bodemvocht dan door regenkans bepaald. De stad ligt {ligging}. {mechaniek}.",
+      "Het groeiseizoen rond {city} wordt aan beide kanten begrensd door nachtvorst, niet door de zomerwarmte ertussen. De plaats ligt {ligging}. {mechaniek}.",
+      "Na een natte week is de grond rond {city} eerder te drassig om op te rijden dan te nat om te groeien. De plaats ligt {ligging}. {mechaniek}.",
     ],
   },
   soaring: {
@@ -278,6 +308,8 @@ const SJABLONEN: Record<NlCityView, Sjablonen> = {
       "De wolkenbasis boven {city} beslist hoe hoog een vlucht kan gaan, en zij staat los van de temperatuur op de grond. De plaats ligt {ligging}. {mechaniek}.",
       "Een goede thermiekdag rond {city} heeft zon, weinig wind en droge lucht tegelijk nodig. De plaats ligt {ligging}. {mechaniek}.",
       "Of er boven {city} te stijgen valt, beslissen zon en luchtvochtigheid samen en niet de temperatuur alleen. De stad ligt {ligging}. {mechaniek}.",
+      "De hoogte die boven {city} haalbaar is, hangt aan het verschil tussen grond en hoogte en niet aan de temperatuur alleen. De plaats ligt {ligging}. {mechaniek}.",
+      "Een blauwe dag zonder stapelwolken boven {city} kan uitstekende thermiek hebben, alleen is zij dan niet te zien. De plaats ligt {ligging}. {mechaniek}.",
     ],
   },
   confidence: {
@@ -286,6 +318,8 @@ const SJABLONEN: Record<NlCityView, Sjablonen> = {
       "Modellen zijn het over {city} niet altijd eens, en juist die onenigheid is informatie. De plaats ligt {ligging}. {mechaniek}.",
       "Een verwachting voor {city} wordt onzekerder naarmate de dag verder weg ligt – maar niet voor elk weertype even snel. De plaats ligt {ligging}. {mechaniek}.",
       "Dezelfde verwachting voor {city} is in de winter op andere punten onzeker dan in de zomer. De stad ligt {ligging}. {mechaniek}.",
+      "Een stabiel hogedrukgebied boven {city} is dagen vooruit te zien; een zomerse bui pas uren van tevoren. De plaats ligt {ligging}. {mechaniek}.",
+      "Twee modellen die het over {city} oneens zijn, zeggen samen meer dan één model dat stellig is. De plaats ligt {ligging}. {mechaniek}.",
     ],
   },
   flood: {
@@ -294,6 +328,8 @@ const SJABLONEN: Record<NlCityView, Sjablonen> = {
       "Of {city} natte voeten krijgt, hangt aan twee dingen tegelijk: wat er valt en wat er weg kan. De plaats ligt {ligging}. {mechaniek}.",
       "De kans op wateroverlast rond {city} is het grootst wanneer een zomerse onweersbui op verzadigde grond valt. De plaats ligt {ligging}. {mechaniek}.",
       "Of regen in {city} overlast geeft, hangt aan hoe snel hij valt en niet aan hoeveel er in totaal komt. De stad ligt {ligging}. {mechaniek}.",
+      "Rioolstelsels zijn op een normale bui berekend en niet op de hoosbui, en dat is in {city} het hele verschil. De plaats ligt {ligging}. {mechaniek}.",
+      "Een bui die in een half uur valt geeft rond {city} meer overlast dan dezelfde hoeveelheid in een hele dag. De plaats ligt {ligging}. {mechaniek}.",
     ],
     water: [
       "De waterstand van {water} reageert bij {city} niet op de regen van vandaag maar op die van het hele stroomgebied, dagen eerder. De plaats ligt {ligging}. {mechaniek}.",
@@ -305,6 +341,8 @@ const SJABLONEN: Record<NlCityView, Sjablonen> = {
       "Een droog venster rond {city} is beter te plannen op de uurverwachting dan op de dagverwachting. De plaats ligt {ligging}. {mechaniek}.",
       "Wandelen, fietsen of hardlopen rond {city} gaat het best in het dal van de hitte of van de regen, afhankelijk van het seizoen. De plaats ligt {ligging}. {mechaniek}.",
       "Buiten zijn rond {city} vraagt om de uurverwachting: een dag met 40 procent regenkans kan grotendeels droog zijn. De stad ligt {ligging}. {mechaniek}.",
+      "Tussen twee buien zit rond {city} vaker een bruikbaar gat dan de dagverwachting laat vermoeden. De plaats ligt {ligging}. {mechaniek}.",
+      "Wind en gevoelstemperatuur bepalen rond {city} of buiten zijn aangenaam is, vaker dan de regenkans dat doet. De plaats ligt {ligging}. {mechaniek}.",
     ],
   },
 };
@@ -568,7 +606,7 @@ export function nlCityFaq(
  *  de negentien weergaven waarvoor deze module een alinea schrijft — die alinea blijft zichtbaar
  *  voor wie de pagina opent, maar de pagina wordt niet meer aan de zoekmachine aangeboden. Een
  *  geoptimaliseerde titel is daar weggegooid werk. */
-export type NlViewTitelVue = "air" | "nowcast";
+export type NlViewTitelVue = "air" | "nowcast" | "pollen";
 
 const VIEW_TITELS: Record<NlViewTitelVue, string> = {
   // "AQI" IS GEEN NEDERLANDS WOORD HIERVOOR, en "pollen" hoort hier evenmin. De gedeelde
@@ -598,6 +636,20 @@ const VIEW_TITELS: Record<NlViewTitelVue, string> = {
   // 14 dagen, 24 uur, 8 uur, 3 uur. Het venster dat de Nederlander noemt is dat van de dag,
   // niet dat van twee uur — en de pagina draagt de uurlijkse regenkans voor precies die periode.
   nowcast: "Buienradar {city} – buien en regen in de komende 24 uur",
+  // "ambrosia" IS IN HET NEDERLANDS EEN ETENSWAAR. De gedeelde sjabloon luidde
+  // "Pollenverwachting {city} – gras, berk & ambrosia", en de aanvulling op "ambrosia "
+  // geeft: ambrosia plant, ambrosia salad, ambrosia salade. Ragweed speelt in Nederland
+  // bovendien nauwelijks een rol. Het woord kostte dus plaats zonder iets op te leveren.
+  //
+  // Wat er wel hoort te staan, is gemeten: "pollen vandaag <stad>" draagt plaatsnamen
+  // (pollen vandaag amsterdam/utrecht/groningen) en "hooikoorts" is met 21,6 op Trends het
+  // lekenwoord, ruim boven "pollen" (10,9) en "pollenradar" (3,1). Het staat hier NIET
+  // vooraan: "hooikoorts <stad>" trekt met een plaatsnaam artsen aan (acupunctuur, kliniek,
+  // immunotherapie), dus het leidwoord blijft het weerwoord en hooikoorts volgt erachter.
+  //
+  // Bij de langste plaatsnaam houdt de kop "Pollen Capelle aan den IJssel vandaag" — 37 van
+  // de 49 eenheden — en valt alleen de staart weg.
+  pollen: "Pollen {city} vandaag – hooikoorts, berk en gras",
 };
 
 /**

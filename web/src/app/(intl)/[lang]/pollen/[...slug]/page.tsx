@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { composeMetaDesc } from "@/lib/seo/meta-description";
 import { deVerticalLead, deViewTitle } from "@/lib/seo/de-city-copy";
 import { ptCityCopy, ptViewTitle } from "@/lib/seo/pt-city-copy";
+import { nlViewTitle } from "@/lib/seo/nl-city-copy";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
@@ -54,8 +55,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // oliveira e o pinheiro; a betula e uma arvore do norte da Europa e a ambrosia e marginal.
   // A oliveira, que esta nos dados desta pagina, estava fora do titulo. E o portugues escreve
   // titulos em caixa de frase, nao em Title Case inglesa. Ver lib/seo/pt-city-copy.
+  // En de Nederlandse, omdat "ambrosia" in het Nederlands een etenswaar is en het lekenwoord
+  // "hooikoorts" ontbrak. Zie lib/seo/nl-city-copy voor de meting.
   const title = deViewTitle("pollen", cityTitle, lang, city)
     ?? ptViewTitle("pollen", cityTitle, lang, city)
+    ?? nlViewTitle("pollen", cityTitle, lang, city)
     ?? ps(lang, "pollen.metaTitle", { city: cityTitle });
   // Deutsche Orte auf der deutschen Fassung fuehren ihren eigenen Absatz als Lead; sonst steht
   // hier fuer jede Stadt dieselbe Vorlage. Siehe lib/seo/de-city-copy (deVerticalLead).
