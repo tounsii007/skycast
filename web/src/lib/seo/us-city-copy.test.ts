@@ -350,6 +350,22 @@ describe("the English title of a US city page", () => {
  * flattered at 34.6 km and is really 56.3 km from Albany. Its July/January now rests on
  * Pittsfield Municipal Airport's own normals, which say the same thing.
  *
+ * THE DISTANCE RULE IS A FILTER, NOT A PROOF, and the next batch proved it. Walnut Creek, San
+ * Ramon, Pleasanton and Pleasant Hill all read Oakland International from 23 to 30 km away —
+ * comfortably inside the rule — and all four came back with SEPTEMBER as the hottest month,
+ * which is the signature of the bay shore and not of a valley behind the Berkeley hills. Their
+ * own stations say July and August. Two of the four were already shipped with the wrong month.
+ * Nothing about the distance gave it away; what did was Concord, 5 km from Pleasant Hill in the
+ * same valley, saying something else. The check that catches this is therefore not "how far is
+ * the station" but "do the places around this one agree", which is what scratchpad's
+ * neighbour_months.py now asks of the whole corpus after every batch.
+ *
+ * Two places are deliberately UNRESOLVED rather than decided, and they are named in the
+ * generator with their reason: us/oakville, whose article redirects to Oakville ONTARIO, and
+ * us/campbell, where its own box says July/August, its station says July/September and all five
+ * valley neighbours say September/August — every pair shares a different month, so no month is
+ * in all three. A tolerance would have swallowed both; a named exception reports itself.
+ *
  * The first nine were listed by name, which was right while there were nine. It stops being
  * right as the corpus descends the population ranking, because smaller towns carry a weather
  * box far less often — a hundred names in a test file is a tolerance wearing a list's clothes.
@@ -357,7 +373,7 @@ describe("the English title of a US city page", () => {
  * ratchet allows goes red, and the failure prints every one of them. Same shape as
  * city-desc-rank-word.guard, and for the same reason.
  */
-const MONTHLESS_CEILING = 25;
+const MONTHLESS_CEILING = 27;
 
 describe("the evergreen US city FAQ", () => {
   const us = (slug: string) => ({ countryCode: "US", name: title(slug), slug });
@@ -457,7 +473,7 @@ describe("US place facts", () => {
     // The list is empty and must stay empty: a profile and a facts entry that disagree about
     // which city they describe is the one failure mode this gate exists to catch.
     expect(uncovered, "a profiled US place with no facts").toEqual([]);
-    expect(facts.size, "the facts table shrank").toBeGreaterThanOrEqual(995);
+    expect(facts.size, "the facts table shrank").toBeGreaterThanOrEqual(1045);
   });
 
   it("carries a real state, and only one of the fifty-one", () => {
