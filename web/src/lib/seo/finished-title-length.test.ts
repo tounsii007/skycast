@@ -203,12 +203,18 @@ describe("the templates that build a title from a place name run it through the 
      /clampTitle\(usCityTitle\([^)]*\) \?\? capitalCityTitle\([^)]*\) \?\? t\.metaTitle\(label\)\)/],
     [join(APP_DIR, "(en)", "weather", "[...slug]", "page.tsx"), /clampTitle\(`\$\{reg\.regionName\}/],
     // Seit 06.10.2026 steht in BEIDEN Zweigen dieser Route eine deutsche Schicht vor der
-    // gemeinsamen Vorlage (deCityTitle / deVariantTitle, gegated auf de+DE). Dieselbe Zusage
-    // wie beim US-Zweig darueber: das `??` gehoert INNERHALB von clampTitle(, nicht darum.
+    // gemeinsamen Vorlage (deCityTitle / deVariantTitle, gegated auf de+DE), inzwischen
+    // gefolgt von der franzoesischen, der portugiesischen und der niederlaendischen.
+    // Dieselbe Zusage wie beim US-Zweig darueber: das `??` gehoert INNERHALB von
+    // clampTitle(, nicht darum.
+    //
+    // Die Kette steht hier WOERTLICH, und das ist kein Formalismus: am 06.10.2026 haengte
+    // die portugiesische Schicht ptTitle/ptFbTitle ein, ohne diese Zeile nachzuziehen, und
+    // main war dadurch rot. Wer hier eine Schicht ergaenzt, ergaenzt sie auch hier.
     [join(APP_DIR, "(intl)", "[lang]", "weather", "[...slug]", "page.tsx"),
-     /clampTitle\(deTitle \?\? frTitle \?\? \(vs \?/],
+     /clampTitle\(deTitle \?\? frTitle \?\? ptTitle \?\? nlTitle \?\? \(vs \?/],
     [join(APP_DIR, "(intl)", "[lang]", "weather", "[...slug]", "page.tsx"),
-     /clampTitle\(deFbTitle \?\? \(vs \?/],
+     /clampTitle\(deFbTitle \?\? ptFbTitle \?\? nlFbTitle \?\? \(vs \?/],
     ["src/components/seo/AirportWeatherView.tsx", /clampTitle\(s\("metaTitle"/],
     ["src/components/seo/CompareDetailView.tsx", /clampTitle\(interp\(tstr\(lang, "cmp\.metaTitle"\)/],
   ];

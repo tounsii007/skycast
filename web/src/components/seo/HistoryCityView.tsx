@@ -27,6 +27,7 @@ import { FaqList } from "@/components/seo/FaqList";
 import { ViewProse } from "@/components/seo/ViewProse";
 import { deCityCopy, deVerticalLead } from "@/lib/seo/de-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
+import { nlCityCopy } from "@/lib/seo/nl-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
 import { capitalCityCopy } from "@/lib/seo/capital-city-copy";
@@ -109,6 +110,10 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
   // l'appelant l'écarte, donc au pire il manque un paragraphe.
   const frContext = frCityCopy("history", lang, city);
   const ptContext = ptCityCopy("history", lang, city);
+  // Nederlandse alinea, uitsluitend voor plaatsen in Nederland op de Nederlandse versie
+  // van deze pagina (lib/seo/nl-city-copy). Overal elders undefined, en de aanroeper laat
+  // haar dan weg — in het slechtste geval ontbreekt er dus een alinea.
+  const nlContext = nlCityCopy("history", lang, city);
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
   // The /weather leaf of the RESOLVED place, built ONCE: every crumb, breadcrumb link and sibling
   // path below rewrites this one string instead of calling cityPath() again — it cost 13.1 us a
@@ -286,7 +291,7 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
       <NearbyInView city={city} lang={lang} hrefFor={(c) => `${prefix}${cityPath(c).replace("/weather/", "/weather-history/")}`} />
       {/* Ortsabsatz direkt vor den Fragen – derselbe Platz wie auf den übrigen Ansichten
           (ViewProse, v1.26.11). Diese Seite trug als einzige Stadtansicht gar keinen. */}
-      <ViewProse paragraphs={[deContext, usContext, frContext, ptContext, capContext]} />
+      <ViewProse paragraphs={[deContext, usContext, frContext, ptContext, capContext, nlContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

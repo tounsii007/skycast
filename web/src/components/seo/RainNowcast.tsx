@@ -39,6 +39,7 @@ import { nowcastRadarProvider, nowcastTitleKey } from "@/lib/seo/nowcast-title";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { deCityCopy } from "@/lib/seo/de-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
+import { nlCityCopy } from "@/lib/seo/nl-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
 import { capitalCityCopy } from "@/lib/seo/capital-city-copy";
@@ -353,6 +354,10 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
   // l'appelant l'écarte, donc au pire il manque un paragraphe.
   const frContext = frCityCopy("nowcast", lang, city);
   const ptContext = ptCityCopy("nowcast", lang, city);
+  // Nederlandse alinea, uitsluitend voor plaatsen in Nederland op de Nederlandse versie
+  // van deze pagina (lib/seo/nl-city-copy). Overal elders undefined, en de aanroeper laat
+  // haar dan weg — in het slechtste geval ontbreekt er dus een alinea.
+  const nlContext = nlCityCopy("nowcast", lang, city);
 
   return (
     <AdsAllowedProvider value={secondaryIndexable}>
@@ -632,7 +637,7 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
 
 
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[siteStory, sunContext, deContext, usContext, frContext, ptContext, capContext]} />
+      <ViewProse paragraphs={[siteStory, sunContext, deContext, usContext, frContext, ptContext, capContext, nlContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

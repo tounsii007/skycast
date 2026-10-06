@@ -23,6 +23,7 @@ import { hasForecastData } from "@/lib/seo/data-quality";
 import { windowVariantDescription } from "@/lib/seo/city-vertical-meta";
 import { cityDescOverride } from "@/lib/seo/city-desc-overrides";
 import { deCityProfile, deCityTitle, deVariantTitle } from "@/lib/seo/de-city-copy";
+import { nlCityProfile, nlCityTitle } from "@/lib/seo/nl-city-copy";
 import { frCityCopy, frCityTitle } from "@/lib/seo/fr-city-copy";
 import { ptCityCopy, ptCityTitle, ptVariantTitle } from "@/lib/seo/pt-city-copy";
 import { composeMetaDesc, fitMetaDesc } from "@/lib/seo/meta-description";
@@ -107,7 +108,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const ptTitle = variant
       ? ptVariantTitle(variant, label, lang, r.city)
       : ptCityTitle(label, lang, r.city);
-    const title = clampTitle(deTitle ?? frTitle ?? ptTitle ?? (vs ? vs.metaTitle[variant!](label) : t.metaTitle(label)));
+    // En hetzelfde voor Nederlandse plaatsen op de Nederlandse versie. De gedeelde sjabloon
+    // beloofde "16-daagse verwachting" — een formule die in het Nederlands nul keer wordt
+    // gezocht (Trends NL 0,0, en in geen van de 199 aanvullijsten) — en zij paste bovendien
+    // bij GEEN van de 56 steden boven de 50.000 binnen het budget, zodat clampTitle haar
+    // staart bij elke stad afkapte. Zie lib/seo/nl-city-copy.
+    //
+    // De variant-titels (/tomorrow, /weekend, …) blijven voorlopig de gedeelde sjabloon,
+    // anders dan aan Duitse en Portugese kant: zij zijn nog niet gemeten. Wat er wel al van
+    // bekend is, staat haaks op de aanname — "weekend" haalt 2 van de 199 aanvullijsten,
+    // terwijl een WEEKDAG er 153 haalt ("weer rotterdam zaterdag"). Dat is een eigen passage.
+    const nlTitle = variant ? undefined : nlCityTitle(label, lang, r.city);
+    const title = clampTitle(deTitle ?? frTitle ?? ptTitle ?? nlTitle ?? (vs ? vs.metaTitle[variant!](label) : t.metaTitle(label)));
     const description = variant
       ? windowVariantDescription(variant, lang, r.city, vs!.metaDesc[variant](cityLoc, country))
       // Base page: lead with the hand-written profile where one exists (same rule as the (en) twin).
@@ -120,7 +132,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       // deCityProfile. C'est la même chaîne que CityWeather pose dans le corps de la page, donc
       // le snippet et le premier paragraphe disent la même chose. Voir lib/seo/fr-city-copy.
       : composeMetaDesc(
-          cityDescOverride(r.city, lang, cityLoc) ?? deCityProfile(lang, r.city) ?? frCityCopy("weather", lang, r.city) ?? ptCityCopy("weather", lang, r.city),
+          cityDescOverride(r.city, lang, cityLoc) ?? deCityProfile(lang, r.city) ?? frCityCopy("weather", lang, r.city) ?? ptCityCopy("weather", lang, r.city) ?? nlCityProfile(lang, r.city),
           t.metaDesc(cityLoc, country),
         );
     // VERIFIED canonical — same rule as the (en) twin (lib/seo/city-canonical).
@@ -192,7 +204,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const ptFbTitle = variant
       ? ptVariantTitle(variant, cityLoc, lang, fb)
       : ptCityTitle(cityLoc, lang, fb);
-    const title = clampTitle(deFbTitle ?? ptFbTitle ?? (vs ? vs.metaTitle[variant!](cityLoc) : t.metaTitle(cityLoc)));
+    const nlFbTitle = variant ? undefined : nlCityTitle(cityLoc, lang, fb);
+    const title = clampTitle(deFbTitle ?? ptFbTitle ?? nlFbTitle ?? (vs ? vs.metaTitle[variant!](cityLoc) : t.metaTitle(cityLoc)));
     // E a descricao recebe o mesmo tratamento que o titulo acaba de receber. Ate aqui este
     // ramo entregava a vorlage crua, igual para todas as cidades que por aqui passam, enquanto
     // o ramo curado acima ja liderava com o paragrafo proprio do lugar. Medido a 06.10.2026 no

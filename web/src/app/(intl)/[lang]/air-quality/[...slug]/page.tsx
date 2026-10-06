@@ -14,6 +14,7 @@ import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
 import { deViewTitle } from "@/lib/seo/de-city-copy";
 import { frViewTitle } from "@/lib/seo/fr-city-copy";
+import { nlViewTitle } from "@/lib/seo/nl-city-copy";
 import { ptViewTitle } from "@/lib/seo/pt-city-copy";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { AirQuality } from "@/components/seo/AirQuality";
@@ -57,9 +58,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // portuguesa nao usa, «PM2.5» escreve o decimal com ponto onde o portugues escreve virgula,
   // e «pólen» poe esta pagina a concorrer com a pagina de polen do proprio sitio.
   // Ver lib/seo/pt-city-copy (ptViewTitle).
+  // En hetzelfde voor Nederland, om twee gemeten redenen. "AQI" komt in geen enkele
+  // Nederlandse aanvulling voor — de woorden zijn luchtkwaliteit, fijnstof en smog — en
+  // "pollen" hoorde hier niet thuis, omdat /pollen een eigen pagina met een eigen titel
+  // heeft en twee pagina's van deze site dus op dezelfde zoekopdracht meededen.
   const title = deViewTitle("air", cityTitle, lang, city)
     ?? frViewTitle("air", cityTitle, lang, city)
     ?? ptViewTitle("air", cityTitle, lang, city)
+    ?? nlViewTitle("air", cityTitle, lang, city)
     ?? ps(lang, "aqi.metaTitle", { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.

@@ -10,6 +10,7 @@ import { ViewHero } from "@/components/seo/ViewHero";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { deCityCopy } from "@/lib/seo/de-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
+import { nlCityCopy } from "@/lib/seo/nl-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
 import { capitalCityCopy } from "@/lib/seo/capital-city-copy";
@@ -222,6 +223,10 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
   // l'appelant l'écarte, donc au pire il manque un paragraphe.
   const frContext = frCityCopy("uv", lang, city);
   const ptContext = ptCityCopy("uv", lang, city);
+  // Nederlandse alinea, uitsluitend voor plaatsen in Nederland op de Nederlandse versie
+  // van deze pagina (lib/seo/nl-city-copy). Overal elders undefined, en de aanroeper laat
+  // haar dan weg — in het slechtste geval ontbreekt er dus een alinea.
+  const nlContext = nlCityCopy("uv", lang, city);
 
   // What today and this week make of what the latitude allows — where true solar noon actually
   // falls against the clock, how broad the day's dose is against the peak the page prints five
@@ -595,7 +600,7 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
 
 
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[sunContext, uvStory, deContext, usContext, frContext, ptContext, capContext]} />
+      <ViewProse paragraphs={[sunContext, uvStory, deContext, usContext, frContext, ptContext, capContext, nlContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

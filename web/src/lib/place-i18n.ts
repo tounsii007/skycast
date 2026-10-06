@@ -117,6 +117,13 @@ const CITY_EXONYMS: Names[] = [
   { en: "Copenhagen", de: "Kopenhagen", fr: "Copenhague", es: "Copenhague", it: "Copenaghen", pt: "Copenhaga", nl: "Kopenhagen", pl: "Kopenhaga", da: "København", ru: "Копенгаген", ar: "كوبنهاغن", fa: "کپنهاگ", cs: "Kodaň", sk: "Kodaň", hu: "Koppenhága", lv: "Kopenhāgena", et: "Kopenhaagen", fi: "Kööpenhamina", sv: "Köpenhamn", is: "Kaupmannahöfn", ca: "Copenhaguen", tr: "Kopenhag" },
   { en: "Brussels", de: "Brüssel", fr: "Bruxelles", es: "Bruselas", it: "Bruxelles", pt: "Bruxelas", nl: "Brussel", pl: "Bruksela", ru: "Брюссель", ar: "بروكسل", fa: "بروکسل", cs: "Brusel", sk: "Brusel", hu: "Brüsszel", sl: "Bruselj", lt: "Briuselis", lv: "Brisele", fi: "Bryssel", sv: "Bryssel", ca: "Brussel·les", tr: "Brüksel" },
   { en: "Antwerp", de: "Antwerpen", fr: "Anvers", es: "Amberes", it: "Anversa", pt: "Antuérpia", nl: "Antwerpen", pl: "Antwerpia", ar: "أنتويرب", fa: "آنتورپ", cs: "Antverpy", sk: "Antverpy", lt: "Antverpenas", lv: "Antverpene" },
+  // "Almere Stad" is de GeoNames-naam van het CENTRALE STADSDEEL, niet van de stad. In het
+  // Nederlands heet de plaats Almere, en de zoekopdracht bevestigt dat: "weer almere " vult
+  // aan met 14 dagen, morgen en per uur, terwijl "weer almere stad " alleen rariteiten geeft
+  // ("weer almere stad almere"). Alleen `nl` krijgt de correctie — de campagne van
+  // 06.10.2026 raakt de Nederlandse pagina's van Nederlandse plaatsen en verder niets, dus de
+  // overige drieendertig talen vallen zoals altijd terug op de Engelse schrijfwijze.
+  { en: "Almere Stad", nl: "Almere" },
   { en: "The Hague", de: "Den Haag", fr: "La Haye", es: "La Haya", it: "L'Aia", pt: "Haia", nl: "Den Haag", pl: "Haga", ar: "لاهاي", fa: "لاهه", cs: "Haag", sk: "Haag", hu: "Hága", hr: "Haag", sl: "Haag", lv: "Hāga", et: "Haag", fi: "Haag", da: "Haag", sv: "Haag", nb: "Haag", is: "Haag", ca: "La Haia", tr: "Lahey" },
   { en: "Seville", de: "Sevilla", fr: "Séville", es: "Sevilla", it: "Siviglia", pt: "Sevilha", nl: "Sevilla", pl: "Sewilla", ar: "إشبيلية", fa: "سویل" },
   { en: "Nuremberg", de: "Nürnberg", fr: "Nuremberg", es: "Núremberg", it: "Norimberga", pt: "Nuremberga", nl: "Neurenberg", pl: "Norymberga", ar: "نورمبرغ", fa: "نورنبرگ", cs: "Norimberk", sk: "Norimberg", lt: "Niurnbergas", lv: "Nirnberga" },
@@ -793,7 +800,7 @@ const EXONYM_CC: Record<string, string> = {
   Shiraz: "IR", Singapore: "SG", Sofia: "BG", Sousse: "TN", Stockholm: "SE",
   Strasbourg: "FR", Stuttgart: "DE", Sydney: "AU", Tabriz: "IR", Tallinn: "EE",
   Tamanrasset: "DZ", Tangier: "MA", Tashkent: "UZ", Tbilisi: "GE", Tehran: "IR",
-  "The Hague": "NL", Thessaloniki: "GR", Tokyo: "JP", Toronto: "CA", Tripoli: "LY",
+  "Almere Stad": "NL", "The Hague": "NL", Thessaloniki: "GR", Tokyo: "JP", Toronto: "CA", Tripoli: "LY",
   Tunis: "TN", Turin: "IT", Venice: "IT", Vienna: "AT", Vilnius: "LT",
   Warsaw: "PL", Washington: "US", Yerevan: "AM", Zagreb: "HR", Zurich: "CH",
   // Holiday destinations given an Arabic/Persian name on 15.09.2026 (place-major-exonyms), each

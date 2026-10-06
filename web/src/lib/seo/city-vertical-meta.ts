@@ -20,6 +20,7 @@ import { composeMetaDesc } from "./meta-description";
 import { deVerticalLead } from "./de-city-copy";
 import type { PageLang } from "./i18n-seo";
 import { frCityCopy, type FrCityView } from "./fr-city-copy";
+import { nlVerticalLead } from "./nl-city-copy";
 import { ptCityCopy, type PtCityView } from "./pt-city-copy";
 import { capitalCityCopy, type CapitalCityView } from "./capital-city-copy";
 
@@ -121,7 +122,10 @@ export function cityVerticalDescription(
     ? capitalCityCopy(viewCap, lang, { name: place.name, countryCode: place.countryCode ?? "", slug: place.slug, shadowed: place.shadowed })
     : undefined;
   return composeMetaDesc(
-    deVerticalLead(view, lang, place) ?? fr ?? pt ?? cap ?? cityVerticalContext(view, lang, place),
+    // En de Nederlandse laag. Zij vertaalt de naam die city-vertical-context gebruikt zelf
+    // (die noemt de radarpagina `rain`, de laag `nowcast`), zodat uitgerekend de weergave
+    // met de grootste Nederlandse vraag niet als enige zonder voorzin blijft.
+    deVerticalLead(view, lang, place) ?? fr ?? pt ?? cap ?? nlVerticalLead(view, lang, place) ?? cityVerticalContext(view, lang, place),
     base,
   );
 }

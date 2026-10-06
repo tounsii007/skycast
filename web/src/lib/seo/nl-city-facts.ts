@@ -1,0 +1,390 @@
+// ── NEDERLANDSE PLAATSEN, ALLEEN VOOR HET NEDERLANDS ───────────────────────────────────────
+//
+// Stabiele feiten per plaats — provincie, landschapstype, de eigen ligging, het water waar dat
+// er is. Deze tabel voedt UITSLUITEND de taal `nl` en UITSLUITEND Nederland (zie NL_CC).
+// Geen andere taal en geen ander land leest haar, en er wordt hier niets vertaald: dat is
+// precies de opdracht van 06.10.2026 — de Nederlandse pagina's van Nederlandse plaatsen
+// verbeteren, zonder de drieëndertig andere talen en zonder de Nederlandse pagina's van
+// buitenlandse plaatsen aan te raken.
+//
+// ── WAAROM EEN APARTE LAAG EN NIET EEN REGEL EXTRA IN city-desc-overrides ──────────────────
+// Het corpus met stadsportretten wordt bewaakt door city-desc-overrides.test.ts:131, dat voor
+// ELKE sleutel alle vierendertig talen eist. Eén Nederlandse regel maakt die bewaker rood, en
+// vierendertig talen schrijven is juist wat de opdracht uitsluit. De laag staat dus naast het
+// corpus: voor `nl` + Nederland gaat zij eraan VOORAF, nergens anders vervangt zij iets.
+// Zusterlagen: de-city-facts, fr-city-facts, us-city-facts. Hetzelfde huispatroon, bewust.
+//
+// ── DE GROTE NEGATIEVE BEVINDING: GEEN PROVINCIE IN DE TITEL ───────────────────────────────
+// Gemeten op 06.10.2026 aan de vier Nederlandse marktleiders (DuckDuckGo nl-nl, "weer utrecht"):
+//
+//     Weer Utrecht - Vandaag - Morgen - 14 dagen | Weerplaza.nl
+//     Weer Utrecht: Nu - Morgen - 14-daagse + Regenradar          (weer.nl)
+//     Weer Utrecht - Meerdaagse weersverwachting Utrecht | Weeronline
+//     Weersverwachting voor Utrecht | Buienradar.nl
+//
+// GEEN ENKELE noemt de provincie. Dat is het verschil met Frankrijk, waar alle zes de
+// concurrenten het département in de titel of het kruimelpad dragen (fr-city-facts), en met
+// Duitsland, waar het Bundesland die rol speelt. De Nederlandse markt sorteert zijn plaatsen
+// niet via de bestuurslaag. `prov` staat daarom WEL in deze tabel — een plaats situeren hoort
+// erbij en de lezer heeft er iets aan — maar nergens in een titel. Dat is geen slordigheid,
+// het is de meting.
+//
+// ── WAT ER WEL IN STAAT, EN WAAROM GEEN KLIMAATTYPE ────────────────────────────────────────
+// Frankrijk heeft zeven klimaattypen van Météo-France en Duitsland zijn landschappen; heel
+// Nederland heeft ÉÉN klimaat (gematigd zeeklimaat). Een veld `klimaat` zou voor alle plaatsen
+// dezelfde waarde dragen en dus niets onderscheiden — en een veld dat niets onderscheidt is
+// precies wat in de Franse laag 841 woordelijk gelijke alinea's opleverde.
+//
+// Wat in Nederland wél per plaats verschilt en wat het weer er werkelijk anders maakt, is de
+// LIGGING TEN OPZICHTE VAN ZEE EN BODEM: duin en kust tegenover hoog, droog dekzand; polder
+// onder NAP tegenover het Limburgse plateau. Dat is het veld `streek`, en het is waar bij
+// iedere crawl.
+//
+// `water` draagt alleen een water waar de plaats ER WERKELIJK AAN LIGT, met zijn lidwoord.
+// Reden om het te hebben: `watertemperatuur <stad>` is in de Nederlandse aanvulling een echte,
+// plaatsgebonden vraag die het water bij NAAM noemt — het Rijnkanaal en de grachten in
+// Amsterdam, de Vecht en de singel in Utrecht, de Maas in Maastricht. Zoals het Franse veld
+// `eau`, maar met een naam in plaats van "mer"/"lac". Met de hand ingevuld en nooit uit
+// `ligging` afgeleid: een regex op "Maas" vindt de Maaskant van Oss, dat kilometers van de
+// rivier ligt, en "kanaal" vindt het Wilhelminakanaal langs Tilburg.
+import { slugify } from "@/lib/slug";
+
+/** De landcode waar "Nederland" hier voor staat — en het is er precies één.
+ *
+ *  DE GEVAARLIJKE NEGATIEVE GEVALLEN ZIJN DE NEDERLANDSTALIGE BUREN. `lang-country.ts` rekent
+ *  onder `nl` ook BE, SR, AW, CW en SX. Vlaanderen spreekt dezelfde taal en heeft deels
+ *  dezelfde plaatsnamen (Bergen ligt in Noord-Holland én in Henegouwen, Hoogstraten en
+ *  Oosterhout liggen aan weerszijden van de grens), maar het heeft andere provincies, een
+ *  ander waarschuwingsstelsel en een andere weerdienst. Een zin over Zuid-Holland boven
+ *  Antwerpen zou domweg onjuist zijn. Suriname, Aruba, Curaçao en Sint-Maarten liggen in de
+ *  tropen: daar klopt geen enkele zin uit deze tabel over nachtvorst of over het voorjaar.
+ *
+ *  De bewaker test daarom de NEGATIEVE gevallen, niet de positieve. */
+export const NL_CC: ReadonlySet<string> = new Set(["NL"]);
+
+/** Het landschapstype dat in Nederland het weer van een plaats bepaalt. Een TYPE, geen
+ *  temperatuur: het is waar bij iedere crawl en het veroudert niet. */
+export type Streek =
+  | "kust"            // direct achter de duinenrij, aan de Noordzee
+  | "wadden"          // de Waddenkust: open, nergens luwte
+  | "zeeklei"         // laag, open kleiland met zee-invloed — Zeeland, Groningen, West-Friesland
+  | "polder"          // onder NAP: droogmakerij en veenweide
+  | "rivierengebied"  // aan de grote rivieren en hun uiterwaarden
+  | "zandgrond"       // hoger dekzand — Veluwe, Drenthe, Twente, Brabant, Achterhoek
+  | "heuvelland";     // Zuid-Limburg, het enige echte reliëf van het land
+
+export interface NlStadFeiten {
+  /** De provincie, zoals de Nederlandse SERP haar schrijft. Staat in de PROZA, nooit in een
+   *  titel — zie de meting in de kop van dit bestand. */
+  prov: string;
+  streek: Streek;
+  /** Een VOORZETSELGROEP die de plaats situeert, klaar om achter een komma te staan:
+   *  "aan de monding van de Nieuwe Maas". Nooit een zin, nooit een persoonsvorm — hij wordt
+   *  gezet in zinnen waarvan het onderwerp ergens anders staat.
+   *
+   *  VERPLICHT IN ELK SJABLOON, en dat is een structurele eis en geen stijlvoorkeur. In de
+   *  Franse laag leverde de eerste versie 841 woordelijk gelijke alinea's op 3.003 op, omdat
+   *  drieëndertig gemeenten departement, regio én klimaattype deelden. In Nederland is dat
+   *  risico GROTER, niet kleiner: er is maar één klimaat en er zijn zeven streken, dus twee
+   *  willekeurige plaatsen delen `prov` en `streek` veel vaker dan twee Franse gemeenten hun
+   *  departement deelden. De eigen ligging is het enige wat ze uit elkaar houdt. */
+  ligging: string;
+  /** Het water waar de plaats AAN ligt, met lidwoord: "de Maas", "het IJ", "de Noordzee".
+   *  Afwezig waar er geen is — de regel corrigeert, zij verzint niet. */
+  water?: string;
+  /** ÉÉN weertrek die bij deze plaats en bij geen andere hoort. Volledige HOOFDZIN, met
+   *  hoofdletter en zonder punt — hetzelfde contract als STREEK_MECHANIEK, zodat hij overal
+   *  kan staan waar die staat.
+   *
+   *  WAAROM DIT VELD BESTAAT, en het is een meting en geen smaak. De eerste versie van deze
+   *  laag had alleen `streek` als mechaniek, en een sonde over alle paren steden mat de
+   *  overlap in zes-woord-reeksen: piek 54,8 % (Groningen ~ Leeuwarden), mediaan 16,1 %. De
+   *  Duitse campagne hanteert 33 % als grens. De oorzaak is structureel: er is één klimaat en
+   *  er zijn zeven streken, dus twee steden van dezelfde streek trokken woordelijk dezelfde
+   *  mechaniekzin. Een andere FORMULERING van diezelfde gedachte helpt daar niet tegen — een
+   *  andere INGANG per stad wel. Dat is dezelfde les die de Duitse campagne trok toen vier
+   *  Eems-steden in één charge zaten: bodem in plaats van wind, rivier in plaats van reliëf.
+   *
+   *  De sjablonen trekken `eigen` en `eigen2` om de beurt, op de rang van de weergave, zodat
+   *  op ELKE van de negentien weergaven iets staat wat alleen hier geldt. */
+  eigen: string;
+  /** De TWEEDE eigen weertrek, met een andere INGANG dan de eerste.
+   *
+   *  Waarom er twee moesten komen en niet één: met `eigen` op de helft van de weergaven en een
+   *  streekzin op de andere helft bleef de piek van de tweelingsonde op 41,6 % staan — de
+   *  streekzin is per landschap gelijk, en de helft van negentien weergaven is te veel om te
+   *  delen. Met twee eigen zinnen draagt elke weergave iets wat alleen voor deze plaats geldt,
+   *  en wat twee steden dan nog delen is alleen het sjabloonskelet.
+   *
+   *  ANDERE INGANG, geen andere formulering: waar `eigen` over wind gaat, gaat `eigen2` over
+   *  water, bodem, mist of vorst. Dat is de regel die de Duitse campagne over 603 plaatsen
+   *  leerde toen vier Eems-steden in één charge zaten — bodem in plaats van wind, rivier in
+   *  plaats van reliëf, veenontginning in plaats van landschap.
+   *
+   *  Zelfde contract als `eigen`: volledige hoofdzin, hoofdletter, geen punt. */
+  eigen2: string;
+}
+
+/** Sleutels `nl/<slug>` in kleine letters, net als city-desc-overrides: de slug die slugify()
+ *  maakt van de GeoNames-naam.
+ *
+ *  LET OP DE ENGELSE NAMEN IN DE PLAATSENDATABASE. Den Haag staat er als "The Hague" en de
+ *  slug is dus `nl/the-hague`, niet `nl/den-haag`; Almere heet er "Almere Stad". Dat is
+ *  exact de val die de Franse campagne vier sleutels kostte (Dunkirk voor Duinkerken, Évry
+ *  voor Évry-Courcouronnes) en die alleen aan het licht komt door de tabel tegen de ECHTE
+ *  sitemap-slugs te leggen. `localizedCity()` geeft op de pagina netjes "Den Haag" terug —
+ *  het is alleen de SLEUTEL die Engels is. */
+export const NL_STEDEN: Readonly<Record<string, NlStadFeiten>> = {
+  // ── Zuid-Holland ─────────────────────────────────────────────────────────────────────────
+  "nl/rotterdam": { eigen2: "Een groot deel van de stad ligt onder NAP, zodat zware zomerbuien er sneller op straat blijven staan dan ze wegzakken", eigen: "Haven en rivier samen houden de stad in de winter een graad of twee boven het Brabantse binnenland", prov: "Zuid-Holland", streek: "rivierengebied", water: "de Nieuwe Maas",
+    ligging: "aan de Nieuwe Maas, een kleine dertig kilometer landinwaarts van de Noordzee" },
+  "nl/the-hague": { eigen2: "Achter de duinen loopt de temperatuur in de zomer hoger op dan op het strand, en dat verschil groeit naarmate de middag vordert", eigen: "De duinenrij vangt de eerste klap van elke westerstorm op, en het verschil in windkracht tussen Scheveningen en het centrum is op een en dezelfde dag te voelen", prov: "Zuid-Holland", streek: "kust", water: "de Noordzee",
+    ligging: "achter de duinenrij, met Scheveningen als badplaats aan open zee" },
+  "nl/leiden": { eigen2: "Het veen onder de stad houdt vocht vast, en bij windstil herfstweer trekt de mist er pas laat op", eigen: "Tussen de stad en de branding ligt niet meer dan een smalle strook duin, en dat is in het voorjaar te merken aan hoe laat de warmte doorzet", prov: "Zuid-Holland", streek: "polder", water: "de Oude Rijn",
+    ligging: "waar de Oude Rijn het veenweidegebied in loopt, achter de duinen van Katwijk" },
+  "nl/dordrecht": { eigen2: "Bij een combinatie van hoge rivierafvoer en opgestuwd zeewater lopen de waterstanden hier sneller op dan stroomopwaarts", eigen: "Water aan drie zijden betekent dat de wind er nergens wordt afgeremd en dat de ochtendmist er langer blijft hangen dan een paar kilometer verderop", prov: "Zuid-Holland", streek: "rivierengebied", water: "de Oude Maas",
+    ligging: "op een eiland tussen Oude Maas, Beneden-Merwede en Dordtse Kil" },
+  "nl/zoetermeer": { eigen2: "Zonder enige beschutting tussen de wijken en de kust staat de wind er vrijwel altijd uit het zuidwesten", eigen: "De stad is op drooggelegde veengrond gebouwd, en juist daar slaat de nachtvorst aan de grond het eerst toe", prov: "Zuid-Holland", streek: "polder",
+    ligging: "in het veenweidegebied tussen Den Haag en Gouda, grotendeels onder NAP" },
+  "nl/delft": { eigen2: "De grachten en de lage ligging maken dat de koudste nachten er minder diep gaan dan in het open polderland erachter", eigen: "De lage ligging tussen twee steden maakt dat de wind er al stadswarmte meebrengt voordat hij de stad zelf bereikt", prov: "Zuid-Holland", streek: "polder", water: "de Schie",
+    ligging: "aan de Schie, in de lage strook tussen Den Haag en Rotterdam" },
+  "nl/schiedam": { eigen2: "De bebouwing langs de rivier houdt warmte vast, zodat de nachten er zachter zijn dan een paar kilometer noordelijker", eigen: "Zo dicht bij de rivier blijft de vorst korter liggen dan in de polders een paar kilometer noordelijker", prov: "Zuid-Holland", streek: "rivierengebied", water: "de Nieuwe Maas",
+    ligging: "aan de Nieuwe Maas, pal ten westen van de Rotterdamse haven" },
+  "nl/spijkenisse": { eigen2: "Zo dicht bij de monding is zout in de wind geen uitzondering, en bij storm slaat het tot ver landinwaarts neer", eigen: "Het eiland ligt open naar het westen, zodat elke zeewind er ongebroken aankomt", prov: "Zuid-Holland", streek: "polder", water: "de Oude Maas",
+    ligging: "op Voorne-Putten, aan de Oude Maas tegenover de Botlek" },
+  "nl/vlaardingen": { eigen2: "De zeelucht bereikt de stad vrijwel onvermengd, en dat houdt de zomerse maxima er lager dan in het Rotterdamse centrum", eigen: "De trechter van de Nieuwe Waterweg versterkt de westenwind, en bij storm loopt de windkracht er hoger op dan landinwaarts", prov: "Zuid-Holland", streek: "rivierengebied", water: "de Nieuwe Maas",
+    ligging: "aan de Nieuwe Maas, waar de rivier overgaat in de Nieuwe Waterweg" },
+  "nl/gouda": { eigen2: "De bodem klinkt hier al eeuwen in, en op de laagste plekken staat het grondwater vlak onder de straat", eigen: "Het veen eromheen houdt water vast, wat de stad tot een van de mistigste plekken van de Randstad maakt", prov: "Zuid-Holland", streek: "polder", water: "de Hollandse IJssel",
+    ligging: "waar de Gouwe in de Hollandse IJssel uitkomt, midden in het Groene Hart" },
+  "nl/alphen-aan-den-rijn": { eigen2: "De rivier voert water af uit een stroomgebied dat tot over de grens reikt, zodat regen van dagen geleden hier pas merkbaar wordt", eigen: "Midden in het veenweidegebied is er niets dat de wind breekt en evenmin iets dat de mist verdrijft", prov: "Zuid-Holland", streek: "polder", water: "de Oude Rijn",
+    ligging: "aan de Oude Rijn, in het hart van het Groene Hart" },
+  "nl/capelle-aan-den-ijssel": { eigen2: "Het water wordt hier door gemalen op peil gehouden, en na een lange regenperiode is dat aan de sloten te zien", eigen: "Zo diep onder NAP is het grondwater nooit ver weg, en dat houdt de lucht boven de wijken vochtig", prov: "Zuid-Holland", streek: "polder", water: "de Hollandse IJssel",
+    ligging: "aan de Hollandse IJssel, op een van de laagste punten van het land" },
+
+  // ── Noord-Holland ────────────────────────────────────────────────────────────────────────
+  "nl/amsterdam": { eigen2: "Een deel van de regen die boven de Noordzee ontstaat, valt pas boven de stad, omdat buien boven land eerder uitzakken", eigen: "Het stedelijk warmte-eiland houdt de binnenstad 's nachts merkbaar warmer dan de polders eromheen, en in een hittegolf scheelt dat enkele graden", prov: "Noord-Holland", streek: "polder", water: "het IJ",
+    ligging: "aan het IJ, tussen het Noordzeekanaal en de veenweiden van Waterland" },
+  "nl/haarlem": { eigen2: "Het Spaarne en de plassen eromheen voeden de ochtendmist die in het najaar vaker over de stad trekt dan over de duinen", eigen: "De binnenduinrand breekt de zeewind net genoeg om de stad in de zomer warmer te laten worden dan het strand op acht kilometer afstand", prov: "Noord-Holland", streek: "kust", water: "het Spaarne",
+    ligging: "tussen de binnenduinrand en het Spaarne, op een paar kilometer van zee" },
+  "nl/zaanstad": { eigen2: "Het veenweidegebied houdt zoveel water vast dat de nachtvorst er aan de grond eerder optreedt dan op zand", eigen: "Het open veenweidelandschap laat de wind ongehinderd door, en dat is de reden dat hier ooit zoveel molens stonden", prov: "Noord-Holland", streek: "polder", water: "de Zaan",
+    ligging: "langs de Zaan, in het veenweidegebied ten noorden van het IJ" },
+  "nl/zaandam": { eigen2: "De bedrijvigheid langs het water geeft de stad een eigen warmte-eiland, klein maar in heldere nachten meetbaar", eigen: "Zo dicht bij het IJ koelt de nacht minder ver af dan in de polders noordelijker", prov: "Noord-Holland", streek: "polder", water: "de Zaan",
+    ligging: "aan de monding van de Zaan, recht tegenover het IJ" },
+  "nl/hoofddorp": { eigen2: "De polder vangt water uit een wijde omgeving op, en bij langdurige regen is de afvoer er de beperkende factor", eigen: "Een polderbodem zonder enige beschutting levert de laagste nachttemperaturen van de Randstad op", prov: "Noord-Holland", streek: "polder",
+    ligging: "midden in de Haarlemmermeerpolder, ruim vier meter onder NAP" },
+  "nl/hilversum": { eigen2: "Onder de bossen op het zand blijft de vorst in het voorjaar langer hangen dan in de open weide ernaast", eigen: "Het droge zand van het Gooi warmt in de zomer snel op, en in heldere nachten valt de temperatuur er verder terug dan in de stad", prov: "Noord-Holland", streek: "zandgrond",
+    ligging: "op het Gooise zand, tussen de heide en de Vechtplassen" },
+  "nl/purmerend": { eigen2: "Over het open water van de droogmakerijen komt de wind ongeremd aan, en in de winter voelt dat kouder dan de meter aangeeft", eigen: "Tussen twee droogmakerijen staat niets in de weg van de noordenwind die over het Markermeer binnenkomt", prov: "Noord-Holland", streek: "polder",
+    ligging: "tussen de Beemster en de Purmer, twee droogmakerijen onder NAP" },
+  // De eerste versie luidde "in de Amstelveense polders, tussen de Amstel en het Amsterdamse
+  // Bos", en de bewaker ving haar: een plaats die met haar eigen naam wordt gesitueerd, zegt
+  // niets. Dezelfde regel die aan Duitse kant `maintal` ving ("das Maintal ist die Achse").
+  // De rivier bij naam noemen mag wél — Amstelveen is ernaar genoemd, niet andersom.
+  "nl/amstelveen": { eigen2: "De plassen en het bos eromheen dempen de zomerse hitte merkbaar ten opzichte van de binnenstad", eigen: "Het veen onder de wijken houdt vocht vast, en bij windstil weer hangt de mist er tot ver in de ochtend", prov: "Noord-Holland", streek: "polder", water: "de Amstel",
+    ligging: "op het veen tussen de Amstel en het Amsterdamse Bos, ten zuiden van de hoofdstad" },
+  "nl/alkmaar": { eigen2: "De droogmakerijen eromheen liggen enkele meters lager dan de stad zelf, en daar slaat de nachtvorst het eerst toe", eigen: "De duinen in het westen houden de zoute wind tegen, maar niet de buien die erachter de kop van Noord-Holland binnentrekken", prov: "Noord-Holland", streek: "polder",
+    ligging: "aan de rand van de Noord-Hollandse droogmakerijen, met de duinen van Bergen in het westen" },
+  "nl/hoorn": { eigen2: "Een harde westenwind stuwt het water van het meer tegen de stadskant op, en dat is aan de kades te zien", eigen: "Het water van het Markermeer loopt op de lucht achter, en daarom begint het voorjaar hier later dan tien kilometer landinwaarts", prov: "Noord-Holland", streek: "zeeklei", water: "het Markermeer",
+    ligging: "aan het Markermeer, op de West-Friese zeeklei" },
+  "nl/den-helder": { eigen2: "Omdat de zee de winter zacht houdt, komt sneeuw hier zelden tot liggen, ook als het landinwaarts wit is", eigen: "Met zee aan twee zijden is dit de winderigste stad van het land, en vorst houdt er zelden langer dan een dag aan", prov: "Noord-Holland", streek: "wadden", water: "de Noordzee",
+    ligging: "op de kop van Noord-Holland, met Noordzee en Waddenzee aan weerszijden" },
+
+  // ── Utrecht ──────────────────────────────────────────────────────────────────────────────
+  // "met de Utrechtse Heuvelrug in de rug" was de eerste versie, en de bewaker ving haar om
+  // dezelfde reden als bij Amstelveen. Hier is het een grensgeval — de Heuvelrug is een echte
+  // landvorm van vijftig kilometer en niet "de heuvel van Utrecht" — maar de zin leest toch
+  // rond. "de Heuvelrug" zonder het bijvoeglijk naamwoord is gewoon Nederlands en zegt meer.
+  "nl/utrecht": { eigen2: "De stad ligt ver genoeg van zee om zomerse onweersbuien tot volle ontwikkeling te laten komen", eigen: "De stad ligt op de grens van twee bodems, en dat is aan de mist te merken: in het veen ten westen hangt zij vaker dan op het zand ten oosten", prov: "Utrecht", streek: "rivierengebied", water: "de Vecht",
+    ligging: "waar de Kromme Rijn zich splitst, met de hoge zandrug van de Heuvelrug in de rug" },
+  "nl/amersfoort": { eigen2: "De rivier is klein en het stroomgebied ondiep, zodat een hevige bui hier binnen uren in de waterstand zichtbaar wordt", eigen: "Aan de voet van de heuvelrug stroomt de koude lucht 's nachts van de hoogte naar beneden en blijft in de laagte liggen", prov: "Utrecht", streek: "zandgrond", water: "de Eem",
+    ligging: "aan de voet van de Utrechtse Heuvelrug, waar de Eem begint" },
+  "nl/nieuwegein": { eigen2: "Het kanaal en de rivier houden de lucht vochtig, en in de herfst hangt de mist er boven het water het langst", eigen: "Het open rivierenland laat de westenwind ongebroken door tot aan de stadsrand", prov: "Utrecht", streek: "polder",
+    ligging: "aan het Amsterdam-Rijnkanaal, waar de Lek het rivierenland begrenst" },
+  "nl/veenendaal": { eigen2: "De bodem is oud veen en houdt water vast, waardoor de grond er na een natte winter traag opdroogt", eigen: "De vallei tussen twee zandruggen werkt als een trechter, en de wind staat er vaker uit het zuidwesten dan de omgeving doet vermoeden", prov: "Utrecht", streek: "zandgrond",
+    ligging: "in de Gelderse Vallei, ingeklemd tussen de Heuvelrug en de Veluwe" },
+  "nl/zeist": { eigen2: "Het water zakt hier zo snel weg dat een droge zomer in het bos eerder te zien is dan op klei", eigen: "Het bos op de zandrug dempt de wind maar niet de vorst: op doorlatend zand koelt de nacht sneller af dan op klei", prov: "Utrecht", streek: "zandgrond",
+    ligging: "op de Utrechtse Heuvelrug, op doorlatend zand onder oud bos" },
+
+  // ── Noord-Brabant ────────────────────────────────────────────────────────────────────────
+  "nl/eindhoven": { eigen2: "De twee beken die de stad doorkruisen reageren snel op hevige regen, en dat merkt de lage stadskant het eerst", eigen: "Het Brabantse zand laat zomerse onweersbuien eerder tot ontwikkeling komen dan de koelere kuststrook", prov: "Noord-Brabant", streek: "zandgrond",
+    ligging: "op het Brabantse dekzand, waar de Dommel en de Gender samenkomen" },
+  "nl/tilburg": { eigen2: "Het kanaal langs de stad bevriest in strenge winters eerder dan de rivieren, omdat er nauwelijks stroming staat", eigen: "Op de zandrug tussen twee beken is de nachtvorst in het voorjaar hardnekkiger dan twintig kilometer westelijker", prov: "Noord-Brabant", streek: "zandgrond",
+    ligging: "op de zandrug tussen de Leij en het Wilhelminakanaal" },
+  "nl/breda": { eigen2: "De zeewind bereikt de stad nog net, en in de zomer breekt die de hitte een halve middag eerder dan verder landinwaarts", eigen: "De stad ligt op de naad van zand en klei, en de mist uit het westen stopt er vaak precies", prov: "Noord-Brabant", streek: "zandgrond",
+    ligging: "waar de Mark en de Aa of Weerijs samenvloeien, op de overgang van zand naar klei" },
+  "nl/s-hertogenbosch": { eigen2: "De stad ligt zo laag dat zij eeuwenlang bij hoog water bewust onder liet lopen, en het water staat er nog steeds dicht onder het maaiveld", eigen: "Drie waterlopen komen hier samen, en dat maakt de stad tot een van de mistigste van het zuiden", prov: "Noord-Brabant", streek: "rivierengebied",
+    ligging: "waar de Dommel en de Aa samen de Dieze vormen, in de lage Maaskant" },
+  "nl/roosendaal": { eigen2: "Op de overgang van zand naar klei droogt de bodem ongelijk op, en dat is na een droge week aan de akkers te zien", eigen: "Van hier is de Zeeuwse zeearm zo dichtbij dat de zeewind in de zomer de middag merkbaar terugkoelt", prov: "Noord-Brabant", streek: "zandgrond",
+    ligging: "op de overgang van het Brabantse zand naar de Zeeuwse klei" },
+  "nl/oss": { eigen2: "De uiterwaarden ten noorden van de stad lopen bij hoogwater onder, en dat houdt de lucht er weken vochtig", eigen: "Tussen de natte Maaskant en de droge zandrug verschilt de nachtvorst binnen de gemeente over een paar kilometer", prov: "Noord-Brabant", streek: "rivierengebied",
+    ligging: "tussen de natte Maaskant en de hogere Brabantse zandrug" },
+  "nl/helmond": { eigen2: "Het kanaal door de stad staat bijna stil, en bij windstil weer hangt de mist er boven het water tot in de ochtend", eigen: "De Peel in het oosten is een van de koudste plekken van het land, en die kou bereikt de stad bij oostenwind als eerste", prov: "Noord-Brabant", streek: "zandgrond",
+    ligging: "aan de Zuid-Willemsvaart, op het zand langs de Peelrand" },
+  "nl/bergen-op-zoom": { eigen2: "Het zoute water van de zeearm ligt zo dichtbij dat de vorst er korter aanhoudt dan op het Brabantse zand erachter", eigen: "De steilrand van de Brabantse Wal valt hier zo abrupt af dat wind en zicht boven en onder de rand verschillen", prov: "Noord-Brabant", streek: "zeeklei",
+    ligging: "op de Brabantse Wal, waar het zand steil afvalt naar de Oosterschelde" },
+  "nl/oosterhout": { eigen2: "Het water van de Biesbosch ten noorden houdt de lucht vochtig terwijl de zandrug zelf snel opdroogt", eigen: "De zandrug ligt hoog genoeg om droog te blijven terwijl de Biesbosch ten noorden ervan het water vasthoudt", prov: "Noord-Brabant", streek: "zandgrond",
+    ligging: "op de zandrug tussen Breda en de wateren van de Biesbosch" },
+
+  // ── Gelderland ───────────────────────────────────────────────────────────────────────────
+  "nl/nijmegen": { eigen2: "Bij hoogwater verbreedt de rivier zich hier in de nevengeul, en de vochtige lucht boven dat water bereikt de benedenstad het eerst", eigen: "De stuwwal maakt dit de hoogste grote stad van het rivierenland, en de zuidhelling vangt in de zomer meer zon dan het omliggende land", prov: "Gelderland", streek: "rivierengebied", water: "de Waal",
+    ligging: "op de stuwwal boven de Waal, het hoogste punt van het rivierenland" },
+  "nl/arnhem": { eigen2: "Het bos op de stuwwal houdt water vast en geeft het traag af, zodat de beken er ook in een droge zomer blijven lopen", eigen: "Het hoogteverschil tussen de Veluwezoom en de rivier bedraagt enkele tientallen meters, en dat is genoeg voor een eigen temperatuurverschil per wijk", prov: "Gelderland", streek: "zandgrond", water: "de Nederrijn",
+    ligging: "waar de Veluwezoom steil afloopt naar de Nederrijn" },
+  "nl/apeldoorn": { eigen2: "De sprengen die van de Veluwe komen, voeren grondwater aan dat het hele jaar vrijwel dezelfde temperatuur houdt", eigen: "Het doorlatende zand van de Veluwe voert regen snel af, zodat droogte er eerder begint dan elders", prov: "Gelderland", streek: "zandgrond",
+    ligging: "tegen de oostflank van de Veluwe, op doorlatend zand met sprengen" },
+  "nl/ede": { eigen2: "De heide ten westen van de stad warmt overdag sterker op dan het omliggende bos, en daarboven ontstaan de eerste stapelwolken", eigen: "Het stuifzand aan de Veluwerand houdt geen water vast, en na een droge week is dat aan de begroeiing te zien", prov: "Gelderland", streek: "zandgrond",
+    ligging: "tegen de zuidwestflank van de Veluwe, op droog stuifzand" },
+
+  // ── Overijssel ───────────────────────────────────────────────────────────────────────────
+  "nl/enschede": { eigen2: "Bij oostenwind komt de drogere lucht van het Duitse achterland als eerste binnen, en dan loopt de temperatuur hier verder uit", eigen: "Twente ligt hoger en verder van zee dan de rest van het land, en dat levert de grootste jaarlijkse temperatuurschommeling op", prov: "Overijssel", streek: "zandgrond",
+    ligging: "op de Twentse stuwwal, een handvol kilometers van de Duitse grens" },
+  "nl/zwolle": { eigen2: "Water uit een groot stroomgebied passeert de stad, zodat de waterstand er pas dagen na de regen zijn hoogste punt bereikt", eigen: "Waar drie waterlopen samenkomen blijft de lucht vochtig, en de mist trekt er later op dan op het Sallandse zand", prov: "Overijssel", streek: "rivierengebied", water: "het Zwarte Water",
+    ligging: "waar het Zwarte Water de IJssel naar het Zwarte Meer voert" },
+  "nl/deventer": { eigen2: "De rivier bevriest zelden, maar de uiterwaarden eromheen wel, en daar blijft het ijs het langst liggen", eigen: "De uiterwaarden langs de rivier voeden de ochtendmist die de stad vaker bereikt dan de hoger gelegen dorpen erachter", prov: "Overijssel", streek: "rivierengebied", water: "de IJssel",
+    ligging: "aan de IJssel, waar de Sallandse dekzandrug op de uiterwaarden stuit" },
+  "nl/hengelo": { eigen2: "De kanalen rond de stad liggen hoger dan het omliggende land, wat de afwatering bij hevige regen vertraagt", eigen: "Zo ver van zee valt de regen er vaker als onweersbui dan als langdurige motregen", prov: "Overijssel", streek: "zandgrond",
+    ligging: "in het Twentse dekzandlandschap, aan het Twentekanaal" },
+  "nl/almelo": { eigen2: "Het veen ten noorden van de stad houdt water vast, en na een natte winter blijft de grond er lang te drassig om te bewerken", eigen: "Op de overgang van hoog zand naar laag veen verschilt de nachtvorst over korte afstand sterk", prov: "Overijssel", streek: "zandgrond",
+    ligging: "waar het Twentse zand overgaat in het natte Vriezenveense laagland" },
+  "nl/hardenberg": { eigen2: "De rivier komt uit Duitsland en reageert traag, zodat een regenperiode daar hier pas na enkele dagen te zien is", eigen: "Het dal van de Vecht verzamelt koude lucht, en op heldere nachten is het er kouder dan op de zandruggen ernaast", prov: "Overijssel", streek: "zandgrond", water: "de Overijsselse Vecht",
+    ligging: "aan de Overijsselse Vecht, op het zand van het Vechtdal" },
+
+  // ── Limburg ──────────────────────────────────────────────────────────────────────────────
+  "nl/maastricht": { eigen2: "De rivier komt uit de Ardennen en zwelt snel aan: hevige regen daar staat hier binnen een dag in de waterstand", eigen: "Het dal ligt zo'n honderd meter lager dan de plateaus eromheen, en in de winter blijft de koude lucht er hangen terwijl het hoger al dooit", prov: "Limburg", streek: "heuvelland", water: "de Maas",
+    ligging: "in het Maasdal, ingeklemd tussen de hellingen van het heuvelland" },
+  "nl/venlo": { eigen2: "De zandbodem laat regen snel wegzakken, en in een droge zomer valt het grondwater er sneller terug dan in het westen", eigen: "De Maas vormt hier de grens, en bij oostenwind komt de drogere, continentale lucht van over de grens als eerste binnen", prov: "Limburg", streek: "rivierengebied", water: "de Maas",
+    ligging: "aan de Maas op de Duitse grens, op Noord-Limburgs zand" },
+  "nl/heerlen": { eigen2: "Het water loopt hier over de hellingen af in plaats van weg te zakken, zodat een hevige bui benedenstrooms snel overlast geeft", eigen: "Op ruim honderd meter hoogte valt er meer neerslag dan elders in het land en blijft sneeuw er dagen langer liggen", prov: "Limburg", streek: "heuvelland",
+    ligging: "op het Zuid-Limburgse plateau, ruim honderd meter boven NAP" },
+
+  // ── Flevoland ────────────────────────────────────────────────────────────────────────────
+  "nl/almere-stad": { eigen2: "Het meer aan de westkant houdt de stad in het voorjaar koeler en in het najaar langer zacht dan het binnenland", eigen: "De bodem is pas een halve eeuw droog, en die jonge, natte klei koelt 's nachts sneller af dan oudere grond", prov: "Flevoland", streek: "polder", water: "het IJmeer",
+    ligging: "in Zuidelijk Flevoland, op een bodem die tot 1968 onder water stond" },
+  "nl/lelystad": { eigen2: "Het land ligt lager dan het water ernaast, en de hele waterhuishouding draait er op gemalen", eigen: "Vijf meter onder NAP en met het meer aan de westkant: de wind komt hier over water aan en wordt nergens afgeremd", prov: "Flevoland", streek: "polder", water: "het Markermeer",
+    ligging: "in Oostelijk Flevoland, vijf meter onder NAP aan het Markermeer" },
+
+  // ── Groningen · Friesland · Drenthe ───────────────────────────────────────────────────────
+  "nl/groningen": { eigen2: "De zeeklei houdt regenwater aan de oppervlakte vast, zodat de grond er na een natte week langer drassig blijft dan op het Drentse zand", eigen: "Tussen de stad en de Waddenzee ligt niets dat de wind breekt, en bij noordenwind is dat onmiddellijk merkbaar", prov: "Groningen", streek: "zeeklei",
+    ligging: "op het uiteinde van de Hondsrug, waar het Drentse zand in noordelijke zeeklei overgaat" },
+  "nl/leeuwarden": { eigen2: "Het water in de Friese meren en vaarten loopt op de lucht achter, en dat houdt de eerste vorst van het jaar nog even weg", eigen: "De zeeklei houdt warmte langer vast dan zand, zodat de nachtvorst er later begint dan in Drenthe", prov: "Friesland", streek: "zeeklei",
+    ligging: "op een oude terp in het Friese kleigebied, niet ver van de Waddenzee" },
+  "nl/assen": { eigen2: "De beekdalen rond de stad liggen enkele meters lager dan het omliggende zand, en daar verzamelt zich op heldere nachten de koudste lucht", eigen: "Op het Drentse zand valt de temperatuur in heldere nachten verder terug dan waar ook in het westen van het land", prov: "Drenthe", streek: "zandgrond",
+    ligging: "op de Drentse zandgrond, aan de rand van het beekdal van de Drentsche Aa" },
+  "nl/emmen": { eigen2: "Het afgegraven veen liet een vlak, open landschap achter waarin de wind nergens wordt gebroken", eigen: "De veenkoloniale bodem rond de stad is donker en droog, en daarop loopt de nachtvorst in het voorjaar het langst door", prov: "Drenthe", streek: "zandgrond",
+    ligging: "op de Hondsrug, tegen de Drentse veenkoloniën aan" },
+};
+
+/** Hoe een streek in lopende tekst heet, met lidwoord. Gebruikt als "{city} hoort bij
+ *  {streek}" — dus altijd een zelfstandignaamwoordgroep, nooit een bijvoeglijk naamwoord. */
+export const STREEK_NAAM: Readonly<Record<Streek, string>> = {
+  kust: "de open kuststrook",
+  wadden: "het Waddengebied",
+  zeeklei: "het open zeekleilandschap",
+  polder: "het laaggelegen polder- en veenweidegebied",
+  rivierengebied: "het rivierengebied",
+  zandgrond: "de hogere zandgronden",
+  heuvelland: "het Limburgse heuvelland",
+};
+
+/** Wat die streek met het weer DOET. Een VOLLEDIGE HOOFDZIN met hoofdletter en zonder punt —
+ *  het sjabloon zet de punt.
+ *
+ *  WAAROM EEN HOOFDZIN EN GEEN BIJZIN, en dit is de enige echte grammaticaval van deze laag:
+ *  het Nederlands zet in een bijzin de persoonsvorm ACHTERAAN. "waar de zee de uitersten
+ *  afvlakt" is goed, maar dezelfde woorden achter een punt zijn fout. Een veld dat op beide
+ *  plekken moet passen, past op geen van beide. De Duitse laag liep hier tegenaan met
+ *  "weil {zweitens}" → "weil in der Flussniederung hält sich der Nebel": een afgeronde
+ *  hoofdzin kan zijn werkwoord niet meer naar achteren schuiven.
+ *
+ *  Keuze: het veld is ALTIJD een hoofdzin en staat in ELK sjabloon als zelfstandige zin.
+ *  Daarmee is de woordvolgorde één keer goed in plaats van achttien keer bijna goed. */
+export const STREEK_MECHANIEK: Readonly<Record<Streek, string>> = {
+  kust:
+    "De zee vlakt de uitersten af: vorst is er zeldzaam en kort, maar de wind staat er bijna altijd op",
+  wadden:
+    "Het water loopt een maand op het land achter, zodat het voorjaar hier laat begint en de herfst er lang zacht blijft",
+  zeeklei:
+    "Over dat open land heeft de wind vrij spel, en een bui drijft er vaak sneller over dan hij uitregent",
+  polder:
+    "De grond ligt laag en nat, en na een heldere nacht hangt de mist er terwijl het zicht een paar kilometer verderop vrij is",
+  rivierengebied:
+    "Het water in de uiterwaarden houdt de lucht vochtig, wat de ochtendmist voedt en een zomeravond lang zwoel maakt",
+  zandgrond:
+    "Droge zandbodem warmt overdag snel op en koelt 's nachts even snel af, zodat dag en nacht hier verder uit elkaar liggen dan aan zee",
+  heuvelland:
+    "Het hoogteverschil telt mee: boven op het plateau valt meer neerslag dan in het dal, en sneeuw blijft er langer liggen",
+};
+
+/** De tweede formulering van dezelfde mechaniek. Twee tabellen, en de afwisseling hangt aan de
+ *  RANG VAN DE WEERGAVE, niet aan een hash.
+ *
+ *  Reden, gemeten in de Franse laag: dezelfde plaats verschijnt op negentien weergaven, en
+ *  Straatsburg sloot met een hash nog altijd vier van de vijf alinea's af met dezelfde zin van
+ *  honderdvijftig tekens. Bij de rang liggen twee naburige weergaven gegarandeerd op twee
+ *  verschillende tabellen, en de plaats bepaalt alleen nog welke van de twee vooropgaat. */
+export const STREEK_MECHANIEK_2: Readonly<Record<Streek, string>> = {
+  kust:
+    "De zeewind zet in de zomer pas in de loop van de middag door en duwt de temperatuur dan een paar graden terug",
+  wadden:
+    "Niets breekt hier de wind, en de windkracht valt er structureel een tot twee Beaufort hoger uit dan landinwaarts",
+  zeeklei:
+    "Een windstille dag is hier de uitzondering, en dat bepaalt het gevoel bij elke temperatuur die op de meter staat",
+  polder:
+    "Nachtvorst treedt aan de grond eerder op dan de thermometer op anderhalve meter hoogte laat zien",
+  rivierengebied:
+    "Een lange regenperiode stroomopwaarts is hier pas dagen later aan de waterstand af te lezen",
+  zandgrond:
+    "De nachtvorst gaat in het voorjaar weken langer door dan aan zee, wat voor de fruit- en akkerbouw het hele verschil maakt",
+  heuvelland:
+    "Een zuidwestelijke stroming duwt de lucht tegen de helling omhoog, en dat maakt de buien er zwaarder dan op het vlakke land",
+};
+
+export interface NlPlaatsRef {
+  countryCode?: string;
+  name: string;
+  slug?: string;
+  /** Een verborgen naamgenoot in hetzelfde land mag NOOIT de fiche van de hoofdplaats erven —
+   *  dezelfde regel als city-desc-overrides, en om dezelfde reden: Bergen (NH), Beek, Rijswijk
+   *  en Oosterhout bestaan meermaals in Nederland en delen hun slug. */
+  shadowed?: boolean;
+}
+
+/** De sleutel `nl/<slug>` van een plaats, in de volgorde waarin gezocht moet worden: eerst de
+ *  canonieke slug uit de database, dan slugify(naam) voor plaatsen die ter plekke zijn
+ *  gegeocodeerd. Hier opnieuw geschreven in plaats van uit city-desc-overrides geïmporteerd:
+ *  die module sleept 22 MB aan portretten mee, en daar is niets van nodig om een sleutel te
+ *  lezen. */
+function nlSleutels(name: string, slug?: string): string[] {
+  const keys: string[] = [];
+  if (slug) keys.push(`nl/${slug.toLowerCase()}`);
+  const bySlugify = `nl/${slugify(name)}`;
+  if (!keys.includes(bySlugify)) keys.push(bySlugify);
+  return keys;
+}
+
+/** De Nederlandse fiche van een plaats, of undefined. Antwoordt ALLEEN voor Nederland; de
+ *  taalpoort staat bij de aanroeper, want alleen die weet in welke taal de pagina rendert. */
+export function nlStadFeiten(place: NlPlaatsRef): NlStadFeiten | undefined {
+  if (place.shadowed) return undefined;
+  const cc = place.countryCode;
+  if (!cc || !NL_CC.has(cc.toUpperCase())) return undefined;
+  for (const key of nlSleutels(place.name, place.slug)) {
+    const row = NL_STEDEN[key];
+    if (row) return row;
+  }
+  return undefined;
+}
+
+/** Waar als deze pagina de Nederlandse laag mag lezen: de taal IS Nederlands en de plaats ligt
+ *  in Nederland. Allebei, nooit één van beide — dat is wat deze campagne binnen de opdracht
+ *  houdt die zij heeft gekregen. */
+export function isNlPagina(lang: string, countryCode?: string): boolean {
+  return lang === "nl" && !!countryCode && NL_CC.has(countryCode.toUpperCase());
+}
+
+/** Voor de bewaker: de sleutels zoals de RUNTIME ze kent. De bewaker vergelijkt dit aantal met
+ *  het aantal sleutels dat de BRONTEKST schrijft. Dat klinkt overbodig en is het niet: in de
+ *  Franse tabel stond vóór één dubbele punt een niet-afbrekende spatie ("fr/saint-leu" :),
+ *  TypeScript nam U+00A0 als witruimte, tsc liep door en alle 10.782 tests bleven groen — de
+ *  regel was alleen voor de GEREEDSCHAPPEN onzichtbaar geworden. */
+export const NL_STEDEN_KEYS: readonly string[] = Object.keys(NL_STEDEN);

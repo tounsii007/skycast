@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { deViewTitle } from "@/lib/seo/de-city-copy";
+import { nlViewTitle } from "@/lib/seo/nl-city-copy";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
@@ -51,7 +52,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // nur "Regenradar <Ort>" uebrig bleibt. Nur wo es wirklich ein Radar gibt - sonst gilt die
   // noradar-Vorlage, und ein Titel mit "Regen jetzt" waere dort eine Zusage ohne Deckung.
   const deTitle = hasRadar ? deViewTitle("rain", cityTitle, lang, city) : undefined;
-  const title = deTitle ?? nowcastTitle(lang, "metaTitle", hasRadar, { city: cityTitle });
+  // En de Nederlandse titel, onder exact dezelfde voorwaarde: hij heet "Buienradar {stad}",
+  // en dat is een belofte die alleen opgaat waar er werkelijk een radar is. `buienradar` is
+  // met 35 op Trends het grootste Nederlandse weerwoord dat er is, groter dan `weer morgen`,
+  // en het stond in 135 van de 199 aanvullijsten — de gedeelde sjabloon noemde het niet.
+  const nlTitle = hasRadar ? nlViewTitle("nowcast", cityTitle, lang, city) : undefined;
+  const title = deTitle ?? nlTitle ?? nowcastTitle(lang, "metaTitle", hasRadar, { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.
   const description = cityVerticalDescription("rain", lang, city, nowcastTitle(lang, "metaDesc", hasRadar, { city: cityLoc, country: countryLoc }));
