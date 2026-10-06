@@ -24,7 +24,7 @@ import { windowVariantDescription } from "@/lib/seo/city-vertical-meta";
 import { cityDescOverride } from "@/lib/seo/city-desc-overrides";
 import { deCityProfile, deCityTitle, deVariantTitle } from "@/lib/seo/de-city-copy";
 import { frCityCopy, frCityTitle } from "@/lib/seo/fr-city-copy";
-import { ptCityCopy, ptCityTitle } from "@/lib/seo/pt-city-copy";
+import { ptCityCopy, ptCityTitle, ptVariantTitle } from "@/lib/seo/pt-city-copy";
 import { composeMetaDesc, fitMetaDesc } from "@/lib/seo/meta-description";
 
 // Split a trailing time-variant (tomorrow/weekend/14-days/hourly) off the slug.
@@ -104,7 +104,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // «tempo hora a hora» vale 0 e ocupava-lhe o lugar, e «16 dias» nao aparece em nenhuma
     // SERP portuguesa — tempo.pt, otempo.pt e Ventusky titulam todos a 14 dias. Ver
     // lib/seo/pt-city-copy (ptCityTitle).
-    const ptTitle = variant ? undefined : ptCityTitle(label, lang, r.city);
+    const ptTitle = variant
+      ? ptVariantTitle(variant, label, lang, r.city)
+      : ptCityTitle(label, lang, r.city);
     const title = clampTitle(deTitle ?? frTitle ?? ptTitle ?? (vs ? vs.metaTitle[variant!](label) : t.metaTitle(label)));
     const description = variant
       ? windowVariantDescription(variant, lang, r.city, vs!.metaDesc[variant](cityLoc, country))
@@ -187,7 +189,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       : deCityTitle(cityLoc, lang, fb);
     // Uma localidade geocodificada nao e menos portuguesa do que a vizinha curada, e esta
     // linha e o cumprimento da promessa do comentario acima — do lado alemao ela ja existia.
-    const ptFbTitle = variant ? undefined : ptCityTitle(cityLoc, lang, fb);
+    const ptFbTitle = variant
+      ? ptVariantTitle(variant, cityLoc, lang, fb)
+      : ptCityTitle(cityLoc, lang, fb);
     const title = clampTitle(deFbTitle ?? ptFbTitle ?? (vs ? vs.metaTitle[variant!](cityLoc) : t.metaTitle(cityLoc)));
     // E a descricao recebe o mesmo tratamento que o titulo acaba de receber. Ate aqui este
     // ramo entregava a vorlage crua, igual para todas as cidades que por aqui passam, enquanto

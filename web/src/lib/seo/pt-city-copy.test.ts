@@ -58,6 +58,7 @@ import {
   ptCityFaq,
   ptCityTitle,
   ptGabarito,
+  ptVariantTitle,
   ptViewTitle,
 } from "./pt-city-copy";
 import { cityVerticalDescription } from "./city-vertical-meta";
@@ -468,6 +469,39 @@ describe("pt-city-copy: der Titel", () => {
     }
     expect(longos.length, `${longos.length} von ${CHAVES.length} ueber dem Deckel: ${longos.slice(0, 8).join(", ")}`)
       .toBeLessThan(CHAVES.length / 3);
+  });
+});
+
+describe("pt-city-copy: der Titel der Morgen-Variante", () => {
+  const PORTO = { countryCode: "PT", name: "Porto", slug: "porto" };
+
+  it("traegt das meistgesuchte Wort und verschmilzt die Praeposition", () => {
+    const t = ptVariantTitle("tomorrow", "Porto", "pt", PORTO)!;
+    expect(t).toContain("Tempo no Porto amanhã");
+    expect(t).not.toContain("Tempo em Porto");
+    // «hora a hora» BLEIBT hier, anders als im Haupttitel: solo misst Trends 0, aber als
+    // Zusatz zu «amanhã» steht es in den verwandten Suchen dieser SERP.
+    expect(t).toContain("hora a hora");
+  });
+
+  it("gilt nur fuer die Morgen-Variante, und nur portugiesisch in Portugal", () => {
+    for (const v of ["weekend", "14-days", "hourly", ""]) {
+      expect(ptVariantTitle(v, "Porto", "pt", PORTO), v).toBeUndefined();
+    }
+    for (const lang of ["en", "de", "fr", "es"]) {
+      expect(ptVariantTitle("tomorrow", "Porto", lang, PORTO)).toBeUndefined();
+    }
+    for (const cc of LUSOFONOS) {
+      expect(ptVariantTitle("tomorrow", "Braga", "pt", { countryCode: cc, name: "Braga", slug: "braga" }))
+        .toBeUndefined();
+    }
+  });
+
+  it("bleibt fuer JEDEN Ort der Tabelle unter dem Deckel", () => {
+    for (const chave of CHAVES) {
+      const t = ptVariantTitle("tomorrow", chave.slice(3), "pt", lugarDe(chave))!;
+      expect(titleWidth(t), `${chave}: ${titleWidth(t)}`).toBeLessThanOrEqual(TITLE_BODY_BUDGET);
+    }
   });
 });
 

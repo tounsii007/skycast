@@ -488,6 +488,43 @@ export function ptCityFaq(
   return faq;
 }
 
+/**
+ * O título da variante temporal de uma localidade portuguesa, ou undefined.
+ *
+ * SÓ «amanhã», e só porque é o caso em que a medição e a SERP dizem a mesma coisa. No Google
+ * Trends Portugal «tempo amanhã» vale 77,2 — mais do que todas as fórmulas de horizonte
+ * somadas — e esta é a página que responde exactamente a essa pergunta.
+ *
+ * O título comum é «{c}: tempo amanhã — Previsão hora a hora». Dois reparos, ambos medidos a
+ * 06.10.2026 na SERP de «tempo lisboa amanhã»:
+ *
+ *   • O nome entra NU atrás de dois pontos, portanto sem artigo. tempo.pt, que é o primeiro
+ *     resultado dessa pesquisa, titula «Tempo para Lisboa amanhã»; Meteox titula «Previsão do
+ *     tempo Lisboa - hoje e amanhã». Nenhum dos dois escreve «Porto:» — escrevem a frase.
+ *   • «Previsão» antes de «hora a hora» não acrescenta pesquisa nenhuma e ocupa espaço no
+ *     orçamento de 49 caracteres.
+ *
+ * «hora a hora» FICA, e isto é uma correcção à leitura isolada do Trends: medido solto, «tempo
+ * hora a hora» dá 0, mas nas pesquisas relacionadas desta SERP aparece «Tempo Lisboa amanhã
+ * hora a hora». Como modificador de «amanhã» o termo existe; como pesquisa autónoma, não. É
+ * por isso que ele saiu do título da página principal e permanece no desta.
+ *
+ * As outras três variantes — weekend, 14-days, hourly — ficam como estão: os títulos
+ * portugueses comuns já dizem «fim de semana», «a 14 dias» e «hora a hora», que é exactamente
+ * o que a SERP portuguesa escreve. Só se mexe no que está errado.
+ */
+export function ptVariantTitle(
+  variant: string,
+  label: string,
+  lang: string,
+  place: PtCidadeRef,
+): string | undefined {
+  if (variant !== "tomorrow") return undefined;
+  if (!ehPaginaPtPt(lang, place.countryCode)) return undefined;
+  const f = ptCidadeFactos(place);
+  return clampTitle(`Tempo ${comPrep("em", label, f?.art)} amanhã — hora a hora`);
+}
+
 /** As vistas cujo título português tem um defeito MEDIDO. Deliberadamente curta: os restantes
  *  títulos portugueses foram relidos a 06.10.2026 contra a SERP e estão certos. Só se mexe no
  *  que está errado. */

@@ -341,7 +341,7 @@ export const PT_CIDADES: Readonly<Record<string, PtCidadeFactos>> = {
   "pt/pombal": { distrito: "Leiria", clima: "atlantico-centro",
     enq: "na bacia do Arunca, entre o pinhal e a serra" },
   "pt/peniche": { distrito: "Leiria", clima: "atlantico-centro", agua: "mar", vento: "a nortada",
-    enq: "na península que avança mais para o Atlântico em todo o continente" },
+    enq: "na península que avança para o Atlântico em frente às Berlengas" },
 
   // ── Distrito de Santarém ─────────────────────────────────────────────────────────────────
   "pt/santarem": { distrito: "Santarém", clima: "mediterranico-interior",
@@ -405,7 +405,7 @@ export const PT_CIDADES: Readonly<Record<string, PtCidadeFactos>> = {
     posicao: "dá o nome ao distrito de Faro",
     enq: "na margem da ria Formosa, de frente para as ilhas-barreira" },
   "pt/olhao": { distrito: "Faro", clima: "algarvio", agua: "ria", vento: "o levante",
-    enq: "na ria Formosa, à volta da frota de pesca mais antiga do Algarve" },
+    enq: "na ria Formosa, à volta da maior frota de pesca do Algarve" },
   "pt/portimao": { distrito: "Faro", clima: "algarvio", agua: "mar",
     enq: "na foz do Arade, a poente da baía de Lagos" },
   "pt/lagos": { distrito: "Faro", clima: "algarvio", agua: "mar",
@@ -648,7 +648,7 @@ export const CLIMA_NOME: Readonly<Record<Clima, string>> = {
  *  subordinada em todos os gabaritos resolve os dois casos de uma vez, e o guarda exige-o. */
 export const CLIMA_MECANICA: Readonly<Record<Clima, string>> = {
   "atlantico-norte": "o Atlântico corta os extremos nos dois sentidos e a chuva do ano cabe quase toda no semestre de outubro a março",
-  "transmontano": "o mar fica longe demais para moderar o que quer que seja e a diferença entre a madrugada e a tarde é a maior do continente",
+  "transmontano": "o mar fica longe demais para moderar o que quer que seja e a diferença entre a madrugada e a tarde está entre as maiores do continente",
   "montanha": "cada cem metros de altitude valem mais do que uma semana de calendário e cai neve onde o litoral apenas tem chuva",
   "atlantico-centro": "a brisa do mar entra quase todas as tardes de verão e corta o pico de calor que o interior tem à mesma hora",
   "mediterranico-litoral": "o verão fica seco meses a fio e o calor depende menos do sol do que da direção de onde sopra o vento",
