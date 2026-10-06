@@ -336,8 +336,19 @@ describe("the English title of a US city page", () => {
  *
  * Some places have neither a station with normals in reach nor a NOAA weather box carrying
  * high/low rows — checked page by page, the Wikipedia articles for Hamilton OH, Celina TX,
- * Blaine MN and the rest simply have no box. They get a view paragraph without a month and no
- * FAQ at all: a gap, never a guess.
+ * Harrisonburg VA and the rest simply have no box. They get a view paragraph without a month and
+ * no FAQ at all: a gap, never a guess.
+ *
+ * The ratchet has now fallen once for a reason worth recording, because it was not about
+ * coverage at all. Several stations in the Meteostat bulk list carry a WRONG LONGITUDE — the
+ * degrees are right and the minutes are mangled, so Albany International arrives 54.6 km from
+ * where it is, Wilkes-Barre/Scranton 54.8 km, Moline 40.9 km, Hartsfield 30.4 km and
+ * Minneapolis-St Paul 13.6 km. The "nearest station" rule was measuring against those. The
+ * corpus was recomputed against hand-verified positions: 35 places had their measured distance
+ * change, NOT ONE changed its month, twelve gained a station inside the rule (Blaine, Shakopee,
+ * Minnetonka, Schenectady and the rest), and exactly one LOST it — Pittsfield, which had been
+ * flattered at 34.6 km and is really 56.3 km from Albany. Its July/January now rests on
+ * Pittsfield Municipal Airport's own normals, which say the same thing.
  *
  * The first nine were listed by name, which was right while there were nine. It stops being
  * right as the corpus descends the population ranking, because smaller towns carry a weather
@@ -346,7 +357,7 @@ describe("the English title of a US city page", () => {
  * ratchet allows goes red, and the failure prints every one of them. Same shape as
  * city-desc-rank-word.guard, and for the same reason.
  */
-const MONTHLESS_CEILING = 31;
+const MONTHLESS_CEILING = 25;
 
 describe("the evergreen US city FAQ", () => {
   const us = (slug: string) => ({ countryCode: "US", name: title(slug), slug });
@@ -446,7 +457,7 @@ describe("US place facts", () => {
     // The list is empty and must stay empty: a profile and a facts entry that disagree about
     // which city they describe is the one failure mode this gate exists to catch.
     expect(uncovered, "a profiled US place with no facts").toEqual([]);
-    expect(facts.size, "the facts table shrank").toBeGreaterThanOrEqual(945);
+    expect(facts.size, "the facts table shrank").toBeGreaterThanOrEqual(995);
   });
 
   it("carries a real state, and only one of the fifty-one", () => {
