@@ -369,11 +369,38 @@ describe("the English title of a US city page", () => {
  * The first nine were listed by name, which was right while there were nine. It stops being
  * right as the corpus descends the population ranking, because smaller towns carry a weather
  * box far less often — a hundred names in a test file is a tolerance wearing a list's clothes.
- * So the count may FALL but never rise: a new batch that leaves more places monthless than the
- * ratchet allows goes red, and the failure prints every one of them. Same shape as
- * city-desc-rank-word.guard, and for the same reason.
+ * So a new batch that leaves more places monthless than the ratchet allows goes red, and the
+ * failure prints every one of them. Same shape as city-desc-rank-word.guard, and for the same
+ * reason.
+ *
+ * THE CEILING HAS NOW RISEN ONCE, 39 to 41, and the rule it was written with ("may fall but
+ * never rise") was the wrong rule. A ceiling that can only fall does not stop drift; past the
+ * point where every town that still carries a weather box has one, it only makes an honest gap
+ * expensive, and the cheap way out of an expensive gap is a plausible month. So the ceiling may
+ * rise — but only in a commit that NAMES each place added to it and the source that was looked
+ * for and not found. The two added here:
+ *   us/champlin   Minneapolis-St Paul at 36.8 km from a hand-verified position; no weather box
+ *                 for Champlin and none for Anoka across the river. The only other reading in
+ *                 reach is that same airport, and a box reporting the station the distance rule
+ *                 just rejected is not a second source.
+ *   us/dinuba     Fresno Air Terminal at 39.3 km; no box for Dinuba and none for Reedley 11 km
+ *                 away. Porterville and Tulare are already on this list for the same reason —
+ *                 the southern San Joaquin has one airport station and few weather boxes.
+ *
+ * The same pass found the opposite case and closed it. us/fuquay-varina was rejected at 35.2 km
+ * from Raleigh-Durham, 200 m outside the rule, and that airport is listed at exactly 35.9000 /
+ * -78.7667 while its published reference point is 35.8776 / -78.7875 — so the true distance is
+ * 32.6 km and the month was never out of reach. That is a SECOND fault class in the station
+ * list, milder than the mangled minutes and far more common: a position rounded to the nearest
+ * tenth of a degree, which can move a station up to about 7 km either way. scratchpad's
+ * borderline.py now measures the exposure: 110 places sit within 7 km of the 35 km threshold
+ * and 67 of them claim a month. That is not a list to correct one by one. It is the size of the
+ * filter's fuzziness, and the reason a month is defended by whether the places AROUND it agree
+ * (neighbour_months.py) and not by the distance that let it in. All nine Raleigh-Durham places
+ * were recomputed against the corrected position: every one kept the same station and the same
+ * July, and only the printed distance moved.
  */
-const MONTHLESS_CEILING = 39;
+const MONTHLESS_CEILING = 41;
 
 describe("the evergreen US city FAQ", () => {
   const us = (slug: string) => ({ countryCode: "US", name: title(slug), slug });
@@ -473,7 +500,7 @@ describe("US place facts", () => {
     // The list is empty and must stay empty: a profile and a facts entry that disagree about
     // which city they describe is the one failure mode this gate exists to catch.
     expect(uncovered, "a profiled US place with no facts").toEqual([]);
-    expect(facts.size, "the facts table shrank").toBeGreaterThanOrEqual(1645);
+    expect(facts.size, "the facts table shrank").toBeGreaterThanOrEqual(1695);
   });
 
   it("carries a real state, and only one of the fifty-one", () => {
