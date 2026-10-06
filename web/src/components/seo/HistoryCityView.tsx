@@ -28,6 +28,7 @@ import { ViewProse } from "@/components/seo/ViewProse";
 import { deCityCopy, deVerticalLead } from "@/lib/seo/de-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
+import { jaCityCopy } from "@/lib/seo/ja-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { itCityCopy, itViewTitle } from "@/lib/seo/it-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
@@ -129,6 +130,11 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
   // Y el párrafo español para los municipios españoles, con la misma puerta: lengua `es`
   // Y país ES. Fuera de ahí devuelve undefined y ViewProse lo descarta.
   const esContext = esCityCopy("history", lang, city);
+  // Japanischer Absatz, nur fuer japanische Orte auf der japanischen Fassung
+  // (lib/seo/ja-city-copy). Die gemeinsame Vorlage sagte 16日間 — ein Fenster, das in
+  // NULL von 132 gemessenen Autovervollstaendigungslisten vorkommt. undefined
+  // ueberall sonst, und ViewProse verwirft das.
+  const jaContext = jaCityCopy("history", lang, city);
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
   // The /weather leaf of the RESOLVED place, built ONCE: every crumb, breadcrumb link and sibling
   // path below rewrites this one string instead of calling cityPath() again — it cost 13.1 us a
@@ -306,7 +312,7 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
       <NearbyInView city={city} lang={lang} hrefFor={(c) => `${prefix}${cityPath(c).replace("/weather/", "/weather-history/")}`} />
       {/* Ortsabsatz direkt vor den Fragen – derselbe Platz wie auf den übrigen Ansichten
           (ViewProse, v1.26.11). Diese Seite trug als einzige Stadtansicht gar keinen. */}
-      <ViewProse paragraphs={[deContext, usContext, frContext, ptContext, capContext, nlContext, itContext, esContext]} />
+      <ViewProse paragraphs={[deContext, usContext, frContext, ptContext, capContext, nlContext, itContext, esContext, jaContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

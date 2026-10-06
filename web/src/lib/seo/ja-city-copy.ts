@@ -71,7 +71,16 @@
 // 「今日」, 「明日」, 「2週間予報」, die Präfektur), nicht aus formuliertem Fließtext. Die
 // Fließtext-Absätze je Ansicht sind ein eigener Schritt und gehen durch die Gegenlesung in zwei
 // Toren, die das Haus für Sprachbefunde verlangt.
-import { istSeiteJaJp, jaStadtFakten, praefekturLohnt, type JaStadtRef } from "./ja-city-facts";
+import { stableHash } from "./stable-hash";
+import { localizedCity } from "@/lib/place-i18n";
+import {
+  istSeiteJaJp,
+  jaStadtFakten,
+  praefekturLohnt,
+  landesteilLohnt,
+  type JaStadtFakten,
+  type JaStadtRef,
+} from "./ja-city-facts";
 
 /**
  * Der japanische Titel der Ortsseite eines japanischen Orts — oder `undefined`.
@@ -117,4 +126,312 @@ export function jaCityTitle(label: string, lang: string, place: JaStadtRef): str
     ? `${label}（${f.pref}）の天気`
     : `${label}の天気`;
   return `${kopf}——今日・明日・2週間予報`;
+}
+
+/** Die Ansichten, für die ein japanischer Absatz geschrieben ist.
+ *
+ * Die Namen folgen DeCityView (de-city-copy), damit an den Einhängestellen nichts zu übersetzen
+ * ist und beim Hinzufügen einer Ansicht nur eine Stelle zu lesen ist.
+ *
+ * `pollen` FEHLT, und das ist der einzige Unterschied zu den Schwesterschichten. Japan liegt
+ * außerhalb des CAMS-Europa-Gebiets, aus dem Open-Meteo seine Pollenwerte bezieht — die Domäne
+ * reicht 30–72 °N und 25 °W–45 °E, Japan liegt bei 130–146 °O (lib/pollen-region.ts). Jeder
+ * Wert ist dort null, die Seite ist für Japan `noindex`, und die japanische Navigation führt den
+ * Eintrag folgerichtig nicht: im Abruf von /ja/weather/japan/himeji steht 雨雲レーダー, aber
+ * kein 花粉. Ein Absatz über Pollenarten wäre dort die Beschreibung einer leeren Seite —
+ * und das ist etwas anderes als eine Seite, die nur nicht indexiert wird.
+ */
+export type JaCityView =
+  | "weather"
+  | "nowcast"
+  | "air"
+  | "uv"
+  | "climate"
+  | "history"
+  | "longrange"
+  | "besttime"
+  | "heat"
+  | "fire"
+  | "mountain"
+  | "solar"
+  | "wind"
+  | "farming"
+  | "soaring"
+  | "confidence"
+  | "flood"
+  | "outdoor";
+
+/** Drei Vorlagen je Ansicht. Welche gezogen wird, entscheidet ein Hash aus Slug UND
+ *  Ansichtsname — so eröffnet dieselbe Stadt auf zwei Ansichten verschieden, und zwei
+ *  Nachbarstädte auf derselben Ansicht meist auch. */
+export const JA_VORLAGEN: Readonly<Record<JaCityView, readonly [string, string, string]>> = {
+  weather: [
+    "{name}の天気は今日と明日の1時間ごとの推移から2週間先に続く日ごとの表までをひと続きに並べ、雨が降りそうな時間と気温の上がり下がり、風の強さをまとめて追えるようにしています。日の出と日の入りや昼の長さ・UV指数・US AQIも同じページで続けて確かめられます。",
+    "{name}{prefKlammer}で明日の天気を確かめるなら、まず48時間先までの1時間ごとの値を見て、それから2週間先まで続く日ごとの表に目を移すと、週末までの流れを無理なく追えます。数値はECMWF・ICON・GFS・GEMといった全球モデルをもとに{nameKurz}の座標に対して計算しています。",
+    "{prefIn}{name}の天気を2週間先まで日ごとに見渡せる表には、日付と空のようす・最低最高気温・降水確率・風速が一行ずつ並び、今日と明日については1時間ごとの動きも続けて読めます。予報がどれくらい確かかを示す指標も同じページの下に添えてあるので、見通しの幅まで一緒に読み取れます。",
+  ],
+  nowcast: [
+    "{name}の雨雲レーダーはこれから数時間のうちに雨が強まる時間と弱まる時間を1時間ごとの見通しとして並べ、傘を持って出るか、それとも少し待つかを決める手がかりになります。分単位の実況ではなく予報モデルが先の時間について計算した推移を並べたものです。",
+    "{name}{prefKlammer}の雨雲レーダーで雨の降り出しと降り終わりの時間の目安をこれから数時間先まで確かめておけば、洗濯物を取り込む時間も自転車で出かける時間も落ち着いて決められます。表示しているのは観測の実況そのものではなくモデルが計算した見通しなので、幅を持って読むのが安全です。",
+    "{chihoIn}{name}で雨雲レーダーを開くと、このあと数時間のうちの雨のゆくえを1時間ごとに追えるので、どの時間帯に降り始めてどの時間帯に上がるのか、そのおおよその並びが見えてきます。もとにしているのはOpen-Meteoの全球モデルから{nameKurz}の座標に対して計算した値です。",
+  ],
+  history: [
+    "{name}の過去の天気は、昨日の気温と降水から先週一週間ぶんの移り変わり、さらに去年や数年前の同じ日付の記録までを一つの流れとしてさかのぼって読めるようにまとめています。いずれも観測所一点の値ではなく{nameKurz}の座標に対して計算した値をそろえてあります。",
+    "{name}{prefKlammer}で昨日の天気を確かめたいときや、去年の同じ時期の気温と今年の気温を並べてみたいときのために、日ごとの記録を何年ぶんもさかのぼれるようにしてあります。先週一週間の推移も同じ並びでそのまま続いているのでここ数日だけを見たいときにも使えます。",
+    "{prefIn}{name}で今年がこれまでどれくらい暖かかったのか寒かったのかは、過去の天気の記録を数年前の同じ時期や去年と並べて見ると、数字のうえではっきりつかめるようになります。昨日と先週一週間の値も同じ表の続きに置いてあるため近いところから順にたどれます。",
+  ],
+  outdoor: [
+    "{name}のお出かけに向く日は、ハイキング・ランニング・サイクリング・キャンプ・バーベキューという五つの活動を0〜100で採点したアウトドア指数から見分けられます。点数のもとになっているのは日ごとの最高気温と最大風速と降水確率という三つの値です。時間ごとの値はこのページでは扱っていません。",
+    "{name}{prefKlammer}でどこへ出かけるかを先に決めてから服装はそのあとで考えたいという人のために、アウトドア指数はハイキングからバーベキューまでの五つに0〜100の点をそれぞれ付けています。今日の点数だけでなく七日先までの日ごとの帯も並ぶので週末まで見渡してから出かける先を選べます。",
+    "{chihoIn}{name}で今日どこへお出かけするかを選ぶなら、五つの活動それぞれに付いた0〜100の点数と、七日先まで続く日ごとの帯を同じ画面で見比べながら決められます。同じ日であっても活動によって点数の高さは変わるので五つを別々に並べて示しています。",
+  ],
+  longrange: [
+    "{name}の長期予報は、はじめの2週間あまりを日ごとの予報として並べ、そこから先の第3〜6週はERA5の平年値をもとにした見通しに切り替わります。その見通しは平年の姿を見せるものなので当たり外れを問うより季節の進み方をつかむのに向いています。",
+    "{name}{prefKlammer}の長期予報は今後6週間におよぶので、日ごとの予報が続くところと、そこから季節の平年に移るところを分けて見ておくと迷いません。切り替わったあとは第3〜6週について平年の気温と降水量の目安を週ごとの内訳としてたどれるようにしてあります。",
+    "{chihoIn}{name}の1か月予報としてこのページが示すのは、日ごとの数値がそろう最初の2週間あまりと、その先の第3〜6週に季節として通常どうなるかという二段構えです。後半は日ごとの予報ではなく気候値にもとづく見通しだと断ってあるので読み分けられます。",
+  ],
+  besttime: [
+    "{name}のベストシーズンは12か月分の平均気温と降水量、日照時間までを一つの表に収め、暑さが和らぐ月や雨の少ない月を旅の目的に合わせて自分で選べるようにしています。月ごとの数値はそのまま載せてあるのでなぜその月が向くのかを自分でたどれます。",
+    "{name}{prefKlammer}へいつ行くかを決めるなら、ベストシーズンの月別表で平均気温・降水量・日照時間の三つを見比べると、何を目当てにするかで向く月が変わると分かります。暑さを避けたい人と雨を避けたい人では選ぶ月が違ってくるため向く月は一つに決まりません。",
+    "{chihoIn}{name}でベストシーズンを考えるときは、月ごとの平均気温と雨の量、それに日照時間を横に並べて見比べると、どの月が自分の旅の好みに合うのかが順に見えてきます。どの月の値もそのまま表に置いてあるので好みに合わせて自分の目で読み分けられます。",
+  ],
+  air: [
+    "{name}で大気汚染が気になる日は、US AQIの指数とPM2.5・PM10・オゾンという内訳の数値を同じ画面に並べて確かめられます。どの物質が指数を押し上げているのかが見えるので窓を開ける時間や外で体を動かす時間を選びやすくなります。",
+    "{prefIn}{name}の空気の状態を一つの指数で示すUS AQIと、大気汚染の原因になるPM2.5やオゾンの値を並べているので内訳まで追えます。PM10が高い日とオゾンが高い日では気をつけ方が変わるため成分ごとに分けて読めるようにしています。",
+    "{chihoIn}{name}の大気汚染をPM2.5の数字から確かめたい方に向けて、US AQIとオゾン・PM10の値まで一つの画面にまとめて並べています。指数だけを見て済ませるより高いときに何が効いているのかまで見ておくほうが対策の決め手になります。",
+  ],
+  uv: [
+    "{name}の紫外線指数は朝から夕方までの時間ごとの変化として並べているので、一日のどこで強まりどこで落ち着くのかがそのまま読み取れます。日かげを選ぶ時間や日焼け止めを塗り直すタイミングをその日の形に合わせて決められるようになります。",
+    "{prefIn}{name}で紫外線が気になる日にまず見ておきたいのは、暑さの感覚だけでは測れない紫外線指数が一日のなかでどう動くのかという全体の形です。指数の山が来る時間を知っていれば外で過ごす時間をずらすという選び方ができて帽子や日焼け止めの用意も決まります。",
+    "{chihoIn}{name}について、その日の紫外線が何時ごろ強まり何時ごろ和らぐのかを紫外線指数の時間ごとの並びとしてそのまま見られるようにしています。外にいる時間が長い日は予定を組み替える材料になり日かげに入るきっかけも自然に見つけやすくなります。",
+  ],
+  heat: [
+    "{name}の熱中症の備えは、環境省が公表する暑さ指数（WBGT）と、ここに並べた体感温度と一日の負担の推移を見比べて組み立てられます。朝のうちは動けても昼過ぎに重くなる日があり作業や運動をどこに置くかで受け方は大きく変わってきます。",
+    "{prefIn}{name}で熱中症警戒アラートが出た日も、環境省と気象庁が出す発表を正としながら、体感温度と負担の重さが時間ごとにどう動くかを追えます。アラートが出ていない日でも湿りの強い午後は体に効いてくるため時間帯を選んで動くほうが体への負担は小さくなります。",
+    "{chihoIn}{name}で熱中症に気をつけるなら、最高気温という一つの数字よりも朝から夕方にかけての体感の重さの移り方をたどるほうが役に立ちます。湿りが強い日は同じ気温でも体にこたえるため数字の見た目だけで一日の予定を決めないほうが無難です。警戒アラートの発表そのものは環境省と気象庁の情報でご確認ください。",
+  ],
+  fire: [
+    "{name}の空気の乾き具合は、気象庁が発表する乾燥注意報とは別に、その日の乾燥と土の奥までじわじわ進む乾き方の両方として読み取れます。雨のない日が重なるほど乾きは土の深いところまで届き短い雨ではもとに戻らない状態がそのまま長く残ります。",
+    "{prefIn}{name}で林野火災への注意が呼びかけられる時期は、気象庁の乾燥注意報と、雨が降らない日が続いたあとの土の乾き方をあわせて見ておけます。一日だけの数字では見えない乾きが土の奥に残ることがあり火を使う場所を選ぶときの手がかりになります。",
+    "{chihoIn}{name}で野外の火を扱う予定がある日に見ておきたいのは、乾燥注意報という気象庁の発表と、地面がどこまで乾いているかという二つの目安です。空気の乾きとは別に地面の乾きも並べているので同じ日の数字から二つの乾きを読み分けられるようになります。",
+  ],
+  climate: [
+    "{name}の平年値は、長い年数ぶんの月ごとの気温平均と降水量を表とグラフの両方に並べているので、一年の気温と雨の移り方がひと目で見渡せます。旅行の時期を決めるときや引っ越し先の一年を知りたいときの下敷きになり月ごとの数値はそのまま残してあります。",
+    "{prefIn}{name}の平年値を月ごとに読み進めると、気温がどの月で折り返し、降水量がどの季節に寄っているのかが数字の形としてそのまま見えてきます。ここにあるのはある一年の実測ではなく長い年数をならした平均なので年ごとの当たり外れとは別の見方になります。",
+    "{chihoIn}{name}について、長年ぶんの月ごとの平均を並べた平年値を表とグラフで見渡せる形にまとめたので、一年の寒暖と雨の配分がはっきりつかめます。どの月が暖かくどの月に雨が集まるのかを先に知っておくと旅の計画も引っ越しの支度も進めやすくなります。",
+  ],
+  mountain: [
+    "{name}上空の高度別の気温と風を、山の天気の目安として850〜500 hPaの気圧面ごとに並べ、0 °C高度と雪線の高さもあわせて示しています。読み取っているのは地点の座標の真上にある自由大気そのものであって周辺の山の地形ではありません。",
+    "{prefIn}{name}では、山の天気を見立てる目安として、気温と風が高さでどう変わるかを850・700・600・500 hPaという四つの気圧面で確かめられます。雪になる高さを示す雪線と0 °C高度の位置についても同じ並びの中にそのまま添えてあります。",
+    "高度が上がるほど風は強まるため、{name}{prefKlammer}の山の天気をつかむ目安は、四つの気圧面から取った高度ごとの気温と風で立てるのが確実です。雨が雪に変わる高さと氷点下に入る高さについてもモデルが計算した値をそのまま日ごとに読み取れるようにしています。",
+  ],
+  solar: [
+    "{name}の日射量は、朝の立ち上がりから夕方の落ち込みまでを一日の出力カーブとして並べ、日照時間の合計と雲による損失もあわせて読めます。kWpあたりの発電量と自家消費に向く時間帯は同じ画面の下に続けて並べ7日間の見通しまでたどれます。",
+    "{prefIn}{name}で太陽光の発電量を見積もるなら、日射量と日照時間を時間ごとに追い、晴天指数から今日どれだけ雲に削られたかまで確かめられます。月別の標準的な日あたり発電量と推定年間発電量も同じページに添えてあるので一年の見当までつきます。",
+    "季節で日の高さが変わるため、{name}{prefKlammer}の日照時間と日射量は、一日の合計だけでなく朝から夕方までの時間ごとの曲線で確かめると見当がつきます。パネルの向きを決めるときも洗濯物を干す時間を選ぶときも読む曲線は同じなので見るところを変える必要はありません。",
+  ],
+  wind: [
+    "{name}の風速は地上10メートルからハブ高さ120メートルまで高度別に並びますが、強風や暴風の注意報・警報は気象庁の発表が優先です。風向の変わり目や突風の大きさと標準的な風車の設備利用率も同じ並びに入っていて日ごとに7日先までたどれます。",
+    "{prefIn}{name}では風の予報を高度別に読み、10・80・120・180メートルの四つの高さで風速と風向がどう違うかまで確かめられます。地表では弱い日でもハブ高さの120メートルでは吹き続けていることがあり日ごとの強弱の差もそこにはっきり出ます。",
+    "地表の風とハブ高さの風は別物なので、{name}{prefKlammer}の風速はハブ高さまで四つの高度に分けて読み、暴風の警報については気象庁の情報をご確認ください。日ごとの強まりと弱まりに加えて鉛直ウインドシアと設備利用率の見通しも同じ画面に並べています。",
+  ],
+  farming: [
+    "{name}の土壌水分は、深さ81センチまでの地温と7日間の水収支とあわせて日ごとに並べ、雨のあとで土がどこまで乾いたかを数字で追えます。有効積算温度の伸びと散布に向く風の弱い時間帯も同じ画面にまとめてあるので作業の順番まで決められます。",
+    "{prefIn}{name}で畑の段取りを組むなら、基準温度を上回る有効積算温度が何度日まで伸びたかと、根の届く深さまでの土壌水分の増減を日ごとに読めます。夜間に0 °C以下へ下がる日の見張りと基準ET0から見た作物の水需要も同じ並びに添えています。",
+    "乾きかたは降り方で変わるため、{name}{prefKlammer}の土壌水分と有効積算温度は、一日ごとの並びとして見ると次の一週間の畑の予定を立てやすくなります。いずれもモデルの計算値であって観測値ではないため実際に畑に立ったときの様子とあわせてご覧ください。",
+  ],
+  soaring: [
+    "{name}のサーマルは、上限となる対流境界層の高さと雲底、そして不安定度（CAPE）を朝から夕方までの時間ごとに並べ、上がれる時間帯の幅が読み取れます。持ち上げ指数と各飛行高度の風も同じ並びに添えてあるので一日の組み立てをそこで決められます。",
+    "{prefIn}{name}では、サーマルと雲底の高さの時間変化から飛べる時間帯の見当はつきますが、離陸の可否は空域の情報と気象庁の発表が優先です。不安定度と持ち上げ指数の強弱も同じ時間軸に重ねてあるので立ち上がりの早い日と遅い日をはっきり見分けられます。",
+    "{name}の空で不安定度が高まる時間帯と雲底が上がる時間帯を一本の軸に並べ、サーマルの立ち上がりと夕方の崩れの見当をつけられます。弱い日と強い日の違いは立ち上がる時刻にも出るので同じ一枚の図の上に重ねたまま日ごとの移り変わりとして見比べられます。",
+  ],
+  confidence: [
+    "{name}の天気予報がどの日まで当てにできるかは、GEFSアンサンブルの約31メンバーが日最高気温でどれだけばらけているかで見当がつきます。予報信頼度はそのp10〜p90の幅から高い・中程度・低いの三段に分けて日ごとに並べ直しています。",
+    "{prefIn}{name}では、天気予報が当たる日と外れやすい日が、わずかに異なる初期条件で走らせた一つのアンサンブルの中でメンバーがどれだけそろっているかで分かれます。示しているのは日最高気温のばらつきの幅であって当たった割合の記録ではありません。",
+    "メンバーが近くに集まる日ほど{name}{prefKlammer}の天気予報は当てにしやすく、大きく広がる日は幅のある一つの可能性として読んでおくほうが安全です。帯の幅はOpen-Meteo経由のアンサンブルから日ごとに計算し直しているので朝と夕方で数字が動きます。",
+  ],
+  flood: [
+    "{name}の河川流量は、季節の平年値からどれだけ離れているかを日ごとに示しますが、避難の判断は市町村と河川管理者の情報が優先です。7日・30日・90日の推移と30日先までの洪水リスクも同じ画面にまとめてあるので流れの向きがつかめます。",
+    "{prefIn}{name}の洪水リスクは、日ごとの河川流量が季節の平年値をどれだけ上回るかで決まりますが、避難の指示はお住まいの市町村の発表に従ってください。数値はGloFASモデルが計算した毎秒立方メートルの流量であって公式の観測記録ではありません。",
+    "上流の雨は遅れて効くため、{name}{prefKlammer}の洪水の見通しは河川流量の推移まで見て読みますが、避難するかどうかは河川管理者と自治体の発表が先です。平年並みへ戻る日と再び増える日は30日先までの帯としてアンサンブルの広がりごと日ごとに示しています。",
+  ],
+};
+
+// ── DIE PRÄFEKTUR IM SATZ: ZWEI PLATZHALTER, DIE SIE WEGLASSEN KÖNNEN ──────────────────────
+//
+// Drei unabhängige Entwurfsläufe sind an derselben Stelle auseinandergegangen, und zwei von
+// ihnen haben denselben Mangel gemeldet. Gerendert lautet 「{pref}の{name}」 für die Städte, die
+// wie ihre Präfektur heißen:
+//
+//     東京都の東京の大気汚染は…        大阪府の大阪の平年値は…
+//     京都府の京都の紫外線指数は…      広島県の広島の熱中症の危険度は…
+//
+// Lauf A hat deshalb mitten in der Arbeit auf die Apposition 「{name}（{pref}）」 umgestellt
+// (mit der Begründung, das Erste sage „kein Japaner"), Lauf B hat dieselben Renderings als
+// tautologisch gemeldet, Lauf C hat die Form beibehalten. Zwölf Vorlagen waren betroffen,
+// gemessen über die Faktentabelle: genau die erste Vorlage jeder Ansicht aus den Läufen B und C.
+//
+// Gelöst ist das hier nicht durch eine Formulierung, sondern durch die PLATZHALTER — dieselbe
+// Bewegung, mit der die französische Schicht `{cadre}` zur Pflicht machte, nachdem 841 von
+// 3.003 Absätzen wörtlich gleich waren: die Null wird strukturell und nicht statistisch.
+//
+//   {prefIn}      → 「兵庫県の」  bzw. LEER, wenn die Präfektur den Namen wiederholt
+//   {prefKlammer} → 「（兵庫県）」 bzw. LEER, aus demselben Grund
+//
+// 「{prefIn}{name}の大気汚染」 ergibt damit 「兵庫県の姫路の大気汚染」 und 「東京の大気汚染」,
+// 「{name}{prefKlammer}で」 ergibt 「姫路（兵庫県）で」 und 「東京で」. Beide Formen bleiben in
+// beiden Fällen ein vollständiger Satz, weil die Präfektur in jeder Vorlage eine UMSTANDSANGABE
+// ist und nie ein Satzglied, auf das sich später etwas bezieht. Das ist dieselbe Regel, die
+// `de-city-copy` als „kein Rückverweis auf den INHALT des Ortssatzes" führt, und sie ist der
+// Grund, warum das Weglassen hier überhaupt gefahrlos ist.
+//
+// Welche von 47 Präfekturen ihren Namen mit der Stadt teilt, entscheidet `praefekturLohnt` —
+// bei fünfzehn ist es so.
+
+// ── WARUM `stableHash % 3` KEINE ZIEHUNG IST ───────────────────────────────────────────────
+//
+// `stable-hash.ts` rechnet `h = h * 31 + charCode`. Für kleine Moduln ist das kein Hash mehr:
+// **31 ≡ 1 (mod 3)**, also ist `stableHash(s) % 3` bis auf den 32-Bit-Überlauf nichts anderes
+// als die SUMME DER ZEICHENCODES modulo 3. Der Seed hier besteht aus Slug und Ansicht; weil der
+// Ansichtsteil bei zwei Orten derselbe ist, hängt der Unterschied allein an der Differenz der
+// Ortsquersummen — und ist die durch 3 teilbar, ziehen beide Orte auf JEDER Ansicht dieselbe
+// Vorlage. Das sind dann keine zwei Ziehungen, sondern eine, zweimal aufgeschrieben.
+//
+// In der niederländischen Schicht ist das am 06.10.2026 gemessen worden: Groningen und
+// Leeuwarden zogen auf 14 von 19 Ansichten dasselbe Skelett, erwartet waren gut sechs. Hier
+// stand dieselbe Zeile, und der Zwillingswächter hätte sie nicht gefunden — er prüft den
+// ANTEIL geteilter Zeichenfolgen, und zwei Orte mit derselben Vorlage teilen ohnehin fast alles.
+//
+// `stable-hash.ts` selbst bleibt unangetastet: rund zehn Stellen lesen es (Vergleichsgeometrie,
+// Kontinentvorschläge, Feiertagsstreifen, die anderen Sprachschichten), und eine Änderung dort
+// würde auf all diesen Seiten eine andere Variante ziehen. Die Mischung gehört in die
+// aufrufende Schicht, also hierher.
+/** Streut die hohen Bits in die niedrigen (lowbias32-Finalisierer), damit `% 3` eine Ziehung ist.
+ *
+ *  `Math.imul` und nicht `*`: eine gewöhnliche Multiplikation läuft in JavaScript über die 53
+ *  Bits einer Gleitkommazahl und verliert genau die niedrigen Bits, die hier die Arbeit tun.
+ *  Und das `>>> 0` NACH der letzten XOR ist Pflicht — eine XOR liefert in JavaScript ein
+ *  Ergebnis MIT Vorzeichen, und ein negativer Modulo greift ins Leere. */
+function mische(slug: string, view: string): number {
+  let h = stableHash(slug, view);
+  h ^= h >>> 16;
+  h = Math.imul(h, 0x7feb352d) >>> 0;
+  h ^= h >>> 15;
+  h = Math.imul(h, 0x846ca68b) >>> 0;
+  h ^= h >>> 16;
+  return h >>> 0;
+}
+
+/** Füllt eine Vorlage. Die Reihenfolge ist nicht beliebig: {prefIn} und {prefKlammer} tragen
+ *  selbst ein {pref} in sich, also müssen sie VOR {pref} ersetzt werden, sonst bliebe von
+ *  「{prefIn}」 ein Rest stehen, den keine Regel mehr fängt. Dieselbe Falle wie bei den großen
+ *  Platzhaltern in `de-city-copy` ({Praegung} vor {praegung}). */
+function fuellen(vorlage: string, name: string, f: JaStadtFakten): string {
+  // Trägt der Name SCHON eine Klammer, kommt keine zweite dazu. `cityLabelWithRegion` klammert
+  // mehrdeutige Orte selbst — 「府中（東京都）」 —, und 「府中（東京都）（東京都）」 wäre kein
+  // Mehrwert, sondern ein Satzzeichenfehler. `jaCityTitle` prüft das schon; hier fehlte es, und
+  // ein Muttersprachler hat es im Gegenlesen gefunden. Dasselbe gilt für {prefIn}: aus
+  // 「東京都の府中（東京都）」 wird so 「府中（東京都）」.
+  const hatKlammer = name.includes("（") || name.includes("(");
+  const lohnt = !hatKlammer && praefekturLohnt(name, f.pref);
+  return vorlage
+    .replace(/\{prefIn\}/g, lohnt ? `${f.pref}の` : "")
+    .replace(/\{prefKlammer\}/g, lohnt ? `（${f.pref}）` : "")
+    .replace(/\{pref\}/g, f.pref)
+    // {chihoIn} VOR {chiho}: der laengere Platzhalter traegt den kuerzeren in sich,
+    // dieselbe Falle wie {prefIn} vor {pref}.
+    .replace(/\{chihoIn\}/g, landesteilLohnt(name, f.chiho) ? `${f.chiho}地方の` : "")
+    .replace(/\{chiho\}/g, f.chiho)
+    .replace(/\{full\}/g, f.full)
+    // {nameKurz} ist die ZWEITE Nennung im selben Absatz: der blanke Name ohne einen
+    // Klammerzusatz, den `cityLabelWithRegion` an einen mehrdeutigen Ort gehaengt hat.
+    // 「府中（東京都）の大気汚染も … 値は府中（東京都）の座標に」 wiederholt den Zusatz, und
+    // genau das hat der Klammer-Waechter gemeldet, nachdem {full} durch {name} ersetzt wurde.
+    // {nameKurz} VOR {name}, weil der laengere Platzhalter den kuerzeren enthaelt.
+    .replace(/\{nameKurz\}/g, name.replace(/\s*[（(][^）)]*[）)]\s*$/u, ""))
+    .replace(/\{name\}/g, name);
+}
+
+/**
+ * Der japanische Zusatzabsatz für diese Ansicht und diesen Ort — oder `undefined`.
+ *
+ * `undefined` kommt zurück, sobald eine der vier Bedingungen fehlt: Seitensprache Japanisch,
+ * Ort in Japan, kein verdeckter Zwilling, Fakteneintrag vorhanden. Der Aufrufer reicht das
+ * Ergebnis unverändert an `ViewProse` weiter, die leere Absätze ohnehin verwirft. Das Risiko
+ * dieser Datei ist damit nach oben begrenzt: schlimmstenfalls fehlt ein Absatz, nie erscheint
+ * ein falscher.
+ */
+export function jaCityCopy(view: JaCityView, lang: string, place: JaStadtRef): string | undefined {
+  if (!istSeiteJaJp(lang, place.countryCode)) return undefined;
+  const f = jaStadtFakten(place);
+  if (!f) return undefined;
+  const pool = JA_VORLAGEN[view];
+  if (!pool) return undefined;
+  const vorlage = pool[mische(place.slug!.toLowerCase(), view) % pool.length];
+  // Der Name kommt LOKALISIERT in den Absatz und nie roh. Der Ortsspeicher führt die
+  // kanonische, LATEINISCHE Schreibweise („Himeji"), und ungefiltert stünde mitten im
+  // japanischen Satz 「Himejiの大気汚染は」 — also genau der Mangel, den diese Kampagne behebt.
+  return fuellen(vorlage, localizedCity(place.name, "ja", place.countryCode), f);
+}
+
+/**
+ * Umsetzung der Ansichtsnamen, die `city-vertical-context` benutzt, in die hiesigen.
+ *
+ * Die beiden Tabellen sind fast deckungsgleich, und genau das „fast" ist der Grund für diese
+ * Zeile: dort heißt die Regenradarseite `rain`, hier `nowcast`. Ohne die Umsetzung bliebe
+ * ausgerechnet die Ansicht mit der höchsten gemessenen japanischen Nachfrage ohne Lead —
+ * 「雨雲レーダー」 stand in 114 von 132 Autovervollständigungslisten, 45 Mal auf Platz 1.
+ * Dieselbe Falle hat beim deutschen Gegenstück eine eigene Kommentarzeile bekommen.
+ *
+ * `pollen` steht hier NICHT, und das ist kein Vergessen: Japan hat keine Pollendaten
+ * (siehe JaCityView). `ski`, `beach` und `surf` fehlen, weil sie kuratierte Einzelobjekte
+ * und keine Städte sind, `faq` hat eine eigene Seitenform.
+ */
+const ANSICHT_NAMEN: Readonly<Record<string, JaCityView>> = {
+  rain: "nowcast",
+  uv: "uv",
+  solar: "solar",
+  wind: "wind",
+  farming: "farming",
+  heat: "heat",
+  fire: "fire",
+  mountain: "mountain",
+  soaring: "soaring",
+  confidence: "confidence",
+  flood: "flood",
+  air: "air",
+  outdoor: "outdoor",
+  besttime: "besttime",
+  longrange: "longrange",
+  // Diese zwei bauen ihre Beschreibung NICHT über cityVerticalDescription und rufen den Lead
+  // direkt auf — dieselbe Aufteilung wie beim deutschen Gegenstück.
+  climate: "climate",
+  history: "history",
+};
+
+/**
+ * Der japanische Lead für die Meta-Beschreibung einer Nebenansicht — oder `undefined`.
+ *
+ * ── DER BEFUND ────────────────────────────────────────────────────────────────────────────
+ *
+ * `cityVerticalDescription` stellt den sonnengeometrischen Absatz vor die Vorlage. Dessen
+ * erster Satz nennt den BREITENGRAD, und genau diesen Satz behält `composeMetaDesc`. Auf
+ * Japanisch lautete damit der Anfang jeder Nebenansicht:
+ *
+ *     「予報地点は北緯34.8度、東経134.7度にあります」
+ *
+ * — live so abgerufen von /ja/weather/japan/himeji am 06.10.2026. Ein Satz, zwei Zahlen
+ * Unterschied, über siebzehn Ansichten und 200 Städte, und ohne das Produktwort der Ansicht.
+ * Niemand sucht einen Breitengrad.
+ *
+ * Der Ansichtsabsatz aus `jaCityCopy` hat beides — den Ortsnamen und das gemessene Produktwort
+ * — und beides schon im ERSTEN Satz, also genau dort, wo der Schnitt fällt. Darum verlangt das
+ * Faktenblatt dieser Kampagne, dass der erste Satz beides trägt, und darum prüft der Wächter es.
+ *
+ * Fällt etwas davon aus, kommt `undefined` zurück und der Aufrufer nimmt wie bisher den
+ * sonnengeometrischen Absatz. Für die 33 anderen Sprachen ändert sich nichts.
+ */
+export function jaVerticalLead(view: string, lang: string, place: JaStadtRef): string | undefined {
+  const eigene = ANSICHT_NAMEN[view];
+  return eigene ? jaCityCopy(eigene, lang, place) : undefined;
 }

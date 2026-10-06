@@ -31,6 +31,7 @@ import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { deCityCopy } from "@/lib/seo/de-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
+import { jaCityCopy } from "@/lib/seo/ja-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { itCityCopy } from "@/lib/seo/it-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
@@ -211,6 +212,9 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
   const nlContext = nlCityCopy("longrange", lang, city);
   // El párrafo español para municipios españoles — misma puerta, lengua `es` y país ES.
   const esContext = esCityCopy("longrange", lang, city);
+  // Japanischer Absatz, nur fuer japanische Orte auf der japanischen Fassung
+  // (lib/seo/ja-city-copy). undefined ueberall sonst, und der Aufrufer verwirft das.
+  const jaContext = jaCityCopy("longrange", lang, city);
   return (
     <AdsAllowedProvider value={secondaryIndexable}>
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-4 pb-6">
@@ -235,6 +239,7 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
         {itContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{itContext}</p>}
         {nlContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{nlContext}</p>}
         {esContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{esContext}</p>}
+        {jaContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{jaContext}</p>}
         {usContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{usContext}</p>}
         {capContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{capContext}</p>}
       </ViewTitle>

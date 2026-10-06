@@ -8,6 +8,7 @@ import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { deCityCopy } from "@/lib/seo/de-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
+import { jaCityCopy } from "@/lib/seo/ja-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { itCityCopy } from "@/lib/seo/it-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
@@ -118,6 +119,11 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
   // Y el párrafo español para los municipios españoles, con la misma puerta: lengua `es`
   // Y país ES. Fuera de ahí devuelve undefined y ViewProse lo descarta.
   const esContext = esCityCopy("air", lang, city);
+  // Japanischer Absatz, nur fuer japanische Orte auf der japanischen Fassung
+  // (lib/seo/ja-city-copy). Die gemeinsame Vorlage sagte 16日間 — ein Fenster, das in
+  // NULL von 132 gemessenen Autovervollstaendigungslisten vorkommt. undefined
+  // ueberall sonst, und ViewProse verwirft das.
+  const jaContext = jaCityCopy("air", lang, city);
   // Built ONCE and reused by the breadcrumb crumb below, which rebuilt it: cityPath() costs
   // 13.1 us per call (a fresh Intl.DisplayNames per country slug; node 25, measured 30.08.2026).
   const weatherHref = `${prefix}${cityPath(city)}`;
@@ -573,7 +579,7 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
           mobile banner here (the desktop banner is hidden on mobile). */}
       <AdInArticle />
     {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-    <ViewProse paragraphs={[airContext, deContext, usContext, frContext, ptContext, capContext, nlContext, itContext, esContext]} />
+    <ViewProse paragraphs={[airContext, deContext, usContext, frContext, ptContext, capContext, nlContext, itContext, esContext, jaContext]} />
     <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

@@ -284,4 +284,23 @@ export const JA_CITY_NAMES: Readonly<Record<string, string>> = {
   "Gifu": "岐阜",
   // 沖縄県
   "Okinawa": "沖縄",
+
+  // ── FÜNF REISEZIELE UNTER DER EINWOHNERSCHWELLE DES POOLS ────────────────────────────────
+  //
+  // `lib/outlook-cities` endet bei rund 142.000 Einwohnern, diese fünf liegen darunter — und
+  // sie haben trotzdem ein handgeschriebenes Stadtporträt in `city-desc-overrides`, also ist
+  // ihre Seite gepflegt und wird gesucht. Ihre H1 lautete bis hierher 「Nikkō（日本）の天気」
+  // und 「Takayama（日本）の天気」: zwei der bekanntesten Reiseziele Japans mit lateinischem
+  // Namen. Gefunden nur durch den Abgleich der Porträt-Slugs gegen die Faktentabelle — die
+  // Einwohnerzahl hätte sie nie vorgeschlagen.
+  //
+  // Dieselbe Belegkette wie die 163 oben: Wikidata-Entität, P131 bis zur Präfektur, und ein
+  // Live-Abruf, dessen JSON-LD-Koordinate mit P625 übereinstimmt (0,0 / 2,8 / 1,6 / 8,0 /
+  // 1,4 km). Nikkō trägt im Ortsspeicher den MAKRON — der Schlüssel heißt darum „Nikkō“ und
+  // nicht „Nikko“; mit der makronlosen Schreibung hätte die Zeile ins Leere gezeigt.
+  "Amami": "奄美",          // 鹿児島県
+  "Ishigaki": "石垣",       // 沖縄県
+  "Miyakojima": "宮古島",   // 沖縄県
+  "Nikkō": "日光",          // 栃木県
+  "Takayama": "高山",       // 岐阜県
 };

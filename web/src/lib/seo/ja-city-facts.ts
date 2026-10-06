@@ -288,6 +288,17 @@ export const JA_STAEDTE: Readonly<Record<string, JaStadtFakten>> = {
   // ── 沖縄地方 ──
   "naha": { pref: "沖縄県", chiho: "沖縄", full: "那覇市" },
   "okinawa": { pref: "沖縄県", chiho: "沖縄", full: "沖縄市" },
+
+  // ── FÜNF REISEZIELE UNTERHALB DER EINWOHNERSCHWELLE ──────────────────────────────────────
+  // Sie stehen nicht in `lib/outlook-cities` (das endet bei rund 142.000), haben aber ein
+  // handgeschriebenes Porträt in `city-desc-overrides` — also eine gepflegte, gesuchte Seite.
+  // Gefunden durch den Abgleich der Porträt-Slugs gegen diese Tabelle, nicht durch die
+  // Einwohnerzahl. Belegkette wie überall hier: Wikidata + P131 + Live-Koordinate.
+  "amami": { pref: "鹿児島県", chiho: "九州", full: "奄美市" },
+  "ishigaki": { pref: "沖縄県", chiho: "沖縄", full: "石垣市" },
+  "miyakojima": { pref: "沖縄県", chiho: "沖縄", full: "宮古島市" },
+  "nikko": { pref: "栃木県", chiho: "関東", full: "日光市" },
+  "takayama": { pref: "岐阜県", chiho: "中部", full: "高山市" },
 };
 
 /** Die Länder, die „Japan“ hier bedeutet. Eine Menge und nicht ein Vergleich, damit der
@@ -322,11 +333,33 @@ export function istSeiteJaJp(lang: string, countryCode?: string): boolean {
   return lang === "ja" && !!countryCode && JP_CC.has(countryCode.toUpperCase());
 }
 
+/** Namen, die GLEICH KLINGEN wie ihre Präfektur, aber anders geschrieben werden.
+ *
+ *  Der Präfixtest unten vergleicht Schrift, nicht Lesung — und さいたま（埼玉県）ist derselbe
+ *  Name in zwei Schriften: `"埼玉県".startsWith("さいたま")` ist falsch, obwohl beides „Saitama"
+ *  heißt. Gerendert ergab das 「埼玉県のさいたま」 und 「さいたま（埼玉県）」 auf allen Ansichten
+ *  der zweitgrößten Stadt des Pools, also genau die Wiederholung, gegen die die Funktion
+ *  gebaut ist. Gefunden hat es die zweite Gegenlesung, nicht der Autor.
+ *
+ *  Eine Liste und keine Regel: eine Lesungstabelle für 47 Präfekturen zu bauen, um einen Fall
+ *  zu fangen, wäre teurer als der Fall. Kommt ein zweiter hinzu, steht er hier. */
+const PRAEF_GLEICHKLANG: ReadonlySet<string> = new Set(["さいたま"]);
+
 /** Trägt die Präfektur eine eigene Information, oder wiederholt sie nur den Stadtnamen?
  *
  *  「東京（東京都）」「大阪（大阪府）」「広島（広島県）」 sagen zweimal dasselbe, und bei 15 der
  *  47 Präfekturen heißt die Hauptstadt wie ihre Präfektur. Die Klammer bleibt dort leer, statt
  *  Breite für eine Wiederholung auszugeben. */
 export function praefekturLohnt(ja: string, pref: string): boolean {
-  return !pref.startsWith(ja);
+  return !pref.startsWith(ja) && !PRAEF_GLEICHKLANG.has(ja);
+}
+
+/** Dasselbe für den LANDESTEIL — und derselbe Fehler, einen Schritt später gefunden.
+ *
+ *  `{chiho}` war überhaupt nicht gegatet, und 沖縄市 liegt im Landesteil 沖縄: 「沖縄地方の沖縄」
+ *  stand damit auf sieben Ansichten. 北九州 im Landesteil 九州 ist der mildere Fall derselben
+ *  Art („九州地方の北九州"), darum prüft die Funktion BEIDE Richtungen — der Name kann im
+ *  Landesteilnamen stecken oder ihn enthalten. */
+export function landesteilLohnt(ja: string, chiho: string): boolean {
+  return !chiho.startsWith(ja) && !ja.startsWith(chiho);
 }

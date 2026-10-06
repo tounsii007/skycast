@@ -32,6 +32,7 @@ import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { deCityCopy } from "@/lib/seo/de-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
+import { jaCityCopy } from "@/lib/seo/ja-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { itCityCopy } from "@/lib/seo/it-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
@@ -127,6 +128,9 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
   const nlContext = nlCityCopy("outdoor", lang, city);
   // El párrafo español para municipios españoles — misma puerta, lengua `es` y país ES.
   const esContext = esCityCopy("outdoor", lang, city);
+  // Japanischer Absatz, nur fuer japanische Orte auf der japanischen Fassung
+  // (lib/seo/ja-city-copy). undefined ueberall sonst, und der Aufrufer verwirft das.
+  const jaContext = jaCityCopy("outdoor", lang, city);
   const basePath = cityPath(city);
   const outdoorPath = basePath.replace("/weather/", "/outdoor-weather/");
   const bandLabel = (b: string) => p(`outdoor.band.${b}`);
@@ -247,6 +251,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
         {itContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{itContext}</p>}
         {nlContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{nlContext}</p>}
         {esContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{esContext}</p>}
+        {jaContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{jaContext}</p>}
         {usContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{usContext}</p>}
         {capContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{capContext}</p>}
         {/* Best-activity status chip — traffic-light headline driven by the top-scoring activity. */}
