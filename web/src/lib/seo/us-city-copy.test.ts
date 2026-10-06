@@ -473,7 +473,7 @@ describe("US place facts", () => {
     // The list is empty and must stay empty: a profile and a facts entry that disagree about
     // which city they describe is the one failure mode this gate exists to catch.
     expect(uncovered, "a profiled US place with no facts").toEqual([]);
-    expect(facts.size, "the facts table shrank").toBeGreaterThanOrEqual(1295);
+    expect(facts.size, "the facts table shrank").toBeGreaterThanOrEqual(1345);
   });
 
   it("carries a real state, and only one of the fifty-one", () => {
