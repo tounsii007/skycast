@@ -212,9 +212,9 @@ describe("the templates that build a title from a place name run it through the 
     // die portugiesische Schicht ptTitle/ptFbTitle ein, ohne diese Zeile nachzuziehen, und
     // main war dadurch rot. Wer hier eine Schicht ergaenzt, ergaenzt sie auch hier.
     [join(APP_DIR, "(intl)", "[lang]", "weather", "[...slug]", "page.tsx"),
-     /clampTitle\(deTitle \?\? frTitle \?\? ptTitle \?\? nlTitle \?\? \(vs \?/],
+     /clampTitle\(deTitle \?\? frTitle \?\? ptTitle \?\? nlTitle \?\? jaTitle \?\? \(vs \?/],
     [join(APP_DIR, "(intl)", "[lang]", "weather", "[...slug]", "page.tsx"),
-     /clampTitle\(deFbTitle \?\? ptFbTitle \?\? nlFbTitle \?\? \(vs \?/],
+     /clampTitle\(deFbTitle \?\? ptFbTitle \?\? nlFbTitle \?\? jaFbTitle \?\? \(vs \?/],
     ["src/components/seo/AirportWeatherView.tsx", /clampTitle\(s\("metaTitle"/],
     ["src/components/seo/CompareDetailView.tsx", /clampTitle\(interp\(tstr\(lang, "cmp\.metaTitle"\)/],
   ];

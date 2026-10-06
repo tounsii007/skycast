@@ -26,6 +26,7 @@ import { deCityProfile, deCityTitle, deVariantTitle } from "@/lib/seo/de-city-co
 import { nlCityProfile, nlCityTitle } from "@/lib/seo/nl-city-copy";
 import { frCityCopy, frCityTitle } from "@/lib/seo/fr-city-copy";
 import { ptCityCopy, ptCityTitle, ptVariantTitle } from "@/lib/seo/pt-city-copy";
+import { jaCityTitle } from "@/lib/seo/ja-city-copy";
 import { composeMetaDesc, fitMetaDesc } from "@/lib/seo/meta-description";
 
 // Split a trailing time-variant (tomorrow/weekend/14-days/hourly) off the slug.
@@ -119,7 +120,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // bekend is, staat haaks op de aanname — "weekend" haalt 2 van de 199 aanvullijsten,
     // terwijl een WEEKDAG er 153 haalt ("weer rotterdam zaterdag"). Dat is een eigen passage.
     const nlTitle = variant ? undefined : nlCityTitle(label, lang, r.city);
-    const title = clampTitle(deTitle ?? frTitle ?? ptTitle ?? nlTitle ?? (vs ? vs.metaTitle[variant!](label) : t.metaTitle(label)));
+    // Und dasselbe für japanische Orte auf der japanischen Fassung. Die gemeinsame Vorlage sagt
+    // 「16日間予報」, und 16日間 kommt in Japan in NULL von 132 gemessenen
+    // Autovervollständigungslisten vor; umgekehrt fehlte 「明日」, die häufigste Fortsetzung
+    // überhaupt (125 von 132). Dazu die Präfektur, die der japanische Markt als Sortierebene
+    // führt und die die Seite nirgends trug. Siehe lib/seo/ja-city-copy (jaCityTitle).
+    const jaTitle = variant ? undefined : jaCityTitle(label, lang, r.city);
+    const title = clampTitle(deTitle ?? frTitle ?? ptTitle ?? nlTitle ?? jaTitle ?? (vs ? vs.metaTitle[variant!](label) : t.metaTitle(label)));
     const description = variant
       ? windowVariantDescription(variant, lang, r.city, vs!.metaDesc[variant](cityLoc, country))
       // Base page: lead with the hand-written profile where one exists (same rule as the (en) twin).
@@ -205,7 +212,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ? ptVariantTitle(variant, cityLoc, lang, fb)
       : ptCityTitle(cityLoc, lang, fb);
     const nlFbTitle = variant ? undefined : nlCityTitle(cityLoc, lang, fb);
-    const title = clampTitle(deFbTitle ?? ptFbTitle ?? nlFbTitle ?? (vs ? vs.metaTitle[variant!](cityLoc) : t.metaTitle(cityLoc)));
+    // Dieselbe Gleichbehandlung für den japanischen Titel: ein geokodierter japanischer Ort
+    // bekommt ihn ebenso wie der kuratierte Nachbar, sonst trägt genau er weiter 「16日間」.
+    const jaFbTitle = variant ? undefined : jaCityTitle(cityLoc, lang, fb);
+    const title = clampTitle(deFbTitle ?? ptFbTitle ?? nlFbTitle ?? jaFbTitle ?? (vs ? vs.metaTitle[variant!](cityLoc) : t.metaTitle(cityLoc)));
     // E a descricao recebe o mesmo tratamento que o titulo acaba de receber. Ate aqui este
     // ramo entregava a vorlage crua, igual para todas as cidades que por aqui passam, enquanto
     // o ramo curado acima ja liderava com o paragrafo proprio do lugar. Medido a 06.10.2026 no

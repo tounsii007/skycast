@@ -1348,7 +1348,15 @@ export const MAJOR_EXONYMS: Record<string, string>[] = [
   { en: "Orlando", zh: "奥兰多", ja: "オーランド", ko: "올랜도", ar: "أورلاندو", fa: "اورلاندو", el: "Ορλάντο", ru: "Орландо", uk: "Орландо", bg: "Орландо" },
   { en: "Stanford", zh: "斯坦福", ja: "スタンフォード", ko: "스탠퍼드", ar: "ستانفورد", fa: "استنفورد", el: "Στάνφορντ", ru: "Стэнфорд", uk: "Стенфорд", bg: "Станфорд" },
   { en: "Miyagi", zh: "宫城", ja: "宮城", ko: "미야기", ar: "مياغي", fa: "میاگی", el: "Μιγιάγκι", ru: "Мияги", uk: "Міягі", bg: "Мияги" },
-  { en: "Ibaraki", zh: "茨城", ja: "茨城", ko: "이바라키", ar: "إيباراكي", fa: "ایباراکی", el: "Ιμπαράκι", ru: "Ибараки", uk: "Ібаракі", bg: "Ибараки" },
+  // ja 茨木 statt 茨城 (06.10.2026). Der Ort, den dieser Schlüssel bedient, liegt nach der
+  // Pool-Koordinate bei 34,82 N / 135,57 O — das ist 茨木市 in der Präfektur Osaka (Wikidata
+  // P625: 34,8164 / 135,5686, also 0,4 km daneben), und /ja/weather/japan/ibaraki liefert
+  // genau diesen Ort. 茨城 ist die PRÄFEKTUR Ibaraki im Kantō, rund 400 km entfernt: gleiche
+  // Lesung, andere Kanji, anderer Ort. `zh` trägt denselben Fehler und bleibt hier unberührt —
+  // für Chinesisch lag kein Gegenleser vor, und eine Sprache ohne Leser anzufassen ist genau
+  // der Fehler, den das Haus sich abgewöhnt hat (dieselbe Begründung wie bei der
+  // CJK-Zeichensetzung in lib/i18n-punctuation).
+  { en: "Ibaraki", zh: "茨城", ja: "茨木", ko: "이바라키", ar: "إيباراكي", fa: "ایباراکی", el: "Ιμπαράκι", ru: "Ибараки", uk: "Ібаракі", bg: "Ибараки" },
   { en: "Oita", zh: "大分", ja: "大分", ko: "오이타", ar: "أويتا", fa: "اویتا", el: "Όιτα", ru: "Оита", uk: "Оіта", bg: "Оита" },
   { en: "Seogwipo", zh: "西归浦", ja: "西帰浦", ko: "서귀포", ar: "سوغويبو", fa: "سوگویپو", el: "Σεογκουίπο", ru: "Согвипхо", uk: "Согвіпхо", bg: "Согуипо" },
   { en: "Port Elizabeth", zh: "伊丽莎白港", ja: "ポート・エリザベス", ko: "포트엘리자베스", ar: "بورت إليزابيث", fa: "پورت الیزابت", el: "Πορτ Ελίζαμπεθ", ru: "Порт-Элизабет", uk: "Порт-Елізабет", bg: "Порт Елизабет" },

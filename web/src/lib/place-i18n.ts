@@ -11,6 +11,7 @@
 /* ------------------------------- countries ------------------------------- */
 
 import { MENA_EXONYMS } from "./place-mena-exonyms";
+import { JA_CITY_NAMES } from "./place-ja-city-names";
 import { DEST_EXONYMS } from "./place-dest-exonyms";
 import { MAJOR_EXONYMS, QUALIFIED_NAME_EXONYMS } from "./place-major-exonyms";
 import { EU_REGION_EXONYMS } from "./place-region-exonyms";
@@ -825,6 +826,40 @@ const EXONYM_CC: Record<string, string> = {
   "Ölüdeniz": "TR", Aqaba: "JO", Nizwa: "OM", Musandam: "OM", AlUla: "SA",
   Podgorica: "ME", Kutaisi: "GE", Cairns: "AU",
 };
+
+// ── DIE JAPANISCHEN STÄDTE BEKOMMEN IHREN JAPANISCHEN NAMEN (06.10.2026) ───────────────────
+//
+// `/ja/weather/japan/himeji` schrieb bis hierher „Himeji" — im Titel, in der H1, in der
+// Beschreibung und in jedem Feld des JSON-LD, rund dreißig Mal auf einer Seite. Wer 「姫路 天気」
+// sucht, traf davon nichts. 163 der 200 japanischen Orte des Pools hatten kein Exonym; die
+// Begründung, die Quelle und die drei verworfenen Beschaffungswege stehen in
+// place-ja-city-names.ts.
+//
+// EINGEHÄNGT WIE CJK_EXONYMS, mit `registerSpellings` — das ist der Grund, es hier und nicht in
+// CC_EXONYMS zu tun. registerSpellings macht den Namen auch als EINGABE erreichbar, und ohne das
+// bliebe die japanische Ortssuche für diese 163 Städte leer: wer 「姫路」 ins Suchfeld tippt,
+// findet den Ort nur, wenn die Schreibweise im Nachschlagewerk steht (siehe den Kommentar an
+// registerSpellings, der genau diesen Fehler für 東京 beschreibt).
+//
+// JEDE ZEILE WIRD AUF JP FESTGENAGELT. Ohne das gälte ein japanischer Name für JEDEN
+// gleichnamigen Ort der Welt — und unter den 163 sind Namen, die es mehrfach gibt: Toyota,
+// Nara, Fuji, Izumi, Tsu, Yao, Hino, Minato, Kita, Chūō. `appliesIn` liest EXONYM_CC und gibt
+// für ein fremdes Land den lateinischen Namen zurück, also genau das, was dort richtig ist.
+// Ein `?? "JP"` wäre falsch: ein Name, der schon ein Heimatland trägt, behält es (Kochi steht
+// mit IN dort und wird über CC_EXONYMS bedient).
+//
+// Für die übrigen 33 Sprachen ändert sich NICHTS. Die Zeilen tragen nur `en` und `ja`, und
+// `localizedCity` löst `entry[locale] ?? entry.en ?? raw` auf — für `de` also weiter „Himeji".
+for (const [en, ja] of Object.entries(JA_CITY_NAMES)) {
+  const entry = CITY_LOOKUP.get(en.toLowerCase());
+  if (entry) {
+    if (!entry.ja) entry.ja = ja;
+    registerSpellings(entry);
+  } else {
+    registerSpellings({ en, ja });
+  }
+  if (!EXONYM_CC[en]) EXONYM_CC[en] = "JP";
+}
 
 /**
  * Country-specific rows for a name that exists in TWO countries with DIFFERENT established
