@@ -391,6 +391,13 @@ describe("the English title of a US city page", () => {
  *                 centre, and none for Storrs 12 km north. Added one batch later, which
  *                 is what the rule above is for: the ceiling moves one named place at a
  *                 time, in the commit that looked.
+ *   us/k-hei      Keawakapu Beach, the station for Kihei on Maui, names August as the
+ *                 hottest month and NO coldest one: the monthly means on a trade-wind
+ *                 coast sit inside the tolerance that decides a minimum. The generator
+ *                 used to read both months straight out of the record and crashed on
+ *                 the first tropical place; it now asks for BOTH or neither, which is
+ *                 the same answer the distance rule gives. Nothing to look up -- the
+ *                 gap IS the measurement.
  *
  * The same pass found the opposite case and closed it. us/fuquay-varina was rejected at 35.2 km
  * from Raleigh-Durham, 200 m outside the rule, and that airport is listed at exactly 35.9000 /
@@ -414,7 +421,7 @@ describe("the English title of a US city page", () => {
  * not shipped yet. It rests on Stuart's station, 6 km east on the same river, which says
  * July.
  */
-const MONTHLESS_CEILING = 42;
+const MONTHLESS_CEILING = 43;
 
 describe("the evergreen US city FAQ", () => {
   const us = (slug: string) => ({ countryCode: "US", name: title(slug), slug });
@@ -514,7 +521,7 @@ describe("US place facts", () => {
     // The list is empty and must stay empty: a profile and a facts entry that disagree about
     // which city they describe is the one failure mode this gate exists to catch.
     expect(uncovered, "a profiled US place with no facts").toEqual([]);
-    expect(facts.size, "the facts table shrank").toBeGreaterThanOrEqual(1845);
+    expect(facts.size, "the facts table shrank").toBeGreaterThanOrEqual(1895);
   });
 
   it("carries a real state, and only one of the fifty-one", () => {
