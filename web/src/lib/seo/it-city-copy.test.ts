@@ -28,6 +28,7 @@ import {
   CLIMA_NOME,
   IT_ALIAS,
   IT_CITTA,
+  IT_NON_SERVITI,
   REGIONE_CHIAVI,
   aCitta,
   conArticolo,
@@ -141,6 +142,20 @@ describe("it-city-copy: la porta", () => {
 
   it("non serve un omonimo coperto", () => {
     expect(itCityCopy("weather", "it", { ...luogo("rome"), shadowed: true })).toBeUndefined();
+  });
+
+  it("non serve nessuno dei settantadue quartieri della lista di esclusione", () => {
+    // Dal nome un quartiere non si distingue da una cittadina, e i due piu grandi hanno piu
+    // abitanti di una provincia: Quarto Oggiaro 182.118 (quartiere di Milano) e Mestre 147.662
+    // (terraferma di Venezia). Scriverci sopra «si trova in Lombardia» o «è il capoluogo del
+    // Veneto» sarebbe un'affermazione falsa, non una sgrammaticatura — e nessun test di corpus
+    // la vedrebbe. Questo si.
+    expect(IT_NON_SERVITI.length).toBe(72);
+    const serviti = new Set(CHIAVI.map((k) => k.slice(3)));
+    const male = IT_NON_SERVITI.filter((slug) => serviti.has(slug));
+    expect(male, "un quartiere e entrato nella tabella").toEqual([]);
+    // E la lista non ha doppioni, altrimenti il conto di chiusura non tornerebbe.
+    expect(new Set(IT_NON_SERVITI).size).toBe(IT_NON_SERVITI.length);
   });
 
   it("risolve le chiavi alias sulla stessa riga", () => {

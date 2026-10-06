@@ -830,7 +830,236 @@ export const IT_CITTA: Readonly<Record<string, ItCittaFatti>> = {
     quadro: "fra il Naviglio Grande e la riva del Ticino" },
   "it/voghera": { regione: "Lombardia", clima: "temperato-subcontinentale",
     quadro: "nell'Oltrepo, dove la pianura incontra i primi colli" },
+
+  // ── CHARGE 3: SICILIA, L'ETNA E LA COSTA ────────────────────────────────────────────────
+  //
+  // Nove comuni stanno sul CONO DELL'ETNA e condividono tutto tranne il versante: e il caso
+  // estremo per cui {quadro} e obbligatorio, e per questo ognuno nomina il proprio lato della
+  // montagna invece di dire «sull'Etna».
+  "it/aci-catena": { regione: "Sicilia", clima: "mediterraneo",
+    quadro: "sulle colate laviche del versante orientale dell'Etna" },
+  "it/adrano": { regione: "Sicilia", clima: "mediterraneo",
+    quadro: "sul fianco sud-occidentale dell'Etna, sopra la valle del Simeto" },
+  "it/biancavilla": { regione: "Sicilia", clima: "mediterraneo",
+    quadro: "fra gli agrumeti del versante sud-occidentale del vulcano" },
+  "it/gravina-di-catania": { regione: "Sicilia", clima: "mediterraneo",
+    quadro: "sulle pendici meridionali dell'Etna, alle porte del capoluogo" },
+  "it/mascalucia": { regione: "Sicilia", clima: "mediterraneo",
+    quadro: "a mezza costa sul fianco meridionale della montagna" },
+  "it/san-giovanni-la-punta": { regione: "Sicilia", clima: "mediterraneo",
+    quadro: "sul terrazzo lavico fra Catania e i paesi etnei" },
+  "it/giarre": { regione: "Sicilia", clima: "mediterraneo", acqua: "mare",
+    quadro: "sulla riviera ionica, dove l'Etna scende al mare" },
+  "it/paterno": { regione: "Sicilia", clima: "mediterraneo",
+    quadro: "sulla rupe basaltica che domina la piana del Simeto" },
+  "it/lentini": { regione: "Sicilia", clima: "mediterraneo",
+    quadro: "al bordo della piana di Catania, presso il lago" },
+  "it/augusta": { regione: "Sicilia", clima: "mediterraneo", acqua: "mare", vento: "lo scirocco",
+    quadro: "sull'isolotto che chiude la rada megarese" },
+  "it/avola": { regione: "Sicilia", clima: "mediterraneo", acqua: "mare", vento: "lo scirocco",
+    quadro: "fra gli Iblei e il mare, sulla piana dei mandorli" },
+  "it/barcellona-pozzo-di-gotto": { regione: "Sicilia", clima: "mediterraneo", acqua: "mare",
+    quadro: "nella piana tirrenica ai piedi dei Peloritani" },
+  "it/caltagirone": { regione: "Sicilia", clima: "temperato-fresco",
+    quadro: "sulle alture degli Erei, sopra la piana di Catania" },
+  "it/canicatti": { regione: "Sicilia", clima: "mediterraneo",
+    quadro: "sulle colline del vigneto agrigentino" },
+  "it/carini": { regione: "Sicilia", clima: "mediterraneo", acqua: "mare", vento: "lo scirocco",
+    quadro: "sul golfo a ovest di Palermo, sotto la Montagna Longa" },
+  "it/comiso": { regione: "Sicilia", clima: "mediterraneo",
+    quadro: "sull'altopiano ibleo, allo sbocco della cava" },
+  "it/favara": { regione: "Sicilia", clima: "mediterraneo",
+    quadro: "sulle colline dello zolfo, a est di Agrigento" },
+  "it/floridia": { regione: "Sicilia", clima: "mediterraneo",
+    quadro: "nella piana dell'Anapo, dietro Siracusa" },
+  "it/licata": { regione: "Sicilia", clima: "mediterraneo", acqua: "mare", vento: "lo scirocco",
+    quadro: "alla foce del Salso, dove la piana tocca il canale di Sicilia" },
+  "it/monreale": { regione: "Sicilia", clima: "mediterraneo",
+    quadro: "sul fianco del monte Caputo, sopra la Conca d'Oro" },
+  "it/niscemi": { regione: "Sicilia", clima: "mediterraneo",
+    quadro: "sulle alture che chiudono a nord la piana di Gela" },
+  "it/palma-di-montechiaro": { regione: "Sicilia", clima: "mediterraneo", acqua: "mare",
+    quadro: "sul terrazzo che scende ripido alla costa agrigentina" },
+  "it/partinico": { regione: "Sicilia", clima: "mediterraneo",
+    quadro: "nella piana dello Jato, dietro il golfo di Castellammare" },
+  "it/san-cataldo": { regione: "Sicilia", clima: "mediterraneo",
+    quadro: "sulle alture nissene, nel mezzo esatto dell'isola" },
+
+  // ── CHARGE 3: LA MURGIA, IL TAVOLIERE E IL SALENTO ──────────────────────────────────────
+  "it/canosa-di-puglia": { regione: "Puglia", clima: "mediterraneo",
+    quadro: "sul terrazzo che domina la valle dell'Ofanto" },
+  "it/conversano": { regione: "Puglia", clima: "mediterraneo",
+    quadro: "sulle colline murgiane che guardano l'Adriatico" },
+  "it/copertino": { regione: "Puglia", clima: "mediterraneo", vento: "lo scirocco",
+    quadro: "nella piana salentina dei vigneti" },
+  "it/francavilla-fontana": { regione: "Puglia", clima: "mediterraneo",
+    quadro: "sull'altopiano fra le Murge e il Salento" },
+  "it/gioia-del-colle": { regione: "Puglia", clima: "mediterraneo",
+    quadro: "sulla sella piu alta delle Murge, a mezza via fra due mari" },
+  "it/grottaglie": { regione: "Puglia", clima: "mediterraneo",
+    quadro: "sul gradino murgiano sopra la piana di Taranto" },
+  "it/lucera": { regione: "Puglia", clima: "mediterraneo",
+    quadro: "sul colle isolato che domina il Tavoliere" },
+  "it/manduria": { regione: "Puglia", clima: "mediterraneo", vento: "lo scirocco",
+    quadro: "nella piana dei vigneti, dietro il litorale ionico" },
+  "it/massafra": { regione: "Puglia", clima: "mediterraneo",
+    quadro: "sul bordo della gravina, ai piedi delle Murge" },
+  "it/modugno": { regione: "Puglia", clima: "mediterraneo",
+    quadro: "nella piana retrostante Bari, al limite della murgia" },
+  "it/mola-di-bari": { regione: "Puglia", clima: "mediterraneo", acqua: "mare",
+    quadro: "sul litorale roccioso a sud-est del capoluogo" },
+  "it/noicattaro": { regione: "Puglia", clima: "mediterraneo",
+    quadro: "sulla murgia bassa dell'uva, fra Bari e la costa" },
+  "it/putignano": { regione: "Puglia", clima: "mediterraneo",
+    quadro: "sulla murgia dei trulli, sopra le grotte carsiche" },
+  "it/ruvo-di-puglia": { regione: "Puglia", clima: "mediterraneo",
+    quadro: "sul gradino murgiano a monte della piana costiera" },
+  "it/santeramo-in-colle": { regione: "Puglia", clima: "mediterraneo",
+    quadro: "sul punto piu alto dell'alta murgia barese" },
+  "it/terlizzi": { regione: "Puglia", clima: "mediterraneo",
+    quadro: "sulla murgia bassa dei fiori, dietro Molfetta" },
+  "it/triggiano": { regione: "Puglia", clima: "mediterraneo",
+    quadro: "nella cintura immediata a sud-est di Bari" },
+  "it/san-giovanni-rotondo": { regione: "Puglia", clima: "temperato-fresco",
+    quadro: "sul Gargano, nella conca sotto il monte Calvo" },
+
+  // ── CHARGE 3: IL PIEMONTE DELLE COLLINE E DELLO SBOCCO DELLE VALLI ──────────────────────
+  "it/alba": { regione: "Piemonte", clima: "temperato-subcontinentale",
+    quadro: "fra le Langhe e il Roero, sulla riva del Tanaro" },
+  "it/bra": { regione: "Piemonte", clima: "temperato-subcontinentale",
+    quadro: "sul terrazzo fra il Tanaro e le prime Langhe" },
+  "it/carmagnola": { regione: "Piemonte", clima: "temperato-subcontinentale",
+    quadro: "nella pianura del Po a sud del capoluogo" },
+  "it/casale-monferrato": { regione: "Piemonte", clima: "temperato-subcontinentale",
+    quadro: "sulla riva del Po, dove il Monferrato finisce" },
+  "it/chieri": { regione: "Piemonte", clima: "temperato-subcontinentale",
+    quadro: "nella conca collinare a sud-est di Torino" },
+  "it/chivasso": { regione: "Piemonte", clima: "temperato-subcontinentale",
+    quadro: "dove la Dora Baltea raggiunge il Po" },
+  "it/grugliasco": { regione: "Piemonte", clima: "temperato-subcontinentale",
+    quadro: "sul terrazzo della cintura occidentale di Torino" },
+  "it/ivrea": { regione: "Piemonte", clima: "temperato-fresco", vento: "il foehn",
+    quadro: "allo sbocco della valle d'Aosta, sull'anfiteatro morenico" },
+  "it/novi-ligure": { regione: "Piemonte", clima: "temperato-subcontinentale",
+    quadro: "nella piana dello Scrivia, davanti all'Oltregiogo" },
+  "it/pinerolo": { regione: "Piemonte", clima: "temperato-fresco", vento: "il foehn",
+    quadro: "allo sbocco delle valli valdesi, sul Chisone" },
+  "it/tortona": { regione: "Piemonte", clima: "temperato-subcontinentale",
+    quadro: "sullo Scrivia, dove la pianura incontra i colli tortonesi" },
+  "it/venaria-reale": { regione: "Piemonte", clima: "temperato-subcontinentale",
+    quadro: "sul Ceronda, alle porte nord-occidentali di Torino" },
+  "it/mondovi": { regione: "Piemonte", clima: "temperato-fresco",
+    quadro: "su due piani, fra la pianura cuneese e le prime Langhe" },
+  "it/verbania": { regione: "Piemonte", clima: "temperato-sublitoraneo", acqua: "lago",
+    quadro: "sulla sponda occidentale del lago Maggiore, davanti alle isole Borromee" },
+
+  // ── CHARGE 3: IL RESTO DELLA LISTA ──────────────────────────────────────────────────────
+  "it/cantu": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "sulle colline della Brianza comasca, fra i due laghi" },
+  "it/capannori": { regione: "Toscana", clima: "temperato-sublitoraneo",
+    quadro: "nella piana del Serchio, a oriente di Lucca" },
+  "it/massarosa": { regione: "Toscana", clima: "mediterraneo",
+    quadro: "fra il lago di Massaciuccoli e le colline versiliesi" },
+  "it/formigine": { regione: "Emilia-Romagna", clima: "temperato-subcontinentale",
+    quadro: "sulla pianura modenese, al piede della collina" },
+  "it/scandiano": { regione: "Emilia-Romagna", clima: "temperato-subcontinentale",
+    quadro: "sulle prime colline reggiane, a monte della via Emilia" },
+  "it/vignola": { regione: "Emilia-Romagna", clima: "temperato-subcontinentale",
+    quadro: "sul Panaro, dove la collina modenese dei ciliegi finisce" },
+  "it/san-lazzaro": { regione: "Emilia-Romagna", clima: "temperato-subcontinentale",
+    quadro: "sulla via Emilia, dove Bologna finisce verso oriente" },
+  "it/cisterna-di-latina": { regione: "Lazio", clima: "mediterraneo",
+    quadro: "fra i Colli Albani e il margine della piana pontina" },
+  "it/sora": { regione: "Lazio", clima: "temperato-fresco",
+    quadro: "nella valle del Liri, fra i Simbruini e le Mainarde" },
+  "it/san-dona-di-piave": { regione: "Veneto", clima: "temperato-subcontinentale",
+    quadro: "sulla riva del Piave, nella bassa pianura bonificata" },
+  "it/porto-santelpidio": { regione: "Marche", clima: "temperato-sublitoraneo", acqua: "mare",
+    quadro: "sul litorale fra la foce del Chienti e quella del Tenna" },
+  "it/pomigliano-darco": { regione: "Campania", clima: "mediterraneo",
+    quadro: "nella piana a nord-est del Vesuvio, fra gli stabilimenti" },
+  "it/santantimo": { regione: "Campania", clima: "mediterraneo",
+    quadro: "nella piana fitta fra Aversa e il capoluogo" },
+  // Nardo era l'UNICO comune vero rimasto nella lista, e l'ho trovato soltanto confrontando le
+  // chiavi con gli slug della sitemap — leggendo l'elenco mi era sfuggito fra i settantadue
+  // quartieri. E la ragione per cui quel confronto va rifatto a ogni lotto.
+  "it/nardo": { regione: "Puglia", clima: "mediterraneo", vento: "lo scirocco",
+    quadro: "nella piana salentina, a poca distanza dallo Ionio" },
 };
+
+// ── I SETTANTADUE SLUG DELLA SITEMAP CHE QUESTO STRATO NON SERVE, E PERCHE ─────────────────
+//
+// La sitemap di produzione porta 445 URL /weather/italy/<slug>. Questa tabella ne serve 373.
+// I settantadue che restano NON sono una dimenticanza: sono quartieri, frazioni e
+// circoscrizioni, cioe luoghi che non hanno una regione propria da nominare e per i quali
+// l'intera premessa di questo strato non vale. Elencati qui uno per uno perche «il resto sono
+// quartieri» e un'affermazione, e un elenco e una prova.
+//
+// SI RICONOSCONO SOLO A MANO. L'archivio dei luoghi non porta il codice di tipo, e dal nome non
+// si distinguono da una cittadina: «Quarto Oggiaro» ha 182.118 abitanti — piu di Padova — ed e
+// un quartiere di Milano. Lo stesso vale per «Mestre» (147.662), che e la terraferma di Venezia.
+//
+//   ROMA (8)      acilia-castel-fusano-ostia-antica · casal-de-pazzi · casal-palocco ·
+//                 infernetto · lido-di-ostia · san-lorenzo · spinaceto · tor-marancia
+//   NAPOLI (21)   arenella · avvocata · bagnoli · barra · chiaia · chiaiano · fuorigrotta ·
+//                 miano · montecalvario · pianura · piscinola · poggioreale · ponticelli ·
+//                 posillipo · san-carlo-allarena · san-giovanni-a-teduccio · scampia ·
+//                 secondigliano · soccavo · stella · vomero
+//   TORINO (16)   barriera-di-lanzo · barriera-di-milano · borgo-san-paolo · cenisia ·
+//                 don-bosco · lingotto · lucento · mirafiori-nord · mirafiori-sud ·
+//                 nizza-millefonti · pozzo-strada · san-donato · san-paolo · san-salvario ·
+//                 santa-rita · vanchiglia
+//   FIRENZE (9)   campo-di-marte · circoiscrizione-i fino a circoiscrizione-viii — le otto
+//                 circoscrizioni, col refuso dell'archivio compreso («circoiscrizione»)
+//   MILANO (3)    municipio-8-di-milano · quarto-oggiaro · chinatown
+//   ALTRI (15)    arcella (Padova) · carbonara-di-bari (Bari) · monte-rosello (Sassari) ·
+//                 marghera e mestre (Venezia) · marina-di-carrara (Carrara) ·
+//                 pallanza-intra-suna (Verbania) · casa-santa (Erice) · quattromiglia (Rende) ·
+//                 nicastro (Lamezia Terme) · monterusciello (Pozzuoli) ·
+//                 rossano-stazione (Corigliano-Rossano) · mira-taglio (Mira) ·
+//                 san-miniato-basso (San Miniato) · romano-banco (Buccinasco)
+//
+// DUE CASI AMBIGUI, decisi e non indovinati:
+//   `san-donato` e `san-paolo` esistono anche come comuni (San Donato Milanese ha il suo slug
+//   proprio in questa tabella, San Paolo e un piccolo comune bresciano), ma sul pool dei luoghi
+//   lo slug nudo appartiene ai quartieri TORINESI, che sono molto piu grandi. Stessa regola per
+//   `stella`: quartiere di Napoli, non il comune savonese.
+//
+// LA PROVA DI CHIUSURA non e «tutti i lotti fatti», e questa sottrazione:
+//   chiavi 373 | slug della sitemap 445 | chiavi SENZA URL 0 | slug senza chiave 72
+// cioe esattamente i settantadue elencati qui sopra. Nessuna chiave morta, nessun luogo
+// dimenticato in silenzio.
+
+/** Gli slug della sitemap che questo strato NON serve, con il motivo nel commento qui sopra.
+ *
+ *  Sta qui come costante e non solo come commento perche il guardiano la legge: nessuna chiave
+ *  della tabella puo essere uno di questi, e un lotto futuro che aggiungesse Mestre o Quarto
+ *  Oggiaro — i due che per abitanti sembrano citta — fallirebbe subito invece di scrivere la
+ *  regione di Venezia o di Milano sopra un quartiere. */
+export const IT_NON_SERVITI: readonly string[] = [
+  // Roma
+  "acilia-castel-fusano-ostia-antica", "casal-de-pazzi", "casal-palocco", "infernetto",
+  "lido-di-ostia", "san-lorenzo", "spinaceto", "tor-marancia",
+  // Napoli
+  "arenella", "avvocata", "bagnoli", "barra", "chiaia", "chiaiano", "fuorigrotta", "miano",
+  "montecalvario", "pianura", "piscinola", "poggioreale", "ponticelli", "posillipo",
+  "san-carlo-allarena", "san-giovanni-a-teduccio", "scampia", "secondigliano", "soccavo",
+  "stella", "vomero",
+  // Torino
+  "barriera-di-lanzo", "barriera-di-milano", "borgo-san-paolo", "cenisia", "don-bosco",
+  "lingotto", "lucento", "mirafiori-nord", "mirafiori-sud", "nizza-millefonti", "pozzo-strada",
+  "san-donato", "san-paolo", "san-salvario", "santa-rita", "vanchiglia",
+  // Firenze — le otto circoscrizioni, col refuso dell'archivio
+  "campo-di-marte", "circoiscrizione-i", "circoiscrizione-ii", "circoiscrizione-iii",
+  "circoiscrizione-iv", "circoiscrizione-v", "circoiscrizione-vi", "circoiscrizione-vii",
+  "circoiscrizione-viii",
+  // Milano
+  "municipio-8-di-milano", "quarto-oggiaro", "chinatown",
+  // frazioni e quartieri sparsi
+  "arcella", "carbonara-di-bari", "monte-rosello", "marghera", "mestre", "marina-di-carrara",
+  "pallanza-intra-suna", "casa-santa", "quattromiglia", "nicastro", "monterusciello",
+  "rossano-stazione", "mira-taglio", "san-miniato-basso", "romano-banco",
+];
 
 /** Gli alias: una chiave scritta altrimenti che porta alla stessa riga. Vuoto finche non
  *  serve — una riga qui dentro non deve MAI nascere da un'ipotesi, ma da uno slug visto
