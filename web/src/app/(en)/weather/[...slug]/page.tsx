@@ -4,8 +4,15 @@ import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import { notFound } from "next/navigation";
 import { countryName, cityPath, cityHitMatchesSlug, cityHitYieldsToRegion, PRIMARY_CITY_MIN_POP, REGION_HUB_MIN_CITIES } from "@/lib/seo/place-format";
 import { canonicalCityPath } from "@/lib/seo/city-canonical";
-import { resolveCityServer } from "@/lib/seo/resolve-city-server";
-import { citiesInRegion, resolveCityDb, resolveCityLoose, resolveRegion, topCityParams } from "@/lib/db/seo";
+import { citiesInRegion, topCityParams } from "@/lib/db/seo";
+// Dieselbe Auflösung braucht generateMetadata UND der Seitenkörper; die Schicht darüber
+// macht daraus EINEN Abruf je Anfrage. Siehe lib/seo/resolve-request-cached.
+import {
+  resolveCityDbSafeOnce,
+  resolveCityLooseOnce,
+  resolveCityServerOnce,
+  resolveRegionOnce,
+} from "@/lib/seo/resolve-request-cached";
 import { SITE_URL } from "@/lib/site";
 import { seoDict, pathHreflang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
@@ -54,23 +61,17 @@ function parse(slug: string[]): { variant: ForecastVariant | null; citySegs: str
 // of sitemap URLs fall through to the fuzzy geocode and can soft-404. DB-guarded: on any
 // Postgres unavailability it returns null so the page still resolves via the geocode
 // fallback with the DB down. Same `City` shape → rendered identically.
-async function resolveCityDbSafe(segs: string[]) {
-  try {
-    return await resolveCityDb(segs);
-  } catch {
-    return null;
-  }
-}
+const resolveCityDbSafe = resolveCityDbSafeOnce;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const { variant, citySegs } = parse(slug);
-  const r = await resolveCityLoose(citySegs);
+  const r = await resolveCityLooseOnce(citySegs);
   // A loose city hit that is NOT the slug that was asked for is either a legitimate alias
   // (muenchen → munich) or a REGION HUB the city resolver captured. Only resolveRegion tells them
   // apart, and it runs ONLY for that mismatching minority — every URL the sitemap emits matches by
   // construction. If no region claims the path, the alias stands exactly as before.
-  const regionFirst = !variant && r && (!cityHitMatchesSlug(r.city, citySegs) || cityHitYieldsToRegion(r.city)) ? await resolveRegion(slug) : null;
+  const regionFirst = !variant && r && (!cityHitMatchesSlug(r.city, citySegs) || cityHitYieldsToRegion(r.city)) ? await resolveRegionOnce(slug) : null;
   if (r && !regionFirst) {
     const country = countryName(r.city.countryCode);
     // VERIFIED canonical, not merely built: a two-level URL is only canonical if it resolves back
@@ -130,7 +131,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
   // /weather/<country>/<region> hub — either no city of that slug at all, or one that only
   // resembled it (regionFirst, already resolved above; never resolved twice).
-  const reg = regionFirst ?? (variant ? null : await resolveRegion(slug));
+  const reg = regionFirst ?? (variant ? null : await resolveRegionOnce(slug));
   if (reg) {
     const country = countryName(reg.countryCode);
     const title = clampTitle(`${reg.regionName} Weather — Forecasts for Every City`);
@@ -155,7 +156,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // "delegation-de-djerba-midoun") — geocode it so the page is reachable + (if
   // populated) indexable instead of 404ing. Canonical points at the resolved city's
   // clean path so Google consolidates any messy alias onto the real page.
-  const fb = reg ? null : ((await resolveCityDbSafe(citySegs)) ?? (await resolveCityServer(citySegs)));
+  const fb = reg ? null : ((await resolveCityDbSafe(citySegs)) ?? (await resolveCityServerOnce(citySegs)));
   if (fb) {
     const country = countryName(fb.countryCode);
     const basePath = cityPath(fb);
@@ -181,19 +182,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CityWeatherPage({ params }: Props) {
   const { slug } = await params;
   const { variant, citySegs } = parse(slug);
-  const r = await resolveCityLoose(citySegs);
+  const r = await resolveCityLooseOnce(citySegs);
   // A loose city hit that is NOT the slug that was asked for is either a legitimate alias
   // (muenchen → munich) or a REGION HUB the city resolver captured. Only resolveRegion tells them
   // apart, and it runs ONLY for that mismatching minority — every URL the sitemap emits matches by
   // construction. If no region claims the path, the alias stands exactly as before.
-  const regionFirst = !variant && r && (!cityHitMatchesSlug(r.city, citySegs) || cityHitYieldsToRegion(r.city)) ? await resolveRegion(slug) : null;
+  const regionFirst = !variant && r && (!cityHitMatchesSlug(r.city, citySegs) || cityHitYieldsToRegion(r.city)) ? await resolveRegionOnce(slug) : null;
   if (regionFirst) return <RegionHub region={regionFirst} lang="en" />;
   if (r) return <CityWeather city={r.city} lang="en" variant={variant ?? undefined} />;
   if (!variant) {
-    const reg = await resolveRegion(slug);
+    const reg = await resolveRegionOnce(slug);
     if (reg) return <RegionHub region={reg} lang="en" />;
   }
-  const fb = (await resolveCityDbSafe(citySegs)) ?? (await resolveCityServer(citySegs));
+  const fb = (await resolveCityDbSafe(citySegs)) ?? (await resolveCityServerOnce(citySegs));
   if (fb) return <CityWeather city={fb} lang="en" variant={variant ?? undefined} />;
   notFound();
 }

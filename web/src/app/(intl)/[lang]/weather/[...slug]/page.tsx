@@ -3,13 +3,15 @@ import { clampTitle } from "@/lib/seo/title-clamp";
 import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import { notFound } from "next/navigation";
 import { countryName, cityPath, cityHitMatchesSlug, cityHitYieldsToRegion, PRIMARY_CITY_MIN_POP } from "@/lib/seo/place-format";
-import { citiesInRegion, resolveCityLoose, resolveRegion } from "@/lib/db/seo";
+import { citiesInRegion } from "@/lib/db/seo";
+// Dieselbe Auflösung braucht generateMetadata UND der Seitenkörper; die Schicht darüber
+// macht daraus EINEN Abruf je Anfrage. Siehe lib/seo/resolve-request-cached.
+import { resolveCityLooseOnce, resolveCityServerOnce, resolveRegionOnce } from "@/lib/seo/resolve-request-cached";
 import { canonicalCityPath } from "@/lib/seo/city-canonical";
 import { SITE_URL } from "@/lib/site";
 import { seoDict, pathHreflang, isSeoLang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { ogCityImage } from "@/lib/seo/og-url";
-import { resolveCityServer } from "@/lib/seo/resolve-city-server";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { isForecastVariant, hasVariantLocale, variantStrings, VARIANT_MIN_POP, type ForecastVariant } from "@/lib/seo/forecast-variant";
 import { CityWeather } from "@/components/seo/CityWeather";
@@ -56,11 +58,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { variant, citySegs } = parseVariant(slug);
   // A variant suffix is only honoured for languages with localized variant copy.
   if (variant && !hasVariantLocale(lang)) return { title: "Weather — not found" };
-  const r = await resolveCityLoose(variant ? citySegs : slug);
+  const r = await resolveCityLooseOnce(variant ? citySegs : slug);
   // Same precedence rule as the (en) twin: a loose city hit that is not the slug asked for may be
   // a REGION HUB the city resolver captured. resolveRegion runs only for that mismatching minority.
   const segs = variant ? citySegs : slug;
-  const regionFirst = !variant && r && (!cityHitMatchesSlug(r.city, segs) || cityHitYieldsToRegion(r.city)) ? await resolveRegion(slug) : null;
+  const regionFirst = !variant && r && (!cityHitMatchesSlug(r.city, segs) || cityHitYieldsToRegion(r.city)) ? await resolveRegionOnce(slug) : null;
   if (r && !regionFirst) {
     const t = seoDict(lang);
     // The name and country as THIS page's language writes them. The body always localized both,
@@ -135,7 +137,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
   // Region hubs have no time-variants; only attempt region resolution for a bare path. `regionFirst`
   // is reused when the precedence rule above already resolved it — never resolved twice.
-  const reg = regionFirst ?? (variant ? null : await resolveRegion(slug));
+  const reg = regionFirst ?? (variant ? null : await resolveRegionOnce(slug));
   if (reg) {
     // Region hubs had the same split as the city branch: a German page titled "Bavaria Wetter"
     // (measured live 22.08.2026 on /de/weather/germany/bavaria) because both the region and the
@@ -159,7 +161,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Not in the curated dataset (e.g. a reverse-geocoded admin name) — geocode it so the
   // localized page is reachable + (if populated) indexable instead of 404ing. Canonical
   // points at the resolved city's clean path so Google consolidates messy aliases.
-  const fb = await resolveCityServer(variant ? citySegs : slug);
+  const fb = await resolveCityServerOnce(variant ? citySegs : slug);
   if (fb) {
     const t = seoDict(lang);
     // Same treatment as the curated branch above — a geocoded place is no less German on a
@@ -203,17 +205,17 @@ export default async function LocalizedCityWeatherPage({ params }: Props) {
   const { variant, citySegs } = parseVariant(slug);
   // A variant suffix is only honoured for languages with localized variant copy.
   if (variant && !hasVariantLocale(lang)) notFound();
-  const r = await resolveCityLoose(variant ? citySegs : slug);
+  const r = await resolveCityLooseOnce(variant ? citySegs : slug);
   // Same precedence rule as the (en) twin: a loose city hit that is not the slug asked for may be
   // a REGION HUB the city resolver captured. resolveRegion runs only for that mismatching minority.
   const segs = variant ? citySegs : slug;
-  const regionFirst = !variant && r && (!cityHitMatchesSlug(r.city, segs) || cityHitYieldsToRegion(r.city)) ? await resolveRegion(slug) : null;
+  const regionFirst = !variant && r && (!cityHitMatchesSlug(r.city, segs) || cityHitYieldsToRegion(r.city)) ? await resolveRegionOnce(slug) : null;
   if (regionFirst) return <RegionHub region={regionFirst} lang={lang} />;
   if (r) return <CityWeather city={r.city} lang={lang} variant={variant ?? undefined} />;
   // Region hubs have no time-variants.
-  const reg = variant ? null : await resolveRegion(slug);
+  const reg = variant ? null : await resolveRegionOnce(slug);
   if (reg) return <RegionHub region={reg} lang={lang} />;
-  const fb = await resolveCityServer(variant ? citySegs : slug);
+  const fb = await resolveCityServerOnce(variant ? citySegs : slug);
   if (fb) return <CityWeather city={fb} lang={lang} variant={variant ?? undefined} />;
   notFound();
 }

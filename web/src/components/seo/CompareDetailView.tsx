@@ -187,12 +187,54 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
   const bLoc = holidayLabel(citySlug(b), lang) ?? localizedCity(b.name, lang, b.countryCode);
   const viewLang = translated ? lang : undefined; // undefined → CompareView follows client locale (EN base)
 
-  // Parent-city reverse-geocodes don't depend on the briefs, so fire them off NOW and
-  // await them later — one network stage instead of two.
+  // FOUR network stages need nothing from each other — each one is reachable from the pair
+  // alone: the parent-city reverse-geocodes, the bundled brief, the two climate normals and the
+  // country's top cities. Until 06.10.2026 only the first was hoisted and the other three ran one
+  // behind the other, so a cold page paid their SUM. Measured cold at the production proxy on
+  // 04.10.2026: kyoto-vs-tokyo 24,7 s, copenhagen-vs-stockholm 22,5 s, and milan-vs-rome died as
+  // a 504 at 60 s before any of it mattered. Warm the same page is 0,2-0,3 s, so this cost falls
+  // once per ISR window and pair — which is exactly the crawl that decides whether the pair gets
+  // indexed. Started HERE and awaited where each is first needed, the cold path costs the LONGEST
+  // of the four instead of the total.
   const revPromise = Promise.all([
     reverseGeocodeDirect(a.lat, a.lon),
     reverseGeocodeDirect(b.lat, b.lon),
   ]).catch(() => [null, null] as [null, null]);
+  // Monthly climate normals for the "When to go?" (Wann & Wo) month-by-month comparison — the SEO
+  // long-tail Weathervio is uniquely placed to own ("Wo ist es im November wärmer: Mallorca oder
+  // Teneriffa?"). Cached + best-effort; the section only renders when BOTH places have real data.
+  const climYear = new Date().getUTCFullYear();
+  const climPromise = Promise.all([
+    getClimateDirectCached(a.lat, a.lon, climYear).catch(() => null),
+    getClimateDirectCached(b.lat, b.lon, climYear).catch(() => null),
+  ]);
+  // Major cities of the PRIMARY city's country (population-ranked) for the third suggestion list,
+  // and the indexed slug each of its pills may link to. These two DO chain onto each other, but
+  // onto nothing above — so the pair runs alongside the brief instead of behind it. Computed
+  // server-side so the place dataset never reaches the client.
+  const suggestPromise = (async () => {
+    const skip = new Set([a.name.toLowerCase(), b.name.toLowerCase()]);
+    const seen = new Set<string>();
+    const countryCities: Array<[string, string]> = [];
+    for (const c of await topCitiesOf(a.countryCode, 30)) {
+      const k = c.name.toLowerCase();
+      if (skip.has(k) || seen.has(k)) continue;
+      seen.add(k);
+      countryCities.push([c.name, c.countryCode]);
+      if (countryCities.length >= 14) break;
+    }
+    // Where each suggestion pill may link: the pair's INDEXED slug, resolved with the same rule
+    // the target page applies to itself. Pairs without one are left out and their pill does not
+    // render — the country-scoped links CompareView used to build were noindex on every page.
+    // See lib/seo/compare-suggest-targets.ts.
+    const suggestTargets = await compareSuggestTargets(a, [...countryCities, ...allPopularCities()]);
+    return { countryCities, suggestTargets };
+  })();
+  // The no-data branch below returns WITHOUT awaiting this one. An eagerly started promise that
+  // nobody awaits reports an unhandled rejection and takes the render with it, so the rejection is
+  // marked handled here — on a derived promise, which leaves the `await` further down throwing the
+  // real error exactly as the sequential version did.
+  void suggestPromise.catch(() => {});
 
   let briefs: Awaited<ReturnType<typeof getBriefsDirect>> = [];
   try {
@@ -202,14 +244,7 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
   }
   const [ba, bb] = briefs;
 
-  // Monthly climate normals for the "When to go?" (Wann & Wo) month-by-month comparison — the SEO
-  // long-tail Weathervio is uniquely placed to own ("Wo ist es im November wärmer: Mallorca oder
-  // Teneriffa?"). Cached + best-effort; the section only renders when BOTH places have real data.
-  const climYear = new Date().getUTCFullYear();
-  const [climA, climB] = await Promise.all([
-    getClimateDirectCached(a.lat, a.lon, climYear).catch(() => null),
-    getClimateDirectCached(b.lat, b.lon, climYear).catch(() => null),
-  ]);
+  const [climA, climB] = await climPromise;
   const monthly = climA && climB && hasClimateData(climA) && hasClimateData(climB)
     ? { aTemp: climA.monthlyTempNormal, aPrecip: climA.monthlyPrecipNormal, bTemp: climB.monthlyTempNormal, bPrecip: climB.monthlyPrecipNormal }
     : null;
@@ -361,23 +396,7 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
     faqLd(faqs),
   ]);
 
-  // Major cities of the PRIMARY city's country (population-ranked), for the third
-  // suggestion list. Computed server-side so the place dataset never reaches the client.
-  const skip = new Set([a.name.toLowerCase(), b.name.toLowerCase()]);
-  const seen = new Set<string>();
-  const countryCities: Array<[string, string]> = [];
-  for (const c of await topCitiesOf(a.countryCode, 30)) {
-    const k = c.name.toLowerCase();
-    if (skip.has(k) || seen.has(k)) continue;
-    seen.add(k);
-    countryCities.push([c.name, c.countryCode]);
-    if (countryCities.length >= 14) break;
-  }
-  // Where each suggestion pill may link: the pair's INDEXED slug, resolved with the same rule the
-  // target page applies to itself. Pairs without one are left out and their pill does not render —
-  // the country-scoped links CompareView used to build were noindex on every page. See
-  // lib/seo/compare-suggest-targets.ts.
-  const suggestTargets = await compareSuggestTargets(a, [...countryCities, ...allPopularCities()]);
+  const { countryCities, suggestTargets } = await suggestPromise;
 
   // Ad monetizability mirrors the page's own index decision (compareDetailMetadata):
   // only the canonical showcase/indexable pair carries ads; the reverse direction,
