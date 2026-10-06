@@ -1,6 +1,6 @@
 import "server-only";
 import { OM, applyOpenMeteoKey } from "@/app/api/_upstream";
-import { ssrFetch } from "@/lib/server/upstream";
+import { ssrFetch, SSR_UPSTREAM_SOLE_SOURCE_TIMEOUT_MS } from "@/lib/server/upstream";
 
 // Thermal / soaring (paragliding & gliding) weather for a coordinate, server-side and ISR-cached.
 // Built on the Open-Meteo forecast API. The headline signal for soaring pilots is how HIGH the
@@ -187,7 +187,8 @@ export async function getSoaringDirect(lat: number, lon: number, revalidate = 18
       `&current=${CURRENT}&hourly=${HOURLY}&daily=${DAILY}` +
       `&timezone=auto&forecast_days=3`,
   );
-  const res = await ssrFetch(url, { revalidate });
+  // Einzige Quelle dieser Seite — siehe SSR_UPSTREAM_SOLE_SOURCE_TIMEOUT_MS.
+  const res = await ssrFetch(url, { revalidate, timeoutMs: SSR_UPSTREAM_SOLE_SOURCE_TIMEOUT_MS });
   if (!res.ok) throw new Error(`soaring_${res.status}`);
   const d = (await res.json()) as {
     elevation?: number;
