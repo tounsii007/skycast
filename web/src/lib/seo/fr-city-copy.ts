@@ -384,6 +384,14 @@ export function frCityTitle(label: string, lang: string, place: FrVilleRef): str
  * qu'à des questions VIVANTES — le temps qu'il fait, s'il pleuvra aujourd'hui — donc la question
  * que Google pose réellement n'avait aucune réponse sur la page.
  *
+ * TROIS LÀ OÙ IL Y A DE L'EAU. Mesuré le 06.10.2026 : sur quatre villes d'eau testées, le
+ * bloc « Autres questions » place la température de l'eau en PREMIÈRE ou DEUXIÈME position,
+ * au-dessus de toute question de prévision — Biarritz, Thonon-les-Bains et Sète en premier,
+ * Saint-Malo en deuxième, Annecy pour son lac. Les villes sans eau n'ont rien de comparable.
+ * La réponse ne cite AUCUN chiffre : elle explique le décalage d'un à deux mois sur l'air,
+ * qui est la chose que le chiffre du jour ne dit pas et qui ne change pas d'un passage de
+ * robot à l'autre. Le champ `eau` de fr-city-facts dit où la question a lieu d'être.
+ *
  * DEUX, ET PAS TROIS. « Quelle est la meilleure période pour aller à … ? » sort aussi en
  * « Autres questions » (mesuré sur Annecy), et elle est refusée ici pour la raison qui a fait
  * refuser les mêmes côté américain : elle ne se DÉDUIT pas de cette table. Le bon mois est la
@@ -431,6 +439,15 @@ export function frCityFaq(
     faq.push({
       q: `Quel vent souffle à ${nom} ?`,
       a: `Le vent régional porte ici un nom — ${f.vent} — et sa présence change une journée plus sûrement que deux degrés de plus ou de moins : il assèche l'air, dégage le ciel et fait tomber le ressenti. ${nom} se tient ${f.cadre}, ${dIn} ; ${f.climat === "tropical" ? "quand il faiblit, l'air devient lourd et les averses de relief prennent le relais." : "les autres jours, les perturbations arrivent avec la circulation d'ouest des latitudes moyennes."}`,
+    });
+  }
+  if (f.eau) {
+    const mer = f.eau === "mer";
+    faq.push({
+      q: `Quelle est la température de l'eau${mer ? " de mer" : " du lac"} à ${nom} ?`,
+      a: mer
+        ? `L'eau de mer suit l'air avec un à deux mois de retard : elle est au plus froid à la fin de l'hiver, bien après les nuits les plus froides, et au plus chaud à la fin de l'été, longtemps après le solstice. C'est ce décalage qui fait qu'à ${nom}, ${f.cadre}, la baignade reste praticable en septembre quand les journées raccourcissent déjà, et qu'un mois de juin ensoleillé peut laisser l'eau fraîche. Un vent de terre soutenu la refroidit en outre de quelques degrés en une journée, en faisant remonter l'eau profonde le long du rivage.`
+        : `Un lac se réchauffe plus vite que la mer et garde malgré tout son retard sur l'air : il atteint son maximum à la fin de l'été, quand les jours ont commencé à raccourcir, et sa profondeur décide de la vitesse à laquelle il remonte au printemps. À ${nom}, ${f.cadre}, c'est pourquoi une belle journée de juin ne garantit pas une eau tiède, et pourquoi l'eau reste douce longtemps après les premières fraîcheurs de l'automne.`,
     });
   }
   return faq;

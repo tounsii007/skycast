@@ -359,14 +359,18 @@ describe("fr-city-copy: die FAQ", () => {
     expect(frCityFaq("fr", { countryCode: "FR", name: "Saint-Denis", slug: "saint-denis", shadowed: true })).toEqual([]);
   });
 
-  it("stellt die Windfrage nur dort, wo es einen benannten Wind gibt", () => {
+  it("stellt Wind- und Wasserfrage nur dort, wo die Zeile sie traegt", () => {
     const schlecht: string[] = [];
     for (const [cle, f] of Object.entries(FR_VILLES)) {
       const [cc, slug] = cle.split("/");
       const faq = frCityFaq("fr", { countryCode: cc.toUpperCase(), name: slug, slug });
-      const erwartet = f.vent ? 2 : 1;
+      // Eine Frage immer (Klimatyp), dazu je eine fuer den benannten Wind und fuer das
+      // Wasser. Beide nur dort, wo die Zeile sie wirklich traegt.
+      const erwartet = 1 + (f.vent ? 1 : 0) + (f.eau ? 1 : 0);
       if (faq.length !== erwartet) schlecht.push(`${cle}: ${faq.length} Fragen statt ${erwartet}`);
       if (!f.vent && faq.some((x) => /vent souffle/.test(x.q))) schlecht.push(`${cle}: Windfrage ohne Wind`);
+      if (!f.eau && faq.some((x) => /température de l'eau/.test(x.q))) schlecht.push(`${cle}: Wasserfrage ohne Wasser`);
+      if (f.eau === "lac" && faq.some((x) => /de mer/.test(x.q))) schlecht.push(`${cle}: Meerfrage an einem See`);
     }
     expect(schlecht.slice(0, 15).join("\n")).toBe("");
   });
