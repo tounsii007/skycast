@@ -39,6 +39,7 @@ import { dtf } from "@/lib/intl-cache";
 import { labelSep } from "@/lib/i18n-punctuation";
 import { deCityCopy, deVerticalLead, deViewTitle } from "@/lib/seo/de-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
+import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
 
 const round = (n: number) => Math.round(n);
@@ -244,6 +245,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
   // française de cette page (lib/seo/fr-city-copy). undefined partout ailleurs, et
   // l'appelant l'écarte, donc au pire il manque un paragraphe.
   const frContext = frCityCopy("climate", lang, city);
+  const ptContext = ptCityCopy("climate", lang, city);
 
   const cityStory = climateCityParagraph(lang, {
     name: cityLoc,
@@ -462,7 +464,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
       />
       <AdInArticle />
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[cityStory, deContext, usContext, frContext]} />
+      <ViewProse paragraphs={[cityStory, deContext, usContext, frContext, ptContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

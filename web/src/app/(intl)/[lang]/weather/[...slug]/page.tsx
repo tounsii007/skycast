@@ -24,6 +24,7 @@ import { windowVariantDescription } from "@/lib/seo/city-vertical-meta";
 import { cityDescOverride } from "@/lib/seo/city-desc-overrides";
 import { deCityProfile, deCityTitle, deVariantTitle } from "@/lib/seo/de-city-copy";
 import { frCityCopy, frCityTitle } from "@/lib/seo/fr-city-copy";
+import { ptCityCopy, ptCityTitle } from "@/lib/seo/pt-city-copy";
 import { composeMetaDesc, fitMetaDesc } from "@/lib/seo/meta-description";
 
 // Split a trailing time-variant (tomorrow/weekend/14-days/hourly) off the slug.
@@ -97,7 +98,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // portait « par heure et sur 16 jours », deux formules que la recherche française
     // n'emploie pas, et il lui manquait « demain ». Voir lib/seo/fr-city-copy (frCityTitle).
     const frTitle = variant ? undefined : frCityTitle(label, lang, r.city);
-    const title = clampTitle(deTitle ?? frTitle ?? (vs ? vs.metaTitle[variant!](label) : t.metaTitle(label)));
+    // E o mesmo do lado portugues. O titulo comum dizia «{c}: tempo hoje, por hora e a 16
+    // dias», e dois tercos da sua cauda nao sao pesquisas portuguesas: no Google Trends
+    // Portugal, media de doze meses, «tempo amanha» vale 77,2 e nao figurava no titulo,
+    // «tempo hora a hora» vale 0 e ocupava-lhe o lugar, e «16 dias» nao aparece em nenhuma
+    // SERP portuguesa — tempo.pt, otempo.pt e Ventusky titulam todos a 14 dias. Ver
+    // lib/seo/pt-city-copy (ptCityTitle).
+    const ptTitle = variant ? undefined : ptCityTitle(label, lang, r.city);
+    const title = clampTitle(deTitle ?? frTitle ?? ptTitle ?? (vs ? vs.metaTitle[variant!](label) : t.metaTitle(label)));
     const description = variant
       ? windowVariantDescription(variant, lang, r.city, vs!.metaDesc[variant](cityLoc, country))
       // Base page: lead with the hand-written profile where one exists (same rule as the (en) twin).
@@ -110,7 +118,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       // deCityProfile. C'est la même chaîne que CityWeather pose dans le corps de la page, donc
       // le snippet et le premier paragraphe disent la même chose. Voir lib/seo/fr-city-copy.
       : composeMetaDesc(
-          cityDescOverride(r.city, lang, cityLoc) ?? deCityProfile(lang, r.city) ?? frCityCopy("weather", lang, r.city),
+          cityDescOverride(r.city, lang, cityLoc) ?? deCityProfile(lang, r.city) ?? frCityCopy("weather", lang, r.city) ?? ptCityCopy("weather", lang, r.city),
           t.metaDesc(cityLoc, country),
         );
     // VERIFIED canonical — same rule as the (en) twin (lib/seo/city-canonical).
@@ -177,7 +185,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const deFbTitle = variant
       ? deVariantTitle(variant, cityLoc, lang, fb)
       : deCityTitle(cityLoc, lang, fb);
-    const title = clampTitle(deFbTitle ?? (vs ? vs.metaTitle[variant!](cityLoc) : t.metaTitle(cityLoc)));
+    // Uma localidade geocodificada nao e menos portuguesa do que a vizinha curada, e esta
+    // linha e o cumprimento da promessa do comentario acima — do lado alemao ela ja existia.
+    const ptFbTitle = variant ? undefined : ptCityTitle(cityLoc, lang, fb);
+    const title = clampTitle(deFbTitle ?? ptFbTitle ?? (vs ? vs.metaTitle[variant!](cityLoc) : t.metaTitle(cityLoc)));
     const description = windowVariantDescription(variant, lang, fb, vs ? vs.metaDesc[variant!](cityLoc, country) : t.metaDesc(cityLoc, country));
     const robots = primaryCityRobots(fb, hasForecastData(await getForecastCached(fb.lat, fb.lon, fb.timezone)), variant ? VARIANT_MIN_POP : PRIMARY_CITY_MIN_POP);
     const indexable = !robots;

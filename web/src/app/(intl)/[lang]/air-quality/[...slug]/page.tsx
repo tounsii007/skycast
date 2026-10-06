@@ -14,6 +14,7 @@ import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
 import { deViewTitle } from "@/lib/seo/de-city-copy";
 import { frViewTitle } from "@/lib/seo/fr-city-copy";
+import { ptViewTitle } from "@/lib/seo/pt-city-copy";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { AirQuality } from "@/components/seo/AirQuality";
 
@@ -51,8 +52,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // en revanche une erreur de fait, d'où la porte langue + pays. Voir lib/seo/fr-city-copy.
   // Deutsch vor Franzoesisch vor der gemeinsamen Vorlage: beide Schichten geben ausserhalb
   // ihres eigenen Landes undefined zurueck, sie schliessen sich also aus.
+  // E o mesmo do lado portugues, por tres defeitos medidos a 06.10.2026 no titulo comum
+  // «{city}: qualidade do ar — AQI, PM2.5 e pólen»: «AQI» e um acronimo ingles que a pesquisa
+  // portuguesa nao usa, «PM2.5» escreve o decimal com ponto onde o portugues escreve virgula,
+  // e «pólen» poe esta pagina a concorrer com a pagina de polen do proprio sitio.
+  // Ver lib/seo/pt-city-copy (ptViewTitle).
   const title = deViewTitle("air", cityTitle, lang, city)
     ?? frViewTitle("air", cityTitle, lang, city)
+    ?? ptViewTitle("air", cityTitle, lang, city)
     ?? ps(lang, "aqi.metaTitle", { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.

@@ -35,6 +35,7 @@ import { Breadcrumb } from "@/components/seo/Breadcrumb";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { deCityCopy } from "@/lib/seo/de-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
+import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
 import { CitySuggestions } from "@/components/seo/CitySuggestions";
 import { ShuffledDestinations } from "@/components/seo/ShuffledDestinations";
@@ -285,6 +286,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
   // française de cette page (lib/seo/fr-city-copy). undefined partout ailleurs, et
   // l'appelant l'écarte, donc au pire il manque un paragraphe.
   const frContext = frCityCopy("besttime", lang, { name: p.name, countryCode: p.countryCode, slug: p.slug });
+  const ptContext = ptCityCopy("besttime", lang, { name: p.name, countryCode: p.countryCode, slug: p.slug });
   const prefix = lang === "en" ? "" : `/${lang}`;
   // "Urlaubsvergleiche" — hybrid holiday-comparison strip (flags per place). SSR seeded 20 for
   // crawlable links that rotate per ISR bucket (Google keeps discovering the ≤150 pool); the
@@ -398,7 +400,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
         {/* The place's own evergreen paragraph (sun geometry, latitude, day length). It needs no
             climate brief at all and was being thrown away with it — the degraded page is where a
             paragraph of real, place-specific text is worth MOST, not least. */}
-        <ViewProse paragraphs={[sunContext, deContext, usContext, frContext]} />
+        <ViewProse paragraphs={[sunContext, deContext, usContext, frContext, ptContext]} />
         <div className="flex flex-wrap gap-2">
           {climateHref && secondaryIndexable && (
             <Link href={climateHref} className="chip">{t("unavailableLink")}</Link>
@@ -800,7 +802,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
         <HolidayCompareStrip pool={holidayPool} initial={holidayInitial} lang={lang} />
       )}
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[sunContext, deContext, usContext, frContext]} />
+      <ViewProse paragraphs={[sunContext, deContext, usContext, frContext, ptContext]} />
       <FaqList faqs={faqs} lang={lang} />
       {/* Single pre-footer ad (the mid-page unit above already covers this page); keeps ad
           density — and CLS/CWV headroom — sensible on an otherwise strong SEO page. */}

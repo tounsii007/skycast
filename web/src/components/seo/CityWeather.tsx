@@ -45,6 +45,7 @@ import { cityClimateIntro } from "@/lib/seo/city-climate-intro";
 import { cityDescOverride, cityProfileHeading } from "@/lib/seo/city-desc-overrides";
 import { usCityFaq } from "@/lib/seo/us-city-copy";
 import { frCityCopy, frCityFaq } from "@/lib/seo/fr-city-copy";
+import { ptCityCopy, ptCityFaq } from "@/lib/seo/pt-city-copy";
 import { deCityCopy, deCityProfile } from "@/lib/seo/de-city-copy";
 import { citySiteParagraph } from "@/lib/seo/city-site-facts";
 import { provenanceText, climateIntroLocalized } from "@/lib/seo/city-page-locales";
@@ -692,6 +693,12 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // autre langue et tout autre pays, donc aucune autre FAQ ne change.
   // Voir lib/seo/fr-city-copy (frCityFaq).
   faqs.push(...frCityFaq(lang, city, cityLoc));
+  // E as que o «As pessoas tambem perguntam» do Google faz para as localidades portuguesas: o
+  // tipo de clima, o vento com nome proprio, e a temperatura da agua — que na costa oeste tem
+  // uma causa que mais nenhum pais tem assim, o afloramento costeiro que a nortada provoca.
+  // Lista vazia para qualquer outra lingua e qualquer outro pais, por isso nenhuma outra FAQ
+  // muda. Ver lib/seo/pt-city-copy (ptCityFaq).
+  faqs.push(...ptCityFaq(lang, city, cityLoc));
   faqs.push({ q: t.faqSourceQ(cityLoc), a: t.faqSourceA(cityLoc) });
   const updatedIso = new Date().toISOString(); // ISR render/revalidation time
   const ld = jsonLdScript([
@@ -770,7 +777,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // handgeschriebene Portraet hat in jedem Fall Vorrang.
   const cityProfile = variant
     ? null
-    : (cityDescOverride(city, lang, cityLoc) ?? deCityProfile(lang, city) ?? frCityCopy("weather", lang, city));
+    : (cityDescOverride(city, lang, cityLoc) ?? deCityProfile(lang, city) ?? frCityCopy("weather", lang, city) ?? ptCityCopy("weather", lang, city));
 
   // Up to two derived sentences about THIS city right now, at most one per family, silent where the
   // week supports nothing worth saying — which on this pool is the common case, by design.

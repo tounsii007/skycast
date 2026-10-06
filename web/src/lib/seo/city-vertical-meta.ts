@@ -20,6 +20,7 @@ import { composeMetaDesc } from "./meta-description";
 import { deVerticalLead } from "./de-city-copy";
 import type { PageLang } from "./i18n-seo";
 import { frCityCopy, type FrCityView } from "./fr-city-copy";
+import { ptCityCopy, type PtCityView } from "./pt-city-copy";
 
 /** ContextView → FrCityView, pour les vues où les deux familles se recouvrent.
  *
@@ -31,6 +32,16 @@ import { frCityCopy, type FrCityView } from "./fr-city-copy";
  *  Les vues absentes de la table — tomorrow, weekend, ski, beach, surf, faq — n'ont pas de
  *  gabarit français de commune, et la description y reste exactement ce qu'elle était. */
 const VUE_FR: Partial<Record<ContextView, FrCityView>> = {
+  air: "air", uv: "uv", solar: "solar", wind: "wind", farming: "farming", heat: "heat",
+  fire: "fire", rain: "nowcast", mountain: "mountain", soaring: "soaring",
+  confidence: "confidence", besttime: "besttime", flood: "flood", longrange: "longrange",
+  outdoor: "outdoor",
+};
+
+/** ContextView -> PtCityView. Mesma lista e mesma razao que VUE_FR logo acima: as duas
+ *  familias cobrem exactamente as mesmas dezassete vistas secundarias, e este e o unico
+ *  gargalo por onde passam as descricoes de todas elas. */
+const VISTA_PT: Partial<Record<ContextView, PtCityView>> = {
   air: "air", uv: "uv", solar: "solar", wind: "wind", farming: "farming", heat: "heat",
   fire: "fire", rain: "nowcast", mountain: "mountain", soaring: "soaring",
   confidence: "confidence", besttime: "besttime", flood: "flood", longrange: "longrange",
@@ -66,8 +77,21 @@ export function cityVerticalDescription(
   const fr = vueFr
     ? frCityCopy(vueFr, lang, { name: place.name, countryCode: place.countryCode, slug: place.slug, shadowed: place.shadowed })
     : undefined;
+  // E O MESMO para as localidades portuguesas na versao portuguesa, pela mesma razao: o
+  // paragrafo solar sai da LATITUDE sozinha, por isso duas cidades do mesmo paralelo entram
+  // na SERP com a mesma frase a dois numeros de distancia, e sem nenhuma das palavras que um
+  // leitor portugues escreve. Onde a localidade tem ficha (lib/seo/pt-city-facts), e o
+  // paragrafo portugues que manda: distrito, tipo de clima, vento com nome proprio, e a
+  // palavra propria da vista (qualidade do ar, radar de chuva, normais climatologicas...).
+  //
+  // As tres portas excluem-se por construcao — cada uma exige A SUA lingua E o seu pais — e a
+  // descricao fica exactamente o que era em todo o lado restante.
+  const vistaPt = VISTA_PT[view];
+  const pt = vistaPt
+    ? ptCityCopy(vistaPt, lang, { name: place.name, countryCode: place.countryCode, slug: place.slug, shadowed: place.shadowed })
+    : undefined;
   return composeMetaDesc(
-    deVerticalLead(view, lang, place) ?? fr ?? cityVerticalContext(view, lang, place),
+    deVerticalLead(view, lang, place) ?? fr ?? pt ?? cityVerticalContext(view, lang, place),
     base,
   );
 }

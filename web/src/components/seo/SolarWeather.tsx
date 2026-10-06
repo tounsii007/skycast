@@ -38,6 +38,7 @@ import { ViewHero } from "@/components/seo/ViewHero";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { deCityCopy } from "@/lib/seo/de-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
+import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
 import { solarSiteParagraph } from "@/lib/seo/solar-site-facts";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
@@ -319,6 +320,7 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
   // française de cette page (lib/seo/fr-city-copy). undefined partout ailleurs, et
   // l'appelant l'écarte, donc au pire il manque un paragraphe.
   const frContext = frCityCopy("solar", lang, city);
+  const ptContext = ptCityCopy("solar", lang, city);
   return (
     <AdsAllowedProvider value={secondaryIndexable}>
     <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6">
@@ -608,7 +610,7 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
           the modelled-array + cross-link mesh. Long, high-intent solar sessions justify it. */}
       <AdInArticle />
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[siteStory, sunContext, deContext, usContext, frContext]} />
+      <ViewProse paragraphs={[siteStory, sunContext, deContext, usContext, frContext, ptContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

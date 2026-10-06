@@ -12,6 +12,7 @@ import { ViewHero } from "@/components/seo/ViewHero";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { deCityCopy } from "@/lib/seo/de-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
+import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
 import { fireSiteParagraph } from "@/lib/seo/fire-site-facts";
 import { countryName, cityPath } from "@/lib/seo/place-format";
@@ -205,6 +206,7 @@ export async function FireWeather({ city, lang }: { city: City; lang: PageLang; 
   // française de cette page (lib/seo/fr-city-copy). undefined partout ailleurs, et
   // l'appelant l'écarte, donc au pire il manque un paragraphe.
   const frContext = frCityCopy("fire", lang, city);
+  const ptContext = ptCityCopy("fire", lang, city);
 
   return (
     <AdsAllowedProvider value={secondaryIndexable}>
@@ -354,7 +356,7 @@ export async function FireWeather({ city, lang }: { city: City; lang: PageLang; 
 
 
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[sunContext, siteStory, deContext, usContext, frContext]} />
+      <ViewProse paragraphs={[sunContext, siteStory, deContext, usContext, frContext, ptContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

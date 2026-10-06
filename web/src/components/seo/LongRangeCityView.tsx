@@ -30,6 +30,7 @@ import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { deCityCopy } from "@/lib/seo/de-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
+import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
 import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
@@ -189,6 +190,7 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
   // française de cette page (lib/seo/fr-city-copy). undefined partout ailleurs, et
   // l'appelant l'écarte, donc au pire il manque un paragraphe.
   const frContext = frCityCopy("longrange", lang, city);
+  const ptContext = ptCityCopy("longrange", lang, city);
   return (
     <AdsAllowedProvider value={secondaryIndexable}>
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-4 pb-6">
@@ -209,6 +211,7 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
         {sunContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{sunContext}</p>}
         {deContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{deContext}</p>}
         {frContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{frContext}</p>}
+        {ptContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{ptContext}</p>}
         {usContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{usContext}</p>}
       </ViewTitle>
 

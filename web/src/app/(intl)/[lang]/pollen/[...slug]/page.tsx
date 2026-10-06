@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { composeMetaDesc } from "@/lib/seo/meta-description";
 import { deVerticalLead, deViewTitle } from "@/lib/seo/de-city-copy";
+import { ptCityCopy, ptViewTitle } from "@/lib/seo/pt-city-copy";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
@@ -46,10 +47,24 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cityTitle = cityLabelWithRegion(cityLoc, city, lang);
   // „Pollenflug <stadt> heute" ist die gemessene Suchformel - „heute" ist die haeufigste
   // Fortsetzung. Siehe de-city-copy (ANSICHT_TITEL.pollen).
-  const title = deViewTitle("pollen", cityTitle, lang, city) ?? ps(lang, "pollen.metaTitle", { city: cityTitle });
+  // E as localidades portuguesas na versao portuguesa levam o seu, porque o titulo comum
+  // nomeava as especies erradas: «{city}: Previsão de Pólen — Gramíneas, Bétula e Ambrósia».
+  // Medido a 06.10.2026 contra os boletins polinicos portugueses (Rede Portuguesa de
+  // Aerobiologia, SPAIC), o que domina o ar em Portugal sao as gramineas, a parietaria, a
+  // oliveira e o pinheiro; a betula e uma arvore do norte da Europa e a ambrosia e marginal.
+  // A oliveira, que esta nos dados desta pagina, estava fora do titulo. E o portugues escreve
+  // titulos em caixa de frase, nao em Title Case inglesa. Ver lib/seo/pt-city-copy.
+  const title = deViewTitle("pollen", cityTitle, lang, city)
+    ?? ptViewTitle("pollen", cityTitle, lang, city)
+    ?? ps(lang, "pollen.metaTitle", { city: cityTitle });
   // Deutsche Orte auf der deutschen Fassung fuehren ihren eigenen Absatz als Lead; sonst steht
   // hier fuer jede Stadt dieselbe Vorlage. Siehe lib/seo/de-city-copy (deVerticalLead).
-  const description = composeMetaDesc(deVerticalLead("pollen", lang, city), ps(lang, "pollen.metaDesc", { city: cityLoc, country: countryLoc }));
+  // …e o mesmo para o paragrafo portugues, que e tambem o primeiro paragrafo do corpo: o que
+  // o leitor le na SERP e o que esta na pagina. Ver lib/seo/pt-city-copy (ptCityCopy).
+  const description = composeMetaDesc(
+    deVerticalLead("pollen", lang, city) ?? ptCityCopy("pollen", lang, city),
+    ps(lang, "pollen.metaDesc", { city: cityLoc, country: countryLoc }),
+  );
   const path = cityPath(city).replace("/weather/", "/pollen/");
   const canonical = `${SITE_URL}/${lang}${path}`;
   const covered = isPollenCoverage(city.lat, city.lon);
