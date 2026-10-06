@@ -398,6 +398,16 @@ describe("the English title of a US city page", () => {
  *                 the first tropical place; it now asks for BOTH or neither, which is
  *                 the same answer the distance rule gives. Nothing to look up -- the
  *                 gap IS the measurement.
+ *   us/oakleaf-plantation
+ *                 the nearest station with normals is the Hatch Road reading at 35.9 km,
+ *                 nine hundred metres outside the rule, and the second source fetched for
+ *                 it -- Jacksonville International -- is FARTHER, at 38.6 km. A source
+ *                 that is farther than the one just rejected is not an improvement, so it
+ *                 came back out. Four stations sit nearer (6.6, 12.2, 17.0 and 20.5 km)
+ *                 and not one of them carries normals: the gap is in the data, not in the
+ *                 reach. Taking a place nine hundred metres outside the rule because five
+ *                 of its neighbours read the same station is exactly the tolerance this
+ *                 ratchet exists to refuse.
  *
  * The same pass found the opposite case and closed it. us/fuquay-varina was rejected at 35.2 km
  * from Raleigh-Durham, 200 m outside the rule, and that airport is listed at exactly 35.9000 /
@@ -421,7 +431,7 @@ describe("the English title of a US city page", () => {
  * not shipped yet. It rests on Stuart's station, 6 km east on the same river, which says
  * July.
  */
-const MONTHLESS_CEILING = 43;
+const MONTHLESS_CEILING = 44;
 
 describe("the evergreen US city FAQ", () => {
   const us = (slug: string) => ({ countryCode: "US", name: title(slug), slug });
@@ -521,7 +531,7 @@ describe("US place facts", () => {
     // The list is empty and must stay empty: a profile and a facts entry that disagree about
     // which city they describe is the one failure mode this gate exists to catch.
     expect(uncovered, "a profiled US place with no facts").toEqual([]);
-    expect(facts.size, "the facts table shrank").toBeGreaterThanOrEqual(1895);
+    expect(facts.size, "the facts table shrank").toBeGreaterThanOrEqual(1944);
   });
 
   it("carries a real state, and only one of the fifty-one", () => {
