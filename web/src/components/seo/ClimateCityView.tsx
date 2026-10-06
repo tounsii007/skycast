@@ -41,6 +41,7 @@ import { deCityCopy, deVerticalLead, deViewTitle } from "@/lib/seo/de-city-copy"
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
+import { itCityCopy, itViewTitle } from "@/lib/seo/it-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
 import { capitalCityCopy, capitalViewTitle } from "@/lib/seo/capital-city-copy";
 
@@ -94,11 +95,16 @@ export async function climateCityMetadata(slug: string, lang: PageLang): Promise
   // fuer 188 von 221 Hauptstaedten zurueck und `average temperature by month` war die erste
   // Fortsetzung mit Abstand, waehrend der englische Titel "Monthly Averages" sagte und das Land
   // nirgends nannte. Siehe lib/seo/capital-city-copy (capitalViewTitle).
+  // E le localita italiane sulla versione italiana: il gabarito italiano diceva «Clima di {city}
+  // – medie mensili, record e tendenze», e «medie mensili» vale 0,3 su Google Trends Italia,
+  // media di dodici mesi, contro 58,9 di «temperature medie». Quasi duecento volte tanto.
+  // Vedi lib/seo/it-city-copy (VISTA_TITOLI.climate).
   const title = deViewTitle("climate", cityLoc, lang, r.city)
     ?? capitalViewTitle("climate", cityLoc, lang, r.city)
+    ?? itViewTitle("climate", cityLoc, lang, r.city)
     ?? p("climate.city.metaTitle", { city: cityLoc });
   // Wie bei den uebrigen Ansichten: deutscher Ortsabsatz als Lead, sonst unveraendert.
-  const description = composeMetaDesc(deVerticalLead("climate", lang, r.city), p("climate.city.metaDesc", { city: cityLoc, country }));
+  const description = composeMetaDesc(deVerticalLead("climate", lang, r.city) ?? itCityCopy("climate", lang, r.city), p("climate.city.metaDesc", { city: cityLoc, country }));
   // THE path, from the RESOLVED place through the one shared rule (lib/seo/view-path), which takes
   // the store's CANONICAL slug — the curated exonym the sitemap lists. This was
   // `/climate/${slugify(r.city.name)}`, and the request slug never enters it: /climate/munich
@@ -260,6 +266,10 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
   // l'appelant l'écarte, donc au pire il manque un paragraphe.
   const frContext = frCityCopy("climate", lang, city);
   const ptContext = ptCityCopy("climate", lang, city);
+  // E lo stesso per le localita italiane sulla versione italiana: il paragrafo nomina la
+  // regione — l'entita con cui il mercato italiano ordina i luoghi — e parla la parola
+  // italiana misurata di questa vista. Vedi lib/seo/it-city-copy.
+  const itContext = itCityCopy("climate", lang, city);
   // Nederlandse alinea, uitsluitend voor plaatsen in Nederland op de Nederlandse versie
   // van deze pagina (lib/seo/nl-city-copy). Overal elders undefined, en de aanroeper laat
   // haar dan weg — in het slechtste geval ontbreekt er dus een alinea.
@@ -482,7 +492,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
       />
       <AdInArticle />
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[cityStory, deContext, usContext, frContext, ptContext, capContext, nlContext]} />
+      <ViewProse paragraphs={[cityStory, deContext, usContext, frContext, ptContext, capContext, nlContext, itContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

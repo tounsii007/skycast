@@ -47,6 +47,7 @@ import { usCityFaq } from "@/lib/seo/us-city-copy";
 import { capitalCityFaq } from "@/lib/seo/capital-city-copy";
 import { frCityCopy, frCityFaq } from "@/lib/seo/fr-city-copy";
 import { ptCityCopy, ptCityFaq } from "@/lib/seo/pt-city-copy";
+import { itCityCopy, itCityFaq } from "@/lib/seo/it-city-copy";
 import { nlCityFaq, nlCityProfile } from "@/lib/seo/nl-city-copy";
 import { deCityCopy, deCityProfile } from "@/lib/seo/de-city-copy";
 import { citySiteParagraph } from "@/lib/seo/city-site-facts";
@@ -709,6 +710,12 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // Lista vazia para qualquer outra lingua e qualquer outro pais, por isso nenhuma outra FAQ
   // muda. Ver lib/seo/pt-city-copy (ptCityFaq).
   faqs.push(...ptCityFaq(lang, city, cityLoc));
+  // E le domande italiane, misurate il 06.10.2026 sulle «Ricerche correlate» di google.it e sui
+  // suggerimenti: la prima chiede del clima, la seconda il NOME del vento dove ne esiste uno
+  // («vento trieste nome» e fra i suggerimenti di Google), la terza la temperatura dell'acqua,
+  // che i suggerimenti chiedono per mese. Nessuna risposta cita un numero, perche un numero
+  // cambia da un passaggio del robot all'altro. Vedi lib/seo/it-city-copy (itCityFaq).
+  faqs.push(...itCityFaq(lang, city, cityLoc));
   // En de twee die de Nederlandse zoekopdracht zelf stelt voor plaatsen in Nederland:
   // hoeveel windkracht er staat (Nederland leest wind in Beaufort, niet in km/h) en hoe
   // warm het water is, waar de plaats aan water ligt. Allebei gemeten aan de aanvulling,
@@ -793,7 +800,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // handgeschriebene Portraet hat in jedem Fall Vorrang.
   const cityProfile = variant
     ? null
-    : (cityDescOverride(city, lang, cityLoc) ?? deCityProfile(lang, city) ?? frCityCopy("weather", lang, city) ?? ptCityCopy("weather", lang, city) ?? nlCityProfile(lang, city));
+    : (cityDescOverride(city, lang, cityLoc) ?? deCityProfile(lang, city) ?? frCityCopy("weather", lang, city) ?? ptCityCopy("weather", lang, city) ?? nlCityProfile(lang, city) ?? itCityCopy("weather", lang, city));
 
   // Up to two derived sentences about THIS city right now, at most one per family, silent where the
   // week supports nothing worth saying — which on this pool is the common case, by design.

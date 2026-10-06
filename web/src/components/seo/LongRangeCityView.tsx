@@ -32,6 +32,7 @@ import { deCityCopy } from "@/lib/seo/de-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
+import { itCityCopy } from "@/lib/seo/it-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
 import { capitalCityCopy } from "@/lib/seo/capital-city-copy";
 import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
@@ -199,6 +200,10 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
   // l'appelant l'écarte, donc au pire il manque un paragraphe.
   const frContext = frCityCopy("longrange", lang, city);
   const ptContext = ptCityCopy("longrange", lang, city);
+  // E lo stesso per le localita italiane sulla versione italiana: il paragrafo nomina la
+  // regione — l'entita con cui il mercato italiano ordina i luoghi — e parla la parola
+  // italiana misurata di questa vista. Vedi lib/seo/it-city-copy.
+  const itContext = itCityCopy("longrange", lang, city);
   // Nederlandse alinea, uitsluitend voor plaatsen in Nederland op de Nederlandse versie
   // van deze pagina (lib/seo/nl-city-copy). Overal elders undefined, en de aanroeper laat
   // haar dan weg — in het slechtste geval ontbreekt er dus een alinea.
@@ -224,6 +229,7 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
         {deContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{deContext}</p>}
         {frContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{frContext}</p>}
         {ptContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{ptContext}</p>}
+        {itContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{itContext}</p>}
         {nlContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{nlContext}</p>}
         {usContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{usContext}</p>}
         {capContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{capContext}</p>}

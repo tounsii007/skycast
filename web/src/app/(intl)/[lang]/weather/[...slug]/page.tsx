@@ -26,6 +26,7 @@ import { deCityProfile, deCityTitle, deVariantTitle } from "@/lib/seo/de-city-co
 import { nlCityProfile, nlCityTitle } from "@/lib/seo/nl-city-copy";
 import { frCityCopy, frCityTitle } from "@/lib/seo/fr-city-copy";
 import { ptCityCopy, ptCityTitle, ptVariantTitle } from "@/lib/seo/pt-city-copy";
+import { itCityCopy, itCityTitle } from "@/lib/seo/it-city-copy";
 import { jaCityTitle } from "@/lib/seo/ja-city-copy";
 import { composeMetaDesc, fitMetaDesc } from "@/lib/seo/meta-description";
 
@@ -126,7 +127,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // überhaupt (125 von 132). Dazu die Präfektur, die der japanische Markt als Sortierebene
     // führt und die die Seite nirgends trug. Siehe lib/seo/ja-city-copy (jaCityTitle).
     const jaTitle = variant ? undefined : jaCityTitle(label, lang, r.city);
-    const title = clampTitle(deTitle ?? frTitle ?? ptTitle ?? nlTitle ?? jaTitle ?? (vs ? vs.metaTitle[variant!](label) : t.metaTitle(label)));
+    // E lo stesso per le localita italiane sulla versione italiana. Il titolo comune diceva
+    // «Meteo {c}: oggi, ora per ora e a 16 giorni», e due dei suoi tre posti erano occupati da
+    // formule che la ricerca italiana non usa. Misurato il 06.10.2026 su Google Trends Italia,
+    // media di dodici mesi: «meteo ora per ora» vale 0,3 e «meteo 16 giorni» 0,0 — e «16 giorni»
+    // non compare in nessuna delle quindici liste di suggerimenti misurate ne in un solo titolo
+    // dei primi dieci risultati di «meteo roma» (3bmeteo titola «Fino a 15 Giorni», iLMeteo
+    // «Prossimi 15 Giorni»). Mancava invece «domani», che da solo vale 63,7 — piu di tutte le
+    // formule di orizzonte sommate. Vedi lib/seo/it-city-copy (itCityTitle).
+    const itTitle = variant ? undefined : itCityTitle(label, lang, r.city);
+    const title = clampTitle(deTitle ?? frTitle ?? ptTitle ?? nlTitle ?? jaTitle ?? itTitle ?? (vs ? vs.metaTitle[variant!](label) : t.metaTitle(label)));
     const description = variant
       ? windowVariantDescription(variant, lang, r.city, vs!.metaDesc[variant](cityLoc, country))
       // Base page: lead with the hand-written profile where one exists (same rule as the (en) twin).
@@ -139,7 +149,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       // deCityProfile. C'est la même chaîne que CityWeather pose dans le corps de la page, donc
       // le snippet et le premier paragraphe disent la même chose. Voir lib/seo/fr-city-copy.
       : composeMetaDesc(
-          cityDescOverride(r.city, lang, cityLoc) ?? deCityProfile(lang, r.city) ?? frCityCopy("weather", lang, r.city) ?? ptCityCopy("weather", lang, r.city) ?? nlCityProfile(lang, r.city),
+          cityDescOverride(r.city, lang, cityLoc) ?? deCityProfile(lang, r.city) ?? frCityCopy("weather", lang, r.city) ?? ptCityCopy("weather", lang, r.city) ?? nlCityProfile(lang, r.city) ?? itCityCopy("weather", lang, r.city),
           t.metaDesc(cityLoc, country),
         );
     // VERIFIED canonical — same rule as the (en) twin (lib/seo/city-canonical).
@@ -215,14 +225,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // Dieselbe Gleichbehandlung für den japanischen Titel: ein geokodierter japanischer Ort
     // bekommt ihn ebenso wie der kuratierte Nachbar, sonst trägt genau er weiter 「16日間」.
     const jaFbTitle = variant ? undefined : jaCityTitle(cityLoc, lang, fb);
-    const title = clampTitle(deFbTitle ?? ptFbTitle ?? nlFbTitle ?? jaFbTitle ?? (vs ? vs.metaTitle[variant!](cityLoc) : t.metaTitle(cityLoc)));
+    // E una localita italiana geocodificata non e meno italiana della vicina curata: senza questa
+    // riga avrebbe continuato a portare «ora per ora e a 16 giorni», le due formule misurate a
+    // 0,3 e 0,0. Stessa promessa, stesso adempimento del lato tedesco e portoghese.
+    const itFbTitle = variant ? undefined : itCityTitle(cityLoc, lang, fb);
+    const title = clampTitle(deFbTitle ?? ptFbTitle ?? nlFbTitle ?? jaFbTitle ?? itFbTitle ?? (vs ? vs.metaTitle[variant!](cityLoc) : t.metaTitle(cityLoc)));
     // E a descricao recebe o mesmo tratamento que o titulo acaba de receber. Ate aqui este
     // ramo entregava a vorlage crua, igual para todas as cidades que por aqui passam, enquanto
     // o ramo curado acima ja liderava com o paragrafo proprio do lugar. Medido a 06.10.2026 no
     // servidor local: /pt/weather/portugal/porto resolve por ESTE ramo quando o armazem de
     // lugares nao responde, e saia com a descricao-modelo apesar de o corpo da pagina trazer o
     // paragrafo portugues. Para a pagina base (sem variante) o lead e o mesmo que o corpo poe.
-    const fbLead = variant ? undefined : ptCityCopy("weather", lang, fb);
+    const fbLead = variant ? undefined : (ptCityCopy("weather", lang, fb) ?? itCityCopy("weather", lang, fb));
     const fbBase = vs ? vs.metaDesc[variant!](cityLoc, country) : t.metaDesc(cityLoc, country);
     const description = fbLead
       ? composeMetaDesc(fbLead, fbBase)

@@ -109,6 +109,20 @@ const CITY_EXONYMS: Names[] = [
   { en: "Venice", de: "Venedig", fr: "Venise", es: "Venecia", it: "Venezia", pt: "Veneza", nl: "Venetië", pl: "Wenecja", ru: "Венеция", ar: "البندقية", fa: "ونیز", cs: "Benátky", sk: "Benátky", hu: "Velence", ro: "Veneția", hr: "Venecija", sl: "Benetke", lt: "Venecija", lv: "Venēcija", et: "Veneetsia", fi: "Venetsia", is: "Feneyjar", ca: "Venècia", tr: "Venedik" },
   { en: "Naples", de: "Neapel", fr: "Naples", es: "Nápoles", it: "Napoli", pt: "Nápoles", nl: "Napels", pl: "Neapol", ru: "Неаполь", ar: "نابولي", fa: "ناپل", hu: "Nápoly", hr: "Napulj", sl: "Neapelj", lt: "Neapolis", lv: "Neapole", is: "Napólí", ca: "Nàpols" },
   { en: "Turin", de: "Turin", fr: "Turin", es: "Turín", it: "Torino", pt: "Turim", nl: "Turijn", pl: "Turyn", ru: "Турин", ar: "تورينو", fa: "تورین", lt: "Turinas", lv: "Turīna", is: "Tórínó", ca: "Torí" },
+  // Padua e Mantua mancavano del tutto a questa tabella, e l'archivio dei luoghi le scrive con
+  // il loro ESONIMO INGLESE — misurato il 06.10.2026 in lib/outlook-cities: ["Padua","IT",…].
+  // Senza una riga qui localizedCity restituisce il nome grezzo, e la pagina ITALIANA di una
+  // citta italiana si intitolava «Padua» invece di «Padova». Padova e un capoluogo di provincia
+  // con 203.725 abitanti: e la prima cosa da cui un lettore italiano vede che la pagina non e
+  // scritta per lui.
+  //
+  // Qui entra SOLO `it`, perche l'incarico del 06.10.2026 riguarda l'italiano e nient'altro.
+  // Per ogni altra lingua il risultato non cambia di una virgola: senza la riga ricevevano il
+  // nome grezzo «Padua», con la riga ricevono `entry.en`, che e la stessa parola. Le altre
+  // lingue hanno i loro esonimi (fr «Padoue», pl «Padwa», pt «Padua») e li aggiungera chi
+  // lavorera su quelle — aggiungerli adesso sarebbe il contrario di «solo in italiano».
+  { en: "Padua", it: "Padova" },
+  { en: "Mantua", it: "Mantova" },
   { en: "Prague", de: "Prag", ca: "Praga", fr: "Prague", es: "Praga", it: "Praga", pt: "Praga", nl: "Praag", pl: "Praga", ru: "Прага", cs: "Praha", el: "Πράγα", ar: "براغ", fa: "پراگ", hu: "Prága", lv: "Prāga" },
   { en: "Warsaw", de: "Warschau", fr: "Varsovie", es: "Varsovia", it: "Varsavia", pt: "Varsóvia", nl: "Warschau", pl: "Warszawa", ru: "Варшава", ar: "وارسو", fa: "ورشو", cs: "Varšava", sk: "Varšava", hu: "Varsó", ro: "Varșovia", hr: "Varšava", sl: "Varšava", lt: "Varšuva", lv: "Varšava", et: "Varssavi", fi: "Varsova", is: "Varsjá", ca: "Varsòvia", tr: "Varşova" },
   { en: "Cracow", ca: "Cracòvia", de: "Krakau", fr: "Cracovie", es: "Cracovia", it: "Cracovia", pt: "Cracóvia", nl: "Krakau", pl: "Kraków", ru: "Краков", ar: "كراكوف", fa: "کراکوف" },

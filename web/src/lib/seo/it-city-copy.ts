@@ -1,0 +1,626 @@
+// IL PARAGRAFO ITALIANO PER LE LOCALITÀ ITALIANE — in ogni vista, in una lingua sola.
+//
+// Gemello di de-city-copy.ts, fr-city-copy.ts, pt-city-copy.ts e us-city-copy.ts, stessa porta
+// e stesso contratto: il paragrafo compare solo se la lingua della pagina è l'italiano E il
+// luogo sta in Italia. Nessun altro mercato, nessun'altra lingua. Non è una precauzione — è
+// l'incarico del 06.10.2026: migliorare le pagine italiane delle città italiane senza toccare
+// le altre trentatré lingue né le pagine italiane di città straniere. Mettere mano alle catene
+// comuni (i18n-seo, city-vertical-context) avrebbe fatto esattamente questo.
+//
+// `itCityCopy` è quindi l'unica porta, e verifica quattro cose in quest'ordine: lingua, paese,
+// omonimo coperto, scheda. Se manca una, restituisce `undefined` e il chiamante disegna come
+// prima. Il rischio di questo file è così limitato per eccesso: nel caso peggiore manca un
+// paragrafo, mai compare un paragrafo falso.
+//
+// ── CHE COSA CHIEDE LA RICERCA ITALIANA, MISURATO IL 06.10.2026 ───────────────────────────
+//
+// I numeri stanno in it-city-facts; qui sta ciò che ne discende. In breve: Google Trends
+// Italia, media di dodici mesi, dà «meteo domani» 63,7 contro «meteo oggi» 13,9, «meteo 15
+// giorni» 2,5, «meteo ora per ora» 0,3 e «meteo 16 giorni» 0,0. Sulla forma della domanda,
+// «meteo roma» 41,7 contro «previsioni roma» 2,2.
+//
+// Da qui NON discende che si debbano ammucchiare queste parole — ha smesso di essere un
+// fattore di posizionamento vent'anni fa e si legge come una macchina. Discendono due cose, e
+// stanno entrambe nei gabariti qui sotto:
+//
+//   1. OGNI VISTA PARLA LA SUA PAROLA ITALIANA. Il radar dice «radar meteo» (23,4 di media
+//      annua, quanto la più forte formula di orizzonte) e «rovesci»; la pagina dei pollini
+//      nomina le graminacee, la parietaria e l'olivo, che sono le specie dei bollettini
+//      ITALIANI; quella dell'aria dice «polveri sottili» e «smog» (2,4, davanti a «qualità
+//      dell'aria» 1,6); quella del clima dice «temperature medie» e non «medie climatiche»
+//      (0,0); quella dello storico dice «ieri» (5,6, davanti a «meteo storico» 3,0 e
+//      «archivio meteo» 2,2); quella delle piene parla di «allerta gialla, arancione e rossa»,
+//      che è il vocabolario della Protezione Civile. Prima di questo strato TUTTE portavano lo
+//      stesso paragrafo di geometria solare, che non conteneva nessuna di queste parole.
+//   2. IL PARAGRAFO NOMINA LA REGIONE E L'INQUADRAMENTO PROPRIO DELLA LOCALITÀ. La regione è
+//      l'entità con cui il mercato italiano ordina i luoghi: 3bmeteo la porta nel filo di
+//      Arianna e nel suo JSON-LD, iLMeteo intitola «Comune di Roma».
+//
+// ── QUATTRO TRAPPOLE DI LINGUA, TUTTE PROPRIE DELL'ITALIANO ───────────────────────────────
+//
+//   «a Ancona»          La d eufonica: davanti a un nome che comincia per a- la preposizione
+//                       diventa «ad». Nessun gabarito mette una preposizione davanti al nome:
+//                       o usa {aCitta} / {diCitta}, che la portano già fusa, o {laCitta}, che
+//                       è il nome come soggetto col suo articolo.
+//   «a La Spezia»       Due nomi in tutta la tabella portano l'articolo — L'Aquila e La Spezia
+//                       — e la preposizione ci si fonde: all'Aquila, alla Spezia, dell'Aquila,
+//                       della Spezia. È la prima cosa da cui un lettore italiano vede che il
+//                       testo è stato tradotto a macchina.
+//   «in Lazio»          Il nome di una regione può reggere la preposizione nuda o volere
+//                       l'articolo, e la grafia non lo dice: in Lombardia ma NEL Lazio, in
+//                       Toscana ma NELLE Marche. Tabella a mano, venti righe, in it-city-facts.
+//   «parlare di la bora» {vento} porta già il suo articolo, quindi nessuna preposizione può
+//                       stargli davanti, e non lo segue mai un verbo: la bora è singolare, le
+//                       brezze sono plurali, e un gabarito non concorda con entrambe.
+//                       L'apposizione fra lineette risolve i due casi in una volta — «— {vento} —».
+//
+// E una quinta, che non è di lingua ma di fatti: regione, clima e vento sono IDENTICI per le
+// città della cintura milanese e per i venti comuni della piana campana. Solo
+// l'inquadramento le distingue. Per questo {quadro} è obbligatorio in TUTTI i gabariti e il
+// guardiano lo pretende — rende l'assenza di ripetizioni una proprietà strutturale e non una
+// statistica che un giorno smette di valere.
+//
+// E una sesta, imparata dal lato tedesco: NESSUN gabarito rimanda al CONTENUTO di {quadro}.
+// Sopra duecento località per diciannove viste nessun modello può sapere di che cosa parli
+// quella frase, e «proprio questo decide se...» dietro un inquadramento che parla di saline
+// sarebbe un nonsenso.
+import { stableHash } from "./stable-hash";
+import { localizedCity } from "@/lib/place-i18n";
+import {
+  CLIMA_MECCANICA,
+  CLIMA_MECCANICA_2,
+  CLIMA_NOME,
+  aCitta,
+  conArticolo,
+  diCitta,
+  ePaginaItIt,
+  itCittaFatti,
+  regioneDi,
+  regioneIn,
+  type ItCittaFatti,
+  type ItCittaRef,
+} from "./it-city-facts";
+
+/** Le viste per cui c'è un paragrafo italiano. I nomi seguono ESATTAMENTE quelli di
+ *  DeCityView, FrCityView e PtCityView: gli stessi diciannove punti di aggancio, quindi niente
+ *  da tradurre nel posto della chiamata e un solo posto da rileggere quando si aggiunge una
+ *  vista. */
+export type ItCityView =
+  | "weather"
+  | "nowcast"
+  | "pollen"
+  | "air"
+  | "uv"
+  | "climate"
+  | "history"
+  | "longrange"
+  | "besttime"
+  | "heat"
+  | "fire"
+  | "mountain"
+  | "solar"
+  | "wind"
+  | "farming"
+  | "soaring"
+  | "confidence"
+  | "flood"
+  | "outdoor";
+
+/** I gabariti di una vista. `vento` serve solo dove la scheda porta un vento con nome
+ *  proprio; una località senza non vede mai quelle righe. */
+interface Gabariti {
+  base: readonly [string, string, string];
+  vento?: readonly string[];
+}
+
+/** Le fughe disponibili in qualunque gabarito:
+ *    {laCitta}    il nome come SOGGETTO, col suo articolo e la maiuscola: «Roma», «L'Aquila»,
+ *                 «La Spezia». A inizio frase è questa la fuga da usare
+ *    {laCittaL}   lo stesso con l'articolo minuscolo, per dentro la frase
+ *    {aCitta}     «a Roma», «ad Ancona», «all'Aquila», «alla Spezia»
+ *    {diCitta}    «di Roma», «dell'Aquila», «della Spezia»
+ *    {posizione}  la proposizione che nomina la regione: «è il capoluogo della Lombardia»,
+ *                 «si trova nel Lazio». Porta il verbo con sé
+ *    {regioneIn}  «in Lombardia», «nel Lazio», «nelle Marche»
+ *    {regioneDi}  «della Lombardia», «del Lazio», «delle Marche»
+ *    {clima}      «clima mediterraneo», pronto a stare dietro «un»
+ *    {meccanica}  la proposizione subordinata del clima: SEMPRE dietro «dove», «in cui» o
+ *                 «nel quale», mai da sola
+ *    {quadro}     l'inquadramento proprio del luogo. OBBLIGATORIO in ogni gabarito
+ *    {vento}      il vento col suo articolo. SOLO in apposizione fra lineette
+ */
+const GABARITI: Record<ItCityView, Gabariti> = {
+  // ── /weather ────────────────────────────────────────────────────────────────────────────
+  // Qui la domanda è quella nuda e più forte di tutte: «meteo <città> oggi», «meteo <città>
+  // domani». Il paragrafo non la ripete, le dà il contesto che un valore del giorno non ha.
+  weather: {
+    base: [
+      "{laCitta} {posizione}, {quadro}. Fra il meteo di oggi e quello di domani la differenza la fa la stagione {regioneDi} più che il singolo numero: qui vale un {clima}, dove {meccanica}.",
+      "Il meteo {diCitta} si legge sullo sfondo di un {clima}, in cui {meccanica}. {laCitta} {posizione}, {quadro}, e sono questi due fatti a decidere quanto una giornata somigli alla media del mese.",
+      "{laCitta} {posizione}, {quadro}: è la cornice entro cui si collocano oggi, domani e i quindici giorni che seguono. Il regime è un {clima}, nel quale {meccanica}.",
+    ],
+    vento: [
+      "{laCitta} {posizione}, {quadro}, e il vento regionale — {vento} — cambia una giornata con più sicurezza di due gradi in più o in meno. Il regime di fondo resta un {clima}, dove {meccanica}.",
+    ],
+  },
+
+  // ── /rain (radar) ───────────────────────────────────────────────────────────────────────
+  // «radar meteo» vale 23,4 di media annua, quanto «meteo 15 giorni» nello stesso confronto:
+  // è la seconda domanda del mercato italiano dopo la previsione stessa. «radar pioggia»
+  // (0,7) e «mappa pioggia» (0,0) sono formule che nessuno scrive — l'ordine delle parole è
+  // «radar meteo», e i concorrenti lo titolano così.
+  nowcast: {
+    base: [
+      "Il radar meteo {diCitta} serve a vedere i rovesci mezz'ora prima che arrivino, non a sapere se sta piovendo adesso. {laCitta} {posizione}, {quadro}, e la velocità con cui una cella attraversa dipende da un {clima}, dove {meccanica}.",
+      "{laCitta} {posizione}, {quadro}. Su una mappa di radar meteo conta la direzione da cui entrano i rovesci e quanto tempo resta prima che tocchino il centro: due cose che un {clima} governa, perché {meccanica}.",
+      "Quanto manca alla fine del rovescio {aCitta}? Il radar lo mostra, una percentuale no. {laCitta} {posizione}, {quadro}, in un {clima} dove {meccanica}.",
+    ],
+    vento: [
+      "{laCitta} {posizione}, {quadro}, e il vento regionale — {vento} — decide in che direzione il radar vedrà scorrere i rovesci. Il resto lo fa un {clima}, in cui {meccanica}.",
+    ],
+  },
+
+  // ── /pollen ─────────────────────────────────────────────────────────────────────────────
+  // IL TITOLO COMUNE NOMINAVA LE SPECIE SBAGLIATE. I bollettini pollinici italiani (AIA, rete
+  // dei centri di monitoraggio) aprono l'anno con la PARIETARIA e il CIPRESSO, poi le
+  // GRAMINACEE e l'OLIVO: la parietaria è la specie mediterranea per eccellenza e l'Italia è
+  // il suo centro. La betulla è un albero del nord d'Europa.
+  //
+  // E una trappola di ricerca: «pollini <città>» da sola NON è una domanda sul polline. Fra i
+  // suggerimenti di «pollini roma» ci sono negozi di scarpe in via Cola di Rienzo — Pollini è
+  // una marca italiana di calzature. La domanda sul polline si scrive «bollettino pollinico»
+  // o «pollini allergia», e per questo il testo nomina le specie e l'allergia, non la parola
+  // nuda.
+  pollen: {
+    base: [
+      "Il calendario dei pollini {diCitta} segue le specie dei bollettini italiani: cipresso e parietaria aprono l'anno, le graminacee e l'olivo fanno il picco di maggio e giugno. {laCitta} {posizione}, {quadro}, in un {clima} dove {meccanica}.",
+      "{laCitta} {posizione}, {quadro}. Per chi soffre di allergia conta meno la conta del giorno che il momento in cui parietaria, graminacee e olivo si sovrappongono, e quel momento lo sposta un {clima}, nel quale {meccanica}.",
+      "Il bollettino dei pollini {diCitta} va letto per specie: la parietaria tiene banco per mesi, le graminacee fanno un picco corto e violento. {laCitta} {posizione}, {quadro}, sotto un {clima} in cui {meccanica}.",
+    ],
+    vento: [
+      "{laCitta} {posizione}, {quadro}, e il vento regionale — {vento} — conta qui più della conta del giorno, perché è lui a portare il polline da fuori o a spazzarlo via. Il calendario però lo fissa un {clima}, dove {meccanica}.",
+    ],
+  },
+
+  // ── /air ────────────────────────────────────────────────────────────────────────────────
+  // «smog» vale 2,4, «qualità dell'aria» 1,6, «pm10» 1,3: la parola tecnica e quella di tutti
+  // i giorni convivono, e il testo porta entrambe. «polveri sottili» è il nome con cui la
+  // stampa italiana chiama il PM10, e l'ARPA è l'autorità regionale che pubblica i dati —
+  // i suggerimenti la chiamano per nome («qualità aria milano arpa»).
+  air: {
+    base: [
+      "Le polveri sottili {diCitta} dipendono più da quanto l'aria si muove che da quanto ne viene emessa: con l'aria ferma lo smog si accumula al suolo in due giorni. {laCitta} {posizione}, {quadro}, in un {clima} dove {meccanica}.",
+      "{laCitta} {posizione}, {quadro}. La qualità dell'aria peggiora quando un tetto di aria calda chiude lo scambio verticale e trattiene PM10 e biossido di azoto; d'estate il problema cambia nome e diventa ozono. Il regime resta un {clima}, in cui {meccanica}.",
+      "Lo smog {aCitta} può peggiorare da un giorno all'altro con le stesse auto in strada, perché è il rimescolamento a cambiare e non la sorgente. {laCitta} {posizione}, {quadro}, sotto un {clima} nel quale {meccanica}.",
+    ],
+    vento: [
+      "{laCitta} {posizione}, {quadro}, e il vento regionale — {vento} — è il meccanismo che dilava le polveri sottili meglio di qualunque misura di breve periodo. Sotto resta un {clima}, dove {meccanica}.",
+    ],
+  },
+
+  // ── /uv ─────────────────────────────────────────────────────────────────────────────────
+  uv: {
+    base: [
+      "L'indice UV {diCitta} segue l'altezza del sole, quindi tocca il massimo a mezzogiorno vero e non nel pomeriggio più caldo: è lo scarto che fa prendere le scottature peggiori. {laCitta} {posizione}, {quadro}, in un {clima} dove {meccanica}.",
+      "{laCitta} {posizione}, {quadro}. Sull'indice UV pesano tre cose oltre alla stagione — la quota, la nuvolosità sottile e il riverbero di acqua, sabbia o neve — e il resto lo imposta un {clima}, nel quale {meccanica}.",
+      "L'indice UV {aCitta} conta nelle ore centrali più che in tutto il resto della giornata messo insieme. {laCitta} {posizione}, {quadro}, sotto un {clima} in cui {meccanica}.",
+    ],
+  },
+
+  // ── /climate ────────────────────────────────────────────────────────────────────────────
+  // «medie climatiche» vale 0,0 e «temperature medie» 1,7: la formula che il mercato italiano
+  // scrive è la seconda, e la prima era quella che questa pagina usava.
+  climate: {
+    base: [
+      "Le temperature medie {diCitta} dicono dove cade un singolo giorno, e questo è il loro unico mestiere: senza il mese di confronto, venti gradi non significano niente. {laCitta} {posizione}, {quadro}, in un {clima} dove {meccanica}.",
+      "{laCitta} {posizione}, {quadro}. Il clima di qui si riassume in due numeri che contano più della media annua — il mese più piovoso e l'ampiezza fra il mese più freddo e il più caldo — ed è un {clima}, nel quale {meccanica}.",
+      "Che clima c'è {aCitta}? Un {clima}, quello in cui {meccanica}. {laCitta} {posizione}, {quadro}, ed è a questa scala che le medie di trent'anni hanno senso come termine di paragone.",
+    ],
+  },
+
+  // ── /history ────────────────────────────────────────────────────────────────────────────
+  // «meteo ieri» vale 5,6, «meteo storico» 3,0, «archivio meteo» 2,2: la domanda vera è su
+  // IERI, e la parola «ieri» non compariva in questa pagina.
+  history: {
+    base: [
+      "Ha piovuto ieri {aCitta}, e quanto? È la domanda per cui esiste questa pagina, e un archivio risponde meglio della memoria. {laCitta} {posizione}, {quadro}, in un {clima} dove {meccanica}.",
+      "{laCitta} {posizione}, {quadro}. Rileggere i giorni appena passati serve a capire se questa settimana è fuori norma o soltanto fastidiosa, e la norma qui la fissa un {clima}, nel quale {meccanica}.",
+      "I giorni passati {aCitta}, messi in fila, dicono quanto durano le fasi — cosa che nessuna previsione dice. {laCitta} {posizione}, {quadro}, sotto un {clima} in cui {meccanica}.",
+    ],
+  },
+
+  // ── /long-range ─────────────────────────────────────────────────────────────────────────
+  // «meteo 30 giorni» compare nei suggerimenti di sei città su quindici, e 3bmeteo intitola
+  // la sua voce di menù «Tendenze lungo termine». La parola italiana è «tendenza», non
+  // «previsione»: oltre i dieci giorni non si prevede, si pesa una tendenza.
+  longrange: {
+    base: [
+      "Oltre i dieci giorni non c'è una previsione {diCitta}, c'è una tendenza: la direzione in cui pendono temperatura e piogge rispetto alla media, senza il giorno preciso. {laCitta} {posizione}, {quadro}, in un {clima} dove {meccanica}.",
+      "{laCitta} {posizione}, {quadro}. Una tendenza a lungo termine va letta per segno e non per cifra — più caldo o più freddo del normale, più secco o più piovoso — e il normale qui lo definisce un {clima}, nel quale {meccanica}.",
+      "La tendenza {diCitta} a trenta giorni regge solo come scostamento dalla media del periodo, ed è anche l'unica cosa utile per decidere. {laCitta} {posizione}, {quadro}, sotto un {clima} in cui {meccanica}.",
+    ],
+  },
+
+  // ── /best-time ──────────────────────────────────────────────────────────────────────────
+  besttime: {
+    base: [
+      "Il periodo migliore per andare {aCitta} non è il più caldo: è quello in cui caldo, pioggia e affollamento non cadono insieme. {laCitta} {posizione}, {quadro}, in un {clima} dove {meccanica}.",
+      "{laCitta} {posizione}, {quadro}. Quando conviene venire dipende da quale mese tiene insieme giornate lunghe e notti ancora respirabili, e il calendario di questo compromesso lo scrive un {clima}, nel quale {meccanica}.",
+      "Il mese giusto per venire {aCitta} si sceglie sulle ore utili al giorno, non sui gradi del pomeriggio. {laCitta} {posizione}, {quadro}, sotto un {clima} in cui {meccanica}.",
+    ],
+  },
+
+  // ── /heat ───────────────────────────────────────────────────────────────────────────────
+  heat: {
+    base: [
+      "In un'ondata di calore {aCitta} la notte conta più del pomeriggio: quando il minimo non scende sotto i venti gradi il corpo non recupera, ed è la notte tropicale a fare i danni. {laCitta} {posizione}, {quadro}, in un {clima} dove {meccanica}.",
+      "{laCitta} {posizione}, {quadro}. L'afa si misura sull'umidità oltre che sul termometro, perché è l'umidità a impedire al sudore di raffreddare la pelle. Il regime di fondo è un {clima}, nel quale {meccanica}.",
+      "Trentuno gradi umidi {aCitta} pesano più di trentacinque asciutti, e il corpo lo sente tutto nella notte. {laCitta} {posizione}, {quadro}, sotto un {clima} in cui {meccanica}.",
+    ],
+    vento: [
+      "{laCitta} {posizione}, {quadro}, e durante un'ondata di calore il vento regionale — {vento} — può alzare o abbassare la sensazione di diversi gradi senza che il termometro si muova. Resta un {clima}, dove {meccanica}.",
+    ],
+  },
+
+  // ── /fire ───────────────────────────────────────────────────────────────────────────────
+  fire: {
+    base: [
+      "Il rischio di incendi {diCitta} si costruisce in settimane e si scatena in un'ora: contano i giorni senza pioggia alle spalle, l'umidità dell'aria e il vento del momento. {laCitta} {posizione}, {quadro}, in un {clima} dove {meccanica}.",
+      "{laCitta} {posizione}, {quadro}. Dopo una stagione secca le sterpaglie bruciano a umidità molto più alte di quanto si creda, e la lunghezza di quella stagione la decide un {clima}, nel quale {meccanica}.",
+      "Un incendio {aCitta} non lo fa la temperatura del giorno, lo fa il combustibile asciugato nelle settimane prima. {laCitta} {posizione}, {quadro}, sotto un {clima} in cui {meccanica}.",
+    ],
+    vento: [
+      "{laCitta} {posizione}, {quadro}, e nel rischio di incendi il vento regionale — {vento} — è la variabile che trasforma un focolaio in un fronte. Il contesto resta un {clima}, dove {meccanica}.",
+    ],
+  },
+
+  // ── /mountain ───────────────────────────────────────────────────────────────────────────
+  // iLMeteo intitola la sua voce «Bollettino Neve», e «neve» vale 20,7 di media annua: è una
+  // delle parole più cercate di tutta questa lista.
+  mountain: {
+    base: [
+      "In montagna sopra {diCitta} la quota neve conta più della temperatura a valle: duecento metri spostano la pioggia in neve e cambiano la giornata. {laCitta} {posizione}, {quadro}, in un {clima} dove {meccanica}.",
+      "{laCitta} {posizione}, {quadro}. Un bollettino di montagna si legge per quota — zero termico, vento in cresta, visibilità — e non per il valore del fondovalle, perché qui comanda un {clima}, nel quale {meccanica}.",
+      "In quota sopra {diCitta} il fondovalle e la cresta possono vivere due stagioni diverse nello stesso giorno, con dieci gradi di scarto. {laCitta} {posizione}, {quadro}, sotto un {clima} in cui {meccanica}.",
+    ],
+    vento: [
+      "{laCitta} {posizione}, {quadro}, e in quota il vento regionale — {vento} — decide più della temperatura quanto una giornata sia praticabile. Sotto resta un {clima}, dove {meccanica}.",
+    ],
+  },
+
+  // ── /solar ──────────────────────────────────────────────────────────────────────────────
+  solar: {
+    base: [
+      "La resa di un impianto fotovoltaico {aCitta} dipende dall'irraggiamento ma anche dal caldo, perché oltre i venticinque gradi di cella il rendimento scende. {laCitta} {posizione}, {quadro}, in un {clima} dove {meccanica}.",
+      "{laCitta} {posizione}, {quadro}. Sull'irraggiamento pesano la nuvolosità alta, che taglia poco, e la foschia bassa, che taglia molto; la stagionalità di entrambe la fissa un {clima}, nel quale {meccanica}.",
+      "Un impianto {aCitta} rende più in una giornata limpida e fredda che in una torrida e lattiginosa, e questo sorprende quasi sempre. {laCitta} {posizione}, {quadro}, sotto un {clima} in cui {meccanica}.",
+    ],
+  },
+
+  // ── /wind ───────────────────────────────────────────────────────────────────────────────
+  wind: {
+    base: [
+      "Il vento {diCitta} si giudica dalle raffiche e non dalla media: è la raffica a spostare gli oggetti e a fermare una gru, e può valere il doppio del valore medio. {laCitta} {posizione}, {quadro}, in un {clima} dove {meccanica}.",
+      "{laCitta} {posizione}, {quadro}. La direzione dice più della velocità, perché da una parte arriva aria umida e dall'altra aria secca a parità di chilometri all'ora. Il regime è un {clima}, nel quale {meccanica}.",
+      "Due giornate da trenta chilometri all'ora {aCitta} non si somigliano, se in una il vento è costante e nell'altra arriva a raffiche. {laCitta} {posizione}, {quadro}, sotto un {clima} in cui {meccanica}.",
+    ],
+    vento: [
+      "{laCitta} {posizione}, {quadro}, e qui il vento ha un nome proprio — {vento} —, il che vuol dire che torna con una direzione e una stagione sue. Il resto lo fa un {clima}, dove {meccanica}.",
+    ],
+  },
+
+  // ── /farming ────────────────────────────────────────────────────────────────────────────
+  farming: {
+    base: [
+      "In campagna {aCitta} le date che contano sono due, l'ultima gelata di primavera e la prima d'autunno, e stanno fuori da qualunque previsione a quindici giorni. {laCitta} {posizione}, {quadro}, in un {clima} dove {meccanica}.",
+      "{laCitta} {posizione}, {quadro}. Per irrigare serve il bilancio fra quanto piove e quanto evapora, non la pioggia da sola, e il rapporto fra i due lo imposta un {clima}, nel quale {meccanica}.",
+      "Una gelata tardiva {aCitta} su una pianta già in fiore costa l'intera annata, e la finestra in cui può capitare è precisa. {laCitta} {posizione}, {quadro}, sotto un {clima} in cui {meccanica}.",
+    ],
+  },
+
+  // ── /soaring ────────────────────────────────────────────────────────────────────────────
+  soaring: {
+    base: [
+      "Per il volo a vela {aCitta} conta l'ora in cui le termiche si staccano da terra e la quota a cui si fermano, non la temperatura massima. {laCitta} {posizione}, {quadro}, in un {clima} dove {meccanica}.",
+      "{laCitta} {posizione}, {quadro}. Una buona giornata di termiche vuole sole, aria instabile e poco vento in quota, e la frequenza con cui le tre cose capitano insieme la decide un {clima}, nel quale {meccanica}.",
+      "Il cielo senza una nuvola {aCitta} è spesso la giornata peggiore per volare, perché manca il segnale della termica. {laCitta} {posizione}, {quadro}, sotto un {clima} in cui {meccanica}.",
+    ],
+  },
+
+  // ── /confidence ─────────────────────────────────────────────────────────────────────────
+  // «attendibilità» è la parola italiana per questo, e la usa anche la stampa meteo.
+  confidence: {
+    base: [
+      "L'attendibilità di una previsione {diCitta} si vede dallo scarto fra i modelli: quando concordano, tre giorni valgono quanto uno; quando divergono, anche domani va preso con cautela. {laCitta} {posizione}, {quadro}, in un {clima} dove {meccanica}.",
+      "{laCitta} {posizione}, {quadro}. Alcune situazioni sono per loro natura meno prevedibili — i temporali di calore più dei fronti organizzati — e quanto spesso capitino dipende da un {clima}, nel quale {meccanica}.",
+      "Una previsione {diCitta} che cambia ogni sei ore non è sbagliata: sta dicendo che l'incertezza è alta, e conviene ascoltarla. {laCitta} {posizione}, {quadro}, sotto un {clima} in cui {meccanica}.",
+    ],
+  },
+
+  // ── /flood ──────────────────────────────────────────────────────────────────────────────
+  // «allerta gialla, arancione e rossa» è il vocabolario della Protezione Civile, ed è quello
+  // con cui in Italia si parla del rischio: i suggerimenti chiamano per nome anche l'agenzia
+  // regionale, «meteo genova arpal».
+  flood: {
+    base: [
+      "Una piena {diCitta} non si decide dalla pioggia che cade qui, ma da quella caduta a monte nelle ore precedenti: è lo scarto che rende un fiume pericoloso sotto un cielo che si sta aprendo. {laCitta} {posizione}, {quadro}, in un {clima} dove {meccanica}.",
+      "{laCitta} {posizione}, {quadro}. L'allerta gialla, arancione o rossa pesa il terreno già saturo oltre alla pioggia prevista, perché la stessa quantità d'acqua su suolo asciutto o imbevuto dà due esiti diversi. Il regime è un {clima}, nel quale {meccanica}.",
+      "Dopo settimane di secco un rovescio breve può allagare {aCitta}, perché il suolo indurito respinge l'acqua invece di assorbirla. {laCitta} {posizione}, {quadro}, sotto un {clima} in cui {meccanica}.",
+    ],
+  },
+
+  // ── /outdoor ────────────────────────────────────────────────────────────────────────────
+  outdoor: {
+    base: [
+      "Per una giornata all'aperto {aCitta} conta la successione delle ore e la finestra asciutta, non la media del giorno. {laCitta} {posizione}, {quadro}, e quella finestra la sposta un {clima}, dove {meccanica}.",
+      "{laCitta} {posizione}, {quadro}. Camminare, correre o pedalare qui si organizza intorno alla conca di calore o a quella di pioggia della giornata, secondo la stagione di un {clima}, nel quale {meccanica}.",
+      "L'ora giusta per uscire {aCitta} cambia di mese in mese molto più di quanto cambi la temperatura massima. {laCitta} {posizione}, {quadro}, sotto un {clima} in cui {meccanica}.",
+    ],
+    vento: [
+      "{laCitta} {posizione}, {quadro}, e chi esce fa meglio a guardare l'ora in cui si alza il vento regionale — {vento} — che la massima del giorno. Il resto lo fa un {clima}, dove {meccanica}.",
+    ],
+  },
+};
+
+/**
+ * Il paragrafo italiano di una località italiana per una vista, oppure undefined.
+ *
+ * Quattro verifiche in quest'ordine — lingua, paese, omonimo coperto, scheda — e se manca una
+ * qualunque il chiamante disegna come prima.
+ */
+export function itCityCopy(view: ItCityView, lang: string, place: ItCittaRef): string | undefined {
+  if (!ePaginaItIt(lang, place.countryCode)) return undefined;
+  const f = itCittaFatti(place);
+  if (!f) return undefined;
+  const testo = itGabarito(
+    view,
+    localizedCity(place.name, "it", place.countryCode),
+    f,
+    `${place.slug ?? place.name}|${view}`,
+  );
+  return testo ?? undefined;
+}
+
+/** La proposizione breve che nomina la regione. Di serie «si trova in Lombardia»; per un
+ *  capoluogo di regione la scheda porta la sua, perché «Milano si trova in Lombardia» è una
+ *  frase che nessun italiano scrive di un capoluogo. In entrambi i casi la regione viene
+ *  NOMINATA, che è il punto di tutta la campagna. */
+function posizioneDi(f: ItCittaFatti): string | undefined {
+  if (f.posizione) return f.posizione;
+  const dentro = regioneIn(f.regione);
+  return dentro ? `si trova ${dentro}` : undefined;
+}
+
+/** Il disegno nudo, senza la porta — per il guardiano, che deve percorrere tutta la tabella. */
+export function itGabarito(
+  view: ItCityView,
+  city: string,
+  f: ItCittaFatti,
+  seme: string,
+): string | null {
+  const pool = GABARITI[view];
+  if (!pool) return null;
+
+  // Una regione che mancasse alle tabelle degli articoli allontana i gabariti che ne avevano
+  // bisogno, invece di scrivere «in Lazio». La regola corregge, non indovina.
+  const pos = posizioneDi(f);
+  const rDi = regioneDi(f.regione);
+  const usabile = (t: string) =>
+    (pos !== undefined || !t.includes("{posizione}")) &&
+    (rDi !== undefined || !t.includes("{regioneDi}"));
+
+  const tutti = (f.vento ? [...pool.base, ...(pool.vento ?? [])] : [...pool.base]).filter(usabile);
+  if (tutti.length === 0) return null;
+
+  // Riassunto sullo slug E sulla vista: due località vicine raramente aprono allo stesso modo
+  // nella stessa vista, e la stessa località apre per forza in un altro modo passando da una
+  // vista all'altra — altrimenti un lettore che va dal radar ai pollini rilegge la stessa frase.
+  const t = tutti[stableHash(seme) % tutti.length];
+  const vals: Record<string, string | undefined> = {
+    city,
+    laCitta: conArticolo(city, f.art, true),
+    laCittaL: conArticolo(city, f.art, false),
+    aCitta: aCitta(city, f.art),
+    diCitta: diCitta(city, f.art),
+    posizione: pos,
+    regioneIn: regioneIn(f.regione),
+    regioneDi: rDi,
+    clima: CLIMA_NOME[f.clima],
+    // Due tabelle per la stessa proposizione, e l'alternanza pende dall'ORDINE DELLA VISTA e
+    // non da un riassunto. La stessa località compare in diciannove viste: col riassunto
+    // uscivano ancora quattro proposizioni uguali su cinque (misurato dal lato francese,
+    // 05.10.2026). Per ordine, due viste vicine cadono per forza in tabelle diverse, e la
+    // località decide solo quale delle due venga prima.
+    meccanica: ((IT_CITY_VIEWS.indexOf(view) + stableHash(f.quadro)) % 2 === 0
+      ? CLIMA_MECCANICA
+      : CLIMA_MECCANICA_2)[f.clima],
+    quadro: f.quadro,
+    vento: f.vento,
+  };
+  return t.replace(/\{(\w+)\}/g, (m, k: string) => vals[k] ?? m);
+}
+
+/**
+ * Il titolo della pagina /weather di una località italiana, in italiano — undefined in ogni
+ * altro posto. Stessa porta e stessa ragione di deCityTitle, frCityTitle e ptCityTitle.
+ *
+ * IL TITOLO COMUNE ERA «Meteo {c}: oggi, ora per ora e a 16 giorni», e due dei suoi tre posti
+ * erano occupati da formule che la ricerca italiana non usa. Misurato su Google Trends Italia,
+ * media di dodici mesi:
+ *
+ *   • «meteo domani» 63,7 — e NON compariva nel titolo. È la parola che mancava, e da sola
+ *     vale più di tutte le formule di orizzonte sommate.
+ *   • «meteo oggi» 13,9 — resta, perché è corta e perché è l'altra metà della domanda.
+ *   • «meteo ora per ora» 0,3 — occupava il posto della parola più cercata.
+ *   • «meteo 16 giorni» 0,0 — e «16 giorni» non compare in NESSUNA delle quindici liste di
+ *     suggerimenti misurate, né in un solo titolo dei primi dieci risultati di «meteo roma».
+ *     L'orizzonte che il mercato italiano scrive è 15: 3bmeteo titola «Fino a 15 Giorni»,
+ *     iLMeteo «Prossimi 15 Giorni». Il 16 è l'abitudine tedesca, ereditata dal gabarito comune.
+ *
+ * NEL CORPO DELLA PAGINA «16 giorni» RESTA, e non è una contraddizione: lì è un'affermazione
+ * sul prodotto — la previsione copre davvero sedici giorni — mentre nel titolo è una scelta di
+ * parole chiave. «Previsioni a 15 giorni» è vero di una previsione che ne copre sedici.
+ *
+ * IL TAGLIO cade dopo «domani»: il corpo del titolo ha 49 unità di budget (62 meno le 13 della
+ * marca), e «Meteo {c} oggi e domani» ne occupa 23 più il nome. Un nome lungo deve perdere
+ * «15 giorni», non «domani» — per questo la lineetta sta PRIMA dell'orizzonte e non dopo.
+ *
+ * PERCHÉ NON NEL GABARITO COMUNE: quello serve anche /it/weather/germany/berlin. Cambiarlo
+ * vorrebbe dire cambiare pagine italiane di città STRANIERE, fuori da ciò che questo passaggio
+ * tocca.
+ *
+ * Il chiamante passa il risultato così com'è al suo clampTitle; qui non si taglia niente.
+ */
+export function itCityTitle(label: string, lang: string, place: ItCittaRef): string | undefined {
+  if (!ePaginaItIt(lang, place.countryCode)) return undefined;
+  return `Meteo ${label} oggi e domani — 15 giorni`;
+}
+
+/**
+ * Le domande che il blocco «Altre domande» di Google fa per le località italiane, con la loro
+ * risposta — e una lista vuota in ogni altro posto.
+ *
+ * MISURATO IL 06.10.2026, non supposto. Le «Ricerche correlate» di «meteo roma» su google.it
+ * sono: Meteo Roma domani · Meteo Roma 7 giorni · Meteo Roma domani nubifragio · Meteo roma
+ * aeronautica · Meteo Roma oggi · 3b meteo roma · Meteo roma aeronautica 15 giorni · Meteo
+ * Roma 15 giorni. Da qui vengono la prima domanda e il suo taglio.
+ *
+ * LA SECONDA DOVE C'È ACQUA. «temperatura mare» vale 4,4 di media annua, più di «indice uv»
+ * (1,2) e di «pm10» (1,3), e i suggerimenti la chiedono PER MESE: «temperatura mare rimini
+ * agosto», poi luglio, giugno, settembre. La risposta non cita NESSUN numero — spiega il
+ * ritardo stagionale, che è la cosa che il valore del giorno non dice e che non cambia da un
+ * passaggio del robot all'altro.
+ *
+ * E il lago ha una risposta PROPRIA, non una variante di quella del mare: un lago prealpino
+ * ha una massa d'acqua molto minore e si scalda e si raffredda in settimane invece che in
+ * mesi. Dargli la risposta del mare direbbe il contrario del vero.
+ *
+ * LA TERZA DOVE IL VENTO HA UN NOME. Che sia una domanda vera è misurato: fra i suggerimenti
+ * di «vento trieste» c'è «vento trieste NOME». E {vento} non tocca mai un verbo —
+ * l'apposizione lo risolve.
+ */
+export function itCityFaq(
+  lang: string,
+  place: ItCittaRef,
+  cityLoc?: string,
+): Array<{ q: string; a: string }> {
+  if (!ePaginaItIt(lang, place.countryCode)) return [];
+  const f = itCittaFatti(place);
+  if (!f) return [];
+  const pos = posizioneDi(f);
+  if (!pos) return [];
+  const grezzo = cityLoc ?? localizedCity(place.name, "it", place.countryCode);
+  // Il nome come SOGGETTO passa da conArticolo anche se l'archivio dei luoghi scrive già
+  // «L'Aquila» e «La Spezia» con il loro articolo: la funzione è idempotente, e così la frase
+  // resta giusta anche se un giorno l'archivio scrivesse «Aquila» o «Spezia» nudi.
+  const nome = conArticolo(grezzo, f.art, true);
+  const a = aCitta(grezzo, f.art);
+  const di = diCitta(grezzo, f.art);
+  const clima = CLIMA_NOME[f.clima];
+  const meccanica = CLIMA_MECCANICA[f.clima];
+
+  const faq: Array<{ q: string; a: string }> = [
+    {
+      q: `Che clima c'è ${a}?`,
+      a: `Un ${clima}. È il regime in cui ${meccanica}. ${nome} ${pos}, ${f.quadro}, ed è a questa scala che si calcolano le medie di trent'anni contro cui ha senso confrontare una giornata e che il Servizio Meteorologico dell'Aeronautica Militare e l'ARPA regionale pubblicano gli avvisi di allerta gialla, arancione e rossa.`,
+    },
+  ];
+  if (f.vento) {
+    faq.push({
+      q: `Come si chiama il vento ${di}?`,
+      a: `Il vento regionale ha qui un nome proprio — ${f.vento} — e la sua presenza cambia una giornata con più sicurezza di due gradi in più o in meno: asciuga l'aria, pulisce il cielo e abbassa la temperatura percepita. ${nome} ${pos}, ${f.quadro}, e nei giorni in cui cala l'aria resta ferma e più pesante di quanto il termometro ammetta.`,
+    });
+  }
+  if (f.acqua === "mare") {
+    faq.push({
+      q: `Qual è la temperatura del mare ${a}?`,
+      a: `L'acqua segue l'aria con uno o due mesi di ritardo: è al minimo a fine inverno, molto dopo le notti più fredde, e al massimo a fine estate, molto dopo il solstizio. È per questo che a settembre il mare è più caldo che a giugno pur con il sole più basso. ${nome} ${pos}, ${f.quadro}, e su questo ritardo si innesta il vento: qualche giorno di vento da terra può spingere al largo l'acqua di superficie e far risalire quella fredda del fondo, abbassando la temperatura di diversi gradi con il sole pieno in cielo.`,
+    });
+  }
+  if (f.acqua === "lago") {
+    faq.push({
+      q: `Qual è la temperatura dell'acqua del lago ${a}?`,
+      a: `Un lago prealpino non si comporta come il mare: la massa d'acqua è molto minore, quindi si scalda e si raffredda in settimane invece che in mesi, e in superficie può diventare tiepido molto prima del mare alla stessa latitudine. Sotto resta però uno strato freddo che l'estate non raggiunge. ${nome} ${pos}, ${f.quadro}, e proprio questa differenza fra superficie e fondo è ciò che rende il bagno ingannevole a inizio stagione.`,
+    });
+  }
+  return faq;
+}
+
+/** Le viste il cui titolo italiano ha un difetto MISURATO. Volutamente corta: gli altri
+ *  titoli italiani sono stati riletti il 06.10.2026 contro la SERP e vanno bene. Si mette mano
+ *  solo a ciò che è sbagliato. */
+export type ItViewTitoloVista = "pollen" | "climate" | "history";
+
+// I TRE TITOLI PORTANO IL NOME NUDO, senza preposizione — «Pollini Roma», «Clima Roma», «Meteo
+// Roma ieri». Non è pigrizia: è la forma in cui la domanda si scrive. Misurato il 06.10.2026 su
+// Google Trends Italia, «meteo roma» vale 41,7 contro 2,2 di «previsioni roma», e i suggerimenti
+// danno «pollini roma oggi» e «clima roma». Per giunta il nome nudo non ha nessun problema di
+// fusione: «Pollini L'Aquila» e «Clima La Spezia» restano giusti senza tabelle.
+const VISTA_TITOLI: Record<ItViewTitoloVista, string> = {
+  // IL TITOLO DEL POLLINE NOMINAVA LE SPECIE SBAGLIATE. Il gabarito italiano comune diceva
+  // «Previsioni pollini a {city} – graminacee, betulla e ambrosia», tradotto alla lettera da
+  // quello tedesco.
+  //
+  // I nomi nudi delle specie NON misurano la domanda di chi è allergico: «betulla» vale 59,7 ma
+  // è anche l'albero del vivaio e il legno del mobile, «ambrosia» 33,8 ed è anche un dolce,
+  // «cipresso» 42,8 ed è l'albero del cimitero. Misurate con l'intenzione allergica davanti, le
+  // quattro si ordinano così:
+  //
+  //     allergia graminacee 23,8 · allergia parietaria 4,2 · allergia ambrosia 3,2
+  //     allergia betulla 1,2
+  //
+  // Il titolo nominava la PRIMA e l'ULTIMA, più la terza, e lasciava fuori la seconda. E il
+  // fatto concorda con la misura: la parietaria è la specie mediterranea per eccellenza, di cui
+  // l'Italia è il centro, e tiene banco da febbraio a novembre — più a lungo di ogni altra. La
+  // betulla è un albero del nord d'Europa che nei bollettini italiani conta solo in alcune zone
+  // alpine, e l'ambrosia è circoscritta all'alta pianura lombarda: nominarle sulla pagina di
+  // Palermo è falso due volte.
+  //
+  // Due specie e non tre, perché il terzo posto è esattamente dove stava l'errore.
+  pollen: "Pollini {c} oggi — graminacee e parietaria",
+  // IL TITOLO DEL CLIMA PORTAVA UNA FORMULA CHE NESSUNO SCRIVE. Il gabarito italiano diceva
+  // «Clima di {city} – medie mensili, record e tendenze», e «medie mensili» vale 0,3 su Google
+  // Trends Italia, media di dodici mesi. «temperature medie» vale 58,9 — quasi duecento volte
+  // tanto. («medie climatiche», che era il mio primo sospetto, vale 0,1: sbagliata pure quella,
+  // ma non era lei a essere in pagina. Il titolo spedito va letto, non immaginato.)
+  climate: "Clima {c} — temperature medie mese per mese",
+  // AL TITOLO DELLO STORICO MANCAVA «IERI». Il gabarito diceva «Storico meteo di {city} – ultimi
+  // 12 mesi e record»: «storico meteo» vale 29,4 e resta nel titolo, perché è il nome della
+  // pagina e una domanda vera — ma «meteo ieri» vale 54,9, quasi il doppio, ed era assente.
+  // Passa davanti alla lineetta, così un nome lungo perde «ultimi 12 mesi» e non «ieri».
+  history: "Meteo {c} ieri — storico e ultimi 12 mesi",
+};
+
+/**
+ * Il titolo di una vista secondaria per una località italiana, in italiano — oppure undefined.
+ *
+ * STESSA PORTA di itCityTitle. Qui non è cosmetica: nominare la parietaria e l'olivo nel
+ * titolo della pagina italiana di Helsinki sarebbe un errore di fatto, perché il calendario
+ * pollinico del nord d'Europa è un altro.
+ *
+ * Il chiamante passa il risultato così com'è al suo clamp abituale; qui non si taglia niente.
+ */
+export function itViewTitle(
+  view: ItViewTitoloVista,
+  label: string,
+  lang: string,
+  place: ItCittaRef,
+): string | undefined {
+  if (!ePaginaItIt(lang, place.countryCode)) return undefined;
+  // La scheda serve come CONDIZIONE e non come dato: un titolo che nomina le graminacee e la
+  // parietaria vale per una località italiana di cui questo strato sa qualcosa, e non per
+  // qualunque punto geocodificato in Italia. Il nome entra nudo, quindi non serve altro da qui.
+  if (!itCittaFatti(place)) return undefined;
+  return VISTA_TITOLI[view].replace("{c}", label);
+}
+
+/** Per il guardiano: i gabariti dei titoli in chiaro. */
+export const IT_VISTA_TITOLI: Readonly<Record<ItViewTitoloVista, string>> = VISTA_TITOLI;
+
+/** Le viste che hanno un gabarito — per il guardiano e per un chiamante che voglia sapere se
+ *  valga la pena l'aggancio. */
+export const IT_CITY_VIEWS = Object.keys(GABARITI) as ItCityView[];
+
+/** I gabariti in chiaro, perché il guardiano legga la FONTE e non solo ciò che il riassunto
+ *  ha toccato. */
+export const IT_CITY_GABARITI: Readonly<Record<ItCityView, Gabariti>> = GABARITI;

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { composeMetaDesc } from "@/lib/seo/meta-description";
 import { deVerticalLead, deViewTitle } from "@/lib/seo/de-city-copy";
 import { ptCityCopy, ptViewTitle } from "@/lib/seo/pt-city-copy";
+import { itCityCopy, itViewTitle } from "@/lib/seo/it-city-copy";
 import { nlViewTitle } from "@/lib/seo/nl-city-copy";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
@@ -60,13 +61,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = deViewTitle("pollen", cityTitle, lang, city)
     ?? ptViewTitle("pollen", cityTitle, lang, city)
     ?? nlViewTitle("pollen", cityTitle, lang, city)
+    // E le localita italiane sulla versione italiana, dove il gabarito comune elencava
+    // «graminacee, betulla e ambrosia». Misurato il 06.10.2026 con l'intenzione allergica
+    // davanti: allergia graminacee 23,8 · allergia parietaria 4,2 · allergia ambrosia 3,2 ·
+    // allergia betulla 1,2. Il titolo nominava la prima e l'ULTIMA e lasciava fuori la seconda —
+    // e il fatto concorda, perche la parietaria tiene banco da febbraio a novembre mentre la
+    // betulla in Italia conta solo in alcune zone alpine. Vedi lib/seo/it-city-copy.
+    ?? itViewTitle("pollen", cityTitle, lang, city)
     ?? ps(lang, "pollen.metaTitle", { city: cityTitle });
   // Deutsche Orte auf der deutschen Fassung fuehren ihren eigenen Absatz als Lead; sonst steht
   // hier fuer jede Stadt dieselbe Vorlage. Siehe lib/seo/de-city-copy (deVerticalLead).
   // …e o mesmo para o paragrafo portugues, que e tambem o primeiro paragrafo do corpo: o que
   // o leitor le na SERP e o que esta na pagina. Ver lib/seo/pt-city-copy (ptCityCopy).
   const description = composeMetaDesc(
-    deVerticalLead("pollen", lang, city) ?? ptCityCopy("pollen", lang, city),
+    deVerticalLead("pollen", lang, city) ?? ptCityCopy("pollen", lang, city) ?? itCityCopy("pollen", lang, city),
     ps(lang, "pollen.metaDesc", { city: cityLoc, country: countryLoc }),
   );
   const path = cityPath(city).replace("/weather/", "/pollen/");

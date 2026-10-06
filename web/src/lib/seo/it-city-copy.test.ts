@@ -1,0 +1,655 @@
+// IL GUARDIANO DELLO STRATO ITALIANO.
+//
+// Prova i casi NEGATIVI, non quelli positivi: che il paragrafo NON compaia in un'altra lingua,
+// che NON compaia fuori dall'Italia, che una preposizione NON stia davanti a un nome. Un test
+// che dimostra solo che la cosa funziona dove deve funzionare non impedisce nessuno dei guai
+// che questo file ha gia pagato.
+//
+// TRE COSE CHE QUESTO GUARDIANO NON PUO VEDERE, e che sono state misurate a mano il
+// 06.10.2026. Stanno scritte qui perche chi aggiunge una riga sappia che cosa gli manca:
+//
+//  1. SE LA CHIAVE RAGGIUNGE UNA PAGINA. Le chiavi sono gli slug della sitemap di produzione
+//     (/weather/italy/<slug>, 445 URL). Una chiave scritta col nome italiano — «it/roma»
+//     invece di «it/rome» — compila, passa tutti i test e non raggiunge niente. Il controllo e
+//     il confronto con l'elenco degli slug della sitemap: fatto il 06.10.2026, 236 chiavi su
+//     236 trovate, zero chiavi morte. Da rifare a ogni lotto nuovo.
+//  2. SE LA LOCALITA E UN COMUNE O UN QUARTIERE. Il pool dei luoghi non porta il codice di
+//     tipo: «Quarto Oggiaro» (182.118) e un quartiere di Milano, «Circoiscrizione II»
+//     (141.344) e una circoscrizione di Firenze — col refuso dell'archivio —, e nessuno dei
+//     due si distingue da una cittadina guardando il nome. Si setaccia a mano.
+//  3. SE IL NOME CHE LA PAGINA SCRIVE E ITALIANO. L'archivio dei luoghi porta esonimi inglesi
+//     per alcune citta italiane, e senza una riga in place-i18n la pagina ITALIANA scriveva
+//     «Padua» invece di «Padova». Misurato in lib/outlook-cities: ["Padua","IT",…].
+import { describe, expect, it } from "vitest";
+import { localizedCity } from "@/lib/place-i18n";
+import {
+  CLIMA_MECCANICA,
+  CLIMA_MECCANICA_2,
+  CLIMA_NOME,
+  IT_ALIAS,
+  IT_CITTA,
+  REGIONE_CHIAVI,
+  aCitta,
+  conArticolo,
+  diCitta,
+  itCittaFatti,
+  regioneDi,
+  regioneIn,
+  type Regione,
+} from "./it-city-facts";
+import {
+  IT_CITY_GABARITI,
+  IT_CITY_VIEWS,
+  IT_VISTA_TITOLI,
+  itCityCopy,
+  itCityFaq,
+  itCityTitle,
+  itGabarito,
+  itViewTitle,
+} from "./it-city-copy";
+
+const CHIAVI = Object.keys(IT_CITTA);
+/** Tutti i gabariti in chiaro, con la vista da cui vengono. */
+const TUTTI: Array<[string, string]> = IT_CITY_VIEWS.flatMap((v) => [
+  ...IT_CITY_GABARITI[v].base.map((t) => [v, t] as [string, string]),
+  ...(IT_CITY_GABARITI[v].vento ?? []).map((t) => [v, t] as [string, string]),
+]);
+
+/** Il nome che la pagina scriverebbe: lo stesso cammino che fa lo strato. L'archivio porta
+ *  l'esonimo inglese per alcune citta, quindi il nome NON e ricavabile dallo slug. */
+const NOMI: Record<string, string> = {
+  rome: "Rome", milan: "Milan", naples: "Naples", turin: "Turin", padua: "Padua",
+  mantua: "Mantua", florence: "Florence", venice: "Venice", genoa: "Genoa",
+  laquila: "L'Aquila", "la-spezia": "La Spezia", forli: "Forlì",
+  "reggio-nellemilia": "Reggio nell'Emilia", "cava-de-tirreni": "Cava De' Tirreni",
+  "quartu-santelena": "Quartu Sant'Elena",
+};
+const nomeDi = (slug: string) =>
+  NOMI[slug] ?? slug.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+const luogo = (slug: string) => ({ countryCode: "IT", name: nomeDi(slug), slug });
+const etichetta = (slug: string) => localizedCity(nomeDi(slug), "it", "IT");
+
+/** Le preposizioni italiane, semplici e articolate, con cui un inquadramento puo aprire —
+ *  piu i quattro PARTICIPI che alcune righe usano al posto della preposizione.
+ *
+ *  I participi concordano col nome della citta, e in italiano un nome di citta e FEMMINILE
+ *  SINGOLARE: «Genova, stretta fra l'Appennino e il mare», «Modica, incassata nelle cave».
+ *  Per questo sono ammessi solo nella forma in -a; un «-o» o un plurale qui vorrebbe dire che
+ *  chi ha scritto la riga ha concordato con un'altra parola. La stessa cautela per cui il lato
+ *  scandinavo tiene una nota a parte sul predicativo attaccato al nome del luogo. */
+/** Le sequenze preposizione + articolo che in italiano NON esistono, perche quelle cinque
+ *  preposizioni si fondono per forza: «di il» e sempre «del». `con` e `per` restano fuori
+ *  perche non si fondono. */
+const NON_FUSA = /\b(di|a|da|in|su)\s+(il|lo|la|i|gli|le|l')\s/;
+
+/*  Due forme, e la differenza conta: una preposizione articolata ELISA sta attaccata alla
+ *  parola che segue — «nell'Agro Pontino», «sull'Olona», «all'imbocco» — mentre tutte le altre
+ *  vogliono uno spazio. La prima stesura pretendeva lo spazio da entrambe e ha bocciato
+ *  diciotto inquadramenti corretti: l'apostrofo E il confine, e cercarne un altro dopo di lui
+ *  significa non trovare mai niente. */
+const PREPOSIZIONI = new RegExp(
+  "^(?:" +
+    "(?:a|ad|ai|al|alla|alle|allo|agli|coi|col|con|da|dai|dal|dalla|dalle|dallo|dagli|davanti" +
+    "|degli|dei|del|della|delle|dello|dentro|di|dietro|dove|fino|fra|in|intorno|lungo|negli" +
+    "|nei|nel|nella|nelle|nello|oltre|per|presso|sopra|sotto|su|sugli|sui|sul|sulla|sulle" +
+    "|sullo|tra|verso|bianca|circondata|incassata|stretta)\\s" +
+    "|(?:all|coll|dall|dell|nell|sull)'\\p{L}" +
+  ")",
+  "u",
+);
+
+// ── LA PORTA ───────────────────────────────────────────────────────────────────────────────
+describe("it-city-copy: la porta", () => {
+  it("non scatta in nessun'altra lingua che l'italiano", () => {
+    for (const lang of ["de", "en", "fr", "es", "pt", "nl", "ca", "ro", "ar", "ja"]) {
+      expect(itCityCopy("weather", lang, luogo("rome"))).toBeUndefined();
+      expect(itCityTitle("Roma", lang, luogo("rome"))).toBeUndefined();
+      expect(itViewTitle("pollen", "Roma", lang, luogo("rome"))).toBeUndefined();
+      expect(itCityFaq(lang, luogo("rome"))).toEqual([]);
+    }
+  });
+
+  it("non scatta fuori dall'Italia, nemmeno in italiano", () => {
+    // I VICINI DI LINGUA ITALIANA sono il caso pericoloso: dire «si trova in Lombardia» di
+    // Lugano sarebbe falso, non sgraziato. E Chiasso, Mendrisio e Locarno leggono in italiano
+    // esattamente come Como e Varese, che stanno a venti chilometri.
+    const fuori = [
+      { countryCode: "CH", name: "Lugano", slug: "lugano" },
+      { countryCode: "CH", name: "Locarno", slug: "locarno" },
+      { countryCode: "CH", name: "Bellinzona", slug: "bellinzona" },
+      { countryCode: "SM", name: "San Marino", slug: "san-marino" },
+      { countryCode: "VA", name: "Vatican City", slug: "vatican-city" },
+      { countryCode: "HR", name: "Rovinj", slug: "rovinj" },
+      { countryCode: "DE", name: "Berlin", slug: "berlin" },
+      // E un omonimo vero: Verona esiste anche negli Stati Uniti (Wisconsin, New Jersey).
+      { countryCode: "US", name: "Verona", slug: "verona" },
+      { countryCode: "FR", name: "Nice", slug: "nice" },
+    ];
+    for (const p of fuori) {
+      expect(itCityCopy("weather", "it", p), `${p.name}/${p.countryCode}`).toBeUndefined();
+      expect(itCityTitle(p.name, "it", p), `${p.name}/${p.countryCode}`).toBeUndefined();
+      expect(itCityFaq("it", p)).toEqual([]);
+    }
+  });
+
+  it("serve il caso positivo, altrimenti i test di sopra non provano niente", () => {
+    // Una porta che dice sempre no passa ogni prova negativa. Questo e il contro-test.
+    expect(itCityCopy("weather", "it", luogo("rome"))).toContain("Roma");
+    expect(itCityTitle("Roma", "it", luogo("rome"))).toContain("domani");
+    expect(itCityFaq("it", luogo("rome")).length).toBeGreaterThan(0);
+  });
+
+  it("non serve un omonimo coperto", () => {
+    expect(itCityCopy("weather", "it", { ...luogo("rome"), shadowed: true })).toBeUndefined();
+  });
+
+  it("risolve le chiavi alias sulla stessa riga", () => {
+    for (const [alias, vero] of Object.entries(IT_ALIAS)) {
+      expect(IT_CITTA[vero], `alias ${alias} -> ${vero}`).toBeDefined();
+      expect(alias.startsWith("it/")).toBe(true);
+    }
+  });
+});
+
+// ── LA TABELLA DEI FATTI ───────────────────────────────────────────────────────────────────
+describe("it-city-facts: la tabella", () => {
+  it("porta ogni chiave come it/<slug> in minuscolo", () => {
+    const male = CHIAVI.filter((k) => !/^it\/[a-z0-9-]+$/.test(k));
+    expect(male).toEqual([]);
+  });
+
+  it("non ha una chiave che la FONTE conta diversamente dall'esecuzione", () => {
+    // La trappola francese: davanti ai due punti di una chiave stava uno SPAZIO INDIVISIBILE
+    // (U+00A0). TypeScript lo accetta come spazio, tsc passava, tutti i test restavano verdi —
+    // e la riga diventava invisibile solo per gli STRUMENTI, perche la regex delle chiavi non
+    // la prendeva piu. Questo test confronta quante chiavi scrive la fonte e quante ne conosce
+    // l'esecuzione.
+    const src = readSorgente("it-city-facts.ts");
+    const nellaFonte = [...src.matchAll(/^ {2}"(it\/[^"]+)":/gm)].map((m) => m[1]);
+    expect(nellaFonte.length).toBe(CHIAVI.length);
+    expect([...nellaFonte].sort()).toEqual([...CHIAVI].sort());
+    // E nessuno spazio indivisibile nella SINTASSI (nella prosa italiana non serve mai).
+    expect(src.includes(" ")).toBe(false);
+  });
+
+  it("da a ogni riga una regione che le due tabelle delle preposizioni conoscono", () => {
+    const male: string[] = [];
+    for (const [k, f] of Object.entries(IT_CITTA)) {
+      if (!REGIONE_CHIAVI.includes(f.regione)) male.push(`${k}: regione ignota ${f.regione}`);
+      if (!regioneIn(f.regione)) male.push(`${k}: nessun «in ${f.regione}»`);
+      if (!regioneDi(f.regione)) male.push(`${k}: nessun «di ${f.regione}»`);
+    }
+    expect(male).toEqual([]);
+  });
+
+  it("scrive un inquadramento che e un GRUPPO PREPOSIZIONALE e non una frase", () => {
+    const male: string[] = [];
+    for (const [k, f] of Object.entries(IT_CITTA)) {
+      if (!f.quadro) male.push(`${k}: quadro vuoto`);
+      // Nessuna punteggiatura di fine frase: entra dopo una virgola, dentro il periodo altrui.
+      if (/[.!?;]/.test(f.quadro)) male.push(`${k}: quadro con punteggiatura di frase`);
+      // Minuscolo all'inizio: non e mai l'inizio di una frase.
+      if (/^[A-ZÀÈÉÌÒÙ]/.test(f.quadro)) male.push(`${k}: quadro con la maiuscola`);
+      // E deve cominciare con una PREPOSIZIONE, semplice o articolata, altrimenti non si
+      // incastra dopo la virgola. L'elenco e scritto per intero: la prima stesura di questo
+      // test ne aveva dimenticate due — `sotto` e `sullo` — e ha segnalato come difettosi
+      // quattro inquadramenti perfetti (Carrara, Messina, Nuoro, Reggio Calabria). Un
+      // guardiano con l'elenco incompleto accusa il corpus di un errore proprio.
+      if (!PREPOSIZIONI.test(f.quadro)) {
+        male.push(`${k}: quadro non comincia con una preposizione — «${f.quadro.slice(0, 40)}»`);
+      }
+    }
+    expect(male).toEqual([]);
+  });
+
+  it("da al vento il suo articolo e alla posizione il suo verbo", () => {
+    const male: string[] = [];
+    for (const [k, f] of Object.entries(IT_CITTA)) {
+      // {vento} entra in apposizione e non vuole mai una preposizione davanti: l'articolo
+      // deve stare dentro il valore.
+      if (f.vento && !/^(il|lo|la|l')\s?/.test(f.vento)) male.push(`${k}: vento senza articolo — «${f.vento}»`);
+      // La posizione porta il verbo con se, perche i gabariti la posano dopo il nome.
+      // `\s` e non `\b`: in JavaScript `\b` e definito sui caratteri di parola ASCII, quindi
+      // fra «è» e lo spazio che segue NON c'e nessun confine e la prima stesura di questo test
+      // bocciava tutti e diciannove i capoluoghi. Stessa classe di errore del guardiano tedesco
+      // che leggeva male le maiuscole.
+      if (f.posizione && !/^(è|si trova|dà|fa)\s/.test(f.posizione)) {
+        male.push(`${k}: posizione senza verbo in testa — «${f.posizione}»`);
+      }
+      // «è» con l'accento e non «e»: in italiano sono due parole diverse, e «Milano e il
+      // capoluogo» non e una frase. E l'errore che la prima stesura di questo file conteneva
+      // diciannove volte.
+      if (f.posizione && /^e\s/.test(f.posizione)) male.push(`${k}: posizione comincia con «e» invece che «è»`);
+    }
+    expect(male).toEqual([]);
+  });
+
+  it("non da a due localita lo stesso inquadramento", () => {
+    // E la ragione per cui {quadro} e obbligatorio: regione, clima e vento sono identici per
+    // le citta della cintura milanese, e solo questo campo le distingue.
+    const visti = new Map<string, string>();
+    const male: string[] = [];
+    for (const [k, f] of Object.entries(IT_CITTA)) {
+      const gia = visti.get(f.quadro);
+      if (gia) male.push(`${k} ha lo stesso quadro di ${gia}`);
+      else visti.set(f.quadro, k);
+    }
+    expect(male).toEqual([]);
+  });
+
+  it("tiene le due tabelle del clima complete e diverse fra loro", () => {
+    for (const c of Object.keys(CLIMA_NOME) as Array<keyof typeof CLIMA_NOME>) {
+      expect(CLIMA_MECCANICA[c], `meccanica ${c}`).toBeTruthy();
+      expect(CLIMA_MECCANICA_2[c], `meccanica2 ${c}`).toBeTruthy();
+      expect(CLIMA_MECCANICA[c]).not.toBe(CLIMA_MECCANICA_2[c]);
+      // Entrambe entrano dietro «dove»/«in cui»: minuscole e senza punto finale.
+      for (const m of [CLIMA_MECCANICA[c], CLIMA_MECCANICA_2[c]]) {
+        expect(/^[a-zàèéìòù]/.test(m), `${c}: la meccanica comincia con la maiuscola`).toBe(true);
+        expect(/[.!?]$/.test(m), `${c}: la meccanica finisce con un punto`).toBe(false);
+      }
+    }
+  });
+
+  it("non fa dire «il mare» a un clima che porta anche localita dell'interno", () => {
+    // Misurato il 06.10.2026: la prima stesura di `temperato-sublitoraneo` diceva «il mare
+    // smussa gli estremi», ed e uscita parola per parola sulla pagina di Como — che sta su un
+    // lago prealpino — e su quella di Perugia, a cento chilometri da qualunque costa. La
+    // meccanica di un tipo deve essere vera per OGNI localita che lo porta.
+    const conMare = (Object.keys(CLIMA_NOME) as Array<keyof typeof CLIMA_NOME>).filter(
+      (c) => /\bmare\b|brezza di mare/.test(CLIMA_MECCANICA[c] + " " + CLIMA_MECCANICA_2[c]),
+    );
+    const interni = new Set(
+      Object.values(IT_CITTA).filter((f) => !f.acqua).map((f) => f.clima),
+    );
+    const male = conMare.filter((c) => interni.has(c));
+    expect(male, "un clima nomina il mare ma porta anche localita senza acqua").toEqual([]);
+  });
+});
+
+// ── LE FUSIONI: «ad Ancona», «all'Aquila», «alla Spezia», «nel Lazio» ──────────────────────
+describe("it-city-facts: le fusioni della preposizione", () => {
+  it("usa la d eufonica davanti ai nomi che cominciano per a-", () => {
+    expect(aCitta("Ancona")).toBe("ad Ancona");
+    expect(aCitta("Agrigento")).toBe("ad Agrigento");
+    expect(aCitta("Asti")).toBe("ad Asti");
+    expect(aCitta("Avellino")).toBe("ad Avellino");
+    // Davanti alle altre vocali l'uso moderno tiene «a».
+    expect(aCitta("Imperia")).toBe("a Imperia");
+    expect(aCitta("Enna")).toBe("a Enna");
+    expect(aCitta("Udine")).toBe("a Udine");
+    expect(aCitta("Roma")).toBe("a Roma");
+  });
+
+  it("fonde la preposizione con l'articolo che sta nel nome", () => {
+    expect(aCitta("L'Aquila", "l'")).toBe("all'Aquila");
+    expect(diCitta("L'Aquila", "l'")).toBe("dell'Aquila");
+    expect(aCitta("La Spezia", "la")).toBe("alla Spezia");
+    expect(diCitta("La Spezia", "la")).toBe("della Spezia");
+    // E il nome come soggetto tiene il suo articolo, maiuscolo a inizio frase.
+    expect(conArticolo("L'Aquila", "l'", true)).toBe("L'Aquila");
+    expect(conArticolo("L'Aquila", "l'", false)).toBe("l'Aquila");
+    expect(conArticolo("La Spezia", "la", true)).toBe("La Spezia");
+    expect(conArticolo("Roma", undefined, true)).toBe("Roma");
+    // Idempotente anche se l'archivio scrivesse il nome nudo.
+    expect(conArticolo("Aquila", "l'", true)).toBe("L'Aquila");
+    expect(aCitta("Spezia", "la")).toBe("alla Spezia");
+  });
+
+  it("scrive «nel Lazio» e «nelle Marche», mai «in Lazio»", () => {
+    expect(regioneIn("Lazio")).toBe("nel Lazio");
+    expect(regioneIn("Marche")).toBe("nelle Marche");
+    expect(regioneIn("Lombardia")).toBe("in Lombardia");
+    expect(regioneDi("Lazio")).toBe("del Lazio");
+    expect(regioneDi("Marche")).toBe("delle Marche");
+    expect(regioneDi("Abruzzo")).toBe("dell'Abruzzo");
+    expect(regioneDi("Emilia-Romagna")).toBe("dell'Emilia-Romagna");
+    expect(regioneDi("Umbria")).toBe("dell'Umbria");
+  });
+
+  it("copre tutte e venti le regioni in entrambe le tabelle", () => {
+    expect(REGIONE_CHIAVI.length).toBe(20);
+    for (const r of REGIONE_CHIAVI) {
+      expect(regioneIn(r as Regione), `in ${r}`).toBeTruthy();
+      expect(regioneDi(r as Regione), `di ${r}`).toBeTruthy();
+    }
+  });
+});
+
+// ── LE TRAPPOLE DI LINGUA, LETTE SUI GABARITI ──────────────────────────────────────────────
+describe("it-city-copy: le trappole di lingua", () => {
+  it("legge davvero dei gabariti", () => {
+    // Una sonda che non trova niente passa ogni test qui sotto.
+    expect(TUTTI.length).toBeGreaterThanOrEqual(19 * 3);
+  });
+
+  it("non mette mai una preposizione davanti al nome", () => {
+    // «a Roma» si scrive {aCitta}, non «a {laCitta}»: altrimenti esce «a La Spezia».
+    const PREP = /\b(a|ad|da|di|in|su|per|con|tra|fra|verso|sopra|sotto)\s\{(laCitta|laCittaL|city)\}/;
+    const male = TUTTI.filter(([, t]) => PREP.test(t)).map(([v, t]) => `${v}: ${t.slice(0, 90)}`);
+    expect(male).toEqual([]);
+  });
+
+  it("non usa mai il nome nudo", () => {
+    // {city} non porta l'articolo: su L'Aquila e La Spezia darebbe una frase sbagliata.
+    const male = TUTTI.filter(([, t]) => /\{city\}/.test(t)).map(([v, t]) => `${v}: ${t.slice(0, 90)}`);
+    expect(male).toEqual([]);
+  });
+
+  it("mette {meccanica} SEMPRE dietro una subordinante", () => {
+    const male: string[] = [];
+    for (const [v, t] of TUTTI) {
+      if (!t.includes("{meccanica}")) {
+        male.push(`${v}: nessuna {meccanica}`);
+        continue;
+      }
+      if (!/\b(dove|in cui|nel quale|perché|quello in cui)\s\{meccanica\}/.test(t)) {
+        male.push(`${v}: {meccanica} senza subordinante — ${t.slice(0, 90)}`);
+      }
+    }
+    expect(male).toEqual([]);
+  });
+
+  it("mette {vento} solo in apposizione fra lineette e mai a inizio di gabarito", () => {
+    const male: string[] = [];
+    for (const [v, t] of TUTTI) {
+      if (!t.includes("{vento}")) continue;
+      if (!/—\s\{vento\}\s—/.test(t)) male.push(`${v}: {vento} fuori apposizione — ${t.slice(0, 90)}`);
+      if (/^\{vento\}/.test(t)) male.push(`${v}: {vento} a inizio frase, l'articolo resterebbe minuscolo`);
+      // E mai un verbo subito dopo: «la bora» e singolare, «le brezze» plurale.
+      if (/\{vento\}\s+(soffia|arriva|si|porta|entra)/.test(t)) male.push(`${v}: un verbo segue {vento}`);
+    }
+    expect(male).toEqual([]);
+  });
+
+  it("tiene {vento} solo nel pool vento, mai in quello base", () => {
+    const male: string[] = [];
+    for (const v of IT_CITY_VIEWS) {
+      for (const t of IT_CITY_GABARITI[v].base) {
+        if (t.includes("{vento}")) male.push(`${v}: {vento} nel pool base`);
+      }
+    }
+    expect(male).toEqual([]);
+  });
+
+  it("porta {quadro} in OGNI gabarito", () => {
+    const male = TUTTI.filter(([, t]) => !t.includes("{quadro}")).map(([v, t]) => `${v}: ${t.slice(0, 70)}`);
+    expect(male).toEqual([]);
+  });
+
+  it("nomina la regione in ogni gabarito", () => {
+    // E lo scopo dichiarato di questo strato: la regione e l'entita con cui il mercato
+    // italiano ordina i luoghi, e prima non compariva in nessuna vista.
+    const male = TUTTI.filter(([, t]) => !/\{(posizione|regioneIn|regioneDi)\}/.test(t))
+      .map(([v, t]) => `${v}: ${t.slice(0, 70)}`);
+    expect(male).toEqual([]);
+  });
+
+  it("non comincia nessun gabarito con una fuga che arriva minuscola", () => {
+    const MINUSCOLE = /^\{(aCitta|diCitta|laCittaL|posizione|clima|meccanica|quadro|vento|regioneIn|regioneDi)\}/;
+    const male = TUTTI.filter(([, t]) => MINUSCOLE.test(t)).map(([v, t]) => `${v}: ${t.slice(0, 60)}`);
+    expect(male).toEqual([]);
+  });
+
+  it("porta il nome del luogo nel PRIMO periodo di ogni gabarito", () => {
+    // LA REGOLA DELLO SNIPPET, e costa piu di quanto sembri. composeMetaDesc prende questo
+    // paragrafo come ATTACCO della meta description e taglia alla prima frontiera di frase
+    // utile: quello che resta e cio che Google mostra sotto il titolo. Nella prima stesura la
+    // terza vorlage di OGNI vista — diciassette su sessanta — apriva con una frase generica, e
+    // lo snippet sarebbe stato identico su tutte e 236 le citta. E lo stesso difetto misurato
+    // dal lato tedesco, dove 43 snippet su 124 non contenevano il nome della citta.
+    //
+    // E il nome deve stare PRESTO: il taglio cade a una frontiera dentro il budget, non per
+    // forza a fine periodo. Da qui il limite sui caratteri.
+    const male: string[] = [];
+    for (const [v, t] of TUTTI) {
+      const primo = t.split(/(?<=[.?!])\s/)[0];
+      if (!/\{(laCitta|laCittaL|aCitta|diCitta)\}/.test(primo)) {
+        male.push(`${v}: primo periodo senza nome — «${primo.slice(0, 80)}»`);
+        continue;
+      }
+      const dove = primo.search(/\{(laCitta|laCittaL|aCitta|diCitta)\}/);
+      if (dove > 60) male.push(`${v}: nome al carattere ${dove}, troppo tardi per lo snippet`);
+    }
+    expect(male).toEqual([]);
+  });
+
+  it("scrive l'apostrofo ASCII e nessuno spazio indivisibile", () => {
+    // Misurato sul corpus di questo repository: 3.795 apostrofi dritti contro 12 ricciuti nelle
+    // stringhe italiane. Il guardiano della tipografia vieta il ricciuto per l'italiano ma solo
+    // dentro city-desc-overrides, e questo file non lo vedrebbe — da qui la regola ripetuta.
+    for (const f of ["it-city-copy.ts", "it-city-facts.ts"]) {
+      const src = readSorgente(f);
+      expect(src.includes("’"), `${f}: apostrofo ricciuto`).toBe(false);
+      expect(src.includes(" "), `${f}: spazio indivisibile`).toBe(false);
+    }
+  });
+});
+
+// ── IL PERIODO DISEGNATO ───────────────────────────────────────────────────────────────────
+describe("it-city-copy: il periodo disegnato", () => {
+  const resa: Array<[string, string, string]> = [];
+  for (const k of CHIAVI) {
+    const slug = k.slice(3);
+    for (const v of IT_CITY_VIEWS) {
+      const s = itCityCopy(v, "it", luogo(slug));
+      if (s) resa.push([slug, v, s]);
+    }
+  }
+
+  it("disegna ogni vista per ogni localita", () => {
+    expect(resa.length).toBe(CHIAVI.length * IT_CITY_VIEWS.length);
+    const vuoti = CHIAVI.flatMap((k) =>
+      IT_CITY_VIEWS.filter((v) => !itGabarito(v, "Roma", IT_CITTA[k], `${k}|${v}`)).map((v) => `${k}/${v}`),
+    );
+    expect(vuoti).toEqual([]);
+  });
+
+  it("non lascia nessuna fuga aperta e resta un paragrafo solo", () => {
+    const male: string[] = [];
+    for (const [k, v, s] of resa) {
+      if (/\{\w+\}/.test(s)) male.push(`${k}/${v}: fuga aperta — ${s.slice(0, 80)}`);
+      if (/\n/.test(s)) male.push(`${k}/${v}: piu di un paragrafo`);
+      if (!/[.!?]$/.test(s)) male.push(`${k}/${v}: non finisce con un punto`);
+    }
+    expect(male.slice(0, 10)).toEqual([]);
+  });
+
+  it("scrive tipografia italiana e nessun articolo doppio", () => {
+    const male: string[] = [];
+    for (const [k, v, s] of resa) {
+      // «di il», «a il», «in la»: la preposizione non si e fusa.
+      //
+      // SOLO CINQUE preposizioni si fondono con l'articolo in italiano — a, da, di, in, su. La
+      // prima stesura di questo test ci aveva messo anche `con`, e ha segnalato come difettoso
+      // «con le stesse auto in strada», che e italiano corretto: `con` e `per` non si fondono
+      // (e «col» è una forma viva ma facoltativa). Dieci paragrafi accusati per una regola
+      // inventata dal guardiano.
+      if (NON_FUSA.test(s)) {
+        male.push(`${k}/${v}: preposizione non fusa — ${estratto(s, NON_FUSA)}`);
+      }
+      // «a Ancona» invece di «ad Ancona».
+      if (/\ba\s+[AÀ]/.test(s)) male.push(`${k}/${v}: manca la d eufonica — ${estratto(s, /\ba\s+[AÀ]/)}`);
+      // «a La Spezia», «di L'Aquila»: l'articolo del nome non si e fuso.
+      if (/\b(a|di|da|in|su)\s+(La|L')[A-ZÀ ]/.test(s)) male.push(`${k}/${v}: articolo del nome non fuso`);
+      // Spazio prima della punteggiatura (e francese, non italiano).
+      if (/\s[,.;:!?]/.test(s)) male.push(`${k}/${v}: spazio prima della punteggiatura`);
+      // Doppio spazio.
+      if (/ {2}/.test(s)) male.push(`${k}/${v}: spazio doppio`);
+      // L'apostrofo ricciuto non entra dalla tabella dei nomi.
+      if (s.includes("’")) male.push(`${k}/${v}: apostrofo ricciuto`);
+    }
+    expect(male.slice(0, 10)).toEqual([]);
+  });
+
+  it("non da a due localita lo stesso periodo nella stessa vista", () => {
+    const visti = new Map<string, string>();
+    const male: string[] = [];
+    for (const [k, v, s] of resa) {
+      const chiave = `${v}|${s}`;
+      const gia = visti.get(chiave);
+      if (gia) male.push(`${v}: ${k} identico a ${gia}`);
+      else visti.set(chiave, k);
+    }
+    expect(male.slice(0, 10)).toEqual([]);
+  });
+
+  it("non da alla stessa localita lo stesso periodo in due viste", () => {
+    const perLuogo = new Map<string, Set<string>>();
+    const male: string[] = [];
+    for (const [k, v, s] of resa) {
+      const set = perLuogo.get(k) ?? new Set<string>();
+      if (set.has(s)) male.push(`${k}: periodo ripetuto alla vista ${v}`);
+      set.add(s);
+      perLuogo.set(k, set);
+    }
+    expect(male.slice(0, 10)).toEqual([]);
+  });
+
+  it("alterna la proposizione del clima fra le viste di una stessa localita", () => {
+    // Senza alternanza la stessa localita chiudeva sei paragrafi su sei con la stessa frase
+    // (misurato dal lato francese). L'alternanza pende dall'ORDINE della vista, non da un hash.
+    const male: string[] = [];
+    for (const k of CHIAVI) {
+      const f = IT_CITTA[k];
+      const uno = IT_CITY_VIEWS.filter((v) => (itCityCopy(v, "it", luogo(k.slice(3))) ?? "").includes(CLIMA_MECCANICA[f.clima])).length;
+      const due = IT_CITY_VIEWS.filter((v) => (itCityCopy(v, "it", luogo(k.slice(3))) ?? "").includes(CLIMA_MECCANICA_2[f.clima])).length;
+      if (uno === 0 || due === 0) male.push(`${k}: ${uno}/${due} — una sola tabella del clima su 19 viste`);
+    }
+    expect(male.slice(0, 10)).toEqual([]);
+  });
+
+  it("nomina la regione in ogni paragrafo disegnato", () => {
+    const male: string[] = [];
+    for (const [k, v, s] of resa) {
+      const f = IT_CITTA[`it/${k}`];
+      if (!s.includes(f.regione) && !s.includes(f.regione.replace("-", "-"))) {
+        male.push(`${k}/${v}: la regione ${f.regione} non compare`);
+      }
+    }
+    expect(male.slice(0, 10)).toEqual([]);
+  });
+});
+
+// ── IL TITOLO ──────────────────────────────────────────────────────────────────────────────
+describe("it-city-copy: il titolo", () => {
+  it("porta le parole che la misura nomina e nessuna formula che non si cerca", () => {
+    const t = itCityTitle("Roma", "it", luogo("rome"))!;
+    expect(t).toContain("Meteo Roma");
+    expect(t).toContain("oggi");
+    // «meteo domani» vale 63,7 di media annua e NON compariva nel titolo comune.
+    expect(t).toContain("domani");
+    // «meteo 15 giorni» 2,5 contro «meteo 16 giorni» 0,0 — e «16 giorni» non compare in
+    // nessuno dei dieci titoli concorrenti misurati su «meteo roma».
+    expect(t).toContain("15 giorni");
+    expect(t).not.toContain("16 giorni");
+    // «meteo ora per ora» vale 0,3 e occupava il posto della parola piu cercata.
+    expect(t).not.toContain("ora per ora");
+  });
+
+  it("non raddoppia l'articolo dei due nomi che ne portano uno", () => {
+    expect(itCityTitle("L'Aquila", "it", luogo("laquila"))).toBe("Meteo L'Aquila oggi e domani — 15 giorni");
+    expect(itCityTitle("La Spezia", "it", luogo("la-spezia"))).toBe("Meteo La Spezia oggi e domani — 15 giorni");
+  });
+
+  it("tiene «oggi e domani» anche quando il nome e lungo", () => {
+    // Il corpo del titolo ha 49 unita di budget. La lineetta sta PRIMA dell'orizzonte proprio
+    // perche un nome lungo perda «15 giorni» e non «domani»: clampTitle taglia all'ultimo
+    // separatore che ci sta. Qui si misura solo che l'ordine sia quello.
+    const t = itCityTitle("San Benedetto del Tronto", "it", luogo("san-benedetto-del-tronto"))!;
+    expect(t.indexOf("domani")).toBeLessThan(t.indexOf("—"));
+    expect(t.indexOf("15 giorni")).toBeGreaterThan(t.indexOf("—"));
+  });
+
+  it("i titoli delle viste secondarie portano le parole misurate", () => {
+    // pollen: le specie dei bollettini ITALIANI. Il gabarito comune elencava betulla e
+    // ambrosia, che nei bollettini italiani non comandano.
+    expect(IT_VISTA_TITOLI.pollen).toContain("graminacee");
+    expect(IT_VISTA_TITOLI.pollen).toContain("parietaria");
+    expect(IT_VISTA_TITOLI.pollen).not.toContain("betulla");
+    expect(IT_VISTA_TITOLI.pollen).not.toContain("ambrosia");
+    // climate: il titolo spedito diceva «medie mensili», che vale 0,3; «temperature medie» 58,9.
+    expect(IT_VISTA_TITOLI.climate).toContain("temperature medie");
+    expect(IT_VISTA_TITOLI.climate).not.toContain("medie mensili");
+    expect(IT_VISTA_TITOLI.climate).not.toContain("medie climatiche");
+    // history: «meteo ieri» 54,9 contro «storico meteo» 29,4 — tiene entrambe, «ieri» davanti.
+    expect(IT_VISTA_TITOLI.history).toContain("ieri");
+    expect(IT_VISTA_TITOLI.history).toContain("storico");
+    expect(IT_VISTA_TITOLI.history.indexOf("ieri")).toBeLessThan(IT_VISTA_TITOLI.history.indexOf("—"));
+
+    // Il nome entra NUDO — è la forma in cui la domanda si scrive («meteo roma» 41,7 contro
+    // «previsioni roma» 2,2) e non ha problemi di fusione.
+    expect(itViewTitle("pollen", "L'Aquila", "it", luogo("laquila"))).toBe("Pollini L'Aquila oggi — graminacee e parietaria");
+    expect(itViewTitle("climate", "La Spezia", "it", luogo("la-spezia"))).toBe("Clima La Spezia — temperature medie mese per mese");
+    expect(itViewTitle("history", "Ancona", "it", luogo("ancona"))).toBe("Meteo Ancona ieri — storico e ultimi 12 mesi");
+    // E nessuno dei tre supera le 49 unità di budget su un nome di lunghezza normale.
+    for (const v of ["pollen", "climate", "history"] as const) {
+      expect(itViewTitle(v, "Roma", "it", luogo("rome"))!.length, v).toBeLessThanOrEqual(49);
+    }
+    // Una località italiana SENZA scheda non prende questi titoli: nominare le graminacee e la
+    // parietaria è un'affermazione di fatto, non un abbellimento.
+    expect(itViewTitle("pollen", "Qualcosa", "it", { countryCode: "IT", name: "Qualcosa", slug: "qualcosa" })).toBeUndefined();
+  });
+});
+
+// ── LE DOMANDE ─────────────────────────────────────────────────────────────────────────────
+describe("it-city-copy: le domande di «Altre domande»", () => {
+  it("chiede sempre del clima e nomina la localita", () => {
+    for (const slug of ["rome", "laquila", "la-spezia", "como", "padua"]) {
+      const faq = itCityFaq("it", luogo(slug));
+      expect(faq.length, slug).toBeGreaterThan(0);
+      expect(faq[0].q, slug).toContain("Che clima c'è");
+      const nome = etichetta(slug).replace(/^(L'|La )/, "");
+      for (const { q, a } of faq) {
+        expect(q + a, `${slug}: la domanda non nomina il luogo`).toContain(nome);
+      }
+    }
+  });
+
+  it("da al lago una risposta PROPRIA e non quella del mare", () => {
+    const mare = itCityFaq("it", luogo("la-spezia")).find((f) => f.q.includes("del mare"));
+    const lago = itCityFaq("it", luogo("como")).find((f) => f.q.includes("del lago"));
+    expect(mare).toBeDefined();
+    expect(lago).toBeDefined();
+    expect(lago!.a).not.toBe(mare!.a);
+    // Un lago prealpino si scalda in SETTIMANE, il mare in mesi: dargli la risposta del mare
+    // direbbe il contrario del vero.
+    expect(lago!.a).toContain("settimane");
+    expect(mare!.a).toContain("mesi");
+    // E nessuna delle due cita un numero, perche un numero cambia da un passaggio all'altro.
+    for (const f of [mare!, lago!]) expect(/\d+\s*°/.test(f.a)).toBe(false);
+  });
+
+  it("chiede del vento solo dove la scheda ne porta uno", () => {
+    const conVento = itCityFaq("it", luogo("trieste"));
+    expect(conVento.some((f) => f.q.includes("vento"))).toBe(true);
+    expect(conVento.find((f) => f.q.includes("vento"))!.a).toContain("la bora");
+    // Padova non ha un vento con nome proprio nella scheda.
+    expect(itCityFaq("it", luogo("padua")).some((f) => f.q.includes("vento"))).toBe(false);
+  });
+
+  it("nomina l'autorita che la ricerca italiana nomina", () => {
+    // «aeronautica» compare in 14 liste di suggerimenti su 15; «arpa» vale 11,1 di media annua
+    // e i suggerimenti la chiamano per nome («meteo genova arpal», «meteo venezia arpav»).
+    const a = itCityFaq("it", luogo("rome"))[0].a;
+    expect(a).toContain("Aeronautica Militare");
+    expect(a).toContain("ARPA");
+    expect(a).toContain("allerta");
+  });
+});
+
+/** Legge il sorgente di un file di questo strato — per le regole che vanno provate sulla
+ *  FONTE e non su cio che il riassunto ha toccato. */
+function readSorgente(nome: string): string {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { readFileSync } = require("node:fs") as typeof import("node:fs");
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { join, dirname } = require("node:path") as typeof import("node:path");
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { fileURLToPath } = require("node:url") as typeof import("node:url");
+  return readFileSync(join(dirname(fileURLToPath(import.meta.url)), nome), "utf8");
+}
+
+function estratto(s: string, re: RegExp): string {
+  const m = re.exec(s);
+  return m ? s.slice(Math.max(0, m.index - 25), m.index + 35) : "";
+}

@@ -1,0 +1,892 @@
+// FATTI DELLE LOCALITÀ ITALIANE — la base dello strato italiano, e soltanto suo.
+//
+// Gemello di de-city-facts.ts, fr-city-facts.ts, pt-city-facts.ts e us-city-facts.ts: una
+// tabella di fatti STABILI, mai di valori. Regione, tipo di clima, inquadramento geografico,
+// vento con nome proprio, acqua accanto. Nulla di tutto questo cambia fra due passaggi del
+// robot, ed è per questo che si può scrivere una volta e leggere in tutte le viste.
+//
+// ── CHE COSA CHIEDE LA RICERCA ITALIANA, MISURATO IL 06.10.2026 ───────────────────────────
+//
+// Tre fonti, tutte in Chrome, tutte dello stesso giorno.
+//
+// 1. SUGGERIMENTI DI GOOGLE (hl=it, gl=it) su quindici città: Roma, Milano, Napoli, Torino,
+//    Palermo, Genova, Bologna, Firenze, Venezia, Bari, Catania, Trieste, Rimini, Bolzano,
+//    Verona, Cagliari, Perugia. Lo schema e lo stesso dappertutto:
+//
+//        meteo <città>  →  oggi  →  domani  →  15 giorni  →  3b  →  aeronautica
+//
+//    «15 giorni» compare in 15 liste su 15. «16 giorni» in NESSUNA.
+//    «ora per ora» in NESSUNA.
+//
+// 2. GOOGLE TRENDS ITALIA, media di dodici mesi:
+//
+//        meteo domani        63,7      meteo oggi            13,9
+//        meteo 15 giorni      2,5      meteo ora per ora      0,3
+//        meteo 16 giorni      0,0
+//
+//    E sulla forma della domanda: «meteo roma» 41,7 contro «tempo roma» 6,7, «previsioni
+//    roma» 2,2, «previsioni meteo roma» 1,6, «che tempo fa a roma» 0,7. L'italiano chiede il
+//    METEO; «previsioni» è la parola dei siti, non quella di chi cerca.
+//
+//    Fra le formule di orizzonte: 15 giorni 59,7 · 10 giorni 31,5 · 7 giorni 2,7 ·
+//    3 giorni 2,0 · 14 giorni 1,5 · 16 giorni 0,0.
+//
+// 3. I CONCORRENTI. 3bmeteo (51,8 di media annua, il primo marchio del mercato) titola
+//    «Previsioni Meteo Roma Oggi - Fino a 15 Giorni»; iLMeteo (17,6) titola «Meteo Roma -
+//    Previsioni Oggi, Prossimi 15 Giorni». Nei primi dieci risultati di «meteo roma» ogni
+//    titolo porta «Meteo <città>», «oggi» e un orizzonte, e l'orizzonte è sempre 15.
+//
+// ── PERCHÉ LA REGIONE, E NON ALTRO ────────────────────────────────────────────────────────
+//
+// 3bmeteo porta la regione nel filo di Arianna (Home › Italia › Lazio › Roma), nel suo JSON-LD
+// (`containedIn: Lazio`) e nella scheda del luogo («Provincia RM · Regione Lazio · Altitudine
+// 20 m»). iLMeteo intitola un blocco «Comune di Roma». La regione è l'entita con cui il
+// mercato italiano ordina i suoi luoghi, esattamente come il distrito in Portogallo, il
+// departement in Francia e il Bundesland in Germania — e non compariva nel testo di NESSUNA
+// vista di questo sito.
+//
+// ── L'AUTORITA, E PERCHÉ NE BASTANO DUE ───────────────────────────────────────────────────
+//
+// «aeronautica» o «am» compare in 14 liste di suggerimenti su 15, e vale 12,7 di media annua:
+// il Servizio Meteorologico dell'Aeronautica Militare e l'autorita nazionale. Accanto, «arpa»
+// vale 11,1, e i suggerimenti la chiamano per nome dove la regione ha la sua agenzia — «meteo
+// genova arpal», «meteo venezia arpav». Sono le due voci da cui passa il vocabolario
+// dell'allerta in Italia: allerta gialla, arancione e rossa.
+//
+// Da qui NON discende che si debbano ammucchiare queste parole. Discende che ogni vista parli
+// la SUA parola italiana, e che il paragrafo nomini la regione e l'inquadramento del luogo.
+import { slugify } from "@/lib/slug";
+
+/** I codici di paese che questo strato serve. L'Italia è uno solo.
+ *
+ *  I casi pericolosi non sono il francese o il tedesco: sono i vicini DI LINGUA ITALIANA —
+ *  la Svizzera italiana (Lugano, Locarno, Bellinzona), San Marino e la Città del Vaticano.
+ *  Stessa lingua, e dire «si trova in Lombardia» di Lugano sarebbe falso, non sgraziato. Il
+ *  guardiano prova i casi NEGATIVI, non quelli positivi. */
+export const IT_CC: ReadonlySet<string> = new Set(["IT"]);
+
+/** La tipologia climatica dell'Italia, coi nomi con cui il paese la descrive — la
+ *  classificazione di Pinna, quella degli atlanti e della scuola italiana. Un TIPO, non una
+ *  temperatura: resta vero a ogni passaggio del robot.
+ *
+ *  Le lettere di Koeppen non compaiono: in Italia reggono bene sulle coste (Csa) e male
+ *  lungo la dorsale, dove la quota cambia tutto in pochi chilometri. Il nome italiano e
+ *  più onesto è, per giunta, è quello che il lettore riconosce. */
+export type Clima =
+  | "mediterraneo"
+  | "temperato-sublitoraneo"
+  | "temperato-subcontinentale"
+  | "temperato-fresco"
+  | "alpino";
+
+/** Le venti regioni, scritte come le scrive la SERP italiana. Tipizzate, perché le tabelle
+ *  delle preposizioni qui sotto devono rispondere per ognuna: una regione che mancasse
+ *  all'elenco non inventerebbe nulla, toglierebbe dal sorteggio i gabariti che la nominano. */
+export type Regione =
+  | "Abruzzo" | "Basilicata" | "Calabria" | "Campania" | "Emilia-Romagna"
+  | "Friuli-Venezia Giulia" | "Lazio" | "Liguria" | "Lombardia" | "Marche"
+  | "Molise" | "Piemonte" | "Puglia" | "Sardegna" | "Sicilia"
+  | "Toscana" | "Trentino-Alto Adige" | "Umbria" | "Valle d'Aosta" | "Veneto";
+
+export interface ItCittaFatti {
+  /** La regione. E l'entita con cui il mercato italiano ordina i luoghi: vedi l'intestazione. */
+  regione: Regione;
+  clima: Clima;
+  /** Il gruppo PREPOSIZIONALE che situa il luogo, pronto a posarsi dopo una virgola:
+   *  «sul ciglione del Carso, a picco sul golfo». Mai una proposizione, mai un verbo
+   *  coniugato — entra in frasi il cui soggetto sta altrove.
+   *
+   *  E OBBLIGATORIO in tutti i gabariti, per la ragione misurata dal lato francese: regione,
+   *  clima e vento sono IDENTICI per le diciotto città della cintura milanese, e solo
+   *  l'inquadramento le distingue. Senza, metà dei paragrafi uscirebbero uguali parola per
+   *  parola. Il guardiano lo pretende: così l'assenza di ripetizioni è una proprieta
+   *  strutturale e non una statistica che un giorno smette di valere. */
+  quadro: string;
+  /** L'articolo che il nome porta con se, per la fusione con la preposizione. Due soli nomi
+   *  in tutta la tabella — L'Aquila e La Spezia — è per questo appunto un errore li salta
+   *  agli occhi: «a La Spezia» e «di L'Aquila» sono quello che scrive una vista tradotta a
+   *  macchina. Assente = il nome non porta articolo, ed è il caso normale. */
+  art?: "l'" | "la";
+  /** La località sta SUL BORDO dell'acqua, e di quale — mare aperto o lago?
+   *
+   *  Non e un dettaglio: dal lato francese la temperatura dell'acqua risultava la PRIMA o la
+   *  seconda domanda di Google in quattro città d'acqua su quattro, sopra ogni domanda di
+   *  previsione. In Italia «temperatura mare» vale 4,4 di media annua e i suggerimenti la
+   *  chiedono PER MESE («temperatura mare rimini agosto», «...luglio», «...giugno»), il che
+   *  è esattamente cio che un valore del giorno non dice e un fatto stabile si.
+   *
+   *  Riempito A MANO e mai dedotto dall'inquadramento — la trappola misurata in Francia: una
+   *  regex su «costa» prende il versante collinare, «porto» prende il porto fluviale. Entrano
+   *  solo le località SUL bordo dell'acqua, non quelle che ne distano dieci chilometri: per
+   *  questo Roma, Pisa e Prato non hanno `acqua`, pur essendo tutte e tre nella testa di
+   *  chiunque «vicine al mare». */
+  acqua?: "mare" | "lago";
+  /** La proposizione breve che nomina la regione, quando la forma di serie non va.
+   *
+   *  Di serie esce «si trova in Lombardia». Per un capoluogo di regione sarebbe una frase che
+   *  nessun italiano scrive — Milano non si trova in Lombardia, ne è il capoluogo. Continua
+   *  comunque a NOMINARE la regione, che è il punto di tutta la campagna. */
+  posizione?: string;
+  /** Il vento regionale con nome proprio, col suo articolo: «la bora», «lo scirocco».
+   *  Assente dove non ce n'e uno — la regola corregge, non inventa.
+   *
+   *  Che sia una domanda vera e misurato: fra i suggerimenti di «vento trieste» c'e «vento
+   *  trieste NOME». Si cerca come si chiama il vento del posto. E «bora» da sola vale 1,8 di
+   *  media annua, più di «indice uv» (1,2) e di «pm10» (1,3).
+   *
+   *  Ognuno sta dove e documentato e in nessun altro posto: la BORA sul Carso e sull'alto
+   *  Adriatico, il FOEHN allo sbocco delle valli alpine, lo SCIROCCO sui versanti esposti a
+   *  sud-est, il LIBECCIO sul Tirreno settentrionale, il MAESTRALE in Sardegna, l'ORA DEL
+   *  GARDA sul lago e su per la valle dell'Adige, la BREVA sul Lario. */
+  vento?: string;
+}
+
+/**
+ * Le località italiane servite da questo strato.
+ *
+ * LA CHIAVE E LO SLUG, NON IL NOME. Gli slug di questo sito sono gli ESONIMI INGLESI —
+ * /weather/italy/rome, /milan, /florence, /genoa, /naples, /turin, /padua, /venice —, mentre
+ * la pagina italiana scrive Roma, Milano, Firenze. Chiavare sul nome italiano avrebbe
+ * prodotto una tabella che non raggiunge nessuna pagina, e il compilatore non avrebbe detto
+ * niente: e la stessa classe di errore dei quattro casi francesi (Dunkirk per Dunkerque).
+ * La verifica e nel guardiano, contro l'elenco degli slug della sitemap di produzione.
+ */
+export const IT_CITTA: Readonly<Record<string, ItCittaFatti>> = {
+  // ── LAZIO ───────────────────────────────────────────────────────────────────────────────
+  "it/rome": { regione: "Lazio", clima: "mediterraneo", vento: "il ponentino",
+    posizione: "è la capitale e il capoluogo del Lazio",
+    quadro: "nella campagna del Tevere, fra i colli e il litorale di Ostia" },
+  "it/latina": { regione: "Lazio", clima: "mediterraneo",
+    quadro: "nell'Agro Pontino bonificato, fra i monti Lepini e il mare" },
+  "it/guidonia-montecelio": { regione: "Lazio", clima: "mediterraneo",
+    quadro: "nella campagna fra l'Aniene e i monti Tiburtini" },
+  "it/fiumicino": { regione: "Lazio", clima: "mediterraneo", acqua: "mare", vento: "il ponentino",
+    quadro: "alla foce del Tevere, sulla costa aperta a ovest" },
+  "it/civitavecchia": { regione: "Lazio", clima: "mediterraneo", acqua: "mare",
+    quadro: "sul porto tirrenico, sotto i monti della Tolfa" },
+  "it/viterbo": { regione: "Lazio", clima: "temperato-sublitoraneo",
+    quadro: "nella Tuscia, fra i monti Cimini e il lago di Bolsena" },
+  "it/frosinone": { regione: "Lazio", clima: "temperato-sublitoraneo",
+    quadro: "sopra la valle del Sacco, fra i Lepini e gli Ernici" },
+  "it/rieti": { regione: "Lazio", clima: "temperato-fresco",
+    quadro: "nella conca piana che il Velino chiude sotto il Terminillo" },
+  "it/aprilia": { regione: "Lazio", clima: "mediterraneo",
+    quadro: "sulla pianura bonificata a sud dei Castelli Romani" },
+  "it/pomezia": { regione: "Lazio", clima: "mediterraneo",
+    quadro: "fra i Castelli Romani e il litorale laziale" },
+  "it/anzio": { regione: "Lazio", clima: "mediterraneo", acqua: "mare",
+    quadro: "sul capo che chiude a nord il golfo di Gaeta" },
+  "it/nettuno": { regione: "Lazio", clima: "mediterraneo", acqua: "mare",
+    quadro: "sulla costa bassa a sud di Anzio" },
+  "it/velletri": { regione: "Lazio", clima: "mediterraneo",
+    quadro: "sul versante esterno dei Colli Albani, sopra la pianura" },
+  "it/tivoli": { regione: "Lazio", clima: "temperato-sublitoraneo",
+    quadro: "dove l'Aniene precipita dai monti Tiburtini sulla campagna" },
+  "it/terracina": { regione: "Lazio", clima: "mediterraneo", acqua: "mare",
+    quadro: "ai piedi del monte Sant'Angelo, dove i Lepini toccano il mare" },
+  "it/formia": { regione: "Lazio", clima: "mediterraneo", acqua: "mare",
+    quadro: "sul golfo di Gaeta, sotto i monti Aurunci" },
+  "it/ciampino": { regione: "Lazio", clima: "mediterraneo",
+    quadro: "sul bordo dei Colli Albani, alle porte di Roma" },
+  "it/marino": { regione: "Lazio", clima: "mediterraneo",
+    quadro: "sul labbro del cratere albano, sopra il lago" },
+  "it/albano-laziale": { regione: "Lazio", clima: "mediterraneo",
+    quadro: "sul ciglio del lago Albano, dentro i Castelli Romani" },
+  "it/monterotondo": { regione: "Lazio", clima: "temperato-sublitoraneo",
+    quadro: "sulle alture che dominano la valle del Tevere a nord di Roma" },
+  "it/ladispoli": { regione: "Lazio", clima: "mediterraneo", acqua: "mare",
+    quadro: "sul litorale sabbioso a nord della foce del Tevere" },
+  "it/fondi": { regione: "Lazio", clima: "mediterraneo",
+    quadro: "nella piana fra il lago costiero e i monti Ausoni" },
+
+  // ── LOMBARDIA ───────────────────────────────────────────────────────────────────────────
+  "it/milan": { regione: "Lombardia", clima: "temperato-subcontinentale", vento: "il foehn",
+    posizione: "è il capoluogo della Lombardia",
+    quadro: "al centro della pianura padana, fra il Ticino e l'Adda" },
+  "it/brescia": { regione: "Lombardia", clima: "temperato-subcontinentale", vento: "il foehn",
+    quadro: "ai piedi delle Prealpi, fra la Franciacorta e la pianura" },
+  "it/monza": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "sul Lambro, alle porte della Brianza" },
+  "it/bergamo": { regione: "Lombardia", clima: "temperato-subcontinentale", vento: "il foehn",
+    quadro: "dove le valli orobiche sboccano nella pianura" },
+  "it/como": { regione: "Lombardia", clima: "temperato-sublitoraneo", acqua: "lago", vento: "la breva",
+    quadro: "in fondo al ramo occidentale del lago, chiusa dalle montagne" },
+  "it/varese": { regione: "Lombardia", clima: "temperato-sublitoraneo",
+    quadro: "fra i laghi prealpini, sotto il Campo dei Fiori" },
+  "it/busto-arsizio": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "nell'alta pianura, sulla brughiera a nord di Milano" },
+  "it/sesto-san-giovanni": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "sul Lambro settentrionale, dove Milano finisce" },
+  "it/cinisello-balsamo": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "nella cintura densa a nord di Milano" },
+  "it/pavia": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "dove il Ticino raggiunge il Po, in fondo alla pianura irrigua" },
+  "it/cremona": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "sulla riva sinistra del Po, nella bassa delle nebbie" },
+  "it/mantua": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "circondata dai laghi del Mincio, nella bassa pianura" },
+  "it/lecco": { regione: "Lombardia", clima: "temperato-sublitoraneo", acqua: "lago", vento: "la breva",
+    quadro: "dove l'Adda esce dal lago, sotto le pareti delle Grigne" },
+  "it/lodi": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "sull'Adda, in mezzo alla pianura irrigua del latte" },
+  "it/legnano": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "sull'Olona, nell'alta pianura a nord-ovest di Milano" },
+  "it/rho": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "sull'Olona, alle porte nord-occidentali di Milano" },
+  "it/paderno-dugnano": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "nella cintura settentrionale, lungo il canale Villoresi" },
+  "it/cologno-monzese": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "sul Lambro, nella cintura orientale di Milano" },
+  "it/seregno": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "nel cuore della Brianza, fra Milano e i laghi" },
+  "it/desio": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "nella Brianza fitta, a nord di Monza" },
+  "it/gallarate": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "sulla brughiera dell'alto Milanese, presso il Ticino" },
+  "it/vigevano": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "nella Lomellina delle risaie, sulla riva del Ticino" },
+  "it/desenzano-del-garda": { regione: "Lombardia", clima: "temperato-sublitoraneo", acqua: "lago",
+    vento: "l'ora del Garda",
+    quadro: "sulla sponda bassa e aperta del lago di Garda" },
+
+  // ── CAMPANIA ────────────────────────────────────────────────────────────────────────────
+  "it/naples": { regione: "Campania", clima: "mediterraneo", acqua: "mare", vento: "lo scirocco",
+    posizione: "è il capoluogo della Campania",
+    quadro: "sul golfo, fra il Vesuvio e i Campi Flegrei" },
+  "it/salerno": { regione: "Campania", clima: "mediterraneo", acqua: "mare",
+    quadro: "fra i monti Lattari e il golfo, dove comincia la costiera" },
+  "it/giugliano-in-campania": { regione: "Campania", clima: "mediterraneo",
+    quadro: "nella piana a nord di Napoli, fra gli orti e il litorale" },
+  "it/torre-del-greco": { regione: "Campania", clima: "mediterraneo", acqua: "mare",
+    quadro: "sulle falde del Vesuvio, a filo del mare" },
+  "it/pozzuoli": { regione: "Campania", clima: "mediterraneo", acqua: "mare",
+    quadro: "nei Campi Flegrei, sul golfo che respira col suolo" },
+  "it/casoria": { regione: "Campania", clima: "mediterraneo",
+    quadro: "nella piana densa a nord-est di Napoli" },
+  "it/caserta": { regione: "Campania", clima: "mediterraneo",
+    quadro: "ai piedi dei monti Tifatini, davanti alla piana campana" },
+  "it/castellammare-di-stabia": { regione: "Campania", clima: "mediterraneo", acqua: "mare",
+    quadro: "in fondo al golfo, sotto il monte Faito" },
+  "it/afragola": { regione: "Campania", clima: "mediterraneo",
+    quadro: "nella piana a nord di Napoli, sul terreno vulcanico" },
+  "it/ercolano": { regione: "Campania", clima: "mediterraneo", acqua: "mare",
+    quadro: "fra il cono del Vesuvio e la riva" },
+  "it/portici": { regione: "Campania", clima: "mediterraneo", acqua: "mare",
+    quadro: "sulla striscia fra il Vesuvio e il mare" },
+  "it/cava-de-tirreni": { regione: "Campania", clima: "mediterraneo",
+    quadro: "nella conca verde fra i Lattari e i monti Picentini" },
+  "it/benevento": { regione: "Campania", clima: "temperato-sublitoraneo",
+    quadro: "dove il Sabato confluisce nel Calore, nel cuore del Sannio" },
+  "it/avellino": { regione: "Campania", clima: "temperato-fresco",
+    quadro: "nella conca dell'Irpinia, sotto il massiccio del Partenio" },
+  "it/aversa": { regione: "Campania", clima: "mediterraneo",
+    quadro: "nella piana fertile fra Napoli e il Volturno" },
+  "it/scafati": { regione: "Campania", clima: "mediterraneo",
+    quadro: "sul Sarno, nella piana fra il Vesuvio e i Lattari" },
+  "it/acerra": { regione: "Campania", clima: "mediterraneo",
+    quadro: "nella piana del Clanio, a nord-est del Vesuvio" },
+  "it/nocera-inferiore": { regione: "Campania", clima: "mediterraneo",
+    quadro: "nell'Agro nocerino, in fondo alla valle del Sarno" },
+  "it/battipaglia": { regione: "Campania", clima: "mediterraneo",
+    quadro: "nella piana del Sele, fra i Picentini e il golfo" },
+  "it/pompei": { regione: "Campania", clima: "mediterraneo",
+    quadro: "ai piedi del Vesuvio, sulla piana del Sarno" },
+
+  // ── PIEMONTE E VALLE D'AOSTA ────────────────────────────────────────────────────────────
+  "it/turin": { regione: "Piemonte", clima: "temperato-subcontinentale", vento: "il foehn",
+    posizione: "è il capoluogo del Piemonte",
+    quadro: "allo sbocco della val di Susa, dove il Po lascia le Alpi" },
+  "it/novara": { regione: "Piemonte", clima: "temperato-subcontinentale",
+    quadro: "nella pianura delle risaie, fra il Ticino e la Sesia" },
+  "it/alessandria": { regione: "Piemonte", clima: "temperato-subcontinentale",
+    quadro: "nella piana dove il Tanaro raccoglie la Bormida" },
+  "it/asti": { regione: "Piemonte", clima: "temperato-subcontinentale",
+    quadro: "fra le colline del Monferrato, sulla valle del Tanaro" },
+  "it/cuneo": { regione: "Piemonte", clima: "temperato-fresco", vento: "il foehn",
+    quadro: "sull'altopiano fra Stura e Gesso, davanti alle Alpi Marittime" },
+  "it/moncalieri": { regione: "Piemonte", clima: "temperato-subcontinentale",
+    quadro: "sulla riva del Po, dove la collina torinese comincia" },
+  "it/rivoli": { regione: "Piemonte", clima: "temperato-subcontinentale", vento: "il foehn",
+    quadro: "allo sbocco della val di Susa, sulla soglia morenica" },
+  "it/nichelino": { regione: "Piemonte", clima: "temperato-subcontinentale",
+    quadro: "nella piana a sud di Torino, lungo il Sangone" },
+  "it/collegno": { regione: "Piemonte", clima: "temperato-subcontinentale",
+    quadro: "sulla Dora Riparia, alle porte occidentali di Torino" },
+  "it/settimo-torinese": { regione: "Piemonte", clima: "temperato-subcontinentale",
+    quadro: "sulla riva del Po a valle di Torino, in piena pianura" },
+  "it/biella": { regione: "Piemonte", clima: "temperato-fresco", vento: "il foehn",
+    quadro: "ai piedi delle Alpi Biellesi, dove le valli si aprono" },
+  "it/vercelli": { regione: "Piemonte", clima: "temperato-subcontinentale",
+    quadro: "nel mezzo delle risaie, sulla Sesia" },
+  "it/aosta": { regione: "Valle d'Aosta", clima: "alpino", vento: "il foehn",
+    posizione: "è il capoluogo della Valle d'Aosta",
+    quadro: "nella conca dove la Dora Baltea raccoglie le valli del Monte Bianco e del Cervino" },
+
+  // ── VENETO ──────────────────────────────────────────────────────────────────────────────
+  "it/venice": { regione: "Veneto", clima: "temperato-sublitoraneo", acqua: "mare", vento: "lo scirocco",
+    posizione: "è il capoluogo del Veneto",
+    quadro: "dentro la laguna, fra la gronda e il cordone dei lidi" },
+  "it/verona": { regione: "Veneto", clima: "temperato-subcontinentale", vento: "l'ora del Garda",
+    quadro: "dove l'Adige esce dalla valle e la pianura comincia" },
+  "it/padua": { regione: "Veneto", clima: "temperato-subcontinentale",
+    quadro: "nella bassa pianura veneta, lungo il Bacchiglione" },
+  "it/vicenza": { regione: "Veneto", clima: "temperato-subcontinentale",
+    quadro: "fra i Berici e i Lessini, dove le valli si aprono" },
+  "it/treviso": { regione: "Veneto", clima: "temperato-subcontinentale",
+    quadro: "fra le risorgive del Sile e la pianura asciutta" },
+  "it/rovigo": { regione: "Veneto", clima: "temperato-subcontinentale",
+    quadro: "in Polesine, nella striscia bassa fra l'Adige e il Po" },
+  "it/belluno": { regione: "Veneto", clima: "alpino", vento: "il foehn",
+    quadro: "nella conca del Piave, sotto le Dolomiti" },
+  "it/chioggia": { regione: "Veneto", clima: "temperato-sublitoraneo", acqua: "mare", vento: "la bora",
+    quadro: "all'estremita meridionale della laguna, sul porto di pesca" },
+  "it/bassano-del-grappa": { regione: "Veneto", clima: "temperato-sublitoraneo",
+    quadro: "dove il Brenta esce dal canale di Valsugana, sotto il Grappa" },
+  "it/castelfranco-veneto": { regione: "Veneto", clima: "temperato-subcontinentale",
+    quadro: "nella pianura asciutta fra il Brenta e il Piave" },
+  "it/conegliano": { regione: "Veneto", clima: "temperato-sublitoraneo",
+    quadro: "sulle colline del Prosecco, davanti alla pianura" },
+  "it/montebelluna": { regione: "Veneto", clima: "temperato-subcontinentale",
+    quadro: "ai piedi del Montello, sulla linea delle risorgive" },
+  "it/mogliano-veneto": { regione: "Veneto", clima: "temperato-subcontinentale",
+    quadro: "nella pianura fra Treviso e il bordo della laguna" },
+  "it/spinea-orgnano": { regione: "Veneto", clima: "temperato-sublitoraneo",
+    quadro: "nella pianura a ridosso della gronda lagunare" },
+  "it/vittorio-veneto": { regione: "Veneto", clima: "temperato-sublitoraneo",
+    quadro: "all'imbocco della valle del Meschio, sotto il Cansiglio" },
+  "it/schio": { regione: "Veneto", clima: "temperato-sublitoraneo",
+    quadro: "ai piedi del Pasubio, dove l'alta pianura finisce" },
+  "it/valdagno": { regione: "Veneto", clima: "temperato-fresco",
+    quadro: "nella valle dell'Agno, chiusa fra le Prealpi vicentine" },
+
+  // ── EMILIA-ROMAGNA ──────────────────────────────────────────────────────────────────────
+  "it/bologna": { regione: "Emilia-Romagna", clima: "temperato-subcontinentale",
+    posizione: "è il capoluogo dell'Emilia-Romagna",
+    quadro: "ai piedi dell'Appennino, dove la via Emilia incontra i colli" },
+  "it/parma": { regione: "Emilia-Romagna", clima: "temperato-subcontinentale",
+    quadro: "sulla via Emilia, dove i torrenti scendono dall'Appennino" },
+  "it/modena": { regione: "Emilia-Romagna", clima: "temperato-subcontinentale",
+    quadro: "nella bassa, fra il Secchia e il Panaro" },
+  "it/reggio-nellemilia": { regione: "Emilia-Romagna", clima: "temperato-subcontinentale",
+    quadro: "sulla via Emilia, fra il Crostolo e la bassa delle nebbie" },
+  "it/ravenna": { regione: "Emilia-Romagna", clima: "temperato-sublitoraneo",
+    quadro: "fra le pinete e le valli salmastre, poco dentro la costa" },
+  "it/rimini": { regione: "Emilia-Romagna", clima: "temperato-sublitoraneo", acqua: "mare",
+    quadro: "sulla riviera, dove la pianura incontra l'Adriatico" },
+  "it/ferrara": { regione: "Emilia-Romagna", clima: "temperato-subcontinentale",
+    quadro: "nella bassa del Po, fra gli argini e le valli" },
+  "it/forli": { regione: "Emilia-Romagna", clima: "temperato-subcontinentale",
+    quadro: "sulla via Emilia, fra il Montone e il Ronco" },
+  "it/piacenza": { regione: "Emilia-Romagna", clima: "temperato-subcontinentale",
+    quadro: "dove la via Emilia comincia, sulla riva destra del Po" },
+  "it/cesena": { regione: "Emilia-Romagna", clima: "temperato-subcontinentale",
+    quadro: "dove il Savio esce dall'Appennino verso la riviera" },
+  "it/imola": { regione: "Emilia-Romagna", clima: "temperato-subcontinentale",
+    quadro: "sul Santerno, dove la via Emilia lascia il bolognese" },
+  "it/carpi": { regione: "Emilia-Romagna", clima: "temperato-subcontinentale",
+    quadro: "nella bassa modenese, in piena pianura della nebbia" },
+  "it/faenza": { regione: "Emilia-Romagna", clima: "temperato-subcontinentale",
+    quadro: "sul Lamone, dove i calanchi si fanno pianura" },
+  "it/riccione": { regione: "Emilia-Romagna", clima: "temperato-sublitoraneo", acqua: "mare",
+    quadro: "sulla riviera, fra il litorale e le prime colline" },
+  "it/cervia": { regione: "Emilia-Romagna", clima: "temperato-sublitoraneo", acqua: "mare",
+    quadro: "fra la pineta, le saline e la spiaggia bassa" },
+  "it/casalecchio-di-reno": { regione: "Emilia-Romagna", clima: "temperato-subcontinentale",
+    quadro: "dove il Reno esce dall'Appennino alle porte di Bologna" },
+  "it/sassuolo": { regione: "Emilia-Romagna", clima: "temperato-subcontinentale",
+    quadro: "sul Secchia, dove la collina modenese tocca la pianura" },
+  "it/fidenza": { regione: "Emilia-Romagna", clima: "temperato-subcontinentale",
+    quadro: "sulla via Emilia, nella bassa parmense" },
+
+  // ── TOSCANA ─────────────────────────────────────────────────────────────────────────────
+  "it/florence": { regione: "Toscana", clima: "temperato-sublitoraneo",
+    posizione: "è il capoluogo della Toscana",
+    quadro: "nella conca dell'Arno, chiusa dai colli su ogni lato" },
+  "it/prato": { regione: "Toscana", clima: "temperato-sublitoraneo",
+    quadro: "nella piana del Bisenzio, sotto la Calvana" },
+  "it/livorno": { regione: "Toscana", clima: "mediterraneo", acqua: "mare", vento: "il libeccio",
+    quadro: "sul mare aperto, davanti all'arcipelago toscano" },
+  "it/pisa": { regione: "Toscana", clima: "mediterraneo", vento: "il libeccio",
+    quadro: "nella pianura dell'Arno, a pochi chilometri dalla foce" },
+  "it/arezzo": { regione: "Toscana", clima: "temperato-sublitoraneo",
+    quadro: "allo snodo di quattro valli, sopra la Valdichiana" },
+  "it/lucca": { regione: "Toscana", clima: "temperato-sublitoraneo",
+    quadro: "nella piana del Serchio, dentro la cerchia delle mura" },
+  "it/pistoia": { regione: "Toscana", clima: "temperato-sublitoraneo",
+    quadro: "ai piedi dell'Appennino, sulla piana dei vivai" },
+  "it/siena": { regione: "Toscana", clima: "temperato-sublitoraneo",
+    quadro: "sui tre colli fra le Crete e la Montagnola" },
+  "it/grosseto": { regione: "Toscana", clima: "mediterraneo",
+    quadro: "nella Maremma bonificata, sulla piana dell'Ombrone" },
+  "it/massa": { regione: "Toscana", clima: "mediterraneo", vento: "il libeccio",
+    quadro: "fra le Apuane e la costa stretta della Versilia" },
+  "it/carrara": { regione: "Toscana", clima: "mediterraneo", vento: "il libeccio",
+    quadro: "sotto le cave bianche delle Apuane, poco dentro la costa" },
+  "it/viareggio": { regione: "Toscana", clima: "mediterraneo", acqua: "mare", vento: "il libeccio",
+    quadro: "sulla spiaggia lunga della Versilia, davanti alle Apuane" },
+  "it/empoli": { regione: "Toscana", clima: "temperato-sublitoraneo",
+    quadro: "nel valdarno inferiore, dove la piana si allarga" },
+  "it/scandicci": { regione: "Toscana", clima: "temperato-sublitoraneo",
+    quadro: "sulla piana dell'Arno, subito a ovest di Firenze" },
+  "it/sesto-fiorentino": { regione: "Toscana", clima: "temperato-sublitoraneo",
+    quadro: "fra la piana di Firenze e il piede di Monte Morello" },
+  "it/campi-bisenzio": { regione: "Toscana", clima: "temperato-sublitoraneo",
+    quadro: "nella piana umida fra il Bisenzio e l'Arno" },
+  "it/cecina": { regione: "Toscana", clima: "mediterraneo", acqua: "mare", vento: "il libeccio",
+    quadro: "sulla costa degli Etruschi, alla foce del fiume" },
+  "it/piombino": { regione: "Toscana", clima: "mediterraneo", acqua: "mare",
+    quadro: "sul promontorio davanti all'isola d'Elba" },
+  "it/cascina": { regione: "Toscana", clima: "temperato-sublitoraneo",
+    quadro: "nella piana pisana, lungo la riva dell'Arno" },
+  "it/camaiore": { regione: "Toscana", clima: "mediterraneo", vento: "il libeccio",
+    quadro: "fra la Versilia e le prime pendici delle Apuane" },
+
+  // ── SICILIA ─────────────────────────────────────────────────────────────────────────────
+  "it/palermo": { regione: "Sicilia", clima: "mediterraneo", acqua: "mare", vento: "lo scirocco",
+    posizione: "è il capoluogo della Sicilia",
+    quadro: "nella Conca d'Oro, fra il monte Pellegrino e il mare" },
+  "it/catania": { regione: "Sicilia", clima: "mediterraneo", acqua: "mare", vento: "lo scirocco",
+    quadro: "fra l'Etna e la piana, sulla costa ionica" },
+  "it/messina": { regione: "Sicilia", clima: "mediterraneo", acqua: "mare",
+    quadro: "sullo Stretto, fra i Peloritani e la costa calabrese" },
+  "it/siracusa": { regione: "Sicilia", clima: "mediterraneo", acqua: "mare", vento: "lo scirocco",
+    quadro: "sulla punta sud-orientale, fra Ortigia e gli Iblei" },
+  "it/marsala": { regione: "Sicilia", clima: "mediterraneo", acqua: "mare", vento: "lo scirocco",
+    quadro: "sulla punta occidentale, davanti alle saline dello Stagnone" },
+  "it/gela": { regione: "Sicilia", clima: "mediterraneo", acqua: "mare", vento: "lo scirocco",
+    quadro: "sulla piana che scende al canale di Sicilia" },
+  "it/ragusa": { regione: "Sicilia", clima: "mediterraneo",
+    quadro: "sull'altopiano ibleo, spaccata in due dalla cava" },
+  "it/trapani": { regione: "Sicilia", clima: "mediterraneo", acqua: "mare", vento: "lo scirocco",
+    quadro: "sulla falce di terra fra le saline e il mare" },
+  "it/agrigento": { regione: "Sicilia", clima: "mediterraneo", vento: "lo scirocco",
+    quadro: "sulla collina sopra la valle dei Templi, davanti al mare" },
+  "it/caltanissetta": { regione: "Sicilia", clima: "mediterraneo",
+    quadro: "al centro dell'isola, sugli altipiani dello zolfo" },
+  "it/enna": { regione: "Sicilia", clima: "temperato-fresco",
+    quadro: "sulla rocca più alta dell'interno, sopra il lago di Pergusa" },
+  "it/modica": { regione: "Sicilia", clima: "mediterraneo",
+    quadro: "incassata nelle cave degli Iblei, a gradoni" },
+  "it/acireale": { regione: "Sicilia", clima: "mediterraneo", acqua: "mare",
+    quadro: "sulla timpa lavica, fra l'Etna e lo Ionio" },
+  "it/bagheria": { regione: "Sicilia", clima: "mediterraneo", vento: "lo scirocco",
+    quadro: "sulla piana delle ville, fra Palermo e capo Zafferano" },
+  "it/mazara-del-vallo": { regione: "Sicilia", clima: "mediterraneo", acqua: "mare", vento: "lo scirocco",
+    quadro: "alla foce del Mazaro, sul canale di Sicilia" },
+  "it/vittoria": { regione: "Sicilia", clima: "mediterraneo",
+    quadro: "sulla piana delle serre, dietro il litorale ibleo" },
+  "it/castelvetrano": { regione: "Sicilia", clima: "mediterraneo", vento: "lo scirocco",
+    quadro: "fra il Belice e la costa di Selinunte" },
+  "it/misterbianco": { regione: "Sicilia", clima: "mediterraneo",
+    quadro: "sulle colate laviche a ovest di Catania" },
+  "it/alcamo": { regione: "Sicilia", clima: "mediterraneo",
+    quadro: "sul versante del monte Bonifato, sopra il golfo di Castellammare" },
+  "it/termini-imerese": { regione: "Sicilia", clima: "mediterraneo", acqua: "mare",
+    quadro: "sul golfo, dove le Madonie scendono alla costa" },
+  "it/milazzo": { regione: "Sicilia", clima: "mediterraneo", acqua: "mare",
+    quadro: "sul capo che punta verso le Eolie" },
+  "it/sciacca": { regione: "Sicilia", clima: "mediterraneo", acqua: "mare", vento: "lo scirocco",
+    quadro: "sul terrazzo che domina il porto peschereccio" },
+
+  // ── PUGLIA ──────────────────────────────────────────────────────────────────────────────
+  "it/bari": { regione: "Puglia", clima: "mediterraneo", acqua: "mare", vento: "la tramontana",
+    posizione: "è il capoluogo della Puglia",
+    quadro: "sul basso Adriatico, al margine delle Murge" },
+  "it/taranto": { regione: "Puglia", clima: "mediterraneo", acqua: "mare",
+    quadro: "fra il Mar Grande e il Mar Piccolo, su due mari interni" },
+  "it/foggia": { regione: "Puglia", clima: "mediterraneo",
+    quadro: "nel mezzo del Tavoliere, la piana più larga del Sud" },
+  "it/andria": { regione: "Puglia", clima: "mediterraneo",
+    quadro: "sull'altopiano delle Murge, sopra la piana degli uliveti" },
+  "it/lecce": { regione: "Puglia", clima: "mediterraneo", vento: "lo scirocco",
+    quadro: "nel cuore del Salento, a mezza strada fra due mari" },
+  "it/barletta": { regione: "Puglia", clima: "mediterraneo", acqua: "mare",
+    quadro: "sulla costa bassa, presso la foce dell'Ofanto" },
+  "it/brindisi": { regione: "Puglia", clima: "mediterraneo", acqua: "mare", vento: "lo scirocco",
+    quadro: "sul porto naturale a forma di corna, aperto a oriente" },
+  "it/molfetta": { regione: "Puglia", clima: "mediterraneo", acqua: "mare",
+    quadro: "sul litorale roccioso a nord di Bari" },
+  "it/bitonto": { regione: "Puglia", clima: "mediterraneo",
+    quadro: "sulla murgia degli uliveti, poco dentro la costa" },
+  "it/cerignola": { regione: "Puglia", clima: "mediterraneo",
+    quadro: "sul Tavoliere, fra l'Ofanto e le terre a grano" },
+  "it/trani": { regione: "Puglia", clima: "mediterraneo", acqua: "mare",
+    quadro: "sul porto aperto, dove la cattedrale tocca l'acqua" },
+  "it/bisceglie": { regione: "Puglia", clima: "mediterraneo", acqua: "mare",
+    quadro: "sulla costa bassa fra Trani e Molfetta" },
+  "it/manfredonia": { regione: "Puglia", clima: "mediterraneo", acqua: "mare",
+    quadro: "in fondo al golfo, sotto il promontorio del Gargano" },
+  "it/san-severo": { regione: "Puglia", clima: "mediterraneo",
+    quadro: "sull'alto Tavoliere, davanti alle pendici del Gargano" },
+  "it/monopoli": { regione: "Puglia", clima: "mediterraneo", acqua: "mare",
+    quadro: "sulle lame che incidono la murgia fino al mare" },
+  "it/martina-franca": { regione: "Puglia", clima: "mediterraneo",
+    quadro: "sulla murgia dei trulli, nella valle d'Itria" },
+  "it/altamura": { regione: "Puglia", clima: "mediterraneo",
+    quadro: "sull'alta murgia, sopra i seicento metri del pane e della pietra" },
+  "it/gravina-in-puglia": { regione: "Puglia", clima: "mediterraneo",
+    quadro: "sul bordo del burrone che taglia l'alta murgia" },
+  "it/corato": { regione: "Puglia", clima: "mediterraneo",
+    quadro: "sulla murgia degli uliveti, sopra la piana costiera" },
+  "it/ostuni": { regione: "Puglia", clima: "mediterraneo", vento: "lo scirocco",
+    quadro: "bianca sul colle, davanti alla piana degli ulivi e al mare" },
+  "it/fasano": { regione: "Puglia", clima: "mediterraneo",
+    quadro: "sul gradino della murgia che guarda la costa" },
+  "it/mesagne": { regione: "Puglia", clima: "mediterraneo",
+    quadro: "nella piana del Salento settentrionale, dietro Brindisi" },
+
+  // ── SARDEGNA ────────────────────────────────────────────────────────────────────────────
+  "it/cagliari": { regione: "Sardegna", clima: "mediterraneo", acqua: "mare", vento: "il maestrale",
+    posizione: "è il capoluogo della Sardegna",
+    quadro: "fra gli stagni e il golfo degli Angeli" },
+  "it/sassari": { regione: "Sardegna", clima: "mediterraneo", vento: "il maestrale",
+    quadro: "sull'altopiano calcareo che scende verso la Nurra" },
+  "it/olbia": { regione: "Sardegna", clima: "mediterraneo", acqua: "mare", vento: "il maestrale",
+    quadro: "in fondo al golfo riparato, davanti alla Gallura" },
+  "it/alghero": { regione: "Sardegna", clima: "mediterraneo", acqua: "mare", vento: "il maestrale",
+    quadro: "sulla rada aperta a ponente, sotto Capo Caccia" },
+  "it/quartu-santelena": { regione: "Sardegna", clima: "mediterraneo", acqua: "mare", vento: "il maestrale",
+    quadro: "fra lo stagno di Molentargius e la spiaggia del Poetto" },
+  "it/nuoro": { regione: "Sardegna", clima: "temperato-fresco",
+    quadro: "sotto il monte Ortobene, nel cuore della Barbagia" },
+  "it/oristano": { regione: "Sardegna", clima: "mediterraneo", vento: "il maestrale",
+    quadro: "nella piana del Campidano, presso gli stagni di Cabras" },
+  "it/iglesias": { regione: "Sardegna", clima: "mediterraneo",
+    quadro: "nella conca mineraria dell'Iglesiente, fra i monti e il mare" },
+  "it/selargius": { regione: "Sardegna", clima: "mediterraneo", vento: "il maestrale",
+    quadro: "sulla piana alle spalle degli stagni cagliaritani" },
+  "it/assemini": { regione: "Sardegna", clima: "mediterraneo", vento: "il maestrale",
+    quadro: "sul bordo della laguna di Santa Gilla, nel basso Campidano" },
+
+  // ── LIGURIA ─────────────────────────────────────────────────────────────────────────────
+  "it/genoa": { regione: "Liguria", clima: "mediterraneo", acqua: "mare", vento: "il libeccio",
+    posizione: "è il capoluogo della Liguria",
+    quadro: "stretta fra l'Appennino e il mare, in fondo al golfo" },
+  "it/la-spezia": { regione: "Liguria", clima: "mediterraneo", acqua: "mare", art: "la", vento: "il libeccio",
+    quadro: "in fondo al golfo chiuso, fra le colline e l'arsenale" },
+  "it/savona": { regione: "Liguria", clima: "mediterraneo", acqua: "mare", vento: "il libeccio",
+    quadro: "sulla riviera di ponente, dove le valli scendono ripide" },
+  "it/sanremo": { regione: "Liguria", clima: "mediterraneo", acqua: "mare",
+    quadro: "sull'anfiteatro di colline che ripara la riviera dei fiori" },
+  "it/imperia": { regione: "Liguria", clima: "mediterraneo", acqua: "mare",
+    quadro: "sulle due rive del Prino, fra gli uliveti e il mare" },
+  "it/chiavari": { regione: "Liguria", clima: "mediterraneo", acqua: "mare", vento: "il libeccio",
+    quadro: "nel golfo del Tigullio, alla foce dell'Entella" },
+  "it/rapallo": { regione: "Liguria", clima: "mediterraneo", acqua: "mare",
+    quadro: "nel golfo del Tigullio, riparata dal promontorio di Portofino" },
+  "it/ventimiglia": { regione: "Liguria", clima: "mediterraneo", acqua: "mare",
+    quadro: "alla foce del Roia, sull'ultimo tratto di riviera prima del confine" },
+
+  // ── MARCHE, UMBRIA, ABRUZZO, MOLISE ─────────────────────────────────────────────────────
+  "it/ancona": { regione: "Marche", clima: "mediterraneo", acqua: "mare",
+    posizione: "è il capoluogo delle Marche",
+    quadro: "sul gomito del Conero, l'unica piega dell'Adriatico" },
+  "it/pesaro": { regione: "Marche", clima: "temperato-sublitoraneo", acqua: "mare",
+    quadro: "fra il colle San Bartolo e la foce del Foglia" },
+  "it/ascoli-piceno": { regione: "Marche", clima: "temperato-sublitoraneo",
+    quadro: "dove il Castellano entra nel Tronto, sotto i Sibillini" },
+  "it/macerata": { regione: "Marche", clima: "temperato-sublitoraneo",
+    quadro: "sul crinale fra il Potenza e il Chienti, davanti ai monti" },
+  "it/fano": { regione: "Marche", clima: "temperato-sublitoraneo", acqua: "mare",
+    quadro: "alla foce del Metauro, sulla costa bassa" },
+  "it/civitanova-marche": { regione: "Marche", clima: "temperato-sublitoraneo", acqua: "mare",
+    quadro: "alla foce del Chienti, sul litorale sabbioso" },
+  "it/san-benedetto-del-tronto": { regione: "Marche", clima: "temperato-sublitoraneo", acqua: "mare",
+    quadro: "sulla riviera delle palme, all'estremita meridionale della regione" },
+  "it/jesi": { regione: "Marche", clima: "temperato-sublitoraneo",
+    quadro: "sulla valle dell'Esino, fra i colli e l'entroterra" },
+  "it/senigallia": { regione: "Marche", clima: "temperato-sublitoraneo", acqua: "mare",
+    quadro: "sulla spiaggia di velluto, alla foce del Misa" },
+  "it/fabriano": { regione: "Marche", clima: "temperato-fresco",
+    quadro: "nella conca appenninica dove nasce la carta" },
+  "it/falconara-marittima": { regione: "Marche", clima: "temperato-sublitoraneo", acqua: "mare",
+    quadro: "sulla costa a nord di Ancona, davanti al porto industriale" },
+  "it/perugia": { regione: "Umbria", clima: "temperato-sublitoraneo",
+    posizione: "è il capoluogo dell'Umbria",
+    quadro: "su un colle che domina la valle del Tevere" },
+  "it/terni": { regione: "Umbria", clima: "temperato-sublitoraneo",
+    quadro: "nella conca del Nera, chiusa dai monti su tre lati" },
+  "it/foligno": { regione: "Umbria", clima: "temperato-sublitoraneo",
+    quadro: "nel mezzo della valle umbra, ai piedi dell'Appennino" },
+  "it/citta-di-castello": { regione: "Umbria", clima: "temperato-sublitoraneo",
+    quadro: "nell'alta valle del Tevere, fra l'Appennino e i colli" },
+  "it/pescara": { regione: "Abruzzo", clima: "mediterraneo", acqua: "mare",
+    quadro: "alla foce del fiume, con la Maiella alle spalle" },
+  "it/laquila": { regione: "Abruzzo", clima: "temperato-fresco", art: "l'",
+    posizione: "è il capoluogo dell'Abruzzo",
+    quadro: "nella conca dell'Aterno, sotto la parete del Gran Sasso" },
+  "it/montesilvano": { regione: "Abruzzo", clima: "mediterraneo", acqua: "mare",
+    quadro: "sulla spiaggia lunga subito a nord di Pescara" },
+  "it/chieti": { regione: "Abruzzo", clima: "temperato-sublitoraneo",
+    quadro: "sul colle fra il Pescara e l'Alento, davanti alla Maiella" },
+  "it/teramo": { regione: "Abruzzo", clima: "temperato-sublitoraneo",
+    quadro: "fra il Tordino e il Vezzola, sotto i Monti della Laga" },
+  "it/avezzano": { regione: "Abruzzo", clima: "temperato-fresco",
+    quadro: "nella piana del Fucino prosciugato, circondata dai monti" },
+  "it/vasto": { regione: "Abruzzo", clima: "mediterraneo", acqua: "mare",
+    quadro: "sul terrazzo che guarda il golfo, a picco sulla costa dei trabocchi" },
+  "it/lanciano": { regione: "Abruzzo", clima: "temperato-sublitoraneo",
+    quadro: "sui colli frentani, fra la Maiella e l'Adriatico" },
+  "it/campobasso": { regione: "Molise", clima: "temperato-fresco",
+    posizione: "è il capoluogo del Molise",
+    quadro: "sui colli del Sannio, sopra la valle del Biferno" },
+  "it/termoli": { regione: "Molise", clima: "mediterraneo", acqua: "mare",
+    quadro: "sul promontorio davanti alle isole Tremiti" },
+
+  // ── CALABRIA E BASILICATA ───────────────────────────────────────────────────────────────
+  "it/reggio-calabria": { regione: "Calabria", clima: "mediterraneo", acqua: "mare", vento: "lo scirocco",
+    quadro: "sullo Stretto, ai piedi dell'Aspromonte" },
+  "it/catanzaro": { regione: "Calabria", clima: "mediterraneo",
+    posizione: "è il capoluogo della Calabria",
+    quadro: "sull'istmo più stretto d'Italia, fra due mari" },
+  "it/cosenza": { regione: "Calabria", clima: "temperato-sublitoraneo",
+    quadro: "nella valle del Crati, fra la Sila e la catena costiera" },
+  "it/lamezia-terme": { regione: "Calabria", clima: "mediterraneo",
+    quadro: "nella piana di Sant'Eufemia, sul lato tirrenico dell'istmo" },
+  "it/crotone": { regione: "Calabria", clima: "mediterraneo", acqua: "mare",
+    quadro: "sul promontorio ionico, davanti al marchesato" },
+  "it/potenza": { regione: "Basilicata", clima: "temperato-fresco",
+    posizione: "è il capoluogo della Basilicata",
+    quadro: "sulla dorsale appenninica, sopra la valle del Basento" },
+  "it/matera": { regione: "Basilicata", clima: "mediterraneo",
+    quadro: "sul ciglio della gravina, davanti all'altopiano murgico" },
+
+  // ── FRIULI-VENEZIA GIULIA E TRENTINO-ALTO ADIGE ─────────────────────────────────────────
+  "it/trieste": { regione: "Friuli-Venezia Giulia", clima: "temperato-sublitoraneo", acqua: "mare",
+    vento: "la bora",
+    posizione: "è il capoluogo del Friuli-Venezia Giulia",
+    quadro: "sul ciglione del Carso, a picco sul golfo" },
+  "it/udine": { regione: "Friuli-Venezia Giulia", clima: "temperato-subcontinentale",
+    quadro: "nella pianura friulana, davanti alle Prealpi Giulie" },
+  "it/pordenone": { regione: "Friuli-Venezia Giulia", clima: "temperato-subcontinentale",
+    quadro: "sul Noncello, nella pianura fra il Tagliamento e il Livenza" },
+  "it/gorizia": { regione: "Friuli-Venezia Giulia", clima: "temperato-sublitoraneo", vento: "la bora",
+    quadro: "nella conca dell'Isonzo, riparata dal Collio" },
+  "it/monfalcone": { regione: "Friuli-Venezia Giulia", clima: "temperato-sublitoraneo", acqua: "mare",
+    vento: "la bora",
+    quadro: "fra la foce dell'Isonzo e il primo gradino del Carso" },
+  "it/trento": { regione: "Trentino-Alto Adige", clima: "alpino", vento: "l'ora del Garda",
+    quadro: "nella valle dell'Adige, stretta fra il Bondone e la Marzola" },
+  "it/bolzano": { regione: "Trentino-Alto Adige", clima: "alpino", vento: "il foehn",
+    quadro: "nella conca dove l'Isarco entra nell'Adige, chiusa dai monti" },
+  "it/merano": { regione: "Trentino-Alto Adige", clima: "alpino", vento: "il foehn",
+    quadro: "all'imbocco della val Venosta e della val Passiria, riparata a nord" },
+  "it/rovereto": { regione: "Trentino-Alto Adige", clima: "alpino", vento: "l'ora del Garda",
+    quadro: "nella bassa valle dell'Adige, dove sale l'aria del lago" },
+};
+
+/** Gli alias: una chiave scritta altrimenti che porta alla stessa riga. Vuoto finche non
+ *  serve — una riga qui dentro non deve MAI nascere da un'ipotesi, ma da uno slug visto
+ *  davvero nella sitemap di produzione. */
+export const IT_ALIAS: Readonly<Record<string, string>> = {
+};
+
+/** Il nome del clima, pronto a stare dietro «un»: «un clima mediterraneo». */
+export const CLIMA_NOME: Readonly<Record<Clima, string>> = {
+  "mediterraneo": "clima mediterraneo",
+  "temperato-sublitoraneo": "clima temperato sublitoraneo",
+  "temperato-subcontinentale": "clima temperato subcontinentale",
+  "temperato-fresco": "clima temperato fresco",
+  "alpino": "clima alpino",
+};
+
+/** La meccanica del clima, scritta come proposizione SUBORDINATA: entra sempre dietro
+ *  «dove», «in cui» o «nel quale». Mai da sola, perché un periodo già chiuso non si lascia
+ *  più incastrare, ed e l'errore che il lato tedesco ha pagato per primo. */
+export const CLIMA_MECCANICA: Readonly<Record<Clima, string>> = {
+  "mediterraneo":
+    "l'anticiclone subtropicale asciuga l'estate per settimane intere e la pioggia si raccoglie quasi tutta fra l'autunno e l'inverno",
+  // NON dire «il mare»: questo tipo copre sia Rimini e Pesaro, che il mare lo hanno davanti,
+  // sia Perugia, Arezzo e Como, che stanno a cento chilometri da qualunque costa. La prima
+  // stesura diceva «il mare smussa gli estremi» ed è uscita, parola per parola, sulla pagina
+  // di Como — che è un lago prealpino. La meccanica di un tipo deve essere vera per OGNI
+  // località che lo porta, altrimenti il tipo è sbagliato o la frase lo è.
+  "temperato-sublitoraneo":
+    "gli estremi restano più contenuti che nell'interno continentale e le piogge si spartiscono fra la primavera e l'autunno invece di concentrarsi in una sola stagione",
+  "temperato-subcontinentale":
+    "l'aria resta ferma per giorni sotto l'alta pressione invernale, la nebbia si forma dal basso e l'estate diventa afosa",
+  "temperato-fresco":
+    "la quota toglie gradi a ogni centinaio di metri e il cielo si scarica di preferenza nei temporali del pomeriggio",
+  "alpino":
+    "il fondovalle si raffredda di notte più dei versanti sopra di esso e il gelo si raccoglie dove l'aria non riesce a defluire",
+};
+
+/** La seconda tabella per la stessa proposizione. Due, non una, e per un motivo misurato in
+ *  Francia: la stessa località compare in diciannove viste, e con una sola tabella chiudeva
+ *  sei paragrafi su sei con la stessa frase. L'alternanza pende dall'ORDINE DELLA VISTA e non
+ *  da un hash: con l'hash erano ancora quattro su cinque. */
+export const CLIMA_MECCANICA_2: Readonly<Record<Clima, string>> = {
+  "mediterraneo":
+    "la stagione secca è lunga, e quando l'acqua torna arriva in rovesci brevi e pesanti invece che in giornate di pioggia continua",
+  // Stessa cautela della prima tabella: nessuna brezza di mare, perché metà delle località di
+  // questo tipo non ne ha una.
+  "temperato-sublitoraneo":
+    "l'inverno resta più mite di quanto la latitudine lascerebbe pensare e il caldo d'estate cede qualcosa nelle ore notturne",
+  "temperato-subcontinentale":
+    "l'escursione fra il giorno e la notte è larga, le gelate tardive restano possibili e l'afa d'estate non se ne va col tramonto",
+  "temperato-fresco":
+    "la neve regge più a lungo che a poca distanza di qui e la primavera arriva con settimane di ritardo sulla pianura",
+  "alpino":
+    "il versante al sole è quello all'ombra vivono due giornate diverse, e la differenza si misura in gradi e non in sfumature",
+};
+
+/** Il riferimento che un chiamante passa: quanto basta per decidere, nulla di più. */
+export interface ItCittaRef {
+  countryCode?: string;
+  name: string;
+  slug?: string;
+  /** Un omonimo coperto dentro lo stesso paese non può ereditare la scheda del luogo
+   *  principale — stessa regola di city-desc-overrides, e per la stessa ragione. */
+  shadowed?: boolean;
+}
+
+/** Le chiavi con cui si cerca un luogo: lo slug che arriva dal chiamante e, in seconda
+ *  battuta, lo slug del nome. Riscritto qui invece che importato da city-desc-overrides,
+ *  perché quel modulo si trascina dietro i ritratti e non ne serve niente per leggere una
+ *  chiave. */
+function itChiavi(name: string, slug?: string): string[] {
+  const chiavi: string[] = [];
+  if (slug) chiavi.push(`it/${slug.toLowerCase()}`);
+  const daNome = `it/${slugify(name)}`;
+  if (!chiavi.includes(daNome)) chiavi.push(daNome);
+  return chiavi;
+}
+
+/** La scheda italiana di un luogo, o undefined. Risponde solo per l'Italia: il guardiano
+ *  della LINGUA sta nel chiamante, perché solo lui sa in che lingua la pagina si disegna. */
+export function itCittaFatti(place: ItCittaRef): ItCittaFatti | undefined {
+  if (place.shadowed) return undefined;
+  const cc = place.countryCode;
+  if (!cc || !IT_CC.has(cc.toUpperCase())) return undefined;
+  for (const chiave of itChiavi(place.name, place.slug)) {
+    const riga = IT_CITTA[IT_ALIAS[chiave] ?? chiave];
+    if (riga) return riga;
+  }
+  return undefined;
+}
+
+/** Vero quando questa pagina deve leggere lo strato italiano: la lingua E l'italiano E il
+ *  luogo sta in Italia. Le due condizioni insieme, mai una sola — e questo che tiene la
+ *  campagna dentro i limiti che le sono stati dati.
+ *
+ *  Il caso pericoloso e il vicino DI LINGUA ITALIANA: il Canton Ticino, San Marino, la Città
+ *  del Vaticano. Dire «si trova in Lombardia» di Lugano sarebbè un'affermazione falsa, non
+ *  una sgrammaticatura; e Mendrisio, Chiasso e Locarno leggono in italiano come Como e
+ *  Varese. Il guardiano prova i casi NEGATIVI. */
+export function ePaginaItIt(lang: string, countryCode?: string): boolean {
+  return lang === "it" && !!countryCode && IT_CC.has(countryCode.toUpperCase());
+}
+
+// ── «NEL LAZIO», NON «IN LAZIO»; «NELLE MARCHE», NON «IN MARCHE» ───────────────────────────
+//
+// Il nome di una regione italiana può reggere la preposizione nuda o volere l'articolo, e la
+// grafia non lo dice: Lombardia e Lazio si somigliano sulla pagina e si comportano in modo
+// opposto nella frase. Sono venti righe in tutto, per questo stanno qui una per una invece di
+// essere indovinate.
+//
+// Una riga mancante non inventa niente: regioneIn() restituisce undefined e i gabariti che ne
+// avevano bisogno escono dal sorteggio. La regola corregge, non indovina.
+const REGIONE_IN: Readonly<Record<Regione, string>> = {
+  "Abruzzo": "in Abruzzo",
+  "Basilicata": "in Basilicata",
+  "Calabria": "in Calabria",
+  "Campania": "in Campania",
+  "Emilia-Romagna": "in Emilia-Romagna",
+  "Friuli-Venezia Giulia": "in Friuli-Venezia Giulia",
+  "Lazio": "nel Lazio",
+  "Liguria": "in Liguria",
+  "Lombardia": "in Lombardia",
+  "Marche": "nelle Marche",
+  "Molise": "in Molise",
+  "Piemonte": "in Piemonte",
+  "Puglia": "in Puglia",
+  "Sardegna": "in Sardegna",
+  "Sicilia": "in Sicilia",
+  "Toscana": "in Toscana",
+  "Trentino-Alto Adige": "in Trentino-Alto Adige",
+  "Umbria": "in Umbria",
+  "Valle d'Aosta": "in Valle d'Aosta",
+  "Veneto": "in Veneto",
+};
+
+/** La forma con «di», che la contrazione cambia ancora altrimenti: «della Lombardia» ma «del
+ *  Lazio», «delle Marche», «dell'Abruzzo», «dell'Umbria», «dell'Emilia-Romagna». Serve a
+ *  nominare la regione dentro un complemento di specificazione, dove la forma con «in» non
+ *  entra: «la stagione della Lombardia». */
+const REGIONE_DI: Readonly<Record<Regione, string>> = {
+  "Abruzzo": "dell'Abruzzo",
+  "Basilicata": "della Basilicata",
+  "Calabria": "della Calabria",
+  "Campania": "della Campania",
+  "Emilia-Romagna": "dell'Emilia-Romagna",
+  "Friuli-Venezia Giulia": "del Friuli-Venezia Giulia",
+  "Lazio": "del Lazio",
+  "Liguria": "della Liguria",
+  "Lombardia": "della Lombardia",
+  "Marche": "delle Marche",
+  "Molise": "del Molise",
+  "Piemonte": "del Piemonte",
+  "Puglia": "della Puglia",
+  "Sardegna": "della Sardegna",
+  "Sicilia": "della Sicilia",
+  "Toscana": "della Toscana",
+  "Trentino-Alto Adige": "del Trentino-Alto Adige",
+  "Umbria": "dell'Umbria",
+  "Valle d'Aosta": "della Valle d'Aosta",
+  "Veneto": "del Veneto",
+};
+
+export function regioneIn(regione: Regione): string | undefined {
+  return REGIONE_IN[regione];
+}
+
+export function regioneDi(regione: Regione): string | undefined {
+  return REGIONE_DI[regione];
+}
+
+/** Per il guardiano: le chiavi delle due tabelle, così che possa provarle contro il tipo. */
+export const REGIONE_CHIAVI: readonly Regione[] = Object.keys(REGIONE_IN) as Regione[];
+
+// ── «AD ANCONA», «ALL'AQUILA», «ALLA SPEZIA» ───────────────────────────────────────────────
+//
+// Tre regole, e nessuna si vede dalla grafia del nome.
+//
+//  1. La D EUFONICA. Davanti a un nome che comincia per a- la preposizione diventa «ad»:
+//     ad Ancona, ad Agrigento, ad Avellino, ad Asti, ad Alessandria, ad Aosta, ad Arezzo.
+//     Davanti alle altre vocali l'uso moderno tiene «a»: a Imperia, a Enna, a Udine. Questa
+//     è la forma che insegna l'Accademia della Crusca, ed è quella che il corpus italiano di
+//     questo repository già scrive.
+//  2. L'ARTICOLO NEL NOME. L'Aquila e La Spezia se lo portano dietro, e la preposizione ci si
+//     fonde: all'Aquila, alla Spezia; dell'Aquila, della Spezia. «a La Spezia» e «di L'Aquila»
+//     sono esattamente cio che scrive una vista tradotta a macchina.
+//  3. L'APOSTROFO E QUELLO ASCII. Misurato sul corpus di questo repository: 3.795 apostrofi
+//     dritti contro 12 tipografici nelle stringhe italiane. Il guardiano della tipografia
+//     vieta il ricciuto per l'italiano, ma solo dentro city-desc-overrides — questo file non
+//     lo vedrebbe, è per questo la regola e ripetuta nel guardiano di questo strato.
+const VOCALE_A = /^[Aa]/;
+
+/** «a Roma», «ad Ancona», «all'Aquila», «alla Spezia». */
+export function aCitta(nome: string, art?: ItCittaFatti["art"]): string {
+  if (art === "l'") return `all'${nome.replace(/^[Ll]'/, "")}`;
+  if (art === "la") return `alla ${nome.replace(/^[Ll]a\s+/, "")}`;
+  return `${VOCALE_A.test(nome) ? "ad" : "a"} ${nome}`;
+}
+
+/** «di Roma», «dell'Aquila», «della Spezia». */
+export function diCitta(nome: string, art?: ItCittaFatti["art"]): string {
+  if (art === "l'") return `dell'${nome.replace(/^[Ll]'/, "")}`;
+  if (art === "la") return `della ${nome.replace(/^[Ll]a\s+/, "")}`;
+  return `di ${nome}`;
+}
+
+/** Il nome come SOGGETTO, con l'articolo che gli spetta: «L'Aquila», «La Spezia», «Roma».
+ *  `iniziale` decide la maiuscola dell'articolo, che a inizio frase e obbligatoria. */
+export function conArticolo(nome: string, art: ItCittaFatti["art"], iniziale: boolean): string {
+  if (!art) return nome;
+  if (art === "l'") {
+    const nudo = nome.replace(/^[Ll]'/, "");
+    return iniziale ? `L'${nudo}` : `l'${nudo}`;
+  }
+  const nudo = nome.replace(/^[Ll]a\s+/, "");
+  return iniziale ? `La ${nudo}` : `la ${nudo}`;
+}

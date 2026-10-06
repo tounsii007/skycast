@@ -29,6 +29,7 @@ import { deCityCopy, deVerticalLead } from "@/lib/seo/de-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
+import { itCityCopy, itViewTitle } from "@/lib/seo/it-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
 import { capitalCityCopy } from "@/lib/seo/capital-city-copy";
 import { NearbyInView } from "@/components/seo/NearbyInView";
@@ -66,9 +67,15 @@ export async function historyCityMetadata(citySegs: string[], lang: PageLang): P
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
   const [h, year] = await Promise.all([getHistoryCached(city.lat, city.lon, 21), getYearHistoryCached(city.lat, city.lon)]);
   const robots = cityDataRobotsLang(city, hasHistoryData(h) || !!year, lang);
-  const title = s("metaTitle", { city: cityLoc });
+  // Le localita italiane sulla versione italiana portano un titolo proprio, perche la domanda
+  // vera di questa pagina e su IERI. Misurato il 06.10.2026 su Google Trends Italia, media di
+  // dodici mesi: «meteo ieri» 54,9 contro 29,4 di «storico meteo» e 21,8 di «archivio meteo» —
+  // e la parola «ieri» non compariva nel titolo, che diceva «Storico meteo di {city} – ultimi 12
+  // mesi e record». «storico» resta, perche e il nome della pagina e vale 29,4; passa solo
+  // dietro la lineetta. Vedi lib/seo/it-city-copy (VISTA_TITOLI.history).
+  const title = itViewTitle("history", cityLoc, lang, city) ?? s("metaTitle", { city: cityLoc });
   // Wie bei den uebrigen Ansichten: deutscher Ortsabsatz als Lead, sonst unveraendert.
-  const description = composeMetaDesc(deVerticalLead("history", lang, city), s("metaDesc", { city: cityLoc, country }));
+  const description = composeMetaDesc(deVerticalLead("history", lang, city) ?? itCityCopy("history", lang, city), s("metaDesc", { city: cityLoc, country }));
   const images = ogCityImage(city.name, country, (translated ? lang : "en"), title, { kind: "history", cc: city.countryCode });
   // RUHESTAND (19.09.2026): die Familie ist aus dem Index und aus der Sitemap. Die Seite bleibt
   // vollstaendig, wer sie oeffnet bekommt alles — sie wird nur nicht mehr beworben.
@@ -110,6 +117,10 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
   // l'appelant l'écarte, donc au pire il manque un paragraphe.
   const frContext = frCityCopy("history", lang, city);
   const ptContext = ptCityCopy("history", lang, city);
+  // E lo stesso per le localita italiane sulla versione italiana: il paragrafo nomina la
+  // regione — l'entita con cui il mercato italiano ordina i luoghi — e parla la parola
+  // italiana misurata di questa vista. Vedi lib/seo/it-city-copy.
+  const itContext = itCityCopy("history", lang, city);
   // Nederlandse alinea, uitsluitend voor plaatsen in Nederland op de Nederlandse versie
   // van deze pagina (lib/seo/nl-city-copy). Overal elders undefined, en de aanroeper laat
   // haar dan weg — in het slechtste geval ontbreekt er dus een alinea.
@@ -291,7 +302,7 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
       <NearbyInView city={city} lang={lang} hrefFor={(c) => `${prefix}${cityPath(c).replace("/weather/", "/weather-history/")}`} />
       {/* Ortsabsatz direkt vor den Fragen – derselbe Platz wie auf den übrigen Ansichten
           (ViewProse, v1.26.11). Diese Seite trug als einzige Stadtansicht gar keinen. */}
-      <ViewProse paragraphs={[deContext, usContext, frContext, ptContext, capContext, nlContext]} />
+      <ViewProse paragraphs={[deContext, usContext, frContext, ptContext, capContext, nlContext, itContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

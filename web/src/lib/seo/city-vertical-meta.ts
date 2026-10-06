@@ -22,6 +22,7 @@ import type { PageLang } from "./i18n-seo";
 import { frCityCopy, type FrCityView } from "./fr-city-copy";
 import { nlVerticalLead } from "./nl-city-copy";
 import { ptCityCopy, type PtCityView } from "./pt-city-copy";
+import { itCityCopy, type ItCityView } from "./it-city-copy";
 import { capitalCityCopy, type CapitalCityView } from "./capital-city-copy";
 
 /** ContextView → FrCityView, pour les vues où les deux familles se recouvrent.
@@ -49,6 +50,21 @@ const VUE_FR: Partial<Record<ContextView, FrCityView>> = {
  *  here because they are not ContextViews — those two pages build their own description, and the
  *  capital paragraph reaches them through ViewProse in the body. */
 export const VIEW_CAP: Partial<Record<ContextView, CapitalCityView>> = {
+  air: "air", uv: "uv", solar: "solar", wind: "wind", farming: "farming", heat: "heat",
+  fire: "fire", rain: "nowcast", mountain: "mountain", soaring: "soaring",
+  confidence: "confidence", besttime: "besttime", flood: "flood", longrange: "longrange",
+  outdoor: "outdoor",
+};
+
+/** La stessa tabella per l'italiano, e la riga che conta e `rain: "nowcast"`: questo modulo
+ *  chiama la pagina del radar `rain`, lo strato italiano la chiama `nowcast`. Senza quella
+ *  corrispondenza sarebbe rimasta scoperta proprio la vista con piu domanda — «radar meteo»
+ *  vale 23,4 di media annua su Google Trends Italia, quanto la piu forte formula di orizzonte.
+ *  Dal lato tedesco questa riga era stata dimenticata una volta.
+ *
+ *  `pollen`, `climate` e `history` non passano da qui: quelle tre pagine costruiscono la loro
+ *  descrizione altrove e hanno una chiamata propria. */
+const VISTA_IT: Partial<Record<ContextView, ItCityView>> = {
   air: "air", uv: "uv", solar: "solar", wind: "wind", farming: "farming", heat: "heat",
   fire: "fire", rain: "nowcast", mountain: "mountain", soaring: "soaring",
   confidence: "confidence", besttime: "besttime", flood: "flood", longrange: "longrange",
