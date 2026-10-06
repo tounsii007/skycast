@@ -5,7 +5,7 @@
 # syntax=docker/dockerfile:1
 
 # --- build: Maven + supported JDK 25 (matches pom and CI) --------------------
-FROM maven:3.9-eclipse-temurin-25 AS build
+FROM maven:3.9-eclipse-temurin-26 AS build
 WORKDIR /build
 # Dependencies zuerst — bleibt gecacht, solange sich nur src/ ändert.
 COPY pom.xml ./
