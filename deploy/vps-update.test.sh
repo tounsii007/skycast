@@ -51,7 +51,15 @@ case "$1 ${2:-}" in
   "compose ps")     cat "$STUB_DIR/replicas" ;;
   "compose config") exit 0 ;;
   "compose exec")   cat "$STUB_DIR/api_info" ;;
-  "compose build")  sleep "$(cat "$STUB_DIR/build_secs" 2>/dev/null || echo 0)"
+  "compose build")  # Der Proxy-Build gehoert zum nginx.conf-Tor und braucht seinen EIGENEN
+                    # Schalter: `build_exit` meint den ANWENDUNGS-Build (api/backend). Bis zum
+                    # 06.10.2026 galt er fuer JEDEN Build, also auch fuer den Proxy — der Fall
+                    # "failed build" brach damit schon am Tor ab und pruefte nie, was er meint,
+                    # und "api build fails" bestand leer, weil der Lauf den api nie erreichte.
+                    if [ "${3:-}" = proxy ]; then
+                      exit "$(cat "$STUB_DIR/proxy_build_exit" 2>/dev/null || echo 0)"
+                    fi
+                    sleep "$(cat "$STUB_DIR/build_secs" 2>/dev/null || echo 0)"
                     code="$(cat "$STUB_DIR/build_exit" 2>/dev/null || echo 0)"
                     if [ "$code" = 0 ]; then
                       [ "${3:-}" = api ]     && echo "${GIT_REVISION:-}" > "$STUB_DIR/api_rev"
@@ -129,6 +137,7 @@ reset_state() {
   : > "$WORK/dirty"
   echo 50000 > "$WORK/free_mb"
   echo 0     > "$WORK/build_exit"
+  echo 0     > "$WORK/proxy_build_exit"
   echo 0     > "$WORK/build_secs"
   : > "$WORK/trace"
   : > "$WORK/out"
@@ -153,6 +162,17 @@ at() {
 }
 before() { [ "$(at "$1")" -lt "$(at "$2")" ] || fail "'$1' should come before '$2'"; }
 absent() { ! grep -q -- "$1" "$WORK/trace" || fail "$2"; }
+# `compose build proxy` gehoert seit v1.35.2 zum nginx.conf-Tor und laeuft VOR jedem Abbruch
+# darunter: ein blosses `absent 'compose build'` trifft deshalb immer diese Zeile und ist
+# dauerhaft rot, egal was der Code tut. Die Zusicherung meint "kein ANWENDUNGSBILD wurde
+# gebaut", also wird genau das gefragt — jeder `compose build` ausser proxy, damit auch ein
+# kuenftiger Dienst auffaellt statt still durchzurutschen.
+no_app_build() {
+  local built
+  built="$(grep -E '^docker compose build ' "$WORK/trace" \
+           | grep -vE '^docker compose build proxy([ ]|$)' || true)"
+  [ -z "$built" ] || fail "$1: $(echo "$built" | tr '\n' ';')"
+}
 
 echo "happy path"
 reset_state; run_deploy || fail "the happy path exited non-zero"
@@ -259,6 +279,10 @@ echo "api build fails"
 reset_state; echo "0ld0000000000000000000000000000000000000" > "$WORK/api_rev"
 echo 1 > "$WORK/api_changed"; echo 1 > "$WORK/build_exit"
 run_deploy && fail "a failed api build did not stop the run" || true
+# Ohne diesen Anker sind die drei absent() darunter wertlos: ein Lauf, der VOR dem api-Build
+# stirbt, erfuellt sie alle drei. Genau so bestand dieser Fall, solange die Attrappe auch den
+# Proxy-Build scheitern liess.
+grep -q 'compose build api' "$WORK/trace" || fail "the api build was never even attempted"
 absent 'compose build backend' "built the web image on top of a failed api build"
 absent 'compose up -d --no-deps api' "rolled out an api whose build failed"
 absent 'rolling-frontend' "rolled the web fleet after a failed api build"
@@ -308,7 +332,7 @@ ok "reports an .env value that beats a compose default, without printing .env va
 reset_state; printf 'SITEMAP_MIN_POP=2000\n' > "$WORK/repo/.env"; T_STRICT_ENV=1
 run_deploy && fail "STRICT_ENV did not stop the run" || true
 grep -q 'deploy/env-overrides.allow does not list' "$WORK/out" || fail "no STRICT_ENV abort message"
-absent 'compose build' "built despite STRICT_ENV and a drifting .env"
+no_app_build "built despite STRICT_ENV and a drifting .env"
 ok "STRICT_ENV stops before anything is built"
 
 echo
@@ -320,17 +344,31 @@ grep -q 'force-recreate proxy' "$WORK/trace" && fail "recreated the proxy for an
 rm -f "$WORK/nginx_changed"
 
 echo
+echo "the proxy image does not build (the nginx.conf gate of v1.35.2)"
+reset_state; echo 1 > "$WORK/proxy_build_exit"
+run_deploy && fail "a proxy image that does not build did not stop the run" || true
+grep -q 'the proxy image (deploy/proxy/Dockerfile) does not build' "$WORK/out"   || fail "no message naming the proxy image"
+grep -q 'compose build proxy' "$WORK/trace" || fail "the proxy build was never attempted"
+no_app_build "built the application although the proxy image failed"
+# Die Probe gegen ein Image, das nicht existiert, meldet einen Fehler, den es nicht gibt —
+# schlimmer als keine Probe (siehe den Kommentar am Tor in vps-update.sh).
+absent 'entrypoint nginx' "tested nginx.conf against an image that was never built"
+absent '^docker stop ' "took a replica out of service before the gate passed"
+ok "stops at the nginx.conf gate when the proxy image does not build, fleet untouched"
+
+echo
 echo "dirty checkout"
 reset_state; echo ' M deploy/nginx.conf' > "$WORK/dirty"
 run_deploy && fail "a dirty working tree did not stop the run" || true
 grep -q 'ABORT' "$WORK/out"           || fail "no abort message"
-grep -q 'compose build' "$WORK/trace" && fail "built anyway on a dirty checkout" \
-  || ok "refuses to run on a dirty checkout, and builds nothing"
+no_app_build "built anyway on a dirty checkout"
+ok "refuses to run on a dirty checkout, and builds nothing"
 
 echo
 echo "failed build"
 reset_state; echo 1 > "$WORK/build_exit"
 run_deploy && fail "a failed build did not stop the run" || true
+grep -q 'compose build backend' "$WORK/trace" || fail "the web build was never even attempted"
 for forbidden in 'rolling-frontend' 'post-deploy-cache' 'docker rm '; do
   grep -q "$forbidden" "$WORK/trace" && fail "rolled out after a failed build ($forbidden)" || true
 done
