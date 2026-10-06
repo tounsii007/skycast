@@ -198,6 +198,20 @@ describe("it-city-facts: la tabella", () => {
       if (!PREPOSIZIONI.test(f.quadro)) {
         male.push(`${k}: quadro non comincia con una preposizione — «${f.quadro.slice(0, 40)}»`);
       }
+      // Nessun verbo il cui SOGGETTO sia la citta: quello lo porta gia {posizione}, e due verbi
+      // per un soggetto fanno una frase sgrammaticata. Una relativa col proprio soggetto —
+      // «dove il Po lascia le Alpi» — va benissimo, ed e per questo che la regola guarda
+      // l'INIZIO e non tutto il gruppo.
+      if (/^(si trova|è|sorge|si estende|si affaccia|dista)\b/.test(f.quadro)) {
+        male.push(`${k}: quadro comincia con un verbo che ha la citta per soggetto`);
+      }
+      // E nessun EVENTO al passato remoto. La stessa riga compare in diciannove viste, quindi
+      // deve essere un tratto permanente: «ai piedi del Vesuvio, dove la lava raggiunse il
+      // porto» era vero e fuori posto sulla pagina della qualita dell'aria. Il controllo e
+      // un'euristica sulle desinenze del passato remoto, non un'analisi — ed e bastata.
+      if (/\b\w+(?:arono|erono|irono|ettero|ennero)\b|\b(?:fu|furono|nacque|sorse|giunse|raggiunse|distrusse|seppellì)\b/.test(f.quadro)) {
+        male.push(`${k}: quadro racconta un evento passato — «${f.quadro.slice(0, 50)}»`);
+      }
     }
     expect(male).toEqual([]);
   });

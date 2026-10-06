@@ -93,8 +93,18 @@ export interface ItCittaFatti {
   regione: Regione;
   clima: Clima;
   /** Il gruppo PREPOSIZIONALE che situa il luogo, pronto a posarsi dopo una virgola:
-   *  «sul ciglione del Carso, a picco sul golfo». Mai una proposizione, mai un verbo
-   *  coniugato — entra in frasi il cui soggetto sta altrove.
+   *  «sul ciglione del Carso, a picco sul golfo».
+   *
+   *  LA REGOLA ESATTA, perche la prima stesura di questa nota diceva «mai un verbo coniugato» e
+   *  non era vero di se stessa: una relativa col PROPRIO soggetto va benissimo — «allo sbocco
+   *  della val di Susa, dove il Po lascia le Alpi» entra senza fare danni, perche il gruppo
+   *  resta avverbiale. Cio che non entra e un verbo il cui SOGGETTO sia la citta: «si trova sul
+   *  Po» collide con {posizione}, che quel verbo lo porta gia.
+   *
+   *  E nemmeno un EVENTO: la prima versione di Torre Annunziata diceva «dove la lava raggiunse
+   *  il porto», al passato remoto. Vero, e fuori posto sulla pagina della qualita dell'aria —
+   *  la stessa riga compare in diciannove viste, quindi deve essere un tratto permanente del
+   *  luogo e non un fatto accaduto una volta. Stessa lezione del campo `zweitens` tedesco.
    *
    *  E OBBLIGATORIO in tutti i gabariti, per la ragione misurata dal lato francese: regione,
    *  clima e vento sono IDENTICI per le diciotto città della cintura milanese, e solo
@@ -673,6 +683,153 @@ export const IT_CITTA: Readonly<Record<string, ItCittaFatti>> = {
     quadro: "all'imbocco della val Venosta e della val Passiria, riparata a nord" },
   "it/rovereto": { regione: "Trentino-Alto Adige", clima: "alpino", vento: "l'ora del Garda",
     quadro: "nella bassa valle dell'Adige, dove sale l'aria del lago" },
+
+  // ── CHARGE 2: LA CINTURA DI NAPOLI E LA PIANA CAMPANA ───────────────────────────────────
+  //
+  // Ventisette comuni che condividono regione, clima e spesso anche il vulcano: qui
+  // l'inquadramento e l'UNICA cosa che li distingue, ed e la ragione per cui il guardiano lo
+  // pretende in ogni gabarito. Nessuno porta `acqua` se non sta davvero sulla riva — Casalnuovo
+  // e San Giorgio a Cremano sono a pochi chilometri dal golfo e non lo toccano.
+  "it/casalnuovo-di-napoli": { regione: "Campania", clima: "mediterraneo",
+    quadro: "nella piana densa fra Napoli e il Vesuvio" },
+  "it/marano-di-napoli": { regione: "Campania", clima: "mediterraneo",
+    quadro: "sulla collina dei Camaldoli, a nord del capoluogo" },
+  "it/san-giorgio-a-cremano": { regione: "Campania", clima: "mediterraneo",
+    quadro: "fra le falde del Vesuvio e la cintura orientale di Napoli" },
+  "it/torre-annunziata": { regione: "Campania", clima: "mediterraneo", acqua: "mare",
+    quadro: "ai piedi del Vesuvio, accanto al porto e agli scavi di Oplontis" },
+  "it/somma-vesuviana": { regione: "Campania", clima: "mediterraneo",
+    quadro: "sul versante settentrionale del monte Somma" },
+  "it/nola": { regione: "Campania", clima: "mediterraneo",
+    quadro: "nella piana nolana, fra il Vesuvio e il Partenio" },
+  "it/boscoreale": { regione: "Campania", clima: "mediterraneo",
+    quadro: "sulle pendici meridionali del Vesuvio, sopra gli scavi" },
+  "it/pagani": { regione: "Campania", clima: "mediterraneo",
+    quadro: "nell'Agro nocerino, ai piedi dei monti Lattari" },
+  "it/sarno": { regione: "Campania", clima: "mediterraneo",
+    quadro: "alla sorgente del fiume, sotto i monti di Sarno" },
+  "it/angri": { regione: "Campania", clima: "mediterraneo",
+    quadro: "fra i Lattari e la piana del Sarno" },
+  "it/gragnano": { regione: "Campania", clima: "mediterraneo",
+    quadro: "nella valle dei mulini, dove il vento asciuga la pasta" },
+  "it/mugnano-di-napoli": { regione: "Campania", clima: "mediterraneo",
+    quadro: "sotto la collina dei Camaldoli, nella piana settentrionale" },
+  "it/villaricca": { regione: "Campania", clima: "mediterraneo",
+    quadro: "nella piana flegrea, fra gli orti a nord del capoluogo" },
+  "it/qualiano": { regione: "Campania", clima: "mediterraneo",
+    quadro: "fra i Campi Flegrei e la piana del Volturno" },
+  "it/caivano": { regione: "Campania", clima: "mediterraneo",
+    quadro: "nella piana del Clanio, sopra i Regi Lagni" },
+  "it/cardito": { regione: "Campania", clima: "mediterraneo",
+    quadro: "nella piana atellana, fitta di case e di orti" },
+  "it/frattamaggiore": { regione: "Campania", clima: "mediterraneo",
+    quadro: "nella piana a nord del capoluogo, sul terreno vulcanico" },
+  "it/arzano": { regione: "Campania", clima: "mediterraneo",
+    quadro: "nella cintura immediata a nord di Napoli" },
+  "it/melito-di-napoli": { regione: "Campania", clima: "mediterraneo",
+    quadro: "nella piana che scende verso i Regi Lagni" },
+  "it/volla": { regione: "Campania", clima: "mediterraneo",
+    quadro: "nella piana orientale, fra il capoluogo e il vulcano" },
+  "it/san-sebastiano": { regione: "Campania", clima: "mediterraneo",
+    quadro: "sul versante occidentale del Vesuvio, a mezza costa" },
+  "it/san-giuseppe-vesuviano": { regione: "Campania", clima: "mediterraneo",
+    quadro: "sul versante orientale del vulcano, sopra la piana nolana" },
+  "it/ottaviano": { regione: "Campania", clima: "mediterraneo",
+    quadro: "alle falde nord-orientali del Vesuvio" },
+  "it/marigliano": { regione: "Campania", clima: "mediterraneo",
+    quadro: "nella piana nolana, lungo il corso dei Regi Lagni" },
+  "it/bacoli": { regione: "Campania", clima: "mediterraneo", acqua: "mare",
+    quadro: "sulla punta flegrea, fra il lago Fusaro e il mare aperto" },
+  "it/mondragone": { regione: "Campania", clima: "mediterraneo", acqua: "mare",
+    quadro: "sotto il monte Massico, all'inizio del golfo di Gaeta" },
+  "it/castel-volturno": { regione: "Campania", clima: "mediterraneo", acqua: "mare",
+    quadro: "alla foce del Volturno, sul litorale domizio" },
+  "it/santa-maria-capua-vetere": { regione: "Campania", clima: "mediterraneo",
+    quadro: "nella piana del Volturno, sull'antica via Appia" },
+  "it/marcianise": { regione: "Campania", clima: "mediterraneo",
+    quadro: "nella piana fra Caserta e il Volturno" },
+  "it/maddaloni": { regione: "Campania", clima: "mediterraneo",
+    quadro: "allo sbocco della valle di Suessola, sotto i Tifatini" },
+  "it/nocera-superiore": { regione: "Campania", clima: "mediterraneo",
+    quadro: "all'imbocco della valle del Sarno, sotto i Lattari" },
+  "it/eboli": { regione: "Campania", clima: "mediterraneo",
+    quadro: "sulla collina che domina la piana del Sele" },
+  "it/orta-di-atella": { regione: "Campania", clima: "mediterraneo",
+    quadro: "nella piana atellana, fra Napoli e Caserta" },
+  "it/quarto": { regione: "Campania", clima: "mediterraneo",
+    quadro: "nella conca flegrea chiusa dietro Pozzuoli" },
+
+  // ── CHARGE 2: LA CINTURA DI MILANO, LA BRIANZA E LA BASSA ───────────────────────────────
+  //
+  // Stessa ragione, altro ammasso: trentadue comuni con la stessa regione, lo stesso clima
+  // temperato subcontinentale e, nella maggior parte dei casi, nessun vento con nome proprio.
+  // Il foehn entra soltanto dove arriva davvero, cioe all'imbocco delle valli prealpine.
+  "it/bollate": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "lungo il canale Villoresi, a nord-ovest del capoluogo" },
+  "it/bresso": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "sul bordo settentrionale della citta, accanto al vecchio campo di volo" },
+  "it/brugherio": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "fra il Lambro e la tangenziale est, alle porte di Monza" },
+  "it/cernusco-sul-naviglio": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "lungo il Naviglio della Martesana, a est del capoluogo" },
+  "it/cesano-boscone": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "nella cintura occidentale, verso il parco del Ticino" },
+  "it/cesano-maderno": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "sul Seveso, nella Brianza occidentale" },
+  "it/corsico": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "sul Naviglio Grande, al margine sud-occidentale della citta" },
+  "it/crema": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "sul Serio, in mezzo alla pianura irrigua cremasca" },
+  "it/dalmine": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "sul Brembo, nella pianura industriale a sud di Bergamo" },
+  "it/garbagnate-milanese": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "nell'alta pianura asciutta, fra il Villoresi e la brughiera" },
+  "it/giussano": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "nella Brianza collinare, fra il Lambro e il Seveso" },
+  "it/lainate": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "nell'alta pianura a nord-ovest, lungo il Villoresi" },
+  "it/limbiate": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "sul terrazzo fra il Seveso e il parco delle Groane" },
+  "it/lissone": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "nel cuore della Brianza del mobile, a nord di Monza" },
+  "it/lumezzane": { regione: "Lombardia", clima: "temperato-fresco",
+    quadro: "in una valle chiusa delle Prealpi bresciane" },
+  "it/magenta": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "sul terrazzo sopra il Ticino, al confine col Piemonte" },
+  "it/mariano-comense": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "sulle colline moreniche fra Como e la Brianza" },
+  "it/meda": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "nella Brianza occidentale, lungo la valle del Seveso" },
+  "it/muggio": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "fra Monza e il confine settentrionale del capoluogo" },
+  "it/nova-milanese": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "sul pianalto fra Monza e Desio" },
+  "it/parabiago": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "sull'Olona, nell'alta pianura della calzatura" },
+  "it/pioltello": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "nella cintura orientale, fra la Martesana e la tangenziale" },
+  "it/rozzano": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "nel parco agricolo a sud della citta, fra i fontanili" },
+  "it/san-donato-milanese": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "sul Lambro meridionale, dove la citta incontra la bassa" },
+  "it/san-giuliano-milanese": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "nella pianura dei fontanili, a sud-est del capoluogo" },
+  "it/saronno": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "sull'Olona, sul confine fra il Varesotto e la Brianza" },
+  "it/segrate": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "nella pianura a est della citta, accanto all'idroscalo" },
+  "it/seriate": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "sul Serio, dove la valle sbocca nella pianura bergamasca" },
+  "it/seveso": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "lungo il torrente omonimo, al margine delle Groane" },
+  "it/treviglio": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "nella bassa bergamasca, sulla linea dei fontanili" },
+  "it/vimercate": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "sul Molgora, nella Brianza orientale" },
+  "it/abbiategrasso": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "fra il Naviglio Grande e la riva del Ticino" },
+  "it/voghera": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "nell'Oltrepo, dove la pianura incontra i primi colli" },
 };
 
 /** Gli alias: una chiave scritta altrimenti che porta alla stessa riga. Vuoto finche non
