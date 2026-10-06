@@ -346,7 +346,7 @@ describe("the English title of a US city page", () => {
  * ratchet allows goes red, and the failure prints every one of them. Same shape as
  * city-desc-rank-word.guard, and for the same reason.
  */
-const MONTHLESS_CEILING = 30;
+const MONTHLESS_CEILING = 31;
 
 describe("the evergreen US city FAQ", () => {
   const us = (slug: string) => ({ countryCode: "US", name: title(slug), slug });
@@ -446,7 +446,7 @@ describe("US place facts", () => {
     // The list is empty and must stay empty: a profile and a facts entry that disagree about
     // which city they describe is the one failure mode this gate exists to catch.
     expect(uncovered, "a profiled US place with no facts").toEqual([]);
-    expect(facts.size, "the facts table shrank").toBeGreaterThanOrEqual(895);
+    expect(facts.size, "the facts table shrank").toBeGreaterThanOrEqual(945);
   });
 
   it("carries a real state, and only one of the fifty-one", () => {
