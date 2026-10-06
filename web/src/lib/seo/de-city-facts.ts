@@ -444,6 +444,12 @@ export const DE_STADT_FAKTEN: Record<string, DeStadtFakten> = {
     praegung: "die Ebene öffnet sich nach Nordwesten zur Nordsee, und ein Sturmtief verliert auf dem Weg hierher kaum an Kraft",
     zweitens: "die Winter bleiben mild und nass; eine geschlossene Schneedecke hält selten länger als ein paar Tage",
   },
+  bornheim: {
+    land: "Nordrhein-Westfalen",
+    lage: "am Vorgebirge zwischen Bonn und Köln",
+    praegung: "der Hangfuß der Ville ist nach Osten zum Strom geneigt, und die Obstgärten dort leben von der früh einsetzenden Wärme",
+    zweitens: "auf der Höhe der Ville fällt mehr Regen als in der Rheinsenke darunter, und der Schnee hält sich dort länger",
+  },
   bottrop: {
     land: "Nordrhein-Westfalen",
     lage: "am Nordrand des Ruhrgebiets vor dem Niederrheinischen Tiefland",
@@ -521,6 +527,12 @@ export const DE_STADT_FAKTEN: Record<string, DeStadtFakten> = {
     lage: "am Westfuß des Nordschwarzwalds in der Ortenau",
     praegung: "die Hanglage über der Rheinebene verbindet deren gestaute Wärme mit dem Windschutz des Gebirges im Rücken",
     zweitens: "an Sommernachmittagen bauen sich über dem Schwarzwaldrand Gewitter auf, die anschließend in die Ebene ziehen",
+  },
+  bunde: {
+    land: "Nordrhein-Westfalen",
+    lage: "im Ravensberger Hügelland nördlich des Wiehengebirges",
+    praegung: "die Mulde zwischen den beiden Höhenzügen liegt windgeschützt, und an stillen Abenden sammelt sich dort die kühle Luft der Hänge",
+    zweitens: "die Else entwässert nach Westen, und ihre flache Niederung bleibt nach Dauerregen länger nass als das Hügelland darüber",
   },
   buren: {
     land: "Nordrhein-Westfalen",
@@ -960,6 +972,12 @@ export const DE_STADT_FAKTEN: Record<string, DeStadtFakten> = {
     praegung: "das Becken liegt im Lee beider Höhenzüge und bekommt weniger Niederschlag als Franken ringsum",
     zweitens: "über dem Flusstal steht an Herbstmorgen lange Nebel, während die Jurahöhen im Osten schon in der Sonne liegen",
   },
+  forst: {
+    land: "Brandenburg",
+    lage: "an der Neiße in der Niederlausitz",
+    praegung: "an der Neiße endet Deutschland, und die Luft kommt hier oft schon über polnisches Flachland, trocken und im Winter kalt",
+    zweitens: "im Sommer bauen sich die Gewitter über der Lausitz oft erst am späten Abend auf und ziehen dann nach Nordosten ab",
+  },
   frankenthal: {
     land: "Rheinland-Pfalz",
     lage: "in der Oberrheinischen Tiefebene nordwestlich von Ludwigshafen",
@@ -1013,6 +1031,12 @@ export const DE_STADT_FAKTEN: Record<string, DeStadtFakten> = {
     lage: "hoch auf einer Hochfläche im Nordschwarzwald",
     praegung: "die Höhenlage im Schwarzwald bringt reichlich Niederschlag und zugleich außergewöhnlich viele Sonnenstunden, sobald der Stau abzieht",
     zweitens: "der Winter dauert hier Wochen länger als in der Rheinebene, und Schnee bleibt verlässlich liegen",
+  },
+  friedberg: {
+    land: "Bayern",
+    lage: "am Lechrain östlich von Augsburg",
+    praegung: "östlich beginnt das hügelige Land zwischen Donau und Isar, und mit ihm nehmen die sommerlichen Gewitter zu, die über den Hügeln entstehen",
+    zweitens: "im Flusstal unterhalb der Stadt fließt die Kaltluft nachts talabwärts, und die Aue kühlt dabei stärker aus als die Terrasse darüber",
   },
   friedrichsdorf: {
     land: "Hessen",
@@ -1211,6 +1235,12 @@ export const DE_STADT_FAKTEN: Record<string, DeStadtFakten> = {
     lage: "an der Erft in der Niederrheinischen Bucht, westlich von Düsseldorf",
     praegung: "die Tagebaue ringsum haben die Landschaft großflächig umgestaltet, und über ihren offenen Flächen heizt sich die Luft an Sommertagen schnell auf",
     zweitens: "weil das Revier den Grundwasserstand abgesenkt hat, trocknen die Böden nach wenigen niederschlagsfreien Wochen merklich aus",
+  },
+  griesheim: {
+    land: "Hessen",
+    lage: "im Hessischen Ried westlich von Darmstadt",
+    praegung: "die Dünen am Ortsrand sind Reste eines Flugsandfelds, und auf ihnen wachsen Pflanzen, die sonst im Mittelmeerraum stehen",
+    zweitens: "weil der Sand kaum Wasser hält, zeigt sich Trockenheit hier früher als auf den Lehmböden östlich am Gebirgsrand",
   },
   grimma: {
     land: "Sachsen",
@@ -2790,6 +2820,12 @@ export const DE_STADT_FAKTEN: Record<string, DeStadtFakten> = {
     praegung: "die Ostsee hält die Winter mild und die Sommer kühl, und auflandiger Wind drückt die Seeluft weit ins Land",
     zweitens: "im Frühjahr bremst das kalte Meer die Erwärmung, im Herbst gibt es die gespeicherte Wärme zurück",
   },
+  rotenburg: {
+    land: "Niedersachsen",
+    lage: "an der Wümme zwischen Bremen und Hamburg",
+    praegung: "die Rinne, in der der Fluss läuft, ist eine alte Schmelzwasserbahn, und ihr Grund liegt feucht zwischen trockenen Sandrücken",
+    zweitens: "weil die Gegend fast genau zwischen den beiden Großstädten liegt, erreicht sie deren Wärme nicht, und Frostnächte sind hier häufiger als dort",
+  },
   roth: {
     land: "Bayern",
     lage: "an der Rednitz im Fränkischen Seenland",
@@ -2993,6 +3029,12 @@ export const DE_STADT_FAKTEN: Record<string, DeStadtFakten> = {
     lage: "am Nordrand des Ruhrgebiets im südlichen Münsterland",
     praegung: "nach Norden öffnet sich das Münsterland, und die Luft wird hier schon deutlich weniger von der Bebauung des Reviers erwärmt",
     zweitens: "auf den sandigen Platten versickert der Regen schnell, während die Lippeniederung im Süden feucht bleibt",
+  },
+  senden: {
+    land: "Bayern",
+    lage: "an der Iller südlich von Neu-Ulm",
+    praegung: "das Illertal leitet die Luft aus dem Allgäu nach Norden, und mit ihr kommen im Sommer die Gewitter aus den Bergen",
+    zweitens: "die Schotterflächen der Aue nehmen den Regen rasch auf, während die Niedermoore daneben das Wasser halten",
   },
   senftenberg: {
     land: "Brandenburg",
