@@ -48,7 +48,7 @@ import {
   frVilleFaits,
   estPageFrFr,
 } from "./fr-city-facts";
-import { FR_CITY_VIEWS, FR_CITY_GABARITS, frCityCopy, frCityFaq, frCityTitle, frGabarit } from "./fr-city-copy";
+import { FR_CITY_VIEWS, FR_CITY_GABARITS, frCityCopy, frCityFaq, frCityTitle, frGabarit, frViewTitle } from "./fr-city-copy";
 import { cityVerticalDescription } from "./city-vertical-meta";
 
 const CLES = Object.keys(FR_VILLES);
@@ -461,5 +461,46 @@ describe("fr-city-copy: erreicht die Tabelle echte Orte?", () => {
     // darf STEIGEN, und sie darf nicht fallen, ohne dass jemand nachsieht warum.
     expect(bestaetigt.length, `nur ${bestaetigt.length} von ${meine.length} Schluesseln bestaetigt`)
       .toBeGreaterThanOrEqual(155);
+  });
+});
+
+describe("fr-city-copy: der Titel der Luftguete-Ansicht", () => {
+  const LYON = { countryCode: "FR", name: "Lyon", slug: "lyon" };
+
+  it("ersetzt AQI durch den franzoesischen Index und nennt die Verschmutzung", () => {
+    const t = frViewTitle("air", "Lyon", "fr", LYON)!;
+    expect(t).toContain("Qualité de l'air");
+    expect(t).toContain("ATMO");
+    expect(t).toContain("pollution");
+    // « AQI » ist kein franzoesisches Wort fuer die Sache; der erste Treffer auf
+    // « qualité de l'air lyon » ist Atmo Auvergne-Rhône-Alpes, betitelt « Indice ATMO - Lyon ».
+    expect(t).not.toContain("AQI");
+    // Und « pollens » gehoert auf die Pollenseite, die ihren eigenen Titel hat - sonst
+    // bewerben sich zwei Seiten desselben Sites um dieselbe Anfrage.
+    expect(t).not.toContain("pollen");
+  });
+
+  it("gilt NUR fuer franzoesische Orte auf Franzoesisch", () => {
+    // Hier ist das Tor keine Kosmetik: ATMO ist ein FRANZOESISCHER Landesindex. Im Titel der
+    // franzoesischen Seite von Mailand oder Genf waere er schlicht falsch.
+    for (const lang of ["en", "de", "es", "it"]) expect(frViewTitle("air", "Lyon", lang, LYON)).toBeUndefined();
+    for (const cc of ["BE", "CH", "IT", "DE", "MA"]) {
+      expect(frViewTitle("air", "Milan", "fr", { countryCode: cc, name: "Milan", slug: "milan" })).toBeUndefined();
+    }
+  });
+
+  it("zieht den Ortsnamen durch die franzoesische Bindung", () => {
+    // ps() tut das fuer Franzoesisch, also muss die Umgehung es auch tun.
+    const t = frViewTitle("air", "Avignon", "fr", { countryCode: "FR", name: "Avignon", slug: "avignon" })!;
+    expect(t).toContain("Avignon");
+    expect(t).not.toContain("de Avignon");
+  });
+
+  it("bleibt kurz genug fuer den Deckel", () => {
+    for (const [nom, p] of Object.entries(FR_VILLES)) {
+      void p;
+      const t = frViewTitle("air", nom.split("/")[1], "fr", { countryCode: nom.split("/")[0].toUpperCase(), name: "x", slug: nom.split("/")[1] })!;
+      expect(t.length, `${nom}: ${t.length} Zeichen`).toBeLessThan(110);
+    }
   });
 });

@@ -453,6 +453,58 @@ export function frCityFaq(
   return faq;
 }
 
+/** Les vues dont le titre français a un défaut MESURÉ. Volontairement courte : les autres
+ *  titres français ont été relus le 06.10.2026 contre la SERP et sont justes — « Indice UV
+ *  à {city} », « Radar de pluie {city} », « Climat de {city} — moyennes mensuelles, records
+ *  et tendances », « {city} — pollens, graminées, bouleau et ambroisie » emploient tous le
+ *  mot que la recherche française emploie. On ne touche que ce qui est faux. */
+//
+// ── NEUF VUES SONT RETIRÉES, ET IL FAUT LE SAVOIR AVANT D'OPTIMISER ──────────────────────
+// lib/seo/retired-views.ts met hors index ET hors sitemap : windenergy, soaring, confidence,
+// air-history, mountain, outdoor, faq, history, longrange. Sept d'entre elles font partie des
+// dix-neuf vues pour lesquelles ce module écrit un paragraphe — celui-ci s'affiche toujours
+// pour qui ouvre la page, mais la page n'est plus proposée à la recherche. Un titre optimisé
+// y serait du travail perdu, et c'est pour cela que la liste ci-dessous ne contient que `air`
+// alors que l'historique avait lui aussi un défaut mesuré.
+export type FrViewTitreVue = "air";
+
+const VUE_TITRES: Record<FrViewTitreVue, string> = {
+  // « AQI » N'EST PAS UN MOT FRANÇAIS POUR CELA. Mesuré le 06.10.2026 sur « qualité de l'air
+  // lyon » : le premier résultat est Atmo Auvergne-Rhône-Alpes, titré « Indice ATMO - Lyon ».
+  // La France lit sa qualité de l'air sur l'indice ATMO, et les recherches associées ajoutent
+  // « pollution » (« Pollution Lyon par arrondissement », « Pollution Lyon aujourd'hui
+  // Crit'Air »). Le titre commun disait « AQI, PM2.5 et pollens ».
+  //
+  // « pollens » tombe aussi, et pas par manque de place : la vue /pollen a sa propre page et
+  // son propre titre, où bouleau, graminées et ambroisie sont déjà nommés. Les garder ici
+  // faisait concourir deux pages du site sur la même requête.
+  air: "Qualité de l'air à {city} — pollution, indice ATMO et particules fines",
+};
+
+/**
+ * Le titre d'une vue secondaire pour une commune française, en français — ou undefined.
+ *
+ * MÊME PORTE que frCityTitle, et ici elle n'est pas cosmétique mais nécessaire : l'indice ATMO
+ * est un indice NATIONAL FRANÇAIS. Le porter dans le titre de la page française de Milan ou de
+ * Genève serait une erreur de fait, pas une maladresse de style.
+ *
+ * L'appelant passe le résultat tel quel à son clamp habituel ; rien n'est coupé ici. Le nom est
+ * inséré par frInterpolate, comme le fait ps() pour le français, afin que « Historique météo de
+ * {city} » sorte « Historique météo d'Avignon » et non « de Avignon ».
+ */
+export function frViewTitle(
+  view: FrViewTitreVue,
+  label: string,
+  lang: string,
+  place: FrVilleRef,
+): string | undefined {
+  if (!estPageFrFr(lang, place.countryCode)) return undefined;
+  return frInterpolate(VUE_TITRES[view], { city: label }, false);
+}
+
+/** Pour le garde-fou : les gabarits bruts. */
+export const FR_VUE_TITRES: Readonly<Record<FrViewTitreVue, string>> = VUE_TITRES;
+
 /** Les vues qui ont un gabarit — pour le garde-fou et pour un appelant qui veut savoir si
  *  l'accrochage vaut la peine. */
 export const FR_CITY_VIEWS = Object.keys(GABARITS) as FrCityView[];
