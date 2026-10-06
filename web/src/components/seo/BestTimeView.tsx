@@ -37,6 +37,7 @@ import { deCityCopy } from "@/lib/seo/de-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
+import { capitalCityCopy } from "@/lib/seo/capital-city-copy";
 import { CitySuggestions } from "@/components/seo/CitySuggestions";
 import { ShuffledDestinations } from "@/components/seo/ShuffledDestinations";
 import { monthName } from "@/lib/seo/month-name";
@@ -282,6 +283,12 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
   // this page (lib/seo/us-city-copy). Undefined everywhere else, and the
   // caller drops that, so at worst a paragraph is missing.
   const usContext = usCityCopy("besttime", lang, { name: p.name, countryCode: p.countryCode, slug: p.slug });
+  // English paragraph for the world's capitals and the curated world cities, on the English
+  // version of this page only (lib/seo/capital-city-copy). It speaks this view's own measured
+  // English product word and names the country, which Trends ranks as a primary query modifier
+  // ("portugal lisbon weather" at 100). Undefined everywhere else — including US places, which
+  // us-city-copy above already owns — and ViewProse drops that.
+  const capContext = capitalCityCopy("besttime", lang, { name: p.name, countryCode: p.countryCode, slug: p.slug });
   // Paragraphe français, uniquement pour les communes françaises sur la version
   // française de cette page (lib/seo/fr-city-copy). undefined partout ailleurs, et
   // l'appelant l'écarte, donc au pire il manque un paragraphe.
@@ -400,7 +407,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
         {/* The place's own evergreen paragraph (sun geometry, latitude, day length). It needs no
             climate brief at all and was being thrown away with it — the degraded page is where a
             paragraph of real, place-specific text is worth MOST, not least. */}
-        <ViewProse paragraphs={[sunContext, deContext, usContext, frContext, ptContext]} />
+        <ViewProse paragraphs={[sunContext, deContext, usContext, frContext, ptContext, capContext]} />
         <div className="flex flex-wrap gap-2">
           {climateHref && secondaryIndexable && (
             <Link href={climateHref} className="chip">{t("unavailableLink")}</Link>
@@ -802,7 +809,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
         <HolidayCompareStrip pool={holidayPool} initial={holidayInitial} lang={lang} />
       )}
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[sunContext, deContext, usContext, frContext, ptContext]} />
+      <ViewProse paragraphs={[sunContext, deContext, usContext, frContext, ptContext, capContext]} />
       <FaqList faqs={faqs} lang={lang} />
       {/* Single pre-footer ad (the mid-page unit above already covers this page); keeps ad
           density — and CLS/CWV headroom — sensible on an otherwise strong SEO page. */}

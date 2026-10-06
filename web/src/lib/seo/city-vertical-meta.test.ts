@@ -10,11 +10,12 @@
 // template is a combination that never ships, and it hides real bugs — a word-boundary clamp
 // lands harmlessly inside a spacey English tail, but a Japanese tail has no spaces at all.
 import { describe, it, expect } from "vitest";
-import { cityVerticalDescription, windowVariantDescription } from "./city-vertical-meta";
+import { cityVerticalDescription, windowVariantDescription, VIEW_CAP } from "./city-vertical-meta";
 import { cityVerticalContext, type ContextView } from "./city-vertical-context";
 import { ps } from "./i18n-seo-pages";
 import { TRANSLATION_LANGS, type PageLang } from "./i18n-seo";
 import { variantStrings } from "./forecast-variant";
+import { capitalCityCopy } from "./capital-city-copy";
 
 const LANGS = ["en", ...TRANSLATION_LANGS] as PageLang[];
 
@@ -88,11 +89,25 @@ describe("per-city vertical meta descriptions", () => {
     // Asserted against the LEAD, not against "does not start with the template": a template and
     // its paragraph often open on the same words — Vietnamese air quality begins "Chất lượng
     // không khí" in both — so "starts with the template" cannot tell the two apart.
+    //
+    // WHICH lead is the point. The composer now has four language layers in front of the
+    // latitude paragraph, and this test has to resolve the SAME precedence or it asserts a lead
+    // that never ships. For a long time it got away with the latitude one because all three
+    // earlier layers demand a language this test's `en` rows do not use; the capital layer
+    // demands English, so Berlin, Cairo and Singapore started leading with their own paragraph
+    // and 34 rows went red at once. The right answer is the precedence, not the old lead.
     const bad = rows()
       .filter((r) => {
         const [view, lang, name] = r.id.split("/");
         const place = PLACES.find((p) => p.name === name)!;
-        const lead = cityVerticalContext(view as ContextView, lang as PageLang, place);
+        // Through the composer's OWN map, not the raw view name: ContextView calls the radar
+        // page "rain" and the capital layer calls it "nowcast", so a test that skips the
+        // translation asserts the latitude lead on exactly the three rows that have another one.
+        const capView = VIEW_CAP[view as ContextView];
+        const cap = capView
+          ? capitalCityCopy(capView, lang as PageLang, { name: place.name, countryCode: place.countryCode })
+          : undefined;
+        const lead = cap ?? cityVerticalContext(view as ContextView, lang as PageLang, place);
         // No paragraph for this language yet → the plain template is the correct output.
         if (!lead) return false;
         return !r.out.startsWith(lead.slice(0, 12));

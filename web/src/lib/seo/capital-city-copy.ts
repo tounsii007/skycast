@@ -1,0 +1,509 @@
+// ENGLISH LAYER FOR THE WORLD'S CAPITALS — the view paragraph, the title and the FAQ.
+//
+// ── THE GATE, and why it is this narrow ───────────────────────────────────────────────────
+//
+// Everything here fires ONLY when the page language is English AND the place carries a row in
+// capital-city-facts AND the country is not the United States. No other language gets it and no
+// other place does. That is the brief, not caution: the English pages of the capitals are to get
+// better without anything moving for the 33 other languages or for the English pages of every
+// other city. Editing the shared strings (i18n-seo, city-vertical-context) would have done
+// exactly that — "Wetter Rom" would have moved with "Rome weather".
+//
+// The United States is excluded because us-city-copy already owns American places, Washington
+// included; two layers on one page would print two paragraphs about the same city. The five
+// language gates on the view paragraph — de, fr, us-en, this one, and the shared context — are
+// therefore pairwise disjoint by construction, and capital-city-copy.guard.test.ts asserts it.
+//
+// The table also carries a curated tier of NON-capital world cities (Porto, Rio de Janeiro,
+// Istanbul, Casablanca, Cape Town, São Paulo, Sydney, Barcelona, Milan, Munich, Dubai,
+// Marrakesh). They are here because the measurement below came back the same for them: the
+// search behaviour belongs to "a world city looked up in English", not to the constitutional
+// status of the place.
+//
+// ── WHAT WAS MEASURED, 06.10.2026 ─────────────────────────────────────────────────────────
+//
+// Google autocomplete for `<city> weather ` — the trailing space is what makes Google complete
+// the CONTINUATION instead of the city name — over all 221 capitals that carry a verified city
+// profile, plus Google Trends related queries for eleven of them and the live SERP for two:
+//
+//   Token        cities  median best rank  first in list
+//   forecast     196/221       3.0              48
+//   by month     183/221       2.0              91     <-- the finding
+//   today        180/221       3.0              50
+//   <month>      168/221        -                -
+//   now           90/221       7.0               0
+//   14 day        82/221       6.0               1
+//   tomorrow      72/221       6.0               0
+//   celsius       57/221       6.0               1
+//   radar         56/221       5.0               1
+//   30 day        53/221       6.0               0
+//   15 day        25/221       7.0               0
+//   10 day        23/221       8.0               1
+//   16 day         0/221        -                -     <-- what our title says
+//
+//   1. "BY MONTH" IS THE PHRASE THIS SEGMENT IS SEARCHED WITH. It is the FIRST continuation for
+//      91 of 221 capitals and present for 183 at a median best rank of 2 — ahead of "forecast"
+//      and "today" on every dimension that matters. The same probe over the per-view prefixes
+//      puts it first again: `<city> climate by month` (188/221), `<city> average temperature by
+//      month` (the top continuation by a wide margin), `<city> uv index by month` (113),
+//      `best time to visit <city> month by month` (222), `<city> weather history by month` (76).
+//      Nothing on any city view said "by month" in running text.
+//   2. THE MONTH IS THE MODIFIER. 168 of 221 autocomplete lists contain a month name, and
+//      Trends agrees in every capital sampled: for "cairo weather" six of the eight top related
+//      queries are "cairo weather <month>"; for "tunis weather" and "bangkok weather" the month
+//      queries are the entire list. Google's own "People also ask" asked for the hottest or
+//      coldest month on both SERPs read, and for "what is the best month to go to Cairo".
+//   3. THE COUNTRY IS A PRIMARY QUERY MODIFIER, exactly as the state is in the United States.
+//      Trends ranks "portugal lisbon weather" at 100 against "lisbon weather forecast" at 53,
+//      and "italy" at 100 for "rome weather" and "vietnam hanoi weather" at 100. On the SERP for
+//      "tunis weather" ALL TEN competing titles name the country: "Tunis, Tunis, Tunisia Weather
+//      Forecast" (AccuWeather), "Tunis (Tunisia) weather" (Met Office), "Tunis, Tunisia Hourly
+//      Weather Forecast" (Wunderground), "Weather for Tunis, Tunisia" (timeanddate). Ours named
+//      it nowhere.
+//   4. "16-DAY" HAS NO DEMAND HERE. Zero of 221 lists. It is the GERMAN horizon word ("wetter 16
+//      tage", and the German SERP titles read "16 Tage Trend"), which is why de-city-title keeps
+//      it there — and the shipped English title of every capital says "Today, Hourly & 16-Day
+//      Forecast". The international English horizon word is 14 days, then 30.
+//   5. CELSIUS, NOT FAHRENHEIT, by 57 lists to 7 — the mirror image of the American corpus, and
+//      a reminder that "English" here is not "American".
+//   6. WHAT RANKS is not the weather services. For "cairo weather by month" the first page is
+//      Weather Spark, Holiday Weather, AccuWeather's monthly page, then Intrepid Travel,
+//      timeanddate, U.S. News Travel, cairotourism.org, Agate Travel and Pure Nile Tours.
+//      Monthly climate content is the winnable ground; the live forecast is not, because
+//      Google's own panel sits above everything there.
+//
+// None of that means piling the words up — that stopped being a ranking factor twenty years ago
+// and reads like a machine. It means two things, and both are in the templates below:
+//
+//   A. EACH VIEW SPEAKS ITS OWN MEASURED ENGLISH PRODUCT WORD. The pollen page says "pollen
+//      count" (154 of the probe's continuations, against zero for the German "Pollenflug"
+//      calque), the air page "air quality today" and "air pollution", the nowcast page "rain
+//      radar" and "is it raining", the climate page "by month" and "year round", the history
+//      page "historical data" and "records", the best-time page "best time to visit" and "month
+//      by month". Until now every one of these carried the same latitude-derived paragraph from
+//      city-vertical-context, which contains none of those words and barely differs between two
+//      cities a thousand kilometres apart.
+//   B. THE PARAGRAPH NAMES THE COUNTRY, and where the station data allows it, a month.
+//
+// ── BUILD RULES ───────────────────────────────────────────────────────────────────────────
+//
+// Carried over from de-city-copy and us-city-copy, where each was learnt from a defect:
+//
+//   A. A PLACE CLAUSE THAT OPENS A SENTENCE IS CAPITALISED. `signature` and `second` are stored
+//      lower case, so a template that puts one after a full stop uses {Signature} / {Second}.
+//   B. NOTHING AFTER A PLACE CLAUSE MAY REFER BACK TO ITS CONTENT. Over 26 cities and 18 views
+//      no template can know what the clause said, so no "that", no "which is why", no "and
+//      precisely therefore" may hang off one.
+//   C. NO TEMPLATE REPEATS A NUMBER THE PAGE ALREADY PRINTS. The tiles carry the live values.
+//      The month names are the exception, and they are evergreen climate rather than a reading.
+//   D. A TEMPLATE THAT NEEDS A MONTH IS SKIPPED WHERE NO MONTH IS VERIFIED. Singapore, Mexico
+//      City and Rio de Janeiro have no coldest month that the next thirty years would not move,
+//      and that is a true statement about those places. `fill` returns undefined for a template
+//      whose placeholders cannot all be filled and the rotation moves on, rather than printing
+//      an empty slot. Both of the month fields are checked on EVERY path: a condition that one
+//      path tests and its neighbour does not is a sleeping crash, which is how a generator in
+//      the US campaign died at the first tropical place after thirty-six batches.
+import { localizedCity } from "@/lib/place-i18n";
+import { countryName as intlCountryName } from "./country";
+import { capitalCityFacts, type CapitalCityFacts } from "./capital-city-facts";
+import { stableHash } from "./stable-hash";
+import { titleWidth, TITLE_BODY_BUDGET } from "./title-clamp";
+import { slugify } from "@/lib/slug";
+
+/** The views a paragraph is written for — the same surface de-city-copy and us-city-copy cover,
+ *  so all three language gates sit on exactly the same set of pages. */
+export type CapitalCityView =
+  | "nowcast"
+  | "pollen"
+  | "air"
+  | "uv"
+  | "climate"
+  | "history"
+  | "longrange"
+  | "besttime"
+  | "heat"
+  | "fire"
+  | "mountain"
+  | "solar"
+  | "wind"
+  | "farming"
+  | "soaring"
+  | "confidence"
+  | "flood"
+  | "outdoor";
+
+/** What the caller has to know about the place — a subset of `City`. */
+export interface CapitalCityPlace {
+  countryCode: string;
+  name: string;
+  slug?: string;
+  /** A same-name twin in the same country shares the slug and must NEVER inherit the primary
+   *  city's text — the same rule the city profile applies. */
+  shadowed?: boolean;
+}
+
+/**
+ * The country name as an ENGLISH SEARCHER WRITES IT, where that differs from CLDR's.
+ *
+ * Four entries, each for a measured reason rather than a preference:
+ *
+ *   TR  CLDR says "Türkiye". Typing "turkiye weather" into Google returns "turkey weather" as
+ *       its own first suggestion — Google rewrites the one into the other, so the query form is
+ *       Turkey and a title that says Türkiye is spelling a word nobody typed.
+ *   CD  "Congo - Kinshasa" contains " - ", which is in title-clamp's SEPARATORS. The clamp cuts
+ *       the title at the first separator it finds, so this country name would amputate its own
+ *       title and leave "Kinshasa, Congo".
+ *   CG  "Congo - Brazzaville", the same mechanism.
+ *   MM  "Myanmar (Burma)" puts a parenthesis inside a title that already uses parentheses to
+ *       disambiguate same-name places, so one title would carry two unrelated brackets.
+ *
+ * Everything else comes from lib/seo/country, which is the spelling the whole URL layer is
+ * already built on. capital-city-copy.guard.test.ts re-scans the table for any country name
+ * that contains a SEPARATOR, so a CLDR update that introduces another one is visible.
+ */
+const SEARCH_COUNTRY: Record<string, string> = {
+  TR: "Turkey",
+  CD: "DR Congo",
+  CG: "Congo",
+  MM: "Myanmar",
+};
+
+/** The country name this layer uses in titles, body copy and FAQ answers. */
+export function capitalCountryName(cc: string): string {
+  return SEARCH_COUNTRY[cc.toUpperCase()] ?? intlCountryName(cc);
+}
+
+/** Placeholders: {name} {country} {setting} {signature} {Signature} {second} {Second}
+ *  {hottest} {coldest} {wettest} {driest}. */
+type Templates = readonly [string, string, string];
+
+const TEMPLATES: Record<CapitalCityView, Templates> = {
+  nowcast: [
+    "For the rain radar what matters about {name} is that it lies {setting}. {Signature}. Whether a shower crosses the centre or passes a few kilometres to one side is settled in the short term, which is what the next two hours of this map are for rather than any forecast for {country}.",
+    "{name} lies {setting}. {Second}. The radar answers the question people actually ask — is it raining there now, and is the band moving towards the city or away from it — which a daily outlook for {country} cannot.",
+    "Anyone opening the rain radar for {name} wants the next hour, not the week. The city lies {setting}. {Signature}. Worth watching alongside the direction of travel is which side of {country} a band has come in from, because that decides how much moisture it is still carrying.",
+  ],
+  pollen: [
+    "The pollen count in {name} follows the weather, and the weather follows a position {setting}. {Signature}. Tree pollen opens the season, grasses take over as the warmth builds, and the four-day outlook names the strongest allergen for each day rather than a single index for {country}.",
+    "{name} lies {setting}. {Second}. For hay fever the timing is the whole point: the pollen season moves with warmth and wind rather than with the calendar, so the start of the tree count shifts by weeks between one year and the next in this part of {country}.",
+    "When the pollen count climbs in {name} depends on how the spring runs. The city lies {setting}. {Signature}. A warm early spring pulls the tree season forward across {country}, a wet spell holds the grasses back, and neither is visible in an annual average.",
+  ],
+  air: [
+    "Air quality in {name} is less a fixed property of the place than a question of how well the air gets exchanged. The city lies {setting}. {Signature}. Fine particles run highest in calm settled weather and ground-level ozone peaks on hot clear afternoons, so the pollutant driving the index in {country} is not the same one in January as in July.",
+    "{name} lies {setting}. {Second}. The air quality index always names the pollutant currently behind it, which is why air pollution here can climb while the weather looks unchanged — and why one district of a city in {country} can read worse than another on the same day.",
+    "For air quality today in {name} the question is ventilation. The city lies {setting}. {Signature}. The last 24 hours show whether the reading is building or clearing, which a national figure for {country} cannot.",
+  ],
+  uv: [
+    "The UV index in {name} follows the sun's angle, and cloud has the last word. The city lies {setting}. {Signature}. Read month by month the pattern is plain: the strongest ultraviolet of the year in this part of {country} falls around midday in the high-sun months, whatever the temperature is doing.",
+    "{name} lies {setting}. {Second}. For sun protection the rule across {country} is that a high UV index needs no heat at all — a clear day in spring regularly delivers more ultraviolet than a hazy humid afternoon in high summer.",
+    "How strong the ultraviolet gets in {name} is settled by sun height and cloud together. The city lies {setting}. {Signature}. The hourly curve shows when the burn window opens, which in {country} is earlier in the day than most visitors expect.",
+  ],
+  climate: [
+    "The climate of {name} read by month is the average of many years, not a forecast. The city lies {setting}. {Signature}. The heat peaks in {hottest} and the cold in {coldest}, and the table below sets out month by month what that means for anyone planning around the weather in {country}.",
+    "{name} lies {setting}. {Second}. The monthly averages therefore look different here from elsewhere in {country}: temperature and rainfall month by month are in the climate table underneath, which is the yardstick today's conditions are measured against.",
+    "The weather in {name} year round is the sum of position and relief. The city lies {setting}. {Signature}. Read as climate rather than as forecast, the monthly figures are what tells a visitor to {country} which months are comfortable and which are not.",
+  ],
+  history: [
+    "The weather history of {name} is what actually happened, not what was expected. The city lies {setting}. {Signature}. A single day only means something against the long-run average for the same date, which is what the historical data below supplies for this part of {country}.",
+    "{name} lies {setting}. {Second}. Records for one date say less about the climate of {country} than the run of years around them, which is why the archive here reaches back decade by decade rather than season by season.",
+    "What the archive gives for {name} is the record this week can be judged against. The city lies {setting}. {Signature}. Read month by month across the years it also shows the direction of travel, which no single reading in {country} can.",
+  ],
+  longrange: [
+    "A long-range forecast for {name} is a tendency, not a day-by-day plan. The city lies {setting}. {Signature}. Beyond about ten days the useful question stops being the daily high and becomes whether the coming weeks run warmer, cooler, wetter or drier than normal for this part of {country}.",
+    "{name} lies {setting}. {Second}. A 30-day outlook anywhere in {country} is read as a departure from the average rather than as a forecast, and the spread between the model runs matters as much as the line drawn through them.",
+    "For the weeks ahead in {name} the signal sits in the pattern rather than the detail. The city lies {setting}. {Signature}. Climatology still sets the frame: the heat here peaks in {hottest} and the cold in {coldest}, and no outlook for {country} moves either.",
+  ],
+  besttime: [
+    "The best time to visit {name} is a question about months, and the answer starts with where the city is: {setting}. {Signature}. Taken month by month the shoulder seasons usually win in {country} — the heat of {hottest} and the cold of {coldest} are the two ends the calendar has to work around.",
+    "{name} lies {setting}. {Second}. Which months suit a trip to {country} depends on what the visit is for: the same month that is too hot for walking a city all day is the reliable one for dry skies, and the scores below weigh the two against each other.",
+    "Anyone asking when to go to {name} is really asking which month to book. The city lies {setting}. {Signature}. Month by month the comfortable window in this part of {country} is set less by the midday temperature than by how much of the day is usable, which is what these scores measure.",
+  ],
+  heat: [
+    "How hot {name} feels is not the same question as how hot it is. The city lies {setting}. {Signature}. Humidity and wind decide whether the air temperature understates or overstates the load on the body, and in {country} the hottest reading of the year in {hottest} is rarely the most uncomfortable hour.",
+    "{name} lies {setting}. {Second}. Heat stress builds over days rather than hours: a run of warm nights leaves a city in {country} with no chance to cool down, which is what turns an ordinary hot spell into a heatwave.",
+    "The heat index for {name} combines temperature with moisture. The city lies {setting}. {Signature}. For anyone outdoors in this part of {country} the practical measure is the shade temperature plus the humidity, which is what the hourly curve below carries.",
+  ],
+  fire: [
+    "Fire weather around {name} is a question of three things at once — how dry the fuel is, how low the humidity has fallen and how hard the wind is blowing. The city lies {setting}. {Signature}. In {country} a single hot day raises the risk far less than a dry spell followed by wind.",
+    "{name} lies {setting}. {Second}. Fire risk in {country} follows the dry season rather than the hottest month: vegetation that has had weeks without rain carries fire even on a mild afternoon.",
+    "What the fire weather index around {name} tracks is the state of the vegetation, not the forecast. The city lies {setting}. {Signature}. The driest stretch of the year in this part of {country} is when the readings climb, and wind is what turns a high reading into a bad day.",
+  ],
+  mountain: [
+    "The high ground near {name} has its own weather, and it is not the city's. The city lies {setting}. {Signature}. Temperature falls with height at a rate the valley reading never shows, so a comfortable afternoon in {country} can sit under freezing cloud a thousand metres up.",
+    "{name} lies {setting}. {Second}. On the slopes above a city in {country} wind and cloud base matter more than the daily high: the same front that brings rain to the streets brings snow to the ridges.",
+    "For the mountains near {name} the forecast is read by altitude band. The city lies {setting}. {Signature}. In {country} the freezing level moves hundreds of metres between one day and the next, which decides whether a route is wet or iced.",
+  ],
+  solar: [
+    "What a solar panel in {name} produces depends on sun angle, day length and cloud. The city lies {setting}. {Signature}. Across the year the yield in {country} follows the clear-sky months rather than the warm ones, because heat itself slightly reduces a panel's output.",
+    "{name} lies {setting}. {Second}. Read month by month, solar output in {country} is set by how many hours of usable sun a day carries, not by the temperature the thermometer reaches.",
+    "Solar yield in {name} is a question of irradiance, not warmth. The city lies {setting}. {Signature}. The brightest stretch of the year in this part of {country} is the one to plan around, and the hourly curve below shows where the day's peak sits.",
+  ],
+  wind: [
+    "The wind over {name} is shaped by what stands around it. The city lies {setting}. {Signature}. For anything wind-driven in {country} the direction matters as much as the speed, because the same strength from two quarters arrives as two different days.",
+    "{name} lies {setting}. {Second}. Wind in {country} runs in spells rather than evenly: a windy week and a calm one belong to the same month, which is why a monthly average says so little.",
+    "Wind energy around {name} follows the pressure pattern, not the season. The city lies {setting}. {Signature}. The windiest part of the year in this corner of {country} is usually the stormiest, and the gust column below is the one that decides whether work outdoors is possible.",
+  ],
+  farming: [
+    "For growing anything around {name} the weather question is soil, not air. The city lies {setting}. {Signature}. In {country} the balance between rain and evaporation across the season decides more than any single month's temperature.",
+    "{name} lies {setting}. {Second}. Farming weather in {country} is read as a water balance: what fell, what evaporated, and what is left in the root zone — which is why a wet month and a dry one can end in the same place.",
+    "The growing season around {name} is set by frost at one end and water at the other. The city lies {setting}. {Signature}. Across {country} the cold of {coldest} marks one boundary and the dry stretch of the year the other.",
+  ],
+  soaring: [
+    "Soaring near {name} depends on how the day builds. The city lies {setting}. {Signature}. In {country} the usable window opens when the ground has warmed enough to set thermals going and closes when the cloud base drops or the wind gets too strong.",
+    "{name} lies {setting}. {Second}. Thermal strength over {country} follows sunshine and lapse rate rather than the daily high, which is why a cool bright day can out-fly a warm hazy one.",
+    "What a soaring forecast for {name} is really showing is the depth of the convective layer. The city lies {setting}. {Signature}. Over this part of {country} the best days are the ones with strong heating and a high cloud base together.",
+  ],
+  confidence: [
+    "How much to trust a forecast for {name} varies by day, not by source. The city lies {setting}. {Signature}. Where the models in {country} agree, the outlook is worth planning on; where they diverge, the spread is the information.",
+    "{name} lies {setting}. {Second}. Forecast confidence in {country} is lowest where small-scale effects decide the outcome, which is exactly the situation a city's own setting creates.",
+    "Forecast confidence for {name} is a statement about the models, not about the weather. The city lies {setting}. {Signature}. Across {country} a settled pattern is predictable a week out while a showery one is uncertain by tomorrow afternoon.",
+  ],
+  flood: [
+    "River levels around {name} respond to rain that fell upstream, sometimes a day or two earlier and often far away. The city lies {setting}. {Signature}. In {country} the catchment decides the lag, which is why a dry day in a city can still be a rising one on its river.",
+    "{name} lies {setting}. {Second}. Flood risk in {country} is built from saturated ground plus fresh rain: the same storm that runs off harmlessly in a dry season fills a river at the end of a wet one.",
+    "What the river gauges near {name} show is the catchment, not the sky overhead. The city lies {setting}. {Signature}. The wet part of the year in this part of {country} is when the levels matter, and the trend over the last days matters more than any single reading.",
+  ],
+  outdoor: [
+    "Whether a day in {name} is a good one to be outside depends on more than the temperature. The city lies {setting}. {Signature}. Wind, humidity and the chance of rain decide the hours that are actually usable, which in {country} can differ sharply between the morning and the afternoon.",
+    "{name} lies {setting}. {Second}. For anything planned outdoors in {country} the practical question is which hours of the day work, not what the daily high will be.",
+    "Planning time outdoors in {name} is a question of windows. The city lies {setting}. {Signature}. Month by month the comfortable stretch in this part of {country} shifts across the day, earlier in the warm season and around midday in the cool one.",
+  ],
+};
+
+const upperFirst = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s);
+
+/** Fill one template. Returns `undefined` as soon as a placeholder has no value, which is how
+ *  a month-bearing template is skipped for a city whose station names no such month. */
+function fill(t: string, name: string, country: string, f: CapitalCityFacts): string | undefined {
+  const values: Record<string, string | undefined> = {
+    name,
+    country,
+    setting: f.setting,
+    signature: f.signature,
+    Signature: upperFirst(f.signature ?? ""),
+    second: f.second,
+    Second: upperFirst(f.second ?? ""),
+    hottest: f.hottest,
+    coldest: f.coldest,
+    wettest: f.wettest,
+    driest: f.driest,
+  };
+  let missing = false;
+  const out = t.replace(/\{(\w+)\}/g, (_, k: string) => {
+    const v = values[k];
+    if (v === undefined || v === "") {
+      missing = true;
+      return "";
+    }
+    return v;
+  });
+  return missing ? undefined : out;
+}
+
+/** Candidate keys for a place, most specific first — the DB canonical slug, then slugify(name)
+ *  for places that arrived without one (live-geocoded fallbacks). The same two-step the city
+ *  profile uses, so the two tables answer for the same set of URLs. */
+export function capitalKeys(place: CapitalCityPlace): string[] {
+  const cc = (place.countryCode || "").toLowerCase();
+  const keys: string[] = [];
+  if (place.slug) keys.push(`${cc}/${place.slug.toLowerCase()}`);
+  const bySlugify = `${cc}/${slugify(place.name)}`;
+  if (!keys.includes(bySlugify)) keys.push(bySlugify);
+  return keys;
+}
+
+/** The facts row for a place, or undefined — the gate every entry point here shares. */
+function lookup(lang: string, place: CapitalCityPlace): CapitalCityFacts | undefined {
+  if (lang !== "en") return undefined;
+  const cc = (place.countryCode || "").toUpperCase();
+  if (!cc) return undefined;
+  // us-city-copy owns American places, Washington included. Two layers would print twice.
+  if (cc === "US") return undefined;
+  if (place.shadowed) return undefined;
+  for (const key of capitalKeys(place)) {
+    const f = capitalCityFacts(key);
+    if (f) return f;
+  }
+  return undefined;
+}
+
+/**
+ * The English extra paragraph for a capital, or `undefined` everywhere else.
+ *
+ * The template is chosen from the slug AND the view, so one city opens differently on two views
+ * and two capitals usually differ on the same view. The rotation walks on from the hashed
+ * position, so a city whose first choice needs an unavailable month still gets a paragraph
+ * instead of none.
+ */
+export function capitalCityCopy(
+  view: CapitalCityView,
+  lang: string,
+  place: CapitalCityPlace,
+): string | undefined {
+  const f = lookup(lang, place);
+  if (!f) return undefined;
+  // No written prose yet for this city: the derived title and FAQ still apply, the paragraph
+  // does not. A batch adds the three clauses and this starts answering.
+  if (!f.setting || !f.signature || !f.second) return undefined;
+  const pool = TEMPLATES[view];
+  if (!pool) return undefined;
+  const name = localizedCity(place.name, "en", place.countryCode);
+  const country = capitalCountryName(f.cc);
+  const seed = (place.slug || slugify(place.name)).toLowerCase();
+  const start = stableHash(seed, view) % pool.length;
+  for (let i = 0; i < pool.length; i++) {
+    const out = fill(pool[(start + i) % pool.length], name, country, f);
+    if (out) return out;
+  }
+  return undefined;
+}
+
+/**
+ * The `<title>` for a capital's weather page in English, or `undefined` for every other page.
+ *
+ * WHY NOT THE SHARED TEMPLATE. `t.metaTitle` reads "<City> Weather — Today, Hourly & 16-Day
+ * Forecast". Two things about it are wrong for this segment, and both were measured:
+ *
+ *   * IT NEVER NAMES THE COUNTRY, while all ten competing titles on the "tunis weather" SERP do,
+ *     and Trends puts "portugal lisbon weather" at 100 against "lisbon weather forecast" at 53.
+ *   * "16-DAY" HAS ZERO DEMAND — not one of 221 capitals' autocomplete lists contains it. The
+ *     international English horizon word is 14 days (82 of 221), then 30 (53). Naming fourteen
+ *     days understates a page that serves sixteen; it does not misstate it, and no English query
+ *     asks for the longer number.
+ *
+ * FIVE RUNGS, and they exist because of what `clampTitle` does rather than as decoration: the
+ * clamp cuts at the FIRST separator, so handing it a 54-character title does not shorten the
+ * tail — it removes the tail entirely and leaves "Antananarivo, Madagascar Weather". So this
+ * picks the richest form that FITS. The shortest rung still carries city, country and one intent
+ * word, which is the floor the guard asserts.
+ *
+ * "by month" rides in the second rung rather than the first because the first rung's two intent
+ * words answer the two biggest continuations ("forecast" 196/221, "today" 180/221) while the
+ * /climate page's own title is where "by month" belongs as a head term. Where the city and
+ * country are short enough for three intent words, it is there too.
+ */
+export function capitalCityTitle(
+  cityLoc: string,
+  lang: string,
+  place: CapitalCityPlace,
+): string | undefined {
+  const f = lookup(lang, place);
+  if (!f) return undefined;
+  const country = capitalCountryName(f.cc);
+  const head = `${cityLoc}, ${country} Weather`;
+  const forms = [
+    `${head} — Today, 14-Day & By Month`,
+    `${head} — Today & 14-Day Forecast`,
+    `${head} — 14-Day Forecast`,
+    `${head} — Today & 14-Day`,
+    `${head} — 14-Day`,
+    // The sixth rung exists for six places whose COUNTRY NAME alone runs past the budget:
+    // "Cockburn Town, Turks & Caicos Islands Weather — 14-Day" is 54 units against 49. Where
+    // something has to go, the horizon word goes and the country stays — the country is the
+    // measured query modifier (Trends puts "portugal lisbon weather" at 100 and every competing
+    // SERP title carries it), while the horizon word is a tail term the page serves either way.
+    head,
+  ];
+  return forms.find((t) => titleWidth(t) <= TITLE_BODY_BUDGET) ?? forms[forms.length - 1];
+}
+
+/**
+ * The evergreen questions Google's own "People also ask" raises for a capital, answered — or an
+ * empty list for every other page.
+ *
+ * WHY THESE AND NO MORE. On both SERPs read on 06.10.2026 Google asked for a month: "Which is
+ * the coldest month in Cairo?", "What is Egypt's hottest month?", "What is the best month to go
+ * to Cairo?" on one, "What is the hottest month in Tunis?", "What is the best month to go to
+ * Tunisia?" on the other. The generated city FAQ answers only live questions — what it is doing
+ * now, whether it will rain today — so the question Google actually asks had no answer on the
+ * page at all.
+ *
+ * Each answer leads with the month, because that is the answer, and the wording follows the
+ * STATISTIC the month was read off: `stat: "extremes"` means the average daily maximum and the
+ * average overnight minimum, `stat: "mean"` means the average monthly temperature. Calling one
+ * the other would be a false claim dressed as a precise one.
+ *
+ * The best-month question is deliberately NOT derived. It is the dry season in Cairo and the
+ * shoulder season in Rome, so a mechanical rule from the two temperature months would be wrong
+ * in the tropics — where, as it happens, there is often no hottest month to rule from. It is
+ * answered only where the city carries written prose, and then from the city's own clause.
+ */
+export function capitalCityFaq(
+  lang: string,
+  place: CapitalCityPlace,
+  cityLoc?: string,
+): Array<{ q: string; a: string }> {
+  const f = lookup(lang, place);
+  if (!f) return [];
+  const name = cityLoc ?? localizedCity(place.name, "en", place.countryCode);
+  const country = capitalCountryName(f.cc);
+  const pair = (m: string) => m.includes(" and ");
+  const out: Array<{ q: string; a: string }> = [];
+  const mean = f.stat === "mean";
+  if (f.hottest) {
+    const what = mean
+      ? `the highest average monthly temperature of the year`
+      : `the highest average daily maximum of the year`;
+    out.push({
+      q: `What is the hottest month in ${name}?`,
+      a: `${f.hottest} — on the nearest station's long-run normals ${pair(f.hottest) ? "those two months share" : "that month carries"} ${what} in ${name}, ${country}.${f.setting ? ` The city lies ${f.setting}.` : ""}`,
+    });
+  }
+  if (f.coldest) {
+    const what = mean
+      ? `the lowest average monthly temperature`
+      : `the lowest average overnight minimum`;
+    out.push({
+      q: `What is the coldest month in ${name}?`,
+      // The GEOGRAPHY rather than a weather clause, because no clause in this table knows which
+      // question it is standing under: in the US corpus the coldest-month answer for Phoenix
+      // ended on the summer monsoon. The setting fits whichever month is being asked about.
+      a: `${f.coldest} — on the same normals ${pair(f.coldest) ? "those two months have" : "that month has"} ${what} in ${name}, ${country}.${f.setting ? ` The city lies ${f.setting}.` : ""}`,
+    });
+  }
+  if (f.wettest || f.driest) {
+    // EITHER MONTH ALONE IS ENOUGH, and both one-sided cases are the data rather than an
+    // oversight. Both months come out of the same reading with the same tolerance band, but a
+    // monsoon climate has one unmistakable maximum and six months that are equally dry — a
+    // wettest month and no driest one — while Munich is the mirror image: a clear February
+    // minimum under a summer maximum spread across three months that the band cannot separate.
+    // Requiring the pair cost 62 capitals an answer on one side and Munich one on the other.
+    const tail = f.second
+      ? `${upperFirst(f.second)}.`
+      : "The ranking of months is read as climate rather than as a forecast for any one year.";
+    const q = f.wettest
+      ? `Which month is the wettest in ${name}?`
+      : `Which month is the driest in ${name}?`;
+    const wet = f.wettest
+      ? `${f.wettest} ${pair(f.wettest) ? "are the wettest months" : "is the wettest month"}`
+      : "";
+    const dry = f.driest
+      ? `${f.driest} ${pair(f.driest) ? "are the driest" : "is the driest"}`
+      : "";
+    const both = f.wettest && f.driest ? `${wet} and ${f.driest} ${pair(f.driest) ? "the driest" : "the driest"}` : wet || dry;
+    out.push({
+      q,
+      a: `${both}, measured on the long-run monthly totals for ${name}, ${country}. ${tail}`,
+    });
+  }
+  if (f.setting && f.signature) {
+    out.push({
+      q: `What is the best time to visit ${name}?`,
+      // Answered from the city's own two clauses plus the months it actually has, never from a
+      // rule over the temperature months: the comfortable window is the dry season in one
+      // capital and the shoulder season in the next.
+      a: `It depends on what the trip is for, and the months to plan around are set by where the city is: ${f.setting}. ${upperFirst(f.signature)}.${f.hottest ? ` The heat peaks in ${f.hottest}${f.coldest ? ` and the cold in ${f.coldest}` : ""}, so the months either side of ${pair(f.hottest) ? "those" : "that"} are usually the comfortable ones in ${country}.` : ""}`,
+    });
+  }
+  return out;
+}
+
+/** The views a template exists for — for the guard and for callers deciding whether to wire in. */
+export const CAPITAL_CITY_VIEWS = Object.keys(TEMPLATES) as CapitalCityView[];
+
+/** Raw templates, for the guard only: it checks placeholders and product words without having
+ *  to infer them from rendered paragraphs. */
+export const CAPITAL_CITY_TEMPLATES: Readonly<Record<CapitalCityView, Templates>> = TEMPLATES;
+
+/** The search-facing country overrides, for the guard. */
+export const CAPITAL_SEARCH_COUNTRY: Readonly<Record<string, string>> = SEARCH_COUNTRY;

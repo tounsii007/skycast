@@ -26,6 +26,7 @@ import { hasForecastData } from "@/lib/seo/data-quality";
 import { windowVariantDescription } from "@/lib/seo/city-vertical-meta";
 import { cityDescOverride } from "@/lib/seo/city-desc-overrides";
 import { usCityTitle } from "@/lib/seo/us-city-copy";
+import { capitalCityTitle } from "@/lib/seo/capital-city-copy";
 import { composeMetaDesc, fitMetaDesc } from "@/lib/seo/meta-description";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 
@@ -113,7 +114,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // the ten-day horizon Americans actually search for instead of the sixteen-day one that
     // belongs to the German market. Undefined everywhere else, so nothing changes outside the
     // United States. See lib/seo/us-city-copy (usCityTitle).
-    const title = clampTitle(usCityTitle(r.city.name, "en", r.city) ?? t.metaTitle(label));
+    // Capitals and world cities outside the United States get a third branch, for the same
+    // reason as the US one and from the same kind of measurement: their English title names no
+    // country, while every competing SERP title does, and it advertises a "16-Day" horizon that
+    // not one of 221 capitals' autocomplete lists contains. See lib/seo/capital-city-copy
+    // (capitalCityTitle). Undefined everywhere else, including the US, which usCityTitle owns.
+    const title = clampTitle(usCityTitle(r.city.name, "en", r.city) ?? capitalCityTitle(r.city.name, "en", r.city) ?? t.metaTitle(label));
     // Lead with the hand-written profile where one exists (capitals, metropolises, holiday
     // destinations); composeMetaDesc cuts it at a clause boundary and keeps the intent template.
     const description = composeMetaDesc(cityDescOverride(r.city, "en", r.city.name), t.metaDesc(r.city.name, country));

@@ -44,6 +44,7 @@ import { showLessLabel } from "@/lib/disclosure-labels";
 import { cityClimateIntro } from "@/lib/seo/city-climate-intro";
 import { cityDescOverride, cityProfileHeading } from "@/lib/seo/city-desc-overrides";
 import { usCityFaq } from "@/lib/seo/us-city-copy";
+import { capitalCityFaq } from "@/lib/seo/capital-city-copy";
 import { frCityCopy, frCityFaq } from "@/lib/seo/fr-city-copy";
 import { ptCityCopy, ptCityFaq } from "@/lib/seo/pt-city-copy";
 import { deCityCopy, deCityProfile } from "@/lib/seo/de-city-copy";
@@ -688,6 +689,14 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // other market's FAQ changes. They go BEFORE the source question, which belongs last.
   // See lib/seo/us-city-copy (usCityFaq).
   faqs.push(...usCityFaq(lang, city, cityLoc));
+  // And the same questions for the world's capitals and the curated world cities outside the
+  // United States, where Google asks them just as insistently: on the SERPs read on 06.10.2026
+  // it surfaced "Which is the coldest month in Cairo?", "What is Egypt's hottest month?" and
+  // "What is the best month to go to Cairo?" — none of which the generated FAQ could answer,
+  // because it only answers live questions. Up to four entries, each present only where the
+  // station data or the written prose can actually answer it; an empty list everywhere else.
+  // See lib/seo/capital-city-copy (capitalCityFaq).
+  faqs.push(...capitalCityFaq(lang, city, cityLoc));
   // Et les deux que le « Autres questions » de Google pose pour les communes françaises : le
   // type de climat (typologie Météo-France) et le vent régional nommé. Liste vide pour toute
   // autre langue et tout autre pays, donc aucune autre FAQ ne change.

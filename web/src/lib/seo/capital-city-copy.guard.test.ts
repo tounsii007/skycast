@@ -1,0 +1,456 @@
+// Guards for the English capital-city layer (lib/seo/capital-city-copy + -facts).
+//
+// What each block is actually protecting against is named in its own comment — a guard whose
+// reason is not written down is a guard the next change deletes.
+import { describe, it, expect } from "vitest";
+import {
+  CAPITAL_CITY_VIEWS,
+  CAPITAL_CITY_TEMPLATES,
+  CAPITAL_SEARCH_COUNTRY,
+  capitalCityCopy,
+  capitalCityTitle,
+  capitalCityFaq,
+  capitalCountryName,
+  type CapitalCityView,
+} from "./capital-city-copy";
+import {
+  capitalCityFacts,
+  CAPITAL_CITY_KEYS,
+  CAPITAL_CITY_WRITTEN_KEYS,
+} from "./capital-city-facts";
+import { SEPARATORS, titleWidth, TITLE_BODY_BUDGET } from "./title-clamp";
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+
+/** A place built from a table key, as the callers pass one in. */
+function placeOf(key: string, name?: string) {
+  const [cc, slug] = key.split("/");
+  return {
+    countryCode: cc.toUpperCase(),
+    slug,
+    name: name ?? slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()),
+  };
+}
+
+/**
+ * A geographic FEATURE named after the city is not the city name.
+ *
+ * The rule the prose follows is that no field may carry the bare city name, because the caller
+ * interpolates the localized one — a name written into the table would survive into the Japanese
+ * page of a European capital. But "at the head of Tokyo Bay" and "between the Gulf of Tunis and
+ * the hills behind it" name a bay and a gulf, and those are proper nouns in their own right that
+ * stay in English on every page. So the named features come out before the check, and only a
+ * loose remaining mention of the city counts.
+ */
+const FEATURE = "Bay|Gulf|Strait|Sea|Lake|River|Plain|Basin|Delta|Valley|Island|Islands|Sound|Harbour|Harbor|Canal|Peninsula|Estuary|Bight|Lagoon";
+function withoutNamedFeatures(text: string, city: string): string {
+  const c = city.replace(/[^a-z0-9 ]/gi, " ").trim();
+  return text
+    .toLowerCase()
+    .replace(new RegExp(`(?:${FEATURE})\\s+of\\s+${c}`, "gi"), " ")
+    .replace(new RegExp(`${c}\\s+(?:${FEATURE})`, "gi"), " ");
+}
+
+const KNOWN_PLACEHOLDERS = new Set([
+  "name", "country", "setting", "signature", "Signature", "second", "Second",
+  "hottest", "coldest", "wettest", "driest",
+]);
+
+describe("templates", () => {
+  it("covers all eighteen views with three variants each", () => {
+    expect(CAPITAL_CITY_VIEWS).toHaveLength(18);
+    for (const v of CAPITAL_CITY_VIEWS) expect(CAPITAL_CITY_TEMPLATES[v]).toHaveLength(3);
+  });
+
+  it("uses no placeholder the filler cannot fill", () => {
+    // A typo in a placeholder name does not throw — `fill` just reports the value missing and
+    // the whole template is skipped, silently, for every city. So the names are checked here.
+    const bad: string[] = [];
+    for (const v of CAPITAL_CITY_VIEWS) {
+      for (const t of CAPITAL_CITY_TEMPLATES[v]) {
+        for (const m of t.matchAll(/\{(\w+)\}/g)) {
+          if (!KNOWN_PLACEHOLDERS.has(m[1])) bad.push(`${v}: {${m[1]}}`);
+        }
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+
+  it("names the country in every variant", () => {
+    // The measured reason this layer exists: all ten competing titles on the "tunis weather"
+    // SERP name the country and Trends ranks "portugal lisbon weather" at 100. A variant that
+    // drops it is a variant that reverts the finding.
+    for (const v of CAPITAL_CITY_VIEWS) {
+      for (const [i, t] of CAPITAL_CITY_TEMPLATES[v].entries()) {
+        expect(t, `${v}[${i}]`).toContain("{country}");
+      }
+    }
+  });
+
+  it("speaks each view's own measured English product word", () => {
+    // Before this layer every one of these pages carried the same latitude-derived paragraph,
+    // which contains none of these words. The pairs are the continuations the autocomplete
+    // probe actually returned for `<city> <product> ` over 221 capitals.
+    const WORDS: Partial<Record<CapitalCityView, string[]>> = {
+      nowcast: ["rain radar", "raining", "radar"],
+      pollen: ["pollen count"],
+      air: ["air quality", "air pollution"],
+      uv: ["uv index", "ultraviolet"],
+      climate: ["by month", "year round"],
+      history: ["historical data", "weather history", "archive"],
+      besttime: ["best time to visit", "month by month", "which month"],
+      longrange: ["30-day", "long-range", "weeks ahead"],
+      heat: ["heat index", "how hot"],
+    };
+    for (const [view, words] of Object.entries(WORDS)) {
+      const pool = CAPITAL_CITY_TEMPLATES[view as CapitalCityView].join(" ").toLowerCase();
+      for (const w of words!) expect(pool, `${view} is missing "${w}"`).toContain(w);
+    }
+  });
+
+  it("never claims the place is a capital", () => {
+    // The table carries twelve world cities that are NOT capitals — Porto, Rio de Janeiro,
+    // Istanbul, Barcelona, Milan, Munich, Dubai, Casablanca, Marrakesh, Cape Town, São Paulo,
+    // Sydney — because the measured search behaviour is identical for them. Two templates
+    // shipped "one district of a capital in {country}" and said it over Porto before this
+    // guard existed. The file name says capital; no sentence a reader sees may.
+    for (const v of CAPITAL_CITY_VIEWS) {
+      for (const [i, t] of CAPITAL_CITY_TEMPLATES[v].entries()) {
+        expect(t.toLowerCase(), `${v}[${i}]`).not.toMatch(/\b(a|the|this) capital\b/);
+        expect(t.toLowerCase(), `${v}[${i}]`).not.toContain("capital city");
+      }
+    }
+  });
+
+  it("never says 16-day anywhere in this layer", () => {
+    // Zero of 221 capitals' autocomplete lists contain it; it is the German horizon word. The
+    // whole point of the title here is that it stopped saying it.
+    const all = CAPITAL_CITY_VIEWS.map((v) => CAPITAL_CITY_TEMPLATES[v].join(" ")).join(" ");
+    expect(all.toLowerCase()).not.toContain("16-day");
+    expect(all.toLowerCase()).not.toContain("16 day");
+  });
+});
+
+describe("the gate", () => {
+  const key = CAPITAL_CITY_WRITTEN_KEYS[0];
+
+  it("fires for English and for nothing else", () => {
+    expect(capitalCityCopy("climate", "en", placeOf(key))).toBeTruthy();
+    for (const lang of ["de", "fr", "es", "ja", "ar"]) {
+      expect(capitalCityCopy("climate", lang, placeOf(key))).toBeUndefined();
+      expect(capitalCityTitle("X", lang, placeOf(key))).toBeUndefined();
+      expect(capitalCityFaq(lang, placeOf(key))).toEqual([]);
+    }
+  });
+
+  it("never fires for a US place, because us-city-copy already owns those", () => {
+    // Washington is a capital and would otherwise collect two paragraphs about itself.
+    const dc = { countryCode: "US", slug: "washington", name: "Washington" };
+    expect(capitalCityCopy("climate", "en", dc)).toBeUndefined();
+    expect(capitalCityTitle("Washington", "en", dc)).toBeUndefined();
+    expect(capitalCityFaq("en", dc)).toEqual([]);
+  });
+
+  it("never fires for a shadowed same-name twin", () => {
+    expect(capitalCityCopy("climate", "en", { ...placeOf(key), shadowed: true })).toBeUndefined();
+    expect(capitalCityFaq("en", { ...placeOf(key), shadowed: true })).toEqual([]);
+  });
+
+  it("returns undefined for a place the table does not carry", () => {
+    const nowhere = { countryCode: "DE", slug: "kleinkleckersdorf", name: "Kleinkleckersdorf" };
+    expect(capitalCityCopy("climate", "en", nowhere)).toBeUndefined();
+    expect(capitalCityTitle("Kleinkleckersdorf", "en", nowhere)).toBeUndefined();
+  });
+});
+
+describe("the written prose", () => {
+  it("keeps the form the templates depend on", () => {
+    // Each of these three was a shipped defect in a sibling table: a capitalised clause mid
+    // sentence, a trailing stop that produced "..", and a baked-in city name that survived into
+    // the Japanese page of a US city.
+    const problems: string[] = [];
+    for (const key of CAPITAL_CITY_WRITTEN_KEYS) {
+      const f = capitalCityFacts(key)!;
+      const city = key.split("/")[1].replace(/-/g, " ");
+      for (const [field, v] of [["setting", f.setting], ["signature", f.signature], ["second", f.second]] as const) {
+        if (!v) { problems.push(`${key}.${field} missing`); continue; }
+        if (/^[A-Z]/.test(v)) problems.push(`${key}.${field} starts upper case`);
+        if (/[.!?]$/.test(v)) problems.push(`${key}.${field} ends with a stop`);
+        if (withoutNamedFeatures(v, city).includes(city)) {
+          problems.push(`${key}.${field} contains the city name`);
+        }
+        if (/\s{2,}/.test(v)) problems.push(`${key}.${field} has a double space`);
+      }
+      if (f.setting && f.signature && f.setting === f.signature) problems.push(`${key} setting equals signature`);
+      if (f.signature && f.second && f.signature === f.second) problems.push(`${key} signature equals second`);
+    }
+    expect(problems).toEqual([]);
+  });
+
+  it("gives no two cities the same opening", () => {
+    // Over a pool this size a repeated `setting` is what turns a quality tier into a doorway
+    // pattern — the same rule city-desc-overrides enforces on its own English.
+    const seen = new Map<string, string>();
+    const dupes: string[] = [];
+    for (const key of CAPITAL_CITY_WRITTEN_KEYS) {
+      const s = capitalCityFacts(key)!.setting!;
+      const head = s.split(/[,;]/)[0].trim().toLowerCase();
+      const prev = seen.get(head);
+      if (prev) dupes.push(`${prev} / ${key}: "${head}"`);
+      else seen.set(head, key);
+    }
+    expect(dupes).toEqual([]);
+  });
+
+  it("renders a paragraph on every view for every written city", () => {
+    const missing: string[] = [];
+    for (const key of CAPITAL_CITY_WRITTEN_KEYS) {
+      for (const v of CAPITAL_CITY_VIEWS) {
+        const p = capitalCityCopy(v, "en", placeOf(key));
+        if (!p) missing.push(`${key}/${v}`);
+        else if (p.includes("{") || p.includes("undefined") || /\s{2,}/.test(p)) {
+          missing.push(`${key}/${v}: malformed`);
+        }
+      }
+    }
+    expect(missing).toEqual([]);
+  });
+
+  it("opens the same city differently on two views", () => {
+    // The template is drawn from slug AND view precisely so that a reader moving from the rain
+    // radar to the pollen page does not meet the same sentence twice.
+    const same: string[] = [];
+    for (const key of CAPITAL_CITY_WRITTEN_KEYS) {
+      const seen = new Set<string>();
+      let repeats = 0;
+      for (const v of CAPITAL_CITY_VIEWS) {
+        const p = capitalCityCopy(v, "en", placeOf(key))!;
+        const head = p.slice(0, 40);
+        if (seen.has(head)) repeats++;
+        seen.add(head);
+      }
+      // Eighteen views over three templates must repeat; what must not happen is a city that
+      // uses only ONE of the three.
+      if (seen.size < 3) same.push(`${key}: ${seen.size} distinct openings over 18 views (${repeats} repeats)`);
+    }
+    expect(same).toEqual([]);
+  });
+});
+
+describe("the title", () => {
+  it("fits the body budget for every place in the table", () => {
+    // clampTitle cuts at the FIRST separator, so a title one unit over budget does not lose a
+    // word — it loses its whole intent tail. The rungs exist to hand the clamp nothing to cut.
+    const over: string[] = [];
+    for (const key of CAPITAL_CITY_KEYS) {
+      const place = placeOf(key);
+      const t = capitalCityTitle(place.name, "en", place)!;
+      if (titleWidth(t) > TITLE_BODY_BUDGET) over.push(`${t} (${titleWidth(t)})`);
+    }
+    expect(over).toEqual([]);
+  });
+
+  it("keeps city, country and a horizon word on every rung", () => {
+    const thin: string[] = [];
+    for (const key of CAPITAL_CITY_KEYS) {
+      const place = placeOf(key);
+      const t = capitalCityTitle(place.name, "en", place)!;
+      const country = capitalCountryName(place.countryCode);
+      if (!t.includes(place.name)) thin.push(`${key}: no city`);
+      if (!t.includes(country)) thin.push(`${key}: no country`);
+      if (!/Weather/.test(t)) thin.push(`${key}: no intent word — ${t}`);
+      // The horizon word may be absent only on the last rung, i.e. only where city + country +
+      // "Weather" already fills the budget on its own. Anywhere else its absence means a rung
+      // was dropped by accident.
+      if (!/14-Day/.test(t) && titleWidth(`${t} — 14-Day`) <= TITLE_BODY_BUDGET) {
+        thin.push(`${key}: horizon word dropped although it fits — ${t}`);
+      }
+    }
+    expect(thin).toEqual([]);
+  });
+
+  it("drops the horizon word for only a handful of places", () => {
+    // Six long country names ("Turks & Caicos Islands", "St. Vincent & Grenadines") push the
+    // shortest rung past the budget. That is a handful by design; a jump here means the budget,
+    // the rungs or the country table moved.
+    const bare = CAPITAL_CITY_KEYS.filter((key) => {
+      const place = placeOf(key);
+      return !/14-Day/.test(capitalCityTitle(place.name, "en", place)!);
+    });
+    expect(bare.length, bare.join(" ")).toBeLessThanOrEqual(10);
+  });
+
+  it("uses no country name that contains a title separator", () => {
+    // "Congo - Kinshasa" carries " - ", which IS in SEPARATORS: the clamp would cut the title
+    // inside the country name and leave "Kinshasa, Congo". The override table exists for this,
+    // and a CLDR update that introduces another such name has to be visible here.
+    const bad: string[] = [];
+    for (const key of CAPITAL_CITY_KEYS) {
+      const cc = key.split("/")[0].toUpperCase();
+      const n = capitalCountryName(cc);
+      for (const s of SEPARATORS) if (n.includes(s)) bad.push(`${cc}=${n} contains "${s}"`);
+    }
+    expect(bad).toEqual([]);
+  });
+
+  it("spells Turkey the way the query does", () => {
+    // Typing "turkiye weather" returns "turkey weather" as Google's own first suggestion.
+    expect(capitalCountryName("TR")).toBe("Turkey");
+    expect(CAPITAL_SEARCH_COUNTRY.TR).toBe("Turkey");
+  });
+});
+
+describe("the FAQ", () => {
+  it("asks only what it can answer, and never prints a hole", () => {
+    const bad: string[] = [];
+    for (const key of CAPITAL_CITY_KEYS) {
+      const f = capitalCityFacts(key)!;
+      const place = placeOf(key);
+      const faq = capitalCityFaq("en", place);
+      const qs = faq.map((x) => x.q);
+      expect(new Set(qs).size, `${key}: duplicate question`).toBe(qs.length);
+      for (const { q, a } of faq) {
+        if (/undefined|\{|\s{2,}|\s\./.test(a)) bad.push(`${key}: "${a}"`);
+        if (!/[.!?]$/.test(a.trim())) bad.push(`${key}: answer has no final stop — "${a}"`);
+        if (!q.endsWith("?")) bad.push(`${key}: question is not a question — "${q}"`);
+      }
+      // A city with no hottest month must not be asked about one. Rio de Janeiro and Singapore
+      // are exactly this case, and it is the measurement rather than a gap.
+      expect(qs.some((q) => q.includes("hottest")), `${key} hottest`).toBe(Boolean(f.hottest));
+      expect(qs.some((q) => q.includes("coldest")), `${key} coldest`).toBe(Boolean(f.coldest));
+      expect(qs.some((q) => q.includes("wettest")), `${key} wettest`).toBe(Boolean(f.wettest));
+    }
+    expect(bad).toEqual([]);
+  });
+
+  it("words the month after the statistic it was read off", () => {
+    // `stat: "mean"` means the average monthly temperature, not the average daily maximum.
+    // Swapping the two would turn an honest reading into a false precise claim.
+    for (const key of CAPITAL_CITY_KEYS) {
+      const f = capitalCityFacts(key)!;
+      if (!f.hottest) continue;
+      const a = capitalCityFaq("en", placeOf(key)).find((x) => x.q.includes("hottest"))!.a;
+      if (f.stat === "mean") {
+        expect(a, key).toContain("average monthly temperature");
+        expect(a, key).not.toContain("average daily maximum");
+      } else {
+        expect(a, key).toContain("average daily maximum");
+      }
+    }
+  });
+
+  it("answers the best-month question only where the city has its own clauses", () => {
+    // It is the dry season in one capital and the shoulder season in the next, so it cannot be
+    // derived from the two temperature months — and in the tropics there often is no hottest
+    // month to derive from.
+    for (const key of CAPITAL_CITY_KEYS) {
+      const f = capitalCityFacts(key)!;
+      const has = capitalCityFaq("en", placeOf(key)).some((x) => x.q.includes("best time"));
+      expect(has, key).toBe(Boolean(f.setting && f.signature));
+    }
+  });
+});
+
+describe("the facts table", () => {
+  it("carries a country code for every row", () => {
+    const bad = CAPITAL_CITY_KEYS.filter((k) => {
+      const f = capitalCityFacts(k)!;
+      return !f.cc || f.cc !== k.split("/")[0].toUpperCase();
+    });
+    expect(bad).toEqual([]);
+  });
+
+  it("states the statistic wherever it states a temperature month", () => {
+    // Without `stat` the FAQ would have to guess which reading it is holding.
+    const bad = CAPITAL_CITY_KEYS.filter((k) => {
+      const f = capitalCityFacts(k)!;
+      return (f.hottest || f.coldest) && !f.stat;
+    });
+    expect(bad).toEqual([]);
+  });
+
+  it("names a month pair with 'and' and never more than two", () => {
+    const bad: string[] = [];
+    for (const k of CAPITAL_CITY_KEYS) {
+      const f = capitalCityFacts(k)!;
+      for (const v of [f.hottest, f.coldest, f.wettest, f.driest]) {
+        if (!v) continue;
+        if (v.split(" and ").length > 2) bad.push(`${k}: ${v}`);
+        if (/,/.test(v)) bad.push(`${k}: ${v} uses a comma`);
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+
+  it("asks a rain question for every one-sided reading, in both directions", () => {
+    // NEITHER direction can be ruled out, and assuming one could was wrong: a monsoon climate
+    // has one unmistakable maximum and six equally dry months (62 capitals here), while Munich
+    // is the mirror image — a clear February minimum under a summer maximum spread across three
+    // months the band cannot separate. So the assertion is not co-presence but that the FAQ
+    // answers whichever side exists.
+    const bad: string[] = [];
+    for (const k of CAPITAL_CITY_KEYS) {
+      const f = capitalCityFacts(k)!;
+      const faq = capitalCityFaq("en", placeOf(k));
+      const rain = faq.filter((x) => /wettest|driest/.test(x.q));
+      if (Boolean(f.wettest || f.driest) !== (rain.length === 1)) bad.push(k);
+      if (rain.length && f.wettest && !rain[0].a.includes(f.wettest)) bad.push(`${k}: wettest not in answer`);
+      if (rain.length && f.driest && !rain[0].a.includes(f.driest)) bad.push(`${k}: driest not in answer`);
+    }
+    expect(bad).toEqual([]);
+  });
+
+  it("carries no United States row at all", () => {
+    // us-city-copy owns American places, Washington included. A row the gate can never read is
+    // a trap for the next guard that iterates this table expecting every row to answer.
+    expect(CAPITAL_CITY_KEYS.filter((k) => k.startsWith("us/"))).toEqual([]);
+    for (const k of CAPITAL_CITY_KEYS) {
+      expect(capitalCityFacts(k)!.cc, k).not.toBe("US");
+    }
+  });
+});
+
+describe("the wiring", () => {
+  const DIR = join(process.cwd(), "src/components/seo");
+  const views = () => readdirSync(DIR).filter((f) => f.endsWith(".tsx"));
+
+  it("has a component for every view that actually calls it", () => {
+    // A template nobody renders is dead weight that still passes every other check in this file.
+    const calls = new Set<string>();
+    for (const f of views()) {
+      for (const m of readFileSync(join(DIR, f), "utf8").matchAll(/capitalCityCopy\(\s*"(\w+)"/g)) {
+        calls.add(m[1]);
+      }
+    }
+    expect(CAPITAL_CITY_VIEWS.filter((v) => !calls.has(v)), "templates with no caller").toEqual([]);
+  });
+
+  it("renders capContext wherever it renders usContext", () => {
+    // The wiring was scripted over eighteen files, and a regex that takes the FIRST match per
+    // file is exactly how one render path gets left behind: BestTimeView has two — a full page
+    // and a degraded one — and only the degraded one was patched until this guard was written.
+    // The degraded page is where a paragraph of real place-specific text is worth most.
+    const behind: string[] = [];
+    for (const f of views()) {
+      const src = readFileSync(join(DIR, f), "utf8");
+      if (!src.includes("usCityCopy")) continue;
+      for (const line of src.split(/\r?\n/)) {
+        if (!line.includes("usContext")) continue;
+        if (/const usContext/.test(line)) continue;
+        if (!line.includes("capContext")) behind.push(`${f}: ${line.trim().slice(0, 90)}`);
+      }
+    }
+    // The two views that render an inline <p> put capContext on the NEXT line, so those lines
+    // legitimately mention only usContext — they are listed by name rather than waved through.
+    const allowed = /^(LongRangeCityView|OutdoorWeatherView)\.tsx: \{usContext &&/;
+    expect(behind.filter((b) => !allowed.test(b))).toEqual([]);
+    for (const f of ["LongRangeCityView.tsx", "OutdoorWeatherView.tsx"]) {
+      expect(readFileSync(join(DIR, f), "utf8"), f).toContain("{capContext && <p");
+    }
+  });
+
+  it("adds the FAQ to the city page", () => {
+    const src = readFileSync(join(process.cwd(), "src/components/seo/CityWeather.tsx"), "utf8");
+    expect(src).toContain("capitalCityFaq(lang, city, cityLoc)");
+  });
+});

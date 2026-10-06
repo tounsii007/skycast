@@ -21,6 +21,7 @@ import { deVerticalLead } from "./de-city-copy";
 import type { PageLang } from "./i18n-seo";
 import { frCityCopy, type FrCityView } from "./fr-city-copy";
 import { ptCityCopy, type PtCityView } from "./pt-city-copy";
+import { capitalCityCopy, type CapitalCityView } from "./capital-city-copy";
 
 /** ContextView → FrCityView, pour les vues où les deux familles se recouvrent.
  *
@@ -41,6 +42,18 @@ const VUE_FR: Partial<Record<ContextView, FrCityView>> = {
 /** ContextView -> PtCityView. Mesma lista e mesma razao que VUE_FR logo acima: as duas
  *  familias cobrem exactamente as mesmas dezassete vistas secundarias, e este e o unico
  *  gargalo por onde passam as descricoes de todas elas. */
+/** ContextView -> CapitalCityView. The same list and the same reason as VUE_FR above: the four
+ *  language layers cover exactly the same seventeen secondary views, and this is the one
+ *  bottleneck every one of their descriptions passes through. `climate` and `history` are absent
+ *  here because they are not ContextViews — those two pages build their own description, and the
+ *  capital paragraph reaches them through ViewProse in the body. */
+export const VIEW_CAP: Partial<Record<ContextView, CapitalCityView>> = {
+  air: "air", uv: "uv", solar: "solar", wind: "wind", farming: "farming", heat: "heat",
+  fire: "fire", rain: "nowcast", mountain: "mountain", soaring: "soaring",
+  confidence: "confidence", besttime: "besttime", flood: "flood", longrange: "longrange",
+  outdoor: "outdoor",
+};
+
 const VISTA_PT: Partial<Record<ContextView, PtCityView>> = {
   air: "air", uv: "uv", solar: "solar", wind: "wind", farming: "farming", heat: "heat",
   fire: "fire", rain: "nowcast", mountain: "mountain", soaring: "soaring",
@@ -90,8 +103,25 @@ export function cityVerticalDescription(
   const pt = vistaPt
     ? ptCityCopy(vistaPt, lang, { name: place.name, countryCode: place.countryCode, slug: place.slug, shadowed: place.shadowed })
     : undefined;
+  // AND THE WORLD'S CAPITALS, IN ENGLISH, for the same reason and with the heaviest consequence,
+  // because English is the un-prefixed route: the solar paragraph opens on the LATITUDE, so
+  // /air-quality/egypt/cairo and /air-quality/mexico/mexico-city entered the SERP with the same
+  // sentence and two numbers swapped — and with none of the words an English searcher types. The
+  // capital layer leads instead where the place has a row with written prose: the country (which
+  // Trends ranks a primary query modifier, "portugal lisbon weather" at 100), a month where the
+  // station data verifies one, and the view's own measured product word — "pollen count", "air
+  // quality today", "rain radar", "by month". It is also a paragraph OF the page, laid down by
+  // ViewProse, so composeMetaDesc's rule holds: what the searcher reads in the SERP is on the page.
+  //
+  // FOUR doors now, and they still exclude each other by construction — the three above each
+  // demand THEIR language and their country, this one demands English and refuses the United
+  // States, which us-city-copy owns. Everywhere else the description is exactly what it was.
+  const viewCap = VIEW_CAP[view];
+  const cap = viewCap
+    ? capitalCityCopy(viewCap, lang, { name: place.name, countryCode: place.countryCode ?? "", slug: place.slug, shadowed: place.shadowed })
+    : undefined;
   return composeMetaDesc(
-    deVerticalLead(view, lang, place) ?? fr ?? pt ?? cityVerticalContext(view, lang, place),
+    deVerticalLead(view, lang, place) ?? fr ?? pt ?? cap ?? cityVerticalContext(view, lang, place),
     base,
   );
 }
