@@ -4911,6 +4911,14 @@ export const US_CITY_FACTS: Record<string, UsCityFacts> = {
     hottest: "July and August",
     coldest: "January",
   },
+  "peoria": {
+    state: "Arizona",
+    setting: "along the Agua Fria north-west of Phoenix, reaching up towards Lake Pleasant",
+    signature: "the northern end climbs several hundred metres and its nights cool well below the valley",
+    second: "a dust storm crossing the basin arrives here off open desert with nothing to slow it",
+    hottest: "July",
+    coldest: "December and January",
+  },
   "perris": {
     state: "California",
     setting: "on a broad inland valley floor in the middle of Riverside County",

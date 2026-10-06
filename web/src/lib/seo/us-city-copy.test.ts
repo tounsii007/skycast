@@ -437,11 +437,16 @@ describe("US place facts", () => {
       .map((k) => k.slice(3));
     const facts = new Set(Object.keys(US_CITY_FACTS));
     const uncovered = profiled.filter((s) => !facts.has(s));
-    // us/peoria is deliberately absent: its profile describes Peoria, Illinois while the
-    // shipped pool carries only Peoria, Arizona, and which city the slug resolves to is
-    // unverified. One known exception, named, rather than a tolerance of "a few".
-    expect(uncovered, "a profiled US place with no facts").toEqual(["peoria"]);
-    expect(facts.size, "the facts table shrank").toBeGreaterThanOrEqual(894);
+    // NO exceptions any more. us/peoria stood here as a named one for several batches: its
+    // profile described Peoria, ILLINOIS while the place store resolves the slug to Peoria,
+    // ARIZONA, and the live page could not be reached to settle it. It has now been settled by
+    // measurement -- the production page reports 33.58 N / -112.24 and a title reading
+    // "Peoria (Arizona)" while its meta description opened on the Illinois River -- so the
+    // wrong profile was removed in all 34 languages and the Arizona city given facts instead.
+    // The list is empty and must stay empty: a profile and a facts entry that disagree about
+    // which city they describe is the one failure mode this gate exists to catch.
+    expect(uncovered, "a profiled US place with no facts").toEqual([]);
+    expect(facts.size, "the facts table shrank").toBeGreaterThanOrEqual(895);
   });
 
   it("carries a real state, and only one of the fifty-one", () => {
