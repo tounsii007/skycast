@@ -12,6 +12,7 @@ import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
+import { deViewTitle } from "@/lib/seo/de-city-copy";
 import { frViewTitle } from "@/lib/seo/fr-city-copy";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { AirQuality } from "@/components/seo/AirQuality";
@@ -48,7 +49,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // commun dit « AQI », qui n'est pas le mot français de la chose — la France lit sa qualité
   // de l'air sur l'indice ATMO. Le porter dans le titre de la page française de Milan serait
   // en revanche une erreur de fait, d'où la porte langue + pays. Voir lib/seo/fr-city-copy.
-  const title = frViewTitle("air", cityTitle, lang, city) ?? ps(lang, "aqi.metaTitle", { city: cityTitle });
+  // Deutsch vor Franzoesisch vor der gemeinsamen Vorlage: beide Schichten geben ausserhalb
+  // ihres eigenen Landes undefined zurueck, sie schliessen sich also aus.
+  const title = deViewTitle("air", cityTitle, lang, city)
+    ?? frViewTitle("air", cityTitle, lang, city)
+    ?? ps(lang, "aqi.metaTitle", { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.
   const description = cityVerticalDescription("air", lang, city, ps(lang, "aqi.metaDesc", { city: cityLoc, country: countryLoc }));

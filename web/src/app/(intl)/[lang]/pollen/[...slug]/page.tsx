@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { composeMetaDesc } from "@/lib/seo/meta-description";
-import { deVerticalLead } from "@/lib/seo/de-city-copy";
+import { deVerticalLead, deViewTitle } from "@/lib/seo/de-city-copy";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
@@ -44,7 +44,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // The heading carries the region for same-name places (place-disambiguation.ts); the <title>
   // has to match it, or the SERP row stays as ambiguous as the page used to be.
   const cityTitle = cityLabelWithRegion(cityLoc, city, lang);
-  const title = ps(lang, "pollen.metaTitle", { city: cityTitle });
+  // „Pollenflug <stadt> heute" ist die gemessene Suchformel - „heute" ist die haeufigste
+  // Fortsetzung. Siehe de-city-copy (ANSICHT_TITEL.pollen).
+  const title = deViewTitle("pollen", cityTitle, lang, city) ?? ps(lang, "pollen.metaTitle", { city: cityTitle });
   // Deutsche Orte auf der deutschen Fassung fuehren ihren eigenen Absatz als Lead; sonst steht
   // hier fuer jede Stadt dieselbe Vorlage. Siehe lib/seo/de-city-copy (deVerticalLead).
   const description = composeMetaDesc(deVerticalLead("pollen", lang, city), ps(lang, "pollen.metaDesc", { city: cityLoc, country: countryLoc }));

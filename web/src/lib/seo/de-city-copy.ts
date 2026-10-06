@@ -467,6 +467,25 @@ const ANSICHT_TITEL: Partial<Record<DeCityView, (ort: string) => string>> = {
   // Deckel (gemessen: mit „Klimadiagramm & Monatswerte" verlieren 457 der 603 Namen den
   // Schwanz, mit „Monatswerte & Rekorde" nur 94).
   climate: (c) => `Klimatabelle ${c} – Monatswerte & Rekorde`,
+  // „heute" ist bei beiden die häufigste Fortsetzung der Anfrage (`pollenflug <stadt>` → heute ·
+  // aktuell · gestern · morgen; `luftqualität <stadt>` → heute · Stadtteile · Karte). Es steht
+  // deshalb VOR dem Trennzeichen, wo der Deckel es nicht erreicht.
+  //
+  // Die Allergen- und Schadstoffliste dahinter ist kurz gehalten, weil sie gemessen sonst
+  // verschwindet: mit „Gräser, Birke & Ambrosia" ist schon Berlin 63 Einheiten breit und 532 der
+  // 603 Namen verlieren den Schwanz; mit „Gräser & Birke" sind es 60. Bei der Luftqualität
+  // dasselbe — „Feinstaub, Ozon & Pollen" kostet 601, „Feinstaub & Pollen" 224.
+  //
+  // „AQI" und „PM2,5" fliegen aus dem deutschen Titel, und zwar gemessen: die Anfrage `aqi`
+  // führt im deutschen Markt auf eine HOTELMARKE (aqi pegasos world, aqi pegasos resort), nicht
+  // auf Luftqualität. „Feinstaub" dagegen trägt Ortsnamen (feinstaub frankfurt, feinstaub
+  // nordend). Beide Messwerte stehen weiter auf der Seite und in der Beschreibung.
+  //
+  // „Hasel" wäre die fachlich erste Pollenart des Jahres (der DWD eröffnet damit) und bleibt
+  // trotzdem draußen: als Suchwort ist sie mehrdeutig — `hasel` führt auf Fisch, Apotheke, Fluss
+  // und Baum, nicht auf Pollenflug.
+  pollen: (c) => `Pollenflug ${c} heute – Gräser & Birke`,
+  air: (c) => `Luftqualität ${c} heute – Feinstaub & Pollen`,
 };
 
 /**

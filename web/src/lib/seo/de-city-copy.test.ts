@@ -602,13 +602,24 @@ describe("Titel der deutschen Nebenansichten", () => {
     }
     // Ansichten ohne eigenen Titel bleiben bei der gemeinsamen Vorlage – das ist kein Mangel,
     // sondern die Regel: geändert wird nur, wo der Deckel messbar etwas abschneidet.
-    for (const ohne of ["pollen", "air", "history", "besttime", "ski"]) {
+    for (const ohne of ["history", "besttime", "ski"]) {
       expect(deViewTitle(ohne, "Berlin", "de", { countryCode: "DE" }), ohne).toBeUndefined();
     }
     expect(deViewTitle("rain", "Berlin", "de", { countryCode: "de" })).toBeTruthy();
     expect(deViewTitle("uv", "Berlin", "de", { countryCode: "DE" })).toBeTruthy();
     // 06.10.2026 dazugekommen: `klimatabelle <stadt>` ist die gemessene Suchformel.
     expect(deViewTitle("climate", "Berlin", "de", { countryCode: "DE" })).toContain("Klimatabelle");
+    // Und „heute" muss VOR dem Trennzeichen stehen, sonst frisst der Deckel es: es ist bei beiden
+    // Ansichten die häufigste Fortsetzung der Anfrage.
+    for (const view of ["pollen", "air"]) {
+      const t = deViewTitle(view, "Berlin", "de", { countryCode: "DE" })!;
+      expect(t, view).toContain("heute");
+      expect(t.indexOf("heute"), `${view}: „heute" steht hinter dem Trennzeichen`).toBeLessThan(t.indexOf(" – "));
+      expect(clampTitle(t), `${view}: „heute" überlebt den Deckel nicht`).toContain("heute");
+    }
+    // „AQI" und „PM2,5" gehören NICHT in den deutschen Titel: `aqi` führt im deutschen Markt auf
+    // eine Hotelmarke. Gemessen am 06.10.2026, und hier festgehalten, damit es nicht zurückkommt.
+    expect(deViewTitle("air", "Berlin", "de", { countryCode: "DE" })).not.toContain("AQI");
     // `longrange` und `history` bleiben ABSICHTLICH ohne deutschen Titel: beide Familien stehen
     // in RETIRED_VIEWS, sind also noindex und aus der Sitemap. Die Nachfrage ist da - „30 Tage"
     // in 153 von 200 Staedten, „wetterrückblick <stadt>" mit Jahres- und Stadtteilzusaetzen -,
