@@ -216,6 +216,42 @@ describe("nl-city-facts: die Faktentabelle", () => {
     expect(mist, `ohne Zeile: ${mist.join(", ")}`).toEqual([]);
   });
 
+  // ── DAS ABSCHLUSSKRITERIUM ───────────────────────────────────────────────────────────────
+  //
+  // "Alle Chargen durch" ist kein Abschluss. Der Abschluss ist: JEDER niederlaendische Ort
+  // ueber der Indexschwelle hat entweder eine Zeile oder einen benannten Grund. Die deutsche
+  // Kampagne hat genau so geschlossen — 603 Schluessel, 763 Sitemap-URLs, 160 protokollierte
+  // Ausnahmen, Rest null.
+  //
+  // Die Ausnahmen hier sind ausnahmslos STADTTEILE. Der Pool fuehrt sie mit eigener
+  // Einwohnerzahl und am Namen sind sie nicht von einer Kleinstadt zu unterscheiden; das ist
+  // die Falle, in die die deutsche Kampagne mit Wandsbek und Neukoelln lief. Jede steht hier
+  // mit ihrer Stadt dabei, damit ein spaeterer Leser sieht, dass sie geprueft und nicht
+  // vergessen wurde.
+  it("deckt jeden niederlaendischen Ort ab 20.000 ab, oder nennt den Grund", () => {
+    const WIJKEN: Readonly<Record<string, string>> = {
+      "leidsche-rijn": "Utrecht", "de-meern": "Utrecht", hoogvliet: "Rotterdam",
+      ypenburg: "Den Haag", assendelft: "Zaanstad", hoensbroek: "Heerlen",
+      "noordwijk-binnen": "Noordwijk", "amsterdam-zuidoost": "Amsterdam",
+      "velsen-zuid": "Velsen",
+    };
+    // Hoofddorp und Zaandam stehen bewusst NICHT hier. Formal sind auch sie Kerne groesserer
+    // Gemeenten (Haarlemmermeer, Zaanstad), aber beide sind eigenstaendige Staedte mit eigenem
+    // Zentrum, eigenem Bahnhof und eigenem Namen in der Suche — und bei Hoofddorp liegt die
+    // Gemeente-Hauptstadt sogar im Ort selbst. Die Trennlinie ist nicht die Verwaltung, sondern
+    // ob der Ort ein eigenes Wetter und einen eigenen gesuchten Namen hat. Die zweite Zusage
+    // unten faengt es, wenn jemand sie spaeter doch in die Ausnahmeliste schiebt.
+    const offen = OUTLOOK_CITIES.filter((c) => c.countryCode === "NL" && c.pop >= 20_000)
+      .map((c) => slugify(c.name))
+      .filter((s) => !NL_STEDEN[`nl/${s}`] && !(s in WIJKEN));
+    expect(offen, `ohne Zeile und ohne Grund: ${offen.join(", ")}`).toEqual([]);
+
+    // Und die Gegenrichtung: eine Ausnahme, fuer die inzwischen doch eine Zeile geschrieben
+    // wurde, ist ein Widerspruch und kein Zufall — dann stimmt die Liste nicht mehr.
+    const doppelt = Object.keys(WIJKEN).filter((s) => NL_STEDEN[`nl/${s}`]);
+    expect(doppelt, `als Ausnahme gefuehrt UND mit Zeile: ${doppelt.join(", ")}`).toEqual([]);
+  });
+
   it("gibt keinen zwei Orten dieselbe Ligging", () => {
     const gezien = new Map<string, string>();
     for (const { key, f } of RIJEN) {
