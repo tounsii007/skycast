@@ -395,7 +395,7 @@ const GABARITI: Record<ItCityView, Gabariti> = {
     base: [
       "Una piena {diCitta} non si decide dalla pioggia che cade qui, ma da quella caduta a monte nelle ore precedenti: è lo scarto che rende un fiume pericoloso sotto un cielo che si sta aprendo. {laCitta} {posizione}, {quadro}, in un {clima} dove {meccanica}.",
       "{laCitta} {posizione}, {quadro}. L'allerta gialla, arancione o rossa pesa il terreno già saturo oltre alla pioggia prevista, perché la stessa quantità d'acqua su suolo asciutto o imbevuto dà due esiti diversi. Il regime è un {clima}, nel quale {meccanica}.",
-      "Dopo settimane di secco un rovescio breve può allagare {aCitta}, perché il suolo indurito respinge l'acqua invece di assorbirla. {laCitta} {posizione}, {quadro}, sotto un {clima} in cui {meccanica}.",
+      "Un rovescio breve {aCitta} può provocare allagamenti dopo settimane di secco, perché il suolo indurito respinge l'acqua invece di assorbirla. {laCitta} {posizione}, {quadro}, sotto un {clima} in cui {meccanica}.",
     ],
   },
 
