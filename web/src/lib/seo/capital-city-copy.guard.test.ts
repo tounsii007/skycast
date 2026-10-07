@@ -357,6 +357,50 @@ describe("the title", () => {
   });
 });
 
+describe("the template draw", () => {
+  it("does not degenerate the way a small modulus can", () => {
+    // `stableHash` multiplies by 31, and 31 is congruent to 1 modulo 3, so `stableHash(s) % 3` is
+    // — for a SHORT seed — nothing but the sum of the character codes modulo 3. The seed here is
+    // "<slug>|<view>" and the view half is identical for two cities, so under that arithmetic two
+    // cities would share either EVERY view or NONE: the difference of their slug sums decides it
+    // once and for all. The Dutch layer measured exactly that failure (Groningen and Leeuwarden
+    // on the same skeleton for 14 of 19 views).
+    //
+    // Measured here it does not happen, and the reason is the 32-bit truncation: these seeds run
+    // 11 to 25 characters and 31^n passes 2^32 at n = 7, which destroys the congruence. The
+    // theory predicts 22 of 78 pairs sharing all eighteen views among the cities whose templates
+    // never rotate; the actual count is zero. That is a measurement, not a design, so it is
+    // ratcheted — a shorter seed or a different composition would quietly bring it back.
+    const keys = [...CAPITAL_CITY_WRITTEN_KEYS];
+    const skel: Record<string, string[]> = {};
+    for (const k of keys) {
+      const place = placeOf(k);
+      skel[k] = CAPITAL_CITY_VIEWS.map((v) => {
+        const p = capitalCityCopy(v, "en", place)!;
+        return p.replace(new RegExp(place.name, "g"), "{name}").split(/\s+/).slice(0, 6).join(" ");
+      });
+    }
+    const n = CAPITAL_CITY_VIEWS.length;
+    let worst = 0, worstPair = "";
+    let shared = 0, pairs = 0;
+    for (let i = 0; i < keys.length; i++) {
+      for (let j = i + 1; j < keys.length; j++) {
+        let same = 0;
+        for (let v = 0; v < n; v++) if (skel[keys[i]][v] === skel[keys[j]][v]) same++;
+        shared += same; pairs++;
+        if (same > worst) { worst = same; worstPair = `${keys[i]} / ${keys[j]}`; }
+      }
+    }
+    const mean = shared / pairs;
+    // The signature of the degeneracy is a pair that shares EVERY view. Allowing a couple short
+    // of the full set leaves room for the honest collisions three templates must produce.
+    expect(worst, `worst pair ${worstPair} shares ${worst} of ${n} views`).toBeLessThan(n - 2);
+    // And the mean must stay at or under the 1-in-3 expectation. Above it, the draw is
+    // correlated even if no single pair is maxed out.
+    expect(mean, `mean shared views per pair: ${mean.toFixed(2)}`).toBeLessThanOrEqual(n / 3);
+  });
+});
+
 describe("the secondary-view titles", () => {
   it("fits the body budget for every place and every view", () => {
     const over: string[] = [];
