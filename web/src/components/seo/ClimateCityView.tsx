@@ -106,7 +106,7 @@ export async function climateCityMetadata(slug: string, lang: PageLang): Promise
     ?? itViewTitle("climate", cityLoc, lang, r.city)
     ?? p("climate.city.metaTitle", { city: cityLoc });
   // Wie bei den uebrigen Ansichten: deutscher Ortsabsatz als Lead, sonst unveraendert.
-  const description = composeMetaDesc(deVerticalLead("climate", lang, r.city) ?? itCityCopy("climate", lang, r.city), p("climate.city.metaDesc", { city: cityLoc, country }));
+  const description = composeMetaDesc(deVerticalLead("climate", lang, r.city) ?? itCityCopy("climate", lang, r.city) ?? esCityCopy("climate", lang, r.city), p("climate.city.metaDesc", { city: cityLoc, country }));
   // THE path, from the RESOLVED place through the one shared rule (lib/seo/view-path), which takes
   // the store's CANONICAL slug — the curated exonym the sitemap lists. This was
   // `/climate/${slugify(r.city.name)}`, and the request slug never enters it: /climate/munich

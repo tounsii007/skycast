@@ -77,7 +77,7 @@ export async function historyCityMetadata(citySegs: string[], lang: PageLang): P
   // dietro la lineetta. Vedi lib/seo/it-city-copy (VISTA_TITOLI.history).
   const title = itViewTitle("history", cityLoc, lang, city) ?? s("metaTitle", { city: cityLoc });
   // Wie bei den uebrigen Ansichten: deutscher Ortsabsatz als Lead, sonst unveraendert.
-  const description = composeMetaDesc(deVerticalLead("history", lang, city) ?? itCityCopy("history", lang, city), s("metaDesc", { city: cityLoc, country }));
+  const description = composeMetaDesc(deVerticalLead("history", lang, city) ?? itCityCopy("history", lang, city) ?? esCityCopy("history", lang, city), s("metaDesc", { city: cityLoc, country }));
   const images = ogCityImage(city.name, country, (translated ? lang : "en"), title, { kind: "history", cc: city.countryCode });
   // RUHESTAND (19.09.2026): die Familie ist aus dem Index und aus der Sitemap. Die Seite bleibt
   // vollstaendig, wer sie oeffnet bekommt alles — sie wird nur nicht mehr beworben.

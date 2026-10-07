@@ -228,10 +228,10 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
  },
  "es": {
   "metaTitle.tomorrow": "El tiempo en {c} mañana — Pronóstico por horas",
-  "metaTitle.weekend": "El tiempo en {c} este fin de semana — Pronóstico",
+  "metaTitle.weekend": "El tiempo en {c} — este fin de semana",
   "metaTitle.14-days": "El tiempo en {c} a 14 días — Pronóstico",
-  "metaTitle.hourly": "Pronóstico del tiempo por horas en {c}",
-  "metaDesc.tomorrow": "El tiempo de mañana en {c}, {co}: temperatura, condiciones, probabilidad de lluvia, viento y UV — además del pronóstico completo por horas y a 16 días.",
+  "metaTitle.hourly": "El tiempo en {c} por horas — hoy y mañana",
+  "metaDesc.tomorrow": "El tiempo de mañana en {c}, {co}: temperatura, condiciones, probabilidad de lluvia, viento y UV — además del pronóstico completo por horas y a 14 días.",
   "metaDesc.weekend": "El tiempo del fin de semana en {c}, {co}: máximas, mínimas, condiciones y probabilidad de lluvia del sábado y el domingo.",
   "metaDesc.14-days": "El pronóstico del tiempo a 14 días en {c}, {co}: máximas y mínimas diarias, condiciones, probabilidad de lluvia y UV para las próximas dos semanas.",
   "metaDesc.hourly": "El tiempo hora a hora en {c}, {co}: temperatura, probabilidad de lluvia y condiciones durante las próximas 24 horas.",

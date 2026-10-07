@@ -42,6 +42,7 @@ import {
 } from "./es-city-copy";
 import { clampTitle, titleWidth, TITLE_BODY_BUDGET } from "./title-clamp";
 import { TRANSLATION_LANGS } from "./i18n-seo";
+import { FORECAST_VARIANTS, variantStrings } from "./forecast-variant";
 
 /** Alle 34 ausgelieferten Sprachen. `i18n-seo` führt die 33 übersetzten; Englisch ist die
  *  Grundsprache und steht nicht in der Liste. */
@@ -663,6 +664,74 @@ describe("es-city-copy: die Titel", () => {
       expect(t, v).toContain("{city}");
       expect((t.match(/\{\w+\}/g) ?? []).length, v).toBe(1);
     }
+  });
+
+  it("keine spanische Zeichenkette verspricht 16 Tage, wo die Seite 14 zeigt", () => {
+    // CityWeather.tsx sagt es im Kommentar selbst: „The 14-day view actually shows 14 days (the
+    // daily payload runs ~16)". Die Ueberschrift ueber diesem Raster hiess auf Spanisch aber
+    // „Previsión a 16 días", und sechs weitere Stellen sagten dasselbe — in der Beschreibung der
+    // Ortsseite, in der Land- und Regionsbeschreibung, in der FAQ („la vista a 16 días DE
+    // ABAJO", also genau dieses Raster) und in der Beschreibung der /tomorrow-Variante.
+    //
+    // Das war zweierlei auf einmal: zu viel versprochen UND der schwaechere Begriff. Google
+    // Trends Spanien, Zwoelfmonatsmittel, eine Vergleichsabfrage: `tiempo 14 dias` 59,8 gegen
+    // `tiempo 16 dias` 0,1.
+    //
+    // Geprueft werden die spanischen BLOECKE, nicht die Dateien: „16-Tage" und „16-Day" stehen
+    // dort weiter und sind nicht Sache dieses Waechters. Dass dieselbe Zuvielsage in allen
+    // uebrigen Sprachen steht, ist ein eigener Befund und ein eigener Auftrag.
+    const bad: string[] = [];
+    for (const rel of ["i18n-seo.ts", "i18n-seo-pages.ts", "variant-locales.ts"]) {
+      const quelle = readFileSync(join(__dirname, rel), "utf8");
+      quelle.split("\n").forEach((zeile, i) => {
+        if (zeile.includes("16 días")) bad.push(`${rel}:${i + 1} ${zeile.trim().slice(0, 80)}`);
+      });
+    }
+    expect(bad).toEqual([]);
+  });
+
+  it("die vier Varianten-Titel sind kürzbar und behalten den Ortsnamen", () => {
+    // `metaTitle.hourly` hiess „Pronóstico del tiempo por horas en {c}" — der Ortsname GANZ
+    // hinten und KEIN Trennzeichen, also fuer lange Namen nicht kuerzbar (die Lektion aus
+    // titel-ohne-trennzeichen-ist-nicht-kuerzbar: 37 ueberbreite Titel, 0 kuerzbar). Jetzt
+    // „El tiempo en {c} por horas — hoy y mañana": der Name vorn, das Trennzeichen vor dem
+    // wegwerfbaren Schwanz.
+    //
+    // Ein EIGENER esVariantTitle ist dafuer ausdruecklich nicht gebaut worden. Die gemeinsamen
+    // spanischen Vorlagen tragen nach dieser Korrektur die gemessene Leitformel schon selbst —
+    // `tiempo mañana` 62,7 gegen `tiempo 14 dias` 3,1, `tiempo por horas` 2,2 und
+    // `tiempo fin de semana` 0,9 —, und eine eigene Schicht ohne gemessenen Mangel waere Arbeit
+    // ohne Grund. Deutsch und Portugiesisch brauchten ihre, weil ihre Vorlagen falsch WAREN.
+    const vs = variantStrings("es");
+    const bericht: string[] = [];
+    for (const v of FORECAST_VARIANTS)
+      for (const name of LANGE_NAMEN) {
+        const roh = vs.metaTitle[v](name);
+        const geklemmt = clampTitle(roh, TITLE_BODY_BUDGET, name);
+        expect(titleWidth(geklemmt), `${v}/${name}: ${geklemmt}`).toBeLessThanOrEqual(TITLE_BODY_BUDGET);
+        expect(geklemmt, `${v}/${name} verliert den Ortsnamen`).toContain(name);
+        expect(geklemmt, `${v}/${name} endet hängend`).not.toMatch(/\s(y|a|de|en|por|este)$/);
+        if (name === "Las Palmas de Gran Canaria") bericht.push(`${titleWidth(geklemmt).toString().padStart(2)} ${geklemmt}`);
+      }
+    console.log("[es-variant-titles] längster Name:\n" + bericht.join("\n"));
+  });
+
+  it("die drei eigenen Snippet-Ketten führen Spanisch mit", () => {
+    // /pollen, /climate und /weather-history bauen ihre Beschreibung NICHT ueber
+    // cityVerticalDescription, sondern mit eigenem composeMetaDesc — drei Stellen, die eine neue
+    // Sprachschicht leicht uebersieht. Vorher stand der spanische Absatz im Seitenkoerper und
+    // NICHT im Fragment: der Leser sah den Olivo, Google die auf 160 Zeichen gekappte Vorlage.
+    //
+    // Grep und kein Aufruf, aus demselben Grund wie in finished-title-length: die Kette steht
+    // hier woertlich, damit wer eine Schicht ergaenzt hier vorbeikommt.
+    const FAELLE: Array<[string, RegExp]> = [
+      ["../../app/(intl)/[lang]/pollen/[...slug]/page.tsx", /esCityCopy\("pollen", lang, city\)/],
+      ["../../components/seo/ClimateCityView.tsx", /esCityCopy\("climate", lang, r\.city\)/],
+      ["../../components/seo/HistoryCityView.tsx", /esCityCopy\("history", lang, city\)/],
+    ];
+    const fehlt = FAELLE.filter(([f, re]) => !re.test(readFileSync(join(__dirname, f), "utf8")))
+      .map(([f]) => f);
+    expect(fehlt).toEqual([]);
   });
 
   it("die Ansichtstitel bleiben für die längsten Namen im Budget", () => {

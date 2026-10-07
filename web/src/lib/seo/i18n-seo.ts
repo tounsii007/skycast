@@ -287,7 +287,7 @@ const DICTS: Record<PageLang, SeoDict> = {
     peakRain: (p) => `Probabilidad máxima de lluvia en las próximas 24 h: ${p} %.`,
     hourlyAria: (c) => `Pronóstico de temperatura por horas para ${c}`,
     airPollen: "Calidad del aire y polen",
-    forecast16: "Previsión a 16 días",
+    forecast16: "Previsión a 14 días",
     nearbyCities: "Ciudades cercanas",
     nearbyAirports: "Aeropuertos cercanos",
     sameNameElsewhere: "Mismo nombre, otro lugar",
@@ -302,9 +302,9 @@ const DICTS: Record<PageLang, SeoDict> = {
     currentConditions: "Condiciones actuales",
     hourlyForecast: "Pronóstico por horas",
     h1: (c, co) => `El tiempo en ${c}, ${co}`,
-    metaTitle: (c) => `El tiempo en ${c}: hoy, por horas y a 16 días`,
+    metaTitle: (c) => `El tiempo en ${c}: hoy, por horas y a 14 días`,
     metaDesc: (c, co) =>
-      `El tiempo en directo en ${c}, ${co}: temperatura actual, sensación térmica, humedad y viento, con el pronóstico por horas y a 16 días, calidad del aire, polen y UV.`,
+      `El tiempo en directo en ${c}, ${co}: temperatura actual, sensación térmica, humedad y viento, con el pronóstico por horas y a 14 días, calidad del aire, polen y UV.`,
     facts: { temperature: "Temperatura", feelsLike: "Sensación", humidity: "Humedad", pressure: "Presión", wind: "Viento", cloud: "Nubosidad", uv: "Índice UV", visibility: "Visibilidad" },
     summary: (p) =>
       `El tiempo ahora en ${p.city}, ${p.country}: ${r(p.temp)} °C y ${p.cond.toLowerCase()}` +
@@ -320,7 +320,7 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqRainA: (c, p) => (p >= 30 ? `Hoy hay un ${p} % de probabilidad de lluvia en ${c}, así que conviene llevar paraguas.` : `Hoy es poco probable que llueva en ${c}: la probabilidad de precipitación es de solo ${p} %, así que el tiempo debería mantenerse seco.`),
     faqTodayA: (c, cond, tmin, tmax, p) => `Hoy en ${c}: ${cond}, con temperaturas entre ${tmin} y ${tmax} °C y un ${p} % de probabilidad de precipitación. La franja horaria de arriba muestra en qué momento del día se concentran el calor y los posibles chubascos, algo que suele importar más que el rango diario por sí solo.`,
     faqTomorrowQ: (c) => `¿Qué tiempo hará mañana en ${c}?`,
-    faqTomorrowA: (c, cond, tmin, tmax, p) => `Mañana en ${c} se espera ${cond}, con temperaturas de ${tmin} a ${tmax} °C y un ${p} % de probabilidad de precipitación. La previsión a un día es la más fiable que produce un modelo, así que merece la pena planificar con ella; la vista a 16 días de abajo indica hasta dónde aguanta la tendencia.`,
+    faqTomorrowA: (c, cond, tmin, tmax, p) => `Mañana en ${c} se espera ${cond}, con temperaturas de ${tmin} a ${tmax} °C y un ${p} % de probabilidad de precipitación. La previsión a un día es la más fiable que produce un modelo, así que merece la pena planificar con ella; la vista a 14 días de abajo indica hasta dónde aguanta la tendencia.`,
     faqSourceQ: (c) => `¿De dónde salen los datos meteorológicos de ${c}?`,
     faqSourceA: (c) => `La previsión de ${c} combina los principales modelos globales —entre ellos ECMWF y GFS— a través de Open-Meteo, con MET Norway allí donde su modelo de mayor resolución cubre la zona. Nada de esto es la lectura de una sola estación: los valores se calculan para las coordenadas de ${c} y se actualizan continuamente con cada nueva pasada.`,
   },

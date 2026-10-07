@@ -17,6 +17,7 @@ import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { esViewTitle } from "@/lib/seo/es-city-copy";
+import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { Pollen } from "@/components/seo/Pollen";
 
@@ -80,7 +81,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // …e o mesmo para o paragrafo portugues, que e tambem o primeiro paragrafo do corpo: o que
   // o leitor le na SERP e o que esta na pagina. Ver lib/seo/pt-city-copy (ptCityCopy).
   const description = composeMetaDesc(
-    deVerticalLead("pollen", lang, city) ?? ptCityCopy("pollen", lang, city) ?? itCityCopy("pollen", lang, city),
+        // Y el español, por el mismo motivo: sin esta línea el párrafo español estaba en el cuerpo
+    // de la página y NO en el fragmento, de modo que Google leía la plantilla cortada a 160
+    // caracteres mientras el lector veía el olivo y las arizónicas. Véase lib/seo/es-city-copy.
+    deVerticalLead("pollen", lang, city) ?? ptCityCopy("pollen", lang, city) ?? itCityCopy("pollen", lang, city) ?? esCityCopy("pollen", lang, city),
     ps(lang, "pollen.metaDesc", { city: cityLoc, country: countryLoc }),
   );
   const path = cityPath(city).replace("/weather/", "/pollen/");
