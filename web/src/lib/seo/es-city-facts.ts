@@ -612,6 +612,18 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     rasgo: "el valle se abre al este y el sol de la mañana llega antes que a Madrid, mientras la tarde se nubla con lo que baja de la sierra",
     matiz: "el verano reparte más de treinta días por encima de los treinta y cinco grados, dos o tres más que en el centro de la capital",
   },
+  "es/tres-cantos": {
+    prov: "Madrid", ccaa: "Comunidad de Madrid", clima: "mediterraneo-continentalizado",
+    entorno: "al norte de Madrid, sobre la rampa de la sierra junto al monte de Viñuelas",
+    rasgo: "la ciudad se proyectó entera sobre la rampa, y al no tener casco antiguo denso retiene menos calor nocturno que el centro de Madrid",
+    matiz: "el encinar de alrededor rebaja la tarde de verano respecto al asfalto, y la diferencia se nota a pocos metros del borde urbano",
+  },
+  "es/villaviciosa-de-odon": {
+    prov: "Madrid", ccaa: "Comunidad de Madrid", clima: "mediterraneo-continentalizado",
+    entorno: "al suroeste de Madrid, sobre el valle del río Guadarrama",
+    rasgo: "el valle corta el llano y canaliza el aire frío de la sierra, que de noche baja por él camino de la vega del Tajo",
+    matiz: "el término queda unos cien metros por debajo de la rampa de la sierra, y eso le quita dos o tres heladas al mes de noviembre",
+  },
 
   // ── Cataluña ─────────────────────────────────────────────────────────────────────────────
   "es/barcelona": {
@@ -923,6 +935,66 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     rasgo: "la llanura se encaja entre las Gavarres y el Montseny, y el aire frío de los dos lados se junta en el fondo",
     matiz: "el llano acumula en invierno un aire frío que no se mueve, y la inversión deja la ciudad más fría que las colinas de alrededor",
   },
+  "es/sant-adria-de-besos": {
+    prov: "Barcelona", ccaa: "Cataluña", clima: "mediterraneo", mar: true,
+    entorno: "en la desembocadura del Besòs, al norte mismo de Barcelona",
+    rasgo: "la desembocadura es plana y abierta, y el viento de mar entra aquí sin edificio ni relieve que lo frene",
+    matiz: "el río llega al mar con el caudal de toda la cuenca, y en verano su agua está varios grados más caliente que la de la playa",
+  },
+  "es/sant-andreu-de-la-barca": {
+    prov: "Barcelona", ccaa: "Cataluña", clima: "mediterraneo",
+    entorno: "en el valle del Llobregat, entre Martorell y el delta",
+    rasgo: "el valle se estrecha aquí y el aire que sube del delta se acelera, de modo que la tarde de verano tiene más viento que el llano de abajo",
+    matiz: "el río pasa pegado al casco y su humedad se nota de madrugada, cuando la niebla se queda sobre el cauce y no sobre las calles",
+  },
+  "es/sant-feliu-de-guixols": {
+    prov: "Girona", ccaa: "Cataluña", clima: "mediterraneo", mar: true, viento: "el garbí",
+    entorno: "en la costa sur del Baix Empordà, al fondo de una bahía entre puntas rocosas",
+    rasgo: "las Gavarres se levantan justo detrás y cortan la tramontana, que aquí llega mucho más floja que en el Alt Empordà",
+    matiz: "el garbí entra del suroeste cada tarde de verano y levanta mar de fondo en pocas horas",
+  },
+  "es/sant-feliu-de-llobregat": {
+    prov: "Barcelona", ccaa: "Cataluña", clima: "mediterraneo",
+    entorno: "entre la sierra de Collserola y la vega del Llobregat",
+    rasgo: "la vega de regadío y la sierra de encima dan dos aires distintos, y en verano el de abajo llega húmedo y el de arriba seco",
+    matiz: "el cultivo de la rosa se instaló aquí por los inviernos suaves de la vega, que permiten flor al aire libre casi todo el año",
+  },
+  "es/sant-joan-despi": {
+    prov: "Barcelona", ccaa: "Cataluña", clima: "mediterraneo",
+    entorno: "en el llano del delta del Llobregat, a las puertas de Barcelona",
+    rasgo: "el nivel del agua subterránea está a pocos metros, y el suelo húmedo tarda más en calentarse que el asfalto de al lado",
+    matiz: "la brisa de mar sube por el delta sin obstáculo, y a mediodía ya se nota a diez kilómetros de la playa",
+  },
+  "es/sant-pere-de-ribes": {
+    prov: "Barcelona", ccaa: "Cataluña", clima: "mediterraneo",
+    entorno: "en el Garraf, a tres kilómetros de la costa de Sitges",
+    rasgo: "el macizo calcáreo de detrás no retiene agua en superficie, y las rieras del término solo llevan caudal unas horas al año",
+    matiz: "la xarel·lo de estas laderas madura con noches más frescas que en el llano del Penedès, a pocos kilómetros",
+  },
+  "es/sant-vicenc-dels-horts": {
+    prov: "Barcelona", ccaa: "Cataluña", clima: "mediterraneo",
+    entorno: "en la margen derecha del Llobregat, al pie de la sierra del Ordal",
+    rasgo: "el Ordal le pone sombra a la tarde en invierno, y el sol se va aquí antes que en la otra orilla del río",
+    matiz: "los pozos del valle bajan de nivel en verano más por el riego de la huerta que por la falta de lluvia",
+  },
+  "es/santa-perpetua-de-mogoda": {
+    prov: "Barcelona", ccaa: "Cataluña", clima: "mediterraneo",
+    entorno: "en el llano del Vallès, aguas arriba de la confluencia del Ripoll",
+    rasgo: "el llano desnudo se calienta deprisa con el sol de la mañana, y la tarde de julio marca aquí más que en las laderas de alrededor",
+    matiz: "la niebla de invierno nace sobre el Ripoll y se extiende por el llano, y el sol tarda hasta media mañana en abrirla",
+  },
+  "es/valls": {
+    prov: "Tarragona", ccaa: "Cataluña", clima: "mediterraneo",
+    entorno: "en el Alt Camp, entre el Camp de Tarragona y las sierras de Prades",
+    rasgo: "el Camp se abre al mar en abanico y el aire marino sube por él, pero a esta altura llega ya sin la humedad de la costa",
+    matiz: "el calçot se planta en verano y se come en invierno, porque necesita el frío de enero para estar en su punto",
+  },
+  "es/vilafranca-del-penedes": {
+    prov: "Barcelona", ccaa: "Cataluña", clima: "mediterraneo",
+    entorno: "en el centro del Penedès, entre el Garraf y Montserrat",
+    rasgo: "el llano está abierto al mar por el sur y cerrado al norte, y la marinada entra cada tarde con un par de horas de retraso",
+    matiz: "la viña del cava necesita esa diferencia entre el día y la noche para mantener la acidez, y por eso se planta aquí y no en la costa",
+  },
 
   // ── Comunitat Valenciana ─────────────────────────────────────────────────────────────────
   "es/valencia": {
@@ -1209,6 +1281,42 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     entorno: "en el curso bajo del Turia, donde el río se encaja entre terrazas",
     rasgo: "las terrazas del río suben en escalones y cada uno gana unos metros, lo justo para que la helada se quede en el fondo",
     matiz: "el bosque de ribera del parque natural da sombra al cauce, y a su abrigo la tarde de julio marca dos o tres grados menos",
+  },
+  "es/sant-joan-dalacant": {
+    prov: "Alicante", ccaa: "Comunitat Valenciana", clima: "semiarido",
+    entorno: "en la huerta de Alicante, a dos kilómetros de la playa de San Juan",
+    rasgo: "la huerta queda entre la sierra y la playa, y la brisa de mar la cruza entera antes de llegar al interior",
+    matiz: "el almendro y el algarrobo de la huerta vieja aguantan la sequía porque se plantaron para eso, siglos antes del riego a presión",
+  },
+  "es/sueca": {
+    prov: "Valencia", ccaa: "Comunitat Valenciana", clima: "mediterraneo", mar: true,
+    entorno: "en la Ribera Baixa, entre la Albufera y la desembocadura del Júcar",
+    rasgo: "el arrozal se inunda y se seca por calendario, y una lámina de agua de miles de hectáreas cambia la humedad del aire de toda la comarca",
+    matiz: "la cosecha coincide con las primeras tormentas fuertes del otoño, y un septiembre adelantado deja el grano en el barro",
+  },
+  "es/villajoyosa": {
+    prov: "Alicante", ccaa: "Comunitat Valenciana", clima: "semiarido", mar: true,
+    entorno: "en la costa de la Marina Baixa, donde las sierras llegan casi hasta el mar",
+    rasgo: "las sierras caen al agua y dejan un corredor estrecho, de modo que la brisa marina y la de montaña se suceden sin solaparse",
+    matiz: "la lluvia media ronda los trescientos milímetros, y el relieve la reparte tan desigual que a cinco kilómetros tierra adentro cae el doble",
+  },
+  "es/villena": {
+    prov: "Alicante", ccaa: "Comunitat Valenciana", clima: "mediterraneo-continentalizado",
+    entorno: "en el corredor del Alto Vinalopó, a más de quinientos metros",
+    rasgo: "el corredor conecta la meseta con la costa, y por él baja el aire frío del interior que luego se queda en el fondo del valle",
+    matiz: "las heladas se cuentan aquí por decenas cada invierno, en una provincia que tiene fama de no conocerlas",
+  },
+  "es/vinaros": {
+    prov: "Castellón", ccaa: "Comunitat Valenciana", clima: "mediterraneo", mar: true, viento: "el cierzo",
+    entorno: "en el extremo norte de la costa de Castellón, cerca del delta del Ebro",
+    rasgo: "la costa se abre al nordeste y recibe de lleno el viento que baja del valle del Ebro, seco y frío en invierno",
+    matiz: "el langostino se pesca en el fondo de arena de delante, y su temporada sigue a la temperatura del agua, máxima en septiembre",
+  },
+  "es/xirivella": {
+    prov: "Valencia", ccaa: "Comunitat Valenciana", clima: "mediterraneo",
+    entorno: "en la huerta oeste de Valencia, entre la ciudad y el nuevo cauce del Turia",
+    rasgo: "el nuevo cauce pasa por el sur y hace de línea fría, y en las noches claras la diferencia entre sus dos orillas es medible",
+    matiz: "la huerta que queda es poca, y donde se riega la madrugada de verano llega un grado más fresca que en la calle de al lado",
   },
 
   // ── Andalucía ────────────────────────────────────────────────────────────────────────────
@@ -1627,6 +1735,18 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     rasgo: "el Estrecho obliga al aire a pasar por un embudo, y aquí el viento solo tiene dos direcciones posibles",
     matiz: "el levante trae nube baja y humedad, el poniente abre el cielo, y entre los dos se reparten casi todos los días del año",
   },
+  "es/tomares": {
+    prov: "Sevilla", ccaa: "Andalucía", clima: "mediterraneo",
+    entorno: "en el Aljarafe, sobre la primera loma al oeste de Sevilla",
+    rasgo: "el caserío se extiende por una loma sin arbolado alto, y en agosto la sombra escasea más que en el centro de Sevilla",
+    matiz: "la lluvia del año cabe entre noviembre y marzo, y de junio a septiembre el riego del jardín es la única agua que llega al suelo",
+  },
+  "es/vicar": {
+    prov: "Almería", ccaa: "Andalucía", clima: "semiarido", calima: true,
+    entorno: "en el Poniente almeriense, al pie de la sierra de Gádor",
+    rasgo: "la sierra de Gádor frena el aire del norte y deja el campo de abajo al sol, que es lo que hizo posible el invernadero",
+    matiz: "el plástico cubre el llano entero y devuelve la luz hacia arriba, de modo que el suelo se calienta menos de lo que este sol daría",
+  },
 
   // ── Región de Murcia ─────────────────────────────────────────────────────────────────────
   "es/murcia": {
@@ -1694,6 +1814,24 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     entorno: "en el extremo norte del Mar Menor, entre las salinas y el Mediterráneo",
     rasgo: "la lengua de arena que separa la laguna del mar es tan estrecha que las dos orillas tienen temperatura y oleaje distintos el mismo día",
     matiz: "las salinas funcionan con la evaporación del verano, y hacen falta meses de sol y de viento para que la sal cuaje",
+  },
+  "es/torre-pacheco": {
+    prov: "Murcia", ccaa: "Región de Murcia", clima: "semiarido",
+    entorno: "en el centro del campo de Cartagena, entre la sierra y el Mar Menor",
+    rasgo: "el campo es un llano abierto que se calienta de día y se enfría de noche sin nada que lo frene, salvo el aire que llega de la laguna",
+    matiz: "el regadío depende del agua del trasvase, de modo que la cosecha se decide en la cuenca del Tajo y no en el cielo de aquí",
+  },
+  "es/totana": {
+    prov: "Murcia", ccaa: "Región de Murcia", clima: "semiarido",
+    entorno: "al pie de Sierra Espuña, sobre el valle del Guadalentín",
+    rasgo: "la sierra se levanta más de mil metros justo detrás, y entre su cumbre y el valle hay dos climas que no se parecen",
+    matiz: "el valle queda al abrigo de los frentes del oeste, que descargan en la sierra y llegan abajo ya vacíos",
+  },
+  "es/yecla": {
+    prov: "Murcia", ccaa: "Región de Murcia", clima: "mediterraneo-continentalizado",
+    entorno: "en el altiplano del norte de la Región de Murcia, a unos seiscientos metros",
+    rasgo: "la sierra del Carche separa los dos altiplanos, y el de aquí queda algo más alto y por tanto algo más frío",
+    matiz: "el invierno deja heladas de noviembre a abril y el verano máximas de treinta y cinco, y la viña vive de ese contraste",
   },
 
   // ── Aragón ───────────────────────────────────────────────────────────────────────────────
@@ -1814,12 +1952,36 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     rasgo: "la bocana es el punto por donde entra el mar, y la marea se nota aquí en el nivel del agua más que en ningún tramo de aguas arriba",
     matiz: "la galerna se ve llegar como una línea blanca sobre el Abra, y el viento cambia de golpe cuando cruza la bocana",
   },
+  "es/santurtzi": {
+    prov: "Bizkaia", ccaa: "País Vasco", clima: "oceanico", mar: true, viento: "la galerna",
+    entorno: "en la orilla del Abra, al pie del monte Serantes",
+    rasgo: "el Serantes se levanta justo detrás y le quita el sur, de modo que el viento de tierra llega aquí ya desviado",
+    matiz: "la sardina se pesca de mayo a septiembre, cuando el agua se calienta, y la flota mira el parte del mar antes que el del cielo",
+  },
+  "es/sestao": {
+    prov: "Bizkaia", ccaa: "País Vasco", clima: "oceanico",
+    entorno: "en la margen izquierda de la ría, aguas arriba del Abra",
+    rasgo: "la ladera sube rápido desde el agua, y entre la ribera y lo alto del casco hay casi cien metros de diferencia",
+    matiz: "el aire frío se queda en el fondo de la ría las noches de invierno, y la parte alta del pueblo amanece con dos grados más",
+  },
+  "es/zarautz": {
+    prov: "Gipuzkoa", ccaa: "País Vasco", clima: "oceanico", mar: true, viento: "la galerna",
+    entorno: "en la costa de Gipuzkoa, al abrigo de Talaimendi y sobre una playa larga y abierta",
+    rasgo: "la playa queda abierta al noroeste y recibe el oleaje del Cantábrico sin filtro, que es lo que la hizo famosa entre los surfistas",
+    matiz: "la marea descubre una plataforma rocosa muy ancha, y con ella la rompiente de la tarde no se parece a la de la mañana",
+  },
   "es/pamplona": {
     prov: "Navarra", ccaa: "Navarra", clima: "oceanico",
     entorno: "en la cuenca que abre el Arga, entre el Pirineo y la Ribera",
     rasgo: "la cuenca está entre dos mundos: el frente atlántico llega hasta aquí y la sequedad del sur empieza a la vuelta",
     matiz: "la lluvia se reparte todo el año con máximo en invierno, y las heladas son frecuentes de diciembre a marzo",
     viento: "el cierzo",
+  },
+  "es/tudela": {
+    prov: "Navarra", ccaa: "Navarra", clima: "mediterraneo-continentalizado", viento: "el cierzo",
+    entorno: "en la Ribera del Ebro, en el sur de Navarra",
+    rasgo: "el valle del Ebro se abre aquí del todo, y el cierzo lo recorre de noroeste a sureste sin encontrar nada que lo frene",
+    matiz: "la verdura de la Ribera se cría con el agua del río y con una amplitud térmica que concentra el sabor, no con la lluvia",
   },
   "es/logrono": {
     prov: "La Rioja", ccaa: "La Rioja", clima: "mediterraneo-continentalizado",
@@ -2002,6 +2164,12 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     rasgo: "la península termina en un cabo bajo, y la niebla que entra del Atlántico lo cubre cuando el interior está despejado",
     matiz: "el puerto es uno de los mayores de Europa en pesca fresca, y las salidas se deciden por el estado del mar antes que por la lluvia",
   },
+  "es/vilagarcia-de-arousa": {
+    prov: "Pontevedra", ccaa: "Galicia", clima: "oceanico", mar: true,
+    entorno: "en la orilla este de la ría de Arousa, al abrigo de la isla de Cortegada",
+    rasgo: "la isla y los bajos de delante rompen el oleaje, y la ría queda aquí tan quieta que parece un lago",
+    matiz: "el agua dulce que entra por el Ulla baja la salinidad de la ría tras cada semana de lluvia, y el molusco lo nota antes que nadie",
+  },
 
   // ── Castilla y León ──────────────────────────────────────────────────────────────────────
   "es/valladolid": {
@@ -2146,6 +2314,24 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     rasgo: "la comarca hace de bisagra entre la meseta y el sureste: la altura le da inviernos manchegos y la cercanía a Murcia, veranos de levante",
     matiz: "el esparto y el olivo aguantan aquí un verano en el que cuatro meses seguidos apenas suman diez milímetros",
   },
+  "es/tomelloso": {
+    prov: "Ciudad Real", ccaa: "Castilla-La Mancha", clima: "mediterraneo-continentalizado",
+    entorno: "en el centro de La Mancha, sobre una llanura de viñedo sin un cerro a la vista",
+    rasgo: "la llanura no tiene nada que modere el día, y entre la madrugada y la tarde de julio hay veinte grados de diferencia",
+    matiz: "el viñedo manchego vive con menos de cuatrocientos milímetros, y la cepa resiste porque la raíz busca el agua a varios metros",
+  },
+  "es/valdepenas": {
+    prov: "Ciudad Real", ccaa: "Castilla-La Mancha", clima: "mediterraneo-continentalizado",
+    entorno: "en el sur de La Mancha, a la entrada del paso de Despeñaperros",
+    rasgo: "el paso al sur es la única salida del aire de la meseta hacia Andalucía, y con viento del norte la diferencia entre los dos lados es de varios grados",
+    matiz: "la viña de aquí se poda contando con heladas hasta abril, un riesgo que a cien kilómetros al sur ya no existe",
+  },
+  "es/villarrobledo": {
+    prov: "Albacete", ccaa: "Castilla-La Mancha", clima: "mediterraneo-continentalizado",
+    entorno: "en el llano manchego, en el noroeste de la provincia de Albacete",
+    rasgo: "el llano a setecientos metros junta la sequedad de La Mancha con las heladas de la meseta, y la primavera llega aquí con retraso",
+    matiz: "el acuífero de debajo sostiene el regadío, y su nivel responde a la lluvia de varios años y no a la de una temporada",
+  },
 
   // ── Extremadura ──────────────────────────────────────────────────────────────────────────
   "es/badajoz": {
@@ -2186,6 +2372,12 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     entorno: "a la entrada del valle del Jerte, sobre un meandro del río",
     rasgo: "el valle hace de corredor entre la sierra y la llanura extremeña, y por él baja de noche el aire frío de arriba",
     matiz: "la dehesa de alrededor aguanta cuatro meses sin lluvia porque la encina llega con la raíz adonde el verano ya no seca",
+  },
+  "es/villanueva-de-la-serena": {
+    prov: "Badajoz", ccaa: "Extremadura", clima: "mediterraneo",
+    entorno: "en las Vegas del Guadiana, en la confluencia con el Zújar",
+    rasgo: "dos ríos se juntan en el término y su vega conjunta es llana y ancha, sin un accidente que corte el viento",
+    matiz: "el regadío mantiene el campo verde en pleno agosto, cuando el secano de alrededor está completamente seco",
   },
 
   // ── Illes Balears ────────────────────────────────────────────────────────────────────────
@@ -2244,6 +2436,24 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     entorno: "en el llano entre Palma y la Serra, a las puertas de la bahía",
     rasgo: "el llano queda abierto a la bahía por el sur y a la Serra por el norte, y el viento del día cambia de uno a otro al caer la tarde",
     matiz: "en julio y agosto la humedad de la noche pasa del ochenta por ciento, y eso pesa en la sensación más que los grados del termómetro",
+  },
+  "es/sant-antoni-de-portmany": {
+    prov: "Illes Balears", ccaa: "Illes Balears", clima: "mediterraneo", mar: true,
+    entorno: "en la bahía del oeste de Ibiza, abierta al poniente",
+    rasgo: "la bahía mira al oeste, de modo que el sol se pone sobre el agua y el calor de la tarde dura aquí más que en la costa este",
+    matiz: "la isla recibe menos de cuatrocientos milímetros al año y casi todos entre octubre y febrero, así que el verano no cuenta",
+  },
+  "es/sant-josep": {
+    prov: "Illes Balears", ccaa: "Illes Balears", clima: "mediterraneo", mar: true,
+    entorno: "en el suroeste de Ibiza, bajo la cumbre de sa Talaia",
+    rasgo: "el término reúne la cumbre de la isla y sus salinas, y entre los dos extremos cambian tanto el viento como la humedad",
+    matiz: "el aeropuerto queda en el llano del sur, donde el viento es más constante y la niebla prácticamente no existe",
+  },
+  "es/santa-eularia-des-riu": {
+    prov: "Illes Balears", ccaa: "Illes Balears", clima: "mediterraneo", mar: true,
+    entorno: "en la costa este de Ibiza, junto al único río de las Baleares",
+    rasgo: "ese río apenas lleva agua, y su cauce es la prueba de que en la isla la lluvia viene en golpes y no en temporadas",
+    matiz: "la costa este queda al abrigo del poniente, y sus calas son las primeras en calmarse cuando el viento rola",
   },
 
   // ── Canarias ─────────────────────────────────────────────────────────────────────────────
@@ -2382,6 +2592,12 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     entorno: "en la costa del valle de La Orotava, al norte de Tenerife",
     rasgo: "la costa queda al pie de un valle que sube hasta la cumbre, y la nube del alisio se detiene arriba y deja el borde del mar más claro",
     matiz: "el agua del mar se mueve entre los diecinueve y los veinticuatro grados a lo largo del año, y el aire la sigue de cerca",
+  },
+  "es/tacoronte": {
+    prov: "Santa Cruz de Tenerife", ccaa: "Canarias", clima: "subtropical", mar: true, calima: true, viento: "los alisios",
+    entorno: "en la vertiente norte de Tenerife, entre la costa y el monte de La Esperanza",
+    rasgo: "el término sube de la orilla al bosque, y la viña se planta justo en la franja donde el alisio deja humedad pero no niebla cerrada",
+    matiz: "el vino del norte se corta en agosto, antes que en la Península, porque aquí la uva madura con menos calor y más luz",
   },
 
   // ── Ciudades autónomas ───────────────────────────────────────────────────────────────────
