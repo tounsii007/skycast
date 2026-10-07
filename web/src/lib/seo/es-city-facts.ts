@@ -570,6 +570,12 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     rasgo: "el valle encajado retiene el aire frío del amanecer y suma grados a la tarde de verano",
     matiz: "agosto es el mes de máximas más altas y enero el de las mínimas más bajas, sin apenas transición entre ellos",
   },
+  "es/arroyomolinos": {
+    prov: "Madrid", ccaa: "Comunidad de Madrid", clima: "mediterraneo-continentalizado",
+    entorno: "en el llano del suroeste madrileño, sobre terreno abierto y sin relieve",
+    rasgo: "no hay nada que frene el viento, y las noches despejadas se enfrían más que en la capital",
+    matiz: "mayo y noviembre reparten el agua del año, y julio y agosto quedan en seco",
+  },
 
   // ── Cataluña ─────────────────────────────────────────────────────────────────────────────
   "es/barcelona": {
@@ -761,6 +767,18 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     rasgo: "varias rieras confluyen aquí, y una tormenta repartida por el valle acaba junta en un solo cauce",
     matiz: "septiembre y octubre dan los episodios intensos del año, muy por encima de cualquier mes de invierno",
   },
+  "es/barbera-del-valles": {
+    prov: "Barcelona", ccaa: "Cataluña", clima: "mediterraneo",
+    entorno: "entre el Ripoll y el corredor del bajo Vallès",
+    rasgo: "es una de las zonas más urbanizadas del llano, y el asfalto devuelve de noche el calor que acumula de día",
+    matiz: "la niebla de invierno se asienta en el fondo del valle, y el otoño reparte el agua del año",
+  },
+  "es/calafell": {
+    prov: "Tarragona", ccaa: "Cataluña", clima: "mediterraneo", mar: true,
+    entorno: "en la costa del Baix Penedès, entre la playa y las primeras lomas",
+    rasgo: "el pueblo viejo está arriba y el nuevo en la arena, y entre los dos hay un par de grados en una noche de invierno",
+    matiz: "el invierno es templado y el verano seco, con septiembre como el mes de los episodios fuertes",
+  },
 
   // ── Comunitat Valenciana ─────────────────────────────────────────────────────────────────
   "es/valencia": {
@@ -903,6 +921,54 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     entorno: "en la Plana Baixa, entre el Mijares y el mar",
     rasgo: "el llano regado queda entre el río y el mar, y la humedad se nota más que en el secano de al lado",
     matiz: "octubre reparte el agua del año y julio es el mes más seco y más caluroso",
+  },
+  "es/alaquas": {
+    prov: "Valencia", ccaa: "Comunitat Valenciana", clima: "mediterraneo",
+    entorno: "en el borde de la huerta, pegada al oeste de la capital",
+    rasgo: "a esta distancia del mar la brisa llega ya debilitada, y la tarde de verano pesa más que en la costa",
+    matiz: "el otoño trae casi toda el agua del año en pocos episodios, y el resto del calendario queda seco",
+  },
+  "es/alboraya": {
+    prov: "Valencia", ccaa: "Comunitat Valenciana", clima: "mediterraneo", mar: true,
+    entorno: "en la huerta al norte de la capital, con la playa a un paso",
+    rasgo: "la huerta regada mantiene el aire húmedo, y entre los campos y la arena hay menos de dos kilómetros",
+    matiz: "el agua del mar llega a su punto más cálido a finales de agosto, cuando la lluvia aún no ha empezado",
+  },
+  "es/aldaia": {
+    prov: "Valencia", ccaa: "Comunitat Valenciana", clima: "mediterraneo",
+    entorno: "junto al barranco de la Saleta, en el llano del oeste valenciano",
+    rasgo: "el barranco atraviesa el casco urbano, de modo que una tormenta de media hora se nota en la calle antes que en el campo",
+    matiz: "septiembre y octubre dan los episodios fuertes, y el resto del año apenas suma",
+  },
+  "es/algemesi": {
+    prov: "Valencia", ccaa: "Comunitat Valenciana", clima: "mediterraneo",
+    entorno: "entre el Júcar y el Magro, en el centro de la Ribera",
+    rasgo: "dos ríos confluyen cerca, y una crecida de otoño puede llegar desde las dos cuencas a la vez",
+    matiz: "las crecidas llegan en septiembre y octubre, y entre junio y agosto el cauce baja casi vacío",
+  },
+  "es/almassora": {
+    prov: "Castellón", ccaa: "Comunitat Valenciana", clima: "mediterraneo", mar: true,
+    entorno: "en la desembocadura del Mijares, en el centro de la Plana",
+    rasgo: "el río llega aquí al mar, y la franja regada de su vega cambia la humedad frente al secano vecino",
+    matiz: "octubre reparte el agua, el verano se queda seco, y el mar sigue templado hasta noviembre",
+  },
+  "es/benicarlo": {
+    prov: "Castellón", ccaa: "Comunitat Valenciana", clima: "mediterraneo", mar: true,
+    entorno: "en la costa del Baix Maestrat, al pie de la sierra de Irta",
+    rasgo: "la sierra llega casi al mar y deja una franja estrecha donde la brisa manda sobre la temperatura",
+    matiz: "el invierno es suave y el verano largo, con las primeras lluvias de verdad a finales de septiembre",
+  },
+  "es/burjassot": {
+    prov: "Valencia", ccaa: "Comunitat Valenciana", clima: "mediterraneo",
+    entorno: "al norte mismo de la capital, sobre la terraza de la huerta",
+    rasgo: "la ciudad creció unida a la capital y comparte con ella la isla de calor de la noche",
+    matiz: "el agua del año llega en otoño, y el verano pasa sin apenas una tormenta",
+  },
+  "es/burriana": {
+    prov: "Castellón", ccaa: "Comunitat Valenciana", clima: "mediterraneo", mar: true,
+    entorno: "en la Plana Baixa, entre los naranjales y el mar",
+    rasgo: "el naranjal regado llega hasta la playa, y lo que lo amenaza son las noches claras de enero, no el mar",
+    matiz: "el invierno es suave y las heladas raras, pero una sola noche despejada basta para dañar la cosecha",
   },
 
   // ── Andalucía ────────────────────────────────────────────────────────────────────────────
@@ -1147,6 +1213,60 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     rasgo: "a esta altura el invierno es frío de verdad y la nieve cae algunos años, a cuarenta kilómetros de la costa",
     matiz: "la sierra recoge bastante más agua que la campiña, y en invierno la nieve no es una rareza",
   },
+  "es/adra": {
+    prov: "Almería", ccaa: "Andalucía", clima: "semiarido", mar: true, calima: true,
+    entorno: "al borde del golfo, donde la sierra de Gádor baja hasta el mar",
+    rasgo: "el mar entra en una costa sin abrigo, y la brisa recorta la tarde más de lo que lo hace en el llano de detrás",
+    matiz: "la temperatura del agua sostiene un invierno sin heladas, y la lluvia se concentra en dos o tres tardes de otoño",
+  },
+  "es/alcala-la-real": {
+    prov: "Jaén", ccaa: "Andalucía", clima: "mediterraneo-continentalizado",
+    entorno: "sobre un cerro fortificado, a más de novecientos metros",
+    rasgo: "a esta altura el olivar se hiela algunas noches, algo que la campiña del Guadalquivir no conoce",
+    matiz: "el invierno es frío y largo para lo andaluz, y de julio a septiembre no cae prácticamente nada",
+  },
+  "es/alhaurin-de-la-torre": {
+    prov: "Málaga", ccaa: "Andalucía", clima: "mediterraneo", viento: "el terral",
+    entorno: "en el valle del Guadalhorce, bajo la sierra de Mijas",
+    rasgo: "el valle abre un pasillo desde la costa, y la brisa marina alcanza este punto tierra adentro",
+    matiz: "la lluvia es de invierno, y en verano el viento de tierra sube la máxima varios grados sobre la de la playa",
+  },
+  "es/alhaurin-el-grande": {
+    prov: "Málaga", ccaa: "Andalucía", clima: "mediterraneo", viento: "el terral",
+    entorno: "en una ladera a media altura, mirando al valle del Guadalhorce",
+    rasgo: "a esta altura las noches refrescan bastante más que en el fondo del valle, y las heladas no son desconocidas",
+    matiz: "el invierno trae el agua y después vienen cinco meses secos, con tardes muy calurosas",
+  },
+  "es/almonte": {
+    prov: "Huelva", ccaa: "Andalucía", clima: "mediterraneo",
+    entorno: "al borde del arenal de Doñana, entre pinares y marisma",
+    rasgo: "la marisma de al lado se inunda en invierno y se seca en verano, y con ella cambia la humedad del aire",
+    matiz: "el invierno concentra la lluvia y el verano no da nada, con noches templadas por la cercanía del océano",
+  },
+  "es/andujar": {
+    prov: "Jaén", ccaa: "Andalucía", clima: "mediterraneo",
+    entorno: "en la vega del Guadalquivir, al pie de Sierra Morena",
+    rasgo: "la sierra de detrás frena el aire del norte y el valle encierra el calor de la tarde",
+    matiz: "julio y agosto están entre los más calurosos del país, y de diciembre a marzo cae el agua del año",
+  },
+  "es/arcos-de-la-frontera": {
+    prov: "Cádiz", ccaa: "Andalucía", clima: "mediterraneo",
+    entorno: "sobre un tajo que el Guadalete rodea, al borde de la sierra gaditana",
+    rasgo: "el pueblo está en alto y el embalse a sus pies, y entre los dos la noche se comporta de otra manera",
+    matiz: "el invierno es la estación lluviosa y el verano seco, con máximas que superan las de la costa gaditana",
+  },
+  "es/barbate": {
+    prov: "Cádiz", ccaa: "Andalucía", clima: "mediterraneo", mar: true, viento: "el poniente",
+    entorno: "entre el cabo de Trafalgar y una playa de pinares, al borde del Atlántico",
+    rasgo: "aquí el viento del Estrecho ha perdido ya fuerza y el del océano manda más que él",
+    matiz: "el verano no deja prácticamente nada y el otoño tarda en arrancar, así que la sequía se alarga hasta noviembre",
+  },
+  "es/baza": {
+    prov: "Granada", ccaa: "Andalucía", clima: "mediterraneo-continentalizado",
+    entorno: "en una hoya alta cercada de sierras, a más de ochocientos metros",
+    rasgo: "la hoya es una trampa de aire frío, y en invierno amanece con heladas que la costa granadina no imagina",
+    matiz: "el contraste entre el día y la noche es de los mayores de Andalucía, y el verano es seco y corto",
+  },
 
   // ── Región de Murcia ─────────────────────────────────────────────────────────────────────
   "es/murcia": {
@@ -1166,6 +1286,18 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     entorno: "en la vega del Segura, aguas arriba de la capital murciana",
     rasgo: "aguas arriba del regadío, el campo abierto se hiela en invierno más que la huerta de abajo",
     matiz: "el verano es seco y muy caluroso, y el agua del año cae en pocos episodios de otoño",
+  },
+  "es/aguilas": {
+    prov: "Murcia", ccaa: "Región de Murcia", clima: "semiarido", mar: true,
+    entorno: "entre dos bahías, bajo un castillo que domina el mar",
+    rasgo: "esta esquina del sureste queda a sotavento de todo, y la lluvia que viene del Atlántico se ha gastado antes de llegar",
+    matiz: "los totales anuales rondan los doscientos litros, y el invierno es de los más templados de la península",
+  },
+  "es/alcantarilla": {
+    prov: "Murcia", ccaa: "Región de Murcia", clima: "semiarido",
+    entorno: "en el punto donde la vega del Segura se estrecha, al oeste de la capital murciana",
+    rasgo: "el regadío de la vega sube la humedad y rebaja la máxima frente al secano que la rodea",
+    matiz: "la lluvia llega en otoño en dos o tres episodios, y el verano se alarga de junio a septiembre sin nada",
   },
 
   // ── Aragón ───────────────────────────────────────────────────────────────────────────────
@@ -1232,6 +1364,18 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     matiz: "los totales anuales están entre los más altos de la península, y el otoño es el máximo",
     viento: "la galerna",
   },
+  "es/arrasate-mondragon": {
+    prov: "Gipuzkoa", ccaa: "País Vasco", clima: "oceanico",
+    entorno: "en un valle estrecho del alto Deba, cerrado por montes",
+    rasgo: "el valle es tan cerrado que el sol de invierno tarda en entrar y las laderas guardan la humedad todo el día",
+    matiz: "llueve en los doce meses, el total anual está entre los más altos del país, y la niebla es frecuente",
+  },
+  "es/basauri": {
+    prov: "Bizkaia", ccaa: "País Vasco", clima: "oceanico",
+    entorno: "en el fondo del valle del Nervión, aguas arriba de la capital",
+    rasgo: "el valle es estrecho y las laderas lo cierran, así que el aire se renueva peor que en la ría abierta",
+    matiz: "no hay mes seco, y el invierno concentra los días de lluvia continua",
+  },
   "es/pamplona": {
     prov: "Navarra", ccaa: "Navarra", clima: "oceanico",
     entorno: "en la cuenca que abre el Arga, entre el Pirineo y la Ribera",
@@ -1245,6 +1389,12 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     rasgo: "el valle queda a sotavento de la sierra, y eso le resta lluvia y le suma horas de sol frente a la vertiente norte",
     matiz: "el verano es más seco que en la vertiente norte, y el agua del año llega en primavera y otoño",
     viento: "el cierzo",
+  },
+  "es/calahorra": {
+    prov: "La Rioja", ccaa: "La Rioja", clima: "mediterraneo-continentalizado", viento: "el cierzo",
+    entorno: "en la ribera del Ebro, en el extremo oriental riojano",
+    rasgo: "aquí el valle es ya más seco que en la cabecera, y el viento del noroeste lo barre con regularidad",
+    matiz: "el verano es caluroso y seco, y el invierno trae nieblas que pueden durar días seguidos",
   },
 
   // ── Asturias · Cantabria ─────────────────────────────────────────────────────────────────
@@ -1280,6 +1430,12 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     entorno: "en la cuenca del Besaya, en el centro de Cantabria",
     rasgo: "el interior pierde la influencia directa del mar y gana niebla, heladas y amplitud térmica",
     matiz: "las heladas de invierno son más frecuentes que en la costa, y la lluvia se reparte por todo el año",
+  },
+  "es/camargo": {
+    prov: "Cantabria", ccaa: "Cantabria", clima: "oceanico", mar: true,
+    entorno: "al fondo de la bahía de Santander, sobre la marisma interior",
+    rasgo: "la marisma se llena y se vacía con la marea, y el aire sobre ella no se seca nunca",
+    matiz: "llueve en los doce meses, y la niebla de la bahía es casi tan frecuente como la lluvia",
   },
 
   // ── Galicia ──────────────────────────────────────────────────────────────────────────────
@@ -1329,6 +1485,12 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     rasgo: "la ría larga y estrecha encierra la humedad, y la niebla de verano entra desde el mar abierto con el viento del nordeste",
     matiz: "llueve en todos los meses, y los días de niebla se concentran en el verano",
     viento: "el nordés",
+  },
+  "es/arteixo": {
+    prov: "A Coruña", ccaa: "Galicia", clima: "oceanico", mar: true, viento: "el nordés",
+    entorno: "en la costa al oeste del golfo Ártabro, abierta al Atlántico",
+    rasgo: "la costa mira al noroeste y recibe los frentes antes que la ría que tiene al lado",
+    matiz: "llueve en todos los meses, y el viento del noroeste sopla con fuerza buena parte del invierno",
   },
 
   // ── Castilla y León ──────────────────────────────────────────────────────────────────────
@@ -1386,6 +1548,12 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     rasgo: "la sierra de al lado le quita lluvia y le añade frío, con heladas posibles hasta bien entrada la primavera",
     matiz: "las heladas se extienden de noviembre a abril, y mayo suele ser el mes de más tormentas",
   },
+  "es/aranda-de-duero": {
+    prov: "Burgos", ccaa: "Castilla y León", clima: "mediterraneo-continentalizado",
+    entorno: "en la ribera del Duero, en el sur de la provincia burgalesa",
+    rasgo: "el valle queda por debajo del páramo y recoge de noche el aire frío que baja de él",
+    matiz: "las heladas pasan de ochenta noches al año y aún alcanzan mayo, con un verano corto y seco",
+  },
 
   // ── Castilla-La Mancha ───────────────────────────────────────────────────────────────────
   "es/albacete": {
@@ -1432,6 +1600,24 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     rasgo: "el valle cerrado al sur retiene el aire frío del amanecer y suma calor a las tardes de julio",
     matiz: "el verano es seco y caluroso de junio a septiembre, el agua del año cae entre octubre y mayo, y las heladas de enero son frecuentes en el fondo del valle",
   },
+  "es/alcazar-de-san-juan": {
+    prov: "Ciudad Real", ccaa: "Castilla-La Mancha", clima: "mediterraneo-continentalizado",
+    entorno: "en el centro del llano manchego, junto a las lagunas de la Mancha Húmeda",
+    rasgo: "las lagunas de al lado son someras y estacionales, y en verano se secan hasta desaparecer",
+    matiz: "de junio a septiembre la evaporación se lleva mucho más de lo que cae, y el balance solo se recupera en invierno",
+  },
+  "es/almansa": {
+    prov: "Albacete", ccaa: "Castilla-La Mancha", clima: "mediterraneo-continentalizado",
+    entorno: "en un corredor entre sierras, a casi setecientos metros",
+    rasgo: "el corredor une la meseta con el Levante y canaliza el viento casi siempre en la misma dirección",
+    matiz: "enero hiela con frecuencia y julio pasa de los treinta y cinco grados, con la lluvia en mayo y octubre",
+  },
+  "es/azuqueca-de-henares": {
+    prov: "Guadalajara", ccaa: "Castilla-La Mancha", clima: "mediterraneo-continentalizado",
+    entorno: "en la vega del Henares, ya en tierra de la Alcarria",
+    rasgo: "el fondo de la vega acumula el aire frío de la noche, y la ciudad amanece por debajo del páramo que la domina",
+    matiz: "las heladas son frecuentes de noviembre a marzo, y el verano es seco y de tardes calurosas",
+  },
 
   // ── Extremadura ──────────────────────────────────────────────────────────────────────────
   "es/badajoz": {
@@ -1454,6 +1640,12 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     rasgo: "el centro de la llanura queda lejos de cualquier relieve, y el verano aquí es de los más largos de la península",
     matiz: "el verano se alarga de junio a septiembre sin apenas lluvia, y el invierno reparte el agua del año",
     viento: "el ábrego",
+  },
+  "es/almendralejo": {
+    prov: "Badajoz", ccaa: "Extremadura", clima: "mediterraneo", viento: "el ábrego",
+    entorno: "en la llanura de Tierra de Barros, entre viñedos",
+    rasgo: "el suelo arcilloso retiene el agua del invierno y la devuelve al viñedo en primavera",
+    matiz: "la vendimia cae en septiembre, justo antes de que vuelvan los frentes del oeste, y es el invierno el que llena el suelo",
   },
 
   // ── Illes Balears ────────────────────────────────────────────────────────────────────────
@@ -1548,6 +1740,24 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     rasgo: "sin relieve que condense la humedad, esta es una de las islas con menos lluvia del archipiélago",
     matiz: "la lluvia anual rara vez pasa de los cien litros, y el verano es completamente seco",
     viento: "los alisios",
+  },
+  "es/adeje": {
+    prov: "Santa Cruz de Tenerife", ccaa: "Canarias", clima: "subtropical", mar: true, calima: true, viento: "los alisios",
+    entorno: "en la vertiente suroeste de Tenerife, al pie del barranco del Infierno",
+    rasgo: "a sotavento del macizo central el alisio llega ya seco, y esta ladera es de las más soleadas del archipiélago",
+    matiz: "la lluvia anual se reduce a unos pocos días y el agua del mar se mantiene templada los doce meses",
+  },
+  "es/aguimes": {
+    prov: "Las Palmas", ccaa: "Canarias", clima: "subtropical", calima: true, viento: "los alisios",
+    entorno: "en la vertiente sureste de Gran Canaria, entre barrancos secos",
+    rasgo: "el municipio sube del llano costero hasta la cumbre, y el alisio solo alcanza la parte alta",
+    matiz: "abajo la lluvia es casi nula y arriba no lo es, y entre los dos extremos median pocos kilómetros",
+  },
+  "es/arucas": {
+    prov: "Las Palmas", ccaa: "Canarias", clima: "subtropical", calima: true, viento: "los alisios",
+    entorno: "en la vertiente norte de Gran Canaria, bajo una montaña de piedra oscura",
+    rasgo: "esta cara recibe el alisio de lleno, y la nube baja le da un verdor que el sur de la isla no tiene",
+    matiz: "el mar de nubes se queda enganchado a la ladera buena parte del año, y por eso aquí se cultiva lo que el sur no puede",
   },
 
   // ── Ciudades autónomas ───────────────────────────────────────────────────────────────────
