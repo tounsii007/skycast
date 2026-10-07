@@ -11,6 +11,20 @@ const LANGS = LOCALES.map((l) => l.code);
 // さいたま und ひたちなか sind Hiragana, つくば ebenso — also keine reine Kanji-Pruefung.
 const JAPANISCH = /^[々〆぀-ヿ一-鿿ー]+$/u;
 
+// UND EINE ZWEITE FORM, seit Charge 4a: 「<Ortsname>（<Traegergemeinde>）」.
+//
+// Die 105 Seiten dieser Charge sind keine Gemeindesitze, sondern Stadtteile (浅草, 秋葉原, 四谷)
+// und bis 2006 eingemeindete Altgemeinden (与野, 武生, 今市). Bei ihnen traegt die Gemeindeform
+// einen HISTORISCHEN Zustand — 「与野市の天気」 behauptete eine Gemeinde, die seit 2001 nicht mehr
+// existiert —, also faellt sie. Damit fehlt aber, was sie geleistet hat: die Wortgrenze und die
+// Unterscheidung vom Gattungswort. Der Anker wechselt darum von der Endung auf die heutige
+// Traegergemeinde, und die steht in vollbreiten Klammern dahinter.
+//
+// Der ORTSNAME steht VORNE, weil er das Suchwort ist: 「浅草 天気」 wird getippt,
+// 「台東区浅草 天気」 kaum. Behauptet wird nichts Falsches — 浅草 LIEGT in 台東区, und 与野 LIEGT
+// in さいたま市, auch wenn 与野市 nicht mehr existiert.
+const MIT_TRAEGER = /^([々〆぀-ヿ一-鿿ー]+)（([々〆぀-ヿ一-鿿ー]+)）$/u;
+
 /** Die Bezirksnamen, die ihr 区 BEHALTEN. Gemessen, nicht gewaehlt — siehe
  *  place-ja-city-names.ts: 「港 天気」 schlaegt auf Haefen, 「北 天気」 auf andere Orte.
  *
@@ -59,8 +73,49 @@ describe("JA_CITY_NAMES — die Tabelle selbst", () => {
   it("jeder Wert ist in japanischer Schrift geschrieben", () => {
     // Das ist die Pruefung, die den eigentlichen Befund festnagelt: eine Zeile, die aus
     // Versehen den lateinischen Namen traegt, waere genau der Mangel, den diese Datei behebt.
-    const latein = Object.entries(JA_CITY_NAMES).filter(([, ja]) => !JAPANISCH.test(ja));
+    const latein = Object.entries(JA_CITY_NAMES)
+      .filter(([, ja]) => !JAPANISCH.test(ja) && !MIT_TRAEGER.test(ja));
     expect(latein, `nicht japanisch: ${JSON.stringify(latein)}`).toEqual([]);
+  });
+
+  it("die Traegerklammer nennt eine GEMEINDE und nicht irgendetwas", () => {
+    // Die Klammer ist die Stelle, an der diese Charge etwas BEHAUPTET, und darum wird sie
+    // geprueft: ihr Inhalt muss auf eine Gemeindeform enden (市/区/町/村). 「浅草（台東区）」 ist
+    // eine Aussage ueber die Lage; 「浅草（東京都）」 waere eine ueber die Praefektur und damit
+    // Sache der Titelklammer, 「浅草（下町）」 waere gar keine.
+    //
+    // Die Kette mit einem Verwaltungsbezirk ist ausdruecklich erlaubt und sogar die genauere
+    // Form: 「嵐山（京都市右京区）」, 「青葉台（横浜市青葉区）」, 「春田（名古屋市中川区）」 — dort
+    // existiert der Bezirk nur als Teil seiner Stadt, und die Adressform nennt beide.
+    const schlecht: string[] = [];
+    for (const [en, ja] of Object.entries(JA_CITY_NAMES)) {
+      const m = MIT_TRAEGER.exec(ja);
+      if (!m) continue;
+      // Die Klammer nennt eine GEMEINDE — oder, als Rueckfall, die PRAEFEKTUR. Der Rueckfall ist
+      // fuer die vier Orte da, deren Traegergemeinde den Ortsnamen ENTHAELT: 「串木野（いちき串木野市）」
+      // stellte 串木野 zweimal in neun Zeichen. Ohne Klammer nannten diese Seiten aber in keinem
+      // Element ihre Lage, waehrend alle anderen einen Traeger zeigen — also 「串木野（鹿児島県）」.
+      // Dazu 「吉岡（宮城県大和町）」: es gibt mehrere 大和町, und 吉岡町 existiert in 群馬県, also
+      // traegt die Klammer dort beides.
+      if (!/[市区町村県府都]$/u.test(m[2]!)) schlecht.push(`${en} = ${ja}`);
+      // Und die Klammer darf nicht wiederholen, was der Name schon sagt.
+      if (m[2]!.includes(m[1]!) || m[1]!.includes(m[2]!)) schlecht.push(`${en} = ${ja} (doppelt)`);
+    }
+    // UND ZWEI, BEI DENEN DER ANKER VORNE STEHT. 「妻の天気」 heisst woertlich „das Wetter der
+    // Ehefrau", 「巻の天気」 „das Wetter der Rolle“ — im Titel traegt die Klammer das noch, im
+    // Fliesstext nicht, wo die Vorlagen den blanken Namen satzinitial setzen. Und das
+    // Suchwort-Argument, das sonst den Ortsnamen nach vorn zwingt, greift hier nicht: niemand
+    // tippt 「妻 天気」 in der Hoffnung auf diesen Ort. Also die Adressform.
+    const ANKER_VORNE: Readonly<Record<string, string>> = {
+      Tsuma: "西都市妻", Maki: "新潟市巻",
+    };
+    for (const [en, erwartet] of Object.entries(ANKER_VORNE)) {
+      expect(JA_CITY_NAMES[en], `${en} braucht den Anker vorne`).toBe(erwartet);
+    }
+    expect(schlecht, `Traegerklammer ohne Gemeinde: ${JSON.stringify(schlecht)}`).toEqual([]);
+    // Gegenprobe: es MUSS solche Namen geben, sonst prueft der Test nichts.
+    const mit = Object.values(JA_CITY_NAMES).filter((ja) => MIT_TRAEGER.test(ja));
+    expect(mit.length, "keine Traegerklammer — steht Charge 4a noch?").toBeGreaterThanOrEqual(100);
   });
 
   it("kein Wert traegt das Suffix 市, 町 oder 村", () => {

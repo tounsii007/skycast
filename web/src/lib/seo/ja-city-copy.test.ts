@@ -884,9 +884,33 @@ describe("Namensschicht und Faktentabelle laufen nicht auseinander", () => {
     // Die Richtung ist absichtlich einseitig: Fakten OHNE Namenszeile sind in Ordnung — rund
     // dreissig japanische Orte tragen ihren Namen aus einer aelteren Exonymtabelle
     // (CJK_EXONYMS), und die Namensschicht fuehrt sie darum gar nicht.
-    const ohne = Object.keys(JA_CITY_NAMES)
-      .map((en) => ({ en, slug: slugify(en) }))
-      .filter((x) => !(x.slug in JA_STAEDTE));
+    //
+    // AUSGENOMMEN DIE TRAEGERKLAMMER, seit Charge 4a. Ein Wert der Form 「<Ort>（<Gemeinde>）」
+    // gehoert zu einer Seite, die KEIN Gemeindesitz ist — ein Stadtteil oder eine eingemeindete
+    // Altgemeinde —, und die haben absichtlich keine Faktenzeile: `full` waere dort die amtliche
+    // Gemeindeform, die es nicht gibt, und die Faktentabelle soll fuer die 799 Sitze streng
+    // bleiben. Diese Seiten gewinnen den NAMEN (Titel, H1, JSON-LD, Nachbarlisten) und behalten
+    // die gemeinsame Titelvorlage; die Absaetze kommen, wenn sie eine eigene Tabelle haben.
+    //
+    // Der Befund, den dieser Test urspruenglich fand (`gifu` hatte einen Namen und keine Zeile),
+    // bleibt damit gefangen: ein GEMEINDESITZ traegt nie eine Traegerklammer.
+    const MIT_TRAEGER = /（[^）]+）$/u;
+    // VIER OHNE KLAMMER, und zwar weil die Traegergemeinde den Ortsnamen ENTHAELT — dann sagt die
+    // Klammer nichts, sie wiederholt. Sie gehoeren trotzdem zu Charge 4a und haben darum keine
+    // Faktenzeile; ohne Klammer kann der Test sie nicht selbst erkennen, also stehen sie hier mit
+    // ihrer Traegergemeinde:
+    //   oami       大網   in 大網白里市
+    //   kushikino  串木野  in いちき串木野市
+    //   onoda      小野田  in 山陽小野田市
+    //   yokoshiba  横芝   in 横芝光町
+    // Die vier tragen seit der Gegenlesung die PRAEFEKTUR in der Klammer, haben also wieder eine
+    // — geblieben sind die zwei, bei denen der Anker VORNE steht (西都市妻, 新潟市巻), weil der
+    // blanke Name dort ein Gattungswort ist und als Suchbegriff wertlos.
+    const OHNE_KLAMMER_4A = new Set(["tsuma", "maki"]);
+    const ohne = Object.entries(JA_CITY_NAMES)
+      .filter(([, ja]) => !MIT_TRAEGER.test(ja))
+      .map(([en]) => ({ en, slug: slugify(en) }))
+      .filter((x) => !(x.slug in JA_STAEDTE) && !OHNE_KLAMMER_4A.has(x.slug));
     expect(ohne.map((x) => `${x.en} -> ${x.slug}`),
       `${ohne.length} Namensschluessel ohne Faktenzeile`).toEqual([]);
   });

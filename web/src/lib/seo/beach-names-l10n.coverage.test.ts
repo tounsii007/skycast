@@ -111,6 +111,16 @@ describe("beach-names-l10n coverage", () => {
       // prefecture — see place-ja-city-names.test.ts. Agreeing with it here would put a city's
       // name on an island's beach.
       "okinawa",
+      // Shimoda (34.67, 138.945, "Izu-peninsula white sand") is 下田市 in 静岡県. The city table's
+      // answer is a different 下田, 583 km away: the place store holds FIFTEEN records under this
+      // name, and the largest is the one in 高知県 (32.946 / 132.986, 32'694) — bigger than the
+      // Izu town (21'402) — so the name-keyed table resolves to it, and since that 下田 merged
+      // into 四万十市 in 2005 its display carries the carrier bracket 下田（四万十市）.
+      //
+      // Worth knowing beyond this gate: that also means 下田市 静岡県 has no city weather page of
+      // its own. `shimoda` is the only slug in the Japanese sitemap that starts with it, and it
+      // serves the Kōchi record. Same pattern as 府中町 広島県.
+      "shimoda",
     ]);
     for (const b of BEACHES) {
       const slug = curatedSlug(b.name);
