@@ -16,6 +16,7 @@ import { hasProjectionData, periodLabel, BASELINE_PERIOD } from "@/lib/climate-c
 import { projectionMetadata, projectionLd, warmingCategory, heatClassKey, type SubSeg } from "@/lib/seo/climate-change";
 import { getClimateDict, fmt } from "@/lib/seo/climate-change-i18n";
 import { buildContent, signed, round, oneDp, pctStr } from "@/lib/seo/climate-change-content";
+import { nlCityCopy, type NlCityView } from "@/lib/seo/nl-city-copy";
 import { ClimateChangeShell, ClimateChangeFallback } from "@/components/seo/climate/ClimateChangeShell";
 import {
   ChangeCard, WarmingStripes, TrajectoryChart, SeasonWarmingBars, SeasonPrecipBars, CompareBars, ModelRangeBar, Panel, seasonLabels, type Tone,
@@ -74,7 +75,17 @@ export async function renderClimateChange(seg: SubSeg, slug: string, lang: strin
   // not emit the crawlable sub-page tabs / climate / best-time links — they'd just fan Googlebot
   // across the noindex climate sub-cluster (future/heat-risk/…) in all 34 languages.
   const indexable = citySecondaryIndexableLang(city, lang);
-  const shellProps = { city, active: seg, h1: content.h1, lead: content.lead, context: content.context, modelCount: models, computedAt: proj.computedAt, ld, faqs: content.faqs, d, lang, indexable } as const;
+  // Die vier Unterseiten sind GESCHWISTER: derselbe Ort, eine Klick-Entfernung auseinander.
+  // Jede bekommt darum einen EIGENEN Schluessel in der niederlaendischen Schicht, sonst stuende
+  // viermal dieselbe Zeile ueber dieselbe Stadt.
+  const NL_VIEW: Readonly<Record<SubSeg, NlCityView>> = {
+    future: "climatefuture",
+    "temperature-change": "climatetemp",
+    "heat-risk": "climateheat",
+    "rainfall-change": "climaterain",
+  };
+  const extraContext = nlCityCopy(NL_VIEW[seg], lang, city);
+  const shellProps = { city, active: seg, h1: content.h1, lead: content.lead, context: content.context, extraContext, modelCount: models, computedAt: proj.computedAt, ld, faqs: content.faqs, d, lang, indexable } as const;
 
   if (seg === "future") {
     const cat = warmingCategory(proj.meanTemp.delta);

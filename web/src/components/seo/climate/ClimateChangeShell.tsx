@@ -106,6 +106,7 @@ export function ClimateChangeShell({
   h1,
   lead,
   context,
+  extraContext,
   modelCount,
   computedAt,
   ld,
@@ -122,6 +123,11 @@ export function ClimateChangeShell({
   /** The per-city context paragraph (buildContent). Optional so the data-less fallback shell,
    *  which has no projection to interpret, can leave it out. */
   context?: string;
+  /** Ein zweiter, SPRACHEIGENER Absatz — derzeit die niederlaendische Ortsschicht
+   *  (lib/seo/nl-city-copy). Diese vier Unterseiten trugen bis zum 07.10.2026 in keiner
+   *  Sprachschicht etwas Ortsgenaues; `context` ist je Sprache gleich gebaut, dieser hier
+   *  gilt nur fuer diesen einen Ort. Undefined ueberall sonst, also aendert sich nichts. */
+  extraContext?: string;
   modelCount: number;
   computedAt?: string;
   ld: string;
@@ -162,6 +168,7 @@ export function ClimateChangeShell({
 
       <ViewTitle view="climate" title={h1} summary={lead}>
         {context && <p className="mt-2 text-sm leading-relaxed text-ink-soft">{context}</p>}
+        {extraContext && <p className="mt-2 text-sm leading-relaxed text-ink-soft">{extraContext}</p>}
       </ViewTitle>
 
       {/* sub-navigation across the climate-change set — only when indexable (below the 50k gate

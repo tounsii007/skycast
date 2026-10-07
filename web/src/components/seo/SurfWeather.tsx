@@ -37,6 +37,7 @@ import { ExploreMore, ExploreGroup } from "./ExploreMore";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { ps } from "@/lib/seo/i18n-seo-pages";
+import { nlCityCopy } from "@/lib/seo/nl-city-copy";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { dayColumnLabel } from "@/lib/day-column";
@@ -68,6 +69,10 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
   const cityLabel = cityLabelWithRegion(cityName, city, lang);
   const prefix = lang === "en" ? "" : `/${lang}`;
   const p = (k: string, vars?: Record<string, string | number>) => ps(lang, `surf.${k}`, vars);
+  // Nederlandse alinea voor Nederlandse kustplaatsen (lib/seo/nl-city-copy). Deze weergave had
+  // tot 07.10.2026 in GEEN enkele taallaag een alinea. Undefined overal elders — en ook
+  // landinwaarts, want een zin over golven hoort niet onder een plaats in Twente.
+  const nlContext = nlCityCopy("surf", lang, city);
   const n = (v: number | null, digits = 0) => (v == null ? "—" : fmtNum(v, bcp, { maximumFractionDigits: digits }));
   const mtr = (v: number | null) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 1 })} m`);
   const sec = (v: number | null) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 0 })} s`);
@@ -325,6 +330,10 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
         )}
         <p className="relative mt-3 text-[12px] leading-relaxed text-ink-dim">{p("splitNote")}</p>
       </section>
+
+      {nlContext && (
+        <p className="max-w-[75ch] px-1 text-sm leading-relaxed text-ink-soft">{nlContext}</p>
+      )}
 
       {/* ── Der Tagesverlauf: die Stunden, in denen man tatsaechlich ins Wasser geht ───── */}
       {hourBars.length >= 4 && (

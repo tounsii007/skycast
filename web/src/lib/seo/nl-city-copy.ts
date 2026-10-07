@@ -115,7 +115,16 @@ export type NlCityView =
   | "soaring"
   | "confidence"
   | "flood"
-  | "outdoor";
+  | "outdoor"
+  // De vijf laatste, toegevoegd op 07.10.2026: de enige ACTIEVE plaatsroutes die in geen
+  // enkele taallaag een alinea droegen. De vier klimaatsubpagina's zijn broers en zussen van
+  // elkaar en staan één klik uit elkaar, dus elk krijgt een EIGEN sleutel — anders staat er
+  // viermaal dezelfde alinea over dezelfde stad.
+  | "surf"
+  | "climatefuture"
+  | "climatetemp"
+  | "climateheat"
+  | "climaterain";
 
 /** De sjablonen van één weergave. `water` dient alleen waar de fiche een water draagt; een
  *  plaats zonder water ziet die regels nooit. */
@@ -345,6 +354,56 @@ const SJABLONEN: Record<NlCityView, Sjablonen> = {
       "Wind en gevoelstemperatuur bepalen rond {city} of buiten zijn aangenaam is, vaker dan de regenkans dat doet. De plaats ligt {ligging}. {mechaniek}.",
     ],
   },
+  surf: {
+    basis: [
+      "Golven voor de kust bij {city} worden niet hier gemaakt maar op de Noordzee, en de deining die aankomt is dagen eerder op gang gebracht. De plaats ligt {ligging}. {mechaniek}.",
+      "Of het water bij {city} te berijden is, beslist de wind van de voorgaande uren meer dan die van dit moment. De plaats ligt {ligging}. {mechaniek}.",
+      "Aflandige wind maakt de golven bij {city} schoner en zeewind maakt ze rommelig, bij precies dezelfde hoogte. De plaats ligt {ligging}. {mechaniek}.",
+      "Het getij verschuift elke dag bijna een uur, zodat het beste moment voor {city} nooit twee dagen achtereen hetzelfde is. De plaats ligt {ligging}. {mechaniek}.",
+      "De Noordzee is ondiep, en daardoor bouwt zij sneller golven op dan een oceaan maar laat ze ook sneller weer wegzakken. Bij {city} is dat aan de kort opeenvolgende sets te merken. De plaats ligt {ligging}. {mechaniek}.",
+      "Watertemperatuur beslist bij {city} langer over het seizoen dan de golfhoogte: het water is pas laat in de zomer op zijn warmst en in februari op zijn koudst. De plaats ligt {ligging}. {mechaniek}.",
+    ],
+  },
+  climatefuture: {
+    basis: [
+      "Wat het klimaat van {city} de komende decennia doet, is geen verwachting voor een dag maar een richting over jaren. De plaats ligt {ligging}. {mechaniek}.",
+      "De modellen voor {city} verschillen onderling meer over het tempo dan over de richting. De plaats ligt {ligging}. {mechaniek}.",
+      "Een scenario voor {city} beschrijft wat er gebeurt als de uitstoot een bepaald pad volgt, en niet wat er zeker gebeurt. De plaats ligt {ligging}. {mechaniek}.",
+      "Het klimaat van {city} verschuift niet gelijkmatig over het jaar: de winters veranderen sneller dan de zomers. De plaats ligt {ligging}. {mechaniek}.",
+      "Wat hier staat gaat over dertigjarige gemiddelden rond {city} en niet over het weer van een seizoen. De plaats ligt {ligging}. {mechaniek}.",
+      "De ligging van {city} verandert niet mee, en juist daarom blijft zij de beste sleutel om een projectie te lezen: {ligging}. {mechaniek}.",
+    ],
+  },
+  climatetemp: {
+    basis: [
+      "De opwarming rond {city} valt in de winter sterker uit dan in de zomer, en dat verschuift vooral het aantal vorstdagen. De plaats ligt {ligging}. {mechaniek}.",
+      "Een gemiddelde die een graad opschuift, verplaatst bij {city} de uitersten verder dan dat ene cijfer doet vermoeden. De plaats ligt {ligging}. {mechaniek}.",
+      "De nachten worden rond {city} sneller zachter dan de dagen warmer, en dat is in de cijfers eerder te zien dan op straat. De plaats ligt {ligging}. {mechaniek}.",
+      "Niet elke maand schuift rond {city} even hard op; het jaargemiddelde verbergt dat. De plaats ligt {ligging}. {mechaniek}.",
+      "Het groeiseizoen rond {city} begint eerder en eindigt later dan een generatie geleden, en dat telt voor de landbouw zwaarder dan een warme zomerdag. De plaats ligt {ligging}. {mechaniek}.",
+      "Wat de temperatuur bij {city} doet, hangt ook af van wat eronder ligt: water, veen en zand reageren alle drie anders. De plaats ligt {ligging}. {mechaniek}.",
+    ],
+  },
+  climateheat: {
+    basis: [
+      "Hitte wordt rond {city} niet door de middag maar door de nacht gevaarlijk: zonder afkoeling stapelt de warmte zich over dagen op. De plaats ligt {ligging}. {mechaniek}.",
+      "Het aantal warme dagen rond {city} groeit sneller dan de gemiddelde temperatuur, omdat de staart van de verdeling het eerst opschuift. De plaats ligt {ligging}. {mechaniek}.",
+      "Steen en asfalt houden in {city} warmte vast die het omliggende land allang kwijt is, en dat verschil groeit met elke hittegolf. De plaats ligt {ligging}. {mechaniek}.",
+      "Luchtvochtigheid beslist rond {city} of een warme dag draaglijk is, en in een laaggelegen land is zij zelden laag. De plaats ligt {ligging}. {mechaniek}.",
+      "Een tropennacht is rond {city} een beter alarm dan een recordmiddag, want zij meet wat het lichaam niet kan uitrusten. De plaats ligt {ligging}. {mechaniek}.",
+      "Schaduw en wind doen rond {city} meer tegen hitte dan een paar graden minder op de meter. De plaats ligt {ligging}. {mechaniek}.",
+    ],
+  },
+  climaterain: {
+    basis: [
+      "Niet de jaarsom verandert rond {city} het meest, maar de verdeling: meer in één keer, en langere droge perioden ertussen. De plaats ligt {ligging}. {mechaniek}.",
+      "Een rioolstelsel rond {city} is op een normale bui ontworpen, en juist de hoosbui groeit het hardst. De plaats ligt {ligging}. {mechaniek}.",
+      "Warmere lucht houdt meer vocht vast, en dat maakt de zware buien rond {city} zwaarder zonder dat het vaker regent. De plaats ligt {ligging}. {mechaniek}.",
+      "Droogte en wateroverlast nemen rond {city} tegelijk toe, en dat klinkt tegenstrijdig tot je naar de verdeling over het jaar kijkt. De plaats ligt {ligging}. {mechaniek}.",
+      "Wat er rond {city} valt telt minder dan wat de bodem eronder kan opnemen. De plaats ligt {ligging}. {mechaniek}.",
+      "Een natte winter en een droge zomer schuiven rond {city} verder uit elkaar, en de grondwaterstand volgt die beweging met maanden vertraging. De plaats ligt {ligging}. {mechaniek}.",
+    ],
+  },
 };
 
 /**
@@ -442,6 +501,11 @@ export function nlCityCopy(view: NlCityView, lang: string, place: NlPlaatsRef): 
 export function nlSjabloon(view: NlCityView, city: string, f: NlStadFeiten, zaad: string): string | null {
   const pool = SJABLONEN[view];
   if (!pool) return null;
+  // SURF SCHRIJFT ALLEEN AAN DE KUST. De pagina zelf verschijnt al alleen waar er
+  // zeegegevens zijn, maar dat is een vraag over het modelrooster die hier niet te
+  // beantwoorden is. Een zin over golven onder een plaats in Twente zou onzin zijn, en
+  // een sjabloon kan het verschil niet zien — de fiche wel.
+  if (view === "surf" && f.streek !== "kust" && f.streek !== "wadden") return null;
   const alle = f.water ? [...pool.basis, ...(pool.water ?? [])] : [...pool.basis];
   // Dezelfde reden als bij keuze(): de pariteit van een ruwe stableHash is de pariteit van de
   // tekensom, en twee plaatsen met dezelfde pariteit zouden op ELKE weergave dezelfde

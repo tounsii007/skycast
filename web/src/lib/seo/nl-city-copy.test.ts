@@ -356,7 +356,7 @@ describe("nl-city-copy: die Sjablonen", () => {
   ]);
 
   it("liest ueberhaupt Sjablonen", () => {
-    expect(NL_CITY_VIEWS.length).toBe(19);
+    expect(NL_CITY_VIEWS.length).toBe(24);
     expect(alleSjablonen.length).toBeGreaterThan(55);
   });
 
@@ -407,17 +407,33 @@ describe("nl-city-copy: die Sjablonen", () => {
 });
 
 describe("nl-city-copy: der gerenderte Satz", () => {
+  // `zin` kann fuer `surf` null sein, und das ist der Vertrag und kein Fehler: eine Zeile ueber
+  // golven hoort alleen bij een kustplaats. Alles hieronder laat die nullen daarom weg en
+  // prueft sie in einem EIGENEN Test, damit „fehlt ueberall" nicht als Erfolg durchgeht.
   const alles = RIJEN.flatMap(({ slug, f }) =>
     NL_CITY_VIEWS.map((view) => ({
       slug,
       view,
       zin: nlSjabloon(view, slug, f, `${slug}|${view}`),
     })),
-  );
+  ).filter((a) => a.zin !== null);
 
-  it("rendert jede Ansicht fuer jeden Ort", () => {
-    expect(alles.length).toBe(RIJEN.length * 19);
+  it("rendert jede Ansicht fuer jeden Ort, ausser surf im Binnenland", () => {
+    const kust = RIJEN.filter((r) => r.f.streek === "kust" || r.f.streek === "wadden").length;
+    expect(alles.length).toBe(RIJEN.length * 23 + kust);
     for (const { slug, view, zin } of alles) expect(zin, `${slug}/${view}`).toBeTruthy();
+  });
+
+  // Das Tor in beide Richtungen. Ein Tor, das ueberall schliesst, sieht aus wie ein Tor, das
+  // wirkt — der zweite Teil ist der, der das ausschliesst.
+  it("schreibt surf an der Kueste und nirgends sonst", () => {
+    for (const { slug, f } of RIJEN) {
+      const aanKust = f.streek === "kust" || f.streek === "wadden";
+      const zin = nlSjabloon("surf", slug, f, `${slug}|surf`);
+      expect(zin === null, `${slug} (${f.streek})`).toBe(!aanKust);
+    }
+    const kust = RIJEN.filter((r) => r.f.streek === "kust" || r.f.streek === "wadden");
+    expect(kust.length, "zu wenige Kuestenorte, um das Tor zu pruefen").toBeGreaterThan(10);
   });
 
   it("laesst keine Fuge stehen und bleibt ein Absatz", () => {
@@ -477,7 +493,7 @@ describe("nl-city-copy: der gerenderte Satz", () => {
       const twee = mijn.filter((a) => a.zin!.includes(f.eigen2)).length;
       expect(een, `${slug}: eigen`).toBeGreaterThan(7);
       expect(twee, `${slug}: eigen2`).toBeGreaterThan(7);
-      expect(een + twee, slug).toBe(19);
+      expect(een + twee, slug).toBe(mijn.length);
       // Und die Streek-Zeile steht hier NICHT mehr: sie ist je Landschaft woertlich gleich und
       // war damit der groesste Zwillingsbeitrag.
       for (const a of mijn) {
@@ -553,7 +569,7 @@ describe("nl-city-copy: der gerenderte Satz", () => {
       const teksten = [
         nlCityProfile("nl", plaats(slug, NAMEN[slug] ?? slug))!,
         ...nlCityFaq("nl", plaats(slug, NAMEN[slug] ?? slug)).map((x) => x.a),
-        ...NL_CITY_VIEWS.map((v) => nlSjabloon(v, naam, f, `${slug}|${v}`)!),
+        ...NL_CITY_VIEWS.map((v) => nlSjabloon(v, naam, f, `${slug}|${v}`)).filter((z): z is string => z !== null),
       ];
       for (const t of teksten) {
         expect(t, `${slug}: "${t.slice(0, 120)}"`).not.toContain(`, in ${f.prov}`);
