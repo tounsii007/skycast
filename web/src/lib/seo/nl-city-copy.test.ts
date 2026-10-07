@@ -32,6 +32,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { slugify } from "@/lib/slug";
 import { OUTLOOK_CITIES } from "@/lib/outlook-cities";
+import { NL_SITEMAP_SLUGS } from "./nl-sitemap-slugs";
 import { localizedCity } from "@/lib/place-i18n";
 import {
   NL_CC,
@@ -190,11 +191,16 @@ describe("nl-city-facts: die Faktentabelle", () => {
   // haetten neunzehn Seiten ohne Absatz gelassen. Beim LESEN sahen die Zeilen tadellos aus.
   //
   // Hier ist der Kandidat Den Haag: der Speicher fuehrt ihn als „The Hague", also ist der Slug
-  // `the-hague` und nicht `den-haag`. OUTLOOK_CITIES ist die im Repo liegende Top-200-je-Land-
-  // Teilmenge und damit die einzige Ortsnamensquelle ohne Datenbank; fuer die Niederlande
-  // reicht sie bis 18.553 Einwohner hinunter, also unter jede Schwelle, die hier zaehlt.
-  it("hat keinen Schluessel, der keinen Ort im Ortsspeicher erreicht", () => {
-    const bekend = new Set(Object.keys(NAMEN));
+  // `the-hague` und nicht `den-haag`.
+  //
+  // BELEGT GEGEN BEIDE OFFLINE-QUELLEN, und seit dem 07.10.2026 ist das noetig. Keine der
+  // beiden allein deckt die Tabelle: OUTLOOK_CITIES ist die Top-200-je-Land-Teilmenge und endet
+  // fuer die Niederlande bei 18.553 Einwohnern, kennt also die kleinen Gemeenten nicht; die
+  // Sitemap-Momentaufnahme wiederum fuehrt zwoelf Orte NICHT, deren Seiten mit 200 und `index`
+  // antworten. Mit nur einer der beiden erklaerte dieser Test die halbe Tabelle faelschlich
+  // fuer tot — genau das tat er, als Charge 5 landete.
+  it("hat keinen Schluessel, der keinen Ort erreicht", () => {
+    const bekend = new Set([...Object.keys(NAMEN), ...NL_SITEMAP_SLUGS]);
     const dood = RIJEN.map((r) => r.slug).filter((s) => !bekend.has(s));
     expect(dood, `Schluessel ohne Ort: ${dood.join(", ")}`).toEqual([]);
   });
@@ -216,40 +222,70 @@ describe("nl-city-facts: die Faktentabelle", () => {
     expect(mist, `ohne Zeile: ${mist.join(", ")}`).toEqual([]);
   });
 
-  // ── DAS ABSCHLUSSKRITERIUM ───────────────────────────────────────────────────────────────
+  // ── DAS ABSCHLUSSKRITERIUM, UND ES MISST JETZT DIE RICHTIGE GRUNDGESAMTHEIT ─────────────
   //
-  // "Alle Chargen durch" ist kein Abschluss. Der Abschluss ist: JEDER niederlaendische Ort
-  // ueber der Indexschwelle hat entweder eine Zeile oder einen benannten Grund. Die deutsche
-  // Kampagne hat genau so geschlossen — 603 Schluessel, 763 Sitemap-URLs, 160 protokollierte
-  // Ausnahmen, Rest null.
+  // "Alle Chargen durch" ist kein Abschluss. Der Abschluss ist: JEDE niederlaendische Ortsseite,
+  // die Google angeboten wird, hat entweder eine Zeile oder einen benannten Grund.
   //
-  // Die Ausnahmen hier sind ausnahmslos STADTTEILE. Der Pool fuehrt sie mit eigener
-  // Einwohnerzahl und am Namen sind sie nicht von einer Kleinstadt zu unterscheiden; das ist
-  // die Falle, in die die deutsche Kampagne mit Wandsbek und Neukoelln lief. Jede steht hier
-  // mit ihrer Stadt dabei, damit ein spaeterer Leser sieht, dass sie geprueft und nicht
-  // vergessen wurde.
-  it("deckt jeden niederlaendischen Ort ab 20.000 ab, oder nennt den Grund", () => {
-    const WIJKEN: Readonly<Record<string, string>> = {
-      "leidsche-rijn": "Utrecht", "de-meern": "Utrecht", hoogvliet: "Rotterdam",
-      ypenburg: "Den Haag", assendelft: "Zaanstad", hoensbroek: "Heerlen",
-      "noordwijk-binnen": "Noordwijk", "amsterdam-zuidoost": "Amsterdam",
-      "velsen-zuid": "Velsen",
-    };
-    // Hoofddorp und Zaandam stehen bewusst NICHT hier. Formal sind auch sie Kerne groesserer
-    // Gemeenten (Haarlemmermeer, Zaanstad), aber beide sind eigenstaendige Staedte mit eigenem
-    // Zentrum, eigenem Bahnhof und eigenem Namen in der Suche — und bei Hoofddorp liegt die
-    // Gemeente-Hauptstadt sogar im Ort selbst. Die Trennlinie ist nicht die Verwaltung, sondern
-    // ob der Ort ein eigenes Wetter und einen eigenen gesuchten Namen hat. Die zweite Zusage
-    // unten faengt es, wenn jemand sie spaeter doch in die Ausnahmeliste schiebt.
-    const offen = OUTLOOK_CITIES.filter((c) => c.countryCode === "NL" && c.pop >= 20_000)
-      .map((c) => slugify(c.name))
-      .filter((s) => !NL_STEDEN[`nl/${s}`] && !(s in WIJKEN));
-    expect(offen, `ohne Zeile und ohne Grund: ${offen.join(", ")}`).toEqual([]);
+  // BIS ZUM 07.10.2026 MASS DIESER TEST GEGEN `OUTLOOK_CITIES`, UND DAS WAR FALSCH. Das ist die
+  // im Repo liegende Top-200-je-Land-Teilmenge; fuer die Niederlande endet sie bei 18.553
+  // Einwohnern, und sie ist NICHT das, was in der Sitemap steht. Die Sitemap fuehrt 229
+  // Ortsseiten, die Tabelle hatte 174 Schluessel — 48 indexierbare Seiten blieben unsichtbar,
+  // waehrend dieser Test gruen stand. Ein gruener Waechter, der die falsche Menge misst, misst
+  // nichts. Gegenprobe gegen `NL_SITEMAP_SLUGS`, die datierte Momentaufnahme.
+  //
+  // Die Ausnahmen sind ausnahmslos STADTTEILE, jede mit ihrer Stadt dabei. Der Ortsspeicher
+  // fuehrt sie mit eigener Einwohnerzahl und am Namen sind sie nicht von einer Kleinstadt zu
+  // unterscheiden — die Falle, in die die deutsche Kampagne mit Wandsbek und Neukoelln lief.
+  const WIJKEN: Readonly<Record<string, string>> = {
+    "leidsche-rijn": "Utrecht", "de-meern": "Utrecht", hoogvliet: "Rotterdam",
+    "groot-ijsselmonde": "Rotterdam", ommoord: "Rotterdam", ypenburg: "Den Haag",
+    assendelft: "Zaanstad", hoensbroek: "Heerlen", "noordwijk-binnen": "Noordwijk",
+    "amsterdam-zuidoost": "Amsterdam", "nieuw-west": "Amsterdam", "velsen-zuid": "Velsen",
+    "maastricht-oost": "Maastricht", "maastricht-west": "Maastricht",
+    centrum: "Rotterdam", noord: "Amsterdam", oost: "Amsterdam", west: "Amsterdam",
+    zuid: "Amsterdam",
+  };
+
+  it("deckt jede niederlaendische Sitemap-URL ab, oder nennt den Grund", () => {
+    const offen = NL_SITEMAP_SLUGS.filter((s) => !NL_STEDEN[`nl/${s}`] && !(s in WIJKEN));
+    expect(offen, `Sitemap-URL ohne Zeile und ohne Grund: ${offen.join(", ")}`).toEqual([]);
 
     // Und die Gegenrichtung: eine Ausnahme, fuer die inzwischen doch eine Zeile geschrieben
-    // wurde, ist ein Widerspruch und kein Zufall — dann stimmt die Liste nicht mehr.
+    // wurde, ist ein Widerspruch — dann stimmt die Liste nicht mehr.
     const doppelt = Object.keys(WIJKEN).filter((s) => NL_STEDEN[`nl/${s}`]);
     expect(doppelt, `als Ausnahme gefuehrt UND mit Zeile: ${doppelt.join(", ")}`).toEqual([]);
+
+    // Und jede Ausnahme muss es ueberhaupt geben: ein Stadtteil, der aus der Sitemap
+    // verschwindet, soll hier auffallen und nicht stillschweigend weitergefuehrt werden.
+    const erfunden = Object.keys(WIJKEN).filter((s) => !NL_SITEMAP_SLUGS.includes(s));
+    expect(erfunden, `Ausnahme ohne Sitemap-URL: ${erfunden.join(", ")}`).toEqual([]);
+  });
+
+  // Die zweite Richtung, und sie faengt etwas anderes: ein Ort, der GROSS genug ist, aber in der
+  // Momentaufnahme fehlt, weil sie aelter ist als er. OUTLOOK_CITIES taugt dafuer — nicht als
+  // Mass der Vollstaendigkeit, aber als Fruehwarnung, dass die Momentaufnahme nachgezogen
+  // gehoert.
+  it("hat keinen Ort ab 20.000, den weder die Sitemap noch die Tabelle kennt", () => {
+    const neu = OUTLOOK_CITIES.filter((c) => c.countryCode === "NL" && c.pop >= 20_000)
+      .map((c) => slugify(c.name))
+      .filter((s) => !NL_STEDEN[`nl/${s}`] && !(s in WIJKEN) && !NL_SITEMAP_SLUGS.includes(s));
+    expect(neu, `weder in Sitemap-Momentaufnahme noch in der Tabelle: ${neu.join(", ")}`).toEqual([]);
+  });
+
+  // DIE ZWOELF, DIE ES GIBT, DIE ABER NIEMAND ANGEBOTEN BEKOMMT. Sie stehen in der Tabelle und
+  // nicht in der Sitemap. Tot sind sie nicht — am 07.10.2026 antworteten katwijk-aan-zee,
+  // hoogezand und raalte mit HTTP 200, `robots=index` und richtigem h1. Das ist ein Loch in der
+  // SITEMAP und nicht in dieser Schicht, und es betrifft fast sicher mehr als diese zwoelf.
+  // Hier steht es, damit es nicht wieder vergessen wird; der Test faellt NICHT darueber.
+  it("protokolliert die Schluessel, die keine Sitemap-URL haben", () => {
+    const ohneUrl = Object.keys(NL_STEDEN)
+      .map((k) => k.slice(3))
+      .filter((s) => !NL_SITEMAP_SLUGS.includes(s))
+      .sort();
+    // Waechst die Zahl, hat jemand eine Zeile fuer einen Ort geschrieben, den die Sitemap gar
+    // nicht fuehrt — dann ist zuerst zu pruefen, ob der Slug stimmt.
+    expect(ohneUrl.length, `Schluessel ohne Sitemap-URL: ${ohneUrl.join(", ")}`).toBeLessThanOrEqual(12);
   });
 
   it("gibt keinen zwei Orten dieselbe Ligging", () => {
