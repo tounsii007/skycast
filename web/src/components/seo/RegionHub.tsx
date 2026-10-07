@@ -15,6 +15,7 @@ import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { FaqList } from "@/components/seo/FaqList";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
+import { nlRegionCopy } from "@/lib/seo/nl-region-copy";
 
 export async function RegionHub({ region, lang }: { region: ResolvedRegion; lang: PageLang }) {
   // Localize the COUNTRY name for the page language (breadcrumb + H1 + FAQ) — it was the
@@ -43,6 +44,10 @@ export async function RegionHub({ region, lang }: { region: ResolvedRegion; lang
   // The REGION name is English in the place store just like the country name was, so the
   // localized hub read "Top-Städte in Bavaria". Localize it for every rendered string.
   const regionLoc = localizedRegion(region.regionName, lang, region.countryCode);
+  // Nederlandse alinea voor de acht Nederlandse provinciehubs (lib/seo/nl-region-copy). Deze
+  // pagina zette tot nu toe alleen de gedeelde `region.metaDesc` onder de H1, en die zin is
+  // voor elke regio ter wereld dezelfde op twee ingevulde namen na. Undefined overal elders.
+  const nlContext = nlRegionCopy(region.regionSlug, lang, region.countryCode, regionLoc);
   const vars = { region: regionLoc, country };
   const regionPath = `${prefix}/weather/${region.countrySlug}/${region.regionSlug}`;
   const faqs = [1, 2, 3].map((n) => ({ q: ps(lang, `region.faqQ${n}`, vars), a: ps(lang, `region.faqA${n}`, vars) }));
@@ -74,6 +79,7 @@ export async function RegionHub({ region, lang }: { region: ResolvedRegion; lang
       <header>
         <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{ps(lang, "region.h1", vars)}</h1>
         <p className="mt-2 text-sm text-ink-soft">{ps(lang, "region.metaDesc", vars)}</p>
+        {nlContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{nlContext}</p>}
       </header>
 
       <section className="rounded-3xl glass p-5" aria-labelledby="region-hub-cities">
