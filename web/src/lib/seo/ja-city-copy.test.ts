@@ -633,3 +633,37 @@ describe("die Vorlagenwahl ist eine Ziehung und keine Quersumme", () => {
     expect(ungezogen).toEqual([]);
   });
 });
+
+describe("Namensschicht und Faktentabelle laufen nicht auseinander", () => {
+  it("jeder Namensschluessel hat eine Faktenzeile unter seinem Slug", () => {
+    // DER BEFUND, der diesen Test gebaut hat: `gifu` stand in der BEWORBENEN japanischen
+    // Sitemap (localized-ja-cities-0.xml) und hatte seinen Namen in place-ja-city-names,
+    // aber keine Zeile in ja-city-facts. Der Titel fiel damit auf die gemeinsame Vorlage mit
+    // 「16日間」 zurueck und die Ansichten blieben ohne Absatz — waehrend die H1 schon 岐阜 sagte.
+    //
+    // Gefunden erst beim Abgleich der Tabelle gegen die Sitemap, nicht beim Lesen: die beiden
+    // Tabellen sind ZWEI MENGEN, und eine Zeile in nur einer von beiden sieht in keiner der
+    // beiden falsch aus. Genau dafuer ist dieser Test da.
+    //
+    // Die Richtung ist absichtlich einseitig: Fakten OHNE Namenszeile sind in Ordnung — rund
+    // dreissig japanische Orte tragen ihren Namen aus einer aelteren Exonymtabelle
+    // (CJK_EXONYMS), und die Namensschicht fuehrt sie darum gar nicht.
+    const ohne = Object.keys(JA_CITY_NAMES)
+      .map((en) => ({ en, slug: slugify(en) }))
+      .filter((x) => !(x.slug in JA_STAEDTE));
+    expect(ohne.map((x) => `${x.en} -> ${x.slug}`),
+      `${ohne.length} Namensschluessel ohne Faktenzeile`).toEqual([]);
+  });
+
+  it("jeder Faktenslug traegt einen japanischen Anzeigenamen", () => {
+    // Die Gegenrichtung, und sie prueft etwas anderes: dass der Slug zur Laufzeit ueberhaupt
+    // einen japanischen Namen bekommt — egal aus welcher Tabelle. Eine Faktenzeile, deren Ort
+    // weiter lateinisch heisst, waere ein Absatz ueber 姫路 unter der Ueberschrift „Himeji".
+    const JAPANISCH = /^[\u3005\u3006\u3040-\u30ff\u4e00-\u9fff\u30fc]+$/u;
+    const latein = Object.keys(JA_STAEDTE)
+      .map((slug) => ({ slug, name: anzeigeName(slug) }))
+      .filter((x) => !JAPANISCH.test(x.name));
+    expect(latein.map((x) => `${x.slug}: ${x.name}`),
+      `${latein.length} Faktenslugs ohne japanischen Namen`).toEqual([]);
+  });
+});

@@ -208,6 +208,14 @@ export const JA_STAEDTE: Readonly<Record<string, JaStadtFakten>> = {
   "takaoka": { pref: "富山県", chiho: "中部", full: "高岡市" },
   "nishio": { pref: "愛知県", chiho: "中部", full: "西尾市" },
   "iwata": { pref: "静岡県", chiho: "中部", full: "磐田市" },
+  // `gifu` stand in der BEWORBENEN japanischen Sitemap (localized-ja-cities-0.xml) und hatte
+  // seinen Namen in place-ja-city-names, aber keine Zeile hier — der Titel fiel damit auf die
+  // gemeinsame Vorlage mit 「16日間」 zurück, und die Ansichten blieben ohne Absatz. Gefunden
+  // erst beim Abgleich der Tabelle gegen die Sitemap, nicht beim Lesen: die Namensschicht und
+  // diese Tabelle sind zwei Mengen, und eine Zeile in nur einer von beiden sieht in keiner
+  // der beiden falsch aus. Koordinate der ausgelieferten Seite 35,42291 / 136,76039 gegen
+  // Wikidata Q45798 (岐阜市) — 0,7 km.
+  "gifu": { pref: "岐阜県", chiho: "中部", full: "岐阜市" },
   "ogaki": { pref: "岐阜県", chiho: "中部", full: "大垣市" },
   "ueda": { pref: "長野県", chiho: "中部", full: "上田市" },
   "kariya": { pref: "愛知県", chiho: "中部", full: "刈谷市" },
