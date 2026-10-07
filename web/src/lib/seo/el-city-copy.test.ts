@@ -37,6 +37,7 @@
 import { describe, it, expect } from "vitest";
 import { slugify } from "@/lib/slug";
 import { OUTLOOK_CITIES } from "@/lib/outlook-cities";
+import { PRIMARY_CITY_MIN_POP } from "./place-format";
 import {
   EL_CC,
   EL_POLEIS,
@@ -838,8 +839,18 @@ describe("el-city-copy: erreicht die Tabelle echte Orte?", () => {
     expect(fehlen, `ohne Fiche: ${JSON.stringify(fehlen)}`).toEqual([]);
   });
 
-  it("deckt jede griechische Stadt ab 20.000 Einwohnern ab — der Auftrag lautete gross und mittel", () => {
-    const fehlen = GR.filter((c) => (c.pop ?? 0) >= 20000 && !KLEIDIA.includes(`gr/${slugify(c.name)}`))
+  it("deckt jede INDEXIERBARE griechische Stadt ab — das ist die Schwelle, die zaehlt", () => {
+    // 20.000 ist nicht gerundet, sondern PRIMARY_CITY_MIN_POP aus lib/seo/place-format: darunter
+    // geht eine Stadtseite auf noindex. Die Zahl ist damit die Antwort auf die Reichweitenfrage
+    // und nicht eine Hausnummer — gemessen am 07.10.2026 fuehrt der Ortsspeicher 200 griechische
+    // Staedte, 99 davon sind indexierbar, und 97 dieser 99 haben eine Fiche. Die fehlenden zwei
+    // sind die ZWEI Néa Ionía auf demselben Slug, und das ist der benannte Grund darunter.
+    //
+    // Die restlichen 101 Zeilen der Tabelle liegen UNTER der Schwelle und sind trotzdem da: so
+    // eine Seite wird weiter gecrawlt und gefolgt, und ihr Name erscheint in den
+    // Nachbarstadt-Listen der indexierbaren.
+    expect(PRIMARY_CITY_MIN_POP, "die Schwelle hat sich verschoben — dieser Test misst dann das Falsche").toBe(20000);
+    const fehlen = GR.filter((c) => (c.pop ?? 0) >= PRIMARY_CITY_MIN_POP && !KLEIDIA.includes(`gr/${slugify(c.name)}`))
       .map((c) => c.name);
     // ZWEIMAL dieselbe Zeile, und das ist genau der Befund: der Ortsspeicher fuehrt beide Néa
     // Ionía — die attische mit 67.134 und die bei Volos mit 31.884 — und beide ueber 20.000. Sie
