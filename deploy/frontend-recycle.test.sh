@@ -97,7 +97,7 @@ ok "keeps the newest 2 heap snapshots, touches nothing else"
 #    ist. Das ist der Fall vom 07.10.2026 — zwoelf Haldenabbrueche je Replica an einem Tag, waehrend
 #    MIN_UPTIME (90 min) ueber der gemessenen Lebensdauer von 10-20 min lag und nie ausloeste.
 printf 'cold healthy %s 400
-hot healthy %s 1300
+hot healthy %s 1450
 ' $((NOW - 4 * 3600)) $((NOW - 300)) > "$WORK/replicas"
 run || fail "pressure run exited non-zero"
 [ "$(cat "$WORK/restarts")" = "hot" ] || fail "expected the HOT replica restarted, got: $(tr '
@@ -105,9 +105,9 @@ run || fail "pressure run exited non-zero"
 grep -q "heap pressure" "$WORK/out" || fail "pressure run did not name the pressure trigger"
 ok "restarts the replica under heap pressure, not the oldest"
 
-# 8. unter der Schwelle und jung → nichts tun (der Druckauslöser darf nicht zum Dauerneustart werden)
+# 8. unter der Schwelle (1.380 < 1.400) und jung → nichts tun (der Druckauslöser darf nicht zum Dauerneustart werden)
 printf 'a healthy %s 900
-b healthy %s 1100
+b healthy %s 1380
 ' $((NOW - 600)) $((NOW - 1200)) > "$WORK/replicas"
 run || fail "below-threshold run exited non-zero"
 [ ! -s "$WORK/restarts" ] || fail "restarted a replica below MAX_RSS_MIB"
@@ -135,7 +135,7 @@ ok "falls back to the age trigger when stats report nothing"
 
 # 11. kein Ueberlebender, aber das ZIEL bedient selbst nicht → trotzdem erneuern. Ein Neustart kann
 #     nichts verschlechtern, was ohnehin aus der Rotation ist.
-printf 'hot unhealthy %s 1300
+printf 'hot unhealthy %s 1450
 other starting %s 400
 ' $((NOW - 300)) $((NOW - 60)) > "$WORK/replicas"
 run || fail "sick-target run exited non-zero"
@@ -158,13 +158,34 @@ ok "restarts a serving replica without a survivor once it is past CRIT_RSS_MIB"
 
 # 13. ... aber NUR dann. Unter CRIT bleibt es bei der Verweigerung: ein geordneter Neustart der
 #     einzigen bedienenden Replica waere sonst ein selbstgemachter Ausfall.
-printf 'hot healthy %s 1300
+printf 'hot healthy %s 1450
 other starting %s 400
-' $((NOW - 300)) $((NOW - 60)) > "$WORK/replicas"
+' $((NOW - 300)) $((NOW - 600)) > "$WORK/replicas"
 run || fail "sub-critical run exited non-zero"
 [ ! -s "$WORK/restarts" ] || fail "restarted the only serving replica below CRIT_RSS_MIB"
 grep -q "would be an outage" "$WORK/out" || fail "sub-critical run did not refuse"
 ok "still refuses below CRIT_RSS_MIB while it is the only one serving"
 
+# 14. das Paar NICHT hintereinander erneuern. Am 07.10.2026 wurden um 21:42 und 21:44 beide
+#     Replicas erneuert (1.259 und 1.293 MiB) — in der Minute darauf standen 47 nginx-504, weil
+#     beide zugleich eine kalte Halde hatten. Eine frisch gestartete Replica antwortet, traegt aber
+#     die Last allein und aus leeren Caches; sie ist kein Ueberlebender im gemeinten Sinn.
+printf 'hot healthy %s 1450
+fresh healthy %s 300
+' $((NOW - 1800)) $((NOW - 60)) > "$WORK/replicas"
+run || fail "peer-warmup run exited non-zero"
+[ ! -s "$WORK/restarts" ] || fail "restarted while the other replica was still cold"
+grep -q "warm up" "$WORK/out" || fail "peer-warmup run did not say it was waiting"
+ok "waits for the other replica to warm up before a pressure recycle"
+
+# 15. ... aber nicht ueber CRIT_RSS_MIB. Dann ist der Abbruch naeher als die Aufwaermzeit.
+printf 'hot healthy %s 1550
+fresh healthy %s 300
+' $((NOW - 1800)) $((NOW - 60)) > "$WORK/replicas"
+run || fail "critical-vs-warmup run exited non-zero"
+[ "$(cat "$WORK/restarts")" = "hot" ] || fail "expected the critical replica restarted despite a cold peer, got: $(tr '
+' ' ' < "$WORK/restarts")"
+ok "ignores the warm-up wait once past CRIT_RSS_MIB"
+
 echo
-echo "13 assertions passed"
+echo "15 assertions passed"

@@ -26,11 +26,22 @@
 # Eine Kette aus einer Ursache, nicht drei Befunde.
 #
 # Deshalb entscheidet jetzt der SPEICHERDRUCK, nicht nur das Alter: ueberschreitet eine Replica
-# MAX_RSS_MIB, wird sie erneuert, egal wie jung sie ist. Der Schwellwert muss unter der Klippe
-# liegen UND genug Vorlauf fuer einen geordneten Neustart lassen: die beobachtete Wachstumsrate
-# ist 80-120 MB/min, ein Neustart samt Healthcheck braucht unter einer Minute, also sind
-# ~400 MB Abstand zur Grenze (1.200 von 1.624) etwa drei Minuten Vorlauf. Der Cron laeuft dazu
-# alle zwei Minuten statt stuendlich.
+# MAX_RSS_MIB, wird sie erneuert, egal wie jung sie ist. Der Cron laeuft dazu alle zwei Minuten
+# statt stuendlich.
+#
+# WIE DIE ZAHLEN ZUSTANDE KAMEN, und warum die erste falsch war. 1.200 MB war der erste Versuch,
+# gerechnet als "400 MB Abstand zur Grenze von 1.624, bei 80-120 MB/min also drei Minuten
+# Vorlauf". Die Rechnung stimmte und die Zahl war trotzdem falsch, weil ich das NORMALE
+# Arbeitsset nicht gemessen hatte: eine halbe Stunde Protokoll zeigte beide Replicas ruhig
+# zwischen 810 MB und 1.280 MB schwingen, mit funktionierender GC und ohne jeden Fatal. 1.200 lag
+# MITTEN IN DIESER SCHWINGUNG. Der Ausloeser feuerte damit im Zwei-Minuten-Takt — um 21:42 und
+# 21:44 beide Replicas hintereinander (1.259 und 1.293 MB), und in der Minute danach standen
+# 47 nginx-504, weil das Paar nie zugleich eine warme Halde hatte. Eine Bremse, die im Normalbetrieb
+# greift, ist keine Bremse, sondern eine zweite Stoerquelle.
+#
+# 1.400 MB liegt oberhalb der gemessenen Schwingung und ~150-200 MB (also 1,5-2 min) unter der
+# Klippe; MIN_PEER_UPTIME verhindert zusaetzlich, dass das Paar hintereinander erneuert wird.
+# Beide Zahlen gehoeren gegen eine NEUE Messung geprueft, nicht gegen diese Begruendung.
 #
 # This is a mitigation, not the fix: the cause (what fills the last ~200 MB of heap) is still open.
 # --heapsnapshot-near-heap-limit was switched OFF on 2026-09-21 (docker-compose.override.yml): on
@@ -43,7 +54,8 @@
 # Tunables (env): COMPOSE_DIR (default /opt/weathervio), SERVICE (default frontend),
 # MIN_UPTIME (s, default 5400 = 90 min — the AGE trigger), MAX_RSS_MIB (default 1200 — the
 # PRESSURE trigger; 0 disables it and restores the pure age behaviour), CRIT_RSS_MIB (default
-# 1500 — above this the survivor rule yields, see below), HEALTH_TIMEOUT (s, 180),
+# 1500 — above this the survivor rule yields, see below), MIN_PEER_UPTIME (s, 300 — the other
+# replica must have warmed up this long before a pressure recycle), HEALTH_TIMEOUT (s, 180),
 # POLL_INTERVAL (s, 3), STOP_TIMEOUT (s, 30 — grace for in-flight requests), HEAP_DIR (default
 # $COMPOSE_DIR/logs/heap), HEAP_KEEP (default 2), BUSY_CHECK (command; exit 0 = a deploy/roll is
 # running, skip), DOCKER / COMPOSE (binaries, overridable for tests), NOW (epoch, for tests).
@@ -52,8 +64,9 @@ set -euo pipefail
 COMPOSE_DIR=${COMPOSE_DIR:-/opt/weathervio}
 SERVICE=${SERVICE:-frontend}
 MIN_UPTIME=${MIN_UPTIME:-5400}
-MAX_RSS_MIB=${MAX_RSS_MIB:-1200}
+MAX_RSS_MIB=${MAX_RSS_MIB:-1400}
 CRIT_RSS_MIB=${CRIT_RSS_MIB:-1500}
+MIN_PEER_UPTIME=${MIN_PEER_UPTIME:-300}
 HEALTH_TIMEOUT=${HEALTH_TIMEOUT:-180}
 POLL_INTERVAL=${POLL_INTERVAL:-3}
 STOP_TIMEOUT=${STOP_TIMEOUT:-30}
@@ -157,6 +170,29 @@ elif [ "$age" -ge "$MIN_UPTIME" ]; then
 else
   log "hottest replica ${hottest:0:12} at ${hottest_mib} MiB (< ${MAX_RSS_MIB} MiB) and oldest ${oldest:0:12} has run ${age}s (< ${MIN_UPTIME}s) — nothing to do"
   exit 0
+fi
+
+# ── 3b. das Paar nicht hintereinander erneuern ─────────────────────────────────────────────────
+# Gemessen am 07.10.2026: um 21:42:03 und 21:44:04 wurde erst die eine, dann die andere Replica
+# erneuert (1.259 und 1.293 MB) — und in der Minute darauf standen 47 nginx-504, weil beide
+# gleichzeitig kalt waren. Eine frisch gestartete Replica ist kein Ueberlebender im gemeinten
+# Sinn: sie antwortet, aber ihre Halde ist leer, ihr ISR-Cache kalt, und sie allein traegt die
+# ganze Last. Unter CRIT_RSS_MIB wird deshalb gewartet, bis die ANDERE warm ist. Darueber nicht:
+# dann ist der Abbruch naeher als die Aufwaermzeit.
+# `is_serving "$target"` gehoert in die Bedingung: bedient das Ziel selbst nicht, ist Warten auf
+# die Aufwaermzeit des Nachbarn sinnlos — es traegt ohnehin nichts, und solange es steht, traegt
+# der Nachbar die Last mit oder ohne diesen Neustart.
+if [ "$target" = "$hottest" ] && [ "$hottest_mib" -lt "$CRIT_RSS_MIB" ] && [ "$MIN_PEER_UPTIME" -gt 0 ] && is_serving "$target"; then
+  youngest_peer=-1
+  for other in "${ids[@]}"; do
+    [ "$other" = "$target" ] && continue
+    a=$(( $(now) - $(started_epoch "$other") ))
+    if [ "$youngest_peer" -lt 0 ] || [ "$a" -lt "$youngest_peer" ]; then youngest_peer=$a; fi
+  done
+  if [ "$youngest_peer" -ge 0 ] && [ "$youngest_peer" -lt "$MIN_PEER_UPTIME" ]; then
+    log "${target:0:12} at ${hottest_mib} MiB, but the other replica has only run ${youngest_peer}s (< ${MIN_PEER_UPTIME}s) — waiting for it to warm up"
+    exit 0
+  fi
 fi
 
 # ── 4. only with a survivor ────────────────────────────────────────────────────────────────────
