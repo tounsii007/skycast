@@ -131,7 +131,7 @@ describe("br-city-copy: die Faktentabelle", () => {
       else if (slugify(slug) !== slug) mau.push(`${chave}: slugify ergibt "${slugify(slug)}"`);
     }
     expect(mau).toEqual([]);
-    expect(CHAVES.length, "die Tabelle ist leer — die Sonde misst sich selbst").toBeGreaterThan(1250);
+    expect(CHAVES.length, "die Tabelle ist leer — die Sonde misst sich selbst").toBeGreaterThan(1390);
   });
 
   it("hat keinen Schluessel, den der Quelltext anders zaehlt als die Laufzeit", () => {
