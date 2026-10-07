@@ -178,6 +178,19 @@ export function cityVerticalDescription(
   const es = vistaEs
     ? esCityCopy(vistaEs, lang, { name: place.name, countryCode: place.countryCode, slug: place.slug, shadowed: place.shadowed })
     : undefined;
+  // E LA STESSA COSA PER L'ITALIANO, che fino alla v1.38.88 non c'era affatto. `VISTA_IT` e
+  // `itCityCopy` sono stati scritti con lo strato italiano (c79aaae, v1.38.51) e NON sono mai
+  // stati collegati alla catena: dichiarati, importati, mai chiamati. eslint lo segnalava come
+  // `no-unused-vars` fra altre sessanta avvertenze, quindi nessuno l'ha letto per quattro
+  // settimane. Conseguenza misurata: su ogni vista secondaria italiana di una localita italiana
+  // — /it/air-quality, /it/pollen, /it/uv-index e le altre quindici — lo snippet continuava a
+  // portare il paragrafo di geometria solare di `cityVerticalContext`, dedotto dalla SOLA
+  // LATITUDINE. Esattamente lo stato che lo strato italiano era stato scritto per correggere, e
+  // che `de`, `fr`, `pt`, `nl`, `es`, `ja` ed `el` si erano gia lasciati alle spalle.
+  const vistaIt = VISTA_IT[view];
+  const it = vistaIt
+    ? itCityCopy(vistaIt, lang, { name: place.name, countryCode: place.countryCode, slug: place.slug, shadowed: place.shadowed })
+    : undefined;
   // ΚΑΙ ΤΟ ΙΔΙΟ για τους ελληνικούς τόπους στην ελληνική έκδοση, για τον ίδιο λόγο: η παράγραφος
   // ηλιακής γεωμετρίας βγαίνει από το ΓΕΩΓΡΑΦΙΚΟ ΠΛΑΤΟΣ και μόνο, οπότε δύο πόλεις στον ίδιο
   // παράλληλο μπαίνουν στα αποτελέσματα με την ίδια περίοδο, δύο νούμερα απόσταση η μία από την
@@ -195,7 +208,7 @@ export function cityVerticalDescription(
     // En de Nederlandse laag. Zij vertaalt de naam die city-vertical-context gebruikt zelf
     // (die noemt de radarpagina `rain`, de laag `nowcast`), zodat uitgerekend de weergave
     // met de grootste Nederlandse vraag niet als enige zonder voorzin blijft.
-    deVerticalLead(view, lang, place) ?? fr ?? pt ?? cap ?? nlVerticalLead(view, lang, place) ?? es ?? jaVerticalLead(view, lang, place) ?? el ?? cityVerticalContext(view, lang, place),
+    deVerticalLead(view, lang, place) ?? fr ?? pt ?? cap ?? nlVerticalLead(view, lang, place) ?? es ?? jaVerticalLead(view, lang, place) ?? it ?? el ?? cityVerticalContext(view, lang, place),
     base,
   );
 }

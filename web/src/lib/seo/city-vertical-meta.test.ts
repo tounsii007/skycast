@@ -10,6 +10,11 @@
 // template is a combination that never ships, and it hides real bugs — a word-boundary clamp
 // lands harmlessly inside a spacey English tail, but a Japanese tail has no spaces at all.
 import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+/** Das Verzeichnis dieser Datei — der Waechter unten liest den Quelltext des Komposers. */
+const SRC_DIR = join(process.cwd(), "src", "lib", "seo");
 import { cityVerticalDescription, windowVariantDescription, VIEW_CAP } from "./city-vertical-meta";
 import { cityVerticalContext, type ContextView } from "./city-vertical-context";
 import { ps } from "./i18n-seo-pages";
@@ -73,6 +78,44 @@ describe("per-city vertical meta descriptions", () => {
     const wired = new Set<string>([...PS_VIEWS.map(([v]) => v), "longrange", "faq", "besttime", "ski", "beach", "surf", "tomorrow", "weekend"]);
     const known: ContextView[] = ["uv", "solar", "wind", "farming", "heat", "fire", "rain", "mountain", "ski", "beach", "surf", "soaring", "confidence", "besttime", "flood", "longrange", "air", "outdoor", "tomorrow", "weekend", "faq"];
     expect(known.filter((v) => !wired.has(v))).toEqual([]);
+  });
+
+  it("haengt JEDE deklarierte Ansichtstabelle auch in die Kette", () => {
+    // DER FEHLER, DEN DIESER TEST VERHINDERT, hat vier Wochen lang ausgeliefert. `VISTA_IT` und
+    // `itCityCopy` wurden mit der italienischen Schicht geschrieben (c79aaae, v1.38.51) und NIE
+    // an die `??`-Kette gehaengt: deklariert, importiert, nie aufgerufen. Damit trug jede
+    // italienische Nebenansicht eines italienischen Ortes weiter den Breitengradabsatz aus
+    // cityVerticalContext — genau der Zustand, den die Schicht beheben sollte.
+    //
+    // eslint SAH es («no-unused-vars») und wurde nicht gelesen, weil die Datei unter sechzig
+    // anderen Warnungen steht und der Lauf trotzdem gruen ist. Deshalb steht die Zusage hier, wo
+    // sie rot wird: wer eine Tabelle anlegt, haengt ihre Variable auch in die Kette.
+    //
+    // Gelesen wird der QUELLTEXT, wie bei den Nadeln in finished-title-length — eine Tabelle, die
+    // nie aufgerufen wird, ist zur Laufzeit nicht beobachtbar.
+    const src = readFileSync(join(SRC_DIR, "city-vertical-meta.ts"), "utf8");
+    const tabellen = [...src.matchAll(/^const (\w+): Partial<Record<ContextView,/gm)].map((m) => m[1]!);
+    expect(tabellen.length, "keine Ansichtstabelle gefunden — hat die Datei ihre Form geaendert?").toBeGreaterThan(3);
+
+    // Jede Tabelle muss einer Variablen zugewiesen werden …
+    const zuweisung = new Map([...src.matchAll(/const (\w+) = (\w+)\[view\];/g)].map((m) => [m[2]!, m[1]!]));
+    const ohneZuweisung = tabellen.filter((n) => !zuweisung.has(n));
+    expect(ohneZuweisung, `deklariert, aber nie mit [view] gelesen: ${JSON.stringify(ohneZuweisung)}`).toEqual([]);
+
+    // … und die Hausform hat ZWEI Spruenge: die Tabelle geht an `vistaEs`, und erst `const es =
+    // vistaEs ? esCityCopy(…) : undefined` landet in der Kette. Beide werden verfolgt.
+    const zweiter = new Map([...src.matchAll(/const (\w+)\s*=\s*(\w+)\s*\n\s*\?/g)].map((m) => [m[2]!, m[1]!]));
+    const inKette = (tab: string) => {
+      const erster = zuweisung.get(tab);
+      return erster ? (zweiter.get(erster) ?? erster) : undefined;
+    };
+    const kette = src.match(/deVerticalLead\(view, lang, place\)[^\n]*cityVerticalContext\(view, lang, place\)/);
+    expect(kette, "die Kette selbst ist nicht mehr zu finden — Form geaendert?").not.toBeNull();
+    const fehlen = tabellen.filter((n) => {
+      const v = inKette(n);
+      return !v || !new RegExp(`(?:\\?\\?|\\() ?${v}\\b`).test(kette![0]);
+    });
+    expect(fehlen, `Tabelle gelesen, aber nicht in der Kette: ${JSON.stringify(fehlen.map((n) => `${n} -> ${inKette(n)}`))}`).toEqual([]);
   });
 
   it("never exceeds the 160-character snippet budget", () => {
