@@ -433,10 +433,52 @@ export function esPaginaEsEs(lang: string, countryCode?: string): boolean {
 //
 // Es el mismo error que `us/peoria`, pero esta vez NO se arregla aquí ni se adivina: quien decide
 // es la página servida (su H1 y las coordenadas de su JSON-LD), y el 06.10.2026 la capa dinámica
-// de producción no respondía — ni esta URL ni la portada. Así que `es/salamanca` se queda SIN
-// ficha, el hallazgo queda escrito, y se comprueba cuando el sitio vuelva a contestar. Una ficha
-// puesta a medias sería peor que ninguna: si el slug fuese la ciudad, «en Castilla y León» es
-// correcto, y si fuese el distrito, está mal en las treinta y cuatro lenguas a la vez.
+// de producción no respondía — ni esta URL ni la portada. Una ficha puesta a medias sería peor
+// que ninguna: si el slug fuese la ciudad, «en Castilla y León» es correcto, y si fuese el
+// distrito, está mal en las treinta y cuatro lenguas a la vez.
+//
+// YA SE COMPROBÓ, el 07.10.2026, y el slug es el DISTRITO: H1 «El tiempo en Salamanca (Comunidad
+// de Madrid)», coordenadas 40,43 N / 3,68 O. `es/salamanca` se queda por tanto sin ficha para
+// siempre y no «de momento». La anotación vive también en la ratchet de es-city-copy.test.ts.
+//
+// ── LA SITEMAP NO ES EL INVENTARIO INDEXABLE, Y EL UMBRAL NO ES 20 000 ────────────────────
+//
+// El trabajo de los días 06 y 07.10.2026 salió de la sitemap de producción: 516 URL bajo
+// /weather/spain/, de las que 348 son municipios de verdad. Esa lista NO es el conjunto de
+// páginas indexables, y el 07.10 se midió por qué.
+//
+// `cityIndexRobots` (lib/seo/robots.ts) deja pasar un lugar si NO está en sombra y si
+// `pop >= PRIMARY_CITY_MIN_POP` (20 000) **o** su `featureCode` es de sede administrativa
+// —PPLC, PPLA, PPLA2, PPLA3, PPLG—. En España GeoNames asigna **PPLA3 al núcleo principal de
+// CADA municipio**: en el volcado ES.txt del 07.10.2026 hay 5 935 filas PPLA3. La sitemap
+// promociona por población; la puerta de la página deja pasar por rango administrativo. De ahí
+// que `osuna` (17 851) y `callosa-de-segura` (17 924) contesten 200, autocanónicas y sin
+// noindex, estando por DEBAJO del suelo.
+//
+// Medido contra Wikidata (P772, el código INE del municipio) y GeoNames, los dos el 07.10.2026:
+//
+//     431   municipios españoles de 20 000 habitantes o más
+//     413   de ellos con página indexable
+//     341   de ellos ya con ficha antes del 07.10
+//      72   hueco — de los que 69 son hueco de verdad
+//      18   no indexables: en sombra (`salamanca`, `castrillon`) o bajo el suelo sin rango de
+//           sede (`benalmadena-costa`, `renedo`, `petrel`, `egues-ibiriku`, `ames`, …)
+//
+// Y 97 municipios MÁS, de 15 000 a 20 000 habitantes, tienen página indexable por esa misma
+// exención y ninguna línea. Son la campaña siguiente, no esta.
+//
+// ── TRES QUE SE QUEDAN SIN FICHA A PROPÓSITO, Y NO ES OLVIDO ──────────────────────────────
+//
+// Los tres contestan 200, son autocanónicos y no llevan noindex, de modo que la comprobación
+// mecánica los cuenta como hueco. No lo son: son una SEGUNDA página de un municipio que ya
+// tiene la suya, y una ficha ahí duplicaría el texto en lugar de añadirlo.
+//
+//     realejo-alto              35 963   a 4,2 km de `los-realejos` (36 405) — un municipio
+//     santa-uxia-de-ribeira     27 067   el mismo pueblo que `es/ribeira`, con otro slug
+//     sant-josep-de-sa-talaia     ·      el mismo municipio que `es/sant-josep`
+//
+// `sant-josep` ya no aparece en el volcado de hoy: la producción corre sobre una carga anterior.
+// Que su página siga sirviéndose y la del nombre completo también es, por sí mismo, el hallazgo.
 //
 // Las claves son `es/<slug>` con el slug tal como lo escribe la sitemap, y un guardián compara
 // cuántas claves escribe este FICHERO con cuántas conoce el tiempo de ejecución — la lección del
