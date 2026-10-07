@@ -160,10 +160,25 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   const cmpLabels = compareSuggestLabels(lang);
   const cmpSeed = isrRotationSeed();
   const cmpKey = citySlug(city);
-  let comparePartners = await comparePartnersOf(cmpKey, 8, cmpSeed);
-  if (comparePartners.length === 0 && city.slug && city.slug !== cmpKey) {
-    comparePartners = await comparePartnersOf(city.slug, 8, cmpSeed);
-  }
+  // NICHT HIER ABWARTEN. Dieser Aufruf braucht nur `cmpKey` und `cmpSeed` — beide stehen eine
+  // Zeile darueber synchron fest — und sein Ergebnis wird erst ~1.100 Zeilen weiter unten im JSX
+  // gelesen. Abgewartet blockierte er die drei UNABHAENGIGEN Ortspool-Abfragen direkt darunter
+  // und danach `getBriefsDirect`, das auf deren Ergebnis wartet: die Seite zahlte damit die SUMME
+  // von vier Stufen statt der laengsten. Gemessen am 08.10.2026 auf einer frischen Replica, ein
+  // einzelner kalter Render ohne Fremdlast: `/weather/portugal/braga` 23,82 s gegen
+  // `/uv-index/chile/arica` 1,90 s — dieselbe Stadtklasse, und die /weather-Ansicht ist die, die
+  // Bing zu 46,9 % holt.
+  //
+  // Die Fallback-Kette (leeres Ergebnis -> zweiter Versuch mit `city.slug`) gehoert MIT in das
+  // Versprechen, sonst waere nur die erste Haelfte ausgehangen und die zweite liefe weiterhin
+  // sequenziell. `.catch` hier statt oben, damit eine Ablehnung nicht als unhandledRejection
+  // auftaucht, bevor unten das `await` den Haendler anhaengt — dieselbe Vorsichtsmassnahme wie
+  // bei `fcP`/`airP`. Ein Fehlschlag laesst den Abschnitt einfach weg, wie bisher auch.
+  const comparePartnersP = (async () => {
+    const first = await comparePartnersOf(cmpKey, 8, cmpSeed);
+    if (first.length > 0 || !city.slug || city.slug === cmpKey) return first;
+    return await comparePartnersOf(city.slug, 8, cmpSeed);
+  })().catch(() => [] as Awaited<ReturnType<typeof comparePartnersOf>>);
   const prettyPlace = (s: string) => s.replace(/-/g, " ").replace(/(^|\s)\S/g, (c) => c.toUpperCase());
 
   // "Best weather today" pools — worldwide, Europe and nearby. The three place-pool DB queries are
@@ -305,6 +320,12 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     lookup: lookupPolicy({ population: city.pop, automated: null }),
   });
   const heroAlt = [cityLoc, countryLoc].filter(Boolean).join(", ");
+  // HIER abgewartet, nicht oben: das Versprechen laeuft seit vor den Ortspool-Abfragen und hat
+  // inzwischen die drei DB-Abfragen, `getBriefsDirect` und den Hero-Aufruf an Zeit gehabt. An
+  // dieser Stelle ist es praktisch immer schon erfuellt und kostet keine eigene Stufe mehr.
+  // Es muss vor dem ersten Lesen im JSX stehen (erstes Vorkommen ~1.100 Zeilen weiter unten) und
+  // NACH der Ausstiegsstelle fuer den fehlenden Wetterbericht — die rendert ohne diesen Abschnitt.
+  const comparePartners = await comparePartnersP;
   const today = fc.daily[0];
 
   // A GeoPlace for THIS city so the seeded dashboard cards (air-quality, copilot,
