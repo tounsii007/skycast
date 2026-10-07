@@ -17,6 +17,7 @@ import { frViewTitle } from "@/lib/seo/fr-city-copy";
 import { nlViewTitle } from "@/lib/seo/nl-city-copy";
 import { ptViewTitle } from "@/lib/seo/pt-city-copy";
 import { esViewTitle } from "@/lib/seo/es-city-copy";
+import { elViewTitle } from "@/lib/seo/el-city-copy";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { AirQuality } from "@/components/seo/AirQuality";
 
@@ -72,6 +73,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // la calidad del aire (ICA)» y el portal municipal, y las asociadas añaden mapa, hoy y CALIMA.
   // El ICA es un índice nacional español, así que la puerta exige el país y no solo la lengua.
     ?? esViewTitle("air", cityTitle, lang, city)
+    ?? elViewTitle("air", cityTitle, lang, city)
+    // Και στα ελληνικά, για τα ίδια τρία μετρημένα σφάλματα του κοινού τίτλου «{city}: ποιότητα
+    // αέρα — AQI, PM2.5 και γύρη»: το «AQI» είναι αγγλικό ακρωνύμιο εκεί όπου η ελληνική
+    // διοίκηση γράφει «δείκτης ποιότητας αέρα», το «PM2.5» είναι λατινική συντομογραφία με
+    // αγγλικό δεκαδικό εκεί όπου το ΥΠΕΝ γράφει ΑΣ10 και ΑΣ2,5, και η «γύρη» βάζει αυτή τη
+    // σελίδα να ανταγωνίζεται τη σελίδα γύρης του ίδιου ιστότοπου. Δες lib/seo/el-city-copy.
     ?? ps(lang, "aqi.metaTitle", { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.

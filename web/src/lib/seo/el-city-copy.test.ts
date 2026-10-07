@@ -1,0 +1,746 @@
+// WÄCHTER für die griechische Ortsschicht (Kampagne 06.10.2026: griechische Texte für
+// griechische Orte, und nur dafür). Schwester von pt-city-copy.test.ts, fr-city-copy.test.ts
+// und us-city-copy.test.ts.
+//
+// Die Schicht hat drei Eigenschaften, die sie ohne Wächter still verlieren kann.
+//
+// DER UMFANG. Sie darf ausschliesslich bei lang="el" UND einem griechischen Ort greifen. Der
+// gefährliche Nachbar ist hier nicht Italien oder Bulgarien, sondern ZYPERN: gleiche Sprache,
+// griechische Ortsnamen, eigener Staat — und ein griechischer NOMOS über Limassol wäre eine
+// falsche AUSSAGE, kein Stilfehler. Dahinter die griechischsprachigen Toponyme Südalbaniens und
+// der türkischen Ägäisküste. Die ersten Tests prüfen deshalb die NEGATIVFÄLLE.
+//
+// DIE SPRACHE. Vier Fehlerklassen, alle vier dem Griechischen eigen und keine davon beim Lesen
+// der Vorlage sichtbar:
+//
+//   «στην πόλη Λάρισα»  Die Fluchtform des Übersetzers, und die Zeile, an der ein Grieche sieht,
+//                       dass ein Text nicht für ihn geschrieben wurde. Die GEMEINSAMEN
+//                       griechischen Strings dieses Projekts benutzen sie überall, weil {c}
+//                       nicht deklinierbar ist. Keine Vorlage dieser Schicht darf eine
+//                       Präposition direkt vor den Namen setzen; dafür gibt es {sePoli},
+//                       {apoPoli} und {tisPoli}, die die Kasusform mitbringen.
+//   «στην Θεσσαλονίκη»  Das AUSLAUT-NY. «στη(ν)» behält das ν vor Vokal und vor κ, π, τ, ξ, ψ,
+//                       μπ, ντ, γκ, τσ, τζ und verliert es vor jedem anderen Konsonanten. Der
+//                       Test rechnet die Regel UNABHÄNGIG von der Implementierung nach, Ort für
+//                       Ort, aus einer hier ausgeschriebenen Buchstabenliste.
+//   «τα Χανιά βρίσκεται» Die NUMERUS-Kongruenz. Acht Namen der Tabelle sind Plurale — τα Χανιά,
+//                       τα Ιωάννινα, τα Τρίκαλα, τα Γρεβενά, οι Σέρρες, οι Αχαρνές, οι Συκιές,
+//                       οι Άγιοι Ανάργυροι — und bei ihnen ändert sich jedes Verb.
+//   «ο μελτέμι»         μελτέμι ist NEUTRUM, Plural τα μελτέμια; ο Βαρδάρης ist Maskulin
+//                       Singular. Eine Vorlage kann nicht mit beiden kongruieren, also darf
+//                       hinter {anemos} nichts stehen, was kongruiert — nur die Apposition
+//                       zwischen Gedankenstrichen.
+//
+// DIE WIEDERHOLUNG. Nomos, Klima und Wind sind für die 57 Athener und die 18 Thessaloniki-
+// Vororte dieser Tabelle identisch; nur das `plaisio` trennt sie. Deshalb ist {plaisio} in JEDER
+// Vorlage Pflicht — eine strukturelle Zusage, keine Statistik, die eines Tages nicht mehr gilt.
+import { describe, it, expect } from "vitest";
+import { slugify } from "@/lib/slug";
+import { OUTLOOK_CITIES } from "@/lib/outlook-cities";
+import {
+  EL_CC,
+  EL_POLEIS,
+  EL_POLEIS_KLEIDIA,
+  KLIMA_EPITHETO,
+  KLIMA_MICHANISMOS,
+  KLIMA_MICHANISMOS_2,
+  KLIMA_ONOMA,
+  apoOnoma,
+  einaiPlithyntikos,
+  einaiSelidaElGr,
+  elPoliFakela,
+  krataeiTelikoN,
+  meArthro,
+  seOnoma,
+  theseTou,
+  tisOnoma,
+  touNomou,
+} from "./el-city-facts";
+import {
+  EL_CITY_FORMES,
+  EL_CITY_VIEWS,
+  EL_OPSIS_TITLOI,
+  elCityCopy,
+  elCityFaq,
+  elCityTitle,
+  elForma,
+  elViewTitle,
+} from "./el-city-copy";
+import { cityVerticalDescription } from "./city-vertical-meta";
+
+const KLEIDIA = EL_POLEIS_KLEIDIA;
+
+/** Der Ort, wie die Ansichten ihn durchreichen — Name und Slug aus dem Schlüssel. */
+function topos(kleidi: string) {
+  const slug = kleidi.slice(3);
+  return { name: slug, slug, countryCode: "GR" };
+}
+
+/** Die griechischsprachigen Nachbarn und ein paar beliebige andere Länder. Zypern zuerst. */
+const ELLINOFONA = ["CY", "AL", "TR", "BG", "MK", "IT", "DE", "US", "AU", "CA"];
+
+/** Der Name, wie die Tabelle ihn in der Praxis sieht — aus dem Exonym, nicht aus dem Slug. */
+const ONOMATA: Record<string, string> = {};
+for (const k of KLEIDIA) ONOMATA[k] = EL_POLEIS[k]!.plaisio; // Platzhalter, s. unten
+
+describe("el-city-copy: das Tor", () => {
+  it("greift in keiner anderen Sprache als Griechisch", () => {
+    const LANGS = ["en", "de", "fr", "es", "it", "pt", "nl", "pl", "cs", "sk", "sl", "hr", "bg",
+      "ro", "hu", "tr", "ru", "uk", "sv", "da", "nb", "fi", "is", "et", "lv", "lt", "ca", "ar",
+      "fa", "ja", "ko", "zh", "vi"];
+    const leckt: string[] = [];
+    for (const lang of LANGS) {
+      for (const k of KLEIDIA.slice(0, 40)) {
+        for (const v of EL_CITY_VIEWS) {
+          if (elCityCopy(v, lang, topos(k)) !== undefined) leckt.push(`${lang}/${k}/${v}`);
+        }
+        if (elCityTitle("X", lang, topos(k)) !== undefined) leckt.push(`title ${lang}/${k}`);
+        if (elViewTitle("air", "X", lang, topos(k)) !== undefined) leckt.push(`air ${lang}/${k}`);
+        if (elCityFaq(lang, topos(k)).length) leckt.push(`faq ${lang}/${k}`);
+      }
+    }
+    expect(leckt, `Leck in fremder Sprache: ${JSON.stringify(leckt.slice(0, 8))}`).toEqual([]);
+  });
+
+  it("greift ausserhalb Griechenlands nicht, auch nicht auf Griechisch", () => {
+    const leckt: string[] = [];
+    for (const cc of ELLINOFONA) {
+      for (const k of KLEIDIA.slice(0, 40)) {
+        const p = { ...topos(k), countryCode: cc };
+        for (const v of EL_CITY_VIEWS) if (elCityCopy(v, "el", p) !== undefined) leckt.push(`${cc}/${k}/${v}`);
+        if (elCityTitle("X", "el", p) !== undefined) leckt.push(`title ${cc}/${k}`);
+        if (elViewTitle("pollen", "X", "el", p) !== undefined) leckt.push(`pollen ${cc}/${k}`);
+        if (elCityFaq("el", p).length) leckt.push(`faq ${cc}/${k}`);
+      }
+    }
+    expect(leckt, `Leck ausserhalb Griechenlands: ${JSON.stringify(leckt.slice(0, 8))}`).toEqual([]);
+  });
+
+  it("greift ohne Land gar nicht", () => {
+    const p = { name: "athens", slug: "athens" };
+    expect(elCityCopy("weather", "el", p)).toBeUndefined();
+    expect(einaiSelidaElGr("el", undefined)).toBe(false);
+    expect(EL_CC.has("GR")).toBe(true);
+    expect(EL_CC.has("CY")).toBe(false);
+  });
+
+  it("bedient keinen verdeckten Namensvetter", () => {
+    for (const k of KLEIDIA.slice(0, 20)) {
+      const p = { ...topos(k), shadowed: true };
+      expect(elPoliFakela(p)).toBeUndefined();
+      expect(elCityCopy("weather", "el", p)).toBeUndefined();
+      expect(elCityFaq("el", p)).toEqual([]);
+    }
+  });
+});
+
+describe("el-city-facts: die Tabelle", () => {
+  it("fuehrt jeden Schluessel als gr/<slug> in Kleinschreibung", () => {
+    const bad = KLEIDIA.filter((k) => k !== k.toLowerCase() || !k.startsWith("gr/") || slugify(k.slice(3)) !== k.slice(3));
+    expect(bad, `kein gr/<slug>: ${JSON.stringify(bad)}`).toEqual([]);
+  });
+
+  it("gibt jeder Zeile einen Nomos im GENITIV", () => {
+    // Der Genitiv ist der Punkt der ganzen Kampagne: meteo.gr schreibt «νομού ΧΑΝΙΩΝ», und das
+    // Feld wird genau dort eingesetzt. Jeder griechische Nomos-Genitiv endet auf -ς oder -ων.
+    const bad = KLEIDIA.filter((k) => !/(?:ς|ων|ών|ου|ού)$/.test(EL_POLEIS[k]!.nomos));
+    expect(bad.map((k) => `${k}: ${EL_POLEIS[k]!.nomos}`), "kein Genitiv").toEqual([]);
+  });
+
+  it("gibt KEINEN zwei Orten dasselbe plaisio", () => {
+    // Die Zusage, die aus dem französischen Befund folgt: 841 wortgleiche Absätze von 3.003,
+    // weil Departement, Klima und Wind für Nachbarorte identisch sind. Hier trennt nur das
+    // plaisio — also muss es eindeutig sein, sonst sind zwei Absätze wortgleich.
+    const nach = new Map<string, string[]>();
+    for (const k of KLEIDIA) {
+      const pl = EL_POLEIS[k]!.plaisio;
+      nach.set(pl, [...(nach.get(pl) ?? []), k]);
+    }
+    const doppelt = [...nach.entries()].filter(([, ks]) => ks.length > 1);
+    expect(doppelt, `gleiches plaisio: ${JSON.stringify(doppelt)}`).toEqual([]);
+  });
+
+  it("schreibt jedes plaisio als PRAEPOSITIONALE Fuege, ohne konjugiertes Verb", () => {
+    // Es landet hinter einem Komma in Saetzen, deren Subjekt woanders steht. Ein Hauptsatz dort
+    // ergibt zwei Subjekte in einer Periode.
+    const bad = KLEIDIA.filter((k) => {
+      const pl = EL_POLEIS[k]!.plaisio;
+      return !/^(?:στ|σε |ανάμεσα|απέναντι|γύρω|κάτω|πάνω|ψηλά|δίπλα|μέσα|ακριβώς|εκεί|ανατολικά|δυτικά|βόρεια|νότια|βορειο|νοτιο)/.test(pl) || /[.;]/.test(pl);
+    });
+    expect(bad.map((k) => `${k}: ${EL_POLEIS[k]!.plaisio}`)).toEqual([]);
+  });
+
+  it("kennt fuer jeden Klimatyp alle vier Tabellen", () => {
+    const typen = new Set(KLEIDIA.map((k) => EL_POLEIS[k]!.klima));
+    for (const t of typen) {
+      expect(KLIMA_ONOMA[t], `KLIMA_ONOMA.${t}`).toBeTruthy();
+      expect(KLIMA_EPITHETO[t], `KLIMA_EPITHETO.${t}`).toBeTruthy();
+      expect(KLIMA_MICHANISMOS[t], `KLIMA_MICHANISMOS.${t}`).toBeTruthy();
+      expect(KLIMA_MICHANISMOS_2[t], `KLIMA_MICHANISMOS_2.${t}`).toBeTruthy();
+      // Das Epitheton ist dieselbe Typologie OHNE das Kopfwort — sonst steht «κλίμα» zweimal.
+      expect(KLIMA_ONOMA[t]).toMatch(/κλίμα/);
+      expect(KLIMA_EPITHETO[t]).not.toMatch(/κλίμα/);
+    }
+  });
+
+  it("setzt NUR die drei belegten Winde, und keinen vierten", () => {
+    // Ein Wind in der falschen Stadt ist eine falsche DIAPISTOSE, kein Stilfehler. Die Liste
+    // kommt aus «ΤΟΠΙΚΟΙ ΑΝΕΜΟΙ ΣΤΗΝ ΕΛΛΑΔΑ» der Akademie Athen plus der Regionalrotation der
+    // Etesien. μελτέμι ist NEUTRUM — «τα μελτέμια», nie «οι μελτέμια».
+    const ERLAUBT = new Set(["τα μελτέμια", "ο Βαρδάρης", "ο μαΐστρος"]);
+    const bad = KLEIDIA.filter((k) => EL_POLEIS[k]!.anemos && !ERLAUBT.has(EL_POLEIS[k]!.anemos!));
+    expect(bad.map((k) => `${k}: ${EL_POLEIS[k]!.anemos}`)).toEqual([]);
+  });
+
+  it("setzt das Meltemi in KEINEN ionischen und in keinen thermaischen Ort", () => {
+    // Der wahrscheinlichste Fehler der ganzen Kampagne: das Meltemi ist ein ÄGÄISCHER Wind. Es
+    // weht nicht in Korfu, Zakynthos, Kefalonia (Ionisches Meer), nicht in Patras (Patraïkos)
+    // und nicht in Thessaloniki (Thermaikos — dort weht der Vardaris).
+    const bad = KLEIDIA.filter((k) => {
+      const f = EL_POLEIS[k]!;
+      return f.anemos === "τα μελτέμια" && (f.klima === "ionio" || f.klima === "thermaikos" || f.klima === "dytiko" || f.klima === "ipeirotiko");
+    });
+    expect(bad, `Meltemi ausserhalb der Aegaeis: ${JSON.stringify(bad)}`).toEqual([]);
+  });
+
+  it("setzt den Vardaris nur im Nomos Thessaloniki und in der Axios-Ebene", () => {
+    const bad = KLEIDIA.filter((k) => {
+      const f = EL_POLEIS[k]!;
+      return f.anemos === "ο Βαρδάρης" && !["Θεσσαλονίκης", "Πέλλας", "Ημαθίας", "Κιλκίς"].includes(f.nomos);
+    });
+    expect(bad.map((k) => `${k}: ${EL_POLEIS[k]!.nomos}`)).toEqual([]);
+  });
+
+  it("gibt `limani` nur Orten, die auch am Wasser liegen", () => {
+    const bad = KLEIDIA.filter((k) => EL_POLEIS[k]!.limani && EL_POLEIS[k]!.nero !== "thalassa");
+    expect(bad, `Faehrhafen ohne Meer: ${JSON.stringify(bad)}`).toEqual([]);
+  });
+
+  it("nennt in jedem `thesi` den Nomos, weil das der Zweck des Feldes ist", () => {
+    const bad = KLEIDIA.filter((k) => {
+      const f = EL_POLEIS[k]!;
+      return f.thesi !== undefined && !f.thesi.includes(f.nomos);
+    });
+    expect(bad.map((k) => `${k}: ${EL_POLEIS[k]!.thesi}`)).toEqual([]);
+  });
+});
+
+// ── DAS AUSLAUT-NY, unabhaengig nachgerechnet ───────────────────────────────────────────────
+//
+// Die Regel steht hier als Buchstabenliste und NICHT als Aufruf der Implementierung, damit der
+// Test sie wirklich prueft und nicht nur sich selbst bestaetigt.
+const VOKALE = "αάεέηήιίϊΐοόυύϋΰωώ";
+const STIMMLOSE = "κπτξψ";
+const DIGRAFEN = ["μπ", "ντ", "γκ", "τσ", "τζ"];
+function sollNyBehalten(wort: string): boolean {
+  const w = wort.trim().toLowerCase();
+  if (DIGRAFEN.some((d) => w.startsWith(d))) return true;
+  return VOKALE.includes(w[0]!) || STIMMLOSE.includes(w[0]!);
+}
+
+describe("el-city-facts: die griechische Flexion", () => {
+  it("rechnet das Auslaut-Ny fuer JEDEN Ort der Tabelle richtig", () => {
+    const bad: string[] = [];
+    for (const k of KLEIDIA) {
+      const f = EL_POLEIS[k]!;
+      if (f.genos !== "f") continue;
+      const name = f.ait ?? k.slice(3);
+      const got = seOnoma(name, f);
+      const soll = sollNyBehalten(name) ? "στην" : "στη";
+      if (!got.startsWith(`${soll} `)) bad.push(`${k}: ${got} — erwartet «${soll} …»`);
+      const apo = apoOnoma(name, f);
+      const sollApo = sollNyBehalten(name) ? "από την" : "από τη";
+      if (!apo.startsWith(`${sollApo} `)) bad.push(`${k}: ${apo} — erwartet «${sollApo} …»`);
+    }
+    expect(bad, `Auslaut-Ny falsch:\n${bad.join("\n")}`).toEqual([]);
+  });
+
+  it("prueft die Regel an den Beispielen, an denen man sie erkennt", () => {
+    expect(krataeiTelikoN("Αθήνα")).toBe(true);    // Vokal
+    expect(krataeiTelikoN("Πάτρα")).toBe(true);    // π
+    expect(krataeiTelikoN("Καβάλα")).toBe(true);   // κ
+    expect(krataeiTelikoN("Κω")).toBe(true);       // κ
+    expect(krataeiTelikoN("Τρίπολη")).toBe(true);  // τ
+    expect(krataeiTelikoN("Ξάνθη")).toBe(true);    // ξ
+    expect(krataeiTelikoN("Θεσσαλονίκη")).toBe(false); // θ
+    expect(krataeiTelikoN("Λάρισα")).toBe(false);  // λ
+    expect(krataeiTelikoN("Ρόδο")).toBe(false);    // ρ
+    expect(krataeiTelikoN("Δράμα")).toBe(false);   // δ
+    expect(krataeiTelikoN("Βέροια")).toBe(false);  // β
+    expect(krataeiTelikoN("Χαλκίδα")).toBe(false); // χ
+    expect(krataeiTelikoN("Σητεία")).toBe(false);  // σ
+    expect(krataeiTelikoN("Μυτιλήνη")).toBe(false); // μ
+  });
+
+  it("setzt beim Maskulin IMMER στον, sonst waere es nicht vom Neutrum zu unterscheiden", () => {
+    const bad = KLEIDIA.filter((k) => {
+      const f = EL_POLEIS[k]!;
+      return f.genos === "m" && !seOnoma(f.ait ?? k.slice(3), f).startsWith("στον ");
+    });
+    expect(bad).toEqual([]);
+  });
+
+  it("waehlt fuer jeden Numerus und jedes Genus das richtige Artikelpaar", () => {
+    const ERW: Record<string, [string, string]> = {
+      m: ["ο", "στον"], f: ["η", "στη"], n: ["το", "στο"],
+      np: ["τα", "στα"], mp: ["οι", "στους"], fp: ["οι", "στις"],
+    };
+    const bad: string[] = [];
+    for (const k of KLEIDIA) {
+      const f = EL_POLEIS[k]!;
+      const name = k.slice(3);
+      const [art, prep] = ERW[f.genos]!;
+      if (!meArthro(name, f.genos, false).startsWith(`${art} `)) bad.push(`${k} Artikel`);
+      const se = seOnoma(f.ait ?? name, f);
+      if (!se.startsWith(`${prep} `) && !(f.genos === "f" && se.startsWith("στην "))) bad.push(`${k} ${se}`);
+    }
+    expect(bad).toEqual([]);
+  });
+
+  it("schreibt am Satzanfang ein GROSSES Artikel-Wort", () => {
+    for (const k of KLEIDIA.slice(0, 30)) {
+      const f = EL_POLEIS[k]!;
+      expect(meArthro("Χ", f.genos, true)[0]).toMatch(/[ΟΗΤΑΙ]/);
+    }
+  });
+
+  it("stimmt den Numerus des Nomos-Satzes ab: τα Χανιά βρισκΟΝΤΑΙ", () => {
+    const bad: string[] = [];
+    for (const k of KLEIDIA) {
+      const f = EL_POLEIS[k]!;
+      if (f.thesi) continue; // eine eigene Zeile stimmt selbst ab, s. Test oben
+      const t = theseTou(f);
+      const soll = einaiPlithyntikos(f.genos) ? "βρίσκονται" : "βρίσκεται";
+      if (!t.startsWith(soll)) bad.push(`${k}: ${t}`);
+    }
+    expect(bad, `Numerus falsch:\n${bad.join("\n")}`).toEqual([]);
+  });
+
+  it("gibt dem Genitiv den Artikel seines Genus", () => {
+    const bad: string[] = [];
+    for (const k of KLEIDIA) {
+      const f = EL_POLEIS[k]!;
+      const g = tisOnoma(f);
+      if (!g) { bad.push(`${k}: keine Genitivform`); continue; }
+      const soll = f.genos === "f" ? "της " : einaiPlithyntikos(f.genos) ? "των " : "του ";
+      if (!g.startsWith(soll)) bad.push(`${k}: ${g} — erwartet «${soll}…»`);
+    }
+    expect(bad, `Genitiv-Artikel:\n${bad.join("\n")}`).toEqual([]);
+  });
+
+  it("schreibt touNomou mit dem Wort, das die Messung nennt", () => {
+    for (const k of KLEIDIA.slice(0, 20)) {
+      expect(touNomou(EL_POLEIS[k]!)).toBe(`του νομού ${EL_POLEIS[k]!.nomos}`);
+    }
+  });
+});
+
+describe("el-city-copy: die vier Sprachfallen in den Vorlagen", () => {
+  const ALLE = EL_CITY_VIEWS.flatMap((v) => [
+    ...EL_CITY_FORMES[v].base.map((t) => [v, "base", t] as const),
+    ...(EL_CITY_FORMES[v].anemos ?? []).map((t) => [v, "anemos", t] as const),
+  ]);
+
+  it("liest ueberhaupt Vorlagen", () => {
+    expect(EL_CITY_VIEWS.length).toBe(19);
+    expect(ALLE.length).toBeGreaterThan(60);
+  });
+
+  it("setzt NIE eine Praeposition direkt vor den Ortsnamen", () => {
+    // «στην πόλη Λάρισα» und «σε Πάτρα» sind beide Fluchtformen — die eine des Übersetzers, die
+    // andere schlicht falsch. {sePoli}, {apoPoli} und {tisPoli} bringen den Kasus mit.
+    const bad = ALLE.filter(([, , t]) => /\b(?:σε|σ[τ][ηοαι]ν?|από|για|με|προς|της|του|των)\s+\{(?:poli|OPoli|oPoli)\}/.test(t));
+    expect(bad.map(([v, , t]) => `${v}: ${t.slice(0, 90)}`)).toEqual([]);
+  });
+
+  it("schreibt nirgends «στην πόλη» oder «για την πόλη» — das ist die Fluchtform", () => {
+    const bad = ALLE.filter(([, , t]) => /(?:στην|για την|η) πόλη \{/.test(t));
+    expect(bad.map(([v, , t]) => `${v}: ${t.slice(0, 90)}`)).toEqual([]);
+  });
+
+  it("benutzt {poli} nie als Subjekt — dafuer gibt es {OPoli} mit dem Artikel", () => {
+    const bad = ALLE.filter(([, , t]) => /(?:^|\. )\{poli\}/.test(t));
+    expect(bad.map(([v, , t]) => `${v}: ${t.slice(0, 90)}`)).toEqual([]);
+  });
+
+  it("stellt {michanismos} IMMER hinter eine Unterordnung", () => {
+    // Die Proposition ist ein vollständiger Hauptsatz mit eigenem Subjekt. Direkt hinter ein
+    // Nomen gestellt ergäbe sie zwei Subjekte in derselben Periode.
+    const bad = ALLE.filter(([, , t]) => {
+      for (const m of t.matchAll(/\{michanismos\}/g)) {
+        const vor = t.slice(Math.max(0, m.index! - 36), m.index!);
+        if (!/(?:όπου|στο οποίο|στην οποία|που)\s*$/.test(vor)) return true;
+      }
+      return false;
+    });
+    expect(bad.map(([v, , t]) => `${v}: …${t.slice(-110)}`)).toEqual([]);
+  });
+
+  it("setzt {anemos} nur in Apposition zwischen Gedankenstrichen", () => {
+    const bad = ALLE.filter(([, , t]) => t.includes("{anemos}") && !t.includes("— {anemos} —"));
+    expect(bad.map(([v, , t]) => `${v}: ${t.slice(0, 90)}`)).toEqual([]);
+  });
+
+  it("laesst hinter {anemos} nichts stehen, was mit ihm kongruieren wuerde", () => {
+    // «τα μελτέμια» ist Plural, «ο Βαρδάρης» Singular. Ein Relativsatz oder ein Pronomen direkt
+    // dahinter kongruiert mit einem Numerus, den die Vorlage nicht kennt.
+    const bad = ALLE.filter(([, , t]) => /— \{anemos\} — (?:που|ο οποίος|τα οποία|αυτός|αυτά)\b/.test(t));
+    expect(bad.map(([v, , t]) => `${v}: ${t.slice(0, 120)}`)).toEqual([]);
+  });
+
+  it("setzt {anemos} nur in den anemos-Pool, nie in den base-Pool", () => {
+    const bad = ALLE.filter(([, pool, t]) => pool === "base" && t.includes("{anemos}"));
+    expect(bad.map(([v]) => v)).toEqual([]);
+  });
+
+  it("traegt {plaisio} in JEDER Vorlage", () => {
+    const bad = ALLE.filter(([, , t]) => !t.includes("{plaisio}"));
+    expect(bad.map(([v, p]) => `${v}/${p}`)).toEqual([]);
+  });
+
+  it("setzt kein {klima} in einen Genitiv-Slot — es ist eine Nominativ-Gruppe", () => {
+    const bad = ALLE.filter(([, , t]) => /(?:ενός|του|της|των)\s+\{klima\}/.test(t));
+    expect(bad.map(([v, , t]) => `${v}: ${t.slice(0, 110)}`)).toEqual([]);
+  });
+
+  it("schreibt «κλίμα» nicht zweimal in derselben Periode", () => {
+    const bad = ALLE.filter(([, , t]) => /κλίμα[τος]*\s+\{nomou\}[^.]{0,30}\{klima\}/.test(t));
+    expect(bad.map(([v, , t]) => `${v}: ${t.slice(0, 110)}`)).toEqual([]);
+  });
+
+  it("stellt «γύρω» immer ein «από» nach, nie einen Genitiv", () => {
+    const bad = ALLE.filter(([, , t]) => /γύρω\s+\{tisPoli\}/.test(t));
+    expect(bad.map(([v, , t]) => `${v}: ${t.slice(0, 110)}`)).toEqual([]);
+  });
+
+  it("stellt keinem {OPoli} ein Possessiv nach, das mit ihm kongruieren muesste", () => {
+    const bad = ALLE.filter(([, , t]) => /\{(?:OPoli|oPoli)\}[^.]{0,80}\b(?:της|του|τους)\b(?! νομού| παρελθόντος| έτους| ανέμου| κλίματος| κόλπου| ήλιου| σύννεφο)/.test(t));
+    expect(bad.map(([v, , t]) => `${v}: ${t.slice(0, 130)}`)).toEqual([]);
+  });
+
+  it("faengt keine Vorlage mit einer klein ankommenden Fuge an", () => {
+    const bad = ALLE.filter(([, , t]) => /^\{(?:oPoli|poli|sePoli|apoPoli|tisPoli|plaisio|klima|klimaEp|michanismos|thesi|nomou|anemos)\}/.test(t));
+    expect(bad.map(([v, , t]) => `${v}: ${t.slice(0, 60)}`)).toEqual([]);
+  });
+});
+
+describe("el-city-copy: der gerenderte Satz", () => {
+  const RENDER = new Map<string, string>();
+  for (const k of KLEIDIA) {
+    for (const v of EL_CITY_VIEWS) {
+      const t = elForma(v, k.slice(3), EL_POLEIS[k]!, `${k}|${v}`);
+      if (t) RENDER.set(`${k}|${v}`, t);
+    }
+  }
+
+  it("rendert jede Ansicht fuer jeden Ort", () => {
+    expect(RENDER.size).toBe(KLEIDIA.length * EL_CITY_VIEWS.length);
+  });
+
+  it("laesst keine Fuge stehen und bleibt ein Absatz", () => {
+    const bad = [...RENDER.entries()].filter(([, t]) => /\{\w+\}/.test(t) || t.includes("\n") || t.length < 120);
+    expect(bad.slice(0, 5).map(([k, t]) => `${k}: ${t.slice(0, 100)}`)).toEqual([]);
+  });
+
+  it("schreibt griechische Typografie und kein ASCII-Anfuehrungszeichen", () => {
+    const DQ = String.fromCharCode(34);
+    // Das ASCII-Apostroph ist hier die HAUSFORM, nicht ein Fehler: «γι' αυτό» steht 68-mal in
+    // den griechischen Strings dieses Verzeichnisses. Geprueft werden das Anfuehrungszeichen,
+    // der doppelte Bindestrich und der Halbgeviertstrich — das Griechische setzt den langen.
+    const bad = [...RENDER.entries()].filter(([, t]) => t.includes(DQ) || t.includes(" -- ") || /\s[-\u2013]\s/.test(t) || /[«»]/.test(t));
+    expect(bad.slice(0, 5).map(([k, t]) => `${k}: ${t.slice(0, 120)}`)).toEqual([]);
+  });
+
+  it("schreibt nirgends «στην Θ…», «στη Π…» und die uebrigen Ny-Fehler", () => {
+    // Derselbe Test wie oben, aber am FERTIGEN Satz: eine Vorlage könnte das «στη» selbst
+    // getippt haben, statt es durch {sePoli} zu holen.
+    const bad: string[] = [];
+    for (const [k, t] of RENDER) {
+      for (const m of t.matchAll(/\bστη(ν)? ([Α-ΩΆ-Ώ][α-ωά-ώ]*)/g)) {
+        const hatNy = m[1] === "ν";
+        if (hatNy !== sollNyBehalten(m[2]!)) bad.push(`${k}: «${m[0]}»`);
+      }
+    }
+    expect(bad.slice(0, 10), `Auslaut-Ny im Satz:\n${bad.slice(0, 10).join("\n")}`).toEqual([]);
+  });
+
+  it("gibt keinen zwei Orten in derselben Ansicht denselben Satz", () => {
+    for (const v of EL_CITY_VIEWS) {
+      const saetze = new Map<string, string[]>();
+      for (const k of KLEIDIA) {
+        const t = RENDER.get(`${k}|${v}`)!;
+        saetze.set(t, [...(saetze.get(t) ?? []), k]);
+      }
+      const doppelt = [...saetze.values()].filter((ks) => ks.length > 1);
+      expect(doppelt, `${v}: ${JSON.stringify(doppelt.slice(0, 3))}`).toEqual([]);
+    }
+  });
+
+  it("gibt demselben Ort auf zwei Ansichten nie denselben Satz", () => {
+    const bad: string[] = [];
+    for (const k of KLEIDIA) {
+      const gesehen = new Map<string, string>();
+      for (const v of EL_CITY_VIEWS) {
+        const t = RENDER.get(`${k}|${v}`)!;
+        if (gesehen.has(t)) bad.push(`${k}: ${v} == ${gesehen.get(t)}`);
+        gesehen.set(t, v);
+      }
+    }
+    expect(bad.slice(0, 5)).toEqual([]);
+  });
+
+  it("wechselt die Klimaproposition zwischen den Ansichten eines Orts", () => {
+    // Mit nur einer Tabelle läse jemand, der vom Radar zur Pollenseite wechselt, dieselbe
+    // 150-Zeichen-Periode zweimal.
+    const bad: string[] = [];
+    for (const k of KLEIDIA) {
+      const f = EL_POLEIS[k]!;
+      const eins = KLIMA_MICHANISMOS[f.klima];
+      const zwei = KLIMA_MICHANISMOS_2[f.klima];
+      const mitEins = EL_CITY_VIEWS.filter((v) => RENDER.get(`${k}|${v}`)!.includes(eins)).length;
+      const mitZwei = EL_CITY_VIEWS.filter((v) => RENDER.get(`${k}|${v}`)!.includes(zwei)).length;
+      if (mitEins === 0 || mitZwei === 0) bad.push(`${k}: ${mitEins}/${mitZwei}`);
+    }
+    expect(bad).toEqual([]);
+  });
+
+  it("nennt den NOMOS in jedem Absatz, weil das der Zweck der Schicht ist", () => {
+    const bad = [...RENDER.entries()].filter(([k, t]) => !t.includes(EL_POLEIS[k.split("|")[0]!]!.nomos));
+    expect(bad.slice(0, 5).map(([k]) => k)).toEqual([]);
+  });
+
+  it("nennt das plaisio in jedem Absatz — die strukturelle Zusage gegen Wiederholung", () => {
+    const bad = [...RENDER.entries()].filter(([k, t]) => !t.includes(EL_POLEIS[k.split("|")[0]!]!.plaisio));
+    expect(bad.slice(0, 5).map(([k]) => k)).toEqual([]);
+  });
+
+  it("nennt in jeder Nebenansicht das griechische Fachwort dieser Ansicht", () => {
+    // Der eigentliche Gewinn der Kampagne: bisher trugen alle 18 Nebenansichten denselben
+    // sonnengeometrischen Absatz, in dem keines dieser Wörter stand.
+    const WORT: Partial<Record<string, RegExp>> = {
+      nowcast: /ραντάρ|άμεση πρόγνωση|μπόρ/, pollen: /γύρη|γυρεόκοκκ|ελιά|κυπαρίσσ|αγρωστώδη/,
+      air: /ποιότητα του αέρα|αιωρούμενα σωματίδια|όζον|αιθαλομίχλη|ρύπανση|σωματίδια/,
+      uv: /υπεριώδ|έγκαυμα/, climate: /κλιματικά δεδομένα|μέσες|κλίμα/, history: /αρχείο|σειρά|ρεκόρ|παλιών|παρελθόντος/,
+      longrange: /μακροπρόθεσμη|εβδομάδες|μηνιαίο/, besttime: /εποχή|μήνα|μήνας|ταξίδι/,
+      heat: /καύσωνας|τροπική νύχτα|δυσφορίας|ζέστη/, fire: /πυρκαγιά|αντιπυρική|βλάστησ/,
+      mountain: /υψόμετρο|χιον|βουνό|κοντινά υψώματα/, solar: /φωτοβολταϊκ|ηλιοφάνεια|πάνελ|νέφωση/,
+      wind: /μποφόρ|ριπές|άνεμ|ανέμ/, farming: /παγετό|αγροτεμάχιο|χωράφι|γεωργικ/,
+      soaring: /ανοδικά ρεύματα|ανεμοπορία|αναστροφή|πτήσης/, confidence: /αξιοπιστία|μοντέλ|πρόγνωση/,
+      flood: /πλημμύρ|υδάτων|λεκάνες/, outdoor: /έξοδο|περπάτημα|τρέξιμο|ποδήλατο|έξω/,
+    };
+    const bad: string[] = [];
+    for (const [v, re] of Object.entries(WORT)) {
+      for (const k of KLEIDIA) {
+        const t = RENDER.get(`${k}|${v}`)!;
+        if (!re!.test(t)) bad.push(`${k}|${v}`);
+      }
+    }
+    expect(bad.slice(0, 8)).toEqual([]);
+  });
+});
+
+describe("el-city-copy: der Titel", () => {
+  it("traegt «αύριο» und «14», und NIE «16» oder «ωριαία»", () => {
+    const t = elCityTitle("Πάτρα", "el", topos("gr/patra"))!;
+    expect(t).toContain("Καιρός");
+    expect(t).toContain("αύριο");
+    expect(t).toContain("14");
+    expect(t).not.toContain("16");
+    expect(t).not.toContain("ωριαία");
+    // Die gemessene Suchform ist «καιρός <πόλη>», ohne Doppelpunkt dazwischen.
+    expect(t.startsWith("Καιρός Πάτρα")).toBe(true);
+  });
+
+  it("bleibt auch beim laengsten Namen der Tabelle unter dem Deckel", () => {
+    const laengste = [...KLEIDIA].map((k) => k.slice(3)).sort((a, b) => b.length - a.length)[0]!;
+    const t = elCityTitle(laengste, "el", topos("gr/athens"))!;
+    // Der Titel muss hinter «αύριο» eine Trennstelle haben, damit clampTitle den Horizont
+    // abschneidet und nicht die nachfragestaerkste Zeitangabe.
+    expect(t.indexOf("αύριο")).toBeLessThan(t.lastIndexOf("—") + 1 || t.length);
+    expect(t.length).toBeLessThan(120);
+  });
+});
+
+describe("el-city-copy: die Titel der Nebenansichten", () => {
+  const p = topos("gr/patra");
+
+  it("ersetzt AQI, den englischen Dezimalpunkt und das Pollenwort", () => {
+    const t = elViewTitle("air", "Πάτρα", "el", p)!;
+    expect(t).not.toContain("AQI");
+    expect(t).not.toContain("PM2.5");
+    expect(t).not.toContain("PM10");
+    expect(t).not.toContain("γύρη");
+    expect(t).toContain("αιθαλομίχλη");
+    expect(t).toContain("Ποιότητα αέρα");
+  });
+
+  it("nennt im Pollentitel die Arten, die in GRIECHENLAND wirklich fliegen", () => {
+    const t = elViewTitle("pollen", "Πάτρα", "el", p)!;
+    expect(t).not.toContain("σημύδα");
+    expect(t).not.toContain("αμβροσία");
+    expect(t).toContain("ελιά");
+    expect(t).toContain("κυπαρίσσι");
+    expect(t).toContain("αγρωστώδη");
+    expect(t).toContain("αύριο");
+  });
+
+  it("deklinert den Ortsnamen im Titel, statt ihn nackt zu lassen", () => {
+    expect(elViewTitle("air", "Πάτρα", "el", topos("gr/patra"))).toContain("στην Πάτρα");
+    expect(elViewTitle("air", "Θεσσαλονίκη", "el", topos("gr/thessaloniki"))).toContain("στη Θεσσαλονίκη");
+    expect(elViewTitle("air", "Πειραιάς", "el", topos("gr/piraeus"))).toContain("στον Πειραιά");
+    expect(elViewTitle("air", "Χανιά", "el", topos("gr/chania"))).toContain("στα Χανιά");
+    expect(elViewTitle("air", "Σέρρες", "el", topos("gr/serres"))).toContain("στις Σέρρες");
+  });
+
+  it("gibt ohne Fiche nichts zurueck, statt den Namen undekliniert zu setzen", () => {
+    expect(elViewTitle("air", "Χ", "el", { name: "nirgendwo", slug: "nirgendwo", countryCode: "GR" })).toBeUndefined();
+  });
+
+  it("bleibt kurz genug fuer den Deckel", () => {
+    for (const v of ["air", "pollen"] as const) {
+      for (const k of KLEIDIA) {
+        const t = elViewTitle(v, k.slice(3), "el", topos(k));
+        expect(t!.length, `${v}/${k}`).toBeLessThan(130);
+      }
+    }
+    expect(Object.keys(EL_OPSIS_TITLOI)).toEqual(["air", "pollen"]);
+  });
+});
+
+describe("el-city-copy: die FAQ", () => {
+  it("stellt Wind-, Wasser-, See- und Hafenfrage nur dort, wo die Zeile sie traegt", () => {
+    const bad: string[] = [];
+    for (const k of KLEIDIA) {
+      const f = EL_POLEIS[k]!;
+      const qs = elCityFaq("el", topos(k)).map((x) => x.q).join(" | ");
+      if (!!f.anemos !== qs.includes("άνεμο")) bad.push(`${k} Wind`);
+      if ((f.nero === "thalassa") !== qs.includes("θάλασσα")) bad.push(`${k} Meer`);
+      if ((f.nero === "limni") !== qs.includes("ομίχλες")) bad.push(`${k} See`);
+      if (!!f.limani !== qs.includes("απαγορευτικό")) bad.push(`${k} Hafen`);
+    }
+    expect(bad.slice(0, 8)).toEqual([]);
+  });
+
+  it("schreibt jede Frage mit dem GRIECHISCHEN Fragezeichen und nie mit dem lateinischen", () => {
+    const bad: string[] = [];
+    for (const k of KLEIDIA) {
+      for (const { q } of elCityFaq("el", topos(k))) {
+        if (!q.endsWith(";") || q.includes("?")) bad.push(`${k}: ${q}`);
+      }
+    }
+    expect(bad.slice(0, 5)).toEqual([]);
+  });
+
+  it("stimmt das Verb der Klimafrage im Numerus ab", () => {
+    const frage = (k: string) => elCityFaq("el", topos(k))[0]!.q;
+    expect(frage("gr/athens")).toContain("έχει");
+    expect(frage("gr/chania")).toContain("έχουν");
+    expect(frage("gr/serres")).toContain("έχουν");
+    expect(frage("gr/ioannina")).toContain("έχουν");
+  });
+
+  it("schreibt vollstaendige Antworten und nennt die EMY als die Autoritaet fuer Warnungen", () => {
+    for (const k of KLEIDIA.slice(0, 40)) {
+      const [erste] = elCityFaq("el", topos(k));
+      expect(erste!.a.length, k).toBeGreaterThan(180);
+      expect(erste!.a, k).toContain("ΕΜΥ");
+      expect(erste!.a.endsWith("."), k).toBe(true);
+    }
+  });
+
+  it("nennt in der Windantwort die MPOFOR, weil Griechenland so den Wind misst", () => {
+    const mitWind = KLEIDIA.filter((k) => EL_POLEIS[k]!.anemos);
+    expect(mitWind.length).toBeGreaterThan(20);
+    for (const k of mitWind) {
+      const a = elCityFaq("el", topos(k)).find((x) => x.q.includes("άνεμο"))!.a;
+      expect(a, k).toContain("μποφόρ");
+      expect(a, k).toContain("ριπές");
+    }
+  });
+
+  it("erklaert das APAGOREFTIKO nur in Faehrhaefen, und nennt es beim Namen", () => {
+    const hafen = KLEIDIA.filter((k) => EL_POLEIS[k]!.limani);
+    expect(hafen.length).toBeGreaterThan(15);
+    for (const k of hafen) {
+      const a = elCityFaq("el", topos(k)).find((x) => x.q.includes("απαγορευτικό"))!.a;
+      expect(a, k).toContain("ΜΠΟΦΟΡ");
+      expect(a, k).toContain("λιμενική αρχή");
+    }
+  });
+
+  it("gibt keinen zwei Orten dieselbe Antwort, mit MASKIERTEM Ortsnamen", () => {
+    const nach = new Map<string, string[]>();
+    for (const k of KLEIDIA) {
+      const f = EL_POLEIS[k]!;
+      for (const { a } of elCityFaq("el", topos(k))) {
+        const maske = a.split(f.plaisio).join("§").split(f.nomos).join("§");
+        nach.set(maske, [...(nach.get(maske) ?? []), k]);
+      }
+    }
+    const doppelt = [...nach.entries()].filter(([, ks]) => ks.length > 1).map(([, ks]) => ks);
+    expect(doppelt.slice(0, 3)).toEqual([]);
+  });
+});
+
+describe("el-city-copy: die Meta-Description der Nebenansichten", () => {
+  const stadt = { name: "patra", slug: "patra", countryCode: "GR", lat: 38.25, lon: 21.73 } as never;
+
+  it("fuehrt auf Griechisch mit dem griechischen Absatz", () => {
+    // composeMetaDesc behaelt nur den FUEHRENDEN Satz, also kann der Nomos — der je nach Vorlage
+    // im zweiten steht — im Snippet fehlen. Was hier zaehlt: die Beschreibung fuehrt mit DIESEM
+    // Ort und nicht mit einer Vorlage, die jede Stadt desselben Breitengrads teilt. Dass der
+    // Nomos im Absatz selbst immer steht, prueft «nennt den NOMOS in jedem Absatz» weiter oben.
+    const d = cityVerticalDescription("air", "el" as never, stadt, "ΒΑΣΗ");
+    expect(d).toContain(EL_POLEIS["gr/patra"]!.plaisio);
+    expect(d).toContain("ΒΑΣΗ");
+  });
+
+  it("laesst jede andere Sprache und jedes andere Land unveraendert", () => {
+    for (const lang of ["en", "de", "it", "tr", "bg"] as never[]) {
+      expect(cityVerticalDescription("air", lang, stadt, "ΒΑΣΗ")).not.toContain("νομού");
+    }
+    const zypern = { ...(stadt as object), countryCode: "CY" } as never;
+    expect(cityVerticalDescription("air", "el" as never, zypern, "ΒΑΣΗ")).not.toContain("νομού");
+  });
+});
+
+describe("el-city-copy: erreicht die Tabelle echte Orte?", () => {
+  const GR = OUTLOOK_CITIES.filter((c) => c.countryCode === "GR");
+  const SLUGS = new Map(GR.map((c) => [`gr/${slugify(c.name)}`, c]));
+
+  it("liest ueberhaupt eine Liste", () => {
+    expect(GR.length).toBeGreaterThan(150);
+    expect(KLEIDIA.length).toBeGreaterThan(150);
+  });
+
+  it("hat keinen Schluessel, den der Ortsspeicher nicht kennt", () => {
+    const fremd = KLEIDIA.filter((k) => !SLUGS.has(k));
+    expect(fremd, `nicht im Ortsspeicher: ${JSON.stringify(fremd)}`).toEqual([]);
+  });
+
+  it("fuehrt JEDE griechische Stadt des Speichers — bis auf die benannte Ausnahme", () => {
+    // DIE EINE AUSLASSUNG, und sie steht benannt statt still in der Lücke: gr/nea-ionia tragen
+    // ZWEI echte griechische Städte in verschiedenen Nomoi — die Νέα Ιωνία Attikas (67.134) und
+    // die Νέα Ιωνία bei Volos (31.884) — und sie teilen den Slug. Ein falscher Nomos ist eine
+    // falsche AUSSAGE und kein Stilfehler; die Regel korrigiert, sie rät nicht. Dieselbe Klasse
+    // wie pt/monsanto und us/peoria.
+    const BEWUSST_OHNE = new Set(["gr/nea-ionia"]);
+    const haben = new Set(KLEIDIA);
+    const fehlen = [...SLUGS.keys()].filter((s) => !haben.has(s) && !BEWUSST_OHNE.has(s));
+    expect(fehlen, `ohne Fiche: ${JSON.stringify(fehlen)}`).toEqual([]);
+  });
+
+  it("deckt jede griechische Stadt ab 20.000 Einwohnern ab — der Auftrag lautete gross und mittel", () => {
+    const fehlen = GR.filter((c) => (c.pop ?? 0) >= 20000 && !KLEIDIA.includes(`gr/${slugify(c.name)}`))
+      .map((c) => c.name);
+    // ZWEIMAL dieselbe Zeile, und das ist genau der Befund: der Ortsspeicher fuehrt beide Néa
+    // Ionía — die attische mit 67.134 und die bei Volos mit 31.884 — und beide ueber 20.000. Sie
+    // teilen den Slug, also kann keine von ihnen eine Fiche bekommen, ohne der anderen einen
+    // falschen Nomos zu geben.
+    expect(fehlen, `gross/mittel ohne Fiche: ${JSON.stringify(fehlen)}`).toEqual(["Néa Ionía", "Néa Ionía"]);
+  });
+
+  it("haelt die Ratsche: die Abdeckung darf nur wachsen", () => {
+    expect(KLEIDIA.length).toBeGreaterThanOrEqual(198);
+  });
+});

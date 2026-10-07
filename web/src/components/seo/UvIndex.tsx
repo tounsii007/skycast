@@ -15,6 +15,7 @@ import { jaCityCopy } from "@/lib/seo/ja-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { itCityCopy } from "@/lib/seo/it-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
+import { elCityCopy } from "@/lib/seo/el-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
 import { capitalCityCopy } from "@/lib/seo/capital-city-copy";
 import { uvSiteParagraph } from "@/lib/seo/uv-site-facts";
@@ -242,6 +243,12 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
   // NULL von 132 gemessenen Autovervollstaendigungslisten vorkommt. undefined
   // ueberall sonst, und ViewProse verwirft das.
   const jaContext = jaCityCopy("uv", lang, city);
+  // Και το ίδιο για τους ελληνικούς τόπους στην ελληνική έκδοση. Η παράγραφος ηλιακής
+  // γεωμετρίας βγαίνει από το γεωγραφικό πλάτος ΜΟΝΟ, άρα δύο πόλεις στον ίδιο παράλληλο
+  // έμπαιναν στα αποτελέσματα με την ίδια περίοδο και χωρίς καμία ελληνική λέξη του
+  // αντικειμένου. Ο νομός, ο τύπος κλίματος και η λέξη της όψης μπαίνουν από εδώ.
+  // undefined σε κάθε άλλη γλώσσα και κάθε άλλη χώρα. Δες lib/seo/el-city-copy.
+  const elContext = elCityCopy("uv", lang, city);
 
   // What today and this week make of what the latitude allows — where true solar noon actually
   // falls against the clock, how broad the day's dose is against the peak the page prints five
@@ -615,7 +622,7 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
 
 
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[sunContext, uvStory, deContext, usContext, frContext, ptContext, capContext, nlContext, itContext, esContext, jaContext]} />
+      <ViewProse paragraphs={[sunContext, uvStory, deContext, usContext, frContext, ptContext, capContext, nlContext, itContext, esContext, jaContext, elContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

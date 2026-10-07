@@ -4,6 +4,7 @@ import { deVerticalLead, deViewTitle } from "@/lib/seo/de-city-copy";
 import { ptCityCopy, ptViewTitle } from "@/lib/seo/pt-city-copy";
 import { itCityCopy, itViewTitle } from "@/lib/seo/it-city-copy";
 import { nlViewTitle } from "@/lib/seo/nl-city-copy";
+import { elCityCopy, elViewTitle } from "@/lib/seo/el-city-copy";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
@@ -75,6 +76,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // ARIZÓNICAS, además de «niveles de polen hoy». El olivo es específicamente español y no
   // estaba escrito en ninguna parte del sitio. Puerta lengua + país, como las hermanas.
     ?? esViewTitle("pollen", cityTitle, lang, city)
+    // Και στα ελληνικά, για το ίδιο ακριβώς σφάλμα: ο κοινός τίτλος έλεγε «{city}: πρόγνωση
+    // γύρης — αγρωστώδη, σημύδα και αμβροσία». Η ΣΗΜΥΔΑ είναι δέντρο της βόρειας Ευρώπης και η
+    // ΑΜΒΡΟΣΙΑ περιθωριακή στην Ελλάδα· καμία δεν κυριαρχεί σε ελληνικό δελτίο γύρης. Το
+    // ελληνικό φάσμα το κρατούν το κυπαρίσσι, η ελιά, η παριετάρια και τα αγρωστώδη — στη
+    // Θεσσαλονίκη έξι taxa κάνουν το 84 με 93 τοις εκατό της συνολικής γύρης του αέρα. Η ελιά
+    // ήταν μέσα στα δεδομένα της σελίδας και έξω από τον τίτλο. Δες lib/seo/el-city-copy.
+    ?? elViewTitle("pollen", cityTitle, lang, city)
     ?? ps(lang, "pollen.metaTitle", { city: cityTitle });
   // Deutsche Orte auf der deutschen Fassung fuehren ihren eigenen Absatz als Lead; sonst steht
   // hier fuer jede Stadt dieselbe Vorlage. Siehe lib/seo/de-city-copy (deVerticalLead).
@@ -84,7 +92,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         // Y el español, por el mismo motivo: sin esta línea el párrafo español estaba en el cuerpo
     // de la página y NO en el fragmento, de modo que Google leía la plantilla cortada a 160
     // caracteres mientras el lector veía el olivo y las arizónicas. Véase lib/seo/es-city-copy.
-    deVerticalLead("pollen", lang, city) ?? ptCityCopy("pollen", lang, city) ?? itCityCopy("pollen", lang, city) ?? esCityCopy("pollen", lang, city),
+    deVerticalLead("pollen", lang, city) ?? ptCityCopy("pollen", lang, city) ?? itCityCopy("pollen", lang, city) ?? esCityCopy("pollen", lang, city) ?? elCityCopy("pollen", lang, city),
     ps(lang, "pollen.metaDesc", { city: cityLoc, country: countryLoc }),
   );
   const path = cityPath(city).replace("/weather/", "/pollen/");

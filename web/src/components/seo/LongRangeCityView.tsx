@@ -35,6 +35,7 @@ import { jaCityCopy } from "@/lib/seo/ja-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { itCityCopy } from "@/lib/seo/it-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
+import { elCityCopy } from "@/lib/seo/el-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
 import { capitalCityCopy } from "@/lib/seo/capital-city-copy";
 import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
@@ -215,6 +216,12 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
   // Japanischer Absatz, nur fuer japanische Orte auf der japanischen Fassung
   // (lib/seo/ja-city-copy). undefined ueberall sonst, und der Aufrufer verwirft das.
   const jaContext = jaCityCopy("longrange", lang, city);
+  // Και το ίδιο για τους ελληνικούς τόπους στην ελληνική έκδοση. Η παράγραφος ηλιακής
+  // γεωμετρίας βγαίνει από το γεωγραφικό πλάτος ΜΟΝΟ, άρα δύο πόλεις στον ίδιο παράλληλο
+  // έμπαιναν στα αποτελέσματα με την ίδια περίοδο και χωρίς καμία ελληνική λέξη του
+  // αντικειμένου. Ο νομός, ο τύπος κλίματος και η λέξη της όψης μπαίνουν από εδώ.
+  // undefined σε κάθε άλλη γλώσσα και κάθε άλλη χώρα. Δες lib/seo/el-city-copy.
+  const elContext = elCityCopy("longrange", lang, city);
   return (
     <AdsAllowedProvider value={secondaryIndexable}>
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-4 pb-6">
@@ -240,6 +247,7 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
         {nlContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{nlContext}</p>}
         {esContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{esContext}</p>}
         {jaContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{jaContext}</p>}
+        {elContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{elContext}</p>}
         {usContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{usContext}</p>}
         {capContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{capContext}</p>}
       </ViewTitle>

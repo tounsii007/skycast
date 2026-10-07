@@ -24,6 +24,7 @@ import { nlVerticalLead } from "./nl-city-copy";
 import { jaVerticalLead } from "./ja-city-copy";
 import { ptCityCopy, type PtCityView } from "./pt-city-copy";
 import { itCityCopy, type ItCityView } from "./it-city-copy";
+import { elCityCopy, type ElCityView } from "./el-city-copy";
 import { capitalCityCopy, type CapitalCityView } from "./capital-city-copy";
 import { esCityCopy, type EsCityView } from "./es-city-copy";
 
@@ -40,6 +41,13 @@ import { esCityCopy, type EsCityView } from "./es-city-copy";
  *  identisch, aber `ContextView` nennt die Regenradarseite `rain` — ohne diese EINE Zeile
  *  ginge ausgerechnet die nachfragestaerkste Ansicht leer aus, genau wie es in der deutschen
  *  Kampagne beinahe passiert ist. */
+const OPSI_EL: Partial<Record<ContextView, ElCityView>> = {
+  air: "air", uv: "uv", solar: "solar", wind: "wind", farming: "farming", heat: "heat",
+  fire: "fire", rain: "nowcast", mountain: "mountain", soaring: "soaring",
+  confidence: "confidence", besttime: "besttime", flood: "flood", longrange: "longrange",
+  outdoor: "outdoor",
+};
+
 const VISTA_ES: Partial<Record<ContextView, EsCityView>> = {
   air: "air", uv: "uv", solar: "solar", wind: "wind", farming: "farming", heat: "heat",
   fire: "fire", rain: "nowcast", mountain: "mountain", soaring: "soaring",
@@ -162,11 +170,24 @@ export function cityVerticalDescription(
   const es = vistaEs
     ? esCityCopy(vistaEs, lang, { name: place.name, countryCode: place.countryCode, slug: place.slug, shadowed: place.shadowed })
     : undefined;
+  // ΚΑΙ ΤΟ ΙΔΙΟ για τους ελληνικούς τόπους στην ελληνική έκδοση, για τον ίδιο λόγο: η παράγραφος
+  // ηλιακής γεωμετρίας βγαίνει από το ΓΕΩΓΡΑΦΙΚΟ ΠΛΑΤΟΣ και μόνο, οπότε δύο πόλεις στον ίδιο
+  // παράλληλο μπαίνουν στα αποτελέσματα με την ίδια περίοδο, δύο νούμερα απόσταση η μία από την
+  // άλλη, και χωρίς καμία από τις λέξεις που γράφει ένας Έλληνας. Όπου ο τόπος έχει καρτέλα
+  // (lib/seo/el-city-facts), κουμαντάρει η ελληνική παράγραφος: νομός, τύπος κλίματος, άνεμος με
+  // δικό του όνομα, και η λέξη της όψης (ποιότητα αέρα, ραντάρ βροχής, κλιματικά δεδομένα…).
+  //
+  // Οι πόρτες αποκλείονται ΕΚ ΚΑΤΑΣΚΕΥΗΣ — καθεμία απαιτεί ΤΗ ΔΙΚΗ ΤΗΣ γλώσσα ΚΑΙ τη δική της
+  // χώρα — και η περιγραφή μένει ακριβώς ό,τι ήταν σε κάθε άλλο σημείο.
+  const opsiEl = OPSI_EL[view];
+  const el = opsiEl
+    ? elCityCopy(opsiEl, lang, { name: place.name, countryCode: place.countryCode, slug: place.slug, shadowed: place.shadowed })
+    : undefined;
   return composeMetaDesc(
     // En de Nederlandse laag. Zij vertaalt de naam die city-vertical-context gebruikt zelf
     // (die noemt de radarpagina `rain`, de laag `nowcast`), zodat uitgerekend de weergave
     // met de grootste Nederlandse vraag niet als enige zonder voorzin blijft.
-    deVerticalLead(view, lang, place) ?? fr ?? pt ?? cap ?? nlVerticalLead(view, lang, place) ?? es ?? jaVerticalLead(view, lang, place) ?? cityVerticalContext(view, lang, place),
+    deVerticalLead(view, lang, place) ?? fr ?? pt ?? cap ?? nlVerticalLead(view, lang, place) ?? es ?? jaVerticalLead(view, lang, place) ?? el ?? cityVerticalContext(view, lang, place),
     base,
   );
 }

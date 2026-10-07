@@ -215,10 +215,15 @@ describe("the templates that build a title from a place name run it through the 
     // Die Kette steht hier WOERTLICH, und das ist kein Formalismus: am 06.10.2026 haengte
     // die portugiesische Schicht ptTitle/ptFbTitle ein, ohne diese Zeile nachzuziehen, und
     // main war dadurch rot. Wer hier eine Schicht ergaenzt, ergaenzt sie auch hier.
+    // Am 07.10.2026 kam die griechische Schicht (elTitle / elFbTitle) dazu. Sie stand beim
+    // Rebase vor der Wahl, diese Nadel wieder schichtunabhaengig zu machen — und hat sich
+    // dagegen entschieden: die woertliche Kette ist das einzige, was das Auslassen einer
+    // Schicht in der Route ueberhaupt bemerkt. Die Zusage ist teurer zu pflegen und faengt
+    // dafuer einen Fehler, den die lockere Fassung durchgelassen haette.
     [join(APP_DIR, "(intl)", "[lang]", "weather", "[...slug]", "page.tsx"),
-     /clampTitle\(deTitle \?\? frTitle \?\? ptTitle \?\? nlTitle \?\? jaTitle \?\? itTitle \?\? \(vs \?/],
+     /clampTitle\(deTitle \?\? frTitle \?\? ptTitle \?\? nlTitle \?\? jaTitle \?\? itTitle \?\? elTitle \?\? \(vs \?/],
     [join(APP_DIR, "(intl)", "[lang]", "weather", "[...slug]", "page.tsx"),
-     /clampTitle\(deFbTitle \?\? ptFbTitle \?\? nlFbTitle \?\? jaFbTitle \?\? itFbTitle \?\? \(vs \?/],
+     /clampTitle\(deFbTitle \?\? ptFbTitle \?\? nlFbTitle \?\? jaFbTitle \?\? itFbTitle \?\? elFbTitle \?\? \(vs \?/],
     ["src/components/seo/AirportWeatherView.tsx", /clampTitle\(s\("metaTitle"/],
     ["src/components/seo/CompareDetailView.tsx", /clampTitle\(interp\(tstr\(lang, "cmp\.metaTitle"\)/],
   ];
