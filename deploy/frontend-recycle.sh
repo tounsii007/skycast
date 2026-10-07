@@ -10,16 +10,39 @@
 # A planned restart of the older one, while the other is healthy, turns an uncontrolled abort into a
 # graceful SIGTERM with a survivor — and desynchronises the pair for good.
 #
+# WARUM DAS ALTER ALLEIN NICHT REICHT (07.10.2026). Am 07.10. starben beide Replicas mit
+# `FATAL ERROR: Ineffective mark-compacts near heap limit` bei ~1.550 MB von 1.624 MB — und zwar
+# ZWOELFMAL JE REPLICA an einem Tag, also etwa alle 10-20 Minuten. MIN_UPTIME stand auf 5400 s
+# (90 min) und lag damit UEBER der gemessenen Lebensdauer: das geplante Recycle konnte strukturell
+# nie zum Zug kommen, es hat an diesem Tag kein einziges Mal ausgeloest. Die Bremse war da, aber
+# sie griff in einem Bereich, den der Prozess nie erreichte.
+#
+# Teurer als der Absturz selbst ist, was ihm vorausgeht: die letzten Protokollzeilen nennen
+# `average mu = 0.27 … 0.36`, der Prozess verbrachte also 64-73 % seiner Zeit in der GC. Genau das
+# ist die Latenzklippe (gemessen am 07.10.: volle Halde Median 11,96 s / p90 61 s, frische Halde
+# 4,11 s / p90 21,88 s) — und damit die Quelle von 5.716 nginx-504 in 24 h. Jede 504 kappt die
+# Upstream-Verbindung, Next.js bricht den Render ab, und ein nachlaufender Chunk schreibt in den
+# geschlossenen HTML-TransformStream: `controller[kState].transformAlgorithm is not a function`.
+# Eine Kette aus einer Ursache, nicht drei Befunde.
+#
+# Deshalb entscheidet jetzt der SPEICHERDRUCK, nicht nur das Alter: ueberschreitet eine Replica
+# MAX_RSS_MIB, wird sie erneuert, egal wie jung sie ist. Der Schwellwert muss unter der Klippe
+# liegen UND genug Vorlauf fuer einen geordneten Neustart lassen: die beobachtete Wachstumsrate
+# ist 80-120 MB/min, ein Neustart samt Healthcheck braucht unter einer Minute, also sind
+# ~400 MB Abstand zur Grenze (1.200 von 1.624) etwa drei Minuten Vorlauf. Der Cron laeuft dazu
+# alle zwei Minuten statt stuendlich.
+#
 # This is a mitigation, not the fix: the cause (what fills the last ~200 MB of heap) is still open.
 # --heapsnapshot-near-heap-limit was switched OFF on 2026-09-21 (docker-compose.override.yml): on
 # this host every snapshot came out 0 bytes and the attempt itself set off the swap storms that
 # starved the api's JDBC pool. The pruning below stays, so leftovers from before do not accumulate.
 #
-# Cron (root), hourly:
-#   0 * * * * /opt/weathervio/deploy/frontend-recycle.sh >> /opt/weathervio/logs/frontend-recycle.log 2>&1
+# Cron (root), every two minutes (see MAX_RSS_MIB above for why not hourly):
+#   */2 * * * * /opt/weathervio/deploy/frontend-recycle.sh >> /opt/weathervio/logs/frontend-recycle.log 2>&1
 #
 # Tunables (env): COMPOSE_DIR (default /opt/weathervio), SERVICE (default frontend),
-# MIN_UPTIME (s, default 5400 = 90 min — never restart a younger replica), HEALTH_TIMEOUT (s, 180),
+# MIN_UPTIME (s, default 5400 = 90 min — the AGE trigger), MAX_RSS_MIB (default 1200 — the
+# PRESSURE trigger; 0 disables it and restores the pure age behaviour), HEALTH_TIMEOUT (s, 180),
 # POLL_INTERVAL (s, 3), STOP_TIMEOUT (s, 30 — grace for in-flight requests), HEAP_DIR (default
 # $COMPOSE_DIR/logs/heap), HEAP_KEEP (default 2), BUSY_CHECK (command; exit 0 = a deploy/roll is
 # running, skip), DOCKER / COMPOSE (binaries, overridable for tests), NOW (epoch, for tests).
@@ -28,6 +51,7 @@ set -euo pipefail
 COMPOSE_DIR=${COMPOSE_DIR:-/opt/weathervio}
 SERVICE=${SERVICE:-frontend}
 MIN_UPTIME=${MIN_UPTIME:-5400}
+MAX_RSS_MIB=${MAX_RSS_MIB:-1200}
 HEALTH_TIMEOUT=${HEALTH_TIMEOUT:-180}
 POLL_INTERVAL=${POLL_INTERVAL:-3}
 STOP_TIMEOUT=${STOP_TIMEOUT:-30}
@@ -73,42 +97,84 @@ health_of() {
 is_serving() { case "$(health_of "$1")" in healthy|none) return 0 ;; *) return 1 ;; esac; }
 started_epoch() { date -d "$($DOCKER inspect -f '{{.State.StartedAt}}' "$1" 2>/dev/null)" +%s 2>/dev/null || echo 0; }
 
+# RSS je Container in MiB, aus EINER `docker stats`-Probe (jede Probe kostet rund eine Sekunde, also
+# nicht eine pro Replica). `docker stats` druckt KURZE Ids, `compose ps -q` lange — daher der
+# Praefix-Vergleich. Faellt die Probe aus (altes Docker, Teststub), bleibt alles 0 und es entscheidet
+# wieder allein das Alter: der Druckauslöser darf nie der Grund sein, dass gar nichts mehr passiert.
+declare -A RSS_MIB=()
+read_rss() {
+  local id mem num unit
+  while read -r id mem _; do
+    [ -z "$id" ] && continue
+    num=${mem%%[A-Za-z]*}
+    unit=${mem#"$num"}
+    case "$unit" in
+      GiB|GB) num=$(awk -v n="$num" 'BEGIN{printf "%d", n * 1024}') ;;
+      MiB|MB) num=$(awk -v n="$num" 'BEGIN{printf "%d", n}') ;;
+      *)      num=0 ;;
+    esac
+    RSS_MIB["$id"]=$num
+  done < <($DOCKER stats --no-stream --format '{{.ID}} {{.MemUsage}}' 2>/dev/null || true)
+}
+rss_of() {
+  local full=$1 k
+  for k in "${!RSS_MIB[@]}"; do
+    case "$full" in "$k"*) echo "${RSS_MIB[$k]}"; return ;; esac
+  done
+  echo 0
+}
+
 mapfile -t ids < <(replica_ids)
 if [ "${#ids[@]}" -lt 2 ]; then
   log "${#ids[@]} replica(s) of '$SERVICE' — nothing to stagger, skipping"
   exit 0
 fi
 
-# ── 3. pick the replica that has run the longest ───────────────────────────────────────────────
+# ── 3. pick the target: HEAP PRESSURE first, age second ────────────────────────────────────────
+read_rss
+hottest="" hottest_mib=-1
+for id in "${ids[@]}"; do
+  m=$(rss_of "$id")
+  if [ "$m" -gt "$hottest_mib" ]; then hottest=$id; hottest_mib=$m; fi
+done
+
 oldest="" oldest_start=0
 for id in "${ids[@]}"; do
   s=$(started_epoch "$id")
   if [ -z "$oldest" ] || [ "$s" -lt "$oldest_start" ]; then oldest=$id; oldest_start=$s; fi
 done
 age=$(( $(now) - oldest_start ))
-if [ "$age" -lt "$MIN_UPTIME" ]; then
-  log "oldest replica ${oldest:0:12} has run ${age}s (< ${MIN_UPTIME}s) — nothing to do"
+
+target="" reason=""
+if [ "$MAX_RSS_MIB" -gt 0 ] && [ "$hottest_mib" -ge "$MAX_RSS_MIB" ]; then
+  target=$hottest
+  reason="RSS ${hottest_mib} MiB >= ${MAX_RSS_MIB} MiB (heap pressure)"
+elif [ "$age" -ge "$MIN_UPTIME" ]; then
+  target=$oldest
+  reason="uptime ${age}s >= ${MIN_UPTIME}s (age)"
+else
+  log "hottest replica ${hottest:0:12} at ${hottest_mib} MiB (< ${MAX_RSS_MIB} MiB) and oldest ${oldest:0:12} has run ${age}s (< ${MIN_UPTIME}s) — nothing to do"
   exit 0
 fi
 
 # ── 4. only with a survivor ────────────────────────────────────────────────────────────────────
 survivors=0
 for other in "${ids[@]}"; do
-  [ "$other" = "$oldest" ] && continue
+  [ "$other" = "$target" ] && continue
   is_serving "$other" && survivors=$((survivors + 1))
 done
 if [ "$survivors" -eq 0 ]; then
-  log "no other healthy replica — NOT restarting ${oldest:0:12} (would be an outage); skipping"
+  log "no other healthy replica — NOT restarting ${target:0:12} (would be an outage); skipping"
   exit 0
 fi
 
 # ── 5. graceful restart and wait for it to serve again ─────────────────────────────────────────
-log "restarting ${oldest:0:12} after ${age}s uptime (${survivors} other replica(s) serving)"
-$DOCKER restart -t "$STOP_TIMEOUT" "$oldest" >/dev/null
+log "restarting ${target:0:12} — ${reason}, ${survivors} other replica(s) serving"
+$DOCKER restart -t "$STOP_TIMEOUT" "$target" >/dev/null
 start=$(date +%s); deadline=$((start + HEALTH_TIMEOUT))
 # A restarted container reports "starting" until its first healthcheck passes; give it a moment.
-until is_serving "$oldest"; do
-  [ "$(date +%s)" -ge "$deadline" ] && die "replica ${oldest:0:12} not healthy ${HEALTH_TIMEOUT}s after restart (status: $(health_of "$oldest"))"
+until is_serving "$target"; do
+  [ "$(date +%s)" -ge "$deadline" ] && die "replica ${target:0:12} not healthy ${HEALTH_TIMEOUT}s after restart (status: $(health_of "$target"))"
   sleep "$POLL_INTERVAL"
 done
-log "done: ${oldest:0:12} serving again after $(( $(date +%s) - start ))s"
+log "done: ${target:0:12} serving again after $(( $(date +%s) - start ))s"

@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Test for frontend-recycle.sh — no real Docker needed. A stub `docker` keeps the replicas in a file
-# ("<id> <health> <startedEpoch>") and records every restart. Run: bash deploy/frontend-recycle.test.sh
+# ("<id> <health> <startedEpoch> [rssMiB]") and records every restart. Die vierte Spalte ist das
+# RSS, das `docker stats` melden soll; fehlt sie, meldet der Stub nichts und es muss wieder allein
+# das Alter entscheiden. Run: bash deploy/frontend-recycle.test.sh
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -22,6 +24,11 @@ if [ "$1" = "inspect" ]; then
     *StartedAt*) e=$(awk -v i="$id" '$1==i{print $3}' "$R"); date -u -d "@$e" +%Y-%m-%dT%H:%M:%SZ ;;
     *) awk -v i="$id" '$1==i{print $2}' "$R" | grep . || echo down ;;
   esac
+  exit 0
+fi
+if [ "$1" = "stats" ]; then
+  # Nur Zeilen fuer Replicas, die ueberhaupt ein RSS gesetzt haben.
+  awk 'NF >= 4 { print $1, $4 "MiB / 1.953GiB" }' "$R"
   exit 0
 fi
 if [ "$1" = "restart" ]; then
@@ -86,5 +93,45 @@ left=$(ls "$WORK/heap" | tr '\n' ' ')
 [ "$left" = "Heap.3.heapsnapshot Heap.4.heapsnapshot notes.txt " ] || fail "expected newest 2 snapshots + unrelated file kept, got: $left"
 ok "keeps the newest 2 heap snapshots, touches nothing else"
 
+# 7. Speicherdruck schlaegt das Alter: die HEISSE Replica wird erneuert, auch wenn sie die JUENGERE
+#    ist. Das ist der Fall vom 07.10.2026 — zwoelf Haldenabbrueche je Replica an einem Tag, waehrend
+#    MIN_UPTIME (90 min) ueber der gemessenen Lebensdauer von 10-20 min lag und nie ausloeste.
+printf 'cold healthy %s 400
+hot healthy %s 1300
+' $((NOW - 4 * 3600)) $((NOW - 300)) > "$WORK/replicas"
+run || fail "pressure run exited non-zero"
+[ "$(cat "$WORK/restarts")" = "hot" ] || fail "expected the HOT replica restarted, got: $(tr '
+' ' ' < "$WORK/restarts")"
+grep -q "heap pressure" "$WORK/out" || fail "pressure run did not name the pressure trigger"
+ok "restarts the replica under heap pressure, not the oldest"
+
+# 8. unter der Schwelle und jung → nichts tun (der Druckauslöser darf nicht zum Dauerneustart werden)
+printf 'a healthy %s 900
+b healthy %s 1100
+' $((NOW - 600)) $((NOW - 1200)) > "$WORK/replicas"
+run || fail "below-threshold run exited non-zero"
+[ ! -s "$WORK/restarts" ] || fail "restarted a replica below MAX_RSS_MIB"
+ok "leaves replicas below the RSS threshold alone"
+
+# 9. MAX_RSS_MIB=0 stellt das alte Verhalten wieder her: nur das Alter zaehlt.
+printf 'cold healthy %s 400
+hot healthy %s 1500
+' $((NOW - 4 * 3600)) $((NOW - 300)) > "$WORK/replicas"
+: > "$WORK/restarts"
+STUB_DIR="$WORK" STUB_NOW="$NOW" DOCKER="$WORK/docker" COMPOSE="$WORK/docker compose" COMPOSE_DIR="$WORK" HEAP_DIR="$WORK/heap" NOW="$NOW" POLL_INTERVAL=0 HEALTH_TIMEOUT=2 MAX_RSS_MIB=0 BUSY_CHECK=false bash "$SCRIPT" > "$WORK/out" 2>&1 || fail "MAX_RSS_MIB=0 run exited non-zero"
+[ "$(cat "$WORK/restarts")" = "cold" ] || fail "with MAX_RSS_MIB=0 expected the OLDEST restarted, got: $(tr '
+' ' ' < "$WORK/restarts")"
+ok "MAX_RSS_MIB=0 restores the pure age behaviour"
+
+# 10. kein `docker stats` (altes Docker) → RSS bleibt 0, das Alter entscheidet. Eine ausgefallene
+#     Probe darf nicht der Grund sein, dass die Bremse gar nicht mehr greift.
+printf 'young healthy %s
+old healthy %s
+' $((NOW - 3600)) $((NOW - 3 * 3600)) > "$WORK/replicas"
+run || fail "no-stats run exited non-zero"
+[ "$(cat "$WORK/restarts")" = "old" ] || fail "without stats expected 'old' restarted, got: $(tr '
+' ' ' < "$WORK/restarts")"
+ok "falls back to the age trigger when stats report nothing"
+
 echo
-echo "6 assertions passed"
+echo "10 assertions passed"
