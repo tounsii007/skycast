@@ -3500,6 +3500,43 @@ export const BR_CIDADES: Readonly<Record<string, BrCidadeFatos>> = {
     enq: "na região das Missões, no alto da coxilha a quatrocentos metros" },
   "br/sao-francisco-de-paula": { uf: "RS", estado: "Rio Grande do Sul", regiao: "Sul", clima: "subtropical-altitude",
     enq: "nos campos de cima da serra, a novecentos metros acima dos canyons" },
+
+  // ── DÉCIMA PRIMEIRA LEVA (07.10.2026): só nomes que a página ao vivo desambiguou ─────────
+  // Cada chave desta leva traz um estado entre parênteses no título da página ao vivo. Os nomes
+  // que o título não desambigua ficaram de fora — não se escreve sobre a cidade errada.
+  "br/areia-branca": { uf: "RN", estado: "Rio Grande do Norte", regiao: "Nordeste", clima: "semiarido",
+    art: "a", agua: "mar", enq: "na costa branca potiguar, nas salinas da foz do Mossoró" },
+  "br/aurora": { uf: "CE", estado: "Ceará", regiao: "Nordeste", clima: "semiarido",
+    art: "a", enq: "no Cariri cearense, no vale do Salgado a norte de Mauriti" },
+  "br/batalha": { uf: "PI", estado: "Piauí", regiao: "Nordeste", clima: "tropical-savana",
+    art: "a", enq: "no norte do Piauí, nos cocais a leste de Esperantina" },
+  "br/bom-retiro": { uf: "SP", estado: "São Paulo", regiao: "Sudeste", clima: "tropical-altitude",
+    art: "o", enq: "no centro da capital, na várzea do Tamanduateí atrás da Luz" },
+
+  "br/capela": { uf: "SE", estado: "Sergipe", regiao: "Nordeste", clima: "tropical-litoral-ne",
+    art: "a", enq: "no leste sergipano, nos canaviais a noroeste de Aracaju" },
+  "br/cedro": { uf: "CE", estado: "Ceará", regiao: "Nordeste", clima: "semiarido",
+    art: "o", enq: "no centro-sul cearense, no sertão a norte de Icó" },
+  "br/colinas": { uf: "MA", estado: "Maranhão", regiao: "Nordeste", clima: "tropical-savana",
+    art: "as", enq: "no centro-leste do Maranhão, na estrada entre Presidente Dutra e Pastos Bons" },
+  "br/colorado": { uf: "PR", estado: "Paraná", regiao: "Sul", clima: "subtropical",
+    art: "o", enq: "no norte do Paraná, no arenito a noroeste de Astorga" },
+  "br/conde": { uf: "PB", estado: "Paraíba", regiao: "Nordeste", clima: "tropical-litoral-ne",
+    art: "o", agua: "mar", enq: "no litoral sul paraibano, atrás das praias de Jacumã" },
+  "br/entre-rios": { uf: "BA", estado: "Bahia", regiao: "Nordeste", clima: "tropical-litoral-ne",
+    enq: "no litoral norte da Bahia, nos coqueirais a sul de Esplanada" },
+  "br/feira-nova": { uf: "PE", estado: "Pernambuco", regiao: "Nordeste", clima: "semiarido",
+    art: "a", enq: "no agreste setentrional pernambucano, a leste de Limoeiro" },
+  "br/guaira": { uf: "SP", estado: "São Paulo", regiao: "Sudeste", clima: "tropical-savana",
+    art: "a", enq: "no nordeste paulista, nos canaviais junto ao rio Grande" },
+  "br/guara": { uf: "DF", estado: "Distrito Federal", regiao: "Centro-Oeste", clima: "tropical-savana",
+    art: "o", enq: "a sudoeste do Plano Piloto, entre o parque da Cidade e Taguatinga" },
+  "br/hidrolandia": { uf: "GO", estado: "Goiás", regiao: "Centro-Oeste", clima: "tropical-savana",
+    art: "a", enq: "na região metropolitana de Goiânia, no cerrado a sul da capital" },
+  "br/ipanema": { uf: "RJ", estado: "Rio de Janeiro", regiao: "Sudeste", clima: "tropical-umido",
+    agua: "mar", enq: "na zona sul carioca, entre o Arpoador e o Leblon" },
+  "br/itambe": { uf: "PE", estado: "Pernambuco", regiao: "Nordeste", clima: "tropical-litoral-ne",
+    enq: "na mata norte pernambucana, na divisa paraibana a norte de Timbaúba" },
 };
 
 /** Chaves que o armazém escreve de outra maneira, apontadas para a linha verdadeira. */
