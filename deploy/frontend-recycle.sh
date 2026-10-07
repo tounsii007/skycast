@@ -42,7 +42,8 @@
 #
 # Tunables (env): COMPOSE_DIR (default /opt/weathervio), SERVICE (default frontend),
 # MIN_UPTIME (s, default 5400 = 90 min — the AGE trigger), MAX_RSS_MIB (default 1200 — the
-# PRESSURE trigger; 0 disables it and restores the pure age behaviour), HEALTH_TIMEOUT (s, 180),
+# PRESSURE trigger; 0 disables it and restores the pure age behaviour), CRIT_RSS_MIB (default
+# 1500 — above this the survivor rule yields, see below), HEALTH_TIMEOUT (s, 180),
 # POLL_INTERVAL (s, 3), STOP_TIMEOUT (s, 30 — grace for in-flight requests), HEAP_DIR (default
 # $COMPOSE_DIR/logs/heap), HEAP_KEEP (default 2), BUSY_CHECK (command; exit 0 = a deploy/roll is
 # running, skip), DOCKER / COMPOSE (binaries, overridable for tests), NOW (epoch, for tests).
@@ -52,6 +53,7 @@ COMPOSE_DIR=${COMPOSE_DIR:-/opt/weathervio}
 SERVICE=${SERVICE:-frontend}
 MIN_UPTIME=${MIN_UPTIME:-5400}
 MAX_RSS_MIB=${MAX_RSS_MIB:-1200}
+CRIT_RSS_MIB=${CRIT_RSS_MIB:-1500}
 HEALTH_TIMEOUT=${HEALTH_TIMEOUT:-180}
 POLL_INTERVAL=${POLL_INTERVAL:-3}
 STOP_TIMEOUT=${STOP_TIMEOUT:-30}
@@ -164,8 +166,29 @@ for other in "${ids[@]}"; do
   is_serving "$other" && survivors=$((survivors + 1))
 done
 if [ "$survivors" -eq 0 ]; then
-  log "no other healthy replica — NOT restarting ${target:0:12} (would be an outage); skipping"
-  exit 0
+  # WARUM DIE REGEL HIER NACHGIBT (07.10.2026, beim ersten scharfen Lauf gemessen). Die
+  # Ueberlebensregel ist fuer den ALTERSAUSLOeSER geschrieben: eine gesunde, nur alte Replica
+  # anzufassen, waehrend keine zweite bedient, waere ein selbstgemachter Ausfall. Unter
+  # SPEICHERDRUCK stimmt die Annahme dahinter nicht mehr. Beim ersten Lauf standen beide Replicas
+  # bei 1.542 und 1.564 MiB, waren deshalb BEIDE "unhealthy" — und die Regel verweigerte genau in
+  # dem Zustand, fuer den sie gebaut wurde. Die Alternative war aber nicht "weiter bedienen",
+  # sondern "in etwa einer Minute hart mit einem Haldenfehler abbrechen", mitten in den laufenden
+  # Anfragen. Ein SIGTERM mit 30 s Auslaufzeit ist dagegen in jeder Hinsicht das mildere Ereignis.
+  #
+  # Also gibt die Regel in zwei klar benannten Faellen nach, und nur in diesen:
+  #   (a) das Ziel bedient selbst nicht — dann kann ein Neustart nichts verschlechtern, es ist
+  #       ohnehin aus der Rotation;
+  #   (b) das Ziel steht ueber CRIT_RSS_MIB — der Abbruch ist dann unmittelbar, und ihn geordnet
+  #       vorzuziehen ist besser, als auf ihn zu warten.
+  # Sonst bleibt es bei der Verweigerung.
+  if ! is_serving "$target"; then
+    log "no healthy survivor, but ${target:0:12} is not serving either (status: $(health_of "$target")) — restarting it anyway"
+  elif [ "$MAX_RSS_MIB" -gt 0 ] && [ "$target" = "$hottest" ] && [ "$hottest_mib" -ge "$CRIT_RSS_MIB" ]; then
+    log "no healthy survivor, but ${target:0:12} is at ${hottest_mib} MiB (>= ${CRIT_RSS_MIB} MiB) — an abort is imminent; restarting it anyway"
+  else
+    log "no other healthy replica — NOT restarting ${target:0:12} (would be an outage); skipping"
+    exit 0
+  fi
 fi
 
 # ── 5. graceful restart and wait for it to serve again ─────────────────────────────────────────

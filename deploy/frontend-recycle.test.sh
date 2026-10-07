@@ -133,5 +133,38 @@ run || fail "no-stats run exited non-zero"
 ' ' ' < "$WORK/restarts")"
 ok "falls back to the age trigger when stats report nothing"
 
+# 11. kein Ueberlebender, aber das ZIEL bedient selbst nicht → trotzdem erneuern. Ein Neustart kann
+#     nichts verschlechtern, was ohnehin aus der Rotation ist.
+printf 'hot unhealthy %s 1300
+other starting %s 400
+' $((NOW - 300)) $((NOW - 60)) > "$WORK/replicas"
+run || fail "sick-target run exited non-zero"
+[ "$(cat "$WORK/restarts")" = "hot" ] || fail "expected the non-serving hot replica restarted, got: $(tr '
+' ' ' < "$WORK/restarts")"
+grep -q "not serving either" "$WORK/out" || fail "sick-target run did not name the reason"
+ok "restarts a non-serving replica even without a survivor"
+
+# 12. kein Ueberlebender, Ziel bedient — aber ueber CRIT_RSS_MIB. Der Abbruch ist unmittelbar, also
+#     ist es besser, ihn geordnet vorzuziehen. Das ist der Zustand vom 07.10.2026, 21:21 UTC:
+#     1.542 und 1.564 MiB, beide unhealthy, und die alte Regel verweigerte.
+printf 'hot healthy %s 1550
+other starting %s 400
+' $((NOW - 300)) $((NOW - 60)) > "$WORK/replicas"
+run || fail "critical-pressure run exited non-zero"
+[ "$(cat "$WORK/restarts")" = "hot" ] || fail "expected the critical replica restarted, got: $(tr '
+' ' ' < "$WORK/restarts")"
+grep -q "abort is imminent" "$WORK/out" || fail "critical run did not name the reason"
+ok "restarts a serving replica without a survivor once it is past CRIT_RSS_MIB"
+
+# 13. ... aber NUR dann. Unter CRIT bleibt es bei der Verweigerung: ein geordneter Neustart der
+#     einzigen bedienenden Replica waere sonst ein selbstgemachter Ausfall.
+printf 'hot healthy %s 1300
+other starting %s 400
+' $((NOW - 300)) $((NOW - 60)) > "$WORK/replicas"
+run || fail "sub-critical run exited non-zero"
+[ ! -s "$WORK/restarts" ] || fail "restarted the only serving replica below CRIT_RSS_MIB"
+grep -q "would be an outage" "$WORK/out" || fail "sub-critical run did not refuse"
+ok "still refuses below CRIT_RSS_MIB while it is the only one serving"
+
 echo
-echo "10 assertions passed"
+echo "13 assertions passed"
