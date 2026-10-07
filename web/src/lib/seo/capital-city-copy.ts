@@ -130,7 +130,11 @@ export type CapitalCityView =
   | "soaring"
   | "confidence"
   | "flood"
-  | "outdoor";
+  | "outdoor"
+  // Added 07.10.2026. /climate-risk was the one LIVE, sitemap-advertised per-city family with
+  // no evergreen place paragraph from ANY layer — not even the latitude one from
+  // city-vertical-context, which every other secondary view has, in all 34 languages.
+  | "climaterisk";
 
 /** What the caller has to know about the place — a subset of `City`. */
 export interface CapitalCityPlace {
@@ -303,6 +307,36 @@ const TEMPLATES: Record<CapitalCityView, Templates> = {
     "Whether a day in {name} is a good one to be outside depends on more than the temperature. The city lies {setting}. {Signature}. Wind, humidity and the chance of rain decide the hours that are actually usable, which in {country} can differ sharply between the morning and the afternoon.",
     "{name} lies {setting}. {Second}. For anything planned outdoors in {country} the practical question is which hours of the day work, not what the daily high will be.",
     "Planning time outdoors in {name} is a question of windows. The city lies {setting}. {Signature}. Month by month the comfortable stretch in this part of {country} shifts across the day, earlier in the warm season and around midday in the cool one.",
+  ],
+  // ── /climate-risk ─────────────────────────────────────────────────────────────────────────
+  //
+  // THE PAGE'S OWN NAME IS ITS WEAKEST TERM. Probed 07.10.2026 the same way as the rest:
+  // `<city> climate risk ` returned suggestions for only 8 of 24 capitals, and where it did
+  // they were "climate risk map", "climate risk assessment", "climate risk jobs" and
+  // "environmental risk management guidelines" — in English this is a FINANCE and compliance
+  // phrase, not something a reader types about a city. What readers type is:
+  //
+  //     climate change in <city>        10/10, and it is the first suggestion
+  //     <city> in 2050                  10/10 ("london in 2050")
+  //     is <city> getting hotter/warmer  9/10 ("is london getting hotter")
+  //     will <city> be underwater        7/10 ("will london be underwater in 2050")
+  //     how hot will <city> be in 2050   5/10, the first suggestion for London
+  //     <city> climate change effects    1/10
+  //     <city> climate in the future     0/10
+  //
+  // So these three say "climate change", "by 2050" and "warmer", and the question forms are
+  // answered in the running text rather than piled into a keyword list. "2050" earns its place
+  // — it is in four of the five live formulas, and the page genuinely projects to 2050.
+  //
+  // WHAT THEY DO NOT DO is answer "will <city> be underwater". It is a real query and a
+  // tempting one, and it cannot be answered from anything in this table: a sea-level statement
+  // needs the local projection, the coastal defences and a scenario, and the gazetteer
+  // elevation beside each entry is nowhere near enough. A guess there would read exactly like
+  // a finding, which is the one thing this layer refuses.
+  climaterisk: [
+    "Climate change in {name} is not one number but a set of trends, and where the city sits decides which of them bite. It lies {setting}. {Signature}. The projections below are read as a departure from the recent past rather than as a forecast for a date, which is the only way a 2050 figure for anywhere in {country} means anything.",
+    "{name} lies {setting}. {Second}. What a warmer atmosphere does to a place depends on that setting rather than on the global average: the same half-degree over {country} lands differently on a coast, in a basin and on a plateau, and the metrics below separate the ones that move from the ones that do not.",
+    "How much hotter {name} gets by 2050 is only half the question — the other half is what else moves with it. The city lies {setting}. {Signature}. Across {country} the counts that matter to a person are the hot days, the nights that stay warm and the length of the dry spells, and those three can diverge even where the annual mean barely shifts.",
   ],
 };
 
@@ -523,6 +557,17 @@ export function capitalViewTitle(
       `${c} Rain Radar — Live, Next 2 Hours`,
       `${c} Rain Radar — Live`,
     ],
+    // The shipped English title is `{city} Climate Risk to 2050 — Heat, Drought & Rainfall
+    // Outlook`. The "to 2050" half is right — "2050" is in four of the five live formulas. The
+    // "Climate Risk" half is the finance phrase (8 of 24 capitals, and then as "climate risk
+    // jobs"), and the country is missing. So the head becomes the query itself.
+    climaterisk: [
+      `Climate Change in ${h} — How Hot by 2050`,
+      `Climate Change in ${h} — Warmer by 2050`,
+      `Climate Change in ${h} by 2050`,
+      `Climate Change in ${c} — How Hot by 2050`,
+      `Climate Change in ${c} by 2050`,
+    ],
     besttime: [
       `Best Time to Visit ${h} — Month by Month`,
       `Best Time to Visit ${h} — by Month`,
@@ -543,7 +588,7 @@ export function capitalViewTitle(
 
 /** The views a title exists for — for the guard and for callers deciding whether to wire in. */
 export const CAPITAL_TITLE_VIEWS: CapitalCityView[] =
-  ["climate", "air", "uv", "pollen", "nowcast", "besttime"];
+  ["climate", "air", "uv", "pollen", "nowcast", "besttime", "climaterisk"];
 
 /**
  * The evergreen questions Google's own "People also ask" raises for a capital, answered — or an

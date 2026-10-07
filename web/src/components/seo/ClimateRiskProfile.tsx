@@ -27,6 +27,8 @@ import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { ViewHero } from "@/components/seo/ViewHero";
+import { ViewProse } from "@/components/seo/ViewProse";
+import { capitalCityCopy } from "@/lib/seo/capital-city-copy";
 import { ScrubOverlay } from "@/components/ui/ScrubOverlay";
 import { HoverTip } from "@/components/ui/chart-tooltip";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
@@ -205,6 +207,8 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
         ],
   );
 
+  const capContext = capitalCityCopy("climaterisk", lang, city);
+
   return (
     <AdsAllowedProvider value={citySecondaryIndexableLang(city, lang)}>
     <div className="space-y-4 pb-6">
@@ -302,6 +306,12 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
         </section>
       )}
 
+      {/* THE FIRST evergreen place paragraph this family has ever carried. /climate-risk was the
+          one live, sitemap-advertised per-city view with none at all — not even the latitude
+          paragraph from city-vertical-context that every other secondary view has. English
+          capitals and world cities only for now (lib/seo/capital-city-copy); undefined
+          everywhere else, and ViewProse drops that, so no other page changes. */}
+      <ViewProse paragraphs={[capContext]} />
       <AdInArticle />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
@@ -347,6 +357,9 @@ export function ClimateRiskFallback({ city, lang = "en" }: { city: City; /** No 
         <span className="text-ink-soft">{t.crumb}</span>
       </nav>
       <ViewHero view="climate-risk" title={fillCr(t.h1, { city: cityLoc, country })} summary={fillCr(t.fallbackLead, { city: cityLoc })} />
+      {/* The data-less 200 is where a paragraph of real place-specific text is worth MOST, not
+          least — the same lesson the best-time view's degraded branch taught. */}
+      <ViewProse paragraphs={[capitalCityCopy("climaterisk", lang, city)]} />
       <div className="flex flex-wrap gap-2">
         <Link href={cityHref} className="chip">{t.linkForecast}</Link>
         {climateHref && <Link href={climateHref} className="chip">{t.linkClimate}</Link>}

@@ -10,6 +10,8 @@ import { ogCityImage } from "@/lib/seo/og-url";
 import { cityDataRobotsLang } from "@/lib/seo/robots";
 import { getClimateRiskOutcomeCached } from "@/lib/seo/climate-risk-cached";
 import { hasRiskData } from "@/lib/climate-projection";
+import { capitalViewTitle, capitalCityCopy } from "@/lib/seo/capital-city-copy";
+import { composeMetaDesc } from "@/lib/seo/meta-description";
 import { gateHasData } from "@/lib/seo/data-probe";
 import { crt, isCrTranslated, fillCr } from "@/lib/seo/climate-risk-i18n";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
@@ -52,9 +54,28 @@ export async function climateRiskCityMetadata(city: City, lang: string): Promise
   // file was the one that did not. The country argument is what keeps Munich apart from a
   // same-named place elsewhere (see place-i18n's EXONYM_CC).
   const cityLabel = localizedCity(city.name, effLang, city.countryCode);
-  const title = clampTitle(fillCr(t.metaTitle, { city: cityLabel, country }, effLang), undefined, cityLabel);
+  // The English capitals and world cities get the query as the head instead of the page's own
+  // name. Probed 07.10.2026: `<city> climate risk ` returned suggestions for 8 of 24 capitals
+  // and then as "climate risk map / assessment / jobs" — in English this is a finance and
+  // compliance phrase. `climate change in <city>` came back for 10 of 10 as the FIRST
+  // suggestion, and "2050" rides in four of the five live formulas, so the "to 2050" half of
+  // the shipped title was already right. The country was missing and is now in the head.
+  // Undefined for every other place and language, so nothing else moves.
+  const title = clampTitle(
+    capitalViewTitle("climaterisk", cityLabel, effLang, city)
+      ?? fillCr(t.metaTitle, { city: cityLabel, country }, effLang),
+    undefined,
+    cityLabel,
+  );
   // 246 characters live before this — Google shows ~160 and cuts the rest mid-word.
-  const description = clampMeta(fillCr(t.metaDesc, { city: cityLabel, country }, effLang));
+  // And the description leads with the same paragraph the body now opens with, the way every
+  // other secondary view does through cityVerticalDescription — this family was not wired into
+  // that composer either, because `climate-risk` is not a ContextView. composeMetaDesc cuts the
+  // lead at a clause boundary and keeps the intent template behind it.
+  const capLead = capitalCityCopy("climaterisk", effLang, city);
+  const description = capLead
+    ? composeMetaDesc(capLead, fillCr(t.metaDesc, { city: cityLabel, country }, effLang))
+    : clampMeta(fillCr(t.metaDesc, { city: cityLabel, country }, effLang));
 
   const { brief, upstreamOk } = await getClimateRiskOutcomeCached(city.lat, city.lon);
   // Key the localized floor off the EFFECTIVE (rendered) language: a translated twin is a

@@ -60,8 +60,10 @@ const KNOWN_PLACEHOLDERS = new Set([
 ]);
 
 describe("templates", () => {
-  it("covers all eighteen views with three variants each", () => {
-    expect(CAPITAL_CITY_VIEWS).toHaveLength(18);
+  it("covers all nineteen views with three variants each", () => {
+    // Nineteen since 07.10.2026: /climate-risk was the one live, sitemap-advertised per-city
+    // family with no evergreen place paragraph from any layer at all.
+    expect(CAPITAL_CITY_VIEWS).toHaveLength(19);
     for (const v of CAPITAL_CITY_VIEWS) expect(CAPITAL_CITY_TEMPLATES[v]).toHaveLength(3);
   });
 
@@ -104,6 +106,11 @@ describe("templates", () => {
       besttime: ["best time to visit", "month by month", "which month"],
       longrange: ["30-day", "long-range", "weeks ahead"],
       heat: ["heat index", "how hot"],
+      // The page's own name is its WEAKEST term here: `<city> climate risk ` draws suggestions
+      // for 8 of 24 capitals and then as "climate risk map / assessment / jobs". The live
+      // formulas are `climate change in <city>` (10/10), `<city> in 2050` (10/10) and
+      // `is <city> getting hotter` (9/10), so those are the words that have to be present.
+      climaterisk: ["climate change", "2050", "warmer"],
     };
     for (const [view, words] of Object.entries(WORDS)) {
       const pool = CAPITAL_CITY_TEMPLATES[view as CapitalCityView].join(" ").toLowerCase();
@@ -176,6 +183,18 @@ describe("templates", () => {
         expect(t.toLowerCase(), `${v}[${i}]`).not.toMatch(/\b(a|the|this) capital\b/);
         expect(t.toLowerCase(), `${v}[${i}]`).not.toContain("capital city");
       }
+    }
+  });
+
+  it("makes no sea-level claim on the climate-risk view", () => {
+    // "will <city> be underwater" is a real query (7 of 10 capitals, and the first suggestion
+    // for London and Bangkok) and it is the one this layer must not answer: a sea-level
+    // statement needs the local projection, the coastal defences and a scenario, and the
+    // gazetteer elevation beside each entry is nowhere near enough. A guess would read exactly
+    // like a finding.
+    const pool = CAPITAL_CITY_TEMPLATES.climaterisk.join(" ").toLowerCase();
+    for (const w of ["underwater", "sea level", "sea-level", "metres of sea", "submerged", "inundat"]) {
+      expect(pool, `climaterisk must not mention "${w}"`).not.toContain(w);
     }
   });
 
@@ -426,6 +445,7 @@ describe("the secondary-view titles", () => {
       pollen: /Pollen Count Today/,
       nowcast: /Rain Radar/,
       besttime: /Best Time to Visit/,
+      climaterisk: /Climate Change in/,
     };
     const bad: string[] = [];
     for (const key of CAPITAL_CITY_KEYS) {
@@ -476,6 +496,7 @@ describe("the secondary-view titles", () => {
       pollen: "src/app/(en)/pollen/[...slug]/page.tsx",
       nowcast: "src/app/(en)/rain-nowcast/[...slug]/page.tsx",
       besttime: "src/components/seo/BestTimeView.tsx",
+      climaterisk: "src/lib/seo/climate-risk-meta.ts",
     };
     for (const v of CAPITAL_TITLE_VIEWS) {
       const file = SITES[v];
@@ -664,6 +685,20 @@ describe("the wiring", () => {
     expect(hits, "expected the resolved branch AND the fallback branch").toBeGreaterThanOrEqual(2);
     // And in the fallback the chain has to sit inside the one clampTitle call, like the other.
     expect(src).toMatch(/clampTitle\(variant[\s\S]{0,260}?capitalCityTitle\(fb\.name/);
+  });
+
+  it("renders the climate-risk paragraph on BOTH branches of that view", () => {
+    // The full profile and the data-less fallback. The fallback is a real indexable 200 with
+    // its own canonical, and it is where a paragraph of real place-specific text is worth MOST
+    // — the lesson the best-time view's degraded branch taught when the scripted wiring reached
+    // only one of its two render paths.
+    const src = readFileSync(join(process.cwd(), "src/components/seo/ClimateRiskProfile.tsx"), "utf8");
+    const hits = [...src.matchAll(/capitalCityCopy\(\s*"climaterisk"/g)].length;
+    expect(hits, "expected the profile AND the fallback").toBeGreaterThanOrEqual(2);
+    // And the title plus the description lead, in the one shared metadata builder.
+    const meta = readFileSync(join(process.cwd(), "src/lib/seo/climate-risk-meta.ts"), "utf8");
+    expect(meta).toContain('capitalViewTitle("climaterisk"');
+    expect(meta).toContain('capitalCityCopy("climaterisk"');
   });
 
   it("adds the FAQ to the city page", () => {
