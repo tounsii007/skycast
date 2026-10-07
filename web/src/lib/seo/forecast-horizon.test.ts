@@ -11,7 +11,7 @@ import { describe, expect, it } from "vitest";
  * rendered 15 rows under a 16-day heading, and the wrong number sat in the indexed title of
  * roughly a million URLs. Nothing failed, because nothing compared the two.
  *
- * Four properties are pinned here:
+ * Five properties are pinned here:
  *
  *   1. The SSR/SEO fetcher and the client proxy ask for the SAME horizon. They are separate
  *      files, and a change to one is easy to forget — that would show a visitor a different
@@ -26,6 +26,10 @@ import { describe, expect, it } from "vitest";
  *   4. The horizon is inside Open-Meteo's documented range (`forecast_days`, integer 0–16).
  *      Asking for 17 does not fail at build time; it fails at request time, on every forecast
  *      page at once.
+ *   5. The section that the `forecast16` heading names renders THE FETCHED DAYS, unsliced. The
+ *      heading's number is only right or wrong relative to the rows beneath it, and that was
+ *      read off the wrong place once — a `slice(0, 14)` belonging to other sections — which
+ *      put the Spanish heading, title, description and FAQ on 14 above a sixteen-row grid.
  *
  * Short windows elsewhere (a 3-day brief, a 5-day beach outlook, a 7-day hub) are deliberate and
  * are not read here — only the keys that name the MAIN forecast.
@@ -74,6 +78,36 @@ describe("the forecast horizon is one number, everywhere", () => {
     // https://open-meteo.com/en/docs — "forecast_days | Integer (0-16)".
     expect(ssr).toBeGreaterThanOrEqual(1);
     expect(ssr).toBeLessThanOrEqual(16);
+  });
+
+  it("the section the forecast16 heading names renders the FETCHED days, unsliced", () => {
+    // The fifth property, and it exists because the absence of it cost a live string.
+    //
+    // `forecast16` labels one section, and the only question that makes its number right or
+    // wrong is how many rows that section renders. On 07.10.2026 that was read off a comment
+    // on `days14 = forecastDays.slice(0, 14)` instead — a slice that feeds OTHER sections
+    // (the charts, "warmest/coolest day", `hist.dailyBreakdown`), each under its own heading.
+    // The conclusion "the page shows 14 days" followed, and the Spanish heading, title,
+    // description and FAQ answer went to 14 above a sixteen-row grid (v1.38.61).
+    //
+    // So this pins the grid to the fetch at the only place where it is decided: the array
+    // handed to the component inside that section. A future slice there has to come past this
+    // line, and a heading number can be checked against something machine-read.
+    const src = read("src/components/seo/CityWeather.tsx");
+    const start = src.indexOf('aria-labelledby="city-weather-forecast16"');
+    expect(start, "the forecast16 section lost its aria-labelledby — was it restructured?").toBeGreaterThan(-1);
+    const section = src.slice(start, src.indexOf("</section>", start));
+
+    const call = section.match(/<CityForecastDays\s+days=\{([A-Za-z0-9_]+)\}/);
+    expect(call, `no CityForecastDays in the forecast16 section:\n${section.slice(0, 200)}`).not.toBeNull();
+    // `forecastDays` is the full mapped daily payload; anything else is a narrower window and
+    // would make the heading's number a claim about rows that are not there.
+    expect(call![1], `the forecast16 grid renders ${call![1]}, so the heading no longer describes ${SSR}'s ${ssr} days`).toBe("forecastDays");
+
+    // And the payload itself reaches the component whole — no slice between map and render.
+    const mapped = src.match(/const forecastDays: DayDetail\[\] = ([A-Za-z0-9_.]+)\.map\(/);
+    expect(mapped, "forecastDays is no longer built by mapping the daily payload").not.toBeNull();
+    expect(mapped![1], "forecastDays is built from a sliced source").not.toMatch(/slice|slice\(/);
   });
 
   // Each entry: the file, and a regex whose first capture group is the number the copy claims.

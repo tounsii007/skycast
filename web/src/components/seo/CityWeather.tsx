@@ -887,8 +887,19 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     })();
     const tempLabel = appStr("chart.temp");
     const precipLabel = appStr("chart.precip");
-    // The 14-day view actually shows 14 days (the daily payload runs ~16) so the
-    // grid, charts and "warmest/coolest day" stats match the page's "14-day" promise.
+    // The 14-day VARIANT's charts and "warmest/coolest day" stats, so they match that
+    // variant's own "14-day" promise. The daily payload runs 16.
+    //
+    // SAGT NICHT, DASS DIE SEITE VIERZEHN TAGE ZEIGT — und das ist hier ausgeschrieben, weil
+    // genau so gelesen wurde (v1.38.61, spanische Schicht): „grid" stand im alten Wortlaut
+    // dieses Kommentars, der Abschnitt unter dem `forecast16`-H2 bekommt aber `forecastDays`
+    // UNGESCHNITTEN, also sechzehn crawlbare Zeilen. Was hier auf vierzehn geht, sind die
+    // Diagramme und Kennwerte in EIGENEN Abschnitten mit EIGENEN Überschriften
+    // (`chart.temp`, `facts.wind`, `hist.dailyBreakdown`) — nie das Haupt-Raster.
+    //
+    // Wer also eine Horizontzahl in einer Überschrift oder einem Titel ändert, prüft die Zahl
+    // an der Stelle, wo das Raster entsteht (unten, `days={forecastDays}`), nicht an diesem
+    // Kommentar. forecast-horizon.test.ts hält beides gegeneinander fest.
     const days14 = forecastDays.slice(0, 14);
     const pick = (better: (a: DayDetail, b: DayDetail) => DayDetail) => days14.reduce(better);
     const dHi = pick((a, b) => (b.tempMax > a.tempMax ? b : a));
@@ -1843,6 +1854,17 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       {/* Ad — after the hourly + air/pollen blocks, before the 16-day forecast. */}
       <AdBanner />
 
+      {/* SECHZEHN ZEILEN STEHEN HIER, NICHT VIERZEHN — `forecastDays` ist ungeschnitten, und
+          `CityForecastDays` rendert jeden Eintrag. Ab der vierten Zeile tragen sie `hidden`,
+          bis der Besucher aufklappt; im DOM und für den Crawler sind alle sechzehn da
+          (DayParts.tsx: „CityForecastDays, sechzehn Tage, serverseitig vorberechnet und
+          crawlbar"). `forecast_days=16` im Fetcher, kein Trim auf dem Weg.
+
+          DAS IST DER GEGENSTAND, AUF DEN SICH `forecast16` BEZIEHT. Die Zahl in dieser
+          Überschrift ist damit in jeder Sprache, die sechzehn sagt, korrekt — eine kleinere
+          Zahl unterbietet das Raster, statt es zu beschreiben. Der `days14`-Schnitt weiter
+          oben gehört zu anderen Abschnitten und ist kein Befund über dieses Raster; er wurde
+          am 07.10.2026 einmal so gelesen und hat die spanische Zeile auf vierzehn gezogen. */}
       <section className="rounded-3xl glass p-5" aria-labelledby="city-weather-forecast16">
         <h2 id="city-weather-forecast16" className="text-sm font-semibold text-ink">{t.forecast16}</h2>
         <CityForecastDays days={forecastDays} labels={dayLabels} kmh={kmh} tag={bcp} />
