@@ -654,6 +654,12 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     rasgo: "el río llega aquí con el agua que los embalses de la sierra han dejado pasar, de modo que su nivel cuenta la gestión de arriba y no la lluvia de la semana",
     matiz: "el caudal responde al deshielo de marzo y abril, así que su mejor mes no es el de más lluvia sino el que sigue al invierno más nevado",
   },
+  "es/san-martin-de-la-vega": {
+    prov: "Madrid", ccaa: "Comunidad de Madrid", clima: "mediterraneo-continentalizado",
+    entorno: "en la vega del Jarama, aguas arriba de su encuentro con el Tajo",
+    rasgo: "la vega regada y un cerro de yeso salino se tocan dentro del término, y en pocos metros se pasa de un suelo que guarda el agua a uno que no la retiene",
+    matiz: "el espárrago de la vega se corta de abril a junio, y lo que manda en la cosecha es la temperatura del suelo y no la del aire",
+  },
 
   // ── Cataluña ─────────────────────────────────────────────────────────────────────────────
   "es/barcelona": {
@@ -952,6 +958,12 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     entorno: "en el Vallès, sobre la orilla del Ripoll",
     rasgo: "la comarca es un llano cerrado por dos sierras, y el aire que no encuentra salida se queda aquí con lo que lleve dentro",
     matiz: "el llano del Vallès marca en verano dos o tres grados más que la costa a quince kilómetros, y en invierno dos o tres menos",
+  },
+  "es/sant-just-desvern": {
+    prov: "Barcelona", ccaa: "Cataluña", clima: "mediterraneo",
+    entorno: "en la vertiente del Llobregat de Collserola, al oeste del llano barcelonés",
+    rasgo: "la mayor parte del término está dentro del parque de la sierra, y el bosque que lo cubre rebaja la tarde de julio frente al tejido urbano de al lado",
+    matiz: "la temporada del polen del pino cae en marzo y abril y se nota más aquí que en el llano, porque el bosque empieza al final de la calle",
   },
   // ── `rosas` DESCRIBÍA EL EMPORDÀ Y LA PÁGINA SERVÍA MADRID ────────────────────────────────
   //
@@ -1408,7 +1420,7 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     prov: "Alicante", ccaa: "Comunitat Valenciana", clima: "semiarido",
     entorno: "en el valle medio del Vinalopó, entre sierras de caliza blanca",
     rasgo: "el valle va encajado entre sierras y el río que lo recorre lleva más sal que agua, de modo que el riego depende del trasvase y no del cauce que se ve",
-    matiz: "la uva de mesa se envuelve en bolsa de papel en julio y se corta en octubre, y la bolsa está ahí para que una tormenta de septiembre no reviente el grano",
+    matiz: "la uva de mesa se envuelve en bolsa de papel en julio y se va cortando de septiembre a diciembre, y la bolsa está ahí para que una tormenta de otoño no reviente el grano",
   },
   "es/betera": {
     prov: "Valencia", ccaa: "Comunitat Valenciana", clima: "mediterraneo",
@@ -1445,6 +1457,12 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     entorno: "en la costa del Camp de Morvedre, entre el marjal y la playa",
     rasgo: "el marjal de detrás de la arena se mantiene encharcado por el agua que aflora del subsuelo, y eso le da a la mañana una humedad que el llano de más arriba no tiene",
     matiz: "la chufa se siembra en abril y se arranca a partir de noviembre, y lo que necesita es precisamente este suelo de arena con agua debajo todo el verano",
+  },
+  "es/requena": {
+    prov: "Valencia", ccaa: "Comunitat Valenciana", clima: "mediterraneo-continentalizado",
+    entorno: "en la meseta de Utiel, a casi setecientos metros tierra adentro",
+    rasgo: "bajo el casco antiguo hay kilómetros de cuevas excavadas en la roca, y allí dentro el termómetro se queda en los trece grados tanto en enero como en agosto",
+    matiz: "la bobal se vendimia a finales de septiembre, más tarde que en el llano, porque a esta altura la uva pide dos semanas más para madurar",
   },
 
   // ── Andalucía ────────────────────────────────────────────────────────────────────────────
@@ -1939,7 +1957,7 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     prov: "Huelva", ccaa: "Andalucía", clima: "mediterraneo",
     entorno: "sobre la terraza arenosa que domina las marismas del Tinto",
     rasgo: "el río que pasa por debajo baja teñido de hierro desde las minas de la sierra, y su marisma queda en seco y vuelve a cubrirse dos veces al día",
-    matiz: "la vendimia del Condado es de las primeras de España y arranca en agosto, cuando la uva zalema ya ha hecho el grado con el calor del valle",
+    matiz: "la vendimia del Condado es de las primeras de España y las variedades tempranas entran ya en julio, aunque el grueso de la zalema espera a septiembre",
   },
   "es/nerja": {
     prov: "Málaga", ccaa: "Andalucía", clima: "mediterraneo", mar: true, viento: "el terral",
@@ -1958,6 +1976,12 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     entorno: "en la costa de la Axarquía, bajo el frente de la sierra de Almijara",
     rasgo: "la ladera de detrás mira al mediodía y cae con mucha pendiente, de modo que en pleno invierno recibe el sol bastante más de frente que cualquier terreno llano",
     matiz: "la chirimoya se recoge de septiembre a noviembre, y lo que la hace posible es que el otoño termine aquí sin una sola helada",
+  },
+  "es/loja": {
+    prov: "Granada", ccaa: "Andalucía", clima: "mediterraneo-continentalizado",
+    entorno: "en el paso donde el Genil corta entre dos sierras, al oeste de la vega granadina",
+    rasgo: "el río atraviesa una garganta y el caserío se levanta justo encima, de modo que el fondo húmedo y la solana seca quedan a diez minutos a pie",
+    matiz: "una sola fuente del casco reparte el agua por veinticinco caños, y lo que la alimenta es el invierno entero y no la tormenta de anteayer",
   },
 
   // ── Región de Murcia ─────────────────────────────────────────────────────────────────────
@@ -2572,7 +2596,7 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     prov: "Toledo", ccaa: "Castilla-La Mancha", clima: "mediterraneo-continentalizado",
     entorno: "en el centro de La Sagra, entre la capital madrileña y Toledo",
     rasgo: "la comarca es un llano de arcilla sin un río que la cruce, de modo que lo que cae se queda en charcas y en pozos y no se va por ningún cauce",
-    matiz: "el año no pasa de los cuatrocientos litros y los reparte entre el otoño y la primavera, con un verano que se cuenta en tormentas y no en días de lluvia",
+    matiz: "el año ronda los cuatrocientos litros y los reparte entre el otoño y la primavera, con un verano que se cuenta en tormentas y no en días de lluvia",
   },
   "es/sesena": {
     prov: "Toledo", ccaa: "Castilla-La Mancha", clima: "mediterraneo-continentalizado",
@@ -2868,7 +2892,7 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
   "es/teguise": {
     prov: "Las Palmas", ccaa: "Canarias", clima: "subtropical", mar: true, calima: true, viento: "los alisios",
     entorno: "en el centro norte de Lanzarote, bajo el risco de Famara",
-    rasgo: "ese risco se levanta casi setecientos metros sobre el agua y es lo único de la isla que llega a arrancarle humedad al alisio",
+    rasgo: "ese risco cae al Atlántico en una pared de cuatrocientos a seiscientos metros y es lo único de la isla que llega a arrancarle humedad al alisio",
     matiz: "en el campo no se riega: la capa de picón negro recoge el rocío de cada madrugada y lo entrega a la raíz, y de ahí sale la cosecha del verano",
   },
   "es/tias": {
