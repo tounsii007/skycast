@@ -11,12 +11,12 @@ import { cityDataRobotsLang } from "@/lib/seo/robots";
 import { getClimateRiskOutcomeCached } from "@/lib/seo/climate-risk-cached";
 import { hasRiskData } from "@/lib/climate-projection";
 import { capitalViewTitle, capitalCityCopy } from "@/lib/seo/capital-city-copy";
-import { composeMetaDesc } from "@/lib/seo/meta-description";
 import { gateHasData } from "@/lib/seo/data-probe";
 import { crt, isCrTranslated, fillCr } from "@/lib/seo/climate-risk-i18n";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { clampTitle } from "./title-clamp";
-import { clampMeta } from "./meta-description";
+import { clampMeta, composeMetaDesc } from "./meta-description";
+import { elCityCopy } from "./el-city-copy";
 
 /**
  * Robots for a place whose canonical URL we cannot name — see the twin note in
@@ -73,8 +73,14 @@ export async function climateRiskCityMetadata(city: City, lang: string): Promise
   // that composer either, because `climate-risk` is not a ContextView. composeMetaDesc cuts the
   // lead at a clause boundary and keeps the intent template behind it.
   const capLead = capitalCityCopy("climaterisk", effLang, city);
-  const description = capLead
-    ? composeMetaDesc(capLead, fillCr(t.metaDesc, { city: cityLabel, country }, effLang))
+  // Και η ελληνική παράγραφος με τον ίδιο κανόνα. Οι δύο πόρτες αποκλείονται εκ κατασκευής — η
+  // πρώτη θέλει αγγλικά, η δεύτερη ελληνικά — άρα η σειρά του `??` δεν αλλάζει τίποτα. Η πόρτα
+  // κρατά το effLang ΚΑΙ ΟΧΙ το lang: όπου η όψη δεν είναι μεταφρασμένη, το effLang γίνεται "en"
+  // και η σελίδα βγαίνει αγγλική — μια ελληνική παράγραφος εκεί θα ήταν λάθος.
+  const elLead = elCityCopy("climaterisk", effLang, city);
+  const lead = capLead ?? elLead;
+  const description = lead
+    ? composeMetaDesc(lead, fillCr(t.metaDesc, { city: cityLabel, country }, effLang))
     : clampMeta(fillCr(t.metaDesc, { city: cityLabel, country }, effLang));
 
   const { brief, upstreamOk } = await getClimateRiskOutcomeCached(city.lat, city.lon);

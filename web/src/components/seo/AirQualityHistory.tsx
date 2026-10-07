@@ -35,6 +35,8 @@ import type { City } from "@/lib/world-cities";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
 import { numRange, labelSep } from "@/lib/i18n-punctuation";
 import { ps } from "@/lib/seo/i18n-seo-pages";
+import { elCityCopy } from "@/lib/seo/el-city-copy";
+import { ViewProse } from "@/components/seo/ViewProse";
 
 const round = (n: number) => Math.round(n);
 const round1 = (n: number) => Math.round(n * 10) / 10;
@@ -59,6 +61,10 @@ function verdict(pm25: number, lang: PageLang): { label: string; color: string }
 // `slug` (the requested segments) is still accepted for route parity but deliberately NOT read:
 // every URL this page publishes about itself is derived from the RESOLVED `city`.
 export async function AirQualityHistory({ city, lang }: { city: City; lang: PageLang; slug: string[] }) {
+  // Η ελληνική παράγραφος για ελληνικούς τόπους. Αυτή η όψη δεν είχε ΚΑΜΙΑ γλωσσική στρώση
+  // ως τις 07.10.2026 — ούτε τη γερμανική, ούτε τη γαλλική, ούτε την πορτογαλική. undefined σε
+  // κάθε άλλη γλώσσα και κάθε άλλη χώρα. Δες lib/seo/el-city-copy.
+  const elContext = elCityCopy("airhistory", lang, city);
   const bcp = BCP47[lang];
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
   const cityName = localizedCity(city.name, lang, city.countryCode);
@@ -435,6 +441,7 @@ export async function AirQualityHistory({ city, lang }: { city: City; lang: Page
         </div>
       </section>
 
+      <ViewProse paragraphs={[elContext]} />
       <FaqList faqs={[
         { q: aht(lang, "faqQ1", { city: cityName }), a: trendSentence ?? summary },
         { q: aht(lang, "faqQ2", { city: cityName }), a: `${worst} — ${aht(lang, "lPm25")} ${fmtNum(round1(h.monthly[(h.worstMonth ?? 1) - 1].pm25 ?? pm25), bcp)} µg/m³.` },

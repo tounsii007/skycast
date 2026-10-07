@@ -34,6 +34,7 @@ import { HoverTip } from "@/components/ui/chart-tooltip";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
 import { listJoin, paren, labelSep } from "@/lib/i18n-punctuation";
 import { forecastConfidenceCopy } from "@/lib/weather/forecast-confidence-copy";
+import { elCityCopy } from "@/lib/seo/el-city-copy";
 
 // DAS DEZIMALTRENNZEICHEN GEHOERT DER SPRACHE. Beide Helfer schrieben bis v1.36.60 immer
 // einen Punkt — "+1.8 °C" im Aufmacher, "10.4 °C" im Streifen-Tooltip und in der
@@ -94,6 +95,10 @@ export function climateRiskFaqs(city: City, brief: ClimateRiskBrief, lang: strin
 }
 
 export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: City; /** No longer read: every URL below comes from the RESOLVED `city`, never from the request. */ slug: string; brief: ClimateRiskBrief; lang?: string }) {
+  // Η ελληνική παράγραφος για ελληνικούς τόπους. Αυτή η όψη δεν είχε ΚΑΜΙΑ γλωσσική στρώση
+  // ως τις 07.10.2026 — ούτε τη γερμανική, ούτε τη γαλλική, ούτε την πορτογαλική. undefined σε
+  // κάθε άλλη γλώσσα και κάθε άλλη χώρα. Δες lib/seo/el-city-copy.
+  const elContext = elCityCopy("climaterisk", lang, city);
   const t = crt(lang);
   // One prefix rule for the file. The local copy of it (`lang !== "en" && lang !== "en-US"`) was a
   // second spelling of withLangPrefix's, and two spellings of one rule is how a canonical and the
@@ -310,8 +315,11 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
           one live, sitemap-advertised per-city view with none at all — not even the latitude
           paragraph from city-vertical-context that every other secondary view has. English
           capitals and world cities only for now (lib/seo/capital-city-copy); undefined
-          everywhere else, and ViewProse drops that, so no other page changes. */}
-      <ViewProse paragraphs={[capContext]} />
+          everywhere else, and ViewProse drops that, so no other page changes.
+          Seit v1.38.76 steht die griechische Schicht daneben: dieselbe Zusage, nur fuer
+          griechische Orte auf der griechischen Fassung. Die zwei Tore schliessen sich
+          gegenseitig aus (Englisch gegen Griechisch), also bleibt es EIN Absatz. */}
+      <ViewProse paragraphs={[capContext, elContext]} />
       <AdInArticle />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />

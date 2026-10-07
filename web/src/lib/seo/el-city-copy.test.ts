@@ -345,7 +345,10 @@ describe("el-city-copy: die vier Sprachfallen in den Vorlagen", () => {
   ]);
 
   it("liest ueberhaupt Vorlagen", () => {
-    expect(EL_CITY_VIEWS.length).toBe(19);
+    // 22 seit 07.10.2026: faq, airhistory und climaterisk kamen dazu, nachdem die Apgrafi der
+    // Routen gezeigt hat, dass drei ortsbezogene Ansichten KEINE Sprachschicht hatten — und die
+    // «faq» hatte die Fuege sogar schon, in allen vier Maerkten leer.
+    expect(EL_CITY_VIEWS.length).toBe(22);
     expect(ALLE.length).toBeGreaterThan(60);
   });
 
@@ -530,6 +533,8 @@ describe("el-city-copy: der gerenderte Satz", () => {
       wind: /μποφόρ|ριπές|άνεμ|ανέμ/, farming: /παγετό|αγροτεμάχιο|χωράφι|γεωργικ/,
       soaring: /ανοδικά ρεύματα|ανεμοπορία|αναστροφή|πτήσης/, confidence: /αξιοπιστία|μοντέλ|πρόγνωση/,
       flood: /πλημμύρ|υδάτων|λεκάνες/, outdoor: /έξοδο|περπάτημα|τρέξιμο|ποδήλατο|έξω/,
+      faq: /ερωτήσ|απαντ|περιμένει/, airhistory: /ΑΣ2,5|σωματιδίων|σωματίδια|Υγείας/,
+      climaterisk: /κλιματικός κίνδυνος|καύσωνα|ξηρασίας|πλημμύρ|άκρα|εκτεθειμένος/,
     };
     const bad: string[] = [];
     for (const [v, re] of Object.entries(WORT)) {

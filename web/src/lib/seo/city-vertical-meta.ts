@@ -46,6 +46,11 @@ const OPSI_EL: Partial<Record<ContextView, ElCityView>> = {
   fire: "fire", rain: "nowcast", mountain: "mountain", soaring: "soaring",
   confidence: "confidence", besttime: "besttime", flood: "flood", longrange: "longrange",
   outdoor: "outdoor",
+  // ΚΑΙ Η «faq», που λείπει από τους τέσσερις αδελφούς πίνακες πιο κάτω. Το ContextView γνωρίζει
+  // αυτό το κλειδί από την αρχή και το faqCityMetadata περνάει κανονικά από εδώ, άρα η υποδοχή
+  // υπήρχε και ήταν άδεια σε τέσσερις αγορές — βρέθηκε στην απογραφή των διαδρομών της
+  // 07.10.2026. Η ελληνική στρώση τη γεμίζει· οι άλλες τέσσερις μένουν όπως ήταν.
+  faq: "faq",
 };
 
 const VISTA_ES: Partial<Record<ContextView, EsCityView>> = {

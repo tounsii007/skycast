@@ -21,6 +21,7 @@ import { AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
+import { elCityCopy } from "@/lib/seo/el-city-copy";
 import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
 import { ps } from "@/lib/seo/i18n-seo-pages";
@@ -91,6 +92,10 @@ export async function FaqCityView({ slug, lang }: { slug: string[]; lang: PageLa
   const faqs = generateCityFaqs(cityLoc, country, fc, lang);
   // Null when a language has no native copy yet — the block then stays hidden rather than
   // showing English inside a localized page (city-vertical-context.ts).
+  // Η ελληνική παράγραφος για ελληνικούς τόπους. Αυτή η όψη δεν είχε ΚΑΜΙΑ γλωσσική στρώση
+  // ως τις 07.10.2026 — ούτε τη γερμανική, ούτε τη γαλλική, ούτε την πορτογαλική. undefined σε
+  // κάθε άλλη γλώσσα και κάθε άλλη χώρα. Δες lib/seo/el-city-copy.
+  const elContext = elCityCopy("faq", lang, city);
   const faqContext = cityVerticalContext("faq", lang, city);
   const ld = jsonLdScript([
     trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: weatherHref }, { name: s("crumb"), url: faqPath }]),
@@ -120,6 +125,7 @@ export async function FaqCityView({ slug, lang }: { slug: string[]; lang: PageLa
             22.08.2026: fair similarity 0.760, and all 74 unshared words were current readings.
             Same generator the other 20 verticals use (city-vertical-context.ts). */}
         {faqContext ? <p className="mt-2 text-sm text-ink-dim">{faqContext}</p> : null}
+        {elContext ? <p className="mt-2 text-sm text-ink-dim">{elContext}</p> : null}
       </header>
 
       <FaqList faqs={faqs} lang={lang} />

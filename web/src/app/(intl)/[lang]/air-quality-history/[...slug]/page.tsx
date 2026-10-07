@@ -13,6 +13,8 @@ import { ogCityImage } from "@/lib/seo/og-url";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { AirQualityHistory } from "@/components/seo/AirQualityHistory";
+import { elCityCopy } from "@/lib/seo/el-city-copy";
+import { composeMetaDesc } from "@/lib/seo/meta-description";
 
 export const revalidate = 604800;
 
@@ -42,7 +44,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Same-name places carry their region in the <title> here too — the river branch does not,
   // because a river's name is not ambiguous in the way a town's is.
   const title = aht(lang, "metaTitle", { city: cityLabelWithRegion(cityLoc, city, lang) });
-  const description = aht(lang, "metaDesc", { city: cityLoc, country: countryLoc });
+  // Για τους ελληνικούς τόπους οδηγεί η ελληνική παράγραφος, όπως σε όλες τις άλλες όψεις:
+  // αλλιώς κάθε πόλη μπαίνει στα αποτελέσματα με την ίδια φόρμα. undefined αλλού, άρα η
+  // περιγραφή μένει ακριβώς ό,τι ήταν. Δες lib/seo/el-city-copy.
+  const description = composeMetaDesc(
+    elCityCopy("airhistory", lang as PageLang, city),
+    aht(lang, "metaDesc", { city: cityLoc, country: countryLoc }),
+  );
   // From the RESOLVED place, not the requested slug — see the note in the (en) twin. It matters
   // twice as much here: `path` also feeds airHistoryLanguages(), so an alias echoed back would put
   // the dead slug into all ~34 hreflang alternates at once.
