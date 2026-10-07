@@ -38,6 +38,7 @@ import { nlCityCopy } from "@/lib/seo/nl-city-copy";
 import { jaCityCopy } from "@/lib/seo/ja-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { brCityCopy } from "@/lib/seo/br-city-copy";
+import { lusoCityCopy } from "@/lib/seo/lusofonia-city-copy";
 import { itCityCopy } from "@/lib/seo/it-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { elCityCopy } from "@/lib/seo/el-city-copy";
@@ -225,6 +226,7 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
   const frContext = frCityCopy("confidence", lang, city);
   const ptContext = ptCityCopy("confidence", lang, city);
   const brContext = brCityCopy("confidence", lang, city);
+  const lusoContext = lusoCityCopy("confidence", lang, city);
   // E lo stesso per le localita italiane sulla versione italiana: il paragrafo nomina la
   // regione — l'entita con cui il mercato italiano ordina i luoghi — e parla la parola
   // italiana misurata di questa vista. Vedi lib/seo/it-city-copy.

@@ -39,6 +39,7 @@ import { nlCityCopy } from "@/lib/seo/nl-city-copy";
 import { jaCityCopy } from "@/lib/seo/ja-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { brCityCopy } from "@/lib/seo/br-city-copy";
+import { lusoCityCopy } from "@/lib/seo/lusofonia-city-copy";
 import { itCityCopy } from "@/lib/seo/it-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { elCityCopy } from "@/lib/seo/el-city-copy";
@@ -306,6 +307,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
   const frContext = frCityCopy("besttime", lang, { name: p.name, countryCode: p.countryCode, slug: p.slug });
   const ptContext = ptCityCopy("besttime", lang, { name: p.name, countryCode: p.countryCode, slug: p.slug });
   const brContext = brCityCopy("besttime", lang, { name: p.name, countryCode: p.countryCode, slug: p.slug });
+  const lusoContext = lusoCityCopy("besttime", lang, { name: p.name, countryCode: p.countryCode, slug: p.slug });
   // E lo stesso per le localita italiane sulla versione italiana: il paragrafo nomina la
   // regione — l'entita con cui il mercato italiano ordina i luoghi — e parla la parola
   // italiana misurata di questa vista. Vedi lib/seo/it-city-copy.

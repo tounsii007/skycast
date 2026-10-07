@@ -24,6 +24,7 @@ import { nlVerticalLead } from "./nl-city-copy";
 import { jaVerticalLead } from "./ja-city-copy";
 import { ptCityCopy, type PtCityView } from "./pt-city-copy";
 import { brCityCopy, type BrCityView } from "./br-city-copy";
+import { lusoCityCopy, type LusoCityView } from "./lusofonia-city-copy";
 import { itCityCopy, type ItCityView } from "./it-city-copy";
 import { elCityCopy, type ElCityView } from "./el-city-copy";
 import { capitalCityCopy, type CapitalCityView } from "./capital-city-copy";
@@ -108,6 +109,13 @@ const VISTA_PT: Partial<Record<ContextView, PtCityView>> = {
 /** ContextView -> BrCityView. A mesma lista das outras familias: as dezassete vistas
  *  secundarias que passam por este gargalo. A porta brasileira exige pt + BR e a portuguesa
  *  pt + PT, por isso as duas nunca disparam na mesma pagina. */
+const VISTA_LUSO: Partial<Record<ContextView, LusoCityView>> = {
+  air: "air", uv: "uv", solar: "solar", wind: "wind", farming: "farming", heat: "heat",
+  fire: "fire", rain: "nowcast", mountain: "mountain", soaring: "soaring",
+  confidence: "confidence", besttime: "besttime", flood: "flood", longrange: "longrange",
+  outdoor: "outdoor",
+};
+
 const VISTA_BR: Partial<Record<ContextView, BrCityView>> = {
   air: "air", uv: "uv", solar: "solar", wind: "wind", farming: "farming", heat: "heat",
   fire: "fire", rain: "nowcast", mountain: "mountain", soaring: "soaring",
@@ -219,11 +227,15 @@ export function cityVerticalDescription(
   const br = vistaBr
     ? brCityCopy(vistaBr, lang, { name: place.name, countryCode: place.countryCode, slug: place.slug, shadowed: place.shadowed })
     : undefined;
+  const vistaLuso = VISTA_LUSO[view];
+  const luso = vistaLuso
+    ? lusoCityCopy(vistaLuso, lang, { name: place.name, countryCode: place.countryCode, slug: place.slug, shadowed: place.shadowed })
+    : undefined;
   return composeMetaDesc(
     // En de Nederlandse laag. Zij vertaalt de naam die city-vertical-context gebruikt zelf
     // (die noemt de radarpagina `rain`, de laag `nowcast`), zodat uitgerekend de weergave
     // met de grootste Nederlandse vraag niet als enige zonder voorzin blijft.
-    deVerticalLead(view, lang, place) ?? fr ?? pt ?? br ?? cap ?? nlVerticalLead(view, lang, place) ?? es ?? jaVerticalLead(view, lang, place) ?? it ?? el ?? cityVerticalContext(view, lang, place),
+    deVerticalLead(view, lang, place) ?? fr ?? pt ?? br ?? luso ?? cap ?? nlVerticalLead(view, lang, place) ?? es ?? jaVerticalLead(view, lang, place) ?? it ?? el ?? cityVerticalContext(view, lang, place),
     base,
   );
 }

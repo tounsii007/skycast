@@ -35,6 +35,7 @@ import { nlCityCopy } from "@/lib/seo/nl-city-copy";
 import { jaCityCopy } from "@/lib/seo/ja-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { brCityCopy } from "@/lib/seo/br-city-copy";
+import { lusoCityCopy } from "@/lib/seo/lusofonia-city-copy";
 import { itCityCopy } from "@/lib/seo/it-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { elCityCopy } from "@/lib/seo/el-city-copy";
@@ -121,6 +122,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
   const frContext = frCityCopy("outdoor", lang, city);
   const ptContext = ptCityCopy("outdoor", lang, city);
   const brContext = brCityCopy("outdoor", lang, city);
+  const lusoContext = lusoCityCopy("outdoor", lang, city);
   // E lo stesso per le localita italiane sulla versione italiana: il paragrafo nomina la
   // regione — l'entita con cui il mercato italiano ordina i luoghi — e parla la parola
   // italiana misurata di questa vista. Vedi lib/seo/it-city-copy.
@@ -258,6 +260,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
         {frContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{frContext}</p>}
         {ptContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{ptContext}</p>}
         {brContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{brContext}</p>}
+        {lusoContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{lusoContext}</p>}
         {itContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{itContext}</p>}
         {nlContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{nlContext}</p>}
         {esContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{esContext}</p>}
