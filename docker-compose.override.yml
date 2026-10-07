@@ -202,7 +202,14 @@ services:
       # LAENGER, wenn sie doch kommt. Das ist der Preis, und er zeigt sich als Latenzspitze, nicht
       # als Absturz. Falls die p99 nach oben geht, ohne dass die Abstuerze verschwinden, ist diese
       # Richtung widerlegt und 1600 mit zwei Replicas war besser.
-      NODE_OPTIONS: --max-old-space-size=3600 --dns-result-order=ipv4first --no-network-family-autoselection --report-on-fatalerror --report-directory=/app/logs/report --report-compact
+      # --report-directory: `/app/logs/report` → `/logs/report` (08.10.2026). Der Frontend-Container
+      # hat GENAU EINEN Mount, `/opt/weathervio/logs -> /logs`; ein `/app/logs` gibt es darin nicht.
+      # Node legt das Zielverzeichnis nicht an und meldet auch nicht, dass es fehlt — der Bericht
+      # waere also lautlos verfallen, genau die Falle, die der Kommentar oben beschreibt. Nachweis
+      # im Container: `touch /app/logs/report/.probe` → "No such file or directory".
+      # Und er MUSS auf dem Bind-Mount liegen, nicht in der Container-Schicht: er entsteht beim
+      # Prozesstod, und gelesen wird er nach dem Neustart — in der Schicht waere er dann weg.
+      NODE_OPTIONS: --max-old-space-size=3600 --dns-result-order=ipv4first --no-network-family-autoselection --report-on-fatalerror --report-directory=/logs/report --report-compact
     deploy:
       replicas: ${WEATHERVIO_FRONTEND_REPLICAS:-2}
       resources:
