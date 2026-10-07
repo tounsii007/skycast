@@ -17,6 +17,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import pg from "pg";
 import { from as copyFrom } from "pg-copy-streams";
+import { fixPlaceName, unusedPlaceNameFixes } from "./lib/place-name-fixes.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const SCHEMA = join(__dirname, "..", "db", "schema.sql");
@@ -163,6 +164,7 @@ async function main() {
 
   // ---- places (cities500 + every per-country dump, full depth, deduped by id) ----
   const seenId = new Set();
+  const nameFixesApplied = new Set();
   const aliasBest = new Map(); // `${cc}|${aSlug}` -> { id, pop }
   let placeCount = 0;
 
@@ -172,7 +174,10 @@ async function main() {
     if (f[6] !== "P" || !KEEP_FCODE.has(f[7])) return null;
     const id = f[0];
     if (!id || seenId.has(id)) return null;
-    const name = f[1];
+    // GeoNames ships a handful of names misspelled in its `name` column while carrying the
+    // right spelling on its own ADM row or in alternateNames; this puts those back. Slug-neutral
+    // by construction, so no URL moves — see scripts/lib/place-name-fixes.mjs.
+    const name = fixPlaceName(f[0], f[1], nameFixesApplied);
     const lat = +f[4];
     const lon = +f[5];
     const cc = f[8];
@@ -245,6 +250,12 @@ async function main() {
   }
   await copyInto(client, PLACES_COLS, streamPlaceLines(sources));
   console.log(`places: ${placeCount} from ${sources.length} source file(s)`);
+  console.log(`name fixes applied: ${nameFixesApplied.size}/${nameFixesApplied.size + unusedPlaceNameFixes(nameFixesApplied).length}`);
+  // A curated fix that never fired means its `stored` guard no longer matches the dump —
+  // GeoNames may have corrected the record itself, in which case the entry belongs deleted.
+  for (const f of unusedPlaceNameFixes(nameFixesApplied)) {
+    console.warn(`  (unused name fix: ${f.id} ${f.cc} "${f.stored}" -> "${f.name}" — dump no longer carries that spelling)`);
+  }
 
   // ---- place_aliases ----
   const aliasLines = [];

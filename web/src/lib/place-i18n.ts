@@ -143,6 +143,18 @@ const CITY_EXONYMS: Names[] = [
   // semplificazione tipografica, sono un errore ortografico sul nome proprio del comune — e sta
   // nel titolo, nell'h1 e in ogni frase che nomina il luogo.
   //
+  // RADICE INDIVIDUATA, 07.10.2026 — e non e un'esonimia ne una normalizzazione nostra: GeoNames
+  // scrive male la colonna `name` di questi record, e scrive BENE la stessa parola altrove nello
+  // stesso file (la riga ADM3 del comune, oppure la colonna alternateNames: 3177330 porta
+  // `Etroble,Etroubles,Étroubles` e si chiama «Etroubles»). Il loader copia `name` alla lettera, e
+  // li sta il difetto. L'apparato per ripararlo esiste ora: scripts/lib/place-name-fixes.mjs (la
+  // tabella, dodici nomi valdostani — quattro in piu degli otto visti qui, perche la rilevazione
+  // sui titoli live ne aveva mancati quattro sotto i 200 abitanti), applicata dal loader e
+  // retro-applicabile a un archivio gia caricato con scripts/fix-place-names.mjs. QUESTE RIGHE SI
+  // CANCELLANO quando quello script ha girato sull'archivio di produzione: allora il nome e giusto
+  // in tutte le 34 lingue e non solo in italiano, e tenerle qui coprirebbe il prossimo errore
+  // d'archivio. Fino a quel momento restano, perche l'archivio non e raggiungibile da qui.
+  //
   // Come per Padova entra SOLO `it`: le altre lingue ricevevano il nome grezzo e ora ricevono
   // `entry.en`, che e la stessa parola. Il difetto resta quindi visibile fuori dall'italiano, e
   // questo e detto apposta: la radice sta nell'archivio dei luoghi, non qui, e qui c'e il rimedio
