@@ -23,6 +23,7 @@ import { frCityCopy, type FrCityView } from "./fr-city-copy";
 import { nlVerticalLead } from "./nl-city-copy";
 import { jaVerticalLead } from "./ja-city-copy";
 import { ptCityCopy, type PtCityView } from "./pt-city-copy";
+import { brCityCopy, type BrCityView } from "./br-city-copy";
 import { itCityCopy, type ItCityView } from "./it-city-copy";
 import { elCityCopy, type ElCityView } from "./el-city-copy";
 import { capitalCityCopy, type CapitalCityView } from "./capital-city-copy";
@@ -98,6 +99,16 @@ const VISTA_IT: Partial<Record<ContextView, ItCityView>> = {
 };
 
 const VISTA_PT: Partial<Record<ContextView, PtCityView>> = {
+  air: "air", uv: "uv", solar: "solar", wind: "wind", farming: "farming", heat: "heat",
+  fire: "fire", rain: "nowcast", mountain: "mountain", soaring: "soaring",
+  confidence: "confidence", besttime: "besttime", flood: "flood", longrange: "longrange",
+  outdoor: "outdoor",
+};
+
+/** ContextView -> BrCityView. A mesma lista das outras familias: as dezassete vistas
+ *  secundarias que passam por este gargalo. A porta brasileira exige pt + BR e a portuguesa
+ *  pt + PT, por isso as duas nunca disparam na mesma pagina. */
+const VISTA_BR: Partial<Record<ContextView, BrCityView>> = {
   air: "air", uv: "uv", solar: "solar", wind: "wind", farming: "farming", heat: "heat",
   fire: "fire", rain: "nowcast", mountain: "mountain", soaring: "soaring",
   confidence: "confidence", besttime: "besttime", flood: "flood", longrange: "longrange",
@@ -204,11 +215,15 @@ export function cityVerticalDescription(
   const el = opsiEl
     ? elCityCopy(opsiEl, lang, { name: place.name, countryCode: place.countryCode, slug: place.slug, shadowed: place.shadowed, region: place.region })
     : undefined;
+  const vistaBr = VISTA_BR[view];
+  const br = vistaBr
+    ? brCityCopy(vistaBr, lang, { name: place.name, countryCode: place.countryCode, slug: place.slug, shadowed: place.shadowed })
+    : undefined;
   return composeMetaDesc(
     // En de Nederlandse laag. Zij vertaalt de naam die city-vertical-context gebruikt zelf
     // (die noemt de radarpagina `rain`, de laag `nowcast`), zodat uitgerekend de weergave
     // met de grootste Nederlandse vraag niet als enige zonder voorzin blijft.
-    deVerticalLead(view, lang, place) ?? fr ?? pt ?? cap ?? nlVerticalLead(view, lang, place) ?? es ?? jaVerticalLead(view, lang, place) ?? it ?? el ?? cityVerticalContext(view, lang, place),
+    deVerticalLead(view, lang, place) ?? fr ?? pt ?? br ?? cap ?? nlVerticalLead(view, lang, place) ?? es ?? jaVerticalLead(view, lang, place) ?? it ?? el ?? cityVerticalContext(view, lang, place),
     base,
   );
 }

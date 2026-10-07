@@ -42,6 +42,7 @@ import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
 import { jaCityCopy } from "@/lib/seo/ja-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
+import { brCityCopy } from "@/lib/seo/br-city-copy";
 import { itCityCopy } from "@/lib/seo/it-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { elCityCopy } from "@/lib/seo/el-city-copy";
@@ -295,6 +296,7 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
   // l'appelant l'écarte, donc au pire il manque un paragraphe.
   const frContext = frCityCopy("wind", lang, city);
   const ptContext = ptCityCopy("wind", lang, city);
+  const brContext = brCityCopy("wind", lang, city);
   // E lo stesso per le localita italiane sulla versione italiana: il paragrafo nomina la
   // regione — l'entita con cui il mercato italiano ordina i luoghi — e parla la parola
   // italiana misurata di questa vista. Vedi lib/seo/it-city-copy.

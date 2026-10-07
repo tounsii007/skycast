@@ -47,6 +47,7 @@ import { usCityFaq } from "@/lib/seo/us-city-copy";
 import { capitalCityFaq } from "@/lib/seo/capital-city-copy";
 import { frCityCopy, frCityFaq } from "@/lib/seo/fr-city-copy";
 import { ptCityCopy, ptCityFaq } from "@/lib/seo/pt-city-copy";
+import { brCityCopy, brCityFaq } from "@/lib/seo/br-city-copy";
 import { itCityCopy, itCityFaq } from "@/lib/seo/it-city-copy";
 import { nlCityFaq, nlCityProfile } from "@/lib/seo/nl-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
@@ -713,6 +714,11 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // Lista vazia para qualquer outra lingua e qualquer outro pais, por isso nenhuma outra FAQ
   // muda. Ver lib/seo/pt-city-copy (ptCityFaq).
   faqs.push(...ptCityFaq(lang, city, cityLoc));
+  // E as brasileiras, que sao outras: o tipo de clima, o fenomeno regional com nome proprio
+  // (a friagem, o veranico, a ZCAS, o minuano) e a agua — que no Brasil se parte em mar e
+  // RIO, porque em Manaus e em Belem a pergunta e a da cheia e da vazante, nao a do banho.
+  // Ver lib/seo/br-city-copy (brCityFaq).
+  faqs.push(...brCityFaq(lang, city, cityLoc));
   // E le domande italiane, misurate il 06.10.2026 sulle «Ricerche correlate» di google.it e sui
   // suggerimenti: la prima chiede del clima, la seconda il NOME del vento dove ne esiste uno
   // («vento trieste nome» e fra i suggerimenti di Google), la terza la temperatura dell'acqua,
@@ -814,7 +820,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // unterhalb von 50.000 Einwohnern ueberhaupt indexiert wird — bisher gar keinen eigenen Satz.
   const cityProfile = variant
     ? null
-    : (cityDescOverride(city, lang, cityLoc) ?? deCityProfile(lang, city) ?? frCityCopy("weather", lang, city) ?? ptCityCopy("weather", lang, city) ?? nlCityProfile(lang, city) ?? itCityCopy("weather", lang, city) ?? esCityCopy("weather", lang, city) ?? jaCityCopy("weather", lang, city) ?? elCityCopy("weather", lang, city));
+    : (cityDescOverride(city, lang, cityLoc) ?? deCityProfile(lang, city) ?? frCityCopy("weather", lang, city) ?? ptCityCopy("weather", lang, city) ?? brCityCopy("weather", lang, city) ?? nlCityProfile(lang, city) ?? itCityCopy("weather", lang, city) ?? esCityCopy("weather", lang, city) ?? jaCityCopy("weather", lang, city) ?? elCityCopy("weather", lang, city));
 
   // Up to two derived sentences about THIS city right now, at most one per family, silent where the
   // week supports nothing worth saying — which on this pool is the common case, by design.

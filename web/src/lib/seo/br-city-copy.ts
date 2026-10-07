@@ -1,0 +1,386 @@
+// PARÁGRAFO BRASILEIRO PARA AS CIDADES BRASILEIRAS — em cada vista, numa só língua.
+//
+// Irmã de pt-city-copy.ts, e com a mesma porta: o parágrafo só aparece se a língua da página
+// for o português E o lugar ficar no Brasil. As duas camadas se excluem por construção, porque
+// cada uma exige o SEU país, e é isso que permite escrever brasileiro de um lado e português
+// europeu do outro sem que nenhum dos dois vaze para o outro.
+//
+// Os números estão em br-city-facts; o que decorre deles está aqui:
+//
+//   1. A SIGLA DA UF ENTRA EM APOSIÇÃO, entre parênteses, logo depois do nome. Não é enfeite:
+//      não há um concorrente brasileiro que escreva a cidade sem ela, e o próprio Google
+//      rotula «Belo Horizonte, MG». É a entidade por onde o mercado arruma os seus lugares,
+//      como o distrito em Portugal.
+//   2. CADA VISTA FALA A SUA PALAVRA BRASILEIRA. «Pancadas de chuva» e não «aguaceiros»,
+//      «geada» e «estiagem» e «veranico», «alerta do INMET» e não «aviso do IPMA».
+//   3. O HORIZONTE É 15. Climatempo titula «Previsão do Tempo para 15 Dias em Belo Horizonte
+//      (MG)»; em Portugal o mesmo número é 14. Dois mercados, uma língua, números diferentes.
+//
+// ── TRÊS REGRAS QUE O GUARDA EXIGE ───────────────────────────────────────────────────────
+//
+//   NADA DE «umidade»/«humidade»   A interface deste site é pt-PT e o texto é pt-BR; as duas
+//                                  grafias divergem e qualquer uma das duas fica errada ao
+//                                  lado da outra. A saída não é escolher, é não usar — há
+//                                  «ar pesado», «abafado», «mormaço», «vapor» e «chuva».
+//                                  Vale também para úmido/húmido e fenômeno/fenómeno.
+//   {mecanica} ATRÁS DE SUBORDINADA O brasileiro põe o pronome átono antes do verbo na oração
+//                                  principal, o português depois. Na subordinada as duas
+//                                  normas coincidem, então toda oração entra atrás de «onde»,
+//                                  «em que» ou «que» — e aí o mesmo texto serve aos dois.
+//   {fenomeno} SÓ EM APOSIÇÃO       «a friagem», «o veranico» trazem o seu artigo, portanto
+//                                  nenhuma preposição pode ficar na frente, e nenhum verbo
+//                                  atrás: a friagem é singular, os alísios são plurais.
+import { stableHash } from "./stable-hash";
+import { TITLE_BODY_BUDGET, clampTitle } from "./title-clamp";
+import { localizedCity } from "@/lib/place-i18n";
+import {
+  CLIMA_BR_MEC,
+  CLIMA_BR_MEC_2,
+  CLIMA_BR_NOME,
+  brCidadeFatos,
+  ehPaginaPtBr,
+  estadoDe,
+  estadoEm,
+  regiaoEm,
+  type BrCidadeFatos,
+  type BrCidadeRef,
+} from "./br-city-facts";
+import { comArtigo, comPrep, ehPlural } from "./pt-city-facts";
+
+/** As vistas com parágrafo brasileiro. Os nomes seguem EXATAMENTE os de PtCityView, DeCityView
+ *  e FrCityView: os mesmos dezenove pontos de engate, nada a traduzir no sítio de chamada. */
+export type BrCityView =
+  | "weather" | "nowcast" | "pollen" | "air" | "uv" | "climate" | "history" | "longrange"
+  | "besttime" | "heat" | "fire" | "mountain" | "solar" | "wind" | "farming" | "soaring"
+  | "confidence" | "flood" | "outdoor";
+
+interface Gabaritos {
+  base: readonly [string, string, string];
+  fenomeno?: readonly string[];
+}
+
+/** Aberturas:
+ *    {oCity} {oCityL}  o nome como SUJEITO, com artigo — «o Rio de Janeiro», «São Paulo»
+ *    {emCity} {deCity} «no Recife», «do Recife» — preposição já contraída
+ *    {uf}              «SP», «MG» — SEMPRE entre parênteses, nunca solta
+ *    {posicao}         «fica em Minas Gerais», «é a capital do Pará»
+ *    {estadoDe}        «de Minas Gerais», «do Pará»
+ *    {regiao}          «no Sudeste»
+ *    {clima} {mecanica} {enq} {fenomeno}
+ */
+const GABARITOS: Record<BrCityView, Gabaritos> = {
+  weather: {
+    base: [
+      "{oCity} ({uf}) {posicao}, {enq}, e o tempo que faz ali responde a um {clima}, em que {mecanica}. É esse regime, e não o dia de hoje, que decide para que lado pende a previsão de amanhã e a dos quinze dias seguintes.",
+      "O tempo {emCity} ({uf}), {enq}, segue o clima {estadoDe}, um {clima}, em que {mecanica}. Saber disso vale mais do que um número solto para ler tanto a tendência de amanhã quanto a das duas semanas à frente.",
+      "{oCity} ({uf}) {posicao}, {enq}, e o que governa o seu tempo é um {clima}, onde {mecanica}. Uma previsão se lê melhor contra esse pano de fundo do que contra a média de um país que vai do Equador ao paralelo 33.",
+    ],
+    fenomeno: [
+      "{oCity} ({uf}) {posicao}, {enq}, e tem um fenômeno regional de nome próprio — {fenomeno} — que muda um dia mais do que dois graus a mais ou a menos. Por baixo está um {clima}, onde {mecanica}.",
+    ],
+  },
+  nowcast: {
+    base: [
+      "O radar de chuva {deCity} ({uf}), {enq}, serve para a próxima hora e não para o dia inteiro: uma pancada de fim de tarde nasce e morre em quarenta minutos. {oCity} {posicao}, num {clima}, onde {mecanica}.",
+      "{oCity} ({uf}) {posicao}, {enq}, e a diferença entre pancadas isoladas e chuva de verdade se vê melhor no eco do radar do que na porcentagem do dia, ainda mais sob um {clima}, em que {mecanica}.",
+      "Ver chover {emCity} ({uf}), {enq}, é uma coisa; saber se a célula vem para cá é outra, e isso depende da direção em que ela corre. O clima {estadoDe} é um {clima}, aquele em que {mecanica}.",
+    ],
+    fenomeno: [
+      "A chuva {deCity} ({uf}), {enq}, costuma vir junto com o fenômeno que a região conhece pelo nome — {fenomeno} — e é por isso que a meia hora anterior no radar diz mais do que qualquer porcentagem. {oCity} {posicao}, num {clima}, onde {mecanica}.",
+    ],
+  },
+  pollen: {
+    base: [
+      "O pólen {deCity} ({uf}), {enq}, acompanha a floração das gramíneas e o pó que o tempo seco levanta, e no Brasil é a estiagem, mais do que a primavera, que piora a rinite. {oCity} {posicao}, num {clima}, onde {mecanica}.",
+      "{oCity} ({uf}) {posicao}, {enq}, e quem tem alergia percebe que o pico não cai no mesmo mês todo ano: depende da chuva da estação anterior e de um {clima}, em que {mecanica}.",
+      "A concentração de pólen {emCity} ({uf}), {enq}, sobe com o ar seco e com vento e cai na primeira chuva séria. Por baixo está o clima {estadoDe}, um {clima}, em que {mecanica}.",
+    ],
+  },
+  air: {
+    base: [
+      "A qualidade do ar {emCity} ({uf}), {enq}, depende tanto do trânsito quanto do tempo: sem vento e com inversão térmica, a fumaça fica presa rente ao chão. {oCity} {posicao}, num {clima}, onde {mecanica}.",
+      "{oCity} ({uf}) {posicao}, {enq}, e a poluição que se respira ali muda com a hora e com a estação muito mais do que com o dia da semana, porque vive de um {clima}, onde {mecanica}.",
+      "As partículas e o ozônio {emCity} ({uf}), {enq}, não sobem ao mesmo tempo — as partículas no inverno parado, o ozônio nas tardes de sol. Entre os dois está o clima {estadoDe}, um {clima}, em que {mecanica}.",
+    ],
+  },
+  uv: {
+    base: [
+      "O índice ultravioleta {emCity} ({uf}), {enq}, é mais alto do que a sensação térmica deixa supor, porque a radiação segue a altura do sol e não a temperatura do ar. {oCity} {posicao}, num {clima}, onde {mecanica}.",
+      "{oCity} ({uf}) {posicao}, {enq}, e a queimadura de sol pega nas horas do meio-dia mesmo com o céu encoberto, porque a nuvem fina deixa passar a maior parte do ultravioleta. Conta para isso um {clima}, em que {mecanica}.",
+      "A radiação ultravioleta {deCity} ({uf}), {enq}, fica entre as mais fortes do mundo por causa da latitude. Por baixo está o clima {estadoDe}, um {clima}, onde {mecanica}.",
+    ],
+  },
+  climate: {
+    base: [
+      "O clima {deCity} ({uf}), {enq}, é um {clima}, onde {mecanica}. As normais climatológicas logo abaixo são a referência contra a qual se mede se um mês foi quente ou chuvoso, e {oCityL} {posicao}.",
+      "{oCity} ({uf}) {posicao}, {enq}, e o que distingue o seu ano médio não é a temperatura mas a repartição da chuva, própria de um {clima}, em que {mecanica}.",
+      "As médias mensais {deCity} ({uf}), {enq}, desenham o clima {estadoDe}, um {clima}, aquele em que {mecanica}. É contra essa linha de base que faz sentido ler a chuva acumulada de um mês ou de um ano.",
+    ],
+  },
+  history: {
+    base: [
+      "O registro do passado {deCity} ({uf}), {enq}, serve para pôr o dia de hoje em escala, porque só com dez anos atrás se vê se uma tarde foi mesmo fora do comum. {oCity} {posicao}, num {clima}, onde {mecanica}.",
+      "{oCity} ({uf}) {posicao}, {enq}, e um ano isolado diz pouco sobre um {clima}, onde {mecanica} — por isso a série inteira vale mais do que o recorde.",
+      "Comparar meses antigos {emCity} ({uf}), {enq}, mostra o que a memória não guarda. A variação de um ano para o outro é grande no clima {estadoDe}, um {clima}, em que {mecanica}.",
+    ],
+  },
+  longrange: {
+    base: [
+      "A tendência de longo prazo {deCity} ({uf}), {enq}, não é uma previsão dia a dia: além dos dez dias o que resta é o desvio provável em relação à média. {oCity} {posicao}, num {clima}, onde {mecanica}.",
+      "{oCity} ({uf}) {posicao}, {enq}, e a janela mensal se lê como probabilidade e não como calendário, porque nenhum modelo acerta um dia a semanas de distância sob um {clima}, em que {mecanica}.",
+      "Olhar para as semanas seguintes {emCity} ({uf}), {enq}, é olhar para o sinal e não para o detalhe. O clima {estadoDe} é um {clima}, aquele em que {mecanica}.",
+    ],
+  },
+  besttime: {
+    base: [
+      "A melhor época para uma viagem {aCity} ({uf}), {enq}, se decide mais pela chuva do que pelo termômetro. {oCity} {posicao}, num {clima}, onde {mecanica}.",
+      "{oCity} ({uf}) {posicao}, {enq}, e o mês certo depende do que se vai fazer ali, porque o que serve para andar na rua não é o que serve para a praia num {clima}, em que {mecanica}.",
+      "Escolher o mês para ir {aCity} ({uf}), {enq}, é escolher entre a estação seca e a chuvosa. A diferença entre as duas está toda no clima {estadoDe}, um {clima}, onde {mecanica}.",
+    ],
+    fenomeno: [
+      "Quem escolhe o mês para ir {aCity} ({uf}), {enq}, faz bem em contar com o fenômeno que a região tem nome para descrever — {fenomeno} — porque é ele, e não a média do mês, que decide como será a semana. {oCity} {posicao}, num {clima}, onde {mecanica}.",
+    ],
+  },
+  heat: {
+    base: [
+      "O calor {emCity} ({uf}), {enq}, se mede pelas noites tanto quanto pelas tardes: é a noite acima dos vinte graus que impede o corpo de se recuperar. {oCity} {posicao}, num {clima}, onde {mecanica}.",
+      "{oCity} ({uf}) {posicao}, {enq}, e uma onda de calor se conta em dias seguidos e não em picos isolados, por causa de um {clima}, onde {mecanica}.",
+      "O estresse térmico {deCity} ({uf}), {enq}, junta temperatura e vapor de água, e os dois se comportam de maneira diferente no clima {estadoDe}, um {clima}, aquele em que {mecanica}.",
+    ],
+    fenomeno: [
+      "O que quebra o calor {emCity} ({uf}), {enq}, costuma ter nome próprio na região — {fenomeno} — e um verão sem ele é vários graus mais pesado do que o termômetro admite. {oCity} {posicao}, num {clima}, onde {mecanica}.",
+    ],
+  },
+  fire: {
+    base: [
+      "O risco de queimada {emCity} ({uf}), {enq}, não vem do calor sozinho, mas de semanas sem chuva, ar seco e vento. {oCity} vive num {clima}, onde {mecanica}.",
+      "{oCity} ({uf}) {posicao}, {enq}, e o perigo de fogo sobe antes de a temperatura anunciar, porque o mato seca ao longo de semanas sob um {clima}, em que {mecanica}.",
+      "A perigosidade {deCity} ({uf}), {enq}, se lê no estado da vegetação e não no dia de hoje, e esse estado é obra do clima {estadoDe}, um {clima}, aquele em que {mecanica}.",
+    ],
+    fenomeno: [
+      "O que transforma um foco em incêndio {emCity} ({uf}), {enq}, é o fenômeno que a região nomeia — {fenomeno} — e por isso o dia de vento merece mais atenção do que o dia quente. {oCity} vive num {clima}, onde {mecanica}.",
+    ],
+  },
+  mountain: {
+    base: [
+      "Nas serras em volta {deCity} ({uf}), {enq}, a altitude decide mais do que o mês: cada cem metros valem meio grau. {oCity} {posicao}, num {clima}, onde {mecanica}.",
+      "{oCity} ({uf}) {posicao}, {enq}, e o tempo nas alturas próximas não é o da cidade, porque a nuvem fica presa na encosta de um {clima}, onde {mecanica}.",
+      "A serra perto {deCity} ({uf}), {enq}, tem o seu próprio dia, com mais vento, mais frio e mais nevoeiro do que o resto do clima {estadoDe}, um {clima}, aquele em que {mecanica}.",
+    ],
+  },
+  solar: {
+    base: [
+      "A geração solar {emCity} ({uf}), {enq}, acompanha as horas de sol e o ângulo com que ele chega, e o Brasil tem dos melhores índices do mundo. {oCity} {posicao}, num {clima}, onde {mecanica}.",
+      "{oCity} ({uf}) {posicao}, {enq}, e o que separa um bom mês solar de um ruim não é a temperatura mas a nebulosidade, própria de um {clima}, em que {mecanica}.",
+      "O rendimento de um painel {emCity} ({uf}), {enq}, cai com o calor extremo tanto quanto com a nuvem, e os dois chegam juntos no clima {estadoDe}, um {clima}, aquele em que {mecanica}.",
+    ],
+  },
+  wind: {
+    base: [
+      "O vento {emCity} ({uf}), {enq}, tem um ciclo diário mais marcado do que a temperatura: fraco de manhã, firme à tarde. {oCity} {posicao}, num {clima}, onde {mecanica}.",
+      "{oCity} ({uf}) {posicao}, {enq}, e as rajadas contam mais do que a média, porque é a rajada que derruba o galho num {clima}, em que {mecanica}.",
+      "A direção do vento {emCity} ({uf}), {enq}, diz mais sobre o dia do que a sua força, porque é ela que traz ar do mar ou do interior. O clima {estadoDe} é um {clima}, aquele em que {mecanica}.",
+    ],
+    fenomeno: [
+      "O vento que marca o ano {emCity} ({uf}), {enq}, tem nome próprio — {fenomeno} — e a hora em que ele entra vale mais do que a média diária de qualquer tabela. {oCity} {posicao}, num {clima}, onde {mecanica}.",
+    ],
+  },
+  farming: {
+    base: [
+      "A meteorologia agrícola {emCity} ({uf}), {enq}, gira em torno de duas datas que mudam de ano para ano: a abertura das chuvas e o fim delas. {oCity} {posicao}, num {clima}, onde {mecanica}.",
+      "{oCity} ({uf}) {posicao}, {enq}, e a janela de plantio depende tanto da água no solo quanto da chuva do dia, e manda nas duas um {clima}, em que {mecanica}.",
+      "Para uma lavoura em volta {deCity} ({uf}), {enq}, é o calendário do clima {estadoDe} que decide, um {clima}, aquele em que {mecanica}.",
+    ],
+  },
+  soaring: {
+    base: [
+      "O voo a vela em volta {deCity} ({uf}), {enq}, vive das térmicas, e as térmicas vivem do contraste entre um solo que esquenta e ar frio em cima. {oCity} {posicao}, num {clima}, onde {mecanica}.",
+      "{oCity} ({uf}) {posicao}, {enq}, e o teto do dia se adivinha de manhã, pela rapidez com que a inversão da noite se desfaz sob um {clima}, em que {mecanica}.",
+      "As condições de voo em volta {deCity} ({uf}), {enq}, seguem o clima {estadoDe}, um {clima}, aquele em que {mecanica}.",
+    ],
+  },
+  confidence: {
+    base: [
+      "A confiabilidade de uma previsão {emCity} ({uf}), {enq}, depende da situação tanto quanto do prazo: há dias em que os modelos concordam e dias em que se separam já no segundo. {oCity} {posicao}, num {clima}, onde {mecanica}.",
+      "{oCity} ({uf}) {posicao}, {enq}, e o que separa os modelos é quase sempre o que o relevo local faz com uma massa de ar que um {clima}, em que {mecanica}, já preparou.",
+      "O que torna uma previsão confiável ou não {emCity} ({uf}), {enq}, é o tipo de tempo e não o número de dias. O clima {estadoDe} é um {clima}, aquele em que {mecanica}.",
+    ],
+    fenomeno: [
+      "A previsão mais incerta {emCity} ({uf}), {enq}, é a do fenômeno regional — {fenomeno} — cujo início e fim se decidem em poucas horas e arrastam tudo o mais atrás de si. {oCity} {posicao}, num {clima}, onde {mecanica}.",
+    ],
+  },
+  flood: {
+    base: [
+      "O risco de enchente {emCity} ({uf}), {enq}, depende do que as bacias acima já receberam: em solo encharcado, uma chuva comum basta onde em solo seco não faria nada. {oCity} {posicao}, num {clima}, onde {mecanica}.",
+      "{oCity} ({uf}) {posicao}, {enq}, e a subida das águas se lê no estado dos córregos antes de se ler no céu, sob um {clima}, em que {mecanica}.",
+      "As cheias em volta {deCity} ({uf}), {enq}, seguem a estação da chuva do clima {estadoDe}, um {clima}, aquele em que {mecanica}.",
+    ],
+  },
+  outdoor: {
+    base: [
+      "Para um programa ao ar livre em volta {deCity} ({uf}), {enq}, o que conta é o encadeamento das horas e a janela sem chuva, não a média do dia. {oCity} {posicao}, num {clima}, onde {mecanica}.",
+      "{oCity} ({uf}) {posicao}, {enq}, e uma boa hora para estar na rua depende de um {clima}, em que {mecanica}.",
+      "Caminhar, correr ou pedalar em volta {deCity} ({uf}), {enq}, se planeja pelo vale de calor ou pelo vale de chuva do dia, conforme a estação do clima {estadoDe}, um {clima}, aquele em que {mecanica}.",
+    ],
+    fenomeno: [
+      "Quem sai de casa {emCity} ({uf}), {enq}, planeja melhor pela hora em que entra o fenômeno que a região nomeia — {fenomeno} — do que pela máxima do dia. {oCity} {posicao}, num {clima}, onde {mecanica}.",
+    ],
+  },
+};
+
+/** O parágrafo brasileiro de uma cidade brasileira para uma vista, ou undefined. */
+export function brCityCopy(view: BrCityView, lang: string, place: BrCidadeRef): string | undefined {
+  if (!ehPaginaPtBr(lang, place.countryCode)) return undefined;
+  const f = brCidadeFatos(place);
+  if (!f) return undefined;
+  return (
+    brGabarito(view, localizedCity(place.name, "pt", place.countryCode), f, `${place.slug ?? place.name}|${view}`) ??
+    undefined
+  );
+}
+
+/** «fica em Minas Gerais» por padrão; as 27 capitais trazem a sua própria oração, porque uma
+ *  capital não fica no seu estado — ela o governa — e São Paulo e Rio de Janeiro ainda
+ *  repetiriam o próprio nome. */
+function posicaoDe(f: BrCidadeFatos): string | undefined {
+  if (f.posicao) return f.posicao;
+  const em = estadoEm(f.estado);
+  return em ? `${ehPlural(f.art) ? "ficam" : "fica"} ${em}` : undefined;
+}
+
+/** O desenho nu, sem a porta — para o guarda. */
+export function brGabarito(
+  view: BrCityView,
+  city: string,
+  f: BrCidadeFatos,
+  semente: string,
+): string | null {
+  const pool = GABARITOS[view];
+  if (!pool) return null;
+  const pos = posicaoDe(f);
+  const eDe = estadoDe(f.estado);
+  const usavel = (t: string) =>
+    (pos !== undefined || !t.includes("{posicao}")) && (eDe !== undefined || !t.includes("{estadoDe}"));
+  const todos = (f.fenomeno ? [...pool.base, ...(pool.fenomeno ?? [])] : [...pool.base]).filter(usavel);
+  if (todos.length === 0) return null;
+
+  const t = todos[stableHash(semente) % todos.length];
+  const vals: Record<string, string | undefined> = {
+    city,
+    oCity: comArtigo(city, f.art, true),
+    oCityL: comArtigo(city, f.art, false),
+    emCity: comPrep("em", city, f.art),
+    deCity: comPrep("de", city, f.art),
+    aCity: comPrep("a", city, f.art),
+    uf: f.uf,
+    posicao: pos,
+    estadoDe: eDe,
+    regiao: regiaoEm(f.regiao),
+    clima: CLIMA_BR_NOME[f.clima],
+    // Alternância pela ORDEM DA VISTA e não por resumo — a mesma cidade aparece em dezenove
+    // vistas, e com resumo saíam quatro orações iguais em cada cinco (medido no lado francês).
+    mecanica: ((BR_CITY_VIEWS.indexOf(view) + stableHash(f.enq)) % 2 === 0 ? CLIMA_BR_MEC : CLIMA_BR_MEC_2)[f.clima],
+    enq: f.enq,
+    fenomeno: f.fenomeno,
+  };
+  return t.replace(/\{(\w+)\}/g, (m, k: string) => vals[k] ?? m);
+}
+
+/**
+ * O título da página /weather de uma cidade brasileira, em português — undefined em todo o
+ * resto.
+ *
+ * O título comum é «{c}: tempo hoje, por hora e a 16 dias», e no mercado brasileiro erra três
+ * vezes. Medido em 07.10.2026 no Google Trends Brasil e nas SERP de google.com.br:
+ *
+ *   • «tempo amanhã» 59, e não estava no título.
+ *   • «16 dias» não aparece em nenhuma SERP brasileira. Climatempo, primeiro resultado
+ *     orgânico das duas buscas testadas, titula «Previsão do Tempo para 15 Dias». Quinze, não
+ *     dezesseis — e também não catorze, que é o número de Portugal.
+ *   • A SIGLA DA UF faltava, e não há um concorrente que a omita: «Belo Horizonte, MG» no
+ *     próprio Google, «Belo Horizonte (MG)» na Climatempo, «Belo Horizonte - MG» na ClicTempo
+ *     e em O TEMPO, «Salvador, BA» no INMET e no G1.
+ *
+ * O corte cai depois de «amanhã», e é por isso que «hoje» ficou na cauda e não na cabeça:
+ * medido em 07.10.2026 contra o orçamento de 49 caracteres, «Tempo em São Bernardo do Campo
+ * (SP) hoje e amanhã» dá 50 e seria cortado DENTRO da cabeça, onde o primeiro a cair seria
+ * justamente «amanhã». Com «amanhã» antes do travessão, nem ele nem a sigla — que é o que
+ * distingue esta cidade das homônimas de outro estado — podem ser perdidos por um nome
+ * comprido; só a cauda cai.
+ */
+export function brCityTitle(label: string, lang: string, place: BrCidadeRef): string | undefined {
+  if (!ehPaginaPtBr(lang, place.countryCode)) return undefined;
+  const f = brCidadeFatos(place);
+  if (!f) return undefined;
+  return `Tempo ${comPrep("em", label, f.art)} (${f.uf}) amanhã — hoje e 15 dias`;
+}
+
+/**
+ * As perguntas que o próprio «Outras perguntas» do Google faz para as cidades brasileiras.
+ *
+ * MEDIDO em 07.10.2026. Em «clima de salvador bahia» o bloco abre com «Qual é o tipo de clima
+ * de Salvador?» — a mesma pergunta que o Google faz em Portugal, e a que uma tabela de tipos
+ * sabe responder sem citar um número que muda. As outras três do bloco pedem NÚMEROS (mês mais
+ * frio, média anual) e ficam de fora pela mesma razão de sempre.
+ *
+ * A segunda pergunta é o fenômeno regional, e é aqui que esta camada diz o que nenhum texto
+ * traduzido diria: a friagem, o veranico, a ZCAS, o minuano. São fatos estáveis, verificáveis
+ * e invisíveis num valor do dia.
+ *
+ * A terceira é a água, e no Brasil ela se parte em duas: o mar, onde a pergunta é de banho, e
+ * o RIO, onde a pergunta é de cheia e vazante. Manaus e Belém vivem de um rio que sobe e desce
+ * metros ao longo do ano, e dar a eles a resposta do mar seria dizer uma coisa sem sentido.
+ */
+export function brCityFaq(
+  lang: string,
+  place: BrCidadeRef,
+  cityLoc?: string,
+): Array<{ q: string; a: string }> {
+  if (!ehPaginaPtBr(lang, place.countryCode)) return [];
+  const f = brCidadeFatos(place);
+  if (!f) return [];
+  const pos = posicaoDe(f);
+  if (!pos) return [];
+  const nome = cityLoc ?? localizedCity(place.name, "pt", place.countryCode);
+  const em = comPrep("em", nome, f.art);
+  const de = comPrep("de", nome, f.art);
+  const suj = comArtigo(nome, f.art, true);
+  const clima = CLIMA_BR_NOME[f.clima];
+  const mec = CLIMA_BR_MEC[f.clima];
+
+  const faq: Array<{ q: string; a: string }> = [
+    {
+      q: `Qual é o tipo de clima ${de} (${f.uf})?`,
+      a: `Um ${clima}. É o regime em que ${mec}. ${suj} ${pos}, ${f.enq}, e é nessa escala que o INMET publica os alertas amarelo, laranja e vermelho e que se calculam as normais climatológicas contra as quais faz sentido comparar um dia.`,
+    },
+  ];
+  if (f.fenomeno) {
+    faq.push({
+      q: `O que é ${f.fenomeno} ${em}?`,
+      a: `É o nome que a região dá ao fenômeno que mais muda um dia por aqui — ${f.fenomeno} — e saber que ele existe explica variações que a média do mês nunca mostra. ${suj} ${pos}, ${f.enq}, e é contra o pano de fundo de um ${clima} que ele age, aquele em que ${mec}.`,
+    });
+  }
+  if (f.agua === "mar") {
+    faq.push({
+      q: `Qual é a temperatura da água do mar ${em}?`,
+      a: `A água segue o ar com um a dois meses de atraso: fica mais fria no fim do inverno, bem depois das noites mais frias, e mais quente no fim do verão, bem depois do solstício. ${suj} ${pos}, ${f.enq}, e no litoral brasileiro esse atraso é pequeno porque a corrente que passa aqui é quente o ano inteiro — a diferença entre o mês mais frio e o mais quente da água raramente passa de quatro ou cinco graus.`,
+    });
+  }
+  if (f.agua === "rio") {
+    faq.push({
+      q: `O rio ${em} sobe muito ao longo do ano?`,
+      a: `Sobe, e essa é a pergunta que importa aqui — não a de banho. O nível de um grande rio brasileiro acompanha a chuva da bacia inteira, que pode estar a centenas de quilômetros, e por isso ele continua subindo depois que parou de chover na cidade. ${suj} ${pos}, ${f.enq}, de modo que a cheia e a vazante marcam o ano mais do que a temperatura, e a diferença entre as duas se mede em metros.`,
+    });
+  }
+  return faq;
+}
+
+/** As vistas que têm gabarito — para o guarda e para quem quiser saber se vale o engate. */
+export const BR_CITY_VIEWS = Object.keys(GABARITOS) as BrCityView[];
+
+/** Os gabaritos crus, para que o guarda leia a FONTE. */
+export const BR_CITY_GABARITOS: Readonly<Record<BrCityView, Gabaritos>> = GABARITOS;
+
+/** Para o guarda: o orçamento do título, reexportado para não duplicar a constante. */
+export const BR_TITLE_BUDGET = TITLE_BODY_BUDGET;
+export { clampTitle as brClampTitle };
