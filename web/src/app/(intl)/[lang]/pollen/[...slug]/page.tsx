@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { composeMetaDesc } from "@/lib/seo/meta-description";
 import { deVerticalLead, deViewTitle } from "@/lib/seo/de-city-copy";
 import { ptCityCopy, ptViewTitle } from "@/lib/seo/pt-city-copy";
+import { brCityCopy, brViewTitle } from "@/lib/seo/br-city-copy";
+import { lusoCityCopy } from "@/lib/seo/lusofonia-city-copy";
 import { itCityCopy, itViewTitle } from "@/lib/seo/it-city-copy";
 import { nlViewTitle } from "@/lib/seo/nl-city-copy";
 import { elCityCopy, elViewDesc, elViewTitle } from "@/lib/seo/el-city-copy";
@@ -63,6 +65,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // "hooikoorts" ontbrak. Zie lib/seo/nl-city-copy voor de meting.
   const title = deViewTitle("pollen", cityTitle, lang, city)
     ?? ptViewTitle("pollen", cityTitle, lang, city)
+    ?? brViewTitle("pollen", cityTitle, lang, city)
     ?? nlViewTitle("pollen", cityTitle, lang, city)
     // E le localita italiane sulla versione italiana, dove il gabarito comune elencava
     // «graminacee, betulla e ambrosia». Misurato il 06.10.2026 con l'intenzione allergica
@@ -92,7 +95,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         // Y el español, por el mismo motivo: sin esta línea el párrafo español estaba en el cuerpo
     // de la página y NO en el fragmento, de modo que Google leía la plantilla cortada a 160
     // caracteres mientras el lector veía el olivo y las arizónicas. Véase lib/seo/es-city-copy.
-    deVerticalLead("pollen", lang, city) ?? ptCityCopy("pollen", lang, city) ?? itCityCopy("pollen", lang, city) ?? esCityCopy("pollen", lang, city) ?? elCityCopy("pollen", lang, city),
+    deVerticalLead("pollen", lang, city) ?? ptCityCopy("pollen", lang, city) ?? brCityCopy("pollen", lang, city) ?? lusoCityCopy("pollen", lang, city) ?? itCityCopy("pollen", lang, city) ?? esCityCopy("pollen", lang, city) ?? elCityCopy("pollen", lang, city),
     // Και η ουρά, όχι μόνο ο οδηγός: η κοινή ελληνική γράφει «γύρη από αγρωστώδη, σημύδα,
     // αρτεμισία, αμβροσία, ελιά και σκλήθρα», και μετρημένο στις 07.10.2026 έφτανε ως τη σημύδα
     // και την αρτεμισία μέσα στο απόσπασμα για τη Θεσσαλονίκη και τη Ρόδο — δηλαδή ακριβώς τα

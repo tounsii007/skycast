@@ -301,7 +301,13 @@ export function brGabarito(
  *     próprio Google, «Belo Horizonte (MG)» na Climatempo, «Belo Horizonte - MG» na ClicTempo
  *     e em O TEMPO, «Salvador, BA» no INMET e no G1.
  *
- * O corte cai depois de «amanhã», e é por isso que «hoje» ficou na cauda e não na cabeça:
+ * E A CAUDA PERDEU O «hoje», medido no servidor local em 07.10.2026 sobre a página
+ * renderizada: «Tempo em Belo Horizonte (MG) amanhã — hoje e 15 dias» dá 51 contra 49 de
+ * orçamento, e o corte caía DENTRO da cauda, deixando «… amanhã — hoje» pendurado. Uma cauda
+ * só serve se cair inteira. «hoje» é também o termo mais fraco dos três: o que a busca
+ * brasileira pede é «amanhã» (59) e o horizonte que os concorrentes escrevem é 15 dias.
+ *
+ * O corte cai depois de «amanhã», e é por isso que a cabeça leva só o nome, a sigla e ele:
  * medido em 07.10.2026 contra o orçamento de 49 caracteres, «Tempo em São Bernardo do Campo
  * (SP) hoje e amanhã» dá 50 e seria cortado DENTRO da cabeça, onde o primeiro a cair seria
  * justamente «amanhã». Com «amanhã» antes do travessão, nem ele nem a sigla — que é o que
@@ -312,7 +318,7 @@ export function brCityTitle(label: string, lang: string, place: BrCidadeRef): st
   if (!ehPaginaPtBr(lang, place.countryCode)) return undefined;
   const f = brCidadeFatos(place);
   if (!f) return undefined;
-  return `Tempo ${comPrep("em", label, f.art)} (${f.uf}) amanhã — hoje e 15 dias`;
+  return `Tempo ${comPrep("em", label, f.art)} (${f.uf}) amanhã — 15 dias`;
 }
 
 /**
@@ -376,6 +382,52 @@ export function brCityFaq(
 }
 
 /** As vistas que têm gabarito — para o guarda e para quem quiser saber se vale o engate. */
+/** As vistas cujo título tem um defeito MEDIDO no mercado brasileiro. Curta de propósito. */
+export type BrViewTituloVista = "air" | "pollen";
+
+const VISTA_TITULOS: Record<BrViewTituloVista, string> = {
+  // Os mesmos três defeitos que o lado português tinha, e nenhum deles é menos defeito aqui:
+  // «AQI» é um acrónimo inglês — o Brasil lê a qualidade do ar pelo IQAr que os órgãos
+  // estaduais publicam —, «PM2.5» escreve o decimal com ponto onde o português do Brasil
+  // escreve vírgula, e «pólen» põe esta página a competir com a página de pólen do próprio
+  // sítio, que tem título próprio.
+  air: "Qualidade do ar {emCity} — poluição e partículas",
+  // E o de pólen nomeava bétula e ambrósia, que são espécies do hemisfério norte. No Brasil
+  // quem tem rinite reage sobretudo às gramíneas e à poeira que a estiagem levanta.
+  pollen: "Pólen {emCity} hoje — gramíneas e risco alérgico",
+};
+
+// E A SIGLA FICA DE FORA DESTES DOIS, ao contrário do título principal. Medido em 07.10.2026
+// contra o orçamento de 49: «Qualidade do ar em Santo Antônio do Descoberto (GO)» dá 51 só na
+// cabeça, e o defletor então começa a comer PALAVRAS da cabeça — a primeira a cair seria
+// justamente a sigla. Sem ela a mesma cabeça dá 45 e passa inteira. A sigla continua onde
+// mais importa, no título da página principal e no primeiro parágrafo do corpo.
+
+/**
+ * O título de uma vista secundária para uma cidade brasileira, ou undefined.
+ *
+ * DEFLETOR AQUI DENTRO, porque o chamador não o aplica: `ps()` passa por maybeClampTitle, mas
+ * a via dos títulos próprios — deViewTitle, frViewTitle, ptViewTitle, este — não passa por
+ * nada. Um título que o Google corta aos sessenta perde exactamente a cauda que o distingue,
+ * e perde-a em todas as cidades ao mesmo tempo.
+ */
+export function brViewTitle(
+  view: BrViewTituloVista,
+  label: string,
+  lang: string,
+  place: BrCidadeRef,
+): string | undefined {
+  if (!ehPaginaPtBr(lang, place.countryCode)) return undefined;
+  const f = brCidadeFatos(place);
+  if (!f) return undefined;
+  return clampTitle(
+    VISTA_TITULOS[view].replace("{emCity}", comPrep("em", label, f.art)).replace("{uf}", f.uf),
+  );
+}
+
+/** Para o guarda: os gabaritos de título em cru. */
+export const BR_VISTA_TITULOS: Readonly<Record<BrViewTituloVista, string>> = VISTA_TITULOS;
+
 export const BR_CITY_VIEWS = Object.keys(GABARITOS) as BrCityView[];
 
 /** Os gabaritos crus, para que o guarda leia a FONTE. */

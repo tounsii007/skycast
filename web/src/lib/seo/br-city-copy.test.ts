@@ -52,6 +52,8 @@ import {
   brCityFaq,
   brCityTitle,
   brGabarito,
+  brViewTitle,
+  BR_VISTA_TITULOS,
 } from "./br-city-copy";
 import { ptCityCopy } from "./pt-city-copy";
 import { TITLE_BODY_BUDGET, titleWidth } from "./title-clamp";
@@ -345,6 +347,9 @@ describe("br-city-copy: der Titel", () => {
 
   it("traegt amanhã, die Sigla und die brasilianische Zahl", () => {
     const t = brCityTitle("São Paulo", "pt", SP)!;
+    // Die Cauda ist EIN Stueck, damit der Deckel sie nicht halbiert: am 07.10.2026 am
+    // lokalen Server gemessen hing bei Belo Horizonte ein nacktes «— hoje» im Titel.
+    expect(t.split("—")[1].trim()).toBe("15 dias");
     expect(t).toContain("amanhã");
     expect(t).toContain("(SP)");
     expect(t).toContain("15 dias");
@@ -371,6 +376,41 @@ describe("br-city-copy: der Titel", () => {
     expect(brCityTitle("Rio de Janeiro", "pt", { countryCode: "BR", name: "Rio de Janeiro", slug: "rio-de-janeiro" }))
       .toContain("Tempo no Rio de Janeiro");
     expect(brCityTitle("Belo Horizonte", "pt", BH)).toContain("Tempo em Belo Horizonte");
+  });
+});
+
+describe("br-city-copy: die Titel der Nebenansichten", () => {
+  const SP = { countryCode: "BR", name: "São Paulo", slug: "sao-paulo" };
+
+  it("ersetzt AQI und den englischen Dezimalpunkt und laesst den Pollen der Pollenseite", () => {
+    const t = brViewTitle("air", "São Paulo", "pt", SP)!;
+    expect(t).toContain("Qualidade do ar");
+    expect(t).not.toContain("AQI");
+    expect(t).not.toContain("PM2.5");
+    expect(t.toLowerCase()).not.toContain("pólen");
+  });
+
+  it("nennt im Pollentitel keine nordeuropaeischen Arten", () => {
+    const t = brViewTitle("pollen", "São Paulo", "pt", SP)!;
+    expect(t).toContain("gramíneas");
+    expect(t).not.toContain("Bétula");
+    expect(t).not.toContain("Ambrósia");
+  });
+
+  it("gilt NUR fuer brasilianische Orte auf Portugiesisch", () => {
+    for (const lang of ["en", "de", "es"]) expect(brViewTitle("air", "São Paulo", lang, SP)).toBeUndefined();
+    for (const cc of NAO_BR) {
+      expect(brViewTitle("air", "Braga", "pt", { countryCode: cc, name: "Braga", slug: "braga" })).toBeUndefined();
+    }
+  });
+
+  it("bleibt IMMER unter dem Deckel, weil hier niemand sonst deckelt", () => {
+    for (const vista of Object.keys(BR_VISTA_TITULOS) as Array<"air" | "pollen">) {
+      for (const chave of CHAVES) {
+        const t = brViewTitle(vista, chave.slice(3), "pt", lugarDe(chave))!;
+        expect(titleWidth(t), `${vista}/${chave}: ${titleWidth(t)}`).toBeLessThanOrEqual(TITLE_BODY_BUDGET);
+      }
+    }
   });
 });
 

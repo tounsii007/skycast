@@ -16,6 +16,7 @@ import { deViewTitle } from "@/lib/seo/de-city-copy";
 import { frViewTitle } from "@/lib/seo/fr-city-copy";
 import { nlViewTitle } from "@/lib/seo/nl-city-copy";
 import { ptViewTitle } from "@/lib/seo/pt-city-copy";
+import { brViewTitle } from "@/lib/seo/br-city-copy";
 import { esViewTitle } from "@/lib/seo/es-city-copy";
 import { elViewDesc, elViewTitle } from "@/lib/seo/el-city-copy";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -67,6 +68,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = deViewTitle("air", cityTitle, lang, city)
     ?? frViewTitle("air", cityTitle, lang, city)
     ?? ptViewTitle("air", cityTitle, lang, city)
+    ?? brViewTitle("air", cityTitle, lang, city)
     ?? nlViewTitle("air", cityTitle, lang, city)
   // Y lo mismo en español: el título común decía «AQI», que no es la palabra española de esto.
   // Medido el 06.10.2026 en «calidad del aire madrid», los primeros resultados son el «Índice de
