@@ -392,6 +392,32 @@ describe("es-city-copy: die Vorlagen", () => {
     expect(schlecht).toEqual([]);
   });
 
+  it("kein Absatz klebt eine ZAHL an das, was diese Seite zeigt", () => {
+    // ETIKETT SECHZEHN, VERSPRECHEN VIERZEHN — und ein Absatz ist ein Etikett, kein Versprechen.
+    //
+    // Die Rejilla unter dem H2 `forecast16` bekommt `days={forecastDays}` OHNE SCHNITT: sechzehn
+    // Zeilen, alle im DOM. Zwei Vorlagen sagten „la previsión a 14 días" und „la tendencia a 14
+    // días" — der bestimmte Artikel benennt damit ein ELEMENT dieser Seite und rebaja es, und der
+    // Leser kann es nachzählen. „los próximos 14 días" ist dagegen ein Plazo: trägt denselben
+    // gemessenen Begriff, behauptet aber nichts über die Länge der Tabelle.
+    //
+    // Gefunden hat das die japanische Parallelsitzung an ihren eigenen Vorlagen
+    // (「2週間先まで日ごとに見渡せる表」 über einer Tabelle mit sechzehn Zeilen) und mir
+    // zurückgegeben — nachdem ich ihr vorher die falsche Prämisse geliefert hatte, dass die
+    // Rejilla vierzehn Zeilen rendert. Der Austausch hat auf beiden Seiten einen Fehler gefunden.
+    //
+    // Titel und Meta-Beschreibung sind NICHT gemeint: dort ist weniger zu versprechen als zu
+    // liefern harmlos, und das prüft der Test über den Titel.
+    const VERBOTEN = /\b(la|el)\s+(previsión|tendencia|pronóstico)\s+(a|de)\s+\d+\s+días/i;
+    const schlecht: string[] = [];
+    for (const v of ES_CITY_VIEWS)
+      for (const t of alleVorlagen(v)) {
+        const m = VERBOTEN.exec(t);
+        if (m) schlecht.push(`${v}: "${m[0]}" benennt die Tabelle und gibt ihr eine Länge`);
+      }
+    expect(schlecht).toEqual([]);
+  });
+
   it("setzt {entorno} nie an den Satzanfang", () => {
     // Die erste deutsche Regel: ein Platzhalter in Kleinschreibung am Satzanfang ergab
     // „… vor den Alpen. die Winter sind kalt".

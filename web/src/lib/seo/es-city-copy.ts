@@ -69,6 +69,13 @@
 //      «ola de calor» y «noches tropicales»; las de riesgo, «aviso amarillo». Hasta ahora todas
 //      llevaban el mismo párrafo de geometría solar, que no contenía ninguna de ellas.
 //   2. EL PÁRRAFO NOMBRA LA PROVINCIA O LA COMUNIDAD Y SITÚA EL MUNICIPIO.
+//   3. Y NINGÚN PÁRRAFO PONE UN NÚMERO A LO QUE ESTA PÁGINA MUESTRA. La rejilla bajo el H2
+//      `forecast16` recibe `days={forecastDays}` SIN CORTAR: dieciséis filas, todas en el DOM.
+//      «la previsión a 14 días» nombra entonces un elemento de la página y lo rebaja, y el
+//      lector puede comprobarlo contando las filas que tiene delante. «los próximos 14 días»
+//      es un plazo y no una etiqueta: lleva el término medido y no afirma nada sobre el
+//      largo de la tabla. El título y la meta-descripción son otra cosa — ahí prometer menos
+//      de lo que se entrega no engaña a nadie. ETIQUETA dieciséis, PROMESA catorce.
 //
 // ── LO QUE SE DEJÓ FUERA, Y POR QUÉ ESO TAMBIÉN ES UN RESULTADO ───────────────────────────
 //
@@ -178,8 +185,8 @@ const PLANTILLAS: Record<EsCityView, Plantillas> = {
   // que el párrafo de clima generado.
   weather: {
     base: [
-      "El tiempo en {nombre}, {ambito}, responde a un {clima}: {mecanica}. Eso inclina la previsión a 14 días más que la lectura de esta hora, y vale {entorno}. Y algo propio de aquí: {propio}.",
-      "{nombre}, {entorno}, vive bajo un {clima}, el régimen en el que {mecanica}. Saberlo sirve para el pronóstico por horas y para la tendencia a 14 días. A eso se suma un rasgo local: {propio}.",
+      "El tiempo en {nombre}, {ambito}, responde a un {clima}: {mecanica}. Eso pesa más en los próximos 14 días que la lectura de esta hora, y vale {entorno}. Y algo propio de aquí: {propio}.",
+      "{nombre}, {entorno}, vive bajo un {clima}, el régimen en el que {mecanica}. Saberlo sirve tanto para el pronóstico por horas como para los próximos 14 días. A eso se suma un rasgo local: {propio}.",
       "Lo que manda en el tiempo de {nombre} ({prov}), {entorno}, es un {clima}, porque {mecanica}. Los valores de hoy cambian cada hora; ese marco no cambia. Conviene saber además que {propio}.",
     ],
     viento: [
@@ -269,7 +276,7 @@ const PLANTILLAS: Record<EsCityView, Plantillas> = {
   // ── TENDENCIA LARGA ───────────────────────────────────────────────────────────────────────
   longrange: {
     base: [
-      "Más allá de dos semanas, lo que queda en {nombre}, {entorno}, no es una previsión sino la inclinación del {clima}: {mecanica}. Conviene saber además que {propio}.",
+      "Más allá de dos o tres semanas, lo que queda en {nombre}, {entorno}, no es una previsión sino la inclinación del {clima}: {mecanica}. Conviene saber además que {propio}.",
       "A un mes vista, en {nombre} ({prov}), {entorno}, ningún modelo acierta un día concreto; lo que sí se sostiene es si el periodo tiende a quedar por encima o por debajo de los valores normales. Hay también un detalle del sitio: {propio}.",
       "La tendencia larga de {nombre}, {entorno}, se parece más a una estadística que a un pronóstico, y la referencia sigue siendo el {clima} {ambito}. Y en concreto: {propio}.",
     ],
