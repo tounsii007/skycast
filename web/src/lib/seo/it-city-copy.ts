@@ -147,6 +147,9 @@ export type ItCityView =
 interface Gabariti {
   base: readonly [string, string, string];
   vento?: readonly string[];
+  /** Righe che valgono SOLO per una stazione sciistica. Non dipendono dal clima ma dal fatto
+   *  che in quel posto ci si vada per la neve — vedi `sci` in it-city-facts. */
+  sci?: readonly string[];
 }
 
 /** Le fughe disponibili in qualunque gabarito:
@@ -284,6 +287,9 @@ const GABARITI: Record<ItCityView, Gabariti> = {
       "{laCitta} {posizione}, {quadro}. Quando conviene venire dipende da quale mese tiene insieme giornate lunghe e notti ancora respirabili, e il calendario di questo compromesso lo scrive un {clima}, nel quale {meccanica}.",
       "Il mese giusto per venire {aCitta} si sceglie sulle ore utili al giorno, non sui gradi del pomeriggio. {laCitta} {posizione}, {quadro}, sotto un {clima} in cui {meccanica}.",
     ],
+    sci: [
+      "Quando venire {aCitta} dipende da che cosa si cerca: la neve più sicura sta nel cuore dell'inverno, le giornate lunghe e il sole in primavera, e le due cose non cadono insieme. {laCitta} {posizione}, {quadro}, in un {clima} dove {meccanica}.",
+    ],
   },
 
   // ── /heat ───────────────────────────────────────────────────────────────────────────────
@@ -315,12 +321,20 @@ const GABARITI: Record<ItCityView, Gabariti> = {
   // delle parole più cercate di tutta questa lista.
   mountain: {
     base: [
-      "In montagna sopra {diCitta} la quota neve conta più della temperatura a valle: duecento metri spostano la pioggia in neve e cambiano la giornata. {laCitta} {posizione}, {quadro}, in un {clima} dove {meccanica}.",
+      // `sopra` NON vuole `di` davanti a un nome di luogo: «sopra di Amalfi» è sbagliato, e con
+      // un nome che porta l'articolo diventava «sopra della Maddalena». Si dice «sopra Amalfi»,
+      // «sopra la Spezia», «sopra l'Aquila» — cioè il nome col suo articolo minuscolo, che è
+      // esattamente {laCittaL}. («sopra di» esiste, ma solo davanti a un pronome: sopra di me.)
+      "In montagna sopra {laCittaL} la quota neve conta più della temperatura a valle: duecento metri spostano la pioggia in neve e cambiano la giornata. {laCitta} {posizione}, {quadro}, in un {clima} dove {meccanica}.",
       "{laCitta} {posizione}, {quadro}. Un bollettino di montagna si legge per quota — zero termico, vento in cresta, visibilità — e non per il valore del fondovalle, perché qui comanda un {clima}, nel quale {meccanica}.",
-      "In quota sopra {diCitta} il fondovalle e la cresta possono vivere due stagioni diverse nello stesso giorno, con dieci gradi di scarto. {laCitta} {posizione}, {quadro}, sotto un {clima} in cui {meccanica}.",
+      "In quota sopra {laCittaL} il fondovalle e la cresta possono vivere due stagioni diverse nello stesso giorno, con dieci gradi di scarto. {laCitta} {posizione}, {quadro}, sotto un {clima} in cui {meccanica}.",
     ],
     vento: [
       "{laCitta} {posizione}, {quadro}, e in quota il vento regionale — {vento} — decide più della temperatura quanto una giornata sia praticabile. Sotto resta un {clima}, dove {meccanica}.",
+    ],
+    sci: [
+      "Il meteo neve {diCitta} si legge sulla quota dello zero termico più che sul termometro a valle: duecento metri decidono se la pista tiene o se ci piove sopra. {laCitta} {posizione}, {quadro}, in un {clima} dove {meccanica}.",
+      "Per sciare {aCitta} contano la quota dello zero termico, l'esposizione del versante e quanto ha tenuto la neve vecchia: un versante a nord conserva per settimane quello che uno a sud perde in tre giornate di sole. {laCitta} {posizione}, {quadro}, sotto un {clima} in cui {meccanica}.",
     ],
   },
 
@@ -445,7 +459,11 @@ export function itGabarito(
     (pos !== undefined || !t.includes("{posizione}")) &&
     (rDi !== undefined || !t.includes("{regioneDi}"));
 
-  const tutti = (f.vento ? [...pool.base, ...(pool.vento ?? [])] : [...pool.base]).filter(usabile);
+  const tutti = [
+    ...pool.base,
+    ...(f.vento ? pool.vento ?? [] : []),
+    ...(f.sci ? pool.sci ?? [] : []),
+  ].filter(usabile);
   if (tutti.length === 0) return null;
 
   // Riassunto sullo slug E sulla vista: due località vicine raramente aprono allo stesso modo
@@ -568,9 +586,30 @@ export function itCityFaq(
     });
   }
   if (f.acqua === "mare") {
+    // LA DOMANDA SI SCRIVE «METEO MARE», e la differenza non è di stile. Misurato il 07.10.2026
+    // su Google Trends Italia, media di dodici mesi: «meteo mare» vale 30,3 — quasi quanto
+    // «meteo 15 giorni» (31,5), che è la più forte formula di orizzonte — contro 6,7 di
+    // «temperatura acqua» e **2,3** di «temperatura mare». La prima stesura di questa domanda
+    // usava la formula tredici volte più piccola.
+    //
+    // Una domanda, una risposta: l'attacco porta la parola cercata e il corpo copre entrambe le
+    // cose che un lettore intende con essa — lo stato del mare, che segue il vento, e la
+    // temperatura dell'acqua, che segue l'aria. Nessun numero, perché un numero cambia da un
+    // passaggio del robot all'altro; solo i due meccanismi, che non cambiano.
     faq.push({
-      q: `Qual è la temperatura del mare ${a}?`,
-      a: `L'acqua segue l'aria con uno o due mesi di ritardo: è al minimo a fine inverno, molto dopo le notti più fredde, e al massimo a fine estate, molto dopo il solstizio. È per questo che a settembre il mare è più caldo che a giugno pur con il sole più basso. ${nome} ${pos}, ${f.quadro}, e su questo ritardo si innesta il vento: qualche giorno di vento da terra può spingere al largo l'acqua di superficie e far risalire quella fredda del fondo, abbassando la temperatura di diversi gradi con il sole pieno in cielo.`,
+      q: `Com'è il meteo mare ${a}?`,
+      a: `Il mare risponde al vento con ritardo e continua a correre dopo che il vento è calato: è per questo che una giornata serena può trovare onda lunga e una giornata ventosa un mare ancora piatto. ${nome} ${pos}, ${f.quadro}, e conta più la direzione che la velocità, perché il mare ha bisogno di distanza libera per formarsi. La temperatura dell'acqua segue invece l'aria con uno o due mesi di ritardo: minimo a fine inverno, molto dopo le notti più fredde, e massimo a fine estate, molto dopo il solstizio — per questo a settembre si fa il bagno meglio che a giugno. Qualche giorno di vento da terra può però spingere al largo l'acqua di superficie e far risalire quella fredda del fondo, con il sole pieno in cielo.`,
+    });
+  }
+  if (f.sci) {
+    // «meteo neve» vale 12,5 di media annua contro 0,9 di «altezza neve»: la formula del
+    // mercato è quella, e questa domanda la porta. La risposta spiega i tre meccanismi che
+    // decidono la neve in una stazione e che un centimetro del giorno non dice — la QUOTA dello
+    // zero termico, l'ESPOSIZIONE del versante e il fatto che la neve vecchia tiene o no. Nessun
+    // numero: un'altezza in centimetri cambia ogni notte, questi tre no.
+    faq.push({
+      q: `Com'è il meteo neve ${a}?`,
+      a: `Per la neve contano tre cose, e nessuna è la temperatura a valle. La prima è la quota dello zero termico: duecento metri più in alto o più in basso trasformano la pioggia in neve e decidono da dove in su la pista tiene. La seconda è l'esposizione, perché un versante a nord conserva per settimane quello che un versante a sud perde in tre giornate di sole. La terza è la neve già caduta, che regge meglio se è stata compattata dal freddo che se ha preso pioggia. ${nome} ${pos}, ${f.quadro}, e il momento in cui la stagione si apre e si chiude qui dipende da un ${clima}, quello in cui ${meccanica}.`,
     });
   }
   if (f.acqua === "lago") {

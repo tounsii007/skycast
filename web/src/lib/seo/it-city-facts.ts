@@ -117,6 +117,17 @@ export interface ItCittaFatti {
    *  agli occhi: «a La Spezia» e «di L'Aquila» sono quello che scrive una vista tradotta a
    *  macchina. Assente = il nome non porta articolo, ed è il caso normale. */
   art?: "l'" | "la";
+  /** Il nome porta un articolo che NON si contrae, perché appartiene a un toponimo straniero.
+   *
+   *  La Thuile, in Valle d'Aosta, è francoprovenzale: si scrive «vacanze a La Thuile» e «il
+   *  comprensorio di La Thuile», mai «alla Thuile» né «della Thuile» — l'articolo fa corpo col
+   *  nome e la preposizione gli resta davanti. Lo stesso valdostano ne ha altri (La Salle, La
+   *  Magdeleine), per questo è un campo e non un'eccezione nel guardiano.
+   *
+   *  Distinto da `art`, che è il caso italiano: La Spezia e L'Aquila SI contraggono — «alla
+   *  Spezia», «all'Aquila» — e La Maddalena con loro, «della Maddalena». La differenza non si
+   *  vede dalla grafia, solo dalla lingua di origine del nome. */
+  artEstero?: true;
   /** La località sta SUL BORDO dell'acqua, e di quale — mare aperto o lago?
    *
    *  Non e un dettaglio: dal lato francese la temperatura dell'acqua risultava la PRIMA o la
@@ -131,6 +142,21 @@ export interface ItCittaFatti {
    *  questo Roma, Pisa e Prato non hanno `acqua`, pur essendo tutte e tre nella testa di
    *  chiunque «vicine al mare». */
   acqua?: "mare" | "lago";
+  /** La località è una STAZIONE SCIISTICA, cioè un posto in cui si va per la neve.
+   *
+   *  NON si deduce dal clima, e questa è la ragione per cui serve un campo a parte. Dal lato
+   *  francese: Chamonix fa cercare «hauteur de neige» e «température au sommet», mentre
+   *  Grenoble — stesso tipo climatico, montagna uguale — non mostra niente di simile.
+   *  L'innesco è il luogo di villeggiatura, non il clima. Misurato in Italia il 07.10.2026 sui
+   *  suggerimenti: «neve cortina» chiede oggi, CM e ALTEZZA; «bollettino neve ortisei» e
+   *  «altezza neve courmayeur» esistono come domande; e su Google Trends «meteo neve» vale 12,5
+   *  contro 8,5 di «neve oggi», 3,9 di «piste aperte», 2,5 di «bollettino neve» e 0,9 di
+   *  «altezza neve» — la formula del mercato è «meteo neve».
+   *
+   *  Riempito A MANO e solo dove si scia davvero: Merano e Bolzano sono in montagna e NON sono
+   *  stazioni sciistiche, Belluno nemmeno. Mettere il campo lì direbbe una cosa falsa su che
+   *  cosa ci si va a fare. */
+  sci?: true;
   /** La proposizione breve che nomina la regione, quando la forma di serie non va.
    *
    *  Di serie esce «si trova in Lombardia». Per un capoluogo di regione sarebbe una frase che
@@ -985,6 +1011,272 @@ export const IT_CITTA: Readonly<Record<string, ItCittaFatti>> = {
   // quartieri. E la ragione per cui quel confronto va rifatto a ogni lotto.
   "it/nardo": { regione: "Puglia", clima: "mediterraneo", vento: "lo scirocco",
     quadro: "nella piana salentina, a poca distanza dallo Ionio" },
+
+  // ── CHARGE 5: I LITORALI ───────────────────────────────────────
+  "it/alassio": { regione: "Liguria", clima: "mediterraneo", acqua: "mare",
+    quadro: "sulla baia sabbiosa riparata da capo Mele" },
+  "it/amalfi": { regione: "Campania", clima: "mediterraneo", acqua: "mare",
+    quadro: "in fondo alla gola che scende al mare, fra le pareti della costiera" },
+  "it/bordighera": { regione: "Liguria", clima: "mediterraneo", acqua: "mare",
+    quadro: "sul capo delle palme, all'estremo ponente della riviera" },
+  "it/bosa": { regione: "Sardegna", clima: "mediterraneo", acqua: "mare", vento: "il maestrale",
+    quadro: "sul Temo, l'unico fiume navigabile dell'isola" },
+  "it/capri": { regione: "Campania", clima: "mediterraneo", acqua: "mare",
+    quadro: "sull'isola calcarea che chiude il golfo a occidente" },
+  "it/castellammare-del-golfo": { regione: "Sicilia", clima: "mediterraneo", acqua: "mare", vento: "lo scirocco",
+    quadro: "sul golfo, fra il porto e le pareti del monte Inici" },
+  "it/castelsardo": { regione: "Sardegna", clima: "mediterraneo", acqua: "mare", vento: "il maestrale",
+    quadro: "sulla rocca trachitica che domina il golfo dell'Asinara" },
+  "it/castiglione-della-pescaia": { regione: "Toscana", clima: "mediterraneo", acqua: "mare", vento: "il libeccio",
+    quadro: "fra la pineta della Maremma e il porto canale" },
+  "it/cefalu": { regione: "Sicilia", clima: "mediterraneo", acqua: "mare",
+    quadro: "ai piedi della rocca, dove le Madonie toccano il Tirreno" },
+  "it/diano-marina": { regione: "Liguria", clima: "mediterraneo", acqua: "mare",
+    quadro: "nel golfo degli ulivi, sotto le colline di Diano" },
+  "it/finale-ligure": { regione: "Liguria", clima: "mediterraneo", acqua: "mare",
+    quadro: "fra le pareti calcaree dell'entroterra e la spiaggia di ponente" },
+  "it/follonica": { regione: "Toscana", clima: "mediterraneo", acqua: "mare", vento: "il libeccio",
+    quadro: "in fondo al golfo, davanti all'isola d'Elba" },
+  "it/forio": { regione: "Campania", clima: "mediterraneo", acqua: "mare",
+    quadro: "sul versante occidentale dell'isola d'Ischia, aperto al tramonto" },
+  "it/forte-dei-marmi": { regione: "Toscana", clima: "mediterraneo", acqua: "mare", vento: "il libeccio",
+    quadro: "sulla spiaggia della Versilia, con le Apuane alle spalle" },
+  "it/gallipoli": { regione: "Puglia", clima: "mediterraneo", acqua: "mare", vento: "lo scirocco",
+    quadro: "sull'isola che chiude il porto, sullo Ionio salentino" },
+  "it/giardini-naxos": { regione: "Sicilia", clima: "mediterraneo", acqua: "mare", vento: "lo scirocco",
+    quadro: "sulla baia sabbiosa ai piedi del monte Tauro" },
+  "it/grottammare": { regione: "Marche", clima: "temperato-sublitoraneo", acqua: "mare",
+    quadro: "fra il borgo alto e il lungomare delle palme" },
+  "it/ischia": { regione: "Campania", clima: "mediterraneo", acqua: "mare",
+    quadro: "sull'isola vulcanica dei Campi Flegrei, sotto l'Epomeo" },
+  "it/la-maddalena": { regione: "Sardegna", clima: "mediterraneo", acqua: "mare", art: "la", vento: "il maestrale",
+    quadro: "sull'isola maggiore dell'arcipelago, nelle Bocche" },
+  "it/lerici": { regione: "Liguria", clima: "mediterraneo", acqua: "mare", vento: "il libeccio",
+    quadro: "sulla sponda orientale del golfo dei Poeti" },
+  "it/levanto": { regione: "Liguria", clima: "mediterraneo", acqua: "mare", vento: "il libeccio",
+    quadro: "nella baia che apre la riviera delle Cinque Terre" },
+  "it/lipari": { regione: "Sicilia", clima: "mediterraneo", acqua: "mare", vento: "lo scirocco",
+    quadro: "sull'isola maggiore delle Eolie, fra i crateri spenti" },
+  "it/monterosso-al-mare": { regione: "Liguria", clima: "mediterraneo", acqua: "mare", vento: "il libeccio",
+    quadro: "sulla spiaggia più larga delle Cinque Terre, fra i terrazzamenti" },
+  "it/numana": { regione: "Marche", clima: "mediterraneo", acqua: "mare",
+    quadro: "sotto la parete meridionale del Conero" },
+  "it/orbetello": { regione: "Toscana", clima: "mediterraneo", acqua: "mare", vento: "il libeccio",
+    quadro: "sulla lingua di terra in mezzo alla laguna" },
+  "it/orosei": { regione: "Sardegna", clima: "mediterraneo", acqua: "mare", vento: "il maestrale",
+    quadro: "nella piana del Cedrino, dietro il litorale del golfo" },
+  "it/otranto": { regione: "Puglia", clima: "mediterraneo", acqua: "mare", vento: "lo scirocco",
+    quadro: "sul punto più orientale d'Italia, davanti al canale" },
+  "it/palau": { regione: "Sardegna", clima: "mediterraneo", acqua: "mare", vento: "il maestrale",
+    quadro: "davanti all'arcipelago della Maddalena" },
+  "it/peschici": { regione: "Puglia", clima: "mediterraneo", acqua: "mare",
+    quadro: "sul terrazzo garganico che domina la baia" },
+  "it/polignano-a-mare": { regione: "Puglia", clima: "mediterraneo", acqua: "mare",
+    quadro: "sulle falesie calcaree incise dalle lame" },
+  "it/porto-recanati": { regione: "Marche", clima: "temperato-sublitoraneo", acqua: "mare",
+    quadro: "sul litorale a sud della foce del Potenza" },
+  "it/portoferraio": { regione: "Toscana", clima: "mediterraneo", acqua: "mare", vento: "il libeccio",
+    quadro: "nella rada fortificata dell'isola d'Elba" },
+  "it/portofino": { regione: "Liguria", clima: "mediterraneo", acqua: "mare", vento: "il libeccio",
+    quadro: "nella cala riparata dal promontorio omonimo" },
+  "it/portovenere": { regione: "Liguria", clima: "mediterraneo", acqua: "mare", vento: "il libeccio",
+    quadro: "sulla punta che chiude il golfo davanti alla Palmaria" },
+  "it/positano": { regione: "Campania", clima: "mediterraneo", acqua: "mare",
+    quadro: "a gradoni su una parete che cade dritta nel mare" },
+  "it/procida": { regione: "Campania", clima: "mediterraneo", acqua: "mare",
+    quadro: "sull'isola bassa fra Ischia e i Campi Flegrei" },
+  "it/pula": { regione: "Sardegna", clima: "mediterraneo", acqua: "mare", vento: "il maestrale",
+    quadro: "sulla piana costiera davanti a Nora" },
+  "it/riomaggiore": { regione: "Liguria", clima: "mediterraneo", acqua: "mare", vento: "il libeccio",
+    quadro: "nel vallone che scende a picco sul mare" },
+  "it/san-teodoro": { regione: "Sardegna", clima: "mediterraneo", acqua: "mare", vento: "il maestrale",
+    quadro: "fra lo stagno e la spiaggia della Cinta" },
+  "it/san-vincenzo": { regione: "Toscana", clima: "mediterraneo", acqua: "mare", vento: "il libeccio",
+    quadro: "sulla costa degli Etruschi, davanti alla pineta" },
+  "it/san-vito-lo-capo": { regione: "Sicilia", clima: "mediterraneo", acqua: "mare", vento: "lo scirocco",
+    quadro: "sulla punta fra il monte Monaco e la riserva dello Zingaro" },
+  "it/santa-margherita-ligure": { regione: "Liguria", clima: "mediterraneo", acqua: "mare", vento: "il libeccio",
+    quadro: "nel golfo del Tigullio, al riparo del promontorio" },
+  "it/santa-teresa-gallura": { regione: "Sardegna", clima: "mediterraneo", acqua: "mare", vento: "il maestrale",
+    quadro: "sulla punta che guarda le Bocche di Bonifacio" },
+  "it/scilla": { regione: "Calabria", clima: "mediterraneo", acqua: "mare",
+    quadro: "sulla rocca che chiude lo Stretto a settentrione" },
+  "it/sestri-levante": { regione: "Liguria", clima: "mediterraneo", acqua: "mare", vento: "il libeccio",
+    quadro: "sull'istmo fra due baie, in fondo al Tigullio" },
+  "it/sirolo": { regione: "Marche", clima: "mediterraneo", acqua: "mare",
+    quadro: "sul terrazzo del Conero, sopra le spiagge di ghiaia" },
+  "it/sorrento": { regione: "Campania", clima: "mediterraneo", acqua: "mare",
+    quadro: "sul terrazzo di tufo che chiude il golfo a meridione" },
+  "it/stintino": { regione: "Sardegna", clima: "mediterraneo", acqua: "mare", vento: "il maestrale",
+    quadro: "sulla striscia fra il golfo dell'Asinara e il mare aperto" },
+  "it/tropea": { regione: "Calabria", clima: "mediterraneo", acqua: "mare", vento: "lo scirocco",
+    quadro: "sulla rupe a picco sopra la costa degli dei" },
+  "it/vernazza": { regione: "Liguria", clima: "mediterraneo", acqua: "mare", vento: "il libeccio",
+    quadro: "nel porticciolo incassato fra le vigne a terrazze" },
+  "it/vieste": { regione: "Puglia", clima: "mediterraneo", acqua: "mare", vento: "lo scirocco",
+    quadro: "sulla punta orientale del Gargano, fra due spiagge" },
+  "it/vietri-sul-mare": { regione: "Campania", clima: "mediterraneo", acqua: "mare",
+    quadro: "dove la costiera amalfitana comincia, sopra il golfo di Salerno" },
+  "it/villasimius": { regione: "Sardegna", clima: "mediterraneo", acqua: "mare", vento: "il maestrale",
+    quadro: "sulla punta sud-orientale, fra capo Carbonara e gli stagni" },
+
+  // ── CHARGE 5: LE STAZIONI SCIISTICHE ───────────────────────────────────────
+  "it/alagna-valsesia": { regione: "Piemonte", clima: "alpino", sci: true,
+    quadro: "in fondo alla Valsesia, sotto la parete sud del Rosa" },
+  "it/alleghe": { regione: "Veneto", clima: "alpino", acqua: "lago", sci: true,
+    quadro: "sulla sponda del lago, sotto il Civetta" },
+  "it/andalo": { regione: "Trentino-Alto Adige", clima: "alpino", sci: true,
+    quadro: "sulla sella fra la Paganella e il Brenta" },
+  "it/aprica": { regione: "Lombardia", clima: "alpino", sci: true,
+    quadro: "sul passo fra la Valtellina e la val Camonica" },
+  "it/bardonecchia": { regione: "Piemonte", clima: "alpino", sci: true, vento: "il foehn",
+    quadro: "in testa alla val di Susa, sotto i colli di confine" },
+  "it/bormio": { regione: "Lombardia", clima: "alpino", sci: true, vento: "il foehn",
+    quadro: "dove quattro valli dell'alta Valtellina si incontrano" },
+  "it/canazei": { regione: "Trentino-Alto Adige", clima: "alpino", sci: true, vento: "il foehn",
+    quadro: "in fondo alla val di Fassa, davanti al Sella" },
+  "it/cavalese": { regione: "Trentino-Alto Adige", clima: "alpino", sci: true,
+    quadro: "sul terrazzo della val di Fiemme, sotto il Cermis" },
+  "it/cortina-dampezzo": { regione: "Veneto", clima: "alpino", sci: true, vento: "il foehn",
+    quadro: "nella conca dolomitica chiusa da Tofane, Cristallo e Sorapiss" },
+  "it/corvara-in-badia": { regione: "Trentino-Alto Adige", clima: "alpino", sci: true, vento: "il foehn",
+    quadro: "in alta val Badia, sotto il Sassongher" },
+  "it/courmayeur": { regione: "Valle d'Aosta", clima: "alpino", sci: true, vento: "il foehn",
+    quadro: "ai piedi del versante italiano del Monte Bianco" },
+  "it/dobbiaco": { regione: "Trentino-Alto Adige", clima: "alpino", sci: true,
+    quadro: "in val Pusteria, all'imbocco della valle di Landro" },
+  "it/folgaria": { regione: "Trentino-Alto Adige", clima: "alpino", sci: true,
+    quadro: "sull'altopiano fra la valle dell'Adige e gli Altipiani" },
+  "it/gressoney-saint-jean": { regione: "Valle d'Aosta", clima: "alpino", sci: true,
+    quadro: "nella valle del Lys, sotto il versante sud del Rosa" },
+  "it/la-thuile": { regione: "Valle d'Aosta", clima: "alpino", sci: true, artEstero: true, vento: "il foehn",
+    quadro: "in fondo alla valle del Piccolo San Bernardo" },
+  "it/limone-piemonte": { regione: "Piemonte", clima: "alpino", sci: true,
+    quadro: "sull'ultimo versante delle Alpi Marittime prima del mare" },
+  "it/livigno": { regione: "Lombardia", clima: "alpino", sci: true,
+    quadro: "nell'alta valle chiusa oltre il passo, a milleottocento metri" },
+  "it/macugnaga": { regione: "Piemonte", clima: "alpino", sci: true,
+    quadro: "in fondo all'Anzasca, sotto la parete est del Rosa" },
+  "it/moena": { regione: "Trentino-Alto Adige", clima: "alpino", sci: true,
+    quadro: "dove la val di Fassa incontra la val di Fiemme" },
+  "it/ortisei": { regione: "Trentino-Alto Adige", clima: "alpino", sci: true, vento: "il foehn",
+    quadro: "in fondo alla val Gardena, sotto il Sassolungo" },
+  "it/pinzolo": { regione: "Trentino-Alto Adige", clima: "alpino", sci: true,
+    quadro: "in val Rendena, ai piedi del gruppo di Brenta" },
+  "it/san-candido": { regione: "Trentino-Alto Adige", clima: "alpino", sci: true,
+    quadro: "alla testata della val Pusteria, sul displuvio dei due mari" },
+  "it/sestriere": { regione: "Piemonte", clima: "alpino", sci: true, vento: "il foehn",
+    quadro: "sul colle fra la val Chisone e la val di Susa" },
+  "it/vipiteno": { regione: "Trentino-Alto Adige", clima: "alpino", sci: true, vento: "il foehn",
+    quadro: "in fondo alla valle dell'Isarco, sotto il Brennero" },
+  "it/castelrotto": { regione: "Trentino-Alto Adige", clima: "alpino", sci: true,
+    quadro: "sul terrazzo sotto lo Sciliar, davanti all'Alpe di Siusi" },
+
+  // ── CHARGE 5: I LAGHI ───────────────────────────────────────
+  "it/sirmione": { regione: "Lombardia", clima: "temperato-sublitoraneo", acqua: "lago", vento: "l'ora del Garda",
+    quadro: "sulla penisola che entra per quattro chilometri nel Garda" },
+  "it/salo": { regione: "Lombardia", clima: "temperato-sublitoraneo", acqua: "lago", vento: "l'ora del Garda",
+    quadro: "nel golfo più chiuso della sponda bresciana" },
+  "it/gardone-riviera": { regione: "Lombardia", clima: "temperato-sublitoraneo", acqua: "lago", vento: "l'ora del Garda",
+    quadro: "sulla riviera degli ulivi, fra il lago e il monte Lavino" },
+  "it/limone-sul-garda": { regione: "Lombardia", clima: "temperato-sublitoraneo", acqua: "lago", vento: "l'ora del Garda",
+    quadro: "sulla strettoia fra la parete rocciosa e l'acqua" },
+  "it/malcesine": { regione: "Veneto", clima: "temperato-sublitoraneo", acqua: "lago", vento: "l'ora del Garda",
+    quadro: "ai piedi del Baldo, sulla sponda veronese" },
+  "it/torri-del-benaco": { regione: "Veneto", clima: "temperato-sublitoraneo", acqua: "lago", vento: "l'ora del Garda",
+    quadro: "sul promontorio dove il lago e più profondo" },
+  "it/bardolino": { regione: "Veneto", clima: "temperato-sublitoraneo", acqua: "lago", vento: "l'ora del Garda",
+    quadro: "sulle colline moreniche della sponda orientale" },
+  "it/lazise": { regione: "Veneto", clima: "temperato-sublitoraneo", acqua: "lago", vento: "l'ora del Garda",
+    quadro: "dentro le mura scaligere sulla riva bassa" },
+  "it/peschiera-del-garda": { regione: "Veneto", clima: "temperato-sublitoraneo", acqua: "lago", vento: "l'ora del Garda",
+    quadro: "dove il Mincio esce dal lago, dentro la fortezza" },
+  "it/riva-del-garda": { regione: "Trentino-Alto Adige", clima: "temperato-sublitoraneo", acqua: "lago", vento: "l'ora del Garda",
+    quadro: "in fondo al lago, sotto le pareti del Rocchetta" },
+  "it/bellagio": { regione: "Lombardia", clima: "temperato-sublitoraneo", acqua: "lago", vento: "la breva",
+    quadro: "sulla punta che divide i due rami del Lario" },
+  "it/varenna": { regione: "Lombardia", clima: "temperato-sublitoraneo", acqua: "lago", vento: "la breva",
+    quadro: "sulla sponda orientale, a picco sotto il Grigne" },
+  "it/menaggio": { regione: "Lombardia", clima: "temperato-sublitoraneo", acqua: "lago", vento: "la breva",
+    quadro: "sulla sponda occidentale, davanti alla punta di Bellagio" },
+  "it/tremezzo": { regione: "Lombardia", clima: "temperato-sublitoraneo", acqua: "lago", vento: "la breva",
+    quadro: "sul tratto di sponda riparato detto Tremezzina" },
+  "it/stresa": { regione: "Piemonte", clima: "temperato-sublitoraneo", acqua: "lago",
+    quadro: "sul golfo Borromeo, davanti alle isole" },
+  "it/baveno": { regione: "Piemonte", clima: "temperato-sublitoraneo", acqua: "lago",
+    quadro: "sotto il granito del Mottarone, sul golfo" },
+  "it/cannobio": { regione: "Piemonte", clima: "temperato-sublitoraneo", acqua: "lago",
+    quadro: "all'estremita settentrionale del Verbano, alla foce del torrente" },
+  "it/luino": { regione: "Lombardia", clima: "temperato-sublitoraneo", acqua: "lago",
+    quadro: "sulla sponda lombarda del Verbano, al confine" },
+  "it/arona": { regione: "Piemonte", clima: "temperato-sublitoraneo", acqua: "lago",
+    quadro: "dove il Verbano si restringe verso il Ticino" },
+  "it/iseo": { regione: "Lombardia", clima: "temperato-sublitoraneo", acqua: "lago",
+    quadro: "sul lago omonimo, davanti a Monte Isola" },
+  "it/sarnico": { regione: "Lombardia", clima: "temperato-sublitoraneo", acqua: "lago",
+    quadro: "dove l'Oglio esce dal Sebino" },
+  "it/lovere": { regione: "Lombardia", clima: "temperato-sublitoraneo", acqua: "lago",
+    quadro: "all'estremita settentrionale del Sebino, fra le pareti" },
+  "it/orta-san-giulio": { regione: "Piemonte", clima: "temperato-sublitoraneo", acqua: "lago",
+    quadro: "sulla sponda del Cusio, davanti all'isola" },
+
+  // ── CHARGE 5: LE CITTA D'ARTE E I BORGHI ALTI ───────────────────────────────────────
+  "it/alberobello": { regione: "Puglia", clima: "mediterraneo",
+    quadro: "nella valle d'Itria, fra i trulli e la murgia" },
+  "it/anacapri": { regione: "Campania", clima: "mediterraneo",
+    quadro: "sul pianoro alto dell'isola, sotto il monte Solaro" },
+  "it/arzachena": { regione: "Sardegna", clima: "mediterraneo", vento: "il maestrale",
+    quadro: "nell'entroterra granitico dietro la costa Smeralda" },
+  "it/erice": { regione: "Sicilia", clima: "mediterraneo",
+    quadro: "sulla cima isolata che domina Trapani e le saline" },
+  "it/locorotondo": { regione: "Puglia", clima: "mediterraneo",
+    quadro: "sul colle rotondo che guarda la valle d'Itria" },
+  "it/noto": { regione: "Sicilia", clima: "mediterraneo", vento: "lo scirocco",
+    quadro: "sul versante ibleo che guarda la piana e il mare" },
+  "it/ravello": { regione: "Campania", clima: "mediterraneo",
+    quadro: "sul terrazzo alto sopra la costiera, fra i monti Lattari e il golfo" },
+  "it/scicli": { regione: "Sicilia", clima: "mediterraneo",
+    quadro: "dove tre cave degli Iblei si incontrano" },
+  "it/taormina": { regione: "Sicilia", clima: "mediterraneo", vento: "lo scirocco",
+    quadro: "sul terrazzo del monte Tauro, fra l'Etna e lo Ionio" },
+  "it/brunico": { regione: "Trentino-Alto Adige", clima: "alpino", vento: "il foehn",
+    quadro: "dove la Rienza raccoglie le valli della Pusteria" },
+  "it/assisi": { regione: "Umbria", clima: "temperato-sublitoraneo",
+    quadro: "sul fianco del Subasio, sopra la valle umbra" },
+  "it/orvieto": { regione: "Umbria", clima: "temperato-sublitoraneo",
+    quadro: "sulla rupe di tufo che domina la valle del Paglia" },
+  "it/gubbio": { regione: "Umbria", clima: "temperato-fresco",
+    quadro: "sul fianco del monte Ingino, davanti alla piana" },
+  "it/todi": { regione: "Umbria", clima: "temperato-sublitoraneo",
+    quadro: "sul colle fra il Tevere e il Naia" },
+  "it/spello": { regione: "Umbria", clima: "temperato-sublitoraneo",
+    quadro: "sulle pendici del Subasio, sopra la via Flaminia" },
+  "it/bevagna": { regione: "Umbria", clima: "temperato-sublitoraneo",
+    quadro: "nella valle umbra, lungo il corso del Clitunno" },
+  "it/montefalco": { regione: "Umbria", clima: "temperato-sublitoraneo",
+    quadro: "sul colle che domina da sopra la valle umbra" },
+  "it/norcia": { regione: "Umbria", clima: "temperato-fresco",
+    quadro: "nella piana di Santa Scolastica, sotto i Sibillini" },
+  "it/cascia": { regione: "Umbria", clima: "temperato-fresco",
+    quadro: "nella conca fra il Corno e i monti di Cascia" },
+  "it/spoleto": { regione: "Umbria", clima: "temperato-sublitoraneo",
+    quadro: "sul colle Sant'Elia, dove la valle umbra si chiude" },
+  "it/urbino": { regione: "Marche", clima: "temperato-sublitoraneo",
+    quadro: "sui due colli del Montefeltro, fra Metauro e Foglia" },
+  "it/recanati": { regione: "Marche", clima: "temperato-sublitoraneo",
+    quadro: "sul crinale che guarda dal Conero ai Sibillini" },
+  "it/loreto": { regione: "Marche", clima: "temperato-sublitoraneo",
+    quadro: "sul colle che domina la valle del Musone" },
+  "it/volterra": { regione: "Toscana", clima: "temperato-sublitoraneo",
+    quadro: "sull'altura fra la val di Cecina e le balze" },
+  "it/san-gimignano": { regione: "Toscana", clima: "temperato-sublitoraneo",
+    quadro: "sul crinale della val d'Elsa, fra le torri" },
+  "it/montepulciano": { regione: "Toscana", clima: "temperato-sublitoraneo",
+    quadro: "sul crinale fra la Valdichiana e la val d'Orcia" },
+  "it/pienza": { regione: "Toscana", clima: "temperato-sublitoraneo",
+    quadro: "sul poggio che guarda l'Amiata e la val d'Orcia" },
+  "it/cortona": { regione: "Toscana", clima: "temperato-sublitoraneo",
+    quadro: "sul fianco dell'Alta Sant'Egidio, sopra la Valdichiana" },
 };
 
 // ── I SETTANTADUE SLUG DELLA SITEMAP CHE QUESTO STRATO NON SERVE, E PERCHE ─────────────────
@@ -1026,7 +1318,14 @@ export const IT_CITTA: Readonly<Record<string, ItCittaFatti>> = {
 //   `stella`: quartiere di Napoli, non il comune savonese.
 //
 // LA PROVA DI CHIUSURA non e «tutti i lotti fatti», e questa sottrazione:
-//   chiavi 373 | slug della sitemap 445 | chiavi SENZA URL 0 | slug senza chiave 72
+//   slug della sitemap 445 | serviti 373 | slug senza chiave 72
+//
+// A questi si aggiungono ora 129 LOCALITA TURISTICHE che NON stanno nella sitemap e sono
+// comunque indicizzabili, perche primaryCityRobots applica l'esenzione del capoluogo
+// amministrativo (robots.ts) e `/weather` tiene percio il suo pavimento basso. Ognuna e
+// stata verificata sulla pagina VIVA: </html> presente, nessun noindex, canonical con lo
+// stesso slug. Per loro la sottrazione contro la sitemap non vale, ed e giusto cosi: la
+// sitemap non e l'insieme indicizzabile, ne e un sottoinsieme.
 // cioe esattamente i settantadue elencati qui sopra. Nessuna chiave morta, nessun luogo
 // dimenticato in silenzio.
 
@@ -1112,8 +1411,16 @@ export const CLIMA_MECCANICA_2: Readonly<Record<Clima, string>> = {
     "l'escursione fra il giorno e la notte è larga, le gelate tardive restano possibili e l'afa d'estate non se ne va col tramonto",
   "temperato-fresco":
     "la neve regge più a lungo che a poca distanza di qui e la primavera arriva con settimane di ritardo sulla pianura",
+  // «e quello», con la CONGIUNZIONE e non il verbo. Lo script che ha aggiunto gli accenti alla
+  // prima stesura di questo file ha trasformato questa `e` in `è` e ha rotto la frase: «il
+  // versante al sole è quello all'ombra vivono due giornate diverse» è uscito su ogni località
+  // alpina — Trento, Bolzano, Merano, Aosta, Belluno, Rovereto — dalla v1.38.51 in poi, e
+  // nessun guardiano l'ha visto. L'ha trovato la rilettura delle frasi disegnate.
+  //
+  // In italiano `e` e `è` sono due parole, e una sostituzione automatica non puo distinguerle:
+  // qui il soggetto è doppio («il versante al sole E quello all'ombra») e il verbo è «vivono».
   "alpino":
-    "il versante al sole è quello all'ombra vivono due giornate diverse, e la differenza si misura in gradi e non in sfumature",
+    "il versante al sole e quello all'ombra vivono due giornate diverse, e la differenza si misura in gradi e non in sfumature",
 };
 
 /** Il riferimento che un chiamante passa: quanto basta per decidere, nulla di più. */

@@ -56,6 +56,11 @@ const CHIAVI = Object.keys(IT_CITTA);
 const TUTTI: Array<[string, string]> = IT_CITY_VIEWS.flatMap((v) => [
   ...IT_CITY_GABARITI[v].base.map((t) => [v, t] as [string, string]),
   ...(IT_CITY_GABARITI[v].vento ?? []).map((t) => [v, t] as [string, string]),
+  // Il pool `sci` entra QUI, altrimenti le righe delle stazioni sciistiche si sottraggono a
+  // ogni regola di questo file — {quadro} obbligatorio, il nome nel primo periodo, la
+  // subordinante davanti a {meccanica}. Una vorlage che nessun guardiano legge è una vorlage
+  // senza regole.
+  ...(IT_CITY_GABARITI[v].sci ?? []).map((t) => [v, t] as [string, string]),
 ]);
 
 /** Il nome che la pagina scriverebbe: lo stesso cammino che fa lo strato. L'archivio porta
@@ -226,7 +231,10 @@ describe("it-city-facts: la tabella", () => {
       // deve essere un tratto permanente: «ai piedi del Vesuvio, dove la lava raggiunse il
       // porto» era vero e fuori posto sulla pagina della qualita dell'aria. Il controllo e
       // un'euristica sulle desinenze del passato remoto, non un'analisi — ed e bastata.
-      if (/\b\w+(?:arono|erono|irono|ettero|ennero)\b|\b(?:fu|furono|nacque|sorse|giunse|raggiunse|distrusse|seppellì)\b/.test(f.quadro)) {
+      // SOLO parole minuscole, perché «Brennero» finisce in -ennero e non è un verbo: la prima
+      // stesura di questa euristica bocciava Vipiteno per il nome del suo passo. Un guardiano che
+      // accusa il corpus di una desinenza che appartiene a un nome proprio.
+      if (/\b[a-zàèéìòù]+(?:arono|erono|irono|ettero|ennero)\b|\b(?:fu|furono|nacque|sorse|giunse|raggiunse|distrusse|seppellì)\b/.test(f.quadro)) {
         male.push(`${k}: quadro racconta un evento passato — «${f.quadro.slice(0, 50)}»`);
       }
     }
@@ -277,6 +285,17 @@ describe("it-city-facts: la tabella", () => {
       for (const m of [CLIMA_MECCANICA[c], CLIMA_MECCANICA_2[c]]) {
         expect(/^[a-zàèéìòù]/.test(m), `${c}: la meccanica comincia con la maiuscola`).toBe(true);
         expect(/[.!?]$/.test(m), `${c}: la meccanica finisce con un punto`).toBe(false);
+        // UN `è` SEGUITO DA UN VERBO PLURALE è il segno che una CONGIUNZIONE `e` ha preso un
+        // accento che non le spetta. È esattamente quello che è accaduto qui: «il versante al
+        // sole E quello all'ombra VIVONO due giornate diverse» — soggetto doppio, verbo plurale
+        // — è diventato «il versante al sole È quello all'ombra vivono», e la frase è uscita
+        // rotta su ogni località alpina dalla v1.38.51 alla v1.38.60. Nessun test la vedeva:
+        // il periodo si disegnava, le fughe si chiudevano, la tipografia era giusta.
+        //
+        // L'euristica è grossolana di proposito — un `è` e un plurale a meno di sessanta
+        // caratteri — perché il caso che deve impedire è grossolano.
+        const sospetto = /\bè\b.{0,60}?\b\w+(?:ano|ono|anno)\b/.exec(m);
+        expect(sospetto, `${c}: «è» seguito da un verbo plurale — una congiunzione accentata per sbaglio? «${m.slice(0, 90)}»`).toBeNull();
       }
     }
   });
@@ -355,7 +374,13 @@ describe("it-city-copy: le trappole di lingua", () => {
 
   it("non mette mai una preposizione davanti al nome", () => {
     // «a Roma» si scrive {aCitta}, non «a {laCitta}»: altrimenti esce «a La Spezia».
-    const PREP = /\b(a|ad|da|di|in|su|per|con|tra|fra|verso|sopra|sotto)\s\{(laCitta|laCittaL|city)\}/;
+    // SOLO le cinque che si contraggono con l'articolo — a, da, di, in, su. `sopra`, `sotto`,
+    // `tra`, `per`, `con` non si contraggono, quindi «sopra la Spezia» e «sopra Amalfi» sono
+    // corretti e {laCittaL} è proprio la forma che vogliono. La prima stesura elencava tutte le
+    // preposizioni e bocciava i due gabariti di montagna — lo stesso errore che questo file ha
+    // già fatto una volta con `con le`, e la stessa correzione: la regola segue la grammatica
+    // italiana, non l'elenco delle preposizioni.
+    const PREP = /\b(a|ad|da|di|in|su)\s\{(laCitta|laCittaL|city)\}/;
     const male = TUTTI.filter(([, t]) => PREP.test(t)).map(([v, t]) => `${v}: ${t.slice(0, 90)}`);
     expect(male).toEqual([]);
   });
@@ -397,6 +422,11 @@ describe("it-city-copy: le trappole di lingua", () => {
     for (const v of IT_CITY_VIEWS) {
       for (const t of IT_CITY_GABARITI[v].base) {
         if (t.includes("{vento}")) male.push(`${v}: {vento} nel pool base`);
+      }
+      for (const t of IT_CITY_GABARITI[v].sci ?? []) {
+        // Una stazione sciistica non ha per forza un vento con nome: {vento} nel pool `sci`
+        // uscirebbe come fuga aperta su quelle senza.
+        if (t.includes("{vento}")) male.push(`${v}: {vento} nel pool sci`);
       }
     }
     expect(male).toEqual([]);
@@ -498,10 +528,22 @@ describe("it-city-copy: il periodo disegnato", () => {
       if (NON_FUSA.test(s)) {
         male.push(`${k}/${v}: preposizione non fusa — ${estratto(s, NON_FUSA)}`);
       }
+      // «sopra di Amalfi», «sopra della Maddalena»: `sopra` non vuole `di` davanti a un nome di
+      // luogo. Usciva da un gabarito che scriveva `sopra {diCitta}`, e con un nome che porta
+      // l'articolo diventava «sopra della». Trovato rileggendo le frasi, non dal guardiano.
+      if (/\bsopra\s+(di\s+[A-ZÀ]|del|dell'|della|dei|delle|dello)\b/.test(s)) {
+        male.push(`${k}/${v}: «sopra» con una preposizione — ${estratto(s, /\bsopra\s+\S+/)}`);
+      }
       // «a Ancona» invece di «ad Ancona».
       if (/\ba\s+[AÀ]/.test(s)) male.push(`${k}/${v}: manca la d eufonica — ${estratto(s, /\ba\s+[AÀ]/)}`);
       // «a La Spezia», «di L'Aquila»: l'articolo del nome non si e fuso.
-      if (/\b(a|di|da|in|su)\s+(La|L')[A-ZÀ ]/.test(s)) male.push(`${k}/${v}: articolo del nome non fuso`);
+      // L'eccezione sta nei FATTI e non qui: un toponimo straniero porta il suo articolo senza
+      // contrarlo — «a La Thuile», «di La Thuile», mai «alla Thuile» — e la scheda lo dichiara
+      // con `artEstero`. Chi aggiunge un valdostano francoprovenzale deve dichiararlo, non
+      // allargare questa regex.
+      if (!IT_CITTA[`it/${k}`]?.artEstero && /\b(a|di|da|in|su)\s+(La|L')[A-ZÀ ]/.test(s)) {
+        male.push(`${k}/${v}: articolo del nome non fuso`);
+      }
       // Spazio prima della punteggiatura (e francese, non italiano).
       if (/\s[,.;:!?]/.test(s)) male.push(`${k}/${v}: spazio prima della punteggiatura`);
       // Doppio spazio.
@@ -637,7 +679,10 @@ describe("it-city-copy: le domande di «Altre domande»", () => {
   });
 
   it("da al lago una risposta PROPRIA e non quella del mare", () => {
-    const mare = itCityFaq("it", luogo("la-spezia")).find((f) => f.q.includes("del mare"));
+    // «meteo mare» e non «temperatura del mare»: misurato il 07.10.2026, 30,3 contro 2,3 di
+    // media annua su Google Trends Italia. La prima stesura di questo test cercava la formula
+    // piccola e si e accorta del cambio.
+    const mare = itCityFaq("it", luogo("la-spezia")).find((f) => f.q.includes("meteo mare"));
     const lago = itCityFaq("it", luogo("como")).find((f) => f.q.includes("del lago"));
     expect(mare).toBeDefined();
     expect(lago).toBeDefined();
@@ -727,7 +772,9 @@ describe("it-city-copy: il sorteggio non degenera", () => {
     // La soglia sta a 17 e non a 15: aggiungere località fa crescere le coppie, e il massimo
     // di una distribuzione binomiale sale lentamente con esse. A 17 il test resta verde sotto
     // la crescita normale e diventa rosso se la degenerazione torna, che dava 18.
-    const senzaVento = CHIAVI.map((k) => ({ slug: k.slice(3), f: IT_CITTA[k] })).filter((o) => !o.f.vento);
+    // Confrontare solo località con lo STESSO numero di gabariti: con `vento` o `sci` il pool
+    // cresce e due pool diversi non sono due estrazioni comparabili.
+    const senzaVento = CHIAVI.map((k) => ({ slug: k.slice(3), f: IT_CITTA[k] })).filter((o) => !o.f.vento && !o.f.sci);
     expect(senzaVento.length, "la sonda non ha trovato localita senza vento").toBeGreaterThan(50);
 
     const scelte = new Map<string, number[]>();
