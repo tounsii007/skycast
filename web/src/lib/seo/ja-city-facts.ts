@@ -55,8 +55,42 @@
 // liefert eine Seite, deren JSON-LD-Koordinate 88 km von der Tokioter Zeile entfernt liegt,
 // also den Ort in Gunma. Ein Schlüssel nach dem NAMEN kann die beiden nicht trennen, und eine
 // Vermutung wäre für den jeweils anderen falsch. Darum keine Zeile und ein Protokolleintrag.
-// Dasselbe gilt für `koto` (die Pool-Zeile liegt bei Kumamoto, 893 km von 江東区) und
-// `misato-saitama` (die Koordinatenprüfung wies 美里町 mit 73 km Abstand zurück).
+// Dasselbe gilt für `koto` (die Pool-Zeile liegt bei Kumamoto, 893 km von 江東区).
+//
+// ── NACHGETRAGEN AM 07.10.2026, UND ZWEI DAVON WIDERLEGEN DEN ABSATZ OBEN ──────────────────
+//
+// `ota` HAT JETZT EINE ZEILE. Die Vorsicht oben war richtig, die Frage ist nur beantwortet: die
+// AUSGELIEFERTE Seite /ja/weather/japan/ota stand auf 35,56126 / 139,71605, und das ist 大田区
+// (Q217234) auf 0,0 km — der Datensatz mit 748.081 Einwohnern, also der größte der 39, deren
+// Slug `ota` lautet. Nicht der Name hat entschieden, sondern die Seite. 太田市 in Gunma hat
+// seinen eigenen Slug und ist davon unberührt.
+//
+// `misato-saitama` EBENSO. Der Ortsspeicher nennt den Ort „Misato, Saitama“, und 1,8 km davon
+// liegt 三郷市 (Q853061). Der frühere Abstand von 73 km galt für 美里町 — also für eine andere
+// Gemeinde, nicht für diesen Slug.
+//
+// ── UND ZWEI, DIE DRAUSSEN BLEIBEN: `kashiwara` UND `kashihara` ────────────────────────────
+//
+// Hier steht Name gegen Ort, und zwar im Ortsspeicher selbst. Der Datensatz namens „Kashiwara“
+// liegt in der Region `nara` bei 34,450 / 135,767 mit 120.922 Einwohnern — das ist 橿原市
+// (Kashihara, Nara). Der Datensatz namens „Kashihara“ liegt in `osaka` bei 34,583 / 135,617 —
+// das ist 柏原市 (Kashiwara, Osaka); die ausgelieferte Seite bestätigt es mit 34,58333 /
+// 135,61667. Die beiden Namen sind gegeneinander vertauscht.
+//
+// Gefunden hat das die ENTFERNUNG, nicht der Name: beide waren die einzigen beiden Paare über
+// 15 km (19,1 und 18,1 km), wo der Median bei 1,3 km liegt, und beim Nachsehen lag die
+// nächstgelegene Gemeinde jeweils 1,2 bzw. 2,4 km entfernt und hieß anders. Ein japanischer
+// Name wäre hier entweder dem falschen lateinischen Namen oder dem falschen Ort zugeordnet —
+// beides bleibt ungetan, bis der Ortsspeicher stimmt.
+//
+// ── DIE CHARGEN UND IHR SIEB ───────────────────────────────────────────────────────────────
+//
+// Die erste Runde nahm die 200 größten Orte. Die Chargen nehmen die übrigen 846 japanischen
+// Stadtseiten aus der Sitemap und sieben die Stadtteile aus. Das Sieb ist der
+// 全国地方公共団体コード (Wikidata P429): jede Gemeinde hat einen, ein Stadtteil nicht —
+// 1.980 Entitäten weltweit tragen ihn, 1.978 davon in Japan. 601 der 846 sind ein
+// Gemeindesitz, 242 nicht (浅草, 秋葉原, 嵐山, 祇園 — und die eingemeindeten Altgemeinden
+// 武生, 与野, 徳山, 下館, 水沢, 黒磯, 今市, 松任).
 
 /** Die acht Landesteile plus Okinawa — die Einteilung, mit der die japanische Wetterbranche
  *  arbeitet (tenki.jp setzt 「近畿地方」 in den Brotkrumenpfad). */
@@ -307,6 +341,228 @@ export const JA_STAEDTE: Readonly<Record<string, JaStadtFakten>> = {
   "miyakojima": { pref: "沖縄県", chiho: "沖縄", full: "宮古島市" },
   "nikko": { pref: "栃木県", chiho: "関東", full: "日光市" },
   "takayama": { pref: "岐阜県", chiho: "中部", full: "高山市" },
+
+  // ══ CHARGE 1: 北海道・東北・関東 — 217 weitere Gemeinden ══════════════════════════════
+  // ── 北海道地方 (20) ──
+  "ebetsu": { pref: "北海道", chiho: "北海道", full: "江別市" },
+  "kitami": { pref: "北海道", chiho: "北海道", full: "北見市" },
+  "otaru": { pref: "北海道", chiho: "北海道", full: "小樽市" },
+  "chitose": { pref: "北海道", chiho: "北海道", full: "千歳市" },
+  "muroran": { pref: "北海道", chiho: "北海道", full: "室蘭市" },
+  "iwamizawa": { pref: "北海道", chiho: "北海道", full: "岩見沢市" },
+  "eniwa": { pref: "北海道", chiho: "北海道", full: "恵庭市" },
+  "ishikari": { pref: "北海道", chiho: "北海道", full: "石狩市" },
+  "kitahiroshima": { pref: "北海道", chiho: "北海道", full: "北広島市" },
+  "noboribetsu": { pref: "北海道", chiho: "北海道", full: "登別市" },
+  "otofuke": { pref: "北海道", chiho: "北海道", full: "音更町" },
+  "takikawa": { pref: "北海道", chiho: "北海道", full: "滝川市" },
+  "abashiri": { pref: "北海道", chiho: "北海道", full: "網走市" },
+  "wakkanai": { pref: "北海道", chiho: "北海道", full: "稚内市" },
+  "nayoro": { pref: "北海道", chiho: "北海道", full: "名寄市" },
+  "nemuro": { pref: "北海道", chiho: "北海道", full: "根室市" },
+  "nakashibetsu": { pref: "北海道", chiho: "北海道", full: "中標津町" },
+  "bibai": { pref: "北海道", chiho: "北海道", full: "美唄市" },
+  "rumoi": { pref: "北海道", chiho: "北海道", full: "留萌市" },
+  "fukagawa": { pref: "北海道", chiho: "北海道", full: "深川市" },
+  // ── 東北地方 (69) ──
+  "ishinomaki": { pref: "宮城県", chiho: "東北", full: "石巻市" },
+  "osaki": { pref: "宮城県", chiho: "東北", full: "大崎市" },
+  "natori-shi": { pref: "宮城県", chiho: "東北", full: "名取市" },
+  "tome": { pref: "宮城県", chiho: "東北", full: "登米市" },
+  "kurihara": { pref: "宮城県", chiho: "東北", full: "栗原市" },
+  "tagajo-shi": { pref: "宮城県", chiho: "東北", full: "多賀城市" },
+  "kesennuma": { pref: "宮城県", chiho: "東北", full: "気仙沼市" },
+  "shiogama": { pref: "宮城県", chiho: "東北", full: "塩竈市" },
+  "tomiya": { pref: "宮城県", chiho: "東北", full: "富谷市" },
+  "iwanuma": { pref: "宮城県", chiho: "東北", full: "岩沼市" },
+  "higashimatsushima": { pref: "宮城県", chiho: "東北", full: "東松島市" },
+  "rifu": { pref: "宮城県", chiho: "東北", full: "利府町" },
+  "watari": { pref: "宮城県", chiho: "東北", full: "亘理町" },
+  "shiroishi": { pref: "宮城県", chiho: "東北", full: "白石市" },
+  "kakuda": { pref: "宮城県", chiho: "東北", full: "角田市" },
+  "murata": { pref: "宮城県", chiho: "東北", full: "村田町" },
+  "tsuruoka": { pref: "山形県", chiho: "東北", full: "鶴岡市" },
+  "sakata": { pref: "山形県", chiho: "東北", full: "酒田市" },
+  "yonezawa": { pref: "山形県", chiho: "東北", full: "米沢市" },
+  "tendo": { pref: "山形県", chiho: "東北", full: "天童市" },
+  "higashine": { pref: "山形県", chiho: "東北", full: "東根市" },
+  "sagae": { pref: "山形県", chiho: "東北", full: "寒河江市" },
+  "shinjo": { pref: "山形県", chiho: "東北", full: "新庄市" },
+  "nanyo": { pref: "山形県", chiho: "東北", full: "南陽市" },
+  "kaminoyama": { pref: "山形県", chiho: "東北", full: "上山市" },
+  "nagai": { pref: "山形県", chiho: "東北", full: "長井市" },
+  "takahata": { pref: "山形県", chiho: "東北", full: "高畠町" },
+  "murayama": { pref: "山形県", chiho: "東北", full: "村山市" },
+  "oshu": { pref: "岩手県", chiho: "東北", full: "奥州市" },
+  "ichinoseki": { pref: "岩手県", chiho: "東北", full: "一関市" },
+  "hanamaki": { pref: "岩手県", chiho: "東北", full: "花巻市" },
+  "kitakami": { pref: "岩手県", chiho: "東北", full: "北上市" },
+  "takizawa": { pref: "岩手県", chiho: "東北", full: "滝沢市" },
+  "miyako": { pref: "岩手県", chiho: "東北", full: "宮古市" },
+  "ofunato": { pref: "岩手県", chiho: "東北", full: "大船渡市" },
+  "kamaishi": { pref: "岩手県", chiho: "東北", full: "釜石市" },
+  "kuji": { pref: "岩手県", chiho: "東北", full: "久慈市" },
+  "yahaba": { pref: "岩手県", chiho: "東北", full: "矢巾町" },
+  "tono": { pref: "岩手県", chiho: "東北", full: "遠野市" },
+  "ninohe": { pref: "岩手県", chiho: "東北", full: "二戸市" },
+  "hachimantai": { pref: "岩手県", chiho: "東北", full: "八幡平市" },
+  "aizu-wakamatsu": { pref: "福島県", chiho: "東北", full: "会津若松市" },
+  "sukagawa": { pref: "福島県", chiho: "東北", full: "須賀川市" },
+  "shirakawa": { pref: "福島県", chiho: "東北", full: "白河市" },
+  "date": { pref: "福島県", chiho: "東北", full: "伊達市" },
+  "minami-soma": { pref: "福島県", chiho: "東北", full: "南相馬市" },
+  "kitakata": { pref: "福島県", chiho: "東北", full: "喜多方市" },
+  "tamura": { pref: "福島県", chiho: "東北", full: "田村市" },
+  "soma": { pref: "福島県", chiho: "東北", full: "相馬市" },
+  "motomiya": { pref: "福島県", chiho: "東北", full: "本宮市" },
+  "namie": { pref: "福島県", chiho: "東北", full: "浪江町" },
+  "yokote": { pref: "秋田県", chiho: "東北", full: "横手市" },
+  "daisen": { pref: "秋田県", chiho: "東北", full: "大仙市" },
+  "yurihonjo": { pref: "秋田県", chiho: "東北", full: "由利本荘市" },
+  "odate": { pref: "秋田県", chiho: "東北", full: "大館市" },
+  "noshiro": { pref: "秋田県", chiho: "東北", full: "能代市" },
+  "yuzawa": { pref: "秋田県", chiho: "東北", full: "湯沢市" },
+  "katagami": { pref: "秋田県", chiho: "東北", full: "潟上市" },
+  "kita-akita": { pref: "秋田県", chiho: "東北", full: "北秋田市" },
+  "oga": { pref: "秋田県", chiho: "東北", full: "男鹿市" },
+  "semboku": { pref: "秋田県", chiho: "東北", full: "仙北市" },
+  "nikaho": { pref: "秋田県", chiho: "東北", full: "にかほ市" },
+  "towada": { pref: "青森県", chiho: "東北", full: "十和田市" },
+  "mutsu": { pref: "青森県", chiho: "東北", full: "むつ市" },
+  "goshogawara": { pref: "青森県", chiho: "東北", full: "五所川原市" },
+  "misawa": { pref: "青森県", chiho: "東北", full: "三沢市" },
+  "kuroishi": { pref: "青森県", chiho: "東北", full: "黒石市" },
+  "tsugaru": { pref: "青森県", chiho: "東北", full: "つがる市" },
+  "hirakawa": { pref: "青森県", chiho: "東北", full: "平川市" },
+  // ── 関東地方 (128) ──
+  "kisarazu": { pref: "千葉県", chiho: "関東", full: "木更津市" },
+  "narita": { pref: "千葉県", chiho: "関東", full: "成田市" },
+  "abiko": { pref: "千葉県", chiho: "関東", full: "我孫子市" },
+  "kamagaya": { pref: "千葉県", chiho: "関東", full: "鎌ケ谷市" },
+  "inzai": { pref: "千葉県", chiho: "関東", full: "印西市" },
+  "yotsukaido": { pref: "千葉県", chiho: "関東", full: "四街道市" },
+  "mobara": { pref: "千葉県", chiho: "関東", full: "茂原市" },
+  "kimitsu": { pref: "千葉県", chiho: "関東", full: "君津市" },
+  "katori-shi": { pref: "千葉県", chiho: "関東", full: "香取市" },
+  "yachimata": { pref: "千葉県", chiho: "関東", full: "八街市" },
+  "sodegaura": { pref: "千葉県", chiho: "関東", full: "袖ケ浦市" },
+  "asahi": { pref: "千葉県", chiho: "関東", full: "旭市" },
+  "shiroi": { pref: "千葉県", chiho: "関東", full: "白井市" },
+  "togane": { pref: "千葉県", chiho: "関東", full: "東金市" },
+  "choshi": { pref: "千葉県", chiho: "関東", full: "銚子市" },
+  "sanmu": { pref: "千葉県", chiho: "関東", full: "山武市" },
+  "oamishirasato": { pref: "千葉県", chiho: "関東", full: "大網白里市" },
+  "tateyama": { pref: "千葉県", chiho: "関東", full: "館山市" },
+  "futtsu": { pref: "千葉県", chiho: "関東", full: "富津市" },
+  "isumi": { pref: "千葉県", chiho: "関東", full: "いすみ市" },
+  "minamiboso": { pref: "千葉県", chiho: "関東", full: "南房総市" },
+  "sosa": { pref: "千葉県", chiho: "関東", full: "匝瑳市" },
+  "kamogawa": { pref: "千葉県", chiho: "関東", full: "鴨川市" },
+  "asaka": { pref: "埼玉県", chiho: "関東", full: "朝霞市" },
+  "misato-saitama": { pref: "埼玉県", chiho: "関東", full: "三郷市" },
+  "konosu": { pref: "埼玉県", chiho: "関東", full: "鴻巣市" },
+  "fujimino": { pref: "埼玉県", chiho: "関東", full: "ふじみ野市" },
+  "iwatsuki": { pref: "埼玉県", chiho: "関東", full: "岩槻区" },
+  "kazo": { pref: "埼玉県", chiho: "関東", full: "加須市" },
+  "sakado": { pref: "埼玉県", chiho: "関東", full: "坂戸市" },
+  "yashio": { pref: "埼玉県", chiho: "関東", full: "八潮市" },
+  "higashi-matsuyama": { pref: "埼玉県", chiho: "関東", full: "東松山市" },
+  "wako": { pref: "埼玉県", chiho: "関東", full: "和光市" },
+  "hanno": { pref: "埼玉県", chiho: "関東", full: "飯能市" },
+  "gyoda": { pref: "埼玉県", chiho: "関東", full: "行田市" },
+  "honjo": { pref: "埼玉県", chiho: "関東", full: "本庄市" },
+  "shiki": { pref: "埼玉県", chiho: "関東", full: "志木市" },
+  "warabi": { pref: "埼玉県", chiho: "関東", full: "蕨市" },
+  "okegawa": { pref: "埼玉県", chiho: "関東", full: "桶川市" },
+  "yoshikawa": { pref: "埼玉県", chiho: "関東", full: "吉川市" },
+  "tsurugashima": { pref: "埼玉県", chiho: "関東", full: "鶴ヶ島市" },
+  "chichibu": { pref: "埼玉県", chiho: "関東", full: "秩父市" },
+  "kitamoto": { pref: "埼玉県", chiho: "関東", full: "北本市" },
+  "hasuda": { pref: "埼玉県", chiho: "関東", full: "蓮田市" },
+  "hidaka": { pref: "埼玉県", chiho: "関東", full: "日高市" },
+  "hanyu": { pref: "埼玉県", chiho: "関東", full: "羽生市" },
+  "shiraoka": { pref: "埼玉県", chiho: "関東", full: "白岡市" },
+  "satte": { pref: "埼玉県", chiho: "関東", full: "幸手市" },
+  "sugito": { pref: "埼玉県", chiho: "関東", full: "杉戸町" },
+  "miyashiro": { pref: "埼玉県", chiho: "関東", full: "宮代町" },
+  "yorii": { pref: "埼玉県", chiho: "関東", full: "寄居町" },
+  "matsubushi": { pref: "埼玉県", chiho: "関東", full: "松伏町" },
+  "ogawamachi": { pref: "埼玉県", chiho: "関東", full: "小川町" },
+  "ota": { pref: "東京都", chiho: "関東", full: "大田区" },
+  "ome": { pref: "東京都", chiho: "関東", full: "青梅市" },
+  "kokubunji": { pref: "東京都", chiho: "関東", full: "国分寺市" },
+  "koganei": { pref: "東京都", chiho: "関東", full: "小金井市" },
+  "higashikurume": { pref: "東京都", chiho: "関東", full: "東久留米市" },
+  "akishima": { pref: "東京都", chiho: "関東", full: "昭島市" },
+  "inagi": { pref: "東京都", chiho: "関東", full: "稲城市" },
+  "komae": { pref: "東京都", chiho: "関東", full: "狛江市" },
+  "higashiyamato": { pref: "東京都", chiho: "関東", full: "東大和市" },
+  "akiruno": { pref: "東京都", chiho: "関東", full: "あきる野市" },
+  "kiyose": { pref: "東京都", chiho: "関東", full: "清瀬市" },
+  "kunitachi": { pref: "東京都", chiho: "関東", full: "国立市" },
+  "musashimurayama": { pref: "東京都", chiho: "関東", full: "武蔵村山市" },
+  "chiyoda": { pref: "東京都", chiho: "関東", full: "千代田区" },
+  "fussa": { pref: "東京都", chiho: "関東", full: "福生市" },
+  "hamura": { pref: "東京都", chiho: "関東", full: "羽村市" },
+  "nasushiobara": { pref: "栃木県", chiho: "関東", full: "那須塩原市" },
+  "sano": { pref: "栃木県", chiho: "関東", full: "佐野市" },
+  "kanuma": { pref: "栃木県", chiho: "関東", full: "鹿沼市" },
+  "mooka": { pref: "栃木県", chiho: "関東", full: "真岡市" },
+  "otawara": { pref: "栃木県", chiho: "関東", full: "大田原市" },
+  "shimotsuke": { pref: "栃木県", chiho: "関東", full: "下野市" },
+  "mibu": { pref: "栃木県", chiho: "関東", full: "壬生町" },
+  "yaita": { pref: "栃木県", chiho: "関東", full: "矢板市" },
+  "kaminokawa": { pref: "栃木県", chiho: "関東", full: "上三川町" },
+  "nogi": { pref: "栃木県", chiho: "関東", full: "野木町" },
+  "nasukarasuyama": { pref: "栃木県", chiho: "関東", full: "那須烏山市" },
+  "nasu": { pref: "栃木県", chiho: "関東", full: "那須町" },
+  "mashiko": { pref: "栃木県", chiho: "関東", full: "益子町" },
+  "ebina": { pref: "神奈川県", chiho: "関東", full: "海老名市" },
+  "zama": { pref: "神奈川県", chiho: "関東", full: "座間市" },
+  "isehara": { pref: "神奈川県", chiho: "関東", full: "伊勢原市" },
+  "ayase": { pref: "神奈川県", chiho: "関東", full: "綾瀬市" },
+  "zushi": { pref: "神奈川県", chiho: "関東", full: "逗子市" },
+  "miura": { pref: "神奈川県", chiho: "関東", full: "三浦市" },
+  "minamiashigara": { pref: "神奈川県", chiho: "関東", full: "南足柄市" },
+  "hayama": { pref: "神奈川県", chiho: "関東", full: "葉山町" },
+  "oiso": { pref: "神奈川県", chiho: "関東", full: "大磯町" },
+  "ninomiya": { pref: "神奈川県", chiho: "関東", full: "二宮町" },
+  "yugawara": { pref: "神奈川県", chiho: "関東", full: "湯河原町" },
+  "kiryu": { pref: "群馬県", chiho: "関東", full: "桐生市" },
+  "tatebayashi": { pref: "群馬県", chiho: "関東", full: "館林市" },
+  "shibukawa": { pref: "群馬県", chiho: "関東", full: "渋川市" },
+  "fujioka": { pref: "群馬県", chiho: "関東", full: "藤岡市" },
+  "annaka": { pref: "群馬県", chiho: "関東", full: "安中市" },
+  "midori": { pref: "群馬県", chiho: "関東", full: "みどり市" },
+  "tomioka": { pref: "群馬県", chiho: "関東", full: "富岡市" },
+  "numata": { pref: "群馬県", chiho: "関東", full: "沼田市" },
+  "tamamura": { pref: "群馬県", chiho: "関東", full: "玉村町" },
+  "koga": { pref: "茨城県", chiho: "関東", full: "古河市" },
+  "toride": { pref: "茨城県", chiho: "関東", full: "取手市" },
+  "chikusei": { pref: "茨城県", chiho: "関東", full: "筑西市" },
+  "kamisu": { pref: "茨城県", chiho: "関東", full: "神栖市" },
+  "ushiku": { pref: "茨城県", chiho: "関東", full: "牛久市" },
+  "ryugasaki": { pref: "茨城県", chiho: "関東", full: "龍ケ崎市" },
+  "kasama": { pref: "茨城県", chiho: "関東", full: "笠間市" },
+  "ishioka": { pref: "茨城県", chiho: "関東", full: "石岡市" },
+  "moriya": { pref: "茨城県", chiho: "関東", full: "守谷市" },
+  "kashima-shi": { pref: "茨城県", chiho: "関東", full: "鹿嶋市" },
+  "joso": { pref: "茨城県", chiho: "関東", full: "常総市" },
+  "bando": { pref: "茨城県", chiho: "関東", full: "坂東市" },
+  "tsukubamirai": { pref: "茨城県", chiho: "関東", full: "つくばみらい市" },
+  "yuki": { pref: "茨城県", chiho: "関東", full: "結城市" },
+  "omitama": { pref: "茨城県", chiho: "関東", full: "小美玉市" },
+  "ami": { pref: "茨城県", chiho: "関東", full: "阿見町" },
+  "hitachi-ota": { pref: "茨城県", chiho: "関東", full: "常陸太田市" },
+  "hokota": { pref: "茨城県", chiho: "関東", full: "鉾田市" },
+  "shimo-tsuma": { pref: "茨城県", chiho: "関東", full: "下妻市" },
+  "kitaibaraki": { pref: "茨城県", chiho: "関東", full: "北茨城市" },
+  "kasumigaura": { pref: "茨城県", chiho: "関東", full: "かすみがうら市" },
+  "inashiki": { pref: "茨城県", chiho: "関東", full: "稲敷市" },
+  "hitachiomiya": { pref: "茨城県", chiho: "関東", full: "常陸大宮市" },
+  "namegata": { pref: "茨城県", chiho: "関東", full: "行方市" },
+  "itako": { pref: "茨城県", chiho: "関東", full: "潮来市" },
+  "takahagi": { pref: "茨城県", chiho: "関東", full: "高萩市" },
 };
 
 /** Die Länder, die „Japan“ hier bedeutet. Eine Menge und nicht ein Vergleich, damit der
@@ -344,7 +600,7 @@ export function istSeiteJaJp(lang: string, countryCode?: string): boolean {
 /** Namen, die GLEICH KLINGEN wie ihre Präfektur, aber anders geschrieben werden.
  *
  *  Der Präfixtest unten vergleicht Schrift, nicht Lesung — und さいたま（埼玉県）ist derselbe
- *  Name in zwei Schriften: `"埼玉県".startsWith("さいたま")` ist falsch, obwohl beides „Saitama"
+ *  Name in zwei Schriften: `"埼玉県".startsWith("さいたま")` ist falsch, obwohl beides „Saitama“
  *  heißt. Gerendert ergab das 「埼玉県のさいたま」 und 「さいたま（埼玉県）」 auf allen Ansichten
  *  der zweitgrößten Stadt des Pools, also genau die Wiederholung, gegen die die Funktion
  *  gebaut ist. Gefunden hat es die zweite Gegenlesung, nicht der Autor.
@@ -353,20 +609,53 @@ export function istSeiteJaJp(lang: string, countryCode?: string): boolean {
  *  zu fangen, wäre teurer als der Fall. Kommt ein zweiter hinzu, steht er hier. */
 const PRAEF_GLEICHKLANG: ReadonlySet<string> = new Set(["さいたま"]);
 
+/** Der Name der Präfektur ohne ihr Verwaltungswort — 「茨城県」 → 「茨城」.
+ *
+ *  北海道 bleibt dabei 北海道: das 道 steht dort nicht hinter dem Namen, es IST der Name
+ *  (「北海」 allein ist nichts). Ein Abschneiden ergäbe einen Stamm, der in 北広島, 北斗 und
+ *  北見 steckt und die Klammer bei drei Städten grundlos leerte. */
+function praefStamm(pref: string): string {
+  return pref === "北海道" ? pref : pref.replace(/[県府都]$/u, "");
+}
+
 /** Trägt die Präfektur eine eigene Information, oder wiederholt sie nur den Stadtnamen?
  *
  *  「東京（東京都）」「大阪（大阪府）」「広島（広島県）」 sagen zweimal dasselbe, und bei 15 der
  *  47 Präfekturen heißt die Hauptstadt wie ihre Präfektur. Die Klammer bleibt dort leer, statt
- *  Breite für eine Wiederholung auszugeben. */
+ *  Breite für eine Wiederholung auszugeben.
+ *
+ *  ── UND DER PRÄFIXTEST WAR ZU ENG (07.10.2026) ───────────────────────────────────────────
+ *
+ *  `pref.startsWith(ja)` fängt nur den Fall, dass der Name AM ANFANG der Präfektur steht. Ein
+ *  Name, der die Präfektur ENTHÄLT, lief durch. Gemessen über alle 418 Orte sind das genau
+ *  fünf, und alle fünf lasen sich doppelt:
+ *
+ *      東広島（広島県）   東大阪（大阪府）   西東京（東京都）   北茨城（茨城県）   北秋田（秋田県）
+ *
+ *  Die ersten drei stehen seit der ersten Runde so in der Auslieferung; gefunden hat sie erst
+ *  die Gegenlesung der zweiten Charge. Geprüft wird jetzt gegen den Stamm OHNE 県/府/都, denn
+ *  der Name trägt das Verwaltungswort nie mit: 北茨城 enthält 茨城, nicht 茨城県.
+ *
+ *  Die Richtung ist bewusst nur diese eine. Ein Name, der im Präfekturnamen STECKT, ohne an
+ *  seinem Anfang zu stehen, ist etwas anderes — 「和歌山県」 enthält 「歌山」, aber keine Stadt
+ *  heißt so, und eine Prüfung in dieser Richtung würde eines Tages eine Klammer leeren, die
+ *  etwas sagt. */
 export function praefekturLohnt(ja: string, pref: string): boolean {
-  return !pref.startsWith(ja) && !PRAEF_GLEICHKLANG.has(ja);
+  // ENTHAELT, nicht GLEICH — und das ist am 07.10.2026 zweimal aufgefallen. Die Gegenlesung gab
+  // さいたま sein 市 (blankes さいたま liest ein Japaner als die PRAEFEKTUR 埼玉 in Kana) und
+  // machte aus 岩槻区 die Kette 「さいたま市岩槻区」, weil ein 行政区 nur als Teil seiner Stadt
+  // existiert. Beide Namen sind damit nicht mehr GLEICH 「さいたま」, enthalten es aber — und ein
+  // Gleichheitstest haette 「さいたま市（埼玉県）」 und 「さいたま市岩槻区（埼玉県）」 erzeugt.
+  for (const g of PRAEF_GLEICHKLANG) if (ja.includes(g)) return false;
+  if (pref.startsWith(ja)) return false;
+  return !ja.includes(praefStamm(pref));
 }
 
 /** Dasselbe für den LANDESTEIL — und derselbe Fehler, einen Schritt später gefunden.
  *
  *  `{chiho}` war überhaupt nicht gegatet, und 沖縄市 liegt im Landesteil 沖縄: 「沖縄地方の沖縄」
  *  stand damit auf sieben Ansichten. 北九州 im Landesteil 九州 ist der mildere Fall derselben
- *  Art („九州地方の北九州"), darum prüft die Funktion BEIDE Richtungen — der Name kann im
+ *  Art („九州地方の北九州“), darum prüft die Funktion BEIDE Richtungen — der Name kann im
  *  Landesteilnamen stecken oder ihn enthalten. */
 export function landesteilLohnt(ja: string, chiho: string): boolean {
   return !chiho.startsWith(ja) && !ja.startsWith(chiho);

@@ -869,7 +869,7 @@ const EXONYM_CC: Record<string, string> = {
 
 // ── DIE JAPANISCHEN STÄDTE BEKOMMEN IHREN JAPANISCHEN NAMEN (06.10.2026) ───────────────────
 //
-// `/ja/weather/japan/himeji` schrieb bis hierher „Himeji" — im Titel, in der H1, in der
+// `/ja/weather/japan/himeji` schrieb bis hierher „Himeji“ — im Titel, in der H1, in der
 // Beschreibung und in jedem Feld des JSON-LD, rund dreißig Mal auf einer Seite. Wer 「姫路 天気」
 // sucht, traf davon nichts. 163 der 200 japanischen Orte des Pools hatten kein Exonym; die
 // Begründung, die Quelle und die drei verworfenen Beschaffungswege stehen in
@@ -889,7 +889,7 @@ const EXONYM_CC: Record<string, string> = {
 // mit IN dort und wird über CC_EXONYMS bedient).
 //
 // Für die übrigen 33 Sprachen ändert sich NICHTS. Die Zeilen tragen nur `en` und `ja`, und
-// `localizedCity` löst `entry[locale] ?? entry.en ?? raw` auf — für `de` also weiter „Himeji".
+// `localizedCity` löst `entry[locale] ?? entry.en ?? raw` auf — für `de` also weiter „Himeji“.
 for (const [en, ja] of Object.entries(JA_CITY_NAMES)) {
   const entry = CITY_LOOKUP.get(en.toLowerCase());
   if (entry) {
@@ -932,6 +932,48 @@ for (const [en, ja] of Object.entries(JA_CITY_NAMES)) {
  *             and the page falls back to Latin.
  * NO `el`: Greek has no established form (el.wikipedia has no article, and Κοτσί is taken by
  * Cochin). An invented transcription looks like knowledge; the Latin name is worse but honest.
+ *
+ * ZWEI WEITERE, GEFUNDEN AM 07.10.2026 — und sie waren schlimmer als Kōchi. Der Satz oben sagt,
+ * Kōchi sei der einzige Fall im Korpus. Das stimmte für den Kreuzvergleich, der ihn fand
+ * (EXONYM_CC gegen den Ortsspeicher). Ein ANDERER Kreuzvergleich — die belegten japanischen
+ * Gemeinden der neuen Chargen gegen place-major-exonyms — liefert zwei Namen, bei denen nicht
+ * eine Lokalisierung FEHLTE, sondern die FALSCHE STADT auf der Seite stand:
+ *
+ *   Chita → die Tabelle führt Чита / チタ, also Tschita in Transbaikalien. Die Seite
+ *           /ja/weather/japan/chita liegt bei 35,00267 / 136,8642, und das ist 知多市 in Aichi
+ *           (0,7 km von Q495826). Sie zeigte 「チタ（日本）の天気」 — russisches
+ *           Katakana über einer japanischen Stadt.
+ *   Takeo → die Tabelle führt タケオ, also Takêo in Kambodscha. /ja/weather/japan/takeo liegt
+ *           bei 33,19009 / 130,02084, und das ist 武雄市 in Saga (2,7 km von Q877220). Sie
+ *           zeigte 「タケオ（日本）の天気」.
+ *
+ * Darum stehen sie HIER und nicht in place-ja-city-names: CITY_LOOKUP hält je Schreibweise genau
+ * eine Zeile, die Einhängung dort ist first-wins, und die fremde Zeile war zuerst da. Ein
+ * Eintrag in der Namenstabelle wäre eine Zeile gewesen, die aussieht, als wirkte sie, und nichts
+ * getan hätte — der Wächter „löst JEDEN Schlüssel auf“ hätte sie rot gemeldet.
+ *
+ * NUR `en` und `ja`. Für die übrigen Sprachen ist auch das eine Verbesserung: ohne eigenen Wert
+ * fällt `localizedCity` auf `en` zurück, also auf „Chita“ und „Takeo“ statt auf Чита
+ * beziehungsweise die kambodschanische Form. Ein lateinischer Name ist schwächer als ein
+ * lokalisierter, aber er benennt den richtigen Ort. Welche Form Russisch, Chinesisch oder
+ * Koreanisch für 知多 und 武雄 wirklich führen, liest diese Sitzung nicht, und eine erfundene
+ * Umschrift sieht aus wie Wissen.
+ *
+ * WAS HIER AUSDRÜCKLICH NICHT STEHT, UND WARUM — Ōta und Saitama. Bei beiden war am 07.10.2026
+ * ebenfalls der japanische Wert falsch: 大田 statt 大田区 und さいたま statt さいたま市. Bei einem
+ * Sonderbezirk ist 区 kein abtrennbares Verwaltungswort, sondern Teil des gebräuchlichen Namens
+ * (niemand sagt 「大田の天気」), und blankes さいたま liest ein japanischer Leser als die
+ * PRÄFEKTUR 埼玉 in Kana-Schrift — die Seite verspräche damit das Wetter eines ganzen
+ * Regierungsbezirks.
+ *
+ * Trotzdem gehören sie NICHT hierher, sondern in place-major-exonyms, wo nur der `ja`-Wert
+ * berichtigt wurde. Der Unterschied zu Chita und Takeo ist der entscheidende: dort benennt die
+ * ganze Zeile die falsche Stadt, also sind auch zh, ko, ru, uk, bg, ar, fa und el falsch, und
+ * ein Rückfall auf den lateinischen Namen ist für sie eine Verbesserung. Bei Ōta und Saitama ist
+ * die Zeile richtig und nur ihr japanischer Wert unvollständig — ein Eintrag hier mit bloß `en`
+ * und `ja` hätte zh 大田, ko 오타/사이타마 und sechs weitere Sprachen auf Latein zurückfallen
+ * lassen. Das wäre eine Verschlechterung gewesen, die niemandem aufgefallen wäre, weil sie
+ * genau die Sprachen trifft, die hier niemand liest.
  */
 const CC_EXONYMS = new Map<string, Names>();
 for (const [spellings, cc, names] of [
@@ -939,6 +981,8 @@ for (const [spellings, cc, names] of [
    { en: "Kochi", ja: "\u9ad8\u77e5", zh: "\u9ad8\u77e5", ko: "\uace0\uce58", ru: "\u041a\u043e\u0442\u0438",
      uk: "\u041a\u043e\u0442\u0456", bg: "\u041a\u043e\u0447\u0438", ar: "\u0643\u0648\u062a\u0634\u064a",
      fa: "\u06a9\u0648\u0686\u06cc" }],
+  [["Chita"], "JP", { en: "Chita", ja: "\u77e5\u591a" }],
+  [["Takeo"], "JP", { en: "Takeo", ja: "\u6b66\u96c4" }],
   // Τρίπολη Αρκαδίας. Not a different form — Greek calls the Libyan capital Τρίπολη too — but a
   // different ROW: the base table's Tripoli carries es/pt "Trípoli", so registerSpellings claimed
   // the key "trípoli" for the Libyan entry, and EXONYM_CC pins that entry to LY. The Arcadian

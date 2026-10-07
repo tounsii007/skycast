@@ -72,6 +72,7 @@
 // Fließtext-Absätze je Ansicht sind ein eigener Schritt und gehen durch die Gegenlesung in zwei
 // Toren, die das Haus für Sprachbefunde verlangt.
 import { stableHash } from "./stable-hash";
+import { titleWidth, TITLE_BODY_BUDGET } from "./title-clamp";
 import { localizedCity } from "@/lib/place-i18n";
 import {
   istSeiteJaJp,
@@ -104,7 +105,42 @@ import {
  *   • 「時間ごと」 FÄLLT WEG und 「明日」 nimmt seinen Platz. 125 Listen gegen 48, und der Platz
  *     war der des Begriffs mit der höchsten Nachfrage.
  *
- * Gekürzt wird hier nichts — der Aufrufer gibt das Ergebnis unverändert an `clampTitle`.
+ * ── UND DANN FIEL DIE PRÄFEKTUR, NICHT DIE LISTE (07.10.2026) ──────────────────────────────
+ *
+ * Der dritte Punkt oben war als Vorzug gedacht und wurde mit der nächsten Charge zum Mangel.
+ * Gemessen an `clampTitle` über alle 418 Orte: ZWEI Titel liegen über dem Budget, und beide
+ * tragen einen langen Kana-Namen —
+ *
+ *     つくばみらい（茨城県）の天気——今日・明日・2週間予報   51 Einheiten, Budget 49
+ *     かすみがうら（茨城県）の天気——今日・明日・2週間予報   51
+ *
+ * `clampTitle` schnitt am letzten noch passenden Trennzeichen und machte daraus
+ * 「つくばみらい（茨城県）の天気——今日・明日」. Weg war 「2週間」 — der Begriff mit 121 von 132
+ * Listen, also genau der, dessentwegen diese Vorlage überhaupt geschrieben wurde. Die Präfektur
+ * dagegen trägt bei DIESEN zwei Namen am wenigsten: つくばみらい und かすみがうら sind in Japan
+ * eindeutig, es gibt keinen zweiten Ort dieses Namens, von dem die Präfektur sie unterscheiden
+ * müsste.
+ *
+ * Also wird jetzt von lang nach kurz probiert und die erste Form genommen, die passt — dasselbe
+ * Muster wie in `capital-city-copy` (`forms.find(t => titleWidth(t) <= TITLE_BODY_BUDGET)`).
+ *
+ * UND WAS GENAU FÄLLT, IST DIE EIGENTLICHE ENTSCHEIDUNG. Es fällt 「今日」, nicht die Präfektur
+ * und nicht 「予報」. Drei Gründe, alle aus der Gegenlesung:
+ *
+ *   • DIE KLAMMER MUSS BLEIBEN. Die betroffenen Namen sind reines Hiragana, und die öffnende
+ *     Klammer ist dort die einzige Wortgrenze. 「かすみがうらの天気」 ist eine Kette von acht Kana
+ *     mit einem が in der Mitte, die man als 「かすみ・が・うらの」 zerlegen kann.
+ *   • 「予報」 MUSS AUCH BLEIBEN. Ohne es reiht 「今日・明日・2週間」 zwei Zeitpunkte und eine
+ *     Zeitspanne auf, und das dritte Glied steht ohne Substantiv da, das sagt, was man damit
+ *     sieht — es liest sich wie ein abgeschnittener Satz, was es ja auch war.
+ *   • 「今日」 IST DAS VERZICHTBARSTE GLIED. Im japanischen Suchmodell trägt 「明日」 das Gewicht
+ *     (125 von 132 Listen), und der Absatz unter dem Titel nennt 今日 ohnehin.
+ *
+ * Gemessen über alle 418 Orte greift Stufe 2 bei genau zwei (つくばみらい市, かすみがうら市) und
+ * Stufe 3 bei keinem. `clampTitle` hat danach nirgends mehr etwas zu tun.
+ *
+ * Gekürzt wird hier weiterhin nichts: der Aufrufer gibt das Ergebnis unverändert an
+ * `clampTitle`, und nach dieser Wahl hat `clampTitle` bei allen 418 Orten nichts mehr zu tun.
  *
  * ── WAS DAS TOR NICHT ANFASST ─────────────────────────────────────────────────────────────
  *
@@ -122,10 +158,16 @@ export function jaCityTitle(label: string, lang: string, place: JaStadtRef): str
   // Klammer, weil der Ort mehrdeutig ist, wird keine zweite angehängt: zwei Klammerpaare
   // hintereinander sind keine Information, sondern ein Satzzeichenfehler.
   const hatKlammer = label.includes("（") || label.includes("(");
-  const kopf = !hatKlammer && praefekturLohnt(label, f.pref)
-    ? `${label}（${f.pref}）の天気`
-    : `${label}の天気`;
-  return `${kopf}——今日・明日・2週間予報`;
+  const ohne = `${label}の天気——今日・明日・2週間予報`;
+  if (hatKlammer || !praefekturLohnt(label, f.pref)) return ohne;
+  // Von lang nach kurz, erste Form die passt. Die REIHENFOLGE ist die Entscheidung: fällt
+  // zuerst 「予報」 und erst danach die Präfektur. Siehe den Kopfkommentar.
+  const formen = [
+    `${label}（${f.pref}）の天気——今日・明日・2週間予報`,
+    `${label}（${f.pref}）の天気——明日・2週間予報`,
+    ohne,
+  ];
+  return formen.find((t) => titleWidth(t) <= TITLE_BODY_BUDGET) ?? ohne;
 }
 
 /** Die Ansichten, für die ein japanischer Absatz geschrieben ist.
@@ -167,7 +209,7 @@ export type JaCityView =
 export const JA_VORLAGEN: Readonly<Record<JaCityView, readonly [string, string, string]>> = {
   weather: [
     "{name}の天気は今日と明日の1時間ごとの推移から2週間先に続く日ごとの表までをひと続きに並べ、雨が降りそうな時間と気温の上がり下がり、風の強さをまとめて追えるようにしています。日の出と日の入りや昼の長さ・UV指数・US AQIも同じページで続けて確かめられます。",
-    "{name}{prefKlammer}で明日の天気を確かめるなら、まず48時間先までの1時間ごとの値を見て、それから2週間先まで続く日ごとの表に目を移すと、週末までの流れを無理なく追えます。数値はECMWF・ICON・GFS・GEMといった全球モデルをもとに{nameKurz}の座標に対して計算しています。",
+    "{name}{prefKlammer}で明日の天気を確かめるなら、まず48時間先までの1時間ごとの値を見て、それから2週間先まで続く日ごとの表に目を移すと、週末までの流れを無理なく追えます。数値はECMWF・ICON・GFS・GEMといった全球モデルをもとに、{nameKurz}の座標に対して計算しています。",
     "{prefIn}{name}の天気を2週間先まで日ごとに見渡せる表には、日付と空のようす・最低最高気温・降水確率・風速が一行ずつ並び、今日と明日については1時間ごとの動きも続けて読めます。予報がどれくらい確かかを示す指標も同じページの下に添えてあるので、見通しの幅まで一緒に読み取れます。",
   ],
   nowcast: [
@@ -196,9 +238,9 @@ export const JA_VORLAGEN: Readonly<Record<JaCityView, readonly [string, string, 
     "{chihoIn}{name}でベストシーズンを考えるときは、月ごとの平均気温と雨の量、それに日照時間を横に並べて見比べると、どの月が自分の旅の好みに合うのかが順に見えてきます。どの月の値もそのまま表に置いてあるので好みに合わせて自分の目で読み分けられます。",
   ],
   air: [
-    "{name}で大気汚染が気になる日は、US AQIの指数とPM2.5・PM10・オゾンという内訳の数値を同じ画面に並べて確かめられます。どの物質が指数を押し上げているのかが見えるので窓を開ける時間や外で体を動かす時間を選びやすくなります。",
-    "{prefIn}{name}の空気の状態を一つの指数で示すUS AQIと、大気汚染の原因になるPM2.5やオゾンの値を並べているので内訳まで追えます。PM10が高い日とオゾンが高い日では気をつけ方が変わるため成分ごとに分けて読めるようにしています。",
-    "{chihoIn}{name}の大気汚染をPM2.5の数字から確かめたい方に向けて、US AQIとオゾン・PM10の値まで一つの画面にまとめて並べています。指数だけを見て済ませるより高いときに何が効いているのかまで見ておくほうが対策の決め手になります。",
+    "{name}で大気汚染が気になる日は、US AQIの指数とPM2.5・PM10・オゾンという内訳の数値を同じ画面に並べてあるので、まとめて確かめられます。どの物質が指数を押し上げているのかが見えるので窓を開ける時間や外で体を動かす時間を選びやすくなります。",
+    "{prefIn}{name}の空気の状態を一つの指数で示すUS AQIと、大気汚染の中身になるPM2.5やオゾンの値を並べているので内訳まで追えます。PM10が高い日とオゾンが高い日では気をつけ方が変わるため成分ごとに分けて読めるようにしています。",
+    "{chihoIn}{name}の大気汚染をPM2.5の数字から確かめたい方に向けて、US AQIとオゾン・PM10の値まで一つの画面にまとめて並べています。指数だけで済ませず、数値が高い日に何が指数を押し上げているのかまで見ておくと対策を決めやすくなります。",
   ],
   uv: [
     "{name}の紫外線指数は朝から夕方までの時間ごとの変化として並べているので、一日のどこで強まりどこで落ち着くのかがそのまま読み取れます。日かげを選ぶ時間や日焼け止めを塗り直すタイミングをその日の形に合わせて決められるようになります。",
@@ -216,7 +258,7 @@ export const JA_VORLAGEN: Readonly<Record<JaCityView, readonly [string, string, 
     "{chihoIn}{name}で野外の火を扱う予定がある日に見ておきたいのは、乾燥注意報という気象庁の発表と、地面がどこまで乾いているかという二つの目安です。空気の乾きとは別に地面の乾きも並べているので同じ日の数字から二つの乾きを読み分けられるようになります。",
   ],
   climate: [
-    "{name}の平年値は、長い年数ぶんの月ごとの気温平均と降水量を表とグラフの両方に並べているので、一年の気温と雨の移り方がひと目で見渡せます。旅行の時期を決めるときや引っ越し先の一年を知りたいときの下敷きになり月ごとの数値はそのまま残してあります。",
+    "{name}の平年値は、長い年数ぶんの月ごとの気温平均と降水量を表とグラフの両方に並べているので、一年の気温と雨の移り方がひと目で見渡せます。旅行の時期を決めるときや引っ越し先の一年を知りたいときの下敷きになります。",
     "{prefIn}{name}の平年値を月ごとに読み進めると、気温がどの月で折り返し、降水量がどの季節に寄っているのかが数字の形としてそのまま見えてきます。ここにあるのはある一年の実測ではなく長い年数をならした平均なので年ごとの当たり外れとは別の見方になります。",
     "{chihoIn}{name}について、長年ぶんの月ごとの平均を並べた平年値を表とグラフで見渡せる形にまとめたので、一年の寒暖と雨の配分がはっきりつかめます。どの月が暖かくどの月に雨が集まるのかを先に知っておくと旅の計画も引っ越しの支度も進めやすくなります。",
   ],
@@ -267,7 +309,7 @@ export const JA_VORLAGEN: Readonly<Record<JaCityView, readonly [string, string, 
 //     京都府の京都の紫外線指数は…      広島県の広島の熱中症の危険度は…
 //
 // Lauf A hat deshalb mitten in der Arbeit auf die Apposition 「{name}（{pref}）」 umgestellt
-// (mit der Begründung, das Erste sage „kein Japaner"), Lauf B hat dieselben Renderings als
+// (mit der Begründung, das Erste sage „kein Japaner“), Lauf B hat dieselben Renderings als
 // tautologisch gemeldet, Lauf C hat die Form beibehalten. Zwölf Vorlagen waren betroffen,
 // gemessen über die Faktentabelle: genau die erste Vorlage jeder Ansicht aus den Läufen B und C.
 //
@@ -282,7 +324,7 @@ export const JA_VORLAGEN: Readonly<Record<JaCityView, readonly [string, string, 
 // 「{name}{prefKlammer}で」 ergibt 「姫路（兵庫県）で」 und 「東京で」. Beide Formen bleiben in
 // beiden Fällen ein vollständiger Satz, weil die Präfektur in jeder Vorlage eine UMSTANDSANGABE
 // ist und nie ein Satzglied, auf das sich später etwas bezieht. Das ist dieselbe Regel, die
-// `de-city-copy` als „kein Rückverweis auf den INHALT des Ortssatzes" führt, und sie ist der
+// `de-city-copy` als „kein Rückverweis auf den INHALT des Ortssatzes“ führt, und sie ist der
 // Grund, warum das Weglassen hier überhaupt gefahrlos ist.
 //
 // Welche von 47 Präfekturen ihren Namen mit der Stadt teilt, entscheidet `praefekturLohnt` —
@@ -340,7 +382,15 @@ function fuellen(vorlage: string, name: string, f: JaStadtFakten): string {
     .replace(/\{pref\}/g, f.pref)
     // {chihoIn} VOR {chiho}: der laengere Platzhalter traegt den kuerzeren in sich,
     // dieselbe Falle wie {prefIn} vor {pref}.
-    .replace(/\{chihoIn\}/g, landesteilLohnt(name, f.chiho) ? `${f.chiho}地方の` : "")
+    //
+    // 北海道 OHNE 地方. 「北海道地方」 ist beim Wetterdienst der richtige Begriff, im Text eines
+    // Besuchers klingt er behoerdlich — beide Gegenlesungen haben es unabhaengig gemeldet, und
+    // beim zweiten Mal mit dem Hinweis, dass es inzwischen drei Ansichten betrifft. 「北海道の
+    // 江別について」 ist der natuerliche Ausdruck. Die acht uebrigen Landesteile behalten ihr
+    // 地方: 「関東の江別」 waere umgekehrt zu knapp, dort IST 地方 der uebliche Ausdruck.
+    .replace(/\{chihoIn\}/g, landesteilLohnt(name, f.chiho)
+      ? (f.chiho === "北海道" ? "北海道の" : `${f.chiho}地方の`)
+      : "")
     .replace(/\{chiho\}/g, f.chiho)
     .replace(/\{full\}/g, f.full)
     // {nameKurz} ist die ZWEITE Nennung im selben Absatz: der blanke Name ohne einen
@@ -369,7 +419,7 @@ export function jaCityCopy(view: JaCityView, lang: string, place: JaStadtRef): s
   if (!pool) return undefined;
   const vorlage = pool[mische(place.slug!.toLowerCase(), view) % pool.length];
   // Der Name kommt LOKALISIERT in den Absatz und nie roh. Der Ortsspeicher führt die
-  // kanonische, LATEINISCHE Schreibweise („Himeji"), und ungefiltert stünde mitten im
+  // kanonische, LATEINISCHE Schreibweise („Himeji“), und ungefiltert stünde mitten im
   // japanischen Satz 「Himejiの大気汚染は」 — also genau der Mangel, den diese Kampagne behebt.
   return fuellen(vorlage, localizedCity(place.name, "ja", place.countryCode), f);
 }
@@ -377,7 +427,7 @@ export function jaCityCopy(view: JaCityView, lang: string, place: JaStadtRef): s
 /**
  * Umsetzung der Ansichtsnamen, die `city-vertical-context` benutzt, in die hiesigen.
  *
- * Die beiden Tabellen sind fast deckungsgleich, und genau das „fast" ist der Grund für diese
+ * Die beiden Tabellen sind fast deckungsgleich, und genau das „fast“ ist der Grund für diese
  * Zeile: dort heißt die Regenradarseite `rain`, hier `nowcast`. Ohne die Umsetzung bliebe
  * ausgerechnet die Ansicht mit der höchsten gemessenen japanischen Nachfrage ohne Lead —
  * 「雨雲レーダー」 stand in 114 von 132 Autovervollständigungslisten, 45 Mal auf Platz 1.

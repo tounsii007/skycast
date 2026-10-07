@@ -5,7 +5,9 @@ import { jaCityCopy, jaCityTitle, jaVerticalLead, JA_VORLAGEN, type JaCityView }
   from "./ja-city-copy";
 import { isPollenCoverage, isPollenRegion } from "@/lib/pollen-region";
 import { JA_STAEDTE, istSeiteJaJp, jaStadtFakten, praefekturLohnt } from "./ja-city-facts";
-import { clampTitle, titleWidth, TITLE_BUDGET, TITLE_SUFFIX_WIDTH } from "./title-clamp";
+import {
+  clampTitle, titleWidth, TITLE_BUDGET, TITLE_SUFFIX_WIDTH, TITLE_BODY_BUDGET,
+} from "./title-clamp";
 import { composeMetaDesc } from "./meta-description";
 import { localizedCity } from "@/lib/place-i18n";
 import { JA_CITY_NAMES } from "@/lib/place-ja-city-names";
@@ -19,22 +21,32 @@ const jp = (slug: string) => ({ countryCode: "JP", slug, name: slug });
 //
 // Die erste Fassung dieses Tests leitete ihn aus den FAKTEN ab: `f.full.replace(/[市区町村都]$/)`.
 // Das streicht auch das 区 — aus 港区 wurde 港, aus 中央区 中央, aus 北区 北. 「港の風速は」 heisst
-// „die Windgeschwindigkeit des HAFENS", 「北の空で」 „am Nordhimmel". Gemessen wurde damit ein
+// „die Windgeschwindigkeit des HAFENS“, 「北の空で」 „am Nordhimmel“. Gemessen wurde damit ein
 // Ort, den die Laufzeit nie erzeugt: dort kommt der englische Name des Ortsspeichers herein
-// („Minato"), und `localizedCity` macht daraus 港区.
+// („Minato“), und `localizedCity` macht daraus 港区.
 //
 // Gefunden hat das ein Muttersprachler beim Gegenlesen, nicht der Autor — und es hat ALLE
 // Laengen- und Snippet-Messungen dieses Tests fuer die 23 Tokioter Bezirke verfaelscht.
-// Dieselbe Falle wie „der Schluesseltest baut seinen eigenen Ort".
+// Dieselbe Falle wie „der Schluesseltest baut seinen eigenen Ort“.
 const EN_VON_SLUG = new Map<string, string>();
 for (const en of Object.keys(JA_CITY_NAMES)) EN_VON_SLUG.set(slugify(en), en);
 
+// WO DER SLUG NICHT DIE ENGLISCHE SCHREIBWEISE IST. Der Rueckfall unten nimmt den Slug als
+// englischen Namen, und fuer die rund dreissig Orte, deren japanischer Name aus einer aelteren
+// Exonymtabelle kommt statt aus JA_CITY_NAMES, traegt das auch — `CITY_LOOKUP` schlaegt
+// kleingeschrieben nach. NICHT aber, wenn die Schreibweise einen Makron hat: „Ōta“ wird zu
+// „ōta“, und der Slug heisst `ota`. Dann faellt `localizedCity` auf die Eingabe zurueck, und der
+// Test misst den Slug statt des Ortes.
+//
+// Gefunden hat das der Waechter „jeder Faktenslug traegt einen japanischen Anzeigenamen“ selbst,
+// beim Dazukommen von `ota` — er ist also auch der Finder fuer jeden weiteren solchen Fall und
+// braucht keine eigene Pflegeliste.
+const EN_MIT_MAKRON: Readonly<Record<string, string>> = { ota: "Ōta" };
+
 /** Der Anzeigename eines Slugs, auf demselben Weg wie in `jaCityCopy`: ueber `localizedCity`
- *  mit dem englischen Namen. Fuer die rund dreissig Orte, deren japanischer Name aus einer
- *  aelteren Exonymtabelle kommt, ist der Slug selbst die englische Schreibweise — `CITY_LOOKUP`
- *  schlaegt kleingeschrieben nach, also traegt das. */
+ *  mit dem englischen Namen. */
 function anzeigeName(slug: string): string {
-  return localizedCity(EN_VON_SLUG.get(slug) ?? slug, "ja", "JP");
+  return localizedCity(EN_VON_SLUG.get(slug) ?? EN_MIT_MAKRON[slug] ?? slug, "ja", "JP");
 }
 
 describe("das Tor — Sprache UND Land, nie nur eines", () => {
@@ -69,8 +81,87 @@ describe("das Tor — Sprache UND Land, nie nur eines", () => {
     // Faellt eine der vier Bedingungen, rendert die Seite wie vorher. Das ist die Obergrenze
     // des Risikos dieser Datei: schlimmstenfalls fehlt der eigene Titel, nie steht ein falscher.
     expect(jaCityTitle("どこか", "ja", jp("nirgendwo-das-es-nicht-gibt"))).toBeUndefined();
-    // `ota` ist absichtlich NICHT in der Tabelle — zwei Ōta mit verschiedenen Kanji.
-    expect(jaCityTitle("大田", "ja", jp("ota"))).toBeUndefined();
+  });
+
+  it("KEIN Titel verliert 2週間 an clampTitle — die Praefektur weicht zuerst", () => {
+    // Der Befund, der diese Pruefung erzwang: 「つくばみらい（茨城県）の天気——今日・明日・2週間予報」
+    // ist 51 Einheiten breit, das Budget sind 49, und `clampTitle` schnitt am letzten noch
+    // passenden Trennzeichen — weg war 「2週間」, der Begriff mit 121 von 132 Listen. Zwei der
+    // 418 Titel waren betroffen, und die Vorlage hatte diesen Schnitt sogar ABSICHTLICH so
+    // gelegt (siehe den dritten Punkt im Kopfkommentar von ja-city-copy): bei einem langen
+    // Namen sollte die Fensterliste fallen und nicht der Name. Die Keyword-Messung sagt das
+    // Gegenteil, also weicht jetzt die Praefektur.
+    //
+    // Geprueft wird beides, damit die Regel nicht in eine Richtung verrutscht:
+    //   (a) jeder Titel passt OHNE Kuerzung ins Budget
+    //   (b) jeder Titel traegt 2週間 — vor UND nach clampTitle
+    const zuBreit: string[] = [];
+    const ohneFenster: string[] = [];
+    for (const slug of Object.keys(JA_STAEDTE)) {
+      const name = anzeigeName(slug);
+      const t = jaCityTitle(name, "ja", { countryCode: "JP", slug, name });
+      if (!t) continue;
+      if (titleWidth(t) > TITLE_BODY_BUDGET) zuBreit.push(`${slug}: ${titleWidth(t)} — ${t}`);
+      if (!clampTitle(t).includes("2週間")) ohneFenster.push(`${slug}: ${clampTitle(t)}`);
+    }
+    expect(zuBreit, `ueber dem Budget: ${JSON.stringify(zuBreit)}`).toEqual([]);
+    expect(ohneFenster, `2週間 weggeschnitten: ${JSON.stringify(ohneFenster)}`).toEqual([]);
+  });
+
+  it("bei den zwei breiten Kana-Namen faellt 今日 — nicht die Praefektur, nicht 予報", () => {
+    // Die Reihenfolge der Stufen ist die Entscheidung, und ein Dreher darin waere still: der
+    // Titel blieb gueltig und verlore nur die Klammer, die dem Kana-Namen seine Wortgrenze gibt.
+    // Darum steht hier beides fest — was die zwei Faelle behalten und was sie abgeben.
+    for (const slug of ["tsukubamirai", "kasumigaura"]) {
+      const name = anzeigeName(slug);
+      const t = jaCityTitle(name, "ja", { countryCode: "JP", slug, name })!;
+      expect(t, slug).toContain("（茨城県）");
+      expect(t, `${slug} muesste 2週間予報 behalten haben`).toContain("2週間予報");
+      expect(t, `${slug} muesste 今日 abgegeben haben`).not.toContain("今日");
+    }
+    // Und ein kurzer Name gibt NICHTS ab.
+    const himeji = jaCityTitle(anzeigeName("himeji"), "ja", jp("himeji"))!;
+    expect(himeji).toContain("（兵庫県）");
+    expect(himeji).toContain("2週間予報");
+  });
+
+  it("die Praefektur faellt, wenn der Name sie schon ENTHAELT", () => {
+    // 東広島（広島県）, 東大阪（大阪府）, 西東京（東京都）, 北秋田（秋田県）, 北茨城（茨城県）.
+    // Die ersten drei stehen seit der ersten Runde so in der Auslieferung — `pref.startsWith(ja)`
+    // fing nur den Namen AM ANFANG der Praefektur. Gemessen sind es genau diese fuenf von 418.
+    for (const [slug, pref] of [["higashihiroshima", "広島県"], ["higashiosaka", "大阪府"],
+      ["nishi-tokyo-shi", "東京都"], ["kita-akita", "秋田県"], ["kitaibaraki", "茨城県"]] as const) {
+      const name = anzeigeName(slug);
+      const t = jaCityTitle(name, "ja", { countryCode: "JP", slug, name })!;
+      expect(t, `${slug} = ${name}`).not.toContain(`（${pref}）`);
+    }
+    // Die Gegenrichtung: ein Name, der eine ALTE Provinz seiner Praefektur traegt, behaelt die
+    // Klammer — 常陸 ist nicht 茨城, und die Gegenlesung hat 常陸太田（茨城県）ausdruecklich als
+    // unauffaellig bestaetigt. Eine Regel, die hier auch zuschlaegt, ist zu scharf.
+    const hitachiota = jaCityTitle(anzeigeName("hitachi-ota"), "ja", jp("hitachi-ota"))!;
+    expect(hitachiota).toContain("（茨城県）");
+  });
+
+  it("`ota` ist jetzt belegt — 大田区 in Tokio, am ausgelieferten Ort gemessen", () => {
+    // Hier stand bis zum 07.10.2026 eine Erwartung auf `undefined`: `ota` blieb ohne Zeile, weil
+    // es zwei Ōta mit verschiedenen Kanji gibt (大田区 in Tokio, 太田市 in Gunma) und ungeklärt
+    // war, welchen die Seite bedient. Die Vorsicht war richtig; die Frage ist jetzt beantwortet.
+    //
+    // Der Ortsspeicher führt 39 Datensätze, deren Slug `ota` lautet. Die AUSGELIEFERTE Seite
+    // /ja/weather/japan/ota stand am 07.10.2026 auf 35,56126 / 139,71605 — das ist 大田区
+    // (Wikidata Q217234), Abstand 0,0 km; der Datensatz mit 748.081 Einwohnern, also der
+    // größte, was zu der gemessenen Regel passt, dass ein mehrdeutiger Slug die größte Stadt
+    // bedient. 太田市 in Gunma hat seinen eigenen Slug.
+    //
+    // Der NAME kommt nicht aus place-ja-city-names, sondern aus place-major-exonyms, wo
+    // 「Ōta → 大田」 schon stand; die Zeile dort bleibt die einzige. Was fehlte, war die
+    // Faktenzeile — und damit der Titel 「大田（東京都）の天気——今日・明日・2週間予報」 statt des
+    // gemeinsamen 「今日・時間ごと・16日間予報」, und die Absätze aller 18 Ansichten.
+    const titel = jaCityTitle("大田", "ja", jp("ota"));
+    expect(titel).toBeDefined();
+    expect(titel).toContain("東京都");
+    expect(titel).toContain("2週間");
+    expect(titel).not.toContain("16日間");
   });
 });
 
@@ -479,7 +570,7 @@ describe("das Snippet schneidet nicht mitten in den Satz", () => {
   //
   // Das japanische Ideographenkomma gilt dem Deckel also als STARKE Grenze, genau wie ein
   // Punkt. Der Schnitt kann damit mitten im zweiten Satz an einem Komma fallen, und `TRAILING`
-  // haengt kein Auslassungszeichen an — es folgt unmittelbar „ — " und die Vorlagenbeschreibung.
+  // haengt kein Auslassungszeichen an — es folgt unmittelbar „ — “ und die Vorlagenbeschreibung.
   //
   // Gefaehrlich ist das bei den Saetzen, die den amtlichen Vorrang nennen: endet das Snippet auf
   // 「強風や暴風の注意報・警報は」, dann liest die Google-Zeile, als gaeben WIR Sturmwarnungen
@@ -487,7 +578,21 @@ describe("das Snippet schneidet nicht mitten in den Satz", () => {
   //
   // Dieser Waechter prueft darum die EIGENSCHAFT und nicht die Vermutung: der gezeigte Teil darf
   // nicht auf einer Partikel oder einem Bindewort enden.
-  const HAENGT = /(?:は|を|が|に|で|と|も|や|へ|から|ため|ので|より|まで|ほど)$/u;
+  // DIE KONJUNKTIVEN ENDUNGEN kamen am 07.10.2026 dazu, und sie sind eine Ratsche, kein Befund.
+  // Anlass war eine Warnung der Gegenlesung: ein neu eingefuehrtes 、 im Satz
+  // 「指数だけで済ませず、数値が高い日に…」 koenne die neue Schnittstelle werden, und ein Schnitt
+  // dort endet auf 「済ませず」 — mitten im Satz, mit einer Negation als letztem Wort, aber OHNE
+  // dass diese Liste es faengt, weil ず keine Partikel ist.
+  //
+  // Nachgemessen ueber alle 7.524 Snippets (418 Orte x 18 Ansichten): die Warnung trifft NICHT
+  // zu. Die Endungen sind ます 5.805, です 1.294, ください 273, ません 152 — und NULL auf
+  // ず/て/し/り. Der Verfasser schneidet am ersten Satzende, das ins weiche Fenster passt, und
+  // bei 大気-C ist das 「…一つの画面にまとめて並べています」 nach 69 Zeichen; das 、 liegt bei 82.
+  //
+  // Die Endungen stehen trotzdem hier, weil die Messung sie GRATIS macht: sie faengt null Faelle
+  // und wuerde genau den beschriebenen Schnitt finden, falls ein kuenftiger Satz ihn erzeugt.
+  // Ein Waechter, der nur die bekannte Wortklasse prueft, findet die naechste nicht.
+  const HAENGT = /(?:は|を|が|に|で|と|も|や|へ|から|ため|ので|より|まで|ほど|ず|て|し|り)$/u;
 
   it("kein Absatz endet im Snippet auf einer haengenden Partikel", () => {
     const base = "{c}（日本）の最新の天気と1時間ごと・2週間予報。気温、体感温度、湿度、気圧、風、雲量、UV、視程をチェック。";
@@ -606,13 +711,30 @@ describe("die Vorlagenwahl ist eine Ziehung und keine Quersumme", () => {
     //
     // UND DAS MITTEL IST IN BEIDEN FAELLEN 6,0 — der Erwartungswert bei drei Vorlagen. Eine
     // Mittelwertpruefung haette die Entartung also NICHT gefunden; sie sitzt ganz im Schwanz.
-    // Darum prueft dieser Waechter den Schwanz und nicht den Mittelwert, und darum steht die
-    // Schwelle bei 300: sie laesst den gemessenen Wert 84 atmen und faengt die 1.066 sicher.
+    // Darum prueft dieser Waechter den Schwanz und nicht den Mittelwert.
+    //
+    // DIE SCHWELLE STAND AM FALSCHEN GEGENSTAND, und die naechste Charge hat es gezeigt. Sie
+    // lautete „schwanz < 300“ — eine ABSOLUTE Zahl von Paaren. Die Zahl der Paare waechst aber
+    // mit dem QUADRAT der Orte: 200 Orte sind 19.900 Paare, 418 Orte sind 87.153. Am 07.10.2026
+    // mit 418 Orten gemessen: 348 Paare, also 0,40 % — bei 200 Orten waren es 84 Paare, also
+    // 0,42 %. Die Mischung ist unveraendert gut, allein der Zaehler ist gewachsen, und der
+    // Waechter wurde rot, ohne dass etwas schlechter geworden waere.
+    //
+    // Darum jetzt als ANTEIL. Gemessen liegen die beiden Welten weit auseinander:
+    //   mit Mischung    0,42 % (200 Orte) · 0,40 % (418 Orte)
+    //   ohne Mischung   5,36 % (1.066 von 19.900)
+    // 1,5 % laesst dem gemessenen Wert das 3,5-Fache Luft und faengt die Entartung mit dem
+    // 3,6-Fachen Abstand. Die absolute Zahl steht weiter in der Meldung, denn zum Suchen ist
+    // sie das Brauchbare.
+    const anteil = schwanz / paare;
     expect(mittel, `Mittel ${mittel.toFixed(2)}`).toBeGreaterThan(5);
     expect(mittel, `Mittel ${mittel.toFixed(2)}`).toBeLessThan(7);
     expect(spitze, `Spitze ${spitze} von ${VIEWS.length} bei ${paar}`).toBeLessThan(VIEWS.length);
-    expect(schwanz, `${schwanz} Paare teilen >= 12 von ${VIEWS.length} Vorlagen (Spitze ${spitze} bei ${paar})`)
-      .toBeLessThan(300);
+    expect(
+      anteil,
+      `${schwanz} von ${paare} Paaren (${(anteil * 100).toFixed(2)} %) teilen >= 12 von `
+        + `${VIEWS.length} Vorlagen (Spitze ${spitze} bei ${paar})`,
+    ).toBeLessThan(0.015);
   });
 
   it("alle drei Vorlagen jeder Ansicht werden ueberhaupt gezogen", () => {
@@ -658,7 +780,7 @@ describe("Namensschicht und Faktentabelle laufen nicht auseinander", () => {
   it("jeder Faktenslug traegt einen japanischen Anzeigenamen", () => {
     // Die Gegenrichtung, und sie prueft etwas anderes: dass der Slug zur Laufzeit ueberhaupt
     // einen japanischen Namen bekommt — egal aus welcher Tabelle. Eine Faktenzeile, deren Ort
-    // weiter lateinisch heisst, waere ein Absatz ueber 姫路 unter der Ueberschrift „Himeji".
+    // weiter lateinisch heisst, waere ein Absatz ueber 姫路 unter der Ueberschrift „Himeji“.
     const JAPANISCH = /^[\u3005\u3006\u3040-\u30ff\u4e00-\u9fff\u30fc]+$/u;
     const latein = Object.keys(JA_STAEDTE)
       .map((slug) => ({ slug, name: anzeigeName(slug) }))

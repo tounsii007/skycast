@@ -38,14 +38,23 @@ const FAQ_SURFACE = new Set([
  *  Was 340, concentrated in event-copy/zh.ts (210), mountain-desc-overrides.ts (68),
  *  air-history-loc-cjk.ts (19) and mountains-l10n.ts (19). Those 321 are now full-width.
  *
- *  The 18 that remain are NOT the same kind of defect and must not be "fixed": they are
+ *  Am 07.10.2026 fielen drei weitere — und sie waren NIE eine CJK-Frage. Ein deutsches
+ *  Anfuehrungszeichen, das mit einem ASCII-" schliesst („Saitama"), eroeffnet fuer den
+ *  STRING_LITERAL-Regex unten ein Literal, das an dieser Stelle gar keines ist; es laeuft bis
+ *  zum naechsten " und sammelt dabei Kommentartext ein. Lag darin ein CJK-Zeichen neben einem
+ *  ASCII-Komma oder -Doppelpunkt, zaehlte es als Befund. Drei solche Zeichen in
+ *  ja-city-facts.ts und ja-city-copy.ts trieben die Zahl auf 18 + 7; richtig geschlossen sind
+ *  es 15. Das ist dieselbe Falle wie am 06.10.2026, nur in einer Datei weiter — und sie ist
+ *  der Grund, warum die Zahl SINKEN kann, ohne dass eine Zeichenkette angefasst wurde.
+ *
+ *  Die 15 die bleiben sind NICHT dieselbe Art Mangel und duerfen nicht „behoben" werden: sie sind
  *  European-language strings that quote a single CJK glyph, where the Latin comma belongs to
  *  the Latin sentence around it — events.ts has "its layout traces the character 上, and
  *  turns one to three storeys high", and the event-copy locales carry the same sentence in
  *  bg/da/el/fi/fr/hr/lt/nb/pl/ro/ru/sl/sv/uk/vi. The rule below sees only the adjacency, not
  *  the surrounding script, so it flags them; converting them would put a full-width comma
  *  into a Danish sentence. */
-const BASELINE = 18;
+const BASELINE = 15;
 
 /** FAQ_SURFACE entries are matched on the path tail, so "locales/ja.ts" is unambiguous. */
 function inFaqSurface(file: string): boolean {
