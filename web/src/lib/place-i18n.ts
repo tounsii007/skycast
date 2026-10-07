@@ -14,6 +14,7 @@ import { MENA_EXONYMS } from "./place-mena-exonyms";
 import { JA_CITY_NAMES } from "./place-ja-city-names";
 import { DEST_EXONYMS } from "./place-dest-exonyms";
 import { MAJOR_EXONYMS, QUALIFIED_NAME_EXONYMS } from "./place-major-exonyms";
+import { GREEK_EXONYMS } from "./place-greek-exonyms";
 import { EU_REGION_EXONYMS } from "./place-region-exonyms";
 import { pinnedRegionName } from "./region-names";
 
@@ -681,6 +682,27 @@ for (const entry of MAJOR_EXONYMS) {
   }
 }
 
+// Greece's own towns in Greek. The audit above walked the world's top 600 places, so it never
+// reached them: Πάτρα is the 3rd city of Greece and roughly the 1500th of the world. Re-run over
+// the 200 Greek rows of outlook-cities on 06.10.2026, localizedCity(name, "el", "GR") returned
+// the LATIN spelling for 195 of them — /el/weather/greece/patra printed "Pátra" in its <title>,
+// its H1 and its breadcrumb JSON-LD, so the one string a Greek searcher actually types was on
+// the page nowhere. Same merge as MENA above and for the same shape of table (one language's
+// column over one country's places), FILL-ONLY so a curated or natively reviewed spelling wins:
+// Αθήνα, Θεσσαλονίκη, Ρόδος, Κέρκυρα and Μύκονος already had theirs and keep them.
+//
+// ONLY `el` is written. The other 33 languages see byte-identical output, which is the whole
+// brief of the Greek campaign — see place-greek-exonyms.ts.
+for (const [en, n] of Object.entries(GREEK_EXONYMS)) {
+  const entry = CITY_LOOKUP.get(en.toLowerCase());
+  if (entry) {
+    if (!entry.el) entry.el = n.el;
+    registerSpellings(entry);
+  } else {
+    registerSpellings({ en, el: n.el });
+  }
+}
+
 
 // Trailing locative qualifier on a full canonical name ("Frankfurt am Main",
 // "Frankfurt (Oder)", "Marburg an der Lahn") — stripped to recover the base city
@@ -839,6 +861,10 @@ const EXONYM_CC: Record<string, string> = {
   Ouarzazate: "MA", Ifrane: "MA", Siwa: "EG", Fethiye: "TR", Pamukkale: "TR",
   "Ölüdeniz": "TR", Aqaba: "JO", Nizwa: "OM", Musandam: "OM", AlUla: "SA",
   Podgorica: "ME", Kutaisi: "GE", Cairns: "AU",
+  // The one Greek name of place-greek-exonyms that the store also carries outside Greece:
+  // Sparta, Guyana. Without this gate it would wear Σπάρτη on the Greek pages; with it the
+  // Guyanese town falls back to Latin, which is the right failure per the note above.
+  Sparta: "GR",
 };
 
 // ── DIE JAPANISCHEN STÄDTE BEKOMMEN IHREN JAPANISCHEN NAMEN (06.10.2026) ───────────────────
@@ -913,6 +939,13 @@ for (const [spellings, cc, names] of [
    { en: "Kochi", ja: "\u9ad8\u77e5", zh: "\u9ad8\u77e5", ko: "\uace0\uce58", ru: "\u041a\u043e\u0442\u0438",
      uk: "\u041a\u043e\u0442\u0456", bg: "\u041a\u043e\u0447\u0438", ar: "\u0643\u0648\u062a\u0634\u064a",
      fa: "\u06a9\u0648\u0686\u06cc" }],
+  // Τρίπολη Αρκαδίας. Not a different form — Greek calls the Libyan capital Τρίπολη too — but a
+  // different ROW: the base table's Tripoli carries es/pt "Trípoli", so registerSpellings claimed
+  // the key "trípoli" for the Libyan entry, and EXONYM_CC pins that entry to LY. The Arcadian
+  // capital therefore fell through to Latin while every other Greek town resolved (the single
+  // miss left by place-greek-exonyms). This map is read first when a country is known, so the
+  // Greek page gets Τρίπολη and /el/weather/libya/tripoli keeps the Libyan row.
+  [["Tr\u00edpoli"], "GR", { en: "Tr\u00edpoli", el: "\u03a4\u03c1\u03af\u03c0\u03bf\u03bb\u03b7" }],
 ] as [string[], string, Names][]) {
   for (const spelling of spellings) CC_EXONYMS.set(`${spelling.toLowerCase()}|${cc}`, names);
 }
