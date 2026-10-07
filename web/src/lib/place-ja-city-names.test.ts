@@ -1,7 +1,8 @@
 import { describe, it, expect } from "vitest";
 import { localizedCity, canonicalEnglishName } from "@/lib/place-i18n";
 import { JA_CITY_NAMES } from "@/lib/place-ja-city-names";
-import { JA_STAEDTE } from "@/lib/seo/ja-city-facts";
+import { JA_STAEDTE, praefekturLohnt } from "@/lib/seo/ja-city-facts";
+import { slugify } from "@/lib/slug";
 import { LOCALES } from "@/lib/i18n";
 
 const LANGS = LOCALES.map((l) => l.code);
@@ -24,15 +25,33 @@ const JAPANISCH = /^[々〆぀-ヿ一-鿿ー]+$/u;
  *              Klasse 日本の区 (Q137773) gegen 23 der Klasse 日本の特別区 (Q5327704) — die
  *              Tokioter sind echte Gemeinden, die anderen nicht. Das 区 ist hier also nicht nur
  *              Lesbarkeit, es ist die Sachlage. */
-const MIT_KU = new Set(["港区", "北区", "中央区", "千代田区", "さいたま市岩槻区"]);
+const MIT_KU = new Set([
+  "港区", "北区", "中央区", "千代田区",
+  // DIE KETTE MIT DER STADT fuer die drei 行政区 im Korpus. Sie tragen denselben Gemeindecode wie
+  // eine Gemeinde, sind aber keine — und 区 auf Praefekturebene ist den Tokioter 特別区
+  // vorbehalten, weil nur die eigene Gebietskoerperschaften sind. Erwartet wird die Kette, die
+  // auch auf dem Briefumschlag steht.
+  "さいたま市岩槻区", "浜松市浜北区", "京都市上京区",
+]);
+
+// Der Anzeigename eines Faktenslugs, auf demselben Weg wie in der Laufzeit: ueber den
+// ENGLISCHEN Namen und `localizedCity`. Drei Namen stehen nicht in dieser Tabelle, sondern in
+// place-major-exonyms (Ōta, Saitama) beziehungsweise CC_EXONYMS (Chita) — darum der Rueckfall
+// ueber den Slug und die kleine Makron-Liste.
+const EN_VON_SLUG = new Map<string, string>();
+for (const en of Object.keys(JA_CITY_NAMES)) EN_VON_SLUG.set(slugify(en), en);
+const EN_MIT_MAKRON: Readonly<Record<string, string>> = { ota: "Ōta" };
+function anzeigeNameJa(slug: string): string {
+  return localizedCity(EN_VON_SLUG.get(slug) ?? EN_MIT_MAKRON[slug] ?? slug, "ja", "JP");
+}
 
 describe("JA_CITY_NAMES — die Tabelle selbst", () => {
   it("ist nicht leer und waechst nur absichtlich", () => {
     // Eine Ratsche, keine Gleichheit: die Zahl darf steigen, und ein EINBRUCH ist ein Befund.
-    // 163 Zeilen waren der Stand vom 06.10.2026, 384 der vom 07.10.2026 (Charge 1: 北海道, 東北
-    // und 関東). Drei Namen der Charge stehen ABSICHTLICH nicht hier, sondern in CC_EXONYMS —
-    // Ōta, Chita und Takeo, deren Schreibweise eine aeltere Exonymtabelle schon beansprucht.
-    expect(Object.keys(JA_CITY_NAMES).length).toBeGreaterThanOrEqual(384);
+    // 163 Zeilen waren der Stand vom 06.10.2026, 384 nach Charge 1 (北海道, 東北, 関東) und 605
+    // nach Charge 2 (中部, 近畿). Drei Namen stehen ABSICHTLICH nicht hier: Ōta und Saitama
+    // tragen ihren japanischen Namen in place-major-exonyms, Chita und Takeo in CC_EXONYMS.
+    expect(Object.keys(JA_CITY_NAMES).length).toBeGreaterThanOrEqual(605);
   });
 
   it("jeder Wert ist in japanischer Schrift geschrieben", () => {
@@ -60,7 +79,10 @@ describe("JA_CITY_NAMES — die Tabelle selbst", () => {
     // Stamm und einmal als Form. Gefunden beim Aufbereiten der Chargen, nicht beim Lesen:
     // eine Regel „kein Wert endet auf 村“ hätte 羽村 (Hamura, 54.000 Einwohner) stumm
     // verworfen oder zu 羽 gekürzt.
-    const LEXIKALISCHE_FORM = new Set(["羽村", "大村", "玉村", "田村", "大町", "十日町"]);
+    const LEXIKALISCHE_FORM = new Set(["羽村", "大村", "玉村", "田村", "十日町"]);
+    // 大町 ist hier WEGGEFALLEN: die Gegenlesung der Charge 2 hat ihm sein 市 gegeben, weil
+    // der geschnittene Name auf 町 endet und 大町町 in 佐賀県 eine eigene Gemeinde ist. Es
+    // steht jetzt in MIT_SHI_GEMESSEN.
 
     // DIE STÄDTE, DEREN GEMEINDEFORM ABSICHTLICH BLEIBT.
     //
@@ -97,36 +119,52 @@ describe("JA_CITY_NAMES — die Tabelle selbst", () => {
     //           `ogawamachi` — die Gemeindeform steckt dort im Namen, nur die Anzeige schnitt
     //           sie ab.
     //
-    // Und zwei, bei denen nicht die Lesung, sondern die WORTGRENZE fehlt. Reines Hiragana hat
-    // keinen Schriftwechsel, an dem das Auge den Namen findet:
-    //   にかほ市  Die Vorlage endet auf 「をもとに」, der Name beginnt mit 「に」 — gerendert stand
-    //             「…をもとににかほの座標に…」, drei に in Folge, was wie ein Tippfehler aussieht.
-    //   いすみ市  「千葉県のいすみの天気」 ist eine reine Kana-Kette, die man als 「の・いす・みの」
-    //             zerlegen kann.
-    //
-    // 萩 bleibt vorläufig ohne Ausnahme — es liegt in einer späteren Charge, und derselbe
-    // Einwand trifft es: 萩 ist der Buschklee. Es wird dort entschieden, nicht hier.
+    //   西東京市 kein Lesungsfall, aber dieselbe Medizin: 「西東京」 ist der gängige Sammelbegriff
+    //           für den Westen Tokios (西東京バス, 西東京地区), und 「西東京の天気」 liest sich als
+    //           „das Wetter von West-Tokio“. Verschärft dadurch, dass die Klammer（東京都）bei
+    //           diesem Namen weggefallen ist — damit war der letzte Hinweis auf eine Gemeinde weg.
     const MIT_SHI_GEMESSEN = new Set([
       "旭市", "光市", "関市", "燕市",
-      "国立市", "行方市", "下野市", "蕨市", "みどり市", "小川町", "にかほ市", "いすみ市",
-      // NACH DER NACHKONTROLLE dazu. Die ersten vier aus demselben Grund wie にかほ市 und
-      // いすみ市: ein Name, der ausschliesslich aus Hiragana besteht, hat im Fliesstext keine
-      // Wortgrenze. 「のかすみがうらの」 sind acht Kana zwischen zwei の. Die Regel ist also nicht
-      // „diese Liste", sondern „rein Kana traegt seine Gemeindeform mit".
-      //   ひたちなか市 「茨城県のひたちなかの平年値を」
-      //   つくばみらい市 「もとにつくばみらいの座標に」
-      //   かすみがうら市 「関東地方のかすみがうらの大気汚染を」
-      // 西東京市 ist kein Kana-Fall, braucht aber dieselbe Medizin: 「西東京」 ist der gaengige
-      // Sammelbegriff fuer den Westen Tokios (西東京バス, 西東京地区), und 「西東京の天気」 liest
-      // sich als „das Wetter von West-Tokio". Verschaerft dadurch, dass die Klammer（東京都）bei
-      // diesem Namen gerade weggefallen ist — der letzte Hinweis auf eine Gemeinde war damit weg.
-      "ひたちなか市", "つくばみらい市", "かすみがうら市", "西東京市",
+      "国立市", "行方市", "下野市", "蕨市", "みどり市", "小川町", "西東京市",
+      // AUS DER GEGENLESUNG DER CHARGE 2:
+      //   山梨市  Name der Praefektur, aber nicht ihre Hauptstadt (das ist 甲府市) — und die
+      //           Klammer, die es unterschieden haette, ist unterdrueckt. 栃木市 und 沖縄市
+      //           dieselbe Lage; sie standen schon mit blankem Namen im Repository.
+      //   村上市  einer der haeufigsten japanischen Familiennamen; 「中部地方の村上について」
+      //           liest sich als eine Person.
+      //   大町市  nach dem Schnitt endet der Name auf 町, der Leser haelt die Stadt fuer eine
+      //           Gemeinde anderen Typs — und 大町町 in 佐賀県 ist eine eigene Gemeinde.
+      // NICHT dazugekommen sind 十日町 und 野々市: dort hat die Schnittregel richtig entschieden,
+      // 野々市 ist der vollstaendige Stamm (野々市市 waere die Doppelung) und 十日町 die
+      // etablierte Kurzform.
+      "栃木市", "沖縄市", "山梨市", "村上市", "大町市",
     ]);
+
+    // UND EINE REGEL, DIE KEINE LISTE IST: REINES KANA TRÄGT SEINE GEMEINDEFORM MIT.
+    //
+    // Ein Name, der ausschließlich aus Hiragana oder Katakana besteht, hat im Fließtext keine
+    // Wortgrenze — kein Schriftwechsel, an dem das Auge den Namen findet. Gerendert und von der
+    // Gegenlesung belegt:
+    //   「千葉県のいすみの天気」        の + 3 Kana + の, zerlegbar als 「の・いす・みの」
+    //   「関東地方のかすみがうらの…」    acht Kana zwischen zwei の
+    //   「…をもとににかほの座標に…」     drei に in Folge, liest sich als Tippfehler
+    //
+    // Hier stand bis zum 07.10.2026 eine LISTE der sechs Namen, die die Gegenlesung namentlich
+    // nannte — und vier weitere blieben nackt: いわき und つくば aus der ersten Runde, むつ und
+    // つがる aus Charge 1. Der Gegenleser hatte genau davor gewarnt („als Regel, nicht als
+    // Liste"), und er hatte recht. Darum prüft der Wächter jetzt die Regel: ein Wert, dessen
+    // Gemeindeform abgestreift reines Kana wäre, DARF sie tragen.
+    //
+    // Gemischte Namen sind nicht betroffen, sie haben einen Kanji-Anker: あきる野, ふじみ野,
+    // 南あわじ, 伊豆の国, 紀の川, 鎌ケ谷, 龍ケ崎, 袖ケ浦, 鶴ヶ島, いちき串木野, 南さつま.
+    const NUR_KANA = /^[぀-ヿー]+$/u;
+    const istKanaMitForm = (ja: string): boolean =>
+      /[市町村]$/u.test(ja) && NUR_KANA.test(ja.slice(0, -1));
 
     const mitSuffix = Object.entries(JA_CITY_NAMES)
       .filter(([, ja]) => /[市町村]$/u.test(ja))
       .filter(([, ja]) => !LEXIKALISCHES_SHI.has(ja) && !LEXIKALISCHE_FORM.has(ja)
-        && !MIT_SHI_GEMESSEN.has(ja));
+        && !MIT_SHI_GEMESSEN.has(ja) && !istKanaMitForm(ja));
     expect(mitSuffix, `Suffix nicht abgestreift: ${JSON.stringify(mitSuffix)}`).toEqual([]);
 
     // UND DIE GEGENRICHTUNG. Eine Ausnahme, die nicht mehr greift, ist beim nächsten Lauf
@@ -139,14 +177,14 @@ describe("JA_CITY_NAMES — die Tabelle selbst", () => {
     const AUSNAHME_SLUG: ReadonlyArray<readonly [string, string]> = [
       ["四日市", "yokkaichi"], ["廿日市", "hatsukaichi"], ["野々市", "nonoichi"],
       ["羽村", "hamura"], ["大村", "omura"], ["玉村", "tamamura"], ["田村", "tamura"],
-      ["大町", "omachi"], ["十日町", "tokamachi"],
+      ["十日町", "tokamachi"],
       ["旭市", "asahi"], ["光市", "hikari"], ["関市", "sekimachi"], ["燕市", "tsubame"],
       ["国立市", "kunitachi"], ["行方市", "namegata"], ["下野市", "shimotsuke"],
-      ["蕨市", "warabi"], ["みどり市", "midori"], ["小川町", "ogawamachi"],
-      ["にかほ市", "nikaho"], ["いすみ市", "isumi"],
+      ["蕨市", "warabi"], ["小川町", "ogawamachi"],
       ["千代田区", "chiyoda"], ["さいたま市岩槻区", "iwatsuki"],
-      ["ひたちなか市", "hitachi-naka"], ["つくばみらい市", "tsukubamirai"],
-      ["かすみがうら市", "kasumigaura"], ["西東京市", "nishi-tokyo-shi"],
+      ["浜松市浜北区", "hamakita"], ["京都市上京区", "kamigyo-ku"],
+      ["西東京市", "nishi-tokyo-shi"], ["栃木市", "tochigi"], ["沖縄市", "okinawa"],
+      ["山梨市", "yamanashi"], ["村上市", "murakami"], ["大町市", "omachi"],
     ];
     const werte = new Set(Object.values(JA_CITY_NAMES));
     const tot = AUSNAHME_SLUG
@@ -163,6 +201,82 @@ describe("JA_CITY_NAMES — die Tabelle selbst", () => {
     }
     // Und umgekehrt: die Ausnahme muss GREIFEN, sonst ist sie beim naechsten Lauf still weg.
     expect(mitKu.length).toBeGreaterThanOrEqual(5);
+  });
+
+  it("wo die Praefekturklammer UNTERDRUECKT wird, traegt der Name seine Gemeindeform", () => {
+    // DIE REGEL, die aus der Gegenlesung der Charge 2 kommt, und sie ist die wichtigste dieser
+    // Datei: die Klammer war das EINZIGE, was Stadt von Praefektur unterschied. Faellt sie, weil
+    // der Name die Praefektur IST oder enthaelt, dann muss das 市 stehen — sonst verspricht der
+    // Titel ein ganzes Bundesland und liefert eine Stadt.
+    //
+    // Gefunden an 「山梨の天気——今日・明日・2週間予報」 fuer 山梨市 (34.000 Einwohner, Hauptstadt
+    // der Praefektur ist 甲府市). Es gibt GENAU DREI Staedte, die ihren Namen mit ihrer Praefektur
+    // teilen, ohne deren Hauptstadt zu sein: 山梨市, 栃木市 und 沖縄市 — die beiden letzten standen
+    // schon mit blankem Namen im Repository. Die neunundzwanzig anderen Namensgleichen SIND
+    // Hauptstaedte, und dort traegt der blanke Name: 「京都の天気」, 「富山の天気」, 「広島の天気」
+    // sind einwandfrei, weil die Stadt salienter ist als die Praefektur.
+    //
+    // 東京 ist die benannte Ausnahme: 東京都 ist die Praefektur, 東京市 gibt es seit 1943 nicht
+    // mehr, und 「東京の天気」 ist die Form, die jeder tippt.
+    // GEPRUEFT WIRD IN ZWEI SCHRITTEN, weil „ist diese Stadt die Hauptstadt ihrer Praefektur“
+    // nicht in der Faktentabelle steht und dort auch nichts zu suchen hat.
+    //
+    // Erstens die drei benannten Faelle: sie MUESSEN ihre Form tragen.
+    for (const [slug, erwartet] of [["yamanashi", "山梨市"], ["tochigi", "栃木市"],
+      ["okinawa", "沖縄市"]] as const) {
+      expect(anzeigeNameJa(slug), `${slug} teilt seinen Namen mit der Praefektur, ist aber nicht `
+        + "ihre Hauptstadt — ohne 市 verspricht der Titel ein Bundesland").toBe(erwartet);
+    }
+
+    // Zweitens eine Ratsche auf die uebrigen: 34 Namen stehen blank da, wo die Klammer
+    // unterdrueckt ist, und alle 35 sind geprueft — 30 Praefekturhauptstaedte (京都, 富山, 広島,
+    // 奈良 …), 東京 (東京市 gibt es seit 1943 nicht), und die vier, deren Name die Praefektur nur
+    // ENTHAELT (東大阪, 東広島, 北秋田, 北茨城) und die ohne Klammer eindeutig sind. Kommt ein
+    // 36. hinzu, ist das entweder eine weitere Hauptstadt oder der naechste 山梨-Fall — und die
+    // Meldung nennt ihn beim Namen, was eine Zahl allein nicht taete.
+    const nackt: string[] = [];
+    for (const [slug, f] of Object.entries(JA_STAEDTE)) {
+      const ja = anzeigeNameJa(slug);
+      if (!ja || praefekturLohnt(ja, f.pref)) continue;
+      if (/[市区町村]$/u.test(ja)) continue;
+      nackt.push(`${slug} = ${ja} (${f.pref})`);
+    }
+    expect(nackt.length, `blanker Name bei unterdrueckter Klammer: ${JSON.stringify(nackt)}`)
+      .toBeLessThanOrEqual(35);
+  });
+
+  it("nur die DREI Doppellaender-Namen antworten ohne Landescode anders", () => {
+    // Die Gegenprobe kommt aus einer Parallelsitzung, die denselben Abgleich fuer Spanisch fuhr:
+    // ist `localizedCity(name, lang, "JP")` gleich `localizedCity(name, lang)` ohne Land, dann ist
+    // der Name laenderlos UND fuer diesen Ort richtig. Weichen die beiden ab, beansprucht eine
+    // FREMDE Zeile die Schreibweise — und `appliesIn` gibt ohne `cc` immer `true` zurueck, also
+    // zeigt die japanische Stadt dort den auslaendischen Namen.
+    //
+    // Gemessen am 07.10.2026 ueber alle Schluessel in ja, zh, ko und ru: GENAU DREI Namen weichen
+    // ab, und alle drei gehoeren wirklich zu zwei Laendern —
+    //
+    //   Chita   JP 知多  ohne Land チタ / 赤塔 / 치타 / Чита   (Tschita, Transbaikalien)
+    //   Takeo   JP 武雄  ohne Land タケオ / 茶胶 / 타케오       (Takêo, Kambodscha)
+    //   Kochi   JP 高知  ohne Land コーチ / 科钦 / 코치 / Кочин (Kochi, Kerala)
+    //
+    // Die uebrigen Namen der Schicht sind mit und ohne Land gleich. Das ist die Ratsche: ein
+    // VIERTER Name hier ist entweder eine neue Doppelbelegung oder ein Fehler in CC_EXONYMS.
+    //
+    // Dass die drei ohne Land falsch antworten, ist KEIN Mangel dieser Datei, sondern der
+    // bekannte offene Befund zu `appliesIn` — rund zwanzig Aufrufstellen uebergeben das Land
+    // nicht (TopBar, CitySurroundings, SeoFooter, RegionCities). Diese Pruefung sagt, WIE GROSS
+    // der japanische Teil davon ist: drei Orte, nicht sechshundert.
+    const DOPPELLAND = new Set(["Chita", "Takeo", "Kochi", "Kōchi"]);
+    const anders = new Set<string>();
+    for (const en of [...Object.keys(JA_CITY_NAMES), "Ōta", "Saitama", ...DOPPELLAND]) {
+      for (const lang of ["ja", "zh", "ko", "ru"]) {
+        if (localizedCity(en, lang, "JP") !== localizedCity(en, lang)) anders.add(en);
+      }
+    }
+    const unerwartet = [...anders].filter((en) => !DOPPELLAND.has(en));
+    expect(unerwartet, `ohne Land eine andere Stadt: ${JSON.stringify(unerwartet)}`).toEqual([]);
+    // Und die Gegenrichtung: verschwindet der Unterschied, ist das Laendertor ausgefallen.
+    expect(anders.size, "die drei Doppelland-Namen MUESSEN abweichen").toBeGreaterThanOrEqual(3);
   });
 
   it("kein Schluessel ist selbst japanisch geschrieben", () => {

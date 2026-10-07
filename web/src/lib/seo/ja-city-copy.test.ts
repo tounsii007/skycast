@@ -426,6 +426,54 @@ describe("jaCityCopy — was in jedem Absatz stehen muss", () => {
     expect(ohne.map((a) => `${a.slug}/${a.view}: ${a.text.split("。")[0]}`)).toEqual([]);
   });
 
+  it("keine Vorlage gibt der TABELLE eine Laenge", () => {
+    // Ein Zeitfenster darf ein PLAZO sein, aber keine Produktbezeichnung der Tabelle. Der
+    // Unterschied ist nachzaehlbar: das Raster rendert sechzehn Zeilen (`forecast_days=16`,
+    // `forecastDays` ungeschnitten, `CityForecastDays` rendert jeden Eintrag), und ein Satz, der
+    // 「2週間先まで…日ごとの表」 sagt, behauptet vierzehn. Der Leser kann die Zeilen zaehlen.
+    //
+    // Gefunden am 07.10.2026 im Austausch mit der spanischen Parallelsitzung, wo derselbe Fall in
+    // zwei Vorlagen lag („la previsión a 14 días“ — der bestimmte Artikel macht aus dem Fenster
+    // ein Element der Seite). Auf Japanisch loest es 「以上」: 「2週間以上先まで」 nennt eine
+    // erreichte Marke und keine Obergrenze, und der gemessene Begriff 2週間 bleibt im Text.
+    //
+    // Geprueft wird die Konstruktion, nicht die Zahl: eine Zahl mit 週間 oder 日間, auf die
+    // innerhalb desselben Satzes ein Wort fuer Tabelle oder Liste folgt, braucht ein 以上 (oder
+    // あまり) dazwischen. Gemessen sind es drei Stellen, alle mit 以上.
+    const SCHRANKE = /\d+(?:週間|日間)(?![^。]{0,6}(?:以上|あまり))[^。]{0,16}?(?:表|一覧)/u;
+    const schlimm: string[] = [];
+    for (const [view, pool] of Object.entries(JA_VORLAGEN)) {
+      pool.forEach((v, i) => {
+        const m = SCHRANKE.exec(v);
+        if (m) schlimm.push(`${view}/${i}: …${m[0]}…`);
+      });
+    }
+    expect(schlimm, `gibt der Tabelle eine Laenge: ${JSON.stringify(schlimm)}`).toEqual([]);
+
+    // Und die Gegenrichtung: findet das Muster NICHTS mehr, weil kein Zeitfenster mehr vor einem
+    // Tabellenwort steht, prueft der Waechter nichts. Darum muss die entschaerfte Form vorkommen.
+    const mitIstGut = Object.values(JA_VORLAGEN).flat()
+      .filter((v) => /\d+(?:週間|日間)以上/u.test(v)).length;
+    expect(mitIstGut, "kein Zeitfenster mit 以上 — steht die Regel noch?").toBeGreaterThanOrEqual(3);
+
+    // UND DAS MUSTER MUSS UNTERSCHEIDEN KOENNEN. Ein gruener Waechter, der auch den Mangel
+    // durchlaesst, prueft nichts — darum stehen hier die Formen, die er fangen MUSS, und die, die
+    // er durchlassen muss. Die ersten drei sind die Woertlichkeiten, die bis heute in der Datei
+    // standen beziehungsweise in der gemeinsamen Vorlage stehen.
+    for (const schlecht of [
+      "{prefIn}{name}の天気を2週間先まで日ごとに見渡せる表には、日付と",
+      "今日と明日の1時間ごとの推移から2週間先に続く日ごとの表までを",
+      "16日間先まで続く日ごとの表に",
+    ]) expect(SCHRANKE.test(schlecht), `muesste greifen: ${schlecht}`).toBe(true);
+    for (const gut of [
+      "{prefIn}{name}の天気を2週間以上先まで日ごとに見渡せる表には、日付と",
+      "今日と明日の1時間ごとの推移から2週間以上先に続く日ごとの表までを",
+      "はじめの2週間あまりを日ごとの予報として並べ、そこから先の表は",
+      // Ein Zeitfenster als PLAZO, mit dem Tabellenwort in einem ANDEREN Satz: erlaubt.
+      "2週間先までの流れを無理なく追えます。表は別の文にあります",
+    ]) expect(SCHRANKE.test(gut), `muesste durchlassen: ${gut}`).toBe(false);
+  });
+
   it("sagt NIRGENDS 16日間", () => {
     // Null von 132 gemessenen Autovervollstaendigungslisten fuehren es. Das japanische Wort
     // fuer das lange Fenster ist 2週間 (121 von 132, 52 Mal auf Platz 1).

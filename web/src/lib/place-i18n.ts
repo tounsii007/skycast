@@ -1001,7 +1001,7 @@ for (const [spellings, cc, names] of [
    { en: "Kochi", ja: "\u9ad8\u77e5", zh: "\u9ad8\u77e5", ko: "\uace0\uce58", ru: "\u041a\u043e\u0442\u0438",
      uk: "\u041a\u043e\u0442\u0456", bg: "\u041a\u043e\u0447\u0438", ar: "\u0643\u0648\u062a\u0634\u064a",
      fa: "\u06a9\u0648\u0686\u06cc" }],
-  [["Chita"], "JP", { en: "Chita", ja: "\u77e5\u591a" }],
+  [["Chita"], "JP", { en: "Chita", ja: "\u77e5\u591a\u5e02" }],
   [["Takeo"], "JP", { en: "Takeo", ja: "\u6b66\u96c4" }],
   // Τρίπολη Αρκαδίας. Not a different form — Greek calls the Libyan capital Τρίπολη too — but a
   // different ROW: the base table's Tripoli carries es/pt "Trípoli", so registerSpellings claimed

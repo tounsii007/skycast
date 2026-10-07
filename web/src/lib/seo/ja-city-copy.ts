@@ -136,6 +136,23 @@ import {
  *   • 「今日」 IST DAS VERZICHTBARSTE GLIED. Im japanischen Suchmodell trägt 「明日」 das Gewicht
  *     (125 von 132 Listen), und der Absatz unter dem Titel nennt 今日 ohnehin.
  *
+ * ── WARUM 「2週間」 RICHTIG IST, UND WARUM NICHT (07.10.2026) ──────────────────────────────
+ *
+ * Das Raster unter dem `forecast16`-H2 rendert SECHZEHN Zeilen, nicht vierzehn: `forecast_days=16`
+ * im Fetcher, `forecastDays` ungeschnitten, `CityForecastDays` rendert jeden Eintrag, und der
+ * `days14`-Schnitt weiter oben in CityWeather gehört zu anderen Abschnitten. 「2週間」 ist also
+ * NICHT die Zahl des Rasters — diese Begründung stand hier beinahe, und sie wäre falsch gewesen.
+ *
+ * Richtig ist 「2週間」 aus einem anderen Grund: ein Titel wirbt, er beschriftet nicht. Auf einer
+ * Sechzehn-Tage-Seite ist er wahr, weil die Seite mehr liefert als sie verspricht, und 「2週間」
+ * ist mit 121 von 132 Listen gegen NULL für 「16日間」 der gemessene Begriff. Falsch wäre das
+ * Umgekehrte: eine ÜBERSCHRIFT, die das Raster unterbietet, oder ein Versprechen, das es
+ * überbietet.
+ *
+ * Darum sagen die ABSÄTZE, die die Tabelle beschreiben, 「2週間あまり」 und nicht 「2週間」: dort
+ * ist der Satz eine Beschreibung des eigenen Inhalts, und sechzehn Zeilen sind etwas mehr als
+ * zwei Wochen. Die Wendung steht in den 長期予報-Vorlagen dieser Datei schon so.
+ *
  * Gemessen über alle 418 Orte greift Stufe 2 bei genau zwei (つくばみらい市, かすみがうら市) und
  * Stufe 3 bei keinem. `clampTitle` hat danach nirgends mehr etwas zu tun.
  *
@@ -208,9 +225,9 @@ export type JaCityView =
  *  Nachbarstädte auf derselben Ansicht meist auch. */
 export const JA_VORLAGEN: Readonly<Record<JaCityView, readonly [string, string, string]>> = {
   weather: [
-    "{name}の天気は今日と明日の1時間ごとの推移から2週間先に続く日ごとの表までをひと続きに並べ、雨が降りそうな時間と気温の上がり下がり、風の強さをまとめて追えるようにしています。日の出と日の入りや昼の長さ・UV指数・US AQIも同じページで続けて確かめられます。",
-    "{name}{prefKlammer}で明日の天気を確かめるなら、まず48時間先までの1時間ごとの値を見て、それから2週間先まで続く日ごとの表に目を移すと、週末までの流れを無理なく追えます。数値はECMWF・ICON・GFS・GEMといった全球モデルをもとに、{nameKurz}の座標に対して計算しています。",
-    "{prefIn}{name}の天気を2週間先まで日ごとに見渡せる表には、日付と空のようす・最低最高気温・降水確率・風速が一行ずつ並び、今日と明日については1時間ごとの動きも続けて読めます。予報がどれくらい確かかを示す指標も同じページの下に添えてあるので、見通しの幅まで一緒に読み取れます。",
+    "{name}の天気は今日と明日の1時間ごとの推移から2週間以上先に続く日ごとの表までをひと続きに並べ、雨が降りそうな時間と気温の上がり下がり、風の強さをまとめて追えるようにしています。日の出と日の入りや昼の長さ・UV指数・US AQIも同じページで続けて確かめられます。",
+    "{name}{prefKlammer}で明日の天気を確かめるなら、まず48時間先までの1時間ごとの値を見て、それから2週間以上先まで続く日ごとの表に目を移すと、週末までの流れを無理なく追えます。数値はECMWF・ICON・GFS・GEMといった全球モデルをもとに、{nameKurz}の座標に対して計算しています。",
+    "{prefIn}{name}の天気を2週間以上先まで日ごとに見渡せる表には、日付と空のようす・最低最高気温・降水確率・風速が一行ずつ並び、今日と明日については1時間ごとの動きも続けて読めます。予報がどれくらい確かかを示す指標も同じページの下に添えてあるので、見通しの幅まで一緒に読み取れます。",
   ],
   nowcast: [
     "{name}の雨雲レーダーはこれから数時間のうちに雨が強まる時間と弱まる時間を1時間ごとの見通しとして並べ、傘を持って出るか、それとも少し待つかを決める手がかりになります。分単位の実況ではなく予報モデルが先の時間について計算した推移を並べたものです。",
