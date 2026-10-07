@@ -127,6 +127,60 @@ describe("the forecast horizon is one number, everywhere", () => {
     expect(Number(m![1]), `${what} promises ${m![1]} days, but ${SSR} fetches ${ssr}`).toBe(ssr);
   });
 
+  // ── DIE PRO-SPRACHE-TITELSCHICHTEN ────────────────────────────────────────────────────────
+  //
+  // Seit 05.-07.10.2026 steht vor der gemeinsamen Vorlage eine Kette eigener Titel pro Markt
+  // (de-/fr-/us-/pt-/el-city-copy, je auf Sprache UND Land gegated). Jede davon schreibt ihre
+  // EIGENE Tagzahl, und KEINE davon wurde hier gelesen — die Pruefungen oben kennen nur
+  // i18n-seo und die Locale-Dateien. Das ist dieselbe Luecke wie 2026 eine Ebene hoeher: der
+  // englische Check allein genuegte nicht, und zehn Locales lieferten weiter die alte Zahl aus,
+  // weil nichts sie verglich.
+  //
+  // Die griechische Schicht ist genau da hineingelaufen: sie schrieb «πρόγνωση 14 ημερών», weil
+  // die Messung sagt, dass der griechische Markt 14 schreibt — auf einer Seite, die 16 holt, 16
+  // Zeilen zeichnet und darueber «Πρόγνωση 16 ημερών» stehen hat. Behoben in v1.38.42, und ab
+  // hier festgenagelt.
+  //
+  // RATSCHE, nicht Reinraum: fr und pt tragen denselben Defekt (15 bzw. 14 bei 16 geholten
+  // Tagen) und stehen hier BENANNT statt still geduldet. Sie gehoeren ihren eigenen Kampagnen —
+  // diese Zeile dokumentiert sie, damit die naechste Schicht nicht als dritte hineinlaeuft, und
+  // die Liste darf nur KUERZER werden.
+  //
+  // STAND 07.10.2026, beim Rebase auf main gemessen: diese Liste ist NICHT die ganze Wahrheit
+  // mehr. Seit dieser Zweig entstand, sind vier weitere Schichten gelandet — nl («14 dagen»),
+  // it («15 giorni»), es («14 días») und ja («2週間») — und jede weicht bewusst von den 16
+  // geholten Tagen ab, mit der Messung als Begruendung im jeweiligen Commit. Sie stehen
+  // ABSICHTLICH nicht in SCHICHT_TITEL: sie hier aufzunehmen hiesse, die Ratsche gegen ihren
+  // eigenen Zweck zu lockern, und sie stillschweigend zu dulden hiesse, diesen Waechter luegen
+  // zu lassen. Also steht es hier: er prueft die vier Schichten, die er NENNT, und nicht mehr.
+  // Ob «der geholte Horizont» oder «die Formel des Marktes» gewinnt, ist inzwischen eine offene
+  // Frage des Hauses und keine, die ein Test allein entscheiden sollte.
+  const BEKANNTE_ABWEICHLER: Record<string, number> = { fr: 15, pt: 14 };
+  const SCHICHT_TITEL: Array<[lang: string, file: string, re: RegExp]> = [
+    ["de", "src/lib/seo/de-city-copy.ts", /return `Wetter \$\{label\} heute & morgen – (\d+)-Tage-Trend`/],
+    ["fr", "src/lib/seo/fr-city-copy.ts", /Prévisions à (\d+) jours`/],
+    // main hat diesen Titel am 06.10.2026 gekuerzt (4616498: er passte nicht in den Deckel) —
+    // aus «— Previsão a 14 dias» wurde «— 14 dias», und damit zeigte diese Nadel ins Leere.
+    // Genau der Fall, den der Kommentar oben beschreibt: die Nadel ist am Quelltext abgelesen,
+    // nicht aus dem Gedaechtnis getippt.
+    ["pt", "src/lib/seo/pt-city-copy.ts", /hoje e amanhã — (\d+) dias`/],
+    ["el", "src/lib/seo/el-city-copy.ts", /πρόγνωση (\d+) ημερών`/],
+  ];
+
+  it.each(SCHICHT_TITEL)("the %s city-title layer promises the fetched horizon", (lang, file, re) => {
+    const m = read(file).match(re);
+    expect(m, `${file}: pattern ${re} matched nothing — was the title reworded?`).not.toBeNull();
+    const versprochen = Number(m![1]);
+    const erlaubt = BEKANNTE_ABWEICHLER[lang] ?? ssr;
+    expect(versprochen, `${lang} promises ${versprochen} days, ${SSR} fetches ${ssr}`).toBe(erlaubt);
+  });
+
+  it("keeps the list of known offenders from growing", () => {
+    // Waechst sie, ist eine NEUE Schicht mit einer falschen Zahl dazugekommen — und genau das
+    // soll dieser Test verhindern, nicht verwalten.
+    expect(Object.keys(BEKANNTE_ABWEICHLER).sort()).toEqual(["fr", "pt"]);
+  });
+
   it("no localized value still carries the old horizon number", () => {
     const offenders: string[] = [];
     for (const file of LOCALE_FILES) {

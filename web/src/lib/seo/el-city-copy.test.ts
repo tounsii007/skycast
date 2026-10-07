@@ -540,12 +540,19 @@ describe("el-city-copy: der gerenderte Satz", () => {
 });
 
 describe("el-city-copy: der Titel", () => {
-  it("traegt «αύριο» und «14», und NIE «16» oder «ωριαία»", () => {
+  it("traegt «αύριο», nie «ωριαία», und den Horizont, den die Seite WIRKLICH holt", () => {
+    // Die erste Fassung schrieb 14, weil die Messung sagt, dass der griechische Markt 14
+    // schreibt. Das war falsch: forecast-server holt forecast_days=16, die Seite zeichnet
+    // sechzehn Zeilen, und ihre eigene Abschnittszeile sagt «Πρόγνωση 16 ημερών» — in
+    // DENSELBEN griechischen Worten, zwei Scrolls weiter unten. Ein Titel, der 14 verspricht,
+    // ist dann keine Marktanpassung, sondern genau der Fehler, den
+    // lib/seo/forecast-horizon.test.ts 2026 in 181 Strings gefunden hat. Der Messbefund bleibt
+    // da, wo er traegt: «αύριο» ist der Nachfrageterm, die ZAHL ist keiner.
     const t = elCityTitle("Πάτρα", "el", topos("gr/patra"))!;
     expect(t).toContain("Καιρός");
     expect(t).toContain("αύριο");
-    expect(t).toContain("14");
-    expect(t).not.toContain("16");
+    expect(t).toContain("16");
+    expect(t).not.toContain("14");
     expect(t).not.toContain("ωριαία");
     // Die gemessene Suchform ist «καιρός <πόλη>», ohne Doppelpunkt dazwischen.
     expect(t.startsWith("Καιρός Πάτρα")).toBe(true);
@@ -558,6 +565,35 @@ describe("el-city-copy: der Titel", () => {
     // abschneidet und nicht die nachfragestaerkste Zeitangabe.
     expect(t.indexOf("αύριο")).toBeLessThan(t.lastIndexOf("—") + 1 || t.length);
     expect(t.length).toBeLessThan(120);
+  });
+});
+
+describe("el-city-copy: der Horizont ist EINE Zahl", () => {
+  // Dieselbe Zusage wie in lib/seo/forecast-horizon.test.ts, hier auf die griechische Schicht
+  // angewandt: was die Seite VERSPRICHT, muss das sein, was sie HOLT. Der forecast-server holt
+  // forecast_days=16, und die Abschnittszeile der Seite sagt «Πρόγνωση 16 ημερών».
+  //
+  // Die erste Fassung dieser Schicht schrieb an DREI Stellen vierzehn — im Titel und in zwei
+  // Vorlagen der Hauptansicht — weil die Marktmessung sagt, dass griechische Konkurrenten 14
+  // schreiben. Der Titel faellt dem Waechter dort oben auf; die PROSA faellt niemandem auf, und
+  // darum steht sie hier.
+  const HORIZONT = 16;
+  const ZAHLWORT = /δεκα(?:τέσσερ\w*|τεσσάρ\w*|πέντε|πενθήμερ\w*)/;
+
+  it("nennt in keiner Vorlage und in keiner Antwort eine andere Tagzahl als die geholte", () => {
+    const texte: string[] = [];
+    for (const v of EL_CITY_VIEWS) {
+      texte.push(...EL_CITY_FORMES[v].base, ...(EL_CITY_FORMES[v].anemos ?? []));
+    }
+    for (const k of KLEIDIA.slice(0, 40)) {
+      texte.push(elCityTitle("Χ", "el", topos(k))!, ...elCityFaq("el", topos(k)).map((f) => `${f.q} ${f.a}`));
+    }
+    const falsch = texte.filter((t) => ZAHLWORT.test(t) || /\b1[0-5]\b\s*ημερ/.test(t));
+    expect(falsch.map((t) => t.slice(0, 110)), "verspricht einen anderen Horizont").toEqual([]);
+  });
+
+  it("schreibt den Horizont im Titel als Ziffern, damit der Waechter ihn lesen kann", () => {
+    expect(elCityTitle("Χ", "el", topos("gr/patra"))).toContain(`${HORIZONT} ημερών`);
   });
 });
 
