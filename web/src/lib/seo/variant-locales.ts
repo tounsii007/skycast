@@ -364,8 +364,8 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
  "nl": {
   "metaTitle.tomorrow": "Weer {c} morgen – weersverwachting per uur",
   "metaTitle.weekend": "Weer {c} zaterdag en zondag – weekendverwachting",
-  "metaTitle.14-days": "14-daagse weersverwachting voor {c}",
-  "metaTitle.hourly": "Weersverwachting per uur voor {c}",
+  "metaTitle.14-days": "Weer {c} 14 dagen – dag voor dag en per uur",
+  "metaTitle.hourly": "Weer {c} per uur – de komende 24 uur",
   "metaDesc.tomorrow": "Het weer van morgen voor {c}, {co}: temperatuur, weersomstandigheden, kans op regen, wind en UV – plus de volledige verwachting per uur en voor 14 dagen.",
   "metaDesc.weekend": "Het weer dit weekend voor {c}, {co}: maxima, minima, weersomstandigheden en kans op regen voor zaterdag en zondag.",
   "metaDesc.14-days": "De 14-daagse weersverwachting voor {c}, {co}: dagelijkse maxima, minima, weersomstandigheden, kans op regen en UV voor de komende twee weken.",
