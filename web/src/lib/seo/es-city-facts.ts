@@ -624,6 +624,36 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     rasgo: "el valle corta el llano y canaliza el aire frío de la sierra, que de noche baja por él camino de la vega del Tajo",
     matiz: "el término queda unos cien metros por debajo de la rampa de la sierra, y eso le quita dos o tres heladas al mes de noviembre",
   },
+  "es/algete": {
+    prov: "Madrid", ccaa: "Comunidad de Madrid", clima: "mediterraneo-continentalizado",
+    entorno: "entre el páramo y la vega del Jarama, al norte de la comarca",
+    rasgo: "el páramo y la vega están separados por un escalón de unas decenas de metros, y en una noche de calma el aire frío baja de uno al otro y deja dos mínimas distintas",
+    matiz: "las choperas de la vega viven del agua que el río mantiene bajo el suelo, y un verano seco se les nota dos años después en el grosor del anillo",
+  },
+  "es/navalcarnero": {
+    prov: "Madrid", ccaa: "Comunidad de Madrid", clima: "mediterraneo-continentalizado",
+    entorno: "en el suroeste de la comarca madrileña, a unos seiscientos setenta metros",
+    rasgo: "el casco se asienta sobre arenas de arcosa que sueltan el agua en cuanto ha llovido, y es ese suelo pobre el que la garnacha agradece",
+    matiz: "la vendimia cae en septiembre y lo que decide la cosecha es si llueve en la primera quincena, porque la uva ya está hecha y el agua la revienta",
+  },
+  "es/paracuellos-de-jarama": {
+    prov: "Madrid", ccaa: "Comunidad de Madrid", clima: "mediterraneo-continentalizado",
+    entorno: "sobre el cantil que domina la vega del Jarama, al nordeste de la capital",
+    rasgo: "el cantil es de yeso y cae a plomo sobre el río, y la roca blanca devuelve la luz en lugar de guardar el calor como hace la tierra de la vega",
+    matiz: "desde el borde se ven las pistas del aeropuerto, y el viento que decide qué cabecera se usa es el mismo que sube por este valle",
+  },
+  "es/torrelodones": {
+    prov: "Madrid", ccaa: "Comunidad de Madrid", clima: "mediterraneo-continentalizado",
+    entorno: "sobre la rampa del Guadarrama, a unos ochocientos cincuenta metros",
+    rasgo: "a esta altura ya se está dentro de la rampa de la sierra, y la nube de la tarde de verano se forma aquí arriba antes de que en la capital se vea una sola",
+    matiz: "las tormentas de la sierra descargan por la tarde entre mayo y septiembre, y lo que en la capital queda en una nube lejana aquí llega a mojar",
+  },
+  "es/villanueva-de-la-canada": {
+    prov: "Madrid", ccaa: "Comunidad de Madrid", clima: "mediterraneo-continentalizado",
+    entorno: "junto a la orilla del Guadarrama, en el oeste de la comarca madrileña",
+    rasgo: "el río llega aquí con el agua que los embalses de la sierra han dejado pasar, de modo que su nivel cuenta la gestión de arriba y no la lluvia de la semana",
+    matiz: "el caudal responde al deshielo de marzo y abril, así que su mejor mes no es el de más lluvia sino el que sigue al invierno más nevado",
+  },
 
   // ── Cataluña ─────────────────────────────────────────────────────────────────────────────
   "es/barcelona": {
@@ -923,9 +953,29 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     rasgo: "la comarca es un llano cerrado por dos sierras, y el aire que no encuentra salida se queda aquí con lo que lleve dentro",
     matiz: "el llano del Vallès marca en verano dos o tres grados más que la costa a quince kilómetros, y en invierno dos o tres menos",
   },
-  "es/rosas": {
+  // ── `rosas` DESCRIBÍA EL EMPORDÀ Y LA PÁGINA SERVÍA MADRID ────────────────────────────────
+  //
+  // Esta ficha nació con la clave `es/rosas` y su contenido es correcto para la villa del golfo
+  // de Roses. La página de ese slug NO es esa villa. Medido el 08.10.2026:
+  //
+  //     /es/weather/spain/rosas    H1 «El tiempo en Rosas»    40,428 N / 3,594 O   → MADRID
+  //     /es/weather/spain/roses    H1 «El tiempo en Roses»    42,262 N / 3,177 E   → el Empordà
+  //
+  // En el abrigo de la base de datos el slug `rosas` lo tiene un PPLX madrileño de 30.751
+  // habitantes —el barrio de Rosas, en Ciudad Lineal—, y la villa ampurdanesa escribe su nombre
+  // en catalán, `roses` (PPLA3, 19.319). No es una ambigüedad: `ES/rosas` no está en
+  // AMBIGUOUS_SLUGS porque una sola fila lo sostiene, y esa fila es la madrileña. La ficha, por
+  // tanto, hablaba del cabo de Creus y de la tramontana en veintiuna vistas de un barrio de
+  // Madrid, exactamente el error de `us/peoria`.
+  //
+  // Se corrige moviendo la clave, no reescribiendo el texto: lo que estaba mal era el slug. El
+  // barrio madrileño se queda SIN ficha, como el resto de los distritos. Y el `entorno` cambia
+  // de redacción por una razón mecánica además de estética: con la clave `roses`, «en el golfo
+  // de Roses» repetiría el nombre del municipio dentro de su propia frase, que es justo lo que
+  // el guardián del entorno prohíbe.
+  "es/roses": {
     prov: "Girona", ccaa: "Cataluña", clima: "mediterraneo", mar: true, viento: "la tramontana",
-    entorno: "en el golfo de Roses, al abrigo del cabo de Creus",
+    entorno: "en el fondo de un golfo abierto, al abrigo del cabo de Creus",
     rasgo: "el cabo hace de pantalla y la bahía queda a resguardo justo cuando la tramontana sopla más fuerte en el resto del Empordà",
     matiz: "la tramontana suele soplar tres, seis o nueve días seguidos, y el refrán local cuenta así porque es lo que ocurre",
   },
@@ -994,6 +1044,30 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     entorno: "en el centro del Penedès, entre el Garraf y Montserrat",
     rasgo: "el llano está abierto al mar por el sur y cerrado al norte, y la marinada entra cada tarde con un par de horas de retraso",
     matiz: "la viña del cava necesita esa diferencia entre el día y la noche para mantener la acidez, y por eso se planta aquí y no en la costa",
+  },
+  "es/amposta": {
+    prov: "Tarragona", ccaa: "Cataluña", clima: "mediterraneo", mar: true,
+    entorno: "en el vértice del delta del Ebro, donde el río se abre en dos brazos",
+    rasgo: "el delta de delante se hunde unos milímetros al año porque las presas de aguas arriba retienen el limo que antes lo reponía, y el mar le gana terreno",
+    matiz: "la crecida que repartía ese limo llegaba en primavera con el deshielo del Pirineo, y hoy los embalses la recortan antes de que llegue hasta aquí",
+  },
+  "es/manlleu": {
+    prov: "Barcelona", ccaa: "Cataluña", clima: "mediterraneo-continentalizado",
+    entorno: "en la orilla del Ter, en el extremo norte de la plana de Vic",
+    rasgo: "el Ter llega con el agua del Pirineo y con un desnivel aprovechable, y por eso la industria se instaló en su orilla antes de que existiera la red eléctrica",
+    matiz: "el deshielo levanta el caudal en mayo y junio, cuando en la plana ya no llueve, y es entonces cuando el río lleva más agua que la que el cielo da",
+  },
+  "es/vila-seca": {
+    prov: "Tarragona", ccaa: "Cataluña", clima: "mediterraneo", mar: true,
+    entorno: "en el llano del Camp, entre la playa y el complejo industrial",
+    rasgo: "el complejo petroquímico ocupa buena parte del término, y la dirección de sus penachos cuenta a simple vista si manda la brisa de mar o el viento de tierra",
+    matiz: "el agua de riego y de boca llega por canal desde el Ebro, a ochenta kilómetros, y por eso una sequía del Camp se nota aquí más tarde que en la comarca vecina",
+  },
+  "es/vilassar-de-mar": {
+    prov: "Barcelona", ccaa: "Cataluña", clima: "mediterraneo", mar: true,
+    entorno: "sobre la franja del Maresme, entre la sierra litoral y la playa",
+    rasgo: "la franja entre el monte y el agua es tan estrecha y tan abrigada que el invernadero de flor cortada se instaló aquí y no en el llano de detrás",
+    matiz: "la flor se corta los doce meses porque el invierno de esta costa no llega a parar la planta, y el mercado mayorista marca el ritmo semana a semana",
   },
 
   // ── Comunitat Valenciana ─────────────────────────────────────────────────────────────────
@@ -2199,6 +2273,12 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     rasgo: "la punta de Santa Ana la protege del oeste, y eso le da más horas de sol que a la media de la costa cántabra",
     matiz: "un sur seco de invierno puede subir la temperatura por encima de los veinte grados en pleno enero",
   },
+  "es/sama": {
+    prov: "Asturias", ccaa: "Asturias", clima: "oceanico",
+    entorno: "en el valle del Nalón, entre los montes de la Asturias central",
+    rasgo: "el valle va encajado y estrecho, y en una noche de calma el aire frío se queda en el fondo con todo lo que el valle ha echado al aire durante el día",
+    matiz: "esas inversiones se repiten de noviembre a febrero, y son los días en que el aire del valle está peor que el de cualquier punto de la costa",
+  },
 
   // ── Galicia ──────────────────────────────────────────────────────────────────────────────
   "es/vigo": {
@@ -2394,6 +2474,12 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     rasgo: "el aire del noroeste llega ya seco, después de dejar la lluvia en la cordillera, y por eso el cielo se abre antes que en Asturias",
     matiz: "el invierno deja más de ochenta noches de helada, y la nieve cuaja varias veces entre diciembre y marzo",
   },
+  "es/laguna-de-duero": {
+    prov: "Valladolid", ccaa: "Castilla y León", clima: "mediterraneo-continentalizado",
+    entorno: "en la orilla izquierda del Duero, al sur de la capital vallisoletana",
+    rasgo: "tiene al lado una laguna que es un antiguo brazo del río, y esa lámina de agua junto al pinar mantiene la humedad más alta que en el páramo de encima",
+    matiz: "el pinar de al lado se resinaba hasta mediados del siglo pasado, y la resina solo fluye en los meses de calor, de mayo a septiembre",
+  },
 
   // ── Castilla-La Mancha ───────────────────────────────────────────────────────────────────
   "es/albacete": {
@@ -2481,6 +2567,18 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     entorno: "en el llano manchego, en el noroeste de la provincia de Albacete",
     rasgo: "el llano a setecientos metros junta la sequedad de La Mancha con las heladas de la meseta, y la primavera llega aquí con retraso",
     matiz: "el acuífero de debajo sostiene el regadío, y su nivel responde a la lluvia de varios años y no a la de una temporada",
+  },
+  "es/illescas": {
+    prov: "Toledo", ccaa: "Castilla-La Mancha", clima: "mediterraneo-continentalizado",
+    entorno: "en el centro de La Sagra, entre la capital madrileña y Toledo",
+    rasgo: "la comarca es un llano de arcilla sin un río que la cruce, de modo que lo que cae se queda en charcas y en pozos y no se va por ningún cauce",
+    matiz: "el año no pasa de los cuatrocientos litros y los reparte entre el otoño y la primavera, con un verano que se cuenta en tormentas y no en días de lluvia",
+  },
+  "es/sesena": {
+    prov: "Toledo", ccaa: "Castilla-La Mancha", clima: "mediterraneo-continentalizado",
+    entorno: "sobre las cuestas de yeso que caen al Jarama, en el borde norte de Toledo",
+    rasgo: "aquí el valle toca las cotas más bajas de toda la cuenca, y esos ciento cincuenta metros de menos que el páramo se pagan en grados cada tarde de julio",
+    matiz: "el barrio nuevo se levantó de golpe sobre el yeso y no tiene un árbol crecido, de modo que la tarde de agosto no encuentra una sombra en la que caer",
   },
 
   // ── Extremadura ──────────────────────────────────────────────────────────────────────────
@@ -2748,6 +2846,36 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     entorno: "en la vertiente norte de Tenerife, entre la costa y el monte de La Esperanza",
     rasgo: "el término sube de la orilla al bosque, y la viña se planta justo en la franja donde el alisio deja humedad pero no niebla cerrada",
     matiz: "el vino del norte se corta en agosto, antes que en la Península, porque aquí la uva madura con menos calor y más luz",
+  },
+  "es/guia-de-isora": {
+    prov: "Santa Cruz de Tenerife", ccaa: "Canarias", clima: "subtropical", mar: true, calima: true, viento: "los alisios",
+    entorno: "en la vertiente suroeste de Tenerife, entre el Teide y el océano",
+    rasgo: "la isla entera le hace de pantalla al alisio, y el canal que tiene delante queda tan manso que en él viven todo el año los calderones",
+    matiz: "el almendro de las medianías abre la flor ya en enero, dos meses antes que en la Península, porque aquí el invierno no llega a parar el árbol",
+  },
+  "es/mogan": {
+    prov: "Las Palmas", ccaa: "Canarias", clima: "subtropical", mar: true, calima: true, viento: "los alisios",
+    entorno: "en la vertiente suroeste de Gran Canaria, al final de un barranco largo",
+    rasgo: "ese barranco está escalonado por presas de una en una, porque el agua del año llega en dos o tres días y la isla no tiene otra forma de guardarla",
+    matiz: "la poca lluvia cae en días contados de invierno, y hay años en que el cauce no llega a alcanzar el mar ni una sola vez",
+  },
+  "es/pajara": {
+    prov: "Las Palmas", ccaa: "Canarias", clima: "subtropical", mar: true, calima: true, viento: "los alisios",
+    entorno: "en el suroeste de Fuerteventura, desde el istmo hasta la península de Jandía",
+    rasgo: "la cumbre de esa península pasa de los ochocientos metros y su cara norte atrapa la niebla del alisio, que es lo que mantiene allí plantas de laurisilva",
+    matiz: "abajo puede faltar la lluvia un año entero, mientras esa cara alta recoge humedad en forma de niebla casi todas las mañanas del verano",
+  },
+  "es/teguise": {
+    prov: "Las Palmas", ccaa: "Canarias", clima: "subtropical", mar: true, calima: true, viento: "los alisios",
+    entorno: "en el centro norte de Lanzarote, bajo el risco de Famara",
+    rasgo: "ese risco se levanta casi setecientos metros sobre el agua y es lo único de la isla que llega a arrancarle humedad al alisio",
+    matiz: "en el campo no se riega: la capa de picón negro recoge el rocío de cada madrugada y lo entrega a la raíz, y de ahí sale la cosecha del verano",
+  },
+  "es/tias": {
+    prov: "Las Palmas", ccaa: "Canarias", clima: "subtropical", mar: true, calima: true, viento: "los alisios",
+    entorno: "en la vertiente sur de Lanzarote, entre La Geria y el puerto",
+    rasgo: "la viña crece en hoyos excavados en el picón, cada uno con su muro de piedra en media luna, porque sin ese abrigo el viento no dejaría cuajar el fruto",
+    matiz: "la vendimia es la primera de España y arranca a finales de julio, porque a esta latitud la uva hace el grado antes que en cualquier otro viñedo del país",
   },
 
   // ── Ciudades autónomas ───────────────────────────────────────────────────────────────────
