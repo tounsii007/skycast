@@ -963,7 +963,7 @@ describe("el-city-copy: erreicht die Tabelle echte Orte?", () => {
     // steht hier benannt. Verifiziert ist die TATSACHE und nicht das Slug (403 auf die Live-Seite,
     // kein GeoNames-Auszug im Repo) — eine Zeile, die keinen Ort trifft, erscheint nirgends.
     const AUSSERHALB_DES_AUSZUGS = new Set([
-      "gr/thira", "gr/paros", "gr/naxos", "gr/milos", "gr/ios", "gr/sifnos", "gr/tinos",
+      "gr/fira", "gr/paros", "gr/naxos", "gr/milos", "gr/ios", "gr/sifnos", "gr/tinos",
       "gr/andros", "gr/amorgos", "gr/folegandros", "gr/serifos", "gr/kea", "gr/kythnos",
       "gr/patmos", "gr/leros", "gr/symi", "gr/tilos", "gr/nisyros", "gr/astypalaia", "gr/lindos",
     ]);
@@ -971,6 +971,56 @@ describe("el-city-copy: erreicht die Tabelle echte Orte?", () => {
     expect(fremd, `nicht im Auszug und nicht benannt: ${JSON.stringify(fremd)}`).toEqual([]);
     const tot = [...AUSSERHALB_DES_AUSZUGS].filter((k) => !KLEIDIA.includes(k));
     expect(tot, `benannt, aber nicht in der Tabelle: ${JSON.stringify(tot)}`).toEqual([]);
+  });
+
+  it("findet jeden 200-VERIFIZIERTEN griechischen Slug des Repos", () => {
+    // DIE EINZIGE QUELLE IM REPO, die echte Ortsslugs belegt: seo/compare-pairs fuehrt eine
+    // kuratierte Liste, die ihr eigener Kommentar «Unambiguous, 200-verified; the resolve-guard
+    // drops any miss» nennt — jeder Eintrag wurde gegen die ausgelieferte Seite geprueft. Der
+    // Ortsspeicher selbst liegt in Postgres hinter einer Java-Schicht, die lokal nicht startet,
+    // und die Live-Seite ist ueber den proxy mit 403 gesperrt; das hier ist der Ersatz.
+    //
+    // Gemessen am 07.10.2026 fielen VIER von 32 durch, und drei auf dieselbe Weise:
+    //     patra  / patras     das tellurische -ς
+    //     larisa / larissa    ein oder zwei Sigma
+    //     veroia / veria      -οι- gegen -ι-
+    //     thira  / FIRA       der Ort heisst anders als die Insel
+    // Die ersten drei fangen jetzt die mechanischen Paralaggen in elKleidia, die vierte das
+    // EL_SYNONYMA — und dieser Test haelt beide Wege fest.
+    const VERIFIZIERT = [
+      // compare-pairs, GR_CITIES (Festland und grosse Staedte)
+      "athens", "thessaloniki", "patras", "piraeus", "larissa", "volos", "ioannina",
+      "kavala", "chalkida", "serres", "katerini", "kalamata", "trikala", "lamia", "komotini",
+      "alexandroupoli", "xanthi", "agrinio", "drama", "veria", "kozani", "karditsa",
+      // compare-pairs, die Inseln (im Quelltext als DE_HOLIDAY/ISLANDS benannt)
+      "rodos", "kos", "corfu", "mykonos", "naxos", "paros", "fira", "chania", "irakleio", "zakynthos",
+    ];
+    const ohne = VERIFIZIERT.filter((s) => !elPoliFakela({ name: s, slug: s, countryCode: "GR" }));
+    expect(ohne, `verifizierter Slug ohne Fiche: ${JSON.stringify(ohne)}`).toEqual([]);
+  });
+
+  it("laesst die mechanischen Paralaggen kein FREMDES Ziel treffen", () => {
+    // Die Paralaggen sind nur deshalb sicher, weil keine zwei Schluessel dieses Tisches durch sie
+    // aufeinander fallen — sonst koennte eine Stadt die Fiche einer anderen erben, und das ist
+    // genau die Klasse, gegen die die Schattenregel und der Mehrdeutigkeits-Waechter stehen.
+    // Hier wird es BEWIESEN statt angenommen.
+    const paralaggen = (slug: string): string[] => {
+      const out = new Set<string>();
+      if (slug.endsWith("s")) out.add(slug.slice(0, -1));
+      else out.add(`${slug}s`);
+      if (slug.includes("ss")) out.add(slug.replace("ss", "s"));
+      else if (slug.includes("s")) out.add(slug.replace("s", "ss"));
+      if (slug.includes("oi")) out.add(slug.replace("oi", "i"));
+      else if (slug.includes("i")) out.add(slug.replace("i", "oi"));
+      out.delete(slug);
+      return [...out];
+    };
+    const blosse = new Set(KLEIDIA.map((k) => gymnoSlug(k)));
+    const kollision: string[] = [];
+    for (const s of blosse) {
+      for (const p of paralaggen(s)) if (blosse.has(p)) kollision.push(`${s} <-> ${p}`);
+    }
+    expect(kollision, `zwei Schluessel sind Paralaggen voneinander: ${JSON.stringify(kollision)}`).toEqual([]);
   });
 
   it("setzt keinen Schluessel auf einen mehrdeutigen Slug, ohne die Region zu nennen", () => {

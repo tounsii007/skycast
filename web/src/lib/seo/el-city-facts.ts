@@ -708,7 +708,7 @@ export const EL_POLEIS: Readonly<Record<string, ElPoliFakela>> = {
   // Όλα μοιράζονται τον τύπο `aigaio`, τα μελτέμια και — όπου δένει φέρι — το ΑΠΑΓΟΡΕΥΤΙΚΟ, που
   // είναι η ερώτηση με τη μεγαλύτερη πρόθεση του ελληνικού καιρού. Η Λίνδος δεν είναι επιβατικό
   // λιμάνι και δεν το παίρνει.
-  "gr/thira": { nomos: "Κυκλάδων", klima: "aigaio", genos: "f", gen: "Θήρας",
+  "gr/fira": { nomos: "Κυκλάδων", klima: "aigaio", genos: "f", gen: "Θήρας",
     anemos: "τα μελτέμια", nero: "thalassa", limani: true,
     plaisio: "στο χείλος της καλντέρας, πάνω από το βυθισμένο ηφαίστειο" },
   "gr/paros": { nomos: "Κυκλάδων", klima: "aigaio", genos: "f", ait: "Πάρο", gen: "Πάρου",
@@ -943,12 +943,45 @@ export interface ElPoliRef {
  * slug που θα μπορούσε να φτάσει από τη διαδρομή.
  */
 const EL_SYNONYMA: Readonly<Record<string, string>> = {
-  "santorini": "thira",
-  "fira": "thira",
+  // Ο ΕΠΑΛΗΘΕΥΜΕΝΟΣ ΣΛΑΓΚ ΕΙΝΑΙ ΤΟ `fira`. Το seo/compare-pairs κρατάει μια επιμελημένη λίστα
+  // σλαγκ «200-verified, resolve-guarded» και γράφει εκεί ρητά «Santorini (fira)». Η καρτέλα
+  // κλειδώνεται λοιπόν στο fira, και οι δύο άλλες γραφές δείχνουν σε αυτό.
+  "thira": "fira",
+  "santorini": "fira",
   "parikia": "paros",
   "adamas": "milos",
   "plaka": "milos",
 };
+
+/**
+ * ΟΙ ΜΗΧΑΝΙΚΕΣ ΠΑΡΑΛΛΑΓΕΣ ΤΗΣ ΛΑΤΙΝΙΚΗΣ ΓΡΑΦΗΣ.
+ *
+ * Ο Ορτσσπεϊχερ κρατάει ΜΙΑ γραφή ανά πόλη και δεν είναι πάντα εκείνη που θα μάντευε κανείς.
+ * Μετρημένο στις 07.10.2026 εναντίον των 32 επαληθευμένων ελληνικών σλαγκ του compare-pairs:
+ * τέσσερα από τα κλειδιά αυτού του πίνακα έπεφταν έξω, και τα τρία με τον ίδιο τρόπο —
+ *
+ *     patra    / patras     το τελικό -ς
+ *     larisa   / larissa    ένα ή δύο σίγμα
+ *     veroia   / veria      το -οι- έναντι του -ι-
+ *
+ * Αντί να μπαίνει κάθε περίπτωση στο EL_SYNONYMA όταν κάποιος τη δει, η αναζήτηση δοκιμάζει τις
+ * τρεις ΜΕΤΑΤΡΟΠΕΣ. Καθεμία βγαίνει από μετρημένη περίπτωση και καμία δεν είναι εφεύρεση.
+ *
+ * ΑΣΦΑΛΕΣ ΕΠΕΙΔΗ ΕΙΝΑΙ ΜΕΤΡΗΜΕΝΟ: μια παραλλαγή βρίσκει κάτι μόνο αν ΑΥΤΟΣ ο πίνακας έχει το
+ * κλειδί, άρα λάθος ταίριασμα θα απαιτούσε δύο δικά μας κλειδιά να είναι παραλλαγές μεταξύ τους.
+ * Ο φύλακας στο el-city-copy.test αποδεικνύει ότι δεν συμβαίνει.
+ */
+function elParallages(slug: string): string[] {
+  const out = new Set<string>();
+  if (slug.endsWith("s")) out.add(slug.slice(0, -1));
+  else out.add(`${slug}s`);
+  if (slug.includes("ss")) out.add(slug.replace("ss", "s"));
+  else if (slug.includes("s")) out.add(slug.replace("s", "ss"));
+  if (slug.includes("oi")) out.add(slug.replace("oi", "i"));
+  else if (slug.includes("i")) out.add(slug.replace("i", "oi"));
+  out.delete(slug);
+  return [...out];
+}
 
 /** Τα κλειδιά με τα οποία μπορεί να αναζητηθεί ένας τόπος — το slug που φέρνει ο καλών και,
  *  δεύτερο, το slug του ονόματος. Ξαναγραμμένο εδώ αντί να εισαχθεί από το city-desc-overrides,
@@ -964,6 +997,11 @@ function elKleidia(name: string, slug?: string, region?: string): { perifereia: 
   };
   if (slug) prosthese(slug.toLowerCase());
   prosthese(slugify(name));
+  // Οι μηχανικές παραλλαγές ΤΕΛΕΥΤΑΙΕΣ: η ακριβής γραφή προηγείται πάντα.
+  for (const s of [slug?.toLowerCase(), slugify(name)]) {
+    if (!s) continue;
+    for (const p of elParallages(s)) prosthese(p);
+  }
   const r = region?.toLowerCase();
   // Το περιφερειακό κλειδί μπαίνει ΠΡΩΤΟ: όπου υπάρχει, είναι το πιο συγκεκριμένο που έχουμε.
   const perifereia = r ? gymna.map((k) => `gr/${r}/${k.slice(3)}`) : [];
