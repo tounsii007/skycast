@@ -687,6 +687,87 @@ export const EL_POLEIS: Readonly<Record<string, ElPoliFakela>> = {
   "gr/mykonos": { nomos: "Κυκλάδων", klima: "aigaio", genos: "f", ait: "Μύκονο", gen: "Μυκόνου",
     anemos: "τα μελτέμια", nero: "thalassa", limani: true,
     plaisio: "στο γυμνό από δέντρα νησί του βόρειου συμπλέγματος, απέναντι από τη Δήλο" },
+
+  // ── ΧΑΡΓΗ 1: ΤΑ ΝΗΣΙΑ ─────────────────────────────────────────────────────────────────────
+  //
+  // Ο Ορτσσπεϊχερ κρατάει 7.370 ελληνικούς τόπους και ο ΑΥΤΟΝΟΜΟΣ ΑΥΞΟΥΓΟΣ του repo (lib/
+  // outlook-cities) μόνο τους 200 μεγαλύτερους. Οι 200 είναι καλυμμένοι. Αυτό που ΔΕΝ είναι
+  // καλυμμένο βρίσκεται από κάτω, και για την Ελλάδα είναι σχεδόν όλος ο τουρισμός: ο κανόνας
+  // `primaryCityRobots` κρατάει την πρώτη σελίδα ενός ΔΙΟΙΚΗΤΙΚΟΥ ΕΔΡΑΝΟΥ indexable σε ΟΠΟΙΟΝ-
+  // ΔΗΠΟΤΕ πληθυσμό (seo/robots: isAdminSeat, PPLC/PPLA/PPLA2/PPLA3/PPLG) — και οι έδρες των
+  // νησιωτικών δήμων είναι ακριβώς οι τόποι όπου ο πληθυσμός μετράει λάθος την αξία. Η Θήρα έχει
+  // λιγότερους από δεκαπέντε χιλιάδες κατοίκους και δύο εκατομμύρια διανυκτερεύσεις.
+  //
+  // Ίδιο εύρημα με τους 129 ιταλικούς τουριστικούς τόπους του v1.38.77 («η σιτμάπ δεν είναι το
+  // indexable απόθεμα»), και η ίδια απάντηση — με ΜΙΑ διαφορά που λέγεται καθαρά: εκείνη η παρτίδα
+  // ελέγχθηκε ΟΡΤ-ΟΡΤ στη ζωντανή σελίδα. Εδώ ο proxy απαγορεύει weathervio.com (403) και ο
+  // δείκτης του GeoNames δεν είναι στο repo, άρα το slug κάθε γραμμής ΔΕΝ είναι επαληθευμένο. Η
+  // ζημιά είναι φραγμένη: το elKleidia δοκιμάζει και το slugify(ΟΝΟΜΑ), και μια καρτέλα που δεν
+  // βρίσκει τόπο δεν εμφανίζεται πουθενά. Τα ΓΕΓΟΝΟΤΑ κάθε γραμμής είναι επαληθευμένα.
+  //
+  // Όλα μοιράζονται τον τύπο `aigaio`, τα μελτέμια και — όπου δένει φέρι — το ΑΠΑΓΟΡΕΥΤΙΚΟ, που
+  // είναι η ερώτηση με τη μεγαλύτερη πρόθεση του ελληνικού καιρού. Η Λίνδος δεν είναι επιβατικό
+  // λιμάνι και δεν το παίρνει.
+  "gr/thira": { nomos: "Κυκλάδων", klima: "aigaio", genos: "f", gen: "Θήρας",
+    anemos: "τα μελτέμια", nero: "thalassa", limani: true,
+    plaisio: "στο χείλος της καλντέρας, πάνω από το βυθισμένο ηφαίστειο" },
+  "gr/paros": { nomos: "Κυκλάδων", klima: "aigaio", genos: "f", ait: "Πάρο", gen: "Πάρου",
+    anemos: "τα μελτέμια", nero: "thalassa", limani: true,
+    plaisio: "στον κόλπο της Παροικιάς, απέναντι από την Αντίπαρο" },
+  "gr/naxos": { nomos: "Κυκλάδων", klima: "aigaio", genos: "f", ait: "Νάξο", gen: "Νάξου",
+    anemos: "τα μελτέμια", nero: "thalassa", limani: true,
+    plaisio: "κάτω από τον Ζα, το ψηλότερο βουνό των νησιών" },
+  "gr/milos": { nomos: "Κυκλάδων", klima: "aigaio", genos: "f", ait: "Μήλο", gen: "Μήλου",
+    anemos: "τα μελτέμια", nero: "thalassa", limani: true,
+    plaisio: "στον μεγάλο κλειστό κόλπο ενός ηφαιστειακού νησιού" },
+  "gr/ios": { nomos: "Κυκλάδων", klima: "aigaio", genos: "f", ait: "Ίο", gen: "Ίου",
+    anemos: "τα μελτέμια", nero: "thalassa", limani: true,
+    plaisio: "στον αμφιθεατρικό οικισμό πάνω από το λιμάνι του Γιαλού" },
+  "gr/sifnos": { nomos: "Κυκλάδων", klima: "aigaio", genos: "f", ait: "Σίφνο", gen: "Σίφνου",
+    anemos: "τα μελτέμια", nero: "thalassa", limani: true,
+    plaisio: "στις πεζούλες πάνω από το λιμάνι των Καμαρών" },
+  "gr/tinos": { nomos: "Κυκλάδων", klima: "aigaio", genos: "f", ait: "Τήνο", gen: "Τήνου",
+    anemos: "τα μελτέμια", nero: "thalassa", limani: true,
+    plaisio: "κάτω από τα περιστεριώνια και τον Εξώμβουργο" },
+  "gr/andros": { nomos: "Κυκλάδων", klima: "aigaio", genos: "f", ait: "Άνδρο", gen: "Άνδρου",
+    anemos: "τα μελτέμια", nero: "thalassa", limani: true,
+    plaisio: "στις ρεματιές του βορειότερου από τα μεγάλα νησιά" },
+  "gr/amorgos": { nomos: "Κυκλάδων", klima: "aigaio", genos: "f", ait: "Αμοργό", gen: "Αμοργού",
+    anemos: "τα μελτέμια", nero: "thalassa", limani: true,
+    plaisio: "στον απόκρημνο βράχο της Χώρας, πάνω από τη Χοζοβιώτισσα" },
+  "gr/folegandros": { nomos: "Κυκλάδων", klima: "aigaio", genos: "f", ait: "Φολέγανδρο", gen: "Φολεγάνδρου",
+    anemos: "τα μελτέμια", nero: "thalassa", limani: true,
+    plaisio: "στο κάστρο πάνω από τον γκρεμό των διακοσίων μέτρων" },
+  "gr/serifos": { nomos: "Κυκλάδων", klima: "aigaio", genos: "f", ait: "Σέριφο", gen: "Σερίφου",
+    anemos: "τα μελτέμια", nero: "thalassa", limani: true,
+    plaisio: "στον αμφιθεατρικό βράχο πάνω από το Λιβάδι" },
+  "gr/kea": { nomos: "Κυκλάδων", klima: "aigaio", genos: "f", gen: "Κέας",
+    anemos: "τα μελτέμια", nero: "thalassa", limani: true,
+    plaisio: "στο κοντινότερο από τα νησιά προς την αττική ακτή" },
+  "gr/kythnos": { nomos: "Κυκλάδων", klima: "aigaio", genos: "f", ait: "Κύθνο", gen: "Κύθνου",
+    anemos: "τα μελτέμια", nero: "thalassa", limani: true,
+    plaisio: "στα θερμά λουτρά της βόρειας πλευράς" },
+  "gr/patmos": { nomos: "Δωδεκανήσου", klima: "aigaio", genos: "f", ait: "Πάτμο", gen: "Πάτμου",
+    anemos: "τα μελτέμια", nero: "thalassa", limani: true,
+    plaisio: "κάτω από το καστρομονάστηρο του Ιωάννη" },
+  "gr/leros": { nomos: "Δωδεκανήσου", klima: "aigaio", genos: "f", ait: "Λέρο", gen: "Λέρου",
+    anemos: "τα μελτέμια", nero: "thalassa", limani: true,
+    plaisio: "στον βαθύ φυσικό λιμένα του Λακκιού" },
+  "gr/symi": { nomos: "Δωδεκανήσου", klima: "aigaio", genos: "f", gen: "Σύμης",
+    anemos: "τα μελτέμια", nero: "thalassa", limani: true,
+    plaisio: "στον αμφιθεατρικό Γιαλό των νεοκλασικών σπιτιών" },
+  "gr/tilos": { nomos: "Δωδεκανήσου", klima: "aigaio", genos: "f", ait: "Τήλο", gen: "Τήλου",
+    anemos: "τα μελτέμια", nero: "thalassa", limani: true,
+    plaisio: "στο μικρό νησί ανάμεσα στην Κω και στη Ρόδο" },
+  "gr/nisyros": { nomos: "Δωδεκανήσου", klima: "aigaio", genos: "f", ait: "Νίσυρο", gen: "Νισύρου",
+    anemos: "τα μελτέμια", nero: "thalassa", limani: true,
+    plaisio: "στον οικισμό γύρω από τον κρατήρα του ενεργού ηφαιστείου" },
+  "gr/astypalaia": { nomos: "Δωδεκανήσου", klima: "aigaio", genos: "f", gen: "Αστυπάλαιας",
+    anemos: "τα μελτέμια", nero: "thalassa", limani: true,
+    plaisio: "στο πεταλουδόσχημο νησί με το ενετικό κάστρο ψηλά" },
+  "gr/lindos": { nomos: "Δωδεκανήσου", klima: "aigaio", genos: "f", ait: "Λίνδο", gen: "Λίνδου",
+    anemos: "τα μελτέμια", nero: "thalassa",
+    plaisio: "κάτω από την ακρόπολη, ανάμεσα στους δύο κολπίσκους" },
   // ── Τα υπόλοιπα προάστια της Αττικής και της Θεσσαλονίκης ───────────────────────────────
   // Μικρότερα από τα παραπάνω, ίδιος νομός και ίδιο κλίμα — μόνο το πλαίσιο τα ξεχωρίζει, και
   // γι' αυτό είναι υποχρεωτικό.
@@ -851,15 +932,38 @@ export interface ElPoliRef {
   region?: string;
 }
 
+/**
+ * ΔΥΟ ΓΡΑΦΕΣ, ΜΙΑ ΚΑΡΤΕΛΑ. Μερικά νησιά κυκλοφορούν με δύο λατινικές γραφές και ο Ορτσσπεϊχερ
+ * κρατάει τη μία: η Θήρα είναι «Santorini» για τον ταξιδιώτη και «Thíra» για το GeoNames, το
+ * λιμάνι της Μήλου είναι ο «Adámas». Αντί να γραφτεί η ίδια καρτέλα δύο φορές — που θα έσπαγε τη
+ * μοναδικότητα του `plaisio` και θα ήταν δύο αλήθειες να συντηρηθούν — το δεύτερο slug δείχνει
+ * εδώ στο πρώτο.
+ *
+ * ΔΕΝ είναι λίστα εξωνυμίων· αυτή είναι στο place-greek-exonyms. Εδώ μπαίνει μόνο το ΛΑΤΙΝΙΚΟ
+ * slug που θα μπορούσε να φτάσει από τη διαδρομή.
+ */
+const EL_SYNONYMA: Readonly<Record<string, string>> = {
+  "santorini": "thira",
+  "fira": "thira",
+  "parikia": "paros",
+  "adamas": "milos",
+  "plaka": "milos",
+};
+
 /** Τα κλειδιά με τα οποία μπορεί να αναζητηθεί ένας τόπος — το slug που φέρνει ο καλών και,
  *  δεύτερο, το slug του ονόματος. Ξαναγραμμένο εδώ αντί να εισαχθεί από το city-desc-overrides,
  *  γιατί εκείνο το άρθρωμα σέρνει πίσω του δεκάδες megabyte πορτρέτων και τίποτε από αυτά δεν
  *  χρειάζεται για να διαβαστεί ένα κλειδί. */
 function elKleidia(name: string, slug?: string, region?: string): { perifereia: string[]; gymna: string[] } {
   const gymna: string[] = [];
-  if (slug) gymna.push(`gr/${slug.toLowerCase()}`);
-  const bySlugify = `gr/${slugify(name)}`;
-  if (!gymna.includes(bySlugify)) gymna.push(bySlugify);
+  const prosthese = (s: string) => {
+    const k = `gr/${s}`;
+    if (!gymna.includes(k)) gymna.push(k);
+    const syn = EL_SYNONYMA[s];
+    if (syn && !gymna.includes(`gr/${syn}`)) gymna.push(`gr/${syn}`);
+  };
+  if (slug) prosthese(slug.toLowerCase());
+  prosthese(slugify(name));
   const r = region?.toLowerCase();
   // Το περιφερειακό κλειδί μπαίνει ΠΡΩΤΟ: όπου υπάρχει, είναι το πιο συγκεκριμένο που έχουμε.
   const perifereia = r ? gymna.map((k) => `gr/${r}/${k.slice(3)}`) : [];

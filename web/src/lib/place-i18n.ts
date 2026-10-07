@@ -901,6 +901,26 @@ for (const [en, ja] of Object.entries(JA_CITY_NAMES)) {
   if (!EXONYM_CC[en]) EXONYM_CC[en] = "JP";
 }
 
+// DIE GRIECHISCHEN NAMEN WERDEN AUF GRIECHENLAND FESTGENAGELT — dieselbe Zeile und derselbe Grund
+// wie beim japanischen Block darueber. Eine eigene Schleife, weil GREEK_EXONYMS viel weiter oben
+// eingehaengt wird (vor der Deklaration von EXONYM_CC) und der Einhang dort die Schreibungen
+// registrieren MUSS, bevor CC_EXONYMS gelesen wird.
+//
+// CITY_LOOKUP ist nach NAMEN geschluesselt, also galt ein griechischer Name bisher fuer JEDEN
+// gleichnamigen Ort der Welt. Gemessen am 07.10.2026: 192 der 194 Zeilen waren so offen. Nur
+// Spárti und Trípoli waren festgenagelt, und zwar von Hand, weil sie beim Schreiben aufgefallen
+// waren — der Rest nicht, und unter den Namen der Inselcharge sind mehrere, die es mehrfach gibt:
+// Andros liegt auch auf den Bahamas, Milos, Paros, Naxos, Patmos, Symi und Lindos kommen anderswo
+// vor. `appliesIn` liest EXONYM_CC und gibt fuer ein fremdes Land den lateinischen Namen zurueck,
+// was dort genau das Richtige ist.
+//
+// `if (!...)` und nicht `??= "GR"` aus dem Grund, den die japanische Schicht nennt: ein Name, der
+// schon ein Heimatland traegt, behaelt es. Trípoli steht mit LY dort und wird ueber CC_EXONYMS
+// bedient — ohne diese Bedingung waere die libysche Hauptstadt griechisch geworden.
+for (const en of Object.keys(GREEK_EXONYMS)) {
+  if (!EXONYM_CC[en]) EXONYM_CC[en] = "GR";
+}
+
 /**
  * Country-specific rows for a name that exists in TWO countries with DIFFERENT established
  * exonyms. CITY_LOOKUP is keyed by NAME and holds exactly one row per spelling, so the second

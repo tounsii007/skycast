@@ -101,9 +101,40 @@ describe("griechische Exonyme: der Umfang", () => {
     // Schluessel eine auslaendische Stadt, wuerde diese Tabelle eine Seite anfassen, die
     // ausserhalb der Kampagne liegt — und CITY_LOOKUP ist nach NAMEN geschluesselt, also waere
     // das nicht auf Griechenland begrenzbar.
+    //
+    // ── WARUM ES EINE ZWEITE LISTE GIBT (07.10.2026) ────────────────────────────────────────
+    //
+    // `GR_CITIES` ist NICHT der Ortsspeicher, sondern lib/outlook-cities: die 200 GROESSTEN je
+    // Land, erzeugt fuer die Karte. Der Speicher selbst fuehrt 7.370 griechische Orte und liegt
+    // in Postgres, hinter einer Java-Schicht, die lokal nicht startet. Solange diese Tabelle die
+    // 200 abbildete, war der Test ein echter Umfangsbeweis. Seit der Inselcharge ist er es nur
+    // noch fuer die 200 — denn der INDEXIERBARE Bestand ist groesser als die 200:
+    // `primaryCityRobots` haelt die erste Seite eines Verwaltungssitzes bei JEDEM Pflichtwert
+    // indexierbar (seo/robots, isAdminSeat), und die Inseln sind genau die Orte, bei denen die
+    // Einwohnerzahl die Suchnachfrage falsch misst.
+    //
+    // Die Antwort ist nicht, den Test zu loeschen, sondern ihn zu TEILEN: wer in den 200 steht,
+    // muss dort stehen (unveraendert streng); wer darunter liegt, steht HIER benannt, mit dem
+    // Grund. Die Liste darf nicht still wachsen — eine neue Zeile ohne Eintrag macht den Test rot.
+    // Verifiziert ist bei diesen Zeilen die TATSACHE (der Ort, sein Nomos, sein Name), NICHT das
+    // Slug: der proxy sperrt weathervio.com mit 403 und der GeoNames-Auszug liegt nicht im Repo.
+    // Darum steht jeder Name mit UND ohne Akzent — registerSpellings faltet keine Akzente.
+    const AUSSERHALB_DES_AUSZUGS = new Set([
+      // Kykladen — Sitze der Inseldemen, jeder ein Faehrhafen
+      "Thíra", "Thira", "Santorini", "Fira", "Páros", "Paros", "Parikia",
+      "Náxos", "Naxos", "Mílos", "Milos", "Adámas", "Adamas", "Íos", "Ios",
+      "Sífnos", "Sifnos", "Tínos", "Tinos", "Ándros", "Andros", "Amorgós", "Amorgos",
+      "Folégandros", "Folegandros", "Sérifos", "Serifos", "Kéa", "Kea", "Kýthnos", "Kythnos",
+      // Dodekanes — dieselbe Begruendung; Lindos ist kein Faehrhafen, aber Sitz einer Demeneinheit
+      "Pátmos", "Patmos", "Léros", "Leros", "Sými", "Symi", "Tílos", "Tilos",
+      "Nísyros", "Nisyros", "Astypálaia", "Astypalaia", "Líndos", "Lindos",
+    ]);
     const imSpeicher = new Set(GR_CITIES.map((c) => c.name));
-    const fremd = Object.keys(GREEK_EXONYMS).filter((en) => !imSpeicher.has(en));
-    expect(fremd, `nicht im griechischen Teil des Ortsspeichers: ${JSON.stringify(fremd)}`).toEqual([]);
+    const fremd = Object.keys(GREEK_EXONYMS).filter((en) => !imSpeicher.has(en) && !AUSSERHALB_DES_AUSZUGS.has(en));
+    expect(fremd, `nicht im Auszug und nicht benannt: ${JSON.stringify(fremd)}`).toEqual([]);
+    // Und die Liste darf keine Namen fuehren, die es in der Tabelle nicht mehr gibt.
+    const tot = [...AUSSERHALB_DES_AUSZUGS].filter((en) => !(en in GREEK_EXONYMS));
+    expect(tot, `benannt, aber nicht in der Tabelle: ${JSON.stringify(tot)}`).toEqual([]);
   });
 
   it("laesst die griechische Seite einer auslaendischen Stadt, wie sie war", () => {
