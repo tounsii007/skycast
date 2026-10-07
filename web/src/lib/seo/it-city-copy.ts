@@ -545,9 +545,17 @@ export function itCityTitle(label: string, lang: string, place: ItCittaRef): str
  * ritardo stagionale, che è la cosa che il valore del giorno non dice e che non cambia da un
  * passaggio del robot all'altro.
  *
- * E il lago ha una risposta PROPRIA, non una variante di quella del mare: un lago prealpino
- * ha una massa d'acqua molto minore e si scalda e si raffredda in settimane invece che in
- * mesi. Dargli la risposta del mare direbbe il contrario del vero.
+ * E il lago ha una risposta PROPRIA, non una variante di quella del mare: un lago ha una massa
+ * d'acqua molto minore e si scalda e si raffredda in settimane invece che in mesi. Dargli la
+ * risposta del mare direbbe il contrario del vero.
+ *
+ * La risposta diceva «un lago PREALPINO», e per 34 delle 42 righe con `acqua: "lago"` era vero.
+ * Per le altre otto no: i tre invasi lucani (Pignola, Senise, Spinoso), Bracciano e Anguillara
+ * dentro un cratere vulcanico, e i tre comuni del Trasimeno. Lo stesso errore di quando la
+ * meccanica del clima sublitoraneo parlava del mare e finiva su Perugia: una frase scritta per
+ * un caso finisce su tutti, e il torto non si vede nel modulo ma sulla pagina. Il fatto —
+ * massa d'acqua minore, inerzia di settimane, strato freddo sotto — vale per ogni lago, quindi
+ * l'aggettivo era l'unica cosa da togliere.
  *
  * LA TERZA DOVE IL VENTO HA UN NOME. Che sia una domanda vera è misurato: fra i suggerimenti
  * di «vento trieste» c'è «vento trieste NOME». E {vento} non tocca mai un verbo —
@@ -615,7 +623,7 @@ export function itCityFaq(
   if (f.acqua === "lago") {
     faq.push({
       q: `Qual è la temperatura dell'acqua del lago ${a}?`,
-      a: `Un lago prealpino non si comporta come il mare: la massa d'acqua è molto minore, quindi si scalda e si raffredda in settimane invece che in mesi, e in superficie può diventare tiepido molto prima del mare alla stessa latitudine. Sotto resta però uno strato freddo che l'estate non raggiunge. ${nome} ${pos}, ${f.quadro}, e proprio questa differenza fra superficie e fondo è ciò che rende il bagno ingannevole a inizio stagione.`,
+      a: `Un lago non si comporta come il mare: la massa d'acqua è molto minore, quindi si scalda e si raffredda in settimane invece che in mesi, e in superficie può diventare tiepido molto prima del mare alla stessa latitudine. Sotto resta però uno strato freddo che l'estate non raggiunge. ${nome} ${pos}, ${f.quadro}, e proprio questa differenza fra superficie e fondo è ciò che rende il bagno ingannevole a inizio stagione.`,
     });
   }
   return faq;

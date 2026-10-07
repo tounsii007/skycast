@@ -97,7 +97,8 @@ const NON_FUSA = /\b(di|a|da|in|su)\s+(il|lo|la|i|gli|le|l')\s/;
  *  significa non trovare mai niente. */
 const PREPOSIZIONI = new RegExp(
   "^(?:" +
-    "(?:a|ad|ai|al|alla|alle|allo|agli|coi|col|con|da|dai|dal|dalla|dalle|dallo|dagli|davanti" +
+    "(?:a|accanto|ad|ai|al|alla|alle|allo|agli|coi|col|con|da|dai|dal|dalla|dalle|dallo|dagli" +
+    "|davanti" +
     "|degli|dei|del|della|delle|dello|dentro|di|dietro|dove|fino|fra|in|intorno|lungo|negli" +
     "|nei|nel|nella|nelle|nello|oltre|per|presso|sopra|sotto|su|sugli|sui|sul|sulla|sulle" +
     "|sullo|tra|verso|bianca|circondata|incassata|stretta)\\s" +
@@ -215,7 +216,8 @@ describe("it-city-facts: la tabella", () => {
       // E deve cominciare con una PREPOSIZIONE, semplice o articolata, altrimenti non si
       // incastra dopo la virgola. L'elenco e scritto per intero: la prima stesura di questo
       // test ne aveva dimenticate due — `sotto` e `sullo` — e ha segnalato come difettosi
-      // quattro inquadramenti perfetti (Carrara, Messina, Nuoro, Reggio Calabria). Un
+      // quattro inquadramenti perfetti (Carrara, Messina, Nuoro, Reggio Calabria). Poi
+      // mancava `accanto`, e la lista ha accusato Pignola e Campello sul Clitunno. Un
       // guardiano con l'elenco incompleto accusa il corpus di un errore proprio.
       if (!PREPOSIZIONI.test(f.quadro)) {
         male.push(`${k}: quadro non comincia con una preposizione — «${f.quadro.slice(0, 40)}»`);
@@ -236,6 +238,44 @@ describe("it-city-facts: la tabella", () => {
       // accusa il corpus di una desinenza che appartiene a un nome proprio.
       if (/\b[a-zàèéìòù]+(?:arono|erono|irono|ettero|ennero)\b|\b(?:fu|furono|nacque|sorse|giunse|raggiunse|distrusse|seppellì)\b/.test(f.quadro)) {
         male.push(`${k}: quadro racconta un evento passato — «${f.quadro.slice(0, 50)}»`);
+      }
+      // E il quadro non PUÒ collocare il luogo dentro se stesso. «Maniago si trova in Friuli, ai
+      // piedi delle Prealpi Carniche, nella città dei coltelli»: la città dei coltelli È Maniago,
+      // e come terzo membro di un elenco di luoghi la frase dice che Maniago si trova in Maniago.
+      // Come apposizione sarebbe giusta — «Maniago, la città dei coltelli» — ma qui il quadro
+      // entra sempre dopo una virgola in una catena locativa, quindi la perifrasi non ci sta.
+      // Trovato leggendo la charge 9 (sei righe nuove) e misurato poi su tutta la tabella: ce
+      // n'erano altre quattro gia pubblicate, Maniago, Casamassima, Barile e Castelfidardo.
+      // `\b` finale NO: «città» termina in à, e in JavaScript \b è ASCII — dopo una lettera
+      // accentata non c'è alcun confine, quindi `città\b` non ha mai corrisposto e la prima
+      // stesura di questo guardiano è passata VERDE con Camerino difettoso sotto gli occhi.
+      // È la seconda volta nello stesso file (prima era `/^(è|si trova)\b/`): la coda va scritta
+      // come un lookahead Unicode.
+      if (/\b(?:nel|nella|in un|in una)\s+(?:paese|città|patria|capitale|borgo)(?!\p{L})/u.test(f.quadro)) {
+        male.push(`${k}: quadro colloca il luogo dentro se stesso — «${f.quadro.slice(-40)}»`);
+      }
+    }
+    expect(male).toEqual([]);
+  });
+
+  // La risposta del lago vale per QUARANTADUE luoghi in nove regioni: Garda e Lario, ma anche i
+  // tre invasi lucani, Bracciano dentro il suo cratere e il Trasimeno. Diceva «un lago
+  // prealpino», e per otto di quei quarantadue era falso — lo stesso errore della meccanica
+  // sublitoranea che parlava del mare e finiva su Perugia. Una frase condivisa da tutto il
+  // corpus non puo portare un aggettivo che ne descrive una parte.
+  it("non lega la risposta del lago a una sola geografia", () => {
+    const LEGAMI = /\b(prealpin|alpin|padan|lombard|ventin|mediterrane|del Garda|insubric)/i;
+    const male: string[] = [];
+    for (const k of ["it/riva-del-garda", "it/pignola", "it/bracciano", "it/spinoso"]) {
+      const f = IT_CITTA[k];
+      expect(f?.acqua, `${k} deve avere acqua: "lago" perche questo test lo usi`).toBe("lago");
+      const risposta = itCityFaq("it", { slug: k.slice(3), countryCode: "IT", name: "X" })
+        .find((q) => q.q.includes("lago"))?.a;
+      expect(risposta, `${k}: manca la domanda del lago`).toBeTruthy();
+      // Il quadro del luogo puo nominare la sua geografia; la parte CONDIVISA no.
+      const condivisa = risposta!.split(" X ")[0];
+      if (LEGAMI.test(condivisa)) {
+        male.push(`${k}: la parte condivisa lega il lago a una geografia — «${condivisa.slice(0, 60)}»`);
       }
     }
     expect(male).toEqual([]);

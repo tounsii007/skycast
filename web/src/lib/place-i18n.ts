@@ -124,6 +124,38 @@ const CITY_EXONYMS: Names[] = [
   // lavorera su quelle — aggiungerli adesso sarebbe il contrario di «solo in italiano».
   { en: "Padua", it: "Padova" },
   { en: "Mantua", it: "Mantova" },
+  // ── Valle d'Aosta: otto nomi che l'archivio scrive senza i segni che li compongono ──────
+  //
+  // Questi NON sono esonimi. «Verrès» e «Verres» sono la stessa parola, e la seconda non e una
+  // grafia italiana del nome francese: e il nome con l'accento caduto. Misurato il 07.10.2026
+  // leggendo il <title> delle 43 pagine comunali valdostane in italiano: 35 sono corrette, 8 no.
+  //
+  //   Chatillon            →  Châtillon        (circonflesso assente)
+  //   Etroubles            →  Étroubles        (accento assente sulla maiuscola)
+  //   Hone                 →  Hône             (circonflesso assente)
+  //   Jovencan             →  Jovençan         (cediglia assente)
+  //   Verres               →  Verrès           (accento assente)
+  //   Antey-Saint-Andrè    →  Antey-Saint-André  (grave invece di acuto)
+  //   Saint Marcel         →  Saint-Marcel     (trattino assente)
+  //   Prè Saint Didier     →  Pré-Saint-Didier (accento sbagliato E due trattini assenti)
+  //
+  // Gli ultimi tre sono i piu gravi: un accento girato e un nome composto spezzato non sono una
+  // semplificazione tipografica, sono un errore ortografico sul nome proprio del comune — e sta
+  // nel titolo, nell'h1 e in ogni frase che nomina il luogo.
+  //
+  // Come per Padova entra SOLO `it`: le altre lingue ricevevano il nome grezzo e ora ricevono
+  // `entry.en`, che e la stessa parola. Il difetto resta quindi visibile fuori dall'italiano, e
+  // questo e detto apposta: la radice sta nell'archivio dei luoghi, non qui, e qui c'e il rimedio
+  // per l'incarico in corso. Nessuna riga ha bisogno del vincolo di paese: dove questi nomi
+  // esistono anche in Francia o in Svizzera, la grafia con l'accento e corretta anche la.
+  { en: "Chatillon", it: "Châtillon" },
+  { en: "Etroubles", it: "Étroubles" },
+  { en: "Hone", it: "Hône" },
+  { en: "Jovencan", it: "Jovençan" },
+  { en: "Verres", it: "Verrès" },
+  { en: "Antey-Saint-Andrè", it: "Antey-Saint-André" },
+  { en: "Saint Marcel", it: "Saint-Marcel" },
+  { en: "Prè Saint Didier", it: "Pré-Saint-Didier" },
   { en: "Prague", de: "Prag", ca: "Praga", fr: "Prague", es: "Praga", it: "Praga", pt: "Praga", nl: "Praag", pl: "Praga", ru: "Прага", cs: "Praha", el: "Πράγα", ar: "براغ", fa: "پراگ", hu: "Prága", lv: "Prāga" },
   { en: "Warsaw", de: "Warschau", fr: "Varsovie", es: "Varsovia", it: "Varsavia", pt: "Varsóvia", nl: "Warschau", pl: "Warszawa", ru: "Варшава", ar: "وارسو", fa: "ورشو", cs: "Varšava", sk: "Varšava", hu: "Varsó", ro: "Varșovia", hr: "Varšava", sl: "Varšava", lt: "Varšuva", lv: "Varšava", et: "Varssavi", fi: "Varsova", is: "Varsjá", ca: "Varsòvia", tr: "Varşova" },
   { en: "Cracow", ca: "Cracòvia", de: "Krakau", fr: "Cracovie", es: "Cracovia", it: "Cracovia", pt: "Cracóvia", nl: "Krakau", pl: "Kraków", ru: "Краков", ar: "كراكوف", fa: "کراکوف" },
