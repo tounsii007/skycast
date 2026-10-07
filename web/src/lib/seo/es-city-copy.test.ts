@@ -151,6 +151,11 @@ describe("es-city-facts: die Tabelle", () => {
     const GEPRUEFT = new Map([
       // Slug  →  wer den blossen Slug haelt, und ob unsere Zeile DEN beschreibt
       ["ibiza", "Balearic Islands — und Eivissa IST balearisch, der Zwilling liegt in Madrid"],
+      // Den blossen Slug haelt die Gemeinde in Albacete, der Madrider Zwilling ist shadowed. Die
+      // ausgelieferte Seite bestaetigt es am 07.10.2026 im Titel: „El tiempo en Hellin
+      // (Castilla-La Mancha)". Die erste Abfrage lief in ein 504 — die dynamische Schicht war an
+      // diesem Tag wacklig; eine Fehlantwort ist KEIN Befund und der Versuch wurde wiederholt.
+      ["hellin", "Castille-La Mancha — die Gemeinde in Albacete, der Zwilling liegt in Madrid"],
       ["san-fernando", "Andalusia — die Insel in der Bucht von Cádiz, der Zwilling ist kanarisch"],
       // Mehrdeutig INNERHALB des Baskenlands (SAME_REGION_SLUGS). Den blossen Slug haelt die
       // Gipuzkoer Gemeinde: die ausgelieferte Seite nennt am 07.10.2026 Donostia und Irun als

@@ -10,7 +10,7 @@
 //
 // ── UND WARUM DIESE KLASSE SPANISCHE ORTE ANDERS TRIFFT ───────────────────────────────────────
 //
-// Gemessen ueber alle Gemeinden der spanischen Tabelle in dreizehn Sprachen: 26 bekommen ein
+// Gemessen ueber alle Gemeinden der spanischen Tabelle in dreizehn Sprachen: 27 bekommen ein
 // Exonym, und jeder dieser 26 Namen existiert auch im Ausland — Guadalajara in Mexiko, Cartagena
 // in Kolumbien, Córdoba in Argentinien, Mérida in Mexiko und Venezuela, León in Mexiko und
 // Nicaragua, Cuenca in Ecuador, Toledo in Ohio, Valencia in Venezuela.
@@ -23,9 +23,27 @@
 // sich die beiden unterscheiden koennten.
 //
 // Das ist ein Negativbefund, und er ist genau deshalb aufzuschreiben: er sagt, dass hier nichts zu
-// reparieren ist, UND er sagt, wann sich das aendert — naemlich sobald ein 27. Ort auftaucht. Dann
-// ist das entweder ein neuer Grossstadtname (harmlos) oder ein laenderloser Eintrag, der einen
+// reparieren ist, UND er sagt, wann sich das aendert — naemlich sobald ein weiterer Ort auftaucht.
+// Dann ist das entweder ein neuer Grossstadtname (harmlos) oder ein laenderloser Eintrag, der einen
 // kleinen spanischen Ort erwischt hat (der japanische Fall). Beides will gesehen werden.
+//
+// ── DER 27. HAT SICH GEMELDET, am 07.10.2026 ──────────────────────────────────────────────────
+//
+// `La Rinconada` (Sevilla, rund 40.000 Einwohner) bekommt in allen acht Sprachen mit anderer
+// Schrift einen Eintrag: ラ・リンコナダ, 拉林科纳达, 라린코나다, Λα Ρινκονάδα, لا رينكونادا,
+// لا رینکونادا, Ла-Ринконада, Ла-Рінконада. Keine Zeile nennt einen Laendercode, der Eintrag gilt
+// also fuer JEDE La Rinconada der Welt — darunter die peruanische Bergbausiedlung, die hoechste
+// dauerhaft bewohnte Siedlung der Erde, und je eine in Chile und Argentinien.
+//
+// Und trotzdem derselbe harmlose Fall: es ist eine TRANSKRIPTION desselben spanischen Namens, den
+// alle diese Orte wirklich tragen, keine Bedeutungsuebersetzung. Fuer die peruanische Siedlung ist
+// ラ・リンコナダ genauso richtig. Der japanische Fehler brauchte zwei VERSCHIEDENE Namen, die nur
+// lateinisch gleich aussehen; den gibt es hier nicht.
+//
+// NEU ist aber die Reichweite: die ersten 26 waren Provinzhauptstaedte und Grossstaedte, dieser ist
+// eine Vorstadtgemeinde. Die Exonymtabellen greifen also tiefer, als die erste Lesung annahm — und
+// damit steigt die Wahrscheinlichkeit, dass irgendwann doch ein laenderloser Eintrag auf einen
+// kleinen spanischen Ort faellt, der den Namen mit einem ANDEREN Namen teilt. Die Ratsche bleibt.
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -33,12 +51,12 @@ import { localizedCity } from "@/lib/place-i18n";
 
 const SPRACHEN = ["ja", "zh", "ko", "el", "ar", "fa", "ru", "uk", "vi", "de", "fr", "it", "pt"];
 
-/** Die 26, von Hand gelesen: jeder ist eine Stadt, die der Name wirklich benennt. */
+/** Die 27, von Hand gelesen: jeder ist ein Ort, den der Name wirklich benennt. */
 const GEPRUEFT = [
   "A Coruna", "Alicante", "Barcelona", "Bilbao", "Cartagena", "Cordoba", "Cuenca", "Elche",
-  "Gijon", "Granada", "Guadalajara", "Ibiza", "Leon", "Madrid", "Malaga", "Merida", "Murcia",
-  "Oviedo", "Santa Cruz De Tenerife", "Segovia", "Sevilla", "Toledo", "Valencia", "Valladolid",
-  "Vigo", "Zaragoza",
+  "Gijon", "Granada", "Guadalajara", "Ibiza", "La Rinconada", "Leon", "Madrid", "Malaga", "Merida",
+  "Murcia", "Oviedo", "Santa Cruz De Tenerife", "Segovia", "Sevilla", "Toledo", "Valencia",
+  "Valladolid", "Vigo", "Zaragoza",
 ];
 
 /** Der Anzeigename steht nicht in der Faktentabelle; die Exonym-Tabellen schluesseln auf dem
