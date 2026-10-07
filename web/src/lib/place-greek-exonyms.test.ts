@@ -128,6 +128,17 @@ describe("griechische Exonyme: der Umfang", () => {
       // Dodekanes — dieselbe Begruendung; Lindos ist kein Faehrhafen, aber Sitz einer Demeneinheit
       "Pátmos", "Patmos", "Léros", "Leros", "Sými", "Symi", "Tílos", "Tilos",
       "Nísyros", "Nisyros", "Astypálaia", "Astypalaia", "Líndos", "Lindos",
+      // Charge 2 — Kreta, Ionio, Peloponnes, Fokida und die Berge. Dieselbe Begruendung:
+      // Sitze von Demeneinheiten und Tourismusorte unterhalb des 200er-Auszugs.
+      "Chersónisos", "Chersonisos", "Mália", "Malia", "Plataniás", "Platanias",
+      "Palaióchora", "Palaiochora", "Paleochora",
+      "Palaiokastrítsa", "Palaiokastritsa", "Paleokastritsa", "Sidári", "Sidari",
+      "Lixoúri", "Lixouri", "Sámi", "Sami", "Nydrí", "Nydri", "Vasilikí", "Vasiliki",
+      "Laganás", "Laganas", "Monemvasía", "Monemvasia", "Gýtheio", "Gytheio",
+      "Pýlos", "Pylos", "Methóni", "Methoni", "Koróni", "Koroni",
+      "Ermióni", "Ermioni", "Pórto Chéli", "Porto Cheli",
+      "Delfoí", "Delfoi", "Delphi", "Galaxídi", "Galaxidi", "Itéa", "Itea",
+      "Aráchova", "Arachova", "Métsovo", "Metsovo", "Karpenísi", "Karpenisi",
     ]);
     const imSpeicher = new Set(GR_CITIES.map((c) => c.name));
     const fremd = Object.keys(GREEK_EXONYMS).filter((en) => !imSpeicher.has(en) && !AUSSERHALB_DES_AUSZUGS.has(en));

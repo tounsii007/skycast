@@ -294,6 +294,46 @@ describe("el-city-facts: die Tabelle", () => {
     expect(schlimm, `Klimaname und Mechanismus nennen denselben Eigennamen: ${JSON.stringify(schlimm)}`).toEqual([]);
   });
 
+  it("haelt jeden Klimanamen als NOMINALPHRASE, ohne eigene Relativfuege", () => {
+    // Gefunden beim Lesen der Charge 2: der Typ `oreino` hiess «ορεινό κλίμα του εσωτερικού,
+    // ΟΠΟΥ το υψόμετρο μετράει …», und die Vorlagen haengen ihren Mechanismus nach Bauart hinter
+    // ein eigenes «όπου» oder «στο οποίο» (so steht es an KLIMA_MICHANISMOS geschrieben). Ergebnis
+    // auf jeder Bergstadt: «… κλίμα του εσωτερικού, όπου το υψόμετρο μετράει …, όπου κάθε εκατό
+    // μέτρα …» — zwei Relativsaetze hintereinander. Gemessen 51 Saetze.
+    //
+    // Die vierzehn Schwestern waren schon Nominalphrasen («μεσογειακό κλίμα της Πελοποννήσου, με
+    // ξηρό καλοκαίρι και ήπιο παραθαλάσσιο χειμώνα»); `oreino` war der Ausreisser. Die Zusage ist
+    // damit keine neue Regel, sondern die, der die Tabelle ohnehin folgte.
+    //
+    // «απ' όπου» ist AUSGENOMMEN und zwar gemessen: es steht in einem plaisio («πάνω στο βράχο
+    // απ' όπου πέφτουν οι καταρράκτες») und ist eine andere, idiomatische Fuege. Die erste
+    // Messung hielt 27 solche Saetze faelschlich fuer Treffer.
+    const FUEGEN = ["όπου", "στο οποίο", "στην οποία", "στα οποία", "εκείνο όπου"];
+    const schlimm: string[] = [];
+    for (const k of Object.keys(KLIMA_ONOMA) as ElKlima[]) {
+      for (const [lbl, s] of [["onoma", KLIMA_ONOMA[k]], ["epitheto", KLIMA_EPITHETO[k]]] as const) {
+        if (!s) continue;
+        const ohneApo = s.split("απ' όπου").join("");
+        const treffer = FUEGEN.filter((f) => ohneApo.includes(f));
+        if (treffer.length) schlimm.push(`${k}/${lbl}: «${treffer.join(", ")}» in ${s}`);
+      }
+    }
+    expect(schlimm, `Klimaname mit eigener Relativfuege: ${JSON.stringify(schlimm)}`).toEqual([]);
+
+    // UND DASSELBE FUER DAS plaisio, aus demselben Grund und mit demselben Befund: die Chalkida
+    // hiess «πάνω στον Εύριπο, στο στενό ΟΠΟΥ το ρεύμα αλλάζει φορά», und das waren die letzten
+    // 13 der gemessenen Saetze. Jetzt «με το ρεύμα που αλλάζει φορά» — dieselbe Tatsache, keine
+    // zweite Fuege. «απ' όπου» und «εκεί που» bleiben erlaubt: beide sind andere Fuegungen und
+    // kollidieren nicht mit der des Mechanismus.
+    const plaisia: string[] = [];
+    for (const [key, f] of Object.entries(EL_POLEIS)) {
+      const ohneApo = f.plaisio.split("απ' όπου").join("");
+      const treffer = FUEGEN.filter((x) => ohneApo.includes(x));
+      if (treffer.length) plaisia.push(`${key}: «${treffer.join(", ")}» in ${f.plaisio}`);
+    }
+    expect(plaisia, `plaisio mit eigener Relativfuege: ${JSON.stringify(plaisia)}`).toEqual([]);
+  });
+
   it("laesst kein `plaisio` ein Wort mit seinem eigenen Klimatext teilen", () => {
     const schlimm: string[] = [];
     for (const [key, f] of Object.entries(EL_POLEIS)) {
@@ -966,6 +1006,12 @@ describe("el-city-copy: erreicht die Tabelle echte Orte?", () => {
       "gr/fira", "gr/paros", "gr/naxos", "gr/milos", "gr/ios", "gr/sifnos", "gr/tinos",
       "gr/andros", "gr/amorgos", "gr/folegandros", "gr/serifos", "gr/kea", "gr/kythnos",
       "gr/patmos", "gr/leros", "gr/symi", "gr/tilos", "gr/nisyros", "gr/astypalaia", "gr/lindos",
+      // Charge 2
+      "gr/chersonisos", "gr/malia", "gr/platanias", "gr/palaiochora",
+      "gr/palaiokastritsa", "gr/sidari", "gr/lixouri", "gr/sami", "gr/nydri", "gr/vasiliki",
+      "gr/laganas", "gr/monemvasia", "gr/gytheio", "gr/pylos", "gr/methoni", "gr/koroni",
+      "gr/ermioni", "gr/porto-cheli", "gr/delfoi", "gr/galaxidi", "gr/itea",
+      "gr/arachova", "gr/metsovo", "gr/karpenisi",
     ]);
     const fremd = KLEIDIA.filter((k) => !SLUGS.has(`gr/${gymnoSlug(k)}`) && !AUSSERHALB_DES_AUSZUGS.has(k));
     expect(fremd, `nicht im Auszug und nicht benannt: ${JSON.stringify(fremd)}`).toEqual([]);
@@ -1100,6 +1146,6 @@ describe("el-city-copy: erreicht die Tabelle echte Orte?", () => {
   });
 
   it("haelt die Ratsche: die Abdeckung darf nur wachsen", () => {
-    expect(KLEIDIA.length).toBeGreaterThanOrEqual(220);
+    expect(KLEIDIA.length).toBeGreaterThanOrEqual(244);
   });
 });
