@@ -58,6 +58,8 @@ import {
 } from "./el-city-facts";
 import {
   EL_CITY_FORMES,
+  EL_OPSIS_PERIGRAFES,
+  elViewDesc,
   EL_CITY_VIEWS,
   EL_OPSIS_TITLOI,
   elCityCopy,
@@ -640,6 +642,76 @@ describe("el-city-copy: die Titel der Nebenansichten", () => {
       }
     }
     expect(Object.keys(EL_OPSIS_TITLOI)).toEqual(["air", "pollen"]);
+  });
+});
+
+describe("el-city-copy: die Meta-Description der Luft- und Pollenansicht", () => {
+  // Der Titel wurde in v1.38.40 korrigiert, die BESCHREIBUNG nicht — und gemessen am 07.10.2026
+  // ueberlebten genau die korrigierten Fehler im Snippet: «US AQI, PM2.5, PM10» fuer
+  // Thessaloniki, Chania und Rhodos, und «σημύδα, αρτεμισία» fuer Thessaloniki und Rhodos. Der
+  // Titel war saniert, die zweite Zeile des SERP-Eintrags nicht.
+  const p = topos("gr/thessaloniki");
+
+  it("nennt die griechischen Abkuerzungen und nicht die lateinischen", () => {
+    const d = elViewDesc("air", "Θεσσαλονίκη", "el", p)!;
+    expect(d).not.toContain("AQI");
+    expect(d).not.toContain("PM2.5");
+    expect(d).not.toContain("PM10");
+    expect(d).toContain("ΑΣ2,5");
+    expect(d).toContain("ΑΣ10");
+    expect(d).toContain("αιθαλομίχλη");
+  });
+
+  it("nennt in der Pollenbeschreibung nur Arten, die in Griechenland fliegen", () => {
+    const d = elViewDesc("pollen", "Θεσσαλονίκη", "el", p)!;
+    for (const nordisch of ["σημύδα", "αμβροσία", "σκλήθρα", "αρτεμισία"]) {
+      expect(d, `nordeuropaeische Art in der griechischen Beschreibung: ${nordisch}`).not.toContain(nordisch);
+    }
+    for (const griechisch of ["ελιά", "κυπαρίσσι", "αγρωστώδη", "παριετάρια"]) {
+      expect(d).toContain(griechisch);
+    }
+  });
+
+  it("deklinert den Ort und schreibt nie «στην πόλη»", () => {
+    expect(elViewDesc("air", "Θεσσαλονίκη", "el", p)).toContain("στη Θεσσαλονίκη");
+    expect(elViewDesc("pollen", "Πάτρα", "el", topos("gr/patra"))).toContain("στην Πάτρα");
+    expect(elViewDesc("pollen", "Χανιά", "el", topos("gr/chania"))).toContain("στα Χανιά");
+    for (const v of ["air", "pollen"] as const) {
+      expect(EL_OPSIS_PERIGRAFES[v]).not.toContain("πόλη");
+    }
+  });
+
+  it("gilt NUR fuer griechische Orte auf Griechisch", () => {
+    for (const cc of ELLINOFONA) {
+      expect(elViewDesc("air", "Χ", "el", { ...topos("gr/patra"), countryCode: cc }), cc).toBeUndefined();
+    }
+    for (const lang of ["en", "de", "tr", "bg"]) {
+      expect(elViewDesc("pollen", "Χ", lang, topos("gr/patra")), lang).toBeUndefined();
+    }
+    expect(elViewDesc("air", "Χ", "el", { name: "nirgendwo", slug: "nirgendwo", countryCode: "GR" })).toBeUndefined();
+  });
+
+  it("stellt die tragenden Woerter in die ersten 72 Zeichen", () => {
+    // DAS ist die eigentliche Zusage, und die erste Fassung dieses Tests hat am falschen Mass
+    // geprueft. composeMetaDesc reserviert fuer die Ouvertuere nur MIN_TAIL = 72 Zeichen; was
+    // dahinter steht, KANN weggeschnitten werden — es haengt daran, wie lang der Ortsabsatz
+    // davor ist. Genau daran lag der gemessene Fehler: die gemeinsame griechische Ouvertuere
+    // setzte «σημύδα» um Zeichen 130, weit genug hinten, um meistens zu verschwinden, und weit
+    // genug vorn, um bei kurzem Ortsrahmen zu ueberleben. Eine reine Gesamtlaenge haette das nie
+    // gefunden.
+    const MIN_TAIL = 72;
+    const TRAGEND: Record<string, string[]> = { air: ["ΑΣ2,5", "ΑΣ10"], pollen: ["ελιά", "κυπαρίσσι"] };
+    const spaet: string[] = [];
+    for (const v of ["air", "pollen"] as const) {
+      for (const k of KLEIDIA) {
+        const d = elViewDesc(v, k.slice(3), "el", topos(k))!;
+        for (const w of TRAGEND[v]!) {
+          const i = d.indexOf(w);
+          if (i < 0 || i + w.length > MIN_TAIL) spaet.push(`${v}/${k}: «${w}» bei ${i} — ${d.slice(0, 80)}`);
+        }
+      }
+    }
+    expect(spaet.slice(0, 6), `hinter Zeichen ${MIN_TAIL}, kann abgeschnitten werden`).toEqual([]);
   });
 });
 

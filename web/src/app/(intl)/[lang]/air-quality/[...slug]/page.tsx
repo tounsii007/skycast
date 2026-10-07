@@ -17,7 +17,7 @@ import { frViewTitle } from "@/lib/seo/fr-city-copy";
 import { nlViewTitle } from "@/lib/seo/nl-city-copy";
 import { ptViewTitle } from "@/lib/seo/pt-city-copy";
 import { esViewTitle } from "@/lib/seo/es-city-copy";
-import { elViewTitle } from "@/lib/seo/el-city-copy";
+import { elViewDesc, elViewTitle } from "@/lib/seo/el-city-copy";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { AirQuality } from "@/components/seo/AirQuality";
 
@@ -82,7 +82,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ?? ps(lang, "aqi.metaTitle", { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.
-  const description = cityVerticalDescription("air", lang, city, ps(lang, "aqi.metaDesc", { city: cityLoc, country: countryLoc }));
+  // Η ελληνική ουρά για ελληνικούς τόπους. Ο τίτλος διορθώθηκε στην v1.38.40, η περιγραφή όχι —
+  // και μετρημένο στις 07.10.2026 το «US AQI, PM2.5, PM10» της κοινής ελληνικής ουράς επιζούσε
+  // μέσα στους 160 χαρακτήρες για τη Θεσσαλονίκη, τα Χανιά και τη Ρόδο. Δες lib/seo/el-city-copy.
+  const description = cityVerticalDescription("air", lang, city,
+    elViewDesc("air", cityLoc, lang, city) ?? ps(lang, "aqi.metaDesc", { city: cityLoc, country: countryLoc }));
   const path = cityPath(city).replace("/weather/", "/air-quality/");
   const canonical = `${SITE_URL}/${lang}${path}`;
   const ext = await getAirExtCached(city.lat, city.lon);
