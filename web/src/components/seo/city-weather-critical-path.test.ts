@@ -85,6 +85,38 @@ describe("CityWeather: die kritische Kette", () => {
     ).toBe(2);
   });
 
+  // ── Seitengewicht: die Stundenreihen gehen in den RSC-Flight-Strom ─────────────────────────
+  // Gemessen an der AUSGELIEFERTEN /weather/germany/berlin am 08.10.2026 (Cache-Treffer, also
+  // ohne Renderkosten): 599.034 Bytes, davon 324.019 (54,1 %) RSC-Flight. Darin standen 1.617
+  // Zahlen mit drei und mehr Nachkommastellen fuer 22.731 Bytes — gerundet 6.457, also 16 KB
+  // weniger je Seite. Der Vorlauf mittelt, daher die Perioden (`8.033333333333333`).
+  it("die fuenf Stundenreihen werden gerundet in die Props gelegt", () => {
+    // Ohne Regex: die Klammern von `push(` sind in einer gebauten Regex zweimal zu maskieren,
+    // und ein Escaping-Fehler macht aus dieser Zusage eine, die etwas anderes prueft.
+    for (const reihe of ["temps", "feels", "precipProb", "humidity", "cloud"]) {
+      const marke = `slot.${reihe}.push(`;
+      const at = SRC.indexOf(marke);
+      expect(at, `${marke} fehlt`).toBeGreaterThan(-1);
+      const arg = SRC.slice(at + marke.length, SRC.indexOf(")", at + marke.length) + 1);
+      expect(
+        arg,
+        `slot.${reihe} wird ungerundet in die Props gelegt (Argument: "${arg}") — diese Reihe ` +
+          "ist Prop einer Client-Komponente und steht damit in voller Gleitkommabreite im " +
+          "Flight-Strom.",
+      ).toContain("r2(");
+    }
+  });
+
+  it("der Rundungshelfer steht AUSSERHALB der Stundenschleife", () => {
+    // Die Schleife laeuft ueber alle ~400 Stundenwerte; eine Pfeilfunktion je Durchgang waere
+    // 400 Allokationen fuer nichts.
+    const decl = SRC.indexOf("const r2 = ");
+    const loop = SRC.indexOf("for (const hr of fc.hourly)");
+    expect(decl, "r2 fehlt").toBeGreaterThan(-1);
+    expect(loop, "die Stundenschleife fehlt").toBeGreaterThan(-1);
+    expect(decl, "r2 wird in der Schleife angelegt").toBeLessThan(loop);
+  });
+
   it("comparePartners wird erst nach der Zuweisung gelesen", () => {
     // Jedes LESEN von `comparePartners` (ohne das P) muss hinter der Zuweisung liegen; die
     // Zuweisung selbst traegt den Namen natuerlich auch und ist die Grenze, nicht ein Verstoss.

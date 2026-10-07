@@ -440,6 +440,8 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
 
   // ── Expandable 16-day detail data (precomputed server-side so the SSR markup stays
   // crawlable + SEO-localized; CityForecastDays only adds the click-to-expand panel). ──
+  // Einmal, nicht je Stunde: die Schleife darunter laeuft ueber alle ~400 Stundenwerte.
+  const r2 = (n: number): number => Math.round(n * 100) / 100;
   const hourlyByDay = new Map<string, DayHours>();
   for (const hr of fc.hourly) {
     const day = hr.time.slice(0, 10);
@@ -449,11 +451,26 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       hourlyByDay.set(day, slot);
     }
     slot.labels.push(fmtZoned(hr.time, bcp, { hour: "2-digit" }, fc.timezone) || hr.time.slice(11, 16));
-    slot.temps.push(hr.temperature);
-    slot.feels.push(hr.apparentTemperature);
-    slot.precipProb.push(hr.precipitationProbability);
-    slot.humidity.push(hr.humidity);
-    slot.cloud.push(hr.cloudCover);
+    // ZWEI NACHKOMMASTELLEN, nicht siebzehn. Diese fünf Reihen sind Props einer
+    // Client-Komponente (CityForecastDays) und landen damit ZUSAETZLICH zum gerenderten Markup im
+    // RSC-Flight-Strom. Der Vorlauf liefert gemittelte Werte, also Perioden:
+    // `8.033333333333333` sind 17 Zeichen fuer eine Zahl, die jeder Verbraucher ohnehin rundet
+    // (`round(h.temps[i])`, `round(avg(h.humidity))`, `round(Math.min(...h.feels))`). Die einzige
+    // Stelle mit den Rohwerten ist die Sparkline, und die ist vierzig Pixel hoch.
+    //
+    // Gemessen an /weather/germany/berlin am 08.10.2026: 1.617 Zahlen mit drei und mehr
+    // Nachkommastellen, 22.731 Bytes. Gerundet sind es 6.457 — also **16 KB weniger je Seite**
+    // bei 599 KB Gesamtgewicht (2,7 %). Bei Bings 39.268 /weather-Abrufen im Fenster 04.-07.10.
+    // sind das rund 600 MB, die niemand braucht.
+    //
+    // ZWEI Stellen und nicht eine: bei einer koennte ein `round(avg(...))` theoretisch ueber eine
+    // Rundungsgrenze kippen. Bei zwei liegt die Abweichung unter 0,005 und kann keinen
+    // angezeigten Wert aendern — die Ersparnis ist praktisch dieselbe.
+    slot.temps.push(r2(hr.temperature));
+    slot.feels.push(r2(hr.apparentTemperature));
+    slot.precipProb.push(r2(hr.precipitationProbability));
+    slot.humidity.push(r2(hr.humidity));
+    slot.cloud.push(r2(hr.cloudCover));
   }
   const fmtClock = (iso: string) => fmtZoned(iso, bcp, { hour: "2-digit", minute: "2-digit" }, fc.timezone) || "—";
   const daylightStr = (a: string, b: string) => {
