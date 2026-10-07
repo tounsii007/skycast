@@ -33,6 +33,7 @@ import { ScrubOverlay } from "@/components/ui/ScrubOverlay";
 import { HoverTip } from "@/components/ui/chart-tooltip";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
+import { nlCityCopy } from "@/lib/seo/nl-city-copy";
 import { listJoin, paren, labelSep } from "@/lib/i18n-punctuation";
 import { forecastConfidenceCopy } from "@/lib/weather/forecast-confidence-copy";
 import { elCityCopy } from "@/lib/seo/el-city-copy";
@@ -320,7 +321,7 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
           Seit v1.38.76 steht die griechische Schicht daneben: dieselbe Zusage, nur fuer
           griechische Orte auf der griechischen Fassung. Die zwei Tore schliessen sich
           gegenseitig aus (Englisch gegen Griechisch), also bleibt es EIN Absatz. */}
-      <ViewProse paragraphs={[capContext, elContext]} />
+      <ViewProse paragraphs={[capContext, elContext, nlCityCopy("climaterisk", lang, city)]} />
       <AdInArticle />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
@@ -368,7 +369,7 @@ export function ClimateRiskFallback({ city, lang = "en" }: { city: City; /** No 
       <ViewHero view="climate-risk" title={fillCr(t.h1, { city: cityLoc, country })} summary={fillCr(t.fallbackLead, { city: cityLoc })} />
       {/* The data-less 200 is where a paragraph of real place-specific text is worth MOST, not
           least — the same lesson the best-time view's degraded branch taught. */}
-      <ViewProse paragraphs={[capitalCityCopy("climaterisk", lang, city), esCityCopy("climaterisk", lang, city)]} />
+      <ViewProse paragraphs={[capitalCityCopy("climaterisk", lang, city), esCityCopy("climaterisk", lang, city), nlCityCopy("climaterisk", lang, city)]} />
       <div className="flex flex-wrap gap-2">
         <Link href={cityHref} className="chip">{t.linkForecast}</Link>
         {climateHref && <Link href={climateHref} className="chip">{t.linkClimate}</Link>}

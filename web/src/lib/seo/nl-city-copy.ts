@@ -124,7 +124,11 @@ export type NlCityView =
   | "climatefuture"
   | "climatetemp"
   | "climateheat"
-  | "climaterain";
+  | "climaterain"
+  // De vijfentwintigste: /climate-risk. Zij staat NAAST de vier klimaatsubpagina's en zegt
+  // met opzet iets anders — die gaan over de projectie zelf, deze over wat de verschuiving
+  // doet met een plaats die ligt waar deze ligt.
+  | "climaterisk";
 
 /** De sjablonen van één weergave. `water` dient alleen waar de fiche een water draagt; een
  *  plaats zonder water ziet die regels nooit. */
@@ -404,6 +408,16 @@ const SJABLONEN: Record<NlCityView, Sjablonen> = {
       "Een natte winter en een droge zomer schuiven rond {city} verder uit elkaar, en de grondwaterstand volgt die beweging met maanden vertraging. De plaats ligt {ligging}. {mechaniek}.",
     ],
   },
+  climaterisk: {
+    basis: [
+      "Klimaatrisico draait rond {city} minder om een graad meer dan om wat die graad met het water doet. De plaats ligt {ligging}. {mechaniek}.",
+      "Wat het klimaat rond {city} riskant maakt, is de samenloop: een zware bui op verzadigde grond, of droogte en hitte in dezelfde week. De plaats ligt {ligging}. {mechaniek}.",
+      "Een risico is geen verwachting maar een kans per jaar, en rond {city} verschuiven die kansen sneller dan de gemiddelden. De plaats ligt {ligging}. {mechaniek}.",
+      "Waar het water vandaan kan komen, bepaalt rond {city} meer dan hoeveel er valt: van boven, van de rivier of van zee. De plaats ligt {ligging}. {mechaniek}.",
+      "Het risico rond {city} hangt aan de bodem eronder net zozeer als aan het weer erboven. De plaats ligt {ligging}. {mechaniek}.",
+      "Wat in een normaal jaar rond {city} niets doet, telt in het uitzonderlijke jaar dubbel – en juist die jaren worden gewoner. De plaats ligt {ligging}. {mechaniek}.",
+    ],
+  },
 };
 
 /**
@@ -432,7 +446,7 @@ const SJABLONEN: Record<NlCityView, Sjablonen> = {
  * JavaScript over de 53 bits van een double en verliest juist de lage bits die hier het werk
  * doen.
  */
-function keuze(zaad: string, n: number): number {
+export function keuze(zaad: string, n: number): number {
   let h = stableHash(zaad);
   h ^= h >>> 16;
   h = Math.imul(h, 0x7feb352d) >>> 0;
@@ -471,6 +485,11 @@ function provIn(prov: string, city: string): string {
   // vergelijking liet "utrecht" de bijzin gewoon staan.
   return prov.toLowerCase() === city.toLowerCase() ? "" : `, in ${prov}`;
 }
+
+/** Dezelfde keuze, met een naam die buiten dit bestand leesbaar is. De strandlaag
+ *  (nl-beach-copy) heeft hem nodig en moet NIET zijn eigen hash gaan schrijven — de
+ *  ontaarding bij kleine moduli is een eigenschap van stableHash en geldt daar net zo. */
+export const keuzeUitHash = keuze;
 
 /** Vult de gleuven. Bewust geen algemene sjabloonmachine: deze laag kent precies zes gleuven,
  *  en een onbekende gleuf hoort een fout te zijn en geen lege plek. */

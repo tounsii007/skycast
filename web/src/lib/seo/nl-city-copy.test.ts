@@ -356,7 +356,7 @@ describe("nl-city-copy: die Sjablonen", () => {
   ]);
 
   it("liest ueberhaupt Sjablonen", () => {
-    expect(NL_CITY_VIEWS.length).toBe(24);
+    expect(NL_CITY_VIEWS.length).toBe(25);
     expect(alleSjablonen.length).toBeGreaterThan(55);
   });
 
@@ -420,7 +420,7 @@ describe("nl-city-copy: der gerenderte Satz", () => {
 
   it("rendert jede Ansicht fuer jeden Ort, ausser surf im Binnenland", () => {
     const kust = RIJEN.filter((r) => r.f.streek === "kust" || r.f.streek === "wadden").length;
-    expect(alles.length).toBe(RIJEN.length * 23 + kust);
+    expect(alles.length).toBe(RIJEN.length * 24 + kust);
     for (const { slug, view, zin } of alles) expect(zin, `${slug}/${view}`).toBeTruthy();
   });
 

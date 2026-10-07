@@ -49,6 +49,7 @@ import { RingGauge } from "@/components/dashboard/MetricViz";
 import { AdInArticle, AdBanner, AdMobileBanner } from "@/components/ads";
 import { countryLabel } from "@/lib/seo/ld-place-labels";
 import { labelSep } from "@/lib/i18n-punctuation";
+import { nlBeachCopy } from "@/lib/seo/nl-beach-copy";
 
 const round = (n: number) => Math.round(n);
 // Eight points here rather than the sixteen of lib/units — a beach card does not need the
@@ -140,6 +141,10 @@ export async function beachMetadata(slug: string, lang: string): Promise<Metadat
 export async function BeachView({ slug, lang }: { slug: string; lang: string }) {
   const r = resolveBeach(slug);
   if (!r) notFound();
+  // Nederlandse alinea voor Nederlandse stranden (lib/seo/nl-beach-copy). Deze weergave droeg
+  // in GEEN taallaag iets over de plek zelf, terwijl juist hier de indexeerbare pagina van
+  // Zandvoort, Texel en Domburg staat — hun PLAATSpagina's zijn noindex. Undefined overal
+  // elders, en de aanroeper laat haar dan weg.
   const t = beachStrings(lang);
   const prefix = lang === "en" ? "" : `/${lang}`;
   const dir = isRtlLang(lang) ? "rtl" : "ltr";
@@ -352,6 +357,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
   // "{name} is known for {blurb}." template; fall back to that template when there's no override.
   // Evergreen, per-beach context: sun angle, daylight — see city-vertical-context.ts.
   const sunContext = cityVerticalContext("beach", lang as never, { name, lat: r.lat, countryCode: r.countryCode });
+  const nlContext = nlBeachCopy(slug, lang, r.countryCode, name);
   const descOverride = beachDescOverride(slug, lang, name);
   const leadSentence = descOverride ?? (r.blurb ? dropRepeatedCountry(t("blurbLead", { name, blurb: locBlurb, country }), name, country) : undefined);
   const placeDesc = leadSentence;
@@ -466,6 +472,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
         {/* Evergreen, per-beach sun geometry. The hand-written lead sentence above covers 1,213 of
             the 2,405 curated beaches; this covers ALL of them and never repeats the live numbers. */}
         {sunContext && <p className="text-sm leading-relaxed text-ink-soft">{sunContext}</p>}
+        {nlContext && <p className="text-sm leading-relaxed text-ink-soft">{nlContext}</p>}
       </div>
 
       {/* Single native in-article unit right after the hero + intro — the only ad on
