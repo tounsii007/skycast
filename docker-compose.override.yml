@@ -209,7 +209,12 @@ services:
       # im Container: `touch /app/logs/report/.probe` → "No such file or directory".
       # Und er MUSS auf dem Bind-Mount liegen, nicht in der Container-Schicht: er entsteht beim
       # Prozesstod, und gelesen wird er nach dem Neustart — in der Schicht waere er dann weg.
-      NODE_OPTIONS: --max-old-space-size=3600 --dns-result-order=ipv4first --no-network-family-autoselection --report-on-fatalerror --report-directory=/logs/report --report-compact
+      # 3600 → 1600 ZURUECK (08.10.2026, ~23:00 UTC). Der Einzelinstanz-Versuch ist GEMESSEN
+      # widerlegt, siehe den Block an den Limits unten. Die Halde MUSS mit zurueck: 3.600 MB bei
+      # 2.000 MB Container-Limit ist genau die Falle, die der Kommentar hier beschreibt — V8 haelt
+      # sich fuer reich, der cgroup toetet bei 2.000 MB, und aus einem sauberen V8-Abbruch wird ein
+      # OOM-Kill mitten in der Antwort. Abstand Limit/Halde wieder 400 MB.
+      NODE_OPTIONS: --max-old-space-size=1600 --dns-result-order=ipv4first --no-network-family-autoselection --report-on-fatalerror --report-directory=/logs/report --report-compact
     deploy:
       replicas: ${WEATHERVIO_FRONTEND_REPLICAS:-2}
       resources:
@@ -242,7 +247,26 @@ services:
         #   3. Nebenwirkung: `deploy/frontend-recycle.sh` nimmt die EINZIGE Replica nicht vom Netz
         #      ("1 replica(s) of 'frontend' — nothing to stagger, skipping"). Der Druckausloeser
         #      von v1.39.26-34 ist damit untaetig. Die groessere Halde muss also allein tragen.
-        limits: { cpus: "4.0", memory: 4000M }
+        #
+        # ZURUECKGENOMMEN am 08.10.2026, ~23:00 UTC, nach 8 Minuten Messung — und zwar nicht aus
+        # Vorsicht, sondern weil die Zahlen eindeutig sind. Je Minute mit EINER Instanz:
+        #   Seitenabrufe 319-546, davon ausgeliefert 0 / 0 / 2 / 1 / 0
+        #   Upstream-Antworten: 74 % davon 504 (mit zwei Replicas: 9,15 %)
+        #   CPU der Instanz 108-117 % von 400 zugeteilten — sie kann die 4.0 gar nicht nutzen
+        # Unabhaengig gegengezaehlt direkt im Vollog fuer die Minute 22:48: 180 Antworten mit
+        # Status 200, davon 180 ASSETS und 0 HTML-Seiten. Also kein Messartefakt, sondern ein
+        # vollstaendiger Ausfall der gerenderten Schicht.
+        #
+        # WARUM: der Container fuehrt EINEN Node-Prozess mit EINEM JS-Faden. Die 4.0 CPU helfen
+        # der GC, nicht dem Rendern. Bei `limit_conn globalconn 8` warten acht gleichzeitige
+        # Renders auf einem Faden, jeder ueberschreitet `proxy_read_timeout 30s`, nginx verwirft
+        # die Antwort — und die ganze Rechenarbeit war umsonst. Mit zwei Faeden blieb dieselbe
+        # Last knapp unter der Grenze. Das ist keine Feinabstimmung, das ist ein Schwellenwert.
+        #
+        # Wer es erneut versuchen will, muss den Verbindungsdeckel MITNEHMEN: die Begruendung
+        # dieser Datei rechnet 8 aus "zwei Frontends ziehen ~3,8 Kerne"; bei einem Frontend ergibt
+        # dieselbe Rechnung 3-4. Ohne das ist eine Einzelinstanz nicht langsamer, sondern leer.
+        limits: { cpus: "2.0", memory: 2000M }
         reservations: { memory: 320M }
   backend:
     environment:
