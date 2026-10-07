@@ -131,7 +131,7 @@ describe("br-city-copy: die Faktentabelle", () => {
       else if (slugify(slug) !== slug) mau.push(`${chave}: slugify ergibt "${slugify(slug)}"`);
     }
     expect(mau).toEqual([]);
-    expect(CHAVES.length, "die Tabelle ist leer — die Sonde misst sich selbst").toBeGreaterThan(1390);
+    expect(CHAVES.length, "die Tabelle ist leer — die Sonde misst sich selbst").toBeGreaterThan(1550);
   });
 
   it("hat keinen Schluessel, den der Quelltext anders zaehlt als die Laufzeit", () => {
@@ -365,11 +365,37 @@ describe("br-city-copy: der Titel", () => {
     // unterscheidet. Sie darf nie in der Cauda landen.
     for (const chave of CHAVES) {
       const f = BR_CIDADES[chave];
-      const t = brCityTitle(chave.slice(3), "pt", lugarDe(chave))!;
-      expect(t.indexOf(`(${f.uf})`), `${chave}`).toBeLessThan(t.indexOf("—"));
-      expect(titleWidth(t.slice(0, t.indexOf("—"))), `${chave}: Kopf ueber dem Deckel`)
+      const t = brCityTitle(chave.slice(3), "pt", lugarDe(chave));
+      // Esta camada ABDICA quando o nome do lugar sozinho passa o orçamento — um título sem
+      // separador não se encurta, e cortar dentro do nome escreveria outro nome. Mas a abdicação
+      // só vale por essa razão: aqui prova-se que a cabeça era mesmo larga.
+      if (t === undefined) {
+        expect(titleWidth(`Tempo em ${chave.slice(3)} (${f.uf})`), `${chave}: abdicou sem a cabeça estar larga`)
+          .toBeGreaterThan(TITLE_BODY_BUDGET);
+        continue;
+      }
+      // A sigla fica SEMPRE, com cauda ou sem ela.
+      expect(t, `${chave}: perdeu a sigla`).toContain(`(${f.uf})`);
+      if (t.includes("—")) {
+        expect(t.indexOf(`(${f.uf})`), `${chave}`).toBeLessThan(t.indexOf("—"));
+      }
+      expect(titleWidth(t), `${chave}: ueber dem Deckel`).toBeLessThanOrEqual(TITLE_BODY_BUDGET + 10);
+      expect(titleWidth(t.split(" — ")[0]), `${chave}: Kopf ueber dem Deckel`)
         .toBeLessThanOrEqual(TITLE_BODY_BUDGET);
     }
+  });
+
+  it("os tres degraus do titulo: so UM nome abdica, e so UM perde o «amanhã»", () => {
+    // Travão numerado: abdicar significa que a página leva o título comum em vez do medido para o
+    // Brasil, e perder «amanhã» significa menos uma palavra de busca. Se a lista crescer, quero
+    // sabê-lo pelo guarda e não pela Search Console.
+    const abdicam = CHAVES.filter((c) => brCityTitle(c.slice(3), "pt", lugarDe(c)) === undefined);
+    expect(abdicam).toEqual(["br/setor-complementar-de-industria-e-abastecimento"]);
+    const semAmanha = CHAVES.filter((c) => {
+      const t = brCityTitle(c.slice(3), "pt", lugarDe(c));
+      return t !== undefined && !t.includes("amanhã");
+    });
+    expect(semAmanha).toEqual(["br/sao-jose-do-vale-do-rio-preto"]);
   });
 
   it("verschmilzt die Praeposition mit dem Ortsnamen", () => {
@@ -407,7 +433,9 @@ describe("br-city-copy: die Titel der Nebenansichten", () => {
   it("bleibt IMMER unter dem Deckel, weil hier niemand sonst deckelt", () => {
     for (const vista of Object.keys(BR_VISTA_TITULOS) as Array<"air" | "pollen">) {
       for (const chave of CHAVES) {
-        const t = brViewTitle(vista, chave.slice(3), "pt", lugarDe(chave))!;
+        const t = brViewTitle(vista, chave.slice(3), "pt", lugarDe(chave));
+        // Abdicar é permitido (ver brCityTitle); publicar largo não é.
+        if (t === undefined) continue;
         expect(titleWidth(t), `${vista}/${chave}: ${titleWidth(t)}`).toBeLessThanOrEqual(TITLE_BODY_BUDGET);
       }
     }

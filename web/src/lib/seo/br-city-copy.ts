@@ -31,7 +31,7 @@
 //                                  nenhuma preposição pode ficar na frente, e nenhum verbo
 //                                  atrás: a friagem é singular, os alísios são plurais.
 import { stableHash } from "./stable-hash";
-import { TITLE_BODY_BUDGET, clampTitle } from "./title-clamp";
+import { TITLE_BODY_BUDGET, clampTitle, titleWidth } from "./title-clamp";
 import { localizedCity } from "@/lib/place-i18n";
 import {
   CLIMA_BR_MEC,
@@ -318,7 +318,18 @@ export function brCityTitle(label: string, lang: string, place: BrCidadeRef): st
   if (!ehPaginaPtBr(lang, place.countryCode)) return undefined;
   const f = brCidadeFatos(place);
   if (!f) return undefined;
-  return `Tempo ${comPrep("em", label, f.art)} (${f.uf}) amanhã — 15 dias`;
+  // Três degraus, por ordem do que vale mais. O nome e a sigla são o que identifica a página e
+  // ficam sempre; «amanhã» e o horizonte são palavras de busca e caem primeiro.
+  const base = `Tempo ${comPrep("em", label, f.art)} (${f.uf})`;
+  // 1.º degrau: há nomes maiores do que o orçamento inteiro — «Setor Complementar de Indústria e
+  // Abastecimento» dá 65 só com a sigla. Um título sem separador não se encurta, e cortar dentro
+  // do nome escreveria outro nome. Aí esta camada ABDICA e deixa o título comum, que tem cauda
+  // por onde o deckel pega. O parágrafo e as perguntas da cidade ficam de pé.
+  if (titleWidth(base) > TITLE_BODY_BUDGET) return undefined;
+  // 2.º degrau: cabe o nome com a sigla mas não com «amanhã» (São José do Vale do Rio Preto passa
+  // por UM caráter). Deixa-se cair «amanhã» e o deckel come a cauda — fica o nome com a sigla.
+  if (titleWidth(`${base} amanhã`) > TITLE_BODY_BUDGET) return clampTitle(`${base} — 15 dias`);
+  return `${base} amanhã — 15 dias`;
 }
 
 /**
@@ -420,9 +431,13 @@ export function brViewTitle(
   if (!ehPaginaPtBr(lang, place.countryCode)) return undefined;
   const f = brCidadeFatos(place);
   if (!f) return undefined;
-  return clampTitle(
+  const t = clampTitle(
     VISTA_TITULOS[view].replace("{emCity}", comPrep("em", label, f.art)).replace("{uf}", f.uf),
   );
+  // Mesmo motivo de brCityTitle: se o deckel não conseguiu descer até ao orçamento, é porque o
+  // nome do lugar é maior do que o orçamento. Abdicar vale mais do que publicar um título largo.
+  if (titleWidth(t) > TITLE_BODY_BUDGET) return undefined;
+  return t;
 }
 
 /** Para o guarda: os gabaritos de título em cru. */
