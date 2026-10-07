@@ -277,9 +277,14 @@ const TEMPLATES: Record<CapitalCityView, Templates> = {
     "{name} lies {setting}. {Second}. A 30-day outlook anywhere in {country} is read as a departure from the average rather than as a forecast, and the spread between the model runs matters as much as the line drawn through them.",
     "For the weeks ahead in {name} the signal sits in the pattern rather than the detail. The city lies {setting}. {Signature}. Climatology still sets the frame: the heat here peaks in {hottest} and the cold in {coldest}, and no outlook for {country} moves either.",
   ],
+  // A NOTE ON THE SECOND VARIANT: it used to read "the same month that is too hot for walking a
+  // city all day", which assumes a hot place. The assumption sat there unnoticed until Nuuk,
+  // Saint-Pierre, Reykjavik, Torshavn and Longyearbyen joined the table — on the Arctic Circle
+  // there is no month too hot to walk in, and the sentence read as nonsense. It now contrasts
+  // comfort with reliability, which holds at every latitude.
   besttime: [
     "The best time to visit {name} is a question about months, and the answer starts with where the city is: {setting}. {Signature}. Taken month by month the shoulder seasons usually win in {country} — the heat of {hottest} and the cold of {coldest} are the two ends the calendar has to work around.",
-    "{name} lies {setting}. {Second}. Which months suit a trip to {country} depends on what the visit is for: the same month that is too hot for walking a city all day is the reliable one for dry skies, and the scores below weigh the two against each other.",
+    "{name} lies {setting}. {Second}. Which months suit a trip to {country} depends on what the visit is for: the month that is most comfortable to walk a city in is not always the one with the most reliable skies, and the scores below weigh the two against each other.",
     "Anyone asking when to go to {name} is really asking which month to book. The city lies {setting}. {Signature}. Month by month the comfortable window in this part of {country} is set less by the midday temperature than by how much of the day is usable, which is what these scores measure.",
   ],
   heat: [

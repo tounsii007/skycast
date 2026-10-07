@@ -95,9 +95,9 @@ const FACTS: Record<string, CapitalCityFacts> = {
   // Kabul Airport (12 km), monthly 1991-2020, 1798 m
   "af/kabul": { cc: "AF", setting: "in a narrow valley at around eighteen hundred metres, ringed by the ridges of the Hindu Kush", signature: "the altitude turns the latitude on its head: the summers are hot but dry and the winters bring real snow, with a day-to-night swing that stays wide all year", second: "most of the year's water arrives as winter and spring snow in the mountains above rather than as rain on the city, and the melt is what the valley lives on", hottest: "July", coldest: "January", wettest: "March", stat: "mean" },
   // Coolidge Field, Antigua Aux. Afb (6.4 km), normals null, 12 m — names no month
-  "ag/saint-johns": { cc: "AG" },
+  "ag/saint-johns": { cc: "AG", setting: "on a deep natural harbour on the north side of a low island in the Leeward chain", signature: "the island is low and has no mountains to wring rain out of the trade wind, which makes it one of the driest in the eastern Caribbean", second: "the harbour is enclosed enough to have served as a naval base, and the same shelter keeps the sea breeze gentler here than on the Atlantic shore" },
   // no station with usable normals or series inside the rule, 19 m
-  "ai/the-valley": { cc: "AI" },
+  "ai/the-valley": { cc: "AI", setting: "in the middle of a flat coral island at the northern end of the Leeward chain", signature: "there is no relief at all to lift the trade wind, so what rain falls comes from systems passing offshore rather than from the island itself", second: "the sea is never more than a couple of kilometres away in any direction, which holds the night temperature up and keeps the daily range narrow" },
   // Tirana (3 km), normals 1961-1990, 113 m
   "al/tirana": { cc: "AL", hottest: "July and August", coldest: "January and February", wettest: "November", driest: "July and August", stat: "extremes" },
   // Yerevan (6.3 km), normals 1991-2020, 1002 m
@@ -107,7 +107,7 @@ const FACTS: Record<string, CapitalCityFacts> = {
   // Aeroparque Bs. As. Aerodrome (6.3 km), normals 1991-2020, 31 m
   "ar/buenos-aires": { cc: "AR", setting: "on the Río de la Plata, on flat pampas with no relief in any direction", signature: "the pampero, a cold front out of the south-west, is what breaks the humid heat of summer, and it usually arrives with a line of storms", second: "the river is wide enough to be felt and shallow enough not to moderate much, so the air stays humid while the temperature still swings", hottest: "January", coldest: "July", wettest: "January", stat: "extremes" },
   // no station with usable normals or series inside the rule, 144 m
-  "as/pago-pago": { cc: "AS" },
+  "as/pago-pago": { cc: "AS", setting: "at the head of a deep harbour that is a drowned volcanic crater, under a steep ridge", signature: "the ridge above the harbour forces the trade wind upward so sharply that the water below it is among the rainiest anywhere", second: "the crater walls shelter the water almost completely, so the air over the harbour can feel still while the ridge above is in cloud" },
   // Wien / Hohe Warte (4.6 km), normals 1991-2020, 193 m
   "at/vienna": { cc: "AT", setting: "where the Danube leaves the gap between the Alps and the Carpathians", signature: "that gap funnels the wind, and the city sits on the boundary between Atlantic air from the west and dry continental air from the east", second: "the heaviest rain falls in the warm half of the year, when moist air is lifted over the wooded hills along the western edge", hottest: "July and August", coldest: "January", wettest: "May and July", stat: "extremes" },
   // Canberra (6.8 km), normals 1991-2020, 571 m
@@ -115,7 +115,7 @@ const FACTS: Record<string, CapitalCityFacts> = {
   // Sydney Airport (3.6 km), normals 1991-2020, 58 m
   "au/sydney": { cc: "AU", setting: "around a drowned river valley on the Pacific coast, with the Blue Mountains well inland", signature: "a sea breeze turns in on most summer afternoons and takes several degrees off the coastal suburbs while the western ones stay hot", second: "the easterly troughs of autumn and winter deliver the heaviest falls, which is why the wettest part of the year here is not the warmest", hottest: "January and February", coldest: "July and August", wettest: "February and June", driest: "September and October", stat: "extremes" },
   // no station with usable normals or series inside the rule, 22 m
-  "aw/oranjestad": { cc: "AW" },
+  "aw/oranjestad": { cc: "AW", setting: "on the leeward coast of a flat island a short way off the Venezuelan shore", signature: "the island lies south of the belt the Atlantic hurricanes track through, and the trade wind crosses it with little interruption all year", second: "the rainfall is low enough for cactus and divi-divi to be the natural cover, and most of what comes falls in the last months of the year" },
   // no station with usable normals or series inside the rule, 11 m
   "ax/mariehamn": { cc: "AX" },
   // Mashtaga (19.6 km), normals 1991-2020, -23 m
@@ -123,7 +123,7 @@ const FACTS: Record<string, CapitalCityFacts> = {
   // Sarajevo-Bejelave (6.5 km), normals 1991-2020, 509 m
   "ba/sarajevo": { cc: "BA", hottest: "July and August", coldest: "January", stat: "extremes" },
   // Grantley Adams (15.5 km), normals 1991-2020, 10 m
-  "bb/bridgetown": { cc: "BB", wettest: "October and November", driest: "February and March" },
+  "bb/bridgetown": { cc: "BB", setting: "on Carlisle Bay on the sheltered west coast of the easternmost island in the Antilles", signature: "the island stands out into the Atlantic ahead of the rest of the chain, so the trade wind arrives off open ocean and blows steady and clean", second: "the land rises only gently inland, which gives the western coast a dry lee that the windward side never gets", wettest: "October and November", driest: "February and March" },
   // Dhaka (6.7 km), monthly 1991-2020, 23 m
   "bd/dhaka": { cc: "BD", setting: "on the flat deltaic plain of the Buriganga, a few metres above sea level", signature: "the year is cut in two by the monsoon, and the pre-monsoon weeks bring the most violent weather of all — the nor'wester squalls that build over the plain", second: "the ground is so low and so flat that the rivers rise across the whole delta rather than in one channel, which is why a wet season is measured in water levels and not only in millimetres", coldest: "January", wettest: "July", stat: "mean" },
   // Uccle (5.6 km), monthly 1991-2020, 28 m
@@ -139,7 +139,7 @@ const FACTS: Record<string, CapitalCityFacts> = {
   // Cotonou (29.3 km), normals 1991-2020, 20 m
   "bj/porto-novo": { cc: "BJ", wettest: "June" },
   // Bermuda (12.3 km), monthly 1991-2020, 22 m
-  "bm/hamilton": { cc: "BM", hottest: "July and August", wettest: "August", driest: "April and May", stat: "extremes" },
+  "bm/hamilton": { cc: "BM", setting: "on a hook-shaped harbour in a chain of limestone islands far out in the North Atlantic", signature: "the Gulf Stream passes to the west and keeps the winters mild for a latitude level with the Carolinas", second: "there are no rivers and no streams on the islands, so the fresh water comes from rain caught on roofs and held in tanks", hottest: "July and August", wettest: "August", driest: "April and May", stat: "extremes" },
   // Brunei Airport (4.8 km), normals 1991-2020, 10 m
   "bn/bandar-seri-begawan": { cc: "BN", wettest: "December", driest: "March" },
   // Sucre (4.3 km), monthly 1991-2020, 2798 m
@@ -151,7 +151,7 @@ const FACTS: Record<string, CapitalCityFacts> = {
   // Sao Paulo (5.6 km), monthly 1991-2020, 769 m
   "br/sao-paulo": { cc: "BR", setting: "on a plateau around seven hundred and seventy metres up, behind the coastal escarpment", signature: "the altitude takes the edge off the tropical latitude, so the nights are cool for the tropics and a cold front from the south can drop the temperature within hours", second: "the escarpment between the city and the sea lifts the moist coastal air, which is why the summer afternoons so often end in a downpour", coldest: "June and July", wettest: "January", driest: "August", stat: "mean" },
   // Nassau Airport (12.5 km), monthly 1991-2020, 5 m
-  "bs/nassau": { cc: "BS", coldest: "January and February", wettest: "June and August", stat: "mean" },
+  "bs/nassau": { cc: "BS", setting: "on the north shore of a long low island at the edge of the Bahama Banks", signature: "the water on the banks around is shallow and warms quickly, which lifts the humidity through the summer and keeps the winter nights mild", second: "the islands are limestone and nearly flat, so heavy rain drains straight down into the rock instead of running off", coldest: "January and February", wettest: "June and August", stat: "mean" },
   // no station with usable normals or series inside the rule, 2307 m
   "bt/thimphu": { cc: "BT" },
   // Gaborone (1.6 km), normals 1981-2010, 1011 m
@@ -159,7 +159,7 @@ const FACTS: Record<string, CapitalCityFacts> = {
   // Minsk (5.7 km), normals 1991-2020, 222 m
   "by/minsk": { cc: "BY", setting: "on a low morainic upland in the middle of the East European Plain", signature: "the city sits between maritime and continental influence, so a winter month can bring Atlantic thaw or a hard eastern frost and often both", second: "the rain is concentrated in the warm half of the year and falls mostly as showers, while the winter precipitation arrives as a long-lasting snow cover", hottest: "July and August", coldest: "January and February", wettest: "July", stat: "extremes" },
   // no station with usable normals or series inside the rule, 56 m
-  "bz/belmopan": { cc: "BZ" },
+  "bz/belmopan": { cc: "BZ", setting: "inland on the Belize River, back from the Caribbean coast", signature: "the move inland was itself a weather decision, made after a hurricane flattened the coastal capital it replaced", second: "being off the shoreline takes the edge off the sea humidity and gives a wider day-to-night swing than the coast has" },
   // Ottawa CDA RCS (3.9 km), normals 1991-2020, 71 m
   "ca/ottawa": { cc: "CA", setting: "where the Rideau meets the Ottawa River, inland on the edge of the Canadian Shield", signature: "the distance from any ocean gives one of the widest annual ranges of any capital — deep cold in winter and humid heat in summer", second: "the rivers freeze over and the snow cover holds for months, and a continuous snowpack keeps the air above it colder than bare ground would", hottest: "July", coldest: "January and February", wettest: "August and October", driest: "February and March", stat: "extremes" },
   // Kinshasa / N'Djili (14.6 km), normals 1991-2020, 281 m
@@ -173,7 +173,7 @@ const FACTS: Record<string, CapitalCityFacts> = {
   // Yamoussoukro (12 km), monthly 1991-2020, 214 m
   "ci/yamoussoukro": { cc: "CI", hottest: "February and March", wettest: "May and June", driest: "January and December", stat: "mean" },
   // Rarotonga (4.4 km), normals 1991-2020, 7 m
-  "ck/avarua": { cc: "CK", wettest: "January and April" },
+  "ck/avarua": { cc: "CK", setting: "on the north coast of a volcanic island ringed by a reef", signature: "the peaks rise steeply inland and divide the rain between the windward and leeward coasts within a few kilometres", second: "the cyclone season belongs to the southern summer, which is the same half of the year that brings most of the rain", wettest: "January and April" },
   // Santiago Q. Normal (4.2 km), normals 1991-2020, 556 m
   "cl/santiago": { cc: "CL", setting: "in a basin between the Andes and the coastal range, about five hundred and fifty metres up", signature: "two mountain walls enclose the valley, which is what keeps the air still and lets whatever is in it accumulate", second: "the rain falls almost entirely in the southern winter and reaches the city as fronts that have already crossed the coastal range", hottest: "January and December", coldest: "June and July", wettest: "June", stat: "extremes" },
   // Yaounde (3.7 km), normals 1971-2000, 726 m
@@ -183,13 +183,13 @@ const FACTS: Record<string, CapitalCityFacts> = {
   // no station with usable normals or series inside the rule, 2582 m
   "co/bogota": { cc: "CO", setting: "on a high plateau in the Eastern Cordillera, around two thousand six hundred metres up", signature: "the altitude is the whole climate: close to the equator, yet the afternoons stay cool and the nights are genuinely cold the year round", second: "the rain comes in two wet seasons rather than one, following the sun across the equator twice, and a dry month here is a matter of degree rather than of drought" },
   // Juan Santamaria (16.2 km), monthly 1991-2020, 1133 m
-  "cr/san-jose": { cc: "CR", hottest: "March and April", wettest: "September and October", stat: "extremes" },
+  "cr/san-jose": { cc: "CR", setting: "in the Central Valley at around eleven hundred metres, between two volcanic ranges", signature: "the altitude turns a tropical latitude into a mild one, and the ranges on either side decide which slope the rain falls on", second: "the year divides into a dry season and a wet one, and through the wet half the rain arrives almost daily in the afternoon", hottest: "March and April", wettest: "September and October", stat: "extremes" },
   // Casa Blanca, La Habana (5 km), monthly 1991-2020, 41 m
   "cu/havana": { cc: "CU", setting: "on the north-west coast of Cuba, around a deep natural harbour", signature: "the trade wind reaches the north coast all year and is what keeps the summer bearable, while the winter brings occasional cold fronts down from the north", second: "the wet half of the year is the warm one, and its rain comes largely as afternoon thunderstorms built over the island", coldest: "January and February", wettest: "September", driest: "March", stat: "mean" },
   // no station with usable normals or series inside the rule, 18 m
   "cv/praia": { cc: "CV" },
   // Hato Airport, Curacao (12.3 km), monthly 1991-2020, 1 m
-  "cw/willemstad": { cc: "CW", hottest: "August and September", wettest: "November", stat: "extremes" },
+  "cw/willemstad": { cc: "CW", setting: "around a narrow inlet on the south coast of an island off the Venezuelan shore", signature: "cool water upwelling along this coast holds the sea surface below what the latitude suggests, which suppresses the showers and leaves the island dry", second: "the inlet is deep enough for ocean ships and narrow enough to be bridged, and the afternoon breeze funnels along it", hottest: "August and September", wettest: "November", stat: "extremes" },
   // no station with usable normals or series inside the rule, 155 m
   "cy/nicosia": { cc: "CY" },
   // Praha-Libus (8.2 km), normals 1991-2020, 202 m
@@ -203,7 +203,7 @@ const FACTS: Record<string, CapitalCityFacts> = {
   // Koebenhavn / Landbohoejskolen (2.2 km), normals 1991-2020, 14 m
   "dk/copenhagen": { cc: "DK", setting: "on the Øresund, the strait between the Baltic and the Kattegat", signature: "the surrounding water keeps the winters mild for the latitude and the summers modest, so the yearly range is narrower than the map suggests", second: "wind is the constant, and an onshore breeze over cold water can take several degrees off what the thermometer reads", hottest: "July and August", coldest: "January and February", wettest: "August", stat: "extremes" },
   // no station with usable normals or series inside the rule, 11 m
-  "dm/roseau": { cc: "DM" },
+  "dm/roseau": { cc: "DM", setting: "on a narrow shelf between the sea and the mountains on the leeward side of a steep volcanic island", signature: "the island's spine rises high enough to wring the trade wind dry, which makes its interior one of the wettest places in the Caribbean", second: "that same spine leaves the western shore in a rain shadow, so the town is markedly drier than the forest a few kilometres uphill" },
   // Santo Domingo (4.4 km), normals 1991-2020, 24 m
   "do/santo-domingo": { cc: "DO", setting: "on the south coast of Hispaniola at the mouth of the Ozama", signature: "the trade wind blows across the island all year and keeps the coast from getting as hot as the interior valleys", second: "the rainfall is spread over most of the year rather than gathered into one monsoon, and the heaviest falls belong to the hurricane season", wettest: "August" },
   // Alger Port (4 km), normals 1991-2020, 113 m
@@ -225,11 +225,11 @@ const FACTS: Record<string, CapitalCityFacts> = {
   // Helsinki Kaisaniemi / Harju (1.7 km), normals 1991-2020, 26 m
   "fi/helsinki": { cc: "FI", setting: "on a granite peninsula on the northern shore of the Gulf of Finland", signature: "the sea freezes in a hard winter and that changes the weather itself: open water moderates the air, ice does not, so late winter can run colder than early winter", second: "the swing in day length is extreme, from a few hours of low sun at midwinter to nights that never fully darken in June", hottest: "July", coldest: "February", wettest: "August", driest: "March and April", stat: "extremes" },
   // Nausori (17.8 km), normals 1991-2020
-  "fj/suva": { cc: "FJ", coldest: "July and August", driest: "July and August", stat: "extremes" },
+  "fj/suva": { cc: "FJ", setting: "on a peninsula on the wet south-eastern side of Viti Levu", signature: "the trade wind reaches this coast first and the mountains behind lift it, which makes the city far wetter than the leeward side of the same island", second: "the drier season is cooler and clearer, and it is the half of the year when the trade wind blows steadiest", coldest: "July and August", driest: "July and August", stat: "extremes" },
   // no station with usable normals or series inside the rule, 28 m
   "fk/stanley": { cc: "FK" },
   // Pohnpei Island, Pohnpei Int. Airp. (7.8 km), normals 1991-2020, 92 m
-  "fm/palikir": { cc: "FM", wettest: "May", driest: "February" },
+  "fm/palikir": { cc: "FM", setting: "in a valley on Pohnpei, a high volcanic island a few degrees north of the equator", signature: "the trade wind runs straight into steep forested slopes here, which makes the island's interior among the wettest places on earth", second: "there is no dry season worth the name, only months that are wetter than the others", wettest: "May", driest: "February" },
   // no station with usable normals or series inside the rule, 1 m
   "fo/torshavn": { cc: "FO" },
   // Paris-Montsouris (4.2 km), normals 1991-2020, 42 m
@@ -239,7 +239,7 @@ const FACTS: Record<string, CapitalCityFacts> = {
   // London Heathrow Airport (22.6 km), monthly 1991-2020, 25 m
   "gb/london": { cc: "GB", setting: "low in the Thames basin, inland but open to the sea down the estuary", signature: "the city stands far enough from the coast for the sea's hand to be weak and close enough for Atlantic fronts to arrive undiminished", second: "the built-up centre holds the day's warmth after dark and regularly stays several degrees above the countryside around it", hottest: "July and August", wettest: "October and November", driest: "March", stat: "extremes" },
   // no station with usable normals or series inside the rule, 26 m
-  "gd/saint-georges": { cc: "GD" },
+  "gd/saint-georges": { cc: "GD", setting: "around a horseshoe harbour that is the flooded crater of an old volcano, near the southern end of the chain", signature: "the island lies close to the southern limit of the hurricane belt, so the storms that define the season further north pass it in most years", second: "the hills behind rise steeply enough to turn the trade wind upward, which is why the rain is heaviest a short way inland" },
   // Tbilisi (9.7 km), normals 1991-2020, 433 m
   "ge/tbilisi": { cc: "GE", hottest: "July and August", coldest: "January and February", wettest: "June", driest: "January", stat: "extremes" },
   // Cayenne / Rochambeau (12.2 km), normals 1991-2020, 7 m
@@ -251,7 +251,7 @@ const FACTS: Record<string, CapitalCityFacts> = {
   // Gibraltar (0.6 km), normals 1991-2020, 11 m
   "gi/gibraltar": { cc: "GI", hottest: "July and August", coldest: "January and February", wettest: "December", stat: "extremes" },
   // Godthaab / Nuuk (2.3 km), normals 1991-2020, 1 m
-  "gl/nuuk": { cc: "GL", hottest: "July", coldest: "February", wettest: "November", stat: "extremes" },
+  "gl/nuuk": { cc: "GL", setting: "at the mouth of a long fjord system on the south-west coast of Greenland", signature: "the open water of the Davis Strait keeps the winters milder than the latitude implies, while the ice sheet inland supplies the cold whenever the wind turns off it", second: "the sun does not set for weeks around midsummer and barely clears the horizon at midwinter, and the day length shapes the year more than the temperature does", hottest: "July", coldest: "February", wettest: "November", stat: "extremes" },
   // Banjul / Yundum (26.6 km), monthly 1991-2020, 5 m
   "gm/banjul": { cc: "GM", coldest: "January", wettest: "August", stat: "mean" },
   // Conakry / Gbessia (7.4 km), normals 1981-2010, 13 m
@@ -259,9 +259,9 @@ const FACTS: Record<string, CapitalCityFacts> = {
   // Athens / Athenai / Pláka (2.1 km), normals 1991-2020, 84 m
   "gr/athens": { cc: "GR", setting: "on a plain ringed by mountains and open to the Saronic Gulf on one side", signature: "the ring of mountains holds the heat in through summer and keeps the rain-bearing winds out", second: "the meltemi, the northerly of the Aegean summer, reaches the plain and is most of the relief the hot months have to offer", hottest: "July and August", coldest: "January and February", wettest: "December", stat: "extremes" },
   // Guatemala Observa-Torio Nacional (6.4 km), normals 1981-2010, 1508 m
-  "gt/guatemala-city": { cc: "GT", wettest: "June and September" },
+  "gt/guatemala-city": { cc: "GT", setting: "in a highland valley at around fifteen hundred metres, ringed by volcanoes", signature: "the altitude gives a mild year at a tropical latitude, with warm days and cool nights in every month", second: "the rains have a mid-season lull, a stretch of drier weeks in the middle of the wet half that growers plan around", wettest: "June and September" },
   // Agana, Guam International Airport (5.6 km), normals 1991-2020, 5 m
-  "gu/hagatna": { cc: "GU", wettest: "August" },
+  "gu/hagatna": { cc: "GU", setting: "on a narrow coastal plain below a limestone terrace on the west side of Guam", signature: "the island sits in the part of the Pacific where typhoons form, and the wet half of the year is also the season those storms cross it", second: "the limestone of the northern half takes rain straight down into the ground, so the island's water comes from an aquifer rather than from rivers", wettest: "August" },
   // Bissau Aeroport (6.1 km), normals 1971-2000, 13 m
   "gw/bissau": { cc: "GW", wettest: "August" },
   // Georgetown (0.8 km), normals 1991-2020, 3 m
@@ -269,11 +269,11 @@ const FACTS: Record<string, CapitalCityFacts> = {
   // Royal Observatory (2.5 km), normals 1981-2010, 60 m
   "hk/hong-kong": { cc: "HK", wettest: "May and August" },
   // Tegucigalpa (3.7 km), monthly 1991-2020, 944 m
-  "hn/tegucigalpa": { cc: "HN", hottest: "April and May", coldest: "January and December", stat: "mean" },
+  "hn/tegucigalpa": { cc: "HN", setting: "in a mountain valley at around nine hundred metres in the interior highlands", signature: "the mountains around cut the valley off from both coasts, which leaves it drier and cooler than either of them", second: "the ground inside the city is steep enough that the hillside districts and the valley floor do not have the same afternoon", hottest: "April and May", coldest: "January and December", stat: "mean" },
   // Zagreb / Donji Bukovec (0.5 km), normals 1981-2010, 135 m
   "hr/zagreb": { cc: "HR", setting: "between the slopes of Medvednica and the Sava floodplain", signature: "the hill on the northern side shelters the city from the colder air behind it, and the flat ground to the south lets the humid Pannonian air in", second: "the rain is spread through the warm half of the year and falls largely as showers, so a monthly figure hides how it actually arrives", wettest: "June and August" },
   // no station with usable normals or series inside the rule, 27 m
-  "ht/port-au-prince": { cc: "HT" },
+  "ht/port-au-prince": { cc: "HT", setting: "at the head of a deep bay with mountains rising on both sides of it", signature: "those mountains put the bay in a rain shadow, so this is one of the drier corners of a mountainous island", second: "the bay narrows inland and funnels the afternoon sea breeze, which is most of what moves the air over the city" },
   // Budapest Met Center (2.1 km), normals 1991-2020, 104 m
   "hu/budapest": { cc: "HU", setting: "on the Danube where the hills of the right bank meet the flat plain of the left", signature: "the open plain to the east lets continental air in, and that lengthens the hot spells of summer and the cold ones of winter", second: "the river divides a hilly half from a level one, and on a summer afternoon the hills stay the cooler of the two", hottest: "July and August", coldest: "January", stat: "extremes" },
   // Jakarta / Observatory (3.7 km), normals 1991-2020, 16 m
@@ -297,7 +297,7 @@ const FACTS: Record<string, CapitalCityFacts> = {
   // no station with usable normals or series inside the rule, 11 m
   "je/saint-helier": { cc: "JE" },
   // Kingston / Norman Manley (7.2 km), normals 1991-2020, 65 m
-  "jm/kingston": { cc: "JM", wettest: "September and October" },
+  "jm/kingston": { cc: "JM", setting: "on a plain between the Blue Mountains and a large natural harbour", signature: "the mountains behind take the rain out of the trade wind before it arrives, which leaves this coast dry while the north of the island is green", second: "the harbour is closed off by a long sand spit, and the water inside it warms enough to make the summer nights heavy", wettest: "September and October" },
   // Amman Airport (4.8 km), normals 1981-2010, 757 m
   "jo/amman": { cc: "JO", setting: "across a cluster of hills on the edge of the eastern plateau, around eight hundred metres up", signature: "the altitude is what separates the climate here from the desert beyond and from the Jordan Valley below, both of which run far warmer", second: "the steep ground inside the city means two neighbourhoods a few hundred metres apart can differ noticeably on the same afternoon", wettest: "February" },
   // Tokyo (6.8 km), normals 1991-2020, 44 m
@@ -309,11 +309,11 @@ const FACTS: Record<string, CapitalCityFacts> = {
   // Phnom-Penh / Pochentong (7.3 km), monthly 1991-2020, 20 m
   "kh/phnom-penh": { cc: "KH", setting: "where the Tonle Sap meets the Mekong, on flat land barely above the river", signature: "the monsoon divides the year into a wet half and a dry one, and the hottest weeks fall just before the rain arrives", second: "the Tonle Sap reverses its flow with the season, so the water around the city rises and falls on a scale that has nothing to do with the day's forecast", hottest: "April and May", coldest: "January and December", wettest: "September and October", stat: "extremes" },
   // Tarawa (7.1 km), normals 1991-2020, 6 m
-  "ki/tarawa": { cc: "KI", wettest: "March", driest: "September and November" },
+  "ki/tarawa": { cc: "KI", setting: "on a coral atoll barely above the sea, a degree north of the equator", signature: "the land is so narrow and so low that the ocean lies on both sides of it almost everywhere, and the sea sets the temperature", second: "the rainfall here swings with the Pacific's own cycles rather than with the calendar, so a wet year and a dry one differ far more than two months do", wettest: "March", driest: "September and November" },
   // no station with usable normals or series inside the rule, 27 m
   "km/moroni": { cc: "KM" },
   // no station with usable normals or series inside the rule, 12 m
-  "kn/basseterre": { cc: "KN" },
+  "kn/basseterre": { cc: "KN", setting: "on a bay on the sheltered south-west coast, below a volcanic cone", signature: "the cone behind the town lifts the trade wind and drops most of its rain on the windward slopes, leaving the shore drier", second: "the island is narrow enough that the sea lies on both sides of any point on it, which holds the daily temperature range unusually tight" },
   // Pyongyang (2.5 km), normals 1991-2020, 43 m
   "kp/pyongyang": { cc: "KP", setting: "on the Taedong River in the plain of the peninsula's west coast", signature: "the monsoon reversal governs the year: bitter dry air out of the north all winter, then a humid flow that delivers most of the annual rain in a few summer weeks", second: "the winter cold here is continental rather than maritime, so a clear January night falls much further than the sea a short way west would suggest", hottest: "July and August", coldest: "January", wettest: "July", stat: "extremes" },
   // Seoul (1 km), normals 1991-2020, 38 m
@@ -321,7 +321,7 @@ const FACTS: Record<string, CapitalCityFacts> = {
   // Kuwait International Airport (16.7 km), normals 1991-2020, 11 m
   "kw/kuwait-city": { cc: "KW", hottest: "July and August", coldest: "January", stat: "extremes" },
   // Owen Roberts Airportgrand Cayman (2.6 km), normals 1971-2000, 3 m
-  "ky/george-town": { cc: "KY", wettest: "October", driest: "February and March" },
+  "ky/george-town": { cc: "KY", setting: "on a sheltered sound on the west side of a flat limestone island", signature: "nothing on the island rises high enough to force the trade wind upward, so the rain comes from passing systems and the dry season is reliably dry", second: "the highest ground is a few metres above the sea, which is why a storm's surge matters here more than the wind that brings it", wettest: "October", driest: "February and March" },
   // Akmola (7.6 km), normals 1991-2020, 358 m
   "kz/astana": { cc: "KZ", setting: "on the open steppe of the Kazakh plain, on the Ishim", signature: "nothing stands between the city and the Arctic air to the north or the dry heat to the south, which gives one of the widest annual ranges of any capital", second: "the wind over flat open steppe is what turns a cold day into a dangerous one, and a snow cover that holds for months keeps the air above it colder still", hottest: "June and July", coldest: "January and February", wettest: "July", stat: "extremes" },
   // Vientiane (4 km), normals 1991-2020, 174 m
@@ -329,7 +329,7 @@ const FACTS: Record<string, CapitalCityFacts> = {
   // Beyrouth Aeroport (8.7 km), monthly 1991-2020, 40 m
   "lb/beirut": { cc: "LB", setting: "on a headland between the eastern Mediterranean and the Mount Lebanon range", signature: "the mountains rise immediately behind the shore and wring the rain out of the sea air, so the coast is wet in the cool season while the slopes above it hold snow", second: "the sea keeps the winters mild for the latitude and the summers humid, and the contrast with the interior is sharp over a very short distance", hottest: "August", coldest: "January and February", wettest: "January", stat: "mean" },
   // no station with usable normals or series inside the rule, 119 m
-  "lc/castries": { cc: "LC" },
+  "lc/castries": { cc: "LC", setting: "around a deep sheltered harbour on the leeward coast of a steep volcanic island", signature: "the ridge along the island's spine catches the trade wind and leaves the western harbour in its lee", second: "the wet half of the year coincides with the hurricane season, and the heaviest falls come from systems tracking to the north" },
   // no station with usable normals or series inside the rule, 465 m
   "li/vaduz": { cc: "LI" },
   // Colombo (4.4 km), normals 1991-2020, 7 m
@@ -361,7 +361,7 @@ const FACTS: Record<string, CapitalCityFacts> = {
   // Ambohimanarina (6.5 km), normals 1961-1990, 1274 m
   "mg/antananarivo": { cc: "MG", wettest: "December" },
   // no station with usable normals or series inside the rule, 6 m
-  "mh/majuro": { cc: "MH" },
+  "mh/majuro": { cc: "MH", setting: "strung along a narrow coral atoll in the central Pacific", signature: "the atoll is a few hundred metres wide in most places, so nothing on it can modify the weather the ocean delivers", second: "the trade wind crosses it almost without interruption, and the rain arrives as short heavy showers rather than long spells" },
   // Skopje-Petrovec (18.4 km), normals 1981-2010, 247 m
   "mk/skopje": { cc: "MK", wettest: "November and December", driest: "August" },
   // Bamako / Senou (8.9 km), normals 1991-2020, 374 m
@@ -373,13 +373,13 @@ const FACTS: Record<string, CapitalCityFacts> = {
   // Taipa (4.3 km), monthly 1991-2020, 28 m
   "mo/macau": { cc: "MO", coldest: "January", wettest: "June and August", stat: "extremes" },
   // Saipan Island, Saipan International Airport (10.9 km), normals 1991-2020, 211 m
-  "mp/saipan": { cc: "MP", wettest: "August and September" },
+  "mp/saipan": { cc: "MP", setting: "on the western lee of a limestone island in the Mariana chain", signature: "the ridge along the island's spine shelters the western shore from the trade wind, which is why the settlements sit on that side", second: "the typhoon season and the wet season are the same months here, and a single storm can deliver a large share of a year's rain", wettest: "August and September" },
   // Le Lamentin (8 km), normals 1991-2020, 5 m — names no month
-  "mq/fort-de-france": { cc: "MQ" },
+  "mq/fort-de-france": { cc: "MQ", setting: "on a wide bay on the sheltered west coast, with Montagne Pelée to the north", signature: "the mountain and the ridge behind it keep the trade wind's rain on the windward side, so the bay is the drier half of the island", second: "the bay is deep and nearly enclosed, which calms the water and lets the afternoon heat build over the town" },
   // Nouakchott (3.4 km), normals 1991-2020, 10 m
   "mr/nouakchott": { cc: "MR", hottest: "October", coldest: "January", stat: "extremes" },
   // Geralds / Gerald's (1.8 km), normals null, 52 m — names no month
-  "ms/brades": { cc: "MS" },
+  "ms/brades": { cc: "MS", setting: "on the north-west coast of a volcanic island, in the half of it that is still inhabited", signature: "the volcano at the island's southern end has been active since 1995, and its ash and gas are part of the local air whenever the wind turns from the south", second: "the northern end is lower and drier than the forested slopes behind it, and the trade wind reaches this coast with little to slow it" },
   // Luqa (6.2 km), normals 1991-2020, 44 m
   "mt/valletta": { cc: "MT", hottest: "July and August", coldest: "February", wettest: "November and December", driest: "June and July", stat: "extremes" },
   // Plaisance Mauritius (34.9 km), normals 1991-2020, 3 m
@@ -395,15 +395,15 @@ const FACTS: Record<string, CapitalCityFacts> = {
   // Windhoek (1.9 km), normals 1991-2020, 1656 m
   "na/windhoek": { cc: "NA", hottest: "December", coldest: "June and July", wettest: "January and February", stat: "extremes" },
   // Noumea Nlle-Caledonie (0.8 km), monthly 1991-2020, 26 m
-  "nc/noumea": { cc: "NC", hottest: "January and February", coldest: "July and August", wettest: "March", stat: "extremes" },
+  "nc/noumea": { cc: "NC", setting: "on a peninsula at the southern end of New Caledonia's main island", signature: "the mountain chain down the island's middle puts this coast in a rain shadow, which makes it dry and sunny for the tropics", second: "the island lies far enough south for the seasons to be real, with a hot humid summer and a mild clear winter", hottest: "January and February", coldest: "July and August", wettest: "March", stat: "extremes" },
   // Niamey-Aero (7 km), normals 1991-2020, 206 m
   "ne/niamey": { cc: "NE", hottest: "April and May", coldest: "January", wettest: "August", stat: "extremes" },
   // no station with usable normals or series inside the rule, 71 m
-  "nf/kingston": { cc: "NF" },
+  "nf/kingston": { cc: "NF", setting: "in a valley behind the only landing place on a small subtropical island in the Tasman Sea", signature: "the island is a weathered volcano far from any mainland, and the ocean around it holds the year inside a narrow band", second: "there is no harbour at all, and whether a ship can land depends on which way the swell is running that day" },
   // no station with usable normals or series inside the rule, 476 m
   "ng/abuja": { cc: "NG", setting: "on the savanna of the central plateau, with granite inselbergs standing out of the plain around it", signature: "the year is set by the shift between the moist south-westerly off the Atlantic and the dry harmattan out of the Sahara", second: "the harmattan months bring dust and a wide day-to-night spread, and visibility falls far more than the temperature does" },
   // Managua A. C. Sandino (9.3 km), monthly 1991-2020, 108 m
-  "ni/managua": { cc: "NI", hottest: "April and May", wettest: "October", stat: "mean" },
+  "ni/managua": { cc: "NI", setting: "on the southern shore of a large lake, among low volcanic craters", signature: "the lake moderates the nights a little, and the year splits firmly into a dry season and a wet one", second: "the hottest weeks fall at the end of the dry season, before the rains arrive to break the heat", hottest: "April and May", wettest: "October", stat: "mean" },
   // no station with usable normals or series inside the rule, 13 m
   "nl/amsterdam": { cc: "NL", setting: "barely above sea level behind the dunes of the North Sea coast", signature: "the North Sea is close enough to flatten the year: the winters stay mild and the summers rarely run far", second: "wind is a constant rather than an event, and a westerly off the water can make a mild day feel raw" },
   // Oslo-Blindern (4.5 km), normals 1991-2020, 26 m
@@ -411,21 +411,21 @@ const FACTS: Record<string, CapitalCityFacts> = {
   // Kathmandu Airport (4.5 km), monthly 1991-2020, 1296 m
   "np/kathmandu": { cc: "NP", setting: "in a bowl-shaped valley at around thirteen hundred metres, surrounded by hills with the Himalaya beyond", signature: "the valley is enclosed on every side, which traps cold air on winter mornings and whatever is in it, and the monsoon rain arrives from the south-east in the summer half", second: "the altitude gives a temperate year inside a subtropical latitude, with sharply cool nights in the dry winter and a warm, wet summer", coldest: "January", wettest: "July", stat: "extremes" },
   // no station with usable normals or series inside the rule, 6 m
-  "nr/yaren": { cc: "NR" },
+  "nr/yaren": { cc: "NR", setting: "on the narrow coastal flat of a raised coral island close to the equator", signature: "the island is a single raised platform with a plateau in the middle, and its rainfall swings hard between wet years and years of drought", second: "the sea is within a few hundred metres of anywhere on it, which keeps the temperature almost unchanged from month to month" },
   // no station with usable normals or series inside the rule, 51 m
-  "nu/alofi": { cc: "NU" },
+  "nu/alofi": { cc: "NU", setting: "on the west coast of a raised coral island, on a terrace above the sea cliffs", signature: "the whole island is porous limestone, so rain disappears underground instead of gathering into streams", second: "the cyclone season belongs to the southern summer, and that is also when most of the year's rain falls" },
   // Wellington Aerodrome Aws (5.6 km), monthly 1991-2020, 31 m
   "nz/wellington": { cc: "NZ", setting: "around a harbour at the southern end of the North Island, on the Cook Strait", signature: "the strait funnels the prevailing westerlies between two islands, which makes this one of the windiest cities anywhere and the wind the first thing any forecast is read for", second: "the surrounding sea holds the yearly range unusually narrow, so neither real heat nor hard frost is part of the pattern", hottest: "January and February", coldest: "July and August", wettest: "July", driest: "January and February", stat: "mean" },
   // Seeb, International Airport (12.7 km), normals 1991-2020, 14 m
   "om/muscat": { cc: "OM", hottest: "May and June", coldest: "January", stat: "extremes" },
   // no station with usable normals or series inside the rule, 17 m
-  "pa/panama-city": { cc: "PA" },
+  "pa/panama-city": { cc: "PA", setting: "on the Pacific side of the isthmus, at the entrance to the canal", signature: "the isthmus is narrow enough for both oceans to reach the weather, and the Pacific side is the drier of the two", second: "the dry season is driven by a strong northerly flow across the isthmus, and when that flow breaks down the rains begin" },
   // Lima-Callao / Aerop. Internacional Jorgechavez (10.8 km), monthly 1991-2020, 152 m
   "pe/lima": { cc: "PE", setting: "on a desert coast at the foot of the Andes, where the cold Humboldt Current runs offshore", signature: "that cold current puts a persistent low cloud deck over the coast for months while supplying almost no rain, which is why the city is both grey and arid", second: "the garúa, a fine coastal drizzle, is the nearest thing to winter precipitation here and never amounts to much in a gauge", hottest: "February and March", stat: "mean" },
   // Tahiti-Faaa (5.4 km), normals 1991-2020, 42 m
-  "pf/papeete": { cc: "PF", wettest: "December" },
+  "pf/papeete": { cc: "PF", setting: "on the north-west coast of Tahiti, between the sea and a wall of volcanic peaks", signature: "the peaks behind rise steeply enough to hold cloud on most days, and the rain they catch is far heavier inland than on the shore", second: "the wet season belongs to the southern summer, when the trade wind weakens and the air turns humid and still", wettest: "December" },
   // Moresby (8.7 km), normals 1981-2010, 25 m
-  "pg/port-moresby": { cc: "PG", wettest: "March" },
+  "pg/port-moresby": { cc: "PG", setting: "on a harbour on the south coast of New Guinea, in the lee of the central ranges", signature: "the ranges inland take the rain out of the south-easterly, which makes this one of the driest spots in a country known for its rainfall", second: "the year divides into a dry south-easterly season and a wet north-westerly one, and the change between them is abrupt", wettest: "March" },
   // Manila (2.3 km), normals 1991-2020, 13 m
   "ph/manila": { cc: "PH", setting: "on a wide bay at the mouth of the Pasig, with a shallow inland lake behind it", signature: "the year divides into a dry stretch and a wet one, and the wet one coincides with the season when tropical cyclones cross the archipelago", second: "the bay and the lake either side keep the humidity high, so the nights give back little of the day's heat", hottest: "April and May", wettest: "August", stat: "extremes" },
   // Islamabad Airport (12.8 km), normals 1991-2020, 579 m
@@ -433,15 +433,15 @@ const FACTS: Record<string, CapitalCityFacts> = {
   // Warszawa-Okecie (7.7 km), normals 1991-2020, 113 m
   "pl/warsaw": { cc: "PL", setting: "on the Vistula in the middle of the North European Plain, with no relief in any direction", signature: "nothing stands between the city and either air mass, so the same week can bring Atlantic mildness or a cold block out of the east", second: "the river valley is the one piece of local relief, and on a still night it collects colder air than the terraces above it", hottest: "July and August", coldest: "January and February", wettest: "July", stat: "extremes" },
   // Saint-Pierre (1.6 km), normals 1991-2020, 30 m
-  "pm/saint-pierre": { cc: "PM", hottest: "August", coldest: "January and February", wettest: "September and October", driest: "April", stat: "extremes" },
+  "pm/saint-pierre": { cc: "PM", setting: "on a small island off the southern coast of Newfoundland, out in the North Atlantic", signature: "the cold Labrador Current runs past and warmer air meets it, which makes this one of the foggiest places anywhere in early summer", second: "the sea holds the winters milder and the summers cooler than the Canadian mainland a short distance away", hottest: "August", coldest: "January and February", wettest: "September and October", driest: "April", stat: "extremes" },
   // San Juan / Int., Puerto Rico (11.7 km), normals 1991-2020, 11 m
-  "pr/san-juan": { cc: "PR", wettest: "November", driest: "February and March" },
+  "pr/san-juan": { cc: "PR", setting: "on the windward north coast, on a narrow island guarding a large bay", signature: "the trade wind arrives here off open Atlantic, which keeps the humidity high and the showers frequent but brief", second: "the mountains inland rise fast enough to more than triple the rainfall within a short distance of the coast", wettest: "November", driest: "February and March" },
   // Lisboa / Geof (0.9 km), normals 1991-2020, 68 m
   "pt/lisbon": { cc: "PT", setting: "on the north bank of the Tagus estuary, a few kilometres from the open Atlantic", signature: "the nortada, a northerly that builds through the summer afternoon, is what keeps the heat short of what the interior reaches", second: "steep hills divide the streets into exposed ridges and sheltered valleys, and the same wind is felt very differently on each", hottest: "July and August", coldest: "January and February", wettest: "November", stat: "extremes" },
   // Porto / Serra Do Pilar (1.9 km), normals 1991-2020, 91 m
   "pt/porto": { cc: "PT", setting: "on granite slopes above the mouth of the Douro", signature: "the Atlantic is the whole of it: mild summers for the latitude, and winters wet enough to be the reason the hills inland are green", second: "the rain travels in on the fronts of the cool season and arrives from the west, so the slopes behind the city collect more of it than the shore does", hottest: "July and August", coldest: "January and February", wettest: "November and December", stat: "extremes" },
   // Babelthuap Island, Babelthuap/Koror Airport (17.9 km), normals 1991-2020, 72 m
-  "pw/ngerulmud": { cc: "PW", wettest: "June and July", driest: "March" },
+  "pw/ngerulmud": { cc: "PW", setting: "on a hillside on Babeldaob, the largest island of the Palau group", signature: "the island is high and forested enough to lift the trade wind, which keeps the rainfall heavy through most of the year", second: "the group lies south of the main typhoon track, so the storms that shape the Marianas usually pass to the north of it", wettest: "June and July", driest: "March" },
   // Asuncion / Aeropuerto (2.6 km), monthly 1991-2020, 113 m
   "py/asuncion": { cc: "PY", hottest: "January and February", coldest: "June and July", wettest: "November and December", driest: "July and August", stat: "mean" },
   // Doha International Airport (5.3 km), normals 1991-2020, 11 m
@@ -459,7 +459,7 @@ const FACTS: Record<string, CapitalCityFacts> = {
   // Riyadh (3.4 km), monthly 1991-2020, 612 m
   "sa/riyadh": { cc: "SA", setting: "on a limestone plateau in the interior of the Arabian Peninsula, far from any coast", signature: "the distance from the sea is what shapes everything: very dry air, fierce afternoons in the hot season and nights that fall away sharply", second: "dust is the recurring hazard rather than rain, raised by the same winds that cross the open desert around the city", hottest: "July and August", coldest: "January", stat: "mean" },
   // Honiara (2.6 km), normals 1961-1990, 49 m
-  "sb/honiara": { cc: "SB", wettest: "January and February" },
+  "sb/honiara": { cc: "SB", setting: "on the northern coast of Guadalcanal, on a narrow plain below the island's spine", signature: "the spine behind the town shelters it from the south-easterly, so this coast is markedly drier than the windward side", second: "the wet season arrives with the north-westerly monsoon of the southern summer, and the cyclone risk comes with it", wettest: "January and February" },
   // Seychelles International Airport (8.6 km), normals 1991-2020, 4 m
   "sc/victoria": { cc: "SC", hottest: "March and April", wettest: "January", driest: "July and August", stat: "extremes" },
   // Khartoum (5.7 km), normals 1991-2020, 381 m
@@ -491,15 +491,15 @@ const FACTS: Record<string, CapitalCityFacts> = {
   // S. Tome (5.3 km), normals 1971-2000, 140 m
   "st/sao-tome": { cc: "ST", wettest: "June", driest: "July and August" },
   // no station with usable normals or series inside the rule, 653 m
-  "sv/san-salvador": { cc: "SV" },
+  "sv/san-salvador": { cc: "SV", setting: "in a valley at around six hundred and fifty metres, below a volcano on the Pacific slope", signature: "the altitude takes the worst of the tropical heat off, and the volcano beside the city decides which districts catch the afternoon cloud", second: "the year has one rainy season and one dry one, and the wet half delivers its water as late-day thunderstorms" },
   // no station with usable normals or series inside the rule, 0 m
-  "sx/philipsburg": { cc: "SX" },
+  "sx/philipsburg": { cc: "SX", setting: "on a narrow strip of sand between the open sea and a large salt lagoon", signature: "the lagoon behind heats up through the day while the sea in front cools at night, so the breeze reverses between daylight and dark", second: "there is no high ground to lift the trade wind, which leaves the dry months very dry and the wet ones dependent on what passes offshore" },
   // Damascus Int. Airport (23.4 km), normals 1991-2020, 701 m
   "sy/damascus": { cc: "SY", setting: "in an oasis on the Barada at the eastern foot of the Anti-Lebanon, around seven hundred metres up", signature: "the mountains to the west take the Mediterranean rain before it arrives, which is what leaves the city on the desert's edge", second: "the altitude and the dry air give a wide day-to-night swing in every season, so a hot afternoon still ends in a cool evening", hottest: "July and August", coldest: "January", stat: "extremes" },
   // Manzini / Matsapa Airport (29.3 km), normals 1981-2010, 1209 m
   "sz/mbabane": { cc: "SZ", wettest: "February" },
   // no station with usable normals or series inside the rule, 7 m
-  "tc/cockburn-town": { cc: "TC" },
+  "tc/cockburn-town": { cc: "TC", setting: "on the west shore of a small flat island at the south-eastern edge of the Bahama platform", signature: "the island is low, dry salt-making country with no relief to squeeze rain out of the trade wind", second: "deep water drops away just offshore, which keeps the sea temperature steady and the air above it with it" },
   // Ndjamena (3.2 km), normals 1991-2020, 299 m
   "td/ndjamena": { cc: "TD", hottest: "April", coldest: "January and December", wettest: "August", stat: "extremes" },
   // Lome (5.3 km), normals 1991-2020, 13 m
@@ -509,21 +509,21 @@ const FACTS: Record<string, CapitalCityFacts> = {
   // Dushanbe (1.6 km), monthly 1991-2020, 767 m
   "tj/dushanbe": { cc: "TJ", hottest: "July", coldest: "January", wettest: "April", stat: "mean" },
   // Dilli / Dilli Airport (1.2 km), normals 1961-1990, 3 m
-  "tl/dili": { cc: "TL", wettest: "January and March" },
+  "tl/dili": { cc: "TL", setting: "on the north coast of Timor, on a narrow plain under a steep range", signature: "the range behind takes the monsoon rain and leaves this coast with a short wet season and a long dry one", second: "the dry months are hot and dusty here, and the contrast with the southern side of the same island is sharp", wettest: "January and March" },
   // Ashgabat Keshi (4.8 km), normals 1991-2020, 219 m
   "tm/ashgabat": { cc: "TM", hottest: "July", coldest: "January", stat: "extremes" },
   // Tunis-Carthage (6.2 km), normals 1991-2020, 23 m
   "tn/tunis": { cc: "TN", setting: "around a shallow lagoon between the Gulf of Tunis and the hills behind it", signature: "the sea holds the summer afternoons short of what the interior reaches, and a sirocco out of the Sahara can undo that in a single day", second: "almost all of the rain belongs to the cool half of the year and is delivered by Atlantic lows that reach this coast from the west", hottest: "July and August", coldest: "January and February", wettest: "January and December", driest: "July", stat: "extremes" },
   // Fua'Amotu (12 km), normals null, 1 m — names no month
-  "to/nuku-alofa": { cc: "TO" },
+  "to/nuku-alofa": { cc: "TO", setting: "on the north shore of Tongatapu, a low raised-coral island with a large lagoon behind it", signature: "the island is flat limestone with no streams, so rain soaks away and the fresh water sits in a lens beneath the surface", second: "the cyclone season runs through the southern summer, and the same months bring the humid north-westerly flow" },
   // Ankara / Central (4.2 km), normals 1991-2020, 874 m
   "tr/ankara": { cc: "TR", setting: "in a basin on the Anatolian plateau, about nine hundred metres above sea level", signature: "the plateau and the distance from every coast give a continental swing the Turkish shoreline never sees — hard winters and dry, hot summers", second: "the surrounding ranges cut the city off from the sea air, which is why the annual rainfall is a fraction of what the coasts receive", hottest: "July and August", coldest: "January and February", wettest: "April and May", driest: "July and August", stat: "extremes" },
   // Istanbul / Goztepe (12.4 km), normals 1991-2020, 39 m
   "tr/istanbul": { cc: "TR", setting: "on both sides of the Bosphorus, where the Black Sea drains towards the Sea of Marmara", signature: "the strait channels the wind, and air coming down from the Black Sea is cooler and damper than air coming up from the Marmara", second: "the heaviest rain belongs to the cool half of the year, and the northern districts take more of it than the shore", hottest: "July and August", coldest: "January and February", wettest: "December", stat: "extremes" },
   // Piarco International Airport, Trinidad (19.3 km), normals 1991-2020, 21 m
-  "tt/port-of-spain": { cc: "TT", wettest: "June and August" },
+  "tt/port-of-spain": { cc: "TT", setting: "on the Gulf of Paria, with the Northern Range rising immediately behind the city", signature: "the island lies far enough south to sit below the usual hurricane track, which makes the wet season heavy but rarely violent", second: "the range behind lifts the moist air and gives its slopes a great deal more rain than the waterfront receives", wettest: "June and August" },
   // Funafuti (2.6 km), normals 1991-2020, 7 m
-  "tv/funafuti": { cc: "TV", wettest: "January and March" },
+  "tv/funafuti": { cc: "TV", setting: "on a strip of an atoll enclosing one of the larger lagoons in the Pacific", signature: "the land is a few metres above the sea at its highest, so a high tide and a storm arriving together are the hazard rather than the wind alone", second: "the lagoon inside is shallow and warm, and the air over the atoll takes its temperature from the water on both sides", wettest: "January and March" },
   // no station with usable normals or series inside the rule, 5 m
   "tw/taipei": { cc: "TW", setting: "in a basin ringed by hills at the northern end of the island, near the mouth of the Tamsui", signature: "the basin traps the heat and the humidity together, so the summer afternoons feel heavier here than on the coast a short way away", second: "the north-east monsoon brings weeks of damp, grey weather to this end of the island through the cool season, and the typhoon season runs from midsummer into autumn" },
   // Dodoma (3.1 km), normals 1991-2020, 1125 m
@@ -539,21 +539,21 @@ const FACTS: Record<string, CapitalCityFacts> = {
   // no station with usable normals or series inside the rule, 61 m
   "va/vatican-city": { cc: "VA" },
   // no station with usable normals or series inside the rule, 9 m
-  "vc/kingstown": { cc: "VC" },
+  "vc/kingstown": { cc: "VC", setting: "around a bay on the leeward south coast, under a long volcanic ridge", signature: "the island's volcano stands at the northern end and its slopes take most of the rain the trade wind carries in", second: "the leeward coast where the town sits is the sheltered side, drier and calmer than the Atlantic shore opposite" },
   // Caracas / La Carlota (1.4 km), monthly 1991-2020, 887 m
   "ve/caracas": { cc: "VE", setting: "in a narrow valley at around nine hundred metres, separated from the Caribbean by a coastal range", signature: "the range between the city and the sea is what makes the climate: the altitude keeps the afternoons mild while the coast below stays hot", second: "the valley runs east to west and channels the trade wind along it, so the eastern end and the western end of the city are not having the same day", coldest: "January and February", stat: "mean" },
   // no station with usable normals or series inside the rule, 9 m
-  "vg/road-town": { cc: "VG" },
+  "vg/road-town": { cc: "VG", setting: "in a bay at the foot of a central ridge, on the southern shore of the largest island in the Virgin group", signature: "the ridge is high enough to catch some of the trade wind's moisture but not enough to make the island wet, so the dry season runs long", second: "the islands around form a sheltered channel, and the water inside it stays calm when the open Atlantic does not" },
   // C. Amalie / St. Thomas Airport (5.6 km), normals 1991-2020, 10 m
-  "vi/charlotte-amalie": { cc: "VI", wettest: "November" },
+  "vi/charlotte-amalie": { cc: "VI", setting: "around a deep harbour on the south coast of a steep island in the Virgin group", signature: "the ridge behind the harbour shelters it from the trade wind, which is why the anchorage has been in use for centuries", second: "these islands are small and dry for the tropics, and the wet months owe most of their rain to systems passing to the north", wettest: "November" },
   // Ha Noi (4.4 km), normals 1991-2020, 10 m
   "vn/hanoi": { cc: "VN", setting: "on the flat Red River delta, inland from the Gulf of Tonkin", signature: "the winter here is a real season, unlike the south of the country: dry continental air reaches this far and brings grey, cool weeks that the tropics are not supposed to have", second: "the crachin, a fine persistent drizzle under low cloud, belongs to late winter and spring and leaves very little in a rain gauge for how grey it makes the day", hottest: "June and July", coldest: "January", wettest: "July and August", stat: "extremes" },
   // Bauerfield Efate (4.3 km), normals 1991-2020, 10 m
-  "vu/port-vila": { cc: "VU", wettest: "March" },
+  "vu/port-vila": { cc: "VU", setting: "around a sheltered bay on the south-west coast of Efate", signature: "this is one of the most cyclone-exposed stretches of the Pacific, and the storm season falls in the same half of the year as the rain", second: "the island is high enough for its windward side to be wetter than the bay, and the difference shows within a few kilometres", wettest: "March" },
   // no station with usable normals or series inside the rule, 15 m
-  "wf/mata-utu": { cc: "WF" },
+  "wf/mata-utu": { cc: "WF", setting: "on the east coast of Wallis, a low island inside a wide reef lagoon", signature: "the island is small and low and the ocean decides its weather, which leaves the year almost without a temperature season", second: "the wet half belongs to the southern summer, when the trade wind gives way to a humid northerly flow" },
   // Apia (4.1 km), normals null, 9 m — names no month
-  "ws/apia": { cc: "WS" },
+  "ws/apia": { cc: "WS", setting: "on a bay on the north coast of Upolu, below steep volcanic slopes", signature: "the slopes behind the bay lift the trade wind and catch its rain, so the hills a short way inland are much wetter than the shore", second: "the year divides into a wetter and a drier half rather than into warm and cold, and the cyclone risk belongs to the wet one" },
   // no station with usable normals or series inside the rule, 597 m
   "xk/pristina": { cc: "XK" },
   // no station with usable normals or series inside the rule, 2253 m

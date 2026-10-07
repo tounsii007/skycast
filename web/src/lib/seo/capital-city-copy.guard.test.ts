@@ -215,6 +215,29 @@ describe("templates", () => {
     }
   });
 
+  it("assumes no climate zone", () => {
+    // A besttime variant read "the same month that is too hot for walking a city all day", and
+    // nobody noticed until Nuuk, Saint-Pierre, Reykjavik, Torshavn and Longyearbyen were in the
+    // table: on the Arctic Circle there is no such month and the sentence read as nonsense. The
+    // templates are shared by 241 places from 78 degrees north to 41 degrees south, so a phrase
+    // that presumes heat, cold, snow or a monsoon belongs in a per-city clause, not here.
+    // Written as plain substrings, not regexes: the first version used word anchors and the
+    // patch that wrote them turned every one into a literal U+0008 BACKSPACE. The typography
+    // guard caught it — the second time a control character has reached a file here through
+    // an escape that looked like a regex and was not.
+    const PRESUMES = [
+      "too hot", "too cold", "every city here",
+      "the snow", "the monsoon season", "the hurricane season",
+    ];
+    const bad: string[] = [];
+    for (const v of CAPITAL_CITY_VIEWS) {
+      for (const [i, t] of CAPITAL_CITY_TEMPLATES[v].entries()) {
+        for (const w of PRESUMES) if (t.toLowerCase().includes(w)) bad.push(`${v}[${i}]: "${w}"`);
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+
   it("never claims the place is a capital", () => {
     // The table carries twelve world cities that are NOT capitals — Porto, Rio de Janeiro,
     // Istanbul, Barcelona, Milan, Munich, Dubai, Casablanca, Marrakesh, Cape Town, São Paulo,
