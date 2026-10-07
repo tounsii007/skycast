@@ -81,6 +81,42 @@ import {
   type ItCittaRef,
 } from "./it-city-facts";
 
+/**
+ * stableHash, MESCOLATO — e il motivo per cui non lo si usa nudo con un modulo piccolo.
+ *
+ * `stable-hash.ts` calcola `h = h * 31 + charCode`, e **31 ≡ 1 (mod 3)**: a meno
+ * dell'overflow a 32 bit, `stableHash(s) % 3` non e un hash ma la SOMMA dei codici dei
+ * caratteri modulo 3. Lo stesso vale per ogni modulo che divide 30 — 2, 3, 5, 6, 10, 15, 30 —
+ * e questo strato usa proprio 3, 4 e 2.
+ *
+ * MISURATO il 07.10.2026 su questa tabella, e il difetto non si vede nella media: su 46.056
+ * coppie senza vento la media di viste che pescano lo stesso scheletro era 6,31 contro un
+ * valore atteso di 6,33, e la distribuzione per vista era uniforme. E nella CODA che sta:
+ * `viterbo ~ vittoria` pescavano lo stesso gabarito su **18 viste su 19**, quattro coppie su
+ * 18, ventisei su 17, centoquattro su almeno 16 — dove il caso ne prevede circa zero. Due
+ * località le cui somme di caratteri sono congrue modulo 3 non sono due estrazioni, sono una
+ * sola scritta due volte.
+ *
+ * Il finalizzatore lowbias32 porta i bit alti dentro quelli bassi. Tre dettagli non
+ * negoziabili:
+ *   • `Math.imul` e non `*`: una moltiplicazione normale passa per i 53 bit di un double e
+ *     perde esattamente i bit bassi che qui fanno il lavoro.
+ *   • `>>> 0` DOPO l'ultimo XOR: in JavaScript lo XOR restituisce un valore CON segno, e un
+ *     modulo negativo indicizza fuori dall'array.
+ *   • La mescolata sta QUI e non in `stable-hash.ts`: quel modulo e letto da una decina di
+ *     posti (geometria dei confronti, suggerimenti dei continenti, strisce festive, le altre
+ *     camere linguistiche) e cambiarlo sposterebbe la variante scelta su tutte quelle pagine.
+ */
+function mescola(seme: string, n: number): number {
+  let h = stableHash(seme);
+  h ^= h >>> 16;
+  h = Math.imul(h, 0x7feb352d) >>> 0;
+  h ^= h >>> 15;
+  h = Math.imul(h, 0x846ca68b) >>> 0;
+  h ^= h >>> 16;
+  return (h >>> 0) % n;
+}
+
 /** Le viste per cui c'è un paragrafo italiano. I nomi seguono ESATTAMENTE quelli di
  *  DeCityView, FrCityView e PtCityView: gli stessi diciannove punti di aggancio, quindi niente
  *  da tradurre nel posto della chiamata e un solo posto da rileggere quando si aggiunge una
@@ -415,7 +451,7 @@ export function itGabarito(
   // Riassunto sullo slug E sulla vista: due località vicine raramente aprono allo stesso modo
   // nella stessa vista, e la stessa località apre per forza in un altro modo passando da una
   // vista all'altra — altrimenti un lettore che va dal radar ai pollini rilegge la stessa frase.
-  const t = tutti[stableHash(seme) % tutti.length];
+  const t = tutti[mescola(seme, tutti.length)];
   const vals: Record<string, string | undefined> = {
     city,
     laCitta: conArticolo(city, f.art, true),
@@ -431,7 +467,7 @@ export function itGabarito(
     // uscivano ancora quattro proposizioni uguali su cinque (misurato dal lato francese,
     // 05.10.2026). Per ordine, due viste vicine cadono per forza in tabelle diverse, e la
     // località decide solo quale delle due venga prima.
-    meccanica: ((IT_CITY_VIEWS.indexOf(view) + stableHash(f.quadro)) % 2 === 0
+    meccanica: ((IT_CITY_VIEWS.indexOf(view) + mescola(f.quadro, 2)) % 2 === 0
       ? CLIMA_MECCANICA
       : CLIMA_MECCANICA_2)[f.clima],
     quadro: f.quadro,

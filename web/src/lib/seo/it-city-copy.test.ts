@@ -705,6 +705,72 @@ describe("i ritratti italiani nello snippet", () => {
   });
 });
 
+// ── IL SORTEGGIO DEL GABARITO ──────────────────────────────────────────────────────────────
+describe("it-city-copy: il sorteggio non degenera", () => {
+  it("nessuna coppia di localita pesca lo stesso scheletro su quasi tutte le viste", () => {
+    // `stable-hash.ts` calcola h = h*31 + charCode, e 31 ≡ 1 (mod 3): usato nudo con un modulo
+    // che divide 30 — e questo strato usa 3, 4 e 2 — non e un hash ma la somma dei codici dei
+    // caratteri. Due localita congrue modulo 3 non sono due estrazioni, sono una sola scritta
+    // due volte.
+    //
+    // E IL DIFETTO NON SI VEDE NELLA MEDIA, che e il motivo per cui questo test guarda il
+    // PEGGIORE e non il promedio. Misurato il 07.10.2026 su 46.056 coppie senza vento:
+    //
+    //                      media    peggiore   coppie con >= 16 viste uguali
+    //   stableHash nudo     6,31       18/19              134
+    //   con lowbias32       6,32       15/19                0
+    //
+    // La media era giusta in entrambi i casi (atteso 6,33) e la distribuzione per vista
+    // uniforme in entrambi: era la CODA a essere sbagliata. Una percentuale e un allarme, non
+    // una diagnosi.
+    //
+    // La soglia sta a 17 e non a 15: aggiungere località fa crescere le coppie, e il massimo
+    // di una distribuzione binomiale sale lentamente con esse. A 17 il test resta verde sotto
+    // la crescita normale e diventa rosso se la degenerazione torna, che dava 18.
+    const senzaVento = CHIAVI.map((k) => ({ slug: k.slice(3), f: IT_CITTA[k] })).filter((o) => !o.f.vento);
+    expect(senzaVento.length, "la sonda non ha trovato localita senza vento").toBeGreaterThan(50);
+
+    const scelte = new Map<string, number[]>();
+    for (const o of senzaVento) {
+      scelte.set(o.slug, IT_CITY_VIEWS.map((v) => {
+        const testo = itGabarito(v, "Prova", o.f, `${o.slug}|${v}`)!;
+        // Quale gabarito e stato pescato? Si riconosce dal suo inizio, prima della prima fuga.
+        // RICONOSCERE il gabarito pescato dal suo INIZIO non funziona: molti cominciano con
+        // {laCitta}, quindi il prefisso letterale e vuoto e `startsWith("")` e sempre vero —
+        // tutti cadrebbero sul primo indice e la media saliva a 10,92 invece di 6,32. Il test
+        // accusava il corpus di un difetto proprio. Si riconosce invece dal PEZZO LETTERALE
+        // PIU LUNGO, che fra tre frasi diverse e unico.
+        return IT_CITY_GABARITI[v].base.findIndex((t) => testo.includes(pezzoPiuLungo(t)));
+      }));
+    }
+    let peggiore = { a: "", b: "", n: -1 };
+    let somma = 0, coppie = 0;
+    const slugs = [...scelte.keys()];
+    for (let i = 0; i < slugs.length; i++) {
+      for (let j = i + 1; j < slugs.length; j++) {
+        const x = scelte.get(slugs[i])!, y = scelte.get(slugs[j])!;
+        let uguali = 0;
+        for (let v = 0; v < x.length; v++) if (x[v] === y[v]) uguali++;
+        somma += uguali; coppie++;
+        if (uguali > peggiore.n) peggiore = { a: slugs[i], b: slugs[j], n: uguali };
+      }
+    }
+    const media = somma / coppie;
+    // La media va controllata PERCHE un sorteggio rotto in un altro modo — sempre lo stesso
+    // gabarito — darebbe un massimo basso e una media altissima.
+    expect(media, `media ${media.toFixed(2)}`).toBeGreaterThan(IT_CITY_VIEWS.length / 3 - 1.5);
+    expect(media, `media ${media.toFixed(2)}`).toBeLessThan(IT_CITY_VIEWS.length / 3 + 1.5);
+    expect(peggiore.n, `peggiore: ${peggiore.a} ~ ${peggiore.b} su ${IT_CITY_VIEWS.length} viste`)
+      .toBeLessThanOrEqual(17);
+  });
+});
+
+/** Il pezzo letterale piu lungo di un gabarito, cioe la sua impronta: fra le tre frasi di una
+ *  vista e unico, mentre l'inizio puo essere una fuga e quindi vuoto. */
+function pezzoPiuLungo(gabarito: string): string {
+  return gabarito.split(/\{\w+\}/).reduce((a, b) => (b.length > a.length ? b : a), "");
+}
+
 /** Legge il sorgente di un file di questo strato — per le regole che vanno provate sulla
  *  FONTE e non su cio che il riassunto ha toccato. */
 function readSorgente(nome: string): string {
