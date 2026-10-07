@@ -67,7 +67,7 @@ describe("JA_CITY_NAMES — die Tabelle selbst", () => {
     // japanischen Gemeindesitze der Sitemap belegt. Vier Namen stehen ABSICHTLICH nicht hier: Ōta
     // und Saitama tragen ihren japanischen Namen in place-major-exonyms, Chita und Takeo in
     // CC_EXONYMS, weil dort eine aeltere Zeile die Schreibweise schon beansprucht.
-    expect(Object.keys(JA_CITY_NAMES).length).toBeGreaterThanOrEqual(763);
+    expect(Object.keys(JA_CITY_NAMES).length).toBeGreaterThanOrEqual(768);
   });
 
   it("jeder Wert ist in japanischer Schrift geschrieben", () => {
@@ -209,6 +209,25 @@ describe("JA_CITY_NAMES — die Tabelle selbst", () => {
       // Symmetrie mit: beide Staedte schreiben sich selbst so, und bare 府中 zeigt national
       // ohnehin auf Tokio, was die kleinere Seite benachteiligt.
       "萩市", "府中市",
+      // AUS CHARGE 5, und beide folgen zwingend aus den frueheren Regeln:
+      //   昭和町  昭和 allein ist die SHŌWA-AERA (昭和時代), eines der haeufigsten Woerter der
+      //           Sprache. Dieselbe Klasse wie 国立 („staatlich“) und 蕨 (Adlerfarn).
+      // 富良野市 stand hier KURZ und ist zurueckgenommen. Die Gegenlesung hatte das 市 als Kuer
+      // gemeldet, nicht als Mangel — drei weitere Gemeinden tragen das Element (上富良野町,
+      // 中富良野町, 南富良野町) und 富良野 steht fuer die Gegend (富良野地方). Dagegen stand ein
+      // konkreter Preis: `ski-names-l10n` fuehrt das Skigebiet als 富良野, und der
+      // Deckungswaechter verlangt, dass die Staedtetabelle dem nicht widerspricht. Dass 富良野 im
+      // Korpus die etablierte Form IST, ist das Argument gegen das 市 — und bei einer Kuer gibt
+      // die belegte Konvention den Ausschlag.
+      //
+      // 美作市 steht hier NICHT mehr: die Zeile ist gestrichen. 美作 ist zwar der alte
+      // Provinzname 美作国 und haette sein 市 gebraucht, aber die SEITE sitzt 7,8 km vom Rathaus
+      // und 8,2 km vom Gemeindesitz 林野 entfernt, den Charge 4a schon als 林野（美作市）benannt
+      // hat — sie bedient also eine andere Siedlung als die Stadt. Dasselbe bei 日置: 7,5 km vom
+      // Rathaus, 6,0 km von 伊集院, und innerhalb von 日置市 gibt es einen Weiler 日置
+      // (鹿児島県日置市日吉町日置). Ob der Datensatz die Stadt oder den Weiler meint, ist aus den
+      // Daten nicht zu entscheiden, also keine Zeile.
+      "昭和町",
     ]);
 
     // UND EINE REGEL, DIE KEINE LISTE IST: REINES KANA TRÄGT SEINE GEMEINDEFORM MIT.
@@ -257,6 +276,7 @@ describe("JA_CITY_NAMES — die Tabelle selbst", () => {
       ["西東京市", "nishi-tokyo-shi"], ["栃木市", "tochigi"], ["沖縄市", "okinawa"],
       ["山梨市", "yamanashi"], ["村上市", "murakami"], ["大町市", "omachi"],
       ["萩市", "hagi"], ["廿日市", "hatsukaichi"],
+      ["昭和町", "showa"],
       ["府中市", "fuchu"], ["府中市", "fuchucho"],
     ];
     const werte = new Set(Object.values(JA_CITY_NAMES));

@@ -1112,4 +1112,12 @@ export const JA_CITY_NAMES: Readonly<Record<string, string>> = {
   "Kushikino": "串木野（鹿児島県）",
   "Ijūin": "伊集院（日置市）",
   "Kajiki": "加治木（姶良市）",
+
+  // ══ CHARGE 5: SIEBEN GEMEINDEN, DIE DIE SITEMAP NICHT BEWIRBT ═════════════════
+  // Indexierbar, selbstkanonisch, ohne Zeile — und darum mit lateinischem Namen.
+  "Kazuno": "鹿角",
+  "Furano": "富良野",
+  "Shōwa": "昭和町",
+  "Shisui": "酒々井",
+  "Takanabe": "高鍋",
 };

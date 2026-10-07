@@ -954,6 +954,14 @@ export const JA_STAEDTE: Readonly<Record<string, JaStadtFakten>> = {
   "yaese": { pref: "沖縄県", chiho: "沖縄", full: "八重瀬町" },
   "chatan": { pref: "沖縄県", chiho: "沖縄", full: "北谷町" },
   "nakagusuku": { pref: "沖縄県", chiho: "沖縄", full: "中城村" },
+
+  // ══ CHARGE 5: SIEBEN GEMEINDEN, DIE DIE SITEMAP NICHT BEWIRBT ═════════════════
+  // Indexierbar, selbstkanonisch, ohne Zeile — und darum mit lateinischem Namen.
+  "furano": { pref: "北海道", chiho: "北海道", full: "富良野市" },
+  "kazuno": { pref: "秋田県", chiho: "東北", full: "鹿角市" },
+  "shisui": { pref: "千葉県", chiho: "関東", full: "酒々井町" },
+  "showa": { pref: "山梨県", chiho: "中部", full: "昭和町" },
+  "takanabe": { pref: "宮崎県", chiho: "九州", full: "高鍋町" },
 };
 
 /** Die Länder, die „Japan“ hier bedeutet. Eine Menge und nicht ein Vergleich, damit der
