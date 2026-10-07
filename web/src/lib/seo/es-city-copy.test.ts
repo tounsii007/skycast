@@ -14,7 +14,7 @@
 //      Guadalajara in Mexiko, Cartagena in Kolumbien, Santiago in Chile. Geprüft werden deshalb
 //      die NEGATIVfälle, nicht die positiven — ein Satz über „la provincia de Barcelona" auf der
 //      venezolanischen Seite wäre kein Stilfehler, sondern falsch.
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { slugify } from "@/lib/slug";
@@ -131,6 +131,44 @@ describe("es-city-facts: die Tabelle", () => {
     expect(imQuelltext).toBe(SCHLUESSEL.length);
     // Und kein Schlüssel trägt ein geschütztes Leerzeichen irgendwo in der Syntax.
     expect(quelle.includes(" ")).toBe(false);
+  });
+
+  it("kein spanischer Schlüssel sitzt UNGEPRÜFT auf einem mehrdeutigen Slug", () => {
+    // DER FALL, DER DAS ERZWUNGEN HAT. `ES/salamanca` tragen ZWEI Orte, und den blossen Slug
+    // besitzt der groessere: der MADRIDER BEZIRK (147.707) und nicht die Stadt am Tormes
+    // (144.825). Die ausgelieferte Seite bestaetigte es am 07.10.2026 — H1 „El tiempo en
+    // Salamanca (Comunidad de Madrid)", Koordinaten 40,43 N / 3,68 O. Das Portrait in
+    // city-desc-overrides beschrieb aber die Stadt in Kastilien, in 34 Sprachen, und erreichte
+    // sie nie: `cityDescOverride` gibt einem verschatteten Zwilling nichts.
+    //
+    // Mechanisch pruefbar ist nur die VERDACHTSLAGE, nicht die Absicht — darum eine Ratsche mit
+    // benannter Ausnahmeliste, wie bei den Verwaltungssitzen. Faellt ein NEUER Schluessel auf
+    // einen mehrdeutigen Slug, wird dieser Test rot, und dann gehoert nachgesehen, WELCHER der
+    // Zwillinge den blossen Slug haelt.
+    //
+    // Die Klasse ist weltweit 125 Portraits breit (US 59, CN 25, CA 8, DE 7, JP 5 …); dieser
+    // Waechter deckt nur die spanischen, weil nur sie dieser Auftrag sind.
+    const GEPRUEFT = new Map([
+      // Slug  →  wer den blossen Slug haelt, und ob unsere Zeile DEN beschreibt
+      ["ibiza", "Balearic Islands — und Eivissa IST balearisch, der Zwilling liegt in Madrid"],
+      ["san-fernando", "Andalusia — die Insel in der Bucht von Cádiz, der Zwilling ist kanarisch"],
+    ]);
+    const gen = readFileSync(join(__dirname, "..", "..", "generated", "ambiguous-slugs.ts"), "utf8");
+    const bis = gen.indexOf("export const SAME_REGION_SLUGS");
+    const mehrdeutig = new Set(
+      [...gen.slice(0, bis).matchAll(/"ES\/([a-z0-9-]+)"/g)].map((m) => m[1]),
+    );
+    const betroffen = SCHLUESSEL.map((k) => k.slice(3)).filter((s) => mehrdeutig.has(s)).sort();
+    expect(betroffen).toEqual([...GEPRUEFT.keys()].sort());
+
+    // Und dasselbe fuer die PORTRAITS: dort sass der Fehler, nicht in dieser Tabelle.
+    const ordner = join(__dirname, "city-desc-overrides");
+    const portraits = new Set<string>();
+    for (const f of readdirSync(ordner).filter((f) => f.endsWith(".ts")))
+      for (const m of readFileSync(join(ordner, f), "utf8").matchAll(/^ {2}"es\/([a-z0-9-]+)":/gm))
+        portraits.add(m[1]);
+    const portraitsMehrdeutig = [...portraits].filter((s) => mehrdeutig.has(s)).sort();
+    expect(portraitsMehrdeutig).toEqual([...GEPRUEFT.keys()].sort());
   });
 
   it("kennt jede Provinz und jede Gemeinschaft, die sie nennt", () => {
