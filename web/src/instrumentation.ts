@@ -19,6 +19,14 @@ export async function register(): Promise<void> {
   } catch (e) {
     logError("health beat not armed", e, { role: process.env.APP_ROLE ?? "web" });
   }
+  // Die Haldenzeile, in EIGENEM try und nach dem Herzschlag: sie ist eine Messung, also darf sie
+  // weder den Herzschlag verhindern noch das Vorwaermen darunter. Begruendung in heap-watch.
+  try {
+    const { startHeapWatch } = await import("@/lib/server/heap-watch");
+    startHeapWatch();
+  } catch (e) {
+    logError("heap watch not armed", e, { role: process.env.APP_ROLE ?? "web" });
+  }
   try {
     await import("@/lib/nearby"); // builds the worldwide "Nearby" travel pool at module load
     logApp("server instance started", { role: process.env.APP_ROLE ?? "web" });
