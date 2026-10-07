@@ -86,7 +86,7 @@ const GABARITOS: Record<BrCityView, Gabaritos> = {
       "Ver chover {emCity} ({uf}), {enq}, é uma coisa; saber se a célula vem para cá é outra, e isso depende da direção em que ela corre. O clima {estadoDe} é um {clima}, aquele em que {mecanica}.",
     ],
     fenomeno: [
-      "A chuva {deCity} ({uf}), {enq}, costuma vir junto com o fenômeno que a região conhece pelo nome — {fenomeno} — e é por isso que a meia hora anterior no radar diz mais do que qualquer porcentagem. {oCity} {posicao}, num {clima}, onde {mecanica}.",
+      "A chuva {deCity} ({uf}), {enq}, costuma vir junto com o fenômeno que a região nomeia — {fenomeno} — e por isso a meia hora anterior no radar diz mais do que qualquer porcentagem. {oCity} vive num {clima}, onde {mecanica}.",
     ],
   },
   pollen: {
