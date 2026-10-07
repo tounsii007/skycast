@@ -188,7 +188,21 @@ services:
       #      moeglicherweise nicht gibt — und eine unbekannte Flagge in NODE_OPTIONS laesst node
       #      NICHT STARTEN, also beide Replicas auf einmal. Erst pruefen, dann ergaenzen:
       #        docker run --rm node:22-alpine node --report-exclude-env -e 0 && echo OK
-      NODE_OPTIONS: --max-old-space-size=1600 --dns-result-order=ipv4first --no-network-family-autoselection --report-on-fatalerror --report-directory=/app/logs/report --report-compact
+      # 1600 → 3600 (2026-10-08, Betreiberentscheidung): EINE Replica mit dem Budget beider statt
+      # zwei mit halbem. Die Halde ist der Hebel, weil sie die gemessene Ursache der Abstuerze ist
+      # — `FATAL ERROR: Ineffective mark-compacts near heap limit` bei ~1.550 von 1.624 MB, 109 x
+      # exitCode 139 am 07.10. Mit 3.600 MB dauert dieselbe Fuellrate mehr als doppelt so lange.
+      #
+      # DER ABSTAND ZUM LIMIT BLEIBT EXAKT 400 MB (4000 - 3600), und das ist Absicht, nicht
+      # Rundung: er ist laut dem Kommentar unten kein Spielraum, sondern der Nicht-Halden-Teil
+      # eines Node-Prozesses (nativ, Code, Puffer). Wer die Halde ohne das Limit hebt, tauscht
+      # einen V8-Abbruch, der sauber neu startet, gegen einen cgroup-OOM mitten in der Antwort.
+      #
+      # WAS DIESE ZAHL NICHT LOEST: eine groessere alte Generation macht die mark-compact-Pause
+      # LAENGER, wenn sie doch kommt. Das ist der Preis, und er zeigt sich als Latenzspitze, nicht
+      # als Absturz. Falls die p99 nach oben geht, ohne dass die Abstuerze verschwinden, ist diese
+      # Richtung widerlegt und 1600 mit zwei Replicas war besser.
+      NODE_OPTIONS: --max-old-space-size=3600 --dns-result-order=ipv4first --no-network-family-autoselection --report-on-fatalerror --report-directory=/app/logs/report --report-compact
     deploy:
       replicas: ${WEATHERVIO_FRONTEND_REPLICAS:-2}
       resources:
@@ -203,7 +217,25 @@ services:
         # crash was 1326 MB against a 1152 MB heap. Raising the heap without raising the limit
         # would trade a V8 abort — which restarts cleanly — for a cgroup OOM kill mid-response.
         # 1728M → 2000M (2026-09-13): heap 1344 → 1600, the 400M non-heap gap unchanged.
-        limits: { cpus: "2.0", memory: 2000M }
+        #
+        # 2026-10-08, Betreiberentscheidung: EINE Replica statt zwei (WEATHERVIO_FRONTEND_REPLICAS=1
+        # in der .env auf dem Host), und sie bekommt das Budget BEIDER — 2 x 2.0 CPU → 4.0, 2 x
+        # 2000M → 4000M. Die Summe der Limits dieser Schicht bleibt damit unveraendert, der Rest
+        # des Umschlags wird nicht angetastet. Heap 1600 → 3600, Abstand zum Limit weiter 400M.
+        #
+        # WAS DAS KOSTET, gemessen und nicht geschaetzt — zwei Dinge, die der Umschlag nicht zeigt:
+        #   1. EIN JS-RENDER-FADEN STATT ZWEI. Im Container laeuft genau EIN Prozess
+        #      (`next-server`, PID 1) mit 15 Threads; das sind GC- und libuv-Threads, keine
+        #      parallelen Render-Faeden. Die 4.0 CPU helfen der GC und dem Threadpool, nicht dem
+        #      Rendern. Die Spitzenleistung beim Rendern halbiert sich also, unabhaengig vom
+        #      CPU-Limit — gemessen liefen beide Replicas vorher bei 104 % und 204 % ihrer 2.0.
+        #   2. KEIN AUSFALLSCHUTZ MEHR. Bisher deckte die Schwester jeden Absturz ab; nginx
+        #      schwenkte um. Mit einer Instanz ist jeder Neustart ein vollstaendiger Ausfall fuer
+        #      seine Dauer (10-40 s, unter Speicherdruck laenger).
+        #   3. Nebenwirkung: `deploy/frontend-recycle.sh` nimmt die EINZIGE Replica nicht vom Netz
+        #      ("1 replica(s) of 'frontend' — nothing to stagger, skipping"). Der Druckausloeser
+        #      von v1.39.26-34 ist damit untaetig. Die groessere Halde muss also allein tragen.
+        limits: { cpus: "4.0", memory: 4000M }
         reservations: { memory: 320M }
   backend:
     environment:
