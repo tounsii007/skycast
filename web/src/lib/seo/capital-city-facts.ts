@@ -36,6 +36,29 @@
 //     at the place and name it. Monaco is deliberately not covered: Cap Ferrat and Nice are 9
 //     to 20 km away in France and name neither, so Monaco keeps no month rather than borrowing
 //     the Riviera's.
+//   * the territory half of that test matches ANY CONTENT WORD of the territory, not the whole
+//     phrase. "Svalbard and Jan Mayen" never appears inside "Svalbard Lufthavn" and "Wallis and
+//     Futuna" never inside "Hihifo Ile Wallis", yet both stations are the place's own airport,
+//     5 km out. Generic words are struck first — and, the, of, island(s), saint, sint, st,
+//     republic, territory, british, french, united, states, new, south, north — so that a word
+//     like "Saint" cannot carry a match on its own. That is what still keeps Gustavia, Saint
+//     Barthelemy out of Anguilla and out of Sint Maarten.
+//   * a foreign-coded station within 2 KM is admitted with no name test at all. At that range
+//     there is no second settlement the record could belong to. The rule exists because
+//     Torshavn's own station sits 800 m away, is filed under DK, and is spelled "Thorshavn" —
+//     the same name through a different transliteration, which no word-equality test can see.
+//     A th/t rewrite rule would have been a guess; the distance is a measurement.
+//
+//   Both additions were derived from the 55 places that carried no month at all, where twelve
+//   had a complete station the gate was throwing away, and then run over the WHOLE corpus: 0
+//   changed, 0 lost, 7 gained. The eight they do not rescue are neighbours, not the place's own
+//   record, and the distance is what says so. Saentis is 17.7 km from Vaduz and a 2,500 m summit
+//   while Vaduz sits at 455 m in the Rhine valley; Rimini is 17.4 km from San Marino and 700 m
+//   below it; Larnaca Airport is complete but 41 km from Nicosia and on the coast, while Nicosia
+//   is inland on the Mesaoria plain — taking it would be the Fort-de-France error with the sides
+//   swapped. Vatican City is the closest call and still a no: Rome reads Roma / Ciampino at
+//   13.5 km, the Vatican would read the same station at 17, and bending 15 to 17 for one enclave
+//   is the hand-picking the rule exists to prevent.
 //
 // Three reading paths, and the record says which one it was:
 //
@@ -316,9 +339,9 @@ const FACTS: Record<string, CapitalCityFacts> = {
   // T Pohnpei Island, Pohnpei Int. Airp. (7.8 km), extremes 1991-2020
   // P Pohnpei Island, Pohnpei Int. Airp. (7.8 km), 1991-2020
   "fm/palikir": { cc: "FM", setting: "in a valley on Pohnpei, a high volcanic island a few degrees north of the equator", signature: "the trade wind runs straight into steep forested slopes here, which makes the island's interior among the wettest places on earth", second: "there is no dry season worth the name, only months that are wetter than the others", wettest: "May", driest: "February" },
-  // T no station carries a complete twelve-month temperature vector inside the rule
-  // P no station carries a complete twelve-month precipitation vector inside the rule
-  "fo/torshavn": { cc: "FO", setting: "on a peninsula on the east coast of Streymoy, among the treeless hills of the Faroes", signature: "the islands lie in the path of the Atlantic depressions and an afternoon can run through four kinds of weather", second: "the yearly temperature range is one of the narrowest anywhere, so the summers stay cool and the winters rarely freeze hard" },
+  // T Thorshavn (0.8 km), extremes 1991-2020
+  // P Thorshavn (0.8 km), 1991-2020
+  "fo/torshavn": { cc: "FO", setting: "on a peninsula on the east coast of Streymoy, among the treeless hills of the Faroes", signature: "the islands lie in the path of the Atlantic depressions and an afternoon can run through four kinds of weather", second: "the yearly temperature range is one of the narrowest anywhere, so the summers stay cool and the winters rarely freeze hard", hottest: "July and August", stat: "extremes" },
   // T Paris-Montsouris (4.2 km), extremes 1991-2020
   // P Paris-Montsouris (4.2 km), 1991-2020
   "fr/paris": { cc: "FR", setting: "in a broad basin on the Seine, with no coast and no range near enough to shelter it", signature: "weather arrives from the Atlantic with nothing in the way, which is why a settled week can turn inside a day", second: "the rain is spread across the whole year rather than gathered into a season, so no month here is reliably dry", hottest: "July and August", coldest: "January and February", wettest: "May", driest: "February and March", stat: "extremes" },
@@ -691,9 +714,9 @@ const FACTS: Record<string, CapitalCityFacts> = {
   // T Ljubljana / Bezigrad (2 km), extremes 1991-2020
   // P Ljubljana / Stožice (2 km), 1981-2010
   "si/ljubljana": { cc: "SI", setting: "in a basin where the Alps, the Dinaric karst and the Pannonian plain meet", signature: "cold air pools in the basin and the surrounding hills keep it there, which makes this one of the foggiest cities in Europe", second: "the three climates that meet here are why a single week can bring Alpine snow, Mediterranean rain and continental heat", hottest: "July and August", wettest: "June and October", stat: "extremes" },
-  // T no station carries a complete twelve-month temperature vector inside the rule
-  // P no station carries a complete twelve-month precipitation vector inside the rule
-  "sj/longyearbyen": { cc: "SJ", setting: "in a valley on the west coast of Spitsbergen, well inside the Arctic Circle", signature: "the sun stays below the horizon for about four months and never sets for about four more, and the year is built around that rather than around the temperature", second: "a branch of the Atlantic drift reaches this coast and keeps the fjord open far later in the year than the latitude would allow" },
+  // T Svalbard Lufthavn (5 km), extremes 1991-2020
+  // P Svalbard Lufthavn (5 km), 1991-2020
+  "sj/longyearbyen": { cc: "SJ", setting: "in a valley on the west coast of Spitsbergen, well inside the Arctic Circle", signature: "the sun stays below the horizon for about four months and never sets for about four more, and the year is built around that rather than around the temperature", second: "a branch of the Atlantic drift reaches this coast and keeps the fjord open far later in the year than the latitude would allow", hottest: "July", coldest: "February and March", stat: "extremes" },
   // T no station carries a complete twelve-month temperature vector inside the rule
   // P no station carries a complete twelve-month precipitation vector inside the rule
   "sk/bratislava": { cc: "SK", setting: "on the Danube where the Little Carpathians come down to the river", signature: "the gap between those hills and the Alps funnels the wind along the valley, and the city stands directly in it", second: "the plain downstream is flat and open, which lets continental air reach the city from the east with nothing in its way" },
@@ -721,9 +744,9 @@ const FACTS: Record<string, CapitalCityFacts> = {
   // T San Salvador / Ilopango (7.7 km), series mean 1991-2020
   // P San Salvador (3.3 km), 1961-1990
   "sv/san-salvador": { cc: "SV", setting: "in a valley at around six hundred and fifty metres, below a volcano on the Pacific slope", signature: "the altitude takes the worst of the tropical heat off, and the volcano beside the city decides which districts catch the afternoon cloud", second: "the year has one rainy season and one dry one, and the wet half delivers its water as late-day thunderstorms" },
-  // T no station carries a complete twelve-month temperature vector inside the rule
-  // P no station carries a complete twelve-month precipitation vector inside the rule
-  "sx/philipsburg": { cc: "SX", setting: "on a narrow strip of sand between the open sea and a large salt lagoon", signature: "the lagoon behind heats up through the day while the sea in front cools at night, so the breeze reverses between daylight and dark", second: "there is no high ground to lift the trade wind, which leaves the dry months very dry and the wet ones dependent on what passes offshore" },
+  // T Juliana Airport, Saint Maarten (8 km), extremes 1991-2020
+  // P Juliana Airport, Saint Maarten (8 km), 1991-2020
+  "sx/philipsburg": { cc: "SX", setting: "on a narrow strip of sand between the open sea and a large salt lagoon", signature: "the lagoon behind heats up through the day while the sea in front cools at night, so the breeze reverses between daylight and dark", second: "there is no high ground to lift the trade wind, which leaves the dry months very dry and the wet ones dependent on what passes offshore", wettest: "October and November", driest: "February and March" },
   // T Damascus Int. Airport (23.4 km), extremes 1991-2020
   // P Damascus Int. Airport (23.4 km), 1991-2020
   "sy/damascus": { cc: "SY", setting: "in an oasis on the Barada at the eastern foot of the Anti-Lebanon, around seven hundred metres up", signature: "the mountains to the west take the Mediterranean rain before it arrives, which is what leaves the city on the desert's edge", second: "the altitude and the dry air give a wide day-to-night swing in every season, so a hot afternoon still ends in a cool evening", hottest: "July and August", coldest: "January", stat: "extremes" },
@@ -808,9 +831,9 @@ const FACTS: Record<string, CapitalCityFacts> = {
   // T Bauerfield Efate (4.3 km), extremes 1991-2020
   // P Bauerfield Efate (4.3 km), 1991-2020
   "vu/port-vila": { cc: "VU", setting: "around a sheltered bay on the south-west coast of Efate", signature: "the country is one of the most cyclone-exposed anywhere, and the storm season falls in the same half of the year as the rain", second: "the island is high enough for its windward side to be wetter than the bay, and the difference shows within a few kilometres", wettest: "March" },
-  // T no station carries a complete twelve-month temperature vector inside the rule
-  // P no station carries a complete twelve-month precipitation vector inside the rule
-  "wf/mata-utu": { cc: "WF", setting: "on the east coast of Wallis, a low island inside a wide reef lagoon", signature: "the island is small and low and the ocean decides its weather, which leaves the year almost without a temperature season", second: "the wet half belongs to the southern summer, when the trade wind gives way to a humid northerly flow" },
+  // T Hihifo Ile Wallis (5.4 km), extremes 1991-2020
+  // P Hihifo Ile Wallis (5.4 km), 1991-2020
+  "wf/mata-utu": { cc: "WF", setting: "on the east coast of Wallis, a low island inside a wide reef lagoon", signature: "the island is small and low and the ocean decides its weather, which leaves the year almost without a temperature season", second: "the wet half belongs to the southern summer, when the trade wind gives way to a humid northerly flow", wettest: "January", driest: "June and August" },
   // T Apia / Upolu Island (4.1 km), series mean 1991-2020
   // P Apia / Upolu Island (4.1 km), 1991-2020
   "ws/apia": { cc: "WS", setting: "on a bay on the north coast of Upolu, below steep volcanic slopes", signature: "the slopes behind the bay lift the trade wind and catch its rain, so the hills a short way inland are much wetter than the shore", second: "the year divides into a wetter and a drier half rather than into warm and cold, and the cyclone risk belongs to the wet one", wettest: "January and February", driest: "June and August" },

@@ -319,6 +319,75 @@ describe("the written prose", () => {
     expect(bare.length, `rows still without prose: ${bare.join(" ")}`).toBeLessThanOrEqual(3);
   });
 
+  it("does not lose climate months, and keeps the four misfiled stations", () => {
+    // The derived months come from a station walk, so they move whenever the walk's rule moves —
+    // and the rule has been corrected four times. Three of those corrections LOST months as well
+    // as gaining them, which is right (a reading from the wrong station is worse than none), but
+    // it means a regression here looks exactly like a correction. So the floor is a ratchet with
+    // the distance written down: on 08.10.2026 the count was 110 hottest, 113 coldest, 157
+    // wettest, 52 driest, and 51 of 242 places with no month at all.
+    // The witnesses come FIRST, and the order is the finding. These four are the places whose own
+    // station is filed under a foreign country code or a different transliteration, and each is
+    // the only witness its rule has: Torshavn for the 2 km no-name rule (its station is
+    // "Thorshavn" under DK, 800 m out), the other three for the content-word territory rule.
+    // Emptying any of them also pushes the month-less count up by one, so the totals below would
+    // fail too — but they fail with a list of 52 keys, and the name of the one that moved is
+    // buried in it. Checked here, the loss is reported by name. And the case where the totals
+    // CANNOT see it is the ordinary one: the fourth run changed 0, lost 0 and gained 7, which is
+    // to say a rule change can move individual rows while the aggregate barely stirs.
+    for (const key of ["fo/torshavn", "sj/longyearbyen", "sx/philipsburg", "wf/mata-utu"]) {
+      const f = capitalCityFacts(key);
+      const any = f?.hottest || f?.coldest || f?.wettest || f?.driest;
+      expect(any, `${key} lost its months — the foreign-code gate narrowed`).toBeTruthy();
+    }
+    // Longyearbyen's coldest month is February AND March, not January: the polar-night lag is
+    // real, it is what the station measures, and it is the kind of value a plausibility edit
+    // would "fix" into January. Pinned so that edit has to argue with a test.
+    expect(capitalCityFacts("sj/longyearbyen")?.coldest).toBe("February and March");
+
+    const months = (f: "hottest" | "coldest" | "wettest" | "driest") =>
+      CAPITAL_CITY_KEYS.filter((k) => capitalCityFacts(k)?.[f]).length;
+    expect(months("hottest")).toBeGreaterThanOrEqual(110);
+    expect(months("coldest")).toBeGreaterThanOrEqual(113);
+    expect(months("wettest")).toBeGreaterThanOrEqual(157);
+    expect(months("driest")).toBeGreaterThanOrEqual(52);
+    const monthless = CAPITAL_CITY_KEYS.filter((k) => {
+      const f = capitalCityFacts(k);
+      return !f?.hottest && !f?.coldest && !f?.wettest && !f?.driest;
+    });
+    expect(monthless.length, `without any month: ${monthless.join(" ")}`).toBeLessThanOrEqual(51);
+  });
+
+  it("leaves no place without a paragraph, month or no month", () => {
+    // 51 of the 242 places name no month at all, and that is a measured verdict rather than a
+    // gap: at 33 of them no station within 60 km carries a complete twelve-month vector, and at
+    // the rest the nearest complete station puts more than two months inside the tolerance band,
+    // which is what a flat tropical year looks like. fill() drops a template as soon as ONE
+    // placeholder is empty, so a month-bearing template silently vanishes for those places — and
+    // if all three variants of a view carried a month, the place would lose the paragraph
+    // outright. That is the failure this guards: every view must keep at least two month-free
+    // variants. Measured on 08.10.2026: five views use a month in one variant (climate,
+    // longrange, besttime, heat, farming), the other fifteen in none, and no place on any view
+    // comes back empty.
+    const MONTH = /\{(hottest|coldest|wettest|driest)\}/;
+    for (const view of CAPITAL_CITY_VIEWS) {
+      const variants = (CAPITAL_CITY_TEMPLATES as unknown as Record<string, string[]>)[view] ?? [];
+      const free = variants.filter((t) => !MONTH.test(t));
+      expect(free.length, `${view} has only ${free.length} month-free variants of ${variants.length}`)
+        .toBeGreaterThanOrEqual(2);
+    }
+    const empty: string[] = [];
+    for (const key of CAPITAL_CITY_KEYS) {
+      const [cc, slug] = key.split("/");
+      if (cc === "us") continue; // us-city-copy owns those; this layer declines them by design
+      const place = { countryCode: cc.toUpperCase(), slug, name: slug };
+      for (const view of CAPITAL_CITY_VIEWS) {
+        if (!capitalCityCopy(view, "en", place)) empty.push(`${key}/${view}`);
+      }
+    }
+    expect(empty.length, `views with no paragraph: ${empty.slice(0, 20).join(" ")}`).toBe(0);
+  });
+
   it("keeps the form the templates depend on", () => {
     // Each of these three was a shipped defect in a sibling table: a capitalised clause mid
     // sentence, a trailing stop that produced "..", and a baked-in city name that survived into
