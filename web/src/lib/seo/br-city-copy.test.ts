@@ -129,7 +129,7 @@ describe("br-city-copy: die Faktentabelle", () => {
       else if (slugify(slug) !== slug) mau.push(`${chave}: slugify ergibt "${slugify(slug)}"`);
     }
     expect(mau).toEqual([]);
-    expect(CHAVES.length, "die Tabelle ist leer — die Sonde misst sich selbst").toBeGreaterThan(150);
+    expect(CHAVES.length, "die Tabelle ist leer — die Sonde misst sich selbst").toBeGreaterThan(330);
   });
 
   it("hat keinen Schluessel, den der Quelltext anders zaehlt als die Laufzeit", () => {
@@ -392,7 +392,12 @@ describe("br-city-copy: die FAQ", () => {
       // sinnlos, die nach Hoch- und Niedrigwasser ist dort DIE Frage.
       if (f.agua === "rio" && faq.some((x) => /água do mar/.test(x.q))) mau.push(`${chave}: Meerfrage am Fluss`);
       if (f.agua === "mar" && faq.some((x) => /rio .* sobe/.test(x.q))) mau.push(`${chave}: Flussfrage am Meer`);
-      if (!f.agua && faq.some((x) => /água|rio /.test(x.q))) mau.push(`${chave}: Wasserfrage ohne Wasser`);
+      // ANKERN, nicht nach Teilwoertern suchen: ein Muster auf "rio " traf "Osório (RS)"
+      // und meldete eine Wasserfrage, die es gar nicht gab. Geprueft wird die FORM der
+      // Frage, nicht ein Wortfragment darin.
+      if (!f.agua && faq.some((x) => /^(?:Qual é a temperatura da água|O rio )/.test(x.q))) {
+        mau.push(`${chave}: Wasserfrage ohne Wasser`);
+      }
     }
     expect(mau.slice(0, 15).join("\n")).toBe("");
   });
@@ -457,8 +462,14 @@ describe("br-city-copy: erreicht die Tabelle echte Orte?", () => {
   it("hat keinen Schluessel, den in der Liste ein ANDERER Name belegt", () => {
     const daLista = new Set(BR_LISTA.map((c) => slugify(c.name)));
     const confirmadas = CHAVES.map((k) => k.slice(3)).filter((s) => daLista.has(s));
-    // RATSCHE: darf steigen, nicht fallen.
+    // RATSCHE, und sie kann hier NICHT mit der Tabelle mitwachsen: OUTLOOK_CITIES fuehrt nur
+    // die 200 groessten je Land, waehrend die dritte Charge ihren Arbeitsvorrat aus der
+    // SITEMAP der Produktion gezogen hat (1.648 brasilianische Stadt-URLs). Diese Liste kann
+    // also hoechstens rund 194 Schluessel bestaetigen, und der Rest wurde am 07.10.2026
+    // einzeln gegen die Live-Sitemap geprueft — 180 von 182 waren darin, die zwei anderen
+    // (`mossoro-oeste`, erfunden, und `santa-barbara-d-oeste`, falsch geschrieben) sind
+    // korrigiert worden. Die Zahl hier darf steigen und nicht fallen.
     expect(confirmadas.length, `nur ${confirmadas.length} von ${CHAVES.length} bestaetigt`)
-      .toBeGreaterThanOrEqual(185);
+      .toBeGreaterThanOrEqual(190);
   });
 });
