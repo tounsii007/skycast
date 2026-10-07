@@ -723,31 +723,32 @@ describe("es-city-copy: die Titel", () => {
     }
   });
 
-  it("keine spanische Zeichenkette verspricht 16 Tage, wo die Seite 14 zeigt", () => {
-    // CityWeather.tsx sagt es im Kommentar selbst: „The 14-day view actually shows 14 days (the
-    // daily payload runs ~16)". Die Ueberschrift ueber diesem Raster hiess auf Spanisch aber
-    // „Previsión a 16 días", und sechs weitere Stellen sagten dasselbe — in der Beschreibung der
-    // Ortsseite, in der Land- und Regionsbeschreibung, in der FAQ („la vista a 16 días DE
-    // ABAJO", also genau dieses Raster) und in der Beschreibung der /tomorrow-Variante.
+  it("das ETIKETT sagt sechzehn, das suchseitige VERSPRECHEN vierzehn", () => {
+    // DIESER TEST STAND EINMAL ANDERS, UND DAS WAR MEIN FEHLER (07.10.2026). Er verbot „16 días"
+    // in jeder Zeile des spanischen Blocks, begründet mit einem Kommentar in CityWeather.tsx —
+    // „The 14-day view actually shows 14 days". Dieser Kommentar gehört aber zum
+    // Tag-für-Tag-Block eines ANDEREN Abschnitts. Das Hauptraster rendert
+    // `days={forecastDays}` UNGESCHNITTEN: sechzehn Zeilen, alle im DOM und crawlbar.
     //
-    // Das war zweierlei auf einmal: zu viel versprochen UND der schwaechere Begriff. Google
-    // Trends Spanien, Zwoelfmonatsmittel, eine Vergleichsabfrage: `tiempo 14 dias` 59,8 gegen
-    // `tiempo 16 dias` 0,1.
+    // Also gilt die Unterscheidung und nicht das Verbot:
     //
-    // Geprueft wird JEDE Zeile des spanischen Blocks, Kommentare eingeschlossen — ein Waechter,
-    // der Kommentare ausnimmt, bekommt genau dort seinen blinden Fleck. Wer die alte Fassung
-    // zitieren will, schreibt die Zahl aus.
-    // Geprueft werden die spanischen BLOECKE, nicht die Dateien: „16-Tage" und „16-Day" stehen
-    // dort weiter und sind nicht Sache dieses Waechters. Dass dieselbe Zuvielsage in allen
-    // uebrigen Sprachen steht, ist ein eigener Befund und ein eigener Auftrag.
-    const bad: string[] = [];
-    for (const rel of ["i18n-seo.ts", "i18n-seo-pages.ts", "variant-locales.ts"]) {
-      const quelle = readFileSync(join(__dirname, rel), "utf8");
-      quelle.split("\n").forEach((zeile, i) => {
-        if (zeile.includes("16 días")) bad.push(`${rel}:${i + 1} ${zeile.trim().slice(0, 80)}`);
-      });
-    }
-    expect(bad).toEqual([]);
+    //   DAS ETIKETT       `forecast16` ist die H2 ÜBER dem Raster. Sie benennt, was darunter
+    //                     steht, und eine kleinere Zahl unterbietet es. SECHZEHN.
+    //   DAS VERSPRECHEN   Der Titel und die Beschreibungen werben um eine Suchanfrage.
+    //                     `tiempo 14 dias` wiegt 59,8 gegen 0,1 für `tiempo 16 dias`, und
+    //                     vierzehn ist auf einer Sechzehn-Tage-Seite ebenfalls wahr — die Seite
+    //                     liefert mehr, als sie verspricht, nicht weniger. VIERZEHN.
+    //
+    // Beides zugleich ist kein Widerspruch, sondern der Unterschied zwischen einer Beschriftung
+    // und einer Werbung. Was NICHT geht, ist das Umgekehrte: ein Etikett, das unterbietet, oder
+    // ein Versprechen, das überbietet.
+    const es = seoDict("es");
+    expect(es.forecast16).toContain("16 días");
+    expect(es.metaTitle("{c}")).toContain("14 días");
+    expect(es.metaTitle("{c}")).not.toContain("16 días");
+    // Und die FAQ, die auf „la vista … de abajo" zeigt, meint dasselbe Raster.
+    const faq = es.faqTomorrowA("{c}", "lluvia", 10, 20, 40);
+    expect(faq).toMatch(/vista a 16 días de abajo/);
   });
 
   it("die vier Varianten-Titel sind kürzbar und behalten den Ortsnamen", () => {

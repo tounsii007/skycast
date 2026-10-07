@@ -287,7 +287,12 @@ const DICTS: Record<PageLang, SeoDict> = {
     peakRain: (p) => `Probabilidad máxima de lluvia en las próximas 24 h: ${p} %.`,
     hourlyAria: (c) => `Pronóstico de temperatura por horas para ${c}`,
     airPollen: "Calidad del aire y polen",
-    forecast16: "Previsión a 14 días",
+    // SECHZEHN, und das ist gegen die Nachfrage, aber richtig: diese Zeichenkette ist die H2
+    // UEBER dem Raster, und das rendert `days={forecastDays}` ungeschnitten — alle sechzehn
+    // Zeilen, im DOM und crawlbar (siehe den Kommentar an der Stelle in CityWeather.tsx). Am
+    // 07.10.2026 stand hier einmal 14, weil ich den `days14`-Schnitt eines ANDEREN Abschnitts
+    // dafuer gelesen hatte. Ein Etikett beschreibt, was darunter steht; es wirbt nicht.
+    forecast16: "Previsión a 16 días",
     nearbyCities: "Ciudades cercanas",
     nearbyAirports: "Aeropuertos cercanos",
     sameNameElsewhere: "Mismo nombre, otro lugar",
@@ -302,7 +307,12 @@ const DICTS: Record<PageLang, SeoDict> = {
     currentConditions: "Condiciones actuales",
     hourlyForecast: "Pronóstico por horas",
     h1: (c, co) => `El tiempo en ${c}, ${co}`,
-    // GEMESSEN am 06./07.10.2026. Die alte Fassung nannte SECHZEHN Tage und hatte damit zwei
+    // GEMESSEN am 06./07.10.2026. Die alte Fassung nannte sechzehn Tage, und hier ist das eine
+    // Frage der NACHFRAGE und nicht der Richtigkeit: die Seite liefert sechzehn Zeilen, also
+    // waere sechzehn auch wahr. Nur sucht es niemand — `tiempo 14 dias` 59,8 gegen
+    // `tiempo 16 dias` 0,1 —, und vierzehn ist auf einer Sechzehn-Tage-Seite ebenfalls wahr.
+    // eltiempo.es, Ventusky und AEMET titeln selbst mit 14 bzw. 7. Der wirkliche MANGEL der
+    // alten Fassung war ihre FORM, und der hatte zwei Haelften:
     // (Die Zahl steht hier ausgeschrieben: der Waechter in es-city-copy.test.ts verbietet die
     // Ziffernform in jeder Zeile des spanischen Blocks, Kommentare eingeschlossen — er soll
     // keinen blinden Fleck fuer Kommentare bekommen, nur damit ein Zitat hineinpasst.)
@@ -333,7 +343,7 @@ const DICTS: Record<PageLang, SeoDict> = {
     faqRainA: (c, p) => (p >= 30 ? `Hoy hay un ${p} % de probabilidad de lluvia en ${c}, así que conviene llevar paraguas.` : `Hoy es poco probable que llueva en ${c}: la probabilidad de precipitación es de solo ${p} %, así que el tiempo debería mantenerse seco.`),
     faqTodayA: (c, cond, tmin, tmax, p) => `Hoy en ${c}: ${cond}, con temperaturas entre ${tmin} y ${tmax} °C y un ${p} % de probabilidad de precipitación. La franja horaria de arriba muestra en qué momento del día se concentran el calor y los posibles chubascos, algo que suele importar más que el rango diario por sí solo.`,
     faqTomorrowQ: (c) => `¿Qué tiempo hará mañana en ${c}?`,
-    faqTomorrowA: (c, cond, tmin, tmax, p) => `Mañana en ${c} se espera ${cond}, con temperaturas de ${tmin} a ${tmax} °C y un ${p} % de probabilidad de precipitación. La previsión a un día es la más fiable que produce un modelo, así que merece la pena planificar con ella; la vista a 14 días de abajo indica hasta dónde aguanta la tendencia.`,
+    faqTomorrowA: (c, cond, tmin, tmax, p) => `Mañana en ${c} se espera ${cond}, con temperaturas de ${tmin} a ${tmax} °C y un ${p} % de probabilidad de precipitación. La previsión a un día es la más fiable que produce un modelo, así que merece la pena planificar con ella; la vista a 16 días de abajo indica hasta dónde aguanta la tendencia.`,
     faqSourceQ: (c) => `¿De dónde salen los datos meteorológicos de ${c}?`,
     faqSourceA: (c) => `La previsión de ${c} combina los principales modelos globales —entre ellos ECMWF y GFS— a través de Open-Meteo, con MET Norway allí donde su modelo de mayor resolución cubre la zona. Nada de esto es la lectura de una sola estación: los valores se calculan para las coordenadas de ${c} y se actualizan continuamente con cada nueva pasada.`,
   },
