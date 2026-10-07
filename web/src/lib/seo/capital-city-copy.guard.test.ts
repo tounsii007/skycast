@@ -10,6 +10,7 @@ import {
   capitalCityCopy,
   capitalCityTitle,
   capitalViewTitle,
+  capitalViewTitleRungs,
   CAPITAL_TITLE_VIEWS,
   capitalCityFaq,
   capitalCountryName,
@@ -60,10 +61,12 @@ const KNOWN_PLACEHOLDERS = new Set([
 ]);
 
 describe("templates", () => {
-  it("covers all nineteen views with three variants each", () => {
-    // Nineteen since 07.10.2026: /climate-risk was the one live, sitemap-advertised per-city
-    // family with no evergreen place paragraph from any layer at all.
-    expect(CAPITAL_CITY_VIEWS).toHaveLength(19);
+  it("covers all twenty views with three variants each", () => {
+    // Nineteen since 07.10.2026 (/climate-risk had no evergreen place paragraph from any layer
+    // at all), twenty since `river` got its own: /river-weather and /flood-risk render the SAME
+    // component with a variant, and a fixed key made both indexable families print one
+    // paragraph.
+    expect(CAPITAL_CITY_VIEWS).toHaveLength(20);
     for (const v of CAPITAL_CITY_VIEWS) expect(CAPITAL_CITY_TEMPLATES[v]).toHaveLength(3);
   });
 
@@ -111,6 +114,7 @@ describe("templates", () => {
       // formulas are `climate change in <city>` (10/10), `<city> in 2050` (10/10) and
       // `is <city> getting hotter` (9/10), so those are the words that have to be present.
       climaterisk: ["climate change", "2050", "warmer"],
+      river: ["river", "catchment", "upstream"],
     };
     for (const [view, words] of Object.entries(WORDS)) {
       const pool = CAPITAL_CITY_TEMPLATES[view as CapitalCityView].join(" ").toLowerCase();
@@ -446,6 +450,13 @@ describe("the secondary-view titles", () => {
       nowcast: /Rain Radar/,
       besttime: /Best Time to Visit/,
       climaterisk: /Climate Change in/,
+      // The four that change their phrase on evidence, and the two that keep theirs.
+      solar: /Sunshine Hours/,
+      heat: /Feels-Like/,
+      fire: /Wildfire Risk/,
+      flood: /Flood Risk/,
+      farming: /Farming Weather/,
+      river: /River Weather/,
     };
     const bad: string[] = [];
     for (const key of CAPITAL_CITY_KEYS) {
@@ -457,6 +468,59 @@ describe("the secondary-view titles", () => {
       }
     }
     expect(bad).toEqual([]);
+  });
+
+  it("never settles for a rung a later one would beat", () => {
+    // The ladder is ordered by PREFERENCE, not by width — the country outranks the tail — so
+    // `find` can stop on a rung that is shorter than a later one which also fits. That is a
+    // missing middle rung, and it cost Cockburn Town its whole /farming-weather tail: the
+    // shipped title clamped to 48 characters and the first version of this ladder replaced it
+    // with a bare 29, because rung four missed the budget by two and rung five carried no tail.
+    // Found mechanically here instead of by reading 223 x 13 rendered titles.
+    const thin: string[] = [];
+    for (const key of CAPITAL_CITY_KEYS) {
+      const place = placeOf(key);
+      for (const v of CAPITAL_TITLE_VIEWS) {
+        const rungs = capitalViewTitleRungs(v, place.name, "en", place)!;
+        const chosen = capitalViewTitle(v, place.name, "en", place)!;
+        const w = titleWidth(chosen);
+        // WITHIN THE SAME GROUP only. Across groups a shorter rung is often the right call and
+        // the first version of this guard flagged exactly that: "Andorra La Vella, Andorra Rain
+        // Radar — Live" (43) was reported as losing to "Andorra La Vella Rain Radar — Live, Next
+        // 2 Hours" (48), when dropping the country to buy two more tail words is the trade this
+        // ladder deliberately refuses. The country outranks the tail; the real defect is a gap
+        // INSIDE the country group or inside the city-only group.
+        const country = capitalCountryName(place.countryCode);
+        const sameGroup = (t: string) => t.includes(`, ${country}`) === chosen.includes(`, ${country}`);
+        const better = rungs.filter((r) => sameGroup(r) && titleWidth(r) <= TITLE_BODY_BUDGET && titleWidth(r) > w);
+        if (better.length) thin.push(`${key}/${v}: chose "${chosen}" (${w}) over "${better[0]}" (${titleWidth(better[0])})`);
+      }
+    }
+    expect(thin.slice(0, 6)).toEqual([]);
+  });
+
+  it("leaves no view wasting the budget it was given", () => {
+    // THE GUARD ABOVE CHECKS THE WRONG THING ON ITS OWN, and that was worth finding out: it
+    // catches a rung the ladder SKIPPED, while the real defect was a rung the ladder never had.
+    // Cockburn Town's /farming-weather title clamped to 48 characters before this layer and the
+    // first ladder replaced it with a bare 29, because the only two city-only rungs were 51
+    // (over budget) and 29 — nothing in between. Removing that middle rung again leaves the
+    // within-group guard GREEN, which is how a guard proves it is not the one you need.
+    //
+    // So this one measures what actually went wrong: how much of the 49-unit budget the chosen
+    // title leaves on the table. After the middle rungs the narrowest title across all 223
+    // places and 13 views is 33 and the means run 42.6 to 46.4, so a floor of 30 keeps three
+    // units of distance and still catches a 29.
+    const FLOOR = TITLE_BODY_BUDGET - 19;
+    const thin: string[] = [];
+    for (const key of CAPITAL_CITY_KEYS) {
+      const place = placeOf(key);
+      for (const v of CAPITAL_TITLE_VIEWS) {
+        const t = capitalViewTitle(v, place.name, "en", place)!;
+        if (titleWidth(t) < FLOOR) thin.push(`${key}/${v}: ${titleWidth(t)} — ${t}`);
+      }
+    }
+    expect(thin.slice(0, 6)).toEqual([]);
   });
 
   it("names the country wherever it fits", () => {
@@ -497,6 +561,12 @@ describe("the secondary-view titles", () => {
       nowcast: "src/app/(en)/rain-nowcast/[...slug]/page.tsx",
       besttime: "src/components/seo/BestTimeView.tsx",
       climaterisk: "src/lib/seo/climate-risk-meta.ts",
+      solar: "src/app/(en)/solar-weather/[...slug]/page.tsx",
+      heat: "src/app/(en)/heat-stress/[...slug]/page.tsx",
+      fire: "src/app/(en)/fire-weather/[...slug]/page.tsx",
+      flood: "src/app/(en)/flood-risk/[...slug]/page.tsx",
+      farming: "src/app/(en)/farming-weather/[...slug]/page.tsx",
+      river: "src/app/(en)/river-weather/[...slug]/page.tsx",
     };
     for (const v of CAPITAL_TITLE_VIEWS) {
       const file = SITES[v];
@@ -640,10 +710,15 @@ describe("the wiring", () => {
 
   it("has a component for every view that actually calls it", () => {
     // A template nobody renders is dead weight that still passes every other check in this file.
+    // NOT a literal-only scan. RiverFlood passes `variant === "river" ? "river" : "flood"`,
+    // and a regex anchored on a quote right after the paren reported both keys as uncalled —
+    // the guard seeing only literal calls is a trap this repo has hit before. So the match is
+    // on the call and the keys are read out of its argument list.
     const calls = new Set<string>();
     for (const f of views()) {
-      for (const m of readFileSync(join(DIR, f), "utf8").matchAll(/capitalCityCopy\(\s*"(\w+)"/g)) {
-        calls.add(m[1]);
+      const src = readFileSync(join(DIR, f), "utf8");
+      for (const m of src.matchAll(/capitalCityCopy\(([^;]{0,160}?)\)/g)) {
+        for (const q of m[1].matchAll(/"(\w+)"/g)) calls.add(q[1]);
       }
     }
     expect(CAPITAL_CITY_VIEWS.filter((v) => !calls.has(v)), "templates with no caller").toEqual([]);
@@ -699,6 +774,40 @@ describe("the wiring", () => {
     const meta = readFileSync(join(process.cwd(), "src/lib/seo/climate-risk-meta.ts"), "utf8");
     expect(meta).toContain('capitalViewTitle("climaterisk"');
     expect(meta).toContain('capitalCityCopy("climaterisk"');
+  });
+
+  it("gives /river-weather and /flood-risk DIFFERENT paragraphs", () => {
+    // One component, two indexable families, and the paragraph was keyed to the fixed "flood"
+    // — so both printed the identical text. Two sitemap-advertised pages with the same unique
+    // copy is the duplicate case this whole tier exists to avoid.
+    const src = readFileSync(join(process.cwd(), "src/components/seo/RiverFlood.tsx"), "utf8");
+    expect(src).toMatch(/capitalCityCopy\(variant === "river" \? "river" : "flood"/);
+    for (const key of CAPITAL_CITY_WRITTEN_KEYS) {
+      const place = placeOf(key);
+      const a = capitalCityCopy("flood", "en", place)!;
+      const b = capitalCityCopy("river", "en", place)!;
+      expect(a, key).toBeTruthy();
+      expect(b, key).toBeTruthy();
+      expect(b, `${key}: river and flood print the same paragraph`).not.toBe(a);
+    }
+  });
+
+  it("leaves the named-river branch of those two pages alone", () => {
+    // A /flood-risk or /river-weather page whose subject is a NAMED RIVER (the flood-rivers
+    // register) is not a city page, and it keeps the title that says so — the same shape as the
+    // nowcast title's hasRadar gate.
+    for (const f of ["flood-risk", "river-weather"]) {
+      const src = readFileSync(join(process.cwd(), `src/app/(en)/${f}/[...slug]/page.tsx`), "utf8");
+      expect(src, f).toContain("riverCity");
+      // The CALL, not the import at the top of the file — comparing the import's position is
+      // how this assertion first "found" the capital branch ahead of the river one at index
+      // 1064 against 2612, which was nothing but the import line.
+      const cap = src.indexOf('capitalViewTitle("');
+      const riverBranch = src.indexOf("metaTitleRiver");
+      expect(cap, `${f}: no capitalViewTitle CALL, only the import`).toBeGreaterThan(-1);
+      expect(riverBranch, f).toBeGreaterThan(-1);
+      expect(cap, `${f}: the capital branch must come AFTER the named-river one`).toBeGreaterThan(riverBranch);
+    }
   });
 
   it("adds the FAQ to the city page", () => {

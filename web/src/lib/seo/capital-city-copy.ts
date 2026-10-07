@@ -134,7 +134,12 @@ export type CapitalCityView =
   // Added 07.10.2026. /climate-risk was the one LIVE, sitemap-advertised per-city family with
   // no evergreen place paragraph from ANY layer — not even the latitude one from
   // city-vertical-context, which every other secondary view has, in all 34 languages.
-  | "climaterisk";
+  | "climaterisk"
+  // Added 07.10.2026 with the six missing titles. /river-weather and /flood-risk render the
+  // SAME component with a `variant`, and every language layer in it — this one included —
+  // called its paragraph with the fixed key "flood", so both indexable families printed the
+  // identical paragraph. The river page's subject is the river; the flood page's is the risk.
+  | "river";
 
 /** What the caller has to know about the place — a subset of `City`. */
 export interface CapitalCityPlace {
@@ -302,6 +307,11 @@ const TEMPLATES: Record<CapitalCityView, Templates> = {
     "River levels around {name} respond to rain that fell upstream, sometimes a day or two earlier and often far away. The city lies {setting}. {Signature}. In {country} the catchment decides the lag, which is why a dry day in a city can still be a rising one on its river.",
     "{name} lies {setting}. {Second}. Flood risk in {country} is built from saturated ground plus fresh rain: the same storm that runs off harmlessly in a dry season fills a river at the end of a wet one.",
     "What the river gauges near {name} show is the catchment, not the sky overhead. The city lies {setting}. {Signature}. The wet part of the year in this part of {country} is when the levels matter, and the trend over the last days matters more than any single reading.",
+  ],
+  river: [
+    "What a river level near {name} is doing is a question about the catchment, not about the sky overhead. The city lies {setting}. {Signature}. In {country} the level responds to rain that fell upstream, which is why it can still be rising on a day that is dry here.",
+    "{name} lies {setting}. {Second}. A river level in {country} is read as a trend rather than as a reading: the direction over the last days says more than the number on any one of them.",
+    "Water that passes {name} is fed from upstream and arrives with a lag. The city lies {setting}. {Signature}. Across {country} the size of the catchment sets that lag, from hours on a short steep one to days on a long flat one.",
   ],
   outdoor: [
     "Whether a day in {name} is a good one to be outside depends on more than the temperature. The city lies {setting}. {Signature}. Wind, humidity and the chance of rain decide the hours that are actually usable, which in {country} can differ sharply between the morning and the afternoon.",
@@ -518,9 +528,15 @@ export function capitalViewTitle(
 ): string | undefined {
   const f = lookup(lang, place);
   if (!f) return undefined;
-  const country = capitalCountryName(f.cc);
-  const h = `${cityLoc}, ${country}`;
-  const c = cityLoc;
+  const forms = titleForms(view, cityLoc, `${cityLoc}, ${capitalCountryName(f.cc)}`);
+  if (!forms) return undefined;
+  return forms.find((t) => titleWidth(t) <= TITLE_BODY_BUDGET) ?? forms[forms.length - 1];
+}
+
+/** The ladder of title forms for one view, richest first. `c` is the bare city label, `h` the
+ *  city with its country. Hoisted out of capitalViewTitle so the guard can check the chosen rung
+ *  against ALL of them. */
+function titleForms(view: CapitalCityView, c: string, h: string): string[] | undefined {
   const FORMS: Partial<Record<CapitalCityView, string[]>> = {
     climate: [
       `${h} Weather by Month — Climate Averages`,
@@ -568,6 +584,87 @@ export function capitalViewTitle(
       `Climate Change in ${c} — How Hot by 2050`,
       `Climate Change in ${c} by 2050`,
     ],
+    // ── THE SIX THAT HAD A PARAGRAPH BUT NO TITLE ───────────────────────────────────────────
+    //
+    // Probed 07.10.2026, and the first run had to be thrown away: `cairo river level` returns
+    // Cairo, ILLINOIS on the Mississippi, and `cairo smoke` a smoke shop. Re-run over twelve
+    // capitals with no US twin and no brand collision (Lisbon, Madrid, Nairobi, Bangkok,
+    // Sydney, Buenos Aires, Jakarta, Warsaw, Vienna, Budapest, Prague, Athens):
+    //
+    //     sunshine hours    12/12   "lisbon sunshine hours per year"
+    //     feels like        12/12   "lisbon feels like temperature"
+    //     humidity          12/12   "lisbon humidity BY MONTH" — the first continuation again
+    //     flooding          12/12   "lisbon flooding 2026 / today"
+    //     wildfire          11/12   "lisbon wildfire map / smoke"
+    //     solar panels      10/12   drifts to prices and to the country
+    //     river level        9/12   CONTAMINATED — "new madrid mississippi river level"
+    //     flood risk         8/12   "flood risk", "flood warning"
+    //     fire risk          6/12
+    //     heat stress        3/12   drifts to "heat stroke" and to occupational safety
+    //     soil temperature   2/12   dead
+    //     frost dates        1/12   dead
+    //     farming weather    1/12   dead
+    //     smoke             12/12   UNUSABLE — "smoke shop", "smoking area airport"
+    //
+    // Four of the six therefore change their product phrase on evidence: solar leads on
+    // "Sunshine Hours" instead of "PV Yield & Irradiance", heat on "Feels-Like Temperature &
+    // Humidity" instead of "Heat Stress" (3/12, and the drift to heat stroke is the wrong
+    // audience), fire on "Wildfire" (11/12) instead of "Fire Weather" (4/12), flood on
+    // "Flooding" beside "Flood Risk".
+    //
+    // TWO KEEP THEIR PHRASE AND GAIN ONLY THE COUNTRY, deliberately. Farming has no measurable
+    // city-level demand in English at all — three separate probes came back 1 to 2 of 12 — and
+    // the river page's own term is the contaminated one. Inventing a phrase where the probe says
+    // nothing is how a keyword list gets written instead of a title; the country is the part
+    // that IS measured (every competing SERP title carries it), so that is the part that moves.
+    solar: [
+      `${h} Sunshine Hours — Solar Yield by Month`,
+      `${h} Sunshine Hours & Solar Yield`,
+      `${h} Sunshine Hours`,
+      `${c} Sunshine Hours — Solar Yield by Month`,
+      `${c} Sunshine Hours & Solar Yield`,
+      `${c} Sunshine Hours`,
+    ],
+    heat: [
+      `${h} Feels-Like Temperature & Humidity`,
+      `${h} Feels-Like & Humidity by Month`,
+      `${h} Feels-Like Temperature`,
+      `${c} Feels-Like Temperature & Humidity`,
+      `${c} Feels-Like & Humidity by Month`,
+      `${c} Feels-Like Temperature`,
+    ],
+    fire: [
+      `${h} Wildfire Risk — Fire Danger Today`,
+      `${h} Wildfire Risk & Fire Danger`,
+      `${h} Wildfire Risk`,
+      `${c} Wildfire Risk — Fire Danger Today`,
+      `${c} Wildfire Risk & Fire Danger`,
+      `${c} Wildfire Risk`,
+    ],
+    flood: [
+      `${h} Flood Risk — Flooding & River Levels`,
+      `${h} Flood Risk & Flooding Today`,
+      `${h} Flood Risk`,
+      `${c} Flood Risk — Flooding & River Levels`,
+      `${c} Flood Risk & Flooding Today`,
+      `${c} Flood Risk`,
+    ],
+    farming: [
+      `${h} Farming Weather — Soil & Water Balance`,
+      `${h} Farming Weather — Soil Moisture`,
+      `${h} Farming Weather`,
+      `${c} Farming Weather — Soil & Water Balance`,
+      `${c} Farming Weather — Soil Moisture`,
+      `${c} Farming Weather`,
+    ],
+    river: [
+      `${h} River Weather — Discharge & Flow`,
+      `${h} River Weather — Flow Outlook`,
+      `${h} River Weather`,
+      `${c} River Weather — Discharge & Flow`,
+      `${c} River Weather — Flow Outlook`,
+      `${c} River Weather`,
+    ],
     besttime: [
       `Best Time to Visit ${h} — Month by Month`,
       `Best Time to Visit ${h} — by Month`,
@@ -581,14 +678,32 @@ export function capitalViewTitle(
     // is a gate question, not a copy question, and the German campaign reached the same verdict
     // about /long-range-forecast. The BODY paragraph still reaches the page through ViewProse.
   };
-  const forms = FORMS[view];
-  if (!forms) return undefined;
-  return forms.find((t) => titleWidth(t) <= TITLE_BODY_BUDGET) ?? forms[forms.length - 1];
+  return FORMS[view];
+}
+
+/** Every rung of a view's title ladder, in preference order — for the guard, which checks that
+ *  the chosen one is not shorter than a LATER rung that would also have fitted. The order
+ *  encodes preference (the country outranks the tail), so the list is not sorted by width, and
+ *  a missing middle rung is exactly how Cockburn Town fell from the shipped 48 characters to a
+ *  bare 29 on /farming-weather: rung four missed the budget by two and the next carried no tail
+ *  at all. The guard finds that mechanically instead of someone having to read 223 x 13 titles. */
+export function capitalViewTitleRungs(
+  view: CapitalCityView,
+  cityLoc: string,
+  lang: string,
+  place: CapitalCityPlace,
+): string[] | undefined {
+  const f = lookup(lang, place);
+  if (!f) return undefined;
+  const country = capitalCountryName(f.cc);
+  return titleForms(view, cityLoc, `${cityLoc}, ${country}`);
 }
 
 /** The views a title exists for — for the guard and for callers deciding whether to wire in. */
-export const CAPITAL_TITLE_VIEWS: CapitalCityView[] =
-  ["climate", "air", "uv", "pollen", "nowcast", "besttime", "climaterisk"];
+export const CAPITAL_TITLE_VIEWS: CapitalCityView[] = [
+  "climate", "air", "uv", "pollen", "nowcast", "besttime", "climaterisk",
+  "solar", "heat", "fire", "flood", "farming", "river",
+];
 
 /**
  * The evergreen questions Google's own "People also ask" raises for a capital, answered — or an

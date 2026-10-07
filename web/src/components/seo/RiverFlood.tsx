@@ -362,7 +362,12 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
   // English product word and names the country, which Trends ranks as a primary query modifier
   // ("portugal lisbon weather" at 100). Undefined everywhere else — including US places, which
   // us-city-copy above already owns — and ViewProse drops that.
-  const capContext = capitalCityCopy("flood", lang, city);
+  // KEYED OFF THE VARIANT, not fixed to "flood". /river-weather and /flood-risk are two
+  // indexable families rendered by this one component, and with a fixed key both printed the
+  // identical paragraph — the river page's subject is the river, the flood page's is the risk.
+  // The sibling language layers above still share theirs; that is their call to make, not a
+  // change to slip in here.
+  const capContext = capitalCityCopy(variant === "river" ? "river" : "flood", lang, city);
   // Paragraphe français, uniquement pour les communes françaises sur la version
   // française de cette page (lib/seo/fr-city-copy). undefined partout ailleurs, et
   // l'appelant l'écarte, donc au pire il manque un paragraphe.
