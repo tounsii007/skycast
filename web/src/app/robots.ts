@@ -92,24 +92,27 @@ const AI_CRAWLERS = [
   // der Crawler LIEST, der 403 in nginx die, die durchgesetzt wird.
 ];
 
-// Applebot — Apple's SEARCH crawler (Siri, Spotlight, Safari suggestions). WIEDER GEOEFFNET am
-// 02.09.2026 auf Betreiberentscheidung, nach blockiert (08-31), 15r/m (08-30), 30r/m (08-27) und
-// allowed-and-uncapped (08-26). Es hat damit in acht Tagen das siebte Regime.
+// Applebot — Apple's SEARCH crawler (Siri, Spotlight, Safari suggestions). Es hatte zwischen dem
+// 19.08. und dem 02.09.2026 sieben Regime: allowed-and-uncapped (08-26), 30r/m (08-27), 15r/m
+// (08-30), blockiert (08-31), wieder geoeffnet (09-02), 5r/m (09-07).
 //
-// Was jetzt gilt: kein 403 mehr, keine Disallow-Gruppe hier, und als Grenze die unveraenderte
-// `zone=applebot` mit 15 r/min in deploy/nginx.conf. Die Zone stand die ganze Zeit definiert und
-// angewendet da und war nur untaetig, weil der 403 vor jedem limit_req feuert — mit dem Wegfall
-// des 403 wird sie ohne weiteres Zutun scharf.
+// SEIT DEM 07.10.2026 GESPERRT, und es steht nicht mehr in einer eigenen Gruppe, sondern in
+// BLOCKED_FORMERLY_THROTTLED weiter unten — zusammen mit allen anderen, die bis dahin gedrosselt
+// waren. Die Zahl, die es dorthin bringt: 223.770 Anfragen im Fenster 04.-07.10. fuer 4.085
+// ausgelieferte Seiten, also 90,9 % schon in der 429 seiner eigenen `zone=applebot`. Die Tuer
+// ersetzt eine Bremse, die faktisch zu war.
 //
-// It gets its own group rather than joining AI_CRAWLERS because it is not one: what stops here is
-// a search listing, not a training corpus. In the 32 hours before the block it fetched 55.149
-// distinct URLs.
+// Der Kommentar hier behauptete bis dahin "keine Disallow-Gruppe hier" und "zone=applebot mit
+// 15 r/min" — beides war falsch: die Zone stand seit dem 07.09.2026 auf 5 r/min, geaendert in
+// einem Commit ueber etwas anderes (6f64e39b), und fuenf Kommentare in nginx.conf sagten weiter
+// 15. Deshalb nennt dieser Block keine Rate mehr: die Rate steht in deploy/nginx.conf, und eine
+// Kopie davon in einem Kommentar veraltet still.
 //
 // TWO HALVES, and they must move together. The enforced half is the 403 in deploy/nginx.conf's
 // $block_ua; this is the half Apple READS, and it is the one that decides whether it comes back.
 // On 2026-08-19 only the 403 was dropped while this still said Disallow — Apple stayed at ~6
-// requests/day for a week and returned only when 08-26 re-opened this line. Expect the same
-// asymmetry now: the block takes effect in days, a re-open is not instant.
+// requests/day for a week and returned only when 08-26 re-opened this line. Die Asymmetrie gilt
+// jetzt in die andere Richtung: die Sperre wirkt in Tagen, eine Freigabe nicht sofort.
 //
 // Deliberately NO crawlDelay — a non-standard directive Apple does not document as supported.
 
@@ -146,6 +149,97 @@ const SHARED_DISALLOW = ["/api/", "/search?", "/*/search?"];
 // returns, the lever is the `ahrefs`/`ahrefs-audit` buckets in nginx's $heavy_bot map — a rate cap
 // takes effect immediately, while a Disallow re-added here is read once a day and then obeyed for
 // weeks after it is lifted again (measured on Applebot, 2026-08-19 to 08-26).
+// Alle Agenten, die bis zum 07.10.2026 GEDROSSELT statt gesperrt waren. Betreiberentscheidung an
+// diesem Tag, nach der Messung ueber den 04.-07.10.: bedient wurden in dem Fenster 139.514 Seiten
+// an erklaerte Bots, 43.933 davon gingen an die gedrosselten — mit OAI-SearchBot (18.012) und
+// Claude-SearchBot (15.398) auf Platz 2 und 3 der GESAMTEN Liste, vor Googlebot (5.618). Die
+// Drossel hat das nicht verhindert, weil 30 r/min je Anbieter 43.200 Seiten am Tag sind.
+//
+// DAS KEHRT DIE TRENNLINIE UM, die direkt darueber viermal bestaetigt steht ("die SUCH-Agenten
+// stehen bewusst NICHT hier: sie schicken Besucher", 02.09., 07.09., 13.09., 19.09.). Diese
+// Begruendung ist nicht widerlegt, sie ist ueberstimmt — wer die Liste spaeter liest, soll den
+// Widerspruch sehen und nicht fuer ein Versehen halten.
+//
+// VIER AUSNAHMEN, ausdruecklich, und keine davon aus Nachlaessigkeit:
+//   AhrefsSiteAudit + SERanking    — mit diesen beiden wird DIESE Seite auditiert und ihr Ranking
+//                                    gemessen. Ein Crawler, der nicht darf, liefert einen leeren
+//                                    Bericht mit Health-Score 100 %: ein gruener Bericht ueber
+//                                    nichts. Genau so ist Ahrefs am 30.08.2026 gelaufen.
+//   facebookexternalhit + Facebot  — die grasen keine Inhalte ab, sie bauen die LINK-VORSCHAU,
+//                                    wenn jemand eine weathervio-URL teilt. Eine Sperre macht die
+//                                    Vorschau leer und kostet geteilte Links, nicht Rechenzeit.
+// Keiner der vier steht hier, und `ahrefs-access.test.ts` nagelt das fest.
+//
+// Perplexity-User fehlt ABSICHTLICH: er kam im ganzen Messfenster nicht ein einziges Mal vor und
+// stand darum nicht zur Entscheidung. `PerplexityBot` deckt ihn nicht mit ab — in nginx auch
+// nicht, dort ist das Token bewusst der Produktname und nicht `~*Perplexity`.
+//
+// Applebot steht hier, und das ist die siebte Regimewechsel fuer diesen Agenten. Die Zahl, die
+// ihn hierher bringt: 223.770 Anfragen fuer 4.085 ausgelieferte Seiten, also 90,9 % schon in der
+// 429 seiner eigenen Zone. Die Tuer ersetzt eine Bremse, die faktisch zu war. Die Gruppe unten
+// fuer ihn allein ist damit leer und entfaellt — eine Disallow-Zeile wirkt laenger nach als jeder
+// 403 (gemessen 19.-26.08.2026: eine Woche), also ist DAS die Haelfte, die zaehlt.
+const BLOCKED_FORMERLY_THROTTLED = [
+  "Applebot",
+  "OAI-SearchBot",
+  "ChatGPT-User",
+  "Claude-SearchBot",
+  "Claude-User",
+  "PerplexityBot",
+  "ExaSearchBot",
+  "AzureAI-SearchBot",
+  "Reflectionbot",
+  "SBIntuitions-SearchBot",
+  "SEOJuice-SearchBot",
+  "OwnSearchBot",
+  "AgentTrustBot",
+  "agentcensus-crawler",
+  "TaskMemoryBot",
+  "LeadGennyBot",
+  "AwarioSmartBot",
+  "Brightbot",
+  // Fremde Suchindizes und Forschungscrawler. Cotoyogi ist der Crawler des japanischen ROIS; er
+  // traegt kein Bot-Token im Namen und hing bisher nur deshalb in einem Eimer, weil in seiner
+  // Kennung die Projekt-URL ".../crawler/" steht — Zufall, keine Entscheidung.
+  "Sogou",
+  "YisouSpider",
+  "360Spider",
+  "Cotoyogi",
+  // Der lange Schwanz: je einzeln unter 60 Anfragen im Messfenster, zusammen ohne eine
+  // ausgelieferte Seite, die jemand vermisst. YandexAccessibilityBot gehoert NICHT zu Yandex'
+  // Suchflotte — YandexBot, YandexImages und der Render-Bot bleiben Suchmaschine und bleiben frei.
+  "YouBot",
+  "WellKnownBot",
+  "ApcosysBot",
+  "KeenableBot",
+  "WhyNoIPv6Bot",
+  "KronaxisContactBot",
+  "bl.uk_lddc_bot",
+  "YandexAccessibilityBot",
+  "CertSignalBot",
+  "ListSignalBot",
+  "seofuxx-crawler",
+  "MailsiftBot",
+  "CompanyMapBot",
+  "VivianCrawler",
+  "hostio-bot",
+  "BacklinksExtendedBot",
+  "TelegramBot",
+  "MunchmatcherBot",
+  "FobizzBot",
+  "AASA-Bot",
+  "ContactXBot",
+  "abuse-crawler",
+  "NexaCurrentBot",
+  "FundigBot",
+  "QlyzeBot",
+  "Web-Crawler",
+  "discord-freebies-bot",
+  "PlumbSearch",
+  "HUNT-Bot",
+  "Barkrowler",
+];
+
 const BLOCKED_SEO_CRAWLERS = [
   "SemrushBot",
   "MJ12bot",
@@ -163,10 +257,12 @@ const BLOCKED_SEO_CRAWLERS = [
  *    (no SEO value + upstream rate limits) and the query-driven /search utility.
  *  • AI-training crawlers (AI_CRAWLERS): fully disallowed — see the note above; big resource relief,
  *    no traffic loss. The remaining SEARCH engines (Googlebot/Bingbot/DuckDuckGo) keep the `*` rule.
- *  • Applebot: seit 2026-09-02 wieder erlaubt — es faellt jetzt unter die "*"-Regel und hat keine
- *    eigene Gruppe mehr. Begrenzt wird es in nginx (`zone=applebot`, 15 r/min), nicht hier. Eine
- *    Disallow-Zeile hier wirkt laenger nach als jede Sperre in nginx: am 19.08. wurde nur der 403
- *    aufgehoben, diese Zeile blieb — und Apple kam eine Woche lang nicht wieder.
+ *  • BLOCKED_FORMERLY_THROTTLED: seit 2026-10-07 gesperrt — alle Agenten, die vorher gedrosselt
+ *    statt gesperrt waren, Applebot und die KI-Such-Agenten eingeschlossen. AUSGENOMMEN bleiben
+ *    AhrefsSiteAudit, SERanking (eigene Audits) und facebookexternalhit/Facebot (Link-Vorschau);
+ *    sie fallen weiter unter die "*"-Regel. Eine Disallow-Zeile hier wirkt laenger nach als jede
+ *    Sperre in nginx: am 19.08. wurde nur der 403 aufgehoben, die Zeile blieb — und Apple kam
+ *    eine Woche lang nicht wieder.
  *  • BLOCKED_SEO_CRAWLERS: backlink-index crawlers, disallowed for the same reason as AI_CRAWLERS —
  *    full-tree walks that send no visitors — see the note on that list.
  *
@@ -186,6 +282,10 @@ export default function robots(): MetadataRoute.Robots {
       },
       {
         userAgent: BLOCKED_SEO_CRAWLERS,
+        disallow: "/",
+      },
+      {
+        userAgent: BLOCKED_FORMERLY_THROTTLED,
         disallow: "/",
       },
     ],
