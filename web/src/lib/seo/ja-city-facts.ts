@@ -789,6 +789,171 @@ export const JA_STAEDTE: Readonly<Record<string, JaStadtFakten>> = {
   "ritto": { pref: "滋賀県", chiho: "近畿", full: "栗東市" },
   "yasu": { pref: "滋賀県", chiho: "近畿", full: "野洲市" },
   "takashima": { pref: "滋賀県", chiho: "近畿", full: "高島市" },
+
+  // ══ CHARGE 3: 中国・四国・九州・沖縄 — 159 weitere Gemeinden ══════════════════════════════
+  // ── 中国地方 (38) ──
+  "iwakuni": { pref: "山口県", chiho: "中国", full: "岩国市" },
+  "hofu": { pref: "山口県", chiho: "中国", full: "防府市" },
+  "sanyoonoda": { pref: "山口県", chiho: "中国", full: "山陽小野田市" },
+  "kudamatsu": { pref: "山口県", chiho: "中国", full: "下松市" },
+  "hikari": { pref: "山口県", chiho: "中国", full: "光市" },
+  "hagi": { pref: "山口県", chiho: "中国", full: "萩市" },
+  "nagato": { pref: "山口県", chiho: "中国", full: "長門市" },
+  "yanai": { pref: "山口県", chiho: "中国", full: "柳井市" },
+  "mine": { pref: "山口県", chiho: "中国", full: "美祢市" },
+  "tsuyama": { pref: "岡山県", chiho: "中国", full: "津山市" },
+  "soja": { pref: "岡山県", chiho: "中国", full: "総社市" },
+  "tamano": { pref: "岡山県", chiho: "中国", full: "玉野市" },
+  "kasaoka": { pref: "岡山県", chiho: "中国", full: "笠岡市" },
+  "akaiwa": { pref: "岡山県", chiho: "中国", full: "赤磐市" },
+  "maniwa": { pref: "岡山県", chiho: "中国", full: "真庭市" },
+  "ibara": { pref: "岡山県", chiho: "中国", full: "井原市" },
+  "setouchi": { pref: "岡山県", chiho: "中国", full: "瀬戸内市" },
+  "asakuchi": { pref: "岡山県", chiho: "中国", full: "浅口市" },
+  "bizen": { pref: "岡山県", chiho: "中国", full: "備前市" },
+  "takahashi": { pref: "岡山県", chiho: "中国", full: "高梁市" },
+  "niimi": { pref: "岡山県", chiho: "中国", full: "新見市" },
+  "hamada": { pref: "島根県", chiho: "中国", full: "浜田市" },
+  "masuda": { pref: "島根県", chiho: "中国", full: "益田市" },
+  "yasugicho": { pref: "島根県", chiho: "中国", full: "安来市" },
+  "unnan": { pref: "島根県", chiho: "中国", full: "雲南市" },
+  "gotsucho": { pref: "島根県", chiho: "中国", full: "江津市" },
+  "onomichi": { pref: "広島県", chiho: "中国", full: "尾道市" },
+  "hatsukaichi": { pref: "広島県", chiho: "中国", full: "廿日市市" },
+  "mihara": { pref: "広島県", chiho: "中国", full: "三原市" },
+  "fuchucho": { pref: "広島県", chiho: "中国", full: "府中市" },
+  "shobara": { pref: "広島県", chiho: "中国", full: "庄原市" },
+  "aki-takata": { pref: "広島県", chiho: "中国", full: "安芸高田市" },
+  "otake": { pref: "広島県", chiho: "中国", full: "大竹市" },
+  "takehara": { pref: "広島県", chiho: "中国", full: "竹原市" },
+  "kumano": { pref: "広島県", chiho: "中国", full: "熊野町" },
+  "etajima": { pref: "広島県", chiho: "中国", full: "江田島市" },
+  "kurayoshi": { pref: "鳥取県", chiho: "中国", full: "倉吉市" },
+  "sakaiminato": { pref: "鳥取県", chiho: "中国", full: "境港市" },
+  // ── 四国地方 (26) ──
+  "anan": { pref: "徳島県", chiho: "四国", full: "阿南市" },
+  "yoshinogawa": { pref: "徳島県", chiho: "四国", full: "吉野川市" },
+  "komatsushimacho": { pref: "徳島県", chiho: "四国", full: "小松島市" },
+  "awa": { pref: "徳島県", chiho: "四国", full: "阿波市" },
+  "mima": { pref: "徳島県", chiho: "四国", full: "美馬市" },
+  "ishii": { pref: "徳島県", chiho: "四国", full: "石井町" },
+  "niihama": { pref: "愛媛県", chiho: "四国", full: "新居浜市" },
+  "saijo": { pref: "愛媛県", chiho: "四国", full: "西条市" },
+  "shikokuchuo": { pref: "愛媛県", chiho: "四国", full: "四国中央市" },
+  "uwajima": { pref: "愛媛県", chiho: "四国", full: "宇和島市" },
+  "ozu": { pref: "愛媛県", chiho: "四国", full: "大洲市" },
+  "masaki-cho": { pref: "愛媛県", chiho: "四国", full: "松前町" },
+  "iyo": { pref: "愛媛県", chiho: "四国", full: "伊予市" },
+  "toon": { pref: "愛媛県", chiho: "四国", full: "東温市" },
+  "yawatahama": { pref: "愛媛県", chiho: "四国", full: "八幡浜市" },
+  "marugame": { pref: "香川県", chiho: "四国", full: "丸亀市" },
+  "mitoyo": { pref: "香川県", chiho: "四国", full: "三豊市" },
+  "kanonjicho": { pref: "香川県", chiho: "四国", full: "観音寺市" },
+  "sakaidecho": { pref: "香川県", chiho: "四国", full: "坂出市" },
+  "zentsujicho": { pref: "香川県", chiho: "四国", full: "善通寺市" },
+  "higashikagawa": { pref: "香川県", chiho: "四国", full: "東かがわ市" },
+  "tadotsu": { pref: "香川県", chiho: "四国", full: "多度津町" },
+  "nankoku": { pref: "高知県", chiho: "四国", full: "南国市" },
+  "tosa": { pref: "高知県", chiho: "四国", full: "土佐市" },
+  "ino": { pref: "高知県", chiho: "四国", full: "いの町" },
+  "susaki": { pref: "高知県", chiho: "四国", full: "須崎市" },
+  // ── 九州地方 (83) ──
+  "karatsu": { pref: "佐賀県", chiho: "九州", full: "唐津市" },
+  "tosu": { pref: "佐賀県", chiho: "九州", full: "鳥栖市" },
+  "takeo": { pref: "佐賀県", chiho: "九州", full: "武雄市" },
+  "ogi": { pref: "佐賀県", chiho: "九州", full: "小城市" },
+  "kashima": { pref: "佐賀県", chiho: "九州", full: "鹿島市" },
+  "beppu": { pref: "大分県", chiho: "九州", full: "別府市" },
+  "nakatsu": { pref: "大分県", chiho: "九州", full: "中津市" },
+  "saiki": { pref: "大分県", chiho: "九州", full: "佐伯市" },
+  "hita": { pref: "大分県", chiho: "九州", full: "日田市" },
+  "usuki": { pref: "大分県", chiho: "九州", full: "臼杵市" },
+  "yufu": { pref: "大分県", chiho: "九州", full: "由布市" },
+  "hiji": { pref: "大分県", chiho: "九州", full: "日出町" },
+  "kitsuki": { pref: "大分県", chiho: "九州", full: "杵築市" },
+  "kunisaki": { pref: "大分県", chiho: "九州", full: "国東市" },
+  "bungo-takada-shi": { pref: "大分県", chiho: "九州", full: "豊後高田市" },
+  "nobeoka": { pref: "宮崎県", chiho: "九州", full: "延岡市" },
+  "hyuga": { pref: "宮崎県", chiho: "九州", full: "日向市" },
+  "nichinan": { pref: "宮崎県", chiho: "九州", full: "日南市" },
+  "kobayashi": { pref: "宮崎県", chiho: "九州", full: "小林市" },
+  "saito": { pref: "宮崎県", chiho: "九州", full: "西都市" },
+  "kushima": { pref: "宮崎県", chiho: "九州", full: "串間市" },
+  "amakusa": { pref: "熊本県", chiho: "九州", full: "天草市" },
+  "tamana": { pref: "熊本県", chiho: "九州", full: "玉名市" },
+  "koshi": { pref: "熊本県", chiho: "九州", full: "合志市" },
+  "uki": { pref: "熊本県", chiho: "九州", full: "宇城市" },
+  "arao": { pref: "熊本県", chiho: "九州", full: "荒尾市" },
+  "yamaga": { pref: "熊本県", chiho: "九州", full: "山鹿市" },
+  "kikuchi": { pref: "熊本県", chiho: "九州", full: "菊池市" },
+  "uto": { pref: "熊本県", chiho: "九州", full: "宇土市" },
+  "hitoyoshi": { pref: "熊本県", chiho: "九州", full: "人吉市" },
+  "aso": { pref: "熊本県", chiho: "九州", full: "阿蘇市" },
+  "minamata": { pref: "熊本県", chiho: "九州", full: "水俣市" },
+  "iizuka": { pref: "福岡県", chiho: "九州", full: "飯塚市" },
+  "kasuga": { pref: "福岡県", chiho: "九州", full: "春日市" },
+  "omuta": { pref: "福岡県", chiho: "九州", full: "大牟田市" },
+  "chikushino-shi": { pref: "福岡県", chiho: "九州", full: "筑紫野市" },
+  "onojo": { pref: "福岡県", chiho: "九州", full: "大野城市" },
+  "itoshima": { pref: "福岡県", chiho: "九州", full: "糸島市" },
+  "munakata": { pref: "福岡県", chiho: "九州", full: "宗像市" },
+  "dazaifu": { pref: "福岡県", chiho: "九州", full: "太宰府市" },
+  "yukuhashi": { pref: "福岡県", chiho: "九州", full: "行橋市" },
+  "fukutsu": { pref: "福岡県", chiho: "九州", full: "福津市" },
+  "yanagawa": { pref: "福岡県", chiho: "九州", full: "柳川市" },
+  "yame": { pref: "福岡県", chiho: "九州", full: "八女市" },
+  "ogori": { pref: "福岡県", chiho: "九州", full: "小郡市" },
+  "nogata": { pref: "福岡県", chiho: "九州", full: "直方市" },
+  "asakura": { pref: "福岡県", chiho: "九州", full: "朝倉市" },
+  "chikugo": { pref: "福岡県", chiho: "九州", full: "筑後市" },
+  "shime": { pref: "福岡県", chiho: "九州", full: "志免町" },
+  "tagawa": { pref: "福岡県", chiho: "九州", full: "田川市" },
+  "nakama": { pref: "福岡県", chiho: "九州", full: "中間市" },
+  "umi": { pref: "福岡県", chiho: "九州", full: "宇美町" },
+  "kanda": { pref: "福岡県", chiho: "九州", full: "苅田町" },
+  "miyama": { pref: "福岡県", chiho: "九州", full: "みやま市" },
+  "shingu": { pref: "福岡県", chiho: "九州", full: "新宮町" },
+  "okawa": { pref: "福岡県", chiho: "九州", full: "大川市" },
+  "sasaguri": { pref: "福岡県", chiho: "九州", full: "篠栗町" },
+  "sue": { pref: "福岡県", chiho: "九州", full: "須恵町" },
+  "ukiha": { pref: "福岡県", chiho: "九州", full: "うきは市" },
+  "miyawaka": { pref: "福岡県", chiho: "九州", full: "宮若市" },
+  "buzen": { pref: "福岡県", chiho: "九州", full: "豊前市" },
+  "isahaya": { pref: "長崎県", chiho: "九州", full: "諫早市" },
+  "omura": { pref: "長崎県", chiho: "九州", full: "大村市" },
+  "shimabara": { pref: "長崎県", chiho: "九州", full: "島原市" },
+  "minamishimabara": { pref: "長崎県", chiho: "九州", full: "南島原市" },
+  "unzen": { pref: "長崎県", chiho: "九州", full: "雲仙市" },
+  "goto": { pref: "長崎県", chiho: "九州", full: "五島市" },
+  "togitsu": { pref: "長崎県", chiho: "九州", full: "時津町" },
+  "hirado": { pref: "長崎県", chiho: "九州", full: "平戸市" },
+  "saikai": { pref: "長崎県", chiho: "九州", full: "西海市" },
+  "iki": { pref: "長崎県", chiho: "九州", full: "壱岐市" },
+  "matsuura": { pref: "長崎県", chiho: "九州", full: "松浦市" },
+  "kirishima": { pref: "鹿児島県", chiho: "九州", full: "霧島市" },
+  "kanoya": { pref: "鹿児島県", chiho: "九州", full: "鹿屋市" },
+  "aira": { pref: "鹿児島県", chiho: "九州", full: "姶良市" },
+  "ibusuki": { pref: "鹿児島県", chiho: "九州", full: "指宿市" },
+  "minamikyushu": { pref: "鹿児島県", chiho: "九州", full: "南九州市" },
+  "minamisatsuma": { pref: "鹿児島県", chiho: "九州", full: "南さつま市" },
+  "shibushi": { pref: "鹿児島県", chiho: "九州", full: "志布志市" },
+  "ichikikushikino": { pref: "鹿児島県", chiho: "九州", full: "いちき串木野市" },
+  "isa": { pref: "鹿児島県", chiho: "九州", full: "伊佐市" },
+  "makurazaki": { pref: "鹿児島県", chiho: "九州", full: "枕崎市" },
+  "akune": { pref: "鹿児島県", chiho: "九州", full: "阿久根市" },
+  // ── 沖縄地方 (12) ──
+  "uruma": { pref: "沖縄県", chiho: "沖縄", full: "うるま市" },
+  "urasoe": { pref: "沖縄県", chiho: "沖縄", full: "浦添市" },
+  "ginowan": { pref: "沖縄県", chiho: "沖縄", full: "宜野湾市" },
+  "tomigusuku": { pref: "沖縄県", chiho: "沖縄", full: "豊見城市" },
+  "nago": { pref: "沖縄県", chiho: "沖縄", full: "名護市" },
+  "itoman": { pref: "沖縄県", chiho: "沖縄", full: "糸満市" },
+  "nanjo": { pref: "沖縄県", chiho: "沖縄", full: "南城市" },
+  "yomitan": { pref: "沖縄県", chiho: "沖縄", full: "読谷村" },
+  "nishihara": { pref: "沖縄県", chiho: "沖縄", full: "西原町" },
+  "yaese": { pref: "沖縄県", chiho: "沖縄", full: "八重瀬町" },
+  "chatan": { pref: "沖縄県", chiho: "沖縄", full: "北谷町" },
+  "nakagusuku": { pref: "沖縄県", chiho: "沖縄", full: "中城村" },
 };
 
 /** Die Länder, die „Japan“ hier bedeutet. Eine Menge und nicht ein Vergleich, damit der
@@ -895,5 +1060,32 @@ export function praefekturLohnt(ja: string, pref: string): boolean {
  *  Art („九州地方の北九州“), darum prüft die Funktion BEIDE Richtungen — der Name kann im
  *  Landesteilnamen stecken oder ihn enthalten. */
 export function landesteilLohnt(ja: string, chiho: string): boolean {
-  return !chiho.startsWith(ja) && !ja.startsWith(chiho);
+  // ENTHÄLT, nicht nur Präfix — und zwar in beide Richtungen, aus demselben Grund wie bei
+  // `praefekturLohnt`. Die beiden Präfixprüfungen fangen 沖縄市 im Landesteil 沖縄 und 九州 im
+  // Namen 九州… , aber nicht den Landesteil MITTEN im Namen. Gemessen über alle 799 Orte sind das
+  // genau zwei, und beide lasen sich doppelt:
+  //
+  //     「九州地方の北九州の大気汚染を…」     六 Zeichen, 九州 zweimal
+  //     「九州地方の南九州について、…」
+  //
+  // Gefunden hat es die Gegenlesung an 北九州, und das Gegenbeispiel machte den Mechanismus
+  // sichtbar: bei 沖縄市 hatte die Unterdrückung gefeuert, weil Landesteil und Präfektur dort
+  // zufällig dieselben Zeichen tragen. Bei 北九州 ist die Präfektur 福岡県, also griff nichts.
+  return !chiho.startsWith(ja) && !ja.includes(chiho);
 }
+
+/**
+ * Anzeigenamen, die ZWEI VERSCHIEDENE Städte tragen — dort muss der Absatz die Lage nennen.
+ *
+ * Gemessen über alle 799 Orte gibt es vier doppelt belegte Anzeigenamen, aber nur EINER davon
+ * benennt zwei verschiedene Orte: 港区 (zwei Slugs für denselben Tokioter Bezirk), 大和 und
+ * ひたちなか市 (je zwei Slugs für dieselbe Stadt) sind Dubletten DESSELBEN Ortes, und dort ist
+ * derselbe Text richtig. 府中市 dagegen steht in 東京都 (263.000) und in 広島県 (36.754).
+ *
+ * Die Gegenlesung hat gezeigt, was daraus folgt: beide Seiten hatten dieselbe Vorlage gezogen,
+ * und die nennt keine Präfektur — der erste Satz der beiden Absätze war ZEICHENGLEICH. Das ist
+ * nicht nur ein Dublettensignal, es nimmt dem Leser den einzigen Satz, der ihm sagen könnte, wo
+ * er ist. Für diese Namen wird die Vorlagenwahl darum auf die Varianten eingeschränkt, die
+ * `{prefIn}`, `{prefKlammer}` oder `{chihoIn}` tragen; jede Ansicht hat mindestens eine solche.
+ */
+export const GETEILTER_NAME: ReadonlySet<string> = new Set(["府中市"]);

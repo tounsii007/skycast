@@ -48,10 +48,12 @@ function anzeigeNameJa(slug: string): string {
 describe("JA_CITY_NAMES — die Tabelle selbst", () => {
   it("ist nicht leer und waechst nur absichtlich", () => {
     // Eine Ratsche, keine Gleichheit: die Zahl darf steigen, und ein EINBRUCH ist ein Befund.
-    // 163 Zeilen waren der Stand vom 06.10.2026, 384 nach Charge 1 (北海道, 東北, 関東) und 605
-    // nach Charge 2 (中部, 近畿). Drei Namen stehen ABSICHTLICH nicht hier: Ōta und Saitama
-    // tragen ihren japanischen Namen in place-major-exonyms, Chita und Takeo in CC_EXONYMS.
-    expect(Object.keys(JA_CITY_NAMES).length).toBeGreaterThanOrEqual(605);
+    // 163 Zeilen waren der Stand vom 06.10.2026, 384 nach Charge 1 (北海道, 東北, 関東), 605 nach
+    // Charge 2 (中部, 近畿) und 763 nach Charge 3 (中国, 四国, 九州, 沖縄) — damit sind ALLE
+    // japanischen Gemeindesitze der Sitemap belegt. Vier Namen stehen ABSICHTLICH nicht hier: Ōta
+    // und Saitama tragen ihren japanischen Namen in place-major-exonyms, Chita und Takeo in
+    // CC_EXONYMS, weil dort eine aeltere Zeile die Schreibweise schon beansprucht.
+    expect(Object.keys(JA_CITY_NAMES).length).toBeGreaterThanOrEqual(763);
   });
 
   it("jeder Wert ist in japanischer Schrift geschrieben", () => {
@@ -138,6 +140,20 @@ describe("JA_CITY_NAMES — die Tabelle selbst", () => {
       // 野々市 ist der vollstaendige Stamm (野々市市 waere die Doppelung) und 十日町 die
       // etablierte Kurzform.
       "栃木市", "沖縄市", "山梨市", "村上市", "大町市",
+      // AUS CHARGE 3: 萩 ist der Buschklee (萩の花, 山萩). Das erste Tor hatte in Charge 1 meine
+      // Begruendung bestritten, 萩 duerfe kurz bleiben, weil die Autovervollstaendigung sauber sei
+      // — es hatte recht, die Sonde misst was getippt wird und nicht was im Fliesstext lesbar ist.
+      //
+      // 府中市 behalten BEIDE Staedte ihr 市, und zwar wegen einer DRITTEN Gemeinde. In 広島県
+      // liegen 府中市 (36.754) und 府中町 (51.096) — das 町 ist das groessere und oertlich
+      // bekanntere, die Stadt liegt gut 50 km weiter oestlich. Ein Leser aus 府中町, der
+      // 「府中（広島県）」 sieht, hat keinen Anlass zu zweifeln und bekommt die Werte eines Ortes
+      // eine Stunde entfernt; dass 府中町 keine eigene Seite hat (sein Slug ist von Tokios
+      // 府中市 belegt), mildert das nicht, sondern verschaerft es — es gibt keine Seite, auf der
+      // er richtig landen koennte. Das 市 schliesst das 町 ausdruecklich aus. Tokio traegt es aus
+      // Symmetrie mit: beide Staedte schreiben sich selbst so, und bare 府中 zeigt national
+      // ohnehin auf Tokio, was die kleinere Seite benachteiligt.
+      "萩市", "府中市",
     ]);
 
     // UND EINE REGEL, DIE KEINE LISTE IST: REINES KANA TRÄGT SEINE GEMEINDEFORM MIT.
@@ -185,6 +201,8 @@ describe("JA_CITY_NAMES — die Tabelle selbst", () => {
       ["浜松市浜北区", "hamakita"], ["京都市上京区", "kamigyo-ku"],
       ["西東京市", "nishi-tokyo-shi"], ["栃木市", "tochigi"], ["沖縄市", "okinawa"],
       ["山梨市", "yamanashi"], ["村上市", "murakami"], ["大町市", "omachi"],
+      ["萩市", "hagi"], ["廿日市", "hatsukaichi"],
+      ["府中市", "fuchu"], ["府中市", "fuchucho"],
     ];
     const werte = new Set(Object.values(JA_CITY_NAMES));
     const tot = AUSNAHME_SLUG

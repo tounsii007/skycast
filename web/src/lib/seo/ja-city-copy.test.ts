@@ -426,6 +426,72 @@ describe("jaCityCopy — was in jedem Absatz stehen muss", () => {
     expect(ohne.map((a) => `${a.slug}/${a.view}: ${a.text.split("。")[0]}`)).toEqual([]);
   });
 
+  it("kein Absatz nennt den Landesteil ZWEIMAL", () => {
+    // 「九州地方の北九州の大気汚染を…」 — sechs Zeichen, 九州 zweimal. Dieselbe Bauart wie
+    // 「沖縄地方の沖縄」, nur eine Stufe spaeter gefunden: `landesteilLohnt` prueft Praefixe in
+    // beide Richtungen, und der Landesteil MITTEN im Namen lief durch. Gemessen betrifft es
+    // genau 北九州 (福岡県) und 南九州 (鹿児島県) — bei 沖縄市 hatte die Unterdrueckung gefeuert,
+    // weil Landesteil und Praefektur dort zufaellig dieselben Zeichen tragen.
+    // Geprueft werden NUR die Orte, deren Name den Landesteil enthaelt. 「東北地方の仙台」 ist
+    // keine Tautologie, sondern die normale Form — die erste Fassung dieses Tests pruefte jedes
+    // Rendering und meldete 2.290 Absaetze, also genau nicht den Mangel.
+    const doppelt: string[] = [];
+    for (const [slug, f] of Object.entries(JA_STAEDTE)) {
+      const name = anzeigeName(slug);
+      if (!name.includes(f.chiho)) continue;
+      for (const view of VIEWS) {
+        const t = jaCityCopy(view, "ja", { countryCode: "JP", slug, name });
+        if (t && t.includes(`${f.chiho}地方の`)) doppelt.push(`${slug}/${view}: ${name}`);
+      }
+    }
+    expect(doppelt, `Landesteil zweimal: ${JSON.stringify(doppelt.slice(0, 8))}`).toEqual([]);
+    // Und die Gegenprobe, dass die Regel ueberhaupt etwas tut: die beiden Namen MUESSEN ihren
+    // Landesteil enthalten, sonst prueft der Test eine Bedingung, die nie eintritt.
+    for (const slug of ["kitakyushu", "minamikyushu"]) {
+      const f = JA_STAEDTE[slug];
+      if (!f) continue;
+      expect(anzeigeName(slug), slug).toContain(f.chiho);
+    }
+  });
+
+  it("ein Name, den ZWEI Staedte tragen, bekommt nie denselben Absatz", () => {
+    // Die Gegenlesung hat es gefunden: 府中市 steht in 東京都 und in 広島県, beide Seiten hatten
+    // dieselbe Vorlage gezogen, und die nennt keine Praefektur — der erste Satz war ZEICHENGLEICH.
+    // Das nimmt dem Leser den einzigen Satz, der ihm sagt, wo er ist.
+    //
+    // Geprueft wird die Eigenschaft und nicht der Einzelfall: fuer JEDEN Anzeigenamen, den mehr
+    // als ein Slug traegt, duerfen zwei Orte nicht denselben Absatz bekommen, sobald sie in
+    // VERSCHIEDENEN Praefekturen liegen. Dubletten DESSELBEN Ortes (港区, 大和, ひたちなか市 haben
+    // je zwei Slugs fuer eine Stadt) sind davon ausgenommen — dort ist derselbe Text richtig.
+    const nachName = new Map<string, string[]>();
+    for (const slug of Object.keys(JA_STAEDTE)) {
+      const n = anzeigeName(slug);
+      nachName.set(n, [...(nachName.get(n) ?? []), slug]);
+    }
+    const gleich: string[] = [];
+    for (const [name, slugs] of nachName) {
+      if (slugs.length < 2) continue;
+      for (let i = 0; i < slugs.length; i++) {
+        for (let j = i + 1; j < slugs.length; j++) {
+          const a = slugs[i]!;
+          const b = slugs[j]!;
+          if (JA_STAEDTE[a]!.pref === JA_STAEDTE[b]!.pref) continue;
+          for (const view of VIEWS) {
+            const ta = jaCityCopy(view, "ja", { countryCode: "JP", slug: a, name });
+            const tb = jaCityCopy(view, "ja", { countryCode: "JP", slug: b, name });
+            if (ta && ta === tb) gleich.push(`${name} ${a}~${b}/${view}`);
+          }
+        }
+      }
+    }
+    expect(gleich, `zeichengleicher Absatz: ${JSON.stringify(gleich.slice(0, 8))}`).toEqual([]);
+    // Gegenprobe: es MUSS mindestens einen solchen Namen geben, sonst prueft der Test nichts.
+    const geteilt = [...nachName.entries()].filter(([, s]) => s.length > 1
+      && new Set(s.map((x) => JA_STAEDTE[x]!.pref)).size > 1);
+    expect(geteilt.length, "kein Name in zwei Praefekturen — steht die Regel noch?")
+      .toBeGreaterThanOrEqual(1);
+  });
+
   it("keine Vorlage gibt der TABELLE eine Laenge", () => {
     // Ein Zeitfenster darf ein PLAZO sein, aber keine Produktbezeichnung der Tabelle. Der
     // Unterschied ist nachzaehlbar: das Raster rendert sechzehn Zeilen (`forecast_days=16`,

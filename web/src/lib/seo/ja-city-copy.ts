@@ -79,6 +79,7 @@ import {
   jaStadtFakten,
   praefekturLohnt,
   landesteilLohnt,
+  GETEILTER_NAME,
   type JaStadtFakten,
   type JaStadtRef,
 } from "./ja-city-facts";
@@ -434,12 +435,37 @@ export function jaCityCopy(view: JaCityView, lang: string, place: JaStadtRef): s
   if (!f) return undefined;
   const pool = JA_VORLAGEN[view];
   if (!pool) return undefined;
-  const vorlage = pool[mische(place.slug!.toLowerCase(), view) % pool.length];
-  // Der Name kommt LOKALISIERT in den Absatz und nie roh. Der Ortsspeicher führt die
-  // kanonische, LATEINISCHE Schreibweise („Himeji“), und ungefiltert stünde mitten im
-  // japanischen Satz 「Himejiの大気汚染は」 — also genau der Mangel, den diese Kampagne behebt.
-  return fuellen(vorlage, localizedCity(place.name, "ja", place.countryCode), f);
+  // Der Name kommt lokalisiert herein, und ob er GETEILT ist, entscheidet, aus welchem Teil des
+  // Pools gezogen wird: trägt ihn eine zweite Stadt, muss der Absatz die Lage nennen, sonst
+  // steht auf zwei Seiten derselbe erste Satz (siehe GETEILTER_NAME in ja-city-facts).
+  const name = localizedCity(place.name, "ja", place.countryCode);
+  const auswahl = GETEILTER_NAME.has(name) ? MIT_ORTSANGABE[view] : pool;
+  const vorlage = auswahl[mische(place.slug!.toLowerCase(), view) % auswahl.length]!;
+  // Der Name geht LOKALISIERT in den Absatz und nie roh. Der Ortsspeicher führt die kanonische,
+  // LATEINISCHE Schreibweise („Himeji“), und ungefiltert stünde mitten im japanischen Satz
+  // 「Himejiの大気汚染は」 — also genau der Mangel, den diese Kampagne behebt.
+  return fuellen(vorlage, name, f);
 }
+
+/**
+ * Je Ansicht die Vorlagen, die die LAGE nennen — über `{prefIn}`, `{prefKlammer}` oder
+ * `{chihoIn}`. Gebraucht nur für die Namen in `GETEILTER_NAME`.
+ *
+ * Gemessen am 07.10.2026 hat jede der 18 Ansichten mindestens eine solche Vorlage (siebzehn
+ * haben zwei von drei, `soaring` eine) — der eingeschränkte Pool ist also nie leer. Die Prüfung
+ * steht trotzdem hier und nicht nur im Kommentar: eine künftige Umformulierung, die die letzte
+ * Ortsangabe einer Ansicht entfernt, würde sonst einen leeren Pool erzeugen und `undefined`
+ * liefern, also den Absatz still verschwinden lassen.
+ */
+const MIT_ORTSANGABE: Readonly<Record<JaCityView, readonly string[]>> = (() => {
+  const aus = {} as Record<JaCityView, readonly string[]>;
+  for (const view of Object.keys(JA_VORLAGEN) as JaCityView[]) {
+    const pool = JA_VORLAGEN[view];
+    const mit = pool.filter((v) => /\{(?:prefIn|prefKlammer|chihoIn)\}/u.test(v));
+    aus[view] = mit.length ? mit : pool;
+  }
+  return aus;
+})();
 
 /**
  * Umsetzung der Ansichtsnamen, die `city-vertical-context` benutzt, in die hiesigen.
