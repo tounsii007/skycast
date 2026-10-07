@@ -347,6 +347,27 @@ describe("el-city-facts: die Tabelle", () => {
     expect(schlimm, `plaisio und Klimatext nennen denselben Eigennamen: ${JSON.stringify(schlimm)}`).toEqual([]);
   });
 
+  it("laesst keinen Klimanamen den NOMOS eines seiner eigenen Orte nennen", () => {
+    // Gefunden beim Lesen der Charge 3, und es war ein NEUER Fehler meiner eigenen Hand: der
+    // Typ `saronikos` hiess «ημίξηρο νησιωτικό κλίμα του Σαρωνικού, στη σκιά ΤΗΣ ΑΤΤΙΚΗΣ και της
+    // Πελοποννήσου», und alle vier argosaronischen Orte liegen im νομό ΑΤΤΙΚΗΣ. Jeder Satz sagte
+    // damit «ακολουθεί το κλίμα του νομού Αττικής, …, στη σκιά της Αττικής» — zweimal dasselbe
+    // Wort, und zwar in derselben Periode.
+    //
+    // Der Waechter darueber prueft das `plaisio` gegen den Klimatext und hat das nicht gesehen,
+    // weil der Nomos aus einem DRITTEN Feld kommt. Diese Zusage schliesst die Luecke: ein
+    // Klimaname darf den Nomos keines Ortes nennen, der ihn traegt. Gemessen war `saronikos` der
+    // einzige Fall — die vierzehn anderen Typen nennen Gebirge, Meere und Landschaften, und
+    // keines davon ist ein Nomosname.
+    const schlimm: string[] = [];
+    for (const [key, f] of Object.entries(EL_POLEIS)) {
+      for (const [lbl, s] of [["onoma", KLIMA_ONOMA[f.klima]], ["epitheto", KLIMA_EPITHETO[f.klima]]] as const) {
+        if (s && eigennamen(s).includes(f.nomos)) schlimm.push(`${key}: ${f.klima}/${lbl} nennt «${f.nomos}»`);
+      }
+    }
+    expect(schlimm, `Klimaname nennt den Nomos seines Orts: ${JSON.stringify(schlimm)}`).toEqual([]);
+  });
+
   it("nennt den Nomos im `plaisio` nur dort, wo das Wort einen ANDEREN Ort bezeichnet", () => {
     // Die Regel ist NICHT «das plaisio darf den Nomos nicht nennen». Gemessen am 07.10.2026 taten
     // das 41 Zeilen, und in 24 davon bezeichnet das Wort nicht den Nomos, sondern die STADT, die
@@ -1012,6 +1033,9 @@ describe("el-city-copy: erreicht die Tabelle echte Orte?", () => {
       "gr/laganas", "gr/monemvasia", "gr/gytheio", "gr/pylos", "gr/methoni", "gr/koroni",
       "gr/ermioni", "gr/porto-cheli", "gr/delfoi", "gr/galaxidi", "gr/itea",
       "gr/arachova", "gr/metsovo", "gr/karpenisi",
+      // Charge 3
+      "gr/skiathos", "gr/skopelos", "gr/alonnisos", "gr/thasos", "gr/agios-kirykos",
+      "gr/aigina", "gr/poros", "gr/ydra", "gr/spetses",
     ]);
     const fremd = KLEIDIA.filter((k) => !SLUGS.has(`gr/${gymnoSlug(k)}`) && !AUSSERHALB_DES_AUSZUGS.has(k));
     expect(fremd, `nicht im Auszug und nicht benannt: ${JSON.stringify(fremd)}`).toEqual([]);
@@ -1146,6 +1170,6 @@ describe("el-city-copy: erreicht die Tabelle echte Orte?", () => {
   });
 
   it("haelt die Ratsche: die Abdeckung darf nur wachsen", () => {
-    expect(KLEIDIA.length).toBeGreaterThanOrEqual(244);
+    expect(KLEIDIA.length).toBeGreaterThanOrEqual(253);
   });
 });

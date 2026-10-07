@@ -139,6 +139,11 @@ describe("griechische Exonyme: der Umfang", () => {
       "Ermióni", "Ermioni", "Pórto Chéli", "Porto Cheli",
       "Delfoí", "Delfoi", "Delphi", "Galaxídi", "Galaxidi", "Itéa", "Itea",
       "Aráchova", "Arachova", "Métsovo", "Metsovo", "Karpenísi", "Karpenisi",
+      // Charge 3 — Nordaegaeis, Sporaden und Argosaronikos
+      "Skiáthos", "Skiathos", "Skópelos", "Skopelos", "Alónnisos", "Alonnisos",
+      "Thásos", "Thasos", "Liménas", "Limenas", "Ágios Kírykos", "Agios Kirykos",
+      "Aígina", "Aigina", "Aegina", "Póros", "Poros", "Ýdra", "Ydra", "Hydra",
+      "Spétses", "Spetses",
     ]);
     const imSpeicher = new Set(GR_CITIES.map((c) => c.name));
     const fremd = Object.keys(GREEK_EXONYMS).filter((en) => !imSpeicher.has(en) && !AUSSERHALB_DES_AUSZUGS.has(en));
