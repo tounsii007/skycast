@@ -329,6 +329,28 @@ describe("the written prose", () => {
     expect(problems).toEqual([]);
   });
 
+  it("lets no `second` lean on the signature", () => {
+    // Twenty of the sixty templates print {Second} WITHOUT {Signature}. A `second` whose opening
+    // demonstrative points at something only the signature established therefore dangles on
+    // those twenty pages, and three did: Roseau's "that same spine" (the setting says
+    // "mountains", never "spine"), Brazzaville's "that dry season" and Libreville's "what causes
+    // that". `setting` precedes both clauses in all sixty templates, so leaning on THAT is safe
+    // — which is what this check measures: the head noun after the demonstrative has to appear
+    // in the setting.
+    const problems: string[] = [];
+    for (const key of CAPITAL_CITY_WRITTEN_KEYS) {
+      const f = capitalCityFacts(key)!;
+      const sec = f.second ?? "";
+      const m = sec.match(/^(that|those|this|these|the same)\s+(?:same\s+)?([a-z]+)/);
+      if (!m) continue;
+      const noun = m[2];
+      const stem = noun.replace(/(ies|es|s)$/, "");
+      const setting = (f.setting ?? "").toLowerCase();
+      if (!setting.includes(stem)) problems.push(`${key}: "${m[0]}…" but the setting never mentions "${stem}"`);
+    }
+    expect(problems).toEqual([]);
+  });
+
   it("gives no two cities the same opening", () => {
     // Over a pool this size a repeated `setting` is what turns a quality tier into a doorway
     // pattern — the same rule city-desc-overrides enforces on its own English.
