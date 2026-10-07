@@ -772,7 +772,7 @@ export function capitalCityFaq(
       : `the highest average daily maximum of the year`;
     out.push({
       q: `What is the hottest month in ${name}?`,
-      a: `${f.hottest} — on the nearest station's long-run normals ${pair(f.hottest) ? "those two months share" : "that month carries"} ${what} in ${cityWithCountry(name, country)}.${f.setting ? ` The city lies ${f.setting}.` : ""}`,
+      a: `${f.hottest} — on the long-run monthly averages for the nearest station, ${pair(f.hottest) ? "those two months share" : "that month carries"} ${what} in ${cityWithCountry(name, country)}.${f.setting ? ` The city lies ${f.setting}.` : ""}`,
     });
   }
   if (f.coldest) {
@@ -784,7 +784,12 @@ export function capitalCityFaq(
       // The GEOGRAPHY rather than a weather clause, because no clause in this table knows which
       // question it is standing under: in the US corpus the coldest-month answer for Phoenix
       // ended on the summer monsoon. The setting fits whichever month is being asked about.
-      a: `${f.coldest} — on the same normals ${pair(f.coldest) ? "those two months have" : "that month has"} ${what} in ${cityWithCountry(name, country)}.${f.setting ? ` The city lies ${f.setting}.` : ""}`,
+      // "the same" ONLY where the hottest answer stood before it. Maputo, Suva, Addis Ababa,
+      // Pretoria and Sao Paulo have a coldest month and no hottest one — the tolerance band
+      // refuses the warm end — so on their pages this is the FIRST answer and a back-reference
+      // would point at nothing. us-city-copy never meets the case because it demands both
+      // months or neither; this layer deliberately does not.
+      a: `${f.coldest} — on ${f.hottest ? "the same averages" : "the long-run monthly averages for the nearest station"}, ${pair(f.coldest) ? "those two months have" : "that month has"} ${what} in ${cityWithCountry(name, country)}.${f.setting ? ` The city lies ${f.setting}.` : ""}`,
     });
   }
   if (f.wettest || f.driest) {

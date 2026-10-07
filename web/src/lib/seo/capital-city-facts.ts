@@ -392,6 +392,18 @@ const FACTS: Record<string, CapitalCityFacts> = {
   "mx/mexico-city": { cc: "MX", setting: "in a high basin above two thousand metres, ringed by volcanoes", signature: "the altitude cancels the latitude: the days stay spring-like the year round and the nights are cool even in the warm season", second: "the rain is gathered into the summer half of the year and falls mostly in the late afternoon", wettest: "July and August" },
   // no station with usable normals or series inside the rule, 56 m
   "my/kuala-lumpur": { cc: "MY", setting: "at the confluence of two rivers in a valley with the Titiwangsa range to the east", signature: "the temperature barely moves across the year while the rain does the work, and the convergence of the two monsoons gives two wetter peaks rather than one", second: "the range to the east and the hills around the valley trigger the late-afternoon storms that are the normal shape of a day here" },
+  // Maputo / Mavalane (5.7 km), monthly 1991-2020, 70 m — the normals carry precipitation and
+  // no temperature at all, so the months come off the series; the nearest station WITH DATA
+  // decides, which is why Xai Xai at 146 km on another stretch of coast is not used.
+  // SLUG DERIVED, NOT LIVE-VERIFIED: weathervio.com was unreachable from here on 07.10.2026
+  // (curl and Chrome both), so the usual check against the live canonical could not run. The
+  // derivation: Mozambique IS in the place dataset (world-cities names MZ in its per-country
+  // coverage), Maputo is PPLC with 1,254,837 against a 20,000 indexable floor, and the second
+  // Mozambican place called Maputo has population 0 — noindex, and below the 2,000 threshold
+  // of ambiguous-slugs, which carries 96 country codes and no MZ row at all. Worth confirming
+  // against the sitemap when the site answers again: an invented slug on a name collision is a
+  // mistake this corpus has made fourteen times, and only the sitemap has ever caught it.
+  "mz/maputo": { cc: "MZ", setting: "on the north shore of Maputo Bay, where three rivers empty into it at the southern end of the Mozambican coast", signature: "the city stands far enough south for the year to have a real winter, and it is markedly drier than the Mozambican coast further north", second: "the tropical cyclones that cross the Channel usually come ashore well to the north, so the heavy rain here belongs to the summer monsoon flow rather than to storms", coldest: "June and July", wettest: "January", stat: "mean" },
   // Windhoek (1.9 km), normals 1991-2020, 1656 m
   "na/windhoek": { cc: "NA", setting: "in a basin on the central plateau of Namibia at around sixteen hundred and fifty metres", signature: "the plateau stands between the Namib desert on one side and the Kalahari on the other, and both are dry enough to leave the air thin of moisture all year", second: "the rain comes in the southern summer as scattered thunderstorms, and whether a year is wet or dry depends on how far south the tropical rain belt reaches", hottest: "December", coldest: "June and July", wettest: "January and February", stat: "extremes" },
   // Noumea Nlle-Caledonie (0.8 km), monthly 1991-2020, 26 m

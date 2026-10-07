@@ -714,6 +714,42 @@ describe("the FAQ", () => {
     expect(bad).toEqual([]);
   });
 
+  it("lets no answer refer back to one that was not printed", () => {
+    // The coldest answer said "on the same normals", which assumes the hottest answer came
+    // first. Five places have a coldest month and no hottest one — the tolerance band refuses
+    // the warm end at Maputo, Suva, Addis Ababa, Pretoria and Sao Paulo — so on their pages
+    // that was the FIRST answer and "the same" pointed at nothing. Seen by reading Maputo's
+    // rendered FAQ, not by a guard.
+    const bad: string[] = [];
+    for (const key of CAPITAL_CITY_KEYS) {
+      const f = capitalCityFacts(key)!;
+      const faq = capitalCityFaq("en", placeOf(key));
+      const first = faq[0];
+      // The PHRASE the defect used, not "the same" anywhere: a prose clause may legitimately say
+      // "the same half of the year that brings most of the rain" (Avarua) or "the same month"
+      // (the best-time answer), and the first version of this check flagged six of those.
+      if (first && /on the same averages/.test(first.a)) {
+        bad.push(`${key}: first answer leans on an earlier one — ${first.a.slice(0, 70)}`);
+      }
+      // And where there IS no hottest month, no answer may lean on one.
+      if (!f.hottest) {
+        for (const x of faq) if (/the same averages/.test(x.a)) bad.push(`${key}: "the same averages" without a hottest answer`);
+      }
+    }
+    expect(bad.slice(0, 6)).toEqual([]);
+  });
+
+  it("calls the source by a name that is true on every path", () => {
+    // "normals" is the name of a PUBLISHED product, and 34 of these rows read their months off
+    // the monthly series because the normals carry no temperature at all. Saying "normals"
+    // there names the wrong source — "long-run monthly averages" is true whichever path ran.
+    for (const key of CAPITAL_CITY_KEYS) {
+      for (const x of capitalCityFaq("en", placeOf(key))) {
+        expect(x.a, `${key}: ${x.a.slice(0, 60)}`).not.toMatch(/\bnormals\b/);
+      }
+    }
+  });
+
   it("words the month after the statistic it was read off", () => {
     // `stat: "mean"` means the average monthly temperature, not the average daily maximum.
     // Swapping the two would turn an honest reading into a false precise claim.
