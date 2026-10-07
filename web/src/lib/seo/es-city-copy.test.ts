@@ -167,6 +167,10 @@ describe("es-city-facts: die Tabelle", () => {
       // Seite bestaetigt es am 08.10.2026 zweifach — H1 „El tiempo en Amposta (Cataluña)" und
       // JSON-LD 40,710 N / 0,579 E, also der Deltascheitel und nicht Madrid.
       ["amposta", "Catalonia — die Gemeinde am Scheitel des Ebrodeltas, der Zwilling liegt in Madrid"],
+      // Den blossen Slug haelt die Gemeinde im Golf von Vera: AMBIGUOUS_TWINS markiert
+      // "andalusia" mit `true`, der valencianische Zwilling nicht. Die Seite sagt es am
+      // 08.10.2026 im H1 — „El tiempo en Vera (Andalucía)".
+      ["vera", "Andalusia — die Gemeinde im Golf von Vera, der Zwilling ist valencianisch"],
     ]);
     const gen = readFileSync(join(__dirname, "..", "..", "generated", "ambiguous-slugs.ts"), "utf8");
     const bis = gen.indexOf("export const SAME_REGION_SLUGS");
