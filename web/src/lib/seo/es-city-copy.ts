@@ -340,12 +340,12 @@ const PLANTILLAS: Record<EsCityView, Plantillas> = {
   // ── VIENTO ────────────────────────────────────────────────────────────────────────────────
   wind: {
     base: [
-      "El viento en {nombre}, {entorno}, cuenta más por sus rachas que por su media: una media moderada con rachas fuertes es la que tira mobiliario y cancela vuelos. Bajo un {clima}, {mecanica}. Hay también un detalle del sitio: {propio}.",
+      "El viento en {nombre}, {entorno}, cuenta más por sus rachas que por su media. Bajo un {clima}, {mecanica}. Y un detalle del sitio: {propio}.",
       "En {nombre} ({prov}), {entorno}, la dirección del viento adelanta el tiempo que viene casi tanto como la presión. Y en concreto: {propio}.",
       "El relieve de alrededor de {nombre}, {entorno}, canaliza el viento y le da direcciones preferentes que no son las del mapa general, y el {clima} {ambito} hace el resto. Y algo propio de aquí: {propio}.",
     ],
     viento: [
-      "Aquí el viento tiene nombre propio — {viento} — y en {nombre}, {entorno}, es él quien manda: cuando sopla, la dirección, las rachas y la sensación térmica dejan de parecerse a la media del mes, y cuando cesa, el aire se queda quieto y cambia todo lo demás. A eso se suma un rasgo local: {propio}.",
+      "Aquí el viento tiene nombre propio — {viento} — y en {nombre}, {entorno}, es él quien manda: mientras sopla, la dirección y la sensación térmica dejan de parecerse a la media del mes. A eso se suma un rasgo local: {propio}.",
     ],
   },
 

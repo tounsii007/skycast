@@ -152,23 +152,40 @@ describe("es-city-facts: die Tabelle", () => {
       // Slug  →  wer den blossen Slug haelt, und ob unsere Zeile DEN beschreibt
       ["ibiza", "Balearic Islands — und Eivissa IST balearisch, der Zwilling liegt in Madrid"],
       ["san-fernando", "Andalusia — die Insel in der Bucht von Cádiz, der Zwilling ist kanarisch"],
+      // Mehrdeutig INNERHALB des Baskenlands (SAME_REGION_SLUGS). Den blossen Slug haelt die
+      // Gipuzkoer Gemeinde: die ausgelieferte Seite nennt am 07.10.2026 Donostia und Irun als
+      // Nachbarorte, also nicht den gleichnamigen bizkainischen Weiler.
+      ["errenteria", "Basque Country — die Gemeinde zwischen Donostia und Irun"],
     ]);
     const gen = readFileSync(join(__dirname, "..", "..", "generated", "ambiguous-slugs.ts"), "utf8");
     const bis = gen.indexOf("export const SAME_REGION_SLUGS");
     const mehrdeutig = new Set(
       [...gen.slice(0, bis).matchAll(/"ES\/([a-z0-9-]+)"/g)].map((m) => m[1]),
     );
-    const betroffen = SCHLUESSEL.map((k) => k.slice(3)).filter((s) => mehrdeutig.has(s)).sort();
-    expect(betroffen).toEqual([...GEPRUEFT.keys()].sort());
-
-    // Und dasselbe fuer die PORTRAITS: dort sass der Fehler, nicht in dieser Tabelle.
+    // ZWEI Korpora, EINE Liste: die Faktentabelle hier und die Portraits in city-desc-overrides.
+    // Gepruefte Ausnahmen muessen nicht in BEIDEN stehen — `errenteria` hat eine Tabellenzeile und
+    // kein Portrait. Darum je Korpus eine TEILMENGEN-Pruefung statt einer Gleichheit, sonst
+    // scheitert der Waechter an seiner eigenen Buchhaltung statt an einem Befund.
     const ordner = join(__dirname, "city-desc-overrides");
     const portraits = new Set<string>();
     for (const f of readdirSync(ordner).filter((f) => f.endsWith(".ts")))
       for (const m of readFileSync(join(ordner, f), "utf8").matchAll(/^ {2}"es\/([a-z0-9-]+)":/gm))
         portraits.add(m[1]);
-    const portraitsMehrdeutig = [...portraits].filter((s) => mehrdeutig.has(s)).sort();
-    expect(portraitsMehrdeutig).toEqual([...GEPRUEFT.keys()].sort());
+
+    const korpora: ReadonlyArray<readonly [string, readonly string[]]> = [
+      ["es-city-facts", SCHLUESSEL.map((k) => k.slice(3))],
+      ["city-desc-overrides", [...portraits]],
+    ];
+    const ungeprueft: string[] = [];
+    const irgendwo = new Set<string>();
+    for (const [name, slugs] of korpora)
+      for (const s of slugs.filter((s) => mehrdeutig.has(s)).sort()) {
+        irgendwo.add(s);
+        if (!GEPRUEFT.has(s)) ungeprueft.push(`${name}: ${s}`);
+      }
+    expect(ungeprueft).toEqual([]);
+    // Und kein toter Eintrag in der Liste: eine Ausnahme ohne Zeile ist eine Behauptung ohne Gegenstand.
+    expect([...GEPRUEFT.keys()].filter((s) => !irgendwo.has(s)).sort()).toEqual([]);
   });
 
   it("kennt jede Provinz und jede Gemeinschaft, die sie nennt", () => {
