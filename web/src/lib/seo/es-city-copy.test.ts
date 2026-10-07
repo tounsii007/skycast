@@ -31,17 +31,15 @@ import {
 } from "./es-city-facts";
 import {
   ES_CITY_PLANTILLAS,
-  ES_CITY_TITULO,
   ES_CITY_VIEWS,
   ES_VISTA_TITULOS,
   esCityCopy,
-  esCityTitle,
   esPlantilla,
   esViewTitle,
   type EsCityView,
 } from "./es-city-copy";
 import { clampTitle, titleWidth, TITLE_BODY_BUDGET } from "./title-clamp";
-import { TRANSLATION_LANGS } from "./i18n-seo";
+import { TRANSLATION_LANGS, seoDict } from "./i18n-seo";
 import { FORECAST_VARIANTS, variantStrings } from "./forecast-variant";
 
 /** Alle 34 ausgelieferten Sprachen. `i18n-seo` führt die 33 übersetzten; Englisch ist die
@@ -90,7 +88,6 @@ describe("es-city-facts: das Tor", () => {
       const ort = { name, slug, countryCode: cc };
       expect(esMunicipioFichas(ort, "es"), `${name}/${cc} Fichas`).toBeUndefined();
       expect(esCityCopy("air", "es", ort), `${name}/${cc} Absatz`).toBeUndefined();
-      expect(esCityTitle(name, "es", ort), `${name}/${cc} Titel`).toBeUndefined();
       expect(esViewTitle("air", name, "es", ort), `${name}/${cc} Ansichtstitel`).toBeUndefined();
     }
   });
@@ -100,7 +97,6 @@ describe("es-city-facts: das Tor", () => {
     for (const lang of ALLE_SPRACHEN) {
       if (lang === "es") continue;
       expect(esCityCopy("air", lang, ort), `madrid/${lang}`).toBeUndefined();
-      expect(esCityTitle("Madrid", lang, ort), `madrid/${lang} Titel`).toBeUndefined();
     }
     expect(esCityCopy("air", "es", ort)).toBeTruthy();
   });
@@ -599,54 +595,55 @@ describe("es-city-copy: die Titel", () => {
     "Vigo",
   ];
 
-  it("gilt nur für Spanisch + Spanien", () => {
-    const madrid = ortAus("es/madrid");
-    expect(esCityTitle("Madrid", "es", madrid)).toBeTruthy();
-    for (const lang of ALLE_SPRACHEN) {
-      if (lang === "es") continue;
-      expect(esCityTitle("Madrid", lang, madrid)).toBeUndefined();
-    }
-    for (const [cc, name, slug] of KOLLISIONEN)
-      expect(esCityTitle(name, "es", { name, slug, countryCode: cc })).toBeUndefined();
-  });
-
-  it("trägt das gemessene Zeitfenster 14 días und nicht 16", () => {
-    expect(ES_CITY_TITULO).toContain("14 días");
-    expect(ES_CITY_TITULO).not.toContain("16 días");
-    // Und „El tiempo en" bleibt zusammenhängend am Anfang: das ist die mit Abstand häufigste
-    // Ortsanfrage (Wert 100 gegen 17 der nächsten).
-    expect(ES_CITY_TITULO.startsWith("El tiempo en {c}")).toBe(true);
-  });
-
-  it("bleibt für JEDEN Namen im Budget, behält den Ortsnamen und bricht nirgends mitten im Wort", () => {
-    // DIE ERSTE FASSUNG DIESES TESTS BEHAUPTETE ZU VIEL. Sie verlangte, dass ein Titel entweder
-    // „14 días" oder „hoy y mañana" behält — und „Las Palmas de Gran Canaria" behält weder das
-    // eine noch das andere, sondern endet bei „El tiempo en Las Palmas de Gran Canaria: hoy".
-    // Das ist aber keine Schwäche der Vorlage, sondern ARITHMETIK: das Budget ist 49 Einheiten
-    // (62 minus 13 für „ — Weathervio"), und der Name allein belegt 26. Bei einem Namen dieser
-    // Länge gibt es keinen Platz für mehr, und „El tiempo en <Ort>: hoy" ist genau die stärkste
-    // Anfrage plus die zweitstärkste.
+  it("die gemeinsame spanische Vorlage trägt das gemessene Fenster und ist kürzbar", () => {
+    // HIER, UND NICHT IN EINER GEGATETEN FUNKTION. Bis zum 07.10.2026 stand der Titel spanischer
+    // ORTE in `esCityTitle` (es+ES) und die gemeinsame Vorlage blieb unangetastet — womit die
+    // spanische Seite eines AUSLÄNDISCHEN Orts weiter den Fehler trug. Und der war doppelt:
     //
-    // Geprüft wird darum, was wirklich eine Zusicherung sein kann: das Budget, der Ortsname, und
-    // dass die Kürzung keinen hängenden Anschluss hinterlässt. Wie viele das Zeitfenster behalten,
-    // wird GEMESSEN und ausgegeben, nicht behauptet.
+    //   DAS FENSTER  „a 16 días" über einer Seite, die 14 Tage zeigt (der Kommentar in
+    //                CityWeather.tsx sagt es selbst), und `tiempo 14 dias` wiegt auf Google
+    //                Trends ES 59,8 gegen 0,1 für `tiempo 16 dias`.
+    //   DIE FORM     41 feste Zeichen bei 49 Budget und außer dem Doppelpunkt kein Trennzeichen.
+    //                Ausgeliefert stand am 07.10. wörtlich: „El tiempo en Santander: hoy, por
+    //                horas y — Weathervio". Ein hängendes „y", auf jeder Stadt über acht Zeichen.
+    //
+    // Beides ist in der gemeinsamen Vorlage behoben, und damit war die gegatete Funktion
+    // überflüssig: sie hätte dasselbe zurückgegeben.
+    const vorlage = seoDict("es").metaTitle("{c}");
+    expect(vorlage).toContain("14 días");
+    expect(vorlage).not.toContain("16 días");
+    // „El tiempo en" bleibt zusammenhängend am Anfang — die mit Abstand häufigste Ortsanfrage
+    // (`el tiempo madrid` 100 gegen 17 der nächsten).
+    expect(vorlage.startsWith("El tiempo en {c}")).toBe(true);
+    // Und sie trägt ein Trennzeichen, sonst ist sie nicht kürzbar.
+    expect(vorlage).toMatch(/ — /);
+  });
+
+  it("bleibt für JEDEN Namen im Budget, behält den Ortsnamen und endet nie hängend", () => {
+    // Zugesichert wird nur, was eine Zusicherung sein kann: Budget, Ortsname, kein hängender
+    // Anschluss. WIE VIELE das Zeitfenster behalten, wird gemessen und ausgegeben — bei einem
+    // Namen von 26 Zeichen ist dafür einfach kein Platz, und das ist Arithmetik, kein Mangel.
+    //
+    // Und die Zahl, die dieser Test ausgibt, ist SCHIEF, weil LANGE_NAMEN absichtlich die
+    // längsten sind. Über alle 145 Orte der Tabelle mit bekanntem Anzeigenamen gemessen
+    // (07.10.2026): 110 behalten den vollen Titel samt „14 días" (75 %), 26 behalten
+    // „hoy y mañana" (17 %), 9 nur „: hoy" (6 %) — und keiner fällt darunter. Die längsten, die
+    // das Fenster noch halten, liegen genau auf 49: „El tiempo en Dos Hermanas: hoy y mañana —
+    // 14 días".
     const bericht: string[] = [];
     let mitFenster = 0;
     for (const name of LANGE_NAMEN) {
-      const roh = esCityTitle(name, "es", { name, slug: slugify(name), countryCode: "ES" })!;
-      const geklemmt = clampTitle(roh, TITLE_BODY_BUDGET, name);
+      const geklemmt = clampTitle(seoDict("es").metaTitle(name), TITLE_BODY_BUDGET, name);
       expect(titleWidth(geklemmt), `${name}: ${geklemmt}`).toBeLessThanOrEqual(TITLE_BODY_BUDGET);
-      // Der Ortsname muss immer überleben — ein Titel ohne ihn wäre auf jeder Seite derselbe.
       expect(geklemmt, `${name} verliert den Ortsnamen`).toContain(name);
-      // Kein hängender Anschluss: „… hoy y" oder „… previsión a" wäre ein abgeschnittener Satz.
-      expect(geklemmt, `${name} endet hängend`).not.toMatch(/\s(y|a|de|en|previsión|hoy y)$/);
+      expect(geklemmt, `${name} endet hängend`).not.toMatch(/\s(y|a|de|en|por|previsión)$/);
       if (geklemmt.includes("14 días")) mitFenster++;
       bericht.push(`${titleWidth(geklemmt).toString().padStart(2)} ${geklemmt}`);
     }
     console.log(`[es-city-title] ${mitFenster} von ${LANGE_NAMEN.length} behalten „14 días"\n` + bericht.join("\n"));
     // Die kurzen Namen MÜSSEN es behalten — sonst wäre die ganze Messung umsonst gewesen.
     for (const name of ["Madrid", "Vigo", "Bilbao", "Murcia", "Sevilla"]) {
-      const t = clampTitle(esCityTitle(name, "es", { name, slug: slugify(name), countryCode: "ES" })!, TITLE_BODY_BUDGET, name);
+      const t = clampTitle(seoDict("es").metaTitle(name), TITLE_BODY_BUDGET, name);
       expect(t, `${name} verliert das Zeitfenster`).toContain("14 días");
     }
   });
@@ -677,6 +674,9 @@ describe("es-city-copy: die Titel", () => {
     // Trends Spanien, Zwoelfmonatsmittel, eine Vergleichsabfrage: `tiempo 14 dias` 59,8 gegen
     // `tiempo 16 dias` 0,1.
     //
+    // Geprueft wird JEDE Zeile des spanischen Blocks, Kommentare eingeschlossen — ein Waechter,
+    // der Kommentare ausnimmt, bekommt genau dort seinen blinden Fleck. Wer die alte Fassung
+    // zitieren will, schreibt die Zahl aus.
     // Geprueft werden die spanischen BLOECKE, nicht die Dateien: „16-Tage" und „16-Day" stehen
     // dort weiter und sind nicht Sache dieses Waechters. Dass dieselbe Zuvielsage in allen
     // uebrigen Sprachen steht, ist ein eigener Befund und ein eigener Auftrag.

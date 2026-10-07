@@ -27,7 +27,7 @@ import { nlCityProfile, nlCityTitle } from "@/lib/seo/nl-city-copy";
 import { frCityCopy, frCityTitle } from "@/lib/seo/fr-city-copy";
 import { ptCityCopy, ptCityTitle, ptVariantTitle } from "@/lib/seo/pt-city-copy";
 import { itCityCopy, itCityTitle } from "@/lib/seo/it-city-copy";
-import { esCityCopy, esCityTitle } from "@/lib/seo/es-city-copy";
+import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { jaCityCopy, jaCityTitle } from "@/lib/seo/ja-city-copy";
 import { composeMetaDesc, fitMetaDesc } from "@/lib/seo/meta-description";
 
@@ -137,12 +137,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // «Prossimi 15 Giorni»). Mancava invece «domani», che da solo vale 63,7 — piu di tutte le
     // formule di orizzonte sommate. Vedi lib/seo/it-city-copy (itCityTitle).
     const itTitle = variant ? undefined : itCityTitle(label, lang, r.city);
-    // Und fuer Spanien: die gemeinsame Vorlage sagt «a 16 días», und 16 Tage ist keine
-    // spanische Anfrage. Google Trends ES, Zwoelfmonatsmittel, alles in EINER Vergleichs-
-    // abfrage: `tiempo 14 dias` 59,8 gegen `tiempo 16 dias` 0,1 — etwa sechshundertmal
-    // weniger. Siehe lib/seo/es-city-copy (esCityTitle).
-    const esTitle = variant ? undefined : esCityTitle(label, lang, r.city);
-    const title = clampTitle(deTitle ?? frTitle ?? ptTitle ?? nlTitle ?? jaTitle ?? itTitle ?? esTitle ?? (vs ? vs.metaTitle[variant!](label) : t.metaTitle(label)));
+    const title = clampTitle(deTitle ?? frTitle ?? ptTitle ?? nlTitle ?? jaTitle ?? itTitle ?? (vs ? vs.metaTitle[variant!](label) : t.metaTitle(label)));
     const description = variant
       ? windowVariantDescription(variant, lang, r.city, vs!.metaDesc[variant](cityLoc, country))
       // Base page: lead with the hand-written profile where one exists (same rule as the (en) twin).
@@ -235,10 +230,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // riga avrebbe continuato a portare «ora per ora e a 16 giorni», le due formule misurate a
     // 0,3 e 0,0. Stessa promessa, stesso adempimento del lato tedesco e portoghese.
     const itFbTitle = variant ? undefined : itCityTitle(cityLoc, lang, fb);
-    // Dieselbe Gleichbehandlung fuer den spanischen Titel: ein geokodierter spanischer Ort
-    // bekommt ihn ebenso wie der kuratierte Nachbar, sonst traegt genau er weiter «16 días».
-    const esFbTitle = variant ? undefined : esCityTitle(cityLoc, lang, fb);
-    const title = clampTitle(deFbTitle ?? ptFbTitle ?? nlFbTitle ?? jaFbTitle ?? itFbTitle ?? esFbTitle ?? (vs ? vs.metaTitle[variant!](cityLoc) : t.metaTitle(cityLoc)));
+    const title = clampTitle(deFbTitle ?? ptFbTitle ?? nlFbTitle ?? jaFbTitle ?? itFbTitle ?? (vs ? vs.metaTitle[variant!](cityLoc) : t.metaTitle(cityLoc)));
     // E a descricao recebe o mesmo tratamento que o titulo acaba de receber. Ate aqui este
     // ramo entregava a vorlage crua, igual para todas as cidades que por aqui passam, enquanto
     // o ramo curado acima ja liderava com o paragrafo proprio do lugar. Medido a 06.10.2026 no

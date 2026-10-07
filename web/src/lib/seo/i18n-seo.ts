@@ -302,7 +302,20 @@ const DICTS: Record<PageLang, SeoDict> = {
     currentConditions: "Condiciones actuales",
     hourlyForecast: "Pronóstico por horas",
     h1: (c, co) => `El tiempo en ${c}, ${co}`,
-    metaTitle: (c) => `El tiempo en ${c}: hoy, por horas y a 14 días`,
+    // GEMESSEN am 06./07.10.2026. Die alte Fassung nannte SECHZEHN Tage und hatte damit zwei
+    // (Die Zahl steht hier ausgeschrieben: der Waechter in es-city-copy.test.ts verbietet die
+    // Ziffernform in jeder Zeile des spanischen Blocks, Kommentare eingeschlossen — er soll
+    // keinen blinden Fleck fuer Kommentare bekommen, nur damit ein Zitat hineinpasst.)
+    // Fehler auf einmal. Erstens das Fenster: die Seite zeigt 14 Tage, und `tiempo 14 dias`
+    // wiegt auf Google Trends ES 59,8 gegen 0,1 fuer `tiempo 16 dias`. Zweitens die FORM —
+    // 41 feste Zeichen bei einem Budget von 49 heisst: nur Namen bis acht Zeichen passen, und
+    // weil die Vorlage AUSSER dem Doppelpunkt kein Trennzeichen hatte, schnitt clampTitle
+    // mitten in die Aufzaehlung. Ausgeliefert stand am 07.10. woertlich auf der Seite:
+    //     «El tiempo en Santander: hoy, por horas y — Weathervio»
+    // Ein haengendes «y». Jetzt 37 feste Zeichen, und das Trennzeichen steht VOR dem
+    // wegwerfbaren Fenster: ein langer Name verliert «— 14 días» und behaelt «hoy y mañana».
+    // `mañana` ist dabei die staerkste Fortsetzung ueberhaupt (`tiempo mañana` 62,7).
+    metaTitle: (c) => `El tiempo en ${c}: hoy y mañana — 14 días`,
     metaDesc: (c, co) =>
       `El tiempo en directo en ${c}, ${co}: temperatura actual, sensación térmica, humedad y viento, con el pronóstico por horas y a 14 días, calidad del aire, polen y UV.`,
     facts: { temperature: "Temperatura", feelsLike: "Sensación", humidity: "Humedad", pressure: "Presión", wind: "Viento", cloud: "Nubosidad", uv: "Índice UV", visibility: "Visibilidad" },

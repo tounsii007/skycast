@@ -476,60 +476,30 @@ export function esPlantilla(
   });
 }
 
-// ── EL TÍTULO DE LA PÁGINA PRINCIPAL ────────────────────────────────────────────────────────
+// ── EL TÍTULO DE LA PÁGINA PRINCIPAL NO VIVE AQUÍ, Y ESO ES DELIBERADO ──────────────────────
 //
-// EL TÍTULO COMÚN DICE «El tiempo en {c}: hoy, por horas y a 16 días», y su cola es un horizonte
-// que el mercado español no teclea. Medido en Google Trends España el 06.10.2026, las cuatro
-// formulaciones en UNA sola comparación, media de doce meses:
+// Hubo aquí un `esCityTitle` gated a es+ES, hermano de deCityTitle y ptCityTitle, y se ha
+// quitado el 07.10.2026 porque dejó de tener sentido. Una capa de título PROPIA de una lengua
+// existe en esta casa porque la plantilla común está mal para ese mercado. La española lo
+// estaba por dos cosas a la vez:
 //
-//     tiempo 14 dias     59,8
-//     tiempo por horas   42,5
-//     tiempo 25 dias      0,4
-//     tiempo 16 dias      0,1
+//   EL HORIZONTE  decía «a 16 días» sobre una página que muestra 14 (lo dice el propio
+//                 comentario de CityWeather.tsx), y `tiempo 14 dias` pesa 59,8 en Google
+//                 Trends ES frente a 0,1 de `tiempo 16 dias`.
+//   LA FORMA      41 caracteres fijos con un presupuesto de 49, y SIN separador aparte de los
+//                 dos puntos. Solo entraban los nombres de ocho letras, y clampTitle cortaba
+//                 dentro de la enumeración: el 07.10.2026 la página servida decía literalmente
+//                 «El tiempo en Santander: hoy, por horas y — Weathervio». Una «y» colgando.
 //
-// Catorce días pesa unas seiscientas veces más que dieciséis. Y no es una rareza de Trends: de
-// los diez primeros resultados de «tiempo madrid», eltiempo.es titula «- 14 días», Ventusky
-// «Pronóstico de 14 días», AEMET «Predicción 7 días», y «El tiempo en Madrid 14 días» está en las
-// búsquedas asociadas de cada ciudad probada. Dieciséis días es el horizonte ALEMÁN —allí sí
-// gana, 188 listas de 200— y entró en el español traducido, sin medir.
+// Las dos cosas se han corregido en la plantilla COMÚN (lib/seo/i18n-seo, bloque `es`), porque
+// las dos valían igual para la página española de una ciudad EXTRANJERA — /es/weather/france/
+// lyon muestra también 14 días y colgaba igual. Corregida ahí, una función gated que devolviera
+// exactamente lo mismo no protegería nada y haría creer al siguiente lector que la puerta
+// importa. Si algún día el título español de un lugar ESPAÑOL debe decir algo que el de un
+// lugar extranjero no puede decir —la provincia, por ejemplo— este es el sitio donde vuelve.
 //
-// TRES DECISIONES, y la tercera es la que el clamp obliga a tomar:
-//
-//   1. «El tiempo en {c}» se queda ENTERO y al principio. Es la consulta de ciudad más buscada
-//      con diferencia (valor 100 frente a 17 de la siguiente) y el título común ya la tenía bien.
-//   2. «hoy y mañana» sustituye a «hoy, por horas». `tiempo madrid hoy` 17 y
-//      `tiempo madrid mañana` 15 van casi empatados, y los dos por delante de cualquier
-//      horizonte; «por horas» tiene demanda genérica fuerte pero en la consulta de CIUDAD queda
-//      por detrás de los dos. La vista por horas conserva además su propio título.
-//   3. El separador va DELANTE del horizonte, para que un nombre largo pierda «a 14 días» y
-//      conserve «hoy y mañana», y no al contrario. Eso es exactamente lo que falló en alemán:
-//      clampTitle recorta la cola en el separador más largo que quepa, y con la plantilla vieja
-//      solo Hof y Ulm —los dos nombres más cortos— conservaban el horizonte.
-//
-// Los nombres largos de esta tabla son los que deciden si la decisión 3 valía la pena:
-// «Las Palmas de Gran Canaria», «Santiago de Compostela», «Donostia / San Sebastián»,
-// «Sanlúcar de Barrameda», «San Sebastián de los Reyes», «La Línea de la Concepción»,
-// «Alcalá de Guadaira», «San Bartolomé de Tirajana».
-const TITULO = "El tiempo en {c}: hoy y mañana — 14 días";
-
-/** La plantilla cruda, para el guardián. */
-export const ES_CITY_TITULO = TITULO;
-
-/**
- * El título de la página /weather de un municipio español, en español — o undefined en todo lo
- * demás. Misma puerta y misma razón que `deCityTitle` y `frCityTitle`.
- *
- * NO exige ficha: el horizonte equivocado está en el título de TODOS los municipios españoles,
- * también en los que esta tabla no cubre todavía, y arreglarlo solo para ciento cuarenta y ocho
- * de quinientos dieciséis sería dejar el error en la mayoría de las páginas. La puerta es por
- * tanto lengua + país, nada más.
- *
- * El llamante pasa el resultado a su clamp habitual; aquí no se recorta nada.
- */
-export function esCityTitle(label: string, lang: string, place: EsMunicipioRef): string | undefined {
-  if (!esPaginaEsEs(lang, place.countryCode)) return undefined;
-  return TITULO.replace("{c}", label);
-}
+// Los títulos de las VISTAS sí siguen aquí abajo, y ahí la puerta no es cosmética: el ICA es un
+// índice nacional español y en el título de la página española de Milán sería un error de hecho.
 
 // ── LOS TÍTULOS DE LAS VISTAS SECUNDARIAS ───────────────────────────────────────────────────
 //
@@ -567,7 +537,7 @@ export const ES_VISTA_TITULOS: Readonly<Record<EsViewTitleView, string>> = TITUL
 /**
  * El título de una vista secundaria para un municipio español, en español — o undefined.
  *
- * MISMA PUERTA que esCityTitle, y aquí no es cosmética sino necesaria: el ICA es un índice
+ * LA PUERTA, y aquí no es cosmética sino necesaria: el ICA es un índice
  * nacional español. Llevarlo al título de la página española de Milán o de Lisboa sería un error
  * de hecho.
  */
