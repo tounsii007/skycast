@@ -176,6 +176,45 @@ describe("templates", () => {
     }
   });
 
+  it("never says a city state's name twice", () => {
+    // "Monaco, Monaco Weather" shipped from v1.38.38, and with it "Singapore, Singapore",
+    // "Hong Kong, Hong Kong", "Luxembourg, Luxembourg", "Djibouti, Djibouti", "Gibraltar,
+    // Gibraltar", "San Marino, San Marino" and "Vatican City, Vatican City". Eight city states,
+    // each saying its own name twice in the title AND in two FAQ answers. The German layer hit
+    // the same shape with "Hamburg liegt in Hamburg".
+    //
+    // Checked on the RENDERED strings over the whole table, and the near misses have to survive
+    // it: "Mexico City, Mexico", "Kuwait City, Kuwait", "Guatemala City, Guatemala", "Panama
+    // City, Panama", "Andorra la Vella, Andorra", "Bissau, Guinea-Bissau" and "Tunis, Tunisia"
+    // are all correct English.
+    const bad: string[] = [];
+    for (const key of CAPITAL_CITY_KEYS) {
+      const place = placeOf(key);
+      const country = capitalCountryName(place.countryCode);
+      const texts = [
+        capitalCityTitle(place.name, "en", place),
+        ...CAPITAL_TITLE_VIEWS.map((v) => capitalViewTitle(v, place.name, "en", place)),
+        ...capitalCityFaq("en", place).map((x) => x.a),
+      ].filter(Boolean) as string[];
+      for (const t of texts) {
+        if (t.includes(`${place.name}, ${country}`) && place.name.toLowerCase().replace(/[^a-z]/g, "") === country.toLowerCase().replace(/[^a-z]/g, "")) {
+          bad.push(`${key}: ${t}`);
+        }
+      }
+    }
+    expect(bad.slice(0, 8)).toEqual([]);
+
+    // And the seven that LOOK like tautologies must still carry their country, or this guard
+    // has quietly eaten the finding it exists to protect.
+    for (const [key, name] of [["mx/mexico-city", "Mexico City"], ["kw/kuwait-city", "Kuwait City"],
+      ["tn/tunis", "Tunis"], ["gw/bissau", "Bissau"], ["pa/panama-city", "Panama City"]] as const) {
+      const [cc, slug] = key.split("/");
+      const place = { countryCode: cc.toUpperCase(), slug, name };
+      const t = capitalCityTitle(name, "en", place);
+      expect(t, key).toContain(`, ${capitalCountryName(cc.toUpperCase())}`);
+    }
+  });
+
   it("never claims the place is a capital", () => {
     // The table carries twelve world cities that are NOT capitals — Porto, Rio de Janeiro,
     // Istanbul, Barcelona, Milan, Munich, Dubai, Casablanca, Marrakesh, Cape Town, São Paulo,

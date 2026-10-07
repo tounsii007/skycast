@@ -218,6 +218,25 @@ export function capitalCountryPhrase(cc: string): string {
   return takesArticle(name) ? `the ${name}` : name;
 }
 
+/**
+ * The city with its country — EXCEPT where the two are the same name.
+ *
+ * "Monaco, Monaco Weather" shipped from v1.38.38, and so did "Singapore, Singapore", "Hong Kong,
+ * Hong Kong", "Luxembourg, Luxembourg", "Djibouti, Djibouti", "Gibraltar, Gibraltar", "San
+ * Marino, San Marino" and "Vatican City, Vatican City" — eight city states saying their own name
+ * twice. It is the same trap the German layer hit with "Hamburg liegt in Hamburg", and the
+ * Spanish one notes the tautology is the NORMAL case there rather than the exception.
+ *
+ * Only an EXACT match counts, on letters alone. The near misses are all correct English and must
+ * not be touched: "Mexico City, Mexico", "Kuwait City, Kuwait", "Guatemala City, Guatemala",
+ * "Panama City, Panama", "Andorra la Vella, Andorra", "Bissau, Guinea-Bissau", "Tunis, Tunisia".
+ * Measured over the table: eight identical, seven contained-but-fine.
+ */
+function cityWithCountry(cityLoc: string, country: string): string {
+  const bare = (x: string) => x.toLowerCase().replace(/[^a-z]/g, "");
+  return bare(cityLoc) === bare(country) ? cityLoc : `${cityLoc}, ${country}`;
+}
+
 /** Placeholders: {name} {country} {setting} {signature} {Signature} {second} {Second}
  *  {hottest} {coldest} {wettest} {driest}. */
 type Templates = readonly [string, string, string];
@@ -470,7 +489,7 @@ export function capitalCityTitle(
   const f = lookup(lang, place);
   if (!f) return undefined;
   const country = capitalCountryName(f.cc);
-  const head = `${cityLoc}, ${country} Weather`;
+  const head = `${cityWithCountry(cityLoc, country)} Weather`;
   const forms = [
     `${head} — Today, 14-Day & by Month`,
     `${head} — Today & 14-Day Forecast`,
@@ -528,7 +547,7 @@ export function capitalViewTitle(
 ): string | undefined {
   const f = lookup(lang, place);
   if (!f) return undefined;
-  const forms = titleForms(view, cityLoc, `${cityLoc}, ${capitalCountryName(f.cc)}`);
+  const forms = titleForms(view, cityLoc, cityWithCountry(cityLoc, capitalCountryName(f.cc)));
   if (!forms) return undefined;
   return forms.find((t) => titleWidth(t) <= TITLE_BODY_BUDGET) ?? forms[forms.length - 1];
 }
@@ -696,7 +715,7 @@ export function capitalViewTitleRungs(
   const f = lookup(lang, place);
   if (!f) return undefined;
   const country = capitalCountryName(f.cc);
-  return titleForms(view, cityLoc, `${cityLoc}, ${country}`);
+  return titleForms(view, cityLoc, cityWithCountry(cityLoc, country));
 }
 
 /** The views a title exists for — for the guard and for callers deciding whether to wire in. */
@@ -748,7 +767,7 @@ export function capitalCityFaq(
       : `the highest average daily maximum of the year`;
     out.push({
       q: `What is the hottest month in ${name}?`,
-      a: `${f.hottest} — on the nearest station's long-run normals ${pair(f.hottest) ? "those two months share" : "that month carries"} ${what} in ${name}, ${country}.${f.setting ? ` The city lies ${f.setting}.` : ""}`,
+      a: `${f.hottest} — on the nearest station's long-run normals ${pair(f.hottest) ? "those two months share" : "that month carries"} ${what} in ${cityWithCountry(name, country)}.${f.setting ? ` The city lies ${f.setting}.` : ""}`,
     });
   }
   if (f.coldest) {
@@ -760,7 +779,7 @@ export function capitalCityFaq(
       // The GEOGRAPHY rather than a weather clause, because no clause in this table knows which
       // question it is standing under: in the US corpus the coldest-month answer for Phoenix
       // ended on the summer monsoon. The setting fits whichever month is being asked about.
-      a: `${f.coldest} — on the same normals ${pair(f.coldest) ? "those two months have" : "that month has"} ${what} in ${name}, ${country}.${f.setting ? ` The city lies ${f.setting}.` : ""}`,
+      a: `${f.coldest} — on the same normals ${pair(f.coldest) ? "those two months have" : "that month has"} ${what} in ${cityWithCountry(name, country)}.${f.setting ? ` The city lies ${f.setting}.` : ""}`,
     });
   }
   if (f.wettest || f.driest) {
@@ -785,7 +804,7 @@ export function capitalCityFaq(
     const both = f.wettest && f.driest ? `${wet} and ${f.driest} ${pair(f.driest) ? "the driest" : "the driest"}` : wet || dry;
     out.push({
       q,
-      a: `${both}, measured on the long-run monthly totals for ${name}, ${country}. ${tail}`,
+      a: `${both}, measured on the long-run monthly totals for ${cityWithCountry(name, country)}. ${tail}`,
     });
   }
   if (f.setting && f.signature) {
