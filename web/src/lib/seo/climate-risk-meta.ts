@@ -14,6 +14,7 @@ import { capitalViewTitle, capitalCityCopy } from "@/lib/seo/capital-city-copy";
 import { gateHasData } from "@/lib/seo/data-probe";
 import { crt, isCrTranslated, fillCr } from "@/lib/seo/climate-risk-i18n";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
+import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { clampTitle } from "./title-clamp";
 import { clampMeta, composeMetaDesc } from "./meta-description";
 import { elCityCopy } from "./el-city-copy";
@@ -78,7 +79,13 @@ export async function climateRiskCityMetadata(city: City, lang: string): Promise
   // κρατά το effLang ΚΑΙ ΟΧΙ το lang: όπου η όψη δεν είναι μεταφρασμένη, το effLang γίνεται "en"
   // και η σελίδα βγαίνει αγγλική — μια ελληνική παράγραφος εκεί θα ήταν λάθος.
   const elLead = elCityCopy("climaterisk", effLang, city);
-  const lead = capLead ?? elLead;
+  // Y el español para municipios españoles, con la misma regla y la misma puerta. Las tres se
+  // excluyen por construcción — capitales exige inglés, la griega griego, esta es+ES — así que
+  // el orden del `??` no cambia nada. Y la puerta recibe effLang Y NO lang, por la razón que
+  // explica el comentario griego de arriba: donde la vista no está traducida, effLang pasa a
+  // ser "en" y la página sale en inglés, y un párrafo español ahí sería un error.
+  const esLead = esCityCopy("climaterisk", effLang, city);
+  const lead = capLead ?? elLead ?? esLead;
   const description = lead
     ? composeMetaDesc(lead, fillCr(t.metaDesc, { city: cityLabel, country }, effLang))
     : clampMeta(fillCr(t.metaDesc, { city: cityLabel, country }, effLang));

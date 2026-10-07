@@ -141,7 +141,9 @@ export type EsCityView =
   | "soaring"
   | "confidence"
   | "flood"
-  | "outdoor";
+  | "outdoor"
+  | "surf"
+  | "climaterisk";
 
 /** Las plantillas de una vista.
  *
@@ -390,6 +392,56 @@ const PLANTILLAS: Record<EsCityView, Plantillas> = {
       "El mejor rato del día en {nombre}, {entorno}, cambia con la estación mucho más que con el tiempo de la semana, y lo fija el {clima} {ambito}. Y algo propio de aquí: {propio}.",
     ],
   },
+
+  // ── SURF Y BAÑO ───────────────────────────────────────────────────────────────────────────
+  //
+  // MEDIDO el 07.10.2026 en Google Trends ES, media de doce meses, con `mareas` como ancla entre
+  // dos comparaciones:
+  //
+  //     surf                            1,90
+  //     mareas                          1,00
+  //     olas                            0,55
+  //     tabla de mareas                 0,33
+  //     estado del mar                  0,06
+  //     temperatura del agua del mar    0,03
+  //     previsión olas                  0,003
+  //     altura de las olas              0,00
+  //
+  // LAS MAREAS, no las olas, y desde luego no «altura de las olas» ni «previsión olas», que como
+  // FORMULACIÓN no existen aunque la página muestre las dos cosas. Es el hallazgo que más sorprende
+  // de toda la campaña: lo que España busca de su costa son las mareas, y la página las tiene
+  // (SurfTideCurve). El párrafo las nombra primero y deja «olas» en segundo lugar.
+  //
+  // Solo para municipios A ORILLAS del mar: `esPlantilla` devuelve null cuando la ficha no lleva
+  // `mar`, igual que la capa neerlandesa descarta la vista cuando la plaats no es `kust`. De los
+  // 148 municipios de la tabla, 67 tienen página de surf según lib/seo/surf-coverage-data.
+  surf: {
+    base: [
+      "Para el baño y el surf en {nombre}, {entorno}, las mareas pesan tanto como las olas: el agua sube y baja dos veces al día, y en una playa tendida eso corre la orilla decenas de metros. Y algo propio de aquí: {propio}.",
+      "Las olas que llegan a {nombre}, {entorno}, nacen lejos: una marejada de fondo cruza el mar con buen tiempo encima, de modo que un día en calma puede traer ola larga y un día de viento solo picada corta. A eso se suma un rasgo local: {propio}.",
+      "El viento decide el estado del mar en {nombre} ({prov}), {entorno}: de tierra alisa la ola y de mar la desordena, y por eso dos días con la misma marejada no se parecen. Conviene saber además que {propio}.",
+    ],
+    viento: [
+      "El viento regional — {viento} — decide aquí la cara del mar: cuando sopla de tierra alisa la superficie y sostiene la ola en pie más tiempo, y en {nombre}, {entorno}, eso separa un día bueno de uno revuelto. Hay también un detalle del sitio: {propio}.",
+    ],
+  },
+
+  // ── RIESGO CLIMÁTICO ──────────────────────────────────────────────────────────────────────
+  //
+  // «cambio climático» y no «calentamiento global»: es el término que usan AEMET y los informes
+  // en español, y la página habla de proyecciones a 2050. (La comparación en Trends no se pudo
+  // cerrar: la cuarta consulta de la sesión devolvió 429. Aquí no hacía falta, porque no hay dos
+  // formulaciones compitiendo — hay una estándar.)
+  //
+  // La vista NO es un ContextView, de modo que su descripción no pasa por cityVerticalDescription;
+  // el lead se engancha en lib/seo/climate-risk-meta, donde ya está el de las capitales.
+  climaterisk: {
+    base: [
+      "El cambio climático en {nombre}, {entorno}, no se lee en un año concreto sino en la pendiente de varias décadas: lo primero que se mueve son las noches y el número de días por encima de un umbral, no la media. Y algo propio de aquí: {propio}.",
+      "Las proyecciones para {nombre} ({prov}), {entorno}, hablan de 2050 y no de la semana que viene, así que se comparan con los valores normales de hoy y no con el año pasado. A eso se suma un rasgo local: {propio}.",
+      "Lo que el calentamiento cambia en {nombre}, {entorno}, depende del punto de partida: bajo un {clima} {mecanica}, y un grado más no significa lo mismo en una costa que tierra adentro. Conviene saber además que {propio}.",
+    ],
+  },
 };
 
 /** Las plantillas crudas, para que el guardián lea la FUENTE y no solo lo que el sorteo tocó. */
@@ -431,6 +483,11 @@ export function esPlantilla(
 ): string | null {
   const pool = PLANTILLAS[view];
   if (!pool) return null;
+  // La vista de surf solo existe para municipios A ORILLAS del mar. Un párrafo sobre mareas en
+  // Albacete sería absurdo, y la propia página solo se publica para los lugares que la cobertura
+  // de surf alcanza (lib/seo/surf-coverage-data). Misma decisión que la capa neerlandesa toma con
+  // su `streek`.
+  if (view === "surf" && !f.mar) return null;
 
   const ambito = ambitoEn(f, nombre);
   const prov = provSinTautologia(f, nombre);

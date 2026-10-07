@@ -13,6 +13,8 @@ import { ogCityImage } from "@/lib/seo/og-url";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { SurfWeather } from "@/components/seo/SurfWeather";
+import { esCityCopy } from "@/lib/seo/es-city-copy";
+import { composeMetaDesc } from "@/lib/seo/meta-description";
 
 export const revalidate = 1800;
 
@@ -43,7 +45,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // has to match it, or the SERP row stays as ambiguous as the page used to be.
   const cityTitle = cityLabelWithRegion(cityLoc, city, lang);
   const title = ps(lang, "surf.metaTitle", { city: cityTitle });
-  const description = ps(lang, "surf.metaDesc", { city: cityLoc, country: countryLoc });
+  // Esta vista no pasaba por ningún compositor de lead: su descripción era la plantilla cruda,
+  // la misma frase en las 1.344 páginas de surf del sitio. Donde el municipio español tiene
+  // ficha, lidera ahora su propio párrafo — el mismo que el cuerpo pone, así que lo que el
+  // buscador lee en la SERP está en la página. Véase lib/seo/es-city-copy.
+  const description = composeMetaDesc(
+    esCityCopy("surf", lang, city),
+    ps(lang, "surf.metaDesc", { city: cityLoc, country: countryLoc }),
+  );
   const path = cityPath(city).replace("/weather/", "/surf-weather/");
   const canonical = `${SITE_URL}/${lang}${path}`;
   const data = await getSurfCached(city.lat, city.lon);

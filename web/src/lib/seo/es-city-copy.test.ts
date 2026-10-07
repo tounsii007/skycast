@@ -287,10 +287,13 @@ describe("es-city-facts: die Tabelle", () => {
     for (const k of SCHLUESSEL) {
       const f = ES_FICHAS[k];
       const nombre = k.slice(3);
-      const saetze = ES_CITY_VIEWS.map((v) => esPlantilla(v, nombre, f, `${nombre}|${v}`) ?? "");
+      // Nur über die Ansichten, die für DIESEN Ort überhaupt etwas liefern: `surf` schweigt bei
+      // einem Ort ohne Meer, und das ist gewollt.
+      const saetze = ES_CITY_VIEWS.map((v) => esPlantilla(v, nombre, f, `${nombre}|${v}`)).filter(Boolean) as string[];
       const mitRasgo = saetze.filter((s) => s.includes(f.rasgo)).length;
       const mitMatiz = saetze.filter((s) => s.includes(f.matiz)).length;
-      if (mitRasgo + mitMatiz !== 19) schlecht.push(`${k}: ${mitRasgo}+${mitMatiz} von 19`);
+      if (mitRasgo + mitMatiz !== saetze.length)
+        schlecht.push(`${k}: ${mitRasgo}+${mitMatiz} von ${saetze.length}`);
       if (mitRasgo < 6 || mitMatiz < 6) schlecht.push(`${k}: ungleich verteilt ${mitRasgo}/${mitMatiz}`);
     }
     expect(schlecht).toEqual([]);
@@ -348,9 +351,14 @@ describe("es-city-copy: die Vorlagen", () => {
     return [...p.base, ...(p.viento ?? []), ...(p.mar ?? []), ...(p.calima ?? [])];
   };
 
-  it("deckt genau die neunzehn Ansichten ab, die die Schwesterschichten auch kennen", () => {
-    expect(ES_CITY_VIEWS.length).toBe(19);
-    expect(new Set(ES_CITY_VIEWS).size).toBe(19);
+  it("deckt die einundzwanzig Ansichten ab, und surf und climaterisk stehen am ENDE", () => {
+    expect(ES_CITY_VIEWS.length).toBe(21);
+    expect(new Set(ES_CITY_VIEWS).size).toBe(21);
+    // Die REIHENFOLGE ist nicht Kosmetik: `ES_CITY_VIEWS.indexOf(view)` steuert die Alternanz der
+    // Klimamechanik und der zwei eigenen Sätze. Neue Ansichten gehören ans Ende, sonst verschieben
+    // sich die Indizes aller bisherigen und jeder Ort bekommt auf jeder Seite einen anderen Satz
+    // als vorher — eine stille Umwälzung des ganzen Korpus.
+    expect(ES_CITY_VIEWS.slice(-2)).toEqual(["surf", "climaterisk"]);
   });
 
   it("jede Vorlage nennt den Ort UND setzt das entorno", () => {
@@ -428,16 +436,30 @@ describe("es-city-copy: der gerenderte Satz", () => {
     }),
   );
 
-  it("liefert für JEDES Paar aus Ort und Ansicht einen Absatz", () => {
-    const leer = KORPUS.filter((z) => !z.s).map((z) => `${z.k}/${z.v}`);
-    expect(leer).toEqual([]);
-    expect(KORPUS.length).toBe(SCHLUESSEL.length * 19);
+  it("liefert für jedes Paar einen Absatz — außer surf ohne Meer, und dort gar keinen", () => {
+    // `surf` ist die erste Ansicht dieser Schicht, die für manche Orte ABSICHTLICH schweigt: ein
+    // Absatz über Gezeiten in Albacete wäre absurd, und die Seite wird dort auch nicht
+    // veröffentlicht (lib/seo/surf-coverage-data). Geprüft wird darum nicht „alles belegt",
+    // sondern dass die Lücke GENAU dort liegt, wo die Ficha kein `mar` trägt.
+    const leer = KORPUS.filter((z) => !z.s);
+    const unerwartet = leer.filter((z) => !(z.v === "surf" && !z.f.mar)).map((z) => `${z.k}/${z.v}`);
+    expect(unerwartet).toEqual([]);
+    const ohneMeerAberMitSurf = KORPUS
+      .filter((z) => z.v === "surf" && !z.f.mar && z.s)
+      .map((z) => z.k);
+    expect(ohneMeerAberMitSurf).toEqual([]);
+    const mitMeer = SCHLUESSEL.filter((k) => ES_FICHAS[k].mar).length;
+    expect(KORPUS.filter((z) => z.v === "surf" && z.s).length).toBe(mitMeer);
+    expect(KORPUS.length).toBe(SCHLUESSEL.length * ES_CITY_VIEWS.length);
   });
+
+  /** Der Korpus ohne die absichtlichen Lücken — alles darunter prüft fertige Sätze. */
+  const GEFUELLT = KORPUS.filter((z) => z.s) as Array<typeof KORPUS[number] & { s: string }>;
 
   it("lässt keine Klammer unausgefüllt und setzt Name und entorno wirklich ein", () => {
     const schlecht: string[] = [];
-    for (const z of KORPUS) {
-      const s = z.s!;
+    for (const z of GEFUELLT) {
+      const s = z.s;
       if (/\{\w+\}/.test(s)) schlecht.push(`${z.k}/${z.v}: offener Platzhalter ${/\{\w+\}/.exec(s)?.[0]}`);
       if (!s.includes(z.nombre)) schlecht.push(`${z.k}/${z.v}: Ortsname fehlt im Satz`);
       if (!s.includes(z.f.entorno)) schlecht.push(`${z.k}/${z.v}: entorno fehlt im Satz`);
@@ -447,10 +469,10 @@ describe("es-city-copy: der gerenderte Satz", () => {
 
   it("schreibt nirgends den Ort mit sich selbst gleich", () => {
     const schlecht: string[] = [];
-    for (const z of KORPUS) {
+    for (const z of GEFUELLT) {
       const n = z.nombre;
-      if (new RegExp(`${n},? \\(${n}\\)`, "i").test(z.s!)) schlecht.push(`${z.k}/${z.v}: "${n} (${n})"`);
-      if (new RegExp(`\\b${n}, en (la (provincia|Comunidad|Región) de )?${n}\\b`, "i").test(z.s!))
+      if (new RegExp(`${n},? \\(${n}\\)`, "i").test(z.s)) schlecht.push(`${z.k}/${z.v}: "${n} (${n})"`);
+      if (new RegExp(`\\b${n}, en (la (provincia|Comunidad|Región) de )?${n}\\b`, "i").test(z.s))
         schlecht.push(`${z.k}/${z.v}: Ort mit seinem Gebiet gleichgesetzt`);
     }
     expect(schlecht).toEqual([]);
@@ -458,10 +480,10 @@ describe("es-city-copy: der gerenderte Satz", () => {
 
   it("kein Absatz ist wörtlich gleich einem anderen", () => {
     const zaehler = new Map<string, string[]>();
-    for (const z of KORPUS) {
-      const liste = zaehler.get(z.s!) ?? [];
+    for (const z of GEFUELLT) {
+      const liste = zaehler.get(z.s) ?? [];
       liste.push(`${z.k}/${z.v}`);
-      zaehler.set(z.s!, liste);
+      zaehler.set(z.s, liste);
     }
     const doppelt = [...zaehler.values()].filter((l) => l.length > 1);
     expect(doppelt.map((l) => l.join(" = "))).toEqual([]);
@@ -526,13 +548,13 @@ describe("es-city-copy: der gerenderte Satz", () => {
     //     nicht statistisch — sie gilt für jeden einzelnen Absatz oder für keinen.
     // Die gerenderte Zahl wird weiter gemessen und AUSGEGEBEN, nur trägt sie keine Behauptung.
     const BODEN = 0.3;
-    const anteile = KORPUS.map((z) => {
+    const anteile = GEFUELLT.map((z) => {
       // Der Satz, der WIRKLICH in diesem Absatz steht — nicht der längere der beiden. Die erste
       // Fassung nahm `Math.max(rasgo, matiz)` und schätzte damit zu hoch, wo der kürzere
       // eingesetzt war: eine Sonde, die den Korpus besser aussehen lässt, als er ist.
-      const propio = z.s!.includes(z.f.rasgo) ? z.f.rasgo : z.f.matiz;
+      const propio = z.s.includes(z.f.rasgo) ? z.f.rasgo : z.f.matiz;
       const eigen = z.f.entorno.length + propio.length;
-      return { id: `${z.k}/${z.v}`, anteil: eigen / z.s!.length };
+      return { id: `${z.k}/${z.v}`, anteil: eigen / z.s.length };
     });
     anteile.sort((a, b) => a.anteil - b.anteil);
     const min = anteile[0];
@@ -562,8 +584,8 @@ describe("es-city-copy: der gerenderte Satz", () => {
     const SCHWELLE = 0.33;
     const alle: Array<{ paar: string; anteil: number }> = [];
     for (const v of ES_CITY_VIEWS) {
-      const zeilen = KORPUS.filter((z) => z.v === v);
-      const mengen = zeilen.map((z) => ({ k: z.k, m: schindeln(z.s!) }));
+      const zeilen = GEFUELLT.filter((z) => z.v === v);
+      const mengen = zeilen.map((z) => ({ k: z.k, m: schindeln(z.s) }));
       for (let i = 0; i < mengen.length; i++)
         for (let j = i + 1; j < mengen.length; j++)
           alle.push({ paar: `${v}: ${mengen[i].k} ~ ${mengen[j].k}`, anteil: anteil(mengen[i].m, mengen[j].m) });
@@ -590,7 +612,7 @@ describe("es-city-copy: der gerenderte Satz", () => {
     // Vorlagentopf zu klein geworden, und das sieht die seitenweise Messung erst später.
     const proOrt = new Map<string, Set<string>>();
     for (const k of SCHLUESSEL)
-      proOrt.set(k, schindeln(KORPUS.filter((z) => z.k === k).map((z) => z.s).join(" . ")));
+      proOrt.set(k, schindeln(GEFUELLT.filter((z) => z.k === k).map((z) => z.s).join(" . ")));
     let spitze = { paar: "", anteil: 0 };
     const werte: number[] = [];
     for (let i = 0; i < SCHLUESSEL.length; i++)

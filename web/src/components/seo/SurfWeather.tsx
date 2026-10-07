@@ -43,6 +43,7 @@ import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { dayColumnLabel } from "@/lib/day-column";
 import type { City } from "@/lib/world-cities";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
+import { esCityCopy } from "@/lib/seo/es-city-copy";
 
 // Surf palette: teal for the sea, info-blue for swell.
 const SEA = ACCENTS.teal;
@@ -73,6 +74,10 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
   // tot 07.10.2026 in GEEN enkele taallaag een alinea. Undefined overal elders — en ook
   // landinwaarts, want een zin over golven hoort niet onder een plaats in Twente.
   const nlContext = nlCityCopy("surf", lang, city);
+  // Y el español, solo para municipios A ORILLAS del mar. Medido el 07.10.2026: lo que España
+  // busca de su costa son las MAREAS (1,00 en Trends ES) antes que las olas (0,55), y desde
+  // luego antes que «altura de las olas», que como formulación vale 0. Véase es-city-copy.
+  const esContext = esCityCopy("surf", lang, city);
   const n = (v: number | null, digits = 0) => (v == null ? "—" : fmtNum(v, bcp, { maximumFractionDigits: digits }));
   const mtr = (v: number | null) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 1 })} m`);
   const sec = (v: number | null) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 0 })} s`);
@@ -331,6 +336,9 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
         <p className="relative mt-3 text-[12px] leading-relaxed text-ink-dim">{p("splitNote")}</p>
       </section>
 
+      {esContext && (
+        <p className="max-w-[75ch] px-1 text-sm leading-relaxed text-ink-soft">{esContext}</p>
+      )}
       {nlContext && (
         <p className="max-w-[75ch] px-1 text-sm leading-relaxed text-ink-soft">{nlContext}</p>
       )}

@@ -32,6 +32,7 @@ import { capitalCityCopy } from "@/lib/seo/capital-city-copy";
 import { ScrubOverlay } from "@/components/ui/ScrubOverlay";
 import { HoverTip } from "@/components/ui/chart-tooltip";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
+import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { listJoin, paren, labelSep } from "@/lib/i18n-punctuation";
 import { forecastConfidenceCopy } from "@/lib/weather/forecast-confidence-copy";
 import { elCityCopy } from "@/lib/seo/el-city-copy";
@@ -367,7 +368,7 @@ export function ClimateRiskFallback({ city, lang = "en" }: { city: City; /** No 
       <ViewHero view="climate-risk" title={fillCr(t.h1, { city: cityLoc, country })} summary={fillCr(t.fallbackLead, { city: cityLoc })} />
       {/* The data-less 200 is where a paragraph of real place-specific text is worth MOST, not
           least — the same lesson the best-time view's degraded branch taught. */}
-      <ViewProse paragraphs={[capitalCityCopy("climaterisk", lang, city)]} />
+      <ViewProse paragraphs={[capitalCityCopy("climaterisk", lang, city), esCityCopy("climaterisk", lang, city)]} />
       <div className="flex flex-wrap gap-2">
         <Link href={cityHref} className="chip">{t.linkForecast}</Link>
         {climateHref && <Link href={climateHref} className="chip">{t.linkClimate}</Link>}
