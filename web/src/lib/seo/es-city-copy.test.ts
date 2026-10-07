@@ -18,6 +18,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { slugify } from "@/lib/slug";
+import { RETIRED_VIEWS } from "@/lib/seo/retired-views";
 import {
   ES_CCAA_EN,
   ES_FICHAS,
@@ -605,12 +606,30 @@ describe("es-city-copy: der gerenderte Satz", () => {
       return { id: `${z.k}/${z.v}`, anteil: eigen / z.s.length };
     });
     anteile.sort((a, b) => a.anteil - b.anteil);
-    const min = anteile[0];
-    console.log(
-      `[es-city-copy eigener Anteil] Minimum ${(min.anteil * 100).toFixed(1)} % (${min.id}) | ` +
-        `Median ${(anteile[Math.floor(anteile.length / 2)].anteil * 100).toFixed(1)} % | ` +
-        `Boden ${BODEN * 100} % | Abstand ${((min.anteil - BODEN) * 100).toFixed(1)} Punkte`,
-    );
+    // ── ZWEI ZAHLEN, WEIL ES ZWEI GEGENSTAENDE SIND ───────────────────────────────────────────
+    //
+    // Der gemeldete Boden stand in den Chargen 4, 5 und 6 dreimal auf einer Ansicht aus
+    // RETIRED_VIEWS (`soaring`, `confidence`). Diese Seiten sind noindex und aus der Sitemap: ihr
+    // Absatz kann keine Dublette im Index erzeugen, und eine Zahl von dort trug eine Behauptung
+    // ueber Indexierbarkeit, die sie nicht messen konnte.
+    //
+    // Sie fliegen trotzdem NICHT aus der Pruefung. Ruhestand heisst hier nicht abgeschaltet: die
+    // Seiten bleiben erreichbar und werden vollstaendig ausgeliefert, wer sie oeffnet liest sie.
+    // Eine Schranke zu lockern, weil die duennste Stelle hinter einem noindex liegt, waere dieselbe
+    // Verwechslung in der anderen Richtung. Die Behauptung gilt also weiter fuer ALLE Ansichten —
+    // nur gemeldet wird getrennt, damit die Zahl, die in einem Commit zitiert wird, auch die ist,
+    // von der dort die Rede ist.
+    const istRuhestand = (id: string) => RETIRED_VIEWS.has(id.slice(id.lastIndexOf("/") + 1));
+    const melde = (etikett: string, w: typeof anteile) => {
+      if (!w.length) return;
+      console.log(
+        `[es-city-copy eigener Anteil, ${etikett}] Minimum ${(w[0].anteil * 100).toFixed(1)} % ` +
+          `(${w[0].id}) | Median ${(w[Math.floor(w.length / 2)].anteil * 100).toFixed(1)} % | ` +
+          `Boden ${BODEN * 100} % | Abstand ${((w[0].anteil - BODEN) * 100).toFixed(1)} Punkte`,
+      );
+    };
+    melde("indexierbar", anteile.filter((a) => !istRuhestand(a.id)));
+    melde("Ruhestand", anteile.filter((a) => istRuhestand(a.id)));
     // Wo der Anteil klein ist, ist die VORLAGE zu fett — darum nach Ansicht gruppiert melden,
     // nicht nach Ort: der Ort ist nicht das Problem, die Vorlage ist es.
     const jeAnsicht = ES_CITY_VIEWS.map((v) => {
