@@ -49,6 +49,7 @@ import { dayColumnLabel } from "@/lib/day-column";
 import { hasSurfSpotLocale } from "@/lib/seo/surfspot-i18n";
 import { SITE_URL } from "@/lib/site";
 import { wideRange, labelSep } from "@/lib/i18n-punctuation";
+import { nlSurfSpotCopy } from "@/lib/seo/nl-beach-copy";
 
 const SEA = ACCENTS.teal;
 const SWELL = ACCENTS.info;
@@ -176,6 +177,10 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
 
   // Evergreen, per-break context: the swell-generating belt — see city-vertical-context.ts.
   const sunContext = cityVerticalContext("surf", lang as never, { name: spotName, lat: spot.lat, countryCode: spot.countryCode });
+  // Nederlandse alinea voor de twee Nederlandse surfplekken (lib/seo/nl-beach-copy). Zij kijkt
+  // bewust naar iets anders dan de strandalinea van dezelfde plaats: /beach-weather/domburg en
+  // /surf-spots/domburg staan één klik uit elkaar en mogen niet hetzelfde zeggen.
+  const nlContext = nlSurfSpotCopy(slug, lang, spot.countryCode, spotName);
 
   const updatedIso = new Date().toISOString();
 
@@ -530,7 +535,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
       </section>
 
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[sunContext]} />
+      <ViewProse paragraphs={[sunContext, nlContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

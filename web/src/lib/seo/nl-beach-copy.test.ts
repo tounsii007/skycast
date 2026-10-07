@@ -13,11 +13,15 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { BEACHES } from "@/lib/travel-data";
+import { SURF_SPOTS } from "@/lib/seo/surf-spots";
 import {
   NL_STRANDEN,
   NL_STRAND_SJABLONEN,
+  NL_SURFSPOTS,
+  NL_SURF_SJABLONEN,
   isNlStrandPagina,
   nlBeachCopy,
+  nlSurfSpotCopy,
 } from "./nl-beach-copy";
 
 const SRC = readFileSync(join(process.cwd(), "src/lib/seo/nl-beach-copy.ts"), "utf8");
@@ -156,6 +160,63 @@ describe("nl-beach-copy: der gerenderte Satz", () => {
   it("nennt in keinem Satz einen Messwert", () => {
     for (const { k, zin } of alles) {
       expect(zin, k).not.toMatch(/\d+\s*(°C|graden|km\/h|%|meter)/);
+    }
+  });
+});
+
+describe("nl-beach-copy: de surfplekken", () => {
+  const NL_SPOTS = SURF_SPOTS.filter((x) => x.countryCode === "NL");
+  const SPOT_RIJEN = Object.entries(NL_SURFSPOTS);
+
+  it("dekt elke Nederlandse surfplek van de lijst, en geen andere", () => {
+    const bekend = new Set(NL_SPOTS.map((x) => slugify(x.name)));
+    expect(SPOT_RIJEN.map(([k]) => k).filter((k) => !bekend.has(k)), "sleutel zonder plek").toEqual([]);
+    expect([...bekend].filter((s) => !NL_SURFSPOTS[s]), "plek zonder regel").toEqual([]);
+  });
+
+  it("antwoordt alleen op Nederlands en alleen voor Nederland", () => {
+    expect(nlSurfSpotCopy("domburg", "nl", "NL", "Domburg")).toBeTruthy();
+    expect(nlSurfSpotCopy("domburg", "de", "NL", "Domburg")).toBeUndefined();
+    expect(nlSurfSpotCopy("domburg", "nl", "BE", "Domburg")).toBeUndefined();
+    expect(nlSurfSpotCopy("biarritz", "nl", "NL", "Biarritz")).toBeUndefined();
+  });
+
+  // DE EIGENLIJKE ZORG. Scheveningen en Domburg staan in BEIDE tabellen, en hun twee
+  // pagina's staan één klik uit elkaar. Zeggen zij hetzelfde, dan heeft deze laag twee
+  // bijna-duplicaten gemaakt in plaats van één alinea toegevoegd.
+  it("laat de strandalinea en de surfalinea van dezelfde plek niets delen", () => {
+    for (const [k] of SPOT_RIJEN) {
+      const strand = nlBeachCopy(k, "nl", "NL", "X");
+      const surf = nlSurfSpotCopy(k, "nl", "NL", "X")!;
+      expect(surf, k).toBeTruthy();
+      if (!strand) continue;
+      expect(surf, k).not.toBe(strand);
+      expect(NL_STRANDEN[k].ligging, k).not.toBe(NL_SURFSPOTS[k].ligging);
+      expect(NL_STRANDEN[k].eigen, k).not.toBe(NL_SURFSPOTS[k].eigen);
+      // Geen gedeelde zes-woord-reeks: dezelfde maat als in de plaatslaag, alleen hier als
+      // harde nul — het gaat om twee alinea's en niet om duizenden paren.
+      const runs = (t: string) => {
+        const w = t.toLowerCase().replace(/[^a-zà-ÿ0-9 ]/g, " ").split(/\s+/).filter(Boolean);
+        return new Set(Array.from({ length: Math.max(0, w.length - 5) }, (_, i) => w.slice(i, i + 6).join(" ")));
+      };
+      const a = runs(strand), b = runs(surf);
+      const gedeeld = [...a].filter((r) => b.has(r));
+      expect(gedeeld, `${k} deelt: ${gedeeld.slice(0, 3).join(" | ")}`).toEqual([]);
+    }
+  });
+
+  it("schrijft Nederlandse typografie en noemt geen meetwaarde", () => {
+    for (const [k] of SPOT_RIJEN) {
+      const zin = nlSurfSpotCopy(k, "nl", "NL", k)!;
+      expect(zin, k).not.toMatch(/—|’| /);
+      expect(zin, k).not.toMatch(/\{\w+\}/);
+      expect(zin, k).not.toMatch(/\d+\s*(°C|graden|km\/h|%|meter)/);
+      expect(zin.endsWith("."), k).toBe(true);
+    }
+    for (const t of NL_SURF_SJABLONEN) {
+      expect(t.includes("{ligging}"), t).toBe(true);
+      expect(t.includes("{eigen}"), t).toBe(true);
+      expect(t.includes("{beach}"), t).toBe(true);
     }
   });
 });

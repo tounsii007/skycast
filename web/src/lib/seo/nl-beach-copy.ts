@@ -125,3 +125,60 @@ export function nlBeachCopy(
 
 /** Voor de bewaker: de ruwe sjablonen. */
 export const NL_STRAND_SJABLONEN: readonly string[] = SJABLONEN;
+
+// ── DE SURFSPOTS, EEN EIGEN TABEL EN GEEN TWEEDE GEBRUIK VAN DE STRANDREGELS ───────────────
+//
+// `lib/seo/surf-spots` voert twee Nederlandse plekken: Scheveningen en Domburg. Allebei staan
+// ze OOK in de strandtabel hierboven, en allebei antwoorden hun pagina's met 200 en `index`
+// (gemeten 07.10.2026). Dezelfde regel tweemaal tonen zou dus twee pagina's van dezelfde plek
+// hetzelfde laten zeggen — /beach-weather/domburg en /surf-spots/domburg staan één klik uit
+// elkaar.
+//
+// De surfregel kijkt daarom naar iets anders dan de strandregel: niet naar het zand en het
+// getij, maar naar waar de deining vandaan komt en wat de wind ermee doet.
+export const NL_SURFSPOTS: Readonly<Record<string, NlStrandFeiten>> = {
+  scheveningen: {
+    ligging: "aan een pier die de deining breekt en er aan weerszijden iets anders van maakt",
+    eigen: "De Noordzee is ondiep, dus de golven hier zijn windgolven en geen oceaandeining: zij bouwen binnen uren op en zakken even snel weer weg",
+  },
+  domburg: {
+    ligging: "aan de open Zeeuwse kust, met strandhoofden die de stroming langs het strand onderbreken",
+    eigen: "De strandhoofden maken van een vlakke kust een reeks kleine baaien, en bij elk tij valt de golf bij een ander hoofd het schoonst",
+  },
+};
+
+// Deze vier mijden met opzet het GETIJ en de WATERTEMPERATUUR: daar gaan de strandsjablonen
+// hierboven over, en Scheveningen en Domburg staan in allebei de tabellen. De bewaker ving het
+// toen de eerste versie het getij in allebei had staan — Domburg deelde drie zes-woord-reeksen
+// tussen /beach-weather en /surf-spots.
+const SURF_SJABLONEN: readonly string[] = [
+  "Wat er bij {beach} te surfen valt, wordt op zee beslist en niet aan de kant: de deining is dagen eerder op gang gebracht. De plek ligt {ligging}. {eigen}.",
+  "Aflandige wind maakt de golven bij {beach} schoon en aanlandige maakt ze rommelig, bij precies dezelfde hoogte. De plek ligt {ligging}. {eigen}.",
+  "Een golf van dezelfde hoogte voelt bij {beach} anders naargelang haar periode: lange deining loopt rustig op, een korte windgolf valt kort en hard. De plek ligt {ligging}. {eigen}.",
+  "De bodem onder water bepaalt bij {beach} waar een golf breekt, en zandbanken verleggen zich na elke storm. De plek ligt {ligging}. {eigen}.",
+];
+
+/**
+ * De Nederlandse alinea van een Nederlandse surfplek, of undefined. Zelfde poort als de
+ * strandlaag: taal, land, fiche.
+ */
+export function nlSurfSpotCopy(
+  slug: string,
+  lang: string,
+  countryCode: string | undefined,
+  spotName: string,
+): string | undefined {
+  if (!isNlStrandPagina(lang, countryCode)) return undefined;
+  const f = NL_SURFSPOTS[slug.toLowerCase()];
+  if (!f) return undefined;
+  // Ander zaad dan de strandlaag, anders trekken /beach-weather/domburg en /surf-spots/domburg
+  // dezelfde index uit twee tabellen van verschillende lengte — toevallig, maar niet gestuurd.
+  const t = SURF_SJABLONEN[keuzeUitHash(`surfspot|${slug}`, SURF_SJABLONEN.length)];
+  return t
+    .replace(/\{beach\}/g, spotName)
+    .replace(/\{ligging\}/g, f.ligging)
+    .replace(/\{eigen\}/g, f.eigen);
+}
+
+/** Voor de bewaker. */
+export const NL_SURF_SJABLONEN: readonly string[] = SURF_SJABLONEN;
