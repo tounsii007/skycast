@@ -110,7 +110,10 @@ const VISTA_PT: Partial<Record<ContextView, PtCityView>> = {
 export function cityVerticalDescription(
   view: ContextView,
   lang: PageLang,
-  place: { name: string; lat: number; countryCode?: string; slug?: string; shadowed?: boolean },
+  // `region` ist das admin1-Slug und nur fuer die griechische Schicht noetig: ein verdeckter
+  // Zwilling findet seine Faktenzeile ausschliesslich unter `gr/<region>/<slug>`. Optional,
+  // also reicht jeder Aufrufer weiter, was er hat — die meisten geben ohnehin das City-Objekt.
+  place: { name: string; lat: number; countryCode?: string; slug?: string; shadowed?: boolean; region?: string },
   base: string,
 ): string {
   // Deutsche Orte auf der deutschen Fassung bekommen ihren eigenen Absatz als Lead. Der
@@ -186,7 +189,7 @@ export function cityVerticalDescription(
   // χώρα — και η περιγραφή μένει ακριβώς ό,τι ήταν σε κάθε άλλο σημείο.
   const opsiEl = OPSI_EL[view];
   const el = opsiEl
-    ? elCityCopy(opsiEl, lang, { name: place.name, countryCode: place.countryCode, slug: place.slug, shadowed: place.shadowed })
+    ? elCityCopy(opsiEl, lang, { name: place.name, countryCode: place.countryCode, slug: place.slug, shadowed: place.shadowed, region: place.region })
     : undefined;
   return composeMetaDesc(
     // En de Nederlandse laag. Zij vertaalt de naam die city-vertical-context gebruikt zelf

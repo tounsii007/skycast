@@ -247,7 +247,15 @@ export const EL_POLEIS: Readonly<Record<string, ElPoliFakela>> = {
   "gr/kaisariani": { nomos: "Αττικής", klima: "attiko", genos: "f", gen: "Καισαριανής",
     plaisio: "στη δυτική πλαγιά του Υμηττού, στην άκρη του αισθητικού δάσους" },
   "gr/nea-filadelfeia": { nomos: "Αττικής", klima: "attiko", genos: "f", gen: "Νέας Φιλαδέλφειας",
-    plaisio: "στο βόρειο λεκανοπέδιο, γύρω από το άλσος της Νέας Φιλαδέλφειας" },
+    plaisio: "στο βόρειο λεκανοπέδιο, γύρω από το ομώνυμο άλσος" },
+  // Η ΑΤΤΙΚΗ Νέα Ιωνία, και αυτή κρατάει το ΓΥΜΝΟ slug: το generated/ambiguous-slugs δίνει
+  // «GR/nea-ionia» στην περιφέρεια Attica (67.134 κάτοικοι έναντι 31.884 της Μαγνησίας). Ώσπου να
+  // διαβαστεί εκείνο το αρχείο, αυτή η γραμμή έλειπε ΕΠΙΤΗΔΕΣ, επειδή δεν ξέραμε ποια από τις δύο
+  // πόλεις βρίσκει κανείς στο γυμνό slug και ένας λάθος νομός είναι ψευδής διαπίστωση. Τώρα το
+  // ξέρουμε, άρα ο νομός Αττικής είναι αληθινός εδώ — και η σκεπασμένη αδελφή της έχει τη δική της
+  // γραμμή, κλειδωμένη στη Θεσσαλία, λίγο πιο κάτω.
+  "gr/nea-ionia": { nomos: "Αττικής", klima: "attiko", genos: "f", gen: "Νέας Ιωνίας",
+    plaisio: "στο βόρειο λεκανοπέδιο, στη ζώνη των προσφυγικών συνοικισμών του 1923" },
   "gr/moskhaton": { nomos: "Αττικής", klima: "attiko", genos: "n", gen: "Μοσχάτου",
     nero: "thalassa",
     plaisio: "στις εκβολές του Κηφισού, ανάμεσα στην Αθήνα και στον Πειραιά" },
@@ -259,7 +267,7 @@ export const EL_POLEIS: Readonly<Record<string, ElPoliFakela>> = {
     plaisio: "στο νησί που φράζει τον κόλπο της Ελευσίνας απέναντι από τον Πειραιά" },
   "gr/elefsina": { nomos: "Αττικής", klima: "attiko", genos: "f", gen: "Ελευσίνας",
     nero: "thalassa",
-    plaisio: "στον μυχό του κλειστού κόλπου της Ελευσίνας, στην άκρη του Θριασίου" },
+    plaisio: "στον μυχό του ομώνυμου κλειστού κόλπου, στην άκρη του Θριασίου" },
   "gr/megara": { nomos: "Αττικής", klima: "attiko", genos: "np", gen: "Μεγάρων",
     nero: "thalassa",
     plaisio: "στο πέρασμα ανάμεσα στα Γεράνεια και στον Σαρωνικό" },
@@ -293,7 +301,7 @@ export const EL_POLEIS: Readonly<Record<string, ElPoliFakela>> = {
     plaisio: "στα νότια Μεσόγεια, ανάμεσα στην Πάνειο και στη θάλασσα" },
   "gr/rafina": { nomos: "Αττικής", klima: "attiko", genos: "f", gen: "Ραφήνας",
     anemos: "τα μελτέμια", nero: "thalassa", limani: true,
-    plaisio: "στο λιμάνι της ανατολικής Αττικής, απέναντι από την Εύβοια και τις Κυκλάδες" },
+    plaisio: "στο λιμάνι της ανατολικής ακτής, απέναντι από την Εύβοια και τις Κυκλάδες" },
   "gr/mandra": { nomos: "Αττικής", klima: "attiko", genos: "f", gen: "Μάνδρας",
     plaisio: "στο βόρειο Θριάσιο, στην έξοδο των ρεμάτων της Πάρνηθας" },
   "gr/markopoulo": { nomos: "Αττικής", klima: "attiko", genos: "n", gen: "Μαρκοπούλου",
@@ -364,14 +372,14 @@ export const EL_POLEIS: Readonly<Record<string, ElPoliFakela>> = {
   // ── Νομός Ημαθίας, Πέλλας, Πιερίας, Κιλκίς, Χαλκιδικής ──────────────────────────────────
   "gr/veroia": { nomos: "Ημαθίας", klima: "makedoniko", genos: "f", gen: "Βέροιας",
     thesi: "είναι η πρωτεύουσα του νομού Ημαθίας",
-    plaisio: "στο σκαλοπάτι ανάμεσα στο Βέρμιο και στην πεδιάδα της Ημαθίας" },
+    plaisio: "στο σκαλοπάτι ανάμεσα στο Βέρμιο και στην πεδιάδα" },
   "gr/naousa": { nomos: "Ημαθίας", klima: "makedoniko", genos: "f", gen: "Νάουσας",
     plaisio: "στις ανατολικές πλαγιές του Βερμίου, πάνω από τον κάμπο" },
   "gr/alexandreia": { nomos: "Ημαθίας", klima: "makedoniko", genos: "f", gen: "Αλεξάνδρειας",
-    plaisio: "στο κέντρο του κάμπου της Ημαθίας, ανάμεσα στον Αλιάκμονα και στον Λουδία" },
+    plaisio: "στο κέντρο του κάμπου, ανάμεσα στον Αλιάκμονα και στον Λουδία" },
   "gr/giannitsa": { nomos: "Πέλλας", klima: "makedoniko", genos: "np", gen: "Γιαννιτσών",
     anemos: "ο Βαρδάρης",
-    plaisio: "στην αποξηραμένη λεκάνη της λίμνης των Γιαννιτσών" },
+    plaisio: "στην αποξηραμένη λεκάνη της ομώνυμης λίμνης" },
   "gr/edessa": { nomos: "Πέλλας", klima: "makedoniko", genos: "f", gen: "Έδεσσας",
     plaisio: "πάνω στο βράχο απ' όπου πέφτουν οι καταρράκτες προς τον κάμπο" },
   "gr/katerini": { nomos: "Πιερίας", klima: "makedoniko", genos: "f", gen: "Κατερίνης",
@@ -379,21 +387,21 @@ export const EL_POLEIS: Readonly<Record<string, ElPoliFakela>> = {
     thesi: "είναι η πρωτεύουσα του νομού Πιερίας",
     plaisio: "στη στενή πεδιάδα ανάμεσα στον Όλυμπο και στον Θερμαϊκό" },
   "gr/dion": { nomos: "Πιερίας", klima: "makedoniko", genos: "n", gen: "Δίου",
-    plaisio: "ακριβώς στους πρόποδες του Ολύμπου, πάνω από τον κάμπο της Πιερίας" },
+    plaisio: "ακριβώς στους πρόποδες του Ολύμπου, πάνω από τον κάμπο" },
   "gr/platy": { nomos: "Ημαθίας", klima: "makedoniko", genos: "n", gen: "Πλατέος",
-    plaisio: "στον κάμπο της Ημαθίας, πάνω στον σιδηροδρομικό άξονα" },
+    plaisio: "στον ανοιχτό κάμπο, πάνω στον σιδηροδρομικό άξονα" },
   "gr/kilkis": { nomos: "Κιλκίς", klima: "makedoniko", genos: "n", gen: "Κιλκίς",
     thesi: "δίνει το όνομά του στον νομό Κιλκίς",
     plaisio: "στα υψώματα ανάμεσα στον Αξιό και στην οροσειρά των Κρουσίων" },
   "gr/polygyros": { nomos: "Χαλκιδικής", klima: "makedoniko", genos: "m", ait: "Πολύγυρο", gen: "Πολυγύρου",
     thesi: "είναι η πρωτεύουσα του νομού Χαλκιδικής",
-    plaisio: "στο κέντρο της Χαλκιδικής, ψηλά ανάμεσα στους τρεις κόλπους" },
+    plaisio: "στο κέντρο της χερσονήσου, ψηλά ανάμεσα στους τρεις κόλπους" },
   "gr/nea-moudhania": { nomos: "Χαλκιδικής", klima: "makedoniko", genos: "np", gen: "Νέων Μουδανιών",
     nero: "thalassa", limani: true,
-    plaisio: "στη ρίζα της Κασσάνδρας, στον κόλπο της Χαλκιδικής" },
+    plaisio: "στη ρίζα της Κασσάνδρας, πάνω στην ανοιχτή ακτή" },
   "gr/nea-kallikrateia": { nomos: "Χαλκιδικής", klima: "makedoniko", genos: "f", gen: "Νέας Καλλικράτειας",
     nero: "thalassa",
-    plaisio: "στην ακτή του Θερμαϊκού, στην είσοδο της Χαλκιδικής" },
+    plaisio: "στην ακτή του Θερμαϊκού, στην είσοδο της χερσονήσου" },
 
   // ── Νομοί Σερρών, Δράμας, Καβάλας, Ξάνθης, Ροδόπης, Έβρου ───────────────────────────────
   "gr/serres": { nomos: "Σερρών", klima: "makedoniko", genos: "fp", gen: "Σερρών",
@@ -401,7 +409,7 @@ export const EL_POLEIS: Readonly<Record<string, ElPoliFakela>> = {
     plaisio: "στην άκρη του κάμπου, κάτω από τον Λαϊλιά και πάνω από τον Στρυμόνα" },
   "gr/drama": { nomos: "Δράμας", klima: "makedoniko", genos: "f", gen: "Δράμας",
     thesi: "δίνει το όνομά της στον νομό Δράμας",
-    plaisio: "στους πρόποδες του Φαλακρού, στην κλειστή λεκάνη της Δράμας" },
+    plaisio: "στους πρόποδες του Φαλακρού, σε μια κλειστή λεκάνη" },
   "gr/kavala": { nomos: "Καβάλας", klima: "thrakiko", genos: "f", gen: "Καβάλας",
     anemos: "τα μελτέμια", nero: "thalassa", limani: true,
     thesi: "δίνει το όνομά της στον νομό Καβάλας",
@@ -413,7 +421,7 @@ export const EL_POLEIS: Readonly<Record<string, ElPoliFakela>> = {
     plaisio: "στον κόλπο δυτικά της Καβάλας, κάτω από το Παγγαίο" },
   "gr/xanthi": { nomos: "Ξάνθης", klima: "thrakiko", genos: "f", gen: "Ξάνθης",
     thesi: "δίνει το όνομά της στον νομό Ξάνθης",
-    plaisio: "εκεί που ο Κόσυνθος βγαίνει από τη Ροδόπη στην πεδιάδα της Θράκης" },
+    plaisio: "εκεί που ο Κόσυνθος βγαίνει από τη Ροδόπη στην πεδιάδα" },
   "gr/komotini": { nomos: "Ροδόπης", klima: "thrakiko", genos: "f", gen: "Κομοτηνής",
     thesi: "είναι η πρωτεύουσα του νομού Ροδόπης",
     plaisio: "στο μέσο της θρακικής πεδιάδας, ανάμεσα στη Ροδόπη και στη θάλασσα" },
@@ -422,7 +430,7 @@ export const EL_POLEIS: Readonly<Record<string, ElPoliFakela>> = {
   "gr/alexandroupoli": { nomos: "Έβρου", klima: "thrakiko", genos: "f", gen: "Αλεξανδρούπολης",
     anemos: "τα μελτέμια", nero: "thalassa", limani: true,
     thesi: "είναι η πρωτεύουσα του νομού Έβρου",
-    plaisio: "στην ανοιχτή ακτή του Θρακικού Πελάγους, δυτικά του δέλτα του Έβρου" },
+    plaisio: "στην ανοιχτή ακτή, δυτικά του δέλτα του Έβρου" },
   "gr/orestiada": { nomos: "Έβρου", klima: "thrakiko", genos: "f", gen: "Ορεστιάδας",
     plaisio: "στο βορειότερο άκρο της χώρας, στην κοιλάδα του Έβρου" },
   "gr/didymoteicho": { nomos: "Έβρου", klima: "thrakiko", genos: "n", gen: "Διδυμοτείχου",
@@ -454,10 +462,17 @@ export const EL_POLEIS: Readonly<Record<string, ElPoliFakela>> = {
   "gr/volos": { nomos: "Μαγνησίας", klima: "thessaliko", genos: "m", ait: "Βόλο", gen: "Βόλου",
     nero: "thalassa", limani: true,
     thesi: "είναι η πρωτεύουσα του νομού Μαγνησίας",
-    plaisio: "στον μυχό του Παγασητικού, στριμωγμένος ανάμεσα στο Πήλιο και στη θάλασσα" },
+    plaisio: "στον μυχό του Παγασητικού, στριμωγμένος ανάμεσα στην πλαγιά και στη θάλασσα" },
+  // Η ΣΚΕΠΑΣΜΕΝΗ Νέα Ιωνία της Μαγνησίας, 31.884 κάτοικοι, δυτική συνέχεια του Βόλου. Το γυμνό
+  // slug ανήκει στην αττική συνονόματή της, άρα ΑΥΤΟ το κλειδί φέρνει την περιφέρεια μέσα του και
+  // το elPoliFakela το δίνει ΜΟΝΟ σε τόπο που κουβαλάει `region: "thessaly"`. Η σελίδα της είναι
+  // /weather/greece/thessaly/nea-ionia και από την v1.38.69 του main είναι indexable, γιατί
+  // περνάει τις δέκα χιλιάδες του SHADOWED_TWIN_MIN_POP.
+  "gr/thessaly/nea-ionia": { nomos: "Μαγνησίας", klima: "thessaliko", genos: "f", gen: "Νέας Ιωνίας",
+    plaisio: "στη δυτική συνέχεια του Βόλου, πέρα από τον Κραυσίδωνα" },
   "gr/trikala": { nomos: "Τρικάλων", klima: "thessaliko", genos: "np", gen: "Τρικάλων",
     thesi: "δίνουν το όνομά τους στον νομό Τρικάλων",
-    plaisio: "στη δυτική άκρη του κάμπου, εκεί που ο Ληθαίος βγαίνει από την Πίνδο" },
+    plaisio: "στη δυτική άκρη του κάμπου, εκεί που ο Ληθαίος κατεβαίνει από τα βουνά" },
   "gr/karditsa": { nomos: "Καρδίτσας", klima: "thessaliko", genos: "f", gen: "Καρδίτσας",
     thesi: "δίνει το όνομά της στον νομό Καρδίτσας",
     plaisio: "στον νότιο θεσσαλικό κάμπο, κάτω από τα Άγραφα" },
@@ -491,7 +506,7 @@ export const EL_POLEIS: Readonly<Record<string, ElPoliFakela>> = {
     plaisio: "στον κλειστό όρμο απέναντι από την Κέρκυρα" },
   "gr/parga": { nomos: "Πρέβεζας", klima: "ipeirotiko", genos: "f", gen: "Πάργας",
     nero: "thalassa",
-    plaisio: "στον βραχώδη όρμο του Ιονίου, κάτω από το βενετσιάνικο κάστρο" },
+    plaisio: "στον βραχώδη όρμο, κάτω από το βενετσιάνικο κάστρο" },
   "gr/anatoli": { nomos: "Ιωαννίνων", klima: "ipeirotiko", genos: "f", gen: "Ανατολής",
     plaisio: "στην ανατολική συνέχεια των Ιωαννίνων, προς τον Μιτσικέλι" },
 
@@ -511,7 +526,7 @@ export const EL_POLEIS: Readonly<Record<string, ElPoliFakela>> = {
   "gr/argostolion": { nomos: "Κεφαλληνίας", klima: "ionio", genos: "n", gen: "Αργοστολίου",
     anemos: "ο μαΐστρος", nero: "thalassa", limani: true,
     thesi: "είναι η πρωτεύουσα του νομού Κεφαλληνίας",
-    plaisio: "στον κλειστό κόλπο του Αργοστολίου, κάτω από τον Αίνο" },
+    plaisio: "στον ομώνυμο κλειστό κόλπο, κάτω από τον Αίνο" },
 
   // ── Δυτική Ελλάδα ────────────────────────────────────────────────────────────────────────
   "gr/patra": { nomos: "Αχαΐας", klima: "dytiko", genos: "f", gen: "Πάτρας",
@@ -523,12 +538,12 @@ export const EL_POLEIS: Readonly<Record<string, ElPoliFakela>> = {
     plaisio: "στην πεδιάδα ανάμεσα στην Τριχωνίδα και στον Αχελώο" },
   "gr/pyrgos": { nomos: "Ηλείας", klima: "dytiko", genos: "m", ait: "Πύργο", gen: "Πύργου",
     thesi: "είναι η πρωτεύουσα του νομού Ηλείας",
-    plaisio: "στον κάμπο της Ηλείας, λίγα χιλιόμετρα από τη θάλασσα του Ιονίου" },
+    plaisio: "στον κάμπο, λίγα χιλιόμετρα από τη θάλασσα του Ιονίου" },
   "gr/aigio": { nomos: "Αχαΐας", klima: "dytiko", genos: "n", gen: "Αιγίου",
     nero: "thalassa",
     plaisio: "στο άνδηρο πάνω από τον Κορινθιακό, απέναντι από τον Παρνασσό" },
   "gr/amaliada": { nomos: "Ηλείας", klima: "dytiko", genos: "f", gen: "Αμαλιάδας",
-    plaisio: "στον κάμπο της βόρειας Ηλείας, κοντά στην ακτή του Κυλλήνης" },
+    plaisio: "στον βόρειο κάμπο, κοντά στην ακτή του Κυλλήνης" },
   "gr/mesolongi": { nomos: "Αιτωλοακαρνανίας", klima: "dytiko", genos: "n", gen: "Μεσολογγίου",
     nero: "thalassa",
     thesi: "είναι η πρωτεύουσα του νομού Αιτωλοακαρνανίας",
@@ -542,7 +557,7 @@ export const EL_POLEIS: Readonly<Record<string, ElPoliFakela>> = {
   "gr/gastouni": { nomos: "Ηλείας", klima: "dytiko", genos: "f", gen: "Γαστούνης",
     plaisio: "στον κάτω ρου του Πηνειού της Ηλείας, κοντά στη δυτική ακτή" },
   "gr/archaia-olympia": { nomos: "Ηλείας", klima: "dytiko", genos: "f", gen: "Αρχαίας Ολυμπίας",
-    plaisio: "στη συμβολή του Αλφειού με τον Κλαδέο, μέσα στο δάσος της Ηλείας" },
+    plaisio: "στη συμβολή του Αλφειού με τον Κλαδέο, μέσα στο δάσος" },
   "gr/paralia": { nomos: "Αχαΐας", klima: "dytiko", genos: "f", gen: "Παραλίας",
     nero: "thalassa",
     plaisio: "στην ακτή νότια της Πάτρας, πάνω στον Πατραϊκό" },
@@ -563,7 +578,7 @@ export const EL_POLEIS: Readonly<Record<string, ElPoliFakela>> = {
   "gr/orchomenos": { nomos: "Βοιωτίας", klima: "sterea", genos: "m", ait: "Ορχομενό", gen: "Ορχομενού",
     plaisio: "στην αποξηραμένη λεκάνη της Κωπαΐδας" },
   "gr/makrakomi": { nomos: "Φθιώτιδας", klima: "sterea", genos: "f", gen: "Μακρακώμης",
-    plaisio: "στην άνω κοιλάδα του Σπερχειού, ανάμεσα στην Οίτη και στα Άγραφα" },
+    plaisio: "στην άνω κοιλάδα του Σπερχειού, κάτω από τα Άγραφα" },
   "gr/nea-artaki": { nomos: "Εύβοιας", klima: "sterea", genos: "f", gen: "Νέας Αρτάκης",
     nero: "thalassa",
     plaisio: "στην ακτή του Ευβοϊκού, βόρεια της Χαλκίδας" },
@@ -579,7 +594,7 @@ export const EL_POLEIS: Readonly<Record<string, ElPoliFakela>> = {
     plaisio: "στην είσοδο του Ισθμού, πάνω στον Κορινθιακό κόλπο" },
   "gr/tripoli": { nomos: "Αρκαδίας", klima: "oreino", genos: "f", gen: "Τρίπολης",
     thesi: "είναι η πρωτεύουσα του νομού Αρκαδίας",
-    plaisio: "στο κλειστό οροπέδιο της Αρκαδίας, στα εξακόσια πενήντα μέτρα" },
+    plaisio: "στο κλειστό οροπέδιο, στα εξακόσια πενήντα μέτρα" },
   "gr/argos": { nomos: "Αργολίδας", klima: "peloponnisiako", genos: "n", gen: "Άργους",
     plaisio: "στον πυθμένα της αργολικής πεδιάδας, κάτω από τη Λάρισα του Άργους" },
   "gr/nafplio": { nomos: "Αργολίδας", klima: "peloponnisiako", genos: "n", gen: "Ναυπλίου",
@@ -600,7 +615,7 @@ export const EL_POLEIS: Readonly<Record<string, ElPoliFakela>> = {
   "gr/irakleion": { nomos: "Ηρακλείου", klima: "kritiko", genos: "n", gen: "Ηρακλείου",
     anemos: "τα μελτέμια", nero: "thalassa", limani: true,
     thesi: "δίνει το όνομά του στον νομό Ηρακλείου",
-    plaisio: "στη βόρεια ακτή της Κρήτης, ανάμεσα στον Γιούχτα και στο ενετικό λιμάνι" },
+    plaisio: "στη βόρεια ακτή του νησιού, ανάμεσα στον Γιούχτα και στο ενετικό λιμάνι" },
   "gr/chania": { nomos: "Χανίων", klima: "kritiko", genos: "np", gen: "Χανίων",
     anemos: "τα μελτέμια", nero: "thalassa", limani: true,
     thesi: "δίνουν το όνομά τους στον νομό Χανίων",
@@ -615,10 +630,10 @@ export const EL_POLEIS: Readonly<Record<string, ElPoliFakela>> = {
     plaisio: "στον κόλπο του Μιραμπέλλου, γύρω από τη λιμνοθάλασσα του Βουλισμένου" },
   "gr/ierapetra": { nomos: "Λασιθίου", klima: "kritiko-notio", genos: "f", gen: "Ιεράπετρας",
     nero: "thalassa",
-    plaisio: "στη νότια ακτή της Κρήτης, στο στενότερο σημείο του νησιού" },
+    plaisio: "στη νότια ακτή, στο στενότερο σημείο του νησιού" },
   "gr/sitia": { nomos: "Λασιθίου", klima: "kritiko-notio", genos: "f", gen: "Σητείας",
     nero: "thalassa", limani: true,
-    plaisio: "στο ανατολικό άκρο της Κρήτης, πάνω από τον κόλπο της Σητείας" },
+    plaisio: "στο ανατολικό άκρο του νησιού, πάνω από τον ομώνυμο κόλπο" },
   "gr/nea-alikarnassos": { nomos: "Ηρακλείου", klima: "kritiko", genos: "f", gen: "Νέας Αλικαρνασσού",
     nero: "thalassa",
     plaisio: "ανατολικά του Ηρακλείου, δίπλα στο αεροδρόμιο και στην ακτή" },
@@ -626,7 +641,7 @@ export const EL_POLEIS: Readonly<Record<string, ElPoliFakela>> = {
     nero: "thalassa",
     plaisio: "στη δυτική συνέχεια του Ηρακλείου, πάνω στη βόρεια ακτή" },
   "gr/arkalochori": { nomos: "Ηρακλείου", klima: "kritiko", genos: "n", gen: "Αρκαλοχωρίου",
-    plaisio: "στο εσωτερικό οροπέδιο της κεντρικής Κρήτης, νότια του Ηρακλείου" },
+    plaisio: "στο εσωτερικό οροπέδιο του νησιού, νότια του Ηρακλείου" },
 
   // ── Νησιά του Αιγαίου ────────────────────────────────────────────────────────────────────
   "gr/rodos": { nomos: "Δωδεκανήσου", klima: "aigaio", genos: "f", ait: "Ρόδο", gen: "Ρόδου",
@@ -641,7 +656,7 @@ export const EL_POLEIS: Readonly<Record<string, ElPoliFakela>> = {
     plaisio: "στον κλειστό όρμο της Πόθιας, ανάμεσα σε γυμνούς ασβεστολιθικούς όγκους" },
   "gr/karpathos": { nomos: "Δωδεκανήσου", klima: "aigaio", genos: "f", ait: "Κάρπαθο", gen: "Καρπάθου",
     anemos: "τα μελτέμια", nero: "thalassa", limani: true,
-    plaisio: "στο πέρασμα ανάμεσα στη Ρόδο και στην Κρήτη, στο πιο ανεμοδαρμένο σημείο του Αιγαίου" },
+    plaisio: "στο πέρασμα ανάμεσα στη Ρόδο και στην Κρήτη, στο πιο ανεμοδαρμένο σημείο του πελάγους" },
   "gr/ialysos": { nomos: "Δωδεκανήσου", klima: "aigaio", genos: "f", gen: "Ιαλυσού",
     anemos: "τα μελτέμια", nero: "thalassa",
     plaisio: "στη δυτική ακτή της Ρόδου, κάτω από το Φιλέρημο" },
@@ -668,10 +683,10 @@ export const EL_POLEIS: Readonly<Record<string, ElPoliFakela>> = {
   "gr/ermoupolis": { nomos: "Κυκλάδων", klima: "aigaio", genos: "f", gen: "Ερμούπολης",
     anemos: "τα μελτέμια", nero: "thalassa", limani: true,
     thesi: "είναι η πρωτεύουσα του νομού Κυκλάδων",
-    plaisio: "στο αμφιθεατρικό λιμάνι της Σύρου, στο κέντρο των Κυκλάδων" },
+    plaisio: "στο αμφιθεατρικό λιμάνι της Σύρου, στο κέντρο του αρχιπελάγους" },
   "gr/mykonos": { nomos: "Κυκλάδων", klima: "aigaio", genos: "f", ait: "Μύκονο", gen: "Μυκόνου",
     anemos: "τα μελτέμια", nero: "thalassa", limani: true,
-    plaisio: "στο γυμνό από δέντρα νησί των βόρειων Κυκλάδων, απέναντι από τη Δήλο" },
+    plaisio: "στο γυμνό από δέντρα νησί του βόρειου συμπλέγματος, απέναντι από τη Δήλο" },
   // ── Τα υπόλοιπα προάστια της Αττικής και της Θεσσαλονίκης ───────────────────────────────
   // Μικρότερα από τα παραπάνω, ίδιος νομός και ίδιο κλίμα — μόνο το πλαίσιο τα ξεχωρίζει, και
   // γι' αυτό είναι υποχρεωτικό.
@@ -696,11 +711,11 @@ export const EL_POLEIS: Readonly<Record<string, ElPoliFakela>> = {
     plaisio: "στα βόρεια προάστια, πάνω στον άξονα της Κηφισίας" },
   "gr/limin-mesoyaias": { nomos: "Αττικής", klima: "attiko", genos: "m", ait: "Λιμένα Μεσογαίας", gen: "Λιμένος Μεσογαίας",
     nero: "thalassa", limani: true,
-    plaisio: "στο Πόρτο Ράφτη, στον κλειστό όρμο της ανατολικής Αττικής" },
+    plaisio: "στο Πόρτο Ράφτη, στον κλειστό όρμο της ανατολικής ακτής" },
   "gr/zefyri": { nomos: "Αττικής", klima: "attiko", genos: "n", gen: "Ζεφυρίου",
     plaisio: "στο βορειοδυτικό λεκανοπέδιο, στην πεδιάδα κάτω από την Πάρνηθα" },
   "gr/agios-stefanos": { nomos: "Αττικής", klima: "attiko", genos: "m", ait: "Άγιο Στέφανο", gen: "Αγίου Στεφάνου",
-    plaisio: "στο βόρειο άκρο της Αττικής, στο πέρασμα προς την Οινόη" },
+    plaisio: "στο βόρειο άκρο του λεκανοπεδίου, στο πέρασμα προς την Οινόη" },
   "gr/nea-chalkidona": { nomos: "Αττικής", klima: "attiko", genos: "f", gen: "Νέας Χαλκηδόνας",
     plaisio: "στο βόρειο λεκανοπέδιο, δίπλα στη Νέα Φιλαδέλφεια" },
   "gr/lykovrysi": { nomos: "Αττικής", klima: "attiko", genos: "f", gen: "Λυκόβρυσης",
@@ -779,7 +794,7 @@ export const KLIMA_EPITHETO: Readonly<Record<ElKlima, string>> = {
  *  οποίο», ποτέ ελεύθερες. Είναι πλήρεις κύριες προτάσεις με δικό τους υποκείμενο· κολλημένες
  *  απευθείας πίσω από ουσιαστικό θα έφτιαχναν δύο υποκείμενα στην ίδια περίοδο. */
 export const KLIMA_MICHANISMOS: Readonly<Record<ElKlima, string>> = {
-  "attiko": "η οροσειρά της Πίνδου κρατάει τις δυτικές βροχές και αφήνει στο λεκανοπέδιο λιγότερα από τετρακόσια χιλιοστά τον χρόνο",
+  "attiko": "το ορεινό φράγμα στα δυτικά κρατάει τις βροχές και αφήνει στο λεκανοπέδιο λιγότερα από τετρακόσια χιλιοστά τον χρόνο",
   "thermaikos": "ο κλειστός μυχός του κόλπου κρατάει την υγρασία ενώ η πεδιάδα πίσω του αφήνει το κρύο να κατέβει ελεύθερα",
   "makedoniko": "η θάλασσα είναι πολύ μακριά για να μετριάσει οτιδήποτε και η διαφορά ανάμεσα στο ξημέρωμα και στο απόγευμα είναι η μεγαλύτερη της χώρας",
   "thrakiko": "οι ψυχρές μάζες κατεβαίνουν από τον βορρά χωρίς εμπόδιο και η θάλασσα του Θρακικού δεν προλαβαίνει να τις ζεστάνει",
@@ -822,29 +837,53 @@ export interface ElPoliRef {
   name: string;
   slug?: string;
   /** Συνώνυμος τόπος σκεπασμένος μέσα στην ίδια χώρα δεν κληρονομεί την καρτέλα του κύριου —
-   *  ίδιος κανόνας με το city-desc-overrides και για τον ίδιο λόγο. */
+   *  ίδιος κανόνας με το city-desc-overrides και για τον ίδιο λόγο. Από την 07.10.2026 όμως ΜΠΟΡΕΙ
+   *  να έχει τη ΔΙΚΗ του καρτέλα, αρκεί να είναι κλειδωμένη στην περιφέρειά του· δες elKleidia. */
   shadowed?: boolean;
+  /** Το slug της περιφέρειας (admin1) όπως το δίνει ο Ορτσσπεϊχερ — «attica», «thessaly».
+   *
+   *  ΓΙΑΤΙ ΥΠΑΡΧΕΙ. Δεκαέξι ελληνικά slug τα κρατούν ΔΥΟ ή περισσότεροι οικισμοί (generated/
+   *  ambiguous-slugs). Το γυμνό slug πηγαίνει στον μεγαλύτερο, και ο δεύτερος ζει στη διεύθυνση
+   *  /weather/greece/<περιφέρεια>/<slug> — σελίδα που από την v1.38.69 του main ΕΙΝΑΙ indexable
+   *  όταν ο τόπος περνάει τις δέκα χιλιάδες (SHADOWED_TWIN_MIN_POP). Χωρίς αυτό το πεδίο η
+   *  σκεπασμένη Νέα Ιωνία της Μαγνησίας — 31.884 κάτοικοι, δική της διεύθυνση — έμενε η μόνη
+   *  ελληνική πόλη πάνω από το κατώφλι χωρίς ελληνική παράγραφο. */
+  region?: string;
 }
 
 /** Τα κλειδιά με τα οποία μπορεί να αναζητηθεί ένας τόπος — το slug που φέρνει ο καλών και,
  *  δεύτερο, το slug του ονόματος. Ξαναγραμμένο εδώ αντί να εισαχθεί από το city-desc-overrides,
  *  γιατί εκείνο το άρθρωμα σέρνει πίσω του δεκάδες megabyte πορτρέτων και τίποτε από αυτά δεν
  *  χρειάζεται για να διαβαστεί ένα κλειδί. */
-function elKleidia(name: string, slug?: string): string[] {
-  const keys: string[] = [];
-  if (slug) keys.push(`gr/${slug.toLowerCase()}`);
+function elKleidia(name: string, slug?: string, region?: string): { perifereia: string[]; gymna: string[] } {
+  const gymna: string[] = [];
+  if (slug) gymna.push(`gr/${slug.toLowerCase()}`);
   const bySlugify = `gr/${slugify(name)}`;
-  if (!keys.includes(bySlugify)) keys.push(bySlugify);
-  return keys;
+  if (!gymna.includes(bySlugify)) gymna.push(bySlugify);
+  const r = region?.toLowerCase();
+  // Το περιφερειακό κλειδί μπαίνει ΠΡΩΤΟ: όπου υπάρχει, είναι το πιο συγκεκριμένο που έχουμε.
+  const perifereia = r ? gymna.map((k) => `gr/${r}/${k.slice(3)}`) : [];
+  return { perifereia, gymna };
+}
+
+/** Όλα τα κλειδιά ενός τόπου, για τον φύλακα και για τη μέτρηση της εμβέλειας. */
+export function elOlaTaKleidia(name: string, slug?: string, region?: string): string[] {
+  const { perifereia, gymna } = elKleidia(name, slug, region);
+  return [...perifereia, ...gymna];
 }
 
 /** Η ελληνική καρτέλα ενός τόπου, ή undefined. Απαντάει μόνο για την Ελλάδα: ο φύλακας της
  *  ΓΛΩΣΣΑΣ είναι στον καλούντα, γιατί μόνο αυτός ξέρει σε ποια γλώσσα σχεδιάζεται η σελίδα. */
 export function elPoliFakela(place: ElPoliRef): ElPoliFakela | undefined {
-  if (place.shadowed) return undefined;
   const cc = place.countryCode;
   if (!cc || !EL_CC.has(cc.toUpperCase())) return undefined;
-  for (const key of elKleidia(place.name, place.slug)) {
+  const { perifereia, gymna } = elKleidia(place.name, place.slug, place.region);
+  // Ο ΚΑΝΟΝΑΣ ΤΗΣ ΣΚΙΑΣ, ξαναγραμμένος και όχι καταργημένος: ένας σκεπασμένος συνώνυμος δεν
+  // ΚΛΗΡΟΝΟΜΕΙ ποτέ την καρτέλα του γυμνού slug — εκείνη μιλάει για την άλλη πόλη και ο νομός
+  // της θα ήταν ΨΕΥΔΗΣ διαπίστωση. Μπορεί όμως να έχει τη δική του, κλειδωμένη στην περιφέρειά
+  // του, και τότε η διαπίστωση είναι αληθινή για ΑΥΤΟΝ. Χωρίς περιφέρεια δεν απομένει τίποτε:
+  // το `perifereia` είναι κενό και η σκεπασμένη πόλη παίρνει undefined, όπως πριν.
+  for (const key of place.shadowed ? perifereia : [...perifereia, ...gymna]) {
     const row = EL_POLEIS[key];
     if (row) return row;
   }

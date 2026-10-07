@@ -42,6 +42,7 @@ import {
   EL_CC,
   EL_POLEIS,
   EL_POLEIS_KLEIDIA,
+  type ElKlima,
   KLIMA_EPITHETO,
   KLIMA_MICHANISMOS,
   KLIMA_MICHANISMOS_2,
@@ -70,13 +71,32 @@ import {
   elViewTitle,
 } from "./el-city-copy";
 import { cityVerticalDescription } from "./city-vertical-meta";
+import { AMBIGUOUS_SLUGS, AMBIGUOUS_TWINS } from "@/generated/ambiguous-slugs";
+
+/** Die Zwillingstabelle als Map: "GR/<slug>" -> [[regionSlug, regionName, haeltDenBlossenSlug]]. */
+const AMB_TWINS = new Map(AMBIGUOUS_TWINS as unknown as Iterable<[string, [string, string, boolean][]]>);
 
 const KLEIDIA = EL_POLEIS_KLEIDIA;
 
 /** Der Ort, wie die Ansichten ihn durchreichen — Name und Slug aus dem Schlüssel. */
 function topos(kleidi: string) {
-  const slug = kleidi.slice(3);
-  return { name: slug, slug, countryCode: "GR" };
+  const rest = kleidi.slice(3);
+  const i = rest.indexOf("/");
+  // `gr/<perifereia>/<slug>` gehoert einem VERDECKTEN Zwilling, und die Route reicht ihn genau so
+  // durch: mit Region UND mit shadowed. Ohne beides findet er seine Zeile nicht — das ist der Sinn.
+  if (i >= 0) {
+    const region = rest.slice(0, i);
+    const slug = rest.slice(i + 1);
+    return { name: slug, slug, countryCode: "GR", region, shadowed: true };
+  }
+  return { name: rest, slug: rest, countryCode: "GR" };
+}
+
+/** Das blosse Ortsslug eines Schluessels, ohne die Region. */
+function gymnoSlug(kleidi: string): string {
+  const rest = kleidi.slice(3);
+  const i = rest.indexOf("/");
+  return i >= 0 ? rest.slice(i + 1) : rest;
 }
 
 /** Die griechischsprachigen Nachbarn und ein paar beliebige andere Länder. Zypern zuerst. */
@@ -127,20 +147,45 @@ describe("el-city-copy: das Tor", () => {
     expect(EL_CC.has("CY")).toBe(false);
   });
 
-  it("bedient keinen verdeckten Namensvetter", () => {
-    for (const k of KLEIDIA.slice(0, 20)) {
-      const p = { ...topos(k), shadowed: true };
+  it("gibt einem verdeckten Namensvetter NIE die Zeile des blossen Slugs", () => {
+    // Die Zusage ist nicht «verdeckt heisst nichts», sondern «verdeckt ERBT nicht»: die Zeile des
+    // blossen Slugs spricht von der ANDEREN Stadt, und ihr Nomos waere hier eine falsche Aussage.
+    // Ohne Region bleibt dem Zwilling also nichts — mit seiner eigenen, regionsqualifizierten
+    // Zeile bekommt er seine eigene, und die ist fuer ihn wahr (Test darunter).
+    for (const k of KLEIDIA.filter((x) => !x.slice(3).includes("/")).slice(0, 20)) {
+      const p = { ...topos(k), shadowed: true, region: undefined };
       expect(elPoliFakela(p)).toBeUndefined();
       expect(elCityCopy("weather", "el", p)).toBeUndefined();
       expect(elCityFaq("el", p)).toEqual([]);
+      // Und auch MIT einer Region darf er die blosse Zeile nicht erben.
+      const q = { ...topos(k), shadowed: true, region: "thessaly" };
+      expect(elPoliFakela(q)).toBeUndefined();
+    }
+  });
+
+  it("gibt einem verdeckten Zwilling seine EIGENE, regionsqualifizierte Zeile", () => {
+    const regional = KLEIDIA.filter((k) => k.slice(3).includes("/"));
+    expect(regional.length, "keine regionsqualifizierte Zeile mehr in der Tabelle").toBeGreaterThan(0);
+    for (const k of regional) {
+      const p = topos(k); // traegt region UND shadowed
+      expect(elPoliFakela(p), `${k} findet seine eigene Zeile nicht`).toBeDefined();
+      expect(elCityCopy("weather", "el", p), `${k} ohne Absatz`).toBeTruthy();
+      // Dieselbe Stadt OHNE Region faellt auf nichts zurueck, nicht auf die Zeile des Zwillings.
+      expect(elPoliFakela({ ...p, region: undefined })).toBeUndefined();
     }
   });
 });
 
 describe("el-city-facts: die Tabelle", () => {
   it("fuehrt jeden Schluessel als gr/<slug> in Kleinschreibung", () => {
-    const bad = KLEIDIA.filter((k) => k !== k.toLowerCase() || !k.startsWith("gr/") || slugify(k.slice(3)) !== k.slice(3));
-    expect(bad, `kein gr/<slug>: ${JSON.stringify(bad)}`).toEqual([]);
+    // Zwei erlaubte Formen: `gr/<slug>` und, fuer einen verdeckten Zwilling, `gr/<region>/<slug>`.
+    const bad = KLEIDIA.filter((k) => {
+      if (k !== k.toLowerCase() || !k.startsWith("gr/")) return true;
+      const teile = k.slice(3).split("/");
+      if (teile.length > 2) return true;
+      return teile.some((s) => slugify(s) !== s);
+    });
+    expect(bad, `kein gr/<slug> und kein gr/<region>/<slug>: ${JSON.stringify(bad)}`).toEqual([]);
   });
 
   it("gibt jeder Zeile einen Nomos im GENITIV", () => {
@@ -217,6 +262,86 @@ describe("el-city-facts: die Tabelle", () => {
   it("gibt `limani` nur Orten, die auch am Wasser liegen", () => {
     const bad = KLEIDIA.filter((k) => EL_POLEIS[k]!.limani && EL_POLEIS[k]!.nero !== "thalassa");
     expect(bad, `Faehrhafen ohne Meer: ${JSON.stringify(bad)}`).toEqual([]);
+  });
+
+  // ── KEIN EIGENNAME ZWEIMAL IN EINER PERIODE ────────────────────────────────────────────────
+  //
+  // Gefunden am 07.10.2026 beim Review der eigenen Arbeit, und zwar durch LESEN der gerenderten
+  // Ausgabe, nicht durch einen Test: der Klimatyp `attiko` nannte die Pindos im Klimanamen UND im
+  // Mechanismus, also stand in jedem Satz der rund vierzig attischen Orte «στη σκιά βροχής της
+  // Πίνδου, ... η οροσειρά της Πίνδου κρατάει». Gemessen 836 Saetze. Dazu 28 weitere Zeilen, deren
+  // `plaisio` ein Wort mit dem Klimatext oder mit dem Nomos teilte.
+  //
+  // Dies ist dieselbe Klasse wie «κλίμα» zweimal, nur mit Eigennamen — und dieselbe Klasse, die in
+  // der ITALIENISCHEN Schicht als «Ναυάγιο Ναυάγιο» auftrat. Der Mechanismus bedient viele Orte,
+  // das `plaisio` genau einen: deshalb wird im Konfliktfall IMMER das plaisio umgeschrieben.
+  const GROSS = /(?<![Α-Ωα-ωΆ-Ώά-ώ])[ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩΆΈΉΊΌΎΏ][α-ωάέήίόύώϊϋΐΰ]{3,}/gu;
+  // «Κοπέν» ist die zweite Haelfte von «Köppen» in griechischer Schreibung und kein Ortsname.
+  const KEIN_NAME = new Set(["Κοπέν", "Αυτό", "Αυτή", "Στην", "Στη", "Στον", "Στο", "Στα", "Στις", "Στους"]);
+  const eigennamen = (s: string) => [...s.matchAll(GROSS)].map((m) => m[0]).filter((w) => !KEIN_NAME.has(w));
+
+  it("laesst keinen Klimatyp seinen Berg im Mechanismus wiederholen", () => {
+    const schlimm: string[] = [];
+    for (const k of Object.keys(KLIMA_ONOMA) as ElKlima[]) {
+      const imNamen = new Set([...eigennamen(KLIMA_ONOMA[k] ?? ""), ...eigennamen(KLIMA_EPITHETO[k] ?? "")]);
+      for (const tab of [KLIMA_MICHANISMOS, KLIMA_MICHANISMOS_2]) {
+        const m = tab[k];
+        if (!m) continue;
+        const doppelt = [...new Set(eigennamen(m).filter((w) => imNamen.has(w)))];
+        if (doppelt.length) schlimm.push(`${k}: ${doppelt.join(", ")}`);
+      }
+    }
+    expect(schlimm, `Klimaname und Mechanismus nennen denselben Eigennamen: ${JSON.stringify(schlimm)}`).toEqual([]);
+  });
+
+  it("laesst kein `plaisio` ein Wort mit seinem eigenen Klimatext teilen", () => {
+    const schlimm: string[] = [];
+    for (const [key, f] of Object.entries(EL_POLEIS)) {
+      const imPlaisio = new Set(eigennamen(f.plaisio));
+      for (const s of [KLIMA_ONOMA[f.klima], KLIMA_EPITHETO[f.klima], KLIMA_MICHANISMOS[f.klima], KLIMA_MICHANISMOS_2[f.klima]]) {
+        if (!s) continue;
+        const doppelt = [...new Set(eigennamen(s).filter((w) => imPlaisio.has(w)))];
+        if (doppelt.length) schlimm.push(`${key} (${f.klima}): ${doppelt.join(", ")}`);
+      }
+    }
+    expect(schlimm, `plaisio und Klimatext nennen denselben Eigennamen: ${JSON.stringify(schlimm)}`).toEqual([]);
+  });
+
+  it("nennt den Nomos im `plaisio` nur dort, wo das Wort einen ANDEREN Ort bezeichnet", () => {
+    // Die Regel ist NICHT «das plaisio darf den Nomos nicht nennen». Gemessen am 07.10.2026 taten
+    // das 41 Zeilen, und in 24 davon bezeichnet das Wort nicht den Nomos, sondern die STADT, die
+    // INSEL oder den FLUSS gleichen Namens — «στα δυτικά υψώματα της Θεσσαλονίκης» meint die Stadt,
+    // und ohne sie hiesse es «auf den westlichen Hoehen» von nichts. Genau diese 24 stehen hier
+    // benannt; die anderen 17 sind umgeschrieben. Eine NEUE Zeile, die den Nomos als Region nennt,
+    // faellt damit auf, statt still durchzugehen — und wer eine berechtigte hinzufuegt, schreibt
+    // sie hier mit dazu und sagt im Commit, welcher Ort gemeint ist.
+    const BERECHTIGT = new Set([
+      // Vororte und Satelliten der STADT Thessaloniki
+      "gr/stavroupoli", "gr/oraiokastro", "gr/thermi", "gr/chalkidona", "gr/epanomi", "gr/koufalia",
+      "gr/efkarpia", "gr/menemeni", "gr/pefka",
+      // der STADT Kavala
+      "gr/chrysoupolis", "gr/eleftheres",
+      // dem GEBIRGE Rodopi
+      "gr/arriana",
+      // dem FLUSS Evros
+      "gr/alexandroupoli", "gr/orestiada",
+      // dem SEE von Kastoria
+      "gr/argos-orestiko",
+      // den STAEDTEN Larisa, Ioannina, Iraklio
+      "gr/giannouli", "gr/anatoli", "gr/nea-alikarnassos", "gr/gazi", "gr/arkalochori",
+      // dem FLUSS Pineios von Ilia (nicht dem thessalischen gleichen Namens — daher der Zusatz)
+      "gr/gastouni",
+      // den INSELN Lesbos und Samos
+      "gr/mytilene", "gr/neon-karlovasion", "gr/pythagoreio",
+    ]);
+    const nennen = Object.entries(EL_POLEIS)
+      .filter(([, f]) => eigennamen(f.plaisio).includes(f.nomos))
+      .map(([k]) => k);
+    const unerwartet = nennen.filter((k) => !BERECHTIGT.has(k));
+    expect(unerwartet, `plaisio nennt den Nomos ohne Grund: ${JSON.stringify(unerwartet)}`).toEqual([]);
+    // Und die Liste darf nicht Zeilen fuehren, die es nicht mehr gibt.
+    const tot = [...BERECHTIGT].filter((k) => !nennen.includes(k));
+    expect(tot, `in der Liste, aber nicht mehr im Befund: ${JSON.stringify(tot)}`).toEqual([]);
   });
 
   it("nennt in jedem `thesi` den Nomos, weil das der Zweck des Feldes ist", () => {
@@ -828,8 +953,44 @@ describe("el-city-copy: erreicht die Tabelle echte Orte?", () => {
   });
 
   it("hat keinen Schluessel, den der Ortsspeicher nicht kennt", () => {
-    const fremd = KLEIDIA.filter((k) => !SLUGS.has(k));
+    // Ein regionsqualifizierter Schluessel traegt dasselbe Ortsslug wie sein Zwilling, also wird er
+    // dafuer zurueckgefuehrt: der Speicherauszug fuehrt beide Néa Ionía unter `gr/nea-ionia`.
+    const fremd = KLEIDIA.filter((k) => !SLUGS.has(`gr/${gymnoSlug(k)}`));
     expect(fremd, `nicht im Ortsspeicher: ${JSON.stringify(fremd)}`).toEqual([]);
+  });
+
+  it("setzt keinen Schluessel auf einen mehrdeutigen Slug, ohne die Region zu nennen", () => {
+    // DIE SALAMANCA-KLASSE, aus v1.38.69 des main uebernommen: `/weather/spain/salamanca` bedient
+    // den MADRIDER BEZIRK und nicht die Stadt am Tormes, und das dortige Portrait beschrieb jahre-
+    // lang die falsche Stadt. 16 griechische Slugs tragen mehr als einen Ort (generated/
+    // ambiguous-slugs), und auf acht davon sitzt eine Fiche von hier.
+    //
+    // Geprueft wird die SACHAUSSAGE, nicht die Form: der blosse Slug gehoert dem groesseren
+    // Zwilling, also muss der Nomos der Fiche in DESSEN Perifereia liegen. Trifft eine neue Zeile
+    // einen mehrdeutigen Slug, dessen Perifereia hier nicht abgebildet ist, wird dieser Test rot
+    // und jemand sieht nach, welche der beiden Staedte die Seite wirklich zeigt.
+    const NOMOS_PERIFEREIA: Record<string, string> = {
+      "Αττικής": "attica",
+      "Θεσσαλονίκης": "central-macedonia", "Ημαθίας": "central-macedonia", "Πέλλας": "central-macedonia",
+      "Πιερίας": "central-macedonia", "Χαλκιδικής": "central-macedonia", "Κιλκίς": "central-macedonia", "Σερρών": "central-macedonia",
+      "Αχαΐας": "west-greece", "Ηλείας": "west-greece", "Αιτωλοακαρνανίας": "west-greece",
+      "Μαγνησίας": "thessaly", "Λάρισας": "thessaly", "Τρικάλων": "thessaly", "Καρδίτσας": "thessaly",
+    };
+    const schlimm: string[] = [];
+    for (const k of KLEIDIA) {
+      const slug = gymnoSlug(k);
+      if (!AMBIGUOUS_SLUGS.has(`GR/${slug}`)) continue;
+      const zwillinge = AMB_TWINS.get(`GR/${slug}`);
+      const haelt = zwillinge?.find((r) => r[2])?.[0];
+      const f = EL_POLEIS[k]!;
+      const erwartet = NOMOS_PERIFEREIA[f.nomos];
+      // Eine regionsqualifizierte Zeile nennt ihre Perifereia selbst — sie muss den blossen Slug
+      // gerade NICHT halten, sondern der Zwilling dahinter sein.
+      const meine = k.slice(3).includes("/") ? k.slice(3).split("/")[0] : haelt;
+      if (!erwartet) { schlimm.push(`${k}: Nomos ${f.nomos} ist in der Perifereia-Tabelle nicht abgebildet`); continue; }
+      if (meine !== erwartet) schlimm.push(`${k}: Fiche sagt ${f.nomos} (${erwartet}), die Seite zeigt ${meine}`);
+    }
+    expect(schlimm, `Fiche auf mehrdeutigem Slug mit fremder Perifereia: ${JSON.stringify(schlimm)}`).toEqual([]);
   });
 
   it("fuehrt JEDE griechische Stadt des Speichers — bis auf die benannte Ausnahme", () => {
@@ -838,8 +999,14 @@ describe("el-city-copy: erreicht die Tabelle echte Orte?", () => {
     // die Νέα Ιωνία bei Volos (31.884) — und sie teilen den Slug. Ein falscher Nomos ist eine
     // falsche AUSSAGE und kein Stilfehler; die Regel korrigiert, sie rät nicht. Dieselbe Klasse
     // wie pt/monsanto und us/peoria.
-    const BEWUSST_OHNE = new Set(["gr/nea-ionia"]);
-    const haben = new Set(KLEIDIA);
+    // ES GIBT KEINE MEHR. Bis v1.38.76 stand hier `gr/nea-ionia` benannt in der Luecke, weil ich
+    // nicht wusste, welche der zwei Néa Ionía der blosse Slug zeigt — und ein geratener Nomos ist
+    // eine falsche Aussage. Beim Review am 07.10.2026 fand sich die Antwort eingecheckt in
+    // generated/ambiguous-slugs: Attica haelt ihn. Damit bekam die attische ihre Zeile und die
+    // thessalische ihre eigene, regionsqualifizierte. Die Auslassung war also nie eine
+    // Unmoeglichkeit, nur fehlendes Wissen.
+    const BEWUSST_OHNE = new Set<string>([]);
+    const haben = new Set(KLEIDIA.map((k) => `gr/${gymnoSlug(k)}`));
     const fehlen = [...SLUGS.keys()].filter((s) => !haben.has(s) && !BEWUSST_OHNE.has(s));
     expect(fehlen, `ohne Fiche: ${JSON.stringify(fehlen)}`).toEqual([]);
   });
@@ -855,16 +1022,20 @@ describe("el-city-copy: erreicht die Tabelle echte Orte?", () => {
     // eine Seite wird weiter gecrawlt und gefolgt, und ihr Name erscheint in den
     // Nachbarstadt-Listen der indexierbaren.
     expect(PRIMARY_CITY_MIN_POP, "die Schwelle hat sich verschoben — dieser Test misst dann das Falsche").toBe(20000);
-    const fehlen = GR.filter((c) => (c.pop ?? 0) >= PRIMARY_CITY_MIN_POP && !KLEIDIA.includes(`gr/${slugify(c.name)}`))
+    const bloss = new Set(KLEIDIA.map((k) => `gr/${gymnoSlug(k)}`));
+    const fehlen = GR.filter((c) => (c.pop ?? 0) >= PRIMARY_CITY_MIN_POP && !bloss.has(`gr/${slugify(c.name)}`))
       .map((c) => c.name);
     // ZWEIMAL dieselbe Zeile, und das ist genau der Befund: der Ortsspeicher fuehrt beide Néa
     // Ionía — die attische mit 67.134 und die bei Volos mit 31.884 — und beide ueber 20.000. Sie
     // teilen den Slug, also kann keine von ihnen eine Fiche bekommen, ohne der anderen einen
     // falschen Nomos zu geben.
-    expect(fehlen, `gross/mittel ohne Fiche: ${JSON.stringify(fehlen)}`).toEqual(["Néa Ionía", "Néa Ionía"]);
+    // LEER, seit v1.38.77. Vorher standen hier zweimal «Néa Ionía» — der Befund, dass der
+    // Ortsspeicher beide fuehrt und beide ueber der Schwelle liegen. Jetzt hat die attische die
+    // Zeile des blossen Slugs und die thessalische ihre regionsqualifizierte: 99 von 99.
+    expect(fehlen, `gross/mittel ohne Fiche: ${JSON.stringify(fehlen)}`).toEqual([]);
   });
 
   it("haelt die Ratsche: die Abdeckung darf nur wachsen", () => {
-    expect(KLEIDIA.length).toBeGreaterThanOrEqual(198);
+    expect(KLEIDIA.length).toBeGreaterThanOrEqual(200);
   });
 });
