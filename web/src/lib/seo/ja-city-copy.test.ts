@@ -840,6 +840,19 @@ describe("die Vorlagenwahl ist eine Ziehung und keine Quersumme", () => {
     // 1,5 % laesst dem gemessenen Wert das 3,5-Fache Luft und faengt die Entartung mit dem
     // 3,6-Fachen Abstand. Die absolute Zahl steht weiter in der Meldung, denn zum Suchen ist
     // sie das Brauchbare.
+    // UND WAS DIESE ZAHL NICHT SAGT. Sie zaehlt geteilte VORLAGEN, nicht doppelte SEITEN — und
+    // der Unterschied ist gross. Gemessen am 07.10.2026 ueber den GERENDERTEN Text (Name plus
+    // Absatz, alle 799 Orte, 318.801 Paare): genau EIN Paar ist zeichengleich, und das sind
+    // `hitachi-naka` und `katsuta`, zwei Slugs fuer DIESELBE Stadt. Dasselbe Ergebnis, wenn man
+    // nur die zwoelf INDEXIERBAREN Ansichten nimmt — sechs der achtzehn stehen in RETIRED_VIEWS
+    // (history, outdoor, longrange, mountain, soaring, confidence) und sind noindex.
+    //
+    // Der Anlass dafuer kam aus einer Parallelsitzung, die denselben Fehler an sich selbst fand:
+    // sie hatte einen Eigenanteil-Boden dreimal mit „Abstand 0,4 Punkte“ zitiert, und die
+    // duennste Stelle lag jedes Mal auf einer noindex-Ansicht — die Zahl trug eine Behauptung
+    // ueber Indexierbarkeit, die sie nicht messen konnte. Dieser Waechter prueft die ZIEHUNG,
+    // nicht die Dublettengefahr, und sein Name sagt das auch; die Zeile hier ist dafuer da, dass
+    // niemand die 348 als Dublettenzahl weitergibt.
     const anteil = schwanz / paare;
     expect(mittel, `Mittel ${mittel.toFixed(2)}`).toBeGreaterThan(5);
     expect(mittel, `Mittel ${mittel.toFixed(2)}`).toBeLessThan(7);
