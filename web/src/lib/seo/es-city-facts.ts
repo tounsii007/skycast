@@ -277,7 +277,9 @@ const PROV_EN: Readonly<Record<string, string>> = {
   "Santa Cruz de Tenerife": "en la provincia de Santa Cruz de Tenerife",
   "Segovia": "en la provincia de Segovia",
   "Sevilla": "en la provincia de Sevilla",
+  "Soria": "en la provincia de Soria",
   "Tarragona": "en la provincia de Tarragona",
+  "Teruel": "en la provincia de Teruel",
   "Toledo": "en la provincia de Toledo",
   "Valencia": "en la provincia de Valencia",
   "Valladolid": "en la provincia de Valladolid",
@@ -705,6 +707,54 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     rasgo: "al pie de la sierra recibe algo más de lluvia que el centro del llano, y la niebla se le queda pegada en invierno",
     matiz: "las nieblas se pegan al llano en diciembre y enero, y el máximo de lluvia es de otoño",
   },
+  "es/blanes": {
+    prov: "Girona", ccaa: "Cataluña", clima: "mediterraneo", mar: true,
+    entorno: "en la desembocadura de la Tordera, donde empieza la Costa Brava",
+    rasgo: "aquí la sierra llega al mar por primera vez viniendo del sur, y con ella cambia la forma de la costa",
+    matiz: "el otoño es la estación lluviosa y las tormentas de septiembre dan los episodios más intensos",
+  },
+  "es/figueres": {
+    prov: "Girona", ccaa: "Cataluña", clima: "mediterraneo", viento: "la tramuntana",
+    entorno: "en el centro de la llanura del Empordà, a la vista del Pirineo",
+    rasgo: "la llanura queda abierta al norte y el viento baja de la montaña sin encontrar nada que lo frene",
+    matiz: "los días de viento fuerte se cuentan por decenas al año, y el otoño reparte el agua",
+  },
+  "es/lloret-de-mar": {
+    prov: "Girona", ccaa: "Cataluña", clima: "mediterraneo", mar: true,
+    entorno: "en una cala abierta entre acantilados de la Costa Brava",
+    rasgo: "los acantilados cortan el viento de tierra y dejan la cala en calma cuando la costa abierta está revuelta",
+    matiz: "la lluvia llega en otoño, y el agua del mar no se enfría de verdad hasta pasado noviembre",
+  },
+  "es/olot": {
+    prov: "Girona", ccaa: "Cataluña", clima: "oceanico",
+    entorno: "en una hoya volcánica cerrada por montañas, a más de cuatrocientos metros",
+    rasgo: "la hoya retiene el aire frío de la noche y la ciudad amanece varios grados por debajo de las laderas que la rodean",
+    matiz: "es uno de los lugares más lluviosos de Cataluña, y las heladas de invierno son cosa de cada año",
+  },
+  "es/salou": {
+    prov: "Tarragona", ccaa: "Cataluña", clima: "mediterraneo", mar: true,
+    entorno: "en un cabo del Camp de Tarragona, entre dos playas largas",
+    rasgo: "el cabo desvía la corriente y deja a cada lado un agua de temperatura distinta el mismo día",
+    matiz: "julio y agosto quedan secos, y octubre reparte buena parte del agua del año",
+  },
+  "es/sitges": {
+    prov: "Barcelona", ccaa: "Cataluña", clima: "mediterraneo", mar: true,
+    entorno: "entre el macizo del Garraf y una costa de playas abiertas",
+    rasgo: "el macizo cae casi al agua y encierra el pueblo en una franja donde el mar manda sobre la temperatura",
+    matiz: "el invierno es de los más templados de la costa catalana y la lluvia se concentra en otoño",
+  },
+  "es/tortosa": {
+    prov: "Tarragona", ccaa: "Cataluña", clima: "mediterraneo",
+    entorno: "en el valle bajo del Ebro, entre los puertos de Beseit y el delta",
+    rasgo: "el valle hace de embudo y aquí se han medido algunas de las máximas más altas de Cataluña",
+    matiz: "septiembre y octubre dan los episodios más fuertes del año, y de junio a agosto el río baja en mínimos",
+  },
+  "es/vic": {
+    prov: "Barcelona", ccaa: "Cataluña", clima: "mediterraneo-continentalizado",
+    entorno: "en el centro de una llanura cerrada por sierras, a quinientos metros",
+    rasgo: "la llanura es la trampa de aire frío más conocida de Cataluña y se llena de niebla espesa en invierno",
+    matiz: "la niebla puede no levantar en días enteros entre diciembre y enero, y el verano es caluroso y seco",
+  },
   "es/mollet-del-valles": {
     prov: "Barcelona", ccaa: "Cataluña", clima: "mediterraneo",
     entorno: "en el llano del Vallès, donde el Besós recoge sus rieras",
@@ -799,6 +849,54 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     entorno: "en el valle del Vinalopó, entre sierras áridas",
     rasgo: "el valle entre sierras secas está entre los sitios con menos lluvia anual de todo el país",
     matiz: "los totales anuales son de los más bajos del país y dependen de dos o tres días de otoño",
+  },
+  "es/altea": {
+    prov: "Alicante", ccaa: "Comunitat Valenciana", clima: "mediterraneo", mar: true,
+    entorno: "en una ladera que baja al mar, frente a la sierra de Bérnia",
+    rasgo: "el pueblo mira al este y recibe el primer sol del día mucho antes que el valle de detrás",
+    matiz: "la lluvia es escasa y de otoño, y las noches de verano se mantienen por encima de los veinte grados",
+  },
+  "es/alzira": {
+    prov: "Valencia", ccaa: "Comunitat Valenciana", clima: "mediterraneo",
+    entorno: "en un meandro del Júcar, en el centro de la Ribera Alta",
+    rasgo: "el río rodea el casco por tres lados, y las crecidas del Júcar han marcado la historia del pueblo más que ninguna sequía",
+    matiz: "el otoño concentra el agua del año y puede dejar en dos días lo que el verano no da en cuatro meses",
+  },
+  "es/calp": {
+    prov: "Alicante", ccaa: "Comunitat Valenciana", clima: "mediterraneo", mar: true,
+    entorno: "al pie del Peñón de Ifach, entre dos bahías abiertas",
+    rasgo: "el peñón parte el viento en dos y da a cada bahía un oleaje propio el mismo día",
+    matiz: "las tormentas de otoño se agarran a la roca antes de pasar, y el verano queda completamente seco",
+  },
+  "es/cullera": {
+    prov: "Valencia", ccaa: "Comunitat Valenciana", clima: "mediterraneo", mar: true,
+    entorno: "en la desembocadura del Júcar, al pie de una montaña aislada",
+    rasgo: "la montaña queda sola frente al mar y la rodea una brisa que gira con el sol a lo largo del día",
+    matiz: "una crecida del río cambia el agua de la playa en un día, y la lluvia del año llega entre septiembre y noviembre",
+  },
+  "es/denia": {
+    prov: "Alicante", ccaa: "Comunitat Valenciana", clima: "mediterraneo", mar: true,
+    entorno: "al pie del Montgó, entre el cabo de San Antonio y una playa larga",
+    rasgo: "el macizo de detrás corta el viento del interior y deja la bahía a resguardo casi todo el año",
+    matiz: "octubre reparte el agua del año, y el mar sigue templado hasta bien entrado noviembre",
+  },
+  "es/javea": {
+    prov: "Alicante", ccaa: "Comunitat Valenciana", clima: "mediterraneo", mar: true,
+    entorno: "entre dos cabos, en el extremo oriental de la provincia alicantina",
+    rasgo: "este es el punto más saliente de la costa valenciana y recibe la marejada de dos direcciones distintas",
+    matiz: "el invierno es de los más suaves del litoral y la lluvia llega concentrada en otoño",
+  },
+  "es/santa-pola": {
+    prov: "Alicante", ccaa: "Comunitat Valenciana", clima: "semiarido", mar: true,
+    entorno: "en un cabo entre las salinas y el mar, frente a la isla de Tabarca",
+    rasgo: "las salinas de al lado actúan como una masa de agua más y suavizan tanto la noche como la tarde",
+    matiz: "los totales de lluvia están entre los más bajos del litoral y dependen de dos o tres días de otoño",
+  },
+  "es/xativa": {
+    prov: "Valencia", ccaa: "Comunitat Valenciana", clima: "mediterraneo",
+    entorno: "al pie de un castillo en cresta, en el valle del Albaida",
+    rasgo: "el valle encajado guarda el calor de la tarde y la convierte en una de las más altas de la comunidad",
+    matiz: "mayo y octubre reparten el agua, y julio y agosto no dejan prácticamente nada",
   },
   "es/vila-real": {
     prov: "Castellón", ccaa: "Comunitat Valenciana", clima: "mediterraneo",
@@ -1007,6 +1105,42 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
   // Ronda está por debajo del suelo de `lib/outlook-cities` (unos 47 000) y no apareció en la
   // lista de candidatos; entró porque YA tiene retrato de ciudad, y un retrato sin ficha deja la
   // página principal servida y las diecinueve secundarias sin una sola línea propia.
+  "es/almunecar": {
+    prov: "Granada", ccaa: "Andalucía", clima: "mediterraneo", mar: true,
+    entorno: "en una costa de calas al pie de la sierra de Almijara",
+    rasgo: "la sierra se alza casi desde el agua y corta el aire frío del interior, lo que deja un invierno excepcionalmente suave",
+    matiz: "aquí la lluvia es escasa y de invierno, y el mar sostiene temperaturas que la meseta de detrás no conoce",
+  },
+  "es/antequera": {
+    prov: "Málaga", ccaa: "Andalucía", clima: "mediterraneo-continentalizado",
+    entorno: "en una vega alta rodeada de sierras, a más de quinientos metros",
+    rasgo: "la ciudad queda por encima y por detrás de la costa, y eso le da heladas que Málaga no tiene",
+    matiz: "el invierno reparte la lluvia y el verano es seco y de tardes muy calurosas, con noches más frescas que en el litoral",
+  },
+  "es/conil-de-la-frontera": {
+    prov: "Cádiz", ccaa: "Andalucía", clima: "mediterraneo", mar: true, viento: "el levante",
+    entorno: "en una costa baja de playas largas, al norte del cabo de Trafalgar",
+    rasgo: "la costa no tiene abrigo ninguno y el viento del Atlántico la recorre de punta a punta",
+    matiz: "el invierno trae el agua del año, y los días de viento fuerte se reparten sobre todo entre primavera y verano",
+  },
+  "es/ecija": {
+    prov: "Sevilla", ccaa: "Andalucía", clima: "mediterraneo",
+    entorno: "en una hondonada del valle del Genil, en la campiña sevillana",
+    rasgo: "la hondonada encierra el aire y por eso la ciudad arrastra el apodo de sartén de Andalucía",
+    matiz: "julio y agosto dan máximas que están entre las más altas de Europa, y el agua del año cae entre noviembre y marzo",
+  },
+  "es/rota": {
+    prov: "Cádiz", ccaa: "Andalucía", clima: "mediterraneo", mar: true, viento: "el poniente",
+    entorno: "en la punta norte de la bahía de Cádiz, de cara al océano",
+    rasgo: "la punta mira al oeste y recibe la marejada atlántica de frente, sin la protección que tiene el fondo de la bahía",
+    matiz: "el océano recorta la máxima de julio en varios grados frente a la campiña, y el agua del año cae en invierno",
+  },
+  "es/ubeda": {
+    prov: "Jaén", ccaa: "Andalucía", clima: "mediterraneo-continentalizado",
+    entorno: "sobre una loma entre el Guadalquivir y el Guadalimar, rodeada de olivar",
+    rasgo: "la loma queda expuesta por los cuatro lados y el viento la cruza sin que nada lo frene",
+    matiz: "mayo trae las últimas tormentas antes de cinco meses sin apenas una gota, y el invierno reparte el agua",
+  },
   "es/ronda": {
     prov: "Málaga", ccaa: "Andalucía", clima: "mediterraneo",
     entorno: "sobre un tajo de más de cien metros, en la serranía malagueña",
@@ -1041,6 +1175,12 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     rasgo: "cuando el viento del noroeste cesa, el aire se queda quieto en el valle y la niebla de invierno puede durar días seguidos",
     matiz: "enero es el mes de niebla y julio el de las máximas más altas, con la lluvia repartida entre mayo y octubre",
     viento: "el cierzo",
+  },
+  "es/teruel": {
+    prov: "Teruel", ccaa: "Aragón", clima: "mediterraneo-continentalizado",
+    entorno: "sobre una terraza del Turia, a más de novecientos metros",
+    rasgo: "la ciudad se asienta en un hueco donde el aire frío de la noche se queda dentro en vez de correr",
+    matiz: "aquí se han medido algunas de las mínimas más bajas de la península, y agosto refresca de noche como en pocos sitios",
   },
   "es/huesca": {
     prov: "Huesca", ccaa: "Aragón", clima: "mediterraneo-continentalizado",
@@ -1233,6 +1373,12 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     entorno: "sobre una loma amurallada, a más de mil cien metros",
     rasgo: "es la capital de provincia más alta del país, y eso marca cada estación del año",
     matiz: "la altitud alarga el invierno hasta abril, con heladas de noviembre a mayo, y deja un verano corto en el que las noches siguen siendo frescas incluso en agosto",
+  },
+  "es/soria": {
+    prov: "Soria", ccaa: "Castilla y León", clima: "mediterraneo-continentalizado",
+    entorno: "sobre una loma junto al Duero, a más de mil metros",
+    rasgo: "es la capital de provincia más fría del país, y la altitud pesa aquí más que la latitud",
+    matiz: "las heladas pasan de cien noches al año y aún alcanzan mayo, mientras el verano se queda corto",
   },
   "es/segovia": {
     prov: "Segovia", ccaa: "Castilla y León", clima: "mediterraneo-continentalizado",
