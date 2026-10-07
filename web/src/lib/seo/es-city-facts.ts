@@ -600,6 +600,18 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     rasgo: "la gravera y el agua del río dejan el suelo húmedo, y eso retrasa el calentamiento de la mañana aunque el día sea despejado",
     matiz: "las graveras del Jarama se han convertido en lagunas, y su lámina de agua templa el invierno del fondo del valle un grado largo",
   },
+  "es/pinto": {
+    prov: "Madrid", ccaa: "Comunidad de Madrid", clima: "mediterraneo-continentalizado",
+    entorno: "en el sur de la Comunidad de Madrid, sobre el llano de la meseta",
+    rasgo: "la meseta no tiene aquí ni valle ni cerro que modere nada, y el termómetro sigue al cielo: despejado y frío, o cubierto y templado",
+    matiz: "la villa se tiene por el centro geográfico de la península, y su clima es también el promedio de la meseta",
+  },
+  "es/san-fernando-de-henares": {
+    prov: "Madrid", ccaa: "Comunidad de Madrid", clima: "mediterraneo-continentalizado",
+    entorno: "en el corredor del Henares, al este de Madrid",
+    rasgo: "el valle se abre al este y el sol de la mañana llega antes que a Madrid, mientras la tarde se nubla con lo que baja de la sierra",
+    matiz: "el verano reparte más de treinta días por encima de los treinta y cinco grados, dos o tres más que en el centro de la capital",
+  },
 
   // ── Cataluña ─────────────────────────────────────────────────────────────────────────────
   "es/barcelona": {
@@ -869,6 +881,48 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     rasgo: "el hueco entre Collserola y la sierra de Marina es la puerta por la que la brisa de mar entra al Vallès, y aquí se nota como un refuerzo de la tarde",
     matiz: "ese mismo corredor lleva el aire de la ciudad hacia el interior, y en los días sin viento la calidad del aire sigue aquí la de Barcelona",
   },
+  "es/olesa-de-montserrat": {
+    prov: "Barcelona", ccaa: "Cataluña", clima: "mediterraneo-continentalizado",
+    entorno: "en la orilla izquierda del Llobregat, en el Baix Llobregat alto",
+    rasgo: "la orilla de solana recibe el sol del mediodía y el río le pone el aire frío de noche, así que la amplitud es mayor que en la otra ribera",
+    matiz: "la cereza florece aquí en marzo y se recoge en mayo, antes de que el calor del valle empiece a apretar",
+  },
+  "es/palafrugell": {
+    prov: "Girona", ccaa: "Cataluña", clima: "mediterraneo", mar: true, viento: "la tramontana",
+    entorno: "en el Baix Empordà, a dos kilómetros de las calas de la Costa Brava",
+    rasgo: "la tramontana cruza el Empordà de norte a sur y deja el cielo limpio durante días, con rachas que pasan de cien por hora",
+    matiz: "el corcho de los alcornocales del interior se saca en verano, cuando la savia sube y la corteza se separa sola",
+  },
+  "es/pineda-de-mar": {
+    prov: "Barcelona", ccaa: "Cataluña", clima: "mediterraneo", mar: true,
+    entorno: "en el Maresme alto, entre el Montnegre y la playa",
+    rasgo: "las rieras que bajan del Montnegre cortan la costa cada pocos kilómetros, y por ellas entra de noche el aire frío de la sierra",
+    matiz: "la temperatura del mar llega a su máximo en agosto y sostiene las noches templadas hasta bien entrado octubre",
+  },
+  "es/premia-de-mar": {
+    prov: "Barcelona", ccaa: "Cataluña", clima: "mediterraneo", mar: true,
+    entorno: "sobre la estrecha franja del Maresme, a diez kilómetros de Barcelona",
+    rasgo: "el agua del mar no baja de los trece grados en todo el año, y eso basta para que las heladas sean aquí casi desconocidas",
+    matiz: "la brisa de mar entra a media mañana y la de tierra sale de madrugada, de modo que el viento cambia de sentido dos veces al día",
+  },
+  "es/ripollet": {
+    prov: "Barcelona", ccaa: "Cataluña", clima: "mediterraneo",
+    entorno: "en el Vallès, sobre la orilla del Ripoll",
+    rasgo: "la comarca es un llano cerrado por dos sierras, y el aire que no encuentra salida se queda aquí con lo que lleve dentro",
+    matiz: "el llano del Vallès marca en verano dos o tres grados más que la costa a quince kilómetros, y en invierno dos o tres menos",
+  },
+  "es/rosas": {
+    prov: "Girona", ccaa: "Cataluña", clima: "mediterraneo", mar: true, viento: "la tramontana",
+    entorno: "en el golfo de Roses, al abrigo del cabo de Creus",
+    rasgo: "el cabo hace de pantalla y la bahía queda a resguardo justo cuando la tramontana sopla más fuerte en el resto del Empordà",
+    matiz: "la tramontana suele soplar tres, seis o nueve días seguidos, y el refrán local cuenta así porque es lo que ocurre",
+  },
+  "es/salt": {
+    prov: "Girona", ccaa: "Cataluña", clima: "mediterraneo",
+    entorno: "en la llanura del Ter, pegada a Girona",
+    rasgo: "la llanura se encaja entre las Gavarres y el Montseny, y el aire frío de los dos lados se junta en el fondo",
+    matiz: "el llano acumula en invierno un aire frío que no se mueve, y la inversión deja la ciudad más fría que las colinas de alrededor",
+  },
 
   // ── Comunitat Valenciana ─────────────────────────────────────────────────────────────────
   "es/valencia": {
@@ -1107,6 +1161,54 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     entorno: "en la huerta norte de Valencia, al borde de la Real Acequia",
     rasgo: "la acequia riega la huerta desde época musulmana, y el agua corriente mantiene una humedad que el secano de al lado no tiene",
     matiz: "el naranjo teme más una helada de enero que el calor de agosto, y aquí las heladas son raras pero no imposibles",
+  },
+  "es/mutxamel": {
+    prov: "Alicante", ccaa: "Comunitat Valenciana", clima: "semiarido",
+    entorno: "en la huerta de Alicante, sobre el cauce del Monnegre",
+    rasgo: "la huerta vive de un río que casi nunca lleva agua, y el riego llega del pantano de arriba y no de la lluvia de aquí",
+    matiz: "ese pantano es el más antiguo de Europa en servicio, y se construyó en el siglo dieciséis porque aquí la lluvia nunca fue de fiar",
+  },
+  "es/novelda": {
+    prov: "Alicante", ccaa: "Comunitat Valenciana", clima: "semiarido",
+    entorno: "en el valle medio del Vinalopó, entre cerros de mármol",
+    rasgo: "los cerros de mármol blanco devuelven la luz y el valle se calienta por la mañana antes que el campo de alrededor",
+    matiz: "la uva de mesa se embolsa en verano para protegerla del sol, y no se corta hasta diciembre",
+  },
+  "es/oliva": {
+    prov: "Valencia", ccaa: "Comunitat Valenciana", clima: "mediterraneo", mar: true,
+    entorno: "en la Safor, entre el marjal y las dunas de la costa",
+    rasgo: "el marjal de detrás de la playa guarda agua dulce y sostiene la humedad incluso cuando el viento viene de tierra",
+    matiz: "el récord español de lluvia en un día se midió aquí en noviembre de 1987, más de ochocientos litros en veinticuatro horas",
+  },
+  "es/onda": {
+    prov: "Castellón", ccaa: "Comunitat Valenciana", clima: "mediterraneo",
+    entorno: "en la Plana de Castellón, donde el Mijares sale de la sierra",
+    rasgo: "el aire frío que baja de Espadán de noche choca con el aire tibio de la Plana, y la niebla de invierno nace en ese límite",
+    matiz: "la naranja de la Plana se recoge de noviembre a marzo, y lo que la amenaza es una helada de madrugada y no el frío del día",
+  },
+  "es/ontinyent": {
+    prov: "Valencia", ccaa: "Comunitat Valenciana", clima: "mediterraneo-continentalizado",
+    entorno: "en la Vall d'Albaida, a unos cuatrocientos metros entre sierras",
+    rasgo: "el valle cerrado por sierras queda fuera del alcance de la brisa marina, y el verano aquí aprieta más que en la costa a treinta kilómetros",
+    matiz: "las sierras que lo rodean reciben casi el doble de agua que el fondo del valle, y la diferencia se mide en pocos kilómetros",
+  },
+  "es/paiporta": {
+    prov: "Valencia", ccaa: "Comunitat Valenciana", clima: "mediterraneo",
+    entorno: "en la huerta sur de Valencia, junto al barranco del Poyo",
+    rasgo: "el cauce baja seco casi todo el año y recoge el agua de una cuenca entera cuando descarga sobre las sierras de arriba",
+    matiz: "el agua que llega aquí no es la que cae aquí: una tormenta a treinta kilómetros, sobre la cabecera, basta para llenarlo",
+  },
+  "es/quart-de-poblet": {
+    prov: "Valencia", ccaa: "Comunitat Valenciana", clima: "mediterraneo",
+    entorno: "en la ribera del Turia, al oeste de Valencia",
+    rasgo: "el término queda entre el río y la ciudad, y en verano la brisa de mar le llega filtrada por todo el casco urbano",
+    matiz: "el poniente de verano, seco y recalentado, sube aquí varios grados en una hora y se nota antes que en la costa",
+  },
+  "es/ribarroja-del-turia": {
+    prov: "Valencia", ccaa: "Comunitat Valenciana", clima: "mediterraneo",
+    entorno: "en el curso bajo del Turia, donde el río se encaja entre terrazas",
+    rasgo: "las terrazas del río suben en escalones y cada uno gana unos metros, lo justo para que la helada se quede en el fondo",
+    matiz: "el bosque de ribera del parque natural da sombra al cauce, y a su abrigo la tarde de julio marca dos o tres grados menos",
   },
 
   // ── Andalucía ────────────────────────────────────────────────────────────────────────────
@@ -1483,6 +1585,48 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     rasgo: "la albariza blanca refleja el sol y guarda bajo la superficie el agua del invierno, que es lo que sostiene la viña en agosto",
     matiz: "la campiña pasa de los cuarenta grados varios días al año, y la uva se corta en agosto antes de que el calor se la lleve",
   },
+  "es/moron-de-la-frontera": {
+    prov: "Sevilla", ccaa: "Andalucía", clima: "mediterraneo",
+    entorno: "en la campiña sevillana, al pie de la sierra de Esparteros",
+    rasgo: "la sierra aislada se levanta sobre una campiña llana y es lo primero que se nubla cuando entra humedad del suroeste",
+    matiz: "la base aérea mide el tiempo aquí desde los años cincuenta, y su serie es una de las más largas de la campiña",
+  },
+  "es/nijar": {
+    prov: "Almería", ccaa: "Andalucía", clima: "semiarido", mar: true, calima: true,
+    entorno: "entre la sierra de Alhamilla y el cabo de Gata, sobre el campo de invernaderos",
+    rasgo: "el campo queda a sotavento de todas las sierras del entorno, y por eso es el rincón más seco de Europa continental",
+    matiz: "el agua del año cabe en unas pocas tormentas, y entre ellas pueden pasar muchos meses sin una lluvia que moje el suelo",
+  },
+  "es/priego-de-cordoba": {
+    prov: "Córdoba", ccaa: "Andalucía", clima: "mediterraneo-continentalizado",
+    entorno: "al pie de la sierra de la Tiñosa, en el sureste de la provincia de Córdoba",
+    rasgo: "la sierra más alta de la provincia está aquí mismo, y el relieve levanta el aire húmedo del suroeste y lo descarga sobre el término",
+    matiz: "el agua que mana en el pueblo viene del acuífero de la sierra, y en un año seco el nivel se nota con medio año de retraso",
+  },
+  "es/puente-genil": {
+    prov: "Córdoba", ccaa: "Andalucía", clima: "mediterraneo-continentalizado",
+    entorno: "a orillas del Genil, en la campiña sur de Córdoba",
+    rasgo: "los embalses de aguas arriba regulan el río, de modo que su nivel de agosto depende de una decisión y no de la lluvia de la semana",
+    matiz: "el membrillo se recoge en octubre, cuando las primeras lluvias ya han vuelto pero el calor todavía aguanta",
+  },
+  "es/puerto-real": {
+    prov: "Cádiz", ccaa: "Andalucía", clima: "mediterraneo", mar: true, viento: "el levante",
+    entorno: "en el fondo de la bahía de Cádiz, entre salinas y caños",
+    rasgo: "las salinas y los caños son una lámina de agua somera que se calienta y se enfría mucho más rápido que el mar abierto",
+    matiz: "el levante seca el aire y el poniente lo humedece, y en la bahía ese cambio se nota en pocas horas",
+  },
+  "es/rincon-de-la-victoria": {
+    prov: "Málaga", ccaa: "Andalucía", clima: "mediterraneo", mar: true, viento: "el terral",
+    entorno: "en la costa de la Axarquía, al este de Málaga",
+    rasgo: "los montes caen casi hasta el agua y dejan una franja estrecha, abrigada del norte y abierta al sur",
+    matiz: "el terral baja de los montes en verano y puede llevar la costa por encima de los cuarenta grados en pocas horas",
+  },
+  "es/san-roque": {
+    prov: "Cádiz", ccaa: "Andalucía", clima: "mediterraneo", mar: true, viento: "el levante",
+    entorno: "en la bahía de Algeciras, frente al peñón de Gibraltar",
+    rasgo: "el Estrecho obliga al aire a pasar por un embudo, y aquí el viento solo tiene dos direcciones posibles",
+    matiz: "el levante trae nube baja y humedad, el poniente abre el cielo, y entre los dos se reparten casi todos los días del año",
+  },
 
   // ── Región de Murcia ─────────────────────────────────────────────────────────────────────
   "es/murcia": {
@@ -1538,6 +1682,18 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     entorno: "en la costa del suroeste murciano, entre la sierra y el mar",
     rasgo: "la sierra litoral corta el aire de tierra, y el mar mantiene la noche alta incluso en pleno enero",
     matiz: "supera las tres mil horas de sol al año, y el tomate de invernadero se recoge aquí cuando el resto del país está bajo cero",
+  },
+  "es/san-javier": {
+    prov: "Murcia", ccaa: "Región de Murcia", clima: "semiarido", mar: true,
+    entorno: "en la orilla del Mar Menor, en el campo de Cartagena",
+    rasgo: "el Mar Menor es una laguna somera y salada, y su agua se calienta en verano muy por encima de la del Mediterráneo de al lado",
+    matiz: "la academia del aire se instaló aquí por los días de vuelo: más de tres mil horas de sol y muy pocas jornadas con nube baja",
+  },
+  "es/san-pedro-del-pinatar": {
+    prov: "Murcia", ccaa: "Región de Murcia", clima: "semiarido", mar: true,
+    entorno: "en el extremo norte del Mar Menor, entre las salinas y el Mediterráneo",
+    rasgo: "la lengua de arena que separa la laguna del mar es tan estrecha que las dos orillas tienen temperatura y oleaje distintos el mismo día",
+    matiz: "las salinas funcionan con la evaporación del verano, y hacen falta meses de sol y de viento para que la sal cuaje",
   },
 
   // ── Aragón ───────────────────────────────────────────────────────────────────────────────
@@ -1651,6 +1807,12 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     entorno: "entre la ría del Nervión y los acantilados de Punta Galea",
     rasgo: "la loma queda expuesta al noroeste, y el viento del mar le llega sin pasar antes por el fondo de la ría",
     matiz: "los frentes del Atlántico entran por el Abra y descargan aquí antes que en Bilbao, a unos pocos kilómetros tierra adentro",
+  },
+  "es/portugalete": {
+    prov: "Bizkaia", ccaa: "País Vasco", clima: "oceanico", mar: true, viento: "la galerna",
+    entorno: "en la margen izquierda de la ría, donde se abre al Abra",
+    rasgo: "la bocana es el punto por donde entra el mar, y la marea se nota aquí en el nivel del agua más que en ningún tramo de aguas arriba",
+    matiz: "la galerna se ve llegar como una línea blanca sobre el Abra, y el viento cambia de golpe cuando cruza la bocana",
   },
   "es/pamplona": {
     prov: "Navarra", ccaa: "Navarra", clima: "oceanico",
@@ -1810,6 +1972,36 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     rasgo: "la ría se abre al oeste y recibe los frentes de lleno, pero el relieve del Morrazo le quita el viento del sur",
     matiz: "la ría concentra niebla en verano cuando el agua está más fría que el aire, y julio es el mes en que más ocurre",
   },
+  "es/naron": {
+    prov: "A Coruña", ccaa: "Galicia", clima: "oceanico", mar: true,
+    entorno: "en la orilla norte de la ría de Ferrol, pegada a la ciudad",
+    rasgo: "la ría entra tierra adentro por un paso muy estrecho, y ese paso le quita al oleaje casi todo antes de llegar aquí",
+    matiz: "el verano se mide aquí en horas de sol y no en grados: julio apenas pasa de los veintidós de máxima media",
+  },
+  "es/oleiros": {
+    prov: "A Coruña", ccaa: "Galicia", clima: "oceanico", mar: true,
+    entorno: "en la costa al este de A Coruña, entre la ría de O Burgo y el mar abierto",
+    rasgo: "el término mira a dos aguas, la ría abrigada y el mar abierto, y el viento no sopla igual en las dos orillas",
+    matiz: "la temperatura del mar se mueve menos de seis grados entre febrero y septiembre, y toda la costa vive de esa inercia",
+  },
+  "es/ponteareas": {
+    prov: "Pontevedra", ccaa: "Galicia", clima: "oceanico",
+    entorno: "en el valle del Tea, cerca de su encuentro con el Miño",
+    rasgo: "el valle queda abrigado del mar por los montes de la costa, y eso le da veranos más calurosos que el resto de Galicia",
+    matiz: "el albariño del Condado madura con ese calor de agosto, que a cuarenta kilómetros de la costa ya es otro clima",
+  },
+  "es/redondela": {
+    prov: "Pontevedra", ccaa: "Galicia", clima: "oceanico", mar: true,
+    entorno: "en el fondo de la ría de Vigo, sobre la ensenada de San Simón",
+    rasgo: "la ensenada es somera y casi cerrada, y su agua se calienta en verano bastante más que la del centro de la ría",
+    matiz: "el fondo de la ría recoge la niebla de madrugada cuando el aire que baja de tierra se encuentra con esa agua templada",
+  },
+  "es/ribeira": {
+    prov: "A Coruña", ccaa: "Galicia", clima: "oceanico", mar: true,
+    entorno: "en la punta de la península do Barbanza, a la entrada de la ría de Arousa",
+    rasgo: "la península termina en un cabo bajo, y la niebla que entra del Atlántico lo cubre cuando el interior está despejado",
+    matiz: "el puerto es uno de los mayores de Europa en pesca fresca, y las salidas se deciden por el estado del mar antes que por la lluvia",
+  },
 
   // ── Castilla y León ──────────────────────────────────────────────────────────────────────
   "es/valladolid": {
@@ -1877,6 +2069,12 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     entorno: "en el desfiladero por donde el Ebro atraviesa los Montes Obarenes",
     rasgo: "el desfiladero es la puerta entre el Cantábrico y el valle del Ebro, y por ella pasa el aire húmedo que el valle no suele ver",
     matiz: "la niebla del Ebro se queda en el fondo del valle en diciembre y enero, y esos días el sol se ve antes desde los montes que desde la ciudad",
+  },
+  "es/san-andres-del-rabanedo": {
+    prov: "León", ccaa: "Castilla y León", clima: "mediterraneo-continentalizado",
+    entorno: "en la vega del Bernesga, al oeste de León",
+    rasgo: "el aire del noroeste llega ya seco, después de dejar la lluvia en la cordillera, y por eso el cielo se abre antes que en Asturias",
+    matiz: "el invierno deja más de ochenta noches de helada, y la nieve cuaja varias veces entre diciembre y marzo",
   },
 
   // ── Castilla-La Mancha ───────────────────────────────────────────────────────────────────
@@ -1982,6 +2180,12 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     entorno: "en las Vegas Altas del Guadiana, sobre una llanura de regadío",
     rasgo: "la llanura de regadío fabrica su propio aire: el agua de los canales sube la humedad del verano y rebaja la punta de la tarde",
     matiz: "el tomate y el arroz de las vegas se riegan en lo más seco del año, cuando de junio a septiembre casi no cae nada",
+  },
+  "es/plasencia": {
+    prov: "Cáceres", ccaa: "Extremadura", clima: "mediterraneo",
+    entorno: "a la entrada del valle del Jerte, sobre un meandro del río",
+    rasgo: "el valle hace de corredor entre la sierra y la llanura extremeña, y por él baja de noche el aire frío de arriba",
+    matiz: "la dehesa de alrededor aguanta cuatro meses sin lluvia porque la encina llega con la raíz adonde el verano ya no seca",
   },
 
   // ── Illes Balears ────────────────────────────────────────────────────────────────────────
@@ -2172,6 +2376,12 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     entorno: "en el norte de Tenerife, sobre la ladera que sube del mar al monte",
     rasgo: "la ladera recibe el alisio de lleno, y entre la costa y el monte la lluvia se multiplica por tres en pocos kilómetros",
     matiz: "figura entre los municipios más lluviosos de Canarias, con una temporada que va de noviembre a marzo",
+  },
+  "es/puerto-de-la-cruz": {
+    prov: "Santa Cruz de Tenerife", ccaa: "Canarias", clima: "subtropical", mar: true, calima: true, viento: "los alisios",
+    entorno: "en la costa del valle de La Orotava, al norte de Tenerife",
+    rasgo: "la costa queda al pie de un valle que sube hasta la cumbre, y la nube del alisio se detiene arriba y deja el borde del mar más claro",
+    matiz: "el agua del mar se mueve entre los diecinueve y los veinticuatro grados a lo largo del año, y el aire la sigue de cerca",
   },
 
   // ── Ciudades autónomas ───────────────────────────────────────────────────────────────────
