@@ -129,7 +129,7 @@ describe("br-city-copy: die Faktentabelle", () => {
       else if (slugify(slug) !== slug) mau.push(`${chave}: slugify ergibt "${slugify(slug)}"`);
     }
     expect(mau).toEqual([]);
-    expect(CHAVES.length, "die Tabelle ist leer — die Sonde misst sich selbst").toBeGreaterThan(80);
+    expect(CHAVES.length, "die Tabelle ist leer — die Sonde misst sich selbst").toBeGreaterThan(150);
   });
 
   it("hat keinen Schluessel, den der Quelltext anders zaehlt als die Laufzeit", () => {
@@ -459,6 +459,6 @@ describe("br-city-copy: erreicht die Tabelle echte Orte?", () => {
     const confirmadas = CHAVES.map((k) => k.slice(3)).filter((s) => daLista.has(s));
     // RATSCHE: darf steigen, nicht fallen.
     expect(confirmadas.length, `nur ${confirmadas.length} von ${CHAVES.length} bestaetigt`)
-      .toBeGreaterThanOrEqual(90);
+      .toBeGreaterThanOrEqual(185);
   });
 });

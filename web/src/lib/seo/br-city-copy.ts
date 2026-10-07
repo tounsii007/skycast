@@ -138,7 +138,7 @@ const GABARITOS: Record<BrCityView, Gabaritos> = {
       "Escolher o mês para ir {aCity} ({uf}), {enq}, é escolher entre a estação seca e a chuvosa. A diferença entre as duas está toda no clima {estadoDe}, um {clima}, onde {mecanica}.",
     ],
     fenomeno: [
-      "Quem escolhe o mês para ir {aCity} ({uf}), {enq}, faz bem em contar com o fenômeno que a região tem nome para descrever — {fenomeno} — porque é ele, e não a média do mês, que decide como será a semana. {oCity} {posicao}, num {clima}, onde {mecanica}.",
+      "Quem escolhe o mês para ir {aCity} ({uf}), {enq}, faz bem em contar com o fenômeno que a região nomeia — {fenomeno} — porque é ele, e não a média do mês, que decide a semana. {oCity} vive num {clima}, onde {mecanica}.",
     ],
   },
   heat: {
