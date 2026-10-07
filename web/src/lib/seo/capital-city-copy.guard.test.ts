@@ -306,6 +306,19 @@ describe("the gate", () => {
 });
 
 describe("the written prose", () => {
+  it("covers every row in the table", () => {
+    // RATCHET, not an equality. Since 07.10.2026 every one of the 241 places carries the three
+    // written clauses, so the layer no longer has a tier that gets only a title and an FAQ. The
+    // bound is the floor rather than "all", deliberately: a newly found capital should be able
+    // to land as a derived row and have its prose written in the next batch, without failing the
+    // build in between. What this catches is prose going BACKWARDS — a row losing its clauses in
+    // a merge, which is exactly how a hand-edited table of this size degrades.
+    expect(CAPITAL_CITY_WRITTEN_KEYS.length).toBeGreaterThanOrEqual(241);
+    // And a new row must not quietly sit without prose for long: the gap is reported, not failed.
+    const bare = CAPITAL_CITY_KEYS.filter((k) => !CAPITAL_CITY_WRITTEN_KEYS.includes(k));
+    expect(bare.length, `rows still without prose: ${bare.join(" ")}`).toBeLessThanOrEqual(3);
+  });
+
   it("keeps the form the templates depend on", () => {
     // Each of these three was a shipped defect in a sibling table: a capitalised clause mid
     // sentence, a trailing stop that produced "..", and a baked-in city name that survived into
