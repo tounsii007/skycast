@@ -131,7 +131,7 @@ describe("br-city-copy: die Faktentabelle", () => {
       else if (slugify(slug) !== slug) mau.push(`${chave}: slugify ergibt "${slugify(slug)}"`);
     }
     expect(mau).toEqual([]);
-    expect(CHAVES.length, "die Tabelle ist leer — die Sonde misst sich selbst").toBeGreaterThan(740);
+    expect(CHAVES.length, "die Tabelle ist leer — die Sonde misst sich selbst").toBeGreaterThan(980);
   });
 
   it("hat keinen Schluessel, den der Quelltext anders zaehlt als die Laufzeit", () => {
@@ -153,7 +153,7 @@ describe("br-city-copy: die Faktentabelle", () => {
       if (/[.!?]/.test(f.enq)) falta.push(`${chave}: enq enthaelt ein Satzzeichen`);
       if (f.enq[0] !== f.enq[0].toLowerCase()) falta.push(`${chave}: enq beginnt gross`);
       if (f.fenomeno && !/^(o|a|os|as) /.test(f.fenomeno)) falta.push(`${chave}: fenomeno ohne Artikel`);
-      if (f.posicao && !/^(é|fica|ficam|dá) /.test(f.posicao)) falta.push(`${chave}: posicao ohne Verb`);
+      if (f.posicao && !/^(é|fica|ficam|dá|deu) /.test(f.posicao)) falta.push(`${chave}: posicao ohne Verb`);
     }
     expect(falta).toEqual([]);
     expect(ESTADO_CHAVES.length, "26 Bundesstaaten plus der Distrito Federal").toBe(27);
