@@ -467,18 +467,32 @@ export function esPaginaEsEs(lang: string, countryCode?: string): boolean {
 // Y 97 municipios MÁS, de 15 000 a 20 000 habitantes, tienen página indexable por esa misma
 // exención y ninguna línea. Son la campaña siguiente, no esta.
 //
-// ── TRES QUE SE QUEDAN SIN FICHA A PROPÓSITO, Y NO ES OLVIDO ──────────────────────────────
+// ── LOS QUE SE QUEDAN SIN FICHA A PROPÓSITO, Y NO ES OLVIDO ───────────────────────────────
 //
-// Los tres contestan 200, son autocanónicos y no llevan noindex, de modo que la comprobación
-// mecánica los cuenta como hueco. No lo son: son una SEGUNDA página de un municipio que ya
-// tiene la suya, y una ficha ahí duplicaría el texto en lugar de añadirlo.
+// Todos contestan 200, son autocanónicos y no llevan noindex, de modo que la comprobación
+// mecánica los cuenta como hueco. No lo son, y por dos razones distintas.
 //
-//     realejo-alto              35 963   a 4,2 km de `los-realejos` (36 405) — un municipio
-//     santa-uxia-de-ribeira     27 067   el mismo pueblo que `es/ribeira`, con otro slug
-//     sant-josep-de-sa-talaia     ·      el mismo municipio que `es/sant-josep`
+// UNA SEGUNDA PÁGINA DEL MISMO MUNICIPIO. Una ficha ahí duplicaría el texto en lugar de
+// añadirlo:
 //
-// `sant-josep` ya no aparece en el volcado de hoy: la producción corre sobre una carga anterior.
-// Que su página siga sirviéndose y la del nombre completo también es, por sí mismo, el hallazgo.
+//     realejo-alto   35 963   a 4,2 km de `los-realejos` (36 405), medido el 08.10.2026 en
+//                             28,376/−16,586 y 28,385/−16,583 — un municipio, dos páginas
+//
+// EL SLUG NO ES EL LUGAR QUE LA FICHA DESCRIBIRÍA. Los tres casos de esta clase están
+// documentados en su sitio, junto a la clave a la que se mudó el texto:
+//
+//     rosas          el barrio de Ciudad Lineal, Madrid       — la ficha está en `roses`
+//     ribeira        una aldea del interior de Pontevedra     — en `santa-uxia-de-ribeira`
+//     sant-josep     un barrio de L'Hospitalet de Llobregat   — en `sant-josep-de-sa-talaia`
+//
+// LA MEDIDA QUE LOS ENCONTRÓ, porque la lección es el método: cada ficha contra el código de
+// provincia de la fila que SOSTIENE su slug en el volcado de GeoNames. Dos de los tres saltaron
+// ahí; el tercero (`sant-josep`) se escapó porque es la única clave sin fila en el volcado de
+// hoy — la producción corre sobre una carga anterior — y una clave sin fila no se puede comparar
+// con nada. Ese hueco se cierra midiendo la página, no afinando la comprobación.
+//
+// Ninguno de los tres es un slug ambiguo, de modo que la ratchet de es-city-copy.test.ts no los
+// habría visto: una sola fila no sombreada sostiene cada uno, y es la fila equivocada.
 //
 // Las claves son `es/<slug>` con el slug tal como lo escribe la sitemap, y un guardián compara
 // cuántas claves escribe este FICHERO con cuántas conoce el tiempo de ejecución — la lección del
@@ -2550,7 +2564,29 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     rasgo: "la ensenada es somera y casi cerrada, y su agua se calienta en verano bastante más que la del centro de la ría",
     matiz: "el fondo de la ría recoge la niebla de madrugada cuando el aire que baja de tierra se encuentra con esa agua templada",
   },
-  "es/ribeira": {
+  // ── LA MISMA CLASE QUE `rosas`: EL SLUG `ribeira` NO ES LA VILLA DEL BARBANZA ─────────────
+  //
+  // Esta ficha nació con la clave `es/ribeira` y describe la villa de A Coruña. La página de ese
+  // slug no es esa villa. Medido el 08.10.2026, las dos con 200, autocanónicas y sin noindex:
+  //
+  //     /es/weather/spain/ribeira                 42,738 N / 8,441 O   admin2 PO → PONTEVEDRA
+  //     /es/weather/spain/santa-uxia-de-ribeira   42,553 N / 8,991 O   la villa del Barbanza
+  //
+  // Son cincuenta kilómetros de diferencia y dos provincias. El slug `ribeira` lo sostiene una
+  // aldea pontevedresa a la que GeoNames atribuye 27 518 habitantes — la población del MUNICIPIO
+  // coruñés, asignada a un homónimo. Esa cifra prestada es además lo único que mantiene su página
+  // sobre el suelo del índice.
+  //
+  // La villa de verdad se sirve en `santa-uxia-de-ribeira`, que es su nombre oficial en gallego,
+  // y ahí va la ficha. `ribeira` se queda sin ninguna: describir el Barbanza en una aldea del
+  // interior de Pontevedra es el error que esta campaña vino a corregir, no a repetir.
+  //
+  // CÓMO SE ENCONTRÓ, PORQUE EL MÉTODO IMPORTA MÁS QUE EL CASO: cada una de las 415 fichas se
+  // comparó con el código de provincia de la fila que SOSTIENE su slug en el volcado, con la
+  // correspondencia código → provincia sacada de la propia tabla por mayoría. De 415, una sola
+  // discrepancia. La ratchet de slugs ambiguos no lo habría visto nunca: `ES/ribeira` no es
+  // ambiguo, porque una sola fila no sombreada lo sostiene.
+  "es/santa-uxia-de-ribeira": {
     prov: "A Coruña", ccaa: "Galicia", clima: "oceanico", mar: true,
     entorno: "en la punta de la península do Barbanza, a la entrada de la ría de Arousa",
     rasgo: "la península termina en un cabo bajo, y la niebla que entra del Atlántico lo cubre cuando el interior está despejado",
@@ -2871,7 +2907,26 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     rasgo: "la bahía mira al oeste, de modo que el sol se pone sobre el agua y el calor de la tarde dura aquí más que en la costa este",
     matiz: "la isla recibe menos de cuatrocientos milímetros al año y casi todos entre octubre y febrero, así que el verano no cuenta",
   },
-  "es/sant-josep": {
+  // ── Y EL TERCERO: `sant-josep` ES UN BARRIO DE L'HOSPITALET ───────────────────────────────
+  //
+  // Este caso se escapó a la comprobación de provincias, y la razón es instructiva: `sant-josep`
+  // es la ÚNICA de las 415 claves que ya no tiene fila en el volcado de hoy, de modo que la
+  // comprobación no tenía con qué compararla y la dejó pasar. «Sin fila» no es un indulto: es
+  // justamente el motivo para ir a mirar la página. Medida el 08.10.2026, con 200, autocanónica
+  // y sin noindex:
+  //
+  //     /es/weather/spain/sant-josep                 41,364 N / 2,111 E   → L'HOSPITALET
+  //     /es/weather/spain/sant-josep-de-sa-talaia    38,922 N / 1,294 E   → Ibiza
+  //
+  // El barrio de Sant Josep de L'Hospitalet de Llobregat está a seiscientos kilómetros de sa
+  // Talaia. La ficha hablaba de las salinas de Ibiza y del aeropuerto de es Codolar en las
+  // veintiuna vistas de un barrio del área de Barcelona.
+  //
+  // La ficha se muda al slug que sí sirve el municipio ibicenco. El barrio se queda sin ella,
+  // como el resto de los distritos. Que la producción siga sirviendo `sant-josep` con una carga
+  // de datos anterior a la de hoy no cambia nada aquí: lo que decide es la página servida, y la
+  // servida es L'Hospitalet.
+  "es/sant-josep-de-sa-talaia": {
     prov: "Illes Balears", ccaa: "Illes Balears", clima: "mediterraneo", mar: true,
     entorno: "en el suroeste de Ibiza, bajo la cumbre de sa Talaia",
     rasgo: "el término reúne la cumbre de la isla y sus salinas, y entre los dos extremos cambian tanto el viento como la humedad",
