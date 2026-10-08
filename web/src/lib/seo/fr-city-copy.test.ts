@@ -51,7 +51,8 @@ import {
   frVilleFaits,
   estPageFrFr,
 } from "./fr-city-facts";
-import { FR_CITY_VIEWS, FR_CITY_GABARITS, FR_SPOT_VIEWS, FR_VUE_TITRE_VUES, frCityCopy, frCityFaq, frCityTitle, frGabarit, frSpotCopy, frViewTitle } from "./fr-city-copy";
+import { FR_CITY_TITRE, FR_CITY_VIEWS, FR_CITY_GABARITS, FR_SPOT_VIEWS, FR_VUE_TITRE_VUES, frCityCopy, frCityFaq, frCityTitle, frGabarit, frSpotCopy, frViewTitle } from "./fr-city-copy";
+import { frInterpolate } from "./fr-liaison";
 import { TITLE_BODY_BUDGET, titleWidth } from "./title-clamp";
 import { BEACHES, SKI, MOUNTAINS } from "@/lib/travel-data";
 import { curatedSlug } from "@/lib/seo/curated";
@@ -310,13 +311,82 @@ describe("fr-city-copy: der Titel", () => {
     expect(t).toContain("demain");
     expect(t).toContain("15 jours");
     // « 16 jours » ist die deutsche Gewohnheit, « 14 jours » ein Kalque aus dem Englischen
-    // (Trends FR: 0), « par heure » stand bei 1 und kostete den Platz von « demain ».
+    // (Trends FR: 0).
     expect(t).not.toContain("16 jours");
     expect(t).not.toContain("14 jours");
-    expect(t).not.toContain("par heure");
-    // Und kurz genug, dass clampTitle einer Gemeinde mit langem Namen den Schwanz nimmt und
-    // nicht den Kopf: der Schnittpunkt liegt HINTER « demain ».
-    expect(t.indexOf("demain")).toBeLessThan(t.indexOf("—"));
+    // Und die Reihenfolge innerhalb der Queue ist die Wertigkeit: « demain » (Trends FR 56)
+    // steht VOR dem Komma, der Horizont (3) dahinter. clampTitle isst von hinten, also
+    // verliert ein langer Gemeindename den Horizont und nie « demain ».
+    expect(t.indexOf("demain")).toBeLessThan(t.indexOf(","));
+    expect(t.indexOf(",")).toBeLessThan(t.indexOf("15 jours"));
+    // Der Kopf traegt die Postleitzahl, weil alle sechs Wettbewerber sie tragen.
+    expect(t).toContain("(69000)");
+    expect(t.indexOf("(69000)")).toBeLessThan(t.indexOf("—"));
+  });
+
+  // ── DIESER WAECHTER PRUEFT DAS ERGEBNIS, NICHT DIE VORLAGE ──────────────────────────────
+  // Der Test darueber liest den Titel EINER Gemeinde mit vier Buchstaben und ist deshalb
+  // jahrelang gruen geblieben, waehrend die Vorlage « Météo {city} aujourd'hui et demain —
+  // Prévisions à 15 jours » bei ALLEN 593 Gemeinden geschnitten wurde: 55 Einheiten fuer
+  // « Apt » gegen 49 Budget. « 15 jours » stand in der Vorlage und wurde null Mal
+  // ausgeliefert. Gezaehlt wird darum ab jetzt NACH clampTitle und ueber die ganze Tabelle.
+  //
+  // Keine der drei Zusagen ist eine Schwelle aus dem Zufall. Zwei sind Nullen, und die dritte
+  // sagt nicht WIE OFT der Horizont ueberlebt, sondern dass er nur dort fehlt, wo das Budget
+  // ihn zwingend verbietet. Eine Vorlage, die ihn ohne Not verliert, wird rot.
+  it("liefert nach dem Deckel, was er verspricht — bei jeder Gemeinde der Tabelle", () => {
+    const ohneDemain: string[] = [];
+    const ohneCp: string[] = [];
+    const grundlosOhneHorizont: string[] = [];
+    let gezaehlt = 0;
+
+    for (const [schluessel, faits] of Object.entries(FR_VILLES)) {
+      if (!schluessel.startsWith("fr/")) continue;
+      // Der Anzeigename laesst sich aus dem Slug nicht zurueckrechnen, und fuer die BREITE
+      // genuegt er: nur sie entscheidet, wo der Deckel schneidet.
+      const label = schluessel.slice(3).split("-")
+        .map((stueck) => stueck.charAt(0).toUpperCase() + stueck.slice(1)).join("-");
+      const titel = frCityTitle(label, "fr", { countryCode: "FR", name: label, slug: label })!;
+      gezaehlt += 1;
+
+      if (!titel.includes("demain")) ohneDemain.push(`${label}: ${titel}`);
+      if (faits.cp && !titel.includes(faits.cp)) ohneCp.push(`${label}: ${titel}`);
+      if (!titel.includes("15 jours")) {
+        // Fehlt der Horizont, muss die VOLLE Fassung ueber dem Budget liegen. Liegt sie
+        // darunter, hat die Vorlage ihn aus Nachlaessigkeit verloren, nicht aus Platzmangel.
+        const voll = frInterpolate(
+          faits.cp ? FR_CITY_TITRE.avecCp! : FR_CITY_TITRE.sansCp,
+          { city: label, cp: faits.cp },
+          false,
+        );
+        if (titleWidth(voll) <= TITLE_BODY_BUDGET) {
+          grundlosOhneHorizont.push(`${titleWidth(voll)}: ${voll}`);
+        }
+      }
+    }
+
+    expect(gezaehlt).toBeGreaterThan(550);
+    expect(ohneDemain.slice(0, 8).join("\n")).toBe("");
+    expect(ohneCp.slice(0, 8).join("\n")).toBe("");
+    expect(grundlosOhneHorizont.slice(0, 8).join("\n")).toBe("");
+  });
+
+  // Und die Gegenprobe zum Mirage: eine Vorlage OHNE Gedankenstrich findet keinen
+  // Schnittpunkt, kommt ungeschnitten zurueck (title-clamp.ts:159) und laesst dann Google
+  // schneiden. Die echte Vorlage muss also einen tragen.
+  it("traegt einen Trenner, an dem der Deckel ueberhaupt schneiden kann", () => {
+    for (const gabarit of [FR_CITY_TITRE.avecCp!, FR_CITY_TITRE.sansCp]) {
+      expect(gabarit).toContain(" — ");
+      // Der Kopf bis zum Trenner muss fuer den LAENGSTEN Gemeindenamen der Tabelle passen,
+      // sonst verliert eine Gemeinde nicht die Queue, sondern ihren eigenen Namen.
+      const laengster = Object.keys(FR_VILLES)
+        .filter((k) => k.startsWith("fr/"))
+        .reduce((a, b) => (b.length > a.length ? b : a))
+        .slice(3);
+      const kopf = frInterpolate(gabarit.slice(0, gabarit.indexOf(" — ")),
+                                 { city: laengster, cp: "00000" }, false);
+      expect(titleWidth(kopf)).toBeLessThanOrEqual(TITLE_BODY_BUDGET);
+    }
   });
 });
 
