@@ -45,6 +45,7 @@ import { itCityCopy } from "@/lib/seo/it-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { elCityCopy } from "@/lib/seo/el-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
+import { gbCityCopy } from "@/lib/seo/gb-city-copy";
 import { capitalCityCopy, capitalViewTitle } from "@/lib/seo/capital-city-copy";
 import { CitySuggestions } from "@/components/seo/CitySuggestions";
 import { ShuffledDestinations } from "@/components/seo/ShuffledDestinations";
@@ -309,6 +310,13 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
   // this page (lib/seo/us-city-copy). Undefined everywhere else, and the
   // caller drops that, so at worst a paragraph is missing.
   const usContext = usCityCopy("besttime", lang, { name: p.name, countryCode: p.countryCode, slug: p.slug });
+  // English paragraph for UK places on the English version of this page only
+  // (lib/seo/gb-city-copy). It speaks this view's own MEASURED BRITISH product word, which is
+  // not always the American one — "rain radar" rather than "radar", birch and grass rather
+  // than ragweed, fourteen days rather than ten — and it names the county and the nation, which
+  // every competitor title carries and ours carried nowhere. Undefined everywhere else,
+  // including London, which capital-city-copy already owns, and the caller drops that.
+  const gbContext = gbCityCopy("besttime", lang, { name: p.name, countryCode: p.countryCode, slug: p.slug });
   // English paragraph for the world's capitals and the curated world cities, on the English
   // version of this page only (lib/seo/capital-city-copy). It speaks this view's own measured
   // English product word and names the country, which Trends ranks as a primary query modifier
@@ -472,7 +480,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
         {/* The place's own evergreen paragraph (sun geometry, latitude, day length). It needs no
             climate brief at all and was being thrown away with it — the degraded page is where a
             paragraph of real, place-specific text is worth MOST, not least. */}
-        <ViewProse paragraphs={[sunContext, deContext, usContext, frContext, maghrebContext, ptContext, capContext, nlContext, itContext, esContext, jaContext, elContext]} />
+        <ViewProse paragraphs={[sunContext, deContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, nlContext, itContext, esContext, jaContext, elContext]} />
         <div className="flex flex-wrap gap-2">
           {climateHref && secondaryIndexable && (
             <Link href={climateHref} className="chip">{t("unavailableLink")}</Link>
@@ -874,7 +882,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
         <HolidayCompareStrip pool={holidayPool} initial={holidayInitial} lang={lang} />
       )}
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[sunContext, deContext, usContext, frContext, ptContext, capContext, nlContext, itContext, esContext, jaContext, elContext]} />
+      <ViewProse paragraphs={[sunContext, deContext, usContext, gbContext, frContext, ptContext, capContext, nlContext, itContext, esContext, jaContext, elContext]} />
       <FaqList faqs={faqs} lang={lang} />
       {/* Single pre-footer ad (the mid-page unit above already covers this page); keeps ad
           density — and CLS/CWV headroom — sensible on an otherwise strong SEO page. */}

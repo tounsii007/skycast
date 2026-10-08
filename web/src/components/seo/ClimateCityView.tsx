@@ -49,6 +49,7 @@ import { itCityCopy, itViewTitle } from "@/lib/seo/it-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { elCityCopy } from "@/lib/seo/el-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
+import { gbCityCopy } from "@/lib/seo/gb-city-copy";
 import { capitalCityCopy, capitalViewTitle } from "@/lib/seo/capital-city-copy";
 
 const round = (n: number) => Math.round(n);
@@ -261,6 +262,13 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
   // this page (lib/seo/us-city-copy). Undefined everywhere else, and the
   // caller drops that, so at worst a paragraph is missing.
   const usContext = usCityCopy("climate", lang, city);
+  // English paragraph for UK places on the English version of this page only
+  // (lib/seo/gb-city-copy). It speaks this view's own MEASURED BRITISH product word, which is
+  // not always the American one — "rain radar" rather than "radar", birch and grass rather
+  // than ragweed, fourteen days rather than ten — and it names the county and the nation, which
+  // every competitor title carries and ours carried nowhere. Undefined everywhere else,
+  // including London, which capital-city-copy already owns, and the caller drops that.
+  const gbContext = gbCityCopy("climate", lang, city);
   // English paragraph for the world's capitals and the curated world cities, on the English
   // version of this page only (lib/seo/capital-city-copy). It speaks this view's own measured
   // English product word and names the country, which Trends ranks as a primary query modifier
@@ -520,7 +528,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
       />
       <AdInArticle />
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[cityStory, deContext, usContext, frContext, maghrebContext, ptContext, capContext, nlContext, itContext, esContext, jaContext, elContext]} />
+      <ViewProse paragraphs={[cityStory, deContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, nlContext, itContext, esContext, jaContext, elContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

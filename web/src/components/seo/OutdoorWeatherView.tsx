@@ -41,6 +41,7 @@ import { itCityCopy } from "@/lib/seo/it-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { elCityCopy } from "@/lib/seo/el-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
+import { gbCityCopy } from "@/lib/seo/gb-city-copy";
 import { capitalCityCopy } from "@/lib/seo/capital-city-copy";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
@@ -111,6 +112,13 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
   // this page (lib/seo/us-city-copy). Undefined everywhere else, and the
   // caller drops that, so at worst a paragraph is missing.
   const usContext = usCityCopy("outdoor", lang, city);
+  // English paragraph for UK places on the English version of this page only
+  // (lib/seo/gb-city-copy). It speaks this view's own MEASURED BRITISH product word, which is
+  // not always the American one — "rain radar" rather than "radar", birch and grass rather
+  // than ragweed, fourteen days rather than ten — and it names the county and the nation, which
+  // every competitor title carries and ours carried nowhere. Undefined everywhere else,
+  // including London, which capital-city-copy already owns, and the caller drops that.
+  const gbContext = gbCityCopy("outdoor", lang, city);
   // English paragraph for the world's capitals and the curated world cities, on the English
   // version of this page only (lib/seo/capital-city-copy). It speaks this view's own measured
   // English product word and names the country, which Trends ranks as a primary query modifier
@@ -275,6 +283,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
         {jaContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{jaContext}</p>}
         {elContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{elContext}</p>}
         {usContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{usContext}</p>}
+        {gbContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{gbContext}</p>}
         {capContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{capContext}</p>}
         {/* Best-activity status chip — traffic-light headline driven by the top-scoring activity. */}
         <div

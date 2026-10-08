@@ -195,12 +195,14 @@ describe("the templates that build a title from a place name run it through the 
   // point is that the CALL SITE is wrapped — which is exactly what was missing.
   const CASES: Array<[file: string, needle: RegExp]> = [
     // Since v1.37.61 the English city title has a US branch in front of the shared template
-    // (lib/seo/us-city-copy, usCityTitle), and since 06.10.2026 a capital/world-city branch
-    // behind it (lib/seo/capital-city-copy, capitalCityTitle). ALL THREE have to sit inside the
-    // one clamp call, which is what this needle pins: every `??` must be INSIDE clampTitle(,
-    // not around it.
+    // (lib/seo/us-city-copy, usCityTitle), since 06.10.2026 a capital/world-city branch behind
+    // it (lib/seo/capital-city-copy, capitalCityTitle), and since 08.10.2026 a UK branch
+    // between them (lib/seo/gb-city-copy, gbCityTitle — the British horizon word is fourteen
+    // days, not the shared sixteen or the American ten). ALL FOUR have to sit inside the one
+    // clamp call, which is what this needle pins: every `??` must be INSIDE clampTitle(, not
+    // around it.
     [join(APP_DIR, "(en)", "weather", "[...slug]", "page.tsx"),
-     /clampTitle\(usCityTitle\([^)]*\) \?\? capitalCityTitle\([^)]*\) \?\? t\.metaTitle\(label\)\)/],
+     /clampTitle\(usCityTitle\([^)]*\) \?\? gbCityTitle\([^)]*\) \?\? capitalCityTitle\([^)]*\) \?\? t\.metaTitle\(label\)\)/],
     [join(APP_DIR, "(en)", "weather", "[...slug]", "page.tsx"), /clampTitle\(`\$\{reg\.regionName\}/],
     // Seit 06.10.2026 steht in BEIDEN Zweigen dieser Route eine deutsche Schicht vor der
     // gemeinsamen Vorlage (deCityTitle / deVariantTitle, gegated auf de+DE), inzwischen

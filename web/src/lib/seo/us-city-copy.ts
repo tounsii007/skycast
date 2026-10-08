@@ -178,7 +178,13 @@ const TEMPLATES: Record<UsCityView, Templates> = {
     "What a soaring day at {name} offers depends on heating and stability together. The city lies {setting}. {Signature}. The heat peaks in {hottest} in this part of {state}, though the best lift often comes earlier, before the air turns humid.",
   ],
   confidence: [
-    "How far ahead a forecast holds for {name} depends on what carries the weather there. The city lies {setting}. {Signature}. A 10-day forecast for {state} is reliable at the start and a tendency by the end, and the drop-off is steeper in some patterns than others.",
+    // "A 10-day forecast for {state}" was shipped here and it UNDERSTATES the page: a number in
+    // a paragraph labels what the reader can count, and buildLongRange feeds the grid
+    // `daily.slice(0, 16)`. Ten days is the right number for the TITLE, where it advertises the
+    // query Americans actually type — but a label and a promise are different jobs, and the
+    // Spanish layer had to take back exactly this mistake in v1.38.80. Recast so the sentence
+    // makes its point about forecast skill without labelling a window the page does not show.
+    "How far ahead a forecast holds for {name} depends on what carries the weather there. The city lies {setting}. {Signature}. Across {state} the first few days are reliable and the far end of the run is a tendency, and the drop-off is steeper in some patterns than others.",
     "{name} lies {setting}. {Second}. Forecast confidence is not one number for the whole of {state}: a settled pattern holds for days, while a convective one can be wrong about tomorrow afternoon.",
     "The spread between model runs is what measures a forecast for {name}. The city lies {setting}. {Signature}. Where the runs agree, the outlook for this part of {state} can be taken at face value; where they diverge, the range is the forecast.",
   ],
