@@ -9,22 +9,34 @@ import { createRequire } from "node:module";
  * und frontend-5 lieferte dieselbe URL in 1.295 ms. Der Event-Loop war frei, es hing genau ein
  * Schluessel. Durch nginx: `rt=75.270 ut=75.000, 0.269 us=504, 200`.
  *
- * WIE ES AUSGEGANGEN IST. Eine Parallelsitzung mit Produktionszugriff hat jene Lesart danach
- * widerlegt und die Ursache gemessen ([[klimaschwere-ansichten-ohne-gesamtbudget]]):
- *   • Es sitzt NICHT fest — dieselben (Replica, Pfad)-Paare antworten ohne Neustart wieder in
- *     69-1.919 ms.
- *   • Die Asymmetrie zwischen den Replicas war ein REIHENFOLGE-Artefakt: der ISR-Cache ist ueber
- *     Redis GETEILT, also ist die zweite befragte Replica schnell, ohne den Pfad je gerendert zu
- *     haben.
- *   • Gemessen ist: `rt` liegt EXAKT auf `proxy_read_timeout 75s`, der Render wurde also nie fertig,
- *     und der Grund ist ein FEHLENDES GESAMTBUDGET JE SEITE (`getClimateBriefDirect` hat keines,
- *     sein proxied Zwilling benutzt `climateBriefSignal`; /weather-compare zahlt es doppelt).
- *     Ausgeloest wird es vom Moment, nicht vom Pfad — ist das ERA5-Archiv gedrosselt, laufen die
- *     Klimaabrufe in ihre Wiederholungen.
+ * WIE ES AUSGEGANGEN IST: **ZWEI Defekte mit EINER Signatur**, beide auf denselben zwei Routen,
+ * und genau deshalb sah monatelang alles nach demselben aus. Beide sind inzwischen auf dem VPS
+ * gemessen worden, von einer Sitzung mit Produktionszugriff.
  *
- * WAS DIESE DATEI DANN NOCH FESTHAELT, und warum es sich lohnt: drei Eigenschaften des
- * ausgelieferten Next-Codes, die unabhaengig von jener Deutung gelten und die bei der naechsten
- * „pro Replica und pro Pfad"-Vermutung die Arbeit abkuerzen.
+ *   A) **Der Pfad-Wedge — der Mechanismus unten, und er ist belegt.** Auslösung:
+ *      **94 MiB des Redis-Prozesses liegen im Swap** (Host 230 MiB frei, `mem_fragmentation_ratio
+ *      0,73`). Ein ISR-`get` auf eine ausgelagerte Seite stockt, `cache-handler.cjs` hatte **kein
+ *      `commandTimeout`**, und Nexts Batcher haelt daraufhin jeden weiteren Aufruf auf DIESEM Pfad
+ *      fest. Jeder Schritt gemessen: [[redis-liegt-teils-im-swap]]. Der Slowlog beweist dagegen
+ *      nichts — er verzeichnet nur AUSGEFUEHRTE Befehle (Spitze 67,9 ms), ein Befehl ohne Antwort
+ *      erscheint dort per Konstruktion nicht.
+ *
+ *   B) **Kein Gesamtbudget je Seite.** `rt` liegt EXAKT auf `proxy_read_timeout 75s`, der Render
+ *      wurde also nie fertig: `getClimateBriefDirect` hat kein Budget, waehrend sein proxied
+ *      Zwilling `climateBriefSignal` benutzt, und /weather-compare zahlt es fuer zwei Staedte.
+ *      Ausgeloest vom MOMENT, nicht vom Pfad — ist das ERA5-Archiv gedrosselt, laufen die
+ *      Klimaabrufe in ihre Wiederholungen. [[klimaschwere-ansichten-ohne-gesamtbudget]].
+ *
+ * WAS AN DER URSPRUENGLICHEN LESART FALSCH WAR, und das ist die eigentliche Lehre: nicht der
+ * Mechanismus, sondern die beiden Schluesse, die eine Momentaufnahme nicht traegt.
+ *   • „Sitzt DAUERHAFT fest" — nein: dieselben (Replica, Pfad)-Paare antworten ohne Neustart
+ *     wieder in 69-1.919 ms. Der Wedge loest sich auf, sobald der eine Aufruf endet.
+ *   • „DIESE Replica ist krank" — ein REIHENFOLGE-Artefakt: der ISR-Cache ist ueber Redis GETEILT,
+ *     also ist die zweite befragte Replica schnell, ohne den Pfad je gerendert zu haben.
+ *     Reihenfolge der Sonde umkehren, bevor man eine Replica krank nennt.
+ *
+ * WAS DIESE DATEI FESTHAELT: vier Eigenschaften des ausgelieferten Next-Codes, die die naechste
+ * „pro Replica und pro Pfad"-Untersuchung abkuerzen.
  *
  *   1. Nexts ISR-`ResponseCache` liegt auf der Route-Modul-Instanz (`route-module.js:620`,
  *      memoisiert) — EINE pro Prozess — und sein `getBatcher` fasst nach dem PFAD zusammen

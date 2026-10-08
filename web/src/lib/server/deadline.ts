@@ -16,13 +16,14 @@ import "server-only";
  * Beide Wartestellen oben kennen das Signal nicht. `SSR_UPSTREAM_TIMEOUT_MS = 4500` und
  * `places.TIMEOUT_MS = 6000` waren damit Obergrenzen fuer die NETZZEIT, nicht fuer den Aufruf.
  *
- * WARUM DAS AUCH DEN GEMESSENEN FALL BETRIFFT: der Produktionsbefund vom 08.10.2026 ist
- * `rt = EXAKT 75.000 s` auf /weather-compare und /best-time-to-visit — nginx' `proxy_read_timeout`,
- * also ein Render, der nie fertig wurde. Gemessen wurde als Ursache ein FEHLENDES GESAMTBUDGET je
- * Seite: `getClimateBriefDirect` hat keines, waehrend sein proxied Zwilling `climateBriefSignal`
- * benutzt, und /weather-compare zahlt das fuer ZWEI Staedte. Die Lehre fuer diese Datei ist, dass
- * ein solches Budget als Signal nicht genuegt haette: ein `AbortSignal` haette den Cache-Vorlauf
- * oben nicht erreicht. Ein Budget muss als Timer gegen die Arbeit laufen, oder es bindet nicht.
+ * WARUM DAS AUCH DEN GEMESSENEN FALL BETRIFFT: der zweite Defekt derselben zwei Routen ist
+ * `rt = EXAKT 75.000 s` auf /weather-compare und /best-time-to-visit — nginx'
+ * `proxy_read_timeout`, also ein Render, der nie fertig wurde. Gemessen wurde dafuer ein FEHLENDES
+ * GESAMTBUDGET je Seite: `getClimateBriefDirect` hat keines, waehrend sein proxied Zwilling
+ * `climateBriefSignal` benutzt, und /weather-compare zahlt das fuer ZWEI Staedte
+ * ([[klimaschwere-ansichten-ohne-gesamtbudget]]). Die Lehre fuer diese Datei ist, dass ein solches
+ * Budget ALS SIGNAL nicht genuegt haette: ein `AbortSignal` haette den Cache-Vorlauf oben nicht
+ * erreicht. Ein Budget muss als Timer gegen die Arbeit laufen, oder es bindet nicht.
  *
  * Deshalb hier eine Frist, die unabhaengig davon abschliesst, worauf gewartet wird: ein Timer
  * gegen die Arbeit. `withDeadline` wirft, `withDeadlineOr` liefert den Ersatzwert — und beide

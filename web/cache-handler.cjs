@@ -32,16 +32,25 @@ const REDIS_URL = process.env.REDIS_URL;
 // Loest `get()` also nicht auf, dann antwortet diese Replica auf DIESEN Pfad nie wieder, bedient
 // jeden anderen Pfad aber normal weiter und hat einen voellig freien Event-Loop.
 //
-// EHRLICHKEIT UEBER DEN ANLASS: das sah aus wie das Bild vom 08.10.2026 (eine Replica schwieg 95 s
-// zu /best-time-to-visit/london und lieferte /weather/germany/berlin in 84 ms), und diese Datei
-// wurde deshalb untersucht. Eine Parallelsitzung mit Produktionszugriff hat jenen Befund
-// anschliessend WIDERLEGT: dieselben (Replica, Pfad)-Paare antworteten ohne Neustart wieder in
-// 69-1.919 ms, und die Asymmetrie zwischen den Replicas war ein Reihenfolge-Artefakt bei GETEILTEM
-// Redis-L2-Cache. Die gemessene Ursache dort ist ein fehlendes Gesamtbudget je Seite
-// ([[klimaschwere-ansichten-ohne-gesamtbudget]]).
+// DIE AUSLOESUNG IST GEMESSEN, und sie macht aus dieser Luecke den belegten Fall: auf dem VPS
+// liegen **94 MiB des Redis-Prozesses im Swap** (VmSwap 96.624 kB, Host 230 MiB frei, 3,2 GiB
+// ausgelagert; `mem_fragmentation_ratio 0,73` — unter 1 heisst ausgelagert, nicht fragmentiert).
+// Ein `get`, das eine ausgelagerte Seite beruehrt, braucht einen Plattenzugriff auf einer Platte,
+// die Docker, Postgres und drei Next-Prozesse teilen. Die Kette, jeder Schritt gemessen:
+// Host-Speichernot -> Redis teils im Swap -> ein ISR-`get` stockt -> KEIN `commandTimeout` ->
+// Nexts Batcher haelt jeden weiteren Aufruf auf DIESEM Pfad fest. Siehe
+// [[redis-liegt-teils-im-swap]].
 //
-// Die Luecke hier ist davon unabhaengig und bleibt reparaturwuerdig: der ioredis-Client unten hatte
-// kein `commandTimeout`, und er sitzt an der oben beschriebenen Stelle. `connectTimeout`
+// Und warum der Slowlog dagegen nichts beweist: er verzeichnet nur, was Redis AUSGEFUEHRT hat
+// (Spitze dort: 67,9 ms fuer `get weathervio:isr:/index`). Ein Befehl, auf dessen Antwort nie
+// etwas zurueckkommt, erscheint dort PER KONSTRUKTION nicht.
+//
+// Nicht verwechseln mit dem zweiten, unabhaengigen Defekt derselben zwei Routen: `rt` EXAKT auf
+// `proxy_read_timeout 75s` kam von einem fehlenden Gesamtbudget je Seite
+// ([[klimaschwere-ansichten-ohne-gesamtbudget]]) und ist in BestTimeView / CompareDetailView
+// behoben. Zwei Defekte, eine Signatur — deshalb sahen beide nach demselben aus.
+//
+// `connectTimeout`
 // deckt nur den Verbindungsaufbau, `maxRetriesPerRequest` nur Wiederholungen NACH einem
 // Reconnect — ein abgeschickter Befehl auf einem offenen, aber nicht mehr antwortenden Socket
 // wartet ewig. Der eigene Client der Anwendung (`src/lib/server/kv-cache.ts`) setzt
