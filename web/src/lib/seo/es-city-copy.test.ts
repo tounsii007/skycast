@@ -585,11 +585,20 @@ describe("es-city-copy: die Vorlagen", () => {
         if (m) schlecht.push(`${v}: "${m[0]}" gilt für alle 415 Orte und für 43 von ihnen nicht`);
       }
     expect(schlecht).toEqual([]);
-    // Und die 43 sind GEZÄHLT, nicht behauptet: eine Zahl, die nur im Kommentar steht, veraltet
+    // Und die Zahl ist GEZÄHLT, nicht behauptet: eine Zahl, die nur im Kommentar steht, veraltet
     // mit der nächsten Charge, und dann liest der Nächste eine Begründung, die nicht mehr stimmt.
+    //
+    // MINDESTENS, nicht GENAU — und das ist kein Weichmacher, sondern die Richtung der Ratsche.
+    // An `es-city-facts.ts` arbeitet eine Parallelsitzung, die Gemeinden nachträgt. Landet eine
+    // kanarische oder balearische Zeile, STEIGT diese Zahl, und die Regel gilt dann für noch mehr
+    // Orte — es gibt keinen Befund dahinter. Eine Gleichheitszusage wäre an genau dieser Stelle
+    // rot geworden, ohne dass etwas kaputt wäre, und ein roter Test ohne Befund wartet nur darauf,
+    // dass ihn jemand hochzählt. Fällt die Zahl dagegen unter 43, ist eine Zeile verschwunden,
+    // und DAS gehört angesehen.
     const NICHT_HALBINSEL = new Set(["Canarias", "Illes Balears", "Ceuta", "Melilla"]);
     const ausserhalb = SCHLUESSEL.filter((k) => NICHT_HALBINSEL.has(ES_FICHAS[k].ccaa));
-    expect(ausserhalb.length).toBe(43);
+    console.log(`[es-city-copy Halbinsel] ${ausserhalb.length} von ${SCHLUESSEL.length} Orten liegen nicht auf ihr`);
+    expect(ausserhalb.length).toBeGreaterThanOrEqual(43);
   });
 
   it("setzt {entorno} nie an den Satzanfang", () => {
