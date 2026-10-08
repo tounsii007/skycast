@@ -462,6 +462,35 @@ export function auCityTitle(
 export const AU_STATE_ABBR: Readonly<Record<string, string>> = STATE_ABBR;
 
 /**
+ * The Australian base for the FIRE view's meta description, or `undefined` everywhere else.
+ *
+ * `auViewTitle` already fixes the title of that page. This is the TAIL of the same SERP row, and
+ * it was the one shared English string left carrying a word the Australian probe says actively
+ * drifts: `fire.metaDesc` opens "Wildfire-danger weather for {city}, {country}", while
+ * `bushfire map` came back in 19 of 20 autocomplete lists at rank 1 against 3 of 20 for
+ * `wildfire map`, and the bare word `wildfire` returns American places, a restaurant and a shoe
+ * brand. Every other English view description is neutral on this axis and is left alone.
+ *
+ * NOT a new i18n key, deliberately: `i18n-coverage.test.ts` requires every key in all languages,
+ * so a key would demand 34 translations of a string that is English-only by construction. The
+ * house pattern for a feature-scoped English string is a self-contained module, which is this one.
+ *
+ * It also names the STATE rather than the country, because that is the measured modifier here —
+ * the same reason the title carries the abbreviation.
+ */
+export function auFireMetaBase(
+  cityLoc: string,
+  lang: string,
+  place: AuCityPlace,
+): string | undefined {
+  const f = lookup(lang, place);
+  if (!f) return undefined;
+  return `Bushfire-danger weather for ${cityLoc}, ${f.state}: a 0–100 fire-danger score from `
+    + "heat, humidity, wind and dryness, with a 7-day outlook. Model guidance, not an official "
+    + "warning.";
+}
+
+/**
  * The `<title>` for an Australian place's SECONDARY view in English, or `undefined` elsewhere.
  *
  * The same per-view probe that produced the body words produced these. Where the shipped English

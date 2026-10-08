@@ -15,7 +15,7 @@ import { ogCityImage } from "@/lib/seo/og-url";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
 import { capitalViewTitle } from "@/lib/seo/capital-city-copy";
-import { auViewTitle } from "@/lib/seo/au-city-copy";
+import { auFireMetaBase, auViewTitle } from "@/lib/seo/au-city-copy";
 import { FireWeather } from "@/components/seo/FireWeather";
 
 export const revalidate = 1800;
@@ -43,7 +43,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ?? capitalViewTitle("fire", cityTitle, "en", city) ?? ps("en", "fire.metaTitle", { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.
-  const description = cityVerticalDescription("fire", "en", city, ps("en", "fire.metaDesc", { city: city.name, country }));
+  // The Australian base replaces the shared one here, and only here: the shared English string
+  // opens "Wildfire-danger weather for …", and `wildfire` is the one word on this page that the
+  // Australian probe says drifts (3 of 20 lists against 19 for `bushfire map`, and the bare word
+  // returns American places, a restaurant and a shoe brand). Undefined for every other place, so
+  // nothing outside Australia moves. See lib/seo/au-city-copy (auFireMetaBase).
+  const description = cityVerticalDescription("fire", "en", city,
+    auFireMetaBase(city.name, "en", city) ?? ps("en", "fire.metaDesc", { city: city.name, country }));
   const path = cityPath(city).replace("/weather/", "/fire-weather/");
   const canonical = `${SITE_URL}${path}`;
   const data = await getFireCached(city.lat, city.lon);

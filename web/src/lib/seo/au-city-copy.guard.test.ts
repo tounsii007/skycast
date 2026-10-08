@@ -13,6 +13,7 @@ import {
   auCityCopy,
   auCityFaq,
   auCityTitle,
+  auFireMetaBase,
   auViewTitle,
   auViewTitleRungs,
   stateInSentence,
@@ -926,6 +927,21 @@ describe("the wiring", () => {
     // miss here, since "brisbane weather radar" is the strongest related query for Brisbane.
     const table = src.slice(src.indexOf("const VIEW_AU"), src.indexOf("const VISTA_IT"));
     expect(table).toContain('rain: "nowcast"');
+  });
+
+  it("says bushfire in the fire page's description tail, not wildfire", () => {
+    // The title was fixed by auViewTitle, and the DESCRIPTION still inherited "Wildfire-danger
+    // weather for …" from the shared English string — the same SERP row, the other half. This
+    // asserts the base itself and the wiring, because either alone would pass while the page
+    // still read wrong.
+    const base = auFireMetaBase("Melbourne", "en", placeOf("melbourne"))!;
+    expect(base).toContain("Bushfire-danger");
+    expect(base).toContain("Victoria");
+    expect(/wildfire/i.test(base)).toBe(false);
+    expect(auFireMetaBase("Rome", "en", { countryCode: "IT", slug: "rome", name: "Rome" }))
+      .toBeUndefined();
+    const src = readFileSync(join(CWD, "src/app/(en)/fire-weather/[...slug]/page.tsx"), "utf8");
+    expect(src).toMatch(/cityVerticalDescription\(\s*"fire",[\s\S]{0,200}?auFireMetaBase\(/);
   });
 
   it("asks the month questions on the city weather page", () => {
