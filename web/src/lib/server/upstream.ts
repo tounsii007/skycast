@@ -23,6 +23,7 @@ import "server-only";
 // Best-effort by design: callers already degrade on any failure (forecast → MET Norway; climate
 // → partial/null → the page's "unavailable" fallback). This wrapper only makes failure FAST and
 // BOUNDED; it never changes the success shape (returns the raw Response for the caller to map).
+import { withDeadline } from "@/lib/server/deadline";
 
 const clampInt = (raw: string | undefined, dflt: number, lo: number, hi: number): number => {
   const s = (raw ?? "").trim();
@@ -180,12 +181,22 @@ export interface SsrFetchOpts {
  * before). Throws on timeout, network error, or a refusal (breaker open / queue timeout) so
  * the caller's existing try/catch degrades to its fallback. ISR caching is preserved via
  * `revalidate`; a cache HIT still counts against concurrency only for the brief resolve.
+ *
+ * KORREKTUR 08.10.2026 — das Signal war keine Wanduhr. Hier stand: „The deadline covers the
+ * WHOLE operation (queue wait + fetch)". Das traf fuer die Warteschlange zu und fuer das Netz,
+ * aber nicht fuer den Aufruf: sobald `revalidate` gesetzt ist, ist `fetch` Nexts Ersatz, und der
+ * wartet ZUERST auf `incrementalCache.lock` und `incrementalCache.get` — beides ohne Kenntnis des
+ * Signals — und stellt die Anfrage erst danach (Zeilen 721/722 gegen 652 in
+ * `next/dist/server/lib/patch-fetch.js`). `timeoutMs` deckelte also die Netzzeit, waehrend der
+ * Aufruf insgesamt unbegrenzt war. Jetzt laeuft eine echte Frist gegen den ganzen Aufruf; die
+ * Begruendung im Lang steht in lib/server/deadline.ts.
  */
 export async function ssrFetch(url: string, opts: SsrFetchOpts = {}): Promise<Response> {
   const key = opts.breakerKey ? `${endpointKey(url)}#${opts.breakerKey}` : endpointKey(url);
   if (breakerOpen(key)) throw new UpstreamUnavailableError(key, "circuit_open");
 
   const timeoutMs = opts.timeoutMs ?? SSR_UPSTREAM_TIMEOUT_MS;
+  const startedAt = Date.now();
   const deadline = AbortSignal.timeout(timeoutMs);
   const signal = opts.signal ? anySignal([opts.signal, deadline]) : deadline;
 
@@ -199,11 +210,18 @@ export async function ssrFetch(url: string, opts: SsrFetchOpts = {}): Promise<Re
   }
 
   try {
-    const res = await fetch(url, {
-      signal,
-      ...(opts.revalidate != null ? { next: { revalidate: opts.revalidate } } : {}),
-      headers: { accept: opts.accept ?? "application/json", ...opts.headers },
-    });
+    // `withDeadline` statt nur `signal`: was danach noch an Restbudget da ist, gilt fuer den
+    // GANZEN Aufruf — auch fuer die Cache-Arbeit, die Nexts Ersatz-`fetch` vor der Anfrage
+    // verrichtet. Mindestens 1 ms, damit ein erschoepftes Budget nicht in einen 0-ms-Timer faellt.
+    const res = await withDeadline(
+      fetch(url, {
+        signal,
+        ...(opts.revalidate != null ? { next: { revalidate: opts.revalidate } } : {}),
+        headers: { accept: opts.accept ?? "application/json", ...opts.headers },
+      }),
+      Math.max(1, timeoutMs - (Date.now() - startedAt)),
+      key,
+    );
     if (res.status === 429 || res.status >= 500) recordFailure(key);
     else recordSuccess(key);
     return res;
@@ -211,6 +229,9 @@ export async function ssrFetch(url: string, opts: SsrFetchOpts = {}): Promise<Re
     recordFailure(key);
     throw e;
   } finally {
+    // Laeuft jetzt AUCH dann, wenn die Frist zuschlug und das `fetch` noch haengt — sonst waere
+    // der Semaphor-Platz fuer die Lebensdauer des aufgegebenen Abrufs verloren, und zwoelf
+    // davon legen jeden weiteren Abruf des Prozesses in die Warteschlange.
     release();
   }
 }

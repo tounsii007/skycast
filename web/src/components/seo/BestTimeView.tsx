@@ -68,6 +68,7 @@ import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryLabel } from "@/lib/seo/ld-place-labels";
 import { MonthStrip, MonthTable, type MonthRow, type MonthLabels } from "@/components/seo/BestTimeMonths";
 import { getTravelNormalsCached } from "@/lib/seo/travel-normals";
+import { withDeadlineOr, VIEW_DATA_BUDGET_MS } from "@/lib/server/deadline";
 // Column labels are BORROWED from verticals that already carry them in every language — the
 // history view (avg high / avg low / rainfall), the beach view (wind / humidity / sunshine) and the
 // climate-change view (wet days) — so the new columns needed no new translations at all.
@@ -168,7 +169,19 @@ export async function bestTimeMetadata(segments: string[], lang: string): Promis
   const t = bestTimeStrings(lang);
   const p = await resolveBestTime(segments);
   if (!p) return { title: hubStrings(lang)("bt.metaTitle") };
-  const climProbe = await getClimateDirectProbeCached(p.lat, p.lon, new Date().getUTCFullYear());
+  // Auch die Metadaten unter der Frist — `generateMetadata` laeuft im selben Render, also haengt
+  // mit ihr die ganze Seite. Der Ersatzwert ist mit Bedacht `upstreamOk: false` und nicht
+  // `upstreamOk: true, data: null`: der Unterschied ist genau der, den lib/seo/data-probe
+  // beschreibt. "Der Abruf hat nicht geantwortet" darf die Indexierung NICHT verhindern (sonst
+  // friert die ISR ein `noindex, follow` fuer 24 h auf einer Seite ein, die nie duenn war — am
+  // 31.08.2026 traf das fuenfzehn Millionenstaedte); "es gibt hier keine Daten" darf es. Eine
+  // abgelaufene Frist ist der erste Fall.
+  const climProbe = await withDeadlineOr(
+    getClimateDirectProbeCached(p.lat, p.lon, new Date().getUTCFullYear()),
+    VIEW_DATA_BUDGET_MS,
+    { data: null, upstreamOk: false } as const,
+    "bt:meta-climate",
+  );
   localizeName(p, lang);
   // `Best Time to Visit {name} — Month-by-Month Weather` is already the measured phrasing on
   // both halves (`best time to visit … is` 224 continuations, `… month by month` 222). What it
@@ -380,12 +393,13 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
   // paid its hop (topWorldCities(6000) + a slug lookup per pick) on top of the bundle instead of
   // beside it. Started HERE and awaited in whichever branch renders it. Same shape as
   // CompareDetailView, 06.10.2026.
-  const destinationsPromise = popularDestinations(lang);
-  // Both branches below await it — but the Promise.all underneath can REJECT first (only the
-  // forecast carries a catch), and an eagerly started promise that nobody awaits reports an
-  // unhandled rejection and takes the render with it. Marked handled on a DERIVED promise, which
-  // leaves the `await` further down throwing the real error exactly as the sequential version did.
-  void destinationsPromise.catch(() => {});
+  // Unter einer Frist, wie jedes Datum dieser Ansicht: eine leere Liste blendet den Streifen aus,
+  // ein haengender Abruf blendete die ganze Seite aus. Siehe VIEW_DATA_BUDGET_MS.
+  const destinationsPromise = withDeadlineOr(popularDestinations(lang), VIEW_DATA_BUDGET_MS, [], "bt:destinations");
+  // Das frueher hier noetige `void destinationsPromise.catch(() => {})` ist entfallen: ein eifrig
+  // gestartetes Versprechen, das niemand abwartet, meldet eine unhandled rejection und nimmt den
+  // Render mit — aber `withDeadlineOr` lehnt nie ab, es loest auf den Ersatzwert auf. Die Gefahr
+  // ist damit an der Quelle weg und nicht mehr nur abgefangen.
 
   const year = new Date().getUTCFullYear();
   // The timezone is a real dependency OF THE FORECAST — without it the met.no fallback buckets days
@@ -396,15 +410,26 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
   // the same tick and only the forecast waits for the zone. Immediately-called, not hoisted to a
   // variable: Promise.all then attaches its handlers in that same tick, so a climate or normals
   // rejection can never land in a window where nobody is listening.
-  const [clim, forecast, travel] = await Promise.all([
-    getClimateDirectCached(p.lat, p.lon, year),
-    (async () => {
-      const tz = await timezoneForCoords(p.lat, p.lon);
-      return getForecastDirect(p.lat, p.lon, 1800, tz).catch(() => null);
-    })(),
-    // Optional wind / sunshine / humidity normals — never throws, null hides those columns.
-    getTravelNormalsCached(p.lat, p.lon, year),
-  ]);
+  // HARTE FRIST um das ganze Buendel. Jeder dieser drei Abrufe ist einzeln gedeckelt, aber keiner
+  // dieser Deckel bindet den Aufruf, solange Nexts Ersatz-`fetch` davor noch Cache-Arbeit
+  // verrichtet (lib/server/deadline.ts) — und selbst mit echten Deckeln addiert sich eine Kette
+  // langsamer Schritte. Laeuft das Budget ab, kommt `clim: null` heraus, und das ist genau die
+  // Gestalt, die der Zweig darunter seit immer behandelt: die degradierte, aber nuetzliche Seite
+  // mit Zwei-Wochen-Ausblick, Nachbarorten und Weltzielen. Eine Seite statt gar keiner Antwort.
+  const [clim, forecast, travel] = await withDeadlineOr(
+    Promise.all([
+      getClimateDirectCached(p.lat, p.lon, year),
+      (async () => {
+        const tz = await timezoneForCoords(p.lat, p.lon);
+        return getForecastDirect(p.lat, p.lon, 1800, tz).catch(() => null);
+      })(),
+      // Optional wind / sunshine / humidity normals — never throws, null hides those columns.
+      getTravelNormalsCached(p.lat, p.lon, year),
+    ]),
+    VIEW_DATA_BUDGET_MS,
+    [null, null, null] as [null, null, null],
+    "bt:bundle",
+  );
 
   if (!clim || !hasClimateData(clim)) {
     const fbLd = jsonLdScript([

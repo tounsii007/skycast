@@ -32,6 +32,7 @@ import { compareClimateParagraph } from "@/lib/seo/compare-climate-facts";
 import { fmtPercent } from "@/lib/units";
 import { stableHash } from "@/lib/seo/stable-hash";
 import { compareSuggestTargets } from "@/lib/seo/compare-suggest-targets";
+import { withDeadline, withDeadlineOr, VIEW_DATA_BUDGET_MS } from "@/lib/server/deadline";
 import { compareSuggestLabels } from "@/lib/seo/compare-suggest-i18n";
 import { allPopularCities } from "@/lib/seo/compare-popular-suggest";
 import { composeMetaDesc } from "@/lib/seo/meta-description";
@@ -115,7 +116,17 @@ export async function parseComparePair(slug: string): Promise<[City, City] | nul
  *  comparison that would render only the "data unavailable" placeholder is not indexed. */
 async function compareDataAvailable(a: City, b: City): Promise<boolean> {
   try {
-    const briefs = await getBriefsDirect([{ lat: a.lat, lon: a.lon }, { lat: b.lat, lon: b.lon }]);
+    // Unter der Frist: `generateMetadata` laeuft im selben Render, also haengt mit ihr die ganze
+    // Seite. Der Ausgang bei Fristablauf ist derselbe wie bei einem fehlgeschlagenen Abruf
+    // (`false` → nicht indexieren), und das ist hier auch inhaltlich richtig: ein Vergleich, der
+    // nur den Platzhalter rendern kann, soll nicht in den Index. Praktisch aendert es nichts, denn
+    // die Einzelfrist von `ssrFetch` liegt weit unter diesem Budget — es verhindert nur, dass der
+    // Aufruf ueberhaupt nicht endet.
+    const briefs = await withDeadline(
+      getBriefsDirect([{ lat: a.lat, lon: a.lon }, { lat: b.lat, lon: b.lon }]),
+      VIEW_DATA_BUDGET_MS,
+      "cmp:meta-briefs",
+    );
     return !!briefs[0] && !!briefs[1];
   } catch {
     return false;
@@ -196,18 +207,35 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
   // once per ISR window and pair — which is exactly the crawl that decides whether the pair gets
   // indexed. Started HERE and awaited where each is first needed, the cold path costs the LONGEST
   // of the four instead of the total.
-  const revPromise = Promise.all([
-    reverseGeocodeDirect(a.lat, a.lon),
-    reverseGeocodeDirect(b.lat, b.lon),
-  ]).catch(() => [null, null] as [null, null]);
+  // Jede der vier Stufen steht unter dem GESAMTBUDGET der Ansicht (VIEW_DATA_BUDGET_MS), nicht
+  // nur unter der Einzelfrist ihres Abrufs: eine Kette einzeln gedeckelter, aber langsamer
+  // Schritte addiert sich sonst zu einer Zahl, die keiner der Deckel erlaubt haette — und bis zum
+  // 08.10.2026 band keiner dieser Deckel den Aufruf ueberhaupt, solange Nexts Ersatz-`fetch`
+  // davor noch Cache-Arbeit verrichtete (lib/server/deadline.ts). Der Ersatzwert jeder Stufe ist
+  // derselbe, den sie bei einem fehlgeschlagenen Abruf schon immer geliefert hat, also greift die
+  // vorhandene Degradierung unveraendert.
+  const revPromise = withDeadlineOr(
+    Promise.all([
+      reverseGeocodeDirect(a.lat, a.lon),
+      reverseGeocodeDirect(b.lat, b.lon),
+    ]).catch(() => [null, null] as [null, null]),
+    VIEW_DATA_BUDGET_MS,
+    [null, null] as [null, null],
+    "cmp:reverse",
+  );
   // Monthly climate normals for the "When to go?" (Wann & Wo) month-by-month comparison — the SEO
   // long-tail Weathervio is uniquely placed to own ("Wo ist es im November wärmer: Mallorca oder
   // Teneriffa?"). Cached + best-effort; the section only renders when BOTH places have real data.
   const climYear = new Date().getUTCFullYear();
-  const climPromise = Promise.all([
-    getClimateDirectCached(a.lat, a.lon, climYear).catch(() => null),
-    getClimateDirectCached(b.lat, b.lon, climYear).catch(() => null),
-  ]);
+  const climPromise = withDeadlineOr(
+    Promise.all([
+      getClimateDirectCached(a.lat, a.lon, climYear).catch(() => null),
+      getClimateDirectCached(b.lat, b.lon, climYear).catch(() => null),
+    ]),
+    VIEW_DATA_BUDGET_MS,
+    [null, null] as [null, null],
+    "cmp:climate",
+  );
   // Major cities of the PRIMARY city's country (population-ranked) for the third suggestion list,
   // and the indexed slug each of its pills may link to. These two DO chain onto each other, but
   // onto nothing above — so the pair runs alongside the brief instead of behind it. Computed
@@ -230,15 +258,24 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
     const suggestTargets = await compareSuggestTargets(a, [...countryCities, ...allPopularCities()]);
     return { countryCities, suggestTargets };
   })();
-  // The no-data branch below returns WITHOUT awaiting this one. An eagerly started promise that
-  // nobody awaits reports an unhandled rejection and takes the render with it, so the rejection is
-  // marked handled here — on a derived promise, which leaves the `await` further down throwing the
-  // real error exactly as the sequential version did.
-  void suggestPromise.catch(() => {});
+  // Unter derselben Frist, mit den leeren Vorschlagslisten als Ersatz. Das frueher hier noetige
+  // `void suggestPromise.catch(() => {})` ist entfallen: ein eifrig gestartetes Versprechen, das
+  // der Kein-Daten-Zweig weiter unten nie abwartet, meldete eine unhandled rejection und nahm den
+  // Render mit — `withDeadlineOr` lehnt nie ab, es loest auf den Ersatzwert auf.
+  const suggestBounded = withDeadlineOr(
+    suggestPromise,
+    VIEW_DATA_BUDGET_MS,
+    { countryCities: [] as Array<[string, string]>, suggestTargets: {} as Record<string, string> },
+    "cmp:suggest",
+  );
 
   let briefs: Awaited<ReturnType<typeof getBriefsDirect>> = [];
   try {
-    briefs = await getBriefsDirect([{ lat: a.lat, lon: a.lon }, { lat: b.lat, lon: b.lon }]);
+    briefs = await withDeadline(
+      getBriefsDirect([{ lat: a.lat, lon: a.lon }, { lat: b.lat, lon: b.lon }]),
+      VIEW_DATA_BUDGET_MS,
+      "cmp:briefs",
+    );
   } catch {
     briefs = [];
   }
@@ -396,7 +433,7 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
     faqLd(faqs),
   ]);
 
-  const { countryCities, suggestTargets } = await suggestPromise;
+  const { countryCities, suggestTargets } = await suggestBounded;
 
   // Ad monetizability mirrors the page's own index decision (compareDetailMetadata):
   // only the canonical showcase/indexable pair carries ads; the reverse direction,
