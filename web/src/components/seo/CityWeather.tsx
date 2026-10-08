@@ -44,6 +44,7 @@ import { showLessLabel } from "@/lib/disclosure-labels";
 import { cityClimateIntro } from "@/lib/seo/city-climate-intro";
 import { cityDescOverride, cityProfileHeading } from "@/lib/seo/city-desc-overrides";
 import { usCityFaq } from "@/lib/seo/us-city-copy";
+import { gbCityFaq } from "@/lib/seo/gb-city-copy";
 import { capitalCityFaq } from "@/lib/seo/capital-city-copy";
 import { auCityFaq } from "@/lib/seo/au-city-copy";
 import { frCityCopy, frCityFaq } from "@/lib/seo/fr-city-copy";
@@ -753,6 +754,14 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // other market's FAQ changes. They go BEFORE the source question, which belongs last.
   // See lib/seo/us-city-copy (usCityFaq).
   faqs.push(...usCityFaq(lang, city, cityLoc));
+  // And for UK places, a DIFFERENT set of questions, because the British market asks a
+  // different kind. American PAA asks for a month; the British autocompletions are causal —
+  // "why is glasgow so rainy", "why is edinburgh so windy", "why is leeds so cold". So gbCityFaq
+  // answers the WETTEST month (rain is the British variable, and unlike the hottest month it
+  // actually differs between these cities), the coldest, and for the 15 cities that genuinely
+  // carry the reputation a written “why”. English UK places only, London excepted — it is
+  // answered by capitalCityFaq below. See lib/seo/gb-city-copy (gbCityFaq).
+  faqs.push(...gbCityFaq(lang, city, cityLoc));
   // And the same questions for the world's capitals and the curated world cities outside the
   // United States, where Google asks them just as insistently: on the SERPs read on 06.10.2026
   // it surfaced "Which is the coldest month in Cairo?", "What is Egypt's hottest month?" and
