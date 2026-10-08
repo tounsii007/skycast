@@ -73,33 +73,54 @@ MIN_UPTIME=${MIN_UPTIME:-5400}
 #     23:42 1171 · 23:44 1204 (+33) · 23:46 1293 (+89) · 23:48 1331 (+38) · 23:50 1497 (+166)
 #     d6759c355493:  00:08 1239 · 00:10 1417 (+178)
 #
-# Der groesste gemessene Zuwachs in EINEM Abtastschritt ist also 178 MiB, und der Fatal faellt bei
-# rund 1.550 von 1.624 MiB. Damit gilt die Bedingung
-#
-#     Ausloeser + groesster Zuwachs je Abtastschritt  <  Fatal-Schwelle
-#
-# und 1400 + 178 = 1578 verletzt sie: eine Replica, die bei einer Pruefung 1.399 MiB hat, kann bei
-# der naechsten schon ueber dem Fatal liegen — der Ausloeser sieht sie nie und greift zu spaet.
-# Dass in der gemessenen Nacht 0 Fatals auftraten, war der Verlauf, nicht die Konstruktion: es hat
-# 14 von 14 Mal gereicht, zweimal mit weniger als 55 MiB Rest (1.497 und 1.517 MiB).
+# Der groesste Zuwachs in EINEM Abtastschritt ist dort 178 MiB, und der Fatal faellt bei rund
+# 1.550 von 1.624 MiB. 1400 + 178 = 1578 liegt darueber: eine Replica mit 1.399 MiB bei einer
+# Pruefung kann bei der naechsten schon abgebrochen sein — der Ausloeser sieht sie nie.
 # Vermutlich dieselbe Luecke hinter den 109 x exitCode 139 am 07.10. trotz laufendem Recycle.
 #
-# 1300 + 178 = 1478 und 1360 + 178 = 1538 halten die Bedingung ein. CRIT MUSS mitwandern: es ist
-# die Grenze, oberhalb derer NICHT mehr auf die Aufwaermzeit des Nachbarn gewartet wird — bliebe
-# es auf 1500, waere genau dieses Warten der Pfad in den Fatal (1500 + 178 = 1678).
+# ABER DIE 178 SIND EINE UNTERGRENZE, und das ist der wichtigere Teil (nachgemessen am 08.10.,
+# siehe [[recycle-schwelle-kleiner-als-die-zuwachsrate]]). Sie stammen aus den ruhigen Zeilen
+# ZWISCHEN zwei Recycles, also von Replicas, die gerade NICHT den aufgestauten Rueckstand
+# aufsaugen. Die Zeile unmittelbar nach einem Wiederanlauf sagt etwas anderes:
+#
+#     00:30:43  done: c67e9fbcc659 serving again after 9s
+#     00:32:04  c67e9fbcc659 is at 1815 MiB (>= 1500 MiB) — an abort is imminent
+#
+# Dieselbe Replica, 90 s nach dem Wiederanlauf, bei 1.815 MiB: ~915 MiB in 90 s, also ~10 MiB/s.
+# Bei zwei Minuten Abtasttakt sind das bis zu ~1.200 MiB je Schritt. Ein Ausloeser, der das
+# abfangen soll, muesste unter 1.550 - 1.200 = 350 MiB liegen — unter dem Grundbedarf einer
+# frischen Replica. ES GIBT ALSO KEINE SICHERE SCHWELLE; eine Senkung verkleinert die Angriffs-
+# flaeche, sie beseitigt sie nicht. Wer hier eine Zusicherung hineinliest, liest sie falsch.
+#
+# 1300/1360 bleiben trotzdem richtig: sie halten die Bedingung fuer den ruhigen Fall (1478 und
+# 1538 unter 1.550) und nehmen im Sturmfall ~100 MiB mehr Vorlauf mit. CRIT MUSS mitwandern: es
+# ist die Grenze, oberhalb derer NICHT mehr auf die Aufwaermzeit des Nachbarn gewartet wird —
+# bliebe es auf 1500, waere genau dieses Warten der Pfad in den Fatal.
+#
+# Die URSACHE ist nicht die Schwelle, sondern die Zulassungssteuerung: 135,5 gleichzeitige Renders
+# im Mittel, Maximum 243, gegen `limit_conn globalconn 8`, der nicht bindet. 200+ Renders
+# allozieren gleichzeitig — die Halde ist das Symptom.
 #
 # Der Preis ist ~10 % mehr Neustarts (Zyklus ab ~266 MiB bei ~100 MiB/min: 11,3 statt 10,3 min),
 # und das ist nicht gratis: jeder Tausch wirft den prozesslokalen L1-Speicher weg, `getHeroImage`
 # faellt dann bis zum api durch. Das ist bewusst in Kauf genommen — ein kalter Cache kostet
 # Latenz, ein Fatal kostet die laufenden Anfragen.
 #
-# NICHT per Takt geloest: den Cron von zwei Minuten auf eine zu stellen halbiert den groessten
-# Zuwachs NICHT, denn die Reihe oben ist sprunghaft (+33, +89, +38, +166) und nicht linear — der
-# Sprung kann in einer Minute liegen. Ein schnellerer Takt ist eine zusaetzliche Sicherheit, kein
-# Ersatz fuer den niedrigeren Ausloeser. Die dauerhafte Loesung ist ein Ausloeser IM Prozess
-# (web/src/lib/server/heap-watch.ts), der die Halde stetig kennt, statt sie von aussen abzutasten;
-# der braucht aber einen Image-Build. Bis dahin gilt die Bedingung oben: wer MAX_RSS_MIB oder
-# CRIT_RSS_MIB anhebt, muss sie nachrechnen — deploy/frontend-recycle.test.sh haelt sie fest.
+# Auch der TAKT loest es nicht: bei ~10 MiB/s braucht selbst ein 60-Sekunden-Takt noch ~600 MiB
+# Vorlauf, und die Reihe ist zudem sprunghaft (+33, +89, +38, +166), also aus einem
+# 2-Minuten-Protokoll nicht auf eine Minute herunterrechenbar. Schneller abtasten hilft, es
+# genuegt nur nicht.
+#
+# Was es wirklich loest, in dieser Reihenfolge:
+#   1. ZULASSUNGSSTEUERUNG — ein bindender Deckel auf gleichzeitige Renders. Ohne ihn allozieren
+#      200+ Anfragen gleichzeitig, und keine Schwelle kommt dagegen an.
+#   2. Ein Ausloeser IM Prozess (web/src/lib/server/heap-watch.ts), der die Halde stetig kennt,
+#      statt sie von aussen abzutasten. Braucht einen Image-Build.
+# Diese Schwelle ist eine Bremse, keine Loesung — sie kauft Zeit fuer 1. und 2.
+#
+# Wer MAX_RSS_MIB oder CRIT_RSS_MIB ANHEBT, muss die Rechnung oben nachziehen;
+# deploy/frontend-recycle.test.sh Fall 16 haelt die Ordnung und den ruhigen Fall fest — und sagt
+# ausdruecklich, dass er den Sturmfall NICHT abdeckt.
 MAX_RSS_MIB=${MAX_RSS_MIB:-1300}
 CRIT_RSS_MIB=${CRIT_RSS_MIB:-1360}
 MIN_PEER_UPTIME=${MIN_PEER_UPTIME:-300}

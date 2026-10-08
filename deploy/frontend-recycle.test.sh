@@ -196,27 +196,41 @@ run || fail "critical-vs-warmup run exited non-zero"
 ' ' ' < "$WORK/restarts")"
 ok "ignores the warm-up wait once past CRIT_RSS_MIB"
 
-# 16. DIE BEDINGUNG HINTER DEN ZAHLEN, nicht die Zahlen selbst.
+# 16. EINE RATSCHE AUF DIE SCHWELLEN — und ausdruecklich KEINE Sicherheitszusage.
 #
-#     Ausloeser + groesster Zuwachs je Abtastschritt  <  Fatal-Schwelle
+# Zu pruefen waere gern: Ausloeser + groesster Zuwachs je Abtastschritt < Fatal-Schwelle. Mit 1400
+# war das verletzt (1400 + 178 = 1578 > 1550) und kein Test fragte danach.
 #
-# Mit 1400 war sie verletzt (1400 + 178 = 1578 > 1550) und niemand hat es gemerkt, weil kein Test
-# danach fragte — die Nacht ging 14 von 14 Mal gut, zweimal mit unter 55 MiB Rest. Dieser Fall
-# prueft deshalb die UNGLEICHUNG gegen die Vorgabewerte des Skripts, damit ein spaeteres Anheben
-# rot wird statt still. Die beiden Messgroessen sind hier festgeschrieben; aendert sich eine
-# (anderer Abtasttakt, anderer Heap-Deckel), gehoert sie HIER angepasst und dann nachgerechnet.
-MAX_GROWTH_PER_TICK_MIB=178   # groesster gemessener Zuwachs in 2 min (frontend-recycle.log, 08.10.)
-FATAL_RSS_MIB=1550            # beobachtete Fatal-Schwelle von 1.624 MiB Haldendeckel
+# ABER: die 178 MiB sind eine UNTERGRENZE. Sie stammen aus den ruhigen Zeilen ZWISCHEN zwei
+# Recycles. Unmittelbar nach einem Wiederanlauf saugt eine Replica den aufgestauten Rueckstand auf
+# und wuchs gemessen mit ~10 MiB/s (1.815 MiB 90 s nach dem Start) — bei 2 Minuten Takt bis zu
+# ~1.200 MiB je Schritt. Ein Ausloeser, der DAS abfaengt, muesste unter 350 MiB liegen, also unter
+# dem Grundbedarf einer frischen Replica. Eine sichere Schwelle gibt es nicht; die Ursache ist die
+# Zulassungssteuerung (135,5 gleichzeitige Renders im Mittel, max. 243, gegen einen nicht
+# bindenden `limit_conn globalconn 8`).
+#
+# Dieser Fall prueft deshalb nur, was er wirklich pruefen kann, und behauptet nichts darueber:
+#   (a) die Ordnung MAX_RSS_MIB < CRIT_RSS_MIB — sonst waere die Notschwelle unter dem Ausloeser
+#       und damit wirkungslos;
+#   (b) dass beide den RUHIGEN Fall aushalten. Das ist eine Ratsche gegen ein stilles Anheben,
+#       KEIN Nachweis, dass ein Fatal ausgeschlossen ist.
+QUIET_GROWTH_PER_TICK_MIB=178  # Untergrenze: ruhige Zeilen zwischen zwei Recycles (08.10.)
+SURGE_GROWTH_PER_TICK_MIB=1200 # ~10 MiB/s nach einem Wiederanlauf — von keiner Schwelle abfangbar
+FATAL_RSS_MIB=1550             # beobachtete Fatal-Schwelle bei 1.624 MiB Haldendeckel
 def_max=$(sed -n 's/^MAX_RSS_MIB=${MAX_RSS_MIB:-\([0-9]\+\)}.*/\1/p' "$SCRIPT")
 def_crit=$(sed -n 's/^CRIT_RSS_MIB=${CRIT_RSS_MIB:-\([0-9]\+\)}.*/\1/p' "$SCRIPT")
 [ -n "$def_max" ] && [ -n "$def_crit" ] || fail "konnte die Vorgabewerte nicht aus $SCRIPT lesen (Zeilenform geaendert?)"
 [ "$def_max" -lt "$def_crit" ] || fail "MAX_RSS_MIB ($def_max) muss unter CRIT_RSS_MIB ($def_crit) liegen"
 for v in "$def_max" "$def_crit"; do
-  if [ $((v + MAX_GROWTH_PER_TICK_MIB)) -ge "$FATAL_RSS_MIB" ]; then
-    fail "Ausloeser $v + Zuwachs $MAX_GROWTH_PER_TICK_MIB = $((v + MAX_GROWTH_PER_TICK_MIB)) >= Fatal $FATAL_RSS_MIB — eine Replica kann zwischen zwei Pruefungen abbrechen"
+  if [ $((v + QUIET_GROWTH_PER_TICK_MIB)) -ge "$FATAL_RSS_MIB" ]; then
+    fail "Ausloeser $v + ruhiger Zuwachs $QUIET_GROWTH_PER_TICK_MIB = $((v + QUIET_GROWTH_PER_TICK_MIB)) >= Fatal $FATAL_RSS_MIB — schon im RUHIGEN Fall zu spaet"
   fi
 done
-ok "defaults leave room for the largest measured growth between two checks ($def_max/$def_crit + $MAX_GROWTH_PER_TICK_MIB < $FATAL_RSS_MIB)"
+# Die Gegenprobe, damit niemand (a)+(b) fuer eine Zusicherung haelt: im Sturmfall reicht es nicht,
+# und das soll hier schwarz auf weiss stehen, statt als gruener Haken missverstanden zu werden.
+[ $((def_max + SURGE_GROWTH_PER_TICK_MIB)) -ge "$FATAL_RSS_MIB" ] \
+  || fail "unerwartet: $def_max + $SURGE_GROWTH_PER_TICK_MIB < $FATAL_RSS_MIB — ist die Sturmrate neu gemessen? Dann diesen Fall und den Kommentar im Skript nachziehen"
+ok "thresholds are ordered and survive the QUIET case ($def_max/$def_crit + $QUIET_GROWTH_PER_TICK_MIB < $FATAL_RSS_MIB); the surge case ($def_max + $SURGE_GROWTH_PER_TICK_MIB) is knowingly NOT covered"
 
 echo
 echo "$ASSERTIONS assertions passed"
