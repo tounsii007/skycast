@@ -351,6 +351,36 @@ describe("the facts table", () => {
     }
   });
 
+  it("lets `second` lean only on the setting, and never on an unstated effect", () => {
+    // `{Second}` appears in exactly one position in all twenty views — immediately after
+    // `{setting}`, in the second variant — so a `second` clause MAY refer back to the setting:
+    // "the same elevation…" is fine for Ballarat, Orange, Goulburn and Adelaide Hills because
+    // each of their settings names the metres, and the two clauses belong to the same row, so
+    // what precedes is known. What is NOT fine is a word that needs a prior EFFECT rather than a
+    // prior fact. Parramatta read "the distance from the ocean also widens the day-to-night
+    // swing" after a setting that states a position and no effect at all, so "also" pointed at
+    // nothing. Found by reading the rendered paragraph, not by any rule.
+    //
+    // The position itself is asserted first, because the permission above depends on it: if a
+    // future template put `{Second}` somewhere else, every "the same elevation" would dangle.
+    // Checked per LINE rather than with one regex over the file: each template is a single line,
+    // and a pattern like /\{setting\}[^{]*\{Second\}/ cannot cross an intervening placeholder —
+    // it missed the radar variant, where `{theState}` sits between the two, and reported a
+    // violation that was the regex's own blind spot.
+    const src = readFileSync(join(process.cwd(), "src/lib/seo/au-city-copy.ts"), "utf8");
+    const offenders = src
+      .split(/\r?\n/)
+      .filter((l) => l.includes("{Second}") && !l.trimStart().startsWith("//"))
+      .filter((l) => l.indexOf("{setting}") < 0 || l.indexOf("{setting}") > l.indexOf("{Second}"));
+    expect(offenders, "a {Second} that does not follow a {setting} on its own line").toEqual([]);
+    for (const k of AU_CITY_WRITTEN_KEYS) {
+      const f = auCityFacts(k)!;
+      expect(/\b(also|too|again)\b/i.test(f.second!), `${k}.second: "${f.second}"`).toBe(false);
+      expect(/^(these|those|it |they )/i.test(f.second!), `${k}.second starts on a pronoun`)
+        .toBe(false);
+    }
+  });
+
   it("gives no two places the same clause", () => {
     // Three templates per view over one shared fact row is a doorway pattern. Verbatim reuse is
     // the floor of that check, and the cheapest half to enforce.
