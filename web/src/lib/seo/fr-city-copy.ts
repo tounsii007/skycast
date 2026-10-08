@@ -425,12 +425,33 @@ export function frGabarit(view: FrCityView, city: string, f: FrVilleFaits, grain
  * Les communes homonymes sont justement celles au nom COURT — Verdun, Saint-Louis, Clermont,
  * Croix, Vire, Die, Apt — donc celles qui ont la place de le porter.
  *
- * « aujourd'hui » a cédé cette place. Je n'ai pas pu relire Google Trends dans cette session
- * (le panneau ne finit pas de charger), donc la décision tient à ce que les pages elles-mêmes
- * affichent : dans les « recherches associées » des trois communes mesurées, « demain » sort
- * 3 fois sur 3 et l'échelle d'horizons (10, 14, 15, 20, 25 jours) 3 fois sur 3, tandis
- * qu'« aujourd'hui » ne sort qu'une fois sur 3. C'est le plus faible des trois, et un titre
- * de page météo le dit déjà par ce qu'il est.
+ * « aujourd'hui » a cédé cette place, et la décision a d'abord été prise SANS Google Trends :
+ * le panneau ne finissait pas de charger, donc elle tenait à ce que les pages affichent —
+ * dans les « recherches associées » des trois communes mesurées, « demain » sort 3 fois sur 3
+ * et l'échelle d'horizons (10, 14, 15, 20, 25 jours) 3 fois sur 3, tandis qu'« aujourd'hui »
+ * ne sort qu'une fois sur 3.
+ *
+ * LA MESURE EST ARRIVÉE DEPUIS (08.10.2026, Trends France, douze mois, une seule comparaison),
+ * et elle dit la même chose en plus net :
+ *
+ *     météo demain 56,6 · météo 15 jours 3,0 · météo aujourd'hui 2,1 ·
+ *     météo heure par heure 1,1 · météo 7 jours 0,0
+ *
+ * « aujourd'hui » vaut donc MOINS que l'horizon long, et vingt-sept fois moins que « demain » :
+ * l'inférence par les recherches associées était juste, et ce qui avait cédé la place était
+ * bien le plus faible des trois. Un titre de page météo le dit déjà par ce qu'il est.
+ *
+ * COMMENT LIRE TRENDS QUAND LE PANNEAU NE CHARGE PAS, parce que la panne est reproductible et
+ * coûte une demi-heure à chaque fois : la page /trends/explore est lourde et son widget reste
+ * vide (429 silencieux sur l'XHR), et le renderer finit par ne plus répondre du tout. Ce qui
+ * marche, depuis N'IMPORTE QUELLE page du MÊME domaine — /robots.txt convient et pèse trois
+ * lignes : appeler /trends/api/explore pour obtenir le token du widget TIMESERIES, puis
+ * /trends/api/widgetdata/multiline avec ce token. Les deux réponses commencent par le
+ * préfixe anti-JSONP )]}' qu'il faut retirer. Le second appel dépasse souvent 45 secondes :
+ * il faut le lancer SANS l'attendre, poser le résultat sur window, et le relire ensuite —
+ * sinon c'est l'outil qui expire et non la requête. Et les valeurs ne sont comparables
+ * qu'À L'INTÉRIEUR d'une même comparaison : « vigilance météo » sort à 8,4 contre quatre
+ * termes faibles et à 0,9 contre ceux-ci. Deux chiffres de deux séries ne se comparent pas.
  *
  * LA VIRGULE N'EST PAS UNE COQUETTERIE : c'est le séparateur que clampTitle peut manger.
  * Mesuré sur les 593 fiches — « (cp) — demain, 15 jours » garde l'horizon sur 511 communes,
