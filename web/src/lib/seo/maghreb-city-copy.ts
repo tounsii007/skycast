@@ -586,6 +586,12 @@ export function maghrebCityFaq(
       a: `Le vent qui change une journée porte ici un nom — ${f.vent} — et sa présence compte davantage que deux degrés de plus ou de moins${NBSP}: il arrive sec et brûlant de l'intérieur, charge l'air de poussière et fait monter le ressenti bien au-dessus de la valeur mesurée. ${nom} se tient ${f.cadre}, ${s}. Les autres jours, le temps vient de la circulation d'ouest et des passages perturbés venus de l'Atlantique.`,
     });
   }
+  if (f.neige) {
+    faq.push({
+      q: `Y a-t-il de la neige à ${nom}${NBSP}?`,
+      a: `Oui, et c'est une des raisons pour lesquelles on cherche la météo d'ici. ${nom} se tient ${f.cadre}, une altitude à laquelle les perturbations venues de l'Atlantique arrivent assez refroidies pour donner de la neige plutôt que de la pluie, de décembre à mars pour l'essentiel. Deux choses valent d'être sues avant de monter${NBSP}: la limite pluie-neige se déplace de plusieurs centaines de mètres d'une journée à l'autre, de sorte qu'il peut pleuvoir en ville et neiger sur les cols voisins ; et à cette latitude le soleil reprend vite ce qu'une chute a laissé, donc la couche tient rarement longtemps en dehors des versants nord et des creux.`,
+    });
+  }
   if (f.eau) {
     const ocean = f.eau === "ocean";
     faq.push({

@@ -147,6 +147,23 @@ export interface MaghrebVilleFaits {
   /** Le vent régional nommé, avec son article : « le chergui », « le sirocco ». Absent là où il
    *  n'y en a pas — la règle corrige, elle n'invente pas. */
   vent?: string;
+  /** La ville est-elle une STATION DE NEIGE, c'est-à-dire un lieu où l'on cherche la neige ?
+   *
+   *  MESURÉ LE 09.10.2026, et le résultat est un piège évité de justesse. Sur « météo ifrane »
+   *  (gl=ma), les « Recherches associées » portent « Météo Ifrane neige » ET « Météo Ifrane
+   *  neige 15 jours » — un modificateur propre à la ville, comme l'eau côté français.
+   *
+   *  MAIS CE N'EST PAS UNE PROPRIÉTÉ DU CLIMAT. Azrou et Midelt sont dans cette table avec le
+   *  MÊME `climat: "montagne"`, Azrou est à dix-sept kilomètres d'Ifrane, et ni l'une ni
+   *  l'autre ne fait apparaître « neige » : leurs recherches associées ne portent que les
+   *  formules d'horizon habituelles. Le déclencheur est la STATION, pas l'altitude ni le type —
+   *  exactement le rapport Chamonix / Grenoble du côté français, où le climat de montagne était
+   *  partagé et la question de la neige ne l'était pas.
+   *
+   *  Donc : renseigné À LA MAIN, jamais dérivé de `climat`, et aujourd'hui une seule ville de
+   *  la table le porte. Une règle qui l'aurait déduit du type aurait écrit la question de la
+   *  neige sur Azrou, Midelt, Khenifra et Aflou, où rien ne la pose. */
+  neige?: true;
 }
 
 /** Clés `<cc>/<slug>` en minuscules : le slug est celui que slugify() produit sur le nom tel que
@@ -287,7 +304,7 @@ export const MAGHREB_VILLES: Readonly<Record<string, MaghrebVilleFaits>> = {
   "ma/youssoufia": { adm: "Marrakech-Safi", climat: "semi-aride",
     cadre: "sur le plateau phosphatier, entre Safi et Marrakech" },
   "ma/ifrane": { adm: "Fès-Meknès", climat: "montagne",
-    cadre: "à mille six cents mètres, au cœur des cédraies du Moyen Atlas" },
+    cadre: "à mille six cents mètres, au cœur des cédraies du Moyen Atlas", neige: true },
   "ma/lahraouyine": { adm: "Casablanca-Settat", climat: "atlantique",
     cadre: "à la limite sud-est de Casablanca", vent: "le chergui" },
   "ma/martil": { adm: "Tanger-Tétouan-Al Hoceïma", climat: "mediterraneen",

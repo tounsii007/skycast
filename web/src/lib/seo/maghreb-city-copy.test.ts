@@ -395,6 +395,20 @@ describe("maghreb-city: Titel und FAQ", () => {
     expect(sansEau.some((f) => f.q.includes("température de la mer"))).toBe(false);
   });
 
+  it("stellt die Schneefrage nur an der kuratierten Station, nicht am Klimatyp", () => {
+    // Der gemessene Negativbefund vom 09.10.2026 ist der eigentliche Inhalt dieser Prüfung:
+    // Azrou und Midelt tragen denselben `climat: "montagne"` und liegen im selben Gebirge,
+    // Azrou siebzehn Kilometer von Ifrane — und ihre Suchanfragen kennen „neige" NICHT.
+    // Würde das Merkmal je aus dem Klimatyp abgeleitet, wäre diese Prüfung rot.
+    const ifrane = maghrebCityFaq("fr", ortVon("ma/ifrane"));
+    expect(ifrane.some((f) => f.q.includes("neige"))).toBe(true);
+    for (const cle of ["ma/azrou", "ma/midelt", "ma/khenifra", "dz/aflou"]) {
+      const faq = maghrebCityFaq("fr", ortVon(cle));
+      expect(faq.some((f) => f.q.includes("neige")), cle).toBe(false);
+      expect(MAGHREB_VILLES[cle].climat, cle).toBe("montagne");
+    }
+  });
+
   it("nennt keine Zahl in der FAQ — sie altert, die Mechanik nicht", () => {
     for (const cle of CLES) {
       for (const { a } of maghrebCityFaq("fr", ortVon(cle))) {

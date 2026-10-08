@@ -116,16 +116,22 @@ const LANG_COUNTRIES: Partial<Record<PageLang, readonly string[]>> = {
  *
  * UND DER UNBEDINGTE BELEG, den die SERP allein nicht liefern kann: eine franzoesische Anfrage
  * bringt ueberall franzoesische Treffer, das sagt also noch nichts ueber den ANTEIL. Google
- * Trends, Marokko, Zwoelfmonatsmittel ueber 53 Wochenpunkte, gemessen am 08.10.2026:
+ * Trends, Zwoelfmonatsmittel ueber je 53 Wochenpunkte, gemessen am 08./09.10.2026:
  *
- *     « météo »   51,3        « الطقس »   22,1
+ *                   « météo »   « الطقس »   Verhaeltnis
+ *     Marokko          51,3        22,1        2,3 : 1
+ *     Algerien         62,9        40,6        1,55 : 1
+ *     Tunesien         51,7         6,1        8,5 : 1
  *
- * Franzoesisch wiegt in der marokkanischen Wettersuche also **2,3-mal so viel wie Arabisch** —
- * und das ist kein Nebenmarkt, sondern der groessere der beiden. (Die Messung fuer DZ und TN
- * steht aus: trends.google.com drosselt den `widgetdata`-Endpunkt hart mit 429, und eine Zahl,
- * die aus einem gedrosselten Lauf stammt, belegt nichts. Die Tabelle ruht fuer diese beiden
- * also auf der SERP- und Institutionsmessung oben, die fuer alle drei Laender dasselbe Bild
- * gibt.)
+ * In allen drei Laendern ist Franzoesisch also nicht ein Nebenmarkt, sondern der GROESSERE der
+ * beiden — in Tunesien um fast eine Groessenordnung. Das ist genau die Lage, fuer die
+ * `LOCALIZED_SECONDARY_MIN_POP` nie geschrieben wurde, und genau die, die eine eigene Stufe
+ * verdient statt der Schranke gegen fremde Orte.
+ *
+ * (Beschaffungsfalle, falls das jemand nachmisst: trends.google.com drosselt den
+ * `widgetdata`-Endpunkt hart mit 429, oft minutenlang, und der `explore`-Schritt davor
+ * antwortet weiter mit 200. Eine Zahl aus einem gedrosselten Lauf belegt nichts — die drei
+ * Zeilen oben stammen aus drei Laeufen, die alle 53 Punkte zurueckgegeben haben.)
  *
  * Das ist keine Diaspora und keine Sprachstatistik, sondern die Verkehrssprache der Verwaltung,
  * der Schule und der Wetterdienste selbst. Dafuer ist die 500k-Schranke zu grob und die
