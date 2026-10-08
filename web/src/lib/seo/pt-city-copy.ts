@@ -106,7 +106,8 @@ export type PtCityView =
   | "soaring"
   | "confidence"
   | "flood"
-  | "outdoor";
+  | "outdoor"
+  | "surf";
 
 /** Os gabaritos de uma vista. `vento` só serve onde a ficha traz um vento com nome; uma
  *  localidade sem ele nunca vê essas linhas. */
@@ -301,6 +302,45 @@ const GABARITOS: Record<PtCityView, Gabaritos> = {
       "Quem sai à rua {emCity}, {enq}, planeia melhor pela hora a que o vento regional — {vento} — se levanta do que pela temperatura máxima do dia. {oCity} {posicao}, e a hora certa depende de um {clima}, onde {mecanica}.",
     ],
   },
+  // ── O MAR ─────────────────────────────────────────────────────────────────────────────────
+  //
+  // MEDIDO a 08.10.2026, Google Trends Portugal, média de doze meses, num único grupo para que
+  // os valores se possam comparar entre si:
+  //
+  //     ondas                           60,2
+  //     marés                           37,1
+  //     maré                            21,2
+  //     temperatura do mar              16,4
+  //     tempo na praia                   4,6
+  //
+  // e num grupo anterior, contra as fórmulas que o reflexo sugeria:
+  //
+  //     previsão de ondas                0,1
+  //     previsão do surf                 0,0
+  //     altura das ondas                 0,0
+  //
+  // São ONDAS em primeiro lugar e MARÉS em segundo — e no PLURAL, que vale quase o dobro do
+  // singular. As três fórmulas com «previsão» não existem como pesquisa, ainda que a SERP esteja
+  // cheia delas: a Surfguru titula «Previsão de Ondas e Vento», a Windy.app «vento, ondas e
+  // previsão do tempo». Um título de concorrente não é uma pesquisa, e é essa a diferença que
+  // esta vista precisava de ouvir.
+  //
+  // (No Brasil a ordem inverte-se e o número gramatical troca: lá é a MARÉ, no singular, com
+  // «marés» a valer zero. Ver br-city-copy — a mesma língua, dois mares diferentes.)
+  //
+  // Só para localidades À BEIRA-MAR: `ptGabarito` devolve null quando a ficha não traz
+  // `agua: "mar"`, como a camada espanhola e a neerlandesa fazem na mesma vista. Das 195
+  // fichas, 37 são de beira-mar e 18 têm mesmo estado do mar (lib/seo/surf-coverage-data).
+  surf: {
+    base: [
+      "As ondas que chegam {aCity}, {enq}, nascem longe de onde quebram: um mar de fundo atravessa o Atlântico com bom tempo por cima. {oCity} {posicao}, num {clima}, onde {mecanica}.",
+      "Entre as ondas e as marés {deCity}, {enq}, são as marés que mudam a praia: a água sobe e desce duas vezes por dia e corre a linha de água dezenas de metros. {oCity} {posicao}, num {clima}, em que {mecanica}.",
+      "A temperatura do mar {emCity}, {enq}, não acompanha a do ar: a água aquece e arrefece devagar e em pleno verão fica abaixo do que a praia faria supor. O clima {distritoDe} é um {clima}, aquele em que {mecanica}.",
+    ],
+    vento: [
+      "O vento com nome — {vento} — decide o estado do mar {emCity}, {enq}: de terra alisa a onda e sustém-na de pé mais tempo, de mar desarruma-a. {oCity} {posicao}, num {clima}, onde {mecanica}.",
+    ],
+  },
 };
 
 /**
@@ -343,6 +383,9 @@ export function ptGabarito(
 ): string | null {
   const pool = GABARITOS[view];
   if (!pool) return null;
+  // A vista do mar só existe à beira-mar. Uma frase sobre marés debaixo de uma localidade da
+  // Beira Interior seria falsa, e a página já se recusa a si mesma quando não há estado do mar.
+  if (view === "surf" && f.agua !== "mar") return null;
 
   // Um distrito que falte às tabelas de artigo afasta os gabaritos que dele precisavam, em vez
   // de escrever «no distrito de Porto». A regra corrige, não adivinha.

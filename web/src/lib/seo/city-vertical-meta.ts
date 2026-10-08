@@ -117,6 +117,9 @@ const VISTA_PT: Partial<Record<ContextView, PtCityView>> = {
   fire: "fire", rain: "nowcast", mountain: "mountain", soaring: "soaring",
   confidence: "confidence", besttime: "besttime", flood: "flood", longrange: "longrange",
   outdoor: "outdoor",
+  // A vista do mar, desde 08.10.2026 — a descricao passa a abrir pelo paragrafo da propria
+  // pagina em vez do gabarito comum.
+  surf: "surf",
 };
 
 /** ContextView -> BrCityView. A mesma lista das outras familias: as dezassete vistas
@@ -127,6 +130,9 @@ const VISTA_LUSO: Partial<Record<ContextView, LusoCityView>> = {
   fire: "fire", rain: "nowcast", mountain: "mountain", soaring: "soaring",
   confidence: "confidence", besttime: "besttime", flood: "flood", longrange: "longrange",
   outdoor: "outdoor",
+  // A vista do mar, desde 08.10.2026 — a descricao passa a abrir pelo paragrafo da propria
+  // pagina em vez do gabarito comum.
+  surf: "surf",
 };
 
 const VISTA_BR: Partial<Record<ContextView, BrCityView>> = {
@@ -134,6 +140,9 @@ const VISTA_BR: Partial<Record<ContextView, BrCityView>> = {
   fire: "fire", rain: "nowcast", mountain: "mountain", soaring: "soaring",
   confidence: "confidence", besttime: "besttime", flood: "flood", longrange: "longrange",
   outdoor: "outdoor",
+  // A vista do mar, desde 08.10.2026 — a descricao passa a abrir pelo paragrafo da propria
+  // pagina em vez do gabarito comum.
+  surf: "surf",
 };
 
 /** `base` is the vertical's existing metaDesc template, already interpolated and localized.

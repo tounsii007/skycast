@@ -44,6 +44,9 @@ import { dayColumnLabel } from "@/lib/day-column";
 import type { City } from "@/lib/world-cities";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
+import { ptCityCopy } from "@/lib/seo/pt-city-copy";
+import { brCityCopy } from "@/lib/seo/br-city-copy";
+import { lusoCityCopy } from "@/lib/seo/lusofonia-city-copy";
 
 // Surf palette: teal for the sea, info-blue for swell.
 const SEA = ACCENTS.teal;
@@ -78,6 +81,14 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
   // busca de su costa son las MAREAS (1,00 en Trends ES) antes que las olas (0,55), y desde
   // luego antes que «altura de las olas», que como formulación vale 0. Véase es-city-copy.
   const esContext = esCityCopy("surf", lang, city);
+  // E o portugues, em tres camadas e so a beira-mar. MEDIDO a 08.10.2026: Portugal pesquisa
+  // «ondas» (60,2) e «mares» no PLURAL (37,1); o Brasil pesquisa «mare» no SINGULAR (51,4) com
+  // «mares» a valer ZERO, e ali as ondas sao termo fraco (1,7). A mesma lingua, a ordem
+  // invertida — por isso sao duas camadas e nao uma. «previsao de ondas» nao existe como
+  // pesquisa em nenhum dos dois (0,1 e 1,0), ainda que a Surfguru titule exactamente assim.
+  const ptContext = ptCityCopy("surf", lang, city);
+  const brContext = brCityCopy("surf", lang, city);
+  const lusoContext = lusoCityCopy("surf", lang, city);
   const n = (v: number | null, digits = 0) => (v == null ? "—" : fmtNum(v, bcp, { maximumFractionDigits: digits }));
   const mtr = (v: number | null) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 1 })} m`);
   const sec = (v: number | null) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 0 })} s`);
@@ -341,6 +352,15 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
       )}
       {nlContext && (
         <p className="max-w-[75ch] px-1 text-sm leading-relaxed text-ink-soft">{nlContext}</p>
+      )}
+      {ptContext && (
+        <p className="max-w-[75ch] px-1 text-sm leading-relaxed text-ink-soft">{ptContext}</p>
+      )}
+      {brContext && (
+        <p className="max-w-[75ch] px-1 text-sm leading-relaxed text-ink-soft">{brContext}</p>
+      )}
+      {lusoContext && (
+        <p className="max-w-[75ch] px-1 text-sm leading-relaxed text-ink-soft">{lusoContext}</p>
       )}
 
       {/* ── Der Tagesverlauf: die Stunden, in denen man tatsaechlich ins Wasser geht ───── */}

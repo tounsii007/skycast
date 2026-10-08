@@ -238,7 +238,7 @@ describe("pt-city-copy: die drei Sprachfallen", () => {
 
   it("liest ueberhaupt Gabarits", () => {
     expect(TODOS.length).toBeGreaterThan(50);
-    expect(PT_CITY_VIEWS.length).toBe(19);
+    expect(PT_CITY_VIEWS.length).toBe(20);
   });
 
   it("setzt nie eine Praeposition direkt vor einen Ortsnamen", () => {
@@ -327,7 +327,13 @@ describe("pt-city-copy: der gerenderte Satz", () => {
 
   it("rendert jede Ansicht fuer jeden Ort", () => {
     // Eine runde Null — oder eine kleine Zahl — waere ein Selbstbefund der Sonde.
-    expect(SAIDA.length).toBe(CHAVES.length * PT_CITY_VIEWS.length);
+    // A vista do mar e a UNICA que nao sai em todo o lado: existe so a beira-mar. Por isso a
+    // conta leva uma parcela propria — uma soma redonda esconderia o portao em vez de o provar.
+    const costeiras = CHAVES.filter((c) => PT_CIDADES[c].agua === "mar");
+    expect(costeiras.length, "fichas de beira-mar").toBe(36);
+    expect(SAIDA.filter(([, v]) => v === "surf").length, "a vista do mar saiu fora da costa")
+      .toBe(costeiras.length);
+    expect(SAIDA.length).toBe(CHAVES.length * (PT_CITY_VIEWS.length - 1) + costeiras.length);
   });
 
   it("laesst keine Fuge stehen und bleibt ein Absatz", () => {
