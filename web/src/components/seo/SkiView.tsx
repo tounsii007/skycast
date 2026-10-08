@@ -25,6 +25,7 @@ import { localizedSkiName } from "@/lib/seo/ski-names-l10n";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { elSkiCopy } from "@/lib/seo/el-ski-copy";
+import { frSpotCopy } from "@/lib/seo/fr-city-copy";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { Breadcrumb } from "@/components/seo/Breadcrumb";
 import { FaqList } from "@/components/seo/FaqList";
@@ -197,6 +198,11 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
   // ueber Orten von wenigen tausend Einwohnern, deren Ortsseiten nur durch die
   // Verwaltungssitz-Ausnahme indexierbar sind.
   const elContext = elSkiCopy(slug, lang, r.countryCode, name);
+  // Paragraphe français, uniquement pour les lieux français sur la version française
+  // (lib/seo/fr-city-copy). Ces pages tirent d'un AUTRE bestand que les communes —
+  // lib/travel-data, adressé par curatedSlug — et ne portaient jusqu'ici aucun texte de
+  // pays. undefined partout ailleurs, et le rendu reste alors ce qu'il était.
+  const frContext = frSpotCopy("ski", lang, { name, countryCode: r.countryCode });
   // FAQ — the snow-depth answer used to be the page summary verbatim; it now reads the depth
   // AND says what that depth means for the pistes, which is the part a visitor cannot get from
   // the number alone. Same for fresh snow and the snow line.
@@ -268,6 +274,7 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
           resort and does not change with the snow report. See city-vertical-context.ts. */}
       {sunContext && <p className="text-sm leading-relaxed text-ink-soft">{sunContext}</p>}
       {elContext && <p className="text-sm leading-relaxed text-ink-soft">{elContext}</p>}
+      {frContext && <p className="text-sm leading-relaxed text-ink-soft">{frContext}</p>}
 
       {/* Single native in-article unit right after the hero + intro — the only ad on
           this SEO landing page (keeps the animated hero uncluttered). */}

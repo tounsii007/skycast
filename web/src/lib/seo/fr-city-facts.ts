@@ -31,6 +31,7 @@
 // Une commune sans vent nommé n'en reçoit pas un : la règle corrige, elle n'invente pas.
 
 import { slugify } from "@/lib/slug";
+import { curatedSlug } from "@/lib/seo/curated";
 
 /** Les codes pays que « la France » recouvre ici. La métropole plus les cinq DROM : GeoNames
  *  les range sous leur propre code (RE, MQ, GP, GF, YT), la langue de recherche y est le
@@ -1012,6 +1013,182 @@ export const FR_VILLES: Readonly<Record<string, FrVilleFaits>> = {
     cadre: "au bord de la rivière qui lui donne son nom, en lisière de Sénart" },
 };
 
+// ── LES LIEUX CURATÉS : PLAGES, STATIONS DE SKI, SOMMETS ───────────────────────────────────
+//
+// Un autre BESTAND et une autre PORTE. Les pages /beach-weather, /ski-weather et /mountains ne
+// tirent pas du magasin de lieux mais de lib/travel-data, et leur indexabilité ne dépend ni de
+// PRIMARY_CITY_MIN_POP ni du rang administratif : elles sont indexables parce qu'elles sont
+// dans la liste. Mesuré en production le 08.10.2026 : /fr/beach-weather/biarritz et
+// /fr/ski-weather/val-thorens répondent 200 sans noindex, /fr/surf-weather/france/biarritz
+// répond noindex — le surf a donc été laissé de côté.
+//
+// LA CLÉ EST `curatedSlug(nom)` (lib/seo/curated.ts), pas le slug de la commune. Les deux
+// diffèrent souvent : la station s'appelle « Chamonix » là où la commune est
+// « Chamonix-Mont-Blanc », et la plage « Nice (Côte d'Azur) » là où la commune est « Nice ».
+// Douze plages portent malgré tout le même nom que leur commune et se servent directement dans
+// FR_VILLES ; seules les autres sont ici.
+//
+// CE QUE LA RECHERCHE DEMANDE ICI, mesuré le 08.10.2026 sur google.fr :
+//   Val Thorens   « Quelle est la situation de l'enneigement à Val Thorens aujourd'hui ? » 1re
+//                 recherches associées : altitude, Webcam, Snow Forecast
+//   Alpe d'Huez   « Quelle est la situation de la neige à Alpe d'Huez ? » ; altitude, Webcam,
+//                 station, « Est-il possible d'accéder à l'Alpe d'Huez aujourd'hui ? »
+//   Chamonix      « Quelle est la hauteur de neige à Chamonix ? », « Quelle température fait-il
+//                 au sommet du Mont-Blanc ? » ; « Météo Chamonix altitude »
+//   Cassis        « Quelle est la température de l'eau de la mer à Cassis aujourd'hui ? » 1re,
+//                 « La mer est-elle agitée aujourd'hui ? » ; « Météo Marine Cassis Port-Miou »
+// Soit, pour le ski, ENNEIGEMENT et ALTITUDE, et pour la plage la TEMPÉRATURE DE L'EAU —
+// cinquième confirmation après Biarritz, Thonon, Sète et Saint-Malo — plus la MÉTÉO MARINE.
+//
+// PAS DE CODE POSTAL ICI, et ce n'est pas un oubli. FR_VILLES en porte un depuis v1.39.65
+// parce que chaque ligne y est une commune ; la moitié des lignes ci-dessous n'en est pas
+// une — Pampelonne, la calanque d'En-Vau, Palombaggia, la Rondinara sont des plages, et
+// Val Thorens ou Avoriaz des stations bâties sur le territoire d'une commune qui porte un
+// autre nom. Un code postal y serait soit faux, soit celui d'ailleurs. Le garde-fou du code
+// postal ne lit donc que FR_VILLES, et c'est le bon périmètre.
+export const FR_SPOTS: Readonly<Record<string, FrVilleFaits>> = {
+  // ── Plages ───────────────────────────────────────────────────────────────────────────────
+  "biscarrosse": { dep: "Landes", num: "40", reg: "Nouvelle-Aquitaine", climat: "oceanique",
+    cadre: "sur la côte landaise, entre l'océan et les étangs de l'arrière-dune", vent: "la galerne", eau: "mer" },
+  "calanque-den-vau": { dep: "Bouches-du-Rhône", num: "13", reg: "Provence-Alpes-Côte d'Azur", climat: "mediterraneen",
+    cadre: "au fond d'une calanque étroite enserrée de falaises blanches", vent: "le mistral", eau: "mer" },
+  "cap-ferret": { dep: "Gironde", num: "33", reg: "Nouvelle-Aquitaine", climat: "oceanique",
+    cadre: "à la pointe de la presqu'île qui ferme le bassin d'Arcachon", eau: "mer" },
+  "cassis": { dep: "Bouches-du-Rhône", num: "13", reg: "Provence-Alpes-Côte d'Azur", climat: "mediterraneen",
+    cadre: "au pied du cap Canaille, à l'entrée des calanques", vent: "le mistral", eau: "mer" },
+  "cavalaire-sur-mer": { dep: "Var", num: "83", reg: "Provence-Alpes-Côte d'Azur", climat: "mediterraneen",
+    cadre: "au fond d'une baie que le massif des Maures abrite du nord", vent: "le mistral", eau: "mer" },
+  "collioure": { dep: "Pyrénées-Orientales", num: "66", reg: "Occitanie", climat: "mediterraneen",
+    cadre: "dans une anse de la Côte Vermeille, au pied des Albères", vent: "la tramontane", eau: "mer" },
+  "corsica-ajaccio": { dep: "Corse-du-Sud", num: "2A", reg: "Corse", climat: "mediterraneen",
+    cadre: "sur les plages de sable du golfe, au sud de la ville", vent: "le libeccio", eau: "mer" },
+  "la-baule": { dep: "Loire-Atlantique", num: "44", reg: "Pays de la Loire", climat: "oceanique",
+    cadre: "au fond d'une longue baie de sable, derrière une pinède", eau: "mer" },
+  "le-touquet": { dep: "Pas-de-Calais", num: "62", reg: "Hauts-de-France", climat: "oceanique",
+    cadre: "sur une plage que la marée basse élargit démesurément, au sud de la Canche", eau: "mer" },
+  "marseille-prado": { dep: "Bouches-du-Rhône", num: "13", reg: "Provence-Alpes-Côte d'Azur", climat: "mediterraneen",
+    cadre: "sur les plages gagnées sur la mer au sud de la ville", vent: "le mistral", eau: "mer" },
+  "nice-cote-dazur": { dep: "Alpes-Maritimes", num: "06", reg: "Provence-Alpes-Côte d'Azur", climat: "mediterraneen",
+    cadre: "sur la promenade de galets qui borde la baie des Anges", eau: "mer" },
+  "palavas-les-flots": { dep: "Hérault", num: "34", reg: "Occitanie", climat: "mediterraneen",
+    cadre: "sur le lido qui sépare les étangs du golfe du Lion", vent: "la tramontane", eau: "mer" },
+  "palombaggia": { dep: "Corse-du-Sud", num: "2A", reg: "Corse", climat: "mediterraneen",
+    cadre: "sur une anse de sable clair bordée de pins parasols", vent: "le libeccio", eau: "mer" },
+  "pampelonne-beach": { dep: "Var", num: "83", reg: "Provence-Alpes-Côte d'Azur", climat: "mediterraneen",
+    cadre: "sur une longue baie de sable à l'est de la presqu'île", vent: "le mistral", eau: "mer" },
+  "plage-de-lescalet": { dep: "Var", num: "83", reg: "Provence-Alpes-Côte d'Azur", climat: "mediterraneen",
+    cadre: "dans une crique du littoral resté sauvage, au sud de la presqu'île", vent: "le mistral", eau: "mer" },
+  "plage-de-la-rondinara": { dep: "Corse-du-Sud", num: "2A", reg: "Corse", climat: "mediterraneen",
+    cadre: "au fond d'une baie presque fermée, en forme de coquillage", vent: "le libeccio", eau: "mer" },
+  "porquerolles": { dep: "Var", num: "83", reg: "Provence-Alpes-Côte d'Azur", climat: "mediterraneen",
+    cadre: "sur une île des Hyères, à quelques milles du continent", vent: "le mistral", eau: "mer" },
+  "saint-jean-de-luz": { dep: "Pyrénées-Atlantiques", num: "64", reg: "Nouvelle-Aquitaine", climat: "oceanique",
+    cadre: "au fond d'une baie que trois digues ferment, sur la côte basque", vent: "la galerne", eau: "mer" },
+  "ile-de-re-saint-martin": { dep: "Charente-Maritime", num: "17", reg: "Nouvelle-Aquitaine", climat: "oceanique",
+    cadre: "sur une île basse aux marais salants, face au pertuis Breton", eau: "mer" },
+
+  // ── Stations de ski ──────────────────────────────────────────────────────────────────────
+  "alpe-dhuez": { dep: "Isère", num: "38", reg: "Auvergne-Rhône-Alpes", climat: "montagne",
+    cadre: "sur un plateau d'altitude au-dessus de la vallée de la Romanche, dans l'Oisans" },
+  "auron": { dep: "Alpes-Maritimes", num: "06", reg: "Provence-Alpes-Côte d'Azur", climat: "montagne",
+    cadre: "sur un plateau du haut pays niçois, dans la vallée de la Tinée" },
+  "avoriaz": { dep: "Haute-Savoie", num: "74", reg: "Auvergne-Rhône-Alpes", climat: "montagne",
+    cadre: "sur une terrasse suspendue au-dessus de Morzine, dans le Chablais" },
+  "ax-3-domaines": { dep: "Ariège", num: "09", reg: "Occitanie", climat: "montagne",
+    cadre: "au-dessus d'Ax-les-Thermes, dans la haute vallée de l'Ariège" },
+  "cauterets": { dep: "Hautes-Pyrénées", num: "65", reg: "Occitanie", climat: "montagne",
+    cadre: "au fond d'une vallée pyrénéenne, aux portes du parc national" },
+  "chamonix": { dep: "Haute-Savoie", num: "74", reg: "Auvergne-Rhône-Alpes", climat: "montagne",
+    cadre: "dans la vallée de l'Arve, sous la Mer de Glace" },
+  "chamrousse": { dep: "Isère", num: "38", reg: "Auvergne-Rhône-Alpes", climat: "montagne",
+    cadre: "sur la crête de Belledonne, en balcon au-dessus de Grenoble" },
+  "chatel": { dep: "Haute-Savoie", num: "74", reg: "Auvergne-Rhône-Alpes", climat: "montagne",
+    cadre: "au fond de la vallée d'Abondance, contre la frontière suisse" },
+  "courchevel": { dep: "Savoie", num: "73", reg: "Auvergne-Rhône-Alpes", climat: "montagne",
+    cadre: "sur les versants de la Tarentaise, en niveaux étagés" },
+  "flaine": { dep: "Haute-Savoie", num: "74", reg: "Auvergne-Rhône-Alpes", climat: "montagne",
+    cadre: "dans une combe fermée du massif du Giffre, face au Mont-Blanc" },
+  "font-romeu": { dep: "Pyrénées-Orientales", num: "66", reg: "Occitanie", climat: "montagne",
+    cadre: "sur le plateau ensoleillé de la Cerdagne, loin au-dessus de la plaine" },
+  "gerardmer": { dep: "Vosges", num: "88", reg: "Grand Est", climat: "montagne",
+    cadre: "au bord d'un lac glaciaire, au cœur des Hautes-Vosges", eau: "lac" },
+  "isola-2000": { dep: "Alpes-Maritimes", num: "06", reg: "Provence-Alpes-Côte d'Azur", climat: "montagne",
+    cadre: "dans un vallon du Mercantour, à deux heures de la Méditerranée" },
+  "la-clusaz": { dep: "Haute-Savoie", num: "74", reg: "Auvergne-Rhône-Alpes", climat: "montagne",
+    cadre: "dans une combe du massif des Aravis" },
+  "la-mongie": { dep: "Hautes-Pyrénées", num: "65", reg: "Occitanie", climat: "montagne",
+    cadre: "au pied du col du Tourmalet, sous le pic du Midi" },
+  "la-plagne": { dep: "Savoie", num: "73", reg: "Auvergne-Rhône-Alpes", climat: "montagne",
+    cadre: "sur les hauts versants de la Tarentaise, en plusieurs hameaux d'altitude" },
+  "la-rosiere": { dep: "Savoie", num: "73", reg: "Auvergne-Rhône-Alpes", climat: "montagne",
+    cadre: "en balcon sur la haute Tarentaise, face au col du Petit-Saint-Bernard" },
+  "la-toussuire": { dep: "Savoie", num: "73", reg: "Auvergne-Rhône-Alpes", climat: "montagne",
+    cadre: "sur un plateau des Sybelles, au-dessus de la vallée de l'Arvan" },
+  "le-corbier": { dep: "Savoie", num: "73", reg: "Auvergne-Rhône-Alpes", climat: "montagne",
+    cadre: "sur un replat du massif des Sybelles, face aux Aiguilles d'Arves" },
+  "le-grand-bornand": { dep: "Haute-Savoie", num: "74", reg: "Auvergne-Rhône-Alpes", climat: "montagne",
+    cadre: "dans la vallée du Borne, au pied de la chaîne des Aravis" },
+  "les-arcs": { dep: "Savoie", num: "73", reg: "Auvergne-Rhône-Alpes", climat: "montagne",
+    cadre: "sur le versant qui domine Bourg-Saint-Maurice, en paliers d'altitude" },
+  "les-contamines": { dep: "Haute-Savoie", num: "74", reg: "Auvergne-Rhône-Alpes", climat: "montagne",
+    cadre: "au fond du val Montjoie, sous le dôme du Miage" },
+  "les-deux-alpes": { dep: "Isère", num: "38", reg: "Auvergne-Rhône-Alpes", climat: "montagne",
+    cadre: "sur un plateau entre deux vallées de l'Oisans, au pied d'un glacier" },
+  "les-gets": { dep: "Haute-Savoie", num: "74", reg: "Auvergne-Rhône-Alpes", climat: "montagne",
+    cadre: "sur un col du Chablais, entre deux vallées" },
+  "les-houches": { dep: "Haute-Savoie", num: "74", reg: "Auvergne-Rhône-Alpes", climat: "montagne",
+    cadre: "à l'entrée de la vallée de Chamonix, sous l'aiguille du Goûter" },
+  "les-menuires": { dep: "Savoie", num: "73", reg: "Auvergne-Rhône-Alpes", climat: "montagne",
+    cadre: "dans la vallée des Belleville, étagée sur le versant" },
+  "les-saisies": { dep: "Savoie", num: "73", reg: "Auvergne-Rhône-Alpes", climat: "montagne",
+    cadre: "sur un col du Beaufortain, ouvert sur le Mont-Blanc" },
+  "megeve": { dep: "Haute-Savoie", num: "74", reg: "Auvergne-Rhône-Alpes", climat: "montagne",
+    cadre: "dans un val du pays du Mont-Blanc, entre Aravis et Fiz" },
+  "montgenevre": { dep: "Hautes-Alpes", num: "05", reg: "Provence-Alpes-Côte d'Azur", climat: "montagne",
+    cadre: "sur un col de la frontière italienne, au-dessus de Briançon" },
+  "morzine": { dep: "Haute-Savoie", num: "74", reg: "Auvergne-Rhône-Alpes", climat: "montagne",
+    cadre: "au confluent de deux vallées du Chablais, sous les Hauts-Forts" },
+  "meribel": { dep: "Savoie", num: "73", reg: "Auvergne-Rhône-Alpes", climat: "montagne",
+    cadre: "dans la vallée des Allues, au cœur de la Tarentaise" },
+  "metabief": { dep: "Doubs", num: "25", reg: "Bourgogne-Franche-Comté", climat: "montagne",
+    cadre: "sur le versant du mont d'Or, dans le haut Jura" },
+  "orcieres": { dep: "Hautes-Alpes", num: "05", reg: "Provence-Alpes-Côte d'Azur", climat: "montagne",
+    cadre: "au fond de la vallée du Drac, dans le Champsaur" },
+  "peisey-vallandry": { dep: "Savoie", num: "73", reg: "Auvergne-Rhône-Alpes", climat: "montagne",
+    cadre: "sur un balcon boisé de la Tarentaise, à l'entrée de la Vanoise" },
+  "risoul": { dep: "Hautes-Alpes", num: "05", reg: "Provence-Alpes-Côte d'Azur", climat: "montagne",
+    cadre: "en balcon au-dessus de la Durance, face au Queyras" },
+  "saint-gervais": { dep: "Haute-Savoie", num: "74", reg: "Auvergne-Rhône-Alpes", climat: "montagne",
+    cadre: "au pied du versant nord du Mont-Blanc, au-dessus du Bon Nant" },
+  "saint-lary-soulan": { dep: "Hautes-Pyrénées", num: "65", reg: "Occitanie", climat: "montagne",
+    cadre: "dans la vallée d'Aure, au pied du massif du Néouvielle" },
+  "sainte-foy-tarentaise": { dep: "Savoie", num: "73", reg: "Auvergne-Rhône-Alpes", climat: "montagne",
+    cadre: "sur un versant exposé à l'est de la haute Tarentaise" },
+  "samoens": { dep: "Haute-Savoie", num: "74", reg: "Auvergne-Rhône-Alpes", climat: "montagne",
+    cadre: "au fond de la vallée du Giffre, sous le cirque du Fer-à-Cheval" },
+  "serre-chevalier": { dep: "Hautes-Alpes", num: "05", reg: "Provence-Alpes-Côte d'Azur", climat: "montagne",
+    cadre: "le long de la vallée de la Guisane, entre Briançon et le Lautaret" },
+  "superdevoluy": { dep: "Hautes-Alpes", num: "05", reg: "Provence-Alpes-Côte d'Azur", climat: "montagne",
+    cadre: "dans le cirque du Dévoluy, derrière ses falaises calcaires" },
+  "tignes": { dep: "Savoie", num: "73", reg: "Auvergne-Rhône-Alpes", climat: "montagne",
+    cadre: "au bord d'un lac d'altitude, sous le glacier de la Grande Motte", eau: "lac" },
+  "val-cenis": { dep: "Savoie", num: "73", reg: "Auvergne-Rhône-Alpes", climat: "montagne",
+    cadre: "dans la haute Maurienne, au pied du col du Mont-Cenis" },
+  "val-thorens": { dep: "Savoie", num: "73", reg: "Auvergne-Rhône-Alpes", climat: "montagne",
+    cadre: "au fond de la vallée des Belleville, dans un cirque sans arbres" },
+  "val-disere": { dep: "Savoie", num: "73", reg: "Auvergne-Rhône-Alpes", climat: "montagne",
+    cadre: "au fond de la haute Tarentaise, sous le col de l'Iseran" },
+  "valloire": { dep: "Savoie", num: "73", reg: "Auvergne-Rhône-Alpes", climat: "montagne",
+    cadre: "dans la vallée de la Valloirette, entre Galibier et Télégraphe" },
+  "valmeinier": { dep: "Savoie", num: "73", reg: "Auvergne-Rhône-Alpes", climat: "montagne",
+    cadre: "en balcon sur la Maurienne, au pied du Crey du Quart" },
+  "valmorel": { dep: "Savoie", num: "73", reg: "Auvergne-Rhône-Alpes", climat: "montagne",
+    cadre: "dans la vallée du Morel, entre Tarentaise et Maurienne" },
+  "vars": { dep: "Hautes-Alpes", num: "05", reg: "Provence-Alpes-Côte d'Azur", climat: "montagne",
+    cadre: "sur le versant qui mène au col de Vars, au-dessus de la Durance" },
+};
+
+
 /** Le nom du type de climat, tel que Météo-France le nomme — et tel que les gens le cherchent :
  *  « climat océanique altéré » est la formule que meteo-bordeaux.com porte en tête de sa page
  *  climat, premier résultat non institutionnel sur « climat de bordeaux ». */
@@ -1110,6 +1287,27 @@ export function frVilleFaits(place: FrVilleRef): FrVilleFaits | undefined {
   return undefined;
 }
 
+/** La fiche d'un lieu CURATÉ — plage, station de ski, sommet — ou undefined.
+ *
+ *  Deux bestands, deux clés. Les pages /beach-weather et /ski-weather tirent de
+ *  lib/travel-data et s'adressent par `curatedSlug(nom)`, qui n'est pas le slug de la commune :
+ *  la station s'appelle « Chamonix » là où la commune est « Chamonix-Mont-Blanc ». La fonction
+ *  essaie donc FR_SPOTS d'abord, puis FR_VILLES — ce second passage sert les douze plages qui
+ *  portent le même nom que leur commune (Biarritz, Sète, Deauville, Étretat…) et qui n'ont pas
+ *  besoin d'une deuxième ligne.
+ *
+ *  `curatedSlug` est importé de lib/seo/curated plutôt que réécrit ici, pour que la clé ne
+ *  puisse pas diverger de celle que la route emploie réellement. */
+export function frSpotFaits(place: { name: string; countryCode?: string }): FrVilleFaits | undefined {
+  const cc = place.countryCode;
+  if (!cc || !FR_CC.has(cc.toUpperCase())) return undefined;
+  const s = curatedSlug(place.name);
+  return FR_SPOTS[s] ?? FR_VILLES[`${cc.toLowerCase()}/${s}`];
+}
+
+/** Les clés des lieux curatés — pour le garde-fou. */
+export const FR_SPOT_KEYS: readonly string[] = Object.keys(FR_SPOTS);
+
 /** Vrai quand cette page doit lire la couche France : la langue EST le français et le lieu est
  *  en France. Les deux conditions, jamais une seule — c'est ce qui garde la campagne du
  *  05.10.2026 dans les limites qu'on lui a données. */
@@ -1137,6 +1335,7 @@ const DEP_IN: Readonly<Record<string, string>> = {
   "Corse-du-Sud": "en Corse-du-Sud", "Côte-d'Or": "en Côte-d'Or",
   "Côtes-d'Armor": "dans les Côtes-d'Armor", "Deux-Sèvres": "dans les Deux-Sèvres",
   "Doubs": "dans le Doubs", "Drôme": "dans la Drôme", "Essonne": "dans l'Essonne",
+  "Ariège": "dans l'Ariège",
   "Aveyron": "dans l'Aveyron", "Haute-Loire": "en Haute-Loire",
   "Haute-Marne": "en Haute-Marne", "Jura": "dans le Jura", "Landes": "dans les Landes",
   "Vosges": "dans les Vosges",

@@ -88,6 +88,7 @@ import {
   CLIMAT_NOM,
   depIn,
   estPageFrFr,
+  frSpotFaits,
   frVilleFaits,
   regDe,
   type FrVilleFaits,
@@ -100,6 +101,8 @@ import { frInterpolate } from "./fr-liaison";
  *  au site d'appel et un seul endroit à relire quand une vue s'ajoute. */
 export type FrCityView =
   | "weather"
+  | "ski"
+  | "beach"
   | "nowcast"
   | "pollen"
   | "air"
@@ -154,6 +157,27 @@ const GABARITS: Record<FrCityView, Gabarits> = {
     ],
     vent: [
       "À {city} ({cp}, {dep}), {cadre}, une journée se joue souvent sur un seul vent — {vent} — qui assèche l'air, dégage le ciel et fait tomber le ressenti de plusieurs degrés à température égale. Pour le reste, c'est le {climat} qui commande.",
+    ],
+  },
+  // ── Les deux vues des lieux curatés. Vocabulaire mesuré le 08.10.2026 (voir FR_SPOTS).
+  ski: {
+    base: [
+      "L'enneigement à {city} ({num}, {dep}), {cadre}, dépend de l'altitude autant que du cumul : une même chute laisse de la poudreuse en haut et de la neige lourde en bas, et c'est la limite pluie-neige qui tranche.",
+      "À {city}, {cadre}, la qualité de la neige se joue sur le vent et sur le regel de la nuit, pas seulement sur la hauteur relevée au sommet.",
+      "La saison à {city} ({num}, {dep}), {cadre}, tient à l'exposition des versants autant qu'au calendrier : un versant nord garde sa neige des semaines après qu'un versant sud l'a perdue.",
+    ],
+    vent: [
+      "À {city} ({num}, {dep}), {cadre}, le vent régional — {vent} — travaille la neige autant qu'il refroidit : il la déplace, la tasse sur les croupes et la creuse au vent des crêtes.",
+    ],
+  },
+  beach: {
+    base: [
+      "La baignade à {city} ({num}, {dep}), {cadre}, dépend de la température de l'eau bien plus que de celle de l'air, et la mer suit le ciel avec un à deux mois de retard.",
+      "À {city}, {cadre}, une belle journée peut cacher une eau fraîche : un vent de terre soutenu fait remonter l'eau profonde le long du rivage en quelques heures.",
+      "L'état de la mer à {city} ({num}, {dep}), {cadre}, compte autant que le ciel — c'est lui que la météo marine annonce, et c'est lui qui décide si la baignade est agréable ou éprouvante.",
+    ],
+    vent: [
+      "À {city} ({num}, {dep}), {cadre}, c'est le vent régional — {vent} — qui fait la différence entre une mer plate et une mer hachée, et il se lève souvent en milieu de journée.",
     ],
   },
   nowcast: {
@@ -471,6 +495,31 @@ export function frCityFaq(
     });
   }
   return faq;
+}
+
+/** Les deux vues qui appartiennent aux lieux CURATÉS et non aux communes. Une commune ne les
+ *  voit jamais : /beach-weather et /ski-weather ne sont pas des pages de commune, et un
+ *  paragraphe sur l'enneigement de Troyes n'aurait aucun sens. */
+export const FR_SPOT_VIEWS: ReadonlySet<FrCityView> = new Set(["ski", "beach"]);
+
+/**
+ * Le paragraphe français d'une plage ou d'une station de ski française, ou undefined.
+ *
+ * MÊME PORTE que frCityCopy — langue ET pays — mais un autre bestand : ces pages tirent de
+ * lib/travel-data et s'adressent par curatedSlug. Mesuré en production le 08.10.2026, elles
+ * sont indexables (200, sans noindex) et ne portaient AUCUN texte de pays : ni français, ni
+ * allemand, ni américain. Leur seul paragraphe de tête était la phrase de géométrie solaire,
+ * celle-là même contre laquelle toute cette couche a été écrite.
+ */
+export function frSpotCopy(
+  view: "ski" | "beach",
+  lang: string,
+  spot: { name: string; countryCode?: string },
+): string | undefined {
+  if (!estPageFrFr(lang, spot.countryCode)) return undefined;
+  const f = frSpotFaits(spot);
+  if (!f) return undefined;
+  return frGabarit(view, localizedCity(spot.name, "fr", spot.countryCode), f, `${spot.name}|${view}`) ?? undefined;
 }
 
 /** Les vues dont le titre français a un défaut MESURÉ. Volontairement courte : les autres

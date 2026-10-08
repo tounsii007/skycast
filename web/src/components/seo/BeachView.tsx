@@ -25,6 +25,7 @@ import { localizedBlurb } from "@/lib/seo/blurb-i18n";
 import { beachDescOverride } from "@/lib/seo/beach-desc-overrides";
 import { composeMetaDesc } from "@/lib/seo/meta-description";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
+import { frSpotCopy } from "@/lib/seo/fr-city-copy";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { trailLd, faqLd, geoPlaceLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -359,6 +360,11 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
   // "{name} is known for {blurb}." template; fall back to that template when there's no override.
   // Evergreen, per-beach context: sun angle, daylight — see city-vertical-context.ts.
   const sunContext = cityVerticalContext("beach", lang as never, { name, lat: r.lat, countryCode: r.countryCode });
+  // Paragraphe français, uniquement pour les lieux français sur la version française
+  // (lib/seo/fr-city-copy). Ces pages tirent d'un AUTRE bestand que les communes —
+  // lib/travel-data, adressé par curatedSlug — et ne portaient jusqu'ici aucun texte de
+  // pays. undefined partout ailleurs, et le rendu reste alors ce qu'il était.
+  const frContext = frSpotCopy("beach", lang, { name, countryCode: r.countryCode });
   const nlContext = nlBeachCopy(slug, lang, r.countryCode, name);
   // Και η ελληνική παράγραφος, με την ίδια πόρτα (lib/seo/el-beach-copy). Η σελίδα αυτή δεν έχει
   // κατώφλι πληθυσμού — κλειδώνει στο `fcAvailable` — και γι' αυτό είναι για την Ελλάδα η πιο
@@ -484,6 +490,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
         {/* Evergreen, per-beach sun geometry. The hand-written lead sentence above covers 1,213 of
             the 2,405 curated beaches; this covers ALL of them and never repeats the live numbers. */}
         {sunContext && <p className="text-sm leading-relaxed text-ink-soft">{sunContext}</p>}
+        {frContext && <p className="text-sm leading-relaxed text-ink-soft">{frContext}</p>}
         {nlContext && <p className="text-sm leading-relaxed text-ink-soft">{nlContext}</p>}
         {elContext && <p className="text-sm leading-relaxed text-ink-soft">{elContext}</p>}
         {esContext && <p className="text-sm leading-relaxed text-ink-soft">{esContext}</p>}

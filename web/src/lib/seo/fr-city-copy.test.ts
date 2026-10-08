@@ -45,10 +45,15 @@ import {
   CLIMAT_MECANIQUE_2,
   depIn,
   regDe,
+  FR_SPOTS,
+  FR_SPOT_KEYS,
+  frSpotFaits,
   frVilleFaits,
   estPageFrFr,
 } from "./fr-city-facts";
-import { FR_CITY_VIEWS, FR_CITY_GABARITS, frCityCopy, frCityFaq, frCityTitle, frGabarit, frViewTitle } from "./fr-city-copy";
+import { FR_CITY_VIEWS, FR_CITY_GABARITS, FR_SPOT_VIEWS, frCityCopy, frCityFaq, frCityTitle, frGabarit, frSpotCopy, frViewTitle } from "./fr-city-copy";
+import { BEACHES, SKI, MOUNTAINS } from "@/lib/travel-data";
+import { curatedSlug } from "@/lib/seo/curated";
 import { cityVerticalDescription } from "./city-vertical-meta";
 
 const CLES = Object.keys(FR_VILLES);
@@ -168,7 +173,7 @@ describe("fr-city-copy: die vier Sprachfallen", () => {
 
   it("liest überhaupt Gabarits", () => {
     expect(ALLE.length).toBeGreaterThan(50);
-    expect(FR_CITY_VIEWS.length).toBe(19);
+    expect(FR_CITY_VIEWS.length).toBe(21);
   });
 
   it("setzt nie eine Präposition direkt vor {dep} oder {reg}", () => {
@@ -209,6 +214,7 @@ describe("fr-city-copy: der gerenderte Satz", () => {
   for (const cle of CLES) {
     const f = FR_VILLES[cle];
     for (const vue of FR_CITY_VIEWS) {
+      if (FR_SPOT_VIEWS.has(vue)) continue; // ski/beach gehoeren den kuratierten Orten
       const s = frGabarit(vue, "Testville", f, `${cle}|${vue}`);
       if (s) RENDU.push([cle, vue, s]);
     }
@@ -217,7 +223,7 @@ describe("fr-city-copy: der gerenderte Satz", () => {
   it("rendert jede Ansicht für jede Gemeinde", () => {
     // Eine runde Null — oder eine kleine Zahl — wäre ein Selbstbefund der Sonde und kein
     // Befund über die Schicht.
-    expect(RENDU.length).toBe(CLES.length * FR_CITY_VIEWS.length);
+    expect(RENDU.length).toBe(CLES.length * (FR_CITY_VIEWS.length - FR_SPOT_VIEWS.size));
   });
 
   it("lässt keine Fuge stehen und bleibt ein Absatz", () => {
@@ -622,4 +628,78 @@ describe("die franzoesische Schicht: das geschuetzte Leerzeichen gehoert in die 
       expect(treffer).toEqual([]);
     });
   }
+});
+describe("fr-city-copy: die kuratierten Orte (Straende und Skistationen)", () => {
+  // DIE ERREICHBARKEITSPRUEFUNG, und sie ist hier so noetig wie bei den Gemeinden: viermal in
+  // dieser Kampagne stand ein Schluessel auf einem Ort, den es nicht gibt (Dunkirk, Évry,
+  // Cherbourg, und einmal ein geschuetztes Leerzeichen in der Syntax). Der Bestand liegt
+  // diesmal IM REPO (lib/travel-data), also laesst er sich ohne Datenbank gegenpruefen —
+  // und der Schluessel ist curatedSlug(name), nicht slugify.
+  const AUS_DATEN = new Set(
+    [...BEACHES, ...SKI, ...MOUNTAINS].filter((d) => d.countryCode === "FR").map((d) => curatedSlug(d.name)),
+  );
+
+  it("liest ueberhaupt einen Bestand", () => {
+    expect(AUS_DATEN.size).toBeGreaterThan(70);
+    expect(FR_SPOT_KEYS.length).toBeGreaterThan(60);
+  });
+
+  it("hat keinen Schluessel, den travel-data nicht kennt", () => {
+    const unerreichbar = FR_SPOT_KEYS.filter((k) => !AUS_DATEN.has(k));
+    expect(unerreichbar).toEqual([]);
+  });
+
+  it("deckt jeden franzoesischen Strand und jede Station ab", () => {
+    // Zwoelf Straende heissen wie ihre Gemeinde und werden aus FR_VILLES bedient; der Rest
+    // braucht eine eigene Zeile. Beides zusammen muss den Bestand decken.
+    const fehlt = [...AUS_DATEN].filter(
+      (s) => !frSpotFaits({ name: s.replace(/-/g, " "), countryCode: "FR" }) && !FR_SPOTS[s] && !FR_VILLES[`fr/${s}`],
+    );
+    expect(fehlt).toEqual([]);
+  });
+
+  it("gibt keinen zwei Orten denselben Rahmen", () => {
+    const gesehen = new Map<string, string>();
+    const doppelt: string[] = [];
+    for (const [k, f] of [...Object.entries(FR_SPOTS), ...Object.entries(FR_VILLES)]) {
+      const vorher = gesehen.get(f.cadre);
+      if (vorher) doppelt.push(`${k} wiederholt ${vorher}`);
+      else gesehen.set(f.cadre, k);
+    }
+    expect(doppelt.slice(0, 10).join(String.fromCharCode(10))).toBe("");
+  });
+
+  it("rendert beide Ansichten fuer jeden kuratierten Ort, ohne offene Fuge", () => {
+    const schlecht: string[] = [];
+    let gesehen = 0;
+    for (const [k, f] of Object.entries(FR_SPOTS)) {
+      for (const vue of ["ski", "beach"] as const) {
+        const s = frGabarit(vue, "Testlieu", f, `${k}|${vue}`);
+        if (!s) { schlecht.push(`${k}/${vue}: nichts gerendert`); continue; }
+        gesehen++;
+        if (/\{\w+\}/.test(s)) schlecht.push(`${k}/${vue}: offene Fuge`);
+        if (!s.includes("Testlieu")) schlecht.push(`${k}/${vue}: Name nicht eingesetzt`);
+        if (/ [:;?!]/.test(s)) schlecht.push(`${k}/${vue}: blankes Leerzeichen vor Satzzeichen`);
+        if (s.length < 130 || s.length > 480) schlecht.push(`${k}/${vue}: ${s.length} Zeichen`);
+      }
+    }
+    expect(gesehen, "die Sonde hat nichts gesehen").toBeGreaterThan(100);
+    expect(schlecht.slice(0, 15).join(String.fromCharCode(10))).toBe("");
+  });
+
+  it("greift nur auf Franzoesisch und nur in Frankreich", () => {
+    expect(frSpotCopy("ski", "fr", { countryCode: "FR", name: "Val Thorens" })).toBeTruthy();
+    for (const lang of ["en", "de", "it"]) {
+      expect(frSpotCopy("ski", lang, { countryCode: "FR", name: "Val Thorens" })).toBeUndefined();
+    }
+    for (const cc of ["CH", "IT", "AT", "AD"]) {
+      expect(frSpotCopy("ski", "fr", { countryCode: cc, name: "Zermatt" })).toBeUndefined();
+    }
+  });
+
+  it("bedient die zwoelf Straende, die wie ihre Gemeinde heissen, aus FR_VILLES", () => {
+    for (const nom of ["Biarritz", "Sète", "Deauville", "Étretat", "Saint-Malo", "Arcachon"]) {
+      expect(frSpotCopy("beach", "fr", { countryCode: "FR", name: nom }), nom).toBeTruthy();
+    }
+  });
 });
