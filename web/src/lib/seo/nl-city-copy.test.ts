@@ -172,6 +172,77 @@ describe("nl-city-facts: die Faktentabelle", () => {
     }
   });
 
+  // WOERTLICHE GLEICHHEIT WAR ZU WENIG, und das ist gemessen. Der Waechter darunter prueft, ob
+  // zwei Zeilen DENSELBEN eigenen Satz tragen. Elst und Lingewaard trugen
+  //   „De plaats ligt tussen twee rivieren op nog geen tien kilometer van elkaar, en bij
+  //    hoogwater stijgt het water aan beide kanten tegelijk"
+  // gegen dasselbe mit „het peil" statt „het water" — EIN Wort Unterschied, und beide sind
+  // Nachbarn in de Overbetuwe. Gleichheit sah das nicht, und der Tweelingwaechter auch nicht:
+  // der misst ANTEILE je Seitenpaar, und ein einzelner geteilter Satz auf fuenfundtwintig
+  // Ansichten bleibt unter seiner Schwelle.
+  //
+  // Gemessen wird darum wie dort — geteilte Sechs-Wort-Reihen — aber zwischen den eigenen
+  // SAETZEN statt zwischen den fertigen Absaetzen. Stand bei der Einfuehrung: 69 Paare ueber 3,
+  // Spitze 15 (Roermond ~ Echt-Susteren: „De Maas komt hier uit de Ardennen", woertlich bis auf
+  // das Subjekt). Nach drei Durchgaengen ist die Spitze 4, und die drei Paare, die dort stehen,
+  // liegen Provinzen auseinander.
+  //
+  // DIE REGEL, die dabei herauskam: der Satz bleibt, wo die Tatsache am STAERKSTEN gilt — die
+  // Maas aus den Ardennen bei Maastricht, wo sie das Land betritt; die Glastuinbouw bei
+  // Aalsmeer. Der Nachbarort bekommt nicht andere WORTE fuer dieselbe Aussage, sondern eine
+  // andere Aussage. Dieselbe Lehre zog die deutsche Kampagne an vier Ems-Staedten.
+  it("gibt zwei Orten nie fast denselben eigenen Satz, auch nicht ueber Kreuz", () => {
+    const reihen = (t: string) => {
+      const w = t.toLowerCase().replace(/[^a-zà-ÿ0-9' ]/g, " ").split(/\s+/).filter(Boolean);
+      return new Set(Array.from({ length: Math.max(0, w.length - 5) }, (_, i) => w.slice(i, i + 6).join(" ")));
+    };
+    const alle = RIJEN.flatMap(({ key, f }) => [
+      { key, bron: `${key}/eigen`, r: reihen(f.eigen) },
+      { key, bron: `${key}/eigen2`, r: reihen(f.eigen2) },
+    ]);
+    let ergst = { n: 0, waar: "", reeks: "" };
+    for (let i = 0; i < alle.length; i++) {
+      for (let j = i + 1; j < alle.length; j++) {
+        // eigen gegen eigen2 DERSELBEN Zeile prueft der Test "nie dasselbe" eine Etage hoeher.
+        if (alle[i].key === alle[j].key) continue;
+        const gedeeld = [...alle[i].r].filter((x) => alle[j].r.has(x));
+        if (gedeeld.length > ergst.n) {
+          ergst = { n: gedeeld.length, waar: `${alle[i].bron} ~ ${alle[j].bron}`, reeks: gedeeld[0] ?? "" };
+        }
+      }
+    }
+    expect(ergst.n, `${ergst.waar}: ${ergst.n} geteilte Reihen, u.a. "${ergst.reeks}"`).toBeLessThanOrEqual(4);
+  });
+
+  // Dieselbe Regel eine Etage tiefer: ein eigener Satz, der mit „De plaats ligt" anfaengt, steht
+  // im fertigen Absatz direkt hinter dem gleichlautenden Vorlagensatz („De gemeente ligt rond
+  // Burgum …. De gemeente ligt op de naad …"). Zehn Zeilen taten das.
+  it("laesst keinen eigenen Satz mit der Ortsklasse beginnen, die die Vorlage schon setzt", () => {
+    for (const { key, f } of RIJEN) {
+      for (const [naam, zin] of [["eigen", f.eigen], ["eigen2", f.eigen2]] as const) {
+        // „Het dorp ligt" ist dieselbe Doppelung eine Nummer kleiner, und genau die hatte ich
+        // beim Nacharbeiten selbst geschrieben (epe).
+        expect(/^(De|Het) (plaats|gemeente|stad|dorp|kern) ligt\b/.test(zin), `${key}/${naam}: ${zin.slice(0, 70)}`).toBe(false);
+      }
+    }
+  });
+
+  // DIE SOORT, und sie wird an der FORM der Ligging festgemacht, nicht am Gefuehl. Eine Zeile,
+  // deren Lage mit „rond X en Y" beginnt, beschreibt kein Ortszentrum, sondern ein Gebilde, das
+  // sich UM mehrere Kerne legt — und genau dort wird aus „de plaats ligt rond Burgum en
+  // Hurdegaryp" eine Unwahrheit. Beide Richtungen werden geprueft: eine „rond"-Zeile ohne Feld
+  // faellt auf, und ein Feld auf einer Zeile, die gar keine Gemeente beschreibt, ebenso. Ohne
+  // die zweite Richtung wuerde das Feld mit der Zeit zu einem Etikett ohne Bedeutung.
+  it("nennt jede Zeile eine Gemeente, die sich um mehrere Kerne legt — und nur die", () => {
+    const omKernen = RIJEN.filter(({ f }) => f.ligging.startsWith("rond "));
+    const gemerkt = RIJEN.filter(({ f }) => f.soort === "gemeente");
+    expect(omKernen.length).toBeGreaterThanOrEqual(41);
+    const vergeten = omKernen.filter(({ f }) => f.soort !== "gemeente").map((r) => r.key);
+    expect(vergeten, `Ligging "rond …", aber ohne soort: ${vergeten.join(", ")}`).toEqual([]);
+    const teveel = gemerkt.filter(({ f }) => !f.ligging.startsWith("rond ")).map((r) => r.key);
+    expect(teveel, `soort: "gemeente", aber keine Lage um Kerne: ${teveel.join(", ")}`).toEqual([]);
+  });
+
   // Der deutsche Waechter hatte seinen ersten echten Fall mit `maintal`: der Ort heisst wie sein
   // Tal, und der Satz begann mit „das Maintal ist die Achse". Hier ist der Kandidat Bergen op
   // Zoom an der Brabantse Wal oder Alphen aan den Rijn am Oude Rijn — ein Ortsname, der in der
@@ -409,8 +480,34 @@ describe("nl-city-copy: die Sjablonen", () => {
     }
   });
 
+  // GEFUNDEN BEIM LESEN, nicht von einem Waechter: neunzehn Sjablonen sagten „De stad ligt
+  // {ligging}". Ein Sjabloon gilt fuer ALLE 230 Zeilen, und darunter sind Sellingen (1.880
+  // Einwohner), Schiermonnikoog (936), Grou (5.655) und die einundvierzig zusammengelegten
+  // Gemeenten — „de stad Weststellingwerf" gibt es nicht. Umgekehrt waere `dorp` fuer Rotterdam
+  // genauso falsch. Die Vorlage darf die Ortsklasse also GAR NICHT benennen; `plaats` stimmt
+  // fuer Stadt, Dorf und Gemeente zugleich.
+  //
+  // Die Zeilen in nl-city-facts bleiben davon unberuehrt: die gehoeren je EINEM Ort, und dort
+  // darf von der Stadt die Rede sein, wo es eine ist.
+  it("nennt in keinem Sjabloon die Ortsklasse, denn sie gilt fuer Dorf und Stadt zugleich", () => {
+    const klasse = /\b(stad|steden|stadje|stedelijk\w*|binnenstad|dorp\w*|gemeente\w*|metropool|agglomeratie)\b/i;
+    for (const [view, pool, t] of alleSjablonen) {
+      const m = t.match(klasse);
+      expect(m, `${view}/${pool} nennt "${m?.[0]}": ${t.slice(0, 110)}`).toBeNull();
+    }
+  });
+
+  // Die zweite Haelfte derselben Regel. Ohne sie bleibt „De plaats ligt" stehen, und das ist
+  // fuer eine Gemeente, die sich um mehrere Kerne legt, genauso unwahr wie „De stad ligt" fuer
+  // ein Dorf — nur leiser. Wer die Wendung braucht, nimmt die Fuge.
+  it("schreibt die Ortsklasse nie aus, sondern zieht sie aus der Fiche", () => {
+    for (const [view, pool, t] of alleSjablonen) {
+      expect(/\b(plaats|gemeente|stad) ligt/i.test(t), `${view}/${pool}: ${t.slice(0, 110)}`).toBe(false);
+    }
+  });
+
   it("benutzt keine Gleuf, die es nicht gibt", () => {
-    const bekend = new Set(["city", "provIn", "streek", "ligging", "water", "mechaniek"]);
+    const bekend = new Set(["city", "provIn", "streek", "ligging", "water", "mechaniek", "soort"]);
     for (const [view, pool, t] of alleSjablonen) {
       for (const m of t.matchAll(/\{(\w+)\}/g)) {
         expect(bekend.has(m[1]), `${view}/${pool}: {${m[1]}}`).toBe(true);
