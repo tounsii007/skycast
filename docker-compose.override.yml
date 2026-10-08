@@ -176,6 +176,14 @@ services:
       # ein Befund — dann ist es kein V8-Abbruch, und erst dann lohnt der teure Weg (ein
       # begrenzter Dump auf EINER Replica, in einem lastarmen Fenster).
       #
+      # DIESER SCHLUSS GILT JE TIER, NICHT ALLGEMEIN — und das ist keine Spitzfindigkeit: er setzt
+      # voraus, dass der Tier, dessen Ordner man ansieht, die Flagge TRAEGT und in SEIN eigenes
+      # Verzeichnis schreibt. Der `backend` hatte sie bis 08.10. nicht, sein Ordner war nach einem
+      # 139er daher zwangslaeufig leer, und beinahe wurde genau das als "kein V8-Abbruch" gelesen.
+      # Jetzt tragen beide Tiers die Flagge, jeder mit eigenem Verzeichnis (`report` hier,
+      # `report-backend` unten) — ohne die Trennung waere "leer" in einem gemeinsamen Ordner
+      # ohnehin nicht entscheidbar.
+      #
       # ZWEI HANDGRIFFE VOR DEM DEPLOY, sonst ist die Diagnose still wirkungslos:
       #   1. Node legt das Zielverzeichnis NICHT an. Fehlt es, verfaellt der Bericht lautlos —
       #      dieselbe Falle wie die 0-Byte-Snapshots. Also auf dem Host:
@@ -271,7 +279,33 @@ services:
   backend:
     environment:
       # IPv4 to the api — see the frontend's NODE_OPTIONS above for why.
-      NODE_OPTIONS: --max-old-space-size=768 --dns-result-order=ipv4first --no-network-family-autoselection
+      #
+      # --report-on-fatalerror AUCH HIER (08.10.2026). Dieser Tier stirbt mit DERSELBEN Signatur:
+      # am 08.10. um 03:34 UTC endete `weathervio-backend-1` mit exitCode=139 (RestartCount 2),
+      # danach wieder healthy — 2 Enden in 28 h, also keine Schleife, aber dieselbe Todesart wie
+      # vorne. Wirkung gemessen: 55 x 502 in EINER Minute auf `/api/briefs` und `/api/air`, ab der
+      # naechsten Minute wieder null. Die Seiten rissen dabei nicht ab (35 echte HTML-Seiten in
+      # derselben Minute), ihre Brief- und Luftdaten fielen auf `last-good` — das ist die Quelle
+      # der `[last-good] farm|flood|solar|fire`-Zeilen in den Frontend-Logs (`getBriefsDirect`
+      # und `getAirQualityDirect` zeigen auf genau diese zwei Endpunkte).
+      #
+      # UND DER GRUND, WARUM DAS HIER STEHEN MUSS, ist ein Fehlschluss, den der Kommentar beim
+      # frontend sonst einlaedt: dort steht "bleibt der Ordner nach dem naechsten 139er LEER, ist
+      # das selbst ein Befund — dann war es kein V8-Abbruch". Dieser Schluss gilt NUR fuer einen
+      # Tier, der die Flagge auch traegt. Der backend hatte sie nicht, sein Ordner war nach dem
+      # 139er daher zwangslaeufig leer, und genau das wurde fast als Befund gelesen. Eine
+      # Schlussregel, die nach einer allgemeinen klingt und nur fuer eine Teilmenge gilt, ist eine
+      # Falle; mit der Flagge hier gilt sie fuer beide Tiers.
+      #
+      # EIGENES Verzeichnis, nicht das des frontend: beide Tiers mounten dasselbe `./logs:/logs`,
+      # und Nodes Dateinamen (`report.<datum>.<zeit>.<pid>…`) nennen den Tier nicht. In einem
+      # gemeinsamen Ordner waere "leer nach einem backend-139er" wieder nicht entscheidbar, weil
+      # ein frontend-Bericht darin liegen koennte. Also: `logs/report-backend` auf dem Host
+      # anlegen (Node legt es NICHT an — fehlt es, verfaellt der Bericht lautlos):
+      #   mkdir -p /opt/weathervio/logs/report-backend && chmod 0777 /opt/weathervio/logs/report-backend
+      # Der Bericht enthaelt `environmentVariables`, hier also REDIS_PASSWORD und
+      # SKYCAST_INTERNAL_API_TOKEN — dieselbe Einschraenkung wie vorne, Begruendung dort.
+      NODE_OPTIONS: --max-old-space-size=768 --dns-result-order=ipv4first --no-network-family-autoselection --report-on-fatalerror --report-directory=/logs/report-backend --report-compact
     deploy:
       resources:
         # 640→768M + heap 512→640 (2026-08-06): backend ran at ~82% of 640M. Modest bump into the
