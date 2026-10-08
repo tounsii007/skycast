@@ -181,6 +181,61 @@ describe("Google wird nie gedrosselt", () => {
     expect(keyFor("0001"), "verifiziertes Bing ohne Cookie muss frei sein").toBe("");
   });
 
+  // 08.10.2026: der VERBINDUNGSDECKEL hat einen eigenen Schluessel bekommen, OHNE den Keks. Die
+  // Rate behaelt den alten (der Test darueber prueft ihn weiter mit vier Quellen). Dieser Test
+  // haelt beides fest: dass Google, Bing und der eigene Stack auch im neuen Schluessel frei sind,
+  // UND dass der Keks dort KEINE Quelle mehr ist.
+  //
+  // Der Anlass war gemessen, nicht hergeleitet: 135,5 gleichzeitige Renders im Mittel (Maximum
+  // 243) gegen `limit_conn … 8`. Im Zugriffslog, dieselbe Adresse mit 45 s Abstand:
+  //     06:48:58  /weather/germany/berlin  429  rt=0.000   ut=-        <- abgewiesen, Keks gesetzt
+  //     06:49:43  /weather/germany/berlin  499  rt=75.001  ut=75.001   <- mit Keks zugelassen, Client gibt auf
+  it("der Verbindungsdeckel haengt NICHT am Keks, aber weiter an den Netzlisten", () => {
+    const quelle = 'map "$google_verified$rl_exempt$bingbot_net" $globalconn_key';
+    expect(
+      CONF.indexOf(quelle),
+      "der Verbindungsdeckel braucht einen eigenen Schluessel aus genau drei NETZ-Quellen",
+    ).toBeGreaterThan(-1);
+
+    // Der Keks darf in der Quellzeile dieses Schluessels nicht auftauchen. Genau diese eine
+    // Quelle hat den Deckel wirkungslos gemacht.
+    expect(quelle, "$known_browser gehoert nicht in den Verbindungsschluessel").not.toContain("known_browser");
+
+    const body = block(quelle);
+    const dflt = /^\s*default\s+"?(.*?)"?;/m.exec(body);
+    expect(dflt, "die Map braucht einen default").not.toBeNull();
+    const explicit = new Map(entries(body).map((e) => [e.pattern, e.value]));
+    const keyFor = (combo: string) => explicit.get(combo) ?? dflt![1];
+
+    // Alle acht Kombinationen: nur "keine Ausnahme" gehoert in den Eimer.
+    for (const g of ["0", "1"]) {
+      for (const r of ["0", "1"]) {
+        for (const b of ["0", "1"]) {
+          const combo = `${g}${r}${b}`;
+          if (combo === "000") {
+            expect(keyFor(combo), "keine Ausnahme getroffen -> gehoert in den Eimer").not.toBe("");
+          } else {
+            expect(keyFor(combo), `${combo}: ausgenommen, aber trotzdem im Eimer`).toBe("");
+          }
+        }
+      }
+    }
+    expect(keyFor("100"), "verifiziertes Google muss frei sein").toBe("");
+    expect(keyFor("001"), "verifiziertes Bing muss frei sein").toBe("");
+    expect(keyFor("010"), "der eigene Stack muss frei sein").toBe("");
+  });
+
+  it("die Zone globalconn benutzt den neuen Schluessel, die Rate den alten", () => {
+    // Die zwei Zonen trennen, was sie schuetzen: Rate = Anfragefrequenz, Deckel = Gleichzeitigkeit.
+    // Ein gemeinsamer Schluessel hat sie bis zum 08.10.2026 vermischt.
+    expect(CONF, "limit_conn_zone haengt noch am alten Schluessel").toMatch(
+      /limit_conn_zone\s+\$globalconn_key\s+zone=globalconn:/,
+    );
+    expect(CONF, "die Ratenzone soll am alten Schluessel bleiben").toMatch(
+      /limit_req_zone\s+\$globalhtml_key\s+zone=globalhtml:/,
+    );
+  });
+
   it("die Bing-Ausnahme liest die veroeffentlichte Liste, nicht die fuenf Handnetze", () => {
     // Der Fix vom 05.10.2026 darf keine ZWEITE Bing-Liste anlegen — sonst laufen sie
     // auseinander, und die Luecke kommt an anderer Stelle zurueck. $bingbot_net ist die eine
