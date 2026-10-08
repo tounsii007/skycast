@@ -491,7 +491,22 @@ export function frCityFaq(
     faq.push({
       q: `Quelle est la température de l'eau${mer ? " de mer" : " du lac"} à ${nom} ?`,
       a: mer
-        ? `L'eau de mer suit l'air avec un à deux mois de retard : elle est au plus froid à la fin de l'hiver, bien après les nuits les plus froides, et au plus chaud à la fin de l'été, longtemps après le solstice. C'est ce décalage qui fait qu'à ${nom}, ${f.cadre}, la baignade reste praticable en septembre quand les journées raccourcissent déjà, et qu'un mois de juin ensoleillé peut laisser l'eau fraîche. Un vent de terre soutenu la refroidit en outre de quelques degrés en une journée, en faisant remonter l'eau profonde le long du rivage.`
+        ? f.climat === "tropical"
+          // SOUS LES TROPIQUES, LA RÉPONSE MÉTROPOLITAINE EST FAUSSE, et elle l'était en ligne
+          // sur huit fiches. Elle nommait SEPTEMBRE (« quand les journées raccourcissent déjà »)
+          // et JUIN, deux mois qui ne disent pas la même chose des deux côtés de l'équateur :
+          // La Réunion est à 21 degrés SUD et Mayotte à 13 sud, donc leur septembre est un
+          // printemps aux jours qui S'ALLONGENT — l'exact contraire de la phrase. Et nommer
+          // l'autre hémisphère ne réglerait rien : la Guadeloupe (16 N), la Martinique (14 N) et
+          // la Guyane (5 N) sont au NORD. Les fiches tropicales ne partagent aucun calendrier.
+          //
+          // Ce qui est vrai des deux côtés s'écrit donc SANS AUCUN MOIS, et c'est aussi ce qui
+          // répond le mieux à la question : sous les tropiques l'écart annuel se compte en
+          // quelques degrés et non en quinze, de sorte que la date pèse moins que le vent du
+          // jour. Même motif que la clause sur la circulation d'ouest dans la réponse sur le
+          // vent, trouvée le 05.10.2026 — une phrase juste aux latitudes moyennes, fausse ici.
+          ? `Sous les tropiques la question ne se pose pas comme en métropole : l'eau reste baignable toute l'année et l'écart entre le mois le plus frais et le mois le plus chaud se compte en quelques degrés, pas en quinze. Elle suit l'air avec un à deux mois de retard, donc son maximum tombe après le cœur de la saison chaude et son minimum après celui de la saison fraîche. À ${nom}, ${f.cadre}, ce qui la change d'un jour à l'autre est moins le calendrier que le vent : des alizés soutenus font remonter l'eau profonde le long d'une côte exposée et lui prennent quelques degrés, là où une eau abritée du vent reste plus chaude que le large.`
+          : `L'eau de mer suit l'air avec un à deux mois de retard : elle est au plus froid à la fin de l'hiver, bien après les nuits les plus froides, et au plus chaud à la fin de l'été, longtemps après le solstice. C'est ce décalage qui fait qu'à ${nom}, ${f.cadre}, la baignade reste praticable en septembre quand les journées raccourcissent déjà, et qu'un mois de juin ensoleillé peut laisser l'eau fraîche. Un vent de terre soutenu la refroidit en outre de quelques degrés en une journée, en faisant remonter l'eau profonde le long du rivage.`
         : `Un lac se réchauffe plus vite que la mer et garde malgré tout son retard sur l'air : il atteint son maximum à la fin de l'été, quand les jours ont commencé à raccourcir, et sa profondeur décide de la vitesse à laquelle il remonte au printemps. À ${nom}, ${f.cadre}, c'est pourquoi une belle journée de juin ne garantit pas une eau tiède, et pourquoi l'eau reste douce longtemps après les premières fraîcheurs de l'automne.`,
     });
   }

@@ -49,7 +49,8 @@ export type Climat =
   | "semi-continental"   // Est, Alsace, Lorraine, Bourgogne, couloir rhodanien
   | "mediterraneen"
   | "montagne"
-  | "tropical";          // DROM : saison sèche / saison des pluies, alizés, saison cyclonique
+  | "tropical"          // DROM insulaires : saison sèche / saison des pluies, alizés, saison cyclonique
+  | "equatorial";        // Guyane : deux saisons des pluies, pas de saison froide, HORS cyclones
 
 export interface FrVilleFaits {
   /** Le département, orthographié comme la SERP française l'écrit. */
@@ -434,10 +435,71 @@ export const FR_VILLES: Readonly<Record<string, FrVilleFaits>> = {
     cadre: "sur la plaine basse et calcaire de la Grande-Terre", vent: "les alizés", eau: "mer" },
   "gp/pointe-a-pitre": { dep: "Guadeloupe", num: "971", cp: "97110", reg: "Guadeloupe", climat: "tropical",
     cadre: "au fond du Petit Cul-de-sac Marin, entre Grande-Terre et Basse-Terre", vent: "les alizés", eau: "mer" },
-  "gf/cayenne": { dep: "Guyane", num: "973", cp: "97300", reg: "Guyane", climat: "tropical",
+  "gf/cayenne": { dep: "Guyane", num: "973", cp: "97300", reg: "Guyane", climat: "equatorial",
     cadre: "sur une presqu'île de la côte, entre l'estuaire du Mahury et celui de la Cayenne", vent: "les alizés", eau: "mer" },
   "yt/mamoudzou": { dep: "Mayotte", num: "976", cp: "97600", reg: "Mayotte", climat: "tropical",
     cadre: "face à Petite-Terre, au bord d'un lagon que ferme une longue barrière de corail", vent: "les alizés", eau: "mer" },
+
+  // ── Charge 3 (08.10.2026) : LE RESTE DES DROM, et c'était le plus gros trou de la table ──
+  //
+  // Mesuré dans la SITEMAP, pas estimé : /sitemaps/cities-0..6.xml porte 24 863 URL /weather/,
+  // dont VINGT-HUIT sous reunion/, martinique/, guadeloupe/, french-guiana/ et mayotte/. La
+  // table en couvrait NEUF. Les dix-neuf autres n'avaient, en français, que le paragraphe de
+  // géométrie solaire — celui qui commence par la latitude et contre lequel toute cette couche
+  // a été écrite. Trois d'entre elles passent les 50 000 habitants (Saint-André 58 885,
+  // Saint-Louis 54 941, Saint-Laurent-du-Maroni 54 429), donc trois fois dix-neuf vues
+  // secondaires indexables en plus de la page principale.
+  //
+  // LE `cadre` EST TIRÉ DES COORDONNÉES, pas d'un souvenir. Pour La Réunion, « au vent » et
+  // « sous le vent » se lisent à la longitude et ce n'est pas un ornement : c'est le fait
+  // météorologique de l'île. L'est (lon > 55,55) prend les alizés de plein fouet et reçoit
+  // plusieurs fois la pluie de l'ouest (lon < 55,45), qui est abrité par les Hauts. Pour la
+  // Guadeloupe, la longitude sépare de même la Grande-Terre calcaire et plate (à l'est de
+  // −61,5) de la Basse-Terre volcanique (à l'ouest).
+  //
+  // Les codes postaux viennent de la base La Poste comme partout ailleurs, et deux d'entre eux
+  // auraient été faux si on les avait devinés : Saint-Benoît est 97470 et non 97437, Saint-Leu
+  // est 97436 tandis que 97424 est le Piton — qui est une page à part dans la sitemap.
+  "re/saint-andre": { dep: "La Réunion", num: "974", cp: "97440", reg: "La Réunion", climat: "tropical",
+    cadre: "sur la côte au vent du nord-est, dans la plaine à cannes qu'arrose la rivière du Mât", vent: "les alizés", eau: "mer" },
+  "re/sainte-marie": { dep: "La Réunion", num: "974", cp: "97438", reg: "La Réunion", climat: "tropical",
+    cadre: "sur la côte nord, là où la plaine littorale s'élargit devant les premières pentes", vent: "les alizés", eau: "mer" },
+  "re/sainte-suzanne": { dep: "La Réunion", num: "974", cp: "97441", reg: "La Réunion", climat: "tropical",
+    cadre: "sur la côte au vent, au débouché des ravines qui tombent des Hauts du nord-est", vent: "les alizés", eau: "mer" },
+  "re/saint-benoit": { dep: "La Réunion", num: "974", cp: "97470", reg: "La Réunion", climat: "tropical",
+    cadre: "sur la façade est, la plus arrosée de l'île parce que la plus exposée aux alizés", vent: "les alizés", eau: "mer" },
+  "re/saint-joseph": { dep: "La Réunion", num: "974", cp: "97480", reg: "La Réunion", climat: "tropical",
+    cadre: "sur la côte sud, au pied des ravines qui descendent du massif du volcan", vent: "les alizés", eau: "mer" },
+  "re/saint-louis": { dep: "La Réunion", num: "974", cp: "97450", reg: "La Réunion", climat: "tropical",
+    cadre: "sur la côte sud-ouest, au débouché de la rivière Saint-Étienne et de la route de Cilaos", vent: "les alizés", eau: "mer" },
+  "re/saint-leu": { dep: "La Réunion", num: "974", cp: "97436", reg: "La Réunion", climat: "tropical",
+    cadre: "sur la côte sous le vent de l'ouest, entre un lagon et des pentes qui montent d'un trait", vent: "les alizés", eau: "mer" },
+  "re/piton-saint-leu": { dep: "La Réunion", num: "974", cp: "97424", reg: "La Réunion", climat: "tropical",
+    cadre: "dans les Hauts de l'ouest, à quelques centaines de mètres au-dessus de son littoral", vent: "les alizés" },
+  "re/la-possession": { dep: "La Réunion", num: "974", cp: "97419", reg: "La Réunion", climat: "tropical",
+    cadre: "sur la côte nord-ouest, au pied des falaises que longe la route du littoral", vent: "les alizés", eau: "mer" },
+  "re/le-port": { dep: "La Réunion", num: "974", cp: "97420", reg: "La Réunion", climat: "tropical",
+    cadre: "dans la plaine sèche de la rivière des Galets, autour du seul port industriel de l'île", vent: "les alizés", eau: "mer" },
+  "gf/saint-laurent-du-maroni": { dep: "Guyane", num: "973", cp: "97320", reg: "Guyane", climat: "equatorial",
+    cadre: "sur la rive du Maroni, le fleuve qui fait la frontière avec le Suriname", vent: "les alizés" },
+  "gf/kourou": { dep: "Guyane", num: "973", cp: "97310", reg: "Guyane", climat: "equatorial",
+    cadre: "sur le littoral, à l'embouchure du fleuve qui lui donne son nom", vent: "les alizés", eau: "mer" },
+  "gf/matoury": { dep: "Guyane", num: "973", cp: "97351", reg: "Guyane", climat: "equatorial",
+    cadre: "entre savane et forêt, au pied de la montagne du Mahury", vent: "les alizés" },
+  "gp/baie-mahault": { dep: "Guadeloupe", num: "971", cp: "97122", reg: "Guadeloupe", climat: "tropical",
+    cadre: "sur la plaine de mangrove qui ferme l'est de la Basse-Terre", vent: "les alizés" },
+  "gp/le-gosier": { dep: "Guadeloupe", num: "971", cp: "97190", reg: "Guadeloupe", climat: "tropical",
+    cadre: "sur la côte sud de la Grande-Terre, face à l'îlet qui ferme sa rade", vent: "les alizés", eau: "mer" },
+  "gp/sainte-anne": { dep: "Guadeloupe", num: "971", cp: "97180", reg: "Guadeloupe", climat: "tropical",
+    cadre: "derrière la barrière de corail qui calme son lagon, au sud de la Grande-Terre", vent: "les alizés", eau: "mer" },
+  "gp/le-moule": { dep: "Guadeloupe", num: "971", cp: "97160", reg: "Guadeloupe", climat: "tropical",
+    cadre: "sur la façade atlantique de la Grande-Terre, exposée à la houle du large", vent: "les alizés", eau: "mer" },
+  "gp/petit-bourg": { dep: "Guadeloupe", num: "971", cp: "97170", reg: "Guadeloupe", climat: "tropical",
+    cadre: "sur la côte est de la Basse-Terre, entre le rivage et les pentes de la Soufrière", vent: "les alizés", eau: "mer" },
+  "mq/le-lamentin": { dep: "Martinique", num: "972", cp: "97232", reg: "Martinique", climat: "tropical",
+    cadre: "dans la plaine qui s'étale au fond de la baie de Fort-de-France", vent: "les alizés" },
+  "mq/le-robert": { dep: "Martinique", num: "972", cp: "97231", reg: "Martinique", climat: "tropical",
+    cadre: "sur la côte atlantique, dans une baie semée d'îlets que protège la barrière de corail", vent: "les alizés", eau: "mer" },
 
   // ── Charge 2 (05.10.2026) : le reste de la liste committée des 200 premiers lieux français.
   // Ordre de population décroissante ; la liste s'arrête à 42 294 habitants (Gennevilliers),
@@ -1641,6 +1703,7 @@ export const CLIMAT_NOM: Readonly<Record<Climat, string>> = {
   mediterraneen: "climat méditerranéen",
   montagne: "climat de montagne",
   tropical: "climat tropical",
+  equatorial: "climat équatorial",
 };
 
 /** Ce que le type de climat fait AU TEMPS QU'IL FAIT, en une proposition. Le type seul est une
@@ -1661,6 +1724,8 @@ export const CLIMAT_MECANIQUE: Readonly<Record<Climat, string>> = {
     "l'altitude commande tout, la température perd en montant et le relief force l'air à s'élever puis à précipiter sur les versants au vent",
   tropical:
     "l'année se partage entre une saison sèche et une saison des pluies, la température varie peu d'un mois à l'autre et c'est l'humidité qui fait la différence",
+  equatorial:
+    "il fait chaud et humide toute l'année sans aucune saison froide, si bien que ce sont les saisons des pluies qui découpent l'année là où ailleurs ce serait le thermomètre",
 };
 
 /** LE SECOND MÉCANISME, autre aspect du même climat.
@@ -1689,6 +1754,15 @@ export const CLIMAT_MECANIQUE_2: Readonly<Record<Climat, string>> = {
     "la vallée et le sommet ne vivent pas la même journée, et une inversion peut laisser le haut au soleil pendant que le bas reste sous la grisaille",
   tropical:
     "la saison des pluies est aussi la saison cyclonique, et c'est le relief qui décide quel versant reçoit l'essentiel de l'eau",
+  // POURQUOI LA GUYANE A SON PROPRE TYPE, trouvé en relisant la phrase rendue le 08.10.2026 :
+  // la proposition tropicale ci-dessus parlait de « saison cyclonique » et de « versants », et
+  // les deux sont fausses à Cayenne. La Guyane est à CINQ degrés de l'équateur, sous le seuil
+  // où un cyclone peut se former — elle est hors de la ceinture — et c'est une plaine côtière
+  // sous forêt, sans côte au vent ni côte sous le vent. Ce qui découpe son année est le double
+  // passage annuel de la zone de convergence intertropicale. La phrase était déjà en ligne sur
+  // Cayenne avant cette passe ; elle le serait devenue sur quatre pages.
+  equatorial:
+    "la zone de convergence intertropicale passe deux fois par an sur la région, ce qui donne deux saisons des pluies séparées par deux saisons plus sèches plutôt qu'une seule de chaque",
 };
 
 /** La clé `<cc>/<slug>` d'un lieu, dans l'ordre où la recherche doit l'essayer : le slug

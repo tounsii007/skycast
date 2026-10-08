@@ -777,3 +777,114 @@ describe("fr-city-copy: die kuratierten Orte (Straende und Skistationen)", () =>
     }
   });
 });
+
+describe("fr-city-facts: die Ueberseedepartements", () => {
+  /** Die DROM-Orte, die die SITEMAP am 08.10.2026 fuehrte — gemessen, nicht geschaetzt:
+   *  /sitemaps/cities-0..6.xml trug 24.863 /weather/-URLs, davon diese 28 unter reunion/,
+   *  martinique/, guadeloupe/, french-guiana/ und mayotte/. Die Tabelle kannte neun davon.
+   *
+   *  Die Liste steht HIER und nicht in der Quelle, damit sie eine Zusage ist und keine
+   *  Beschreibung: verschwindet ein Ort aus der Tabelle, wird der Test rot statt die Luecke
+   *  stillschweigend zu uebernehmen. Waechst die Sitemap, gehoert die neue Zeile zuerst hierher. */
+  const SITEMAP_DROM: ReadonlyArray<[string, string]> = [
+    ["reunion", "saint-denis"], ["reunion", "saint-paul"], ["reunion", "saint-pierre"],
+    ["reunion", "le-tampon"], ["reunion", "saint-andre"], ["reunion", "saint-louis"],
+    ["reunion", "saint-joseph"], ["reunion", "saint-benoit"], ["reunion", "la-possession"],
+    ["reunion", "le-port"], ["reunion", "sainte-marie"], ["reunion", "sainte-suzanne"],
+    ["reunion", "saint-leu"], ["reunion", "piton-saint-leu"],
+    ["martinique", "fort-de-france"], ["martinique", "le-lamentin"], ["martinique", "le-robert"],
+    ["guadeloupe", "les-abymes"], ["guadeloupe", "baie-mahault"], ["guadeloupe", "le-gosier"],
+    ["guadeloupe", "le-moule"], ["guadeloupe", "petit-bourg"], ["guadeloupe", "sainte-anne"],
+    ["french-guiana", "cayenne"], ["french-guiana", "kourou"], ["french-guiana", "matoury"],
+    ["french-guiana", "saint-laurent-du-maroni"],
+    ["mayotte", "mamoudzou"],
+  ];
+  const CC: Record<string, string> = {
+    reunion: "re", martinique: "mq", guadeloupe: "gp", "french-guiana": "gf", mayotte: "yt",
+  };
+
+  it("fuehrt JEDEN DROM-Ort, den die Sitemap kennt", () => {
+    const fehlt = SITEMAP_DROM
+      .filter(([pays, slug]) => !FR_VILLES[`${CC[pays]}/${slug}`])
+      .map(([pays, slug]) => `/weather/${pays}/${slug} -> ${CC[pays]}/${slug}`);
+    expect(fehlt).toEqual([]);
+  });
+
+  it("gibt jedem DROM-Ort einen EIGENEN cadre", () => {
+    // Neunzehn der achtundzwanzig teilen Departement, Region UND Klimatyp — bei den
+    // Reunionnais sind es vierzehn. Der `cadre` ist das Einzige, was sie trennt, genau wie bei
+    // den dreiunddreissig Gemeinden der Ile-de-France in der ersten Sonde.
+    const cadres = SITEMAP_DROM.map(([p, s]) => FR_VILLES[`${CC[p]}/${s}`]?.cadre).filter(Boolean);
+    expect(new Set(cadres).size, "cadres doppelt").toBe(cadres.length);
+  });
+
+  it("nennt in einer TROPISCHEN Antwort keinen Monatsnamen", () => {
+    // Der Befund vom 08.10.2026: die Antwort auf die Wassertemperatur nannte « septembre » und
+    // « juin » so, als lese sie jemand in Frankreich — und stand damit auf acht DROM-Seiten
+    // live. La Reunion liegt auf 21 Grad SUED: dort ist September Fruehling mit laenger
+    // werdenden Tagen, das Gegenteil des Satzes. Den anderen Halbkreis zu nennen hilft nicht,
+    // denn Guadeloupe, Martinique und Guyane liegen NOERDLICH des Aequators. Eine Vorlage, die
+    // beides bedient, darf gar keinen Monat nennen.
+    const MOIS = /\b(janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)\b/i;
+    const fautes: string[] = [];
+    for (const [cle, f] of Object.entries(FR_VILLES)) {
+      if (f.climat !== "tropical") continue;
+      for (const { q, a } of frCityFaq("fr", ortVon(cle))) {
+        if (MOIS.test(a)) fautes.push(`${cle} — ${q} : « ${a.match(MOIS)![0]} »`);
+      }
+    }
+    expect(fautes).toEqual([]);
+    // …und die metropolitane Fassung nennt sie sehr wohl, sonst misst der Test nur sich selbst.
+    const nice = frCityFaq("fr", ortVon("fr/nice")).map((x) => x.a).join(" ");
+    expect(nice).toMatch(MOIS);
+  });
+
+  it("gibt den tropischen Orten auch wirklich die tropische Antwort", () => {
+    const re = frCityFaq("fr", ortVon("re/saint-leu")).find((x) => x.q.includes("eau de mer"));
+    expect(re, "Saint-Leu hat keine Wasserfrage").toBeTruthy();
+    expect(re!.a).toContain("Sous les tropiques");
+    expect(re!.a).toContain("alizés");
+    const fr = frCityFaq("fr", ortVon("fr/biarritz")).find((x) => x.q.includes("eau de mer"));
+    expect(fr!.a).not.toContain("Sous les tropiques");
+  });
+});
+
+describe("fr-city-facts: die Guyane ist nicht die Antillen", () => {
+  it("nennt auf keiner guyanischen Seite einen Zyklon", () => {
+    // GEFUNDEN AM 08.10.2026 BEIM GEGENLESEN DES GERENDERTEN SATZES, nicht beim Lesen der
+    // Vorlage: die zweite Klimaproposition des Typs `tropical` sagte « la saison des pluies est
+    // aussi la saison cyclonique, et c'est le relief qui décide quel versant reçoit l'essentiel
+    // de l'eau ». Beides ist in Cayenne falsch. Die Guyane liegt auf FUENF Grad noerdlicher
+    // Breite, unter der Schwelle, ab der sich ein Zyklon ueberhaupt bilden kann — sie liegt
+    // ausserhalb des Guertels —, und sie ist eine Kuestenebene unter Wald, ohne Luv- und
+    // Leeseite. Der Satz stand vor dieser Passe schon auf Cayenne live und waere auf vier
+    // Seiten gewachsen. Seither hat die Guyane ihren eigenen Typ `equatorial`.
+    const fautes: string[] = [];
+    for (const [cle, f] of Object.entries(FR_VILLES)) {
+      if (f.climat !== "equatorial") continue;
+      const textes = [
+        ...FR_CITY_VIEWS.map((v) => frCityCopy(v, "fr", ortVon(cle))),
+        ...frCityFaq("fr", ortVon(cle)).map((x) => x.a),
+      ].filter(Boolean) as string[];
+      // Geprueft wird die BEHAUPTUNG, nicht das blosse Wort: eine Vorlage darf anderswo von
+      // Zyklonen sprechen, nur nicht der Guyane eine Zyklonsaison zuschreiben. Der erste Entwurf
+      // dieses Tests verbot das Wort `cyclon` ueberhaupt und fiel ueber meinen eigenen Ersatztext,
+      // der ihn in der VERNEINUNG trug — ein Waechter am falschen Gegenstand.
+      for (const t of textes) if (/saison cyclonique/i.test(t)) fautes.push(`${cle} : « ${t.slice(0, 110)}… »`);
+    }
+    expect(fautes).toEqual([]);
+  });
+
+  it("…und die Inseln sehr wohl, sonst misst der Test nur sich selbst", () => {
+    const insulaires = Object.entries(FR_VILLES).filter(([, f]) => f.climat === "tropical");
+    expect(insulaires.length).toBeGreaterThan(10);
+    const tous = insulaires.flatMap(([cle]) =>
+      FR_CITY_VIEWS.map((v) => frCityCopy(v, "fr", ortVon(cle))).filter(Boolean) as string[]);
+    expect(tous.some((t) => /cyclonique/i.test(t)), "keine einzige Insel nennt die Zyklonsaison").toBe(true);
+  });
+
+  it("gibt allen vier guyanischen Orten den aequatorialen Typ und keinem anderen", () => {
+    const eq = Object.entries(FR_VILLES).filter(([, f]) => f.climat === "equatorial").map(([k]) => k).sort();
+    expect(eq).toEqual(["gf/cayenne", "gf/kourou", "gf/matoury", "gf/saint-laurent-du-maroni"]);
+  });
+});
