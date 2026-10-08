@@ -375,6 +375,139 @@ export const ES_PLAYAS: Readonly<Record<string, EsPlayaFichas>> = {
     rasgo: "es el solo entrante de toda la costa de poniente de la isla, y el acantilado que la respalda la convierte en el único tramo con sombra natural de esa orilla",
     matiz: "mira a poniente y recibe el sol hasta el último momento del día, por lo que es donde el agua de la orilla queda más templada al caer la tarde",
   },
+
+  // ── CANARIAS ──────────────────────────────────────────────────────────────────────────────
+  // Las diez llevan `canarias: true`: allí el alisio y la calima son hechos del año, y el
+  // retraso estacional del mar NO lo es — el agua se mueve entre 18 y 23 grados los doce meses.
+  tenerife: {
+    // Fila de ISLA.
+    entorno: "en la mayor de las Canarias, con el Teide levantando casi cuatro mil metros en su centro",
+    rasgo: "el cono central se alza por encima de la capa de nubes del alisio y parte la isla en dos islas de tiempo: el norte debajo del mar de nubes y el sur despejado a la misma hora",
+    matiz: "lo poco que llueve cae entre noviembre y marzo y casi solo en la vertiente norte, mientras el sur puede pasar el año entero sin un día de agua que cuente",
+    canarias: true,
+  },
+  "gran-canaria": {
+    // Fila de ISLA. Sus coordenadas caen a 490 m de playa-de-las-canteras, que tiene su propia
+    // página: este texto habla de la ISLA y el de allí, de la barra sumergida de esa playa.
+    entorno: "en la isla más redonda del archipiélago, con una cumbre central de casi dos mil metros y barrancos que bajan de ella en todas direcciones",
+    rasgo: "los barrancos salen de la cumbre como los radios de una rueda y cada uno canaliza su propio aire, de modo que dos orillas de la misma isla separadas por una loma no tienen el mismo viento",
+    matiz: "el norte recoge la humedad del alisio y el sur queda a su sombra, y esa diferencia se mantiene los doce meses en vez de cambiar con la estación",
+    canarias: true,
+  },
+  maspalomas: {
+    entorno: "en la punta sur de Gran Canaria, al borde de un campo de dunas que separa el mar de una charca salobre",
+    rasgo: "las dunas de detrás no las trajo ningún cauce: las construyó el viento con arena del fondo marino, y siguen moviéndose porque ese viento no para",
+    matiz: "está entre los puntos con más horas de sol de España, y lo está por quedar a sotavento de la cumbre: la nube del alisio se descarga al otro lado de ella",
+    canarias: true,
+  },
+  "playa-de-las-canteras": {
+    entorno: "en el istmo de Las Palmas, con una barra de roca sumergida cerrando la orilla por fuera",
+    rasgo: "una barra de roca sumergida corre paralela a la orilla y rompe el oleaje antes de que llegue, así que el agua de dentro queda en calma mientras por fuera hay mar",
+    matiz: "la barra deja de proteger cuando el mar viene del norte en invierno, y son esas semanas, y no las de verano, las que deciden cómo se baña aquí",
+    canarias: true,
+  },
+  lanzarote: {
+    // Fila de ISLA.
+    entorno: "en la más oriental de las Canarias centrales, con un campo de lava cubriendo buena parte de su mitad de poniente",
+    rasgo: "la isla apenas pasa de los seiscientos metros y no levanta la nube del alisio, de modo que no tiene mar de nubes ni vertiente húmeda: el viento la cruza de parte a parte",
+    matiz: "por estar tan cerca del continente africano recibe la calima antes y más a menudo que las islas de poniente, sobre todo en invierno, cuando llega con aire seco",
+    canarias: true,
+  },
+  "playa-de-papagayo": {
+    entorno: "en el extremo sur de Lanzarote, en una serie de entrantes abiertos al canal que la separa de Fuerteventura",
+    rasgo: "los entrantes miran al sur y quedan de espaldas al viento dominante, lo que los convierte en el único tramo de la isla donde el agua está habitualmente quieta",
+    matiz: "el canal que separa las dos islas embudea la corriente, y es esa corriente la que mantiene el agua más fresca de lo que correspondería a la latitud",
+    canarias: true,
+  },
+  "playa-de-famara": {
+    entorno: "en el arenal largo que ocupa el norte de Lanzarote, al pie del escalón que forma el macizo de Famara",
+    rasgo: "el risco de seiscientos metros cae sobre la arena y acelera el aire que lo rebasa, así que aquí sopla con fuerza en días en que el resto de la isla está en calma",
+    matiz: "es la orilla de la isla expuesta al recorrido de ola del Atlántico norte, que se activa en invierno: entre diciembre y marzo la mar de fondo manda sobre todo lo demás",
+    canarias: true,
+    atlantico: true,
+  },
+  fuerteventura: {
+    // Fila de ISLA.
+    entorno: "en la isla más larga y más antigua del archipiélago, un pasillo de poco relieve entre dos mares",
+    rasgo: "la isla es estrecha y baja y el alisio la atraviesa sin obstáculo, lo que la ha dejado sin bosque y con arena del fondo marino soplada por encima de ella",
+    matiz: "no tiene vertiente que recoja la nube del alisio y es la isla con menos lluvia de España: el año se mide aquí en días de viento y no en milímetros",
+    canarias: true,
+  },
+  "playa-de-sotavento": {
+    entorno: "en la península de Jandía, al sur de Fuerteventura, con una laguna que la marea llena y vacía",
+    rasgo: "la marea entra por detrás de una barra de arena y forma una laguna somera que se vacía al bajar, de manera que el mismo sitio es lámina de agua o arena seca según la hora",
+    matiz: "el alisio sopla aquí con una constancia que no afloja en verano, que es cuando más seguido llega, y por eso la laguna casi nunca amanece quieta",
+    canarias: true,
+    atlantico: true,
+  },
+  "playa-de-cofete": {
+    entorno: "al otro lado del macizo de Jandía, en la cara de barlovento del sur de Fuerteventura",
+    rasgo: "el macizo la separa del resto de la isla y la deja en la cara expuesta: lo que llega aquí es el oleaje del océano abierto, sin isla ni banco que lo frene antes",
+    matiz: "la corriente que corre pegada a esta costa es permanente y tira hacia fuera, lo que hace que el baño dependa del estado de la mar y no del mes del calendario",
+    canarias: true,
+    atlantico: true,
+  },
+
+  // ── EL NORTE ATLÁNTICO: CANTABRIA, EL PAÍS VASCO, ASTURIAS Y GALICIA ──────────────────────
+  // Las diez llevan `atlantico: true`: la carrera de marea pasa de los cuatro metros en aguas
+  // vivas y el ancho de la arena cambia con ella dos veces al día. En el Mediterráneo son
+  // centímetros, y por eso allí esas plantillas quedan fuera del sorteo.
+  "santander-sardinero": {
+    entorno: "en la cara exterior de la península de la Magdalena, abierta al Cantábrico",
+    rasgo: "la península de la Magdalena cierra la bahía por un lado y deja esta orilla en la cara de fuera, de modo que recibe la mar de fondo que la bahía de dentro no ve nunca",
+    matiz: "la mar de fondo del Cantábrico se levanta de octubre a marzo y es entonces cuando la arena se va de la parte alta de la playa, para volver en primavera",
+    atlantico: true,
+  },
+  "san-sebastian": {
+    // la-concha-beach tiene las MISMAS coordenadas y se queda sin ficha a propósito: es esta
+    // misma playa con otro slug, y una segunda ficha duplicaría la dublette en vez de cerrarla.
+    entorno: "dentro de la bahía de la Concha, con la isla de Santa Clara cerrando su boca",
+    rasgo: "la isla de la boca y los dos montes que la flanquean convierten la bahía en una cubeta casi cerrada, y el oleaje de fuera entra partido y con mucha menos fuerza",
+    matiz: "la carrera de marea pasa de los cuatro metros en aguas vivas, y en la bajamar la orilla se recorre de punta a punta por donde en la pleamar hay agua",
+    atlantico: true,
+  },
+  "gijon-san-lorenzo": {
+    entorno: "entre el cerro de Santa Catalina y la desembocadura del río Piles, en el centro de la villa",
+    rasgo: "el río muere en un extremo de la arena y el cerro cierra el otro, así que el material se reparte entre esos dos límites y no puede migrar a lo largo de la costa",
+    matiz: "en la pleamar de aguas vivas el agua llega al muro del paseo y no queda arena seca, un ciclo de dos semanas que no depende del tiempo que haga",
+    atlantico: true,
+  },
+  "playa-del-silencio": {
+    entorno: "al pie de un anfiteatro de acantilados del occidente asturiano, con una hilera de rocas emergiendo delante",
+    rasgo: "la hilera de rocas de delante es un arrecife que rompe la ola antes de la orilla, y es lo que mantiene los cantos en su sitio en una costa que los perdería",
+    matiz: "el anfiteatro de acantilados le da sombra buena parte de la mañana y la abre al sol solo en las horas de la tarde",
+    atlantico: true,
+  },
+  "playa-de-torimbia": {
+    entorno: "en una concha cerrada del oriente de Asturias, a la que solo se baja por una senda de ladera",
+    rasgo: "la concha está cortada en roca caliza y abierta al norte por una boca estrecha, de modo que la mar entra encajonada y rompe con más fuerza de la que traía",
+    matiz: "no tiene cauce que le reponga arena y la que hay se mueve con los temporales de invierno: el perfil con el que amanece en julio lo decidió el mes de febrero",
+    atlantico: true,
+  },
+  "playa-de-gulpiyuri": {
+    entorno: "en una dolina abierta en un prado, a un centenar de metros de la línea de costa y sin vista al mar",
+    rasgo: "el agua no llega por la superficie sino por una galería bajo la roca caliza, y por eso hay oleaje en un hoyo rodeado de hierba desde el que no se ve el mar",
+    matiz: "en la bajamar no hay agua y no hay playa: el sitio solo existe como tal durante las horas en que la marea está alta",
+    atlantico: true,
+  },
+  "a-coruna": {
+    entorno: "en el istmo que une la ciudad vieja con tierra firme, en su cara abierta al Atlántico",
+    rasgo: "estas dos orillas urbanas están entre las más expuestas de la costa gallega: miran al noroeste y nada frena el recorrido de ola que les llega del océano abierto",
+    matiz: "la lluvia aquí no viene en tormentas sino en frentes que se encadenan de octubre a marzo, y lo que define el año es el número de días con agua y no la cantidad",
+    atlantico: true,
+  },
+  "playa-de-rodas": {
+    entorno: "en el arco interior de las islas Cíes, mirando a la ría de Vigo y de espaldas al océano",
+    rasgo: "la arena une dos de las tres islas y tiene el océano a la espalda y la ría delante, así que el oleaje gordo rompe en la cara de fuera y a esta le llega el agua ya en calma",
+    matiz: "la laguna que queda detrás del cordón se comunica con el mar por debajo, y su nivel sube y baja con la marea sin que entre agua por la superficie",
+    atlantico: true,
+  },
+  "playa-de-las-catedrales": {
+    entorno: "en la costa lucense de la Mariña, al pie de una pared de pizarra perforada por arcos",
+    rasgo: "los arcos de la pared son obra del oleaje sobre una roca en capas, y quedan al aire en la bajamar y bajo el agua en la pleamar: la playa que los enseña no existe media jornada",
+    matiz: "solo se puede caminar entre los arcos en las bajamares más amplias, de modo que el calendario que manda aquí es el de las mareas y no el del tiempo",
+    atlantico: true,
+  },
 };
 
 /** Huecos de cualquier plantilla:
