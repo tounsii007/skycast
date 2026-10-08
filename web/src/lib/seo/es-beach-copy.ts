@@ -261,6 +261,120 @@ export const ES_PLAYAS: Readonly<Record<string, EsPlayaFichas>> = {
     matiz: "la tramuntana sale del Empordà por este embudo y es aquí donde sopla con más constancia en invierno — y donde deja el cielo más limpio y el aire más seco del año",
     viento: "la tramuntana",
   },
+
+  // ── BALEARES: MALLORCA ────────────────────────────────────────────────────────────────────
+  "palma-de-mallorca": {
+    entorno: "en el fondo de la bahía de Palma, abierta al suroeste y cerrada al noroeste por la sierra de Tramuntana",
+    rasgo: "la bahía se abre al suroeste y la sierra la tapa por el noroeste, de modo que el oleaje solo le entra por un cuadrante y el resto del año la orilla se queda llana",
+    matiz: "el embat se levanta a media mañana en verano y cae al anochecer, y es esa brisa diaria, y no un frente, la que hace llevadero el mediodía a pie de agua",
+    viento: "el embat",
+  },
+  "cala-dor-mallorca": {
+    entorno: "en la costa de levante de Mallorca, en una sucesión de entrantes labrados en roca de marés",
+    rasgo: "los entrantes son grietas de la roca y no desembocaduras, así que no hay cauce que les traiga arena: la que tienen viene del fondo marino y por eso es clara y muy fina",
+    matiz: "al mirar al este reciben el sol desde primera hora y lo pierden pronto por la tarde, justo al revés que la costa de poniente de la isla",
+  },
+  "es-trenc": {
+    entorno: "detrás de un cordón de dunas que separa el mar de las salinas del Migjorn mallorquín",
+    rasgo: "las salinas de detrás son una cubeta que el mar alimentó en otro tiempo, y el cordón de dunas que las cierra sigue vivo: lo levanta el viento y lo sujeta el pinar",
+    matiz: "el Migjorn es la mitad seca de la isla, y la sierra del noroeste, a cuarenta kilómetros, recoge varias veces más lluvia en el mismo año",
+  },
+  "cala-mesquida": {
+    entorno: "en el extremo nordeste de Mallorca, al pie de un sistema de dunas que entra tierra adentro",
+    rasgo: "el viento del norte empuja la arena de la orilla ladera arriba y ha construido un campo de dunas que avanza hacia el interior: es un relieve que se mueve, no un decorado",
+    matiz: "es una de las orillas más batidas de la isla, y lo que cambia el baño de un día a otro no es la temperatura del agua sino la resaca que deja el norte",
+  },
+  "playa-de-muro": {
+    entorno: "en el fondo de la bahía de Alcúdia, con el humedal de s'Albufera justo detrás",
+    rasgo: "el fondo se mantiene somero centenares de metros mar adentro y el humedal de detrás está al nivel del mar, así que la orilla no tiene ningún relieve que la abrigue",
+    matiz: "el humedal amanece con niebla rasa en los meses frescos, y el aire de esta orilla se nota más húmedo que el del resto de la isla durante todo el año",
+  },
+  "cala-sa-calobra": {
+    entorno: "en la desembocadura del torrent de Pareis, al fondo de un barranco de paredes de cientos de metros",
+    rasgo: "lo que cubre la orilla son cantos que el torrente baja del barranco y no arena, y el cauce solo corre después de las lluvias fuertes: es entonces cuando repone el material",
+    matiz: "las paredes del barranco le quitan el sol buena parte del día y en invierno casi no lo ve, de modo que sigue siendo un tramo umbrío en pleno verano",
+  },
+  "cala-agulla": {
+    entorno: "entre dos puntas rocosas del nordeste de Mallorca, con un pinar asentado sobre la duna de detrás",
+    rasgo: "el pinar que crece sobre la duna la sujeta y hace de pantalla, de manera que a su sombra el aire se nota varios grados más fresco que a pie de agua a pocos metros",
+    matiz: "mira al nordeste y recibe de lleno el oleaje de ese cuadrante, que se activa en otoño: es en esos meses cuando la orilla se estrecha y no en verano",
+  },
+  "cala-millor": {
+    entorno: "en un arco abierto de la costa de levante mallorquina, sin cabo que lo cierre por ninguno de los dos lados",
+    rasgo: "el arco está abierto de par en par al este y no tiene punta que lo proteja, así que recibe todo el recorrido de ola que se forma entre la isla y Cerdeña",
+    matiz: "ese recorrido largo explica que haya oleaje aquí con viento flojo: la ola llega días después de haberse formado a cientos de kilómetros",
+  },
+
+  // ── BALEARES: MENORCA ─────────────────────────────────────────────────────────────────────
+  menorca: {
+    // Fila de ISLA. Sus coordenadas caen a 220 m de cala-macarella, que tiene su propia página:
+    // este texto habla de la ISLA entera y el de la cala, de la cala.
+    entorno: "en la más oriental de las Baleares, una isla baja y abierta por todo el norte",
+    rasgo: "la isla no tiene montaña que corte el viento, y eso le parte la costa en dos mitades que no se parecen: la del norte, de roca oscura y batida, y la del sur, de entrantes de arena clara y resguardados",
+    matiz: "el viento del norte es cosa del invierno y del comienzo de la primavera, y es entonces cuando puede soplar tres días seguidos sin aflojar y dejar los pinos del norte inclinados tierra adentro",
+    viento: "la tramuntana",
+  },
+  "cala-macarella": {
+    entorno: "al fondo de un barranco del Migjorn menorquín, entre paredes de roca caliza blanca",
+    rasgo: "el barranco que muere aquí es lo que la abrigó: sus dos paredes la cierran de todos los rumbos menos del sur, y es la roca blanca del fondo la que da al agua el color que tiene",
+    matiz: "las hojas de la pradera marina se amontonan en la orilla tras los temporales de invierno y se retiran solas en primavera, y ese depósito es lo que sujeta la arena",
+  },
+  "cala-macarelleta": {
+    entorno: "en un entrante contiguo al de su cala mayor, separado de ella por un espolón de roca",
+    rasgo: "el espolón que la separa de la cala vecina es estrecho pero alto, y basta para que el viento de poniente entre en una y no en la otra con el mismo parte meteorológico",
+    matiz: "es tan pequeña y tan encajada que la pared de levante le adelanta la sombra: a media tarde está en penumbra mientras la de al lado sigue al sol",
+  },
+  "cala-en-turqueta": {
+    entorno: "en un entrante estrecho del sur de Menorca, con el pinar llegando hasta el borde de la arena",
+    rasgo: "la arena es carbonato molido de la propia roca y del fondo marino, sin aporte de ningún cauce, y eso la deja casi blanca: de ahí viene el color del agua que la cubre",
+    matiz: "la costa del sur queda a resguardo del viento del norte, de modo que en los días de tramuntana esta orilla es la que sigue siendo bañable en toda la isla",
+  },
+  "cala-pregonda": {
+    entorno: "en el tramo de barlovento del norte menorquín, frente a unos escollos que cierran la ensenada",
+    rasgo: "la roca de esta costa es antigua y ferruginosa, y su desgaste tiñe la arena de un rojo que no aparece en ninguno de los entrantes blancos del sur de la isla",
+    matiz: "está abierta justo al cuadrante del que llega el viento dominante, así que es la primera orilla de la isla en picarse y la última en calmarse",
+  },
+
+  // ── BALEARES: IBIZA ───────────────────────────────────────────────────────────────────────
+  ibiza: {
+    // Fila de ISLA: habla de la isla entera, no de ninguna de sus calas, que tienen página propia.
+    entorno: "en la mayor de las Pitiusas, entre una costa de poniente de entrantes y la llanura del sureste",
+    rasgo: "la isla es un bloque de calizas con cerros de poco más de cuatrocientos metros, lo bastante para que la costa de poniente quede a resguardo del norte y la del nordeste no",
+    matiz: "la pradera marina que la rodea filtra el agua y la mantiene clara todo el año, y es lo que explica que la transparencia aquí no dependa de si ha llovido o no",
+  },
+  "cala-comte": {
+    entorno: "frente al canal que separa Ibiza de los islotes de s'Espartar y sa Conillera",
+    rasgo: "el canal entre la costa y los islotes estrecha el paso del agua y le da corriente, y por eso el fondo de arena se mantiene limpio donde en un entrante cerrado se enturbiaría",
+    matiz: "mira de lleno a poniente, así que es de las últimas orillas de la isla en perder el sol y una de las primeras en recibir la marejada del oeste",
+  },
+  "cala-salada": {
+    entorno: "al abrigo de un acantilado de pinos en el noroeste de Ibiza, al final de un camino de bosque",
+    rasgo: "el acantilado de pinos cae casi a plomo sobre el agua y la encierra, de manera que el aire de dentro se queda quieto y al sol se nota más calor que en la orilla abierta de al lado",
+    matiz: "el noroeste es el rumbo por el que entran los temporales de invierno, y cada uno de ellos le rehace el perfil de arena antes del verano siguiente",
+  },
+  "cala-bassa": {
+    entorno: "en el interior de la bahía de Sant Antoni, vuelta al este dentro de una costa que mira al oeste",
+    rasgo: "está vuelta al este dentro de una bahía abierta al oeste, y esa doble orientación la deja al abrigo de los dos rumbos: no le entra el oleaje de fuera ni el viento de tierra",
+    matiz: "por quedar dentro de la bahía, el agua se renueva despacio y se templa antes que en la costa abierta, y en mayo esa diferencia ya se nota al entrar",
+  },
+
+  // ── BALEARES: FORMENTERA ──────────────────────────────────────────────────────────────────
+  formentera: {
+    // Fila de ISLA.
+    entorno: "en la menor de las Pitiusas, una isla llana de apenas veinte kilómetros con un solo relieve en su extremo oriental",
+    rasgo: "la isla es tan baja que no fabrica tiempo propio: no hay ladera que levante nubes ni cumbre que corte el viento, y lo que pasa en el mar pasa en toda ella a la vez",
+    matiz: "no hay río ni rambla que vierta al mar, de modo que el agua de la orilla no se enturbia ni después de las lluvias más fuertes del otoño",
+  },
+  "ses-illetes": {
+    entorno: "sobre la lengua de arena que cierra Formentera por el norte, con los islotes de es Freus enfrente",
+    rasgo: "la lengua de arena se alarga y se acorta con los temporales, y en los días de mar baja asoma el paso de bajíos que llega hasta los islotes de enfrente",
+    matiz: "la corriente que atraviesa el canal de es Freus es constante y renueva el agua a diario, lo que la mantiene fresca en comparación con el resto de la isla",
+  },
+  "cala-saona": {
+    entorno: "al pie del único acantilado de la costa de poniente de Formentera",
+    rasgo: "es el solo entrante de toda la costa de poniente de la isla, y el acantilado que la respalda la convierte en el único tramo con sombra natural de esa orilla",
+    matiz: "mira a poniente y recibe el sol hasta el último momento del día, por lo que es donde el agua de la orilla queda más templada al caer la tarde",
+  },
 };
 
 /** Huecos de cualquier plantilla:

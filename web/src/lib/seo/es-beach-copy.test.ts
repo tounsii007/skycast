@@ -156,7 +156,11 @@ describe("es-beach-copy: la tabla", () => {
       if (/^[A-ZÁÉÍÓÚÑÜ]/.test(e)) mal.push(`${z.slug}: entorno empieza en mayúscula`);
       if (/[.;:!?]$/.test(e)) mal.push(`${z.slug}: entorno acaba en signo`);
       // Empieza por preposición: va detrás de «La playa queda».
-      if (!/^(a|al|ante|bajo|con|contra|de|del|desde|en|entre|frente|hacia|hasta|junto|para|por|sobre|tras)\b/.test(e))
+      // La lista lleva TAMBIÉN los adverbios que forman grupo preposicional con «de» o «a»
+      // —«detrás de un cordón de dunas», «dentro de la bahía», «frente a unos escollos»—. La
+      // primera versión solo tenía preposiciones propias y marcaba «detrás de un cordón de
+      // dunas», que es exactamente la forma que pide el campo.
+      if (!/^(a|al|ante|bajo|con|contra|de|del|desde|en|entre|hacia|hasta|para|por|sobre|tras|frente|junto|detrás|delante|dentro|fuera|cerca|lejos|encima|debajo|alrededor|enfrente)\b/.test(e))
         mal.push(`${z.slug}: entorno no empieza por preposición — «${e.slice(0, 24)}»`);
       // NO SE NOMBRA A SÍ MISMA, pero en España eso tiene una excepción que no es de estilo:
       // la bahía, el cabo y el golfo se llaman como su pueblo. «en el arco de la bahía de
@@ -332,7 +336,12 @@ describe("es-beach-copy: el párrafo renderizado", () => {
       if (!z.s.includes(z.f.entorno)) mal.push(`${z.slug}: falta el entorno`);
       if (!z.s.includes(z.f.rasgo)) mal.push(`${z.slug}: falta el rasgo`);
       if (!z.s.includes(z.f.matiz)) mal.push(`${z.slug}: falta el matiz`);
-      if (/\s{2,}|\bde el\b|\ba el\b/.test(z.s)) mal.push(`${z.slug}: costura mal hecha`);
+      // LA GRENZE DE \b ES ASCII y por eso esta regla mentía: entre «bahía» y «el» hay
+      // frontera de palabra para \b —«í» no es carácter de palabra— y «de la bahía el agua»
+      // se denunciaba como contracción sin hacer. Con \p{L} y el indicador u es la frontera
+      // que se quería. La misma trampa está documentada para los guardianes alemanes.
+      if (/\s{2,}/.test(z.s)) mal.push(`${z.slug}: espacio doble`);
+      if (/(?<![\p{L}\p{N}])(de|a) el(?![\p{L}\p{N}])/u.test(z.s)) mal.push(`${z.slug}: contracción sin hacer`);
       if (!/\.$/.test(z.s)) mal.push(`${z.slug}: no acaba en punto`);
     }
     expect(mal).toEqual([]);
