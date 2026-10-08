@@ -13,9 +13,11 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
+  NL_LAND_ALINEA,
   NL_PROVINCIES,
   NL_PROVINCIE_SJABLONEN,
   isNlProvinciePagina,
+  nlCountryCopy,
   nlRegionCopy,
 } from "./nl-region-copy";
 
@@ -137,5 +139,40 @@ describe("nl-region-copy: der gerenderte Satz", () => {
       expect(zin, k).not.toMatch(/\d+\s*(°C|graden|km\/h|%)/);
     }
     expect(SRC.includes(" "), "geschuetztes Leerzeichen in der Quelle").toBe(false);
+  });
+});
+
+describe("nl-region-copy: die Landpagina", () => {
+  it("antwoordt alleen op Nederlands en alleen voor Nederland", () => {
+    expect(nlCountryCopy("NL", "nl")).toBeTruthy();
+    for (const lang of ["de", "en", "fr", "pt"]) expect(nlCountryCopy("NL", lang), lang).toBeUndefined();
+    for (const cc of ["BE", "SR", "AW", "CW", "DE", undefined]) {
+      expect(nlCountryCopy(cc, "nl"), String(cc)).toBeUndefined();
+    }
+  });
+
+  // Deze alinea staat op de ingang van het hele land en wordt dus vaker gelezen dan welke
+  // andere ook. Geen getal dat kan verouderen, geen meting van vandaag.
+  it("noemt geen meetwaarde en schrijft Nederlandse typografie", () => {
+    expect(NL_LAND_ALINEA).not.toMatch(/—|’| /);
+    expect(NL_LAND_ALINEA).not.toMatch(/\{\w+\}/);
+    expect(NL_LAND_ALINEA).not.toMatch(/\d+\s*(°C|graden|km\/h|%)/);
+    expect(NL_LAND_ALINEA.endsWith(".")).toBe(true);
+    expect(NL_LAND_ALINEA.length).toBeGreaterThan(300);
+  });
+
+  // Zij moet iets ANDERS zeggen dan de provinciepagina's eronder: die staan één klik verder, en
+  // acht keer dezelfde gedachte maakt van één alinea negen bijna-duplicaten.
+  it("deelt geen zes-woord-reeks met een provinciealinea", () => {
+    const runs = (t: string) => {
+      const w = t.toLowerCase().replace(/[^a-zà-ÿ0-9 ]/g, " ").split(/\s+/).filter(Boolean);
+      return new Set(Array.from({ length: Math.max(0, w.length - 5) }, (_, i) => w.slice(i, i + 6).join(" ")));
+    };
+    const land = runs(NL_LAND_ALINEA);
+    for (const k of Object.keys(NL_PROVINCIES)) {
+      const prov = runs(nlRegionCopy(k, "nl", "NL", "PROV")!);
+      const gedeeld = [...land].filter((r) => prov.has(r));
+      expect(gedeeld, `${k} deelt: ${gedeeld.slice(0, 2).join(" | ")}`).toEqual([]);
+    }
   });
 });

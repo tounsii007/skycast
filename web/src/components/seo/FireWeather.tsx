@@ -13,6 +13,7 @@ import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { deCityCopy } from "@/lib/seo/de-city-copy";
 import { chCityCopy } from "@/lib/seo/ch-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
+import { maghrebCityCopy } from "@/lib/seo/maghreb-city-copy";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
 import { jaCityCopy } from "@/lib/seo/ja-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
@@ -22,7 +23,9 @@ import { itCityCopy } from "@/lib/seo/it-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { elCityCopy } from "@/lib/seo/el-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
+import { gbCityCopy } from "@/lib/seo/gb-city-copy";
 import { capitalCityCopy } from "@/lib/seo/capital-city-copy";
+import { auCityCopy } from "@/lib/seo/au-city-copy";
 import { fireSiteParagraph } from "@/lib/seo/fire-site-facts";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
@@ -216,16 +219,36 @@ export async function FireWeather({ city, lang }: { city: City; lang: PageLang; 
   // this page (lib/seo/us-city-copy). Undefined everywhere else, and the
   // caller drops that, so at worst a paragraph is missing.
   const usContext = usCityCopy("fire", lang, city);
+  // English paragraph for UK places on the English version of this page only
+  // (lib/seo/gb-city-copy). It speaks this view's own MEASURED BRITISH product word, which is
+  // not always the American one — "rain radar" rather than "radar", birch and grass rather
+  // than ragweed, fourteen days rather than ten — and it names the county and the nation, which
+  // every competitor title carries and ours carried nowhere. Undefined everywhere else,
+  // including London, which capital-city-copy already owns, and the caller drops that.
+  const gbContext = gbCityCopy("fire", lang, city);
   // English paragraph for the world's capitals and the curated world cities, on the English
   // version of this page only (lib/seo/capital-city-copy). It speaks this view's own measured
   // English product word and names the country, which Trends ranks as a primary query modifier
   // ("portugal lisbon weather" at 100). Undefined everywhere else — including US places, which
   // us-city-copy above already owns — and ViewProse drops that.
   const capContext = capitalCityCopy("fire", lang, city);
+  // And the same for Australian places on the English version of this page
+  // (lib/seo/au-city-copy). It speaks this view's own MEASURED AUSTRALIAN product word —
+  // "bushfire" rather than "wildfire", "flood map", "rain radar" and its loop, "UV rating",
+  // "rainfall totals" — and names the state, which every national competitor's title carries
+  // and ours carried nowhere. Undefined everywhere else, including the capitals layer's own
+  // places, which now refuses Australia; ViewProse drops undefined.
+  const auContext = auCityCopy("fire", lang, city);
   // Paragraphe français, uniquement pour les communes françaises sur la version
   // française de cette page (lib/seo/fr-city-copy). undefined partout ailleurs, et
   // l'appelant l'écarte, donc au pire il manque un paragraphe.
   const frContext = frCityCopy("fire", lang, city);
+  // Et le paragraphe français des villes du Maghreb, même porte et même raison : langue `fr`
+  // ET Maroc, Algérie ou Tunisie. Il nomme la région, la wilaya ou le gouvernorat — l'entité
+  // par laquelle ce marché trie ses lieux — et le mot propre à cette vue. Voir
+  // lib/seo/maghreb-city-copy. Les deux portes françaises sont disjointes par construction :
+  // fr-city-copy exige un territoire français, celle-ci les exclut.
+  const maghrebContext = maghrebCityCopy("fire", lang, city);
   const ptContext = ptCityCopy("fire", lang, city);
   const brContext = brCityCopy("fire", lang, city);
   const lusoContext = lusoCityCopy("fire", lang, city);
@@ -400,7 +423,7 @@ export async function FireWeather({ city, lang }: { city: City; lang: PageLang; 
 
 
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[sunContext, siteStory, deContext, chContext, usContext, frContext, ptContext, capContext, nlContext, itContext, esContext, jaContext, elContext]} />
+      <ViewProse paragraphs={[sunContext, siteStory, deContext, chContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, auContext, nlContext, itContext, esContext, jaContext, elContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

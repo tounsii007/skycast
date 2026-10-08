@@ -19,6 +19,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { slugify } from "@/lib/slug";
 import { RETIRED_VIEWS } from "@/lib/seo/retired-views";
+import { RETIRED_CLIMATE_SUBPAGES } from "@/lib/seo/search-surface";
 import {
   ES_CCAA_EN,
   ES_FICHAS,
@@ -71,6 +72,38 @@ const KOLLISIONEN: ReadonlyArray<readonly [string, string, string]> = [
   ["PE", "Toledo", "toledo"],
   ["CU", "Palma", "palma"],
 ];
+
+/**
+ * Die vier Klima-Unterseiten: Wegsegment → Ansichtsschlüssel dieser Schicht.
+ *
+ * UND DIE LAGE, DIE MAN KENNEN MUSS, BEVOR MAN DIE ZAHLEN DIESER DATEI LIEST: diese vier Seiten
+ * sind seit dem 19.09.2026 noindex UND aus der Sitemap, und zwar AUSNAHMSLOS — nicht erst unter
+ * einem Einwohnerboden. `climateChangeMetadata` legt `retireMetadata()` über jede Antwort, und
+ * `search-surface.ts` führt die vier Segmente in RETIRED_CLIMATE_SUBPAGES. Die 50.000er-Schranke
+ * aus `citySecondaryIndexableLang` entscheidet auf diesen Seiten nur noch, ob die Hülle ihre
+ * crawlbaren Geschwisterlinks ausgibt.
+ *
+ * Darum zählen sie unten beim gemeldeten Eigenanteil zum RUHESTAND und nicht zu „indexierbar".
+ * Eine Zahl von hier trägt sonst eine Behauptung über Indexierbarkeit, die sie nicht messen kann —
+ * derselbe Fehler, den die Trennung der beiden Meldungen schon einmal geheilt hat. Geprüft wird
+ * das nicht gegen eine Liste in diesem Test, sondern gegen RETIRED_CLIMATE_SUBPAGES selbst.
+ */
+const KLIMA_UNTERSEITEN: ReadonlyArray<readonly [string, EsCityView]> = [
+  ["future", "climatefuture"],
+  ["temperature-change", "climatetemp"],
+  ["heat-risk", "climateheat"],
+  ["rainfall-change", "climaterain"],
+];
+
+/**
+ * Ansichtsschlüssel dieser Schicht, deren Ruhestand in RETIRED_VIEWS steht — aber UNTER EINEM
+ * ANDEREN NAMEN. `airhistory` ist der Fall: die Liste schreibt `air-history` mit Bindestrich,
+ * und `RETIRED_VIEWS.has("airhistory")` ist damit `false`. Die Ansicht waere als „indexierbar"
+ * gemeldet worden, obwohl sie seit dem 16.09.2026 noindex ist — dieselbe Klasse wie bei den vier
+ * Klima-Unterseiten, nur dass die Namen hier um ein Zeichen auseinandergehen statt um ein
+ * Wegsegment. `faq` heisst in beiden Listen gleich und braucht keine Zeile.
+ */
+const ANDERS_BENANNT: Readonly<Record<string, string>> = { airhistory: "air-history" };
 
 describe("es-city-facts: das Tor", () => {
   it("öffnet für Spanisch + Spanien und für nichts anderes", () => {
@@ -312,7 +345,7 @@ describe("es-city-facts: die Tabelle", () => {
       .toEqual([]);
   });
 
-  it("beide eigenen Sätze erscheinen wirklich, über die neunzehn Ansichten verteilt", () => {
+  it("beide eigenen Sätze erscheinen wirklich, über die siebenundzwanzig Ansichten verteilt", () => {
     // Die Alternanz hängt am RANG der Ansicht. Wäre sie kaputt, käme nur eines der beiden Felder
     // je vor — und dann hätte das zweite Feld keinen Zweck, ohne dass ein Test rot würde.
     const schlecht: string[] = [];
@@ -383,14 +416,70 @@ describe("es-city-copy: die Vorlagen", () => {
     return [...p.base, ...(p.viento ?? []), ...(p.mar ?? []), ...(p.calima ?? [])];
   };
 
-  it("deckt die einundzwanzig Ansichten ab, und surf und climaterisk stehen am ENDE", () => {
-    expect(ES_CITY_VIEWS.length).toBe(21);
-    expect(new Set(ES_CITY_VIEWS).size).toBe(21);
+  it("deckt die siebenundzwanzig Ansichten ab, und die neuen stehen am ENDE", () => {
+    expect(ES_CITY_VIEWS.length).toBe(27);
+    expect(new Set(ES_CITY_VIEWS).size).toBe(27);
     // Die REIHENFOLGE ist nicht Kosmetik: `ES_CITY_VIEWS.indexOf(view)` steuert die Alternanz der
     // Klimamechanik und der zwei eigenen Sätze. Neue Ansichten gehören ans Ende, sonst verschieben
     // sich die Indizes aller bisherigen und jeder Ort bekommt auf jeder Seite einen anderen Satz
     // als vorher — eine stille Umwälzung des ganzen Korpus.
-    expect(ES_CITY_VIEWS.slice(-2)).toEqual(["surf", "climaterisk"]);
+    //
+    // Deshalb stehen die vier vom 08.10.2026 HINTER `surf` und `climaterisk` und nicht neben
+    // `climate`, wo sie thematisch hingehörten: der Platz in dieser Liste ist eine
+    // Datenstruktur-Entscheidung und keine Gliederung.
+    expect(ES_CITY_VIEWS.slice(-8)).toEqual([
+      "surf", "climaterisk", "climatefuture", "climatetemp", "climateheat", "climaterain",
+      "faq", "airhistory",
+    ]);
+  });
+
+  it("die vier Klima-Unterseiten sind in render.tsx auch WIRKLICH eingehängt", () => {
+    // DER FALL, DER DAS ERZWUNGEN HAT, liegt in dieser Kampagne: eine Schicht landete im dritten
+    // ARGUMENT des Nachbaraufrufs statt in der `??`-Kette (`city ?? xCityCopy(…)`). Der Ausdruck
+    // verengt auf `City`, `tsc` schweigt, und herauskommt ein Absatz, den nie jemand sieht. Kein
+    // Test dieser Datei hätte das gefunden: sie prüft die Vorlagen und den gerenderten Satz,
+    // nicht die Verdrahtung. Ein gegateter Baustein, der nicht aufgerufen wird, entzieht sich
+    // jeder Sonde.
+    const q = readFileSync(join(__dirname, "..", "..", "components", "seo", "climate", "render.tsx"), "utf8");
+    expect(q).toContain('import { esCityCopy, type EsCityView } from "@/lib/seo/es-city-copy";');
+    // Die Kette, wörtlich: der `??` steht ZWISCHEN zwei vollständigen Aufrufen.
+    expect(q).toContain("esCityCopy(ES_VIEW[seg], lang, city) ?? nlCityCopy(NL_VIEW[seg], lang, city)");
+    // Und alle vier Wegsegmente sind der spanischen Zuordnung zugewiesen, nicht nur eines.
+    const tabelle = /const ES_VIEW: Readonly<Record<SubSeg, EsCityView>> = \{([\s\S]*?)\};/.exec(q);
+    expect(tabelle, "ES_VIEW-Tabelle fehlt in render.tsx").not.toBeNull();
+    for (const [seg, view] of KLIMA_UNTERSEITEN)
+      expect(tabelle![1]).toMatch(new RegExp(`"?${seg}"?:\\s*"${view}"`));
+  });
+
+  it("faq und airhistory sind an ALLEN vier Stellen eingehängt, Körper UND Meta", () => {
+    // Zwei Ansichten, vier Anschlussstellen — und eine Schicht, die nur die Haelfte davon trifft,
+    // sieht aus wie fertige Arbeit. `faq` braucht BEIDES: die Vorlage im Koerper der Seite und die
+    // Zeile in VISTA_ES, ueber die `faqCityMetadata` die Meta-Beschreibung baut. Fehlt die zweite,
+    // steht der spanische Absatz auf der Seite und die Suchergebniszeile bleibt die gemeinsame.
+    const lies = (...teile: string[]) => readFileSync(join(__dirname, ...teile), "utf8");
+
+    const faqView = lies("..", "..", "components", "seo", "FaqCityView.tsx");
+    expect(faqView).toContain('import { esCityCopy } from "@/lib/seo/es-city-copy";');
+    expect(faqView).toContain('esCityCopy("faq", lang, city) ?? elContext');
+    // Und der Absatz wird auch AUSGEGEBEN — die Kette allein ist eine Zuweisung, kein Absatz.
+    expect(faqView).toMatch(/\{esContext \? <p[^>]*>\{esContext\}<\/p> : null\}/);
+
+    const meta = lies("city-vertical-meta.ts");
+    const vistaEs = /const VISTA_ES: Partial<Record<ContextView, EsCityView>> = \{([\s\S]*?)\};/.exec(meta);
+    expect(vistaEs, "VISTA_ES fehlt in city-vertical-meta.ts").not.toBeNull();
+    expect(vistaEs![1]).toMatch(/faq: "faq"/);
+
+    const airView = lies("..", "..", "components", "seo", "AirQualityHistory.tsx");
+    expect(airView).toContain('import { esCityCopy } from "@/lib/seo/es-city-copy";');
+    // Hier KEINE ??-Kette, sondern ViewProse mit einer Liste — das Bauteil verwirft undefined
+    // selbst, und damit kann die Kette gar nicht falsch geklammert werden.
+    expect(airView).toContain('<ViewProse paragraphs={[esCityCopy("airhistory", lang, city), elContext]} />');
+
+    const airPage = lies("..", "..", "app", "(intl)", "[lang]", "air-quality-history", "[...slug]", "page.tsx");
+    expect(airPage).toContain('import { esCityCopy } from "@/lib/seo/es-city-copy";');
+    expect(airPage).toContain(
+      'esCityCopy("airhistory", lang as PageLang, city) ?? elCityCopy("airhistory", lang as PageLang, city)',
+    );
   });
 
   it("jede Vorlage nennt den Ort UND setzt das entorno", () => {
@@ -448,6 +537,68 @@ describe("es-city-copy: die Vorlagen", () => {
         if (m) schlecht.push(`${v}: "${m[0]}" benennt die Tabelle und gibt ihr eine Länge`);
       }
     expect(schlecht).toEqual([]);
+
+    // ── UND AUF DEN VIER KLIMA-UNTERSEITEN GAR KEINE ZIFFER ───────────────────────────────────
+    //
+    // Dort ist die Regel strenger, weil die Seite anders gebaut ist: sie besteht fast nur aus
+    // Zahlen, und jede davon steht in einer Kachel mit ihrer Einheit, ihrem Zeitraum und ihrer
+    // Modellspanne daneben. Eine Ziffer im Absatz stünde über genau diesen Kacheln und würde von
+    // ihnen entweder bestätigt oder widerlegt — und widerlegt wird sie je Ort, weil die Vorlage
+    // 415 Orte bedient und keinen davon kennt. Die Metrik gehört der Seite, der Absatz sagt, wo
+    // der Ort liegt. Wo eine Größe nötig ist, steht sie in Worten („unos diez kilómetros") und
+    // deckt sich mit dem, was der Methodenblock derselben Seite druckt.
+    const mitZiffer: string[] = [];
+    // Und keine der zwölf verspricht eine VORHERSAGE: die Seiten zeigen Projektionen auf die
+    // Jahrhundertmitte. Das Wort steht in `climate-change-locales/es.ts` an den Stellen, wo es
+    // hingehört („no un pronóstico para un año concreto"), und hat im Zusatzabsatz nichts zu tun.
+    const mitVersprechen: string[] = [];
+    for (const [, view] of KLIMA_UNTERSEITEN)
+      for (const t of alleVorlagen(view)) {
+        if (/\d/.test(t)) mitZiffer.push(`${view}: "${/\d[\d.,]*/.exec(t)?.[0]}" in einer Vorlage`);
+        const w = /\b(previsión|pronóstico|previsiones|pronósticos)\b/i.exec(t);
+        if (w) mitVersprechen.push(`${view}: "${w[0]}" verspricht eine Vorhersage`);
+      }
+    expect(mitZiffer).toEqual([]);
+    expect(mitVersprechen).toEqual([]);
+  });
+
+  it("keine VORLAGE nennt die Halbinsel — Ceuta, Melilla und die Kanaren liegen nicht auf ihr", () => {
+    // GEFUNDEN AM 08.10.2026 BEIM LESEN DER ERSTEN FASSUNG, nicht von einem Test: zwei der vier
+    // neuen Klimavorlagen sagten „en toda la península" und setzten den Ort dann hinein — über
+    //
+    //     „… ceuta la recibe en un istmo al pie del monte Hacho, frente al Estrecho."
+    //     „… santa-cruz-de-tenerife, al pie del macizo de Anaga …"
+    //
+    // Ceuta liegt in Afrika, Santa Cruz auf einer atlantischen Insel. Das ist dieselbe Klasse wie
+    // „la provincia de Barcelona" auf der venezolanischen Seite: kein Stilfehler, ein Sachfehler.
+    // Die Tabelle führt 43 Orte, die nicht auf der Halbinsel liegen — 28 kanarische, 13
+    // balearische, Ceuta und Melilla —, und eine Vorlage bedient alle 415.
+    //
+    // In den ortseigenen Feldern der Ficha ist das Wort dagegen ERLAUBT und richtig: dort steht es
+    // kuratiert bei einem Ort, der wirklich dort liegt („uno de los puntos más secos de la
+    // península"), und in einem Fall sogar in der anderen Bedeutung („una península del golfo
+    // Ártabro"). Verboten ist es nur, wo eine Zeile für alle gilt.
+    const schlecht: string[] = [];
+    for (const v of ES_CITY_VIEWS)
+      for (const t of alleVorlagen(v)) {
+        const m = /\b(península|peninsulares?|peninsular)\b/i.exec(t);
+        if (m) schlecht.push(`${v}: "${m[0]}" gilt für alle 415 Orte und für 43 von ihnen nicht`);
+      }
+    expect(schlecht).toEqual([]);
+    // Und die Zahl ist GEZÄHLT, nicht behauptet: eine Zahl, die nur im Kommentar steht, veraltet
+    // mit der nächsten Charge, und dann liest der Nächste eine Begründung, die nicht mehr stimmt.
+    //
+    // MINDESTENS, nicht GENAU — und das ist kein Weichmacher, sondern die Richtung der Ratsche.
+    // An `es-city-facts.ts` arbeitet eine Parallelsitzung, die Gemeinden nachträgt. Landet eine
+    // kanarische oder balearische Zeile, STEIGT diese Zahl, und die Regel gilt dann für noch mehr
+    // Orte — es gibt keinen Befund dahinter. Eine Gleichheitszusage wäre an genau dieser Stelle
+    // rot geworden, ohne dass etwas kaputt wäre, und ein roter Test ohne Befund wartet nur darauf,
+    // dass ihn jemand hochzählt. Fällt die Zahl dagegen unter 43, ist eine Zeile verschwunden,
+    // und DAS gehört angesehen.
+    const NICHT_HALBINSEL = new Set(["Canarias", "Illes Balears", "Ceuta", "Melilla"]);
+    const ausserhalb = SCHLUESSEL.filter((k) => NICHT_HALBINSEL.has(ES_FICHAS[k].ccaa));
+    console.log(`[es-city-copy Halbinsel] ${ausserhalb.length} von ${SCHLUESSEL.length} Orten liegen nicht auf ihr`);
+    expect(ausserhalb.length).toBeGreaterThanOrEqual(43);
   });
 
   it("setzt {entorno} nie an den Satzanfang", () => {
@@ -486,7 +637,7 @@ describe("es-city-copy: die Vorlagen", () => {
 });
 
 describe("es-city-copy: der gerenderte Satz", () => {
-  // Der ganze Korpus, einmal gebaut: 148 Orte x 19 Ansichten.
+  // Der ganze Korpus, einmal gebaut: 415 Orte x 27 Ansichten.
   const KORPUS = SCHLUESSEL.flatMap((k) =>
     ES_CITY_VIEWS.map((v) => {
       const nombre = k.slice(3);
@@ -571,9 +722,14 @@ describe("es-city-copy: der gerenderte Satz", () => {
   };
   const anteil = (a: Set<string>, b: Set<string>) => {
     if (!a.size || !b.size) return 0;
+    // Über die KLEINERE Menge laufen und in der größeren nachschlagen. Der Schnitt ist
+    // symmetrisch, der Zähler also identisch — nur die Zahl der Nachschläge sinkt. Bei zwei
+    // Millionen Paaren ist das kein Mikrotuning, sondern der Unterschied zwischen einem Test,
+    // der durchläuft, und einem, der in die Zeitgrenze fällt.
+    const [klein, gross] = a.size <= b.size ? [a, b] : [b, a];
     let gemein = 0;
-    for (const s of a) if (b.has(s)) gemein++;
-    return gemein / Math.min(a.size, b.size);
+    for (const s of klein) if (gross.has(s)) gemein++;
+    return gemein / klein.size;
   };
 
   it("jeder Absatz trägt genug ORTSEIGENEN Text — die Schranke gegen die Dublette", () => {
@@ -628,7 +784,20 @@ describe("es-city-copy: der gerenderte Satz", () => {
     // Verwechslung in der anderen Richtung. Die Behauptung gilt also weiter fuer ALLE Ansichten —
     // nur gemeldet wird getrennt, damit die Zahl, die in einem Commit zitiert wird, auch die ist,
     // von der dort die Rede ist.
-    const istRuhestand = (id: string) => RETIRED_VIEWS.has(id.slice(id.lastIndexOf("/") + 1));
+    //
+    // ZWEI QUELLEN, EINE FRAGE. `RETIRED_VIEWS` kennt die neun eigenen Wegsegmente; die vier
+    // Klima-Unterseiten stehen dort NICHT und können es nicht, weil sie kein eigenes erstes
+    // Segment haben (sie hängen unter /climate, und `isRetiredPath` sieht nur das erste). Ihr
+    // Ruhestand steht in RETIRED_CLIMATE_SUBPAGES. Würde hier nur die erste Liste gefragt, wären
+    // die vier als „indexierbar" gemeldet — eine Zahl am falschen Gegenstand, und ausgerechnet
+    // die, die in einem Commit zitiert wird.
+    const RUHESTAND_ANSICHTEN = new Set([
+      ...RETIRED_VIEWS,
+      ...KLIMA_UNTERSEITEN.filter(([seg]) => RETIRED_CLIMATE_SUBPAGES.has(seg)).map(([, view]) => view),
+      // Und die, die in RETIRED_VIEWS unter anderem Namen stehen (siehe ANDERS_BENANNT oben).
+      ...Object.entries(ANDERS_BENANNT).filter(([, seg]) => RETIRED_VIEWS.has(seg)).map(([view]) => view),
+    ]);
+    const istRuhestand = (id: string) => RUHESTAND_ANSICHTEN.has(id.slice(id.lastIndexOf("/") + 1));
     const melde = (etikett: string, w: typeof anteile) => {
       if (!w.length) return;
       console.log(
@@ -658,30 +827,55 @@ describe("es-city-copy: der gerenderte Satz", () => {
     // Median gehört bei 0 zu bleiben, und das Maximum ist der Griff, an dem man zieht, wenn eine
     // neue Charge Orte denselben Klimatyp verdoppelt.
     const SCHWELLE = 0.33;
-    const alle: Array<{ paar: string; anteil: number }> = [];
+    // ── WARUM HIER KEIN ARRAY VON PAAR-OBJEKTEN MEHR STEHT ──────────────────────────────────
+    //
+    // Die erste Fassung legte für JEDES Paar ein Objekt mit einer fertig zusammengesetzten
+    // Beschriftung an. Bei 415 Schlüsseln waren das 2,1 Millionen Objekte und ebenso viele
+    // Zeichenketten; mit der Charge auf 446 Schlüssel lief der Test in die 20-Sekunden-Grenze
+    // von vitest und wurde ROT — nicht, weil eine Zahl gewandert war, sondern weil die Zahl der
+    // Paare quadratisch mit dem Korpus wächst und die Beschriftung von 2,4 Millionen Paaren
+    // bezahlt wurde, um am Ende EINE davon auszugeben.
+    //
+    // Gemessen wird genau dasselbe: dieselbe Schindelmenge, dieselbe Paarmenge, dieselbe
+    // Quote. Nur werden der Reihe nach das Maximum, die Zähler und die rohen Werte für den
+    // Median mitgeführt, statt alles zu materialisieren und zu sortieren. Die Beschriftung
+    // entsteht für die Spitze und für die (leere) Liste über 90 Prozent, also dort, wo sie
+    // gelesen wird. Keine Schwelle ist angefasst, keine Zusicherung abgeschwächt.
+    const werteSeitenweise: number[] = [];
+    let spitze = { paar: "", anteil: -1 };
+    let ueberSchwelle = 0;
+    const fastGleich: string[] = [];
     for (const v of ES_CITY_VIEWS) {
-      const zeilen = GEFUELLT.filter((z) => z.v === v);
-      const mengen = zeilen.map((z) => ({ k: z.k, m: schindeln(z.s) }));
+      const mengen = GEFUELLT.filter((z) => z.v === v).map((z) => ({ k: z.k, m: schindeln(z.s) }));
       for (let i = 0; i < mengen.length; i++)
-        for (let j = i + 1; j < mengen.length; j++)
-          alle.push({ paar: `${v}: ${mengen[i].k} ~ ${mengen[j].k}`, anteil: anteil(mengen[i].m, mengen[j].m) });
+        for (let j = i + 1; j < mengen.length; j++) {
+          const a = anteil(mengen[i].m, mengen[j].m);
+          werteSeitenweise.push(a);
+          if (a > spitze.anteil) spitze = { paar: `${v}: ${mengen[i].k} ~ ${mengen[j].k}`, anteil: a };
+          if (a >= SCHWELLE) ueberSchwelle++;
+          if (a > 0.9) fastGleich.push(`${v}: ${mengen[i].k} ~ ${mengen[j].k}`);
+        }
     }
-    alle.sort((x, y) => y.anteil - x.anteil);
-    const median = alle[Math.floor(alle.length / 2)].anteil;
-    const spitze = alle[0];
+    werteSeitenweise.sort((x, y) => x - y);
+    const median = werteSeitenweise[Math.floor(werteSeitenweise.length / 2)];
     console.log(
-      `[es-city-copy seitenweise] Paare ${alle.length} | Spitze ${(spitze.anteil * 100).toFixed(1)} % (${spitze.paar}) | ` +
+      `[es-city-copy seitenweise] Paare ${werteSeitenweise.length} | Spitze ${(spitze.anteil * 100).toFixed(1)} % (${spitze.paar}) | ` +
         `Median ${(median * 100).toFixed(1)} % | Schwelle ${SCHWELLE * 100} % | ` +
         `Abstand ${((SCHWELLE - spitze.anteil) * 100).toFixed(1)} Punkte`,
     );
-    const ueber = alle.filter((a) => a.anteil >= SCHWELLE);
-    console.log(`[es-city-copy seitenweise] über ${SCHWELLE * 100} %: ${ueber.length} von ${alle.length}`);
+    console.log(`[es-city-copy seitenweise] über ${SCHWELLE * 100} %: ${ueberSchwelle} von ${werteSeitenweise.length}`);
     // Der Median MUSS bei null bleiben: ein Paar, das gar nichts teilt, ist der Normalfall, und
     // wenn er es nicht mehr ist, schöpfen zu viele Orte aus demselben Vorlagentopf.
     expect(median).toBeLessThan(0.05);
     // Und zwei Absätze dürfen nie fast gleich sein, auch wenn der Rahmen geteilt ist.
-    expect(alle.filter((a) => a.anteil > 0.9).map((a) => a.paar)).toEqual([]);
-  });
+    expect(fastGleich).toEqual([]);
+    // ZEITGRENZE, UND SIE IST EIN MESSWERT, KEINE BEQUEMLICHKEIT: die Zahl der Paare wächst
+    // QUADRATISCH mit dem Korpus. Bei 415 Schlüsseln waren es 2,1 Millionen und der Test lief in
+    // 32 s in die vitest-Vorgabe von 20 s; bei 446 sind es 2,39 Millionen. Gemessen wird
+    // unverändert jedes Paar — die Grenze steht hier, damit das Rot etwas über den KORPUS sagt
+    // und nicht über die Uhr. Wenn sie wieder reißt, ist der Hebel nicht die Grenze, sondern die
+    // Darstellung der Schindelmengen (Ganzzahlen statt Zeichenketten), und die ändert Zahlen.
+  }, 180_000);
 
   it("meldet zusätzlich, wie stark zwei Orte denselben Vorlagentopf teilen", () => {
     // Keine Schwelle, nur eine Zahl — aber eine, die nicht verschwinden darf: steigt sie, ist der
@@ -703,7 +897,10 @@ describe("es-city-copy: der gerenderte Satz", () => {
         `Median ${(werte[Math.floor(werte.length / 2)] * 100).toFixed(1)} %`,
     );
     expect(werte.length).toBe((SCHLUESSEL.length * (SCHLUESSEL.length - 1)) / 2);
-  });
+    // Dieselbe quadratische Rechnung wie im Test darüber, nur auf dem GESAMTTEXT je Ort: die
+    // Schindelmengen sind hier fünfundzwanzigmal größer, und darum reicht die Vorgabe schon bei
+    // weniger Paaren nicht. Siehe die Begründung oben.
+  }, 180_000);
 });
 
 describe("es-city-copy: die Titel", () => {

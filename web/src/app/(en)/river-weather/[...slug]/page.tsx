@@ -16,6 +16,7 @@ import { ogCityImage } from "@/lib/seo/og-url";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
 import { capitalViewTitle } from "@/lib/seo/capital-city-copy";
+import { auViewTitle } from "@/lib/seo/au-city-copy";
 import { RiverFlood } from "@/components/seo/RiverFlood";
 
 // Same GloFAS source as /flood-risk (one shared per-request fetch), framed around everyday flow.
@@ -45,7 +46,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // See lib/seo/capital-city-copy (capitalViewTitle). Undefined everywhere else.
   const title = riverCity
     ? ps("en", "river.metaTitleRiver", { river: city.name })
-    : (capitalViewTitle("river", cityLabelWithRegion(city.name, city, "en"), "en", city)
+    : (auViewTitle("river", cityLabelWithRegion(city.name, city, "en"), "en", city)
+      ?? capitalViewTitle("river", cityLabelWithRegion(city.name, city, "en"), "en", city)
       ?? ps("en", "river.metaTitle", { city: cityLabelWithRegion(city.name, city, "en") }));
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.

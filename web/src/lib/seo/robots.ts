@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { indexDecision } from "./index-value-score";
-import { langMatchesCountry } from "./lang-country";
+import { langIsAdministrative, langMatchesCountry } from "./lang-country";
 import { PRIMARY_CITY_MIN_POP, isAdminSeat } from "./place-format";
 import { RETIRED_ROBOTS, isRetiredView } from "./retired-views";
 
@@ -329,6 +329,30 @@ export function cityDataRobots(
 export const LOCALIZED_SECONDARY_MIN_POP = 500_000;
 
 /**
+ * Die Schranke der MITTLEREN Stufe: die Sprache ist am Ort Verwaltungs- und Verkehrssprache,
+ * aber nicht die erste Sprache (`langIsAdministrative`, lang-country.ts). Heute ist das
+ * ausschliesslich Franzoesisch in Marokko, Algerien und Tunesien.
+ *
+ * WARUM NICHT 50.000 WIE BEI DER SPRACHE VOR ORT. Weil Arabisch dort die erste Sprache bleibt
+ * und die Abstufung das abbilden soll — und weil der Zuwachs sonst in einem Schritt kaeme: 226
+ * Orte ueber 50.000 mal neunzehn Nebenansichten sind rund 4.300 neue indexierbare URLs, in
+ * einer Lage, in der am 02.10.2026 bereits 78.780 entdeckte URLs auf ihren ersten Crawl
+ * warteten. Bei 100.000 sind es 93 Orte und rund 1.800 Seiten — dieselbe Regel, nur enger,
+ * exakt die Stellschraube, die der Kommentar an `cityDataRobotsLang` dafuer vorsieht.
+ *
+ * WARUM NICHT 500.000, ALSO GAR NICHTS. Weil die Schranke dort genau zwoelf Orte des gesamten
+ * frankophonen Maghreb stehen laesst — in Marokko neun, in Algerien zwei, in Tunesien einen —
+ * und alles darunter abschaltet: Constantine (448.028) liegt auf `noindex, follow`, ebenso
+ * Sfax, Sousse, Annaba, Blida, Tétouan, Kénitra und jeder Tourismusort des Landes. Gemessen am
+ * 08.10.2026 an der Produktion: `/fr/air-quality/morocco/agadir` (698.310) traegt kein
+ * Robots-Meta, `/fr/air-quality/algeria/constantine` traegt `noindex, follow`.
+ *
+ * STELLSCHRAUBE: auf 50.000 senken, sobald das Crawl-Budget es traegt — die Regel bleibt dann
+ * dieselbe, sie reicht nur weiter. Nicht dadurch loesen, dass man die Stufe wieder entfernt.
+ */
+export const ADMIN_LANG_SECONDARY_MIN_POP = 100_000;
+
+/**
  * Language-aware secondary-vertical robots. English is unchanged (the 50k gate, incl.
  * the admin-seat exemption). A LOCALIZED twin must clear LOCALIZED_SECONDARY_MIN_POP
  * on a pure population basis — deliberately WITHOUT the admin-seat exemption, because
@@ -373,6 +397,13 @@ export function cityDataRobotsLang(
 ): Metadata["robots"] {
   if (lang === "en") return cityDataRobots(city, hasData);
   if (langMatchesCountry(lang, city.countryCode)) return cityDataRobots(city, hasData);
+  // Die mittlere Stufe: Verwaltungs- und Verkehrssprache am Ort, aber nicht die erste Sprache.
+  // Eigene Schranke, aus demselben Grund ohne Verwaltungssitz-Ausnahme wie die 500k-Schranke:
+  // der Rueckstand „Crawled – currently not indexed" wird von winzigen Kreisstaedten getragen,
+  // und eine Stufe, die sie wieder hereinliesse, haette ihren Zweck verfehlt.
+  if (langIsAdministrative(lang, city.countryCode)) {
+    return cityDataRobots(city, hasData, ADMIN_LANG_SECONDARY_MIN_POP);
+  }
   const ok =
     !city.shadowed && Number.isFinite(city.pop) && city.pop >= LOCALIZED_SECONDARY_MIN_POP && hasData;
   return ok ? undefined : { index: false, follow: true };

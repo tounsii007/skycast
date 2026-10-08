@@ -15,6 +15,7 @@ import { ogCityImage } from "@/lib/seo/og-url";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
 import { capitalViewTitle } from "@/lib/seo/capital-city-copy";
+import { auViewTitle } from "@/lib/seo/au-city-copy";
 import { HeatStress } from "@/components/seo/HeatStress";
 
 export const revalidate = 1800;
@@ -40,7 +41,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // continuation — while the head term "heat stress" drew 3 of 12 and drifted to heat stroke
   // and occupational safety, which is the wrong audience.
   // See lib/seo/capital-city-copy (capitalViewTitle). Undefined everywhere else.
-  const title = capitalViewTitle("heat", cityTitle, "en", city) ?? ps("en", "heatstress.metaTitle", { city: cityTitle });
+  const title = auViewTitle("heat", cityTitle, "en", city)
+    ?? capitalViewTitle("heat", cityTitle, "en", city) ?? ps("en", "heatstress.metaTitle", { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.
   const description = cityVerticalDescription("heat", "en", city, ps("en", "heatstress.metaDesc", { city: city.name, country }));

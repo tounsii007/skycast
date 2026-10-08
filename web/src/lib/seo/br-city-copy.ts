@@ -52,7 +52,7 @@ import { comArtigo, comPrep, ehPlural } from "./pt-city-facts";
 export type BrCityView =
   | "weather" | "nowcast" | "pollen" | "air" | "uv" | "climate" | "history" | "longrange"
   | "besttime" | "heat" | "fire" | "mountain" | "solar" | "wind" | "farming" | "soaring"
-  | "confidence" | "flood" | "outdoor";
+  | "confidence" | "flood" | "outdoor" | "surf";
 
 interface Gabaritos {
   base: readonly [string, string, string];
@@ -226,6 +226,44 @@ const GABARITOS: Record<BrCityView, Gabaritos> = {
       "Quem sai de casa {emCity} ({uf}), {enq}, planeja melhor pela hora em que entra o fenômeno que a região nomeia — {fenomeno} — do que pela máxima do dia. {oCity} {posicao}, num {clima}, onde {mecanica}.",
     ],
   },
+  // ── O MAR ─────────────────────────────────────────────────────────────────────────────────
+  //
+  // MEDIDO a 08.10.2026, Google Trends Brasil, média de doze meses. Dois grupos, porque um termo
+  // de cabeça achata toda a cauda (com «praia» no grupo, TODO o resto arredonda para 0,0 — e
+  // concluir dali que a cauda não existe seria o erro):
+  //
+  //     maré                            51,4        tábua de maré                   36,6
+  //     swell                            2,8        tempo na praia                  35,2
+  //     previsão de ondas                1,0        mar hoje                        32,3
+  //     previsão das ondas               0,3        maré hoje                       25,2
+  //     altura das ondas                 0,2        temperatura da água do mar       0,6
+  //
+  // e noutro grupo: surf 2,0 · ondas 1,7 · marés 0,0.
+  //
+  // DUAS COISAS QUE INVERTEM PORTUGAL. Primeira: aqui é a MARÉ que lidera, não as ondas — e no
+  // SINGULAR, porque «marés» no plural vale ZERO (em Portugal ganha o plural). Segunda: as ondas
+  // são termo fraco, enquanto do lado português são o primeiro. Mesma língua, mercados opostos,
+  // exactamente como «meteorologia» a cair de 36,7 para 0,1.
+  //
+  // A SERP concorda com a maré e discorda das fórmulas: as perguntas que o próprio Google abre
+  // em «tempo na praia de copacabana» são «Como está o mar ... neste momento?» e «Qual a
+  // temperatura do mar ... hoje?», e as pesquisas relacionadas de «surf florianópolis ondas»
+  // trazem «previsão do mar», «ondas floripa», «surf florianopolis hoje». Os títulos dos
+  // concorrentes escrevem «Previsão de Ondas e Vento» (Surfguru) e «Surfe em Florianópolis,
+  // Santa Catarina» (waves.com.br) — note-se o SURFE com e final, que é a forma brasileira.
+  //
+  // Só para municípios À BEIRA-MAR: `brGabarito` devolve null sem `agua: "mar"`. Das 1.596
+  // fichas, 134 são de beira-mar e 50 têm mesmo estado do mar.
+  surf: {
+    base: [
+      "A maré manda na praia {emCity} ({uf}), {enq}: a água sobe e desce duas vezes por dia, e num areal raso isso move a linha da água dezenas de metros de uma hora para a outra. Por trás está um {clima}, em que {mecanica}.",
+      "Como está o mar {emCity} ({uf}), {enq}, depende de duas coisas diferentes: a ondulação, que nasce longe e chega com bom tempo por cima, e o vento local, que de terra alisa a onda e do mar a desarruma. O regime é um {clima}, onde {mecanica}.",
+      "Para o banho e para o surfe {emCity} ({uf}), {enq}, o que separa um dia bom de um dia revolto não é a temperatura do ar: é a combinação de maré, ondulação e vento. {oCity} {posicao}, sob um {clima}, em que {mecanica}.",
+    ],
+    fenomeno: [
+      "{oCity} ({uf}) tem no calendário do mar um nome próprio — {fenomeno} — e nesses dias muda o vento antes de mudar a onda, {enq}. O fundo é um {clima}, onde {mecanica}.",
+    ],
+  },
 };
 
 /** O parágrafo brasileiro de uma cidade brasileira para uma vista, ou undefined. */
@@ -257,6 +295,9 @@ export function brGabarito(
 ): string | null {
   const pool = GABARITOS[view];
   if (!pool) return null;
+  // A vista do mar so existe a beira-mar. Um paragrafo sobre mare debaixo de um municipio do
+  // cerrado seria falso, e a propria pagina se recusa quando nao ha estado do mar.
+  if (view === "surf" && f.agua !== "mar") return null;
   const pos = posicaoDe(f);
   const eDe = estadoDe(f.estado);
   const usavel = (t: string) =>

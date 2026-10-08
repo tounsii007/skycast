@@ -201,7 +201,7 @@ describe("br-city-copy: die Sprachregeln", () => {
 
   it("liest ueberhaupt Gabarits", () => {
     expect(TODOS.length).toBeGreaterThan(50);
-    expect(BR_CITY_VIEWS.length).toBe(19);
+    expect(BR_CITY_VIEWS.length).toBe(20);
   });
 
   it("traegt {enq} und die Sigla in JEDEM Gabarit", () => {
@@ -261,7 +261,13 @@ describe("br-city-copy: der gerenderte Satz", () => {
   }
 
   it("rendert jede Ansicht fuer jeden Ort", () => {
-    expect(SAIDA.length).toBe(CHAVES.length * BR_CITY_VIEWS.length);
+    // A vista do mar e a UNICA que nao sai em todo o lado: existe so a beira-mar. Por isso a
+    // conta leva uma parcela propria — uma soma redonda esconderia o portao em vez de o provar.
+    const costeiras = CHAVES.filter((c) => BR_CIDADES[c].agua === "mar");
+    expect(costeiras.length, "fichas de beira-mar").toBe(134);
+    expect(SAIDA.filter(([, v]) => v === "surf").length, "a vista do mar saiu fora da costa")
+      .toBe(costeiras.length);
+    expect(SAIDA.length).toBe(CHAVES.length * (BR_CITY_VIEWS.length - 1) + costeiras.length);
   });
 
   it("laesst keine Fuge stehen und bleibt ein Absatz", () => {

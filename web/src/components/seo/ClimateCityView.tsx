@@ -40,6 +40,7 @@ import { labelSep } from "@/lib/i18n-punctuation";
 import { deCityCopy, deVerticalLead, deViewTitle } from "@/lib/seo/de-city-copy";
 import { chCityCopy, chViewTitle } from "@/lib/seo/ch-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
+import { maghrebCityCopy } from "@/lib/seo/maghreb-city-copy";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
 import { jaCityCopy } from "@/lib/seo/ja-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
@@ -49,7 +50,9 @@ import { itCityCopy, itViewTitle } from "@/lib/seo/it-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { elCityCopy } from "@/lib/seo/el-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
+import { gbCityCopy } from "@/lib/seo/gb-city-copy";
 import { capitalCityCopy, capitalViewTitle } from "@/lib/seo/capital-city-copy";
+import { auCityCopy, auViewTitle } from "@/lib/seo/au-city-copy";
 
 const round = (n: number) => Math.round(n);
 const monthsShort = (bcp: string) => Array.from({ length: 12 }, (_, m) => monthName(bcp, m, "short"));
@@ -107,6 +110,7 @@ export async function climateCityMetadata(slug: string, lang: PageLang): Promise
   // Vedi lib/seo/it-city-copy (VISTA_TITOLI.climate).
   const title = chViewTitle("climate", cityLoc, lang, r.city)
     ?? deViewTitle("climate", cityLoc, lang, r.city)
+    ?? auViewTitle("climate", cityLoc, lang, r.city)
     ?? capitalViewTitle("climate", cityLoc, lang, r.city)
     ?? itViewTitle("climate", cityLoc, lang, r.city)
     ?? p("climate.city.metaTitle", { city: cityLoc });
@@ -267,16 +271,36 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
   // this page (lib/seo/us-city-copy). Undefined everywhere else, and the
   // caller drops that, so at worst a paragraph is missing.
   const usContext = usCityCopy("climate", lang, city);
+  // English paragraph for UK places on the English version of this page only
+  // (lib/seo/gb-city-copy). It speaks this view's own MEASURED BRITISH product word, which is
+  // not always the American one — "rain radar" rather than "radar", birch and grass rather
+  // than ragweed, fourteen days rather than ten — and it names the county and the nation, which
+  // every competitor title carries and ours carried nowhere. Undefined everywhere else,
+  // including London, which capital-city-copy already owns, and the caller drops that.
+  const gbContext = gbCityCopy("climate", lang, city);
   // English paragraph for the world's capitals and the curated world cities, on the English
   // version of this page only (lib/seo/capital-city-copy). It speaks this view's own measured
   // English product word and names the country, which Trends ranks as a primary query modifier
   // ("portugal lisbon weather" at 100). Undefined everywhere else — including US places, which
   // us-city-copy above already owns — and ViewProse drops that.
   const capContext = capitalCityCopy("climate", lang, city);
+  // And the same for Australian places on the English version of this page
+  // (lib/seo/au-city-copy). It speaks this view's own MEASURED AUSTRALIAN product word —
+  // "bushfire" rather than "wildfire", "flood map", "rain radar" and its loop, "UV rating",
+  // "rainfall totals" — and names the state, which every national competitor's title carries
+  // and ours carried nowhere. Undefined everywhere else, including the capitals layer's own
+  // places, which now refuses Australia; ViewProse drops undefined.
+  const auContext = auCityCopy("climate", lang, city);
   // Paragraphe français, uniquement pour les communes françaises sur la version
   // française de cette page (lib/seo/fr-city-copy). undefined partout ailleurs, et
   // l'appelant l'écarte, donc au pire il manque un paragraphe.
   const frContext = frCityCopy("climate", lang, city);
+  // Et le paragraphe français des villes du Maghreb, même porte et même raison : langue `fr`
+  // ET Maroc, Algérie ou Tunisie. Il nomme la région, la wilaya ou le gouvernorat — l'entité
+  // par laquelle ce marché trie ses lieux — et le mot propre à cette vue. Voir
+  // lib/seo/maghreb-city-copy. Les deux portes françaises sont disjointes par construction :
+  // fr-city-copy exige un territoire français, celle-ci les exclut.
+  const maghrebContext = maghrebCityCopy("climate", lang, city);
   const ptContext = ptCityCopy("climate", lang, city);
   const brContext = brCityCopy("climate", lang, city);
   const lusoContext = lusoCityCopy("climate", lang, city);
@@ -520,7 +544,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
       />
       <AdInArticle />
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[cityStory, deContext, chContext, usContext, frContext, ptContext, capContext, nlContext, itContext, esContext, jaContext, elContext]} />
+      <ViewProse paragraphs={[cityStory, deContext, chContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, auContext, nlContext, itContext, esContext, jaContext, elContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

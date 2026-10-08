@@ -423,6 +423,16 @@ function lookup(lang: string, place: CapitalCityPlace): CapitalCityFacts | undef
   if (!cc) return undefined;
   // us-city-copy owns American places, Washington included. Two layers would print twice.
   if (cc === "US") return undefined;
+  // And au-city-copy owns Australian places, Canberra included, since 08.10.2026. Same reason as
+  // the United States, and the same consequence if it were missing: this table used to carry
+  // au/sydney and au/canberra in its curated tier, and both rows MOVED to au-city-facts rather
+  // than being left here behind a gate that no longer reads them. The Australian measurement is
+  // not this one — "forecast" leads 137 of 162 Australian autocomplete lists where "by month"
+  // leads 91 of 221 capital lists, the horizon words are 14 and 7 rather than 14 and 30, the
+  // state rather than the country is the modifier every competing title carries, and the fire
+  // page is called bushfire there. A title built on this corpus's head term would be the wrong
+  // title for Melbourne. capital-city-copy.guard.test.ts asserts no AU row is left in the table.
+  if (cc === "AU") return undefined;
   if (place.shadowed) return undefined;
   for (const key of capitalKeys(place)) {
     const f = capitalCityFacts(key);

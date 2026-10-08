@@ -13,6 +13,7 @@ import { describe, it, expect } from "vitest";
 import { deCityCopy, deCityProfile, deCityTitle, deVariantTitle, deVerticalLead, deViewTitle, DE_CITY_VIEWS, DE_VARIANTEN, DE_CITY_VORLAGEN, type DeCityView } from "./de-city-copy";
 import { clampTitle, titleWidth, TITLE_BUDGET, TITLE_SUFFIX_WIDTH } from "./title-clamp";
 import { DE_STADT_FAKTEN, DE_BUNDESLAENDER, deStadtFakten } from "./de-city-facts";
+import { DE_ORTSLAGEN } from "./de-city-districts";
 import { CITY_DESC_OVERRIDE_KEYS, cityDescOverride } from "./city-desc-overrides";
 import { composeMetaDesc } from "./meta-description";
 import { seoDict } from "./i18n-seo";
@@ -620,6 +621,32 @@ describe("Titel der deutschen Nebenansichten", () => {
     // „AQI" und „PM2,5" gehören NICHT in den deutschen Titel: `aqi` führt im deutschen Markt auf
     // eine Hotelmarke. Gemessen am 06.10.2026, und hier festgehalten, damit es nicht zurückkommt.
     expect(deViewTitle("air", "Berlin", "de", { countryCode: "DE" })).not.toContain("AQI");
+
+    // ── 08.10.2026: solar bekommt „Solarwetter", und ZWEI Begriffe bleiben draußen ──────────
+    const solar = deViewTitle("solar", "Berlin", "de", { countryCode: "DE" })!;
+    expect(solar).toContain("Solarwetter");
+    expect(solar).toContain("PV-Ertrag");
+    // „Sonnenstunden" ist nach Trends das stärkste der Solarwörter (Mittel 28,7 gegen 11,1 für
+    // „pv ertrag") und gehört trotzdem NICHT hierher: die Trefferliste zu
+    // `sonnenstunden <stadt>` besteht aus Klima-Seiten (klimatabelle.de, climate-data.org,
+    // klima.org, wetter24 „Klima Dortmund"). Das ist klimatologische Absicht, nicht
+    // Solarprognose. Wer es hier einsetzt, holt die falsche Absicht ab.
+    expect(solar, "Sonnenstunden ist Klima-Absicht und gehoert an die Klimatabelle")
+      .not.toContain("Sonnenstunden");
+
+    // ── Und flood bleibt ABSICHTLICH ohne deutschen Titel ───────────────────────────────────
+    // Gemessen hat diese Ansicht die stärkste Ortsnachfrage von allen verbliebenen:
+    // `pegel köln` → aktuell · rhein · 14 tage · elwis · vorhersage · prognose,
+    // `pegel koblenz` → 14 tage · prognose, `pegel passau` → donau · inn · prognose.
+    // Das ist Vorhersage-Absicht, nicht Behörden-Absicht — und genau was diese Seite tut.
+    //
+    // Sie zeigt aber KEINEN Pegel. `flood.faqA2` sagt es selbst: „Diese Seite zeigt den
+    // simulierten Flussabfluss aus dem GloFAS-Hydrologiemodell" und ersetzt keine amtlichen
+    // Warnungen. Ein Titel mit „Pegel" wäre ein Versprechen in Zentimetern, das die Seite in
+    // Kubikmetern pro Sekunde beantwortet. Das Wort kommt erst mit den Daten (PEGELONLINE),
+    // nicht vorher. Und `hochwasser <stadt> heute` ist ohnehin eine Behörden-Trefferliste
+    // (dortmund.de, hochwasserzentralen.de, DWD-Warnkarte, flussgebiete.nrw.de).
+    expect(deViewTitle("flood", "Köln", "de", { countryCode: "DE" })).toBeUndefined();
     // `longrange` und `history` bleiben ABSICHTLICH ohne deutschen Titel: beide Familien stehen
     // in RETIRED_VIEWS, sind also noindex und aus der Sitemap. Die Nachfrage ist da - „30 Tage"
     // in 153 von 200 Staedten, „wetterrückblick <stadt>" mit Jahres- und Stadtteilzusaetzen -,
@@ -924,5 +951,125 @@ describe("deutsche Ortsfakten", () => {
     expect(deStadtFakten("berlin")?.land).toBe("Berlin");
     expect(deStadtFakten(undefined)).toBeUndefined();
     expect(deStadtFakten("")).toBeUndefined();
+  });
+});
+
+describe("Lagesatz für deutsche Orte ohne Fakteneintrag", () => {
+  const ORTE = Object.keys(DE_ORTSLAGEN);
+  const name = (slug: string) =>
+    slug.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+  const satz = (slug: string) =>
+    deCityProfile("de", { countryCode: "DE", slug, name: name(slug) })!;
+
+  it("hat Einträge, und zwar eine dreistellige Zahl", () => {
+    // Eine Sonde, die nichts liest, ist grün und wertlos. 132 bei der Einführung.
+    expect(ORTE.length).toBeGreaterThan(100);
+  });
+
+  it("liefert nichts in einer anderen Sprache und nichts außerhalb Deutschlands", () => {
+    for (const lang of ["en", ...TRANSLATION_LANGS].filter((l) => l !== "de")) {
+      expect(deCityProfile(lang, { countryCode: "DE", slug: ORTE[0], name: "Altona" }), lang).toBeUndefined();
+    }
+    for (const cc of ["AT", "CH", "NL", ""]) {
+      expect(deCityProfile("de", { countryCode: cc, slug: ORTE[0], name: "Altona" }), cc).toBeUndefined();
+    }
+  });
+
+  it("überschneidet sich NICHT mit den Ortsfakten", () => {
+    // Ein Slug in beiden Tabellen wäre ein toter Eintrag: deCityProfile nimmt die Fakten und
+    // kommt an der Lage nie vorbei. Das fällt ohne Prüfung nicht auf.
+    const doppelt = ORTE.filter((s) => deStadtFakten(s) !== undefined);
+    expect(doppelt.join(", "), `${doppelt.length} Slugs stehen in beiden Tabellen`).toBe("");
+  });
+
+  it("nennt als Bezugsort nur Orte, die selbst einen Fakteneintrag haben", () => {
+    // Der Satz schickt den Leser zu diesem Ort. Hat der kein Porträt, führt der Verweis auf
+    // eine Seite, die selbst nur die Vorlage trägt.
+    const NAMEN = new Map(
+      OUTLOOK_CITIES.filter((c) => c.countryCode.toUpperCase() === "DE").map((c) => [c.name, slugify(c.name)]),
+    );
+    const ohne: string[] = [];
+    for (const s of ORTE) {
+      const ort = DE_ORTSLAGEN[s].ort;
+      const ortSlug = NAMEN.get(ort);
+      if (!ortSlug || !deStadtFakten(ortSlug)) ohne.push(`${s} -> ${ort}`);
+    }
+    expect(ohne.slice(0, 10).join("\n"), `${ohne.length} Bezugsorte ohne Fakteneintrag`).toBe("");
+  });
+
+  it("bleibt innerhalb der gemessenen Reichweite", () => {
+    // Über 15 km ist der Ort kein brauchbarer Anker mehr, und darunter ist die Himmelsrichtung
+    // bei weniger als 2 km Rauschen – darum fängt der Satz dort anders an.
+    for (const s of ORTE) {
+      const l = DE_ORTSLAGEN[s];
+      expect(l.km, `${s}: ${l.km} km`).toBeGreaterThan(0);
+      expect(l.km, `${s}: ${l.km} km`).toBeLessThanOrEqual(15);
+      if (l.km < 2) expect(satz(s), s).toContain("mitten in");
+      // ASCII-blind war die erste Fassung: sie prüfte „ost" und „sued", die Richtung heißt
+      // aber „östlich" und „südlich". Hier stehen die acht Adjektive ausgeschrieben.
+      else expect(satz(s), s).toMatch(
+        /liegt rund \d+ km (nördlich|nordöstlich|östlich|südöstlich|südlich|südwestlich|westlich|nordwestlich) von /,
+      );
+    }
+  });
+
+  it("behauptet Position und NICHT Zugehörigkeit", () => {
+    // Langendreer liegt 2,8 km von Witten und gehört zu Bochum. Die Seiten weisen keinen Träger
+    // aus, also darf der Satz keinen nennen. „liegt rund 3 km nordwestlich von Witten" stimmt in
+    // beiden Fällen, „ist ein Stadtteil von Witten" nicht.
+    const VERBOTEN = [/Stadtteil von/i, /Ortsteil von/i, /gehört zu/i, /Bezirk von/i, /Teil von/i];
+    const schlecht: string[] = [];
+    for (const s of ORTE) {
+      for (const v of VERBOTEN) if (v.test(satz(s))) schlecht.push(`${s}: ${satz(s)}`);
+    }
+    expect(schlecht.slice(0, 5).join("\n"), `${schlecht.length} Sätze behaupten Zugehörigkeit`).toBe("");
+  });
+
+  it("nennt den Ort selbst und den Bezugsort, und endet mit einem Punkt", () => {
+    for (const s of ORTE) {
+      const t = satz(s);
+      expect(t.endsWith("."), `${s}: „${t}"`).toBe(true);
+      // Gegen den LOKALISIERTEN Namen: in der Tabelle steht „Munich", im Satz „München".
+      expect(t, s).toContain(localizedCity(DE_ORTSLAGEN[s].ort, "de", "DE"));
+      // Der eigene Name steht am ANFANG – das ist die Stelle, die das Snippet behält. Geprüft
+      // wird der Satzbeginn und nicht die Position des Bezugsorts: bei „Bonn-Hardtberg … von
+      // Bonn" steht der Bezugsort auch an Stelle 0, und die erste Fassung dieses Tests fiel
+      // genau darüber.
+      expect(t.startsWith(`${name(s)} liegt`), `${s}: beginnt nicht mit dem eigenen Namen – „${t}"`).toBe(true);
+    }
+  });
+
+  it("taugt als Snippet-Lead: lang genug für composeMetaDesc, und 132 verschiedene Sätze", () => {
+    const alle = new Set<string>();
+    for (const s of ORTE) {
+      const t = satz(s);
+      expect(t.length, `${s}: Lead nur ${t.length} Zeichen`).toBeGreaterThanOrEqual(28);
+      expect(t.length, `${s}: Lead ${t.length} Zeichen, das frisst die Vorlage`).toBeLessThanOrEqual(80);
+      alle.add(t);
+    }
+    // Zehn Satzrümpfe sind doppelt belegt (zwei Stadtteile liegen wirklich gleich weit), die
+    // VOLLEN Sätze müssen trotzdem alle verschieden sein – der eigene Name steht ja davor.
+    expect(alle.size, "zwei Orte mit identischem Satz").toBe(ORTE.length);
+  });
+
+  it("nennt den Bezugsort deutsch und nicht englisch", () => {
+    // Die Zuordnung stammt aus lib/outlook-cities, und dort stehen die englischen Exonyme. Ohne
+    // localizedCity stand im deutschen Snippet „Bogenhausen liegt rund 3 km nordöstlich von
+    // Munich." Gefunden hat das nicht der Test, sondern das LESEN der fertigen Snippets.
+    const ENGLISCH = ["Munich", "Cologne", "Nuremberg", "Hanover", "Brunswick", "Bavaria", "Hesse"];
+    const schlecht: string[] = [];
+    for (const s of ORTE) {
+      for (const e of ENGLISCH) if (satz(s).includes(e)) schlecht.push(`${s}: ${satz(s)}`);
+    }
+    expect(schlecht.slice(0, 6).join("\n"), `${schlecht.length} Sätze mit englischem Ortsnamen`).toBe("");
+  });
+
+  it("trägt die deutsche Typografie", () => {
+    for (const s of ORTE) {
+      const t = satz(s);
+      expect(t, s).not.toMatch(/["']/);
+      expect(t, s).not.toContain("—");
+      expect(t, s).not.toMatch(/\s{2}/);
+    }
   });
 });

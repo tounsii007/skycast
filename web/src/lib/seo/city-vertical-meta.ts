@@ -21,6 +21,7 @@ import { deVerticalLead } from "./de-city-copy";
 import { chVerticalLead } from "./ch-city-copy";
 import type { PageLang } from "./i18n-seo";
 import { frCityCopy, type FrCityView } from "./fr-city-copy";
+import { maghrebCityCopy, type MaghrebCityView } from "./maghreb-city-copy";
 import { nlVerticalLead } from "./nl-city-copy";
 import { jaVerticalLead } from "./ja-city-copy";
 import { ptCityCopy, type PtCityView } from "./pt-city-copy";
@@ -29,6 +30,7 @@ import { lusoCityCopy, type LusoCityView } from "./lusofonia-city-copy";
 import { itCityCopy, type ItCityView } from "./it-city-copy";
 import { elCityCopy, type ElCityView } from "./el-city-copy";
 import { capitalCityCopy, type CapitalCityView } from "./capital-city-copy";
+import { auCityCopy, type AuCityView } from "./au-city-copy";
 import { esCityCopy, type EsCityView } from "./es-city-copy";
 
 /** ContextView → FrCityView, pour les vues où les deux familles se recouvrent.
@@ -61,9 +63,26 @@ const VISTA_ES: Partial<Record<ContextView, EsCityView>> = {
   fire: "fire", rain: "nowcast", mountain: "mountain", soaring: "soaring",
   confidence: "confidence", besttime: "besttime", flood: "flood", longrange: "longrange",
   outdoor: "outdoor",
+  // Y «faq», igual que en la tabla griega de arriba y por el mismo motivo: `ContextView` conoce
+  // esta clave desde el principio y `faqCityMetadata` pasa por aquí, así que el enchufe existía
+  // y estaba vacío. Sin esta línea las plantillas españolas de `faq` llegarían al cuerpo de la
+  // página pero no a la meta-descripción — media conexión, y silenciosa.
+  faq: "faq",
 };
 
 const VUE_FR: Partial<Record<ContextView, FrCityView>> = {
+  air: "air", uv: "uv", solar: "solar", wind: "wind", farming: "farming", heat: "heat",
+  fire: "fire", rain: "nowcast", mountain: "mountain", soaring: "soaring",
+  confidence: "confidence", besttime: "besttime", flood: "flood", longrange: "longrange",
+  outdoor: "outdoor",
+};
+
+/** ContextView -> MaghrebCityView. La même liste et la même raison que VUE_FR juste au-dessus :
+ *  les deux familles couvrent exactement les mêmes vues secondaires, et c'est l'unique goulot
+ *  par lequel passent leurs descriptions. Les deux portes françaises sont disjointes par
+ *  construction — fr-city-copy exige un territoire français, celle-ci le Maroc, l'Algérie ou la
+ *  Tunisie — donc elles ne peuvent pas se déclencher sur la même page. */
+const VUE_MAGHREB: Partial<Record<ContextView, MaghrebCityView>> = {
   air: "air", uv: "uv", solar: "solar", wind: "wind", farming: "farming", heat: "heat",
   fire: "fire", rain: "nowcast", mountain: "mountain", soaring: "soaring",
   confidence: "confidence", besttime: "besttime", flood: "flood", longrange: "longrange",
@@ -85,6 +104,21 @@ export const VIEW_CAP: Partial<Record<ContextView, CapitalCityView>> = {
   outdoor: "outdoor",
 };
 
+/** The same table for the Australian layer. The row that matters is `rain: "nowcast"`: this
+ *  module calls the radar page `rain` and the place layers call it `nowcast`, and the German side
+ *  once forgot exactly that row. Here it would have been the most expensive one to forget — for
+ *  "brisbane weather" the strongest related query on Google Trends Australia is "brisbane weather
+ *  radar" at 100, ahead of "forecast" itself.
+ *
+ *  `pollen`, `climate` and `history` do not come through here: those three pages build their
+ *  description elsewhere and have a call of their own. */
+const VIEW_AU: Partial<Record<ContextView, AuCityView>> = {
+  air: "air", uv: "uv", solar: "solar", wind: "wind", farming: "farming", heat: "heat",
+  fire: "fire", rain: "nowcast", mountain: "mountain", soaring: "soaring",
+  confidence: "confidence", besttime: "besttime", flood: "flood", longrange: "longrange",
+  outdoor: "outdoor",
+};
+
 /** La stessa tabella per l'italiano, e la riga che conta e `rain: "nowcast"`: questo modulo
  *  chiama la pagina del radar `rain`, lo strato italiano la chiama `nowcast`. Senza quella
  *  corrispondenza sarebbe rimasta scoperta proprio la vista con piu domanda — «radar meteo»
@@ -97,6 +131,11 @@ const VISTA_IT: Partial<Record<ContextView, ItCityView>> = {
   air: "air", uv: "uv", solar: "solar", wind: "wind", farming: "farming", heat: "heat",
   fire: "fire", rain: "nowcast", mountain: "mountain", soaring: "soaring",
   confidence: "confidence", besttime: "besttime", flood: "flood", longrange: "longrange",
+  // `surf` c'e in ContextView (a differenza di `river`), quindi questa riga basta perche il
+  // lead della meta description di /surf-weather venga dallo strato italiano come su tutte le
+  // altre viste. Dentro, itCityCopy tiene il suo cancello: senza `acqua: "mare"` torna
+  // undefined e composeMetaDesc resta con la base, esattamente come prima di questa riga.
+  surf: "surf",
   outdoor: "outdoor",
 };
 
@@ -105,6 +144,9 @@ const VISTA_PT: Partial<Record<ContextView, PtCityView>> = {
   fire: "fire", rain: "nowcast", mountain: "mountain", soaring: "soaring",
   confidence: "confidence", besttime: "besttime", flood: "flood", longrange: "longrange",
   outdoor: "outdoor",
+  // A vista do mar, desde 08.10.2026 — a descricao passa a abrir pelo paragrafo da propria
+  // pagina em vez do gabarito comum.
+  surf: "surf",
 };
 
 /** ContextView -> BrCityView. A mesma lista das outras familias: as dezassete vistas
@@ -115,6 +157,9 @@ const VISTA_LUSO: Partial<Record<ContextView, LusoCityView>> = {
   fire: "fire", rain: "nowcast", mountain: "mountain", soaring: "soaring",
   confidence: "confidence", besttime: "besttime", flood: "flood", longrange: "longrange",
   outdoor: "outdoor",
+  // A vista do mar, desde 08.10.2026 — a descricao passa a abrir pelo paragrafo da propria
+  // pagina em vez do gabarito comum.
+  surf: "surf",
 };
 
 const VISTA_BR: Partial<Record<ContextView, BrCityView>> = {
@@ -122,6 +167,9 @@ const VISTA_BR: Partial<Record<ContextView, BrCityView>> = {
   fire: "fire", rain: "nowcast", mountain: "mountain", soaring: "soaring",
   confidence: "confidence", besttime: "besttime", flood: "flood", longrange: "longrange",
   outdoor: "outdoor",
+  // A vista do mar, desde 08.10.2026 — a descricao passa a abrir pelo paragrafo da propria
+  // pagina em vez do gabarito comum.
+  surf: "surf",
 };
 
 /** `base` is the vertical's existing metaDesc template, already interpolated and localized.
@@ -165,6 +213,18 @@ export function cityVerticalDescription(
   //
   // As tres portas excluem-se por construcao — cada uma exige A SUA lingua E o seu pais — e a
   // descricao fica exactamente o que era em todo o lado restante.
+  // ET LES VILLES DU MAGHREB, EN FRANÇAIS, pour exactement la même raison : le paragraphe
+  // solaire est tiré de la LATITUDE SEULE, de sorte que /fr/air-quality/morocco/casablanca et
+  // /fr/air-quality/japan/osaka entraient dans la SERP avec la même phrase à deux chiffres
+  // près, et sans un seul des mots que ce marché tape — ni la région, ni la wilaya, ni l'IQA,
+  // ni le chergui. Là où la ville a une fiche (lib/seo/maghreb-city-facts), c'est le
+  // paragraphe maghrébin qui mène. C'est AUSSI un paragraphe de la page, posé par ViewProse,
+  // donc la règle de composeMetaDesc tient : ce que le chercheur lit dans la SERP est sur la
+  // page.
+  const vueMaghreb = VUE_MAGHREB[view];
+  const maghreb = vueMaghreb
+    ? maghrebCityCopy(vueMaghreb, lang, { name: place.name, countryCode: place.countryCode, slug: place.slug, shadowed: place.shadowed })
+    : undefined;
   const vistaPt = VISTA_PT[view];
   const pt = vistaPt
     ? ptCityCopy(vistaPt, lang, { name: place.name, countryCode: place.countryCode, slug: place.slug, shadowed: place.shadowed })
@@ -185,6 +245,24 @@ export function cityVerticalDescription(
   const viewCap = VIEW_CAP[view];
   const cap = viewCap
     ? capitalCityCopy(viewCap, lang, { name: place.name, countryCode: place.countryCode ?? "", slug: place.slug, shadowed: place.shadowed })
+    : undefined;
+  // AND AUSTRALIA, in English, which until now fell through to the latitude paragraph with
+  // exactly two exceptions — Sydney and Canberra, the only two Australian rows the capital table
+  // carried. So /uv-index/australia/melbourne and /uv-index/australia/perth entered the SERP
+  // with the same sentence, derived from a parallel, and with none of the words an Australian
+  // searcher types: no "bushfire", no "flood map", no "rain radar", no "UV rating", and no
+  // state, which every competing title carries. The Australian lead names the state in its
+  // FIRST clause, because this is where composeMetaDesc cuts — the defect the American campaign
+  // found by reading its own snippets, where Chicago's lead was "On the south-western shore of
+  // Lake Michigan" with neither city nor state in it.
+  //
+  // FIVE doors now, and they still exclude each other by construction: the language-specific
+  // ones each demand THEIR language and country, us-city-copy demands English and the United
+  // States, the capital one demands English and refuses both the United States and Australia,
+  // and this one demands English and Australia.
+  const viewAu = VIEW_AU[view];
+  const au = viewAu
+    ? auCityCopy(viewAu, lang, { name: place.name, countryCode: place.countryCode ?? "", slug: place.slug, shadowed: place.shadowed })
     : undefined;
   // Y lo mismo para España, por el mismo motivo exacto: el párrafo solar se deduce de la
   // LATITUD SOLA, de modo que dos ciudades del mismo paralelo entraban en la SERP con la misma
@@ -249,7 +327,7 @@ export function cityVerticalDescription(
     // En de Nederlandse laag. Zij vertaalt de naam die city-vertical-context gebruikt zelf
     // (die noemt de radarpagina `rain`, de laag `nowcast`), zodat uitgerekend de weergave
     // met de grootste Nederlandse vraag niet als enige zonder voorzin blijft.
-    ch ?? deVerticalLead(view, lang, place) ?? fr ?? pt ?? br ?? luso ?? cap ?? nlVerticalLead(view, lang, place) ?? es ?? jaVerticalLead(view, lang, place) ?? it ?? el ?? cityVerticalContext(view, lang, place),
+    ch ?? deVerticalLead(view, lang, place) ?? fr ?? maghreb ?? pt ?? br ?? luso ?? au ?? cap ?? nlVerticalLead(view, lang, place) ?? es ?? jaVerticalLead(view, lang, place) ?? it ?? el ?? cityVerticalContext(view, lang, place),
     base,
   );
 }

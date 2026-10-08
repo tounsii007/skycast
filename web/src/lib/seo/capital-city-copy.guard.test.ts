@@ -22,6 +22,9 @@ import {
   CAPITAL_CITY_KEYS,
   CAPITAL_CITY_WRITTEN_KEYS,
 } from "./capital-city-facts";
+// For the conservation check on the two rows that moved to the Australian layer — a lowered
+// ratchet has to be able to prove the difference between a move and a loss.
+import { auCityFacts } from "./au-city-facts";
 import { SEPARATORS, titleWidth, TITLE_BODY_BUDGET } from "./title-clamp";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
@@ -313,7 +316,23 @@ describe("the written prose", () => {
     // to land as a derived row and have its prose written in the next batch, without failing the
     // build in between. What this catches is prose going BACKWARDS — a row losing its clauses in
     // a merge, which is exactly how a hand-edited table of this size degrades.
-    expect(CAPITAL_CITY_WRITTEN_KEYS.length).toBeGreaterThanOrEqual(241);
+    //
+    // LOWERED BY EXACTLY TWO ON 08.10.2026, from 241 to 239, and the reason is a MOVE rather
+    // than a loss: au/sydney and au/canberra left this table for au-city-facts when the
+    // Australian layer was built, because the Australian measurement is a different one
+    // ("forecast" leads 137 of 162 Australian autocomplete lists where "by month" leads 91 of
+    // 221 here, and the state rather than the country is the query modifier). Lowering a ratchet
+    // is indistinguishable from weakening it unless the move is PROVED, so it is proved: the
+    // check below asserts both places still carry their three clauses and their coldest month,
+    // in the table they moved to. A real loss would fail there.
+    expect(CAPITAL_CITY_WRITTEN_KEYS.length).toBeGreaterThanOrEqual(239);
+    for (const slug of ["sydney", "canberra"]) {
+      const f = auCityFacts(slug);
+      expect(f, `${slug} left this table and did not arrive in au-city-facts`).toBeTruthy();
+      for (const field of ["setting", "signature", "second", "coldest"] as const) {
+        expect(f![field], `${slug}.${field} was lost in the move`).toBeTruthy();
+      }
+    }
     // And a new row must not quietly sit without prose for long: the gap is reported, not failed.
     const bare = CAPITAL_CITY_KEYS.filter((k) => !CAPITAL_CITY_WRITTEN_KEYS.includes(k));
     expect(bare.length, `rows still without prose: ${bare.join(" ")}`).toBeLessThanOrEqual(3);
@@ -348,7 +367,12 @@ describe("the written prose", () => {
     const months = (f: "hottest" | "coldest" | "wettest" | "driest") =>
       CAPITAL_CITY_KEYS.filter((k) => capitalCityFacts(k)?.[f]).length;
     expect(months("hottest")).toBeGreaterThanOrEqual(110);
-    expect(months("coldest")).toBeGreaterThanOrEqual(113);
+    // 113 -> 111 on 08.10.2026, the same move as above and the same two rows: Sydney and
+    // Canberra both carried a coldest month, so the count fell from 114 to 112 and the floor
+    // follows by exactly two. `hottest` needed no change — it was already at its floor of 110
+    // with two to spare, which is the kind of coincidence that makes a ratchet look fine while
+    // something has in fact gone; the conservation check above is what rules that out.
+    expect(months("coldest")).toBeGreaterThanOrEqual(111);
     expect(months("wettest")).toBeGreaterThanOrEqual(157);
     expect(months("driest")).toBeGreaterThanOrEqual(52);
     const monthless = CAPITAL_CITY_KEYS.filter((k) => {

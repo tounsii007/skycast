@@ -14,7 +14,7 @@ import { act, cleanup, fireEvent, render, waitFor } from "@testing-library/react
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LocaleProvider } from "@/lib/i18n";
 import { ThemeProvider } from "@/lib/theme-context";
-import { LocationProvider } from "@/lib/location-context";
+import { LocationProvider, UNITS_STORAGE_KEY } from "@/lib/location-context";
 import { THEME_COLORS, THEME_STORAGE_KEY } from "@/lib/theme";
 import { TopBarMenu } from "./TopBarMenu";
 
@@ -23,6 +23,9 @@ vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
 afterEach(cleanup);
 beforeEach(() => {
   window.localStorage.removeItem(THEME_STORAGE_KEY);
+  // Auch die Einheiten, aus demselben Grund: ein Test, der sie umschaltet, schreibt sie nach
+  // localStorage, und der naechste startet dann nicht beim Ausgangszustand.
+  window.localStorage.removeItem(UNITS_STORAGE_KEY);
   delete document.documentElement.dataset.theme;
   document.querySelector('meta[name="theme-color"]')?.remove();
 });
@@ -160,17 +163,42 @@ describe("TopBarMenu — ein Menü für die ganze Kopfleiste", () => {
 
   // ── Einheiten ────────────────────────────────────────────────────────────────────
   it("schaltet die Einheiten um und sagt über aria-label, wohin", async () => {
+    // DIE ZEILE «metrisch ist Vorgabe» WAR EINE ANNAHME ÜBER DIE UMGEBUNG, nicht über den Code.
+    // Ohne gespeicherte Einstellung leitet der LocationProvider die Vorgabe aus der Region des
+    // aufgelösten Intl-Locales ab (IMPERIAL_REGIONS: US, LR, MM). In jsdom löst
+    // `Intl.DateTimeFormat().resolvedOptions().locale` zu en-US auf — also imperial, und der Test
+    // fiel, sobald die Vorgabe regionsabhängig wurde. Gemessen am 08.10.2026.
+    //
+    // Was der Test prüfen will, steht in seinem Namen: dass die Zeile UMSCHALTET. Der
+    // Ausgangszustand wird deshalb gesetzt statt geraten.
+    window.localStorage.setItem(UNITS_STORAGE_KEY, "metric");
     const c = wrap();
     const menu = await openMenu(c);
     const unitRow = menu.querySelector<HTMLButtonElement>('[role="menuitemradio"]')!;
+    await waitFor(() => expect(unitRow.getAttribute("aria-checked")).toBe("false"));
     const before = unitRow.getAttribute("aria-label");
     expect((before ?? "").length).toBeGreaterThan(0);
-    expect(unitRow.getAttribute("aria-checked")).toBe("false"); // metrisch ist Vorgabe
     await act(async () => {
       fireEvent.click(unitRow);
     });
     await waitFor(() => expect(unitRow.getAttribute("aria-checked")).toBe("true"));
     expect(unitRow.getAttribute("aria-label")).not.toBe(before);
+  });
+
+  it("beachtet eine gespeicherte Fahrenheit-Einstellung beim Start", async () => {
+    // Das Gegenstück zur Hell-Einstellung weiter oben, und der Pfad, der eben noch ungeprüft
+    // war: ohne diese Zusicherung konnte der Test nicht unterscheiden, ob die Zeile die
+    // gespeicherte Einstellung liest oder nur die Umgebung widerspiegelt.
+    window.localStorage.setItem(UNITS_STORAGE_KEY, "imperial");
+    const c = wrap();
+    const menu = await openMenu(c);
+    const unitRow = menu.querySelector<HTMLButtonElement>('[role="menuitemradio"]')!;
+    await waitFor(() => expect(unitRow.getAttribute("aria-checked")).toBe("true"));
+    await act(async () => {
+      fireEvent.click(unitRow);
+    });
+    await waitFor(() => expect(unitRow.getAttribute("aria-checked")).toBe("false"));
+    expect(window.localStorage.getItem(UNITS_STORAGE_KEY)).toBe("metric");
   });
 
   // ── Sprache: zweite EBENE, kein zweites Overlay ──────────────────────────────────

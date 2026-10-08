@@ -45,10 +45,16 @@ import {
   CLIMAT_MECANIQUE_2,
   depIn,
   regDe,
+  FR_SPOTS,
+  FR_SPOT_KEYS,
+  frSpotFaits,
   frVilleFaits,
   estPageFrFr,
 } from "./fr-city-facts";
-import { FR_CITY_VIEWS, FR_CITY_GABARITS, frCityCopy, frCityFaq, frCityTitle, frGabarit, frViewTitle } from "./fr-city-copy";
+import { FR_CITY_VIEWS, FR_CITY_GABARITS, FR_SPOT_VIEWS, FR_VUE_TITRE_VUES, frCityCopy, frCityFaq, frCityTitle, frGabarit, frSpotCopy, frViewTitle } from "./fr-city-copy";
+import { TITLE_BODY_BUDGET, titleWidth } from "./title-clamp";
+import { BEACHES, SKI, MOUNTAINS } from "@/lib/travel-data";
+import { curatedSlug } from "@/lib/seo/curated";
 import { cityVerticalDescription } from "./city-vertical-meta";
 
 const CLES = Object.keys(FR_VILLES);
@@ -168,7 +174,7 @@ describe("fr-city-copy: die vier Sprachfallen", () => {
 
   it("liest überhaupt Gabarits", () => {
     expect(ALLE.length).toBeGreaterThan(50);
-    expect(FR_CITY_VIEWS.length).toBe(19);
+    expect(FR_CITY_VIEWS.length).toBe(21);
   });
 
   it("setzt nie eine Präposition direkt vor {dep} oder {reg}", () => {
@@ -209,6 +215,7 @@ describe("fr-city-copy: der gerenderte Satz", () => {
   for (const cle of CLES) {
     const f = FR_VILLES[cle];
     for (const vue of FR_CITY_VIEWS) {
+      if (FR_SPOT_VIEWS.has(vue)) continue; // ski/beach gehoeren den kuratierten Orten
       const s = frGabarit(vue, "Testville", f, `${cle}|${vue}`);
       if (s) RENDU.push([cle, vue, s]);
     }
@@ -217,7 +224,7 @@ describe("fr-city-copy: der gerenderte Satz", () => {
   it("rendert jede Ansicht für jede Gemeinde", () => {
     // Eine runde Null — oder eine kleine Zahl — wäre ein Selbstbefund der Sonde und kein
     // Befund über die Schicht.
-    expect(RENDU.length).toBe(CLES.length * FR_CITY_VIEWS.length);
+    expect(RENDU.length).toBe(CLES.length * (FR_CITY_VIEWS.length - FR_SPOT_VIEWS.size));
   });
 
   it("lässt keine Fuge stehen und bleibt ein Absatz", () => {
@@ -464,14 +471,13 @@ describe("fr-city-copy: erreicht die Tabelle echte Orte?", () => {
   });
 });
 
-describe("fr-city-copy: der Titel der Luftguete-Ansicht", () => {
+describe("fr-city-copy: die eigenen Titel der Nebenansichten", () => {
   const LYON = { countryCode: "FR", name: "Lyon", slug: "lyon" };
 
-  it("ersetzt AQI durch den franzoesischen Index und nennt die Verschmutzung", () => {
+  it("ersetzt AQI durch den franzoesischen Index", () => {
     const t = frViewTitle("air", "Lyon", "fr", LYON)!;
     expect(t).toContain("Qualité de l'air");
     expect(t).toContain("ATMO");
-    expect(t).toContain("pollution");
     // « AQI » ist kein franzoesisches Wort fuer die Sache; der erste Treffer auf
     // « qualité de l'air lyon » ist Atmo Auvergne-Rhône-Alpes, betitelt « Indice ATMO - Lyon ».
     expect(t).not.toContain("AQI");
@@ -480,27 +486,405 @@ describe("fr-city-copy: der Titel der Luftguete-Ansicht", () => {
     expect(t).not.toContain("pollen");
   });
 
-  it("gilt NUR fuer franzoesische Orte auf Franzoesisch", () => {
-    // Hier ist das Tor keine Kosmetik: ATMO ist ein FRANZOESISCHER Landesindex. Im Titel der
-    // franzoesischen Seite von Mailand oder Genf waere er schlicht falsch.
-    for (const lang of ["en", "de", "es", "it"]) expect(frViewTitle("air", "Lyon", lang, LYON)).toBeUndefined();
-    for (const cc of ["BE", "CH", "IT", "DE", "MA"]) {
-      expect(frViewTitle("air", "Milan", "fr", { countryCode: cc, name: "Milan", slug: "milan" })).toBeUndefined();
+  it("sagt Canicule statt « stress thermique », das auf Trends NULL misst", () => {
+    const t = frViewTitle("heat", "Lyon", "fr", LYON)!;
+    expect(t).toContain("Canicule");
+    expect(t).toContain("vigilance");
+    // Gemessen 08.10.2026, Trends FR, zwoelf Monate, EINE Vergleichsreihe: canicule 7,3 gegen
+    // stress thermique 0,0. Der Kalk « thermomètre mouillé » (wet-bulb) stand im gemeinsamen
+    // Titel und wird in Frankreich nicht getippt.
+    expect(t.toLowerCase()).not.toContain("stress thermique");
+    expect(t.toLowerCase()).not.toContain("thermomètre mouillé");
+  });
+
+  it("sagt « risque d'incendie » und « feux de forêt » statt des Kalks « météo des feux »", () => {
+    const t = frViewTitle("fire", "Lyon", "fr", LYON)!;
+    expect(t).toContain("Risque d'incendie");
+    expect(t).toContain("feux de forêt");
+    expect(t.toLowerCase()).not.toContain("météo des feux");
+  });
+
+  it("traegt in der Agrar-Ansicht den Code postal — die EINZIGE Ansicht, wo er gemessen ist", () => {
+    const t = frViewTitle("farming", "Reims", "fr", { countryCode: "FR", name: "Reims", slug: "reims" })!;
+    expect(t).toContain("(51100)");
+    expect(t).toContain("15 jours");
+    // Der gemeinsame Titel versprach « température du sol, humidité et bilan hydrique » — drei
+    // richtige Groessen, nach denen auf Franzoesisch niemand unter diesem Namen sucht.
+    expect(t.toLowerCase()).not.toContain("bilan hydrique");
+    // …und ohne Fiche (also ohne cp) faellt er auf die Variante ohne Klammer zurueck, statt
+    // « () » zu schreiben.
+    const sansFiche = frViewTitle("farming", "Trifouillis", "fr", { countryCode: "FR", name: "Trifouillis", slug: "trifouillis-les-oies" })!;
+    expect(sansFiche).not.toContain("(");
+    expect(sansFiche).toContain("Météo agricole");
+  });
+
+  it("nennt bei den Pollen die ABSICHT, nicht nur das Taxon", () => {
+    const t = frViewTitle("pollen", "Lyon", "fr", LYON)!;
+    expect(t).toContain("Pollens");
+    expect(t).toContain("allergie");
+  });
+
+  it("gilt NUR fuer franzoesische Orte auf Franzoesisch — fuer jede der fuenf Ansichten", () => {
+    // Beim ATMO-Titel ist das Tor keine Kosmetik: ATMO ist ein FRANZOESISCHER Landesindex. Im
+    // Titel der franzoesischen Seite von Mailand oder Genf waere er schlicht falsch. Fuer die
+    // anderen vier ist es die Vorgabe der Kampagne.
+    for (const vue of FR_VUE_TITRE_VUES) {
+      for (const lang of ["en", "de", "es", "it", "nl", "pt"]) {
+        expect(frViewTitle(vue, "Lyon", lang, LYON), `${vue}/${lang}`).toBeUndefined();
+      }
+      for (const cc of ["BE", "CH", "LU", "MC", "CA", "MA", "TN", "IT", "DE"]) {
+        expect(
+          frViewTitle(vue, "Valence", "fr", { countryCode: cc, name: "Valence", slug: "valence" }),
+          `${vue}/${cc}`,
+        ).toBeUndefined();
+      }
     }
   });
 
   it("zieht den Ortsnamen durch die franzoesische Bindung", () => {
-    // ps() tut das fuer Franzoesisch, also muss die Umgehung es auch tun.
-    const t = frViewTitle("air", "Avignon", "fr", { countryCode: "FR", name: "Avignon", slug: "avignon" })!;
-    expect(t).toContain("Avignon");
-    expect(t).not.toContain("de Avignon");
+    // ps() tut das fuer Franzoesisch, also muss die Umgehung es auch tun — in beide Richtungen:
+    // Elision vor Vokal und Verschmelzung mit dem Artikel eines Ortsnamens.
+    const avignon = { countryCode: "FR", name: "Avignon", slug: "avignon" };
+    expect(frViewTitle("air", "Avignon", "fr", avignon)).not.toContain("de Avignon");
+    const havre = { countryCode: "FR", name: "Le Havre", slug: "le-havre" };
+    for (const vue of FR_VUE_TITRE_VUES) {
+      const t = frViewTitle(vue, "Le Havre", "fr", havre)!;
+      expect(t, vue).not.toContain("à Le Havre");
+    }
   });
 
-  it("bleibt kurz genug fuer den Deckel", () => {
-    for (const [nom, p] of Object.entries(FR_VILLES)) {
-      void p;
-      const t = frViewTitle("air", nom.split("/")[1], "fr", { countryCode: nom.split("/")[0].toUpperCase(), name: "x", slug: nom.split("/")[1] })!;
-      expect(t.length, `${nom}: ${t.length} Zeichen`).toBeLessThan(110);
+  it("verliert bei KEINER der 418 Gemeinden den Ortsnamen oder sprengt den Deckel", () => {
+    // Das ist die harte Zusage der Laengenmessung vom 08.10.2026: der KOPF — alles vor dem
+    // Gedankenstrich — passt fuer den laengsten Gemeindenamen der Tabelle (48 Einheiten bei
+    // Budget 49, Sainte-Geneviève-des-Bois). Der Schwanz ist ein gemessener Bonus und ueberlebt
+    // je nach Ansicht auf 73 bis 85 Prozent der Gemeinden; der Kopf ist die Garantie.
+    const trop: string[] = [];
+    const sansNom: string[] = [];
+    for (const cle of CLES) {
+      const [cc, slug] = cle.split("/");
+      const nom = slug.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join("-");
+      for (const vue of FR_VUE_TITRE_VUES) {
+        const t = frViewTitle(vue, nom, "fr", { countryCode: cc.toUpperCase(), name: nom, slug })!;
+        if (titleWidth(t) > TITLE_BODY_BUDGET) trop.push(`${cle}/${vue}: ${titleWidth(t)} — ${t}`);
+        if (!t.includes(nom)) sansNom.push(`${cle}/${vue}: ${t}`);
+      }
     }
+    expect(trop).toEqual([]);
+    expect(sansNom).toEqual([]);
+  });
+
+  it("laesst keine Fente roh stehen", () => {
+    for (const cle of CLES.slice(0, 60)) {
+      const [cc, slug] = cle.split("/");
+      for (const vue of FR_VUE_TITRE_VUES) {
+        const t = frViewTitle(vue, slug, "fr", { countryCode: cc.toUpperCase(), name: slug, slug })!;
+        expect(t, `${cle}/${vue}`).not.toMatch(/\{[a-z]+\}/);
+        expect(t, `${cle}/${vue}`).not.toContain("()");
+      }
+    }
+  });
+});
+
+describe("fr-city-facts: der Code postal", () => {
+  /** Die VIER Zeilen, die bewusst keinen Code postal tragen, weil sie keine Gemeinde sind:
+   *  drei Ballungsraeume/Villes nouvelles und das Saône-et-Loire-Flurstueck aus der Messung vom
+   *  06.10.2026 — die einzige Gemeinde namens Saint-Leu liegt auf La Réunion. Die Liste steht
+   *  hier und nicht in der Quelle, damit eine fuenfte stillschweigend hinzukommende Luecke
+   *  auffaellt statt durchzurutschen. */
+  const OHNE_CP = new Set([
+    "fr/marne-la-vallee", "fr/saint-quentin-en-yvelines", "fr/cergy-pontoise", "fr/saint-leu",
+  ]);
+
+  it("steht auf jeder Zeile, die eine Gemeinde ist", () => {
+    const fehlt = Object.entries(FR_VILLES)
+      .filter(([k, f]) => !f.cp && !OHNE_CP.has(k))
+      .map(([k]) => k);
+    expect(fehlt).toEqual([]);
+    // …und die vier Ausnahmen tragen auch wirklich keinen, sonst misst der Test nur sich selbst.
+    for (const k of OHNE_CP) expect(FR_VILLES[k]?.cp, k).toBeUndefined();
+  });
+
+  it("ist fuenfstellig und faengt mit der Departementsnummer an", () => {
+    // Die einzige Stelle Frankreichs, an der beide auseinanderlaufen, ist Korsika: die
+    // Departements heissen seit 1976 2A und 2B, die Postleitzahlen blieben bei 20.
+    const falsch: string[] = [];
+    for (const [k, f] of Object.entries(FR_VILLES)) {
+      if (!f.cp) continue;
+      if (!/^\d{5}$/.test(f.cp)) falsch.push(`${k}: « ${f.cp} » ist nicht fuenfstellig`);
+      const erwartet = f.num === "2A" || f.num === "2B" ? "20" : f.num.padStart(2, "0");
+      if (!f.cp.startsWith(erwartet)) falsch.push(`${k}: cp ${f.cp} passt nicht zu dep ${f.num}`);
+    }
+    expect(falsch).toEqual([]);
+  });
+
+  it("steht im gerenderten Satz, wo die Vorlage ihn verlangt", () => {
+    // Die Fente darf nicht roh durchkommen, und sie muss auch wirklich irgendwo erscheinen.
+    const lille = frCityCopy("climate", "fr", { countryCode: "FR", name: "Lille", slug: "lille" })!;
+    expect(lille).toContain("(59000, Nord)");
+    for (const vue of FR_CITY_VIEWS) {
+      for (const cle of CLES.slice(0, 40)) {
+        const t = frCityCopy(vue, "fr", ortVon(cle));
+        if (t) expect(t, `${cle}/${vue}`).not.toContain("{cp}");
+      }
+    }
+  });
+
+  it("laesst JEDE Ansicht auch ohne Code postal einen Absatz rendern", () => {
+    // Das ist die Zusage, auf der die Ausschluss-Regel in frGabarit steht: ein Gabarit mit {cp}
+    // wird verworfen, wenn die Fiche keinen hat — also muss in jeder Ansicht mindestens eins
+    // ohne {cp} uebrig bleiben. Sonst verlieren vier Orte ihren Absatz auf neunzehn Seiten,
+    // und zwar lautlos.
+    const stumm: string[] = [];
+    for (const cle of OHNE_CP) {
+      if (!FR_VILLES[cle]) continue;
+      for (const vue of FR_CITY_VIEWS) {
+        if (!frCityCopy(vue, "fr", ortVon(cle))) stumm.push(`${cle}/${vue}`);
+      }
+    }
+    expect(stumm).toEqual([]);
+    // Und strukturell statt nur an diesen vier gemessen: JEDE Ansicht hat ein Gabarit ohne {cp}.
+    const ohneAusweg = FR_CITY_VIEWS.filter((v) => FR_CITY_GABARITS[v].base.every((t) => t.includes("{cp}")));
+    expect(ohneAusweg).toEqual([]);
+  });
+});
+
+describe("die franzoesische Schicht: das geschuetzte Leerzeichen gehoert in die PROSA, nie in die Syntax", () => {
+  /** GEFUNDEN AM 08.10.2026, und zwar daran, dass ein Editierwerkzeug eine Zeile nicht mehr traf,
+   *  die beim Lesen tadellos aussah: in `(dIn !== undefined || !t.includes(…))` stand vor jedem
+   *  `!` ein U+00A0 statt eines Leerzeichens. Eine franzoesische Typografie-Regel verlangt das
+   *  geschuetzte Leerzeichen vor « : ; ? ! » — und ein Durchgang hatte sie auf den CODE
+   *  angewandt, wo `!`, `?`, `:` und `??` genauso aussehen wie franzoesische Satzzeichen.
+   *
+   *  TypeScript nimmt U+00A0 als Whitespace hin, also compiliert alles und alle Tests bleiben
+   *  gruen. Unsichtbar wird die Zeile nur fuer die WERKZEUGE. Dieselbe Falle hatte am 06.10. in
+   *  dieser Datei schon einmal einen Schluessel (`"fr/saint-leu" :`) fuer jede Schluessel-Regex
+   *  verschwinden lassen; derselbe Durchgang hatte ausserdem vier OBJEKTSCHLUESSEL in
+   *  airport-hub-locales, outdoor-hub-locales und dataset-var-loc-romance getroffen.
+   *
+   *  Der Test liest deshalb den Quelltext und prueft, was NACH dem Entfernen aller
+   *  Zeichenketten und Kommentare uebrig bleibt — in den Zeichenketten selbst ist das
+   *  geschuetzte Leerzeichen richtig und Pflicht. */
+  const NBSP = " ";
+
+  /** Entfernt Zeichenketten und Zeilenkommentare, laesst den Rest stehen. Grob, aber fuer die
+   *  eine Frage „bleibt ein NBSP uebrig?" genau genug. */
+  function nurCode(zeile: string): string {
+    let out = "";
+    let quote: string | null = null;
+    for (let i = 0; i < zeile.length; i++) {
+      const c = zeile[i];
+      if (quote) {
+        if (c === "\\") { i++; continue; }
+        if (c === quote) quote = null;
+        continue;
+      }
+      if (c === '"' || c === "'" || c === "`") { quote = c; continue; }
+      if (c === "/" && zeile[i + 1] === "/") break;
+      out += c;
+    }
+    return out;
+  }
+
+  for (const datei of ["fr-city-copy.ts", "fr-city-facts.ts", "fr-liaison.ts"]) {
+    it(`${datei} traegt keins in der Syntax`, () => {
+      const zeilen = readFileSync(join(__dirname, datei), "utf8").split("\n");
+      const treffer: string[] = [];
+      let imBlock = false;
+      zeilen.forEach((z, i) => {
+        const t = z.trim();
+        if (imBlock) { if (t.includes("*/")) imBlock = false; return; }
+        if (t.startsWith("/*")) { if (!t.includes("*/")) imBlock = true; return; }
+        if (t.startsWith("*") || t.startsWith("//")) return;
+        if (z.includes(NBSP) && nurCode(z).includes(NBSP)) {
+          treffer.push(`${datei}:${i + 1}  ${t.replaceAll(NBSP, "<NBSP>").slice(0, 100)}`);
+        }
+      });
+      expect(treffer).toEqual([]);
+    });
+  }
+});
+describe("fr-city-copy: die kuratierten Orte (Straende und Skistationen)", () => {
+  // DIE ERREICHBARKEITSPRUEFUNG, und sie ist hier so noetig wie bei den Gemeinden: viermal in
+  // dieser Kampagne stand ein Schluessel auf einem Ort, den es nicht gibt (Dunkirk, Évry,
+  // Cherbourg, und einmal ein geschuetztes Leerzeichen in der Syntax). Der Bestand liegt
+  // diesmal IM REPO (lib/travel-data), also laesst er sich ohne Datenbank gegenpruefen —
+  // und der Schluessel ist curatedSlug(name), nicht slugify.
+  const AUS_DATEN = new Set(
+    [...BEACHES, ...SKI, ...MOUNTAINS].filter((d) => d.countryCode === "FR").map((d) => curatedSlug(d.name)),
+  );
+
+  it("liest ueberhaupt einen Bestand", () => {
+    expect(AUS_DATEN.size).toBeGreaterThan(70);
+    expect(FR_SPOT_KEYS.length).toBeGreaterThan(60);
+  });
+
+  it("hat keinen Schluessel, den travel-data nicht kennt", () => {
+    const unerreichbar = FR_SPOT_KEYS.filter((k) => !AUS_DATEN.has(k));
+    expect(unerreichbar).toEqual([]);
+  });
+
+  it("deckt jeden franzoesischen Strand und jede Station ab", () => {
+    // Zwoelf Straende heissen wie ihre Gemeinde und werden aus FR_VILLES bedient; der Rest
+    // braucht eine eigene Zeile. Beides zusammen muss den Bestand decken.
+    const fehlt = [...AUS_DATEN].filter(
+      (s) => !frSpotFaits({ name: s.replace(/-/g, " "), countryCode: "FR" }) && !FR_SPOTS[s] && !FR_VILLES[`fr/${s}`],
+    );
+    expect(fehlt).toEqual([]);
+  });
+
+  it("gibt keinen zwei Orten denselben Rahmen", () => {
+    const gesehen = new Map<string, string>();
+    const doppelt: string[] = [];
+    for (const [k, f] of [...Object.entries(FR_SPOTS), ...Object.entries(FR_VILLES)]) {
+      const vorher = gesehen.get(f.cadre);
+      if (vorher) doppelt.push(`${k} wiederholt ${vorher}`);
+      else gesehen.set(f.cadre, k);
+    }
+    expect(doppelt.slice(0, 10).join(String.fromCharCode(10))).toBe("");
+  });
+
+  it("rendert beide Ansichten fuer jeden kuratierten Ort, ohne offene Fuge", () => {
+    const schlecht: string[] = [];
+    let gesehen = 0;
+    for (const [k, f] of Object.entries(FR_SPOTS)) {
+      for (const vue of ["ski", "beach"] as const) {
+        const s = frGabarit(vue, "Testlieu", f, `${k}|${vue}`);
+        if (!s) { schlecht.push(`${k}/${vue}: nichts gerendert`); continue; }
+        gesehen++;
+        if (/\{\w+\}/.test(s)) schlecht.push(`${k}/${vue}: offene Fuge`);
+        if (!s.includes("Testlieu")) schlecht.push(`${k}/${vue}: Name nicht eingesetzt`);
+        if (/ [:;?!]/.test(s)) schlecht.push(`${k}/${vue}: blankes Leerzeichen vor Satzzeichen`);
+        if (s.length < 130 || s.length > 480) schlecht.push(`${k}/${vue}: ${s.length} Zeichen`);
+      }
+    }
+    expect(gesehen, "die Sonde hat nichts gesehen").toBeGreaterThan(100);
+    expect(schlecht.slice(0, 15).join(String.fromCharCode(10))).toBe("");
+  });
+
+  it("greift nur auf Franzoesisch und nur in Frankreich", () => {
+    expect(frSpotCopy("ski", "fr", { countryCode: "FR", name: "Val Thorens" })).toBeTruthy();
+    for (const lang of ["en", "de", "it"]) {
+      expect(frSpotCopy("ski", lang, { countryCode: "FR", name: "Val Thorens" })).toBeUndefined();
+    }
+    for (const cc of ["CH", "IT", "AT", "AD"]) {
+      expect(frSpotCopy("ski", "fr", { countryCode: cc, name: "Zermatt" })).toBeUndefined();
+    }
+  });
+
+  it("bedient die zwoelf Straende, die wie ihre Gemeinde heissen, aus FR_VILLES", () => {
+    for (const nom of ["Biarritz", "Sète", "Deauville", "Étretat", "Saint-Malo", "Arcachon"]) {
+      expect(frSpotCopy("beach", "fr", { countryCode: "FR", name: nom }), nom).toBeTruthy();
+    }
+  });
+});
+
+describe("fr-city-facts: die Ueberseedepartements", () => {
+  /** Die DROM-Orte, die die SITEMAP am 08.10.2026 fuehrte — gemessen, nicht geschaetzt:
+   *  /sitemaps/cities-0..6.xml trug 24.863 /weather/-URLs, davon diese 28 unter reunion/,
+   *  martinique/, guadeloupe/, french-guiana/ und mayotte/. Die Tabelle kannte neun davon.
+   *
+   *  Die Liste steht HIER und nicht in der Quelle, damit sie eine Zusage ist und keine
+   *  Beschreibung: verschwindet ein Ort aus der Tabelle, wird der Test rot statt die Luecke
+   *  stillschweigend zu uebernehmen. Waechst die Sitemap, gehoert die neue Zeile zuerst hierher. */
+  const SITEMAP_DROM: ReadonlyArray<[string, string]> = [
+    ["reunion", "saint-denis"], ["reunion", "saint-paul"], ["reunion", "saint-pierre"],
+    ["reunion", "le-tampon"], ["reunion", "saint-andre"], ["reunion", "saint-louis"],
+    ["reunion", "saint-joseph"], ["reunion", "saint-benoit"], ["reunion", "la-possession"],
+    ["reunion", "le-port"], ["reunion", "sainte-marie"], ["reunion", "sainte-suzanne"],
+    ["reunion", "saint-leu"], ["reunion", "piton-saint-leu"],
+    ["martinique", "fort-de-france"], ["martinique", "le-lamentin"], ["martinique", "le-robert"],
+    ["guadeloupe", "les-abymes"], ["guadeloupe", "baie-mahault"], ["guadeloupe", "le-gosier"],
+    ["guadeloupe", "le-moule"], ["guadeloupe", "petit-bourg"], ["guadeloupe", "sainte-anne"],
+    ["french-guiana", "cayenne"], ["french-guiana", "kourou"], ["french-guiana", "matoury"],
+    ["french-guiana", "saint-laurent-du-maroni"],
+    ["mayotte", "mamoudzou"],
+  ];
+  const CC: Record<string, string> = {
+    reunion: "re", martinique: "mq", guadeloupe: "gp", "french-guiana": "gf", mayotte: "yt",
+  };
+
+  it("fuehrt JEDEN DROM-Ort, den die Sitemap kennt", () => {
+    const fehlt = SITEMAP_DROM
+      .filter(([pays, slug]) => !FR_VILLES[`${CC[pays]}/${slug}`])
+      .map(([pays, slug]) => `/weather/${pays}/${slug} -> ${CC[pays]}/${slug}`);
+    expect(fehlt).toEqual([]);
+  });
+
+  it("gibt jedem DROM-Ort einen EIGENEN cadre", () => {
+    // Neunzehn der achtundzwanzig teilen Departement, Region UND Klimatyp — bei den
+    // Reunionnais sind es vierzehn. Der `cadre` ist das Einzige, was sie trennt, genau wie bei
+    // den dreiunddreissig Gemeinden der Ile-de-France in der ersten Sonde.
+    const cadres = SITEMAP_DROM.map(([p, s]) => FR_VILLES[`${CC[p]}/${s}`]?.cadre).filter(Boolean);
+    expect(new Set(cadres).size, "cadres doppelt").toBe(cadres.length);
+  });
+
+  it("nennt in einer TROPISCHEN Antwort keinen Monatsnamen", () => {
+    // Der Befund vom 08.10.2026: die Antwort auf die Wassertemperatur nannte « septembre » und
+    // « juin » so, als lese sie jemand in Frankreich — und stand damit auf acht DROM-Seiten
+    // live. La Reunion liegt auf 21 Grad SUED: dort ist September Fruehling mit laenger
+    // werdenden Tagen, das Gegenteil des Satzes. Den anderen Halbkreis zu nennen hilft nicht,
+    // denn Guadeloupe, Martinique und Guyane liegen NOERDLICH des Aequators. Eine Vorlage, die
+    // beides bedient, darf gar keinen Monat nennen.
+    const MOIS = /\b(janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)\b/i;
+    const fautes: string[] = [];
+    for (const [cle, f] of Object.entries(FR_VILLES)) {
+      if (f.climat !== "tropical") continue;
+      for (const { q, a } of frCityFaq("fr", ortVon(cle))) {
+        if (MOIS.test(a)) fautes.push(`${cle} — ${q} : « ${a.match(MOIS)![0]} »`);
+      }
+    }
+    expect(fautes).toEqual([]);
+    // …und die metropolitane Fassung nennt sie sehr wohl, sonst misst der Test nur sich selbst.
+    const nice = frCityFaq("fr", ortVon("fr/nice")).map((x) => x.a).join(" ");
+    expect(nice).toMatch(MOIS);
+  });
+
+  it("gibt den tropischen Orten auch wirklich die tropische Antwort", () => {
+    const re = frCityFaq("fr", ortVon("re/saint-leu")).find((x) => x.q.includes("eau de mer"));
+    expect(re, "Saint-Leu hat keine Wasserfrage").toBeTruthy();
+    expect(re!.a).toContain("Sous les tropiques");
+    expect(re!.a).toContain("alizés");
+    const fr = frCityFaq("fr", ortVon("fr/biarritz")).find((x) => x.q.includes("eau de mer"));
+    expect(fr!.a).not.toContain("Sous les tropiques");
+  });
+});
+
+describe("fr-city-facts: die Guyane ist nicht die Antillen", () => {
+  it("nennt auf keiner guyanischen Seite einen Zyklon", () => {
+    // GEFUNDEN AM 08.10.2026 BEIM GEGENLESEN DES GERENDERTEN SATZES, nicht beim Lesen der
+    // Vorlage: die zweite Klimaproposition des Typs `tropical` sagte « la saison des pluies est
+    // aussi la saison cyclonique, et c'est le relief qui décide quel versant reçoit l'essentiel
+    // de l'eau ». Beides ist in Cayenne falsch. Die Guyane liegt auf FUENF Grad noerdlicher
+    // Breite, unter der Schwelle, ab der sich ein Zyklon ueberhaupt bilden kann — sie liegt
+    // ausserhalb des Guertels —, und sie ist eine Kuestenebene unter Wald, ohne Luv- und
+    // Leeseite. Der Satz stand vor dieser Passe schon auf Cayenne live und waere auf vier
+    // Seiten gewachsen. Seither hat die Guyane ihren eigenen Typ `equatorial`.
+    const fautes: string[] = [];
+    for (const [cle, f] of Object.entries(FR_VILLES)) {
+      if (f.climat !== "equatorial") continue;
+      const textes = [
+        ...FR_CITY_VIEWS.map((v) => frCityCopy(v, "fr", ortVon(cle))),
+        ...frCityFaq("fr", ortVon(cle)).map((x) => x.a),
+      ].filter(Boolean) as string[];
+      // Geprueft wird die BEHAUPTUNG, nicht das blosse Wort: eine Vorlage darf anderswo von
+      // Zyklonen sprechen, nur nicht der Guyane eine Zyklonsaison zuschreiben. Der erste Entwurf
+      // dieses Tests verbot das Wort `cyclon` ueberhaupt und fiel ueber meinen eigenen Ersatztext,
+      // der ihn in der VERNEINUNG trug — ein Waechter am falschen Gegenstand.
+      for (const t of textes) if (/saison cyclonique/i.test(t)) fautes.push(`${cle} : « ${t.slice(0, 110)}… »`);
+    }
+    expect(fautes).toEqual([]);
+  });
+
+  it("…und die Inseln sehr wohl, sonst misst der Test nur sich selbst", () => {
+    const insulaires = Object.entries(FR_VILLES).filter(([, f]) => f.climat === "tropical");
+    expect(insulaires.length).toBeGreaterThan(10);
+    const tous = insulaires.flatMap(([cle]) =>
+      FR_CITY_VIEWS.map((v) => frCityCopy(v, "fr", ortVon(cle))).filter(Boolean) as string[]);
+    expect(tous.some((t) => /cyclonique/i.test(t)), "keine einzige Insel nennt die Zyklonsaison").toBe(true);
+  });
+
+  it("gibt allen vier guyanischen Orten den aequatorialen Typ und keinem anderen", () => {
+    const eq = Object.entries(FR_VILLES).filter(([, f]) => f.climat === "equatorial").map(([k]) => k).sort();
+    expect(eq).toEqual(["gf/cayenne", "gf/kourou", "gf/matoury", "gf/saint-laurent-du-maroni"]);
   });
 });

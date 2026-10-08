@@ -110,3 +110,31 @@ export function nlRegionCopy(
 
 /** Voor de bewaker. */
 export const NL_PROVINCIE_SJABLONEN: readonly string[] = SJABLONEN;
+
+// ── DE LANDPAGINA, één pagina en de ingang van het hele land ────────────────────────────────
+//
+// /nl/country/netherlands antwoordt met 200 en `index` (gemeten 08.10.2026, 325 KB). Eronder
+// stond alleen `country.metaDesc`, en die zin is voor ELK land ter wereld dezelfde op één
+// ingevulde naam na — terwijl dit de pagina is waar een bezoeker binnenkomt die nog niet weet
+// welke stad hij zoekt.
+//
+// Één pagina, dus geen sjabloonrotatie: een vaste alinea die zegt wat het Nederlandse weer
+// Nederlands maakt, en niets wat van een meting van vandaag afhangt.
+const NEDERLAND = [
+  "Het weer in Nederland wordt door de zee gemaakt en niet door het land: geen plek ligt verder dan ongeveer honderdtachtig kilometer van open water, en het hoogste punt haalt nog geen driehonderdvijftig meter.",
+  "Daardoor komt het weer hier bijna altijd van de Atlantische Oceaan aan, in een opeenvolging van fronten die van west naar oost trekken – en daarom draait een Nederlandse verwachting eerder om de WINDRICHTING dan om de temperatuur.",
+  "Wat de ene plaats van de andere onderscheidt is dan ook niet het klimaat, want dat is overal hetzelfde, maar de ligging: hoe ver van zee, hoe hoog boven NAP, en wat voor bodem eronder zit.",
+].join(" ");
+
+/**
+ * De Nederlandse alinea voor de landpagina, of undefined.
+ *
+ * Twee controles: taal en land. Geen fiche, want er is maar één land.
+ */
+export function nlCountryCopy(countryCode: string | undefined, lang: string): string | undefined {
+  if (!isNlProvinciePagina(lang, countryCode)) return undefined;
+  return NEDERLAND;
+}
+
+/** Voor de bewaker. */
+export const NL_LAND_ALINEA = NEDERLAND;

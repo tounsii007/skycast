@@ -25,6 +25,7 @@ import { localizedBlurb } from "@/lib/seo/blurb-i18n";
 import { beachDescOverride } from "@/lib/seo/beach-desc-overrides";
 import { composeMetaDesc } from "@/lib/seo/meta-description";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
+import { frSpotCopy } from "@/lib/seo/fr-city-copy";
 import { hubStrings } from "@/lib/seo/hub-i18n";
 import { trailLd, faqLd, geoPlaceLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -50,6 +51,10 @@ import { AdInArticle, AdBanner, AdMobileBanner } from "@/components/ads";
 import { countryLabel } from "@/lib/seo/ld-place-labels";
 import { labelSep } from "@/lib/i18n-punctuation";
 import { nlBeachCopy } from "@/lib/seo/nl-beach-copy";
+import { elBeachCopy } from "@/lib/seo/el-beach-copy";
+import { esBeachCopy } from "@/lib/seo/es-beach-copy";
+import { ptBeachCopy } from "@/lib/seo/pt-beach-copy";
+import { brBeachCopy } from "@/lib/seo/br-beach-copy";
 
 const round = (n: number) => Math.round(n);
 // Eight points here rather than the sixteen of lib/units — a beach card does not need the
@@ -357,7 +362,34 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
   // "{name} is known for {blurb}." template; fall back to that template when there's no override.
   // Evergreen, per-beach context: sun angle, daylight — see city-vertical-context.ts.
   const sunContext = cityVerticalContext("beach", lang as never, { name, lat: r.lat, countryCode: r.countryCode });
+  // Paragraphe français, uniquement pour les lieux français sur la version française
+  // (lib/seo/fr-city-copy). Ces pages tirent d'un AUTRE bestand que les communes —
+  // lib/travel-data, adressé par curatedSlug — et ne portaient jusqu'ici aucun texte de
+  // pays. undefined partout ailleurs, et le rendu reste alors ce qu'il était.
+  const frContext = frSpotCopy("beach", lang, { name, countryCode: r.countryCode });
   const nlContext = nlBeachCopy(slug, lang, r.countryCode, name);
+  // Και η ελληνική παράγραφος, με την ίδια πόρτα (lib/seo/el-beach-copy). Η σελίδα αυτή δεν έχει
+  // κατώφλι πληθυσμού — κλειδώνει στο `fcAvailable` — και γι' αυτό είναι για την Ελλάδα η πιο
+  // αποδοτική: οι σελίδες ΟΙΚΙΣΜΟΥ του Ναυαγίου, του Μπάλου και του Ελαφονησίου δεν υπάρχουν
+  // καθόλου, και εκείνες της Μυκόνου και της Σαντορίνης περνούν από το PRIMARY_CITY_MIN_POP.
+  const elContext = elBeachCopy(slug, lang, r.countryCode, name);
+  // Y el párrafo español, con la misma puerta de dos mitades (lib/seo/es-beach-copy): lengua es
+  // Y país ES. Las tres capas no pueden solaparse —cada una exige un país distinto—, y las 65
+  // playas españolas ya traían una frase guía de POSTAL en español (beach-desc-overrides) que no
+  // decía nada del tiempo: el guardián mide la superposición con ella y la deja en cero.
+  const esContext = esBeachCopy(slug, lang, r.countryCode, name);
+  // E o parágrafo português, com a mesma porta de duas metades (lib/seo/pt-beach-copy): língua
+  // pt E país PT. MEDIDO a 08.10.2026: Portugal pesquisa «ondas» (60,2), «marés» no plural
+  // (37,1) e «temperatura do mar» (16,4), e a resposta portuguesa a esta última é um mecanismo
+  // que mais nenhum mercado tem assim — o afloramento costeiro, que deixa a água de agosto dez
+  // graus abaixo do ar. As 37 praias portuguesas já traziam uma frase-guia de POSTAL que não
+  // dizia nada do tempo; o guardião mede a sobreposição com ela.
+  const ptContext = ptBeachCopy(slug, lang, r.countryCode, name);
+  // E o brasileiro, que é outra camada e não a portuguesa com outro sotaque. MEDIDO a
+  // 08.10.2026: no Brasil é a MARÉ no singular que lidera (51,4) e «marés» no plural vale ZERO,
+  // enquanto em Portugal as ONDAS lideram (60,2) e as marés ficam no plural. As perguntas que o
+  // Google abre em «tempo na praia de copacabana» são sobre O MAR e a temperatura do mar.
+  const brContext = brBeachCopy(slug, lang, r.countryCode, name);
   const descOverride = beachDescOverride(slug, lang, name);
   const leadSentence = descOverride ?? (r.blurb ? dropRepeatedCountry(t("blurbLead", { name, blurb: locBlurb, country }), name, country) : undefined);
   const placeDesc = leadSentence;
@@ -472,7 +504,12 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
         {/* Evergreen, per-beach sun geometry. The hand-written lead sentence above covers 1,213 of
             the 2,405 curated beaches; this covers ALL of them and never repeats the live numbers. */}
         {sunContext && <p className="text-sm leading-relaxed text-ink-soft">{sunContext}</p>}
+        {frContext && <p className="text-sm leading-relaxed text-ink-soft">{frContext}</p>}
         {nlContext && <p className="text-sm leading-relaxed text-ink-soft">{nlContext}</p>}
+        {elContext && <p className="text-sm leading-relaxed text-ink-soft">{elContext}</p>}
+        {esContext && <p className="text-sm leading-relaxed text-ink-soft">{esContext}</p>}
+        {ptContext && <p className="text-sm leading-relaxed text-ink-soft">{ptContext}</p>}
+        {brContext && <p className="text-sm leading-relaxed text-ink-soft">{brContext}</p>}
       </div>
 
       {/* Single native in-article unit right after the hero + intro — the only ad on

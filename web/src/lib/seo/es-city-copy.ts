@@ -127,8 +127,8 @@ import {
 } from "./es-city-facts";
 
 /** Las vistas para las que hay párrafo español. Los nombres siguen EXACTAMENTE los de
- *  DeCityView y FrCityView: los mismos diecinueve puntos de engarce, así no hay nada que
- *  traducir en el sitio de llamada y hay un solo lugar que releer cuando se añada una vista. */
+ *  DeCityView, FrCityView y NlCityView, así no hay nada que traducir en el sitio de llamada y hay
+ *  un solo lugar que releer cuando se añada una vista. Son veinticinco desde el 08.10.2026. */
 export type EsCityView =
   | "weather"
   | "nowcast"
@@ -150,7 +150,31 @@ export type EsCityView =
   | "flood"
   | "outdoor"
   | "surf"
-  | "climaterisk";
+  | "climaterisk"
+  // LAS CUATRO SUBPÁGINAS DE CLIMA, añadidas el 08.10.2026. Son HERMANAS entre sí —el mismo
+  // municipio, a un clic unas de otras— y por eso cada una lleva su PROPIA clave: con una sola
+  // compartida, el lector que pasa de la proyección al riesgo de calor releería cuatro veces la
+  // misma frase sobre la misma ciudad. Es la decisión que la capa neerlandesa ya tomó el
+  // 07.10.2026, y por el mismo motivo.
+  //
+  // NO CONFUNDIR CON `climaterisk`, que está justo arriba: aquella es /climate-risk y habla de lo
+  // que el desplazamiento hace a un lugar que está donde está; estas cuatro cuelgan de
+  // /climate/<municipio>/… y hablan de la proyección misma. Ninguna plantilla de aquí repite su
+  // ángulo (la pendiente de décadas, el punto de partida, 2050 frente a la semana que viene).
+  | "climatefuture"
+  | "climatetemp"
+  | "climateheat"
+  | "climaterain"
+  // LAS DOS DEL RETIRO, añadidas después de las cuatro de clima y por detrás de ellas: el puesto
+  // en esta lista manda sobre el orden temático, porque `ES_CITY_VIEWS.indexOf(view)` gobierna la
+  // alternancia de la mecánica del clima y de los dos campos propios.
+  //
+  // Las dos están en RETIRED_VIEWS: noindex y fuera de la sitemap desde el 16./19.09.2026. Se
+  // sirven enteras a quien las abre, pero no pueden posicionar, y de ahí el recorte — tres
+  // plantillas y ni una línea más, a la medida de la capa griega, que es la única hermana que ya
+  // las tenía. Aquí el esfuerzo no se capitaliza.
+  | "faq"
+  | "airhistory";
 
 /** Las plantillas de una vista.
  *
@@ -447,6 +471,107 @@ const PLANTILLAS: Record<EsCityView, Plantillas> = {
       "El cambio climático en {nombre}, {entorno}, no se lee en un año concreto sino en la pendiente de varias décadas: lo primero que se mueve son las noches y el número de días por encima de un umbral, no la media. Y algo propio de aquí: {propio}.",
       "Las proyecciones para {nombre} ({prov}), {entorno}, hablan de 2050 y no de la semana que viene, así que se comparan con los valores normales de hoy y no con el año pasado. A eso se suma un rasgo local: {propio}.",
       "Lo que el calentamiento cambia en {nombre}, {entorno}, depende del punto de partida: bajo un {clima} {mecanica}, y un grado más no significa lo mismo en una costa que tierra adentro. Conviene saber además que {propio}.",
+    ],
+  },
+
+  // ── LAS CUATRO SUBPÁGINAS DE /climate/<municipio>/… ───────────────────────────────────────
+  //
+  // LO QUE LA PÁGINA YA DICE EN ESPAÑOL, Y QUE POR TANTO AQUÍ NO SE REPITE. El H1, el lead, el
+  // párrafo de contexto (cuatro variantes por subpágina), las cuatro preguntas frecuentes y el
+  // bloque de metodología salen de climate-change-locales/es.ts y están traducidos por completo.
+  // Entre todos ellos ya dicen: el salto de la media anual y su horquilla entre modelos, la
+  // estación que más se calienta, los días de calor y las noches tropicales, las heladas y los
+  // días de hielo, la demanda de refrigeración y de calefacción, el total de precipitación y su
+  // reparto estacional, el día más lluvioso del año, que las cifras comparan 2031–2050 con la
+  // referencia de 1991–2020, que vienen de un conjunto CMIP6 reducido a unos diez kilómetros y
+  // que NO son un pronóstico para un año concreto.
+  //
+  // Lo que ninguna de esas cadenas puede decir, porque son comunes a las treinta y cuatro
+  // lenguas, es DÓNDE ESTÁ ESTE MUNICIPIO. Eso es lo único que añaden estas doce plantillas: el
+  // entorno, el régimen de clima y el rasgo propio. Nada de cifras —ni una— porque la página las
+  // tiene todas y mejor puestas, y porque una cifra en un párrafo etiqueta lo que la página
+  // muestra (véase el encabezado, regla de la ETIQUETA y la PROMESA). Donde hace falta una
+  // magnitud va en palabras y coincide con la que la propia metodología imprime.
+  //
+  // Y NINGUNA PROMETE UNA PREVISIÓN. Estas cuatro páginas hablan de proyecciones a mediados de
+  // siglo; la palabra «previsión» no aparece en ninguna de las doce, y los plazos se nombran en
+  // décadas y estaciones, nunca en días.
+  climatefuture: {
+    base: [
+      "En {nombre}, {entorno}, una proyección pesa distinto que en el otro extremo del país: de un lado hay océano abierto y del otro un mar cerrado que se calienta más deprisa. Y algo propio de aquí: {propio}.",
+      "Un modelo reducido a unos diez kilómetros no ve el relieve de {nombre} ({prov}), {entorno}, y es ese relieve el que convierte una cifra regional en algo que se nota en la calle. Conviene saber además que {propio}.",
+      "Bajo un {clima} {mecanica}, y eso decide cuál de estos indicadores se mueve más en {nombre}, {entorno}. A eso se suma un rasgo local: {propio}.",
+    ],
+  },
+  climatetemp: {
+    base: [
+      "La temperatura de {nombre}, {entorno}, no se mueve igual de día que de noche: tierra adentro la oscilación diaria es amplia y junto al mar se estrecha, así que una media que sube no se reparte por igual entre las dos. Y en concreto: {propio}.",
+      // LA FRASE GENERAL ES EL SUJETO, NO EL MUNICIPIO. La primera versión decía «En {nombre},
+      // {entorno}, la altitud pesa tanto como la distancia al mar», y eso se lo ATRIBUÍA al
+      // municipio: de los 109 que sacan esta plantilla, 38 están a orillas del mar y a nivel del
+      // mar, y en varios el campo `propio` del mismo párrafo dice justo lo contrario —«el mar
+      // gobierna aquí la temperatura casi todo el año» (Vilanova), «la franja entre la sierra y
+      // el mar es estrecha, y eso mantiene la temperatura dentro de un margen corto» (El Masnou).
+      // Una plantilla no puede saber cuál de los dos factores manda en un sitio concreto; lo que
+      // sí puede es enunciar la comparación y dejar que el municipio se sitúe al lado.
+      "Dos municipios igual de lejos de la costa no parten de la misma temperatura: buena parte del interior del país queda por encima de los seiscientos metros, y a esa altura el aire arranca más frío. {nombre} ({prov}) está {entorno}. Hay también un detalle del sitio: {propio}.",
+      "Lo que en {nombre}, {entorno}, se llama un mes cálido se mide contra unos valores normales que se desplazan ellos mismos, de modo que el mismo mes deja de ser excepcional sin que el tiempo haya cambiado. Conviene saber además que {propio}.",
+    ],
+  },
+  climateheat: {
+    base: [
+      "El calor en {nombre}, {entorno}, tiene un escalón por encima de la noche tropical: en España se llama noche tórrida a la que no baja de veinticinco grados, y es esa la que impide descansar. Y algo propio de aquí: {propio}.",
+      "En {nombre} ({prov}), {entorno}, la piedra y el asfalto devuelven de noche el calor que el campo de alrededor ya ha soltado, y esa diferencia crece con cada episodio largo. A eso se suma un rasgo local: {propio}.",
+      "Lo que se alarga alrededor de {nombre}, {entorno}, es la temporada en la que el calor es posible y no solo su punta: con un {clima} eso añade semanas por los dos lados del verano. Y en concreto: {propio}.",
+    ],
+  },
+  climaterain: {
+    base: [
+      "El año de lluvia en {nombre}, {entorno}, no empieza en enero: en España se cuenta de octubre a septiembre, y un cambio en el total dice poco hasta saber en qué mitad de ese año cae. Y algo propio de aquí: {propio}.",
+      "En {nombre} ({prov}), {entorno}, lo que cuenta no es el agua que cae sino la que llega al embalse y al acuífero, y entre las dos se interpone un suelo más caliente. Conviene saber además que {propio}.",
+      "La diferencia entre un año húmedo y uno seco es grande en toda España, y en {nombre}, {entorno}, una proyección desplaza esa horquilla tanto como su promedio. Y en concreto: {propio}.",
+    ],
+  },
+
+  // ── PREGUNTAS FRECUENTES ──────────────────────────────────────────────────────────────────
+  //
+  // La página responde con VALORES VIVOS que cambian cada hora (FaqCityView llama a
+  // generateCityFaqs sobre el pronóstico del momento), y por encima de ellos lleva ya el párrafo
+  // de geometría solar de city-vertical-context. Este se pone justo debajo y dice lo que ninguno
+  // de los dos puede: de dónde vienen esas respuestas. Por eso habla del RÉGIMEN y no de ninguna
+  // respuesta concreta — las respuestas de abajo son de hoy y este párrafo es de siempre.
+  faq: {
+    base: [
+      "Las preguntas que se repiten sobre el tiempo en {nombre}, {entorno}, no se contestan con la cifra de esta hora sino con el régimen: un {clima} en el que {mecanica}. Y algo propio de aquí: {propio}.",
+      "Qué ropa llevar, cuándo empieza de verdad el calor, cuánto dura el invierno: en {nombre} ({prov}), {entorno}, eso se responde con los valores normales de un mes y no con el dato de un día. A eso se suma un rasgo local: {propio}.",
+      "Casi todo lo que se pregunta antes de viajar a {nombre}, {entorno}, tiene la misma raíz, y es el {clima} del sitio: {mecanica}. Conviene saber además que {propio}.",
+    ],
+  },
+
+  // ── HISTÓRICO DE CALIDAD DEL AIRE ─────────────────────────────────────────────────────────
+  //
+  // La vista muestra medias MENSUALES de partículas finas de años pasados, nombra el peor mes y
+  // compara con el valor de la OMS y con el de la UE — las dos cifras están ya en su propio
+  // bloque de preguntas. Aquí por tanto NINGÚN número y ningún periodo: la página los pone
+  // todos, y una plantilla que sirve a 415 municipios no sabe cuál es el peor mes de ninguno.
+  //
+  // Y no repite a la vista `air`, que habla del día de hoy: allí está el ICA quedándose con el
+  // peor contaminante, el reparto invierno/verano entre partículas y ozono, el viento que barre
+  // y la calima canaria. Lo propio de una SERIE es otra cosa: la repetición, el promedio anual
+  // de la recomendación, y que un mes malo puede tener causa africana y no local.
+  airhistory: {
+    base: [
+      "La serie de medias mensuales de partículas de {nombre}, {entorno}, muestra lo que una medición suelta no puede: qué meses se repiten año tras año. Y algo propio de aquí: {propio}.",
+      "La recomendación de la OMS para las partículas finas es un promedio anual, de modo que en {nombre} ({prov}), {entorno}, solo una serie larga se compara de verdad con ella. Conviene saber además que {propio}.",
+      // LA CALIMA NO ES DE TODA ESPAÑA, Y ESTA LÍNEA ESTABA EN `base`. Los episodios saharianos
+      // llegan a toda la península alguna vez, pero como RASGO de una serie son de Canarias y del
+      // sureste árido, no de Bilbao ni de Galicia. La vista `air` ya gatea su línea de calima tras
+      // `f.calima` por este mismo motivo; aquí faltaba, así que la frase bajó al pozo `calima` y
+      // esta tercera base dice otra cosa, que sí vale para los 415.
+      "Dos años con el mismo tráfico pueden dejar medias distintas en {nombre}, {entorno}: entre uno y otro lo que cambió fue el tiempo que hizo, no lo que se emitió. Y en concreto: {propio}.",
+    ],
+    calima: [
+      "Aquí algunos de los peores meses de la serie no tienen causa local: un episodio de calima mete polvo del Sáhara y sube la media de {nombre}, {entorno}, sin que el tráfico ni la industria hayan cambiado. A eso se suma un rasgo local: {propio}.",
     ],
   },
 };

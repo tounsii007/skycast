@@ -159,12 +159,15 @@ const FACTS: Record<string, CapitalCityFacts> = {
   // T Wien / Hohe Warte (4.6 km), extremes 1991-2020
   // P Wien / Hohe Warte (4.6 km), 1991-2020
   "at/vienna": { cc: "AT", setting: "where the Danube leaves the gap between the Alps and the Carpathians", signature: "that gap funnels the wind, and the city sits on the boundary between Atlantic air from the west and dry continental air from the east", second: "the heaviest rain falls in the warm half of the year, when moist air is lifted over the wooded hills along the western edge", hottest: "July and August", coldest: "January", wettest: "May and July", stat: "extremes" },
-  // T Canberra (6.8 km), extremes 1991-2020
-  // P Canberra (6.8 km), 1991-2020
-  "au/canberra": { cc: "AU", setting: "on an inland tableland at around six hundred metres, east of the Brindabella Range", signature: "the altitude and the distance from the coast give frosty winter nights and hot dry summer afternoons, both sharper than anything the coastal cities see", second: "the air is dry enough for the day-to-night swing to be wide in every season, so a hot afternoon still gives way to a cool evening", hottest: "January", coldest: "July and August", wettest: "November", driest: "April and May", stat: "extremes" },
-  // T Sydney Airport (3.6 km), extremes 1991-2020
-  // P Sydney Airport (3.6 km), 1991-2020
-  "au/sydney": { cc: "AU", setting: "around a drowned river valley on the Pacific coast, with the Blue Mountains well inland", signature: "a sea breeze turns in on most summer afternoons and takes several degrees off the coastal suburbs while the western ones stay hot", second: "the easterly troughs of autumn and winter deliver the heaviest falls, which is why the wettest part of the year here is not the warmest", hottest: "January and February", coldest: "July and August", wettest: "February and June", driest: "September and October", stat: "extremes" },
+  // AUSTRALIA IS NO LONGER IN THIS TABLE. The two rows it carried in the curated tier moved
+  // to au-city-facts on 08.10.2026, rather than being left here behind a gate that no longer
+  // reads them — a row no gate ever reads is a trap for the next guard. The reason is that
+  // the Australian measurement is not this one: `forecast` leads 137 of 162 Australian
+  // autocomplete lists where `by month` leads 91 of 221 capital lists, the horizon words are
+  // 14 and 7 rather than 14 and 30, the STATE rather than the country is the modifier every
+  // competing title carries, and the fire page is called bushfire there. A title built on
+  // this corpus's head term would be the wrong title for Melbourne. lookup() refuses
+  // cc === "AU", and the guard asserts the table holds no Australian key.
   // T no station carries a complete twelve-month temperature vector inside the rule
   // P no station carries a complete twelve-month precipitation vector inside the rule
   "aw/oranjestad": { cc: "AW", setting: "on the leeward coast of a flat island a short way off the Venezuelan shore", signature: "the island lies south of the belt the Atlantic hurricanes track through, and the trade wind crosses it with little interruption all year", second: "the rainfall is low enough for cactus and divi-divi to be the natural cover, and most of what comes falls in the last months of the year" },

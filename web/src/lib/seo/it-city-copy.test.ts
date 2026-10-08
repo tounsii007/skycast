@@ -254,6 +254,20 @@ describe("it-city-facts: la tabella", () => {
       if (/\b(?:nel|nella|in un|in una)\s+(?:paese|città|patria|capitale|borgo)(?!\p{L})/u.test(f.quadro)) {
         male.push(`${k}: quadro colloca il luogo dentro se stesso — «${f.quadro.slice(-40)}»`);
       }
+      // E non ripete la REGIONE, che la frase ha già detto due parole prima: «Balsorano si
+      // trova in Abruzzo, nella valle del Liri, dove l'Abruzzo tocca il Lazio». Trovato
+      // leggendo la charge 10; c'era anche Rende, con «in Calabria … dell'università della
+      // Calabria».
+      //
+      // TRE ESENZIONI PER NOME, e sono nomi propri, non ripetizioni: il «canale di Sicilia» è
+      // un braccio di mare che si chiama così, e Gela, Mazara del Vallo e Licata ci stanno
+      // davvero sopra. Un guardiano senza queste tre righe accuserebbe tre inquadramenti
+      // corretti — lo stesso errore dell'elenco incompleto delle preposizioni, già fatto due
+      // volte in questo file.
+      const ESENTI = new Set(["it/gela", "it/mazara-del-vallo", "it/licata"]);
+      if (!ESENTI.has(k) && new RegExp(`\\b${f.regione}(?!\\p{L})`, "u").test(f.quadro)) {
+        male.push(`${k}: quadro ripete la regione ${f.regione} — «${f.quadro}»`);
+      }
     }
     expect(male).toEqual([]);
   });
@@ -537,12 +551,34 @@ describe("it-city-copy: il periodo disegnato", () => {
     }
   }
 
-  it("disegna ogni vista per ogni localita", () => {
-    expect(resa.length).toBe(CHIAVI.length * IT_CITY_VIEWS.length);
+  it("disegna ogni vista per ogni localita, tranne il surf nell'interno", () => {
+    // `surf` e la PRIMA vista condizionata di questo strato: itCityCopy la nega dove la scheda
+    // non porta `acqua: "mare"`. Il conto va quindi scritto cosi, e non con un numero fisso —
+    // un conto che non distingue i due casi accuserebbe lo strato di un buco che e una regola.
+    const costiere = CHIAVI.filter((k) => IT_CITTA[k].acqua === "mare").length;
+    expect(resa.length).toBe(CHIAVI.length * (IT_CITY_VIEWS.length - 1) + costiere);
     const vuoti = CHIAVI.flatMap((k) =>
       IT_CITY_VIEWS.filter((v) => !itGabarito(v, "Roma", IT_CITTA[k], `${k}|${v}`)).map((v) => `${k}/${v}`),
     );
+    // itGabarito non conosce il cancello — quello sta in itCityCopy — quindi qui i gabariti
+    // devono esserci TUTTI, surf compreso: la vista esiste, e solo la chiamata a decidere.
     expect(vuoti).toEqual([]);
+  });
+
+  // ── Il cancello del surf ──────────────────────────────────────────────────────────────
+  //
+  // Senza questo test il cancello si potrebbe togliere senza che niente diventi rosso: il
+  // gabarito esiste comunque e il conto qui sopra tornerebbe a sommare tutto. Le due direzioni
+  // vanno provate entrambe — nega nell'interno, concede sulla costa.
+  it("nega il paragrafo surf dove non c'e il mare e lo concede dove c'e", () => {
+    const interno = CHIAVI.filter((k) => IT_CITTA[k].acqua !== "mare");
+    const costa = CHIAVI.filter((k) => IT_CITTA[k].acqua === "mare");
+    expect(interno.length, "nessuna localita interna: il test non proverebbe niente").toBeGreaterThan(100);
+    expect(costa.length, "nessuna localita costiera: il test non proverebbe niente").toBeGreaterThan(50);
+    const sbagliati = interno.filter((k) => itCityCopy("surf", "it", luogo(k.slice(3))));
+    expect(sbagliati.slice(0, 8), "paragrafo surf su una localita senza mare").toEqual([]);
+    const mancanti = costa.filter((k) => !itCityCopy("surf", "it", luogo(k.slice(3))));
+    expect(mancanti.slice(0, 8), "manca il paragrafo surf su una localita di mare").toEqual([]);
   });
 
   it("non lascia nessuna fuga aperta e resta un paragrafo solo", () => {
@@ -847,10 +883,48 @@ describe("it-city-copy: il sorteggio non degenera", () => {
     // gabarito — darebbe un massimo basso e una media altissima.
     expect(media, `media ${media.toFixed(2)}`).toBeGreaterThan(IT_CITY_VIEWS.length / 3 - 1.5);
     expect(media, `media ${media.toFixed(2)}`).toBeLessThan(IT_CITY_VIEWS.length / 3 + 1.5);
-    expect(peggiore.n, `peggiore: ${peggiore.a} ~ ${peggiore.b} su ${IT_CITY_VIEWS.length} viste`)
-      .toBeLessThanOrEqual(17);
+    // LA SOGLIA NON E PIU UN NUMERO SCRITTO A MANO, e il motivo e questo: stava a 17 perche le
+    // viste erano 19. L'08.10.2026 ne sono arrivate tre (river, surf, climaterisk) e il test e
+    // diventato rosso con un peggiore di 19 su 22 — che in proporzione e MIGLIORE di 17 su 19.
+    // Alzare il 17 a mano avrebbe reso verde il test senza sapere se il corpus fosse sano: e il
+    // guardiano che fissa da se il valore che dovrebbe controllare.
+    //
+    // La soglia si ricava invece dal CASO. Ogni vista pesca 1 di 3 indipendentemente, quindi le
+    // viste uguali di una coppia seguono una binomiale(n, 1/3). La soglia e il piu piccolo `s`
+    // per cui il numero ATTESO di coppie a quel livello scende sotto 0,5: una coppia lassu e
+    // normale, due sono un segnale. Il valore si muove da solo quando si aggiunge una vista o
+    // una localita, e non va ritoccato.
+    //
+    // Misurato: a 22 viste e 452.676 coppie la soglia viene 19, e la distribuzione e quella del
+    // caso — media 7,338 contro 7,333 attesi, e la coda scende 317, 53, 9, 1, 1. La
+    // degenerazione dello stableHash nudo era un'altra cosa: a 19 viste la soglia viene 16, e
+    // quel corpus aveva il peggiore a 18 con 134 coppie sopra il 16. Il criterio quindi la
+    // prende, e questo e il controllo che conta piu del numero.
+    const soglia = sogliaDalCaso(IT_CITY_VIEWS.length, coppie);
+    expect(sogliaDalCaso(19, 46056), "il criterio non riproduce piu la soglia storica").toBe(16);
+    expect(peggiore.n, `peggiore: ${peggiore.a} ~ ${peggiore.b} su ${IT_CITY_VIEWS.length} viste (soglia dal caso: ${soglia})`)
+      .toBeLessThanOrEqual(soglia);
   });
 });
+
+/** La probabilita binomiale esatta di `k` successi su `n` con p = 1/3. `n` qui sta sotto 30,
+ *  quindi il coefficiente entra in un double senza logaritmi. */
+function pmfBinomiale(n: number, k: number, p = 1 / 3): number {
+  let c = 1;
+  for (let i = 0; i < k; i++) c = (c * (n - i)) / (i + 1);
+  return c * p ** k * (1 - p) ** (n - k);
+}
+
+/** Il piu piccolo numero di viste uguali per cui il numero atteso di coppie scende sotto 0,5.
+ *  E la soglia oltre la quale una coincidenza non e piu spiegabile col caso. */
+function sogliaDalCaso(viste: number, coppie: number): number {
+  for (let s = viste; s >= 1; s--) {
+    let coda = 0;
+    for (let k = s; k <= viste; k++) coda += pmfBinomiale(viste, k);
+    if (coppie * coda >= 0.5) return s + 1;
+  }
+  return 1;
+}
 
 /** Il pezzo letterale piu lungo di un gabarito, cioe la sua impronta: fra le tre frasi di una
  *  vista e unico, mentre l'inizio puo essere una fuga e quindi vuoto. */
@@ -874,3 +948,56 @@ function estratto(s: string, re: RegExp): string {
   const m = re.exec(s);
   return m ? s.slice(Math.max(0, m.index - 25), m.index + 35) : "";
 }
+
+// ── /flood-risk e /river-weather non possono portare lo stesso paragrafo ───────────────────
+//
+// `RiverFlood` rende DUE pagine indicizzate e riceve per questo un prop `variant`. La chiamata
+// italiana lo ignorava: misurato l'08.10.2026, i due paragrafi erano identici carattere per
+// carattere su 1.083 coppie di pagine. Questo guardiano prova le due cose che servono, e la
+// seconda e quella che conta: un test sul solo testo resterebbe VERDE anche se il componente
+// tornasse a passare la costante, perche i due gabariti esistono comunque.
+describe("flood e river sono due viste, non una", () => {
+  it("rende due paragrafi diversi per ogni luogo", () => {
+    const uguali: string[] = [];
+    for (const k of CHIAVI) {
+      const ref = { slug: k.slice(3), countryCode: "IT", name: "X" };
+      const f = itCityCopy("flood", "it", ref);
+      const r = itCityCopy("river", "it", ref);
+      expect(f, `${k}: manca il paragrafo flood`).toBeTruthy();
+      expect(r, `${k}: manca il paragrafo river`).toBeTruthy();
+      if (f === r) uguali.push(k);
+    }
+    expect(uguali, "flood e river tornano la stessa frase").toEqual([]);
+  });
+
+  // `/climate-risk` ha DUE rami di render — la pagina con i dati di proiezione e quella senza —
+  // e ognuno porta il suo `<ViewProse>`. Oggi lo spagnolo sta solo nel secondo e il greco solo
+  // nel primo, quindi il paragrafo spagnolo non si vede su nessuna pagina che abbia davvero i
+  // dati. L'italiano deve stare in TUTTI E DUE, e questo si prova sulla FONTE: un test sul
+  // testo tornerebbe la frase anche con un ramo scoperto, perche la funzione non sa da quale
+  // ramo e chiamata. Stessa lezione del titolo delle capitali, che stava su un solo ramo.
+  it("aggancia climaterisk a TUTTI E DUE i rami del componente", () => {
+    const src = readSorgente("../../components/seo/ClimateRiskProfile.tsx");
+    const prose = src.match(/<ViewProse[^>]*paragraphs=\{\[[^\]]*\]\}/g) ?? [];
+    expect(prose.length, "i rami di ViewProse non sono due").toBe(2);
+    const senza = prose.filter((p) => !/itCityCopy\(\s*"climaterisk"/.test(p));
+    expect(senza.map((p) => p.slice(0, 70)), "un ramo non porta l'italiano").toEqual([]);
+  });
+
+  it("aggancia il surf al componente del mare", () => {
+    const src = readSorgente("../../components/seo/SurfWeather.tsx");
+    expect(src, "SurfWeather non chiama lo strato italiano").toMatch(/itCityCopy\(\s*"surf"/);
+    expect(src, "SurfWeather calcola itContext ma non lo rende").toMatch(/\{itContext && \(/);
+  });
+
+  it("il componente PASSA variant allo strato italiano", () => {
+    const src = readSorgente("../../components/seo/RiverFlood.tsx");
+    // La costante e il difetto; `variant` nell'argomento e la correzione.
+    expect(src, "RiverFlood chiama ancora itCityCopy con la costante \"flood\"").not.toMatch(
+      /itCityCopy\(\s*"flood"/,
+    );
+    expect(src, "RiverFlood non passa variant a itCityCopy").toMatch(
+      /itCityCopy\(\s*variant === "river"/,
+    );
+  });
+});

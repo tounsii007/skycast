@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { frViewTitle } from "@/lib/seo/fr-city-copy";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
@@ -43,7 +44,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // The heading carries the region for same-name places (place-disambiguation.ts); the <title>
   // has to match it, or the SERP row stays as ambiguous as the page used to be.
   const cityTitle = cityLabelWithRegion(cityLoc, city, lang);
-  const title = ps(lang, "heatstress.metaTitle", { city: cityTitle });
+    // Et le titre français des communes françaises, pour un défaut MESURÉ : « stress thermique »
+  // vaut ZÉRO sur Google Trends France (08.10.2026, douze mois, une seule comparaison :
+  // canicule 7,3 · risque incendie 0,0 · météo des feux 0,0 · stress thermique 0,0), et c'était
+  // le mot de tête du titre commun. « Thermomètre mouillé » est la traduction mot à mot de
+  // wet-bulb. Le mot français de la chose est CANICULE, et il vient avec VIGILANCE, qui est
+  // départementale. Voir lib/seo/fr-city-copy (frViewTitle).
+  const title = frViewTitle("heat", cityTitle, lang, city)
+    ?? ps(lang, "heatstress.metaTitle", { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.
   const description = cityVerticalDescription("heat", lang, city, ps(lang, "heatstress.metaDesc", { city: cityLoc, country: countryLoc }));

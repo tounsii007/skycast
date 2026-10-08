@@ -44,7 +44,7 @@ import { comArtigo, comPrep } from "./pt-city-facts";
 export type LusoCityView =
   | "weather" | "nowcast" | "pollen" | "air" | "uv" | "climate" | "history" | "longrange"
   | "besttime" | "heat" | "fire" | "mountain" | "solar" | "wind" | "farming" | "soaring"
-  | "confidence" | "flood" | "outdoor";
+  | "confidence" | "flood" | "outdoor" | "surf";
 
 interface Gabaritos {
   base: readonly [string, string, string];
@@ -206,6 +206,27 @@ const GABARITOS: Record<LusoCityView, Gabaritos> = {
       "Andar a pé, correr ou pedalar à volta {deCity}, {enq}, planeia-se pelo vale de calor ou pelo de chuva do dia, conforme a estação do clima {divDe}, um {clima}, aquele em que {mecanica}.",
     ],
   },
+  // ── O MAR ─────────────────────────────────────────────────────────────────────────────────
+  //
+  // Esta camada NÃO tem medição própria de Trends para o mar — os seis países não dão volume
+  // suficiente para separar fórmulas, e inventar uma ordem a partir de três valores seria
+  // adivinhar. Fica por isso o vocabulário que os dois mercados medidos TÊM em comum (o mar, a
+  // maré, a ondulação, a temperatura da água) e fica de fora tudo o que neles divergiu: nem o
+  // plural português «marés» nem o singular brasileiro em exclusivo, nem «previsão de ondas»,
+  // que em Portugal vale 0,1 e no Brasil 1,0.
+  //
+  // 45 das 109 fichas são de beira-mar; 35 têm mesmo estado do mar, quase todas angolanas (26)
+  // — a costa de Angola é, nesta camada, o litoral que conta.
+  surf: {
+    base: [
+      "O mar {emCity}, {enq}, lê-se por três coisas: a maré, que sobe e desce duas vezes por dia, a ondulação, que vem de longe, e o vento local. Em fundo, um {clima}, onde {mecanica}.",
+      "As ondas que chegam {aCity}, {enq}, nascem longe de onde quebram, e um dia de céu limpo pode trazer ondulação grande. {oCity} fica {divEm}, sob um {clima}, em que {mecanica}.",
+      "A temperatura da água {emCity}, {enq}, não acompanha a do ar e varia menos ao longo do ano do que a praia faria supor. Por baixo está um {clima}, onde {mecanica}.",
+    ],
+    fenomeno: [
+      "{oCity} fica {divEm}, {enq}, e tem uma estação com nome próprio — {fenomeno} — que marca a ondulação e o vento, não só o céu. Em fundo, um {clima}, onde {mecanica}.",
+    ],
+  },
 };
 
 export function lusoCityCopy(view: LusoCityView, lang: string, place: LusoCidadeRef): string | undefined {
@@ -227,6 +248,8 @@ export function lusoGabarito(
 ): string | null {
   const pool = GABARITOS[view];
   if (!pool) return null;
+  // A vista do mar so existe a beira-mar: sem `agua: "mar"` esta camada nao escreve nada.
+  if (view === "surf" && f.agua !== "mar") return null;
   const todos = f.fenomeno ? [...pool.base, ...(pool.fenomeno ?? [])] : [...pool.base];
   const t = todos[stableHash(semente) % todos.length];
   const vals: Record<string, string | undefined> = {

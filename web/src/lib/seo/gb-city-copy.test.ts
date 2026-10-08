@@ -1,0 +1,642 @@
+// GUARD for the English extra paragraph on UK city views (gb-city-copy + gb-city-facts).
+//
+// Modelled on us-city-copy.test.ts, and for the same reason: this paragraph goes onto 18 views
+// times 95 places, so a defect is never one page. Four groups of checks:
+//
+//   THE GATE      — nothing may render in another language, for a place outside the UK, for a
+//                   shadowed twin, or without a facts entry. And nothing for LONDON, which
+//                   capital-city-copy owns; a facts key for it would put two evergreen
+//                   paragraphs on the same view, and that is the one failure mode this layer
+//                   can cause that the others cannot.
+//   THE TEXT      — every placeholder filled, every view speaking its own BRITISH product word,
+//                   the county or the nation named, no two places alike on one view, no place
+//                   alike on two views, and the composition traps the US and German layers paid
+//                   for: a lower-case clause opening a sentence, a clause after a place clause
+//                   referring back to it, a singular verb on a tied month.
+//   THE FLOOR     — rule D of gb-city-copy: the MIDDLE template of every view must be free of
+//                   every OPTIONAL field, because nine cities have no `region` and many have no
+//                   month. Without that rung the rotation can run out and a city gets nothing.
+//                   This is the UK-specific invariant and it is why coverage is total.
+//   THE HOUSE     — the English house style. english-house-style.guard.test.ts sweeps `en:`
+//                   blocks and bare `const EN` tables; these two files are neither, so the same
+//                   rules are applied here instead of being quietly exempt.
+import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import {
+  gbCityCopy,
+  gbCityTitle,
+  gbCityFaq,
+  GB_CITY_VIEWS,
+  GB_CITY_TEMPLATES,
+  type GbCityView,
+} from "./gb-city-copy";
+import { clampTitle, titleWidth, TITLE_BODY_BUDGET } from "./title-clamp";
+import { GB_CITY_FACTS } from "./gb-city-facts";
+import { CITY_DESC_OVERRIDE_KEYS } from "./city-desc-overrides";
+import { TRANSLATION_LANGS } from "./i18n-seo";
+
+/** A place as the page supplies it. The NAME has to be title-cased: passing the raw slug makes
+ *  the "lower case after a full stop" check fire on the probe's own input instead of the copy. */
+const title = (slug: string) => slug.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
+const place = (slug: string) => ({ countryCode: "GB", name: title(slug), slug });
+const SLUGS = Object.keys(GB_CITY_FACTS);
+
+/** The four constituent countries — the facts table may carry nothing else as `nation`. */
+const NATIONS = new Set(["England", "Scotland", "Wales", "Northern Ireland"]);
+
+/** The city-regions whose council area is just the city's own name, so `region` is deliberately
+ *  absent. A tenth entry appearing here is a data error, not a new exemption. */
+const NO_REGION = new Set([
+  "aberdeen", "belfast", "bristol", "cardiff", "dundee", "edinburgh", "glasgow", "newport",
+  "swansea",
+]);
+
+/** One BRITISH product word per view — the word the searcher actually types, which for several
+ *  views is NOT the American one. "rain radar" rather than bare "radar", "pollen count" rather
+ *  than "pollen forecast", "air pollution" beside "air quality index", fourteen days rather
+ *  than ten. A view whose templates contain none of its own words is interchangeable prose. */
+const PRODUCT: Record<GbCityView, RegExp> = {
+  nowcast: /\brain radar\b|\bradar\b|\braining\b/i,
+  pollen: /\bpollen count\b|\bpollen\b|\bhay fever\b/i,
+  air: /\bair pollution\b|\bair quality index\b|\bair quality\b/i,
+  uv: /\bUV index\b|\bultraviolet\b/i,
+  climate: /\bby month\b|\bclimate\b|\byear round\b/i,
+  history: /\bweather history\b|\bhistorical weather data\b|\barchive\b/i,
+  // NOT "14-day": that number belongs to the title, where it is a promise. In a paragraph it
+  // would label a sixteen-row grid with a smaller number. See the label/promise test below.
+  longrange: /\blong-range\b|\bsixteen days\b|\boutlook\b|\bfortnight\b/i,
+  besttime: /\bbest time to visit\b|\bmonth by month\b|\bvisit\b/i,
+  heat: /\bheat warning\b|\bheat\b|\bhumidity\b/i,
+  fire: /\bwildfire\b|\bfire risk\b/i,
+  mountain: /\bmountain forecast\b|\bhill fog\b|\bhigh ground\b|\bwind chill\b/i,
+  solar: /\bsolar\b|\bpanels?\b/i,
+  wind: /\bwind\b|\bgusts?\b/i,
+  farming: /\bsoil temperature\b|\bsoil\b|\bharvest\b|\bseedbed\b/i,
+  soaring: /\bsoaring\b|\bthermals?\b|\bcloudbase\b/i,
+  confidence: /\bforecast confidence\b|\bforecast accuracy\b|\bforecast\b/i,
+  flood: /\bflood warning\b|\bflood\w*\b/i,
+  outdoor: /\boutdoors\b|\bunderfoot\b|\bdaylight\b/i,
+};
+
+/** The only facts fields that may be absent, and therefore the only ones that can gate a
+ *  template. There is deliberately no {region} slot — {area} falls back to the nation — because
+ *  a gating county emptied the first template of every view for the nine city-regions. */
+const OPTIONAL = ["{hottest}", "{coldest}", "{wettest}", "{driest}"];
+
+describe("English extra paragraph for UK places — the gate", () => {
+  it("renders nothing in any language other than English", () => {
+    for (const lang of TRANSLATION_LANGS) {
+      for (const view of GB_CITY_VIEWS) {
+        expect(gbCityCopy(view, lang, place("leeds")), `${lang}/${view}`).toBeUndefined();
+      }
+    }
+  });
+
+  it("renders nothing for a place outside the United Kingdom", () => {
+    for (const cc of ["US", "DE", "IE", "FR", "IT"]) {
+      expect(gbCityCopy("climate", "en", { countryCode: cc, name: "Leeds", slug: "leeds" }), cc)
+        .toBeUndefined();
+    }
+  });
+
+  it("renders nothing for a shadowed twin and nothing without a facts entry", () => {
+    expect(gbCityCopy("climate", "en", { ...place("leeds"), shadowed: true })).toBeUndefined();
+    expect(gbCityCopy("climate", "en", place("no-such-place"))).toBeUndefined();
+  });
+
+  it("leaves London to capital-city-copy, so no view gets two evergreen paragraphs", () => {
+    // ViewProse renders every non-undefined paragraph it is handed. capital-city-facts carries
+    // gb/london, so a key here would double it up. The absence IS the mechanism.
+    expect(GB_CITY_FACTS["london"]).toBeUndefined();
+    for (const view of GB_CITY_VIEWS) {
+      expect(gbCityCopy(view, "en", place("london")), view).toBeUndefined();
+    }
+  });
+
+  it("renders a paragraph for EVERY UK place on EVERY view", () => {
+    const bad: string[] = [];
+    for (const slug of SLUGS) {
+      for (const view of GB_CITY_VIEWS) {
+        if (!gbCityCopy(view, "en", place(slug))) bad.push(`${slug}/${view}`);
+      }
+    }
+    expect(bad.slice(0, 20).join("\n")).toBe("");
+    expect(SLUGS.length * GB_CITY_VIEWS.length).toBeGreaterThan(1600);
+  });
+});
+
+describe("English extra paragraph for UK places — the floor that guarantees coverage", () => {
+  it("confines the month fields to the THIRD template of every view", () => {
+    // Rule D, and it is a spread rule rather than a coverage one. Every gating placeholder
+    // narrows the pool, so a city with no station record falls onto whatever is left. With the
+    // months in two of three forms, such a city served ONE template across all eighteen views.
+    // Keeping them in the third leaves two always-fillable shapes.
+    const bad: string[] = [];
+    for (const view of GB_CITY_VIEWS) {
+      GB_CITY_TEMPLATES[view].forEach((t, i) => {
+        const used = OPTIONAL.filter((o) => t.includes(o));
+        if (i !== 2 && used.length) bad.push(`${view}[${i}] uses ${used.join("+")} outside the third form`);
+      });
+    }
+    expect(bad.join("\n")).toBe("");
+  });
+
+  it("has no {region} slot, because an empty one gates a whole template", () => {
+    for (const view of GB_CITY_VIEWS) {
+      for (const t of GB_CITY_TEMPLATES[view]) {
+        expect(t, `${view}: use {area}, which falls back to the nation`).not.toContain("{region}");
+      }
+    }
+  });
+
+  it("spreads one city's views across the pool instead of leaning on one template", () => {
+    // THE GUARD THE OTHER LANGUAGE LAYERS DO NOT HAVE, and the reason this one exists:
+    // "never gives one place the same paragraph on two views" is an INEQUALITY check, and a
+    // paragraph whose first two sentences are identical to twelve others still passes it. The
+    // Dutch layer was caught this way — a percentage is an alarm, not a diagnosis, and only
+    // decomposing the worst pair showed the lever was the draw and not the text.
+    //
+    // Measured here, this layer peaks at 14 of 18 and most cities sit at 10; the shipped US
+    // layer peaks at 17 and most sit at 12. The bar below is set at the measured peak, so a
+    // regression that re-gates a template shows up as a failure rather than as prose nobody
+    // reads.
+    const bad: string[] = [];
+    for (const slug of SLUGS) {
+      const heads = GB_CITY_VIEWS.map((v) => {
+        const s = gbCityCopy(v, "en", place(slug))!;
+        return s.split(/(?<=\.)\s+/).slice(0, 2).join(" ");
+      });
+      const counts = new Map<string, number>();
+      for (const h of heads) counts.set(h, (counts.get(h) ?? 0) + 1);
+      const worst = Math.max(...counts.values());
+      if (worst > 14) bad.push(`${slug}: one opening serves ${worst} of ${heads.length} views`);
+      if (counts.size < 5) bad.push(`${slug}: only ${counts.size} distinct openings`);
+    }
+    expect(bad.slice(0, 10).join("\n")).toBe("");
+  });
+
+  it("still covers a city with no region and no month at all", () => {
+    // The worst case the data can produce, constructed rather than waited for.
+    const bare = { countryCode: "GB", name: "Testville", slug: "__bare__" };
+    const facts = GB_CITY_FACTS as Record<string, unknown>;
+    facts["__bare__"] = {
+      nation: "England",
+      setting: "on a plain with nothing much around it",
+      signature: "the ground is flat in every direction",
+      second: "the wind has nothing to slow it down",
+    };
+    try {
+      for (const view of GB_CITY_VIEWS) {
+        const s = gbCityCopy(view, "en", bare);
+        expect(s, view).toBeTruthy();
+        expect(s, view).not.toMatch(/\{\w+\}/);
+      }
+    } finally {
+      delete facts["__bare__"];
+    }
+  });
+});
+
+describe("English extra paragraph for UK places — the text", () => {
+  it("fills every placeholder and stays a short paragraph", () => {
+    const bad: string[] = [];
+    for (const slug of SLUGS) {
+      for (const view of GB_CITY_VIEWS) {
+        const s = gbCityCopy(view, "en", place(slug))!;
+        if (/\{\w+\}/.test(s)) bad.push(`${slug}/${view}: unfilled placeholder`);
+        if (s.includes('"')) bad.push(`${slug}/${view}: ASCII double quote`);
+        if (/\s{2,}/.test(s)) bad.push(`${slug}/${view}: doubled space`);
+        if (/\s[.,;]/.test(s)) bad.push(`${slug}/${view}: space before punctuation`);
+        if (s.length < 180 || s.length > 700) bad.push(`${slug}/${view}: length ${s.length}`);
+      }
+    }
+    expect(bad.slice(0, 20).join("\n")).toBe("");
+  });
+
+  it("never gives two places the same paragraph on one view", () => {
+    const bad: string[] = [];
+    for (const view of GB_CITY_VIEWS) {
+      const seen = new Map<string, string>();
+      for (const slug of SLUGS) {
+        const s = gbCityCopy(view, "en", place(slug))!;
+        const prev = seen.get(s);
+        if (prev) bad.push(`${view}: ${prev} == ${slug}`);
+        else seen.set(s, slug);
+      }
+    }
+    expect(bad.slice(0, 10).join("\n")).toBe("");
+  });
+
+  it("never gives one place the same paragraph on two views", () => {
+    const bad: string[] = [];
+    for (const slug of SLUGS) {
+      const seen = new Map<string, string>();
+      for (const view of GB_CITY_VIEWS) {
+        const s = gbCityCopy(view, "en", place(slug))!;
+        const prev = seen.get(s);
+        if (prev) bad.push(`${slug}: ${prev} == ${view}`);
+        else seen.set(s, view);
+      }
+    }
+    expect(bad.slice(0, 10).join("\n")).toBe("");
+  });
+
+  it("speaks its own British product word on every view", () => {
+    const bad: string[] = [];
+    for (const view of GB_CITY_VIEWS) {
+      GB_CITY_TEMPLATES[view].forEach((t, i) => {
+        if (!PRODUCT[view].test(t)) bad.push(`${view}[${i}] carries none of its own words`);
+      });
+    }
+    expect(bad.join("\n")).toBe("");
+  });
+
+  it("names the county or the nation in every template of every view", () => {
+    // Every competitor title carries one or the other — "Leeds (West Yorkshire)" at the Met
+    // Office, "Bristol, England" at weather.com. Ours carried neither anywhere in running text.
+    const bad: string[] = [];
+    for (const view of GB_CITY_VIEWS) {
+      GB_CITY_TEMPLATES[view].forEach((t, i) => {
+        if (!t.includes("{area}") && !t.includes("{nation}")) {
+          bad.push(`${view}[${i}] names neither county nor nation`);
+        }
+      });
+    }
+    expect(bad.join("\n")).toBe("");
+  });
+
+  it("actually prints the county for a city that has one, and the nation for a city-region", () => {
+    // {area} is only worth having if it resolves to the richer value where one exists.
+    const leeds = GB_CITY_VIEWS.map((v) => gbCityCopy(v, "en", place("leeds"))!).join(" ");
+    expect(leeds).toContain("West Yorkshire");
+    const glasgow = GB_CITY_VIEWS.map((v) => gbCityCopy(v, "en", place("glasgow"))!).join(" ");
+    expect(glasgow).toContain("Scotland");
+  });
+
+  it("keeps the horizon number on the right side of the label/promise rule", () => {
+    // TWO DIFFERENT NUMBERS, deliberately, and this is the rule rather than an inconsistency:
+    //
+    //   THE LABEL     A paragraph describes what is on THIS page. buildLongRange feeds the grid
+    //                 `daily.slice(0, 16)`, so a reader can count sixteen rows — a paragraph
+    //                 saying fourteen understates it, and one saying thirty overstates it.
+    //   THE PROMISE   A title competes for a query. Fourteen days is what the British market
+    //                 types (91 of 96 cities measured); sixteen is the German word (1 of 96) and
+    //                 ten is the American one (14 of 96). Promising less than the page delivers
+    //                 misleads nobody.
+    //
+    // The Spanish layer shipped "la previsión a 14 días" as a paragraph over a sixteen-row table
+    // and had to take it back in v1.38.80. So: no horizon number in any TEMPLATE may undercut
+    // sixteen, and the TITLE must carry fourteen.
+    const all = GB_CITY_VIEWS.flatMap((v) => GB_CITY_TEMPLATES[v]);
+    for (const t of all) {
+      expect(t, `a paragraph must not undercut the sixteen rows on the page: ${t.slice(0, 50)}`)
+        .not.toMatch(/\b(?:14|10|7|5)[- ]day\b|\bfourteen[- ]day\b/i);
+      expect(t, `nor overstate it: ${t.slice(0, 50)}`).not.toMatch(/\b30[- ]day\b|\bthirty[- ]day\b/i);
+    }
+    // And the paragraph that does name the grid names it correctly.
+    expect(GB_CITY_TEMPLATES.longrange.some((t) => /\bsixteen days\b/.test(t))).toBe(true);
+    // The title, by contrast, must promise fourteen.
+    for (const slug of ["leeds", "glasgow", "bristol"]) {
+      expect(gbCityTitle(title(slug), "en", { countryCode: "GB", slug }), slug).toMatch(/14-Day/);
+    }
+  });
+
+  it("names grass and birch rather than the American ragweed", () => {
+    // Ragweed is not a British allergen; grass is the one that affects most British hay-fever
+    // sufferers. us-city-copy's pollen template names ragweed, and copying it would have been
+    // wrong in a way no structural guard would notice.
+    const pollen = GB_CITY_TEMPLATES.pollen.join(" ");
+    expect(pollen).not.toMatch(/\bragweed\b/i);
+    expect(pollen).toMatch(/\bgrass\b/i);
+    expect(pollen).toMatch(/\bbirch\b/i);
+  });
+
+  it("has three templates per view, each carrying the place name", () => {
+    for (const view of GB_CITY_VIEWS) {
+      const pool = GB_CITY_TEMPLATES[view];
+      expect(pool.length, view).toBe(3);
+      pool.forEach((t, i) => expect(t.includes("{name}"), `${view}[${i}]`).toBe(true));
+    }
+  });
+
+  it("capitalises a place clause that opens a sentence", () => {
+    const bad: string[] = [];
+    for (const slug of SLUGS) {
+      for (const view of GB_CITY_VIEWS) {
+        const s = gbCityCopy(view, "en", place(slug))!;
+        const m = /[.!?]\s+([a-z])/.exec(s);
+        if (m) bad.push(`${slug}/${view}: lower case after a full stop — "${m[1]}"`);
+      }
+    }
+    expect(bad.slice(0, 10).join("\n")).toBe("");
+  });
+
+  it("does not open two sentences in a row with the same subject phrase", () => {
+    const bad: string[] = [];
+    for (const slug of SLUGS) {
+      for (const view of GB_CITY_VIEWS) {
+        const s = gbCityCopy(view, "en", place(slug))!;
+        if ((s.match(/\bThe city\b/g) ?? []).length > 1) bad.push(`${slug}/${view}: "The city" twice`);
+        const openers = (s.match(/(?:^|[.!?]\s+)([A-Z][a-z]+ [a-z]+)/g) ?? [])
+          .map((o) => o.replace(/^[.!?]\s+/, "").toLowerCase());
+        for (let i = 1; i < openers.length; i++) {
+          if (openers[i] === openers[i - 1]) bad.push(`${slug}/${view}: repeats opener "${openers[i]}"`);
+        }
+      }
+    }
+    expect(bad.slice(0, 10).join("\n")).toBe("");
+  });
+
+  it("puts no singular verb on a tied month", () => {
+    // The month fields carry a tie honestly as "October and November", and the US run shipped
+    // "July and August is the hottest month" before a reader caught it. Here the templates and
+    // the FAQ are both phrased so that no verb agrees with a month at all — this asserts it
+    // over every rendered string rather than trusting the phrasing.
+    const bad: string[] = [];
+    const ties = SLUGS.filter((s) => {
+      const f = GB_CITY_FACTS[s];
+      return [f.hottest, f.coldest, f.wettest, f.driest].some((m) => m?.includes(" and "));
+    });
+    expect(ties.length, "no tied months in the corpus — this guard would be vacuous").toBeGreaterThan(5);
+    for (const slug of ties) {
+      const strings = [
+        ...GB_CITY_VIEWS.map((v) => gbCityCopy(v, "en", place(slug))!),
+        ...gbCityFaq("en", place(slug)).map((f) => f.a),
+      ];
+      for (const s of strings) {
+        const m = /\b(?:January|February|March|April|May|June|July|August|September|October|November|December) and (?:January|February|March|April|May|June|July|August|September|October|November|December)\b\s+(?:is|was|has|carries|brings|falls|comes)\b/.exec(s);
+        if (m) bad.push(`${slug}: singular verb on a tie — "${m[0]}"`);
+      }
+    }
+    expect(bad.slice(0, 10).join("\n")).toBe("");
+  });
+
+  it("never refers back to the content of a place clause", () => {
+    // No template can know what the clause before it said. A back-reference ("that collision is
+    // what makes the thunderstorms so reliable") only reads correctly beside one neighbour.
+    const bad: string[] = [];
+    const BACKREF = /\b(?:that collision|that contrast|this collision|that same \w+|the former|the latter|as a result of that|because of that)\b/i;
+    for (const view of GB_CITY_VIEWS) {
+      GB_CITY_TEMPLATES[view].forEach((t, i) => {
+        // Only the span AFTER a place-clause placeholder can refer back.
+        const after = t.split(/\{(?:Signature|signature|Second|second)\}/).slice(1).join(" ");
+        const m = BACKREF.exec(after);
+        if (m) bad.push(`${view}[${i}]: "${m[0]}"`);
+      });
+    }
+    expect(bad.join("\n")).toBe("");
+  });
+
+  it("has a component for every view that actually calls it", () => {
+    const dir = join(process.cwd(), "src", "components", "seo");
+    const files = [
+      "AirQuality.tsx", "BestTimeView.tsx", "ClimateCityView.tsx", "FarmingWeather.tsx",
+      "FireWeather.tsx", "ForecastConfidence.tsx", "HeatStress.tsx", "HistoryCityView.tsx",
+      "LongRangeCityView.tsx", "MountainWeather.tsx", "OutdoorWeatherView.tsx", "Pollen.tsx",
+      "RainNowcast.tsx", "RiverFlood.tsx", "SoaringWeather.tsx", "SolarWeather.tsx",
+      "UvIndex.tsx", "WindEnergy.tsx",
+    ];
+    const wired = new Set<string>();
+    for (const f of files) {
+      const txt = readFileSync(join(dir, f), "utf8");
+      for (const m of txt.matchAll(/gbCityCopy\("([a-z]+)"/g)) wired.add(m[1]);
+      // The call alone is not enough: the value has to reach the page. Two shapes do that —
+      // fifteen views list it inside <ViewProse paragraphs={[… gbContext …]}>, and
+      // LongRangeCityView and OutdoorWeatherView render it inline as {gbContext && <p …>}. So
+      // this asserts the identifier appears MORE THAN ONCE: the declaration plus at least one
+      // use. Matching only `{gbContext` would have passed the two inline views and silently
+      // exempted the other sixteen.
+      if (txt.includes("gbCityCopy")) {
+        const uses = (txt.match(/\bgbContext\b/g) ?? []).length;
+        expect(uses, `${f} declares gbContext but never renders it`).toBeGreaterThan(1);
+      }
+    }
+    const missing = GB_CITY_VIEWS.filter((v) => !wired.has(v));
+    expect(missing.join(", ")).toBe("");
+  });
+});
+
+describe("the English title of a UK city page", () => {
+  const route = () =>
+    readFileSync(join(process.cwd(), "src", "app", "(en)", "weather", "[...slug]", "page.tsx"), "utf8");
+
+  it("applies to English UK places only", () => {
+    expect(gbCityTitle("Leeds", "en", { countryCode: "GB", slug: "leeds" })).toBeTruthy();
+    for (const lang of TRANSLATION_LANGS) {
+      expect(gbCityTitle("Leeds", lang, { countryCode: "GB", slug: "leeds" }), lang).toBeUndefined();
+    }
+    expect(gbCityTitle("Boston", "en", { countryCode: "US", slug: "boston" })).toBeUndefined();
+    expect(gbCityTitle("Nowhere", "en", { countryCode: "GB", slug: "nowhere" })).toBeUndefined();
+  });
+
+  it("names the fourteen-day horizon and never the sixteen- or ten-day one", () => {
+    for (const slug of SLUGS) {
+      const t = gbCityTitle(title(slug), "en", { countryCode: "GB", slug })!;
+      expect(t, slug).toMatch(/14-Day/);
+      expect(t, slug).not.toMatch(/16-Day|10-Day/);
+    }
+  });
+
+  it("adds “, UK” only where the market was measured to type it", () => {
+    const bad: string[] = [];
+    for (const slug of SLUGS) {
+      const t = gbCityTitle(title(slug), "en", { countryCode: "GB", slug })!;
+      const has = t.includes(", UK Weather");
+      const want = GB_CITY_FACTS[slug].ukSuffix === true;
+      if (has !== want) bad.push(`${slug}: title ${has ? "has" : "lacks"} ", UK" but facts say ${want}`);
+    }
+    expect(bad.slice(0, 10).join("\n")).toBe("");
+    // The measurement found 43 of 96, London among them; London is not in this table.
+    expect(SLUGS.filter((s) => GB_CITY_FACTS[s].ukSuffix).length).toBe(42);
+  });
+
+  it("fits the budget for every city in the corpus, so the clamp never cuts the intent tail", () => {
+    const bad: string[] = [];
+    for (const slug of SLUGS) {
+      const t = gbCityTitle(title(slug), "en", { countryCode: "GB", slug })!;
+      if (titleWidth(t) > TITLE_BODY_BUDGET) bad.push(`${slug}: width ${titleWidth(t)} — "${t}"`);
+      if (clampTitle(t) !== t) bad.push(`${slug}: clamp cuts it — "${clampTitle(t)}"`);
+      // The floor: whatever rung is chosen, the city and the horizon term survive.
+      if (!t.includes(title(slug))) bad.push(`${slug}: lost the city name`);
+      if (!/14-Day/.test(t)) bad.push(`${slug}: lost the horizon term`);
+    }
+    expect(bad.slice(0, 10).join("\n")).toBe("");
+  });
+
+  it("is wired into the English weather route, after the US branch", () => {
+    const txt = route();
+    expect(txt).toMatch(/import \{ gbCityTitle \} from "@\/lib\/seo\/gb-city-copy";/);
+    // Both title sites, the resolved one and the degraded-render fallback.
+    expect((txt.match(/gbCityTitle\(/g) ?? []).length).toBe(2);
+    for (const m of txt.matchAll(/usCityTitle\([^)]*\) \?\? (\w+)\(/g)) {
+      expect(m[1], "gbCityTitle must sit directly after usCityTitle").toBe("gbCityTitle");
+    }
+  });
+});
+
+describe("the evergreen UK city FAQ", () => {
+  it("applies to English UK places only", () => {
+    expect(gbCityFaq("en", place("glasgow")).length).toBeGreaterThan(0);
+    for (const lang of TRANSLATION_LANGS) {
+      expect(gbCityFaq(lang, place("glasgow")), lang).toEqual([]);
+    }
+    expect(gbCityFaq("en", { countryCode: "DE", name: "Berlin", slug: "berlin" })).toEqual([]);
+    expect(gbCityFaq("en", { ...place("glasgow"), shadowed: true })).toEqual([]);
+    expect(gbCityFaq("en", place("no-such-place"))).toEqual([]);
+    expect(gbCityFaq("en", place("london"))).toEqual([]);
+  });
+
+  it("asks the causal question the British market actually types, where one is written", () => {
+    // The British autocompletions are "why is glasgow so rainy", "why is edinburgh so windy".
+    // Only the cities with a WRITTEN answer get one — a generated "why is it so wet" would be
+    // absurd on Cambridge, one of the driest places in the country.
+    const withWhy = SLUGS.filter((s) => GB_CITY_FACTS[s].why);
+    expect(withWhy.length).toBeGreaterThan(10);
+    for (const slug of withWhy) {
+      const faqs = gbCityFaq("en", place(slug));
+      const why = faqs.find((f) => /^Why /.test(f.q));
+      expect(why, slug).toBeTruthy();
+      expect(why!.q, slug).not.toMatch(/\{name\}/);
+      expect(why!.a, slug).not.toMatch(/\{name\}/);
+      expect(why!.q, slug).toContain(title(slug));
+      expect(why!.a.length, slug).toBeGreaterThan(120);
+    }
+    for (const slug of SLUGS.filter((s) => !GB_CITY_FACTS[s].why)) {
+      expect(gbCityFaq("en", place(slug)).some((f) => /^Why /.test(f.q)), slug).toBe(false);
+    }
+  });
+
+  it("answers with the month the facts table actually holds, and asks about rain not heat", () => {
+    const bad: string[] = [];
+    for (const slug of SLUGS) {
+      const f = GB_CITY_FACTS[slug];
+      const faqs = gbCityFaq("en", place(slug));
+      const wet = faqs.find((x) => /wettest month/.test(x.q));
+      const cold = faqs.find((x) => /coldest month/.test(x.q));
+      if (f.wettest && !wet?.a.startsWith(f.wettest)) bad.push(`${slug}: wettest answer != ${f.wettest}`);
+      if (!f.wettest && wet) bad.push(`${slug}: wettest asked without a value`);
+      if (f.coldest && !cold?.a.startsWith(f.coldest)) bad.push(`${slug}: coldest answer != ${f.coldest}`);
+      if (!f.coldest && cold) bad.push(`${slug}: coldest asked without a value`);
+      // The HOTTEST month is deliberately not asked: the derivation returned July for almost
+      // every city in the country, so 95 identical answers.
+      if (faqs.some((x) => /hottest month/.test(x.q))) bad.push(`${slug}: asks the hottest month`);
+    }
+    expect(bad.slice(0, 10).join("\n")).toBe("");
+  });
+
+  it("never gives two cities the same answer", () => {
+    const seen = new Map<string, string>();
+    const bad: string[] = [];
+    for (const slug of SLUGS) {
+      for (const f of gbCityFaq("en", place(slug))) {
+        const prev = seen.get(f.a);
+        if (prev) bad.push(`${prev} == ${slug}: "${f.a.slice(0, 60)}"`);
+        else seen.set(f.a, slug);
+      }
+    }
+    expect(bad.slice(0, 10).join("\n")).toBe("");
+  });
+
+  it("is wired into the city page", () => {
+    const txt = readFileSync(join(process.cwd(), "src", "components", "seo", "CityWeather.tsx"), "utf8");
+    expect(txt).toMatch(/import \{ gbCityFaq \} from "@\/lib\/seo\/gb-city-copy";/);
+    expect(txt).toMatch(/faqs\.push\(\.\.\.gbCityFaq\(lang, city, cityLoc\)\);/);
+  });
+});
+
+describe("UK place facts", () => {
+  it("covers every UK place that has a profile, London excepted", () => {
+    const profiled = CITY_DESC_OVERRIDE_KEYS
+      .filter((k) => k.startsWith("gb/"))
+      .map((k) => k.slice(3))
+      .filter((s) => s !== "london");
+    const missing = profiled.filter((s) => !GB_CITY_FACTS[s]);
+    expect(missing.join(", ")).toBe("");
+    expect(profiled.length).toBeGreaterThan(90);
+  });
+
+  it("carries one of the four nations, and a region only where there is one", () => {
+    const bad: string[] = [];
+    for (const [slug, f] of Object.entries(GB_CITY_FACTS)) {
+      if (!NATIONS.has(f.nation)) bad.push(`${slug}: nation "${f.nation}"`);
+      if (!f.region && !NO_REGION.has(slug)) bad.push(`${slug}: no region and not a city-region`);
+      if (f.region && NO_REGION.has(slug)) bad.push(`${slug}: has a region but is listed as a city-region`);
+    }
+    expect(bad.slice(0, 10).join("\n")).toBe("");
+    expect(Object.values(GB_CITY_FACTS).filter((f) => !f.region).length).toBe(NO_REGION.size);
+  });
+
+  it("keeps the form rules the templates depend on", () => {
+    const bad: string[] = [];
+    const MONTH = /^(?:January|February|March|April|May|June|July|August|September|October|November|December)(?: and (?:January|February|March|April|May|June|July|August|September|October|November|December))?$/;
+    for (const [slug, f] of Object.entries(GB_CITY_FACTS)) {
+      for (const k of ["setting", "signature", "second"] as const) {
+        const v = f[k];
+        if (/[.!?]$/.test(v)) bad.push(`${slug}.${k}: ends with a full stop`);
+        if (/^[A-Z]/.test(v)) bad.push(`${slug}.${k}: starts upper case`);
+        if (v.length < 30) bad.push(`${slug}.${k}: too short (${v.length})`);
+      }
+      if (f.signature === f.second) bad.push(`${slug}: signature and second are identical`);
+      for (const k of ["hottest", "coldest", "wettest", "driest"] as const) {
+        if (f[k] && !MONTH.test(f[k]!)) bad.push(`${slug}.${k}: not a month — "${f[k]}"`);
+      }
+    }
+    expect(bad.slice(0, 10).join("\n")).toBe("");
+  });
+
+  it("never repeats a place clause verbatim at another place", () => {
+    const bad: string[] = [];
+    for (const k of ["setting", "signature", "second"] as const) {
+      const seen = new Map<string, string>();
+      for (const [slug, f] of Object.entries(GB_CITY_FACTS)) {
+        const prev = seen.get(f[k]);
+        if (prev) bad.push(`${k}: ${prev} == ${slug}`);
+        else seen.set(f[k], slug);
+      }
+    }
+    expect(bad.slice(0, 10).join("\n")).toBe("");
+  });
+
+  it("finds the facts whatever the case of the slug", () => {
+    expect(gbCityCopy("climate", "en", { countryCode: "GB", name: "Leeds", slug: "LEEDS" })).toBeTruthy();
+  });
+});
+
+describe("the English house style, which the global sweep does not reach here", () => {
+  const RULES: [string, RegExp][] = [
+    ["-our", /\b(?:colors?|colored|coloring|colorful|favor(?:s|ed|ing|ite|able)?|neighbor\w*|harbor\w*|behavior\w*|honor(?:s|ed|ing|able)?|humor\w*|vapor\w*|odor\w*|flavor\w*|armor\w*)\b/i],
+    ["-re", /\b(?:centers?|centered|centering|kilometers?|millimeters?|liters?|theaters?|fibers?)\b/i],
+    ["metres", /\bmeters\b/i],
+    ["-ise", /\b\w*(?:organiz|realiz|recogniz|normaliz|analyz|summariz|specializ|categoriz|localiz|characteriz|stabiliz)\w*\b/i],
+    ["-ll-", /\b(?:traveled|traveling|canceled|labeled|modeling|signaled|fueled|leveled|totaled)\b/i],
+    ["single words", /\b(?:gray|cozy|deicing|windchill|nighttime|takeoffs?|minimums|airplane|sidewalk|aluminum|defense|license|catalog|dialog|skillful|fulfill)\b/i],
+    ["apostrophe", /[A-Za-z]’/],
+    ["toward", /\btoward\b/],
+    ["compass", /(?<![-\w])(?:north|south)(?:east|west)(?:ern|erly|erlies)?(?![-\w])/],
+    ["month range", /\b(?:January|February|March|April|May|June|July|August|September|October|November|December) through \w+/],
+  ];
+
+  const strings = [
+    ...GB_CITY_VIEWS.flatMap((v) => GB_CITY_TEMPLATES[v].map((t) => [`${v} template`, t] as const)),
+    ...Object.entries(GB_CITY_FACTS).flatMap(([slug, f]) => [
+      ...(["setting", "signature", "second"] as const).map((k) => [`${slug}.${k}`, f[k]] as const),
+      ...(f.why ? ([[`${slug}.why.a`, f.why.a]] as const) : []),
+    ]),
+  ];
+
+  it("reads the corpus it claims to guard", () => {
+    expect(strings.length).toBeGreaterThan(300);
+  });
+
+  it("keeps one house spelling", () => {
+    const bad: string[] = [];
+    for (const [where, text] of strings) {
+      for (const [name, re] of RULES) {
+        const m = re.exec(text);
+        if (m) bad.push(`${where} [${name}]: ${m[0]}`);
+      }
+    }
+    expect(bad.slice(0, 20).join("\n")).toBe("");
+  });
+});

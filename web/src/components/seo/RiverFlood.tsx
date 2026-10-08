@@ -46,6 +46,7 @@ import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { deCityCopy } from "@/lib/seo/de-city-copy";
 import { chCityCopy } from "@/lib/seo/ch-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
+import { maghrebCityCopy } from "@/lib/seo/maghreb-city-copy";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
 import { jaCityCopy } from "@/lib/seo/ja-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
@@ -55,7 +56,9 @@ import { itCityCopy } from "@/lib/seo/it-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { elCityCopy } from "@/lib/seo/el-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
+import { gbCityCopy } from "@/lib/seo/gb-city-copy";
 import { capitalCityCopy } from "@/lib/seo/capital-city-copy";
+import { auCityCopy } from "@/lib/seo/au-city-copy";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
 import { dtf } from "@/lib/intl-cache";
 
@@ -366,6 +369,13 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
   // this page (lib/seo/us-city-copy). Undefined everywhere else, and the
   // caller drops that, so at worst a paragraph is missing.
   const usContext = usCityCopy("flood", lang, city);
+  // English paragraph for UK places on the English version of this page only
+  // (lib/seo/gb-city-copy). It speaks this view's own MEASURED BRITISH product word, which is
+  // not always the American one — "rain radar" rather than "radar", birch and grass rather
+  // than ragweed, fourteen days rather than ten — and it names the county and the nation, which
+  // every competitor title carries and ours carried nowhere. Undefined everywhere else,
+  // including London, which capital-city-copy already owns, and the caller drops that.
+  const gbContext = gbCityCopy("flood", lang, city);
   // English paragraph for the world's capitals and the curated world cities, on the English
   // version of this page only (lib/seo/capital-city-copy). It speaks this view's own measured
   // English product word and names the country, which Trends ranks as a primary query modifier
@@ -377,17 +387,39 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
   // The sibling language layers above still share theirs; that is their call to make, not a
   // change to slip in here.
   const capContext = capitalCityCopy(variant === "river" ? "river" : "flood", lang, city);
+  // And the same for Australian places on the English version of this page
+  // (lib/seo/au-city-copy). It speaks this view's own MEASURED AUSTRALIAN product word —
+  // "bushfire" rather than "wildfire", "flood map", "rain radar" and its loop, "UV rating",
+  // "rainfall totals" — and names the state, which every national competitor's title carries
+  // and ours carried nowhere. Undefined everywhere else, including the capitals layer's own
+  // places, which now refuses Australia; ViewProse drops undefined.
+  const auContext = auCityCopy(variant === "river" ? "river" : "flood", lang, city);
   // Paragraphe français, uniquement pour les communes françaises sur la version
   // française de cette page (lib/seo/fr-city-copy). undefined partout ailleurs, et
   // l'appelant l'écarte, donc au pire il manque un paragraphe.
   const frContext = frCityCopy("flood", lang, city);
+  // Et le paragraphe français des villes du Maghreb, même porte et même raison : langue `fr`
+  // ET Maroc, Algérie ou Tunisie. Il nomme la région, la wilaya ou le gouvernorat — l'entité
+  // par laquelle ce marché trie ses lieux — et le mot propre à cette vue. Voir
+  // lib/seo/maghreb-city-copy. Les deux portes françaises sont disjointes par construction :
+  // fr-city-copy exige un territoire français, celle-ci les exclut.
+  // …et `variant` est PASSÉ. Ce composant rend deux pages indexées, /flood-risk et
+  // /river-weather, et onze des douze couches de langue appellent ici « flood » en dur — les
+  // deux pages portent alors le même paragraphe au caractère près (mesuré le 08.10.2026 sur
+  // Vérone). La ligne de capitalCityCopy plus haut fait déjà la distinction ; celle-ci aussi.
+  const maghrebContext = maghrebCityCopy(variant === "river" ? "river" : "flood", lang, city);
   const ptContext = ptCityCopy("flood", lang, city);
   const brContext = brCityCopy("flood", lang, city);
   const lusoContext = lusoCityCopy("flood", lang, city);
   // E lo stesso per le localita italiane sulla versione italiana: il paragrafo nomina la
   // regione — l'entita con cui il mercato italiano ordina i luoghi — e parla la parola
   // italiana misurata di questa vista. Vedi lib/seo/it-city-copy.
-  const itContext = itCityCopy("flood", lang, city);
+  // …e `variant` va PASSATO. Questo componente rende due pagine indicizzate, /flood-risk e
+  // /river-weather; con `"flood"` fisso le due portavano lo stesso paragrafo, carattere per
+  // carattere (misurato l'08.10.2026 su Verona). La riga di capitalCityCopy qui sopra lo
+  // faceva già giusto. Gli altri dieci strati hanno ancora la costante: l'incarico in corso è
+  // l'italiano, quindi qui si corregge solo questa riga, e il difetto degli altri è annotato.
+  const itContext = itCityCopy(variant === "river" ? "river" : "flood", lang, city);
   // Nederlandse alinea, uitsluitend voor plaatsen in Nederland op de Nederlandse versie
   // van deze pagina (lib/seo/nl-city-copy). Overal elders undefined, en de aanroeper laat
   // haar dan weg — in het slechtste geval ontbreekt er dus een alinea.
@@ -652,7 +684,7 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
 
 
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[sunContext, deContext, chContext, usContext, frContext, ptContext, capContext, nlContext, itContext, esContext, jaContext, elContext]} />
+      <ViewProse paragraphs={[sunContext, deContext, chContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, auContext, nlContext, itContext, esContext, jaContext, elContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

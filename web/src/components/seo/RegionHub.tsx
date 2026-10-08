@@ -16,6 +16,7 @@ import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { FaqList } from "@/components/seo/FaqList";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { nlRegionCopy } from "@/lib/seo/nl-region-copy";
+import { esRegionCopy } from "@/lib/seo/es-region-copy";
 
 export async function RegionHub({ region, lang }: { region: ResolvedRegion; lang: PageLang }) {
   // Localize the COUNTRY name for the page language (breadcrumb + H1 + FAQ) — it was the
@@ -48,6 +49,10 @@ export async function RegionHub({ region, lang }: { region: ResolvedRegion; lang
   // pagina zette tot nu toe alleen de gedeelde `region.metaDesc` onder de H1, en die zin is
   // voor elke regio ter wereld dezelfde op twee ingevulde namen na. Undefined overal elders.
   const nlContext = nlRegionCopy(region.regionSlug, lang, region.countryCode, regionLoc);
+  // Spanischer Absatz fuer die dreizehn spanischen Gemeinschaftshubs (lib/seo/es-region-copy).
+  // Dieselbe Stelle, dieselbe Form, dasselbe zweiteilige Tor — und zwei Schichten koennen sich
+  // nicht ins Gehege kommen: die niederlaendische verlangt Land NL, die spanische Land ES.
+  const esContext = esRegionCopy(region.regionSlug, lang, region.countryCode, regionLoc);
   const vars = { region: regionLoc, country };
   const regionPath = `${prefix}/weather/${region.countrySlug}/${region.regionSlug}`;
   const faqs = [1, 2, 3].map((n) => ({ q: ps(lang, `region.faqQ${n}`, vars), a: ps(lang, `region.faqA${n}`, vars) }));
@@ -80,6 +85,7 @@ export async function RegionHub({ region, lang }: { region: ResolvedRegion; lang
         <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{ps(lang, "region.h1", vars)}</h1>
         <p className="mt-2 text-sm text-ink-soft">{ps(lang, "region.metaDesc", vars)}</p>
         {nlContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{nlContext}</p>}
+        {esContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{esContext}</p>}
       </header>
 
       <section className="rounded-3xl glass p-5" aria-labelledby="region-hub-cities">

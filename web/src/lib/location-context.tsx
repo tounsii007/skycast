@@ -55,7 +55,10 @@ interface LocationState {
 const Ctx = createContext<LocationState | null>(null);
 
 export const PLACE_KEY = "weathervio.place";
-const UNITS_KEY = "weathervio.units";
+// Exportiert wie THEME_STORAGE_KEY in lib/theme: ein Test, der eine gespeicherte Einstellung
+// setzt oder loescht, soll den Schluessel nicht als Zeichenkette abschreiben muessen — sonst
+// faellt er stillschweigend aus, wenn der Schluessel sich aendert.
+export const UNITS_STORAGE_KEY = "weathervio.units";
 // Search history (the places the user has navigated to), newest first.
 const RECENT_KEY = "weathervio.recents";
 // Starred favorites — persisted separately from the search history.
@@ -203,7 +206,7 @@ export function LocationProvider({ children }: { children: ReactNode }) {
       // derive the initial default from the locale/region (US, LR, MM →
       // imperial, else metric). Computed here in the mount effect so it stays
       // SSR-safe and never triggers a hydration mismatch.
-      const u = localStorage.getItem(UNITS_KEY);
+      const u = localStorage.getItem(UNITS_STORAGE_KEY);
       if (u === "metric" || u === "imperial") setUnitsState(u);
       else setUnitsState(localeDefaultUnits());
       const r = localStorage.getItem(RECENT_KEY);
@@ -401,7 +404,7 @@ export function LocationProvider({ children }: { children: ReactNode }) {
   const setUnits = useCallback((u: UnitSystem) => {
     setUnitsState(u);
     try {
-      localStorage.setItem(UNITS_KEY, u);
+      localStorage.setItem(UNITS_STORAGE_KEY, u);
     } catch {}
   }, []);
 

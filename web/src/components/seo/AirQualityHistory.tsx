@@ -36,6 +36,7 @@ import { placeLabels } from "@/lib/seo/ld-place-labels";
 import { numRange, labelSep } from "@/lib/i18n-punctuation";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { elCityCopy } from "@/lib/seo/el-city-copy";
+import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { ViewProse } from "@/components/seo/ViewProse";
 
 const round = (n: number) => Math.round(n);
@@ -441,7 +442,7 @@ export async function AirQualityHistory({ city, lang }: { city: City; lang: Page
         </div>
       </section>
 
-      <ViewProse paragraphs={[elContext]} />
+      <ViewProse paragraphs={[esCityCopy("airhistory", lang, city), elContext]} />
       <FaqList faqs={[
         { q: aht(lang, "faqQ1", { city: cityName }), a: trendSentence ?? summary },
         { q: aht(lang, "faqQ2", { city: cityName }), a: `${worst} — ${aht(lang, "lPm25")} ${fmtNum(round1(h.monthly[(h.worstMonth ?? 1) - 1].pm25 ?? pm25), bcp)} µg/m³.` },

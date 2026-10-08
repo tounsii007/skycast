@@ -195,12 +195,14 @@ describe("the templates that build a title from a place name run it through the 
   // point is that the CALL SITE is wrapped — which is exactly what was missing.
   const CASES: Array<[file: string, needle: RegExp]> = [
     // Since v1.37.61 the English city title has a US branch in front of the shared template
-    // (lib/seo/us-city-copy, usCityTitle), and since 06.10.2026 a capital/world-city branch
-    // behind it (lib/seo/capital-city-copy, capitalCityTitle). ALL THREE have to sit inside the
-    // one clamp call, which is what this needle pins: every `??` must be INSIDE clampTitle(,
-    // not around it.
+    // (lib/seo/us-city-copy, usCityTitle), since 06.10.2026 a capital/world-city branch behind
+    // it (lib/seo/capital-city-copy, capitalCityTitle), and since 08.10.2026 a UK branch and an AUSTRALIAN one
+    // between them (lib/seo/gb-city-copy, gbCityTitle — the British horizon word is fourteen
+    // days, not the shared sixteen or the American ten). ALL FIVE have to sit inside the one
+    // clamp call, which is what this needle pins: every `??` must be INSIDE clampTitle(, not
+    // around it.
     [join(APP_DIR, "(en)", "weather", "[...slug]", "page.tsx"),
-     /clampTitle\(usCityTitle\([^)]*\) \?\? capitalCityTitle\([^)]*\) \?\? t\.metaTitle\(label\)\)/],
+     /clampTitle\(usCityTitle\([^)]*\) \?\? gbCityTitle\([^)]*\) \?\? auCityTitle\([^)]*\) \?\? capitalCityTitle\([^)]*\) \?\? t\.metaTitle\(label\)\)/],
     [join(APP_DIR, "(en)", "weather", "[...slug]", "page.tsx"), /clampTitle\(`\$\{reg\.regionName\}/],
     // Seit 06.10.2026 steht in BEIDEN Zweigen dieser Route eine deutsche Schicht vor der
     // gemeinsamen Vorlage (deCityTitle / deVariantTitle, gegated auf de+DE), inzwischen
@@ -215,13 +217,17 @@ describe("the templates that build a title from a place name run it through the 
     // Die Kette steht hier WOERTLICH, und das ist kein Formalismus: am 06.10.2026 haengte
     // die portugiesische Schicht ptTitle/ptFbTitle ein, ohne diese Zeile nachzuziehen, und
     // main war dadurch rot. Wer hier eine Schicht ergaenzt, ergaenzt sie auch hier.
+    // Am 08.10.2026 kam maghrebTitle dazu — und zwar OHNE diese Zeile nachzuziehen, womit main
+    // zum dritten Mal an derselben Stelle rot stand. Nur der erste Zweig fuehrt die Schicht:
+    // sie ist die franzoesische fuer den Maghreb, und frTitle hat im Rueckfallzweig ebenfalls
+    // kein Gegenstueck. Die zweite Nadel bleibt deshalb unveraendert.
     // Am 07.10.2026 kam die griechische Schicht (elTitle / elFbTitle) dazu. Sie stand beim
     // Rebase vor der Wahl, diese Nadel wieder schichtunabhaengig zu machen — und hat sich
     // dagegen entschieden: die woertliche Kette ist das einzige, was das Auslassen einer
     // Schicht in der Route ueberhaupt bemerkt. Die Zusage ist teurer zu pflegen und faengt
     // dafuer einen Fehler, den die lockere Fassung durchgelassen haette.
     [join(APP_DIR, "(intl)", "[lang]", "weather", "[...slug]", "page.tsx"),
-     /clampTitle\(deTitle \?\? frTitle \?\? ptTitle \?\? brTitle \?\? nlTitle \?\? jaTitle \?\? itTitle \?\? elTitle \?\? \(vs \?/],
+     /clampTitle\(deTitle \?\? frTitle \?\? maghrebTitle \?\? ptTitle \?\? brTitle \?\? nlTitle \?\? jaTitle \?\? itTitle \?\? elTitle \?\? \(vs \?/],
     [join(APP_DIR, "(intl)", "[lang]", "weather", "[...slug]", "page.tsx"),
      /clampTitle\(deFbTitle \?\? ptFbTitle \?\? brFbTitle \?\? nlFbTitle \?\? jaFbTitle \?\? itFbTitle \?\? elFbTitle \?\? \(vs \?/],
     ["src/components/seo/AirportWeatherView.tsx", /clampTitle\(s\("metaTitle"/],

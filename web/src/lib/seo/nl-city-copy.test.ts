@@ -32,7 +32,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { slugify } from "@/lib/slug";
 import { OUTLOOK_CITIES } from "@/lib/outlook-cities";
-import { NL_SITEMAP_SLUGS } from "./nl-sitemap-slugs";
+import { NL_SEAT_SLUGS, NL_SITEMAP_SLUGS } from "./nl-sitemap-slugs";
 import { localizedCity } from "@/lib/place-i18n";
 import {
   NL_CC,
@@ -200,7 +200,7 @@ describe("nl-city-facts: die Faktentabelle", () => {
   // antworten. Mit nur einer der beiden erklaerte dieser Test die halbe Tabelle faelschlich
   // fuer tot — genau das tat er, als Charge 5 landete.
   it("hat keinen Schluessel, der keinen Ort erreicht", () => {
-    const bekend = new Set([...Object.keys(NAMEN), ...NL_SITEMAP_SLUGS]);
+    const bekend = new Set([...Object.keys(NAMEN), ...NL_SITEMAP_SLUGS, ...NL_SEAT_SLUGS]);
     const dood = RIJEN.map((r) => r.slug).filter((s) => !bekend.has(s));
     expect(dood, `Schluessel ohne Ort: ${dood.join(", ")}`).toEqual([]);
   });
@@ -247,6 +247,16 @@ describe("nl-city-facts: die Faktentabelle", () => {
     zuid: "Amsterdam",
   };
 
+  // DIE DRITTE BELEGQUELLE, und sie hat eine eigene Zusage. Ein Ort mit Sitz-featureCode ist
+  // indexierbar, auch wenn er unter 20.000 liegt und die Sitemap ihn nicht bewirbt — am
+  // 08.10.2026 waren das acht Orte, die diese Kampagne uebersehen hatte, weil sie nur gegen
+  // Sitemap und outlook-cities mass. Alle acht live geprueft: 200, `index`, 572-580 KB.
+  it("deckt jeden niederlaendischen Verwaltungssitz ab", () => {
+    const mist = NL_SEAT_SLUGS.filter((s) => !NL_STEDEN[`nl/${s}`]);
+    expect(mist, `Sitz ohne Zeile: ${mist.join(", ")}`).toEqual([]);
+    expect(NL_SEAT_SLUGS.length, "Sitzliste leer oder nicht geladen").toBeGreaterThan(20);
+  });
+
   it("deckt jede niederlaendische Sitemap-URL ab, oder nennt den Grund", () => {
     const offen = NL_SITEMAP_SLUGS.filter((s) => !NL_STEDEN[`nl/${s}`] && !(s in WIJKEN));
     expect(offen, `Sitemap-URL ohne Zeile und ohne Grund: ${offen.join(", ")}`).toEqual([]);
@@ -285,7 +295,10 @@ describe("nl-city-facts: die Faktentabelle", () => {
       .sort();
     // Waechst die Zahl, hat jemand eine Zeile fuer einen Ort geschrieben, den die Sitemap gar
     // nicht fuehrt — dann ist zuerst zu pruefen, ob der Slug stimmt.
-    expect(ohneUrl.length, `Schluessel ohne Sitemap-URL: ${ohneUrl.join(", ")}`).toBeLessThanOrEqual(12);
+    // Die Sitz-Orte gehoeren NICHT in diese Zahl: sie sind indexierbar, obwohl die Sitemap sie
+    // nach Einwohnerzahl nicht bewirbt, und das ist kein Mangel sondern der Mechanismus.
+    const ohneGrund = ohneUrl.filter((s) => !NL_SEAT_SLUGS.includes(s));
+    expect(ohneGrund.length, `Schluessel ohne Sitemap-URL und ohne Sitz-Code: ${ohneGrund.join(", ")}`).toBeLessThanOrEqual(12);
   });
 
   it("gibt keinen zwei Orten dieselbe Ligging", () => {

@@ -8,6 +8,7 @@ import { lusoCityCopy } from "@/lib/seo/lusofonia-city-copy";
 import { itCityCopy, itViewTitle } from "@/lib/seo/it-city-copy";
 import { nlViewTitle } from "@/lib/seo/nl-city-copy";
 import { elCityCopy, elViewDesc, elViewTitle } from "@/lib/seo/el-city-copy";
+import { frViewTitle } from "@/lib/seo/fr-city-copy";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
@@ -88,6 +89,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // Θεσσαλονίκη έξι taxa κάνουν το 84 με 93 τοις εκατό της συνολικής γύρης του αέρα. Η ελιά
     // ήταν μέσα στα δεδομένα της σελίδας και έξω από τον τίτλο. Δες lib/seo/el-city-copy.
     ?? elViewTitle("pollen", cityTitle, lang, city)
+        // Et en français pour les communes françaises, où il manquait l'INTENTION et non le taxon :
+    // mesuré le 08.10.2026 sur « pollen lyon », le bloc « Autres questions » demande « Quel
+    // pollen en ce moment à Lyon ? » et « Quel est le pire mois pour les allergies ? », les
+    // titres en tête sont « Allergies aux pollens », « Carte des risques d'allergies au pollen »
+    // et « Le bulletin allergo-pollinique ». Le taxon dit de quoi il s'agit, « allergie » dit
+    // pourquoi on cherche. Voir lib/seo/fr-city-copy (frViewTitle).
+    ?? frViewTitle("pollen", cityTitle, lang, city)
     ?? ps(lang, "pollen.metaTitle", { city: cityTitle });
   // Deutsche Orte auf der deutschen Fassung fuehren ihren eigenen Absatz als Lead; sonst steht
   // hier fuer jede Stadt dieselbe Vorlage. Siehe lib/seo/de-city-copy (deVerticalLead).
