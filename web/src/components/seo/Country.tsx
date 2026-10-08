@@ -20,6 +20,7 @@ import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { countryLabel } from "@/lib/seo/ld-place-labels";
+import { nlCountryCopy } from "@/lib/seo/nl-region-copy";
 
 export async function Country({ countryCode, lang }: { countryCode: string; lang: PageLang }) {
   // Localized country name for the page language ("Germany" → "Deutschland" on /de) — drives
@@ -77,6 +78,12 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
       </nav>
 
       <ViewTitle view="countries" title={ps(lang, "country.h1", { country })} summary={ps(lang, "country.metaDesc", { country })} />
+      {/* Nederlandse alinea voor de landpagina (lib/seo/nl-region-copy). Hieronder stond alleen
+          de gedeelde `country.metaDesc`, en die zin is voor elk land ter wereld dezelfde op een
+          ingevulde naam na. Undefined overal elders, dus geen ander land verandert. */}
+      {nlCountryCopy(countryCode, lang) && (
+        <p className="max-w-[75ch] px-1 text-sm leading-relaxed text-ink-soft">{nlCountryCopy(countryCode, lang)}</p>
+      )}
 
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{ps(lang, "country.explore", { country })}</h2>

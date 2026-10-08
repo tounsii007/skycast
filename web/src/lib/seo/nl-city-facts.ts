@@ -630,6 +630,32 @@ export const NL_STEDEN: Readonly<Record<string, NlStadFeiten>> = {
     ligging: "rond Bakel en Milheeze, op het dekzand aan de rand van de Peel" },
   "nl/noordoostpolder": { eigen2: "Onder de jonge zeeklei ligt plaatselijk nog zand van de oude Zuiderzeebodem, en daar warmt de grond in het voorjaar eerder op", eigen: "De polder is in één keer ontworpen met rechte wegen en windsingels, en zonder die singels zou de wind over de akkers ongebroken doorlopen", prov: "Flevoland", streek: "polder",
     ligging: "rond Marknesse en Ens, op de bodem die in 1942 droogviel" },
+
+  // ── Charge 6 — die acht Orte, die NUR die Verwaltungssitz-Ausnahme oeffnet (08.10.2026) ─
+  // Alle acht liegen unter 20.000 und tragen trotzdem `index`, weil GeoNames ihnen einen
+  // Sitz-featureCode gibt. Der Landesabzug hat 22.953 Zeilen und darunter 28 mit Sitz-Code —
+  // kein einziges PPLA3, waehrend Spanien davon 5.935 hat. Die Ausnahme oeffnet hier also
+  // 28 Orte und nicht Tausende; zwanzig davon lagen schon ueber der Schranke.
+  //
+  // Fuenf sind HAUPTORT einer Gemeente, die selbst eine Zeile hat (Wolvega/Weststellingwerf,
+  // Joure/De Fryske Marren, Sellingen/Westerwolde). Zwei Seiten, ein Klick auseinander — die
+  // Gemeente-Zeile spricht ueber das GEBIET, diese ueber den ORT.
+  "nl/wolvega": { eigen2: "Op die strook zakt regen sneller weg dan in het veen ernaast, en na een natte week is dat verschil aan de weilanden te zien", eigen: "De plaats groeide aan de oude weg van Friesland naar het zuiden, op de enige grond die er het hele jaar begaanbaar was", prov: "Friesland", streek: "polder",
+    ligging: "op de smalle droge strook tussen twee Friese veengebieden" },
+  "nl/joure": { eigen2: "Bij noordwestenwind staat het water in de vaarten merkbaar hoger dan bij oostenwind, zonder dat er regen aan te pas komt", eigen: "Het water eromheen tempert de uitersten, en een strenge vorst heeft hier dagen nodig voordat het ijs draagt", prov: "Friesland", streek: "polder",
+    ligging: "waar de vaarten van het Friese merengebied samenkomen" },
+  "nl/dokkum": { eigen2: "Tussen de plaats en de Waddenzee ligt alleen nog de dijk, en de wind haalt er bijna kustwaarden", eigen: "Dit was eeuwenlang een zeehaven, tot de zeearm werd afgesloten en het water erachter zoet werd", prov: "Friesland", streek: "zeeklei",
+    ligging: "waar een oude zeearm het noordelijke kleigebied doorsnijdt, een kwartier van de Waddendijk" },
+  "nl/heeze": { eigen2: "In het vennengebied blijft op heldere nachten de koudste lucht hangen, en de eerste rijp valt er weken eerder dan in de kern", eigen: "De heide ernaast is een van de grootste van Brabant en warmt op een zonnige dag veel sterker op dan het bos eromheen", prov: "Noord-Brabant", streek: "zandgrond",
+    ligging: "tussen de Strabrechtse Heide en het beekdal ten zuidoosten van Eindhoven" },
+  "nl/grou": { eigen2: "Ondiep meerwater warmt in het voorjaar sneller op dan de zee en koelt in het najaar even snel weer af", eigen: "Hier staat het water aan alle kanten, en dat maakt de plaats tot een van de bekendste zeilplaatsen van het noorden", prov: "Friesland", streek: "polder", water: "het Pikmeer",
+    ligging: "midden tussen de Friese meren, aan het Pikmeer" },
+  "nl/sellingen": { eigen2: "Zo ver van zee loopt het verschil tussen de warmste en de koudste maand hier hoger op dan elders in de provincie", eigen: "Het zand is hier arm en droog, en de heide erop verkleurt na een droge week eerder dan het grasland op de klei in het noorden", prov: "Groningen", streek: "zandgrond",
+    ligging: "in het bos- en zandgebied tegen de Duitse grens, aan de Ruiten Aa" },
+  "nl/schiermonnikoog": { eigen2: "Bij laag water valt tussen het eiland en de vaste wal een wijde plaat droog, en die plaat warmt in de zon sneller op dan het water eromheen", eigen: "Het eiland is grotendeels nationaal park en vrijwel autovrij, en van de duinenrij tot het wad vindt de wind er nergens een obstakel", prov: "Friesland", streek: "wadden",
+    ligging: "op het kleinste bewoonde Waddeneiland, tussen Noordzee en wad" },
+  "nl/son-en-breugel": { eigen2: "Op dit doorlatende zand staat het grondwater diep, en de beek valt in een droge zomer eerder droog dan het kanaal ernaast", eigen: "Kanaal en beek kruisen elkaar hier, en de lage strook ertussen is na een hevige bui als eerste nat", prov: "Noord-Brabant", streek: "zandgrond",
+    ligging: "waar het Wilhelminakanaal de Dommel kruist, ten noorden van Eindhoven" },
 };
 
 /** Hoe een streek in lopende tekst heet, met lidwoord. Gebruikt als "{city} hoort bij
