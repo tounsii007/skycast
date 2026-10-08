@@ -227,9 +227,13 @@ describe("the templates that build a title from a place name run it through the 
     // Schicht in der Route ueberhaupt bemerkt. Die Zusage ist teurer zu pflegen und faengt
     // dafuer einen Fehler, den die lockere Fassung durchgelassen haette.
     [join(APP_DIR, "(intl)", "[lang]", "weather", "[...slug]", "page.tsx"),
-     /clampTitle\(deTitle \?\? frTitle \?\? maghrebTitle \?\? ptTitle \?\? brTitle \?\? nlTitle \?\? jaTitle \?\? itTitle \?\? elTitle \?\? \(vs \?/],
+     // `chTitle` prepended 08.10.2026 with the Swiss layer (v1.40.4), which added it to BOTH
+     // chains of this route and left the two needles here untouched — so this test was red on
+     // main until it was read. A literal needle is only as current as the last person who
+     // changed the chain, which is the price of pinning the shape instead of the behaviour.
+     /clampTitle\(chTitle \?\? deTitle \?\? frTitle \?\? maghrebTitle \?\? ptTitle \?\? brTitle \?\? nlTitle \?\? jaTitle \?\? itTitle \?\? elTitle \?\? \(vs \?/],
     [join(APP_DIR, "(intl)", "[lang]", "weather", "[...slug]", "page.tsx"),
-     /clampTitle\(deFbTitle \?\? ptFbTitle \?\? brFbTitle \?\? nlFbTitle \?\? jaFbTitle \?\? itFbTitle \?\? elFbTitle \?\? \(vs \?/],
+     /clampTitle\(chFbTitle \?\? deFbTitle \?\? ptFbTitle \?\? brFbTitle \?\? nlFbTitle \?\? jaFbTitle \?\? itFbTitle \?\? elFbTitle \?\? \(vs \?/],
     ["src/components/seo/AirportWeatherView.tsx", /clampTitle\(s\("metaTitle"/],
     ["src/components/seo/CompareDetailView.tsx", /clampTitle\(interp\(tstr\(lang, "cmp\.metaTitle"\)/],
   ];
