@@ -499,8 +499,17 @@ export const MAGHREB_VILLES: Readonly<Record<string, MaghrebVilleFaits>> = {
     cadre: "sur le plateau au sud-ouest de Constantine, dans la ville nouvelle" },
   "dz/mila": { adm: "Mila", num: "43", climat: "continental",
     cadre: "au-dessus de la vallée du Rhumel, à l'ouest de Constantine" },
-  "dz/mohammadia": { adm: "Mascara", num: "29", climat: "semi-aride",
-    cadre: "dans la plaine irriguée de l'Habra, au nord de Mascara" },
+  // ATTENTION, DEUX MOHAMMADIA EN ALGÉRIE, et le slug sert la seconde. Celle de la wilaya de
+  // Mascara (l'ancienne Perrégaux, 35,59 N / 0,07 E) est la plus connue, et c'est elle que
+  // cette ligne décrivait d'abord — à tort : le JSON-LD de la page livrée donne 36,73 N /
+  // 3,15 E, soit la commune de la banlieue EST D'ALGER, à 304 kilomètres de là. Le cadre
+  // parlait donc de la plaine de l'Habra sur une page qui montre la baie d'Alger.
+  //
+  // Trouvé en comparant les coordonnées de la PAGE à celles sur lesquelles la ligne avait été
+  // écrite ; ni le nom, ni la table de départ, ni la relecture ne pouvaient le montrer. C'est
+  // le seul instrument qui tranche un slug ambigu : la page livrée, pas la source.
+  "dz/mohammadia": { adm: "Alger", num: "16", climat: "mediterraneen",
+    cadre: "dans la banlieue est d'Alger, en bordure de la baie" },
   "dz/kolea": { adm: "Tipaza", num: "42", climat: "mediterraneen",
     cadre: "sur le Sahel, entre la Mitidja et la côte" },
   "dz/sig": { adm: "Mascara", num: "29", climat: "semi-aride",
