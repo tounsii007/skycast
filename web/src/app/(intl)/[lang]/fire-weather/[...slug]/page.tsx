@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { frViewTitle } from "@/lib/seo/fr-city-copy";
+import { nlViewTitle } from "@/lib/seo/nl-city-copy";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
@@ -48,7 +49,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // 08.10.2026 sur « risque incendie marseille », les dix premiers titres disent « risque
   // incendie » et « feux de forêt », aucun ne dit « météo des feux » — et comme pour la
   // canicule, la carte est publiée par DÉPARTEMENT. Voir lib/seo/fr-city-copy (frViewTitle).
+  // En de Nederlandse titel: `natuurbrandrisico` is het woord van de Brandweer en stond al
+  // vooraan, maar met 63 eenheden sneed de kap de staart eraf. De "risicofase" waar de
+  // Nederlandse zoekresultaten om draaien staat er bewust NIET in — die voeren wij niet.
+  // Zie lib/seo/nl-city-copy (VIEW_TITELS.fire).
   const title = frViewTitle("fire", cityTitle, lang, city)
+    ?? nlViewTitle("fire", cityTitle, lang, city)
     ?? ps(lang, "fire.metaTitle", { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.

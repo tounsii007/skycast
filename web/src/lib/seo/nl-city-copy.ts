@@ -699,8 +699,35 @@ export function nlCityFaq(
  *  confidence, air-history, mountain, outdoor, faq, history, longrange. Zeven daarvan horen bij
  *  de negentien weergaven waarvoor deze module een alinea schrijft — die alinea blijft zichtbaar
  *  voor wie de pagina opent, maar de pagina wordt niet meer aan de zoekmachine aangeboden. Een
- *  geoptimaliseerde titel is daar weggegooid werk. */
-export type NlViewTitelVue = "air" | "nowcast" | "pollen";
+ *  geoptimaliseerde titel is daar weggegooid werk.
+ *
+ *  ── 09.10.2026: ZES WEERGAVEN ERBIJ, EN DE REDEN IS EEN ANDERE DAN DE EERSTE DRIE ────────
+ *
+ *  De eerste drie stonden hier omdat het WOORD fout was (geen "AQI", geen "ambrosia", wel
+ *  "buien"). Bij deze zes is er een tweede gebrek, en dat is gemeten aan de KAP en niet aan
+ *  het woordenboek: `TITLE_BUDGET` 62 min `TITLE_SUFFIX_WIDTH` 13 laat 49 eenheden voor de
+ *  romp, en clampTitle snijdt op het eerste scheidingsteken waarvan de kop de plaats nog
+ *  draagt. Alle zes gedeelde Nederlandse sjablonen staan daarboven, dus van alle zes ziet de
+ *  SERP precies het deel ZONDER zoekwoord (met "Amsterdam" ingevuld):
+ *
+ *      uv          62  "UV-index in Amsterdam"            kwijt: zonbescherming, 7-daagse
+ *      heatstress  64  "Hittestress Amsterdam"            kwijt: de hele staart
+ *      fire        63  "Natuurbrandrisico voor Amsterdam" kwijt: gevarenindex, vooruitzicht
+ *      farming     63  "Landbouwweer Amsterdam"           kwijt: bodemtemperatuur, vocht
+ *      solar       51  "Zonne-energie Amsterdam"          kwijt: PV-opbrengst, instraling
+ *      surf        74  "Surfcondities in Amsterdam"       kwijt: golven, deining, zeegang
+ *
+ *  Bij DRIE van de zes is bovendien het leidwoord zelf niet wat de markt gebruikt — zie de
+ *  regels hieronder. Bij de andere drie klopt het leidwoord en is alleen de staart verkeerd
+ *  bezet. De eerdere nalezing van 06.10.2026 keek naar het WOORD en zag daarom niets: dat
+ *  "Landbouwweer" het goede woord is, blijft kloppen; dat de titel het afsnijdt, niet.
+ *
+ *  GEEN VAN DE ZES BELOOFT IETS WAT DE PAGINA NIET LAAT ZIEN. Dat is bij `fire` de enige
+ *  echte verleiding: de Nederlandse zoekresultaten draaien om de "risicofase 1/2/3" van de
+ *  veiligheidsregio, en die voeren wij niet — dus staat zij er niet in. */
+export type NlViewTitelVue =
+  | "air" | "nowcast" | "pollen"
+  | "uv" | "heat" | "fire" | "farming" | "solar" | "surf" | "besttime";
 
 const VIEW_TITELS: Record<NlViewTitelVue, string> = {
   // "AQI" IS GEEN NEDERLANDS WOORD HIERVOOR, en "pollen" hoort hier evenmin. De gedeelde
@@ -744,6 +771,57 @@ const VIEW_TITELS: Record<NlViewTitelVue, string> = {
   // Bij de langste plaatsnaam houdt de kop "Pollen Capelle aan den IJssel vandaag" — 37 van
   // de 49 eenheden — en valt alleen de staart weg.
   pollen: "Pollen {city} vandaag – hooikoorts, berk en gras",
+
+  // ── DE ZES VAN 09.10.2026 ────────────────────────────────────────────────────────────────
+
+  // Het LEIDWOORD klopt al: `uv index` verslaat het officiële RIVM-woord `zonkracht` met
+  // 5,4 tegen 1,1 op Trends, en "uv index <stad>" draagt rijke aanvullingen waar
+  // "zonkracht <stad>" er twee heeft. Wat eraf moet is de STAART: gevraagd worden `nu`,
+  // `per uur`, `morgen` en `vandaag` — niet "zonbescherming", dat geen enkele aanvulling
+  // noemt. "in" valt weg omdat het een eenheid kost en niets toevoegt.
+  uv: "UV-index {city} vandaag – per uur en morgen",
+
+  // `hittestress` heeft een eigen Nederlandse markt (hittestresskaartnederland.nl, de
+  // Nationale Hittestresskaart) en blijft dus leiden. Maar elk van die pagina's paart het met
+  // `gevoelstemperatuur` (Trends 6,2), en Buienradars eigen pagina heet "Actuele
+  // gevoelstemperatuur in Nederland". Dat woord stond achter de kap en komt nu ervoor.
+  heat: "Hittestress {city} – gevoelstemperatuur vandaag",
+
+  // `natuurbrandrisico` is het woord van de Brandweer en beheerst de zoekresultaten, dus het
+  // blijft. "voor" valt weg (een eenheid, geen betekenis) en de staart wordt wat de pagina
+  // ECHT toont: de droogte van weken en de wind. De "risicofase" van de veiligheidsregio
+  // staat er bewust niet in — die voeren wij niet, en een titel die haar belooft, liegt.
+  fire: "Natuurbrandrisico {city} – droogte en wind",
+
+  // `landbouwweer` blijft leiden: BASF voert het in zijn eigen titel, en het is het
+  // categoriewoord. Maar de GEVRAAGDE maat is `bodemtemperatuur` — KNMI ("Actuele
+  // bodemtemperaturen"), Meteo Noord West en Aaltjesonline voeren haar alle drie, gebonden
+  // aan `zaaien`. Zij stond achter de kap.
+  farming: "Landbouwweer {city} – bodemtemperatuur en vocht",
+
+  // HIER IS HET LEIDWOORD ZELF FOUT. "Zonne-energie", "PV-opbrengst" en "instraling" zijn
+  // vaktaal; geen van de drie komt in de Nederlandse zoekresultaten voor. Elk resultaat voert
+  // **`opbrengst zonnepanelen`** (Zonvoorspelling.nl, zonnepaneel-info, duurzaamthuislab), met
+  // `zonnevoorspelling` als tweede vorm en `zonuren` als maat — en de pagina telt uren zon,
+  // precies wat de alinea eronder ook zegt.
+  solar: "Opbrengst zonnepanelen {city} – zonuren per dag",
+
+  // OOK HIER. "Surfcondities", "deining" en "zeegang" komen niet voor. De Nederlandse leiders
+  // voeren `golfvoorspelling` (nl.surf-forecast.com) respectievelijk "Wind, golven, weer &
+  // getijde voorspelling" (Windfinder). Drie woorden uit dat veld passen in het budget, en de
+  // oude titel was met 74 eenheden de zwaarst afgesneden van alle.
+  surf: "Golfvoorspelling {city} – golven, wind en getijde",
+
+  // De zevende, en zij zat niet bij de zes omdat haar titel uit een ANDERE tabel komt
+  // (best-time-locales, niet i18n-seo-pages) en daarom buiten mijn eerste meting viel:
+  // "Beste reistijd voor {name} – weer maand per maand" is 51 eenheden, dus de SERP houdt
+  // "Beste reistijd voor Amsterdam" over en de maand verdwijnt.
+  //
+  // Het leidwoord blijft: "beste reistijd" IS de Nederlandse wending. Wat eraf moet is
+  // "voor" (een eenheid, geen betekenis) en de verdubbeling "maand per maand" — gemeten is
+  // de weerdragende vorm `klimaat <stad> per maand` / `<stad> <maand>`, want `klimaat
+  // <stad>` alleen is in het Nederlands overwegend POLITIEK.
+  besttime: "Beste reistijd {city} – weer per maand",
 };
 
 /**

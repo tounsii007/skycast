@@ -37,7 +37,7 @@ import { deCityCopy } from "@/lib/seo/de-city-copy";
 import { chCityCopy } from "@/lib/seo/ch-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { maghrebCityCopy } from "@/lib/seo/maghreb-city-copy";
-import { nlCityCopy } from "@/lib/seo/nl-city-copy";
+import { nlCityCopy, nlViewTitle } from "@/lib/seo/nl-city-copy";
 import { jaCityCopy } from "@/lib/seo/ja-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { brCityCopy } from "@/lib/seo/br-city-copy";
@@ -191,8 +191,12 @@ export async function bestTimeMetadata(segments: string[], lang: string): Promis
   // both halves (`best time to visit … is` 224 continuations, `… month by month` 222). What it
   // lacked was the country, which Trends ranks a primary query modifier and which every
   // competing SERP title carries. See lib/seo/capital-city-copy (capitalViewTitle).
+  // En de Nederlandse titel. Het leidwoord klopte — "beste reistijd" is de Nederlandse
+  // wending — maar met 51 eenheden tegen een budget van 49 sneed de kap "weer maand per
+  // maand" eraf, en de MAAND is hier het hele punt. Zie lib/seo/nl-city-copy.
   const title = auViewTitle("besttime", p.name, lang, { name: p.name, countryCode: p.countryCode, slug: p.slug })
     ?? capitalViewTitle("besttime", p.name, lang, { name: p.name, countryCode: p.countryCode, slug: p.slug })
+    ?? nlViewTitle("besttime", p.name, lang, { name: p.name, countryCode: p.countryCode, slug: p.slug })
     ?? t("metaTitle", { name: p.name });
   // Lead with the same evergreen, per-place paragraph the body opens with (localizeName ran
   // above, so p.name is already the localized name the body uses).

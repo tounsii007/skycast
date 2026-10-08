@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { deViewTitle } from "@/lib/seo/de-city-copy";
 import { chViewTitle } from "@/lib/seo/ch-city-copy";
+import { nlViewTitle } from "@/lib/seo/nl-city-copy";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
@@ -47,7 +48,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cityTitle = cityLabelWithRegion(cityLoc, city, lang);
   // Wie beim Regenradar: die gemeinsame deutsche Vorlage liegt mit 50 Einheiten knapp ueber
   // dem Deckel und verliert "& 7-Tage-Vorhersage" - den Teil, nach dem gesucht wird.
-  const title = chViewTitle("uv", cityTitle, lang, city) ?? deViewTitle("uv", cityTitle, lang, city) ?? ps(lang, "uv.metaTitle", { city: cityTitle });
+  // En de Nederlandse titel: het leidwoord klopte al — `uv index` verslaat `zonkracht` 5:1 —
+  // maar met 62 eenheden sneed de kap "zonbescherming en 7-daagse verwachting" eraf, en
+  // precies daar stond het zoekwoord. Zie lib/seo/nl-city-copy (VIEW_TITELS.uv).
+  //
+  // De Zwitserse en de Nederlandse laag sluiten elkaar uit (CH tegen NL), dus de volgorde
+  // tussen die twee doet niets; zij staan in de orde waarin zij geland zijn.
+  const title = chViewTitle("uv", cityTitle, lang, city)
+    ?? deViewTitle("uv", cityTitle, lang, city)
+    ?? nlViewTitle("uv", cityTitle, lang, city)
+    ?? ps(lang, "uv.metaTitle", { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.
   const description = cityVerticalDescription("uv", lang, city, ps(lang, "uv.metaDesc", { city: cityLoc, country: countryLoc }));

@@ -777,6 +777,73 @@ describe("nl-city-copy: die Titel der Nebenansichten", () => {
 
     const radar = nlViewTitle("nowcast", "Utrecht", "nl", UTRECHT)!;
     expect(radar).toContain("buien");
+
+    // ── Die sechs von 09.10.2026 ────────────────────────────────────────────────────────────
+    // Jede Zeile haelt EINEN gemessenen Befund fest, damit eine spaetere Umformulierung nicht
+    // unbemerkt dahin zurueckfaellt, wo die Messung „falsch" sagt.
+    const t = (v: Parameters<typeof nlViewTitle>[0]) => nlViewTitle(v, "Utrecht", "nl", UTRECHT)!;
+
+    // `uv index` 5,4 gegen `zonkracht` 1,1 — das amtliche RIVM-Wort ist das unauffindbare.
+    expect(t("uv")).toContain("UV-index");
+    expect(t("uv")).not.toContain("zonkracht");
+    expect(t("uv")).toContain("vandaag");
+
+    // `gevoelstemperatuur` MUSS vor dem Schnitt stehen; `hittestress` bleibt das Leitwort,
+    // anders als im Franzoesischen, wo „stress thermique" auf Trends null war.
+    expect(t("heat")).toContain("Hittestress");
+    expect(t("heat")).toContain("gevoelstemperatuur");
+
+    // Die Risicofase der Veiligheidsregio fuehren wir nicht — also darf der Titel sie nicht
+    // versprechen, so stark die Nachfrage danach auch ist.
+    expect(t("fire")).toContain("Natuurbrandrisico");
+    expect(t("fire")).not.toMatch(/\bfase\b/i);
+
+    // `bodemtemperatuur` ist die gefragte Messgroesse und stand hinter dem Schnitt.
+    expect(t("farming")).toContain("Landbouwweer");
+    expect(t("farming")).toContain("bodemtemperatuur");
+
+    // Hier war das LEITWORT falsch: Vaktaal statt Marktsprache.
+    expect(t("solar")).toContain("Opbrengst zonnepanelen");
+    expect(t("solar")).not.toMatch(/PV-opbrengst|instraling|Zonne-energie/);
+
+    // Und hier ebenso — dazu war dies mit 74 Einheiten der am schwersten abgeschnittene Titel.
+    expect(t("surf")).toContain("Golfvoorspelling");
+    expect(t("surf")).not.toMatch(/Surfcondities|deining|zeegang/);
+
+    // Die siebte, aus einer anderen Tabelle: die MAAND ist hier das ganze Versprechen und lag
+    // hinter dem Schnitt. „voor" und die Verdoppelung „maand per maand" sind weg.
+    expect(t("besttime")).toContain("Beste reistijd");
+    expect(t("besttime")).toContain("per maand");
+    expect(t("besttime")).not.toContain("maand per maand");
+  });
+
+  // EIN TITEL, DEN KEINE ROUTE AUFRUFT, IST TOTER TEXT — und von aussen ist das nicht zu
+  // sehen: die Funktion liefert brav eine Zeichenkette, der Waechter oben ist gruen, und die
+  // Seite liefert weiter die gemeinsame Vorlage aus. Genau diese Falle hat in dieser Schicht
+  // schon einmal zugeschlagen (city-vertical-context nennt die Radarseite `rain`, nicht
+  // `nowcast`), darum liest dieser Test die ROUTEN und nicht die Tabelle.
+  it("wird fuer jede Ansicht der Tabelle auch wirklich von einer Route aufgerufen", () => {
+    // Pfade ab `src/`, denn NICHT jeder Titel haengt an einer Route: `besttime` wird in der
+    // KOMPONENTE gesetzt (bestTimeMetadata), und wer hier nur unter app/ sucht, haelt eine
+    // wirksame Verdrahtung fuer eine fehlende — oder umgekehrt.
+    const ORT: Readonly<Record<keyof typeof NL_VIEW_TITELS, string>> = {
+      air: "app/(intl)/[lang]/air-quality/[...slug]/page.tsx",
+      nowcast: "app/(intl)/[lang]/rain-nowcast/[...slug]/page.tsx",
+      pollen: "app/(intl)/[lang]/pollen/[...slug]/page.tsx",
+      uv: "app/(intl)/[lang]/uv-index/[...slug]/page.tsx",
+      heat: "app/(intl)/[lang]/heat-stress/[...slug]/page.tsx",
+      fire: "app/(intl)/[lang]/fire-weather/[...slug]/page.tsx",
+      farming: "app/(intl)/[lang]/farming-weather/[...slug]/page.tsx",
+      solar: "app/(intl)/[lang]/solar-weather/[...slug]/page.tsx",
+      surf: "app/(intl)/[lang]/surf-weather/[...slug]/page.tsx",
+      besttime: "components/seo/BestTimeView.tsx",
+    };
+    for (const view of Object.keys(NL_VIEW_TITELS) as (keyof typeof NL_VIEW_TITELS)[]) {
+      const ort = ORT[view];
+      expect(ort, `${view}: kein Ort in dieser Liste`).toBeTruthy();
+      const src = readFileSync(join(process.cwd(), "src", ort), "utf8");
+      expect(src.includes(`nlViewTitle("${view}"`), `${ort} ruft nlViewTitle("${view}") nicht auf`).toBe(true);
+    }
   });
 
   it("haelt jeden Ansichtstitel im Budget, auch beim laengsten Ortsnamen", () => {

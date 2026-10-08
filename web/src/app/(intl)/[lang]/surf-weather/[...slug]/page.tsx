@@ -7,6 +7,7 @@ import { getSurfCached } from "@/lib/seo/surf-cached";
 import { hasSurfData } from "@/lib/seo/data-quality";
 import { SITE_URL } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
+import { nlViewTitle } from "@/lib/seo/nl-city-copy";
 import { pathHreflang, isSeoLang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { ogCityImage } from "@/lib/seo/og-url";
@@ -44,7 +45,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // The heading carries the region for same-name places (place-disambiguation.ts); the <title>
   // has to match it, or the SERP row stays as ambiguous as the page used to be.
   const cityTitle = cityLabelWithRegion(cityLoc, city, lang);
-  const title = ps(lang, "surf.metaTitle", { city: cityTitle });
+  // De Nederlandse titel, de zwaarst afgesneden van alle: 74 eenheden tegen een budget van
+  // 49, zodat de SERP alleen "Surfcondities in {stad}" overhield. En dat leidwoord is er
+  // geen: de Nederlandse leiders voeren `golfvoorspelling` (nl.surf-forecast.com) en "Wind,
+  // golven, weer & getijde voorspelling" (Windfinder). Zie lib/seo/nl-city-copy.
+  const title = nlViewTitle("surf", cityTitle, lang, city)
+    ?? ps(lang, "surf.metaTitle", { city: cityTitle });
   // Esta vista no pasaba por ningún compositor de lead: su descripción era la plantilla cruda,
   // la misma frase en las 1.344 páginas de surf del sitio. Donde el municipio español tiene
   // ficha, lidera ahora su propio párrafo — el mismo que el cuerpo pone, así que lo que el

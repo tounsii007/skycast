@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { frViewTitle } from "@/lib/seo/fr-city-copy";
+import { nlViewTitle } from "@/lib/seo/nl-city-copy";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
@@ -50,7 +51,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // le mot de tête du titre commun. « Thermomètre mouillé » est la traduction mot à mot de
   // wet-bulb. Le mot français de la chose est CANICULE, et il vient avec VIGILANCE, qui est
   // départementale. Voir lib/seo/fr-city-copy (frViewTitle).
+  // En de Nederlandse titel. Anders dan in het Frans is `hittestress` hier GEEN leeg woord —
+  // het heeft een eigen markt (hittestresskaartnederland.nl, de Nationale Hittestresskaart) en
+  // blijft dus leiden. Maar elk van die pagina's paart het met `gevoelstemperatuur`, en dat
+  // woord stond met 64 eenheden achter de kap. Zie lib/seo/nl-city-copy.
   const title = frViewTitle("heat", cityTitle, lang, city)
+    ?? nlViewTitle("heat", cityTitle, lang, city)
     ?? ps(lang, "heatstress.metaTitle", { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.
