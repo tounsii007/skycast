@@ -75,6 +75,7 @@
 import { stableHash } from "./stable-hash";
 import { localizedCity } from "@/lib/place-i18n";
 import { deStadtFakten, type DeStadtFakten } from "./de-city-facts";
+import { deOrtslage } from "./de-city-districts";
 
 /** Die Ansichten, für die ein deutscher Zusatzabsatz geschrieben ist. Die Namen folgen den
  *  Schlüsseln, die `city-vertical-context` und `city-vertical-links` schon benutzen, damit an
@@ -296,12 +297,41 @@ export function deCityCopy(view: DeCityView, lang: string, place: DeCityPlace): 
  * Muttersprachler geschrieben; dies hier ist der Lückenfüller, nicht sein Ersatz. Der Aufrufer
  * schreibt darum `cityDescOverride(…) ?? deCityProfile(…)` und nie umgekehrt.
  */
+/**
+ * Ein Satz zur LAGE für deutsche Ortsseiten ohne Fakteneintrag – fast alle sind Stadtteile.
+ *
+ * Gemessen an der Produktion am 08.10.2026: 148 der 160 deutschen Sitemap-Slugs ohne
+ * Fakteneintrag sind INDEXIERBAR und trugen deshalb alle dieselbe blanke Vorlage als Snippet
+ * („Aktuelles Wetter für Altona, Deutschland: Temperatur, gefühlte Temperatur …"). Ein Satz zur
+ * Lage macht daraus ein Snippet, das den Ort einordnet – und beantwortet die Frage, die bei
+ * mehrdeutigen Namen zuerst kommt: WELCHES Kreuzberg, welches Niendorf, welches Linden. Die
+ * Autovervollständigung zeigt, dass das keine erfundene Frage ist: `wetter kreuzberg ` führt auf
+ * die Rhön, `wetter niendorf ` auf die Ostsee, `wetter linden ` nach Hessen.
+ *
+ * Mehr als die Lage steht hier nicht, und das ist Absicht – die Begründung steht in
+ * de-city-districts.ts. Kurz: über die Wetterunterschiede zwischen den Stadtteilen EINER Stadt
+ * liegen keine Daten vor, und der Satz behauptet Position, nicht Zugehörigkeit.
+ */
+function deOrtslageSatz(place: DeCityPlace): string | undefined {
+  const lage = deOrtslage(place.slug);
+  if (!lage) return undefined;
+  const name = localizedCity(place.name, "de", place.countryCode);
+  // Der Bezugsort MUSS durch localizedCity: in lib/outlook-cities, aus dem die Zuordnung stammt,
+  // stehen die englischen Exonyme. Ohne diese Zeile stand im deutschen Snippet „nordöstlich von
+  // Munich" – gemessen betrifft das Munich, Cologne, Nuremberg und Hanover.
+  const ort = localizedCity(lage.ort, "de", "DE");
+  // Unter zwei Kilometern ist die Himmelsrichtung Rauschen: St. Pauli liegt 1,9 km vom Hamburger
+  // Zentrum, St. Johann 1,0 km von Saarbrücken – beide sind die Mitte und nicht ihr Rand.
+  if (lage.km < 2) return `${name} liegt mitten in ${ort}.`;
+  return `${name} liegt rund ${Math.round(lage.km)} km ${lage.richtung} von ${ort}.`;
+}
+
 export function deCityProfile(lang: string, place: DeCityPlace): string | undefined {
   if (lang !== "de") return undefined;
   if (place.countryCode?.toUpperCase() !== "DE") return undefined;
   if (place.shadowed) return undefined;
   const f = deStadtFakten(place.slug);
-  if (!f) return undefined;
+  if (!f) return deOrtslageSatz(place);
   const name = localizedCity(place.name, "de", place.countryCode);
   // BEIDE Praegungssaetze, nicht nur einer. Mit nur einem waere dieser Absatz eine echte
   // Teilmenge genau der Nebenansicht, deren Vorlage denselben Satz gezogen hat - zwei Seiten
