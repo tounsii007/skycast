@@ -22,6 +22,9 @@ import { AU_CITY_FACTS, AU_CITY_KEYS, AU_CITY_WRITTEN_KEYS, auCityFacts } from "
 import { CAPITAL_CITY_KEYS } from "./capital-city-facts";
 import { capitalCityCopy, capitalCityTitle } from "./capital-city-copy";
 import { SEPARATORS, titleWidth, TITLE_BODY_BUDGET } from "./title-clamp";
+import { cityDescOverride } from "./city-desc-overrides";
+import { composeMetaDesc } from "./meta-description";
+import { seoDict } from "./i18n-seo";
 
 /** A place built from a table key, as the callers pass one in. */
 function placeOf(slug: string) {
@@ -709,6 +712,102 @@ describe("the FAQ", () => {
       const cold = auCityFaq("en", placeOf(slug), placeOf(slug).name)
         .find((x) => x.q.includes("coldest"))!;
       expect(cold.a, slug).toContain(f.setting!);
+    }
+  });
+});
+
+describe("the city portraits", () => {
+  // The fourteen Australian places that carry a hand-written profile in city-desc-overrides.
+  // That paragraph is a different surface from everything above: it is the lead of the MAIN
+  // weather page's meta description, in all 34 languages. Only the `en` field was touched.
+  const PORTRAITS: Array<[string, string, string]> = [
+    ["sydney", "Sydney", "New South Wales"],
+    ["melbourne", "Melbourne", "Victoria"],
+    ["canberra", "Canberra", "Australian Capital Territory"],
+    ["brisbane", "Brisbane", "Queensland"],
+    ["perth", "Perth", "Western Australia"],
+    ["cairns", "Cairns", "Queensland"],
+    ["gold-coast", "Gold Coast", "Queensland"],
+    ["adelaide", "Adelaide", "South Australia"],
+    ["hobart", "Hobart", "Tasmania"],
+    ["darwin", "Darwin", "Northern Territory"],
+    ["alice-springs", "Alice Springs", "Northern Territory"],
+    ["devonport", "Devonport", "Tasmania"],
+    ["launceston", "Launceston", "Tasmania"],
+    ["geraldton", "Geraldton", "Western Australia"],
+  ];
+
+  it("keeps the place and the state in the lead composeMetaDesc actually cuts", () => {
+    // NOT a check on the paragraph — a check on the CUT. composeMetaDesc takes the last clause
+    // boundary inside its budget, and the first version of this batch put the state in a
+    // comma apposition: "The Mersey reaches Bass Strait at Devonport, Tasmania, where …" was
+    // cut at the comma AFTER Devonport, so the state never reached the SERP at all while the
+    // paragraph plainly contained it. Three of the fourteen had to be restructured so the state
+    // sits INSIDE the first clause rather than beside it. Asserting the paragraph would have
+    // passed all three.
+    const t = seoDict("en");
+    const bad: string[] = [];
+    for (const [slug, name, state] of PORTRAITS) {
+      const lead = cityDescOverride({ countryCode: "AU", slug, name } as never, "en", name);
+      expect(lead, `${slug} has no English profile`).toBeTruthy();
+      const head = composeMetaDesc(lead, t.metaDesc(name, "Australia")).split("—")[0];
+      if (!head.includes(name)) bad.push(`${slug}: no place name in the lead — "${head.trim()}"`);
+      if (!head.includes(state)) bad.push(`${slug}: no state in the lead — "${head.trim()}"`);
+    }
+    expect(bad).toEqual([]);
+  });
+
+  it("names a month measured on the same station normals", () => {
+    // Google's own People-also-ask asks for the month on every Australian SERP read, and the
+    // profiles named none. The month has to be the one au-city-facts derived, not a plausible
+    // one: two sources for one claim on one page is how a page contradicts itself.
+    for (const [slug, name] of PORTRAITS) {
+      const f = auCityFacts(slug)!;
+      const text = cityDescOverride({ countryCode: "AU", slug, name } as never, "en", name)!;
+      const months = MONTHS.filter((m) => text.includes(m));
+      expect(months.length, `${slug} names no month`).toBeGreaterThan(0);
+      // 1. NO INVENTED EXTREME. Every month the profile names as an extreme must appear in the
+      //    row. A SEASON RANGE is exempt and that distinction is a finding, not a loophole:
+      //    Perth's "the rain is concentrated between May and September", Cairns' "from December
+      //    to April" and Darwin's "from May to October" are statements about the shape of the
+      //    year, which no station normal names and which are evergreen either way. The first
+      //    version of this check had no exemption and failed on Perth — correctly, in the sense
+      //    that May is in none of its four fields, and wrongly, because nothing claims it is.
+      const MR = "(?:January|February|March|April|May|June|July|August|September|October|November|December)";
+      const withoutRanges = text.replace(
+        new RegExp(`(?:between|from)\\s+${MR}\\s+(?:and|to)\\s+${MR}`, "g"), " ");
+      const inRow = new Set(
+        (["hottest", "coldest", "wettest", "driest"] as const)
+          .flatMap((k) => (f[k] ?? "").split(" and "))
+          .filter(Boolean),
+      );
+      for (const m of MONTHS.filter((x) => withoutRanges.includes(x))) {
+        expect(inRow.has(m), `${slug} names ${m} outside a range, and it is in no field of its row`)
+          .toBe(true);
+      }
+
+      // 2. THE ANCHORED PATTERNS, and anchored is the point. Two earlier versions tried to
+      //    window the text — 80 characters, then "up to the next keyword" — and both misread
+      //    Sydney, because English puts the month on either side of its word: "the cold bottoms
+      //    out in July" but "June is the wettest month". A window cannot know which, so the
+      //    check reads only the four shapes the corpus actually uses and ignores the rest.
+      const M = "(January|February|March|April|May|June|July|August|September|October|November|December)";
+      const PAT: Array<[RegExp, "hottest" | "coldest" | "wettest" | "driest"]> = [
+        [new RegExp(`heat peaks? in ${M}(?: and ${M})?`, "g"), "hottest"],
+        [new RegExp(`cold bottoms out in ${M}(?: and ${M})?`, "g"), "coldest"],
+        [new RegExp(`${M}(?: and ${M})? (?:is|are) the wettest month`, "g"), "wettest"],
+        [new RegExp(`${M}(?: and ${M})? the driest`, "g"), "driest"],
+      ];
+      for (const [re, field] of PAT) {
+        for (const m of text.matchAll(re)) {
+          const claimed = m.slice(1).filter(Boolean);
+          const v = f[field];
+          expect(v, `${slug}: claims a ${field} month the table does not have — "${m[0]}"`)
+            .toBeTruthy();
+          expect(v!.split(" and ").sort(), `${slug}: "${m[0]}" vs table ${field} "${v}"`)
+            .toEqual(claimed.sort());
+        }
+      }
     }
   });
 });
