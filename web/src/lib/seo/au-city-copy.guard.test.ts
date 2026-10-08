@@ -197,6 +197,39 @@ describe("templates", () => {
     }
   });
 
+  it("gives every view its own FIRST clause, on all three variants", () => {
+    // MEASURED ON THE RENDERED TEXT, not inferred: variant 2 of 19 of the 20 views opened with
+    // the identical string "{Name}, {state} lies {setting}." That clause is exactly what
+    // composeMetaDesc takes as the lead, so every view of one place that drew variant 2 entered
+    // the SERP with the same description opening — on average 6.3 of 20 views per place, and 10
+    // of 20 for Hobart, which has no coldest month and therefore falls back to the month-free
+    // variant more often. The radar view was already correct, which is what made the pattern
+    // visible at all.
+    const leads = new Map<string, string>();
+    for (const v of AU_CITY_VIEWS) {
+      for (const [i, t] of AU_CITY_TEMPLATES[v].entries()) {
+        const lead = t.slice(0, t.search(/[.;]/) >= 0 ? t.search(/[.;]/) : t.length);
+        const prev = leads.get(lead);
+        expect(prev, `${v}[${i}] shares its first clause with ${prev}`).toBeUndefined();
+        leads.set(lead, `${v}[${i}]`);
+      }
+    }
+  });
+
+  it("says 'in' a place and not 'at' one", () => {
+    // Found by READING the 620 rendered paragraphs, not by any rule: five templates said "What a
+    // rooftop array at Adelaide", "Wind at Ballarat", "What a soaring day at Bendigo" — 53
+    // rendered paragraphs in all. "At" takes a point, not a settlement; it is right for an
+    // airport and wrong for a city, and it was inherited verbatim from the American templates
+    // where the same wording sits today. Every guard in this file was green while it shipped.
+    for (const v of AU_CITY_VIEWS) {
+      for (const [i, t] of AU_CITY_TEMPLATES[v].entries()) {
+        expect(/\bat \{[Nn]ame\}/.test(t), `${v}[${i}]: "at {name}" — a place takes "in"`)
+          .toBe(false);
+      }
+    }
+  });
+
   it("claims no capital status and no climate zone", () => {
     // Two rows of this table are national or state capitals and 156 are not. The capital layer
     // had two templates saying "a capital in {country}" and said it about Porto.

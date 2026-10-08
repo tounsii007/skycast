@@ -401,18 +401,64 @@ export function frGabarit(view: FrCityView, city: string, f: FrVilleFaits, grain
  *     reprise telle quelle ; les six concurrents en tête de SERP écrivent tous « 15 jours ».
  *   • « par heure » valait 1. La place qu'il occupait coûtait le mot le plus demandé.
  *
- * La coupure tombe donc APRÈS « aujourd'hui et demain » : clampTitle coupe au dernier
- * séparateur qui tient encore, et un nom de commune long doit perdre « Prévisions à 15 jours »
- * plutôt que « demain ».
+ * La coupure tombe donc APRÈS « demain » : clampTitle coupe au dernier séparateur qui tient
+ * encore, et un nom de commune long doit perdre l'horizon plutôt que « demain ».
  *
  * POURQUOI PAS DANS LA VORLAGE COMMUNE : elle sert aussi /fr/weather/italy/rome. La changer
  * serait changer des pages françaises de villes ÉTRANGÈRES, hors de ce que ce passage touche.
  *
- * L'appelant passe le résultat tel quel à `clampTitle` ; rien n'est coupé ici.
+ * ── MESURÉ LE 08.10.2026, ET LA QUEUE NE PARTAIT JAMAIS ───────────────────────────────────
+ * La rédaction précédente était « Météo {city} aujourd'hui et demain — Prévisions à 15 jours ».
+ * Elle fait 55 unités pour « Apt », le plus court nom de commune de la table, contre 49 de
+ * budget : clampTitle coupait la queue de TOUTES les communes sans exception. Compté sur les
+ * 593 fiches, après coupure : « demain » 593 fois, « 15 jours » ZÉRO fois. La formule était
+ * écrite, elle n'a jamais été servie. Le garde-fou ne l'avait pas vu parce qu'il lisait le
+ * GABARIT et non le titre coupé — c'est corrigé dans fr-city-copy.test.ts.
+ *
+ * ── CE QUE LA QUEUE MORTE A LAISSÉ LIBRE : LE CODE POSTAL ─────────────────────────────────
+ * Mesuré le 08.10.2026 sur google.fr, requêtes « météo verdun », « météo pontarlier »,
+ * « météo saint-lô » : les SIX concurrents en tête portent le code postal dans leur titre —
+ * « METEO Verdun (55100) », « Meteo Verdun (55100) - Meuse », « Météo Verdun (55100) -
+ * Prévisions météo à 15 jours ». Et pour « météo verdun » Google mélange dans la même page
+ * Verdun (55), Verdun-sur-Garonne (82600) et Verdun-sur-Meuse : à cette taille de commune,
+ * l'HOMONYME est le vrai problème de classement, et le code postal est ce qui le tranche.
+ * Les communes homonymes sont justement celles au nom COURT — Verdun, Saint-Louis, Clermont,
+ * Croix, Vire, Die, Apt — donc celles qui ont la place de le porter.
+ *
+ * « aujourd'hui » a cédé cette place. Je n'ai pas pu relire Google Trends dans cette session
+ * (le panneau ne finit pas de charger), donc la décision tient à ce que les pages elles-mêmes
+ * affichent : dans les « recherches associées » des trois communes mesurées, « demain » sort
+ * 3 fois sur 3 et l'échelle d'horizons (10, 14, 15, 20, 25 jours) 3 fois sur 3, tandis
+ * qu'« aujourd'hui » ne sort qu'une fois sur 3. C'est le plus faible des trois, et un titre
+ * de page météo le dit déjà par ce qu'il est.
+ *
+ * LA VIRGULE N'EST PAS UNE COQUETTERIE : c'est le séparateur que clampTitle peut manger.
+ * Mesuré sur les 593 fiches — « (cp) — demain, 15 jours » garde l'horizon sur 511 communes,
+ * « (cp) — demain et 15 jours » sur 466. Deux rédactions qui semblaient tout garder,
+ * « (cp) aujourd'hui et demain, 15 jours » et « aujourd'hui et demain (cp) », sont des
+ * mirages : sans tiret cadratin clampTitle ne trouve aucun point de coupe, rend le titre
+ * INTACT à 66 unités (c'est la panne décrite dans title-clamp.ts:159) et c'est Google qui
+ * coupe ensuite, au même endroit mais sans choisir.
+ *
+ * LE CLAMP EST ICI, comme dans frViewTitle, et `keep` reçoit le nom de la commune : la route
+ * appelle clampTitle SANS keep, et c'est exactement le cas où la recherche de séparateur peut
+ * échouer et rendre un titre non coupé.
  */
+const CITY_TITRE: Titre = {
+  avecCp: "Météo {city} ({cp}) — demain, 15 jours",
+  // Sans fiche, pas de code postal — et la place qu'il occupait revient à l'horizon horaire,
+  // qui sort 2 fois sur 3 en recherche associée (« Météo Pontarlier heure par heure »).
+  sansCp: "Météo {city} — demain, 15 jours, heure par heure",
+};
+
+/** Pour le garde-fou : les gabarits bruts du titre de la page principale. */
+export const FR_CITY_TITRE: Readonly<Titre> = CITY_TITRE;
+
 export function frCityTitle(label: string, lang: string, place: FrVilleRef): string | undefined {
   if (!estPageFrFr(lang, place.countryCode)) return undefined;
-  return `Météo ${label} aujourd'hui et demain — Prévisions à 15 jours`;
+  const cp = frVilleFaits(place)?.cp;
+  const gabarit = cp ? CITY_TITRE.avecCp! : CITY_TITRE.sansCp;
+  return clampTitle(frInterpolate(gabarit, { city: label, cp }, false), undefined, label);
 }
 
 /**

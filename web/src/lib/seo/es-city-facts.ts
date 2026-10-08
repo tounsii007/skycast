@@ -464,8 +464,100 @@ export function esPaginaEsEs(lang: string, countryCode?: string): boolean {
 //      18   no indexables: en sombra (`salamanca`, `castrillon`) o bajo el suelo sin rango de
 //           sede (`benalmadena-costa`, `renedo`, `petrel`, `egues-ibiriku`, `ames`, …)
 //
-// Y 97 municipios MÁS, de 15 000 a 20 000 habitantes, tienen página indexable por esa misma
-// exención y ninguna línea. Son la campaña siguiente, no esta.
+// Y los municipios de 15 000 a 20 000 habitantes tienen página indexable por esa misma
+// exención. Esa era «la campaña siguiente», y está cerrada: el recuento va justo debajo.
+//
+// ── LA FRANJA DE 15 000 A 20 000, CONTADA DE NUEVO (08./09.10.2026) ───────────────────────
+//
+// El párrafo anterior decía «97 municipios MÁS». Esa cifra NO se heredó: se volvió a levantar
+// desde las fuentes, y sale otra. Las fuentes, las dos del mismo día:
+//
+//   GeoNames ES.txt   volcado completo de España (download.geonames.org/export/dump/ES.zip),
+//                     30 655 filas de clase P utilizables, 6 034 de ellas PPLA3. Es la MISMA
+//                     fuente de la que se carga el almacén de lugares de producción
+//                     (scripts/load-geonames-db.mjs), no una lista auxiliar.
+//   Wikidata          SPARQL sobre P772 (el código INE del municipio) y P1082. 8 133 municipios
+//                     en total, que es el número de municipios que tiene España.
+//
+// Y se leyó DOS VECES, por caminos distintos: el valor «truthy» de P1082 y la serie completa de
+// declaraciones con su P585, quedándose con la más reciente. Las dos lecturas dan **132**
+// municipios en la franja y coinciden municipio por municipio — ninguno sobra ni falta en una
+// respecto de la otra. Esa coincidencia es la razón para fiarse de la cifra.
+//
+//   132   filas de Wikidata con población entre 15 000 y 20 000
+//    −1   Fuencarral, que NO es un municipio: código INE 28509 y cifra de 2005, porque fue
+//         anexionado a Madrid en 1950. Wikidata conserva el municipio histórico con su último
+//         censo, y el slug `fuencarral` sirve hoy al DISTRITO madrileño (PPLX a 723 m). Como esa
+//         página SÍ es indexable, el caso parece un hueco de verdad hasta que se lo mide.
+//   131   municipios de verdad en la franja
+//    99   con página indexable (estado + canónica + robots, medidos uno por uno en producción)
+//    32   sin página indexable: contestan 200 y `noindex, follow`
+//     0   sin ficha a propósito
+//
+// SE CERRÓ EN DOS SESIONES QUE TRABAJARON EN PARALELO, y conviene decirlo porque la tabla no lo
+// enseña: 64 de las 99 entraron con v1.39.91 y las 35 restantes —Madrid, Aragón, las dos
+// Castillas, Extremadura, Canarias, Illes Balears, Asturias, Cantabria, Navarra y el resto— con
+// esta. Las dos listas se midieron por separado y se solapan sin contradecirse: las 64 son un
+// subconjunto exacto de las 99, y ninguna de las dos sesiones puso una ficha donde la otra ya
+// había puesto otra.
+//
+// CÓMO SE RECONOCE EL MUNICIPIO DISUELTO, Y CÓMO NO. Por la FECHA de la cifra: 131 de las 132
+// llevan `2025-01-01` y una sola `2005-01-01`. El número INE alto NO sirve de criterio —
+// Barañáin (31901), Lasarte-Oria (20902), Zizur Mayor (31907) y Santomera (30901) también
+// tienen un 9xx y son municipios de CREACIÓN reciente, perfectamente vigentes.
+//
+// `cabra` CAMBIÓ DE FRANJA ENTRE LAS DOS CAMPAÑAS. La de los 20 000 la midió por encima del
+// umbral (GeoNames le da 21 352) y la dejó sin línea; el padrón de 1 de enero de 2025 la sitúa
+// en 19 986 y Wikidata en 19 995. Las dos lecturas la ponen por debajo, de modo que pertenece a
+// esta franja. Un municipio en el filo no es el error de nadie: es la razón de medir la
+// población contra la FUENTE y no contra la campaña anterior.
+//
+// ── LA TRAMPA DEL SLUG, OTRA VEZ, Y ESTA VEZ VISTA ANTES DE ESCRIBIR ──────────────────────
+//
+// La campaña anterior descubrió tarde que `rosas`, `ribeira` y `sant-josep` servían a otro
+// lugar que el que su ficha describía. En esta franja la misma clase apareció DOS veces, y se
+// vio antes de escribir una línea porque cada candidato se midió por su página:
+//
+//     slug `vivero`    el nombre castellano de Viveiro — pero la página de ese slug es OTRO
+//                      lugar y lleva `noindex`. La del municipio es `es/viveiro`, y ahí está la
+//                      ficha. Escribirla en `vivero` habría puesto el texto en una página
+//                      noindex de otro sitio.
+//     slug `mos`       lo sostiene un lugar de LUGO (pop. 14 650); el municipio de Pontevedra
+//                      que se llama así no tiene fila propia en el volcado, y su página
+//                      (`guizan`) es noindex. No lleva ficha, y es correcto.
+//
+// El nombre a solas habría elegido el slug equivocado en NUEVE de los 131: canovelles,
+// laudio-llodio, poio, viveiro, guizan, sotrondio, lasarte, leliana y el-arahal. Lo que lo
+// evitó fue medir la PÁGINA: por municipio, un conjunto de candidatos sacado del nombre
+// castellano, de todas las etiquetas y alias de Wikidata en es/ca/gl/eu y de las filas de
+// GeoNames a menos de 6 km —317 slugs para 132 municipios—, y la página del municipio es la
+// que lleva sus coordenadas en el JSON-LD a menos de 8 km.
+//
+// ── LOS ALIAS QUE CANONIZAN SOBRE UN SLUG YA CUBIERTO ─────────────────────────────────────
+//
+// Medidos, no supuestos. Los que un lector podría teclear de verdad:
+//
+//     callosa-del-segura       → es/callosa-de-segura        cubierto
+//     san-celoni               → es/sant-celoni              cubierto
+//     villalvilla              → es/villalbilla              cubierto
+//     guardamar-de-segura      → es/guardamar-del-segura     cubierto
+//     mungia-munguia           → es/mungia                   cubierto
+//     hondarribi               → es/hondarribia              cubierto
+//     ejea                     → es/ejea-de-los-caballeros    cubierto
+//     pasaia-pasajes           → es/pasaia                   cubierto
+//     viveiro-vivero           → es/viveiro                  cubierto
+//
+// Ninguno necesita ficha: la canónica ya apunta a la página que la tiene.
+//
+// Y UN HALLAZGO QUE NO ES DE ESTA CAPA, pero que la medición dejó a la vista: el resolutor
+// acepta un slug que no conoce y lo sirve con la página de un lugar de nombre PARECIDO, con
+// 200 y canónica propia de ese otro lugar, a cientos de kilómetros —
+// `villa-de-santa-brigida` → `villa-de-ves` (1 809 km), `caldas-de-montbuy` → `caldas-de-reis`
+// (898 km), `cabezas-de-san-juan` → `cabezas-del-pozo` (455 km), `xiva-de-bunyol` → `bunyola`
+// (294 km), `cuart-de-la-uerba` → `quart-de-poblet` (que además SÍ tiene ficha). Son 42 casos
+// entre los candidatos de esta campaña. Ninguno está en la sitemap y ninguno se corrige aquí:
+// queda anotado porque es la clase «slug inventado por parecido de nombre», y el sitio la
+// resuelve con un 200 en lugar de un 404.
 //
 // ── LOS QUE SE QUEDAN SIN FICHA A PROPÓSITO, Y NO ES OLVIDO ───────────────────────────────
 //
@@ -721,6 +813,42 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     entorno: "en el llano cerealista del sur de la comarca, a unos seiscientos setenta metros",
     rasgo: "el término no tiene un metro de desnivel que cuente y el arroyo que lo cruza solo lleva agua detrás de la lluvia, de modo que nada modera aquí la noche",
     matiz: "las hoyas sin salida del llano se llenan de charcas con el agua de marzo, se quedan en barro seco en junio y en polvo hasta que vuelve el otoño",
+  },
+  "es/alpedrete": {
+    prov: "Madrid", ccaa: "Comunidad de Madrid", clima: "mediterraneo-continentalizado",
+    entorno: "en el piedemonte del Guadarrama, sobre el granito del batolito de la sierra",
+    rasgo: "la roca desnuda de las canteras guarda el calor del día mejor que la hierba de alrededor, y la escarcha de la mañana se le va bastante antes",
+    matiz: "la nieve cuaja aquí varios días en cada invierno entre diciembre y marzo, y las heladas se alargan hasta el mes de abril",
+  },
+  "es/guadarrama": {
+    prov: "Madrid", ccaa: "Comunidad de Madrid", clima: "mediterraneo-continentalizado",
+    entorno: "al pie del puerto que cruza la sierra hacia Castilla, a casi mil metros",
+    rasgo: "el collado de encima es uno de los pasos más bajos de toda la sierra y por él se cuela el aire de la meseta del norte cuando sopla de aquel lado",
+    matiz: "la nieve es un hecho corriente de enero a marzo y el puerto se cierra algún día de cada invierno, mientras en la capital no cae nada",
+  },
+  "es/meco": {
+    prov: "Madrid", ccaa: "Comunidad de Madrid", clima: "mediterraneo-continentalizado",
+    entorno: "en el corredor del Henares, sobre la campiña del extremo oriental",
+    rasgo: "la campiña de arcilla no retiene el calor como el asfalto de los pueblos grandes, y la noche se enfría aquí antes que a diez kilómetros",
+    matiz: "el periodo sin heladas no llega a seis meses, de mediados de mayo a mediados de octubre, y eso limita lo que la campiña puede plantar",
+  },
+  "es/san-lorenzo-de-el-escorial": {
+    prov: "Madrid", ccaa: "Comunidad de Madrid", clima: "mediterraneo-continentalizado",
+    entorno: "en la ladera sur del Guadarrama, al pie del monte Abantos y sobre los mil metros",
+    rasgo: "a esta altura y con la sierra justo encima, el verano resulta mucho más fresco que en la cuenca de abajo, que es la razón por la que la corte subía aquí",
+    matiz: "los embalses de la ladera recogen el deshielo de abril y de mayo, y es ese caudal, y no la lluvia del verano, el que llega después a la capital",
+  },
+  "es/villalbilla": {
+    prov: "Madrid", ccaa: "Comunidad de Madrid", clima: "mediterraneo-continentalizado",
+    entorno: "sobre el páramo que domina la vega del Henares, al este de la comarca",
+    rasgo: "el suelo de yeso del páramo no retiene el agua y la devuelve en pocas horas, de modo que una tormenta fuerte se escurre hacia la vega casi entera",
+    matiz: "las heladas del páramo empiezan antes y acaban más tarde que en la vega de abajo, con un margen de dos o tres semanas por cada lado",
+  },
+  "es/villanueva-del-pardillo": {
+    prov: "Madrid", ccaa: "Comunidad de Madrid", clima: "mediterraneo-continentalizado",
+    entorno: "en el oeste de la comarca madrileña, sobre la terraza del río Guadarrama",
+    rasgo: "el río que pasa al oeste viene de la sierra y trae consigo su aire frío, de modo que las mínimas quedan por debajo de las de los pueblos de la misma altura",
+    matiz: "el embalse de al lado se llena con el deshielo de marzo y de abril y va bajando todo el verano, y su nivel es el que se mira en una sequía",
   },
 
   // ── Cataluña ─────────────────────────────────────────────────────────────────────────────
@@ -2525,6 +2653,55 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     rasgo: "la villa se asienta sobre yeso y arcilla que el agua disuelve por debajo, y de ahí vienen las torres mudéjares inclinadas que llevan siglos apuntaladas",
     matiz: "la garnacha de las laderas se vendimia a finales de septiembre y aguanta el calor porque en ese suelo pobre la raíz baja mucho a buscar el agua",
   },
+  "es/alcaniz": {
+    prov: "Teruel", ccaa: "Aragón", clima: "mediterraneo-continentalizado",
+    entorno: "en el Bajo Aragón, sobre un cerro al que el Guadalope se arrima",
+    rasgo: "el cerro del castillo se levanta sobre un llano abierto y a su alrededor el viento del noroeste no encuentra nada que lo frene ni que lo desvíe",
+    matiz: "el aceite de la comarca se hace con la oliva empeltre, y su recogida se alarga desde el final del otoño hasta el mes de enero",
+    viento: "el cierzo",
+  },
+  "es/barbastro": {
+    prov: "Huesca", ccaa: "Aragón", clima: "mediterraneo-continentalizado",
+    entorno: "en el escalón que separa la Sierra de Guara del valle del Ebro",
+    rasgo: "ese escalón recoge algo más de agua que la hoya que queda al oeste y mucha menos que los cañones de la sierra que lo cierra por el norte",
+    matiz: "la vendimia del somontano empieza a finales de agosto y en los años frescos se alarga hasta bien entrado octubre",
+    viento: "el cierzo",
+  },
+  "es/cuarte-de-huerva": {
+    prov: "Zaragoza", ccaa: "Aragón", clima: "mediterraneo-continentalizado",
+    entorno: "en el valle del Huerva, inmediatamente al sur de la capital aragonesa",
+    rasgo: "el valle es estrecho y va encajado entre dos muelas de yeso, y el aire que baja por él llega a la ciudad de abajo ya canalizado",
+    matiz: "el río es corto y de caudal escaso y en verano puede quedarse en nada, y su crecida es cosa de las tormentas del mes de mayo",
+    viento: "el cierzo",
+  },
+  "es/ejea-de-los-caballeros": {
+    prov: "Zaragoza", ccaa: "Aragón", clima: "mediterraneo-continentalizado",
+    entorno: "en las Cinco Villas, sobre la llanura que el Arba atraviesa",
+    rasgo: "la llanura está abierta de par en par al noroeste y el aire baja por ella desde el Pirineo sin encontrar un obstáculo en sesenta kilómetros",
+    matiz: "el arroz y el maíz del regadío ocupan el verano entero, mientras el cereal de secano de alrededor se adelanta y se siega ya en junio",
+    viento: "el cierzo",
+  },
+  "es/fraga": {
+    prov: "Huesca", ccaa: "Aragón", clima: "mediterraneo-continentalizado",
+    entorno: "en un meandro encajado del Cinca, en el bajo valle del río",
+    rasgo: "el casco antiguo está colgado en la ladera del meandro y el nuevo en la vega de abajo, con varias decenas de metros de diferencia entre los dos",
+    matiz: "el melocotón de la vega se recoge entre julio y septiembre, y lo que lo adelanta o lo retrasa es el calor que haya hecho en mayo",
+    viento: "el cierzo",
+  },
+  "es/monzon": {
+    prov: "Huesca", ccaa: "Aragón", clima: "mediterraneo-continentalizado",
+    entorno: "en el llano de la Litera, donde el Sosa desemboca en el Cinca",
+    rasgo: "el Cinca baja del Pirineo con agua de deshielo y sostiene el regadío del llano cuando la lluvia de la comarca ya no da para nada",
+    matiz: "el maíz del regadío se siembra en abril y se recoge en octubre, y en medio queda un verano de días muy largos y muy secos",
+    viento: "el cierzo",
+  },
+  "es/utebo": {
+    prov: "Zaragoza", ccaa: "Aragón", clima: "mediterraneo-continentalizado",
+    entorno: "a orillas del Ebro, aguas abajo de la capital aragonesa",
+    rasgo: "la vega del río queda unos metros por debajo de la terraza de alrededor, y en las noches de calma el aire frío se acumula justo sobre el agua",
+    matiz: "el viento del noroeste sopla con más fuerza en invierno y en primavera, y es lo que mantiene limpio un valle que por sí solo guardaría la niebla",
+    viento: "el cierzo",
+  },
 
   // ── País Vasco · Navarra · La Rioja ──────────────────────────────────────────────────────
   "es/bilbao": {
@@ -2726,6 +2903,19 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     rasgo: "el acantilado es una pila de capas de roca inclinadas, y cada una de ellas es un tramo de sedimento que el mar va descubriendo por abajo",
     matiz: "la mar de fondo del noroeste llega más fuerte de octubre a marzo y es la que arranca esas capas, mientras en verano la misma playa queda plana",
   },
+  "es/baranain": {
+    prov: "Navarra", ccaa: "Navarra", clima: "oceanico",
+    entorno: "en la cuenca de Pamplona, sobre la terraza que el Arga deja a su izquierda",
+    rasgo: "la cuenca es una hondonada cerrada por sierras y la niebla que se forma sobre el río se queda dentro hasta que el sol de media mañana la levanta",
+    matiz: "el otoño es la estación de más agua y el verano no llega a secarse del todo, de modo que el fondo del valle aguanta verde los doce meses",
+  },
+  "es/pasaia": {
+    prov: "Gipuzkoa", ccaa: "País Vasco", clima: "oceanico", mar: true,
+    entorno: "en una bocana estrecha entre dos acantilados, al este de Donostia",
+    rasgo: "el puerto ocupa un valle que el mar inundó, y su bocana es tan angosta que el oleaje de fuera entra por ella convertido en una corriente",
+    matiz: "los temporales del noroeste del invierno son los que cierran la entrada, y en verano la bocana se cruza casi siempre en calma",
+    viento: "la galerna",
+  },
 
   // ── Asturias · Cantabria ─────────────────────────────────────────────────────────────────
   "es/gijon": {
@@ -2784,6 +2974,25 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     entorno: "en el valle del Nalón, entre los montes de la Asturias central",
     rasgo: "el valle va encajado y estrecho, y en una noche de calma el aire frío se queda en el fondo con todo lo que el valle ha echado al aire durante el día",
     matiz: "esas inversiones se repiten de noviembre a febrero, y son los días en que el aire del valle está peor que el de cualquier punto de la costa",
+  },
+  "es/corvera-de-asturias": {
+    prov: "Asturias", ccaa: "Asturias", clima: "oceanico",
+    entorno: "en la rasa costera del centro de la región, cerca de la ría de Avilés",
+    rasgo: "la rasa es una plataforma llana levantada sobre el mar y por ella entra la humedad del Cantábrico sin que nada se interponga en su camino",
+    matiz: "noviembre y diciembre son los meses de más agua y julio el más seco, aunque ni en julio pasan muchos días seguidos sin que llueva",
+  },
+  "es/el-astillero": {
+    prov: "Cantabria", ccaa: "Cantabria", clima: "oceanico", mar: true,
+    entorno: "en el fondo de la bahía de Santander, al pie de Peña Cabarga",
+    rasgo: "el fondo de la bahía queda al abrigo de la mar abierta y el oleaje llega aquí ya roto, de modo que lo que gobierna la orilla es la marea y no la ola",
+    matiz: "el viento del sur de los días de invierno baja seco de la montaña y deja las jornadas más cálidas del año fuera del verano",
+    viento: "la galerna",
+  },
+  "es/villaviciosa": {
+    prov: "Asturias", ccaa: "Asturias", clima: "oceanico",
+    entorno: "en la cabecera de una ría estrecha del centro de la costa asturiana",
+    rasgo: "la ría entra varios kilómetros tierra adentro y la marea llega hasta el casco, que está apenas a seis metros sobre el nivel del mar",
+    matiz: "la manzana de sidra se recoge entre septiembre y noviembre, y el llagar necesita las noches frescas de octubre para que el mosto arranque despacio",
   },
 
   // ── Galicia ──────────────────────────────────────────────────────────────────────────────
@@ -2994,6 +3203,13 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     rasgo: "a esta altura y lejos del mar el invierno gallego cambia de carácter: aquí hiela de verdad y nieva algún día, a una hora de una costa que no conoce ninguna de las dos",
     matiz: "la matanza se hacía en diciembre porque el frío era la única nevera que había, y la feria del cocido quedó en febrero por esa misma razón",
   },
+  "es/moana": {
+    prov: "Pontevedra", ccaa: "Galicia", clima: "oceanico", mar: true,
+    entorno: "en la orilla norte de la ría de Vigo, en la península del Morrazo",
+    rasgo: "las Cíes cierran la boca de la ría por el oeste y rompen la mar de fondo, de modo que dentro el agua queda mansa casi todo el año",
+    matiz: "la niebla de mar entra en la ría sobre todo en los meses de verano, cuando el agua está más fría que el aire que llega de tierra",
+    viento: "el nordés",
+  },
 
   // ── Castilla y León ──────────────────────────────────────────────────────────────────────
   "es/valladolid": {
@@ -3079,6 +3295,18 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     entorno: "en la Tierra de Medina, sobre el páramo al sur del Duero",
     rasgo: "el llano se levanta por encima de los setecientos metros y no tiene nada que corte el aire, y entre la madrugada y la tarde de agosto caben más de veinte grados",
     matiz: "el verdejo se vendimia de noche, en septiembre, porque la uva tiene que llegar a la bodega con el frescor de la madrugada y no con el calor del día",
+  },
+  "es/benavente": {
+    prov: "Zamora", ccaa: "Castilla y León", clima: "mediterraneo-continentalizado",
+    entorno: "en el norte de la provincia, donde el Órbigo entrega sus aguas al Esla",
+    rasgo: "varios valles se juntan en este punto y por todos ellos baja de noche el aire frío hacia la vega, que amanece bastante más fría que el páramo de encima",
+    matiz: "las heladas se cuentan desde octubre hasta bien entrado abril, y quedan apenas dos meses del año sin riesgo de que el termómetro baje de cero",
+  },
+  "es/villaquilambre": {
+    prov: "León", ccaa: "Castilla y León", clima: "mediterraneo-continentalizado",
+    entorno: "en el valle del Torío, inmediatamente al norte de la capital leonesa",
+    rasgo: "a casi novecientos metros y con la cordillera Cantábrica a la vista, el invierno es largo y las mínimas bajan más que en la meseta del sur",
+    matiz: "el deshielo de la montaña llena el río en abril y en mayo, y es entonces, y no en pleno invierno, cuando lleva más agua",
   },
 
   // ── Castilla-La Mancha ───────────────────────────────────────────────────────────────────
@@ -3180,6 +3408,30 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     rasgo: "aquí el valle toca las cotas más bajas de toda la cuenca, y esos ciento cincuenta metros de menos que el páramo se pagan en grados cada tarde de julio",
     matiz: "el barrio nuevo se levantó de golpe sobre el yeso y no tiene un árbol crecido, de modo que la tarde de agosto no encuentra una sombra en la que caer",
   },
+  "es/daimiel": {
+    prov: "Ciudad Real", ccaa: "Castilla-La Mancha", clima: "mediterraneo-continentalizado",
+    entorno: "en la llanura manchega, donde el Cigüela se junta con el Guadiana",
+    rasgo: "los dos ríos que se encuentran aquí no se parecen en nada: uno traía agua dulce todo el año y el otro se seca en verano y llega salino",
+    matiz: "la rosa del azafrán se recoge al amanecer entre la segunda mitad de octubre y los primeros días de noviembre, y una lluvia en esos días estropea la flor",
+  },
+  "es/manzanares": {
+    prov: "Ciudad Real", ccaa: "Castilla-La Mancha", clima: "mediterraneo-continentalizado",
+    entorno: "en el centro de La Mancha, sobre el llano que el Azuer atraviesa",
+    rasgo: "el llano manchego está a seiscientos metros y lejos del mar por los cuatro lados, de modo que el verano abrasa y el invierno hiela sin término medio",
+    matiz: "la vendimia empieza a finales de agosto con la uva blanca y acaba en octubre con la tinta, sobre la mayor extensión de viña del país",
+  },
+  "es/ocana": {
+    prov: "Toledo", ccaa: "Castilla-La Mancha", clima: "mediterraneo-continentalizado",
+    entorno: "sobre la mesa que se levanta al sur de la vega del Tajo, por encima de los setecientos metros",
+    rasgo: "la mesa acaba en un escalón brusco sobre la vega, y el aire frío que se forma arriba se desploma de noche hacia el fondo del río",
+    matiz: "el olivar y la viña del páramo se recogen en octubre y noviembre, cuando la mesa ya ha tenido su primera helada del año",
+  },
+  "es/tarancon": {
+    prov: "Cuenca", ccaa: "Castilla-La Mancha", clima: "mediterraneo-continentalizado",
+    entorno: "en el borde de la Alcarria conquense, sobre el valle del Riánsares",
+    rasgo: "aquí termina el páramo de la Alcarria y empieza la llanura manchega, y el escalón entre los dos se nota en el viento antes que en el termómetro",
+    matiz: "la vendimia de la comarca se hace en septiembre, y la viña aguanta aquí porque la última helada llega antes de que la yema haya brotado",
+  },
 
   // ── Extremadura ──────────────────────────────────────────────────────────────────────────
   "es/badajoz": {
@@ -3226,6 +3478,24 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     entorno: "en las Vegas del Guadiana, en la confluencia con el Zújar",
     rasgo: "dos ríos se juntan en el término y su vega conjunta es llana y ancha, sin un accidente que corte el viento",
     matiz: "el regadío mantiene el campo verde en pleno agosto, cuando el secano de alrededor está completamente seco",
+  },
+  "es/montijo": {
+    prov: "Badajoz", ccaa: "Extremadura", clima: "mediterraneo",
+    entorno: "en las vegas bajas del Guadiana, sobre el llano del gran regadío",
+    rasgo: "la presa de aguas arriba reparte el agua por un llano sin pendiente, y es ese reparto, y no el río por sí solo, lo que define la vega entera",
+    matiz: "el tomate de industria se recoge de julio a septiembre y el arroz en octubre, dos campañas que llenan el verano y el otoño de la comarca",
+  },
+  "es/navalmoral-de-la-mata": {
+    prov: "Cáceres", ccaa: "Extremadura", clima: "mediterraneo",
+    entorno: "en el Campo Arañuelo, entre la vega del Tajo y el pie de Gredos",
+    rasgo: "el llano queda encajado entre la sierra al norte y el río al sur, y en verano el aire caliente del valle se estanca sobre él sin renovarse",
+    matiz: "el tabaco de la comarca se corta hoja a hoja de julio a septiembre y se cura colgado al aire, y una semana húmeda lo echa a perder",
+  },
+  "es/zafra": {
+    prov: "Badajoz", ccaa: "Extremadura", clima: "mediterraneo",
+    entorno: "en el sur de la provincia, en el paso entre la Tierra de Barros y la sierra",
+    rasgo: "el corredor que une la meseta con el valle del Guadalquivir pasa por aquí, y por él circula el aire entre dos cuencas que no se parecen en nada",
+    matiz: "la feria del ganado de principios de octubre coincide con el momento en que la dehesa vuelve a tener hierba después del verano",
   },
 
   // ── Illes Balears ────────────────────────────────────────────────────────────────────────
@@ -3327,6 +3597,19 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     entorno: "en el istmo entre dos bahías, junto al humedal de s'Albufera",
     rasgo: "el término reúne dos bahías que miran a puntos opuestos, de modo que el viento que levanta mar en una deja la otra plana el mismo día",
     matiz: "el humedal de al lado se desecó en el siglo XIX para plantar arroz y hoy vuelve a inundarse en invierno, y esa lámina decide la niebla de la bahía",
+  },
+  "es/felanitx": {
+    prov: "Illes Balears", ccaa: "Illes Balears", clima: "mediterraneo",
+    entorno: "en el llano del sureste de Mallorca, al pie del puig de Sant Salvador",
+    rasgo: "el cerro aislado del santuario es el único relieve de un llano muy abierto, y las tormentas de otoño se forman justo encima de él antes de bajar",
+    matiz: "la vendimia del llano arranca ya en agosto, y el albaricoque, que es el otro cultivo de la comarca, se recoge en el mes de junio",
+  },
+  "es/pollenca": {
+    prov: "Illes Balears", ccaa: "Illes Balears", clima: "mediterraneo", mar: true,
+    entorno: "en el extremo norte de Mallorca, entre la Serra de Tramuntana y dos bahías",
+    rasgo: "la sierra que arranca justo detrás obliga a subir al aire que llega del norte, y es la razón de que este rincón recoja mucha más lluvia que el llano de la isla",
+    matiz: "el otoño es con mucha diferencia la estación más lluviosa y el verano pasa casi en blanco, con la punta de agua en el mes de octubre",
+    viento: "la tramuntana",
   },
 
   // ── Canarias ─────────────────────────────────────────────────────────────────────────────
@@ -3522,6 +3805,41 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     entorno: "en un promontorio del cabo Tres Forcas, frente al Mediterráneo",
     rasgo: "el cabo la deja abierta al Mediterráneo y a sotavento del Rif, con muy poca lluvia e inviernos muy suaves",
     matiz: "la lluvia anual es escasa y llega en otoño e invierno, con un verano seco y muy largo",
+  },
+  "es/san-bartolome": {
+    prov: "Las Palmas", ccaa: "Canarias", clima: "subtropical", calima: true,
+    entorno: "en el centro de Lanzarote, sobre el llano que separa los macizos de la isla",
+    rasgo: "la isla es demasiado baja para detener las nubes del alisio, y de ahí que apenas llueva y que el cultivo se haga sobre un manto de ceniza volcánica",
+    matiz: "la vendimia de la isla es de las primeras de Europa y se hace en julio y agosto, antes de que el calor del verano acabe con la uva",
+    viento: "los alisios",
+  },
+  "es/santa-brigida": {
+    prov: "Las Palmas", ccaa: "Canarias", clima: "subtropical", calima: true,
+    entorno: "en la medianía del noreste de Gran Canaria, junto a la caldera de Bandama",
+    rasgo: "a esta altura la isla intercepta el mar de nubes del alisio, y la ladera queda cubierta mientras la costa de abajo y la cumbre de arriba están al sol",
+    matiz: "esa capa de nubes es más espesa en los meses de verano, justo cuando la costa de la isla no ve una nube en semanas enteras",
+    viento: "los alisios",
+  },
+  "es/santa-ursula": {
+    prov: "Santa Cruz de Tenerife", ccaa: "Canarias", clima: "subtropical", calima: true,
+    entorno: "en la ladera norte de Tenerife, sobre el valle de La Orotava",
+    rasgo: "la ladera sube de la costa al Teide y a esta altura recibe de lleno el alisio, de modo que la humedad es constante y el sol asoma solo a ratos",
+    matiz: "la viña de la ladera se vendimia en agosto y septiembre, y la papa de la medianía se planta en noviembre para arrancarla en primavera",
+    viento: "los alisios",
+  },
+  "es/tuineje": {
+    prov: "Las Palmas", ccaa: "Canarias", clima: "subtropical", calima: true,
+    entorno: "en el centro sur de Fuerteventura, sobre un llano de malpaís y barrancos",
+    rasgo: "la isla es la más baja y la más plana del archipiélago y no obliga a subir al alisio, de modo que la nube pasa de largo sin descargar",
+    matiz: "las lluvias del año se cuentan en días y caen entre noviembre y febrero, y hay años en que el barranco no llega a correr ni una vez",
+    viento: "los alisios",
+  },
+  "es/yaiza": {
+    prov: "Las Palmas", ccaa: "Canarias", clima: "subtropical", calima: true,
+    entorno: "en el suroeste de Lanzarote, al borde del malpaís de Timanfaya",
+    rasgo: "el subsuelo volcánico del malpaís sigue caliente y a pocos centímetros de profundidad el terreno está muy por encima de la temperatura del aire",
+    matiz: "las pocas lluvias del año caen entre noviembre y febrero, y el verano pasa de principio a fin sin una sola gota digna de ese nombre",
+    viento: "los alisios",
   },
 };
 
