@@ -95,6 +95,16 @@ const KLIMA_UNTERSEITEN: ReadonlyArray<readonly [string, EsCityView]> = [
   ["rainfall-change", "climaterain"],
 ];
 
+/**
+ * Ansichtsschlüssel dieser Schicht, deren Ruhestand in RETIRED_VIEWS steht — aber UNTER EINEM
+ * ANDEREN NAMEN. `airhistory` ist der Fall: die Liste schreibt `air-history` mit Bindestrich,
+ * und `RETIRED_VIEWS.has("airhistory")` ist damit `false`. Die Ansicht waere als „indexierbar"
+ * gemeldet worden, obwohl sie seit dem 16.09.2026 noindex ist — dieselbe Klasse wie bei den vier
+ * Klima-Unterseiten, nur dass die Namen hier um ein Zeichen auseinandergehen statt um ein
+ * Wegsegment. `faq` heisst in beiden Listen gleich und braucht keine Zeile.
+ */
+const ANDERS_BENANNT: Readonly<Record<string, string>> = { airhistory: "air-history" };
+
 describe("es-city-facts: das Tor", () => {
   it("öffnet für Spanisch + Spanien und für nichts anderes", () => {
     expect(esPaginaEsEs("es", "ES")).toBe(true);
@@ -335,7 +345,7 @@ describe("es-city-facts: die Tabelle", () => {
       .toEqual([]);
   });
 
-  it("beide eigenen Sätze erscheinen wirklich, über die fünfundzwanzig Ansichten verteilt", () => {
+  it("beide eigenen Sätze erscheinen wirklich, über die siebenundzwanzig Ansichten verteilt", () => {
     // Die Alternanz hängt am RANG der Ansicht. Wäre sie kaputt, käme nur eines der beiden Felder
     // je vor — und dann hätte das zweite Feld keinen Zweck, ohne dass ein Test rot würde.
     const schlecht: string[] = [];
@@ -406,9 +416,9 @@ describe("es-city-copy: die Vorlagen", () => {
     return [...p.base, ...(p.viento ?? []), ...(p.mar ?? []), ...(p.calima ?? [])];
   };
 
-  it("deckt die fünfundzwanzig Ansichten ab, und die vier Klima-Unterseiten stehen am ENDE", () => {
-    expect(ES_CITY_VIEWS.length).toBe(25);
-    expect(new Set(ES_CITY_VIEWS).size).toBe(25);
+  it("deckt die siebenundzwanzig Ansichten ab, und die neuen stehen am ENDE", () => {
+    expect(ES_CITY_VIEWS.length).toBe(27);
+    expect(new Set(ES_CITY_VIEWS).size).toBe(27);
     // Die REIHENFOLGE ist nicht Kosmetik: `ES_CITY_VIEWS.indexOf(view)` steuert die Alternanz der
     // Klimamechanik und der zwei eigenen Sätze. Neue Ansichten gehören ans Ende, sonst verschieben
     // sich die Indizes aller bisherigen und jeder Ort bekommt auf jeder Seite einen anderen Satz
@@ -417,8 +427,9 @@ describe("es-city-copy: die Vorlagen", () => {
     // Deshalb stehen die vier vom 08.10.2026 HINTER `surf` und `climaterisk` und nicht neben
     // `climate`, wo sie thematisch hingehörten: der Platz in dieser Liste ist eine
     // Datenstruktur-Entscheidung und keine Gliederung.
-    expect(ES_CITY_VIEWS.slice(-6)).toEqual([
+    expect(ES_CITY_VIEWS.slice(-8)).toEqual([
       "surf", "climaterisk", "climatefuture", "climatetemp", "climateheat", "climaterain",
+      "faq", "airhistory",
     ]);
   });
 
@@ -438,6 +449,37 @@ describe("es-city-copy: die Vorlagen", () => {
     expect(tabelle, "ES_VIEW-Tabelle fehlt in render.tsx").not.toBeNull();
     for (const [seg, view] of KLIMA_UNTERSEITEN)
       expect(tabelle![1]).toMatch(new RegExp(`"?${seg}"?:\\s*"${view}"`));
+  });
+
+  it("faq und airhistory sind an ALLEN vier Stellen eingehängt, Körper UND Meta", () => {
+    // Zwei Ansichten, vier Anschlussstellen — und eine Schicht, die nur die Haelfte davon trifft,
+    // sieht aus wie fertige Arbeit. `faq` braucht BEIDES: die Vorlage im Koerper der Seite und die
+    // Zeile in VISTA_ES, ueber die `faqCityMetadata` die Meta-Beschreibung baut. Fehlt die zweite,
+    // steht der spanische Absatz auf der Seite und die Suchergebniszeile bleibt die gemeinsame.
+    const lies = (...teile: string[]) => readFileSync(join(__dirname, ...teile), "utf8");
+
+    const faqView = lies("..", "..", "components", "seo", "FaqCityView.tsx");
+    expect(faqView).toContain('import { esCityCopy } from "@/lib/seo/es-city-copy";');
+    expect(faqView).toContain('esCityCopy("faq", lang, city) ?? elContext');
+    // Und der Absatz wird auch AUSGEGEBEN — die Kette allein ist eine Zuweisung, kein Absatz.
+    expect(faqView).toMatch(/\{esContext \? <p[^>]*>\{esContext\}<\/p> : null\}/);
+
+    const meta = lies("city-vertical-meta.ts");
+    const vistaEs = /const VISTA_ES: Partial<Record<ContextView, EsCityView>> = \{([\s\S]*?)\};/.exec(meta);
+    expect(vistaEs, "VISTA_ES fehlt in city-vertical-meta.ts").not.toBeNull();
+    expect(vistaEs![1]).toMatch(/faq: "faq"/);
+
+    const airView = lies("..", "..", "components", "seo", "AirQualityHistory.tsx");
+    expect(airView).toContain('import { esCityCopy } from "@/lib/seo/es-city-copy";');
+    // Hier KEINE ??-Kette, sondern ViewProse mit einer Liste — das Bauteil verwirft undefined
+    // selbst, und damit kann die Kette gar nicht falsch geklammert werden.
+    expect(airView).toContain('<ViewProse paragraphs={[esCityCopy("airhistory", lang, city), elContext]} />');
+
+    const airPage = lies("..", "..", "app", "(intl)", "[lang]", "air-quality-history", "[...slug]", "page.tsx");
+    expect(airPage).toContain('import { esCityCopy } from "@/lib/seo/es-city-copy";');
+    expect(airPage).toContain(
+      'esCityCopy("airhistory", lang as PageLang, city) ?? elCityCopy("airhistory", lang as PageLang, city)',
+    );
   });
 
   it("jede Vorlage nennt den Ort UND setzt das entorno", () => {
@@ -586,7 +628,7 @@ describe("es-city-copy: die Vorlagen", () => {
 });
 
 describe("es-city-copy: der gerenderte Satz", () => {
-  // Der ganze Korpus, einmal gebaut: 415 Orte x 25 Ansichten.
+  // Der ganze Korpus, einmal gebaut: 415 Orte x 27 Ansichten.
   const KORPUS = SCHLUESSEL.flatMap((k) =>
     ES_CITY_VIEWS.map((v) => {
       const nombre = k.slice(3);
@@ -738,6 +780,8 @@ describe("es-city-copy: der gerenderte Satz", () => {
     const RUHESTAND_ANSICHTEN = new Set([
       ...RETIRED_VIEWS,
       ...KLIMA_UNTERSEITEN.filter(([seg]) => RETIRED_CLIMATE_SUBPAGES.has(seg)).map(([, view]) => view),
+      // Und die, die in RETIRED_VIEWS unter anderem Namen stehen (siehe ANDERS_BENANNT oben).
+      ...Object.entries(ANDERS_BENANNT).filter(([, seg]) => RETIRED_VIEWS.has(seg)).map(([view]) => view),
     ]);
     const istRuhestand = (id: string) => RUHESTAND_ANSICHTEN.has(id.slice(id.lastIndexOf("/") + 1));
     const melde = (etikett: string, w: typeof anteile) => {

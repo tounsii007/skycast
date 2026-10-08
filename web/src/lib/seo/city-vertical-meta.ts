@@ -61,6 +61,11 @@ const VISTA_ES: Partial<Record<ContextView, EsCityView>> = {
   fire: "fire", rain: "nowcast", mountain: "mountain", soaring: "soaring",
   confidence: "confidence", besttime: "besttime", flood: "flood", longrange: "longrange",
   outdoor: "outdoor",
+  // Y «faq», igual que en la tabla griega de arriba y por el mismo motivo: `ContextView` conoce
+  // esta clave desde el principio y `faqCityMetadata` pasa por aquí, así que el enchufe existía
+  // y estaba vacío. Sin esta línea las plantillas españolas de `faq` llegarían al cuerpo de la
+  // página pero no a la meta-descripción — media conexión, y silenciosa.
+  faq: "faq",
 };
 
 const VUE_FR: Partial<Record<ContextView, FrCityView>> = {
