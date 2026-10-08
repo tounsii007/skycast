@@ -50,6 +50,7 @@ import { AdInArticle, AdBanner, AdMobileBanner } from "@/components/ads";
 import { countryLabel } from "@/lib/seo/ld-place-labels";
 import { labelSep } from "@/lib/i18n-punctuation";
 import { nlBeachCopy } from "@/lib/seo/nl-beach-copy";
+import { elBeachCopy } from "@/lib/seo/el-beach-copy";
 
 const round = (n: number) => Math.round(n);
 // Eight points here rather than the sixteen of lib/units — a beach card does not need the
@@ -358,6 +359,11 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
   // Evergreen, per-beach context: sun angle, daylight — see city-vertical-context.ts.
   const sunContext = cityVerticalContext("beach", lang as never, { name, lat: r.lat, countryCode: r.countryCode });
   const nlContext = nlBeachCopy(slug, lang, r.countryCode, name);
+  // Και η ελληνική παράγραφος, με την ίδια πόρτα (lib/seo/el-beach-copy). Η σελίδα αυτή δεν έχει
+  // κατώφλι πληθυσμού — κλειδώνει στο `fcAvailable` — και γι' αυτό είναι για την Ελλάδα η πιο
+  // αποδοτική: οι σελίδες ΟΙΚΙΣΜΟΥ του Ναυαγίου, του Μπάλου και του Ελαφονησίου δεν υπάρχουν
+  // καθόλου, και εκείνες της Μυκόνου και της Σαντορίνης περνούν από το PRIMARY_CITY_MIN_POP.
+  const elContext = elBeachCopy(slug, lang, r.countryCode, name);
   const descOverride = beachDescOverride(slug, lang, name);
   const leadSentence = descOverride ?? (r.blurb ? dropRepeatedCountry(t("blurbLead", { name, blurb: locBlurb, country }), name, country) : undefined);
   const placeDesc = leadSentence;
@@ -473,6 +479,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
             the 2,405 curated beaches; this covers ALL of them and never repeats the live numbers. */}
         {sunContext && <p className="text-sm leading-relaxed text-ink-soft">{sunContext}</p>}
         {nlContext && <p className="text-sm leading-relaxed text-ink-soft">{nlContext}</p>}
+        {elContext && <p className="text-sm leading-relaxed text-ink-soft">{elContext}</p>}
       </div>
 
       {/* Single native in-article unit right after the hero + intro — the only ad on
