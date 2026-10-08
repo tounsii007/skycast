@@ -2,39 +2,49 @@ import { describe, it, expect } from "vitest";
 import { createRequire } from "node:module";
 
 /**
- * ── Warum eine Route pro Replica UND pro Pfad dauerhaft haengen blieb (08.10.2026) ────────────
+ * ── Was an einer Route „pro Replica und pro Pfad" dran ist, und was nicht (08.10.2026) ────────
  *
- * Befund aus der Produktion: frontend-6 antwortete 95 s GAR NICHT auf
- * /best-time-to-visit/london, lieferte /weather/germany/berlin im selben Moment aber in 84 ms,
- * und frontend-5 lieferte dieselbe URL in 1.295 ms. Der Event-Loop war also frei, es hing genau
- * ein Schluessel, und ein Neustart raeumte es ab. Durch nginx sah das so aus:
- * `rt=75.270 ut=75.000, 0.269 us=504, 200` — der erste Upstream lief in proxy_read_timeout 75s,
- * `proxy_next_upstream` holte die gesunde Replica in 269 ms, und der Besucher zahlte die 75 s.
+ * ANLASS. Eine Momentaufnahme aus der Produktion sah so aus: frontend-6 antwortete 95 s GAR NICHT
+ * auf /best-time-to-visit/london, lieferte /weather/germany/berlin im selben Moment aber in 84 ms,
+ * und frontend-5 lieferte dieselbe URL in 1.295 ms. Der Event-Loop war frei, es hing genau ein
+ * Schluessel. Durch nginx: `rt=75.270 ut=75.000, 0.269 us=504, 200`.
  *
- * Zwei Kandidaten standen zur Wahl. Diese Datei entscheidet sie gegeneinander statt den ersten
- * plausiblen zu nehmen, und zwar gegen den AUSGELIEFERTEN Next-Code, nicht gegen eine Nachbildung.
+ * WIE ES AUSGEGANGEN IST. Eine Parallelsitzung mit Produktionszugriff hat jene Lesart danach
+ * widerlegt und die Ursache gemessen ([[klimaschwere-ansichten-ohne-gesamtbudget]]):
+ *   • Es sitzt NICHT fest — dieselben (Replica, Pfad)-Paare antworten ohne Neustart wieder in
+ *     69-1.919 ms.
+ *   • Die Asymmetrie zwischen den Replicas war ein REIHENFOLGE-Artefakt: der ISR-Cache ist ueber
+ *     Redis GETEILT, also ist die zweite befragte Replica schnell, ohne den Pfad je gerendert zu
+ *     haben.
+ *   • Gemessen ist: `rt` liegt EXAKT auf `proxy_read_timeout 75s`, der Render wurde also nie fertig,
+ *     und der Grund ist ein FEHLENDES GESAMTBUDGET JE SEITE (`getClimateBriefDirect` hat keines,
+ *     sein proxied Zwilling benutzt `climateBriefSignal`; /weather-compare zahlt es doppelt).
+ *     Ausgeloest wird es vom Moment, nicht vom Pfad — ist das ERA5-Archiv gedrosselt, laufen die
+ *     Klimaabrufe in ihre Wiederholungen.
  *
- * KANDIDAT 1, Nexts Fetch-Cache-Dedup — WIDERLEGT, siehe den ersten Fall unten.
- * `incrementalCache.lock(cacheKey)` kann nichts ueber Anfragen hinweg ansammeln, weil die
- * `IncrementalCache` samt ihrer `locks`-Map PRO ANFRAGE gebaut wird: `next-server.js` sagt es im
- * Kommentar an der Konstruktionsstelle ("incremental-cache is request specific") und tut es.
+ * WAS DIESE DATEI DANN NOCH FESTHAELT, und warum es sich lohnt: drei Eigenschaften des
+ * ausgelieferten Next-Codes, die unabhaengig von jener Deutung gelten und die bei der naechsten
+ * „pro Replica und pro Pfad"-Vermutung die Arbeit abkuerzen.
  *
- * KANDIDAT 2, die ISR-Sperre je Pfad — BESTAETIGT, und sie ist der Verstaerker:
- *   • Nexts `ResponseCache` liegt auf der Route-Modul-Instanz (`route-module.js:620`, memoisiert),
- *     also EINE pro Prozess → "pro Replica".
- *   • Sein `getBatcher` fasst nach dem PFAD zusammen (`response-cache/index.js:78`) → "pro Pfad".
- *   • Das Erste im Batcher ist `await incrementalCache.get(key)` (`index.js:190`), und der
- *     Batcher-Eintrag verschwindet erst, wenn dieser Aufruf zurueckkommt (`batcher.js:57`).
+ *   1. Nexts ISR-`ResponseCache` liegt auf der Route-Modul-Instanz (`route-module.js:620`,
+ *      memoisiert) — EINE pro Prozess — und sein `getBatcher` fasst nach dem PFAD zusammen
+ *      (`response-cache/index.js:78`). Drei gleichzeitige Anfragen auf einen Pfad = EIN Render,
+ *      und alle drei zahlen dessen Dauer. Das ist der VERSTAERKER: ein Render ohne Budget trifft
+ *      nicht eine Anfrage, sondern jede gleichzeitige auf demselben Pfad.
+ *   2. Das Erste in diesem Batcher ist `await incrementalCache.get(key)` (`index.js:190`) — unser
+ *      `cache-handler.cjs`. Jede unbegrenzte Wartestelle dort haette dieselbe Signatur. Der Client
+ *      dort hatte als EINZIGER im Projekt kein `commandTimeout` (der eigene Client der Anwendung,
+ *      `kv-cache.ts`, setzt 2000 ms seit immer); das ist jetzt zu, auch wenn es nicht der gemessene
+ *      Fall war.
+ *   3. Nexts Fetch-Cache-Sperre kann GRUNDSAETZLICH nichts ueber Anfragen hinweg ansammeln: die
+ *      `IncrementalCache` samt ihrer `locks`-Map wird PRO ANFRAGE gebaut (`next-server.js:591`,
+ *      „incremental-cache is request specific"). Das erledigt diesen Kandidaten ein fuer alle Mal.
+ *   4. Und der Grund, warum keine erklaerte Frist gegriffen hat: ein `AbortSignal` erreicht die
+ *      Cache-Arbeit nicht, die Nexts Ersatz-`fetch` VOR der Anfrage verrichtet. Das gilt auch fuer
+ *      jedes kuenftige Budget — es muss ein Timer gegen die Arbeit sein, kein Signal.
  *
- * Damit ist die URSACHE benannt: `incrementalCache.get` ist unser eigener cache-handler.cjs, und
- * dessen ioredis-Client hatte kein `commandTimeout` — ein abgeschickter Befehl auf einem offenen,
- * aber stummen Socket wartete unbegrenzt (`connectTimeout` deckt nur den Verbindungsaufbau,
- * `maxRetriesPerRequest` nur Wiederholungen nach einem Reconnect). Der eigene Client der
- * Anwendung, src/lib/server/kv-cache.ts, setzt `commandTimeout: 2000` seit immer; der auf dem
- * ISR-Pfad war der einzige ohne.
- *
- * GEGENPROBE: der letzte Fall ist am alten cache-handler.cjs ROT (`get` loest nie auf) und am
- * neuen GRUEN (`get` liefert nach ISR_CACHE_OP_TIMEOUT_MS einen Fehltreffer).
+ * Vor einer „Zustand sammelt sich an"-Theorie also erst die LEBENSDAUER des Behaelters nachsehen
+ * (Punkt 3), und vor einer „diese Replica ist krank"-Theorie die Reihenfolge der Sonde umkehren.
  */
 
 const require_ = createRequire(import.meta.url);

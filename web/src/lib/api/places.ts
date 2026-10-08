@@ -139,8 +139,8 @@ async function get<T>(
     // `withDeadline` UM das `fetch`, nicht nur ein Signal DARIN. `next: { revalidate }` macht aus
     // diesem `fetch` Nexts Ersatz, und der wartet zuerst auf `incrementalCache.lock` und
     // `incrementalCache.get` — ohne das Signal zu kennen — und stellt die Anfrage erst danach.
-    // `TIMEOUT_MS` war damit eine Obergrenze fuer die Netzzeit und keine fuer den Aufruf; genau
-    // dort hing am 08.10.2026 je Replica und je Pfad eine Route fest. Siehe lib/server/deadline.ts.
+    // `TIMEOUT_MS` war damit eine Obergrenze fuer die Netzzeit und keine fuer den Aufruf.
+    // Siehe lib/server/deadline.ts fuer die Zeilennummern und fuer den Produktionsbefund.
     res = await withDeadline(
       fetch(`${PLACES}${path}${qs(params)}`, {
         signal: AbortSignal.timeout(timeoutMs),

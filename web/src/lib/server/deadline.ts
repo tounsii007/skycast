@@ -14,9 +14,15 @@ import "server-only";
  *               Stelle wird nur aus doOriginalFetch (915/943) heraus erreicht
  *
  * Beide Wartestellen oben kennen das Signal nicht. `SSR_UPSTREAM_TIMEOUT_MS = 4500` und
- * `places.TIMEOUT_MS = 6000` waren damit Obergrenzen fuer die NETZZEIT, nicht fuer den Aufruf —
- * ein haengender Cache-Lesevorgang laeuft an ihnen vorbei. Genau daran hing am 08.10. je Replica
- * und je Pfad eine Route fest ([[best-time-ansicht-sitzt-pro-replica-fest]]).
+ * `places.TIMEOUT_MS = 6000` waren damit Obergrenzen fuer die NETZZEIT, nicht fuer den Aufruf.
+ *
+ * WARUM DAS AUCH DEN GEMESSENEN FALL BETRIFFT: der Produktionsbefund vom 08.10.2026 ist
+ * `rt = EXAKT 75.000 s` auf /weather-compare und /best-time-to-visit — nginx' `proxy_read_timeout`,
+ * also ein Render, der nie fertig wurde. Gemessen wurde als Ursache ein FEHLENDES GESAMTBUDGET je
+ * Seite: `getClimateBriefDirect` hat keines, waehrend sein proxied Zwilling `climateBriefSignal`
+ * benutzt, und /weather-compare zahlt das fuer ZWEI Staedte. Die Lehre fuer diese Datei ist, dass
+ * ein solches Budget als Signal nicht genuegt haette: ein `AbortSignal` haette den Cache-Vorlauf
+ * oben nicht erreicht. Ein Budget muss als Timer gegen die Arbeit laufen, oder es bindet nicht.
  *
  * Deshalb hier eine Frist, die unabhaengig davon abschliesst, worauf gewartet wird: ein Timer
  * gegen die Arbeit. `withDeadline` wirft, `withDeadlineOr` liefert den Ersatzwert — und beide
@@ -87,6 +93,17 @@ export function withDeadlineOr<T, F>(work: PromiseLike<T> | T, ms: number, fallb
  *
  * Eine abgelaufene Frist wird absichtlich wie ein FEHLGESCHLAGENER Abruf behandelt und nicht wie
  * "hier gibt es keine Daten" — die Begruendung dafuer steht vollstaendig in lib/seo/data-probe.
+ *
+ * DIE ABWAEGUNG, DIE DIESE ZAHL TRIFFT, und sie ist gemessen, nicht geschaetzt. Direkt nach einem
+ * Rollout gibt es ein Kaltstart-Fenster von etwa zwei Minuten, in dem ~18 Anfragen ueber ALLE
+ * Ansichten 45-52 s brauchen und dann mit 200 durchkommen — der Rueckstand, den zwei frische
+ * Replicas aufsaugen ([[klimaschwere-ansichten-ohne-gesamtbudget]], Cluster A). Unter diesem Budget
+ * werden daraus degradierte Seiten, und auf /best-time-to-visit haelt die ISR eine davon ihr
+ * ganzes Fenster (86.400 s). Das ist der Preis; er ist klein (zweistellige Anzahl Anfragen je
+ * Rollout, und die naechste erfolgreiche Revalidierung repariert sie), und die Gegenseite ist
+ * teurer: 45-75 s ohne Antwort kostet Besucher UND Crawl-Budget, und der Betreiber hat 20 s als
+ * Abnahmegrenze gesetzt. Wer die Abwaegung anders treffen will, dreht `SSR_VIEW_DATA_BUDGET_MS`
+ * hoch — das Kaltstart-Fenster selbst gehoert aber dem Warmer, nicht dieser Zahl.
  */
 export const VIEW_DATA_BUDGET_MS = (() => {
   const n = Number(process.env.SSR_VIEW_DATA_BUDGET_MS);

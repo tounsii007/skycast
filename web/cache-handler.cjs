@@ -30,11 +30,18 @@ const REDIS_URL = process.env.REDIS_URL;
 //   verschwindet erst, wenn dieser Aufruf zurueckkommt (`lib/batcher.js:57`, `finally`).
 //
 // Loest `get()` also nicht auf, dann antwortet diese Replica auf DIESEN Pfad nie wieder, bedient
-// jeden anderen Pfad aber normal weiter und hat einen voellig freien Event-Loop. Das ist Zeichen
-// fuer Zeichen das Bild vom 08.10.2026: frontend-6 schwieg 95 s zu /best-time-to-visit/london und
-// lieferte /weather/germany/berlin in 84 ms ([[best-time-ansicht-sitzt-pro-replica-fest]]).
+// jeden anderen Pfad aber normal weiter und hat einen voellig freien Event-Loop.
 //
-// Und ungebunden WAR es: der ioredis-Client unten hatte kein `commandTimeout`. `connectTimeout`
+// EHRLICHKEIT UEBER DEN ANLASS: das sah aus wie das Bild vom 08.10.2026 (eine Replica schwieg 95 s
+// zu /best-time-to-visit/london und lieferte /weather/germany/berlin in 84 ms), und diese Datei
+// wurde deshalb untersucht. Eine Parallelsitzung mit Produktionszugriff hat jenen Befund
+// anschliessend WIDERLEGT: dieselben (Replica, Pfad)-Paare antworteten ohne Neustart wieder in
+// 69-1.919 ms, und die Asymmetrie zwischen den Replicas war ein Reihenfolge-Artefakt bei GETEILTEM
+// Redis-L2-Cache. Die gemessene Ursache dort ist ein fehlendes Gesamtbudget je Seite
+// ([[klimaschwere-ansichten-ohne-gesamtbudget]]).
+//
+// Die Luecke hier ist davon unabhaengig und bleibt reparaturwuerdig: der ioredis-Client unten hatte
+// kein `commandTimeout`, und er sitzt an der oben beschriebenen Stelle. `connectTimeout`
 // deckt nur den Verbindungsaufbau, `maxRetriesPerRequest` nur Wiederholungen NACH einem
 // Reconnect — ein abgeschickter Befehl auf einem offenen, aber nicht mehr antwortenden Socket
 // wartet ewig. Der eigene Client der Anwendung (`src/lib/server/kv-cache.ts`) setzt
