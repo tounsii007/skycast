@@ -82,6 +82,7 @@ import {
   type MaghrebVilleRef,
 } from "./maghreb-city-facts";
 import { frInterpolate } from "./fr-liaison";
+import { TITLE_BODY_BUDGET, titleWidth } from "./title-clamp";
 
 /** L'espace insécable du français, nommé plutôt que posé en clair : invisible dans un éditeur,
  *  il est la cause exacte du bogue `"fr/saint-leu" :` du 06.10.2026, où un U+00A0 devant un
@@ -111,6 +112,12 @@ export type MaghrebCityView =
   | "soaring"
   | "confidence"
   | "flood"
+  // `river` et `flood` sont DEUX vues, pas une. `components/seo/RiverFlood.tsx` rend deux routes
+  // indexées — /flood-risk et /river-weather — et porte pour cela un prop `variant`. Onze des
+  // douze couches de langue l'ignorent et appellent « flood » en dur : mesuré le 08.10.2026 sur
+  // Vérone, les deux pages portaient alors le MÊME paragraphe, caractère pour caractère, sur
+  // 1 083 clés italiennes. Celle-ci passe le prop, comme la couche des capitales.
+  | "river"
   | "outdoor";
 
 /** Les gabarits d'une vue. `vent` ne sert que lorsque la fiche porte un vent nommé ; une ville
@@ -129,6 +136,7 @@ interface Gabarits {
  *    {mecanique}  la proposition qui dit ce que ce climat fait au temps qu'il fait
  *    {cadre}      le groupe prépositionnel qui situe la ville — OBLIGATOIRE
  *    {vent}       « le chergui », « le sirocco » — en APPOSITION seulement
+ *    {nbsp}       l'espace insécable, devant « : ; ? ! »
  */
 const GABARITS: Record<MaghrebCityView, Gabarits> = {
   // ── LA PAGE PRINCIPALE ────────────────────────────────────────────────────────────────────
@@ -282,6 +290,17 @@ const GABARITS: Record<MaghrebCityView, Gabarits> = {
       "Ce qui inonde autour de {city}, {cadre}, est l'intensité et non le cumul : sous ce {climat}, quelques heures suffisent à faire une large part du total annuel.",
     ],
   },
+  // LA VUE RIVIÈRE, et elle ne redit pas la vue crue. Au Maghreb un cours d'eau est d'abord un
+  // OUED : il coule une partie de l'année et se tarit le reste, et ce que la page dit d'utile
+  // tient à ce régime et aux BARRAGES qui le règlent — un vocabulaire que la vue /flood-risk,
+  // tournée vers l'épisode bref, n'emploie pas.
+  river: {
+    base: [
+      "Un cours d'eau près de {city}, {cadre}, est d'abord un oued{nbsp}: son débit suit la saison des pluies du {climat} et retombe presque à rien le reste de l'année, si bien que l'étiage y est la règle et la crue l'exception.",
+      "À {city} ({adm}), {cadre}, le débit ne se lit pas comme celui d'une rivière de plaine tempérée{nbsp}: ce sont les barrages de l'amont qui décident de ce qui passe, et la pluie décide de ce qu'ils reçoivent.",
+      "Le régime des eaux autour de {city}, {cadre}, tient au {climat} de la région, celui où {mecanique} — d'où de longues périodes à sec coupées de montées rapides.",
+    ],
+  },
   outdoor: {
     base: [
       "Pour une sortie autour de {city}, {cadre}, ce sont l'enchaînement des heures et la fenêtre sans chaleur excessive qui comptent, pas la moyenne de la journée.",
@@ -360,6 +379,11 @@ export function maghrebGabarit(
         : CLIMAT_MAGHREB_MECANIQUE_2)[f.climat],
       cadre: f.cadre,
       vent: f.vent,
+      // L'espace insécable comme FENTE NOMMÉE plutôt que posé en clair dans le gabarit. Les
+      // dix-huit gabarits écrits avant celui-ci le portent littéralement, ce qui marche mais se
+      // relit mal : un U+00A0 est invisible à l'écran, et c'est exactement ce caractère qui a
+      // rendu une clé invisible aux outils le 06.10.2026. Les gabarits neufs écrivent {nbsp}.
+      nbsp: NBSP,
     },
     false,
   );
@@ -407,6 +431,33 @@ function memeNom(a: string, b: string): boolean {
  * 30 jours et « 1 mois » — et c'est précisément pour cela qu'on ne les écrit pas : un titre qui
  * promet trente jours devant une page qui en rend quinze est un titre faux, et l'écart se paie
  * au rebond. La demande est notée, la promesse reste comptée.
+ *
+ * ── ET LE TITRE EST CALCULÉ CONTRE LE BUDGET, PAS ESPÉRÉ (09.10.2026) ──────────────────────
+ *
+ * La première version de cette fonction rendait « Météo {ville} ({subdivision}) — aujourd'hui,
+ * demain et prévisions à 15 jours ». Compté après coup contre les 223 villes de la table :
+ * ZÉRO tenait dans TITLE_BODY_BUDGET (49 = 62 − 13 pour « — Weathervio »). `clampTitle` coupe
+ * au premier séparateur dont la tête porte encore le lieu, donc les 223 perdaient leur formule
+ * d'horizon — c'est-à-dire le modificateur de recherche mesuré — et sortaient en « Météo
+ * Casablanca (Casablanca-Settat) ». Le titre n'était pas faux, il était amputé de ce pour quoi
+ * on l'avait écrit, et exactement de la même façon que les 100 titres italiens de
+ * [[titel-verliert-das-hauptkeyword]].
+ *
+ * D'où une ÉCHELLE, calculée contre les longueurs réelles du corpus avant d'être écrite :
+ *
+ *     1. « Météo {v} ({s}) — demain et 15 jours »   tient pour 132 villes
+ *     2. « Météo {v} ({s}) — 15 jours »             pour 57 de plus
+ *     3. « Météo {v} — demain et 15 jours »         pour les 34 dernières
+ *
+ * 189 des 223 gardent donc la subdivision et les 223 gardent une formule d'horizon, là où le
+ * compte était de zéro. Et les 34 qui perdent la subdivision sont celles dont le nom de région
+ * est le plus long — Tanger-Tétouan-Al Hoceïma, Rabat-Salé-Kénitra, Béni Mellal-Khénifra —,
+ * c'est-à-dire précisément celles où la région CONTIENT déjà le nom de la ville et n'apprend
+ * donc presque rien : « Météo Tétouan (Tanger-Tétouan-Al Hoceïma) » répète Tétouan.
+ *
+ * Le garde-fou vérifie la propriété et non le compte : CHAQUE titre de la table doit tenir dans
+ * le budget. Un ajout de ville ou un allongement de gabarit ne peut donc plus rendre l'horizon
+ * silencieusement droppable.
  */
 export function maghrebCityTitle(
   label: string,
@@ -417,8 +468,17 @@ export function maghrebCityTitle(
   const f = maghrebVilleFaits(place);
   if (!f) return undefined;
   const marque = !memeNom(label, f.adm) ? f.adm : f.num;
-  const tete = marque ? `Météo ${label} (${marque})` : `Météo ${label}`;
-  return `${tete} — aujourd'hui, demain et prévisions à 15 jours`;
+  const echelle = [
+    marque ? `Météo ${label} (${marque}) — demain et 15 jours` : null,
+    marque ? `Météo ${label} (${marque}) — 15 jours` : null,
+    `Météo ${label} — demain et 15 jours`,
+  ];
+  for (const t of echelle) if (t && titleWidth(t) <= TITLE_BODY_BUDGET) return t;
+  // Un nom si long qu'aucune des trois ne tient : on rend la plus courte et `clampTitle` fait
+  // son travail, exactement comme avant cette échelle. Le cas n'existe pas dans la table
+  // d'aujourd'hui (mesuré : 0 sur 223), mais une ville ajoutée demain ne doit pas rendre
+  // `undefined` et perdre le titre entier.
+  return `Météo ${label} — demain et 15 jours`;
 }
 
 // ── LES TITRES DE VUES SECONDAIRES QUI ONT UN DÉFAUT MESURÉ ────────────────────────────────

@@ -381,7 +381,11 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
   // par laquelle ce marché trie ses lieux — et le mot propre à cette vue. Voir
   // lib/seo/maghreb-city-copy. Les deux portes françaises sont disjointes par construction :
   // fr-city-copy exige un territoire français, celle-ci les exclut.
-  const maghrebContext = maghrebCityCopy("flood", lang, city);
+  // …et `variant` est PASSÉ. Ce composant rend deux pages indexées, /flood-risk et
+  // /river-weather, et onze des douze couches de langue appellent ici « flood » en dur — les
+  // deux pages portent alors le même paragraphe au caractère près (mesuré le 08.10.2026 sur
+  // Vérone). La ligne de capitalCityCopy plus haut fait déjà la distinction ; celle-ci aussi.
+  const maghrebContext = maghrebCityCopy(variant === "river" ? "river" : "flood", lang, city);
   const ptContext = ptCityCopy("flood", lang, city);
   const brContext = brCityCopy("flood", lang, city);
   const lusoContext = lusoCityCopy("flood", lang, city);

@@ -59,6 +59,8 @@ import {
 import { FR_CC, FR_VILLES } from "./fr-city-facts";
 import { frCityCopy } from "./fr-city-copy";
 import { cityVerticalDescription } from "./city-vertical-meta";
+import { localizedCity } from "@/lib/place-i18n";
+import { TITLE_BODY_BUDGET, titleWidth } from "./title-clamp";
 import { langIsAdministrative, langMatchesCountry } from "./lang-country";
 import { ADMIN_LANG_SECONDARY_MIN_POP, cityDataRobotsLang } from "./robots";
 
@@ -330,9 +332,38 @@ describe("maghreb-city: Titel und FAQ", () => {
     expect(maghrebCityTitle("Marrakech", "fr", ortVon("ma/marrakesh"))).toContain("(Marrakech-Safi)");
     // Alger liegt in der Wilaya Alger: der Name sagt nichts, die Nummer schon.
     expect(maghrebCityTitle("Alger", "fr", ortVon("dz/algiers"))).toContain("(16)");
-    expect(maghrebCityTitle("Sfax", "fr", ortVon("tn/sfax"))).toBe(
-      "Météo Sfax — aujourd'hui, demain et prévisions à 15 jours",
-    );
+    // Sfax liegt im Gouvernorat Sfax und Tunesien hat keine Nummer — also bleibt nur der Name,
+    // und der Platz geht an die beiden gemessenen Horizontformeln.
+    expect(maghrebCityTitle("Sfax", "fr", ortVon("tn/sfax"))).toBe("Météo Sfax — demain et 15 jours");
+  });
+
+  it("hält JEDEN Titel der Tabelle im Budget — sonst wirft der Deckel die Horizontformel weg", () => {
+    // Die Eigenschaft, nicht die Zahl. Die erste Fassung dieser Vorlage ergab « Météo {v} ({s})
+    // — aujourd'hui, demain et prévisions à 15 jours » und ueberschritt das Budget bei ALLEN
+    // 223 Orten; `clampTitle` schnitt am ersten « — » und liess jeden Titel ohne den gemessenen
+    // Suchzusatz zurueck. Gezaehlt wird hier mit dem Namen, den die Seite wirklich einsetzt.
+    const zuLang: string[] = [];
+    for (const cle of CLES) {
+      const [cc, slug] = cle.split("/");
+      const nom = localizedCity(slug, "fr", cc.toUpperCase());
+      const t = maghrebCityTitle(nom, "fr", ortVon(cle))!;
+      if (titleWidth(t) > TITLE_BODY_BUDGET) zuLang.push(`${t} (${titleWidth(t)})`);
+    }
+    expect(zuLang.slice(0, 5)).toEqual([]);
+  });
+
+  it("behält die Horizontformel in jedem Titel, und die Ebene wo sie hineinpasst", () => {
+    let mitEbene = 0;
+    for (const cle of CLES) {
+      const [cc, slug] = cle.split("/");
+      const t = maghrebCityTitle(localizedCity(slug, "fr", cc.toUpperCase()), "fr", ortVon(cle))!;
+      expect(t, cle).toContain("15 jours");
+      if (/\(/.test(t)) mitEbene++;
+    }
+    // Keine feste Zahl — eine Ratsche, die nur nicht schlechter werden darf. Beim Schreiben
+    // waren es 189 von 223; der Rest sind die Orte mit den längsten Regionsnamen, und dort
+    // enthält die Region den Ortsnamen ohnehin schon.
+    expect(mitEbene / CLES.length).toBeGreaterThan(0.75);
   });
 
   it("gibt für einen Ort ohne Zeile keinen Titel", () => {
