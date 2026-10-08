@@ -15,6 +15,7 @@ import { JA_CITY_NAMES } from "./place-ja-city-names";
 import { DEST_EXONYMS } from "./place-dest-exonyms";
 import { MAJOR_EXONYMS, QUALIFIED_NAME_EXONYMS } from "./place-major-exonyms";
 import { GREEK_EXONYMS } from "./place-greek-exonyms";
+import { CH_CITY_NAMES } from "./place-ch-city-names";
 import { EU_REGION_EXONYMS } from "./place-region-exonyms";
 import { pinnedRegionName } from "./region-names";
 
@@ -1056,6 +1057,21 @@ for (const [spellings, cc, names] of [
   [["Tr\u00edpoli"], "GR", { en: "Tr\u00edpoli", el: "\u03a4\u03c1\u03af\u03c0\u03bf\u03bb\u03b7" }],
 ] as [string[], string, Names][]) {
   for (const spelling of spellings) CC_EXONYMS.set(`${spelling.toLowerCase()}|${cc}`, names);
+}
+
+// ── DIE SCHWEIZER ZEILEN, auf CH festgenagelt ────────────────────────────────────────────────
+//
+// Dieselbe Tabelle, derselbe Grund wie bei Trípoli darüber: der Name allein genügt nicht, das
+// LAND entscheidet. „Zug", „Emmen", „Chur", „Thun" und „Biel/Bienne" sind keine schweizweit
+// eindeutigen Zeichenketten — „Zug" ist auch eine deutsche Stadt, „Emmen" eine niederländische
+// (beide haben eine eigene indexierbare Seite auf dieser Domain), und „meteo Biel" führt in der
+// französischen Autovervollständigung nach Aragonien. Über CC_EXONYMS gilt jede Zeile
+// ausschließlich für `cc === "CH"`; ohne Länderkennung wird sie gar nicht erst gelesen.
+//
+// Die Zeilen tragen `en` auf dem heutigen Rohwert, damit sich für Englisch und die 32 übrigen
+// Sprachen nichts ändert — die Begründung steht in place-ch-city-names.
+for (const row of CH_CITY_NAMES) {
+  CC_EXONYMS.set(`${row.en.toLowerCase()}|CH`, { en: row.en, de: row.de, fr: row.fr });
 }
 
 /** Does this entry's exonym apply in `cc`? A caller without a country gets the old behaviour. */

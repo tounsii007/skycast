@@ -13,6 +13,7 @@ import { ogCityImage } from "@/lib/seo/og-url";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
 import { deViewTitle } from "@/lib/seo/de-city-copy";
+import { chViewTitle } from "@/lib/seo/ch-city-copy";
 import { frViewTitle } from "@/lib/seo/fr-city-copy";
 import { nlViewTitle } from "@/lib/seo/nl-city-copy";
 import { ptViewTitle } from "@/lib/seo/pt-city-copy";
@@ -65,7 +66,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Nederlandse aanvulling voor — de woorden zijn luchtkwaliteit, fijnstof en smog — en
   // "pollen" hoorde hier niet thuis, omdat /pollen een eigen pagina met een eigen titel
   // heeft en twee pagina's van deze site dus op dezelfde zoekopdracht meededen.
-  const title = deViewTitle("air", cityTitle, lang, city)
+  const title = chViewTitle("air", cityTitle, lang, city)
+    ?? deViewTitle("air", cityTitle, lang, city)
     ?? frViewTitle("air", cityTitle, lang, city)
     ?? ptViewTitle("air", cityTitle, lang, city)
     ?? brViewTitle("air", cityTitle, lang, city)

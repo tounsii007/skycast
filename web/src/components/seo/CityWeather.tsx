@@ -55,6 +55,7 @@ import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { jaCityCopy } from "@/lib/seo/ja-city-copy";
 import { elCityCopy, elCityFaq } from "@/lib/seo/el-city-copy";
 import { deCityCopy, deCityProfile } from "@/lib/seo/de-city-copy";
+import { chCityCopy } from "@/lib/seo/ch-city-copy";
 import { citySiteParagraph } from "@/lib/seo/city-site-facts";
 import { provenanceText, climateIntroLocalized } from "@/lib/seo/city-page-locales";
 import { ForecastFeedback } from "@/components/seo/ForecastFeedback";
@@ -647,9 +648,14 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // Deutsche Orte auf der deutschen Fassung fuehren auch hier ihren eigenen Absatz. "wetter
   // <stadt> morgen" ist unter den fuenf haeufigsten verwandten Anfragen (Trends, 05.10.2026),
   // und der sonnengeometrische Absatz nennt weder "morgen" noch "Wochenende".
+  // Und die Schweiz, auf Deutsch UND auf Franzoesisch — sie faellt durch das deutsche Tor
+  // (verlangt DE). Gemessen am 08.10.2026 wiegt `wetter morgen` im Schweizer Trends-Mittel 56,5
+  // und `météo demain` in der Waadt 52,5; der sonnengeometrische Absatz, der sonst hier steht,
+  // nennt weder "morgen" noch "demain" noch das Wochenende, und er wird aus dem BREITENGRAD
+  // ALLEIN gebildet — zwei Orte desselben Parallels bekommen denselben Satz.
   const windowContext =
     variant === "tomorrow" || variant === "weekend"
-      ? (deCityCopy(variant, lang, city) ?? cityVerticalContext(variant, lang, city))
+      ? (chCityCopy(variant, lang, city) ?? deCityCopy(variant, lang, city) ?? cityVerticalContext(variant, lang, city))
       : null;
   if (variant) {
     const vt = variantStrings(lang);

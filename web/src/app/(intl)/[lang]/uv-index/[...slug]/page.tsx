@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { deViewTitle } from "@/lib/seo/de-city-copy";
+import { chViewTitle } from "@/lib/seo/ch-city-copy";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
@@ -46,7 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cityTitle = cityLabelWithRegion(cityLoc, city, lang);
   // Wie beim Regenradar: die gemeinsame deutsche Vorlage liegt mit 50 Einheiten knapp ueber
   // dem Deckel und verliert "& 7-Tage-Vorhersage" - den Teil, nach dem gesucht wird.
-  const title = deViewTitle("uv", cityTitle, lang, city) ?? ps(lang, "uv.metaTitle", { city: cityTitle });
+  const title = chViewTitle("uv", cityTitle, lang, city) ?? deViewTitle("uv", cityTitle, lang, city) ?? ps(lang, "uv.metaTitle", { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.
   const description = cityVerticalDescription("uv", lang, city, ps(lang, "uv.metaDesc", { city: cityLoc, country: countryLoc }));

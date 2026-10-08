@@ -18,6 +18,7 @@
 import { cityVerticalContext, type ContextView } from "./city-vertical-context";
 import { composeMetaDesc } from "./meta-description";
 import { deVerticalLead } from "./de-city-copy";
+import { chVerticalLead } from "./ch-city-copy";
 import type { PageLang } from "./i18n-seo";
 import { frCityCopy, type FrCityView } from "./fr-city-copy";
 import { nlVerticalLead } from "./nl-city-copy";
@@ -231,11 +232,24 @@ export function cityVerticalDescription(
   const luso = vistaLuso
     ? lusoCityCopy(vistaLuso, lang, { name: place.name, countryCode: place.countryCode, slug: place.slug, shadowed: place.shadowed })
     : undefined;
+  // UND DIE SCHWEIZ, auf Deutsch UND auf Französisch. Sie ist der einzige Markt dieser Liste,
+  // der durch JEDES der Tore darüber fällt: `deVerticalLead` verlangt `DE`, `frCityCopy`
+  // verlangt `FR`, und ein Schweizer Ort hat `CH`. Auf jeder deutschen und französischen
+  // Nebenansicht eines Schweizer Orts stand deshalb weiter der sonnengeometrische Absatz, der
+  // AUS DEM BREITENGRAD ALLEIN gebildet wird — „Bei 47,4°N ist die vorherrschende Zirkulation
+  // die Westwindzone der mittleren Breiten", „À 47,4°N, la circulation dominante est la
+  // ceinture des vents d'ouest". Am 08.10.2026 live gelesen, auf /de/rain-nowcast und
+  // /fr/rain-nowcast für Zürich, und wortgleich für jeden Ort desselben Parallels.
+  //
+  // Dieses Tor verlangt `CH` und eine der beiden Landessprachen, schliesst sich also mit allen
+  // anderen aus. Der Absatz steht zugleich über ViewProse IM Körper der Seite, womit die Regel
+  // von composeMetaDesc hält: was in der SERP steht, steht auf der Seite.
+  const ch = chVerticalLead(view, lang, { name: place.name, countryCode: place.countryCode, slug: place.slug, shadowed: place.shadowed });
   return composeMetaDesc(
     // En de Nederlandse laag. Zij vertaalt de naam die city-vertical-context gebruikt zelf
     // (die noemt de radarpagina `rain`, de laag `nowcast`), zodat uitgerekend de weergave
     // met de grootste Nederlandse vraag niet als enige zonder voorzin blijft.
-    deVerticalLead(view, lang, place) ?? fr ?? pt ?? br ?? luso ?? cap ?? nlVerticalLead(view, lang, place) ?? es ?? jaVerticalLead(view, lang, place) ?? it ?? el ?? cityVerticalContext(view, lang, place),
+    ch ?? deVerticalLead(view, lang, place) ?? fr ?? pt ?? br ?? luso ?? cap ?? nlVerticalLead(view, lang, place) ?? es ?? jaVerticalLead(view, lang, place) ?? it ?? el ?? cityVerticalContext(view, lang, place),
     base,
   );
 }

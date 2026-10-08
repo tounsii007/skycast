@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { deViewTitle } from "@/lib/seo/de-city-copy";
+import { chViewTitle } from "@/lib/seo/ch-city-copy";
 import { nlViewTitle } from "@/lib/seo/nl-city-copy";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
@@ -53,6 +54,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // nur "Regenradar <Ort>" uebrig bleibt. Nur wo es wirklich ein Radar gibt - sonst gilt die
   // noradar-Vorlage, und ein Titel mit "Regen jetzt" waere dort eine Zusage ohne Deckung.
   const deTitle = hasRadar ? deViewTitle("rain", cityTitle, lang, city) : undefined;
+  // Dieselbe Radar-Bedingung wie beim deutschen Titel: ohne Radardaten verspraeche der
+  // Titel „Regen jetzt" etwas, was die Seite nicht zeigt.
+  const chTitle = hasRadar ? chViewTitle("rain", cityTitle, lang, city) : undefined;
   // En de Nederlandse titel, onder exact dezelfde voorwaarde: hij heet "Buienradar {stad}",
   // en dat is een belofte die alleen opgaat waar er werkelijk een radar is. `buienradar` is
   // met 35 op Trends het grootste Nederlandse weerwoord dat er is, groter dan `weer morgen`,
@@ -64,7 +68,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // que piden las búsquedas asociadas (`radar de lluvia en directo`, `radar lluvia España tiempo
   // real`, `próximas horas`). Es además la vista de más demanda de toda la familia en España.
   const esTitle = hasRadar ? esViewTitle("nowcast", cityTitle, lang, city) : undefined;
-  const title = deTitle ?? nlTitle ?? esTitle ?? nowcastTitle(lang, "metaTitle", hasRadar, { city: cityTitle });
+  const title = chTitle ?? deTitle ?? nlTitle ?? esTitle ?? nowcastTitle(lang, "metaTitle", hasRadar, { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.
   const description = cityVerticalDescription("rain", lang, city, nowcastTitle(lang, "metaDesc", hasRadar, { city: cityLoc, country: countryLoc }));
