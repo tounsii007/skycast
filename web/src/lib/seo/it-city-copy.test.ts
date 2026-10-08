@@ -254,6 +254,20 @@ describe("it-city-facts: la tabella", () => {
       if (/\b(?:nel|nella|in un|in una)\s+(?:paese|città|patria|capitale|borgo)(?!\p{L})/u.test(f.quadro)) {
         male.push(`${k}: quadro colloca il luogo dentro se stesso — «${f.quadro.slice(-40)}»`);
       }
+      // E non ripete la REGIONE, che la frase ha già detto due parole prima: «Balsorano si
+      // trova in Abruzzo, nella valle del Liri, dove l'Abruzzo tocca il Lazio». Trovato
+      // leggendo la charge 10; c'era anche Rende, con «in Calabria … dell'università della
+      // Calabria».
+      //
+      // TRE ESENZIONI PER NOME, e sono nomi propri, non ripetizioni: il «canale di Sicilia» è
+      // un braccio di mare che si chiama così, e Gela, Mazara del Vallo e Licata ci stanno
+      // davvero sopra. Un guardiano senza queste tre righe accuserebbe tre inquadramenti
+      // corretti — lo stesso errore dell'elenco incompleto delle preposizioni, già fatto due
+      // volte in questo file.
+      const ESENTI = new Set(["it/gela", "it/mazara-del-vallo", "it/licata"]);
+      if (!ESENTI.has(k) && new RegExp(`\\b${f.regione}(?!\\p{L})`, "u").test(f.quadro)) {
+        male.push(`${k}: quadro ripete la regione ${f.regione} — «${f.quadro}»`);
+      }
     }
     expect(male).toEqual([]);
   });
@@ -874,3 +888,36 @@ function estratto(s: string, re: RegExp): string {
   const m = re.exec(s);
   return m ? s.slice(Math.max(0, m.index - 25), m.index + 35) : "";
 }
+
+// ── /flood-risk e /river-weather non possono portare lo stesso paragrafo ───────────────────
+//
+// `RiverFlood` rende DUE pagine indicizzate e riceve per questo un prop `variant`. La chiamata
+// italiana lo ignorava: misurato l'08.10.2026, i due paragrafi erano identici carattere per
+// carattere su 1.083 coppie di pagine. Questo guardiano prova le due cose che servono, e la
+// seconda e quella che conta: un test sul solo testo resterebbe VERDE anche se il componente
+// tornasse a passare la costante, perche i due gabariti esistono comunque.
+describe("flood e river sono due viste, non una", () => {
+  it("rende due paragrafi diversi per ogni luogo", () => {
+    const uguali: string[] = [];
+    for (const k of CHIAVI) {
+      const ref = { slug: k.slice(3), countryCode: "IT", name: "X" };
+      const f = itCityCopy("flood", "it", ref);
+      const r = itCityCopy("river", "it", ref);
+      expect(f, `${k}: manca il paragrafo flood`).toBeTruthy();
+      expect(r, `${k}: manca il paragrafo river`).toBeTruthy();
+      if (f === r) uguali.push(k);
+    }
+    expect(uguali, "flood e river tornano la stessa frase").toEqual([]);
+  });
+
+  it("il componente PASSA variant allo strato italiano", () => {
+    const src = readSorgente("../../components/seo/RiverFlood.tsx");
+    // La costante e il difetto; `variant` nell'argomento e la correzione.
+    expect(src, "RiverFlood chiama ancora itCityCopy con la costante \"flood\"").not.toMatch(
+      /itCityCopy\(\s*"flood"/,
+    );
+    expect(src, "RiverFlood non passa variant a itCityCopy").toMatch(
+      /itCityCopy\(\s*variant === "river"/,
+    );
+  });
+});

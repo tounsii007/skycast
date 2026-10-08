@@ -140,6 +140,31 @@ export type ItCityView =
   | "soaring"
   | "confidence"
   | "flood"
+  /** `/river-weather/<luogo>`, che NON è `/flood-risk/<luogo>`.
+   *
+   *  Le due pagine le rende lo stesso componente — `RiverFlood` — e quel componente riceve
+   *  per questo un prop `variant: "flood" | "river"`. La chiamata italiana lo ignorava e
+   *  passava sempre `"flood"`: misurato l'08.10.2026 su `/it/flood-risk/italy/verona` e
+   *  `/it/river-weather/italy/verona`, entrambe `index`, entrambe con lo STESSO paragrafo,
+   *  carattere per carattere. Con 1.083 chiavi sono 1.083 coppie di pagine che si ripetono.
+   *
+   *  Lo strato delle capitali lo faceva già giusto TRE RIGHE sopra la chiamata italiana nello
+   *  stesso file (`capitalCityCopy(variant === "river" ? "river" : "flood", …)`). Dieci altri
+   *  strati hanno ancora il difetto; qui si corregge solo l'italiano, perché l'incarico è
+   *  quello — vedi la nota in RiverFlood.tsx.
+   *
+   *  L'angolo è un altro, non una variante dello stesso: `/flood-risk` parla del PERICOLO
+   *  (allerta, terreno saturo, piena), `/river-weather` delle CONDIZIONI di tutti i giorni —
+   *  dove sta la portata dentro il suo intervallo, magra o abbondante. Il titolo pubblicato
+   *  lo dice già così: «Meteo fluviale a Verona — portata».
+   *
+   *  NON risolto qui: il lead della meta description. `ContextView` non ha un membro `river`,
+   *  quindi la catena di `city-vertical-meta` serve a questa pagina il contesto `flood`, e la
+   *  prima frase resta la stessa sulle due pagine. Aggiungere il membro toccherebbe tutti i
+   *  dodici strati: quelli senza la riga perderebbero il lead che oggi hanno. Le due
+   *  descrizioni divergono comunque dopo la prima frase, il paragrafo del corpo no — ed era
+   *  quello il duplicato intero. */
+  | "river"
   | "outdoor";
 
 /** I gabariti di una vista. `vento` serve solo dove la scheda porta un vento con nome
@@ -396,6 +421,19 @@ const GABARITI: Record<ItCityView, Gabariti> = {
       "Una piena {diCitta} non si decide dalla pioggia che cade qui, ma da quella caduta a monte nelle ore precedenti: è lo scarto che rende un fiume pericoloso sotto un cielo che si sta aprendo. {laCitta} {posizione}, {quadro}, in un {clima} dove {meccanica}.",
       "{laCitta} {posizione}, {quadro}. L'allerta gialla, arancione o rossa pesa il terreno già saturo oltre alla pioggia prevista, perché la stessa quantità d'acqua su suolo asciutto o imbevuto dà due esiti diversi. Il regime è un {clima}, nel quale {meccanica}.",
       "Un rovescio breve {aCitta} può provocare allagamenti dopo settimane di secco, perché il suolo indurito respinge l'acqua invece di assorbirla. {laCitta} {posizione}, {quadro}, sotto un {clima} in cui {meccanica}.",
+    ],
+  },
+
+  // ── /river-weather ──────────────────────────────────────────────────────────────────────
+  //
+  // Le condizioni di tutti i giorni, non l'allerta: dove sta la portata dentro il suo
+  // intervallo. Nessuna di queste righe nomina l'allerta gialla o il terreno saturo — quelli
+  // sono di `flood`, e due pagine indicizzate non possono portare lo stesso paragrafo.
+  river: {
+    base: [
+      "La portata del fiume {aCitta} si legge sul suo intervallo normale e non su un valore assoluto: gli stessi metri cubi al secondo sono abbondanza a marzo e magra ad agosto. {laCitta} {posizione}, {quadro}, in un {clima} dove {meccanica}.",
+      "{laCitta} {posizione}, {quadro}. Il livello del fiume risponde alla pioggia con ore di ritardo e scende molto più lentamente di quanto sale, perché a svuotarsi è tutto il bacino che sta a monte. Il regime è un {clima}, nel quale {meccanica}.",
+      "Il fiume {aCitta} passa dalla magra all'acqua grossa in poche ore, e fra le due sta la fascia in cui conviene guardare il livello invece del cielo. {laCitta} {posizione}, {quadro}, sotto un {clima} in cui {meccanica}.",
     ],
   },
 

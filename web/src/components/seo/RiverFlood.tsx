@@ -381,7 +381,12 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
   // E lo stesso per le localita italiane sulla versione italiana: il paragrafo nomina la
   // regione — l'entita con cui il mercato italiano ordina i luoghi — e parla la parola
   // italiana misurata di questa vista. Vedi lib/seo/it-city-copy.
-  const itContext = itCityCopy("flood", lang, city);
+  // …e `variant` va PASSATO. Questo componente rende due pagine indicizzate, /flood-risk e
+  // /river-weather; con `"flood"` fisso le due portavano lo stesso paragrafo, carattere per
+  // carattere (misurato l'08.10.2026 su Verona). La riga di capitalCityCopy qui sopra lo
+  // faceva già giusto. Gli altri dieci strati hanno ancora la costante: l'incarico in corso è
+  // l'italiano, quindi qui si corregge solo questa riga, e il difetto degli altri è annotato.
+  const itContext = itCityCopy(variant === "river" ? "river" : "flood", lang, city);
   // Nederlandse alinea, uitsluitend voor plaatsen in Nederland op de Nederlandse versie
   // van deze pagina (lib/seo/nl-city-copy). Overal elders undefined, en de aanroeper laat
   // haar dan weg — in het slechtste geval ontbreekt er dus een alinea.
