@@ -51,6 +51,7 @@ import { elCityCopy } from "@/lib/seo/el-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
 import { gbCityCopy } from "@/lib/seo/gb-city-copy";
 import { capitalCityCopy, capitalViewTitle } from "@/lib/seo/capital-city-copy";
+import { auCityCopy, auViewTitle } from "@/lib/seo/au-city-copy";
 
 const round = (n: number) => Math.round(n);
 const monthsShort = (bcp: string) => Array.from({ length: 12 }, (_, m) => monthName(bcp, m, "short"));
@@ -107,6 +108,7 @@ export async function climateCityMetadata(slug: string, lang: PageLang): Promise
   // media di dodici mesi, contro 58,9 di «temperature medie». Quasi duecento volte tanto.
   // Vedi lib/seo/it-city-copy (VISTA_TITOLI.climate).
   const title = deViewTitle("climate", cityLoc, lang, r.city)
+    ?? auViewTitle("climate", cityLoc, lang, r.city)
     ?? capitalViewTitle("climate", cityLoc, lang, r.city)
     ?? itViewTitle("climate", cityLoc, lang, r.city)
     ?? p("climate.city.metaTitle", { city: cityLoc });
@@ -275,6 +277,13 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
   // ("portugal lisbon weather" at 100). Undefined everywhere else — including US places, which
   // us-city-copy above already owns — and ViewProse drops that.
   const capContext = capitalCityCopy("climate", lang, city);
+  // And the same for Australian places on the English version of this page
+  // (lib/seo/au-city-copy). It speaks this view's own MEASURED AUSTRALIAN product word —
+  // "bushfire" rather than "wildfire", "flood map", "rain radar" and its loop, "UV rating",
+  // "rainfall totals" — and names the state, which every national competitor's title carries
+  // and ours carried nowhere. Undefined everywhere else, including the capitals layer's own
+  // places, which now refuses Australia; ViewProse drops undefined.
+  const auContext = auCityCopy("climate", lang, city);
   // Paragraphe français, uniquement pour les communes françaises sur la version
   // française de cette page (lib/seo/fr-city-copy). undefined partout ailleurs, et
   // l'appelant l'écarte, donc au pire il manque un paragraphe.
@@ -528,7 +537,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
       />
       <AdInArticle />
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[cityStory, deContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, nlContext, itContext, esContext, jaContext, elContext]} />
+      <ViewProse paragraphs={[cityStory, deContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, auContext, nlContext, itContext, esContext, jaContext, elContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

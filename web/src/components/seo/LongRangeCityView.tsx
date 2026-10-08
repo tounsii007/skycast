@@ -42,6 +42,7 @@ import { elCityCopy } from "@/lib/seo/el-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
 import { gbCityCopy } from "@/lib/seo/gb-city-copy";
 import { capitalCityCopy } from "@/lib/seo/capital-city-copy";
+import { auCityCopy } from "@/lib/seo/au-city-copy";
 import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
 import { numRange, wideRange } from "@/lib/i18n-punctuation";
@@ -209,6 +210,13 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
   // ("portugal lisbon weather" at 100). Undefined everywhere else — including US places, which
   // us-city-copy above already owns.
   const capContext = capitalCityCopy("longrange", lang, city);
+  // And the same for Australian places on the English version of this page
+  // (lib/seo/au-city-copy). It speaks this view's own MEASURED AUSTRALIAN product word —
+  // "bushfire" rather than "wildfire", "flood map", "rain radar" and its loop, "UV rating",
+  // "rainfall totals" — and names the state, which every national competitor's title carries
+  // and ours carried nowhere. Undefined everywhere else, including the capitals layer's own
+  // places, which now refuses Australia; ViewProse drops undefined.
+  const auContext = auCityCopy("longrange", lang, city);
   // Paragraphe français, uniquement pour les communes françaises sur la version
   // française de cette page (lib/seo/fr-city-copy). undefined partout ailleurs, et
   // l'appelant l'écarte, donc au pire il manque un paragraphe.
@@ -273,6 +281,7 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
         {usContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{usContext}</p>}
         {gbContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{gbContext}</p>}
         {capContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{capContext}</p>}
+        {auContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{auContext}</p>}
       </ViewTitle>
 
       <section className="rounded-3xl glass p-5" aria-labelledby="long-range-city-view-day-by-day">

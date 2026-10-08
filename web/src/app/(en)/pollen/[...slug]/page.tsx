@@ -14,6 +14,7 @@ import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { capitalViewTitle } from "@/lib/seo/capital-city-copy";
+import { auViewTitle } from "@/lib/seo/au-city-copy";
 import { Pollen } from "@/components/seo/Pollen";
 
 export const revalidate = 1800;
@@ -38,7 +39,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // And the capital/world-city layer in front of it, from the per-view probe: `the English product word is `pollen count` (154 continuations), not "pollen forecast" (29) — the mirror image of German.`
   // Returns undefined for every other place and every other language, so nothing else moves.
   // See lib/seo/capital-city-copy (capitalViewTitle).
-  const title = capitalViewTitle("pollen", cityTitle, "en", city) ?? ps("en", "pollen.metaTitle", { city: cityTitle });
+  const title = auViewTitle("pollen", cityTitle, "en", city)
+    ?? capitalViewTitle("pollen", cityTitle, "en", city) ?? ps("en", "pollen.metaTitle", { city: cityTitle });
   const description = ps("en", "pollen.metaDesc", { city: city.name, country });
   const path = cityPath(city).replace("/weather/", "/pollen/");
   const canonical = `${SITE_URL}${path}`;

@@ -45,6 +45,7 @@ import { cityClimateIntro } from "@/lib/seo/city-climate-intro";
 import { cityDescOverride, cityProfileHeading } from "@/lib/seo/city-desc-overrides";
 import { usCityFaq } from "@/lib/seo/us-city-copy";
 import { capitalCityFaq } from "@/lib/seo/capital-city-copy";
+import { auCityFaq } from "@/lib/seo/au-city-copy";
 import { frCityCopy, frCityFaq } from "@/lib/seo/fr-city-copy";
 import { maghrebCityCopy, maghrebCityFaq } from "@/lib/seo/maghreb-city-copy";
 import { ptCityCopy, ptCityFaq } from "@/lib/seo/pt-city-copy";
@@ -760,6 +761,16 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // station data or the written prose can actually answer it; an empty list everywhere else.
   // See lib/seo/capital-city-copy (capitalCityFaq).
   faqs.push(...capitalCityFaq(lang, city, cityLoc));
+  // And the same for Australian places, where the live SERP for "adelaide weather by month" on
+  // 08.10.2026 asked "What is the best month to visit Adelaide?", "What is the coldest month in
+  // Adelaide?" and "Does Adelaide get hot in summer?" Three entries at most — hottest, coldest
+  // and wettest month — and the wettest one is here because the Australian probe puts rainfall
+  // where the American one puts snow ("rainfall last 24 hours" leads 19 of 20 lists). The
+  // wording follows the STATISTIC each month was read off, which in this corpus is the monthly
+  // mean for 153 of 157 rows: the capital layer's "average daily maximum" phrasing would have
+  // been a false claim about a true number on nearly every Australian page.
+  // See lib/seo/au-city-copy (auCityFaq).
+  faqs.push(...auCityFaq(lang, city, cityLoc));
   // Et les deux que le « Autres questions » de Google pose pour les communes françaises : le
   // type de climat (typologie Météo-France) et le vent régional nommé. Liste vide pour toute
   // autre langue et tout autre pays, donc aucune autre FAQ ne change.

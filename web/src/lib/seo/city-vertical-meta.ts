@@ -29,6 +29,7 @@ import { lusoCityCopy, type LusoCityView } from "./lusofonia-city-copy";
 import { itCityCopy, type ItCityView } from "./it-city-copy";
 import { elCityCopy, type ElCityView } from "./el-city-copy";
 import { capitalCityCopy, type CapitalCityView } from "./capital-city-copy";
+import { auCityCopy, type AuCityView } from "./au-city-copy";
 import { esCityCopy, type EsCityView } from "./es-city-copy";
 
 /** ContextView → FrCityView, pour les vues où les deux familles se recouvrent.
@@ -96,6 +97,21 @@ const VUE_MAGHREB: Partial<Record<ContextView, MaghrebCityView>> = {
  *  here because they are not ContextViews — those two pages build their own description, and the
  *  capital paragraph reaches them through ViewProse in the body. */
 export const VIEW_CAP: Partial<Record<ContextView, CapitalCityView>> = {
+  air: "air", uv: "uv", solar: "solar", wind: "wind", farming: "farming", heat: "heat",
+  fire: "fire", rain: "nowcast", mountain: "mountain", soaring: "soaring",
+  confidence: "confidence", besttime: "besttime", flood: "flood", longrange: "longrange",
+  outdoor: "outdoor",
+};
+
+/** The same table for the Australian layer. The row that matters is `rain: "nowcast"`: this
+ *  module calls the radar page `rain` and the place layers call it `nowcast`, and the German side
+ *  once forgot exactly that row. Here it would have been the most expensive one to forget — for
+ *  "brisbane weather" the strongest related query on Google Trends Australia is "brisbane weather
+ *  radar" at 100, ahead of "forecast" itself.
+ *
+ *  `pollen`, `climate` and `history` do not come through here: those three pages build their
+ *  description elsewhere and have a call of their own. */
+const VIEW_AU: Partial<Record<ContextView, AuCityView>> = {
   air: "air", uv: "uv", solar: "solar", wind: "wind", farming: "farming", heat: "heat",
   fire: "fire", rain: "nowcast", mountain: "mountain", soaring: "soaring",
   confidence: "confidence", besttime: "besttime", flood: "flood", longrange: "longrange",
@@ -229,6 +245,24 @@ export function cityVerticalDescription(
   const cap = viewCap
     ? capitalCityCopy(viewCap, lang, { name: place.name, countryCode: place.countryCode ?? "", slug: place.slug, shadowed: place.shadowed })
     : undefined;
+  // AND AUSTRALIA, in English, which until now fell through to the latitude paragraph with
+  // exactly two exceptions — Sydney and Canberra, the only two Australian rows the capital table
+  // carried. So /uv-index/australia/melbourne and /uv-index/australia/perth entered the SERP
+  // with the same sentence, derived from a parallel, and with none of the words an Australian
+  // searcher types: no "bushfire", no "flood map", no "rain radar", no "UV rating", and no
+  // state, which every competing title carries. The Australian lead names the state in its
+  // FIRST clause, because this is where composeMetaDesc cuts — the defect the American campaign
+  // found by reading its own snippets, where Chicago's lead was "On the south-western shore of
+  // Lake Michigan" with neither city nor state in it.
+  //
+  // FIVE doors now, and they still exclude each other by construction: the language-specific
+  // ones each demand THEIR language and country, us-city-copy demands English and the United
+  // States, the capital one demands English and refuses both the United States and Australia,
+  // and this one demands English and Australia.
+  const viewAu = VIEW_AU[view];
+  const au = viewAu
+    ? auCityCopy(viewAu, lang, { name: place.name, countryCode: place.countryCode ?? "", slug: place.slug, shadowed: place.shadowed })
+    : undefined;
   // Y lo mismo para España, por el mismo motivo exacto: el párrafo solar se deduce de la
   // LATITUD SOLA, de modo que dos ciudades del mismo paralelo entraban en la SERP con la misma
   // frase a dos cifras de distancia y sin una sola de las palabras que un lector español teclea
@@ -279,7 +313,7 @@ export function cityVerticalDescription(
     // En de Nederlandse laag. Zij vertaalt de naam die city-vertical-context gebruikt zelf
     // (die noemt de radarpagina `rain`, de laag `nowcast`), zodat uitgerekend de weergave
     // met de grootste Nederlandse vraag niet als enige zonder voorzin blijft.
-    deVerticalLead(view, lang, place) ?? fr ?? maghreb ?? pt ?? br ?? luso ?? cap ?? nlVerticalLead(view, lang, place) ?? es ?? jaVerticalLead(view, lang, place) ?? it ?? el ?? cityVerticalContext(view, lang, place),
+    deVerticalLead(view, lang, place) ?? fr ?? maghreb ?? pt ?? br ?? luso ?? au ?? cap ?? nlVerticalLead(view, lang, place) ?? es ?? jaVerticalLead(view, lang, place) ?? it ?? el ?? cityVerticalContext(view, lang, place),
     base,
   );
 }

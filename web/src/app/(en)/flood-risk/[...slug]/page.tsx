@@ -18,6 +18,7 @@ import { RiverFlood } from "@/components/seo/RiverFlood";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
 import { capitalViewTitle } from "@/lib/seo/capital-city-copy";
+import { auViewTitle } from "@/lib/seo/au-city-copy";
 
 // GloFAS discharge updates daily; the snap + climatology fetch is heavy, so the long tail stays
 // on-demand ISR with a 6-hour window (matching the flood upstream's own cache).
@@ -47,7 +48,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // See lib/seo/capital-city-copy (capitalViewTitle). Undefined everywhere else.
   const title = riverCity
     ? ps("en", "flood.metaTitleRiver", { river: city.name })
-    : (capitalViewTitle("flood", cityLabelWithRegion(city.name, city, "en"), "en", city)
+    : (auViewTitle("flood", cityLabelWithRegion(city.name, city, "en"), "en", city)
+      ?? capitalViewTitle("flood", cityLabelWithRegion(city.name, city, "en"), "en", city)
       ?? ps("en", "flood.metaTitle", { city: cityLabelWithRegion(city.name, city, "en") }));
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.

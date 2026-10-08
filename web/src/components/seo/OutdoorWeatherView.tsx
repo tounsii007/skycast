@@ -43,6 +43,7 @@ import { elCityCopy } from "@/lib/seo/el-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
 import { gbCityCopy } from "@/lib/seo/gb-city-copy";
 import { capitalCityCopy } from "@/lib/seo/capital-city-copy";
+import { auCityCopy } from "@/lib/seo/au-city-copy";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
@@ -125,6 +126,13 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
   // ("portugal lisbon weather" at 100). Undefined everywhere else — including US places, which
   // us-city-copy above already owns.
   const capContext = capitalCityCopy("outdoor", lang, city);
+  // And the same for Australian places on the English version of this page
+  // (lib/seo/au-city-copy). It speaks this view's own MEASURED AUSTRALIAN product word —
+  // "bushfire" rather than "wildfire", "flood map", "rain radar" and its loop, "UV rating",
+  // "rainfall totals" — and names the state, which every national competitor's title carries
+  // and ours carried nowhere. Undefined everywhere else, including the capitals layer's own
+  // places, which now refuses Australia; ViewProse drops undefined.
+  const auContext = auCityCopy("outdoor", lang, city);
   // Paragraphe français, uniquement pour les communes françaises sur la version
   // française de cette page (lib/seo/fr-city-copy). undefined partout ailleurs, et
   // l'appelant l'écarte, donc au pire il manque un paragraphe.
@@ -285,6 +293,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
         {usContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{usContext}</p>}
         {gbContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{gbContext}</p>}
         {capContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{capContext}</p>}
+        {auContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{auContext}</p>}
         {/* Best-activity status chip — traffic-light headline driven by the top-scoring activity. */}
         <div
           className="mt-3 inline-flex items-center gap-3 rounded-2xl px-3.5 py-2 ring-1"

@@ -29,6 +29,7 @@ import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { ViewProse } from "@/components/seo/ViewProse";
 import { capitalCityCopy } from "@/lib/seo/capital-city-copy";
+import { auCityCopy } from "@/lib/seo/au-city-copy";
 import { ScrubOverlay } from "@/components/ui/ScrubOverlay";
 import { HoverTip } from "@/components/ui/chart-tooltip";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
@@ -216,6 +217,13 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
   );
 
   const capContext = capitalCityCopy("climaterisk", lang, city);
+  // And the same for Australian places on the English version of this page
+  // (lib/seo/au-city-copy). It speaks this view's own MEASURED AUSTRALIAN product word —
+  // "bushfire" rather than "wildfire", "flood map", "rain radar" and its loop, "UV rating",
+  // "rainfall totals" — and names the state, which every national competitor's title carries
+  // and ours carried nowhere. Undefined everywhere else, including the capitals layer's own
+  // places, which now refuses Australia; ViewProse drops undefined.
+  const auContext = auCityCopy("climaterisk", lang, city);
 
   return (
     <AdsAllowedProvider value={citySecondaryIndexableLang(city, lang)}>
@@ -327,7 +335,7 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
           l'08.10.2026 — il paragrafo spagnolo non compare quindi su nessuna pagina che abbia
           davvero le proiezioni. Annotato e non corretto, perche l'incarico in corso e
           l'italiano; per l'italiano le due righe sono identiche di proposito. */}
-      <ViewProse paragraphs={[capContext, elContext, nlCityCopy("climaterisk", lang, city), itCityCopy("climaterisk", lang, city)]} />
+      <ViewProse paragraphs={[capContext, auContext, elContext, nlCityCopy("climaterisk", lang, city), itCityCopy("climaterisk", lang, city)]} />
       <AdInArticle />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
@@ -375,7 +383,7 @@ export function ClimateRiskFallback({ city, lang = "en" }: { city: City; /** No 
       <ViewHero view="climate-risk" title={fillCr(t.h1, { city: cityLoc, country })} summary={fillCr(t.fallbackLead, { city: cityLoc })} />
       {/* The data-less 200 is where a paragraph of real place-specific text is worth MOST, not
           least — the same lesson the best-time view's degraded branch taught. */}
-      <ViewProse paragraphs={[capitalCityCopy("climaterisk", lang, city), esCityCopy("climaterisk", lang, city), nlCityCopy("climaterisk", lang, city), itCityCopy("climaterisk", lang, city)]} />
+      <ViewProse paragraphs={[capitalCityCopy("climaterisk", lang, city), auCityCopy("climaterisk", lang, city), esCityCopy("climaterisk", lang, city), nlCityCopy("climaterisk", lang, city), itCityCopy("climaterisk", lang, city)]} />
       <div className="flex flex-wrap gap-2">
         <Link href={cityHref} className="chip">{t.linkForecast}</Link>
         {climateHref && <Link href={climateHref} className="chip">{t.linkClimate}</Link>}

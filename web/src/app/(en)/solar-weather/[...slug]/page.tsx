@@ -15,6 +15,7 @@ import { ogCityImage } from "@/lib/seo/og-url";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
 import { capitalViewTitle } from "@/lib/seo/capital-city-copy";
+import { auViewTitle } from "@/lib/seo/au-city-copy";
 import { SolarWeather } from "@/components/seo/SolarWeather";
 
 export const revalidate = 1800;
@@ -39,7 +40,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // And the capital/world-city branch in front of it, from the per-view probe: `<city> sunshine hours` came back for 12 of 12 capitals ("lisbon sunshine hours per year"),
   // while "irradiance" drew 2 of 12 and "solar forecast" 2 of 12.
   // See lib/seo/capital-city-copy (capitalViewTitle). Undefined everywhere else.
-  const title = capitalViewTitle("solar", cityTitle, "en", city) ?? ps("en", "solar.metaTitle", { city: cityTitle });
+  const title = auViewTitle("solar", cityTitle, "en", city)
+    ?? capitalViewTitle("solar", cityTitle, "en", city) ?? ps("en", "solar.metaTitle", { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.
   const description = cityVerticalDescription("solar", "en", city, ps("en", "solar.metaDesc", { city: city.name, country }));

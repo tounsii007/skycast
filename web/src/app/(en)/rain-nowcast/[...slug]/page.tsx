@@ -15,6 +15,7 @@ import { ogCityImage } from "@/lib/seo/og-url";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
 import { capitalViewTitle } from "@/lib/seo/capital-city-copy";
+import { auViewTitle } from "@/lib/seo/au-city-copy";
 import { RainNowcast } from "@/components/seo/RainNowcast";
 
 export const revalidate = 1800;
@@ -41,7 +42,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // And the capital/world-city layer in front of it, from the per-view probe: `"rain radar" is right (182 lists) and `live` is its first continuation (103); only the country was missing. Gated on hasRadar, like the German branch: a place with no radar must keep the title that says so.`
   // Returns undefined for every other place and every other language, so nothing else moves.
   // See lib/seo/capital-city-copy (capitalViewTitle).
-  const title = (hasRadar ? capitalViewTitle("nowcast", cityTitle, "en", city) : undefined)
+  const title = (hasRadar ? auViewTitle("nowcast", cityTitle, "en", city)
+    ?? capitalViewTitle("nowcast", cityTitle, "en", city) : undefined)
     ?? nowcastTitle("en", "metaTitle", hasRadar, { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.
