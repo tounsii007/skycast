@@ -51,7 +51,8 @@ import {
   frVilleFaits,
   estPageFrFr,
 } from "./fr-city-facts";
-import { FR_CITY_VIEWS, FR_CITY_GABARITS, FR_SPOT_VIEWS, frCityCopy, frCityFaq, frCityTitle, frGabarit, frSpotCopy, frViewTitle } from "./fr-city-copy";
+import { FR_CITY_VIEWS, FR_CITY_GABARITS, FR_SPOT_VIEWS, FR_VUE_TITRE_VUES, frCityCopy, frCityFaq, frCityTitle, frGabarit, frSpotCopy, frViewTitle } from "./fr-city-copy";
+import { TITLE_BODY_BUDGET, titleWidth } from "./title-clamp";
 import { BEACHES, SKI, MOUNTAINS } from "@/lib/travel-data";
 import { curatedSlug } from "@/lib/seo/curated";
 import { cityVerticalDescription } from "./city-vertical-meta";
@@ -470,14 +471,13 @@ describe("fr-city-copy: erreicht die Tabelle echte Orte?", () => {
   });
 });
 
-describe("fr-city-copy: der Titel der Luftguete-Ansicht", () => {
+describe("fr-city-copy: die eigenen Titel der Nebenansichten", () => {
   const LYON = { countryCode: "FR", name: "Lyon", slug: "lyon" };
 
-  it("ersetzt AQI durch den franzoesischen Index und nennt die Verschmutzung", () => {
+  it("ersetzt AQI durch den franzoesischen Index", () => {
     const t = frViewTitle("air", "Lyon", "fr", LYON)!;
     expect(t).toContain("Qualité de l'air");
     expect(t).toContain("ATMO");
-    expect(t).toContain("pollution");
     // « AQI » ist kein franzoesisches Wort fuer die Sache; der erste Treffer auf
     // « qualité de l'air lyon » ist Atmo Auvergne-Rhône-Alpes, betitelt « Indice ATMO - Lyon ».
     expect(t).not.toContain("AQI");
@@ -486,27 +486,101 @@ describe("fr-city-copy: der Titel der Luftguete-Ansicht", () => {
     expect(t).not.toContain("pollen");
   });
 
-  it("gilt NUR fuer franzoesische Orte auf Franzoesisch", () => {
-    // Hier ist das Tor keine Kosmetik: ATMO ist ein FRANZOESISCHER Landesindex. Im Titel der
-    // franzoesischen Seite von Mailand oder Genf waere er schlicht falsch.
-    for (const lang of ["en", "de", "es", "it"]) expect(frViewTitle("air", "Lyon", lang, LYON)).toBeUndefined();
-    for (const cc of ["BE", "CH", "IT", "DE", "MA"]) {
-      expect(frViewTitle("air", "Milan", "fr", { countryCode: cc, name: "Milan", slug: "milan" })).toBeUndefined();
+  it("sagt Canicule statt « stress thermique », das auf Trends NULL misst", () => {
+    const t = frViewTitle("heat", "Lyon", "fr", LYON)!;
+    expect(t).toContain("Canicule");
+    expect(t).toContain("vigilance");
+    // Gemessen 08.10.2026, Trends FR, zwoelf Monate, EINE Vergleichsreihe: canicule 7,3 gegen
+    // stress thermique 0,0. Der Kalk « thermomètre mouillé » (wet-bulb) stand im gemeinsamen
+    // Titel und wird in Frankreich nicht getippt.
+    expect(t.toLowerCase()).not.toContain("stress thermique");
+    expect(t.toLowerCase()).not.toContain("thermomètre mouillé");
+  });
+
+  it("sagt « risque d'incendie » und « feux de forêt » statt des Kalks « météo des feux »", () => {
+    const t = frViewTitle("fire", "Lyon", "fr", LYON)!;
+    expect(t).toContain("Risque d'incendie");
+    expect(t).toContain("feux de forêt");
+    expect(t.toLowerCase()).not.toContain("météo des feux");
+  });
+
+  it("traegt in der Agrar-Ansicht den Code postal — die EINZIGE Ansicht, wo er gemessen ist", () => {
+    const t = frViewTitle("farming", "Reims", "fr", { countryCode: "FR", name: "Reims", slug: "reims" })!;
+    expect(t).toContain("(51100)");
+    expect(t).toContain("15 jours");
+    // Der gemeinsame Titel versprach « température du sol, humidité et bilan hydrique » — drei
+    // richtige Groessen, nach denen auf Franzoesisch niemand unter diesem Namen sucht.
+    expect(t.toLowerCase()).not.toContain("bilan hydrique");
+    // …und ohne Fiche (also ohne cp) faellt er auf die Variante ohne Klammer zurueck, statt
+    // « () » zu schreiben.
+    const sansFiche = frViewTitle("farming", "Trifouillis", "fr", { countryCode: "FR", name: "Trifouillis", slug: "trifouillis-les-oies" })!;
+    expect(sansFiche).not.toContain("(");
+    expect(sansFiche).toContain("Météo agricole");
+  });
+
+  it("nennt bei den Pollen die ABSICHT, nicht nur das Taxon", () => {
+    const t = frViewTitle("pollen", "Lyon", "fr", LYON)!;
+    expect(t).toContain("Pollens");
+    expect(t).toContain("allergie");
+  });
+
+  it("gilt NUR fuer franzoesische Orte auf Franzoesisch — fuer jede der fuenf Ansichten", () => {
+    // Beim ATMO-Titel ist das Tor keine Kosmetik: ATMO ist ein FRANZOESISCHER Landesindex. Im
+    // Titel der franzoesischen Seite von Mailand oder Genf waere er schlicht falsch. Fuer die
+    // anderen vier ist es die Vorgabe der Kampagne.
+    for (const vue of FR_VUE_TITRE_VUES) {
+      for (const lang of ["en", "de", "es", "it", "nl", "pt"]) {
+        expect(frViewTitle(vue, "Lyon", lang, LYON), `${vue}/${lang}`).toBeUndefined();
+      }
+      for (const cc of ["BE", "CH", "LU", "MC", "CA", "MA", "TN", "IT", "DE"]) {
+        expect(
+          frViewTitle(vue, "Valence", "fr", { countryCode: cc, name: "Valence", slug: "valence" }),
+          `${vue}/${cc}`,
+        ).toBeUndefined();
+      }
     }
   });
 
   it("zieht den Ortsnamen durch die franzoesische Bindung", () => {
-    // ps() tut das fuer Franzoesisch, also muss die Umgehung es auch tun.
-    const t = frViewTitle("air", "Avignon", "fr", { countryCode: "FR", name: "Avignon", slug: "avignon" })!;
-    expect(t).toContain("Avignon");
-    expect(t).not.toContain("de Avignon");
+    // ps() tut das fuer Franzoesisch, also muss die Umgehung es auch tun — in beide Richtungen:
+    // Elision vor Vokal und Verschmelzung mit dem Artikel eines Ortsnamens.
+    const avignon = { countryCode: "FR", name: "Avignon", slug: "avignon" };
+    expect(frViewTitle("air", "Avignon", "fr", avignon)).not.toContain("de Avignon");
+    const havre = { countryCode: "FR", name: "Le Havre", slug: "le-havre" };
+    for (const vue of FR_VUE_TITRE_VUES) {
+      const t = frViewTitle(vue, "Le Havre", "fr", havre)!;
+      expect(t, vue).not.toContain("à Le Havre");
+    }
   });
 
-  it("bleibt kurz genug fuer den Deckel", () => {
-    for (const [nom, p] of Object.entries(FR_VILLES)) {
-      void p;
-      const t = frViewTitle("air", nom.split("/")[1], "fr", { countryCode: nom.split("/")[0].toUpperCase(), name: "x", slug: nom.split("/")[1] })!;
-      expect(t.length, `${nom}: ${t.length} Zeichen`).toBeLessThan(110);
+  it("verliert bei KEINER der 418 Gemeinden den Ortsnamen oder sprengt den Deckel", () => {
+    // Das ist die harte Zusage der Laengenmessung vom 08.10.2026: der KOPF — alles vor dem
+    // Gedankenstrich — passt fuer den laengsten Gemeindenamen der Tabelle (48 Einheiten bei
+    // Budget 49, Sainte-Geneviève-des-Bois). Der Schwanz ist ein gemessener Bonus und ueberlebt
+    // je nach Ansicht auf 73 bis 85 Prozent der Gemeinden; der Kopf ist die Garantie.
+    const trop: string[] = [];
+    const sansNom: string[] = [];
+    for (const cle of CLES) {
+      const [cc, slug] = cle.split("/");
+      const nom = slug.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join("-");
+      for (const vue of FR_VUE_TITRE_VUES) {
+        const t = frViewTitle(vue, nom, "fr", { countryCode: cc.toUpperCase(), name: nom, slug })!;
+        if (titleWidth(t) > TITLE_BODY_BUDGET) trop.push(`${cle}/${vue}: ${titleWidth(t)} — ${t}`);
+        if (!t.includes(nom)) sansNom.push(`${cle}/${vue}: ${t}`);
+      }
+    }
+    expect(trop).toEqual([]);
+    expect(sansNom).toEqual([]);
+  });
+
+  it("laesst keine Fente roh stehen", () => {
+    for (const cle of CLES.slice(0, 60)) {
+      const [cc, slug] = cle.split("/");
+      for (const vue of FR_VUE_TITRE_VUES) {
+        const t = frViewTitle(vue, slug, "fr", { countryCode: cc.toUpperCase(), name: slug, slug })!;
+        expect(t, `${cle}/${vue}`).not.toMatch(/\{[a-z]+\}/);
+        expect(t, `${cle}/${vue}`).not.toContain("()");
+      }
     }
   });
 });

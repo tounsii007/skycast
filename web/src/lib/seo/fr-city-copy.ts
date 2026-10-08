@@ -95,6 +95,7 @@ import {
   type FrVilleRef,
 } from "./fr-city-facts";
 import { frInterpolate } from "./fr-liaison";
+import { clampTitle } from "./title-clamp";
 
 /** Les vues pour lesquelles un paragraphe français est écrit. Les noms suivent EXACTEMENT ceux
  *  de DeCityView (de-city-copy) : les dix-huit mêmes points d'accrochage, donc rien à traduire
@@ -522,44 +523,137 @@ export function frSpotCopy(
   return frGabarit(view, localizedCity(spot.name, "fr", spot.countryCode), f, `${spot.name}|${view}`) ?? undefined;
 }
 
-/** Les vues dont le titre français a un défaut MESURÉ. Volontairement courte : les autres
- *  titres français ont été relus le 06.10.2026 contre la SERP et sont justes — « Indice UV
- *  à {city} », « Radar de pluie {city} », « Climat de {city} — moyennes mensuelles, records
- *  et tendances », « {city} — pollens, graminées, bouleau et ambroisie » emploient tous le
- *  mot que la recherche française emploie. On ne touche que ce qui est faux. */
+/** Les vues dont le titre français a un défaut MESURÉ — et seulement celles-là. Les titres
+ *  qui restent communs ont été relus contre la SERP et tiennent : « Indice UV à {city} »
+ *  (le bloc « Autres questions » de « indice uv nice » demande bien « Quel est l'indice UV
+ *  aujourd'hui à Nice ? »), « Radar de pluie {city} » (dix titres sur dix disent « radar de
+ *  pluie »), « Climat de {city} — moyennes mensuelles, records et tendances » (« Climat,
+ *  températures et météo à Bordeaux » en tête, « Température moyenne Bordeaux par mois » en
+ *  associée). On ne touche que ce qui est faux, et on dit POURQUOI c'est faux. */
 //
 // ── NEUF VUES SONT RETIRÉES, ET IL FAUT LE SAVOIR AVANT D'OPTIMISER ──────────────────────
 // lib/seo/retired-views.ts met hors index ET hors sitemap : windenergy, soaring, confidence,
 // air-history, mountain, outdoor, faq, history, longrange. Sept d'entre elles font partie des
 // dix-neuf vues pour lesquelles ce module écrit un paragraphe — celui-ci s'affiche toujours
 // pour qui ouvre la page, mais la page n'est plus proposée à la recherche. Un titre optimisé
-// y serait du travail perdu, et c'est pour cela que la liste ci-dessous ne contient que `air`
-// alors que l'historique avait lui aussi un défaut mesuré.
-export type FrViewTitreVue = "air";
+// y serait du travail perdu, et c'est pour cela que la liste ci-dessous ne contient AUCUNE des
+// sept — l'historique et les prévisions à long terme avaient pourtant un défaut mesuré, elles
+// aussi. Les cinq vues qui y sont (air, heat, fire, farming, pollen) sont toutes indexables.
+export type FrViewTitreVue = "air" | "heat" | "fire" | "farming" | "pollen";
 
-const VUE_TITRES: Record<FrViewTitreVue, string> = {
+/** Un titre de vue, et sa variante sans code postal là où le gabarit en demande un. Quatre
+ *  communes de la table n'en ont pas (ce ne sont pas des communes), et une commune française
+ *  sans fiche du tout n'en a pas non plus — dans les deux cas c'est `sansCp` qui sort. */
+interface Titre {
+  sansCp: string;
+  avecCp?: string;
+}
+
+// ── LA LONGUEUR N'EST PAS UNE QUESTION DE GOÛT ICI ────────────────────────────────────────
+// Le budget est de QUARANTE-NEUF unités (TITLE_BODY_BUDGET), parce que Next ajoute
+// « — Weathervio » derrière. Les noms de communes françaises sont longs : médiane 9 caractères,
+// neuvième décile 18, maximum 25 (Sainte-Geneviève-des-Bois). Les six gabarits ci-dessous ont
+// donc été MESURÉS sur les 418 lignes de la table, et deux chiffres les gouvernent :
+//
+//   • la TÊTE — tout ce qui précède le tiret — tient pour la commune la plus longue, de 35 à 48
+//     unités selon la vue. C'est la garantie dure : clampTitle coupe au tiret, donc aucune page
+//     ne perd jamais le nom de la commune ni le mot-clé de tête.
+//   • la queue survit entière sur 73 à 85 % des communes selon la vue. Elle est donc un bonus
+//     mesuré, pas une promesse — et c'est pourquoi le mot le plus demandé est TOUJOURS dans la
+//     tête, jamais dans la queue.
+//
+// La première rédaction mettait trois mots-clés en queue (« pollution, indice ATMO et
+// particules fines ») : mesurée, elle ne les gardait que sur 54 communes sur 418.
+const VUE_TITRES: Record<FrViewTitreVue, Titre> = {
   // « AQI » N'EST PAS UN MOT FRANÇAIS POUR CELA. Mesuré le 06.10.2026 sur « qualité de l'air
   // lyon » : le premier résultat est Atmo Auvergne-Rhône-Alpes, titré « Indice ATMO - Lyon ».
-  // La France lit sa qualité de l'air sur l'indice ATMO, et les recherches associées ajoutent
-  // « pollution » (« Pollution Lyon par arrondissement », « Pollution Lyon aujourd'hui
-  // Crit'Air »). Le titre commun disait « AQI, PM2.5 et pollens ».
+  // La France lit sa qualité de l'air sur l'indice ATMO. Le titre commun disait « AQI, PM2.5 et
+  // pollens » — « pollens » est tombé parce que la vue /pollen a sa propre page et son propre
+  // titre, et que les garder ici faisait concourir deux pages du site sur la même requête.
   //
-  // « pollens » tombe aussi, et pas par manque de place : la vue /pollen a sa propre page et
-  // son propre titre, où bouleau, graminées et ambroisie sont déjà nommés. Les garder ici
-  // faisait concourir deux pages du site sur la même requête.
-  air: "Qualité de l'air à {city} — pollution, indice ATMO et particules fines",
+  // RACCOURCI LE 08.10.2026, et pas par goût : la rédaction du 06.10. — « Qualité de l'air à
+  // {city} — pollution, indice ATMO et particules fines » — faisait 68 unités pour Lyon contre
+  // 49 de budget, et comme cette voie ne passait par AUCUN clamp (voir frViewTitle plus bas),
+  // elle partait telle quelle. « indice ATMO » survit maintenant sur 85 % des communes au lieu
+  // d'être systématiquement derrière la coupure de Google.
+  air: { sansCp: "Qualité de l'air à {city} — indice ATMO" },
+
+  // « STRESS THERMIQUE » VAUT ZÉRO. Mesuré le 08.10.2026 sur Google Trends France, moyenne sur
+  // douze mois glissants, les cinq termes dans une seule comparaison :
+  //     canicule 7,3 · risque incendie 0,0 · météo des feux 0,0 · feux de forêt 0,0 ·
+  //     stress thermique 0,0
+  // Le zéro n'est pas « peu » : c'est l'arrondi d'une demande cent fois plus faible que celle de
+  // « canicule », et c'était le mot de tête du titre commun — « Stress thermique à {city} —
+  // température ressentie et prévision du thermomètre mouillé ». « Thermomètre mouillé » est la
+  // traduction mot à mot de wet-bulb ; personne ne la tape.
+  //
+  // Ce que la SERP ajoute, mesuré le même jour sur « canicule toulouse » : le mot qui accompagne
+  // la canicule est VIGILANCE, et elle est départementale — « Toulouse et la Haute-Garonne sont
+  // placées en vigilance… » ; les recherches associées donnent « Vigilance canicule Toulouse »,
+  // « Alerte rouge canicule Toulouse », « Canicule Toulouse jusqu'à quand ».
+  heat: { sansCp: "Canicule à {city} — vigilance et alerte" },
+
+  // « MÉTÉO DES FEUX » EST UN CALQUE. Mesuré le 08.10.2026 sur « risque incendie marseille » :
+  // les dix premiers titres disent « risque incendie » et « feux de forêt », aucun ne dit
+  // « météo des feux ». Et comme pour la canicule, l'échelle de publication est le DÉPARTEMENT —
+  // « Carte du risque incendie des Bouches-du-Rhône », « Risque incendie dans les
+  // Bouches-du-Rhône (13) », et les associées ajoutent « Risque incendie Var », « Risque
+  // incendie Vaucluse », « Accès massifs 13 aujourd'hui ».
+  fire: { sansCp: "Risque d'incendie à {city} — feux de forêt" },
+
+  // LA SEULE VUE OÙ LE CODE POSTAL EST MESURÉ DANS LE TITRE, et il l'est sans appel : sur
+  // « météo agricole reims », le 08.10.2026, DIX résultats sur dix écrivent « (51100) ». Les
+  // recherches associées sont toutes des HORIZONS — « Météo agricole Reims 10 jours », « 15
+  // jours », « 5 jours », « heure par heure » — et pas une n'est une grandeur agronomique. Le
+  // titre commun promettait « température du sol, humidité et bilan hydrique » : trois grandeurs
+  // justes, que la page calcule, et que personne ne cherche sous ce nom.
+  //
+  // Ailleurs le code postal reste HORS du titre, et c'est délibéré : sur « canicule toulouse »
+  // et « risque incendie marseille » les concurrents écrivent le DÉPARTEMENT, pas le code. On
+  // met le jeton là où il a été mesuré, pas partout où il tiendrait.
+  //
+  // La forme télégraphique « Météo agricole Reims (51100) » est aussi celle des concurrents,
+  // et c'est déjà celle du titre principal français (« Météo {label} aujourd'hui et demain »).
+  farming: {
+    avecCp: "Météo agricole {city} ({cp}) — 15 jours",
+    sansCp: "Météo agricole à {city} — prévisions 15 jours",
+  },
+
+  // LE MOT QUI MANQUAIT EST « ALLERGIE ». Le titre commun — « {city} — pollens, graminées,
+  // bouleau et ambroisie » — nomme les bons taxons, et la relecture du 06.10.2026 l'avait jugé
+  // juste pour cette raison. La mesure du 08.10. sur « pollen lyon » ajoute l'autre moitié, qui
+  // est l'INTENTION : le bloc « Autres questions » demande « Quel pollen en ce moment à Lyon ? »
+  // et « Quel est le pire mois pour les allergies ? », les titres en tête sont « Allergies aux
+  // pollens : bulletin d'analyse détaillé », « Carte des risques d'allergies au pollen en
+  // France » et « Le bulletin allergo-pollinique », et les associées ouvrent sur « Pollen Lyon
+  // en ce moment ». Le taxon dit DE QUOI il s'agit, « allergie » dit POURQUOI on cherche.
+  //
+  // De trois taxons il n'en reste qu'un, et c'est l'ambroisie plutôt que le bouleau ou les
+  // graminées : c'est la seule dont la présence est réglementée en France (arrêtés préfectoraux,
+  // déclaration obligatoire), donc la seule qu'on cherche par son nom hors saison. Les trois
+  // sont nommés dans le corps de la page, qui n'a pas de budget de 49 unités.
+  pollen: { sansCp: "Pollens à {city} — allergie et ambroisie" },
 };
 
 /**
  * Le titre d'une vue secondaire pour une commune française, en français — ou undefined.
  *
- * MÊME PORTE que frCityTitle, et ici elle n'est pas cosmétique mais nécessaire : l'indice ATMO
- * est un indice NATIONAL FRANÇAIS. Le porter dans le titre de la page française de Milan ou de
- * Genève serait une erreur de fait, pas une maladresse de style.
+ * MÊME PORTE que frCityTitle, et pour `air` elle n'est pas cosmétique mais nécessaire :
+ * l'indice ATMO est un indice NATIONAL FRANÇAIS. Le porter dans le titre de la page française
+ * de Milan ou de Genève serait une erreur de fait, pas une maladresse de style. Pour les quatre
+ * autres vues elle est ce qu'elle est partout ailleurs dans ce module : on améliore les pages
+ * françaises des communes françaises, et rien d'autre.
  *
- * L'appelant passe le résultat tel quel à son clamp habituel ; rien n'est coupé ici. Le nom est
- * inséré par frInterpolate, comme le fait ps() pour le français, afin que « Historique météo de
- * {city} » sorte « Historique météo d'Avignon » et non « de Avignon ».
+ * LE CLAMP EST ICI, ET IL N'Y ÉTAIT PAS. Le commentaire précédent disait « l'appelant passe le
+ * résultat tel quel à son clamp habituel » : c'était faux. `ps()` passe par maybeClampTitle,
+ * cette voie-là — deViewTitle, frViewTitle, itViewTitle, nlViewTitle — ne passe par rien, et
+ * le titre partait dans la page tel qu'il était écrit. La version portugaise l'avait mesuré le
+ * 06.10.2026 et avait mis le clamp à l'intérieur ; la version française ne l'avait pas fait, et
+ * son seul titre faisait 68 unités contre 49. `keep` reçoit le nom de la commune, pour que la
+ * coupure ne puisse jamais rendre le même titre sur deux villes.
+ *
+ * Le nom est inséré par frInterpolate, comme le fait ps() pour le français, afin que « à {city} »
+ * sorte « au Havre » et non « à Le Havre », et « de {city} » « d'Avignon » et non « de Avignon ».
  */
 export function frViewTitle(
   view: FrViewTitreVue,
@@ -568,11 +662,17 @@ export function frViewTitle(
   place: FrVilleRef,
 ): string | undefined {
   if (!estPageFrFr(lang, place.countryCode)) return undefined;
-  return frInterpolate(VUE_TITRES[view], { city: label }, false);
+  const t = VUE_TITRES[view];
+  const cp = t.avecCp ? frVilleFaits(place)?.cp : undefined;
+  const gabarit = cp ? t.avecCp! : t.sansCp;
+  return clampTitle(frInterpolate(gabarit, { city: label, cp }, false), undefined, label);
 }
 
 /** Pour le garde-fou : les gabarits bruts. */
-export const FR_VUE_TITRES: Readonly<Record<FrViewTitreVue, string>> = VUE_TITRES;
+export const FR_VUE_TITRES: Readonly<Record<FrViewTitreVue, Titre>> = VUE_TITRES;
+
+/** Les vues qui ont un titre propre — pour le garde-fou. */
+export const FR_VUE_TITRE_VUES = Object.keys(VUE_TITRES) as FrViewTitreVue[];
 
 /** Les vues qui ont un gabarit — pour le garde-fou et pour un appelant qui veut savoir si
  *  l'accrochage vaut la peine. */
