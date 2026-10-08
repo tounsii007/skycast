@@ -486,6 +486,27 @@ const ANSICHT_TITEL: Partial<Record<DeCityView, (ort: string) => string>> = {
   // und Baum, nicht auf Pollenflug.
   pollen: (c) => `Pollenflug ${c} heute – Gräser & Birke`,
   air: (c) => `Luftqualität ${c} heute – Feinstaub & Pollen`,
+  // „Solarwetter" statt „Solar-Prognose", gemessen am 08.10.2026 an DREI Quellen:
+  //
+  //  * Autovervollständigung: `solarwetter ` schlägt Städte vor (hannover · hamburg · berlin)
+  //    und „prognose"; `solar prognose <stadt>` und `einstrahlung <stadt>` geben NICHTS.
+  //  * Trefferliste zu `solarwetter dortmund`: solar-wetter.com steht auf 1 mit dem Titel
+  //    „pv ertrag dortmund", proplanta auf 2 mit „Solarwetter Dortmund | Globalstrahlung &
+  //    Sonnenstunden". Das Feld benennt sich also selbst „Solarwetter" und „PV-Ertrag".
+  //  * Google Trends (DE, 12 Monate, Mittel): sonnenstunden 28,7 · pv ertrag 11,1 ·
+  //    solarertrag 1,8.
+  //
+  // „Sonnenstunden" wäre nach Trends das stärkste Wort und steht trotzdem NICHT hier: die
+  // Trefferliste zu `sonnenstunden <stadt>` besteht aus KLIMA-Seiten (klimatabelle.de,
+  // climate-data.org, klima.org, wetter24 „Klima Dortmund"). Das ist klimatologische Absicht –
+  // Jahres- und Monatssummen –, nicht eine Solarprognose. Das Wort gehört an die Klimatabelle,
+  // nicht hierher, und ein Titel, der es verspricht, holt die falsche Absicht ab.
+  //
+  // „Globalstrahlung" beschreibt das, was die Seite zeigt (`solar.irradiance` = „Einstrahlung
+  // (GHI)"), ist aber ein Bundes- und PLZ-Begriff: `globalstrahlung ` führt auf deutschland ·
+  // nach plz · dwd, `globalstrahlung <stadt>` auf nichts. Gemessen verlieren mit ihm 390 der
+  // 603 Namen den Schwanz, mit „PV-Ertrag heute" nur 25.
+  solar: (c) => `Solarwetter ${c} – PV-Ertrag heute`,
 };
 
 /**

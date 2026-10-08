@@ -6,6 +6,7 @@ import { cityDataRobotsLang } from "@/lib/seo/robots";
 import { getSolarCached } from "@/lib/seo/solar-cached";
 import { hasSolarData } from "@/lib/seo/data-quality";
 import { SITE_URL } from "@/lib/site";
+import { deViewTitle } from "@/lib/seo/de-city-copy";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { pathHreflang, isSeoLang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
@@ -43,7 +44,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // The heading carries the region for same-name places (place-disambiguation.ts); the <title>
   // has to match it, or the SERP row stays as ambiguous as the page used to be.
   const cityTitle = cityLabelWithRegion(cityLoc, city, lang);
-  const title = ps(lang, "solar.metaTitle", { city: cityTitle });
+  // „Solarwetter <stadt>" ist die Formel, mit der sich das Feld selbst benennt - siehe
+  // de-city-copy (ANSICHT_TITEL.solar). Nur der <title>; der Dataset-Name bleibt.
+  const title = deViewTitle("solar", cityTitle, lang, city) ?? ps(lang, "solar.metaTitle", { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.
   const description = cityVerticalDescription("solar", lang, city, ps(lang, "solar.metaDesc", { city: cityLoc, country: countryLoc }));

@@ -620,6 +620,32 @@ describe("Titel der deutschen Nebenansichten", () => {
     // „AQI" und „PM2,5" gehören NICHT in den deutschen Titel: `aqi` führt im deutschen Markt auf
     // eine Hotelmarke. Gemessen am 06.10.2026, und hier festgehalten, damit es nicht zurückkommt.
     expect(deViewTitle("air", "Berlin", "de", { countryCode: "DE" })).not.toContain("AQI");
+
+    // ── 08.10.2026: solar bekommt „Solarwetter", und ZWEI Begriffe bleiben draußen ──────────
+    const solar = deViewTitle("solar", "Berlin", "de", { countryCode: "DE" })!;
+    expect(solar).toContain("Solarwetter");
+    expect(solar).toContain("PV-Ertrag");
+    // „Sonnenstunden" ist nach Trends das stärkste der Solarwörter (Mittel 28,7 gegen 11,1 für
+    // „pv ertrag") und gehört trotzdem NICHT hierher: die Trefferliste zu
+    // `sonnenstunden <stadt>` besteht aus Klima-Seiten (klimatabelle.de, climate-data.org,
+    // klima.org, wetter24 „Klima Dortmund"). Das ist klimatologische Absicht, nicht
+    // Solarprognose. Wer es hier einsetzt, holt die falsche Absicht ab.
+    expect(solar, "Sonnenstunden ist Klima-Absicht und gehoert an die Klimatabelle")
+      .not.toContain("Sonnenstunden");
+
+    // ── Und flood bleibt ABSICHTLICH ohne deutschen Titel ───────────────────────────────────
+    // Gemessen hat diese Ansicht die stärkste Ortsnachfrage von allen verbliebenen:
+    // `pegel köln` → aktuell · rhein · 14 tage · elwis · vorhersage · prognose,
+    // `pegel koblenz` → 14 tage · prognose, `pegel passau` → donau · inn · prognose.
+    // Das ist Vorhersage-Absicht, nicht Behörden-Absicht — und genau was diese Seite tut.
+    //
+    // Sie zeigt aber KEINEN Pegel. `flood.faqA2` sagt es selbst: „Diese Seite zeigt den
+    // simulierten Flussabfluss aus dem GloFAS-Hydrologiemodell" und ersetzt keine amtlichen
+    // Warnungen. Ein Titel mit „Pegel" wäre ein Versprechen in Zentimetern, das die Seite in
+    // Kubikmetern pro Sekunde beantwortet. Das Wort kommt erst mit den Daten (PEGELONLINE),
+    // nicht vorher. Und `hochwasser <stadt> heute` ist ohnehin eine Behörden-Trefferliste
+    // (dortmund.de, hochwasserzentralen.de, DWD-Warnkarte, flussgebiete.nrw.de).
+    expect(deViewTitle("flood", "Köln", "de", { countryCode: "DE" })).toBeUndefined();
     // `longrange` und `history` bleiben ABSICHTLICH ohne deutschen Titel: beide Familien stehen
     // in RETIRED_VIEWS, sind also noindex und aus der Sitemap. Die Nachfrage ist da - „30 Tage"
     // in 153 von 200 Staedten, „wetterrückblick <stadt>" mit Jahres- und Stadtteilzusaetzen -,
