@@ -114,13 +114,36 @@ describe("the global HTML brake still exists at all", () => {
     expect(CONF).toMatch(/limit_req_zone \$globalhtml_key zone=globalhtml:\d+m rate=\d+r\/s;/);
   });
 
-  it("still spends the exempt key on the connection cap, which IS applied", () => {
-    // The exempt list stays load-bearing even with the rate brake off: the same $globalhtml_key
-    // keys limit_conn, and that one is live at both content locations. If this ever reaches zero,
-    // the whole geo block above is dead weight and the file's premise needs revisiting.
-    expect(CONF).toMatch(/limit_conn_zone \$globalhtml_key zone=globalconn:\d+m;/);
-    const conn = directives(CONF).match(/limit_conn globalconn \d+;/g) ?? [];
-    expect(conn.length, "limit_conn globalconn is applied at the content locations").toBe(2);
+  it("still spends the exempt key on the connection caps, which ARE applied", () => {
+    // The exempt list stays load-bearing even with the rate brake off: the same $rl_exempt feeds
+    // the connection keys, and those are live at both content locations. If this ever reaches
+    // zero, the whole geo block above is dead weight and the file's premise needs revisiting.
+    //
+    // THIS ASSERTION WAS RED FROM v1.39.54 UNTIL v1.39.55 and nobody noticed, which is the
+    // lesson worth keeping. v1.39.54 moved the connection cap off $globalhtml_key onto its own
+    // key — a deliberate, measured change — and this file, in a DIFFERENT test file from the one
+    // that change came with, kept asserting the old name. A guard that names a zone by a literal
+    // string breaks silently when the zone is renamed somewhere else, and the commit that
+    // renamed it ran only its own file's tests.
+    //
+    // Since v1.39.55 there are TWO caps (first contact / returning), so this checks both and
+    // checks them symmetrically — one applied and the other not is the state nobody intends.
+    expect(CONF).toMatch(/limit_conn_zone \$connkey_first zone=connfirst:\d+m;/);
+    expect(CONF).toMatch(/limit_conn_zone \$connkey_known zone=connknown:\d+m;/);
+    const first = directives(CONF).match(/limit_conn connfirst \d+;/g) ?? [];
+    const known = directives(CONF).match(/limit_conn connknown \d+;/g) ?? [];
+    expect(first.length, "limit_conn connfirst is applied at both content locations").toBe(2);
+    expect(known.length, "limit_conn connknown is applied at both content locations").toBe(2);
+
+    // And the exempt list must actually be a SOURCE of those keys — that is the premise this
+    // whole file rests on. Checking the zone names alone would survive the exemption being
+    // dropped from the map.
+    for (const key of ["$connkey_first", "$connkey_known"]) {
+      expect(
+        CONF,
+        `${key} no longer reads $rl_exempt — the exempt block above would be dead weight`,
+      ).toMatch(new RegExp(`map\\s+"?[^"\\n]*\\$rl_exempt[^"\\n]*"?\\s+\\${key}\\s*\\{`));
+    }
   });
 });
 

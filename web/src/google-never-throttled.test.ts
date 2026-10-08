@@ -181,58 +181,88 @@ describe("Google wird nie gedrosselt", () => {
     expect(keyFor("0001"), "verifiziertes Bing ohne Cookie muss frei sein").toBe("");
   });
 
-  // 08.10.2026: der VERBINDUNGSDECKEL hat einen eigenen Schluessel bekommen, OHNE den Keks. Die
-  // Rate behaelt den alten (der Test darueber prueft ihn weiter mit vier Quellen). Dieser Test
-  // haelt beides fest: dass Google, Bing und der eigene Stack auch im neuen Schluessel frei sind,
-  // UND dass der Keks dort KEINE Quelle mehr ist.
-  //
-  // Der Anlass war gemessen, nicht hergeleitet: 135,5 gleichzeitige Renders im Mittel (Maximum
-  // 243) gegen `limit_conn … 8`. Im Zugriffslog, dieselbe Adresse mit 45 s Abstand:
+  // 08.10.2026, zwei Schritte am selben Tag. ERST bekam der Verbindungsdeckel einen eigenen
+  // Schluessel OHNE den Keks, weil ein Deckel, von dem sich jeder Client ab seiner zweiten
+  // Anfrage befreien kann, keiner ist: gemessen 135,5 gleichzeitige Renders im Mittel (Maximum
+  // 243) gegen `limit_conn ... 8`. Im Zugriffslog, dieselbe Adresse mit 45 s Abstand:
   //     06:48:58  /weather/germany/berlin  429  rt=0.000   ut=-        <- abgewiesen, Keks gesetzt
-  //     06:49:43  /weather/germany/berlin  499  rt=75.001  ut=75.001   <- mit Keks zugelassen, Client gibt auf
-  it("der Verbindungsdeckel haengt NICHT am Keks, aber weiter an den Netzlisten", () => {
-    const quelle = 'map "$google_verified$rl_exempt$bingbot_net" $globalconn_key';
-    expect(
-      CONF.indexOf(quelle),
-      "der Verbindungsdeckel braucht einen eigenen Schluessel aus genau drei NETZ-Quellen",
-    ).toBeGreaterThan(-1);
+  //     06:49:43  /weather/germany/berlin  499  rt=75.001  ut=75.001   <- mit Keks zugelassen, gibt auf
+  //
+  // DANN wurde aus dem einen Eimer ein PAAR, weil der eine Mensch und Flut nicht unterscheiden
+  // konnte. Der Keks ist dabei von der AUSNAHME zur EINTEILUNG geworden, und das ist der
+  // Unterschied, den dieser Test festhalten muss: beide Gruppen haben eine harte Obergrenze,
+  // nur verschiedene. Faengt die Flut an, Kekse zu halten, landet sie in einem Eimer und nicht
+  // in der Freiheit.
+  it("die zwei Verbindungs-Eimer teilen genau EIN, und die Netzlisten sehen keinen davon", () => {
+    const QUELLE = '"$google_verified$rl_exempt$bingbot_net$known_browser"';
+    const sigFirst = "map " + QUELLE + " $connkey_first";
+    const sigKnown = "map " + QUELLE + " $connkey_known";
+    expect(CONF.indexOf(sigFirst), "der Erstkontakt-Eimer fehlt").toBeGreaterThan(-1);
+    expect(CONF.indexOf(sigKnown), "der Wiederkehrer-Eimer fehlt").toBeGreaterThan(-1);
 
-    // Der Keks darf in der Quellzeile dieses Schluessels nicht auftauchen. Genau diese eine
-    // Quelle hat den Deckel wirkungslos gemacht.
-    expect(quelle, "$known_browser gehoert nicht in den Verbindungsschluessel").not.toContain("known_browser");
+    const leser = (sig: string) => {
+      const body = block(sig);
+      const dflt = /^\s*default\s+"?(.*?)"?;/m.exec(body);
+      expect(dflt, sig + ": die Map braucht einen default").not.toBeNull();
+      const explicit = new Map(entries(body).map((e) => [e.pattern, e.value]));
+      return (combo: string) => explicit.get(combo) ?? dflt![1];
+    };
+    const first = leser(sigFirst);
+    const known = leser(sigKnown);
 
-    const body = block(quelle);
-    const dflt = /^\s*default\s+"?(.*?)"?;/m.exec(body);
-    expect(dflt, "die Map braucht einen default").not.toBeNull();
-    const explicit = new Map(entries(body).map((e) => [e.pattern, e.value]));
-    const keyFor = (combo: string) => explicit.get(combo) ?? dflt![1];
-
-    // Alle acht Kombinationen: nur "keine Ausnahme" gehoert in den Eimer.
+    // Alle 16 Kombinationen aus $google_verified, $rl_exempt, $bingbot_net, $known_browser.
     for (const g of ["0", "1"]) {
       for (const r of ["0", "1"]) {
         for (const b of ["0", "1"]) {
-          const combo = `${g}${r}${b}`;
-          if (combo === "000") {
-            expect(keyFor(combo), "keine Ausnahme getroffen -> gehoert in den Eimer").not.toBe("");
-          } else {
-            expect(keyFor(combo), `${combo}: ausgenommen, aber trotzdem im Eimer`).toBe("");
+          for (const k of ["0", "1"]) {
+            const combo = g + r + b + k;
+            const ausgenommen = g === "1" || r === "1" || b === "1";
+            const inFirst = first(combo) !== "";
+            const inKnown = known(combo) !== "";
+            if (ausgenommen) {
+              // Google, Bing, eigener Stack: in KEINEM Eimer, egal ob mit oder ohne Keks.
+              expect(inFirst, combo + ": netzverifiziert, trotzdem im Erstkontakt-Eimer").toBe(false);
+              expect(inKnown, combo + ": netzverifiziert, trotzdem im Wiederkehrer-Eimer").toBe(false);
+            } else {
+              // Jeder andere faellt in GENAU EINEN Eimer — nie in beide, nie in keinen.
+              expect(
+                inFirst !== inKnown,
+                combo + ": muss in genau einem Eimer liegen (first=" + inFirst + ", known=" + inKnown + ")",
+              ).toBe(true);
+              // Und zwar nach dem Keks, nicht nach etwas anderem.
+              expect(inKnown, combo + ": der Keks entscheidet, welcher Eimer").toBe(k === "1");
+            }
           }
         }
       }
     }
-    expect(keyFor("100"), "verifiziertes Google muss frei sein").toBe("");
-    expect(keyFor("001"), "verifiziertes Bing muss frei sein").toBe("");
-    expect(keyFor("010"), "der eigene Stack muss frei sein").toBe("");
+    // Die drei Netzausnahmen namentlich, auch MIT Keks (das ist die Kombination, die ein
+    // Tippfehler in der Map am leichtesten verliert).
+    for (const combo of ["1000", "1001", "0100", "0101", "0010", "0011"]) {
+      expect(first(combo), combo + ": Netzausnahme muss im Erstkontakt-Eimer leer sein").toBe("");
+      expect(known(combo), combo + ": Netzausnahme muss im Wiederkehrer-Eimer leer sein").toBe("");
+    }
   });
 
-  it("die Zone globalconn benutzt den neuen Schluessel, die Rate den alten", () => {
-    // Die zwei Zonen trennen, was sie schuetzen: Rate = Anfragefrequenz, Deckel = Gleichzeitigkeit.
+  it("beide Verbindungszonen haengen an den neuen Schluesseln, die Rate am alten", () => {
+    // Die Zonen trennen, was sie schuetzen: Rate = Anfragefrequenz, Deckel = Gleichzeitigkeit.
     // Ein gemeinsamer Schluessel hat sie bis zum 08.10.2026 vermischt.
-    expect(CONF, "limit_conn_zone haengt noch am alten Schluessel").toMatch(
-      /limit_conn_zone\s+\$globalconn_key\s+zone=globalconn:/,
+    expect(CONF, "die Erstkontakt-Zone fehlt").toMatch(
+      /limit_conn_zone\s+\$connkey_first\s+zone=connfirst:/,
+    );
+    expect(CONF, "die Wiederkehrer-Zone fehlt").toMatch(
+      /limit_conn_zone\s+\$connkey_known\s+zone=connknown:/,
     );
     expect(CONF, "die Ratenzone soll am alten Schluessel bleiben").toMatch(
       /limit_req_zone\s+\$globalhtml_key\s+zone=globalhtml:/,
+    );
+    // Der alte Ein-Eimer-Name darf nicht als DIREKTIVE zurueckkommen (in Kommentaren steht er
+    // weiter, als Geschichte).
+    expect(CONF, "globalconn ist abgeloest und darf nicht mehr angewendet werden").not.toMatch(
+      /^\s*limit_conn\s+globalconn\s/m,
+    );
+    expect(CONF, "die Zone globalconn darf nicht mehr definiert sein").not.toMatch(
+      /^\s*limit_conn_zone\s+\$\w+\s+zone=globalconn:/m,
     );
   });
 
@@ -260,17 +290,79 @@ describe("Google wird nie gedrosselt", () => {
   });
 
   it("der Verbindungsdeckel steht UNTER der gemessenen Last, nicht darueber", () => {
-    // Zweimal in Folge war der Deckel wirkungslos, weil er ueber der Last lag: 40 gegen eine
-    // gemessene Gleichzeitigkeit von 35 (03.09.), dann 15 gegen 15,2 (Nacht zum 05.09., wo er
-    // stundenlang exakt anlag). Ein Deckel ueber der Last ist keiner. Die Maschine hat 6 Kerne,
-    // die beiden Frontends ziehen ~3,8 davon — mehr als 10 gleichzeitige Renderings kann sie
-    // nicht ohne Warteschlange bedienen, und Googles p90 folgte dieser Kurve exakt.
-    const caps = [...CONF.matchAll(/limit_conn\s+globalconn\s+(\d+);/g)].map((m) => Number(m[1]));
-    expect(caps.length, "globalconn muss an beiden Content-Locations haengen").toBeGreaterThanOrEqual(2);
-    for (const c of caps) {
-      expect(c, `Deckel ${c} liegt ueber dem, was 6 Kerne ohne Warteschlange tragen`)
-        .toBeLessThanOrEqual(10);
+    // Zweimal in Folge war der Deckel wirkungslos, weil er UEBER der Last lag: 40 gegen eine
+    // gemessene Gleichzeitigkeit von 35 (03.09.), dann 15 gegen 15,2 (Nacht zum 05.09.).
+    //
+    // Seit dem 08.10.2026 ist die Begruendung eine andere und eine schaerfere, und sie ist
+    // gemessen: der Durchsatz ist KAPAZITAETSGEBUNDEN, nicht deckelgebunden. Ein groesserer
+    // Deckel liefert keine Seite mehr, er macht nur jede einzelne langsamer. Dieselbe Last,
+    // dieselbe Stunde, nur die Summe der beiden Eimer veraendert:
+    //
+    //   Summe  Seiten/min  Mittel   p50    p90    p99     max   unter 2 s
+    //      40         291   4,01 s  3,00   9,54  14,01   29,64     38,5 %
+    //      12         305   1,51 s  1,23   3,17   5,79    7,99     70,5 %
+    //      11         285   1,73 s  1,27   3,70   7,63   75,27     68,8 %
+    //
+    // Der Durchsatz ist ueber den ganzen Bereich praktisch gleich; der SCHWANZ haengt an der
+    // Summe. Deshalb deckelt dieser Test die SUMME und nicht die Einzelwerte: zwei Eimer von je
+    // 8 waeren je einzeln harmlos und gemeinsam genau der 16er-Stau, den die Tabelle widerlegt.
+    const lies = (zone: string) =>
+      [...CONF.matchAll(new RegExp("limit_conn\\s+" + zone + "\\s+(\\d+);", "g"))].map((m) => Number(m[1]));
+    const first = lies("connfirst");
+    const known = lies("connknown");
+    expect(first.length, "connfirst muss an beiden Content-Locations haengen").toBeGreaterThanOrEqual(2);
+    expect(known.length, "connknown muss an beiden Content-Locations haengen").toBeGreaterThanOrEqual(2);
+    // Beide Locations muessen DIESELBEN Werte tragen, sonst entscheidet der Seitentyp.
+    expect(new Set(first).size, "connfirst ist an den Locations verschieden gross").toBe(1);
+    expect(new Set(known).size, "connknown ist an den Locations verschieden gross").toBe(1);
+    const summe = first[0] + known[0];
+    expect(summe, "Summe " + summe + " liegt im Stau-Bereich der Messung oben").toBeLessThanOrEqual(16);
+    // Und eine Untergrenze: ein Deckel unter der echten Besuchernachfrage (gemessen 0,44
+    // Seiten/s, siehe /wv-admit.css in nginx.conf) wuerde Menschen abweisen.
+    expect(known[0], "der Wiederkehrer-Eimer darf nicht unter die Besuchernachfrage fallen")
+      .toBeGreaterThanOrEqual(4);
+  });
+
+  it("der Zulassungs-Keks wird NUR an Beiwerk-Locations gesetzt, nie auf einer HTML-Antwort", () => {
+    // DAS WAR DIE WURZEL DES 08.10.2026, und sie hat zwei Entwuerfe desselben Tages entwertet.
+    // Beide Content-Locations setzten `wv_ok` auf JEDER erfolgreichen HTML-Antwort, mit
+    // Max-Age=2592000 — dreissig Tagen. Damit bedeutete $known_browser nicht "Browser", sondern
+    // "hat irgendwann in den letzten vier Wochen eine Seite bekommen", und das trifft die halbe
+    // Flut: 96,9 % der ausgelieferten Seiten gehen an Mehrfach-Adressen.
+    //
+    // Gegenprobe im Betrieb: ein Client, der nur HTML liest, bekam 0 von 8 Seiten und keinen
+    // Keks; ein Client, der bei der Abweisung das Stylesheet holte, bekam jede Seite in 2 s.
+    const stellen = [...CONF.matchAll(/Set-Cookie\s+"wv_ok=/g)].map((m) => m.index!);
+    expect(stellen.length, "der Keks muss gesetzt werden, sonst teilt nichts ein")
+      .toBeGreaterThanOrEqual(1);
+
+    // Zu jeder Setzstelle die unmittelbar davor geoeffnete Location.
+    const koepfe = [...CONF.matchAll(/^\s*location\s+([^{]+?)\s*\{/gm)].map((m) => ({
+      at: m.index!,
+      pfad: m[1].trim(),
+    }));
+    const BEIWERK = ["/_next/static/", "= /wv-admit.css"];
+    for (const at of stellen) {
+      const kopf = [...koepfe].reverse().find((k) => k.at < at);
+      expect(kopf, "Setzstelle ohne umgebende Location").not.toBeUndefined();
+      expect(
+        BEIWERK.includes(kopf!.pfad),
+        "wv_ok wird in `location " + kopf!.pfad + "` gesetzt — das ist keine Beiwerk-Location",
+      ).toBe(true);
     }
+
+    // Die dreissig Tage duerfen nicht zurueckkommen: ein langlebiger Stempel macht aus der
+    // Einteilung wieder eine Dauerkarte.
+    expect(CONF, "Max-Age=2592000 am Zulassungs-Keks war genau der Fehler").not.toMatch(
+      /Set-Cookie\s+"wv_ok=[^"]*Max-Age=2592000/,
+    );
+
+    // Und die Zulassungsseite muss auf das Beiwerk verweisen, sonst kann niemand den Keks
+    // erwerben, der ihn braucht.
+    const admit = /location\s+@wv_admit\s*\{([\s\S]*?)\n {4}\}/.exec(CONF);
+    expect(admit, "@wv_admit fehlt").not.toBeNull();
+    expect(admit![1], "@wv_admit setzt den Keks wieder selbst").not.toMatch(/Set-Cookie\s+"wv_ok=/);
+    expect(admit![1], "@wv_admit verweist nicht auf /wv-admit.css").toContain("/wv-admit.css");
   });
 
   it("statische Dateien haengen NICHT am Render-Deckel", () => {
@@ -280,7 +372,7 @@ describe("Google wird nie gedrosselt", () => {
     // vollstaendiger SSR-Render.
     const flags = /location\s+~\s+"\^\/flags\/[^"]+"\s*\{([\s\S]*?)\n {4}\}/.exec(CONF);
     expect(flags, "es gibt keine eigene Location fuer /flags/").not.toBeNull();
-    for (const zone of ["globalconn", "cloudconn", "aibots", "aiopen", "ahrefs", "applebot", "longbot"]) {
+    for (const zone of ["connfirst", "connknown", "cloudconn", "aibots", "aiopen", "ahrefs", "applebot", "longbot"]) {
       expect(flags![1], `/flags/ traegt noch den Render-Deckel ${zone}`).not.toContain(zone);
     }
     expect(flags![1], "/flags/ sollte an der Kante gecacht werden").toContain("proxy_cache static_cache");
