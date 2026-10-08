@@ -453,6 +453,12 @@ export function frGabarit(view: FrCityView, city: string, f: FrVilleFaits, grain
  * qu'À L'INTÉRIEUR d'une même comparaison : « vigilance météo » sort à 8,4 contre quatre
  * termes faibles et à 0,9 contre ceux-ci. Deux chiffres de deux séries ne se comparent pas.
  *
+ * ATTENTION À L'ANALOGIE ITALIENNE, qui dit le contraire et ne s'applique pas :
+ * [[titeldeckel-wirft-die-schwaechste-formel]] a mesuré pour l'italien « meteo oggi » 13,9
+ * contre « meteo 15 giorni » 2,5, et en a conclu — à juste titre pour l'italien — que le
+ * clamp jette la bonne formule en gardant « oggi e domani ». En français le rapport est
+ * INVERSÉ : 2 contre 3. Une langue voisine n'est pas une mesure.
+ *
  * LA VIRGULE N'EST PAS UNE COQUETTERIE : c'est le séparateur que clampTitle peut manger.
  * Mesuré sur les 593 fiches — « (cp) — demain, 15 jours » garde l'horizon sur 511 communes,
  * « (cp) — demain et 15 jours » sur 466. Deux rédactions qui semblaient tout garder,
