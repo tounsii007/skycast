@@ -47,6 +47,7 @@ import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { brCityCopy } from "@/lib/seo/br-city-copy";
 import { lusoCityCopy } from "@/lib/seo/lusofonia-city-copy";
+import { itCityCopy } from "@/lib/seo/it-city-copy";
 
 // Surf palette: teal for the sea, info-blue for swell.
 const SEA = ACCENTS.teal;
@@ -89,6 +90,10 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
   const ptContext = ptCityCopy("surf", lang, city);
   const brContext = brCityCopy("surf", lang, city);
   const lusoContext = lusoCityCopy("surf", lang, city);
+  // E l'italiano, solo per i comuni SUL mare: lo strato porta `acqua: "mare"` su 190
+  // schede, e fuori da quelle itCityCopy non torna niente — un paragrafo sull'onda non sta
+  // sotto un comune dell'interno, nemmeno su una pagina a noindex.
+  const itContext = itCityCopy("surf", lang, city);
   const n = (v: number | null, digits = 0) => (v == null ? "—" : fmtNum(v, bcp, { maximumFractionDigits: digits }));
   const mtr = (v: number | null) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 1 })} m`);
   const sec = (v: number | null) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 0 })} s`);
@@ -361,6 +366,9 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
       )}
       {lusoContext && (
         <p className="max-w-[75ch] px-1 text-sm leading-relaxed text-ink-soft">{lusoContext}</p>
+      )}
+      {itContext && (
+        <p className="max-w-[75ch] px-1 text-sm leading-relaxed text-ink-soft">{itContext}</p>
       )}
 
       {/* ── Der Tagesverlauf: die Stunden, in denen man tatsaechlich ins Wasser geht ───── */}

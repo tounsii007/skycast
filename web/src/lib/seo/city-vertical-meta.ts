@@ -114,6 +114,11 @@ const VISTA_IT: Partial<Record<ContextView, ItCityView>> = {
   air: "air", uv: "uv", solar: "solar", wind: "wind", farming: "farming", heat: "heat",
   fire: "fire", rain: "nowcast", mountain: "mountain", soaring: "soaring",
   confidence: "confidence", besttime: "besttime", flood: "flood", longrange: "longrange",
+  // `surf` c'e in ContextView (a differenza di `river`), quindi questa riga basta perche il
+  // lead della meta description di /surf-weather venga dallo strato italiano come su tutte le
+  // altre viste. Dentro, itCityCopy tiene il suo cancello: senza `acqua: "mare"` torna
+  // undefined e composeMetaDesc resta con la base, esattamente come prima di questa riga.
+  surf: "surf",
   outdoor: "outdoor",
 };
 

@@ -165,6 +165,29 @@ export type ItCityView =
    *  descrizioni divergono comunque dopo la prima frase, il paragrafo del corpo no — ed era
    *  quello il duplicato intero. */
   | "river"
+  /** `/surf-weather/<luogo>`, che è la vista del mare di un COMUNE e non uno dei break
+   *  censiti di `/surf-spots`. Misurata l'08.10.2026: `index` sulla costa (Viareggio, Rimini),
+   *  `noindex` nell'interno (Verona, Aosta, Potenza) — il cancello è già giusto sulla pagina.
+   *
+   *  Qui c'è comunque un cancello PROPRIO, in `itCityCopy`: senza `acqua: "mare"` la vista non
+   *  torna niente. Il `noindex` della pagina rende il paragrafo invisibile, non falso, e un
+   *  paragrafo sull'onda di Isernia resterebbe sbagliato anche se nessuno lo leggesse. Gli
+   *  strati spagnolo e olandese hanno questa vista dal v1.38.x; l'italiano no, ed era una
+   *  delle due lacune misurate l'08.10.2026. */
+  | "surf"
+  /** `/climate-risk/<luogo>`: le proiezioni al 2050, non il meteo. `index` dai ~50.000
+   *  abitanti in su e solo dove esistono i dati di proiezione — Verona e Potenza sì, Aosta,
+   *  Maratea e Gaby no. Dell'ordine di 130 città italiane, quindi.
+   *
+   *  ATTENZIONE AI DUE RAMI. `ClimateRiskProfile` rende la pagina con i dati,
+   *  `ClimateRiskFallback` quella senza, e ognuno ha il suo `<ViewProse>`. Oggi lo spagnolo
+   *  sta SOLO nel ramo senza dati e il greco SOLO in quello con i dati: il paragrafo
+   *  spagnolo non compare quindi su nessuna pagina che abbia davvero le proiezioni. Misurato
+   *  l'08.10.2026 leggendo le righe 324 e 372 del componente. L'italiano entra in TUTTI E DUE,
+   *  e il guardiano lo verifica sulla fonte — perché un test sul solo testo resterebbe verde
+   *  con un ramo scoperto. L'asimmetria di spagnolo e greco è annotata, non corretta: questo
+   *  incarico è l'italiano. */
+  | "climaterisk"
   | "outdoor";
 
 /** I gabariti di una vista. `vento` serve solo dove la scheda porta un vento con nome
@@ -437,6 +460,34 @@ const GABARITI: Record<ItCityView, Gabariti> = {
     ],
   },
 
+  // ── /surf-weather ───────────────────────────────────────────────────────────────────────
+  //
+  // Solo dove la scheda porta `acqua: "mare"` — il cancello sta in itCityCopy. Le tre righe
+  // parlano dei tre numeri del mare (altezza, periodo, direzione), non del bagno: la risposta
+  // sulla temperatura dell'acqua ce l'ha gia la FAQ, e due testi che dicono la stessa cosa su
+  // due superfici sono il difetto che questo strato ha gia pagato con flood e river.
+  surf: {
+    base: [
+      "Per il surf {aCitta} conta la direzione dell'onda più della sua altezza: lo stesso metro e mezzo entra pulito o scomposto secondo da dove arriva. {laCitta} {posizione}, {quadro}, in un {clima} dove {meccanica}.",
+      "{laCitta} {posizione}, {quadro}. L'onda qui arriva dal mare aperto e non dal vento che si sente sulla spiaggia: è il periodo a dire quale delle due si sta guardando. Il regime è un {clima}, nel quale {meccanica}.",
+      "Il mare {aCitta} si legge su tre numeri insieme — altezza, periodo e direzione — e il terzo decide se l'onda è surfabile o solo grossa. {laCitta} {posizione}, {quadro}, sotto un {clima} in cui {meccanica}.",
+    ],
+  },
+
+  // ── /climate-risk ───────────────────────────────────────────────────────────────────────
+  //
+  // Le proiezioni al 2050. Nessuna delle tre righe porta un NUMERO: i valori li scrive la
+  // pagina dai dati CMIP6, e una cifra scritta nel gabarito sarebbe falsa su 129 luoghi su 130.
+  // Quello che la riga aggiunge e l'ancoraggio al luogo e la lettura giusta della proiezione —
+  // uno spostamento delle medie, non una previsione.
+  climaterisk: {
+    base: [
+      "Il rischio climatico {diCitta} al 2050 non è una previsione del tempo ma uno spostamento delle medie: cambia quanto spesso ritorna un giorno che oggi è eccezionale. {laCitta} {posizione}, {quadro}, in un {clima} dove {meccanica}.",
+      "{laCitta} {posizione}, {quadro}. Delle proiezioni al 2050 conta meno il grado in più sulla media che il numero di notti tropicali e di giorni di pioggia intensa, perché sono quelli a cambiare una stagione. Il regime di partenza è un {clima}, nel quale {meccanica}.",
+      "Verso il 2050 {aCitta} si sposta l'intervallo intero e non solo il suo valore centrale: la coda calda si allunga e quella fredda si accorcia. {laCitta} {posizione}, {quadro}, sotto un {clima} in cui {meccanica}.",
+    ],
+  },
+
   // ── /outdoor ────────────────────────────────────────────────────────────────────────────
   outdoor: {
     base: [
@@ -460,6 +511,11 @@ export function itCityCopy(view: ItCityView, lang: string, place: ItCittaRef): s
   if (!ePaginaItIt(lang, place.countryCode)) return undefined;
   const f = itCittaFatti(place);
   if (!f) return undefined;
+  // IL CANCELLO DELLA VISTA SURF. `/surf-weather/<luogo>` risponde 200 anche per Isernia, e la
+  // pagina la mette giustamente a noindex; ma un paragrafo sull'onda di un comune dell'interno
+  // sarebbe sbagliato comunque, e `noindex` non e una scusa per scrivere il falso. Le 190
+  // schede con `acqua: "mare"` sono l'insieme esatto a cui la vista si applica.
+  if (view === "surf" && f.acqua !== "mare") return undefined;
   const testo = itGabarito(
     view,
     localizedCity(place.name, "it", place.countryCode),
