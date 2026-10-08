@@ -52,9 +52,9 @@
 #   */2 * * * * /opt/weathervio/deploy/frontend-recycle.sh >> /opt/weathervio/logs/frontend-recycle.log 2>&1
 #
 # Tunables (env): COMPOSE_DIR (default /opt/weathervio), SERVICE (default frontend),
-# MIN_UPTIME (s, default 5400 = 90 min — the AGE trigger), MAX_RSS_MIB (default 1200 — the
+# MIN_UPTIME (s, default 5400 = 90 min — the AGE trigger), MAX_RSS_MIB (default 1300 — the
 # PRESSURE trigger; 0 disables it and restores the pure age behaviour), CRIT_RSS_MIB (default
-# 1500 — above this the survivor rule yields, see below), MIN_PEER_UPTIME (s, 300 — the other
+# 1360 — above this the survivor rule yields, see below), MIN_PEER_UPTIME (s, 300 — the other
 # replica must have warmed up this long before a pressure recycle), HEALTH_TIMEOUT (s, 180),
 # POLL_INTERVAL (s, 3), STOP_TIMEOUT (s, 30 — grace for in-flight requests), HEAP_DIR (default
 # $COMPOSE_DIR/logs/heap), HEAP_KEEP (default 2), BUSY_CHECK (command; exit 0 = a deploy/roll is
@@ -64,8 +64,44 @@ set -euo pipefail
 COMPOSE_DIR=${COMPOSE_DIR:-/opt/weathervio}
 SERVICE=${SERVICE:-frontend}
 MIN_UPTIME=${MIN_UPTIME:-5400}
-MAX_RSS_MIB=${MAX_RSS_MIB:-1400}
-CRIT_RSS_MIB=${CRIT_RSS_MIB:-1500}
+# 1400 → 1300 und 1500 → 1360 (08.10.2026). DER AUSLOeSER WAR GROESSER ALS DER VORLAUF.
+#
+# Aus `frontend-recycle.log` selbst gerechnet, Fenster 23:00-00:30 UTC: das Protokoll schreibt den
+# RSS alle zwei Minuten, also stehen die Zuwaechse je Replica direkt darin. Sie sind nicht
+# gleichmaessig, sondern sprunghaft — c67e9fbcc659 zwischen 23:42 und 23:50:
+#
+#     23:42 1171 · 23:44 1204 (+33) · 23:46 1293 (+89) · 23:48 1331 (+38) · 23:50 1497 (+166)
+#     d6759c355493:  00:08 1239 · 00:10 1417 (+178)
+#
+# Der groesste gemessene Zuwachs in EINEM Abtastschritt ist also 178 MiB, und der Fatal faellt bei
+# rund 1.550 von 1.624 MiB. Damit gilt die Bedingung
+#
+#     Ausloeser + groesster Zuwachs je Abtastschritt  <  Fatal-Schwelle
+#
+# und 1400 + 178 = 1578 verletzt sie: eine Replica, die bei einer Pruefung 1.399 MiB hat, kann bei
+# der naechsten schon ueber dem Fatal liegen — der Ausloeser sieht sie nie und greift zu spaet.
+# Dass in der gemessenen Nacht 0 Fatals auftraten, war der Verlauf, nicht die Konstruktion: es hat
+# 14 von 14 Mal gereicht, zweimal mit weniger als 55 MiB Rest (1.497 und 1.517 MiB).
+# Vermutlich dieselbe Luecke hinter den 109 x exitCode 139 am 07.10. trotz laufendem Recycle.
+#
+# 1300 + 178 = 1478 und 1360 + 178 = 1538 halten die Bedingung ein. CRIT MUSS mitwandern: es ist
+# die Grenze, oberhalb derer NICHT mehr auf die Aufwaermzeit des Nachbarn gewartet wird — bliebe
+# es auf 1500, waere genau dieses Warten der Pfad in den Fatal (1500 + 178 = 1678).
+#
+# Der Preis ist ~10 % mehr Neustarts (Zyklus ab ~266 MiB bei ~100 MiB/min: 11,3 statt 10,3 min),
+# und das ist nicht gratis: jeder Tausch wirft den prozesslokalen L1-Speicher weg, `getHeroImage`
+# faellt dann bis zum api durch. Das ist bewusst in Kauf genommen — ein kalter Cache kostet
+# Latenz, ein Fatal kostet die laufenden Anfragen.
+#
+# NICHT per Takt geloest: den Cron von zwei Minuten auf eine zu stellen halbiert den groessten
+# Zuwachs NICHT, denn die Reihe oben ist sprunghaft (+33, +89, +38, +166) und nicht linear — der
+# Sprung kann in einer Minute liegen. Ein schnellerer Takt ist eine zusaetzliche Sicherheit, kein
+# Ersatz fuer den niedrigeren Ausloeser. Die dauerhafte Loesung ist ein Ausloeser IM Prozess
+# (web/src/lib/server/heap-watch.ts), der die Halde stetig kennt, statt sie von aussen abzutasten;
+# der braucht aber einen Image-Build. Bis dahin gilt die Bedingung oben: wer MAX_RSS_MIB oder
+# CRIT_RSS_MIB anhebt, muss sie nachrechnen — deploy/frontend-recycle.test.sh haelt sie fest.
+MAX_RSS_MIB=${MAX_RSS_MIB:-1300}
+CRIT_RSS_MIB=${CRIT_RSS_MIB:-1360}
 MIN_PEER_UPTIME=${MIN_PEER_UPTIME:-300}
 HEALTH_TIMEOUT=${HEALTH_TIMEOUT:-180}
 POLL_INTERVAL=${POLL_INTERVAL:-3}

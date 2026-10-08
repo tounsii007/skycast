@@ -50,7 +50,10 @@ run() {
   BUSY_CHECK="${BUSY:-false}" bash "$SCRIPT" > "$WORK/out" 2>&1
 }
 fail() { echo "FAIL: $1"; echo "--- output ---"; cat "$WORK/out"; exit 1; }
-ok() { echo "  ok   — $1"; }
+# Die Zahl am Ende wurde bis 08.10.2026 von Hand gepflegt und stand bei 15, waehrend es 16
+# Faelle waren. Eine behauptete Trefferzahl, die niemand nachrechnet, ist keine Zusicherung.
+ASSERTIONS=0
+ok() { ASSERTIONS=$((ASSERTIONS + 1)); echo "  ok   — $1"; }
 
 # 1. restarts the OLDEST replica once it is past MIN_UPTIME (default 90 min), and only that one
 printf 'young healthy %s\nold healthy %s\n' $((NOW - 3600)) $((NOW - 3 * 3600)) > "$WORK/replicas"
@@ -105,9 +108,12 @@ run || fail "pressure run exited non-zero"
 grep -q "heap pressure" "$WORK/out" || fail "pressure run did not name the pressure trigger"
 ok "restarts the replica under heap pressure, not the oldest"
 
-# 8. unter der Schwelle (1.380 < 1.400) und jung → nichts tun (der Druckauslöser darf nicht zum Dauerneustart werden)
+# 8. unter der Schwelle (1.250 < 1.300) und jung → nichts tun (der Druckauslöser darf nicht zum
+#    Dauerneustart werden). 1.380 → 1.250 (08.10.2026): der alte Wert lag unter 1.400 und liegt
+#    ueber 1.300, hat also nach der Senkung das Gegenteil geprueft — hier ist die Suite rot
+#    geworden und hat es gezeigt, anders als bei Fall 13/14, wo das Band nur verrutscht waere.
 printf 'a healthy %s 900
-b healthy %s 1380
+b healthy %s 1250
 ' $((NOW - 600)) $((NOW - 1200)) > "$WORK/replicas"
 run || fail "below-threshold run exited non-zero"
 [ ! -s "$WORK/restarts" ] || fail "restarted a replica below MAX_RSS_MIB"
@@ -158,7 +164,10 @@ ok "restarts a serving replica without a survivor once it is past CRIT_RSS_MIB"
 
 # 13. ... aber NUR dann. Unter CRIT bleibt es bei der Verweigerung: ein geordneter Neustart der
 #     einzigen bedienenden Replica waere sonst ein selbstgemachter Ausfall.
-printf 'hot healthy %s 1450
+#     1450 → 1330 (08.10.2026): der Wert muss ZWISCHEN MAX_RSS_MIB und CRIT_RSS_MIB liegen, und
+#     dieses Band ist mit 1300/1360 ein anderes als mit 1400/1500. 1450 lag vorher darin und
+#     liegt jetzt darueber — der Fall haette ab heute das Gegenteil geprueft, ohne rot zu werden.
+printf 'hot healthy %s 1330
 other starting %s 400
 ' $((NOW - 300)) $((NOW - 600)) > "$WORK/replicas"
 run || fail "sub-critical run exited non-zero"
@@ -170,7 +179,7 @@ ok "still refuses below CRIT_RSS_MIB while it is the only one serving"
 #     Replicas erneuert (1.259 und 1.293 MiB) — in der Minute darauf standen 47 nginx-504, weil
 #     beide zugleich eine kalte Halde hatten. Eine frisch gestartete Replica antwortet, traegt aber
 #     die Last allein und aus leeren Caches; sie ist kein Ueberlebender im gemeinten Sinn.
-printf 'hot healthy %s 1450
+printf 'hot healthy %s 1330
 fresh healthy %s 300
 ' $((NOW - 1800)) $((NOW - 60)) > "$WORK/replicas"
 run || fail "peer-warmup run exited non-zero"
@@ -187,5 +196,27 @@ run || fail "critical-vs-warmup run exited non-zero"
 ' ' ' < "$WORK/restarts")"
 ok "ignores the warm-up wait once past CRIT_RSS_MIB"
 
+# 16. DIE BEDINGUNG HINTER DEN ZAHLEN, nicht die Zahlen selbst.
+#
+#     Ausloeser + groesster Zuwachs je Abtastschritt  <  Fatal-Schwelle
+#
+# Mit 1400 war sie verletzt (1400 + 178 = 1578 > 1550) und niemand hat es gemerkt, weil kein Test
+# danach fragte — die Nacht ging 14 von 14 Mal gut, zweimal mit unter 55 MiB Rest. Dieser Fall
+# prueft deshalb die UNGLEICHUNG gegen die Vorgabewerte des Skripts, damit ein spaeteres Anheben
+# rot wird statt still. Die beiden Messgroessen sind hier festgeschrieben; aendert sich eine
+# (anderer Abtasttakt, anderer Heap-Deckel), gehoert sie HIER angepasst und dann nachgerechnet.
+MAX_GROWTH_PER_TICK_MIB=178   # groesster gemessener Zuwachs in 2 min (frontend-recycle.log, 08.10.)
+FATAL_RSS_MIB=1550            # beobachtete Fatal-Schwelle von 1.624 MiB Haldendeckel
+def_max=$(sed -n 's/^MAX_RSS_MIB=${MAX_RSS_MIB:-\([0-9]\+\)}.*/\1/p' "$SCRIPT")
+def_crit=$(sed -n 's/^CRIT_RSS_MIB=${CRIT_RSS_MIB:-\([0-9]\+\)}.*/\1/p' "$SCRIPT")
+[ -n "$def_max" ] && [ -n "$def_crit" ] || fail "konnte die Vorgabewerte nicht aus $SCRIPT lesen (Zeilenform geaendert?)"
+[ "$def_max" -lt "$def_crit" ] || fail "MAX_RSS_MIB ($def_max) muss unter CRIT_RSS_MIB ($def_crit) liegen"
+for v in "$def_max" "$def_crit"; do
+  if [ $((v + MAX_GROWTH_PER_TICK_MIB)) -ge "$FATAL_RSS_MIB" ]; then
+    fail "Ausloeser $v + Zuwachs $MAX_GROWTH_PER_TICK_MIB = $((v + MAX_GROWTH_PER_TICK_MIB)) >= Fatal $FATAL_RSS_MIB — eine Replica kann zwischen zwei Pruefungen abbrechen"
+  fi
+done
+ok "defaults leave room for the largest measured growth between two checks ($def_max/$def_crit + $MAX_GROWTH_PER_TICK_MIB < $FATAL_RSS_MIB)"
+
 echo
-echo "15 assertions passed"
+echo "$ASSERTIONS assertions passed"
