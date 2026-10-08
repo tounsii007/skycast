@@ -256,6 +256,13 @@ describe("Google wird nie gedrosselt", () => {
     expect(CONF, "die Ratenzone soll am alten Schluessel bleiben").toMatch(
       /limit_req_zone\s+\$globalhtml_key\s+zone=globalhtml:/,
     );
+    // Seit v1.39.56 hat der eigene Stack eine DRITTE Zone. Sie ist eine Leitplanke, nicht ein
+    // Deckel im Normalbetrieb (gemessen: der Warmer fuhr 1,53 gleichzeitige Renders) — aber sie
+    // schliesst die Luecke, dass unser eigener Stack der einzige Client OHNE jeden
+    // Verbindungsdeckel war, weil $rl_exempt=1 BEIDE Besucher-Schluessel leert.
+    expect(CONF, "die Zone fuer den eigenen Stack fehlt").toMatch(
+      /limit_conn_zone\s+\$connkey_stack\s+zone=connstack:/,
+    );
     // Der alte Ein-Eimer-Name darf nicht als DIREKTIVE zurueckkommen (in Kommentaren steht er
     // weiter, als Geschichte).
     expect(CONF, "globalconn ist abgeloest und darf nicht mehr angewendet werden").not.toMatch(
@@ -315,12 +322,58 @@ describe("Google wird nie gedrosselt", () => {
     // Beide Locations muessen DIESELBEN Werte tragen, sonst entscheidet der Seitentyp.
     expect(new Set(first).size, "connfirst ist an den Locations verschieden gross").toBe(1);
     expect(new Set(known).size, "connknown ist an den Locations verschieden gross").toBe(1);
+    const stack = lies("connstack");
+    expect(stack.length, "connstack muss an beiden Content-Locations haengen").toBeGreaterThanOrEqual(2);
+    expect(new Set(stack).size, "connstack ist an den Locations verschieden gross").toBe(1);
     const summe = first[0] + known[0];
     expect(summe, "Summe " + summe + " liegt im Stau-Bereich der Messung oben").toBeLessThanOrEqual(16);
+    // Die GESAMTSUMME ueber alle drei Eimer ist das, was die Flotte im schlimmsten Fall sieht.
+    // Der eigene Stack darf das Besucherbudget nicht nennenswert aufblaehen.
+    const gesamt = summe + stack[0];
+    expect(gesamt, "Gesamtsumme " + gesamt + " ueber alle drei Eimer").toBeLessThanOrEqual(20);
+    expect(stack[0], "der eigene Stack braucht keinen grossen Eimer — gemessen 1,53 gleichzeitig")
+      .toBeLessThanOrEqual(4);
     // Und eine Untergrenze: ein Deckel unter der echten Besuchernachfrage (gemessen 0,44
     // Seiten/s, siehe /wv-admit.css in nginx.conf) wuerde Menschen abweisen.
     expect(known[0], "der Wiederkehrer-Eimer darf nicht unter die Besuchernachfrage fallen")
       .toBeGreaterThanOrEqual(4);
+  });
+
+  it("der Eimer des eigenen Stacks enthaelt KEINE Suchmaschine und kein Betreibernetz", () => {
+    // DIE GEFAEHRLICHE VERWECHSLUNG. `geo $own_stack` sieht `geo $rl_exempt` zum Verwechseln
+    // aehnlich, und $rl_exempt traegt neben den Docker-Netzen auch Googles und Bings Bereiche und
+    // den Betreiberanschluss. Geriete eines davon in $own_stack, bekaeme eine SUCHMASCHINE einen
+    // Verbindungsdeckel — genau das, was diese Datei seit dem 02.09.2026 verhindert, und es waere
+    // als Nebenwirkung einer Warmer-Begrenzung niemandem aufgefallen.
+    const netze = (b: string) =>
+      [...b.matchAll(/^\s*([0-9a-f.:]+\/\d+)\s+([01]);/gim)].map((m) => ({ netz: m[1], wert: m[2] }));
+    const own = netze(block("geo $own_stack"));
+    expect(own.length, "$own_stack ist leer").toBeGreaterThanOrEqual(4);
+
+    // Genau die zwei Docker-Netze tragen die Eins, und beide Gateways sind davon ausgenommen.
+    const eins = own.filter((e) => e.wert === "1").map((e) => e.netz).sort();
+    expect(eins, "nur die zwei eigenen Netze gehoeren in den Eimer").toEqual(
+      ["172.20.0.0/16", "fd4a:7e2b:1c3d::/64"].sort(),
+    );
+    const null_ = own.filter((e) => e.wert === "0").map((e) => e.netz);
+    expect(null_, "das IPv4-Gateway muss von der Einteilung ausgenommen sein").toContain("172.20.0.1/32");
+    expect(null_, "das IPv6-Gateway muss von der Einteilung ausgenommen sein").toContain("fd4a:7e2b:1c3d::1/128");
+
+    // Und die Gegenprobe gegen die Verwechslung: kein Netz aus $own_stack darf eine der
+    // Suchmaschinen- oder Betreiber-Praefixe sein, die NUR in $rl_exempt stehen duerfen.
+    const exempt = netze(block("geo $rl_exempt")).filter((e) => e.wert === "1").map((e) => e.netz);
+    const fremde = exempt.filter((n) => !n.startsWith("172.20.") && !n.startsWith("fd4a:"));
+    expect(fremde.length, "$rl_exempt sollte Suchmaschinennetze tragen — sonst prueft dieser Test nichts")
+      .toBeGreaterThan(3);
+    for (const n of fremde) {
+      expect(own.map((e) => e.netz), `${n} gehoert NICHT in $own_stack`).not.toContain(n);
+    }
+
+    // Der Schluessel darf ausserdem NUR an $own_stack haengen: eine zweite Quelle waere eine
+    // zweite Wahrheit.
+    const m = block("map $own_stack $connkey_stack");
+    expect(m, "$connkey_stack muss fuer den eigenen Stack einen Wert liefern").toMatch(/"1"\s+"?\w+"?;/);
+    expect(m, "alles andere muss den leeren Schluessel bekommen").toMatch(/default\s+"";/);
   });
 
   it("der Zulassungs-Keks wird NUR an Beiwerk-Locations gesetzt, nie auf einer HTML-Antwort", () => {
@@ -372,7 +425,7 @@ describe("Google wird nie gedrosselt", () => {
     // vollstaendiger SSR-Render.
     const flags = /location\s+~\s+"\^\/flags\/[^"]+"\s*\{([\s\S]*?)\n {4}\}/.exec(CONF);
     expect(flags, "es gibt keine eigene Location fuer /flags/").not.toBeNull();
-    for (const zone of ["connfirst", "connknown", "cloudconn", "aibots", "aiopen", "ahrefs", "applebot", "longbot"]) {
+    for (const zone of ["connfirst", "connknown", "connstack", "cloudconn", "aibots", "aiopen", "ahrefs", "applebot", "longbot"]) {
       expect(flags![1], `/flags/ traegt noch den Render-Deckel ${zone}`).not.toContain(zone);
     }
     expect(flags![1], "/flags/ sollte an der Kante gecacht werden").toContain("proxy_cache static_cache");

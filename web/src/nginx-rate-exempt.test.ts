@@ -155,6 +155,54 @@ describe("the exempt list", () => {
     }
   });
 
+  it("keeps geo $own_stack in step with the own-stack half of geo $rl_exempt", () => {
+    // Since v1.39.56 the own stack ALSO has its own connection bucket (geo $own_stack), because
+    // $rl_exempt=1 empties both visitor keys and left our own warmer as the one client with no
+    // cap at all. The two geo blocks now describe the same two networks and the same two gateway
+    // carve-outs — in two places. nginx.conf says they mirror each other on purpose; this is the
+    // assertion that makes "on purpose" survive the next edit to either one.
+    //
+    // Comments are stripped first, for the reason this file's header gives: the $own_stack block
+    // QUOTES these very addresses in its prose, so a search over the raw text would answer
+    // questions about the explanation instead of about the configuration.
+    const geoRows = (name: string): Map<string, string> => {
+      const at = CONF.indexOf(`geo ${name} {`);
+      expect(at, `geo ${name} not found`).toBeGreaterThan(-1);
+      const body = CONF.slice(at, CONF.indexOf("\n  }", at));
+      const rows = new Map<string, string>();
+      for (const line of body.split("\n")) {
+        const bare = line.replace(/#.*$/, "").trim();
+        const m = /^([0-9a-f.:]+\/\d+)\s+([01]);$/i.exec(bare);
+        if (m) rows.set(m[1], m[2]);
+      }
+      return rows;
+    };
+    const exempt = geoRows("$rl_exempt");
+    const own = geoRows("$own_stack");
+    expect(own.size, "geo $own_stack carries no networks").toBeGreaterThanOrEqual(4);
+
+    for (const netz of ["172.20.0.0/16", "172.20.0.1/32", "fd4a:7e2b:1c3d::/64", "fd4a:7e2b:1c3d::1/128"]) {
+      expect(exempt.get(netz), `${netz} dropped out of geo $rl_exempt`).toBeDefined();
+      expect(own.get(netz), `${netz} dropped out of geo $own_stack`).toBeDefined();
+      expect(
+        own.get(netz),
+        `${netz}: the two geo blocks disagree (rl_exempt=${exempt.get(netz)}, own_stack=${own.get(netz)})`,
+      ).toBe(exempt.get(netz));
+    }
+
+    // And the carve-out that matters most: nothing that is exempt for being a SEARCH ENGINE or
+    // the operator's own line may appear in $own_stack — that would hand a search engine a
+    // connection cap, as a side effect of throttling our warmer.
+    const fremde = [...exempt.entries()]
+      .filter(([n, v]) => v === "1" && !n.startsWith("172.20.") && !n.startsWith("fd4a:"))
+      .map(([n]) => n);
+    expect(fremde.length, "$rl_exempt should carry search-engine networks — else this proves nothing")
+      .toBeGreaterThan(3);
+    for (const n of fremde) {
+      expect([...own.keys()], `${n} must NOT appear in geo $own_stack`).not.toContain(n);
+    }
+  });
+
   it("exempts our own containers by SUBNET, not by a container address", () => {
     // 172.20.0.7 was the warmer's address on 02.09.2026 and Docker reassigns it on every recreate.
     // Pinning the address would make the exemption silently inert after the next deploy.
