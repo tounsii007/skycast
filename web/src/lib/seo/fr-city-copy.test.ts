@@ -504,3 +504,122 @@ describe("fr-city-copy: der Titel der Luftguete-Ansicht", () => {
     }
   });
 });
+
+describe("fr-city-facts: der Code postal", () => {
+  /** Die VIER Zeilen, die bewusst keinen Code postal tragen, weil sie keine Gemeinde sind:
+   *  drei Ballungsraeume/Villes nouvelles und das Saône-et-Loire-Flurstueck aus der Messung vom
+   *  06.10.2026 — die einzige Gemeinde namens Saint-Leu liegt auf La Réunion. Die Liste steht
+   *  hier und nicht in der Quelle, damit eine fuenfte stillschweigend hinzukommende Luecke
+   *  auffaellt statt durchzurutschen. */
+  const OHNE_CP = new Set([
+    "fr/marne-la-vallee", "fr/saint-quentin-en-yvelines", "fr/cergy-pontoise", "fr/saint-leu",
+  ]);
+
+  it("steht auf jeder Zeile, die eine Gemeinde ist", () => {
+    const fehlt = Object.entries(FR_VILLES)
+      .filter(([k, f]) => !f.cp && !OHNE_CP.has(k))
+      .map(([k]) => k);
+    expect(fehlt).toEqual([]);
+    // …und die vier Ausnahmen tragen auch wirklich keinen, sonst misst der Test nur sich selbst.
+    for (const k of OHNE_CP) expect(FR_VILLES[k]?.cp, k).toBeUndefined();
+  });
+
+  it("ist fuenfstellig und faengt mit der Departementsnummer an", () => {
+    // Die einzige Stelle Frankreichs, an der beide auseinanderlaufen, ist Korsika: die
+    // Departements heissen seit 1976 2A und 2B, die Postleitzahlen blieben bei 20.
+    const falsch: string[] = [];
+    for (const [k, f] of Object.entries(FR_VILLES)) {
+      if (!f.cp) continue;
+      if (!/^\d{5}$/.test(f.cp)) falsch.push(`${k}: « ${f.cp} » ist nicht fuenfstellig`);
+      const erwartet = f.num === "2A" || f.num === "2B" ? "20" : f.num.padStart(2, "0");
+      if (!f.cp.startsWith(erwartet)) falsch.push(`${k}: cp ${f.cp} passt nicht zu dep ${f.num}`);
+    }
+    expect(falsch).toEqual([]);
+  });
+
+  it("steht im gerenderten Satz, wo die Vorlage ihn verlangt", () => {
+    // Die Fente darf nicht roh durchkommen, und sie muss auch wirklich irgendwo erscheinen.
+    const lille = frCityCopy("climate", "fr", { countryCode: "FR", name: "Lille", slug: "lille" })!;
+    expect(lille).toContain("(59000, Nord)");
+    for (const vue of FR_CITY_VIEWS) {
+      for (const cle of CLES.slice(0, 40)) {
+        const t = frCityCopy(vue, "fr", ortVon(cle));
+        if (t) expect(t, `${cle}/${vue}`).not.toContain("{cp}");
+      }
+    }
+  });
+
+  it("laesst JEDE Ansicht auch ohne Code postal einen Absatz rendern", () => {
+    // Das ist die Zusage, auf der die Ausschluss-Regel in frGabarit steht: ein Gabarit mit {cp}
+    // wird verworfen, wenn die Fiche keinen hat — also muss in jeder Ansicht mindestens eins
+    // ohne {cp} uebrig bleiben. Sonst verlieren vier Orte ihren Absatz auf neunzehn Seiten,
+    // und zwar lautlos.
+    const stumm: string[] = [];
+    for (const cle of OHNE_CP) {
+      if (!FR_VILLES[cle]) continue;
+      for (const vue of FR_CITY_VIEWS) {
+        if (!frCityCopy(vue, "fr", ortVon(cle))) stumm.push(`${cle}/${vue}`);
+      }
+    }
+    expect(stumm).toEqual([]);
+    // Und strukturell statt nur an diesen vier gemessen: JEDE Ansicht hat ein Gabarit ohne {cp}.
+    const ohneAusweg = FR_CITY_VIEWS.filter((v) => FR_CITY_GABARITS[v].base.every((t) => t.includes("{cp}")));
+    expect(ohneAusweg).toEqual([]);
+  });
+});
+
+describe("die franzoesische Schicht: das geschuetzte Leerzeichen gehoert in die PROSA, nie in die Syntax", () => {
+  /** GEFUNDEN AM 08.10.2026, und zwar daran, dass ein Editierwerkzeug eine Zeile nicht mehr traf,
+   *  die beim Lesen tadellos aussah: in `(dIn !== undefined || !t.includes(…))` stand vor jedem
+   *  `!` ein U+00A0 statt eines Leerzeichens. Eine franzoesische Typografie-Regel verlangt das
+   *  geschuetzte Leerzeichen vor « : ; ? ! » — und ein Durchgang hatte sie auf den CODE
+   *  angewandt, wo `!`, `?`, `:` und `??` genauso aussehen wie franzoesische Satzzeichen.
+   *
+   *  TypeScript nimmt U+00A0 als Whitespace hin, also compiliert alles und alle Tests bleiben
+   *  gruen. Unsichtbar wird die Zeile nur fuer die WERKZEUGE. Dieselbe Falle hatte am 06.10. in
+   *  dieser Datei schon einmal einen Schluessel (`"fr/saint-leu" :`) fuer jede Schluessel-Regex
+   *  verschwinden lassen; derselbe Durchgang hatte ausserdem vier OBJEKTSCHLUESSEL in
+   *  airport-hub-locales, outdoor-hub-locales und dataset-var-loc-romance getroffen.
+   *
+   *  Der Test liest deshalb den Quelltext und prueft, was NACH dem Entfernen aller
+   *  Zeichenketten und Kommentare uebrig bleibt — in den Zeichenketten selbst ist das
+   *  geschuetzte Leerzeichen richtig und Pflicht. */
+  const NBSP = " ";
+
+  /** Entfernt Zeichenketten und Zeilenkommentare, laesst den Rest stehen. Grob, aber fuer die
+   *  eine Frage „bleibt ein NBSP uebrig?" genau genug. */
+  function nurCode(zeile: string): string {
+    let out = "";
+    let quote: string | null = null;
+    for (let i = 0; i < zeile.length; i++) {
+      const c = zeile[i];
+      if (quote) {
+        if (c === "\\") { i++; continue; }
+        if (c === quote) quote = null;
+        continue;
+      }
+      if (c === '"' || c === "'" || c === "`") { quote = c; continue; }
+      if (c === "/" && zeile[i + 1] === "/") break;
+      out += c;
+    }
+    return out;
+  }
+
+  for (const datei of ["fr-city-copy.ts", "fr-city-facts.ts", "fr-liaison.ts"]) {
+    it(`${datei} traegt keins in der Syntax`, () => {
+      const zeilen = readFileSync(join(__dirname, datei), "utf8").split("\n");
+      const treffer: string[] = [];
+      let imBlock = false;
+      zeilen.forEach((z, i) => {
+        const t = z.trim();
+        if (imBlock) { if (t.includes("*/")) imBlock = false; return; }
+        if (t.startsWith("/*")) { if (!t.includes("*/")) imBlock = true; return; }
+        if (t.startsWith("*") || t.startsWith("//")) return;
+        if (z.includes(NBSP) && nurCode(z).includes(NBSP)) {
+          treffer.push(`${datei}:${i + 1}  ${t.replaceAll(NBSP, "<NBSP>").slice(0, 100)}`);
+        }
+      });
+      expect(treffer).toEqual([]);
+    });
+  }
+});

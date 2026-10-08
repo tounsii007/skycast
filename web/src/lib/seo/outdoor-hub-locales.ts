@@ -34,8 +34,8 @@ export const OUTDOOR_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
       "¿Hace buen tiempo para estar fuera? Puntuaciones en directo para senderismo, correr, ciclismo, acampada y barbacoa: rankings mundiales y tu ciudad.",
   },
   fr: {
-    hubMetaTitle : "Météo plein air — randonnée, course et vélo",
-    hubMetaDesc :
+    hubMetaTitle: "Météo plein air — randonnée, course et vélo",
+    hubMetaDesc:
       "Fait-il bon dehors ? Scores en direct pour la randonnée, la course, le vélo, le camping et le barbecue : classements mondiaux et la ville de votre choix.",
   },
   it: {

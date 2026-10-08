@@ -46,11 +46,11 @@ export const AIRPORT_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
       "Tiempo en directo en todos los aeropuertos de {country}: categoría de vuelo (VFR/MVFR/IFR/LIFR), techo, visibilidad y viento.",
   },
   fr: {
-    hubMetaTitle : "Météo aéroports — catégorie, visibilité, vent",
-    hubMetaDesc :
+    hubMetaTitle: "Météo aéroports — catégorie, visibilité, vent",
+    hubMetaDesc:
       "Météo en direct dans les aéroports du monde : catégorie de vol (VFR/MVFR/IFR/LIFR), plafond, visibilité et vent, classés par pays.",
-    countryMetaTitle : "Météo des aéroports en {country}",
-    countryMetaDesc :
+    countryMetaTitle: "Météo des aéroports en {country}",
+    countryMetaDesc:
       "Météo en direct dans tous les aéroports de {country} : catégorie de vol (VFR/MVFR/IFR/LIFR), plafond, visibilité et vent.",
   },
   it: {

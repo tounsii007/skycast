@@ -18,6 +18,15 @@
 // bordeaux », « température de la mer nice » sur google.fr (hl=fr, gl=fr), et Google Trends
 // France sur douze mois glissants.
 //
+//   LE CODE POSTAL    Mesuré le 08.10.2026, et c'est le constat le plus net de la deuxième
+//                     passe : sur « météo agricole reims », DIX titres sur dix écrivent
+//                     « (51100) ». Sur « radar de pluie lille », « indice uv nice », « climat
+//                     de bordeaux », « météo antibes », les titres de Météo-France, de La
+//                     Chaîne Météo, de MeteoConsult et de Tameteo portent tous le code de la
+//                     commune. Et ce n'est pas qu'une habitude d'éditeur : « météo 59000 » est
+//                     une requête que Google résout sur Lille. Le code manquait entièrement à
+//                     ce site ; il est maintenant dans {cp}, et le numéro de département reste
+//                     pour l'échelle à laquelle on publie vigilances et normales.
 //   LE DÉPARTEMENT    Météo-France, La Chaîne Météo, MeteoConsult, Tameteo, TF1 Météo et
 //                     Ouest-France le portent TOUS dans le titre ou le fil d'Ariane : « Meteo
 //                     Annecy (74000) - Haute-Savoie », « Météo Lyon (Auvergne-Rhône-Alpes) ».
@@ -120,6 +129,9 @@ interface Gabarits {
 /** Fentes disponibles dans tout gabarit :
  *    {city}       le nom de la commune, déjà localisé par l'appelant
  *    {num} {dep}  « 74 » et « Haute-Savoie » — {dep} UNIQUEMENT entre parenthèses
+ *    {cp}         « 74000 » — le code postal principal, ce que les concurrents mettent dans
+ *                 leur titre. Peut MANQUER (quatre lignes ne sont pas des communes), et un
+ *                 gabarit qui le demande est alors écarté
  *    {depIn}      « en Haute-Savoie », « dans le Rhône », « à Paris » — préposition comprise
  *    {regDe}      « d'Auvergne-Rhône-Alpes », « du Grand Est » — préposition comprise
  *    {climat}     « climat océanique altéré »
@@ -136,149 +148,149 @@ const GABARITS: Record<FrCityView, Gabarits> = {
   // n'avaient, en français, que le paragraphe de climat généré.
   weather: {
     base: [
-      "À {city} ({num}, {dep}), {cadre}, la météo répond à un {climat}, où {mecanique}. C'est ce régime, et non la journée en cours, qui explique de quel côté penchent les prévisions à quinze jours.",
+      "À {city} ({cp}, {dep}), {cadre}, la météo répond à un {climat}, où {mecanique}. C'est ce régime, et non la journée en cours, qui explique de quel côté penchent les prévisions à quinze jours.",
       "{city}, {cadre}, relève du {climat} {regDe}, celui où {mecanique}. Le savoir vaut mieux qu'un relevé isolé pour lire aussi bien la tendance de demain que celle des deux prochaines semaines.",
-      "Ce qui fait la météo de {city} ({num}, {dep}), {cadre}, tient au {climat}, puisque {mecanique}. Les valeurs du jour changent d'heure en heure, ce cadre-là ne change pas.",
+      "Ce qui fait la météo de {city} ({cp}, {dep}), {cadre}, tient au {climat}, puisque {mecanique}. Les valeurs du jour changent d'heure en heure, ce cadre-là ne change pas.",
     ],
     vent: [
-      "À {city} ({num}, {dep}), {cadre}, une journée se joue souvent sur un seul vent — {vent} — qui assèche l'air, dégage le ciel et fait tomber le ressenti de plusieurs degrés à température égale. Pour le reste, c'est le {climat} qui commande.",
+      "À {city} ({cp}, {dep}), {cadre}, une journée se joue souvent sur un seul vent — {vent} — qui assèche l'air, dégage le ciel et fait tomber le ressenti de plusieurs degrés à température égale. Pour le reste, c'est le {climat} qui commande.",
     ],
   },
   nowcast: {
     base: [
-      "Sur le radar de pluie, ce qui compte à {city} ({num}, {dep}), {cadre}, est moins la quantité annoncée que la trajectoire de la cellule, parce que sous un {climat} {mecanique}.",
+      "Sur le radar de pluie, ce qui compte à {city} ({cp}, {dep}), {cadre}, est moins la quantité annoncée que la trajectoire de la cellule, parce que sous un {climat} {mecanique}.",
       "Pour savoir s'il va pleuvoir dans l'heure à {city}, {cadre}, il faut regarder d'où vient la cellule autant que sa couleur sur la carte.",
       "La pluie des prochaines heures à {city}, {cadre}, s'inscrit dans le {climat} {regDe}, celui où {mecanique}.",
     ],
   },
   pollen: {
     base: [
-      "Le risque pollinique à {city} ({num}, {dep}), {cadre}, suit un calendrier que le {climat} avance ou retarde de deux à trois semaines d'une année sur l'autre, du bouleau au printemps aux graminées du début de l'été.",
+      "Le risque pollinique à {city} ({cp}, {dep}), {cadre}, suit un calendrier que le {climat} avance ou retarde de deux à trois semaines d'une année sur l'autre, du bouleau au printemps aux graminées du début de l'été.",
       "À {city}, {cadre}, les pollens voyagent avec le vent et retombent avec la pluie, si bien qu'une averse soulage une journée entière là où un temps sec et remuant la gâche.",
       "Le bouleau, les graminées et les herbacées de fin d'été ne gênent pas aux mêmes dates à {city}, {cadre}, et c'est le {climat} {regDe} qui décale les trois.",
     ],
   },
   air: {
     base: [
-      "La qualité de l'air à {city} ({num}, {dep}), {cadre}, se lit en France sur l'indice ATMO, qui retient le plus dégradé de ses polluants — particules fines, ozone, dioxyde d'azote — et non leur moyenne.",
+      "La qualité de l'air à {city} ({cp}, {dep}), {cadre}, se lit en France sur l'indice ATMO, qui retient le plus dégradé de ses polluants — particules fines, ozone, dioxyde d'azote — et non leur moyenne.",
       "À {city}, {cadre}, l'air se charge selon la saison, particules fines l'hiver quand le chauffage et l'inversion se cumulent, ozone l'été quand le soleil travaille les rejets du trafic.",
       "L'indice ATMO classe l'air de {city} sur le polluant le plus dégradé du jour, et la commune le respire {cadre}, sous un {climat} où {mecanique}.",
     ],
     vent: [
-      "À {city} ({num}, {dep}), {cadre}, le premier facteur d'un air respirable est le vent régional — {vent} — qui balaie les particules fines en quelques heures là où son absence les laisse s'accumuler.",
+      "À {city} ({cp}, {dep}), {cadre}, le premier facteur d'un air respirable est le vent régional — {vent} — qui balaie les particules fines en quelques heures là où son absence les laisse s'accumuler.",
     ],
   },
   uv: {
     base: [
-      "L'indice UV à {city} ({num}, {dep}), {cadre}, suit la hauteur du soleil et non la température de l'air, si bien qu'un ciel frais de printemps peut brûler plus qu'un après-midi d'arrière-saison.",
+      "L'indice UV à {city} ({cp}, {dep}), {cadre}, suit la hauteur du soleil et non la température de l'air, si bien qu'un ciel frais de printemps peut brûler plus qu'un après-midi d'arrière-saison.",
       "À {city}, {cadre}, l'indice UV monte avec l'angle du soleil, et l'altitude comme la réverbération sur l'eau ou la neige l'ajoutent encore.",
       "Sous le {climat} {regDe}, le ciel de {city}, {cadre}, laisse passer un ultraviolet qui dépend de la saison et de la nébulosité, jamais du ressenti de chaleur.",
     ],
   },
   climate: {
     base: [
-      "Le climat de {city} ({num}, {dep}), {cadre}, relève de ce que Météo-France appelle un {climat}, celui où {mecanique}.",
+      "Le climat de {city} ({cp}, {dep}), {cadre}, relève de ce que Météo-France appelle un {climat}, celui où {mecanique}.",
       "Les normales de saison à {city}, {cadre}, décrivent un {climat} — c'est à elles qu'il faut comparer une journée avant de la dire chaude ou froide, et non à l'année précédente.",
       "À {city}, {cadre}, la pluviométrie compte autant de jours de pluie que de millimètres, et les deux chiffres racontent des choses différentes sous un {climat} où {mecanique}.",
     ],
   },
   history: {
     base: [
-      "L'historique météo de {city} ({num}, {dep}), {cadre}, prend son sens comparé aux normales plutôt qu'à l'année d'avant, parce que sous un {climat} {mecanique}.",
+      "L'historique météo de {city} ({cp}, {dep}), {cadre}, prend son sens comparé aux normales plutôt qu'à l'année d'avant, parce que sous un {climat} {mecanique}.",
       "Un relevé isolé ne dit rien à {city}, {cadre} — c'est la série, saison après saison, qui montre si une année sort de l'ordinaire.",
       "Les archives de {city}, {cadre}, se lisent avec le {climat} {regDe} en tête, celui où {mecanique}.",
     ],
   },
   longrange: {
     base: [
-      "Une tendance à quinze jours pour {city} ({num}, {dep}), {cadre}, ne prédit pas des journées mais décrit un régime, et le régime de fond ici est le {climat}, où {mecanique}.",
+      "Une tendance à quinze jours pour {city} ({cp}, {dep}), {cadre}, ne prédit pas des journées mais décrit un régime, et le régime de fond ici est le {climat}, où {mecanique}.",
       "Au-delà d'une semaine, ce qui reste lisible à {city}, {cadre}, est le {climat} {regDe}, celui où {mecanique}.",
       "À quinze jours, {city}, {cadre}, se raconte par son {climat} plutôt que par une date, parce que {mecanique}.",
     ],
   },
   besttime: {
     base: [
-      "La meilleure période pour venir à {city} ({num}, {dep}), {cadre}, découle du {climat} {regDe}, celui où {mecanique}.",
+      "La meilleure période pour venir à {city} ({cp}, {dep}), {cadre}, découle du {climat} {regDe}, celui où {mecanique}.",
       "Quand partir à {city}, {cadre} — la réponse tient moins au mois le plus chaud qu'au mois où la pluie et la foule se retirent ensemble.",
       "À {city}, {cadre}, le {climat} laisse deux fenêtres plutôt qu'une, de part et d'autre du cœur de la saison, et c'est là que la météo est la plus fiable et la fréquentation la plus basse.",
     ],
   },
   heat: {
     base: [
-      "La chaleur à {city} ({num}, {dep}), {cadre}, ne se juge pas au seul thermomètre de l'après-midi, parce que ce sont les nuits qui disent si le corps récupère, et une nuit qui ne descend pas sous vingt degrés est une nuit tropicale.",
+      "La chaleur à {city} ({cp}, {dep}), {cadre}, ne se juge pas au seul thermomètre de l'après-midi, parce que ce sont les nuits qui disent si le corps récupère, et une nuit qui ne descend pas sous vingt degrés est une nuit tropicale.",
       "À {city}, {cadre}, une canicule se définit par la persistance — plusieurs jours de suite au-dessus des seuils du département, nuits comprises — et non par un seul pic d'après-midi.",
       "Le stress thermique à {city}, {cadre}, tient au {climat} {regDe} autant qu'au soleil, puisque {mecanique}.",
     ],
   },
   fire: {
     base: [
-      "Le risque d'incendie autour de {city} ({num}, {dep}), {cadre}, est d'abord une affaire de séchage de la végétation et seulement ensuite de vent, car sous un {climat} {mecanique}.",
+      "Le risque d'incendie autour de {city} ({cp}, {dep}), {cadre}, est d'abord une affaire de séchage de la végétation et seulement ensuite de vent, car sous un {climat} {mecanique}.",
       "À {city}, {cadre}, le danger de feu de forêt monte quand plusieurs semaines sans pluie se cumulent à de l'air sec, une combinaison que le {climat} {regDe} rend saisonnière.",
       "Ce qui met les massifs autour de {city}, {cadre}, en tension, c'est la durée du déficit de pluie et non la température d'une seule journée.",
     ],
     vent: [
-      "Autour de {city} ({num}, {dep}), {cadre}, le facteur qui transforme un départ de feu en incendie porte un nom — {vent} — parce qu'il assèche la végétation des jours à l'avance avant de porter les flammes.",
+      "Autour de {city} ({cp}, {dep}), {cadre}, le facteur qui transforme un départ de feu en incendie porte un nom — {vent} — parce qu'il assèche la végétation des jours à l'avance avant de porter les flammes.",
     ],
   },
   mountain: {
     base: [
-      "En montagne autour de {city} ({num}, {dep}), {cadre}, l'altitude de l'isotherme zéro décide de tout, parce qu'au-dessus la pluie devient neige et la trace change de nature.",
+      "En montagne autour de {city} ({cp}, {dep}), {cadre}, l'altitude de l'isotherme zéro décide de tout, parce qu'au-dessus la pluie devient neige et la trace change de nature.",
       "Une sortie au départ de {city}, {cadre}, se planifie sur l'écart entre la vallée et la crête bien plus que sur la valeur relevée en bas.",
       "Autour de {city}, {cadre}, le {climat} {regDe} se déforme avec l'altitude, et chaque centaine de mètres décale encore la saison.",
     ],
   },
   solar: {
     base: [
-      "Le productible photovoltaïque à {city} ({num}, {dep}), {cadre}, suit l'ensoleillement plus que la chaleur, un panneau rendant mieux par ciel clair et air frais que sous une canicule.",
+      "Le productible photovoltaïque à {city} ({cp}, {dep}), {cadre}, suit l'ensoleillement plus que la chaleur, un panneau rendant mieux par ciel clair et air frais que sous une canicule.",
       "À {city}, {cadre}, la production solaire dépend du {climat} {regDe}, celui où {mecanique}.",
       "Ce qu'une toiture produit à {city}, {cadre}, se décide sur la durée du jour et la nébulosité, les deux grandeurs que le {climat} commande ici.",
     ],
   },
   wind: {
     base: [
-      "Le vent à {city} ({num}, {dep}), {cadre}, travaille sur fond de {climat}, où {mecanique}.",
+      "Le vent à {city} ({cp}, {dep}), {cadre}, travaille sur fond de {climat}, où {mecanique}.",
       "À {city}, {cadre}, les rafales doivent autant au relief voisin qu'à la dépression qui passe, et c'est leur direction qui annonce la suite.",
       "Le régime de vent {regDe} donne à {city}, {cadre}, des rafales dont la direction se lit mieux que la force.",
     ],
     vent: [
-      "Le vent qui fait la réputation de {city} ({num}, {dep}), {cadre}, porte un nom — {vent} — et il assèche l'air, dégage le ciel et fait tomber le ressenti de plusieurs degrés à température égale.",
+      "Le vent qui fait la réputation de {city} ({cp}, {dep}), {cadre}, porte un nom — {vent} — et il assèche l'air, dégage le ciel et fait tomber le ressenti de plusieurs degrés à température égale.",
       "À {city}, {cadre}, parler de vent, c'est parler d'un vent nommé — {vent} — dont la direction et la durée disent plus du temps à venir que le chiffre d'une rafale isolée.",
     ],
   },
   farming: {
     base: [
-      "La météo agricole à {city} ({num}, {dep}), {cadre}, se joue sur deux dates que le {climat} déplace d'une année sur l'autre, la dernière gelée de printemps et la première de l'automne.",
+      "La météo agricole à {city} ({cp}, {dep}), {cadre}, se joue sur deux dates que le {climat} déplace d'une année sur l'autre, la dernière gelée de printemps et la première de l'automne.",
       "Pour une parcelle autour de {city}, {cadre}, c'est le {climat} {regDe} qui fixe le calendrier, celui où {mecanique}.",
       "À {city}, {cadre}, la fenêtre de travail au champ dépend du ressuyage des sols autant que de la pluie du jour, et le {climat} commande les deux.",
     ],
   },
   soaring: {
     base: [
-      "Le vol à voile autour de {city} ({num}, {dep}), {cadre}, vit des thermiques, et les thermiques vivent du contraste entre un sol qui chauffe et de l'air frais au-dessus.",
+      "Le vol à voile autour de {city} ({cp}, {dep}), {cadre}, vit des thermiques, et les thermiques vivent du contraste entre un sol qui chauffe et de l'air frais au-dessus.",
       "À {city}, {cadre}, le plafond de la journée se devine au matin, à la vitesse à laquelle l'inversion nocturne se perce.",
       "Les conditions de vol autour de {city}, {cadre}, suivent le {climat} {regDe}, celui où {mecanique}.",
     ],
   },
   confidence: {
     base: [
-      "La fiabilité d'une prévision à {city} ({num}, {dep}), {cadre}, dépend de la situation autant que de l'échéance, et sous un {climat} {mecanique}.",
+      "La fiabilité d'une prévision à {city} ({cp}, {dep}), {cadre}, dépend de la situation autant que de l'échéance, et sous un {climat} {mecanique}.",
       "À {city}, {cadre}, les modèles se séparent surtout sur ce que le relief local fait d'une masse d'air que le {climat} a déjà conditionnée.",
       "Ce qui rend une prévision fiable ou non à {city}, {cadre}, tient au {climat} {regDe}, celui où {mecanique}.",
     ],
     vent: [
-      "La prévision la plus incertaine à {city} ({num}, {dep}), {cadre}, est celle du vent régional — {vent} — dont l'installation et la fin se jouent à quelques heures près et changent tout le reste.",
+      "La prévision la plus incertaine à {city} ({cp}, {dep}), {cadre}, est celle du vent régional — {vent} — dont l'installation et la fin se jouent à quelques heures près et changent tout le reste.",
     ],
   },
   flood: {
     base: [
-      "Le risque de crue à {city} ({num}, {dep}), {cadre}, dépend de ce que les bassins en amont ont déjà reçu, puisque sur sol saturé une pluie ordinaire suffit là où sur sol sec la même pluie ne fait rien.",
+      "Le risque de crue à {city} ({cp}, {dep}), {cadre}, dépend de ce que les bassins en amont ont déjà reçu, puisque sur sol saturé une pluie ordinaire suffit là où sur sol sec la même pluie ne fait rien.",
       "À {city}, {cadre}, une montée des eaux se lit sur l'état des cours d'eau en amont avant de se lire sur le ciel.",
       "Sous le {climat} {regDe}, les crues autour de {city}, {cadre}, suivent la saison de la pluie, celle où {mecanique}.",
     ],
   },
   outdoor: {
     base: [
-      "Pour une sortie autour de {city} ({num}, {dep}), {cadre}, ce sont l'enchaînement des heures et la fenêtre sèche qui comptent, pas la moyenne de la journée.",
+      "Pour une sortie autour de {city} ({cp}, {dep}), {cadre}, ce sont l'enchaînement des heures et la fenêtre sèche qui comptent, pas la moyenne de la journée.",
       "À {city}, {cadre}, une bonne fenêtre d'activité dépend du {climat} {regDe}, celui où {mecanique}.",
       "Marcher, courir ou rouler autour de {city}, {cadre}, se planifie sur le creux de chaleur ou le creux de pluie de la journée, selon la saison.",
     ],
@@ -296,7 +308,7 @@ export function frCityCopy(view: FrCityView, lang: string, place: FrVilleRef): s
   const f = frVilleFaits(place);
   if (!f) return undefined;
   const texte = frGabarit(view, localizedCity(place.name, "fr", place.countryCode), f, `${place.slug ?? place.name}|${view}`);
-  return texte ?? undefined;
+  return texte ?? undefined;
 }
 
 /** Le rendu nu, sans la porte — pour le garde-fou, qui a besoin de parcourir toute la table. */
@@ -308,10 +320,17 @@ export function frGabarit(view: FrCityView, city: string, f: FrVilleFaits, grain
   // en avaient besoin plutôt que d'écrire « dans Rhône ». La règle corrige, elle ne devine pas.
   const dIn = depIn(f.dep);
   const rDe = regDe(f.reg);
+  // Même règle pour les trois fentes qui peuvent manquer : un gabarit qui demande ce que la fiche
+  // n'a pas est ÉCARTÉ, jamais rempli d'un à-peu-près. Pour {cp} cela ne concerne que les quatre
+  // lignes qui ne sont pas des communes — les villes nouvelles, l'agglomération de Cergy-Pontoise
+  // et le lieu-dit de Saône-et-Loire. Chaque vue garde au moins un gabarit sans {cp}, et le
+  // garde-fou le vérifie plutôt que de l'espérer.
   const utilisable = (t: string) =>
-    (dIn !== undefined || !t.includes("{depIn}")) && (rDe !== undefined || !t.includes("{regDe}"));
+    (dIn !== undefined || !t.includes("{depIn}")) &&
+    (rDe !== undefined || !t.includes("{regDe}")) &&
+    (f.cp !== undefined || !t.includes("{cp}"));
 
-  const tous = (f.vent ? [...pool.base, ...(pool.vent ?? [])] : [...pool.base]).filter(utilisable);
+  const tous = (f.vent ? [...pool.base, ...(pool.vent ?? [])] : [...pool.base]).filter(utilisable);
   if (tous.length === 0) return null;
   // Haché sur le slug ET la vue : deux communes voisines ouvrent rarement pareil sur la même
   // vue, et la même commune ouvre forcément autrement d'une vue à l'autre — sinon un lecteur
@@ -324,6 +343,7 @@ export function frGabarit(view: FrCityView, city: string, f: FrVilleFaits, grain
       num: f.num,
       depIn: dIn,
       regDe: rDe,
+      cp: f.cp,
       climat: CLIMAT_NOM[f.climat],
       // Deux tables pour la même proposition, et l'alternance se prend sur le RANG DE LA VUE,
       // pas sur un haché. La même commune paraît sur dix-neuf vues : avec un haché, Strasbourg
