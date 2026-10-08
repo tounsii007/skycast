@@ -17,6 +17,7 @@ import { projectionMetadata, projectionLd, warmingCategory, heatClassKey, type S
 import { getClimateDict, fmt } from "@/lib/seo/climate-change-i18n";
 import { buildContent, signed, round, oneDp, pctStr } from "@/lib/seo/climate-change-content";
 import { nlCityCopy, type NlCityView } from "@/lib/seo/nl-city-copy";
+import { esCityCopy, type EsCityView } from "@/lib/seo/es-city-copy";
 import { ClimateChangeShell, ClimateChangeFallback } from "@/components/seo/climate/ClimateChangeShell";
 import {
   ChangeCard, WarmingStripes, TrajectoryChart, SeasonWarmingBars, SeasonPrecipBars, CompareBars, ModelRangeBar, Panel, seasonLabels, type Tone,
@@ -84,7 +85,20 @@ export async function renderClimateChange(seg: SubSeg, slug: string, lang: strin
     "heat-risk": "climateheat",
     "rainfall-change": "climaterain",
   };
-  const extraContext = nlCityCopy(NL_VIEW[seg], lang, city);
+  // Die spanische Schicht trägt dieselben vier Schlüssel (08.10.2026) und steht wie überall sonst
+  // VOR der niederländischen in der Kette — beide Tore schließen sich gegenseitig aus (es+ES
+  // gegen nl+NL), die Reihenfolge ist also Hausstil und keine Vorrangfrage.
+  //
+  // Die Kette steht ABSICHTLICH zwischen den beiden Aufrufen und nicht im dritten Argument eines
+  // von ihnen: `city ?? esCityCopy(…)` würde auf `City` verengen, tsc schwiege dazu, und
+  // herauskäme ein Absatz, der nie erscheint. Genau das ist in dieser Kampagne schon passiert.
+  const ES_VIEW: Readonly<Record<SubSeg, EsCityView>> = {
+    future: "climatefuture",
+    "temperature-change": "climatetemp",
+    "heat-risk": "climateheat",
+    "rainfall-change": "climaterain",
+  };
+  const extraContext = esCityCopy(ES_VIEW[seg], lang, city) ?? nlCityCopy(NL_VIEW[seg], lang, city);
   const shellProps = { city, active: seg, h1: content.h1, lead: content.lead, context: content.context, extraContext, modelCount: models, computedAt: proj.computedAt, ld, faqs: content.faqs, d, lang, indexable } as const;
 
   if (seg === "future") {
