@@ -90,10 +90,73 @@ const LANG_COUNTRIES: Partial<Record<PageLang, readonly string[]>> = {
   vi: ["VN"],
 };
 
+/**
+ * ── EINE STUFE DARUNTER: DIE VERWALTUNGSSPRACHE (08.10.2026) ──────────────────────────────────
+ *
+ * Die Tabelle oben beantwortet „ist das DIE Sprache vor Ort?" und laesst je Land genau eine
+ * Antwort zu — mit Absicht: zwei Sprachen auf dasselbe Land zu legen hiesse, zwei eigene Seiten
+ * um dieselbe Anfrage konkurrieren zu lassen (siehe `ru`/Ukraine oben). Der Maghreb passt in
+ * dieses Schema nicht. Arabisch IST dort die Sprache vor Ort und steht deshalb bei `ar`. Aber
+ * Franzoesisch ist dort auch nicht das, wogegen `LOCALIZED_SECONDARY_MIN_POP` geschrieben wurde
+ * — der maschinell uebersetzte Zwilling eines FREMDEN Ortes.
+ *
+ * GEMESSEN am 08.10.2026 auf google.com mit `hl=fr` und `gl=ma` / `gl=dz` / `gl=tn`, Abfragen
+ * „météo casablanca", „météo marrakech", „météo alger", „météo tunis", „qualité de l'air
+ * casablanca", „climat de marrakech", „température de la mer agadir", „alerte météo maroc BMS":
+ *
+ *   • Die erste Trefferseite ist in allen drei Laendern VOLLSTAENDIG franzoesisch. Kein
+ *     arabisches Ergebnis, auf keiner der acht Abfragen.
+ *   • Die nationalen Wetterdienste treten franzoesisch auf und ranken damit: **l'ONM** (Office
+ *     National de la Météorologie, Algerien), **l'INM** (Institut National de la Météorologie,
+ *     Tunesien), die **DGM** in Marokko. Das Warnbulletin heisst **BMS** (Bulletin
+ *     Météorologique Spécial) und **BAM** — franzoesische Abkuerzungen, nach denen gesucht wird
+ *     („Que signifie BMS en météo ?" steht im Block „Autres questions").
+ *   • Die Luftguete liest Marokko als **IQA** (Indice de Qualité de l'Air), publiziert vom
+ *     Ministère de l'Équipement et de l'Eau — das franzoesische Gegenstueck zum ATMO-Befund.
+ *
+ * UND DER UNBEDINGTE BELEG, den die SERP allein nicht liefern kann: eine franzoesische Anfrage
+ * bringt ueberall franzoesische Treffer, das sagt also noch nichts ueber den ANTEIL. Google
+ * Trends, Marokko, Zwoelfmonatsmittel ueber 53 Wochenpunkte, gemessen am 08.10.2026:
+ *
+ *     « météo »   51,3        « الطقس »   22,1
+ *
+ * Franzoesisch wiegt in der marokkanischen Wettersuche also **2,3-mal so viel wie Arabisch** —
+ * und das ist kein Nebenmarkt, sondern der groessere der beiden. (Die Messung fuer DZ und TN
+ * steht aus: trends.google.com drosselt den `widgetdata`-Endpunkt hart mit 429, und eine Zahl,
+ * die aus einem gedrosselten Lauf stammt, belegt nichts. Die Tabelle ruht fuer diese beiden
+ * also auf der SERP- und Institutionsmessung oben, die fuer alle drei Laender dasselbe Bild
+ * gibt.)
+ *
+ * Das ist keine Diaspora und keine Sprachstatistik, sondern die Verkehrssprache der Verwaltung,
+ * der Schule und der Wetterdienste selbst. Dafuer ist die 500k-Schranke zu grob und die
+ * 50k-Schranke zu grosszuegig: Arabisch bleibt die erste Sprache des Ortes, und das soll die
+ * Abstufung auch zeigen. `ADMIN_LANG_SECONDARY_MIN_POP` (robots.ts) gibt dieser Stufe deshalb
+ * ihre EIGENE Schranke, genau wie es der Kommentar an `cityDataRobotsLang` fuer den Fall
+ * knappen Crawl-Budgets vorschlaegt: „nicht die Ausnahme zuruecknehmen, sondern ihr eine eigene
+ * Schranke zwischen 50k und 500k geben".
+ *
+ * WARUM NICHT EINFACH IN `LANG_COUNTRIES` OBEN: weil `ar` dort MA, DZ und TN schon fuehrt. Beide
+ * Sprachen in dieselbe Tabelle zu schreiben wuerde beiden dieselbe 50k-Schranke geben und genau
+ * die Konkurrenz zweier eigener Seiten erzeugen, die jene Tabelle vermeiden soll. Die Trennung
+ * ist der Punkt, nicht ein Umweg.
+ *
+ * LIBYEN UND AEGYPTEN STEHEN BEWUSST NICHT HIER. Beide sind Nordafrika, aber nicht frankophon —
+ * dort ist Englisch die zweite Sprache. Mauretanien ebenso wenig: Franzoesisch hat dort seit
+ * 1991 keinen Amtsstatus mehr, und die dreizehn Orte ueber 30.000 tragen keinen Suchmarkt, der
+ * eine eigene Stufe rechtfertigt. Die Regel korrigiert, sie dehnt sich nicht aus.
+ */
+const LANG_ADMIN_COUNTRIES: Partial<Record<PageLang, readonly string[]>> = {
+  fr: ["MA", "DZ", "TN"],
+};
+
 /** Vorgerechnet als Set je Sprache — `langMatchesCountry` sitzt im Metadaten-Pfad jeder
  *  lokalisierten Sekundaerseite, also einmal bauen statt je Aufruf linear suchen. */
 const LANG_COUNTRY_SETS: ReadonlyMap<string, ReadonlySet<string>> = new Map(
   Object.entries(LANG_COUNTRIES).map(([lang, ccs]) => [lang, new Set(ccs as readonly string[])]),
+);
+
+const LANG_ADMIN_SETS: ReadonlyMap<string, ReadonlySet<string>> = new Map(
+  Object.entries(LANG_ADMIN_COUNTRIES).map(([lang, ccs]) => [lang, new Set(ccs as readonly string[])]),
 );
 
 /**
@@ -110,7 +173,30 @@ export function langMatchesCountry(lang: string, cc?: string | null): boolean {
   return set ? set.has(cc.toUpperCase()) : false;
 }
 
+/**
+ * Ist `lang` am Ort mit dem Laendercode `cc` die VERWALTUNGSsprache — also nicht die erste
+ * Sprache des Ortes, aber auch keine fremde?
+ *
+ * Schliesst sich mit `langMatchesCountry` nicht logisch aus, ueberschneidet sich aber faktisch
+ * nirgends: kein Eintrag steht in beiden Tabellen. Der Aufrufer fragt trotzdem erst nach der
+ * Sprache vor Ort und erst danach hier, damit die Reihenfolge auch dann richtig bleibt, wenn
+ * eine der beiden Tabellen spaeter waechst.
+ *
+ * `false` ohne Laendercode — genau wie oben, damit ein Aufrufer, der den Code nicht
+ * durchreicht, nie versehentlich eine Seite OEFFNET.
+ */
+export function langIsAdministrative(lang: string, cc?: string | null): boolean {
+  if (!cc) return false;
+  const set = LANG_ADMIN_SETS.get(lang);
+  return set ? set.has(cc.toUpperCase()) : false;
+}
+
 /** Nur fuer Tests und Audits: die Laender einer Sprache. Nicht im Serving-Pfad verwenden. */
 export function countriesOfLang(lang: string): readonly string[] {
   return LANG_COUNTRIES[lang as PageLang] ?? [];
+}
+
+/** Nur fuer Tests und Audits: die Laender, in denen eine Sprache Verwaltungssprache ist. */
+export function adminCountriesOfLang(lang: string): readonly string[] {
+  return LANG_ADMIN_COUNTRIES[lang as PageLang] ?? [];
 }

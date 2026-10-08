@@ -20,6 +20,7 @@ import { composeMetaDesc } from "./meta-description";
 import { deVerticalLead } from "./de-city-copy";
 import type { PageLang } from "./i18n-seo";
 import { frCityCopy, type FrCityView } from "./fr-city-copy";
+import { maghrebCityCopy, type MaghrebCityView } from "./maghreb-city-copy";
 import { nlVerticalLead } from "./nl-city-copy";
 import { jaVerticalLead } from "./ja-city-copy";
 import { ptCityCopy, type PtCityView } from "./pt-city-copy";
@@ -63,6 +64,18 @@ const VISTA_ES: Partial<Record<ContextView, EsCityView>> = {
 };
 
 const VUE_FR: Partial<Record<ContextView, FrCityView>> = {
+  air: "air", uv: "uv", solar: "solar", wind: "wind", farming: "farming", heat: "heat",
+  fire: "fire", rain: "nowcast", mountain: "mountain", soaring: "soaring",
+  confidence: "confidence", besttime: "besttime", flood: "flood", longrange: "longrange",
+  outdoor: "outdoor",
+};
+
+/** ContextView -> MaghrebCityView. La même liste et la même raison que VUE_FR juste au-dessus :
+ *  les deux familles couvrent exactement les mêmes vues secondaires, et c'est l'unique goulot
+ *  par lequel passent leurs descriptions. Les deux portes françaises sont disjointes par
+ *  construction — fr-city-copy exige un territoire français, celle-ci le Maroc, l'Algérie ou la
+ *  Tunisie — donc elles ne peuvent pas se déclencher sur la même page. */
+const VUE_MAGHREB: Partial<Record<ContextView, MaghrebCityView>> = {
   air: "air", uv: "uv", solar: "solar", wind: "wind", farming: "farming", heat: "heat",
   fire: "fire", rain: "nowcast", mountain: "mountain", soaring: "soaring",
   confidence: "confidence", besttime: "besttime", flood: "flood", longrange: "longrange",
@@ -164,6 +177,18 @@ export function cityVerticalDescription(
   //
   // As tres portas excluem-se por construcao — cada uma exige A SUA lingua E o seu pais — e a
   // descricao fica exactamente o que era em todo o lado restante.
+  // ET LES VILLES DU MAGHREB, EN FRANÇAIS, pour exactement la même raison : le paragraphe
+  // solaire est tiré de la LATITUDE SEULE, de sorte que /fr/air-quality/morocco/casablanca et
+  // /fr/air-quality/japan/osaka entraient dans la SERP avec la même phrase à deux chiffres
+  // près, et sans un seul des mots que ce marché tape — ni la région, ni la wilaya, ni l'IQA,
+  // ni le chergui. Là où la ville a une fiche (lib/seo/maghreb-city-facts), c'est le
+  // paragraphe maghrébin qui mène. C'est AUSSI un paragraphe de la page, posé par ViewProse,
+  // donc la règle de composeMetaDesc tient : ce que le chercheur lit dans la SERP est sur la
+  // page.
+  const vueMaghreb = VUE_MAGHREB[view];
+  const maghreb = vueMaghreb
+    ? maghrebCityCopy(vueMaghreb, lang, { name: place.name, countryCode: place.countryCode, slug: place.slug, shadowed: place.shadowed })
+    : undefined;
   const vistaPt = VISTA_PT[view];
   const pt = vistaPt
     ? ptCityCopy(vistaPt, lang, { name: place.name, countryCode: place.countryCode, slug: place.slug, shadowed: place.shadowed })
@@ -235,7 +260,7 @@ export function cityVerticalDescription(
     // En de Nederlandse laag. Zij vertaalt de naam die city-vertical-context gebruikt zelf
     // (die noemt de radarpagina `rain`, de laag `nowcast`), zodat uitgerekend de weergave
     // met de grootste Nederlandse vraag niet als enige zonder voorzin blijft.
-    deVerticalLead(view, lang, place) ?? fr ?? pt ?? br ?? luso ?? cap ?? nlVerticalLead(view, lang, place) ?? es ?? jaVerticalLead(view, lang, place) ?? it ?? el ?? cityVerticalContext(view, lang, place),
+    deVerticalLead(view, lang, place) ?? fr ?? maghreb ?? pt ?? br ?? luso ?? cap ?? nlVerticalLead(view, lang, place) ?? es ?? jaVerticalLead(view, lang, place) ?? it ?? el ?? cityVerticalContext(view, lang, place),
     base,
   );
 }

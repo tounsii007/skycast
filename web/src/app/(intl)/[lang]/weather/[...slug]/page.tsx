@@ -25,6 +25,7 @@ import { cityDescOverride } from "@/lib/seo/city-desc-overrides";
 import { deCityProfile, deCityTitle, deVariantTitle } from "@/lib/seo/de-city-copy";
 import { nlCityProfile, nlCityTitle } from "@/lib/seo/nl-city-copy";
 import { frCityCopy, frCityTitle } from "@/lib/seo/fr-city-copy";
+import { maghrebCityCopy, maghrebCityTitle } from "@/lib/seo/maghreb-city-copy";
 import { ptCityCopy, ptCityTitle, ptVariantTitle } from "@/lib/seo/pt-city-copy";
 import { brCityCopy, brCityTitle } from "@/lib/seo/br-city-copy";
 import { lusoCityCopy } from "@/lib/seo/lusofonia-city-copy";
@@ -105,6 +106,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // portait « par heure et sur 16 jours », deux formules que la recherche française
     // n'emploie pas, et il lui manquait « demain ». Voir lib/seo/fr-city-copy (frCityTitle).
     const frTitle = variant ? undefined : frCityTitle(label, lang, r.city);
+    // Et pour les villes du Maghreb sur la version française. Mesuré le 08.10.2026 : les six
+    // concurrents de la première page portent TOUS la subdivision — « Maroc (Marrakech-Safi) :
+    // Prévisions Meteo GRATUITE à 15 jours », « Prévisions météo pour Casablanca,
+    // Casablanca-Settat » — et le titre commun n'en portait aucune. Là où la wilaya porte le
+    // nom de son chef-lieu, c'est son NUMÉRO qui prend la place, comme le « (74000) » des
+    // titres français. Voir lib/seo/maghreb-city-copy (maghrebCityTitle).
+    const maghrebTitle = variant ? undefined : maghrebCityTitle(label, lang, r.city);
     // E o mesmo do lado portugues. O titulo comum dizia «{c}: tempo hoje, por hora e a 16
     // dias», e dois tercos da sua cauda nao sao pesquisas portuguesas: no Google Trends
     // Portugal, media de doze meses, «tempo amanha» vale 77,2 e nao figurava no titulo,
@@ -153,7 +161,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // concorrente brasileiro a omite, e o proprio Google rotula «Belo Horizonte, MG».
     // Ver lib/seo/br-city-copy (brCityTitle).
     const brTitle = variant ? undefined : brCityTitle(label, lang, r.city);
-    const title = clampTitle(deTitle ?? frTitle ?? ptTitle ?? brTitle ?? nlTitle ?? jaTitle ?? itTitle ?? elTitle ?? (vs ? vs.metaTitle[variant!](label) : t.metaTitle(label)));
+    const title = clampTitle(deTitle ?? frTitle ?? maghrebTitle ?? ptTitle ?? brTitle ?? nlTitle ?? jaTitle ?? itTitle ?? elTitle ?? (vs ? vs.metaTitle[variant!](label) : t.metaTitle(label)));
     const description = variant
       ? windowVariantDescription(variant, lang, r.city, vs!.metaDesc[variant](cityLoc, country))
       // Base page: lead with the hand-written profile where one exists (same rule as the (en) twin).
@@ -166,7 +174,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       // deCityProfile. C'est la même chaîne que CityWeather pose dans le corps de la page, donc
       // le snippet et le premier paragraphe disent la même chose. Voir lib/seo/fr-city-copy.
       : composeMetaDesc(
-          cityDescOverride(r.city, lang, cityLoc) ?? deCityProfile(lang, r.city) ?? frCityCopy("weather", lang, r.city) ?? ptCityCopy("weather", lang, r.city) ?? brCityCopy("weather", lang, r.city) ?? lusoCityCopy("weather", lang, r.city) ?? nlCityProfile(lang, r.city) ?? itCityCopy("weather", lang, r.city) ?? esCityCopy("weather", lang, r.city) ?? jaCityCopy("weather", lang, r.city) ?? elCityCopy("weather", lang, r.city),
+          cityDescOverride(r.city, lang, cityLoc) ?? deCityProfile(lang, r.city) ?? frCityCopy("weather", lang, r.city) ?? maghrebCityCopy("weather", lang, r.city) ?? ptCityCopy("weather", lang, r.city) ?? brCityCopy("weather", lang, r.city) ?? lusoCityCopy("weather", lang, r.city) ?? nlCityProfile(lang, r.city) ?? itCityCopy("weather", lang, r.city) ?? esCityCopy("weather", lang, r.city) ?? jaCityCopy("weather", lang, r.city) ?? elCityCopy("weather", lang, r.city),
           t.metaDesc(cityLoc, country),
         );
     // VERIFIED canonical — same rule as the (en) twin (lib/seo/city-canonical).

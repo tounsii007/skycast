@@ -30,6 +30,7 @@ import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { deCityCopy } from "@/lib/seo/de-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
+import { maghrebCityCopy } from "@/lib/seo/maghreb-city-copy";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
 import { jaCityCopy } from "@/lib/seo/ja-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
@@ -204,6 +205,12 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
   // française de cette page (lib/seo/fr-city-copy). undefined partout ailleurs, et
   // l'appelant l'écarte, donc au pire il manque un paragraphe.
   const frContext = frCityCopy("longrange", lang, city);
+  // Et le paragraphe français des villes du Maghreb, même porte et même raison : langue `fr`
+  // ET Maroc, Algérie ou Tunisie. Il nomme la région, la wilaya ou le gouvernorat — l'entité
+  // par laquelle ce marché trie ses lieux — et le mot propre à cette vue. Voir
+  // lib/seo/maghreb-city-copy. Les deux portes françaises sont disjointes par construction :
+  // fr-city-copy exige un territoire français, celle-ci les exclut.
+  const maghrebContext = maghrebCityCopy("longrange", lang, city);
   const ptContext = ptCityCopy("longrange", lang, city);
   const brContext = brCityCopy("longrange", lang, city);
   const lusoContext = lusoCityCopy("longrange", lang, city);
@@ -246,6 +253,7 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
         {sunContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{sunContext}</p>}
         {deContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{deContext}</p>}
         {frContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{frContext}</p>}
+        {maghrebContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{maghrebContext}</p>}
         {ptContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{ptContext}</p>}
         {brContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{brContext}</p>}
         {lusoContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{lusoContext}</p>}

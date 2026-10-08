@@ -14,6 +14,7 @@ import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
 import { deViewTitle } from "@/lib/seo/de-city-copy";
 import { frViewTitle } from "@/lib/seo/fr-city-copy";
+import { maghrebViewTitle } from "@/lib/seo/maghreb-city-copy";
 import { nlViewTitle } from "@/lib/seo/nl-city-copy";
 import { ptViewTitle } from "@/lib/seo/pt-city-copy";
 import { brViewTitle } from "@/lib/seo/br-city-copy";
@@ -67,6 +68,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // heeft en twee pagina's van deze site dus op dezelfde zoekopdracht meededen.
   const title = deViewTitle("air", cityTitle, lang, city)
     ?? frViewTitle("air", cityTitle, lang, city)
+    // Et le Maghreb francophone, où le mot n'est ni « AQI » ni « ATMO ». Mesuré le 08.10.2026
+    // sur « qualité de l'air casablanca » (gl=ma) : le premier résultat organique s'intitule
+    // « Indice de Qualité de l'Air (IQA) à Casablanca et Pollution… » et la source officielle
+    // est « Indice de l'air | MINISTÈRE DE L'ÉQUIPEMENT ET DE L'EAU ». Les recherches
+    // associées ajoutent « pollution » (« Carte pollution Casablanca », « Casablanca pollution
+    // classement »), et « pollens » sort du titre parce que /pollen a sa propre page — deux
+    // pages du même site concouraient sur la même requête. Voir lib/seo/maghreb-city-copy.
+    ?? maghrebViewTitle("air", cityTitle, lang, city)
     ?? ptViewTitle("air", cityTitle, lang, city)
     ?? brViewTitle("air", cityTitle, lang, city)
     ?? nlViewTitle("air", cityTitle, lang, city)

@@ -46,6 +46,7 @@ import { cityDescOverride, cityProfileHeading } from "@/lib/seo/city-desc-overri
 import { usCityFaq } from "@/lib/seo/us-city-copy";
 import { capitalCityFaq } from "@/lib/seo/capital-city-copy";
 import { frCityCopy, frCityFaq } from "@/lib/seo/fr-city-copy";
+import { maghrebCityCopy, maghrebCityFaq } from "@/lib/seo/maghreb-city-copy";
 import { ptCityCopy, ptCityFaq } from "@/lib/seo/pt-city-copy";
 import { brCityCopy, brCityFaq } from "@/lib/seo/br-city-copy";
 import { lusoCityCopy, lusoCityFaq } from "@/lib/seo/lusofonia-city-copy";
@@ -764,6 +765,12 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // autre langue et tout autre pays, donc aucune autre FAQ ne change.
   // Voir lib/seo/fr-city-copy (frCityFaq).
   faqs.push(...frCityFaq(lang, city, cityLoc));
+  // Et les trois que le « Autres questions » de Google pose pour les villes du Maghreb : le type
+  // de climat (mesuré sur « climat de marrakech »), le vent nommé — chergui, sirocco — (mesuré
+  // sur « chergui maroc vent », où le bloc entier y est consacré) et la température de l'eau
+  // (mesurée sur « température de la mer agadir »). Liste vide pour toute autre langue et tout
+  // autre pays. Voir lib/seo/maghreb-city-copy (maghrebCityFaq).
+  faqs.push(...maghrebCityFaq(lang, city, cityLoc));
   // E as que o «As pessoas tambem perguntam» do Google faz para as localidades portuguesas: o
   // tipo de clima, o vento com nome proprio, e a temperatura da agua — que na costa oeste tem
   // uma causa que mais nenhum pais tem assim, o afloramento costeiro que a nortada provoca.
@@ -880,7 +887,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // unterhalb von 50.000 Einwohnern ueberhaupt indexiert wird — bisher gar keinen eigenen Satz.
   const cityProfile = variant
     ? null
-    : (cityDescOverride(city, lang, cityLoc) ?? deCityProfile(lang, city) ?? frCityCopy("weather", lang, city) ?? ptCityCopy("weather", lang, city) ?? brCityCopy("weather", lang, city) ?? lusoCityCopy("weather", lang, city) ?? nlCityProfile(lang, city) ?? itCityCopy("weather", lang, city) ?? esCityCopy("weather", lang, city) ?? jaCityCopy("weather", lang, city) ?? elCityCopy("weather", lang, city));
+    : (cityDescOverride(city, lang, cityLoc) ?? deCityProfile(lang, city) ?? frCityCopy("weather", lang, city) ?? maghrebCityCopy("weather", lang, city) ?? ptCityCopy("weather", lang, city) ?? brCityCopy("weather", lang, city) ?? lusoCityCopy("weather", lang, city) ?? nlCityProfile(lang, city) ?? itCityCopy("weather", lang, city) ?? esCityCopy("weather", lang, city) ?? jaCityCopy("weather", lang, city) ?? elCityCopy("weather", lang, city));
 
   // Up to two derived sentences about THIS city right now, at most one per family, silent where the
   // week supports nothing worth saying — which on this pool is the common case, by design.
