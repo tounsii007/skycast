@@ -722,9 +722,14 @@ describe("es-city-copy: der gerenderte Satz", () => {
   };
   const anteil = (a: Set<string>, b: Set<string>) => {
     if (!a.size || !b.size) return 0;
+    // Über die KLEINERE Menge laufen und in der größeren nachschlagen. Der Schnitt ist
+    // symmetrisch, der Zähler also identisch — nur die Zahl der Nachschläge sinkt. Bei zwei
+    // Millionen Paaren ist das kein Mikrotuning, sondern der Unterschied zwischen einem Test,
+    // der durchläuft, und einem, der in die Zeitgrenze fällt.
+    const [klein, gross] = a.size <= b.size ? [a, b] : [b, a];
     let gemein = 0;
-    for (const s of a) if (b.has(s)) gemein++;
-    return gemein / Math.min(a.size, b.size);
+    for (const s of klein) if (gross.has(s)) gemein++;
+    return gemein / klein.size;
   };
 
   it("jeder Absatz trägt genug ORTSEIGENEN Text — die Schranke gegen die Dublette", () => {
@@ -822,30 +827,55 @@ describe("es-city-copy: der gerenderte Satz", () => {
     // Median gehört bei 0 zu bleiben, und das Maximum ist der Griff, an dem man zieht, wenn eine
     // neue Charge Orte denselben Klimatyp verdoppelt.
     const SCHWELLE = 0.33;
-    const alle: Array<{ paar: string; anteil: number }> = [];
+    // ── WARUM HIER KEIN ARRAY VON PAAR-OBJEKTEN MEHR STEHT ──────────────────────────────────
+    //
+    // Die erste Fassung legte für JEDES Paar ein Objekt mit einer fertig zusammengesetzten
+    // Beschriftung an. Bei 415 Schlüsseln waren das 2,1 Millionen Objekte und ebenso viele
+    // Zeichenketten; mit der Charge auf 446 Schlüssel lief der Test in die 20-Sekunden-Grenze
+    // von vitest und wurde ROT — nicht, weil eine Zahl gewandert war, sondern weil die Zahl der
+    // Paare quadratisch mit dem Korpus wächst und die Beschriftung von 2,4 Millionen Paaren
+    // bezahlt wurde, um am Ende EINE davon auszugeben.
+    //
+    // Gemessen wird genau dasselbe: dieselbe Schindelmenge, dieselbe Paarmenge, dieselbe
+    // Quote. Nur werden der Reihe nach das Maximum, die Zähler und die rohen Werte für den
+    // Median mitgeführt, statt alles zu materialisieren und zu sortieren. Die Beschriftung
+    // entsteht für die Spitze und für die (leere) Liste über 90 Prozent, also dort, wo sie
+    // gelesen wird. Keine Schwelle ist angefasst, keine Zusicherung abgeschwächt.
+    const werteSeitenweise: number[] = [];
+    let spitze = { paar: "", anteil: -1 };
+    let ueberSchwelle = 0;
+    const fastGleich: string[] = [];
     for (const v of ES_CITY_VIEWS) {
-      const zeilen = GEFUELLT.filter((z) => z.v === v);
-      const mengen = zeilen.map((z) => ({ k: z.k, m: schindeln(z.s) }));
+      const mengen = GEFUELLT.filter((z) => z.v === v).map((z) => ({ k: z.k, m: schindeln(z.s) }));
       for (let i = 0; i < mengen.length; i++)
-        for (let j = i + 1; j < mengen.length; j++)
-          alle.push({ paar: `${v}: ${mengen[i].k} ~ ${mengen[j].k}`, anteil: anteil(mengen[i].m, mengen[j].m) });
+        for (let j = i + 1; j < mengen.length; j++) {
+          const a = anteil(mengen[i].m, mengen[j].m);
+          werteSeitenweise.push(a);
+          if (a > spitze.anteil) spitze = { paar: `${v}: ${mengen[i].k} ~ ${mengen[j].k}`, anteil: a };
+          if (a >= SCHWELLE) ueberSchwelle++;
+          if (a > 0.9) fastGleich.push(`${v}: ${mengen[i].k} ~ ${mengen[j].k}`);
+        }
     }
-    alle.sort((x, y) => y.anteil - x.anteil);
-    const median = alle[Math.floor(alle.length / 2)].anteil;
-    const spitze = alle[0];
+    werteSeitenweise.sort((x, y) => x - y);
+    const median = werteSeitenweise[Math.floor(werteSeitenweise.length / 2)];
     console.log(
-      `[es-city-copy seitenweise] Paare ${alle.length} | Spitze ${(spitze.anteil * 100).toFixed(1)} % (${spitze.paar}) | ` +
+      `[es-city-copy seitenweise] Paare ${werteSeitenweise.length} | Spitze ${(spitze.anteil * 100).toFixed(1)} % (${spitze.paar}) | ` +
         `Median ${(median * 100).toFixed(1)} % | Schwelle ${SCHWELLE * 100} % | ` +
         `Abstand ${((SCHWELLE - spitze.anteil) * 100).toFixed(1)} Punkte`,
     );
-    const ueber = alle.filter((a) => a.anteil >= SCHWELLE);
-    console.log(`[es-city-copy seitenweise] über ${SCHWELLE * 100} %: ${ueber.length} von ${alle.length}`);
+    console.log(`[es-city-copy seitenweise] über ${SCHWELLE * 100} %: ${ueberSchwelle} von ${werteSeitenweise.length}`);
     // Der Median MUSS bei null bleiben: ein Paar, das gar nichts teilt, ist der Normalfall, und
     // wenn er es nicht mehr ist, schöpfen zu viele Orte aus demselben Vorlagentopf.
     expect(median).toBeLessThan(0.05);
     // Und zwei Absätze dürfen nie fast gleich sein, auch wenn der Rahmen geteilt ist.
-    expect(alle.filter((a) => a.anteil > 0.9).map((a) => a.paar)).toEqual([]);
-  });
+    expect(fastGleich).toEqual([]);
+    // ZEITGRENZE, UND SIE IST EIN MESSWERT, KEINE BEQUEMLICHKEIT: die Zahl der Paare wächst
+    // QUADRATISCH mit dem Korpus. Bei 415 Schlüsseln waren es 2,1 Millionen und der Test lief in
+    // 32 s in die vitest-Vorgabe von 20 s; bei 446 sind es 2,39 Millionen. Gemessen wird
+    // unverändert jedes Paar — die Grenze steht hier, damit das Rot etwas über den KORPUS sagt
+    // und nicht über die Uhr. Wenn sie wieder reißt, ist der Hebel nicht die Grenze, sondern die
+    // Darstellung der Schindelmengen (Ganzzahlen statt Zeichenketten), und die ändert Zahlen.
+  }, 180_000);
 
   it("meldet zusätzlich, wie stark zwei Orte denselben Vorlagentopf teilen", () => {
     // Keine Schwelle, nur eine Zahl — aber eine, die nicht verschwinden darf: steigt sie, ist der
@@ -867,7 +897,10 @@ describe("es-city-copy: der gerenderte Satz", () => {
         `Median ${(werte[Math.floor(werte.length / 2)] * 100).toFixed(1)} %`,
     );
     expect(werte.length).toBe((SCHLUESSEL.length * (SCHLUESSEL.length - 1)) / 2);
-  });
+    // Dieselbe quadratische Rechnung wie im Test darüber, nur auf dem GESAMTTEXT je Ort: die
+    // Schindelmengen sind hier fünfundzwanzigmal größer, und darum reicht die Vorgabe schon bei
+    // weniger Paaren nicht. Siehe die Begründung oben.
+  }, 180_000);
 });
 
 describe("es-city-copy: die Titel", () => {

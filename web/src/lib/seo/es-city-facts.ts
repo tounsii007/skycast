@@ -1051,6 +1051,102 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     rasgo: "el casco se asienta justo en la divisoria, y en una mañana cerrada la capa blanca llena los dos valles de al lado y deja este borde al sol",
     matiz: "mayo y septiembre son los meses en que la loma recibe más agua, porque la tormenta que sube del llano descarga al encontrarse el primer relieve",
   },
+  "es/balaguer": {
+    prov: "Lleida", ccaa: "Cataluña", clima: "mediterraneo-continentalizado", viento: "el cerç",
+    entorno: "en el punto donde el Segre sale de las sierras y entra en el llano de la Noguera",
+    rasgo: "el río llega con el agua del Pirineo y la suelta en una comarca que apenas recibe cuatrocientos milímetros, de modo que el verde del valle no lo da el cielo",
+    matiz: "la niebla del llano sube hasta la boca de la garganta y se detiene ahí, y un día de diciembre puede estar cerrado abajo y despejado una curva más arriba",
+  },
+  "es/caldes-de-montbui": {
+    prov: "Barcelona", ccaa: "Cataluña", clima: "mediterraneo",
+    entorno: "en el llano del Vallès, al pie de la sierra de Sant Mateu",
+    rasgo: "del subsuelo sale agua a setenta y cuatro grados, la más caliente de la península, y lleva saliendo así desde que los romanos construyeron encima",
+    matiz: "esa temperatura no cambia con la estación, de modo que la diferencia con el aire es de unos cuarenta grados en enero y de la mitad en agosto",
+  },
+  "es/canet-de-mar": {
+    prov: "Barcelona", ccaa: "Cataluña", clima: "mediterraneo", mar: true,
+    entorno: "en el Maresme, a los dos lados de una riera que atraviesa el casco",
+    rasgo: "la riera hace de calle principal, y por eso una tormenta fuerte devuelve al centro el cauce que ya era antes de que hubiera casas",
+    matiz: "esas tormentas llegan en septiembre y octubre, cuando el mar está en su punto más cálido y el aire de arriba ya se ha enfriado",
+  },
+  "es/corbera-de-llobregat": {
+    prov: "Barcelona", ccaa: "Cataluña", clima: "mediterraneo",
+    entorno: "en una ladera sobre el valle del Llobregat, a unos trescientos cuarenta metros",
+    rasgo: "a media ladera se forma en las noches claras una franja templada entre el aire frío que se hunde al valle y el que se queda arriba, y el pueblo está en ella",
+    matiz: "esa franja se nota de noviembre a febrero, y en esos meses la mínima de aquí puede quedar por encima de la del fondo del valle y de la de la cumbre",
+  },
+  "es/cubelles": {
+    prov: "Barcelona", ccaa: "Cataluña", clima: "mediterraneo", mar: true,
+    entorno: "en la desembocadura del Foix, en el extremo oeste del Garraf",
+    rasgo: "la boca del río se cierra con una barra de arena casi todo el año, y detrás queda una laguna que solo rompe al mar cuando el cauce baja crecido",
+    matiz: "esa rotura llega en otoño con las primeras crecidas, y hasta entonces el agua de la laguna se calienta y se vuelve salobre",
+  },
+  "es/cunit": {
+    prov: "Tarragona", ccaa: "Cataluña", clima: "mediterraneo", mar: true,
+    entorno: "en una costa recta del Baix Penedès, sin un relieve que la interrumpa",
+    rasgo: "entre la playa y la autopista no hay ni un kilómetro de anchura, y el aire del mar cruza el término entero sin encontrar nada que lo pare",
+    matiz: "el pueblo se llenó de segundas residencias que hoy se habitan todo el año, y el consumo de agua que antes era de julio ya no baja en enero",
+  },
+  "es/malgrat-de-mar": {
+    prov: "Barcelona", ccaa: "Cataluña", clima: "mediterraneo", mar: true,
+    entorno: "en el delta de la Tordera, en el extremo norte del Maresme",
+    rasgo: "el acuífero del delta abastece a media comarca, y cuando se bombea más de lo que el río repone el mar entra por debajo y lo saliniza",
+    matiz: "el río solo recarga de verdad entre noviembre y marzo, y un invierno sin crecidas se nota en los pozos del verano siguiente",
+  },
+  "es/mollerussa": {
+    prov: "Lleida", ccaa: "Cataluña", clima: "mediterraneo-continentalizado", viento: "el cerç",
+    entorno: "en el centro del Pla d'Urgell, entre acequias y campos de regadío",
+    rasgo: "el riego continuo subió el nivel del agua bajo el llano hasta encharcarlo, y hubo que abrir desagües para sacar la que el canal traía de más",
+    matiz: "el llano se riega de marzo a octubre, y en esos meses la humedad del aire sube por encima de la que le correspondería a una comarca tan seca",
+  },
+  "es/montornes-del-valles": {
+    prov: "Barcelona", ccaa: "Cataluña", clima: "mediterraneo",
+    entorno: "a los dos lados del Besòs, en el estrechamiento del corredor del Vallès",
+    rasgo: "el río que lo cruza lleva hoy sobre todo agua depurada, y por eso no se queda seco en agosto como haría un cauce mediterráneo de su tamaño",
+    matiz: "su caudal de verano apenas se mueve de un mes a otro, mientras una tormenta de septiembre lo multiplica en una tarde y vuelve a bajar en dos días",
+  },
+  "es/palamos": {
+    prov: "Girona", ccaa: "Cataluña", clima: "mediterraneo", mar: true,
+    entorno: "al abrigo de una punta, sobre una de las bahías del Baix Empordà",
+    rasgo: "a pocas millas de la bocana el fondo se hunde en un cañón submarino de cientos de metros, y de allí sube la gamba que da nombre al puerto",
+    matiz: "la veda cierra ese cañón un mes cada invierno, y el resto del año la gamba se pesca donde el agua está a trece grados los doce meses",
+  },
+  "es/sant-carles-de-la-rapita": {
+    prov: "Tarragona", ccaa: "Cataluña", clima: "mediterraneo", mar: true,
+    entorno: "a la orilla de una bahía cerrada por la flecha sur del delta",
+    rasgo: "una lengua de arena de varios kilómetros cierra la bahía y le deja una sola bocana, de modo que el agua de dentro apenas se renueva y el oleaje no entra",
+    matiz: "en esa agua templada crían el mejillón y la ostra, y lo que marca su calendario es la temperatura del fondo y no la del aire",
+  },
+  "es/sant-celoni": {
+    prov: "Barcelona", ccaa: "Cataluña", clima: "mediterraneo",
+    entorno: "en el corredor entre el Montseny y el Montnegre, sobre la Tordera",
+    rasgo: "el macizo de enfrente guarda en su cara norte el hayedo más meridional de Europa, y lo sostiene la niebla que se engancha a esa ladera",
+    matiz: "el corredor recoge el aire frío que baja de los dos macizos a la vez, y en una madrugada de enero el fondo marca varios grados menos que las laderas",
+  },
+  "es/tarrega": {
+    prov: "Lleida", ccaa: "Cataluña", clima: "mediterraneo-continentalizado", viento: "el cerç",
+    entorno: "en el llano del Urgell, a unos trescientos setenta metros",
+    rasgo: "el llano fue secano hasta que un canal de mediados del siglo XIX le trajo el agua del Segre, y ese reparto cambió el paisaje más que ningún cambio del cielo",
+    matiz: "el canal abre en marzo y cierra en octubre, de modo que medio año el llano se riega y el otro medio vuelve a depender de la lluvia",
+  },
+  "es/tordera": {
+    prov: "Barcelona", ccaa: "Cataluña", clima: "mediterraneo",
+    entorno: "en el curso bajo del río, al pie de la vertiente sur del Montnegre",
+    rasgo: "el macizo de detrás tiene suelo ácido y sostiene castaño y alcornoque donde la costa de al lado solo da pino, y eso cambia cuánta agua retiene la ladera",
+    matiz: "la castaña se recoge en octubre y noviembre y pide un verano que no seque la ladera del todo, que es justo lo que la niebla del macizo le evita",
+  },
+  "es/torredembarra": {
+    prov: "Tarragona", ccaa: "Cataluña", clima: "mediterraneo", mar: true,
+    entorno: "en la costa del Tarragonès, detrás de un cordón de dunas bajas",
+    rasgo: "tras la arena quedan balsas de agua salobre que el mar llena en los temporales y el sol evapora en verano, y cada ciclo les cambia la salinidad",
+    matiz: "los temporales que las llenan son de otoño y de invierno, y entre junio y septiembre quedan reducidas a una costra de sal",
+  },
+  "es/vallirana": {
+    prov: "Barcelona", ccaa: "Cataluña", clima: "mediterraneo",
+    entorno: "en un valle estrecho del macizo del Ordal, a unos doscientos metros",
+    rasgo: "el macizo de alrededor es caliza pura y no tiene un arroyo en superficie: el agua se filtra y sale a kilómetros de aquí, en un manantial que brota bajo el mar",
+    matiz: "en el término no corre un cauce, de modo que una tormenta de septiembre se nota en la carretera y no en el río, porque río no hay",
+  },
   // ── `rosas` DESCRIBÍA EL EMPORDÀ Y LA PÁGINA SERVÍA MADRID ────────────────────────────────
   //
   // Esta ficha nació con la clave `es/rosas` y su contenido es correcto para la villa del golfo
@@ -1561,6 +1657,60 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     entorno: "en la orilla oeste de la Albufera, al final de la acequia que la une al casco",
     rasgo: "el nivel del lago no lo decide la lluvia sino las compuertas de la costa, que se abren y se cierran según lo que el arrozal pida en cada momento",
     matiz: "de noviembre a enero se inunda a propósito el arrozal entero y el agua llega hasta el borde del pueblo, y esa lámina de invierno cambia la niebla de la comarca",
+  },
+  "es/albal": {
+    prov: "Valencia", ccaa: "Comunitat Valenciana", clima: "mediterraneo",
+    entorno: "en el borde donde la huerta de riego cede al arrozal de la Albufera",
+    rasgo: "en el término se tocan dos formas de regar: la huerta que bebe por turnos contados y el arrozal que vive inundado medio año seguido",
+    matiz: "ese medio año de lámina empieza en abril y acaba en septiembre, y mientras dura la madrugada de la parte baja llega más húmeda que la de la alta",
+  },
+  "es/benetusser": {
+    prov: "Valencia", ccaa: "Comunitat Valenciana", clima: "mediterraneo",
+    entorno: "en la huerta sur, pegada al límite del casco de la capital",
+    rasgo: "el término no llega al kilómetro cuadrado y está construido entero, de modo que lo que se mide aquí es el calor de la ciudad y no el de la huerta que lo rodea",
+    matiz: "en las noches de agosto la diferencia con el campo de al lado llega a varios grados, y es mayor a las tres de la madrugada que a mediodía",
+  },
+  "es/callosa-de-segura": {
+    prov: "Alicante", ccaa: "Comunitat Valenciana", clima: "semiarido",
+    entorno: "al pie de una sierra aislada que se levanta sobre el llano de la Vega Baja",
+    rasgo: "esa sierra es un bloque de caliza de más de quinientos metros plantado en una vega que no levanta veinte, y su sombra cruza el pueblo entero al caer la tarde",
+    matiz: "el cáñamo se enriaba en el agua de la acequia y se secaba al sol de agosto, y de ahí salió la industria de la cuerda que todavía da nombre a la comarca",
+  },
+  "es/carlet": {
+    prov: "Valencia", ccaa: "Comunitat Valenciana", clima: "mediterraneo",
+    entorno: "en la Ribera Alta, a la orilla de un Magro que llega ya del interior seco",
+    rasgo: "el río que lo cruza nace en el interior seco y es el más irregular de su cuenca: puede pasar un año en un hilo y llenar el cauce en una sola tarde",
+    matiz: "el caqui ha sustituido al naranjo en buena parte del término y se recoge de octubre a diciembre, al final de un ciclo que pide el verano largo de esta ribera",
+  },
+  "es/chiva": {
+    prov: "Valencia", ccaa: "Comunitat Valenciana", clima: "mediterraneo",
+    entorno: "en la hoya de Buñol, donde nace la rambla que baja hasta la huerta",
+    rasgo: "aquí arranca el barranco que treinta kilómetros más abajo atraviesa la huerta, de modo que lo que cae sobre estas laderas se lo encuentra otra comarca",
+    matiz: "las tormentas que lo llenan son de septiembre y octubre y descargan sobre la sierra en pocas horas, cuando en la costa todavía no ha caído nada",
+  },
+  "es/guardamar-del-segura": {
+    prov: "Alicante", ccaa: "Comunitat Valenciana", clima: "semiarido", mar: true,
+    entorno: "en la desembocadura del Segura, detrás de un cordón de dunas",
+    rasgo: "las dunas estuvieron a punto de enterrar el pueblo y se fijaron hace un siglo plantando un pinar de cientos de hectáreas, que es lo que hoy frena el viento del mar",
+    matiz: "el viento de oriente es el que movía esa arena y sigue soplando igual, sobre todo entre marzo y mayo, solo que ahora encuentra el pinar delante",
+  },
+  "es/massamagrell": {
+    prov: "Valencia", ccaa: "Comunitat Valenciana", clima: "mediterraneo",
+    entorno: "en la huerta norte, entre la capital y el marjal del litoral",
+    rasgo: "el agua del subsuelo está aquí tan cerca de la superficie que las acequias sirven para sacarla y no para traerla hasta el campo",
+    matiz: "la humedad de ese subsuelo sostiene las noches de agosto por encima de los veintidós grados y en invierno evita que la helada llegue a cuajar en el suelo",
+  },
+  "es/rojales": {
+    prov: "Alicante", ccaa: "Comunitat Valenciana", clima: "semiarido",
+    entorno: "en el tramo final del Segura, aguas abajo del último azud",
+    rasgo: "aquí el río reparte por última vez su agua en acequias, y lo que sigue hacia el mar es tan poco que la desembocadura vive más de la marea que del caudal",
+    matiz: "el calendario del riego manda sobre el río de abril a septiembre, y en esos meses el cauce de abajo lleva menos agua que en pleno invierno",
+  },
+  "es/tavernes-de-la-valldigna": {
+    prov: "Valencia", ccaa: "Comunitat Valenciana", clima: "mediterraneo", mar: true,
+    entorno: "en el fondo de la Valldigna, entre el Mondúver y una playa abierta",
+    rasgo: "el valle está cerrado por sierras en tres lados y abierto al mar en el cuarto, de modo que la brisa entra por una sola puerta y no encuentra salida",
+    matiz: "octubre deja aquí más agua que ningún otro mes, porque el relieve del fondo levanta un aire que llega del mar ya templado por todo el verano",
   },
 
   // ── Andalucía ────────────────────────────────────────────────────────────────────────────
@@ -2111,6 +2261,120 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     rasgo: "el llano está abierto de par en par al levante y cerrado por sierras al norte y al oeste, así que el aire del mar entra sin trabas y el del interior no llega",
     matiz: "el año no alcanza los trescientos litros y los reparte en muy pocos días, casi todos de otoño, cuando el mar está más caliente que el aire que tiene encima",
   },
+  "es/albolote": {
+    prov: "Granada", ccaa: "Andalucía", clima: "mediterraneo-continentalizado",
+    entorno: "en el borde norte de la vega, junto al embalse del Cubillas",
+    rasgo: "el embalse de al lado es el más antiguo de la cuenca, y su lámina de agua templa unas noches que por altura serían más frías",
+    matiz: "ese embalse se llena con el agua de la sierra entre marzo y mayo y se gasta en el riego del verano, de modo que su nivel más bajo es el de septiembre",
+  },
+  "es/baena": {
+    prov: "Córdoba", ccaa: "Andalucía", clima: "mediterraneo-continentalizado",
+    entorno: "en la campiña alta del sureste cordobés, sobre el valle del Guadajoz",
+    rasgo: "el olivar cubre el término de un extremo al otro, y esa cubierta permanente sostiene el suelo justo donde el cereal lo deja desnudo al final del verano",
+    matiz: "aquí la aceituna se coge temprana, en octubre y todavía verde, porque el aceite gana en amargo lo que pierde en cantidad",
+  },
+  "es/baeza": {
+    prov: "Jaén", ccaa: "Andalucía", clima: "mediterraneo-continentalizado",
+    entorno: "sobre el escalón de la Loma, con Sierra Mágina enfrente",
+    rasgo: "el escalón cae hacia el Guadalquivir y deja la ciudad a casi ochocientos metros, lo bastante alto para que el invierno se parezca más a la sierra que al valle",
+    matiz: "el olivo de esta altura abre la flor dos semanas más tarde que el del fondo del valle, y eso lo salva de alguna helada tardía que allí sí alcanza",
+  },
+  "es/bailen": {
+    prov: "Jaén", ccaa: "Andalucía", clima: "mediterraneo-continentalizado",
+    entorno: "en el llano al norte del Guadalquivir, al pie de Sierra Morena",
+    rasgo: "el subsuelo es arcilla roja y de ella vive media comarca, cocida en hornos que llevan siglos encendidos al borde del llano",
+    matiz: "la pieza se secaba al aire antes de cocerse, y por eso el trabajo seguía el calendario: de mayo a septiembre, cuando la lluvia no interrumpe el secado",
+  },
+  "es/cabra": {
+    prov: "Córdoba", ccaa: "Andalucía", clima: "mediterraneo-continentalizado",
+    entorno: "al pie de la sierra que marca el centro geográfico de Andalucía",
+    rasgo: "la sierra de detrás es caliza agujereada, y a sus pies queda una llanura cerrada que se encharca en invierno porque el agua no tiene por dónde salir",
+    matiz: "entre enero y marzo la cumbre amanece blanca algunos años, y desde la campiña de abajo se ve sin que allí haya llegado a helar",
+  },
+  "es/castilleja-de-la-cuesta": {
+    prov: "Sevilla", ccaa: "Andalucía", clima: "mediterraneo",
+    entorno: "en la cornisa del Aljarafe, al oeste mismo de la capital hispalense",
+    rasgo: "apenas tiene dos kilómetros cuadrados y están construidos de punta a punta, de modo que no le queda un campo que le rebaje la noche de agosto",
+    matiz: "la cornisa se asoma a la vega por el este y recibe el primer sol del día sin obstáculo, y en julio eso adelanta el calor de la mañana una hora larga",
+  },
+  "es/churriana-de-la-vega": {
+    prov: "Granada", ccaa: "Andalucía", clima: "mediterraneo-continentalizado",
+    entorno: "en el corazón regado de la vega, al sur de la capital granadina",
+    rasgo: "la acequia reparte el agua por turnos desde época andalusí, y el campo regado mantiene una humedad que el secano de la loma de al lado no tiene",
+    matiz: "los secaderos de tabaco que aún se ven en el campo se levantaron para que el aire seco del verano hiciera el trabajo, y quedaron vacíos cuando el cultivo se fue",
+  },
+  "es/espartinas": {
+    prov: "Sevilla", ccaa: "Andalucía", clima: "mediterraneo",
+    entorno: "en la meseta del Aljarafe, en la vertiente que cae hacia el Guadiamar",
+    rasgo: "la escorrentía de este lado no va al Guadalquivir sino al Guadiamar, y acaba en la marisma de Doñana en lugar de en el puerto de la capital",
+    matiz: "el acuífero de la meseta se recarga solo con la lluvia de noviembre a febrero, y los pozos del verano miden lo que dio aquel invierno",
+  },
+  "es/guadix": {
+    prov: "Granada", ccaa: "Andalucía", clima: "mediterraneo-continentalizado",
+    entorno: "en una hoya alta entre Sierra Nevada y la sierra de Baza, a casi mil metros",
+    rasgo: "el barrio de cuevas excavado en la marga es el mayor de Europa, y dentro el termómetro se queda cerca de los dieciocho grados en enero y en agosto",
+    matiz: "las tormentas de agosto son pocas y violentas, y cada una se lleva parte de la marga de los alrededores porque no hay hierba que la sujete",
+  },
+  "es/huercal-de-almeria": {
+    prov: "Almería", ccaa: "Andalucía", clima: "semiarido",
+    entorno: "en el tramo bajo del valle del Andarax, al norte de la capital almeriense",
+    rasgo: "el río corre por debajo del cauce y no por encima, de modo que la rambla está seca mientras el agua baja a unos metros bajo la grava",
+    matiz: "la parra de Ohanes se cultivó en este valle hasta hace pocas décadas y se vendimiaba en octubre, más tarde que ninguna otra uva del país",
+  },
+  "es/lora-del-rio": {
+    prov: "Sevilla", ccaa: "Andalucía", clima: "mediterraneo",
+    entorno: "a orillas del Guadalquivir, donde Sierra Morena baja hasta la vega",
+    rasgo: "el término tiene la vega del río abajo y la dehesa de la sierra arriba, y entre los dos hay doscientos metros que en una noche de invierno valen varios grados",
+    matiz: "el cítrico de la vega abre la flor a finales de marzo y se recoge en invierno, de modo que en el árbol coinciden la flor y el fruto del año anterior",
+  },
+  "es/manilva": {
+    prov: "Málaga", ccaa: "Andalucía", clima: "mediterraneo", mar: true, viento: "el poniente",
+    entorno: "en el extremo occidental de la costa malagueña, frente al Estrecho",
+    rasgo: "es la esquina de la provincia más cercana al Atlántico, y el viento que entra por el Estrecho llega aquí antes y más húmedo que al resto de la costa",
+    matiz: "el agua de esta orilla queda un grado o dos por debajo de la del levante porque la corriente trae mar atlántico, y la diferencia se nota sobre todo en agosto",
+  },
+  "es/marchena": {
+    prov: "Sevilla", ccaa: "Andalucía", clima: "mediterraneo",
+    entorno: "en la campiña sevillana, sobre una loma entre el Corbones y el Guadaíra",
+    rasgo: "la loma se levanta poco sobre una campiña sin un árbol, y lo que decide aquí la tarde es la nube que entra del suroeste y no el relieve",
+    matiz: "el girasol se siembra en febrero y se trilla en agosto sin una gota de riego, de modo que la cosecha entera cuelga de lo que llueva en abril",
+  },
+  "es/ogijares": {
+    prov: "Granada", ccaa: "Andalucía", clima: "mediterraneo-continentalizado",
+    entorno: "al pie de la ladera que sube hacia Sierra Nevada, sobre un abanico de arrastres",
+    rasgo: "el casco se asienta sobre lo que el barranco de arriba ha ido dejando, y una tormenta en la sierra se nota aquí aunque en la calle no haya caído una gota",
+    matiz: "esas tormentas de sierra son de agosto y de septiembre, y el resto del año el barranco que las trae baja completamente seco",
+  },
+  "es/osuna": {
+    prov: "Sevilla", ccaa: "Andalucía", clima: "mediterraneo",
+    entorno: "en la campiña alta sevillana, a unos trescientos metros",
+    rasgo: "la campiña se levanta aquí en lomas sin salida al mar, y en sus hondonadas quedan lagunas salinas que no desaguan a ningún río",
+    matiz: "esas lagunas se llenan con la lluvia de invierno y desaparecen en julio, y con ellas se van los flamencos que vienen a criar",
+  },
+  "es/pozoblanco": {
+    prov: "Córdoba", ccaa: "Andalucía", clima: "mediterraneo-continentalizado",
+    entorno: "en el valle de Los Pedroches, sobre un llano de granito a más de seiscientos metros",
+    rasgo: "ese llano está cubierto por la mayor dehesa de encinas de la península, y el arbolado abierto templa el suelo sin llegar a cerrar el cielo",
+    matiz: "la montanera va de octubre a marzo, cuando la encina echa la bellota, y una sequía de verano se paga en el peso del cerdo del invierno siguiente",
+  },
+  "es/punta-umbria": {
+    prov: "Huelva", ccaa: "Andalucía", clima: "mediterraneo", mar: true,
+    entorno: "en la flecha de arena que cierra la ría del Odiel por el oeste",
+    rasgo: "el dique del puerto de al lado cortó el paso de la arena hace décadas, y desde entonces la playa de este lado se repone a mano y no por sí sola",
+    matiz: "la coquina se marisca en la orilla todo el año, y lo que cierra la temporada no es el calendario sino la toxina que llega con el agua caliente del verano",
+  },
+  "es/tarifa": {
+    prov: "Cádiz", ccaa: "Andalucía", clima: "mediterraneo", mar: true, viento: "el levante",
+    entorno: "en el punto más al sur del continente, sobre el propio Estrecho",
+    rasgo: "aquí se juntan dos mares y el viento solo tiene dos direcciones posibles, de modo que el parte local se reduce a cuál de los dos nombres sopla hoy",
+    matiz: "el seco de oriente domina el verano y el húmedo de poniente el invierno, y el paso de uno a otro trae la niebla que cubre el canal en primavera",
+  },
+  "es/ubrique": {
+    prov: "Cádiz", ccaa: "Andalucía", clima: "mediterraneo",
+    entorno: "en un valle cerrado de la sierra de Grazalema, a unos trescientos metros",
+    rasgo: "la sierra de encima recoge más lluvia que cualquier otro punto de España, porque es el primer relieve que encuentra el aire húmedo del Atlántico",
+    matiz: "la temporada húmeda va del otoño a la primavera y en la cumbre deja más de mil milímetros, mientras el verano se seca igual que en el resto del sur",
+  },
 
   // ── Región de Murcia ─────────────────────────────────────────────────────────────────────
   "es/murcia": {
@@ -2214,6 +2478,24 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     entorno: "en el valle de Ricote, donde el Segura corta entre sierras",
     rasgo: "el río riega el valle en bancales estrechos, y la palmera que acompaña esos bancales marca el límite norte de ese paisaje en la península",
     matiz: "del subsuelo brota agua a más de cincuenta grados los doce meses del año, y en las mañanas frías el vapor se ve desde lejos",
+  },
+  "es/fuente-alamo-de-murcia": {
+    prov: "Murcia", ccaa: "Región de Murcia", clima: "semiarido",
+    entorno: "en el Campo de Cartagena, entre la sierra de Carrascoy y el mar",
+    rasgo: "el campo es un plano inclinado entre la sierra y el mar y no tiene un cauce permanente, de modo que el agua del riego llega por canal desde otra cuenca",
+    matiz: "el canal abre la campaña en marzo, y lo que decide la cosecha del año es el agua embalsada a seiscientos kilómetros de aquí y no la nube de la semana",
+  },
+  "es/mula": {
+    prov: "Murcia", ccaa: "Región de Murcia", clima: "semiarido",
+    entorno: "en un valle abierto al altiplano, al norte de Sierra Espuña",
+    rasgo: "la sierra le tapa el sur y la meseta le abre el norte, de modo que le llegan el frío de la una y la sequedad de la otra sin nada que los amortigüe",
+    matiz: "el riego de la vega va por turnos medidos en horas de agua desde época andalusí, y en un año seco el turno se alarga en vez de repartir menos",
+  },
+  "es/santomera": {
+    prov: "Murcia", ccaa: "Región de Murcia", clima: "semiarido",
+    entorno: "en el borde noreste de la huerta, junto a una rambla de agua salada",
+    rasgo: "la rambla que lo cruza lleva agua salobre que viene de los yesos de arriba, y el embalse que la cierra no se hizo para regar sino para frenar sus avenidas",
+    matiz: "esas avenidas son de septiembre y de octubre y pueden bajar cargadas en una tarde, mientras el resto del año la rambla es una lámina quieta y salada",
   },
 
   // ── Aragón ───────────────────────────────────────────────────────────────────────────────
@@ -2396,6 +2678,54 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     rasgo: "dos valles se juntan en el casco y el aire baja de noche por los dos, de modo que una madrugada de calma le trae el frío de dos cabeceras a la vez",
     matiz: "la alubia negra se siembra en mayo y se recoge en septiembre, y lo que pide es precisamente un verano fresco y sin sequía como el de este valle",
   },
+  "es/amorebieta": {
+    prov: "Bizkaia", ccaa: "País Vasco", clima: "oceanico",
+    entorno: "en el cruce de valles del interior vizcaíno, a unos setenta metros",
+    rasgo: "tres valles se juntan en el término y por cada uno entra aire distinto, de modo que la nube baja puede llegar por una dirección y marcharse por otra",
+    matiz: "el sirimiri, esa llovizna que no empapa pero no para, cae aquí sobre todo entre noviembre y marzo y rara vez deja dos milímetros en el pluviómetro",
+  },
+  "es/azpeitia": {
+    prov: "Gipuzkoa", ccaa: "País Vasco", clima: "oceanico",
+    entorno: "en el valle del Urola, justo al pie del macizo de Izarraitz",
+    rasgo: "el macizo de caliza le tapa el mar por el norte, y a su abrigo el verano del valle aprieta más que en la costa a veinte kilómetros",
+    matiz: "la lluvia no falta en ningún mes pero el máximo es de noviembre, y de esa agua vive el acuífero de la caliza que surte los manantiales del valle",
+  },
+  "es/bermeo": {
+    prov: "Bizkaia", ccaa: "País Vasco", clima: "oceanico", mar: true, viento: "la galerna",
+    entorno: "al pie del cabo Matxitxako, en la costa abierta de Bizkaia",
+    rasgo: "el cabo de al lado es el punto más al norte de la provincia y lo primero que encuentra el viento del Cantábrico, que allí sopla sin nada delante",
+    matiz: "la costera del bonito va de junio a septiembre y la de la anchoa de marzo a junio, de modo que el puerto tiene dos temporadas y ninguna es la del buen tiempo",
+  },
+  "es/ermua": {
+    prov: "Bizkaia", ccaa: "País Vasco", clima: "oceanico",
+    entorno: "en el estrecho valle del Ego, pegada al límite con Gipuzkoa",
+    rasgo: "el caserío sigue sin interrupción hasta el pueblo vecino de la otra provincia, y entre los dos llenan un fondo de valle que no da para más",
+    matiz: "las laderas de los dos lados dejan el fondo en sombra buena parte del invierno, y la nieve que cuaja arriba aquí abajo se deshace el mismo día",
+  },
+  "es/gernika-lumo": {
+    prov: "Bizkaia", ccaa: "País Vasco", clima: "oceanico",
+    entorno: "en la cabecera del estuario del Oka, al fondo de la reserva de Urdaibai",
+    rasgo: "la marea sube el estuario hasta el propio casco, de modo que el agua que pasa bajo el puente es salada dos veces al día y dulce las otras dos",
+    matiz: "la marisma de abajo es escala de paso, y los bandos se concentran en septiembre y en marzo, cuando el viento del norte empuja la migración",
+  },
+  "es/hondarribia": {
+    prov: "Gipuzkoa", ccaa: "País Vasco", clima: "oceanico", mar: true, viento: "la galerna",
+    entorno: "en la desembocadura del Bidasoa, al pie del monte Jaizkibel",
+    rasgo: "el Jaizkibel se levanta justo detrás y le corta el sur, y la bahía de delante queda tan cerrada que el oleaje entra ya roto",
+    matiz: "esa bahía es una de las pocas zonas húmedas que quedan en la costa, y su lámina se llena y se vacía con la marea sin estación seca en todo el año",
+  },
+  "es/mungia": {
+    prov: "Bizkaia", ccaa: "País Vasco", clima: "oceanico",
+    entorno: "en la llanada del Butrón, la única llanura de cierto tamaño de Bizkaia",
+    rasgo: "en una provincia de valles estrechos esta es la única llanura ancha, y por eso aquí el aire frío se extiende en lugar de escurrirse ladera abajo",
+    matiz: "la helada de la llanada empieza en noviembre y se repite hasta marzo, cuando la costa a diez kilómetros no baja de los cinco grados",
+  },
+  "es/sopela": {
+    prov: "Bizkaia", ccaa: "País Vasco", clima: "oceanico", mar: true, viento: "la galerna",
+    entorno: "sobre los acantilados de flysch al noroeste de la ría del Nervión",
+    rasgo: "el acantilado es una pila de capas de roca inclinadas, y cada una de ellas es un tramo de sedimento que el mar va descubriendo por abajo",
+    matiz: "la mar de fondo del noroeste llega más fuerte de octubre a marzo y es la que arranca esas capas, mientras en verano la misma playa queda plana",
+  },
 
   // ── Asturias · Cantabria ─────────────────────────────────────────────────────────────────
   "es/gijon": {
@@ -2563,6 +2893,60 @@ const FICHAS: Readonly<Record<string, EsMunicipioFichas>> = {
     entorno: "en el fondo de la ría de Vigo, sobre la ensenada de San Simón",
     rasgo: "la ensenada es somera y casi cerrada, y su agua se calienta en verano bastante más que la del centro de la ría",
     matiz: "el fondo de la ría recoge la niebla de madrugada cuando el aire que baja de tierra se encuentra con esa agua templada",
+  },
+  "es/boiro": {
+    prov: "A Coruña", ccaa: "Galicia", clima: "oceanico", mar: true,
+    entorno: "en la orilla norte de la ría de Arousa, bajo la sierra del Barbanza",
+    rasgo: "la sierra de detrás sube a seiscientos metros en pocos kilómetros, y la ladera recoge bastante más agua que la orilla donde está el pueblo",
+    matiz: "el marisqueo a pie se organiza por la marea y no por el reloj, de modo que la jornada se adelanta cada día unos cincuenta minutos",
+  },
+  "es/gondomar": {
+    prov: "Pontevedra", ccaa: "Galicia", clima: "oceanico",
+    entorno: "en el fondo del Val Miñor, al pie de la sierra del Galiñeiro",
+    rasgo: "el valle está cerrado por la sierra y abierto al mar solo por un extremo, y el aire frío que baja de noche se acumula justo donde está el pueblo",
+    matiz: "aquí hiela varias noches cada invierno, mientras la playa que tiene a ocho kilómetros no llega a conocer la escarcha",
+  },
+  "es/monforte-de-lemos": {
+    prov: "Lugo", ccaa: "Galicia", clima: "oceanico",
+    entorno: "en la hoya de Lemos, a las puertas de los cañones del Sil",
+    rasgo: "la hoya queda cerrada por sierras y a trescientos metros, y eso le da un verano más caluroso que cualquier punto de la costa gallega",
+    matiz: "la viña de los cañones de al lado se planta en bancales de pendiente imposible, porque esa inclinación es la que le da el sol que aquí no se regala",
+  },
+  "es/nigran": {
+    prov: "Pontevedra", ccaa: "Galicia", clima: "oceanico", mar: true,
+    entorno: "en el Val Miñor, entre el monte Ferro y una playa abierta al Atlántico",
+    rasgo: "el monte parte la costa en dos ensenadas que miran a puntos distintos, de modo que un mismo día la una está en calma y la otra revuelta",
+    matiz: "la camelia florece aquí entre diciembre y marzo, en pleno invierno, porque en esta orilla la helada es tan rara que no llega a pararla",
+  },
+  "es/sada": {
+    prov: "A Coruña", ccaa: "Galicia", clima: "oceanico", mar: true,
+    entorno: "en la orilla sur de la ría de Betanzos, al este de la capital coruñesa",
+    rasgo: "la orilla tiene el mar delante y el abrigo de la ría a la vez, de modo que ve el agua sin recibir su oleaje",
+    matiz: "el mes más cálido no llega a los veinticuatro grados de máxima media, y fue esa suavidad la que llenó la orilla de casas de veraneo hace un siglo",
+  },
+  "es/sanxenxo": {
+    prov: "Pontevedra", ccaa: "Galicia", clima: "oceanico", mar: true,
+    entorno: "en la punta del Salnés, con la costa mirando al mediodía",
+    rasgo: "esta orilla mira al sur y no al oeste como el resto de la costa gallega, y eso le da unas horas de sol que sus vecinas no tienen",
+    matiz: "el padrón de verano multiplica por varias veces el de invierno, y con él se multiplica el consumo de agua en los meses en que menos llueve",
+  },
+  "es/teo": {
+    prov: "A Coruña", ccaa: "Galicia", clima: "oceanico",
+    entorno: "en la vertiente que baja de Santiago hacia el valle del Ulla",
+    rasgo: "el término cae desde los trescientos metros hasta el río, y los frentes que descargan sobre la ciudad de arriba llegan aquí ya aligerados",
+    matiz: "el camino de Santiago cruza el término y su mes de más tránsito es agosto, el único en el que la lluvia concede una tregua de semanas",
+  },
+  "es/tui": {
+    prov: "Pontevedra", ccaa: "Galicia", clima: "oceanico",
+    entorno: "sobre un cerro en la orilla del Miño, frente a Portugal",
+    rasgo: "el casco se levanta en un cerro sobre el río, y en las mañanas de invierno la niebla llena el valle y deja la catedral asomando por encima",
+    matiz: "la lamprea se pesca en el río de febrero a abril, cuando sube a desovar, y la captura depende del caudal mucho más que de la temperatura",
+  },
+  "es/viveiro": {
+    prov: "Lugo", ccaa: "Galicia", clima: "oceanico", mar: true,
+    entorno: "al fondo de la ría del Landro, en la costa norte de Lugo",
+    rasgo: "la ría se abre al norte y recibe de lleno la mar del Cantábrico, mientras el valle de detrás guarda el aire húmedo que entra con ella",
+    matiz: "en ese valle crece el eucalipto más alto de Europa, y lo sostiene un suelo que no llega a secarse en ningún mes del año",
   },
   // ── LA MISMA CLASE QUE `rosas`: EL SLUG `ribeira` NO ES LA VILLA DEL BARBANZA ─────────────
   //
