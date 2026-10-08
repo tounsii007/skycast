@@ -296,11 +296,28 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // auch die Uebersicht liest — Startseite und Ortsseite duerfen nicht wie zwei Apps
   // aussehen (§43).
   const heroTheme = weatherTheme({ code: c.weatherCode, kind: weatherInfo(c.weatherCode).kind, isDay: c.isDay, temperature: c.temperature });
-  // Das Ortsfoto. Dieser Aufruf geht NIE ans Netz: er liest die eigene Ablage und antwortet
-  // sofort — mit dem gespeicherten Bild oder mit "Wetterverlauf". Ist ueber den Ort noch
-  // nichts bekannt, stoesst er die Suche im Hintergrund an und antwortet trotzdem sofort.
-  // Diese Seite ist ISR-gerendert; ein blockierender Anbieteraufruf laege hier vor dem
-  // ersten Byte (§8/§36).
+  // Das Ortsfoto. Dieser Aufruf geht NIE an einen BILDANBIETER: er liest die eigene Ablage und
+  // antwortet sofort — mit dem gespeicherten Bild oder mit "Wetterverlauf". Ist ueber den Ort noch
+  // nichts bekannt, stoesst er die Suche im Hintergrund an (`void scheduleLookup`) und antwortet
+  // trotzdem sofort. Diese Seite ist ISR-gerendert; ein blockierender Anbieteraufruf laege hier vor
+  // dem ersten Byte (§8/§36).
+  //
+  // ER GEHT ABER SEHR WOHL ANS NETZ, und hier stand bis zum 08.10.2026 "NIE ans Netz" — das ist
+  // falsch und hat mich bei der Suche nach der kritischen Kette eine Weile fehlgeleitet.
+  // `getHeroImage` (lib/images/store.ts) ist dreistufig: L1 im Prozess (sofort), L2 **Redis**
+  // (ein Rundlauf), L3 der **api** (`/api/v1/hero-images/...`) beim Redis-Fehltreffer. Der
+  // Kommentar dort sagt zu L3 "Im Normalbetrieb wird dieser Zweig nie erreicht" — und genau diese
+  // Annahme gilt hier nicht mehr: `deploy/frontend-recycle.sh` tauscht unter Last alle ~14 Minuten
+  // eine Replica (Druckausloeser bei 1.400 MiB RSS, gemessen 11 Recycles in einer Stunde am
+  // 08.10.), und nach jedem Tausch ist L1 fuer JEDEN Ort leer. "Nach einem Neustart" IST damit der
+  // Normalbetrieb. Im api-Protokoll derselben Nacht standen `/api/v1/hero-images/...`-Abrufe unter
+  // den `CannotGetJdbcConnectionException`-Fehlern — der Aufruf traegt also zu der Pool-Last bei,
+  // unter der er selbst leidet.
+  //
+  // Er bleibt an dieser Stelle und wird NICHT nach oben zu `fcP`/`airP` gezogen, obwohl das eine
+  // Stufe spart: oberhalb liegt die Ausstiegsstelle fuer den fehlenden Wetterbericht, und dort
+  // wuerde er zusaetzlich laufen — samt `scheduleLookup`, also einer Anbietersuche fuer Seiten,
+  // die gar kein Foto zeigen. Das ist eine Verhaltensaenderung, keine Beschleunigung.
   const heroImage = await resolveLocationHero({
     placeKey: `${city.countryCode.toLowerCase()}:${citySlug(city)}`,
     name: city.name,
