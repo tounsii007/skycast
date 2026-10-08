@@ -732,6 +732,26 @@ const REGION_BLOCK_2: Record<string, string>[] = [
   { en: "Nagasaki", de: "Nagasaki", zh: "长崎", ja: "長崎", ko: "나가사키", ar: "ناغازاكي", fa: "ناگاساکی", el: "Ναγκασάκι", ru: "Нагасаки", uk: "Наґасакі", bg: "Нагасаки" },
   { en: "Yamaguchi", de: "Yamaguchi", zh: "山口", ja: "山口", ko: "야마구치", ar: "ياماغوتشي", fa: "یاماگوچی", el: "Γιαμαγκούτσι", ru: "Ямагути", uk: "Ямаґуті", bg: "Ямагучи" },
   { en: "Ishikawa", de: "Ishikawa", zh: "石川", ja: "石川", ko: "이시카와", ar: "إيشيكاوا", fa: "ایشیکاوا", el: "Ισικάουα", ru: "Исикава", uk: "Ісікава", bg: "Ишикава" },
+  // Diese ZWEI fehlten, und beide fielen damit auf die STAEDTEtabelle zurueck, wo eine Stadt
+  // denselben lateinischen Namen traegt. Gefunden am 08.10.2026 von der Zusage unten, die alle
+  // 47 Praefekturen durchgeht — meine erste Sonde hatte die Staedtetabelle direkt befragt statt
+  // `localizedRegion` und sechs Defekte gemeldet, von denen vier keine waren (石川, 三重, 栃木,
+  // 沖縄 stehen hier ja schon richtig).
+  //
+  //   Ibaraki   lieferte 茨木 — das ist 茨木市 in 大阪府, 300 km von 茨城県. Aufgefallen an einer
+  //             Live-Sonde: /ja/weather/japan/omiya (ein Ortsteil von 常陸大宮市 in Ibaraki) trug
+  //             im Titel 「Ōmiya（茨木）」. Die Stadtzeile in place-major-exonyms ist richtig und
+  //             bleibt, sie gehoert nur der STADT; der Praefektur fehlte ihre eigene.
+  //   Saitama   lieferte さいたま市 — und das ist MEINE Zeile. Die japanische Ortskampagne gab
+  //             さいたま sein 市 (die Praefektur heisst 埼玉, die Stadt さいたま), und damit wurde
+  //             aus einem blassen Etikett ein falsches: eine Praefektur mit 市.
+  //
+  // Die uebrigen Sprachen stehen hier mit den Werten, die sie BISHER ueber die Stadtzeile
+  // bekamen — sie sind Transliterationen von „Ibaraki“/„Saitama“ und gelten fuer die Praefektur
+  // ebenso; `zh` traegt mit 茨城/埼玉 ohnehin schon die Praefekturform. Ohne sie wuerde diese
+  // Zeile ihnen den heutigen Namen NEHMEN, weil die kuratierte Tabelle vor dem Rueckfall liegt.
+  { en: "Ibaraki", de: "Ibaraki", zh: "茨城", ja: "茨城", ko: "이바라키", ar: "إيباراكي", fa: "ایباراکی", el: "Ιμπαράκι", ru: "Ибараки", uk: "Ібаракі", bg: "Ибараки" },
+  { en: "Saitama", de: "Saitama", zh: "埼玉", ja: "埼玉", ko: "사이타마", ar: "سايتاما", fa: "سایتاما", el: "Σαϊτάμα", ru: "Сайтама", uk: "Сайтама", bg: "Сайтама" },
   { en: "Toyama", de: "Toyama", zh: "富山", ja: "富山", ko: "도야마", ar: "توياما", fa: "تویاما", el: "Τογιάμα", ru: "Тояма", uk: "Тояма", bg: "Тояма" },
   { en: "Saga", de: "Saga", zh: "佐贺", ja: "佐賀", ko: "사가", ar: "ساغا", fa: "ساگا", el: "Σάγκα", ru: "Сага", uk: "Саґа", bg: "Сага" },
   { en: "Gyeongsangbuk-do", de: "Gyeongsangbuk-do", zh: "庆尚北道", ja: "慶尚北道", ko: "경상북도", ar: "غيونغسانغ الشمالية", fa: "گیونگسانگ شمالی", el: "Βόρεια Γκιονγκσάνγκ", ru: "Кёнсан-Пукто", uk: "Кьонсан-Пукто", bg: "Северен Кьонсан" },

@@ -63,11 +63,23 @@ describe("JA_CITY_NAMES — die Tabelle selbst", () => {
   it("ist nicht leer und waechst nur absichtlich", () => {
     // Eine Ratsche, keine Gleichheit: die Zahl darf steigen, und ein EINBRUCH ist ein Befund.
     // 163 Zeilen waren der Stand vom 06.10.2026, 384 nach Charge 1 (北海道, 東北, 関東), 605 nach
-    // Charge 2 (中部, 近畿) und 763 nach Charge 3 (中国, 四国, 九州, 沖縄) — damit sind ALLE
-    // japanischen Gemeindesitze der Sitemap belegt. Vier Namen stehen ABSICHTLICH nicht hier: Ōta
-    // und Saitama tragen ihren japanischen Namen in place-major-exonyms, Chita und Takeo in
-    // CC_EXONYMS, weil dort eine aeltere Zeile die Schreibweise schon beansprucht.
-    expect(Object.keys(JA_CITY_NAMES).length).toBeGreaterThanOrEqual(768);
+    // Charge 2 (中部, 近畿) und 763 nach Charge 3 (中国, 四国, 九州, 沖縄). Vier Namen stehen
+    // ABSICHTLICH nicht hier: Ōta und Saitama tragen ihren japanischen Namen in
+    // place-major-exonyms, Chita und Takeo in CC_EXONYMS, weil dort eine aeltere Zeile die
+    // Schreibweise schon beansprucht.
+    //
+    // HIER STAND „damit sind ALLE japanischen Gemeindesitze der Sitemap belegt“ — das war falsch,
+    // und zwar nicht knapp. Gemessen am 08.10.2026 gegen die Produktions-Sitemap (1.043
+    // `/weather/japan/`-URLs) fehlten 244 Slugs, davon 86 die EINZIGE Seite einer heutigen
+    // Gemeinde. Sie fehlten, weil ich ihre Slugs nach dem AUSSEHEN als Adressfragmente
+    // eingeordnet hatte: 戸田市 heisst im Ortsspeicher `shimotoda`, 八代市 `honmachi`, 白山市
+    // `matsuto`. Charge 6 holt die 47 heraus, die unter 2 km vom Rathaus liegen und die
+    // Einwohnerzahl ihrer Gemeinde tragen. Was davon noch offen ist, steht im Kopf von Charge 6.
+    //
+    // Die Zahl ist 919 und nicht 920: eine Regex-Zaehlung ueber die Quelle trifft zusaetzlich
+    // die Kommentarzeile 14 der Tabellendatei (`"name":"Himeji"` im JSON-LD-Beispiel). Wer hier
+    // nachzaehlt, zaehle `Object.keys`, nicht Zeilen.
+    expect(Object.keys(JA_CITY_NAMES).length).toBeGreaterThanOrEqual(919);
   });
 
   it("jeder Wert ist in japanischer Schrift geschrieben", () => {
@@ -228,6 +240,79 @@ describe("JA_CITY_NAMES — die Tabelle selbst", () => {
       // (鹿児島県日置市日吉町日置). Ob der Datensatz die Stadt oder den Weiler meint, ist aus den
       // Daten nicht zu entscheiden, also keine Zeile.
       "昭和町",
+      // AUS CHARGE 6. Hier ist der Grund zum ersten Mal GEMESSEN und nicht erlesen: jeder
+      // nackte Name wurde gegen alle 1.705 heutigen Gemeinden gestellt (Wikidata P429 + P31).
+      // Zehn der 47 kollidieren, und genau die behalten ihre Form — die anderen 37 nicht.
+      //   東海村   東海市 愛知県 traegt 東海 und bedient /japan/tokai (113.787 Einwohner, 367 km
+      //           entfernt). Dazu ist 東海 ein LANDESTEILNAME: 「東海地方の東海」 waere derselbe
+      //           Fehler, den `landesteilLohnt` fuer 沖縄市 abfaengt — nur dass die Funktion hier
+      //           nicht greift, weil der Landesteil der Tabelle 中部 heisst und nicht 東海.
+      //   太子町   太子町 gibt es AUCH in 大阪府; die Praefekturklammer trennt die beiden, die
+      //           Gemeindeform sagt zusaetzlich, dass es kein Ortsteil ist. Der Slug lautet
+      //           `ikaruga` — das 鵤 in 太子町, NICHT das 斑鳩町 in 奈良県. Ein frueherer Lauf
+      //           hatte diesen Slug darum ganz ausgeschlossen; die Gemeindeform loest es besser.
+      //   大田市   大田区 東京都 traegt dieselbe Lesung, und 太田市 群馬県 eine zweite. Hier stand
+      //           „drei Schriftbilder, eine Aussprache“ — es sind VIER, und das vierte steht im
+      //           Repository: `place-major-exonyms.ts:614` fuehrt **Daejeon** (Suedkorea) mit
+      //           `ja: "大田"`. Blankes 大田 waere damit im eigenen Korpus doppelt belegt, nicht
+      //           nur in der Landeskunde. Gefunden vom zweiten Gegenlese-Tor, nachgezaehlt.
+      //   清水町   清水町 gibt es AUCH in 北海道, und 清水 ist zudem 清水区 in 静岡市 — also in
+      //           derselben Praefektur, wo die Klammer nicht hilft. Slug `fushimi` (伏見 in
+      //           清水町 駿東郡), nicht das 伏見区 in 京都市.
+      //   香美市   香美町 兵庫県; die beiden teilen Schriftbild UND Lesung bis auf die Form.
+      //   美里町   美里町 gibt es DREIMAL: 宮城県, 埼玉県, 熊本県.
+      //   三郷町   三郷市 埼玉県 steht schon mit blankem 三郷 in dieser Tabelle.
+      //   明和町   明和町 gibt es AUCH in 群馬県.
+      //   大野町   大野市 福井県; dazu 大野城市 福岡県.
+      //   白石町   白石市 宮城県 steht schon mit blankem 白石 in dieser Tabelle.
+      //
+      // UND DIE FUENFTE KATEGORIE, die beide Gegenlese-Tore erzwungen haben: EIN AELTERER ODER
+      // GROESSERER GEGENSTAND TRAEGT DENSELBEN NAMEN, UND ER IST KEINE GEMEINDE.
+      //
+      // Das ist der Grund, warum die Messung oben allein nicht genuegt. Sie stellt den nackten
+      // Namen gegen die 1.705 heutigen GEMEINDEN — eine alte Provinz, eine Hauptstadt des 8.
+      // Jahrhunderts, ein Kreis und ein Berg kommen darin per Konstruktion nicht vor. Sechs
+      // Namen fallen in diese Klasse, und vier davon hat erst die Gegenlesung gefunden:
+      //
+      //   播磨町   播磨 ist die alte Provinz 播磨国, also die halbe Praefektur 兵庫県 — 播磨地方,
+      //           東播磨, 西播磨, 播磨灘. Gerendert stand 「近畿地方の播磨の大気汚染を…」, also eine
+      //           Landschaft und keine Gemeinde von 33.822 Einwohnern. Beide Tore unabhaengig.
+      //           Es ist WOERTLICH der 下野市-Fall von oben, den ich hier nicht angewandt hatte.
+      //   長岡京市 長岡京 ist die Hauptstadt von 784 bis 794; die Stadt gibt es seit 1972.
+      //           Gerendert 「近畿地方の長岡京でベストシーズンを考えるときは」. Tor 1 nannte es eine
+      //           Kuer (長岡京駅/長岡京市 sind heute salient), Tor 2 am gerenderten Satz einen
+      //           Mangel — und nannte es den naechsten Kandidaten, falls eine Form dazukommt.
+      //   南風原町 Lesung はえばる, nicht なんぷうげん; dazu tragen 糸満市南風原 und 八重瀬町 denselben
+      //           Ortsnamen. Von Tor 2 gefunden, von der Gemeindemessung nicht zu sehen.
+      //   加美町   der Kreis 加美郡 existiert, und in einer NACHBARLISTE steht 「加美」 zwischen
+      //           「大崎」 und 「色麻」 — beide liegen in 加美郡, der Name liest sich dort als der
+      //           Kreis. Tor 1 hatte auf meine ausdrueckliche Frage „blank ist richtig, aber
+      //           knapp" geantwortet und die Gegenargumente selbst aufgezaehlt; Tor 2 hatte den
+      //           gerenderten Ort dazu. Nach der Hausregel entscheidet das Urteil je VORKOMMEN.
+      //   白山市   der BERG — einer der drei heiligen Berge (2.702 m), Stadt erst seit 2005.
+      //           Mein Beleg war falsch zitiert: ich hatte `ski-names-l10n` sondiert, dort drei
+      //           Treffer gefunden und sie korrekt als CHINESISCH verworfen (长白山, 大白山,
+      //           白山口) — und daraus geschlossen, der 富良野-Preis bestehe nicht. Er besteht,
+      //           nur in einer anderen Datei: `seo/mountains-l10n.ts:7703` fuehrt im **ja**-Block
+      //           `"mount-haku": "白山"`. Ohne das 市 hiessen Ortsseite und Bergseite gleich.
+      //  新ひだか町 gemischte Kana, also greift die Kana-Regel unten nicht (sie verlangt reines
+      //           Kana vor der Form). Der tragende Grund ist aber nicht „wird nie ohne 町
+      //           geschrieben" (richtig, aber unbelegbar), sondern eine DREIFACHE Kollision:
+      //           日高町 北海道 (dieselbe 日高-Region), 日高町 和歌山県, 日高市 埼玉県.
+      "白山市", "東海村", "太子町", "大田市", "清水町", "香美市",
+      "美里町", "三郷町", "明和町", "大野町", "白石町", "新ひだか町",
+      "播磨町", "長岡京市", "南風原町", "加美町",
+      // さぬき市 steht hier NICHT: さぬき ist reines Kana, das deckt die Regel unten ab. Der
+      // STAERKERE Grund waere allerdings ein anderer, und Tor 1 hat ihn nachgetragen: さぬき ist
+      // 讃岐, der alte Provinzname des ganzen 香川県 — also auch der 下野市/播磨町-Fall. Sollte die
+      // Kana-Regel je fallen, traegt die Zeile trotzdem.
+      //
+      // ABGEWOGEN UND NICHT GESETZT: 神埼市. Tor 2 nannte blankes 神埼 „annehmbar“ und das 市
+      // „sicherer“ (der Kreis 神埼郡 existiert, und 埼 wird als 崎 verlesen), Tor 1 liess es
+      // durchgehen. Nach der Hausregel wird die Frage „ist die ALTE Form falsch?“ getrennt von
+      // „ist die neue richtig?“ beantwortet — kein Tor hielt die alte fuer falsch, also bleibt
+      // sie. Dasselbe Ergebnis wie beim 富良野-Fall der Charge 5: bei einer Kuer gewinnt die
+      // Konvention. 猪名川 (der Fluss) hat Tor 1 selbst als Kuer verworfen.
     ]);
 
     // UND EINE REGEL, DIE KEINE LISTE IST: REINES KANA TRÄGT SEINE GEMEINDEFORM MIT.

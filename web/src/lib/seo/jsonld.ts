@@ -278,6 +278,17 @@ export interface PlaceLabels {
   city?: string;
   /** Der Landesname in der Seitensprache, z. B. „Oesterreich" statt „Austria". */
   country?: string;
+  /**
+   * `null` unterdrueckt `alternateName` ausdruecklich.
+   *
+   * Normalerweise ist der Bestandsname die andere Schreibweise DESSELBEN Ortes („Himeji“ zu 姫路),
+   * und als `alternateName` haelt er die Entitaet ueber die 34 Sprachfassungen zusammen. Es gibt
+   * aber Seiten, deren Bestandsname einen ANDEREN Ort benennt: GeoNames fuehrt 八代市 als
+   * „Honmachi“ (本町, ein Viertel) und 清水町 als „Fushimi“. Dort waere das Feld eine
+   * strukturierte Falschaussage in genau dem Feld, das Google zur Entitaetszusammenfuehrung
+   * liest. `undefined` laesst alles wie bisher — nur der Aufrufer, der es WEISS, setzt `null`.
+   */
+  alternateName?: null;
 }
 
 export function placeLd(city: City, prefix = "", loc?: PlaceLabels): object {
@@ -287,7 +298,7 @@ export function placeLd(city: City, prefix = "", loc?: PlaceLabels): object {
     "@context": "https://schema.org",
     "@type": "City",
     name,
-    ...(name !== city.name ? { alternateName: city.name } : {}),
+    ...(loc?.alternateName === null || name === city.name ? {} : { alternateName: city.name }),
     url: `${SITE_URL}${prefix}${cityPath(city)}`,
     geo: { "@type": "GeoCoordinates", latitude: city.lat, longitude: city.lon },
     address: { "@type": "PostalAddress", addressCountry: city.countryCode },
