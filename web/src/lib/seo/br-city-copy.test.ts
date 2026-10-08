@@ -131,7 +131,7 @@ describe("br-city-copy: die Faktentabelle", () => {
       else if (slugify(slug) !== slug) mau.push(`${chave}: slugify ergibt "${slugify(slug)}"`);
     }
     expect(mau).toEqual([]);
-    expect(CHAVES.length, "die Tabelle ist leer — die Sonde misst sich selbst").toBeGreaterThan(1550);
+    expect(CHAVES.length, "die Tabelle ist leer — die Sonde misst sich selbst").toBeGreaterThan(1620);
   });
 
   it("hat keinen Schluessel, den der Quelltext anders zaehlt als die Laufzeit", () => {
@@ -264,7 +264,7 @@ describe("br-city-copy: der gerenderte Satz", () => {
     // A vista do mar e a UNICA que nao sai em todo o lado: existe so a beira-mar. Por isso a
     // conta leva uma parcela propria — uma soma redonda esconderia o portao em vez de o provar.
     const costeiras = CHAVES.filter((c) => BR_CIDADES[c].agua === "mar");
-    expect(costeiras.length, "fichas de beira-mar").toBe(134);
+    expect(costeiras.length, "fichas de beira-mar").toBe(137);
     expect(SAIDA.filter(([, v]) => v === "surf").length, "a vista do mar saiu fora da costa")
       .toBe(costeiras.length);
     expect(SAIDA.length).toBe(CHAVES.length * (BR_CITY_VIEWS.length - 1) + costeiras.length);

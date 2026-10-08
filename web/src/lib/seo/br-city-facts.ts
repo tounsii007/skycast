@@ -3537,6 +3537,95 @@ export const BR_CIDADES: Readonly<Record<string, BrCidadeFatos>> = {
     agua: "mar", enq: "na zona sul carioca, entre o Arpoador e o Leblon" },
   "br/itambe": { uf: "PE", estado: "Pernambuco", regiao: "Nordeste", clima: "tropical-litoral-ne",
     enq: "na mata norte pernambucana, na divisa paraibana a norte de Timbaúba" },
+
+  // ── DÉCIMA SEGUNDA LEVA (09.10.2026): os nomes ambíguos, resolvidos pela PÁGINA ───────────
+  // Estas chaves ficaram de fora das levas 9 a 11 porque o nome pertence a duas ou mais
+  // cidades brasileiras e o título da página não trazia o estado entre parênteses. A resolução
+  // veio da própria página: o payload do Flight leva o lugar JÁ RESOLVIDO, com o campo `region`
+  // em claro — «"slug":"penha","name":"Penha","country":"Brazil","region":"Santa Catarina"». É
+  // a sonda exacta, e o título era apenas a aproximada.
+  "br/agua-boa": { uf: "MT", estado: "Mato Grosso", regiao: "Centro-Oeste", clima: "tropical-savana",
+    art: "a", fenomeno: "a friagem", enq: "no leste mato-grossense, no cerrado do vale do Araguaia" },
+  "br/canarana": { uf: "MT", estado: "Mato Grosso", regiao: "Centro-Oeste", clima: "tropical-savana",
+    art: "a", fenomeno: "a friagem", enq: "no nordeste de Mato Grosso, nas cabeceiras do Xingu" },
+  "br/buritis": { uf: "RO", estado: "Rondônia", regiao: "Norte", clima: "equatorial",
+    art: "os", fenomeno: "a friagem", enq: "no noroeste de Rondônia, na frente de colonização do Jamari" },
+  "br/bom-jesus": { uf: "PI", estado: "Piauí", regiao: "Nordeste", clima: "tropical-savana",
+    enq: "no extremo sul do Piauí, no cerrado da soja da serra do Quilombo" },
+  "br/ipira": { uf: "BA", estado: "Bahia", regiao: "Nordeste", clima: "semiarido",
+    art: "a", enq: "no centro-norte baiano, na caatinga a oeste de Feira de Santana" },
+  "br/candeias": { uf: "BA", estado: "Bahia", regiao: "Nordeste", clima: "tropical-litoral-ne",
+    art: "as", enq: "no Recôncavo, no primeiro campo de petróleo explorado no país" },
+  "br/nazare": { uf: "BA", estado: "Bahia", regiao: "Nordeste", clima: "tropical-litoral-ne",
+    art: "a", agua: "rio", enq: "na margem do Jaguaripe, no sul do Recôncavo baiano" },
+  "br/planalto": { uf: "BA", estado: "Bahia", regiao: "Nordeste", clima: "semiarido",
+    art: "o", enq: "no sudoeste da Bahia, no planalto a noroeste de Vitória da Conquista" },
+  "br/milagres": { uf: "CE", estado: "Ceará", regiao: "Nordeste", clima: "semiarido",
+    art: "os", enq: "no Cariri cearense, na divisa sul com a Paraíba" },
+  "br/sao-joao": { uf: "PE", estado: "Pernambuco", regiao: "Nordeste", clima: "semiarido",
+    enq: "no agreste meridional pernambucano, a leste de Garanhuns" },
+  "br/campo-alegre": { uf: "AL", estado: "Alagoas", regiao: "Nordeste", clima: "tropical-litoral-ne",
+    enq: "no sul de Alagoas, nos canaviais entre Boca da Mata e a serra" },
+  "br/santa-cruz": { uf: "RN", estado: "Rio Grande do Norte", regiao: "Nordeste", clima: "semiarido",
+    art: "a", enq: "no agreste potiguar, a oeste da estrada entre Natal e Currais Novos" },
+  "br/sao-goncalo-do-amarante": { uf: "RN", estado: "Rio Grande do Norte", regiao: "Nordeste", clima: "tropical-litoral-ne",
+    enq: "ao lado de Natal, no vale do Potengi onde fica o aeroporto do estado" },
+  "br/santa-helena": { uf: "MA", estado: "Maranhão", regiao: "Nordeste", clima: "equatorial",
+    art: "a", enq: "na baixada maranhense, nos campos alagáveis a oeste de São Luís" },
+  "br/sao-bento": { uf: "MA", estado: "Maranhão", regiao: "Nordeste", clima: "equatorial",
+    enq: "no centro da baixada maranhense, entre os lagos e os campos de búfalo" },
+  "br/sao-francisco": { uf: "MG", estado: "Minas Gerais", regiao: "Sudeste", clima: "semiarido",
+    enq: "no norte mineiro, na margem do rio que lhe dá o nome" },
+  "br/santa-barbara": { uf: "MG", estado: "Minas Gerais", regiao: "Sudeste", clima: "tropical-altitude",
+    art: "a", enq: "no quadrilátero ferrífero, ao pé da serra do Caraça" },
+  "br/viana": { uf: "ES", estado: "Espírito Santo", regiao: "Sudeste", clima: "tropical-umido",
+    art: "a", enq: "na Grande Vitória, no degrau onde a serra desce para a planície" },
+  "br/palmeira": { uf: "PR", estado: "Paraná", regiao: "Sul", clima: "subtropical-altitude",
+    art: "a", enq: "nos campos gerais paranaenses, a oitocentos metros a oeste de Curitiba" },
+  "br/marau": { uf: "RS", estado: "Rio Grande do Sul", regiao: "Sul", clima: "subtropical-altitude",
+    enq: "no planalto médio gaúcho, na avicultura a leste de Passo Fundo" },
+  "br/penha": { uf: "SC", estado: "Santa Catarina", regiao: "Sul", clima: "subtropical",
+    art: "a", agua: "mar", enq: "numa península do litoral centro-norte catarinense, ao lado de Itajaí" },
+
+  // Dois BAIRROS da capital paulista, resolvidos pelo mesmo campo `region`. A localização tem
+  // de ser urbana — uma frase sobre o planalto paulista serviria aos dois e não distinguiria
+  // nenhum, que é a armadilha desta classe de linhas.
+  "br/lapa": { uf: "SP", estado: "São Paulo", regiao: "Sudeste", clima: "tropical-altitude",
+    art: "a", enq: "na zona oeste da capital, na várzea do Tietê junto ao antigo pátio ferroviário" },
+  "br/santo-amaro": { uf: "SP", estado: "São Paulo", regiao: "Sudeste", clima: "tropical-altitude",
+    enq: "na zona sul da capital, entre a represa de Guarapiranga e o rio Pinheiros" },
+
+  // ── E os catorze que a sonda EXACTA resolveu ──────────────────────────────────────────────
+  // Estes vêm do campo `livePlace` do payload da página, que leva o lugar já resolvido com a
+  // região E a população — a prova, e não a aproximação que o título dava.
+  "br/bom-jardim": { uf: "PE", estado: "Pernambuco", regiao: "Nordeste", clima: "tropical-litoral-ne",
+    enq: "no agreste setentrional pernambucano, no vale alto do Capibaribe" },
+  "br/bonito": { uf: "PE", estado: "Pernambuco", regiao: "Nordeste", clima: "tropical-altitude",
+    enq: "num brejo de altitude do agreste, a quinhentos metros acima da mata" },
+  "br/condado": { uf: "PE", estado: "Pernambuco", regiao: "Nordeste", clima: "tropical-litoral-ne",
+    art: "o", enq: "na zona da mata norte, nos canaviais a leste de Timbaúba" },
+  "br/brejo": { uf: "MA", estado: "Maranhão", regiao: "Nordeste", clima: "tropical-savana",
+    art: "o", enq: "no leste maranhense, nos cocais a oeste do baixo Parnaíba" },
+  "br/buriti": { uf: "MA", estado: "Maranhão", regiao: "Nordeste", clima: "tropical-savana",
+    art: "o", enq: "no leste do Maranhão, na chapada entre Chapadinha e Codó" },
+  "br/estreito": { uf: "MA", estado: "Maranhão", regiao: "Nordeste", clima: "tropical-savana",
+    art: "o", agua: "rio", enq: "na margem maranhense do Tocantins, em frente a Aguiarnópolis" },
+  "br/cachoeira": { uf: "BA", estado: "Bahia", regiao: "Nordeste", clima: "tropical-litoral-ne",
+    art: "a", agua: "rio", enq: "na margem do Paraguaçu, no coração do Recôncavo baiano" },
+  "br/vera-cruz": { uf: "BA", estado: "Bahia", regiao: "Nordeste", clima: "tropical-litoral-ne",
+    art: "a", agua: "mar", enq: "na ilha de Itaparica, do lado que olha para a baía de Todos-os-Santos" },
+  "br/santo-antonio": { uf: "RN", estado: "Rio Grande do Norte", regiao: "Nordeste", clima: "semiarido",
+    enq: "no agreste potiguar, no vale do Jacu a sudoeste de Natal" },
+  "br/maracana": { uf: "PA", estado: "Pará", regiao: "Norte", clima: "equatorial",
+    art: "a", agua: "mar", enq: "no salgado paraense, numa baía de maré entre manguezais" },
+  "br/lucas": { uf: "MT", estado: "Mato Grosso", regiao: "Centro-Oeste", clima: "tropical-savana",
+    fenomeno: "a friagem", enq: "no médio-norte mato-grossense, no cerrado da soja da BR-163" },
+  "br/valparaiso": { uf: "SP", estado: "São Paulo", regiao: "Sudeste", clima: "tropical-savana",
+    art: "o", enq: "no oeste paulista, nos canaviais a sul de Araçatuba" },
+  "br/jaguara": { uf: "SP", estado: "São Paulo", regiao: "Sudeste", clima: "tropical-altitude",
+    art: "a", enq: "na zona oeste da capital, na várzea do Tietê junto à Via Anhanguera" },
+  "br/universidade-rural": { uf: "RJ", estado: "Rio de Janeiro", regiao: "Sudeste", clima: "tropical-umido",
+    art: "a", enq: "em Seropédica, na baixada a oeste do Rio, em volta do campus rural" },
 };
 
 /** Chaves que o armazém escreve de outra maneira, apontadas para a linha verdadeira. */
