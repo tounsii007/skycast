@@ -62,6 +62,13 @@
 //   東京都 — 東京都 ist die Präfektur), Sakai (堺), Honchō (本町) und Aihara (相原). Die
 //   letzten beiden sind Ortsteile und keine Städte; der Pool führt sie mit der Einwohnerzahl
 //   ihrer Gemeinde (ein GeoNames-Eigenheit), und ihr Name ist trotzdem der richtige.
+//   ACHTUNG, und das erste Gegenlese-Tor der Charge 6 hat zu Recht darauf gezeigt: dieser
+//   Satz gilt für DIESE ZWEI SCHLÜSSEL, nicht für 本町 oder 相原 als Schreibweise. Charge 6
+//   benennt `Honmachi` (ein ANDERER Schlüssel als `Honchō`) mit 八代 — nach genau dem
+//   Kriterium, das hier als unbedenklich abgetan wird. Der Unterschied ist die
+//   Entfernungsmessung: `Honchō`/`Aihara` sitzen auf dem Ortsteil, `Honmachi` 0,4 km vom
+//   Rathaus von 八代市 und mit dessen Einwohnerzahl (123.067 gegen 122.134). Die
+//   Einwohnerzahl allein entscheidet nichts — sie entscheidet ZUSAMMEN mit der Koordinate.
 // • Kochi — steht schon in CC_EXONYMS, weil der Name zu ZWEI Ländern gehört (Kochi, Indien
 //   trägt EXONYM_CC-Heimat IN) und darum ein länderscharfes Tor braucht.
 // • Kotō und Misato (Saitama) — OHNE BELEG, darum ohne Zeile. Die Pool-Zeile „Kotō“ liegt bei
@@ -1120,4 +1127,87 @@ export const JA_CITY_NAMES: Readonly<Record<string, string>> = {
   "Shōwa": "昭和町",
   "Shisui": "酒々井",
   "Takanabe": "高鍋",
+  // ══ CHARGE 6: 47 GEMEINDEN, DEREN SEITE UNTER DEM NAMEN IHRES SITZES LIEGT ═══════
+  //
+  // GeoNames fuehrt eine Gemeinde oft unter dem Namen des Ortsteils, in dem ihr Rathaus
+  // steht. 戸田市 steht als „Shimotoda“ (下戸田), 東近江市 als „Youkaichi“ (八日市, die 2005
+  // aufgeloeste Stadt), 甲賀市 als „Minakuchichō-matoba“. Ich hatte diese 140 Slugs als
+  // Adressfragmente eingeordnet und beiseitegelegt — falsch: 86 davon sind die EINZIGE Seite
+  // einer heutigen Gemeinde.
+  //
+  // Dass die Seite die Gemeinde IST und nicht ihren Ortsteil, sagen drei unabhaengige
+  // Messungen, die auf dieselben 47 kommen:
+  //   (1) Entfernung zum Rathaus unter 2 km (Wikidata P625),
+  //   (2) die Einwohnerzahl des Bestandssatzes im 15-%-Band der Gemeinde,
+  //   (3) live geprueft: der Slug der Gemeinde selbst fuehrt zu keiner beworbenen Seite.
+  // Wo (3) auf eine fremde Seite zeigte (`misato-saitama` fuer 美里町 宮城県, `kami` fuer
+  // 加美町, `tokai` fuer 東海村), entschied wieder die Einwohnerzahl — 367 km und 113.787
+  // gegen 37.700 sind ein anderer Ort, kein Zwilling.
+  //
+  // FUENF Gemeinden sind darum NICHT hier: 甲賀市, 合志市, 常総市, 常陸大宮市 und 宍粟市 haben
+  // ihre eigene beworbene Seite (koka, koshi, joso, hitachiomiya, shiso) MIT Absatz. Ihre
+  // zweite Seite bekommt keinen Namen — zwei Seiten mit demselben Namen sind genau das, was
+  // der Waechter „ein Name, den ZWEI Staedte tragen“ verhindert.
+  //
+  // Die Form (市/町/村) faellt wie immer, ausser mit benanntem Grund — gemessen gegen alle
+  // 1.705 heutigen Gemeinden. SIEBZEHN behalten sie: dreizehn nach dieser Messung, VIER weitere
+  // erst nach der Gegenlesung — 播磨町, 長岡京市, 南風原町, 加美町. Die Messung kann sie nicht
+  // finden, weil der gleichnamige Gegenstand KEINE Gemeinde ist (eine alte Provinz, eine
+  // Hauptstadt des 8. Jahrhunderts, ein Kreis). Die Gruende stehen einzeln am Testende.
+  //
+  // DER PREIS DIESER CHARGE, gemessen und bewusst bezahlt: nachgeschlagen wird ueber den NAMEN,
+  // nicht ueber den Slug, und Charge 6 bringt gattungshafte Schluessel ein — `Honmachi` tragen
+  // 28 japanische Bestandssaetze, `Yamashita` 26, `Ishigami` 17, `Ogawa` 15. Jeder von ihnen
+  // erbt damit den Gemeindenamen des groessten. Gemessen am 08.10.2026 erreicht KEINER dieser
+  // Zweitsaetze 20.000 Einwohner (groesster: Ogawa/奈良 15.215), hat also keine indexierbare
+  // Seite, und alle teilen den Slug des Gewinners — der Schaden bleibt auf Nachbarlisten und
+  // die Suche beschraenkt. Dafuer bekommt 八代市 mit 122.134 Einwohnern seinen Namen.
+  "Shimotoda": "戸田",
+  "Honmachi": "八代",
+  "Youkaichi": "東近江",
+  "Matsutō": "白山市",
+  "Kōtari": "長岡京市",
+  "Nihommatsu": "二本松",
+  "Imarichō-kō": "伊万里",
+  "Ogawa": "東浦",
+  "Nihammatsu": "寒川",
+  "Shido": "さぬき市",
+  "Morowa": "東郷",
+  "Nakatogari": "長泉",
+  "Obita": "長与",
+  "Kanegusuku": "南風原町",
+  "Minawa": "愛川",
+  "Funaishikawa": "東海村",
+  "Maibara": "米原",
+  "Kamizawa": "函南",
+  "Sugai": "精華",
+  "Yakami": "藍住",
+  "Higashinozoe": "播磨町",
+  "Hikiso": "広陵",
+  "Ikaruga": "太子町",
+  "Yamashita": "香南",
+  "Ōdachō-ōda": "大田市",
+  "Fushimi": "清水町",
+  "Kanzakimachi-kanzaki": "神埼",
+  "Minase": "島本",
+  "Yurigaoka": "岡垣",
+  "Ishigami": "上里",
+  "Kaitaichi": "海田",
+  "Kimokawa": "猪名川",
+  "Hōshakuji": "高根沢",
+  "Miyaodai": "水巻",
+  "Tosayamadachō-nakano": "香美市",
+  "Kinoshita": "箕輪",
+  "Ōyanomachi-noboritate": "上天草",
+  "Kogota-ekimae": "美里町",
+  "Ōkawara": "大河原",
+  "Tatsuno-kita": "三郷町",
+  "Takabō": "北島",
+  "Saikū": "明和町",
+  "Kurono": "大野町",
+  "Higashigō": "白石町",
+  "Shizunai-furukawachō": "新ひだか町",
+  "Naka-niida": "加美町",
+  "Mombetsu": "紋別",
+
 };

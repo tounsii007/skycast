@@ -190,4 +190,23 @@ describe("placeLd / countryLd — the entity says what the page says", () => {
     expect(ld.containedInPlace.name).toBe("Austria");
     expect(ld).not.toHaveProperty("alternateName");
   });
+
+  // Vom zweiten Gegenlese-Tor der japanischen Charge 6 gefunden (08.10.2026): der Bestandsname
+  // ist NICHT immer die andere Schreibweise desselben Ortes. GeoNames fuehrt 八代市 als
+  // „Honmachi“ (本町, ein Viertel) und 清水町 als „Fushimi“ — und `alternateName` ist genau das
+  // Feld, das Google zur Zusammenfuehrung von Entitaeten liest. Ein `null` vom Aufrufer, der es
+  // weiss, unterdrueckt es; `ld-place-labels` setzt es fuer JA_SITZ_SLUGS.
+  it("ein null vom Aufrufer unterdrueckt alternateName — und NUR dann", () => {
+    const ohne = placeLd(city("Honmachi", "JP"), "", { city: "八代", country: "日本", alternateName: null });
+    expect(ohne, "null muss das Feld entfernen").not.toHaveProperty("alternateName");
+
+    // DER ABSTAND: ohne das null traegt dieselbe Stadt den Bestandsnamen weiter. Sonst wuerde
+    // dieser Test auch dann gruen bleiben, wenn `alternateName` gar nicht mehr gesetzt wird.
+    const mit = placeLd(city("Honmachi", "JP"), "", { city: "八代", country: "日本" }) as Record<string, string>;
+    expect(mit.alternateName, "ohne null bleibt es wie bisher").toBe("Honmachi");
+
+    // Und `undefined` ist nicht `null`: ein Aufrufer, der das Feld schlicht nicht kennt, aendert nichts.
+    const egal = placeLd(city("Himeji", "JP"), "", { city: "姫路", country: "日本", alternateName: undefined }) as Record<string, string>;
+    expect(egal.alternateName).toBe("Himeji");
+  });
 });

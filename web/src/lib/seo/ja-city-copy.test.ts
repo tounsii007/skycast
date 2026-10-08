@@ -4,7 +4,8 @@ import { join } from "node:path";
 import { jaCityCopy, jaCityTitle, jaVerticalLead, JA_VORLAGEN, type JaCityView }
   from "./ja-city-copy";
 import { isPollenCoverage, isPollenRegion } from "@/lib/pollen-region";
-import { JA_STAEDTE, istSeiteJaJp, jaStadtFakten, praefekturLohnt } from "./ja-city-facts";
+import { JA_STAEDTE, JA_SITZ_SLUGS, istSeiteJaJp, jaStadtFakten, praefekturLohnt } from "./ja-city-facts";
+import { placeLabels } from "./ld-place-labels";
 import {
   clampTitle, titleWidth, TITLE_BUDGET, TITLE_SUFFIX_WIDTH, TITLE_BODY_BUDGET,
 } from "./title-clamp";
@@ -938,5 +939,28 @@ describe("Namensschicht und Faktentabelle laufen nicht auseinander", () => {
       .filter((x) => !JAPANISCH.test(x.name));
     expect(latein.map((x) => `${x.slug}: ${x.name}`),
       `${latein.length} Faktenslugs ohne japanischen Namen`).toEqual([]);
+  });
+
+  // Die Sitzslugs der Charge 6 duerfen ihren Bestandsnamen nicht als `alternateName` ins JSON-LD
+  // geben — er benennt bei 38 der 47 einen ANDEREN Ort (八代市 als „Honmachi“, 清水町 als
+  // „Fushimi“). `placeLd` kennt dafuer ein `null`; diese Zusage prueft, dass der EINE Aufrufer,
+  // der es setzen muss, es auch setzt. Ohne sie waere der jsonld-Test eine Aussage ueber eine
+  // Funktion, die so niemand aufruft.
+  it("placeLabels unterdrueckt alternateName fuer die Sitzslugs — und nur fuer sie", () => {
+    const ruf = (slug: string, name: string) =>
+      placeLabels({ name, countryCode: "JP", slug, lat: 35, lon: 135, timezone: "Asia/Tokyo" } as never, "ja");
+
+    const fehlen = [...JA_SITZ_SLUGS].filter((s) => placeLabels(
+      { name: "X", countryCode: "JP", slug: s, lat: 35, lon: 135, timezone: "Asia/Tokyo" } as never, "ja",
+    ).alternateName !== null);
+    expect(fehlen, `Sitzslugs ohne Unterdrueckung: ${JSON.stringify(fehlen)}`).toEqual([]);
+    expect(JA_SITZ_SLUGS.size, "die Liste darf nicht leer laufen").toBeGreaterThanOrEqual(47);
+
+    // DER ABSTAND, zweimal. Eine gewoehnliche japanische Stadt behaelt ihr alternateName …
+    expect(ruf("himeji", "Himeji").alternateName).toBeUndefined();
+    // … und derselbe Slug in einem anderen Land auch, denn die Liste ist nach JP gegattert.
+    expect(placeLabels(
+      { name: "Honmachi", countryCode: "US", slug: "honmachi", lat: 35, lon: -100, timezone: "UTC" } as never, "ja",
+    ).alternateName).toBeUndefined();
   });
 });

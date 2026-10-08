@@ -962,6 +962,59 @@ export const JA_STAEDTE: Readonly<Record<string, JaStadtFakten>> = {
   "shisui": { pref: "千葉県", chiho: "関東", full: "酒々井町" },
   "showa": { pref: "山梨県", chiho: "中部", full: "昭和町" },
   "takanabe": { pref: "宮崎県", chiho: "九州", full: "高鍋町" },
+  // ══ CHARGE 6: 47 GEMEINDEN UNTER DEM NAMEN IHRES SITZES ═══════════════════════
+  // Der Slug ist ein Sitz- oder Ortsteilname, der Satz aber die Gemeinde: 戸田市 unter
+  // `shimotoda`, 八代市 unter `honmachi`, 白山市 unter `matsuto`. Live am 08.10.2026: alle
+  // antworten mit 200, ohne noindex, kanonisch auf sich selbst — und mit lateinischem
+  // Titel. Siehe place-ja-city-names (Charge 6) fuer die drei Messungen.
+  "shimotoda": { pref: "埼玉県", chiho: "関東", full: "戸田市" },
+  "honmachi": { pref: "熊本県", chiho: "九州", full: "八代市" },
+  "youkaichi": { pref: "滋賀県", chiho: "近畿", full: "東近江市" },
+  "matsuto": { pref: "石川県", chiho: "中部", full: "白山市" },
+  "kotari": { pref: "京都府", chiho: "近畿", full: "長岡京市" },
+  "nihommatsu": { pref: "福島県", chiho: "東北", full: "二本松市" },
+  "imaricho-ko": { pref: "佐賀県", chiho: "九州", full: "伊万里市" },
+  "ogawa": { pref: "愛知県", chiho: "中部", full: "東浦町" },
+  "nihammatsu": { pref: "神奈川県", chiho: "関東", full: "寒川町" },
+  "shido": { pref: "香川県", chiho: "四国", full: "さぬき市" },
+  "morowa": { pref: "愛知県", chiho: "中部", full: "東郷町" },
+  "nakatogari": { pref: "静岡県", chiho: "中部", full: "長泉町" },
+  "obita": { pref: "長崎県", chiho: "九州", full: "長与町" },
+  "kanegusuku": { pref: "沖縄県", chiho: "沖縄", full: "南風原町" },
+  "minawa": { pref: "神奈川県", chiho: "関東", full: "愛川町" },
+  "funaishikawa": { pref: "茨城県", chiho: "関東", full: "東海村" },
+  "maibara": { pref: "滋賀県", chiho: "近畿", full: "米原市" },
+  "kamizawa": { pref: "静岡県", chiho: "中部", full: "函南町" },
+  "sugai": { pref: "京都府", chiho: "近畿", full: "精華町" },
+  "yakami": { pref: "徳島県", chiho: "四国", full: "藍住町" },
+  "higashinozoe": { pref: "兵庫県", chiho: "近畿", full: "播磨町" },
+  "hikiso": { pref: "奈良県", chiho: "近畿", full: "広陵町" },
+  "ikaruga": { pref: "兵庫県", chiho: "近畿", full: "太子町" },
+  "yamashita": { pref: "高知県", chiho: "四国", full: "香南市" },
+  "odacho-oda": { pref: "島根県", chiho: "中国", full: "大田市" },
+  "fushimi": { pref: "静岡県", chiho: "中部", full: "清水町" },
+  "kanzakimachi-kanzaki": { pref: "佐賀県", chiho: "九州", full: "神埼市" },
+  "minase": { pref: "大阪府", chiho: "近畿", full: "島本町" },
+  "yurigaoka": { pref: "福岡県", chiho: "九州", full: "岡垣町" },
+  "ishigami": { pref: "埼玉県", chiho: "関東", full: "上里町" },
+  "kaitaichi": { pref: "広島県", chiho: "中国", full: "海田町" },
+  "kimokawa": { pref: "兵庫県", chiho: "近畿", full: "猪名川町" },
+  "hoshakuji": { pref: "栃木県", chiho: "関東", full: "高根沢町" },
+  "miyaodai": { pref: "福岡県", chiho: "九州", full: "水巻町" },
+  "tosayamadacho-nakano": { pref: "高知県", chiho: "四国", full: "香美市" },
+  "kinoshita": { pref: "長野県", chiho: "中部", full: "箕輪町" },
+  "oyanomachi-noboritate": { pref: "熊本県", chiho: "九州", full: "上天草市" },
+  "kogota-ekimae": { pref: "宮城県", chiho: "東北", full: "美里町" },
+  "okawara": { pref: "宮城県", chiho: "東北", full: "大河原町" },
+  "tatsuno-kita": { pref: "奈良県", chiho: "近畿", full: "三郷町" },
+  "takabo": { pref: "徳島県", chiho: "四国", full: "北島町" },
+  "saiku": { pref: "三重県", chiho: "近畿", full: "明和町" },
+  "kurono": { pref: "岐阜県", chiho: "中部", full: "大野町" },
+  "higashigo": { pref: "佐賀県", chiho: "九州", full: "白石町" },
+  "shizunai-furukawacho": { pref: "北海道", chiho: "北海道", full: "新ひだか町" },
+  "naka-niida": { pref: "宮城県", chiho: "東北", full: "加美町" },
+  "mombetsu": { pref: "北海道", chiho: "北海道", full: "紋別市" },
+
 };
 
 /** Die Länder, die „Japan“ hier bedeutet. Eine Menge und nicht ein Vergleich, damit der
@@ -1097,3 +1150,33 @@ export function landesteilLohnt(ja: string, chiho: string): boolean {
  * `{prefIn}`, `{prefKlammer}` oder `{chihoIn}` tragen; jede Ansicht hat mindestens eine solche.
  */
 export const GETEILTER_NAME: ReadonlySet<string> = new Set(["府中市"]);
+
+/**
+ * Die Slugs der Charge 6: Seiten, deren BESTANDSNAME der Sitz oder Ortsteil ist und nicht die
+ * Gemeinde, die die Seite bedient — `shimotoda` fuer 戸田市, `honmachi` fuer 八代市, `matsuto`
+ * fuer 白山市.
+ *
+ * Gebraucht wird die Liste an genau einer Stelle, und das zweite Gegenlese-Tor hat sie gefunden:
+ * `placeLd` setzt den rohen Bestandsnamen als `alternateName` ins JSON-LD. Fuer die 762 aelteren
+ * Zeilen ist das wahr (姫路 / „Himeji“ ist derselbe Ort in zwei Schriften), fuer 38 der 47 hier
+ * ist es ein ANDERER Ort: 八代市 bekaeme `alternateName: "Honmachi"` (本町, ein Viertel), 清水町
+ * `"Fushimi"` (伏見 — die Zeichenfolge des 京都市伏見区), 太子町 `"Ikaruga"` (das nationale
+ * Suchwort fuer 斑鳩/法隆寺). `alternateName` ist ein Feld, das Google zur Zusammenfuehrung von
+ * Entitaeten liest, also eine strukturierte Falschaussage — und der einzige Ort, an dem diese
+ * Charge eine ausliefert. `ld-place-labels` unterdrueckt das Feld fuer diese Slugs.
+ *
+ * Eine LISTE und keine Regel, weil die Frage „ist X die Romanisierung von Y“ nicht entscheidbar
+ * ist: neun der 47 waeren sauber (`nihommatsu`/二本松, `maibara`/米原, `shimotoda`/下戸田 …), und
+ * sie mitzunehmen kostet nichts — ein fehlendes `alternateName` ist kein Fehler, ein falsches
+ * schon.
+ */
+export const JA_SITZ_SLUGS: ReadonlySet<string> = new Set([
+  "funaishikawa", "fushimi", "higashigo", "higashinozoe", "hikiso", "honmachi", "hoshakuji",
+  "ikaruga", "imaricho-ko", "ishigami", "kaitaichi", "kamizawa", "kanegusuku",
+  "kanzakimachi-kanzaki", "kimokawa", "kinoshita", "kogota-ekimae", "kotari", "kurono",
+  "maibara", "matsuto", "minase", "minawa", "miyaodai", "mombetsu", "morowa", "naka-niida",
+  "nakatogari", "nihammatsu", "nihommatsu", "obita", "odacho-oda", "ogawa", "okawara",
+  "oyanomachi-noboritate", "saiku", "shido", "shimotoda", "shizunai-furukawacho", "sugai",
+  "takabo", "tatsuno-kita", "tosayamadacho-nakano", "yakami", "yamashita", "youkaichi",
+  "yurigaoka",
+]);
