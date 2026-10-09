@@ -1,3 +1,4 @@
+import { svCityCopy } from "@/lib/seo/sv-city-copy";
 import type { Metadata } from "next";
 import { composeMetaDesc } from "@/lib/seo/meta-description";
 import { monthName } from "@/lib/seo/month-name";
@@ -176,6 +177,14 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
   // αντικειμένου. Ο νομός, ο τύπος κλίματος και η λέξη της όψης μπαίνουν από εδώ.
   // undefined σε κάθε άλλη γλώσσα και κάθε άλλη χώρα. Δες lib/seo/el-city-copy.
   const elContext = elCityCopy("history", lang, city);
+  // Och den svenska paragrafen, för svenska orter på den svenska versionen av den här sidan
+  // (lib/seo/sv-city-copy). Den talar vyns egna MÄTTA svenska produktord — `regnradar`,
+  // `pollenprognos` med björk och gräs i stället för oliv och ambrosia, `medeltemperatur`
+  // i stället för `klimat`, `soltimmar` med december som det ord marknaden faktiskt lägger
+  // till — och den nämner LÄNET, som varje svensk konkurrent bär och som våra sidor inte
+  // nämnde någonstans i löpande text. undefined överallt annars, Finland och Åland
+  // inräknade, och ViewProse kastar bort det.
+  const svContext = svCityCopy("history", lang, city);
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
   // The /weather leaf of the RESOLVED place, built ONCE: every crumb, breadcrumb link and sibling
   // path below rewrites this one string instead of calling cityPath() again — it cost 13.1 us a
@@ -353,7 +362,7 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
       <NearbyInView city={city} lang={lang} hrefFor={(c) => `${prefix}${cityPath(c).replace("/weather/", "/weather-history/")}`} />
       {/* Ortsabsatz direkt vor den Fragen – derselbe Platz wie auf den übrigen Ansichten
           (ViewProse, v1.26.11). Diese Seite trug als einzige Stadtansicht gar keinen. */}
-      <ViewProse paragraphs={[deContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, itContext, esContext, jaContext, elContext]} />
+      <ViewProse paragraphs={[deContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, itContext, esContext, jaContext, elContext, svContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

@@ -25,6 +25,7 @@ import { cityDescOverride } from "@/lib/seo/city-desc-overrides";
 import { deCityProfile, deCityTitle, deVariantTitle } from "@/lib/seo/de-city-copy";
 import { alpineCityTitle, alpineVariantTitle } from "@/lib/seo/alpine-city-copy";
 import { nlCityProfile, nlCityTitle } from "@/lib/seo/nl-city-copy";
+import { svCityTitle, svVariantTitle } from "@/lib/seo/sv-city-copy";
 import { frCityCopy, frCityTitle, frQuartierPhrase } from "@/lib/seo/fr-city-copy";
 import { maghrebCityCopy, maghrebCityTitle } from "@/lib/seo/maghreb-city-copy";
 import { ptCityCopy, ptCityTitle, ptVariantTitle } from "@/lib/seo/pt-city-copy";
@@ -178,7 +179,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // primeira pagina titulam todos a 14 dias, e as duas listas de pesquisas relacionadas pedem
     // «amanha» e «chuva <lugar> hoje». Ver lib/seo/lusofonia-city-copy (lusoCityTitle).
     const lusoTitle = variant ? undefined : lusoCityTitle(label, lang, r.city);
-    const title = clampTitle(alpineTitle ?? deTitle ?? frTitle ?? maghrebTitle ?? ptTitle ?? brTitle ?? lusoTitle ?? nlTitle ?? jaTitle ?? itTitle ?? elTitle ?? (vs ? vs.metaTitle[variant!](label) : t.metaTitle(label)));
+    // Och den svenska titeln, som till skillnad från de flesta andra också täcker
+    // TIDSVARIANTERNA. Den gemensamma mallen löd `Väder i {c} – idag, timme för timme och
+    // 16-dygnsprognos` och var fel på tre sätt samtidigt, allt mätt 09.10.2026 över alla 76
+    // svenska sitemap-orter: den rymdes hos NOLL av dem (49 enheters budget mot 52 som
+    // kortast, så clampTitle kapade hela svansen — `/sv/weather/sweden/akersberga` gick ut
+    // som `Väder i Åkersberga – idag, timme för timme`), `16` förekommer inte i en enda mätt
+    // förslagslista och får 0 på Trends där `14 dagar` får 49, och ordet `dygn` får likaså 0
+    // mot `dagar`. Därtill kostar `i` en enhet utan att ge något: Trends `väder stockholm` 60
+    // mot `väder i stockholm` 3. Se lib/seo/sv-city-copy (svCityTitle).
+    const svTitle = variant
+      ? svVariantTitle(variant, label, lang, r.city)
+      : svCityTitle(label, lang, r.city);
+    const title = clampTitle(alpineTitle ?? deTitle ?? frTitle ?? maghrebTitle ?? ptTitle ?? brTitle ?? lusoTitle ?? nlTitle ?? svTitle ?? jaTitle ?? itTitle ?? elTitle ?? (vs ? vs.metaTitle[variant!](label) : t.metaTitle(label)));
     const description = variant
       ? windowVariantDescription(variant, lang, r.city, vs!.metaDesc[variant](cityLoc, country))
       // Base page: lead with the hand-written profile where one exists (same rule as the (en) twin).
@@ -283,7 +296,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // nome mais largo do que o orcamento inteiro pode chegar. E para esse caso que lusoCityTitle
     // tem o degrau que abdica, em vez de publicar um titulo largo.
     const lusoFbTitle = variant ? undefined : lusoCityTitle(cityLoc, lang, fb);
-    const title = clampTitle(alpineFbTitle ?? deFbTitle ?? ptFbTitle ?? brFbTitle ?? lusoFbTitle ?? nlFbTitle ?? jaFbTitle ?? itFbTitle ?? elFbTitle ?? (vs ? vs.metaTitle[variant!](cityLoc) : t.metaTitle(cityLoc)));
+    // Samma likabehandling på den svenska sidan: en geokodad svensk ort är inte mindre svensk
+    // än den kurerade grannen, och utan den här raden vore det just den som fortsatte gå ut
+    // med `16-dygnsprognos` — en formulering som inte förekommer i någon mätt förslagslista.
+    // Varken `svCityTitle` eller `svVariantTitle` kräver en rad i sv-city-facts, så den här
+    // grenen fungerar även för en ort tabellen aldrig hört talas om.
+    const svFbTitle = variant
+      ? svVariantTitle(variant, cityLoc, lang, fb)
+      : svCityTitle(cityLoc, lang, fb);
+    const title = clampTitle(alpineFbTitle ?? deFbTitle ?? ptFbTitle ?? brFbTitle ?? lusoFbTitle ?? nlFbTitle ?? svFbTitle ?? jaFbTitle ?? itFbTitle ?? elFbTitle ?? (vs ? vs.metaTitle[variant!](cityLoc) : t.metaTitle(cityLoc)));
     // E a descricao recebe o mesmo tratamento que o titulo acaba de receber. Ate aqui este
     // ramo entregava a vorlage crua, igual para todas as cidades que por aqui passam, enquanto
     // o ramo curado acima ja liderava com o paragrafo proprio do lugar. Medido a 06.10.2026 no

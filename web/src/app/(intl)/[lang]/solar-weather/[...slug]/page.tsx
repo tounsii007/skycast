@@ -7,6 +7,7 @@ import { getSolarCached } from "@/lib/seo/solar-cached";
 import { hasSolarData } from "@/lib/seo/data-quality";
 import { SITE_URL } from "@/lib/site";
 import { deViewTitle } from "@/lib/seo/de-city-copy";
+import { svViewTitle } from "@/lib/seo/sv-city-copy";
 import { nlViewTitle } from "@/lib/seo/nl-city-copy";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { pathHreflang, isSeoLang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
@@ -52,6 +53,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // resultaat voert `opbrengst zonnepanelen`. Zie lib/seo/nl-city-copy (VIEW_TITELS.solar).
   const title = deViewTitle("solar", cityTitle, lang, city)
     ?? nlViewTitle("solar", cityTitle, lang, city)
+    ?? svViewTitle("solar", cityTitle, lang, city)
     ?? ps(lang, "solar.metaTitle", { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.

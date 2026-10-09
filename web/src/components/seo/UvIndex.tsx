@@ -2,6 +2,7 @@
 // Server component, ISR. Built on the Open-Meteo UV fields: the UV index now + clear-sky reference,
 // today's hourly UV curve, the daily maximum for the week, and the WHO UV bands + sun-protection
 // window. Uses the shared modern theme (UV violet→orange hero + colour-graded UV gauge).
+import { svCityCopy } from "@/lib/seo/sv-city-copy";
 import { ViewTitle } from "@/components/shell/ViewTitle";
 import { dtf } from "@/lib/intl-cache";
 import Link from "next/link";
@@ -289,6 +290,14 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
   // αντικειμένου. Ο νομός, ο τύπος κλίματος και η λέξη της όψης μπαίνουν από εδώ.
   // undefined σε κάθε άλλη γλώσσα και κάθε άλλη χώρα. Δες lib/seo/el-city-copy.
   const elContext = elCityCopy("uv", lang, city);
+  // Och den svenska paragrafen, för svenska orter på den svenska versionen av den här sidan
+  // (lib/seo/sv-city-copy). Den talar vyns egna MÄTTA svenska produktord — `regnradar`,
+  // `pollenprognos` med björk och gräs i stället för oliv och ambrosia, `medeltemperatur`
+  // i stället för `klimat`, `soltimmar` med december som det ord marknaden faktiskt lägger
+  // till — och den nämner LÄNET, som varje svensk konkurrent bär och som våra sidor inte
+  // nämnde någonstans i löpande text. undefined överallt annars, Finland och Åland
+  // inräknade, och ViewProse kastar bort det.
+  const svContext = svCityCopy("uv", lang, city);
 
   // What today and this week make of what the latitude allows — where true solar noon actually
   // falls against the clock, how broad the day's dose is against the peak the page prints five
@@ -662,7 +671,7 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
 
 
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[sunContext, uvStory, deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, itContext, esContext, jaContext, elContext]} />
+      <ViewProse paragraphs={[sunContext, uvStory, deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, itContext, esContext, jaContext, elContext, svContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

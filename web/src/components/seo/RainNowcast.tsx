@@ -3,6 +3,7 @@
 // short-range "is it raining now, when does it start, when does it stop?" nowcast for roughly the
 // next two hours, with an hourly rain-probability outlook underneath. Degrades to the hourly series
 // where the 15-minute data is unavailable. All copy localized via ps(lang, "nowcast.…").
+import { svCityCopy } from "@/lib/seo/sv-city-copy";
 import type { ReactNode } from "react";
 import { dtf } from "@/lib/intl-cache";
 import Link from "next/link";
@@ -420,6 +421,14 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
   // αντικειμένου. Ο νομός, ο τύπος κλίματος και η λέξη της όψης μπαίνουν από εδώ.
   // undefined σε κάθε άλλη γλώσσα και κάθε άλλη χώρα. Δες lib/seo/el-city-copy.
   const elContext = elCityCopy("nowcast", lang, city);
+  // Och den svenska paragrafen, för svenska orter på den svenska versionen av den här sidan
+  // (lib/seo/sv-city-copy). Den talar vyns egna MÄTTA svenska produktord — `regnradar`,
+  // `pollenprognos` med björk och gräs i stället för oliv och ambrosia, `medeltemperatur`
+  // i stället för `klimat`, `soltimmar` med december som det ord marknaden faktiskt lägger
+  // till — och den nämner LÄNET, som varje svensk konkurrent bär och som våra sidor inte
+  // nämnde någonstans i löpande text. undefined överallt annars, Finland och Åland
+  // inräknade, och ViewProse kastar bort det.
+  const svContext = svCityCopy("nowcast", lang, city);
 
   return (
     <AdsAllowedProvider value={secondaryIndexable}>
@@ -699,7 +708,7 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
 
 
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[siteStory, sunContext, deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, itContext, esContext, jaContext, elContext]} />
+      <ViewProse paragraphs={[siteStory, sunContext, deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, itContext, esContext, jaContext, elContext, svContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

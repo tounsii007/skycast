@@ -247,9 +247,14 @@ describe("the templates that build a title from a place name run it through the 
      // der Route — und sie faengt sie als ROTES MAIN, nicht im Lauf der aendernden Sitzung. Die
      // Entscheidung dagegen, sie zu lockern, bleibt die der griechischen Schicht; hier werden
      // nur die zwei Token nachgezogen.
-     /clampTitle\(alpineTitle \?\? deTitle \?\? frTitle \?\? maghrebTitle \?\? ptTitle \?\? brTitle \?\? lusoTitle \?\? nlTitle \?\? jaTitle \?\? itTitle \?\? elTitle \?\? \(vs \?/],
+     // FUENFTE Verletzung, 09.10.2026: `svTitle` / `svFbTitle` (die schwedische Schicht,
+     // lib/seo/sv-city-copy) — wieder in DERSELBEN Aenderung wie die Kette und wieder in
+     // beiden Zweigen. Der Zaehler steht damit bei fuenf, und er ist das eigentliche
+     // Argument: jede neue Sprachschicht zahlt hier zwei Token. Wer das aendern will,
+     // aendert die Zusage und nicht die Nadel.
+     /clampTitle\(alpineTitle \?\? deTitle \?\? frTitle \?\? maghrebTitle \?\? ptTitle \?\? brTitle \?\? lusoTitle \?\? nlTitle \?\? svTitle \?\? jaTitle \?\? itTitle \?\? elTitle \?\? \(vs \?/],
     [join(APP_DIR, "(intl)", "[lang]", "weather", "[...slug]", "page.tsx"),
-     /clampTitle\(alpineFbTitle \?\? deFbTitle \?\? ptFbTitle \?\? brFbTitle \?\? lusoFbTitle \?\? nlFbTitle \?\? jaFbTitle \?\? itFbTitle \?\? elFbTitle \?\? \(vs \?/],
+     /clampTitle\(alpineFbTitle \?\? deFbTitle \?\? ptFbTitle \?\? brFbTitle \?\? lusoFbTitle \?\? nlFbTitle \?\? svFbTitle \?\? jaFbTitle \?\? itFbTitle \?\? elFbTitle \?\? \(vs \?/],
     ["src/components/seo/AirportWeatherView.tsx", /clampTitle\(s\("metaTitle"/],
     ["src/components/seo/CompareDetailView.tsx", /clampTitle\(interp\(tstr\(lang, "cmp\.metaTitle"\)/],
   ];

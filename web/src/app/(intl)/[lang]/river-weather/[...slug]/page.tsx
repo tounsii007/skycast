@@ -1,3 +1,4 @@
+import { svViewTitle } from "@/lib/seo/sv-city-copy";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { countryName } from "@/lib/seo/place-format";
@@ -44,7 +45,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const countryLoc = localizedCountry(city.countryCode, lang, country);
   // Same-name places carry their region in the <title> here too — the river branch does not,
   // because a river's name is not ambiguous in the way a town's is.
-  const title = riverCity ? ps(lang, "river.metaTitleRiver", { river: localizedRiverName(riverCity.slug ?? "", lang) }) : ps(lang, "river.metaTitle", { city: cityLabelWithRegion(cityLoc, city, lang) });
+  // Den svenska titeln, men BARA på ortsgrenen: en flodsida titlas efter floden, och dess
+  // namn är inte tvetydigt på det sätt som en orts är. Den utlevererade ortstiteln löd
+  // „Flodväder för {c}" — „flodväder" är inget ord som söks. Det mätta är `vattenstånd`,
+  // som i autocomplete bär både orter och vatten direkt efter sig (smhi, luleå, stockholm,
+  // östersjön, vänern, vättern, mälaren). Se lib/seo/sv-city-copy (svViewTitle).
+  const svTitle = riverCity ? undefined : svViewTitle("river", cityLabelWithRegion(cityLoc, city, lang), lang, city);
+  const title = riverCity ? ps(lang, "river.metaTitleRiver", { river: localizedRiverName(riverCity.slug ?? "", lang) }) : (svTitle ?? ps(lang, "river.metaTitle", { city: cityLabelWithRegion(cityLoc, city, lang) }));
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.
   const description = cityVerticalDescription("flood", lang, city, ps(lang, "river.metaDesc", { city: cityLoc, country: countryLoc }));
