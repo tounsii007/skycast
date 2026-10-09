@@ -151,6 +151,76 @@ export const HOULE: Readonly<Partial<Record<Climat, string>>> = {
     "ici la côte est basse et bordée de bancs de vase, si bien que la mer y est courte et chargée plutôt que creusée par une houle",
 };
 
+/**
+ * « EST-CE QUE {ville} EST UNE VILLE HUMIDE ? » — ce que le mot veut dire ICI.
+ *
+ * MESURÉ LE 09.10.2026, et la question est posée telle quelle par Google : le bloc « Autres
+ * questions » de « climat de bordeaux » demande « Est-ce que Bordeaux est une ville humide ? »,
+ * celui de « climat de montpellier » « Est-ce que Montpellier est une ville humide ? », et
+ * « est-ce que brest est une ville humide » renvoie « Quelle est l'humidité à Brest ? »,
+ * « Est-ce qu'il pleut beaucoup à Brest ? » et « Quelle est la ville la plus humide de France ? ».
+ *
+ * LE MOT RECOUVRE DEUX GRANDEURS QUI NE SE SUIVENT PAS, et c'est ce que la page peut dire de
+ * plus utile. Les recherches associées de Brest le montrent d'elles-mêmes : « Nombre de jours
+ * de pluie par ville classement », « Classement des villes les plus pluvieuses de France », et
+ * le titre en tête « Brest, la ville où il pleut le plus SOUVENT : 160 jours par an ». Brest
+ * mène la fréquence et ne mène pas le cumul ; un épisode cévenol d'automne apporte à Montpellier
+ * en un jour ce que Brest reçoit en un mois. Les deux villes sont « humides » dans un sens et
+ * pas dans l'autre.
+ *
+ * Le type de climat tranche laquelle des deux on regarde — c'est donc une proposition par
+ * climat, et aucune ne cite de chiffre que cette table ne porte pas.
+ */
+export const HUMIDITE: Readonly<Record<Climat, string>> = {
+  oceanique:
+    "ici c'est la FRÉQUENCE qui est forte et non le cumul : il pleut souvent et rarement beaucoup à la fois, si bien qu'une ville peut compter parmi celles où il pleut le plus de jours sans figurer parmi les plus arrosées en millimètres",
+  "oceanique-altere":
+    "ici la fréquence l'emporte encore sur le cumul, mais l'été s'assèche nettement à mesure qu'on s'éloigne de la côte",
+  "oceanique-degrade":
+    "ici ni l'une ni l'autre n'est extrême : le ciel est gris bien plus souvent qu'il ne pleut vraiment, et le total de l'année reste modeste",
+  "semi-continental":
+    "ici le cumul vient surtout des orages d'été, tandis que l'hiver reste sec sous des brouillards qui ne donnent pas d'eau",
+  mediterraneen:
+    "ici c'est l'inverse : peu de jours de pluie, mais quelques épisodes d'automne peuvent apporter en une journée ce qu'une ville de l'ouest reçoit en un mois",
+  montagne:
+    "ici tout dépend du versant et de l'altitude, et deux vallées voisines n'ont ni le même nombre de jours de pluie ni le même total",
+  tropical:
+    "ici la question se tranche par la saison : la saison des pluies apporte l'essentiel du total de l'année, la saison sèche presque rien",
+  equatorial:
+    "ici il pleut beaucoup ET souvent, toute l'année, avec deux maxima plutôt qu'un seul",
+};
+
+/**
+ * « Y A-T-IL BEAUCOUP DE SOLEIL ? » — la seconde question du même bloc.
+ *
+ * Mesurée le 09.10.2026 : « Montpellier est-elle la ville la plus ensoleillée de France ? »
+ * sort en « Autres questions » sur « climat de montpellier », et « Ensoleillement Brest
+ * janvier 2026 » en recherche associée sur Brest.
+ *
+ * AUCUNE DE CES PROPOSITIONS NE CLASSE. La question appelle un palmarès — « la plus ensoleillée
+ * de France » — et cette table ne porte pas d'heures d'ensoleillement : y répondre par un rang
+ * serait inventer. Ce qu'elle peut dire est le MÉCANISME, c'est-à-dire pourquoi le soleil est
+ * long ou court sous ce régime-là, et cela ne change pas d'un passage de robot à l'autre.
+ */
+export const SOLEIL: Readonly<Record<Climat, string>> = {
+  oceanique:
+    "le ciel y change vite, de sorte qu'une journée grise l'est rarement d'un bout à l'autre et qu'une éclaircie suit souvent l'averse",
+  "oceanique-altere":
+    "les éclaircies y gagnent du terrain dès qu'on quitte le littoral, et l'été y est sensiblement plus clair que la côte",
+  "oceanique-degrade":
+    "l'hiver y est gris sans être très pluvieux, et c'est l'été qui apporte les journées franchement claires",
+  "semi-continental":
+    "l'hiver y installe des brouillards que le soleil ne perce pas avant le milieu du jour, alors que l'été se dégage vite dès que le vent tombe",
+  mediterraneen:
+    "le soleil y est long précisément parce que la pluie y est courte, peu de jours de pluie laissant beaucoup de journées claires",
+  montagne:
+    "une inversion peut y laisser les hauteurs au soleil pendant que le fond de vallée reste sous la grisaille, et le versant compte autant que la saison",
+  tropical:
+    "le soleil y est haut toute l'année, et c'est la saison des pluies qui décide de l'après-midi plutôt que le calendrier",
+  equatorial:
+    "le soleil y est haut toute l'année, mais la couverture nuageuse y est fréquente et les averses se forment l'après-midi",
+};
+
 /** Clés `<cc>/<slug>` en minuscules, exactement comme city-desc-overrides : le slug est celui
  *  que slugify() produit sur le nom GeoNames de la commune. */
 export const FR_VILLES: Readonly<Record<string, FrVilleFaits>> = {

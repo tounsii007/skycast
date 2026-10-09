@@ -87,6 +87,8 @@ import {
   CLIMAT_MECANIQUE_2,
   CLIMAT_NOM,
   HOULE,
+  HUMIDITE,
+  SOLEIL,
   depIn,
   estPageFrFr,
   frSpotFaits,
@@ -663,6 +665,30 @@ export function frCityFaq(
         : `Un lac se réchauffe plus vite que la mer et garde malgré tout son retard sur l'air : il atteint son maximum à la fin de l'été, quand les jours ont commencé à raccourcir, et sa profondeur décide de la vitesse à laquelle il remonte au printemps. À ${nom}, ${f.cadre}, c'est pourquoi une belle journée de juin ne garantit pas une eau tiède, et pourquoi l'eau reste douce longtemps après les premières fraîcheurs de l'automne.`,
     });
   }
+  // ── « EST-CE QUE {ville} EST UNE VILLE HUMIDE ? » ET « Y A-T-IL BEAUCOUP DE SOLEIL ? » ──
+  //
+  // Les deux sortent en « Autres questions », mesurées le 09.10.2026 : sur « climat de
+  // bordeaux » et « climat de montpellier » pour la première, sur « climat de montpellier »
+  // (« Montpellier est-elle la ville la plus ensoleillée de France ? ») pour la seconde.
+  //
+  // CE QUE LA PREMIÈRE APPORTE est une distinction, pas un chiffre : « humide » recouvre la
+  // FRÉQUENCE des pluies et leur CUMUL, et les deux ne se suivent pas. Brest mène la première
+  // sans mener le second ; un épisode d'automne apporte à Montpellier en un jour ce que Brest
+  // reçoit en un mois. C'est précisément ce que le chiffre du jour ne dit pas, et le type de
+  // climat tranche laquelle des deux grandeurs on regarde.
+  //
+  // CE QUE LA SECONDE NE FAIT PAS est classer. La question appelle un palmarès et cette table
+  // ne porte pas d'heures d'ensoleillement ; la réponse donne le mécanisme et se tait sur le
+  // rang. Inventer un classement se lirait exactement comme le savoir.
+  faq.push({
+    q: `Est-ce que ${nom} est une ville humide ?`,
+    a: `Cela dépend de ce qu'on appelle humide, et les deux mesures ne vont pas ensemble : une ville peut compter beaucoup de JOURS de pluie et recevoir peu de MILLIMÈTRES, ou l'inverse. Sous le ${climat} qui règne à ${nom}, ${f.cadre}, ${HUMIDITE[f.climat]}. C'est pour cela qu'un classement des villes « les plus pluvieuses » change du tout au tout selon qu'il compte les jours ou les hauteurs d'eau.`,
+  });
+  faq.push({
+    q: `Y a-t-il beaucoup de soleil à ${nom} ?`,
+    a: `Le ${climat} décide moins du total d'heures que de la FAÇON dont le soleil se répartit : ${SOLEIL[f.climat]}. À ${nom}, ${f.cadre}, c'est donc la saison et le régime de ciel qui comptent, plus qu'une moyenne annuelle — et le mois à venir se lit mieux sur les normales de saison que sur un palmarès national.`,
+  });
+
   return faq;
 }
 

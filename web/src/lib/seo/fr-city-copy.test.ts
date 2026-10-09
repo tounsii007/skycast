@@ -50,7 +50,9 @@ import {
   frSpotFaits,
   frVilleFaits,
   estPageFrFr,
-  HOULE } from "./fr-city-facts";
+  HOULE,
+  HUMIDITE,
+  SOLEIL } from "./fr-city-facts";
 import { FR_CITY_TITRE, FR_CITY_VIEWS, FR_CITY_GABARITS, FR_SPOT_VIEWS, FR_VUE_TITRE_VUES, frCityCopy, frCityFaq, frCityTitle, frGabarit, frSpotCopy, frViewTitle, frQuartierPhrase } from "./fr-city-copy";
 import { FR_SITUATIONS } from "./fr-city-districts";
 import { frInterpolate } from "./fr-liaison";
@@ -450,7 +452,10 @@ describe("fr-city-copy: die FAQ", () => {
       const faq = frCityFaq("fr", { countryCode: cc.toUpperCase(), name: slug, slug });
       // Eine Frage immer (Klimatyp), dazu je eine fuer den benannten Wind und fuer das
       // Wasser. Beide nur dort, wo die Zeile sie wirklich traegt.
-      const erwartet = 1 + (f.vent ? 1 : 0) + (f.eau ? 1 : 0);
+      // DREI Fragen immer: der Klimatyp, « ville humide » und « beaucoup de soleil » — die
+      // beiden letzten seit dem 09.10.2026, beide im Block « Autres questions » gemessen. Dazu
+      // je eine fuer den benannten Wind und fuer das Wasser, nur wo die Zeile sie traegt.
+      const erwartet = 3 + (f.vent ? 1 : 0) + (f.eau ? 1 : 0);
       if (faq.length !== erwartet) schlecht.push(`${cle}: ${faq.length} Fragen statt ${erwartet}`);
       if (!f.vent && faq.some((x) => /vent souffle/.test(x.q))) schlecht.push(`${cle}: Windfrage ohne Wind`);
       if (!f.eau && faq.some((x) => /température de l'eau/.test(x.q))) schlecht.push(`${cle}: Wasserfrage ohne Wasser`);
@@ -1207,5 +1212,100 @@ describe("fr-city-copy: Radar und Hochwasser", () => {
           .toBeUndefined();
       }
     }
+  });
+});
+
+describe("fr-city-copy: « ville humide » und « beaucoup de soleil »", () => {
+  const ortVon2 = (cle: string) => {
+    const [cc, slug] = cle.split("/");
+    return { countryCode: cc.toUpperCase(), name: slug, slug };
+  };
+
+  it("stellt beide Fragen bei JEDER Gemeinde", () => {
+    const fehlt: string[] = [];
+    for (const cle of Object.keys(FR_VILLES)) {
+      const qs = frCityFaq("fr", ortVon2(cle)).map((x) => x.q);
+      if (!qs.some((q) => /ville humide/.test(q))) fehlt.push(`${cle}: ohne Feuchtefrage`);
+      if (!qs.some((q) => /beaucoup de soleil/.test(q))) fehlt.push(`${cle}: ohne Sonnenfrage`);
+    }
+    expect(fehlt.slice(0, 10)).toEqual([]);
+  });
+
+  it("trennt in der Feuchte-Antwort die JOURS vom CUMUL", () => {
+    // Das ist der gemessene Punkt und nicht Stil: « humide » meint zwei Groessen, die
+    // auseinanderlaufen. Brest fuehrt die Zahl der Regentage (« 160 jours par an », Titel der
+    // ersten Seite am 09.10.2026) und fuehrt den Jahresniederschlag NICHT; ein Herbstepisode
+    // bringt Montpellier an einem Tag, was Brest in einem Monat bekommt. Eine Antwort, die den
+    // Unterschied nicht nennt, beantwortet die Frage nicht.
+    for (const cle of Object.keys(FR_VILLES).slice(0, 60)) {
+      const a = frCityFaq("fr", ortVon2(cle)).find((x) => /ville humide/.test(x.q))!.a;
+      expect(a, cle).toMatch(/JOURS/);
+      expect(a, cle).toMatch(/MILLIMÈTRES/);
+    }
+  });
+
+  it("behauptet beim Sonnenschein KEINEN Rang", () => {
+    // Die Frage ruft nach einem Palmares — « Montpellier est-elle la ville la plus ensoleillée
+    // de France ? » —, und diese Tabelle traegt keine Sonnenstunden. Ein Rang waere erfunden.
+    const RANG = /la plus ensoleill|classement|record de soleil|championne|première ville/i;
+    const fautes: string[] = [];
+    for (const cle of Object.keys(FR_VILLES)) {
+      const a = frCityFaq("fr", ortVon2(cle)).find((x) => /beaucoup de soleil/.test(x.q))?.a ?? "";
+      if (RANG.test(a)) fautes.push(`${cle}: ${a.slice(0, 90)}`);
+    }
+    expect(fautes).toEqual([]);
+  });
+
+  it("gibt keinem Klima die Klausel eines anderen", () => {
+    const fautes: string[] = [];
+    for (const [cle, f] of Object.entries(FR_VILLES)) {
+      const faq = frCityFaq("fr", ortVon2(cle));
+      const h = faq.find((x) => /ville humide/.test(x.q))!.a;
+      const s = faq.find((x) => /beaucoup de soleil/.test(x.q))!.a;
+      for (const [c, t] of Object.entries(HUMIDITE)) {
+        if (c !== f.climat && h.includes(t)) fautes.push(`${cle} (${f.climat}) traegt HUMIDITE von ${c}`);
+      }
+      for (const [c, t] of Object.entries(SOLEIL)) {
+        if (c !== f.climat && s.includes(t)) fautes.push(`${cle} (${f.climat}) traegt SOLEIL von ${c}`);
+      }
+    }
+    expect(fautes.slice(0, 10)).toEqual([]);
+  });
+
+  it("setzt in keinem SATZ zwei Doppelpunkte", () => {
+    // Gefunden am 09.10.2026 beim Gegenlesen: die Vorlage endet auf « … se répartit : » und die
+    // mediterrane Klausel fing selbst mit einem Doppelpunkt an — zwei im selben Satz, was im
+    // Franzoesischen nicht geht. Der bestehende Waechter prueft das an den GABARITEN, nicht an
+    // den FAQ-Antworten; hier fehlte er.
+    const fautes: string[] = [];
+    for (const cle of Object.keys(FR_VILLES)) {
+      for (const { q, a } of frCityFaq("fr", ortVon2(cle))) {
+        for (const phrase of a.split(/(?<=[.!?])\s+/)) {
+          if ((phrase.match(/:/g) ?? []).length > 1) {
+            fautes.push(`${cle} — ${q} : « ${phrase.slice(0, 80)} »`);
+          }
+        }
+      }
+    }
+    expect(fautes.slice(0, 8)).toEqual([]);
+    // …und er faengt wirklich etwas: derselbe Satz mit zwei Doppelpunkten muss rot werden.
+    const faux = "A : b : c.";
+    expect(faux.split(/(?<=[.!?])\s+/).some((p) => (p.match(/:/g) ?? []).length > 1)).toBe(true);
+  });
+
+  it("nennt in keiner der beiden Antworten einen MONAT", () => {
+    // « Quel est le mois le plus chaud ? » steht im selben Block und bleibt UNBEANTWORTET: die
+    // Monatsnormalen liegen in einem geladenen ClimateSite (climate-city-facts), nicht in
+    // dieser Tabelle, und frCityFaq ist synchron. Die Klimaseite zeigt sie dort, wo sie da
+    // sind. Eine geratene Antwort laese sich wie eine gewusste — dieselbe Begruendung, aus der
+    // am 05.10. die Frage nach der besten Reisezeit abgelehnt wurde.
+    const MOIS = /\b(janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)\b/i;
+    const fautes: string[] = [];
+    for (const cle of Object.keys(FR_VILLES)) {
+      for (const x of frCityFaq("fr", ortVon2(cle))) {
+        if (/ville humide|beaucoup de soleil/.test(x.q) && MOIS.test(x.a)) fautes.push(`${cle}: ${x.q}`);
+      }
+    }
+    expect(fautes).toEqual([]);
   });
 });
