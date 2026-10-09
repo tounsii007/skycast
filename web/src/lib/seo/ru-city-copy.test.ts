@@ -98,6 +98,49 @@ describe("russische Ortsschicht: Tabelle und Formregeln", () => {
     }
   });
 
+  it("wiederholt den Ortsnamen nicht als eigenes Wort in seiner eigenen Lage", () => {
+    // „Manchester sitzt in Greater Manchester" war der gemessene Befund der britischen Charge:
+    // eine Lage, die den Ortsnamen wiederholt, liest sich tautologisch. Das abgeleitete ADJEKTIV
+    // eines geographischen Objekts ist dagegen richtig — „Воронежское водохранилище" und
+    // „Смоленско-Московская возвышенность" heissen so.
+    //
+    // ZWEI Ausnahmen, beide gelesen und beide behalten: der Golf von Nachodka und das
+    // Abakan-Becken tragen den Namen der Stadt im Namen des Objekts, und zwar im Nominativ
+    // («в бухтах залива Находка»). Sie stehen hier namentlich, damit die Regel streng bleibt.
+    const ERLAUBT = new Set(["nakhodka"]);
+    const befunde: string[] = [];
+    for (const slug of SLUGS) {
+      if (ERLAUBT.has(slug)) continue;
+      const f = RU_CITY_FACTS[slug];
+      const re = new RegExp(`(^|[^\\p{L}])${f.nom}($|[^\\p{L}])`, "u");
+      for (const k of ["setting", "signature", "second"] as const) {
+        if (re.test(f[k])) befunde.push(`${slug}.${k}`);
+      }
+    }
+    expect(befunde, `Ortsname als eigenes Wort: ${befunde.join(", ")}`).toHaveLength(0);
+  });
+
+  it("beginnt keinen Eigenschaftssatz mit «Город»", () => {
+    // Die Vorlagen setzen unmittelbar vor {Sig} und {Sec} schon „Город стоит {set}." oder
+    // „Город лежит {set}." — ein Satz, der selbst mit «Город» anfängt, ergibt gerendert
+    // «Город стоит на водоразделе Донецкого кряжа. Город стоит на краю московского острова
+    // тепла.» Achtzehn Sätze waren so geschrieben, und gefunden hat es das LESEN des Abzugs.
+    const befunde: string[] = [];
+    for (const slug of SLUGS) {
+      const f = RU_CITY_FACTS[slug];
+      for (const k of ["signature", "second"] as const) {
+        // KEIN Wortgrenzen-Anker hier, und keine Zeichenklasse: der Anker, den man dafür
+        // nähme, ist in JavaScript über [A-Za-z0-9_] definiert und kennt keine kyrillische
+        // Wortgrenze (siehe die Lehre „Wortgrenze ist ASCII"). Für diese Regel ist
+        // startsWith ohnehin genauer — und es kann kein Steuerzeichen einschleppen, was die
+        // erste Fassung ZWEIMAL getan hat: die Escape-Sequenz wurde beim Schreiben der Datei
+        // zu einem BACKSPACE im Quelltext, und gefunden hat ihn der Haus-Typografiewächter.
+        if (f[k].startsWith("Город ") || f[k].startsWith("Города ")) befunde.push(`${slug}.${k}`);
+      }
+    }
+    expect(befunde, `beginnen mit «Город»: ${befunde.join(", ")}`).toHaveLength(0);
+  });
+
   it("setzt den Präpositiv, nicht den Nominativ — und niemals die Ausweichform «в городе»", () => {
     for (const slug of SLUGS) {
       const f = RU_CITY_FACTS[slug];
@@ -309,21 +352,24 @@ describe("russische Ortsschicht: jede Vorlage für jeden Ort", () => {
   });
 
   it("streut die Varianten — der Finalizer darf nicht entarten", () => {
-    // `stableHash % 3` wäre die Quersumme der Zeichencodes: zwei Orte derselben Restklasse zögen
-    // auf JEDER Ansicht dieselbe Vorlage ([[stablehash-entartet-bei-kleinem-modulus]]). Geprüft
+    // `stableHash % 3` waere die Quersumme der Zeichencodes: zwei Orte derselben Restklasse zoegen
+    // auf JEDER Ansicht dieselbe Vorlage ([[stablehash-entartet-bei-kleinem-modulus]]). Geprueft
     // wird die Eigenschaft: kein Paar teilt mehr als zwei Drittel seiner Ansichten.
-    const views = RU_CITY_VIEWS;
+    //
+    // Die Matrix wird EINMAL gebaut und danach verglichen. Die erste Fassung rechnete den Index
+    // innerhalb der Paarschleife neu und brauchte bei 169 Orten rund eine Million Renderungen —
+    // der Test lief in die Zeitschranke, was wie ein Befund aussieht
+    // ([[fresh-worktree-guard-timeouts]]).
+    const matrix = SLUGS.map((slug) => RU_CITY_VIEWS.map((view) => indexVon(view, slug, RU_CITY_FACTS[slug])));
     let schlimmstes = 0;
     let paar = "";
     for (let a = 0; a < SLUGS.length; a++) {
       for (let b = a + 1; b < SLUGS.length; b++) {
         let gleich = 0;
         let zaehlbar = 0;
-        for (const view of views) {
-          const fa = RU_CITY_FACTS[SLUGS[a]];
-          const fb = RU_CITY_FACTS[SLUGS[b]];
-          const ia = indexVon(view, SLUGS[a], fa);
-          const ib = indexVon(view, SLUGS[b], fb);
+        for (let v = 0; v < RU_CITY_VIEWS.length; v++) {
+          const ia = matrix[a][v];
+          const ib = matrix[b][v];
           if (ia === undefined || ib === undefined) continue;
           zaehlbar++;
           if (ia === ib) gleich++;
@@ -383,15 +429,31 @@ describe("russische Ortsschicht: der Titel", () => {
     }
   });
 
-  it("behält «по часам» und «на 10 дней», wo das Budget es zulässt", () => {
-    // Die gemessene Eigenschaft der gewählten Leiter: ALLE Orte dieser Charge behalten beide
-    // Begriffe. Der Wächter prüft das als Eigenschaft, nicht als Zahl — eine spätere Charge mit
-    // einem längeren Namen darf auf eine kürzere Stufe fallen, aber nicht unbemerkt alle.
-    const ohne = SLUGS.filter((s) => {
-      const t = ruCityTitle("ru", ort(s)) ?? "";
-      return !(t.includes("по часам") && t.includes("на 10 дней"));
-    });
-    expect(ohne, `diese Orte verlieren einen der beiden Begriffe: ${ohne.join(", ")}`).toHaveLength(0);
+  it("behält in JEDEM Titel «на 10 дней» — den stärkeren der beiden Begriffe", () => {
+    // Das ist die Eigenschaft, die nicht verhandelbar ist: «на 10 дней» steht in 20 von 20
+    // Vervollständigungen und liegt auf Trends bei 36,3, «по часам» bei 6,3. Fällt ein Titel auf
+    // eine kürzere Stufe, dann opfert er das schwächere Wort — nie dieses.
+    const ohne = SLUGS.filter((s) => !(ruCityTitle("ru", ort(s)) ?? "").includes("на 10 дней"));
+    expect(ohne, `ohne Horizontwort: ${ohne.join(", ")}`).toHaveLength(0);
+  });
+
+  it("opfert «по часам» vor «сегодня» und nennt die zwei Orte, die beide verlieren", () => {
+    // Die Reihenfolge der Leiter ist gemessen: «погода сегодня» steht auf Trends bei 62,0,
+    // «погода по часам» bei 6,3. Also fällt zuerst das schwächere Wort. Über die 169 Orte:
+    // 101 tragen alle drei Begriffe, 66 verlieren «по часам», und genau ZWEI fallen bis auf die
+    // letzte Stufe, weil ihr Präpositiv 20 und 25 Zeichen lang ist. Die beiden stehen hier
+    // NAMENTLICH — eine spätere Charge, die einem dritten Ort «сегодня» nimmt, wird rot und muss
+    // gelesen werden ([[waechter-prueft-die-falsche-grundgesamtheit]]).
+    const ohneSegodnja = SLUGS.filter((s) => !(ruCityTitle("ru", ort(s)) ?? "").includes("сегодня"));
+    expect([...ohneSegodnja].sort()).toEqual(["komsomolsk-on-amur", "petropavlovsk-kamchatsky"]);
+    // Und das schwächere Wort darf fehlen, aber nie bei einem Ort, bei dem noch Platz dafür wäre:
+    // wo «по часам» fehlt, passt die vollste Stufe NICHT ins Budget.
+    for (const slug of SLUGS) {
+      const t = ruCityTitle("ru", ort(slug)) ?? "";
+      if (t.includes("по часам")) continue;
+      const voll = RU_TITEL_STUFEN[0](ruVPrep(RU_CITY_FACTS[slug]));
+      expect(titleWidth(voll), `${slug}: „${voll}" haette gepasst`).toBeGreaterThan(TITLE_BODY_BUDGET);
+    }
   });
 
   it("hält jede Stufe der Leiter für sich im Budget, mit dem längsten Präpositiv der Tabelle", () => {
@@ -424,7 +486,11 @@ describe("die beiden Formen, die nur das PAAR kennt", () => {
 
   it("stellt das Verb in den Plural, wo der Name einer ist", () => {
     // «Набережные Челны стоЯТ», «Чебоксары стоЯТ». Der Entwurf schrieb „Набережные Челны стоит".
-    const soll = new Set(["Набережные Челны", "Чебоксары"]);
+    // Jeder Name, der ein PLURAL ist. Die Liste wächst mit der Tabelle, und das ist Absicht:
+    // Химки, Шахты, Березники, Мытищи, Люберцы und Великие Луки sind mit der zweiten Charge
+    // dazugekommen, und genau dieser Test hat es gesagt.
+    const soll = new Set(["Набережные Челны", "Чебоксары", "Химки", "Шахты", "Березники",
+      "Мытищи", "Люберцы", "Великие Луки"]);
     for (const slug of SLUGS) {
       const f = RU_CITY_FACTS[slug];
       expect(!!f.pl, `${f.nom}: pl ist ${!!f.pl}`).toBe(soll.has(f.nom));
