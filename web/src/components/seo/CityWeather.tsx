@@ -60,6 +60,7 @@ import { daCityFaq, daCityProfile } from "@/lib/seo/da-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { jaCityCopy, jaCityH1 } from "@/lib/seo/ja-city-copy";
 import { elCityCopy, elCityFaq } from "@/lib/seo/el-city-copy";
+import { ruCityCopy } from "@/lib/seo/ru-city-copy";
 import { deCityCopy, deCityProfile } from "@/lib/seo/de-city-copy";
 import { alpineCityCopy } from "@/lib/seo/alpine-city-copy";
 import { citySiteParagraph } from "@/lib/seo/city-site-facts";
@@ -973,11 +974,18 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         // 50,000 in those four countries carry no hand-written portrait, so their main page had
         // no place-specific sentence at all — only the latitude paragraph every city shares.
         ?? naCityCopy("weather", lang, city)
-        // Og det danske afsnit for danske steder paa dansk. Her er tilfaeldet stort: af de
-        // 50 danske steder i sitemappet har kun FIRE et haandskrevet portraet
-        // (Koebenhavn, Aarhus, Odense, Aalborg). De oevrige 46 havde paa hovedsiden —
-        // den eneste danske side, der indekseres for et sted af deres stoerrelse — ingen
-        // stedegen saetning overhovedet. Se lib/seo/da-city-copy.
+        // Und der russische Absatz fuer russische Orte, zuletzt in der Kette, weil es die
+        // breiteste Tuer dieser Charge ist: von den 63 Staedten ab 300.000 Einwohnern haben nur
+        // SECHS ein handgeschriebenes Portrait (Moskau, Sankt Petersburg, Nowosibirsk,
+        // Jekaterinburg, Kasan, Sotschi). Die anderen 57 trugen auf ihrer Hauptseite — der
+        // einzigen, die unter 50.000 Einwohnern ueberhaupt indexiert — keinen ortseigenen Satz,
+        // und ihr NAME stand dort lateinisch. Siehe lib/seo/ru-city-copy.
+        ?? ruCityCopy("weather", lang, city)
+        // Og det danske afsnit for danske steder paa dansk: af de 50 danske steder i
+        // sitemappet har kun FIRE et haandskrevet portraet (Koebenhavn, Aarhus, Odense,
+        // Aalborg). De oevrige 46 havde paa hovedsiden — den eneste danske side, der
+        // indekseres for et sted af deres stoerrelse — ingen stedegen saetning
+        // overhovedet. Se lib/seo/da-city-copy.
         ?? daCityProfile(lang, city));
 
   // Up to two derived sentences about THIS city right now, at most one per family, silent where the

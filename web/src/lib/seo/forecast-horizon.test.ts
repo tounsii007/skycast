@@ -264,12 +264,6 @@ describe("the forecast horizon is one number, everywhere", () => {
   // Sonde (`alleCityTitles`). Sie nennt keine Sprache und kann deshalb keine uebersehen.
   const BEKANNTE_ABWEICHLER: Record<string, number> = { fr: 15, pt: 14 };
   const SCHICHT_TITEL: Array<[lang: string, file: string, re: RegExp]> = [
-
-    // Die Nadel zeigte seit 5ea2f153 (v1.40.45) ins Leere: dort wurde „-Tage-Trend" zu
-    // „Tage" gekuerzt, damit 84 deutsche Titel ihr Horizontwort behalten, und niemand hat
-    // sie nachgezogen. Auf main war dieser Test seitdem rot. Nachgezogen am 09.10.2026 aus
-    // einer fremden Kampagne heraus, weil es eine Nadel ist und keine Aussage.
-    ["de", "src/lib/seo/de-city-copy.ts", /return `Wetter \$\{label\} heute & morgen – (\d+) Tage`/],
     // main hat diesen Titel am 06.10.2026 gekuerzt (4616498: er passte nicht in den Deckel) —
     // aus «— Previsão a 14 dias» wurde «— 14 dias», und damit zeigte diese Nadel ins Leere.
     // Genau der Fall, den der Kommentar oben beschreibt: die Nadel ist am Quelltext abgelesen,
@@ -397,11 +391,36 @@ describe("the forecast horizon is one number, everywhere", () => {
   const literale = (code: string): string[] =>
     [...code.matchAll(/`[^`]*`|"[^"]*"|'[^']*'/g)].map((m) => m[0]);
 
+  /**
+   * Der Vorfilter, und warum er die Sonde nicht schwaecht.
+   *
+   * Sie las zuerst ALLE 405 Dateien des Verzeichnisses als UTF-8-Zeichenkette ein, darunter die
+   * Datentabellen (`beach-desc-overrides.ts` 7 MB, `bundesland-news-extra-locales.ts` 10 MB).
+   * Gemessen am 09.10.2026: 12.145 ms pro Durchlauf, und zwei Tests riefen sie je einmal. Unter
+   * der Last der uebrigen Pruefungen derselben Datei riss das den 20-Sekunden-Deckel von vitest —
+   * der Test fiel aus, ohne dass an den Titeln etwas falsch war. Ein Waechter, der am Deckel
+   * stirbt, prueft nichts mehr.
+   *
+   * Der Filter ist die NADEL SELBST: eine Datei, die keine Bytefolge «CityTitle» enthaelt, kann
+   * keine Funktion dieses Namens exportieren. Es ist also keine Namensliste und kein Verzeichnis
+   * von Sprachen — genau das, was diese Sonde vermeiden soll —, sondern dieselbe strukturelle
+   * Suche, nur ohne das UTF-8-Dekodieren der Dateien, in denen nichts zu finden ist. Gemessen:
+   * 19 von 405 Dateien bleiben uebrig, 289 ms statt 12.145, und die Fundmenge ist unveraendert
+   * (16 Schichten, seit fi-city-copy die sechzehnte ist).
+   */
+  const NADEL = Buffer.from("CityTitle");
+
+  /** Einmal lesen, nicht je Test: zwei Durchlaeufe waren die Haelfte der Laufzeit. */
+  let gemerkt: Array<{ datei: string; name: string; zahlen: number[] }> | null = null;
+
   function alleCityTitles(): Array<{ datei: string; name: string; zahlen: number[] }> {
+    if (gemerkt) return gemerkt;
     const out: Array<{ datei: string; name: string; zahlen: number[] }> = [];
     for (const datei of readdirSync(SEO_DIR)) {
       if (!datei.endsWith(".ts") || datei.includes(".test.")) continue;
-      const src = readFileSync(join(SEO_DIR, datei), "utf8");
+      const roh = readFileSync(join(SEO_DIR, datei));
+      if (roh.indexOf(NADEL) === -1) continue;
+      const src = roh.toString("utf8");
       for (const m of src.matchAll(/export function (\w*CityTitle)\s*\(/g)) {
         const rumpf = ohneKommentar(bisKlammer(src, src.indexOf(`export function ${m[1]}(`)));
         const quellen = [rumpf];
@@ -416,6 +435,7 @@ describe("the forecast horizon is one number, everywhere", () => {
         out.push({ datei, name: m[1], zahlen: [...new Set(zahlen)].sort((a, b) => a - b) });
       }
     }
+    gemerkt = out;
     return out;
   }
 

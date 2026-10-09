@@ -252,9 +252,14 @@ describe("the templates that build a title from a place name run it through the 
      // woertliche Nadel ihren Preis zurueckgezahlt: die erste Kette war verdrahtet, die
      // ZWEITE nicht, und nur die zweite Nadel hat es gesagt. Ohne sie haette der finnische
      // Titel auf dem Rueckfallzweig gefehlt — still, und nur dort.
-     /clampTitle\(alpineTitle \?\? deTitle \?\? frTitle \?\? maghrebTitle \?\? ptTitle \?\? brTitle \?\? lusoTitle \?\? nlTitle \?\? fiTitle \?\? daTitle \?\? jaTitle \?\? itTitle \?\? elTitle \?\? \(vs \?/],
+     // `ruTitle`/`ruFbTitle` eingehaengt am selben Tag (russische Ortsschicht,
+     // lib/seo/ru-city-copy), ebenfalls in DERSELBEN Aenderung und in beiden Zweigen — und
+     // ebenfalls in beiden Nadeln. Die beiden Schichten sind im Merge aufeinandergetroffen:
+     // genau diese zwei Zeilen waren der Konflikt, und er war lauter als jedes stille
+     // Auslassen. Das ist die sechste Beruehrung dieser Zusage.
+     /clampTitle\(alpineTitle \?\? deTitle \?\? frTitle \?\? maghrebTitle \?\? ptTitle \?\? brTitle \?\? lusoTitle \?\? nlTitle \?\? fiTitle \?\? daTitle \?\? jaTitle \?\? itTitle \?\? elTitle \?\? ruTitle \?\? \(vs \?/],
     [join(APP_DIR, "(intl)", "[lang]", "weather", "[...slug]", "page.tsx"),
-     /clampTitle\(alpineFbTitle \?\? deFbTitle \?\? ptFbTitle \?\? brFbTitle \?\? lusoFbTitle \?\? nlFbTitle \?\? fiFbTitle \?\? daFbTitle \?\? jaFbTitle \?\? itFbTitle \?\? elFbTitle \?\? \(vs \?/],
+     /clampTitle\(alpineFbTitle \?\? deFbTitle \?\? ptFbTitle \?\? brFbTitle \?\? lusoFbTitle \?\? nlFbTitle \?\? fiFbTitle \?\? daFbTitle \?\? jaFbTitle \?\? itFbTitle \?\? elFbTitle \?\? ruFbTitle \?\? \(vs \?/],
     ["src/components/seo/AirportWeatherView.tsx", /clampTitle\(s\("metaTitle"/],
     ["src/components/seo/CompareDetailView.tsx", /clampTitle\(interp\(tstr\(lang, "cmp\.metaTitle"\)/],
   ];
