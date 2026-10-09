@@ -27,9 +27,9 @@ import { clampTitle, titleWidth, TITLE_BODY_BUDGET } from "./title-clamp";
 // entweder ein Tippfehler oder ein Ort, der gar nicht indexiert wird — in beiden Fällen Arbeit,
 // die ins Leere geht.
 const BELEGT: Record<AlpineLand, readonly string[]> = {
-  AT: ["amstetten", "bad-hofgastein", "bad-voslau", "baden", "bludenz", "bregenz", "bruck-an-der-mur", "deutschlandsberg", "dornbirn", "eisenstadt", "feldbach", "feldkirch", "feldkirchen-in-karnten", "ganserndorf", "gmund", "graz", "gussing", "hall-in-tirol", "hallein", "hermagor", "hohenems", "hollabrunn", "horn", "imst", "innsbruck", "ischgl", "jennersdorf", "kapfenberg", "kitzbuhel", "klagenfurt-am-worthersee", "klosterneuburg", "knittelfeld", "korneuburg", "krems-an-der-donau", "kufstein", "landeck", "leibnitz", "leoben", "leonding", "lienz", "lilienfeld", "linz", "lustenau", "marchtrenk", "mattersburg", "mayrhofen", "melk", "modling", "neunkirchen", "neusiedl-am-see", "oberwart", "perchtoldsdorf", "ried-im-innkreis", "rust", "saalfelden-am-steinernen-meer", "salzburg", "sankt-johann-in-tirol", "sankt-polten", "sankt-veit-an-der-glan", "schladming", "schwaz", "schwechat", "seefeld-in-tirol", "solden", "spittal-an-der-drau", "steyr", "stockerau", "telfs", "ternitz", "traiskirchen", "traun", "vienna", "villach", "vocklabruck", "voitsberg", "volkermarkt", "wels", "wiener-neustadt", "wolfsberg", "worgl", "zell-am-see"],
+  AT: ["altach", "amstetten", "attnang-puchheim", "bad-gastein", "bad-hofgastein", "bad-radkersburg", "bad-voslau", "baden", "berndorf", "bischofshofen", "bludenz", "bregenz", "bruck-an-der-mur", "brunn-am-gebirge", "deutschlandsberg", "dornbirn", "ebreichsdorf", "eisenstadt", "feldbach", "feldkirch", "feldkirchen-in-karnten", "finkenstein-am-faaker-see", "furstenfeld", "ganserndorf", "gerasdorf-bei-wien", "gleisdorf", "gmund", "gotzis", "gratwein", "graz", "grieskirchen", "gross-enzersdorf", "guntramsdorf", "gussing", "hall-in-tirol", "hallein", "hard", "hartberg", "hermagor", "hohenems", "hollabrunn", "horn", "imst", "innsbruck", "ischgl", "jennersdorf", "judenburg", "kapfenberg", "kaprun", "kitzbuhel", "klagenfurt-am-worthersee", "klosterneuburg", "knittelfeld", "koflach", "korneuburg", "krems-an-der-donau", "kufstein", "landeck", "lauterach", "lech", "leibnitz", "leoben", "leonding", "lienz", "liezen", "lilienfeld", "linz", "lustenau", "marchtrenk", "matrei-in-osttirol", "mattersburg", "mayrhofen", "melk", "mistelbach", "mittersill", "modling", "murau", "nenzing", "neunkirchen", "neusiedl-am-see", "oberpullendorf", "oberwart", "perchtoldsdorf", "perg", "purkersdorf", "rankweil", "reutte", "ried-im-innkreis", "rum", "rust", "saalfelden-am-steinernen-meer", "salzburg", "sankt-andra", "sankt-johann-im-pongau", "sankt-johann-in-tirol", "sankt-polten", "sankt-veit-an-der-glan", "scharding", "scheibbs", "schladming", "schwanenstadt", "schwaz", "schwechat", "seefeld-in-tirol", "seekirchen-am-wallersee", "seiersberg", "solden", "spittal-an-der-drau", "steyr", "stockerau", "strasshof-an-der-nordbahn", "tamsweg", "telfs", "ternitz", "traiskirchen", "traun", "trofaiach", "tulln", "vienna", "villach", "vocklabruck", "voitsberg", "volkermarkt", "waidhofen-an-der-thaya", "waidhofen-an-der-ybbs", "weiz", "wels", "wiener-neudorf", "wiener-neustadt", "wolfsberg", "wolfurt", "worgl", "zell-am-see", "zwettl-an-der-rodl"],
   LI: ["balzers", "eschen", "gamprin", "mauren", "planken", "ruggell", "schaan", "schellenberg", "triesen", "triesenberg", "vaduz"],
-  CH: ["aarau", "affoltern-am-albis", "altdorf", "appenzell", "arbon", "baar", "baden", "basel", "bellinzona", "bern", "biel-bienne", "brugg", "bulach", "bulle", "chur", "delemont", "dietikon", "einsiedeln", "emmen", "frauenfeld", "fribourg", "geneva", "glarus", "herisau", "hinwil", "horgen", "horw", "interlaken", "koniz", "kreuzlingen", "kriens", "la-chaux-de-fonds", "lancy", "lausanne", "liestal", "locarno", "lucerne", "lugano", "luzern", "meilen", "mendrisio", "monthey", "montreux", "morges", "neuchatel", "nyon", "olten", "opfikon", "rapperswil", "rapperswil-jona", "renens", "riehen", "sankt-gallen", "sarnen", "schaffhausen", "schwyz", "sierre", "sitten", "solothurn", "stans", "thun", "uster", "vernier", "vevey", "wetzikon", "wil", "winterthur", "yverdon-les-bains", "zofingen", "zug", "zurich"],
+  CH: ["aarau", "acquarossa", "affoltern-am-albis", "aigle", "altdorf", "appenzell", "arbon", "arlesheim", "arth", "baar", "bad-zurzach", "baden", "basel", "bellinzona", "bern", "biel-bienne", "bremgarten", "brig", "brugg", "bulach", "bulle", "cevio", "chur", "conthey", "delemont", "dielsdorf", "dietikon", "domat", "echallens", "ecublens", "einsiedeln", "emmen", "frauenfeld", "freiburg", "fribourg", "geneva", "gersau", "glarus", "herisau", "hinwil", "hochdorf", "horgen", "horw", "interlaken", "koniz", "kreuzlingen", "kriens", "kussnacht", "la-chaux-de-fonds", "lancy", "landquart", "langnau", "laufen", "laufenburg", "lausanne", "le-locle", "lenzburg", "leuk", "lichtensteig", "liestal", "locarno", "lucerne", "lugano", "luzern", "mannedorf", "meilen", "mendrisio", "monthey", "montreux", "morges", "moutier", "neuchatel", "neuenburg", "nyon", "olten", "opfikon", "ostermundigen", "payerne", "pfaffikon", "porrentruy", "rapperswil", "rapperswil-jona", "raron", "renens", "rheinfelden", "riehen", "romanshorn", "sankt-gallen", "sargans", "sarnen", "schaffhausen", "schupfheim", "schwyz", "sierre", "sissach", "sitten", "solothurn", "stans", "suhr", "sursee", "tafers", "thun", "tiefencastel", "unterkulm", "uster", "vernier", "vevey", "visp", "waldenburg", "weinfelden", "wetzikon", "wil", "willisau", "winterthur", "yverdon-les-bains", "zofingen", "zug", "zurich", "zurich-kreis-10", "zurich-kreis-11", "zurich-kreis-12", "zurich-kreis-2", "zurich-kreis-3", "zurich-kreis-4-aussersihl", "zurich-kreis-6", "zurich-kreis-7", "zurich-kreis-9"],
 };
 
 /** Zwei Schweizer DOPPELSEITEN: `luzern`/`lucerne` und `sankt-gallen`/`saint-gallen` sind beide
@@ -392,11 +392,48 @@ describe("Alpenraum-Ortsschicht — die Nebenansichts-Titel", () => {
     },
   };
 
-  /** Wie oft der Schwanz am 09.10.2026 ganz wegfiel. Darf sinken, nicht steigen. */
+  /**
+   * Wie oft der Schwanz ganz wegfiel. Darf sinken, nicht steigen.
+   *
+   * ── NEU GEMESSEN 09.10.2026 ABENDS, weil der KORPUS gewachsen ist ─────────────────────────
+   *
+   * Die erste Messung lief über 81 österreichische Orte. Die Enumeration der Bezirkshauptstädte
+   * (Wikidata plus Live-Sonde über 428 Slug-Varianten) hat 53 weitere gefunden, also 134. Eine
+   * Ratsche, die ABSOLUTE Vorkommen zählt, steigt bei so einem Zuwachs mechanisch mit — und
+   * „Hochsetzen ist von Abschwächen nicht zu unterscheiden“, solange niemand nachweist, welche
+   * der beiden Ursachen vorliegt.
+   *
+   * Der Nachweis ist hier geführt, Ort für Ort. Jede Erhöhung geht ausschließlich auf NEU
+   * hinzugekommene Langnamen zurück; kein vorher gemessener Ort ist zurückgefallen:
+   *
+   *     climate  2 → 5    die zwei alten bleiben, dazu finkenstein-am-faaker-see,
+   *                       seekirchen-am-wallersee, strasshof-an-der-nordbahn
+   *     pollen   2 → 4    die zwei alten bleiben, dazu finkenstein, strasshof
+   *     air      6 → 12   die sechs alten bleiben, dazu finkenstein, sankt-johann-im-pongau,
+   *                       seekirchen, strasshof, waidhofen-an-der-thaya, waidhofen-an-der-ybbs
+   *
+   * GESUNKEN ist dagegen der UV-Titel, und zwar nicht von selbst: `UV-Index {city} heute –
+   * 7-Tage-Vorhersage` verlor den Schwanz bei 26 der 134 Orte. Die Vorlage heisst jetzt
+   * `… – 7 Tage`, und damit sind es NOCH EINER. Der Horizontbegriff überlebt dadurch bei 25
+   * Orten mehr als vorher — die Kürzung ist also keine Beschwichtigung des Wächters, sondern
+   * genau die Verbesserung, auf die er gezeigt hat.
+   *
+   * DASSELBE AUF DER FRANZÖSISCHEN SEITE: `Radar de pluie {city} – les 2 prochaines heures`
+   * verlor den Schwanz bei 38 der 115 Schweizer Orte. Die Vorlage heisst jetzt
+   * `… – les 2 heures à venir`, und damit sind es SIEBEN — weniger als die 17, die bei nur 70
+   * Orten gemessen waren. Auch hier ist die Kürzung die Verbesserung, nicht die Beschwichtigung.
+   *
+   * Die Zahlen unten sind die Ist-Werte vom 09.10.2026 abends, über 115 Schweizer, 134
+   * österreichische und 11 liechtensteinische Orte. Sie sind FESTGEZOGEN, nicht gerundet: eine
+   * Ratsche, die über dem Ist steht, prüft nichts.
+   *
+   * Die Rate zur Einordnung, falls der Korpus wieder wächst: climate 3,7 %, pollen 3,0 %,
+   * air 9,0 % der 134 österreichischen Orte.
+   */
   const OHNE_SCHWANZ: Record<string, Record<string, number>> = {
-    "CH/de": { rain: 0, uv: 4, climate: 0, pollen: 0, air: 0 },
-    "CH/fr": { rain: 17, uv: 0, climate: 0, pollen: 0, air: 4 },
-    "AT/de": { rain: 0, uv: 13, climate: 2, pollen: 2, air: 6 },
+    "CH/de": { rain: 0, uv: 0, climate: 0, pollen: 0, air: 0 },
+    "CH/fr": { rain: 7, uv: 0, climate: 0, pollen: 0, air: 4 },
+    "AT/de": { rain: 0, uv: 1, climate: 5, pollen: 4, air: 12 },
     "LI/de": { rain: 0, uv: 0, climate: 0, pollen: 0, air: 0 },
   };
 
@@ -416,7 +453,14 @@ describe("Alpenraum-Ortsschicht — die Nebenansichts-Titel", () => {
             gesehen++;
             const wo = `${land}/${lang}/${slug}/${v}`;
             if (titleWidth(t!) > TITLE_BODY_BUDGET) ueber.push(`${wo}: ${titleWidth(t!)} – „${t}"`);
-            if (!t!.includes(name)) ohneName.push(`${wo}: „${t}"`);
+            // Der Name darf KONTRAHIERT erscheinen. „Climat de Le Locle" ist falsches
+            // Französisch; `frInterpolate` macht daraus richtig „Climat du Locle", und damit
+            // steht der Artikel nicht mehr beim Namen. Eine Prüfung auf die wörtliche
+            // Zeichenkette hielte genau die KORREKTE Form für einen Fehler — denselben Fall
+            // beschreibt [[franzoesische-praeposition-frisst-den-artikel-im-keep]] für „à Le
+            // Kram" → „au Kram". Geprüft wird deshalb der Namensrumpf ohne führenden Artikel.
+            const rumpf = lang === "fr" ? name.replace(/^(Le|La|Les|L')\s*/, "") : name;
+            if (!t!.includes(name) && !t!.includes(rumpf)) ohneName.push(`${wo}: „${t}"`);
             if (!t!.includes(KOPFWORT[lang][v])) ohneKopfwort.push(`${wo}: „${t}"`);
             // Kein Trennzeichen mehr im Ergebnis heisst: der Schwanz ist ganz weg.
             if (!t!.includes(" – ")) ohneSchwanz++;

@@ -575,7 +575,7 @@ const TITEL_ANSICHT: Record<AlpineLang, Record<string, string>> = {
     // Wortwahl des Muttersprachlers stehen. „UV-Index {city} – heute & 7 Tage“ haette 98–100 %
     // gebracht, zerlegt aber das Kompositum und holt `heute` aus dem Kopf; das ist eine
     // Keyword-Entscheidung, die diese Messung nicht hergibt.
-    uv: "UV-Index {city} heute – 7-Tage-Vorhersage",
+    uv: "UV-Index {city} heute – 7 Tage",
     climate: "Klimatabelle {city} – Monatswerte & Rekorde",
     pollen: "Pollenflug {city} heute – Gräser & Birke",
     // Der breiteste oesterreichische Name („Saalfelden am Steinernen Meer“, 29) laesst den Kopf
@@ -589,7 +589,7 @@ const TITEL_ANSICHT: Record<AlpineLang, Record<string, string>> = {
     // Schwelle, also bleibt die Formulierung; ein Komma (« en direct, les 2 prochaines heures »)
     // haette den Wegfall auf 0 % gedrueckt, dafuer aber `les 2 prochaines heures` selbst auf
     // 1 % — es verschiebt nur, welche Haelfte stirbt, und erfindet dazu « en direct ».
-    rain: "Radar de pluie {city} – les 2 prochaines heures",
+    rain: "Radar de pluie {city} – les 2 heures à venir",
     uv: "Indice UV {city} – aujourd'hui et demain",
     climate: "Climat de {city} – moyennes mensuelles & records",
     pollen: "Pollens {city} – graminées, bouleau & armoise",

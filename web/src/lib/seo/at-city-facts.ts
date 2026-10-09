@@ -813,6 +813,510 @@ export const atStadtFakten: Record<string, AlpineStadtFakten> = {
       zweitens: "Das enge Tal sammelt an klaren Nächten die Kaltluft der umliegenden Hänge, weshalb die Tiefstwerte unter denen der Hanglagen bleiben",
     },
   },
+
+  // ── DRITTE CHARGE: die Bezirkshauptstädte, die ich beim ersten Mal übersehen habe ──────────
+  //
+  // Die zweite Charge meldete „Österreich vollständig". Das galt gegen MEINE Kandidatenliste,
+  // nicht gegen den indexierbaren Bestand — und übersehen war eine ganze KLASSE: die
+  // Bezirkshauptstädte. Sie liegen fast alle unter 20.000 Einwohnern und kommen über die
+  // Verwaltungssitz-Ausnahme herein, genau wie Liechtensteins Gemeinden.
+  //
+  // Die Gegenprobe lief diesmal über eine UNABHÄNGIGE Quelle: Wikidata lieferte die Hauptorte
+  // aller politischen Bezirke und alle Gemeinden ab 9.000 Einwohnern, daraus 428 Slug-Varianten
+  // (die Slug-Regel des Ortsspeichers ist nicht durchgängig — „Sankt Pölten" wird
+  // `sankt-polten`, „St. Moritz" aber `st-moritz`), und jede davon wurde live sondiert.
+  // Ergebnis: 134 belegte österreichische Orte statt der 81, die ich für alle gehalten hatte.
+  oberpullendorf: {
+    kt: "", hoehe: 246,
+    de: {
+      regionIn: "im Burgenland",
+      lage: "im mittelburgenländischen Becken zwischen Ödenburger Gebirge und Buckliger Welt",
+      praegung: "Das Becken liegt im Übergang zwischen pannonischer Trockenheit und dem feuchteren Alpenostrand, was die Sommer heiß und die Niederschläge unbeständig macht",
+      zweitens: "Die geschützte Mulde begünstigt den Rotwein, und die Vegetationszeit beginnt hier früher als in den Hügeln ringsum",
+    },
+  },
+
+  // ── Kärnten ───────────────────────────────────────────────────────────────────────────────
+  "finkenstein-am-faaker-see": {
+    kt: "", hoehe: 569,
+    de: {
+      regionIn: "in Kärnten",
+      lage: "zwischen dem See und der Nordflanke des Mittagskogels",
+      praegung: "Die Karawanken im Süden lassen mediterrane Luft über die Pässe herein, und der See erwärmt sich im Sommer stärker als jedes andere Gewässer dieser Höhe",
+      zweitens: "Bei südlicher Anströmung staut sich feuchte Adrialuft an der Gebirgswand, und die Niederschläge fallen dann in kurzer Zeit und kräftig",
+    },
+  },
+  "sankt-andra": {
+    kt: "", hoehe: 430,
+    de: {
+      regionIn: "in Kärnten",
+      lage: "im Lavanttal zwischen Koralpe und Saualpe, südlich der Bezirkshauptstadt",
+      praegung: "Das beidseitig gefasste Tal liegt im Regenschatten und gehört zu den trockeneren und wärmeren Gegenden des Landes",
+      zweitens: "In der flachen Talsohle sammelt sich an klaren Nächten Kaltluft, und der Nebel hält sich im Herbst länger als an den Hängen",
+    },
+  },
+
+  // ── Land Salzburg ─────────────────────────────────────────────────────────────────────────
+  bischofshofen: {
+    kt: "", hoehe: 558,
+    de: {
+      regionIn: "im Land Salzburg",
+      lage: "im Salzachtal am Eingang zum Pongau, unter den Wänden des Hochkönigs",
+      praegung: "Der Kalkstock im Nordwesten staut die anströmende Luft, und die Niederschlagssumme liegt über der des Salzburger Beckens",
+      zweitens: "Das enge Tal mit hohen Wänden auf beiden Seiten verkürzt den Sonnentag im Hochwinter erheblich",
+    },
+  },
+  "sankt-johann-im-pongau": {
+    kt: "", hoehe: 597,
+    de: {
+      regionIn: "im Land Salzburg",
+      lage: "in der Talweitung der Salzach, vor dem Anstieg zu den Hohen Tauern",
+      praegung: "Die Weitung öffnet den Blick nach Süden, und bei Föhnlagen räumt die herabfallende Luft die Bewölkung innerhalb einer Stunde ab",
+      zweitens: "Zwischen den Kalkalpen im Norden und den Tauern im Süden bekommt der Talabschnitt von beiden Seiten Staulagen ab",
+    },
+  },
+  "bad-gastein": {
+    kt: "", hoehe: 998,
+    de: {
+      regionIn: "im Land Salzburg",
+      lage: "an der Talstufe über dem Wasserfall, im hinteren Gasteinertal",
+      praegung: "Das tief eingeschnittene Nord-Süd-Tal kurz vor dem Tauernhauptkamm bekommt bei Nordstau viel Niederschlag und bei Südlagen den Föhn",
+      zweitens: "Die steilen Flanken nehmen dem Ort im Hochwinter mehrere Stunden Sonne am Tag, und die Schneedecke hält sich bis weit ins Frühjahr",
+    },
+  },
+  "seekirchen-am-wallersee": {
+    kt: "", hoehe: 510,
+    de: {
+      regionIn: "im Land Salzburg",
+      lage: "am Nordufer des Sees im flachen Alpenvorland des Flachgaus",
+      praegung: "Die offene Seenlandschaft nördlich der Kalkalpen bekommt noch einen Teil des Nordweststaus ab, ohne die hohen Summen des Gebirgsrands zu erreichen",
+      zweitens: "Über der Wasserfläche bildet sich im Spätherbst zäher Nebel, der sich an windstillen Tagen kaum auflöst",
+    },
+  },
+  tamsweg: {
+    kt: "", hoehe: 1026,
+    de: {
+      regionIn: "im Land Salzburg",
+      lage: "im Lungauer Hochtal, ringsum von Gebirgsgruppen abgeschlossen",
+      praegung: "Dieses abgeschlossene Hochtal ist der Kältepol Österreichs: in klaren Winternächten sackt die Temperatur hier tiefer als an jedem anderen bewohnten Ort des Landes",
+      zweitens: "Dieselbe Abgeschlossenheit hält die Feuchte draußen, weshalb das Tal trotz der Höhe vergleichsweise wenig Niederschlag bekommt und viele klare Tage zählt",
+    },
+  },
+  kaprun: {
+    kt: "", hoehe: 786,
+    de: {
+      regionIn: "im Land Salzburg",
+      lage: "am Talschluss unter der Nordflanke des Kitzsteinhorns",
+      praegung: "Der Gletscher im Talhintergrund erzeugt eigene Fallwinde, und zwischen Talboden und Bergstation unterscheidet sich die Temperatur oft um mehr als zehn Grad",
+      zweitens: "Bei Nordstau wird die feuchte Luft am Tauernhauptkamm gehoben, und der Niederschlag fällt im Talschluss kräftiger aus als am Talausgang",
+    },
+  },
+  mittersill: {
+    kt: "", hoehe: 786,
+    de: {
+      regionIn: "im Land Salzburg",
+      lage: "auf dem breiten Talboden des Oberpinzgaus, zwischen Tauern und Kitzbüheler Alpen",
+      praegung: "Das Tal verläuft von Ost nach West und liegt damit quer zur Hauptanströmung, was die Wetterlagen hier langsamer wechseln lässt als in den Nord-Süd-Tälern",
+      zweitens: "Der flache Talboden sammelt in klaren Nächten die Kaltluft beider Gebirgsseiten, und Frühfröste setzen früh ein",
+    },
+  },
+
+  // ── Niederösterreich ──────────────────────────────────────────────────────────────────────
+  tulln: {
+    kt: "", hoehe: 175,
+    de: {
+      regionIn: "in Niederösterreich",
+      lage: "am rechten Donauufer im weiten Tullnerfeld",
+      praegung: "Die offene Beckenlandschaft zwischen Wienerwald und Donau liegt im pannonischen Einflussbereich mit trockenen Sommern",
+      zweitens: "Über den Donauauen bildet sich an ruhigen Herbstnächten verlässlich Nebel, der sich erst im Lauf des Vormittags lichtet",
+    },
+  },
+  "brunn-am-gebirge": {
+    kt: "", hoehe: 223,
+    de: {
+      regionIn: "in Niederösterreich",
+      lage: "an der Thermenlinie am Südostrand des Wienerwalds",
+      praegung: "Der wärmespeichernde Kalkboden am Hangfuß macht diesen Streifen zu einer der frühesten Lagen im Frühjahr",
+      zweitens: "Gewitter, die sich über dem bewaldeten Höhenzug bilden, entladen sich häufig genau über der Übergangszone zur Ebene",
+    },
+  },
+  "strasshof-an-der-nordbahn": {
+    kt: "", hoehe: 161,
+    de: {
+      regionIn: "in Niederösterreich",
+      lage: "im Marchfeld, der weiten Ebene östlich der Bundeshauptstadt",
+      praegung: "Das Marchfeld ist die trockenste Landschaft Österreichs, und die flache Ebene bietet dem Wind keinerlei Widerstand",
+      zweitens: "Der sandige Untergrund heizt sich im Sommer rasch auf und kühlt in klaren Nächten ebenso schnell wieder aus",
+    },
+  },
+  purkersdorf: {
+    kt: "", hoehe: 250,
+    de: {
+      regionIn: "in Niederösterreich",
+      lage: "im Wiental, mitten im bewaldeten Hügelland des Wienerwalds",
+      praegung: "Der Wald ringsum hält die Luft feuchter und die Sommertage kühler als in der nahen Ebene",
+      zweitens: "In der Talsohle fließt nachts die Kaltluft der umliegenden Hänge zusammen, weshalb die Tiefstwerte unter denen der Stadtränder bleiben",
+    },
+  },
+  "gerasdorf-bei-wien": {
+    kt: "", hoehe: 158,
+    de: {
+      regionIn: "in Niederösterreich",
+      lage: "am Südrand des Weinviertels, unmittelbar nördlich der Stadtgrenze",
+      praegung: "Die offene Ebene liegt voll im pannonischen Einflussbereich, mit heißen Sommern und geringen Jahresniederschlägen",
+      zweitens: "Zwischen Bisamberg und Marchfeld entsteht eine Lücke, durch die der Nordwestwind nahezu ungebremst streicht",
+    },
+  },
+  "wiener-neudorf": {
+    kt: "", hoehe: 202,
+    de: {
+      regionIn: "in Niederösterreich",
+      lage: "am Übergang von der Thermenlinie zur Ebene des südlichen Wiener Beckens",
+      praegung: "Die Lage zwischen bewaldetem Hang und offener Ebene bringt beides: die Wärme des Beckens und die Gewitter aus dem Hügelland",
+      zweitens: "Der durchlässige Schotterboden speichert wenig Wasser, und bei längerer Trockenheit fällt das hier eher auf als auf schwereren Böden",
+    },
+  },
+  guntramsdorf: {
+    kt: "", hoehe: 188,
+    de: {
+      regionIn: "in Niederösterreich",
+      lage: "an der Thermenlinie, wo die Rebflächen in die Ebene auslaufen",
+      praegung: "Der Streifen am Hangfuß ist windgeschützt und sonnig, und die Vegetationszeit beginnt hier früher als wenige Kilometer östlich",
+      zweitens: "Aus der pannonischen Ebene reicht im Sommer die trockene Hitze bis hierher, während der Wienerwald die Nächte etwas abkühlt",
+    },
+  },
+  "gross-enzersdorf": {
+    kt: "", hoehe: 156,
+    de: {
+      regionIn: "in Niederösterreich",
+      lage: "am Rand der Donauauen, im westlichen Marchfeld",
+      praegung: "Die Auwälder an der Donau erhöhen die Luftfeuchte, während die Ebene dahinter zu den trockensten Gegenden des Landes zählt",
+      zweitens: "Über den Auen bildet sich an klaren Herbstnächten dichter Bodennebel, der sich zur offenen Feldflur hin rasch auflöst",
+    },
+  },
+  mistelbach: {
+    kt: "", hoehe: 228,
+    de: {
+      regionIn: "in Niederösterreich",
+      lage: "im welligen Weinviertel, nördlich des Donautals",
+      praegung: "Das Hügelland gehört zur trockensten Zone des Landes, und die Sommer fallen heiß und niederschlagsarm aus",
+      zweitens: "In den Senken zwischen den Kuppen sammelt sich in klaren Nächten Kaltluft, und der Frost hält sich dort länger als oben",
+    },
+  },
+  ebreichsdorf: {
+    kt: "", hoehe: 199,
+    de: {
+      regionIn: "in Niederösterreich",
+      lage: "am Nordrand des Steinfelds im südlichen Wiener Becken",
+      praegung: "Die trockene Schotterebene gehört zu den niederschlagsärmsten Gegenden Österreichs, und der Boden hält das Wasser kaum",
+      zweitens: "Zwischen den Gebirgszügen im Westen und Osten entsteht eine Windlücke, durch die die Strömung beschleunigt",
+    },
+  },
+  "waidhofen-an-der-thaya": {
+    kt: "", hoehe: 493,
+    de: {
+      regionIn: "in Niederösterreich",
+      lage: "auf der Hochfläche des nördlichen Waldviertels, nahe der Staatsgrenze",
+      praegung: "Diese Hochfläche ist die kälteste bewohnte Gegend des Landes außerhalb der Alpen, mit langen Wintern und kurzer Vegetationszeit",
+      zweitens: "Über den Mooren und Teichen der Umgebung bildet sich in klaren Nächten dichter Bodennebel, und Frühfröste setzen früher ein als anderswo",
+    },
+  },
+  scheibbs: {
+    kt: "", hoehe: 344,
+    de: {
+      regionIn: "in Niederösterreich",
+      lage: "im Erlauftal am Nordrand der Voralpen, im Mostviertel",
+      praegung: "Der Anstieg zu den Voralpen hebt die anströmende Luft, und die Niederschlagssumme übertrifft die des flachen Alpenvorlands",
+      zweitens: "Aus den Bergen fließt nachts kühle Luft ins Tal, weshalb die Sommernächte frischer bleiben als in der Donauniederung",
+    },
+  },
+  "waidhofen-an-der-ybbs": {
+    kt: "", hoehe: 360,
+    de: {
+      regionIn: "in Niederösterreich",
+      lage: "im Ybbstal am Übergang vom Mostviertel zur Eisenwurzen",
+      praegung: "Das enge Flusstal zwischen bewaldeten Höhen leitet die Kaltluft der Voralpen ab und hält die Nächte kühler als das offene Vorland",
+      zweitens: "Staulagen aus Nordwest bringen hier mehr Niederschlag als im Donautal, und im Winter fällt er häufiger als Schnee",
+    },
+  },
+  berndorf: {
+    kt: "", hoehe: 311,
+    de: {
+      regionIn: "in Niederösterreich",
+      lage: "im Triestingtal am Ostrand des Wienerwalds",
+      praegung: "Das Tal öffnet sich nach Osten zum Wiener Becken und bekommt von dort die trockene Sommerwärme der pannonischen Ebene",
+      zweitens: "Die bewaldeten Höhen im Westen halten die Westströmung auf, und ihr Niederschlag fällt überwiegend auf der anderen Seite",
+    },
+  },
+
+  // ── Oberösterreich ────────────────────────────────────────────────────────────────────────
+  "attnang-puchheim": {
+    kt: "", hoehe: 417,
+    de: {
+      regionIn: "in Oberösterreich",
+      lage: "im Hausruckviertel an der Ager, zwischen Hügelland und Seenplatte",
+      praegung: "Zum Alpenrand hin steigt das Gelände an, und Nordweststaulagen bringen dem Gebiet mehr Niederschlag als dem Donautal",
+      zweitens: "Die Seen des Salzkammerguts im Süden erhöhen die Luftfeuchte, was im Herbst zähe Frühnebel begünstigt",
+    },
+  },
+  perg: {
+    kt: "", hoehe: 252,
+    de: {
+      regionIn: "in Oberösterreich",
+      lage: "im Machland am Donauufer, am Südrand des Mühlviertler Granitlands",
+      praegung: "Die Donauniederung ist eine ausgeprägte Nebellage, während das Granithochland wenige Kilometer nördlich an denselben Tagen in der Sonne liegt",
+      zweitens: "Das flache Machland liegt im Regenschatten des Mühlviertels und bekommt weniger Niederschlag als die Höhen darüber",
+    },
+  },
+  scharding: {
+    kt: "", hoehe: 319,
+    de: {
+      regionIn: "in Oberösterreich",
+      lage: "am Hochufer über dem Inn, an der Grenze zu Bayern",
+      praegung: "Das Innviertel liegt offen nach Westen und bekommt die atlantische Feuchte, bevor sie das Alpenvorland erreicht",
+      zweitens: "Im Flusstal sammelt sich an ruhigen Herbstnächten Kaltluft, und der Nebel hält sich dort länger als auf dem Hochufer",
+    },
+  },
+  grieskirchen: {
+    kt: "", hoehe: 334,
+    de: {
+      regionIn: "in Oberösterreich",
+      lage: "im Trattnachtal, im welligen Hügelland des Hausruckviertels",
+      praegung: "Das Hügelland fängt von Westen die feuchte Atlantikluft ab, liegt aber weit genug vom Alpenrand entfernt, um dessen Staulagen nur abgeschwächt zu spüren",
+      zweitens: "In den Mulden zwischen den Hügeln sammelt sich nachts Kaltluft, und Spätfröste treffen die Senken härter als die Kuppen",
+    },
+  },
+  schwanenstadt: {
+    kt: "", hoehe: 390,
+    de: {
+      regionIn: "in Oberösterreich",
+      lage: "an der Ager im Übergang vom Hausruck zum Alpenvorland",
+      praegung: "Der Anstieg zum Alpenrand im Süden sorgt bei Nordweststau für mehr Niederschlag als in der Ebene flussabwärts",
+      zweitens: "Das Flusstal leitet die Kaltluft aus dem Vorgebirge ab, weshalb die Nächte kühler ausfallen als im offenen Hügelland",
+    },
+  },
+  "zwettl-an-der-rodl": {
+    kt: "", hoehe: 617,
+    de: {
+      regionIn: "in Oberösterreich",
+      lage: "im Rodltal auf der Granithochfläche des Mühlviertels",
+      praegung: "Die Hochfläche nördlich der Donau ist rauer als das Alpenvorland: längere Winter, kürzere Vegetationszeit und mehr Schneetage",
+      zweitens: "An Inversionstagen liegt der Ort über der Nebeldecke des Donautals und bekommt Sonne, während unten der Hochnebel steht",
+    },
+  },
+
+  // ── Steiermark ────────────────────────────────────────────────────────────────────────────
+  weiz: {
+    kt: "", hoehe: 506,
+    de: {
+      regionIn: "in der Steiermark",
+      lage: "am Ausgang der Klamm, wo das Bergland in das oststeirische Hügelland übergeht",
+      praegung: "Die Schwelle zwischen Gebirge und Hügelland bringt zwei Wetterlagen zusammen, und Gewitter entladen sich häufig genau über dieser Kante",
+      zweitens: "Nach Süden öffnet sich das wärmere Hügelland, aus dem die submediterrane Wärme bis an den Bergfuß reicht",
+    },
+  },
+  judenburg: {
+    kt: "", hoehe: 754,
+    de: {
+      regionIn: "in der Steiermark",
+      lage: "auf der Terrasse über dem Murboden, am Westrand des Aichfelds",
+      praegung: "Die weite Talebene darunter ist eine der berüchtigtsten Kältefallen des Landes, und in klaren Winternächten sackt die Temperatur dort tief ab",
+      zweitens: "Die Terrassenlage über der Sohle liegt an solchen Tagen etwas über dem Kaltluftsee und bleibt dadurch milder als der Talboden",
+    },
+  },
+  seiersberg: {
+    kt: "", hoehe: 342,
+    de: {
+      regionIn: "in der Steiermark",
+      lage: "am Südrand des Grazer Feldes, unterhalb der Hügel des Plabutschzugs",
+      praegung: "Das nach Süden offene Becken fängt submediterrane Luft ein und bringt lange, warme Herbste",
+      zweitens: "Dieselbe Kessellage bezahlt sich im Winter: unter einer Inversion staut sich die Luft tagelang und der Dunst bleibt liegen",
+    },
+  },
+  trofaiach: {
+    kt: "", hoehe: 660,
+    de: {
+      regionIn: "in der Steiermark",
+      lage: "im Vordernberger Tal zwischen Reiting und Eisenerzer Alpen",
+      praegung: "Das von hohen Gebirgsstöcken gefasste Tal ist eine ausgeprägte Inversionslage mit kalten, oft nebligen Wintern",
+      zweitens: "Nordweststaulagen werden an den Kalkwänden gehoben, und die Schneedecke hält sich hier länger als im Mürztal",
+    },
+  },
+  liezen: {
+    kt: "", hoehe: 642,
+    de: {
+      regionIn: "in der Steiermark",
+      lage: "auf dem breiten Boden des Ennstals, zwischen Dachstein und Totem Gebirge",
+      praegung: "Der weite, flache Talboden sammelt die Kaltluft beider Gebirgsseiten und zählt zu den frostreichsten Lagen des Landes",
+      zweitens: "Die Kalkstöcke im Norden stauen jede Nordwestströmung, und die Niederschlagssumme übertrifft die der östlichen Landesteile deutlich",
+    },
+  },
+  gleisdorf: {
+    kt: "", hoehe: 362,
+    de: {
+      regionIn: "in der Steiermark",
+      lage: "im Raabtal, im welligen Hügelland östlich der Landeshauptstadt",
+      praegung: "Das offene Hügelland liegt schon im Einflussbereich der pannonischen Trockenheit und bekommt weniger Niederschlag als der Alpenrand",
+      zweitens: "Was im Sommer fällt, fällt konzentriert: die Gewitter über dem Hügelland gehören zu den hagelträchtigsten des Landes",
+    },
+  },
+  furstenfeld: {
+    kt: "", hoehe: 255,
+    de: {
+      regionIn: "in der Steiermark",
+      lage: "im Feistritztal im östlichen Hügelland, nahe der Landesgrenze",
+      praegung: "Dies ist eine der wärmsten und trockensten Ecken des Landes, mit pannonischem Einfluss und langer Vegetationszeit",
+      zweitens: "Die flache Talweitung heizt sich im Sommer stark auf, und die Zahl der heißen Tage übertrifft die des Grazer Beckens",
+    },
+  },
+  koflach: {
+    kt: "", hoehe: 451,
+    de: {
+      regionIn: "in der Steiermark",
+      lage: "im Kainachtal am Fuß der Gleinalpe und der Stubalpe",
+      praegung: "Der Gebirgszug im Norden schirmt gegen die kalten Nordwestlagen ab, und das Tal fällt milder aus als die Hochflächen ringsum",
+      zweitens: "Von den Almen fließt nachts kühle Luft ins Becken, was die Sommernächte erträglicher macht als in der Ebene",
+    },
+  },
+  hartberg: {
+    kt: "", hoehe: 396,
+    de: {
+      regionIn: "in der Steiermark",
+      lage: "am Fuß des Masenbergs, am Rand des oststeirischen Hügellands",
+      praegung: "Am Übergang vom Bergland zum Hügelland treffen die feuchtere Luft des Alpenostrands und die pannonische Trockenheit aufeinander",
+      zweitens: "Der Hang im Rücken fängt die Morgensonne, und die Obstkulturen reichen bis an den Ortsrand",
+    },
+  },
+  gratwein: {
+    kt: "", hoehe: 406,
+    de: {
+      regionIn: "in der Steiermark",
+      lage: "im Murtal nördlich der Landeshauptstadt, am Fuß des Plabutschzugs",
+      praegung: "Das enge Flusstal leitet die Kaltluft aus dem Bergland ab und bleibt in klaren Nächten kühler als das Becken weiter südlich",
+      zweitens: "Unter einer winterlichen Inversion staut sich auch hier die Luft, und der Dunst zieht sich das ganze Tal entlang",
+    },
+  },
+  murau: {
+    kt: "", hoehe: 841,
+    de: {
+      regionIn: "in der Steiermark",
+      lage: "im oberen Murtal, eingefasst von den Niederen Tauern und der Gurktaler Gruppe",
+      praegung: "Das hoch gelegene Tal zählt zu den kältesten bewohnten Gegenden des Landes, und die Schneedecke hält sich dort Monate",
+      zweitens: "Die Gebirgsgruppen ringsum nehmen der Strömung von allen Seiten die Feuchte, weshalb das Tal trotz der Höhe vergleichsweise trocken ist",
+    },
+  },
+  "bad-radkersburg": {
+    kt: "", hoehe: 212,
+    de: {
+      regionIn: "in der Steiermark",
+      lage: "an der Mur im südöstlichsten Winkel des Landes, an der Staatsgrenze",
+      praegung: "Dies ist die wärmste und sonnigste Ecke der Steiermark, mit pannonischem Klima und einer Vegetationszeit, die jede andere Landesgegend übertrifft",
+      zweitens: "Die flache Flussebene heizt sich im Sommer stark auf, und die Gewitter kommen hier meist aus Südwesten über die slowenische Grenze",
+    },
+  },
+
+  // ── Tirol ─────────────────────────────────────────────────────────────────────────────────
+  rum: {
+    kt: "", hoehe: 623,
+    de: {
+      regionIn: "in Tirol",
+      lage: "auf der Hangterrasse über dem Inntal, östlich der Landeshauptstadt",
+      praegung: "Die Terrasse liegt in derselben Föhnrinne wie das Becken darunter, aber hoch genug, um an Inversionstagen über dem Dunst zu stehen",
+      zweitens: "Die Nordkette im Rücken wirft im Hochwinter früh Schatten, was die Abkühlung am Nachmittag beschleunigt",
+    },
+  },
+  reutte: {
+    kt: "", hoehe: 856,
+    de: {
+      regionIn: "in Tirol",
+      lage: "im Lechtal des Außerferns, unmittelbar am Alpennordrand",
+      praegung: "Der Talabschnitt liegt vor der ersten Kette und bekommt bei Nordweststau die höchsten Niederschlagssummen Tirols",
+      zweitens: "Anders als das Inntal liegt das Außerfern im Einzugsbereich des Alpenvorlands, und das Wetter kommt hier aus Nordwesten statt aus dem Süden",
+    },
+  },
+  "matrei-in-osttirol": {
+    kt: "", hoehe: 946,
+    de: {
+      regionIn: "in Tirol",
+      lage: "im Iseltal am Südrand der Hohen Tauern",
+      praegung: "Südlich des Alpenhauptkamms gilt eine andere Ordnung: mehr Sonnenstunden als im Inntal und Niederschlag vor allem bei Südstau",
+      zweitens: "Das tief eingeschnittene Tal sammelt in klaren Winternächten die Kaltluft der Gletschertäler darüber",
+    },
+  },
+
+  // ── Vorarlberg ────────────────────────────────────────────────────────────────────────────
+  hard: {
+    kt: "", hoehe: 396,
+    de: {
+      regionIn: "in Vorarlberg",
+      lage: "am Bodenseeufer, wo der Rhein in den See mündet",
+      praegung: "Der große Wasserkörper mildert die Winter und dämpft die Sommerhitze wie an keiner anderen Lage des Landes",
+      zweitens: "Über der Wasserfläche bilden sich im Spätherbst ausgedehnte Nebelfelder, die mit auflandigem Wind bis ins Hinterland ziehen",
+    },
+  },
+  lauterach: {
+    kt: "", hoehe: 413,
+    de: {
+      regionIn: "in Vorarlberg",
+      lage: "im Rheindelta zwischen Riedlandschaft und Seeufer",
+      praegung: "Das flache Ried mit hohem Grundwasserstand ist eine der nebelreichsten Lagen des Rheintals",
+      zweitens: "Zum See hin offen, bekommt der Ort die auflandigen Winde ungebremst ab, während der Pfänderstock im Osten die Westströmung staut",
+    },
+  },
+  wolfurt: {
+    kt: "", hoehe: 413,
+    de: {
+      regionIn: "in Vorarlberg",
+      lage: "am Hangfuß des Pfänderstocks, am Ostrand der Rheinebene",
+      praegung: "Der Anstieg unmittelbar im Osten hebt die feuchte Nordwestluft, und die Niederschlagssumme übertrifft die der offenen Ebene",
+      zweitens: "Die Hanglage über dem Talboden liegt an Nebeltagen häufig knapp über der Hochnebeldecke, die die Ebene füllt",
+    },
+  },
+  rankweil: {
+    kt: "", hoehe: 471,
+    de: {
+      regionIn: "in Vorarlberg",
+      lage: "am Fuß des Hohen Freschen, am Ostrand der Rheinebene",
+      praegung: "Zwischen Ebene und Bergflanke liegt ein schmaler Streifen, auf dem die Kaltluft der Nacht abfließt statt sich zu sammeln",
+      zweitens: "Bei Südlagen greift der Föhn aus dem Walgau herein und räumt die Bewölkung oft innerhalb einer Stunde ab",
+    },
+  },
+  gotzis: {
+    kt: "", hoehe: 427,
+    de: {
+      regionIn: "in Vorarlberg",
+      lage: "am Hangfuß zwischen Rheinebene und den ersten Felswänden",
+      praegung: "Der Fels im Rücken speichert die Tageswärme und gibt sie abends ab, was die Spätsommerabende milder macht als auf dem offenen Talboden",
+      zweitens: "Bei Nordwestlagen steigt die Luft an derselben Wand auf, und der Niederschlag fällt höher aus als wenige Kilometer westlich",
+    },
+  },
+  altach: {
+    kt: "", hoehe: 413,
+    de: {
+      regionIn: "in Vorarlberg",
+      lage: "auf dem flachen Talboden der Rheinebene, nahe der Schweizer Grenze",
+      praegung: "Die Ebene ohne schützendes Relief ist eine der nebelreicheren Lagen des Landes, und die Decke hält sich im Spätherbst oft ganztägig",
+      zweitens: "Der Föhn aus dem Süden erreicht den Talboden abgeschwächt, weil sich die Strömung in der breiten Ebene verteilt",
+    },
+  },
+  nenzing: {
+    kt: "", hoehe: 527,
+    de: {
+      regionIn: "in Vorarlberg",
+      lage: "im Walgau am Eingang zum Gamperdonatal",
+      praegung: "Das Seitental führt nachts die Kaltluft der Berge in den Walgau, und die Tiefstwerte bleiben unter denen der Rheinebene",
+      zweitens: "Bei Südlagen bündelt der Walgau die Strömung, und der Föhn erreicht hier höhere Spitzen als im offenen Rheintal",
+    },
+  },
+  lech: {
+    kt: "", hoehe: 1442,
+    de: {
+      regionIn: "in Vorarlberg",
+      lage: "im hintersten Talkessel am Nordfuß des Arlbergs",
+      praegung: "Auf dieser Höhe und unmittelbar am Alpennordrand fällt mehr Schnee als fast überall sonst im Land, und die Decke hält sich bis weit ins Frühjahr",
+      zweitens: "Die steilen Flanken ringsum verkürzen den Sonnentag im Hochwinter und halten die Kaltluft im Kessel",
+    },
+  },
 };
 
 /** Für den Wächter und für Aufrufer, die wissen wollen, ob sich das Einhängen lohnt. */
