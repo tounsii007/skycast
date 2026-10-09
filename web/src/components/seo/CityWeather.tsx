@@ -56,12 +56,12 @@ import { brCityCopy, brCityFaq } from "@/lib/seo/br-city-copy";
 import { lusoCityCopy, lusoCityFaq } from "@/lib/seo/lusofonia-city-copy";
 import { itCityCopy, itCityFaq } from "@/lib/seo/it-city-copy";
 import { nlCityFaq, nlCityProfile } from "@/lib/seo/nl-city-copy";
-import { fiCityCopy } from "@/lib/seo/fi-city-copy";
-import { plCityFaq, plCityH1, plCityProfile } from "@/lib/seo/pl-city-copy";
+import { fiCityCopy, fiCityFaq } from "@/lib/seo/fi-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { jaCityCopy, jaCityH1 } from "@/lib/seo/ja-city-copy";
 import { elCityCopy, elCityFaq } from "@/lib/seo/el-city-copy";
 import { ruCityCopy } from "@/lib/seo/ru-city-copy";
+import { plCityFaq, plCityH1, plCityProfile } from "@/lib/seo/pl-city-copy";
 import { deCityCopy, deCityProfile } from "@/lib/seo/de-city-copy";
 import { alpineCityCopy } from "@/lib/seo/alpine-city-copy";
 import { citySiteParagraph } from "@/lib/seo/city-site-facts";
@@ -890,6 +890,12 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // rynku (166 z 249 list autouzupełniania, mediana pozycji 2) i jedyne, które nie zmieściło
   // się w tytule — tu dostaje całą odpowiedź. Patrz lib/seo/pl-city-copy (plCityFaq).
   faqs.push(...plCityFaq(lang, city, cityLoc));
+  // Und die finnischen Fragen, auf der einzigen finnischen Frageform, die ueberhaupt eine
+  // WETTERfrage ist: die -ko-Entscheidungsfrage nach dem Regen kam in 10 von 10 gemessenen
+  // Listen zurueck, waehrend milloin und koska dort den SCHULKALENDER bedienen und onko die
+  // Geschaefte. Leere Liste in jeder anderen Sprache und jedem anderen Land.
+  // Siehe lib/seo/fi-city-copy (fiCityFaq).
+  faqs.push(...fiCityFaq(lang, city, cityLoc));
   // Και εκείνες που κάνει το «Οι χρήστες ρωτούν επίσης» του Google για τους ελληνικούς τόπους:
   // ο τύπος του κλίματος, ο άνεμος με δικό του όνομα, η θερμοκρασία της θάλασσας — και, για ένα
   // λιμάνι, το ΑΠΑΓΟΡΕΥΤΙΚΟ ΑΠΟΠΛΟΥ, που κρίνεται στα μποφόρ και όχι στη βροχή και δεν έχει
