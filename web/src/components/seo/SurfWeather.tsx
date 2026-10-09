@@ -11,6 +11,7 @@ import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath, countrySlug } from "@/lib/seo/place-format";
 import { tstr } from "@/lib/i18n-server";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
+import { jaViewH1Klammer } from "@/lib/seo/ja-city-copy";
 import { topCitiesOf } from "@/lib/db/seo";
 import { citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { cityMoreForLinks } from "@/lib/seo/city-vertical-links";
@@ -76,6 +77,10 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
   // Same-name places carry their region in the HEADING here too, exactly as the /weather page
   // does — "UV Index in Friedberg" is as ambiguous as "Weather in Friedberg" was.
   const cityLabel = cityLabelWithRegion(cityName, city, lang);
+  // Die H1-Klammer trug das LAND; die Praefektur ist die Sortierebene der japanischen Suche.
+  // `jaViewH1Klammer` liefert sie fuer ja+JP und sonst `undefined` — dann bleibt es beim Land.
+  // Siehe lib/seo/ja-city-copy (jaViewH1Klammer) fuer die Messung, welche Ansichten das betrifft.
+  const h1Land = jaViewH1Klammer(cityLabel, lang, city) ?? country;
   const prefix = lang === "en" ? "" : `/${lang}`;
   const p = (k: string, vars?: Record<string, string | number>) => ps(lang, `surf.${k}`, vars);
   // Nederlandse alinea voor Nederlandse kustplaatsen (lib/seo/nl-city-copy). Deze weergave had
@@ -136,7 +141,7 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
   if (!data || !hasSurfData(data)) {
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
-        <ViewTitle view="surf" title={p("h1", { city: cityLabel, country })} summary={p("unavailable", { city: cityName })} />
+        <ViewTitle view="surf" title={p("h1", { city: cityLabel, country: h1Land })} summary={p("unavailable", { city: cityName })} />
         {/* The copy tells the visitor to "try a coastal town nearby" — so offer them. Without
             these the empty state named an action it did not provide, and the only way on was
             back to the plain forecast. Curated breaks, nearest first. */}
@@ -261,7 +266,7 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
       { name: p("breadcrumb"), url: path },
     ]),
     placeLd(city, prefix, placeLabels(city, lang)),
-    path ? webPageLd({ path, name: p("h1", { city: cityLabel, country }), description: p("metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: bcp }) : null,
+    path ? webPageLd({ path, name: p("h1", { city: cityLabel, country: h1Land }), description: p("metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: bcp }) : null,
     path ? datasetLd({
       name: p("metaTitle", { city: cityLabel }),
       description: p("metaDesc", { city: cityName, country }),
@@ -305,7 +310,7 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
         <span className="text-ink-soft">{p("breadcrumb")}</span>
       </nav>
 
-      <ViewHero view="surf" title={p("h1", { city: cityLabel, country })} summary={summary} />
+      <ViewHero view="surf" title={p("h1", { city: cityLabel, country: h1Land })} summary={summary} />
 
       {/* ── Now: quality + wave / swell / wind-wave / temperature ───────────── */}
       {/* Die Karte traegt die Bewertung: Schleier und Guetepille in der Farbe der Stufe. Vorher

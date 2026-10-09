@@ -275,6 +275,59 @@ export function jaCityH1(label: string, lang: string, place: JaStadtRef): string
     : `${etikett}（${f.pref}）の天気`;
 }
 
+/**
+ * Der Klammerwert für die H1 einer NEBENANSICHT — die Präfektur statt des Landes, oder
+ * `undefined`.
+ *
+ * ── DIE KLAMMER TRUG AUF ALLEN ANSICHTEN DAS LAND ─────────────────────────────────────────────
+ *
+ * `jaCityH1` hat die Hauptseite geheilt; die Nebenansichten setzen ihre H1 aber aus der
+ * gemeinsamen Vorlage 「{city}（{country}）の…」 zusammen, und `{country}` ist das Land.
+ * 「姫路（日本）の紫外線指数」 sagt dasselbe Nichts wie 「清水町（日本）の天気」 — und die
+ * Präfektur ist die SORTIEREBENE der japanischen Suche (Messung im Kopf dieser Datei).
+ *
+ * GEMESSEN AM 10.10.2026, WELCHE ANSICHTEN ES ÜBERHAUPT BETRIFFT, weil eine H1-Korrektur auf
+ * einer noindex-Seite richtig, aber nicht dasselbe wert ist. 15 der 23 Ansichts-H1 tragen auf
+ * Japanisch 「（日本）」; davon
+ *
+ *   • liegen VIER auf STILLGELEGTEN Ansichten (confidence, mountain, windenergy, outdoor —
+ *     `retired-views.ts`, alle antworten `noindex, follow` in jeder Sprache),
+ *   • ist EINE für Japan datenlos (pollen: Japan liegt außerhalb des CAMS-Europa-Gebiets, jeder
+ *     Wert null),
+ *   • und bleiben ZEHN lebende Ansichten übrig: aqi, nowcast, uv, fire, heatstress, farming,
+ *     solar, surf, flood, river.
+ *
+ * Und die sind indexierbar: der Boden für eine Nebenansicht in der Sprache VOR ORT liegt bei
+ * 50.000 (`SECONDARY_CITY_MIN_POP`), und alle 200 japanischen Orte in `outlook-cities` liegen
+ * darüber — der kleinste bei 142.145. Die drei Mikronischen-Ansichten dagegen sind in Japanisch
+ * bei NULL indexierbaren Orten, weil sie stillgelegt sind.
+ *
+ * ── WARUM EIN KLAMMERWERT UND NICHT EINE EIGENE VORLAGE ───────────────────────────────────────
+ *
+ * Die Substantive der Ansichten stehen auf Japanisch schon in `seo/locales/ja.ts` (大気質,
+ * 紫外線指数, 雨雲レーダー, 火災気象 …), muttersprachlich abgenommen. Sie hier zu wiederholen
+ * hieße, zehn Zeichenketten zu verdoppeln, die dann auseinanderlaufen — und neu zu formulieren
+ * hieße, zehn Strings ohne Gegenlesung einzuführen. Also bleibt die Vorlage, und nur der Wert in
+ * der Klammer wechselt.
+ *
+ * DAFÜR KANN DIESE FUNKTION DIE KLAMMER NICHT WEGLASSEN: die Vorlage schreibt sie fest. Wo die
+ * Präfektur nichts beiträgt, gibt sie darum `undefined` zurück und der Aufrufer bleibt beim Land
+ * — dasselbe Verhalten wie heute, also kein Rückschritt, aber auch keine Verbesserung. Das sind
+ * genau die Fälle, die `praefekturLohnt` ablehnt (der Name nennt die Präfektur schon, oder er
+ * heißt wie sie: 東京, 北茨城, 東大阪) und die, deren Etikett aus der Route schon eine Klammer
+ * trägt — zwei Klammerpaare hintereinander wären ein Satzzeichenfehler, und die Trägerklammer
+ * sagt mehr. Gemessen sind das rund fünf Prozent der Orte; für sie bleibt 「（日本）」 stehen,
+ * und das ist eine eigene, kleinere Aufgabe als diese.
+ */
+export function jaViewH1Klammer(label: string, lang: string, place: JaStadtRef): string | undefined {
+  if (!istSeiteJaJp(lang, place.countryCode)) return undefined;
+  const f = jaStadtFakten(place);
+  if (!f) return undefined;
+  const etikett = jaEtikett(label);
+  if (etikett.includes("（") || etikett.includes("(")) return undefined;
+  return praefekturLohnt(etikett, f.pref) ? f.pref : undefined;
+}
+
 /** Die Ansichten, für die ein japanischer Absatz geschrieben ist.
  *
  * Die Namen folgen DeCityView (de-city-copy), damit an den Einhängestellen nichts zu übersetzen

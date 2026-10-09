@@ -10,6 +10,7 @@ import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
+import { jaViewH1Klammer } from "@/lib/seo/ja-city-copy";
 import { citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { cityMoreForLinks } from "@/lib/seo/city-vertical-links";
 import { topCitiesOf } from "@/lib/db/seo";
@@ -186,6 +187,10 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
   // Same-name places carry their region in the HEADING here too, exactly as the /weather page
   // does — "UV Index in Friedberg" is as ambiguous as "Weather in Friedberg" was.
   const cityLabel = cityLabelWithRegion(cityName, city, lang);
+  // Dieselbe Klammer wie auf den anderen Ansichten. Die Pollenseite ist fuer Japan `noindex`
+  // (ausserhalb des CAMS-Europa-Gebiets, jeder Wert null), die Korrektur also richtig und
+  // billig, aber nicht so viel wert wie auf den zehn lebenden Ansichten.
+  const h1Land = jaViewH1Klammer(cityLabel, lang, city) ?? country;
   const prefix = lang === "en" ? "" : `/${lang}`;
   // Built ONCE and reused by the breadcrumb crumb below, which rebuilt it: cityPath() costs
   // 13.1 us per call (a fresh Intl.DisplayNames per country slug; node 25, measured 30.08.2026).
@@ -450,7 +455,7 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
       { name: ps(lang, "pollen.breadcrumb"), url: path },
     ]),
     placeLd(city, prefix, placeLabels(city, lang)),
-    path ? webPageLd({ path, name: ps(lang, "pollen.h1", { city: cityLabel, country }), description: ps(lang, "pollen.metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: BCP47[lang] }) : null,
+    path ? webPageLd({ path, name: ps(lang, "pollen.h1", { city: cityLabel, country: h1Land }), description: ps(lang, "pollen.metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: BCP47[lang] }) : null,
     // Dataset LD (parity with /climate) — only when real pollen data exists (outside
     // CAMS-Europe the page is noindexed, so no empty dataset is ever claimed).
     ...(hasData && path
@@ -482,7 +487,7 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
         <span className="text-ink-soft">{ps(lang, "pollen.breadcrumb")}</span>
       </nav>
 
-      <ViewHero view="pollen" title={ps(lang, "pollen.h1", { city: cityLabel, country })} summary={advice} />
+      <ViewHero view="pollen" title={ps(lang, "pollen.h1", { city: cityLabel, country: h1Land })} summary={advice} />
 
       {hasData && (
         <section className="rounded-3xl glass p-5">

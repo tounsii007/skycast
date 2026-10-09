@@ -46,7 +46,7 @@ import { maghrebCityCopy } from "@/lib/seo/maghreb-city-copy";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
 import { fiCityCopy } from "@/lib/seo/fi-city-copy";
 import { plCityCopy } from "@/lib/seo/pl-city-copy";
-import { jaCityCopy } from "@/lib/seo/ja-city-copy";
+import { jaCityCopy, jaViewH1Klammer } from "@/lib/seo/ja-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { brCityCopy } from "@/lib/seo/br-city-copy";
 import { lusoCityCopy } from "@/lib/seo/lusofonia-city-copy";
@@ -92,6 +92,10 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
   // Same-name places carry their region in the HEADING here too, exactly as the /weather page
   // does — "UV Index in Friedberg" is as ambiguous as "Weather in Friedberg" was.
   const cityLabel = cityLabelWithRegion(cityName, city, lang);
+  // Die H1-Klammer trug das LAND; die Praefektur ist die Sortierebene der japanischen Suche.
+  // `jaViewH1Klammer` liefert sie fuer ja+JP und sonst `undefined` — dann bleibt es beim Land.
+  // Siehe lib/seo/ja-city-copy (jaViewH1Klammer) fuer die Messung, welche Ansichten das betrifft.
+  const h1Land = jaViewH1Klammer(cityLabel, lang, city) ?? country;
   const prefix = lang === "en" ? "" : `/${lang}`;
   const p = (k: string, vars?: Record<string, string | number>) => ps(lang, `farming.${k}`, vars);
   const n = (v: number | null | undefined, digits = 0) => (v == null ? "—" : fmtNum(v, bcp, { maximumFractionDigits: digits, minimumFractionDigits: digits }));
@@ -112,7 +116,7 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
   if (!data || !hasFarmingData(data)) {
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
-        <ViewTitle view="farming" title={p("h1", { city: cityLabel, country })} summary={p("unavailable")} />
+        <ViewTitle view="farming" title={p("h1", { city: cityLabel, country: h1Land })} summary={p("unavailable")} />
       </div>
     );
   }
@@ -183,7 +187,7 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
       { name: p("breadcrumb"), url: path },
     ]),
     placeLd(city, prefix, placeLabels(city, lang)),
-    path ? webPageLd({ path, name: p("h1", { city: cityLabel, country }), description: p("metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: bcp }) : null,
+    path ? webPageLd({ path, name: p("h1", { city: cityLabel, country: h1Land }), description: p("metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: bcp }) : null,
     path ? datasetLd({
       name: p("metaTitle", { city: cityLabel }),
       description: p("metaDesc", { city: cityName, country }),
@@ -392,7 +396,7 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
         <span className="text-ink-soft">{p("breadcrumb")}</span>
       </nav>
 
-      <ViewHero view="farming" title={p("h1", { city: cityLabel, country })} summary={summary} />
+      <ViewHero view="farming" title={p("h1", { city: cityLabel, country: h1Land })} summary={summary} />
 
       {/* ── Now: soil temp, soil moisture, ET0 & rain today ─────────────────── */}
       {/* Die Karte traegt die Bewertung der Feldarbeit: ein Schleier in der Farbe des

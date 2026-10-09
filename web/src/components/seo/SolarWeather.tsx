@@ -45,7 +45,7 @@ import { maghrebCityCopy } from "@/lib/seo/maghreb-city-copy";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
 import { fiCityCopy } from "@/lib/seo/fi-city-copy";
 import { plCityCopy } from "@/lib/seo/pl-city-copy";
-import { jaCityCopy } from "@/lib/seo/ja-city-copy";
+import { jaCityCopy, jaViewH1Klammer } from "@/lib/seo/ja-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { brCityCopy } from "@/lib/seo/br-city-copy";
 import { lusoCityCopy } from "@/lib/seo/lusofonia-city-copy";
@@ -109,10 +109,14 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
   // Same-name places carry their region in the HEADING here too, exactly as the /weather page
   // does — "UV Index in Friedberg" is as ambiguous as "Weather in Friedberg" was.
   const cityLabel = cityLabelWithRegion(cityName, city, lang);
+  // Die H1-Klammer trug das LAND; die Praefektur ist die Sortierebene der japanischen Suche.
+  // `jaViewH1Klammer` liefert sie fuer ja+JP und sonst `undefined` — dann bleibt es beim Land.
+  // Siehe lib/seo/ja-city-copy (jaViewH1Klammer) fuer die Messung, welche Ansichten das betrifft.
+  const h1Land = jaViewH1Klammer(cityLabel, lang, city) ?? country;
   // EINMAL, und an allen drei Stellen dieselbe: sichtbare Überschrift, Hero und
   // webPageLd.name. Siehe de-city-copy (deViewH1).
   const h1 = deViewH1("solar", cityLabel, country, lang, city)
-    ?? ps(lang, "solar.h1", { city: cityLabel, country });
+    ?? ps(lang, "solar.h1", { city: cityLabel, country: h1Land });
   const prefix = lang === "en" ? "" : `/${lang}`;
   // Built ONCE and reused by the breadcrumb crumb below, which rebuilt it: cityPath() costs
   // 13.1 us per call (a fresh Intl.DisplayNames per country slug; node 25, measured 30.08.2026).

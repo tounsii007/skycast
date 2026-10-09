@@ -52,7 +52,7 @@ import { nlCityCopy } from "@/lib/seo/nl-city-copy";
 import { fiCityCopy } from "@/lib/seo/fi-city-copy";
 import { plCityCopy } from "@/lib/seo/pl-city-copy";
 import { daCityCopy } from "@/lib/seo/da-city-copy";
-import { jaCityCopy } from "@/lib/seo/ja-city-copy";
+import { jaCityCopy, jaViewH1Klammer } from "@/lib/seo/ja-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { brCityCopy } from "@/lib/seo/br-city-copy";
 import { lusoCityCopy } from "@/lib/seo/lusofonia-city-copy";
@@ -99,6 +99,10 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
   // Themse, 湄公河 …); for a city page, the city's localized name. The river register always sets
   // `slug`, so the dropped request-segment fallback had no live case to cover.
   const cityName = river ? localizedRiverName(city.slug ?? city.name, lang) : localizedCity(city.name, lang, city.countryCode);
+  // Die H1-Klammer trug das LAND; fuer einen japanischen Ort gehoert dort die Praefektur hin.
+  // NUR fuer die Stadtansicht: auf einer FLUSS-Seite ist der Gegenstand der Fluss, und eine
+  // Praefektur hinter einem Flussnamen waere falsch — ein Fluss durchquert mehrere.
+  const h1Land = (river ? undefined : jaViewH1Klammer(cityName, lang, city)) ?? country;
   const prefix = lang === "en" ? "" : `/${lang}`;
   const kp = variant; // "flood" | "river" — page-identity string namespace
   // The two views draw the SAME GloFAS discharge data and frame it differently — /flood-risk
@@ -129,7 +133,7 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
   const otherPath = river ? riverViewPath(otherView, city) : viewPath(otherView, city);
   const basePath = selfPath && `${prefix}${selfPath}`;
   const otherHref = otherPath && `${prefix}${otherPath}`;
-  const h1Text = river ? pv("h1River", { river: cityName }) : pv("h1", { city: cityName, country });
+  const h1Text = river ? pv("h1River", { river: cityName }) : pv("h1", { city: cityName, country: h1Land });
 
   // Shared per-request fetch — generateMetadata already probed this to gate indexability.
   const data = await getFloodCached(city.lat, city.lon);
@@ -310,7 +314,7 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
         )
       : null,
     placeLd(city, prefix, placeLabels(city, lang)),
-    basePath ? webPageLd({ path: basePath, name: river ? pv("h1River", { river: cityName }) : pv("h1", { city: cityName, country }), description: pv("metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: bcp }) : null,
+    basePath ? webPageLd({ path: basePath, name: river ? pv("h1River", { river: cityName }) : pv("h1", { city: cityName, country: h1Land }), description: pv("metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: bcp }) : null,
     basePath
       ? datasetLd({
           name: river ? pv("metaTitleRiver", { river: cityName }) : pv("metaTitle", { city: cityName }),

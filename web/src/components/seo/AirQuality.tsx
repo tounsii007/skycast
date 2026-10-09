@@ -14,7 +14,7 @@ import { maghrebCityCopy } from "@/lib/seo/maghreb-city-copy";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
 import { fiCityCopy } from "@/lib/seo/fi-city-copy";
 import { plCityCopy } from "@/lib/seo/pl-city-copy";
-import { jaCityCopy } from "@/lib/seo/ja-city-copy";
+import { jaCityCopy, jaViewH1Klammer } from "@/lib/seo/ja-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { brCityCopy } from "@/lib/seo/br-city-copy";
 import { lusoCityCopy } from "@/lib/seo/lusofonia-city-copy";
@@ -102,6 +102,10 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
   // Same-name places carry their region in the HEADING here too, exactly as the /weather page
   // does — "UV Index in Friedberg" is as ambiguous as "Weather in Friedberg" was.
   const cityLabel = cityLabelWithRegion(cityName, city, lang);
+  // Die H1-Klammer trug das LAND; die Praefektur ist die Sortierebene der japanischen Suche.
+  // `jaViewH1Klammer` liefert sie fuer ja+JP und sonst `undefined` — dann bleibt es beim Land.
+  // Siehe lib/seo/ja-city-copy (jaViewH1Klammer) fuer die Messung, welche Ansichten das betrifft.
+  const h1Land = jaViewH1Klammer(cityLabel, lang, city) ?? country;
   const prefix = lang === "en" ? "" : `/${lang}`;
   const airContext = cityVerticalContext("air", lang, city);
   // Deutscher Zusatzabsatz, nur für deutsche Orte auf der deutschen Fassung dieser Seite
@@ -228,7 +232,7 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
     // die es sehr wohl gibt. Beide Ausgaenge kosten keine Netzabfrage.
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6">
-        <ViewTitle view="air-quality" title={ps(lang, "aqi.h1", { city: cityLabel, country })} summary={ps(lang, "aqi.unavailable")} />
+        <ViewTitle view="air-quality" title={ps(lang, "aqi.h1", { city: cityLabel, country: h1Land })} summary={ps(lang, "aqi.unavailable")} />
         <section className="rounded-3xl glass p-5">
           <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
           <div className="mt-3 flex flex-wrap gap-2 suggest-row">
@@ -366,7 +370,7 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
       { name: ps(lang, "aqi.breadcrumb"), url: path },
     ]),
     placeLd(city, prefix, placeLabels(city, lang)),
-    path ? webPageLd({ path, name: ps(lang, "aqi.h1", { city: cityLabel, country }), description: ps(lang, "aqi.metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: BCP47[lang] }) : null,
+    path ? webPageLd({ path, name: ps(lang, "aqi.h1", { city: cityLabel, country: h1Land }), description: ps(lang, "aqi.metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: BCP47[lang] }) : null,
     // Dataset LD (parity with /climate) → Google Dataset Search eligibility + richer
     // structured data: the live EAQI plus the 24 h pollutant trend behind this page.
     path ? datasetLd({
@@ -396,7 +400,7 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
         <span className="text-ink-soft">{ps(lang, "aqi.breadcrumb")}</span>
       </nav>
 
-      <ViewHero view="air-quality" title={ps(lang, "aqi.h1", { city: cityLabel, country })} summary={summary} />
+      <ViewHero view="air-quality" title={ps(lang, "aqi.h1", { city: cityLabel, country: h1Land })} summary={summary} />
 
       {/* Die Indexkarte traegt den Befund: ein Farbschleier in der Bandfarbe liegt ueber ihrem
           Kopf, damit "Gut" und "Sehr ungesund" sich schon vor der ersten Zahl unterscheiden.
