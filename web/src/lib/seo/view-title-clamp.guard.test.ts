@@ -77,10 +77,14 @@ describe("die Nebenansichts-Titel aller Sprachschichten", () => {
     // die selbst auf das Budget achtet, und einen `?? letzte-Stufe`-Rueckfall, den nichts kappte.
     // Das ist genau der Zweck einer strukturellen Suche gegenueber einer Liste: die Liste kennt
     // nur, woran sich jemand erinnert hat.
+    // `fiViewTitle` und `plViewTitle` dazu am 09.10.2026 (finnische und polnische Ortsschicht),
+    // beide mit der Kappe von Anfang an im Inneren — die strukturelle Suche oben hat sie schon
+    // beim ersten Lauf mitgezaehlt, diese Liste nennt sie, damit auch ein Umbau des Suchmusters
+    // ihren Verlust meldet.
     const ERWARTET = [
       "alpineViewTitle", "auViewTitle", "brViewTitle", "capitalViewTitle", "deViewTitle",
-      "elViewTitle", "esViewTitle", "frViewTitle", "itViewTitle", "maghrebViewTitle",
-      "nlViewTitle", "ptViewTitle",
+      "elViewTitle", "esViewTitle", "fiViewTitle", "frViewTitle", "itViewTitle",
+      "maghrebViewTitle", "nlViewTitle", "plViewTitle", "ptViewTitle",
     ];
     const namen = alleViewTitles().map((x) => x.name);
     for (const n of ERWARTET) {

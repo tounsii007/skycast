@@ -57,6 +57,7 @@ import {
   PL_VIEW_TITLES,
   plCityCopy,
   plCityFaq,
+  plCityH1,
   plCityProfile,
   plCityTitle,
   plSzablon,
@@ -413,6 +414,39 @@ describe("pl-city-copy: die Vorlagen", () => {
     }
   });
 
+  it("BEENDET den Satz hinter {mechanika}, statt ihn fortzusetzen", () => {
+    // DIESE PRÜFUNG IST AUS EINEM LESEDURCHGANG ENTSTANDEN, nicht aus einer Vermutung — und
+    // sieben Vorlagen waren betroffen. `{mechanika}` ist ein FREMDER, fertiger Satz aus der
+    // Fiche; was dahinter mit Komma weitergeht, bezieht sich grammatisch auf ihn und nicht auf
+    // das, was die Vorlage meint. Gerendert fuer Radom sah das so aus:
+    //
+    //     „Mleczna jest małą rzeką o szybkiej reakcji: po gwałtownej ulewie przybiera w ciągu
+    //      godzin, a nie dni, i to przesądza, ile godzin ze słońcem przypada tu na miesiąc.”
+    //
+    // Der Nachsatz sollte von der Tageslaenge sprechen und spricht jetzt vom Fluss. Kein
+    // Verhaltenstest sieht das: die Ausgabe ist wohlgeformt, nur falsch. Die Regel dagegen ist
+    // strukturell und billig — hinter {mechanika} steht ein Punkt, immer.
+    for (const { view, pool, t } of VORLAGEN) {
+      const rest = t.slice(t.indexOf("{mechanika}") + "{mechanika}".length);
+      expect(rest.startsWith("."), `${view}/${pool}: hinter {mechanika} steht „${rest.slice(0, 24)}”`).toBe(true);
+    }
+  });
+
+  it("stellt {wojW} unmittelbar hinter {polozenie}", () => {
+    // Dieselbe Klasse Fehler eine Stufe kleiner, und auch sie kam aus dem Lesen: die Einschub-
+    // gruppe „, w województwie mazowieckim” haengt an dem Satzglied, hinter dem sie STEHT.
+    // Gerendert hing sie an der Niederschlagsrichtung:
+    //
+    //     „Radom leży na Równinie Radomskiej …, i to przesądza, którą stroną wchodzi tu opad,
+    //      w województwie mazowieckim.”
+    //
+    // Die Woiwodschaft gehoert zum Ort, also direkt an die Position.
+    for (const { view, pool, t } of VORLAGEN) {
+      if (!t.includes("{wojW}")) continue;
+      expect(t, `${view}/${pool}: {wojW} haengt am falschen Satzglied`).toContain("{polozenie}{wojW}");
+    }
+  });
+
   it("stellt {woda} und {wodaGen} nur in den woda-Pool, nie in den bazowe-Pool", () => {
     // Ein Ort ohne Wasser sieht den woda-Pool nie; stuende die Gleuf in `bazowe`, renderte
     // sie dort als „{woda}” im Klartext.
@@ -719,6 +753,36 @@ describe("pl-city-copy: Profil, FAQ und der vertikale Vorsatz", () => {
     // Gdańsk DOCH: die Bucht.
     expect(plCityFaq("pl", ort("gdansk", "Gdańsk")).length, "Gdańsk").toBe(2);
     expect(mitFrage.length, "Orte mit Wassertemperaturfrage").toBeGreaterThan(10);
+  });
+
+  it("dekliniert die H1 jedes Orts und behaelt den Namensvetter-Zusatz", () => {
+    // Die gemeinsame Reihe schrieb „Pogoda w <Nominativ>, Polska” — auf der Produktion
+    // nachgesehen: „Pogoda w Zakopane”, „Pogoda w Kluczbork”, „Pogoda w Koło”. Hier steht
+    // stattdessen die Praepositionalgruppe aus der Fiche, und der Test prueft genau die zwei
+    // Dinge, die dabei schiefgehen koennen: die Deklination selbst, und der Klammerzusatz,
+    // der bei Namensvettern die einzige Unterscheidung zweier Seiten ist.
+    for (const z of ZEILEN) {
+      const name = nameOf(z);
+      const h1 = plCityH1(name, name, "Polska", "pl", ort(z.slug, name));
+      expect(h1, z.key).toBe(`Pogoda ${z.f.wLoc}, Polska`);
+      // Nominativ darf in der H1 NICHT mehr vorkommen, sonst ist die Deklination ausgefallen.
+      // Ausgenommen die Faelle, in denen Lokativ und Nominativ einen gemeinsamen Stamm haben —
+      // geprueft wird darum auf die exakte falsche Form „w <Nominativ>,”.
+      expect(h1, `${z.key}: undeklinierte Form`).not.toContain(`w ${name},`);
+      // Mit Qualifikator: er haengt an die deklinierte Form, unveraendert.
+      const mitRegion = plCityH1(`${name} (mazowieckie)`, name, "Polska", "pl", ort(z.slug, name));
+      expect(mitRegion, z.key).toBe(`Pogoda ${z.f.wLoc} (mazowieckie), Polska`);
+    }
+    // Fuenf der 85 Orte sind laut generated/ambiguous-slugs Namensvettern, also ist der
+    // Qualifikatorpfad kein Randfall: er betrifft einen von siebzehn.
+    for (const slug of ["leszno", "olsztyn", "siedlce", "srodmiescie", "wola"]) {
+      expect(PL_MIASTA[`pl/${slug}`], slug).toBeTruthy();
+    }
+    // Und ausserhalb der Pforte gar nichts.
+    expect(plCityH1("Radom", "Radom", "Polska", "de", RADOM)).toBeUndefined();
+    expect(plCityH1("Radom", "Radom", "Polska", "pl", { ...RADOM, countryCode: "CZ" })).toBeUndefined();
+    // Passt die Etikette nicht zum Namen, schweigt die Funktion statt zu raten.
+    expect(plCityH1("Etwas anderes", "Radom", "Polska", "pl", RADOM)).toBeUndefined();
   });
 
   it("uebersetzt den Radar-Ansichtsnamen, den city-vertical-context anders nennt", () => {

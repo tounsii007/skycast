@@ -3,6 +3,7 @@ import { deViewTitle } from "@/lib/seo/de-city-copy";
 import { alpineViewTitle } from "@/lib/seo/alpine-city-copy";
 import { nlViewTitle } from "@/lib/seo/nl-city-copy";
 import { fiViewDesc, fiViewTitle } from "@/lib/seo/fi-city-copy";
+import { plViewTitle } from "@/lib/seo/pl-city-copy";
 import { frViewTitle } from "@/lib/seo/fr-city-copy";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
@@ -64,6 +65,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // met 35 op Trends het grootste Nederlandse weerwoord dat er is, groter dan `weer morgen`,
   // en het stond in 135 van de 199 aanvullijsten — de gedeelde sjabloon noemde het niet.
   const nlTitle = hasRadar ? nlViewTitle("nowcast", cityTitle, lang, city) : undefined;
+  const plTitle = hasRadar ? plViewTitle("nowcast", cityTitle, lang, city) : undefined;
   // Und das Finnische, UNTER DERSELBEN BEDINGUNG, und hier ist sie am wenigsten eine
   // Formalitaet: `sadetutka` ist nach Google Trends FI (zwoelf Monate, Mittel rund 30) das
   // GROESSTE finnische Wetterwort ueberhaupt — groesser als `sääennuste` (rund 7), groesser
@@ -81,7 +83,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // sur « radar de pluie lille » — et ce que les associées ajoutent est « EN DIRECT ». Il entre
   // donc dans la tête, où il survit partout. Voir lib/seo/fr-city-copy (frViewTitle).
   const title = frViewTitle("nowcast", cityTitle, lang, city)
-    ?? alpineTitle ?? deTitle ?? nlTitle ?? fiTitle ?? esTitle ?? nowcastTitle(lang, "metaTitle", hasRadar, { city: cityTitle });
+    ?? alpineTitle ?? deTitle ?? nlTitle ?? plTitle ?? fiTitle ?? esTitle ?? nowcastTitle(lang, "metaTitle", hasRadar, { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.
   // Die finnische BESCHREIBUNG traegt denselben gemessenen Fehler wie der Titel: die

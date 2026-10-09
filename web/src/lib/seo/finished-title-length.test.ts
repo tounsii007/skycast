@@ -252,9 +252,15 @@ describe("the templates that build a title from a place name run it through the 
      // woertliche Nadel ihren Preis zurueckgezahlt: die erste Kette war verdrahtet, die
      // ZWEITE nicht, und nur die zweite Nadel hat es gesagt. Ohne sie haette der finnische
      // Titel auf dem Rueckfallzweig gefehlt — still, und nur dort.
-     /clampTitle\(alpineTitle \?\? deTitle \?\? frTitle \?\? maghrebTitle \?\? ptTitle \?\? brTitle \?\? lusoTitle \?\? nlTitle \?\? fiTitle \?\? jaTitle \?\? itTitle \?\? elTitle \?\? \(vs \?/],
+     // `plTitle`/`plFbTitle` eingehaengt 09.10.2026 (die polnische Ortsschicht,
+     // lib/seo/pl-city-copy) — in DERSELBEN Aenderung wie die Kette und in BEIDEN Zweigen, weil
+     // die Schicht in beiden steht. Das ist die fuenfte Nachziehung dieser Nadel, und sie
+     // bestaetigt den oben dokumentierten Preis noch einmal: die woertliche Kette faengt jede
+     // Aenderung an der Route — aber nur dann im Lauf der aendernden Sitzung, wenn diese den
+     // Waechter ueberhaupt laufen laesst.
+     /clampTitle\(alpineTitle \?\? deTitle \?\? frTitle \?\? maghrebTitle \?\? ptTitle \?\? brTitle \?\? lusoTitle \?\? nlTitle \?\? plTitle \?\? fiTitle \?\? jaTitle \?\? itTitle \?\? elTitle \?\? \(vs \?/],
     [join(APP_DIR, "(intl)", "[lang]", "weather", "[...slug]", "page.tsx"),
-     /clampTitle\(alpineFbTitle \?\? deFbTitle \?\? ptFbTitle \?\? brFbTitle \?\? lusoFbTitle \?\? nlFbTitle \?\? fiFbTitle \?\? jaFbTitle \?\? itFbTitle \?\? elFbTitle \?\? \(vs \?/],
+     /clampTitle\(alpineFbTitle \?\? deFbTitle \?\? ptFbTitle \?\? brFbTitle \?\? lusoFbTitle \?\? nlFbTitle \?\? plFbTitle \?\? fiFbTitle \?\? jaFbTitle \?\? itFbTitle \?\? elFbTitle \?\? \(vs \?/],
     ["src/components/seo/AirportWeatherView.tsx", /clampTitle\(s\("metaTitle"/],
     ["src/components/seo/CompareDetailView.tsx", /clampTitle\(interp\(tstr\(lang, "cmp\.metaTitle"\)/],
   ];

@@ -56,6 +56,7 @@ import { lusoCityCopy, lusoCityFaq } from "@/lib/seo/lusofonia-city-copy";
 import { itCityCopy, itCityFaq } from "@/lib/seo/it-city-copy";
 import { nlCityFaq, nlCityProfile } from "@/lib/seo/nl-city-copy";
 import { fiCityCopy } from "@/lib/seo/fi-city-copy";
+import { plCityFaq, plCityH1, plCityProfile } from "@/lib/seo/pl-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { jaCityCopy } from "@/lib/seo/ja-city-copy";
 import { elCityCopy, elCityFaq } from "@/lib/seo/el-city-copy";
@@ -116,6 +117,18 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // both Friedbergs rendered "Weather in Friedberg, Germany". Naming the region tells the visitor
   // which town this is and stops the two pages reading as duplicates of each other.
   const cityLabel = cityLabelWithRegion(cityLoc, city, lang);
+  // DIE POLNISCHE H1 IST DEKLINIERT, und das ist die Reparatur eines Grammatikfehlers, der
+  // auf JEDER polnischen Ortsseite stand: die gemeinsame Reihe setzt den Namen hinter „w” im
+  // NOMINATIV ein („Pogoda w Zakopane”), wo das Polnische den Lokativ verlangt („w
+  // Zakopanem”). Nur fuer polnische Orte auf der polnischen Fassung; ueberall sonst
+  // undefined, und dann rendert die gemeinsame Reihe wie bisher. Siehe lib/seo/pl-city-copy
+  // (plCityH1), wo auch steht, warum die gemeinsame Reihe NICHT geaendert wird.
+  //
+  // Zwei Formen, weil diese Datei zwei Etiketten benutzt: `cityLabel` traegt bei
+  // Namensvettern die Woiwodschaft in Klammern (fuenf der 85 polnischen Orte), `cityLoc`
+  // nicht. Das Strukturierte-Daten-Feld und die Bildunterschrift nehmen das blanke.
+  const plH1 = plCityH1(cityLabel, cityLoc, countryLoc, lang, city);
+  const plH1Plain = plCityH1(cityLoc, cityLoc, countryLoc, lang, city);
   // The BreadcrumbList used to emit the raw English rungs ("Home > Germany > Hesse > Marburg an
   // der Lahn") on every localized twin, while the VISIBLE trail three rungs below rendered
   // t.home/countryLoc/regionLoc/cityLoc. Google requires the two to agree — and it is the
@@ -245,7 +258,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript([breadcrumbLd(crumbCity, weatherPrefix, crumbLabels), placeLd(city, weatherPrefix, placeLabels(city, lang))]) }} />
-        <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{t.h1(cityLabel, countryLoc)}</h1>
+        <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{(plH1 ?? t.h1(cityLabel, countryLoc))}</h1>
         <CityWeatherFallback lat={city.lat} lon={city.lon} lang={lang} bcp={bcp} labels={fbLabels} />
       </div>
     );
@@ -872,7 +885,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     placeLd(city, weatherPrefix, placeLabels(city, lang)),
     webPageLd({
       path: weatherHref,
-      name: t.h1(cityLabel, countryLoc),
+      name: (plH1 ?? t.h1(cityLabel, countryLoc)),
       description: summary, dateModified: updatedIso,
       inLanguage: bcp,
       // The headline + lead paragraph carry data-speakable → voice assistants can read
@@ -883,7 +896,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       // image in Google results — the site's image surface WITHOUT a render-blocking hero.
       primaryImage: {
         url: ogCityImage(city.name, countryLoc, lang, undefined, { kind: "weather", cc: city.countryCode })[0].url,
-        caption: t.h1(cityLoc, countryLoc),
+        caption: (plH1Plain ?? t.h1(cityLoc, countryLoc)),
         width: 1200,
         height: 630,
       },
@@ -948,7 +961,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // unterhalb von 50.000 Einwohnern ueberhaupt indexiert wird — bisher gar keinen eigenen Satz.
   const cityProfile = variant
     ? null
-    : (cityDescOverride(city, lang, cityLoc) ?? deCityProfile(lang, city) ?? frCityCopy("weather", lang, city) ?? frQuartierPhrase(lang, city) ?? maghrebCityCopy("weather", lang, city) ?? ptCityCopy("weather", lang, city) ?? brCityCopy("weather", lang, city) ?? lusoCityCopy("weather", lang, city) ?? nlCityProfile(lang, city) ?? itCityCopy("weather", lang, city) ?? esCityCopy("weather", lang, city) ?? jaCityCopy("weather", lang, city) ?? elCityCopy("weather", lang, city)
+    : (cityDescOverride(city, lang, cityLoc) ?? deCityProfile(lang, city) ?? frCityCopy("weather", lang, city) ?? frQuartierPhrase(lang, city) ?? maghrebCityCopy("weather", lang, city) ?? ptCityCopy("weather", lang, city) ?? brCityCopy("weather", lang, city) ?? lusoCityCopy("weather", lang, city) ?? nlCityProfile(lang, city) ?? plCityProfile(lang, city) ?? itCityCopy("weather", lang, city) ?? esCityCopy("weather", lang, city) ?? jaCityCopy("weather", lang, city) ?? elCityCopy("weather", lang, city)
         // Und derselbe Fall auf Finnisch, HINTER cityDescOverride und damit hinter den zehn
         // handgeschriebenen finnischen Portraets (helsinki, espoo, tampere, turku, vantaa,
         // oulu, lahti, kuopio, jyvaskyla, rovaniemi): die bleiben, was sie sind. Die
@@ -1155,7 +1168,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     const vLd = jsonLdScript([
       breadcrumbLd(crumbCity, weatherPrefix, crumbLabels),
       placeLd(city, weatherPrefix, placeLabels(city, lang)),
-      webPageLd({ path: `${weatherHref}/${variant}`, name: vH1 ?? t.h1(cityLoc, countryLoc), description: vLead ?? summary, dateModified: updatedIso, inLanguage: bcp, speakable: ["[data-speakable]"] }),
+      webPageLd({ path: `${weatherHref}/${variant}`, name: vH1 ?? (plH1Plain ?? t.h1(cityLoc, countryLoc)), description: vLead ?? summary, dateModified: updatedIso, inLanguage: bcp, speakable: ["[data-speakable]"] }),
       faqLd(vFaqs),
     ]);
     // Minutes-of-day for sunrise/sunset (place-local) → drives the 14-day daylight
@@ -1265,7 +1278,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
                 {vH1Parts[1]}
               </>
             ) : (
-              vH1 ?? t.h1(cityLabel, countryLoc)
+              vH1 ?? (plH1 ?? t.h1(cityLabel, countryLoc))
             )}
           </h1>
         </header>
@@ -1554,7 +1567,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       <header className={isAirport ? "relative min-h-[7.5rem]" : undefined}>
         {isAirport && <AirportPlanes />}
         <div className="relative z-10">
-          <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{vH1 ?? t.h1(cityLabel, countryLoc)}</h1>
+          <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{vH1 ?? (plH1 ?? t.h1(cityLabel, countryLoc))}</h1>
         </div>
       </header>
 

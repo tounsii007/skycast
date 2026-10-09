@@ -189,7 +189,7 @@ const SZABLONY: Record<PlCityView, Szablony> = {
       "{city}{dzielnicaOf} leży {polozenie}, a radar pokazuje tylko, gdzie opad JEST – nie gdzie będzie za godzinę. {mechanika}. O tym drugim rozstrzyga układ terenu, nie sam obraz z radaru.",
       "Burze {wLoc} rzadko przychodzą gotowe z daleka; częściej rozwijają się nad samym miejscem. Miejscowość leży {polozenie}. {mechanika}. Stąd skok od pogody suchej do ulewy bywa tu kwestią kwadransa.",
       "To, jak szybko komórka burzowa przechodzi nad {gen}, wynika z położenia: {polozenie}. {mechanika}. Radar mówi więc o kierunku i tempie, a nie tylko o tym, że coś nadchodzi.",
-      "{city} leży {polozenie}, i to przesądza, którą stroną wchodzi tu opad{wojW}. {mechanika}. Dwie dzielnice mogą przy jednej burzy dostać zupełnie różne sumy deszczu.",
+      "{city} leży {polozenie}{wojW}, i to przesądza, którą stroną wchodzi tu opad. {mechanika}. Dwie dzielnice mogą przy jednej burzy dostać zupełnie różne sumy deszczu.",
     ],
   },
 
@@ -199,7 +199,7 @@ const SZABLONY: Record<PlCityView, Szablony> = {
   // medianie pozycji 1. Oliwka z dotychczasowego opisu wypada: w Polsce nie rośnie.
   pollen: {
     bazowe: [
-      "Sezon pylenia {wLoc} zaczyna się od leszczyny i olszy, w kwietniu bierze go brzoza, a od maja do końca czerwca trzymają go trawy. {city} leży {polozenie}. {mechanika}, a to przesądza, jak długo pyłek wisi w powietrzu, zamiast zostać wypłukanym.",
+      "Sezon pylenia {wLoc} zaczyna się od leszczyny i olszy, w kwietniu bierze go brzoza, a od maja do końca czerwca trzymają go trawy. {city} leży {polozenie}. {mechanika}. A to przesądza, jak długo pyłek wisi w powietrzu, zamiast zostać wypłukanym.",
       "Dla alergików {wLoc} liczy się nie tylko to, co kwitnie, ale i to, czy powietrze stoi. Miejscowość leży {polozenie}. {mechanika}. Dzień bezwietrzny po suchym tygodniu jest tu zawsze gorszy od wietrznego.",
       "Pylenie {wLoc} idzie w tej samej kolejności co w całym kraju – brzoza, trawy, bylica – ale jego stężenie zależy od miejsca: {polozenie}. {mechanika}. Deszcz zbija pyłek w ciągu godziny, susza podnosi go przez tydzień.",
       "Brzoza bierze {wLoc} całą okolicę w ciągu dwóch tygodni kwietnia, a trawy ciągną do końca czerwca. {city}{dzielnicaOf} leży {polozenie}. {mechanika}. To dlatego ten sam dzień bywa tu łagodniejszy niż kilkanaście kilometrów dalej.",
@@ -224,7 +224,7 @@ const SZABLONY: Record<PlCityView, Szablony> = {
   // ── INDEKS UV ────────────────────────────────────────────────────────────────────────────
   uv: {
     bazowe: [
-      "Indeks UV {wLoc} wynika z kąta padania słońca, a ten zależy od szerokości geograficznej i pory roku – nie od temperatury. {city} leży {polozenie}. {mechanika}, a zachmurzenie przepuszcza więcej promieniowania, niż większość ludzi zakłada.",
+      "Indeks UV {wLoc} wynika z kąta padania słońca, a ten zależy od szerokości geograficznej i pory roku – nie od temperatury. {city} leży {polozenie}. {mechanika}. Zachmurzenie przepuszcza przy tym więcej promieniowania, niż większość ludzi zakłada.",
       "Indeks UV {wLoc} osiąga maksimum około południa słonecznego i spada szybciej, niż rośnie. Miejscowość leży {polozenie}. {mechanika}. Chłodny dzień z wysokim UV jest tu zwyczajny, nie wyjątkowy.",
       "Najwyższe wartości UV wypadają {wLoc} w maju i czerwcu, zanim przyjdzie najcieplejsza część lata. {city}{dzielnicaOf} leży {polozenie}. {mechanika}. To rozejście między odczuciem ciepła i promieniowaniem jest tu główną pułapką.",
       "O promieniowaniu {wLoc} rozstrzyga geometria, a nie pogoda z wczoraj: {polozenie}. {mechanika}. Woda, piasek i świeży śnieg odbijają je dodatkowo, więc nad nimi dawka jest wyższa niż na trawie.",
@@ -237,7 +237,7 @@ const SZABLONY: Record<PlCityView, Szablony> = {
   // `temperatura` 41,2 w jednej serii. Szablony mówią więc „miesiąc po miesiącu” i „średnia”.
   climate: {
     bazowe: [
-      "Średnie miesięczne {wLoc} mówią więcej o tym, czego się spodziewać, niż jakakolwiek pojedyncza prognoza. {city} leży {polozenie}. {mechanika}, i to właśnie widać w przebiegu roku.",
+      "Średnie miesięczne {wLoc} mówią więcej o tym, czego się spodziewać, niż jakakolwiek pojedyncza prognoza. {city} leży {polozenie}. {mechanika}. To właśnie widać w przebiegu roku.",
       "Rok {wLoc} ma kształt, który nie bierze się z przypadku: miejscowość leży {polozenie}. {mechanika}. Dlatego najcieplejszy i najwilgotniejszy miesiąc wypadają tu tam, gdzie wypadają.",
       "{city}{dzielnicaOf} leży {polozenie}{wojW}, a średnie miesiąc po miesiącu są zapisem tego położenia. {mechanika}. Pojedynczy rok potrafi od nich odstawać, dekada już nie.",
       "Przebieg roku {wLoc} czyta się z dwóch rzeczy: ze średniej temperatury każdego miesiąca i z sumy opadów. Miejscowość leży {polozenie}. {mechanika}.",
@@ -262,7 +262,7 @@ const SZABLONY: Record<PlCityView, Szablony> = {
   // największym słowem tego rynku (166 z 249 list, mediana pozycji 2; Trendy 54,6).
   longrange: {
     bazowe: [
-      "Prognoza długoterminowa {wLoc} nie jest przedłużeniem prognozy na jutro, lecz czymś innym w istocie: pokazuje tendencję, nie dzień. {city} leży {polozenie}. {mechanika}, i to jest ta część, która się nie zmienia.",
+      "Prognoza długoterminowa {wLoc} nie jest przedłużeniem prognozy na jutro, lecz czymś innym w istocie: pokazuje tendencję, nie dzień. {city} leży {polozenie}. {mechanika}. To jest ta część, która się nie zmienia.",
       "Po około tygodniu prognoza {gen} przestaje mówić o konkretnej dobie i zaczyna mówić o kierunku. Miejscowość leży {polozenie}. {mechanika}. To położenie określa, w którą stronę ta tendencja się przechyla.",
       "Czego można oczekiwać {wLoc} w dłuższym terminie, wynika z ramy, a nie z pojedynczego przebiegu modelu: {polozenie}. {mechanika}. Dlatego warto czytać kierunek, a nie liczbę z czternastego dnia.",
       "{city}{dzielnicaOf} leży {polozenie}{wojW}. {mechanika}. Im dalej w prognozę, tym mniej liczy się bieżący układ, a tym więcej właśnie to.",
@@ -272,7 +272,7 @@ const SZABLONY: Record<PlCityView, Szablony> = {
   // ── NAJLEPSZY CZAS NA WYJAZD ─────────────────────────────────────────────────────────────
   besttime: {
     bazowe: [
-      "Kiedy najlepiej jechać {wLoc}, zależy od tego, co ma się udać – a nie od jednego najlepszego miesiąca. {city} leży {polozenie}. {mechanika}, i to przesądza, który miesiąc daje tu najwięcej pogodnych dni.",
+      "Kiedy najlepiej jechać {wLoc}, zależy od tego, co ma się udać – a nie od jednego najlepszego miesiąca. {city} leży {polozenie}. {mechanika}. To przesądza, który miesiąc daje tu najwięcej pogodnych dni.",
       "{city}{dzielnicaOf} leży {polozenie}, więc sezon układa się tu inaczej niż po drugiej stronie kraju. {mechanika}. Miesiąc po miesiącu widać, gdzie ciepło spotyka się z suchą pogodą.",
       "Najwygodniejsza pora {wLoc} wypada tam, gdzie kończy się chłód, a nie zaczęły jeszcze opady. Miejscowość leży {polozenie}. {mechanika}.",
       "O tym, kiedy warto przyjechać {wLoc}, decyduje układ, nie kalendarz: {polozenie}. {mechanika}. Dwa tygodnie różnicy w terminie bywają tu ważniejsze niż wybór między dwoma miesiącami.",
@@ -325,7 +325,7 @@ const SZABLONY: Record<PlCityView, Szablony> = {
   // byłoby tym samym błędem, co zostawić go bez pomiaru.
   solar: {
     bazowe: [
-      "Ile dadzą panele {wLoc}, zależy w ciągu roku od długości dnia, a w ciągu dnia od zachmurzenia. {city} leży {polozenie}. {mechanika}, i to przesądza, ile godzin ze słońcem przypada tu na miesiąc.",
+      "Ile dadzą panele {wLoc}, zależy w ciągu roku od długości dnia, a w ciągu dnia od zachmurzenia. {city} leży {polozenie}. {mechanika}. To przesądza, ile godzin ze słońcem przypada tu na miesiąc.",
       "{city}{dzielnicaOf} leży {polozenie}, więc produkcja rozkłada się w roku inaczej niż na południu kraju. {mechanika}. Chłodny i słoneczny dzień daje więcej niż upalny z zamgleniem.",
       "Uzysk {wLoc} ogranicza nie temperatura, lecz chmura – i o jej częstości decyduje położenie: {polozenie}. {mechanika}.",
       "Instalacja {wLoc} pracuje przy dniu, który między pełnią lata a pełnią zimy skraca się o połowę. Miejscowość leży {polozenie}. {mechanika}.",
@@ -421,7 +421,7 @@ const SZABLONY: Record<PlCityView, Szablony> = {
   // który już jest na stronie.
   climatefuture: {
     bazowe: [
-      "Projekcja dla {gen} nie jest prognozą na konkretny rok, lecz zakresem, w którym mieszczą się scenariusze emisji. {city} leży {polozenie}. {mechanika}, i to położenie nie zmieni się w żadnym z nich.",
+      "Projekcja dla {gen} nie jest prognozą na konkretny rok, lecz zakresem, w którym mieszczą się scenariusze emisji. {city} leży {polozenie}. {mechanika}. A samo położenie nie zmieni się w żadnym z nich.",
       "To, jak przesunie się rok {wLoc}, czyta się z różnicy między okresami odniesienia, a nie z pojedynczego lata. Miejscowość leży {polozenie}. {mechanika}.",
       "{city}{dzielnicaOf} leży {polozenie}{wojW}. {mechanika}. Przesunięcie dotknie tu najpierw tego, co już dziś jest na granicy.",
       "Zmiana {wLoc} rozkłada się w roku nierówno: zimy ocieplają się szybciej od lat. Miejscowość leży {polozenie}. {mechanika}.",
@@ -668,6 +668,62 @@ export function plCityTitle(label: string, lang: string, place: PlMiejsceRef): s
 }
 
 /**
+ * H1 strony pogodowej polskiej miejscowości, odmieniona – albo undefined.
+ *
+ * ── TO JEST NAPRAWA BŁĘDU GRAMATYCZNEGO, KTÓRY STOI NA KAŻDEJ POLSKIEJ STRONIE ────────────
+ *
+ * Wspólny szablon to `h1: (c, co) => "Pogoda w {c}, {co}"` – nazwa wchodzi tam w MIANOWNIKU,
+ * a przyimek „w” wymaga miejscownika. Sprawdzone na żywo na produkcji 09.10.2026:
+ *
+ *     <h1>Pogoda w Zakopane, Polska</h1>      powinno być: w Zakopanem
+ *     <h1>Pogoda w Kluczbork, Polska</h1>     powinno być: w Kluczborku
+ *     <h1>Pogoda w Koło, Polska</h1>          powinno być: w Kole
+ *     <h1>Pogoda w Kościan, Polska</h1>       powinno być: w Kościanie
+ *     <h1>Pogoda w Kościerzyna, Polska</h1>   powinno być: w Kościerzynie
+ *
+ * H1 jest najmocniejszym sygnałem na stronie i pierwszą rzeczą, którą czyta człowiek. Dla
+ * polskiego czytelnika ten błąd jest widoczny natychmiast.
+ *
+ * WSPÓLNEGO SZABLONU NIE RUSZAMY, i to nie jest ostrożność: ta sama funkcja buduje H1 dla
+ * /pl/weather/france/paris („Pogoda w Paryż” – też błędną, bo miejscownik brzmi „w Paryżu”),
+ * a odmiany 1,15 mln obcych nazw nie da się ani wyliczyć, ani napisać ręcznie. Polskie strony
+ * polskich miejscowości mają fiszkę z formą odmienioną, więc dla nich da się to zrobić
+ * dobrze – i tylko dla nich ta funkcja odpowiada.
+ *
+ * ── KWALIFIKATOR IMIENNIKA MUSI PRZEŻYĆ, I DOTYCZY JEDNEGO NA SIEDEMNAŚCIE ────────────────
+ *
+ * Wywołujący podaje `label` z `cityLabelWithRegion()`, więc przy nazwie niejednoznacznej
+ * brzmi on „Leszno (wielkopolskie)” i ODRÓŻNIA tę stronę od strony imiennika. Zmierzone na
+ * generated/ambiguous-slugs: z 85 adresów pierwszej partii pięć jest niejednoznacznych –
+ * leszno, olsztyn, siedlce, srodmiescie, wola. Gdyby ta funkcja brała samo `wLoc`, pięć stron
+ * straciłoby to, co je rozdziela, i dwie strony o tej samej nazwie dostałyby znów identyczną
+ * H1 – dokładnie ten defekt, który cityLabelWithRegion naprawił.
+ *
+ * Dlatego kwalifikator jest ODCINANY od etykiety, a nie zgadywany: wszystko, co w `label`
+ * stoi za nazwą, dołącza się do formy odmienionej bez zmian. Gdy etykieta nie zaczyna się od
+ * nazwy (inne wywołanie, inna lokalizacja), funkcja zwraca undefined i wywołujący renderuje
+ * wspólny szablon – gorzej po polsku, ale nigdy źle co do treści.
+ */
+export function plCityH1(
+  label: string,
+  cityLoc: string,
+  countryLoc: string,
+  lang: string,
+  place: PlMiejsceRef,
+): string | undefined {
+  if (!isPlStrona(lang, place.countryCode)) return undefined;
+  const f = plMiastoFakty(place);
+  if (!f) return undefined;
+  // Poprawka z fiszki obowiązuje i tutaj: „Bielsko-Biala” bez ogonka byłoby w H1 tak samo
+  // błędne, jak w tytule. Porównanie idzie więc przeciw OBU zapisom.
+  const nazwa = plNazwa(cityLoc, f);
+  const baza = label.startsWith(cityLoc) ? cityLoc : (label.startsWith(nazwa) ? nazwa : null);
+  if (baza === null) return undefined;
+  const kwalifikator = label.slice(baza.length);
+  return `Pogoda ${f.wLoc}${kwalifikator}, ${countryLoc}`;
+}
+
+/**
  * Dwa pytania, które polskie wyszukiwanie zadaje samo, odpowiedziane – i pusta lista wszędzie
  * indziej.
  *
@@ -804,6 +860,34 @@ const VIEW_TITLES: Record<PlViewTitleView, string> = {
   //
   // Zmierzone prawdziwym clampTitle na 85 nazwach: `burze` 100 %, `deszcz` 82 %,
   // `dzisiaj` 82 %, całość nienaruszona u 70 z 85.
+  //
+  // ── KONTRUSTALENIE Z SERP-Y, I DLACZEGO GO NIE POSŁUCHAŁEM ───────────────────────────────
+  //
+  // Dziesięć pierwszych tytułów na „radar opadów katowice” prowadzi NIE tym hasłem, a
+  // `Radar pogodowy`: „Radar pogodowy: Katowice, Śląskie, Polska” (AccuWeather), „KATOWICE –
+  // Radar pogodowy” (SkyRadar), „Radar pogodowy Katowice – deszcz, burze i zachmurzenie”
+  // (Pogoda & Radar), „Radar pogodowy Katowice wtorek …”. Blok „Inni wyszukiwali również”
+  // mówi to samo: Radar pogodowy Będzin, Radar pogodowy Chorzów, Radar pogodowy Mikołów.
+  // Tego hasła pierwsza seria pomiarów NIE ZAWIERAŁA – zobaczyłem je dopiero czytając SERP-ę,
+  // a nie wtedy, gdy wybierałem słowa do sondy.
+  //
+  // Dosondowane w JEDNEJ przestrzeni prefiksu („radar {miasto}”), bo tylko tam te trzy formy
+  // są porównywalne:
+  //
+  //     burz        18 z 22 list   mediana pozycji 3
+  //     opadów      17 z 22        mediana pozycji 2
+  //     pogodowy    10 z 22        mediana pozycji 1
+  //     deszczu      7 z 22        mediana pozycji 4
+  //     chmur        5 z 22        mediana pozycji 6
+  //
+  // `pogodowy` ma najlepszą medianę i jednocześnie NAJWĘŻSZY zasięg – niecałą połowę list.
+  // Hasło wiodące ma być najszersze, więc zostaje `radar opadów`; a `burze`, które jest
+  // najczęstsze z trzech, stoi zaraz za separatorem i dociera do 100 % nazw. Tytuł
+  // konkurencji („deszcz, burze i zachmurzenie”) potwierdza przy tym sam OGON.
+  //
+  // To jest różnica między tym, czego ludzie SZUKAJĄ, i tym, co konkurencja PISZE. Pierwsze
+  // jest pomiarem popytu, drugie cudzą decyzją – i tam, gdzie się rozchodzą, warstwa idzie za
+  // popytem i zapisuje, że wie o rozejściu.
   nowcast: "Radar opadów {city} – burze i deszcz dzisiaj",
 
   // „AQI” NIE JEST POLSKIM SŁOWEM NA TO. Wspólny szablon brzmiał
