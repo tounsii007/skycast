@@ -1165,3 +1165,47 @@ describe("fr-city-copy: die Surf-Ansicht", () => {
     expect(biarritz).toContain("houle");
   });
 });
+
+describe("fr-city-copy: Radar und Hochwasser", () => {
+  const LYON = { countryCode: "FR", name: "Lyon", slug: "lyon" };
+
+  it("setzt « en direct » in den KOPF des Radartitels, den Horizont in die Queue", () => {
+    const t = frViewTitle("nowcast", "Lyon", "fr", LYON)!;
+    expect(t).toContain("Radar de pluie");
+    expect(t).toContain("en direct");
+    // Die Stufenleiter: was ueberall ueberleben soll, steht vor dem Gedankenstrich.
+    // Gemessen statt gehofft: « en direct » steht im Kopf und ueberlebt auf 100 % der
+    // Gemeinden, der Horizont in der Queue auf 75 % — gegen 48 % beim gemeinsamen Titel.
+    expect(t).toContain("2 heures");
+    expect(t.indexOf("en direct")).toBeLessThan(t.indexOf("2 heures"));
+    // « pluie dans l'heure » ist der PRODUKTNAME von Météo-France, keine Anfrage: auf
+    // « pluie dans l'heure rennes » (09.10.2026) liefert die ganze SERP gewoehnliche
+    // Vorhersageseiten, und keine verwandte Suche greift die Formel auf.
+    expect(t).not.toContain("dans l'heure");
+  });
+
+  it("sagt beim Hochwasser « vigilance crue » und nicht « perspectives »", () => {
+    const t = frViewTitle("flood", "Lyon", "fr", LYON)!;
+    expect(t).toContain("Risque d'inondation");
+    expect(t).toContain("vigilance crue");
+    // « perspectives » ist die Uebersetzung von « outlook » und ueberlebte den Deckel auf
+    // einem Prozent der Seiten.
+    expect(t.toLowerCase()).not.toContain("perspectives");
+    // UND NICHT « zone inondable »: gemessen am 09.10.2026 auf « risque inondation nîmes » ist
+    // diese Anfrage institutionell — PPRI, Géorisques, Katasterkarten, historische Hochwasser.
+    // Eine Abflussvorhersage auf diese Absicht zu klassieren hiesse, sie nicht zu bedienen.
+    expect(t.toLowerCase()).not.toContain("zone inondable");
+  });
+
+  it("gilt auch hier nur fuer franzoesische Orte auf Franzoesisch", () => {
+    for (const vue of ["nowcast", "flood"] as const) {
+      for (const lang of ["en", "de", "es", "it", "nl"]) {
+        expect(frViewTitle(vue, "Lyon", lang, LYON), `${vue}/${lang}`).toBeUndefined();
+      }
+      for (const cc of ["BE", "CH", "LU", "MC", "CA", "MA"]) {
+        expect(frViewTitle(vue, "Valence", "fr", { countryCode: cc, name: "Valence", slug: "valence" }), `${vue}/${cc}`)
+          .toBeUndefined();
+      }
+    }
+  });
+});

@@ -707,7 +707,8 @@ export function frSpotCopy(
 // y serait du travail perdu, et c'est pour cela que la liste ci-dessous ne contient AUCUNE des
 // sept — l'historique et les prévisions à long terme avaient pourtant un défaut mesuré, elles
 // aussi. Les cinq vues qui y sont (air, heat, fire, farming, pollen) sont toutes indexables.
-export type FrViewTitreVue = "air" | "heat" | "fire" | "farming" | "pollen" | "surf";
+export type FrViewTitreVue =
+  | "air" | "heat" | "fire" | "farming" | "pollen" | "surf" | "nowcast" | "flood";
 
 /** Un titre de vue, et sa variante sans code postal là où le gabarit en demande un. Quatre
  *  communes de la table n'en ont pas (ce ne sont pas des communes), et une commune française
@@ -810,6 +811,44 @@ const VUE_TITRES: Record<FrViewTitreVue, Titre> = {
   //
   // La queue garde « houle », qui est le mot technique que les deux SERP emploient
   // (« Surf report Hossegor : vent, houle »), et « vagues », qui est celui des questions.
+  // LE RADAR AVAIT DÉJÀ LE BON MOT DE TÊTE, et la mesure le confirme plutôt que de le
+  // contredire : sur « radar de pluie lille » (08.10.2026), dix titres sur dix disent « radar
+  // de pluie ». Ce que les recherches associées ajoutent est « Radar pluie EN DIRECT » et
+  // « Radar pluie dans les prochaines heures ». « en direct » entre donc dans la TÊTE, où il
+  // survit sur toutes les communes, et l'horizon reste en queue, où il survivait déjà.
+  //
+  // CE QUI A ÉTÉ ÉCARTÉ, et c'est un résultat : « pluie dans l'heure ». C'est le nom du produit
+  // de Météo-France, pas une requête. Mesuré le 09.10.2026 sur « pluie dans l'heure rennes »,
+  // la SERP entière rend des pages de prévision ordinaires — « METEO Rennes (35000) », « Meteo
+  // Heure par Heure Rennes » — et aucune recherche associée ne reprend la formule ; ce que les
+  // gens écrivent est « heure par heure », qui appartient à la page horaire et non au radar.
+  //
+  // LA QUEUE EST COURTE PARCE QUE LA MESURE L'A VOULU. Cinq rédactions passées au clamp sur
+  // les 626 clés : « — les 2 prochaines heures » livre l'horizon sur 0 % des pages (la tête
+  // avec « en direct » remplit déjà le budget), « — prochaines heures » sur 5 %, « — 2 heures »
+  // sur 75 %. Le titre commun, lui, en livrait 48 %. Deux mots de moins, et les deux jetons
+  // passent : « en direct » partout, l'horizon sur trois pages sur quatre.
+  nowcast: { sansCp: "Radar de pluie {city} en direct — 2 heures" },
+
+  // « PERSPECTIVES » N'EST PAS UN MOT DE RECHERCHE, c'est la traduction d'« outlook ». Mesuré
+  // au clamp sur les 626 clés, le titre commun « Risque d'inondation à {city} — Débit et
+  // perspectives » ne livrait « perspectives » que sur 1 % des pages — la coupure tombe au
+  // « et » — pendant que la queue occupait la place du mot que la recherche emploie vraiment.
+  //
+  // Ce mot est VIGILANCE CRUE. Mesuré le 08.10.2026 sur « crue orléans », le bloc « Autres
+  // questions » demande « Quelle est la vigilance crue actuelle dans le Loiret ? » et « Quelle
+  // est la situation actuelle des crues de la Loire à Orléans ? » — l'échelle est encore une
+  // fois le DÉPARTEMENT. « débit » passe dans la description, où la place ne manque pas.
+  //
+  // CE QUE CETTE PAGE NE DOIT PAS CHASSER, et c'est le vrai résultat de la mesure : la requête
+  // « risque inondation <ville> » n'est PAS une requête de prévision. Sur « risque inondation
+  // nîmes » (09.10.2026) la première page est entièrement institutionnelle — Ville de Nîmes,
+  // PPRI, Géorisques, « Population en zone inondable », PAPI — et les recherches associées sont
+  // des crues HISTORIQUES (1988, 1998, 2002, 2003) et « zone inondable Nîmes carte ». Mettre
+  // « zone inondable » dans ce titre ferait classer une prévision de débit sur une intention de
+  // cartographie réglementaire, que la page ne sert pas. On ne le fait pas.
+  flood: { sansCp: "Risque d'inondation à {city} — vigilance crue" },
+
   surf: { sansCp: "Surf report {city} — météo surf, houle et vagues" },
   pollen: { sansCp: "Pollens à {city} — allergie et ambroisie" },
 };

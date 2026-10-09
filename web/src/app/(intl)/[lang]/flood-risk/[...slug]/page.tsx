@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { frViewTitle } from "@/lib/seo/fr-city-copy";
 import { notFound } from "next/navigation";
 import { countryName } from "@/lib/seo/place-format";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
@@ -45,7 +46,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const countryLoc = localizedCountry(city.countryCode, lang, country);
   // Same-name places carry their region in the <title> here too — the river branch does not,
   // because a river's name is not ambiguous in the way a town's is.
-  const title = riverCity ? ps(lang, "flood.metaTitleRiver", { river: localizedRiverName(riverCity.slug ?? "", lang) }) : ps(lang, "flood.metaTitle", { city: cityLabelWithRegion(cityLoc, city, lang) });
+  // Et le français, pour la page de COMMUNE seulement — la page de rivière porte le nom du
+  // cours d'eau et pas celui d'un lieu. « perspectives » est la traduction d'« outlook » et ne
+  // survivait qu'à 1 % au clamp ; le mot que la recherche emploie est « vigilance crue ».
+  // Voir lib/seo/fr-city-copy (frViewTitle), qui dit aussi pourquoi « zone inondable » reste
+  // dehors : cette requête-là est institutionnelle et cette page ne la sert pas.
+  const title = riverCity
+    ? ps(lang, "flood.metaTitleRiver", { river: localizedRiverName(riverCity.slug ?? "", lang) })
+    : (frViewTitle("flood", cityLabelWithRegion(cityLoc, city, lang), lang, city)
+      ?? ps(lang, "flood.metaTitle", { city: cityLabelWithRegion(cityLoc, city, lang) }));
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.
   const description = cityVerticalDescription("flood", lang, city, ps(lang, "flood.metaDesc", { city: cityLoc, country: countryLoc }));

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { deViewTitle } from "@/lib/seo/de-city-copy";
 import { alpineViewTitle } from "@/lib/seo/alpine-city-copy";
 import { nlViewTitle } from "@/lib/seo/nl-city-copy";
+import { frViewTitle } from "@/lib/seo/fr-city-copy";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
@@ -68,7 +69,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // que piden las búsquedas asociadas (`radar de lluvia en directo`, `radar lluvia España tiempo
   // real`, `próximas horas`). Es además la vista de más demanda de toda la familia en España.
   const esTitle = hasRadar ? esViewTitle("nowcast", cityTitle, lang, city) : undefined;
-  const title = alpineTitle ?? deTitle ?? nlTitle ?? esTitle ?? nowcastTitle(lang, "metaTitle", hasRadar, { city: cityTitle });
+  // Et le français : la tête était déjà la bonne — dix titres sur dix disent « radar de pluie »
+  // sur « radar de pluie lille » — et ce que les associées ajoutent est « EN DIRECT ». Il entre
+  // donc dans la tête, où il survit partout. Voir lib/seo/fr-city-copy (frViewTitle).
+  const title = frViewTitle("nowcast", cityTitle, lang, city)
+    ?? alpineTitle ?? deTitle ?? nlTitle ?? esTitle ?? nowcastTitle(lang, "metaTitle", hasRadar, { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.
   const description = cityVerticalDescription("rain", lang, city, nowcastTitle(lang, "metaDesc", hasRadar, { city: cityLoc, country: countryLoc }));
