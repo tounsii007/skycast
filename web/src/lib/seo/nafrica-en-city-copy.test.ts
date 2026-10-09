@@ -221,12 +221,20 @@ describe("nafrica-en: die Tabelle", () => {
   it("setzt `draw` nur dort, wo die Monatsnachfrage gemessen wurde", () => {
     // Die Liste IST der Messbefund vom 09.10.2026. Eine Ableitung aus Land oder Klimatyp macht
     // diese Prüfung rot — und genau das soll sie.
+    // DIE LISTE IST DER MESSBEFUND, und sie wurde mit einem STRIKTEN Muster erhoben. Die erste
+    // Fassung der Sonde zaehlte `in \w+` als Monatstreffer und zaehlte damit „will it rain
+    // today in sunyani" und „does it snow in libya" mit — Shahhat kam so auf 4 von 5 und war
+    // in Wahrheit 0 von 6, Boujdour auf 2 und war 0. Gezaehlt werden jetzt nur echte
+    // Monatsnamen und „by month".
     const gemessen = new Set([
+      // Erste Tranche (09.10.2026)
       "eg/giza", "eg/alexandria", "eg/luxor", "eg/aswan", "eg/hurghada", "eg/marsa-matruh", "eh/dakhla",
-      // Zweite Tranche, 09.10.2026: von acht geprueften Kandidaten kam NUR Safaga mit
-      // Monatsnachfrage zurueck (3 von 5 — september, december). Edfu, Baltim, Kharga,
-      // Sabratha, Qus, Zouerat und El Marj sind null von fuenf.
+      // Zweite Tranche: von acht Kandidaten nur Safaga (3 von 6 — september, december, january).
       "eg/safaga",
+      // Dritte Tranche, strikt nachgemessen: Sharm el-Sheikh 6/6, Marsa Alam 6/6, Dahab 5/6,
+      // Siwa 5/6, Ain Sokhna 4/6, El Quseir 3/6. Null von sechs: Shahhat, Boujdour, El Tor,
+      // Ras Ghareb, Dakhla-Oase, Zuwarah, Atar, Abu Qir.
+      "eg/sharm-el-sheikh", "eg/marsa-alam", "eg/dahab", "eg/siwah", "eg/ain-sukhna", "eg/al-qusayr",
     ]);
     const gesetzt = new Set(KEYS.filter((k) => NAFRICA_EN_CITIES[k].draw === "season"));
     expect([...gesetzt].sort()).toEqual([...gemessen].sort());
