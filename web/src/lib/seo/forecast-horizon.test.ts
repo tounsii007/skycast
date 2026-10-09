@@ -1,4 +1,5 @@
 import { readFileSync, readdirSync } from "node:fs";
+import { readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { DE_CITY_TITEL, deCityTitle } from "./de-city-copy";
@@ -337,10 +338,15 @@ describe("the forecast horizon is one number, everywhere", () => {
 
   // ── DIE STRUKTURELLE SONDE: KEINE SCHICHT VERSPRICHT MEHR, ALS GEHOLT WIRD ────────────────
   //
-  // Alles oben nennt Sprachen. Gemessen am 09.10.2026: es gibt FUENFZEHN `*CityTitle`-Schichten,
+  // Alles oben nennt Sprachen. Gemessen am 09.10.2026: es gab FUENFZEHN `*CityTitle`-Schichten,
   // vier davon werden oben geprueft (de, fr, pt, el), und die elf anderen — gb, us, au, capital,
-  // it, nl, br, luso, maghreb, ja, alpine — hat nie etwas gelesen. Dieselbe Luecke eine Ebene
+  // it, nl, br, luso, maghreb, ja, alpine — hatte nie etwas gelesen. Dieselbe Luecke eine Ebene
   // hoeher ist der Grund, warum diese Datei ueberhaupt existiert.
+  //
+  // Noch am selben Tag kamen DREI dazu — fi («10 vrk»), ru («10») und sv («14») —, und die Sonde
+  // hat alle drei ohne eine Zeile Aenderung mitgenommen; die fi-Sitzung musste nur den Kommentar
+  // oben nachtragen. Das ist der Unterschied zwischen Suchen und Auflisten, an einem einzigen
+  // Nachmittag dreimal belegt: eine Liste waere an allen drei still vorbeigelaufen.
   //
   // Die Messung hat dabei den Kommentar oben KORRIGIERT: er nennt `es` unter den Schichten, die
   // «gelandet» seien, aber eine `esCityTitle` gibt es NICHT — es-city-copy.ts exportiert
@@ -364,10 +370,10 @@ describe("the forecast horizon is one number, everywhere", () => {
   // die richtige ist, entscheidet die Marktmessung und nicht dieser Test — genau die offene
   // Frage, die der Kommentar oben benennt. Darum prueft sie nur die OBERGRENZE und nennt keinen
   // Sollwert: ein Sollwert waere die Antwort auf eine Frage, die das Haus nicht gestellt hat.
-  // Gemessen am 09.10.2026 halten alle fuenfzehn Schichten ihn ein — 10 (us), 14 (gb, capital,
-  // au neben 7, nl, pt, luso), 15 (it, br, maghreb, fr, alpine-fr), 16 (de, el, alpine-de) und
-  // ja mit «2週間», also zwei Wochen —, also entlarvt diese Erweiterung keinen neuen Abweichler
-  // und `BEKANNTE_ABWEICHLER` bleibt bei zwei.
+  // Gemessen am 09.10.2026 halten alle achtzehn Schichten ihn ein — 10 (us, fi, ru), 14 (gb,
+  // capital, au neben 7, nl, pt, luso, sv), 15 (it, br, maghreb, fr, alpine-fr), 16 (de, el,
+  // alpine-de) und ja mit «2週間», also zwei Wochen —, also entlarvt diese Erweiterung keinen
+  // neuen Abweichler und `BEKANNTE_ABWEICHLER` bleibt bei zwei.
   //
   // IHRE GRENZE, benannt statt verschwiegen: Ziffern sind sprachunabhaengig, EINHEITEN sind es
   // nicht. ja-city-copy schreibt «2週間» — zwei WOCHEN —, und die Sonde liest daraus die 2.
@@ -407,18 +413,33 @@ describe("the forecast horizon is one number, everywhere", () => {
    * Suche, nur ohne das UTF-8-Dekodieren der Dateien, in denen nichts zu finden ist. Gemessen:
    * 19 von 405 Dateien bleiben uebrig, 289 ms statt 12.145, und die Fundmenge ist unveraendert
    * (16 Schichten, seit fi-city-copy die sechzehnte ist).
+   *
+   * NACHTRAG 09.10.2026, aus einem parallelen Zweig: der Vorfilter nimmt das DEKODIEREN weg,
+   * nicht die Pro-Datei-Latenz von Windows — und auf kaltem Cache ist die das Teuerste. Dieselbe
+   * Messung, 405 Dateien als rohe Buffer:
+   *
+   *     seriell, kalt      6.089 ms
+   *     seriell, warm        582 ms
+   *     parallel             157 ms
+   *
+   * Die 289 ms oben sind ein warmer Cache. Unter der Vollprobe ist er es nicht, und genau dort
+   * ist der Deckel gerissen. Darum liest die Sonde zusaetzlich PARALLEL (`Promise.all`): Faktor
+   * 40 kalt, und die Grundgesamtheit bleibt unberuehrt — es wird nur nicht mehr auf jede Datei
+   * einzeln gewartet. Gemessen danach: der erste Test 750 bis 890 ms statt 6,6 bis 9,9 s.
    */
   const NADEL = Buffer.from("CityTitle");
 
   /** Einmal lesen, nicht je Test: zwei Durchlaeufe waren die Haelfte der Laufzeit. */
   let gemerkt: Array<{ datei: string; name: string; zahlen: number[] }> | null = null;
 
-  function alleCityTitles(): Array<{ datei: string; name: string; zahlen: number[] }> {
+  async function alleCityTitles(): Promise<Array<{ datei: string; name: string; zahlen: number[] }>> {
     if (gemerkt) return gemerkt;
+    const dateien = readdirSync(SEO_DIR).filter((d) => d.endsWith(".ts") && !d.includes(".test."));
+    const rohe = await Promise.all(
+      dateien.map(async (datei) => [datei, await readFile(join(SEO_DIR, datei))] as const),
+    );
     const out: Array<{ datei: string; name: string; zahlen: number[] }> = [];
-    for (const datei of readdirSync(SEO_DIR)) {
-      if (!datei.endsWith(".ts") || datei.includes(".test.")) continue;
-      const roh = readFileSync(join(SEO_DIR, datei));
+    for (const [datei, roh] of rohe) {
       if (roh.indexOf(NADEL) === -1) continue;
       const src = roh.toString("utf8");
       for (const m of src.matchAll(/export function (\w*CityTitle)\s*\(/g)) {
@@ -447,13 +468,19 @@ describe("the forecast horizon is one number, everywhere", () => {
   // lassen — sie gehoert dann zuerst hinter einen Export wie `FR_CITY_TITRE`.
   const UEBER_DEN_EXPORT = ["fr-city-copy.ts: frCityTitle"];
 
-  it("finds every city-title layer, and none of them hides its horizon", () => {
-    const gefunden = alleCityTitles();
+  it("finds every city-title layer, and none of them hides its horizon", async () => {
+    const gefunden = await alleCityTitles();
     // Ratsche nach unten wie im Deckel-Waechter: eine Schicht darf dazukommen, keine darf
     // lautlos verschwinden — und wenn das Muster eines Tages nicht mehr greift, faellt es hier
     // auf und nicht mit einer gruenen Null.
+    //
+    // Der Boden ist die letzte MESSUNG, kein Zensus: 15 am Morgen des 09.10.2026, 16 mit fi,
+    // 18 mit ru und sv am Abend. Eine NEUE Schicht braucht hier keine Zeile — 19 >= 18 ist
+    // gruen, und die Sonde hat fi, ru und sv ohne Zutun mitgenommen. Rot wird er, wenn eine
+    // Schicht VERSCHWINDET, und genau dafuer ist er da. Hochsetzen darf man ihn nach einer
+    // Messung; ihn zu SENKEN, damit ein Rot weggeht, ist das Ende dieser Ratsche.
     expect(gefunden.length, "zu wenige CityTitle-Funktionen gefunden — las der Test das Verzeichnis?")
-      .toBeGreaterThanOrEqual(15);
+      .toBeGreaterThanOrEqual(18);
     const stumm = gefunden.filter((s) => s.zahlen.length === 0).map((s) => `${s.datei}: ${s.name}`);
     expect(
       stumm.join(" | "),
@@ -461,8 +488,8 @@ describe("the forecast horizon is one number, everywhere", () => {
     ).toBe(UEBER_DEN_EXPORT.join(" | "));
   });
 
-  it("no city-title layer promises more days than the fetcher asks for", () => {
-    const zuviel = alleCityTitles()
+  it("no city-title layer promises more days than the fetcher asks for", async () => {
+    const zuviel = (await alleCityTitles())
       .flatMap(({ datei, name, zahlen }) =>
         zahlen.filter((z) => z > ssr).map((z) => `${datei}: ${name} says ${z}`),
       );

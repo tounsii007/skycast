@@ -1,6 +1,7 @@
 // Locale-aware air-quality page body — rendered by both /air-quality/<…> (en) and
 // /<lang>/air-quality/<…>. Server component, ISR. AQI band labels localize via
 // aqiBand(aqi, lang); the rest via the ps() secondary-page strings.
+import { svCityCopy } from "@/lib/seo/sv-city-copy";
 import { ViewTitle } from "@/components/shell/ViewTitle";
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
@@ -184,6 +185,14 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
   // ihren Ortsnamen ueberdies LATEINISCH. Tor: Sprache `ru` UND Land RU. Siehe
   // lib/seo/ru-city-copy; ueberall sonst undefined, und ViewProse verwirft das.
   const ruContext = ruCityCopy("air", lang, city);
+  // Och den svenska paragrafen, för svenska orter på den svenska versionen av den här sidan
+  // (lib/seo/sv-city-copy). Den talar vyns egna MÄTTA svenska produktord — `regnradar`,
+  // `pollenprognos` med björk och gräs i stället för oliv och ambrosia, `medeltemperatur`
+  // i stället för `klimat`, `soltimmar` med december som det ord marknaden faktiskt lägger
+  // till — och den nämner LÄNET, som varje svensk konkurrent bär och som våra sidor inte
+  // nämnde någonstans i löpande text. undefined överallt annars, Finland och Åland
+  // inräknade, och ViewProse kastar bort det.
+  const svContext = svCityCopy("air", lang, city);
   // Built ONCE and reused by the breadcrumb crumb below, which rebuilt it: cityPath() costs
   // 13.1 us per call (a fresh Intl.DisplayNames per country slug; node 25, measured 30.08.2026).
   const weatherHref = `${prefix}${cityPath(city)}`;
@@ -639,7 +648,7 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
           mobile banner here (the desktop banner is hidden on mobile). */}
       <AdInArticle />
     {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-    <ViewProse paragraphs={[airContext, deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, fiContext, itContext, esContext, jaContext, elContext, ruContext]} />
+    <ViewProse paragraphs={[airContext, deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, fiContext, itContext, esContext, jaContext, elContext, ruContext, svContext]} />
     <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

@@ -3,6 +3,7 @@
 // 0–100 danger score from heat, low humidity, wind and antecedent dryness (days since rain) and
 // shows the driving ingredients + a 7-day outlook. Explicitly model guidance, NOT an official fire
 // warning. Design exemplar for the modern view theme (ember gradient hero + coloured danger bar).
+import { svCityCopy } from "@/lib/seo/sv-city-copy";
 import { ViewTitle } from "@/components/shell/ViewTitle";
 import { dtf } from "@/lib/intl-cache";
 import { weekdayShortInPhrase } from "@/lib/weekday-in-phrase";
@@ -294,6 +295,14 @@ export async function FireWeather({ city, lang }: { city: City; lang: PageLang; 
   // ihren Ortsnamen ueberdies LATEINISCH. Tor: Sprache `ru` UND Land RU. Siehe
   // lib/seo/ru-city-copy; ueberall sonst undefined, und ViewProse verwirft das.
   const ruContext = ruCityCopy("fire", lang, city);
+  // Och den svenska paragrafen, för svenska orter på den svenska versionen av den här sidan
+  // (lib/seo/sv-city-copy). Den talar vyns egna MÄTTA svenska produktord — `regnradar`,
+  // `pollenprognos` med björk och gräs i stället för oliv och ambrosia, `medeltemperatur`
+  // i stället för `klimat`, `soltimmar` med december som det ord marknaden faktiskt lägger
+  // till — och den nämner LÄNET, som varje svensk konkurrent bär och som våra sidor inte
+  // nämnde någonstans i löpande text. undefined överallt annars, Finland och Åland
+  // inräknade, och ViewProse kastar bort det.
+  const svContext = svCityCopy("fire", lang, city);
 
   return (
     <AdsAllowedProvider value={secondaryIndexable}>
@@ -443,7 +452,7 @@ export async function FireWeather({ city, lang }: { city: City; lang: PageLang; 
 
 
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[sunContext, siteStory, deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, fiContext, itContext, esContext, jaContext, elContext, ruContext]} />
+      <ViewProse paragraphs={[sunContext, siteStory, deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, fiContext, itContext, esContext, jaContext, elContext, ruContext, svContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

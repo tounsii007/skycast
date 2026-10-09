@@ -45,6 +45,7 @@ import { cityClimateIntro } from "@/lib/seo/city-climate-intro";
 import { cityDescOverride, cityProfileHeading } from "@/lib/seo/city-desc-overrides";
 import { usCityFaq } from "@/lib/seo/us-city-copy";
 import { gbCityFaq } from "@/lib/seo/gb-city-copy";
+import { svCityFaq } from "@/lib/seo/sv-city-copy";
 import { capitalCityCopy, capitalCityFaq } from "@/lib/seo/capital-city-copy";
 import { naCityCopy, naCityFaq } from "@/lib/seo/nafrica-en-city-copy";
 import { auCityCopy, auCityFaq } from "@/lib/seo/au-city-copy";
@@ -55,7 +56,7 @@ import { brCityCopy, brCityFaq } from "@/lib/seo/br-city-copy";
 import { lusoCityCopy, lusoCityFaq } from "@/lib/seo/lusofonia-city-copy";
 import { itCityCopy, itCityFaq } from "@/lib/seo/it-city-copy";
 import { nlCityFaq, nlCityProfile } from "@/lib/seo/nl-city-copy";
-import { fiCityCopy } from "@/lib/seo/fi-city-copy";
+import { fiCityCopy, fiCityFaq } from "@/lib/seo/fi-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { jaCityCopy, jaCityH1 } from "@/lib/seo/ja-city-copy";
 import { elCityCopy, elCityFaq } from "@/lib/seo/el-city-copy";
@@ -804,6 +805,15 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // carry the reputation a written “why”. English UK places only, London excepted — it is
   // answered by capitalCityFaq below. See lib/seo/gb-city-copy (gbCityFaq).
   faqs.push(...gbCityFaq(lang, city, cityLoc));
+  // Och två svenska frågor för svenska orter på den svenska versionen. De är inte de
+  // brittiska månadsfrågorna: sv-city-facts har med avsikt inga månadsfält (ingen prövad
+  // SMHI-källa i huset, och /sv/climate nämner redan blötaste och torraste månaden två
+  // gånger ur ERA5), och att hitta på ett månadssvar är just det tabellen inte får göra.
+  // Kvar står de två som går att besvara ärligt och som mätningen bär: LÄNET, som den
+  // svenska marknaden sorterar sina orter efter och som varje konkurrent bär i sin titel,
+  // och HELGEN — `i helgen` är första fortsättningen i sitt eget prefixrum och `lördag`
+  // förekommer hos 61 av 76 orter. Se lib/seo/sv-city-copy (svCityFaq).
+  faqs.push(...svCityFaq(lang, city, cityLoc));
   // And the same questions for the world's capitals and the curated world cities outside the
   // United States, where Google asks them just as insistently: on the SERPs read on 06.10.2026
   // it surfaced "Which is the coldest month in Cairo?", "What is Egypt's hottest month?" and
@@ -865,6 +875,12 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // niet verzonnen. Lege lijst voor elke andere taal en elk ander land.
   // Zie lib/seo/nl-city-copy (nlCityFaq).
   faqs.push(...nlCityFaq(lang, city, cityLoc));
+  // Und die finnischen Fragen, auf der einzigen finnischen Frageform, die ueberhaupt eine
+  // WETTERfrage ist: die -ko-Entscheidungsfrage nach dem Regen kam in 10 von 10 gemessenen
+  // Listen zurueck, waehrend milloin und koska dort den SCHULKALENDER bedienen und onko die
+  // Geschaefte. Leere Liste in jeder anderen Sprache und jedem anderen Land.
+  // Siehe lib/seo/fi-city-copy (fiCityFaq).
+  faqs.push(...fiCityFaq(lang, city, cityLoc));
   // Και εκείνες που κάνει το «Οι χρήστες ρωτούν επίσης» του Google για τους ελληνικούς τόπους:
   // ο τύπος του κλίματος, ο άνεμος με δικό του όνομα, η θερμοκρασία της θάλασσας — και, για ένα
   // λιμάνι, το ΑΠΑΓΟΡΕΥΤΙΚΟ ΑΠΟΠΛΟΥ, που κρίνεται στα μποφόρ και όχι στη βροχή και δεν έχει
