@@ -20,6 +20,7 @@ import { lusoCityCopy } from "@/lib/seo/lusofonia-city-copy";
 import { itCityCopy } from "@/lib/seo/it-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { elCityCopy } from "@/lib/seo/el-city-copy";
+import { trCityCopy } from "@/lib/seo/tr-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
 import { gbCityCopy } from "@/lib/seo/gb-city-copy";
 import { capitalCityCopy } from "@/lib/seo/capital-city-copy";
@@ -289,6 +290,10 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
   // αντικειμένου. Ο νομός, ο τύπος κλίματος και η λέξη της όψης μπαίνουν από εδώ.
   // undefined σε κάθε άλλη γλώσσα και κάθε άλλη χώρα. Δες lib/seo/el-city-copy.
   const elContext = elCityCopy("uv", lang, city);
+  // Ve Turk yerlerinin Turkce sayfasi. Bu gorunumler bugune kadar enlemden turetilmis
+  // ORTAK bir paragrafi tasiyordu — iki sayisi degismis ayni cumle. undefined her baska
+  // dil ve ulkede atlanir. Bkz. lib/seo/tr-city-copy.
+  const trContext = trCityCopy("uv", lang, city);
 
   // What today and this week make of what the latitude allows — where true solar noon actually
   // falls against the clock, how broad the day's dose is against the peak the page prints five
@@ -662,7 +667,7 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
 
 
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[sunContext, uvStory, deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, itContext, esContext, jaContext, elContext]} />
+      <ViewProse paragraphs={[sunContext, uvStory, deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, itContext, esContext, jaContext, elContext, trContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

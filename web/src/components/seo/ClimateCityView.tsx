@@ -49,6 +49,7 @@ import { lusoCityCopy } from "@/lib/seo/lusofonia-city-copy";
 import { itCityCopy, itViewTitle } from "@/lib/seo/it-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { elCityCopy } from "@/lib/seo/el-city-copy";
+import { trCityCopy, trViewTitle } from "@/lib/seo/tr-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
 import { gbCityCopy } from "@/lib/seo/gb-city-copy";
 import { capitalCityCopy, capitalViewTitle } from "@/lib/seo/capital-city-copy";
@@ -114,9 +115,13 @@ export async function climateCityMetadata(slug: string, lang: PageLang): Promise
     ?? auViewTitle("climate", cityLoc, lang, r.city)
     ?? capitalViewTitle("climate", cityLoc, lang, r.city)
     ?? itViewTitle("climate", cityLoc, lang, r.city)
+    // Ve Turk yerleri. Ortak Turkce baslik «{city} Iklimi – Aylik Ortalamalar, Rekorlar ve
+    // Egilimler» diyor: «aylik» var, ama «HAVA DURUMU» hic yok — oysa aranan dize tam olarak
+    // «<sehir> aylik hava durumu», ve o, olculen ikincil terimlerin tamaminin ustunde (4,8 karsisinda hava kalitesi 0,2 ve UV 0,0). Bkz. lib/seo/tr-city-copy (trViewTitle).
+    ?? trViewTitle("climate", lang, r.city, cityLoc)
     ?? p("climate.city.metaTitle", { city: cityLoc });
   // Wie bei den uebrigen Ansichten: deutscher Ortsabsatz als Lead, sonst unveraendert.
-  const description = composeMetaDesc(alpineCityCopy("climate", lang, r.city) ?? deVerticalLead("climate", lang, r.city) ?? itCityCopy("climate", lang, r.city) ?? esCityCopy("climate", lang, r.city), p("climate.city.metaDesc", { city: cityLoc, country }));
+  const description = composeMetaDesc(alpineCityCopy("climate", lang, r.city) ?? deVerticalLead("climate", lang, r.city) ?? itCityCopy("climate", lang, r.city) ?? esCityCopy("climate", lang, r.city) ?? trCityCopy("climate", lang, r.city), p("climate.city.metaDesc", { city: cityLoc, country }));
   // THE path, from the RESOLVED place through the one shared rule (lib/seo/view-path), which takes
   // the store's CANONICAL slug — the curated exonym the sitemap lists. This was
   // `/climate/${slugify(r.city.name)}`, and the request slug never enters it: /climate/munich
@@ -338,6 +343,10 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
   // αντικειμένου. Ο νομός, ο τύπος κλίματος και η λέξη της όψης μπαίνουν από εδώ.
   // undefined σε κάθε άλλη γλώσσα και κάθε άλλη χώρα. Δες lib/seo/el-city-copy.
   const elContext = elCityCopy("climate", lang, city);
+  // Ve Turk yerlerinin Turkce sayfasi. Bu gorunumler bugune kadar enlemden turetilmis
+  // ORTAK bir paragrafi tasiyordu — iki sayisi degismis ayni cumle. undefined her baska
+  // dil ve ulkede, ViewProse onu atar. Bkz. lib/seo/tr-city-copy.
+  const trContext = trCityCopy("climate", lang, city);
 
   const cityStory = climateCityParagraph(lang, {
     name: cityLoc,
@@ -556,7 +565,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
       />
       <AdInArticle />
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[cityStory, deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, itContext, esContext, jaContext, elContext]} />
+      <ViewProse paragraphs={[cityStory, deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, itContext, esContext, jaContext, elContext, trContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

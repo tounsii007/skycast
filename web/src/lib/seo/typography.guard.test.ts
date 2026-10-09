@@ -639,7 +639,9 @@ describe("localisation typography", () => {
       }
     }
     expect([...new Set(bad)].slice(0, 12).join("\n")).toBe("");
-  });
+    // Eigene Frist, siehe die Begruendung an der tuerkischen Apostroph-Regel weiter unten:
+    // auch diese laeuft ueber JEDE Datei und fiel unter Last aus Zeitgruenden aus.
+  }, 300_000);
 
   it("dasselbe fuer Laenge, Entfernung, Niederschlag und Schnee", () => {
     // Der Test darueber prueft NUR "km/h". Genau deshalb konnten 54 bulgarische Token
@@ -791,7 +793,18 @@ describe("localisation typography", () => {
       bad.push(`[tr] ${w}'${s} (${n}x) and ${plain} (${without.get(plain)}x) both occur — one of them is wrong`);
     }
     expect([...new Set(bad)].slice(0, 12).join("\n")).toBe("");
-  });
+    // Eigene Frist, aus demselben Grund wie bei der teuren Regel weiter oben: diese hier
+    // laeuft ZWEI Regexe ueber jedes tuerkische Segment JEDER Datei und ist die zweitteuerste
+    // im Waechter. Am 09.10.2026 fiel sie mit der Standardfrist von 20 s aus; mit 300 s lief
+    // dieselbe Datei in rund 140 s GRUEN durch — also eine Zeit- und keine Befundfrage.
+    //
+    // WORAN DIE ZEIT LAG, ehrlich gesagt: NICHT eindeutig am tuerkischen Ortslayer desselben
+    // Tages (tr-city-facts, tr-city-copy, tr-ek, rund 1.400 Zeilen tuerkische Prosa dazu).
+    // Auf dem Rechner liefen zur Messung DREI weitere Sitzungen mit eigenen vitest-Laeufen
+    // und Next-Dev-Servern, und unter dieser Last fielen zehn Regeln dieser Datei aus — auch
+    // solche, die mit Tuerkisch nichts zu tun haben. Der Zuwachs ist also hoechstens ein
+    // Teil der Ursache; die Frist steht gegen BEIDE.
+  }, 300_000);
   it("writes English in the one variant the corpus actually uses — British", () => {
     // The app ships ONE English. There is no en-GB and no en-US table: hreflang names only
     // "en" plus x-default, and en-US/en-GB appear solely as BCP-47 tags handed to Intl.

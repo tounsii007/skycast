@@ -226,6 +226,10 @@ describe("the templates that build a title from a place name run it through the 
     // zum dritten Mal an derselben Stelle rot stand. Nur der erste Zweig fuehrt die Schicht:
     // sie ist die franzoesische fuer den Maghreb, und frTitle hat im Rueckfallzweig ebenfalls
     // kein Gegenstueck. Die zweite Nadel bleibt deshalb unveraendert.
+    // Am 09.10.2026 kam die tuerkische Schicht (trTitle / trFbTitle) dazu, und sie steht aus
+    // demselben Grund hier wie alle davor: die gemeinsame tuerkische Vorlage misst 56 Einheiten
+    // gegen ein Gehaeusebudget von 49, der Deckel warf also ihren Schwanz weg und das
+    // Horizontwort verschwand live auf 247 von 247 gemessenen tuerkischen Orten.
     // Am 07.10.2026 kam die griechische Schicht (elTitle / elFbTitle) dazu. Sie stand beim
     // Rebase vor der Wahl, diese Nadel wieder schichtunabhaengig zu machen — und hat sich
     // dagegen entschieden: die woertliche Kette ist das einzige, was das Auslassen einer
@@ -247,9 +251,9 @@ describe("the templates that build a title from a place name run it through the 
      // der Route — und sie faengt sie als ROTES MAIN, nicht im Lauf der aendernden Sitzung. Die
      // Entscheidung dagegen, sie zu lockern, bleibt die der griechischen Schicht; hier werden
      // nur die zwei Token nachgezogen.
-     /clampTitle\(alpineTitle \?\? deTitle \?\? frTitle \?\? maghrebTitle \?\? ptTitle \?\? brTitle \?\? lusoTitle \?\? nlTitle \?\? jaTitle \?\? itTitle \?\? elTitle \?\? \(vs \?/],
+     /clampTitle\(alpineTitle \?\? deTitle \?\? frTitle \?\? maghrebTitle \?\? ptTitle \?\? brTitle \?\? lusoTitle \?\? nlTitle \?\? jaTitle \?\? itTitle \?\? elTitle \?\? trTitle \?\? \(vs \?/],
     [join(APP_DIR, "(intl)", "[lang]", "weather", "[...slug]", "page.tsx"),
-     /clampTitle\(alpineFbTitle \?\? deFbTitle \?\? ptFbTitle \?\? brFbTitle \?\? lusoFbTitle \?\? nlFbTitle \?\? jaFbTitle \?\? itFbTitle \?\? elFbTitle \?\? \(vs \?/],
+     /clampTitle\(alpineFbTitle \?\? deFbTitle \?\? ptFbTitle \?\? brFbTitle \?\? lusoFbTitle \?\? nlFbTitle \?\? jaFbTitle \?\? itFbTitle \?\? elFbTitle \?\? trFbTitle \?\? \(vs \?/],
     ["src/components/seo/AirportWeatherView.tsx", /clampTitle\(s\("metaTitle"/],
     ["src/components/seo/CompareDetailView.tsx", /clampTitle\(interp\(tstr\(lang, "cmp\.metaTitle"\)/],
   ];

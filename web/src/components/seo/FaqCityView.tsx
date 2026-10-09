@@ -22,6 +22,7 @@ import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { elCityCopy } from "@/lib/seo/el-city-copy";
+import { trCityCopy } from "@/lib/seo/tr-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
@@ -97,11 +98,15 @@ export async function FaqCityView({ slug, lang }: { slug: string[]; lang: PageLa
   // ως τις 07.10.2026 — ούτε τη γερμανική, ούτε τη γαλλική, ούτε την πορτογαλική. undefined σε
   // κάθε άλλη γλώσσα και κάθε άλλη χώρα. Δες lib/seo/el-city-copy.
   const elContext = elCityCopy("faq", lang, city);
+  // Ve Turk yerlerinin Turkce sayfasi. Bu gorunumler bugune kadar enlemden turetilmis
+  // ORTAK bir paragrafi tasiyordu — iki sayisi degismis ayni cumle. undefined her baska
+  // dil ve ulkede, ViewProse onu atar. Bkz. lib/seo/tr-city-copy.
+  const trContext = trCityCopy("faq", lang, city);
   // Y el párrafo español para los municipios españoles, con la misma puerta: lengua `es` Y país
   // ES. Fuera de ahí devuelve undefined y este bloque queda como estaba. El `??` va ENTRE dos
   // llamadas completas y nunca dentro del tercer argumento de una de ellas: `city ?? xCityCopy(…)`
   // compila sin queja —el tipo se estrecha a `City`— y produce un párrafo que nadie ve.
-  const esContext = esCityCopy("faq", lang, city) ?? elContext;
+  const esContext = esCityCopy("faq", lang, city) ?? elContext ?? trContext;
   const faqContext = cityVerticalContext("faq", lang, city);
   const ld = jsonLdScript([
     trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: weatherHref }, { name: s("crumb"), url: faqPath }]),

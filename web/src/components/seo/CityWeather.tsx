@@ -50,6 +50,7 @@ import { naCityCopy, naCityFaq } from "@/lib/seo/nafrica-en-city-copy";
 import { auCityCopy, auCityFaq } from "@/lib/seo/au-city-copy";
 import { frCityCopy, frCityFaq, frQuartierPhrase } from "@/lib/seo/fr-city-copy";
 import { maghrebCityCopy, maghrebCityFaq } from "@/lib/seo/maghreb-city-copy";
+import { trCityCopy, trCityFaq } from "@/lib/seo/tr-city-copy";
 import { ptCityCopy, ptCityFaq } from "@/lib/seo/pt-city-copy";
 import { brCityCopy, brCityFaq } from "@/lib/seo/br-city-copy";
 import { lusoCityCopy, lusoCityFaq } from "@/lib/seo/lusofonia-city-copy";
@@ -827,6 +828,13 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // (mesurée sur « température de la mer agadir »). Liste vide pour toute autre langue et tout
   // autre pays. Voir lib/seo/maghreb-city-copy (maghrebCityFaq).
   faqs.push(...maghrebCityFaq(lang, city, cityLoc));
+  // Ve Google'in Turk yerleri icin sordugu sorular. Birincisi dogrudan olcumden gelir:
+  // «<sehir> hava durumu» tamamlamalarinda «30 gunluk» 285 yerin 140'inda, 94'unde BIRINCI
+  // devam olarak cikiyor — bu projede olculen her pazardan uzun bir ufuk. Soruyu sormamak
+  // onu cevaplamamak olurdu; yanlis cevaplamak ise ondan kotu, bu yuzden cevap on alti gunluk
+  // tahmin ile iklim ortalamasini acikca ayirir. Baska her dil ve ulke icin bos liste.
+  // Bkz. lib/seo/tr-city-copy (trCityFaq).
+  faqs.push(...trCityFaq(lang, city, cityLoc));
   // E as que o «As pessoas tambem perguntam» do Google faz para as localidades portuguesas: o
   // tipo de clima, o vento com nome proprio, e a temperatura da agua — que na costa oeste tem
   // uma causa que mais nenhum pais tem assim, o afloramento costeiro que a nortada provoca.
@@ -948,7 +956,10 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         // the chain because it is the widest of the English doors: 144 of the 186 cities over
         // 50,000 in those four countries carry no hand-written portrait, so their main page had
         // no place-specific sentence at all — only the latitude paragraph every city shares.
-        ?? naCityCopy("weather", lang, city));
+        ?? naCityCopy("weather", lang, city)
+        // Ve Turk yerlerinin Turkce ana sayfasi: tabloda portresi olmayan yerlerin burada
+        // hic yere ozgu cumlesi yoktu. Bkz. lib/seo/tr-city-copy.
+        ?? trCityCopy("weather", lang, city));
 
   // Up to two derived sentences about THIS city right now, at most one per family, silent where the
   // week supports nothing worth saying — which on this pool is the common case, by design.

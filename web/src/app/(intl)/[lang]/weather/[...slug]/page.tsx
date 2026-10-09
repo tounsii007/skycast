@@ -33,6 +33,7 @@ import { lusoCityCopy, lusoCityTitle } from "@/lib/seo/lusofonia-city-copy";
 import { itCityCopy, itCityTitle } from "@/lib/seo/it-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { elCityCopy, elCityTitle } from "@/lib/seo/el-city-copy";
+import { trCityCopy, trCityTitle } from "@/lib/seo/tr-city-copy";
 import { jaCityCopy, jaCityTitle } from "@/lib/seo/ja-city-copy";
 import { composeMetaDesc, fitMetaDesc } from "@/lib/seo/meta-description";
 
@@ -165,6 +166,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // ώρα») και το «16 ημερών» σε κανέναν επίσης — Ventusky, okairos.gr και kairosradar.gr
     // γράφουν όλοι 14. Δες lib/seo/el-city-copy (elCityTitle).
     const elTitle = variant ? undefined : elCityTitle(label, lang, r.city);
+    // Ve ayni sey Turk yerlerinin Turkce sayfasinda. Ortak sablon «{c} Hava Durumu – Bugun,
+    // Saatlik ve 16 Gunluk Tahmin» yaziyordu: 56 birim, govde butcesi 49, yani clampTitle
+    // kuyrugu atiyor ve UFUK KELIMESI uretimde 247 yerin 247'sinde kayboluyordu. Ustelik «16
+    // gunluk» olculen Turkce tamamlamalarin HICBIRINDE gecmiyor (basamaklar 5, 7, 10, 15, 20,
+    // 30, 45, 60, 90, 120). Turkiye bu projede olculen en UZUN ufuk pazari, bu yuzden ufuk
+    // tirenin ONUNDE durur — Yunan katmaninin tam tersi, cunku orada birinci kelime «yarin».
+    // Bkz. lib/seo/tr-city-copy (trCityTitle).
+    const trTitle = variant ? undefined : trCityTitle(label, lang, r.city);
     // E o mesmo do lado brasileiro, com outros numeros: la o horizonte que o mercado escreve
     // e 15 (Climatempo titula «Previsao do Tempo para 15 Dias») e nao 14, que e o numero de
     // Portugal, nem 16, que veio da vorlage comum. E a SIGLA DA UF e obrigatoria: nenhum
@@ -178,7 +187,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // primeira pagina titulam todos a 14 dias, e as duas listas de pesquisas relacionadas pedem
     // «amanha» e «chuva <lugar> hoje». Ver lib/seo/lusofonia-city-copy (lusoCityTitle).
     const lusoTitle = variant ? undefined : lusoCityTitle(label, lang, r.city);
-    const title = clampTitle(alpineTitle ?? deTitle ?? frTitle ?? maghrebTitle ?? ptTitle ?? brTitle ?? lusoTitle ?? nlTitle ?? jaTitle ?? itTitle ?? elTitle ?? (vs ? vs.metaTitle[variant!](label) : t.metaTitle(label)));
+    const title = clampTitle(alpineTitle ?? deTitle ?? frTitle ?? maghrebTitle ?? ptTitle ?? brTitle ?? lusoTitle ?? nlTitle ?? jaTitle ?? itTitle ?? elTitle ?? trTitle ?? (vs ? vs.metaTitle[variant!](label) : t.metaTitle(label)));
     const description = variant
       ? windowVariantDescription(variant, lang, r.city, vs!.metaDesc[variant](cityLoc, country))
       // Base page: lead with the hand-written profile where one exists (same rule as the (en) twin).
@@ -191,7 +200,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       // deCityProfile. C'est la même chaîne que CityWeather pose dans le corps de la page, donc
       // le snippet et le premier paragraphe disent la même chose. Voir lib/seo/fr-city-copy.
       : composeMetaDesc(
-          cityDescOverride(r.city, lang, cityLoc) ?? deCityProfile(lang, r.city) ?? frCityCopy("weather", lang, r.city) ?? frQuartierPhrase(lang, r.city) ?? maghrebCityCopy("weather", lang, r.city) ?? ptCityCopy("weather", lang, r.city) ?? brCityCopy("weather", lang, r.city) ?? lusoCityCopy("weather", lang, r.city) ?? nlCityProfile(lang, r.city) ?? itCityCopy("weather", lang, r.city) ?? esCityCopy("weather", lang, r.city) ?? jaCityCopy("weather", lang, r.city) ?? elCityCopy("weather", lang, r.city),
+          cityDescOverride(r.city, lang, cityLoc) ?? deCityProfile(lang, r.city) ?? frCityCopy("weather", lang, r.city) ?? frQuartierPhrase(lang, r.city) ?? maghrebCityCopy("weather", lang, r.city) ?? ptCityCopy("weather", lang, r.city) ?? brCityCopy("weather", lang, r.city) ?? lusoCityCopy("weather", lang, r.city) ?? nlCityProfile(lang, r.city) ?? itCityCopy("weather", lang, r.city) ?? esCityCopy("weather", lang, r.city) ?? jaCityCopy("weather", lang, r.city) ?? elCityCopy("weather", lang, r.city) ?? trCityCopy("weather", lang, r.city),
           t.metaDesc(cityLoc, country),
         );
     // VERIFIED canonical — same rule as the (en) twin (lib/seo/city-canonical).
@@ -277,20 +286,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const itFbTitle = variant ? undefined : itCityTitle(cityLoc, lang, fb);
     // Ένας γεωκωδικοποιημένος τόπος δεν είναι λιγότερο ελληνικός από τον γειτονικό επιμελημένο.
     const elFbTitle = variant ? undefined : elCityTitle(cityLoc, lang, fb);
+    // Geokodlanmis bir Turk yeri, yanindaki kurate komsusundan daha az Turk degildir —
+    // bu satir olmadan tam o yer «16 Gunluk» tasimaya devam ederdi.
+    const trFbTitle = variant ? undefined : trCityTitle(cityLoc, lang, fb);
     const brFbTitle = variant ? undefined : brCityTitle(cityLoc, lang, fb);
     // A mesma igualdade de tratamento que o ramo curado acima acaba de receber — e aqui ela pesa
     // mais do que la: o nome vem do GEOCODIFICADOR e nao da tabela, e e por este ramo que um
     // nome mais largo do que o orcamento inteiro pode chegar. E para esse caso que lusoCityTitle
     // tem o degrau que abdica, em vez de publicar um titulo largo.
     const lusoFbTitle = variant ? undefined : lusoCityTitle(cityLoc, lang, fb);
-    const title = clampTitle(alpineFbTitle ?? deFbTitle ?? ptFbTitle ?? brFbTitle ?? lusoFbTitle ?? nlFbTitle ?? jaFbTitle ?? itFbTitle ?? elFbTitle ?? (vs ? vs.metaTitle[variant!](cityLoc) : t.metaTitle(cityLoc)));
+    const title = clampTitle(alpineFbTitle ?? deFbTitle ?? ptFbTitle ?? brFbTitle ?? lusoFbTitle ?? nlFbTitle ?? jaFbTitle ?? itFbTitle ?? elFbTitle ?? trFbTitle ?? (vs ? vs.metaTitle[variant!](cityLoc) : t.metaTitle(cityLoc)));
     // E a descricao recebe o mesmo tratamento que o titulo acaba de receber. Ate aqui este
     // ramo entregava a vorlage crua, igual para todas as cidades que por aqui passam, enquanto
     // o ramo curado acima ja liderava com o paragrafo proprio do lugar. Medido a 06.10.2026 no
     // servidor local: /pt/weather/portugal/porto resolve por ESTE ramo quando o armazem de
     // lugares nao responde, e saia com a descricao-modelo apesar de o corpo da pagina trazer o
     // paragrafo portugues. Para a pagina base (sem variante) o lead e o mesmo que o corpo poe.
-    const fbLead = variant ? undefined : (ptCityCopy("weather", lang, fb) ?? brCityCopy("weather", lang, fb) ?? lusoCityCopy("weather", lang, fb) ?? itCityCopy("weather", lang, fb) ?? esCityCopy("weather", lang, fb) ?? elCityCopy("weather", lang, fb));
+    const fbLead = variant ? undefined : (ptCityCopy("weather", lang, fb) ?? brCityCopy("weather", lang, fb) ?? lusoCityCopy("weather", lang, fb) ?? itCityCopy("weather", lang, fb) ?? esCityCopy("weather", lang, fb) ?? elCityCopy("weather", lang, fb) ?? trCityCopy("weather", lang, fb));
     const fbBase = vs ? vs.metaDesc[variant!](cityLoc, country) : t.metaDesc(cityLoc, country);
     const description = fbLead
       ? composeMetaDesc(fbLead, fbBase)
