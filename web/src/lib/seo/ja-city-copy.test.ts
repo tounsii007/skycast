@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { jaCityCopy, jaCityTitle, jaVerticalLead, JA_VORLAGEN, type JaCityView }
+import { jaCityCopy, jaCityH1, jaCityTitle, jaVerticalLead, JA_VORLAGEN, type JaCityView }
   from "./ja-city-copy";
 import { isPollenCoverage, isPollenRegion } from "@/lib/pollen-region";
 import {
@@ -207,6 +207,91 @@ describe("der Titel traegt, was die japanische Suche tippt", () => {
     const mit = jaCityTitle("府中（東京都）", "ja", jp("fuchu"));
     expect(mit).toBe("府中（東京都）の天気——今日・明日・2週間予報");
     expect((mit!.match(/（/g) ?? []).length).toBe(1);
+  });
+});
+
+// ── DIE H1 TRUG DAS LAND IN DER KLAMMER ───────────────────────────────────────────────────────
+//
+// `seo/locales/ja.ts` setzt 「{c}（{co}）の天気」, und `{co}` ist das LAND: auf einer japanischen
+// Seite eines japanischen Orts also 「清水町（日本）の天気」. Es gibt zwei 清水町 — eines in
+// 北海道, eines in 静岡県 —, und genau die Klammer, die sie unterscheiden koennte, sagt etwas,
+// das der Leser schon weiss und das eine Zeile hoeher in der Brotkrume steht. Die Praefektur ist
+// die Sortierebene der japanischen Suche (Messung im Kopf von ja-city-copy); `jaCityTitle` traegt
+// sie seit v1.40.15, die H1 trug weiter das Land.
+describe("die H1 traegt die Praefektur, nicht das Land", () => {
+  it("setzt die Praefektur in die Klammer", () => {
+    expect(jaCityH1("姫路", "ja", jp("himeji"))).toBe("姫路（兵庫県）の天気");
+    expect(jaCityH1("松山", "ja", jp("matsuyama"))).toBe("松山（愛媛県）の天気");
+  });
+
+  it("DER FALL, DER DEN BEFUND AUSGELOEST HAT: 清水町 sagt jetzt, WELCHES", () => {
+    // 「清水町（日本）の天気」 war die ausgelieferte H1. In Japan gibt es zwei 清水町 — eines in
+    // 北海道, eines in 静岡県 —, und die Klammer unterschied sie nicht.
+    //
+    // DER KORPUS FUEHRT NUR EINES, und das ist eine Messung und keine Nebensache: die
+    // Faktentabelle kennt 清水町 unter dem Slug `fushimi` (静岡県), das hokkaidoische nicht. Die
+    // erste Fassung dieses Tests suchte nach einem Slug `shimizu*`, fand nichts und waere mit
+    // `h1s = []` GRUEN durchgelaufen — die Abstandszusage darin hat es gemeldet. Was hier
+    // zugesichert wird, ist deshalb der eine Ort, den es gibt.
+    const h1 = jaCityH1(anzeigeName("fushimi"), "ja", jp("fushimi"));
+    expect(h1, "der Slug `fushimi` ist aus der Faktentabelle verschwunden").toBeTruthy();
+    expect(h1).not.toContain("日本");
+    expect(h1).toBe("清水町（静岡県）の天気");
+  });
+
+  it("KEINE H1 nennt das Land, und JEDE nennt den Ort und 天気 — ueber alle Orte", () => {
+    const schlimm: string[] = [];
+    for (const slug of Object.keys(ALLE_ORTE)) {
+      const roh = anzeigeName(slug);
+      const stamm = ALLE_ORTE[slug]!.pref.replace(/[県府都]$/u, "");
+      const stadt = { ...jp(slug), regionName: stamm } as unknown as Parameters<typeof cityLabelWithRegion>[1];
+      const h1 = jaCityH1(cityLabelWithRegion(roh, stadt, "ja"), "ja", jp(slug));
+      if (!h1) { schlimm.push(`${slug}: keine H1`); continue; }
+      if (h1.includes("日本")) schlimm.push(`${slug}: nennt das Land — ${h1}`);
+      if (!h1.startsWith(roh)) schlimm.push(`${slug}: beginnt nicht mit dem Ort — ${h1}`);
+      if (!h1.endsWith("の天気")) schlimm.push(`${slug}: endet nicht auf の天気 — ${h1}`);
+      // Zwei Klammerpaare hintereinander sind ein Satzzeichenfehler — derselbe Vertrag wie beim
+      // Titel, und die Route liefert bei 12 der 104 Ortsteile ein doppelt geklammertes Etikett.
+      if ((h1.match(/（/gu) ?? []).length > 1) schlimm.push(`${slug}: zwei Klammerpaare — ${h1}`);
+    }
+    expect(schlimm, `${schlimm.length} H1 mit Befund:\n${schlimm.slice(0, 30).join("\n")}`).toEqual([]);
+  });
+
+  it("haengt an einen schon geklammerten Namen keine zweite Klammer", () => {
+    expect(jaCityH1("府中（東京都）", "ja", jp("fuchu"))).toBe("府中（東京都）の天気");
+    expect(jaCityH1("甘木（朝倉市）（福岡）", "ja", jp("amagi"))).toBe("甘木（朝倉市）の天気");
+  });
+
+  it("die Praefektur faellt, wenn der Name sie schon enthaelt oder wie sie heisst", () => {
+    expect(jaCityH1("東京", "ja", jp("tokyo"))).toBe("東京の天気");
+    expect(jaCityH1(anzeigeName("kitaibaraki"), "ja", jp("kitaibaraki"))).toBe("北茨城の天気");
+  });
+
+  it("das Tor: undefined fuer jede andere Sprache und jedes andere Land", () => {
+    // Fuer /ja/weather/italy/rome bleibt 「ローマ（イタリア）の天気」 richtig — eine gemeinsame
+    // Vorlage kann keine Praefektur kennen, die es nur in Japan gibt.
+    for (const lang of LANGS.filter((l) => l !== "ja")) {
+      expect(jaCityH1("姫路", lang, jp("himeji")), lang).toBeUndefined();
+    }
+    for (const cc of ["IT", "US", "DE", "CN", "KR"]) {
+      expect(jaCityH1("ローマ", "ja", { countryCode: cc, slug: "rome" }), cc).toBeUndefined();
+    }
+    expect(jaCityH1("どこか", "ja", jp("nirgendwo-das-es-nicht-gibt"))).toBeUndefined();
+  });
+
+  it("H1 und Titel nennen dieselbe Praefektur — zwei Quellen waeren eine zu viel", () => {
+    // Der Titel hat seine Leiter und kann die Klammer abgeben; die H1 hat keine. Wo der Titel
+    // sie TRAEGT, muss es dieselbe sein — sonst sagt die Seite zwei Dinge.
+    const auseinander: string[] = [];
+    for (const slug of Object.keys(ALLE_ORTE)) {
+      const name = anzeigeName(slug);
+      const t = jaCityTitle(name, "ja", jp(slug))!;
+      const h1 = jaCityH1(name, "ja", jp(slug))!;
+      const kt = t.match(/（([^）]*)）/u)?.[1];
+      const kh = h1.match(/（([^）]*)）/u)?.[1];
+      if (kt && kh && kt !== kh) auseinander.push(`${slug}: Titel 「${kt}」, H1 「${kh}」`);
+    }
+    expect(auseinander, auseinander.join("\n")).toEqual([]);
   });
 });
 

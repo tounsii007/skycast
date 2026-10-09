@@ -1314,6 +1314,50 @@ function base_lang(locale: string): string {
   return locale.split("-")[0];
 }
 
+// ── EINE JAPANISCHE PRAEFEKTUR HEISST NIE 〜市 ─────────────────────────────────────────────────
+//
+// Der Rueckfall auf die Staedtetabelle unten traegt 28 der 47 Praefekturen, und das geht gut,
+// solange Praefektur und Hauptstadt denselben Stamm schreiben (Aomori → 青森). Sechs Namen
+// tragen ihn NICHT, und dort lieferte der Rueckfall eine bestimmte, falsche Gemeinde:
+//
+//     Tochigi    → 栃木市           (die Stadt Tochigi, nicht 栃木県)
+//     Okinawa    → 沖縄市           (die Stadt in Mittel-Okinawa, nicht 沖縄県)
+//     Yamanashi  → 山梨市           (die Stadt, nicht 山梨県)
+//     Saitama    → さいたま市       (die Stadt heisst さいたま, die Praefektur 埼玉)
+//     Ishikawa   → 石川（うるま市） (ein Ortsteil von うるま市 auf Okinawa — 500 km weg)
+//     Mie        → 三重町（豊後大野市） (ein Ortsteil in Oita — eine ANDERE Praefektur)
+//
+// Ausgeliefert hat das 27 Sitemap-Seiten, und drei der sechs Faelle entstanden erst mit der
+// japanischen Ortskampagne: vorher stand dort der unuebersetzte lateinische Name, danach ein
+// bestimmter falscher Ort. Jede der sechs ist inzwischen durch eine kuratierte Zeile in
+// `place-region-exonyms` abgedeckt (08./09.10.2026) — aber nur durch sie. Eine fehlende Zeile
+// faellt lautlos auf die Gemeinde zurueck, und der SIEBTE Fall entsteht, sobald die
+// Namensschicht wachst: sie fuehrt heute 73 Werte mit Verwaltungssuffix und 104 mit
+// Klammerzusatz, von denen jeder einen Praefekturnamen tragen KANN.
+//
+// Also entscheidet es hier, strukturell: ein 〜市/〜町/〜村/〜区 und ein Klammerzusatz
+// 「X（Y市）」 sind Gemeindeformen. Eine japanische Praefektur schreibt sich 〜県/〜都/〜府/〜道
+// oder (Hauskonvention) blank, niemals so. Der Rueckfall wird dort verworfen, und uebrig bleibt
+// der nackte Name — dieselbe Wahl, die `pick` oben schon fuer „State of Berlin" trifft: ein
+// unuebersetzter Name ist besser als ein falscher Ort.
+//
+// GEGATET AUF `ja` + `JP`, UND DAS IST DIE ENGSTE EBENE, AUF DER DIE REGEL STIMMT:
+//   • Nicht auf `ja` allein: in China IST ein 市 eine Verwaltungseinheit erster Ebene (北京市,
+//     重慶市). Die ja-Tabellen schreiben sie heute ohne Suffix (北京, 重慶), aber eine Regel,
+//     die auf die Sprache gilt, wuerde ihnen das Suffix verbieten, sobald es jemand eintraegt.
+//   • Nicht in `localizedCity`: die Stadtzeilen SIND richtig, sie gehoeren nur der Stadt.
+//   • Nicht in `place-major-exonyms`: dort stehen 113 geklammerte Werte in anderen Sprachen
+//     («巴黎(德克萨斯州)»), und was fuer Japanisch richtig ist, entscheidet nicht fuer die.
+const JA_GEMEINDE_SUFFIX = /[市町村区]$/u;
+const JA_GEMEINDE_KLAMMER = /[（(][^）)]*[）)]\s*$/u;
+
+/** Ist dieser Stadttabellen-Wert eine GEMEINDEform, die fuer eine japanische Praefektur nicht
+ *  in Frage kommt? Nur fuer japanische Seiten japanischer Orte — sonst immer `false`. */
+function istJaGemeindeform(wert: string, locale: string, cc?: string): boolean {
+  if (base_lang(locale) !== "ja" || (cc ?? "").toUpperCase() !== "JP") return false;
+  return JA_GEMEINDE_SUFFIX.test(wert.trim()) || JA_GEMEINDE_KLAMMER.test(wert.trim());
+}
+
 export function localizedRegion(name: string | undefined, locale: string, cc?: string): string {
   const raw = (name || "").trim();
   if (!raw) return raw;
@@ -1338,14 +1382,14 @@ export function localizedRegion(name: string | undefined, locale: string, cc?: s
     const stripped = REGION_LOOKUP.get(base.toLowerCase());
     if (stripped) return pick(stripped) ?? base;
     const c = localizedCity(base, locale, cc);
-    if (c !== base) return c;
+    if (c !== base && !istJaGemeindeform(c, locale, cc)) return c;
     // The wrapper is not part of the name in ANY language ("State of Berlin"), so an
     // untranslated region is still better off without it.
     return base;
   }
   // Bare emirate/province spelled exactly like its city (e.g. "Dubai", "Isfahan").
   const c2 = localizedCity(raw, locale, cc);
-  if (c2 !== raw) return c2;
+  if (c2 !== raw && !istJaGemeindeform(c2, locale, cc)) return c2;
   return raw;
 }
 
