@@ -69,9 +69,17 @@
 //   December-to-March travel market exists. "Can you swim in Sharm in December?" is a
 //   People-also-ask question, and "Red Sea water temperature" has its own result page.
 //
-//   NAMED WINDS: the khamsin in Egypt (spring, hot and dust-laden, out of the south), the
-//   ghibli in Libya, the harmattan reaching Mauritania. All three are searched under their own
-//   names and none of them is in any of our copy.
+//   NAMED WINDS: the khamsin in Egypt (spring, hot and dust-laden, out of the south) and the
+//   ghibli in Libya. Both are searched under their own names, both carry their own encyclopaedia
+//   entries and current news — "Egypt braces for early Khamsin winds" — and neither appeared
+//   anywhere in our copy.
+//
+//   THE HARMATTAN IS NOT IN THIS TABLE, and the reason is worth writing down rather than
+//   leaving as a hole: it belongs to Mauritania, and the only Mauritanian row here is
+//   Nouadhibou — Nouakchott is the capital layer's. Nouadhibou's weather is governed by the
+//   cold current and the steady trade wind rather than by desert air, so it gets no named wind.
+//   Adding one to reach a tidier set would be inventing, which is the one thing these tables
+//   must not do.
 
 import { slugify } from "@/lib/slug";
 
