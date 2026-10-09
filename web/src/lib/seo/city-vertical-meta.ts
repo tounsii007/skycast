@@ -102,6 +102,11 @@ export const VIEW_CAP: Partial<Record<ContextView, CapitalCityView>> = {
   fire: "fire", rain: "nowcast", mountain: "mountain", soaring: "soaring",
   confidence: "confidence", besttime: "besttime", flood: "flood", longrange: "longrange",
   outdoor: "outdoor",
+  // The two forecast-window variants reach this function through windowVariantDescription, so
+  // without these rows the paragraph landed in the BODY of /tomorrow and /weekend while their
+  // meta description still came from the shared latitude composer. Added 08.10.2026 with the
+  // views themselves; the key is the same on both sides here, unlike `rain: "nowcast"`.
+  tomorrow: "tomorrow", weekend: "weekend",
 };
 
 /** The same table for the Australian layer. The row that matters is `rain: "nowcast"`: this

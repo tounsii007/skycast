@@ -45,7 +45,7 @@ import { cityClimateIntro } from "@/lib/seo/city-climate-intro";
 import { cityDescOverride, cityProfileHeading } from "@/lib/seo/city-desc-overrides";
 import { usCityFaq } from "@/lib/seo/us-city-copy";
 import { gbCityFaq } from "@/lib/seo/gb-city-copy";
-import { capitalCityFaq } from "@/lib/seo/capital-city-copy";
+import { capitalCityCopy, capitalCityFaq } from "@/lib/seo/capital-city-copy";
 import { auCityFaq } from "@/lib/seo/au-city-copy";
 import { frCityCopy, frCityFaq } from "@/lib/seo/fr-city-copy";
 import { maghrebCityCopy, maghrebCityFaq } from "@/lib/seo/maghreb-city-copy";
@@ -651,14 +651,25 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // Deutsche Orte auf der deutschen Fassung fuehren auch hier ihren eigenen Absatz. "wetter
   // <stadt> morgen" ist unter den fuenf haeufigsten verwandten Anfragen (Trends, 05.10.2026),
   // und der sonnengeometrische Absatz nennt weder "morgen" noch "Wochenende".
-  // Und die Schweiz, auf Deutsch UND auf Franzoesisch — sie faellt durch das deutsche Tor
+  // Und die Schweiz, auf Deutsch UND auf Franzoesisch - sie faellt durch das deutsche Tor
   // (verlangt DE). Gemessen am 08.10.2026 wiegt `wetter morgen` im Schweizer Trends-Mittel 56,5
-  // und `météo demain` in der Waadt 52,5; der sonnengeometrische Absatz, der sonst hier steht,
+  // und `meteo demain` in der Waadt 52,5; der sonnengeometrische Absatz, der sonst hier steht,
   // nennt weder "morgen" noch "demain" noch das Wochenende, und er wird aus dem BREITENGRAD
-  // ALLEIN gebildet — zwei Orte desselben Parallels bekommen denselben Satz.
+  // ALLEIN gebildet - zwei Orte desselben Parallels bekommen denselben Satz.
+  //
+  // Und seit 09.10.2026 die englische Hauptstadtschicht, vor dem Generikkomponisten: dieselbe
+  // Reihenfolge wie bei jeder anderen Ansicht (siehe lib/seo/city-vertical-meta), eine
+  // Sprachschicht zuerst, der gemeinsame Breitengrad-Satz zuletzt. Ohne sie bekam eine
+  // englische Hauptstadt hier cityVerticalContext, waehrend /air-quality und die zwoelf
+  // anderen Familien daneben schon ihren eigenen Absatz trugen. Die drei Tore sind paarweise
+  // disjunkt (CH, DE, und Englisch ohne US und AU), die Reihenfolge untereinander ist also
+  // gleichgueltig - nur der Generikkomponist muss hinten stehen.
   const windowContext =
     variant === "tomorrow" || variant === "weekend"
-      ? (chCityCopy(variant, lang, city) ?? deCityCopy(variant, lang, city) ?? cityVerticalContext(variant, lang, city))
+      ? (chCityCopy(variant, lang, city)
+        ?? deCityCopy(variant, lang, city)
+        ?? capitalCityCopy(variant, lang, city)
+        ?? cityVerticalContext(variant, lang, city))
       : null;
   if (variant) {
     const vt = variantStrings(lang);

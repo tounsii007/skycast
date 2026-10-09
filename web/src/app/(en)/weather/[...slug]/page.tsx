@@ -27,7 +27,7 @@ import { windowVariantDescription } from "@/lib/seo/city-vertical-meta";
 import { cityDescOverride } from "@/lib/seo/city-desc-overrides";
 import { usCityTitle } from "@/lib/seo/us-city-copy";
 import { gbCityTitle } from "@/lib/seo/gb-city-copy";
-import { capitalCityTitle } from "@/lib/seo/capital-city-copy";
+import { capitalCityTitle, capitalViewTitle } from "@/lib/seo/capital-city-copy";
 import { auCityTitle } from "@/lib/seo/au-city-copy";
 import { composeMetaDesc, fitMetaDesc } from "@/lib/seo/meta-description";
 import { ps } from "@/lib/seo/i18n-seo-pages";
@@ -91,7 +91,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // built by interpolating a place name into a template, and a long place name is exactly what
     // pushes them over. Measured live 01.09.2026 on a 330-URL sample: 13 titles over 70 characters,
     // 6 of them region-qualified city pages. See lib/seo/title-clamp.
-    const title = clampTitle(VARIANT_META.metaTitle[variant](label));
+    // The capital door belongs on the variant branch too, and the reason is the measurement:
+    // across 221 capitals the COUNTRY outranks every horizon word as a search add-on, and on the
+    // SERP for "tunis weather" all ten competitor titles carry it. The shipped variant template
+    // takes the city alone — metaTitle is (c: string) => string — so /tomorrow and /weekend were
+    // the last two indexable English families still naming no country.
+    const title = clampTitle(
+      ((variant === "tomorrow" || variant === "weekend")
+        ? capitalViewTitle(variant, label, "en", r.city)
+        : undefined) ?? VARIANT_META.metaTitle[variant](label));
       const description = windowVariantDescription(variant, "en", r.city, VARIANT_META.metaDesc[variant](r.city.name, country));
       const canonical = `${SITE_URL}${basePath}/${variant}`;
       const robots = primaryCityRobots(r.city, hasForecastData(await getForecastCached(r.city.lat, r.city.lon, r.city.timezone)), VARIANT_MIN_POP);
@@ -181,10 +189,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // it already carried the new title. That is not only a dev-environment detail — this path
     // is what a crawler gets during a store outage, and the api wedged for two and three
     // quarter hours on 06.10.2026. A degraded render that also reverts the title is the case
-    // lib/seo (crawler-sieht-degradierten-render) exists to avoid. The variant pages keep their
-    // own template, as they do above.
+    // lib/seo (crawler-sieht-degradierten-render) exists to avoid. Since 08.10.2026 the variant
+    // pages go through the same door on both branches: leaving them on the shipped template here
+    // would reinstate exactly the split this comment was written about, one branch down.
     const title = clampTitle(variant
-      ? VARIANT_META.metaTitle[variant](fb.name)
+      ? (((variant === "tomorrow" || variant === "weekend")
+        ? capitalViewTitle(variant, fb.name, "en", fb)
+        : undefined) ?? VARIANT_META.metaTitle[variant](fb.name))
       : (usCityTitle(fb.name, "en", fb) ?? gbCityTitle(fb.name, "en", fb) ?? auCityTitle(fb.name, "en", fb) ?? capitalCityTitle(fb.name, "en", fb) ?? seoDict("en").metaTitle(fb.name)));
     const description = windowVariantDescription(variant, "en", fb, variant ? VARIANT_META.metaDesc[variant](fb.name, country) : seoDict("en").metaDesc(fb.name, country));
     const robots = primaryCityRobots(fb, hasForecastData(await getForecastCached(fb.lat, fb.lon, fb.timezone)), variant ? VARIANT_MIN_POP : PRIMARY_CITY_MIN_POP);
