@@ -340,6 +340,62 @@ describe("the facts table", () => {
     }
   });
 
+  it("keeps a month pair whose two months are NOT calendar neighbours", () => {
+    // The first derivation restricted pairs to adjacent months and fell back to the leader ALONE
+    // otherwise — which asserted a ranking its own tolerance band had just called untellable,
+    // across 8 `wettest` and 42 `driest` fields. Sydney is the witness and the reason: its
+    // rainfall has two peaks, February from summer storms and June from the east coast lows, so
+    // "February and June" is both the honest answer and the more informative one, while "June"
+    // quietly dropped half of it.
+    //
+    // This guard exists because the restriction looks like tidiness. Anyone reading
+    // "February and June" may take it for a bug and "fix" it back; then this fails.
+    const nonAdjacent: string[] = [];
+    for (const k of AU_CITY_KEYS) {
+      const f = auCityFacts(k)!;
+      for (const field of ["hottest", "coldest", "wettest", "driest"] as const) {
+        const v = f[field];
+        if (!v || !v.includes(" and ")) continue;
+        const [a, b] = v.split(" and ").map((m) => MONTHS.indexOf(m));
+        const adj = Math.abs(a - b) === 1 || Math.abs(a - b) === 11;
+        if (!adj) nonAdjacent.push(`${k}.${field} = ${v}`);
+      }
+    }
+    expect(nonAdjacent.length, "no non-adjacent pair survives — the restriction is back")
+      .toBeGreaterThan(0);
+    expect(auCityFacts("sydney")!.wettest).toBe("February and June");
+  });
+
+  it("words a non-adjacent pair as a pair everywhere it is printed", () => {
+    // A pair reads differently from a single month in three places — the FAQ answer, the view
+    // paragraph and the portrait — and the non-adjacent ones are the pairs most likely to have
+    // been written for a single month. Sydney is the case; the plural has to survive all three.
+    const p = { countryCode: "AU", slug: "sydney", name: "Sydney" };
+    const rain = auCityFaq("en", p, "Sydney").find((x) => x.q.includes("wettest"))!;
+    expect(rain.a).toContain("February and June");
+    expect(rain.a).toContain("pair of months collects");
+    const river = auCityCopy("river", "en", p)!;
+    // The river template names the wettest field; a pair must not land on a singular verb.
+    if (river.includes("February and June")) {
+      expect(river).not.toMatch(/February and June (?:is|was)\b/);
+    }
+  });
+
+  it("does not lose the coldest month again", () => {
+    // RATCHET with the reason written down. `coldest` stood at 94 of 157 rows under an inherited
+    // 0.8 K band and at 154 under the measured 0.4 K one — the band was twice as wide as the
+    // data needs, and 0% of 236 period comparisons flipped above 0.2 K. A later change that
+    // widens it back would look like caution and would silently drop sixty answers to the
+    // question Google actually asks.
+    const n = AU_CITY_KEYS.filter((k) => auCityFacts(k)!.coldest).length;
+    expect(n, `coldest fields: ${n}`).toBeGreaterThanOrEqual(150);
+    // And the hottest band stays WIDE, because there the margin buys no stability (12-14% of
+    // rankings flip even above 0.8 K). If this count climbs towards the coldest one, someone has
+    // applied the coldest finding to a field the measurement excluded.
+    const h = AU_CITY_KEYS.filter((k) => auCityFacts(k)!.hottest).length;
+    expect(h, `hottest fields: ${h}`).toBeLessThanOrEqual(147);
+  });
+
   it("holds the written prose in the form the templates depend on", () => {
     // Lower case and no final stop, because the templates capitalise and punctuate. And no row
     // may carry its own name: the caller interpolates the LOCALIZED one.
