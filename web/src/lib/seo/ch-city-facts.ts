@@ -604,6 +604,562 @@ export const chStadtFakten: Record<string, ChStadtFakten> = {
       zweitens: "La durée d'ensoleillement compte parmi les plus élevées du pays, avec des étés chauds et des hivers particulièrement limpides",
     },
   },
+
+  // ── ZWEITE CHARGE, 09.10.2026: die Kantonshauptorte und die Orte zwischen 10.000 und 22.000 ──
+  //
+  // Die erste Charge folgte der Sitemap und kam damit auf 35 Orte. Die Sitemap ist hier aber
+  // NICHT die Grundgesamtheit: live sondiert sind weitere 35 Slugs `index` und selbstkanonisch,
+  // darunter fast alle kleinen Kantonshauptorte — Appenzell (5.649 Einwohner), Stans, Sarnen,
+  // Altdorf, Glarus, Schwyz, Liestal, Delémont. Sie liegen unter der 20.000er-Schranke und
+  // kommen über die Verwaltungssitz-Ausnahme herein.
+  //
+  // NICHT aufgenommen sind `lucerne` und `saint-gallen`. Beide sind indexierbar UND
+  // selbstkanonisch, aber sie bedienen dieselbe Stadt wie `luzern` und `sankt-gallen` — zwei
+  // Seiten je Ort, die um dieselbe Anfrage konkurrieren. Ihnen einen zweiten, eigenen Text zu
+  // schreiben würde das Duplikat vertiefen statt es zu lösen; das ist eine Canonical-Frage.
+
+  // ── Aargau ────────────────────────────────────────────────────────────────────────────────
+  aarau: {
+    kt: "AG", hoehe: 389,
+    de: {
+      regionIn: "im Kanton Aargau",
+      lage: "an der Aare, wo der Jura ans Mittelland stösst",
+      praegung: "Die Kette im Rücken schirmt die Stadt gegen Nordwest ab, und die Aare führt im Winter die Kaltluft aus dem Gebirge heran",
+      zweitens: "Im Flusstal hält sich an ruhigen Herbstmorgen zäher Nebel, während die Jurahöhen wenige Kilometer nordwärts längst in der Sonne liegen",
+    },
+    fr: {
+      regionIn: "dans le canton d'Argovie",
+      lage: "au bord de l'Aar, là où le Jura vient buter contre le Plateau",
+      praegung: "La chaîne dans le dos abrite la ville du nord-ouest, et la rivière achemine en hiver l'air froid venu des hauteurs",
+      zweitens: "Dans la vallée, un brouillard tenace s'installe les matins calmes d'automne, alors que les crêtes jurassiennes sont depuis longtemps au soleil",
+    },
+  },
+  baden: {
+    kt: "AG", hoehe: 381,
+    de: {
+      regionIn: "im Kanton Aargau",
+      lage: "in der Limmatschlucht, wo der Fluss die Lägern durchbricht",
+      praegung: "Die enge Schlucht bündelt den Wind in der Talachse und hält die Luft in Bewegung, wenn das offene Mittelland nebenan unter einer Nebeldecke liegt",
+      zweitens: "Die warmen Quellen am Flussufer verraten, wie tief der Bruch reicht, der das Tal geschaffen hat",
+    },
+    fr: {
+      regionIn: "dans le canton d'Argovie",
+      lage: "dans les gorges de la Limmat, là où la rivière perce le Lägern",
+      praegung: "L'étroitesse des gorges canalise le vent dans l'axe de la vallée et maintient l'air en mouvement quand le Plateau voisin reste sous une nappe de brouillard",
+      zweitens: "Les sources chaudes au bord de l'eau disent la profondeur de la faille qui a creusé la vallée",
+    },
+  },
+  brugg: {
+    kt: "AG", hoehe: 354,
+    de: {
+      regionIn: "im Kanton Aargau",
+      lage: "am Zusammenfluss von Aare, Reuss und Limmat",
+      praegung: "Drei Flüsse auf engem Raum erhöhen die Luftfeuchte, und die Nebelhäufigkeit gehört zu den höchsten des Mittellandes",
+      zweitens: "Die Jurahöhen im Norden nehmen der Westströmung einen Teil der Feuchte, sodass die Niederschlagssumme unter der des Alpenrands bleibt",
+    },
+    fr: {
+      regionIn: "dans le canton d'Argovie",
+      lage: "au confluent de l'Aar, de la Reuss et de la Limmat",
+      praegung: "Trois rivières sur un si petit espace élèvent l'humidité de l'air, et la fréquence des brouillards compte parmi les plus fortes du Plateau",
+      zweitens: "Les hauteurs jurassiennes au nord retirent une part de l'humidité au flux d'ouest, si bien que les cumuls restent inférieurs à ceux du pied des Alpes",
+    },
+  },
+  zofingen: {
+    kt: "AG", hoehe: 441,
+    de: {
+      regionIn: "im Kanton Aargau",
+      lage: "im Wiggertal zwischen Jurasüdfuss und Napfbergland",
+      praegung: "Die Lage im offenen Mittelland ohne schützendes Relief macht den Ort zu einer der nebelreicheren Stellen des Kantons",
+      zweitens: "Nach Süden steigt das Gelände zum Napf an, und Staulagen aus Südwest bringen dort mehr Niederschlag als in der Talsohle",
+    },
+    fr: {
+      regionIn: "dans le canton d'Argovie",
+      lage: "dans la vallée de la Wigger, entre le pied du Jura et le pays du Napf",
+      praegung: "La position en plein Plateau, sans relief protecteur, en fait l'un des secteurs les plus brumeux du canton",
+      zweitens: "Vers le sud le terrain monte vers le Napf, et les barrages de sud-ouest y donnent plus de précipitations que dans le fond de vallée",
+    },
+  },
+
+  // ── Appenzell ─────────────────────────────────────────────────────────────────────────────
+  herisau: {
+    kt: "AR", hoehe: 780,
+    de: {
+      regionIn: "im Kanton Appenzell Ausserrhoden",
+      lage: "im welligen Hügelland über dem Bodenseeufer",
+      praegung: "Im Vorland des Alpsteins und deutlich über dem Rheintal fällt hier mehr Niederschlag als unten im Tal, und die Schneedecke hält sich länger",
+      zweitens: "Die offene Hügellage über dem See bringt an Inversionstagen Sonne, während unten am Wasser der Hochnebel steht",
+    },
+    fr: {
+      regionIn: "dans le canton d'Appenzell Rhodes-Extérieures",
+      lage: "dans les collines ondulées au-dessus de la rive du lac de Constance",
+      praegung: "Dans l'avant-pays de l'Alpstein et bien au-dessus de la vallée du Rhin, les précipitations dépassent celles du fond de vallée et la neige tient plus longtemps",
+      zweitens: "La position dégagée au-dessus du lac vaut du soleil les jours d'inversion, pendant que le stratus stagne en bas au bord de l'eau",
+    },
+  },
+  appenzell: {
+    kt: "AI", hoehe: 783,
+    de: {
+      regionIn: "im Kanton Appenzell Innerrhoden",
+      lage: "in der Mulde unmittelbar am Fuss des Alpsteins",
+      praegung: "Die Kalkwände im Süden stauen jede Nordwestströmung, und die Jahresniederschläge gehören zu den höchsten des Landes ausserhalb der Alpen",
+      zweitens: "Dieselben Wände werfen im Hochwinter früh Schatten, was die Abkühlung am Nachmittag beschleunigt",
+    },
+    fr: {
+      regionIn: "dans le canton d'Appenzell Rhodes-Intérieures",
+      lage: "dans la cuvette, au pied même du massif de l'Alpstein",
+      praegung: "Les parois calcaires au sud bloquent tout flux de nord-ouest, et les cumuls annuels comptent parmi les plus élevés du pays hors des Alpes",
+      zweitens: "Ces mêmes parois jettent tôt leur ombre au cœur de l'hiver, ce qui accélère le refroidissement de l'après-midi",
+    },
+  },
+
+  // ── Beide Basel ───────────────────────────────────────────────────────────────────────────
+  liestal: {
+    kt: "BL", hoehe: 327,
+    de: {
+      regionIn: "im Kanton Basel-Landschaft",
+      lage: "im Ergolztal zwischen den ersten Jurafalten",
+      praegung: "Das Tal öffnet sich nach Norden zur Rheinebene und bekommt von dort die milde Luft, die den Nordwestzipfel des Landes auszeichnet",
+      zweitens: "Zwischen den Falten sammelt sich in klaren Nächten Kaltluft, weshalb die Tiefstwerte unter denen der Rheinebene bleiben",
+    },
+    fr: {
+      regionIn: "dans le canton de Bâle-Campagne",
+      lage: "dans la vallée de l'Ergolz, entre les premiers plis du Jura",
+      praegung: "La vallée s'ouvre au nord sur la plaine rhénane et en reçoit l'air doux qui caractérise la pointe nord-ouest du pays",
+      zweitens: "Entre les plis, l'air froid s'accumule par nuit claire, et les minima restent sous ceux de la plaine",
+    },
+  },
+  riehen: {
+    kt: "BS", hoehe: 280,
+    de: {
+      regionIn: "im Kanton Basel-Stadt",
+      lage: "am Fuss des Tüllinger Hügels, am Nordostrand der Rheinebene",
+      praegung: "Der tief gelegene Nordwestzipfel des Landes ist seine wärmste Ecke, und die Zahl der Frosttage liegt deutlich unter der des Mittellandes",
+      zweitens: "Der Hang im Rücken fängt die Abendsonne und verlängert die Vegetationszeit gegenüber dem flachen Talboden",
+    },
+    fr: {
+      regionIn: "dans le canton de Bâle-Ville",
+      lage: "au pied de la colline du Tüllinger, en bordure nord-est de la plaine rhénane",
+      praegung: "La pointe nord-ouest du pays, la plus basse, en est aussi le coin le plus chaud, et les jours de gel y sont bien moins nombreux que sur le Plateau",
+      zweitens: "Le coteau dans le dos capte le soleil du soir et allonge la saison de végétation par rapport au fond de vallée",
+    },
+  },
+
+  // ── Bern ──────────────────────────────────────────────────────────────────────────────────
+  interlaken: {
+    kt: "BE", hoehe: 570,
+    de: {
+      regionIn: "im Kanton Bern",
+      lage: "auf dem Schwemmland zwischen Thuner- und Brienzersee",
+      praegung: "Zwei grosse Seen auf beiden Seiten halten die Nächte mild und dämpfen die Sommerhitze, wie es sonst keine Lage im Berner Oberland erlebt",
+      zweitens: "Aus dem Süden greift der Föhn durch die Täler herein, reisst die Bewölkung auf und hebt die Temperatur binnen Stunden",
+    },
+    fr: {
+      regionIn: "dans le canton de Berne",
+      lage: "sur les alluvions entre le lac de Thoune et celui de Brienz",
+      praegung: "Deux grands lacs de part et d'autre adoucissent les nuits et atténuent la chaleur estivale comme nulle part ailleurs dans l'Oberland bernois",
+      zweitens: "Depuis le sud, le fœhn s'engouffre par les vallées, déchire la nébulosité et fait grimper la température en quelques heures",
+    },
+  },
+
+  // ── Zentral- und Ostschweiz ───────────────────────────────────────────────────────────────
+  glarus: {
+    kt: "GL", hoehe: 476,
+    de: {
+      regionIn: "im Kanton Glarus",
+      lage: "im engen Linthtal unter den Wänden des Glärnischs",
+      praegung: "Das schmale Nord-Süd-Tal ist eine der ausgeprägtesten Föhnrinnen des Landes, und ein Durchbruch aus dem Süden hebt die Temperatur im Winter binnen Stunden zweistellig",
+      zweitens: "Die hohen Wände auf beiden Seiten nehmen dem Talboden im Hochwinter mehrere Stunden Sonne am Tag",
+    },
+    fr: {
+      regionIn: "dans le canton de Glaris",
+      lage: "dans l'étroite vallée de la Linth, sous les parois du Glärnisch",
+      praegung: "Ce couloir nord-sud est l'un des sites à fœhn les plus marqués du pays : une percée venue du sud fait gagner dix degrés en quelques heures, même en hiver",
+      zweitens: "Les hautes parois des deux côtés retirent au fond de vallée plusieurs heures de soleil au cœur de l'hiver",
+    },
+  },
+  altdorf: {
+    kt: "UR", hoehe: 458,
+    de: {
+      regionIn: "im Kanton Uri",
+      lage: "in der Reussebene am Nordfuss der Gotthardroute",
+      praegung: "Dies ist die stärkste Föhnlage der Schweiz: das gerade Nord-Süd-Tal leitet die Fallwinde aus dem Süden ohne Umweg herunter, und die Böenspitzen erreichen Sturmstärke",
+      zweitens: "Zwischen den steilen Flanken staut sich im Gegenzug die Kaltluft, wenn kein Föhn weht, und die Nebelobergrenze liegt dann tief",
+    },
+    fr: {
+      regionIn: "dans le canton d'Uri",
+      lage: "dans la plaine de la Reuss, au pied nord de la route du Gothard",
+      praegung: "C'est le site à fœhn le plus marqué de Suisse : la vallée rectiligne nord-sud achemine les vents descendants sans détour, et les rafales atteignent la force de tempête",
+      zweitens: "Entre les flancs raides, l'air froid stagne en revanche dès que le fœhn cesse, et le sommet du brouillard descend alors très bas",
+    },
+  },
+  stans: {
+    kt: "NW", hoehe: 453,
+    de: {
+      regionIn: "im Kanton Nidwalden",
+      lage: "in der Ebene der Engelberger Aa unter dem Stanserhorn",
+      praegung: "Die Lage am Alpennordrand bringt bei Nordweststau viel Niederschlag, und die Jahressumme übertrifft die des Mittellandes deutlich",
+      zweitens: "Der nahe Vierwaldstättersee mildert die Nächte, während die Berge ringsum die Kaltluft in die Ebene leiten",
+    },
+    fr: {
+      regionIn: "dans le canton de Nidwald",
+      lage: "dans la plaine de l'Aa d'Engelberg, sous le Stanserhorn",
+      praegung: "La position au pied nord des Alpes donne de fortes précipitations en situation de barrage de nord-ouest, et le cumul annuel dépasse nettement celui du Plateau",
+      zweitens: "Le lac des Quatre-Cantons tout proche adoucit les nuits, tandis que les montagnes alentour canalisent l'air froid vers la plaine",
+    },
+  },
+  sarnen: {
+    kt: "OW", hoehe: 473,
+    de: {
+      regionIn: "im Kanton Obwalden",
+      lage: "am Nordende des Sees, im Tal zum Brünig",
+      praegung: "Das Tal liegt unmittelbar vor der ersten Alpenkette, und jede Nordwestströmung steigt hier an – mit entsprechend hohen Niederschlagssummen",
+      zweitens: "Bei Südlagen fällt die Luft über den Brünig herab, und die Bewölkung reisst oft innerhalb einer Stunde auf",
+    },
+    fr: {
+      regionIn: "dans le canton d'Obwald",
+      lage: "à l'extrémité nord du lac, dans la vallée menant au Brünig",
+      praegung: "La vallée se tient juste devant la première chaîne alpine, et tout flux de nord-ouest s'y élève, avec des cumuls à l'avenant",
+      zweitens: "En régime de sud, l'air retombe par-dessus le Brünig et le ciel se dégage souvent en moins d'une heure",
+    },
+  },
+  schwyz: {
+    kt: "SZ", hoehe: 521,
+    de: {
+      regionIn: "im Kanton Schwyz",
+      lage: "in der Talebene zwischen den Mythen und dem Lauerzersee",
+      praegung: "Die Felsgipfel unmittelbar über dem Ort stauen die Nordwestluft und machen das Becken niederschlagsreicher als das Mittelland",
+      zweitens: "Die beiden Seen in der Nähe halten die Nächte milder, als es die Höhenlage und die Berge ringsum erwarten lassen",
+    },
+    fr: {
+      regionIn: "dans le canton de Schwytz",
+      lage: "dans la plaine entre les Mythen et le lac de Lauerz",
+      praegung: "Les sommets rocheux qui dominent directement la localité bloquent l'air de nord-ouest et rendent la cuvette plus arrosée que le Plateau",
+      zweitens: "Les deux lacs voisins gardent les nuits plus douces que ne le laisseraient attendre l'altitude et les montagnes alentour",
+    },
+  },
+  einsiedeln: {
+    kt: "SZ", hoehe: 882,
+    de: {
+      regionIn: "im Kanton Schwyz",
+      lage: "in einem Hochtal der Voralpen, abseits der grossen Seen",
+      praegung: "Auf fast 900 Metern und ohne mildernden Wasserkörper ist dies eine der kühlsten und schneereichsten Lagen des Voralpenraums",
+      zweitens: "Das Hochtal staut die feuchte Nordwestluft, und was im Mittelland als Regen ankommt, fällt hier im Winterhalbjahr oft noch als Schnee",
+    },
+    fr: {
+      regionIn: "dans le canton de Schwytz",
+      lage: "dans une haute vallée des Préalpes, loin des grands lacs",
+      praegung: "À près de 900 mètres et sans masse d'eau pour tempérer, c'est l'un des sites les plus frais et les plus enneigés des Préalpes",
+      zweitens: "La haute vallée bloque l'air humide de nord-ouest, et ce qui arrive en pluie sur le Plateau y tombe encore en neige une bonne partie de l'hiver",
+    },
+  },
+  horw: {
+    kt: "LU", hoehe: 441,
+    de: {
+      regionIn: "im Kanton Luzern",
+      lage: "am Südufer des Vierwaldstättersees, am Fuss des Pilatus",
+      praegung: "Der Berg vor der Haustür hebt die feuchte Westluft an, und die Niederschlagssumme fällt höher aus als wenige Kilometer nordwärts im Becken",
+      zweitens: "Der See hält die Nächte am Ufer milder, während vom Massiv her nachts kühle Luft herabfliesst",
+    },
+    fr: {
+      regionIn: "dans le canton de Lucerne",
+      lage: "sur la rive sud du lac des Quatre-Cantons, au pied du Pilate",
+      praegung: "Le massif tout proche soulève l'air humide d'ouest, et le cumul y dépasse celui relevé quelques kilomètres plus au nord dans la cuvette",
+      zweitens: "Le lac garde les nuits plus douces sur la rive, tandis que l'air frais descend du massif après le coucher du soleil",
+    },
+  },
+  arbon: {
+    kt: "TG", hoehe: 408,
+    de: {
+      regionIn: "im Kanton Thurgau",
+      lage: "auf der Halbinsel am Südufer des Bodensees",
+      praegung: "Der grosse Wasserkörper im Norden mildert die Winter und dämpft die Sommerhitze stärker als an jedem Binnensee des Landes",
+      zweitens: "Über der Wasserfläche bilden sich im Spätherbst ausgedehnte Nebelfelder, die mit auflandigem Wind bis an die Uferorte ziehen",
+    },
+    fr: {
+      regionIn: "dans le canton de Thurgovie",
+      lage: "sur la presqu'île de la rive sud du lac de Constance",
+      praegung: "La grande masse d'eau au nord adoucit les hivers et atténue la chaleur estivale plus fortement que n'importe quel lac intérieur du pays",
+      zweitens: "En fin d'automne, de vastes nappes de brouillard se forment sur le plan d'eau et gagnent les rives dès que le vent porte vers la terre",
+    },
+  },
+
+  // ── Solothurn und Jura ────────────────────────────────────────────────────────────────────
+  solothurn: {
+    kt: "SO", hoehe: 440,
+    de: {
+      regionIn: "im Kanton Solothurn",
+      lage: "an der Aare am Südfuss des Weissensteins",
+      praegung: "Die Jurakette im Norden schirmt die Stadt gegen die kalte Nordwestströmung ab und lässt das Aaretal milder ausfallen als das offene Mittelland",
+      zweitens: "Im Flusstal sammelt sich an ruhigen Herbstnächten Nebel, während die Jurahöhen darüber häufig in der Sonne liegen",
+    },
+    fr: {
+      regionIn: "dans le canton de Soleure",
+      lage: "au bord de l'Aar, au pied sud du Weissenstein",
+      praegung: "La chaîne jurassienne au nord abrite la ville du flux froid de nord-ouest et rend la vallée de l'Aar plus douce que le Plateau ouvert",
+      zweitens: "Dans la vallée, le brouillard s'installe les nuits calmes d'automne, alors que les hauteurs du Jura sont souvent au soleil",
+    },
+  },
+  olten: {
+    kt: "SO", hoehe: 406,
+    de: {
+      regionIn: "im Kanton Solothurn",
+      lage: "an der Aare am Südausgang des Hauensteins",
+      praegung: "Die Talpforte durch den Jura führt die Luft aus dem Nordwesten heran, und das macht den Ort windiger als das übrige Mittelland",
+      zweitens: "Im Flusstal hält sich die Nebeldecke im Spätherbst oft ganztägig, während die Juraketten darüber schon frei sind",
+    },
+    fr: {
+      regionIn: "dans le canton de Soleure",
+      lage: "au bord de l'Aar, à la sortie sud du Hauenstein",
+      praegung: "La trouée à travers le Jura achemine l'air du nord-ouest, ce qui rend la localité plus ventée que le reste du Plateau",
+      zweitens: "Dans la vallée, la nappe de brouillard tient souvent toute la journée en fin d'automne, alors que les crêtes au-dessus sont déjà dégagées",
+    },
+  },
+  delemont: {
+    kt: "JU", hoehe: 432,
+    de: {
+      regionIn: "im Kanton Jura",
+      lage: "im Längstal zwischen zwei Jurafalten, an der Birs",
+      praegung: "Das von beiden Seiten gefasste Tal liegt im Regenschatten der vorderen Ketten und bekommt weniger Niederschlag als deren Westflanken",
+      zweitens: "Dieselbe geschlossene Form lässt in klaren Winternächten die Kaltluft stehen, und die Tiefstwerte unterbieten die des Mittellandes",
+    },
+    fr: {
+      regionIn: "dans le canton du Jura",
+      lage: "dans la vallée longitudinale entre deux plis du Jura, au bord de la Birse",
+      praegung: "Encaissée des deux côtés, la vallée se trouve à l'abri des chaînes antérieures et reçoit moins de précipitations que leurs versants ouest",
+      zweitens: "Cette même fermeture laisse stagner l'air froid par nuit claire d'hiver, et les minima descendent sous ceux du Plateau",
+    },
+  },
+
+  // ── Tessin ────────────────────────────────────────────────────────────────────────────────
+  locarno: {
+    kt: "TI", hoehe: 206,
+    de: {
+      regionIn: "im Kanton Tessin",
+      lage: "am Nordende des Lago Maggiore, wo die Maggia mündet",
+      praegung: "Dies ist der sonnigste und mildeste Ort des Landes: südlich des Alpenhauptkamms, tief gelegen und von Bergen gegen Norden gedeckt",
+      zweitens: "Dieselbe Lage bringt bei Südstau die höchsten Niederschlagsmengen der Schweiz, und sie fallen in wenigen Stunden",
+    },
+    fr: {
+      regionIn: "dans le canton du Tessin",
+      lage: "à l'extrémité nord du lac Majeur, à l'embouchure de la Maggia",
+      praegung: "C'est le site le plus ensoleillé et le plus doux du pays : au sud de la crête alpine, en position basse et abrité au nord par les montagnes",
+      zweitens: "Cette même position donne, en barrage de sud, les cumuls les plus élevés de Suisse — et ils tombent en quelques heures",
+    },
+  },
+  mendrisio: {
+    kt: "TI", hoehe: 338,
+    de: {
+      regionIn: "im Kanton Tessin",
+      lage: "im südlichsten Zipfel des Landes, unter dem Monte Generoso",
+      praegung: "Weiter südlich liegt kein Ort der Schweiz, und das Klima ist entsprechend: milde, nasse Winter und heisse, gewitterreiche Sommer",
+      zweitens: "Die Hügel im Osten stauen die feuchte Luft aus der Poebene, weshalb hier mehr Niederschlag fällt als in der flachen Ebene jenseits der Grenze",
+    },
+    fr: {
+      regionIn: "dans le canton du Tessin",
+      lage: "à la pointe la plus méridionale du pays, sous le Monte Generoso",
+      praegung: "Aucune localité suisse ne se tient plus au sud, et le climat s'en ressent : hivers doux et humides, étés chauds et orageux",
+      zweitens: "Les collines à l'est bloquent l'air humide de la plaine du Pô, si bien qu'il y pleut davantage que dans la plaine au-delà de la frontière",
+    },
+  },
+
+  // ── Waadt und Wallis ──────────────────────────────────────────────────────────────────────
+  vevey: {
+    kt: "VD", hoehe: 388,
+    de: {
+      regionIn: "im Kanton Waadt",
+      lage: "am oberen Genferseeufer unter den Terrassen des Lavaux",
+      praegung: "Der See vor der Tür und die Berge im Rücken ergeben eine ausgesprochene Gunstlage mit milden Wintern und langen Herbsten",
+      zweitens: "Die nach Süden geneigten Rebterrassen über dem Ort speichern die Wärme des Tages und geben sie nachts an die Hanglagen zurück",
+    },
+    fr: {
+      regionIn: "dans le canton de Vaud",
+      lage: "sur la rive amont du Léman, sous les terrasses de Lavaux",
+      praegung: "Le lac devant et les montagnes derrière composent un site privilégié, aux hivers doux et aux automnes qui s'étirent",
+      zweitens: "Les terrasses de vigne exposées au sud emmagasinent la chaleur du jour et la restituent la nuit aux coteaux",
+    },
+  },
+  morges: {
+    kt: "VD", hoehe: 380,
+    de: {
+      regionIn: "im Kanton Waadt",
+      lage: "am Nordufer des Genfersees, auf der Rebterrasse der Côte",
+      praegung: "Zwischen Jura und See liegt ein schmales mildes Band, auf dem die Reben fast ohne Unterbruch bis ans Wasser reichen",
+      zweitens: "Durch die Rinne zwischen Jura und Voralpen fährt die Bise, und sie weht hier über die offene Seefläche ungebremst heran",
+    },
+    fr: {
+      regionIn: "dans le canton de Vaud",
+      lage: "sur la rive nord du Léman, sur la terrasse viticole de La Côte",
+      praegung: "Entre le Jura et le lac s'étire une bande douce et étroite où la vigne descend presque sans interruption jusqu'à l'eau",
+      zweitens: "La bise s'engouffre dans le couloir entre Jura et Préalpes et arrive ici sans obstacle par-dessus l'étendue du lac",
+    },
+  },
+  nyon: {
+    kt: "VD", hoehe: 401,
+    de: {
+      regionIn: "im Kanton Waadt",
+      lage: "am Seeufer zwischen Jurafuss und Wasser, gegenüber dem Mont-Blanc-Massiv",
+      praegung: "Die Rinne des Genfersees bündelt die Bise, und der kalte Nordostwind hält hier oft tagelang an",
+      zweitens: "Der See puffert die Temperaturschwankungen und macht die Winter milder, als es die Lage am Jurafuss erwarten liesse",
+    },
+    fr: {
+      regionIn: "dans le canton de Vaud",
+      lage: "au bord du lac, entre le pied du Jura et l'eau, face au massif du Mont-Blanc",
+      praegung: "Le couloir du Léman canalise la bise, et ce vent froid de nord-est peut tenir ici plusieurs jours d'affilée",
+      zweitens: "Le lac amortit les écarts de température et rend les hivers plus doux que ne le laisserait attendre la position au pied du Jura",
+    },
+  },
+  renens: {
+    kt: "VD", hoehe: 441,
+    de: {
+      regionIn: "im Kanton Waadt",
+      lage: "auf der Ebene oberhalb des Seeufers, westlich der Kantonshauptstadt",
+      praegung: "Die flache Terrasse über dem See liegt weit genug vom Wasser entfernt, dass dessen mildernde Wirkung nachlässt, und die Nächte fallen kühler aus als am Ufer",
+      zweitens: "Auf der offenen Fläche greift die Bise ungebremst durch, kräftiger als unten an den geschützten Hängen",
+    },
+    fr: {
+      regionIn: "dans le canton de Vaud",
+      lage: "sur le plateau au-dessus de la rive, à l'ouest du chef-lieu",
+      praegung: "La terrasse plate domine le lac d'assez loin pour que son effet tempérant s'atténue, et les nuits y sont plus fraîches qu'au bord de l'eau",
+      zweitens: "Sur cette surface dégagée, la bise passe sans obstacle, plus vive qu'en bas sur les coteaux abrités",
+    },
+  },
+  sierre: {
+    kt: "VS", hoehe: 528,
+    de: {
+      regionIn: "im Kanton Wallis",
+      lage: "in der Rhoneebene vor dem Aufstieg zum Val d'Anniviers",
+      praegung: "Dies ist der sonnigste Ort der Schweiz: die Alpenketten auf beiden Seiten fangen die Feuchte ab, bevor sie das innere Rhonetal erreicht",
+      zweitens: "Die Trockenheit ist so ausgeprägt, dass die Hänge seit Jahrhunderten über offene Kanäle bewässert werden",
+    },
+    fr: {
+      regionIn: "dans le canton du Valais",
+      lage: "dans la plaine du Rhône, au seuil du val d'Anniviers",
+      praegung: "C'est la localité la plus ensoleillée de Suisse : les chaînes des deux côtés interceptent l'humidité avant qu'elle n'atteigne la haute vallée",
+      zweitens: "La sécheresse est telle que les coteaux sont irrigués depuis des siècles par des canaux à ciel ouvert",
+    },
+  },
+  monthey: {
+    kt: "VS", hoehe: 413,
+    de: {
+      regionIn: "im Kanton Wallis",
+      lage: "am Talrand der unteren Rhoneebene, unter den Dents du Midi",
+      praegung: "Das untere Rhonetal bekommt mehr Niederschlag als das innere Wallis, weil die Feuchte vom Genfersee her ungehindert hereinzieht",
+      zweitens: "Aus dem Seitental fällt bei Südwestlagen ein kräftiger Talwind herab, der die Luft austauscht und den Dunst wegräumt",
+    },
+    fr: {
+      regionIn: "dans le canton du Valais",
+      lage: "en bordure de la plaine du Bas-Rhône, sous les Dents du Midi",
+      praegung: "Le Bas-Valais reçoit plus de précipitations que la haute vallée, l'humidité venue du Léman y pénétrant sans obstacle",
+      zweitens: "Par régime de sud-ouest, un vent de vallée soutenu descend du val latéral, renouvelle l'air et balaie la brume",
+    },
+  },
+
+  // ── Zug und Zürich ────────────────────────────────────────────────────────────────────────
+  baar: {
+    kt: "ZG", hoehe: 447,
+    de: {
+      regionIn: "im Kanton Zug",
+      lage: "im Lorzental nördlich des Sees, am Fuss des Hügelzugs",
+      praegung: "Abseits des Seeufers fehlt der mildernde Wasserkörper, und die Nächte fallen im Herbst kühler aus als wenige Kilometer südlich",
+      zweitens: "Zum Hügelzug hin steigt das Gelände an, und Gewitter aus dem Südwesten entladen sich häufig genau über dieser Kante",
+    },
+    fr: {
+      regionIn: "dans le canton de Zoug",
+      lage: "dans la vallée de la Lorze, au nord du lac, au pied de la croupe boisée",
+      praegung: "Loin de la rive, la masse d'eau ne tempère plus rien, et les nuits d'automne y sont plus fraîches que quelques kilomètres au sud",
+      zweitens: "Le terrain s'élève vers la croupe, et les orages de sud-ouest se déchargent souvent juste au-dessus de cette rupture de pente",
+    },
+  },
+  opfikon: {
+    kt: "ZH", hoehe: 438,
+    de: {
+      regionIn: "im Kanton Zürich",
+      lage: "im flachen Glattal nordöstlich der Kantonshauptstadt",
+      praegung: "Die offene Talebene ohne schützendes Relief gehört zu den nebelreicheren Lagen des Kantons, besonders im Spätherbst",
+      zweitens: "Über der dicht bebauten Fläche bleibt es nachts wärmer als im Umland, und die Nebeldecke löst sich hier etwas früher auf",
+    },
+    fr: {
+      regionIn: "dans le canton de Zurich",
+      lage: "dans la plaine de la Glatt, au nord-est du chef-lieu",
+      praegung: "La plaine ouverte, sans relief protecteur, compte parmi les secteurs les plus brumeux du canton, surtout en fin d'automne",
+      zweitens: "Au-dessus du tissu bâti dense, les nuits restent plus douces qu'alentour et la nappe de brouillard se dissipe un peu plus tôt",
+    },
+  },
+  dietikon: {
+    kt: "ZH", hoehe: 397,
+    de: {
+      regionIn: "im Kanton Zürich",
+      lage: "im Limmattal zwischen Heitersberg und Altberg",
+      praegung: "Das enge Tal mit bewaldeten Höhen auf beiden Seiten leitet den Westwind in seiner Längsachse und hält die Luft in Bewegung",
+      zweitens: "In der Flussniederung sammelt sich an klaren Nächten dennoch Kaltluft, und der Frost setzt hier früher ein als auf den Höhen",
+    },
+    fr: {
+      regionIn: "dans le canton de Zurich",
+      lage: "dans la vallée de la Limmat, entre le Heitersberg et l'Altberg",
+      praegung: "La vallée étroite, bordée de hauteurs boisées, canalise le vent d'ouest dans son axe et maintient l'air en mouvement",
+      zweitens: "Dans le fond de vallée, l'air froid s'accumule malgré tout par nuit claire, et le gel y arrive avant les hauteurs",
+    },
+  },
+  bulach: {
+    kt: "ZH", hoehe: 419,
+    de: {
+      regionIn: "im Kanton Zürich",
+      lage: "im Zürcher Unterland zwischen Glattal und Rheinebene",
+      praegung: "Das flache Unterland liegt tiefer und offener als das Stadtzürcher Becken, was die Sommertage wärmer und die Winternächte kälter ausfallen lässt",
+      zweitens: "Nach Norden öffnet sich das Gelände zum Rhein, und die kalte Luft der Nordwestlagen zieht ungebremst herein",
+    },
+    fr: {
+      regionIn: "dans le canton de Zurich",
+      lage: "dans le Zürcher Unterland, entre la vallée de la Glatt et la plaine du Rhin",
+      praegung: "Cette plaine basse et dégagée se tient plus bas et plus à découvert que la cuvette urbaine, d'où des journées d'été plus chaudes et des nuits d'hiver plus froides",
+      zweitens: "Au nord, le terrain s'ouvre vers le Rhin, et l'air froid des régimes de nord-ouest y pénètre sans obstacle",
+    },
+  },
+  meilen: {
+    kt: "ZH", hoehe: 464,
+    de: {
+      regionIn: "im Kanton Zürich",
+      lage: "am rechten Ufer des Zürichsees, auf der nach Südwesten geneigten Seite",
+      praegung: "Die Exposition zur Nachmittagssonne und der See davor ergeben das mildeste Band des Kantons, auf dem die Reben bis ans Wasser reichen",
+      zweitens: "Der Wasserkörper dämpft die Nachtkälte im Herbst und verzögert im Frühjahr die Erwärmung gegenüber dem Hinterland",
+    },
+    fr: {
+      regionIn: "dans le canton de Zurich",
+      lage: "sur la rive droite du lac de Zurich, sur le versant incliné au sud-ouest",
+      praegung: "L'exposition au soleil de l'après-midi et le lac en contrebas composent la bande la plus douce du canton, où la vigne descend jusqu'à l'eau",
+      zweitens: "La masse d'eau amortit le froid nocturne en automne et retarde au printemps le réchauffement par rapport à l'arrière-pays",
+    },
+  },
+  "affoltern-am-albis": {
+    kt: "ZH", hoehe: 496,
+    de: {
+      regionIn: "im Kanton Zürich",
+      lage: "im Hügelland zwischen Albiskette und Reusstal",
+      praegung: "Die Lage zwischen zwei Höhenzügen fängt von beiden Seiten etwas ab und liegt im Jahresmittel kühler als die Seeufer des Kantons",
+      zweitens: "Zum Reusstal hin fällt das Gelände ab, und von dort zieht an klaren Nächten die Kaltluft in die Senken",
+    },
+    fr: {
+      regionIn: "dans le canton de Zurich",
+      lage: "dans les collines entre la chaîne de l'Albis et la vallée de la Reuss",
+      praegung: "Coincée entre deux croupes, la localité reçoit un peu des deux régimes et reste en moyenne annuelle plus fraîche que les rives du canton",
+      zweitens: "Le terrain descend vers la vallée de la Reuss, d'où l'air froid gagne les creux par nuit claire",
+    },
+  },
+  hinwil: {
+    kt: "ZH", hoehe: 573,
+    de: {
+      regionIn: "im Kanton Zürich",
+      lage: "im Zürcher Oberland am Fuss des Bachtels",
+      praegung: "Die Hügelstufe vor den Voralpen hebt die anströmende Luft an, und die Niederschlagssumme übertrifft die des flachen Kantonsteils deutlich",
+      zweitens: "Rund 150 Meter über dem Seespiegel geht der Niederschlag im Winter früher in Schnee über, und die Decke hält sich länger",
+    },
+    fr: {
+      regionIn: "dans le canton de Zurich",
+      lage: "dans l'Oberland zurichois, au pied du Bachtel",
+      praegung: "Le gradin de collines devant les Préalpes soulève l'air qui l'aborde, et les cumuls y dépassent nettement ceux de la partie plate du canton",
+      zweitens: "Quelque 150 mètres au-dessus du plan d'eau, la pluie passe plus tôt à la neige en hiver et le manteau tient plus longtemps",
+    },
+  },
 };
 
 /** Fakten zu einem Ort — oder `undefined`. Liest NUR den Slug; das Länder- und Sprachtor sitzt

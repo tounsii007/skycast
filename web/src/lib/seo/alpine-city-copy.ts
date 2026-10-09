@@ -300,16 +300,32 @@ function fuellen(vorlage: string, name: string, f: AlpineStadtFakten, lang: Alpi
   // Zeile. Hierher führt der Weg nur über `istAlpenSeite`, das die Sprache gegen das LAND
   // prüft; der Rückfall auf `de` ist deshalb eine Zusicherung und keine Erwartung.
   const s = f[lang] ?? f.de;
-  return vorlage
-    .replace(/\{name\}/g, name)
-    .replace(/\{lage\}/g, s.lage)
-    .replace(/\{region\}/g, s.regionIn)
-    .replace(/\{kt\}/g, f.kt)
-    .replace(/\{hoehe\}/g, String(f.hoehe))
-    .replace(/\{Praegung\}/g, gross(s.praegung))
-    .replace(/\{praegung\}/g, s.praegung)
-    .replace(/\{Zweitens\}/g, gross(s.zweitens))
-    .replace(/\{zweitens\}/g, s.zweitens);
+  const werte: Record<string, string> = {
+    name,
+    lage: s.lage,
+    region: s.regionIn,
+    kt: f.kt,
+    hoehe: String(f.hoehe),
+    Praegung: gross(s.praegung),
+    praegung: s.praegung,
+    Zweitens: gross(s.zweitens),
+    zweitens: s.zweitens,
+  };
+  // FRANZÖSISCH LÄUFT ÜBER `frInterpolate`, UND ZWAR AUCH IM FLIESSTEXT.
+  //
+  // Die Titel taten das von Anfang an, die Absätze nicht — und die Leseprobe der zweiten
+  // Schweizer Charge zeigte sofort, was das kostet: „Le climat de Aarau est la somme…". Vor
+  // einem Vokal verlangt das Französische die Elision, und in der Schweizer Namensliste
+  // beginnen Aarau, Arbon, Olten, Appenzell, Altdorf, Einsiedeln, Interlaken und Opfikon mit
+  // einem. Acht Orte mal jede Vorlage, die „de {name}" schreibt.
+  //
+  // `frInterpolate` kennt die Regel samt der Fälle, die eine blosse Vokalprüfung nicht trifft
+  // („de la" → „du", „ce" → „cet"). Für Deutsch bleibt es beim einfachen Einsetzen; dort
+  // richtet ein Apostroph, der aus dem Nichts auftaucht, nur Schaden an.
+  if (lang === "fr") return frInterpolate(vorlage, werte, false);
+  let out = vorlage;
+  for (const [k, v] of Object.entries(werte)) out = out.split(`{${k}}`).join(v);
+  return out;
 }
 
 /** Ist das eine Seite, für die dieser Absatz geschrieben ist? Sprache UND Land. */

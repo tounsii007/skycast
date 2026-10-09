@@ -313,9 +313,21 @@ describe("Alpenraum-Ortsschicht — die Titel", () => {
     expect(ALPINE_TITEL.ansicht.de!.climate).toContain("Klimatabelle");
   });
 
-  it("löst die französische Elision auf", () => {
+  it("löst die französische Elision auf — im Titel UND im Fliesstext", () => {
     const t = alpineViewTitle("climate", "Yverdon-les-Bains", "fr", ort("CH", "yverdon-les-bains", "Yverdon-les-Bains"))!;
     expect(t).toContain("d'Yverdon");
+    // Der Fliesstext lief anfangs NICHT über frInterpolate, und die Leseprobe zeigte
+    // „Le climat de Aarau". Acht Schweizer Ortsnamen beginnen mit einem Vokal.
+    for (const [slug, name] of [["aarau", "Aarau"], ["olten", "Olten"], ["arbon", "Arbon"],
+      ["appenzell", "Appenzell"], ["altdorf", "Altdorf"], ["einsiedeln", "Einsiedeln"],
+      ["interlaken", "Interlaken"], ["opfikon", "Opfikon"]] as const) {
+      for (const view of ALPINE_VIEWS) {
+        const text = alpineCityCopy(view, "fr", ort("CH", slug, name));
+        if (!text) continue;
+        // Nur `de` elidiert. „à Aarau" ist richtig und darf stehen bleiben.
+        expect(text, `CH/fr/${slug}/${view}`).not.toContain(`de ${name}`);
+      }
+    }
   });
 
   it("gilt nur für die drei Länder", () => {
