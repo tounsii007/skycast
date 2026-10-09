@@ -23,7 +23,7 @@ describe("holidayTopPool", () => {
 
   it("keeps the marquee classics", () => {
     const pairs = new Set(holidayTopPool().map((p) => p.pair));
-    for (const p of ["palma-vs-irakleio", "dubai-vs-hurghada", "denpasar-vs-phuket", "cancun-vs-punta-cana"]) {
+    for (const p of ["palma-vs-irakleion", "dubai-vs-hurghada", "denpasar-vs-phuket", "cancun-vs-punta-cana"]) {
       expect(pairs.has(p), p).toBe(true);
     }
   });

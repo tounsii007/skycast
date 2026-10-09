@@ -630,7 +630,48 @@ const VISTA_TITULOS: Record<PtViewTituloVista, string> = {
   // três defeitos: um acrónimo inglês que a pesquisa portuguesa não usa, um ponto decimal onde
   // o português escreve vírgula, e «pólen» — que faz esta página concorrer com a página de
   // pólen deste mesmo sítio, que tem título próprio e responde melhor à pergunta.
-  air: "Qualidade do ar {emCity} — poluição e partículas",
+  //
+  // ── «HOJE» É A PROCURA, E ATÉ 09.10.2026 NÃO ESTAVA ESCRITO ────────────────────────────
+  //
+  // Medido a 09.10.2026 na autocompletação, no prefixo «qualidade do ar <cidade> » e sobre as
+  // 24 maiores cidades portuguesas — ou seja no ESPAÇO DE PREFIXO desta página, e não numa
+  // lista solta, onde dois termos com prefixo comum não se comparam:
+  //
+  //     hoje  11/24     índice 1/24     mapa 1/24     ipma 1/24     agora 1/24
+  //     poluição 0/24   partículas 0/24
+  //
+  // As DUAS palavras que o título levava estão as duas a zero, e a que a procura pede não
+  // estava escrita em parte nenhuma. «partículas» tem ainda um defeito que só a LEITURA dos
+  // resultados mostra, e que uma contagem esconde: sozinha, «partículas <cidade>» devolve
+  // «filtro particulas» e «limpeza filtro de partículas» — em Portugal a palavra é do filtro
+  // do motor diesel, não do ar que se respira.
+  //
+  // «mapa» e «ipma» ficam de fora de propósito: esta vista não tem mapa, e o IPMA é casa de
+  // outra gente. Prometer no título o que a página não mostra é o defeito que esta camada
+  // existe para corrigir, não um que ela possa acrescentar.
+  //
+  // ── A ORDEM VEM DA MEDIÇÃO, PORQUE O DEFLETOR CORTA PELA DIREITA ───────────────────────
+  //
+  // «hoje» entra na CABEÇA e não na cauda, e isso é medido e não gosto: na cabeça sai em 100 %
+  // das páginas, porque a cabeça nunca é largada. Medido com o verdadeiro clampTitle sobre os
+  // 193 nomes da tabela (orçamento 49), antes → depois:
+  //
+  //     hoje          0 % → 100 %
+  //     índice        —   →  87 %
+  //     poluição     95 % →  26 %
+  //     partículas   26 % →   0 %
+  //     cauda toda perdida   9 lugares → 0
+  //
+  // `poluição` cair de 95 para 26 é o PREÇO e não um descuido: a cabeça já diz «Qualidade do
+  // ar», logo ali «poluição» é um quase-sinónimo — a mesma leitura que levou a camada do
+  // Magrebe a pôr o «IQA» à frente da «pollution». Troca-se a visibilidade de uma palavra com
+  // 0/24 de procura pela de uma com 11/24, nas 193 páginas ao mesmo tempo.
+  //
+  // E `partículas` FICA ESCRITA A 0 % com conhecimento de causa, porque não é enfeite: é o
+  // terceiro elo, e um terceiro elo é um PONTO DE CORTE a mais. Medido sem ela — «índice e
+  // poluição» — a `poluição` desce de 26 % para 13 %. A regra da casa diz que um corte que não
+  // mexe nenhum número não é melhoria; este mexe, e mexe para o lado errado.
+  air: "Qualidade do ar {emCity} hoje — índice, poluição e partículas",
   // O TÍTULO DO PÓLEN NOMEAVA AS ESPÉCIES ERRADAS, e em maiúsculas inglesas. Era «{city}:
   // Previsão de Pólen — Gramíneas, Bétula e Ambrósia». Medido a 06.10.2026 contra os boletins
   // polínicos portugueses (Rede Portuguesa de Aerobiologia, SPAIC): o que domina o ar em
@@ -639,6 +680,35 @@ const VISTA_TITULOS: Record<PtViewTituloVista, string> = {
   // portugueses. A oliveira, que está nos dados desta página, estava fora do título.
   //
   // E o português escreve títulos em caixa de frase, não em Title Case inglesa.
+  //
+  // ── MEDIDO A 09.10.2026 E DEIXADO COMO ESTAVA ─────────────────────────────────────────
+  //
+  // Das quatro vistas portuguesas e brasileiras com título próprio, esta é a única que a
+  // medição NÃO mandou mexer. Vale escrever porquê, para que o próximo leitor não «arrume» os
+  // 13 % do fim.
+  //
+  // Procura, no prefixo «pólen <cidade> » sobre as 24 maiores cidades:
+  //
+  //     hoje 3/24     indice 2/24     níveis 1/24
+  //     gramíneas 0/24   oliveira 0/24   risco 0/24   boletim polínico 0/24
+  //
+  // Nenhum nome de espécie é tecleado COM a cidade: a procura por cidade é rasa e o que ela
+  // pede — «hoje» — já está na cabeça, a 100 %. As espécies continuam certas pelos boletins
+  // (Rede Portuguesa de Aerobiologia, SPAIC) e é por isso que ficam, apesar do 0/24; aqui
+  // mede-se a procura, não a verdade do ar.
+  //
+  // Uma nota sobre a sonda, porque a primeira leitura deu um falso achado: no mesmo prefixo,
+  // «ar» parecia dar 6/24, o que seria «pólen no ar <cidade>». Não é medição — «ar» é
+  // subcadeia de «lugar», «alergia» e «partículas». Uma sonda de duas letras não mede nada.
+  //
+  // Sobrevivência com o verdadeiro clampTitle sobre os 193 nomes (orçamento 49):
+  //
+  //     hoje 100 %   gramíneas 99 %   oliveira 78 %   risco 13 %   cauda toda perdida 0
+  //
+  // «risco» PARECE desperdício a 13 % e não é: tirá-lo faz a `oliveira` DESCER de 78 % para
+  // 73 %. Com três elos o defletor corta na vírgula e entrega «gramíneas, oliveira»; com dois
+  // tem de entregar «gramíneas e oliveira», que é mais largo. O elo fraco é o ponto de corte
+  // que carrega o elo do meio. Trocá-lo por «níveis» mede pior ainda — níveis 3 %.
   pollen: "Pólen {emCity} hoje — gramíneas, oliveira e risco",
 };
 
