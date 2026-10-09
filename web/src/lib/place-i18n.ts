@@ -18,6 +18,9 @@ import { GREEK_EXONYMS } from "./place-greek-exonyms";
 import { RUSSIAN_EXONYMS } from "./place-russian-exonyms";
 import { CH_CITY_NAMES } from "./place-ch-city-names";
 import { EU_REGION_EXONYMS } from "./place-region-exonyms";
+// Das Sprachgebiet einer Kampagne — `ru` fuehrt dort RU/BY/KZ/KG, `el` GR/CY, `ar` die 24
+// arabischen Laender. Nur ein TYP-Import geht in die andere Richtung, also kein Zyklus.
+import { langMatchesCountry } from "./seo/lang-country";
 import { pinnedRegionName } from "./region-names";
 
 // The server serializes the route language's region-name table into the page
@@ -685,6 +688,44 @@ function registerSpellings(entry: Names): void {
   }
 }
 
+// ── EIN `en`, DAS NUR DER SCHLUESSEL IST, IST KEIN NAME ────────────────────────────────────────
+//
+// Die drei FUELLENDEN Einsprachen-Tabellen (MENA, GREEK, RUSSIAN) legen fuer einen Ort, den die
+// Welttabellen nicht kennen, eine NEUE Zeile an — und deren `en` ist nicht ein englischer
+// Ortsname, sondern die lateinische Umschrift, mit der die Kampagne ihre Zeile adressiert:
+// `{ en: "Mar’ino", ru: "Марьино" }`, `{ en: "Al Ḩudaydah", ar: "…" }`. Fuer `ru` bzw. `ar` ist
+// das richtig; fuer die anderen 32 Sprachen hat die Zeile NICHTS, und `localizedCity` fiel dann
+// auf `entry.en` zurueck — also auf den Schluessel. Gemessen 10.10.2026: RUSSIAN 90 Zeilen,
+// MENA 629, GREEK 0 (die griechische Kampagne hat ihre Zeilen per `EXONYM_CC` auf GR/CY
+// festgenagelt und ist dadurch nie hineingelaufen).
+//
+// UND DIESES `en` IST TROTZDEM EINE ANTWORT — ein Umweg, den diese Sitzung erst gebaut und dann
+// zurueckgenommen hat, weil die Vollprobe ihn widerlegte. Der naheliegende Schluss war, das `en`
+// einer Kampagnenzeile gar nicht mehr auszugeben („ein Schluessel ist keine Uebersetzung").
+// Dagegen stand `place-greek-exonyms.test.ts > macht den griechischen Namen rueckwaerts
+// auffindbar`:
+//
+//     localizedCity("Πάτρα", "en", "GR")  ->  "Pátra"
+//
+// Das ist kein Leck, sondern eine ZUSAGE: `registerSpellings` traegt jede Schreibung als EINGANG
+// ein, damit die Suche eine Stadt unter ihrem einheimischen Namen findet und die lateinische Form
+// zurueckbekommt. Fuer einen griechischen oder russischen Ort IST die Umschrift die englische
+// Antwort. Die Unterdrueckung nahm genau das weg — ein Fix, der zehn Anker richtet und vier
+// bricht.
+//
+// Was WIRKLICH falsch war, ist also nicht der Rueckfall, sondern allein der unscharfe Treffer,
+// der ihn aus einem anderen Land heraus erreichbar machte. Darum bleibt `entry.en` unveraendert
+// in der Antwort, und die einzige Schranke sitzt auf der Faltung (siehe
+// `faltungVerlaesstDasSprachgebiet` unten). Diese Map traegt deshalb nur noch eines: die SPRACHE,
+// deren Kampagne diesen Schluessel gesetzt hat.
+const KEY_ONLY_EN = new Map<Names, string>();
+
+/** Zeile anlegen UND die Sprache der Kampagne vermerken, der ihr Schluessel gehoert. */
+function registerKeyOnly(entry: Names, kampagnenSprache: string): void {
+  KEY_ONLY_EN.set(entry, kampagnenSprache);
+  registerSpellings(entry);
+}
+
 for (const [en, n] of Object.entries(CJK_EXONYMS)) {
   const entry = CITY_LOOKUP.get(en.toLowerCase());
   if (entry) {
@@ -706,7 +747,8 @@ for (const [en, n] of Object.entries(MENA_EXONYMS)) {
     if (n.fa && !entry.fa) entry.fa = n.fa;
     registerSpellings(entry);
   } else {
-    registerSpellings(n.fa ? { en, ar: n.ar, fa: n.fa } : { en, ar: n.ar });
+    // `en` ist hier die Umschrift, mit der diese Tabelle adressiert wird, kein englischer Name.
+    registerKeyOnly(n.fa ? { en, ar: n.ar, fa: n.fa } : { en, ar: n.ar }, "ar");
   }
 }
 
@@ -745,7 +787,7 @@ for (const [en, n] of Object.entries(GREEK_EXONYMS)) {
     if (!entry.el) entry.el = n.el;
     registerSpellings(entry);
   } else {
-    registerSpellings({ en, el: n.el });
+    registerKeyOnly({ en, el: n.el }, "el");
   }
 }
 
@@ -775,7 +817,7 @@ for (const [en, n] of Object.entries(RUSSIAN_EXONYMS)) {
     if (!entry.ru) entry.ru = n.ru;
     registerSpellings(entry);
   } else {
-    registerSpellings({ en, ru: n.ru });
+    registerKeyOnly({ en, ru: n.ru }, "ru");
   }
 }
 
@@ -1177,9 +1219,76 @@ export function localizedCity(name: string | undefined, locale: string, cc?: str
   const key = normKey(raw);
   if (key.length >= 4 && /[a-zß-ɏ]/.test(key)) {
     const norm = CITY_NORM.get(key);
-    if (norm && appliesIn(norm, cc)) return norm[locale] ?? norm.en ?? raw;
+    if (norm && appliesIn(norm, cc) && !faltungVerlaesstDasSprachgebiet(norm, cc)) {
+      return norm[locale] ?? norm.en ?? raw;
+    }
   }
   return raw;
+}
+
+// ── DIE FALTUNG DARF DAS SPRACHGEBIET DER KAMPAGNE NICHT VERLASSEN ────────────────────────────
+//
+// DER AUSGELIEFERTE FEHLER (gemeldet und am 10.10.2026 nachgemessen). Die italienische Gemeinde
+// Marino im Lazio hiess auf JEDER Sprachfassung 「Mar’ino」 — und auf Russisch 「Марьино」, also
+// der Moskauer Stadtteil, 2.400 km entfernt. Ursache: `normKey` wirft den geschweiften Apostroph
+// weg, damit zwei Umschriften DESSELBEN Namens zueinander finden ("Alatyr" → "Alatyr’"). Genau
+// dieselbe Faltung macht aber aus zwei VERSCHIEDENEN Namen einen: "Marino" und "Mar’ino" falten
+// beide auf `marino`. `localizedCity` speist H1, Brotkrume, JSON-LD und Titel, der Schaden war
+// also nicht auf Absaetze begrenzt — die italienische Schicht rendert diesen einen Ort in 23
+// Ansichten.
+//
+// WARUM DIE LOESUNG NICHT IST, DIE TABELLE FESTZUNAGELN. Der Kopf von `place-russian-exonyms`
+// begruendet ausdruecklich, warum dort KEIN `EXONYM_CC`-Eintrag steht: `ru` ist auch in BY, KZ
+// und KG Amtssprache, und die kyrillische Form ist keine Uebersetzung, sondern dieselbe
+// Schreibung — fuer einen gleichnamigen Ort anderswo also richtig. Gemessen tragen 11 der Namen
+// ausserhalb der russophonen Laender noch einen zweiten Ort (Armavir AM, Dimitrovgrad BG,
+// Pushkino AZ, Derbent TR, Tula IT/MX, Ivanovo BG/HR), und Армавир, Димитровград, Пушкино,
+// Дербент sind dort genau das, was eine russische Seite setzen wuerde. Ein Pin naehme ihnen das.
+//
+// DIE SCHRANKE GEHOERT DESHALB AUF DIE FALTUNG UND NUR AUF SIE, und das kostet nachgemessen
+// NICHTS: alle elf dieser Namen haben einen reinen ASCII-Schluessel ohne Apostroph und ohne
+// Trema, nehmen den Faltungsweg also nie — sie treffen EXAKT und bleiben unberuehrt. Was hier
+// faellt, ist allein der unscharfe Treffer, und ein unscharfer Treffer ist schon eine Vermutung;
+// eine Vermutung darf nicht das Land wechseln. Dasselbe Muster wie beim unscharfen Treffer, der
+// den kleinen Ort verschluckt — `turi` lieferte Turin, `mirano` Mailand.
+//
+// Gilt nur fuer die drei fuellenden Einsprachen-Tabellen: eine Weltzeile traegt einen echten
+// englischen Namen und gehoert keiner Kampagne, also auch keinem Sprachgebiet.
+// ── UND DAS SPRACHGEBIET IST DIE VEREINIGUNG UEBER DIE SPRACHEN DES EINTRAGS ──────────────────
+//
+// Die erste Fassung fragte die SPRACHE DER KAMPAGNE, unter der die Zeile registriert wurde — fuer
+// MENA also `ar`. Das haette 192 iranische Orte ihren Namen gekostet, auf `/fa` UND auf `/ar`:
+//
+//     countriesOfLang("ar")  =  DZ,BH,TD,KM,DJ,EG,ER,IQ,JO,KW,LB,LY,MR,MA,OM,PS,QA,SA,SO,SD,SY,TN,AE,YE
+//     countriesOfLang("fa")  =  IR,AF            <- Iran steht NUR hier
+//
+// `MENA_EXONYMS` traegt zwei Sprachen je Eintrag (`{ ar, fa }`) und kein eigenes Laenderfeld. Von
+// den 652 faltbaren Schluesseln tragen 194 ein `fa`, und fuer sie IST die Faltung der lebende
+// Weg: die Tabelle schreibt `Ardabīl` mit Makron, der Ortsspeicher `Ardabil`. Gemessen mit der
+// Kampagnensprache als Schranke: 192 Orte fielen auf die nackte Umschrift zurueck — Ardabil,
+// Hamadan (528k), Arak (503k), Gorgan (244k) —, und auf der ausgelieferten Fassung v1.39.60
+// druckt /fa/weather/iran/ardabil heute 「آب‌وهوای اردبیل، ایران」. Das waere also kein Fix
+// gewesen, sondern ein Tausch: ein falscher Ort weg, 192 richtige Namen hin.
+//
+// Die Laender eines Eintrags sind deshalb die VEREINIGUNG ueber die Sprachen, die er ANBIETET,
+// nicht die der Kampagne, die ihn eingetragen hat. `{ ar, fa }` deckt die 24 arabischen Laender
+// und IR/AF; `{ ru }` deckt RU/BY/KZ/KG; `{ el }` deckt GR/CY. Damit trennt die Regel genau die
+// Faelle, die getrennt werden sollen:
+//
+//     Mar’ino  -> Marino / IT    {ru}      IT nicht drin   BLOCKT    richtig
+//     Salé     -> Sale / GB      {ar}      GB nicht drin   BLOCKT    richtig
+//     Béja     -> Beja / PT      {ar}      PT nicht drin   BLOCKT    richtig
+//     Ardabīl  -> Ardabil / IR   {ar,fa}   IR DRIN         ERLAUBT   richtig
+//
+// `en` zaehlt dabei NICHT mit: es ist der Schluessel der Zeile und keine angebotene Sprache —
+// mitgezaehlt wuerde es GB/US/AU/… oeffnen und die Schranke fuer den halben Globus aufheben.
+function faltungVerlaesstDasSprachgebiet(entry: Names, cc: string | undefined): boolean {
+  if (!KEY_ONLY_EN.has(entry) || !cc) return false;
+  for (const lang of Object.keys(entry)) {
+    if (lang === "en" || lang === "db") continue;
+    if (langMatchesCountry(lang, cc)) return false;
+  }
+  return true;
 }
 
 /* --------------------------------- regions ------------------------------- */
