@@ -29,6 +29,8 @@ import {
 import { SV_CITY_SLUGS, SV_CITY_FACTS } from "./sv-city-facts";
 import { titleWidth, TITLE_BODY_BUDGET } from "./title-clamp";
 import { countriesOfLang } from "./lang-country";
+import { composeMetaDesc } from "./meta-description";
+import { seoDict } from "./i18n-seo";
 
 /** Der Ortsname, wie ihn die Route hereingibt. Für den Wächter reicht der Slug als Name, denn
  *  geprüft werden Form und Tor, nicht die Schreibung — ausser dort, wo ein echter Name mit
@@ -207,18 +209,46 @@ describe("sv-city-copy: die gemessenen Wörter", () => {
     flood: "översvämning",
     river: "vattenstånd",
   };
-  it("lässt jede Ansicht ihr gemessenes Produktwort sprechen", () => {
+  // IN JEDER DER DREI VORLAGEN, nicht nur irgendwo in der Ansicht — und das ist der
+  // Unterschied, der gemessen werden musste. Die erste Fassung dieser Pruefung verlangte das
+  // Wort nur EINMAL je Ansicht und war gruen; gerendert trug es dann bei `pollen` nur 19 von
+  // 75 Orten, bei `flood` 20, bei `solar` 22. Zwei Drittel der Orte sahen das einzige Wort
+  // nie, das ihre Ansicht im schwedischen Markt ueberhaupt benennt. Eine Ansicht hatte es
+  // schon von Anfang an in allen dreien (`fire`, 75/75) — das war der Beleg, dass es geht.
+  it("lässt JEDE Vorlage jeder Ansicht ihr gemessenes Produktwort sprechen", () => {
     const fehlt: string[] = [];
     for (const [view, wort] of Object.entries(PRODUKTWORT)) {
-      const text = SV_CITY_TEMPLATES[view as (typeof SV_CITY_VIEWS)[number]].join(" ").toLowerCase();
-      if (!text.includes(wort!.toLowerCase())) fehlt.push(`${view}: ${wort}`);
+      SV_CITY_TEMPLATES[view as (typeof SV_CITY_VIEWS)[number]].forEach((tpl, i) => {
+        if (!tpl.toLowerCase().includes(wort!.toLowerCase())) fehlt.push(`${view}[${i}]: ${wort}`);
+      });
     }
     expect(fehlt).toEqual([]);
   });
 
-  // DIE POLLENARTEN SIND EINE SACHKORREKTUR, kein Stilwunsch: die geteilte schwedische
-  // Beschreibung listet „oliv" und „ambrosia", und in Schweden blüht keine Olive.
-  it("nennt im Pollenabsatz björk und gräs und keine Olive", () => {
+  // Und dasselbe am GERENDERTEN Absatz, denn die Vorlagenpruefung oben kann die Rotation nicht
+  // sehen: faellt eine Vorlage durch `repeatsOpener`, springt sie weiter, und erst hier zeigt
+  // sich, was ein Leser tatsaechlich bekommt.
+  it("traegt das Produktwort in jedem gerenderten Absatz, über alle Orte", () => {
+    const fehlt: string[] = [];
+    for (const [view, wort] of Object.entries(PRODUKTWORT)) {
+      for (const slug of SV_CITY_SLUGS) {
+        const p = svCityCopy(view as (typeof SV_CITY_VIEWS)[number], "sv", place(slug));
+        if (p && !p.toLowerCase().includes(wort!.toLowerCase())) fehlt.push(`${slug}/${view}`);
+      }
+    }
+    expect(fehlt).toEqual([]);
+  });
+
+  // DIE POLLENARTEN SIND EINE GEWICHTUNG, keine Sachkorrektur — und dieser Kommentar sagte
+  // zuerst das Gegenteil. Die geteilte Beschreibung nennt „oliv" und „ambrosia", und sie hat
+  // recht damit: es sind zwei der sechs CAMS-Reihen, die die Seite als Kacheln zeigt
+  // (Pollen.tsx, `TYPES`). Sie beschreibt die DATEN, nicht die schwedische Flora.
+  //
+  // Der Absatz nennt sie trotzdem nicht, und das ist der Punkt dieser Pruefung: eine Kachel
+  // aufzuzaehlen hilft keinem Allergiker, waehrend der schwedische Jahreslauf — hassel und al,
+  // dann björk als die grosse Welle, dann gräs und gråbo — genau das ist, was die Kacheln
+  // nicht sagen koennen. Die Pruefung haelt also eine redaktionelle Entscheidung fest.
+  it("erzaehlt im Pollenabsatz den Jahreslauf statt die Datenreihen", () => {
     const text = SV_CITY_TEMPLATES.pollen.join(" ").toLowerCase();
     expect(text).toContain("björk");
     expect(text).toContain("gräs");
@@ -416,6 +446,97 @@ describe("sv-city-copy: der gerenderte Absatz", () => {
     }
     const mittel = sum / n;
     expect(mittel).toBeLessThan(0.16);
+  });
+});
+
+// ── DAS PORTRÄT DER HAUPTSEITE WIRD AM META-SCHNITT GEPRÜFT, NICHT AM ABSATZ ───────────────
+//
+// Das ist der Kern dieser Gruppe. `composeMetaDesc` kappt den Lead an einer Klauselgrenze
+// innerhalb eines weichen Budgets und haengt dann die geteilte Vorlage an — ein Absatz, der
+// sich vollstaendig gelesen tadellos liest, kann in der SERP als Apposition hinter dem
+// Ortsnamen enden. Genau das ist in der Portraet-Durchsicht dreimal passiert, und keiner der
+// Waechter ueber den ABSATZ hat es gesehen. Also wird hier das geprueft, was der Leser sieht.
+describe("sv-city-copy: der Meta-Schnitt des Hauptseiten-Porträts", () => {
+  const PROBEN = [
+    ["gothenburg", "Göteborg"],
+    ["molndal", "Mölndal"],
+    ["halmstad", "Halmstad"],
+    ["lulea", "Luleå"],
+    ["sodermalm", "Södermalm"],
+    ["upplands-vasby", "Upplands Väsby"],
+    ["ostersund", "Östersund"],
+    ["trollhattan", "Trollhättan"],
+  ] as const;
+
+  it("bricht nie an einer Praeposition, einem Komma oder einem blanken Verb ab", () => {
+    const schlimm: string[] = [];
+    for (const [slug, name] of PROBEN) {
+      const lead = svCityCopy("weather", "sv", { countryCode: "SE", name, slug })!;
+      const composed = composeMetaDesc(lead, seoDict("sv").metaDesc(name, "Sverige"));
+      const kept = composed.split(" — ")[0];
+      if (/(,|\bligger|\boch|\bmed|\bvid|\bpå|\bdär|\bmellan|\bfrån|\bi)\s*$/.test(kept)) {
+        schlimm.push(`${slug}: …${kept.slice(-45)}`);
+      }
+      // Und ein Lead, der nur aus dem Ortsnamen und einem Hilfsverb besteht, ist kein Lead.
+      if (kept.length < 40) schlimm.push(`${slug}: zu kurz (${kept.length}) „${kept}"`);
+    }
+    expect(schlimm).toEqual([]);
+  });
+
+  // DAS LÄN MUSS DEN SCHNITT UEBERLEBEN. Die zweite Vorlagenform trug es anfangs am ENDE, und
+  // damit fiel es bei 26 von 75 Orten weg — der Absatz hatte es, die SERP nicht. Gemessen,
+  // umgebaut, und hier festgehalten: es steht jetzt ohne Komma direkt hinter dem Ortsnamen,
+  // denn ein Komma dort waere selbst eine Klauselgrenze, an der geschnitten werden kann.
+  it("traegt das Län noch nach dem Schnitt", () => {
+    const ohne: string[] = [];
+    for (const [slug, name] of PROBEN) {
+      const lead = svCityCopy("weather", "sv", { countryCode: "SE", name, slug })!;
+      const kept = composeMetaDesc(lead, seoDict("sv").metaDesc(name, "Sverige")).split(" — ")[0];
+      if (!/ län\b/.test(kept)) ohne.push(`${slug}: ${kept}`);
+    }
+    expect(ohne).toEqual([]);
+  });
+
+  // GEGENPROBE, und sie ist hier besonders noetig: die beiden Pruefungen oben lesen das, was
+  // `composeMetaDesc` zurueckgibt, und wenn diese Funktion sich anders verhielte als
+  // angenommen — etwa gar nicht schnitte —, waeren beide gruen, ohne irgendetwas zu pruefen.
+  // Also wird an einem Lead gemessen, der absichtlich die alte, verworfene Bauart hat: Län am
+  // ENDE und eine lange Vorderklausel. Er MUSS durchfallen.
+  // Der Lead wird aus den ECHTEN Fakten in der VERWORFENEN Bauart zusammengesetzt, nicht aus
+  // einem erfundenen Satz. Ein erfundener war der erste Versuch, und er ging gruen durch: eine
+  // andere Satzlaenge ergibt eine andere Menge Klauselgrenzen und damit einen anderen Schnitt,
+  // also bewies er nichts ueber die Bauart, die wirklich verworfen wurde.
+  it("wuerde einen Lead mit dem Län am Ende fangen", () => {
+    const schlimm: string[] = [];
+    let geprueft = 0;
+    for (const [slug, name] of PROBEN) {
+      const f = SV_CITY_FACTS[slug];
+      const alteBauart = `Vädret i ${name} formas av ett läge ${f.setting}, i ${f.lan}. ${f.signature[0].toUpperCase()}${f.signature.slice(1)}. ${f.second[0].toUpperCase()}${f.second.slice(1)}.`;
+      const kept = composeMetaDesc(alteBauart, seoDict("sv").metaDesc(name, "Sverige")).split(" — ")[0];
+      geprueft++;
+      if (/ län\b/.test(kept)) schlimm.push(`${slug} behaelt das Län trotzdem`);
+    }
+    // Nicht JEDER Ort muss es verlieren — bei kurzen Ortsangaben ueberlebt es auch so. Aber die
+    // Mehrheit muss, sonst misst diese Pruefung nichts.
+    expect(geprueft).toBeGreaterThan(4);
+    expect(schlimm.length).toBeLessThan(geprueft / 2);
+  });
+
+  // Das Porträt darf keine TEILMENGE einer Nebenansicht sein, sonst tragen zwei Seiten
+  // desselben Ortes denselben Text. Es traegt `signature` UND `second`, jede Ansicht nur eine
+  // von beiden — also kann keine Ansicht es ganz enthalten und es keine Ansicht.
+  it("ist keine Teilmenge einer Nebenansicht", () => {
+    const schlimm: string[] = [];
+    for (const slug of SV_CITY_SLUGS) {
+      const portraet = svCityCopy("weather", "sv", place(slug));
+      if (!portraet) continue;
+      for (const view of SV_CITY_VIEWS) {
+        if (view === "weather") continue;
+        const p = svCityCopy(view, "sv", place(slug));
+        if (p && (p.includes(portraet) || portraet.includes(p))) schlimm.push(`${slug}/${view}`);
+      }
+    }
+    expect(schlimm).toEqual([]);
   });
 });
 

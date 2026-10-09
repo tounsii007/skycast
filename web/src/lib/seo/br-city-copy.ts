@@ -443,10 +443,74 @@ const VISTA_TITULOS: Record<BrViewTituloVista, string> = {
   // estaduais publicam —, «PM2.5» escreve o decimal com ponto onde o português do Brasil
   // escreve vírgula, e «pólen» põe esta página a competir com a página de pólen do próprio
   // sítio, que tem título próprio.
-  air: "Qualidade do ar {emCity} — poluição e partículas",
+  //
+  // ── «HOJE» E «AGORA» SÃO A PROCURA BRASILEIRA ─────────────────────────────────────────
+  //
+  // Medido a 09.10.2026 na autocompletação, no prefixo «qualidade do ar <cidade> » e sobre as
+  // 24 maiores cidades do país — no ESPAÇO DE PREFIXO desta página, não numa lista solta — e
+  // conferido numa segunda passagem de 12 cidades, que deu o mesmo (hoje 10/12, agora 7/12):
+  //
+  //     hoje 16/24    agora 8/24    indice 4/24    mapa 2/24    tempo real 2/24
+  //     cetesb 2/24   IQAr 0/24     poluição 0/24   partículas 0/24
+  //
+  // O «IQAr» foi uma hipótese e a medição derrubou-a: o acrónimo aparece no prefixo SOLTO
+  // («índice de qualidade do ar (iqar)») e em ZERO das 24 cidades. Não é o que o brasileiro
+  // teclea com o nome da sua cidade, e por isso não entra — ao contrário do IQA magrebino, que
+  // a medição de lá confirmou. As duas palavras que este título LEVAVA estão ambas a 0/24.
+  //
+  // E «indice» conta-se sem acento: com acento dá 1/24, sem acento 4/24. A forma que se
+  // TECLEA não é a forma do dicionário, e uma sonda só responde à pergunta que se lhe faz.
+  //
+  // ── «HOJE» FICA NA CAUDA, AO CONTRÁRIO DO LADO PORTUGUÊS, E A RAZÃO É A TABELA ─────────
+  //
+  // Os nomes brasileiros são longos. Pôr «hoje» na cabeça mede, sobre os 1.632 nomes:
+  //
+  //     na cabeça   hoje 100 %, mas 8 cidades acima do orçamento
+  //     na cauda    hoje  98 %, e só 1 acima — a mesma de antes desta mudança
+  //
+  // «Acima do orçamento» aqui não é um título largo: é `brViewTitle` a devolver undefined (ver
+  // o fim desta função), logo essas cidades caem no gabarito COMUM, que é precisamente o «AQI,
+  // PM2.5 e pólen» que esta camada existe para corrigir. Dois pontos de «hoje» valem menos do
+  // que sete cidades devolvidas ao defeito.
+  //
+  // Medido com o verdadeiro clampTitle sobre os 1.632 nomes (orçamento 49), antes → depois:
+  //
+  //     hoje          0 % →  98 %
+  //     agora         —   →  86 %
+  //     poluição     92 % →   8 %
+  //     partículas   16 % →   0 %
+  //     cauda toda perdida   124 cidades → 26
+  //
+  // `poluição` fica no fim a 8 % pela mesma razão que `partículas` do lado português: é o
+  // terceiro elo, ou seja um PONTO DE CORTE a mais, e sem ele o `agora` desce de 86 % para
+  // 84 %. Um corte que não mexe nenhum número não é melhoria — e este mexe para o lado errado.
+  air: "Qualidade do ar {emCity} — hoje, agora e poluição",
   // E o de pólen nomeava bétula e ambrósia, que são espécies do hemisfério norte. No Brasil
   // quem tem rinite reage sobretudo às gramíneas e à poeira que a estiagem levanta.
-  pollen: "Pólen {emCity} hoje — gramíneas e risco alérgico",
+  //
+  // ── A PROCURA BRASILEIRA DE PÓLEN POR CIDADE É QUASE NULA, E ISSO TAMBÉM SE ESCREVE ────
+  //
+  // Medido a 09.10.2026 no prefixo «pólen <cidade> » sobre as 24 maiores cidades:
+  //
+  //     hoje 2/24    nivel 2/24    gramíneas 0/24    risco 0/24    alérgico 0/24
+  //
+  // LIDO em vez de contado, o prefixo devolve sobretudo NEGÓCIOS chamados «Pólen» — padaria em
+  // Porto Alegre, escola no Rio, papel em Curitiba, pilates em São Paulo. De dez cidades
+  // sondadas uma a uma, só São Paulo e Curitiba devolvem a leitura meteorológica. Não há aqui
+  // um mercado para optimizar; há uma cauda para não desperdiçar.
+  //
+  // «risco alérgico» sai e «nível» entra, e quem decide é o defletor e não o dicionário: o
+  // «risco alérgico» ocupa quinze unidades no segundo elo e saía em 16 % das páginas, com 0/24
+  // de procura. Medido com o verdadeiro clampTitle sobre os 1.632 nomes (orçamento 49):
+  //
+  //     gramíneas    98 % → 98 %     (intacta: continua a ser o primeiro elo)
+  //     2.º elo      16 % → 86 %     («risco alérgico» → «nível»)
+  //     alergia       —   → 16 %
+  //
+  // `alergia` fecha a lista, e sem ela o `nível` desce de 86 % para 84 % — o mesmo motivo dos
+  // outros três títulos desta dupla de camadas. As espécies do hemisfério norte continuam de
+  // fora, que é o defeito com que esta entrada começou.
+  pollen: "Pólen {emCity} hoje — gramíneas, nível e alergia",
 };
 
 // E A SIGLA FICA DE FORA DESTES DOIS, ao contrário do título principal. Medido em 07.10.2026

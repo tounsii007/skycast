@@ -436,6 +436,71 @@ describe("br-city-copy: die Titel der Nebenansichten", () => {
     }
   });
 
+  // ── DIE GEMESSENE UEBERLEBENSQUOTE ──────────────────────────────────────────────────────
+  //
+  // Gleiche Begruendung wie auf der portugiesischen Seite: die Vorlage ist eine Liste, der
+  // Deckel schneidet sie von RECHTS, und welches Wort ausgeliefert wird, haengt an der
+  // Position und an der Breite des Ortsnamens. Eine Zusicherung auf die Zeichenkette ist
+  // gruen, solange das Wort in der VORLAGE steht — auch wenn es auf keiner der 1.632 Seiten
+  // mehr herauskommt. Dieser Waechter prueft darum die MENGE.
+  //
+  // Hier zaehlt zusaetzlich das ABDANKEN: `brViewTitle` gibt undefined zurueck, wenn der Kopf
+  // allein ueber dem Budget liegt, und diese Staedte fallen in die gemeinsame Vorlage mit
+  // „AQI, PM2.5 e pólen" — genau den Defekt, den diese Schicht behebt. Die Quote rechnet
+  // deshalb gegen ALLE Schluessel, nicht gegen die mit Titel: eine Vorlage, die zehn Staedte
+  // abdanken laesst, soll dafuer in der Zahl bezahlen und nicht daran gesunden.
+  //
+  // Boeden = Messung vom 09.10.2026. Wird das rot, ist es entweder eine Umformulierung (die
+  // Vorlage zurueckordnen) oder Tabellenwachstum mit breiten Namen (NEU MESSEN und die neue
+  // Zahl mit Datum hinschreiben). Einen Boden anzuheben ist von Abschwaechen nicht zu
+  // unterscheiden.
+  const quote = (vista: "air" | "pollen", palavra: string) => {
+    let n = 0;
+    for (const chave of CHAVES) {
+      const t = brViewTitle(vista, chave.slice(3), "pt", lugarDe(chave));
+      if (t && t.toLowerCase().includes(palavra.toLowerCase())) n++;
+    }
+    return Math.round((n / CHAVES.length) * 100);
+  };
+
+  it("liefert «hoje» und «agora» auf der Luftseite, und zwar GEMESSEN", () => {
+    // «hoje» 16/24 und «agora» 8/24 in der Autovervollstaendigung, gegen 0/24 fuer «poluição»
+    // und «partículas» — die beiden Woerter, die dieser Titel vorher TRUG. «hoje» steht im
+    // ersten Schwanzglied und nicht im Kopf, weil der Kopf acht Staedte abdanken liesse.
+    expect(quote("air", "hoje")).toBeGreaterThanOrEqual(98);
+    expect(quote("air", "agora")).toBeGreaterThanOrEqual(86);
+    expect(quote("air", "poluição")).toBeGreaterThanOrEqual(8);
+  });
+
+  it("liefert «gramíneas» und das zweite Glied, wo vorher nichts durchkam", () => {
+    // «gramíneas» bleibt unberuehrt an der Spitze; das zweite Glied geht von 16 % («risco
+    // alérgico», 0/24 Nachfrage, fuenfzehn Einheiten breit) auf 86 % («nível», 2/24).
+    expect(quote("pollen", "gramíneas")).toBeGreaterThanOrEqual(98);
+    expect(quote("pollen", "nível")).toBeGreaterThanOrEqual(86);
+  });
+
+  it("haelt die Reihenfolge, die die Messung gesetzt hat", () => {
+    // Monoton fallend ueber die Glieder — eine Eigenschaft des Deckels, nicht der Tabelle,
+    // also auch nach Tabellenwachstum wahr. Faellt sie, ist ein Wort nach LINKS gewandert.
+    expect(quote("air", "hoje")).toBeGreaterThanOrEqual(quote("air", "agora"));
+    expect(quote("air", "agora")).toBeGreaterThanOrEqual(quote("air", "poluição"));
+    expect(quote("pollen", "gramíneas")).toBeGreaterThanOrEqual(quote("pollen", "nível"));
+    expect(quote("pollen", "nível")).toBeGreaterThanOrEqual(quote("pollen", "alergia"));
+    // Das staerkste gemessene Wort steht links vom ersten Komma des Schwanzes.
+    expect(BR_VISTA_TITULOS.air.split("—")[1].split(",")[0]).toContain("hoje");
+    expect(BR_VISTA_TITULOS.pollen.split("—")[0]).toContain("hoje");
+  });
+
+  it("danken nur die Staedte ab, die schon vorher abdankten", () => {
+    // Die neue Luftvorlage ist um ein Glied laenger und darf trotzdem nicht MEHR Staedte in
+    // die gemeinsame Vorlage zurueckfallen lassen. Gemessen 09.10.2026: genau eine, dieselbe
+    // wie vor der Aenderung — der Kopf ist unveraendert, und nur er entscheidet das.
+    for (const vista of ["air", "pollen"] as const) {
+      const sem = CHAVES.filter((c) => brViewTitle(vista, c.slice(3), "pt", lugarDe(c)) === undefined);
+      expect(sem.length, `${vista}: ${sem.join(", ")}`).toBeLessThanOrEqual(1);
+    }
+  });
+
   it("bleibt IMMER unter dem Deckel, weil hier niemand sonst deckelt", () => {
     for (const vista of Object.keys(BR_VISTA_TITULOS) as Array<"air" | "pollen">) {
       for (const chave of CHAVES) {

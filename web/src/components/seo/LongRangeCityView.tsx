@@ -36,6 +36,7 @@ import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { maghrebCityCopy } from "@/lib/seo/maghreb-city-copy";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
 import { fiCityCopy } from "@/lib/seo/fi-city-copy";
+import { plCityCopy } from "@/lib/seo/pl-city-copy";
 import { jaCityCopy } from "@/lib/seo/ja-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { brCityCopy } from "@/lib/seo/br-city-copy";
@@ -43,6 +44,7 @@ import { lusoCityCopy } from "@/lib/seo/lusofonia-city-copy";
 import { itCityCopy } from "@/lib/seo/it-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { elCityCopy } from "@/lib/seo/el-city-copy";
+import { trCityCopy } from "@/lib/seo/tr-city-copy";
 import { ruCityCopy } from "@/lib/seo/ru-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
 import { gbCityCopy } from "@/lib/seo/gb-city-copy";
@@ -256,6 +258,10 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
   // van deze pagina (lib/seo/nl-city-copy). Overal elders undefined, en de aanroeper laat
   // haar dan weg — in het slechtste geval ontbreekt er dus een alinea.
   const nlContext = nlCityCopy("longrange", lang, city);
+  // Polski akapit, wyłącznie dla polskich miejscowości na polskiej wersji tej strony
+  // (lib/seo/pl-city-copy). Wszędzie indziej undefined, a wywołujący wtedy go pomija — w
+  // najgorszym razie brakuje więc akapitu, nigdy nie pojawia się akapit błędny.
+  const plContext = plCityCopy("longrange", lang, city);
   // Finnischer Absatz, nur fuer finnische Orte auf der finnischen Fassung dieser Seite
   // (lib/seo/fi-city-copy). Die gemeinsame finnische Reihe sagt „16 päivän ennuste" — ein
   // Horizontwort, das in NULL von 199 gemessenen Autovervollstaendigungslisten vorkommt;
@@ -283,6 +289,10 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
   // bär och som våra sidor inte nämnde någonstans i löpande text. undefined överallt annars,
   // Finland och Åland inräknade.
   const svContext = svCityCopy("longrange", lang, city);
+  // Ve Turk yerlerinin Turkce sayfasi. Bu gorunumler bugune kadar enlemden turetilmis
+  // ORTAK bir paragrafi tasiyordu — iki sayisi degismis ayni cumle. undefined her baska
+  // dil ve ulkede atlanir. Bkz. lib/seo/tr-city-copy.
+  const trContext = trCityCopy("longrange", lang, city);
   return (
     <AdsAllowedProvider value={secondaryIndexable}>
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-4 pb-6">
@@ -309,6 +319,7 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
         {lusoContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{lusoContext}</p>}
         {itContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{itContext}</p>}
         {nlContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{nlContext}</p>}
+        {plContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{plContext}</p>}
         {fiContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{fiContext}</p>}
         {daContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{daContext}</p>}
         {esContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{esContext}</p>}
@@ -321,6 +332,7 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
         {capContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{capContext}</p>}
         {naContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{naContext}</p>}
         {auContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{auContext}</p>}
+        {trContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{trContext}</p>}
       </ViewTitle>
 
       <section className="rounded-3xl glass p-5" aria-labelledby="long-range-city-view-day-by-day">

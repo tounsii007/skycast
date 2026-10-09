@@ -447,6 +447,115 @@ export function ruCityTitle(
  *  stillschweigend verschiebt. */
 export const RU_TITEL_STUFEN = TITEL_STUFEN;
 
+/**
+ * ── DIE TITEL DER NEBENANSICHTEN ───────────────────────────────────────────────────────────────
+ *
+ * Überschrieben werden GENAU DREI, und zwar die drei, deren russische Leitwörter gemessen sind.
+ * Für die übrigen neun indexierbaren Ansichten bleibt der gemeinsame Titel stehen: ohne Messung
+ * wäre eine Änderung dort nur eine andere Vermutung, und die Kampagne hat keinen Grund, eine
+ * Vermutung gegen eine andere zu tauschen.
+ *
+ *   nowcast   DER SCHLIMMSTE FALL DES GANZEN KORPUS — und er hat ZWEI Gestalten, weil die
+ *             Radarabdeckung ortsweise verschieden ist. Live geprüft am 09.10.2026:
+ *
+ *                 Санкт-Петербург   «Радар осадков — Санкт-Петербург: ближайшие 2 часа»
+ *                 Москва, Казань, Сочи   «Наукастинг дождя в городе {c}»
+ *
+ *             «наукастинг» steht auf Google Trends für Russland bei **0,0** — nicht niedrig,
+ *             null. «карта осадков» steht bei 28,2 und «радар осадков» bei 0,2. In der SERP für
+ *             «карта осадков казань» heißen die ersten beiden Treffer «Карта осадков в Казани,
+ *             Республика Татарстан, Россия» (Яндекс) und «Радар осадков и гроз в Казани»
+ *             (Gismeteo) — beide im Präpositiv, beide mit dem Wort, das der Markt tippt.
+ *
+ *             Deshalb zwei Vorlagen: mit Radar heißt der Titel «Карта осадков в {prep} — радар
+ *             на 2 часа», ohne Radar nennt er WEDER Karte NOCH Radar, weil dann keins von beidem
+ *             auf der Seite ist. Er beantwortet stattdessen die gemessene Frage: «когда
+ *             закончится дождь» / «дождь до скольки» steht in der Vervollständigung von 10 von
+ *             10 Städten. Ein «карта осадков» über einer Seite ohne Karte wäre genau das falsche
+ *             Etikett, das diese Kampagne an anderer Stelle schon zurückgenommen hat.
+ *   air       Der gemeinsame Titel «{c} — качество воздуха, AQI, PM2.5» hat das richtige
+ *             Leitwort, stellt den Ort aber in den NOMINATIV und führt mit «AQI» ein englisches
+ *             Akronym, wo die Vervollständigung «индекс качества воздуха» zeigt. PM2.5 bleibt:
+ *             das wird auch im Russischen lateinisch geschrieben und ist eine gemessene Anfrage.
+ *   climate   «Климат: {c} — среднемесячные значения, рекорды» — der Ort steht im Nominativ,
+ *             und die Suchform ist der GENITIV: `климат москвы`, `климат санкт-петербурга`,
+ *             `климат новосибирска`, `климат екатеринбурга`, `климат челябинска`, `климат омска`.
+ *             Der Zusatz, den sieben von zehn Städten in der Vervollständigung tragen, ist
+ *             «по месяцам». Die Vorlage braucht deshalb {gen}; fehlt er, greift sie nicht.
+ *
+ * JEDE Stufe wird durch `clampTitle` geführt, nicht nur die letzte. Das ist die Lehre, die
+ * `view-title-clamp.guard` erzwingt: die Routen der Nebenansichten klammern ihre Kette NICHT,
+ * nur der `ps()`-Zweig geht durch `maybeClampTitle` — elf Sprachschichten haben ihren Titel
+ * jahrelang ungeschnitten in die Metadata gereicht, und in jeder behauptete der Kommentar das
+ * Gegenteil.
+ */
+export type RuViewTitleView = "nowcast" | "nowcastNoRadar" | "air" | "climate";
+
+const ANSICHT_TITEL: Record<RuViewTitleView, readonly ((f: RuCityFacts) => string | undefined)[]> = {
+  // MIT Radar. Live geprueft: Sankt Petersburg hat eines, Moskau, Kasan und Sotschi nicht — die
+  // Abdeckung ist also ortsweise verschieden, und die Route gibt `hasRadar` durch.
+  nowcast: [
+    (f) => `Карта осадков в ${f.prep} — радар на 2 часа`,
+    (f) => `Карта осадков в ${f.prep} — радар`,
+    (f) => `Карта осадков в ${f.prep}`,
+  ],
+  // OHNE Radar — und hier steht KEINE Karte und kein Radar im Titel, weil beides dann nicht auf
+  // der Seite ist. Das Wort «карта» waere ein falsches Etikett, und genau diese Sorte Etikett
+  // hat die Kampagne an anderer Stelle schon zurueckgenommen. Was die Seite ohne Radar wirklich
+  // zeigt, ist der Minuten- bzw. Stundenverlauf — also die Antwort auf die Frage, die der Markt
+  // stellt: «когда закончится дождь», «дождь до скольки», «когда будет дождь» stehen in der
+  // Vervollstaendigung von 10 von 10 Staedten.
+  nowcastNoRadar: [
+    (f) => `Дождь в ${f.prep}: когда начнётся и закончится`,
+    (f) => `Дождь в ${f.prep}: когда закончится`,
+    (f) => `Дождь в ${f.prep} сегодня по часам`,
+    // Die zwei kürzesten Stufen sind nicht Zierde: «в Петропавловске-Камчатском» ist 25 Zeichen
+    // lang, und ohne sie bliebe genau dieser Ort beim gemeinsamen Titel mit «наукастинг» stehen.
+    // Gefunden hat das der eigene Wächter, der für JEDEN Ort einen Titel verlangt.
+    (f) => `Дождь в ${f.prep} по часам`,
+    (f) => `Дождь в ${f.prep} сегодня`,
+  ],
+  air: [
+    (f) => `Качество воздуха в ${f.prep}: индекс и PM2.5`,
+    (f) => `Качество воздуха в ${f.prep}: PM2.5`,
+    (f) => `Качество воздуха в ${f.prep}`,
+  ],
+  climate: [
+    (f) => (f.gen ? `Климат ${f.gen} по месяцам: нормы и рекорды` : undefined),
+    (f) => (f.gen ? `Климат ${f.gen} по месяцам` : undefined),
+  ],
+};
+
+/**
+ * Der russische Titel dieser Nebenansicht — oder `undefined`, worauf der Aufrufer die nächste
+ * Schicht bzw. die gemeinsame Vorlage nimmt.
+ *
+ * Die Signatur folgt den Schwesterschichten (`view`, `label`, `lang`, `place`), auch wenn `label`
+ * hier nicht gebraucht wird: der Name kommt aus der Faktentabelle, nicht von der Aufrufstelle.
+ * Gleiche Form heißt gleiche Verdrahtung, und das ist bei vierzehn Schichten in einer Kette mehr
+ * wert als ein gesparter Parameter.
+ */
+export function ruViewTitle(
+  view: RuViewTitleView,
+  _label: string,
+  lang: PageLang | string,
+  place: { countryCode?: string; slug?: string; shadowed?: boolean },
+): string | undefined {
+  const f = ruCityFacts(lang, place);
+  if (!f) return undefined;
+  const stufen = ANSICHT_TITEL[view];
+  if (!stufen) return undefined;
+  for (const stufe of stufen) {
+    const t = stufe(f);
+    if (t === undefined) continue;
+    if (titleWidth(t) <= TITLE_BODY_BUDGET) return clampTitle(t);
+  }
+  return undefined;
+}
+
+/** Für den Wächter. */
+export const RU_ANSICHT_TITEL = ANSICHT_TITEL;
+
 /** Dasselbe für den Fall, dass der Aufrufer schon geklemmt hat: `clampTitle` ist hier ein No-op,
  *  weil jede Stufe ins Budget passt — der Aufruf steht trotzdem, damit die wörtliche Aufrufkette
  *  der Route unverändert bleibt (sie ist in finished-title-length.test.ts festgenagelt). */

@@ -182,6 +182,40 @@ export function cityIndexRobots(
   // Die SITEMAP folgte dieser Regel bereits (v1.25.54-57 nahmen die Sitze aus den
   // Vertikal-Chunks). Nur das Seiten-Tor ging nicht mit: die Seiten blieben indexierbar, nur
   // unbeworben — auffindbar ueber die interne Verlinkung. Hier schliesst sich die Luecke.
+  //
+  // WAS DIESE AUSNAHME TRAEGT, an der neuesten Ortsschicht ausgezaehlt (09.10.2026, alle 260
+  // geschriebenen Alpenorte live gegen die Produktion abgerufen, Status + Canonical + Robots
+  // zusammen gelesen): 260 von 260 Hauptseiten antworten HTTP 200, selbstkanonisch, OHNE
+  // Robots-Meta. Ueber der 20.000er-Schranke liegen davon 61 — die Ausnahme hier ist also der
+  // einzige Grund, warum die anderen 199 eine Indexseite haben. Liechtenstein ist der Grenzfall,
+  // der es zeigt: alle elf Gemeinden sind indexierbar, die groesste (Schaan) hat 5.998
+  // Einwohner, die kleinste (Planken) 478 — ein Land, in dem KEIN Ort die Einwohnerschranke
+  // erreicht und trotzdem jede Gemeinde ihre Seite hat.
+  //
+  // WAS DER RANG NICHT KANN, am scheinbar gleichen Paar gemessen (09.10.2026, live):
+  //
+  //   /weather/switzerland/interlaken    5.067 Einwohner   Bezirkshauptort   indexierbar
+  //   /weather/switzerland/davos        10.898 Einwohner   kein Sitz         noindex, follow
+  //   /weather/switzerland/zermatt       6.629 Einwohner   kein Sitz         noindex, follow
+  //
+  // Drei Ferienorte derselben Groessenordnung; der kleinste ist drin, der doppelt so grosse
+  // draussen, und der Unterschied ist der Verwaltungsrang. Dass das NICHT die Nachfrage
+  // abbildet, ist in der Keyword-Messung des Alpenraums belegt: Davos hat so viel Nachfrage wie
+  // Chur, und Chur (35.373) ist indexierbar. Der Rang ist ein Stellvertreter, und an dieser
+  // Kante ist er willkuerlich. Die geschriebene Alpenschicht hat daraus die richtige
+  // Konsequenz gezogen und Davos, Zermatt, St. Moritz und Arosa gar nicht erst beschrieben.
+  //
+  // Dieselbe Messung nennt die Gegenseite, und sie ist klein: von 769 geschriebenen Orten in
+  // fuenf Marktschichten (Alpenraum, Maghreb, Nordafrika-EN) sind GENAU DREI Hauptseiten
+  // `noindex` — Marsa Alam (10.000), Dahab (8.000) und Nuweiba (0) am Roten Meer. Ferienorte
+  // ohne Verwaltungsrang: die Einwohnerschranke greift, der Rang rettet sie nicht, und nach
+  // allem, was an Nachfrage gemessen ist (6 von 6 bzw. 5 von 6 Signalen in
+  // nafrica-en-city-facts), waeren sie die Seiten, die ranken koennten. Ein ableitbares Merkmal,
+  // das diese drei von einer gleich grossen Delta-Gemeinde trennt, gibt es in den Daten zur
+  // Anfragezeit NICHT — GeoNames kennt keinen Tourismus-Schluessel, und die Kuestennaehe wuerde
+  // jeden Weiler der Welt mitnehmen. Es bleibt die GEMESSENE Nachfrage, und die liegt im
+  // GSC-Speicher, den index-value-score.ts als die fehlende Haelfte des Modells bereits nennt.
+  // Bis dahin ist der Verwaltungsrang der beste verfuegbare Stellvertreter — nicht der richtige.
   if (seatExemption && !city.shadowed && isAdminSeat(city.featureCode)) return undefined;
   const decision = indexDecision({ population: city.pop, isShadowed: city.shadowed, curated: !!city.slug });
   if (decision.tier === "D") return { index: false, follow: true };
@@ -349,6 +383,22 @@ export const LOCALIZED_SECONDARY_MIN_POP = 500_000;
  *
  * STELLSCHRAUBE: auf 50.000 senken, sobald das Crawl-Budget es traegt — die Regel bleibt dann
  * dieselbe, sie reicht nur weiter. Nicht dadurch loesen, dass man die Stufe wieder entfernt.
+ *
+ * NACHGEMESSEN AM 09.10.2026, und die Antwort ist NEIN. Die Zahl 78.780 oben ist eine Woche alt;
+ * im Bericht „Seitenindexierung" der Property stehen heute 137.961 URLs unter „Gefunden —
+ * zurzeit nicht indexiert", also +75 % in sieben Tagen. Die Crawling-Statistik nennt im
+ * 90-Tage-Fenster 856.000 Anfragen, davon 63 % HTML und 51 % zum Zweck „Auffindbarkeit" — rund
+ * 3.000 Entdeckungs-Abrufe am Tag gegen eine Schlange, die in derselben Woche um rund 8.450 URLs
+ * am Tag gewachsen ist. Die Bedingung dieses Satzes ist damit nicht knapp verfehlt, sondern
+ * deutlicher als bei seiner Niederschrift.
+ *
+ * UND DIESE STUFE IST SELBST NOCH NICHT AUSGELIEFERT. Live (v1.39.60) gilt im Maghreb weiterhin
+ * die 500k-Schranke: gemessen am 09.10.2026 ueber alle 223 geschriebenen Maghreb-Orte sind
+ * `/fr/uv-index/<land>/<ort>` 12 indexierbar und 211 `noindex, follow` — genau die zwoelf, die
+ * der Absatz darueber vorhersagt. Mit dieser Konstante werden es 95, also rund +1.600 URLs bei
+ * neunzehn Nebenansichten, die der Deploy ALLEIN in diese Schlange legt; 50.000 waeren noch
+ * einmal rund +2.400. Erst deployen, dann die Schlange nachmessen, dann senken.
+ * Die Ratsche dazu steht in robots.test.ts und traegt die Zahlen.
  */
 export const ADMIN_LANG_SECONDARY_MIN_POP = 100_000;
 

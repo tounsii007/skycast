@@ -12,7 +12,7 @@ import { describe, expect, it } from "vitest";
 import { readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { RU_CITY_FACTS, RU_SECONDARY_FLOOR, ruCityFacts } from "./ru-city-facts";
-import { RU_CITY_VIEWS, RU_CITY_VORLAGEN, RU_TITEL_STUFEN, ruCityCopy, ruCityTitle, ruVPrep, ruVorlage } from "./ru-city-copy";
+import { RU_ANSICHT_TITEL, RU_CITY_VIEWS, RU_CITY_VORLAGEN, RU_TITEL_STUFEN, ruCityCopy, ruCityTitle, ruVPrep, ruViewTitle, ruVorlage } from "./ru-city-copy";
 import { RUSSIAN_EXONYMS } from "@/lib/place-russian-exonyms";
 import { localizedCity } from "@/lib/place-i18n";
 import { TITLE_BODY_BUDGET, titleWidth } from "./title-clamp";
@@ -544,6 +544,64 @@ describe("die Verbindung zwischen Speichername und russischem Namen", () => {
       expect(KYRILLISCH.test(f.nom), `${slug}.nom`).toBe(true);
       expect(KYRILLISCH.test(f.prep), `${slug}.prep`).toBe(true);
       expect(KYRILLISCH.test(f.latin), `${slug}.latin ist kyrillisch: ${f.latin}`).toBe(false);
+    }
+  });
+});
+
+describe("die Titel der Nebenansichten", () => {
+  const VIEWS = ["nowcast", "nowcastNoRadar", "air", "climate"] as const;
+
+  it("passt für JEDEN Ort ins Budget und steht im richtigen Kasus", () => {
+    for (const slug of SLUGS) {
+      const f = RU_CITY_FACTS[slug];
+      for (const view of VIEWS) {
+        const t = ruViewTitle(view, f.nom, "ru", ort(slug));
+        expect(t, `${slug}/${view}: kein Titel`).toBeTruthy();
+        expect(titleWidth(t!), `${slug}/${view}: „${t}" ist ${titleWidth(t!)} breit`).toBeLessThanOrEqual(TITLE_BODY_BUDGET);
+        // Die Klimaansicht sucht im Genitiv, die beiden anderen im Präpositiv.
+        if (view === "climate") expect(t, slug).toContain(f.gen!);
+        else expect(t, slug).toContain(f.prep);
+        // Und der Nominativ darf nicht als EIGENES WORT drinstehen — das war der Defekt des
+        // gemeinsamen Titels. Als Teilzeichenkette steht er zwangsläufig drin: bei jedem Namen
+        // auf einen Konsonanten ist der Präpositiv der Nominativ plus «е» (Омск → Омске,
+        // Санкт-Петербург → Санкт-Петербурге). Die erste Fassung dieser Zusage prüfte auf
+        // Teilzeichenkette und war damit für 101 der 169 Orte falsch.
+        if (f.nom !== f.prep && f.nom !== f.gen) {
+          const alsWort = new RegExp(`(^|[^\\p{L}])${f.nom}($|[^\\p{L}])`, "u");
+          expect(alsWort.test(t!), `${slug}/${view} trägt den Nominativ als Wort: „${t}"`).toBe(false);
+        }
+      }
+    }
+  });
+
+  it("trägt in jeder Stufe das gemessene Leitwort der Ansicht", () => {
+    const LEIT: Record<string, string> = {
+      nowcast: "карта осадков", nowcastNoRadar: "дождь", air: "качество воздуха", climate: "климат",
+    };
+    for (const view of VIEWS) {
+      for (const stufe of RU_ANSICHT_TITEL[view]) {
+        const t = stufe(RU_CITY_FACTS["moscow"]);
+        expect(t, `${view}: Stufe ohne Ergebnis für Moskau`).toBeTruthy();
+        expect(t!.toLowerCase(), `${view}: „${t}" ohne «${LEIT[view]}»`).toContain(LEIT[view]);
+      }
+    }
+  });
+
+  it("sagt ohne Radar WEDER «карта» NOCH «радар»", () => {
+    // Die Abdeckung ist ortsweise verschieden (Sankt Petersburg hat ein Radar, Moskau nicht),
+    // und ein «карта осадков» über einer Seite ohne Karte wäre ein falsches Etikett.
+    for (const stufe of RU_ANSICHT_TITEL.nowcastNoRadar) {
+      const t = (stufe(RU_CITY_FACTS["moscow"]) ?? "").toLowerCase();
+      expect(t, `„${t}" behauptet eine Karte`).not.toContain("карта");
+      expect(t, `„${t}" behauptet ein Radar`).not.toContain("радар");
+    }
+  });
+
+  it("schweigt für jeden Ort ohne Fakteneintrag und für jede andere Sprache", () => {
+    for (const view of VIEWS) {
+      expect(ruViewTitle(view, "x", "de", ort(SLUGS[0])), `${view}/de`).toBeUndefined();
+      expect(ruViewTitle(view, "x", "ru", { ...ort(SLUGS[0]), slug: "gibt-es-nicht" }), view).toBeUndefined();
+      expect(ruViewTitle(view, "x", "ru", { ...ort(SLUGS[0]), countryCode: "KZ" }), view).toBeUndefined();
     }
   });
 });

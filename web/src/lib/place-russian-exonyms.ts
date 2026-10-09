@@ -94,20 +94,26 @@
 //
 // ── UMFANG ────────────────────────────────────────────────────────────────────────────────────
 //
-// 378 Einträge: alle lateinisch gedruckten Orte **ab 50.000 Einwohnern**. Das ist nicht gerundet,
-// sondern die gemessene Grenze: oberhalb davon indexieren die Nebenansichten, unterhalb ist jede
-// einzelne `noindex, follow` (live geprüft am 09.10.2026 an Чусовой 50.205 gegen Дивногорск
-// 30.018). Aufgeteilt in drei Blöcke:
+// **767 Einträge — JEDER lateinisch gedruckte russische Slug der Sitemap.** Der Defekt ist damit
+// geschlossen, nicht verkleinert: von den 813 Slugs tragen 46 ihren kyrillischen Namen schon aus
+// den kuratierten Tabellen, und die 767 übrigen stehen unten. Aufgeteilt in vier Blöcke, nach dem,
+// was die jeweilige Größe an Indexierung trägt:
 //
-//     Städte ab 100.000        126
-//     Städte 50.000–100.000    159
-//     Stadtbezirke Moskaus und Sankt Petersburgs   93
+//     Städte ab 100.000                                126
+//     Städte 50.000–100.000                            159
+//     Orte unter 50.000                                359
+//     Stadtbezirke Moskaus und Sankt Petersburgs       123
+//
+// Warum auch die Orte UNTER 50.000: ihre Nebenansichten sind ausnahmslos `noindex, follow`, ihre
+// HAUPTSEITE aber indexiert ab 20.000 (`PRIMARY_CITY_MIN_POP`), und das ist die Seite mit der
+// größten Nachfrage. Ein lateinischer Name stand dort im `<title>`, im H1 und im
+// Breadcrumb-JSON-LD — also an genau den drei Stellen, die ein Suchender abgleicht. Live geprüft:
+// alle 813 `/ru/weather/russia/…` antworten ohne robots-Meta, sind also indexierbar.
 //
 // Die Bezirke sind drin, obwohl `ru-city-facts` sie bewusst auslässt: sie haben eine eigene
-// Sitemap-Seite, sie liegen über 50.000 und sind damit indexierbar, und «погода в Марьино» ist
-// eine echte Anfrage. Was sie NICHT bekommen, ist eigene Prosa — ein Bezirk hat Moskaus Wetter,
-// und 93-mal derselbe Absatz wäre genau das Türseiten-Muster, gegen das die Schwesterschichten
-// geschrieben sind.
+// Sitemap-Seite, und «погода в Марьино» ist eine echte Anfrage. Was sie NICHT bekommen, ist eigene
+// Prosa — ein Bezirk hat Moskaus Wetter, und 123-mal derselbe Absatz wäre genau das
+// Türseiten-Muster, gegen das die Schwesterschichten geschrieben sind.
 //
 // Die Trennung Stadt/Bezirk ist nach ENTFERNUNG gezogen (unter 25 km von Rotem Platz bzw.
 // Schlossplatz), nicht nach dem Regionsfeld des Gazetteers: das liest „Mar’ino" für einen
@@ -117,10 +123,9 @@
 // Пушкино, Железнодорожный, Зеленоград, Колпино, Обнинск) sind davon ausgenommen und stehen als
 // Städte: sie sind eigene Siedlungen mit eigenem Wetter, keine Bezirke.
 //
-// **OFFEN, und absichtlich nicht hier:** die rund 360 Orte unter 50.000. Ihre Nebenansichten sind
-// ausnahmslos noindex, ihre HAUPTSEITE indexiert aber ab 20.000 (`PRIMARY_CITY_MIN_POP`) — der
-// lateinische Name steht dort also weiter im Titel und im H1. Das ist der nächste Schritt und
-// keine Nacharbeit; er ist nur billiger zu haben, wenn die Prosa der größeren Bänder steht.
+// **NICHT MEHR OFFEN.** Diese Tabelle deckt die lateinisch gedruckte Menge vollständig ab. Was
+// bleibt, ist PROSA für die Bänder unter 100.000 (ru-city-facts) — eine andere Datei und eine
+// andere Art von Arbeit.
 
 /** Russische Schreibung je exakter Speicher-Schreibung. Nur `ru`: der Typ lässt nichts anderes
  *  zu, und die Einhang-Schleife in place-i18n schreibt auch nur dieses Feld. */
@@ -414,7 +419,368 @@ export const RUSSIAN_EXONYMS: Record<string, { ru: string }> = {
   "Snezhinsk": { ru: "Снежинск" }, // 50k
   "Akademgorodok": { ru: "Академгородок" }, // 50k, Новосибирск
 
-  // ── Stadtbezirke von Moskau und Sankt Petersburg (eigene Sitemap-Seite, eigene Nachfrage) ──────
+  // ── Orte unter 50.000 — nur die Hauptseite indexiert, aber sie ist die wichtigste ──────────────
+  "Sayanogorsk": { ru: "Саяногорск" }, // 50k, Хакасия
+  "Kanash": { ru: "Канаш" }, // 50k, Чувашия
+  "Monchegorsk": { ru: "Мончегорск" }, // 50k
+  "Satka": { ru: "Сатка" }, // 49k
+  "Ruzayevka": { ru: "Рузаевка" }, // 49k, Мордовия
+  "Salekhard": { ru: "Салехард" }, // 49k, Ямало-Ненецкий
+  "Verkhnyaya Salda": { ru: "Верхняя Салда" }, // 49k, Свердловская область
+  "Osinniki": { ru: "Осинники" }, // 49k, Кузбасс
+  "Megion": { ru: "Мегион" }, // 49k, Ханты-Мансия
+  "Torzhok": { ru: "Торжок" }, // 49k, Тверь
+  "Kuybyshev": { ru: "Куйбышев" }, // 48k, Новосибирск
+  "Ust’-Kut": { ru: "Усть-Кут" }, // 48k, Иркутск
+  "Kurganinsk": { ru: "Курганинск" }, // 48k, Краснодарский край
+  "Raduzhny": { ru: "Радужный" }, // 48k, Ханты-Мансия
+  "Mtsensk": { ru: "Мценск" }, // 48k, Орёл
+  "Belaya Kalitva": { ru: "Белая Калитва" }, // 48k, Ростов
+  "Shelekhov": { ru: "Шелехов" }, // 47k, Иркутск
+  "Gryazi": { ru: "Грязи" }, // 47k, Липецк
+  "Mozhga": { ru: "Можга" }, // 47k, Удмуртия
+  "Beryozovsky": { ru: "Берёзовский" }, // 47k, Свердловская область
+  "Amursk": { ru: "Амурск" }, // 47k
+  "Livny": { ru: "Ливны" }, // 47k, Орёл
+  "Kurchatov": { ru: "Курчатов" }, // 47k, Курск
+  "Chebarkul’": { ru: "Чебаркуль" }, // 47k
+  "Nadym": { ru: "Надым" }, // 46k, Ямало-Ненецкий
+  "Staryy Malgobek": { ru: "Старый Малгобек" }, // 46k, Ингушетия
+  "Pechora": { ru: "Печора" }, // 46k, Коми
+  "Safonovo": { ru: "Сафоново" }, // 46k, Смоленск
+  "Rasskazovo": { ru: "Рассказово" }, // 46k, Тамбов
+  "Kol’chugino": { ru: "Кольчугино" }, // 46k, Владимир
+  "Volkhov": { ru: "Волхов" }, // 46k, Ленинградская область
+  "Yefremov": { ru: "Ефремов" }, // 45k, Тула
+  "Kanevskaya": { ru: "Каневская" }, // 45k, Краснодарский край
+  "Spassk-Dal’niy": { ru: "Спасск-Дальний" }, // 45k
+  "Shebekino": { ru: "Шебекино" }, // 45k, Белгород
+  "Chernyakhovsk": { ru: "Черняховск" }, // 45k, Калининград
+  "Strezhevoy": { ru: "Стрежевой" }, // 45k, Томск
+  "Kamen’-na-Obi": { ru: "Камень-на-Оби" }, // 45k, Алтайский край
+  "Akhtubinsk": { ru: "Ахтубинск" }, // 45k, Астрахань
+  "Krasnoye Selo": { ru: "Красное Село" }, // 44k, Санкт-Петербург
+  "Krasnyy Sulin": { ru: "Красный Сулин" }, // 44k, Ростов
+  "Ust’-Labinsk": { ru: "Усть-Лабинск" }, // 44k, Краснодарский край
+  "Myski": { ru: "Мыски" }, // 44k, Кузбасс
+  "Usinsk": { ru: "Усинск" }, // 44k, Коми
+  "Rtishchevo": { ru: "Ртищево" }, // 44k, Саратов
+  "Alapayevsk": { ru: "Алапаевск" }, // 44k, Свердловская область
+  "Kachkanar": { ru: "Качканар" }, // 44k, Свердловская область
+  "Sayansk": { ru: "Саянск" }, // 44k, Иркутск
+  "Tutayev": { ru: "Тутаев" }, // 44k, Ярославль
+  "Pashkovskiy": { ru: "Пашковский" }, // 44k, Краснодарский край
+  "Malgobek": { ru: "Малгобек" }, // 43k, Ингушетия
+  "Morshansk": { ru: "Моршанск" }, // 43k, Тамбов
+  "Sovetsk": { ru: "Советск" }, // 43k, Калининград
+  "Mariinsk": { ru: "Мариинск" }, // 43k, Кузбасс
+  "Krasnoufimsk": { ru: "Красноуфимск" }, // 43k, Свердловская область
+  "Kronstadt": { ru: "Кронштадт" }, // 43k, Санкт-Петербург
+  "Novodvinsk": { ru: "Новодвинск" }, // 43k
+  "Zavolzh’ye": { ru: "Заволжье" }, // 43k, Нижний Новгород
+  "Sharypovo": { ru: "Шарыпово" }, // 43k, Красноярский край
+  "Koryazhma": { ru: "Коряжма" }, // 43k
+  "Novozybkov": { ru: "Новозыбков" }, // 43k, Брянск
+  "Lomonosov": { ru: "Ломоносов" }, // 43k, Санкт-Петербург
+  "Partizansk": { ru: "Партизанск" }, // 42k
+  "Konakovo": { ru: "Конаково" }, // 42k, Тверь
+  "Alatyr’": { ru: "Алатырь" }, // 42k, Чувашия
+  "Izberbash": { ru: "Избербаш" }, // 42k, Дагестан
+  "Zainsk": { ru: "Заинск" }, // 42k, Татарстан
+  "Lesozavodsk": { ru: "Лесозаводск" }, // 42k
+  "Korenovsk": { ru: "Кореновск" }, // 42k, Краснодарский край
+  "Irbit": { ru: "Ирбит" }, // 42k, Свердловская область
+  "Uryupinsk": { ru: "Урюпинск" }, // 42k, Волгоград
+  "Kyshtym": { ru: "Кыштым" }, // 42k
+  "Gay": { ru: "Гай" }, // 42k, Оренбург
+  "Pyt-Yakh": { ru: "Пыть-Ях" }, // 42k, Ханты-Мансия
+  "Urus-Martan": { ru: "Урус-Мартан" }, // 41k, Чечня
+  "Lyudinovo": { ru: "Людиново" }, // 41k, Калуга
+  "Pugachëv": { ru: "Пугачёв" }, // 41k, Саратов
+  "Zelenokumsk": { ru: "Зеленокумск" }, // 41k, Ставропольский край
+  "Birsk": { ru: "Бирск" }, // 41k, Башкортостан
+  "Frolovo": { ru: "Фролово" }, // 41k, Волгоград
+  "Mozdok": { ru: "Моздок" }, // 41k, Северная Осетия — Алания
+  "Yelizovo": { ru: "Елизово" }, // 41k
+  "Apsheronsk": { ru: "Апшеронск" }, // 40k, Краснодарский край
+  "Bol'šoj Kamen'": { ru: "Большой Камень" }, // 40k
+  "Mirny": { ru: "Мирный" }, // 40k, Саха
+  "Pereslavl’-Zalesskiy": { ru: "Переславль-Залесский" }, // 40k, Ярославль
+  "Tosno": { ru: "Тосно" }, // 40k, Ленинградская область
+  "Luga": { ru: "Луга" }, // 40k, Ленинградская область
+  "Kashira": { ru: "Кашира" }, // 40k, Москва
+  "Korkino": { ru: "Коркино" }, // 40k
+  "Langepas": { ru: "Лангепас" }, // 40k, Ханты-Мансия
+  "Yagry": { ru: "Ягры" }, // 40k
+  "Uray": { ru: "Урай" }, // 40k, Ханты-Мансия
+  "Alexeyevka": { ru: "Алексеевка" }, // 40k, Белгород
+  "Svetlograd": { ru: "Светлоград" }, // 40k, Ставропольский край
+  "Vyatskiye Polyany": { ru: "Вятские Поляны" }, // 40k, Киров
+  "Tavda": { ru: "Тавда" }, // 39k, Свердловская область
+  "Vyazniki": { ru: "Вязники" }, // 39k, Владимир
+  "Yuzhnoural’sk": { ru: "Южноуральск" }, // 39k
+  "Muravlenko": { ru: "Муравленко" }, // 39k, Ямало-Ненецкий
+  "Vichuga": { ru: "Вичуга" }, // 39k, Иваново
+  "Izobil’nyy": { ru: "Изобильный" }, // 39k, Ставропольский край
+  "Aksay": { ru: "Аксай" }, // 39k, Ростов
+  "Nizhneudinsk": { ru: "Нижнеудинск" }, // 39k, Иркутск
+  "Leningradskaya": { ru: "Ленинградская" }, // 39k, Краснодарский край
+  "Millerovo": { ru: "Миллерово" }, // 39k, Ростов
+  "Kandalaksha": { ru: "Кандалакша" }, // 38k
+  "Dalnegorsk": { ru: "Дальнегорск" }, // 38k
+  "Furmanov": { ru: "Фурманов" }, // 38k, Иваново
+  "Lyantor": { ru: "Лянтор" }, // 38k, Ханты-Мансия
+  "Uchaly": { ru: "Учалы" }, // 38k, Башкортостан
+  "Tayshet": { ru: "Тайшет" }, // 38k, Иркутск
+  "Uglich": { ru: "Углич" }, // 38k, Ярославль
+  "Kulebaki": { ru: "Кулебаки" }, // 38k, Нижний Новгород
+  "Baksan": { ru: "Баксан" }, // 38k, Кабардино-Балкария
+  "Rezh": { ru: "Реж" }, // 37k, Свердловская область
+  "Novovoronezh": { ru: "Нововоронеж" }, // 37k, Воронеж
+  "Tynda": { ru: "Тында" }, // 37k, Амурская область
+  "Protvino": { ru: "Протвино" }, // 37k, Москва
+  "Sestroretsk": { ru: "Сестрорецк" }, // 37k, Санкт-Петербург
+  "Bogorodsk": { ru: "Богородск" }, // 37k, Нижний Новгород
+  "Serdobsk": { ru: "Сердобск" }, // 37k, Пенза
+  "Temryuk": { ru: "Темрюк" }, // 37k, Краснодарский край
+  "Novokubansk": { ru: "Новокубанск" }, // 36k, Краснодарский край
+  "Sukhoy Log": { ru: "Сухой Лог" }, // 36k, Свердловская область
+  "Slantsy": { ru: "Сланцы" }, // 36k, Ленинградская область
+  "Teykovo": { ru: "Тейково" }, // 36k, Иваново
+  "Blagodarnyy": { ru: "Благодарный" }, // 36k, Ставропольский край
+  "Chernushka": { ru: "Чернушка" }, // 36k, Пермский край
+  "Yalutorovsk": { ru: "Ялуторовск" }, // 36k, Тюмень
+  "Valuyki": { ru: "Валуйки" }, // 36k, Белгород
+  "Beslan": { ru: "Беслан" }, // 36k, Северная Осетия — Алания
+  "Kasimov": { ru: "Касимов" }, // 35k, Рязань
+  "Shumerlya": { ru: "Шумерля" }, // 35k, Чувашия
+  "Korsakov": { ru: "Корсаков" }, // 35k, Сахалин
+  "Goryachevodskiy": { ru: "Горячеводский" }, // 35k, Ставропольский край
+  "Gul’kevichi": { ru: "Гулькевичи" }, // 35k, Краснодарский край
+  "Aznakayevo": { ru: "Азнакаево" }, // 35k, Татарстан
+  "Abinsk": { ru: "Абинск" }, // 35k, Краснодарский край
+  "Dinskaya": { ru: "Динская" }, // 35k, Краснодарский край
+  "Baltiysk": { ru: "Балтийск" }, // 35k, Калининград
+  "Karabulak": { ru: "Карабулак" }, // 35k, Ингушетия
+  "Trëkhgornyy": { ru: "Трёхгорный" }, // 35k
+  "Nurlat": { ru: "Нурлат" }, // 34k, Татарстан
+  "Ostrogozhsk": { ru: "Острогожск" }, // 34k, Воронеж
+  "Kondopoga": { ru: "Кондопога" }, // 34k, Карелия
+  "Kinel’": { ru: "Кинель" }, // 34k, Самара
+  "Staraya Russa": { ru: "Старая Русса" }, // 34k, Новгород
+  "Slavgorod": { ru: "Славгород" }, // 34k, Алтайский край
+  "Kushva": { ru: "Кушва" }, // 34k, Свердловская область
+  "Ust’-Dzheguta": { ru: "Усть-Джегута" }, // 34k, Карачаево-Черкесия
+  "Artëmovskiy": { ru: "Артёмовский" }, // 34k, Свердловская область
+  "Krasnoznamensk": { ru: "Краснознаменск" }, // 34k, Москва
+  "Petrovsk": { ru: "Петровск" }, // 34k, Саратов
+  "Severoural’sk": { ru: "Североуральск" }, // 34k, Свердловская область
+  "Yablonovskiy": { ru: "Яблоновский" }, // 33k, Адыгея
+  "Kizilyurt": { ru: "Кизилюрт" }, // 33k, Дагестан
+  "Istra": { ru: "Истра" }, // 33k, Москва
+  "Nartkala": { ru: "Нарткала" }, // 33k, Кабардино-Балкария
+  "Segezha": { ru: "Сегежа" }, // 33k, Карелия
+  "Zima": { ru: "Зима" }, // 33k, Иркутск
+  "Dobryanka": { ru: "Добрянка" }, // 33k, Пермский край
+  "Verkhniy Ufaley": { ru: "Верхний Уфалей" }, // 33k
+  "Primorsko-Akhtarsk": { ru: "Приморско-Ахтарск" }, // 33k, Краснодарский край
+  "Kotovsk": { ru: "Котовск" }, // 33k, Тамбов
+  "Kamenka": { ru: "Каменка" }, // 33k, Пенза
+  "Asha": { ru: "Аша" }, // 33k
+  "Marks": { ru: "Маркс" }, // 33k, Саратов
+  "Gudermes": { ru: "Гудермес" }, // 33k, Чечня
+  "Kholmsk": { ru: "Холмск" }, // 33k, Сахалин
+  "Maloyaroslavets": { ru: "Малоярославец" }, // 33k, Калуга
+  "Velikiy Ustyug": { ru: "Великий Устюг" }, // 33k, Вологда
+  "Desnogorsk": { ru: "Десногорск" }, // 32k, Смоленск
+  "Lukhovitsy": { ru: "Луховицы" }, // 32k, Москва
+  "Udomlya": { ru: "Удомля" }, // 32k, Тверь
+  "Slobodskoy": { ru: "Слободской" }, // 32k, Киров
+  "Drozhzhino": { ru: "Дрожжино" }, // 32k, Москва
+  "Bogdanovich": { ru: "Богданович" }, // 32k, Свердловская область
+  "Inta": { ru: "Инта" }, // 32k, Коми
+  "Donskoy": { ru: "Донской" }, // 32k, Тула
+  "Kimovsk": { ru: "Кимовск" }, // 32k, Тула
+  "Znamensk": { ru: "Знаменск" }, // 32k, Астрахань
+  "Privolzhskiy": { ru: "Приволжский" }, // 32k, Саратов
+  "Gorodets": { ru: "Городец" }, // 32k, Нижний Новгород
+  "Nakhabino": { ru: "Нахабино" }, // 32k, Москва
+  "Sosnovoborsk": { ru: "Сосновоборск" }, // 32k, Красноярский край
+  "Kudymkar": { ru: "Кудымкар" }, // 32k, Пермский край
+  "Mozhaysk": { ru: "Можайск" }, // 32k, Москва
+  "Barabinsk": { ru: "Барабинск" }, // 32k, Новосибирск
+  "Pavlovskaya": { ru: "Павловская" }, // 31k, Краснодарский край
+  "Likino-Dulevo": { ru: "Ликино-Дулёво" }, // 31k, Москва
+  "Dyurtyuli": { ru: "Дюртюли" }, // 31k, Башкортостан
+  "Rostov Veliky": { ru: "Ростов Великий" }, // 31k, Ярославль
+  "Yugorsk": { ru: "Югорск" }, // 31k, Ханты-Мансия
+  "Sorochinsk": { ru: "Сорочинск" }, // 31k, Оренбург
+  "Mednogorsk": { ru: "Медногорск" }, // 31k, Оренбург
+  "Topki": { ru: "Топки" }, // 31k, Кузбасс
+  "Kirzhach": { ru: "Киржач" }, // 31k, Владимир
+  "Starominskaya": { ru: "Староминская" }, // 30k, Краснодарский край
+  "Borzya": { ru: "Борзя" }, // 30k, Забайкальский край
+  "Bogoroditsk": { ru: "Богородицк" }, // 30k, Тула
+  "Balabanovo": { ru: "Балабаново" }, // 30k, Калуга
+  "Kostomuksha": { ru: "Костомукша" }, // 30k, Карелия
+  "Karpinsk": { ru: "Карпинск" }, // 30k, Свердловская область
+  "Shatura": { ru: "Шатура" }, // 30k, Москва
+  "Divnogorsk": { ru: "Дивногорск" }, // 30k, Красноярский край
+  "Lazarevskoye": { ru: "Лазаревское" }, // 30k, Краснодарский край
+  "Petrovskaya": { ru: "Петровская" }, // 30k, Москва
+  "Kushchyovskaya": { ru: "Кущёвская" }, // 30k, Краснодарский край
+  "Sasovo": { ru: "Сасово" }, // 30k, Рязань
+  "Yemanzhelinsk": { ru: "Еманжелинск" }, // 30k
+  "Shar’ya": { ru: "Шарья" }, // 30k, Кострома
+  "Sovetskaya Gavan’": { ru: "Советская Гавань" }, // 30k
+  "Kirovsk": { ru: "Кировск" }, // 30k
+  "Sosnogorsk": { ru: "Сосногорск" }, // 29k, Коми
+  "Morozovsk": { ru: "Морозовск" }, // 29k, Ростов
+  "Zernograd": { ru: "Зерноград" }, // 29k, Ростов
+  "Ipatovo": { ru: "Ипатово" }, // 29k, Ставропольский край
+  "Unecha": { ru: "Унеча" }, // 29k, Брянск
+  "Krasnoarmeyskaya": { ru: "Красноармейская" }, // 29k, Краснодарский край
+  "Kokhma": { ru: "Кохма" }, // 29k, Иваново
+  "Gagarin": { ru: "Гагарин" }, // 29k, Смоленск
+  "Inozemtsevo": { ru: "Иноземцево" }, // 29k, Ставропольский край
+  "Uvarovo": { ru: "Уварово" }, // 29k, Тамбов
+  "Kuvandyk": { ru: "Кувандык" }, // 29k, Оренбург
+  "Gusev": { ru: "Гусев" }, // 29k, Калининград
+  "Karasuk": { ru: "Карасук" }, // 29k, Новосибирск
+  "Buturlinovka": { ru: "Бутурлиновка" }, // 29k, Воронеж
+  "Isakogorka": { ru: "Исакогорка" }, // 29k
+  "Kartaly": { ru: "Карталы" }, // 29k
+  "Kochubeyevskoye": { ru: "Кочубеевское" }, // 28k, Ставропольский край
+  "Zheleznogorsk-Ilimskiy": { ru: "Железногорск-Илимский" }, // 28k, Иркутск
+  "Dalnerechensk": { ru: "Дальнереченск" }, // 28k
+  "Pokhvistnevo": { ru: "Похвистнево" }, // 28k, Самара
+  "Bezhetsk": { ru: "Бежецк" }, // 28k, Тверь
+  "Argun": { ru: "Аргун" }, // 28k, Чечня
+  "Poykovskiy": { ru: "Пойковский" }, // 28k, Ханты-Мансия
+  "Goryachiy Klyuch": { ru: "Горячий Ключ" }, // 28k, Краснодарский край
+  "Shcherbinka": { ru: "Щербинка" }, // 28k
+  "Polysayevo": { ru: "Полысаево" }, // 28k, Кузбасс
+  "Aleysk": { ru: "Алейск" }, // 28k, Алтайский край
+  "Aleksandrovskoye": { ru: "Александровское" }, // 28k, Ставропольский край
+  "Kamyshlov": { ru: "Камышлов" }, // 28k, Свердловская область
+  "Mirnyy": { ru: "Мирный" }, // 28k
+  "Yanaul": { ru: "Янаул" }, // 28k, Башкортостан
+  "Kolpashevo": { ru: "Колпашево" }, // 28k, Томск
+  "Dagestanskiye Ogni": { ru: "Дагестанские Огни" }, // 28k, Дагестан
+  "Neftekumsk": { ru: "Нефтекумск" }, // 28k, Ставропольский край
+  "Rodniki": { ru: "Родники" }, // 28k, Иваново
+  "Novoaleksandrovsk": { ru: "Новоалександровск" }, // 28k, Ставропольский край
+  "Kotel’nich": { ru: "Котельнич" }, // 28k, Киров
+  "Atkarsk": { ru: "Аткарск" }, // 28k, Саратов
+  "Kalach-na-Donu": { ru: "Калач-на-Дону" }, // 28k, Волгоград
+  "Sol’-Iletsk": { ru: "Соль-Илецк" }, // 27k, Оренбург
+  "Kayyerkan": { ru: "Кайеркан" }, // 27k, Красноярский край
+  "Krasnoural’sk": { ru: "Красноуральск" }, // 27k, Свердловская область
+  "Nikolayevsk-on-Amure": { ru: "Николаевск-на-Амуре" }, // 27k
+  "Asino": { ru: "Асино" }, // 27k, Томск
+  "Labytnangi": { ru: "Лабытнанги" }, // 27k, Ямало-Ненецкий
+  "Dedovsk": { ru: "Дедовск" }, // 27k, Москва
+  "Zarya": { ru: "Заря" }, // 27k, Москва
+  "Zeya": { ru: "Зея" }, // 27k, Амурская область
+  "Tara": { ru: "Тара" }, // 27k, Омск
+  "Kotovo": { ru: "Котово" }, // 27k, Волгоград
+  "Gubakha": { ru: "Губаха" }, // 27k, Пермский край
+  "Pavlovsk": { ru: "Павловск" }, // 27k, Воронеж
+  "Okha": { ru: "Оха" }, // 27k, Сахалин
+  "Buy": { ru: "Буй" }, // 26k, Кострома
+  "Oktyabr’sk": { ru: "Октябрьск" }, // 26k, Самара
+  "Semiluki": { ru: "Семилуки" }, // 26k, Воронеж
+  "Kubinka": { ru: "Кубинка" }, // 26k, Москва
+  "Kaltan": { ru: "Калтан" }, // 26k, Кузбасс
+  "Nev’yansk": { ru: "Невьянск" }, // 26k, Свердловская область
+  "Ozëry": { ru: "Озёры" }, // 26k, Москва
+  "Krasnoarmeysk": { ru: "Красноармейск" }, // 26k, Саратов
+  "Fokino": { ru: "Фокино" }, // 26k
+  "Severobaykal’sk": { ru: "Северобайкальск" }, // 26k, Бурятия
+  "Zavodoukovsk": { ru: "Заводоуковск" }, // 26k, Тюмень
+  "Ekazhevo": { ru: "Экажево" }, // 26k, Ингушетия
+  "Kireyevsk": { ru: "Киреевск" }, // 26k, Тула
+  "Omutninsk": { ru: "Омутнинск" }, // 25k, Киров
+  "Nerekhta": { ru: "Нерехта" }, // 25k, Кострома
+  "Nelidovo": { ru: "Нелидово" }, // 25k, Тверь
+  "Yushkovo": { ru: "Юшково" }, // 25k, Москва
+  "Vilyuchinsk": { ru: "Вилючинск" }, // 25k
+  "Mostovskoy": { ru: "Мостовской" }, // 25k, Краснодарский край
+  "Tatarsk": { ru: "Татарск" }, // 25k, Новосибирск
+  "Bologoye": { ru: "Бологое" }, // 25k, Тверь
+  "Ust’-Katav": { ru: "Усть-Катав" }, // 25k
+  "Dyat’kovo": { ru: "Дятьково" }, // 25k, Брянск
+  "Gur’yevsk": { ru: "Гурьевск" }, // 25k, Кузбасс
+  "Shali": { ru: "Шали" }, // 25k, Чечня
+  "Volokolamsk": { ru: "Волоколамск" }, // 25k, Москва
+  "Zverevo": { ru: "Зверево" }, // 25k, Ростов
+  "Zaraysk": { ru: "Зарайск" }, // 25k, Москва
+  "Zheleznovodsk": { ru: "Железноводск" }, // 25k, Ставропольский край
+  "Ostrov": { ru: "Остров" }, // 25k, Псков
+  "Tbilisskaya": { ru: "Тбилисская" }, // 24k, Краснодарский край
+  "Aldan": { ru: "Алдан" }, // 24k, Саха
+  "Novopavlovsk": { ru: "Новопавловск" }, // 24k, Ставропольский край
+  "Skopin": { ru: "Скопин" }, // 24k, Рязань
+  "Tayga": { ru: "Тайга" }, // 24k, Кузбасс
+  "Nikol’sk": { ru: "Никольск" }, // 24k, Пенза
+  "Semënov": { ru: "Семёнов" }, // 24k, Нижний Новгород
+  "Ob’": { ru: "Обь" }, // 24k, Новосибирск
+  "Gusinoozyorsk": { ru: "Гусиноозёрск" }, // 24k, Бурятия
+  "Kalachinsk": { ru: "Калачинск" }, // 24k, Омск
+  "Davlekanovo": { ru: "Давлеканово" }, // 24k, Башкортостан
+  "Nizhniy Lomov": { ru: "Нижний Ломов" }, // 24k, Пенза
+  "Raychikhinsk": { ru: "Райчихинск" }, // 24k, Амурская область
+  "Troitskaya": { ru: "Троицкая" }, // 24k, Ингушетия
+  "Bezenchuk": { ru: "Безенчук" }, // 24k, Самара
+  "Lensk": { ru: "Ленск" }, // 24k, Саха
+  "Sovetskiy": { ru: "Советский" }, // 24k, Ханты-Мансия
+  "Yershov": { ru: "Ершов" }, // 24k, Саратов
+  "Olenegorsk": { ru: "Оленегорск" }, // 24k
+  "Bogotol": { ru: "Боготол" }, // 24k, Красноярский край
+  "Semikarakorsk": { ru: "Семикаракорск" }, // 24k, Ростов
+  "Lyskovo": { ru: "Лысково" }, // 24k, Нижний Новгород
+  "L’govskiy": { ru: "Льговский" }, // 24k, Курск
+  "Kabanovo": { ru: "Кабаново" }, // 23k, Москва
+  "Fedorovskiy": { ru: "Федоровский" }, // 23k, Ханты-Мансия
+  "Lermontov": { ru: "Лермонтов" }, // 23k, Ставропольский край
+  "Osa": { ru: "Оса" }, // 23k, Пермский край
+  "Vel’sk": { ru: "Вельск" }, // 23k
+  "Otradnaya": { ru: "Отрадная" }, // 23k, Краснодарский край
+  "Bavly": { ru: "Бавлы" }, // 23k, Татарстан
+  "Il’skiy": { ru: "Ильский" }, // 23k, Краснодарский край
+  "Lebedyan’": { ru: "Лебедянь" }, // 23k, Липецк
+  "Mendeleyevsk": { ru: "Менделеевск" }, // 23k, Татарстан
+  "Dankov": { ru: "Данков" }, // 23k, Липецк
+  "Narian-Mar": { ru: "Нарьян-Мар" }, // 23k, Ненецкий
+  "Severskaya": { ru: "Северская" }, // 23k, Краснодарский край
+  "Tashtagol": { ru: "Таштагол" }, // 23k, Кузбасс
+  "Koz’modem’yansk": { ru: "Козьмодемьянск" }, // 23k, Марий Эл
+  "Onega": { ru: "Онега" }, // 23k
+  "Kirovgrad": { ru: "Кировград" }, // 23k, Свердловская область
+  "Novotitarovskaya": { ru: "Новотитаровская" }, // 23k, Краснодарский край
+  "Nizhnyaya Tura": { ru: "Нижняя Тура" }, // 23k, Свердловская область
+  "Medvedevo": { ru: "Медведево" }, // 23k, Марий Эл
+  "Vikhorevka": { ru: "Вихоревка" }, // 23k, Иркутск
+  "Vereshchagino": { ru: "Верещагино" }, // 22k, Пермский край
+  "Shakhun’ya": { ru: "Шахунья" }, // 22k, Нижний Новгород
+  "Sergach": { ru: "Сергач" }, // 22k, Нижний Новгород
+  "Bryukhovetskaya": { ru: "Брюховецкая" }, // 22k, Краснодарский край
+  "Nyandoma": { ru: "Няндома" }, // 22k
+  "Novaya Usman’": { ru: "Новая Усмань" }, // 22k, Воронеж
+  "Lodeynoye Pole": { ru: "Лодейное Поле" }, // 22k, Ленинградская область
+  "Svetlyy": { ru: "Светлый" }, // 22k, Калининград
+  "Losino-Petrovskiy": { ru: "Лосино-Петровский" }, // 22k, Москва
+  "Staraya Kupavna": { ru: "Старая Купавна" }, // 22k, Москва
+  "Pikalëvo": { ru: "Пикалёво" }, // 22k, Ленинградская область
+  "Ryazhsk": { ru: "Ряжск" }, // 22k, Рязань
+  "Igra": { ru: "Игра" }, // 22k, Удмуртия
+  "Chishmy": { ru: "Чишмы" }, // 22k, Башкортостан
+  "Roshal’": { ru: "Рошаль" }, // 22k, Москва
+  "Sysert’": { ru: "Сысерть" }, // 22k, Свердловская область
+  "Toguchin": { ru: "Тогучин" }, // 22k, Новосибирск
+  "Luchegorsk": { ru: "Лучегорск" }, // 22k
+
+  // ── Stadtbezirke und Ortsteile von Moskau und Sankt Petersburg (eigene Sitemap-Seite) ──────────
   "Kalininskiy": { ru: "Калининский" }, // 505k, Санкт-Петербург
   "Krasnogvargeisky": { ru: "Красногвардейский" }, // 337k, Санкт-Петербург
   "Mar’ino": { ru: "Марьино" }, // 243k
@@ -508,4 +874,34 @@ export const RUSSIAN_EXONYMS: Record<string, { ru: string }> = {
   "Semënovskoye": { ru: "Семёновское" }, // 50k, Москва
   "Untolovo": { ru: "Юнтолово" }, // 50k, Ленинградская область
   "Vagonoremont": { ru: "Вагоноремонт" }, // 50k
+  "Sosnovaya Polyana": { ru: "Сосновая Поляна" }, // 48k, Санкт-Петербург
+  "Vsevolozhsk": { ru: "Всеволожск" }, // 48k, Ленинградская область
+  "Dzerzhinsky": { ru: "Дзержинский" }, // 47k, Москва
+  "Obukhovo": { ru: "Обухово" }, // 46k, Санкт-Петербург
+  "Avtovo": { ru: "Автово" }, // 45k, Санкт-Петербург
+  "Sertolovo": { ru: "Сертолово" }, // 44k, Ленинградская область
+  "Kolomyagi": { ru: "Коломяги" }, // 40k, Санкт-Петербург
+  "Sampsonievskiy": { ru: "Сампсониевский" }, // 39k, Ленинградская область
+  "Rostokino": { ru: "Ростокино" }, // 37k
+  "Staraya Derevnya": { ru: "Старая Деревня" }, // 35k, Санкт-Петербург
+  "Yubileyny": { ru: "Юбилейный" }, // 33k, Москва
+  "Amin’yevo": { ru: "Аминьево" }, // 30k
+  "Annino": { ru: "Аннино" }, // 30k
+  "Davydkovo": { ru: "Давыдково" }, // 30k
+  "Kolomenskoye": { ru: "Коломенское" }, // 30k
+  "Kudrovo": { ru: "Кудрово" }, // 30k, Ленинградская область
+  "Kur’yanovo": { ru: "Курьяново" }, // 30k
+  "Kuskovo": { ru: "Кусково" }, // 30k, Москва
+  "Leninskiye Gory": { ru: "Ленинские Горы" }, // 30k, Москва
+  "Leonovo": { ru: "Леоново" }, // 30k
+  "Luzhniki": { ru: "Лужники" }, // 30k
+  "Matveyevskoye": { ru: "Матвеевское" }, // 30k
+  "Mikhalkovo": { ru: "Михалково" }, // 30k
+  "Vorob’yovo": { ru: "Воробьёво" }, // 30k
+  "Vostryakovo": { ru: "Востряково" }, // 30k, Москва
+  "Zagor’ye": { ru: "Загорье" }, // 30k
+  "Kapotnya": { ru: "Капотня" }, // 30k
+  "Tomilino": { ru: "Томилино" }, // 28k, Москва
+  "Metallostroy": { ru: "Металлострой" }, // 26k, Санкт-Петербург
+  "Gorelovo": { ru: "Горелово" }, // 23k, Санкт-Петербург
 };

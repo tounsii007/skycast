@@ -37,6 +37,7 @@ import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { maghrebCityCopy } from "@/lib/seo/maghreb-city-copy";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
 import { fiCityCopy } from "@/lib/seo/fi-city-copy";
+import { plCityCopy } from "@/lib/seo/pl-city-copy";
 import { jaCityCopy } from "@/lib/seo/ja-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { brCityCopy } from "@/lib/seo/br-city-copy";
@@ -44,6 +45,7 @@ import { lusoCityCopy } from "@/lib/seo/lusofonia-city-copy";
 import { itCityCopy } from "@/lib/seo/it-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { elCityCopy } from "@/lib/seo/el-city-copy";
+import { trCityCopy } from "@/lib/seo/tr-city-copy";
 import { ruCityCopy } from "@/lib/seo/ru-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
 import { gbCityCopy } from "@/lib/seo/gb-city-copy";
@@ -170,6 +172,10 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
   // van deze pagina (lib/seo/nl-city-copy). Overal elders undefined, en de aanroeper laat
   // haar dan weg — in het slechtste geval ontbreekt er dus een alinea.
   const nlContext = nlCityCopy("outdoor", lang, city);
+  // Polski akapit, wyłącznie dla polskich miejscowości na polskiej wersji tej strony
+  // (lib/seo/pl-city-copy). Wszędzie indziej undefined, a wywołujący wtedy go pomija — w
+  // najgorszym razie brakuje więc akapitu, nigdy nie pojawia się akapit błędny.
+  const plContext = plCityCopy("outdoor", lang, city);
   // Finnischer Absatz, nur fuer finnische Orte auf der finnischen Fassung dieser Seite
   // (lib/seo/fi-city-copy). Die gemeinsame finnische Reihe sagt „16 päivän ennuste" — ein
   // Horizontwort, das in NULL von 199 gemessenen Autovervollstaendigungslisten vorkommt;
@@ -197,6 +203,10 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
   // bär och som våra sidor inte nämnde någonstans i löpande text. undefined överallt annars,
   // Finland och Åland inräknade.
   const svContext = svCityCopy("outdoor", lang, city);
+  // Ve Turk yerlerinin Turkce sayfasi. Bu gorunumler bugune kadar enlemden turetilmis
+  // ORTAK bir paragrafi tasiyordu — iki sayisi degismis ayni cumle. undefined her baska
+  // dil ve ulkede atlanir. Bkz. lib/seo/tr-city-copy.
+  const trContext = trCityCopy("outdoor", lang, city);
   const basePath = cityPath(city);
   const outdoorPath = basePath.replace("/weather/", "/outdoor-weather/");
   const bandLabel = (b: string) => p(`outdoor.band.${b}`);
@@ -319,6 +329,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
         {lusoContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{lusoContext}</p>}
         {itContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{itContext}</p>}
         {nlContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{nlContext}</p>}
+        {plContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{plContext}</p>}
         {fiContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{fiContext}</p>}
         {daContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{daContext}</p>}
         {esContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{esContext}</p>}
@@ -331,6 +342,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
         {capContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{capContext}</p>}
         {naContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{naContext}</p>}
         {auContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{auContext}</p>}
+        {trContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{trContext}</p>}
         {/* Best-activity status chip — traffic-light headline driven by the top-scoring activity. */}
         <div
           className="mt-3 inline-flex items-center gap-3 rounded-2xl px-3.5 py-2 ring-1"

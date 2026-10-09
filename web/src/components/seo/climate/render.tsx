@@ -5,6 +5,7 @@
 // all live in ONE place and can never drift between languages.
 import type { Metadata } from "next";
 import { retireMetadata } from "@/lib/seo/retired-views";
+import { daCityCopy, type DaCityView } from "@/lib/seo/da-city-copy";
 import type { ReactElement } from "react";
 import { notFound } from "next/navigation";
 import { resolveCityLooseAny } from "@/lib/seo/resolve-city-server";
@@ -18,7 +19,7 @@ import { getClimateDict, fmt } from "@/lib/seo/climate-change-i18n";
 import { buildContent, signed, round, oneDp, pctStr } from "@/lib/seo/climate-change-content";
 import { nlCityCopy, type NlCityView } from "@/lib/seo/nl-city-copy";
 import { fiCityCopy, type FiCityView } from "@/lib/seo/fi-city-copy";
-import { daCityCopy, type DaCityView } from "@/lib/seo/da-city-copy";
+import { plCityCopy, type PlCityView } from "@/lib/seo/pl-city-copy";
 import { esCityCopy, type EsCityView } from "@/lib/seo/es-city-copy";
 import { ClimateChangeShell, ClimateChangeFallback } from "@/components/seo/climate/ClimateChangeShell";
 import {
@@ -109,16 +110,25 @@ export async function renderClimateChange(seg: SubSeg, slug: string, lang: strin
     "heat-risk": "climateheat",
     "rainfall-change": "climaterain",
   };
+  // Und die polnische Schicht traegt dieselben vier Schluessel, aus demselben Grund: vier
+  // Geschwisterseiten ueber denselben Ort, eine Klick-Entfernung auseinander. Sie steht am
+  // Ende der Kette, weil alle Tore sich gegenseitig ausschliessen (es+ES gegen nl+NL gegen
+  // fi+FI gegen pl+PL) — die Reihenfolge ist Hausstil und keine Vorrangfrage.
+  const PL_VIEW: Readonly<Record<SubSeg, PlCityView>> = {
+    future: "climatefuture",
+    "temperature-change": "climatetemp",
+    "heat-risk": "climateheat",
+    "rainfall-change": "climaterain",
+  };
   // Og det danske lag, med de samme fire noegler og af samme grund. Portene udelukker
-  // hinanden (es+ES, nl+NL, fi+FI, da+DK), saa raekkefoelgen er husstil og ikke en
-  // forrangsspoergsmaal.
+  // hinanden (es+ES, nl+NL, fi+FI, pl+PL, da+DK), saa raekkefoelgen er husstil.
   const DA_VIEW: Readonly<Record<SubSeg, DaCityView>> = {
     future: "climatefuture",
     "temperature-change": "climatetemp",
     "heat-risk": "climateheat",
     "rainfall-change": "climaterain",
   };
-  const extraContext = esCityCopy(ES_VIEW[seg], lang, city) ?? nlCityCopy(NL_VIEW[seg], lang, city) ?? fiCityCopy(FI_VIEW[seg], lang, city) ?? daCityCopy(DA_VIEW[seg], lang, city);
+  const extraContext = esCityCopy(ES_VIEW[seg], lang, city) ?? nlCityCopy(NL_VIEW[seg], lang, city) ?? fiCityCopy(FI_VIEW[seg], lang, city) ?? plCityCopy(PL_VIEW[seg], lang, city) ?? daCityCopy(DA_VIEW[seg], lang, city);
   const shellProps = { city, active: seg, h1: content.h1, lead: content.lead, context: content.context, extraContext, modelCount: models, computedAt: proj.computedAt, ld, faqs: content.faqs, d, lang, indexable } as const;
 
   if (seg === "future") {
