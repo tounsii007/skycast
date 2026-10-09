@@ -223,6 +223,10 @@ describe("nafrica-en: die Tabelle", () => {
     // diese Prüfung rot — und genau das soll sie.
     const gemessen = new Set([
       "eg/giza", "eg/alexandria", "eg/luxor", "eg/aswan", "eg/hurghada", "eg/marsa-matruh", "eh/dakhla",
+      // Zweite Tranche, 09.10.2026: von acht geprueften Kandidaten kam NUR Safaga mit
+      // Monatsnachfrage zurueck (3 von 5 — september, december). Edfu, Baltim, Kharga,
+      // Sabratha, Qus, Zouerat und El Marj sind null von fuenf.
+      "eg/safaga",
     ]);
     const gesetzt = new Set(KEYS.filter((k) => NAFRICA_EN_CITIES[k].draw === "season"));
     expect([...gesetzt].sort()).toEqual([...gemessen].sort());

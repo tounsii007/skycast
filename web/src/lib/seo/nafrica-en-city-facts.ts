@@ -353,6 +353,224 @@ export const NAFRICA_EN_CITIES: Readonly<Record<string, NaCityFacts>> = {
   // No administrative line, by the reasoning set out on `adm` above.
   "eh/dakhla": { climate: "atlantic-desert",
     setting: "on a narrow peninsula enclosing a shallow Atlantic lagoon", sea: "atlantic", draw: "season" },
+
+  // ══ SECOND TRANCHE · 50,000 TO 100,000 (09.10.2026) ═══════════════════════════════════════
+  //
+  // These sit BELOW nothing: English indexes secondary views from 50,000, so every one of them
+  // is a live indexable page on all twenty-one views — the same standing as the first tranche.
+  // The band is simply where the long tail of the Delta and the Nile valley lives.
+  //
+  // HOW THE SETTINGS WERE WRITTEN, because this is the band where invention is the real danger.
+  // Wave 1 of the earlier portrait campaign produced five false paragraphs and every one of them
+  // was a plausible-sounding location relation. So the bearing and the distance to the nearest
+  // substantially larger town were COMPUTED from the coordinates the place store already holds
+  // (scratchpad/settings-gen.mjs) and the wording written around that. The distances are given
+  // in words and coarsely rounded on purpose: "some twenty-five kilometres" is what a gazetteer
+  // supports, "twenty-three kilometres" is not.
+  //
+  // `draw` was probed again rather than carried over: of eight plausible candidates in this
+  // band, only Safaga came back with month intent (3 of 5 — september, december, "in 14 days").
+  // Edfu, Baltim, Kharga, Sabratha, Qus, Zouerat and El Marj are all 0 of 5, and several of
+  // those queries return noise rather than the place at all.
+
+  // ── EGYPT · the Delta, second tranche ────────────────────────────────────────────────────
+  "eg/al-jammaliyah": { adm: "Dakahlia", climate: "delta",
+    setting: "some twenty-five kilometres south of Damietta, among the canals behind the coast", wind: "the khamsin" },
+  "eg/minya-al-qamh": { adm: "Sharqia", climate: "delta",
+    setting: "a short way south-west of Zagazig, in the eastern Delta", wind: "the khamsin" },
+  "eg/al-qurayn": { adm: "Sharqia", climate: "delta",
+    setting: "some twenty-five kilometres east of Zagazig, towards the desert margin", wind: "the khamsin" },
+  "eg/awsim": { adm: "Giza", climate: "delta",
+    setting: "a short way west of Shubra el-Kheima, where the cultivation meets the Giza plateau", wind: "the khamsin" },
+  "eg/fuwwah": { adm: "Kafr el-Sheikh", climate: "delta",
+    setting: "on the Rosetta branch north of Damanhur, among its old minarets", wind: "the khamsin" },
+  "eg/el-shorouk": { adm: "Cairo", climate: "desert",
+    setting: "on the desert shelf north-east of Cairo, as a planned city", wind: "the khamsin" },
+  "eg/biyala": { adm: "Kafr el-Sheikh", climate: "delta",
+    setting: "some twenty-five kilometres north-west of Mansoura, in the northern Delta", wind: "the khamsin" },
+  "eg/samannud": { adm: "Gharbia", climate: "delta",
+    setting: "on the Damietta branch just east of Mahalla el-Kubra", wind: "the khamsin" },
+  "eg/al-qanatir-al-khayriyah": { adm: "Qalyubia", climate: "delta",
+    setting: "at the barrages where the Nile divides into its two branches", wind: "the khamsin" },
+  "eg/kafr-az-zayyat": { adm: "Gharbia", climate: "delta",
+    setting: "on the Rosetta branch a short way west of Tanta", wind: "the khamsin" },
+  "eg/hawsh-isa": { adm: "Beheira", climate: "delta",
+    setting: "some twenty-five kilometres south-west of Damanhur, towards the desert edge", wind: "the khamsin" },
+  "eg/minyat-an-nasr": { adm: "Dakahlia", climate: "delta",
+    setting: "some twenty-five kilometres east of Mansoura, in the canal country", wind: "the khamsin" },
+  "eg/al-khankah": { adm: "Qalyubia", climate: "delta",
+    setting: "at the northern edge of the Cairo built-up area, where the Delta begins", wind: "the khamsin" },
+  "eg/diyarb-najm": { adm: "Sharqia", climate: "delta",
+    setting: "some twenty-five kilometres north of Zagazig, in the eastern Delta", wind: "the khamsin" },
+  "eg/sirs-al-layyanah": { adm: "Monufia", climate: "delta",
+    setting: "a short way south of Shibin el-Kom, in the southern Delta", wind: "the khamsin" },
+  "eg/itay-al-barud": { adm: "Beheira", climate: "delta",
+    setting: "some twenty-five kilometres south-east of Damanhur, in the western Delta", wind: "the khamsin" },
+  "eg/shirbin": { adm: "Dakahlia", climate: "delta",
+    setting: "some twenty-five kilometres north-east of Mansoura, towards Lake Manzala", wind: "the khamsin" },
+  "eg/ash-shuhada": { adm: "Monufia", climate: "delta",
+    setting: "a short way north-west of Shibin el-Kom, between the two branches", wind: "the khamsin" },
+  "eg/mashtul-as-suq": { adm: "Sharqia", climate: "delta",
+    setting: "a short way west of Bilbeis, in the eastern Delta", wind: "the khamsin" },
+  "eg/basyun": { adm: "Gharbia", climate: "delta",
+    setting: "some twenty-five kilometres south-west of Kafr el-Sheikh, in the central Delta", wind: "the khamsin" },
+  "eg/hihya": { adm: "Sharqia", climate: "delta",
+    setting: "a short way south-west of Abu Kabir, in the eastern Delta", wind: "the khamsin" },
+  "eg/shibin-al-qanatir": { adm: "Qalyubia", climate: "delta",
+    setting: "a short way north of the Cairo fringe, at the head of the Delta", wind: "the khamsin" },
+  "eg/tala": { adm: "Monufia", climate: "delta",
+    setting: "a short way south-west of Tanta, in the southern Delta", wind: "the khamsin" },
+  "eg/madinat-as-sadat": { adm: "Monufia", climate: "desert",
+    setting: "on the desert road between Cairo and Alexandria, as a planned city", wind: "the khamsin" },
+  "eg/al-qanayat": { adm: "Sharqia", climate: "delta",
+    setting: "just outside Zagazig to the north-west", wind: "the khamsin" },
+  "eg/ad-dilinjat": { adm: "Beheira", climate: "delta",
+    setting: "some twenty-five kilometres south of Damanhur, in the western Delta", wind: "the khamsin" },
+  "eg/abu-al-matamir": { adm: "Beheira", climate: "delta",
+    setting: "where the western Delta cultivation gives out against the desert", wind: "the khamsin" },
+  "eg/quwaysina": { adm: "Monufia", climate: "delta",
+    setting: "a short way north of Banha, in the southern Delta", wind: "the khamsin" },
+  "eg/al-bajur": { adm: "Monufia", climate: "delta",
+    setting: "a short way south of Shibin el-Kom, between the two branches", wind: "the khamsin" },
+  "eg/abu-hummus": { adm: "Beheira", climate: "delta",
+    setting: "a short way north-west of Damanhur, in the western Delta", wind: "the khamsin" },
+  "eg/al-burj": { adm: "Kafr el-Sheikh", climate: "mediterranean",
+    setting: "on the sand bar between Lake Burullus and the sea", sea: "med" },
+  "eg/as-salihiyah-al-jadidah": { adm: "Sharqia", climate: "desert",
+    setting: "on reclaimed desert east of the Delta, as a planned settlement", wind: "the khamsin" },
+  "eg/nabaruh": { adm: "Dakahlia", climate: "delta",
+    setting: "a short way north-west of Mansoura, on the canal network", wind: "the khamsin" },
+  "eg/al-hamul": { adm: "Kafr el-Sheikh", climate: "delta",
+    setting: "in the far north of the Delta, on the land reclaimed around Lake Burullus", wind: "the khamsin" },
+  "eg/kawm-hamadah": { adm: "Beheira", climate: "delta",
+    setting: "some twenty-five kilometres west of Tanta, in the western Delta", wind: "the khamsin" },
+  "eg/dumyat-al-jadidah": { adm: "Damietta", climate: "mediterranean",
+    setting: "on the coast west of the Damietta mouth, as a planned city", sea: "med" },
+  "eg/al-ibrahimiyah": { adm: "Sharqia", climate: "delta",
+    setting: "a short way west of Abu Kabir, in the eastern Delta", wind: "the khamsin" },
+  "eg/izbat-ali-as-sayyid": { adm: "Beheira", climate: "delta",
+    setting: "in the northern Beheira cultivation, back from the coastal lagoons", wind: "the khamsin" },
+  "eg/tukh": { adm: "Qalyubia", climate: "delta",
+    setting: "a short way south of Banha, on the Damietta branch", wind: "the khamsin" },
+  "eg/baltim": { adm: "Kafr el-Sheikh", climate: "mediterranean",
+    setting: "on the open Mediterranean shore north of Lake Burullus", sea: "med" },
+  "eg/birkat-as-sab": { adm: "Monufia", climate: "delta",
+    setting: "a short way north-east of Shibin el-Kom, in the southern Delta", wind: "the khamsin" },
+  "eg/al-husayniyah": { adm: "Sharqia", climate: "delta",
+    setting: "in the north-eastern Delta, where the cultivation runs out towards Lake Manzala", wind: "the khamsin" },
+
+  // ── EGYPT · the Nile valley and the oases, second tranche ────────────────────────────────
+  "eg/al-qusiyah": { adm: "Asyut", climate: "nile-valley",
+    setting: "on the west bank north of Asyut, under the desert scarp", wind: "the khamsin" },
+  "eg/al-minshah": { adm: "Sohag", climate: "nile-valley",
+    setting: "on the east bank a short way south-east of Sohag", wind: "the khamsin" },
+  "eg/abu-qurqas": { adm: "Minya", climate: "nile-valley",
+    setting: "on the west bank south of Minya", wind: "the khamsin" },
+  "eg/matay": { adm: "Minya", climate: "nile-valley",
+    setting: "on the west bank some forty kilometres north of Minya", wind: "the khamsin" },
+  "eg/al-ghanayim": { adm: "Asyut", climate: "nile-valley",
+    setting: "on the east bank south of Asyut", wind: "the khamsin" },
+  "eg/al-badari": { adm: "Asyut", climate: "nile-valley",
+    setting: "on the east bank south of Asyut, below the desert terraces", wind: "the khamsin" },
+  "eg/as-sahil": { adm: "Asyut", climate: "nile-valley",
+    setting: "on the east bank of the valley south of Asyut", wind: "the khamsin" },
+  "eg/al-maraghah": { adm: "Sohag", climate: "nile-valley",
+    setting: "on the west bank a short way north-west of Sohag", wind: "the khamsin" },
+  "eg/juhaynah": { adm: "Sohag", climate: "nile-valley",
+    setting: "on the west bank north-west of Sohag", wind: "the khamsin" },
+  "eg/al-balyana": { adm: "Sohag", climate: "nile-valley",
+    setting: "on the west bank, a short way from the temples of Abydos", wind: "the khamsin" },
+  "eg/farshut": { adm: "Qena", climate: "nile-valley",
+    setting: "on the west bank in the great northward bend of the river", wind: "the khamsin" },
+  "eg/nag-hammadi": { adm: "Qena", climate: "nile-valley",
+    setting: "on the west bank at its barrage, in the river's northward bend", wind: "the khamsin" },
+  "eg/dishna": { adm: "Qena", climate: "nile-valley",
+    setting: "on the east bank west of Qena", wind: "the khamsin" },
+  "eg/qus": { adm: "Qena", climate: "nile-valley",
+    setting: "on the east bank between Qena and Luxor", wind: "the khamsin" },
+  "eg/armant": { adm: "Luxor", climate: "nile-valley",
+    setting: "on the west bank a short way upstream of Luxor", wind: "the khamsin" },
+  "eg/edfu": { adm: "Aswan", climate: "nile-valley",
+    setting: "on the west bank beside its temple, between Luxor and Aswan", wind: "the khamsin" },
+  "eg/daraw": { adm: "Aswan", climate: "nile-valley",
+    setting: "on the east bank a short way below Kom Ombo", wind: "the khamsin" },
+  "eg/biba": { adm: "Beni Suef", climate: "nile-valley",
+    setting: "on the west bank south of Beni Suef", wind: "the khamsin" },
+  "eg/sumusta-al-waqf": { adm: "Beni Suef", climate: "nile-valley",
+    setting: "on the west bank at the southern end of the Beni Suef stretch", wind: "the khamsin" },
+  "eg/ihnasiyah": { adm: "Beni Suef", climate: "nile-valley",
+    setting: "on the west bank beside the mounds of ancient Heracleopolis", wind: "the khamsin" },
+  "eg/al-wasitah": { adm: "Beni Suef", climate: "nile-valley",
+    setting: "on the west bank north of Beni Suef, where the Faiyum channel turns off", wind: "the khamsin" },
+  "eg/as-saff": { adm: "Giza", climate: "nile-valley",
+    setting: "on the east bank upstream of Helwan, under the limestone hills", wind: "the khamsin" },
+  "eg/al-badrashayn": { adm: "Giza", climate: "nile-valley",
+    setting: "on the west bank among the palm groves that cover ancient Memphis", wind: "the khamsin" },
+  "eg/abu-an-numrus": { adm: "Giza", climate: "desert",
+    setting: "on the west bank just south of Giza, against the desert edge", wind: "the khamsin" },
+  "eg/ash-shaykh-zayid": { adm: "Giza", climate: "desert",
+    setting: "on the desert plateau west of Giza, as a planned city", wind: "the khamsin" },
+  "eg/bulaq-abu-al-ila": { adm: "Cairo", climate: "desert",
+    setting: "on the Nile in central Cairo, below the river's east bank quays", wind: "the khamsin" },
+  "eg/ibshaway": { adm: "Faiyum", climate: "desert",
+    setting: "in the west of the Faiyum depression, towards Lake Qarun", wind: "the khamsin" },
+  "eg/itsa": { adm: "Faiyum", climate: "desert",
+    setting: "in the south of the Faiyum depression", wind: "the khamsin" },
+  "eg/tamiyah": { adm: "Faiyum", climate: "desert",
+    setting: "in the north-east of the Faiyum depression", wind: "the khamsin" },
+  // TWO SPELLINGS OF ONE OASIS, and unlike the pairs the sitemap resolved for us, BOTH of these
+  // are in it and both serve a live page — the store holds them twenty-two kilometres apart and
+  // the coordinate check confirms each page matches its own row. So both are written, and each
+  // describes the Kharga depression from its own angle rather than inventing a difference.
+  // Whether two pages should exist for one oasis is a canonical question, not a text one.
+  "eg/al-kharjah": { adm: "New Valley", climate: "desert",
+    setting: "in the Kharga oasis, far out in the Western Desert", wind: "the khamsin" },
+  "eg/al-kharijah": { adm: "New Valley", climate: "desert",
+    setting: "among the palm gardens of the Kharga depression, deep in the Western Desert", wind: "the khamsin" },
+  "eg/safaga": { adm: "Red Sea", climate: "red-sea",
+    setting: "on the Red Sea coast south of Hurghada, below the Eastern Desert hills", sea: "red", draw: "season" },
+
+  // ── LIBYA, second tranche ────────────────────────────────────────────────────────────────
+  "ly/al-marj": { adm: "Marj", climate: "mediterranean",
+    setting: "on the Jebel Akhdar plateau north-east of Benghazi", wind: "the ghibli" },
+  "ly/sabratah": { adm: "Zawiya", climate: "mediterranean",
+    setting: "on the coast beside the Roman theatre of Sabratha", sea: "med", wind: "the ghibli" },
+  "ly/al-hurshah": { adm: "Zawiya", climate: "mediterranean",
+    setting: "just west of Zawiya on the coastal plain", wind: "the ghibli" },
+  "ly/surman": { adm: "Zawiya", climate: "mediterranean",
+    setting: "a short way west of Zawiya, back from the shore", wind: "the ghibli" },
+  "ly/msalatah": { adm: "Murqub", climate: "mediterranean",
+    setting: "in the hills west of Al Khums, above the coast", wind: "the ghibli" },
+  "ly/as-sawani": { adm: "Jafara", climate: "mediterranean",
+    setting: "on the Jefara plain south of Tripoli", wind: "the ghibli" },
+  "ly/tarhuna": { adm: "Murqub", climate: "mediterranean",
+    setting: "inland on the northern edge of the Jebel Nafusa", wind: "the ghibli" },
+  "ly/al-aziziyah": { adm: "Jafara", climate: "desert",
+    setting: "on the Jefara plain south of Tripoli, where the desert air reaches the coast", wind: "the ghibli" },
+
+  // ── MAURITANIA, second tranche ───────────────────────────────────────────────────────────
+  // The harmattan belongs here. The first tranche carried none because its only Mauritanian row
+  // was coastal Nouadhibou; these inland rows are exactly where the dry-season wind defines the
+  // weather, so the gap closes by measurement rather than by tidying.
+  "mr/ksar": { adm: "Nouakchott", climate: "sahel",
+    setting: "in the older heart of Nouakchott, back from the dunes", wind: "the harmattan" },
+  "mr/dar-naim": { adm: "Nouakchott", climate: "sahel",
+    setting: "on the northern edge of Nouakchott, where the city meets the sand", wind: "the harmattan" },
+  "mr/kiffa": { adm: "Assaba", climate: "sahel",
+    setting: "in the Assaba hills of the southern Sahel", wind: "the harmattan" },
+  "mr/kaedi": { adm: "Gorgol", climate: "sahel",
+    setting: "on the Senegal River at the southern edge of the country", wind: "the harmattan" },
+  "mr/nema": { adm: "Hodh Ech Chargui", climate: "sahel",
+    setting: "in the far south-east, at the end of the road from the capital", wind: "the harmattan" },
+  // MBERA IS THE REFUGEE CAMP, not a town — the fact-check turned it up (the Wikipedia hit is
+  // UNHCR's overview of activities there). The row stays, because the weather matters more to
+  // the people living there than it does almost anywhere else on this list, and the page is
+  // live and indexable either way. But the prose is kept strictly geographic and climatic: no
+  // visitor framing, no `draw`, nothing that would read as a destination.
+  "mr/mbera": { adm: "Hodh Ech Chargui", climate: "sahel",
+    setting: "in the far south-east, near the Malian border", wind: "the harmattan" },
+  "mr/zouerat": { adm: "Tiris Zemmour", climate: "desert",
+    setting: "beside the iron ore mountains of the northern Sahara", wind: "the harmattan" },
 };
 
 /** The climate type in the words an English weather page uses. */
