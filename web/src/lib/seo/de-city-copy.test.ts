@@ -516,13 +516,95 @@ describe("Lead der Nebenansichts-Beschreibungen", () => {
   it("ist am gemeinsamen Bauort eingehängt, vor dem sonnengeometrischen Absatz", () => {
     const src = readFileSync(join(__dirname, "city-vertical-meta.ts"), "utf8");
     expect(src, "deVerticalLead nicht aufgerufen").toContain("deVerticalLead(");
-    // Die Absicht ist die Rangfolge: der deutsche Lead VOR dem sonnengeometrischen Absatz.
-    // Zwischen beiden duerfen weitere LAENDERTORE stehen - seit dem 05.10.2026 haengt dort
-    // auch das franzoesische (frCityCopy, lib/seo/fr-city-copy), und die Tore schliessen
-    // einander per Konstruktion aus, weil jedes SEINE Sprache UND sein Land verlangt. Die
-    // urspruengliche Regex verlangte die beiden Aufrufe unmittelbar nebeneinander und waere
-    // an jedem weiteren Tor rot geworden, ohne dass die Rangfolge verletzt waere.
-    expect(src, "Rangfolge vertauscht").toMatch(/deVerticalLead\([^)]*\)[\s\S]{0,200}?\?\?\s*cityVerticalContext\(/);
+
+    // ── DIE ZUSICHERUNG IST DIE RANGFOLGE, ALSO WIRD DIE RANGFOLGE GEPRUEFT ────────────────
+    //
+    // Die Absicht: der deutsche Lead VOR dem sonnengeometrischen Absatz. Zwischen beiden duerfen
+    // weitere LAENDERTORE stehen; sie schliessen einander per Konstruktion aus, weil jedes SEINE
+    // Sprache UND sein Land verlangt.
+    //
+    // Dieser Test hat die Rangfolge zweimal ueber den ABSTAND geprueft, und beide Male ist der
+    // Abstand gewachsen, ohne dass die Rangfolge verletzt war:
+    //
+    //     1. Fassung   die beiden Aufrufe unmittelbar nebeneinander
+    //                  -> rot am franzoesischen Tor (05.10.2026)
+    //     2. Fassung   ein Fenster von 200 Zeichen
+    //                  -> rot bei fuenf Toren (nl, da, pl, ja dazu), gemessen 271 Zeichen
+    //
+    // Das Fenster auf 400 zu setzen waere der dritte Durchgang derselben Lockerung und beim
+    // sechsten Markt wieder rot — und Hochsetzen ist von Abschwaechen nicht zu unterscheiden
+    // ([[schwelle-aus-dem-zufall-statt-aus-der-hand]]). Ein Abstand in Zeichen ist auch gar nicht
+    // die Eigenschaft, um die es geht: er misst, wie viele Tore dazwischenstehen, und das ist
+    // erlaubt.
+    //
+    // Gemessen wird darum die Stellung der beiden in DERSELBEN `??`-KETTE. Das ist die Semantik
+    // der Zusicherung: `??` faellt von links nach rechts durch, also entscheidet die Position in
+    // der Kette, wer zuerst gefragt wird. Dass beide in einer Kette stehen, gehoert ausdruecklich
+    // dazu — haette `cityVerticalContext` eine eigene Anweisung, waere die Rangfolge keine
+    // Rangfolge mehr, und eine Pruefung, die nur die Reihenfolge im Datei-Text vergleicht, waere
+    // schwaecher als das Fenster, das sie ersetzt.
+    const chainOperanden = (quelle: string, nadel: string): string[] => {
+      const i = quelle.indexOf(nadel);
+      if (i === -1) return [];
+      // Die INNERSTE Klammergruppe, die die Nadel umschliesst. Die Kette ist hier das erste
+      // Argument von `composeMetaDesc(...)`, liegt also eine Klammerebene tief — ein Zaehler, der
+      // bei der Anweisung beginnt, sieht ihre `??` nie auf Tiefe 0 und trennt dann gar nicht.
+      let tiefe = 0, auf = -1;
+      for (let k = i - 1; k >= 0; k--) {
+        const c = quelle[k];
+        if (c === ")" || c === "]") tiefe++;
+        else if (c === "(" || c === "[") {
+          if (tiefe === 0) { auf = k; break; }
+          tiefe--;
+        } else if (c === ";" || c === "}") break; // ueber die Anweisungsgrenze hinaus nicht suchen
+      }
+      if (auf === -1) return [];
+      let zu = -1;
+      tiefe = 0;
+      for (let k = auf + 1; k < quelle.length; k++) {
+        const c = quelle[k];
+        if (c === "(" || c === "[") tiefe++;
+        else if (c === ")" || c === "]") {
+          if (tiefe === 0) { zu = k; break; }
+          tiefe--;
+        }
+      }
+      if (zu === -1 || zu < i) return [];
+      const inhalt = quelle.slice(auf + 1, zu)
+        // Kommentarzeilen raus: in der Kette steht ein niederlaendischer Kommentarblock, und ein
+        // `??` in einem Kommentar waere ein Operand, den es nicht gibt.
+        .split("\n").filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(l)).join("\n");
+      // Auf `??` der obersten Ebene DIESER Gruppe trennen: ein Operand traegt Klammern mit
+      // Argumenten, und ein `??` darin gehoerte einer inneren Kette.
+      const teile: string[] = [];
+      tiefe = 0;
+      let start = 0;
+      for (let k = 0; k < inhalt.length; k++) {
+        const c = inhalt[k];
+        if (c === "(" || c === "[") tiefe++;
+        else if (c === ")" || c === "]") tiefe--;
+        else if (tiefe === 0 && c === "?" && inhalt[k + 1] === "?") {
+          teile.push(inhalt.slice(start, k));
+          start = k + 2;
+          k++;
+        }
+      }
+      teile.push(inhalt.slice(start));
+      return teile;
+    };
+
+    const kette = chainOperanden(src, "cityVerticalContext(");
+    const iDe = kette.findIndex((t) => t.includes("deVerticalLead("));
+    const iAllgemein = kette.findIndex((t) => t.includes("cityVerticalContext("));
+    expect(iAllgemein, "cityVerticalContext steht in keiner ??-Kette mehr").toBeGreaterThanOrEqual(0);
+    expect(
+      iDe,
+      "deVerticalLead steht nicht in derselben ??-Kette wie cityVerticalContext — die Rangfolge ist dann keine",
+    ).toBeGreaterThanOrEqual(0);
+    expect(
+      iDe,
+      `Rangfolge vertauscht: deVerticalLead ist Operand ${iDe}, cityVerticalContext Operand ${iAllgemein} derselben ??-Kette`,
+    ).toBeLessThan(iAllgemein);
   });
 });
 
