@@ -42,6 +42,7 @@ import { alpineCityCopy } from "@/lib/seo/alpine-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { maghrebCityCopy } from "@/lib/seo/maghreb-city-copy";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
+import { plCityCopy } from "@/lib/seo/pl-city-copy";
 import { jaCityCopy } from "@/lib/seo/ja-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { brCityCopy } from "@/lib/seo/br-city-copy";
@@ -328,6 +329,10 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
   // van deze pagina (lib/seo/nl-city-copy). Overal elders undefined, en de aanroeper laat
   // haar dan weg — in het slechtste geval ontbreekt er dus een alinea.
   const nlContext = nlCityCopy("farming", lang, city);
+  // Polski akapit, wyłącznie dla polskich miejscowości na polskiej wersji tej strony
+  // (lib/seo/pl-city-copy). Wszędzie indziej undefined, a wywołujący wtedy go pomija — w
+  // najgorszym razie brakuje więc akapitu, nigdy nie pojawia się akapit błędny.
+  const plContext = plCityCopy("farming", lang, city);
   // Y el párrafo español para los municipios españoles, con la misma puerta: lengua `es`
   // Y país ES. Fuera de ahí devuelve undefined y ViewProse lo descarta.
   const esContext = esCityCopy("farming", lang, city);
@@ -654,7 +659,7 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
 
 
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[siteStory, sunContext, deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, itContext, esContext, jaContext, elContext]} />
+      <ViewProse paragraphs={[siteStory, sunContext, deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, plContext, itContext, esContext, jaContext, elContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

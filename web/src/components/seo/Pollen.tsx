@@ -27,6 +27,7 @@ import { alpineCityCopy } from "@/lib/seo/alpine-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { maghrebCityCopy } from "@/lib/seo/maghreb-city-copy";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
+import { plCityCopy } from "@/lib/seo/pl-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { brCityCopy } from "@/lib/seo/br-city-copy";
 import { lusoCityCopy } from "@/lib/seo/lusofonia-city-copy";
@@ -138,6 +139,10 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
   // van deze pagina (lib/seo/nl-city-copy). Overal elders undefined, en de aanroeper laat
   // haar dan weg — in het slechtste geval ontbreekt er dus een alinea.
   const nlContext = nlCityCopy("pollen", lang, city);
+  // Polski akapit, wyłącznie dla polskich miejscowości na polskiej wersji tej strony
+  // (lib/seo/pl-city-copy). Wszędzie indziej undefined, a wywołujący wtedy go pomija — w
+  // najgorszym razie brakuje więc akapitu, nigdy nie pojawia się akapit błędny.
+  const plContext = plCityCopy("pollen", lang, city);
   // Y el párrafo español para los municipios españoles, con la misma puerta: lengua `es`
   // Y país ES. Fuera de ahí devuelve undefined y ViewProse lo descarta.
   const esContext = esCityCopy("pollen", lang, city);
@@ -699,7 +704,7 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
       {hasData && <AdInArticle />}
     {/* Ortsabsatz direkt vor den Fragen – derselbe Platz wie auf den übrigen Ansichten
         (ViewProse, v1.26.11). Diese Seite trug als einzige Stadtansicht gar keinen. */}
-    <ViewProse paragraphs={[deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, itContext, esContext, elContext]} />
+    <ViewProse paragraphs={[deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, plContext, itContext, esContext, elContext]} />
     <FaqList faqs={faqs} lang={lang} />
       {hasData && (
         <>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { frViewTitle } from "@/lib/seo/fr-city-copy";
+import { plViewTitle } from "@/lib/seo/pl-city-copy";
 import { notFound } from "next/navigation";
 import { countryName } from "@/lib/seo/place-format";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
@@ -53,7 +54,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // dehors : cette requête-là est institutionnelle et cette page ne la sert pas.
   const title = riverCity
     ? ps(lang, "flood.metaTitleRiver", { river: localizedRiverName(riverCity.slug ?? "", lang) })
-    : (frViewTitle("flood", cityLabelWithRegion(cityLoc, city, lang), lang, city)
+  // A po polsku: wspólny szablon mówił „ryzyko powodzi, przepływ rzeki", a zmierzone hasła są
+  // dwa i oba inne. W jednej serii Trendów PL `stan wody` 26,3 przy `zagrożenie powodziowe` 0,2,
+  // ale z nazwą miejscowości autouzupełnianie podpowiada właśnie „zagrożenie powodziowe" na
+  // MEDIANIE POZYCJI 1 w 11 z 22 list. Dlatego `stan wody` prowadzi, a drugie stoi za
+  // separatorem. Patrz lib/seo/pl-city-copy.
+    : (plViewTitle("flood", cityLoc, lang, city)
+      ?? frViewTitle("flood", cityLabelWithRegion(cityLoc, city, lang), lang, city)
       ?? ps(lang, "flood.metaTitle", { city: cityLabelWithRegion(cityLoc, city, lang) }));
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.

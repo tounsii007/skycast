@@ -7,6 +7,7 @@ import { brCityCopy, brViewTitle } from "@/lib/seo/br-city-copy";
 import { lusoCityCopy } from "@/lib/seo/lusofonia-city-copy";
 import { itCityCopy, itViewTitle } from "@/lib/seo/it-city-copy";
 import { nlViewTitle } from "@/lib/seo/nl-city-copy";
+import { plViewTitle } from "@/lib/seo/pl-city-copy";
 import { elCityCopy, elViewDesc, elViewTitle } from "@/lib/seo/el-city-copy";
 import { frViewTitle } from "@/lib/seo/fr-city-copy";
 import { notFound } from "next/navigation";
@@ -70,6 +71,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ?? ptViewTitle("pollen", cityTitle, lang, city)
     ?? brViewTitle("pollen", cityTitle, lang, city)
     ?? nlViewTitle("pollen", cityTitle, lang, city)
+    ?? plViewTitle("pollen", cityTitle, lang, city)
     // E le localita italiane sulla versione italiana, dove il gabarito comune elencava
     // «graminacee, betulla e ambrosia». Misurato il 06.10.2026 con l'intenzione allergica
     // davanti: allergia graminacee 23,8 · allergia parietaria 4,2 · allergia ambrosia 3,2 ·

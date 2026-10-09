@@ -32,6 +32,7 @@ import { deCityCopy } from "@/lib/seo/de-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { maghrebCityCopy } from "@/lib/seo/maghreb-city-copy";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
+import { plCityCopy } from "@/lib/seo/pl-city-copy";
 import { jaCityCopy } from "@/lib/seo/ja-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { brCityCopy } from "@/lib/seo/br-city-copy";
@@ -245,6 +246,10 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
   // van deze pagina (lib/seo/nl-city-copy). Overal elders undefined, en de aanroeper laat
   // haar dan weg — in het slechtste geval ontbreekt er dus een alinea.
   const nlContext = nlCityCopy("longrange", lang, city);
+  // Polski akapit, wyłącznie dla polskich miejscowości na polskiej wersji tej strony
+  // (lib/seo/pl-city-copy). Wszędzie indziej undefined, a wywołujący wtedy go pomija — w
+  // najgorszym razie brakuje więc akapitu, nigdy nie pojawia się akapit błędny.
+  const plContext = plCityCopy("longrange", lang, city);
   // El párrafo español para municipios españoles — misma puerta, lengua `es` y país ES.
   const esContext = esCityCopy("longrange", lang, city);
   // Japanischer Absatz, nur fuer japanische Orte auf der japanischen Fassung
@@ -282,6 +287,7 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
         {lusoContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{lusoContext}</p>}
         {itContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{itContext}</p>}
         {nlContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{nlContext}</p>}
+        {plContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{plContext}</p>}
         {esContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{esContext}</p>}
         {jaContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{jaContext}</p>}
         {elContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{elContext}</p>}

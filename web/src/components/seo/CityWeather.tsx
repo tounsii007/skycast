@@ -55,6 +55,7 @@ import { brCityCopy, brCityFaq } from "@/lib/seo/br-city-copy";
 import { lusoCityCopy, lusoCityFaq } from "@/lib/seo/lusofonia-city-copy";
 import { itCityCopy, itCityFaq } from "@/lib/seo/it-city-copy";
 import { nlCityFaq, nlCityProfile } from "@/lib/seo/nl-city-copy";
+import { plCityFaq, plCityProfile } from "@/lib/seo/pl-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { jaCityCopy } from "@/lib/seo/ja-city-copy";
 import { elCityCopy, elCityFaq } from "@/lib/seo/el-city-copy";
@@ -854,6 +855,10 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // niet verzonnen. Lege lijst voor elke andere taal en elk ander land.
   // Zie lib/seo/nl-city-copy (nlCityFaq).
   faqs.push(...nlCityFaq(lang, city, cityLoc));
+  // I dwa pytania polskie, z tą samą bramą: `długoterminowa` to drugie największe słowo tego
+  // rynku (166 z 249 list autouzupełniania, mediana pozycji 2) i jedyne, które nie zmieściło
+  // się w tytule — tu dostaje całą odpowiedź. Patrz lib/seo/pl-city-copy (plCityFaq).
+  faqs.push(...plCityFaq(lang, city, cityLoc));
   // Και εκείνες που κάνει το «Οι χρήστες ρωτούν επίσης» του Google για τους ελληνικούς τόπους:
   // ο τύπος του κλίματος, ο άνεμος με δικό του όνομα, η θερμοκρασία της θάλασσας — και, για ένα
   // λιμάνι, το ΑΠΑΓΟΡΕΥΤΙΚΟ ΑΠΟΠΛΟΥ, που κρίνεται στα μποφόρ και όχι στη βροχή και δεν έχει
@@ -943,7 +948,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // unterhalb von 50.000 Einwohnern ueberhaupt indexiert wird — bisher gar keinen eigenen Satz.
   const cityProfile = variant
     ? null
-    : (cityDescOverride(city, lang, cityLoc) ?? deCityProfile(lang, city) ?? frCityCopy("weather", lang, city) ?? frQuartierPhrase(lang, city) ?? maghrebCityCopy("weather", lang, city) ?? ptCityCopy("weather", lang, city) ?? brCityCopy("weather", lang, city) ?? lusoCityCopy("weather", lang, city) ?? nlCityProfile(lang, city) ?? itCityCopy("weather", lang, city) ?? esCityCopy("weather", lang, city) ?? jaCityCopy("weather", lang, city) ?? elCityCopy("weather", lang, city)
+    : (cityDescOverride(city, lang, cityLoc) ?? deCityProfile(lang, city) ?? frCityCopy("weather", lang, city) ?? frQuartierPhrase(lang, city) ?? maghrebCityCopy("weather", lang, city) ?? ptCityCopy("weather", lang, city) ?? brCityCopy("weather", lang, city) ?? lusoCityCopy("weather", lang, city) ?? nlCityProfile(lang, city) ?? plCityProfile(lang, city) ?? itCityCopy("weather", lang, city) ?? esCityCopy("weather", lang, city) ?? jaCityCopy("weather", lang, city) ?? elCityCopy("weather", lang, city)
         // And the English paragraph for Egypt, Libya, Mauritania and Western Sahara, last in
         // the chain because it is the widest of the English doors: 144 of the 186 cities over
         // 50,000 in those four countries carry no hand-written portrait, so their main page had
