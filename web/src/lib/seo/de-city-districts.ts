@@ -63,10 +63,14 @@
  * (zehn Fortsetzungen: hamburg · 16 tage · heute · 3 tage · morgen · aktuell · regenradar).
  *
  * Ausgeschlossen sind Verwaltungseinheiten (bezirk-dudweiler, bezirk-halberg,
- * samtgemeinde-papenteich, amt-mittelholstein), Doppelslugs (saalfeld-saale,
- * lutherstadt-eisleben, senftenberg-zly-komorow, universitats-und-hansestadt-greifswald),
- * zwei Nicht-Gemeinden (mettnau, huppeler) und berg-en-dal, eine niederländische Gemeinde, die
- * als deutscher Ort geführt wird. Das sind Tor- und Datenfragen, keine Textfragen.
+ * samtgemeinde-papenteich, amt-mittelholstein), zwei Nicht-Gemeinden (mettnau, huppeler) und
+ * berg-en-dal, eine niederländische Gemeinde, die als deutscher Ort geführt wird.
+ *
+ * Die Doppelslugs sind seit dem 09.10.2026 keine offene Frage mehr, sondern in
+ * duplicate-place-redirects.ts entschieden: `eisleben-lutherstadt` und
+ * `senftenberg-zly-komorow` leiten auf die bleibende Seite (2,6 bzw. 3,3 km Abstand, live
+ * geprüft). `greifswald` kanonisierte ohnehin schon auf den langen Slug, und `saalfeld-saale`
+ * blieb draußen, weil 6,5 km zu viel sind, um „derselbe Ort" zu behaupten.
  *
  * ERZEUGT aus der Messung (scratchpad/erzeuge_stadtteile.py), nicht von Hand getippt.
  */

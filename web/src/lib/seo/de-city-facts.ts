@@ -804,12 +804,6 @@ export const DE_STADT_FAKTEN: Record<string, DeStadtFakten> = {
     praegung: "so weit im Osten setzt sich das kontinentale Wetter durch: kalte Winter, heiße und trockene Sommer, wenig Regen",
     zweitens: "über dem breiten Odertal steht im Herbst lange Nebel, und im Winter trägt der Ostwind trockene Kälte heran",
   },
-  "eisleben-lutherstadt": {
-    land: "Sachsen-Anhalt",
-    lage: "am Ostrand des Harzes in der Mansfelder Mulde",
-    praegung: "der Harz liegt genau im Westen und nimmt der Luft den Regen, bevor sie die Mulde erreicht",
-    zweitens: "was als Wind ankommt, ist über das Gebirge gestiegen und entsprechend trocken; die Gegend zählt zu den niederschlagsärmsten des Landes",
-  },
   eislingen: {
     land: "Baden-Württemberg",
     lage: "im Filstal zwischen Schurwald und Albtrauf",
@@ -2051,6 +2045,12 @@ export const DE_STADT_FAKTEN: Record<string, DeStadtFakten> = {
     lage: "an der Lippe nördlich von Dortmund, am Übergang zur Westfälischen Bucht",
     praegung: "hier endet das Ruhrgebiet und die offene Bucht beginnt, sodass der Westwind von Norden her freien Zugang hat",
     zweitens: "im Lippetal sammelt sich an klaren Nächten Kaltluft, und über dem Fluss steht am Morgen Nebel",
+  },
+  "lutherstadt-eisleben": {
+    land: "Sachsen-Anhalt",
+    lage: "am Ostrand des Harzes in der Mansfelder Mulde",
+    praegung: "der Harz liegt genau im Westen und nimmt der Luft den Regen, bevor sie die Mulde erreicht",
+    zweitens: "was als Wind ankommt, ist über das Gebirge gestiegen und entsprechend trocken; die Gegend zählt zu den niederschlagsärmsten des Landes",
   },
   magdeburg: {
     land: "Sachsen-Anhalt",
