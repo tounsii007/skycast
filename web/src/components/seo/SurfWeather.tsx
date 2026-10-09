@@ -38,6 +38,7 @@ import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
+import { fiCityCopy } from "@/lib/seo/fi-city-copy";
 import { daCityCopy } from "@/lib/seo/da-city-copy";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
@@ -80,6 +81,11 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
   // tot 07.10.2026 in GEEN enkele taallaag een alinea. Undefined overal elders — en ook
   // landinwaarts, want een zin over golven hoort niet onder een plaats in Twente.
   const nlContext = nlCityCopy("surf", lang, city);
+  // Finnischer Absatz, nur fuer finnische Orte auf der finnischen Fassung dieser Seite
+  // (lib/seo/fi-city-copy). Die gemeinsame finnische Reihe sagt „16 päivän ennuste" — ein
+  // Horizontwort, das in NULL von 199 gemessenen Autovervollstaendigungslisten vorkommt;
+  // gesucht werden 10 vrk und 15 vrk. undefined ueberall sonst, und ViewProse verwirft das.
+  const fiContext = fiCityCopy("surf", lang, city);
   // Dansk afsnit, kun for danske steder paa den danske udgave af denne side
   // (lib/seo/da-city-copy). Overalt ellers undefined, og linjen falder bort.
   const daContext = daCityCopy("surf", lang, city);
@@ -367,6 +373,9 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
       )}
       {nlContext && (
         <p className="max-w-[75ch] px-1 text-sm leading-relaxed text-ink-soft">{nlContext}</p>
+      )}
+      {fiContext && (
+        <p className="max-w-[75ch] px-1 text-sm leading-relaxed text-ink-soft">{fiContext}</p>
       )}
       {daContext && (
         <p className="max-w-[75ch] px-1 text-sm leading-relaxed text-ink-soft">{daContext}</p>

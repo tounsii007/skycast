@@ -3,6 +3,7 @@ import { deViewTitle } from "@/lib/seo/de-city-copy";
 import { daViewTitle } from "@/lib/seo/da-city-copy";
 import { alpineViewTitle } from "@/lib/seo/alpine-city-copy";
 import { nlViewTitle } from "@/lib/seo/nl-city-copy";
+import { fiViewTitle } from "@/lib/seo/fi-city-copy";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
@@ -58,6 +59,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = alpineViewTitle("uv", cityTitle, lang, city)
     ?? deViewTitle("uv", cityTitle, lang, city)
     ?? nlViewTitle("uv", cityTitle, lang, city)
+    ?? fiViewTitle("uv", cityTitle, lang, city)
     ?? daViewTitle("uv", cityTitle, lang, city)
     ?? ps(lang, "uv.metaTitle", { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's

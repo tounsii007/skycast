@@ -91,7 +91,9 @@ import {
   SOLEIL,
   depIn,
   estPageFrFr,
+  frHomonymes,
   frSpotFaits,
+  frTerritoire,
   frVilleFaits,
   regDe,
   type FrVilleFaits,
@@ -563,17 +565,77 @@ export function frQuartierPhrase(lang: string, place: FrVilleRef): string | unde
   return frInterpolate(`${nom} se trouve à environ ${km} km ${s.direction} de {city}.`, { city: ville }, false);
 }
 
+/**
+ * LE NOM À INSÉRER : l'étiquette, ou l'étiquette suivie de son territoire quand — et SEULEMENT
+ * quand — un homonyme d'un autre territoire français livrerait le MÊME titre, caractère pour
+ * caractère.
+ *
+ * La condition est la DÉFINITION de la collision, évaluée en code plutôt que recopiée en liste,
+ * et c'est ce qui rend l'ajout minimal : il ne peut ni manquer une page ni en toucher une qui
+ * n'en a pas besoin. Mesuré le 09.10.2026 sur les 631 clés × les neuf titres de la couche
+ * (frCityTitle + huit vues), 5 129 titres rendus — dix-huit collisions, toutes sur les trois
+ * noms de FR_HOMONYMES, et la condition en qualifie exactement dix-huit.
+ *
+ * CE QUI SE DISTINGUE DÉJÀ TOUT SEUL reste donc intact, et c'est le résultat qui a décidé de la
+ * forme de ce correctif :
+ *
+ *   • `frCityTitle` et `farming` portent le CODE POSTAL, et deux communes homonymes n'ont
+ *     jamais le même — « Météo agricole Saint-Denis (97400) » contre « (93200) ». Zéro
+ *     collision sur ces deux-là avant comme après. Leur ajouter le territoire aurait écrit
+ *     « Météo agricole Saint-Denis (La Réunion) (97400) » : deux parenthèses pour rien.
+ *   • `surf` a sa propre porte (`eau: "mer"`) et ne sort pas pour les trois homonymes de
+ *     métropole, qui sont tous à l'intérieur des terres. Pas de deuxième titre, pas de
+ *     collision, pas de qualificatif.
+ *
+ * Restent les six vues sans jeton distinctif — air, heat, fire, nowcast, flood, pollen — soit
+ * 6 × 3 = 18 titres, tous du côté réunionnais. Ce que cela coûte est mesuré : la queue survit
+ * sur 3 de ces 6 au lieu de 6, parce que la tête s'allonge de treize unités et que clampTitle
+ * abandonne la queue d'abord. C'est exactement l'ordre voulu — le jeton qui distingue est dans
+ * la TÊTE, donc il ne peut pas être coupé.
+ *
+ * L'ÉTIQUETTE DU JUMEAU EST SUPPOSÉE ÉGALE À LA NÔTRE, et c'est vrai par construction de
+ * FR_HOMONYMES : les deux clés ne partagent ce test que parce qu'elles partagent le slug, et la
+ * mesure du 09.10.2026 montre que les étiquettes homonymes SONT les slugs homonymes. Si un jour
+ * elles divergeaient, la seule conséquence serait un qualificatif de trop sur une page qui n'en
+ * a pas besoin — jamais un titre partagé, puisque le garde-fou compte les collisions rendues.
+ */
+function nomDesambigue(
+  label: string,
+  place: FrVilleRef,
+  brut: (nom: string, f: FrVilleFaits | undefined) => string | undefined,
+): string {
+  // La métropole garde le nom nu — 597 des 631 lignes sortent ici, avant toute recherche.
+  const terr = frTerritoire(place);
+  if (!terr) return label;
+  const mien = brut(label, frVilleFaits(place));
+  if (!mien) return label;
+  for (const jumeau of frHomonymes(place)) {
+    if (brut(label, jumeau) === mien) return `${label} (${terr})`;
+  }
+  return label;
+}
+
+/** Le titre de la page principale AVANT la coupe, pour une fiche donnée — la fonction que
+ *  `nomDesambigue` rejoue avec la fiche du jumeau pour savoir s'il y a collision. */
+function cityBrut(nom: string, f: FrVilleFaits | undefined): string {
+  const cp = f?.cp;
+  return frInterpolate(cp ? CITY_TITRE.avecCp! : CITY_TITRE.sansCp, { city: nom, cp }, false);
+}
+
 export function frCityTitle(label: string, lang: string, place: FrVilleRef): string | undefined {
   if (!estPageFrFr(lang, place.countryCode)) return undefined;
-  const cp = frVilleFaits(place)?.cp;
-  const gabarit = cp ? CITY_TITRE.avecCp! : CITY_TITRE.sansCp;
-  const titre = frInterpolate(gabarit, { city: label, cp }, false);
-  // `frKeep` ET PAS `label`, pour la raison écrite au long sous frViewTitle. Ici c'est MESURÉ
+  // Le code postal distingue déjà les homonymes ici (mesuré : 631 titres, 631 distincts), donc
+  // cet appel ne change aucun titre d'aujourd'hui. Il est là pour que la promesse soit
+  // STRUCTURELLE : le jour où une commune homonyme arrive sans code postal — quatre lignes de
+  // la table n'en ont pas —, les deux pages porteraient le même <title> en silence.
+  const label2 = nomDesambigue(label, place, cityBrut);
+  const titre = cityBrut(label2, frVilleFaits(place));
+  // `frKeep` ET PAS `label2` nu, pour la raison écrite au long sous frViewTitle. Ici c'est MESURÉ
   // comme un non-événement — les deux gabarits ouvrent sur « Météo {city} », aucune préposition
-  // devant la fente, donc sur les 626 lignes de la table l'étiquette est dans la chaîne 626 fois
+  // devant la fente, donc sur les 631 lignes de la table l'étiquette est dans la chaîne 631 fois
   // et `frKeep` la rend telle quelle. Ce qui change, c'est qu'une rédaction future qui écrirait
   // « Météo à {city} » ne jetterait pas le `keep` en silence.
-  return clampTitle(titre, undefined, frKeep(titre, label));
+  return clampTitle(titre, undefined, frKeep(titre, label2));
 }
 
 /**
@@ -917,10 +979,13 @@ const VUE_TITRES: Record<FrViewTitreVue, Titre> = {
  * Le Havre, Les Sables-d'Olonne, Le Touquet-Paris-Plage, Le Tampon, Les Abymes.
  *
  * CE QUE LA MESURE DIT AUSSI, et c'est la moitié qu'il faut écrire : aucune de ces 30 pages ne
- * perdait son nom. Mesuré le même jour sur les 626 × 6 titres — 0 au-dessus du budget, 0 sans
- * la forme insérée. La tête de chaque gabarit tient pour le nom le plus large de la table, donc
- * la coupure tombait au tiret et le nom restait dedans par construction. Ce qui était éteint,
- * c'était l'ASSURANCE, pas le toit : le jour où une tête s'allonge, ou qu'un gabarit met le
+ * perdait son nom. Remesuré le 09.10.2026 sur les 631 lignes × les neuf titres de la couche
+ * (5 129 titres rendus — les deux premiers comptes de cette passe disaient « 626 × 6 », avant
+ * que NC et PF n'entrent dans FR_CC et avant que `nowcast` et `flood` n'aient leur gabarit
+ * propre) : 0 au-dessus du budget, 0 sans la forme insérée. La tête de chaque gabarit tient
+ * pour le nom le plus large de la table, donc la coupure tombait au tiret et le nom restait
+ * dedans par construction. Ce qui était éteint, c'était l'ASSURANCE, pas le toit : le jour où
+ * une tête s'allonge, ou qu'un gabarit met le
  * mot-clé avant le nom comme onze langues le font (voir title-clamp.ts), ces 30 communes
  * perdraient leur nom en silence et partageraient un <title>.
  *
@@ -928,6 +993,21 @@ const VUE_TITRES: Record<FrViewTitreVue, Titre> = {
  * le féminin et l'élidé ne fusionnent PAS — « à La Rochelle », « à L'Aquila » gardent le nom
  * entier — donc on ne peut pas retirer l'article de l'étiquette à l'aveugle.
  */
+/** Le titre d'une vue AVANT la coupe, pour une fiche donnée — ou undefined là où la vue se
+ *  taira. Même rôle que cityBrut : `nomDesambigue` le rejoue avec la fiche du jumeau.
+ *
+ *  LE TITRE PORTE LA MÊME PORTE QUE LE PARAGRAPHE, et il ne la portait pas : trouvé le
+ *  09.10.2026 en relisant le rendu, « Surf report Troyes » et « Surf report Annecy » sortaient
+ *  pour des communes sans mer, alors que frCityCopy ne leur écrivait rien. Un titre vaut une
+ *  promesse ; celle-là était vide. La porte est ICI et pas chez l'appelant, pour que le test de
+ *  collision voie le silence du jumeau comme ce qu'il est : l'absence de deuxième titre. */
+function vueBrut(view: FrViewTitreVue, nom: string, f: FrVilleFaits | undefined): string | undefined {
+  if (view === "surf" && f?.eau !== "mer") return undefined;
+  const t = VUE_TITRES[view];
+  const cp = t.avecCp ? f?.cp : undefined;
+  return frInterpolate(cp ? t.avecCp! : t.sansCp, { city: nom, cp }, false);
+}
+
 export function frViewTitle(
   view: FrViewTitreVue,
   label: string,
@@ -936,16 +1016,12 @@ export function frViewTitle(
 ): string | undefined {
   if (!estPageFrFr(lang, place.countryCode)) return undefined;
   const f = frVilleFaits(place);
-  // LE TITRE PORTE LA MÊME PORTE QUE LE PARAGRAPHE, et il ne la portait pas : trouvé le
-  // 09.10.2026 en relisant le rendu, « Surf report Troyes » et « Surf report Annecy » sortaient
-  // pour des communes sans mer, alors que frCityCopy ne leur écrivait rien. Un titre vaut une
-  // promesse ; celle-là était vide.
-  if (view === "surf" && f?.eau !== "mer") return undefined;
-  const t = VUE_TITRES[view];
-  const cp = t.avecCp ? f?.cp : undefined;
-  const gabarit = cp ? t.avecCp! : t.sansCp;
-  const titre = frInterpolate(gabarit, { city: label, cp }, false);
-  return clampTitle(titre, undefined, frKeep(titre, label));
+  if (!vueBrut(view, label, f)) return undefined;
+  // Le territoire entre parenthèses, et seulement si le jumeau livrerait le même titre — voir
+  // nomDesambigue. Dix-huit titres concernés sur 5 129, tous réunionnais.
+  const label2 = nomDesambigue(label, place, (nom, fj) => vueBrut(view, nom, fj));
+  const titre = vueBrut(view, label2, f)!;
+  return clampTitle(titre, undefined, frKeep(titre, label2));
 }
 
 /** Pour le garde-fou : les gabarits bruts. */

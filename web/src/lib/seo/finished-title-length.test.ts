@@ -247,9 +247,14 @@ describe("the templates that build a title from a place name run it through the 
      // der Route — und sie faengt sie als ROTES MAIN, nicht im Lauf der aendernden Sitzung. Die
      // Entscheidung dagegen, sie zu lockern, bleibt die der griechischen Schicht; hier werden
      // nur die zwei Token nachgezogen.
-     /clampTitle\(alpineTitle \?\? deTitle \?\? frTitle \?\? maghrebTitle \?\? ptTitle \?\? brTitle \?\? lusoTitle \?\? nlTitle \?\? daTitle \?\? jaTitle \?\? itTitle \?\? elTitle \?\? \(vs \?/],
+     // `fiTitle`/`fiFbTitle` eingehaengt 09.10.2026 (finnische Ortsschicht,
+     // lib/seo/fi-city-copy), in DERSELBEN Aenderung wie die Kette. Und diesmal hat die
+     // woertliche Nadel ihren Preis zurueckgezahlt: die erste Kette war verdrahtet, die
+     // ZWEITE nicht, und nur die zweite Nadel hat es gesagt. Ohne sie haette der finnische
+     // Titel auf dem Rueckfallzweig gefehlt — still, und nur dort.
+     /clampTitle\(alpineTitle \?\? deTitle \?\? frTitle \?\? maghrebTitle \?\? ptTitle \?\? brTitle \?\? lusoTitle \?\? nlTitle \?\? fiTitle \?\? daTitle \?\? jaTitle \?\? itTitle \?\? elTitle \?\? \(vs \?/],
     [join(APP_DIR, "(intl)", "[lang]", "weather", "[...slug]", "page.tsx"),
-     /clampTitle\(alpineFbTitle \?\? deFbTitle \?\? ptFbTitle \?\? brFbTitle \?\? lusoFbTitle \?\? nlFbTitle \?\? daFbTitle \?\? jaFbTitle \?\? itFbTitle \?\? elFbTitle \?\? \(vs \?/],
+     /clampTitle\(alpineFbTitle \?\? deFbTitle \?\? ptFbTitle \?\? brFbTitle \?\? lusoFbTitle \?\? nlFbTitle \?\? fiFbTitle \?\? daFbTitle \?\? jaFbTitle \?\? itFbTitle \?\? elFbTitle \?\? \(vs \?/],
     ["src/components/seo/AirportWeatherView.tsx", /clampTitle\(s\("metaTitle"/],
     ["src/components/seo/CompareDetailView.tsx", /clampTitle\(interp\(tstr\(lang, "cmp\.metaTitle"\)/],
   ];
