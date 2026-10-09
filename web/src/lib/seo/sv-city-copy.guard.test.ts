@@ -209,11 +209,32 @@ describe("sv-city-copy: die gemessenen Wörter", () => {
     flood: "översvämning",
     river: "vattenstånd",
   };
-  it("lässt jede Ansicht ihr gemessenes Produktwort sprechen", () => {
+  // IN JEDER DER DREI VORLAGEN, nicht nur irgendwo in der Ansicht — und das ist der
+  // Unterschied, der gemessen werden musste. Die erste Fassung dieser Pruefung verlangte das
+  // Wort nur EINMAL je Ansicht und war gruen; gerendert trug es dann bei `pollen` nur 19 von
+  // 75 Orten, bei `flood` 20, bei `solar` 22. Zwei Drittel der Orte sahen das einzige Wort
+  // nie, das ihre Ansicht im schwedischen Markt ueberhaupt benennt. Eine Ansicht hatte es
+  // schon von Anfang an in allen dreien (`fire`, 75/75) — das war der Beleg, dass es geht.
+  it("lässt JEDE Vorlage jeder Ansicht ihr gemessenes Produktwort sprechen", () => {
     const fehlt: string[] = [];
     for (const [view, wort] of Object.entries(PRODUKTWORT)) {
-      const text = SV_CITY_TEMPLATES[view as (typeof SV_CITY_VIEWS)[number]].join(" ").toLowerCase();
-      if (!text.includes(wort!.toLowerCase())) fehlt.push(`${view}: ${wort}`);
+      SV_CITY_TEMPLATES[view as (typeof SV_CITY_VIEWS)[number]].forEach((tpl, i) => {
+        if (!tpl.toLowerCase().includes(wort!.toLowerCase())) fehlt.push(`${view}[${i}]: ${wort}`);
+      });
+    }
+    expect(fehlt).toEqual([]);
+  });
+
+  // Und dasselbe am GERENDERTEN Absatz, denn die Vorlagenpruefung oben kann die Rotation nicht
+  // sehen: faellt eine Vorlage durch `repeatsOpener`, springt sie weiter, und erst hier zeigt
+  // sich, was ein Leser tatsaechlich bekommt.
+  it("traegt das Produktwort in jedem gerenderten Absatz, über alle Orte", () => {
+    const fehlt: string[] = [];
+    for (const [view, wort] of Object.entries(PRODUKTWORT)) {
+      for (const slug of SV_CITY_SLUGS) {
+        const p = svCityCopy(view as (typeof SV_CITY_VIEWS)[number], "sv", place(slug));
+        if (p && !p.toLowerCase().includes(wort!.toLowerCase())) fehlt.push(`${slug}/${view}`);
+      }
     }
     expect(fehlt).toEqual([]);
   });
