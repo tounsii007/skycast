@@ -962,6 +962,45 @@ describe("das Snippet schneidet nicht mitten in den Satz", () => {
       `${schlimm.length} Absaetze enden im Snippet auf einer Partikel — je Ansicht: ${bilanz}`)
       .toEqual("");
   });
+  it("das Snippet ist nicht KURZ — gepruefte Laenge, nicht nur gepruefter Inhalt", () => {
+    // DIE LUECKE, auf die eine Parallelsitzung gestossen ist, als sie meinen Komma-Hinweis
+    // nachmass: ihre Pruefung sagte zu, dass der Meta-Vorlauf den Ortsnamen ENTHAELT (95 von
+    // 95) — nicht, wie LANG er ist. Bei einem Ort namens Bath oder York waere ein
+    // Vier-Zeichen-Vorlauf durch `lead.includes(name)` gekommen.
+    //
+    // Hier war dieselbe Luecke. Der Block oben prueft, dass das Snippet nicht auf einer Partikel
+    // ENDET, aber nicht, WO es endet. `composeMetaDesc` schneidet an der naechsten
+    // CLAUSE-Grenze, und 、 ist eine davon — jedes Komma, das eine Vorlage bekommt, kann den
+    // Schnitt nach vorne ziehen. In v1.40.18 bekamen zwei Vorlagen ein 、 (die Kana-Naehte) und
+    // eine dritte KEINES, weil sie den Vorlauf auf acht Zeichen gekuerzt haette. Diese
+    // Ueberlegung gehoert als Zusage in den Test und nicht als Absatz in eine Commit-Nachricht.
+    const base = "{c}（日本）の最新の天気と1時間ごと・2週間予報。気温、体感温度、湿度、気圧、風、雲量、UV、視程をチェック。";
+    const kurz: string[] = [];
+    const margen: number[] = [];
+    for (const slug of Object.keys(ALLE_ORTE)) {
+      const name = anzeigeName(slug);
+      for (const view of VIEWS) {
+        const lead = jaCityCopy(view, "ja", { countryCode: "JP", slug, name });
+        if (!lead) continue;
+        const gezeigt = composeMetaDesc(lead, base).split(" — ")[0]!;
+        // Gemessen wird UEBER dem Ortsnamen: ein langer Name macht ein Snippet nicht
+        // aussagekraeftiger. Vierzig Zeichen ueber dem Namen ist die Grenze, unter der nichts
+        // mehr steht als eine Ortsangabe.
+        margen.push(gezeigt.length - name.length);
+        if (gezeigt.length < name.length + 40) {
+          kurz.push(`${slug}/${view}: ${gezeigt.length} bei Name ${name.length} — ${gezeigt}`);
+        }
+      }
+    }
+    expect(kurz.slice(0, 8), `${kurz.length} Snippets zu kurz`).toEqual([]);
+    // DER ABSTAND, weil ein gruener Waechter ihn braucht: die kleinste gemessene Marge ueber
+    // dem Ortsnamen ist 58 Zeichen (09.10.2026), die Schranke liegt bei 40. Das ist Luft, keine
+    // Punktlandung — und falls `composeMetaDesc` je frueher schneidet, faellt die Zahl sichtbar,
+    // statt dass die Zusage oben stumm gruen bleibt.
+    const kleinste = margen.length ? Math.min(...margen) : -1;
+    expect(kleinste, `kleinste Marge ueber dem Ortsnamen: ${kleinste}`).toBeGreaterThanOrEqual(40);
+    expect(kleinste, "Marge unplausibel gross — wird noch das Snippet gemessen?").toBeLessThan(200);
+  });
 });
 
 describe("die Vorlagenwahl ist eine Ziehung und keine Quersumme", () => {
