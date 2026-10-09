@@ -45,7 +45,7 @@ import { cityClimateIntro } from "@/lib/seo/city-climate-intro";
 import { cityDescOverride, cityProfileHeading } from "@/lib/seo/city-desc-overrides";
 import { usCityFaq } from "@/lib/seo/us-city-copy";
 import { gbCityFaq } from "@/lib/seo/gb-city-copy";
-import { svCityFaq } from "@/lib/seo/sv-city-copy";
+import { svCityCopy, svCityFaq } from "@/lib/seo/sv-city-copy";
 import { capitalCityCopy, capitalCityFaq } from "@/lib/seo/capital-city-copy";
 import { naCityCopy, naCityFaq } from "@/lib/seo/nafrica-en-city-copy";
 import { auCityCopy, auCityFaq } from "@/lib/seo/au-city-copy";
@@ -993,6 +993,13 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         // einzigen, die unter 50.000 Einwohnern ueberhaupt indexiert — keinen eigenen Satz,
         // nur den aus dem Breitengrad erzeugten. Siehe lib/seo/fi-city-copy.
         ?? fiCityCopy("weather", lang, city)
+        // Och detsamma på svenska, BAKOM cityDescOverride och därmed bakom de tolv
+        // handskrivna svenska porträtten (gothenburg, helsingborg, jonkoping, linkoping,
+        // malmo, orebro, sollentuna, stockholm, umea, uppsala, vasteras, visby): de står
+        // kvar som de är. De övriga 64 orterna i tabellen hade på huvudsidan — den enda
+        // sida som indexerar under 50 000 invånare — ingen egen mening alls, bara den som
+        // härleds ur breddgraden. Se lib/seo/sv-city-copy.
+        ?? svCityCopy("weather", lang, city)
         // And the English paragraph for Egypt, Libya, Mauritania and Western Sahara, last in
         // the chain because it is the widest of the English doors: 144 of the 186 cities over
         // 50,000 in those four countries carry no hand-written portrait, so their main page had
