@@ -31,6 +31,7 @@ import { lusoCityCopy, type LusoCityView } from "./lusofonia-city-copy";
 import { itCityCopy, type ItCityView } from "./it-city-copy";
 import { elCityCopy, type ElCityView } from "./el-city-copy";
 import { ruCityCopy, type RuCityView } from "./ru-city-copy";
+import { trCityCopy, type TrCityView } from "./tr-city-copy";
 import { capitalCityCopy, type CapitalCityView } from "./capital-city-copy";
 import { naCityCopy, type NaCityView } from "./nafrica-en-city-copy";
 import { auCityCopy, type AuCityView } from "./au-city-copy";
@@ -70,6 +71,18 @@ const ANSICHT_RU: Partial<Record<ContextView, RuCityView>> = {
   fire: "fire", rain: "nowcast", mountain: "mountain", soaring: "soaring",
   confidence: "confidence", besttime: "besttime", flood: "flood", longrange: "longrange",
   outdoor: "outdoor",
+};
+
+/** ContextView -> TrCityView. Ayni liste, ayni gerekce: iki aile gorunumleri ayni adla
+ *  anar, ama `ContextView` yagis radari sayfasina `rain` der. O TEK satir olmasa,
+ *  Turkiye'de ikincil gorunumlerin tamami aciklamasini enlemden turetilmis ORTAK
+ *  paragraftan almaya devam ederdi — yani Antalya ile Osaka ayni cumleyle arama
+ *  sonucuna girerdi. */
+const GORUNUM_TR: Partial<Record<ContextView, TrCityView>> = {
+  air: "air", uv: "uv", solar: "solar", wind: "wind", farming: "farming", heat: "heat",
+  fire: "fire", rain: "nowcast", mountain: "mountain", soaring: "soaring",
+  confidence: "confidence", besttime: "besttime", flood: "flood", longrange: "longrange",
+  outdoor: "outdoor", faq: "faq",
 };
 
 const VISTA_ES: Partial<Record<ContextView, EsCityView>> = {
@@ -368,11 +381,19 @@ export function cityVerticalDescription(
   const ru = ansichtRu
     ? ruCityCopy(ansichtRu, lang, { name: place.name, countryCode: place.countryCode, slug: place.slug, shadowed: place.shadowed })
     : undefined;
+  // VE AYNI SEY Turk yerlerinin Turkce sayfasinda. Kapi dil olarak `tr`, ulke olarak `TR`
+  // ister, yani butun otekilerle ayriktir ve aciklama baska her yerde oldugu gibi kalir.
+  // Paragraf ayni zamanda ViewProse ile sayfanin GOVDESINDE durur, boylece
+  // composeMetaDesc'in kurali tutar: arama sonucunda yazan sey sayfada da yazar.
+  const gorunumTr = GORUNUM_TR[view];
+  const tr = gorunumTr
+    ? trCityCopy(gorunumTr, lang, { name: place.name, countryCode: place.countryCode, slug: place.slug, shadowed: place.shadowed })
+    : undefined;
   return composeMetaDesc(
     // En de Nederlandse laag. Zij vertaalt de naam die city-vertical-context gebruikt zelf
     // (die noemt de radarpagina `rain`, de laag `nowcast`), zodat uitgerekend de weergave
     // met de grootste Nederlandse vraag niet als enige zonder voorzin blijft.
-    ch ?? deVerticalLead(view, lang, place) ?? fr ?? maghreb ?? pt ?? br ?? luso ?? au ?? cap ?? na ?? nlVerticalLead(view, lang, place) ?? plVerticalLead(view, lang, place) ?? es ?? jaVerticalLead(view, lang, place) ?? it ?? el ?? ru ?? cityVerticalContext(view, lang, place),
+    ch ?? deVerticalLead(view, lang, place) ?? fr ?? maghreb ?? pt ?? br ?? luso ?? au ?? cap ?? na ?? nlVerticalLead(view, lang, place) ?? plVerticalLead(view, lang, place) ?? es ?? jaVerticalLead(view, lang, place) ?? it ?? el ?? ru ?? tr ?? cityVerticalContext(view, lang, place),
     base,
   );
 }

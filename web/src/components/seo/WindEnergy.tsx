@@ -51,6 +51,7 @@ import { lusoCityCopy } from "@/lib/seo/lusofonia-city-copy";
 import { itCityCopy } from "@/lib/seo/it-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { elCityCopy } from "@/lib/seo/el-city-copy";
+import { trCityCopy } from "@/lib/seo/tr-city-copy";
 import { ruCityCopy } from "@/lib/seo/ru-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
 import { gbCityCopy } from "@/lib/seo/gb-city-copy";
@@ -378,6 +379,10 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
   // nämnde någonstans i löpande text. undefined överallt annars, Finland och Åland
   // inräknade, och ViewProse kastar bort det.
   const svContext = svCityCopy("wind", lang, city);
+  // Ve Turk yerlerinin Turkce sayfasi. Bu gorunumler bugune kadar enlemden turetilmis
+  // ORTAK bir paragrafi tasiyordu — iki sayisi degismis ayni cumle. undefined her baska
+  // dil ve ulkede atlanir. Bkz. lib/seo/tr-city-copy.
+  const trContext = trCityCopy("wind", lang, city);
   return (
     <AdsAllowedProvider value={secondaryIndexable}>
     <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6">
@@ -662,7 +667,7 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
       <AdInArticle />
 
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[siteStory, sunContext, deContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, plContext, fiContext, itContext, esContext, jaContext, elContext, ruContext, svContext]} />
+      <ViewProse paragraphs={[siteStory, sunContext, deContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, plContext, fiContext, itContext, esContext, jaContext, elContext, ruContext, svContext, trContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

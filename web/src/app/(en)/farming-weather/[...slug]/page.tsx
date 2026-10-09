@@ -14,6 +14,8 @@ import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
+import { gbViewTitle } from "@/lib/seo/gb-city-copy";
+import { usViewTitle } from "@/lib/seo/us-city-copy";
 import { capitalViewTitle } from "@/lib/seo/capital-city-copy";
 import { auViewTitle } from "@/lib/seo/au-city-copy";
 import { FarmingWeather } from "@/components/seo/FarmingWeather";
@@ -41,7 +43,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // `soil temperature`, `frost dates` — came back 1 to 2 of 12, so there is no better phrase to
   // lead on and inventing one would be a keyword list, not a title.
   // See lib/seo/capital-city-copy (capitalViewTitle). Undefined everywhere else.
-  const title = auViewTitle("farming", cityTitle, "en", city)
+  const title = gbViewTitle("farming", cityTitle, "en", city)
+    ?? usViewTitle("farming", cityTitle, "en", city)
+    ?? auViewTitle("farming", cityTitle, "en", city)
     ?? capitalViewTitle("farming", cityTitle, "en", city) ?? ps("en", "farming.metaTitle", { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.

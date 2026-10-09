@@ -295,6 +295,26 @@ describe("primaryCityRobots — a shadowed twin is a second town, not a duplicat
  * in diese Warteschlange legt. Auf 50.000 waeren es 221 Orte: noch einmal +126 und rund +2.400
  * URLs obendrauf.
  *
+ * ── GEGENPROBE UEBER FUENF MAERKTE (10.10.2026) ──────────────────────────────────────────────
+ *
+ * Ein Boden, der nur in dem Markt stimmt, an dem er gemessen wurde, ist keine Regel. Die
+ * Vorhersage dieses Modells — eine Nebenansicht ist genau fuer die Orte ab SECONDARY_CITY_MIN_POP
+ * indexierbar, wenn die Sprache zum Land passt — wurde deshalb an zwei spaeter gelandeten
+ * Schichten geprueft, die bei der ersten Messung noch nicht existierten:
+ *
+ *     Markt   Zeilen   Haupt index   >= 50k   Neben index   vorhergesagt
+ *     SV          75           75        31            31             31
+ *     PL          85           85        85            85             85
+ *
+ * Zweimal exakt. Dazu der Alpenraum (260/260 Haupt, 18 Neben = 18 Orte ab 50k), Nordafrika-EN
+ * (283/286 Haupt, 180 Neben = 180 ab 50k) und der Maghreb (12 Neben = die zwoelf ab 500k, weil
+ * die 100.000er-Stufe noch nicht ausgeliefert ist). Fuenf Maerkte, kein Widerspruch.
+ *
+ * WAS DER VERGLEICH ZUSAETZLICH ZEIGT: die Verwaltungssitz-Ausnahme ist NUR im Alpenraum
+ * tragend. SV und PL haben NULL Zeilen unter 20.000 — diese Schichten wurden von Anfang an auf
+ * der indexierbaren Flaeche geschrieben. Der Alpenraum ist der Ausnahmefall, weil er der einzige
+ * ist, der unter den Boden greift (199 von 260 Zeilen), und genau dort traegt der Rang.
+ *
  * Senken ist also nicht „dieselbe Regel, nur weiter", solange die erste Haelfte noch nicht
  * ausgeliefert und gemessen ist. Zuerst deployen, dann die Schlange nachmessen, dann entscheiden.
  */

@@ -36,6 +36,7 @@ import { placeLabels } from "@/lib/seo/ld-place-labels";
 import { numRange, labelSep } from "@/lib/i18n-punctuation";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { elCityCopy } from "@/lib/seo/el-city-copy";
+import { trCityCopy } from "@/lib/seo/tr-city-copy";
 import { ruCityCopy } from "@/lib/seo/ru-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { ViewProse } from "@/components/seo/ViewProse";
@@ -73,6 +74,10 @@ export async function AirQualityHistory({ city, lang }: { city: City; lang: Page
   // ihren Ortsnamen ueberdies LATEINISCH. Tor: Sprache `ru` UND Land RU. Siehe
   // lib/seo/ru-city-copy; ueberall sonst undefined, und ViewProse verwirft das.
   const ruContext = ruCityCopy("airhistory", lang, city);
+  // Ve Turk yerlerinin Turkce sayfasi. Bu gorunumler bugune kadar enlemden turetilmis
+  // ORTAK bir paragrafi tasiyordu — iki sayisi degismis ayni cumle. undefined her baska
+  // dil ve ulkede atlanir. Bkz. lib/seo/tr-city-copy.
+  const trContext = trCityCopy("airhistory", lang, city);
   const bcp = BCP47[lang];
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
   const cityName = localizedCity(city.name, lang, city.countryCode);
@@ -449,7 +454,7 @@ export async function AirQualityHistory({ city, lang }: { city: City; lang: Page
         </div>
       </section>
 
-      <ViewProse paragraphs={[esCityCopy("airhistory", lang, city), elContext, ruContext]} />
+      <ViewProse paragraphs={[esCityCopy("airhistory", lang, city), elContext, ruContext, trContext]} />
       <FaqList faqs={[
         { q: aht(lang, "faqQ1", { city: cityName }), a: trendSentence ?? summary },
         { q: aht(lang, "faqQ2", { city: cityName }), a: `${worst} — ${aht(lang, "lPm25")} ${fmtNum(round1(h.monthly[(h.worstMonth ?? 1) - 1].pm25 ?? pm25), bcp)} µg/m³.` },

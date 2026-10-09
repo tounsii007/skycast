@@ -53,9 +53,12 @@ import { lusoCityCopy } from "@/lib/seo/lusofonia-city-copy";
 import { itCityCopy, itViewTitle } from "@/lib/seo/it-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { elCityCopy } from "@/lib/seo/el-city-copy";
+import { trCityCopy } from "@/lib/seo/tr-city-copy";
 import { ruCityCopy } from "@/lib/seo/ru-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
 import { gbCityCopy } from "@/lib/seo/gb-city-copy";
+import { gbViewTitle } from "@/lib/seo/gb-city-copy";
+import { usViewTitle } from "@/lib/seo/us-city-copy";
 import { capitalCityCopy, capitalViewTitle } from "@/lib/seo/capital-city-copy";
 import { naCityCopy } from "@/lib/seo/nafrica-en-city-copy";
 import { auCityCopy, auViewTitle } from "@/lib/seo/au-city-copy";
@@ -114,7 +117,14 @@ export async function climateCityMetadata(slug: string, lang: PageLang): Promise
   // – medie mensili, record e tendenze», e «medie mensili» vale 0,3 su Google Trends Italia,
   // media di dodici mesi, contro 58,9 di «temperature medie». Quasi duecento volte tanto.
   // Vedi lib/seo/it-city-copy (VISTA_TITOLI.climate).
-  const title = alpineViewTitle("climate", cityLoc, lang, r.city)
+  // Und die beiden englischen Markt-Schichten, aus derselben Art Messung: `weather by month` ist
+  // in BEIDEN 20 von 20 auf Rang 1 — in Grossbritannien und in den Vereinigten Staaten —, waehrend
+  // die gemeinsame Vorlage „Monthly Averages, Records & Trends" sagt, was niemand tippt, und der
+  // Deckel sie fuer 98 % der Orte beider Mengen beschnitt. Siehe lib/seo/gb-city-copy
+  // (gbViewTitle) und lib/seo/us-city-copy (usViewTitle); beide antworten nur auf Englisch.
+  const title = gbViewTitle("climate", cityLoc, lang, r.city)
+    ?? usViewTitle("climate", cityLoc, lang, r.city)
+    ?? alpineViewTitle("climate", cityLoc, lang, r.city)
     ?? deViewTitle("climate", cityLoc, lang, r.city)
     ?? auViewTitle("climate", cityLoc, lang, r.city)
     ?? capitalViewTitle("climate", cityLoc, lang, r.city)
@@ -378,6 +388,10 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
   // nämnde någonstans i löpande text. undefined överallt annars, Finland och Åland
   // inräknade, och ViewProse kastar bort det.
   const svContext = svCityCopy("climate", lang, city);
+  // Ve Turk yerlerinin Turkce sayfasi. Bu gorunumler bugune kadar enlemden turetilmis
+  // ORTAK bir paragrafi tasiyordu — iki sayisi degismis ayni cumle. undefined her baska
+  // dil ve ulkede atlanir. Bkz. lib/seo/tr-city-copy.
+  const trContext = trCityCopy("climate", lang, city);
 
   const cityStory = climateCityParagraph(lang, {
     name: cityLoc,
@@ -596,7 +610,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
       />
       <AdInArticle />
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[cityStory, deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, plContext, fiContext, itContext, esContext, jaContext, elContext, ruContext, svContext]} />
+      <ViewProse paragraphs={[cityStory, deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, plContext, fiContext, itContext, esContext, jaContext, elContext, ruContext, svContext, trContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

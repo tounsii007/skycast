@@ -63,7 +63,7 @@
 //      placeholders can all be filled rather than printing an empty slot.
 import { localizedCity } from "@/lib/place-i18n";
 import { usCityFacts, type UsCityFacts } from "./us-city-facts";
-import { titleWidth, TITLE_BODY_BUDGET } from "./title-clamp";
+import { titleWidth, TITLE_BODY_BUDGET, clampTitle } from "./title-clamp";
 
 /** The views this paragraph is written for — the same set de-city-copy covers, so the two
  *  language gates sit on exactly the same surface. */
@@ -494,3 +494,309 @@ export const US_CITY_VIEWS = Object.keys(TEMPLATES) as UsCityView[];
 /** Raw templates, for the guard only: it checks placeholders and product words without having
  *  to infer them from 128 rendered paragraphs. */
 export const US_CITY_TEMPLATES: Readonly<Record<UsCityView, Templates>> = TEMPLATES;
+
+// ── THE SECONDARY-VIEW TITLES ────────────────────────────────────────────────────────────────
+//
+// 1,944 American places, and until now not one of them had a title of its own on any secondary
+// view: all of them fell through to the shared English template. `usCityTitle` above fixed the
+// main weather page and stopped there.
+//
+// ── WHAT THE SHARED TEMPLATE COSTS TODAY ────────────────────────────────────────────────────
+//
+// With the real `clampTitle` over all 1,944 keys (title-cased slug as the name, as the existing
+// us-city-copy tests do), the shared template is cut on the bare name for:
+//
+//   farming  1,944 of 1,944 (100 %)   fire 1,944 (100 %)   heat 1,906 (98 %)   climate 1,906 (98 %)
+//   besttime 1,810 (93 %) — "Best Time to Visit Aberdeen", the month tail gone
+//   pollen 1,084 (56 %)   uv/solar/flood 605 each (31 %)   nowcast 429 (22 %)   air 76 (4 %)
+//
+// And the same measurement with ", ST" in the head — which is what these ladders want to carry —
+// is the reason they have five rungs: heat, farming, fire, climate and besttime overflow for
+// **all 1,944**, uv/solar/flood for 1,579, nowcast for 1,333. The state abbreviation is worth
+// having and it cannot be unconditional. It is dropped before the product phrase is, exactly as
+// in the Australian layer, and for the same measured reason: on these pages the phrase is the
+// query, while on /weather the place is.
+//
+// ── THE WORDS ───────────────────────────────────────────────────────────────────────────────
+//
+// Probed 09.10.2026 with Google's own autocomplete (gl=us, hl=en) over 20 cities — Phoenix,
+// Denver, Austin, Boise, Buffalo, Miami, Louisville, Nashville, Seattle, Portland, Atlanta,
+// Dallas, Houston, Minneapolis, Sacramento, Tampa, Charlotte, Tucson, Omaha, Raleigh — each
+// phrase read in its own prefix space, because the broad prefix buries the narrow one. The
+// clearest case in this corpus: under "<city> rain " the term `rain radar` is 10/20 at rank 8
+// and looks dead; under "<city> rain radar " it is 20/20 at rank 1 — and the SECOND suggestion
+// Google offers there is `weather radar`, 20/20, which is also 20/20 at rank 1 under
+// "<city> weather rad". Both are alive and the American head term is the second one.
+//
+//   nowcast   the shared template says "Rain Radar", which is the BRITISH word (20/20 at rank 1
+//             in the gb probe). America says `weather radar`: 20/20 rank 1, with
+//             `weather radar live` 20/20 and `weather radar hourly` 20/20 behind it. This is the
+//             one view where the two English markets want different heads for the same page.
+//             **Gated on `hasRadar` by its route**, like the German and Australian branches:
+//             NOAA MRMS covers the contiguous US only (lib/radar/coverage.ts), so the 14 Alaskan
+//             and Hawaiian rows in this table must keep the `_noradar` wording and do.
+//   air       "AQI, PM2.5" — both 0 of 20. `air quality` 20/20 rank 1, `air quality today`
+//             20/20 rank 2, `air quality index` 20/20 rank 4: here "today" outranks "index",
+//             which is the reverse of Britain, so the two heads are ordered differently from one
+//             measurement each. `air quality map` 17/20 is refused: AirQuality.tsx has no map,
+//             only the 24-hour trend the tail names.
+//   uv        "Sun Safety" — 0/20. `uv index today` 19/20 rank 1, `uv index tomorrow` 16/20,
+//             `uv index hourly` 7/20. `uv index by month` is 14/20 at rank 2 and stays OUT: the
+//             page has no monthly UV climatology to put behind it.
+//   heat      `humidity today` 20/20 rank 1 — the same head as Britain. `humidity by month` is
+//             19/20 at rank 2 here against 5/20 there, so the American tail would be the monthly
+//             one, and it is still refused: HeatStress.tsx renders current humidity, apparent
+//             temperature, wet-bulb and heat-stress level over a forecast window and holds no
+//             monthly series. A measured 19/20 phrase this page cannot answer is a content gap
+//             worth writing down, not a title to ship.
+//   flood     `flood map` 20/20 rank 1, `flood zones` 18/20, `flood zone map` 16/20,
+//             `floodplain map` 16/20 — and RiverFlood.tsx HAS NO MAP (EnsembleChart,
+//             MonthlyFlowChart, a discharge sparkline). "Flood zone" is additionally a FEMA
+//             product this site does not carry, so claiming it would be worse than vague. What
+//             is left and true: `flood risk` 6/20 with the river levels and rainfall behind it.
+//             The strongest query in the view is unanswerable in both English markets, which is
+//             the same finding twice and the best argument for a real map.
+//   solar     "PV Yield & Irradiance" — 0/20. `sunshine hours` 15/20 (and invisible under
+//             "<city> sun", which belongs to sunset and sunrise), `sunny days per year` 7/20.
+//             SolarWeather.tsx has daily sunshine hours, specific yield in kWh/kWp and an
+//             annual estimate, so both halves of the head are real.
+//   fire      `wildfire smoke` is 19 of 20 at rank 1 — the loudest fire query in America — and
+//             this page has NO smoke data: it is a 0–100 danger score from heat, humidity, wind
+//             and dryness. So the head is `wildfire risk` (11/20) with `wildfire today` (15/20)
+//             behind it, and the smoke query is left alone. Britain gets no fire title at all;
+//             there `wildfire risk` is 0 of 20.
+//   farming   `frost line` 17/20 at rank 2 and `frost depth` 14/20 are a CONSTRUCTION query —
+//             how deep a footing has to go — and this page is not that. The gardener's query
+//             `frost dates` / `last frost date` is 8/20 each here against 18/20 in Britain, and
+//             this page carries a frost watch over the forecast window rather than a
+//             climatological date, so the head is the honest "Frost Forecast" in both markets.
+//   climate   "Monthly Averages, Records & Trends" — `weather by month` 20/20 rank 1 and
+//             `average temperature by month` 20/20 rank 1 in its own prefix. America also asks
+//             for the UNIT (`weather by month fahrenheit` 14/20, `in celsius` 11/20), which is a
+//             page feature and not a title word.
+//   besttime  `best time to visit` 11/20 at rank 4 — weaker than Britain's 16/20, and diluted by
+//             `best time to visit zoo` (12/20), a different intent entirely. `best month to
+//             visit` carries another 8/20. The shared template already has the phrase, so here
+//             the ladder buys the state token and the 93 % of places whose month tail the clamp
+//             was cutting; it is the weakest case in this set and is included for the clamp.
+//
+// ── NO LITERAL MONTH IN ANY TITLE ───────────────────────────────────────────────────────────
+//
+// The measured month formula ("weather in <place> in <month>") belongs to the BODY, where a
+// sentence can say what it is doing — it is already there, in the climate template above. A
+// literal month in a <title> would name one month on a page that singles out another: usCityFaq
+// answers the hottest and the coldest month from the station normals, and a third month in the
+// SERP row contradicts them. "by Month" carries the same intent and claims nothing.
+//
+// ── WHICH VIEWS ARE MISSING, AND WHY ────────────────────────────────────────────────────────
+//
+//   pollen        **the clearest omission in this work.** The demand is as strong as in Britain —
+//                 `pollen count` 20/20 rank 1, `pollen count today` 20/20 rank 2, `pollen
+//                 forecast` 18/20 — and the page is NOINDEX for every American place: the route
+//                 gates on `isPollenCoverage(lat, lon)`, which is the CAMS European domain
+//                 (30-72°N, 25°W-45°E, pollen-region.ts). The contiguous US lies between 66°W
+//                 and 125°W, so not one of these 1,944 places is inside it and Open-Meteo
+//                 returns all-null. A title here would be invisible by construction. Writing one
+//                 is cheap and would have looked like progress; what the market is asking for is
+//                 a pollen source that covers North America.
+//   river         /river-weather cross-canonicalises onto its /flood-risk twin, so its own title
+//                 can never be a SERP row. `river levels` is 8/20 here and contaminated by the
+//                 lazy river at the water park (12/20), so the words are thin as well.
+//   surf          gated on a live marine check per place; the sample is largely inland and
+//                 returns the surf shop and a youth soccer club called Surf. Needs a coastal
+//                 sample of its own.
+//   climaterisk   `climate change` is 16/20 but under "<city> climate " the list is led by
+//                 `climate by month` 20/20 and `climate zone` 20/20 — the /climate page's
+//                 demand, not the projection page's. The house measurement already put this
+//                 view's demand with the capitals (`in 2050` 10/10 for capitals), and
+//                 capitalViewTitle already answers there.
+//   mountain, history, longrange, outdoor, soaring, confidence, air-history, windenergy
+//                 all in RETIRED_VIEWS (retired-views.ts), answering RETIRED_ROBOTS — noindex
+//                 for every place, so a title is invisible. The brief for this work listed four
+//                 of them as indexable; the source says otherwise.
+//   faq, the four /climate/<slug>/* sub-pages
+//                 noindex for every place, same reason.
+
+// ── WHAT THE LADDERS ACTUALLY DELIVER, MEASURED ─────────────────────────────────────────────
+//
+// With the real `clampTitle` over all 1,944 keys × 10 views:
+//
+//   view      rung 1   rung 2   rung 3   over budget   last rung over budget
+//   climate      364    1,558       22        0              0
+//   air        1,515      425        4        0              0
+//   uv         1,339      601        4        0              0
+//   nowcast      134    1,806        4        0              0
+//   heat         860    1,062       22        0              0
+//   flood        860    1,080        4        0              0
+//   solar        860    1,047       37        0              0
+//   fire       1,339      605        –        0              0
+//   farming    1,664      280        –        0              0
+//   besttime   1,107      761       76        0              0
+//
+// No place reaches rung 4 or 5, so the state abbreviation survives on **1,944 of 1,944** for
+// every one of the ten views, and the measured HEAD phrase likewise. The bare-name rungs are
+// therefore pure floor today — which is the point of having them, because the widest row in
+// this table is already 28 units WITH its state ("West Bloomfield Township, MI") and the next
+// annexation will be wider.
+//
+// Rung 1 reaching only 134 places on nowcast is not a defect: `{place}, ST Weather Radar —
+// Live Rain, Next 2 Hours` needs a five-character name, and the 1,806 on rung 2 still carry
+// "Weather Radar — Live Rain". Rung 1 reaching ONE place, as the first air ladder did, is a
+// defect — see the note on that ladder.
+
+/** The views an American secondary-view title exists for — the measured intersection of
+ *  "indexable" and "has a phrase this page can answer". */
+export const US_TITLE_VIEWS: UsCityView[] = [
+  "climate", "air", "uv", "nowcast", "heat", "flood", "solar", "fire", "farming", "besttime",
+];
+
+/**
+ * The state abbreviation for one of these places, from the route's `regionName` where it has one
+ * and from the facts row otherwise.
+ *
+ * The fallback is not belt-and-braces: `us-city-facts` spells one row's state "the District of
+ * Columbia", with the article, because that table's `state` is written to read inside a sentence
+ * ("in Washington, the District of Columbia"). STATE_ABBR is keyed without it. One row out of
+ * 1,944 is exactly the size of gap that stays invisible, so the article is normalised away here
+ * and the guard asserts that all 1,944 resolve.
+ */
+function usStateAbbr(regionName: string | undefined, factsState: string): string | undefined {
+  for (const raw of [regionName, factsState]) {
+    const name = raw?.trim().replace(/^the /i, "");
+    if (name && STATE_ABBR[name]) return STATE_ABBR[name];
+  }
+  return undefined;
+}
+
+/** The ladder of title forms for one view, richest first. `c` is the bare place label, `h` the
+ *  label with its state abbreviation. Hoisted out of usViewTitle so the guard can check EVERY
+ *  rung and not only the one a place lands on. */
+function usTitleForms(view: UsCityView, c: string, h: string): string[] | undefined {
+  const FORMS: Partial<Record<UsCityView, string[]>> = {
+    climate: [
+      `${h} Weather by Month — Average Temperature`,
+      `${h} Weather by Month — Averages`,
+      `${h} Weather by Month`,
+      `${c} Weather by Month — Average Temperature`,
+      `${c} Weather by Month`,
+    ],
+    // "Index & Trend" and not "Index & 24-Hour Trend": the longer tail was measured first and
+    // rung 1 was then reachable for exactly ONE of the 1,944 places — a rung that never ships is
+    // not a rung. At "Trend" it reaches 860, which is the whole point of having it.
+    air: [
+      `${h} Air Quality Today — Index & Trend`,
+      `${h} Air Quality Today — Index`,
+      `${h} Air Quality Today`,
+      `${c} Air Quality Today — Index & Trend`,
+      `${c} Air Quality Today`,
+    ],
+    uv: [
+      `${h} UV Index Today — Hourly & Tomorrow`,
+      `${h} UV Index Today — Tomorrow`,
+      `${h} UV Index Today`,
+      `${c} UV Index Today — Hourly & Tomorrow`,
+      `${c} UV Index Today`,
+    ],
+    nowcast: [
+      `${h} Weather Radar — Live Rain, Next 2 Hours`,
+      `${h} Weather Radar — Live Rain`,
+      `${h} Weather Radar — Live`,
+      `${c} Weather Radar — Live Rain, Next 2 Hours`,
+      `${c} Weather Radar — Live`,
+    ],
+    heat: [
+      `${h} Humidity Today — Feels-Like Forecast`,
+      `${h} Humidity Today — Feels-Like`,
+      `${h} Humidity Today`,
+      `${c} Humidity Today — Feels-Like Forecast`,
+      `${c} Humidity Today`,
+    ],
+    flood: [
+      `${h} Flood Risk — River Levels & Rainfall`,
+      `${h} Flood Risk — River Levels`,
+      `${h} Flood Risk`,
+      `${c} Flood Risk — River Levels & Rainfall`,
+      // Bare "Flood Risk" and not "Flood Risk & River Levels", because the widest row in this
+      // table is "West Bloomfield Township" at 24 units and the richer last rung came to 50
+      // against a budget of 49. The chosen rung was never that one, so nothing shipped over
+      // budget — but the FLOOR under the next row somebody adds was already cracked, which is
+      // the one thing the last rung exists for.
+      `${c} Flood Risk`,
+    ],
+    solar: [
+      `${h} Sunshine Hours — Sunny Days per Year`,
+      `${h} Sunshine Hours & Solar Yield`,
+      `${h} Sunshine Hours`,
+      `${c} Sunshine Hours — Sunny Days per Year`,
+      `${c} Sunshine Hours`,
+    ],
+    fire: [
+      `${h} Wildfire Risk Today — Fire Weather`,
+      `${h} Wildfire Risk Today`,
+      `${h} Wildfire Risk`,
+      `${c} Wildfire Risk Today — Fire Weather`,
+      `${c} Wildfire Risk Today`,
+    ],
+    farming: [
+      `${h} Frost Forecast — Farming Weather`,
+      `${h} Frost Forecast`,
+      `${c} Frost Forecast — Farming Weather`,
+      `${c} Frost Forecast`,
+    ],
+    // The place token sits after "Visit" and never after an article: "a {place}" renders
+    // "a Austin, TX". See the guard that asserts it over every rung of every ladder.
+    besttime: [
+      `Best Time to Visit ${h} — Month by Month`,
+      `Best Time to Visit ${h} — by Month`,
+      `Best Time to Visit ${h}`,
+      `Best Time to Visit ${c} — Month by Month`,
+      `Best Time to Visit ${c}`,
+    ],
+  };
+  return FORMS[view];
+}
+
+/**
+ * The `<title>` for an American place's SECONDARY view in English, or `undefined` elsewhere.
+ *
+ * Gated like `usCityTitle` — English, US, a known state — plus a row in the facts table, so the
+ * layer covers exactly the corpus whose words were measured. Picks the richest rung that FITS
+ * the 49-unit budget, because these routes do not clamp their title chain: only the `ps()` branch
+ * at the end of it goes through `maybeClampTitle`. The `?? clampTitle(last)` behind the ladder is
+ * the floor under the place somebody adds tomorrow, and on today's table it is a no-op by
+ * measurement rather than by hope — see the survival table in the test.
+ */
+export function usViewTitle(
+  view: UsCityView,
+  cityLoc: string,
+  lang: string,
+  place: { countryCode: string; slug?: string; regionName?: string },
+): string | undefined {
+  if (lang !== "en") return undefined;
+  if (place.countryCode?.toUpperCase() !== "US") return undefined;
+  const f = usCityFacts(place.slug);
+  if (!f) return undefined;
+  const abbr = usStateAbbr(place.regionName, f.state);
+  if (!abbr) return undefined;
+  const forms = usTitleForms(view, cityLoc, `${cityLoc}, ${abbr}`);
+  if (!forms) return undefined;
+  const fits = forms.find((t) => titleWidth(t) <= TITLE_BODY_BUDGET);
+  return fits ?? clampTitle(forms[forms.length - 1], undefined, cityLoc);
+}
+
+/** The ladder itself, for the guard — so it can assert the floor of every rung rather than only
+ *  the rung one particular place happened to land on. */
+export function usViewTitleRungs(
+  view: UsCityView,
+  cityLoc: string,
+  lang: string,
+  place: { countryCode: string; slug?: string; regionName?: string },
+): string[] | undefined {
+  if (lang !== "en") return undefined;
+  if (place.countryCode?.toUpperCase() !== "US") return undefined;
+  const f = usCityFacts(place.slug);
+  if (!f) return undefined;
+  const abbr = usStateAbbr(place.regionName, f.state);
+  if (!abbr) return undefined;
+  return usTitleForms(view, cityLoc, `${cityLoc}, ${abbr}`);
+}

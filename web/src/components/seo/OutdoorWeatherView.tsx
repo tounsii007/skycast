@@ -43,6 +43,7 @@ import { lusoCityCopy } from "@/lib/seo/lusofonia-city-copy";
 import { itCityCopy } from "@/lib/seo/it-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { elCityCopy } from "@/lib/seo/el-city-copy";
+import { trCityCopy } from "@/lib/seo/tr-city-copy";
 import { ruCityCopy } from "@/lib/seo/ru-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
 import { gbCityCopy } from "@/lib/seo/gb-city-copy";
@@ -196,6 +197,10 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
   // bär och som våra sidor inte nämnde någonstans i löpande text. undefined överallt annars,
   // Finland och Åland inräknade.
   const svContext = svCityCopy("outdoor", lang, city);
+  // Ve Turk yerlerinin Turkce sayfasi. Bu gorunumler bugune kadar enlemden turetilmis
+  // ORTAK bir paragrafi tasiyordu — iki sayisi degismis ayni cumle. undefined her baska
+  // dil ve ulkede atlanir. Bkz. lib/seo/tr-city-copy.
+  const trContext = trCityCopy("outdoor", lang, city);
   const basePath = cityPath(city);
   const outdoorPath = basePath.replace("/weather/", "/outdoor-weather/");
   const bandLabel = (b: string) => p(`outdoor.band.${b}`);
@@ -330,6 +335,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
         {capContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{capContext}</p>}
         {naContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{naContext}</p>}
         {auContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{auContext}</p>}
+        {trContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{trContext}</p>}
         {/* Best-activity status chip — traffic-light headline driven by the top-scoring activity. */}
         <div
           className="mt-3 inline-flex items-center gap-3 rounded-2xl px-3.5 py-2 ring-1"

@@ -206,7 +206,7 @@ const TEMPLATES: Record<SvCityView, Templates> = {
   // hoechstens die Haelfte und mit keiner das Ganze — sonst stuenden zwei Seiten desselben
   // Ortes mit demselben Text. Dieselbe Regel, die die niederlaendische Schicht gezogen hat.
   weather: [
-    "{name} ligger i {lan}, {setting}. {Signature}. {Second} — och det är den kombinationen som avgör hur en dag här skiljer sig från en dag några mil bort.",
+    "{name} ligger i {lan}, {setting}. {Signature}. {Second}.",
     "{name} i {lan} får sitt väder från ett läge {setting}. {Signature}. {Second}.",
     "{name} i {lan} ligger {setting}, och det syns i vädret året om. {Signature}. {Second}.",
   ],
@@ -219,8 +219,8 @@ const TEMPLATES: Record<SvCityView, Templates> = {
   // `nederbördsradar` ist das Fachwort und wird kaum gesucht; es steht deshalb nirgends hier.
   nowcast: [
     "Det som avgör regnradarn över {name} är läget {setting}. {Signature}. Om ett regnområde drar in över {place} eller passerar strax förbi avgörs på minuter snarare än timmar, och det är just det fönstret de närmaste två timmarna på den här kartan är till för.",
-    "{name} ligger {setting}, och lågtrycken rör sig över {lan} i stort sett västerifrån. {Second}. Radarn visar åt vilket håll ett regnområde är på väg, inte bara att det regnar någonstans i närheten.",
-    "Den som undrar om det regnar i {name} just nu vill veta hur nästa timme ser ut, inte nästa vecka. {Place} ligger {setting}. {Signature}. Vid sidan av riktningen är det värt att se hur långt ett regnområde hunnit över öppet vatten innan det når {lan} — det avgör hur mycket det har kvar att ge.",
+    "{name} ligger {setting}, och lågtrycken rör sig över {lan} i stort sett västerifrån. {Second}. Regnradarn visar åt vilket håll ett regnområde är på väg, inte bara att det regnar någonstans i närheten.",
+    "Den som undrar om det regnar i {name} just nu öppnar regnradarn för nästa timme, inte för nästa vecka. {Place} ligger {setting}. {Signature}. Vid sidan av riktningen är det värt att se hur långt ett regnområde hunnit över öppet vatten innan det når {lan} — det avgör hur mycket det har kvar att ge.",
   ],
 
   // ── POLLENPROGNOS ───────────────────────────────────────────────────────────────────────
@@ -243,8 +243,8 @@ const TEMPLATES: Record<SvCityView, Templates> = {
   // Das sagt der Absatz, weil es das ist, was die Kacheln nicht sagen können.
   pollen: [
     "Pollenprognosen för {name} följer vädret, och vädret följer ett läge {setting}. {Signature}. I {lan} öppnar hassel och al säsongen redan i förvåren, björken tar över och står för den stora vågen i maj, gräset kommer i försommaren och gråbon sist av dem.",
-    "{name} ligger {setting}. {Second}. För den som är allergisk är tidpunkten själva frågan: björksäsongen flyttar sig med värmen och inte med almanackan, och den kan skilja ett par veckor mellan två år i rad.",
-    "När pollensäsongen börjar i {name} beror på hur våren utvecklar sig. {Place} ligger {setting}. {Signature}. En tidig och varm vår drar björkens topp framåt i {lan}, en kall maj håller gräsen tillbaka, och prognosen framåt namnger det kraftigaste allergenet för varje dag.",
+    "{name} ligger {setting}. {Second}. För den som är allergisk är tidpunkten själva frågan, och det är den en pollenprognos ska svara på: björksäsongen flyttar sig med värmen och inte med almanackan, och den kan skilja ett par veckor mellan två år i rad.",
+    "När pollensäsongen börjar i {name} beror på hur våren utvecklar sig. {Place} ligger {setting}. {Signature}. En tidig och varm vår drar björkens topp framåt i {lan}, en kall maj håller gräsen tillbaka, och pollenprognosen framåt namnger det kraftigaste allergenet för varje dag.",
   ],
 
   // ── LUFTKVALITET ────────────────────────────────────────────────────────────────────────
@@ -255,8 +255,8 @@ const TEMPLATES: Record<SvCityView, Templates> = {
   // ozon. Keine Vorlage nennt einen Zahlenwert — die Kacheln tragen ihn.
   air: [
     "Luftkvaliteten i {name} handlar mindre om platsen i sig än om hur väl luften byts ut. {Place} ligger {setting}. {Signature}. Partiklarna ligger högst när vädret är stilla och inget rör om, medan marknära ozon toppar varma och klara eftermiddagar — i {lan} är det alltså olika ämnen man har anledning att följa i januari och i juli.",
-    "{name} ligger {setting}. {Second}. Indexet namnger alltid det ämne som för tillfället driver det, vilket är skälet till att ett värde kan klättra medan vädret ser oförändrat ut.",
-    "För luften i {name} betyder vinden mer än källan. {Place} ligger {setting}. {Signature}. Det senaste dygnets kurva visar om luften över den här delen av {lan} håller på att vädras ut eller fyllas på, och det kan ett enskilt aktuellt värde inte göra.",
+    "{name} ligger {setting}. {Second}. Luftkvalitetsindexet namnger alltid det ämne som för tillfället driver det, vilket är skälet till att ett värde kan klättra medan vädret ser oförändrat ut.",
+    "För luftkvaliteten i {name} betyder vinden mer än källan. {Place} ligger {setting}. {Signature}. Det senaste dygnets kurva visar om luften över den här delen av {lan} håller på att vädras ut eller fyllas på, och det kan ett enskilt aktuellt värde inte göra.",
   ],
 
   // ── UV-INDEX ────────────────────────────────────────────────────────────────────────────
@@ -266,8 +266,8 @@ const TEMPLATES: Record<SvCityView, Templates> = {
   // nach oben reflektiert — beides steht hier, und keine Zahl.
   uv: [
     "UV-indexet i {name} följer solens höjd, men molnen har sista ordet. {Place} ligger {setting}. {Signature}. På den här breddgraden är fönstret kort: de starka värdena ligger mellan maj och juli och kring mitten av dagen, medan indexet stora delar av vintern är så lågt att det inte är någon fråga alls.",
-    "{name} ligger {setting}. {Second}. För solskyddet gäller i hela {lan} att stark ultraviolett strålning inte behöver någon värme: en klar och kall aprildag ger regelbundet mer av den än en disig eftermiddag i augusti.",
-    "Hur stark strålningen blir i {name} avgörs av solhöjd och moln tillsammans. {Place} ligger {setting}. {Signature}. Timkurvan visar när fönstret öppnar sig, och på våren lägger snön på marken till en reflex underifrån som gör värdet högre än himlen antyder.",
+    "{name} ligger {setting}. {Second}. Ett högt UV-index behöver i hela {lan} ingen värme alls: en klar och kall aprildag ger regelbundet mer strålning än en disig eftermiddag i augusti.",
+    "Hur stark strålningen blir i {name} avgörs av solhöjd och moln tillsammans. {Place} ligger {setting}. {Signature}. Timkurvan för UV-indexet visar när fönstret öppnar sig, och på våren lägger snön på marken till en reflex underifrån som gör värdet högre än himlen antyder.",
   ],
 
   // ── KLIMAT: MEDELTEMPERATUR ─────────────────────────────────────────────────────────────
@@ -284,7 +284,7 @@ const TEMPLATES: Record<SvCityView, Templates> = {
   // Wert eines Monats; er trägt die Wortstellung des Lesers und zeigt auf die Tabelle.
   climate: [
     "Medeltemperaturen i {name} i april, eller i vilken annan enskild månad som helst, är en fråga om klimat och inte om prognosen. {Place} ligger {setting}. {Signature}. Tabellen nedan visar månad för månad vad det innebär för den som planerar efter vädret i {lan}, och lästa så säger medelvärdena mer än ett enskilt dygn kan göra.",
-    "{name} ligger {setting}. {Second}. Månadsmedelvärdena läses därför annorlunda här än på andra håll i {lan}; hur varmt och hur blött det är under en viss månad står i klimattabellen längre ner.",
+    "{name} ligger {setting}. {Second}. Medeltemperaturen månad för månad läses därför annorlunda här än på andra håll i {lan}; hur varmt och hur blött det är under en viss månad står i klimattabellen längre ner.",
     "Sett över året snarare än över dygnet är klimatet i {name} summan av läge och omgivning. {Place} ligger {setting}. {Signature}. I den här delen av landet är skillnaden mellan den blötaste och den torraste månaden ofta mindre än man väntar sig, och därför säger medeltemperaturen månad för månad mer om platsen än nederbörden gör.",
   ],
 
@@ -295,8 +295,8 @@ const TEMPLATES: Record<SvCityView, Templates> = {
   // Leserwert.
   history: [
     "Väderhistoriken för {name} är vad som faktiskt hände, inte vad som väntades. {Place} ligger {setting}. {Signature}. Att jämföra ett dygn med det långa medelvärdet för samma datum är det som gör ett värde begripligt, och i {lan} säger en enstaka varm vecka mycket litet på egen hand.",
-    "{name} ligger {setting}. {Second}. Temperaturen för ett enskilt datum är ett faktum om det året och inte om klimatet i {lan}: hur en viss månad blev ett år säger föga om nästa, och det är därför det här arkivet räknas i decennier snarare än i säsonger.",
-    "Det arkivet ger för {name} är den bakgrund den här veckan kan bedömas mot. {Place} ligger {setting}. {Signature}. Utan den ramen är ett mätvärde bara en siffra, och med den blir det möjligt att se om något faktiskt avviker.",
+    "{name} ligger {setting}. {Second}. Väderhistoriken för ett enskilt datum är ett faktum om det året och inte om klimatet i {lan}: hur en viss månad blev ett år säger föga om nästa, och det är därför det här arkivet räknas i decennier snarare än i säsonger.",
+    "Det väderhistoriken ger för {name} är den bakgrund den här veckan kan bedömas mot. {Place} ligger {setting}. {Signature}. Utan den ramen är ett mätvärde bara en siffra, och med den blir det möjligt att se om något faktiskt avviker.",
   ],
 
   // ── LÅNGTIDSPROGNOS ─────────────────────────────────────────────────────────────────────
@@ -308,8 +308,8 @@ const TEMPLATES: Record<SvCityView, Templates> = {
   // benennt, was auf der Seite steht.
   longrange: [
     "En långtidsprognos för {name} är en tendens och ingen plan dag för dag. {Place} ligger {setting}. {Signature}. Bortom ungefär en vecka slutar den användbara frågan i {lan} att handla om dagens högsta värde och börjar handla om huruvida tiden framöver blir mildare, kallare, blötare eller torrare än normalt.",
-    "{name} ligger {setting}. {Second}. Just därför är avvikelsen från det normala den läsbara delen av en lång prognos, medan ett enskilt dygn långt fram är det minst tillförlitliga den innehåller.",
-    "Ju längre fram i tiden, desto mer handlar prognosen för {name} om väderläget i stort. {Place} ligger {setting}. {Signature}. Det som går att säga på det avståndet gäller {lan} som helhet snarare än en enskild adress, och raden längst fram i tabellen ska läsas med det i minnet.",
+    "{name} ligger {setting}. {Second}. Just därför är avvikelsen från det normala den läsbara delen av en långtidsprognos, medan ett enskilt dygn långt fram är det minst tillförlitliga den innehåller.",
+    "Ju längre fram i tiden, desto mer handlar långtidsprognosen för {name} om väderläget i stort. {Place} ligger {setting}. {Signature}. Det som går att säga på det avståndet gäller {lan} som helhet snarare än en enskild adress, och raden längst fram i tabellen ska läsas med det i minnet.",
   ],
 
   // ── BÄSTA TIDEN ─────────────────────────────────────────────────────────────────────────
@@ -363,9 +363,9 @@ const TEMPLATES: Record<SvCityView, Templates> = {
   // stark die Sonne im Sommer ist, sondern wie wenig davon im Dezember übrig bleibt. Dazu
   // `soluppgång <ort>` mit 15/32 `idag` und 8/32 wieder `december`.
   solar: [
-    "Hur mycket en solcellsanläggning i {name} ger avgörs av solens vinkel, och den vinkeln är i {lan} en helt annan i december än i juni. {Place} ligger {setting}. {Signature}. Decembersiffran är den som brukar överraska: vid den tiden står solen så lågt att även en klar dag ger en bråkdel av sommarens utbyte.",
+    "Hur mycket en solcellsanläggning i {name} ger avgörs av solens vinkel och av antalet soltimmar, och båda är i {lan} helt andra i december än i juni. {Place} ligger {setting}. {Signature}. Decembersiffran är den som brukar överraska: vid den tiden står solen så lågt att även en klar dag ger en bråkdel av sommarens utbyte.",
     "{name} ligger {setting}. {Second}. Antalet soltimmar följer därför inte temperaturen: en kall och klar månad kan ge mer än en mild och mulen, och skillnaden mellan två år i rad är ofta större än man tror.",
-    "Utbytet i {name} står och faller med molnen, inte med värmen. {Place} ligger {setting}. {Signature}. Kurvan timme för timme visar var dagens produktion faktiskt ligger, och på den här breddgraden är det fönstret kring middagstid smalare under vinterhalvåret än någon annanstans i Europa söder om oss.",
+    "Utbytet i {name} står och faller med molnen, inte med värmen. {Place} ligger {setting}. {Signature}. Kurvan timme för timme visar hur dagens soltimmar fördelar sig, och på den här breddgraden är det fönstret kring middagstid smalare under vinterhalvåret än någon annanstans i Europa söder om oss.",
   ],
 
   // ── VINDPROGNOS ─────────────────────────────────────────────────────────────────────────
@@ -412,8 +412,8 @@ const TEMPLATES: Record<SvCityView, Templates> = {
   // bedeutet, und tut nicht so, als wäre sie ein Ereignis.
   flood: [
     "Översvämningsrisken kring {name} avgörs av hur mycket vatten som redan finns i marken, inte av regnet ensamt. {Place} ligger {setting}. {Signature}. Samma regnmängd får i {lan} helt olika följder beroende på om marken är torr, mättad eller frusen — och frusen mark tar inte upp någonting alls.",
-    "{name} ligger {setting}. {Second}. Vattenföringen stiger därför med fördröjning: det som faller uppströms syns nedströms först timmar eller dygn senare, och det är den fördröjningen som gör en varning användbar.",
-    "Det som gör ett högt flöde kring {name} farligt är varaktigheten snarare än toppen. {Place} ligger {setting}. {Signature}. Snösmältningen är i den här delen av landet den andra halvan av frågan: kommer den snabbt och tillsammans med regn blir följden en annan än om den sker gradvis.",
+    "{name} ligger {setting}. {Second}. Risken för översvämning stiger därför med fördröjning: det som faller uppströms syns nedströms först timmar eller dygn senare, och det är den fördröjningen som gör en varning användbar.",
+    "Det som gör en översvämning kring {name} farlig är varaktigheten snarare än toppen. {Place} ligger {setting}. {Signature}. Snösmältningen är i den här delen av landet den andra halvan av frågan: kommer den snabbt och tillsammans med regn blir följden en annan än om den sker gradvis.",
   ],
 
   // ── VATTENSTÅND OCH VATTENFÖRING ────────────────────────────────────────────────────────
@@ -422,8 +422,8 @@ const TEMPLATES: Record<SvCityView, Templates> = {
   // neben `vattenföring`, das die Seite selbst zeigt.
   river: [
     "Vattenståndet kring {name} följer nederbörden med fördröjning, och fördröjningens längd är platsens egen. {Place} ligger {setting}. {Signature}. I {lan} avgör avrinningsområdets storlek saken: ett litet vattendrag svarar inom timmar, ett stort tar dygn på sig.",
-    "{name} ligger {setting}. {Second}. Flödet säger därför mer om de senaste veckorna än om de senaste timmarna, och det är i jämförelsen med årstidens normala nivå som ett värde blir läsbart.",
-    "Att ett flöde kring {name} är högt betyder olika saker i april och i oktober. {Place} ligger {setting}. {Signature}. Vårfloden är väntad och inräknad, medan samma nivå på hösten kommer av regn och säger något annat om vad som är på väg.",
+    "{name} ligger {setting}. {Second}. Vattenståndet säger därför mer om de senaste veckorna än om de senaste timmarna, och det är i jämförelsen med årstidens normala nivå som ett värde blir läsbart.",
+    "Att vattenståndet kring {name} är högt betyder olika saker i april och i oktober. {Place} ligger {setting}. {Signature}. Vårfloden är väntad och inräknad, medan samma nivå på hösten kommer av regn och säger något annat om vad som är på väg.",
   ],
 
   // ── UTOMHUS ─────────────────────────────────────────────────────────────────────────────
