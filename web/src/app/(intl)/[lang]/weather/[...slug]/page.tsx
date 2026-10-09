@@ -23,7 +23,7 @@ import { hasForecastData } from "@/lib/seo/data-quality";
 import { windowVariantDescription } from "@/lib/seo/city-vertical-meta";
 import { cityDescOverride } from "@/lib/seo/city-desc-overrides";
 import { deCityProfile, deCityTitle, deVariantTitle } from "@/lib/seo/de-city-copy";
-import { chCityTitle, chVariantTitle } from "@/lib/seo/ch-city-copy";
+import { alpineCityTitle, alpineVariantTitle } from "@/lib/seo/alpine-city-copy";
 import { nlCityProfile, nlCityTitle } from "@/lib/seo/nl-city-copy";
 import { frCityCopy, frCityTitle } from "@/lib/seo/fr-city-copy";
 import { maghrebCityCopy, maghrebCityTitle } from "@/lib/seo/maghreb-city-copy";
@@ -109,9 +109,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // fehlte der staerkste gemessene Begriff des jeweiligen Sprachraums (`morgen` 56,5 und
     // `demain` 52,5), und das Kantonskuerzel, mit dem die Schweizer Wettbewerber titeln, kam
     // nirgends vor. Siehe lib/seo/ch-city-copy.
-    const chTitle = variant
-      ? chVariantTitle(variant, label, lang, r.city)
-      : chCityTitle(label, lang, r.city);
+    const alpineTitle = variant
+      ? alpineVariantTitle(variant, label, lang, r.city)
+      : alpineCityTitle(label, lang, r.city);
     // Même chose pour les communes françaises sur la version française : le titre commun
     // portait « par heure et sur 16 jours », deux formules que la recherche française
     // n'emploie pas, et il lui manquait « demain ». Voir lib/seo/fr-city-copy (frCityTitle).
@@ -171,7 +171,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // concorrente brasileiro a omite, e o proprio Google rotula «Belo Horizonte, MG».
     // Ver lib/seo/br-city-copy (brCityTitle).
     const brTitle = variant ? undefined : brCityTitle(label, lang, r.city);
-    const title = clampTitle(chTitle ?? deTitle ?? frTitle ?? maghrebTitle ?? ptTitle ?? brTitle ?? nlTitle ?? jaTitle ?? itTitle ?? elTitle ?? (vs ? vs.metaTitle[variant!](label) : t.metaTitle(label)));
+    const title = clampTitle(alpineTitle ?? deTitle ?? frTitle ?? maghrebTitle ?? ptTitle ?? brTitle ?? nlTitle ?? jaTitle ?? itTitle ?? elTitle ?? (vs ? vs.metaTitle[variant!](label) : t.metaTitle(label)));
     const description = variant
       ? windowVariantDescription(variant, lang, r.city, vs!.metaDesc[variant](cityLoc, country))
       // Base page: lead with the hand-written profile where one exists (same rule as the (en) twin).
@@ -249,9 +249,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // Gleichbehandlung, der Titel bekam sie nicht — ein geokodierter deutscher Ort trug weiter
     // die gemeinsame Vorlage, waehrend der kuratierte Nachbar den deutschen Titel bekam.
     // Dieselbe Gleichbehandlung fuer den geokodierten Schweizer Ort wie fuer den kuratierten.
-    const chFbTitle = variant
-      ? chVariantTitle(variant, cityLoc, lang, fb)
-      : chCityTitle(cityLoc, lang, fb);
+    const alpineFbTitle = variant
+      ? alpineVariantTitle(variant, cityLoc, lang, fb)
+      : alpineCityTitle(cityLoc, lang, fb);
     const deFbTitle = variant
       ? deVariantTitle(variant, cityLoc, lang, fb)
       : deCityTitle(cityLoc, lang, fb);
@@ -271,7 +271,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // Ένας γεωκωδικοποιημένος τόπος δεν είναι λιγότερο ελληνικός από τον γειτονικό επιμελημένο.
     const elFbTitle = variant ? undefined : elCityTitle(cityLoc, lang, fb);
     const brFbTitle = variant ? undefined : brCityTitle(cityLoc, lang, fb);
-    const title = clampTitle(chFbTitle ?? deFbTitle ?? ptFbTitle ?? brFbTitle ?? nlFbTitle ?? jaFbTitle ?? itFbTitle ?? elFbTitle ?? (vs ? vs.metaTitle[variant!](cityLoc) : t.metaTitle(cityLoc)));
+    const title = clampTitle(alpineFbTitle ?? deFbTitle ?? ptFbTitle ?? brFbTitle ?? nlFbTitle ?? jaFbTitle ?? itFbTitle ?? elFbTitle ?? (vs ? vs.metaTitle[variant!](cityLoc) : t.metaTitle(cityLoc)));
     // E a descricao recebe o mesmo tratamento que o titulo acaba de receber. Ate aqui este
     // ramo entregava a vorlage crua, igual para todas as cidades que por aqui passam, enquanto
     // o ramo curado acima ja liderava com o paragrafo proprio do lugar. Medido a 06.10.2026 no

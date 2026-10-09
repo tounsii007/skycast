@@ -38,7 +38,7 @@ import { radarAttribution } from "@/lib/radar/providers";
 import { nowcastRadarProvider, nowcastTitleKey } from "@/lib/seo/nowcast-title";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { deCityCopy } from "@/lib/seo/de-city-copy";
-import { chCityCopy } from "@/lib/seo/ch-city-copy";
+import { alpineCityCopy } from "@/lib/seo/alpine-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { maghrebCityCopy } from "@/lib/seo/maghreb-city-copy";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
@@ -353,7 +353,7 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
   // (lib/seo/ch-city-copy). Die Schweiz faellt durch das deutsche Tor (verlangt DE) wie durch
   // das franzoesische (verlangt FR); hier bekommt sie ihren eigenen. Ueberall sonst undefined,
   // und ViewProse verwirft das.
-  const chContext = chCityCopy("nowcast", lang, city);
+  const alpineContext = alpineCityCopy("nowcast", lang, city);
   // English extra paragraph, only for US places on the English version of
   // this page (lib/seo/us-city-copy). Undefined everywhere else, and the
   // caller drops that, so at worst a paragraph is missing.
@@ -692,7 +692,7 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
 
 
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[siteStory, sunContext, deContext, chContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, auContext, nlContext, itContext, esContext, jaContext, elContext]} />
+      <ViewProse paragraphs={[siteStory, sunContext, deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, auContext, nlContext, itContext, esContext, jaContext, elContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

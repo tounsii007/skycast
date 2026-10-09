@@ -38,7 +38,7 @@ import { monthName } from "@/lib/seo/month-name";
 import { dtf } from "@/lib/intl-cache";
 import { labelSep } from "@/lib/i18n-punctuation";
 import { deCityCopy, deVerticalLead, deViewTitle } from "@/lib/seo/de-city-copy";
-import { chCityCopy, chViewTitle } from "@/lib/seo/ch-city-copy";
+import { alpineCityCopy, alpineViewTitle } from "@/lib/seo/alpine-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { maghrebCityCopy } from "@/lib/seo/maghreb-city-copy";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
@@ -108,14 +108,14 @@ export async function climateCityMetadata(slug: string, lang: PageLang): Promise
   // – medie mensili, record e tendenze», e «medie mensili» vale 0,3 su Google Trends Italia,
   // media di dodici mesi, contro 58,9 di «temperature medie». Quasi duecento volte tanto.
   // Vedi lib/seo/it-city-copy (VISTA_TITOLI.climate).
-  const title = chViewTitle("climate", cityLoc, lang, r.city)
+  const title = alpineViewTitle("climate", cityLoc, lang, r.city)
     ?? deViewTitle("climate", cityLoc, lang, r.city)
     ?? auViewTitle("climate", cityLoc, lang, r.city)
     ?? capitalViewTitle("climate", cityLoc, lang, r.city)
     ?? itViewTitle("climate", cityLoc, lang, r.city)
     ?? p("climate.city.metaTitle", { city: cityLoc });
   // Wie bei den uebrigen Ansichten: deutscher Ortsabsatz als Lead, sonst unveraendert.
-  const description = composeMetaDesc(chCityCopy("climate", lang, r.city) ?? deVerticalLead("climate", lang, r.city) ?? itCityCopy("climate", lang, r.city) ?? esCityCopy("climate", lang, r.city), p("climate.city.metaDesc", { city: cityLoc, country }));
+  const description = composeMetaDesc(alpineCityCopy("climate", lang, r.city) ?? deVerticalLead("climate", lang, r.city) ?? itCityCopy("climate", lang, r.city) ?? esCityCopy("climate", lang, r.city), p("climate.city.metaDesc", { city: cityLoc, country }));
   // THE path, from the RESOLVED place through the one shared rule (lib/seo/view-path), which takes
   // the store's CANONICAL slug — the curated exonym the sitemap lists. This was
   // `/climate/${slugify(r.city.name)}`, and the request slug never enters it: /climate/munich
@@ -266,7 +266,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
   // (lib/seo/ch-city-copy). Die Schweiz faellt durch das deutsche Tor (verlangt DE) wie durch
   // das franzoesische (verlangt FR); hier bekommt sie ihren eigenen. Ueberall sonst undefined,
   // und ViewProse verwirft das.
-  const chContext = chCityCopy("climate", lang, city);
+  const alpineContext = alpineCityCopy("climate", lang, city);
   // English extra paragraph, only for US places on the English version of
   // this page (lib/seo/us-city-copy). Undefined everywhere else, and the
   // caller drops that, so at worst a paragraph is missing.
@@ -544,7 +544,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
       />
       <AdInArticle />
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[cityStory, deContext, chContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, auContext, nlContext, itContext, esContext, jaContext, elContext]} />
+      <ViewProse paragraphs={[cityStory, deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, auContext, nlContext, itContext, esContext, jaContext, elContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

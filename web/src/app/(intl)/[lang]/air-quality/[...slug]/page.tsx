@@ -13,7 +13,7 @@ import { ogCityImage } from "@/lib/seo/og-url";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
 import { deViewTitle } from "@/lib/seo/de-city-copy";
-import { chViewTitle } from "@/lib/seo/ch-city-copy";
+import { alpineViewTitle } from "@/lib/seo/alpine-city-copy";
 import { frViewTitle } from "@/lib/seo/fr-city-copy";
 import { maghrebViewTitle } from "@/lib/seo/maghreb-city-copy";
 import { nlViewTitle } from "@/lib/seo/nl-city-copy";
@@ -67,7 +67,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Nederlandse aanvulling voor — de woorden zijn luchtkwaliteit, fijnstof en smog — en
   // "pollen" hoorde hier niet thuis, omdat /pollen een eigen pagina met een eigen titel
   // heeft en twee pagina's van deze site dus op dezelfde zoekopdracht meededen.
-  const title = chViewTitle("air", cityTitle, lang, city)
+  const title = alpineViewTitle("air", cityTitle, lang, city)
     ?? deViewTitle("air", cityTitle, lang, city)
     ?? frViewTitle("air", cityTitle, lang, city)
     // Et le Maghreb francophone, où le mot n'est ni « AQI » ni « ATMO ». Mesuré le 08.10.2026

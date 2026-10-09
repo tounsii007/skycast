@@ -58,7 +58,7 @@ import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { jaCityCopy } from "@/lib/seo/ja-city-copy";
 import { elCityCopy, elCityFaq } from "@/lib/seo/el-city-copy";
 import { deCityCopy, deCityProfile } from "@/lib/seo/de-city-copy";
-import { chCityCopy } from "@/lib/seo/ch-city-copy";
+import { alpineCityCopy } from "@/lib/seo/alpine-city-copy";
 import { citySiteParagraph } from "@/lib/seo/city-site-facts";
 import { provenanceText, climateIntroLocalized } from "@/lib/seo/city-page-locales";
 import { ForecastFeedback } from "@/components/seo/ForecastFeedback";
@@ -658,7 +658,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // ALLEIN gebildet — zwei Orte desselben Parallels bekommen denselben Satz.
   const windowContext =
     variant === "tomorrow" || variant === "weekend"
-      ? (chCityCopy(variant, lang, city) ?? deCityCopy(variant, lang, city) ?? cityVerticalContext(variant, lang, city))
+      ? (alpineCityCopy(variant, lang, city) ?? deCityCopy(variant, lang, city) ?? cityVerticalContext(variant, lang, city))
       : null;
   if (variant) {
     const vt = variantStrings(lang);

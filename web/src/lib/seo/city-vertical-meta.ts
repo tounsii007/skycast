@@ -18,7 +18,7 @@
 import { cityVerticalContext, type ContextView } from "./city-vertical-context";
 import { composeMetaDesc } from "./meta-description";
 import { deVerticalLead } from "./de-city-copy";
-import { chVerticalLead } from "./ch-city-copy";
+import { alpineVerticalLead } from "./alpine-city-copy";
 import type { PageLang } from "./i18n-seo";
 import { frCityCopy, type FrCityView } from "./fr-city-copy";
 import { maghrebCityCopy, type MaghrebCityView } from "./maghreb-city-copy";
@@ -322,7 +322,7 @@ export function cityVerticalDescription(
   // Dieses Tor verlangt `CH` und eine der beiden Landessprachen, schliesst sich also mit allen
   // anderen aus. Der Absatz steht zugleich über ViewProse IM Körper der Seite, womit die Regel
   // von composeMetaDesc hält: was in der SERP steht, steht auf der Seite.
-  const ch = chVerticalLead(view, lang, { name: place.name, countryCode: place.countryCode, slug: place.slug, shadowed: place.shadowed });
+  const ch = alpineVerticalLead(view, lang, { name: place.name, countryCode: place.countryCode, slug: place.slug, shadowed: place.shadowed });
   return composeMetaDesc(
     // En de Nederlandse laag. Zij vertaalt de naam die city-vertical-context gebruikt zelf
     // (die noemt de radarpagina `rain`, de laag `nowcast`), zodat uitgerekend de weergave

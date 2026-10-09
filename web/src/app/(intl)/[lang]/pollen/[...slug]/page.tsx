@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { composeMetaDesc } from "@/lib/seo/meta-description";
 import { deVerticalLead, deViewTitle } from "@/lib/seo/de-city-copy";
-import { chCityCopy, chViewTitle } from "@/lib/seo/ch-city-copy";
+import { alpineCityCopy, alpineViewTitle } from "@/lib/seo/alpine-city-copy";
 import { ptCityCopy, ptViewTitle } from "@/lib/seo/pt-city-copy";
 import { brCityCopy, brViewTitle } from "@/lib/seo/br-city-copy";
 import { lusoCityCopy } from "@/lib/seo/lusofonia-city-copy";
@@ -65,7 +65,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // titulos em caixa de frase, nao em Title Case inglesa. Ver lib/seo/pt-city-copy.
   // En de Nederlandse, omdat "ambrosia" in het Nederlands een etenswaar is en het lekenwoord
   // "hooikoorts" ontbrak. Zie lib/seo/nl-city-copy voor de meting.
-  const title = chViewTitle("pollen", cityTitle, lang, city)
+  const title = alpineViewTitle("pollen", cityTitle, lang, city)
     ?? deViewTitle("pollen", cityTitle, lang, city)
     ?? ptViewTitle("pollen", cityTitle, lang, city)
     ?? brViewTitle("pollen", cityTitle, lang, city)
@@ -105,7 +105,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         // Y el español, por el mismo motivo: sin esta línea el párrafo español estaba en el cuerpo
     // de la página y NO en el fragmento, de modo que Google leía la plantilla cortada a 160
     // caracteres mientras el lector veía el olivo y las arizónicas. Véase lib/seo/es-city-copy.
-    chCityCopy("pollen", lang, city) ?? deVerticalLead("pollen", lang, city) ?? ptCityCopy("pollen", lang, city) ?? brCityCopy("pollen", lang, city) ?? lusoCityCopy("pollen", lang, city) ?? itCityCopy("pollen", lang, city) ?? esCityCopy("pollen", lang, city) ?? elCityCopy("pollen", lang, city),
+    alpineCityCopy("pollen", lang, city) ?? deVerticalLead("pollen", lang, city) ?? ptCityCopy("pollen", lang, city) ?? brCityCopy("pollen", lang, city) ?? lusoCityCopy("pollen", lang, city) ?? itCityCopy("pollen", lang, city) ?? esCityCopy("pollen", lang, city) ?? elCityCopy("pollen", lang, city),
     // Και η ουρά, όχι μόνο ο οδηγός: η κοινή ελληνική γράφει «γύρη από αγρωστώδη, σημύδα,
     // αρτεμισία, αμβροσία, ελιά και σκλήθρα», και μετρημένο στις 07.10.2026 έφτανε ως τη σημύδα
     // και την αρτεμισία μέσα στο απόσπασμα για τη Θεσσαλονίκη και τη Ρόδο — δηλαδή ακριβώς τα

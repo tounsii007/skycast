@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { deViewTitle } from "@/lib/seo/de-city-copy";
-import { chViewTitle } from "@/lib/seo/ch-city-copy";
+import { alpineViewTitle } from "@/lib/seo/alpine-city-copy";
 import { nlViewTitle } from "@/lib/seo/nl-city-copy";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
@@ -54,7 +54,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   //
   // De Zwitserse en de Nederlandse laag sluiten elkaar uit (CH tegen NL), dus de volgorde
   // tussen die twee doet niets; zij staan in de orde waarin zij geland zijn.
-  const title = chViewTitle("uv", cityTitle, lang, city)
+  const title = alpineViewTitle("uv", cityTitle, lang, city)
     ?? deViewTitle("uv", cityTitle, lang, city)
     ?? nlViewTitle("uv", cityTitle, lang, city)
     ?? ps(lang, "uv.metaTitle", { city: cityTitle });
