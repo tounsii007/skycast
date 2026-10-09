@@ -265,10 +265,10 @@ export const JA_VORLAGEN: Readonly<Record<JaCityView, readonly [string, string, 
   nowcast: [
     "{name}の雨雲レーダーはこれから数時間のうちに雨が強まる時間と弱まる時間を1時間ごとの見通しとして並べ、傘を持って出るか、それとも少し待つかを決める手がかりになります。分単位の実況ではなく予報モデルが先の時間について計算した推移を並べたものです。",
     "{name}{prefKlammer}の雨雲レーダーで雨の降り出しと降り終わりの時間の目安をこれから数時間先まで確かめておけば、洗濯物を取り込む時間も自転車で出かける時間も落ち着いて決められます。表示しているのは観測の実況そのものではなくモデルが計算した見通しなので、幅を持って読むのが安全です。",
-    "{chihoIn}{name}で雨雲レーダーを開くと、このあと数時間のうちの雨のゆくえを1時間ごとに追えるので、どの時間帯に降り始めてどの時間帯に上がるのか、そのおおよその並びが見えてきます。もとにしているのはOpen-Meteoの全球モデルから{nameKurz}の座標に対して計算した値です。",
+    "{chihoIn}{name}で雨雲レーダーを開くと、このあと数時間のうちの雨のゆくえを1時間ごとに追えるので、どの時間帯に降り始めてどの時間帯に上がるのか、そのおおよその並びが見えてきます。もとにしているのはOpen-Meteoの全球モデルから、{nameKurz}の座標に対して計算した値です。",
   ],
   history: [
-    "{name}の過去の天気は、昨日の気温と降水から先週一週間ぶんの移り変わり、さらに去年や数年前の同じ日付の記録までを一つの流れとしてさかのぼって読めるようにまとめています。いずれも観測所一点の値ではなく{nameKurz}の座標に対して計算した値をそろえてあります。",
+    "{name}の過去の天気は、昨日の気温と降水から先週一週間ぶんの移り変わり、さらに去年や数年前の同じ日付の記録までを一つの流れとしてさかのぼって読めるようにまとめています。いずれも観測所一点の値ではなく、{nameKurz}の座標に対して計算した値をそろえてあります。",
     "{name}{prefKlammer}で昨日の天気を確かめたいときや、去年の同じ時期の気温と今年の気温を並べてみたいときのために、日ごとの記録を何年ぶんもさかのぼれるようにしてあります。先週一週間の推移も同じ並びでそのまま続いているのでここ数日だけを見たいときにも使えます。",
     "{prefIn}{name}で今年がこれまでどれくらい暖かかったのか寒かったのかは、過去の天気の記録を数年前の同じ時期や去年と並べて見ると、数字のうえではっきりつかめるようになります。昨日と先週一週間の値も同じ表の続きに置いてあるため近いところから順にたどれます。",
   ],
@@ -349,6 +349,15 @@ export const JA_VORLAGEN: Readonly<Record<JaCityView, readonly [string, string, 
   confidence: [
     "{name}の天気予報がどの日まで当てにできるかは、GEFSアンサンブルの約31メンバーが日最高気温でどれだけばらけているかで見当がつきます。予報信頼度はそのp10〜p90の幅から高い・中程度・低いの三段に分けて日ごとに並べ直しています。",
     "{prefIn}{name}では、天気予報が当たる日と外れやすい日が、わずかに異なる初期条件で走らせた一つのアンサンブルの中でメンバーがどれだけそろっているかで分かれます。示しているのは日最高気温のばらつきの幅であって当たった割合の記録ではありません。",
+    // DIE DRITTE KANA-NAHT BLEIBT, und das ist eine Abwaegung, kein Versehen. 「ほど」 trifft
+    // hier unmittelbar auf einen Kana-Ortsnamen (「ほどつくばみらい」 = acht Kana in Folge), aber
+    // die Naht sitzt bei Zeichen 8 des ERSTEN Satzes: ein 、 davor macht 「メンバーが近くに集まる
+    // 日ほど、」 zur ersten starken Grenze, und `composeMetaDesc` fuehrt 、 in CLAUSE und NICHT
+    // in WEAK — der Meta-Vorlauf waere damit acht Zeichen lang. Die beiden anderen Naehte
+    // (nowcast, history) liegen im ZWEITEN Satz und haben ihr 、 bekommen. Dazu ist diese
+    // Ansicht `confidence` und damit noindex: der Preis fuer den Leser bleibt, der fuer die
+    // Suche ist null. Gemessen 09.10.2026: 11 der 13 Naehte ueber sieben Kana lagen in
+    // nowcast (indexierbar), die uebrigen in history und confidence (beide noindex).
     "メンバーが近くに集まる日ほど{name}{prefKlammer}の天気予報は当てにしやすく、大きく広がる日は幅のある一つの可能性として読んでおくほうが安全です。帯の幅はOpen-Meteo経由のアンサンブルから日ごとに計算し直しているので朝と夕方で数字が動きます。",
   ],
   flood: [

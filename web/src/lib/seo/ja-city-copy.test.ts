@@ -720,6 +720,64 @@ describe("jaCityCopy — kein naher Zwilling", () => {
     }
   });
 
+  it("kein Kana-Ortsname beginnt direkt hinter einem Kana", () => {
+    // DIE にかほ-KLASSE, und sie war grösser als der eine Fall, der sie 2026 benannt hat.
+    // Japanisch schreibt ohne Wortgrenzen; faellt ein Name, der mit Kana beginnt, unmittelbar
+    // hinter ein Kana der Vorlage, hat das Auge keinen Anhalt, wo der Name anfaengt. Der
+    // gefundene Fall war 「をもとににかほの」 — SIEBEN Kana in Folge — und fuehrte dazu, dass die
+    // Vorlage 「をもとに、」 bekam.
+    //
+    // Gemessen am 09.10.2026 ueber alle 955 Orte x 18 Ansichten: 34 gerenderte Naehte dieser
+    // Art, 13 davon mit MEHR als sieben Kana, die schlimmste 「モデルからかすみがうら」 mit elf.
+    // Elf der dreizehn lagen in `nowcast` — indexierbar, und 雨雲レーダー ist das staerkste
+    // gemessene japanische Suchwort. Zwei Vorlagen haben darum ihr 、 bekommen.
+    //
+    // Gefunden nicht von einem Tor, sondern aus einem HINWEIS einer Parallelsitzung: dort war
+    // 「how a {state} afternoon」 aufgefallen (ein unbestimmter Artikel kann nie fuer alle Werte
+    // stimmen), und die Frage „gibt es das bei dir auch" fuehrte auf diese Messung.
+    //
+    // DAS MASS IST DIE NAHT, nicht der Absatz. Eine erste Fassung mass die laengste Kana-Kette
+    // im ganzen Text und fand 33 — in gewoehnlicher Prosa, ohne jeden Bezug zum Namen.
+    const istKana = (c: string) => c >= "぀" && c <= "ヿ";
+    // `confidence` behaelt seine Naht mit Grund: dort sitzt sie bei Zeichen 8 des ERSTEN Satzes,
+    // ein 、 wuerde den Meta-Vorlauf auf acht Zeichen kuerzen (、 ist in CLAUSE, nicht in WEAK),
+    // und die Ansicht ist noindex. Die Begruendung steht an der Vorlage selbst.
+    const MIT_GRUND = new Set(["confidence"]);
+    const naht: string[] = [];
+    for (const a of alleAbsaetze()) {
+      if (MIT_GRUND.has(a.view)) continue;
+      const name = anzeigeName(a.slug);
+      if (!istKana(name[0]!)) continue;
+      const i = a.text.indexOf(name);
+      if (i <= 0) continue;
+      // EINE EINZELNE Kana vor dem Namen ist kein Defekt, sondern der Normalfall: `{prefIn}`
+      // endet auf の, und 「茨城県のかすみがうら市」 ist tadellos, weil das 県 davor die Grenze
+      // setzt. Gezaehlt wird darum die LAENGE der Kana-Kette unmittelbar vor dem Namen — ab
+      // zwei Zeichen (から, ほど) oder mehr (ではなく) fehlt der Anhalt. Eine erste Fassung
+      // meldete jedes Kana und damit 190 Naehte, von denen 188 richtig waren.
+      let kette = 0;
+      while (i - 1 - kette >= 0 && istKana(a.text[i - 1 - kette]!)) kette++;
+      if (kette >= 2) naht.push(`${a.slug}/${a.view}: …${a.text.slice(Math.max(0, i - 10), i + name.length)}…`);
+    }
+    expect(naht, `${naht.length} Naehte ohne Wortgrenze`).toEqual([]);
+
+    // DER ABSTAND, zweifach: es MUSS Kana-Anfangsnamen geben, sonst prueft die Zusage nichts …
+    const kanaOrte = Object.keys(ALLE_ORTE).filter((s) => istKana(anzeigeName(s)[0]!));
+    expect(kanaOrte.length, "keine Kana-Anfangsnamen mehr in der Tabelle?").toBeGreaterThanOrEqual(20);
+    // … und der Griff muss den Fall erkennen, wenn er eintritt.
+    const probe = "Open-Meteoの全球モデルからかすみがうら市の座標に";
+    const k = probe.indexOf("かすみがうら市");
+    let pk = 0;
+    while (k - 1 - pk >= 0 && istKana(probe[k - 1 - pk]!)) pk++;
+    expect(pk, "der Griff muss die alte Naht sehen (から = zwei Kana)").toBeGreaterThanOrEqual(2);
+    // Und der Normalfall darf NICHT anschlagen: 県の ist eine Grenze.
+    const gut = "茨城県のかすみがうら市の天気";
+    const g = gut.indexOf("かすみがうら市");
+    let gk = 0;
+    while (g - 1 - gk >= 0 && istKana(gut[g - 1 - gk]!)) gk++;
+    expect(gk, "県の darf nicht als Naht gelten").toBe(1);
+  });
+
   it("kein Absatz setzt den Ortsnamen neben ein Wort, das ihn wiederholt", () => {
     // 林野 ist nicht nur 林野（美作市）, es ist das Substantiv in 「林野火災」 — und `fire`-Vorlage 1
     // lautet 「{prefIn}{name}で林野火災への注意が…」. Fuer `hayashino` ergaebe das
@@ -903,6 +961,45 @@ describe("das Snippet schneidet nicht mitten in den Satz", () => {
     expect(schlimm.slice(0, 6).join("\n"),
       `${schlimm.length} Absaetze enden im Snippet auf einer Partikel — je Ansicht: ${bilanz}`)
       .toEqual("");
+  });
+  it("das Snippet ist nicht KURZ — gepruefte Laenge, nicht nur gepruefter Inhalt", () => {
+    // DIE LUECKE, auf die eine Parallelsitzung gestossen ist, als sie meinen Komma-Hinweis
+    // nachmass: ihre Pruefung sagte zu, dass der Meta-Vorlauf den Ortsnamen ENTHAELT (95 von
+    // 95) — nicht, wie LANG er ist. Bei einem Ort namens Bath oder York waere ein
+    // Vier-Zeichen-Vorlauf durch `lead.includes(name)` gekommen.
+    //
+    // Hier war dieselbe Luecke. Der Block oben prueft, dass das Snippet nicht auf einer Partikel
+    // ENDET, aber nicht, WO es endet. `composeMetaDesc` schneidet an der naechsten
+    // CLAUSE-Grenze, und 、 ist eine davon — jedes Komma, das eine Vorlage bekommt, kann den
+    // Schnitt nach vorne ziehen. In v1.40.18 bekamen zwei Vorlagen ein 、 (die Kana-Naehte) und
+    // eine dritte KEINES, weil sie den Vorlauf auf acht Zeichen gekuerzt haette. Diese
+    // Ueberlegung gehoert als Zusage in den Test und nicht als Absatz in eine Commit-Nachricht.
+    const base = "{c}（日本）の最新の天気と1時間ごと・2週間予報。気温、体感温度、湿度、気圧、風、雲量、UV、視程をチェック。";
+    const kurz: string[] = [];
+    const margen: number[] = [];
+    for (const slug of Object.keys(ALLE_ORTE)) {
+      const name = anzeigeName(slug);
+      for (const view of VIEWS) {
+        const lead = jaCityCopy(view, "ja", { countryCode: "JP", slug, name });
+        if (!lead) continue;
+        const gezeigt = composeMetaDesc(lead, base).split(" — ")[0]!;
+        // Gemessen wird UEBER dem Ortsnamen: ein langer Name macht ein Snippet nicht
+        // aussagekraeftiger. Vierzig Zeichen ueber dem Namen ist die Grenze, unter der nichts
+        // mehr steht als eine Ortsangabe.
+        margen.push(gezeigt.length - name.length);
+        if (gezeigt.length < name.length + 40) {
+          kurz.push(`${slug}/${view}: ${gezeigt.length} bei Name ${name.length} — ${gezeigt}`);
+        }
+      }
+    }
+    expect(kurz.slice(0, 8), `${kurz.length} Snippets zu kurz`).toEqual([]);
+    // DER ABSTAND, weil ein gruener Waechter ihn braucht: die kleinste gemessene Marge ueber
+    // dem Ortsnamen ist 58 Zeichen (09.10.2026), die Schranke liegt bei 40. Das ist Luft, keine
+    // Punktlandung — und falls `composeMetaDesc` je frueher schneidet, faellt die Zahl sichtbar,
+    // statt dass die Zusage oben stumm gruen bleibt.
+    const kleinste = margen.length ? Math.min(...margen) : -1;
+    expect(kleinste, `kleinste Marge ueber dem Ortsnamen: ${kleinste}`).toBeGreaterThanOrEqual(40);
+    expect(kleinste, "Marge unplausibel gross — wird noch das Snippet gemessen?").toBeLessThan(200);
   });
 });
 
