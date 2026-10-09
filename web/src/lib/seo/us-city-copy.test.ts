@@ -174,6 +174,35 @@ describe("English extra paragraph for US places — the text", () => {
     expect(bad.slice(0, 10).join("\n")).toBe("");
   });
 
+  it("asserts no settlement class — no template may call the place a city or a town", () => {
+    // SHIPPED DEFECT over 1,944 entries: the templates said "The city lies …" 36 times, and the
+    // table holds villages, townships and suburbs. Rendered for Elk Grove Village: "The city
+    // lies on the headwaters of Salt Creek beside the O'Hare runways." us-city-facts' own
+    // clauses say "the town" 223 times, "the village" 12 and "the township" 5 — so template and
+    // clause contradicted each other inside one paragraph. Reported by the session that had just
+    // fixed the British side; found there only by READING a rendered paragraph, because every
+    // rule the sentence breaks is a rule about the PLACE and not about the sentence.
+    //
+    // THE FIX IS NOT TO GET THE CLASS RIGHT, IT IS TO STOP ASSERTING IT. Britain could use a
+    // {place} placeholder because city status there is a closed, granted list; the US has none,
+    // and a population rule is wrong (Illinois villages run past 30,000). Measured over all
+    // 1,944: the class is stated in the clauses for 333 (17%), in the slug for 7, and nowhere
+    // for 1,607 — and the clause route is unreliable anyway, yielding "city" for
+    // elk-grove-village because that sentence means CHICAGO's lake shore.
+    //
+    // A template that names no class is right for a city, a town, a village and a suburb alike.
+    // The WRITTEN CLAUSES keep their own words: they were researched per place, and they are the
+    // only layer entitled to speak about this.
+    const bad: string[] = [];
+    for (const view of US_CITY_VIEWS) {
+      US_CITY_TEMPLATES[view].forEach((t, i) => {
+        const m = /\b(?:the|The) (?:city|town|village|township|borough|suburb)\b/.exec(t);
+        if (m) bad.push(`${view}[${i}]: "${m[0]}" — the template cannot know the settlement class`);
+      });
+    }
+    expect(bad.join("\n")).toBe("");
+  });
+
   it("never gives one place the same paragraph on two views", () => {
     const bad: string[] = [];
     for (const slug of SLUGS) {

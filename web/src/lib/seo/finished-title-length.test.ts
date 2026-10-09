@@ -239,9 +239,17 @@ describe("the templates that build a title from a place name run it through the 
      // `lusoTitle`/`lusoFbTitle` eingehaengt 09.10.2026 (die sechs uebrigen portugiesisch-
      // sprachigen Laender, lib/seo/lusofonia-city-copy) — diesmal in DERSELBEN Aenderung wie
      // die Kette, und in beiden Zweigen, weil die Schicht in beiden steht.
-     /clampTitle\(chTitle \?\? deTitle \?\? frTitle \?\? maghrebTitle \?\? ptTitle \?\? brTitle \?\? lusoTitle \?\? nlTitle \?\? jaTitle \?\? itTitle \?\? elTitle \?\? \(vs \?/],
+     // `chTitle` → `alpineTitle` umbenannt in ee5ac7c6 (aus der Schweizer Schicht wurde eine
+     // Alpenraum-Schicht, Oesterreich und Liechtenstein dazu), ohne diese Nadel nachzuziehen —
+     // main war davon rot. Das ist die VIERTE Verletzung derselben Zusage (chTitle,
+     // maghrebTitle, lusoTitle, jetzt die Umbenennung), und sie bestaetigt beide Haelften der
+     // oben dokumentierten Abwaegung: die woertliche Kette faengt tatsaechlich jede Aenderung an
+     // der Route — und sie faengt sie als ROTES MAIN, nicht im Lauf der aendernden Sitzung. Die
+     // Entscheidung dagegen, sie zu lockern, bleibt die der griechischen Schicht; hier werden
+     // nur die zwei Token nachgezogen.
+     /clampTitle\(alpineTitle \?\? deTitle \?\? frTitle \?\? maghrebTitle \?\? ptTitle \?\? brTitle \?\? lusoTitle \?\? nlTitle \?\? jaTitle \?\? itTitle \?\? elTitle \?\? \(vs \?/],
     [join(APP_DIR, "(intl)", "[lang]", "weather", "[...slug]", "page.tsx"),
-     /clampTitle\(chFbTitle \?\? deFbTitle \?\? ptFbTitle \?\? brFbTitle \?\? lusoFbTitle \?\? nlFbTitle \?\? jaFbTitle \?\? itFbTitle \?\? elFbTitle \?\? \(vs \?/],
+     /clampTitle\(alpineFbTitle \?\? deFbTitle \?\? ptFbTitle \?\? brFbTitle \?\? lusoFbTitle \?\? nlFbTitle \?\? jaFbTitle \?\? itFbTitle \?\? elFbTitle \?\? \(vs \?/],
     ["src/components/seo/AirportWeatherView.tsx", /clampTitle\(s\("metaTitle"/],
     ["src/components/seo/CompareDetailView.tsx", /clampTitle\(interp\(tstr\(lang, "cmp\.metaTitle"\)/],
   ];
