@@ -53,9 +53,10 @@ import {
   HOULE,
   HUMIDITE,
   SOLEIL } from "./fr-city-facts";
-import { FR_CITY_TITRE, FR_CITY_VIEWS, FR_CITY_GABARITS, FR_SPOT_VIEWS, FR_VUE_TITRE_VUES, frCityCopy, frCityFaq, frCityTitle, frGabarit, frSpotCopy, frViewTitle, frQuartierPhrase } from "./fr-city-copy";
+import { FR_CITY_TITRE, FR_CITY_VIEWS, FR_CITY_GABARITS, FR_SPOT_VIEWS, FR_VUE_TITRES, FR_VUE_TITRE_VUES, frCityCopy, frCityFaq, frCityTitle, frGabarit, frSpotCopy, frViewTitle, frQuartierPhrase } from "./fr-city-copy";
 import { FR_SITUATIONS } from "./fr-city-districts";
-import { frInterpolate } from "./fr-liaison";
+import { frInterpolate, frKeep } from "./fr-liaison";
+import { localizedCity } from "@/lib/place-i18n";
 import { TITLE_BODY_BUDGET, titleWidth } from "./title-clamp";
 import { BEACHES, SKI, MOUNTAINS } from "@/lib/travel-data";
 import { curatedSlug } from "@/lib/seo/curated";
@@ -661,6 +662,163 @@ describe("fr-city-copy: die eigenen Titel der Nebenansichten", () => {
     }
     expect(trop).toEqual([]);
     expect(sansNom).toEqual([]);
+  });
+
+  // ── DER NAMENSSCHUTZ, UND WARUM EIN TITLE-CASE-SLUG IHN UNSICHTBAR MACHT ───────────────
+  // Der Test darueber zaehlt mit `nom = slug.split("-").map(…).join("-")`, also mit
+  // « Le-Havre » — EIN Wort. `ownArticle` in fr-liaison.ts liest « Le » und « Les » nur als
+  // eigenes Wort, mit Leerzeichen danach; an einem Bindestrich greift es nicht. Darum ist er
+  // gruen geblieben, waehrend die Route « Le Havre » durchreicht und der Titel « au Havre »
+  // ausliefert: das Etikett steht dann NICHT mehr in der Zeichenkette, und clampTitle verwirft
+  // ein `keep`, das es nicht findet (`keepArg && s.includes(keepArg)`), und schneidet ohne
+  // jeden Namensschutz. Gemessen am 09.10.2026: 30 Gemeinden je `à {city}`-Gabarit.
+  //
+  // Gezaehlt wird darum mit dem Etikett, das die Route wirklich durchreicht — dem Namen des
+  // Ortsspeichers durch `localizedCity`. Der reicht in Frankreich bis 42.294 Einwohner
+  // hinunter; darunter bleibt nur der Slug, und dort wird der fuehrende Artikel als EIGENES
+  // Wort geschrieben, weil genau das die Eigenschaft ist, um die es hier geht. Beide Wege
+  // nennen am Ende dieselben dreissig Schluessel.
+  const ETIKETT = new Map<string, string>();
+  for (const c of OUTLOOK_CITIES) {
+    const cle = `${c.countryCode.toLowerCase()}/${slugify(c.name)}`;
+    if (FR_VILLES[cle] && !ETIKETT.has(cle)) ETIKETT.set(cle, localizedCity(c.name, "fr", c.countryCode));
+  }
+  const titreCase = (s: string) => s.split("-").map((p) => (p ? p[0].toUpperCase() + p.slice(1) : p)).join("-");
+  function etikett(cle: string): string {
+    const vu = ETIKETT.get(cle);
+    if (vu) return vu;
+    const slug = cle.split("/")[1];
+    const m = /^(les|le|la)-(.+)$/.exec(slug);
+    return m ? `${titreCase(m[1])} ${titreCase(m[2])}` : titreCase(slug);
+  }
+
+  /** Das gemessene Leitwort einer Ansicht: alles vor der Fente, ohne die Praeposition, die
+   *  sich mit dem Artikel des Namens verschmelzen kann. Aus dem Gabarit GELESEN und nicht
+   *  abgeschrieben — eine Liste von Hand wuerde beim naechsten Umschreiben still veralten. */
+  function motDeTete(gabarit: string): string {
+    return gabarit.split("{city}")[0].replace(/\s+(?:à|de|du|des|d['’])\s*$/u, "").trim();
+  }
+
+  /** Der rohe, ungekappte Titel — um zu wissen, welche FORM des Namens eingesetzt wurde. */
+  function rohTitel(vue: (typeof FR_VUE_TITRE_VUES)[number], cle: string, label: string): string {
+    const t = FR_VUE_TITRES[vue];
+    const cp = t.avecCp ? frVilleFaits(ortVon(cle))?.cp : undefined;
+    return frInterpolate(cp ? t.avecCp! : t.sansCp, { city: label, cp }, false);
+  }
+
+  it("schuetzt den Namen auch dort, wo die Praeposition seinen Artikel schluckt", () => {
+    // DIE DREISSIG NAMENTLICH. Ohne diese Liste ist der Fall beim naechsten Mal wieder
+    // unsichtbar, und er betrifft nicht irgendwelche Randgemeinden, sondern Le Mans, Le Havre
+    // und Les Sables-d'Olonne. Wird sie rot, ist entweder eine Zeile dazugekommen (dann
+    // gehoert sie hinein) oder die Kontraktion ist verschwunden (dann gehoert sie heraus).
+    const KONTRAHIERT = [
+      "fr/le-blanc", "fr/le-blanc-mesnil", "fr/le-bouscat", "fr/le-cannet", "fr/le-chesnay",
+      "fr/le-creusot", "fr/le-grand-quevilly", "fr/le-havre", "fr/le-kremlin-bicetre",
+      "fr/le-mans", "fr/le-mee-sur-seine", "fr/le-perreux-sur-marne", "fr/le-petit-quevilly",
+      "fr/le-plessis-robinson", "fr/le-puy-en-velay", "fr/le-raincy",
+      "fr/le-touquet-paris-plage", "fr/le-vigan", "fr/les-andelys", "fr/les-lilas",
+      "fr/les-mureaux", "fr/les-sables-dolonne", "fr/les-ulis", "gp/le-gosier", "gp/le-moule",
+      "gp/les-abymes", "mq/le-lamentin", "mq/le-robert", "re/le-port", "re/le-tampon",
+    ];
+    const gemessen = CLES.filter((cle) => {
+      const label = etikett(cle);
+      return !rohTitel("air", cle, label).includes(label);
+    });
+    expect([...gemessen].sort()).toEqual([...KONTRAHIERT].sort());
+
+    for (const cle of gemessen) {
+      const label = etikett(cle);
+      const roh = rohTitel("air", cle, label);
+      // Das Etikett wuerde clampTitle wegwerfen; frKeep liefert die Form, die wirklich drinsteht.
+      expect(roh.includes(label), `${cle}: «${roh}» enthaelt «${label}»`).toBe(false);
+      expect(roh.includes(frKeep(roh, label)), `${cle}: «${roh}»`).toBe(true);
+      for (const vue of FR_VUE_TITRE_VUES) {
+        const t = frViewTitle(vue, label, "fr", ortVon(cle));
+        if (!t) continue;
+        // « Le Mans » → « au Mans »: der Artikel ist weg, der Name selbst muss drin sein.
+        expect(t, `${cle}/${vue}: «${t}»`).toContain(label.replace(/^(?:Le|Les)\s+/, ""));
+        expect(titleWidth(t), `${cle}/${vue} ueber Budget: «${t}»`).toBeLessThanOrEqual(TITLE_BODY_BUDGET);
+      }
+    }
+  });
+
+  it("laesst den weiblichen und den elidierten Artikel IM Namen — er verschmilzt nicht", () => {
+    // Die Gegenprobe, und sie ist der Grund, warum frKeep die FERTIGE Zeichenkette befragt
+    // statt den Artikel vom Etikett abzuziehen: « à La Rochelle » und « à L'Aquila » sind
+    // korrektes Franzoesisch, dort bleibt der Name ganz. Ein `keep`, das blind « La »
+    // abschnitte, waere hier falsch — und bei mehr Orten als bei den dreissig oben.
+    const feminin = CLES.filter((cle) => /^(?:La|L['’])/.test(etikett(cle)));
+    expect(feminin.length).toBeGreaterThan(20);
+    for (const cle of feminin) {
+      const label = etikett(cle);
+      const roh = rohTitel("air", cle, label);
+      expect(roh, `${cle}: «${roh}»`).toContain(label);
+      expect(frKeep(roh, label), cle).toBe(label);
+    }
+  });
+
+  it("liefert auf der GANZEN Tabelle drei Nullen: Budget, eingesetzte Ortsform, Leitwort", () => {
+    // Drei Nullen, keine Schwelle aus dem Zufall. Die mittlere ist die, um die es geht: nicht
+    // « das Etikett steht im Titel » (bei den dreissig oben steht es dort nie), sondern « die
+    // Form, die frInterpolate EINGESETZT hat, hat die Kappung ueberlebt ». Verliert sie ein
+    // Ort, teilen zwei Orte denselben <title>.
+    const trop: string[] = [];
+    const sansNom: string[] = [];
+    const sansTete: string[] = [];
+    let gezaehlt = 0;
+    for (const cle of CLES) {
+      const label = etikett(cle);
+      for (const vue of FR_VUE_TITRE_VUES) {
+        const t = frViewTitle(vue, label, "fr", ortVon(cle));
+        if (!t) continue;
+        gezaehlt++;
+        const roh = rohTitel(vue, cle, label);
+        if (titleWidth(t) > TITLE_BODY_BUDGET) trop.push(`${cle}/${vue}: ${titleWidth(t)} — ${t}`);
+        if (!t.includes(frKeep(roh, label))) sansNom.push(`${cle}/${vue}: «${t}» (roh «${roh}»)`);
+        const tete = motDeTete(FR_VUE_TITRES[vue].avecCp ?? FR_VUE_TITRES[vue].sansCp);
+        if (!t.includes(tete)) sansTete.push(`${cle}/${vue}: «${t}» ohne «${tete}»`);
+      }
+    }
+    expect(gezaehlt).toBeGreaterThan(3000);
+    expect(trop.slice(0, 8).join("\n")).toBe("");
+    expect(sansNom.slice(0, 8).join("\n")).toBe("");
+    expect(sansTete.slice(0, 8).join("\n")).toBe("");
+  });
+
+  // ── UND WARUM DIESER WAECHTER DIE QUELLE LIEST UND NICHT DAS VERHALTEN ──────────────────
+  //
+  // Weil das Verhalten heute IDENTISCH ist. Gemessen am 09.10.2026, 626 Orte mal sechs
+  // Ansichten, einmal mit `label` und einmal mit `frKeep(titre, label)` als `keep`: Zeichen
+  // fuer Zeichen dieselben Titel. Der Grund steht in title-clamp.ts — ein verworfenes `keep`
+  // aendert nur, WELCHEN Trennpunkt die Suche nimmt, und da der Kopf jedes dieser Gabarite
+  // fuer den breitesten Namen der Tabelle passt, war es immer der erste. Wer `frKeep` wieder
+  // durch `label` ersetzt, bekommt von jeder Verhaltenspruefung dieser Datei ein Gruen.
+  //
+  // Die Zusage ist also keine ueber die heutigen Titel, sondern eine ueber die KONSTRUKTION:
+  // der Deckel bekommt die Form, die im Titel steht, und nicht die, von der der Aufrufer
+  // ausgeht. Sie wird gebraucht, sobald ein Kopf laenger wird oder ein Gabarit das Leitwort
+  // vor den Namen setzt, wie es elf Sprachen der gemeinsamen Vorlage tun — dann verlieren
+  // genau die dreissig Gemeinden oben ihren Namen, lautlos und alle gleichzeitig.
+  it("gibt dem Deckel die EINGESETZTE Namensform, nicht das Etikett des Aufrufers", () => {
+    const src = readFileSync(join(__dirname, "fr-city-copy.ts"), "utf8");
+    for (const nom of ["frViewTitle", "frCityTitle"]) {
+      const debut = src.indexOf(`export function ${nom}(`);
+      expect(debut, `${nom} nicht gefunden — umbenannt?`).toBeGreaterThan(-1);
+      const fin = src.indexOf("\n}", debut);
+      const corps = fin === -1 ? src.slice(debut) : src.slice(debut, fin + 2);
+      expect(corps, `${nom}: ruft clampTitle nicht`).toContain("clampTitle(");
+      expect(corps, `${nom}: gibt clampTitle ein keep, das frInterpolate verwandelt haben kann`)
+        .toContain("frKeep(");
+      // UND ZWAR IN JEDEM clampTitle-AUFRUF DIESES RUMPFS, nicht irgendwo darin. Die erste
+      // Fassung dieser Pruefung suchte statt dessen nach dem alten « , label) » mit
+      // /clampTitle\([^)]*,\s*label\)/ — und wurde auf dem FERTIGEN Code rot, weil `[^)]*`
+      // bis in « frKeep(titre » hineinlief und dort sein « , label) » fand. Ein Waechter, der
+      // ueber eine Klammergrenze laeuft, meldet einen Fehler, den es nicht gibt.
+      for (const appel of corps.split("clampTitle(").slice(1)) {
+        const args = appel.slice(0, appel.indexOf(";"));
+        expect(args, `${nom}: clampTitle(${args.slice(0, 60)}…) ohne frKeep`).toContain("frKeep(");
+      }
+    }
   });
 
   it("laesst keine Fente roh stehen", () => {

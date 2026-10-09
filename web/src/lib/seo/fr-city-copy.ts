@@ -97,7 +97,7 @@ import {
   type FrVilleFaits,
   type FrVilleRef,
 } from "./fr-city-facts";
-import { frInterpolate } from "./fr-liaison";
+import { frInterpolate, frKeep } from "./fr-liaison";
 import { frSituation } from "./fr-city-districts";
 import { clampTitle } from "./title-clamp";
 
@@ -567,7 +567,13 @@ export function frCityTitle(label: string, lang: string, place: FrVilleRef): str
   if (!estPageFrFr(lang, place.countryCode)) return undefined;
   const cp = frVilleFaits(place)?.cp;
   const gabarit = cp ? CITY_TITRE.avecCp! : CITY_TITRE.sansCp;
-  return clampTitle(frInterpolate(gabarit, { city: label, cp }, false), undefined, label);
+  const titre = frInterpolate(gabarit, { city: label, cp }, false);
+  // `frKeep` ET PAS `label`, pour la raison écrite au long sous frViewTitle. Ici c'est MESURÉ
+  // comme un non-événement — les deux gabarits ouvrent sur « Météo {city} », aucune préposition
+  // devant la fente, donc sur les 626 lignes de la table l'étiquette est dans la chaîne 626 fois
+  // et `frKeep` la rend telle quelle. Ce qui change, c'est qu'une rédaction future qui écrirait
+  // « Météo à {city} » ne jetterait pas le `keep` en silence.
+  return clampTitle(titre, undefined, frKeep(titre, label));
 }
 
 /**
@@ -900,6 +906,27 @@ const VUE_TITRES: Record<FrViewTitreVue, Titre> = {
  *
  * Le nom est inséré par frInterpolate, comme le fait ps() pour le français, afin que « à {city} »
  * sorte « au Havre » et non « à Le Havre », et « de {city} » « d'Avignon » et non « de Avignon ».
+ *
+ * ── ET C'EST CETTE CONTRACTION QUI JETAIT LE `keep` (mesuré le 09.10.2026) ────────────────
+ * `clampTitle` ne protège `keep` que s'il le TROUVE : `keepArg && s.includes(keepArg)`. Un
+ * `keep` absent de la chaîne est JETÉ, et la coupure se fait alors sans aucune protection du
+ * nom. Or quatre des six gabarits ci-dessus écrivent « à {city} », et `ownArticle` rend la
+ * forme nue — « Le Mans » devient « au Mans », « Les Abymes » « aux Abymes » : l'étiquette que
+ * l'appelant a passée n'est plus dans le titre. Compté sur les 626 lignes de la table, avec les
+ * étiquettes du magasin de lieux : 30 communes par gabarit, et ce sont les grandes — Le Mans,
+ * Le Havre, Les Sables-d'Olonne, Le Touquet-Paris-Plage, Le Tampon, Les Abymes.
+ *
+ * CE QUE LA MESURE DIT AUSSI, et c'est la moitié qu'il faut écrire : aucune de ces 30 pages ne
+ * perdait son nom. Mesuré le même jour sur les 626 × 6 titres — 0 au-dessus du budget, 0 sans
+ * la forme insérée. La tête de chaque gabarit tient pour le nom le plus large de la table, donc
+ * la coupure tombait au tiret et le nom restait dedans par construction. Ce qui était éteint,
+ * c'était l'ASSURANCE, pas le toit : le jour où une tête s'allonge, ou qu'un gabarit met le
+ * mot-clé avant le nom comme onze langues le font (voir title-clamp.ts), ces 30 communes
+ * perdraient leur nom en silence et partageraient un <title>.
+ *
+ * `frKeep` interroge la CHAÎNE FINIE au lieu de deviner depuis l'étiquette, et c'est nécessaire :
+ * le féminin et l'élidé ne fusionnent PAS — « à La Rochelle », « à L'Aquila » gardent le nom
+ * entier — donc on ne peut pas retirer l'article de l'étiquette à l'aveugle.
  */
 export function frViewTitle(
   view: FrViewTitreVue,
@@ -917,7 +944,8 @@ export function frViewTitle(
   const t = VUE_TITRES[view];
   const cp = t.avecCp ? f?.cp : undefined;
   const gabarit = cp ? t.avecCp! : t.sansCp;
-  return clampTitle(frInterpolate(gabarit, { city: label, cp }, false), undefined, label);
+  const titre = frInterpolate(gabarit, { city: label, cp }, false);
+  return clampTitle(titre, undefined, frKeep(titre, label));
 }
 
 /** Pour le garde-fou : les gabarits bruts. */
