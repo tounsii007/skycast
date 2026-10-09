@@ -138,7 +138,7 @@ export async function compareDetailMetadata(slug: string, lang: PageLang): Promi
   if (!pair) return { title: "Compare weather — not found" };
   const [a, b] = pair;
   const translated = lang !== "en" && hasCompareLocale(lang);
-  // Relabel with the natural holiday-destination name ("Mallorca" for palma, "Crete" for irakleio)
+  // Relabel with the natural holiday-destination name ("Mallorca" for palma, "Crete" for irakleion)
   // so the indexable page's title/H1/JSON-LD match real search intent ("Mallorca vs Crete"); falls
   // back to the localized city name for non-holiday places.
   const aLoc = holidayLabel(citySlug(a), lang) ?? localizedCity(a.name, lang, a.countryCode);
@@ -191,7 +191,7 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
   const translated = lang !== "en" && hasCompareLocale(lang);
   const prefix = translated ? `/${lang}` : "";
   const inLanguage = translated ? lang : "en";
-  // Relabel with the natural holiday-destination name ("Mallorca" for palma, "Crete" for irakleio)
+  // Relabel with the natural holiday-destination name ("Mallorca" for palma, "Crete" for irakleion)
   // so the indexable page's title/H1/JSON-LD match real search intent ("Mallorca vs Crete"); falls
   // back to the localized city name for non-holiday places.
   const aLoc = holidayLabel(citySlug(a), lang) ?? localizedCity(a.name, lang, a.countryCode);
