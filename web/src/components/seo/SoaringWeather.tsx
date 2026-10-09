@@ -3,6 +3,7 @@
 // forecast fields that matter to a free-flying pilot: the convective boundary-layer height (the
 // "thermal top" a thermal can climb to), instability (CAPE, lifted index), the day's best thermal
 // window, and wind at the 10 m / 925 hPa / 850 hPa flight levels. All copy localized.
+import { svCityCopy } from "@/lib/seo/sv-city-copy";
 import { ViewTitle } from "@/components/shell/ViewTitle";
 import { dtf } from "@/lib/intl-cache";
 import Link from "next/link";
@@ -323,6 +324,14 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
   // ihren Ortsnamen ueberdies LATEINISCH. Tor: Sprache `ru` UND Land RU. Siehe
   // lib/seo/ru-city-copy; ueberall sonst undefined, und ViewProse verwirft das.
   const ruContext = ruCityCopy("soaring", lang, city);
+  // Och den svenska paragrafen, för svenska orter på den svenska versionen av den här sidan
+  // (lib/seo/sv-city-copy). Den talar vyns egna MÄTTA svenska produktord — `regnradar`,
+  // `pollenprognos` med björk och gräs i stället för oliv och ambrosia, `medeltemperatur`
+  // i stället för `klimat`, `soltimmar` med december som det ord marknaden faktiskt lägger
+  // till — och den nämner LÄNET, som varje svensk konkurrent bär och som våra sidor inte
+  // nämnde någonstans i löpande text. undefined överallt annars, Finland och Åland
+  // inräknade, och ViewProse kastar bort det.
+  const svContext = svCityCopy("soaring", lang, city);
   return (
     <AdsAllowedProvider value={cityMicroNicheIndexableLang(city, lang)}>
     <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6">
@@ -528,7 +537,7 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
 
 
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[sunContext, deContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, plContext, fiContext, itContext, esContext, jaContext, elContext, ruContext]} />
+      <ViewProse paragraphs={[sunContext, deContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, plContext, fiContext, itContext, esContext, jaContext, elContext, ruContext, svContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

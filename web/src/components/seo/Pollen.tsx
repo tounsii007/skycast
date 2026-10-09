@@ -1,6 +1,7 @@
 // Locale-aware pollen page body — rendered by both /pollen/<…> (en) and
 // /<lang>/pollen/<…>. Server component, ISR. All strings via the ps() secondary-page
 // table; pollen-type + risk-band names localize per language.
+import { svCityCopy } from "@/lib/seo/sv-city-copy";
 import { IconTile } from "@/components/ui/IconTile";
 import { dtf } from "@/lib/intl-cache";
 import Link from "next/link";
@@ -165,6 +166,14 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
   // ihren Ortsnamen ueberdies LATEINISCH. Tor: Sprache `ru` UND Land RU. Siehe
   // lib/seo/ru-city-copy; ueberall sonst undefined, und ViewProse verwirft das.
   const ruContext = ruCityCopy("pollen", lang, city);
+  // Och den svenska paragrafen, för svenska orter på den svenska versionen av den här sidan
+  // (lib/seo/sv-city-copy). Den talar vyns egna MÄTTA svenska produktord — `regnradar`,
+  // `pollenprognos` med björk och gräs i stället för oliv och ambrosia, `medeltemperatur`
+  // i stället för `klimat`, `soltimmar` med december som det ord marknaden faktiskt lägger
+  // till — och den nämner LÄNET, som varje svensk konkurrent bär och som våra sidor inte
+  // nämnde någonstans i löpande text. undefined överallt annars, Finland och Åland
+  // inräknade, och ViewProse kastar bort det.
+  const svContext = svCityCopy("pollen", lang, city);
   // Same-name places carry their region in the HEADING here too, exactly as the /weather page
   // does — "UV Index in Friedberg" is as ambiguous as "Weather in Friedberg" was.
   const cityLabel = cityLabelWithRegion(cityName, city, lang);
@@ -717,7 +726,7 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
       {hasData && <AdInArticle />}
     {/* Ortsabsatz direkt vor den Fragen – derselbe Platz wie auf den übrigen Ansichten
         (ViewProse, v1.26.11). Diese Seite trug als einzige Stadtansicht gar keinen. */}
-    <ViewProse paragraphs={[deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, plContext, fiContext, itContext, esContext, elContext, ruContext]} />
+    <ViewProse paragraphs={[deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, plContext, fiContext, itContext, esContext, elContext, ruContext, svContext]} />
     <FaqList faqs={faqs} lang={lang} />
       {hasData && (
         <>

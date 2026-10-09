@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { deViewTitle } from "@/lib/seo/de-city-copy";
+import { svViewTitle } from "@/lib/seo/sv-city-copy";
 import { alpineViewTitle } from "@/lib/seo/alpine-city-copy";
 import { nlViewTitle } from "@/lib/seo/nl-city-copy";
 import { fiViewDesc, fiViewTitle } from "@/lib/seo/fi-city-copy";
@@ -82,8 +83,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Et le français : la tête était déjà la bonne — dix titres sur dix disent « radar de pluie »
   // sur « radar de pluie lille » — et ce que les associées ajoutent est « EN DIRECT ». Il entre
   // donc dans la tête, où il survit partout. Voir lib/seo/fr-city-copy (frViewTitle).
+  // Och den svenska, under exakt samma radarvillkor som de ovan. Den utlevererade titeln
+  // lod „Regn nu för {c}" — en formulering som inte förekommer i en enda av de 152 mätta
+  // förslagslistorna. Ordet är `regnradar`: Trends SE 16 i maj och upp mot 100 på högsommaren,
+  // och i autocomplete står ortnamnet direkt efter det („regnradar stockholm", „regnradar
+  // södertälje", „regnradar solna"). Se lib/seo/sv-city-copy (svViewTitle).
+  const svTitle = hasRadar ? svViewTitle("rain", cityTitle, lang, city) : undefined;
   const title = frViewTitle("nowcast", cityTitle, lang, city)
-    ?? alpineTitle ?? deTitle ?? nlTitle ?? plTitle ?? fiTitle ?? esTitle ?? nowcastTitle(lang, "metaTitle", hasRadar, { city: cityTitle });
+    ?? alpineTitle ?? deTitle ?? nlTitle ?? plTitle ?? fiTitle ?? esTitle ?? svTitle ?? nowcastTitle(lang, "metaTitle", hasRadar, { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.
   // Die finnische BESCHREIBUNG traegt denselben gemessenen Fehler wie der Titel: die

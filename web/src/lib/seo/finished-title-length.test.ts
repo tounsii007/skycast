@@ -252,19 +252,21 @@ describe("the templates that build a title from a place name run it through the 
      // woertliche Nadel ihren Preis zurueckgezahlt: die erste Kette war verdrahtet, die
      // ZWEITE nicht, und nur die zweite Nadel hat es gesagt. Ohne sie haette der finnische
      // Titel auf dem Rueckfallzweig gefehlt — still, und nur dort.
+     // SECHSTE UND SIEBTE Verletzung, am selben Tag: `svTitle`/`svFbTitle` (schwedische
+     // Schicht) und `ruTitle`/`ruFbTitle` (russische). DREI Sprachchargen liefen an diesem
+     // Tag parallel — fi, sv, ru — und alle drei haben hier aufgeschlagen; beim
+     // Zusammenfuehren kollidierten genau diese Nadeln, zweimal hintereinander. Das ist die
+     // praeziseste Fassung des Preises, den dieser Waechter kostet: er verwandelt jede neue
+     // Sprachschicht in einen Merge-Konflikt an EINER Stelle. Dass er dafuer auf dem
+     // Rueckfallzweig schon eine echte Luecke gefunden hat, bleibt das Gegenargument.
      // `ruTitle`/`ruFbTitle` eingehaengt am selben Tag (russische Ortsschicht,
      // lib/seo/ru-city-copy), ebenfalls in DERSELBEN Aenderung und in beiden Zweigen — und
      // ebenfalls in beiden Nadeln. Die beiden Schichten sind im Merge aufeinandergetroffen:
      // genau diese zwei Zeilen waren der Konflikt, und er war lauter als jedes stille
      // Auslassen. Das ist die sechste Beruehrung dieser Zusage.
-     // `plTitle`/`plFbTitle` eingehaengt 09.10.2026 (die polnische Ortsschicht,
-     // lib/seo/pl-city-copy) — in DERSELBEN Aenderung wie die Kette und in BEIDEN Zweigen,
-     // weil die Schicht in beiden steht. Das ist nach chTitle, maghrebTitle, lusoTitle, der
-     // alpine-Umbenennung, fiTitle und ruTitle die siebte Nachziehung dieser Nadel; sie
-     // bestaetigt den oben dokumentierten Preis, und zwar an einem einzigen Tag mehrfach.
-     /clampTitle\(alpineTitle \?\? deTitle \?\? frTitle \?\? maghrebTitle \?\? ptTitle \?\? brTitle \?\? lusoTitle \?\? nlTitle \?\? plTitle \?\? fiTitle \?\? jaTitle \?\? itTitle \?\? elTitle \?\? ruTitle \?\? \(vs \?/],
+     /clampTitle\(alpineTitle \?\? deTitle \?\? frTitle \?\? maghrebTitle \?\? ptTitle \?\? brTitle \?\? lusoTitle \?\? nlTitle \?\? plTitle \?\? fiTitle \?\? svTitle \?\? jaTitle \?\? itTitle \?\? elTitle \?\? ruTitle \?\? \(vs \?/],
     [join(APP_DIR, "(intl)", "[lang]", "weather", "[...slug]", "page.tsx"),
-     /clampTitle\(alpineFbTitle \?\? deFbTitle \?\? ptFbTitle \?\? brFbTitle \?\? lusoFbTitle \?\? nlFbTitle \?\? plFbTitle \?\? fiFbTitle \?\? jaFbTitle \?\? itFbTitle \?\? elFbTitle \?\? ruFbTitle \?\? \(vs \?/],
+     /clampTitle\(alpineFbTitle \?\? deFbTitle \?\? ptFbTitle \?\? brFbTitle \?\? lusoFbTitle \?\? nlFbTitle \?\? plFbTitle \?\? fiFbTitle \?\? svFbTitle \?\? jaFbTitle \?\? itFbTitle \?\? elFbTitle \?\? ruFbTitle \?\? \(vs \?/],
     ["src/components/seo/AirportWeatherView.tsx", /clampTitle\(s\("metaTitle"/],
     ["src/components/seo/CompareDetailView.tsx", /clampTitle\(interp\(tstr\(lang, "cmp\.metaTitle"\)/],
   ];
