@@ -51,7 +51,8 @@ import {
   frVilleFaits,
   estPageFrFr,
 } from "./fr-city-facts";
-import { FR_CITY_TITRE, FR_CITY_VIEWS, FR_CITY_GABARITS, FR_SPOT_VIEWS, FR_VUE_TITRE_VUES, frCityCopy, frCityFaq, frCityTitle, frGabarit, frSpotCopy, frViewTitle } from "./fr-city-copy";
+import { FR_CITY_TITRE, FR_CITY_VIEWS, FR_CITY_GABARITS, FR_SPOT_VIEWS, FR_VUE_TITRE_VUES, frCityCopy, frCityFaq, frCityTitle, frGabarit, frSpotCopy, frViewTitle, frQuartierPhrase } from "./fr-city-copy";
+import { FR_SITUATIONS } from "./fr-city-districts";
 import { frInterpolate } from "./fr-liaison";
 import { TITLE_BODY_BUDGET, titleWidth } from "./title-clamp";
 import { BEACHES, SKI, MOUNTAINS } from "@/lib/travel-data";
@@ -956,5 +957,118 @@ describe("fr-city-facts: die Guyane ist nicht die Antillen", () => {
   it("gibt allen vier guyanischen Orten den aequatorialen Typ und keinem anderen", () => {
     const eq = Object.entries(FR_VILLES).filter(([, f]) => f.climat === "equatorial").map(([k]) => k).sort();
     expect(eq).toEqual(["gf/cayenne", "gf/kourou", "gf/matoury", "gf/saint-laurent-du-maroni"]);
+  });
+});
+
+describe("fr-city-districts: die Arrondissements und Quartiere", () => {
+  /** Die 53 Slugs, die die SITEMAP am 09.10.2026 unter /weather/france/ fuehrte und fuer die es
+   *  KEINE Fiche gibt — 448 URLs, 395 mit Fiche. Die Liste steht hier und nicht in der Quelle,
+   *  damit sie eine Zusage ist: faellt eine Zeile weg, wird der Test rot, statt die Luecke
+   *  stillschweigend zu uebernehmen. Waechst die Sitemap, gehoert der neue Slug zuerst hierher. */
+  const SITEMAP_OHNE_FICHE = [
+    "bel-air", "folie-mericourt", "gare", "hopital-saint-louis", "juan-les-pins",
+    "lyon-01", "lyon-02", "lyon-03", "lyon-04", "lyon-05", "lyon-06", "lyon-07", "lyon-08", "lyon-09",
+    "maison-blanche",
+    "marseille-1er-arrondissement", "marseille-2e-arrondissement", "marseille-3e-arrondissement",
+    "marseille-4e-arrondissement", "marseille-5e-arrondissement", "marseille-6e-arrondissement",
+    "marseille-7e-arrondissement", "marseille-8e-arrondissement", "marseille-9e-arrondissement",
+    "marseille-10e-arrondissement", "marseille-11e-arrondissement", "marseille-12e-arrondissement",
+    "marseille-13e-arrondissement", "marseille-14e-arrondissement", "marseille-15e-arrondissement",
+    "paris-03-temple", "paris-04-hotel-de-ville", "paris-05-pantheon", "paris-06-luxembourg",
+    "paris-07-palais-bourbon", "paris-08-elysee", "paris-09-opera", "paris-10-entrepot",
+    "paris-11-popincourt", "paris-12-reuilly", "paris-13-gobelins", "paris-14-observatoire",
+    "paris-15-vaugirard", "paris-16-passy", "paris-17-batignolles-monceau",
+    "paris-18-buttes-montmartre", "paris-19-buttes-chaumont", "paris-20-menilmontant",
+    "picpus", "quinze-vingts", "roquette", "saint-ambroise", "sainte-marguerite",
+  ] as const;
+
+  const ortMit = (slug: string) => ({ name: slug, slug, countryCode: "FR" });
+
+  it("deckt JEDEN der 53 Slugs ab", () => {
+    const fehlt = SITEMAP_OHNE_FICHE.filter((s) => !FR_SITUATIONS[s]);
+    expect(fehlt).toEqual([]);
+    expect(Object.keys(FR_SITUATIONS).length).toBe(SITEMAP_OHNE_FICHE.length);
+  });
+
+  it("ueberschneidet sich mit KEINER Fiche", () => {
+    // Die beiden Tabellen bedienen denselben Aufrufer nacheinander. Ein Slug in beiden hiesse,
+    // dass die Lagephrase nie erscheint — oder schlimmer, dass sie eine Gemeinde beschreibt.
+    const doppelt = Object.keys(FR_SITUATIONS).filter((s) => FR_VILLES[`fr/${s}`]);
+    expect(doppelt).toEqual([]);
+  });
+
+  it("greift NUR auf Franzoesisch und NUR fuer Frankreich", () => {
+    for (const lang of ["en", "de", "es", "it", "nl", "pt"]) {
+      expect(frQuartierPhrase(lang, ortMit("picpus")), lang).toBeUndefined();
+    }
+    for (const cc of ["BE", "CH", "LU", "MC", "CA", "MA", "TN"]) {
+      expect(frQuartierPhrase("fr", { name: "Picpus", slug: "picpus", countryCode: cc }), cc).toBeUndefined();
+    }
+    // …und fuer einen Ort MIT Fiche schweigt sie, sonst konkurrierten zwei Absaetze.
+    expect(frQuartierPhrase("fr", { name: "Lyon", slug: "lyon", countryCode: "FR" })).toBeUndefined();
+    // …aber fuer die 53 sehr wohl, sonst misst der Test nur sich selbst.
+    expect(frQuartierPhrase("fr", { name: "Picpus", slug: "picpus", countryCode: "FR" })).toContain("Picpus");
+  });
+
+  it("rendert bei allen 53 einen vollstaendigen Satz", () => {
+    const fautes: string[] = [];
+    for (const slug of Object.keys(FR_SITUATIONS)) {
+      const p = frQuartierPhrase("fr", ortMit(slug));
+      if (!p) { fautes.push(`${slug}: nichts`); continue; }
+      if (/\{[a-z]+\}/.test(p)) fautes.push(`${slug}: rohe Fente — ${p}`);
+      if (!p.endsWith(".")) fautes.push(`${slug}: kein Punkt — ${p}`);
+      // Der Bezugsort MUSS drinstehen; er ist das, was die Lage ueberhaupt verortet.
+      if (!p.includes(FR_SITUATIONS[slug].ville)) fautes.push(`${slug}: ohne Bezugsort — ${p}`);
+      // Der Lead einer Meta-Description wird bei ~160 Zeichen geschnitten; ein Satz, der allein
+      // schon darueber liegt, verliert sein Ende in der SERP.
+      if (p.length > 110) fautes.push(`${slug}: ${p.length} Zeichen — ${p}`);
+    }
+    expect(fautes).toEqual([]);
+  });
+
+  it("gibt die Mittelpunkts-Formel NUR Arrondissements", () => {
+    // Das ist der gemessene Punkt, nicht Geschmack: unter zwei Kilometern ist die Himmelsrichtung
+    // Rauschen, und die 1., 3., 4., 5. und 6. Arrondissements SIND das Zentrum ihrer Stadt. Der
+    // einzige Quartier unter zwei Kilometern ist Juan-les-Pins (1,6 km vom Gemeindemittelpunkt
+    // von Antibes) — und es ist gerade NICHT das Herz von Antibes, sondern dessen Seebad. Die
+    // Formel auf ihn anzuwenden waere falsch gewesen.
+    const coeur = Object.keys(FR_SITUATIONS)
+      .map((s) => [s, frQuartierPhrase("fr", ortMit(s))!] as const)
+      .filter(([, p]) => p.includes("occupe le cœur"));
+    expect(coeur.length).toBeGreaterThan(0);
+    for (const [slug] of coeur) {
+      expect(FR_SITUATIONS[slug].arrondissement, `${slug} ist kein Arrondissement`).toBeDefined();
+      expect(FR_SITUATIONS[slug].km, `${slug}`).toBeLessThan(2);
+    }
+    const jlp = frQuartierPhrase("fr", { name: "Juan-les-Pins", slug: "juan-les-pins", countryCode: "FR" })!;
+    expect(jlp).not.toContain("cœur");
+    // …und die Verschmelzung greift auch hier: « d'Antibes », nie « de Antibes ».
+    expect(jlp).toContain("d'Antibes");
+  });
+
+  it("traegt nur gemessene Abstaende", () => {
+    const absurd = Object.entries(FR_SITUATIONS)
+      .filter(([, v]) => !(v.km > 0 && v.km < 20))
+      .map(([k, v]) => `${k}: ${v.km} km`);
+    expect(absurd).toEqual([]);
+    // Jede Richtung traegt ihre Praeposition schon mit — « au nord », « à l'est » —, sonst
+    // entstuende « à au nord ».
+    const mauvaise = Object.entries(FR_SITUATIONS)
+      .filter(([, v]) => !/^(au |à l')/.test(v.direction))
+      .map(([k, v]) => `${k}: « ${v.direction} »`);
+    expect(mauvaise).toEqual([]);
+  });
+
+  it("sagt NICHTS ueber das Wetter oder die Zugehoerigkeit", () => {
+    // Die Zusage, auf der diese Schicht steht: ueber die Wetterunterschiede ZWISCHEN den
+    // Quartieren einer Stadt gibt es hier keine Daten, und eine Zugehoerigkeit behauptet der
+    // Satz nicht — « à 2 km au sud-est d'Antibes » stimmt, « est un quartier d'Antibes » waere
+    // eine Verwaltungsaussage, die diese Tabelle nicht belegen kann.
+    const VERBOTEN = /\b(climat|pluie|vent|température|ensoleill|canicule|quartier de|arrondissement de la commune|dépend de|rattaché)\b/i;
+    const fautes = Object.keys(FR_SITUATIONS)
+      .map((s) => [s, frQuartierPhrase("fr", ortMit(s))!] as const)
+      .filter(([, p]) => VERBOTEN.test(p))
+      .map(([s, p]) => `${s}: ${p}`);
+    expect(fautes).toEqual([]);
   });
 });

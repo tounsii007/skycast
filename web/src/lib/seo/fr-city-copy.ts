@@ -95,6 +95,7 @@ import {
   type FrVilleRef,
 } from "./fr-city-facts";
 import { frInterpolate } from "./fr-liaison";
+import { frSituation } from "./fr-city-districts";
 import { clampTitle } from "./title-clamp";
 
 /** Les vues pour lesquelles un paragraphe français est écrit. Les noms suivent EXACTEMENT ceux
@@ -480,6 +481,46 @@ const CITY_TITRE: Titre = {
 
 /** Pour le garde-fou : les gabarits bruts du titre de la page principale. */
 export const FR_CITY_TITRE: Readonly<Titre> = CITY_TITRE;
+
+/**
+ * La phrase de situation d'un ARRONDISSEMENT ou d'un QUARTIER français — ou undefined.
+ *
+ * Les 53 pages concernées n'ont pas de fiche dans fr-city-facts et n'en auront pas : ce ne sont
+ * pas des communes, elles n'ont ni département ni code postal propre, et le `cadre` d'une fiche
+ * y serait une invention. Elles sont pourtant indexables (mesuré en production le 09.10.2026 :
+ * 200, sans noindex) et portaient donc, en français, la seule phrase de géométrie solaire.
+ *
+ * Tout ce que cette phrase dit est une POSITION, calculée et non écrite — voir
+ * fr-city-districts.ts pour les deux sources et pour la raison du silence sur le reste.
+ *
+ * DEUX FORMES, parce qu'une seule serait du mauvais français. Un arrondissement se désigne par
+ * son rang et non par le nom que le magasin de lieux lui donne : celui-ci écrit « Paris 13
+ * Gobelins », et « Paris 13 Gobelins se trouve à 4 km de Paris » ne se dit pas. Un quartier, lui,
+ * porte son nom — « Picpus se trouve à environ 4 km au sud-est de Paris ».
+ *
+ * SOUS DEUX KILOMÈTRES la direction est du bruit : les 1er, 3e, 4e, 5e et 6e arrondissements NE
+ * SONT PAS « au nord » de leur ville, ils en sont le centre. Le seuil ne vaut que pour les
+ * arrondissements, et c'est mesuré plutôt que supposé : le seul quartier sous deux kilomètres
+ * est Juan-les-Pins (1,6 km du centre communal d'Antibes), et il n'est justement PAS le cœur
+ * d'Antibes mais son front de mer. Lui appliquer la formule du centre aurait été faux.
+ */
+export function frQuartierPhrase(lang: string, place: FrVilleRef): string | undefined {
+  if (!estPageFrFr(lang, place.countryCode)) return undefined;
+  if (place.shadowed) return undefined;
+  const s = frSituation(place.slug);
+  if (!s) return undefined;
+  const ville = localizedCity(s.ville, "fr", "FR");
+  const km = Math.round(s.km);
+  if (s.arrondissement !== undefined) {
+    const rang = s.arrondissement === 1 ? "1er" : `${s.arrondissement}e`;
+    return s.km < 2
+      ? `Le ${rang} arrondissement de ${ville} occupe le cœur de la ville.`
+      : `Le ${rang} arrondissement de ${ville} s'étend à environ ${km} km ${s.direction} du centre.`;
+  }
+  // « de {city} » passe par frInterpolate pour que Juan-les-Pins sorte « d'Antibes ».
+  const nom = localizedCity(place.name, "fr", place.countryCode);
+  return frInterpolate(`${nom} se trouve à environ ${km} km ${s.direction} de {city}.`, { city: ville }, false);
+}
 
 export function frCityTitle(label: string, lang: string, place: FrVilleRef): string | undefined {
   if (!estPageFrFr(lang, place.countryCode)) return undefined;
