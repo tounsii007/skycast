@@ -123,6 +123,11 @@ const VIEW_AU: Partial<Record<ContextView, AuCityView>> = {
   fire: "fire", rain: "nowcast", mountain: "mountain", soaring: "soaring",
   confidence: "confidence", besttime: "besttime", flood: "flood", longrange: "longrange",
   outdoor: "outdoor",
+  // The two forecast-window variants reach this function through windowVariantDescription, and
+  // without these rows the Australian paragraph landed in the BODY of /tomorrow and /weekend
+  // while their meta description still came from the shared latitude composer — exactly the
+  // split the capital layer had on 08.10.2026 before its own two rows were added.
+  tomorrow: "tomorrow", weekend: "weekend",
 };
 
 /** La stessa tabella per l'italiano, e la riga che conta e `rain: "nowcast"`: questo modulo

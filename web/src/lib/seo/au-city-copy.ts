@@ -166,7 +166,40 @@ export type AuCityView =
   | "flood"
   | "outdoor"
   | "climaterisk"
-  | "river";
+  | "river"
+  // ── THE FOUR FORECAST-WINDOW VARIANTS OF THE MAIN WEATHER PAGE (09.10.2026) ──────────────
+  //
+  // /tomorrow, /weekend, /14-days and /hourly are not secondary verticals but they are separate
+  // indexable URLs with their own <title>, and theirs named no state — the shipped variant
+  // template takes the place alone, `metaTitle` is `(c: string) => string`. The capital layer
+  // covers them since 09.10.2026 and refuses Australia, so Australian variant pages fell back
+  // to the bare template.
+  //
+  // Measured the same way as everything else here, over 20 collision-free Australian places:
+  //
+  //   tomorrow   `weather tomorrow` 20/20 at rank 1, then `tomorrow morning` 16/20 r1 and
+  //              `tomorrow hourly` 16/20 r1, `tomorrow night` 8/20 r1. The one-day page is read
+  //              hour by hour, so the title carries the hour.
+  //   weekend    `weather saturday` 20/20 at rank 1 — AHEAD of `weather weekend` (18/20 r1),
+  //              with `next weekend` 15/20 and `saturday and sunday` 6/20. The named day beats
+  //              the collective noun in this market, which is why the title says both.
+  //   14-days    `weather 14 day forecast` 20/20 at rank 1 as a WHOLE PHRASE — not "14 days" on
+  //              its own. The brand tails are the market's: `14 day forecast bom` 13/20,
+  //              `… accuweather` 12/20.
+  //   hourly     `weather hourly` 20/20 at rank 1, with `hourly today` and `hourly tomorrow`
+  //              behind it. `radar` is in 18 of 20 of the same lists, which says the hourly
+  //              reader is the radar reader.
+  | "tomorrow"
+  | "weekend"
+  // The key is spelled exactly as the route spells it.
+  | "14-days"
+  | "hourly";
+
+/** The views a PARAGRAPH is written for. /14-days and /hourly get a title and no paragraph: they
+ *  render the main weather page's body, which already carries the place's own profile, and
+ *  `windowVariantDescription` only routes `tomorrow` and `weekend` through the lead composer.
+ *  The same split capital-city-copy makes, for the same reason. */
+export type AuCityParagraphView = Exclude<AuCityView, "14-days" | "hourly">;
 
 /** What the caller has to know about the place — a subset of `City`. */
 export interface AuCityPlace {
@@ -209,7 +242,7 @@ export function stateInSentence(state: string): string {
  *  {hottest} {coldest} {wettest} {driest}. */
 type Templates = readonly [string, string, string];
 
-const TEMPLATES: Record<AuCityView, Templates> = {
+const TEMPLATES: Record<AuCityParagraphView, Templates> = {
   nowcast: [
     "The rain radar for {name}, {state} answers a narrower question than the forecast does: whether the next hour here stays dry. {Name} sits {setting}. {Signature}. Watching the loop rather than one frame is the whole trick, because the direction a cell is travelling decides whether it crosses the suburbs or passes a few kilometres to one side.",
     "{Name}, {state} lies {setting}, and storm cells across {theState} broadly travel west to east. {Second}. The live radar shows where the echoes are heading, not merely that rain is somewhere in the district.",
@@ -305,6 +338,16 @@ const TEMPLATES: Record<AuCityView, Templates> = {
     "A warming projection for {name}, {state} applies to a place that lies {setting}. {Second}. What such a projection says about {theState} is a shift in the distribution rather than a new normal, and the number of extreme days moves far more than the annual mean does.",
     "What a warmer decade means for {name}, {state} shows up in the extremes before it shows up in the averages. {Name} lies {setting}. {Signature}. The heat already peaks in {hottest} in this part of {theState}, and it is that end of the year the projections stretch.",
   ],
+  tomorrow: [
+    "Tomorrow's weather in {name}, {state} is the part of the forecast still worth reading hour by hour. {Name} sits {setting}. {Signature}. By the morning after next the useful question across {theState} has already shifted from the exact top to whether the pattern holds at all.",
+    "What tomorrow brings to {name}, {state} is decided over ground that lies {setting}. {Second}. The hourly line is where a single day is read across {theState}, because the daily top says nothing about whether the rain comes at breakfast or at dusk.",
+    "A one-day forecast for {name}, {state} is the most reliable one a model makes. {Name} lies {setting}. {Signature}. Tomorrow morning and tomorrow night can sit a long way apart across {theState}, which is what the hour-by-hour view is for.",
+  ],
+  weekend: [
+    "The weekend forecast for {name}, {state} is really two days with two different answers. {Name} sits {setting}. {Signature}. Saturday and Sunday across {theState} often fall on opposite sides of a change, so the two days are worth reading apart.",
+    "Whether the weekend holds in {name}, {state} depends on a position {setting}. {Second}. A front crossing {theState} on the Saturday leaves a very different Sunday behind it than one that waits until Sunday night.",
+    "Planning a weekend around {name}, {state} starts with which of the two days carries the risk. {Name} lies {setting}. {Signature}. Across {theState} a change usually arrives on one side of the weekend rather than sitting over both days.",
+  ],
   river: [
     "River levels around {name}, {state} are set by what fell upstream, not by the sky overhead. {Name} sits {setting}. {Signature}. A catchment across {theState} can take days to pass a peak, which is why a gauge here can still be rising under a clear sky.",
     "The gauges that matter for {name}, {state} drain country that lies {setting}. {Second}. The useful reading for a river in {theState} is the trend rather than the level: whether a gauge is rising, holding or falling says more than the height it is at.",
@@ -398,7 +441,11 @@ export function auCityCopy(
   // No written prose for this place yet: the derived titles and the month FAQ still apply, the
   // paragraph does not. A batch adds the three clauses and this starts answering.
   if (!f.setting || !f.signature || !f.second) return undefined;
-  const pool = TEMPLATES[view];
+  // A view without templates returns undefined here, and that is the designed behaviour rather
+  // than a gap: /14-days and /hourly carry a title and no paragraph. The cast is what says so —
+  // TEMPLATES is keyed on the PARAGRAPH views, and tsc rightly refused the wider index until it
+  // was made explicit.
+  const pool = (TEMPLATES as Partial<Record<AuCityView, Templates>>)[view];
   if (!pool) return undefined;
   // The name goes in LOCALIZED, not raw: the place store carries the canonical spelling, and for
   // English that is what the reader expects to see.
@@ -631,6 +678,39 @@ function titleForms(view: AuCityView, c: string, h: string): string[] | undefine
       `${c} Farming Weather — Rainfall & Frost`,
       `${c} Farming Weather`,
     ],
+    // The four forecast-window variants. Each ladder leads with the measured phrase and drops
+    // the state before it drops that phrase, like the secondary views — on these pages the
+    // phrase IS the query.
+    tomorrow: [
+      `${h} Weather Tomorrow — Hourly Forecast`,
+      `${h} Weather Tomorrow — Hourly`,
+      `${h} Weather Tomorrow`,
+      `${c} Weather Tomorrow — Hourly Forecast`,
+      `${c} Weather Tomorrow`,
+    ],
+    weekend: [
+      `${h} Weekend Weather — Saturday & Sunday`,
+      `${h} Weekend Weather — Saturday`,
+      `${h} Weekend Weather`,
+      `${c} Weekend Weather — Saturday & Sunday`,
+      `${c} Weekend Weather`,
+    ],
+    // "14 day forecast" as a whole phrase, which is how it came back (20/20 at rank 1) — not
+    // "14 days" with "forecast" as an afterthought.
+    "14-days": [
+      `${h} Weather — 14 Day Forecast & Rain`,
+      `${h} Weather — 14 Day Forecast`,
+      `${h} 14 Day Forecast`,
+      `${c} Weather — 14 Day Forecast`,
+      `${c} 14 Day Forecast`,
+    ],
+    hourly: [
+      `${h} Hourly Weather — Today & Tomorrow`,
+      `${h} Hourly Weather — Today`,
+      `${h} Hourly Weather`,
+      `${c} Hourly Weather — Today & Tomorrow`,
+      `${c} Hourly Weather`,
+    ],
     climaterisk: [
       `Climate Change in ${h} — How Hot by 2050`,
       `Climate Change in ${h} — Hotter by 2050`,
@@ -661,6 +741,10 @@ export function auViewTitleRungs(
 export const AU_TITLE_VIEWS: AuCityView[] = [
   "climate", "air", "uv", "pollen", "nowcast", "besttime", "climaterisk",
   "solar", "heat", "fire", "flood", "farming", "river",
+  // The four forecast-window variants of the main weather page. Not secondary verticals, but
+  // separate indexable URLs whose <title> carried no state. The list is therefore NOT a subset
+  // of AU_CITY_VIEWS: /14-days and /hourly have a title and no paragraph.
+  "tomorrow", "weekend", "14-days", "hourly",
 ];
 
 /**
@@ -736,8 +820,8 @@ export function auCityFaq(
 }
 
 /** The views a template exists for — for the guard and for callers deciding whether to wire in. */
-export const AU_CITY_VIEWS = Object.keys(TEMPLATES) as AuCityView[];
+export const AU_CITY_VIEWS = Object.keys(TEMPLATES) as AuCityParagraphView[];
 
 /** Raw templates, for the guard only: it checks placeholders and product words without having to
  *  infer them from 158 places times 20 rendered paragraphs. */
-export const AU_CITY_TEMPLATES: Readonly<Record<AuCityView, Templates>> = TEMPLATES;
+export const AU_CITY_TEMPLATES: Readonly<Record<AuCityParagraphView, Templates>> = TEMPLATES;

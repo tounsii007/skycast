@@ -47,7 +47,7 @@ import { usCityFaq } from "@/lib/seo/us-city-copy";
 import { gbCityFaq } from "@/lib/seo/gb-city-copy";
 import { capitalCityCopy, capitalCityFaq } from "@/lib/seo/capital-city-copy";
 import { naCityCopy, naCityFaq } from "@/lib/seo/nafrica-en-city-copy";
-import { auCityFaq } from "@/lib/seo/au-city-copy";
+import { auCityCopy, auCityFaq } from "@/lib/seo/au-city-copy";
 import { frCityCopy, frCityFaq } from "@/lib/seo/fr-city-copy";
 import { maghrebCityCopy, maghrebCityFaq } from "@/lib/seo/maghreb-city-copy";
 import { ptCityCopy, ptCityFaq } from "@/lib/seo/pt-city-copy";
@@ -669,6 +669,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     variant === "tomorrow" || variant === "weekend"
       ? (alpineCityCopy(variant, lang, city)
         ?? deCityCopy(variant, lang, city)
+        ?? auCityCopy(variant, lang, city)
         ?? capitalCityCopy(variant, lang, city)
         ?? cityVerticalContext(variant, lang, city))
       : null;

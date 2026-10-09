@@ -28,7 +28,7 @@ import { cityDescOverride } from "@/lib/seo/city-desc-overrides";
 import { usCityTitle } from "@/lib/seo/us-city-copy";
 import { gbCityTitle } from "@/lib/seo/gb-city-copy";
 import { capitalCityTitle, capitalViewTitle } from "@/lib/seo/capital-city-copy";
-import { auCityTitle } from "@/lib/seo/au-city-copy";
+import { auCityTitle, auViewTitle } from "@/lib/seo/au-city-copy";
 import { composeMetaDesc, fitMetaDesc } from "@/lib/seo/meta-description";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 
@@ -102,7 +102,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // straight through and the compiler is the thing that keeps the two vocabularies aligned.
     // A hand-written condition here would have to be remembered the next time one is added.
     const title = clampTitle(
-      capitalViewTitle(variant, label, "en", r.city) ?? VARIANT_META.metaTitle[variant](label));
+      auViewTitle(variant, label, "en", r.city)
+        ?? capitalViewTitle(variant, label, "en", r.city) ?? VARIANT_META.metaTitle[variant](label));
       const description = windowVariantDescription(variant, "en", r.city, VARIANT_META.metaDesc[variant](r.city.name, country));
       const canonical = `${SITE_URL}${basePath}/${variant}`;
       const robots = primaryCityRobots(r.city, hasForecastData(await getForecastCached(r.city.lat, r.city.lon, r.city.timezone)), VARIANT_MIN_POP);
@@ -196,7 +197,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // pages go through the same door on both branches: leaving them on the shipped template here
     // would reinstate exactly the split this comment was written about, one branch down.
     const title = clampTitle(variant
-      ? (capitalViewTitle(variant, fb.name, "en", fb) ?? VARIANT_META.metaTitle[variant](fb.name))
+      ? (auViewTitle(variant, fb.name, "en", fb)
+        ?? capitalViewTitle(variant, fb.name, "en", fb) ?? VARIANT_META.metaTitle[variant](fb.name))
       : (usCityTitle(fb.name, "en", fb) ?? gbCityTitle(fb.name, "en", fb) ?? auCityTitle(fb.name, "en", fb) ?? capitalCityTitle(fb.name, "en", fb) ?? seoDict("en").metaTitle(fb.name)));
     const description = windowVariantDescription(variant, "en", fb, variant ? VARIANT_META.metaDesc[variant](fb.name, country) : seoDict("en").metaDesc(fb.name, country));
     const robots = primaryCityRobots(fb, hasForecastData(await getForecastCached(fb.lat, fb.lon, fb.timezone)), variant ? VARIANT_MIN_POP : PRIMARY_CITY_MIN_POP);

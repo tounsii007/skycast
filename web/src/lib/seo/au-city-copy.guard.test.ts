@@ -17,6 +17,7 @@ import {
   auViewTitle,
   auViewTitleRungs,
   stateInSentence,
+  type AuCityParagraphView,
   type AuCityView,
 } from "./au-city-copy";
 import { AU_CITY_FACTS, AU_CITY_KEYS, AU_CITY_WRITTEN_KEYS, auCityFacts } from "./au-city-facts";
@@ -47,8 +48,10 @@ const MONTHS = [
 ];
 
 describe("templates", () => {
-  it("covers all twenty views with three variants each", () => {
-    expect(AU_CITY_VIEWS.length).toBe(20);
+  it("covers all twenty-two paragraph views with three variants each", () => {
+    // Twenty secondary views plus /tomorrow and /weekend. /14-days and /hourly are NOT here:
+    // they carry a title and no paragraph, which the title-view guard asserts separately.
+    expect(AU_CITY_VIEWS.length).toBe(22);
     for (const v of AU_CITY_VIEWS) {
       expect(AU_CITY_TEMPLATES[v].length, v).toBe(3);
       for (const t of AU_CITY_TEMPLATES[v]) expect(t.length, `${v}: too short`).toBeGreaterThan(160);
@@ -109,8 +112,8 @@ describe("templates", () => {
       longrange: /outlook|tendency/i,
       climaterisk: /2050|warmer|hotter/i,
     };
-    for (const [v, re] of Object.entries(WORD) as [AuCityView, RegExp][]) {
-      const hit = AU_CITY_TEMPLATES[v].some((t) => re.test(t));
+    for (const [v, re] of Object.entries(WORD) as [AuCityParagraphView, RegExp][]) {
+      const hit = AU_CITY_TEMPLATES[v].some((t: string) => re.test(t));
       expect(hit, `${v} says nothing matching ${re}`).toBe(true);
     }
   });
@@ -618,6 +621,13 @@ describe("the secondary-view titles", () => {
       river: /River Levels/,
       farming: /Farming Weather/,
       climaterisk: /Climate Change in/,
+      // The four forecast-window variants. "14 Day Forecast" as a whole phrase, because that is
+      // how it came back (20/20 at rank 1) — not "14 Days" with the noun dropped at the first
+      // rung that has to shorten.
+      tomorrow: /Weather Tomorrow/,
+      weekend: /Weekend Weather/,
+      "14-days": /14 Day Forecast/,
+      hourly: /Hourly Weather/,
     };
     for (const v of AU_TITLE_VIEWS) {
       const rungs = auViewTitleRungs(v, "Sydney", "en", placeOf("sydney"))!;
@@ -655,8 +665,8 @@ describe("the secondary-view titles", () => {
   it("covers exactly the views that are wired, and no more", () => {
     // A title for a view nobody calls is dead weight that passes every other check here.
     expect([...AU_TITLE_VIEWS].sort()).toEqual([
-      "air", "besttime", "climate", "climaterisk", "farming", "fire", "flood", "heat",
-      "nowcast", "pollen", "river", "solar", "uv",
+      "14-days", "air", "besttime", "climate", "climaterisk", "farming", "fire", "flood",
+      "heat", "hourly", "nowcast", "pollen", "river", "solar", "tomorrow", "uv", "weekend",
     ]);
     for (const v of AU_TITLE_VIEWS) {
       expect(auViewTitleRungs(v, "Sydney", "en", placeOf("sydney")), v).toBeTruthy();
@@ -665,6 +675,14 @@ describe("the secondary-view titles", () => {
     for (const v of AU_CITY_VIEWS.filter((x) => !AU_TITLE_VIEWS.includes(x))) {
       expect(auViewTitleRungs(v, "Sydney", "en", placeOf("sydney")), v).toBeUndefined();
     }
+    // THE TITLE LIST IS NOT A SUBSET OF THE PARAGRAPH LIST, and that asymmetry is deliberate:
+    // /14-days and /hourly are indexable URLs with their own <title> and no paragraph of their
+    // own, because their body is the main weather page's. Asserted so that a later "tidy-up"
+    // towards one list has to argue with a test.
+    expect(AU_CITY_VIEWS).not.toContain("14-days");
+    expect(AU_CITY_VIEWS).not.toContain("hourly");
+    expect(AU_CITY_VIEWS).toContain("tomorrow");
+    expect(AU_CITY_VIEWS).toContain("weekend");
   });
 });
 
@@ -891,7 +909,11 @@ describe("the wiring", () => {
       readFileSync(join(CWD, "src/lib/seo/city-vertical-meta.ts"), "utf8"),
       readFileSync(join(CWD, "src/lib/seo/climate-risk-meta.ts"), "utf8"),
     ].join("\n");
-    for (const m of extra.matchAll(/"(\w+)": "(\w+)"|auCityCopy\(\s*"(\w+)"/g)) {
+    // The variant call passes the variable, not a literal — auCityCopy(variant, lang, city) in
+    // CityWeather — so a literal-only scan reports tomorrow and weekend as uncalled. The VIEW_AU
+    // table names them, and its keys are UNQUOTED there, which the first version of this pattern
+    // also missed.
+    for (const m of extra.matchAll(/"?(\w[\w-]*)"?: "(\w[\w-]*)"|auCityCopy\(\s*"(\w[\w-]*)"/g)) {
       for (const g of m.slice(1)) if (g) calls.add(g);
     }
     expect(AU_CITY_VIEWS.filter((v) => !calls.has(v)), "templates with no caller").toEqual([]);
@@ -911,17 +933,29 @@ describe("the wiring", () => {
     // swallows real code up to the next "*/" and the guard then passes by being blind. The
     // counter-check is written in rather than assumed: after stripping, the declaration itself
     // must still be there, in every file that had it.
-    const stripComments = (s: string) =>
-      s.replace(/\/\*[\s\S]*?\*\//g, " ").replace(/\/\/[^\n]*/g, " ");
+    // NO COMMENT STRIPPING. A version of this guard stripped `/* … */` and `//` first, and its
+    // own counter-check caught it out: in CityWeather.tsx a non-greedy block match swallowed the
+    // declaration, because a `/*` inside a string opens a pseudo-comment that runs to the next
+    // real `*/`. That is the stripComments blind spot this repo already knows, and the lesson is
+    // that the strip was the wrong tool, not that it needed a better regex.
+    //
+    // Instead the OUTPUT SITES are recognised by their shape, of which there are exactly two —
+    // a name inside a `paragraphs={[ … ]}` list, and an inline `{capContext && <p …>}`. Prose
+    // about the layer names it in backticks and matches neither.
+    const outputSite = (line: string) =>
+      /paragraphs=\{\[[^\]]*\bcapContext\b/.test(line) || /\{capContext\s*&&/.test(line);
     const behind: string[] = [];
     for (const f of views()) {
-      const raw = readFileSync(join(DIR, f), "utf8");
-      if (!raw.includes("auCityCopy")) continue;
-      const src = stripComments(raw);
-      expect(src, `${f}: the comment strip ate the declaration`).toMatch(/const capContext/);
+      const src = readFileSync(join(DIR, f), "utf8");
+      // Gated on the DECLARATION, not on the call: CityWeather.tsx calls the layer for the
+      // forecast-window variants and for the FAQ but holds no `capContext` at all, so demanding
+      // an output site there asked for something that does not exist.
+      if (!/const capContext/.test(src)) continue;
+      // Where there IS a declaration the predicate must find its output site, or it passes by
+      // being blind.
+      expect(src.split(/\r?\n/).some(outputSite), `${f}: no output site recognised`).toBe(true);
       for (const line of src.split(/\r?\n/)) {
-        if (!line.includes("capContext")) continue;
-        if (/const capContext/.test(line)) continue;
+        if (!outputSite(line)) continue;
         if (!line.includes("auContext")) behind.push(`${f}: ${line.trim().slice(0, 90)}`);
       }
     }
@@ -998,6 +1032,30 @@ describe("the wiring", () => {
       .toBeUndefined();
     const src = readFileSync(join(CWD, "src/app/(en)/fire-weather/[...slug]/page.tsx"), "utf8");
     expect(src).toMatch(/cityVerticalDescription\(\s*"fire",[\s\S]{0,200}?auFireMetaBase\(/);
+  });
+
+  it("is wired on BOTH variant-title branches, and in the variant body and description", () => {
+    // /tomorrow, /weekend, /14-days and /hourly are four separate indexable URLs per place whose
+    // <title> took the place alone — the shipped variant template is `(c: string) => string`, so
+    // it could not name a state even in principle. The capital layer covers them and refuses
+    // Australia, so Australian variant pages fell through to the bare template.
+    //
+    // Four call sites, and each one was missing on its own: the resolved title branch, the
+    // FALLBACK title branch (what a crawler gets during a store outage), the paragraph in the
+    // page body, and the row in the description composer. A layer wired at three of the four
+    // looks finished.
+    const route = readFileSync(join(CWD, "src/app/(en)/weather/[...slug]/page.tsx"), "utf8");
+    expect([...route.matchAll(/auViewTitle\(variant/g)].length,
+           "expected the resolved AND the fallback variant branch").toBe(2);
+    for (const m of route.matchAll(/auViewTitle\(variant[\s\S]{0,140}?capitalViewTitle\(variant/g)) {
+      expect(m[0], "auViewTitle must stand in front of capitalViewTitle").toBeTruthy();
+    }
+    const body = readFileSync(join(DIR, "CityWeather.tsx"), "utf8");
+    expect(body).toMatch(/auCityCopy\(variant, lang, city\)/);
+    const meta = readFileSync(join(CWD, "src/lib/seo/city-vertical-meta.ts"), "utf8");
+    const table = meta.slice(meta.indexOf("const VIEW_AU"), meta.indexOf("const VISTA_IT"));
+    expect(table, "the two window variants in VIEW_AU").toContain('tomorrow: "tomorrow"');
+    expect(table).toContain('weekend: "weekend"');
   });
 
   it("asks the month questions on the city weather page", () => {
