@@ -6,7 +6,7 @@ export const VARIANT_TEMPLATES: Record<string, Record<string, string>> = {
   "metaTitle.weekend": "{c} Weekend Weather Forecast",
   "metaTitle.14-days": "{c} 14-Day Weather Forecast",
   "metaTitle.hourly": "{c} Hourly Weather Forecast",
-  "metaDesc.tomorrow": "Tomorrow's weather for {c}, {co}: temperature, conditions, rain chance, wind and UV — plus the full hourly and 16-day forecast.",
+  "metaDesc.tomorrow": "Tomorrow's weather for {c}, {co}: temperature, conditions, rain chance, wind and UV — plus the full hourly and 14-day forecast.",
   "metaDesc.weekend": "This weekend's weather for {c}, {co}: Saturday and Sunday highs, lows, conditions and rain chance.",
   "metaDesc.14-days": "The 14-day weather forecast for {c}, {co}: daily highs, lows, conditions, rain chance and UV for the next two weeks.",
   "metaDesc.hourly": "Hour-by-hour weather for {c}, {co}: temperature, rain chance and conditions through the next 24 hours.",

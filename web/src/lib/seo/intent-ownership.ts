@@ -61,12 +61,12 @@ export const INTENT_OWNERSHIP: Record<SeoPageType, IntentDefinition> = {
   "city-weather": {
     pageType: "city-weather",
     primaryIntent: "current weather and short-term forecast",
-    secondaryIntents: ["weather today", "temperature now", "will it rain today", "weather tomorrow", "16-day forecast"],
+    secondaryIntents: ["weather today", "temperature now", "will it rain today", "weather tomorrow", "14-day forecast"],
     allowedAnchorTerms: ["{city} weather", "weather in {city}", "{city} weather forecast", "weather today in {city}"],
     forbiddenAnchorTerms: ["{city} climate", "best time to visit {city}", "historical weather {city}", "{city} weather by month"],
     requiredModules: ["currentWeather", "dailyForecast", "hourlyForecast", "weatherInsights"],
     canonicalPolicy: "self",
-    titleExampleEn: "{city} Weather — Today, Hourly & 16-Day Forecast",
+    titleExampleEn: "{city} Weather — Today, Hourly & 14-Day Forecast",
     h1ExampleEn: "Weather in {city}, {country}",
   },
   hourly: {

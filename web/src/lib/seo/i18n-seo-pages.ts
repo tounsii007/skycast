@@ -45,10 +45,10 @@ import { RECORDS_NEWS_FAQ_LOCALES } from "./records-news-faq-locales";
 import { SUMMARY_CHIP_LOCALES } from "./summary-chip-locales";
 
 const EN: Record<string, string> = {
-  "home.metaTitle": "Weather Today, 16-Day Forecast & Rain Radar — Weathervio",
-  "home.metaDesc": "Current weather, hourly and 16-day forecast, rain radar, wind, air quality, pollen and UV for over a million places worldwide.",
+  "home.metaTitle": "Weather Today, 14-Day Forecast & Rain Radar — Weathervio",
+  "home.metaDesc": "Current weather, hourly and 14-day forecast, rain radar, wind, air quality, pollen and UV for over a million places worldwide.",
   "home.h1": "Weathervio — live weather, radar, air quality and climate worldwide",
-  "home.intro": "Fast, accurate weather forecasts for over a million places: current conditions, an hourly and 16-day forecast, rain radar, wind, air quality, pollen, UV and climate records — in 34 languages.",
+  "home.intro": "Fast, accurate weather forecasts for over a million places: current conditions, an hourly and 14-day forecast, rain radar, wind, air quality, pollen, UV and climate records — in 34 languages.",
   "common.weatherForecast": "Weather forecast",
   "common.breadcrumb": "Breadcrumb",
   "common.worldwide": "Worldwide",
@@ -1101,7 +1101,7 @@ const EN: Record<string, string> = {
   "pollen.faqQ1": "What is the pollen count in {city} today?",
   "pollen.faqQ2": "Is it a good day for allergy sufferers in {city}?",
   "country.metaTitle": "{country} Weather — Forecasts for Every City",
-  "country.metaDesc": "Weather across {country}: current conditions and the 16-day forecast for every major city, plus air quality and pollen.",
+  "country.metaDesc": "Weather across {country}: current conditions and the 14-day forecast for every major city, plus air quality and pollen.",
   "country.h1": "Weather in {country}",
   "country.explore": "Explore {country}",
   "country.cities": "Cities in {country}",
@@ -1117,7 +1117,7 @@ const EN: Record<string, string> = {
   "region.metaTitle": "{region} Weather — Forecasts for Every City",
   // 17.09.2026: was "…the 16-day forecast for every city in the region" — the hub lists up to 80 cities
   // (RegionHub: citiesInRegion(…, 80)), and at 84–99 characters Bing flagged it as too short.
-  "region.metaDesc": "Weather across {region}, {country}: current temperatures for up to 80 cities on one page, each with its hourly and 16-day forecast one click away.",
+  "region.metaDesc": "Weather across {region}, {country}: current temperatures for up to 80 cities on one page, each with its hourly and 14-day forecast one click away.",
   "region.h1": "Weather in {region}, {country}",
   "region.cities": "Cities in {region}",
   "region.faqTitle": "Frequently asked questions",
