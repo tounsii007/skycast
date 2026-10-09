@@ -164,6 +164,9 @@ describe("russische Ortsschicht: Tabelle und Formregeln", () => {
       // Ein Meer im Flussfeld wäre «уровень воды в Чёрном море» — der Grund, aus dem die beiden
       // Felder getrennt sind.
       if (f.river) expect(f.river, `${slug}.river ist ein Meer`).not.toMatch(/мор|залив/);
+      // Und wo der Fluss so heißt wie der Ort, MUSS er das Gattungswort tragen: ohne «река»
+      // rendert die Flussvorlage «Погода на Воркуте в Воркуте».
+      if (f.river === f.nom) expect(f.river, `${slug}: Fluss heißt wie der Ort und trägt kein «река»`).toMatch(/^река /u);
     }
   });
 });
@@ -363,6 +366,8 @@ describe("russische Ortsschicht: jede Vorlage für jeden Ort", () => {
     const matrix = SLUGS.map((slug) => RU_CITY_VIEWS.map((view) => indexVon(view, slug, RU_CITY_FACTS[slug])));
     let schlimmstes = 0;
     let paar = "";
+    let summe = 0;
+    let paare = 0;
     for (let a = 0; a < SLUGS.length; a++) {
       for (let b = a + 1; b < SLUGS.length; b++) {
         let gleich = 0;
@@ -376,10 +381,26 @@ describe("russische Ortsschicht: jede Vorlage für jeden Ort", () => {
         }
         if (!zaehlbar) continue;
         const anteil = gleich / zaehlbar;
+        summe += anteil;
+        paare++;
         if (anteil > schlimmstes) { schlimmstes = anteil; paar = `${SLUGS[a]} / ${SLUGS[b]}`; }
       }
     }
-    expect(schlimmstes, `schlimmstes Paar ${paar} teilt ${Math.round(schlimmstes * 100)} % seiner Ansichten`).toBeLessThan(0.75);
+    const mittel = summe / paare;
+    // DER MITTELWERT IST DER TEST, nicht das Maximum — und das ist beim dritten Wachstum der
+    // Tabelle gelernt worden. Bei drei Vorlagen teilen zwei zufällige Orte erwartungsgemäß ein
+    // Drittel ihrer Ansichten. Das MAXIMUM über alle Paare wächst dagegen allein mit der Zahl
+    // der Paare: bei 63 Orten sind es 1.953 Paare, bei 329 schon 53.956, und unter so vielen
+    // Ziehungen aus einer Binomialverteilung ist ein Paar mit 17 von 22 gleichen Zügen zu
+    // ERWARTEN. Die erste Fassung prüfte das Maximum gegen 0,75 und wurde beim Wachstum rot,
+    // ohne dass sich an der Streuung etwas verschlechtert hätte. Eine Schwelle hochzusetzen ist
+    // von Abschwächen nicht zu unterscheiden ([[schwelle-aus-dem-zufall-statt-aus-der-hand]]),
+    // also wird jetzt die Größe geprüft, die bei einer Entartung des Hashes wirklich ausschlägt.
+    expect(mittel, `Mittelwert ${mittel.toFixed(3)} — erwartet rund 0,333`).toBeLessThan(0.40);
+    expect(mittel, `Mittelwert ${mittel.toFixed(3)} — erwartet rund 0,333`).toBeGreaterThan(0.27);
+    // Und kein Paar darf ALLE Ansichten teilen: das wären zwei Orte, die nie unterschiedlich
+    // ziehen, und das kann der Zufall bei 22 Ansichten nicht erklären.
+    expect(schlimmstes, `schlimmstes Paar ${paar} teilt ${Math.round(schlimmstes * 100)} % seiner Ansichten`).toBeLessThan(0.95);
   });
 });
 
@@ -445,6 +466,10 @@ describe("russische Ortsschicht: der Titel", () => {
     // NAMENTLICH — eine spätere Charge, die einem dritten Ort «сегодня» nimmt, wird rot und muss
     // gelesen werden ([[waechter-prueft-die-falsche-grundgesamtheit]]).
     const ohneSegodnja = SLUGS.filter((s) => !(ruCityTitle("ru", ort(s)) ?? "").includes("сегодня"));
+    // Genau ZWEI, und die Zahl ist nach dem Wachstum auf 329 Orte neu gerechnet: ohne die
+    // doppelpunktlose Zwischenstufe wären es vier gewesen (dazu Каменск-Шахтинский und
+    // Славянск-на-Кубани, beide 19 Zeichen im Präpositiv und damit genau ein Zeichen über der
+    // Stufe mit Doppelpunkt). Diese zwei bleiben, weil ihr Präpositiv 21 und 25 Zeichen hat.
     expect([...ohneSegodnja].sort()).toEqual(["komsomolsk-on-amur", "petropavlovsk-kamchatsky"]);
     // Und das schwächere Wort darf fehlen, aber nie bei einem Ort, bei dem noch Platz dafür wäre:
     // wo «по часам» fehlt, passt die vollste Stufe NICHT ins Budget.
@@ -486,11 +511,16 @@ describe("die beiden Formen, die nur das PAAR kennt", () => {
 
   it("stellt das Verb in den Plural, wo der Name einer ist", () => {
     // «Набережные Челны стоЯТ», «Чебоксары стоЯТ». Der Entwurf schrieb „Набережные Челны стоит".
-    // Jeder Name, der ein PLURAL ist. Die Liste wächst mit der Tabelle, und das ist Absicht:
-    // Химки, Шахты, Березники, Мытищи, Люберцы und Великие Луки sind mit der zweiten Charge
-    // dazugekommen, und genau dieser Test hat es gesagt.
-    const soll = new Set(["Набережные Челны", "Чебоксары", "Химки", "Шахты", "Березники",
-      "Мытищи", "Люберцы", "Великие Луки"]);
+    // Die Liste wuchs mit jeder Charge, und beim dritten Mal hat dieser Test sie wieder
+    // überholt. Also wird sie nicht mehr gepflegt, sondern HERGELEITET: ein Name auf -ы oder -и
+    // ist im Russischen ein Plural — außer den vier, die es namentlich nicht sind. Тольятти,
+    // Сочи und Нерюнгри sind undeklinierbare Singulare, und Славянск-на-Кубани endet nur
+    // deshalb auf -и, weil sein Flussname es tut; der Kopf des Namens ist Singular.
+    const KEIN_PLURAL = new Set(["Тольятти", "Сочи", "Нерюнгри", "Славянск-на-Кубани"]);
+    const soll = new Set(SLUGS
+      .map((s) => RU_CITY_FACTS[s].nom)
+      .filter((n) => /[ыи]$/u.test(n) && !KEIN_PLURAL.has(n)));
+    expect(soll.size, "keine Pluralnamen gefunden — greift die Herleitung noch?").toBeGreaterThan(5);
     for (const slug of SLUGS) {
       const f = RU_CITY_FACTS[slug];
       expect(!!f.pl, `${f.nom}: pl ist ${!!f.pl}`).toBe(soll.has(f.nom));

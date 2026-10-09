@@ -343,10 +343,12 @@ describe("the forecast horizon is one number, everywhere", () => {
   // it, nl, br, luso, maghreb, ja, alpine — hatte nie etwas gelesen. Dieselbe Luecke eine Ebene
   // hoeher ist der Grund, warum diese Datei ueberhaupt existiert.
   //
-  // Noch am selben Tag kamen DREI dazu — fi («10 vrk»), ru («10») und sv («14») —, und die Sonde
-  // hat alle drei ohne eine Zeile Aenderung mitgenommen; die fi-Sitzung musste nur den Kommentar
-  // oben nachtragen. Das ist der Unterschied zwischen Suchen und Auflisten, an einem einzigen
-  // Nachmittag dreimal belegt: eine Liste waere an allen drei still vorbeigelaufen.
+  // Binnen eines Tages kamen SECHS dazu — fi («10 vrk»), ru («10»), sv («14»), da, pl («16») und
+  // tr («15») —, und die Sonde hat alle sechs ohne eine Zeile Aenderung mitgenommen; nur die
+  // fi-Sitzung trug den Kommentar oben nach. Das ist der Unterschied zwischen Suchen und
+  // Auflisten, an einem einzigen Tag sechsmal belegt: eine Liste waere an allen sechs still
+  // vorbeigelaufen, und eine Liste von vier Sprachen haette am Ende des Tages ein Fuenftel der
+  // Schichten gekannt.
   //
   // Die Messung hat dabei den Kommentar oben KORRIGIERT: er nennt `es` unter den Schichten, die
   // «gelandet» seien, aber eine `esCityTitle` gibt es NICHT — es-city-copy.ts exportiert
@@ -370,10 +372,12 @@ describe("the forecast horizon is one number, everywhere", () => {
   // die richtige ist, entscheidet die Marktmessung und nicht dieser Test — genau die offene
   // Frage, die der Kommentar oben benennt. Darum prueft sie nur die OBERGRENZE und nennt keinen
   // Sollwert: ein Sollwert waere die Antwort auf eine Frage, die das Haus nicht gestellt hat.
-  // Gemessen am 09.10.2026 halten alle achtzehn Schichten ihn ein — 10 (us, fi, ru), 14 (gb,
-  // capital, au neben 7, nl, pt, luso, sv), 15 (it, br, maghreb, fr, alpine-fr), 16 (de, el,
-  // alpine-de) und ja mit «2週間», also zwei Wochen —, also entlarvt diese Erweiterung keinen
-  // neuen Abweichler und `BEKANNTE_ABWEICHLER` bleibt bei zwei.
+  // Gemessen am 10.10.2026 halten alle zwanzig Schichten ihn ein — 10 (us, fi, ru), 14 (gb,
+  // capital, au neben 7, nl, pt, luso, sv), 15 (it, br, maghreb, tr, fr, alpine-fr), 16 (de, el,
+  // pl, alpine-de) und ja mit «2週間», also zwei Wochen —, also entlarvt diese Erweiterung keinen
+  // neuen Abweichler und `BEKANNTE_ABWEICHLER` bleibt bei zwei. Bemerkenswert ist tr: der
+  // tuerkische Markt sucht nach «30 günlük», und genau dort waere die Sonde das Netz — ein Titel
+  // mit dreissig Tagen ueber einem Abruf von sechzehn ist der Fall, den sie fangen soll.
   //
   // IHRE GRENZE, benannt statt verschwiegen: Ziffern sind sprachunabhaengig, EINHEITEN sind es
   // nicht. ja-city-copy schreibt «2週間» — zwei WOCHEN —, und die Sonde liest daraus die 2.
@@ -475,12 +479,14 @@ describe("the forecast horizon is one number, everywhere", () => {
     // auf und nicht mit einer gruenen Null.
     //
     // Der Boden ist die letzte MESSUNG, kein Zensus: 15 am Morgen des 09.10.2026, 16 mit fi,
-    // 18 mit ru und sv am Abend. Eine NEUE Schicht braucht hier keine Zeile — 19 >= 18 ist
-    // gruen, und die Sonde hat fi, ru und sv ohne Zutun mitgenommen. Rot wird er, wenn eine
-    // Schicht VERSCHWINDET, und genau dafuer ist er da. Hochsetzen darf man ihn nach einer
-    // Messung; ihn zu SENKEN, damit ein Rot weggeht, ist das Ende dieser Ratsche.
+    // 18 mit ru und sv am Abend, 20 mit da, pl und tr in der Nacht. Eine NEUE Schicht braucht
+    // hier keine Zeile — 21 >= 20 ist gruen, und die Sonde hat alle SECHS ohne Zutun
+    // mitgenommen. Rot wird er, wenn eine Schicht VERSCHWINDET, und genau dafuer ist er da.
+    // Hochsetzen darf man ihn nach einer Messung — darum steht er jetzt auf 20, denn bei 18
+    // koennten zwei lautlos fehlen. Ihn zu SENKEN, damit ein Rot weggeht, ist das Ende dieser
+    // Ratsche.
     expect(gefunden.length, "zu wenige CityTitle-Funktionen gefunden — las der Test das Verzeichnis?")
-      .toBeGreaterThanOrEqual(18);
+      .toBeGreaterThanOrEqual(20);
     const stumm = gefunden.filter((s) => s.zahlen.length === 0).map((s) => `${s.datei}: ${s.name}`);
     expect(
       stumm.join(" | "),

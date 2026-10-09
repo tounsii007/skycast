@@ -413,6 +413,11 @@ export function ruVorlage(view: RuCityView, index: number, f: RuCityFacts): stri
 const TITEL_STUFEN: readonly ((vp: string) => string)[] = [
   (vp) => `Погода ${vp}: сегодня, по часам, на 10 дней`,
   (vp) => `Погода ${vp}: сегодня и на 10 дней`,
+  // OHNE Doppelpunkt, und das ist kein Schönheitsschritt: die Stufe darüber ist genau EIN
+  // Zeichen zu lang für «в Каменске-Шахтинском» und «в Славянске-на-Кубани» (beide 19 Zeichen
+  // im Präpositiv), und ohne diese Zwischenstufe verlören beide «сегодня» — den Begriff, den
+  // Trends mit 62,0 führt. Mit ihr sind es wieder nur die zwei längsten Namen der Tabelle.
+  (vp) => `Погода ${vp} сегодня и на 10 дней`,
   (vp) => `Погода ${vp} на 10 дней`,
 ];
 
