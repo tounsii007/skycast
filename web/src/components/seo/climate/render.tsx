@@ -17,6 +17,7 @@ import { projectionMetadata, projectionLd, warmingCategory, heatClassKey, type S
 import { getClimateDict, fmt } from "@/lib/seo/climate-change-i18n";
 import { buildContent, signed, round, oneDp, pctStr } from "@/lib/seo/climate-change-content";
 import { nlCityCopy, type NlCityView } from "@/lib/seo/nl-city-copy";
+import { fiCityCopy, type FiCityView } from "@/lib/seo/fi-city-copy";
 import { esCityCopy, type EsCityView } from "@/lib/seo/es-city-copy";
 import { ClimateChangeShell, ClimateChangeFallback } from "@/components/seo/climate/ClimateChangeShell";
 import {
@@ -92,13 +93,22 @@ export async function renderClimateChange(seg: SubSeg, slug: string, lang: strin
   // Die Kette steht ABSICHTLICH zwischen den beiden Aufrufen und nicht im dritten Argument eines
   // von ihnen: `city ?? esCityCopy(…)` würde auf `City` verengen, tsc schwiege dazu, und
   // herauskäme ein Absatz, der nie erscheint. Genau das ist in dieser Kampagne schon passiert.
+  // Dieselbe Zuordnung auf Finnisch. Die vier Klima-Unterseiten sind Geschwister und liegen
+  // einen Klick auseinander, also bekommt jede einen EIGENEN Schluessel — sonst stuende
+  // viermal derselbe Absatz ueber dieselbe Stadt. Siehe lib/seo/fi-city-copy.
+  const FI_VIEW: Readonly<Record<SubSeg, FiCityView>> = {
+    future: "climatefuture",
+    "temperature-change": "climatetemp",
+    "heat-risk": "climateheat",
+    "rainfall-change": "climaterain",
+  };
   const ES_VIEW: Readonly<Record<SubSeg, EsCityView>> = {
     future: "climatefuture",
     "temperature-change": "climatetemp",
     "heat-risk": "climateheat",
     "rainfall-change": "climaterain",
   };
-  const extraContext = esCityCopy(ES_VIEW[seg], lang, city) ?? nlCityCopy(NL_VIEW[seg], lang, city);
+  const extraContext = esCityCopy(ES_VIEW[seg], lang, city) ?? nlCityCopy(NL_VIEW[seg], lang, city) ?? fiCityCopy(FI_VIEW[seg], lang, city);
   const shellProps = { city, active: seg, h1: content.h1, lead: content.lead, context: content.context, extraContext, modelCount: models, computedAt: proj.computedAt, ld, faqs: content.faqs, d, lang, indexable } as const;
 
   if (seg === "future") {

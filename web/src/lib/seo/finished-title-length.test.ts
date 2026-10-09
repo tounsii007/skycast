@@ -247,13 +247,19 @@ describe("the templates that build a title from a place name run it through the 
      // der Route — und sie faengt sie als ROTES MAIN, nicht im Lauf der aendernden Sitzung. Die
      // Entscheidung dagegen, sie zu lockern, bleibt die der griechischen Schicht; hier werden
      // nur die zwei Token nachgezogen.
-     // `ruTitle`/`ruFbTitle` eingehaengt 09.10.2026 (die russische Ortsschicht,
-     // lib/seo/ru-city-copy) — in DERSELBEN Aenderung wie die Kette und in BEIDEN Zweigen, weil
-     // die Schicht in beiden steht. Das ist die fuenfte Beruehrung dieser Nadel; die vier davor
-     // haben main rot gemacht, weil sie die Zeile nicht nachgezogen haben.
-     /clampTitle\(alpineTitle \?\? deTitle \?\? frTitle \?\? maghrebTitle \?\? ptTitle \?\? brTitle \?\? lusoTitle \?\? nlTitle \?\? jaTitle \?\? itTitle \?\? elTitle \?\? ruTitle \?\? \(vs \?/],
+     // `fiTitle`/`fiFbTitle` eingehaengt 09.10.2026 (finnische Ortsschicht,
+     // lib/seo/fi-city-copy), in DERSELBEN Aenderung wie die Kette. Und diesmal hat die
+     // woertliche Nadel ihren Preis zurueckgezahlt: die erste Kette war verdrahtet, die
+     // ZWEITE nicht, und nur die zweite Nadel hat es gesagt. Ohne sie haette der finnische
+     // Titel auf dem Rueckfallzweig gefehlt — still, und nur dort.
+     // `ruTitle`/`ruFbTitle` eingehaengt am selben Tag (russische Ortsschicht,
+     // lib/seo/ru-city-copy), ebenfalls in DERSELBEN Aenderung und in beiden Zweigen — und
+     // ebenfalls in beiden Nadeln. Die beiden Schichten sind im Merge aufeinandergetroffen:
+     // genau diese zwei Zeilen waren der Konflikt, und er war lauter als jedes stille
+     // Auslassen. Das ist die sechste Beruehrung dieser Zusage.
+     /clampTitle\(alpineTitle \?\? deTitle \?\? frTitle \?\? maghrebTitle \?\? ptTitle \?\? brTitle \?\? lusoTitle \?\? nlTitle \?\? fiTitle \?\? jaTitle \?\? itTitle \?\? elTitle \?\? ruTitle \?\? \(vs \?/],
     [join(APP_DIR, "(intl)", "[lang]", "weather", "[...slug]", "page.tsx"),
-     /clampTitle\(alpineFbTitle \?\? deFbTitle \?\? ptFbTitle \?\? brFbTitle \?\? lusoFbTitle \?\? nlFbTitle \?\? jaFbTitle \?\? itFbTitle \?\? elFbTitle \?\? ruFbTitle \?\? \(vs \?/],
+     /clampTitle\(alpineFbTitle \?\? deFbTitle \?\? ptFbTitle \?\? brFbTitle \?\? lusoFbTitle \?\? nlFbTitle \?\? fiFbTitle \?\? jaFbTitle \?\? itFbTitle \?\? elFbTitle \?\? ruFbTitle \?\? \(vs \?/],
     ["src/components/seo/AirportWeatherView.tsx", /clampTitle\(s\("metaTitle"/],
     ["src/components/seo/CompareDetailView.tsx", /clampTitle\(interp\(tstr\(lang, "cmp\.metaTitle"\)/],
   ];

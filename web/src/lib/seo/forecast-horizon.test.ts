@@ -1,6 +1,7 @@
-import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { readFileSync, readdirSync } from "node:fs";
+import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { DE_CITY_TITEL, deCityTitle } from "./de-city-copy";
 import { FR_CITY_TITRE } from "./fr-city-copy";
 
 /**
@@ -246,15 +247,23 @@ describe("the forecast horizon is one number, everywhere", () => {
   // geholten Tagen ab, mit der Messung als Begruendung im jeweiligen Commit. Am 09.10.2026 kam
   // die fuenfte dazu: lusofonia-city-copy («14 dias» fuer AO, MZ, CV, GW, ST und TL, gemessen
   // an den SERP von Angola und Mosambik — derselbe Horizont wie pt, aber ein eigenes Tor).
+  // Am 09.10.2026 kam die sechste dazu: fi-city-copy («10 vrk»). Gemessen ueber alle 200
+  // finnischen Orte traegt `10 vrk` 109 der 199 Autovervollstaendigungslisten und `15 vrk` 97,
+  // waehrend «16» in NULL vorkommt; Foreca titelt «Sää Tampere 10 vrk». Sie UNTERschreitet die
+  // geholten sechzehn Tage, verspricht also weniger, als die Seite liefert — dieselbe Richtung
+  // wie fr und pt, und damit kein Fall, in dem ein Titel mehr zusagt als der Abruf hergibt.
   // Sie stehen
   // ABSICHTLICH nicht in SCHICHT_TITEL: sie hier aufzunehmen hiesse, die Ratsche gegen ihren
   // eigenen Zweck zu lockern, und sie stillschweigend zu dulden hiesse, diesen Waechter luegen
-  // zu lassen. Also steht es hier: er prueft die vier Schichten, die er NENNT, und nicht mehr.
+  // zu lassen. Also steht es hier: er prueft die Schichten, die er NENNT, und nicht mehr.
   // Ob «der geholte Horizont» oder «die Formel des Marktes» gewinnt, ist inzwischen eine offene
   // Frage des Hauses und keine, die ein Test allein entscheiden sollte.
+  //
+  // 09.10.2026: dass «nicht mehr» ELF von FUENFZEHN Schichten hiess, stand nirgends — die
+  // Zahl musste gemessen werden, und darum steht unter diesen Pruefungen jetzt die STRUKTURELLE
+  // Sonde (`alleCityTitles`). Sie nennt keine Sprache und kann deshalb keine uebersehen.
   const BEKANNTE_ABWEICHLER: Record<string, number> = { fr: 15, pt: 14 };
   const SCHICHT_TITEL: Array<[lang: string, file: string, re: RegExp]> = [
-    ["de", "src/lib/seo/de-city-copy.ts", /return `Wetter \$\{label\} heute & morgen – (\d+)-Tage-Trend`/],
     // main hat diesen Titel am 06.10.2026 gekuerzt (4616498: er passte nicht in den Deckel) —
     // aus «— Previsão a 14 dias» wurde «— 14 dias», und damit zeigte diese Nadel ins Leere.
     // Genau der Fall, den der Kommentar oben beschreibt: die Nadel ist am Quelltext abgelesen,
@@ -287,6 +296,31 @@ describe("the forecast horizon is one number, everywhere", () => {
     },
   );
 
+  // ── DEUTSCH LIEST JETZT AUCH DEN EXPORT — UND BEIDE SEITEN ───────────────────────────────
+  //
+  // Die de-Zeile stand bis zum 09.10.2026 mit der Nadel
+  // /return `Wetter \$\{label\} heute & morgen – (\d+)-Tage-Trend`/ in der Tabelle oben, und sie
+  // war BLIND: 5ea2f153 (v1.40.45) hat den Schwanz gemessen von «– 16-Tage-Trend» auf
+  // «– 16 Tage» gekuerzt (16 Einheiten auf 10, und 84 von 603 Titeln behalten dadurch ihr
+  // Horizontwort). Die Zahl war die ganze Zeit richtig; nur die Nadel zeigte ins Leere. Das ist
+  // der dritte Ausfall derselben Art in dieser Datei nach fr und pt, und die Loesung, die sie
+  // fuer fr schon nennt, gilt hier genauso.
+  //
+  // de-city-copy.ts exportiert dafuer `DE_CITY_TITEL`. Und weil ein Export selbst von der
+  // Funktion abdriften kann, die er beschreibt — eine Vorlage «fuer den Waechter», die niemand
+  // mehr benutzt, ist eine Attrappe —, prueft diese Zeile BEIDE Seiten: die Zahl in der Vorlage
+  // UND den Titel, den `deCityTitle` daraus wirklich baut.
+  it("the de city-title layer promises the fetched horizon", () => {
+    const m = DE_CITY_TITEL.match(/(?<!\d)(\d+) Tage/);
+    expect(m, `${DE_CITY_TITEL}: kein Horizont in der Vorlage`).not.toBeNull();
+    const versprochen = Number(m![1]);
+    expect(versprochen, `de promises ${versprochen} days, ${SSR} fetches ${ssr}`).toBe(ssr);
+    // Die Gegenprobe: die Vorlage ist die, aus der der Titel entsteht.
+    const gebaut = deCityTitle("Berlin", "de", { name: "Berlin", countryCode: "DE" });
+    expect(gebaut, "deCityTitle baut nicht mehr aus DE_CITY_TITEL — der Export ist eine Attrappe")
+      .toBe(DE_CITY_TITEL.replace("{ort}", "Berlin"));
+  });
+
   it.each(SCHICHT_TITEL)("the %s city-title layer promises the fetched horizon", (lang, file, re) => {
     const m = read(file).match(re);
     expect(m, `${file}: pattern ${re} matched nothing — was the title reworded?`).not.toBeNull();
@@ -299,6 +333,114 @@ describe("the forecast horizon is one number, everywhere", () => {
     // Waechst sie, ist eine NEUE Schicht mit einer falschen Zahl dazugekommen — und genau das
     // soll dieser Test verhindern, nicht verwalten.
     expect(Object.keys(BEKANNTE_ABWEICHLER).sort()).toEqual(["fr", "pt"]);
+  });
+
+  // ── DIE STRUKTURELLE SONDE: KEINE SCHICHT VERSPRICHT MEHR, ALS GEHOLT WIRD ────────────────
+  //
+  // Alles oben nennt Sprachen. Gemessen am 09.10.2026: es gibt FUENFZEHN `*CityTitle`-Schichten,
+  // vier davon werden oben geprueft (de, fr, pt, el), und die elf anderen — gb, us, au, capital,
+  // it, nl, br, luso, maghreb, ja, alpine — hat nie etwas gelesen. Dieselbe Luecke eine Ebene
+  // hoeher ist der Grund, warum diese Datei ueberhaupt existiert.
+  //
+  // Die Messung hat dabei den Kommentar oben KORRIGIERT: er nennt `es` unter den Schichten, die
+  // «gelandet» seien, aber eine `esCityTitle` gibt es NICHT — es-city-copy.ts exportiert
+  // `esCityCopy`, `esPlantilla` und `esViewTitle`, und seine «14 días» stehen in der Prosa und
+  // in den Nebenansichts-Titeln, nicht im Haupttitel eines Ortes. Derselbe Fall wie
+  // `gbViewTitle` im Deckel-Waechter: eine Schicht, die auf der Liste steht und nicht existiert.
+  // Genau darum sucht diese Sonde das Verzeichnis ab, statt Namen zu glauben.
+  //
+  // Vorbild ist view-title-clamp.guard.test.ts: STRUKTURELL suchen statt auflisten. Die Sonde
+  // liest jede exportierte `*CityTitle`-Funktion des Verzeichnisses und holt die Zahlen aus den
+  // Titelvorlagen, die ihr Rumpf erreicht — direkt oder ueber EINE Stufe Modul-Konstante. Ohne
+  // diese eine Stufe waere sie bei alpine-city-copy still blind geblieben: dessen Vorlagen
+  // stehen in `TITEL_LEITER`, und der Rumpf traegt keine einzige Zahl.
+  //
+  // Sie liest ZIFFERN, keine Tageswoerter — aus demselben Grund wie Eigenschaft 3 oben, wo eine
+  // Wortliste «daagse», «dnevna», «zile» und das chinesische 天 verfehlte und zehn Locales
+  // weiter die alte Zahl auslieferten.
+  //
+  // WAS SIE PRUEFT, ist die eine Eigenschaft, die fuer ALLE Maerkte gilt und keine Messung
+  // vorwegnimmt: keine Schicht darf MEHR versprechen, als der Abruf holt. Welche Zahl darunter
+  // die richtige ist, entscheidet die Marktmessung und nicht dieser Test — genau die offene
+  // Frage, die der Kommentar oben benennt. Darum prueft sie nur die OBERGRENZE und nennt keinen
+  // Sollwert: ein Sollwert waere die Antwort auf eine Frage, die das Haus nicht gestellt hat.
+  // Gemessen am 09.10.2026 halten alle fuenfzehn Schichten ihn ein — 10 (us), 14 (gb, capital,
+  // au neben 7, nl, pt, luso), 15 (it, br, maghreb, fr, alpine-fr), 16 (de, el, alpine-de) und
+  // ja mit «2週間», also zwei Wochen —, also entlarvt diese Erweiterung keinen neuen Abweichler
+  // und `BEKANNTE_ABWEICHLER` bleibt bei zwei.
+  //
+  // IHRE GRENZE, benannt statt verschwiegen: Ziffern sind sprachunabhaengig, EINHEITEN sind es
+  // nicht. ja-city-copy schreibt «2週間» — zwei WOCHEN —, und die Sonde liest daraus die 2.
+  // Vierzehn Tage unter sechzehn geholten, also richtig, aber nicht aus dem Grund, den die Sonde
+  // nachvollziehen kann. Ein «3週間» (21 Tage) wuerde sie durchlassen. Dafuer gibt es in
+  // ja-city-copy.test.ts die eigene Messung; hier steht die Grenze, damit niemand diese Sonde
+  // fuer mehr nimmt, als sie ist.
+  const SEO_DIR = join(process.cwd(), "src", "lib", "seo");
+
+  /** Ein Block von `start` bis zur ausgerueckten schliessenden Klammer. */
+  const bisKlammer = (src: string, start: number): string => {
+    const ende = src.indexOf("\n}", start);
+    return ende === -1 ? src.slice(start) : src.slice(start, ende + 2);
+  };
+
+  /** Zeilen, die KEIN Kommentar sind — ein zitierter alter Titel ist Geschichte, kein Versprechen. */
+  const ohneKommentar = (b: string): string =>
+    b.split("\n").filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(l)).join("\n");
+
+  /** Jede Zeichenketten-Literal eines Codeblocks. */
+  const literale = (code: string): string[] =>
+    [...code.matchAll(/`[^`]*`|"[^"]*"|'[^']*'/g)].map((m) => m[0]);
+
+  function alleCityTitles(): Array<{ datei: string; name: string; zahlen: number[] }> {
+    const out: Array<{ datei: string; name: string; zahlen: number[] }> = [];
+    for (const datei of readdirSync(SEO_DIR)) {
+      if (!datei.endsWith(".ts") || datei.includes(".test.")) continue;
+      const src = readFileSync(join(SEO_DIR, datei), "utf8");
+      for (const m of src.matchAll(/export function (\w*CityTitle)\s*\(/g)) {
+        const rumpf = ohneKommentar(bisKlammer(src, src.indexOf(`export function ${m[1]}(`)));
+        const quellen = [rumpf];
+        // EINE Stufe Indirektion: die Modul-Konstanten, die der Rumpf namentlich nennt.
+        for (const id of new Set([...rumpf.matchAll(/\b[A-Z_][A-Z0-9_]{2,}\b/g)].map((x) => x[0]))) {
+          const s = src.indexOf(`const ${id}`);
+          if (s !== -1) quellen.push(ohneKommentar(bisKlammer(src, s)));
+        }
+        const zahlen = quellen
+          .flatMap(literale)
+          .flatMap((l) => [...l.matchAll(/\d+/g)].map((z) => Number(z[0])));
+        out.push({ datei, name: m[1], zahlen: [...new Set(zahlen)].sort((a, b) => a - b) });
+      }
+    }
+    return out;
+  }
+
+  // `frCityTitle` baut seinen Titel in `cityBrut`, einer nicht exportierten Hilfsfunktion, und
+  // erreicht `CITY_TITRE` damit erst ueber eine ZWEITE Stufe. Die Sonde findet dort keine Zahl —
+  // und das ist kein Loch, sondern der Grund, warum fr weiter oben ueber `FR_CITY_TITRE` geprueft
+  // wird. Diese Liste ist das Scharnier zwischen beiden: eine Schicht ohne Zahl muss hier stehen,
+  // sonst faellt der Test. Eine NEUE stillschweigend hinzuzufuegen hiesse, sie ungeprueft zu
+  // lassen — sie gehoert dann zuerst hinter einen Export wie `FR_CITY_TITRE`.
+  const UEBER_DEN_EXPORT = ["fr-city-copy.ts: frCityTitle"];
+
+  it("finds every city-title layer, and none of them hides its horizon", () => {
+    const gefunden = alleCityTitles();
+    // Ratsche nach unten wie im Deckel-Waechter: eine Schicht darf dazukommen, keine darf
+    // lautlos verschwinden — und wenn das Muster eines Tages nicht mehr greift, faellt es hier
+    // auf und nicht mit einer gruenen Null.
+    expect(gefunden.length, "zu wenige CityTitle-Funktionen gefunden — las der Test das Verzeichnis?")
+      .toBeGreaterThanOrEqual(15);
+    const stumm = gefunden.filter((s) => s.zahlen.length === 0).map((s) => `${s.datei}: ${s.name}`);
+    expect(
+      stumm.join(" | "),
+      `${stumm.length} CityTitle-Schichten tragen keine Zahl, die diese Sonde sieht — umformuliert, oder hinter eine zweite Stufe gewandert?`,
+    ).toBe(UEBER_DEN_EXPORT.join(" | "));
+  });
+
+  it("no city-title layer promises more days than the fetcher asks for", () => {
+    const zuviel = alleCityTitles()
+      .flatMap(({ datei, name, zahlen }) =>
+        zahlen.filter((z) => z > ssr).map((z) => `${datei}: ${name} says ${z}`),
+      );
+    expect(zuviel.join(" | "), `${SSR} fetches ${ssr}`).toBe("");
   });
 
   it("no localized value still carries the old horizon number", () => {
