@@ -38,6 +38,7 @@ import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
+import { daCityCopy } from "@/lib/seo/da-city-copy";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { dayColumnLabel } from "@/lib/day-column";
@@ -79,6 +80,9 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
   // tot 07.10.2026 in GEEN enkele taallaag een alinea. Undefined overal elders — en ook
   // landinwaarts, want een zin over golven hoort niet onder een plaats in Twente.
   const nlContext = nlCityCopy("surf", lang, city);
+  // Dansk afsnit, kun for danske steder paa den danske udgave af denne side
+  // (lib/seo/da-city-copy). Overalt ellers undefined, og linjen falder bort.
+  const daContext = daCityCopy("surf", lang, city);
   // Y el español, solo para municipios A ORILLAS del mar. Medido el 07.10.2026: lo que España
   // busca de su costa son las MAREAS (1,00 en Trends ES) antes que las olas (0,55), y desde
   // luego antes que «altura de las olas», que como formulación vale 0. Véase es-city-copy.
@@ -363,6 +367,9 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
       )}
       {nlContext && (
         <p className="max-w-[75ch] px-1 text-sm leading-relaxed text-ink-soft">{nlContext}</p>
+      )}
+      {daContext && (
+        <p className="max-w-[75ch] px-1 text-sm leading-relaxed text-ink-soft">{daContext}</p>
       )}
       {ptContext && (
         <p className="max-w-[75ch] px-1 text-sm leading-relaxed text-ink-soft">{ptContext}</p>

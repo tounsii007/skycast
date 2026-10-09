@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { composeMetaDesc } from "@/lib/seo/meta-description";
+import { daViewTitle } from "@/lib/seo/da-city-copy";
 import { deVerticalLead, deViewTitle } from "@/lib/seo/de-city-copy";
 import { alpineCityCopy, alpineViewTitle } from "@/lib/seo/alpine-city-copy";
 import { ptCityCopy, ptViewTitle } from "@/lib/seo/pt-city-copy";
@@ -70,6 +71,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ?? ptViewTitle("pollen", cityTitle, lang, city)
     ?? brViewTitle("pollen", cityTitle, lang, city)
     ?? nlViewTitle("pollen", cityTitle, lang, city)
+    ?? daViewTitle("pollen", cityTitle, lang, city)
     // E le localita italiane sulla versione italiana, dove il gabarito comune elencava
     // «graminacee, betulla e ambrosia». Misurato il 06.10.2026 con l'intenzione allergica
     // davanti: allergia graminacee 23,8 · allergia parietaria 4,2 · allergia ambrosia 3,2 ·

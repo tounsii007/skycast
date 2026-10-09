@@ -490,7 +490,14 @@ describe("es-city-copy: die Vorlagen", () => {
     expect(airView).toContain('import { esCityCopy } from "@/lib/seo/es-city-copy";');
     // Hier KEINE ??-Kette, sondern ViewProse mit einer Liste — das Bauteil verwirft undefined
     // selbst, und damit kann die Kette gar nicht falsch geklammert werden.
-    expect(airView).toContain('<ViewProse paragraphs={[esCityCopy("airhistory", lang, city), elContext]} />');
+    // Die Nadel prueft die GLIEDER und nicht die ganze Zeile: am 09.10.2026 hat die daenische
+    // Schicht ein viertes Glied angehaengt, und eine woertliche Zeile haette die spanische
+    // Verdrahtung fuer kaputt erklaert, obwohl sie unveraendert dasteht. Dritter Fall desselben
+    // Musters an einem Tag ([[aufrufkette-in-der-route-ist-festgenagelt]]).
+    const liste = /<ViewProse paragraphs=\{\[([^\]]*)\]\} \/>/.exec(airView);
+    expect(liste, "ViewProse fehlt in AirQualityHistory.tsx").not.toBeNull();
+    expect(liste![1]).toContain('esCityCopy("airhistory", lang, city)');
+    expect(liste![1]).toContain("elContext");
 
     const airPage = lies("..", "..", "app", "(intl)", "[lang]", "air-quality-history", "[...slug]", "page.tsx");
     expect(airPage).toContain('import { esCityCopy } from "@/lib/seo/es-city-copy";');

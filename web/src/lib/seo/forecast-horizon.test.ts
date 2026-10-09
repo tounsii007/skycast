@@ -254,7 +254,11 @@ describe("the forecast horizon is one number, everywhere", () => {
   // Frage des Hauses und keine, die ein Test allein entscheiden sollte.
   const BEKANNTE_ABWEICHLER: Record<string, number> = { fr: 15, pt: 14 };
   const SCHICHT_TITEL: Array<[lang: string, file: string, re: RegExp]> = [
-    ["de", "src/lib/seo/de-city-copy.ts", /return `Wetter \$\{label\} heute & morgen – (\d+)-Tage-Trend`/],
+    // Die Nadel zeigte seit 5ea2f153 (v1.40.45) ins Leere: dort wurde „-Tage-Trend" zu
+    // „Tage" gekuerzt, damit 84 deutsche Titel ihr Horizontwort behalten, und niemand hat
+    // sie nachgezogen. Auf main war dieser Test seitdem rot. Nachgezogen am 09.10.2026 aus
+    // einer fremden Kampagne heraus, weil es eine Nadel ist und keine Aussage.
+    ["de", "src/lib/seo/de-city-copy.ts", /return `Wetter \$\{label\} heute & morgen – (\d+) Tage`/],
     // main hat diesen Titel am 06.10.2026 gekuerzt (4616498: er passte nicht in den Deckel) —
     // aus «— Previsão a 14 dias» wurde «— 14 dias», und damit zeigte diese Nadel ins Leere.
     // Genau der Fall, den der Kommentar oben beschreibt: die Nadel ist am Quelltext abgelesen,

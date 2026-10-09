@@ -23,6 +23,7 @@ import { dsVars } from "@/lib/seo/dataset-variables";
 import { FaqList } from "@/components/seo/FaqList";
 import { ViewProse } from "@/components/seo/ViewProse";
 import { deCityCopy } from "@/lib/seo/de-city-copy";
+import { daCityCopy } from "@/lib/seo/da-city-copy";
 import { alpineCityCopy } from "@/lib/seo/alpine-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { maghrebCityCopy } from "@/lib/seo/maghreb-city-copy";
@@ -82,6 +83,9 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
   // Deutscher Zusatzabsatz, nur für deutsche Orte auf der deutschen Fassung dieser Seite
   // (lib/seo/de-city-copy). Gibt überall sonst undefined zurück; ViewProse verwirft das.
   const deContext = deCityCopy("pollen", lang, city);
+  // Dansk afsnit, kun for danske steder paa den danske udgave af denne side
+  // (lib/seo/da-city-copy). Overalt ellers undefined, og ViewProse kasserer det.
+  const daContext = daCityCopy("pollen", lang, city);
   // Alpenraum-Zusatzabsatz fuer die Schweiz, Oesterreich und Liechtenstein (lib/seo/alpine-city-copy):
   // Deutsch fuer alle drei, Franzoesisch nur fuer die Schweiz. Die drei fallen durch das deutsche
   // Tor (verlangt DE) wie durch das franzoesische (verlangt FR); hier bekommen sie ihren eigenen.
@@ -699,7 +703,7 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
       {hasData && <AdInArticle />}
     {/* Ortsabsatz direkt vor den Fragen – derselbe Platz wie auf den übrigen Ansichten
         (ViewProse, v1.26.11). Diese Seite trug als einzige Stadtansicht gar keinen. */}
-    <ViewProse paragraphs={[deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, itContext, esContext, elContext]} />
+    <ViewProse paragraphs={[deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, itContext, esContext, elContext, daContext]} />
     <FaqList faqs={faqs} lang={lang} />
       {hasData && (
         <>

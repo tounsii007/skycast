@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { frViewTitle } from "@/lib/seo/fr-city-copy";
+import { daViewTitle } from "@/lib/seo/da-city-copy";
 import { nlViewTitle } from "@/lib/seo/nl-city-copy";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
@@ -55,6 +56,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // haar alle drie — en die stond met 63 eenheden achter de kap. Zie lib/seo/nl-city-copy.
   const title = frViewTitle("farming", cityTitle, lang, city)
     ?? nlViewTitle("farming", cityTitle, lang, city)
+    ?? daViewTitle("farming", cityTitle, lang, city)
     ?? ps(lang, "farming.metaTitle", { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.

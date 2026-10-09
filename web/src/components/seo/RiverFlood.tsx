@@ -48,6 +48,7 @@ import { alpineCityCopy } from "@/lib/seo/alpine-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { maghrebCityCopy } from "@/lib/seo/maghreb-city-copy";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
+import { daCityCopy } from "@/lib/seo/da-city-copy";
 import { jaCityCopy } from "@/lib/seo/ja-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { brCityCopy } from "@/lib/seo/br-city-copy";
@@ -436,6 +437,11 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
   // van deze pagina (lib/seo/nl-city-copy). Overal elders undefined, en de aanroeper laat
   // haar dan weg — in het slechtste geval ontbreekt er dus een alinea.
   const nlContext = nlCityCopy("flood", lang, city);
+  // Dansk afsnit, kun for danske steder paa den danske udgave. STYRET AF VARIANTEN, ligesom
+  // den italienske linje ovenfor: /river-weather og /flood-risk er to indekserbare familier,
+  // som denne ene komponent render, og med en fast noegle ville de baere samme afsnit tegn
+  // for tegn. De oevrige ti lag har stadig konstanten; det er noteret, ikke rettet her.
+  const daContext = daCityCopy(variant === "river" ? "river" : "flood", lang, city);
   // Y el párrafo español para los municipios españoles, con la misma puerta: lengua `es`
   // Y país ES. Fuera de ahí devuelve undefined y ViewProse lo descarta.
   const esContext = esCityCopy("flood", lang, city);
@@ -696,7 +702,7 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
 
 
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[sunContext, deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, itContext, esContext, jaContext, elContext]} />
+      <ViewProse paragraphs={[sunContext, deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, itContext, esContext, jaContext, elContext, daContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

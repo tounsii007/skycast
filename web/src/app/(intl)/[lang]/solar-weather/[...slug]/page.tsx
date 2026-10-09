@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
+import { daViewTitle } from "@/lib/seo/da-city-copy";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
 import { cityDataRobotsLang } from "@/lib/seo/robots";
 import { getSolarCached } from "@/lib/seo/solar-cached";
@@ -52,6 +53,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // resultaat voert `opbrengst zonnepanelen`. Zie lib/seo/nl-city-copy (VIEW_TITELS.solar).
   const title = deViewTitle("solar", cityTitle, lang, city)
     ?? nlViewTitle("solar", cityTitle, lang, city)
+    ?? daViewTitle("solar", cityTitle, lang, city)
     ?? ps(lang, "solar.metaTitle", { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.

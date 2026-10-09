@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { deViewTitle } from "@/lib/seo/de-city-copy";
+import { daViewTitle } from "@/lib/seo/da-city-copy";
 import { alpineViewTitle } from "@/lib/seo/alpine-city-copy";
 import { nlViewTitle } from "@/lib/seo/nl-city-copy";
 import { frViewTitle } from "@/lib/seo/fr-city-copy";
@@ -63,6 +64,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // met 35 op Trends het grootste Nederlandse weerwoord dat er is, groter dan `weer morgen`,
   // en het stond in 135 van de 199 aanvullijsten — de gedeelde sjabloon noemde het niet.
   const nlTitle = hasRadar ? nlViewTitle("nowcast", cityTitle, lang, city) : undefined;
+  const daTitle = hasRadar ? daViewTitle("nowcast", cityTitle, lang, city) : undefined;
   // Y el español, BAJO LA MISMA CONDICIÓN que el alemán y el neerlandés, y eso no es una
   // formalidad: el título dice «radar de lluvia … en directo», y donde no hay radar sería una
   // promesa sin cobertura. «radar de lluvia» es la forma medida el 06.10.2026, y «en directo» lo
@@ -73,7 +75,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // sur « radar de pluie lille » — et ce que les associées ajoutent est « EN DIRECT ». Il entre
   // donc dans la tête, où il survit partout. Voir lib/seo/fr-city-copy (frViewTitle).
   const title = frViewTitle("nowcast", cityTitle, lang, city)
-    ?? alpineTitle ?? deTitle ?? nlTitle ?? esTitle ?? nowcastTitle(lang, "metaTitle", hasRadar, { city: cityTitle });
+    ?? alpineTitle ?? deTitle ?? nlTitle ?? daTitle ?? esTitle ?? nowcastTitle(lang, "metaTitle", hasRadar, { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.
   const description = cityVerticalDescription("rain", lang, city, nowcastTitle(lang, "metaDesc", hasRadar, { city: cityLoc, country: countryLoc }));

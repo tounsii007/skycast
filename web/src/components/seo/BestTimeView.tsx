@@ -38,6 +38,7 @@ import { alpineCityCopy } from "@/lib/seo/alpine-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { maghrebCityCopy } from "@/lib/seo/maghreb-city-copy";
 import { nlCityCopy, nlViewTitle } from "@/lib/seo/nl-city-copy";
+import { daCityCopy, daViewTitle } from "@/lib/seo/da-city-copy";
 import { jaCityCopy } from "@/lib/seo/ja-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { brCityCopy } from "@/lib/seo/br-city-copy";
@@ -198,6 +199,7 @@ export async function bestTimeMetadata(segments: string[], lang: string): Promis
   const title = auViewTitle("besttime", p.name, lang, { name: p.name, countryCode: p.countryCode, slug: p.slug })
     ?? capitalViewTitle("besttime", p.name, lang, { name: p.name, countryCode: p.countryCode, slug: p.slug })
     ?? nlViewTitle("besttime", p.name, lang, { name: p.name, countryCode: p.countryCode, slug: p.slug })
+    ?? daViewTitle("besttime", p.name, lang, { name: p.name, countryCode: p.countryCode, slug: p.slug })
     ?? t("metaTitle", { name: p.name });
   // Lead with the same evergreen, per-place paragraph the body opens with (localizeName ran
   // above, so p.name is already the localized name the body uses).
@@ -314,6 +316,9 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
   // Deutscher Zusatzabsatz, nur für deutsche Orte auf der deutschen Fassung dieser Seite
   // (lib/seo/de-city-copy). Gibt überall sonst undefined zurück.
   const deContext = deCityCopy("besttime", lang, { name: p.name, countryCode: p.countryCode, slug: p.slug });
+  // Dansk afsnit, kun for danske steder paa den danske udgave af denne side
+  // (lib/seo/da-city-copy). Overalt ellers undefined, og ViewProse kasserer det.
+  const daContext = daCityCopy("besttime", lang, { name: p.name, countryCode: p.countryCode, slug: p.slug });
   // Alpenraum-Zusatzabsatz fuer die Schweiz, Oesterreich und Liechtenstein (lib/seo/alpine-city-copy):
   // Deutsch fuer alle drei, Franzoesisch nur fuer die Schweiz. Die drei fallen durch das deutsche
   // Tor (verlangt DE) wie durch das franzoesische (verlangt FR); hier bekommen sie ihren eigenen.
@@ -506,7 +511,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
         {/* The place's own evergreen paragraph (sun geometry, latitude, day length). It needs no
             climate brief at all and was being thrown away with it — the degraded page is where a
             paragraph of real, place-specific text is worth MOST, not least. */}
-        <ViewProse paragraphs={[sunContext, deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, itContext, esContext, jaContext, elContext]} />
+        <ViewProse paragraphs={[sunContext, deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, itContext, esContext, jaContext, elContext, daContext]} />
         <div className="flex flex-wrap gap-2">
           {climateHref && secondaryIndexable && (
             <Link href={climateHref} className="chip">{t("unavailableLink")}</Link>

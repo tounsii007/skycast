@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
+import { daViewTitle } from "@/lib/seo/da-city-copy";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
 import { cityDataRobotsLang } from "@/lib/seo/robots";
 import { getMountainCached } from "@/lib/seo/mountain-cached";
@@ -44,7 +45,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // The heading carries the region for same-name places (place-disambiguation.ts); the <title>
   // has to match it, or the SERP row stays as ambiguous as the page used to be.
   const cityTitle = cityLabelWithRegion(cityLoc, city, lang);
-  const title = ps(lang, "mountain.metaTitle", { city: cityTitle });
+  // Dansk titel for danske steder paa dansk — det maalte danske ledeord for denne
+  // visning staar foerst, saa det overlever laengdedaekslet. Se lib/seo/da-city-copy.
+  const title = daViewTitle("mountain", cityTitle, lang, city) ?? ps(lang, "mountain.metaTitle", { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.
   const description = cityVerticalDescription("mountain", lang, city, ps(lang, "mountain.metaDesc", { city: cityLoc, country: countryLoc }));

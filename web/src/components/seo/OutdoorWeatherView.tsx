@@ -30,6 +30,7 @@ import { OutdoorBoard, type OutdoorItem } from "@/components/seo/OutdoorBoard";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { deCityCopy } from "@/lib/seo/de-city-copy";
+import { daCityCopy } from "@/lib/seo/da-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { maghrebCityCopy } from "@/lib/seo/maghreb-city-copy";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
@@ -110,6 +111,9 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
   // Deutscher Zusatzabsatz, nur für deutsche Orte auf der deutschen Fassung dieser Seite
   // (lib/seo/de-city-copy). Gibt überall sonst undefined zurück.
   const deContext = deCityCopy("outdoor", lang, city);
+  // Dansk afsnit, kun for danske steder paa den danske udgave af denne side
+  // (lib/seo/da-city-copy). Overalt ellers undefined, og linjen falder bort.
+  const daContext = daCityCopy("outdoor", lang, city);
   // English extra paragraph, only for US places on the English version of
   // this page (lib/seo/us-city-copy). Undefined everywhere else, and the
   // caller drops that, so at worst a paragraph is missing.
@@ -294,6 +298,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
         {lusoContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{lusoContext}</p>}
         {itContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{itContext}</p>}
         {nlContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{nlContext}</p>}
+        {daContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{daContext}</p>}
         {esContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{esContext}</p>}
         {jaContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{jaContext}</p>}
         {elContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{elContext}</p>}

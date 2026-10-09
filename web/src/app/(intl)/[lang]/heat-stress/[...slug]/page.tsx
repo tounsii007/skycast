@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { frViewTitle } from "@/lib/seo/fr-city-copy";
+import { daViewTitle } from "@/lib/seo/da-city-copy";
 import { nlViewTitle } from "@/lib/seo/nl-city-copy";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
@@ -57,6 +58,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // woord stond met 64 eenheden achter de kap. Zie lib/seo/nl-city-copy.
   const title = frViewTitle("heat", cityTitle, lang, city)
     ?? nlViewTitle("heat", cityTitle, lang, city)
+    ?? daViewTitle("heat", cityTitle, lang, city)
     ?? ps(lang, "heatstress.metaTitle", { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.

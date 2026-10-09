@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
+import { daViewTitle } from "@/lib/seo/da-city-copy";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
 import { cityDataRobotsLang } from "@/lib/seo/robots";
 import { getAirExtCached } from "@/lib/seo/air-cached";
@@ -81,6 +82,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ?? ptViewTitle("air", cityTitle, lang, city)
     ?? brViewTitle("air", cityTitle, lang, city)
     ?? nlViewTitle("air", cityTitle, lang, city)
+    ?? daViewTitle("air", cityTitle, lang, city)
   // Y lo mismo en español: el título común decía «AQI», que no es la palabra española de esto.
   // Medido el 06.10.2026 en «calidad del aire madrid», los primeros resultados son el «Índice de
   // la calidad del aire (ICA)» y el portal municipal, y las asociadas añaden mapa, hoy y CALIMA.

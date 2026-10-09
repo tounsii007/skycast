@@ -29,6 +29,7 @@ import { ps } from "@/lib/seo/i18n-seo-pages";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
 import { deCityCopy } from "@/lib/seo/de-city-copy";
+import { daCityCopy } from "@/lib/seo/da-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { maghrebCityCopy } from "@/lib/seo/maghreb-city-copy";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
@@ -194,6 +195,9 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
   // Deutscher Zusatzabsatz, nur für deutsche Orte auf der deutschen Fassung dieser Seite
   // (lib/seo/de-city-copy). Gibt überall sonst undefined zurück.
   const deContext = deCityCopy("longrange", lang, city);
+  // Dansk afsnit, kun for danske steder paa den danske udgave af denne side
+  // (lib/seo/da-city-copy). Overalt ellers undefined, og linjen falder bort.
+  const daContext = daCityCopy("longrange", lang, city);
   // English extra paragraph, only for US places on the English version of
   // this page (lib/seo/us-city-copy). Undefined everywhere else, and the
   // caller drops that, so at worst a paragraph is missing.
@@ -282,6 +286,7 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
         {lusoContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{lusoContext}</p>}
         {itContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{itContext}</p>}
         {nlContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{nlContext}</p>}
+        {daContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{daContext}</p>}
         {esContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{esContext}</p>}
         {jaContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{jaContext}</p>}
         {elContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{elContext}</p>}

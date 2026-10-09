@@ -17,6 +17,7 @@ import { projectionMetadata, projectionLd, warmingCategory, heatClassKey, type S
 import { getClimateDict, fmt } from "@/lib/seo/climate-change-i18n";
 import { buildContent, signed, round, oneDp, pctStr } from "@/lib/seo/climate-change-content";
 import { nlCityCopy, type NlCityView } from "@/lib/seo/nl-city-copy";
+import { daCityCopy, type DaCityView } from "@/lib/seo/da-city-copy";
 import { esCityCopy, type EsCityView } from "@/lib/seo/es-city-copy";
 import { ClimateChangeShell, ClimateChangeFallback } from "@/components/seo/climate/ClimateChangeShell";
 import {
@@ -98,7 +99,15 @@ export async function renderClimateChange(seg: SubSeg, slug: string, lang: strin
     "heat-risk": "climateheat",
     "rainfall-change": "climaterain",
   };
-  const extraContext = esCityCopy(ES_VIEW[seg], lang, city) ?? nlCityCopy(NL_VIEW[seg], lang, city);
+  // Og det danske lag, med de samme fire noegler og af samme grund. Portene udelukker hinanden
+  // (es+ES, nl+NL, da+DK), saa raekkefoelgen er husstil og ikke en forrangsspoergsmaal.
+  const DA_VIEW: Readonly<Record<SubSeg, DaCityView>> = {
+    future: "climatefuture",
+    "temperature-change": "climatetemp",
+    "heat-risk": "climateheat",
+    "rainfall-change": "climaterain",
+  };
+  const extraContext = esCityCopy(ES_VIEW[seg], lang, city) ?? nlCityCopy(NL_VIEW[seg], lang, city) ?? daCityCopy(DA_VIEW[seg], lang, city);
   const shellProps = { city, active: seg, h1: content.h1, lead: content.lead, context: content.context, extraContext, modelCount: models, computedAt: proj.computedAt, ld, faqs: content.faqs, d, lang, indexable } as const;
 
   if (seg === "future") {

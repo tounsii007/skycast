@@ -55,6 +55,7 @@ import { brCityCopy, brCityFaq } from "@/lib/seo/br-city-copy";
 import { lusoCityCopy, lusoCityFaq } from "@/lib/seo/lusofonia-city-copy";
 import { itCityCopy, itCityFaq } from "@/lib/seo/it-city-copy";
 import { nlCityFaq, nlCityProfile } from "@/lib/seo/nl-city-copy";
+import { daCityFaq, daCityProfile } from "@/lib/seo/da-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { jaCityCopy } from "@/lib/seo/ja-city-copy";
 import { elCityCopy, elCityFaq } from "@/lib/seo/el-city-copy";
@@ -860,6 +861,12 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // αντίστοιχο σε καμία άλλη αγορά του ιστότοπου. Κενή λίστα για κάθε άλλη γλώσσα και κάθε άλλη
   // χώρα, άρα καμία άλλη συχνή ερώτηση δεν αλλάζει. Δες lib/seo/el-city-copy (elCityFaq).
   faqs.push(...elCityFaq(lang, city, cityLoc));
+  // Og de to, den danske soegning selv stiller for danske steder: hvad der styrer vejret
+  // paa stedet, og hvad der adskiller det fra resten af regionen. Begge svar er
+  // stedbundne — et tredje spoergsmaal om hvor langt udsigten raekker ville give
+  // halvtreds ordret ens svar, og det er netop tyndindholdsmoensteret. Tom liste for
+  // ethvert andet sprog og ethvert andet land. Se lib/seo/da-city-copy (daCityFaq).
+  faqs.push(...daCityFaq(lang, city, cityLoc));
   faqs.push({ q: t.faqSourceQ(cityLoc), a: t.faqSourceA(cityLoc) });
   const updatedIso = new Date().toISOString(); // ISR render/revalidation time
   const ld = jsonLdScript([
@@ -948,7 +955,13 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         // the chain because it is the widest of the English doors: 144 of the 186 cities over
         // 50,000 in those four countries carry no hand-written portrait, so their main page had
         // no place-specific sentence at all — only the latitude paragraph every city shares.
-        ?? naCityCopy("weather", lang, city));
+        ?? naCityCopy("weather", lang, city)
+        // Og det danske afsnit for danske steder paa dansk. Her er tilfaeldet stort: af de
+        // 50 danske steder i sitemappet har kun FIRE et haandskrevet portraet
+        // (Koebenhavn, Aarhus, Odense, Aalborg). De oevrige 46 havde paa hovedsiden —
+        // den eneste danske side, der indekseres for et sted af deres stoerrelse — ingen
+        // stedegen saetning overhovedet. Se lib/seo/da-city-copy.
+        ?? daCityProfile(lang, city));
 
   // Up to two derived sentences about THIS city right now, at most one per family, silent where the
   // week supports nothing worth saying — which on this pool is the common case, by design.
