@@ -15,7 +15,7 @@ import {
   capitalCityFaq,
   capitalCountryName,
   capitalCountryPhrase,
-  type CapitalCityView,
+  type CapitalCityParagraphView,
 } from "./capital-city-copy";
 import {
   capitalCityFacts,
@@ -26,6 +26,7 @@ import {
 // ratchet has to be able to prove the difference between a move and a loss.
 import { auCityFacts } from "./au-city-facts";
 import { SEPARATORS, titleWidth, TITLE_BODY_BUDGET } from "./title-clamp";
+import { FORECAST_VARIANTS } from "./forecast-variant";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
@@ -104,7 +105,10 @@ describe("templates", () => {
     // Before this layer every one of these pages carried the same latitude-derived paragraph,
     // which contains none of these words. The pairs are the continuations the autocomplete
     // probe actually returned for `<city> <product> ` over 221 capitals.
-    const WORDS: Partial<Record<CapitalCityView, string[]>> = {
+    // Keyed on the PARAGRAPH views: a product word is something a template has to say, and the
+    // two title-only views have no template. Their measured phrase is checked on the title
+    // ladder instead, in "keeps the measured product phrase on every rung".
+    const WORDS: Partial<Record<CapitalCityParagraphView, string[]>> = {
       nowcast: ["rain radar", "raining", "radar"],
       pollen: ["pollen count"],
       air: ["air quality", "air pollution"],
@@ -130,7 +134,7 @@ describe("templates", () => {
       weekend: ["weekend", "saturday", "sunday"],
     };
     for (const [view, words] of Object.entries(WORDS)) {
-      const pool = CAPITAL_CITY_TEMPLATES[view as CapitalCityView].join(" ").toLowerCase();
+      const pool = CAPITAL_CITY_TEMPLATES[view as CapitalCityParagraphView].join(" ").toLowerCase();
       for (const w of words!) expect(pool, `${view} is missing "${w}"`).toContain(w);
     }
   });
@@ -723,12 +727,17 @@ describe("the secondary-view titles", () => {
       flood: /Flood Risk/,
       farming: /Farming Weather/,
       river: /River Weather/,
-      // These two are the exception to the rule stated above: on the variant pages the COUNTRY
+      // These four are the exception to the rule stated above: on the variant pages the COUNTRY
       // is the measured add-on and the horizon word is the page's own name, so the phrase here
-      // is only the window. The tail ("— Hourly Forecast", "— Saturday & Sunday") is allowed to
-      // fall away for a long country name; the window never is.
+      // is only the window. The tail ("— Hourly Forecast", "— Saturday & Sunday", "Weather",
+      // "Forecast") is allowed to fall away for a long country name; the window never is.
       tomorrow: /Weather Tomorrow/,
       weekend: /Weekend Weather/,
+      // "14-Day" and not "14 Day" or "14-day": the hyphen and the capital are how the six
+      // competitors at the top of the SERP write it, and a separate guard in this file forbids
+      // "16-day" anywhere in the layer because it drew 0 of 221 autocomplete lists.
+      "14-days": /14-Day/,
+      hourly: /Hourly/,
     };
     const bad: string[] = [];
     for (const key of CAPITAL_CITY_KEYS) {
@@ -783,13 +792,30 @@ describe("the secondary-view titles", () => {
     // title leaves on the table. After the middle rungs the narrowest title across all 223
     // places and 13 views is 33 and the means run 42.6 to 46.4, so a floor of 30 keeps three
     // units of distance and still catches a 29.
+    //
+    // THE DISTANCE IS NOW ZERO, and that is recorded rather than repaired. Since /14-days and
+    // /hourly joined on 09.10.2026 the narrowest title in the corpus is mc/monaco at exactly 30
+    // ("Monaco 14-Day Weather Forecast"), and its ladder reads 30 22 21 30 22 21 — rung zero IS
+    // the maximum. Monaco is a city state, so cityWithCountry suppresses "Monaco, Monaco" and
+    // there is no richer rung to reach for; the title is short because the name is six letters.
+    // Lowering the floor to restore a margin would be indistinguishable from weakening it, and
+    // exempting a title that sits at its ladder's ceiling would re-open the very hole this guard
+    // was built for: Cockburn Town's 29 was ALSO a ceiling, because the rung that should have
+    // sat between 51 and 29 had never been written. So the number stays absolute, and the
+    // message now carries what a future red run needs to triage itself — whether a wider rung
+    // was available and skipped, or whether the ladder simply tops out here.
     const FLOOR = TITLE_BODY_BUDGET - 19;
     const thin: string[] = [];
     for (const key of CAPITAL_CITY_KEYS) {
       const place = placeOf(key);
       for (const v of CAPITAL_TITLE_VIEWS) {
         const t = capitalViewTitle(v, place.name, "en", place)!;
-        if (titleWidth(t) < FLOOR) thin.push(`${key}/${v}: ${titleWidth(t)} — ${t}`);
+        if (titleWidth(t) >= FLOOR) continue;
+        const rungs = capitalViewTitleRungs(v, place.name, "en", place) ?? [];
+        const wider = rungs.filter((r) => titleWidth(r) > titleWidth(t) && titleWidth(r) <= TITLE_BODY_BUDGET);
+        thin.push(`${key}/${v}: ${titleWidth(t)} — ${t} — ${wider.length
+          ? `A WIDER RUNG FITS AND WAS SKIPPED: ${wider[0]}`
+          : "the ladder tops out here, so it needs a richer rung written"}`);
       }
     }
     expect(thin.slice(0, 6)).toEqual([]);
@@ -839,10 +865,12 @@ describe("the secondary-view titles", () => {
       flood: "src/app/(en)/flood-risk/[...slug]/page.tsx",
       farming: "src/app/(en)/farming-weather/[...slug]/page.tsx",
       river: "src/app/(en)/river-weather/[...slug]/page.tsx",
-      // Both window variants are served by the one weather route, which passes the bare
-      // `variant` rather than a literal — so these two are checked by the clause below instead.
+      // All four window variants are served by the one weather route, which passes the bare
+      // `variant` rather than a literal — so these are checked by the clause below instead.
       tomorrow: ROUTE,
       weekend: ROUTE,
+      "14-days": ROUTE,
+      hourly: ROUTE,
     };
     for (const v of CAPITAL_TITLE_VIEWS) {
       const file = SITES[v];
@@ -852,11 +880,20 @@ describe("the secondary-view titles", () => {
         expect(src, `${file} does not call capitalViewTitle("${v}", …)`).toContain(`capitalViewTitle("${v}"`);
         continue;
       }
-      // The route narrows the variant and then passes it, so the literal never appears. What has
-      // to hold is that the narrowing admits this view AND that the call is reached from it.
-      expect(src, `${ROUTE} does not narrow to "${v}"`).toContain(`variant === "${v}"`);
+      // The route passes the bare `variant`, so no literal appears and there is nothing to scan
+      // for. Until 09.10.2026 it narrowed with `variant === "tomorrow" || variant === "weekend"`
+      // and this check read that condition — which made the guard a copy of the thing it was
+      // guarding: add a fifth variant, forget the condition, and the scan still passes for the
+      // four it names. The narrowing is gone (every ForecastVariant is a CapitalCityView now),
+      // so the claim is split in two and neither half mentions a view by name: the route passes
+      // the variant through, and EVERY ForecastVariant is a title view, which is what makes
+      // passing it sufficient. A new variant then fails here without anyone remembering to.
       expect(src, `${ROUTE} does not pass the variant to capitalViewTitle`)
         .toMatch(/capitalViewTitle\(variant,/);
+    }
+    for (const v of FORECAST_VARIANTS) {
+      expect(CAPITAL_TITLE_VIEWS as string[], `the route serves /${v} and no title view covers it`)
+        .toContain(v);
     }
   });
 

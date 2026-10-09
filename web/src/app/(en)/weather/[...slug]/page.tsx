@@ -94,12 +94,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // The capital door belongs on the variant branch too, and the reason is the measurement:
     // across 221 capitals the COUNTRY outranks every horizon word as a search add-on, and on the
     // SERP for "tunis weather" all ten competitor titles carry it. The shipped variant template
-    // takes the city alone — metaTitle is (c: string) => string — so /tomorrow and /weekend were
-    // the last two indexable English families still naming no country.
+    // takes the city alone — metaTitle is (c: string) => string — so every variant family was
+    // naming no country: /tomorrow and /weekend until v1.40.11, /14-days and /hourly until now.
+    //
+    // No narrowing any more. ForecastVariant is exactly "tomorrow" | "weekend" | "14-days" |
+    // "hourly" and all four are CapitalCityView members since 09.10.2026, so the variant passes
+    // straight through and the compiler is the thing that keeps the two vocabularies aligned.
+    // A hand-written condition here would have to be remembered the next time one is added.
     const title = clampTitle(
-      ((variant === "tomorrow" || variant === "weekend")
-        ? capitalViewTitle(variant, label, "en", r.city)
-        : undefined) ?? VARIANT_META.metaTitle[variant](label));
+      capitalViewTitle(variant, label, "en", r.city) ?? VARIANT_META.metaTitle[variant](label));
       const description = windowVariantDescription(variant, "en", r.city, VARIANT_META.metaDesc[variant](r.city.name, country));
       const canonical = `${SITE_URL}${basePath}/${variant}`;
       const robots = primaryCityRobots(r.city, hasForecastData(await getForecastCached(r.city.lat, r.city.lon, r.city.timezone)), VARIANT_MIN_POP);
@@ -193,9 +196,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // pages go through the same door on both branches: leaving them on the shipped template here
     // would reinstate exactly the split this comment was written about, one branch down.
     const title = clampTitle(variant
-      ? (((variant === "tomorrow" || variant === "weekend")
-        ? capitalViewTitle(variant, fb.name, "en", fb)
-        : undefined) ?? VARIANT_META.metaTitle[variant](fb.name))
+      ? (capitalViewTitle(variant, fb.name, "en", fb) ?? VARIANT_META.metaTitle[variant](fb.name))
       : (usCityTitle(fb.name, "en", fb) ?? gbCityTitle(fb.name, "en", fb) ?? auCityTitle(fb.name, "en", fb) ?? capitalCityTitle(fb.name, "en", fb) ?? seoDict("en").metaTitle(fb.name)));
     const description = windowVariantDescription(variant, "en", fb, variant ? VARIANT_META.metaDesc[variant](fb.name, country) : seoDict("en").metaDesc(fb.name, country));
     const robots = primaryCityRobots(fb, hasForecastData(await getForecastCached(fb.lat, fb.lon, fb.timezone)), variant ? VARIANT_MIN_POP : PRIMARY_CITY_MIN_POP);

@@ -160,7 +160,34 @@ export type CapitalCityView =
   // continuation (`forecast` 2/24); the differentiators are `saturday`, `sunday` and
   // `next weekend`, so the two days are named rather than summed.
   | "tomorrow"
-  | "weekend";
+  | "weekend"
+  // Added 09.10.2026, and these two are TITLE-ONLY — the first views in this layer that carry no
+  // paragraph, which is why the type below splits. /14-days and /hourly are the remaining two
+  // variants of the main weather page, and their shipped titles name only the city:
+  // "{c} 14-Day Weather Forecast" and "{c} Hourly Weather Forecast". The country is the strongest
+  // search add-on this corpus has measured — it beats every horizon word over 221 capitals, and
+  // on the SERP for "tunis weather" all ten competitor titles carry it — so a title without it
+  // is the same defect /tomorrow and /weekend had until v1.40.11. `14 day` draws 82 of 221
+  // autocomplete lists, which is MORE than `tomorrow` at 72; `hourly` draws 28.
+  //
+  // No paragraph for either, deliberately and on a measurement: CityWeather records that the
+  // 14-day and hourly pages run 882 and 982 words at 0.164 and 0.096 similarity, so they are
+  // neither thin nor duplicate and need nothing added to the body. Hence no entry in TEMPLATES,
+  // none in VIEW_CAP, and none in windowVariantDescription.
+  //
+  // The key is spelled exactly as the route spells it. "14-days" is a perfectly good string
+  // literal type and a perfectly good quoted object key, and ForecastVariant already uses it, so
+  // the narrowing in the route needs no translation step between the two vocabularies.
+  | "14-days"
+  | "hourly";
+
+/** The subset that carries written paragraphs — every view except the two title-only ones.
+ *
+ *  This exists because TEMPLATES is a total Record and CAPITAL_CITY_VIEWS is its key list, so
+ *  without the split, adding a title-only view would either fail the type or force a Partial on
+ *  every guard that indexes the table. Naming the subset keeps both honest: `CAPITAL_CITY_VIEWS`
+ *  still means "views with three paragraph variants", and the count guard over it stays true. */
+export type CapitalCityParagraphView = Exclude<CapitalCityView, "14-days" | "hourly">;
 
 /** What the caller has to know about the place — a subset of `City`. */
 export interface CapitalCityPlace {
@@ -286,7 +313,7 @@ function cityWithCountry(cityLoc: string, country: string): string {
  *  {hottest} {coldest} {wettest} {driest}. */
 type Templates = readonly [string, string, string];
 
-const TEMPLATES: Record<CapitalCityView, Templates> = {
+const TEMPLATES: Record<CapitalCityParagraphView, Templates> = {
   nowcast: [
     "For the rain radar what matters about {name} is that it lies {setting}. {Signature}. Whether a shower crosses the centre or passes a few kilometres to one side is settled in the short term, which is what the next two hours of this map are for rather than any forecast for {country}.",
     "{name} lies {setting}. {Second}. The radar answers the question people actually ask — is it raining there now, and is the band moving towards the city or away from it — which a daily outlook for {country} cannot.",
@@ -520,7 +547,10 @@ export function capitalCityCopy(
   // No written prose yet for this city: the derived title and FAQ still apply, the paragraph
   // does not. A batch adds the three clauses and this starts answering.
   if (!f.setting || !f.signature || !f.second) return undefined;
-  const pool = TEMPLATES[view];
+  // The cast is the title-only views: /14-days and /hourly are CapitalCityView members with no
+  // row in TEMPLATES, so the lookup has to be allowed to miss. It returns undefined for them,
+  // which is the right answer - they get a title and no paragraph.
+  const pool = (TEMPLATES as Partial<Record<CapitalCityView, Templates>>)[view];
   if (!pool) return undefined;
   const name = localizedCity(place.name, "en", place.countryCode);
   const country = capitalCountryPhrase(f.cc);
@@ -803,6 +833,27 @@ function titleForms(view: CapitalCityView, c: string, h: string): string[] | und
       `${c} Weekend Weather Forecast`,
       `${c} Weekend Weather`,
     ],
+    // "14-Day" is the horizon word this market actually uses and the one the layer may print:
+    // `16 day` drew 0 of 221 lists (it is the German habit, and a separate guard forbids it
+    // anywhere in this file), while `14 day` drew 82 — more than `tomorrow`. The ladder sheds
+    // "Weather" before it sheds "Forecast", because the page's own name is the horizon and the
+    // generic noun is what a reader can infer.
+    "14-days": [
+      `${h} 14-Day Weather Forecast`,
+      `${h} 14-Day Forecast`,
+      `${h} 14-Day Weather`,
+      `${c} 14-Day Weather Forecast`,
+      `${c} 14-Day Forecast`,
+      `${c} 14-Day Weather`,
+    ],
+    hourly: [
+      `${h} Hourly Weather Forecast`,
+      `${h} Hourly Forecast`,
+      `${h} Hourly Weather`,
+      `${c} Hourly Weather Forecast`,
+      `${c} Hourly Forecast`,
+      `${c} Hourly Weather`,
+    ],
     besttime: [
       `Best Time to Visit ${h} — Month by Month`,
       `Best Time to Visit ${h} — by Month`,
@@ -844,6 +895,10 @@ export const CAPITAL_TITLE_VIEWS: CapitalCityView[] = [
   // The two forecast-window variants of the main weather page. They are not secondary verticals
   // but they are separate indexable URLs with their own <title>, and theirs carried no country.
   "tomorrow", "weekend",
+  // And since 09.10.2026 the other two variants. These are the only entries here with no row in
+  // TEMPLATES: title, no paragraph. The list is therefore NOT a subset of CAPITAL_CITY_VIEWS any
+  // more, which is the whole reason CapitalCityParagraphView exists.
+  "14-days", "hourly",
 ];
 
 /**
@@ -947,11 +1002,11 @@ export function capitalCityFaq(
 }
 
 /** The views a template exists for — for the guard and for callers deciding whether to wire in. */
-export const CAPITAL_CITY_VIEWS = Object.keys(TEMPLATES) as CapitalCityView[];
+export const CAPITAL_CITY_VIEWS = Object.keys(TEMPLATES) as CapitalCityParagraphView[];
 
 /** Raw templates, for the guard only: it checks placeholders and product words without having
  *  to infer them from rendered paragraphs. */
-export const CAPITAL_CITY_TEMPLATES: Readonly<Record<CapitalCityView, Templates>> = TEMPLATES;
+export const CAPITAL_CITY_TEMPLATES: Readonly<Record<CapitalCityParagraphView, Templates>> = TEMPLATES;
 
 /** The search-facing country overrides, for the guard. */
 export const CAPITAL_SEARCH_COUNTRY: Readonly<Record<string, string>> = SEARCH_COUNTRY;
