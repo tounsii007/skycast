@@ -172,6 +172,49 @@ describe("the forecast horizon is one number, everywhere", () => {
     expect(claimed(path, re, what), `${what} names rows that are not there, or misses rows that are`).toBe(ssr);
   });
 
+  // ── WO SECHZEHN BLEIBT, UND WARUM DAS KEIN RESTPOSTEN IST ─────────────────────────────────
+  //
+  // Nach v1.40.10 findet `grep -rn "16-day" src` immer noch Treffer, und das ist beabsichtigt.
+  // Es ist aber nicht selbsterklaerend: eine Nachbarsitzung hat am 09.10.2026 genau diese
+  // Treffer gezaehlt, fuenf davon waren der Kommentar, der die Umstellung begruendet, und der
+  // Schluss war «die Aufgabe steht noch offen». Damit der naechste grep auf eine ANTWORT
+  // trifft und nicht auf dieselbe Debatte, steht die Entscheidung hier — und sie ist
+  // ausfuehrbar, nicht nur aufgeschrieben.
+  //
+  // Die Regel ist die aus [[horizontwort-ist-zweierlei-zahl]]: nur ein KEYWORD-SLOT folgt der
+  // Messung. Wo die Zahl etwas BENENNT oder BEHAUPTET, bleibt sie bei dem, was die Seite
+  // wirklich tut, und ein «Nachziehen auf 14» waere dort ein Defekt, kein Fix.
+  //
+  // FESTGENAGELT, weil ein falsches Nachziehen dort etwas KAPUTT machen wuerde:
+  //
+  //   longrange metaDesc  «a detailed 16-day forecast plus the typical conditions expected for
+  //                       weeks 3–6» — die beiden Abschnitte stossen aneinander. Mit 14 faellt
+  //                       zwischen Tag 15 und dem Beginn von Woche 3 eine Luecke, die der Satz
+  //                       dann niemandem zuordnet. Die Zahl ist hier Bauteil, nicht Werbung.
+  //   longrange forecastHigh  Achsenetikett ueber den gezeichneten Tagen. Dasselbe wie
+  //                       `forecast16` oben, nur auf der Langfrist-Seite.
+  //   llms.txt            «Forecast horizon: N days» ist ein Datenblatt fuer Maschinen. Dort
+  //                       zaehlt Genauigkeit, nicht Suchvolumen; eine untertriebene Zahl ist
+  //                       da schlicht eine falsche Angabe.
+  //
+  // NICHT festgenagelt, aber ebenso absichtlich sechzehn: die FAQ-Antworten (country.faqA1/A2,
+  // region.faqA1, best.faqA3, faqTomorrowA, der Laender-Hub), die Ueber-uns-Texte
+  // (about.power1b, about.updates), die UI-Hinweise (ev.climateNote, okt.gridNote) und der
+  // Werteblock der Startseite im JSON-LD. Das ist Prosa und kein Vertrag — eine Nadel je Satz
+  // waere eine Nadel je Satz, die blind werden kann ([[waechter-zwei-regexe-zwei-schluessel]]).
+  // Der Werteblock hat einen eigenen Grund: dieselbe englische Zeichenkette geht an ALLE 34
+  // Sprachen, auch an die deutschen Seiten — dort ist 14 keine gemessene Zahl, 16 wenigstens
+  // eine wahre.
+  const FACTUAL_SIXTEEN: Array<[string, RegExp, string]> = [
+    ["src/lib/seo/longrange-locales.ts", /metaDesc: "[^"]*?a detailed (\d+)-day forecast plus the typical conditions expected for weeks 3–6/, "the long-range description's first segment"],
+    ["src/lib/seo/longrange-locales.ts", /forecastHigh: "(\d+)-day forecast — daily high"/, "the long-range chart axis label"],
+    ["src/app/llms.txt/route.ts", /Forecast horizon: (\d+) days\./, "the llms.txt machine-readable spec"],
+  ];
+
+  it.each(FACTUAL_SIXTEEN)("%s: %s keeps the fetched horizon, by design", (path, re, what) => {
+    expect(claimed(path, re, what), `${what} is NOT a keyword slot — it names or asserts what the page does, so it follows ${SSR}, not the market`).toBe(ssr);
+  });
+
   it.each(KEYWORD_SLOTS)("%s: %s carries the measured English horizon", (path, re, what) => {
     const n = claimed(path, re, what);
     expect(n, `${what} says ${n}; the measured English keyword is ${EN_KEYWORD_HORIZON}`).toBe(EN_KEYWORD_HORIZON);
