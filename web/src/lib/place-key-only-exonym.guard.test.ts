@@ -47,6 +47,32 @@
 // nur er. Ein exakter Treffer bleibt unberuehrt — und das kostet nachgemessen nichts, weil alle
 // elf Gleichnamigen einen reinen ASCII-Schluessel haben und exakt treffen. Ein unscharfer
 // Treffer ist schon eine Vermutung; eine Vermutung darf nicht das Land wechseln.
+//
+// ── UND WARUM DIESE SCHRANKE NIE DORT WIRKT, WO SIE SCHADEN WUERDE ────────────────────────────
+//
+// Das ist eine EIGENSCHAFT DES ORTSSPEICHERS, am Geokodierer gemessen (10.10.2026, je mit `lang`
+// und auf Namensgleichheit gefiltert statt auf den ersten Treffer) und keine Herleitung:
+//
+//   • Liegt der Ort in einem Land mit LATEINISCHER Schrift, liefert der Speicher ASCII — dann
+//     wird gefaltet, und die Schranke ist der lebende Weg:
+//         q=Marino&lang=it  ->  "Marino"  IT  44.142
+//         q=Sale&lang=en    ->  "Sale"    GB  62.550
+//         q=Beja&lang=pt    ->  "Beja"    PT  34.760
+//   • Fuehrt der Speicher selbst eine Umschrift MIT Diakritika, bekommt die lokalisierte Seite
+//     genau diese Schreibweise, und der EXAKTE Weg trifft:
+//         q=Ardabil&lang=ar ->  "Ardabīl"      (Makron = der Tabellenschluessel)
+//         q=Ardabil&lang=fa ->  "اردبیل"       (schon persisch)
+//
+// Alle drei geschaedigten Faelle liegen also in der ersten Gruppe, alle potentiell beschaedigten
+// in der zweiten. Die Wirkung dieser Aenderung ist damit UNBEDINGT — der Commit-Text zu v1.40.76
+// nannte sie noch bedingt, weil diese Messung dort ausstand.
+//
+// Eine Einzelheit schaerft den Fall: bei `q=Sale&lang=en` fuehrt der Speicher den marokkanischen
+// Ort als 「Salé」 MIT Akzent und den englischen als 「Sale」. Die zwei sind dort also
+// unterscheidbar — und genau deshalb war die Faltung gefaehrlich: sie macht aus einem
+// unterscheidbaren Paar ein gleiches. Bei `q=Beja&lang=pt` stehen Beja/TN (61.568) und Beja/PT
+// (34.760) beide in ASCII nebeneinander, und der GROESSERE ist der tunesische — der
+// portugiesische war der falsch benannte.
 import { describe, it, expect } from "vitest";
 import { localizedCity } from "./place-i18n";
 import { RUSSIAN_EXONYMS } from "./place-russian-exonyms";
@@ -178,9 +204,14 @@ describe("die Faltung verlaesst das Sprachgebiet der Kampagne nicht", () => {
     expect(localizedCity("Arak", "fa", "IR")).toBe("اراک");
     expect(localizedCity("Arak", "ar", "IR")).not.toBe("Arak");
     expect(localizedCity("Gorgan", "fa", "IR")).toBe("گرگان");
-    // NICHT erreichbar aus einem Land, das keine der Sprachen des Eintrags fuehrt.
+    // NICHT erreichbar aus einem Land, das keine der Sprachen des Eintrags fuehrt. Und das sind
+    // keine erfundenen Faelle: der Speicher liefert fuer beide ASCII (Sale/GB 62.550,
+    // Beja/PT 34.760), also wird gefaltet, also ist das der ausgelieferte Weg.
     expect(localizedCity("Sale", "ar", "GB")).toBe("Sale");
     expect(localizedCity("Beja", "ar", "PT")).toBe("Beja");
+    // Die Gegenrichtung desselben Paares: im eigenen Sprachgebiet traegt die Zeile weiter.
+    expect(localizedCity("Sale", "ar", "MA")).not.toBe("Sale");
+    expect(localizedCity("Beja", "ar", "TN")).not.toBe("Beja");
     // Und `en` darf nicht mitzaehlen: sonst oeffnete der Schluessel GB/US/AU und hoebe die
     // Schranke fuer den halben Globus auf — Sale/GB oben ist genau diese Gegenprobe.
   });
