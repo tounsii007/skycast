@@ -167,7 +167,27 @@ const TEMPLATES: Record<GbCityView, Templates> = {
   climate: [
     "The weather in {name} by month is the mean of many years rather than a forecast. {Place} lies {setting}. {Signature}. The table below sets out month by month what that means for anyone planning around the weather in {area}, and read that way the averages say more than any single day's reading can.",
     "{name} lies {setting}. {Second}. The monthly averages therefore read differently here than elsewhere in {nation}; temperature and rainfall by month are in the climate table underneath.",
-    "Read year round rather than day to day, the climate of {name} is the sum of position and relief. {Place} lies {setting}. {Signature}. On the long-run figures the wettest month is {wettest} and the driest {driest}, and in {nation} that gap is usually narrower than visitors expect.",
+    // NO {wettest}/{driest} HERE, and the reason is the page rather than the data.
+    //
+    // /climate/<place> already states a wettest and a driest month TWICE, both computed from
+    // ERA5: the rain FAQ in ClimateCityView (from clim.monthlyPrecipNormal) and
+    // climateCityParagraph, which is handed the same array. Our month comes from STATION
+    // normals — a better source for Britain, and ERA5 was explicitly refused for the facts table
+    // because its grid box smooths a coastal site — but on THIS page it is the minority voice,
+    // and a reader sees two months where there should be one.
+    //
+    // Measured independently before changing anything, rebuilding lib/climate.ts' formula over
+    // ERA5 1991-2020 for eight places: the wettest month disagrees for FIVE of eight, the driest
+    // for five. Bedford ERA5=July against station October, Birmingham ERA5=June against December
+    // — ERA5 overstates summer convection over the UK, which is the very weakness the facts
+    // table refused it for. The stronger number is therefore the one that has to go, because the
+    // page is not ours to contradict in passing: a paragraph that disagrees with the FAQ beside
+    // it is a worse defect than a page that uses the weaker of two good sources consistently.
+    //
+    // The station months keep their place on the six views where nothing else speaks about rain
+    // (farming, fire, flood, history, outdoor, river) and in gbCityFaq on the city page. Only
+    // `climate` and `besttime` render an ERA5 rain month, and only those two gave it up.
+    "Read year round rather than day to day, the climate of {name} is the sum of position and relief. {Place} lies {setting}. {Signature}. In {nation} the gap between the wettest month and the driest is usually narrower than visitors expect, which is why the monthly averages matter more here than a single reading.",
   ],
   history: [
     "The weather history for {name} is what actually happened, not what was expected. {Place} lies {setting}. {Signature}. Comparing one day with the long-run average for the same date is what makes a reading mean anything, and in {area} a single warm week says very little on its own.",
@@ -192,7 +212,10 @@ const TEMPLATES: Record<GbCityView, Templates> = {
   besttime: [
     "The best time to visit {name} depends on what the visit is for, and {place} lies {setting}. {Signature}. For long daylight and the warmest afternoons that means high summer; for fewer crowds and a fair chance of dry weather the shoulder months either side of it usually serve better across {area}.",
     "{name} lies {setting}. {Second}. Month by month, the trade-off in {nation} is daylight against rainfall rather than heat against heat: midsummer brings sixteen hours of light this far north, and midwinter barely eight.",
-    "Read month by month, choosing a time to visit {name} is mostly about how much daylight and how much rain the plan can absorb. {Place} lies {setting}. {Signature}. The driest month on the long-run figures is {driest}, though in {nation} no month is reliably dry and a dry fortnight can fall anywhere in the year.",
+    // NO {driest} here either: BestTimeView computes `driestMonth` and `wettestMonth` from the
+    // same ERA5 array and renders them in its rain bands, so naming the station month put two
+    // answers on one page. See the note on the climate template above.
+    "Read month by month, choosing a time to visit {name} is mostly about how much daylight and how much rain the plan can absorb. {Place} lies {setting}. {Signature}. In {nation} no month is reliably dry and a dry fortnight can fall anywhere in the year, so the question is which weeks carry the longest daylight alongside a fair chance of it.",
   ],
   heat: [
     "A heatwave in {name} is felt differently from one further south, and {place} lies {setting}. {Signature}. Across {area} it is the humidity and the warm nights that make the spell hard rather than the afternoon figure itself, because very little housing here is built to shed heat.",

@@ -251,6 +251,40 @@ describe("English extra paragraph for UK places — the text", () => {
     expect(bad.slice(0, 10).join("\n")).toBe("");
   });
 
+  it("names no rain month on a view whose component already computes one from ERA5", () => {
+    // THE PAGE, NOT THE DATA, decides this. /climate/<place> states a wettest and a driest month
+    // TWICE from ERA5 — the rain FAQ in ClimateCityView and climateCityParagraph, both fed
+    // clim.monthlyPrecipNormal — and BestTimeView computes the same pair for its rain bands. Our
+    // {wettest}/{driest} come from STATION normals, which is the better source for Britain and
+    // the reason ERA5 was refused for the facts table. On those two pages it is nevertheless the
+    // minority voice, and a reader saw two different months.
+    //
+    // Measured before changing anything, rebuilding lib/climate.ts' formula over ERA5 1991-2020:
+    // of eight places the wettest month disagreed for five and the driest for five (Bedford
+    // ERA5=July vs station October; Birmingham ERA5=June vs December). ERA5 overstates summer
+    // convection over the UK — exactly the weakness the facts table refused it for. The stronger
+    // number still had to go, because contradicting the FAQ beside it is the worse defect.
+    //
+    // The six views where nothing else speaks about rain keep the station months, and so does
+    // gbCityFaq on the city page. If a future view starts rendering an ERA5 rain month, add it
+    // here; if one stops, it may take {wettest} back.
+    const ERA5_RAIN_VIEWS: GbCityView[] = ["climate", "besttime"];
+    const bad: string[] = [];
+    for (const view of ERA5_RAIN_VIEWS) {
+      GB_CITY_TEMPLATES[view].forEach((t, i) => {
+        for (const token of ["{wettest}", "{driest}"]) {
+          if (t.includes(token)) bad.push(`${view}[${i}] names ${token}, but its page computes one from ERA5`);
+        }
+      });
+    }
+    expect(bad.join("\n")).toBe("");
+    // And the other side of it: the station months must still be used SOMEWHERE, or this guard
+    // has quietly deleted a measured field instead of relocating it.
+    const elsewhere = GB_CITY_VIEWS.filter((v) => !ERA5_RAIN_VIEWS.includes(v))
+      .filter((v) => GB_CITY_TEMPLATES[v].some((t) => t.includes("{wettest}") || t.includes("{driest}")));
+    expect(elsewhere.length, "no view uses the station rain months any more").toBeGreaterThan(3);
+  });
+
   it("puts no indefinite article in front of a place placeholder", () => {
     // The same defect the US layer shipped ("how a {state} afternoon feels" → "a Arizona"). It
     // bites here too: England and Essex take "an", every other nation and most counties take
