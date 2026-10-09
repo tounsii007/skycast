@@ -45,6 +45,7 @@ import { maghrebCityCopy } from "@/lib/seo/maghreb-city-copy";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
 import { fiCityCopy } from "@/lib/seo/fi-city-copy";
 import { plCityCopy, plViewTitle } from "@/lib/seo/pl-city-copy";
+import { ruViewTitle } from "@/lib/seo/ru-city-copy";
 import { jaCityCopy } from "@/lib/seo/ja-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { brCityCopy } from "@/lib/seo/br-city-copy";
@@ -125,6 +126,12 @@ export async function climateCityMetadata(slug: string, lang: PageLang): Promise
     // „Klimat miasta {c}" — podwójny błąd, bo twierdził jeszcze, że miejsce jest miastem.
     // Patrz lib/seo/pl-city-copy (plViewTitle).
     ?? plViewTitle("climate", cityLoc, lang, r.city)
+    // И по-русски, потому что форма запроса — РОДИТЕЛЬНЫЙ падеж: автодополнение даёт
+    // «климат москвы», «климат санкт-петербурга», «климат новосибирска», «климат
+    // екатеринбурга», «климат челябинска», «климат омска», а общий заголовок ставил город в
+    // именительный. Добавка, которую несут семь городов из десяти, — «по месяцам».
+    // См. lib/seo/ru-city-copy (ruViewTitle).
+    ?? ruViewTitle("climate", cityLoc, lang, r.city)
     ?? p("climate.city.metaTitle", { city: cityLoc });
   // Wie bei den uebrigen Ansichten: deutscher Ortsabsatz als Lead, sonst unveraendert.
   const description = composeMetaDesc(alpineCityCopy("climate", lang, r.city) ?? deVerticalLead("climate", lang, r.city) ?? itCityCopy("climate", lang, r.city) ?? esCityCopy("climate", lang, r.city), p("climate.city.metaDesc", { city: cityLoc, country }));

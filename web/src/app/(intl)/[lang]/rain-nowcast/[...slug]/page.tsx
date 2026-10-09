@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { deViewTitle } from "@/lib/seo/de-city-copy";
 import { svViewTitle } from "@/lib/seo/sv-city-copy";
+import { ruViewTitle } from "@/lib/seo/ru-city-copy";
 import { alpineViewTitle } from "@/lib/seo/alpine-city-copy";
 import { nlViewTitle } from "@/lib/seo/nl-city-copy";
 import { fiViewDesc, fiViewTitle } from "@/lib/seo/fi-city-copy";
@@ -89,8 +90,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // och i autocomplete står ortnamnet direkt efter det („regnradar stockholm", „regnradar
   // södertälje", „regnradar solna"). Se lib/seo/sv-city-copy (svViewTitle).
   const svTitle = hasRadar ? svViewTitle("rain", cityTitle, lang, city) : undefined;
+  // И по-русски — худший случай всего корпуса. Общий заголовок без радара говорит
+  // «Наукастинг дождя в городе {c}», а слово «наукастинг» в Google Trends по России стоит на
+  // НУЛЕ, тогда как «карта осадков» — на 28,2. Но покрытие радаром у городов разное (у
+  // Санкт-Петербурга он есть, у Москвы, Казани и Сочи нет), поэтому заголовков два: с радаром
+  // «Карта осадков в {предл.} — радар на 2 часа», а без него — ни карты, ни радара, потому что
+  // на странице тогда нет ни того, ни другого. См. lib/seo/ru-city-copy (ruViewTitle).
+  const ruTitle = ruViewTitle(hasRadar ? "nowcast" : "nowcastNoRadar", cityTitle, lang, city);
   const title = frViewTitle("nowcast", cityTitle, lang, city)
-    ?? alpineTitle ?? deTitle ?? nlTitle ?? plTitle ?? fiTitle ?? esTitle ?? svTitle ?? nowcastTitle(lang, "metaTitle", hasRadar, { city: cityTitle });
+    ?? alpineTitle ?? deTitle ?? nlTitle ?? plTitle ?? fiTitle ?? esTitle ?? svTitle ?? ruTitle ?? nowcastTitle(lang, "metaTitle", hasRadar, { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.
   // Die finnische BESCHREIBUNG traegt denselben gemessenen Fehler wie der Titel: die
