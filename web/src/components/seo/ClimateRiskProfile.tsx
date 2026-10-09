@@ -40,6 +40,7 @@ import { fiCityCopy } from "@/lib/seo/fi-city-copy";
 import { listJoin, paren, labelSep } from "@/lib/i18n-punctuation";
 import { forecastConfidenceCopy } from "@/lib/weather/forecast-confidence-copy";
 import { elCityCopy } from "@/lib/seo/el-city-copy";
+import { ruCityCopy } from "@/lib/seo/ru-city-copy";
 import { itCityCopy } from "@/lib/seo/it-city-copy";
 
 // DAS DEZIMALTRENNZEICHEN GEHOERT DER SPRACHE. Beide Helfer schrieben bis v1.36.60 immer
@@ -105,6 +106,12 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
   // ως τις 07.10.2026 — ούτε τη γερμανική, ούτε τη γαλλική, ούτε την πορτογαλική. undefined σε
   // κάθε άλλη γλώσσα και κάθε άλλη χώρα. Δες lib/seo/el-city-copy.
   const elContext = elCityCopy("climaterisk", lang, city);
+  // Und der russische Absatz fuer russische Orte auf der russischen Fassung. Derselbe
+  // Grund wie bei den Schwesterschichten und ein eigener dazu: der sonnengeometrische
+  // Absatz kommt aus dem BREITENGRAD allein, und 767 von 813 russischen Seiten druckten
+  // ihren Ortsnamen ueberdies LATEINISCH. Tor: Sprache `ru` UND Land RU. Siehe
+  // lib/seo/ru-city-copy; ueberall sonst undefined, und der Aufrufer verwirft das.
+  const ruContext = ruCityCopy("climaterisk", lang, city);
   const t = crt(lang);
   // One prefix rule for the file. The local copy of it (`lang !== "en" && lang !== "en-US"`) was a
   // second spelling of withLangPrefix's, and two spellings of one rule is how a canonical and the
@@ -343,7 +350,7 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
           l'08.10.2026 — il paragrafo spagnolo non compare quindi su nessuna pagina che abbia
           davvero le proiezioni. Annotato e non corretto, perche l'incarico in corso e
           l'italiano; per l'italiano le due righe sono identiche di proposito. */}
-      <ViewProse paragraphs={[capContext, naContext, auContext, elContext, nlCityCopy("climaterisk", lang, city), fiCityCopy("climaterisk", lang, city), itCityCopy("climaterisk", lang, city)]} />
+      <ViewProse paragraphs={[capContext, naContext, auContext, elContext, ruContext, nlCityCopy("climaterisk", lang, city), fiCityCopy("climaterisk", lang, city), itCityCopy("climaterisk", lang, city)]} />
       <AdInArticle />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />

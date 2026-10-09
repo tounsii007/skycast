@@ -490,7 +490,10 @@ describe("es-city-copy: die Vorlagen", () => {
     expect(airView).toContain('import { esCityCopy } from "@/lib/seo/es-city-copy";');
     // Hier KEINE ??-Kette, sondern ViewProse mit einer Liste — das Bauteil verwirft undefined
     // selbst, und damit kann die Kette gar nicht falsch geklammert werden.
-    expect(airView).toContain('<ViewProse paragraphs={[esCityCopy("airhistory", lang, city), elContext]} />');
+    // 09.10.2026: die russische Schicht (lib/seo/ru-city-copy) haengt sich hinter `elContext` in
+    // dieselbe Liste. Die woertliche Zusage wird deshalb nachgezogen und nicht gelockert — sie ist
+    // das einzige, was ein Auslassen der spanischen Schicht in dieser Datei ueberhaupt bemerkt.
+    expect(airView).toContain('<ViewProse paragraphs={[esCityCopy("airhistory", lang, city), elContext, ruContext]} />');
 
     const airPage = lies("..", "..", "app", "(intl)", "[lang]", "air-quality-history", "[...slug]", "page.tsx");
     expect(airPage).toContain('import { esCityCopy } from "@/lib/seo/es-city-copy";');
