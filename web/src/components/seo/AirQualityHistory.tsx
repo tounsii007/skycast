@@ -37,6 +37,7 @@ import { numRange, labelSep } from "@/lib/i18n-punctuation";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { elCityCopy } from "@/lib/seo/el-city-copy";
 import { trCityCopy } from "@/lib/seo/tr-city-copy";
+import { ruCityCopy } from "@/lib/seo/ru-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { ViewProse } from "@/components/seo/ViewProse";
 
@@ -67,9 +68,15 @@ export async function AirQualityHistory({ city, lang }: { city: City; lang: Page
   // ως τις 07.10.2026 — ούτε τη γερμανική, ούτε τη γαλλική, ούτε την πορτογαλική. undefined σε
   // κάθε άλλη γλώσσα και κάθε άλλη χώρα. Δες lib/seo/el-city-copy.
   const elContext = elCityCopy("airhistory", lang, city);
+  // Und der russische Absatz fuer russische Orte auf der russischen Fassung. Derselbe
+  // Grund wie bei den Schwesterschichten und ein eigener dazu: der sonnengeometrische
+  // Absatz kommt aus dem BREITENGRAD allein, und 767 von 813 russischen Seiten druckten
+  // ihren Ortsnamen ueberdies LATEINISCH. Tor: Sprache `ru` UND Land RU. Siehe
+  // lib/seo/ru-city-copy; ueberall sonst undefined, und ViewProse verwirft das.
+  const ruContext = ruCityCopy("airhistory", lang, city);
   // Ve Turk yerlerinin Turkce sayfasi. Bu gorunumler bugune kadar enlemden turetilmis
   // ORTAK bir paragrafi tasiyordu — iki sayisi degismis ayni cumle. undefined her baska
-  // dil ve ulkede, ViewProse onu atar. Bkz. lib/seo/tr-city-copy.
+  // dil ve ulkede atlanir. Bkz. lib/seo/tr-city-copy.
   const trContext = trCityCopy("airhistory", lang, city);
   const bcp = BCP47[lang];
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
@@ -447,7 +454,7 @@ export async function AirQualityHistory({ city, lang }: { city: City; lang: Page
         </div>
       </section>
 
-      <ViewProse paragraphs={[esCityCopy("airhistory", lang, city), elContext, trContext]} />
+      <ViewProse paragraphs={[esCityCopy("airhistory", lang, city), elContext, ruContext, trContext]} />
       <FaqList faqs={[
         { q: aht(lang, "faqQ1", { city: cityName }), a: trendSentence ?? summary },
         { q: aht(lang, "faqQ2", { city: cityName }), a: `${worst} — ${aht(lang, "lPm25")} ${fmtNum(round1(h.monthly[(h.worstMonth ?? 1) - 1].pm25 ?? pm25), bcp)} µg/m³.` },

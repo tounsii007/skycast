@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { frViewTitle } from "@/lib/seo/fr-city-copy";
+import { fiViewTitle } from "@/lib/seo/fi-city-copy";
 import { notFound } from "next/navigation";
 import { countryName } from "@/lib/seo/place-format";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
@@ -54,6 +55,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = riverCity
     ? ps(lang, "flood.metaTitleRiver", { river: localizedRiverName(riverCity.slug ?? "", lang) })
     : (frViewTitle("flood", cityLabelWithRegion(cityLoc, city, lang), lang, city)
+      // Und auf Finnisch, wo die Flut SAISONAL gebunden ist: gemessen tragen `tulva` und
+      // `vedenkorkeus` je 22 von 30 Listen, und die finnische Frage ist die kevaettulva — die
+      // Schneeschmelze, nicht der Starkregen. Siehe lib/seo/fi-city-copy.
+      ?? fiViewTitle("flood", cityLabelWithRegion(cityLoc, city, lang), lang, city)
       ?? ps(lang, "flood.metaTitle", { city: cityLabelWithRegion(cityLoc, city, lang) }));
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.

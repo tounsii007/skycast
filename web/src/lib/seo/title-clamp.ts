@@ -33,25 +33,69 @@ export const TITLE_BUDGET = 62;
 /** What a per-page title (the template's "%s") may occupy. */
 export const TITLE_BODY_BUDGET = TITLE_BUDGET - TITLE_SUFFIX_WIDTH;
 
+/** A code point whose glyph occupies two Latin cells on its own — independent of neighbours. */
+function alwaysWide(c: number): boolean {
+  return (
+    (c >= 0x1100 && c <= 0x115f) || // Hangul Jamo
+    (c >= 0x2e80 && c <= 0xa4cf) || // CJK radicals … Yi
+    (c >= 0xac00 && c <= 0xd7a3) || // Hangul syllables
+    (c >= 0xf900 && c <= 0xfaff) || // CJK compatibility ideographs
+    (c >= 0xfe30 && c <= 0xfe6f) || // CJK compatibility forms
+    (c >= 0xff00 && c <= 0xff60) || // full-width forms
+    (c >= 0xffe0 && c <= 0xffe6) ||
+    (c >= 0x20000 && c <= 0x3fffd) // CJK extension planes
+  );
+}
+
+/** U+2014 EM DASH — the character the ja/zh templates double into the 2連ダーシ 「——」. */
+const EM_DASH = 0x2014;
+
 /**
  * Rendered width in "Latin character" units. CJK ideographs, kana, Hangul and full-width
  * punctuation are about twice as wide as a Latin letter, so counting `.length` would let a
  * Japanese title run to double the pixels of an English one before this clamp noticed.
+ *
+ * ── U+2014 IS THE ONE CHARACTER THAT CANNOT BE JUDGED ON ITS OWN (09.10.2026) ───────────────
+ *
+ * The em dash sits at 0x2014, below every range above, so it counted as ONE unit everywhere. In
+ * a Latin title that is right — " — " is the spaced separator the English, German and Spanish
+ * templates use, and it renders at one cell. In a CJK run it is not: Unicode East_Asian_Width
+ * gives U+2014 the value **Ambiguous**, which means "narrow in a Latin context, wide in an East
+ * Asian one", and a Japanese font sets it as a full-width 全角ダッシュ. The templates lean on
+ * exactly that — `seo/locales/ja.ts` writes 「——」 without surrounding spaces because the pair
+ * is meant to fill two full-width cells, and SEPARATORS above already knows it as a ja/zh form.
+ *
+ * Measured over the shipped tables: ALL 851 entries of JA_STAEDTE produce a title carrying
+ * 「——」, so every Japanese city title was two units narrower in the model than on the page —
+ * 新ひだか町（北海道）… measured 49 of 49 and rendered like 51.
+ *
+ * THE OBVIOUS CORRECTION IS THE WRONG ONE. Counting U+2014 as wide everywhere would re-measure
+ * every Latin title that uses " — " as its separator — thousands of them, across 34 locales —
+ * and re-clamp titles that render perfectly well today. So the width follows the SCRIPT CONTEXT,
+ * and the rule is anchored locally rather than on the whole string: a run of em dashes is
+ * full-width when the character on either side of the RUN is itself always-wide. That makes
+ * 「の天気——今日」 four units for the pair and leaves " — " at one, and it is stable under the
+ * slicing `clampTitle` does, because the cut points are the separators themselves.
+ *
+ * The run, not the single dash, is the unit for a reason the tables show: Vietnamese prose in
+ * `beach-desc-overrides` and `surfspot-wind-locales` writes 「mịn——loại」 — a doubled em dash in a
+ * purely Latin string. Neither side of that run is wide, so it stays at one unit each; a rule
+ * that read "part of a 「——」 pair" alone would have widened Vietnamese descriptions too.
  */
 export function titleWidth(s: string): number {
+  const cps = Array.from(s, (ch) => ch.codePointAt(0)!);
   let w = 0;
-  for (const ch of s) {
-    const c = ch.codePointAt(0)!;
-    const wide =
-      (c >= 0x1100 && c <= 0x115f) || // Hangul Jamo
-      (c >= 0x2e80 && c <= 0xa4cf) || // CJK radicals … Yi
-      (c >= 0xac00 && c <= 0xd7a3) || // Hangul syllables
-      (c >= 0xf900 && c <= 0xfaff) || // CJK compatibility ideographs
-      (c >= 0xfe30 && c <= 0xfe6f) || // CJK compatibility forms
-      (c >= 0xff00 && c <= 0xff60) || // full-width forms
-      (c >= 0xffe0 && c <= 0xffe6) ||
-      (c >= 0x20000 && c <= 0x3fffd); // CJK extension planes
-    w += wide ? 2 : 1;
+  for (let i = 0; i < cps.length; i++) {
+    if (alwaysWide(cps[i]!)) { w += 2; continue; }
+    if (cps[i] !== EM_DASH) { w += 1; continue; }
+    // Walk the whole run of em dashes, then judge it by the characters flanking the run.
+    let end = i;
+    while (end + 1 < cps.length && cps[end + 1] === EM_DASH) end++;
+    const links = i > 0 ? cps[i - 1]! : undefined;
+    const rechts = end + 1 < cps.length ? cps[end + 1]! : undefined;
+    const imCjkSatz = (links !== undefined && alwaysWide(links)) || (rechts !== undefined && alwaysWide(rechts));
+    w += (end - i + 1) * (imCjkSatz ? 2 : 1);
+    i = end;
   }
   return w;
 }
@@ -219,8 +263,29 @@ export function clampTitle(title: string, max = TITLE_BODY_BUDGET, keepArg?: str
   // it fires only when the head equals `keep`, so every title that clamps well today is untouched.
   const sep = s.slice(cut, cut + sepLen);
   const tail = s.slice(cut + sepLen);
+  // ── DIE BREITE IST NICHT ADDITIV, ALSO WIRD DER GANZE STRING GEMESSEN (09.10.2026) ────────
+  //
+  // Hier stand `titleWidth(head) + titleWidth(sep)`, und unten `max - titleWidth(head) -
+  // titleWidth(sep)` als `room`. Das setzt voraus, dass die Breite eines Strings die Summe der
+  // Breiten seiner Teile ist — und seit `titleWidth` den Gedankenstrich nach dem SCHRIFTKONTEXT
+  // rechnet, ist sie das nicht: 「——」 fuer sich allein hat keinen vollbreiten Nachbarn und misst
+  // 2, im Satz 「…大気質——AQI」 misst dieselbe Folge 4.
+  //
+  // Die Summe lag damit um 2 zu niedrig, `room` um 2 zu hoch, und der Zweig mit dem Kommentar
+  // „(unreachable in practice)" wurde erreichbar: er gab den Titel UNGEKUERZT zurueck. Gemessen
+  // 09.10.2026 ueber die ausgelieferten Tabellen mit langen Ortsnamen: 14 (Schluessel, Sprache,
+  // Ort)-Tripel in ja und zh kamen so mit 50 oder 51 Einheiten heraus, obwohl ein Schnitt am
+  // 「——」 einen Kopf von 31 Einheiten gelassen haette —
+  //
+  //   ja aqi.metaTitle   「Bosconia (Cundinamarca)の大気質——AQI・PM2.5・花粉」   51
+  //   zh uv.metaTitle    「Santo Domingo Oeste紫外线指数——防晒安全与7天预报」     50
+  //
+  // Ab hier wird gemessen, was wirklich zurueckgegeben werden KANN: der zusammengesetzte String,
+  // nicht die Summe seiner Teile. Das ist nicht nur fuer den Gedankenstrich richtiger — jedes
+  // Zeichen mit East_Asian_Width „Ambiguous" waere derselbe Fall.
+  //
   // Head alone is already at or over budget: the tail can only make it worse.
-  if (titleWidth(head) + titleWidth(sep) >= max) {
+  if (titleWidth(`${head}${sep}`) >= max) {
     // …but "at or over" hides two different states, and only one of them was handled. When the head
     // is OVER the budget rather than merely close to it, returning it unchanged means the clamp
     // reports success on a title that still overruns the SERP row — which is exactly what the
@@ -243,9 +308,14 @@ export function clampTitle(title: string, max = TITLE_BODY_BUDGET, keepArg?: str
     return keepOrTrim(head, s, max, keep);
   }
 
-  // Keep the longest list-prefix of the tail that still fits.
-  const room = max - titleWidth(head) - titleWidth(sep);
-  if (titleWidth(tail) <= room) return s; // (unreachable in practice; kept for total correctness)
+  // Keep the longest list-prefix of the tail that still fits. Gemessen wird der FERTIGE String,
+  // nicht ein Restbudget aus einer Differenz — siehe den Block oben.
+  const passt = (kandidat: string) => titleWidth(`${head}${sep}${kandidat}`) <= max;
+  // Der ganze Schwanz passt: dann passt der ganze Titel, was Zeile 195 schon ausgeschlossen hat.
+  // Die Zusicherung bleibt stehen, damit die Funktion fuer sich vollstaendig ist — aber jetzt
+  // gegen DENSELBEN Maßstab wie der Rest, sodass sie nicht mehr aus einem Rundungsfehler heraus
+  // erreichbar wird.
+  if (passt(tail)) return s;
   let best = "";
   for (const brk of TAIL_BREAKS) {
     let idx = tail.indexOf(brk);
@@ -275,7 +345,7 @@ export function clampTitle(title: string, max = TITLE_BODY_BUDGET, keepArg?: str
         idx = tail.indexOf(brk, idx + 1);
         continue;
       }
-      if (titleWidth(candidate) <= room && candidate.length > best.length) best = candidate;
+      if (passt(candidate) && candidate.length > best.length) best = candidate;
       idx = tail.indexOf(brk, idx + 1);
     }
   }

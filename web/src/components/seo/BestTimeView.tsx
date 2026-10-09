@@ -1,3 +1,4 @@
+import { svCityCopy } from "@/lib/seo/sv-city-copy";
 import { ViewTitle } from "@/components/shell/ViewTitle";
 import type { Metadata } from "next";
 import { Suspense } from "react";
@@ -38,6 +39,7 @@ import { alpineCityCopy } from "@/lib/seo/alpine-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { maghrebCityCopy } from "@/lib/seo/maghreb-city-copy";
 import { nlCityCopy, nlViewTitle } from "@/lib/seo/nl-city-copy";
+import { fiCityCopy, fiViewTitle } from "@/lib/seo/fi-city-copy";
 import { jaCityCopy } from "@/lib/seo/ja-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { brCityCopy } from "@/lib/seo/br-city-copy";
@@ -46,6 +48,7 @@ import { itCityCopy } from "@/lib/seo/it-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { elCityCopy } from "@/lib/seo/el-city-copy";
 import { trCityCopy } from "@/lib/seo/tr-city-copy";
+import { ruCityCopy } from "@/lib/seo/ru-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
 import { gbCityCopy } from "@/lib/seo/gb-city-copy";
 import { capitalCityCopy, capitalViewTitle } from "@/lib/seo/capital-city-copy";
@@ -199,6 +202,11 @@ export async function bestTimeMetadata(segments: string[], lang: string): Promis
   const title = auViewTitle("besttime", p.name, lang, { name: p.name, countryCode: p.countryCode, slug: p.slug })
     ?? capitalViewTitle("besttime", p.name, lang, { name: p.name, countryCode: p.countryCode, slug: p.slug })
     ?? nlViewTitle("besttime", p.name, lang, { name: p.name, countryCode: p.countryCode, slug: p.slug })
+    // Und auf Finnisch, aus demselben Grund wie im Niederlaendischen: „ilmasto <kaupunki>" ist
+    // in Finnland ueberwiegend POLITIK — von 30 gemessenen Listen trugen die Fortsetzungen
+    // „ilmasto-ohjelma" und „ilmasto ja ympaeristoepolitiikka". Was traegt, ist der MONAT
+    // (`kuukauden sää`, 26 von 30). Siehe lib/seo/fi-city-copy.
+    ?? fiViewTitle("besttime", p.name, lang, { name: p.name, countryCode: p.countryCode, slug: p.slug })
     ?? t("metaTitle", { name: p.name });
   // Lead with the same evergreen, per-place paragraph the body opens with (localizeName ran
   // above, so p.name is already the localized name the body uses).
@@ -371,6 +379,11 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
   // van deze pagina (lib/seo/nl-city-copy). Overal elders undefined, en de aanroeper laat
   // haar dan weg — in het slechtste geval ontbreekt er dus een alinea.
   const nlContext = nlCityCopy("besttime", lang, { name: p.name, countryCode: p.countryCode, slug: p.slug });
+  // Finnischer Absatz, nur fuer finnische Orte auf der finnischen Fassung dieser Seite
+  // (lib/seo/fi-city-copy). Die gemeinsame finnische Reihe sagt „16 päivän ennuste" — ein
+  // Horizontwort, das in NULL von 199 gemessenen Autovervollstaendigungslisten vorkommt;
+  // gesucht werden 10 vrk und 15 vrk. undefined ueberall sonst, und ViewProse verwirft das.
+  const fiContext = fiCityCopy("besttime", lang, { name: p.name, countryCode: p.countryCode, slug: p.slug });
   // El párrafo español para municipios españoles — misma puerta, lengua `es` y país ES.
   const esContext = esCityCopy("besttime", lang, { name: p.name, countryCode: p.countryCode, slug: p.slug });
   // Japanischer Absatz, nur fuer japanische Orte auf der japanischen Fassung
@@ -382,9 +395,21 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
   // αντικειμένου. Ο νομός, ο τύπος κλίματος και η λέξη της όψης μπαίνουν από εδώ.
   // undefined σε κάθε άλλη γλώσσα και κάθε άλλη χώρα. Δες lib/seo/el-city-copy.
   const elContext = elCityCopy("besttime", lang, { name: p.name, countryCode: p.countryCode, slug: p.slug });
+  // Und der russische Absatz fuer russische Orte auf der russischen Fassung. Derselbe
+  // Grund wie bei den Schwesterschichten und ein eigener dazu: der sonnengeometrische
+  // Absatz kommt aus dem BREITENGRAD allein, und 767 von 813 russischen Seiten druckten
+  // ihren Ortsnamen ueberdies LATEINISCH. Tor: Sprache `ru` UND Land RU. Siehe
+  // lib/seo/ru-city-copy; ueberall sonst undefined, und ViewProse verwirft das.
+  const ruContext = ruCityCopy("besttime", lang, { name: p.name, countryCode: p.countryCode, slug: p.slug });
+  // Och den svenska paragrafen (lib/seo/sv-city-copy). NEGATIVBEFUND som står i mallen: 
+  // „bästa tiden att besöka " ger uteslutande utländska mål — japan, island, lofoten,
+  // vietnam, london — och inte en enda svensk ort. Vyn indexerar i Sverige men har ingen mätt
+  // ortsefterfrågan, så den svenska paragrafen jagar inget sökord utan beskriver vad
+  // månadstabellen faktiskt ger. undefined överallt annars.
+  const svContext = svCityCopy("besttime", lang, { name: p.name, countryCode: p.countryCode, slug: p.slug });
   // Ve Turk yerlerinin Turkce sayfasi. Bu gorunumler bugune kadar enlemden turetilmis
   // ORTAK bir paragrafi tasiyordu — iki sayisi degismis ayni cumle. undefined her baska
-  // dil ve ulkede, ViewProse onu atar. Bkz. lib/seo/tr-city-copy.
+  // dil ve ulkede atlanir. Bkz. lib/seo/tr-city-copy.
   const trContext = trCityCopy("besttime", lang, { name: p.name, countryCode: p.countryCode, slug: p.slug });
   const prefix = lang === "en" ? "" : `/${lang}`;
   // "Urlaubsvergleiche" — hybrid holiday-comparison strip (flags per place). SSR seeded 20 for
@@ -511,7 +536,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
         {/* The place's own evergreen paragraph (sun geometry, latitude, day length). It needs no
             climate brief at all and was being thrown away with it — the degraded page is where a
             paragraph of real, place-specific text is worth MOST, not least. */}
-        <ViewProse paragraphs={[sunContext, deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, itContext, esContext, jaContext, elContext, trContext]} />
+        <ViewProse paragraphs={[sunContext, deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, fiContext, itContext, esContext, jaContext, elContext, ruContext, svContext, trContext]} />
         <div className="flex flex-wrap gap-2">
           {climateHref && secondaryIndexable && (
             <Link href={climateHref} className="chip">{t("unavailableLink")}</Link>
@@ -913,7 +938,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
         <HolidayCompareStrip pool={holidayPool} initial={holidayInitial} lang={lang} />
       )}
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[sunContext, deContext, alpineContext, usContext, gbContext, frContext, ptContext, capContext, auContext, nlContext, itContext, esContext, jaContext, elContext, trContext]} />
+      <ViewProse paragraphs={[sunContext, deContext, alpineContext, usContext, gbContext, frContext, ptContext, capContext, auContext, nlContext, fiContext, itContext, esContext, jaContext, elContext, svContext, trContext]} />
       <FaqList faqs={faqs} lang={lang} />
       {/* Single pre-footer ad (the mid-page unit above already covers this page); keeps ad
           density — and CLS/CWV headroom — sensible on an otherwise strong SEO page. */}

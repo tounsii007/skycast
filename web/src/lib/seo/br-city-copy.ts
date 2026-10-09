@@ -472,6 +472,12 @@ export function brViewTitle(
   if (!ehPaginaPtBr(lang, place.countryCode)) return undefined;
   const f = brCidadeFatos(place);
   if (!f) return undefined;
+  // SEM `keep`, e medido a 09.10.2026 em vez de suposto: o `clampTitle` só protege um `keep` que
+  // ENCONTRA, logo uma camada que ALTERE o nome ao interpolá-lo tem de lhe dar a forma inserida
+  // (a francesa com `frKeep`, a grega com `elKeep` — lá o acusativo troca a terminação). A
+  // `comPrep` põe só um PREFIXO, «${PREP} ${nome}», e o nome fica inteiro: 1.631 × 2 títulos
+  // medidos, ZERO sem a etiqueta. Quem aqui puser uma contracção que toque no nome, passa a
+  // precisar de um `keep`.
   const t = clampTitle(
     VISTA_TITULOS[view].replace("{emCity}", comPrep("em", label, f.art)).replace("{uf}", f.uf),
   );

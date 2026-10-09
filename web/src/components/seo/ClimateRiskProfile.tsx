@@ -36,10 +36,12 @@ import { HoverTip } from "@/components/ui/chart-tooltip";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
+import { fiCityCopy } from "@/lib/seo/fi-city-copy";
 import { listJoin, paren, labelSep } from "@/lib/i18n-punctuation";
 import { forecastConfidenceCopy } from "@/lib/weather/forecast-confidence-copy";
 import { elCityCopy } from "@/lib/seo/el-city-copy";
 import { trCityCopy } from "@/lib/seo/tr-city-copy";
+import { ruCityCopy } from "@/lib/seo/ru-city-copy";
 import { itCityCopy } from "@/lib/seo/it-city-copy";
 
 // DAS DEZIMALTRENNZEICHEN GEHOERT DER SPRACHE. Beide Helfer schrieben bis v1.36.60 immer
@@ -105,10 +107,12 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
   // ως τις 07.10.2026 — ούτε τη γερμανική, ούτε τη γαλλική, ούτε την πορτογαλική. undefined σε
   // κάθε άλλη γλώσσα και κάθε άλλη χώρα. Δες lib/seo/el-city-copy.
   const elContext = elCityCopy("climaterisk", lang, city);
-  // Ve Turk yerlerinin Turkce sayfasi. Bu gorunumler bugune kadar enlemden turetilmis
-  // ORTAK bir paragrafi tasiyordu — iki sayisi degismis ayni cumle. undefined her baska
-  // dil ve ulkede, ViewProse onu atar. Bkz. lib/seo/tr-city-copy.
-  const trContext = trCityCopy("climaterisk", lang, city);
+  // Und der russische Absatz fuer russische Orte auf der russischen Fassung. Derselbe
+  // Grund wie bei den Schwesterschichten und ein eigener dazu: der sonnengeometrische
+  // Absatz kommt aus dem BREITENGRAD allein, und 767 von 813 russischen Seiten druckten
+  // ihren Ortsnamen ueberdies LATEINISCH. Tor: Sprache `ru` UND Land RU. Siehe
+  // lib/seo/ru-city-copy; ueberall sonst undefined, und der Aufrufer verwirft das.
+  const ruContext = ruCityCopy("climaterisk", lang, city);
   const t = crt(lang);
   // One prefix rule for the file. The local copy of it (`lang !== "en" && lang !== "en-US"`) was a
   // second spelling of withLangPrefix's, and two spellings of one rule is how a canonical and the
@@ -236,6 +240,10 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
   // and ours carried nowhere. Undefined everywhere else, including the capitals layer's own
   // places, which now refuses Australia; ViewProse drops undefined.
   const auContext = auCityCopy("climaterisk", lang, city);
+  // Ve Turk yerlerinin Turkce sayfasi. Bu gorunumler bugune kadar enlemden turetilmis
+  // ORTAK bir paragrafi tasiyordu — iki sayisi degismis ayni cumle. undefined her baska
+  // dil ve ulkede atlanir. Bkz. lib/seo/tr-city-copy.
+  const trContext = trCityCopy("climaterisk", lang, city);
 
   return (
     <AdsAllowedProvider value={citySecondaryIndexableLang(city, lang)}>
@@ -347,7 +355,7 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
           l'08.10.2026 — il paragrafo spagnolo non compare quindi su nessuna pagina che abbia
           davvero le proiezioni. Annotato e non corretto, perche l'incarico in corso e
           l'italiano; per l'italiano le due righe sono identiche di proposito. */}
-      <ViewProse paragraphs={[capContext, naContext, auContext, elContext, trContext, nlCityCopy("climaterisk", lang, city), itCityCopy("climaterisk", lang, city)]} />
+      <ViewProse paragraphs={[capContext, naContext, auContext, elContext, ruContext, nlCityCopy("climaterisk", lang, city), fiCityCopy("climaterisk", lang, city), itCityCopy("climaterisk", lang, city), trContext]} />
       <AdInArticle />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
@@ -395,7 +403,7 @@ export function ClimateRiskFallback({ city, lang = "en" }: { city: City; /** No 
       <ViewHero view="climate-risk" title={fillCr(t.h1, { city: cityLoc, country })} summary={fillCr(t.fallbackLead, { city: cityLoc })} />
       {/* The data-less 200 is where a paragraph of real place-specific text is worth MOST, not
           least — the same lesson the best-time view's degraded branch taught. */}
-      <ViewProse paragraphs={[capitalCityCopy("climaterisk", lang, city), auCityCopy("climaterisk", lang, city), esCityCopy("climaterisk", lang, city), nlCityCopy("climaterisk", lang, city), itCityCopy("climaterisk", lang, city)]} />
+      <ViewProse paragraphs={[capitalCityCopy("climaterisk", lang, city), auCityCopy("climaterisk", lang, city), esCityCopy("climaterisk", lang, city), nlCityCopy("climaterisk", lang, city), fiCityCopy("climaterisk", lang, city), itCityCopy("climaterisk", lang, city), trCityCopy("climaterisk", lang, city)]} />
       <div className="flex flex-wrap gap-2">
         <Link href={cityHref} className="chip">{t.linkForecast}</Link>
         {climateHref && <Link href={climateHref} className="chip">{t.linkClimate}</Link>}

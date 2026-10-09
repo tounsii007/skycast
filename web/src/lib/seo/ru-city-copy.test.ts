@@ -1,0 +1,564 @@
+// WÄCHTER DER RUSSISCHEN ORTSSCHICHT.
+//
+// Er rendert JEDE der drei Varianten für JEDEN Ort und nicht nur die gezogene. Das ist nicht
+// Gründlichkeit, sondern die Lehre vom 09.10.2026: ein Vorlagenfehler versteckt sich hinter der
+// Verlosung — bei drei Varianten bleiben zwei Drittel der Orte blind, bis eine neue Ansicht neu
+// würfelt und die Mine auslöst, die seit Monaten liegt
+// ([[vorlagenfehler-versteckt-sich-hinter-der-verlosung]]).
+//
+// Und er prüft EIGENSCHAFTEN, keine Zahlen, wo das möglich ist: eine Ratsche auf „63 Einträge"
+// lässt eine spätere Charge durch, die Zeilen hinzufügt und eine davon beschädigt.
+import { describe, expect, it } from "vitest";
+import { readdirSync, readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { RU_CITY_FACTS, RU_SECONDARY_FLOOR, ruCityFacts } from "./ru-city-facts";
+import { RU_CITY_VIEWS, RU_CITY_VORLAGEN, RU_TITEL_STUFEN, ruCityCopy, ruCityTitle, ruVPrep, ruVorlage } from "./ru-city-copy";
+import { RUSSIAN_EXONYMS } from "@/lib/place-russian-exonyms";
+import { localizedCity } from "@/lib/place-i18n";
+import { TITLE_BODY_BUDGET, titleWidth } from "./title-clamp";
+
+const SLUGS = Object.keys(RU_CITY_FACTS);
+const KYRILLISCH = /[А-Яа-яЁё]/;
+
+/** Ein Ort, wie die Aufrufstellen ihn übergeben. `name` ist absichtlich die lateinische
+ *  Speicherschreibung aus der Tabelle: so übergibt die Route sie auch, und so fällt auf, wenn ein
+ *  Absatz sie statt des russischen Namens druckt. */
+function ort(slug: string) {
+  return { name: RU_CITY_FACTS[slug].latin, countryCode: "RU", slug };
+}
+
+/** Das Wort, das JEDE Variante dieser Ansicht tragen muss. Geschlossen, nicht mehrheitlich: ein
+ *  Ansichtstopf, der sein Leitwort nur in zwei von drei Varianten trägt, schickt ein Drittel der
+ *  Orte ohne das Wort ihrer Seite in die SERP — der gemessene Befund der maghrebinischen Charge. */
+const LEITWORT: Record<string, readonly string[]> = {
+  weather: ["погод"],
+  nowcast: ["осадков"],
+  pollen: ["пыльц"],
+  air: ["воздух"],
+  airhistory: ["воздух"],
+  uv: ["ультрафиолет", "уф-индекс"],
+  climate: ["климат"],
+  climaterisk: ["климат"],
+  history: ["архив", "назад", "ряд"],
+  longrange: ["месяц", "недел"],
+  besttime: ["поездк", "сезон", "месяц"],
+  heat: ["жара", "ощущаем", "нагрузка", "духота"],
+  fire: ["пожарн"],
+  mountain: ["высот", "изотерм", "снегов"],
+  solar: ["солнечн", "инсоляц", "панел", "выработк"],
+  wind: ["ветр", "ветер"],
+  farming: ["заморозк", "вегетац", "поле", "урожай"],
+  soaring: ["термик", "парени"],
+  confidence: ["модел", "прогноз"],
+  flood: ["уровень", "половодь", "подтоплени", "вод"],
+  river: ["вод"],
+  outdoor: ["улиц", "прогулк", "комфорт"],
+};
+
+describe("russische Ortsschicht: Tabelle und Formregeln", () => {
+  it("führt Orte und für jeden die drei Pflichtfelder", () => {
+    expect(SLUGS.length).toBeGreaterThan(0);
+    for (const slug of SLUGS) {
+      const f = RU_CITY_FACTS[slug];
+      expect(f.prep, slug).toBeTruthy();
+      expect(f.setting, slug).toBeTruthy();
+      expect(f.signature, slug).toBeTruthy();
+      expect(f.second, slug).toBeTruthy();
+      expect(f.climate, slug).toBeTruthy();
+    }
+  });
+
+  it("schreibt jedes Feld kyrillisch, ohne lateinische Buchstaben und ohne geschütztes Leerzeichen", () => {
+    for (const slug of SLUGS) {
+      for (const [k, v] of Object.entries(RU_CITY_FACTS[slug])) {
+        if (typeof v !== "string") continue;
+        if (k === "latin") continue; // dieses Feld IST die lateinische Speicherschreibung
+        expect(KYRILLISCH.test(v), `${slug}.${k} ist nicht kyrillisch: ${v}`).toBe(true);
+        expect(/[A-Za-z]/.test(v), `${slug}.${k} enthält Latein: ${v}`).toBe(false);
+        expect(/ /.test(v), `${slug}.${k} enthält NBSP`).toBe(false);
+        expect(/ {2}/.test(v), `${slug}.${k} enthält doppeltes Leerzeichen`).toBe(false);
+      }
+    }
+  });
+
+  it("hält die Formregeln: setting klein und ohne Punkt, signature und second als Sätze", () => {
+    for (const slug of SLUGS) {
+      const f = RU_CITY_FACTS[slug];
+      expect(f.setting[0], `${slug}.setting beginnt groß`).toBe(f.setting[0].toLowerCase());
+      for (const k of ["setting", "signature", "second"] as const) {
+        expect(/[.!?]$/.test(f[k]), `${slug}.${k} endet auf einen Satzpunkt`).toBe(false);
+      }
+      // signature und second sind vollständige Sätze. Sie beginnen groß — oft mit einem
+      // Eigennamen (Жигули, Енисей, Байкал), weshalb es hier KEINEN Kleinschreib-Slot gibt.
+      for (const k of ["signature", "second"] as const) {
+        expect(f[k][0], `${slug}.${k} beginnt klein`).toBe(f[k][0].toUpperCase());
+      }
+      // Zwei Sätze über denselben Aspekt wären zwei Ansichten mit derselben Aussage.
+      expect(f.signature, slug).not.toBe(f.second);
+    }
+  });
+
+  it("setzt den Präpositiv, nicht den Nominativ — und niemals die Ausweichform «в городе»", () => {
+    for (const slug of SLUGS) {
+      const f = RU_CITY_FACTS[slug];
+      // Der Präpositiv endet nie auf ein weiches Zeichen: «в Перми», nicht «в Пермь». Das ist die
+      // billigste Prüfung, die einen Nominativ im Präpositiv-Feld fängt.
+      expect(/ь$/.test(f.prep), `${slug}.prep sieht wie ein Nominativ aus: ${f.prep}`).toBe(false);
+      for (const k of ["setting", "signature", "second"] as const) {
+        // Der Defekt ist «в городе {Nominativ}», nicht das Wort „город" an sich: „выбросы
+        // остаются в городе" ist gewöhnliches Russisch. Geprüft wird die NAHT — «в городе»
+        // unmittelbar vor einem großgeschriebenen Wort ([[das-mass-ist-die-naht-nicht-der-text]]).
+        expect(f[k], `${slug}.${k} benutzt «в городе {Nominativ}»`).not.toMatch(/в городе [А-ЯЁ]/u);
+      }
+    }
+  });
+
+  it("nennt den Fluss nur, wo es einen gibt, und das Meer nie als Fluss", () => {
+    for (const slug of SLUGS) {
+      const f = RU_CITY_FACTS[slug];
+      if (f.river) expect(f.riverPrep, `${slug} hat river ohne riverPrep`).toBeTruthy();
+      if (f.sea) expect(f.seaPrep, `${slug} hat sea ohne seaPrep`).toBeTruthy();
+      // Ein Meer im Flussfeld wäre «уровень воды в Чёрном море» — der Grund, aus dem die beiden
+      // Felder getrennt sind.
+      if (f.river) expect(f.river, `${slug}.river ist ein Meer`).not.toMatch(/мор|залив/);
+    }
+  });
+});
+
+describe("russische Ortsschicht: jede Vorlage für jeden Ort", () => {
+  it("lässt keinen Platzhalter stehen und baut saubere Sätze", () => {
+    for (const slug of SLUGS) {
+      const f = RU_CITY_FACTS[slug];
+      for (const view of RU_CITY_VIEWS) {
+        for (let i = 0; i < 3; i++) {
+          const text = ruVorlage(view, i, f);
+          if (text === undefined) continue; // Vorlage braucht ein Feld, das dieser Ort nicht hat
+          const wo = `${slug}/${view}/${i}`;
+          expect(text, `${wo}: Platzhalter geblieben`).not.toMatch(/\{[A-Za-zА-Яа-я]+\}/);
+          // PM2.5 und PM10 sind die Bezeichnungen, unter denen der Markt sucht («качество
+          // воздуха PM2.5»), und sie werden auch im Russischen lateinisch geschrieben. Sie sind
+          // die EINZIGE Ausnahme, und sie steht hier namentlich, damit kein weiteres Wort
+          // unbemerkt durchrutscht.
+          const ohneFachkuerzel = text.replace(/PM2\.5|PM10|AQI/g, "");
+          expect(/[A-Za-z]/.test(ohneFachkuerzel), `${wo}: Latein im Text`).toBe(false);
+          expect(/ /.test(text), `${wo}: NBSP`).toBe(false);
+          expect(/ {2}/.test(text), `${wo}: doppeltes Leerzeichen`).toBe(false);
+          expect(text, `${wo}: Leerzeichen vor Satzzeichen`).not.toMatch(/ [,.;:]/);
+          expect(text, `${wo}: zwei Satzpunkte hintereinander`).not.toMatch(/\.\./);
+          expect(text.endsWith("."), `${wo}: endet nicht auf einen Punkt`).toBe(true);
+          // Jeder Satz nach einem Punkt beginnt groß.
+          for (const satz of text.split(/\.\s+/).slice(1)) {
+            if (!satz) continue;
+            expect(satz[0], `${wo}: Satz beginnt klein — „${satz.slice(0, 40)}"`).toBe(satz[0].toUpperCase());
+          }
+        }
+      }
+    }
+  });
+
+  it("trägt in JEDER Variante den Präpositiv des Ortes — das ist das Keyword", () => {
+    for (const slug of SLUGS) {
+      const f = RU_CITY_FACTS[slug];
+      for (const view of RU_CITY_VIEWS) {
+        for (let i = 0; i < 3; i++) {
+          const text = ruVorlage(view, i, f);
+          if (text === undefined) continue;
+          // Praepositiv, Nominativ oder Genitiv — die Klimavorlage benutzt «климат {G}», und
+          // der Genitiv ist dort die gemessene Suchform («климат москвы», «климат омска»).
+          const hat = text.includes(f.prep) || text.includes(f.nom) || text.includes(f.acc) || (!!f.gen && text.includes(f.gen));
+          expect(hat, `${slug}/${view}/${i}: keine Form des Ortsnamens im Text`).toBe(true);
+        }
+      }
+    }
+  });
+
+  it("trägt das Leitwort der Ansicht GESCHLOSSEN, nicht mehrheitlich", () => {
+    for (const view of RU_CITY_VIEWS) {
+      const woerter = LEITWORT[view];
+      expect(woerter, `kein Leitwort für ${view} hinterlegt`).toBeTruthy();
+      for (let i = 0; i < 3; i++) {
+        const v = RU_CITY_VORLAGEN[view][i].toLowerCase();
+        expect(woerter.some((w) => v.includes(w)), `${view}/${i} trägt keines von ${woerter.join(", ")}`).toBe(true);
+      }
+    }
+  });
+
+  it("setzt {Sig} und {Sec} NUR am Satzanfang", () => {
+    // Gefunden am 09.10.2026 beim LESEN des Abzugs, nicht von einem Wächter: 33 Vorlagen trugen
+    // „…, и {Sig}" und eine „… — {Sig}". Weil signature und second vollständige, großgeschriebene
+    // Sätze sind, rendert das zu «…, и Зима здесь долгая и снежная…» — ein Satz mitten im Satz.
+    // Die Regel ist jetzt prüfbar: vor dem Slot steht ein Punkt und ein Leerzeichen, oder der
+    // Slot steht am Anfang.
+    for (const view of RU_CITY_VIEWS) {
+      for (let i = 0; i < 3; i++) {
+        const v = RU_CITY_VORLAGEN[view][i];
+        for (const slot of ["{Sig}", "{Sec}"]) {
+          let at = v.indexOf(slot);
+          while (at !== -1) {
+            const davor = v.slice(0, at);
+            expect(at === 0 || davor.endsWith(". "), `${view}/${i}: ${slot} steht mitten im Satz — „…${davor.slice(-30)}"`).toBe(true);
+            at = v.indexOf(slot, at + 1);
+          }
+        }
+      }
+    }
+  });
+
+  it("stellt hinter jede Präposition den Kasus, den sie verlangt", () => {
+    // Die zweite Klasse aus demselben Abzug: «через Москве», «ехать в Москва», «вокруг Москве»,
+    // «над Москве», «для Москве», «у Москве». Russisch verzeiht das nicht, und kein
+    // Platzhalter-Test fängt es — der Fehler sitzt in der NAHT zwischen Präposition und Slot
+    // ([[das-mass-ist-die-naht-nicht-der-text]]).
+    //
+    // UND DIE ERSTE FASSUNG DIESES WÄCHTERS WAR GRÜN, obwohl «вокруг {P}» dreimal im Bestand
+    // stand: sie benutzte `\b` vor dem russischen Wort, und `\b` ist in JavaScript über
+    // [A-Za-z0-9_] definiert — zwischen einem Leerzeichen und einem kyrillischen Buchstaben gibt
+    // es damit keine Wortgrenze ([[waechter-wortgrenze-ist-ascii]]). Statt einer Grenze wird
+    // deshalb das Wort VOR dem Slot ausgelesen und gegen eine Liste gehalten; das prüft die Naht
+    // direkt und kann nicht an der Zeichenklasse scheitern.
+    // Welche Kasus eine Präposition zulässt. «в» und «на» regieren ZWEI: den Präpositiv für den
+    // Ort («в Москве») und den Akkusativ für die Richtung («ехать в Москву»). Beide sind hier
+    // richtig, und eine Liste mit nur einem Kasus hätte die Reisevorlage fälschlich gemeldet.
+    const KASUS: Record<string, string> = {
+      "в": "P|acc", "во": "P|acc", "на": "P|acc", "при": "P", "о": "P", "об": "P",
+      // Genitiv.
+      "вокруг": "G", "около": "G", "у": "G", "из": "G", "от": "G", "до": "G", "для": "G",
+      "близ": "G", "мимо": "G", "районе": "G", "центре": "G",
+      // Akkusativ (Richtung).
+      "через": "acc", "сквозь": "acc", "про": "acc",
+      // Instrumental — den führt diese Schicht NICHT, also darf keine Vorlage ihn verlangen.
+      "над": "ins", "под": "ins", "с": "ins", "со": "ins", "перед": "ins", "между": "ins", "за": "ins",
+    };
+    const befunde: string[] = [];
+    for (const view of RU_CITY_VIEWS) {
+      for (let i = 0; i < 3; i++) {
+        const v = RU_CITY_VORLAGEN[view][i];
+        // Auch die GEWÄSSERSLOTS werden geprüft, und zwar mit derselben Tabelle: der Fluss
+        // dekliniert wie der Ort, und der Entwurf hatte „Уровень Москва-река" und „в бассейне
+        // Москва-река" stehen. {riv} zählt als Nominativ, {rivP} als Präpositiv, {rivG} als
+        // Genitiv.
+        const ALS: Record<string, string> = { riv: "N", rivP: "P", rivG: "G", sea: "N", seaP: "P" };
+        for (const m of v.matchAll(/([\p{L}]+)\s\{(N|P|G|acc|riv|rivP|rivG|sea|seaP)\}/gu)) {
+          const wort = m[1].toLowerCase();
+          const slot = ALS[m[2]] ?? m[2];
+          const verlangt = KASUS[wort];
+          if (!verlangt) continue; // kein Präpositionsfall, sondern gewöhnlicher Text
+          if (verlangt === "ins") {
+            befunde.push(`${view}/${i}: «${wort} {${slot}}» verlangt den Instrumental, den diese Schicht nicht führt`);
+          } else if (!verlangt.split("|").includes(slot)) {
+            befunde.push(`${view}/${i}: «${wort} {${slot}}» — richtig wäre {${verlangt.split("|").join("} oder {")}}`);
+          }
+        }
+      }
+    }
+    expect(befunde, befunde.join(" · ")).toHaveLength(0);
+  });
+
+  it("behauptet in keiner Vorlage eine Klimaeigenschaft des Ortes", () => {
+    // Die dritte Klasse aus dem Abzug, und die teuerste: der Entwurf behauptete in acht Vorlagen
+    // ein KONTINENTALKLIMA für jeden Ort — «большую годовую амплитуду … больше, чем в любом
+    // городе на той же широте у моря» stand so auf der Klimaseite von SOTSCHI, das am Meer liegt
+    // und eine kleine Amplitude hat. Dazu «короткое тёплое лето и долгая зима» für Krasnodar,
+    // «жара приходит не каждый год» für Astrachan, «снег на панелях» für die Subtropen.
+    //
+    // Die Regel: eine Eigenschaft des Ortes darf NUR aus {Sig}, {Sec}, {set} oder {cli} kommen —
+    // aus Feldern also, die je Ort geschrieben sind. Eine Vorlage, die sie in ihren eigenen
+    // Wörtern behauptet, behauptet sie für alle 63. Dieselbe Lehre wie
+    // [[vorlage-darf-die-ortsklasse-nicht-behaupten]], nur über das Klima statt über die Ortsart.
+    const VERBOTEN = [
+      "долгая зима", "короткое лето", "короткое тёплое лето", "снежная зима",
+      "не каждый год", "морозная зима", "сухое лето", "жаркое лето",
+      // Und die REGIONALEN Behauptungen: „в средней полосе" ist Mittelrussland und gilt nicht
+      // für Wladiwostok, Sotschi oder Machatschkala.
+      "в средней полосе", "в российской полосе", "в европейской части",
+    ];
+    const befunde: string[] = [];
+    for (const view of RU_CITY_VIEWS) {
+      for (let i = 0; i < 3; i++) {
+        const v = RU_CITY_VORLAGEN[view][i].toLowerCase();
+        for (const w of VERBOTEN) if (v.includes(w)) befunde.push(`${view}/${i}: «${w}»`);
+      }
+    }
+    expect(befunde, befunde.join(" · ")).toHaveLength(0);
+  });
+
+  it("hat in JEDER Vorlage einen ortseigenen Platzhalter", () => {
+    // Neun britische Städte bedienten 18 Ansichten mit EINER Vorlage, weil ein Gating-Platzhalter
+    // leer blieb und die Streuung verschwand ([[gating-platzhalter-frisst-die-streuung]]). Ohne
+    // {set}, {Sig} oder {Sec} wäre eine Vorlage für alle Orte zeichengleich.
+    for (const view of RU_CITY_VIEWS) {
+      for (let i = 0; i < 3; i++) {
+        const v = RU_CITY_VORLAGEN[view][i];
+        const ortseigen = v.includes("{set}") || v.includes("{Sig}") || v.includes("{Sec}");
+        expect(ortseigen, `${view}/${i} hat keinen ortseigenen Platzhalter`).toBe(true);
+      }
+    }
+  });
+
+  it("gibt zwei verschiedenen Orten auf derselben Ansicht nie denselben Absatz", () => {
+    for (const view of RU_CITY_VIEWS) {
+      const gesehen = new Map<string, string>();
+      for (const slug of SLUGS) {
+        const text = ruCityCopy(view, "ru", ort(slug));
+        if (!text) continue;
+        const vorher = gesehen.get(text);
+        expect(vorher, `${view}: ${slug} und ${vorher} tragen denselben Absatz`).toBeUndefined();
+        gesehen.set(text, slug);
+      }
+    }
+  });
+
+  it("streut die Varianten — der Finalizer darf nicht entarten", () => {
+    // `stableHash % 3` wäre die Quersumme der Zeichencodes: zwei Orte derselben Restklasse zögen
+    // auf JEDER Ansicht dieselbe Vorlage ([[stablehash-entartet-bei-kleinem-modulus]]). Geprüft
+    // wird die Eigenschaft: kein Paar teilt mehr als zwei Drittel seiner Ansichten.
+    const views = RU_CITY_VIEWS;
+    let schlimmstes = 0;
+    let paar = "";
+    for (let a = 0; a < SLUGS.length; a++) {
+      for (let b = a + 1; b < SLUGS.length; b++) {
+        let gleich = 0;
+        let zaehlbar = 0;
+        for (const view of views) {
+          const fa = RU_CITY_FACTS[SLUGS[a]];
+          const fb = RU_CITY_FACTS[SLUGS[b]];
+          const ia = indexVon(view, SLUGS[a], fa);
+          const ib = indexVon(view, SLUGS[b], fb);
+          if (ia === undefined || ib === undefined) continue;
+          zaehlbar++;
+          if (ia === ib) gleich++;
+        }
+        if (!zaehlbar) continue;
+        const anteil = gleich / zaehlbar;
+        if (anteil > schlimmstes) { schlimmstes = anteil; paar = `${SLUGS[a]} / ${SLUGS[b]}`; }
+      }
+    }
+    expect(schlimmstes, `schlimmstes Paar ${paar} teilt ${Math.round(schlimmstes * 100)} % seiner Ansichten`).toBeLessThan(0.75);
+  });
+});
+
+/** Welche Variante ein Ort auf einer Ansicht zieht — über den gerenderten Text zurückgerechnet,
+ *  damit der Wächter die Auswahl nicht nachbaut und damit auch nicht mitbenutzt
+ *  ([[sonde-die-den-schutz-mitbenutzt-misst-ihn-nicht]]). */
+function indexVon(view: (typeof RU_CITY_VIEWS)[number], slug: string, f: (typeof RU_CITY_FACTS)[string]): number | undefined {
+  const text = ruCityCopy(view, "ru", { name: "x", countryCode: "RU", slug });
+  if (!text) return undefined;
+  for (let i = 0; i < 3; i++) {
+    const kandidat = ruVorlage(view, i, f);
+    if (kandidat === text) return i;
+  }
+  return undefined;
+}
+
+describe("russische Ortsschicht: das Tor", () => {
+  const slug = SLUGS[0];
+  it("öffnet nur für Russisch", () => {
+    expect(ruCityCopy("weather", "ru", ort(slug))).toBeTruthy();
+    for (const lang of ["de", "en", "uk", "es", "ja", "bg"]) {
+      expect(ruCityCopy("weather", lang, ort(slug)), lang).toBeUndefined();
+      expect(ruCityTitle(lang, ort(slug)), lang).toBeUndefined();
+    }
+  });
+  it("öffnet nur für russische Orte", () => {
+    for (const cc of ["BY", "KZ", "KG", "UA", "DE", undefined]) {
+      expect(ruCityCopy("weather", "ru", { ...ort(slug), countryCode: cc }), String(cc)).toBeUndefined();
+    }
+  });
+  it("schweigt beim maskierten Zwilling und beim unbekannten Slug", () => {
+    expect(ruCityCopy("weather", "ru", { ...ort(slug), shadowed: true })).toBeUndefined();
+    expect(ruCityCopy("weather", "ru", { ...ort(slug), slug: "gibt-es-nicht" })).toBeUndefined();
+    expect(ruCityCopy("weather", "ru", { ...ort(slug), slug: undefined })).toBeUndefined();
+    expect(ruCityFacts("ru", { countryCode: "RU", slug: undefined })).toBeUndefined();
+  });
+});
+
+describe("russische Ortsschicht: der Titel", () => {
+  it("passt für JEDEN Ort ins Budget und trägt Ort und Horizontwort", () => {
+    for (const slug of SLUGS) {
+      const t = ruCityTitle("ru", ort(slug));
+      expect(t, `${slug}: kein Titel`).toBeTruthy();
+      expect(titleWidth(t!), `${slug}: „${t}" ist ${titleWidth(t!)} breit`).toBeLessThanOrEqual(TITLE_BODY_BUDGET);
+      expect(t, slug).toContain(`Погода ${ruVPrep(RU_CITY_FACTS[slug])}`);
+      expect(t, `${slug}: kein Horizontwort`).toMatch(/на 10 дней|сегодня/);
+    }
+  });
+
+  it("behält «по часам» und «на 10 дней», wo das Budget es zulässt", () => {
+    // Die gemessene Eigenschaft der gewählten Leiter: ALLE Orte dieser Charge behalten beide
+    // Begriffe. Der Wächter prüft das als Eigenschaft, nicht als Zahl — eine spätere Charge mit
+    // einem längeren Namen darf auf eine kürzere Stufe fallen, aber nicht unbemerkt alle.
+    const ohne = SLUGS.filter((s) => {
+      const t = ruCityTitle("ru", ort(s)) ?? "";
+      return !(t.includes("по часам") && t.includes("на 10 дней"));
+    });
+    expect(ohne, `diese Orte verlieren einen der beiden Begriffe: ${ohne.join(", ")}`).toHaveLength(0);
+  });
+
+  it("hält jede Stufe der Leiter für sich im Budget, mit dem längsten Präpositiv der Tabelle", () => {
+    const laengste = SLUGS.map((s) => RU_CITY_FACTS[s].prep).sort((a, b) => b.length - a.length)[0];
+    // Die LETZTE Stufe muss für den längsten Namen passen, sonst gibt es Orte ohne Titel.
+    const letzte = RU_TITEL_STUFEN[RU_TITEL_STUFEN.length - 1](`во ${laengste}`);
+    expect(titleWidth(letzte), `letzte Stufe für „${laengste}": ${letzte}`).toBeLessThanOrEqual(TITLE_BODY_BUDGET);
+    // Und jede Stufe trägt den Ortsnamen und das Wort «погода».
+    for (const stufe of RU_TITEL_STUFEN) {
+      const t = stufe("в Казани");
+      expect(t).toContain("в Казани");
+      expect(t.toLowerCase()).toContain("погода");
+    }
+  });
+});
+
+describe("die beiden Formen, die nur das PAAR kennt", () => {
+  it("setzt «во» genau dort, wo Russisch es verlangt — und nirgends sonst", () => {
+    // Vor einer Konsonantenhäufung am Wortanfang: во Владивостоке, во Владимире, во
+    // Владикавказе. Nach einem Vokal bleibt «в»: в Волгограде, в Вологде, в Воронеже. Gemessen
+    // an Googles Vervollständigung, nicht geraten.
+    const soll = new Set(["Владивосток", "Владимир", "Владикавказ"]);
+    for (const slug of SLUGS) {
+      const f = RU_CITY_FACTS[slug];
+      const erwartet = soll.has(f.nom);
+      expect(!!f.vo, `${f.nom}: vo ist ${!!f.vo}, erwartet ${erwartet}`).toBe(erwartet);
+      expect(ruVPrep(f).startsWith(erwartet ? "во " : "в "), `${f.nom}: ${ruVPrep(f)}`).toBe(true);
+    }
+  });
+
+  it("stellt das Verb in den Plural, wo der Name einer ist", () => {
+    // «Набережные Челны стоЯТ», «Чебоксары стоЯТ». Der Entwurf schrieb „Набережные Челны стоит".
+    const soll = new Set(["Набережные Челны", "Чебоксары"]);
+    for (const slug of SLUGS) {
+      const f = RU_CITY_FACTS[slug];
+      expect(!!f.pl, `${f.nom}: pl ist ${!!f.pl}`).toBe(soll.has(f.nom));
+    }
+    // Und im gerenderten Text darf hinter einem Pluralnamen kein Singularverb stehen.
+    for (const slug of SLUGS) {
+      const f = RU_CITY_FACTS[slug];
+      if (!f.pl) continue;
+      for (const view of RU_CITY_VIEWS) {
+        for (let i = 0; i < 3; i++) {
+          const t = ruVorlage(view, i, f);
+          if (!t) continue;
+          expect(t, `${slug}/${view}/${i}`).not.toContain(`${f.nom} стоит`);
+          expect(t, `${slug}/${view}/${i}`).not.toContain(`${f.nom} лежит`);
+        }
+      }
+    }
+  });
+
+  it("schreibt die Präposition nie selbst vor den Präpositiv", () => {
+    // Steht «в {P}» in einer Vorlage, ist «во» für drei Orte verloren. Der Slot {vP} ist die
+    // einzige erlaubte Form, und diese Prüfung ist der Grund, aus dem sie durchgehalten wird.
+    for (const view of RU_CITY_VIEWS) {
+      for (let i = 0; i < 3; i++) {
+        const v = RU_CITY_VORLAGEN[view][i];
+        expect(v, `${view}/${i} schreibt «в {P}» statt {vP}`).not.toMatch(/в \{P\}/u);
+        expect(v, `${view}/${i} schreibt «во {P}» statt {vP}`).not.toMatch(/во \{P\}/u);
+      }
+    }
+  });
+});
+
+describe("die Verbindung zwischen Speichername und russischem Namen", () => {
+  it("gibt für JEDEN Eintrag der Tabelle den russischen Nominativ zurück", () => {
+    // Das ist die eigentliche Zusicherung dieser Kampagne: 767 von 813 russischen Seiten druckten
+    // ihren Ortsnamen LATEINISCH. Fehlt der Eintrag in place-russian-exonyms oder ist sein
+    // Schlüssel falsch geschrieben (der Speicher schreibt Arkhangel’sk mit U+2019), dann liefert
+    // localizedCity die lateinische Form, und genau das muss hier auffallen.
+    const falsch: string[] = [];
+    for (const slug of SLUGS) {
+      const f = RU_CITY_FACTS[slug];
+      const geliefert = localizedCity(f.latin, "ru", "RU");
+      if (geliefert !== f.nom) falsch.push(`${slug}: localizedCity("${f.latin}") = "${geliefert}", Tabelle sagt "${f.nom}"`);
+    }
+    expect(falsch, falsch.join(" · ")).toHaveLength(0);
+  });
+
+  it("schreibt nom und prep kyrillisch und nennt latin lateinisch", () => {
+    for (const slug of SLUGS) {
+      const f = RU_CITY_FACTS[slug];
+      expect(KYRILLISCH.test(f.nom), `${slug}.nom`).toBe(true);
+      expect(KYRILLISCH.test(f.prep), `${slug}.prep`).toBe(true);
+      expect(KYRILLISCH.test(f.latin), `${slug}.latin ist kyrillisch: ${f.latin}`).toBe(false);
+    }
+  });
+});
+
+describe("russische Namenstabelle", () => {
+  it("schreibt jeden Wert kyrillisch und keinen lateinisch", () => {
+    const werte = Object.values(RUSSIAN_EXONYMS);
+    expect(werte.length).toBeGreaterThan(0);
+    for (const [key, v] of Object.entries(RUSSIAN_EXONYMS)) {
+      expect(KYRILLISCH.test(v.ru), `${key}: „${v.ru}" ist nicht kyrillisch`).toBe(true);
+      expect(/[A-Za-z]/.test(v.ru), `${key}: „${v.ru}" enthält Latein`).toBe(false);
+      expect(/ /.test(v.ru), `${key}: NBSP`).toBe(false);
+      expect(v.ru.trim(), key).toBe(v.ru);
+    }
+  });
+
+  it("gibt jeden Schlüssel über localizedCity auf Russisch zurück — und lässt die anderen Sprachen in Ruhe", () => {
+    for (const [key, v] of Object.entries(RUSSIAN_EXONYMS)) {
+      expect(localizedCity(key, "ru", "RU"), key).toBe(v.ru);
+      // Das ist der Auftrag: nur Russisch. Für Deutsch und Englisch bleibt die Schreibung, die
+      // der Speicher ausgibt — kyrillisch darf dort nichts auftauchen.
+      for (const lang of ["de", "en", "fr", "es"]) {
+        const andere = localizedCity(key, lang, "RU");
+        expect(KYRILLISCH.test(andere), `${key} wurde für ${lang} kyrillisch: ${andere}`).toBe(false);
+      }
+    }
+  });
+
+  it("nennt keinen Schlüssel zweimal unter verschiedener Schreibung desselben Namens", () => {
+    // Zwei Schlüssel dürfen denselben russischen Namen tragen (zwei Orte heißen gleich), aber
+    // derselbe Schlüssel darf nicht zweimal vorkommen — das fängt TypeScript nicht, weil ein
+    // doppelter Objektschlüssel still den ersten überschreibt.
+    const keys = Object.keys(RUSSIAN_EXONYMS);
+    expect(new Set(keys.map((k) => k.toLowerCase())).size, "Schlüssel kollidieren bei Kleinschreibung").toBe(keys.length);
+  });
+});
+
+describe("die Verdrahtung — eine Schicht, die nichts rendert, ist nichts wert", () => {
+  // Der Defektmodus ist EINE fehlende Zeile in einer Ansicht: ein unbenutzter Import kompiliert,
+  // die Tests der Schicht rufen die Funktion direkt auf, und ein fehlender Absatz sieht genauso
+  // aus wie ein absichtlich stiller. Derselbe Grund wie bei fact-engine-wiring.guard, hier für
+  // die 22 Ansichten dieser Schicht.
+  const WURZEL = resolve(__dirname, "..", "..");
+  function alleQuellen(dir: string, raus: string[] = []): string[] {
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      const p = join(dir, e.name);
+      if (e.isDirectory()) { if (e.name !== "node_modules") alleQuellen(p, raus); continue; }
+      if (!/\.tsx?$/.test(e.name) || /\.test\.tsx?$/.test(e.name)) continue;
+      raus.push(p);
+    }
+    return raus;
+  }
+  const quellen = alleQuellen(WURZEL).map((p) => readFileSync(p, "utf8")).join("\n");
+
+  it("ruft jede Ansicht irgendwo auf", () => {
+    const fehlt = RU_CITY_VIEWS.filter((v) => {
+      if (v === "flood" || v === "river") {
+        // Diese zwei kommen über den `variant`-Prop von RiverFlood.tsx, nicht als Literal.
+        return !quellen.includes('ruCityCopy(variant === "river" ? "river" : "flood"');
+      }
+      return !quellen.includes(`ruCityCopy("${v}"`);
+    });
+    expect(fehlt, `nicht verdrahtet: ${fehlt.join(", ")}`).toHaveLength(0);
+  });
+
+  it("hängt den Titel in die Route ein", () => {
+    expect(quellen, "ruCityTitle wird nirgends aufgerufen").toContain("ruCityTitle(lang,");
+  });
+
+  it("führt den Absatz auch in die Meta-Beschreibung", () => {
+    // Was der Suchende in der SERP liest, muss auf der Seite stehen — der Absatz kommt deshalb
+    // über cityVerticalDescription in die Beschreibung UND über ViewProse in den Körper.
+    expect(readFileSync(join(__dirname, "city-vertical-meta.ts"), "utf8")).toContain("ANSICHT_RU");
+  });
+});
+
+describe("der Indexboden, benannt und nicht hergeleitet", () => {
+  it("steht bei 50.000", () => {
+    // Live gemessen am 09.10.2026: Чусовой (50.205) indexiert seine Nebenansichten, Дивногорск
+    // (30.018) nicht. Die Zahl steht in der Faktendatei, damit eine spätere Charge sie nicht
+    // erneut herleiten muss ([[indexboden-entscheidet-wer-text-bekommt]]).
+    expect(RU_SECONDARY_FLOOR).toBe(50_000);
+  });
+});

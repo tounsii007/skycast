@@ -1,3 +1,4 @@
+import { svCityCopy } from "@/lib/seo/sv-city-copy";
 import type { Metadata } from "next";
 import { retireMetadata } from "@/lib/seo/retired-views";
 import Link from "next/link";
@@ -32,6 +33,7 @@ import { deCityCopy } from "@/lib/seo/de-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { maghrebCityCopy } from "@/lib/seo/maghreb-city-copy";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
+import { fiCityCopy } from "@/lib/seo/fi-city-copy";
 import { jaCityCopy } from "@/lib/seo/ja-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { brCityCopy } from "@/lib/seo/br-city-copy";
@@ -40,6 +42,7 @@ import { itCityCopy } from "@/lib/seo/it-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { elCityCopy } from "@/lib/seo/el-city-copy";
 import { trCityCopy } from "@/lib/seo/tr-city-copy";
+import { ruCityCopy } from "@/lib/seo/ru-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
 import { gbCityCopy } from "@/lib/seo/gb-city-copy";
 import { capitalCityCopy } from "@/lib/seo/capital-city-copy";
@@ -246,6 +249,11 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
   // van deze pagina (lib/seo/nl-city-copy). Overal elders undefined, en de aanroeper laat
   // haar dan weg — in het slechtste geval ontbreekt er dus een alinea.
   const nlContext = nlCityCopy("longrange", lang, city);
+  // Finnischer Absatz, nur fuer finnische Orte auf der finnischen Fassung dieser Seite
+  // (lib/seo/fi-city-copy). Die gemeinsame finnische Reihe sagt „16 päivän ennuste" — ein
+  // Horizontwort, das in NULL von 199 gemessenen Autovervollstaendigungslisten vorkommt;
+  // gesucht werden 10 vrk und 15 vrk. undefined ueberall sonst, und ViewProse verwirft das.
+  const fiContext = fiCityCopy("longrange", lang, city);
   // El párrafo español para municipios españoles — misma puerta, lengua `es` y país ES.
   const esContext = esCityCopy("longrange", lang, city);
   // Japanischer Absatz, nur fuer japanische Orte auf der japanischen Fassung
@@ -257,6 +265,17 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
   // αντικειμένου. Ο νομός, ο τύπος κλίματος και η λέξη της όψης μπαίνουν από εδώ.
   // undefined σε κάθε άλλη γλώσσα και κάθε άλλη χώρα. Δες lib/seo/el-city-copy.
   const elContext = elCityCopy("longrange", lang, city);
+  // Und der russische Absatz fuer russische Orte auf der russischen Fassung. Derselbe
+  // Grund wie bei den Schwesterschichten und ein eigener dazu: der sonnengeometrische
+  // Absatz kommt aus dem BREITENGRAD allein, und 767 von 813 russischen Seiten druckten
+  // ihren Ortsnamen ueberdies LATEINISCH. Tor: Sprache `ru` UND Land RU. Siehe
+  // lib/seo/ru-city-copy; ueberall sonst undefined, und der Aufrufer verwirft das.
+  const ruContext = ruCityCopy("longrange", lang, city);
+  // Och den svenska paragrafen, för svenska orter på den svenska versionen (lib/seo/sv-city-copy).
+  // Den talar vyns egna mätta svenska produktord och nämner LÄNET, som varje svensk konkurrent
+  // bär och som våra sidor inte nämnde någonstans i löpande text. undefined överallt annars,
+  // Finland och Åland inräknade.
+  const svContext = svCityCopy("longrange", lang, city);
   // Ve Turk yerlerinin Turkce sayfasi. Bu gorunumler bugune kadar enlemden turetilmis
   // ORTAK bir paragrafi tasiyordu — iki sayisi degismis ayni cumle. undefined her baska
   // dil ve ulkede atlanir. Bkz. lib/seo/tr-city-copy.
@@ -287,15 +306,18 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
         {lusoContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{lusoContext}</p>}
         {itContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{itContext}</p>}
         {nlContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{nlContext}</p>}
+        {fiContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{fiContext}</p>}
         {esContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{esContext}</p>}
         {jaContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{jaContext}</p>}
         {elContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{elContext}</p>}
-        {trContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{trContext}</p>}
+        {ruContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{ruContext}</p>}
+        {svContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{svContext}</p>}
         {usContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{usContext}</p>}
         {gbContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{gbContext}</p>}
         {capContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{capContext}</p>}
         {naContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{naContext}</p>}
         {auContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{auContext}</p>}
+        {trContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{trContext}</p>}
       </ViewTitle>
 
       <section className="rounded-3xl glass p-5" aria-labelledby="long-range-city-view-day-by-day">

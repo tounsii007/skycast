@@ -29,6 +29,7 @@ import { brCityCopy, type BrCityView } from "./br-city-copy";
 import { lusoCityCopy, type LusoCityView } from "./lusofonia-city-copy";
 import { itCityCopy, type ItCityView } from "./it-city-copy";
 import { elCityCopy, type ElCityView } from "./el-city-copy";
+import { ruCityCopy, type RuCityView } from "./ru-city-copy";
 import { trCityCopy, type TrCityView } from "./tr-city-copy";
 import { capitalCityCopy, type CapitalCityView } from "./capital-city-copy";
 import { naCityCopy, type NaCityView } from "./nafrica-en-city-copy";
@@ -58,6 +59,17 @@ const OPSI_EL: Partial<Record<ContextView, ElCityView>> = {
   // υπήρχε και ήταν άδεια σε τέσσερις αγορές — βρέθηκε στην απογραφή των διαδρομών της
   // 07.10.2026. Η ελληνική στρώση τη γεμίζει· οι άλλες τέσσερις μένουν όπως ήταν.
   faq: "faq",
+};
+
+/** Die Ansichtsnamen dieser Datei auf die der russischen Schicht. `rain` heisst dort `nowcast`
+ *  (wie in allen Schwestertabellen), `faq` fehlt, weil die Schicht dafuer keine Vorlagen hat.
+ *  `airhistory`, `climate`, `climaterisk` und `history` stehen hier nicht, weil `ContextView`
+ *  sie nicht kennt — die Schicht bedient sie ueber die Komponenten, nicht ueber diese Datei. */
+const ANSICHT_RU: Partial<Record<ContextView, RuCityView>> = {
+  air: "air", uv: "uv", solar: "solar", wind: "wind", farming: "farming", heat: "heat",
+  fire: "fire", rain: "nowcast", mountain: "mountain", soaring: "soaring",
+  confidence: "confidence", besttime: "besttime", flood: "flood", longrange: "longrange",
+  outdoor: "outdoor",
 };
 
 /** ContextView -> TrCityView. Ayni liste, ayni gerekce: iki aile gorunumleri ayni adla
@@ -355,6 +367,18 @@ export function cityVerticalDescription(
   // Dieses Tor verlangt `CH` und eine der beiden Landessprachen, schliesst sich also mit allen
   // anderen aus. Der Absatz steht zugleich über ViewProse IM Körper der Seite, womit die Regel
   // von composeMetaDesc hält: was in der SERP steht, steht auf der Seite.
+  const ch = alpineVerticalLead(view, lang, { name: place.name, countryCode: place.countryCode, slug: place.slug, shadowed: place.shadowed });
+  // UND RUSSLAND, auf Russisch, aus demselben Grund wie jede Schicht dieser Kette und mit einem
+  // eigenen dazu. Der sonnengeometrische Absatz wird aus dem BREITENGRAD ALLEIN gebildet, also
+  // gingen /ru/rain-nowcast/russia/krasnoyarsk und /ru/rain-nowcast/japan/sapporo mit demselben
+  // Satz und zwei anderen Zahlen in die SERP — und mit keinem der Worte, die dieser Markt tippt:
+  // kein «карта осадков» (Trends 28,2 gegen «радар осадков» 0,2), kein Foederationssubjekt, und
+  // der Ortsname im NOMINATIV statt im Praepositiv, in dem alle zehn organischen Treffer ihn
+  // schreiben. Das Tor verlangt `ru` UND RU und schliesst sich damit mit allen anderen aus.
+  const ansichtRu = ANSICHT_RU[view];
+  const ru = ansichtRu
+    ? ruCityCopy(ansichtRu, lang, { name: place.name, countryCode: place.countryCode, slug: place.slug, shadowed: place.shadowed })
+    : undefined;
   // VE AYNI SEY Turk yerlerinin Turkce sayfasinda. Kapi dil olarak `tr`, ulke olarak `TR`
   // ister, yani butun otekilerle ayriktir ve aciklama baska her yerde oldugu gibi kalir.
   // Paragraf ayni zamanda ViewProse ile sayfanin GOVDESINDE durur, boylece composeMetaDesc'in
@@ -363,12 +387,11 @@ export function cityVerticalDescription(
   const tr = gorunumTr
     ? trCityCopy(gorunumTr, lang, { name: place.name, countryCode: place.countryCode, slug: place.slug, shadowed: place.shadowed })
     : undefined;
-  const ch = alpineVerticalLead(view, lang, { name: place.name, countryCode: place.countryCode, slug: place.slug, shadowed: place.shadowed });
   return composeMetaDesc(
     // En de Nederlandse laag. Zij vertaalt de naam die city-vertical-context gebruikt zelf
     // (die noemt de radarpagina `rain`, de laag `nowcast`), zodat uitgerekend de weergave
     // met de grootste Nederlandse vraag niet als enige zonder voorzin blijft.
-    ch ?? deVerticalLead(view, lang, place) ?? fr ?? maghreb ?? pt ?? br ?? luso ?? au ?? cap ?? na ?? nlVerticalLead(view, lang, place) ?? es ?? jaVerticalLead(view, lang, place) ?? it ?? el ?? tr ?? cityVerticalContext(view, lang, place),
+    ch ?? deVerticalLead(view, lang, place) ?? fr ?? maghreb ?? pt ?? br ?? luso ?? au ?? cap ?? na ?? nlVerticalLead(view, lang, place) ?? es ?? jaVerticalLead(view, lang, place) ?? it ?? el ?? ru ?? tr ?? cityVerticalContext(view, lang, place),
     base,
   );
 }
