@@ -558,7 +558,7 @@ const TITEL_VARIANTE: Record<AlpineLang, Record<string, string>> = {
 // französischen Seite von Genf zu führen sei „une erreur de fait“.
 const TITEL_ANSICHT: Record<AlpineLang, Record<string, string>> = {
   de: {
-    // „Regen" stand hier ZWEIMAL: einmal im Kopfwort „Regenradar" und einmal als erstes Glied
+    // „Regen“ stand hier ZWEIMAL: einmal im Kopfwort „Regenradar“ und einmal als erstes Glied
     // des Schwanzes. Das zweite kostete vier Einheiten und schob `morgen` – den mit Abstand
     // staerksten gemessenen Begriff beider deutschsprachigen Maerkte (CH 56,5 · AT 53,4) – aus
     // dem Budget. Gemessen am 09.10.2026 ueber alle 162 Orte, vorher/nachher:
@@ -567,18 +567,18 @@ const TITEL_ANSICHT: Record<AlpineLang, Record<string, string>> = {
     //     CH   morgen 74 % → 94 %   heute 99 % → 100 %  jetzt 100 % → 100 %
     //     LI   morgen 82 % → 100 %  heute 100 %         jetzt 100 %
     //
-    // Es ist also kein Keyword gestrichen, sondern eine Wiederholung: jede Seite traegt „Regen"
+    // Es ist also kein Keyword gestrichen, sondern eine Wiederholung: jede Seite traegt „Regen“
     // weiter im Kopf. Der Fall ist der Gegenentwurf zu einer Kuerzung, die etwas kostet.
     rain: "Regenradar {city} – jetzt, heute & morgen",
-    // „7-Tage-Vorhersage" ist EIN Token ohne Listengrenze, also alles-oder-nichts. Gemessen
+    // „7-Tage-Vorhersage“ ist EIN Token ohne Listengrenze, also alles-oder-nichts. Gemessen
     // 84 % (AT) · 94 % (CH) · 100 % (LI) — ueber der 70-%-Schwelle, deshalb bleibt die
-    // Wortwahl des Muttersprachlers stehen. „UV-Index {city} – heute & 7 Tage" haette 98–100 %
+    // Wortwahl des Muttersprachlers stehen. „UV-Index {city} – heute & 7 Tage“ haette 98–100 %
     // gebracht, zerlegt aber das Kompositum und holt `heute` aus dem Kopf; das ist eine
     // Keyword-Entscheidung, die diese Messung nicht hergibt.
     uv: "UV-Index {city} heute – 7-Tage-Vorhersage",
     climate: "Klimatabelle {city} – Monatswerte & Rekorde",
     pollen: "Pollenflug {city} heute – Gräser & Birke",
-    // Der breiteste oesterreichische Name („Saalfelden am Steinernen Meer", 29) laesst den Kopf
+    // Der breiteste oesterreichische Name („Saalfelden am Steinernen Meer“, 29) laesst den Kopf
     // auf 48 von 49 Einheiten anwachsen — eine Einheit Luft. Der Waechter prueft den Kopf
     // deshalb gegen den breitesten Namen der Tabelle und nicht gegen ein Beispiel.
     air: "Luftqualität {city} heute – Feinstaub & Ozon",
@@ -586,9 +586,9 @@ const TITEL_ANSICHT: Record<AlpineLang, Record<string, string>> = {
   fr: {
     // Ein Schwanz ohne Listengrenze ist alles-oder-nichts: gemessen faellt er bei 17 von 70
     // Schweizer Orten (24 %) ganz weg, die drei Woerter halten 76–77 %. Das liegt ueber der
-    // Schwelle, also bleibt die Formulierung; ein Komma („en direct, les 2 prochaines heures")
+    // Schwelle, also bleibt die Formulierung; ein Komma (« en direct, les 2 prochaines heures »)
     // haette den Wegfall auf 0 % gedrueckt, dafuer aber `les 2 prochaines heures` selbst auf
-    // 1 % — es verschiebt nur, welche Haelfte stirbt, und erfindet dazu „en direct".
+    // 1 % — es verschiebt nur, welche Haelfte stirbt, und erfindet dazu « en direct ».
     rain: "Radar de pluie {city} – les 2 prochaines heures",
     uv: "Indice UV {city} – aujourd'hui et demain",
     climate: "Climat de {city} – moyennes mensuelles & records",
