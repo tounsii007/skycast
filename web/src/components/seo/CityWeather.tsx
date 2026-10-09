@@ -676,6 +676,13 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         // altro mercato misurato quel giorno, e molto piu forte che nel corpus delle
         // capitali inglesi, dove la stessa parola usciva nuda su 1 caso su 34.
         ?? itCityCopy(variant, lang, city)
+        // Y el espanol, desde el 09.10.2026. «manana» sale en 8 ciudades de 8 (rango
+        // mediano 3) y «fin de semana» en 6 de 8 - este es el UNICO de los doce mercados
+        // medidos en que la ventana del fin de semana se sugiere sola.
+        ?? esCityCopy(variant, lang, city)
+        // E o portugues, desde 09.10.2026. «amanha» sai em 6 cidades de 6 (posicao
+        // mediana 2) e a continuacao de substancia e `hora a hora`.
+        ?? ptCityCopy(variant, lang, city)
         ?? cityVerticalContext(variant, lang, city))
       : null;
   if (variant) {

@@ -107,7 +107,24 @@ export type PtCityView =
   | "confidence"
   | "flood"
   | "outdoor"
-  | "surf";
+  | "surf"
+  /** `/weather/<lugar>/tomorrow` e `/weather/<lugar>/weekend`, as duas janelas da pagina
+   *  principal. Acrescentadas a 09.10.2026.
+   *
+   *  «amanha» sai como continuacao nua de «<cidade> tempo » em 6 cidades de 6 (Lisboa, Porto,
+   *  Braga, Coimbra, Faro, Aveiro; posicao mediana 2) - a segunda linha que o Google oferece.
+   *  No corpus das capitais inglesas a mesma palavra saia em 1 caso de 34, e por isso cada
+   *  mercado mede-se sozinho. «fim de semana» nao sai nunca sozinho (0 de 6): a pagina merece
+   *  o paragrafo, mas nao e uma alavanca de posicionamento.
+   *
+   *  O que a sonda diz do CONTEUDO: `hora a hora` e a continuacao de substancia, e aparece
+   *  `hoje amanha` - quem pergunta por amanha pergunta ao mesmo tempo por hoje. Tambem `ipma`
+   *  e `sapo`, que sao marcas e nao materia de um paragrafo. Ate esta linha as duas paginas
+   *  recebiam o paragrafo da latitude de city-vertical-context, que nao nomeia nem amanha nem
+   *  o fim de semana e e construido com a SO latitude: duas localidades do mesmo paralelo
+   *  recebiam a mesma frase. */
+  | "tomorrow"
+  | "weekend";
 
 /** Os gabaritos de uma vista. `vento` só serve onde a ficha traz um vento com nome; uma
  *  localidade sem ele nunca vê essas linhas. */
@@ -339,6 +356,40 @@ const GABARITOS: Record<PtCityView, Gabaritos> = {
     ],
     vento: [
       "O vento com nome — {vento} — decide o estado do mar {emCity}, {enq}: de terra alisa a onda e sustém-na de pé mais tempo, de mar desarruma-a. {oCity} {posicao}, num {clima}, onde {mecanica}.",
+    ],
+  },
+
+  // ── /weather/<lugar>/tomorrow ─────────────────────────────────────────────────
+  // «amanhã» é a segunda linha dos sugeridos de «<cidade> tempo » em 6 cidades de 6. As
+  // continuações medidas dizem que a pergunta é a HORA e não o dia: `hora a hora` é a de
+  // substância, e `hoje amanhã` mostra que hoje e amanhã se perguntam juntos. Os três gabaritos
+  // falam por isso do reparto das horas e da emenda entre os dois dias, nunca do tempo que vai
+  // fazer — isso di-lo a página, e um parágrafo perene não o pode saber.
+  tomorrow: {
+    base: [
+      "{oCity} {posicao}, {enq}, e o tempo de amanhã lê-se ali hora a hora melhor do que pelo número do dia, porque por baixo está um {clima}, em que {mecanica}.",
+      "O tempo {emCity}, {enq}, segue o clima {distritoDe}, um {clima}, onde {mecanica}. É por isso que hoje e amanhã se perguntam juntos: a emenda entre os dois dias diz mais do que qualquer um deles sozinho.",
+      "{oCity} {posicao}, {enq}: uma previsão para amanhã dá um número para o dia, e a manhã, a tarde e a noite querem três. O regime de fundo é um {clima}, onde {mecanica}.",
+    ],
+    vento: [
+      "{oCity} {posicao}, {enq}, e o vento regional tem ali nome próprio — {vento} — que decide a que hora o dia de amanhã muda de cara. Por baixo está um {clima}, onde {mecanica}.",
+    ],
+  },
+
+  // ── /weather/<lugar>/weekend ──────────────────────────────────────────────────
+  // «fim de semana» não sai como continuação nua em nenhuma das seis cidades: a página merece o
+  // parágrafo, não é uma alavanca. As continuações que existem distinguem QUAL fim de semana
+  // (`próximo fim de semana`), e por isso os gabaritos nomeiam sábado e domingo em vez de os
+  // somar. Nenhum diz qual dos dois dias é o melhor: sobre todas estas localidades não se pode
+  // saber.
+  weekend: {
+    base: [
+      "{oCity} {posicao}, {enq}, e um fim de semana lê-se ali um dia de cada vez: sábado e domingo não são o mesmo dia duas vezes. O regime é um {clima}, onde {mecanica}.",
+      "Um fim de semana {emCity}, {enq}, vale menos como média do que como dois dias separados, porque o que os afasta é o clima {distritoDe}, um {clima}, em que {mecanica}.",
+      "{oCity} {posicao}, {enq}: o que separa o sábado do domingo pesa mais do que o número do fim de semana inteiro, e por trás está um {clima}, onde {mecanica}.",
+    ],
+    vento: [
+      "{oCity} {posicao}, {enq}, e entre o sábado e o domingo manda muitas vezes o vento regional — {vento} — mais do que o termómetro. Por baixo está um {clima}, onde {mecanica}.",
     ],
   },
 };
