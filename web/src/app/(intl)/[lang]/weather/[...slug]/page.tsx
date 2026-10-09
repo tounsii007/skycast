@@ -36,6 +36,7 @@ import { itCityCopy, itCityTitle } from "@/lib/seo/it-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { elCityCopy, elCityTitle } from "@/lib/seo/el-city-copy";
 import { ruCityCopy, ruCityTitle } from "@/lib/seo/ru-city-copy";
+import { plCityProfile, plCityTitle } from "@/lib/seo/pl-city-copy";
 import { jaCityCopy, jaCityTitle } from "@/lib/seo/ja-city-copy";
 import { composeMetaDesc, fitMetaDesc } from "@/lib/seo/meta-description";
 
@@ -146,6 +147,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // bekend is, staat haaks op de aanname — "weekend" haalt 2 van de 199 aanvullijsten,
     // terwijl een WEEKDAG er 153 haalt ("weer rotterdam zaterdag"). Dat is een eigen passage.
     const nlTitle = variant ? undefined : nlCityTitle(label, lang, r.city);
+    const plTitle = variant ? undefined : plCityTitle(label, lang, r.city);
     // Und dasselbe für japanische Orte auf der japanischen Fassung. Die gemeinsame Vorlage sagt
     // 「16日間予報」, und 16日間 kommt in Japan in NULL von 132 gemessenen
     // Autovervollständigungslisten vor; umgekehrt fehlte 「明日」, die häufigste Fortsetzung
@@ -211,7 +213,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const svTitle = variant
       ? svVariantTitle(variant, label, lang, r.city)
       : svCityTitle(label, lang, r.city);
-    const title = clampTitle(alpineTitle ?? deTitle ?? frTitle ?? maghrebTitle ?? ptTitle ?? brTitle ?? lusoTitle ?? nlTitle ?? fiTitle ?? svTitle ?? jaTitle ?? itTitle ?? elTitle ?? ruTitle ?? (vs ? vs.metaTitle[variant!](label) : t.metaTitle(label)));
+    const title = clampTitle(alpineTitle ?? deTitle ?? frTitle ?? maghrebTitle ?? ptTitle ?? brTitle ?? lusoTitle ?? nlTitle ?? plTitle ?? fiTitle ?? svTitle ?? jaTitle ?? itTitle ?? elTitle ?? ruTitle ?? (vs ? vs.metaTitle[variant!](label) : t.metaTitle(label)));
     const description = variant
       ? windowVariantDescription(variant, lang, r.city, vs!.metaDesc[variant](cityLoc, country))
       // Base page: lead with the hand-written profile where one exists (same rule as the (en) twin).
@@ -224,7 +226,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       // deCityProfile. C'est la même chaîne que CityWeather pose dans le corps de la page, donc
       // le snippet et le premier paragraphe disent la même chose. Voir lib/seo/fr-city-copy.
       : composeMetaDesc(
-          cityDescOverride(r.city, lang, cityLoc) ?? deCityProfile(lang, r.city) ?? frCityCopy("weather", lang, r.city) ?? frQuartierPhrase(lang, r.city) ?? maghrebCityCopy("weather", lang, r.city) ?? ptCityCopy("weather", lang, r.city) ?? brCityCopy("weather", lang, r.city) ?? lusoCityCopy("weather", lang, r.city) ?? nlCityProfile(lang, r.city) ?? itCityCopy("weather", lang, r.city) ?? esCityCopy("weather", lang, r.city) ?? jaCityCopy("weather", lang, r.city) ?? elCityCopy("weather", lang, r.city) ?? fiCityCopy("weather", lang, r.city) ?? ruCityCopy("weather", lang, r.city),
+          cityDescOverride(r.city, lang, cityLoc) ?? deCityProfile(lang, r.city) ?? frCityCopy("weather", lang, r.city) ?? frQuartierPhrase(lang, r.city) ?? maghrebCityCopy("weather", lang, r.city) ?? ptCityCopy("weather", lang, r.city) ?? brCityCopy("weather", lang, r.city) ?? lusoCityCopy("weather", lang, r.city) ?? nlCityProfile(lang, r.city) ?? plCityProfile(lang, r.city) ?? itCityCopy("weather", lang, r.city) ?? esCityCopy("weather", lang, r.city) ?? jaCityCopy("weather", lang, r.city) ?? elCityCopy("weather", lang, r.city) ?? fiCityCopy("weather", lang, r.city) ?? ruCityCopy("weather", lang, r.city),
           t.metaDesc(cityLoc, country),
         );
     // VERIFIED canonical — same rule as the (en) twin (lib/seo/city-canonical).
@@ -301,6 +303,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ? ptVariantTitle(variant, cityLoc, lang, fb)
       : ptCityTitle(cityLoc, lang, fb);
     const nlFbTitle = variant ? undefined : nlCityTitle(cityLoc, lang, fb);
+    const plFbTitle = variant ? undefined : plCityTitle(cityLoc, lang, fb);
     // Dieselbe Gleichbehandlung für den japanischen Titel: ein geokodierter japanischer Ort
     // bekommt ihn ebenso wie der kuratierte Nachbar, sonst trägt genau er weiter 「16日間」.
     const jaFbTitle = variant ? undefined : jaCityTitle(cityLoc, lang, fb);
@@ -333,7 +336,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const svFbTitle = variant
       ? svVariantTitle(variant, cityLoc, lang, fb)
       : svCityTitle(cityLoc, lang, fb);
-    const title = clampTitle(alpineFbTitle ?? deFbTitle ?? ptFbTitle ?? brFbTitle ?? lusoFbTitle ?? nlFbTitle ?? fiFbTitle ?? svFbTitle ?? jaFbTitle ?? itFbTitle ?? elFbTitle ?? ruFbTitle ?? (vs ? vs.metaTitle[variant!](cityLoc) : t.metaTitle(cityLoc)));
+    const title = clampTitle(alpineFbTitle ?? deFbTitle ?? ptFbTitle ?? brFbTitle ?? lusoFbTitle ?? nlFbTitle ?? plFbTitle ?? fiFbTitle ?? svFbTitle ?? jaFbTitle ?? itFbTitle ?? elFbTitle ?? ruFbTitle ?? (vs ? vs.metaTitle[variant!](cityLoc) : t.metaTitle(cityLoc)));
     // E a descricao recebe o mesmo tratamento que o titulo acaba de receber. Ate aqui este
     // ramo entregava a vorlage crua, igual para todas as cidades que por aqui passam, enquanto
     // o ramo curado acima ja liderava com o paragrafo proprio do lugar. Medido a 06.10.2026 no
