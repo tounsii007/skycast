@@ -1033,8 +1033,34 @@ describe("Lagesatz für deutsche Orte ohne Fakteneintrag", () => {
     deCityProfile("de", { countryCode: "DE", slug, name: name(slug) })!;
 
   it("hat Einträge, und zwar eine dreistellige Zahl", () => {
-    // Eine Sonde, die nichts liest, ist grün und wertlos. 132 bei der Einführung.
-    expect(ORTE.length).toBeGreaterThan(100);
+    // Eine Sonde, die nichts liest, ist grün und wertlos. 132 bei der Einführung (08.10.2026),
+    // 137 nach der Erweiterung der Reichweite auf 22 km (09.10.). Die Zahl darf steigen.
+    expect(ORTE.length).toBeGreaterThanOrEqual(137);
+  });
+
+  it("wählt den Bezugsort nicht blind nach Nähe", () => {
+    // Die Zusage ist konkret: die Stadtteile, deren Anker am 09.10.2026 auf einen Vorort zeigte,
+    // zeigen jetzt auf ihre Stadt. Das ist die Liste, die den Mangel ausgelöst hat – sie steht
+    // hier als Zusage, damit eine Neuerzeugung der Tabelle sie nicht still zurückdreht.
+    const SOLL: Record<string, string> = {
+      poppenbuttel: "Hamburg", sasel: "Hamburg", schnelsen: "Hamburg",
+      zehlendorf: "Berlin", staaken: "Berlin", vegesack: "Bremen",
+      ohligs: "Solingen", kalk: "Köln", "stuttgart-muhlhausen": "Stuttgart",
+      lutgendortmund: "Dortmund",
+      // Und die drei, die absichtlich bei ihrem Nachbarort bleiben – die Zahlen stehen im
+      // Dateikopf von de-city-districts.ts. Sie sind mit aufgeführt, damit ein stilles
+      // Verschieben der Decke auffällt.
+      buer: "Gladbeck", langendreer: "Witten", wattenscheid: "Gelsenkirchen",
+      // Und die vier, bei denen der NÄCHSTE schon der richtige war.
+      neheim: "Arnsberg", opladen: "Leverkusen", gonsenheim: "Mainz", neubruck: "Grevenbroich",
+    };
+    const falsch: string[] = [];
+    for (const [slug, ort] of Object.entries(SOLL)) {
+      const l = DE_ORTSLAGEN[slug];
+      if (!l) falsch.push(`${slug}: fehlt in der Tabelle`);
+      else if (l.ort !== ort) falsch.push(`${slug}: ${l.ort} statt ${ort}`);
+    }
+    expect(falsch.join("\n"), `${falsch.length} Bezugsorte abweichend`).toBe("");
   });
 
   it("liefert nichts in einer anderen Sprache und nichts außerhalb Deutschlands", () => {
@@ -1069,12 +1095,14 @@ describe("Lagesatz für deutsche Orte ohne Fakteneintrag", () => {
   });
 
   it("bleibt innerhalb der gemessenen Reichweite", () => {
-    // Über 15 km ist der Ort kein brauchbarer Anker mehr, und darunter ist die Himmelsrichtung
-    // bei weniger als 2 km Rauschen – darum fängt der Satz dort anders an.
+    // Über 22 km ist der Ort kein brauchbarer Anker mehr, und darunter ist die Himmelsrichtung
+    // bei weniger als 2 km Rauschen – darum fängt der Satz dort anders an. Die Reichweite war
+    // bis zum 09.10.2026 15 km; das schloss fünf indexierbare Seiten aus, darunter `bergedorf`
+    // mit der stärksten Nachfrage der Menge.
     for (const s of ORTE) {
       const l = DE_ORTSLAGEN[s];
       expect(l.km, `${s}: ${l.km} km`).toBeGreaterThan(0);
-      expect(l.km, `${s}: ${l.km} km`).toBeLessThanOrEqual(15);
+      expect(l.km, `${s}: ${l.km} km`).toBeLessThanOrEqual(22);
       if (l.km < 2) expect(satz(s), s).toContain("mitten in");
       // ASCII-blind war die erste Fassung: sie prüfte „ost" und „sued", die Richtung heißt
       // aber „östlich" und „südlich". Hier stehen die acht Adjektive ausgeschrieben.
