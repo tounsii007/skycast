@@ -115,6 +115,7 @@ export type GbCityView =
   | "soaring"
   | "confidence"
   | "flood"
+  | "river"
   | "outdoor";
 
 /** What the caller has to know about the place — a subset of `City`. */
@@ -227,12 +228,52 @@ const TEMPLATES: Record<GbCityView, Templates> = {
     "Forecast accuracy for {name} is not one number but a different number for each quantity. The city lies {setting}. {Signature}. Temperature holds up further ahead than rainfall does, and the position of a shower band in {nation} is the first thing to become unreliable.",
   ],
   flood: [
+    // THE BRITISH FLOOD VOCABULARY, measured 09.10.2026 over 20 UK cities without a US twin:
+    //   flood map       19/20, median rank 1, FIRST suggestion for 11 of them
+    //   flood risk      19/20, median 3
+    //   flood warning   16/20  ·  flood alert 15/20  ·  flood defences 8/20
+    // "flood map" is the strongest single term in this whole view and the templates carried it
+    // nowhere. ALERT and DEFENCES are Environment Agency words and have no US counterpart — the
+    // American market says "flood zone", "flood watch" and "floodplain" instead (see
+    // us-city-copy), which is why these two template sets cannot be shared.
+    //
     // NOT "and the coast follows a surge" as a property of this city: the template runs over 95
     // places and most of them are inland, so Cambridge was being told about its coast. Phrased
     // as the three mechanisms that exist in {area}, it is true wherever it renders.
-    "Flood risk around {name} has more than one source, and the city lies {setting}. {Signature}. Across {area} rivers respond to days of rain falling on already wet ground, surface water to a single intense hour, and tidal reaches to a surge arriving at high water — three different warnings from one forecast.",
-    "{name} lies {setting}. {Second}. A flood warning in {nation} is issued against a level rather than a rainfall total, because what matters is how saturated the catchment already was when the rain arrived.",
-    "What floods around {name} is decided by the catchment upstream as much as by the rain overhead. The city sits {setting}. {Signature}. The wettest month on the long-run figures is {wettest}, and across {nation} the worst river flooding comes when a wet autumn runs into a wet start to winter.",
+    // THE SAME MISTAKE, CAUGHT TWICE. The first draft told inland Cambridge about its coast; the
+    // rewrite moved the claim up one level to {area} and told landlocked Staffordshire about its
+    // tidal reaches. A template that runs over 95 counties may assert a mechanism EXISTS in
+    // Britain and that a flood map distinguishes them — it may not assert that this place has
+    // all three. "where there is one" is doing real work in that last clause.
+    "Flood risk around {name} has more than one source, and the city lies {setting}. {Signature}. A flood map for {area} is worth reading for that reason: a river responds to days of rain on already wet ground, surface water to a single intense hour, and a tidal reach, where there is one, to a surge arriving at high water.",
+    // The alert/warning distinction is the Environment Agency's own and it is what the two
+    // measured terms actually MEAN, so naming both earns them honestly rather than by repetition:
+    // a flood alert is "flooding is possible, be prepared", a flood warning is "flooding is
+    // expected, act now".
+    "{name} lies {setting}. {Second}. In {nation} a flood alert means flooding is possible and a flood warning means it is expected, and both are issued against a river level rather than a rainfall total — because what matters is how saturated the catchment already was when the rain arrived.",
+    "What floods around {name} is decided by the catchment upstream as much as by the rain overhead. The city sits {setting}. {Signature}. The wettest month on the long-run figures is {wettest}, and the flood defences along a river in {nation} are built to a return period rather than to the worst thing that can happen.",
+  ],
+  // RiverFlood.tsx renders TWO routes — /flood-risk and /river-weather — and takes a `variant`
+  // prop for it. Until now gbCityCopy was called with a hard-wired "flood", so a reader who
+  // landed on /river-weather/<city> got a paragraph about flood risk instead of about the river.
+  //
+  // THIS IS A READING FIX, NOT A RANKING ONE, and the distinction is worth stating because the
+  // memory note on this defect overstates it. /river-weather carries a CROSS-CANONICAL onto its
+  // flood-risk twin — the route's own comment says it "consolidates ALL ranking signals to its
+  // flood-risk twin so the two never self-cannibalise". So the duplicate paragraph was never
+  // competing with itself in the index; it was simply the wrong text for the page a visitor had
+  // opened. Eleven of the twelve layers still pass "flood" here; five (ch, capital, au, maghreb,
+  // it) already pass the variant through.
+  river: [
+    "What a river level near {name} is doing is a question about the catchment rather than about the sky overhead. The city lies {setting}. {Signature}. Across {area} the level answers to rain that fell upstream, which is why it can still be climbing on a day that is dry here.",
+    "{name} lies {setting}. {Second}. A river level in {nation} is read as a trend and not as a reading: the direction over the past few days says more than the number on any one of them.",
+    // NO month placeholder here, deliberately, and it is the pair with `flood` that decides it.
+    // flood[2] needs {wettest}; if this one needed it too, then for a city without a rain record
+    // BOTH views would be down to the same two fillable forms and the two pages would open
+    // alike again — which is the very thing passing the variant through was meant to end. Read
+    // for Sheffield and Leeds, who have no {wettest}: with three fillable forms here the pair
+    // diverges from the first sentence.
+    "Water passing {name} is fed from upstream and arrives with a lag. The city sits {setting}. {Signature}. Across {nation} the size of the catchment sets that lag — hours on a short, steep river and days on a long, flat one — so a crest can pass through after the sky has cleared.",
   ],
   outdoor: [
     "Being outdoors in {name} is mostly a question of rain and wind rather than temperature, and the city lies {setting}. {Signature}. Across {area} the planning problem is that a day is rarely wet all through: the useful thing to know is which hours are dry.",
@@ -376,7 +417,15 @@ export function gbCityCopy(view: GbCityView, lang: string, place: GbCityPlace): 
   // The name goes in LOCALIZED, not raw: the place store carries the canonical spelling, and
   // for English that is what the reader expects to see.
   const name = localizedCity(place.name, "en", place.countryCode);
-  const start = pick(pool.length, place.slug!.toLowerCase(), view);
+  // `river` is OFFSET AGAINST `flood` rather than drawn independently, and this is the one
+  // coupling in the file. The two views are rendered by the same component from the same data,
+  // and a visitor moving from /flood-risk to /river-weather sees both — so with independent
+  // draws a third of the cities opened those two pages on the same template (read for Sheffield,
+  // which did). Taking flood's index and stepping one past it guarantees a different shape for
+  // every city, at no cost to the spread within either view.
+  const seedView = view === "river" ? "flood" : view;
+  const drawn = pick(pool.length, place.slug!.toLowerCase(), seedView);
+  const start = view === "river" ? (drawn + 1) % pool.length : drawn;
   // Rotate from the picked position so a city whose first choice needs an absent field still
   // gets a paragraph rather than none. The middle template needs no optional field, so the
   // rotation always terminates in a filled string.
