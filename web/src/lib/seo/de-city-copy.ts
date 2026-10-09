@@ -406,10 +406,30 @@ export function deCityProfile(lang: string, place: DeCityPlace): string | undefi
  *
  * Der Aufrufer gibt das Ergebnis unverändert an `clampTitle` weiter; gekürzt wird hier nichts.
  */
+const CITY_TITEL = "Wetter {ort} heute & morgen – 16 Tage";
+
+/**
+ * Für den Wächter: die rohe Vorlage des Haupt-Ortstitels.
+ *
+ * Sie steht hier aus demselben Grund wie `FR_CITY_TITRE` in fr-city-copy.ts. Die Prüfung in
+ * forecast-horizon.test.ts las bis zum 09.10.2026 den QUELLTEXT dieser Datei mit der Nadel
+ * /return `Wetter \$\{label\} heute & morgen – (\d+)-Tage-Trend`/, und 5ea2f153 (v1.40.45) hat
+ * den Schwanz gemessen auf „– 16 Tage“ gekürzt. Die Nadel zeigte danach ins Leere — derselbe
+ * Ausfall, den dieselbe Datei für fr und pt schon zweimal dokumentiert hat.
+ *
+ * Ein Export kann nicht blind werden: eine umformulierte Vorlage kann die Prüfung nur noch
+ * widerlegen, nicht mehr übersehen. Und weil ein Export auch von der Funktion abdriften könnte,
+ * die er beschreibt, prüft der Wächter BEIDE Seiten — die Zahl in der Vorlage und den Titel, den
+ * `deCityTitle` daraus wirklich baut.
+ */
+export const DE_CITY_TITEL: string = CITY_TITEL;
+
 export function deCityTitle(label: string, lang: string, place: DeCityPlace): string | undefined {
   if (lang !== "de") return undefined;
   if (place.countryCode?.toUpperCase() !== "DE") return undefined;
-  return `Wetter ${label} heute & morgen – 16 Tage`;
+  // Funktion statt Zeichenkette als Ersatz: in `String.replace` wäre ein `$` im Ortsnamen ein
+  // Steuerzeichen ($&, $'), und der Name kommt von außen.
+  return CITY_TITEL.replace("{ort}", () => label);
 }
 
 /**

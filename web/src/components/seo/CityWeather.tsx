@@ -55,7 +55,7 @@ import { brCityCopy, brCityFaq } from "@/lib/seo/br-city-copy";
 import { lusoCityCopy, lusoCityFaq } from "@/lib/seo/lusofonia-city-copy";
 import { itCityCopy, itCityFaq } from "@/lib/seo/it-city-copy";
 import { nlCityFaq, nlCityProfile } from "@/lib/seo/nl-city-copy";
-import { plCityFaq, plCityProfile } from "@/lib/seo/pl-city-copy";
+import { fiCityCopy } from "@/lib/seo/fi-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { jaCityCopy } from "@/lib/seo/ja-city-copy";
 import { elCityCopy, elCityFaq } from "@/lib/seo/el-city-copy";
@@ -948,7 +948,14 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // unterhalb von 50.000 Einwohnern ueberhaupt indexiert wird — bisher gar keinen eigenen Satz.
   const cityProfile = variant
     ? null
-    : (cityDescOverride(city, lang, cityLoc) ?? deCityProfile(lang, city) ?? frCityCopy("weather", lang, city) ?? frQuartierPhrase(lang, city) ?? maghrebCityCopy("weather", lang, city) ?? ptCityCopy("weather", lang, city) ?? brCityCopy("weather", lang, city) ?? lusoCityCopy("weather", lang, city) ?? nlCityProfile(lang, city) ?? plCityProfile(lang, city) ?? itCityCopy("weather", lang, city) ?? esCityCopy("weather", lang, city) ?? jaCityCopy("weather", lang, city) ?? elCityCopy("weather", lang, city)
+    : (cityDescOverride(city, lang, cityLoc) ?? deCityProfile(lang, city) ?? frCityCopy("weather", lang, city) ?? frQuartierPhrase(lang, city) ?? maghrebCityCopy("weather", lang, city) ?? ptCityCopy("weather", lang, city) ?? brCityCopy("weather", lang, city) ?? lusoCityCopy("weather", lang, city) ?? nlCityProfile(lang, city) ?? itCityCopy("weather", lang, city) ?? esCityCopy("weather", lang, city) ?? jaCityCopy("weather", lang, city) ?? elCityCopy("weather", lang, city)
+        // Und derselbe Fall auf Finnisch, HINTER cityDescOverride und damit hinter den zehn
+        // handgeschriebenen finnischen Portraets (helsinki, espoo, tampere, turku, vantaa,
+        // oulu, lahti, kuopio, jyvaskyla, rovaniemi): die bleiben, was sie sind. Die
+        // restlichen sechsundsechzig Orte der Tabelle hatten auf der Hauptseite — der
+        // einzigen, die unter 50.000 Einwohnern ueberhaupt indexiert — keinen eigenen Satz,
+        // nur den aus dem Breitengrad erzeugten. Siehe lib/seo/fi-city-copy.
+        ?? fiCityCopy("weather", lang, city)
         // And the English paragraph for Egypt, Libya, Mauritania and Western Sahara, last in
         // the chain because it is the widest of the English doors: 144 of the 186 cities over
         // 50,000 in those four countries carry no hand-written portrait, so their main page had

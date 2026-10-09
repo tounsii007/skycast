@@ -40,6 +40,8 @@ import { OUTLOOK_CITIES } from "@/lib/outlook-cities";
 import {
   FR_CC,
   FR_VILLES,
+  FR_HOMONYME_SLUGS,
+  frTerritoire,
   CLIMAT_NOM,
   CLIMAT_MECANIQUE,
   CLIMAT_MECANIQUE_2,
@@ -785,9 +787,146 @@ describe("fr-city-copy: die eigenen Titel der Nebenansichten", () => {
     expect(sansTete.slice(0, 8).join("\n")).toBe("");
   });
 
+  // ── DIE VIERTE NULL: KEINE ZWEI SEITEN MIT DEM GLEICHEN <title> ────────────────────────
+  //
+  // Die drei Nullen darueber messen jeden Titel FUER SICH — Budget, eingesetzte Ortsform,
+  // Leitwort — und waren am 09.10.2026 alle gruen, waehrend achtzehn Seitenpaare buchstaben-
+  // gleiche Titel auslieferten. Der Defekt ist keine Eigenschaft eines Titels, sondern eine
+  // Eigenschaft des PAARES, also sieht ihn kein Test, der einen Titel ansieht.
+  //
+  // Die Ursache war nie der Deckel und nie der Namensschutz: es ist echte Homonymie. Dieselben
+  // Ortsnamen gibt es auf dem Festland UND auf La Réunion, und die Vorlagen nannten nur den
+  // Namen. Saint-Denis de La Réunion hat 154.765 Einwohner, Saint-Denis in Seine-Saint-Denis
+  // 96.128 — zwei indexierbare Seiten, also genau der Fall, aus dem die Search Console
+  // „Duplicate title tags" macht und Google eine der beiden als Dublette aussortiert.
+  const TITRES_DE = (cle: string) => {
+    const label = etikett(cle);
+    const out = new Map<string, string>();
+    const principal = frCityTitle(label, "fr", ortVon(cle));
+    if (principal) out.set("__principale", principal);
+    for (const vue of FR_VUE_TITRE_VUES) {
+      const t = frViewTitle(vue, label, "fr", ortVon(cle));
+      if (t) out.set(vue, t);
+    }
+    return out;
+  };
+
+  it("liefert die vierte Null: kein <title> zweimal, ueber die ganze Tabelle mal alle Ansichten", () => {
+    const parTitre = new Map<string, string[]>();
+    let gezaehlt = 0;
+    for (const cle of CLES) {
+      for (const [vue, t] of TITRES_DE(cle)) {
+        gezaehlt++;
+        const cle2 = `${vue}\u0000${t}`;
+        const vu = parTitre.get(cle2);
+        if (vu) vu.push(cle);
+        else parTitre.set(cle2, [cle]);
+      }
+    }
+    // Gemessen am 09.10.2026: 631 Schluessel, neun Titelfunktionen (die Hauptseite und acht
+    // Ansichten), 5.129 gerenderte Titel — `surf` schweigt auf 550 Binnenlandgemeinden.
+    expect(gezaehlt).toBe(5129);
+    const collisions = [...parTitre]
+      .filter(([, v]) => v.length > 1)
+      .map(([k, v]) => `${k.split("\u0000")[0]}: «${k.split("\u0000")[1]}» → ${v.join(" + ")}`)
+      .sort();
+    expect(collisions.join("\n")).toBe("");
+  });
+
+  it("nennt die drei Namenspaare NAMENTLICH — sonst wird der Fall wieder unsichtbar", () => {
+    // Ohne diese Liste steht die vierte Null allein da, und eine Null beweist nicht, dass die
+    // Messung ueberhaupt etwas angesehen hat. Die drei Paare sind die Grundgesamtheit, aus der
+    // sie entsteht; wird diese Pruefung rot, ist entweder ein Name dazugekommen (dann gehoert
+    // er hinein) oder die Tabelle hat eine Zeile verloren.
+    expect(FR_HOMONYME_SLUGS).toEqual(["saint-denis", "saint-leu", "saint-louis"]);
+    for (const [slug, metropole, outremer] of [
+      ["saint-denis", "fr/saint-denis", "re/saint-denis"],
+      ["saint-leu", "fr/saint-leu", "re/saint-leu"],
+      ["saint-louis", "fr/saint-louis", "re/saint-louis"],
+    ]) {
+      expect(FR_VILLES[metropole], metropole).toBeDefined();
+      expect(FR_VILLES[outremer], outremer).toBeDefined();
+      expect(etikett(metropole), slug).toBe(etikett(outremer));
+      const a = TITRES_DE(metropole);
+      const b = TITRES_DE(outremer);
+      // Beide Seiten gibt es, auf derselben Ansicht, mit demselben Etikett — und trotzdem
+      // nie denselben Titel. Das ist die Zusage; die Zaehlung darueber ist ihr Beweis.
+      let gemeinsam = 0;
+      for (const [vue, t] of a) {
+        const u = b.get(vue);
+        if (!u) continue;
+        gemeinsam++;
+        expect(t, `${slug}/${vue}`).not.toBe(u);
+        // Und das unterscheidende Merkmal steht im KOPF, vor dem Trennzeichen: clampTitle gibt
+        // den Schwanz zuerst auf, ein Merkmal im Schwanz waere auf halben Seiten weg.
+        const tete = (s: string) => s.split(" — ")[0];
+        expect(tete(t), `${slug}/${vue}: Kopf traegt kein Merkmal`).not.toBe(tete(u));
+      }
+      // Die Hauptseite und die sieben Ansichten, die das Festland rendert (ohne `surf`).
+      expect(gemeinsam, `${slug}: gemeinsame Ansichten`).toBe(8);
+      // Der Zusatz steht auf der Seite des TERRITORIUMS, nicht auf der des Festlands — die drei
+      // gemessenen Gruende stehen an frTerritoire in fr-city-facts.ts.
+      expect(frTerritoire(ortVon(outremer)), outremer).toBe("La Réunion");
+      expect(frTerritoire(ortVon(metropole)), metropole).toBeUndefined();
+      for (const t of a.values()) expect(t, metropole).not.toContain("(La Réunion)");
+    }
+  });
+
+  it("zaehlt die Gegenfrage, die ueber den Umfang entscheidet: KEIN Homonym im Inland", () => {
+    // Die Schluessel sind eindeutig, die ETIKETTEN muessen es nicht sein — und was man an der
+    // Zahl 3 nicht sieht, ist, wo diese drei liegen. Gemessen am 09.10.2026: kein Paar
+    // innerhalb des Festlands, keines zwischen zwei Ueberseegebieten. Waere eines dabei, waere
+    // „der Zusatz traegt das Territorium" die falsche Regel — zwei Festlandgemeinden haben
+    // dasselbe.
+    for (const slug of FR_HOMONYME_SLUGS) {
+      const art = CLES.filter((c) => c.slice(c.indexOf("/") + 1) === slug).map((c) => c.split("/")[0]);
+      expect(art.length, slug).toBe(2);
+      expect([...art].sort(), slug).toEqual(["fr", "re"]);
+    }
+    // Und die Ableitung selbst: Etikett-Homonyme SIND Slug-Homonyme. Haette ein Ortsspeicher-
+    // Etikett zwei verschiedene Slugs auf denselben Namen gebracht, wuerde FR_HOMONYMES das
+    // Paar nicht sehen und die vierte Null waere ein Zufall.
+    const parEtikett = new Map<string, string[]>();
+    for (const cle of CLES) {
+      const e = etikett(cle);
+      const vu = parEtikett.get(e);
+      if (vu) vu.push(cle);
+      else parEtikett.set(e, [cle]);
+    }
+    const dupE = [...parEtikett]
+      .filter(([, v]) => v.length > 1)
+      .map(([e, v]) => `${e}: ${v.join(" + ")}`)
+      .sort();
+    expect(dupE).toEqual([
+      "Saint-Denis: fr/saint-denis + re/saint-denis",
+      "Saint-Leu: re/saint-leu + fr/saint-leu",
+      "Saint-Louis: re/saint-louis + fr/saint-louis",
+    ]);
+  });
+
+  it("fasst nur die kollidierenden Seiten an — achtzehn Titel, nicht 5.129", () => {
+    // Ein Merkmal auf 631 Titel zu verteilen, kostet 631-mal ein Schwanzwort, um achtzehn
+    // Seiten zu retten. Diese Zahl ist deshalb die eigentliche Zusage des Korrektivs: waechst
+    // sie, ohne dass die Tabelle gewachsen ist, feuert die Bedingung zu breit.
+    const avec: string[] = [];
+    for (const cle of CLES) {
+      for (const [vue, t] of TITRES_DE(cle)) {
+        if (t.includes("(La Réunion)")) avec.push(`${cle}/${vue}`);
+      }
+    }
+    expect(avec.length).toBe(18);
+    // Die sechs Ansichten OHNE eigenes Unterscheidungsmerkmal, und nur die: die Hauptseite und
+    // `farming` tragen den Code postal (zwei Homonyme haben nie denselben), `surf` schweigt im
+    // Binnenland, also gibt es dort kein zweites Titel und keine Kollision.
+    const vues = [...new Set(avec.map((s) => s.split("/")[2]))].sort();
+    expect(vues).toEqual(["air", "fire", "flood", "heat", "nowcast", "pollen"]);
+    expect([...new Set(avec.map((s) => s.split("/").slice(0, 2).join("/")))].sort())
+      .toEqual(["re/saint-denis", "re/saint-leu", "re/saint-louis"]);
+  });
+
   // ── UND WARUM DIESER WAECHTER DIE QUELLE LIEST UND NICHT DAS VERHALTEN ──────────────────
   //
-  // Weil das Verhalten heute IDENTISCH ist. Gemessen am 09.10.2026, 626 Orte mal sechs
+  // Weil das Verhalten heute IDENTISCH ist. Gemessen am 09.10.2026, 631 Orte mal acht
   // Ansichten, einmal mit `label` und einmal mit `frKeep(titre, label)` als `keep`: Zeichen
   // fuer Zeichen dieselben Titel. Der Grund steht in title-clamp.ts — ein verworfenes `keep`
   // aendert nur, WELCHEN Trennpunkt die Suche nimmt, und da der Kopf jedes dieser Gabarite

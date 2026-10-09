@@ -38,7 +38,7 @@ import { deCityCopy } from "@/lib/seo/de-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { maghrebCityCopy } from "@/lib/seo/maghreb-city-copy";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
-import { plCityCopy } from "@/lib/seo/pl-city-copy";
+import { fiCityCopy } from "@/lib/seo/fi-city-copy";
 import { jaCityCopy } from "@/lib/seo/ja-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { brCityCopy } from "@/lib/seo/br-city-copy";
@@ -282,10 +282,11 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
   // van deze pagina (lib/seo/nl-city-copy). Overal elders undefined, en de aanroeper laat
   // haar dan weg — in het slechtste geval ontbreekt er dus een alinea.
   const nlContext = nlCityCopy("mountain", lang, city);
-  // Polski akapit, wyłącznie dla polskich miejscowości na polskiej wersji tej strony
-  // (lib/seo/pl-city-copy). Wszędzie indziej undefined, a wywołujący wtedy go pomija — w
-  // najgorszym razie brakuje więc akapitu, nigdy nie pojawia się akapit błędny.
-  const plContext = plCityCopy("mountain", lang, city);
+  // Finnischer Absatz, nur fuer finnische Orte auf der finnischen Fassung dieser Seite
+  // (lib/seo/fi-city-copy). Die gemeinsame finnische Reihe sagt „16 päivän ennuste" — ein
+  // Horizontwort, das in NULL von 199 gemessenen Autovervollstaendigungslisten vorkommt;
+  // gesucht werden 10 vrk und 15 vrk. undefined ueberall sonst, und ViewProse verwirft das.
+  const fiContext = fiCityCopy("mountain", lang, city);
   // Y el párrafo español para los municipios españoles, con la misma puerta: lengua `es`
   // Y país ES. Fuera de ahí devuelve undefined y ViewProse lo descarta.
   const esContext = esCityCopy("mountain", lang, city);
@@ -552,7 +553,7 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
       <AdInArticle />
 
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[siteStory, sunContext, deContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, plContext, itContext, esContext, jaContext, elContext]} />
+      <ViewProse paragraphs={[siteStory, sunContext, deContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, fiContext, itContext, esContext, jaContext, elContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

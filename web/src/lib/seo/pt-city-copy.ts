@@ -665,6 +665,15 @@ export function ptViewTitle(
   // orçamento, porque `ps()` passa pelo maybeClampTitle e esta via — deViewTitle, frViewTitle,
   // ptViewTitle — não passa por nada. Um título que o Google corta aos sessenta perde
   // exactamente a cauda que o distingue, e perde-a em TODAS as cidades ao mesmo tempo.
+  //
+  // E SEM `keep`, DE PROPÓSITO — medido a 09.10.2026, não suposto. O `clampTitle` só protege um
+  // `keep` que ENCONTRA (`keepArg && s.includes(keepArg)`), e por isso as camadas que ALTERAM o
+  // nome ao interpolá-lo têm de lhe dar a forma inserida e não a etiqueta: a francesa com
+  // `frKeep` (o artigo próprio, «Le Kram» → «au Kram») e a grega com `elKeep` (o acusativo,
+  // «Πειραιάς» → «στον Πειραιά»). Aqui a `comPrep` constrói «${PREP} ${nome}», ou seja um
+  // PREFIXO, e o nome fica sempre inteiro: 193 × 2 títulos medidos, ZERO sem a etiqueta e zero
+  // acima do orçamento. Não há forma alterada a proteger — quem puser aqui uma contracção que
+  // toque no nome, passa a precisar de um `keep` como as outras duas.
   return clampTitle(VISTA_TITULOS[view].replace("{emCity}", comPrep("em", label, f?.art)));
 }
 

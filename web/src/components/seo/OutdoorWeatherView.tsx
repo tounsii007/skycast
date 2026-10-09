@@ -33,7 +33,7 @@ import { deCityCopy } from "@/lib/seo/de-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { maghrebCityCopy } from "@/lib/seo/maghreb-city-copy";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
-import { plCityCopy } from "@/lib/seo/pl-city-copy";
+import { fiCityCopy } from "@/lib/seo/fi-city-copy";
 import { jaCityCopy } from "@/lib/seo/ja-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { brCityCopy } from "@/lib/seo/br-city-copy";
@@ -162,10 +162,11 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
   // van deze pagina (lib/seo/nl-city-copy). Overal elders undefined, en de aanroeper laat
   // haar dan weg — in het slechtste geval ontbreekt er dus een alinea.
   const nlContext = nlCityCopy("outdoor", lang, city);
-  // Polski akapit, wyłącznie dla polskich miejscowości na polskiej wersji tej strony
-  // (lib/seo/pl-city-copy). Wszędzie indziej undefined, a wywołujący wtedy go pomija — w
-  // najgorszym razie brakuje więc akapitu, nigdy nie pojawia się akapit błędny.
-  const plContext = plCityCopy("outdoor", lang, city);
+  // Finnischer Absatz, nur fuer finnische Orte auf der finnischen Fassung dieser Seite
+  // (lib/seo/fi-city-copy). Die gemeinsame finnische Reihe sagt „16 päivän ennuste" — ein
+  // Horizontwort, das in NULL von 199 gemessenen Autovervollstaendigungslisten vorkommt;
+  // gesucht werden 10 vrk und 15 vrk. undefined ueberall sonst, und ViewProse verwirft das.
+  const fiContext = fiCityCopy("outdoor", lang, city);
   // El párrafo español para municipios españoles — misma puerta, lengua `es` y país ES.
   const esContext = esCityCopy("outdoor", lang, city);
   // Japanischer Absatz, nur fuer japanische Orte auf der japanischen Fassung
@@ -299,7 +300,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
         {lusoContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{lusoContext}</p>}
         {itContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{itContext}</p>}
         {nlContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{nlContext}</p>}
-        {plContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{plContext}</p>}
+        {fiContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{fiContext}</p>}
         {esContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{esContext}</p>}
         {jaContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{jaContext}</p>}
         {elContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{elContext}</p>}

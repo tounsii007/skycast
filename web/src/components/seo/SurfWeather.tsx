@@ -38,7 +38,7 @@ import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
-import { plCityCopy } from "@/lib/seo/pl-city-copy";
+import { fiCityCopy } from "@/lib/seo/fi-city-copy";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { dayColumnLabel } from "@/lib/day-column";
@@ -80,10 +80,11 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
   // tot 07.10.2026 in GEEN enkele taallaag een alinea. Undefined overal elders — en ook
   // landinwaarts, want een zin over golven hoort niet onder een plaats in Twente.
   const nlContext = nlCityCopy("surf", lang, city);
-  // Polski akapit, wyłącznie dla polskich miejscowości na polskiej wersji tej strony
-  // (lib/seo/pl-city-copy). Wszędzie indziej undefined, a wywołujący wtedy go pomija — w
-  // najgorszym razie brakuje więc akapitu, nigdy nie pojawia się akapit błędny.
-  const plContext = plCityCopy("surf", lang, city);
+  // Finnischer Absatz, nur fuer finnische Orte auf der finnischen Fassung dieser Seite
+  // (lib/seo/fi-city-copy). Die gemeinsame finnische Reihe sagt „16 päivän ennuste" — ein
+  // Horizontwort, das in NULL von 199 gemessenen Autovervollstaendigungslisten vorkommt;
+  // gesucht werden 10 vrk und 15 vrk. undefined ueberall sonst, und ViewProse verwirft das.
+  const fiContext = fiCityCopy("surf", lang, city);
   // Y el español, solo para municipios A ORILLAS del mar. Medido el 07.10.2026: lo que España
   // busca de su costa son las MAREAS (1,00 en Trends ES) antes que las olas (0,55), y desde
   // luego antes que «altura de las olas», que como formulación vale 0. Véase es-city-copy.
@@ -369,8 +370,8 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
       {nlContext && (
         <p className="max-w-[75ch] px-1 text-sm leading-relaxed text-ink-soft">{nlContext}</p>
       )}
-      {plContext && (
-        <p className="max-w-[75ch] px-1 text-sm leading-relaxed text-ink-soft">{plContext}</p>
+      {fiContext && (
+        <p className="max-w-[75ch] px-1 text-sm leading-relaxed text-ink-soft">{fiContext}</p>
       )}
       {ptContext && (
         <p className="max-w-[75ch] px-1 text-sm leading-relaxed text-ink-soft">{ptContext}</p>

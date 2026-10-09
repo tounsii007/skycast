@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { deViewTitle } from "@/lib/seo/de-city-copy";
 import { alpineViewTitle } from "@/lib/seo/alpine-city-copy";
 import { nlViewTitle } from "@/lib/seo/nl-city-copy";
-import { plViewTitle } from "@/lib/seo/pl-city-copy";
+import { fiViewDesc, fiViewTitle } from "@/lib/seo/fi-city-copy";
 import { frViewTitle } from "@/lib/seo/fr-city-copy";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
@@ -64,7 +64,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // met 35 op Trends het grootste Nederlandse weerwoord dat er is, groter dan `weer morgen`,
   // en het stond in 135 van de 199 aanvullijsten — de gedeelde sjabloon noemde het niet.
   const nlTitle = hasRadar ? nlViewTitle("nowcast", cityTitle, lang, city) : undefined;
-  const plTitle = hasRadar ? plViewTitle("nowcast", cityTitle, lang, city) : undefined;
+  // Und das Finnische, UNTER DERSELBEN BEDINGUNG, und hier ist sie am wenigsten eine
+  // Formalitaet: `sadetutka` ist nach Google Trends FI (zwoelf Monate, Mittel rund 30) das
+  // GROESSTE finnische Wetterwort ueberhaupt — groesser als `sääennuste` (rund 7), groesser
+  // als `ilmanlaatu` und `siitepölytiedote` zusammen —, und ein Titel, der es ohne Radar
+  // verspraeche, waere genau deshalb der teuerste Fehlgriff der Schicht. Siehe
+  // lib/seo/fi-city-copy.
+  const fiTitle = hasRadar ? fiViewTitle("nowcast", cityTitle, lang, city) : undefined;
   // Y el español, BAJO LA MISMA CONDICIÓN que el alemán y el neerlandés, y eso no es una
   // formalidad: el título dice «radar de lluvia … en directo», y donde no hay radar sería una
   // promesa sin cobertura. «radar de lluvia» es la forma medida el 06.10.2026, y «en directo» lo
@@ -75,10 +81,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // sur « radar de pluie lille » — et ce que les associées ajoutent est « EN DIRECT ». Il entre
   // donc dans la tête, où il survit partout. Voir lib/seo/fr-city-copy (frViewTitle).
   const title = frViewTitle("nowcast", cityTitle, lang, city)
-    ?? alpineTitle ?? deTitle ?? nlTitle ?? plTitle ?? esTitle ?? nowcastTitle(lang, "metaTitle", hasRadar, { city: cityTitle });
+    ?? alpineTitle ?? deTitle ?? nlTitle ?? fiTitle ?? esTitle ?? nowcastTitle(lang, "metaTitle", hasRadar, { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.
-  const description = cityVerticalDescription("rain", lang, city, nowcastTitle(lang, "metaDesc", hasRadar, { city: cityLoc, country: countryLoc }));
+  // Die finnische BESCHREIBUNG traegt denselben gemessenen Fehler wie der Titel: die
+  // gemeinsame Reihe nennt sadetutka nicht, obwohl es das groesste finnische Wetterwort ist.
+  // Auch sie nur mit Radar, aus demselben Grund wie der Titel eine Zeile weiter oben.
+  const description = (hasRadar ? fiViewDesc("nowcast", cityLoc, lang, city) : undefined)
+    ?? cityVerticalDescription("rain", lang, city, nowcastTitle(lang, "metaDesc", hasRadar, { city: cityLoc, country: countryLoc }));
   const path = cityPath(city).replace("/weather/", "/rain-nowcast/");
   const canonical = `${SITE_URL}/${lang}${path}`;
   const data = await getNowcastCached(city.lat, city.lon);
