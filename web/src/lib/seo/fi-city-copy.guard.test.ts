@@ -19,6 +19,7 @@ import {
   FI_VIEW_DESCS,
   FI_VIEW_TITLES,
   fiCityCopy,
+  fiCityFaq,
   fiCityTitle,
   fiMalli,
   fiViewTitle,
@@ -339,6 +340,68 @@ describe("Typografie — der gemeinsame Waechter sieht diese Datei nicht", () =>
     for (const [key, f] of RIVIT) {
       for (const s of [f.sijainti, f.oma, f.oma2, f.ssa, f.n]) expect(s, key).not.toMatch(/ | /);
     }
+  });
+});
+
+describe("das FAQ", () => {
+  it("schweigt in jeder anderen Sprache und jedem anderen Land", () => {
+    for (const lang of ["en", "de", "sv", "et"]) expect(fiCityFaq(lang, paikka("fi/tampere")), lang).toEqual([]);
+    for (const cc of ["SE", "EE", "AX"]) {
+      expect(fiCityFaq("fi", { name: "Tampere", slug: "tampere", countryCode: cc }), cc).toEqual([]);
+    }
+    expect(fiCityFaq("fi", { name: "Utsjoki", slug: "utsjoki", countryCode: "FI" })).toEqual([]);
+    expect(fiCityFaq("fi", { ...paikka("fi/hollola"), shadowed: true })).toEqual([]);
+  });
+
+  it("stellt die gemessene Frage und keine, die mit dem Schulkalender konkurriert", () => {
+    for (const [key, f] of RIVIT) {
+      const faq = fiCityFaq("fi", paikka(key));
+      expect(faq.length, key).toBeGreaterThanOrEqual(2);
+      // Die erste Frage ist die -ko-Entscheidungsfrage nach dem Regen: 10 von 10 gemessen.
+      expect(faq[0].q, key).toMatch(/^Sataako /);
+      for (const { q, a } of faq) {
+        expect(q.endsWith("?"), `${key}: ${q}`).toBe(true);
+        // `milloin` und `koska` bedienen in Finnland die Schulferien, `onko` die Geschaefte
+        // und `paljonko` die Einwohnerzahlen — gemessen ueber zehn Orte. Keine Frage dieses
+        // FAQ darf mit einer dieser Formen BEGINNEN; im Antworttext sind sie unbedenklich.
+        expect(q, `${key}: ${q}`).not.toMatch(/^(Milloin|Koska|Onko|Kuinka paljon|Montako) /);
+        expect(a.length, `${key}: ${q}`).toBeGreaterThan(160);
+        expect(a, `${key}: ${q}`).not.toMatch(/[’‘“”„—]| /);
+        expect(a, `${key}: ${q}`).not.toMatch(/\{\w+\}/);
+      }
+      // Der Ort kommt in jeder Antwort vor — im Inessiv, so wie die Frage ihn nennt.
+      for (const { a } of faq) expect(a.includes(f.ssa) || a.includes(f.n), key).toBe(true);
+    }
+  });
+
+  it("fragt nach dem Wasser nur dort, wo es eines gibt, und nach dem Schnee nur im Norden", () => {
+    const NORD = new Set(["Lappi", "Kainuu", "Pohjois-Pohjanmaa", "Keski-Pohjanmaa", "Pohjois-Karjala"]);
+    for (const [key, f] of RIVIT) {
+      const fragen = fiCityFaq("fi", paikka(key)).map((x) => x.q).join(" | ");
+      expect(/Kuinka lämmintä vesi/.test(fragen), `${key} Wasserfrage`).toBe(!!f.vesi);
+      // UND SIE MUSS ZUM GEWAESSERTYP PASSEN. Ein Fluss hat keinen Auftrieb: die Antwort, die
+      // vom Landwind und vom tieferen Wasser spricht, gehoert an einen See oder ans Meer. Die
+      // Flussantwort spricht stattdessen vom Schmelzwasser und von der Wasserfuehrung.
+      if (f.vesi) {
+        const a = fiCityFaq("fi", paikka(key)).find((x) => x.q.startsWith("Kuinka lämmintä vesi"))!.a;
+        if (/(joki|virta)$/i.test(f.vesi)) {
+          expect(a, `${key}: Flussantwort`).toMatch(/sulamisvet|virtaama/);
+          expect(a, `${key}: Auftrieb am Fluss`).not.toMatch(/syvemmän veden/);
+        } else {
+          expect(a, `${key}: Seeantwort`).toMatch(/syvemmän veden|laahaa ilman perässä/);
+        }
+      }
+      expect(/on lunta\?/.test(fragen), `${key} Schneefrage`).toBe(NORD.has(f.maakunta));
+    }
+  });
+
+  it("zwei Orte bekommen nicht dieselbe Antwort", () => {
+    // Die Antworten sind FEST formuliert und variieren nur ueber die Karteikarte — genau das
+    // Muster, das bei den Absaetzen 79 % geteilte Wortfolgen erzeugte. Hier ist es vertretbar
+    // (ein FAQ ist eine Antwort auf eine feste Frage), aber woertlich gleich darf es nicht
+    // sein, sonst steht unter 109 Orten 109-mal derselbe Satz.
+    const erste = RIVIT.map(([k]) => fiCityFaq("fi", paikka(k))[0]?.a);
+    expect(new Set(erste).size, "erste Antwort").toBe(RIVIT.length);
   });
 });
 

@@ -387,8 +387,18 @@ export function ruVorlage(view: RuCityView, index: number, f: RuCityFacts): stri
  *     « : сегодня, по часам, на 10 дней »    42 VOLL, 21 auf der zweiten Stufe
  *
  * Der Doppelpunkt spart gegenüber dem Gedankenstrich ein Zeichen und das Komma gegenüber «и»
- * zwei, und das reicht: in der dritten Leiter behalten **alle 63** sowohl «по часам» als auch
- * «на 10 дней». Nur sie ist unten eingebaut.
+ * zwei, und das reicht, damit 101 der 169 Orte ALLE DREI Begriffe behalten.
+ *
+ * UND DANN WAR DIE ZWEITE STUFE FALSCH HERUM, was erst beim Nachrechnen über 169 Orte auffiel.
+ * Sie lautete «по часам и на 10 дней» und opferte damit «сегодня» — den Begriff, den Trends mit
+ * 62,0 führt, gegen einen mit 6,3. Gemessen über die ganze Tabelle:
+ *
+ *     Stufe 2 = «по часам и на 10 дней»   66 Orte ohne «сегодня», 4 ohne «по часам»
+ *     Stufe 2 = «сегодня и на 10 дней»     2 Orte ohne «сегодня», 68 ohne «по часам»
+ *
+ * Also wird das schwächere Wort geopfert, nicht das stärkere. Nur Комсомольск-на-Амуре und
+ * Петропавловск-Камчатский fallen bis auf die letzte Stufe — ihre Präpositive sind 20 und 25
+ * Zeichen lang. Beide behalten «на 10 дней», und das ist die Eigenschaft, die der Wächter prüft.
  *
  * «на месяц» steht NICHT im Titel, obwohl es mit 67,0 der stärkste Horizontbegriff des Marktes
  * ist. Diese Seite zeigt sechzehn Tage und keinen Monat; das Wort wäre ein falsches Etikett, und
@@ -402,8 +412,7 @@ export function ruVorlage(view: RuCityView, index: number, f: RuCityFacts): stri
 // im Titel „Погода в Владивостоке", und das ist falsches Russisch.
 const TITEL_STUFEN: readonly ((vp: string) => string)[] = [
   (vp) => `Погода ${vp}: сегодня, по часам, на 10 дней`,
-  (vp) => `Погода ${vp}: по часам и на 10 дней`,
-  (vp) => `Погода ${vp} сегодня и на 10 дней`,
+  (vp) => `Погода ${vp}: сегодня и на 10 дней`,
   (vp) => `Погода ${vp} на 10 дней`,
 ];
 

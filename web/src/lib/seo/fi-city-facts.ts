@@ -800,6 +800,250 @@ export const FI_KAUPUNGIT: Readonly<Record<string, FiKaupunkiFakta>> = {
     oma: "Loimaan seutu on yhtenäistä viljelylakeutta, ja hallaöinä sen yllä on kylmempää kuin merellisessä Turussa",
     oma2: "Savimaa pidättää vettä, ja pitkän sadejakson jälkeen pellot kuivuvat täällä hitaasti",
   },
+  // ── ZWEITE CHARGE, 09.10.2026: DIE VERWALTUNGSSITZE UNTER 20.000 ─────────────────────────
+  //
+  // Die erste Charge zog die Grenze bei PRIMARY_CITY_MIN_POP (20.000). Das war zu eng: die
+  // Hauptseite kennt neben der Einwohnerschranke die VERWALTUNGSSITZ-AUSNAHME, und die ist
+  // in Finnland kein Randfall. `primaryCityRobots` ruft `cityIndexRobots(…, seatExemption:
+  // true)`, und `ADMIN_SEAT_CODES` enthaelt PPLA3 — den Code, den praktisch jede finnische
+  // Gemeinde traegt.
+  //
+  // An der Produktion nachgesehen statt aus dem Quelltext geschlossen: /fi/weather/finland/
+  // kuusamo, /sodankyla, /inari und /kittila tragen am 09.10.2026 KEIN robots-Meta. Sie sind
+  // also indexierbar, obwohl keiner von ihnen 15.000 Einwohner hat.
+  //
+  // Von 119 gesondeten Orten unter 15.100 sind 74 Verwaltungssitze. Diese Charge nimmt davon
+  // 32: alle 22 ueber 10.000, dazu Hanko und die neun Sitze Lapplands, Kainuus und
+  // Nordkareliens, deren Nachfrage gemessen ist (revontulet, lumitilanne, hiihtoladut). Die
+  // restlichen 42 sind kleiner als 10.000 und liegen im Sueden — sie bleiben offen, und das
+  // ist eine Mengenentscheidung, keine Aussage ueber ihren Wert.
+  "fi/kuusamo": {
+    maakunta: "Pohjois-Pohjanmaa", seutu: "vaara", ssa: "Kuusamossa", n: "Kuusamon",
+    sijainti: "Koillismaan vaarojen keskellä, lähellä Venäjän rajaa",
+    vesi: "Kitkajärvi", vedenN: "Kitkajärven",
+    oma: "Rukan rinteet kohoavat kirkonkylän pohjoispuolella, ja lumi tulee niille lokakuussa ja lähtee vasta toukokuussa",
+    oma2: "Vaarojen väliset laaksot keräävät kylmää ilmaa, ja pakkasyön alin lukema mitataan niiden pohjalta eikä rinteiltä",
+  },
+  "fi/uusikaupunki": {
+    // DIE BOESESTE BEUGUNG DER GANZEN TABELLE: beide Glieder des Namens beugen sich.
+    // „Uusikaupunki" wird im Inessiv zu „UudessaKAUPUNGISSA" und im Genitiv zu
+    // „UudenKAUPUNGIN". Eine Vorlage, die „-ssa" anhaengt, schriebe „Uusikaupunkissa".
+    maakunta: "Varsinais-Suomi", seutu: "saaristo", ssa: "Uudessakaupungissa", n: "Uudenkaupungin",
+    sijainti: "Selkämeren rannalla, matalan ulkosaariston suojassa",
+    vesi: "Selkämeri", vedenN: "Selkämeren",
+    oma: "Matala saaristo jäätyy talvella aikaisin, ja jääpeite muuttaa rannikon sään sisämaan sääksi muutamassa päivässä",
+    oma2: "Lounaisrannikon kevät on maan aikaisin, ja jäiden lähdön jälkeen vesi lämpenee matalissa lahdissa nopeasti",
+  },
+  "fi/loviisa": {
+    maakunta: "Uusimaa", seutu: "saaristo", ssa: "Loviisassa", n: "Loviisan",
+    sijainti: "pitkän merenlahden pohjukassa, itäisen Suomenlahden saaristossa",
+    vesi: "Suomenlahti", vedenN: "Suomenlahden",
+    oma: "Kapea lahti johtaa merituulen suoraan kaupunkiin, ja etelämyrsky nostaa vedenkorkeutta sen pohjukassa enemmän kuin avoimella rannalla",
+    oma2: "Saariston suoja loppuu muutaman kilometrin päässä, ja sen takana aallokko kasvaa nopeasti",
+  },
+  "fi/kempele": {
+    maakunta: "Pohjois-Pohjanmaa", seutu: "rannikko", ssa: "Kempeleessä", n: "Kempeleen",
+    sijainti: "Perämeren rannalla heti Oulun eteläpuolella, tasaisella rantamaalla",
+    vesi: "Perämeri", vedenN: "Perämeren",
+    oma: "Maankohoaminen siirtää rantaviivaa yhä, ja lahden pohjukka on niin matala, että se jäätyy ensimmäisten pakkasten jälkeen",
+    oma2: "Tasainen rantamaa ei katkaise tuulta, ja talvella se kinostaa pellonreunat umpeen nopeasti",
+  },
+  "fi/lapua": {
+    maakunta: "Etelä-Pohjanmaa", seutu: "lakeus", ssa: "Lapualla", n: "Lapuan",
+    sijainti: "Etelä-Pohjanmaan viljelylakeudella, jokivarren savikoilla",
+    vesi: "Lapuanjoki", vedenN: "Lapuanjoen",
+    oma: "Joen vesistössä on vähän järviä, ja siksi sade näkyy sen korkeudessa jo saman vuorokauden aikana",
+    oma2: "Avoin peltoaukea jäähtyy selkeänä yönä nopeasti, ja kevään halla iskee tänne ennen metsäisiä naapureita",
+  },
+  "fi/kankaanpaa": {
+    maakunta: "Satakunta", seutu: "sisamaa", ssa: "Kankaanpäässä", n: "Kankaanpään",
+    sijainti: "Hämeenkankaan harjujakson kupeessa, Pohjois-Satakunnan metsäseudulla",
+    oma: "Harjun karu kangasmaasto kuivuu sateen jälkeen nopeasti, ja metsäpalovaara nousee täällä aikaisemmin kuin savimailla",
+    oma2: "Laajat metsät ympäröivät taajamaa joka suunnalta, ja ne vaimentavat tuulta mutta pidättävät myös aamusumun",
+  },
+  "fi/kauhajoki": {
+    maakunta: "Etelä-Pohjanmaa", seutu: "lakeus", ssa: "Kauhajoella", n: "Kauhajoen",
+    sijainti: "lakeuden eteläreunalla, Hämeenkankaan ja peltoaukeiden rajalla",
+    oma: "Lakeus päättyy tähän ja maasto alkaa nousta, ja se näkyy sademäärässä: harjun puolella sataa enemmän kuin pelloilla",
+    oma2: "Kevättulva on seudun oma sääilmiö, koska tasainen maasto ei johda sulamisvesiä pois",
+  },
+  "fi/ilmajoki": {
+    maakunta: "Etelä-Pohjanmaa", seutu: "lakeus", ssa: "Ilmajoella", n: "Ilmajoen",
+    sijainti: "Kyrönjoen varrella, Etelä-Pohjanmaan vanhimmalla viljelysseudulla",
+    vesi: "Kyrönjoki", vedenN: "Kyrönjoen",
+    oma: "Kyrönjoen tulva nousee keväällä nopeasti ja jää peltoaukeille päiviksi, koska vesistössä ei ole järviä pidättämässä sitä",
+    oma2: "Puuton lakeus päästää tuulen esteettä, ja se tekee pakkaspäivästä selvästi kylmemmän tuntuisen kuin mittari näyttää",
+  },
+  "fi/ulvila": {
+    maakunta: "Satakunta", seutu: "rannikko", ssa: "Ulvilassa", n: "Ulvilan",
+    sijainti: "Kokemäenjoen varrella hieman ylävirtaan jokisuistosta",
+    vesi: "Kokemäenjoki", vedenN: "Kokemäenjoen",
+    oma: "Jääpato joen mutkissa on seudun vakavin tulvariski, ja se syntyy tunneissa leudon jakson jälkeen",
+    oma2: "Meri on parinkymmenen kilometrin päässä, ja länsituuli tuo sen lauhan ilman tänne asti talvellakin",
+  },
+  "fi/kalajoki": {
+    maakunta: "Pohjois-Pohjanmaa", seutu: "rannikko", ssa: "Kalajoella", n: "Kalajoen",
+    sijainti: "Perämeren rannalla, laajan hiekkasärkkäalueen kupeessa",
+    vesi: "Perämeri", vedenN: "Perämeren",
+    oma: "Hiekkasärkät ovat avointa dyynimaastoa, ja tuuli muokkaa niitä yhä – merituuli kääntää helteisen iltapäivän rannalla viileäksi",
+    oma2: "Matala ranta jäätyy talvella kauas ulapalle, ja jään päältä puhaltava tuuli tekee pakkasesta purevamman",
+  },
+  "fi/parainen": {
+    // Zwei Eintraege, ein Ort: die Datenbank fuehrt neben `fi/lansi-turunmaa` (dem alten
+    // amtlichen Namen) auch diesen Verwaltungssitz. Beide bekommen eine Zeile, weil beide
+    // eine Seite haben — und beide beugen nach ihrem ANGEZEIGTEN Namen.
+    maakunta: "Varsinais-Suomi", seutu: "saaristo", ssa: "Paraisilla", n: "Paraisten",
+    sijainti: "Saaristomeren sisäsaaristossa, salmien ja saarten keskellä",
+    vesi: "Saaristomeri", vedenN: "Saaristomeren",
+    oma: "Vettä on joka suunnalla, ja se pitää vuorokauden lämpötilaerot pienempinä kuin missään mantereella",
+    oma2: "Salmet jäätyvät eri aikaan kuin avoimet selät, ja siksi jäätilanne vaihtelee täällä lyhyelläkin matkalla",
+  },
+  "fi/pedersoren-kunta": {
+    maakunta: "Pohjanmaa", seutu: "rannikko", ssa: "Pedersöressä", n: "Pedersören",
+    sijainti: "Pohjanlahden rannikon takamaalla, Pietarsaaren ympärillä",
+    oma: "Kunta kiertää naapurikaupunkia, ja sen sisäosissa yöt ovat selvästi rannikkoa kylmempiä",
+    oma2: "Tasainen viljelysmaa ei katkaise tuulta, ja lumi kinostaa teiden poikki avoimilla osuuksilla",
+  },
+  "fi/paimio": {
+    maakunta: "Varsinais-Suomi", seutu: "sisamaa", ssa: "Paimiossa", n: "Paimion",
+    sijainti: "jokilaaksossa Turun ja Salon välisellä savikkoseudulla",
+    vesi: "Paimionjoki", vedenN: "Paimionjoen",
+    oma: "Jokilaakson savikot ovat hallanarkoja, ja kevätyön alin lukema mitataan laakson pohjalta eikä rinteiltä",
+    oma2: "Merenlahti alkaa runsaan kymmenen kilometrin päässä, ja etelätuuli tuo sen yli leudon ilman talvellakin",
+  },
+  "fi/liperi": {
+    maakunta: "Pohjois-Karjala", seutu: "jarviseutu", ssa: "Liperissä", n: "Liperin",
+    sijainti: "Pyhäselän ja Viinijärven välisellä kannaksella",
+    vesi: "Viinijärvi", vedenN: "Viinijärven",
+    oma: "Kahden suuren selän välissä tuuli kääntyy helposti kannaksen suuntaiseksi, ja se ohjaa kesäkuurojen kulkua",
+    oma2: "Järvet pitävät syksyn ensimmäiset pakkaset poissa viikkoja pidempään kuin maakunnan metsäisissä osissa",
+  },
+  "fi/alavus": {
+    // `Alavus` beugt mit Stufenwechsel: Alavudella, Alavuden — nicht „Alavuksessa".
+    maakunta: "Etelä-Pohjanmaa", seutu: "sisamaa", ssa: "Alavudella", n: "Alavuden",
+    sijainti: "lakeuden ja Suomenselän vedenjakajan välissä, järvien ja metsien seudulla",
+    oma: "Suomenselän vedenjakaja kulkee kunnan halki, ja sen kahta puolta vedet valuvat eri meriin",
+    oma2: "Maasto nousee lakeudelta ylöspäin, ja lumi pysyy täällä viikkoja pidempään kuin rannikolla",
+  },
+  "fi/muurame": {
+    maakunta: "Keski-Suomi", seutu: "jarviseutu", ssa: "Muuramessa", n: "Muuramen",
+    sijainti: "Päijänteen pohjoispään rannalla, jyrkkien harjujen välissä",
+    vesi: "Päijänne", vedenN: "Päijänteen",
+    oma: "Päijänne on syvä ja jäähtyy hitaasti, ja se siirtää rantojen ensimmäiset pakkasyöt pitkälle lokakuulle",
+    oma2: "Rinteiden ja rannan lämpötilaero on selkeänä yönä useita asteita, ja kylmin kohta on laakson pohja",
+  },
+  "fi/nivala": {
+    maakunta: "Pohjois-Pohjanmaa", seutu: "lakeus", ssa: "Nivalassa", n: "Nivalan",
+    sijainti: "Kalajoen keskijuoksulla, Pohjois-Pohjanmaan viljelylakeudella",
+    vesi: "Kalajoki", vedenN: "Kalajoen",
+    oma: "Joen kevättulva on seudun näkyvin sääilmiö, ja sen ajoitus riippuu siitä, kuinka nopeasti lumi sulaa latvoilla",
+    oma2: "Avoin lakeus jäähtyy selkeänä yönä nopeasti, ja halla tulee pelloille ennen taajamaa",
+  },
+  "fi/hameenkyro": {
+    maakunta: "Pirkanmaa", seutu: "jarviseutu", ssa: "Hämeenkyrössä", n: "Hämeenkyrön",
+    sijainti: "Kyrösjärven rannalla, viljelysmaiden ja harjujen vuorottelussa",
+    vesi: "Kyrösjärvi", vedenN: "Kyrösjärven",
+    oma: "Järven selkä avautuu luoteeseen, ja sieltä tulevat syyskuurot saapuvat rannalle ilman esteitä",
+    oma2: "Viljelysaukeat ja harjut vuorottelevat, ja hallayönä niiden lämpötilaero on useita asteita",
+  },
+  "fi/kauniainen": {
+    maakunta: "Uusimaa", seutu: "sisamaa", ssa: "Kauniaisissa", n: "Kauniaisten",
+    sijainti: "Espoon ympäröimänä, kallioisella ja metsäisellä ylänteellä",
+    oma: "Kaupunki on ympäröivää maastoa korkeammalla, ja se jäähtyy selkeänä yönä nopeammin kuin rannikon kaupunginosat",
+    oma2: "Puusto peittää suurimman osan pinta-alasta, ja se vaimentaa tuulta mutta pidättää myös kosteuden",
+  },
+  "fi/liminka": {
+    maakunta: "Pohjois-Pohjanmaa", seutu: "rannikko", ssa: "Limingassa", n: "Limingan",
+    sijainti: "Perämeren pohjukassa, laajojen merenrantaniittyjen reunalla",
+    vesi: "Perämeri", vedenN: "Perämeren",
+    oma: "Lahden rantaniityt ovat niin matalia, että tuuli siirtää vedenrajaa satoja metrejä suuntaan tai toiseen",
+    oma2: "Avoin niittymaa ei katkaise tuulta lainkaan, ja talvella pakkanen tuntuu siellä selvästi lukemaa kylmemmältä",
+  },
+  "fi/sotkamo": {
+    maakunta: "Kainuu", seutu: "vaara", ssa: "Sotkamossa", n: "Sotkamon",
+    sijainti: "Vuokatin vaaran juurella, Kainuun reittivesien varrella",
+    vesi: "Sotkamojärvi", vedenN: "Sotkamojärven",
+    oma: "Vuokatin vaara kohoaa taajaman vierellä, ja lumi säilyy sen rinteillä viikkoja pidempään kuin rannalla",
+    oma2: "Kainuun vaaramaasto nostaa sateet ylös, ja lumen syvyys on täällä talvella maan suurimpia",
+  },
+  "fi/lieksa": {
+    maakunta: "Pohjois-Karjala", seutu: "vaara", ssa: "Lieksassa", n: "Lieksan",
+    sijainti: "Pielisen itärannalla, Kolin vaarojen vastapäätä",
+    vesi: "Pielinen", vedenN: "Pielisen",
+    oma: "Pielinen on niin laaja, että se käyttäytyy kuin sisämeri: syksyllä se lämmittää rantoja ja keväällä viivyttää lämpenemistä",
+    oma2: "Itäisin Suomi saa talvella lunta idästä tulevista kuuroista, joita rannikko ei näe lainkaan",
+  },
+  "fi/hanko": {
+    maakunta: "Uusimaa", seutu: "rannikko", ssa: "Hangossa", n: "Hangon",
+    sijainti: "pitkän niemen kärjessä, Suomen eteläisimmässä kohdassa",
+    vesi: "Itämeri", vedenN: "Itämeren",
+    oma: "Niemen kärjessä meri on kolmella puolella, ja se tekee paikasta maan vähälumisimman ja tuulisimman yhtä aikaa",
+    oma2: "Kevät tulee tänne maan ensimmäisenä, mutta sama meri viivyttää kesän lämpenemistä juhannukseen asti",
+  },
+  "fi/sodankyla": {
+    maakunta: "Lappi", seutu: "tunturi", ssa: "Sodankylässä", n: "Sodankylän",
+    sijainti: "Kitisen varrella napapiirin pohjoispuolella, keskisessä Lapissa",
+    vesi: "Kitinen", vedenN: "Kitisen",
+    oma: "Mantereinen sijainti kaukana merestä tekee pakkasista maan ankarimpia, ja kylmin lukema mitataan yleensä selkeänä tyynenä yönä",
+    oma2: "Kaamos kestää täällä joulukuusta tammikuuhun, ja silloin aurinko ei nouse horisontin yläpuolelle lainkaan",
+  },
+  "fi/inari": {
+    maakunta: "Lappi", seutu: "tunturi", ssa: "Inarissa", n: "Inarin",
+    sijainti: "Suomen suurimman pohjoisen järven rannalla, maan pohjoisosassa",
+    vesi: "Inarijärvi", vedenN: "Inarijärven",
+    oma: "Inarijärvi on niin suuri ja syvä, että se jäätyy vasta joulukuussa ja pitää rannat siihen asti ympäristöään lauhempina",
+    oma2: "Kesäkuussa aurinko ei laske lainkaan useaan viikkoon, ja yö jää yhtä valoisaksi kuin iltapäivä",
+  },
+  "fi/kittila": {
+    maakunta: "Lappi", seutu: "tunturi", ssa: "Kittilässä", n: "Kittilän",
+    sijainti: "Ounasjoen varrella, Levin tunturin juurella",
+    vesi: "Ounasjoki", vedenN: "Ounasjoen",
+    oma: "Levin tunturi kohoaa kirkonkylän vierellä, ja laen ja laakson sää on talvella kaksi eri asiaa",
+    oma2: "Jokilaakso kerää kylmää ilmaa, ja Suomen alin mitattu lämpötila on kirjattu juuri tästä kunnasta",
+  },
+  "fi/kemijarvi": {
+    maakunta: "Lappi", seutu: "tunturi", ssa: "Kemijärvellä", n: "Kemijärven",
+    sijainti: "Kemijärven rannalla, Itä-Lapin vaarojen keskellä",
+    vesi: "Kemijoki", vedenN: "Kemijoen",
+    oma: "Säännöstelty järvi jäätyy ja sulaa eri tahtiin kuin luonnontilaiset vedet, ja jään paksuus vaihtelee rannan ja selän välillä",
+    oma2: "Pohjoisin kaupunki Suomessa saa talvella lumen lokakuussa, ja hanki kestää tavallisesti vappuun",
+  },
+  "fi/kuhmo": {
+    maakunta: "Kainuu", seutu: "vaara", ssa: "Kuhmossa", n: "Kuhmon",
+    sijainti: "Kainuun vaaramaalla, laajojen erämetsien keskellä itärajan tuntumassa",
+    oma: "Mantereinen itäinen sijainti tuo pitkiä pakkasjaksoja, ja ne kestävät täällä kauemmin kuin yhtä pohjoisessa rannikolla",
+    oma2: "Metsää on joka suunnalla kymmeniä kilometrejä, ja se vaimentaa tuulta mutta pidättää myös aamusumun laaksoissa",
+  },
+  "fi/suomussalmi": {
+    maakunta: "Kainuu", seutu: "vaara", ssa: "Suomussalmella", n: "Suomussalmen",
+    sijainti: "Kiantajärven rannalla, pohjoisen Kainuun vaarojen keskellä",
+    vesi: "Kiantajärvi", vedenN: "Kiantajärven",
+    oma: "Vaarojen korkeusero näkyy lumessa: ylhäällä hanki on syvempi ja kestää viikkoja pidempään kuin järven rannalla",
+    oma2: "Idästä tulevat lumikuurot osuvat tänne ennen muuta maata, ja ne voivat tuoda kymmeniä senttejä vuorokaudessa",
+  },
+  "fi/nurmes": {
+    // „Nurmes" beugt mit -kse-: Nurmeksessa, Nurmeksen.
+    maakunta: "Pohjois-Karjala", seutu: "vaara", ssa: "Nurmeksessa", n: "Nurmeksen",
+    sijainti: "Pielisen pohjoispäässä, vaarojen ja järven välissä",
+    vesi: "Pielinen", vedenN: "Pielisen",
+    oma: "Järven pohjoispää on matalampi kuin eteläpää ja jäätyy pari viikkoa aikaisemmin",
+    oma2: "Vaaroilta valuu öisin kylmää ilmaa rantatasolle, ja hallayönä ero rinteisiin on tuntuva",
+  },
+  "fi/pudasjarvi": {
+    maakunta: "Pohjois-Pohjanmaa", seutu: "vaara", ssa: "Pudasjärvellä", n: "Pudasjärven",
+    sijainti: "Iijoen varrella, soiden ja vaarojen vuorottelussa Koillismaan reunalla",
+    vesi: "Iijoki", vedenN: "Iijoen",
+    oma: "Laajat suot ympäröivät taajamaa, ja niiden yllä halla iskee elokuussa ennen kuin se osuu kivennäismaille",
+    oma2: "Iijoen kevättulva nousee nopeasti, koska soilta vedet valuvat jokeen muutamassa vuorokaudessa",
+  },
+  "fi/keminmaa": {
+    maakunta: "Lappi", seutu: "rannikko", ssa: "Keminmaassa", n: "Keminmaan",
+    sijainti: "Kemijoen alajuoksulla, muutaman kilometrin päässä Perämeren rannasta",
+    vesi: "Kemijoki", vedenN: "Kemijoen",
+    oma: "Jokisuun ja meren välissä kevään jäidenlähtö ratkaisee tulvariskin, ja jääpato voi nostaa veden tunneissa",
+    oma2: "Perämeren jääpeite viilentää kevättä vielä toukokuussa, kun sisämaassa on jo lämmintä",
+  },
+
   "fi/kokkola": {
     maakunta: "Keski-Pohjanmaa", seutu: "rannikko", ssa: "Kokkolassa", n: "Kokkolan",
     sijainti: "Perämeren rannalla, matalan rannikon ja lakeuden rajalla",

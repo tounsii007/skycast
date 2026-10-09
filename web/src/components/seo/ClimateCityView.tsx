@@ -44,6 +44,7 @@ import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { maghrebCityCopy } from "@/lib/seo/maghreb-city-copy";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
 import { fiCityCopy } from "@/lib/seo/fi-city-copy";
+import { plCityCopy, plViewTitle } from "@/lib/seo/pl-city-copy";
 import { jaCityCopy } from "@/lib/seo/ja-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { brCityCopy } from "@/lib/seo/br-city-copy";
@@ -51,7 +52,7 @@ import { lusoCityCopy } from "@/lib/seo/lusofonia-city-copy";
 import { itCityCopy, itViewTitle } from "@/lib/seo/it-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { elCityCopy } from "@/lib/seo/el-city-copy";
-import { trCityCopy, trViewTitle } from "@/lib/seo/tr-city-copy";
+import { trCityCopy } from "@/lib/seo/tr-city-copy";
 import { ruCityCopy } from "@/lib/seo/ru-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
 import { gbCityCopy } from "@/lib/seo/gb-city-copy";
@@ -118,14 +119,15 @@ export async function climateCityMetadata(slug: string, lang: PageLang): Promise
     ?? auViewTitle("climate", cityLoc, lang, r.city)
     ?? capitalViewTitle("climate", cityLoc, lang, r.city)
     ?? itViewTitle("climate", cityLoc, lang, r.city)
-    // Ve Turk yerleri. Ortak Turkce baslik «{city} Iklimi – Aylik Ortalamalar, Rekorlar ve
-    // Egilimler» diyor: «aylik» var, ama «HAVA DURUMU» hic yok — oysa aranan dize tam olarak
-    // «<sehir> aylik hava durumu», ve o, olculen ikincil terimlerin tamaminin ustunde (4,8
-    // karsisinda hava kalitesi 0,2 ve UV 0,0). Bkz. lib/seo/tr-city-copy (trViewTitle).
-    ?? trViewTitle("climate", lang, r.city, cityLoc)
+    // I po polsku, bo „klimat <miasto>" to w polskim wyszukiwaniu KLIMATYZACJA: zapytane dla
+    // 22 miast daje `klimatyzacja`, `serwis`, `auto`, `firma`, `sklep`, `restauracja`, a w
+    // jednej serii Trendów `klimat` 2,8 przy `temperatura` 41,2. Wspólny szablon mówił
+    // „Klimat miasta {c}" — podwójny błąd, bo twierdził jeszcze, że miejsce jest miastem.
+    // Patrz lib/seo/pl-city-copy (plViewTitle).
+    ?? plViewTitle("climate", cityLoc, lang, r.city)
     ?? p("climate.city.metaTitle", { city: cityLoc });
   // Wie bei den uebrigen Ansichten: deutscher Ortsabsatz als Lead, sonst unveraendert.
-  const description = composeMetaDesc(alpineCityCopy("climate", lang, r.city) ?? deVerticalLead("climate", lang, r.city) ?? itCityCopy("climate", lang, r.city) ?? esCityCopy("climate", lang, r.city) ?? trCityCopy("climate", lang, r.city), p("climate.city.metaDesc", { city: cityLoc, country }));
+  const description = composeMetaDesc(alpineCityCopy("climate", lang, r.city) ?? deVerticalLead("climate", lang, r.city) ?? itCityCopy("climate", lang, r.city) ?? esCityCopy("climate", lang, r.city), p("climate.city.metaDesc", { city: cityLoc, country }));
   // THE path, from the RESOLVED place through the one shared rule (lib/seo/view-path), which takes
   // the store's CANONICAL slug — the curated exonym the sitemap lists. This was
   // `/climate/${slugify(r.city.name)}`, and the request slug never enters it: /climate/munich
@@ -333,6 +335,10 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
   // van deze pagina (lib/seo/nl-city-copy). Overal elders undefined, en de aanroeper laat
   // haar dan weg — in het slechtste geval ontbreekt er dus een alinea.
   const nlContext = nlCityCopy("climate", lang, city);
+  // Polski akapit, wyłącznie dla polskich miejscowości na polskiej wersji tej strony
+  // (lib/seo/pl-city-copy). Wszędzie indziej undefined, a wywołujący wtedy go pomija — w
+  // najgorszym razie brakuje więc akapitu, nigdy nie pojawia się akapit błędny.
+  const plContext = plCityCopy("climate", lang, city);
   // Finnischer Absatz, nur fuer finnische Orte auf der finnischen Fassung dieser Seite
   // (lib/seo/fi-city-copy). Die gemeinsame finnische Reihe sagt „16 päivän ennuste" — ein
   // Horizontwort, das in NULL von 199 gemessenen Autovervollstaendigungslisten vorkommt;
@@ -360,7 +366,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
   const ruContext = ruCityCopy("climate", lang, city);
   // Och den svenska paragrafen, för svenska orter på den svenska versionen av den här sidan
   // (lib/seo/sv-city-copy). Den talar vyns egna MÄTTA svenska produktord — `regnradar`,
-  // `pollenprognos` med björk och gräs i stället för oliv och ambrosia, `medeltemperatur`
+  // `pollenprognos` med björkens årscykel i stället för en uppräkning av datalagren,
   // i stället för `klimat`, `soltimmar` med december som det ord marknaden faktiskt lägger
   // till — och den nämner LÄNET, som varje svensk konkurrent bär och som våra sidor inte
   // nämnde någonstans i löpande text. undefined överallt annars, Finland och Åland
@@ -588,7 +594,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
       />
       <AdInArticle />
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[cityStory, deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, fiContext, itContext, esContext, jaContext, elContext, ruContext, svContext, trContext]} />
+      <ViewProse paragraphs={[cityStory, deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, plContext, fiContext, itContext, esContext, jaContext, elContext, ruContext, svContext, trContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

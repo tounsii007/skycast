@@ -45,7 +45,7 @@ import { cityClimateIntro } from "@/lib/seo/city-climate-intro";
 import { cityDescOverride, cityProfileHeading } from "@/lib/seo/city-desc-overrides";
 import { usCityFaq } from "@/lib/seo/us-city-copy";
 import { gbCityFaq } from "@/lib/seo/gb-city-copy";
-import { svCityFaq } from "@/lib/seo/sv-city-copy";
+import { svCityCopy, svCityFaq } from "@/lib/seo/sv-city-copy";
 import { capitalCityCopy, capitalCityFaq } from "@/lib/seo/capital-city-copy";
 import { naCityCopy, naCityFaq } from "@/lib/seo/nafrica-en-city-copy";
 import { auCityCopy, auCityFaq } from "@/lib/seo/au-city-copy";
@@ -57,11 +57,12 @@ import { brCityCopy, brCityFaq } from "@/lib/seo/br-city-copy";
 import { lusoCityCopy, lusoCityFaq } from "@/lib/seo/lusofonia-city-copy";
 import { itCityCopy, itCityFaq } from "@/lib/seo/it-city-copy";
 import { nlCityFaq, nlCityProfile } from "@/lib/seo/nl-city-copy";
-import { fiCityCopy } from "@/lib/seo/fi-city-copy";
+import { fiCityCopy, fiCityFaq } from "@/lib/seo/fi-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { jaCityCopy, jaCityH1 } from "@/lib/seo/ja-city-copy";
 import { elCityCopy, elCityFaq } from "@/lib/seo/el-city-copy";
 import { ruCityCopy } from "@/lib/seo/ru-city-copy";
+import { plCityFaq, plCityH1, plCityProfile } from "@/lib/seo/pl-city-copy";
 import { deCityCopy, deCityProfile } from "@/lib/seo/de-city-copy";
 import { alpineCityCopy } from "@/lib/seo/alpine-city-copy";
 import { citySiteParagraph } from "@/lib/seo/city-site-facts";
@@ -128,6 +129,16 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // 「ローマ（イタリア）の天気」 bleibt die gemeinsame Vorlage richtig. Siehe lib/seo/ja-city-copy.
   const jaH1 = jaCityH1(cityLabel, lang, city);
   const jaH1Loc = jaCityH1(cityLoc, lang, city);
+  // UND DIE POLNISCHE H1, aus demselben Grund eine Stufe weiter: die gemeinsame Reihe setzt
+  // den Namen hinter dem Lokativ-Praeposition im NOMINATIV ein (auf der Produktion gemessen:
+  // „Pogoda w Zakopane”, „Pogoda w Kluczbork”, „Pogoda w Koło”), wo das Polnische die
+  // deklinierte Form verlangt. Nur fuer polnische Orte auf der polnischen Fassung; die
+  // japanische Schicht steht davor, und die beiden Tore schliessen sich gegenseitig aus.
+  //
+  // Zwei Formen, weil diese Datei zwei Etiketten benutzt: `cityLabel` traegt bei Namensvettern
+  // die Woiwodschaft in Klammern (fuenf der 85 polnischen Orte), `cityLoc` nicht.
+  const plH1 = plCityH1(cityLabel, cityLoc, countryLoc, lang, city);
+  const plH1Plain = plCityH1(cityLoc, cityLoc, countryLoc, lang, city);
   // The BreadcrumbList used to emit the raw English rungs ("Home > Germany > Hesse > Marburg an
   // der Lahn") on every localized twin, while the VISIBLE trail three rungs below rendered
   // t.home/countryLoc/regionLoc/cityLoc. Google requires the two to agree — and it is the
@@ -257,7 +268,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript([breadcrumbLd(crumbCity, weatherPrefix, crumbLabels), placeLd(city, weatherPrefix, placeLabels(city, lang))]) }} />
-        <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{jaH1 ?? t.h1(cityLabel, countryLoc)}</h1>
+        <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{jaH1 ?? plH1 ?? t.h1(cityLabel, countryLoc)}</h1>
         <CityWeatherFallback lat={city.lat} lon={city.lon} lang={lang} bcp={bcp} labels={fbLabels} />
       </div>
     );
@@ -883,6 +894,16 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // niet verzonnen. Lege lijst voor elke andere taal en elk ander land.
   // Zie lib/seo/nl-city-copy (nlCityFaq).
   faqs.push(...nlCityFaq(lang, city, cityLoc));
+  // I dwa pytania polskie, z tą samą bramą: `długoterminowa` to drugie największe słowo tego
+  // rynku (166 z 249 list autouzupełniania, mediana pozycji 2) i jedyne, które nie zmieściło
+  // się w tytule — tu dostaje całą odpowiedź. Patrz lib/seo/pl-city-copy (plCityFaq).
+  faqs.push(...plCityFaq(lang, city, cityLoc));
+  // Und die finnischen Fragen, auf der einzigen finnischen Frageform, die ueberhaupt eine
+  // WETTERfrage ist: die -ko-Entscheidungsfrage nach dem Regen kam in 10 von 10 gemessenen
+  // Listen zurueck, waehrend milloin und koska dort den SCHULKALENDER bedienen und onko die
+  // Geschaefte. Leere Liste in jeder anderen Sprache und jedem anderen Land.
+  // Siehe lib/seo/fi-city-copy (fiCityFaq).
+  faqs.push(...fiCityFaq(lang, city, cityLoc));
   // Και εκείνες που κάνει το «Οι χρήστες ρωτούν επίσης» του Google για τους ελληνικούς τόπους:
   // ο τύπος του κλίματος, ο άνεμος με δικό του όνομα, η θερμοκρασία της θάλασσας — και, για ένα
   // λιμάνι, το ΑΠΑΓΟΡΕΥΤΙΚΟ ΑΠΟΠΛΟΥ, που κρίνεται στα μποφόρ και όχι στη βροχή και δεν έχει
@@ -896,7 +917,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     placeLd(city, weatherPrefix, placeLabels(city, lang)),
     webPageLd({
       path: weatherHref,
-      name: jaH1 ?? t.h1(cityLabel, countryLoc),
+      name: jaH1 ?? plH1 ?? t.h1(cityLabel, countryLoc),
       description: summary, dateModified: updatedIso,
       inLanguage: bcp,
       // The headline + lead paragraph carry data-speakable → voice assistants can read
@@ -907,7 +928,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       // image in Google results — the site's image surface WITHOUT a render-blocking hero.
       primaryImage: {
         url: ogCityImage(city.name, countryLoc, lang, undefined, { kind: "weather", cc: city.countryCode })[0].url,
-        caption: jaH1Loc ?? t.h1(cityLoc, countryLoc),
+        caption: jaH1Loc ?? plH1Plain ?? t.h1(cityLoc, countryLoc),
         width: 1200,
         height: 630,
       },
@@ -972,7 +993,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // unterhalb von 50.000 Einwohnern ueberhaupt indexiert wird — bisher gar keinen eigenen Satz.
   const cityProfile = variant
     ? null
-    : (cityDescOverride(city, lang, cityLoc) ?? deCityProfile(lang, city) ?? frCityCopy("weather", lang, city) ?? frQuartierPhrase(lang, city) ?? maghrebCityCopy("weather", lang, city) ?? ptCityCopy("weather", lang, city) ?? brCityCopy("weather", lang, city) ?? lusoCityCopy("weather", lang, city) ?? nlCityProfile(lang, city) ?? itCityCopy("weather", lang, city) ?? esCityCopy("weather", lang, city) ?? jaCityCopy("weather", lang, city) ?? elCityCopy("weather", lang, city)
+    : (cityDescOverride(city, lang, cityLoc) ?? deCityProfile(lang, city) ?? frCityCopy("weather", lang, city) ?? frQuartierPhrase(lang, city) ?? maghrebCityCopy("weather", lang, city) ?? ptCityCopy("weather", lang, city) ?? brCityCopy("weather", lang, city) ?? lusoCityCopy("weather", lang, city) ?? nlCityProfile(lang, city) ?? plCityProfile(lang, city) ?? itCityCopy("weather", lang, city) ?? esCityCopy("weather", lang, city) ?? jaCityCopy("weather", lang, city) ?? elCityCopy("weather", lang, city)
         // Und derselbe Fall auf Finnisch, HINTER cityDescOverride und damit hinter den zehn
         // handgeschriebenen finnischen Portraets (helsinki, espoo, tampere, turku, vantaa,
         // oulu, lahti, kuopio, jyvaskyla, rovaniemi): die bleiben, was sie sind. Die
@@ -980,6 +1001,13 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         // einzigen, die unter 50.000 Einwohnern ueberhaupt indexiert — keinen eigenen Satz,
         // nur den aus dem Breitengrad erzeugten. Siehe lib/seo/fi-city-copy.
         ?? fiCityCopy("weather", lang, city)
+        // Och detsamma på svenska, BAKOM cityDescOverride och därmed bakom de tolv
+        // handskrivna svenska porträtten (gothenburg, helsingborg, jonkoping, linkoping,
+        // malmo, orebro, sollentuna, stockholm, umea, uppsala, vasteras, visby): de står
+        // kvar som de är. De övriga 64 orterna i tabellen hade på huvudsidan — den enda
+        // sida som indexerar under 50 000 invånare — ingen egen mening alls, bara den som
+        // härleds ur breddgraden. Se lib/seo/sv-city-copy.
+        ?? svCityCopy("weather", lang, city)
         // And the English paragraph for Egypt, Libya, Mauritania and Western Sahara, last in
         // the chain because it is the widest of the English doors: 144 of the 186 cities over
         // 50,000 in those four countries carry no hand-written portrait, so their main page had
@@ -1189,7 +1217,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     const vLd = jsonLdScript([
       breadcrumbLd(crumbCity, weatherPrefix, crumbLabels),
       placeLd(city, weatherPrefix, placeLabels(city, lang)),
-      webPageLd({ path: `${weatherHref}/${variant}`, name: vH1 ?? jaH1Loc ?? t.h1(cityLoc, countryLoc), description: vLead ?? summary, dateModified: updatedIso, inLanguage: bcp, speakable: ["[data-speakable]"] }),
+      webPageLd({ path: `${weatherHref}/${variant}`, name: vH1 ?? jaH1Loc ?? plH1Plain ?? t.h1(cityLoc, countryLoc), description: vLead ?? summary, dateModified: updatedIso, inLanguage: bcp, speakable: ["[data-speakable]"] }),
       faqLd(vFaqs),
     ]);
     // Minutes-of-day for sunrise/sunset (place-local) → drives the 14-day daylight
@@ -1299,7 +1327,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
                 {vH1Parts[1]}
               </>
             ) : (
-              vH1 ?? jaH1 ?? t.h1(cityLabel, countryLoc)
+              vH1 ?? jaH1 ?? plH1 ?? t.h1(cityLabel, countryLoc)
             )}
           </h1>
         </header>
@@ -1588,7 +1616,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       <header className={isAirport ? "relative min-h-[7.5rem]" : undefined}>
         {isAirport && <AirportPlanes />}
         <div className="relative z-10">
-          <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{vH1 ?? jaH1 ?? t.h1(cityLabel, countryLoc)}</h1>
+          <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{vH1 ?? jaH1 ?? plH1 ?? t.h1(cityLabel, countryLoc)}</h1>
         </div>
       </header>
 

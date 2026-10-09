@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { frViewTitle } from "@/lib/seo/fr-city-copy";
 import { nlViewTitle } from "@/lib/seo/nl-city-copy";
 import { fiViewTitle } from "@/lib/seo/fi-city-copy";
+import { plViewTitle } from "@/lib/seo/pl-city-copy";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
@@ -59,6 +60,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = frViewTitle("heat", cityTitle, lang, city)
     ?? nlViewTitle("heat", cityTitle, lang, city)
     ?? fiViewTitle("heat", cityTitle, lang, city)
+    ?? plViewTitle("heat", cityTitle, lang, city)
     ?? ps(lang, "heatstress.metaTitle", { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.
