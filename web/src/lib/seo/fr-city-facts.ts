@@ -1961,6 +1961,103 @@ export function frVilleFaits(place: FrVilleRef): FrVilleFaits | undefined {
   return undefined;
 }
 
+/**
+ * ── LES TROIS NOMS QUE LA MÉTROPOLE ET LA RÉUNION PORTENT TOUS LES DEUX ───────────────────
+ *
+ * Les CLÉS de cette table sont uniques ; les ÉTIQUETTES ne le sont pas. Mesuré le 09.10.2026
+ * sur les 631 lignes, avec l'étiquette que la route passe réellement (le magasin de lieux par
+ * `localizedCity`, le slug en dessous de 42 294 habitants) : trois noms sortent deux fois, et
+ * les trois fois c'est la métropole contre La Réunion.
+ *
+ *   Saint-Denis   fr/saint-denis    96 128 (Seine-Saint-Denis)   re/saint-denis   154 765
+ *   Saint-Louis   fr/saint-louis   < 42 000 (Haut-Rhin)          re/saint-louis    53 935
+ *   Saint-Leu     fr/saint-leu     < 42 000 (Saône-et-Loire)     re/saint-leu      34 893
+ *
+ * LA CONTRE-ÉPREUVE EST LA MOITIÉ QUI DÉCIDE DE L'AMPLEUR, et elle est négative des deux
+ * côtés : AUCUN homonyme à l'intérieur de la métropole, AUCUN entre deux territoires
+ * d'outre-mer. Et les étiquettes homonymes sont exactement les SLUGS homonymes — pas une de
+ * plus dans un sens ni dans l'autre —, donc l'ensemble se DÉDUIT de la table au lieu d'être
+ * une liste à la main qui vieillirait en silence à la ligne suivante.
+ *
+ * CE QUE LA TABLE NE VOIT PAS, écrit ici pour que la prochaine passe ne le cherche pas : les
+ * quinze autres Saint-Denis de métropole. Ils partagent le slug À L'INTÉRIEUR de la France,
+ * n'ont donc pas de fiche (`shadowed` ⇒ frVilleFaits rend undefined) et leurs vues secondaires
+ * sont sur noindex par la règle de l'ombre — cityIndexRobots, « DELIBERATELY NOT extended to
+ * the secondary verticals ». Le jour où cette règle s'ouvre, ils rejoignent ce compte.
+ */
+const FR_HOMONYMES: ReadonlyMap<string, readonly string[]> = (() => {
+  const parSlug = new Map<string, string[]>();
+  for (const cle of Object.keys(FR_VILLES)) {
+    const slug = cle.slice(cle.indexOf("/") + 1);
+    const vu = parSlug.get(slug);
+    if (vu) vu.push(cle);
+    else parSlug.set(slug, [cle]);
+  }
+  for (const [slug, cles] of parSlug) if (cles.length < 2) parSlug.delete(slug);
+  return parSlug;
+})();
+
+/** Pour le garde-fou : les slugs que deux territoires français se partagent. */
+export const FR_HOMONYME_SLUGS: readonly string[] = [...FR_HOMONYMES.keys()].sort();
+
+/** La clé de ce lieu dans la table, ou undefined — la MÊME recherche que frVilleFaits, pour
+ *  qu'un lieu ne puisse pas être homonyme sous une clé et sans fiche sous une autre. */
+function frCle(place: FrVilleRef): string | undefined {
+  if (place.shadowed) return undefined;
+  const cc = place.countryCode;
+  if (!cc || !FR_CC.has(cc.toUpperCase())) return undefined;
+  return franceKeys(cc, place.name, place.slug).find((k) => FR_VILLES[k]);
+}
+
+/** Les fiches des communes d'un AUTRE territoire français qui portent le même nom que
+ *  celle-ci — vide pour 625 des 631 lignes. Voir FR_HOMONYMES. */
+export function frHomonymes(place: FrVilleRef): FrVilleFaits[] {
+  const cle = frCle(place);
+  if (!cle) return [];
+  const cles = FR_HOMONYMES.get(cle.slice(cle.indexOf("/") + 1));
+  return cles ? cles.filter((c) => c !== cle).map((c) => FR_VILLES[c]) : [];
+}
+
+/**
+ * LE TERRITOIRE, à écrire entre parenthèses derrière le nom d'une commune d'outre-mer — et
+ * undefined en métropole, qui garde le nom nu.
+ *
+ * C'est `reg` et non `dep` : pour les cinq DROM les deux disent la même chose (« La Réunion »),
+ * mais en Nouvelle-Calédonie et en Polynésie `dep` porte la province ou la subdivision
+ * (« Province Sud », « Îles du Vent »), qui ne désigne pas le territoire et ne lèverait donc
+ * aucune ambiguïté.
+ *
+ * POURQUOI LA MÉTROPOLE NE PORTE RIEN, et les trois raisons sont mesurées le 09.10.2026 (sur
+ * DuckDuckGo France : google.fr a répondu par un captcha ce jour-là, qu'on ne résout pas) :
+ *
+ *   1. SON DÉPARTEMENT NE RENTRE PAS. « Qualité de l'air à Saint-Denis (Seine-Saint-Denis) »
+ *      fait 50 unités pour un budget de 49 : la TÊTE elle-même déborde, donc clampTitle n'a
+ *      plus rien à couper et le titre part trop long. Le code postal rentrerait — voir le 3.
+ *   2. LES CONCURRENTS QUALIFIENT L'OUTRE-MER, PAS LA MÉTROPOLE. Sur « qualité de l'air
+ *      saint-denis réunion », des cinq titres de pages de commune lisibles, trois portent le
+ *      territoire entre parenthèses — « Qualité de l'air — Saint-Denis (Réunion) »
+ *      (weather-ia), « Qualité de l'air à Saint-Denis (La Réunion) » (mavilleideale),
+ *      « Saint-Denis, Saint-Denis, Réunion » (AccuWeather) — et deux ne portent rien. Les
+ *      pages métropolitaines de la même mesure n'en portent aucune. Et « 974 » n'apparaît dans
+ *      AUCUN titre de commune : il ne sert qu'aux pages de département (« Qualité de l'air
+ *      La Réunion (974) »).
+ *   3. LE NOM NU EST CELUI DE LA MÉTROPOLE. La requête sans qualificatif « qualité de l'air
+ *      saint-denis » rend des pages d'Île-de-France et de l'Aude, pas une page réunionnaise
+ *      identifiable. Qualifier la page métropolitaine lui retirerait son mot de queue sur la
+ *      requête qu'elle sert déjà.
+ *
+ * ET L'EXCEPTION, écrite parce qu'elle est le contre-exemple de la règle : sur « qualité de
+ * l'air saint-leu », quatre des six pages de commune sont réunionnaises. Là le nom nu est
+ * celui de La Réunion, et le qualificatif tombe donc sur la page qui le possédait. Ce que cela
+ * coûte est le mot de queue et jamais le nom — et le « Saint-Leu » de métropole est un
+ * lieu-dit de Saône-et-Loire sans code postal, sous le plancher d'indexation des vues
+ * secondaires : il n'y a pas de page à sauver en face.
+ */
+export function frTerritoire(place: FrVilleRef): string | undefined {
+  if (place.countryCode?.toUpperCase() === "FR") return undefined;
+  return frVilleFaits(place)?.reg;
+}
+
 /** La fiche d'un lieu CURATÉ — plage, station de ski, sommet — ou undefined.
  *
  *  Deux bestands, deux clés. Les pages /beach-weather et /ski-weather tirent de
