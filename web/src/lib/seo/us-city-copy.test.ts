@@ -60,7 +60,11 @@ const PRODUCT: Record<UsCityView, RegExp> = {
   farming: /\bgrowing season\b|\bfrost dates\b|\bcrops?\b/i,
   soaring: /\bsoaring\b|\bthermals?\b|\blift\b/i,
   confidence: /\bforecast\b/i,
-  flood: /\bflood\w*\b|\briver levels\b/i,
+  // "flood map" leads the measurement here too (20/20 cities), with "flood zone" and "flood
+  // watch" behind it — all three FEMA/NWS words, none of them British. Named explicitly, because
+  // \bflood\w*\b matched "flooding" and so could not tell a strong term from a weak one.
+  flood: /\bflood map\b|\bflood zone\b|\bflood watch\b|\bfloodplain\b/i,
+  river: /\briver level\b|\briver gauge\b|\bcatchment\b/i,
   outdoor: /\boutdoors?\b|\brun\b|\bride\b|\bactive\b/i,
 };
 
@@ -125,6 +129,23 @@ describe("English extra paragraph for US places — the text", () => {
       }
     }
     expect(bad.slice(0, 20).join("\n")).toBe("");
+  });
+
+  it("never opens the flood and river pages of one city the same way", () => {
+    // RiverFlood renders both views from one dataset over two routes, and usCityCopy was called
+    // with a hard-wired "flood" on both — so /river-weather/<city> carried a flood-risk
+    // paragraph for all 1,944 places. With the variant passed through but the draw independent,
+    // a third of them would still open alike, so `river` is offset against `flood`. This asserts
+    // the offset holds for every city.
+    const bad: string[] = [];
+    for (const slug of SLUGS) {
+      const f = usCityCopy("flood", "en", place(slug))!;
+      const r = usCityCopy("river", "en", place(slug))!;
+      const head = (s: string) => s.split(/(?<=\.)\s+/)[0];
+      if (head(f) === head(r)) bad.push(`${slug}: flood and river open identically`);
+      if (f === r) bad.push(`${slug}: flood and river are the same paragraph`);
+    }
+    expect(bad.slice(0, 10).join("\n")).toBe("");
   });
 
   it("never gives one place the same paragraph on two views", () => {
@@ -269,7 +290,12 @@ describe("English extra paragraph for US places — the text", () => {
     const calls = new Set<string>();
     for (const f of readdirSync(dir).filter((f) => f.endsWith(".tsx"))) {
       const src = readFileSync(join(dir, f), "utf8");
-      for (const m of src.matchAll(/usCityCopy\(\s*"(\w+)"/g)) calls.add(m[1]);
+      // EVERY string literal inside the call, not just the first: RiverFlood renders two routes
+      // and passes `variant === "river" ? "river" : "flood"`, so a pattern anchored on
+      // usCityCopy("…" saw neither view and reported both as unwired.
+      for (const m of src.matchAll(/usCityCopy\(([^)]*)/g)) {
+        for (const lit of m[1].matchAll(/"(\w+)"/g)) calls.add(lit[1]);
+      }
     }
     const unused = US_CITY_VIEWS.filter((v) => !calls.has(v));
     expect(unused, "views with a template but no caller").toEqual([]);

@@ -24,6 +24,7 @@
 // em Timor-Leste. É um campo da ficha e não uma dedução, porque município é masculino e os
 // outros três são femininos.
 import { stableHash } from "./stable-hash";
+import { TITLE_BODY_BUDGET, titleWidth } from "./title-clamp";
 import { localizedCity } from "@/lib/place-i18n";
 import {
   CLIMA_LUSO_MEC,
@@ -274,6 +275,109 @@ export function lusoGabarito(
 }
 
 /**
+ * O TÍTULO DESTES SEIS PAÍSES — e o horizonte que eles realmente escrevem.
+ *
+ * Esta camada nasceu SEM título próprio, e por uma razão honesta: a 07.10.2026 não havia
+ * medição para Angola, Moçambique, Cabo Verde, a Guiné-Bissau, São Tomé e Timor-Leste, e
+ * inventar um número é pior do que herdar um. O preço foi que as suas páginas continuaram a
+ * sair com a vorlage comum, «{c}: tempo hoje, por hora e a 16 dias» — e o 16 não é o número de
+ * NENHUM mercado de língua portuguesa. É o hábito alemão de onde a vorlage veio; Portugal já o
+ * tinha trocado por 14 (ptCityTitle) e o Brasil por 15 (brCityTitle), e só estes seis ficaram
+ * a prometer dezasseis dias a quem procura catorze.
+ *
+ * MEDIDO A 08.10.2026, e o número é 14:
+ *
+ *   • AO, «tempo em benguela»: o INAMET (inamet.gov.ao) é o primeiro resultado orgânico, e o
+ *     Meteored titula a 14 dias. Pesquisas relacionadas: «Chuva em Benguela hoje», «Tempo
+ *     para amanhã», «meteorologia Huíla».
+ *   • MZ, «tempo em nampula»: nenhum instituto local nos dez primeiros, e TODOS os portais
+ *     estrangeiros titulam a 14 dias. Relacionadas: «Tempo para amanhã Nampula», «Chuva
+ *     nampula hoje».
+ *
+ * As duas listas de relacionadas trazem as mesmas duas palavras — «amanhã» e «chuva … hoje» —
+ * e é por isso que a cauda é «hoje e amanhã — 14 dias». Que a forma saia igual à portuguesa
+ * não é herança: é o que as duas medições dizem, cada uma por si. O que distingue esta camada
+ * da irmã é o PORTÃO, e sem ele estas páginas continuavam a sair com o 16.
+ *
+ * A PROVÍNCIA NÃO ENTRA NO TÍTULO, e esta é a decisão que a medição obriga a tomar em vez de
+ * copiar o vizinho. O INAMET rotula «Previsão para a Província de Benguela», e a tentação é
+ * levá-la ao título como o lado brasileiro leva a sigla da UF. Mas são duas coisas diferentes:
+ * a sigla brasileira aparece em TODOS os concorrentes que titulam a cidade e no próprio rótulo
+ * do Google («Belo Horizonte, MG»), enquanto a província é o nível por que o INAMET PUBLICA —
+ * o seu boletim é da província e não da cidade. Nenhum concorrente que titule a cidade a leva,
+ * e nenhuma pesquisa relacionada a pede. Um título de concorrente não é uma pesquisa, e um
+ * nível de publicação ainda menos. E onde a divisão importa para desambiguar — «benfica» em
+ * Luanda e em Lisboa, «ribeira-grande» em Santo Antão e nos Açores — ela já chega por `label`,
+ * que é cityLabelWithRegion e põe a região entre parênteses por sua conta.
+ *
+ * ── OS CINCO DEGRAUS, POR ORDEM DO QUE A MEDIÇÃO DIZ QUE VALE MENOS ──────────────────────
+ *
+ * TITLE_BODY_BUDGET são 49 e uma cauda só serve se cair INTEIRA: um «— 14» pendurado é pior do
+ * que cauda nenhuma. A ordem por que as palavras caem NÃO é a ordem em que estão escritas — é
+ * a do que cada uma vale:
+ *
+ *   o nome       fica sempre. É o que identifica a página, e um nome cortado é outro nome.
+ *   «amanhã»     a palavra de busca mais forte de todos os mercados lusófonos medidos.
+ *   «14 dias»    o horizonte, que é a razão de ser desta passagem (a vorlage dizia 16).
+ *   «hoje»       a mais fraca das três, e cai primeiro.
+ *
+ * Que «hoje» seja a mais fraca é o único ponto em que a ordem não vem de uma medição destes
+ * seis países: em Angola e em Moçambique as duas palavras aparecem nas relacionadas sem peso
+ * relativo entre si. Mas aparecem de formas diferentes — «amanhã» colado a «tempo» («Tempo
+ * para amanhã Nampula») e «hoje» apenas colado a «chuva» («Chuva nampula hoje») — e o único
+ * número relativo que existe para a língua é o de Portugal, na mesma janela de comparação:
+ * «tempo amanhã» 77,2 contra «tempo hoje» 2,6. As duas leituras dizem o mesmo.
+ *
+ * Daí os degraus, de cima para baixo:
+ *
+ *   1.º tudo cabe                    «Tempo {emC} hoje e amanhã — 14 dias»
+ *   2.º cai «hoje e»                 «Tempo {emC} amanhã — 14 dias»
+ *   3.º cai a cauda inteira          «Tempo {emC} amanhã»
+ *   4.º cai «amanhã»                 «Tempo {emC}» — sobra o nome
+ *   5.º o nome passa o orçamento     a camada ABDICA e devolve undefined
+ *
+ * O último degrau é o que brCityTitle já tem e ptCityTitle não: um nome mais largo do que o
+ * orçamento inteiro não se encurta, porque o único corte que restaria seria DENTRO do nome.
+ * Abdicar devolve a página à vorlage comum, que tem cauda por onde o deckel pega — o parágrafo
+ * e as perguntas da cidade ficam de pé.
+ *
+ * MEDIDO SOBRE AS 208 FICHAS, e a conta redonda é dita por inteiro em vez de escondida: com o
+ * nome nu, NENHUMA abdica, NENHUMA perde «amanhã» e NENHUMA perde a cauda, porque a cabeça
+ * mais larga de todas é «Tempo em Mocímboa da Praia» com 26 contra 49. UMA perde o «hoje e» —
+ * a mesma Mocímboa da Praia, cujo título completo dá 50 — e fica com «amanhã» E com o
+ * horizonte, que é exactamente o que a ordem acima existe para conseguir. Com o rótulo
+ * desambiguado — a região entre parênteses, que a rota acrescenta aos homónimos — a conta
+ * muda de escala: 114 das 208 perdem o «hoje e» e TREZE descem ao 3.º degrau e perdem a cauda,
+ * de Mocímboa da Praia aos dois bairros de Bissau. Os dois últimos degraus não disparam em
+ * nenhuma das duas contas, e o que eles cobrem é o ramo GEOCODIFICADO da rota, onde o nome vem
+ * do geocodificador e não desta tabela. Está tudo contado no guarda, caso a caso, para que um
+ * corpus maior o diga antes da Search Console.
+ */
+export function lusoCityTitle(label: string, lang: string, place: LusoCidadeRef): string | undefined {
+  if (!ehPaginaLuso(lang, place.countryCode)) return undefined;
+  const f = lusoCidadeFactos(place);
+  if (!f) return undefined;
+  // «Tempo em Luanda», «Tempo na Beira», «Tempo no Lubango» — a contracção vem da ficha, como
+  // em toda a lusofonia deste sítio: «Tempo em Beira» denuncia uma tradução à primeira linha.
+  const base = `Tempo ${comPrep("em", label, f.art)}`;
+  // 5.º degrau primeiro, porque é o único que nenhum corte resolve.
+  if (titleWidth(base) > TITLE_BODY_BUDGET) return undefined;
+  // E depois de cima para baixo, deixando cair a palavra mais fraca que ainda sobra. O corte é
+  // feito AQUI e não pelo clampTitle de propósito: o deckel corta no último separador que
+  // cabe, e aqui isso significaria perder a cauda inteira — «14 dias», que é a razão desta
+  // passagem — para salvar o «hoje», que é a palavra mais fraca das três. A rota volta a
+  // aplicar o deckel ao título acabado e não encontra nada a cortar, porque esta camada
+  // promete nunca entregar um título largo.
+  const cheio = `${base} hoje e amanhã — 14 dias`;
+  if (titleWidth(cheio) <= TITLE_BODY_BUDGET) return cheio;
+  const semHoje = `${base} amanhã — 14 dias`;
+  if (titleWidth(semHoje) <= TITLE_BODY_BUDGET) return semHoje;
+  const semCauda = `${base} amanhã`;
+  if (titleWidth(semCauda) <= TITLE_BODY_BUDGET) return semCauda;
+  return base;
+}
+
+/**
  * As perguntas da FAQ para estes seis países.
  *
  * A primeira é a mesma que o Google faz em Portugal e no Brasil — «Qual é o tipo de clima
@@ -286,6 +390,22 @@ export function lusoGabarito(
  * A terceira é a água, e divide-se como no Brasil: no mar a pergunta é de banho, no rio é de
  * cheia. Em Soyo o Congo entra no oceano; em Tete o Zambeze sobe metros. Dar-lhes a resposta
  * do mar seria dizer uma coisa sem sentido.
+ *
+ * E DUAS MEDIDAS A 08.10.2026, que vieram com a medição do título e que faltavam aqui:
+ *
+ *   A CHUVA, em Angola e em Moçambique. Nas pesquisas relacionadas de «tempo em benguela» e
+ *   de «tempo em nampula» está a mesma fórmula, «Chuva em Benguela hoje» e «Chuva nampula
+ *   hoje» — e isto é o segundo tema de pesquisa destes dois mercados, ao lado de «amanhã».
+ *   A pergunta sai pela ÉPOCA e não pelo dia, porque a parte do «hoje» é um número que muda a
+ *   cada passagem do robô e a parte estável é o calendário: num clima destes, um mês seco e um
+ *   mês de águas são dois climas diferentes no mesmo lugar. Os outros quatro países não foram
+ *   medidos e por isso não levam a pergunta — não porque lá não chova.
+ *
+ *   A PREVISÃO OFICIAL, só em Angola. Em «tempo em benguela» o primeiro resultado orgânico é o
+ *   INAMET (inamet.gov.ao), e «Inamet Benguela» está nas relacionadas; é o único instituto
+ *   nacional dos seis que apareceu na medição — do lado moçambicano nenhum entrou nos dez
+ *   primeiros. A resposta diz o que o próprio nível de publicação do INAMET implica: o boletim
+ *   é da PROVÍNCIA, e uma província angolana tem litoral e interior alto ao mesmo tempo.
  */
 export function lusoCityFaq(
   lang: string,
@@ -301,6 +421,9 @@ export function lusoCityFaq(
   const de = comPrep("de", nome, f.art);
   const clima = CLIMA_LUSO_NOME[f.clima];
   const mec = CLIMA_LUSO_MEC[f.clima];
+  // A segunda metade do mecanismo, a que a primeira resposta NÃO usa: as dez linhas de
+  // CLIMA_LUSO_MEC_2 falam todas do regime da chuva, que é exactamente o que a pergunta pede.
+  const mec2 = CLIMA_LUSO_MEC_2[f.clima];
 
   const faq: Array<{ q: string; a: string }> = [
     {
@@ -308,6 +431,14 @@ export function lusoCityFaq(
       a: `Um ${clima}. É o regime em que ${mec}. ${suj} fica ${divEm(f)}, ${f.enq}, e é a essa escala que se calculam as normais climatológicas contra as quais faz sentido comparar um dia — comparar com a média ${paisDe(f.pais)} diria pouco, porque num país destes o litoral e o interior alto têm climas diferentes.`,
     },
   ];
+  // Angola e Moçambique procuram «chuva <lugar> hoje» — medido a 08.10.2026 nas relacionadas
+  // das duas SERP. A resposta é de época, que é a metade da pergunta que não muda.
+  if (f.pais === "AO" || f.pais === "MZ") {
+    faq.push({
+      q: `Qual é a época das chuvas ${em}?`,
+      a: `A chuva aqui é de estação antes de ser de semana, e é essa a metade da pergunta que não muda de hoje para amanhã: ${mec2}. ${suj} fica ${divEm(f)}, ${f.enq}, num ${clima}, de modo que a probabilidade de chover num dia qualquer depende muito mais do mês em que esse dia cai do que da véspera.`,
+    });
+  }
   if (f.fenomeno) {
     faq.push({
       q: `O que é ${f.fenomeno} ${em}?`,
@@ -324,6 +455,15 @@ export function lusoCityFaq(
     faq.push({
       q: `O rio ${em} sobe muito ao longo do ano?`,
       a: `Sobe, e é essa a pergunta que importa aqui. O nível de um grande rio acompanha a chuva da bacia inteira, que pode estar a centenas de quilómetros, e por isso continua a subir depois de ter parado de chover na própria cidade. ${suj} fica ${divEm(f)}, ${f.enq}, de maneira que a cheia e a vazante marcam o ano mais do que a temperatura marca.`,
+    });
+  }
+  // E a pergunta que só Angola tem: o INAMET é o primeiro resultado orgânico de «tempo em
+  // benguela» e publica POR PROVÍNCIA. Nenhum dos outros cinco países teve instituto nacional
+  // na medição, e inventar-lhes um seria pior do que não responder.
+  if (f.pais === "AO") {
+    faq.push({
+      q: `Quem publica a previsão oficial ${em}?`,
+      a: `O INAMET, o instituto nacional de meteorologia de Angola, e ele publica por província: o boletim oficial que cobre este lugar é o ${divDe(f)}, uma área grande o bastante para ter litoral e interior alto ao mesmo tempo. ${suj} fica ${divEm(f)}, ${f.enq}, e é essa a diferença entre um boletim provincial e uma página de localidade — não que uma saiba mais do que a outra, mas que uma fala de um ponto e a outra de uma província inteira.`,
     });
   }
   return faq;

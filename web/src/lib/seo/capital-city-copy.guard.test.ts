@@ -64,12 +64,14 @@ const KNOWN_PLACEHOLDERS = new Set([
 ]);
 
 describe("templates", () => {
-  it("covers all twenty views with three variants each", () => {
+  it("covers all twenty-two views with three variants each", () => {
     // Nineteen since 07.10.2026 (/climate-risk had no evergreen place paragraph from any layer
     // at all), twenty since `river` got its own: /river-weather and /flood-risk render the SAME
     // component with a variant, and a fixed key made both indexable families print one
-    // paragraph.
-    expect(CAPITAL_CITY_VIEWS).toHaveLength(20);
+    // paragraph. Twenty-two since 08.10.2026, when the /tomorrow and /weekend variants of the
+    // main weather page came in — the last two indexable per-place families de-city-copy covered
+    // and this layer did not.
+    expect(CAPITAL_CITY_VIEWS).toHaveLength(22);
     for (const v of CAPITAL_CITY_VIEWS) expect(CAPITAL_CITY_TEMPLATES[v]).toHaveLength(3);
   });
 
@@ -118,6 +120,14 @@ describe("templates", () => {
       // `is <city> getting hotter` (9/10), so those are the words that have to be present.
       climaterisk: ["climate change", "2050", "warmer"],
       river: ["river", "catchment", "upstream"],
+      // Re-probed 08.10.2026 over 24 capitals: `<city> weather tomorrow ` returns suggestions
+      // for all 24, led by `hourly` (18-20) and `morning` (15-16). The within-day breakdown is
+      // the ask, so saying "tomorrow" alone would miss the query these pages actually serve.
+      tomorrow: ["tomorrow", "hourly", "morning"],
+      // `<city> weekend weather ` has NO dominant continuation — `forecast` drew 2 of 24 — and
+      // the specific ones are the two named days. Summing them into "the weekend" is the thing
+      // the page must not do, in the copy or in the title.
+      weekend: ["weekend", "saturday", "sunday"],
     };
     for (const [view, words] of Object.entries(WORDS)) {
       const pool = CAPITAL_CITY_TEMPLATES[view as CapitalCityView].join(" ").toLowerCase();
@@ -166,6 +176,42 @@ describe("templates", () => {
     expect(flagged("the window in this part of United Arab Emirates is set", "United Arab Emirates")).toBe(true);
     expect(flagged("the window in this part of the United Arab Emirates is set", "United Arab Emirates")).toBe(false);
     expect(flagged("in Dubai, United Arab Emirates. The city lies", "United Arab Emirates")).toBe(false);
+  });
+
+  it("classifies every plural-looking country, instead of trusting the list", () => {
+    // THE CHECK ABOVE CANNOT FIND A MISSING COUNTRY. It skips any country where bare === phrase,
+    // which is exactly the state of a country takesArticle has never heard of — so it validates
+    // how the rule is APPLIED and never whether it is COMPLETE. ps/gaza walked straight through
+    // it on 08.10.2026 reading "elsewhere in Palestinian Territories".
+    //
+    // So the burden is inverted here: a country name that ends in "s" must either take the
+    // article or be named below as a singular that merely looks plural. A new country entering
+    // the table cannot be silently wrong — it fails until someone classifies it. The eight are
+    // the measured set over 237 distinct country names, and they are the reason "ends in -s"
+    // could never have been the rule on its own.
+    const SINGULAR_IN_S = new Set([
+      "Barbados", "Belarus", "Cyprus", "Honduras", "Laos", "Mauritius",
+      // Both of these are "Saint X and Y" compounds where the plural belongs to the second half
+      // and English takes no article in front of the whole. The second one is special in the
+      // other direction: its article lives INSIDE the full name, which SENTENCE_COUNTRY supplies.
+      "St. Kitts & Nevis", "St. Vincent & Grenadines",
+    ]);
+    const unclassified: string[] = [];
+    for (const key of CAPITAL_CITY_KEYS) {
+      const cc = capitalCityFacts(key)!.cc;
+      const bare = capitalCountryName(cc);
+      if (!/s$/.test(bare)) continue;
+      if (SINGULAR_IN_S.has(bare)) continue;
+      const phrase = capitalCountryPhrase(cc);
+      if (phrase === bare) unclassified.push(`${cc} "${bare}"`);
+    }
+    expect([...new Set(unclassified)], "plural country with no article and no exemption").toEqual([]);
+
+    // And the one whose article is inside its name renders with it.
+    expect(capitalCountryPhrase("VC")).toBe("Saint Vincent and the Grenadines");
+    expect(capitalCountryPhrase("PS")).toBe("the Palestinian Territories");
+    // While the TITLE keeps the short label, because the budget is the binding constraint there.
+    expect(capitalCountryName("VC")).toBe("St. Vincent & Grenadines");
   });
 
   it("keeps the bare name in the title, where English drops the article", () => {
@@ -310,7 +356,7 @@ describe("the gate", () => {
 
 describe("the written prose", () => {
   it("covers every row in the table", () => {
-    // RATCHET, not an equality. Since 07.10.2026 every one of the 241 places carries the three
+    // RATCHET, not an equality. Since 07.10.2026 every one of the places carries the three
     // written clauses, so the layer no longer has a tier that gets only a title and an FAQ. The
     // bound is the floor rather than "all", deliberately: a newly found capital should be able
     // to land as a derived row and have its prose written in the next batch, without failing the
@@ -325,7 +371,12 @@ describe("the written prose", () => {
     // is indistinguishable from weakening it unless the move is PROVED, so it is proved: the
     // check below asserts both places still carry their three clauses and their coldest month,
     // in the table they moved to. A real loss would fail there.
-    expect(CAPITAL_CITY_WRITTEN_KEYS.length).toBeGreaterThanOrEqual(239);
+    //
+    // RAISED TO 250 ON 09.10.2026: eleven rows for the seven territories that had none -
+    // IL, PS, GQ, GP, EH, MF, BL - so 239 + 11 = 250. The floor is re-measured against the
+    // merged tree rather than carried over from before the Australian move, because a number
+    // read off the table BEFORE a change is the mistake this file already records once.
+    expect(CAPITAL_CITY_WRITTEN_KEYS.length).toBeGreaterThanOrEqual(250);
     for (const slug of ["sydney", "canberra"]) {
       const f = auCityFacts(slug);
       expect(f, `${slug} left this table and did not arrive in au-city-facts`).toBeTruthy();
@@ -343,8 +394,13 @@ describe("the written prose", () => {
     // and the rule has been corrected four times. Three of those corrections LOST months as well
     // as gaining them, which is right (a reading from the wrong station is worse than none), but
     // it means a regression here looks exactly like a correction. So the floor is a ratchet with
-    // the distance written down: on 08.10.2026 the count was 110 hottest, 113 coldest, 157
-    // wettest, 52 driest, and 51 of 242 places with no month at all.
+    // the distance written down: 112 hottest, 114 coldest, 160 wettest, 54 driest, and 58 of
+    // 251 places with no month at all.
+    //
+    // These four were first written as 110/113/157/52, read off the table BEFORE the fourth
+    // derivation was applied rather than after it - two counts of unearned slack on each. The
+    // ratchet still worked, because a floor set too low only fails to catch a SMALL loss, which
+    // is exactly the kind it exists for. Re-measure after the change, never before it.
     // The witnesses come FIRST, and the order is the finding. These four are the places whose own
     // station is filed under a foreign country code or a different transliteration, and each is
     // the only witness its rule has: Torshavn for the 2 km no-name rule (its station is
@@ -366,25 +422,25 @@ describe("the written prose", () => {
 
     const months = (f: "hottest" | "coldest" | "wettest" | "driest") =>
       CAPITAL_CITY_KEYS.filter((k) => capitalCityFacts(k)?.[f]).length;
-    expect(months("hottest")).toBeGreaterThanOrEqual(110);
-    // 113 -> 111 on 08.10.2026, the same move as above and the same two rows: Sydney and
-    // Canberra both carried a coldest month, so the count fell from 114 to 112 and the floor
-    // follows by exactly two. `hottest` needed no change — it was already at its floor of 110
-    // with two to spare, which is the kind of coincidence that makes a ratchet look fine while
-    // something has in fact gone; the conservation check above is what rules that out.
-    expect(months("coldest")).toBeGreaterThanOrEqual(111);
-    expect(months("wettest")).toBeGreaterThanOrEqual(157);
-    expect(months("driest")).toBeGreaterThanOrEqual(52);
+    expect(months("hottest")).toBeGreaterThanOrEqual(112);
+    // The floors moved twice in two days and in opposite directions, which is exactly why they
+    // are re-measured and not recomputed. On 08.10.2026 they fell by two with the Australian
+    // move (Sydney and Canberra each carried all four months); on 09.10.2026 they rose with the
+    // eleven new territories, of which four carry months: Jerusalem and Tel Aviv a hottest and
+    // a coldest, Tel Aviv a wettest too, Pointe-a-Pitre and Gustavia a wettest and a driest.
+    expect(months("coldest")).toBeGreaterThanOrEqual(114);
+    expect(months("wettest")).toBeGreaterThanOrEqual(160);
+    expect(months("driest")).toBeGreaterThanOrEqual(54);
     const monthless = CAPITAL_CITY_KEYS.filter((k) => {
       const f = capitalCityFacts(k);
       return !f?.hottest && !f?.coldest && !f?.wettest && !f?.driest;
     });
-    expect(monthless.length, `without any month: ${monthless.join(" ")}`).toBeLessThanOrEqual(51);
+    expect(monthless.length, `without any month: ${monthless.join(" ")}`).toBeLessThanOrEqual(58);
   });
 
   it("leaves no place without a paragraph, month or no month", () => {
-    // 51 of the 242 places name no month at all, and that is a measured verdict rather than a
-    // gap: at 33 of them no station within 60 km carries a complete twelve-month vector, and at
+    // 58 of the 251 places name no month at all, and that is a measured verdict rather than a
+    // gap: at most of them no station within 60 km carries a complete twelve-month vector, and at
     // the rest the nearest complete station puts more than two months inside the tolerance band,
     // which is what a flat tropical year looks like. fill() drops a template as soon as ONE
     // placeholder is empty, so a month-bearing template silently vanishes for those places — and
@@ -505,6 +561,22 @@ describe("the written prose", () => {
     }
     expect(same).toEqual([]);
   });
+
+  it("never opens two windows on the same stem the same way", () => {
+    // The check above tolerates repeats, correctly: 22 views over three templates must repeat,
+    // and /pollen sharing a frame with /uv-index is the frame doing its job. /tomorrow and
+    // /weekend are the one pair where it does not — same URL stem, same subject, adjacent in
+    // the page's own variant tabs. Before SIBLING_OF, 29 of the 242 places drew the second
+    // variant for both and the two siblings opened with two identical sentences.
+    const collide: string[] = [];
+    for (const key of CAPITAL_CITY_WRITTEN_KEYS) {
+      const place = placeOf(key);
+      const a = capitalCityCopy("tomorrow", "en", place)!;
+      const b = capitalCityCopy("weekend", "en", place)!;
+      if (a.slice(0, 60) === b.slice(0, 60)) collide.push(key);
+    }
+    expect(collide.length, `same opening on /tomorrow and /weekend: ${collide.slice(0, 10).join(" ")}`).toBe(0);
+  });
 });
 
 describe("the title", () => {
@@ -614,6 +686,10 @@ describe("the template draw", () => {
   });
 });
 
+/** The English weather route — the one call site that serves two of the title views and builds
+ *  its title on two branches, so three checks below need it by name. */
+const ROUTE = "src/app/(en)/weather/[...slug]/page.tsx";
+
 describe("the secondary-view titles", () => {
   it("fits the body budget for every place and every view", () => {
     const over: string[] = [];
@@ -647,6 +723,12 @@ describe("the secondary-view titles", () => {
       flood: /Flood Risk/,
       farming: /Farming Weather/,
       river: /River Weather/,
+      // These two are the exception to the rule stated above: on the variant pages the COUNTRY
+      // is the measured add-on and the horizon word is the page's own name, so the phrase here
+      // is only the window. The tail ("— Hourly Forecast", "— Saturday & Sunday") is allowed to
+      // fall away for a long country name; the window never is.
+      tomorrow: /Weather Tomorrow/,
+      weekend: /Weekend Weather/,
     };
     const bad: string[] = [];
     for (const key of CAPITAL_CITY_KEYS) {
@@ -757,13 +839,39 @@ describe("the secondary-view titles", () => {
       flood: "src/app/(en)/flood-risk/[...slug]/page.tsx",
       farming: "src/app/(en)/farming-weather/[...slug]/page.tsx",
       river: "src/app/(en)/river-weather/[...slug]/page.tsx",
+      // Both window variants are served by the one weather route, which passes the bare
+      // `variant` rather than a literal — so these two are checked by the clause below instead.
+      tomorrow: ROUTE,
+      weekend: ROUTE,
     };
     for (const v of CAPITAL_TITLE_VIEWS) {
       const file = SITES[v];
       expect(file, `no call site recorded for ${v}`).toBeTruthy();
       const src = readFileSync(join(process.cwd(), file), "utf8");
-      expect(src, `${file} does not call capitalViewTitle("${v}", …)`).toContain(`capitalViewTitle("${v}"`);
+      if (file !== ROUTE) {
+        expect(src, `${file} does not call capitalViewTitle("${v}", …)`).toContain(`capitalViewTitle("${v}"`);
+        continue;
+      }
+      // The route narrows the variant and then passes it, so the literal never appears. What has
+      // to hold is that the narrowing admits this view AND that the call is reached from it.
+      expect(src, `${ROUTE} does not narrow to "${v}"`).toContain(`variant === "${v}"`);
+      expect(src, `${ROUTE} does not pass the variant to capitalViewTitle`)
+        .toMatch(/capitalViewTitle\(variant,/);
     }
+  });
+
+  it("gives the variant title BOTH branches of the weather route", () => {
+    // The trap that only a local fetch caught the first time: this route builds a title twice,
+    // once from the resolved place and once from the geocode fallback, and on 06.10.2026 the
+    // capital title was on the resolved branch alone. The fallback is what a crawler gets during
+    // a place-store outage — and the api wedged for two and three quarter hours that same day —
+    // so a title that reverts there is a degraded render that also loses the country.
+    const src = readFileSync(join(process.cwd(), ROUTE), "utf8");
+    const built = [...src.matchAll(/metaTitle\[variant\]/g)].length;
+    const doors = [...src.matchAll(/capitalViewTitle\(variant,/g)].length;
+    expect(built, "the route stopped building two variant titles — recount the doors")
+      .toBeGreaterThanOrEqual(2);
+    expect(doors, `${doors} capital door(s) for ${built} variant titles`).toBe(built);
   });
 
   it("stands in front of the shared template, not behind it", () => {
@@ -940,11 +1048,24 @@ describe("the wiring", () => {
     // and a regex anchored on a quote right after the paren reported both keys as uncalled —
     // the guard seeing only literal calls is a trap this repo has hit before. So the match is
     // on the call and the keys are read out of its argument list.
+    // The second form of the same trap, found on 08.10.2026: CityWeather renders /tomorrow and
+    // /weekend by passing the bare `variant`, so the call carries NO quoted key and both views
+    // read as uncalled. Reading the keys out of the narrowing instead is not a weaker check —
+    // it is the actual claim, because `capitalCityCopy(variant, …)` only ever reaches this layer
+    // for the variants the surrounding condition lets through, and `fill` returns undefined for
+    // any key the table has no template for.
     const calls = new Set<string>();
     for (const f of views()) {
       const src = readFileSync(join(DIR, f), "utf8");
       for (const m of src.matchAll(/capitalCityCopy\(([^;]{0,160}?)\)/g)) {
-        for (const q of m[1].matchAll(/"(\w+)"/g)) calls.add(q[1]);
+        const args = m[1];
+        for (const q of args.matchAll(/"(\w+)"/g)) calls.add(q[1]);
+        // A bare identifier as the view argument: take the keys it is narrowed to in this file.
+        const bare = /^\s*([A-Za-z_$][\w$]*)\s*,/.exec(args);
+        if (bare && !args.trimStart().startsWith('"')) {
+          const id = bare[1].replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          for (const n of src.matchAll(new RegExp(`${id}\\s*===\\s*"(\\w+)"`, "g"))) calls.add(n[1]);
+        }
       }
     }
     expect(CAPITAL_CITY_VIEWS.filter((v) => !calls.has(v)), "templates with no caller").toEqual([]);
@@ -985,7 +1106,27 @@ describe("the wiring", () => {
     const hits = [...src.matchAll(/capitalCityTitle\(/g)].length;
     expect(hits, "expected the resolved branch AND the fallback branch").toBeGreaterThanOrEqual(2);
     // And in the fallback the chain has to sit inside the one clampTitle call, like the other.
-    expect(src).toMatch(/clampTitle\(variant[\s\S]{0,260}?capitalCityTitle\(fb\.name/);
+    //
+    // MEASURED BY BALANCING PARENTHESES, not by a character window. The window was 260 and this
+    // is the fourth time the needle has had to move: every layer added to the chain pushes
+    // `capitalCityTitle` further from `clampTitle(variant`, so a length budget turns an addition
+    // elsewhere into a red test here, and the obvious repair - widen the window - weakens the
+    // check a little each time. Reading the call's own extent asserts the thing that matters,
+    // which is that the door is INSIDE the single clamp, and it does not care how many doors
+    // precede it. Cf. the route-needle note in lib/seo.
+    const at = src.indexOf("clampTitle(variant");
+    expect(at, "no clampTitle(variant …) in the fallback branch").toBeGreaterThan(-1);
+    let depth = 0, close = -1;
+    for (let i = at + "clampTitle".length; i < src.length; i++) {
+      if (src[i] === "(") depth++;
+      else if (src[i] === ")") { depth--; if (depth === 0) { close = i; break; } }
+    }
+    expect(close, "unbalanced clampTitle(variant …) call").toBeGreaterThan(at);
+    const call = src.slice(at, close + 1);
+    expect(call, "the fallback clamp does not contain the capital title door")
+      .toContain("capitalCityTitle(fb.name");
+    expect(call, "the fallback clamp does not contain the variant title door")
+      .toContain("capitalViewTitle(variant, fb.name");
   });
 
   it("renders the climate-risk paragraph on BOTH branches of that view", () => {

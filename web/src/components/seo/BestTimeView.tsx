@@ -313,10 +313,10 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
   // Deutscher Zusatzabsatz, nur für deutsche Orte auf der deutschen Fassung dieser Seite
   // (lib/seo/de-city-copy). Gibt überall sonst undefined zurück.
   const deContext = deCityCopy("besttime", lang, { name: p.name, countryCode: p.countryCode, slug: p.slug });
-  // Schweizer Zusatzabsatz, auf Deutsch UND auf Franzoesisch, nur fuer Schweizer Orte
-  // (lib/seo/ch-city-copy). Die Schweiz faellt durch das deutsche Tor (verlangt DE) wie durch
-  // das franzoesische (verlangt FR); hier bekommt sie ihren eigenen. Ueberall sonst undefined,
-  // und ViewProse verwirft das.
+  // Alpenraum-Zusatzabsatz fuer die Schweiz, Oesterreich und Liechtenstein (lib/seo/alpine-city-copy):
+  // Deutsch fuer alle drei, Franzoesisch nur fuer die Schweiz. Die drei fallen durch das deutsche
+  // Tor (verlangt DE) wie durch das franzoesische (verlangt FR); hier bekommen sie ihren eigenen.
+  // Ueberall sonst undefined, und ViewProse verwirft das.
   const alpineContext = alpineCityCopy("besttime", lang, { name: p.name, countryCode: p.countryCode, slug: p.slug });
   // English extra paragraph, only for US places on the English version of
   // this page (lib/seo/us-city-copy). Undefined everywhere else, and the

@@ -73,6 +73,7 @@
 // TYPOGRAFIE: Halbgeviertstrich mit Leerzeichen ( – ), deutsche Anführungszeichen „…“.
 // lib/seo/typography.guard prüft mit.
 import { stableHash } from "./stable-hash";
+import { clampTitle } from "./title-clamp";
 import { localizedCity } from "@/lib/place-i18n";
 import { deStadtFakten, type DeStadtFakten } from "./de-city-facts";
 import { deOrtslage } from "./de-city-districts";
@@ -484,7 +485,35 @@ export function deVerticalLead(view: string, lang: string, place: DeCityPlace): 
  * deutschen Ort, nicht nur für die 173 mit Ortsfakten. Die gemeinsame Vorlage bleibt
  * unangetastet – sie trägt auch /de/rain-nowcast/italy/rome.
  *
- * Der Aufrufer reicht das Ergebnis an `clampTitle` weiter; gekürzt wird hier nichts.
+ * ── DER DECKEL SITZT IN `deViewTitle`, NICHT BEIM AUFRUFER ────────────────────────────────
+ *
+ * Hier stand bis zum 09.10.2026 „Der Aufrufer reicht das Ergebnis an `clampTitle` weiter;
+ * gekürzt wird hier nichts." Der zweite Halbsatz war richtig, der erste falsch, und das ist
+ * die teurere Hälfte: die Route schreibt `deViewTitle(…) ?? ps(…)`, und nur der `ps()`-Zweig
+ * geht durch `maybeClampTitle`. Diese Umgehung reichte ihr Ergebnis unverändert in die
+ * Next-Metadaten. Dieselbe Behauptung stand gleichlautend in der italienischen,
+ * niederländischen und griechischen Schicht; die portugiesische hatte es am 06.10. gemessen
+ * und den Deckel nach innen geholt, die französische am 08.10. nachgezogen.
+ *
+ * Der Einbau kostet die deutschen Vorlagen NICHTS, und das ist kein Zufall, sondern die Folge
+ * davon, dass sie von Anfang an gegen `clampTitle` gemessen wurden (die Zahlen oben und bei
+ * `solar`). Nachgemessen am 09.10.2026 über alle 603 Namen der Ortstabelle, Budget 49:
+ *
+ *     Ansicht      Kopf (längster Name)  über Budget  Schwanz ganz weg
+ *     rain         40                    0            4  (1 %)
+ *     uv           44                    0            68 (11 %)
+ *     climate      42                    0            11 (2 %)
+ *     pollen       46                    0            7  (1 %)
+ *     air          48                    0            33 (5 %)
+ *     solar        41                    0            25 (4 %)
+ *
+ * Kein Kopf überschreitet, kein Titel verliert den Ortsnamen, und der breiteste Name des
+ * Korpus — „Heppenheim an der Bergstraße" mit 29 Einheiten — passt bei allen sechs in den
+ * Kopf. Es war also nichts zu kürzen, nur einzuhängen; der Wächter fährt die Zahlen über die
+ * ganze Tabelle und nicht an einem Beispielort.
+ *
+ * `keep` bekommt den Ortsnamen, damit der Schnitt nie zwei Städte auf denselben Titel
+ * zusammenfallen lässt.
  */
 const ANSICHT_TITEL: Partial<Record<DeCityView, (ort: string) => string>> = {
   nowcast: (c) => `Regenradar ${c} – Regen jetzt, heute & morgen`,
@@ -608,8 +637,19 @@ export function deViewTitle(
   if (place.countryCode?.toUpperCase() !== "DE") return undefined;
   const eigen = ANSICHT_NAMEN[view];
   const bauer = eigen ? ANSICHT_TITEL[eigen] : undefined;
-  return bauer ? bauer(ort) : undefined;
+  // UND DER DECKEL HIER DRINNEN, siehe den Absatz über ANSICHT_TITEL: der Aufrufer kappt
+  // diesen Zweig nicht, er kappt nur den `ps()`-Zweig dahinter.
+  return bauer ? clampTitle(bauer(ort), undefined, ort) : undefined;
 }
+
+/** Nur für den Wächter: die ROUTEN-Ansichten, für die eine eigene deutsche Titelvorlage
+ *  hinterlegt ist — also genau die Schlüssel, mit denen `deViewTitle` etwas zurückgibt.
+ *
+ *  Abgeleitet und nicht gepflegt: eine Liste von Hand hinkt dem Code hinterher, und dann
+ *  prüft der Wächter vier Vorlagen, während sechs ausgeliefert werden. */
+export const DE_TITEL_ANSICHTEN: readonly string[] = Object.entries(ANSICHT_NAMEN)
+  .filter(([, eigen]) => ANSICHT_TITEL[eigen])
+  .map(([view]) => view);
 
 /** Die Ansichten, für die eine Vorlage existiert – für den Wächter und für Aufrufer, die
  *  wissen wollen, ob sich das Einhängen überhaupt lohnt. */

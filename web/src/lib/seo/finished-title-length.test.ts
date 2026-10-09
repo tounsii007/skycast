@@ -17,14 +17,19 @@ import { APP_DIR } from "@/test/app-tree";
  * Measured live on 01.09.2026 over a 330-URL sample (10 per sitemap category), 13 titles exceeded
  * the 70 characters Ahrefs flags — and where they sat says which templates were missing the clamp:
  *
- *   6  region-qualified city pages   "Bosconia (Cundinamarca) Weather — Today, Hourly & 16-Day Forecast — Weathervio"  (78)
+ *   6  region-qualified city pages   "Bosconia (Cundinamarca) Weather — Today, Hourly & 14-Day Forecast — Weathervio"  (78)
  *   2  airports                      "Bella Bella (Campbell Island) Airport (ZEL) Weather & Flight Category — …"      (82)
- *   2  plain city pages              "Santo Domingo Oeste Weather — Today, Hourly & 16-Day Forecast — Weathervio"      (74)
+ *   2  plain city pages              "Santo Domingo Oeste Weather — Today, Hourly & 14-Day Forecast — Weathervio"      (74)
  *   2  compare                       "New York City vs Los Angeles Weather — Side-by-Side Comparison — Weathervio"     (75)
  *   1  region hub                    "Municipality of Škocjan Weather — Forecasts for Every City — Weathervio"         (71)
  *
  * The site's own budget is stricter than Ahrefs' threshold (TITLE_BUDGET 62 including the
  * " — Weathervio" suffix), so clamping to it clears the finding with room to spare.
+ *
+ * 09.10.2026: the city template's horizon word went from "16-Day" to "14-Day" (the measured
+ * English search term — see forecast-horizon.test.ts). The strings here are updated so they
+ * still quote what the site actually ships, and the 01.09.2026 measurement is untouched by it:
+ * both words are six characters, so every width and every clamp decision below is the same one.
  *
  * The AIRPORT template needed more than a clamp: it carried NO separator at all, so there was
  * nothing to drop and the clamp returned it untouched however long the airport name was. It now
@@ -36,11 +41,11 @@ import { APP_DIR } from "@/test/app-tree";
 
 /** The real, measured titles — body only, i.e. before Next appends " — Weathervio". */
 const MEASURED = [
-  "Bosconia (Cundinamarca) Weather — Today, Hourly & 16-Day Forecast",
-  "Gwangju (Gyeonggi-do) Weather — Today, Hourly & 16-Day Forecast",
-  "Ma’anshan (Guangdong) Weather — Today, Hourly & 16-Day Forecast",
-  "Santo Domingo Oeste Weather — Today, Hourly & 16-Day Forecast",
-  "Des Moines (Iowa) Weather — Today, Hourly & 16-Day Forecast",
+  "Bosconia (Cundinamarca) Weather — Today, Hourly & 14-Day Forecast",
+  "Gwangju (Gyeonggi-do) Weather — Today, Hourly & 14-Day Forecast",
+  "Ma’anshan (Guangdong) Weather — Today, Hourly & 14-Day Forecast",
+  "Santo Domingo Oeste Weather — Today, Hourly & 14-Day Forecast",
+  "Des Moines (Iowa) Weather — Today, Hourly & 14-Day Forecast",
   "Bella Bella (Campbell Island) Airport (ZEL) — Weather & Flight Category",
   "AA Bere Tallo (Haliwen) Airport (ABU) — Weather & Flight Category",
   // Colon-separated, the shape the airport title takes in de/nl/sv/da/nb/is.
@@ -77,7 +82,7 @@ describe("clamping the finished title", () => {
   });
 
   it("leaves a title that already fits byte-identical", () => {
-    const ok = "Marburg Weather — Today, Hourly & 16-Day Forecast";
+    const ok = "Marburg Weather — Today, Hourly & 14-Day Forecast";
     expect(titleWidth(ok)).toBeLessThanOrEqual(TITLE_BODY_BUDGET);
     expect(clampTitle(ok)).toBe(ok);
   });
@@ -231,9 +236,12 @@ describe("the templates that build a title from a place name run it through the 
      // chains of this route and left the two needles here untouched — so this test was red on
      // main until it was read. A literal needle is only as current as the last person who
      // changed the chain, which is the price of pinning the shape instead of the behaviour.
-     /clampTitle\(chTitle \?\? deTitle \?\? frTitle \?\? maghrebTitle \?\? ptTitle \?\? brTitle \?\? nlTitle \?\? jaTitle \?\? itTitle \?\? elTitle \?\? \(vs \?/],
+     // `lusoTitle`/`lusoFbTitle` eingehaengt 09.10.2026 (die sechs uebrigen portugiesisch-
+     // sprachigen Laender, lib/seo/lusofonia-city-copy) — diesmal in DERSELBEN Aenderung wie
+     // die Kette, und in beiden Zweigen, weil die Schicht in beiden steht.
+     /clampTitle\(chTitle \?\? deTitle \?\? frTitle \?\? maghrebTitle \?\? ptTitle \?\? brTitle \?\? lusoTitle \?\? nlTitle \?\? jaTitle \?\? itTitle \?\? elTitle \?\? \(vs \?/],
     [join(APP_DIR, "(intl)", "[lang]", "weather", "[...slug]", "page.tsx"),
-     /clampTitle\(chFbTitle \?\? deFbTitle \?\? ptFbTitle \?\? brFbTitle \?\? nlFbTitle \?\? jaFbTitle \?\? itFbTitle \?\? elFbTitle \?\? \(vs \?/],
+     /clampTitle\(chFbTitle \?\? deFbTitle \?\? ptFbTitle \?\? brFbTitle \?\? lusoFbTitle \?\? nlFbTitle \?\? jaFbTitle \?\? itFbTitle \?\? elFbTitle \?\? \(vs \?/],
     ["src/components/seo/AirportWeatherView.tsx", /clampTitle\(s\("metaTitle"/],
     ["src/components/seo/CompareDetailView.tsx", /clampTitle\(interp\(tstr\(lang, "cmp\.metaTitle"\)/],
   ];

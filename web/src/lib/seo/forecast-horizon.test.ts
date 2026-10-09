@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { FR_CITY_TITRE } from "./fr-city-copy";
 
 /**
  * The forecast horizon the site PROMISES must be the one it FETCHES.
@@ -16,7 +17,10 @@ import { describe, expect, it } from "vitest";
  *   1. The SSR/SEO fetcher and the client proxy ask for the SAME horizon. They are separate
  *      files, and a change to one is easy to forget — that would show a visitor a different
  *      number of days than the crawler saw.
- *   2. The English copy states that horizon.
+ *   2. The English copy that NAMES RENDERED ROWS states that horizon exactly, and the English
+ *      copy that fills a KEYWORD SLOT (<title>, meta description, lead) carries the measured
+ *      English search term — fourteen days since 09.10.2026 — and never more than is fetched.
+ *      See the long note at the two tables for why that is one property and not two.
  *   3. NO LOCALIZED value still carries the old number. This one exists because the English
  *      check alone is not enough, and that is not hypothetical: the sweep that raised 15 to 16
  *      matched on day-WORDS, and its list was missing "daagse", "dnevna", "zile", "dies",
@@ -110,21 +114,68 @@ describe("the forecast horizon is one number, everywhere", () => {
     expect(mapped![1], "forecastDays is built from a sliced source").not.toMatch(/slice|slice\(/);
   });
 
-  // Each entry: the file, and a regex whose first capture group is the number the copy claims.
-  const CLAIMS: Array<[string, RegExp, string]> = [
+  // ── TWO KINDS OF NUMBER, AND THEY ARE NOT THE SAME CHECK ──────────────────────────────────
+  //
+  // Until 09.10.2026 this file held ONE table and asked every English number to EQUAL the
+  // fetched horizon. That was right for the original defect (15 fetched, 16 promised) but it
+  // conflated two different jobs a number does in the copy:
+  //
+  //   A RENDERED LABEL names rows that are on the page. "16-day forecast" as the heading above
+  //     the grid is true or false relative to the sixteen rows beneath it, and nothing else.
+  //     Equality is the only correct check — this is the property the 2026 bug violated, and
+  //     the one the Spanish layer violated again in v1.38.61 (heading on 14, grid on 16).
+  //
+  //   A KEYWORD SLOT is a <title> or a meta description. Its number is not a description of the
+  //     page, it is the phrase the market types into the search box, and that is a measured
+  //     quantity, not a derived one. Three independent autocomplete runs (`<place> weather `
+  //     with a trailing space, one call per place) say the English number is FOURTEEN:
+  //
+  //       Australia,      162 places, 08.10.2026:  `16 day` 0/162; theirs are 14 (99/162) and 7.
+  //       World capitals, 221 places, 06.10.2026:  `16 day` 0/221; international is 14 (82/221).
+  //       United States,              05.10.2026: `16 day` in NO related block; theirs are 10,
+  //                                               14, 15 and 30.
+  //
+  //     Sixteen is the GERMAN horizon word ("wetter 16 tage"); it stays in the German layer.
+  //
+  // So the keyword slots are pinned to the MEASURED number and additionally held to a CEILING.
+  // The ceiling is what survives of the original guard: understating the window is a keyword
+  // choice, overstating it is the defect. A sweep that puts 16 back into the English SERP line
+  // now fails here, and so does one that advertises 17.
+  const EN_KEYWORD_HORIZON = 14;
+
+  /** The number names rows that are rendered. Must equal what is fetched. */
+  const RENDERED_LABELS: Array<[string, RegExp, string]> = [
     ["src/lib/i18n-strings.ts", /"sec\.fifteenDay":\s*"(\d+)-day forecast"/, "the dashboard section heading"],
     ["src/lib/seo/i18n-seo.ts", /forecast16:\s*"(\d+)-Day Forecast"/, "the city-page section label"],
-    ["src/lib/seo/i18n-seo.ts", /metaTitle:\s*\(c\) =>[^\n]*?(\d+)-Day Forecast/, "the city-page <title>"],
-    ["src/lib/seo/i18n-seo.ts", /the hourly and (\d+)-day forecast/, "the city-page meta description"],
-    ["src/lib/seo/i18n-seo-pages.ts", /"home\.metaTitle":\s*"[^"]*?(\d+)-Day Forecast/, "the homepage <title>"],
-    ["src/lib/seo/i18n-seo-pages.ts", /"home\.metaDesc":\s*"[^"]*?hourly and (\d+)-day forecast/, "the homepage description"],
-    ["src/app/(en)/page.tsx", /HOME_TITLE = "[^"]*?(\d+)-Day Forecast/, "the English homepage title literal"],
   ];
 
-  it.each(CLAIMS)("%s: %s states the fetched horizon", (path, re, what) => {
+  /** The number is the market's search term. Pinned to the measurement, capped by the fetch. */
+  const KEYWORD_SLOTS: Array<[string, RegExp, string]> = [
+    ["src/lib/seo/i18n-seo.ts", /metaTitle:\s*\(c\) =>[^\n]*?(\d+)-Day Forecast/, "the city-page <title>"],
+    ["src/lib/seo/i18n-seo.ts", /the hourly and (\d+)-day forecast, air quality, pollen and UV/, "the city-page meta description"],
+    ["src/lib/seo/i18n-seo-pages.ts", /"home\.metaTitle":\s*"[^"]*?(\d+)-Day Forecast/, "the homepage <title>"],
+    ["src/lib/seo/i18n-seo-pages.ts", /"home\.metaDesc":\s*"[^"]*?hourly and (\d+)-day forecast/, "the homepage description"],
+    ["src/lib/seo/i18n-seo-pages.ts", /"home\.intro":\s*"[^"]*?hourly and (\d+)-day forecast/, "the homepage lead"],
+    ["src/app/(en)/page.tsx", /HOME_TITLE = "[^"]*?(\d+)-Day Forecast/, "the English homepage title literal"],
+    ["src/lib/seo/countries-hub-i18n.ts", /"Browse the live weather and (\d+)-day forecast by country/, "the countries-hub description"],
+    ["src/lib/seo/variant-locales.ts", /"metaDesc\.tomorrow":\s*"[^"]*?hourly and (\d+)-day forecast/, "the tomorrow-variant description"],
+  ];
+
+  /** The one number a reader is shown twice must be read off the same source both times. */
+  const claimed = (path: string, re: RegExp, what: string): number => {
     const m = read(path).match(re);
     expect(m, `${what}: pattern ${re} matched nothing in ${path} — was the string reworded?`).not.toBeNull();
-    expect(Number(m![1]), `${what} promises ${m![1]} days, but ${SSR} fetches ${ssr}`).toBe(ssr);
+    return Number(m![1]);
+  };
+
+  it.each(RENDERED_LABELS)("%s: %s states the fetched horizon", (path, re, what) => {
+    expect(claimed(path, re, what), `${what} names rows that are not there, or misses rows that are`).toBe(ssr);
+  });
+
+  it.each(KEYWORD_SLOTS)("%s: %s carries the measured English horizon", (path, re, what) => {
+    const n = claimed(path, re, what);
+    expect(n, `${what} says ${n}; the measured English keyword is ${EN_KEYWORD_HORIZON}`).toBe(EN_KEYWORD_HORIZON);
+    expect(n, `${what} promises ${n} days, but ${SSR} only fetches ${ssr}`).toBeLessThanOrEqual(ssr);
   });
 
   // ── DIE PRO-SPRACHE-TITELSCHICHTEN ────────────────────────────────────────────────────────
@@ -149,7 +200,10 @@ describe("the forecast horizon is one number, everywhere", () => {
   // STAND 07.10.2026, beim Rebase auf main gemessen: diese Liste ist NICHT die ganze Wahrheit
   // mehr. Seit dieser Zweig entstand, sind vier weitere Schichten gelandet — nl («14 dagen»),
   // it («15 giorni»), es («14 días») und ja («2週間») — und jede weicht bewusst von den 16
-  // geholten Tagen ab, mit der Messung als Begruendung im jeweiligen Commit. Sie stehen
+  // geholten Tagen ab, mit der Messung als Begruendung im jeweiligen Commit. Am 09.10.2026 kam
+  // die fuenfte dazu: lusofonia-city-copy («14 dias» fuer AO, MZ, CV, GW, ST und TL, gemessen
+  // an den SERP von Angola und Mosambik — derselbe Horizont wie pt, aber ein eigenes Tor).
+  // Sie stehen
   // ABSICHTLICH nicht in SCHICHT_TITEL: sie hier aufzunehmen hiesse, die Ratsche gegen ihren
   // eigenen Zweck zu lockern, und sie stillschweigend zu dulden hiesse, diesen Waechter luegen
   // zu lassen. Also steht es hier: er prueft die vier Schichten, die er NENNT, und nicht mehr.
@@ -158,7 +212,6 @@ describe("the forecast horizon is one number, everywhere", () => {
   const BEKANNTE_ABWEICHLER: Record<string, number> = { fr: 15, pt: 14 };
   const SCHICHT_TITEL: Array<[lang: string, file: string, re: RegExp]> = [
     ["de", "src/lib/seo/de-city-copy.ts", /return `Wetter \$\{label\} heute & morgen – (\d+)-Tage-Trend`/],
-    ["fr", "src/lib/seo/fr-city-copy.ts", /Prévisions à (\d+) jours`/],
     // main hat diesen Titel am 06.10.2026 gekuerzt (4616498: er passte nicht in den Deckel) —
     // aus «— Previsão a 14 dias» wurde «— 14 dias», und damit zeigte diese Nadel ins Leere.
     // Genau der Fall, den der Kommentar oben beschreibt: die Nadel ist am Quelltext abgelesen,
@@ -166,6 +219,30 @@ describe("the forecast horizon is one number, everywhere", () => {
     ["pt", "src/lib/seo/pt-city-copy.ts", /hoje e amanhã — (\d+) dias`/],
     ["el", "src/lib/seo/el-city-copy.ts", /πρόγνωση (\d+) ημερών`/],
   ];
+
+  // ── FRANZOESISCH LIEST DEN EXPORT, NICHT DEN QUELLTEXT ────────────────────────────────────
+  //
+  // Die fr-Zeile stand bis 09.10.2026 mit der Nadel /Prévisions à (\d+) jours`/ in der Tabelle
+  // oben, und sie war BLIND: 4e12cb47 (v1.39.98) hat den franzoesischen Titel umformuliert —
+  // er heisst jetzt « Météo {city} ({cp}) — demain, 15 jours » — und niemand hat die Nadel
+  // nachgezogen. Der Test schlug danach auf main fehl, mit genau der Meldung, die er dafuer
+  // vorgesehen hat («matched nothing — was the title reworded?»), und das ist der Zustand, in
+  // dem dieser Zweig ihn angetroffen hat.
+  //
+  // fr-city-copy.ts exportiert FR_CITY_TITRE ausdruecklich «pour le garde-fou». Diese Pruefung
+  // liest also den Export statt des Quelltextes: eine umformulierte Vorlage kann sie nicht mehr
+  // blind machen, nur noch widerlegen. Und sie liest BEIDE Gabarits — es gibt zwei (mit und
+  // ohne Postleitzahl), eine Nadel auf eines davon haette das zweite nie gesehen.
+  it.each([["avecCp", FR_CITY_TITRE.avecCp!], ["sansCp", FR_CITY_TITRE.sansCp]] as const)(
+    "the fr city-title layer promises its measured horizon in %s",
+    (_welches, gabarit) => {
+      const m = gabarit.match(/(?<!\d)(\d+) jours/);
+      expect(m, `${gabarit}: kein Horizont im Gabarit`).not.toBeNull();
+      const versprochen = Number(m![1]);
+      expect(versprochen, `fr promises ${versprochen} days`).toBe(BEKANNTE_ABWEICHLER.fr);
+      expect(versprochen, `fr promises ${versprochen} days, ${SSR} fetches ${ssr}`).toBeLessThanOrEqual(ssr);
+    },
+  );
 
   it.each(SCHICHT_TITEL)("the %s city-title layer promises the fetched horizon", (lang, file, re) => {
     const m = read(file).match(re);

@@ -37,6 +37,8 @@
 import { describe, it, expect } from "vitest";
 import { slugify } from "@/lib/slug";
 import { OUTLOOK_CITIES } from "@/lib/outlook-cities";
+import { localizedCity } from "@/lib/place-i18n";
+import { TITLE_BODY_BUDGET, titleWidth } from "./title-clamp";
 import { PRIMARY_CITY_MIN_POP } from "./place-format";
 import {
   EL_CC,
@@ -794,7 +796,22 @@ describe("el-city-copy: der Horizont ist EINE Zahl", () => {
 describe("el-city-copy: die Titel der Nebenansichten", () => {
   const p = topos("gr/patra");
 
+  // Dasselbe Nebeneinander wie beim Pollentitel darunter: die Begriffsbehauptung steht an der
+  // Vorlage, die Auslieferung am Ergebnis. Gemessen am 09.10.2026 ueber alle 253 Zeilen:
+  //
+  //     Ποιότητα αέρα {sePoli} — αιθαλομίχλη, σωματίδια και όζον
+  //     Ποιότητα αέρα 100 % · αιθαλομίχλη 99 % · σωματίδια 31 % · όζον 0 %
+  //
+  // «αιθαλομίχλη» ist das Wort, um dessentwillen dieser Titel existiert, und es ueberlebt bei
+  // 251 von 253 Zeilen. «όζον» steht an dritter Stelle und wird vom Deckel immer erreicht; es
+  // bleibt in der Vorlage, weil sein Wegfallen MESSBAR nichts bringt — «σωματίδια» kommt mit
+  // und ohne auf dieselben 31 Prozent, und das Ozon steht auf der Seite. Das ist der
+  // Unterschied zur niederlaendischen Luftansicht, wo das Streichen eines 0-Prozent-Wortes
+  // «ozon» von 0 auf 61 Prozent gehoben hat.
   it("ersetzt AQI, den englischen Dezimalpunkt und das Pollenwort", () => {
+    expect(EL_OPSIS_TITLOI.air).toContain("αιθαλομίχλη");
+    expect(EL_OPSIS_TITLOI.air.indexOf("αιθαλομίχλη"))
+      .toBeLessThan(EL_OPSIS_TITLOI.air.indexOf("σωματίδια"));
     const t = elViewTitle("air", "Πάτρα", "el", p)!;
     expect(t).not.toContain("AQI");
     expect(t).not.toContain("PM2.5");
@@ -804,14 +821,52 @@ describe("el-city-copy: die Titel der Nebenansichten", () => {
     expect(t).toContain("Ποιότητα αέρα");
   });
 
+  // ── VORLAGE UND AUSLIEFERUNG SIND HIER ZWEI DINGE, SEIT 09.10.2026 ──────────────────────
+  //
+  // Die Artenliste ist eine FAKTENBEHAUPTUNG — σημύδα und αμβροσία beherrschen kein
+  // griechisches Pollenbulletin —, und die gehoert in die Vorlage geprueft. Was die Seite
+  // davon AUSLIEFERT, ist eine zweite Frage, und bis zum 09.10. hat dieser Test sie
+  // verwechselt: er las das Ergebnis und erwartete darin alle drei Arten. Das ging gut, solange
+  // `elViewTitle` ungekappt zurueckgab; seit der Deckel drinsitzt, sind die drei Arten bei
+  // «στην Πάτρα» 65 Einheiten gegen 49.
+  //
+  // Gemessen am 09.10.2026 ueber alle 253 Zeilen, Budget 49:
+  //
+  //     Γύρη {sePoli} σήμερα και αύριο — ελιά, κυπαρίσσι και αγρωστώδη
+  //     Γύρη 100 % · σήμερα 100 % · αύριο 100 % · ελιά 99 % · κυπαρίσσι 18 % · αγρωστώδη 0 %
+  //
+  // Die Vorlage bleibt trotzdem, wie der Muttersprachler sie gemessen hat, und zwar aus einem
+  // gemessenen Grund: das NACHFRAGESTAERKSTE Wort der griechischen Wettersuche ist «αύριο»,
+  // und es steht im KOPF, wo der Deckel es nicht erreicht — zusammen mit «σήμερα» und dem
+  // Seitenwort. Die Alternativen kosten mehr, als sie bringen (ebenfalls gemessen):
+  //
+  //     «Γύρη {sePoli} αύριο — …»            κυπαρίσσι 99 %, aber σήμερα 0 %
+  //     «Γύρη {sePoli} σήμερα — …»           κυπαρίσσι 98 %, aber αύριο 0 %
+  //     «… — ελιά και κυπαρίσσι»             κυπαρίσσι 0 % — zwei Glieder mit «και» sind
+  //                                          alles-oder-nichts, der Deckel findet keine Liste
+  //
+  // Die dreigliedrige Liste mit Komma ist also nicht nur korrektes Griechisch, sie ist auch die
+  // Fassung, die κυπαρίσσι ueberhaupt eine Chance laesst. Alle drei Arten stehen im KOERPER der
+  // Seite, der kein 49er-Budget hat. Wer die Reihenfolge der Arten aendert, aendert damit, welche
+  // ueberlebt — darum stehen die Prozente hier und nicht nur im Quelltext.
   it("nennt im Pollentitel die Arten, die in GRIECHENLAND wirklich fliegen", () => {
+    // Die Faktenbehauptung: an der VORLAGE, wo sie getroffen wird.
+    expect(EL_OPSIS_TITLOI.pollen).not.toContain("σημύδα");
+    expect(EL_OPSIS_TITLOI.pollen).not.toContain("αμβροσία");
+    expect(EL_OPSIS_TITLOI.pollen).toContain("ελιά");
+    expect(EL_OPSIS_TITLOI.pollen).toContain("κυπαρίσσι");
+    expect(EL_OPSIS_TITLOI.pollen).toContain("αγρωστώδη");
+
+    // Und das, was die Seite wirklich ausliefert: der Horizont im Kopf, die erste Art dahinter.
     const t = elViewTitle("pollen", "Πάτρα", "el", p)!;
     expect(t).not.toContain("σημύδα");
     expect(t).not.toContain("αμβροσία");
-    expect(t).toContain("ελιά");
-    expect(t).toContain("κυπαρίσσι");
-    expect(t).toContain("αγρωστώδη");
     expect(t).toContain("αύριο");
+    expect(t).toContain("σήμερα");
+    expect(t).toContain("ελιά");
+    // «ελιά» war die Art, die IN den Daten dieser Seite stand und NICHT in ihrem Titel — sie
+    // muss vor den beiden anderen stehen, sonst ueberlebt sie den Deckel nicht.
+    expect(EL_OPSIS_TITLOI.pollen.indexOf("ελιά")).toBeLessThan(EL_OPSIS_TITLOI.pollen.indexOf("κυπαρίσσι"));
   });
 
   it("deklinert den Ortsnamen im Titel, statt ihn nackt zu lassen", () => {
@@ -826,14 +881,87 @@ describe("el-city-copy: die Titel der Nebenansichten", () => {
     expect(elViewTitle("air", "Χ", "el", { name: "nirgendwo", slug: "nirgendwo", countryCode: "GR" })).toBeUndefined();
   });
 
-  it("bleibt kurz genug fuer den Deckel", () => {
-    for (const v of ["air", "pollen"] as const) {
-      for (const k of KLEIDIA) {
-        const t = elViewTitle(v, k.slice(3), "el", topos(k));
-        expect(t!.length, `${v}/${k}`).toBeLessThan(130);
-      }
-    }
+  // ── DIESER WAECHTER PRUEFT DAS AUSGELIEFERTE ERGEBNIS GEGEN DEN ECHTEN DECKEL ────────────
+  //
+  // Die erste Fassung verglich die LAENGE mit 130 — eine Schwelle, die nichts prueft: das
+  // Rumpfbudget ist 49 Einheiten, und 130 trifft keine der beiden Vorlagen. Bis zum 09.10.2026
+  // ging dieser Zweig ausserdem durch GAR KEINEN Deckel: die Route schreibt
+  // `elViewTitle(…) ?? ps(…)`, und nur `ps()` geht durch `maybeClampTitle`. Der Kommentar an
+  // der Funktion behauptete das Gegenteil, deshalb fiel es nicht auf.
+  //
+  // DIE GRIECHISCHE FALLE IST `keep`, und sie ist die Zusage (b): der Titel enthaelt NICHT die
+  // Nominativform, sondern die Akkusativform, die `seOnoma` einsetzt — «στον Πειραιά», nicht
+  // «στον Πειραιάς». Ein `keep` mit dem `label` steht also gar nicht in der Zeichenkette,
+  // `clampTitle` verwirft es (title-clamp.ts, `keepArg && s.includes(keepArg)`) und schneidet
+  // OHNE Namensschutz. Gemessen am 09.10.2026 ueber alle 253 Zeilen: 64 Karten fuehren `ait`,
+  // und bei allen 64 fehlte das `label` im Titel. Mit der Akkusativform als `keep`: null.
+  //
+  // Drei Zusagen, alle drei Nullen, plus eine Ratsche auf den ganz wegfallenden Schwanz. Die
+  // Zahlen sind die Messung vom 09.10.2026 und duerfen fallen, nie steigen.
+  it("haelt bei JEDER der 253 Zeilen Budget, Ortsform und Kopfwort", () => {
     expect(Object.keys(EL_OPSIS_TITLOI)).toEqual(["air", "pollen"]);
+    const KOPFWORT = { air: "Ποιότητα αέρα", pollen: "Γύρη" } as const;
+    /** Wie oft der Schwanz am 09.10.2026 ganz wegfiel. Darf sinken, nicht steigen. */
+    const CHORIS_OURA = { air: 2, pollen: 3 } as const;
+    /** Der griechische Anzeigename je Slug — aus dem Ortsspeicher plus place-i18n, nicht aus
+     *  dem lateinischen Slug: «gr/athens» liefert «Αθήνα», und nur dessen Breite entscheidet,
+     *  wo der Deckel schneidet. Alle 253 Zeilen loesen so nach Griechisch auf. */
+    const SPEICHER = Object.fromEntries(
+      OUTLOOK_CITIES.filter((c) => c.countryCode === "GR").map((c) => [slugify(c.name), c.name]),
+    );
+    const onomaApo = (kleidi: string) => {
+      const slug = gymnoSlug(kleidi);
+      const roh = SPEICHER[slug]
+        ?? slug.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+      return localizedCity(roh, "el", "GR");
+    };
+
+    const panoApoBudget: string[] = [];
+    const chorisOnoma: string[] = [];
+    const chorisKefali: string[] = [];
+    let latinika = 0;
+    for (const v of ["air", "pollen"] as const) {
+      let chorisOura = 0;
+      for (const k of KLEIDIA) {
+        const onoma = onomaApo(k);
+        if (v === "air" && !/[Ͱ-Ͽ]/.test(onoma)) latinika++;
+        const t = elViewTitle(v, onoma, "el", topos(k))!;
+        expect(t, `${v}/${k}: keine Vorlage`).toBeTruthy();
+        // Die Form, die WIRKLICH im Titel steht — Akkusativ, wo die Karte eine fuehrt.
+        const morfi = EL_POLEIS[k]!.ait ?? onoma;
+        if (titleWidth(t) > TITLE_BODY_BUDGET) panoApoBudget.push(`${v}/${k}: ${titleWidth(t)} — ${t}`);
+        if (!t.includes(morfi)) chorisOnoma.push(`${v}/${k}: ${morfi} fehlt in „${t}"`);
+        if (!t.includes(KOPFWORT[v])) chorisKefali.push(`${v}/${k}: „${t}"`);
+        if (!t.includes(" — ")) chorisOura++;
+      }
+      expect(
+        chorisOura,
+        `${v}: der Schwanz fällt bei ${chorisOura} von ${KLEIDIA.length} Zeilen ganz weg (gemessen waren ${CHORIS_OURA[v]})`,
+      ).toBeLessThanOrEqual(CHORIS_OURA[v]);
+    }
+    expect(KLEIDIA.length, "die Sonde sah keine Zeilen").toBeGreaterThan(200);
+    // Eine Sonde, die lateinische Namen einsetzt, misst die falschen Breiten — griechische
+    // Buchstaben sind einfachbreit, aber die Namen sind kuerzer als ihre Exonyme.
+    expect(latinika, `${latinika} Namen loesen nicht nach Griechisch auf`).toBe(0);
+    expect(panoApoBudget.slice(0, 8).join("\n"), `${panoApoBudget.length} Titel ueber dem Budget`).toBe("");
+    expect(chorisOnoma.slice(0, 8).join("\n"), `${chorisOnoma.length} Titel ohne Ortsform`).toBe("");
+    expect(chorisKefali.slice(0, 8).join("\n"), `${chorisKefali.length} Titel ohne Kopfwort`).toBe("");
+  });
+
+  // Die Gegenprobe: eine Vorlage ohne Trennzeichen gibt dem Deckel keinen Schnittpunkt und
+  // kommt ungeschnitten zurueck. Und der KOPF muss fuer die breiteste Einsetzung der Tabelle
+  // passen, sonst verliert eine Zeile nicht den Schwanz, sondern ihren eigenen Namen.
+  it("traegt ein Trennzeichen, und der Kopf passt fuer die breiteste Ortsform", () => {
+    const breiteste = KLEIDIA.map((k) => {
+      const f = EL_POLEIS[k]!;
+      return seOnoma(f.ait ?? gymnoSlug(k), f);
+    }).reduce((a, b) => (titleWidth(b) > titleWidth(a) ? b : a));
+    for (const [v, gabarit] of Object.entries(EL_OPSIS_TITLOI)) {
+      expect(gabarit, v).toContain(" — ");
+      const kefali = gabarit.slice(0, gabarit.indexOf(" — ")).replace("{sePoli}", breiteste);
+      expect(titleWidth(kefali), `${v}: Kopf ${titleWidth(kefali)} bei „${breiteste}"`)
+        .toBeLessThanOrEqual(TITLE_BODY_BUDGET);
+    }
   });
 });
 

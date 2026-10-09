@@ -60,6 +60,16 @@
 //   13.5 km, the Vatican would read the same station at 17, and bending 15 to 17 for one enclave
 //   is the hand-picking the rule exists to prevent.
 //
+// SLUGS OF THE 08.10.2026 BATCH (bl/gustavia, eh/laayoune, gp/basse-terre, gp/pointe-a-pitre,
+// gq/bata, gq/malabo, il/jerusalem, il/tel-aviv, mf/marigot, ps/gaza, ps/ramallah) are derived,
+// because weathervio.com has not answered from here since 07.10.2026 and the live canonical
+// could not be read. What WAS shown: each is the gazetteer's PRIMARY name, each is stable under
+// the same slugify the lookup uses, none collides with another place under its own country code,
+// and none appears in generated/ambiguous-slugs. Tel Aviv was the one worth checking twice —
+// "Tel Aviv-Yafo" exists, but as an alternate name, while the primary is "Tel Aviv". The
+// residual risk is a curated exonym in the place store, which would leave a row INERT rather
+// than wrong, since capitalKeys tries the store slug before slugify(name).
+//
 // Three reading paths, and the record says which one it was:
 //
 //   1. the published normals (tmax / tmin) — 134 places;
@@ -204,6 +214,11 @@ const FACTS: Record<string, CapitalCityFacts> = {
   // T Cotonou (29.3 km), extremes 1991-2020
   // P Cotonou (29.3 km), 1991-2020
   "bj/porto-novo": { cc: "BJ", setting: "on the north shore of a coastal lagoon, behind the sand bar that closes it off from the sea", signature: "the rains come in two seasons with a short dry break in the middle of the wet half, which is a pattern this coast has and the interior does not", second: "the lagoon behind the town is brackish and shallow, and the air over it stays humid even through the dry months", wettest: "June" },
+  // The 2 km no-name rule earns its keep on a NEW row: this station is 400 m from the town and
+  // filed under GP, so the country filter rejected it and the name test could not save it either.
+  // T Gustavia, Saint Barthelemy (0.4 km), extremes 1991-2020
+  // P Gustavia, Saint Barthelemy (0.4 km), 1991-2020
+  "bl/gustavia": { cc: "BL", setting: "on a sheltered harbour on the lee side of a small, dry island in the northern Lesser Antilles", signature: "the island is low and carries no permanent stream, so what rain falls runs off or evaporates within days and the quiet months are genuinely dry", second: "the wetter half of the year runs from late summer into autumn, and the gap between the halves is far wider than anything the thermometer does across the same twelve months", wettest: "October", driest: "February and March" },
   // T Bermuda (12.3 km), extremes 1991-2020
   // P Bermuda (12.3 km), 1991-2020
   "bm/hamilton": { cc: "BM", setting: "on a hook-shaped harbour in a chain of limestone islands far out in the North Atlantic", signature: "the Gulf Stream passes to the west and keeps the winters mild for a latitude level with the Carolinas", second: "there are no rivers and no streams on the islands, so the fresh water comes from rain caught on roofs and held in tanks", hottest: "July and August", wettest: "August", driest: "April and May", stat: "extremes" },
@@ -318,6 +333,11 @@ const FACTS: Record<string, CapitalCityFacts> = {
   // T Cairo International Airport (16.5 km), series mean 1991-2020
   // P Cairo International Airport (16.5 km), 1991-2020
   "eg/cairo": { cc: "EG", setting: "on the Nile where the river begins to open into its delta, with desert on both banks", signature: "the desert on either side lets the nights fall a long way below the afternoons, and the air that moves over the city carries dust rather than moisture", second: "in spring the khamsin blows up out of the south and can raise the temperature and the dust together within a few hours", hottest: "July and August", coldest: "January", stat: "mean" },
+  // A station sits 3.0 km away under EH and carries no complete twelve-month vector for any field,
+  // so no month is named. The cool coast and the fog are the Canary Current, not a forecast.
+  // T no station carries a complete twelve-month temperature vector inside the rule
+  // P no station carries a complete twelve-month precipitation vector inside the rule
+  "eh/laayoune": { cc: "EH", setting: "a short way inland from the Atlantic on the edge of the Sahara, beside the dry bed of the Saguia el-Hamra", signature: "a cold current runs along this coast and holds it far cooler than the desert behind, and what it delivers is fog rather than rain", second: "rain is rare in every month of the year, so the calendar here is better read by the wind and by how far the sea air pushes inland" },
   // T no station carries a complete twelve-month temperature vector inside the rule
   // P Asmara (6.3 km), 1981-2010
   "er/asmara": { cc: "ER", setting: "on the edge of the escarpment at around two thousand three hundred metres, above the Red Sea coast", signature: "the ground falls away by more than two kilometres between here and the coast, and the shore below is one of the hottest inhabited places on earth while the plateau stays temperate", second: "the rain arrives in a short summer season carried up the escarpment, and the rest of the year is dry and bright", wettest: "July and August" },
@@ -381,6 +401,23 @@ const FACTS: Record<string, CapitalCityFacts> = {
   // T Conakry / Gbessia (7.4 km), series mean 1991-2020
   // P Conakry / Gbessia (7.4 km), 1981-2010
   "gn/conakry": { cc: "GN", setting: "on a peninsula and offshore islands on the Atlantic coast of West Africa", signature: "the coast here faces the monsoon flow squarely, which makes it one of the wettest stretches of the continent during the rainy months", second: "the dry season is governed by the harmattan and the wet one by a south-westerly off the ocean, and the two could hardly be more different", wettest: "July and August" },
+  // Le Raizet is the only complete station on the island and sits 36 km away, just past the 35 km
+  // radius - and across the channel on the other half, which is the drier limestone one.
+  // T no station carries a complete twelve-month temperature vector inside the rule
+  // P no station carries a complete twelve-month precipitation vector inside the rule
+  "gp/basse-terre": { cc: "GP", setting: "on the south-west shore of the volcanic half of the island, directly below the Soufriere", signature: "a mountain of nearly fifteen hundred metres rises straight behind the town, which puts it in the lee of the trade wind and leaves it markedly drier than the windward slopes of the same massif", second: "there is no cold season to speak of, so the months are told apart by rain, and the wet half of the year reaches from summer into autumn" },
+  // T Le Raizet, Guadeloupe (3.9 km), extremes 1991-2020
+  // P Le Raizet, Guadeloupe (3.9 km), 1991-2020
+  "gp/pointe-a-pitre": { cc: "GP", setting: "at the inner end of the narrow channel where the island's two halves almost meet", signature: "the trade wind arrives over the low limestone half of the island and the mountains of the volcanic half stand behind, which leaves the town drier than the slopes a few kilometres to the west", second: "the wet half of the year runs from summer into autumn, and the cyclone season belongs to the same stretch", wettest: "October", driest: "February and March" },
+  // A station sits 5.5 km away and carries no complete vector for any field.
+  // T no station carries a complete twelve-month temperature vector inside the rule
+  // P no station carries a complete twelve-month precipitation vector inside the rule
+  "gq/bata": { cc: "GQ", setting: "on the Atlantic shore of the mainland, where the lowlands of Rio Muni run out into the sea", signature: "the town sits within two degrees of the equator, so the day barely changes length from one month to the next and the sun stands close to overhead twice each year", second: "the rain arrives in two pushes with a lull between them rather than as one wet season, which is the pattern of a place this near the line" },
+  // The nearest station is 1.8 km out and complete for the series mean, and it still names no
+  // month: on Bioko the monthly means sit inside the tolerance band all year. That is a verdict.
+  // T Malabo/Fernando Poo (1.8 km), series mean 1991-2020
+  // P no station carries a complete twelve-month precipitation vector inside the rule
+  "gq/malabo": { cc: "GQ", setting: "on the north coast of Bioko, a volcanic island that lies off Cameroon rather than off its own country's mainland", signature: "a volcano of three thousand metres stands behind the town, and ocean air that has to climb it leaves most of its rain on the way up", second: "no part of the year is cold; what changes is the rain, which has one quieter stretch around the turn of the year and no second one" },
   // T Athens / Athenai / Pláka (2.1 km), extremes 1991-2020
   // P Athens / Athenai / Pláka (2.1 km), 1991-2020
   "gr/athens": { cc: "GR", setting: "on a plain ringed by mountains and open to the Saronic Gulf on one side", signature: "the ring of mountains holds the heat in through summer and keeps the rain-bearing winds out", second: "the meltemi, the northerly of the Aegean summer, reaches the plain and is most of the relief the hot months have to offer", hottest: "July and August", coldest: "January and February", wettest: "December", stat: "extremes" },
@@ -417,6 +454,12 @@ const FACTS: Record<string, CapitalCityFacts> = {
   // T Dublin Airport (11.1 km), extremes 1991-2020
   // P Dublin Airport (11.1 km), 1991-2020
   "ie/dublin": { cc: "IE", setting: "on the Irish Sea at the mouth of the Liffey, with the Wicklow Mountains to the south", signature: "those mountains take the weight out of the Atlantic systems before they arrive, which makes this one of the drier corners of the island", second: "the sea holds the year inside a narrow band, so hard frost and real heat are both uncommon", hottest: "July and August", wettest: "October and November", stat: "extremes" },
+  // T Jerusalem (1.6 km), extremes 1991-2020
+  // P no station carries a complete twelve-month precipitation vector inside the rule
+  "il/jerusalem": { cc: "IL", setting: "on a ridge of the Judean hills at around eight hundred metres, between the coastal plain and the rift to the east", signature: "the height takes the edge off the summer afternoons and brings genuinely cold nights in winter, neither of which the coast some fifty kilometres west gets", second: "the year divides in two rather than four: the rain belongs to the stretch from late autumn into spring, and the summer passes without any at all", hottest: "July and August", coldest: "January and February", stat: "extremes" },
+  // T Bet Dagan (9.6 km), extremes 1991-2020
+  // P Bet Dagan (9.6 km), 1991-2020
+  "il/tel-aviv": { cc: "IL", setting: "on the Mediterranean shore of the coastal plain, a few metres above the sea", signature: "the sea narrows the range at both ends of the year and keeps the air humid right through the summer, so an afternoon feels hotter than the thermometer reads", second: "the rain falls almost entirely between late autumn and early spring, and the summer months pass without measurable rain", hottest: "July and August", coldest: "January and February", wettest: "January", stat: "extremes" },
   // T no station carries a complete twelve-month temperature vector inside the rule
   // P no station carries a complete twelve-month precipitation vector inside the rule
   "im/douglas": { cc: "IM", setting: "around a wide bay on the east coast of the Isle of Man, in the middle of the Irish Sea", signature: "the sea on every side holds the year inside a narrow band, and snow at sea level rarely lasts", second: "the hills in the island's centre catch far more rain than the coast, so the uplands and the promenade do not have the same day" },
@@ -534,6 +577,15 @@ const FACTS: Record<string, CapitalCityFacts> = {
   // T Podgorica-Grad (1.9 km), extremes 1991-2020
   // P Podgorica-Grad (1.9 km), 1991-2020
   "me/podgorica": { cc: "ME", setting: "on the Zeta plain where several rivers meet, with mountains close on three sides", signature: "the plain is low and enclosed and the summer heat builds in it, which makes this one of the hottest cities in the Balkans", second: "the mountains behind catch enormous rainfall in the cool season, and some of the wettest records in Europe are measured a short way inland", hottest: "July and August", coldest: "January", wettest: "November", stat: "extremes" },
+  // Princess Juliana is 8 km away and complete, and it is REFUSED: it is filed as
+  // "Juliana Airport, Saint Maarten" while this territory is "Saint Martin", so the content-word
+  // test compares "maarten" with "martin" and fails. The two are the Dutch and French names of
+  // one island, which is exactly the argument that admitted Thorshavn - but Thorshavn was 800 m
+  // away and went through on distance alone. An alias table for one row is the hand-picking the
+  // rule exists to prevent, and the Vatican was refused the same day on the same ground.
+  // T no station carries a complete twelve-month temperature vector inside the rule
+  // P no station carries a complete twelve-month precipitation vector inside the rule
+  "mf/marigot": { cc: "MF", setting: "on the west coast of a small island in the northern Lesser Antilles, between a hill of some four hundred metres and the sea", signature: "the island is too small and too low to make weather of its own, which leaves the trade wind to decide very nearly all of it", second: "the year splits into a drier first half and a wetter second, and the cyclone season sits inside the latter" },
   // T Antananarivo / Ivato (13.8 km), extremes 1991-2020
   // P Ambohimanarina (6.5 km), 1961-1990
   "mg/antananarivo": { cc: "MG", setting: "along a ridge in the central highlands of Madagascar at around twelve hundred and seventy metres", signature: "the cyclones that strike the east coast have to cross an escarpment to reach here, and they arrive weakened but still carrying the rain", second: "the highland year has a warm wet half and a cool dry one, and the dry nights can fall close to freezing", coldest: "July and August", wettest: "December", stat: "extremes" },
@@ -663,6 +715,15 @@ const FACTS: Record<string, CapitalCityFacts> = {
   // T San Juan / Int., Puerto Rico (11.7 km), extremes 1991-2020
   // P San Juan / Int., Puerto Rico (11.7 km), 1991-2020
   "pr/san-juan": { cc: "PR", setting: "on the windward north coast, on a narrow island guarding a large bay", signature: "the trade wind arrives here off open Atlantic, which keeps the humidity high and the showers frequent but brief", second: "the mountains inland rise fast enough to more than triple the rainfall within a short distance of the coast", wettest: "November", driest: "February and March" },
+  // Meteostat carries no station under PS at all, and nothing within 15 km under another code
+  // names the place or the territory, so the gate admits nothing. No month is named.
+  // T no station carries a complete twelve-month temperature vector inside the rule
+  // P no station carries a complete twelve-month precipitation vector inside the rule
+  "ps/gaza": { cc: "PS", setting: "on the Mediterranean coast at the southern end of the Levantine shore, where the plain gives way to desert", signature: "the sea holds the temperature range narrower than the desert a short way inland does, and keeps the humidity high with it", second: "the rain belongs to the winter half of the year and thins quickly towards the south, where the desert takes over" },
+  // No station under PS, and none admitted under another code. See ps/gaza.
+  // T no station carries a complete twelve-month temperature vector inside the rule
+  // P no station carries a complete twelve-month precipitation vector inside the rule
+  "ps/ramallah": { cc: "PS", setting: "on the central highlands at nearly nine hundred metres, along the same ridge that runs south towards Jerusalem", signature: "the height makes for cool summer nights and a winter that is properly cold, unlike the coastal plain to the west or the rift floor to the east, which lies below the level of the sea", second: "the year runs as two seasons rather than four, a wet winter and a dry summer, and the ridge collects more of the winter rain than the ground on either side of it" },
   // T Lisboa / Geof (0.9 km), extremes 1991-2020
   // P Lisboa / Geof (0.9 km), 1991-2020
   "pt/lisbon": { cc: "PT", setting: "on the north bank of the Tagus estuary, a few kilometres from the open Atlantic", signature: "the nortada, a northerly that builds through the summer afternoon, is what keeps the heat short of what the interior reaches", second: "steep hills divide the streets into exposed ridges and sheltered valleys, and the same wind is felt very differently on each", hottest: "July and August", coldest: "January and February", wettest: "November", stat: "extremes" },

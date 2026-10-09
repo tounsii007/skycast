@@ -4,7 +4,11 @@ import { join } from "node:path";
 import { jaCityCopy, jaCityTitle, jaVerticalLead, JA_VORLAGEN, type JaCityView }
   from "./ja-city-copy";
 import { isPollenCoverage, isPollenRegion } from "@/lib/pollen-region";
-import { JA_STAEDTE, JA_SITZ_SLUGS, istSeiteJaJp, jaStadtFakten, praefekturLohnt } from "./ja-city-facts";
+import {
+  JA_STAEDTE, JA_ORTSTEILE, JA_SITZ_SLUGS, istSeiteJaJp, jaStadtFakten, praefekturLohnt,
+  type JaStadtFakten,
+} from "./ja-city-facts";
+import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { placeLabels } from "./ld-place-labels";
 import {
   clampTitle, titleWidth, TITLE_BUDGET, TITLE_SUFFIX_WIDTH, TITLE_BODY_BUDGET,
@@ -14,6 +18,18 @@ import { localizedCity } from "@/lib/place-i18n";
 import { JA_CITY_NAMES } from "@/lib/place-ja-city-names";
 import { slugify } from "@/lib/slug";
 import { LOCALES } from "@/lib/i18n";
+
+/** Die Orte, fuer die eine japanische Zeile existiert: die 851 Gemeinden UND die 104 Ortsteile
+ *  der Charge 4b. Jede Zusicherung ueber gerenderten TEXT laeuft hierueber — eine, die nur
+ *  JA_STAEDTE pruefte, waere gruen und wuerde von 104 Seiten nichts wissen.
+ *
+ *  `describe("die Fakten selbst")` bleibt bewusst bei JA_STAEDTE: dort wird zugesichert, dass
+ *  jedes `full` auf 市区町村都 endet, und das ist die Zusage „diese Zeile ist eine GEMEINDE“. Fuer
+ *  einen Ortsteil ist sie falsch, darum traegt er `traeger` statt `full` und eine eigene Tabelle. */
+const ORTSTEIL_ALS_FAKTEN: Record<string, JaStadtFakten> = Object.fromEntries(
+  Object.entries(JA_ORTSTEILE).map(([slug, o]) => [slug, { pref: o.pref, chiho: o.chiho, full: o.traeger }]),
+);
+const ALLE_ORTE: Record<string, JaStadtFakten> = { ...JA_STAEDTE, ...ORTSTEIL_ALS_FAKTEN };
 
 const LANGS = LOCALES.map((l) => l.code);
 const jp = (slug: string) => ({ countryCode: "JP", slug, name: slug });
@@ -98,7 +114,7 @@ describe("das Tor — Sprache UND Land, nie nur eines", () => {
     //   (b) jeder Titel traegt 2週間 — vor UND nach clampTitle
     const zuBreit: string[] = [];
     const ohneFenster: string[] = [];
-    for (const slug of Object.keys(JA_STAEDTE)) {
+    for (const slug of Object.keys(ALLE_ORTE)) {
       const name = anzeigeName(slug);
       const t = jaCityTitle(name, "ja", { countryCode: "JP", slug, name });
       if (!t) continue;
@@ -195,15 +211,49 @@ describe("der Titel traegt, was die japanische Suche tippt", () => {
 });
 
 describe("das gemessene Vokabular, ueber ALLE Orte der Tabelle", () => {
-  const titel = Object.keys(JA_STAEDTE).map((slug) => {
-    // Der Anzeigename kommt aus der Namensschicht, auf demselben Weg wie im Aufrufer.
-    const label = anzeigeName(slug);
-    return { slug, label, titel: jaCityTitle(label, "ja", jp(slug))! };
+  // HIER STAND „auf demselben Weg wie im Aufrufer“ — und das war FALSCH. Die Route baut das
+  // Etikett mit `cityLabelWithRegion` (weather/[...slug]/page.tsx:90), nicht mit `localizedCity`
+  // allein, und bei einem mehrdeutigen Slug haengt die dort die Praefektur als weitere Klammer
+  // an. Dieser Waechter prueft also bis zum 09.10.2026 eine Zeichenkette, die die Seite nie
+  // ausgeliefert hat — gefunden vom ersten Gegenlese-Tor der Charge 4b, das die 12 betroffenen
+  // Slugs benannte (amagi, aobadai, arai, furukawa, hanawa, ishikawa, iwai, mizusawa, ryuo,
+  // sawara, shimoda, yono). Bei 「青葉台（横浜市青葉区）（神奈川）」 waren das 61 Einheiten, wonach
+  // `clampTitle` am 「——」 schnitt und nur 「今日」 stehen blieb: genau der Defekt, den diese
+  // Charge beheben soll, unentdeckt unter einem gruenen Test.
+  //
+  // Jetzt laeuft der Waechter ueber DENSELBEN Weg wie die Route. `jaCityTitle` raeumt die zweite
+  // Klammer ab, und beides zusammen ist die Zusage.
+  const titel = Object.keys(ALLE_ORTE).map((slug) => {
+    const roh = anzeigeName(slug);
+    // `regionName` MUSS gesetzt sein, sonst gibt `cityLabelWithRegion` den Namen unveraendert
+    // zurueck und dieser Waechter prueft wieder den falschen Weg — die Gegenprobe unten hat
+    // genau das gemeldet, als der Stub ihn noch nicht trug. Gesetzt wird der Praefekturstamm
+    // (神奈川 statt 神奈川県) und nicht das englische admin1 des Ortsspeichers: `localizedRegion`
+    // findet die kuratierte Zeile auch unter ihrem japanischen Wert, und fuer die FORM, die hier
+    // geprueft wird — Name plus angehaengte Klammer —, ist das deckungsgleich.
+    const stamm = ALLE_ORTE[slug]!.pref.replace(/[県府都]$/u, "");
+    const stadt = { ...jp(slug), regionName: stamm } as unknown as Parameters<typeof cityLabelWithRegion>[1];
+    const label = cityLabelWithRegion(roh, stadt, "ja");
+    return { slug, roh, label, titel: jaCityTitle(label, "ja", jp(slug))! };
   });
 
   it("deckt die ganze Tabelle ab", () => {
     expect(titel.length).toBeGreaterThanOrEqual(190);
     expect(titel.every((t) => !!t.titel)).toBe(true);
+  });
+
+  it("kein Titel traegt ZWEI Klammerpaare — auch nicht ueber den Weg der Route", () => {
+    const doppelt = titel.filter((t) => (t.titel.match(/（/gu) ?? []).length > 1);
+    expect(doppelt.map((t) => `${t.slug}: ${t.titel}`),
+      `${doppelt.length} Titel mit zwei Klammerpaaren`).toEqual([]);
+
+    // DER ABSTAND: der Weg der Route MUSS fuer mindestens einen Ort eine zweite Klammer
+    // erzeugen, sonst prueft die Zusage oben nichts — sie waere auch gruen, wenn
+    // `cityLabelWithRegion` gar nicht mehr gerufen wird.
+    const mitZweiter = titel.filter((t) => (t.label.match(/（/gu) ?? []).length > 1);
+    expect(mitZweiter.length,
+      "cityLabelWithRegion haengt nirgends mehr eine zweite Klammer an — wird es noch gerufen?")
+      .toBeGreaterThanOrEqual(1);
   });
 
   it("KEIN Titel sagt 16日間 — null von 132 gemessenen Listen fuehren es", () => {
@@ -218,7 +268,11 @@ describe("das gemessene Vokabular, ueber ALLE Orte der Tabelle", () => {
   });
 
   it("JEDER Titel fuehrt den Ortsnamen und 天気", () => {
-    const ohne = titel.filter((t) => !t.titel.startsWith(t.label) || !t.titel.includes("天気"));
+    // Geprueft wird gegen `roh`, den Namen aus der Namensschicht — NICHT gegen `label`. Seit
+    // `jaCityTitle` die zweite Klammer abraeumt, sind die beiden fuer die 12 mehrdeutigen Slugs
+    // verschieden: das Etikett der Route lautet 「甘木（朝倉市）（福岡）」, der Titel beginnt mit
+    // 「甘木（朝倉市）」. Die Zusage, die etwas wert ist, ist die ueber den NAMEN.
+    const ohne = titel.filter((t) => !t.titel.startsWith(t.roh) || !t.titel.includes("天気"));
     expect(ohne.map((t) => `${t.slug}: ${t.titel}`)).toEqual([]);
   });
 
@@ -236,7 +290,7 @@ describe("das gemessene Vokabular, ueber ALLE Orte der Tabelle", () => {
     // `clampTitle` wirft den Schwanz hinter dem Trennzeichen weg. Steht das Trennzeichen vor der
     // Fensterliste, verliert ein langer Name die Liste und behaelt Name, Praefektur und 天気.
     for (const t of titel) {
-      expect(clampTitle(t.titel).startsWith(t.label), `${t.slug}: ${clampTitle(t.titel)}`).toBe(true);
+      expect(clampTitle(t.titel).startsWith(t.roh), `${t.slug}: ${clampTitle(t.titel)}`).toBe(true);
     }
   });
 
@@ -333,13 +387,13 @@ const PRODUKTWORT: Readonly<Record<JaCityView, readonly string[]>> = {
 };
 
 const VIEWS = Object.keys(JA_VORLAGEN) as JaCityView[];
-const SLUGS = Object.keys(JA_STAEDTE);
+const SLUGS = Object.keys(ALLE_ORTE);
 
 /** Alle Absätze, die die Schicht über alle Orte und Ansichten erzeugt. */
 function alleAbsaetze(): Array<{ slug: string; view: JaCityView; text: string }> {
   const out: Array<{ slug: string; view: JaCityView; text: string }> = [];
   for (const slug of SLUGS) {
-    const f = JA_STAEDTE[slug]!;
+    const f = ALLE_ORTE[slug]!;
     const name = anzeigeName(slug);
     for (const view of VIEWS) {
       const t = jaCityCopy(view, "ja", { countryCode: "JP", slug, name });
@@ -437,7 +491,7 @@ describe("jaCityCopy — was in jedem Absatz stehen muss", () => {
     // keine Tautologie, sondern die normale Form — die erste Fassung dieses Tests pruefte jedes
     // Rendering und meldete 2.290 Absaetze, also genau nicht den Mangel.
     const doppelt: string[] = [];
-    for (const [slug, f] of Object.entries(JA_STAEDTE)) {
+    for (const [slug, f] of Object.entries(ALLE_ORTE)) {
       const name = anzeigeName(slug);
       if (!name.includes(f.chiho)) continue;
       for (const view of VIEWS) {
@@ -449,7 +503,7 @@ describe("jaCityCopy — was in jedem Absatz stehen muss", () => {
     // Und die Gegenprobe, dass die Regel ueberhaupt etwas tut: die beiden Namen MUESSEN ihren
     // Landesteil enthalten, sonst prueft der Test eine Bedingung, die nie eintritt.
     for (const slug of ["kitakyushu", "minamikyushu"]) {
-      const f = JA_STAEDTE[slug];
+      const f = ALLE_ORTE[slug];
       if (!f) continue;
       expect(anzeigeName(slug), slug).toContain(f.chiho);
     }
@@ -465,7 +519,7 @@ describe("jaCityCopy — was in jedem Absatz stehen muss", () => {
     // VERSCHIEDENEN Praefekturen liegen. Dubletten DESSELBEN Ortes (港区, 大和, ひたちなか市 haben
     // je zwei Slugs fuer eine Stadt) sind davon ausgenommen — dort ist derselbe Text richtig.
     const nachName = new Map<string, string[]>();
-    for (const slug of Object.keys(JA_STAEDTE)) {
+    for (const slug of Object.keys(ALLE_ORTE)) {
       const n = anzeigeName(slug);
       nachName.set(n, [...(nachName.get(n) ?? []), slug]);
     }
@@ -476,7 +530,7 @@ describe("jaCityCopy — was in jedem Absatz stehen muss", () => {
         for (let j = i + 1; j < slugs.length; j++) {
           const a = slugs[i]!;
           const b = slugs[j]!;
-          if (JA_STAEDTE[a]!.pref === JA_STAEDTE[b]!.pref) continue;
+          if (ALLE_ORTE[a]!.pref === ALLE_ORTE[b]!.pref) continue;
           for (const view of VIEWS) {
             const ta = jaCityCopy(view, "ja", { countryCode: "JP", slug: a, name });
             const tb = jaCityCopy(view, "ja", { countryCode: "JP", slug: b, name });
@@ -488,7 +542,7 @@ describe("jaCityCopy — was in jedem Absatz stehen muss", () => {
     expect(gleich, `zeichengleicher Absatz: ${JSON.stringify(gleich.slice(0, 8))}`).toEqual([]);
     // Gegenprobe: es MUSS mindestens einen solchen Namen geben, sonst prueft der Test nichts.
     const geteilt = [...nachName.entries()].filter(([, s]) => s.length > 1
-      && new Set(s.map((x) => JA_STAEDTE[x]!.pref)).size > 1);
+      && new Set(s.map((x) => ALLE_ORTE[x]!.pref)).size > 1);
     expect(geteilt.length, "kein Name in zwei Praefekturen — steht die Regel noch?")
       .toBeGreaterThanOrEqual(1);
   });
@@ -571,10 +625,26 @@ describe("jaCityCopy — was in jedem Absatz stehen muss", () => {
   });
 
   it("der erste Satz traegt allein 60 bis 95 Zeichen", () => {
+    // EINE BENANNTE AUSNAHME, und ausdruecklich KEINE hoehere Schranke. 春田（名古屋市中川区）
+    // traegt im Namen elf Zeichen, wo eine Gemeinde zwei bis vier traegt, und sein erster Satz
+    // misst darum 96. Die 95 um eins hochzusetzen waere von einem Abschwaechen nicht zu
+    // unterscheiden — die Schranke haelt weiter fuer alle anderen 954 Orte, und ein 97 bei
+    // DIESEM Ort faellt weiterhin auf.
+    //
+    // Der Preis ist tragbar: `composeMetaDesc` deckelt hart bei 109, der Satz bleibt also
+    // vollstaendig. Die Alternative waere, die Bezirkskette aus dem Namen zu nehmen
+    // (春田（名古屋市）), aber die hat die Gegenlesung der Charge 4a ausdruecklich so gewaehlt.
+    const LANGE_TRAEGERKETTE: Record<string, number> = { haruta: 96 };
     const raus = absaetze
       .map((a) => ({ ...a, n: a.text.split("。")[0]!.length }))
-      .filter((a) => a.n < 60 || a.n > 95);
+      .filter((a) => a.n < 60 || a.n > (LANGE_TRAEGERKETTE[a.slug] ?? 95));
     expect(raus.map((a) => `${a.slug}/${a.view}: ${a.n}`)).toEqual([]);
+
+    // DER ABSTAND: die Ausnahme darf nicht leer laufen. Verschwindet der Ort oder wird sein
+    // Satz kuerzer, soll die Zeile hier auffallen und nicht stumm mitlaufen.
+    const genutzt = Object.keys(LANGE_TRAEGERKETTE)
+      .filter((s) => absaetze.some((a) => a.slug === s && a.text.split("。")[0]!.length > 95));
+    expect(genutzt, "tote Ausnahme in LANGE_TRAEGERKETTE").toEqual(Object.keys(LANGE_TRAEGERKETTE));
   });
 });
 
@@ -589,7 +659,26 @@ describe("jaCityCopy — die Praefektur wiederholt den Stadtnamen nicht", () => 
     const schlimm: string[] = [];
     for (const a of absaetze) {
       const name = anzeigeName(a.slug);
-      const f = JA_STAEDTE[a.slug]!;
+      const f = ALLE_ORTE[a.slug]!;
+      // HOKKAIDO IST VON AUSSEN NICHT ENTSCHEIDBAR, und das hat erst Charge 4b aufgedeckt.
+      // Dort ist der Landesteil ZEICHENGLEICH mit der Praefektur: 「北海道の上磯（北斗市）」
+      // entsteht aus `{chihoIn}` und ist richtig, sieht im gerenderten Text aber genauso aus wie
+      // ein 「北海道の」 aus `{prefIn}`, das hier gemeldet werden soll. Vor 4b fiel das nicht auf,
+      // weil `praefekturLohnt` fuer hokkaidoische GEMEINDEN true gibt und der Zweig nie lief —
+      // erst ein Name mit 市 in der Mitte (die Traegerkette) dreht das um.
+      //
+      // Dass `{prefIn}` bei einem geklammerten Namen strukturell wegfaellt, sichert der Test
+      // „haengt keine zweite Klammer an einen schon geklammerten Namen“ unten ohnehin zu; hier
+      // geht also keine Zusage verloren, nur eine, die sie nicht treffen kann.
+      //
+      // ENG GEFASST, und das hat das zweite Gegenlese-Tor erzwungen: die Ausnahme stand erst als
+      // `f.chiho === f.pref` allein da. Das ist fuer JEDEN hokkaidoischen Ort wahr und nahm damit
+      // 30 Zeilen × 18 Ansichten = 540 Absaetze aus der Zusicherung — begruendet mit genau EINER
+      // Zeile. Heute kostete das nichts (fuer die 29 Gemeinden gibt `praefekturLohnt` true, der
+      // Zweig lief nie), aber was ueberlebt, ist die Ausnahme und nicht ihr Grund. Verlangt wird
+      // jetzt auch die Klammer: nur sie dreht `praefekturLohnt` auf false und erzeugt den
+      // Fehlalarm. Damit sind es 18 Absaetze statt 540.
+      if (f.chiho === f.pref && (name.includes("（") || name.includes("("))) continue;
       if (!praefekturLohnt(name, f.pref)) {
         if (a.text.includes(`${f.pref}の${name}`) || a.text.includes(`${name}（${f.pref}）`)) {
           schlimm.push(`${a.slug}/${a.view}: ${a.text.slice(0, 34)}`);
@@ -617,7 +706,7 @@ describe("jaCityCopy — die Praefektur wiederholt den Stadtnamen nicht", () => 
     // Die Gegenrichtung: das Weglassen darf nicht ALLE Nennungen verschlucken, sonst waere
     // die gemessene Sortierebene des japanischen Marktes aus den Texten verschwunden
     // (「愛媛 松山 天気」 und 「香川 高松 天気」 stehen je auf Platz 1 der verwandten Anfragen).
-    const mitPref = absaetze.filter((a) => a.text.includes(JA_STAEDTE[a.slug]!.pref));
+    const mitPref = absaetze.filter((a) => a.text.includes(ALLE_ORTE[a.slug]!.pref));
     expect(mitPref.length, "die Praefektur steht in zu wenigen Absaetzen")
       .toBeGreaterThan(absaetze.length / 4);
   });
@@ -629,6 +718,36 @@ describe("jaCityCopy — kein naher Zwilling", () => {
       const drei = JA_VORLAGEN[view];
       expect(new Set(drei).size, view).toBe(3);
     }
+  });
+
+  it("kein Absatz setzt den Ortsnamen neben ein Wort, das ihn wiederholt", () => {
+    // 林野 ist nicht nur 林野（美作市）, es ist das Substantiv in 「林野火災」 — und `fire`-Vorlage 1
+    // lautet 「{prefIn}{name}で林野火災への注意が…」. Fuer `hayashino` ergaebe das
+    // 「林野（美作市）で林野火災への注意が…」: Ortsname und Gattungswort unmittelbar hintereinander.
+    //
+    // HEUTE FEUERT ES NICHT, weil der Hash fuer (hayashino, fire) die Vorlage 0 zieht. Genau das
+    // macht es gefaehrlich: ein Ein-Drittel-Risiko, das von einem Zufall verdeckt wird und beim
+    // naechsten Wechsel von Slug, Ansichtsnamen oder `mische` erscheint. Das zweite
+    // Gegenlese-Tor hat alle 54 Vorlagen gegen alle 955 blanken Namen gestellt; 林野 ist der
+    // einzige Treffer. Diese Zusage haelt ihn fest, OHNE die Vorlage anzufassen — 林野火災 ist
+    // der amtliche Begriff (Feuerwehr und JMA), und ihn fuer einen Ortsnamen zu tauschen waere
+    // der falsche Preis.
+    const doppelt: string[] = [];
+    for (const a of alleAbsaetze()) {
+      const name = anzeigeName(a.slug);
+      const kurz = name.replace(/\s*[（(][^）)]*[）)]\s*$/u, "");
+      if (kurz.length < 2) continue;
+      // Ab der zweiten Nennung innerhalb der ersten 40 Zeichen wird es eine Dopplung — die
+      // Vorlagen mit {nameKurz} nennen den Namen bewusst zweimal, aber weit auseinander.
+      const kopf = a.text.slice(0, 40);
+      const treffer = kopf.split(kurz).length - 1;
+      if (treffer > 1) doppelt.push(`${a.slug}/${a.view}: ${kopf}`);
+    }
+    expect(doppelt, `${doppelt.length} Absaetze mit dem Namen zweimal im Kopf`).toEqual([]);
+
+    // DER ABSTAND: der Griff muss den Fall auch sehen, wenn er eintritt.
+    const probe = "林野（美作市）で林野火災への注意が呼びかけられる時期は、気象庁の乾燥注意報と";
+    expect(probe.slice(0, 40).split("林野").length - 1).toBeGreaterThan(1);
   });
 
   it("zwei Nachbarstaedte teilen nicht den halben Absatz", () => {
@@ -649,7 +768,7 @@ describe("jaCityCopy — kein naher Zwilling", () => {
     let spitzePaar = "";
     for (const view of VIEWS) {
       const texte = SLUGS.map((slug) => {
-        const f = JA_STAEDTE[slug]!;
+        const f = ALLE_ORTE[slug]!;
         const name = anzeigeName(slug);
         return { slug, text: jaCityCopy(view, "ja", { countryCode: "JP", slug, name })! };
       });
@@ -668,11 +787,60 @@ describe("jaCityCopy — kein naher Zwilling", () => {
       }
     }
     // Zwei Staedte, die DIESELBE Vorlage ziehen, teilen notwendig fast alles — das ist der
-    // Preis von drei Vorlagen auf 200 Orte und beim deutschen und franzoesischen Gegenstueck
-    // genauso. Festgehalten wird darum die Spitze als RATSCHE: sie darf nicht still steigen.
-    expect(spitze, `Spitze ${(spitze * 100).toFixed(0)} % bei ${spitzePaar}`)
-      .toBeLessThanOrEqual(1);
+    // Preis von drei Vorlagen auf 955 Orte und beim deutschen und franzoesischen Gegenstueck
+    // genauso.
+    //
+    // HIER STAND `toBeLessThanOrEqual(1)` ALS „RATSCHE“, und das zweite Gegenlese-Tor hat
+    // nachgerechnet, dass sie nicht fehlschlagen KANN: `anteil` ist `gleich / min(a,b)` und
+    // liegt damit bauartbedingt in [0,1]. Es gab nichts, wogegen sie steigen konnte — eine
+    // gruene Zeile, die nichts zusichert. Dieselbe Klasse wie der Waechter, der die falsche
+    // Grundgesamtheit prueft, nur eine Stufe fruehrer: hier war der MASSSTAB leer.
+    //
+    // Die Spitze bleibt als BERICHT (sie belegt, dass derselbe Satz wirklich mehrfach vorkommt),
+    // aber die Zusicherung wechselt auf die Frage, die etwas aussagen kann: teilen zwei Absaetze
+    // aus VERSCHIEDENEN Vorlagen zu viel? Waeren zwei der drei Vorlagen einer Ansicht fast
+    // gleich, waere der Pool faktisch kleiner als er aussieht — und DAS ist ein Defekt, den man
+    // beheben kann, anders als die Wiederholung innerhalb einer Vorlage.
     expect(spitze).toBeGreaterThan(0.5);
+
+    // Fingerabdruck einer Vorlage: ihr Schwanz traegt keinen Ortsnamen, zwei Absaetze aus
+    // derselben Vorlage enden also zeichengleich.
+    let spitzeFremd = 0;
+    let fremdPaar = "";
+    for (const view of VIEWS) {
+      const nachVorlage = new Map<string, string>();
+      for (const slug of SLUGS) {
+        const name = anzeigeName(slug);
+        const text = jaCityCopy(view, "ja", { countryCode: "JP", slug, name })!;
+        // Der Schwanz ist NICHT namensfrei — Vorlage 1 der Wetteransicht endet auf
+        // 「{nameKurz}の座標に対して計算しています。」. Erst alles Ortsbezogene heraus, dann
+        // fingerabdrucken; sonst zaehlt der Griff 316 „Vorlagen“ statt drei.
+        const f = ALLE_ORTE[slug]!;
+        const kurz = name.replace(/\s*[（(][^）)]*[）)]\s*$/u, "");
+        const skelett = text
+          .split(name).join("•").split(kurz).join("•")
+          .split(f.pref).join("•").split(f.chiho).join("•");
+        const fingerabdruck = skelett.slice(-20);
+        if (!nachVorlage.has(fingerabdruck)) nachVorlage.set(fingerabdruck, text);
+      }
+      const vertreter = [...nachVorlage.values()];
+      expect(vertreter.length, `${view}: nur ${vertreter.length} Vorlagen gezogen`).toBe(3);
+      for (let i = 0; i < vertreter.length; i++) {
+        for (let j = i + 1; j < vertreter.length; j++) {
+          const a = schindeln(vertreter[i]!);
+          const b = schindeln(vertreter[j]!);
+          let gleich = 0;
+          for (const s of a) if (b.has(s)) gleich++;
+          const anteil = gleich / Math.min(a.size, b.size);
+          if (anteil > spitzeFremd) { spitzeFremd = anteil; fremdPaar = `${view} ${i}~${j}`; }
+        }
+      }
+    }
+    // Gemessen 09.10.2026 ueber alle 18 Ansichten: 0,08. Die Schranke ist mit Abstand gesetzt,
+    // nicht auf den Messwert geklebt — und sie faellt, wenn zwei Vorlagen einander aehnlich
+    // werden, was die eigentliche Gefahr beim Nachschreiben einer Vorlage ist.
+    expect(spitzeFremd, `fremde Vorlagen teilen ${(spitzeFremd * 100).toFixed(0)} % bei ${fremdPaar}`)
+      .toBeLessThan(0.25);
   });
 });
 
@@ -712,8 +880,8 @@ describe("das Snippet schneidet nicht mitten in den Satz", () => {
   it("kein Absatz endet im Snippet auf einer haengenden Partikel", () => {
     const base = "{c}（日本）の最新の天気と1時間ごと・2週間予報。気温、体感温度、湿度、気圧、風、雲量、UV、視程をチェック。";
     const schlimm: string[] = [];
-    for (const slug of Object.keys(JA_STAEDTE)) {
-      const f = JA_STAEDTE[slug]!;
+    for (const slug of Object.keys(ALLE_ORTE)) {
+      const f = ALLE_ORTE[slug]!;
       const name = anzeigeName(slug);
       for (const view of VIEWS) {
         const lead = jaCityCopy(view, "ja", { countryCode: "JP", slug, name });
@@ -776,8 +944,8 @@ describe("die Vorlagenwahl ist eine Ziehung und keine Quersumme", () => {
   /** Fuer jeden Ort das Muster der gezogenen Vorlagennummern ueber alle Ansichten. */
   function muster(): Map<string, string> {
     const m = new Map<string, string>();
-    for (const slug of Object.keys(JA_STAEDTE)) {
-      const f = JA_STAEDTE[slug]!;
+    for (const slug of Object.keys(ALLE_ORTE)) {
+      const f = ALLE_ORTE[slug]!;
       const name = anzeigeName(slug);
       const reihe = VIEWS.map((view) => {
         const t = jaCityCopy(view, "ja", { countryCode: "JP", slug, name });
@@ -871,8 +1039,8 @@ describe("die Vorlagenwahl ist eine Ziehung und keine Quersumme", () => {
     const ungezogen: string[] = [];
     for (const view of VIEWS) {
       const gesehen = new Set<number>();
-      for (const slug of Object.keys(JA_STAEDTE)) {
-        const f = JA_STAEDTE[slug]!;
+      for (const slug of Object.keys(ALLE_ORTE)) {
+        const f = ALLE_ORTE[slug]!;
         const name = anzeigeName(slug);
         const t = jaCityCopy(view, "ja", { countryCode: "JP", slug, name })!;
         const i = marke(view, t);
@@ -920,11 +1088,15 @@ describe("Namensschicht und Faktentabelle laufen nicht auseinander", () => {
     // Die vier tragen seit der Gegenlesung die PRAEFEKTUR in der Klammer, haben also wieder eine
     // — geblieben sind die zwei, bei denen der Anker VORNE steht (西都市妻, 新潟市巻), weil der
     // blanke Name dort ein Gattungswort ist und als Suchbegriff wertlos.
-    const OHNE_KLAMMER_4A = new Set(["tsuma", "maki"]);
+    // Die Ausnahme fuer die zwei Namen mit dem Anker vorne ist WEG: sie tragen seit dem ersten
+    // Gegenlese-Tor der Charge 4b ebenfalls eine Traegerklammer (妻（西都市）, 巻（新潟市西蒲区）),
+    // also greift fuer sie dieselbe Regel wie fuer die uebrigen 102. Siehe die Begruendung in
+    // place-ja-city-names.test.ts (TRAEGER_STATT_ANKER).
+    const OHNE_KLAMMER_4A = new Set<string>();
     const ohne = Object.entries(JA_CITY_NAMES)
       .filter(([, ja]) => !MIT_TRAEGER.test(ja))
       .map(([en]) => ({ en, slug: slugify(en) }))
-      .filter((x) => !(x.slug in JA_STAEDTE) && !OHNE_KLAMMER_4A.has(x.slug));
+      .filter((x) => !(x.slug in ALLE_ORTE) && !OHNE_KLAMMER_4A.has(x.slug));
     expect(ohne.map((x) => `${x.en} -> ${x.slug}`),
       `${ohne.length} Namensschluessel ohne Faktenzeile`).toEqual([]);
   });
@@ -933,12 +1105,22 @@ describe("Namensschicht und Faktentabelle laufen nicht auseinander", () => {
     // Die Gegenrichtung, und sie prueft etwas anderes: dass der Slug zur Laufzeit ueberhaupt
     // einen japanischen Namen bekommt — egal aus welcher Tabelle. Eine Faktenzeile, deren Ort
     // weiter lateinisch heisst, waere ein Absatz ueber 姫路 unter der Ueberschrift „Himeji“.
-    const JAPANISCH = /^[\u3005\u3006\u3040-\u30ff\u4e00-\u9fff\u30fc]+$/u;
-    const latein = Object.keys(JA_STAEDTE)
+    // Die vollbreiten Klammern U+FF08/FF09 stehen MIT in der Menge, seit Charge 4b die 104
+    // Ortsteile dazugebracht hat: \u6d45\u8349\uff08\u53f0\u6771\u533a\uff09 ist ein japanischer Anzeigename, und die Klammer
+    // ist der Traeger, den die Gegenlesung der Charge 4a ausdruecklich verlangt hat. Ohne sie
+    // meldete diese Zusage 102 der 104 als \u201elateinisch" \u2014 ein Fehlalarm, der die echte Frage
+    // (steckt noch ein Latein-Name in der Tabelle?) zugedeckt haette.
+    const JAPANISCH = /^[\u3005\u3006\u3040-\u30ff\u4e00-\u9fff\u30fc\uff08\uff09]+$/u;
+    const latein = Object.keys(ALLE_ORTE)
       .map((slug) => ({ slug, name: anzeigeName(slug) }))
       .filter((x) => !JAPANISCH.test(x.name));
     expect(latein.map((x) => `${x.slug}: ${x.name}`),
       `${latein.length} Faktenslugs ohne japanischen Namen`).toEqual([]);
+
+    // DER ABSTAND: die Klammer darf die Regex nicht so weit oeffnen, dass Latein durchkommt.
+    expect(JAPANISCH.test("\u6d45\u8349\uff08\u53f0\u6771\u533a\uff09"), "Traegerklammer muss durch").toBe(true);
+    expect(JAPANISCH.test("Asakusa\uff08\u53f0\u6771\u533a\uff09"), "Latein darf NICHT durch").toBe(false);
+    expect(JAPANISCH.test("\u6d45\u8349(\u53f0\u6771\u533a)"), "halbbreite Klammer darf NICHT durch").toBe(false);
   });
 
   // Die Sitzslugs der Charge 6 duerfen ihren Bestandsnamen nicht als `alternateName` ins JSON-LD

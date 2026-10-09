@@ -113,16 +113,26 @@ describe("JA_CITY_NAMES — die Tabelle selbst", () => {
       // Und die Klammer darf nicht wiederholen, was der Name schon sagt.
       if (m[2]!.includes(m[1]!) || m[1]!.includes(m[2]!)) schlecht.push(`${en} = ${ja} (doppelt)`);
     }
-    // UND ZWEI, BEI DENEN DER ANKER VORNE STEHT. 「妻の天気」 heisst woertlich „das Wetter der
-    // Ehefrau", 「巻の天気」 „das Wetter der Rolle“ — im Titel traegt die Klammer das noch, im
-    // Fliesstext nicht, wo die Vorlagen den blanken Namen satzinitial setzen. Und das
-    // Suchwort-Argument, das sonst den Ortsnamen nach vorn zwingt, greift hier nicht: niemand
-    // tippt 「妻 天気」 in der Hoffnung auf diesen Ort. Also die Adressform.
-    const ANKER_VORNE: Readonly<Record<string, string>> = {
-      Tsuma: "西都市妻", Maki: "新潟市巻",
+    // HIER STANDEN ZWEI NAMEN MIT DEM ANKER VORNE — 西都市妻 und 新潟市巻 —, und die Begruendung
+    // war richtig im Befund und falsch im Schluss. Der Befund: 「妻の天気」 heisst woertlich „das
+    // Wetter der Ehefrau", 「巻の天気」 „das Wetter der Rolle“. Der Schluss war die Adressform.
+    //
+    // Das erste Gegenlese-Tor der Charge 4b hat ihn am 09.10.2026 umgeworfen, und zwar mit dem
+    // gerenderten Satz: 「西都市妻の天気は今日と明日の…」 traegt dieselbe Lesung weiter. 西都市 ist
+    // hochvertraut, danach steht ein EINZELNES Kanji ohne Wortgrenze, und das Auge nimmt es als
+    // Fortsetzung. Die Klammer loest das, weil sie die Grenze SICHTBAR macht; der Anker vorne
+    // verschiebt sie nur. Dazu war 新潟市巻 nicht einmal die amtliche Adresse — die lautet
+    // 新潟市西蒲区巻, das 区 fehlte.
+    //
+    // Zwei weitere Gruende, die erst mit Charge 4b entstanden: `hatKlammer` greift jetzt
+    // (statt der /市./-Regel, die hier nur zufaellig dasselbe tat), und `{nameKurz}` liefert im
+    // zweiten Satz eine Kurzform — vorher wiederholte 「…西都市妻の座標に対して計算した値です」 den
+    // ganzen Anker, anders als bei allen 102 uebrigen Ortsteilen.
+    const TRAEGER_STATT_ANKER: Readonly<Record<string, string>> = {
+      Tsuma: "妻（西都市）", Maki: "巻（新潟市西蒲区）",
     };
-    for (const [en, erwartet] of Object.entries(ANKER_VORNE)) {
-      expect(JA_CITY_NAMES[en], `${en} braucht den Anker vorne`).toBe(erwartet);
+    for (const [en, erwartet] of Object.entries(TRAEGER_STATT_ANKER)) {
+      expect(JA_CITY_NAMES[en], `${en} braucht die Traegerklammer, nicht den Anker`).toBe(erwartet);
     }
     expect(schlecht, `Traegerklammer ohne Gemeinde: ${JSON.stringify(schlecht)}`).toEqual([]);
     // Gegenprobe: es MUSS solche Namen geben, sonst prueft der Test nichts.

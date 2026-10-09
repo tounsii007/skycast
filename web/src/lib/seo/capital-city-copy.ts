@@ -139,7 +139,28 @@ export type CapitalCityView =
   // SAME component with a `variant`, and every language layer in it — this one included —
   // called its paragraph with the fixed key "flood", so both indexable families printed the
   // identical paragraph. The river page's subject is the river; the flood page's is the risk.
-  | "river";
+  | "river"
+  // Added 08.10.2026. These two are VARIANTS of the main weather page (/weather/<cc>/<city>/
+  // tomorrow and /weekend), the only indexable per-place families de-city-copy covers and this
+  // layer did not, so English capitals fell through to cityVerticalContext — the latitude
+  // paragraph, which as the German note next to it says names neither tomorrow nor the weekend.
+  //
+  // THE DEMAND IS REAL BUT SECOND-TIER, and the number matters because the first thing said
+  // about it here was wrong. Over the 221-capital probe `tomorrow` is 72/221 with a median best
+  // rank of 6 and NO first position, well behind `forecast` 196, `by month` 183 and `today` 180;
+  // `weekend` never surfaced at all. A 34-capital re-probe on 08.10.2026 put the bare
+  // continuation at 1/34 for tomorrow and 0/34 for weekend — neither is a query Google
+  // volunteers. Typed as a prefix it completes 34/34 and 29/34, and Google completes nothing
+  // with no volume, so the pages are worth a real paragraph. They are not a ranking lever.
+  //
+  // What the same probe DID settle is the wording. For `<city> weather tomorrow ` all 24 cities
+  // return suggestions and the two dominant continuations are `hourly` (18-20/24) and `morning`
+  // (15-16/24) — the within-day breakdown is the ask, which is also why the shipped title's
+  // "— Hourly Forecast" tail stays. For `<city> weekend weather ` there is no dominant
+  // continuation (`forecast` 2/24); the differentiators are `saturday`, `sunday` and
+  // `next weekend`, so the two days are named rather than summed.
+  | "tomorrow"
+  | "weekend";
 
 /** What the caller has to know about the place — a subset of `City`. */
 export interface CapitalCityPlace {
@@ -208,12 +229,36 @@ const ARTICLE_EXTRA = new Set([
 
 function takesArticle(name: string): boolean {
   return /Islands$/.test(name)
+    // A plural "Territories" always takes the article; the singular "Territory" never does, which
+    // is why this is anchored on the plural. Found on 08.10.2026 with ps/gaza, whose paragraph
+    // read "elsewhere in Palestinian Territories" — the same defect class as the UAE and the UK
+    // before it, and one no entry in the set below would have generalised.
+    || /Territories$/.test(name)
     || /\b(Republic|Kingdom|Emirates|States)\b/.test(name)
     || ARTICLE_EXTRA.has(name);
 }
 
+/**
+ * Country names whose SENTENCE form is not the label form plus an article. Only the title and an
+ * apposition after a comma drop the article; a prepositional phrase does not, and for one country
+ * the article sits INSIDE the name, where no prefix can put it.
+ *
+ * VC is that country. Its full name is "Saint Vincent and the Grenadines"; CLDR's short name is
+ * "St. Vincent & Grenadines", which drops the article that belongs to the second half, and
+ * prefixing gives "the St. Vincent & Grenadines" — worse than the thing it was fixing. Putting
+ * the full name in SEARCH_COUNTRY instead would fix the sentence and cost the title: at 41
+ * characters it leaves nothing inside the 49-character body budget, so Kingstown's rungs would
+ * fall back to the city alone and lose the country — the strongest measured search add-on there
+ * is. Two surfaces, two constraints, two tables.
+ */
+const SENTENCE_COUNTRY: Record<string, string> = {
+  VC: "Saint Vincent and the Grenadines",
+};
+
 /** The country name as it belongs inside a sentence, article and all. */
 export function capitalCountryPhrase(cc: string): string {
+  const own = SENTENCE_COUNTRY[cc.toUpperCase()];
+  if (own) return own;
   const name = capitalCountryName(cc);
   return takesArticle(name) ? `the ${name}` : name;
 }
@@ -336,6 +381,22 @@ const TEMPLATES: Record<CapitalCityView, Templates> = {
     "What a river level near {name} is doing is a question about the catchment, not about the sky overhead. The city lies {setting}. {Signature}. In {country} the level responds to rain that fell upstream, which is why it can still be rising on a day that is dry here.",
     "{name} lies {setting}. {Second}. A river level in {country} is read as a trend rather than as a reading: the direction over the last days says more than the number on any one of them.",
     "Water that passes {name} is fed from upstream and arrives with a lag. The city lies {setting}. {Signature}. Across {country} the size of the catchment sets that lag, from hours on a short steep one to days on a long flat one.",
+  ],
+  // `hourly` and `morning` are the measured continuations, so all three say which HOUR rather
+  // than which day. None of them may presume what tomorrow holds: these sentences sit over 242
+  // places from 78 north to 41 south and have to be true before the forecast is read.
+  tomorrow: [
+    "A one-day outlook for {name} is a question about hours rather than about the day, and the city lies {setting}. {Signature}. That is what the hourly column is for: the morning and the late afternoon in this part of {country} are often set by different air, and a single figure for the day averages the difference away.",
+    "{name} lies {setting}. {Second}. Tomorrow is where that becomes practical. An outlook for {country} gives one number for the day, while the hourly line separates the morning from the middle hours and from the evening — and those are the parts anyone actually plans around.",
+    "What people want from tomorrow in {name} is the hour, not the average. The city lies {setting}. {Signature}. Read the hourly figures from the morning onward and the useful detail is which part of the day a change arrives in, because the daily summary any forecast for {country} prints is a mean of all of them.",
+  ],
+  // The two days are NAMED, never summed: `saturday`, `sunday` and `next weekend` are the
+  // differentiators the probe returned, and `forecast` was the only generic continuation at all
+  // (2 of 24). Nothing here may assume which of the two days is the better one.
+  weekend: [
+    "A weekend in {name} is two days that need not resemble one another, and the city lies {setting}. {Signature}. Saturday and Sunday are listed apart here for that reason — across {country} one weekend figure hides which of the two is the day to build plans around.",
+    "{name} lies {setting}. {Second}. It is why Saturday and Sunday are worth reading one at a time rather than as a weekend average: in this part of {country} the two days are frequently governed by different air, and a figure for the pair says nothing about which.",
+    "Planning a weekend in {name} starts with where the city sits: {setting}. {Signature}. Taking Saturday and Sunday separately is the useful way through it, because a weekend summary for {country} averages out precisely the difference between them that a plan turns on.",
   ],
   outdoor: [
     "Whether a day in {name} is a good one to be outside depends on more than the temperature. The city lies {setting}. {Signature}. Wind, humidity and the chance of rain decide the hours that are actually usable, which in {country} can differ sharply between the morning and the afternoon.",
@@ -464,13 +525,33 @@ export function capitalCityCopy(
   const name = localizedCity(place.name, "en", place.countryCode);
   const country = capitalCountryPhrase(f.cc);
   const seed = (place.slug || slugify(place.name)).toLowerCase();
-  const start = stableHash(seed, view) % pool.length;
+  let start = stableHash(seed, view) % pool.length;
+  // A SIBLING view may not land on the same index as the one it sits beside. Every view's second
+  // variant opens with the house form "{name} lies {setting}. {Second}." — view-neutral by
+  // design, so that a reader crossing from /pollen to /uv-index meets a familiar frame on two
+  // pages about different things. Between /tomorrow and /weekend that argument fails: they are
+  // two windows on the SAME stem, and measured over the table 29 of 242 places drew the second
+  // variant for both, i.e. two sibling URLs whose first two sentences were identical. One in
+  // nine, which is what independent hashes over a pool of three give. Stepping one past the
+  // sibling costs nothing — the pool is a rotation either way — and the pairing is declared
+  // rather than inferred, so adding a third window will not silently start colliding.
+  const beside = SIBLING_OF[view];
+  if (beside && (stableHash(seed, beside) % pool.length) === start) {
+    start = (start + 1) % pool.length;
+  }
   for (let i = 0; i < pool.length; i++) {
     const out = fill(pool[(start + i) % pool.length], name, country, f);
     if (out) return out;
   }
   return undefined;
 }
+
+/** Views that share a URL stem and must therefore not share an opening. One-directional on
+ *  purpose: /tomorrow keeps the draw it would have had, /weekend is the one that moves, so the
+ *  rule is a step aside rather than a mutual dependency with no fixed point. */
+const SIBLING_OF: Partial<Record<CapitalCityView, CapitalCityView>> = {
+  weekend: "tomorrow",
+};
 
 /**
  * The `<title>` for a capital's weather page in English, or `undefined` for every other page.
@@ -699,6 +780,29 @@ function titleForms(view: CapitalCityView, c: string, h: string): string[] | und
       `${c} River Weather — Flow Outlook`,
       `${c} River Weather`,
     ],
+    // The shipped variant title is "{c} Weather Tomorrow — Hourly Forecast" and the tail is
+    // KEPT: `hourly` is the top continuation of `<city> weather tomorrow ` at 18-20 of 24, so
+    // it is the measured phrase and not decoration. What the shipped title lacks is the
+    // country, which the same 221-capital probe put ahead of every horizon word, and which the
+    // variant branch never had because it reads a template that takes the city alone.
+    tomorrow: [
+      `${h} Weather Tomorrow — Hourly Forecast`,
+      `${h} Weather Tomorrow — Hourly`,
+      `${h} Weather Tomorrow`,
+      `${c} Weather Tomorrow — Hourly Forecast`,
+      `${c} Weather Tomorrow — Hourly`,
+      `${c} Weather Tomorrow`,
+    ],
+    // No dominant continuation here, so the tail names the two days the suggestions single out
+    // (`saturday`, `sunday`) rather than repeating "Forecast", which drew 2 of 24.
+    weekend: [
+      `${h} Weekend Weather — Saturday & Sunday`,
+      `${h} Weekend Weather Forecast`,
+      `${h} Weekend Weather`,
+      `${c} Weekend Weather — Saturday & Sunday`,
+      `${c} Weekend Weather Forecast`,
+      `${c} Weekend Weather`,
+    ],
     besttime: [
       `Best Time to Visit ${h} — Month by Month`,
       `Best Time to Visit ${h} — by Month`,
@@ -737,6 +841,9 @@ export function capitalViewTitleRungs(
 export const CAPITAL_TITLE_VIEWS: CapitalCityView[] = [
   "climate", "air", "uv", "pollen", "nowcast", "besttime", "climaterisk",
   "solar", "heat", "fire", "flood", "farming", "river",
+  // The two forecast-window variants of the main weather page. They are not secondary verticals
+  // but they are separate indexable URLs with their own <title>, and theirs carried no country.
+  "tomorrow", "weekend",
 ];
 
 /**

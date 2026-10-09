@@ -36,10 +36,13 @@ import {
   LUSO_CITY_GABARITOS,
   lusoCityCopy,
   lusoCityFaq,
+  lusoCityTitle,
   lusoGabarito,
 } from "./lusofonia-city-copy";
-import { ptCityCopy } from "./pt-city-copy";
-import { brCityCopy } from "./br-city-copy";
+import { ptCityCopy, ptCityTitle } from "./pt-city-copy";
+import { brCityCopy, brCityTitle } from "./br-city-copy";
+import { TITLE_BODY_BUDGET, titleWidth } from "./title-clamp";
+import { comPrep } from "./pt-city-facts";
 
 const CHAVES = Object.keys(LUSO_CIDADES);
 
@@ -295,7 +298,15 @@ describe("lusofonia: die FAQ", () => {
     const mau: string[] = [];
     for (const [chave, f] of Object.entries(LUSO_CIDADES)) {
       const faq = lusoCityFaq("pt", lugarDe(chave));
-      const esperado = 1 + (f.fenomeno ? 1 : 0) + (f.agua ? 1 : 0);
+      // Seit 09.10.2026 zwei gemessene Fragen mehr, und BEIDE gegated: die Regenfrage auf die
+      // zwei Maerkte, in denen «chuva <ort> hoje» gemessen wurde (AO und MZ), die Frage nach
+      // dem Institut auf das einzige, dessen Institut in der Messung auftauchte (AO).
+      const esperado =
+        1 +
+        (f.pais === "AO" || f.pais === "MZ" ? 1 : 0) +
+        (f.pais === "AO" ? 1 : 0) +
+        (f.fenomeno ? 1 : 0) +
+        (f.agua ? 1 : 0);
       if (faq.length !== esperado) mau.push(`${chave}: ${faq.length} statt ${esperado}`);
       if (f.agua === "rio" && faq.some((x) => /água do mar/.test(x.q))) mau.push(`${chave}: Meerfrage am Fluss`);
       if (f.agua === "mar" && faq.some((x) => /rio .* sobe/.test(x.q))) mau.push(`${chave}: Flussfrage am Meer`);
@@ -338,6 +349,211 @@ describe("lusofonia: die FAQ", () => {
     temFenomeno("MZ", "beira", "época ciclónica");
     temFenomeno("CV", "praia", "bruma seca");
     temFenomeno("ST", "sao-tome", "gravana");
+  });
+});
+
+describe("lusofonia: die zwei gemessenen FAQ-Fragen", () => {
+  it("stellt die Regenfrage in Angola und Mocambique und SONST NICHT", () => {
+    // «Chuva em Benguela hoje» und «Chuva nampula hoje» stehen in den verwandten Suchen der
+    // zwei gemessenen SERP (08.10.2026). Die anderen vier Laender wurden NICHT gemessen, und
+    // eine Frage, die ueberall steht, belegt nicht, dass sie irgendwo gemessen wurde.
+    const comChuva = CHAVES.filter((c) =>
+      lusoCityFaq("pt", lugarDe(c)).some((x) => /época das chuvas/.test(x.q)),
+    );
+    const paises = new Set(comChuva.map((c) => LUSO_CIDADES[c].pais));
+    expect([...paises].sort()).toEqual(["AO", "MZ"]);
+    expect(comChuva.length).toBe(CHAVES.filter((c) => ["AO", "MZ"].includes(LUSO_CIDADES[c].pais)).length);
+    // Und die Antwort nennt KEINE Zahl, die sich zwischen zwei Robotbesuchen aendert: sie
+    // spricht von der Jahreszeit, nicht vom heutigen Wert.
+    for (const c of comChuva.slice(0, 20)) {
+      const a = lusoCityFaq("pt", lugarDe(c)).find((x) => /época das chuvas/.test(x.q))!.a;
+      expect(a, c).not.toMatch(/\d+\s?(mm|graus|%)/);
+    }
+  });
+
+  it("nennt das INAMET nur in Angola, und als Provinz-Institut", () => {
+    // Das INAMET war in der Messung der ERSTE organische Treffer fuer «tempo em benguela» und
+    // beschriftet nach Provinz. Moçambique hatte in denselben zehn Treffern KEIN einheimisches
+    // Institut — ihm eines zu erfinden waere schlimmer, als die Frage weglassen.
+    const comInamet = CHAVES.filter((c) =>
+      lusoCityFaq("pt", lugarDe(c)).some((x) => x.a.includes("INAMET")),
+    );
+    expect(new Set(comInamet.map((c) => LUSO_CIDADES[c].pais)).size).toBe(1);
+    expect(LUSO_CIDADES[comInamet[0]].pais).toBe("AO");
+    expect(comInamet.length).toBe(CHAVES.filter((c) => LUSO_CIDADES[c].pais === "AO").length);
+    const a = lusoCityFaq("pt", lugarDe("ao/benguela"))!.find((x) => x.a.includes("INAMET"))!.a;
+    expect(a).toContain("por província");
+    expect(a).toContain("província de Benguela");
+  });
+});
+
+describe("lusofonia: der Titel", () => {
+  const LUANDA = { countryCode: "AO", name: "Luanda", slug: "luanda" };
+
+  it("greift nur auf Portugiesisch und nur in den sechs Laendern", () => {
+    for (const lang of ["en", "de", "fr", "es", "it", "nl"]) {
+      expect(lusoCityTitle("Luanda", lang, LUANDA), lang).toBeUndefined();
+    }
+    for (const cc of ["PT", "BR", "ES", "FR", "ZA", "ID", "TL_"]) {
+      expect(lusoCityTitle("Luanda", "pt", { countryCode: cc, name: "Luanda", slug: "luanda" }), cc)
+        .toBeUndefined();
+    }
+    // Und in allen sechs greift er wirklich — eine Schicht, die fuenf Laender titelt und das
+    // sechste vergisst, ist gruen und falsch.
+    for (const cc of ["AO", "MZ", "CV", "GW", "ST", "TL"]) {
+      const chave = CHAVES.find((c) => LUSO_CIDADES[c].pais === cc)!;
+      expect(lusoCityTitle(chave.slice(3), "pt", lugarDe(chave)), cc).toBeTruthy();
+    }
+    // Ein Ort ohne Zeile bekommt keinen Titel: die Zahl 14 ist eine Aussage ueber DIESE Tabelle.
+    expect(lusoCityTitle("Xanadu", "pt", { countryCode: "AO", name: "Xanadu", slug: "xanadu" }))
+      .toBeUndefined();
+  });
+
+  it("ueberschneidet sich mit keiner der beiden Schwesterschichten", () => {
+    // Dieselbe Zusage wie beim Absatz, eine Etage hoeher: zwei Titelschichten, die beide
+    // feuern, waeren ein stiller Vorrangstreit in der Kette der Route.
+    expect(ptCityTitle("Luanda", "pt", LUANDA)).toBeUndefined();
+    expect(brCityTitle("Luanda", "pt", LUANDA)).toBeUndefined();
+    expect(lusoCityTitle("Lisboa", "pt", { countryCode: "PT", name: "Lisboa", slug: "lisboa" }))
+      .toBeUndefined();
+    expect(lusoCityTitle("Salvador", "pt", { countryCode: "BR", name: "Salvador", slug: "salvador" }))
+      .toBeUndefined();
+  });
+
+  it("traegt amanhã, hoje und die GEMESSENE Zahl — 14, nicht 16 und nicht 15", () => {
+    const t = lusoCityTitle("Benguela", "pt", { countryCode: "AO", name: "Benguela", slug: "benguela" })!;
+    expect(t).toBe("Tempo em Benguela hoje e amanhã — 14 dias");
+    // 16 ist die deutsche Gewohnheit aus der gemeinsamen Vorlage — und genau die Zahl, die
+    // diese sechs Laender bis heute trugen. 15 ist die brasilianische und hier ebenso falsch.
+    expect(t).not.toContain("16 dias");
+    expect(t).not.toContain("15 dias");
+    // Die Cauda ist EIN Stueck, damit der Deckel sie nie halbiert.
+    expect(t.split("—")[1].trim()).toBe("14 dias");
+  });
+
+  it("stellt amanhã VOR das Trennzeichen, damit der Deckel es nie abschneidet", () => {
+    for (const chave of CHAVES) {
+      const t = lusoCityTitle(chave.slice(3), "pt", lugarDe(chave));
+      if (t === undefined) continue;
+      if (t.includes("amanhã") && t.includes("—")) {
+        expect(t.indexOf("amanhã"), chave).toBeLessThan(t.indexOf("—"));
+      }
+      // Und der Ortsname bleibt immer drin — er ist das, was diese Seite identifiziert.
+      expect(t, chave).toContain(chave.slice(3));
+    }
+  });
+
+  it("bleibt fuer JEDEN der Schluessel im Budget", () => {
+    // SONDENVORBEHALT, derselbe wie beim brasilianischen Zwilling: hier steht der SLUG als
+    // Etikett, die Seite zeigt den NAMEN. Fuer diese Tabelle sind die beiden gleich breit —
+    // ausser bei «ao/ndalatando» (N'dalatando) und «ao/nzeto» (N'zeto), die je EIN Zeichen
+    // breiter sind als ihr Slug, und beide liegen zwanzig Zeichen unter dem Budget.
+    expect(CHAVES.length).toBe(208);
+    for (const chave of CHAVES) {
+      const t = lusoCityTitle(chave.slice(3), "pt", lugarDe(chave));
+      if (t === undefined) continue;
+      expect(titleWidth(t), `${chave}: "${t}"`).toBeLessThanOrEqual(TITLE_BODY_BUDGET);
+    }
+  });
+
+  it("die fuenf Degraus am nackten Namen, NACHGEZAEHLT — und jede runde Null mit ihrer Begruendung", () => {
+    // Eine runde Null waere hier ein Selbstbefund, deshalb steht neben jeder leeren Liste die
+    // gemessene Zahl, aus der sie folgt. Breiteste Kopfzeile des ganzen Korpus: 26 gegen 49.
+    const cabecas = CHAVES.map((c) => ({
+      chave: c,
+      w: titleWidth(`Tempo ${comPrep("em", c.slice(3), LUSO_CIDADES[c].art)}`),
+    })).sort((a, b) => b.w - a.w);
+    expect(cabecas[0].chave).toBe("mz/mocimboa-da-praia");
+    expect(cabecas[0].w).toBe(26);
+
+    const t = (c: string) => lusoCityTitle(c.slice(3), "pt", lugarDe(c));
+    // 5. Degrau — abdanken. LEER, weil 26 unter 49 liegt.
+    expect(CHAVES.filter((c) => t(c) === undefined)).toEqual([]);
+    // 4. Degrau — «amanhã» verlieren. LEER, weil 26 + 7 unter 49 liegt.
+    expect(CHAVES.filter((c) => !t(c)!.includes("amanhã"))).toEqual([]);
+    // 3. Degrau — die Cauda verlieren. LEER, weil 26 + 17 unter 49 liegt.
+    expect(CHAVES.filter((c) => !t(c)!.includes("14 dias"))).toEqual([]);
+    // 2. Degrau — «hoje e» verlieren. GENAU EINER, und das ist die ganze Pointe der
+    // Reihenfolge: er behaelt «amanhã» UND den gemessenen Horizont und gibt das schwaechste
+    // der drei Woerter her. Nach Position statt nach Messung gekuerzt haette er das
+    // umgekehrte verloren — «14 dias», wofuer diese Passage ueberhaupt da ist.
+    const semHoje = CHAVES.filter((c) => !t(c)!.includes("hoje e amanhã"));
+    expect(semHoje).toEqual(["mz/mocimboa-da-praia"]);
+    expect(t("mz/mocimboa-da-praia")).toBe("Tempo em mocimboa-da-praia amanhã — 14 dias");
+    expect(titleWidth("Tempo em mocimboa-da-praia hoje e amanhã — 14 dias")).toBe(50);
+    expect(titleWidth(t("mz/mocimboa-da-praia")!)).toBe(43);
+  });
+
+  it("und mit dem desambiguierten Etikett, wo die Schicht ueberhaupt kuerzen muss", () => {
+    // Die Route uebergibt nicht den nackten Namen, sondern cityLabelWithRegion — und bei den
+    // Namensvettern dieser Tabelle («benfica» in Luanda und in Lissabon, «ribeira-grande» auf
+    // Santo Antão und auf den Azoren) haengt sie die Region in Klammern an. DAS ist der Fall,
+    // in dem diese Schicht wirklich kuerzt. Hier stehen Zahlen statt einer Namensmauer: eine
+    // 114 Zeilen lange Liste hypothetischer Etiketten liest niemand nach.
+    const comRegiao = (c: string) =>
+      lusoCityTitle(`${c.slice(3)} (${LUSO_CIDADES[c].div})`, "pt", lugarDe(c));
+    expect(CHAVES.filter((c) => comRegiao(c) === undefined), "abdanken").toEqual([]);
+    expect(CHAVES.filter((c) => !comRegiao(c)!.includes("amanhã")), "ohne amanhã").toEqual([]);
+    expect(CHAVES.filter((c) => !comRegiao(c)!.includes("hoje e amanhã")).length, "ohne hoje e").toBe(114);
+    // Die dreizehn, die bis zum 3. Degrau gehen — die Cauda faellt, «amanhã» bleibt. Diese
+    // Liste steht ausgeschrieben, weil sie die tiefste Stufe ist, die dieser Korpus erreicht.
+    expect(CHAVES.filter((c) => !comRegiao(c)!.includes("14 dias")).sort()).toEqual([
+      "ao/cuango-luzamba", "ao/menongue", "ao/ndalatando", "ao/porto-amboim",
+      "cv/ponta-do-sol", "cv/porto-novo", "cv/ribeira-grande",
+      "gw/reino-de-antula", "gw/reino-de-bandim",
+      "mz/mocimboa-da-praia", "mz/montepuez",
+      "st/ribeira-afonso", "st/santo-antonio",
+    ]);
+    // Und keiner von allen 208 wird dabei breit, und keiner verliert die Region, die ihn von
+    // seinem Namensvetter im Nachbarland unterscheidet.
+    for (const c of CHAVES) {
+      const titulo = comRegiao(c)!;
+      expect(titleWidth(titulo), c).toBeLessThanOrEqual(TITLE_BODY_BUDGET);
+      expect(titulo, c).toContain(`(${LUSO_CIDADES[c].div})`);
+      if (titulo.includes("—")) expect(titulo.indexOf("amanhã"), c).toBeLessThan(titulo.indexOf("—"));
+    }
+  });
+
+  it("die zwei untersten Degraus feuern wirklich — mit ERFUNDENEN, langen Etiketten", () => {
+    // Diese Tabelle hat keinen Ort, der sie ausloest, und eine Zusage ueber einen Zweig, den
+    // nichts betritt, ist keine Zusage. Die Etiketten hier sind deshalb ERFUNDEN und als
+    // solche benannt: der Rueckfallzweig der Route nimmt den Namen vom Geokodierer, und von
+    // dort kann ein Name kommen, der breiter ist als das ganze Budget — so wurde der
+    // brasilianische Fall gefunden (br/setor-complementar-de-industria-e-abastecimento).
+    const inventado = (nome: string) =>
+      lusoCityTitle(nome, "pt", { countryCode: "AO", name: "Luanda", slug: "luanda" });
+
+    // 3. Degrau: die Cauda faellt, «amanhã» bleibt. 30 Zeichen Name -> Kopf 39, + 7 = 46,
+    // + 17 = 56.
+    const nome30 = "Bairro do Cazenga Sul Nascente";
+    expect(titleWidth(`Tempo em ${nome30}`)).toBe(39);
+    expect(inventado(nome30)).toBe(`Tempo em ${nome30} amanhã`);
+
+    // 4. Degrau: auch «amanhã» passt nicht mehr. 35 Zeichen -> Kopf 44, + 7 = 51.
+    const nome35 = "Bairro Popular do Cazenga Sul Leste";
+    expect(titleWidth(`Tempo em ${nome35}`)).toBe(44);
+    const t4 = inventado(nome35)!;
+    expect(t4).toBe(`Tempo em ${nome35}`);
+    expect(t4).not.toContain("amanhã");
+    expect(titleWidth(t4)).toBeLessThanOrEqual(TITLE_BODY_BUDGET);
+
+    // 5. Degrau: der Kopf allein liegt ueber dem Budget -> die Schicht dankt ab und die Seite
+    // nimmt die gemeinsame Vorlage, die eine Cauda hat, an der der Deckel greift.
+    const nome45 = "Bairro Popular do Cazenga Sul Leste Alto Novo";
+    expect(titleWidth(`Tempo em ${nome45}`)).toBe(54);
+    expect(inventado(nome45)).toBeUndefined();
+  });
+
+  it("verschmilzt die Praeposition mit dem Ortsnamen", () => {
+    // «Tempo em Beira» verraet einem portugiesischen Leser in der ersten Zeile, dass der Text
+    // uebersetzt ist. Der Artikel kommt aus der Ficha, nicht aus der Schreibweise.
+    const tit = (chave: string, nome: string) => lusoCityTitle(nome, "pt", lugarDe(chave));
+    expect(tit("mz/beira", "Beira")).toContain("Tempo na Beira");
+    expect(tit("mz/beira", "Beira")).not.toContain("Tempo em Beira");
+    expect(tit("cv/praia", "Praia")).toContain("Tempo na Praia");
+    expect(tit("ao/luanda", "Luanda")).toContain("Tempo em Luanda");
+    expect(tit("st/porto-alegre", "Porto Alegre")).toContain("Tempo no Porto Alegre");
+    expect(tit("st/neves", "Neves")).toContain("Tempo nas Neves");
   });
 });
 

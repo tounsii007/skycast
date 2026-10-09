@@ -65,6 +65,7 @@
 // quella frase, e «proprio questo decide se...» dietro un inquadramento che parla di saline
 // sarebbe un nonsenso.
 import { stableHash } from "./stable-hash";
+import { clampTitle } from "./title-clamp";
 import { localizedCity } from "@/lib/place-i18n";
 import {
   CLIMA_MECCANICA,
@@ -760,7 +761,21 @@ const VISTA_TITOLI: Record<ItViewTitoloVista, string> = {
   // Trends Italia, media di dodici mesi. «temperature medie» vale 58,9 — quasi duecento volte
   // tanto. («medie climatiche», che era il mio primo sospetto, vale 0,1: sbagliata pure quella,
   // ma non era lei a essere in pagina. Il titolo spedito va letto, non immaginato.)
-  climate: "Clima {c} — temperature medie mese per mese",
+  //
+  // LA VIRGOLA NON È PUNTEGGIATURA, È UN PUNTO DI TAGLIO. Misurato il 09.10.2026 facendo girare
+  // il clampTitle vero sui 1.521 nomi della tabella, budget 49: «temperature medie mese per
+  // mese» è UNA frase senza interruzioni di lista, quindi il clamp non la accorcia — la butta
+  // via intera. «Clima Civitavecchia» sta a 53 unità con la coda e a 19 senza, e la parola
+  // misurata (58,9) spariva da 647 località su 1.521:
+  //
+  //     Clima {c} — temperature medie mese per mese    «temperature medie» su  57 % dei comuni
+  //     Clima {c} — temperature medie, mese per mese   «temperature medie» su  99 %
+  //     Clima {c} — temperature medie                  «temperature medie» su  99 %, coda su 0 %
+  //
+  // Con la virgola il clamp tiene il prefisso più lungo che entra, così «temperature medie»
+  // arriva al 99 % e «mese per mese» resta comunque sul 48 %. Togliere la frase (terza riga)
+  // avrebbe dato lo stesso 99 % buttando il 48 % per niente.
+  climate: "Clima {c} — temperature medie, mese per mese",
   // AL TITOLO DELLO STORICO MANCAVA «IERI». Il gabarito diceva «Storico meteo di {city} – ultimi
   // 12 mesi e record»: «storico meteo» vale 29,4 e resta nel titolo, perché è il nome della
   // pagina e una domanda vera — ma «meteo ieri» vale 54,9, quasi il doppio, ed era assente.
@@ -775,7 +790,27 @@ const VISTA_TITOLI: Record<ItViewTitoloVista, string> = {
  * titolo della pagina italiana di Helsinki sarebbe un errore di fatto, perché il calendario
  * pollinico del nord d'Europa è un altro.
  *
- * Il chiamante passa il risultato così com'è al suo clamp abituale; qui non si taglia niente.
+ * ── IL CLAMP STA QUI DENTRO, E FINO AL 09.10.2026 NON STAVA DA NESSUNA PARTE ──────────────
+ *
+ * Qui c'era scritto «il chiamante passa il risultato così com'è al suo clamp abituale». La
+ * seconda metà era vera, la prima no: la rotta scrive `itViewTitle(…) ?? ps(…)` e solo il ramo
+ * `ps()` passa per `maybeClampTitle`. Questa scorciatoia consegnava il titolo ai metadati di
+ * Next esattamente come era scritto. La stessa frase stava, parola per parola, anche nello
+ * strato tedesco, olandese e greco; quello portoghese l'aveva misurata il 06.10.2026 e aveva
+ * portato il clamp dentro, quello francese il 08.10.
+ *
+ * E mettere il clamp PRIMA di accorciare il gabarito del clima avrebbe peggiorato il titolo,
+ * non migliorato: vedi la misura sopra la riga `climate`. Misurato il 09.10.2026 sui 1.521
+ * nomi della tabella, budget 49, coi gabariti come stanno adesso:
+ *
+ *     vista     testa (nome più lungo)   fuori budget   coda persa del tutto
+ *     pollen    41                       0              14  (1 %)
+ *     climate   34                       0              14  (1 %)
+ *     history   39                       0              0   (0 %)
+ *
+ * Il nome più largo della tabella è «Sant'Ambrogio di Valpolicella», 28 unità, ed entra nella
+ * testa di tutti e tre. `keep` riceve il nome della località, così il taglio non può far
+ * uscire lo stesso titolo per due comuni diversi.
  */
 export function itViewTitle(
   view: ItViewTitoloVista,
@@ -788,7 +823,7 @@ export function itViewTitle(
   // parietaria vale per una località italiana di cui questo strato sa qualcosa, e non per
   // qualunque punto geocodificato in Italia. Il nome entra nudo, quindi non serve altro da qui.
   if (!itCittaFatti(place)) return undefined;
-  return VISTA_TITOLI[view].replace("{c}", label);
+  return clampTitle(VISTA_TITOLI[view].replace("{c}", label), undefined, label);
 }
 
 /** Per il guardiano: i gabariti dei titoli in chiaro. */

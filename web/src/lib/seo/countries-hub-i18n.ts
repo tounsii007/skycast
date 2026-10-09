@@ -23,7 +23,7 @@ export interface CountriesHubStrings {
 const EN: CountriesHubStrings = {
   metaTitle: "Weather by Country — Every Country Worldwide",
   metaDesc:
-    "Browse the live weather and 16-day forecast by country — every country worldwide, with its major cities, regions and airports.",
+    "Browse the live weather and 14-day forecast by country — every country worldwide, with its major cities, regions and airports.",
   heading: "Weather by country",
   faq: [
     { q: "How many countries have weather forecasts here?", a: "Every country in the world has its own live weather hub — around 200 in total — each linking to its major cities, regions and airports, all with a full hourly and 16-day forecast." },

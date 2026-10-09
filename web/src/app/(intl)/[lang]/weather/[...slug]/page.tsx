@@ -29,7 +29,7 @@ import { frCityCopy, frCityTitle } from "@/lib/seo/fr-city-copy";
 import { maghrebCityCopy, maghrebCityTitle } from "@/lib/seo/maghreb-city-copy";
 import { ptCityCopy, ptCityTitle, ptVariantTitle } from "@/lib/seo/pt-city-copy";
 import { brCityCopy, brCityTitle } from "@/lib/seo/br-city-copy";
-import { lusoCityCopy } from "@/lib/seo/lusofonia-city-copy";
+import { lusoCityCopy, lusoCityTitle } from "@/lib/seo/lusofonia-city-copy";
 import { itCityCopy, itCityTitle } from "@/lib/seo/it-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { elCityCopy, elCityTitle } from "@/lib/seo/el-city-copy";
@@ -108,7 +108,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // „Wetter Zuerich heute – stuendlich" und „Météo Zurich — Aujourd'hui, par heure": in beiden
     // fehlte der staerkste gemessene Begriff des jeweiligen Sprachraums (`morgen` 56,5 und
     // `demain` 52,5), und das Kantonskuerzel, mit dem die Schweizer Wettbewerber titeln, kam
-    // nirgends vor. Siehe lib/seo/ch-city-copy.
+    // nirgends vor. Siehe lib/seo/alpine-city-copy.
     const alpineTitle = variant
       ? alpineVariantTitle(variant, label, lang, r.city)
       : alpineCityTitle(label, lang, r.city);
@@ -171,7 +171,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // concorrente brasileiro a omite, e o proprio Google rotula «Belo Horizonte, MG».
     // Ver lib/seo/br-city-copy (brCityTitle).
     const brTitle = variant ? undefined : brCityTitle(label, lang, r.city);
-    const title = clampTitle(alpineTitle ?? deTitle ?? frTitle ?? maghrebTitle ?? ptTitle ?? brTitle ?? nlTitle ?? jaTitle ?? itTitle ?? elTitle ?? (vs ? vs.metaTitle[variant!](label) : t.metaTitle(label)));
+    // E os restantes seis paises de lingua portuguesa, que ate aqui eram os UNICOS da lusofonia
+    // sem titulo proprio: as suas paginas saiam com a vorlage comum e com o seu «a 16 dias», um
+    // numero que nao e de nenhum mercado portugues — e o 16 ja tinha sido trocado por 14 em
+    // Portugal e por 15 no Brasil. Medido a 08.10.2026: em Angola e em Mocambique os portais da
+    // primeira pagina titulam todos a 14 dias, e as duas listas de pesquisas relacionadas pedem
+    // «amanha» e «chuva <lugar> hoje». Ver lib/seo/lusofonia-city-copy (lusoCityTitle).
+    const lusoTitle = variant ? undefined : lusoCityTitle(label, lang, r.city);
+    const title = clampTitle(alpineTitle ?? deTitle ?? frTitle ?? maghrebTitle ?? ptTitle ?? brTitle ?? lusoTitle ?? nlTitle ?? jaTitle ?? itTitle ?? elTitle ?? (vs ? vs.metaTitle[variant!](label) : t.metaTitle(label)));
     const description = variant
       ? windowVariantDescription(variant, lang, r.city, vs!.metaDesc[variant](cityLoc, country))
       // Base page: lead with the hand-written profile where one exists (same rule as the (en) twin).
@@ -271,7 +278,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // Ένας γεωκωδικοποιημένος τόπος δεν είναι λιγότερο ελληνικός από τον γειτονικό επιμελημένο.
     const elFbTitle = variant ? undefined : elCityTitle(cityLoc, lang, fb);
     const brFbTitle = variant ? undefined : brCityTitle(cityLoc, lang, fb);
-    const title = clampTitle(alpineFbTitle ?? deFbTitle ?? ptFbTitle ?? brFbTitle ?? nlFbTitle ?? jaFbTitle ?? itFbTitle ?? elFbTitle ?? (vs ? vs.metaTitle[variant!](cityLoc) : t.metaTitle(cityLoc)));
+    // A mesma igualdade de tratamento que o ramo curado acima acaba de receber — e aqui ela pesa
+    // mais do que la: o nome vem do GEOCODIFICADOR e nao da tabela, e e por este ramo que um
+    // nome mais largo do que o orcamento inteiro pode chegar. E para esse caso que lusoCityTitle
+    // tem o degrau que abdica, em vez de publicar um titulo largo.
+    const lusoFbTitle = variant ? undefined : lusoCityTitle(cityLoc, lang, fb);
+    const title = clampTitle(alpineFbTitle ?? deFbTitle ?? ptFbTitle ?? brFbTitle ?? lusoFbTitle ?? nlFbTitle ?? jaFbTitle ?? itFbTitle ?? elFbTitle ?? (vs ? vs.metaTitle[variant!](cityLoc) : t.metaTitle(cityLoc)));
     // E a descricao recebe o mesmo tratamento que o titulo acaba de receber. Ate aqui este
     // ramo entregava a vorlage crua, igual para todas as cidades que por aqui passam, enquanto
     // o ramo curado acima ja liderava com o paragrafo proprio do lugar. Medido a 06.10.2026 no

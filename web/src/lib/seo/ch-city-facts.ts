@@ -3,7 +3,7 @@
 // Schwesterdatei zu `de-city-facts` und `fr-city-facts`, mit EINEM Unterschied im Zuschnitt: die
 // deutschen und französischen Tabellen tragen je eine Sprache, weil ein deutscher Ort auf Deutsch
 // und ein französischer auf Französisch gesucht wird. Die Schweiz ist beides. Darum trägt jede
-// Zeile hier BEIDE Sprachen, und das Tor in `ch-city-copy` lässt `de` und `fr` gleichermassen
+// Zeile hier BEIDE Sprachen, und das Tor in `alpine-city-copy` lässt `de` und `fr` gleichermassen
 // durch — ein Walliser Ort wird in der Romandie französisch und in der Deutschschweiz deutsch
 // gesucht, und beide Seiten existieren.
 //
@@ -607,7 +607,7 @@ export const chStadtFakten: Record<string, ChStadtFakten> = {
 };
 
 /** Fakten zu einem Ort — oder `undefined`. Liest NUR den Slug; das Länder- und Sprachtor sitzt
- *  in `ch-city-copy`, damit es an genau einer Stelle steht. */
+ *  in `alpine-city-copy`, damit es an genau einer Stelle steht. */
 export function chFakten(slug: string | undefined): ChStadtFakten | undefined {
   return slug ? chStadtFakten[slug] : undefined;
 }

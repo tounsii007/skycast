@@ -212,9 +212,37 @@ const DICTS: Record<PageLang, SeoDict> = {
     currentConditions: "Current conditions",
     hourlyForecast: "Hourly forecast",
     h1: (c, co) => `Weather in ${c}, ${co}`,
-    metaTitle: (c) => `${c} Weather — Today, Hourly & 16-Day Forecast`,
+    // ── THE HORIZON WORD IS FOURTEEN, NOT SIXTEEN ────────────────────────────────────────────
+    //
+    // This is the SHARED English template: the <title> and the meta description of every English
+    // page that no market layer claims, which is most of the English tree. Both halves of that
+    // one SERP line advertised a "16-day" window, and three independent autocomplete runs
+    // (`<place> weather ` with a trailing space, one call per place) say the English market does
+    // not type that number ANYWHERE:
+    //
+    //   Australia,       162 places, 08.10.2026:  `16 day` 0/162.  Theirs are 14 (99/162,
+    //                                             median rank 2) and 7 (65/162), plus 21/28.
+    //   World capitals,  221 places, 06.10.2026:  `16 day` 0/221.  International is 14 (82/221).
+    //   United States,                05.10.2026: `16 day` in NO related block. Theirs are 10,
+    //                                             14, 15 and 30.
+    //
+    // Sixteen is the GERMAN horizon word ("wetter 16 tage", and the German SERP titles read
+    // "16 Tage Trend") — it stays in the German layer, where it is the measured term.
+    //
+    // The titles were already fixed per market (usCityTitle 10-Day, capitalCityTitle/auCityTitle
+    // 14-Day, gbCityTitle fourteen days) and each of those layers carries its own measurement.
+    // This template is what answers BELOW that chain, and its description had no market layer in
+    // front of it at all — so it shipped the zero-demand number to every English page on earth,
+    // capitals and US and UK places included, right next to a title that already said 14 or 10.
+    //
+    // The page still FETCHES and RENDERS 16 days (forecast_days=16, and `forecast16` below is the
+    // heading over that sixteen-row grid). Naming 14 here understates the product; it does not
+    // misstate it. The opposite — advertising more days than are fetched — is the defect
+    // forecast-horizon.test.ts was built for, and that guard now reads these two values as a
+    // ceiling ("never promise more than you fetch") instead of an equality.
+    metaTitle: (c) => `${c} Weather — Today, Hourly & 14-Day Forecast`,
     metaDesc: (c, co) =>
-      `Live weather for ${c}, ${co}: current temperature, feels-like, humidity, wind, the hourly and 16-day forecast, air quality, pollen and UV.`,
+      `Live weather for ${c}, ${co}: current temperature, feels-like, humidity, wind, the hourly and 14-day forecast, air quality, pollen and UV.`,
     facts: { temperature: "Temperature", feelsLike: "Feels like", humidity: "Humidity", pressure: "Pressure", wind: "Wind", cloud: "Cloud cover", uv: "UV index", visibility: "Visibility" },
     summary: (p) =>
       `Current weather in ${p.city}, ${p.country}: ${r(p.temp)} °C and ${p.cond.toLowerCase()}` +

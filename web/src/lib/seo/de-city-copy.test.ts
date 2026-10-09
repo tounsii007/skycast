@@ -10,8 +10,8 @@
 // Ansichten, die am Ende denselben Absatz liefern. Beides macht aus einer Maßnahme gegen
 // Near-Duplicate-Inhalte ihr Gegenteil.
 import { describe, it, expect } from "vitest";
-import { deCityCopy, deCityProfile, deCityTitle, deVariantTitle, deVerticalLead, deViewTitle, DE_CITY_VIEWS, DE_VARIANTEN, DE_CITY_VORLAGEN, type DeCityView } from "./de-city-copy";
-import { clampTitle, titleWidth, TITLE_BUDGET, TITLE_SUFFIX_WIDTH } from "./title-clamp";
+import { deCityCopy, deCityProfile, deCityTitle, deVariantTitle, deVerticalLead, deViewTitle, DE_CITY_VIEWS, DE_VARIANTEN, DE_CITY_VORLAGEN, DE_TITEL_ANSICHTEN, type DeCityView } from "./de-city-copy";
+import { clampTitle, titleWidth, TITLE_BUDGET, TITLE_BODY_BUDGET, TITLE_SUFFIX_WIDTH } from "./title-clamp";
 import { DE_STADT_FAKTEN, DE_BUNDESLAENDER, deStadtFakten } from "./de-city-facts";
 import { DE_ORTSLAGEN } from "./de-city-districts";
 import { CITY_DESC_OVERRIDE_KEYS, cityDescOverride } from "./city-desc-overrides";
@@ -678,6 +678,63 @@ describe("Titel der deutschen Nebenansichten", () => {
       expect(neuOk, `${view}: nur ${neuOk} von ${SLUGS.length} behalten den Schwanz`).toBeGreaterThanOrEqual(150);
       expect(neuOk, `${view}: die neue Vorlage ist nicht besser als die alte (${neuOk} gegen ${altOk})`).toBeGreaterThan(altOk);
     }
+  });
+
+  // ── DER DECKEL SITZT JETZT IN deViewTitle — UND DAS WIRD HIER ÜBER DIE GANZE TABELLE GEPRÜFT ─
+  //
+  // Bis zum 09.10.2026 ging dieser Zweig durch GAR KEINEN Deckel: die Route schreibt
+  // `deViewTitle(…) ?? ps(…)`, und nur `ps()` geht durch `maybeClampTitle`. Der Kommentar an
+  // der Vorlagentabelle behauptete das Gegenteil („Der Aufrufer reicht das Ergebnis an
+  // clampTitle weiter"), weshalb es niemandem aufgefallen ist.
+  //
+  // Der Test darüber prüft ZWEI der sechs Ansichten (rain und uv) und kappte selbst, statt die
+  // Funktion kappen zu lassen — also prüfte er, was clampTitle tut, und nicht, was die Seite
+  // ausliefert. Dieser hier nimmt das Ergebnis von `deViewTitle` so, wie die Route es in die
+  // Next-Metadaten gibt, und fährt ALLE Vorlagen über ALLE Namen der Ortstabelle.
+  //
+  // Drei Zusagen, zwei davon Nullen:
+  //   (a) kein Titel über dem Rumpfbudget von 49 Einheiten,
+  //   (b) keiner ohne seinen Ortsnamen — sonst teilen sich zwei Städte einen Titel,
+  //   (c) das Kopfwort — das gemessene Suchwort der Ansicht — bei JEDEM Ort.
+  // Die vierte ist eine Ratsche: wie oft der Schwanz GANZ wegfällt. Die Zahlen sind die
+  // Messung vom 09.10.2026 über 603 Namen, nicht gerundete Wunschwerte, und sie dürfen fallen,
+  // nie steigen.
+  it("hält bei JEDEM der 603 Ortsnamen Budget, Ortsnamen und Kopfwort — alle sechs Ansichten", () => {
+    const KOPFWORT: Record<string, string> = {
+      rain: "Regenradar", uv: "UV-Index", climate: "Klimatabelle",
+      pollen: "Pollenflug", air: "Luftqualität", solar: "Solarwetter",
+    };
+    /** Wie oft der Schwanz am 09.10.2026 ganz wegfiel. Darf sinken, nicht steigen. */
+    const OHNE_SCHWANZ: Record<string, number> = {
+      rain: 4, uv: 68, climate: 11, pollen: 7, air: 33, solar: 25,
+    };
+    // Die abgeleitete Liste und die Messung müssen dieselben Ansichten kennen – sonst prüft
+    // der Wächter vier Vorlagen, während sechs ausgeliefert werden.
+    expect(DE_TITEL_ANSICHTEN.slice().sort()).toEqual(Object.keys(KOPFWORT).sort());
+
+    const ueber: string[] = [];
+    const ohneName: string[] = [];
+    const ohneKopfwort: string[] = [];
+    for (const view of DE_TITEL_ANSICHTEN) {
+      let ohneSchwanz = 0;
+      for (const slug of SLUGS) {
+        const name = nameVonSlug(slug);
+        const t = deViewTitle(view, name, "de", { countryCode: "DE" })!;
+        expect(t, `${view}/${slug}: keine Vorlage`).toBeTruthy();
+        if (titleWidth(t) > TITLE_BODY_BUDGET) ueber.push(`${view}/${slug}: ${titleWidth(t)} – „${t}"`);
+        if (!t.includes(name)) ohneName.push(`${view}/${slug}: „${t}"`);
+        if (!t.includes(KOPFWORT[view])) ohneKopfwort.push(`${view}/${slug}: „${t}"`);
+        if (!t.includes(" – ")) ohneSchwanz++;
+      }
+      expect(
+        ohneSchwanz,
+        `${view}: der Schwanz fällt bei ${ohneSchwanz} von ${SLUGS.length} Namen ganz weg (gemessen waren ${OHNE_SCHWANZ[view]})`,
+      ).toBeLessThanOrEqual(OHNE_SCHWANZ[view]);
+    }
+    expect(SLUGS.length, "die Sonde sah keine Namen").toBeGreaterThan(500);
+    expect(ueber.slice(0, 8).join("\n"), `${ueber.length} Titel über dem Budget`).toBe("");
+    expect(ohneName.slice(0, 8).join("\n"), `${ohneName.length} Titel ohne Ortsnamen`).toBe("");
+    expect(ohneKopfwort.slice(0, 8).join("\n"), `${ohneKopfwort.length} Titel ohne Kopfwort`).toBe("");
   });
 
   it("ist in beiden Routen vor die gemeinsame Vorlage gehängt", () => {

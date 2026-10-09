@@ -360,22 +360,27 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
   // Deutscher Zusatzabsatz, nur für deutsche Orte auf der deutschen Fassung dieser Seite
   // (lib/seo/de-city-copy). Gibt überall sonst undefined zurück; ViewProse verwirft das.
   const deContext = deCityCopy("flood", lang, city);
-  // Schweizer Zusatzabsatz, auf Deutsch UND auf Franzoesisch, nur fuer Schweizer Orte
-  // (lib/seo/ch-city-copy). Die Schweiz faellt durch das deutsche Tor (verlangt DE) wie durch
-  // das franzoesische (verlangt FR); hier bekommt sie ihren eigenen. Ueberall sonst undefined,
-  // und ViewProse verwirft das.
+  // Alpenraum-Zusatzabsatz fuer die Schweiz, Oesterreich und Liechtenstein (lib/seo/alpine-city-copy):
+  // Deutsch fuer alle drei, Franzoesisch nur fuer die Schweiz. Die drei fallen durch das deutsche
+  // Tor (verlangt DE) wie durch das franzoesische (verlangt FR); hier bekommen sie ihren eigenen.
+  // Ueberall sonst undefined, und ViewProse verwirft das.
   const alpineContext = alpineCityCopy(variant === "river" ? "river" : "flood", lang, city);
   // English extra paragraph, only for US places on the English version of
   // this page (lib/seo/us-city-copy). Undefined everywhere else, and the
   // caller drops that, so at worst a paragraph is missing.
-  const usContext = usCityCopy("flood", lang, city);
+  // The VARIANT, not a hard-wired "flood": this component renders both /flood-risk and
+  // /river-weather, and passing "flood" on both handed every visitor to /river-weather/<city> a
+  // flood-risk paragraph. A reading fix rather than a ranking one — /river-weather consolidates
+  // its ranking signals onto the flood-risk twin by cross-canonical — but it was the wrong text
+  // for the page over 1,944 US places. Five layers below already do this; eleven still do not.
+  const usContext = usCityCopy(variant === "river" ? "river" : "flood", lang, city);
   // English paragraph for UK places on the English version of this page only
   // (lib/seo/gb-city-copy). It speaks this view's own MEASURED BRITISH product word, which is
   // not always the American one — "rain radar" rather than "radar", birch and grass rather
   // than ragweed, fourteen days rather than ten — and it names the county and the nation, which
   // every competitor title carries and ours carried nowhere. Undefined everywhere else,
   // including London, which capital-city-copy already owns, and the caller drops that.
-  const gbContext = gbCityCopy("flood", lang, city);
+  const gbContext = gbCityCopy(variant === "river" ? "river" : "flood", lang, city);
   // English paragraph for the world's capitals and the curated world cities, on the English
   // version of this page only (lib/seo/capital-city-copy). It speaks this view's own measured
   // English product word and names the country, which Trends ranks as a primary query modifier

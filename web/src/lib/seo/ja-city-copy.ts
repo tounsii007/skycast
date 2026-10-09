@@ -175,14 +175,46 @@ export function jaCityTitle(label: string, lang: string, place: JaStadtRef): str
   // `label` kommt lokalisiert herein (localizedCity + cityLabelWithRegion). Trägt er schon eine
   // Klammer, weil der Ort mehrdeutig ist, wird keine zweite angehängt: zwei Klammerpaare
   // hintereinander sind keine Information, sondern ein Satzzeichenfehler.
-  const hatKlammer = label.includes("（") || label.includes("(");
-  const ohne = `${label}の天気——今日・明日・2週間予報`;
-  if (hatKlammer || !praefekturLohnt(label, f.pref)) return ohne;
+  // ZWEI KLAMMERPAARE SIND EIN SATZZEICHENFEHLER, und die Route liefert sie. Der Absatz nimmt
+  // `localizedCity` (eine Klammer), der Titel aber `cityLabelWithRegion`
+  // (weather/[...slug]/page.tsx:90), und das haengt bei einem mehrdeutigen Slug die Praefektur
+  // als ZWEITE Klammer an. Gemessen 09.10.2026 bei genau 12 der 104 Ortsteile der Charge 4b:
+  // 「甘木（朝倉市）（福岡）」, 「与野（さいたま市）（埼玉）」, 「青葉台（横浜市青葉区）（神奈川）」 —
+  // letzteres 61 Einheiten, wonach `clampTitle` am 「——」 schnitt und nur 「今日」 stehen blieb.
+  //
+  // Der Kopf dieser Funktion sagte schon „keine zweite Klammer“, prueft aber nur, OB eine da ist,
+  // und haengt dann keine DRITTE an — die zweite raeumte er nicht ab. Hier faellt sie: die
+  // Traegerklammer (die Gemeinde) sagt mehr als die Praefektur, also gewinnt die erste.
+  //
+  // Gegatet auf die japanische Schicht und nicht in `cityLabelWithRegion` gesetzt, obwohl die
+  // Regel allgemein gilt: `place-major-exonyms` fuehrt 113 geklammerte Werte in anderen
+  // Sprachen, und was dort richtig ist, entscheidet nicht diese Kampagne.
+  const etikett = (label.match(/（/gu) ?? []).length > 1
+    ? label.replace(/（[^）]*）\s*$/u, "")
+    : label;
+  const hatKlammer = etikett.includes("（") || etikett.includes("(");
+  const ohne = `${etikett}の天気——今日・明日・2週間予報`;
+  if (hatKlammer || !praefekturLohnt(etikett, f.pref)) {
+    // Ein geklammerter Name bekommt keine zweite Klammer — aber er kann fuer sich schon zu breit
+    // sein, und dann braucht er dieselbe Leiter wie die Praefekturform. Gemessen 09.10.2026 bei
+    // den 104 Ortsteilen der Charge 4b: 「青葉台（横浜市青葉区）の天気——今日・明日・2週間予報」 und
+    // 「春田（名古屋市中川区）の…」 messen 51 von 49 Einheiten, weil die Bezirkskette in der Klammer
+    // elf Zeichen traegt. Ohne diese Stufe schnitte `clampTitle` von hinten — und hinten steht
+    // 2週間予報, das staerkste gemessene Element (121 von 132 Listen). Also faellt 今日, wie bei
+    // den breiten Kana-Namen. Die Messtabelle im Kopf dieser Datei sagt warum: 今日 steht in
+    // 55 von 132 Listen, 明日 in 125 — mehr als das Doppelte. (Hier stand erst „125 von 132
+    // schwaecher als 明日“, was sich selbst widersprach; das zweite Gegenlese-Tor hat die
+    // Zahl an der eigenen Tabelle vier Zeilen weiter oben nachgezaehlt.) Dazu steht 今日
+    // ohnehin im ersten Satz des Absatzes direkt darunter, 明日 nicht immer.
+    if (titleWidth(ohne) <= TITLE_BODY_BUDGET) return ohne;
+    const kurz = `${etikett}の天気——明日・2週間予報`;
+    return titleWidth(kurz) <= TITLE_BODY_BUDGET ? kurz : ohne;
+  }
   // Von lang nach kurz, erste Form die passt. Die REIHENFOLGE ist die Entscheidung: fällt
   // zuerst 「予報」 und erst danach die Präfektur. Siehe den Kopfkommentar.
   const formen = [
-    `${label}（${f.pref}）の天気——今日・明日・2週間予報`,
-    `${label}（${f.pref}）の天気——明日・2週間予報`,
+    `${etikett}（${f.pref}）の天気——今日・明日・2週間予報`,
+    `${etikett}（${f.pref}）の天気——明日・2週間予報`,
     ohne,
   ];
   return formen.find((t) => titleWidth(t) <= TITLE_BODY_BUDGET) ?? ohne;
@@ -281,7 +313,16 @@ export const JA_VORLAGEN: Readonly<Record<JaCityView, readonly [string, string, 
     "{chihoIn}{name}について、長年ぶんの月ごとの平均を並べた平年値を表とグラフで見渡せる形にまとめたので、一年の寒暖と雨の配分がはっきりつかめます。どの月が暖かくどの月に雨が集まるのかを先に知っておくと旅の計画も引っ越しの支度も進めやすくなります。",
   ],
   mountain: [
-    "{name}上空の高度別の気温と風を、山の天気の目安として850〜500 hPaの気圧面ごとに並べ、0 °C高度と雪線の高さもあわせて示しています。読み取っているのは地点の座標の真上にある自由大気そのものであって周辺の山の地形ではありません。",
+    // 上空 IST VOM NAMEN GELOEST, und das ist die einzige echte Partikelnaht der Charge 4b.
+    // Die Vorlage lautete 「{name}上空の高度別の…」. Fuer die 851 Gemeinden war das einwandfrei
+    // (「姫路上空の」 ist das feste N+N-Kompositum, das im Wetterjapanisch ueblich ist), aber die
+    // Traegerklammer der 104 Ortsteile schneidet mitten hinein: 「青戸（葛飾区）上空の」 setzt
+    // nach der schliessenden ） ein SUBSTANTIV statt einer Partikel, und das Kompositum bricht.
+    // Betraf 31 Zeilen, alle mit geklammertem Namen — kein ungeklammerter zieht diese Vorlage.
+    // Gefunden vom ersten Gegenlese-Tor am 09.10.2026; es hat alle 42 Nahtstellen nach ）
+    // ausgezaehlt und nur diese eine war keine Partikel. Der Satzinhalt ist unveraendert, der
+    // Preis ein einziges Zeichen, und 「山の天気」 rueckt dadurch naeher an den Meta-Schnitt.
+    "{name}の山の天気の目安として、上空の高度別の気温と風を850〜500 hPaの気圧面ごとに並べ、0 °C高度と雪線の高さもあわせて示しています。読み取っているのは地点の座標の真上にある自由大気そのものであって周辺の山の地形ではありません。",
     "{prefIn}{name}では、山の天気を見立てる目安として、気温と風が高さでどう変わるかを850・700・600・500 hPaという四つの気圧面で確かめられます。雪になる高さを示す雪線と0 °C高度の位置についても同じ並びの中にそのまま添えてあります。",
     "高度が上がるほど風は強まるため、{name}{prefKlammer}の山の天気をつかむ目安は、四つの気圧面から取った高度ごとの気温と風で立てるのが確実です。雨が雪に変わる高さと氷点下に入る高さについてもモデルが計算した値をそのまま日ごとに読み取れるようにしています。",
   ],
@@ -386,6 +427,24 @@ function mische(slug: string, view: string): number {
  *  selbst ein {pref} in sich, also müssen sie VOR {pref} ersetzt werden, sonst bliebe von
  *  「{prefIn}」 ein Rest stehen, den keine Regel mehr fängt. Dieselbe Falle wie bei den großen
  *  Platzhaltern in `de-city-copy` ({Praegung} vor {praegung}). */
+/* WER IN DIESER DATEI EINEN DEUTSCHEN KOMMENTAR SCHREIBT: ein Auf-Zitat „ mit einem
+ * ASCII-Anfuehrungszeichen zu schliessen eroeffnet dem STRING_LITERAL-Regex in
+ * `cjk-punctuation.guard.test.ts` ein Literal, das hier keines ist; es laeuft bis zum
+ * naechsten Anfuehrungszeichen und sammelt Kommentartext ein. Liegt darin ein CJK-Zeichen
+ * neben einem ASCII-Komma, zaehlt es als Befund und die Grundlinie (15) reisst. Am
+ * 09.10.2026 dreimal hintereinander passiert, einmal ueber ZWEI Zeilen hinweg (Auf-Zitat
+ * oben, ASCII-Schluss unten) — eine zeilenweise Korrektur sieht das nicht. Also das
+ * deutsche Schluss-Zitat “ benutzen, oder im Kommentar gar keine Zitate setzen. */
+/** Traegt die Klammer des Namens eine PRAEFEKTUR — als Ganzes (千葉県) oder am Anfang
+ *  (宮城県大和町)? Dann sagt sie dasselbe wie der Landesteil, nur genauer.
+ *
+ *  Der Aufrufer verlangt ZUSAETZLICH eine Klammer im Namen. Ohne das traefe die Pruefung
+ *  auch 東京都 (dort ist `full` die Praefektur selbst) und naehme Tokio seinen Landesteil —
+ *  die einzige der 851 Gemeindezeilen, die hier true gibt, nachgezaehlt am 09.10.2026. */
+function traegerIstPraefektur(f: JaStadtFakten): boolean {
+  return f.full === f.pref || /[県府都道]$/u.test(f.full) || f.full.startsWith(f.pref);
+}
+
 function fuellen(vorlage: string, name: string, f: JaStadtFakten): string {
   // Trägt der Name SCHON eine Klammer, kommt keine zweite dazu. `cityLabelWithRegion` klammert
   // mehrdeutige Orte selbst — 「府中（東京都）」 —, und 「府中（東京都）（東京都）」 wäre kein
@@ -406,7 +465,23 @@ function fuellen(vorlage: string, name: string, f: JaStadtFakten): string {
     // beim zweiten Mal mit dem Hinweis, dass es inzwischen drei Ansichten betrifft. 「北海道の
     // 江別について」 ist der natuerliche Ausdruck. Die acht uebrigen Landesteile behalten ihr
     // 地方: 「関東の江別」 waere umgekehrt zu knapp, dort IST 地方 der uebliche Ausdruck.
-    .replace(/\{chihoIn\}/g, landesteilLohnt(name, f.chiho)
+    // UND EIN ZWEITES TOR SEIT CHARGE 4B: traegt die Klammer des Namens selbst eine PRAEFEKTUR,
+    // faellt der Landesteil. 「関東地方の大網（千葉県）」 setzt zwei Punkte derselben
+    // Verwaltungsachse in einen Satzkopf, den groeberen draussen und den feineren in der
+    // Klammer — und bei 「東北地方の吉岡（宮城県大和町）」 sogar drei Ebenen in der Folge
+    // gross-klein-mittel, wo Japanisch immer gross nach klein geht (宮城県大和町吉岡). Das erste
+    // Gegenlese-Tor nannte es „ein zusammengesetzter Datenbankschluessel“ und zaehlte 24 Zeilen.
+    //
+    // NUR dieser Fall, nicht jede Klammer. Dasselbe Tor hat 「近畿地方の嵐山（京都市右京区）」
+    // ausdruecklich als annehmbar gewertet: die Weltgegend vorn ist im Wetterjapanisch eine
+    // gewohnte Floskel, und eine Klammer mit einer GEMEINDE wiederholt den Landesteil nicht
+    // woertlich. Ob sie auch dort fallen sollte, sind weitere 292 Zeilen und eine eigene Frage.
+    // Geprueft wird der TRAEGER aus den Daten, nicht die Zeichenkette des Namens: eine Regex auf
+    // 県府都道 in der Klammer traf 「嵐山（京都市右京区）」, weil 都 in 京都 steckt — genau die
+    // Klasse, die der Kopf dieser Datei bei 「下野（栃木県）」 schon beschreibt. `f.full` traegt
+    // bei den Ortsteilen den Traeger, und die Frage ist: IST er eine Praefektur (千葉県) oder
+    // beginnt er mit einer (宮城県大和町)? 京都市右京区 ist beides nicht.
+    .replace(/\{chihoIn\}/g, landesteilLohnt(name, f.chiho) && !(hatKlammer && traegerIstPraefektur(f))
       ? (f.chiho === "北海道" ? "北海道の" : `${f.chiho}地方の`)
       : "")
     .replace(/\{chiho\}/g, f.chiho)

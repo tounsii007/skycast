@@ -85,6 +85,7 @@ export type UsCityView =
   | "soaring"
   | "confidence"
   | "flood"
+  | "river"
   | "outdoor";
 
 /** What the caller has to know about the place — a subset of `City`. */
@@ -189,9 +190,33 @@ const TEMPLATES: Record<UsCityView, Templates> = {
     "The spread between model runs is what measures a forecast for {name}. The city lies {setting}. {Signature}. Where the runs agree, the outlook for this part of {state} can be taken at face value; where they diverge, the range is the forecast.",
   ],
   flood: [
-    "Flood risk at {name} is about where the water goes, not only how much falls. The city lies {setting}. {Signature}. River levels in {state} respond to rain upstream rather than overhead, which is why a dry day here can still bring a rise.",
-    "{name} lies {setting}. {Second}. Flash flooding and river flooding are different problems on different clocks across {state}: one arrives within the hour, the other over days as a catchment fills.",
-    "What matters for flooding around {name} is the state of the ground before the rain. The city lies {setting}. {Signature}. Saturated or frozen soil sheds almost everything that lands on it, so the same storm over {state} can pass quietly in one week and overwhelm a creek in the next.",
+    // THE AMERICAN FLOOD VOCABULARY, measured 09.10.2026 over 20 US cities:
+    //   flood map       20/20, median rank 2, first suggestion for 7
+    //   flood zone      17/20, first for 4   ·  flood watch 14/20  ·  flood warning 12/20
+    //   flood plain      8/20                ·  flood risk 8/20 (weaker here than in Britain)
+    // "flood map" was in none of these templates and it is the strongest term in the view
+    // ("houston flood map", "houston flood zone map by address"). ZONE, WATCH and PLAIN are
+    // FEMA and National Weather Service words with no British counterpart — that market says
+    // "flood alert" and "flood defences" instead (see gb-city-copy), which is why the two
+    // template sets are separate rather than shared.
+    "Flood risk at {name} is about where the water goes, not only how much falls. The city lies {setting}. {Signature}. A flood map for {state} shows which ground the water reaches, and the zone a property sits in describes that path rather than the last storm to come through.",
+    // watch/warning is the National Weather Service's own distinction and it is what the two
+    // measured terms MEAN, so naming both earns them rather than repeating a keyword: a flood
+    // watch says the conditions are in place, a flood warning says it is happening or imminent.
+    "{name} lies {setting}. {Second}. A flood watch across {state} means the conditions are in place and a flood warning means it is already happening, and the two arrive on different clocks: flash flooding within the hour, river flooding over days as a catchment fills.",
+    "What matters for flooding around {name} is the state of the ground before the rain. The city lies {setting}. {Signature}. Saturated or frozen soil sheds almost everything that lands on it, so the same storm over {state} can pass quietly in one week and overwhelm a creek in the next — and a floodplain is drawn from where the water has gone before, not from where it went last year.",
+  ],
+  // RiverFlood.tsx renders TWO routes — /flood-risk and /river-weather — and takes a `variant`
+  // prop for it. usCityCopy was called with a hard-wired "flood", so a reader who opened
+  // /river-weather/<city> was handed a flood-risk paragraph instead of one about the river.
+  //
+  // A READING FIX, NOT A RANKING ONE: /river-weather carries a cross-canonical onto its
+  // flood-risk twin and, in that route's own words, "consolidates ALL ranking signals" there, so
+  // the duplicate was never self-cannibalising in the index. It was the wrong text for the page.
+  river: [
+    "What a river level near {name} is doing is a question about the catchment rather than about the sky overhead. The city lies {setting}. {Signature}. Across {state} the level answers to rain that fell upstream, which is why it can still be climbing on a day that is dry here.",
+    "{name} lies {setting}. {Second}. A river gauge in {state} is read as a trend rather than as a reading, and the stage at the gauge matters more than the rainfall total that produced it.",
+    "Water passing {name} is fed from upstream and arrives with a lag. The city lies {setting}. {Signature}. The size of the catchment sets that lag across {state} — hours on a short, steep one and days on a long, flat one — which is why a crest can arrive after the sky has cleared.",
   ],
   outdoor: [
     "Whether it is a good day outdoors in {name} is rarely about temperature alone. The city lies {setting}. {Signature}. Humidity, wind and ultraviolet decide how a run or a ride in {state} actually feels, and the hourly view is where the window shows up.",
@@ -259,7 +284,13 @@ export function usCityCopy(view: UsCityView, lang: string, place: UsCityPlace): 
   // The name goes in LOCALIZED, not raw: the place store carries the canonical spelling, and
   // for English that is what the reader expects to see.
   const name = localizedCity(place.name, "en", place.countryCode);
-  const start = stableHash(place.slug!.toLowerCase(), view) % pool.length;
+  // `river` is OFFSET AGAINST `flood` rather than drawn independently: RiverFlood renders both
+  // views from the same data, a visitor moving between /flood-risk and /river-weather sees both,
+  // and with independent draws a third of the cities opened the two pages on the same template.
+  // Stepping one past flood's index guarantees a different shape for every city.
+  const seedView = view === "river" ? "flood" : view;
+  const drawn = stableHash(place.slug!.toLowerCase(), seedView) % pool.length;
+  const start = view === "river" ? (drawn + 1) % pool.length : drawn;
   // Rotate from the hashed position so a city whose first choice needs an unavailable month
   // still gets a paragraph rather than none.
   for (let i = 0; i < pool.length; i++) {

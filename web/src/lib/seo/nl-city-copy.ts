@@ -83,6 +83,7 @@
 // controleert haar.
 import { stableHash } from "./stable-hash";
 import { localizedCity } from "@/lib/place-i18n";
+import { clampTitle } from "./title-clamp";
 import {
   STREEK_MECHANIEK,
   STREEK_MECHANIEK_2,
@@ -742,7 +743,18 @@ const VIEW_TITELS: Record<NlViewTitelVue, string> = {
   // eigen titel waarin de berk en de grassen al genoemd worden. Allebei laten staan liet twee
   // pagina's van dezelfde site op dezelfde zoekopdracht meedingen — dezelfde redenering als aan
   // Franse kant.
-  air: "Luchtkwaliteit {city} – fijnstof, smog en ozon vandaag",
+  //
+  // "vandaag" IS ER OP 09.10.2026 AF, en niet omdat het woord fout is — omdat het op GEEN
+  // ENKELE pagina overleefde. Gemeten met de echte clampTitle over alle 230 plaatsnamen,
+  // budget 49: het stond achter drie stoffen in een lijst van vier, dus de kap kwam er nooit
+  // tot daar. Wat het kostte, was de derde stof:
+  //
+  //     … – fijnstof, smog en ozon vandaag   fijnstof 100 % · smog 98 % · ozon  0 % · vandaag 0 %
+  //     … – fijnstof, smog en ozon          fijnstof 100 % · smog 98 % · ozon 61 % · vandaag 0 %
+  //
+  // Eén woord weg dat nul opleverde, en ozon komt van nul op 61 procent. "vandaag" staat nog
+  // in de pollentitel, waar het vóór de kap staat en dus wel wordt uitgeleverd.
+  air: "Luchtkwaliteit {city} – fijnstof, smog en ozon",
   // "buien" ONTBRAK, en dat is in het Nederlands het woord. De gedeelde sjabloon luidde
   // "Regenradar {city} – regen in de komende 2 uur".
   //
@@ -756,7 +768,20 @@ const VIEW_TITELS: Record<NlViewTitelVue, string> = {
   // "24 uur" in plaats van "2 uur": de aanvullingen op "buienradar <stad>" zijn 5 dagen,
   // 14 dagen, 24 uur, 8 uur, 3 uur. Het venster dat de Nederlander noemt is dat van de dag,
   // niet dat van twee uur — en de pagina draagt de uurlijkse regenkans voor precies die periode.
-  nowcast: "Buienradar {city} – buien en regen in de komende 24 uur",
+  //
+  // EN "24 UUR" HAALDE DE PAGINA NOOIT. Dat is het pijnlijke aan deze meting van 09.10.2026,
+  // want "24 uur" is precies het venster dat de alinea hierboven als het gemeten venster
+  // aanwijst. Het stond achter "in de komende", en de kap vindt in die vier woorden geen
+  // lijstgrens: hij houdt het langste prefix dat past, en dat eindigt bij "regen".
+  //
+  //     … – buien en regen in de komende 24 uur   buien 100 % · regen 99 % · 24 uur  0 %
+  //     … – buien en regen, 24 uur                buien 100 % · regen 99 % · 24 uur 87 %
+  //     … 24 uur – buien en regen                 buien 100 % · regen 91 % · 24 uur 100 %
+  //
+  // De derde vorm haalt 100 procent en staat er toch niet: "buienradar <stad>" is de
+  // zoekopdracht, en een getal tussen het leidwoord en de streep knipt die formule in twee.
+  // De komma kost drie woorden vulling en levert het venster op 87 procent van de plaatsen.
+  nowcast: "Buienradar {city} – buien en regen, 24 uur",
   // "ambrosia" IS IN HET NEDERLANDS EEN ETENSWAAR. De gedeelde sjabloon luidde
   // "Pollenverwachting {city} – gras, berk & ambrosia", en de aanvulling op "ambrosia "
   // geeft: ambrosia plant, ambrosia salad, ambrosia salade. Ragweed speelt in Nederland
@@ -785,7 +810,15 @@ const VIEW_TITELS: Record<NlViewTitelVue, string> = {
   // Nationale Hittestresskaart) en blijft dus leiden. Maar elk van die pagina's paart het met
   // `gevoelstemperatuur` (Trends 6,2), en Buienradars eigen pagina heet "Actuele
   // gevoelstemperatuur in Nederland". Dat woord stond achter de kap en komt nu ervoor.
-  heat: "Hittestress {city} – gevoelstemperatuur vandaag",
+  //
+  // "vandaag" ERAF, 09.10.2026, en hier is de prijs van één woord het best te zien: de staart
+  // is één samenstelling plus één bijwoord, dus zonder lijstgrens erin is het alles of niets.
+  // "Hittestress Rotterdam – gevoelstemperatuur vandaag" is 50 tegen 49 — één eenheid — en
+  // daarmee viel de hele staart weg bij 123 van de 230 plaatsen.
+  //
+  //     … – gevoelstemperatuur vandaag   gevoelstemperatuur 47 %
+  //     … – gevoelstemperatuur           gevoelstemperatuur 96 %
+  heat: "Hittestress {city} – gevoelstemperatuur",
 
   // `natuurbrandrisico` is het woord van de Brandweer en beheerst de zoekresultaten, dus het
   // blijft. "voor" valt weg (een eenheid, geen betekenis) en de staart wordt wat de pagina
@@ -804,7 +837,14 @@ const VIEW_TITELS: Record<NlViewTitelVue, string> = {
   // **`opbrengst zonnepanelen`** (Zonvoorspelling.nl, zonnepaneel-info, duurzaamthuislab), met
   // `zonnevoorspelling` als tweede vorm en `zonuren` als maat — en de pagina telt uren zon,
   // precies wat de alinea eronder ook zegt.
-  solar: "Opbrengst zonnepanelen {city} – zonuren per dag",
+  // "per dag" ERAF, om dezelfde reden als bij `heat` en met dezelfde cijfers: het leidwoord is
+  // met 22 eenheden het langste van de tien, dus hier is de marge het kleinst. "Opbrengst
+  // zonnepanelen Rotterdam – zonuren per dag" is 50 tegen 49, en 123 van de 230 plaatsen
+  // verloren daardoor óók `zonuren` — de maat zelf, het woord waarvoor de titel bestaat.
+  //
+  //     … – zonuren per dag   zonuren 47 %
+  //     … – zonuren           zonuren 96 %
+  solar: "Opbrengst zonnepanelen {city} – zonuren",
 
   // OOK HIER. "Surfcondities", "deining" en "zeegang" komen niet voor. De Nederlandse leiders
   // voeren `golfvoorspelling` (nl.surf-forecast.com) respectievelijk "Wind, golven, weer &
@@ -828,8 +868,38 @@ const VIEW_TITELS: Record<NlViewTitelVue, string> = {
  * De titel van een secundaire weergave voor een Nederlandse plaats, in het Nederlands – of
  * undefined. Dezelfde poort als nlCityTitle.
  *
- * De aanroeper geeft het resultaat ongewijzigd door aan zijn gebruikelijke kap; hier wordt
- * niets afgesneden.
+ * ── DE KAP ZIT HIER, EN TOT 09.10.2026 ZAT HIJ NERGENS ────────────────────────────────────
+ *
+ * Hier stond "de aanroeper geeft het resultaat ongewijzigd door aan zijn gebruikelijke kap".
+ * De tweede helft was waar, de eerste niet: de route schrijft `nlViewTitle(…) ?? ps(…)`, en
+ * alleen de `ps()`-tak loopt door `maybeClampTitle`. Deze omweg leverde de titel ongesneden
+ * aan de Next-metadata. Dezelfde bewering stond woord voor woord ook in de Duitse, Italiaanse
+ * en Griekse laag; de Portugese had het op 06.10.2026 gemeten en de kap naar binnen gehaald,
+ * de Franse op 08.10.
+ *
+ * EERST METEN, DAN KORTEN, DAN KAPPEN — in die volgorde, want de kap er zomaar voor zetten
+ * maakt vier van deze tien titels slechter. Gemeten op 09.10.2026 met de echte clampTitle over
+ * alle 230 plaatsnamen van de tabel, budget 49, met de sjablonen zoals ze er nu staan:
+ *
+ *     weergave   kop (langste naam)   buiten budget   staart helemaal weg
+ *     air        37                   0               0  (0 %)
+ *     nowcast    33                   0               0  (0 %)
+ *     pollen     37                   0               2  (1 %)
+ *     uv         39                   0               0  (0 %)
+ *     heat       34                   0               9  (4 %)   was 123 (53 %)
+ *     fire       40                   0               2  (1 %)
+ *     farming    35                   0               5  (2 %)
+ *     solar      45                   0               9  (4 %)   was 123 (53 %)
+ *     surf       39                   0               0  (0 %)
+ *     besttime   37                   0               5  (2 %)
+ *
+ * De langste naam van de tabel is "Capelle aan den IJssel" (22 eenheden) en past bij alle tien
+ * in de kop, dus het leidwoord — het gemeten zoekwoord — overleeft overal. Welke STAART-woorden
+ * de kap haalt, staat per weergave bij het sjabloon zelf; vier ervan zijn op 09.10. gekort
+ * omdat een woord op 0 of 47 procent van de plaatsen uitkwam.
+ *
+ * `keep` krijgt de plaatsnaam, zodat de snede nooit twee plaatsen op dezelfde titel laat
+ * uitkomen.
  */
 export function nlViewTitle(
   view: NlViewTitelVue,
@@ -838,7 +908,7 @@ export function nlViewTitle(
   place: NlPlaatsRef,
 ): string | undefined {
   if (!isNlPagina(lang, place.countryCode)) return undefined;
-  return vul(VIEW_TITELS[view], { city: label });
+  return clampTitle(vul(VIEW_TITELS[view], { city: label }), undefined, label);
 }
 
 /** ContextView → NlCityView voor cityVerticalDescription, zodat de beschrijving in de

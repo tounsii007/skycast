@@ -75,7 +75,11 @@ const PRODUCT: Record<GbCityView, RegExp> = {
   farming: /\bsoil temperature\b|\bsoil\b|\bharvest\b|\bseedbed\b/i,
   soaring: /\bsoaring\b|\bthermals?\b|\bcloudbase\b/i,
   confidence: /\bforecast confidence\b|\bforecast accuracy\b|\bforecast\b/i,
-  flood: /\bflood warning\b|\bflood\w*\b/i,
+  // "flood map" is the measured leader (19/20 cities, first suggestion for 11), so it is named
+  // explicitly rather than hidden inside \bflood\w*\b — a guard that accepts any word starting
+  // with "flood" cannot tell the strongest term from the weakest.
+  flood: /\bflood map\b|\bflood alert\b|\bflood defences\b|\bflood warning\b/i,
+  river: /\briver level\b|\bcatchment\b/i,
   outdoor: /\boutdoors\b|\bunderfoot\b|\bdaylight\b/i,
 };
 
@@ -224,6 +228,24 @@ describe("English extra paragraph for UK places — the text", () => {
         if (prev) bad.push(`${view}: ${prev} == ${slug}`);
         else seen.set(s, slug);
       }
+    }
+    expect(bad.slice(0, 10).join("\n")).toBe("");
+  });
+
+  it("never opens the flood and river pages of one city the same way", () => {
+    // These two views are rendered by ONE component (RiverFlood) from ONE dataset, over two
+    // routes, and a visitor moving between /flood-risk and /river-weather sees both. Before the
+    // variant was passed through they were character-identical; with independent draws a third
+    // of the cities still opened them on the same template (Sheffield did). gbCityCopy therefore
+    // offsets `river` against `flood`, and this asserts the offset actually holds — for every
+    // city, on the first sentence, not merely on the paragraph as a whole.
+    const bad: string[] = [];
+    for (const slug of SLUGS) {
+      const f = gbCityCopy("flood", "en", place(slug))!;
+      const r = gbCityCopy("river", "en", place(slug))!;
+      const head = (s: string) => s.split(/(?<=\.)\s+/)[0];
+      if (head(f) === head(r)) bad.push(`${slug}: flood and river open identically`);
+      if (f === r) bad.push(`${slug}: flood and river are the same paragraph`);
     }
     expect(bad.slice(0, 10).join("\n")).toBe("");
   });
@@ -400,7 +422,14 @@ describe("English extra paragraph for UK places — the text", () => {
     const wired = new Set<string>();
     for (const f of files) {
       const txt = readFileSync(join(dir, f), "utf8");
-      for (const m of txt.matchAll(/gbCityCopy\("([a-z]+)"/g)) wired.add(m[1]);
+      // EVERY string literal inside the call, not just the first: RiverFlood renders two routes
+      // and passes `variant === "river" ? "river" : "flood"`, so a pattern anchored on
+      // gbCityCopy("…" saw neither view and reported both as unwired. That is the
+      // literal-call blind spot this repo has paid for before — a guard that only recognises a
+      // direct string argument goes quietly blind the moment a caller branches.
+      for (const m of txt.matchAll(/gbCityCopy\(([^)]*)/g)) {
+        for (const lit of m[1].matchAll(/"([a-z]+)"/g)) wired.add(lit[1]);
+      }
       // The call alone is not enough: the value has to reach the page. Two shapes do that —
       // fifteen views list it inside <ViewProse paragraphs={[… gbContext …]}>, and
       // LongRangeCityView and OutdoorWeatherView render it inline as {gbContext && <p …>}. So
