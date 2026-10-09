@@ -55,6 +55,7 @@ import {
   einaiPlithyntikos,
   einaiSelidaElGr,
   elKeep,
+  elOnoma,
   elPoliFakela,
   krataeiTelikoN,
   meArthro,
@@ -922,8 +923,26 @@ describe("el-city-copy: die Titel der Nebenansichten", () => {
   it("haelt bei JEDER der 253 Zeilen Budget, Ortsform und Kopfwort", () => {
     expect(Object.keys(EL_OPSIS_TITLOI)).toEqual(["air", "pollen"]);
     const KOPFWORT = { air: "Ποιότητα αέρα", pollen: "Γύρη" } as const;
-    /** Wie oft der Schwanz am 09.10.2026 ganz wegfiel. Darf sinken, nicht steigen. */
-    const CHORIS_OURA = { air: 2, pollen: 3 } as const;
+    /**
+     * Wie oft der Schwanz ganz wegfaellt. Darf sinken, nicht steigen.
+     *
+     * 09.10.2026 ZWEITE MESSUNG, nach dem Ortsprosdiorismos (air 2 -> 3, pollen 3 -> 4). Die
+     * Zahlen stehen hoeher als vorher, und das ist genau der Punkt, an dem ein Hochsetzen von
+     * einem Abschwaechen nicht zu unterscheiden waere — darum stehen hier die NAMEN und nicht
+     * nur die Zahlen. Dazugekommen ist in BEIDEN Ansichten genau eine Zeile, dieselbe:
+     *
+     *     air      gr/agioi-anargyroi (37) · gr/agios-ioannis-rentis (36) · gr/thessaly/nea-ionia (37)
+     *     pollen   die drei oben (45/44/45) · gr/limin-mesoyaias (43)
+     *
+     * `gr/thessaly/nea-ionia` traegt seit heute «Μαγνησίας» im Namen, weil sie sonst mit der
+     * attischen Néa Ionía denselben <title> ausliefert (s. der Waechter der fuenften Null). Der
+     * Zusatz macht den Kopf 37 bzw. 45 Einheiten breit, und der Schwanz passt dann nicht mehr
+     * dahinter. BEZAHLT WIRD NICHTS: genau diese beiden Seiten stehen auf `noindex` — die
+     * Luft- und Pollenansicht eines SKEPASMENOS Zwillings ist nach cityDataRobotsLang
+     * ausgeschlossen, und der Schwanz einer nicht indexierbaren Seite ist kein Verlust. Was
+     * bezahlt haette, waere die attische Zeile gewesen: die indexiert, und sie bleibt nackt.
+     */
+    const CHORIS_OURA = { air: 3, pollen: 4 } as const;
     /** Alle 253 Zeilen loesen ueber den Ortsspeicher nach Griechisch auf — s. onomaApoSpeicher. */
     const onomaApo = onomaApoSpeicher;
 
@@ -1143,13 +1162,202 @@ describe("el-city-copy: die Titel der Nebenansichten", () => {
     for (const a of mitEl) expect(a, `griechischer Titel in einer Kette ohne clampTitle: ${a.slice(0, 90)}…`).toContain("clampTitle(");
   });
 
+  // ── DIE FUENFTE NULL: KEIN <title> UND KEINE BESCHREIBUNG ZWEIMAL ───────────────────────────
+  //
+  // Die vier Nullen darueber pruefen jeden Titel GEGEN SICH SELBST — Budget, Ortsform, Kopfwort,
+  // keep. Ein Titel kann alle vier halten und trotzdem wertlos sein, naemlich wenn ein ZWEITER
+  // Ort denselben ausliefert: dann teilen sich zwei Seiten eine Anfrage, und Google waehlt eine
+  // davon. Das ist eine Zusage, die nur die GANZE Tabelle zeigen kann, und keiner der
+  // bestehenden Waechter sah sie.
+  //
+  // GEMESSEN AM 09.10.2026, vor dem Fix, mit den echten Funktionen ueber alle 253 Zeilen und den
+  // Etiketten des Ortsspeichers (am SLUG ist die Omonymie unsichtbar — «irakleio» und
+  // «irakleion» sind zwei Slugs, und erst `localizedCity` macht aus beiden «Ηράκλειο»):
+  // 1.265 Zeichenketten, ZEHN Kollisionsgruppen — zwei Ortspaare auf allen drei Titelarten UND
+  // in beiden Beschreibungen. Es sind genau zwei Paare, und sie sind nicht geraten, sondern die
+  // Menge der doppelten ETIKETTEN:
+  //
+  //     «Ηράκλειο»    gr/irakleio  49.642 (Αττικής)  +  gr/irakleion 137.154 (Κρήτης)
+  //     «Νέα Ιωνία»   gr/nea-ionia 67.134 (Αττικής)  +  gr/thessaly/nea-ionia 31.884 (Μαγνησίας)
+  //
+  // DIE SLUG-HERLEITUNG DER FRANZOESISCHEN SCHWESTERSCHICHT FINDET HIER NUR DIE HAELFTE, und das
+  // ist der Grund, warum dieser Waechter die ausgelieferten Zeichenketten zaehlt und keine Liste
+  // fuehrt: `nea-ionia` teilen sich zwei Schluessel, `irakleio`/`irakleion` NICHT — dort tragen
+  // zwei verschiedene lateinische Slugs denselben griechischen Namen. Wer in FR_HOMONYMES-Manier
+  // ueber die Slugs gegangen waere, haette das teurere der beiden Paare nie gesehen.
+  //
+  // KEIN QUELLEN-WAECHTER NOETIG, anders als beim `keep` der v1.40.53: dort war die Ausgabe
+  // zeichengleich und nur die Quelle konnte den Rueckfall zeigen. Hier AENDERT sich die Ausgabe,
+  // also sieht ihn das Verhalten — nimmt jemand den `prosdiorismos` aus einer der zwei Karten,
+  // wird diese Zaehlung rot.
+  it("gibt KEINEM Paar der Tabelle denselben Titel oder dieselbe Beschreibung", () => {
+    /** Die fuenf Zeichenketten, die diese Schicht PRO ORT ausliefert. */
+    const ARTEN = {
+      city: (o: string, k: string) => elCityTitle(o, "el", topos(k)),
+      air: (o: string, k: string) => elViewTitle("air", o, "el", topos(k)),
+      pollen: (o: string, k: string) => elViewTitle("pollen", o, "el", topos(k)),
+      dAir: (o: string, k: string) => elViewDesc("air", o, "el", topos(k)),
+      dPollen: (o: string, k: string) => elViewDesc("pollen", o, "el", topos(k)),
+    } as const;
+
+    let gezaehlt = 0;
+    const kollisionen: string[] = [];
+    for (const [art, bau] of Object.entries(ARTEN)) {
+      const proText = new Map<string, string[]>();
+      for (const k of KLEIDIA) {
+        const s = bau(onomaApoSpeicher(k), k);
+        expect(s, `${art}/${k}: keine Zeichenkette`).toBeTruthy();
+        gezaehlt++;
+        const gesehen = proText.get(s!) ?? [];
+        gesehen.push(k);
+        proText.set(s!, gesehen);
+      }
+      for (const [s, ks] of proText) {
+        if (ks.length > 1) kollisionen.push(`${art}: ${ks.join(" + ")} -> «${s}»`);
+      }
+      // Pro Art so viele verschiedene Zeichenketten wie Zeilen — die Gleichheit ist die Zusage.
+      expect(proText.size, `${art}: ${proText.size} verschiedene auf ${KLEIDIA.length} Zeilen`).toBe(KLEIDIA.length);
+    }
+    expect(kollisionen.slice(0, 10).join("\n"), `${kollisionen.length} geteilte Zeichenketten`).toBe("");
+    // Und die Sonde hat wirklich alles gesehen: 253 x 5.
+    expect(gezaehlt, "die Sonde hat nicht alle fuenf Arten ueber alle Zeilen gefahren").toBe(KLEIDIA.length * 5);
+  });
+
+  // ── DIE ZWEI PAARE, NAMENTLICH ──────────────────────────────────────────────────────────────
+  //
+  // Die Zaehlung darueber bleibt gruen, wenn der Fall selbst verschwindet: nimmt jemand eine der
+  // beiden Zeilen aus der Tabelle, gibt es kein Paar mehr und keine Kollision. Hier steht also
+  // ausgeschrieben, WAS die beiden Seiten unterscheidet — und die Richtung, in die sich der
+  // Zusatz lehnt, weil sie die SEO-Entscheidung ist und nicht Symmetrie.
+  //
+  // DAS GYMNO ONOMA BLEIBT BEI DER NACHFRAGE: «Ηράκλειο» sucht man fuer die Hauptstadt Kretas
+  // (137.154, vierte Stadt des Landes; in der Wikipedia ist das Lemma «Ηράκλειο» die kretische
+  // Stadt und der attische Vorort lebt unter «Ηράκλειο Αττικής»), «Νέα Ιωνία» fuer die attische
+  // (das generated/ambiguous-slugs gibt ihr den blossen Slug, 67.134 gegen 31.884). Qualifiziert
+  // wird die ANDERE Seite — und, gemessen, ist das dieselbe Seite, die auf den Nebenansichten
+  // ohnehin auf noindex steht. Die beiden Antworten fallen zusammen, also kostet der Zusatz
+  // nichts:
+  //
+  //     gr/irakleio             49.642   /weather INDEX   air+pollen noindex (< 50.000)
+  //     gr/irakleion           137.154   /weather INDEX   air+pollen INDEX
+  //     gr/nea-ionia            67.134   /weather INDEX   air+pollen INDEX
+  //     gr/thessaly/nea-ionia   31.884   /weather INDEX   air+pollen noindex (verdeckt)
+  //
+  // Auf der HAUPTSEITE sind alle vier indexierbar — dort kostete das geteilte <title> wirklich
+  // die halbe Nachfrage, und dort ist der Zusatz gratis, weil der Horizont-Schwanz schon vor ihm
+  // wegfiel (53 bzw. 54 Einheiten gegen 49).
+  it("nagelt die zwei Homonym-Paare fest: gleiches Etikett, verschiedene Titel", () => {
+    /** [qualifizierter Schluessel, Zusatz, nackter Schluessel] — das Etikett ist bei beiden gleich. */
+    const PAARE: Array<[string, string, string]> = [
+      ["gr/irakleio", "Αττικής", "gr/irakleion"],
+      ["gr/thessaly/nea-ionia", "Μαγνησίας", "gr/nea-ionia"],
+    ];
+    for (const [qual, zusatz, nackt] of PAARE) {
+      const fq = EL_POLEIS[qual];
+      const fn = EL_POLEIS[nackt];
+      expect(fq, `${qual} steht nicht mehr in der Tabelle`).toBeDefined();
+      expect(fn, `${nackt} steht nicht mehr in der Tabelle`).toBeDefined();
+      // (a) DER FALL BESTEHT NOCH: beide Zeilen tragen dasselbe Etikett. Faellt das weg, ist der
+      //     Zusatz unnoetig geworden und gehoert geprueft, nicht stehengelassen.
+      const onoma = onomaApoSpeicher(qual);
+      expect(onomaApoSpeicher(nackt), `${qual} und ${nackt} sind keine Homonyme mehr`).toBe(onoma);
+      // (b) Der Zusatz steht in der KARTE der qualifizierten Zeile und NICHT in der nackten.
+      expect(fq!.prosdiorismos, `${qual}: der Prosdiorismos ist nicht mehr «${zusatz}»`).toBe(zusatz);
+      expect(fn!.prosdiorismos, `${nackt} traegt einen Zusatz — das gymno onoma gehoert ihr`).toBeUndefined();
+      // (c) Auf JEDER der fuenf Zeichenketten: die qualifizierte traegt den Zusatz, die nackte
+      //     traegt genau das Etikett ohne ihn, und die zwei sind verschieden.
+      const arten: Array<[string, (o: string, k: string) => string | undefined]> = [
+        ["city", (o, k) => elCityTitle(o, "el", topos(k))],
+        ["air", (o, k) => elViewTitle("air", o, "el", topos(k))],
+        ["pollen", (o, k) => elViewTitle("pollen", o, "el", topos(k))],
+        ["dAir", (o, k) => elViewDesc("air", o, "el", topos(k))],
+        ["dPollen", (o, k) => elViewDesc("pollen", o, "el", topos(k))],
+      ];
+      for (const [art, bau] of arten) {
+        const tq = bau(onoma, qual)!;
+        const tn = bau(onoma, nackt)!;
+        expect(tq, `${art}/${qual}: «${onoma} ${zusatz}» fehlt`).toContain(`${onoma} ${zusatz}`);
+        expect(tn, `${art}/${nackt}: traegt «${zusatz}», obwohl das gymno onoma ihr gehoert`).not.toContain(zusatz);
+        expect(tq, `${art}: ${qual} und ${nackt} liefern noch denselben Text`).not.toBe(tn);
+      }
+      // (d) UND DER TITEL BLEIBT EIN TITEL: der Zusatz darf das Kopfwort der Ansicht nicht
+      //     verdraengen und die Zeile nicht ueber das Budget schieben. Gemessen 09.10.2026:
+      //     air 48 / pollen 49 fuer «Ηράκλειο Αττικής» (Schwanz lebt), 37 / 45 fuer
+      //     «Νέα Ιωνία Μαγνησίας» (Schwanz weg, beide Seiten noindex).
+      const KOPFWORT = { air: "Ποιότητα αέρα", pollen: "Γύρη" } as const;
+      for (const v of ["air", "pollen"] as const) {
+        const t = elViewTitle(v, onoma, "el", topos(qual))!;
+        expect(titleWidth(t), `${v}/${qual}: ${titleWidth(t)} ueber Budget — „${t}"`).toBeLessThanOrEqual(TITLE_BODY_BUDGET);
+        expect(t, `${v}/${qual}: Kopfwort weg — „${t}"`).toContain(KOPFWORT[v]);
+        // Der Deckel darf den Zusatz nicht abschneiden: er ist der einzige Unterschied zum
+        // Zwilling, und ein abgeschnittener Zusatz bringt das Duplikat lautlos zurueck.
+        expect(t, `${v}/${qual}: der Deckel hat «${zusatz}» abgeschnitten — „${t}"`).toContain(zusatz);
+        expect(elKeep(t, `${onoma} ${zusatz}`, EL_POLEIS[qual]!), `${v}/${qual}: elKeep gibt nicht die eingesetzte Form`)
+          .toBe(`${onoma} ${zusatz}`);
+      }
+      // Und die Hauptseite nach dem Deckel der Route (ohne keep, genau wie dort).
+      const cq = clampTitle(elCityTitle(onoma, "el", topos(qual))!);
+      const cn = clampTitle(elCityTitle(onoma, "el", topos(nackt))!);
+      expect(cq, `city/${qual}: der Deckel der Route frisst «${zusatz}» — „${cq}"`).toContain(zusatz);
+      expect(cq, "die Hauptseiten der beiden sind nach dem Deckel wieder gleich").not.toBe(cn);
+    }
+    // Und es sind GENAU diese zwei Karten, die einen Zusatz fuehren. Kommt eine dritte dazu,
+    // gehoert ihre Richtung begruendet und nicht mitgezaehlt.
+    expect(KLEIDIA.filter((k) => EL_POLEIS[k]!.prosdiorismos).sort())
+      .toEqual(["gr/irakleio", "gr/thessaly/nea-ionia"]);
+  });
+
+  // ── DER ZUSATZ MUSS DIE FLEXION MITNEHMEN, UND KEINE KARTE PRUEFT DAS HEUTE ─────────────────
+  //
+  // `seOnoma` holt die Akkusativform aus der KARTE (`f.ait ?? onoma`) und nicht aus dem Namen,
+  // den man ihr gibt. Ein Prosdiorismos, der nur an das Etikett geklebt wuerde, verschwaende
+  // also lautlos bei jeder Karte mit `ait`: «Ρόδος Δωδεκανήσου» + `ait: "Ρόδο"` gaebe «στη Ρόδο»,
+  // und das geteilte <title> waere zurueck, ohne dass eine Vorlage sich geaendert haette.
+  //
+  // KEINE DER ZWEI HEUTIGEN KARTEN HAT EIN `ait` (Ηράκλειο Neutrum, Νέα Ιωνία Feminin auf -α:
+  // Akkusativ gleich Nominativ), also kann kein Waechter ueber die TABELLE diesen Zweig sehen.
+  // Darum wird hier `elOnoma` direkt an einer erfundenen Karte geprueft — erlaubt, weil die
+  // Funktion rein ist und nichts aus dem Ortsbestand liest.
+  it("haengt den Prosdiorismos AUCH an die Akkusativform, nicht nur an den Nominativ", () => {
+    // Ohne Zusatz: unveraendert durch, Karte wie sie ist.
+    const ohne = elOnoma("Ρόδος", { genos: "f", ait: "Ρόδο" });
+    expect(ohne.onoma).toBe("Ρόδος");
+    expect(seOnoma(ohne.onoma, ohne.klisi)).toBe("στη Ρόδο");
+    // Mit Zusatz UND mit `ait`: beide Formen tragen ihn.
+    const mit = elOnoma("Ρόδος", { genos: "f", ait: "Ρόδο", prosdiorismos: "Δωδεκανήσου" });
+    expect(mit.onoma).toBe("Ρόδος Δωδεκανήσου");
+    expect(mit.klisi.ait, "der Zusatz fehlt in der Akkusativform").toBe("Ρόδο Δωδεκανήσου");
+    expect(seOnoma(mit.onoma, mit.klisi)).toBe("στη Ρόδο Δωδεκανήσου");
+    // Mit Zusatz und OHNE `ait` — der Fall der zwei echten Karten.
+    const kein = elOnoma("Ηράκλειο", { genos: "n", prosdiorismos: "Αττικής" });
+    expect(kein.onoma).toBe("Ηράκλειο Αττικής");
+    expect(seOnoma(kein.onoma, kein.klisi)).toBe("στο Ηράκλειο Αττικής");
+    // DAS TELIKO NI BLEIBT RICHTIG: `krataeiTelikoN` liest das erste Zeichen der Wortgruppe, und
+    // der Zusatz steht HINTEN — «στη Νέα Ιωνία» bleibt «στη Νέα Ιωνία Μαγνησίας» und wird nicht
+    // zu «στην». Entschieden wird es vom «Νέα», nicht von der «Μαγνησίας».
+    const ni = elOnoma("Νέα Ιωνία", { genos: "f", prosdiorismos: "Μαγνησίας" });
+    expect(seOnoma(ni.onoma, ni.klisi)).toBe("στη Νέα Ιωνία Μαγνησίας");
+    // Und die Gegenprobe des Ny-Regels an einem Zusatz, der mit einem Vokal anfaengt: er darf das
+    // Artikel NICHT umstellen, weil er nicht die Wortgruppe eroeffnet.
+    const ni2 = elOnoma("Νέα Ιωνία", { genos: "f", prosdiorismos: "Αττικής" });
+    expect(seOnoma(ni2.onoma, ni2.klisi)).toBe("στη Νέα Ιωνία Αττικής");
+  });
+
   // Die Gegenprobe: eine Vorlage ohne Trennzeichen gibt dem Deckel keinen Schnittpunkt und
   // kommt ungeschnitten zurueck. Und der KOPF muss fuer die breiteste Einsetzung der Tabelle
   // passen, sonst verliert eine Zeile nicht den Schwanz, sondern ihren eigenen Namen.
   it("traegt ein Trennzeichen, und der Kopf passt fuer die breiteste Ortsform", () => {
+    // DIE BREITESTE FORM IST DIE EINGESETZTE, samt Prosdiorismos — und sie kommt aus dem
+    // ORTSSPEICHER, nicht aus dem Slug. Diese Zeile rechnete vorher mit `f.ait ?? gymnoSlug(k)`:
+    // fuer die flektierten Orte war das richtig, fuer alle anderen nahm sie den lateinischen Slug
+    // («agioi-anargyroi») statt des griechischen Namens, und den Zusatz sah sie gar nicht. Seit
+    // dem 09.10.2026 ist der Zusatz genau der Teil, der den Kopf verbreitert, also muss er hier
+    // mitgemessen werden: gemessen sind «στους Αγίους Αναργύρους» und «στη Νέα Ιωνία Μαγνησίας»
+    // gleich breit (je 23 Einheiten), und die Koepfe bleiben bei 37 bzw. 46 gegen Budget 49.
     const breiteste = KLEIDIA.map((k) => {
       const f = EL_POLEIS[k]!;
-      return seOnoma(f.ait ?? gymnoSlug(k), f);
+      const { onoma, klisi } = elOnoma(onomaApoSpeicher(k), f);
+      return seOnoma(onoma, klisi);
     }).reduce((a, b) => (titleWidth(b) > titleWidth(a) ? b : a));
     for (const [v, gabarit] of Object.entries(EL_OPSIS_TITLOI)) {
       expect(gabarit, v).toContain(" — ");
@@ -1214,12 +1422,29 @@ describe("el-city-copy: die Meta-Description der Luft- und Pollenansicht", () =>
     // setzte «σημύδα» um Zeichen 130, weit genug hinten, um meistens zu verschwinden, und weit
     // genug vorn, um bei kurzem Ortsrahmen zu ueberleben. Eine reine Gesamtlaenge haette das nie
     // gefunden.
+    //
+    // ── UND DAS ETIKETT KOMMT AUS DEM ORTSSPEICHER, NICHT AUS DEM SCHLUESSEL ────────────────
+    //
+    // Hier stand `k.slice(3)`, also der Schluesselrest. Fuer einen regionsqualifizierten
+    // Schluessel ist das «thessaly/nea-ionia» — 18 Zeichen, wo der Ort «Νέα Ιωνία» heisst und
+    // neun braucht. Diese Zeile hat also neun Zeichen zu viel gemessen, und am 09.10.2026 wurde
+    // sie dadurch rot, obwohl die ausgelieferte Beschreibung die Zusage haelt.
+    //
+    // Die Korrektur macht den Waechter in BEIDE Richtungen genauer, und das ist nachgezaehlt:
+    // ueber die 253 Zeilen ist das Speicher-Etikett bei 34 KUERZER als der Schluesselrest (dort
+    // mass die alte Fassung zu LOCKER — «piraeus» gegen «Πειραιάς»), bei 52 laenger und bei 167
+    // gleich. Mit dem Speicher-Etikett liegen null von 253 hinter der Schranke, auf beiden
+    // Ansichten, und der engste Fall ist `gr/agioi-anargyroi` mit «ΑΣ10» zu Ende bei Zeichen 68
+    // von 72 — vier Zeichen Marge, also eine Zusage und kein Zufall.
+    //
+    // Dasselbe Muster wie im franzoesischen Artikelfall: ein am Slug zurueckgerechnetes Etikett
+    // misst nie, was die Seite ausliefert.
     const MIN_TAIL = 72;
     const TRAGEND: Record<string, string[]> = { air: ["ΑΣ2,5", "ΑΣ10"], pollen: ["ελιά", "κυπαρίσσι"] };
     const spaet: string[] = [];
     for (const v of ["air", "pollen"] as const) {
       for (const k of KLEIDIA) {
-        const d = elViewDesc(v, k.slice(3), "el", topos(k))!;
+        const d = elViewDesc(v, onomaApoSpeicher(k), "el", topos(k))!;
         for (const w of TRAGEND[v]!) {
           const i = d.indexOf(w);
           if (i < 0 || i + w.length > MIN_TAIL) spaet.push(`${v}/${k}: «${w}» bei ${i} — ${d.slice(0, 80)}`);

@@ -9,6 +9,7 @@ import { SITE_URL } from "@/lib/site";
 import { frCityCopy, frViewTitle } from "@/lib/seo/fr-city-copy";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { nlViewTitle } from "@/lib/seo/nl-city-copy";
+import { fiViewTitle } from "@/lib/seo/fi-city-copy";
 import { pathHreflang, isSeoLang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { ogCityImage } from "@/lib/seo/og-url";
@@ -55,6 +56,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // surf à {city} ». Voir lib/seo/fr-city-copy (frViewTitle).
   const title = frViewTitle("surf", cityTitle, lang, city)
     ?? nlViewTitle("surf", cityTitle, lang, city)
+    ?? fiViewTitle("surf", cityTitle, lang, city)
     ?? ps(lang, "surf.metaTitle", { city: cityTitle });
   // Esta vista no pasaba por ningún compositor de lead: su descripción era la plantilla cruda,
   // la misma frase en las 1.344 páginas de surf del sitio. Donde el municipio español tiene

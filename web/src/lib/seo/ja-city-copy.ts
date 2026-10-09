@@ -168,6 +168,16 @@ import {
  * ausdrücklich nur die japanischen Orte. Der Befund ist protokolliert, nicht stillschweigend
  * mitgenommen.
  */
+/** Das Etikett der Route, auf EINE Klammer gebracht. Siehe die Begruendung in `jaCityTitle`:
+ *  zwei Klammerpaare hintereinander sind ein Satzzeichenfehler, und die Traegerklammer (die
+ *  Gemeinde) sagt mehr als die Praefektur, also gewinnt die erste. Gemeinsam genutzt von Titel
+ *  und H1 — die Regel zweimal zu schreiben hiesse, sie einmal zu vergessen. */
+function jaEtikett(label: string): string {
+  return (label.match(/（/gu) ?? []).length > 1
+    ? label.replace(/（[^）]*）\s*$/u, "")
+    : label;
+}
+
 export function jaCityTitle(label: string, lang: string, place: JaStadtRef): string | undefined {
   if (!istSeiteJaJp(lang, place.countryCode)) return undefined;
   const f = jaStadtFakten(place);
@@ -189,9 +199,7 @@ export function jaCityTitle(label: string, lang: string, place: JaStadtRef): str
   // Gegatet auf die japanische Schicht und nicht in `cityLabelWithRegion` gesetzt, obwohl die
   // Regel allgemein gilt: `place-major-exonyms` fuehrt 113 geklammerte Werte in anderen
   // Sprachen, und was dort richtig ist, entscheidet nicht diese Kampagne.
-  const etikett = (label.match(/（/gu) ?? []).length > 1
-    ? label.replace(/（[^）]*）\s*$/u, "")
-    : label;
+  const etikett = jaEtikett(label);
   const hatKlammer = etikett.includes("（") || etikett.includes("(");
   const ohne = `${etikett}の天気——今日・明日・2週間予報`;
   if (hatKlammer || !praefekturLohnt(etikett, f.pref)) {
@@ -218,6 +226,53 @@ export function jaCityTitle(label: string, lang: string, place: JaStadtRef): str
     ohne,
   ];
   return formen.find((t) => titleWidth(t) <= TITLE_BODY_BUDGET) ?? ohne;
+}
+
+/**
+ * Die H1 der Ortsseite eines japanischen Orts — oder `undefined`.
+ *
+ * ── IN DER KLAMMER STAND DAS LAND (09.10.2026) ────────────────────────────────────────────────
+ *
+ * `seo/locales/ja.ts` setzt 「{c}（{co}）の天気」, und `{co}` ist die LOKALISIERTE LANDESBEZEICHNUNG.
+ * Auf einer japanischen Seite eines japanischen Orts heisst das 「清水町（日本）の天気」 — und davon
+ * gibt es zwei: 清水町 in 北海道 und 清水町 in 静岡県. Die Klammer, die sie unterscheiden koennte,
+ * sagt stattdessen etwas, das der Leser schon weiss. Dasselbe Wort steht ausserdem direkt daneben
+ * in der Brotkrume.
+ *
+ * Die Praefektur ist die SORTIEREBENE der japanischen Suche: 「愛媛 松山 天気」, 「香川 高松 天気」,
+ * 「沖縄 那覇 天気」 stehen je auf Platz 1 der verwandten Anfragen, und die Praefektur steht VOR
+ * dem Stadtnamen (Messung im Kopf dieser Datei). `jaCityTitle` traegt sie seit v1.40.15; die H1
+ * trug weiter das Land.
+ *
+ * ── WARUM DAS HIER STEHT UND NICHT IN `seo/locales/ja.ts` ─────────────────────────────────────
+ *
+ * Die Vorlage dort bedient ALLE japanischen Seiten, auch /ja/weather/italy/rome. Fuer Rom ist
+ * 「ローマ（イタリア）の天気」 richtig und nuetzlich — eine Vorlage kann keine Praefektur kennen,
+ * die es nur in Japan gibt. Die Zeile 「{c}（{co}）の天気」 ist also nicht falsch, sondern
+ * unspezifisch, und der Ort fuer die Entscheidung ist diese gegatete Schicht: dasselbe Tor,
+ * dieselbe Praefekturquelle und dieselbe Klammerregel wie beim Titel.
+ *
+ * ── DIE ZWEITE KLAMMER DARF NICHT NEU ENTSTEHEN ───────────────────────────────────────────────
+ *
+ * `jaCityTitle` raeumt eine zweite Klammer bewusst ab, weil zwei Klammerpaare ein
+ * Satzzeichenfehler sind. Die H1 laeuft durch dieselbe Funktion (`jaEtikett`) und haengt an einen
+ * schon geklammerten Namen keine weitere an: 「甘木（朝倉市）の天気」, nicht
+ * 「甘木（朝倉市）（福岡県）」. Traegt der Name die Praefektur schon selbst (北茨城, 東大阪) oder
+ * heisst er wie sie (東京), faellt die Klammer ganz — `praefekturLohnt` entscheidet das, und zwar
+ * fuer Titel und H1 identisch.
+ *
+ * GEKUERZT WIRD HIER NICHTS. Eine H1 hat kein Laengenbudget — sie steht im Dokument, nicht in
+ * der Ergebnisliste —, also gibt es auch keine Leiter wie beim Titel.
+ */
+export function jaCityH1(label: string, lang: string, place: JaStadtRef): string | undefined {
+  if (!istSeiteJaJp(lang, place.countryCode)) return undefined;
+  const f = jaStadtFakten(place);
+  if (!f) return undefined;
+  const etikett = jaEtikett(label);
+  const hatKlammer = etikett.includes("（") || etikett.includes("(");
+  return hatKlammer || !praefekturLohnt(etikett, f.pref)
+    ? `${etikett}の天気`
+    : `${etikett}（${f.pref}）の天気`;
 }
 
 /** Die Ansichten, für die ein japanischer Absatz geschrieben ist.
