@@ -641,6 +641,8 @@ describe("da-city-copy: titlerne", () => {
     expect(T.longrange).toContain("Langtidsvarsel"); // DMI's ord; 46 af 50 stedbundne lister
     expect(T.climate).not.toContain("klimatabel"); // tom i alle fire målte byer
     expect(T.surf).toContain("vandtemperatur");    // 8,98; nævner havnen/fjorden ved navn
+    expect(T.nowcast).toContain("Vejrradar");      // 46 af 50 stedbundne mod regnradars 43
+    expect(T.nowcast).not.toContain("Regnradar");  // Trends 0,72, og tom for Esbjerg
   });
 
   it("griber ikke uden for porten", () => {

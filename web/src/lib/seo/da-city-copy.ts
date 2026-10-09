@@ -719,9 +719,19 @@ const VISNING_TITLER: Readonly<Record<DaViewTitelVisning, string>> = {
   // og lover ikke mere, end siden holder.
   air: "Luftkvalitet {by} – i dag og de næste døgn",
   airhistory: "Luftkvalitet {by} – historik og tendens",
-  // Ledeordet er omstridt: `regnradar` bærer i Jylland ("regnradar århus"), men i hovedstaden
-  // skriver folk "radar regn kbh". `nedbør` (7,72) bærer overalt og står derfor i halen.
-  nowcast: "Regnradar {by} – nedbør time for time",
+  // LEDEORDET HER ER EFTERMÅLT, fordi det var det eneste, hvor den første måling og den anden
+  // pegede hver sin vej. Fire ord, alle 50 steder, andel af lister hvor forslaget nævner stedet:
+  //
+  //     vejrradar  46/50   (Trends 4,62)        nedbør  45/50   (7,72)
+  //     regnradar  43/50   (Trends 0,72)        radar   43/50
+  //
+  // Og de FAKTISKE forslag afgør det: `regnradar <by>` er tynd og ujævn — for Odense giver den
+  // den tyske stavemåde "regenradar", for Esbjerg ingenting, for København omskrivningen
+  // "radar regn kbh". Det, der bærer overalt, er det BARE ord radar hæftet på byen, som regel
+  // med "vejr" eller et mærke foran: "radar århus", "dmi radar esbjerg", "vejr radar herning",
+  // "vejr <by> radar" (9 af 51 i grundmålingen). "Vejrradar" bærer begge dele af den form.
+  // `byger` og `nedbør` står i halen, fordi det er dem, siden faktisk viser.
+  nowcast: "Vejrradar {by} – regn og byger time for time",
   // POLLENTAL, ikke pollenvarsel (23,09 mod 0,00). Konkurrenterne titler "Dagens pollental for
   // København". Arterne i halen, fordi de er det, et pollental består af.
   pollen: "Pollental {by} – i dag, birk og græs",
