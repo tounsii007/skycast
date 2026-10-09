@@ -137,7 +137,12 @@ describe("fr-city-copy: die Faktentabelle", () => {
     // muessen: was die Datei als Schluessel schreibt, muss die Laufzeit auch als Schluessel
     // kennen.
     const quelle = readFileSync(join(__dirname, "fr-city-facts.ts"), "utf8");
-    const imText = quelle.match(/"(?:fr|re|mq|gp|gf|yt)\/[a-z0-9-]+":/g)?.length ?? 0;
+    // DIE LAENDERLISTE WIRD ABGELEITET, NICHT ABGESCHRIEBEN. Sie stand hier als Literal
+    // `(?:fr|re|mq|gp|gf|yt)`, und als am 09.10.2026 NC und PF zu FR_CC kamen, zaehlte der Test
+    // die fuenf neuen Zeilen nicht mit und wurde rot — fuer die falsche Ursache. Ein Waechter,
+    // dessen Grundgesamtheit man von Hand nachfuehren muss, misst irgendwann die falsche Menge.
+    const codes = [...FR_CC].map((c) => c.toLowerCase()).join("|");
+    const imText = quelle.match(new RegExp(`"(?:${codes})/[a-z0-9-]+":`, "g"))?.length ?? 0;
     expect(imText, "Quelltext und Laufzeit zaehlen verschieden viele Schluessel")
       .toBe(Object.keys(FR_VILLES).length);
   });
@@ -1307,5 +1312,72 @@ describe("fr-city-copy: « ville humide » und « beaucoup de soleil »", () => 
       }
     }
     expect(fautes).toEqual([]);
+  });
+});
+
+describe("fr-city-facts: die Kollektivitaeten des Pazifiks", () => {
+  /** Die fuenf Slugs, die die SITEMAP am 09.10.2026 unter new-caledonia/ und
+   *  french-polynesia/ fuehrte. Alle fuenf in Produktion gesondet: 200, kein noindex,
+   *  535 bis 560 KB. Wie bei den DROM steht die Liste HIER und nicht in der Quelle. */
+  const SITEMAP_COM: ReadonlyArray<[string, string]> = [
+    ["nc", "noumea"], ["nc", "mont-dore"],
+    ["pf", "papeete"], ["pf", "faaa"], ["pf", "punaauia"],
+  ];
+  const ortC = (cc: string, slug: string) => ({ name: slug, slug, countryCode: cc.toUpperCase() });
+
+  it("fuehrt jeden der fuenf", () => {
+    const fehlt = SITEMAP_COM.filter(([cc, s]) => !FR_VILLES[`${cc}/${s}`]).map(([cc, s]) => `${cc}/${s}`);
+    expect(fehlt).toEqual([]);
+    for (const cc of ["NC", "PF"]) expect(FR_CC.has(cc), cc).toBe(true);
+  });
+
+  it("spricht dort NICHT von einem Departement", () => {
+    // Das ist der ganze Grund fuer das Feld `collectivite`. Die Nouvelle-Caledonie und die
+    // Polynesie francaise haben keines, und der Satz, den die FAQ ueberall sonst schreibt —
+    // « c'est à cette échelle départementale que sont publiées les vigilances » — waere dort
+    // schlicht falsch: die Vigilances kommen von Météo-France Nouvelle-Calédonie und
+    // Météo-France Polynésie française, auf der Ebene des TERRITORIUMS.
+    const fautes: string[] = [];
+    for (const [cc, slug] of SITEMAP_COM) {
+      const f = FR_VILLES[`${cc}/${slug}`];
+      expect(f.collectivite, `${cc}/${slug} ohne collectivite`).toBeTruthy();
+      for (const { q, a } of frCityFaq("fr", ortC(cc, slug))) {
+        if (/départemental|du département|le département/i.test(a)) fautes.push(`${cc}/${slug} — ${q}`);
+        // Und die Territoriumsnummer darf nie neben der Provinz stehen: 988 bezeichnet die
+        // Nouvelle-Caledonie, nicht die Province Sud.
+        if (new RegExp(`${f.dep}\\s*\\(${f.num}\\)`).test(a)) fautes.push(`${cc}/${slug}: ${f.dep} (${f.num})`);
+      }
+    }
+    expect(fautes).toEqual([]);
+  });
+
+  it("nennt dafuer die Kollektivitaet und ihren Wetterdienst", () => {
+    for (const [cc, slug] of SITEMAP_COM) {
+      const f = FR_VILLES[`${cc}/${slug}`];
+      const a = frCityFaq("fr", ortC(cc, slug))[0].a;
+      expect(a, `${cc}/${slug}`).toContain(f.collectivite!);
+      expect(a, `${cc}/${slug}`).toContain("Météo-France");
+    }
+  });
+
+  it("laesst den Departementssatz ueberall sonst stehen", () => {
+    // Die Gegenprobe: ohne sie misst der Test nur sich selbst.
+    const lyon = frCityFaq("fr", { name: "Lyon", slug: "lyon", countryCode: "FR" })[0].a;
+    expect(lyon).toContain("départementale");
+    const saintDenis = frCityFaq("fr", { name: "Saint-Denis", slug: "saint-denis", countryCode: "RE" })[0].a;
+    expect(saintDenis).toContain("départementale");
+  });
+
+  it("traegt den vom SERP gemessenen Code postal", () => {
+    // Gemessen am 09.10.2026: « Meteo Nouméa (98800) - Province Sud », « Meteo Papeete (98714)
+    // - Iles du Vent ». Zwei Gemeinden tragen zwei amtliche Codes, und die SERP hat getrennt.
+    expect(FR_VILLES["nc/noumea"].cp).toBe("98800");
+    expect(FR_VILLES["pf/papeete"].cp).toBe("98714");
+    expect(FR_VILLES["nc/mont-dore"].cp).toBe("98809");
+    expect(FR_VILLES["pf/punaauia"].cp).toBe("98718");
+    // …und NICHT 98717: dieser Code, den zwei Konkurrenztitel fuer Punaauia schreiben, steht in
+    // der amtlichen Basis von La Poste ueberhaupt nicht. Die SERP gibt die Konvention, nicht
+    // die Zahlen.
+    expect(FR_VILLES["pf/punaauia"].cp).not.toBe("98717");
   });
 });

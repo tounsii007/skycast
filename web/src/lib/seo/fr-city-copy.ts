@@ -632,7 +632,9 @@ export function frCityFaq(
   const faq: Array<{ q: string; a: string }> = [
     {
       q: `Quel type de climat y a-t-il à ${nom} ?`,
-      a: `Un ${climat}, au sens de la typologie de Météo-France. C'est le régime où ${mecanique}. ${nom} se trouve ${dIn} (${f.num}), ${f.cadre}, et c'est à cette échelle départementale que sont publiées les vigilances et que se calculent les normales de saison auxquelles comparer une journée.`,
+      a: f.collectivite
+        ? `Un ${climat}, au sens de la typologie de Météo-France. C'est le régime où ${mecanique}. ${nom} se trouve ${dIn}, en ${f.collectivite}, ${f.cadre}, et il n'y a ici pas de département : les vigilances y sont publiées par Météo-France ${f.collectivite} à l'échelle du territoire, et c'est à cette échelle-là qu'il faut lire une alerte.`
+        : `Un ${climat}, au sens de la typologie de Météo-France. C'est le régime où ${mecanique}. ${nom} se trouve ${dIn} (${f.num}), ${f.cadre}, et c'est à cette échelle départementale que sont publiées les vigilances et que se calculent les normales de saison auxquelles comparer une journée.`,
     },
   ];
   if (f.vent) {

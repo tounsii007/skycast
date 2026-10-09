@@ -38,7 +38,11 @@ import { curatedSlug } from "@/lib/seo/curated";
  *  français, et « météo 974 » prouve que la demande y est. Les collectivités du Pacifique
  *  (PF, NC, WF) sont hors table : leur fuseau, leur saison et leur vocabulaire météo ne sont
  *  pas ceux des lignes ci-dessous, et une entrée fausse vaut moins que pas d'entrée. */
-export const FR_CC: ReadonlySet<string> = new Set(["FR", "RE", "MQ", "GP", "GF", "YT"]);
+// NC et PF sont des COLLECTIVITÉS et non des départements — elles entrent ici parce que leurs
+// pages sont françaises, françaises de langue et indexables (sondé le 09.10.2026 : 200, sans
+// noindex), et parce que la SERP y écrit la même convention de titre qu'en métropole. Ce qui
+// change est l'échelon administratif, et c'est le champ `collectivite` qui le porte.
+export const FR_CC: ReadonlySet<string> = new Set(["FR", "RE", "MQ", "GP", "GF", "YT", "NC", "PF"]);
 
 /** La typologie des climats de France métropolitaine telle que Météo-France la nomme, plus la
  *  ligne tropicale des DROM. Un type, pas une température : il est vrai à chaque passage. */
@@ -121,6 +125,19 @@ export interface FrVilleFaits {
   /** Le vent régional nommé, au singulier et avec son article : « le mistral », « la
    *  tramontane ». Absent là où il n'y en a pas. */
   vent?: string;
+  /** La COLLECTIVITÉ, pour les lignes qui n'ont pas de département du tout : la
+   *  Nouvelle-Calédonie et la Polynésie française.
+   *
+   *  Ce n'est pas une nuance de vocabulaire. La phrase que la FAQ écrit partout ailleurs —
+   *  « c'est à cette échelle départementale que sont publiées les vigilances » — y est
+   *  FAUSSE : il n'y a pas de département, et les vigilances sont publiées par Météo-France
+   *  Nouvelle-Calédonie et Météo-France Polynésie française à l'échelle du territoire. Le champ
+   *  existe pour que la phrase change, pas pour décorer.
+   *
+   *  `dep` y porte alors la PROVINCE (Province Sud) ou la SUBDIVISION (Îles du Vent), qui est ce
+   *  que la SERP écrit derrière le code postal, et `num` le numéro du TERRITOIRE (988, 987) —
+   *  jamais accolé à la province, puisqu'il ne la désigne pas. */
+  collectivite?: string;
 }
 
 /**
@@ -537,6 +554,50 @@ export const FR_VILLES: Readonly<Record<string, FrVilleFaits>> = {
     cadre: "sur une presqu'île de la côte, entre l'estuaire du Mahury et celui de la Cayenne", vent: "les alizés", eau: "mer" },
   "yt/mamoudzou": { dep: "Mayotte", num: "976", cp: "97600", reg: "Mayotte", climat: "tropical",
     cadre: "face à Petite-Terre, au bord d'un lagon que ferme une longue barrière de corail", vent: "les alizés", eau: "mer" },
+
+  // ── Charge 4 (09.10.2026) : LES DEUX COLLECTIVITÉS DU PACIFIQUE ────────────────────────
+  //
+  // Cinq pages, toutes dans la sitemap et toutes indexables — sondées en production le même
+  // jour : 200, sans noindex, 535 à 560 Ko. Elles étaient hors de `FR_CC` et n'avaient donc en
+  // français que la phrase de géométrie solaire.
+  //
+  // LA CONVENTION DE LA SERP EST LA MÊME, L'ÉCHELON NON. Mesuré le 09.10.2026 sur
+  // « météo nouméa » (gl=nc) et « météo papeete tahiti » (gl=pf), les titres écrivent
+  // exactement ce qu'ils écrivent en métropole, code postal compris — mais ce qui suit le code
+  // n'est pas un département :
+  //     « Meteo Nouméa (98800) - Province Sud »
+  //     « Meteo Papeete (98714) - Iles du Vent (Iles de la Société) »
+  //     « Météo aujourd'hui à Nouméa (98800), France »
+  // D'où `dep` = la PROVINCE ou la SUBDIVISION, `reg` = le territoire, et le champ
+  // `collectivite` qui dit à la FAQ de ne pas parler de département (voir frCityFaq).
+  //
+  // Les recherches associées ajoutent un jeton propre : « Météo NC prévision 15 jours »,
+  // « Météo nc Carte », « Météo NC en direct » — le territoire s'abrège, exactement comme La
+  // Réunion se cherche en « 974 ».
+  //
+  // LES CODES POSTAUX VIENNENT DE LA BASE DE LA POSTE, qui couvre bien les 987 et 988 (257
+  // lignes). Deux communes y portent deux codes principaux, et c'est la SERP qui a tranché,
+  // comme pour Aix-en-Provence et Pontoise :
+  //     Punaauia   98703 / 98718 → 98718, le seul des deux que la SERP écrive.
+  //     Le Mont-Dore 98809 / 98810 → 98809, écrit par La Chaîne Météo.
+  // Et un avertissement qui vaut pour la suite : sur « météo punaauia », deux titres annoncent
+  // « (98717) » — un code qui N'EXISTE PAS dans la base officielle. La SERP donne la
+  // convention, elle ne donne pas les chiffres.
+  "nc/noumea": { dep: "Province Sud", num: "988", cp: "98800", reg: "Nouvelle-Calédonie", climat: "tropical",
+    collectivite: "Nouvelle-Calédonie",
+    cadre: "sur la presqu'île du sud-ouest de la Grande Terre, à l'abri de la chaîne centrale", vent: "les alizés", eau: "mer" },
+  "nc/mont-dore": { dep: "Province Sud", num: "988", cp: "98809", reg: "Nouvelle-Calédonie", climat: "tropical",
+    collectivite: "Nouvelle-Calédonie",
+    cadre: "à l'est de Nouméa, entre le littoral et les contreforts du pic du Mont-Dore", vent: "les alizés", eau: "mer" },
+  "pf/papeete": { dep: "Îles du Vent", num: "987", cp: "98714", reg: "Polynésie française", climat: "tropical",
+    collectivite: "Polynésie française",
+    cadre: "sur la côte nord de Tahiti, entre le lagon et les premières pentes", vent: "les alizés", eau: "mer" },
+  "pf/faaa": { dep: "Îles du Vent", num: "987", cp: "98704", reg: "Polynésie française", climat: "tropical",
+    collectivite: "Polynésie française",
+    cadre: "à l'ouest de Papeete, sur la frange côtière que longe la piste de l'aéroport", vent: "les alizés", eau: "mer" },
+  "pf/punaauia": { dep: "Îles du Vent", num: "987", cp: "98718", reg: "Polynésie française", climat: "tropical",
+    collectivite: "Polynésie française",
+    cadre: "sur la côte ouest de Tahiti, le long d'un lagon que ferme la barrière de corail", vent: "les alizés", eau: "mer" },
 
   // ── Charge 3 (08.10.2026) : LE RESTE DES DROM, et c'était le plus gros trou de la table ──
   //
@@ -1940,6 +2001,9 @@ export function estPageFrFr(lang: string, countryCode?: string): boolean {
 // Une ligne absente n'invente rien : depIn() renvoie alors undefined, et les gabarits qui s'en
 // servent sortent du tirage. La règle corrige, elle ne devine pas.
 const DEP_IN: Readonly<Record<string, string>> = {
+  // Les deux collectivités du Pacifique : une province et une subdivision, pas un département.
+  "Province Sud": "dans la Province Sud",
+  "Îles du Vent": "aux Îles du Vent",
   "Lozère": "en Lozère",
   "Creuse": "en Creuse",
   "Haute-Saône": "en Haute-Saône",
@@ -2007,6 +2071,8 @@ export const DEP_IN_KEYS: readonly string[] = Object.keys(DEP_IN);
 // ce qui manque n'est pas une élision mais un article contracté. Les dix-huit régions que cette
 // table sert portent donc leur « de » / « du » / « des » tout faits.
 const REG_DE: Readonly<Record<string, string>> = {
+  "Nouvelle-Calédonie": "de Nouvelle-Calédonie",
+  "Polynésie française": "de Polynésie française",
   "Île-de-France": "d'Île-de-France",
   "Provence-Alpes-Côte d'Azur": "de Provence-Alpes-Côte d'Azur",
   "Auvergne-Rhône-Alpes": "d'Auvergne-Rhône-Alpes",
