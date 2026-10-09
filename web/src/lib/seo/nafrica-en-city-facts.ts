@@ -468,6 +468,12 @@ export const NAFRICA_EN_CITIES: Readonly<Record<string, NaCityFacts>> = {
     setting: "on the west bank south of Minya", wind: "the khamsin" },
   "eg/matay": { adm: "Minya", climate: "nile-valley",
     setting: "on the west bank some forty kilometres north of Minya", wind: "the khamsin" },
+  // AMARNA IS ON THE OTHER BANK, and that is exactly the sentence wave 1 of the portrait
+  // campaign got wrong about neighbouring Mallawi. Deir Mawas stands on the WEST bank; the
+  // Amarna plain and its cliffs are across the river to the east, which is why the crossing is
+  // made from here. Stated as a crossing rather than a location for that reason.
+  "eg/dayr-mawas": { adm: "Minya", climate: "nile-valley",
+    setting: "on the west bank at the crossing to the Amarna plain", wind: "the khamsin" },
   "eg/al-ghanayim": { adm: "Asyut", climate: "nile-valley",
     setting: "on the east bank south of Asyut", wind: "the khamsin" },
   "eg/al-badari": { adm: "Asyut", climate: "nile-valley",
