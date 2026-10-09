@@ -38,6 +38,7 @@ import { alpineCityCopy } from "@/lib/seo/alpine-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { maghrebCityCopy } from "@/lib/seo/maghreb-city-copy";
 import { nlCityCopy, nlViewTitle } from "@/lib/seo/nl-city-copy";
+import { fiCityCopy, fiViewTitle } from "@/lib/seo/fi-city-copy";
 import { jaCityCopy } from "@/lib/seo/ja-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { brCityCopy } from "@/lib/seo/br-city-copy";
@@ -198,6 +199,11 @@ export async function bestTimeMetadata(segments: string[], lang: string): Promis
   const title = auViewTitle("besttime", p.name, lang, { name: p.name, countryCode: p.countryCode, slug: p.slug })
     ?? capitalViewTitle("besttime", p.name, lang, { name: p.name, countryCode: p.countryCode, slug: p.slug })
     ?? nlViewTitle("besttime", p.name, lang, { name: p.name, countryCode: p.countryCode, slug: p.slug })
+    // Und auf Finnisch, aus demselben Grund wie im Niederlaendischen: „ilmasto <kaupunki>" ist
+    // in Finnland ueberwiegend POLITIK — von 30 gemessenen Listen trugen die Fortsetzungen
+    // „ilmasto-ohjelma" und „ilmasto ja ympaeristoepolitiikka". Was traegt, ist der MONAT
+    // (`kuukauden sää`, 26 von 30). Siehe lib/seo/fi-city-copy.
+    ?? fiViewTitle("besttime", p.name, lang, { name: p.name, countryCode: p.countryCode, slug: p.slug })
     ?? t("metaTitle", { name: p.name });
   // Lead with the same evergreen, per-place paragraph the body opens with (localizeName ran
   // above, so p.name is already the localized name the body uses).
@@ -370,6 +376,11 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
   // van deze pagina (lib/seo/nl-city-copy). Overal elders undefined, en de aanroeper laat
   // haar dan weg — in het slechtste geval ontbreekt er dus een alinea.
   const nlContext = nlCityCopy("besttime", lang, { name: p.name, countryCode: p.countryCode, slug: p.slug });
+  // Finnischer Absatz, nur fuer finnische Orte auf der finnischen Fassung dieser Seite
+  // (lib/seo/fi-city-copy). Die gemeinsame finnische Reihe sagt „16 päivän ennuste" — ein
+  // Horizontwort, das in NULL von 199 gemessenen Autovervollstaendigungslisten vorkommt;
+  // gesucht werden 10 vrk und 15 vrk. undefined ueberall sonst, und ViewProse verwirft das.
+  const fiContext = fiCityCopy("besttime", lang, { name: p.name, countryCode: p.countryCode, slug: p.slug });
   // El párrafo español para municipios españoles — misma puerta, lengua `es` y país ES.
   const esContext = esCityCopy("besttime", lang, { name: p.name, countryCode: p.countryCode, slug: p.slug });
   // Japanischer Absatz, nur fuer japanische Orte auf der japanischen Fassung
@@ -506,7 +517,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
         {/* The place's own evergreen paragraph (sun geometry, latitude, day length). It needs no
             climate brief at all and was being thrown away with it — the degraded page is where a
             paragraph of real, place-specific text is worth MOST, not least. */}
-        <ViewProse paragraphs={[sunContext, deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, itContext, esContext, jaContext, elContext]} />
+        <ViewProse paragraphs={[sunContext, deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, fiContext, itContext, esContext, jaContext, elContext]} />
         <div className="flex flex-wrap gap-2">
           {climateHref && secondaryIndexable && (
             <Link href={climateHref} className="chip">{t("unavailableLink")}</Link>
@@ -908,7 +919,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
         <HolidayCompareStrip pool={holidayPool} initial={holidayInitial} lang={lang} />
       )}
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[sunContext, deContext, alpineContext, usContext, gbContext, frContext, ptContext, capContext, auContext, nlContext, itContext, esContext, jaContext, elContext]} />
+      <ViewProse paragraphs={[sunContext, deContext, alpineContext, usContext, gbContext, frContext, ptContext, capContext, auContext, nlContext, fiContext, itContext, esContext, jaContext, elContext]} />
       <FaqList faqs={faqs} lang={lang} />
       {/* Single pre-footer ad (the mid-page unit above already covers this page); keeps ad
           density — and CLS/CWV headroom — sensible on an otherwise strong SEO page. */}

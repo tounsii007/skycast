@@ -247,6 +247,11 @@ describe("the forecast horizon is one number, everywhere", () => {
   // geholten Tagen ab, mit der Messung als Begruendung im jeweiligen Commit. Am 09.10.2026 kam
   // die fuenfte dazu: lusofonia-city-copy («14 dias» fuer AO, MZ, CV, GW, ST und TL, gemessen
   // an den SERP von Angola und Mosambik — derselbe Horizont wie pt, aber ein eigenes Tor).
+  // Am 09.10.2026 kam die sechste dazu: fi-city-copy («10 vrk»). Gemessen ueber alle 200
+  // finnischen Orte traegt `10 vrk` 109 der 199 Autovervollstaendigungslisten und `15 vrk` 97,
+  // waehrend «16» in NULL vorkommt; Foreca titelt «Sää Tampere 10 vrk». Sie UNTERschreitet die
+  // geholten sechzehn Tage, verspricht also weniger, als die Seite liefert — dieselbe Richtung
+  // wie fr und pt, und damit kein Fall, in dem ein Titel mehr zusagt als der Abruf hergibt.
   // Sie stehen
   // ABSICHTLICH nicht in SCHICHT_TITEL: sie hier aufzunehmen hiesse, die Ratsche gegen ihren
   // eigenen Zweck zu lockern, und sie stillschweigend zu dulden hiesse, diesen Waechter luegen

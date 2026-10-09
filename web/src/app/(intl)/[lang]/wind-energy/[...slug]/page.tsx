@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
 import { cityDataRobotsLang } from "@/lib/seo/robots";
+import { fiViewTitle } from "@/lib/seo/fi-city-copy";
 import { getWindEnergyCached } from "@/lib/seo/wind-energy-cached";
 import { hasWindEnergyData } from "@/lib/seo/data-quality";
 import { SITE_URL } from "@/lib/site";
@@ -44,7 +45,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // The heading carries the region for same-name places (place-disambiguation.ts); the <title>
   // has to match it, or the SERP row stays as ambiguous as the page used to be.
   const cityTitle = cityLabelWithRegion(cityLoc, city, lang);
-  const title = ps(lang, "windenergy.metaTitle", { city: cityTitle });
+  // HIER GAB ES NOCH KEINE KETTE — diese Ansicht trug in jeder der 34 Sprachen die
+  // gemeinsame Vorlage, und die lautet auf Finnisch in der Produktion (09.10.2026)
+  // „Tampere: tuulienergia – napakorkeuden tuuli". „napakorkeus" ist die Nabenhoehe einer
+  // Windkraftanlage: Fachsprache, die kein Suchender tippt. Der finnische Befund daneben ist
+  // der schaerfste der ganzen Messung:
+  // `tuulennopeus` in EINEM Wort traegt 3 von 30 Listen, `tuulen nopeus` in zwei
+  // Woertern 25 von 30. Derselbe Begriff, zehnmal so gross, und der Unterschied ist ein
+  // Leerzeichen. Siehe lib/seo/fi-city-copy.
+  const title = fiViewTitle("wind", cityTitle, lang, city)
+    ?? ps(lang, "windenergy.metaTitle", { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.
   const description = cityVerticalDescription("wind", lang, city, ps(lang, "windenergy.metaDesc", { city: cityLoc, country: countryLoc }));
