@@ -1610,8 +1610,10 @@ describe("el-city-copy: erreicht die Tabelle echte Orte?", () => {
       "athens", "thessaloniki", "patras", "piraeus", "larissa", "volos", "ioannina",
       "kavala", "chalkida", "serres", "katerini", "kalamata", "trikala", "lamia", "komotini",
       "alexandroupoli", "xanthi", "agrinio", "drama", "veria", "kozani", "karditsa",
-      // compare-pairs, die Inseln (im Quelltext als DE_HOLIDAY/ISLANDS benannt)
-      "rodos", "kos", "corfu", "mykonos", "naxos", "paros", "fira", "chania", "irakleio", "zakynthos",
+      // compare-pairs, die Inseln (im Quelltext als DE_HOLIDAY/ISLANDS benannt). Kreta steht dort
+      // seit 09.10.2026 als `irakleion`: `irakleio` war der Athener Vorort, siehe die
+      // Homonym-Tabelle weiter oben und holiday-slug-identity.guard.test.ts.
+      "rodos", "kos", "corfu", "mykonos", "naxos", "paros", "fira", "chania", "irakleion", "zakynthos",
     ];
     const ohne = VERIFIZIERT.filter((s) => !elPoliFakela({ name: s, slug: s, countryCode: "GR" }));
     expect(ohne, `verifizierter Slug ohne Fiche: ${JSON.stringify(ohne)}`).toEqual([]);
