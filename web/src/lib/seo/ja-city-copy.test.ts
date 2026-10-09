@@ -720,6 +720,64 @@ describe("jaCityCopy — kein naher Zwilling", () => {
     }
   });
 
+  it("kein Kana-Ortsname beginnt direkt hinter einem Kana", () => {
+    // DIE にかほ-KLASSE, und sie war grösser als der eine Fall, der sie 2026 benannt hat.
+    // Japanisch schreibt ohne Wortgrenzen; faellt ein Name, der mit Kana beginnt, unmittelbar
+    // hinter ein Kana der Vorlage, hat das Auge keinen Anhalt, wo der Name anfaengt. Der
+    // gefundene Fall war 「をもとににかほの」 — SIEBEN Kana in Folge — und fuehrte dazu, dass die
+    // Vorlage 「をもとに、」 bekam.
+    //
+    // Gemessen am 09.10.2026 ueber alle 955 Orte x 18 Ansichten: 34 gerenderte Naehte dieser
+    // Art, 13 davon mit MEHR als sieben Kana, die schlimmste 「モデルからかすみがうら」 mit elf.
+    // Elf der dreizehn lagen in `nowcast` — indexierbar, und 雨雲レーダー ist das staerkste
+    // gemessene japanische Suchwort. Zwei Vorlagen haben darum ihr 、 bekommen.
+    //
+    // Gefunden nicht von einem Tor, sondern aus einem HINWEIS einer Parallelsitzung: dort war
+    // 「how a {state} afternoon」 aufgefallen (ein unbestimmter Artikel kann nie fuer alle Werte
+    // stimmen), und die Frage „gibt es das bei dir auch" fuehrte auf diese Messung.
+    //
+    // DAS MASS IST DIE NAHT, nicht der Absatz. Eine erste Fassung mass die laengste Kana-Kette
+    // im ganzen Text und fand 33 — in gewoehnlicher Prosa, ohne jeden Bezug zum Namen.
+    const istKana = (c: string) => c >= "぀" && c <= "ヿ";
+    // `confidence` behaelt seine Naht mit Grund: dort sitzt sie bei Zeichen 8 des ERSTEN Satzes,
+    // ein 、 wuerde den Meta-Vorlauf auf acht Zeichen kuerzen (、 ist in CLAUSE, nicht in WEAK),
+    // und die Ansicht ist noindex. Die Begruendung steht an der Vorlage selbst.
+    const MIT_GRUND = new Set(["confidence"]);
+    const naht: string[] = [];
+    for (const a of alleAbsaetze()) {
+      if (MIT_GRUND.has(a.view)) continue;
+      const name = anzeigeName(a.slug);
+      if (!istKana(name[0]!)) continue;
+      const i = a.text.indexOf(name);
+      if (i <= 0) continue;
+      // EINE EINZELNE Kana vor dem Namen ist kein Defekt, sondern der Normalfall: `{prefIn}`
+      // endet auf の, und 「茨城県のかすみがうら市」 ist tadellos, weil das 県 davor die Grenze
+      // setzt. Gezaehlt wird darum die LAENGE der Kana-Kette unmittelbar vor dem Namen — ab
+      // zwei Zeichen (から, ほど) oder mehr (ではなく) fehlt der Anhalt. Eine erste Fassung
+      // meldete jedes Kana und damit 190 Naehte, von denen 188 richtig waren.
+      let kette = 0;
+      while (i - 1 - kette >= 0 && istKana(a.text[i - 1 - kette]!)) kette++;
+      if (kette >= 2) naht.push(`${a.slug}/${a.view}: …${a.text.slice(Math.max(0, i - 10), i + name.length)}…`);
+    }
+    expect(naht, `${naht.length} Naehte ohne Wortgrenze`).toEqual([]);
+
+    // DER ABSTAND, zweifach: es MUSS Kana-Anfangsnamen geben, sonst prueft die Zusage nichts …
+    const kanaOrte = Object.keys(ALLE_ORTE).filter((s) => istKana(anzeigeName(s)[0]!));
+    expect(kanaOrte.length, "keine Kana-Anfangsnamen mehr in der Tabelle?").toBeGreaterThanOrEqual(20);
+    // … und der Griff muss den Fall erkennen, wenn er eintritt.
+    const probe = "Open-Meteoの全球モデルからかすみがうら市の座標に";
+    const k = probe.indexOf("かすみがうら市");
+    let pk = 0;
+    while (k - 1 - pk >= 0 && istKana(probe[k - 1 - pk]!)) pk++;
+    expect(pk, "der Griff muss die alte Naht sehen (から = zwei Kana)").toBeGreaterThanOrEqual(2);
+    // Und der Normalfall darf NICHT anschlagen: 県の ist eine Grenze.
+    const gut = "茨城県のかすみがうら市の天気";
+    const g = gut.indexOf("かすみがうら市");
+    let gk = 0;
+    while (g - 1 - gk >= 0 && istKana(gut[g - 1 - gk]!)) gk++;
+    expect(gk, "県の darf nicht als Naht gelten").toBe(1);
+  });
+
   it("kein Absatz setzt den Ortsnamen neben ein Wort, das ihn wiederholt", () => {
     // 林野 ist nicht nur 林野（美作市）, es ist das Substantiv in 「林野火災」 — und `fire`-Vorlage 1
     // lautet 「{prefIn}{name}で林野火災への注意が…」. Fuer `hayashino` ergaebe das
