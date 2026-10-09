@@ -564,7 +564,21 @@ export function itGabarito(
   // Riassunto sullo slug E sulla vista: due località vicine raramente aprono allo stesso modo
   // nella stessa vista, e la stessa località apre per forza in un altro modo passando da una
   // vista all'altra — altrimenti un lettore che va dal radar ai pollini rilegge la stessa frase.
-  const t = tutti[mescola(seme, tutti.length)];
+  // `river` NON pesca per conto suo: parte dall'estrazione di `flood` e fa UN passo oltre.
+  //
+  // Misurato il 09.10.2026 su 1.521 luoghi con estrazioni indipendenti: **503 (33,1 %)**
+  // aprivano /flood-risk e /river-weather con lo stesso gabarito — esattamente il terzo che il
+  // caso prevede (atteso 507). Le due pagine le rende lo stesso componente e sono legate da un
+  // cross-canonical, quindi non si fanno concorrenza nell'indice; ma un lettore che passa da una
+  // all'altra rilegge la stessa forma, e questo e il motivo per cui il paragrafo esiste.
+  //
+  // Lo stesso rimedio degli strati us e gb (v1.40.11): seminare su `flood` e scalare di uno. Il
+  // passo garantisce la differenza invece di sperarci — e funziona perche i due insiemi hanno la
+  // stessa misura: tutti e sei i gabariti portano `{posizione}`, quindi il filtro `usabile` ne
+  // scarta zero o sei, mai tre da un lato e due dall'altro.
+  const semeBase = view === "river" ? seme.replace(/\|river$/, "|flood") : seme;
+  const estratto = mescola(semeBase, tutti.length);
+  const t = tutti[view === "river" ? (estratto + 1) % tutti.length : estratto];
   const vals: Record<string, string | undefined> = {
     city,
     laCitta: conArticolo(city, f.art, true),

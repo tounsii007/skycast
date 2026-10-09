@@ -1060,6 +1060,27 @@ describe("flood e river sono due viste, non una", () => {
     expect(src, "SurfWeather calcola itContext ma non lo rende").toMatch(/\{itContext && \(/);
   });
 
+  // E le due pagine non devono APRIRE nello stesso modo. Con estrazioni indipendenti il caso
+  // regala un terzo di collisioni, e misurato il 09.10.2026 erano 503 luoghi su 1.521 (33,1 %,
+  // atteso 507). Un lettore che passa da /flood-risk a /river-weather rilegge allora la stessa
+  // forma — e il paragrafo esiste proprio per non farglielo rileggere. Lo strato pesca `river`
+  // SCALANDO di uno sull'estrazione di `flood`, quindi la differenza e garantita e non sperata:
+  // questo test lo prova su OGNI chiave, perche una percentuale bassa non basterebbe.
+  it("apre flood e river con gabariti diversi su OGNI luogo", () => {
+    const impronta = (g: string) => g.split(/\{\w+\}/).reduce((a, b) => (b.length > a.length ? b : a), "");
+    const indice = (vista: "flood" | "river", k: string) => {
+      const testo = itGabarito(vista, "Prova", IT_CITTA[k], `${k.slice(3)}|${vista}`);
+      if (!testo) return -1;
+      return IT_CITY_GABARITI[vista].base.findIndex((t) => testo.includes(impronta(t)));
+    };
+    const uguali = CHIAVI.filter((k) => {
+      const a = indice("flood", k);
+      return a >= 0 && a === indice("river", k);
+    });
+    expect(uguali.slice(0, 10), `${uguali.length} luoghi aprono le due pagine allo stesso modo`)
+      .toEqual([]);
+  });
+
   it("il componente PASSA variant allo strato italiano", () => {
     const src = readSorgente("../../components/seo/RiverFlood.tsx");
     // La costante e il difetto; `variant` nell'argomento e la correzione.
