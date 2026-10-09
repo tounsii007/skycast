@@ -42,6 +42,7 @@ import { elCityCopy } from "@/lib/seo/el-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
 import { gbCityCopy } from "@/lib/seo/gb-city-copy";
 import { capitalCityCopy } from "@/lib/seo/capital-city-copy";
+import { naCityCopy } from "@/lib/seo/nafrica-en-city-copy";
 import { auCityCopy } from "@/lib/seo/au-city-copy";
 import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
@@ -210,6 +211,12 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
   // ("portugal lisbon weather" at 100). Undefined everywhere else — including US places, which
   // us-city-copy above already owns.
   const capContext = capitalCityCopy("longrange", lang, city);
+  // And the same for Egypt, Libya, Mauritania and Western Sahara, on the English page: the
+  // paragraph names the governorate or district — which every competitor carries in its title
+  // and which appears nowhere on our pages — and the word this view actually owns. The gate is
+  // English PLUS one of those four countries, so it cannot fire anywhere else, and the capital
+  // layer above keeps Cairo, Tripoli, Nouakchott and Laayoune. See lib/seo/nafrica-en-city-copy.
+  const naContext = naCityCopy("longrange", lang, city);
   // And the same for Australian places on the English version of this page
   // (lib/seo/au-city-copy). It speaks this view's own MEASURED AUSTRALIAN product word —
   // "bushfire" rather than "wildfire", "flood map", "rain radar" and its loop, "UV rating",
@@ -281,6 +288,7 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
         {usContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{usContext}</p>}
         {gbContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{gbContext}</p>}
         {capContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{capContext}</p>}
+        {naContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{naContext}</p>}
         {auContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{auContext}</p>}
       </ViewTitle>
 

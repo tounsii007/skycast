@@ -29,6 +29,7 @@ import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { ViewProse } from "@/components/seo/ViewProse";
 import { capitalCityCopy } from "@/lib/seo/capital-city-copy";
+import { naCityCopy } from "@/lib/seo/nafrica-en-city-copy";
 import { auCityCopy } from "@/lib/seo/au-city-copy";
 import { ScrubOverlay } from "@/components/ui/ScrubOverlay";
 import { HoverTip } from "@/components/ui/chart-tooltip";
@@ -217,6 +218,12 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
   );
 
   const capContext = capitalCityCopy("climaterisk", lang, city);
+  // And the same for Egypt, Libya, Mauritania and Western Sahara, on the English page: the
+  // paragraph names the governorate or district — which every competitor carries in its title
+  // and which appears nowhere on our pages — and the word this view actually owns. The gate is
+  // English PLUS one of those four countries, so it cannot fire anywhere else, and the capital
+  // layer above keeps Cairo, Tripoli, Nouakchott and Laayoune. See lib/seo/nafrica-en-city-copy.
+  const naContext = naCityCopy("climaterisk", lang, city);
   // And the same for Australian places on the English version of this page
   // (lib/seo/au-city-copy). It speaks this view's own MEASURED AUSTRALIAN product word —
   // "bushfire" rather than "wildfire", "flood map", "rain radar" and its loop, "UV rating",
@@ -335,7 +342,7 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
           l'08.10.2026 — il paragrafo spagnolo non compare quindi su nessuna pagina che abbia
           davvero le proiezioni. Annotato e non corretto, perche l'incarico in corso e
           l'italiano; per l'italiano le due righe sono identiche di proposito. */}
-      <ViewProse paragraphs={[capContext, auContext, elContext, nlCityCopy("climaterisk", lang, city), itCityCopy("climaterisk", lang, city)]} />
+      <ViewProse paragraphs={[capContext, naContext, auContext, elContext, nlCityCopy("climaterisk", lang, city), itCityCopy("climaterisk", lang, city)]} />
       <AdInArticle />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />

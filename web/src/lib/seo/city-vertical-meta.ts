@@ -30,6 +30,7 @@ import { lusoCityCopy, type LusoCityView } from "./lusofonia-city-copy";
 import { itCityCopy, type ItCityView } from "./it-city-copy";
 import { elCityCopy, type ElCityView } from "./el-city-copy";
 import { capitalCityCopy, type CapitalCityView } from "./capital-city-copy";
+import { naCityCopy, type NaCityView } from "./nafrica-en-city-copy";
 import { auCityCopy, type AuCityView } from "./au-city-copy";
 import { esCityCopy, type EsCityView } from "./es-city-copy";
 
@@ -247,6 +248,16 @@ export function cityVerticalDescription(
   // FOUR doors now, and they still exclude each other by construction — the three above each
   // demand THEIR language and their country, this one demands English and refuses the United
   // States, which us-city-copy owns. Everywhere else the description is exactly what it was.
+  // AND NORTH AFRICA BEYOND THE MAGHREB, IN ENGLISH, for the same reason as every layer
+  // above: the solar paragraph is derived from LATITUDE ALONE, so /air-quality/egypt/hurghada
+  // and /air-quality/japan/osaka entered the SERP with the same sentence and two numbers
+  // swapped, and with none of the words this market types. The view map is the capital one,
+  // and the two doors cannot both open: that layer holds the four capitals, this one refuses
+  // them.
+  const viewNa = VIEW_CAP[view] as NaCityView | undefined;
+  const na = viewNa
+    ? naCityCopy(viewNa, lang, { name: place.name, countryCode: place.countryCode, slug: place.slug, shadowed: place.shadowed })
+    : undefined;
   const viewCap = VIEW_CAP[view];
   const cap = viewCap
     ? capitalCityCopy(viewCap, lang, { name: place.name, countryCode: place.countryCode ?? "", slug: place.slug, shadowed: place.shadowed })
@@ -332,7 +343,7 @@ export function cityVerticalDescription(
     // En de Nederlandse laag. Zij vertaalt de naam die city-vertical-context gebruikt zelf
     // (die noemt de radarpagina `rain`, de laag `nowcast`), zodat uitgerekend de weergave
     // met de grootste Nederlandse vraag niet als enige zonder voorzin blijft.
-    ch ?? deVerticalLead(view, lang, place) ?? fr ?? maghreb ?? pt ?? br ?? luso ?? au ?? cap ?? nlVerticalLead(view, lang, place) ?? es ?? jaVerticalLead(view, lang, place) ?? it ?? el ?? cityVerticalContext(view, lang, place),
+    ch ?? deVerticalLead(view, lang, place) ?? fr ?? maghreb ?? pt ?? br ?? luso ?? au ?? cap ?? na ?? nlVerticalLead(view, lang, place) ?? es ?? jaVerticalLead(view, lang, place) ?? it ?? el ?? cityVerticalContext(view, lang, place),
     base,
   );
 }

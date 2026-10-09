@@ -46,6 +46,7 @@ import { cityDescOverride, cityProfileHeading } from "@/lib/seo/city-desc-overri
 import { usCityFaq } from "@/lib/seo/us-city-copy";
 import { gbCityFaq } from "@/lib/seo/gb-city-copy";
 import { capitalCityCopy, capitalCityFaq } from "@/lib/seo/capital-city-copy";
+import { naCityCopy, naCityFaq } from "@/lib/seo/nafrica-en-city-copy";
 import { auCityFaq } from "@/lib/seo/au-city-copy";
 import { frCityCopy, frCityFaq } from "@/lib/seo/fr-city-copy";
 import { maghrebCityCopy, maghrebCityFaq } from "@/lib/seo/maghreb-city-copy";
@@ -787,6 +788,11 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // station data or the written prose can actually answer it; an empty list everywhere else.
   // See lib/seo/capital-city-copy (capitalCityFaq).
   faqs.push(...capitalCityFaq(lang, city, cityLoc));
+  // And the two that Google's own People-also-ask raises for North Africa in English: the
+  // named wind (khamsin, ghibli, harmattan — none of them anywhere in our copy) and the sea,
+  // where the Red Sea has an evergreen answer the daily figure never gives. Empty list for
+  // every other language and country. See lib/seo/nafrica-en-city-copy (naCityFaq).
+  faqs.push(...naCityFaq(lang, city, cityLoc));
   // And the same for Australian places, where the live SERP for "adelaide weather by month" on
   // 08.10.2026 asked "What is the best month to visit Adelaide?", "What is the coldest month in
   // Adelaide?" and "Does Adelaide get hot in summer?" Three entries at most — hottest, coldest
@@ -924,7 +930,12 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // unterhalb von 50.000 Einwohnern ueberhaupt indexiert wird — bisher gar keinen eigenen Satz.
   const cityProfile = variant
     ? null
-    : (cityDescOverride(city, lang, cityLoc) ?? deCityProfile(lang, city) ?? frCityCopy("weather", lang, city) ?? maghrebCityCopy("weather", lang, city) ?? ptCityCopy("weather", lang, city) ?? brCityCopy("weather", lang, city) ?? lusoCityCopy("weather", lang, city) ?? nlCityProfile(lang, city) ?? itCityCopy("weather", lang, city) ?? esCityCopy("weather", lang, city) ?? jaCityCopy("weather", lang, city) ?? elCityCopy("weather", lang, city));
+    : (cityDescOverride(city, lang, cityLoc) ?? deCityProfile(lang, city) ?? frCityCopy("weather", lang, city) ?? maghrebCityCopy("weather", lang, city) ?? ptCityCopy("weather", lang, city) ?? brCityCopy("weather", lang, city) ?? lusoCityCopy("weather", lang, city) ?? nlCityProfile(lang, city) ?? itCityCopy("weather", lang, city) ?? esCityCopy("weather", lang, city) ?? jaCityCopy("weather", lang, city) ?? elCityCopy("weather", lang, city)
+        // And the English paragraph for Egypt, Libya, Mauritania and Western Sahara, last in
+        // the chain because it is the widest of the English doors: 144 of the 186 cities over
+        // 50,000 in those four countries carry no hand-written portrait, so their main page had
+        // no place-specific sentence at all — only the latitude paragraph every city shares.
+        ?? naCityCopy("weather", lang, city));
 
   // Up to two derived sentences about THIS city right now, at most one per family, silent where the
   // week supports nothing worth saying — which on this pool is the common case, by design.

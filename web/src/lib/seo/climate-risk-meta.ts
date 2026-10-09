@@ -11,6 +11,7 @@ import { cityDataRobotsLang } from "@/lib/seo/robots";
 import { getClimateRiskOutcomeCached } from "@/lib/seo/climate-risk-cached";
 import { hasRiskData } from "@/lib/climate-projection";
 import { capitalViewTitle, capitalCityCopy } from "@/lib/seo/capital-city-copy";
+import { naCityCopy } from "@/lib/seo/nafrica-en-city-copy";
 import { auViewTitle, auCityCopy } from "@/lib/seo/au-city-copy";
 import { gateHasData } from "@/lib/seo/data-probe";
 import { crt, isCrTranslated, fillCr } from "@/lib/seo/climate-risk-i18n";
@@ -76,6 +77,10 @@ export async function climateRiskCityMetadata(city: City, lang: string): Promise
   // that composer either, because `climate-risk` is not a ContextView. composeMetaDesc cuts the
   // lead at a clause boundary and keeps the intent template behind it.
   const capLead = capitalCityCopy("climaterisk", effLang, city);
+  // And the North African lead on the same page, same rule and same gate. /climate-risk was
+  // the one live per-city family with no evergreen paragraph from ANY layer; for these four
+  // countries it still had none outside the capitals.
+  const naLead = naCityCopy("climaterisk", effLang, city);
   // And the Australian lead, with the same rule and the same gate. It comes FIRST in the chain
   // below because it is the narrower door and because the capital layer now refuses Australia
   // outright — so the two can never both answer. Like the Greek and Spanish doors it is handed
@@ -93,7 +98,7 @@ export async function climateRiskCityMetadata(city: City, lang: string): Promise
   // explica el comentario griego de arriba: donde la vista no está traducida, effLang pasa a
   // ser "en" y la página sale en inglés, y un párrafo español ahí sería un error.
   const esLead = esCityCopy("climaterisk", effLang, city);
-  const lead = auLead ?? capLead ?? elLead ?? esLead;
+  const lead = auLead ?? capLead ?? naLead ?? elLead ?? esLead;
   const description = lead
     ? composeMetaDesc(lead, fillCr(t.metaDesc, { city: cityLabel, country }, effLang))
     : clampMeta(fillCr(t.metaDesc, { city: cityLabel, country }, effLang));
