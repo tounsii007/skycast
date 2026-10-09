@@ -22,6 +22,7 @@
 //     «Padua» invece di «Padova». Misurato in lib/outlook-cities: ["Padua","IT",…].
 import { describe, expect, it } from "vitest";
 import { localizedCity } from "@/lib/place-i18n";
+import { TITLE_BODY_BUDGET, titleWidth } from "./title-clamp";
 import { cityDescOverride } from "./city-desc-overrides";
 import { composeMetaDesc } from "./meta-description";
 import {
@@ -728,7 +729,11 @@ describe("it-city-copy: il titolo", () => {
     // Il nome entra NUDO — è la forma in cui la domanda si scrive («meteo roma» 41,7 contro
     // «previsioni roma» 2,2) e non ha problemi di fusione.
     expect(itViewTitle("pollen", "L'Aquila", "it", luogo("laquila"))).toBe("Pollini L'Aquila oggi — graminacee e parietaria");
-    expect(itViewTitle("climate", "La Spezia", "it", luogo("la-spezia"))).toBe("Clima La Spezia — temperature medie mese per mese");
+    // «La Spezia» col gabarito intero fa 50 unità contro 49, quindi dal 09.10.2026 — da quando
+    // il clamp sta DENTRO la funzione — questo titolo arriva tagliato alla virgola. È il
+    // comportamento voluto: la parola misurata resta, la frase cade. Il valore atteso è
+    // l'uscita della funzione, non il gabarito.
+    expect(itViewTitle("climate", "La Spezia", "it", luogo("la-spezia"))).toBe("Clima La Spezia — temperature medie");
     expect(itViewTitle("history", "Ancona", "it", luogo("ancona"))).toBe("Meteo Ancona ieri — storico e ultimi 12 mesi");
     // E nessuno dei tre supera le 49 unità di budget su un nome di lunghezza normale.
     for (const v of ["pollen", "climate", "history"] as const) {
@@ -737,6 +742,71 @@ describe("it-city-copy: il titolo", () => {
     // Una località italiana SENZA scheda non prende questi titoli: nominare le graminacee e la
     // parietaria è un'affermazione di fatto, non un abbellimento.
     expect(itViewTitle("pollen", "Qualcosa", "it", { countryCode: "IT", name: "Qualcosa", slug: "qualcosa" })).toBeUndefined();
+  });
+
+  // ── E QUESTO MISURA IL RISULTATO, NON IL GABARITO ─────────────────────────────────────────
+  //
+  // Il test qui sopra legge il titolo di «Roma» — quattro lettere — e per questo è rimasto
+  // verde mentre `itViewTitle` NON passava da nessun clamp: la rotta scrive
+  // `itViewTitle(…) ?? ps(…)` e solo il ramo `ps()` passa per `maybeClampTitle`. Il commento
+  // sulla funzione affermava il contrario, e così nessuno l'ha visto.
+  //
+  // Dal 09.10.2026 il clamp sta dentro la funzione, e un clamp messo su un gabarito non
+  // misurato PEGGIORA il titolo: «Clima {c} — temperature medie mese per mese» è una frase
+  // senza interruzioni di lista, quindi veniva buttata intera e «temperature medie» (58,9 su
+  // Trends) spariva da 647 località su 1.521. Con la virgola arriva al 99 %.
+  //
+  // Tre promesse, due delle quali sono zeri:
+  //   (a) nessun titolo oltre le 49 unità del budget del corpo,
+  //   (b) nessuno senza il proprio nome — altrimenti due comuni condividono un titolo,
+  //   (c) la parola di TESTA, quella misurata, su OGNI località.
+  // La quarta è una cricca: quante volte la coda cade del tutto. I numeri sono la misura del
+  // 09.10.2026 sui 1.521 nomi e possono scendere, non salire.
+  it("tiene budget, nome e parola di testa su TUTTE le 1.521 località della tabella", () => {
+    const TESTA: Record<string, string> = { pollen: "Pollini", climate: "Clima", history: "Meteo" };
+    /** Quante volte la coda cadeva del tutto il 09.10.2026. Può scendere, non salire. */
+    const SENZA_CODA: Record<string, number> = { pollen: 14, climate: 14, history: 0 };
+    expect(Object.keys(IT_VISTA_TITOLI).slice().sort()).toEqual(Object.keys(TESTA).sort());
+
+    const oltre: string[] = [];
+    const senzaNome: string[] = [];
+    const senzaTesta: string[] = [];
+    for (const vista of Object.keys(IT_VISTA_TITOLI) as (keyof typeof IT_VISTA_TITOLI)[]) {
+      let senzaCoda = 0;
+      for (const chiave of CHIAVI) {
+        const slug = chiave.slice(3);
+        const nome = etichetta(slug);
+        const t = itViewTitle(vista, nome, "it", luogo(slug))!;
+        expect(t, `${vista}/${chiave}: nessun gabarito`).toBeTruthy();
+        if (titleWidth(t) > TITLE_BODY_BUDGET) oltre.push(`${vista}/${chiave}: ${titleWidth(t)} — ${t}`);
+        if (!t.includes(nome)) senzaNome.push(`${vista}/${chiave}: ${t}`);
+        if (!t.includes(TESTA[vista])) senzaTesta.push(`${vista}/${chiave}: ${t}`);
+        if (!t.includes(" — ")) senzaCoda++;
+      }
+      expect(
+        senzaCoda,
+        `${vista}: la coda cade del tutto su ${senzaCoda} di ${CHIAVI.length} nomi (misurati ${SENZA_CODA[vista]})`,
+      ).toBeLessThanOrEqual(SENZA_CODA[vista]);
+    }
+    expect(CHIAVI.length, "la sonda non ha visto nomi").toBeGreaterThan(1400);
+    expect(oltre.slice(0, 8).join("\n"), `${oltre.length} titoli oltre il budget`).toBe("");
+    expect(senzaNome.slice(0, 8).join("\n"), `${senzaNome.length} titoli senza nome`).toBe("");
+    expect(senzaTesta.slice(0, 8).join("\n"), `${senzaTesta.length} titoli senza parola di testa`).toBe("");
+  });
+
+  // La controprova al miraggio: un gabarito SENZA lineetta non offre al clamp nessun punto di
+  // taglio, torna intero (title-clamp.ts) e lascia tagliare Google. E la TESTA fino alla
+  // lineetta deve stare nel budget col nome più largo della tabella, altrimenti una località
+  // non perde la coda ma il proprio nome.
+  it("porta una lineetta su cui il clamp possa tagliare, e una testa che entra sempre", () => {
+    const piuLargo = CHIAVI.map((k) => etichetta(k.slice(3)))
+      .reduce((a, b) => (titleWidth(b) > titleWidth(a) ? b : a));
+    for (const [vista, gabarito] of Object.entries(IT_VISTA_TITOLI)) {
+      expect(gabarito, vista).toContain(" — ");
+      const testa = gabarito.slice(0, gabarito.indexOf(" — ")).replace("{c}", piuLargo);
+      expect(titleWidth(testa), `${vista}: testa ${titleWidth(testa)} con «${piuLargo}»`)
+        .toBeLessThanOrEqual(TITLE_BODY_BUDGET);
+    }
   });
 });
 

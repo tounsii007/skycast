@@ -846,12 +846,72 @@ describe("nl-city-copy: die Titel der Nebenansichten", () => {
     }
   });
 
-  it("haelt jeden Ansichtstitel im Budget, auch beim laengsten Ortsnamen", () => {
-    const langste = RIJEN.map((r) => r.slug).sort((a, b) => b.length - a.length)[0];
+  // ── DIESER WAECHTER PRUEFT DAS AUSGELIEFERTE ERGEBNIS, UEBER DIE GANZE TABELLE ───────────
+  //
+  // Die erste Fassung las den Titel beim LAENGSTEN SLUG und prüfte nur den Kopf. Beides war zu
+  // wenig: der Slug ist nicht der Anzeigename (der Speicher führt „the-hague" und schreibt
+  // „Den Haag"), und bis zum 09.10.2026 ging dieser Zweig durch GAR KEINEN Deckel — die Route
+  // schreibt `nlViewTitle(…) ?? ps(…)`, und nur `ps()` geht durch `maybeClampTitle`. Der
+  // Kommentar an der Funktion behauptete das Gegenteil, deshalb fiel es nicht auf.
+  //
+  // Drei Zusagen, alle drei Nullen:
+  //   (a) kein Titel über dem Rumpfbudget von 49 Einheiten,
+  //   (b) keiner ohne seinen Ortsnamen — sonst teilen sich zwei Orte einen Titel,
+  //   (c) das Leitwort — das gemessene Suchwort der Ansicht — bei JEDEM Ort.
+  // Die vierte ist eine Ratsche: wie oft der Schwanz GANZ wegfällt. Die Zahlen sind die
+  // Messung vom 09.10.2026 über alle 230 Namen, nachdem vier Vorlagen gekürzt wurden (air,
+  // nowcast, heat, solar — die Begründungen stehen an den Vorlagen selbst). Sie dürfen fallen,
+  // nie steigen.
+  it("haelt bei JEDEM der 230 Ortsnamen Budget, Ortsnamen und Leitwort — alle zehn Ansichten", () => {
+    const LEITWORT: Readonly<Record<keyof typeof NL_VIEW_TITELS, string>> = {
+      air: "Luchtkwaliteit", nowcast: "Buienradar", pollen: "Pollen", uv: "UV-index",
+      heat: "Hittestress", fire: "Natuurbrandrisico", farming: "Landbouwweer",
+      solar: "Opbrengst zonnepanelen", surf: "Golfvoorspelling", besttime: "Beste reistijd",
+    };
+    /** Wie oft der Schwanz am 09.10.2026 ganz wegfiel. Darf sinken, nicht steigen. */
+    const OHNE_SCHWANZ: Readonly<Record<keyof typeof NL_VIEW_TITELS, number>> = {
+      air: 0, nowcast: 0, pollen: 2, uv: 0, heat: 9,
+      fire: 2, farming: 5, solar: 9, surf: 0, besttime: 5,
+    };
+    const ueber: string[] = [];
+    const ohneNaam: string[] = [];
+    const ohneLeitwort: string[] = [];
     for (const view of Object.keys(NL_VIEW_TITELS) as (keyof typeof NL_VIEW_TITELS)[]) {
-      const t = nlViewTitle(view, langste, "nl", plaats(langste, langste))!;
-      const kop = t.includes(" – ") ? t.slice(0, t.indexOf(" – ")) : t;
-      expect(titleWidth(kop), `${view}/${langste}: "${kop}"`).toBeLessThanOrEqual(TITLE_BODY_BUDGET);
+      let ohneSchwanz = 0;
+      for (const { slug } of RIJEN) {
+        // Der Name, den der Ortsspeicher schreibt — nicht der Slug. Nur die Breite dieses
+        // Namens entscheidet, wo der Deckel schneidet.
+        const naam = localizedCity(NAMEN[slug] ?? slug, "nl", "NL");
+        const t = nlViewTitle(view, naam, "nl", plaats(slug, naam))!;
+        expect(t, `${view}/${slug}: keine Vorlage`).toBeTruthy();
+        if (titleWidth(t) > TITLE_BODY_BUDGET) ueber.push(`${view}/${slug}: ${titleWidth(t)} – „${t}"`);
+        if (!t.includes(naam)) ohneNaam.push(`${view}/${slug}: „${t}"`);
+        if (!t.includes(LEITWORT[view])) ohneLeitwort.push(`${view}/${slug}: „${t}"`);
+        if (!t.includes(" – ")) ohneSchwanz++;
+      }
+      expect(
+        ohneSchwanz,
+        `${view}: der Schwanz fällt bei ${ohneSchwanz} von ${RIJEN.length} Namen ganz weg (gemessen waren ${OHNE_SCHWANZ[view]})`,
+      ).toBeLessThanOrEqual(OHNE_SCHWANZ[view]);
+    }
+    expect(RIJEN.length, "die Sonde sah keine Namen").toBeGreaterThan(200);
+    expect(ueber.slice(0, 8).join("\n"), `${ueber.length} Titel ueber dem Budget`).toBe("");
+    expect(ohneNaam.slice(0, 8).join("\n"), `${ohneNaam.length} Titel ohne Ortsnamen`).toBe("");
+    expect(ohneLeitwort.slice(0, 8).join("\n"), `${ohneLeitwort.length} Titel ohne Leitwort`).toBe("");
+  });
+
+  // Die Gegenprobe zum Luftschloss: eine Vorlage OHNE Trennzeichen gibt dem Deckel keinen
+  // Schnittpunkt, kommt ungeschnitten zurueck (title-clamp.ts) und laesst dann Google
+  // schneiden. Und der KOPF bis zum Trennzeichen muss fuer den breitesten Namen der Tabelle
+  // passen, sonst verliert ein Ort nicht den Schwanz, sondern seinen eigenen Namen.
+  it("traegt ein Trennzeichen, und der Kopf passt fuer den breitesten Namen", () => {
+    const breitester = RIJEN.map(({ slug }) => localizedCity(NAMEN[slug] ?? slug, "nl", "NL"))
+      .reduce((a, b) => (titleWidth(b) > titleWidth(a) ? b : a));
+    for (const [view, sjabloon] of Object.entries(NL_VIEW_TITELS)) {
+      expect(sjabloon, view).toContain(" – ");
+      const kop = sjabloon.slice(0, sjabloon.indexOf(" – ")).split("{city}").join(breitester);
+      expect(titleWidth(kop), `${view}: Kopf ${titleWidth(kop)} bei „${breitester}"`)
+        .toBeLessThanOrEqual(TITLE_BODY_BUDGET);
     }
   });
 });
