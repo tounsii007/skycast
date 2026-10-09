@@ -6,6 +6,7 @@ import { cityDataRobotsLang } from "@/lib/seo/robots";
 import { getSurfCached } from "@/lib/seo/surf-cached";
 import { hasSurfData } from "@/lib/seo/data-quality";
 import { SITE_URL } from "@/lib/site";
+import { frCityCopy, frViewTitle } from "@/lib/seo/fr-city-copy";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { nlViewTitle } from "@/lib/seo/nl-city-copy";
 import { pathHreflang, isSeoLang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
@@ -49,14 +50,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // 49, zodat de SERP alleen "Surfcondities in {stad}" overhield. En dat leidwoord is er
   // geen: de Nederlandse leiders voeren `golfvoorspelling` (nl.surf-forecast.com) en "Wind,
   // golven, weer & getijde voorspelling" (Windfinder). Zie lib/seo/nl-city-copy.
-  const title = nlViewTitle("surf", cityTitle, lang, city)
+  // Et le français, mesuré le 09.10.2026 : le mot de tête est « surf report », et le titre
+  // commun faisait 78 unités contre 49 de budget — la SERP n'en gardait que « Conditions de
+  // surf à {city} ». Voir lib/seo/fr-city-copy (frViewTitle).
+  const title = frViewTitle("surf", cityTitle, lang, city)
+    ?? nlViewTitle("surf", cityTitle, lang, city)
     ?? ps(lang, "surf.metaTitle", { city: cityTitle });
   // Esta vista no pasaba por ningún compositor de lead: su descripción era la plantilla cruda,
   // la misma frase en las 1.344 páginas de surf del sitio. Donde el municipio español tiene
   // ficha, lidera ahora su propio párrafo — el mismo que el cuerpo pone, así que lo que el
   // buscador lee en la SERP está en la página. Véase lib/seo/es-city-copy.
   const description = composeMetaDesc(
-    esCityCopy("surf", lang, city),
+    frCityCopy("surf", lang, city) ?? esCityCopy("surf", lang, city),
     ps(lang, "surf.metaDesc", { city: cityLoc, country: countryLoc }),
   );
   const path = cityPath(city).replace("/weather/", "/surf-weather/");

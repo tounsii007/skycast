@@ -50,7 +50,7 @@ import {
   frSpotFaits,
   frVilleFaits,
   estPageFrFr,
-} from "./fr-city-facts";
+  HOULE } from "./fr-city-facts";
 import { FR_CITY_TITRE, FR_CITY_VIEWS, FR_CITY_GABARITS, FR_SPOT_VIEWS, FR_VUE_TITRE_VUES, frCityCopy, frCityFaq, frCityTitle, frGabarit, frSpotCopy, frViewTitle, frQuartierPhrase } from "./fr-city-copy";
 import { FR_SITUATIONS } from "./fr-city-districts";
 import { frInterpolate } from "./fr-liaison";
@@ -176,7 +176,7 @@ describe("fr-city-copy: die vier Sprachfallen", () => {
 
   it("liest überhaupt Gabarits", () => {
     expect(ALLE.length).toBeGreaterThan(50);
-    expect(FR_CITY_VIEWS.length).toBe(21);
+    expect(FR_CITY_VIEWS.length).toBe(22);
   });
 
   it("setzt nie eine Präposition direkt vor {dep} oder {reg}", () => {
@@ -226,7 +226,13 @@ describe("fr-city-copy: der gerenderte Satz", () => {
   it("rendert jede Ansicht für jede Gemeinde", () => {
     // Eine runde Null — oder eine kleine Zahl — wäre ein Selbstbefund der Sonde und kein
     // Befund über die Schicht.
-    expect(RENDU.length).toBe(CLES.length * (FR_CITY_VIEWS.length - FR_SPOT_VIEWS.size));
+    // `surf` ist die erste Ansicht mit einer eigenen DATEN-Tuer: sie erscheint nur, wo die
+    // Fiche `eau: "mer"` traegt. Die Erwartung bleibt deshalb eine Formel und wird keine
+    // abgelesene Zahl — sonst misst sie nur, was gerade herauskam.
+    const auBord = CLES.filter((c) => FR_VILLES[c].eau === "mer").length;
+    expect(auBord).toBeGreaterThan(50);
+    const sansPorte = FR_CITY_VIEWS.length - FR_SPOT_VIEWS.size - 1;
+    expect(RENDU.length).toBe(CLES.length * sansPorte + auBord);
   });
 
   it("lässt keine Fuge stehen und bleibt ein Absatz", () => {
@@ -635,7 +641,10 @@ describe("fr-city-copy: die eigenen Titel der Nebenansichten", () => {
       const [cc, slug] = cle.split("/");
       const nom = slug.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join("-");
       for (const vue of FR_VUE_TITRE_VUES) {
-        const t = frViewTitle(vue, nom, "fr", { countryCode: cc.toUpperCase(), name: nom, slug })!;
+        // `surf` hat eine eigene Tuer (`eau: "mer"`) und schweigt im Binnenland — das ist der
+        // Sinn der Tuer und kein Mangel. Geprueft wird, was ausgeliefert WIRD.
+        const t = frViewTitle(vue, nom, "fr", { countryCode: cc.toUpperCase(), name: nom, slug });
+        if (!t) continue;
         if (titleWidth(t) > TITLE_BODY_BUDGET) trop.push(`${cle}/${vue}: ${titleWidth(t)} — ${t}`);
         if (!t.includes(nom)) sansNom.push(`${cle}/${vue}: ${t}`);
       }
@@ -648,7 +657,8 @@ describe("fr-city-copy: die eigenen Titel der Nebenansichten", () => {
     for (const cle of CLES.slice(0, 60)) {
       const [cc, slug] = cle.split("/");
       for (const vue of FR_VUE_TITRE_VUES) {
-        const t = frViewTitle(vue, slug, "fr", { countryCode: cc.toUpperCase(), name: slug, slug })!;
+        const t = frViewTitle(vue, slug, "fr", { countryCode: cc.toUpperCase(), name: slug, slug });
+        if (!t) continue;
         expect(t, `${cle}/${vue}`).not.toMatch(/\{[a-z]+\}/);
         expect(t, `${cle}/${vue}`).not.toContain("()");
       }
@@ -709,6 +719,9 @@ describe("fr-city-facts: der Code postal", () => {
     for (const cle of OHNE_CP) {
       if (!FR_VILLES[cle]) continue;
       for (const vue of FR_CITY_VIEWS) {
+        // `surf` schweigt im Binnenland durch seine EIGENE Tuer, nicht wegen des fehlenden
+        // Code postal. Die Zusage hier gilt den Gabariten mit {cp}, nicht den Daten-Tueren.
+        if (vue === "surf" && FR_VILLES[cle]?.eau !== "mer") continue;
         if (!frCityCopy(vue, "fr", ortVon(cle))) stumm.push(`${cle}/${vue}`);
       }
     }
@@ -1070,5 +1083,85 @@ describe("fr-city-districts: die Arrondissements und Quartiere", () => {
       .filter(([, p]) => VERBOTEN.test(p))
       .map(([s, p]) => `${s}: ${p}`);
     expect(fautes).toEqual([]);
+  });
+});
+
+describe("fr-city-copy: die Surf-Ansicht", () => {
+  const ort = (cle: string) => {
+    const [cc, slug] = cle.split("/");
+    return { name: slug, slug, countryCode: cc.toUpperCase() };
+  };
+  const AU_BORD = Object.entries(FR_VILLES).filter(([, f]) => f.eau === "mer");
+  const DANS_LES_TERRES = Object.entries(FR_VILLES).filter(([, f]) => f.eau !== "mer");
+
+  it("schreibt nur fuer Gemeinden AM MEER", () => {
+    expect(AU_BORD.length).toBeGreaterThan(50);
+    const dehors = DANS_LES_TERRES
+      .filter(([cle]) => frCityCopy("surf", "fr", ort(cle)))
+      .map(([cle]) => cle);
+    expect(dehors).toEqual([]);
+    // …und fuer die am Meer sehr wohl, sonst misst der Test nur sich selbst.
+    const muets = AU_BORD.filter(([cle]) => !frCityCopy("surf", "fr", ort(cle))).map(([cle]) => cle);
+    expect(muets).toEqual([]);
+  });
+
+  it("gibt dem TITEL dieselbe Tuer wie dem Absatz", () => {
+    // GEFUNDEN AM 09.10.2026 BEIM GEGENLESEN DES RENDERS, nicht beim Lesen der Vorlage: der
+    // Absatz schwieg fuer Troyes und Annecy, der Titel aber lieferte « Surf report Troyes ».
+    // Ein Titel ist ein Versprechen; dieses war leer. Seither prueft frViewTitle `eau` selbst.
+    for (const [cle] of DANS_LES_TERRES.slice(0, 80)) {
+      expect(frViewTitle("surf", cle.split("/")[1], "fr", ort(cle)), cle).toBeUndefined();
+    }
+    expect(frViewTitle("surf", "Troyes", "fr", { name: "Troyes", slug: "troyes", countryCode: "FR" }))
+      .toBeUndefined();
+    expect(frViewTitle("surf", "Biarritz", "fr", { name: "Biarritz", slug: "biarritz", countryCode: "FR" }))
+      .toContain("Surf report");
+    // Ein Ort ganz ohne Fiche bekommt ebenfalls keinen Surf-Titel.
+    expect(frViewTitle("surf", "Picpus", "fr", { name: "Picpus", slug: "picpus", countryCode: "FR" }))
+      .toBeUndefined();
+  });
+
+  it("hat fuer JEDE Kuestenfamilie eine eigene Meeresklausel", () => {
+    // Vier Klimata tragen Meergemeinden, und das sind vier verschiedene Meere. Eine einzige
+    // Formel fuer alle vier waere irgendwo falsch — genau der Fehler, den die Antwort zur
+    // Wassertemperatur unter den Tropen gemacht hatte.
+    const familles = new Set(AU_BORD.map(([, f]) => f.climat));
+    for (const c of familles) expect(HOULE[c], `HOULE fehlt fuer ${c}`).toBeTruthy();
+    expect(familles.size).toBeGreaterThanOrEqual(4);
+  });
+
+  it("gibt keiner Kueste die Klausel einer anderen", () => {
+    const fautes: string[] = [];
+    for (const [cle, f] of AU_BORD) {
+      const t = frCityCopy("surf", "fr", ort(cle))!;
+      for (const [climat, clause] of Object.entries(HOULE)) {
+        if (climat === f.climat) continue;
+        if (clause && t.includes(clause)) fautes.push(`${cle} (${f.climat}) traegt die Klausel von ${climat}`);
+      }
+    }
+    expect(fautes).toEqual([]);
+  });
+
+  it("behauptet in keinem gemeinsamen Gabarit etwas ueber die GEZEITEN", () => {
+    // Die Falle, die beim Schreiben auffiel: die Marée verschiebt die Baenke an der
+    // atlantischen Fassade und tut in der Mittelmeerkueste nichts — dort zaehlt der Tidenhub
+    // in Zentimetern. Ein Satz darueber im gemeinsamen Gabarit waere in Biarritz richtig und
+    // in Sète falsch. Er steht deshalb nirgends.
+    const gabarits = [...FR_CITY_GABARITS.surf.base, ...(FR_CITY_GABARITS.surf.vent ?? [])];
+    for (const g of gabarits) expect(g, g.slice(0, 50)).not.toMatch(/mar[ée]e|tidal|marnage/i);
+    // Und in keiner der vier Klauseln.
+    for (const [c, clause] of Object.entries(HOULE)) expect(clause, c).not.toMatch(/mar[ée]e|marnage/i);
+  });
+
+  it("nennt die Woerter, die die SERP nennt", () => {
+    const biarritz = frCityCopy("surf", "fr", { name: "Biarritz", slug: "biarritz", countryCode: "FR" })!;
+    const tous = [...FR_CITY_GABARITS.surf.base, ...(FR_CITY_GABARITS.surf.vent ?? [])].join(" ");
+    // « surf report », « météo surf », « houle », « période », « direction » — gemessen am
+    // 09.10.2026 auf « surf biarritz prévisions » und « hauteur des vagues hossegor ».
+    expect(tous).toContain("surf report");
+    expect(tous).toContain("météo surf");
+    expect(tous).toContain("période");
+    expect(tous).toContain("direction");
+    expect(biarritz).toContain("houle");
   });
 });

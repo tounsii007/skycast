@@ -47,6 +47,7 @@ import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { brCityCopy } from "@/lib/seo/br-city-copy";
 import { lusoCityCopy } from "@/lib/seo/lusofonia-city-copy";
+import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { itCityCopy } from "@/lib/seo/it-city-copy";
 
 // Surf palette: teal for the sea, info-blue for swell.
@@ -94,6 +95,11 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
   // schede, e fuori da quelle itCityCopy non torna niente — un paragrafo sull'onda non sta
   // sotto un comune dell'interno, nemmeno su una pagina a noindex.
   const itContext = itCityCopy("surf", lang, city);
+  // Et le français, pour les 76 communes AU BORD de la mer — la porte est le champ `eau`, qui
+  // est renseigné à la main commune par commune. La proposition sur la mer vient de la façade
+  // (HOULE dans fr-city-facts) : océanique, méditerranéenne, tropicale et équatoriale sont
+  // quatre mers différentes, et une seule phrase pour les quatre aurait été fausse quelque part.
+  const frContext = frCityCopy("surf", lang, city);
   const n = (v: number | null, digits = 0) => (v == null ? "—" : fmtNum(v, bcp, { maximumFractionDigits: digits }));
   const mtr = (v: number | null) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 1 })} m`);
   const sec = (v: number | null) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 0 })} s`);
@@ -369,6 +375,9 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
       )}
       {itContext && (
         <p className="max-w-[75ch] px-1 text-sm leading-relaxed text-ink-soft">{itContext}</p>
+      )}
+      {frContext && (
+        <p className="max-w-[75ch] px-1 text-sm leading-relaxed text-ink-soft">{frContext}</p>
       )}
 
       {/* ── Der Tagesverlauf: die Stunden, in denen man tatsaechlich ins Wasser geht ───── */}

@@ -123,6 +123,34 @@ export interface FrVilleFaits {
   vent?: string;
 }
 
+/**
+ * CE QUI FAIT LA MER, par façade. Une proposition, à poser derrière un tiret.
+ *
+ * Mesuré le 09.10.2026 : les 76 communes au bord de la mer se répartissent sur quatre climats
+ * seulement — océanique 29, méditerranéen 24, tropical 21, équatorial 2 — et ces quatre-là
+ * sont justement quatre mers différentes. Une seule phrase pour les quatre serait fausse
+ * quelque part, et c'est exactement la faute que la réponse sur l'eau de mer avait commise
+ * sous les tropiques.
+ *
+ * Ce qui est vrai PARTOUT est dans les gabarits : la hauteur seule ne dit rien, c'est la
+ * PÉRIODE qui sépare une houle du large d'une mer levée par le vent du jour. Ce qui DIFFÈRE
+ * est ici.
+ *
+ * Et ce qui n'est écrit nulle part : la marée. Elle déplace les bancs sur la façade atlantique
+ * et ne fait rien en Méditerranée, où le marnage se compte en centimètres. Une phrase sur la
+ * marée dans un gabarit commun aurait été juste à Biarritz et fausse à Sète.
+ */
+export const HOULE: Readonly<Partial<Record<Climat, string>>> = {
+  oceanique:
+    "sur cette façade les deux coexistent, une longue houle d'ouest née au large et, par-dessus, une mer courte que lève le vent côtier",
+  mediterraneen:
+    "ici la période reste courte presque toute l'année, faute d'un fetch assez long pour lever une houle de fond, et c'est le vent régional qui fait la mer",
+  tropical:
+    "ici la houle naît de dépressions lointaines et de la saison cyclonique, et elle se brise sur un récif plutôt que sur une plage en pente douce",
+  equatorial:
+    "ici la côte est basse et bordée de bancs de vase, si bien que la mer y est courte et chargée plutôt que creusée par une houle",
+};
+
 /** Clés `<cc>/<slug>` en minuscules, exactement comme city-desc-overrides : le slug est celui
  *  que slugify() produit sur le nom GeoNames de la commune. */
 export const FR_VILLES: Readonly<Record<string, FrVilleFaits>> = {

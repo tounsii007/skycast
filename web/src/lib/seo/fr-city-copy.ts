@@ -86,6 +86,7 @@ import {
   CLIMAT_MECANIQUE,
   CLIMAT_MECANIQUE_2,
   CLIMAT_NOM,
+  HOULE,
   depIn,
   estPageFrFr,
   frSpotFaits,
@@ -122,7 +123,8 @@ export type FrCityView =
   | "soaring"
   | "confidence"
   | "flood"
-  | "outdoor";
+  | "outdoor"
+  | "surf";
 
 /** Les gabarits d'une vue. `vent` ne sert que lorsque la fiche porte un vent nommé ; une
  *  commune qui n'en a pas ne voit jamais ces lignes-là. */
@@ -314,6 +316,34 @@ const GABARITS: Record<FrCityView, Gabarits> = {
       "Sous le {climat} {regDe}, les crues autour de {city}, {cadre}, suivent la saison de la pluie, celle où {mecanique}.",
     ],
   },
+  // ── /surf-weather ──────────────────────────────────────────────────────────────────────
+  //
+  // MESURÉ LE 09.10.2026 sur google.fr, « surf biarritz prévisions » et « hauteur des vagues
+  // hossegor ». Le mot de tête français est « SURF REPORT » — il est dans presque tous les
+  // titres de la première page, chez Surf-Report, Magicseaweed, Windguru et Surfline — suivi de
+  // « météo surf ». Le bloc « Autres questions » demande « Quelle est la taille des vagues
+  // à Hossegor ? » et « Comment savoir si il va y avoir des grosses vagues ? », les associées
+  // ajoutent « vague … aujourd'hui », « hauteur vague … record » et l'horizon (15 et 16 jours).
+  //
+  // CE QUE LA PAGE NE PEUT PAS PROMETTRE, et c'est pourquoi aucun gabarit ne le fait : le
+  // surfeur cherche un SPOT, pas une commune. La SERP entière est faite de « Grande Plage »,
+  // « Côte des Basques », « La Gravière », « La Centrale », « La Nord ». Une page de commune
+  // n'a pas ce grain, et prétendre le contraire se verrait à la première lecture. Ce qu'elle
+  // peut dire est ce que le chiffre du jour ne dit pas : comment lire les trois nombres.
+  //
+  // La porte est `eau === "mer"` — même règle que la couche italienne, qui ne sert cette vue
+  // qu'aux communes `acqua: "mare"`. Un paragraphe sur la houle n'a rien à faire sous Troyes,
+  // même sur une page à noindex.
+  surf: {
+    base: [
+      "Un surf report ne se lit pas sur la seule hauteur : à {city} ({cp}, {dep}), {cadre}, c'est la période qui sépare une houle venue du large d'une mer levée par le vent du jour — {houle}.",
+      "La météo surf de {city}, {cadre}, tient à trois nombres pris ensemble — hauteur, période et direction — et c'est le troisième qui décide si la vague entre propre ou désordonnée. Car {houle}.",
+      "À {city}, {cadre}, ce qui change d'une séance à l'autre est moins la hauteur annoncée que la direction : un même mètre cinquante entre creux ou fermé selon d'où il arrive. Et {houle}.",
+    ],
+    vent: [
+      "Devant {city} ({cp}, {dep}), {cadre}, l'état de la mer se joue sur un vent qui porte un nom — {vent} — parce qu'un vent de terre lisse la vague et qu'un vent de mer la hache, à houle identique.",
+    ],
+  },
   outdoor: {
     base: [
       "Pour une sortie autour de {city} ({cp}, {dep}), {cadre}, ce sont l'enchaînement des heures et la fenêtre sèche qui comptent, pas la moyenne de la journée.",
@@ -341,6 +371,13 @@ export function frCityCopy(view: FrCityView, lang: string, place: FrVilleRef): s
 export function frGabarit(view: FrCityView, city: string, f: FrVilleFaits, graine: string): string | null {
   const pool = GABARITS[view];
   if (!pool) return null;
+  // UNE PHRASE SUR LA HOULE NE SE POSE QUE SUR UNE COMMUNE AU BORD DE LA MER, et la porte est
+  // ici plutôt que dans frCityCopy : les deux chemins doivent répondre pareil. Mise d'abord
+  // au-dessus, elle laissait frGabarit écrire un paragraphe sur l'état de la mer pour Rennes,
+  // Quimper et Lorient — qui sont océaniques sans être au bord de l'eau — pendant que la page,
+  // elle, n'en servait aucun. Le garde-fou lit frGabarit : il aurait donc vérifié exactement ce
+  // que le site ne publie pas. Même règle que la couche italienne (`acqua: "mare"`).
+  if (view === "surf" && f.eau !== "mer") return null;
 
   // Un département absent de DEP_IN, ou une région absente de REG_DE, écarte les gabarits qui
   // en avaient besoin plutôt que d'écrire « dans Rhône ». La règle corrige, elle ne devine pas.
@@ -354,7 +391,8 @@ export function frGabarit(view: FrCityView, city: string, f: FrVilleFaits, grain
   const utilisable = (t: string) =>
     (dIn !== undefined || !t.includes("{depIn}")) &&
     (rDe !== undefined || !t.includes("{regDe}")) &&
-    (f.cp !== undefined || !t.includes("{cp}"));
+    (f.cp !== undefined || !t.includes("{cp}")) &&
+    (HOULE[f.climat] !== undefined || !t.includes("{houle}"));
 
   const tous = (f.vent ? [...pool.base, ...(pool.vent ?? [])] : [...pool.base]).filter(utilisable);
   if (tous.length === 0) return null;
@@ -381,6 +419,7 @@ export function frGabarit(view: FrCityView, city: string, f: FrVilleFaits, grain
         ? CLIMAT_MECANIQUE
         : CLIMAT_MECANIQUE_2)[f.climat],
       cadre: f.cadre,
+      houle: HOULE[f.climat],
       vent: f.vent,
     },
     false,
@@ -668,7 +707,7 @@ export function frSpotCopy(
 // y serait du travail perdu, et c'est pour cela que la liste ci-dessous ne contient AUCUNE des
 // sept — l'historique et les prévisions à long terme avaient pourtant un défaut mesuré, elles
 // aussi. Les cinq vues qui y sont (air, heat, fire, farming, pollen) sont toutes indexables.
-export type FrViewTitreVue = "air" | "heat" | "fire" | "farming" | "pollen";
+export type FrViewTitreVue = "air" | "heat" | "fire" | "farming" | "pollen" | "surf";
 
 /** Un titre de vue, et sa variante sans code postal là où le gabarit en demande un. Quatre
  *  communes de la table n'en ont pas (ce ne sont pas des communes), et une commune française
@@ -761,6 +800,17 @@ const VUE_TITRES: Record<FrViewTitreVue, Titre> = {
   // graminées : c'est la seule dont la présence est réglementée en France (arrêtés préfectoraux,
   // déclaration obligatoire), donc la seule qu'on cherche par son nom hors saison. Les trois
   // sont nommés dans le corps de la page, qui n'a pas de budget de 49 unités.
+  // LE MOT DE TÊTE FRANÇAIS DU SURF EST UN ANGLICISME, et le mesurer évitait de le deviner :
+  // sur « surf biarritz prévisions » et « hauteur des vagues hossegor » (09.10.2026), presque
+  // tous les titres de la première page portent « SURF REPORT » — Surf-Report.com, Magicseaweed,
+  // Windguru, Surfline — souvent précédé de « météo surf ». Le titre commun disait « Conditions
+  // de surf à {city} — vagues en direct, houle et état de la mer sur la côte » : 78 unités pour
+  // un budget de 49, donc la SERP n'en gardait que « Conditions de surf à {city} », et
+  // « conditions de surf » n'est la formule de personne.
+  //
+  // La queue garde « houle », qui est le mot technique que les deux SERP emploient
+  // (« Surf report Hossegor : vent, houle »), et « vagues », qui est celui des questions.
+  surf: { sansCp: "Surf report {city} — météo surf, houle et vagues" },
   pollen: { sansCp: "Pollens à {city} — allergie et ambroisie" },
 };
 
@@ -791,8 +841,14 @@ export function frViewTitle(
   place: FrVilleRef,
 ): string | undefined {
   if (!estPageFrFr(lang, place.countryCode)) return undefined;
+  const f = frVilleFaits(place);
+  // LE TITRE PORTE LA MÊME PORTE QUE LE PARAGRAPHE, et il ne la portait pas : trouvé le
+  // 09.10.2026 en relisant le rendu, « Surf report Troyes » et « Surf report Annecy » sortaient
+  // pour des communes sans mer, alors que frCityCopy ne leur écrivait rien. Un titre vaut une
+  // promesse ; celle-là était vide.
+  if (view === "surf" && f?.eau !== "mer") return undefined;
   const t = VUE_TITRES[view];
-  const cp = t.avecCp ? frVilleFaits(place)?.cp : undefined;
+  const cp = t.avecCp ? f?.cp : undefined;
   const gabarit = cp ? t.avecCp! : t.sansCp;
   return clampTitle(frInterpolate(gabarit, { city: label, cp }, false), undefined, label);
 }
