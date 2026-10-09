@@ -166,6 +166,17 @@ export type EsCityView =
   | "climatetemp"
   | "climateheat"
   | "climaterain"
+  /** `/weather/<lugar>/tomorrow` y `/weather/<lugar>/weekend`, las dos ventanas de la pagina
+   *  principal. Anadidas el 09.10.2026, y la medida dice que no son dos vistas de relleno.
+   *
+   *  «manana» sale como continuacion desnuda de «<ciudad> tiempo » en 8 ciudades de 8 (rango
+   *  mediano 3). Y «fin de semana» sale en 6 de 8, lo que hace de este mercado la EXCEPCION:
+   *  en los otros once medidos ese mismo dia la palabra sale en cero. Hasta esta linea las dos
+   *  paginas tomaban el parrafo de la latitud de city-vertical-context, que no nombra ni manana
+   *  ni el fin de semana y se construye con la SOLA latitud: dos municipios del mismo paralelo
+   *  recibian la misma frase. */
+  | "tomorrow"
+  | "weekend"
   // LAS DOS DEL RETIRO, añadidas después de las cuatro de clima y por detrás de ellas: el puesto
   // en esta lista manda sobre el orden temático, porque `ES_CITY_VIEWS.indexOf(view)` gobierna la
   // alternancia de la mecánica del clima y de los dos campos propios.
@@ -573,6 +584,48 @@ const PLANTILLAS: Record<EsCityView, Plantillas> = {
     ],
     calima: [
       "Aquí algunos de los peores meses de la serie no tienen causa local: un episodio de calima mete polvo del Sáhara y sube la media de {nombre}, {entorno}, sin que el tráfico ni la industria hayan cambiado. A eso se suma un rasgo local: {propio}.",
+    ],
+  },
+
+  // ── /weather/<lugar>/tomorrow ─────────────────────────────────────────────────
+  // «mañana» sale como continuación desnuda de «<ciudad> tiempo » en 8 ciudades de 8 (Madrid,
+  // Barcelona, Valencia, Sevilla, Zaragoza, Málaga, Bilbao, Murcia; rango mediano 3). En el
+  // corpus de las capitales inglesas la misma palabra salía en 1 caso de 34: la conclusión de
+  // aquella vuelta no se traslada, y por eso cada mercado se mide solo.
+  //
+  // Lo que la sonda dice del CONTENIDO: `por horas` es la continuación que más repite, y
+  // aparece `y pasado` — quien pregunta por mañana pregunta a la vez por pasado mañana, no por
+  // una sola casilla. También `aemet` y los nombres de los días. Las tres bases hablan por eso
+  // del reparto de las horas y del día siguiente al siguiente, nunca de qué tiempo hará: eso lo
+  // dice la página, y una plantilla perenne no puede saberlo.
+  tomorrow: {
+    base: [
+      "El tiempo de mañana en {nombre}, {entorno}, se lee por horas más que por el día: el marco es un {clima}, en el que {mecanica}. Y algo propio de aquí: {propio}.",
+      "{nombre}, {entorno}, vive bajo un {clima}, el régimen en el que {mecanica}. Por eso mañana y pasado mañana reparten las horas de otro modo. A eso se suma un rasgo local: {propio}.",
+      "Quien mira mañana en {nombre}, {entorno}, suele mirar también pasado mañana, y las dos salen de un {clima}, porque {mecanica}. Conviene saber además que {propio}.",
+    ],
+    viento: [
+      "En {nombre}, {entorno}, la mañana y la tarde de un mismo día se separan muchas veces por un solo viento — {viento} —, que cambia la sensación térmica sin que el termómetro acompañe. Hay además un detalle del sitio: {propio}.",
+    ],
+  },
+
+  // ── /weather/<lugar>/weekend ──────────────────────────────────────────────────
+  // ESTE MERCADO ES LA EXCEPCIÓN. «fin de semana» sale como continuación desnuda en 6 ciudades
+  // de 8 (rango mediano 7); en los otros once mercados medidos el 09.10.2026 sale en cero —
+  // italiano 0/8, portugués 0/6, neerlandés 0/6, japonés 0/6, francés 0/6, inglés 0/6. Aquí la
+  // página tiene demanda propia y no solo cobertura.
+  //
+  // Las continuaciones distinguen CUÁL fin de semana (`que viene`, `pasado`) o piden las horas.
+  // Por eso las plantillas nombran sábado y domingo por separado en vez de sumarlos, y ninguna
+  // dice cuál de los dos días es el mejor: sobre 415 municipios eso no se puede saber.
+  weekend: {
+    base: [
+      "Un fin de semana en {nombre}, {entorno}, se lee un día por vez: sábado y domingo no son el mismo día dos veces. El marco es un {clima}, en el que {mecanica}. Y algo propio de aquí: {propio}.",
+      "{nombre}, {entorno}, vive bajo un {clima}, el régimen en el que {mecanica}. Eso puede dejar el sábado y el domingo bajo dos aires distintos. A eso se suma un rasgo local: {propio}.",
+      "Lo que separa el sábado del domingo en {nombre}, {entorno}, pesa más que la cifra del fin de semana entero: detrás está un {clima}, porque {mecanica}. Conviene saber además que {propio}.",
+    ],
+    viento: [
+      "En {nombre}, {entorno}, entre el sábado y el domingo manda muchas veces un solo viento — {viento} —, que lo reparte en dos mitades sin que el termómetro lo anuncie. Hay además un detalle del sitio: {propio}.",
     ],
   },
 };

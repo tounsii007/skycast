@@ -428,9 +428,9 @@ describe("es-city-copy: die Vorlagen", () => {
     return [...p.base, ...(p.viento ?? []), ...(p.mar ?? []), ...(p.calima ?? [])];
   };
 
-  it("deckt die siebenundzwanzig Ansichten ab, und die neuen stehen am ENDE", () => {
-    expect(ES_CITY_VIEWS.length).toBe(27);
-    expect(new Set(ES_CITY_VIEWS).size).toBe(27);
+  it("deckt die neunundzwanzig Ansichten ab, und die neuen stehen am ENDE", () => {
+    expect(ES_CITY_VIEWS.length).toBe(29);
+    expect(new Set(ES_CITY_VIEWS).size).toBe(29);
     // Die REIHENFOLGE ist nicht Kosmetik: `ES_CITY_VIEWS.indexOf(view)` steuert die Alternanz der
     // Klimamechanik und der zwei eigenen Sätze. Neue Ansichten gehören ans Ende, sonst verschieben
     // sich die Indizes aller bisherigen und jeder Ort bekommt auf jeder Seite einen anderen Satz
@@ -439,9 +439,14 @@ describe("es-city-copy: die Vorlagen", () => {
     // Deshalb stehen die vier vom 08.10.2026 HINTER `surf` und `climaterisk` und nicht neben
     // `climate`, wo sie thematisch hingehörten: der Platz in dieser Liste ist eine
     // Datenstruktur-Entscheidung und keine Gliederung.
-    expect(ES_CITY_VIEWS.slice(-8)).toEqual([
+    //
+    // Und die zwei vom 09.10.2026 stehen hinter `airhistory`, aus demselben Grund. Die acht
+    // davor sind MIT aufgefuehrt und nicht abgeschnitten: so behauptet dieser Test weiter, dass
+    // die alten Indizes sich nicht verschoben haben, und nicht nur, dass die neuen hinten sind.
+    expect(ES_CITY_VIEWS.slice(-10)).toEqual([
       "surf", "climaterisk", "climatefuture", "climatetemp", "climateheat", "climaterain",
       "faq", "airhistory",
+      "tomorrow", "weekend",
     ]);
   });
 

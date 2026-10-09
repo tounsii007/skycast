@@ -363,7 +363,7 @@ export function deCityProfile(lang: string, place: DeCityPlace): string | undefi
  * „wetter berlin heute“ 72, „wetter berlin morgen“ 37 und „16 tage wetter berlin“ 36 – jeweils
  * gegen 100 für die Kopfanfrage.
  *
- * Darum hier: „Wetter {c} heute & morgen – 16-Tage-Trend“. Drei Entscheidungen stecken darin:
+ * Darum hier: „Wetter {c} heute & morgen – 16 Tage“. Drei Entscheidungen stecken darin:
  *
  *   • „Wetter {c} heute“ bleibt ZUSAMMENHÄNGEND. Es ist die zweithäufigste Anfrage überhaupt,
  *     und ein Trennzeichen mittendrin („Wetter Berlin – heute“) zerschnitte genau die Phrase,
@@ -371,6 +371,31 @@ export function deCityProfile(lang: string, place: DeCityPlace): string | undefi
  *   • Der Schnittpunkt liegt VOR dem Tagesfenster, nicht dahinter. Der Deckel kürzt am letzten
  *     Trennzeichen, das noch passt; steht es hier, verliert ein langer Ortsname den
  *     16-Tage-Trend und behält „heute & morgen“ – statt umgekehrt.
+ *
+ * ── 09.10.2026: „-Trend“ GESTRICHEN, und das war kein Geschmack ────────────────────────────
+ *
+ * Der Schwanz hieß „– 16-Tage-Trend“ und kostete 16 Einheiten. Gemessen über alle 603 deutschen
+ * Ortsnamen behielten ihn nur 482; 121 verloren ihn an den Deckel, darunter Frankfurt am Main,
+ * Gelsenkirchen, Mönchengladbach, Braunschweig, Halle (Saale) und Ludwigshafen am Rhein — also
+ * GROSSE Städte, weil dort der Name lang ist.
+ *
+ * Und der Grund war nicht Platzmangel. Der gekürzte Titel von Gelsenkirchen ist 48 Einheiten
+ * breit bei einem Budget von 62: vierzehn Einheiten lagen ungenutzt, weil ein Schwanz von 16
+ * nicht passt und darum GANZ wegfällt. Mit „– 16 Tage“ (10 Einheiten) behalten 566 von 603 das
+ * Horizontwort — 84 mehr —, und es kostet nichts: „morgen“ steht weiter in allen 603, überbreit
+ * bleibt der eine dokumentierte Fall.
+ *
+ * „16 Tage“ ist außerdem die Form, die GESUCHT wird (`wetter <stadt> 16 tage`) und die
+ * wetter.com selbst in der Navigation führt; „16-Tage-Trend“ war unsere eigene Wortschöpfung.
+ *
+ * Zwei Varianten sind dabei durchgefallen, und beide aus messbaren Gründen:
+ *   • „heute – 16 Tage & morgen“ holt 601, kostet aber 37 Namen das „morgen“.
+ *   • „heute, morgen & 16 Tage“ holt alle 603 und schickt 33 Titel ÜBER das Budget — der Deckel
+ *     findet dort kein Trennzeichen mehr, das er opfern könnte. Ungeschnitten und zu lang ist
+ *     immer ein Befund, nie ein Erfolg.
+ *
+ * Das VERSPRECHEN bleibt unverändert sechzehn Tage, und das ist der Punkt: die Hauptseite liefert
+ * sechzehn (siehe die Begründung in alpine-city-copy.ts), der Titel bewirbt sechzehn.
  *   • „stündlich“ fällt weg. Es stand in keiner der zwölf geprüften Autovervollständigungen
  *     unter den ersten zehn, und der Platz, den es belegte, kostete den Begriff mit der
  *     höchsten Nachfrage.
@@ -384,7 +409,7 @@ export function deCityProfile(lang: string, place: DeCityPlace): string | undefi
 export function deCityTitle(label: string, lang: string, place: DeCityPlace): string | undefined {
   if (lang !== "de") return undefined;
   if (place.countryCode?.toUpperCase() !== "DE") return undefined;
-  return `Wetter ${label} heute & morgen – 16-Tage-Trend`;
+  return `Wetter ${label} heute & morgen – 16 Tage`;
 }
 
 /**
@@ -606,6 +631,49 @@ const VARIANTEN_TITEL: Record<string, (ort: string) => string> = {
   "14-days": (c) => `Wetter ${c} 14 Tage – Trend & Vorschau`,
   hourly: (c) => `Wetter ${c} stündlich – heute & morgen`,
 };
+
+/**
+ * Die deutsche H1 für zwei Ansichten, deren TITEL ein anderes Produktwort trägt als ihre
+ * Überschrift.
+ *
+ * Nach den Titeländerungen vom 06. und 09.10.2026 liefen bei zwei von sechs Ansichten Titel und
+ * H1 auseinander — gemessen, nicht vermutet:
+ *
+ *     solar     Titel „Solarwetter {c} – PV-Ertrag heute“   H1 „Solar-Prognose für {c}“
+ *     climate   Titel „Klimatabelle {c} – Monatswerte“      H1 „Klima von {c}“
+ *
+ * Die anderen vier (Regenradar, UV-Index, Pollenflug, Luftqualität) trugen das richtige Wort
+ * schon; ich hatte vorher pauschal behauptet, alle sechs seien betroffen, und das war falsch.
+ *
+ * Geändert wird NUR das Produktwort, nicht die Satzform: „Solarwetter für {c}, {land}“ statt
+ * „Solar-Prognose für {c}, {land}“. Eine H1 ist eine Überschrift und kein Suchschlitz — sie darf
+ * den Begriff tragen, muss aber als deutscher Satz lesbar bleiben.
+ *
+ * Der Aufrufer benutzt denselben Wert für die sichtbare Überschrift UND für `webPageLd.name`.
+ * Sonst behauptet die Seite im strukturierten Teil etwas anderes als in der Überschrift.
+ */
+const ANSICHT_H1: Partial<Record<DeCityView, (ort: string, land: string) => string>> = {
+  solar: (c, l) => `Solarwetter für ${c}, ${l}`,
+  climate: (c, l) => `Klimatabelle für ${c}, ${l}`,
+};
+
+/** Die deutsche H1 einer Nebenansicht – oder `undefined`. */
+export function deViewH1(
+  view: string,
+  ort: string,
+  land: string,
+  lang: string,
+  place: { countryCode?: string },
+): string | undefined {
+  if (lang !== "de") return undefined;
+  if (place.countryCode?.toUpperCase() !== "DE") return undefined;
+  const eigen = ANSICHT_NAMEN[view];
+  const bauer = eigen ? ANSICHT_H1[eigen] : undefined;
+  return bauer ? bauer(ort, land) : undefined;
+}
+
+/** Nur für den Wächter: die Ansichten mit eigener deutscher H1. */
+export const DE_H1_VIEWS = Object.keys(ANSICHT_H1);
 
 /** Titel einer Zeitvariante für einen deutschen Ort – oder `undefined`. */
 export function deVariantTitle(

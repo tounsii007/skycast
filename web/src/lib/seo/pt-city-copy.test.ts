@@ -238,7 +238,10 @@ describe("pt-city-copy: die drei Sprachfallen", () => {
 
   it("liest ueberhaupt Gabarits", () => {
     expect(TODOS.length).toBeGreaterThan(50);
-    expect(PT_CITY_VIEWS.length).toBe(20);
+    // 20 -> 22 am 09.10.2026: `/weather/<lugar>/tomorrow` und `/weekend`, die zwei Fenster der
+    // Hauptseite. Sie bekamen bis dahin den Breitengrad-Absatz, der weder «amanha» noch das
+    // Wochenende nennt. «amanha» ist in 6 von 6 Staedten die ZWEITE Zeile der Vorschlaege.
+    expect(PT_CITY_VIEWS.length).toBe(22);
   });
 
   it("setzt nie eine Praeposition direkt vor einen Ortsnamen", () => {

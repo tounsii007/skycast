@@ -36,7 +36,7 @@ import { ps } from "@/lib/seo/i18n-seo-pages";
 import { tstr } from "@/lib/i18n-server";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
-import { deCityCopy } from "@/lib/seo/de-city-copy";
+import { deCityCopy, deViewH1 } from "@/lib/seo/de-city-copy";
 import { alpineCityCopy } from "@/lib/seo/alpine-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { maghrebCityCopy } from "@/lib/seo/maghreb-city-copy";
@@ -103,6 +103,10 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
   // Same-name places carry their region in the HEADING here too, exactly as the /weather page
   // does — "UV Index in Friedberg" is as ambiguous as "Weather in Friedberg" was.
   const cityLabel = cityLabelWithRegion(cityName, city, lang);
+  // EINMAL, und an allen drei Stellen dieselbe: sichtbare Überschrift, Hero und
+  // webPageLd.name. Siehe de-city-copy (deViewH1).
+  const h1 = deViewH1("solar", cityLabel, country, lang, city)
+    ?? ps(lang, "solar.h1", { city: cityLabel, country });
   const prefix = lang === "en" ? "" : `/${lang}`;
   // Built ONCE and reused by the breadcrumb crumb below, which rebuilt it: cityPath() costs
   // 13.1 us per call (a fresh Intl.DisplayNames per country slug; node 25, measured 30.08.2026).
@@ -122,7 +126,7 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
   if (!data || !hasSolarData(data)) {
   return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
-        <ViewTitle view="solar" title={ps(lang, "solar.h1", { city: cityLabel, country })} summary={ps(lang, "solar.unavailable")} />
+        <ViewTitle view="solar" title={h1} summary={ps(lang, "solar.unavailable")} />
       </div>
     );
   }
@@ -286,7 +290,7 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
       { name: ps(lang, "solar.breadcrumb"), url: path },
     ]),
     placeLd(city, prefix, placeLabels(city, lang)),
-    path ? webPageLd({ path, name: ps(lang, "solar.h1", { city: cityLabel, country }), description: ps(lang, "solar.metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: bcp }) : null,
+    path ? webPageLd({ path, name: h1, description: ps(lang, "solar.metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: bcp }) : null,
     path ? datasetLd({
       name: ps(lang, "solar.metaTitle", { city: cityLabel }),
       description: ps(lang, "solar.metaDesc", { city: cityName, country }),
@@ -409,7 +413,7 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
         <span className="text-ink-soft">{ps(lang, "solar.breadcrumb")}</span>
       </nav>
 
-      <ViewHero view="solar" title={ps(lang, "solar.h1", { city: cityLabel, country })} summary={summary} />
+      <ViewHero view="solar" title={h1} summary={summary} />
 
       {/* ── Solar radiation NOW ─────────────────────────────────────────────── */}
       <section className="rounded-3xl glass p-5" aria-labelledby="solar-weather-now-heading">

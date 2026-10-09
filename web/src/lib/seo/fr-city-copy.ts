@@ -87,6 +87,8 @@ import {
   CLIMAT_MECANIQUE_2,
   CLIMAT_NOM,
   HOULE,
+  HUMIDITE,
+  SOLEIL,
   depIn,
   estPageFrFr,
   frSpotFaits,
@@ -95,7 +97,7 @@ import {
   type FrVilleFaits,
   type FrVilleRef,
 } from "./fr-city-facts";
-import { frInterpolate } from "./fr-liaison";
+import { frInterpolate, frKeep } from "./fr-liaison";
 import { frSituation } from "./fr-city-districts";
 import { clampTitle } from "./title-clamp";
 
@@ -565,7 +567,13 @@ export function frCityTitle(label: string, lang: string, place: FrVilleRef): str
   if (!estPageFrFr(lang, place.countryCode)) return undefined;
   const cp = frVilleFaits(place)?.cp;
   const gabarit = cp ? CITY_TITRE.avecCp! : CITY_TITRE.sansCp;
-  return clampTitle(frInterpolate(gabarit, { city: label, cp }, false), undefined, label);
+  const titre = frInterpolate(gabarit, { city: label, cp }, false);
+  // `frKeep` ET PAS `label`, pour la raison écrite au long sous frViewTitle. Ici c'est MESURÉ
+  // comme un non-événement — les deux gabarits ouvrent sur « Météo {city} », aucune préposition
+  // devant la fente, donc sur les 626 lignes de la table l'étiquette est dans la chaîne 626 fois
+  // et `frKeep` la rend telle quelle. Ce qui change, c'est qu'une rédaction future qui écrirait
+  // « Météo à {city} » ne jetterait pas le `keep` en silence.
+  return clampTitle(titre, undefined, frKeep(titre, label));
 }
 
 /**
@@ -630,7 +638,9 @@ export function frCityFaq(
   const faq: Array<{ q: string; a: string }> = [
     {
       q: `Quel type de climat y a-t-il à ${nom} ?`,
-      a: `Un ${climat}, au sens de la typologie de Météo-France. C'est le régime où ${mecanique}. ${nom} se trouve ${dIn} (${f.num}), ${f.cadre}, et c'est à cette échelle départementale que sont publiées les vigilances et que se calculent les normales de saison auxquelles comparer une journée.`,
+      a: f.collectivite
+        ? `Un ${climat}, au sens de la typologie de Météo-France. C'est le régime où ${mecanique}. ${nom} se trouve ${dIn}, en ${f.collectivite}, ${f.cadre}, et il n'y a ici pas de département : les vigilances y sont publiées par Météo-France ${f.collectivite} à l'échelle du territoire, et c'est à cette échelle-là qu'il faut lire une alerte.`
+        : `Un ${climat}, au sens de la typologie de Météo-France. C'est le régime où ${mecanique}. ${nom} se trouve ${dIn} (${f.num}), ${f.cadre}, et c'est à cette échelle départementale que sont publiées les vigilances et que se calculent les normales de saison auxquelles comparer une journée.`,
     },
   ];
   if (f.vent) {
@@ -663,6 +673,30 @@ export function frCityFaq(
         : `Un lac se réchauffe plus vite que la mer et garde malgré tout son retard sur l'air : il atteint son maximum à la fin de l'été, quand les jours ont commencé à raccourcir, et sa profondeur décide de la vitesse à laquelle il remonte au printemps. À ${nom}, ${f.cadre}, c'est pourquoi une belle journée de juin ne garantit pas une eau tiède, et pourquoi l'eau reste douce longtemps après les premières fraîcheurs de l'automne.`,
     });
   }
+  // ── « EST-CE QUE {ville} EST UNE VILLE HUMIDE ? » ET « Y A-T-IL BEAUCOUP DE SOLEIL ? » ──
+  //
+  // Les deux sortent en « Autres questions », mesurées le 09.10.2026 : sur « climat de
+  // bordeaux » et « climat de montpellier » pour la première, sur « climat de montpellier »
+  // (« Montpellier est-elle la ville la plus ensoleillée de France ? ») pour la seconde.
+  //
+  // CE QUE LA PREMIÈRE APPORTE est une distinction, pas un chiffre : « humide » recouvre la
+  // FRÉQUENCE des pluies et leur CUMUL, et les deux ne se suivent pas. Brest mène la première
+  // sans mener le second ; un épisode d'automne apporte à Montpellier en un jour ce que Brest
+  // reçoit en un mois. C'est précisément ce que le chiffre du jour ne dit pas, et le type de
+  // climat tranche laquelle des deux grandeurs on regarde.
+  //
+  // CE QUE LA SECONDE NE FAIT PAS est classer. La question appelle un palmarès et cette table
+  // ne porte pas d'heures d'ensoleillement ; la réponse donne le mécanisme et se tait sur le
+  // rang. Inventer un classement se lirait exactement comme le savoir.
+  faq.push({
+    q: `Est-ce que ${nom} est une ville humide ?`,
+    a: `Cela dépend de ce qu'on appelle humide, et les deux mesures ne vont pas ensemble : une ville peut compter beaucoup de JOURS de pluie et recevoir peu de MILLIMÈTRES, ou l'inverse. Sous le ${climat} qui règne à ${nom}, ${f.cadre}, ${HUMIDITE[f.climat]}. C'est pour cela qu'un classement des villes « les plus pluvieuses » change du tout au tout selon qu'il compte les jours ou les hauteurs d'eau.`,
+  });
+  faq.push({
+    q: `Y a-t-il beaucoup de soleil à ${nom} ?`,
+    a: `Le ${climat} décide moins du total d'heures que de la FAÇON dont le soleil se répartit : ${SOLEIL[f.climat]}. À ${nom}, ${f.cadre}, c'est donc la saison et le régime de ciel qui comptent, plus qu'une moyenne annuelle — et le mois à venir se lit mieux sur les normales de saison que sur un palmarès national.`,
+  });
+
   return faq;
 }
 
@@ -872,6 +906,27 @@ const VUE_TITRES: Record<FrViewTitreVue, Titre> = {
  *
  * Le nom est inséré par frInterpolate, comme le fait ps() pour le français, afin que « à {city} »
  * sorte « au Havre » et non « à Le Havre », et « de {city} » « d'Avignon » et non « de Avignon ».
+ *
+ * ── ET C'EST CETTE CONTRACTION QUI JETAIT LE `keep` (mesuré le 09.10.2026) ────────────────
+ * `clampTitle` ne protège `keep` que s'il le TROUVE : `keepArg && s.includes(keepArg)`. Un
+ * `keep` absent de la chaîne est JETÉ, et la coupure se fait alors sans aucune protection du
+ * nom. Or quatre des six gabarits ci-dessus écrivent « à {city} », et `ownArticle` rend la
+ * forme nue — « Le Mans » devient « au Mans », « Les Abymes » « aux Abymes » : l'étiquette que
+ * l'appelant a passée n'est plus dans le titre. Compté sur les 626 lignes de la table, avec les
+ * étiquettes du magasin de lieux : 30 communes par gabarit, et ce sont les grandes — Le Mans,
+ * Le Havre, Les Sables-d'Olonne, Le Touquet-Paris-Plage, Le Tampon, Les Abymes.
+ *
+ * CE QUE LA MESURE DIT AUSSI, et c'est la moitié qu'il faut écrire : aucune de ces 30 pages ne
+ * perdait son nom. Mesuré le même jour sur les 626 × 6 titres — 0 au-dessus du budget, 0 sans
+ * la forme insérée. La tête de chaque gabarit tient pour le nom le plus large de la table, donc
+ * la coupure tombait au tiret et le nom restait dedans par construction. Ce qui était éteint,
+ * c'était l'ASSURANCE, pas le toit : le jour où une tête s'allonge, ou qu'un gabarit met le
+ * mot-clé avant le nom comme onze langues le font (voir title-clamp.ts), ces 30 communes
+ * perdraient leur nom en silence et partageraient un <title>.
+ *
+ * `frKeep` interroge la CHAÎNE FINIE au lieu de deviner depuis l'étiquette, et c'est nécessaire :
+ * le féminin et l'élidé ne fusionnent PAS — « à La Rochelle », « à L'Aquila » gardent le nom
+ * entier — donc on ne peut pas retirer l'article de l'étiquette à l'aveugle.
  */
 export function frViewTitle(
   view: FrViewTitreVue,
@@ -889,7 +944,8 @@ export function frViewTitle(
   const t = VUE_TITRES[view];
   const cp = t.avecCp ? f?.cp : undefined;
   const gabarit = cp ? t.avecCp! : t.sansCp;
-  return clampTitle(frInterpolate(gabarit, { city: label, cp }, false), undefined, label);
+  const titre = frInterpolate(gabarit, { city: label, cp }, false);
+  return clampTitle(titre, undefined, frKeep(titre, label));
 }
 
 /** Pour le garde-fou : les gabarits bruts. */

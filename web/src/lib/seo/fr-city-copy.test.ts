@@ -50,10 +50,13 @@ import {
   frSpotFaits,
   frVilleFaits,
   estPageFrFr,
-  HOULE } from "./fr-city-facts";
-import { FR_CITY_TITRE, FR_CITY_VIEWS, FR_CITY_GABARITS, FR_SPOT_VIEWS, FR_VUE_TITRE_VUES, frCityCopy, frCityFaq, frCityTitle, frGabarit, frSpotCopy, frViewTitle, frQuartierPhrase } from "./fr-city-copy";
+  HOULE,
+  HUMIDITE,
+  SOLEIL } from "./fr-city-facts";
+import { FR_CITY_TITRE, FR_CITY_VIEWS, FR_CITY_GABARITS, FR_SPOT_VIEWS, FR_VUE_TITRES, FR_VUE_TITRE_VUES, frCityCopy, frCityFaq, frCityTitle, frGabarit, frSpotCopy, frViewTitle, frQuartierPhrase } from "./fr-city-copy";
 import { FR_SITUATIONS } from "./fr-city-districts";
-import { frInterpolate } from "./fr-liaison";
+import { frInterpolate, frKeep } from "./fr-liaison";
+import { localizedCity } from "@/lib/place-i18n";
 import { TITLE_BODY_BUDGET, titleWidth } from "./title-clamp";
 import { BEACHES, SKI, MOUNTAINS } from "@/lib/travel-data";
 import { curatedSlug } from "@/lib/seo/curated";
@@ -135,7 +138,12 @@ describe("fr-city-copy: die Faktentabelle", () => {
     // muessen: was die Datei als Schluessel schreibt, muss die Laufzeit auch als Schluessel
     // kennen.
     const quelle = readFileSync(join(__dirname, "fr-city-facts.ts"), "utf8");
-    const imText = quelle.match(/"(?:fr|re|mq|gp|gf|yt)\/[a-z0-9-]+":/g)?.length ?? 0;
+    // DIE LAENDERLISTE WIRD ABGELEITET, NICHT ABGESCHRIEBEN. Sie stand hier als Literal
+    // `(?:fr|re|mq|gp|gf|yt)`, und als am 09.10.2026 NC und PF zu FR_CC kamen, zaehlte der Test
+    // die fuenf neuen Zeilen nicht mit und wurde rot — fuer die falsche Ursache. Ein Waechter,
+    // dessen Grundgesamtheit man von Hand nachfuehren muss, misst irgendwann die falsche Menge.
+    const codes = [...FR_CC].map((c) => c.toLowerCase()).join("|");
+    const imText = quelle.match(new RegExp(`"(?:${codes})/[a-z0-9-]+":`, "g"))?.length ?? 0;
     expect(imText, "Quelltext und Laufzeit zaehlen verschieden viele Schluessel")
       .toBe(Object.keys(FR_VILLES).length);
   });
@@ -450,7 +458,10 @@ describe("fr-city-copy: die FAQ", () => {
       const faq = frCityFaq("fr", { countryCode: cc.toUpperCase(), name: slug, slug });
       // Eine Frage immer (Klimatyp), dazu je eine fuer den benannten Wind und fuer das
       // Wasser. Beide nur dort, wo die Zeile sie wirklich traegt.
-      const erwartet = 1 + (f.vent ? 1 : 0) + (f.eau ? 1 : 0);
+      // DREI Fragen immer: der Klimatyp, « ville humide » und « beaucoup de soleil » — die
+      // beiden letzten seit dem 09.10.2026, beide im Block « Autres questions » gemessen. Dazu
+      // je eine fuer den benannten Wind und fuer das Wasser, nur wo die Zeile sie traegt.
+      const erwartet = 3 + (f.vent ? 1 : 0) + (f.eau ? 1 : 0);
       if (faq.length !== erwartet) schlecht.push(`${cle}: ${faq.length} Fragen statt ${erwartet}`);
       if (!f.vent && faq.some((x) => /vent souffle/.test(x.q))) schlecht.push(`${cle}: Windfrage ohne Wind`);
       if (!f.eau && faq.some((x) => /température de l'eau/.test(x.q))) schlecht.push(`${cle}: Wasserfrage ohne Wasser`);
@@ -651,6 +662,163 @@ describe("fr-city-copy: die eigenen Titel der Nebenansichten", () => {
     }
     expect(trop).toEqual([]);
     expect(sansNom).toEqual([]);
+  });
+
+  // ── DER NAMENSSCHUTZ, UND WARUM EIN TITLE-CASE-SLUG IHN UNSICHTBAR MACHT ───────────────
+  // Der Test darueber zaehlt mit `nom = slug.split("-").map(…).join("-")`, also mit
+  // « Le-Havre » — EIN Wort. `ownArticle` in fr-liaison.ts liest « Le » und « Les » nur als
+  // eigenes Wort, mit Leerzeichen danach; an einem Bindestrich greift es nicht. Darum ist er
+  // gruen geblieben, waehrend die Route « Le Havre » durchreicht und der Titel « au Havre »
+  // ausliefert: das Etikett steht dann NICHT mehr in der Zeichenkette, und clampTitle verwirft
+  // ein `keep`, das es nicht findet (`keepArg && s.includes(keepArg)`), und schneidet ohne
+  // jeden Namensschutz. Gemessen am 09.10.2026: 30 Gemeinden je `à {city}`-Gabarit.
+  //
+  // Gezaehlt wird darum mit dem Etikett, das die Route wirklich durchreicht — dem Namen des
+  // Ortsspeichers durch `localizedCity`. Der reicht in Frankreich bis 42.294 Einwohner
+  // hinunter; darunter bleibt nur der Slug, und dort wird der fuehrende Artikel als EIGENES
+  // Wort geschrieben, weil genau das die Eigenschaft ist, um die es hier geht. Beide Wege
+  // nennen am Ende dieselben dreissig Schluessel.
+  const ETIKETT = new Map<string, string>();
+  for (const c of OUTLOOK_CITIES) {
+    const cle = `${c.countryCode.toLowerCase()}/${slugify(c.name)}`;
+    if (FR_VILLES[cle] && !ETIKETT.has(cle)) ETIKETT.set(cle, localizedCity(c.name, "fr", c.countryCode));
+  }
+  const titreCase = (s: string) => s.split("-").map((p) => (p ? p[0].toUpperCase() + p.slice(1) : p)).join("-");
+  function etikett(cle: string): string {
+    const vu = ETIKETT.get(cle);
+    if (vu) return vu;
+    const slug = cle.split("/")[1];
+    const m = /^(les|le|la)-(.+)$/.exec(slug);
+    return m ? `${titreCase(m[1])} ${titreCase(m[2])}` : titreCase(slug);
+  }
+
+  /** Das gemessene Leitwort einer Ansicht: alles vor der Fente, ohne die Praeposition, die
+   *  sich mit dem Artikel des Namens verschmelzen kann. Aus dem Gabarit GELESEN und nicht
+   *  abgeschrieben — eine Liste von Hand wuerde beim naechsten Umschreiben still veralten. */
+  function motDeTete(gabarit: string): string {
+    return gabarit.split("{city}")[0].replace(/\s+(?:à|de|du|des|d['’])\s*$/u, "").trim();
+  }
+
+  /** Der rohe, ungekappte Titel — um zu wissen, welche FORM des Namens eingesetzt wurde. */
+  function rohTitel(vue: (typeof FR_VUE_TITRE_VUES)[number], cle: string, label: string): string {
+    const t = FR_VUE_TITRES[vue];
+    const cp = t.avecCp ? frVilleFaits(ortVon(cle))?.cp : undefined;
+    return frInterpolate(cp ? t.avecCp! : t.sansCp, { city: label, cp }, false);
+  }
+
+  it("schuetzt den Namen auch dort, wo die Praeposition seinen Artikel schluckt", () => {
+    // DIE DREISSIG NAMENTLICH. Ohne diese Liste ist der Fall beim naechsten Mal wieder
+    // unsichtbar, und er betrifft nicht irgendwelche Randgemeinden, sondern Le Mans, Le Havre
+    // und Les Sables-d'Olonne. Wird sie rot, ist entweder eine Zeile dazugekommen (dann
+    // gehoert sie hinein) oder die Kontraktion ist verschwunden (dann gehoert sie heraus).
+    const KONTRAHIERT = [
+      "fr/le-blanc", "fr/le-blanc-mesnil", "fr/le-bouscat", "fr/le-cannet", "fr/le-chesnay",
+      "fr/le-creusot", "fr/le-grand-quevilly", "fr/le-havre", "fr/le-kremlin-bicetre",
+      "fr/le-mans", "fr/le-mee-sur-seine", "fr/le-perreux-sur-marne", "fr/le-petit-quevilly",
+      "fr/le-plessis-robinson", "fr/le-puy-en-velay", "fr/le-raincy",
+      "fr/le-touquet-paris-plage", "fr/le-vigan", "fr/les-andelys", "fr/les-lilas",
+      "fr/les-mureaux", "fr/les-sables-dolonne", "fr/les-ulis", "gp/le-gosier", "gp/le-moule",
+      "gp/les-abymes", "mq/le-lamentin", "mq/le-robert", "re/le-port", "re/le-tampon",
+    ];
+    const gemessen = CLES.filter((cle) => {
+      const label = etikett(cle);
+      return !rohTitel("air", cle, label).includes(label);
+    });
+    expect([...gemessen].sort()).toEqual([...KONTRAHIERT].sort());
+
+    for (const cle of gemessen) {
+      const label = etikett(cle);
+      const roh = rohTitel("air", cle, label);
+      // Das Etikett wuerde clampTitle wegwerfen; frKeep liefert die Form, die wirklich drinsteht.
+      expect(roh.includes(label), `${cle}: «${roh}» enthaelt «${label}»`).toBe(false);
+      expect(roh.includes(frKeep(roh, label)), `${cle}: «${roh}»`).toBe(true);
+      for (const vue of FR_VUE_TITRE_VUES) {
+        const t = frViewTitle(vue, label, "fr", ortVon(cle));
+        if (!t) continue;
+        // « Le Mans » → « au Mans »: der Artikel ist weg, der Name selbst muss drin sein.
+        expect(t, `${cle}/${vue}: «${t}»`).toContain(label.replace(/^(?:Le|Les)\s+/, ""));
+        expect(titleWidth(t), `${cle}/${vue} ueber Budget: «${t}»`).toBeLessThanOrEqual(TITLE_BODY_BUDGET);
+      }
+    }
+  });
+
+  it("laesst den weiblichen und den elidierten Artikel IM Namen — er verschmilzt nicht", () => {
+    // Die Gegenprobe, und sie ist der Grund, warum frKeep die FERTIGE Zeichenkette befragt
+    // statt den Artikel vom Etikett abzuziehen: « à La Rochelle » und « à L'Aquila » sind
+    // korrektes Franzoesisch, dort bleibt der Name ganz. Ein `keep`, das blind « La »
+    // abschnitte, waere hier falsch — und bei mehr Orten als bei den dreissig oben.
+    const feminin = CLES.filter((cle) => /^(?:La|L['’])/.test(etikett(cle)));
+    expect(feminin.length).toBeGreaterThan(20);
+    for (const cle of feminin) {
+      const label = etikett(cle);
+      const roh = rohTitel("air", cle, label);
+      expect(roh, `${cle}: «${roh}»`).toContain(label);
+      expect(frKeep(roh, label), cle).toBe(label);
+    }
+  });
+
+  it("liefert auf der GANZEN Tabelle drei Nullen: Budget, eingesetzte Ortsform, Leitwort", () => {
+    // Drei Nullen, keine Schwelle aus dem Zufall. Die mittlere ist die, um die es geht: nicht
+    // « das Etikett steht im Titel » (bei den dreissig oben steht es dort nie), sondern « die
+    // Form, die frInterpolate EINGESETZT hat, hat die Kappung ueberlebt ». Verliert sie ein
+    // Ort, teilen zwei Orte denselben <title>.
+    const trop: string[] = [];
+    const sansNom: string[] = [];
+    const sansTete: string[] = [];
+    let gezaehlt = 0;
+    for (const cle of CLES) {
+      const label = etikett(cle);
+      for (const vue of FR_VUE_TITRE_VUES) {
+        const t = frViewTitle(vue, label, "fr", ortVon(cle));
+        if (!t) continue;
+        gezaehlt++;
+        const roh = rohTitel(vue, cle, label);
+        if (titleWidth(t) > TITLE_BODY_BUDGET) trop.push(`${cle}/${vue}: ${titleWidth(t)} — ${t}`);
+        if (!t.includes(frKeep(roh, label))) sansNom.push(`${cle}/${vue}: «${t}» (roh «${roh}»)`);
+        const tete = motDeTete(FR_VUE_TITRES[vue].avecCp ?? FR_VUE_TITRES[vue].sansCp);
+        if (!t.includes(tete)) sansTete.push(`${cle}/${vue}: «${t}» ohne «${tete}»`);
+      }
+    }
+    expect(gezaehlt).toBeGreaterThan(3000);
+    expect(trop.slice(0, 8).join("\n")).toBe("");
+    expect(sansNom.slice(0, 8).join("\n")).toBe("");
+    expect(sansTete.slice(0, 8).join("\n")).toBe("");
+  });
+
+  // ── UND WARUM DIESER WAECHTER DIE QUELLE LIEST UND NICHT DAS VERHALTEN ──────────────────
+  //
+  // Weil das Verhalten heute IDENTISCH ist. Gemessen am 09.10.2026, 626 Orte mal sechs
+  // Ansichten, einmal mit `label` und einmal mit `frKeep(titre, label)` als `keep`: Zeichen
+  // fuer Zeichen dieselben Titel. Der Grund steht in title-clamp.ts — ein verworfenes `keep`
+  // aendert nur, WELCHEN Trennpunkt die Suche nimmt, und da der Kopf jedes dieser Gabarite
+  // fuer den breitesten Namen der Tabelle passt, war es immer der erste. Wer `frKeep` wieder
+  // durch `label` ersetzt, bekommt von jeder Verhaltenspruefung dieser Datei ein Gruen.
+  //
+  // Die Zusage ist also keine ueber die heutigen Titel, sondern eine ueber die KONSTRUKTION:
+  // der Deckel bekommt die Form, die im Titel steht, und nicht die, von der der Aufrufer
+  // ausgeht. Sie wird gebraucht, sobald ein Kopf laenger wird oder ein Gabarit das Leitwort
+  // vor den Namen setzt, wie es elf Sprachen der gemeinsamen Vorlage tun — dann verlieren
+  // genau die dreissig Gemeinden oben ihren Namen, lautlos und alle gleichzeitig.
+  it("gibt dem Deckel die EINGESETZTE Namensform, nicht das Etikett des Aufrufers", () => {
+    const src = readFileSync(join(__dirname, "fr-city-copy.ts"), "utf8");
+    for (const nom of ["frViewTitle", "frCityTitle"]) {
+      const debut = src.indexOf(`export function ${nom}(`);
+      expect(debut, `${nom} nicht gefunden — umbenannt?`).toBeGreaterThan(-1);
+      const fin = src.indexOf("\n}", debut);
+      const corps = fin === -1 ? src.slice(debut) : src.slice(debut, fin + 2);
+      expect(corps, `${nom}: ruft clampTitle nicht`).toContain("clampTitle(");
+      expect(corps, `${nom}: gibt clampTitle ein keep, das frInterpolate verwandelt haben kann`)
+        .toContain("frKeep(");
+      // UND ZWAR IN JEDEM clampTitle-AUFRUF DIESES RUMPFS, nicht irgendwo darin. Die erste
+      // Fassung dieser Pruefung suchte statt dessen nach dem alten « , label) » mit
+      // /clampTitle\([^)]*,\s*label\)/ — und wurde auf dem FERTIGEN Code rot, weil `[^)]*`
+      // bis in « frKeep(titre » hineinlief und dort sein « , label) » fand. Ein Waechter, der
+      // ueber eine Klammergrenze laeuft, meldet einen Fehler, den es nicht gibt.
+      for (const appel of corps.split("clampTitle(").slice(1)) {
+        const args = appel.slice(0, appel.indexOf(";"));
+        expect(args, `${nom}: clampTitle(${args.slice(0, 60)}…) ohne frKeep`).toContain("frKeep(");
+      }
+    }
   });
 
   it("laesst keine Fente roh stehen", () => {
@@ -1207,5 +1375,167 @@ describe("fr-city-copy: Radar und Hochwasser", () => {
           .toBeUndefined();
       }
     }
+  });
+});
+
+describe("fr-city-copy: « ville humide » und « beaucoup de soleil »", () => {
+  const ortVon2 = (cle: string) => {
+    const [cc, slug] = cle.split("/");
+    return { countryCode: cc.toUpperCase(), name: slug, slug };
+  };
+
+  it("stellt beide Fragen bei JEDER Gemeinde", () => {
+    const fehlt: string[] = [];
+    for (const cle of Object.keys(FR_VILLES)) {
+      const qs = frCityFaq("fr", ortVon2(cle)).map((x) => x.q);
+      if (!qs.some((q) => /ville humide/.test(q))) fehlt.push(`${cle}: ohne Feuchtefrage`);
+      if (!qs.some((q) => /beaucoup de soleil/.test(q))) fehlt.push(`${cle}: ohne Sonnenfrage`);
+    }
+    expect(fehlt.slice(0, 10)).toEqual([]);
+  });
+
+  it("trennt in der Feuchte-Antwort die JOURS vom CUMUL", () => {
+    // Das ist der gemessene Punkt und nicht Stil: « humide » meint zwei Groessen, die
+    // auseinanderlaufen. Brest fuehrt die Zahl der Regentage (« 160 jours par an », Titel der
+    // ersten Seite am 09.10.2026) und fuehrt den Jahresniederschlag NICHT; ein Herbstepisode
+    // bringt Montpellier an einem Tag, was Brest in einem Monat bekommt. Eine Antwort, die den
+    // Unterschied nicht nennt, beantwortet die Frage nicht.
+    for (const cle of Object.keys(FR_VILLES).slice(0, 60)) {
+      const a = frCityFaq("fr", ortVon2(cle)).find((x) => /ville humide/.test(x.q))!.a;
+      expect(a, cle).toMatch(/JOURS/);
+      expect(a, cle).toMatch(/MILLIMÈTRES/);
+    }
+  });
+
+  it("behauptet beim Sonnenschein KEINEN Rang", () => {
+    // Die Frage ruft nach einem Palmares — « Montpellier est-elle la ville la plus ensoleillée
+    // de France ? » —, und diese Tabelle traegt keine Sonnenstunden. Ein Rang waere erfunden.
+    const RANG = /la plus ensoleill|classement|record de soleil|championne|première ville/i;
+    const fautes: string[] = [];
+    for (const cle of Object.keys(FR_VILLES)) {
+      const a = frCityFaq("fr", ortVon2(cle)).find((x) => /beaucoup de soleil/.test(x.q))?.a ?? "";
+      if (RANG.test(a)) fautes.push(`${cle}: ${a.slice(0, 90)}`);
+    }
+    expect(fautes).toEqual([]);
+  });
+
+  it("gibt keinem Klima die Klausel eines anderen", () => {
+    const fautes: string[] = [];
+    for (const [cle, f] of Object.entries(FR_VILLES)) {
+      const faq = frCityFaq("fr", ortVon2(cle));
+      const h = faq.find((x) => /ville humide/.test(x.q))!.a;
+      const s = faq.find((x) => /beaucoup de soleil/.test(x.q))!.a;
+      for (const [c, t] of Object.entries(HUMIDITE)) {
+        if (c !== f.climat && h.includes(t)) fautes.push(`${cle} (${f.climat}) traegt HUMIDITE von ${c}`);
+      }
+      for (const [c, t] of Object.entries(SOLEIL)) {
+        if (c !== f.climat && s.includes(t)) fautes.push(`${cle} (${f.climat}) traegt SOLEIL von ${c}`);
+      }
+    }
+    expect(fautes.slice(0, 10)).toEqual([]);
+  });
+
+  it("setzt in keinem SATZ zwei Doppelpunkte", () => {
+    // Gefunden am 09.10.2026 beim Gegenlesen: die Vorlage endet auf « … se répartit : » und die
+    // mediterrane Klausel fing selbst mit einem Doppelpunkt an — zwei im selben Satz, was im
+    // Franzoesischen nicht geht. Der bestehende Waechter prueft das an den GABARITEN, nicht an
+    // den FAQ-Antworten; hier fehlte er.
+    const fautes: string[] = [];
+    for (const cle of Object.keys(FR_VILLES)) {
+      for (const { q, a } of frCityFaq("fr", ortVon2(cle))) {
+        for (const phrase of a.split(/(?<=[.!?])\s+/)) {
+          if ((phrase.match(/:/g) ?? []).length > 1) {
+            fautes.push(`${cle} — ${q} : « ${phrase.slice(0, 80)} »`);
+          }
+        }
+      }
+    }
+    expect(fautes.slice(0, 8)).toEqual([]);
+    // …und er faengt wirklich etwas: derselbe Satz mit zwei Doppelpunkten muss rot werden.
+    const faux = "A : b : c.";
+    expect(faux.split(/(?<=[.!?])\s+/).some((p) => (p.match(/:/g) ?? []).length > 1)).toBe(true);
+  });
+
+  it("nennt in keiner der beiden Antworten einen MONAT", () => {
+    // « Quel est le mois le plus chaud ? » steht im selben Block und bleibt UNBEANTWORTET: die
+    // Monatsnormalen liegen in einem geladenen ClimateSite (climate-city-facts), nicht in
+    // dieser Tabelle, und frCityFaq ist synchron. Die Klimaseite zeigt sie dort, wo sie da
+    // sind. Eine geratene Antwort laese sich wie eine gewusste — dieselbe Begruendung, aus der
+    // am 05.10. die Frage nach der besten Reisezeit abgelehnt wurde.
+    const MOIS = /\b(janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)\b/i;
+    const fautes: string[] = [];
+    for (const cle of Object.keys(FR_VILLES)) {
+      for (const x of frCityFaq("fr", ortVon2(cle))) {
+        if (/ville humide|beaucoup de soleil/.test(x.q) && MOIS.test(x.a)) fautes.push(`${cle}: ${x.q}`);
+      }
+    }
+    expect(fautes).toEqual([]);
+  });
+});
+
+describe("fr-city-facts: die Kollektivitaeten des Pazifiks", () => {
+  /** Die fuenf Slugs, die die SITEMAP am 09.10.2026 unter new-caledonia/ und
+   *  french-polynesia/ fuehrte. Alle fuenf in Produktion gesondet: 200, kein noindex,
+   *  535 bis 560 KB. Wie bei den DROM steht die Liste HIER und nicht in der Quelle. */
+  const SITEMAP_COM: ReadonlyArray<[string, string]> = [
+    ["nc", "noumea"], ["nc", "mont-dore"],
+    ["pf", "papeete"], ["pf", "faaa"], ["pf", "punaauia"],
+  ];
+  const ortC = (cc: string, slug: string) => ({ name: slug, slug, countryCode: cc.toUpperCase() });
+
+  it("fuehrt jeden der fuenf", () => {
+    const fehlt = SITEMAP_COM.filter(([cc, s]) => !FR_VILLES[`${cc}/${s}`]).map(([cc, s]) => `${cc}/${s}`);
+    expect(fehlt).toEqual([]);
+    for (const cc of ["NC", "PF"]) expect(FR_CC.has(cc), cc).toBe(true);
+  });
+
+  it("spricht dort NICHT von einem Departement", () => {
+    // Das ist der ganze Grund fuer das Feld `collectivite`. Die Nouvelle-Caledonie und die
+    // Polynesie francaise haben keines, und der Satz, den die FAQ ueberall sonst schreibt —
+    // « c'est à cette échelle départementale que sont publiées les vigilances » — waere dort
+    // schlicht falsch: die Vigilances kommen von Météo-France Nouvelle-Calédonie und
+    // Météo-France Polynésie française, auf der Ebene des TERRITORIUMS.
+    const fautes: string[] = [];
+    for (const [cc, slug] of SITEMAP_COM) {
+      const f = FR_VILLES[`${cc}/${slug}`];
+      expect(f.collectivite, `${cc}/${slug} ohne collectivite`).toBeTruthy();
+      for (const { q, a } of frCityFaq("fr", ortC(cc, slug))) {
+        if (/départemental|du département|le département/i.test(a)) fautes.push(`${cc}/${slug} — ${q}`);
+        // Und die Territoriumsnummer darf nie neben der Provinz stehen: 988 bezeichnet die
+        // Nouvelle-Caledonie, nicht die Province Sud.
+        if (new RegExp(`${f.dep}\\s*\\(${f.num}\\)`).test(a)) fautes.push(`${cc}/${slug}: ${f.dep} (${f.num})`);
+      }
+    }
+    expect(fautes).toEqual([]);
+  });
+
+  it("nennt dafuer die Kollektivitaet und ihren Wetterdienst", () => {
+    for (const [cc, slug] of SITEMAP_COM) {
+      const f = FR_VILLES[`${cc}/${slug}`];
+      const a = frCityFaq("fr", ortC(cc, slug))[0].a;
+      expect(a, `${cc}/${slug}`).toContain(f.collectivite!);
+      expect(a, `${cc}/${slug}`).toContain("Météo-France");
+    }
+  });
+
+  it("laesst den Departementssatz ueberall sonst stehen", () => {
+    // Die Gegenprobe: ohne sie misst der Test nur sich selbst.
+    const lyon = frCityFaq("fr", { name: "Lyon", slug: "lyon", countryCode: "FR" })[0].a;
+    expect(lyon).toContain("départementale");
+    const saintDenis = frCityFaq("fr", { name: "Saint-Denis", slug: "saint-denis", countryCode: "RE" })[0].a;
+    expect(saintDenis).toContain("départementale");
+  });
+
+  it("traegt den vom SERP gemessenen Code postal", () => {
+    // Gemessen am 09.10.2026: « Meteo Nouméa (98800) - Province Sud », « Meteo Papeete (98714)
+    // - Iles du Vent ». Zwei Gemeinden tragen zwei amtliche Codes, und die SERP hat getrennt.
+    expect(FR_VILLES["nc/noumea"].cp).toBe("98800");
+    expect(FR_VILLES["pf/papeete"].cp).toBe("98714");
+    expect(FR_VILLES["nc/mont-dore"].cp).toBe("98809");
+    expect(FR_VILLES["pf/punaauia"].cp).toBe("98718");
+    // …und NICHT 98717: dieser Code, den zwei Konkurrenztitel fuer Punaauia schreiben, steht in
+    // der amtlichen Basis von La Poste ueberhaupt nicht. Die SERP gibt die Konvention, nicht
+    // die Zahlen.
+    expect(FR_VILLES["pf/punaauia"].cp).not.toBe("98717");
   });
 });

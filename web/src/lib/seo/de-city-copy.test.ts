@@ -10,7 +10,7 @@
 // Ansichten, die am Ende denselben Absatz liefern. Beides macht aus einer Maßnahme gegen
 // Near-Duplicate-Inhalte ihr Gegenteil.
 import { describe, it, expect } from "vitest";
-import { deCityCopy, deCityProfile, deCityTitle, deVariantTitle, deVerticalLead, deViewTitle, DE_CITY_VIEWS, DE_VARIANTEN, DE_CITY_VORLAGEN, DE_TITEL_ANSICHTEN, type DeCityView } from "./de-city-copy";
+import { deCityCopy, deCityProfile, deCityTitle, deVariantTitle, deVerticalLead, deViewTitle, DE_CITY_VIEWS, DE_VARIANTEN, DE_CITY_VORLAGEN, DE_TITEL_ANSICHTEN, type DeCityView, deViewH1, DE_H1_VIEWS } from "./de-city-copy";
 import { clampTitle, titleWidth, TITLE_BUDGET, TITLE_BODY_BUDGET, TITLE_SUFFIX_WIDTH } from "./title-clamp";
 import { DE_STADT_FAKTEN, DE_BUNDESLAENDER, deStadtFakten } from "./de-city-facts";
 import { DE_ORTSLAGEN } from "./de-city-districts";
@@ -554,7 +554,7 @@ describe("Titel der deutschen Stadtseiten", () => {
       const roh = deCityTitle(label, "de", { countryCode: "DE", name: label, slug: "berlin" })!;
       const title = clampTitle(roh);
       if (!title.startsWith(`Wetter ${label}`)) schlecht.push(`${label}: Kopf verloren – „${title}"`);
-      if (!/heute|morgen|16-Tage/.test(title)) schlecht.push(`${label}: kein Zeitfenster übrig – „${title}"`);
+      if (!/heute|morgen|16[\s-]Tage/.test(title)) schlecht.push(`${label}: kein Zeitfenster übrig – „${title}"`);
       // EINE GEMESSENE AUSNAHME, keine aufgeweichte Regel. clampTitle kürzt den Schwanz, aber
       // NIE den Ortsnamen – das ist Absicht und steht so in title-clamp.ts. Bleibt der Titel
       // trotzdem über dem Budget, liegt es an der Länge des Namens.
@@ -581,15 +581,29 @@ describe("Titel der deutschen Stadtseiten", () => {
 
   it("behält für die meisten deutschen Städte das 16-Tage-Fenster", () => {
     // Eine Ratsche, keine Null: ein langer Ortsname MUSS den Schwanz kürzen dürfen, und genau
-    // dafür steht das Trennzeichen vor dem 16-Tage-Trend und nicht dahinter. Gemessen am
-    // 05.10.2026 über die 124 Namen des Korpus: 105 behalten ihn, 19 sind zu lang dafür
-    // (Bergisch Gladbach, Frankfurt am Main, Ludwigshafen am Rhein, Schwäbisch Gmünd …).
-    // Vorher waren es ZWEI – Hof und Ulm, die beiden kürzesten Namen im Korpus. Bei den
-    // anderen 122 fiel der Begriff mit der höchsten gemessenen Nachfrage aus dem Titel.
-    // Die Zahl darf steigen, nie fallen.
-    const mit16 = SLUGS.map((s) => clampTitle(deCityTitle(nameVonSlug(s), "de", { countryCode: "DE", name: "X", slug: s })!))
-      .filter((t) => t.includes("16-Tage")).length;
-    expect(mit16, `nur ${mit16} von ${SLUGS.length} Titeln führen das 16-Tage-Fenster`).toBeGreaterThanOrEqual(105);
+    // dafür steht das Trennzeichen vor dem Horizontwort und nicht dahinter.
+    //
+    // GEPRÜFT WIRD MIT EINEM REGEX, nicht mit einer Zeichenkette. Die erste Fassung suchte
+    // `.includes("16-Tage")`; als der Schwanz am 09.10.2026 auf „16 Tage“ (mit Leerzeichen)
+    // verkürzt wurde, hätte sie NULL gefunden und wäre rot geworden — während die Zahl in
+    // Wahrheit von 482 auf 566 STIEG. Ein Wächter, der auf dem Wortlaut sitzt, meldet die
+    // Verbesserung als Ausfall.
+    //
+    // Messreihe:
+    //   05.10.  124 Namen, Schwanz „– 16-Tage-Trend“     105 behalten ihn (vorher: ZWEI)
+    //   06.10.  489 Namen, derselbe Schwanz              385
+    //   09.10.  603 Namen, derselbe Schwanz              482  (121 verloren ihn)
+    //   09.10.  603 Namen, Schwanz „– 16 Tage“           566  (+84, Kosten: keine)
+    //
+    // Die Zahl darf steigen, nie fallen — und weil der Korpus wächst, steht der ANTEIL daneben:
+    // 566/603 sind 93,9 %.
+    const titel = SLUGS.map((s) => clampTitle(deCityTitle(nameVonSlug(s), "de", { countryCode: "DE", name: "X", slug: s })!));
+    const mit16 = titel.filter((t) => /16[\s-]Tage/.test(t)).length;
+    expect(mit16, `nur ${mit16} von ${SLUGS.length} Titeln führen das Horizontwort`).toBeGreaterThanOrEqual(560);
+    expect(mit16 / SLUGS.length, `Anteil ${(mit16 / SLUGS.length * 100).toFixed(1)} %`).toBeGreaterThanOrEqual(0.9);
+    // Und „morgen“ darf dabei nicht verloren gehen — das war der Preis der verworfenen Variante
+    // „heute – 16 Tage & morgen“ (601 Horizont, aber 37 Namen ohne „morgen“).
+    expect(titel.filter((t) => t.includes("morgen")).length, "„morgen“ fehlt in Titeln").toBe(SLUGS.length);
   });
 });
 
@@ -1019,8 +1033,34 @@ describe("Lagesatz für deutsche Orte ohne Fakteneintrag", () => {
     deCityProfile("de", { countryCode: "DE", slug, name: name(slug) })!;
 
   it("hat Einträge, und zwar eine dreistellige Zahl", () => {
-    // Eine Sonde, die nichts liest, ist grün und wertlos. 132 bei der Einführung.
-    expect(ORTE.length).toBeGreaterThan(100);
+    // Eine Sonde, die nichts liest, ist grün und wertlos. 132 bei der Einführung (08.10.2026),
+    // 137 nach der Erweiterung der Reichweite auf 22 km (09.10.). Die Zahl darf steigen.
+    expect(ORTE.length).toBeGreaterThanOrEqual(137);
+  });
+
+  it("wählt den Bezugsort nicht blind nach Nähe", () => {
+    // Die Zusage ist konkret: die Stadtteile, deren Anker am 09.10.2026 auf einen Vorort zeigte,
+    // zeigen jetzt auf ihre Stadt. Das ist die Liste, die den Mangel ausgelöst hat – sie steht
+    // hier als Zusage, damit eine Neuerzeugung der Tabelle sie nicht still zurückdreht.
+    const SOLL: Record<string, string> = {
+      poppenbuttel: "Hamburg", sasel: "Hamburg", schnelsen: "Hamburg",
+      zehlendorf: "Berlin", staaken: "Berlin", vegesack: "Bremen",
+      ohligs: "Solingen", kalk: "Köln", "stuttgart-muhlhausen": "Stuttgart",
+      lutgendortmund: "Dortmund",
+      // Und die drei, die absichtlich bei ihrem Nachbarort bleiben – die Zahlen stehen im
+      // Dateikopf von de-city-districts.ts. Sie sind mit aufgeführt, damit ein stilles
+      // Verschieben der Decke auffällt.
+      buer: "Gladbeck", langendreer: "Witten", wattenscheid: "Gelsenkirchen",
+      // Und die vier, bei denen der NÄCHSTE schon der richtige war.
+      neheim: "Arnsberg", opladen: "Leverkusen", gonsenheim: "Mainz", neubruck: "Grevenbroich",
+    };
+    const falsch: string[] = [];
+    for (const [slug, ort] of Object.entries(SOLL)) {
+      const l = DE_ORTSLAGEN[slug];
+      if (!l) falsch.push(`${slug}: fehlt in der Tabelle`);
+      else if (l.ort !== ort) falsch.push(`${slug}: ${l.ort} statt ${ort}`);
+    }
+    expect(falsch.join("\n"), `${falsch.length} Bezugsorte abweichend`).toBe("");
   });
 
   it("liefert nichts in einer anderen Sprache und nichts außerhalb Deutschlands", () => {
@@ -1055,12 +1095,14 @@ describe("Lagesatz für deutsche Orte ohne Fakteneintrag", () => {
   });
 
   it("bleibt innerhalb der gemessenen Reichweite", () => {
-    // Über 15 km ist der Ort kein brauchbarer Anker mehr, und darunter ist die Himmelsrichtung
-    // bei weniger als 2 km Rauschen – darum fängt der Satz dort anders an.
+    // Über 22 km ist der Ort kein brauchbarer Anker mehr, und darunter ist die Himmelsrichtung
+    // bei weniger als 2 km Rauschen – darum fängt der Satz dort anders an. Die Reichweite war
+    // bis zum 09.10.2026 15 km; das schloss fünf indexierbare Seiten aus, darunter `bergedorf`
+    // mit der stärksten Nachfrage der Menge.
     for (const s of ORTE) {
       const l = DE_ORTSLAGEN[s];
       expect(l.km, `${s}: ${l.km} km`).toBeGreaterThan(0);
-      expect(l.km, `${s}: ${l.km} km`).toBeLessThanOrEqual(15);
+      expect(l.km, `${s}: ${l.km} km`).toBeLessThanOrEqual(22);
       if (l.km < 2) expect(satz(s), s).toContain("mitten in");
       // ASCII-blind war die erste Fassung: sie prüfte „ost" und „sued", die Richtung heißt
       // aber „östlich" und „südlich". Hier stehen die acht Adjektive ausgeschrieben.
@@ -1128,5 +1170,55 @@ describe("Lagesatz für deutsche Orte ohne Fakteneintrag", () => {
       expect(t, s).not.toContain("—");
       expect(t, s).not.toMatch(/\s{2}/);
     }
+  });
+});
+
+describe("deutsche H1 der Nebenansichten", () => {
+  it("deckt genau die zwei Ansichten, deren Titel ein anderes Produktwort trug", () => {
+    expect(DE_H1_VIEWS.slice().sort()).toEqual(["climate", "solar"]);
+    // Die anderen vier trugen das richtige Wort schon – das war gemessen, nicht geraten, und
+    // meine erste Behauptung („alle sechs H1 sind veraltet") war falsch.
+    for (const schon of ["rain", "uv", "pollen", "air"]) {
+      expect(deViewH1(schon, "Dortmund", "Deutschland", "de", { countryCode: "DE" }), schon).toBeUndefined();
+    }
+  });
+
+  it("trägt dasselbe Produktwort wie der Titel derselben Ansicht", () => {
+    // Das ist der ganze Zweck: Titel und Überschrift dürfen nicht auseinanderlaufen.
+    const PAARE: [string, string][] = [["solar", "Solarwetter"], ["climate", "Klimatabelle"]];
+    for (const [view, wort] of PAARE) {
+      const titel = deViewTitle(view, "Dortmund", "de", { countryCode: "DE" })!;
+      const h1 = deViewH1(view, "Dortmund", "Deutschland", "de", { countryCode: "DE" })!;
+      expect(titel, `${view}: Titel ohne ${wort}`).toContain(wort);
+      expect(h1, `${view}: H1 ohne ${wort}`).toContain(wort);
+      // Und die alten Wörter dürfen nicht zurückkommen.
+      expect(h1, `${view}: altes Wort in der H1`).not.toMatch(/Solar-Prognose|Klima von/);
+      // Die H1 bleibt ein deutscher Satz und wird kein Suchschlitz.
+      expect(h1, `${view}: H1 nennt den Ort nicht`).toContain("Dortmund");
+      expect(h1, `${view}: H1 nennt das Land nicht`).toContain("Deutschland");
+    }
+  });
+
+  it("liefert nichts außerhalb von de+DE", () => {
+    for (const lang of ["en", ...TRANSLATION_LANGS].filter((l) => l !== "de")) {
+      expect(deViewH1("solar", "Dortmund", "Deutschland", lang, { countryCode: "DE" }), lang).toBeUndefined();
+    }
+    for (const cc of ["AT", "CH", "IT", ""]) {
+      expect(deViewH1("solar", "Zürich", "Schweiz", "de", { countryCode: cc }), cc).toBeUndefined();
+    }
+  });
+
+  it("wird an JEDER H1-Stelle beider Komponenten benutzt, auch im JSON-LD", () => {
+    // Eine sichtbare Überschrift und ein `webPageLd.name`, die auseinanderlaufen, sind schlimmer
+    // als beide alt: dann behauptet der strukturierte Teil etwas anderes als die Seite. Geprüft
+    // wird darum, dass die gemeinsame Vorlage an KEINER Stelle mehr direkt aufgerufen wird.
+    const solar = readFileSync(join(__dirname, "..", "..", "components", "seo", "SolarWeather.tsx"), "utf8");
+    expect(solar, "SolarWeather ruft deViewH1 nicht auf").toContain('deViewH1("solar"');
+    expect((solar.match(/ps\(lang, "solar\.h1"/g) ?? []).length,
+      "solar.h1 wird noch direkt aufgerufen – nur der Rückfall darf das").toBe(1);
+    const klima = readFileSync(join(__dirname, "..", "..", "components", "seo", "ClimateCityView.tsx"), "utf8");
+    expect(klima, "ClimateCityView ruft deViewH1 nicht auf").toContain('deViewH1("climate"');
+    expect((klima.match(/p\("climate\.city\.h1"/g) ?? []).length,
+      "climate.city.h1 wird noch direkt aufgerufen – nur der Rückfall darf das").toBe(1);
   });
 });
