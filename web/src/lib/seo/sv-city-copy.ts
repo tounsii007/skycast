@@ -67,9 +67,12 @@
 //
 //   1. JEDE ANSICHT SPRICHT IHR EIGENES GEMESSENES SCHWEDISCHES PRODUKTWORT. Die Nowcast-Seite
 //      sagt `regnradar` (Trends 16–100 über das Jahr; der ausgelieferte Titel sagte „Regn nu",
-//      was niemand tippt). Die Pollenseite sagt `pollenprognos` und nennt BJÖRK und GRÄS — nicht
-//      Oliven und Ambrosia, die die geteilte schwedische Beschreibung bis heute auflistet,
-//      obwohl in Schweden keine Olive blüht. Die Luftseite sagt `luftkvalitet` und nennt
+//      was niemand tippt). Die Pollenseite sagt `pollenprognos` und erzählt den schwedischen
+//      Jahreslauf — hassel und al, dann BJÖRK als die große Welle, dann gräs und gråbo —
+//      statt die sechs Datenreihen aufzuzählen, die die Kacheln ohnehin zeigen (ein erster
+//      Durchgang hielt „oliv" in der geteilten Beschreibung für einen Sachfehler; das war
+//      falsch gelesen, die Liste beschreibt die DATEN und nicht die schwedische Flora).
+//      Die Luftseite sagt `luftkvalitet` und nennt
 //      partiklar, kvävedioxid und ozon. Die Solarseite sagt `soltimmar` — und dort ist das
 //      beherrschende Beiwort `december` (21 von 32 Orten), was keine andere Sprache dieses
 //      Projekts kennt und was die nordische Frage überhaupt ist.
@@ -130,6 +133,10 @@ import { clampTitle, titleWidth, TITLE_BODY_BUDGET } from "./title-clamp";
  *  er erreicht Leser, und mehr behauptet diese Datei über ihn auch nicht. Die Reihenfolge der
  *  Arbeit richtete sich nach der oberen Zeile. */
 export type SvCityView =
+  /** Die HAUPTseite, /sv/weather/sweden/<slug> — kein Nebenansichts-Absatz, sondern das
+   *  Ortsporträt, das `CityWeather` im Rumpf und die Route als Lead der Beschreibung setzt.
+   *  Siehe den Block „DAS PORTRÄT DER HAUPTSEITE" weiter unten. */
+  | "weather"
   | "nowcast"
   | "pollen"
   | "air"
@@ -172,6 +179,38 @@ export interface SvCityPlace {
 type Templates = readonly [string, string, string];
 
 const TEMPLATES: Record<SvCityView, Templates> = {
+  // ── DAS PORTRÄT DER HAUPTSEITE ──────────────────────────────────────────────────────────
+  //
+  // WARUM ES DAS BRAUCHT, und warum es der groesste Posten dieser Charge ist: die Hauptseite
+  // ist die EINZIGE Seite eines schwedischen Ortes, die unter 50.000 Einwohnern ueberhaupt
+  // indexiert — fuer alle 76 Sitemap-Orte. Ein handgeschriebenes Porträt haben davon ZWOELF
+  // (city-desc-overrides fuehrt gothenburg, helsingborg, jonkoping, linkoping, malmo, orebro,
+  // sollentuna, stockholm, umea, uppsala, vasteras, visby). Die uebrigen 64 bekamen als
+  // Beschreibung die auf 160 Zeichen gekappte geteilte Vorlage — also ein Satzfragment ohne
+  // ein einziges ortsbezogenes Wort. Genau derselbe Fall, den de-city-copy mit `deCityProfile`
+  // und fi-city-copy mit `fiCityCopy("weather", …)` geloest haben.
+  //
+  // DIE ZWOELF BEHALTEN IHRES: `cityDescOverride` steht in beiden Ketten VOR dieser Schicht,
+  // in der Route wie in CityWeather. Diese Vorlage fuellt die Luecke, sie ersetzt nichts.
+  //
+  // WAS GEPRUEFT WURDE, UND ZWAR AM META-SCHNITT UND NICHT AM ABSATZ. `composeMetaDesc` kappt
+  // den Lead an einer Klauselgrenze innerhalb eines weichen Budgets und haengt dann die
+  // Vorlage an. Ein Absatz, der sich schoen liest, kann dabei nach dem Ortsnamen abgeschnitten
+  // werden und als Apposition enden — der dokumentierte Fehler aus der Portraet-Durchsicht.
+  // Die drei Formen hier sind deshalb so gebaut, dass der ERSTE Satz allein schon etwas sagt
+  // und kurz genug ist, um den Schnitt zu ueberleben, und sie sind ueber alle 75 Orte GEGEN
+  // DEN SCHNITT durchgerechnet, nicht gegen den Absatz.
+  //
+  // UND SIE SIND KEINE TEILMENGE EINER ANSICHT. Jede Nebenansicht traegt ENTWEDER `signature`
+  // ODER `second`; dieses Porträt traegt BEIDE. Damit teilt es mit jeder einzelnen Ansicht
+  // hoechstens die Haelfte und mit keiner das Ganze — sonst stuenden zwei Seiten desselben
+  // Ortes mit demselben Text. Dieselbe Regel, die die niederlaendische Schicht gezogen hat.
+  weather: [
+    "{name} ligger i {lan}, {setting}. {Signature}. {Second} — och det är den kombinationen som avgör hur en dag här skiljer sig från en dag några mil bort.",
+    "{name} i {lan} får sitt väder från ett läge {setting}. {Signature}. {Second}.",
+    "{name} i {lan} ligger {setting}, och det syns i vädret året om. {Signature}. {Second}.",
+  ],
+
   // ── REGNRADAR ───────────────────────────────────────────────────────────────────────────
   // Das Produktwort ist `regnradar`, gemessen: Trends SE 16 im Mai und bis 100 im Hochsommer,
   // und in der Autocomplete mit Ortsnamen direkt dahinter („regnradar stockholm",
@@ -189,12 +228,19 @@ const TEMPLATES: Record<SvCityView, Templates> = {
   // stockholm, göteborg, malmö, örebro, eskilstuna, umeå, uppsala und sundsvall direkt hinter
   // dem Wort, und `idag` ist bei 8 von 32 Orten die erste Fortsetzung.
   //
-  // DIE ARTEN SIND DIE SCHWEDISCHEN, und das ist eine Korrektur. Die geteilte schwedische
-  // Beschreibung listet bis heute „gräs, björk, gråbo, ambrosia, OLIV och al" — Olive blüht in
-  // Schweden nicht, und Ambrosia ist hier eine Randerscheinung. Die SERP und die nationale
-  // Messstelle (Palynologiska laboratoriet am Naturhistoriska riksmuseet) nennen die Reihe
-  // hassel und al im Vorfrühling, björk als die große Welle im Spätfrühling, gräs im
-  // Frühsommer und gråbo im Spätsommer. Björk ist das dominierende Allergen.
+  // DIE ARTEN SIND DIE SCHWEDISCHEN, und das ist eine Gewichtung, keine Korrektur. Die
+  // geteilte Beschreibung nennt „gräs, björk, gråbo, ambrosia, oliv och al", und das ist
+  // RICHTIG: es sind genau die sechs CAMS-Reihen, die die Seite als Kacheln zeigt
+  // (Pollen.tsx, `TYPES`). Ein erster Durchgang hielt „oliv" für einen Sachfehler, weil in
+  // Schweden keine Olive blüht — das war falsch gelesen: die Liste beschreibt die DATEN,
+  // nicht die Flora, und die Olivenreihe steht hier eben nahe null.
+  //
+  // Der Absatz wählt trotzdem andere Wörter, und zwar aus einem anderen Grund: eine Kachel
+  // aufzuzählen hilft keinem Allergiker. Die SERP und die nationale Messstelle
+  // (Palynologiska laboratoriet am Naturhistoriska riksmuseet) erzählen den schwedischen
+  // JAHRESLAUF — hassel und al im Vorfrühling, björk als die große Welle im Spätfrühling,
+  // gräs im Frühsommer, gråbo zuletzt —, und björk ist dabei das dominierende Allergen.
+  // Das sagt der Absatz, weil es das ist, was die Kacheln nicht sagen können.
   pollen: [
     "Pollenprognosen för {name} följer vädret, och vädret följer ett läge {setting}. {Signature}. I {lan} öppnar hassel och al säsongen redan i förvåren, björken tar över och står för den stora vågen i maj, gräset kommer i försommaren och gråbon sist av dem.",
     "{name} ligger {setting}. {Second}. För den som är allergisk är tidpunkten själva frågan: björksäsongen flyttar sig med värmen och inte med almanackan, och den kan skilja ett par veckor mellan två år i rad.",

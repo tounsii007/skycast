@@ -367,7 +367,7 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
   const ruContext = ruCityCopy("wind", lang, city);
   // Och den svenska paragrafen, för svenska orter på den svenska versionen av den här sidan
   // (lib/seo/sv-city-copy). Den talar vyns egna MÄTTA svenska produktord — `regnradar`,
-  // `pollenprognos` med björk och gräs i stället för oliv och ambrosia, `medeltemperatur`
+  // `pollenprognos` med björkens årscykel i stället för en uppräkning av datalagren,
   // i stället för `klimat`, `soltimmar` med december som det ord marknaden faktiskt lägger
   // till — och den nämner LÄNET, som varje svensk konkurrent bär och som våra sidor inte
   // nämnde någonstans i löpande text. undefined överallt annars, Finland och Åland
