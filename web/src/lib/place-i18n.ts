@@ -15,6 +15,7 @@ import { JA_CITY_NAMES } from "./place-ja-city-names";
 import { DEST_EXONYMS } from "./place-dest-exonyms";
 import { MAJOR_EXONYMS, QUALIFIED_NAME_EXONYMS } from "./place-major-exonyms";
 import { GREEK_EXONYMS } from "./place-greek-exonyms";
+import { RUSSIAN_EXONYMS } from "./place-russian-exonyms";
 import { CH_CITY_NAMES } from "./place-ch-city-names";
 import { EU_REGION_EXONYMS } from "./place-region-exonyms";
 import { pinnedRegionName } from "./region-names";
@@ -745,6 +746,36 @@ for (const [en, n] of Object.entries(GREEK_EXONYMS)) {
     registerSpellings(entry);
   } else {
     registerSpellings({ en, el: n.el });
+  }
+}
+
+// Russlands eigene Städte auf Russisch. Derselbe Fall wie Griechenland darüber, nur größer: am
+// 09.10.2026 wurden alle 813 russischen Slugs der Sitemap live gelesen, und 767 von ihnen
+// druckten ihren Ortsnamen LATEINISCH mitten in russischem Text — „Revda (Свердловская
+// область): погода сегодня" im Titel, „Abakan" im H1 und im Breadcrumb-JSON-LD. Der String, den
+// ein russischer Suchender abgleicht, stand auf diesen Seiten nirgends. Gleicher Einhang wie
+// GREEK_EXONYMS und für dieselbe Form von Tabelle (eine Sprachspalte über die Orte eines
+// Landes), FÜLLEND, damit eine kuratierte oder abgenommene Schreibung gewinnt: Москва,
+// Санкт-Петербург, Казань, Новосибирск und 42 weitere haben ihre schon und behalten sie.
+//
+// Nur `ru` wird geschrieben; die anderen 33 Sprachen sehen byteidentische Ausgabe.
+//
+// UND HIER WIRD NICHTS FESTGENAGELT — kein `EXONYM_CC`-Eintrag, anders als bei der japanischen
+// und der griechischen Schicht. `ru` führt in lang-country.ts RU, BY, KZ und KG; ein
+// gleichnamiger Ort in Belarus, Kasachstan oder Kirgistan SOLL seinen russischen Namen tragen.
+// Dazu ist die russische Form hier keine Übersetzung, sondern die kyrillische Schreibung
+// desselben Wortes, also auch für einen gleichnamigen Ort anderswo richtig: gemessen tragen 11
+// der 170 Namen außerhalb der russophonen Länder noch einen zweiten Ort (Armavir AM 29.700,
+// Dimitrovgrad BG 38.015, Pushkino AZ 18.182, Derbent TR, Tula IT/MX, Ivanovo BG/HR …), und
+// Армавир, Димитровград, Пушкино, Дербент sind dort genau das, was eine russische Seite setzen
+// würde. Die Begründung steht ausführlich im Kopf von place-russian-exonyms.ts.
+for (const [en, n] of Object.entries(RUSSIAN_EXONYMS)) {
+  const entry = CITY_LOOKUP.get(en.toLowerCase());
+  if (entry) {
+    if (!entry.ru) entry.ru = n.ru;
+    registerSpellings(entry);
+  } else {
+    registerSpellings({ en, ru: n.ru });
   }
 }
 

@@ -58,6 +58,7 @@ import { nlCityFaq, nlCityProfile } from "@/lib/seo/nl-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { jaCityCopy } from "@/lib/seo/ja-city-copy";
 import { elCityCopy, elCityFaq } from "@/lib/seo/el-city-copy";
+import { ruCityCopy } from "@/lib/seo/ru-city-copy";
 import { deCityCopy, deCityProfile } from "@/lib/seo/de-city-copy";
 import { alpineCityCopy } from "@/lib/seo/alpine-city-copy";
 import { citySiteParagraph } from "@/lib/seo/city-site-facts";
@@ -948,7 +949,14 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         // the chain because it is the widest of the English doors: 144 of the 186 cities over
         // 50,000 in those four countries carry no hand-written portrait, so their main page had
         // no place-specific sentence at all — only the latitude paragraph every city shares.
-        ?? naCityCopy("weather", lang, city));
+        ?? naCityCopy("weather", lang, city)
+        // Und der russische Absatz fuer russische Orte, zuletzt in der Kette, weil es die
+        // breiteste Tuer dieser Charge ist: von den 63 Staedten ab 300.000 Einwohnern haben nur
+        // SECHS ein handgeschriebenes Portrait (Moskau, Sankt Petersburg, Nowosibirsk,
+        // Jekaterinburg, Kasan, Sotschi). Die anderen 57 trugen auf ihrer Hauptseite — der
+        // einzigen, die unter 50.000 Einwohnern ueberhaupt indexiert — keinen ortseigenen Satz,
+        // und ihr NAME stand dort lateinisch. Siehe lib/seo/ru-city-copy.
+        ?? ruCityCopy("weather", lang, city));
 
   // Up to two derived sentences about THIS city right now, at most one per family, silent where the
   // week supports nothing worth saying — which on this pool is the common case, by design.

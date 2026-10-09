@@ -33,6 +33,7 @@ import { lusoCityCopy, lusoCityTitle } from "@/lib/seo/lusofonia-city-copy";
 import { itCityCopy, itCityTitle } from "@/lib/seo/it-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { elCityCopy, elCityTitle } from "@/lib/seo/el-city-copy";
+import { ruCityCopy, ruCityTitle } from "@/lib/seo/ru-city-copy";
 import { jaCityCopy, jaCityTitle } from "@/lib/seo/ja-city-copy";
 import { composeMetaDesc, fitMetaDesc } from "@/lib/seo/meta-description";
 
@@ -178,7 +179,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // primeira pagina titulam todos a 14 dias, e as duas listas de pesquisas relacionadas pedem
     // «amanha» e «chuva <lugar> hoje». Ver lib/seo/lusofonia-city-copy (lusoCityTitle).
     const lusoTitle = variant ? undefined : lusoCityTitle(label, lang, r.city);
-    const title = clampTitle(alpineTitle ?? deTitle ?? frTitle ?? maghrebTitle ?? ptTitle ?? brTitle ?? lusoTitle ?? nlTitle ?? jaTitle ?? itTitle ?? elTitle ?? (vs ? vs.metaTitle[variant!](label) : t.metaTitle(label)));
+    // Und der russische Titel. Der gemeinsame lautete «{Ort}: погода сегодня, почасовой» und ist
+    // dreifach gemessen falsch fuer diesen Markt: er traegt KEIN Horizontwort (`на 10 дней` steht
+    // in 20 von 20 Vervollstaendigungen, `на месяц` fuehrt Trends mit 67,0), er stellt den Ort in
+    // den NOMINATIV (alle zehn organischen Treffer schreiben «Погода в <Praepositiv>»), und
+    // «почасовой» ist die schwaechere der beiden Formen (`по часам` 6,3 gegen `почасовая` 2,4).
+    // Dazu waren 15 der 813 Titel gekappt, drei bis auf den blossen Ortsnamen. Siehe
+    // lib/seo/ru-city-copy (ruCityTitle).
+    const ruTitle = variant ? undefined : ruCityTitle(lang, r.city);
+    const title = clampTitle(alpineTitle ?? deTitle ?? frTitle ?? maghrebTitle ?? ptTitle ?? brTitle ?? lusoTitle ?? nlTitle ?? jaTitle ?? itTitle ?? elTitle ?? ruTitle ?? (vs ? vs.metaTitle[variant!](label) : t.metaTitle(label)));
     const description = variant
       ? windowVariantDescription(variant, lang, r.city, vs!.metaDesc[variant](cityLoc, country))
       // Base page: lead with the hand-written profile where one exists (same rule as the (en) twin).
@@ -191,7 +200,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       // deCityProfile. C'est la même chaîne que CityWeather pose dans le corps de la page, donc
       // le snippet et le premier paragraphe disent la même chose. Voir lib/seo/fr-city-copy.
       : composeMetaDesc(
-          cityDescOverride(r.city, lang, cityLoc) ?? deCityProfile(lang, r.city) ?? frCityCopy("weather", lang, r.city) ?? frQuartierPhrase(lang, r.city) ?? maghrebCityCopy("weather", lang, r.city) ?? ptCityCopy("weather", lang, r.city) ?? brCityCopy("weather", lang, r.city) ?? lusoCityCopy("weather", lang, r.city) ?? nlCityProfile(lang, r.city) ?? itCityCopy("weather", lang, r.city) ?? esCityCopy("weather", lang, r.city) ?? jaCityCopy("weather", lang, r.city) ?? elCityCopy("weather", lang, r.city),
+          cityDescOverride(r.city, lang, cityLoc) ?? deCityProfile(lang, r.city) ?? frCityCopy("weather", lang, r.city) ?? frQuartierPhrase(lang, r.city) ?? maghrebCityCopy("weather", lang, r.city) ?? ptCityCopy("weather", lang, r.city) ?? brCityCopy("weather", lang, r.city) ?? lusoCityCopy("weather", lang, r.city) ?? nlCityProfile(lang, r.city) ?? itCityCopy("weather", lang, r.city) ?? esCityCopy("weather", lang, r.city) ?? jaCityCopy("weather", lang, r.city) ?? elCityCopy("weather", lang, r.city) ?? ruCityCopy("weather", lang, r.city),
           t.metaDesc(cityLoc, country),
         );
     // VERIFIED canonical — same rule as the (en) twin (lib/seo/city-canonical).
@@ -283,7 +292,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // nome mais largo do que o orcamento inteiro pode chegar. E para esse caso que lusoCityTitle
     // tem o degrau que abdica, em vez de publicar um titulo largo.
     const lusoFbTitle = variant ? undefined : lusoCityTitle(cityLoc, lang, fb);
-    const title = clampTitle(alpineFbTitle ?? deFbTitle ?? ptFbTitle ?? brFbTitle ?? lusoFbTitle ?? nlFbTitle ?? jaFbTitle ?? itFbTitle ?? elFbTitle ?? (vs ? vs.metaTitle[variant!](cityLoc) : t.metaTitle(cityLoc)));
+    // Ein geokodierter russischer Ort ist nicht weniger russisch als der kuratierte Nachbar.
+    // Greifen wird es hier selten: `ruCityTitle` verlangt einen Slug aus der Faktentabelle, und
+    // dieser Zweig bekommt seinen Namen vom GEOKODIERER — dann bleibt es beim gemeinsamen Titel.
+    const ruFbTitle = variant ? undefined : ruCityTitle(lang, fb);
+    const title = clampTitle(alpineFbTitle ?? deFbTitle ?? ptFbTitle ?? brFbTitle ?? lusoFbTitle ?? nlFbTitle ?? jaFbTitle ?? itFbTitle ?? elFbTitle ?? ruFbTitle ?? (vs ? vs.metaTitle[variant!](cityLoc) : t.metaTitle(cityLoc)));
     // E a descricao recebe o mesmo tratamento que o titulo acaba de receber. Ate aqui este
     // ramo entregava a vorlage crua, igual para todas as cidades que por aqui passam, enquanto
     // o ramo curado acima ja liderava com o paragrafo proprio do lugar. Medido a 06.10.2026 no

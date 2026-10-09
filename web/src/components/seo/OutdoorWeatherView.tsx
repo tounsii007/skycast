@@ -40,6 +40,7 @@ import { lusoCityCopy } from "@/lib/seo/lusofonia-city-copy";
 import { itCityCopy } from "@/lib/seo/it-city-copy";
 import { esCityCopy } from "@/lib/seo/es-city-copy";
 import { elCityCopy } from "@/lib/seo/el-city-copy";
+import { ruCityCopy } from "@/lib/seo/ru-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
 import { gbCityCopy } from "@/lib/seo/gb-city-copy";
 import { capitalCityCopy } from "@/lib/seo/capital-city-copy";
@@ -172,6 +173,12 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
   // αντικειμένου. Ο νομός, ο τύπος κλίματος και η λέξη της όψης μπαίνουν από εδώ.
   // undefined σε κάθε άλλη γλώσσα και κάθε άλλη χώρα. Δες lib/seo/el-city-copy.
   const elContext = elCityCopy("outdoor", lang, city);
+  // Und der russische Absatz fuer russische Orte auf der russischen Fassung. Derselbe
+  // Grund wie bei den Schwesterschichten und ein eigener dazu: der sonnengeometrische
+  // Absatz kommt aus dem BREITENGRAD allein, und 767 von 813 russischen Seiten druckten
+  // ihren Ortsnamen ueberdies LATEINISCH. Tor: Sprache `ru` UND Land RU. Siehe
+  // lib/seo/ru-city-copy; ueberall sonst undefined, und der Aufrufer verwirft das.
+  const ruContext = ruCityCopy("outdoor", lang, city);
   const basePath = cityPath(city);
   const outdoorPath = basePath.replace("/weather/", "/outdoor-weather/");
   const bandLabel = (b: string) => p(`outdoor.band.${b}`);
@@ -297,6 +304,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
         {esContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{esContext}</p>}
         {jaContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{jaContext}</p>}
         {elContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{elContext}</p>}
+        {ruContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{ruContext}</p>}
         {usContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{usContext}</p>}
         {gbContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{gbContext}</p>}
         {capContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{capContext}</p>}
