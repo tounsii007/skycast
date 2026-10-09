@@ -44,6 +44,7 @@ import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { maghrebCityCopy } from "@/lib/seo/maghreb-city-copy";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
 import { fiCityCopy } from "@/lib/seo/fi-city-copy";
+import { plCityCopy, plViewTitle } from "@/lib/seo/pl-city-copy";
 import { jaCityCopy } from "@/lib/seo/ja-city-copy";
 import { ptCityCopy } from "@/lib/seo/pt-city-copy";
 import { brCityCopy } from "@/lib/seo/br-city-copy";
@@ -117,6 +118,12 @@ export async function climateCityMetadata(slug: string, lang: PageLang): Promise
     ?? auViewTitle("climate", cityLoc, lang, r.city)
     ?? capitalViewTitle("climate", cityLoc, lang, r.city)
     ?? itViewTitle("climate", cityLoc, lang, r.city)
+    // I po polsku, bo „klimat <miasto>" to w polskim wyszukiwaniu KLIMATYZACJA: zapytane dla
+    // 22 miast daje `klimatyzacja`, `serwis`, `auto`, `firma`, `sklep`, `restauracja`, a w
+    // jednej serii Trendów `klimat` 2,8 przy `temperatura` 41,2. Wspólny szablon mówił
+    // „Klimat miasta {c}" — podwójny błąd, bo twierdził jeszcze, że miejsce jest miastem.
+    // Patrz lib/seo/pl-city-copy (plViewTitle).
+    ?? plViewTitle("climate", cityLoc, lang, r.city)
     ?? p("climate.city.metaTitle", { city: cityLoc });
   // Wie bei den uebrigen Ansichten: deutscher Ortsabsatz als Lead, sonst unveraendert.
   const description = composeMetaDesc(alpineCityCopy("climate", lang, r.city) ?? deVerticalLead("climate", lang, r.city) ?? itCityCopy("climate", lang, r.city) ?? esCityCopy("climate", lang, r.city), p("climate.city.metaDesc", { city: cityLoc, country }));
@@ -327,6 +334,10 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
   // van deze pagina (lib/seo/nl-city-copy). Overal elders undefined, en de aanroeper laat
   // haar dan weg — in het slechtste geval ontbreekt er dus een alinea.
   const nlContext = nlCityCopy("climate", lang, city);
+  // Polski akapit, wyłącznie dla polskich miejscowości na polskiej wersji tej strony
+  // (lib/seo/pl-city-copy). Wszędzie indziej undefined, a wywołujący wtedy go pomija — w
+  // najgorszym razie brakuje więc akapitu, nigdy nie pojawia się akapit błędny.
+  const plContext = plCityCopy("climate", lang, city);
   // Finnischer Absatz, nur fuer finnische Orte auf der finnischen Fassung dieser Seite
   // (lib/seo/fi-city-copy). Die gemeinsame finnische Reihe sagt „16 päivän ennuste" — ein
   // Horizontwort, das in NULL von 199 gemessenen Autovervollstaendigungslisten vorkommt;
@@ -578,7 +589,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
       />
       <AdInArticle />
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[cityStory, deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, fiContext, itContext, esContext, jaContext, elContext, ruContext, svContext]} />
+      <ViewProse paragraphs={[cityStory, deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, plContext, fiContext, itContext, esContext, jaContext, elContext, ruContext, svContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />
