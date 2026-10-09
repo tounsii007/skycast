@@ -1,3 +1,4 @@
+import { svCityCopy } from "@/lib/seo/sv-city-copy";
 import type { Metadata } from "next";
 import { retireMetadata } from "@/lib/seo/retired-views";
 import { daViewTitle } from "@/lib/seo/da-city-copy";
@@ -277,6 +278,11 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
   // ihren Ortsnamen ueberdies LATEINISCH. Tor: Sprache `ru` UND Land RU. Siehe
   // lib/seo/ru-city-copy; ueberall sonst undefined, und der Aufrufer verwirft das.
   const ruContext = ruCityCopy("longrange", lang, city);
+  // Och den svenska paragrafen, för svenska orter på den svenska versionen (lib/seo/sv-city-copy).
+  // Den talar vyns egna mätta svenska produktord och nämner LÄNET, som varje svensk konkurrent
+  // bär och som våra sidor inte nämnde någonstans i löpande text. undefined överallt annars,
+  // Finland och Åland inräknade.
+  const svContext = svCityCopy("longrange", lang, city);
   return (
     <AdsAllowedProvider value={secondaryIndexable}>
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-4 pb-6">
@@ -309,6 +315,7 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
         {jaContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{jaContext}</p>}
         {elContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{elContext}</p>}
         {ruContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{ruContext}</p>}
+        {svContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{svContext}</p>}
         {usContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{usContext}</p>}
         {gbContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{gbContext}</p>}
         {capContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{capContext}</p>}

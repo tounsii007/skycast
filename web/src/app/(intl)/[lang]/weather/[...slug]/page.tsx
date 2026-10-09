@@ -26,6 +26,7 @@ import { deCityProfile, deCityTitle, deVariantTitle } from "@/lib/seo/de-city-co
 import { alpineCityTitle, alpineVariantTitle } from "@/lib/seo/alpine-city-copy";
 import { nlCityProfile, nlCityTitle } from "@/lib/seo/nl-city-copy";
 import { fiCityCopy, fiCityTitle } from "@/lib/seo/fi-city-copy";
+import { svCityTitle, svVariantTitle } from "@/lib/seo/sv-city-copy";
 import { daCityCopy, daCityProfile, daCityTitle } from "@/lib/seo/da-city-copy";
 import { frCityCopy, frCityTitle, frQuartierPhrase } from "@/lib/seo/fr-city-copy";
 import { maghrebCityCopy, maghrebCityTitle } from "@/lib/seo/maghreb-city-copy";
@@ -208,7 +209,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // Dazu waren 15 der 813 Titel gekappt, drei bis auf den blossen Ortsnamen. Siehe
     // lib/seo/ru-city-copy (ruCityTitle).
     const ruTitle = variant ? undefined : ruCityTitle(lang, r.city);
-    const title = clampTitle(alpineTitle ?? deTitle ?? frTitle ?? maghrebTitle ?? ptTitle ?? brTitle ?? lusoTitle ?? nlTitle ?? fiTitle ?? daTitle ?? jaTitle ?? itTitle ?? elTitle ?? ruTitle ?? (vs ? vs.metaTitle[variant!](label) : t.metaTitle(label)));
+    // Och den svenska titeln, som till skillnad från de flesta andra också täcker
+    // TIDSVARIANTERNA. Den gemensamma mallen löd `Väder i {c} – idag, timme för timme och
+    // 16-dygnsprognos` och var fel på tre sätt samtidigt, allt mätt 09.10.2026 över alla 76
+    // svenska sitemap-orter: den rymdes hos NOLL av dem (49 enheters budget mot 52 som
+    // kortast, så clampTitle kapade hela svansen — `/sv/weather/sweden/akersberga` gick ut
+    // som `Väder i Åkersberga – idag, timme för timme`), `16` förekommer inte i en enda mätt
+    // förslagslista och får 0 på Trends där `14 dagar` får 49, och ordet `dygn` får likaså 0
+    // mot `dagar`. Därtill kostar `i` en enhet utan att ge något: Trends `väder stockholm` 60
+    // mot `väder i stockholm` 3. Se lib/seo/sv-city-copy (svCityTitle).
+    const svTitle = variant
+      ? svVariantTitle(variant, label, lang, r.city)
+      : svCityTitle(label, lang, r.city);
+    const title = clampTitle(alpineTitle ?? deTitle ?? frTitle ?? maghrebTitle ?? ptTitle ?? brTitle ?? lusoTitle ?? nlTitle ?? fiTitle ?? daTitle ?? svTitle ?? jaTitle ?? itTitle ?? elTitle ?? ruTitle ?? (vs ? vs.metaTitle[variant!](label) : t.metaTitle(label)));
     const description = variant
       ? windowVariantDescription(variant, lang, r.city, vs!.metaDesc[variant](cityLoc, country))
       // Base page: lead with the hand-written profile where one exists (same rule as the (en) twin).
@@ -322,11 +335,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // Greifen wird es hier selten: `ruCityTitle` verlangt einen Slug aus der Faktentabelle, und
     // dieser Zweig bekommt seinen Namen vom GEOKODIERER — dann bleibt es beim gemeinsamen Titel.
     const ruFbTitle = variant ? undefined : ruCityTitle(lang, fb);
+    // Samma likabehandling på den svenska sidan: en geokodad svensk ort är inte mindre svensk
+    // än den kurerade grannen, och utan den här raden vore det just den som fortsatte gå ut
+    // med `16-dygnsprognos` — en formulering som inte förekommer i någon mätt förslagslista.
+    // Varken `svCityTitle` eller `svVariantTitle` kräver en rad i sv-city-facts, så den här
+    // grenen fungerar även för en ort tabellen aldrig hört talas om.
+    const svFbTitle = variant
+      ? svVariantTitle(variant, cityLoc, lang, fb)
+      : svCityTitle(cityLoc, lang, fb);
     // Samme ligebehandling paa dansk: et geokodet dansk sted er ikke mindre dansk end
     // den kuraterede nabo, og uden denne linje ville netop det blive ved med at baere
     // "16-dages prognose".
     const daFbTitle = variant ? undefined : daCityTitle(cityLoc, lang, fb);
-    const title = clampTitle(alpineFbTitle ?? deFbTitle ?? ptFbTitle ?? brFbTitle ?? lusoFbTitle ?? nlFbTitle ?? fiFbTitle ?? daFbTitle ?? jaFbTitle ?? itFbTitle ?? elFbTitle ?? ruFbTitle ?? (vs ? vs.metaTitle[variant!](cityLoc) : t.metaTitle(cityLoc)));
+    const title = clampTitle(alpineFbTitle ?? deFbTitle ?? ptFbTitle ?? brFbTitle ?? lusoFbTitle ?? nlFbTitle ?? fiFbTitle ?? daFbTitle ?? svFbTitle ?? jaFbTitle ?? itFbTitle ?? elFbTitle ?? ruFbTitle ?? (vs ? vs.metaTitle[variant!](cityLoc) : t.metaTitle(cityLoc)));
     // E a descricao recebe o mesmo tratamento que o titulo acaba de receber. Ate aqui este
     // ramo entregava a vorlage crua, igual para todas as cidades que por aqui passam, enquanto
     // o ramo curado acima ja liderava com o paragrafo proprio do lugar. Medido a 06.10.2026 no

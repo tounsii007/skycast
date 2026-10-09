@@ -1,3 +1,4 @@
+import { svCityCopy } from "@/lib/seo/sv-city-copy";
 import { ViewTitle } from "@/components/shell/ViewTitle";
 import { dtf } from "@/lib/intl-cache";
 import type { Metadata } from "next";
@@ -191,6 +192,11 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
   // ihren Ortsnamen ueberdies LATEINISCH. Tor: Sprache `ru` UND Land RU. Siehe
   // lib/seo/ru-city-copy; ueberall sonst undefined, und der Aufrufer verwirft das.
   const ruContext = ruCityCopy("outdoor", lang, city);
+  // Och den svenska paragrafen, för svenska orter på den svenska versionen (lib/seo/sv-city-copy).
+  // Den talar vyns egna mätta svenska produktord och nämner LÄNET, som varje svensk konkurrent
+  // bär och som våra sidor inte nämnde någonstans i löpande text. undefined överallt annars,
+  // Finland och Åland inräknade.
+  const svContext = svCityCopy("outdoor", lang, city);
   const basePath = cityPath(city);
   const outdoorPath = basePath.replace("/weather/", "/outdoor-weather/");
   const bandLabel = (b: string) => p(`outdoor.band.${b}`);
@@ -319,6 +325,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
         {jaContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{jaContext}</p>}
         {elContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{elContext}</p>}
         {ruContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{ruContext}</p>}
+        {svContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{svContext}</p>}
         {usContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{usContext}</p>}
         {gbContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{gbContext}</p>}
         {capContext && <p className="mt-3 text-[13px] leading-relaxed text-ink-soft">{capContext}</p>}

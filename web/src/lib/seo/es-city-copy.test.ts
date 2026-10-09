@@ -498,6 +498,11 @@ describe("es-city-copy: die Vorlagen", () => {
     expect(liste, "ViewProse fehlt in AirQualityHistory.tsx").not.toBeNull();
     expect(liste![1]).toContain('esCityCopy("airhistory", lang, city)');
     expect(liste![1]).toContain("elContext");
+    // Og den russiske, som main tilføjede samme dag. Gliederweise og ikke ordret: tre
+    // sprogladninger (fi, sv, ru) plus denne landede på ÉN dag, og en ordret linje gjorde
+    // hver af dem til en flettekonflikt på samme sted. Det, zusagen skal fange — at den
+    // spanske schicht falder ud af listen — fanger den stadig.
+    expect(liste![1]).toContain("ruContext");
 
     const airPage = lies("..", "..", "app", "(intl)", "[lang]", "air-quality-history", "[...slug]", "page.tsx");
     expect(airPage).toContain('import { esCityCopy } from "@/lib/seo/es-city-copy";');
