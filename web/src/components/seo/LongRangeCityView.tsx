@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { retireMetadata } from "@/lib/seo/retired-views";
+import { daViewTitle } from "@/lib/seo/da-city-copy";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
@@ -95,7 +96,10 @@ export async function longRangeMetadata(segs: string[], lang: PageLang): Promise
   const translated = lang !== "en" && hasLongRangeLocale(lang);
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
   const robots = cityDataRobotsLang(city, !!lr, lang);
-  const title = s("metaTitle", { city: cityLoc });
+  // Dansk titel: `langtidsvarsel <by>` er DMI's eget ord og det bredest stedbundne af alle
+  // målte danske vejrord — 46 af 50 autofuldførelseslister nævner stedet ved navn. Tallet i
+  // titlen er 14 og ikke 16: `vejr 16 dage` vejer 0,00 i Danmark. Se lib/seo/da-city-copy.
+  const title = daViewTitle("longrange", cityLoc, lang, city) ?? s("metaTitle", { city: cityLoc });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's snippet
   // stops being one template sentence repeated across every city in it.
   const description = cityVerticalDescription("longrange", lang, city, s("metaDesc", { city: cityLoc, country }));

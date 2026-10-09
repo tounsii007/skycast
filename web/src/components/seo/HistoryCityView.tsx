@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { composeMetaDesc } from "@/lib/seo/meta-description";
+import { daViewTitle } from "@/lib/seo/da-city-copy";
 import { monthName } from "@/lib/seo/month-name";
 import { retireMetadata } from "@/lib/seo/retired-views";
 import Link from "next/link";
@@ -84,7 +85,10 @@ export async function historyCityMetadata(citySegs: string[], lang: PageLang): P
   // e la parola «ieri» non compariva nel titolo, che diceva «Storico meteo di {city} – ultimi 12
   // mesi e record». «storico» resta, perche e il nome della pagina e vale 29,4; passa solo
   // dietro la lineetta. Vedi lib/seo/it-city-copy (VISTA_TITOLI.history).
-  const title = itViewTitle("history", cityLoc, lang, city) ?? s("metaTitle", { city: cityLoc });
+  // Og på dansk, hvor ledeordet er `vejrarkiv`. Se lib/seo/da-city-copy.
+  const title = itViewTitle("history", cityLoc, lang, city)
+    ?? daViewTitle("history", cityLoc, lang, city)
+    ?? s("metaTitle", { city: cityLoc });
   // Wie bei den uebrigen Ansichten: deutscher Ortsabsatz als Lead, sonst unveraendert.
   const description = composeMetaDesc(deVerticalLead("history", lang, city) ?? itCityCopy("history", lang, city) ?? esCityCopy("history", lang, city), s("metaDesc", { city: cityLoc, country }));
   const images = ogCityImage(city.name, country, (translated ? lang : "en"), title, { kind: "history", cc: city.countryCode });

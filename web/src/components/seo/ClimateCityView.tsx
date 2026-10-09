@@ -40,7 +40,7 @@ import { labelSep } from "@/lib/i18n-punctuation";
 import { deCityCopy, deVerticalLead, deViewTitle, deViewH1 } from "@/lib/seo/de-city-copy";
 import { alpineCityCopy, alpineViewTitle } from "@/lib/seo/alpine-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
-import { daCityCopy } from "@/lib/seo/da-city-copy";
+import { daCityCopy, daViewTitle } from "@/lib/seo/da-city-copy";
 import { maghrebCityCopy } from "@/lib/seo/maghreb-city-copy";
 import { nlCityCopy } from "@/lib/seo/nl-city-copy";
 import { fiCityCopy } from "@/lib/seo/fi-city-copy";
@@ -116,9 +116,13 @@ export async function climateCityMetadata(slug: string, lang: PageLang): Promise
     ?? auViewTitle("climate", cityLoc, lang, r.city)
     ?? capitalViewTitle("climate", cityLoc, lang, r.city)
     ?? itViewTitle("climate", cityLoc, lang, r.city)
+    // Og på dansk, hvor ordet "klimatabel" slet ikke bærer (tomt i alle fire målte byer) og
+    // `klima <by>` alene er overvejende POLITISK — klimaplan, klimatilpasning,
+    // klima og miljøforvaltningen. Det, der bærer, er MÅNEDEN. Se lib/seo/da-city-copy.
+    ?? daViewTitle("climate", cityLoc, lang, r.city)
     ?? p("climate.city.metaTitle", { city: cityLoc });
   // Wie bei den uebrigen Ansichten: deutscher Ortsabsatz als Lead, sonst unveraendert.
-  const description = composeMetaDesc(alpineCityCopy("climate", lang, r.city) ?? deVerticalLead("climate", lang, r.city) ?? itCityCopy("climate", lang, r.city) ?? esCityCopy("climate", lang, r.city), p("climate.city.metaDesc", { city: cityLoc, country }));
+  const description = composeMetaDesc(alpineCityCopy("climate", lang, r.city) ?? deVerticalLead("climate", lang, r.city) ?? itCityCopy("climate", lang, r.city) ?? esCityCopy("climate", lang, r.city) ?? daCityCopy("climate", lang, r.city), p("climate.city.metaDesc", { city: cityLoc, country }));
   // THE path, from the RESOLVED place through the one shared rule (lib/seo/view-path), which takes
   // the store's CANONICAL slug — the curated exonym the sitemap lists. This was
   // `/climate/${slugify(r.city.name)}`, and the request slug never enters it: /climate/munich

@@ -59,6 +59,7 @@ import {
   daViewTitle,
 } from "./da-city-copy";
 import { DA_REGION_SLUGS, DA_SITEMAP_SLUGS } from "./da-sitemap-slugs";
+import { localizedRegion } from "@/lib/place-i18n";
 import { TITLE_BODY_BUDGET, titleWidth } from "./title-clamp";
 
 const FACTS_SRC = readFileSync(join(process.cwd(), "src/lib/seo/da-city-facts.ts"), "utf8");
@@ -571,6 +572,47 @@ describe("da-city-copy: titlerne", () => {
     }
   });
 
+  it("holder hver visningstitel inden for budgettet OGSÅ med regionen i etiketten", () => {
+    // DEN RIGTIGE GRUNDMÆNGDE. Ruten giver ikke det bare navn, men cityLabelWithRegion(...),
+    // og for de to danske steder, hvis navn kolliderer med et andet, er det navnet PLUS
+    // regionen i parentes. Siden de fem danske regioner den 09.10.2026 fik deres danske navn,
+    // er den etikette ni enheder længere end før ("Capital Region" -> "Region Hovedstaden").
+    // En vogter, der kun prøver det bare navn, måler den forkerte mængde
+    // ([[waechter-prueft-die-falsche-grundgesamtheit]]).
+    //
+    // TO TITLER KAN IKKE HOLDES, og det er en grænse i dækslet og ikke en forsømmelse: når
+    // hovedet ALENE er for bredt, kan dækslet kun vælge mellem et for bredt hoved og et uden
+    // stedet, og stedet vinder. `prognosesikkerhed` er ét dansk ord på sytten enheder, og
+    // `bedste rejsetid` er vendingen selv. De står navngivet her, og listen må kun blive
+    // kortere.
+    const OVER = new Set(["confidence", "besttime"]);
+    for (const etiket of ["Frederiksberg (Region Hovedstaden)", "Viby (Region Midtjylland)"]) {
+      for (const v of Object.keys(DA_VISNING_TITLER) as (keyof typeof DA_VISNING_TITLER)[]) {
+        const t = daViewTitle(v, etiket, "da", sted("frederiksberg", "Frederiksberg"))!;
+        expect(t, `${v}: stedet skal overleve`).toContain(etiket.split(" (")[0]);
+        if (OVER.has(v) && etiket.startsWith("Frederiksberg")) {
+          expect(titleWidth(t), `${v}/${etiket}: ${t}`).toBeLessThanOrEqual(TITLE_BODY_BUDGET + 3);
+        } else {
+          expect(titleWidth(t), `${v}/${etiket}: ${t}`).toBeLessThanOrEqual(TITLE_BODY_BUDGET);
+        }
+      }
+    }
+  });
+
+  it("efterlader aldrig et hængende småord, når dækslet har skåret", () => {
+    // MÅLT FEJL: "UV-indeks Frederiksberg (Region Hovedstaden) i". Står der ord MELLEM
+    // ledeordet og skilletegnet, er hovedet selv for bredt, og dækslet falder tilbage på at
+    // korte fra ENDEN — og så ender titlen midt i en forholdsordsforbindelse. Alt, hvad der
+    // ikke er ledeordet og stedet, hører efter skilletegnet.
+    for (const etiket of ["Frederiksberg (Region Hovedstaden)", "Bornholms Regionskommune", "Odense"]) {
+      for (const v of Object.keys(DA_VISNING_TITLER) as (keyof typeof DA_VISNING_TITLER)[]) {
+        const t = daViewTitle(v, etiket, "da", sted("x", "Odense"))!;
+        expect(/\s(i|og|på|til|de|er|som|med)$/.test(t), `${v}/${etiket}: ${t}`).toBe(false);
+        expect(/[–-]$/.test(t.trim()), `${v}/${etiket}: ${t}`).toBe(false);
+      }
+    }
+  });
+
   it("bærer stedet i hver visningstitel, også efter dækslet", () => {
     const LANG = "Bornholms Regionskommune";
     for (const v of Object.keys(DA_VISNING_TITLER) as (keyof typeof DA_VISNING_TITLER)[]) {
@@ -588,7 +630,8 @@ describe("da-city-copy: titlerne", () => {
     const T = DA_VISNING_TITLER;
     expect(T.pollen).toContain("Pollental");       // pollental 23,09 mod pollenvarsel 0,00
     expect(T.pollen).not.toContain("pollenvarsel");
-    expect(T.uv).toContain("UV-indeks");           // med bindestreg, som markedet skriver det
+    expect(T.uv).toContain("UV-indeks");
+    expect(T.uv).toContain("i dag");           // med bindestreg, som markedet skriver det
     expect(T.uv).not.toContain("UV-index");
     expect(T.wind).toContain("vindstød");          // 9,72 mod vindstyrke 0,70
     expect(T.wind).not.toContain("vindstyrke");
@@ -647,5 +690,40 @@ describe("da-city-copy: FAQ og forsætningen", () => {
     expect(daVerticalLead("air", "da", ODENSE)).toBe(daCityCopy("air", "da", ODENSE));
     expect(daVerticalLead("rain", "de", ODENSE)).toBeUndefined();
     expect(daVerticalLead("findesikke", "da", ODENSE)).toBeUndefined();
+  });
+});
+
+// ══════════════════════════════════════════════════════════════════════════════════════════
+describe("de fem danske regioner har et dansk navn", () => {
+  // MÅLT PÅ DEN LEVENDE SIDE 09.10.2026: /da/weather/denmark/capital-region bar overskriften
+  // "Vejr i Capital Region, Danmark", og brødkrummen på ALLE 50 danske bysider sagde
+  // "Central Jutland" og "South Denmark". place-region-exonyms havde rækker for de fem
+  // regioner i atten sprog — men ikke i dansk, og uden en `da`-nøgle falder opslaget tilbage
+  // på det ENGELSKE navn. Fem ord lukkede det for 55 sider.
+  //
+  // Prøven står her og ikke i place-region-i18n.test.ts, fordi den hører til denne kampagne:
+  // det er den danske side af danske steder, og ingen anden.
+  const DANSKE_REGIONER: ReadonlyArray<readonly [string, string]> = [
+    ["Capital Region", "Region Hovedstaden"],
+    ["Central Jutland", "Region Midtjylland"],
+    ["North Denmark", "Region Nordjylland"],
+    ["South Denmark", "Region Syddanmark"],
+    ["Zealand", "Region Sjælland"],
+  ];
+
+  it.each(DANSKE_REGIONER)("%s hedder på dansk %s", (en, da) => {
+    expect(localizedRegion(en, "da", "DK")).toBe(da);
+  });
+
+  it("rører ikke andre sprog", () => {
+    expect(localizedRegion("Capital Region", "de", "DK")).toBe("Hovedstaden");
+    expect(localizedRegion("Zealand", "en", "DK")).toBe("Zealand");
+    expect(localizedRegion("Bavaria", "da", "DE")).toBe("Bayern");
+  });
+
+  it("dækker hver region, en række i faktatabellen nævner", () => {
+    const nævnte = new Set(RAEKKER.map((r) => r.f.region));
+    const danske = new Set(DANSKE_REGIONER.map(([, da]) => da));
+    for (const r of nævnte) expect(danske.has(r), r).toBe(true);
   });
 });

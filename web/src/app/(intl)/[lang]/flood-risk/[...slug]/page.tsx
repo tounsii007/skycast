@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { frViewTitle } from "@/lib/seo/fr-city-copy";
+import { daViewTitle } from "@/lib/seo/da-city-copy";
 import { fiViewTitle } from "@/lib/seo/fi-city-copy";
 import { notFound } from "next/navigation";
 import { countryName } from "@/lib/seo/place-format";
@@ -59,6 +60,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       // `vedenkorkeus` je 22 von 30 Listen, und die finnische Frage ist die kevaettulva — die
       // Schneeschmelze, nicht der Starkregen. Siehe lib/seo/fi-city-copy.
       ?? fiViewTitle("flood", cityLabelWithRegion(cityLoc, city, lang), lang, city)
+      // Og på dansk, hvor ordet er OVERSVØMMELSE og ikke stormflod: Trends DK 6,53 mod 0,38.
+      // Stormfloden er mekanismen, oversvømmelsen er det ord, folk skriver. Se
+      // lib/seo/da-city-copy.
+      ?? daViewTitle("flood", cityLabelWithRegion(cityLoc, city, lang), lang, city)
       ?? ps(lang, "flood.metaTitle", { city: cityLabelWithRegion(cityLoc, city, lang) }));
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.

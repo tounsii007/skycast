@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { countryName } from "@/lib/seo/place-format";
+import { daViewTitle } from "@/lib/seo/da-city-copy";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
 import { resolveRiverPlace, localizedRiverName } from "@/lib/seo/flood-rivers";
 import { viewPath, riverViewPath, withLangPrefix } from "@/lib/seo/view-path";
@@ -44,7 +45,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const countryLoc = localizedCountry(city.countryCode, lang, country);
   // Same-name places carry their region in the <title> here too — the river branch does not,
   // because a river's name is not ambiguous in the way a town's is.
-  const title = riverCity ? ps(lang, "river.metaTitleRiver", { river: localizedRiverName(riverCity.slug ?? "", lang) }) : ps(lang, "river.metaTitle", { city: cityLabelWithRegion(cityLoc, city, lang) });
+  // Den danske titel gælder KUN stedsiden, ikke flodsiden: en flod bærer sit eget navn og
+  // ikke et steds. Se lib/seo/da-city-copy.
+  const title = riverCity
+    ? ps(lang, "river.metaTitleRiver", { river: localizedRiverName(riverCity.slug ?? "", lang) })
+    : (daViewTitle("river", cityLabelWithRegion(cityLoc, city, lang), lang, city)
+      ?? ps(lang, "river.metaTitle", { city: cityLabelWithRegion(cityLoc, city, lang) }));
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.
   const description = cityVerticalDescription("flood", lang, city, ps(lang, "river.metaDesc", { city: cityLoc, country: countryLoc }));

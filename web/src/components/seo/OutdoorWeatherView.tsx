@@ -2,6 +2,7 @@ import { ViewTitle } from "@/components/shell/ViewTitle";
 import { dtf } from "@/lib/intl-cache";
 import type { Metadata } from "next";
 import { retireMetadata } from "@/lib/seo/retired-views";
+import { daViewTitle } from "@/lib/seo/da-city-copy";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ogCityImage } from "@/lib/seo/og-url";
@@ -65,7 +66,8 @@ export async function outdoorWeatherMetadata(slug: string[], lang: PageLang): Pr
   const p = (k: string, vars?: Record<string, string | number>) => ps(lang, k, vars);
   const country = localizedCountry(r.city.countryCode, lang, countryName(r.city.countryCode));
   const city = localizedCity(r.city.name, lang, r.city.countryCode);
-  const title = p("outdoor.metaTitle", { city });
+  // Dansk titel for danske steder. Se lib/seo/da-city-copy.
+  const title = daViewTitle("outdoor", city, lang, r.city) ?? p("outdoor.metaTitle", { city });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's snippet
   // stops being one template sentence repeated across every city in it.
   const description = cityVerticalDescription("outdoor", lang, r.city, p("outdoor.metaDesc", { city, country }));

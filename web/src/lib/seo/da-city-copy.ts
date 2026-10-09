@@ -724,10 +724,10 @@ const VISNING_TITLER: Readonly<Record<DaViewTitelVisning, string>> = {
   nowcast: "Regnradar {by} – nedbør time for time",
   // POLLENTAL, ikke pollenvarsel (23,09 mod 0,00). Konkurrenterne titler "Dagens pollental for
   // København". Arterne i halen, fordi de er det, et pollental består af.
-  pollen: "Pollental {by} i dag – birk, græs og bynke",
+  pollen: "Pollental {by} – i dag, birk og græs",
   // Konkurrenttitlen ordret: "UV-indeks i Aarhus i dag – time for time". Med bindestreg, som
   // hele markedet skriver det, og `indeks` og ikke `index` (8,49 mod 4,13).
-  uv: "UV-indeks {by} i dag – time for time",
+  uv: "UV-indeks {by} – i dag og time for time",
   heat: "Hedebølge i {by} – sådan føles varmen",
   // Ikke "tørke" og ikke "brandfare" alene: begge trækker andet end vejr sammen med et bynavn.
   // Afbrændingsforbuddet er den danske størrelse, folk leder efter.
@@ -752,7 +752,7 @@ const VISNING_TITLER: Readonly<Record<DaViewTitelVisning, string>> = {
   // på dansk). Måneden er det, der bærer.
   climate: "Klima i {by} – måned for måned",
   // Danmark har ingen bjerge, og titlen siger det, siden faktisk handler om.
-  mountain: "Vejret i højden over {by} – vind og frostgrænse",
+  mountain: "Luften over {by} – vind og frostgrænse",
   soaring: "Termik {by} – skybase og stigninger",
   confidence: "Prognosesikkerhed {by} – hvor sikker er udsigten",
   outdoor: "Udendørsvejr {by} – gåtur, løb og cykel",

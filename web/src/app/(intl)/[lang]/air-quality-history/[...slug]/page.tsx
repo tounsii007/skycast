@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
+import { daViewTitle } from "@/lib/seo/da-city-copy";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
 import { microNicheRobots } from "@/lib/seo/robots";
 import { getAirHistoryCached } from "@/lib/seo/air-cached";
@@ -44,7 +45,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const countryLoc = localizedCountry(city.countryCode, lang, country);
   // Same-name places carry their region in the <title> here too — the river branch does not,
   // because a river's name is not ambiguous in the way a town's is.
-  const title = aht(lang, "metaTitle", { city: cityLabelWithRegion(cityLoc, city, lang) });
+  // Dansk titel for danske steder. Se lib/seo/da-city-copy.
+  const title = daViewTitle("airhistory", cityLabelWithRegion(cityLoc, city, lang), lang, city)
+    ?? aht(lang, "metaTitle", { city: cityLabelWithRegion(cityLoc, city, lang) });
   // Για τους ελληνικούς τόπους οδηγεί η ελληνική παράγραφος, όπως σε όλες τις άλλες όψεις:
   // αλλιώς κάθε πόλη μπαίνει στα αποτελέσματα με την ίδια φόρμα. undefined αλλού, άρα η
   // περιγραφή μένει ακριβώς ό,τι ήταν. Δες lib/seo/el-city-copy.
