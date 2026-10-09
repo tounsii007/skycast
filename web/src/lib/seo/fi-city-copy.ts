@@ -508,10 +508,49 @@ export function fiMalli(view: FiCityView, city: string, f: FiKaupunkiFakta, siem
 }
 
 /** Die Ansichten, deren TITEL diese Schicht ueberschreibt. Es sind genau die, deren
- *  gemeinsamer finnischer Titel ein gemessenes Wort NICHT traegt. */
+ *  gemeinsamer finnischer Titel ein gemessenes Wort NICHT traegt.
+ *
+ *  ── EINE DAVON IST STILLGELEGT, UND DAS MUSS MAN WISSEN, BEVOR MAN DIE ARBEIT ZAEHLT ─────
+ *
+ *  `lib/seo/retired-views.ts` setzt NEUN Ansichten auf `noindex, follow` UND nimmt sie aus der
+ *  Sitemap: windenergy, soaring, confidence, air-history, mountain, outdoor, faq, history,
+ *  longrange. Die erste davon ist `wind` — ausgerechnet die mit dem schaerfsten Messbefund
+ *  dieser Kampagne (`tuulennopeus` 3 von 30 gegen `tuulen nopeus` 25 von 30).
+ *
+ *  Der Titel bleibt trotzdem stehen, aus zwei Gruenden, und keiner davon ist „er bringt
+ *  Rankings": er ist richtiges Finnisch statt Fachsprache und steht im Browsertab dessen, der
+ *  die Seite oeffnet; und wenn die Ansicht je zurueckkommt, ist sie richtig. Er darf nur nicht
+ *  als Suchgewinn gezaehlt werden, und darum steht es hier.
+ *
+ *  SECHS WEITERE der fuenfundzwanzig Ansichten, fuer die MALLIT einen Absatz schreibt, sind
+ *  ebenso stillgelegt: mountain, outdoor, history, longrange, soaring, confidence. Diese
+ *  Absaetze dienen dem LESER, nicht der Suche — was in Ordnung ist, solange man es weiss.
+ *
+ *  Die acht Ansichten, die zwar aus der Sitemap sind, aber indexierbar bleiben (uv-index,
+ *  solar-weather, heat-stress, fire-weather, farming-weather, rain-nowcast, air-quality,
+ *  surf-weather), sind davon NICHT betroffen — sie werden nur nicht mehr beworben. Der
+ *  Unterschied steht in lib/seo/search-surface.ts. */
 export type FiViewTitleView =
-  | "air" | "nowcast" | "pollen" | "uv" | "heat" | "fire" | "farming" | "solar" | "surf"
+  | "air" | "nowcast" | "pollen" | "uv" | "heat" | "fire" | "solar" | "surf"
   | "besttime" | "wind" | "flood";
+
+// ── DIE ANSICHT, DIE KEINEN EIGENEN TITEL BEKOMMT, UND WARUM DAS EIN ERGEBNIS IST ─────────
+//
+// `farming` stand hier und ist am 09.10.2026 in der zweiten Messung wieder herausgeflogen.
+// Gemessen ueber die 30 groessten Orte, je „<wort> <kaupunki>":
+//
+//     viljelysää        0/30     (mein eigenes Leitwort aus der ersten Runde)
+//     maatalouden sää   0/30     (das Leitwort der gemeinsamen Vorlage)
+//     hallavaara        0/30        kylvö          1/30
+//     maan kosteus      0/30        maan lämpötila 4/30        kasvukausi 2/30
+//
+// Es gibt fuer diese Seite keine finnische Suchwendung, die traegt — weder meine noch die
+// vorhandene. Ein Titel, der sich trotzdem eines aussucht, taeuscht eine Messung vor, die es
+// nicht gibt. Die gemeinsame Vorlage („Turku: maatalouden sää – maan lämpötila, kosteus") ist
+// ueberdies schlichtes Finnisch und keine Fachsprache, anders als `lämpörasitus` und
+// `surffiolosuhteet`, die hier ersetzt wurden. Also bleibt sie stehen.
+//
+// Der ABSATZ dieser Ansicht bleibt davon unberuehrt: er steht weiter in MALLIT.farming.
 
 /**
  * ── DIE TITEL, UND WARUM JEDER VON IHNEN ANDERS LAUTET ALS DER GEMEINSAME ─────────────────
@@ -544,18 +583,28 @@ const VIEW_TITLES: Record<FiViewTitleView, string> = {
   // Nicht `siitepöly`, sondern der BERICHT: `siitepölytiedote` 27 von 30. Koivu und mänty
   // sind die beiden finnischen Leitpflanzen — nicht Birke und Gras wie in Mitteleuropa.
   pollen: "Siitepölytiedote {city} – koivu ja mänty",
-  // `uv indeksi <kaupunki> nyt` ist die gemessene Form, `uv säteily` die zweite (26 von 30).
-  uv: "UV-indeksi {city} nyt – auringon säteily",
-  // `helle` ist das finnische Wort, und die GEMESSENE Groesse auf dieser Seite ist das
-  // Gefuehlte: „tuntuu kuin" steht in jedem finnischen Wetterprodukt.
-  heat: "Helle {city} – tuntuu kuin -lämpötila",
+  // ZWEITE MESSUNG, 09.10.2026: der Schwanz dieser Zeile lautete `auringon säteily` und misst
+  // 0 von 30. Die Form, die traegt, ist `uv säteily` mit 26 von 30 — und `uv indeksi … nyt` ist
+  // die gemessene Leitform. Beide stehen jetzt drin, der tote Schwanz ist draussen. Der
+  // gemeinsame Titel sagt „UV-indeksi – auringonsuojaus", und `auringonsuojaus` misst
+  // ebenfalls 0 von 30.
+  uv: "UV-indeksi ja UV-säteily {city} nyt",
+  // ZWEITE MESSUNG: „tuntuu kuin" steht zwar in jedem finnischen Wetterprodukt, misst aber als
+  // Suche 0 von 30, ebenso `hellelukema`. `lämpötila` misst 29 von 30 und ist damit das
+  // staerkste Wort dieser Tabelle ueberhaupt.
+  //
+  // ZUM LEITWORT, EHRLICH: `helle` kommt auf 17 von 30 — aber die Vorschlaege zeigen „seppo
+  // helle helsinki" und „emmi helle helsinki". HELLE IST EIN FINNISCHER FAMILIENNAME, die Zahl
+  // ist also nach oben verunreinigt und die echte Wetternachfrage liegt darunter. Sie bleibt
+  // trotzdem das Leitwort, weil es das finnische Wort fuer die Sache ist und der gemeinsame
+  // Titel „lämpörasitus" fuehrt — Fachsprache, die 0 von 30 misst.
+  heat: "Helle {city} – lämpötila tunneittain",
   // `metsäpalovaroitus` ist das Wort des Ilmatieteen laitos UND die gemessene Anfrage
-  // (27 von 30). Der Schwanz bleibt kurz, weil das Leitwort mit 17 Einheiten das laengste
-  // dieser Tabelle ist.
-  fire: "Metsäpalovaroitus {city} – kuivuus",
-  // `kasvukausi <kaupunki>` traegt NICHT (2 von 30). Was in Finnland die Frage des Feldes
-  // ist, ist die HALLA — und sie steht deshalb vorn.
-  farming: "Viljelysää {city} – hallavaara ja kylvö",
+  // (27 von 30; `metsäpalo` allein 28 von 30). ZWEITE MESSUNG: der Schwanz lautete `kuivuus`
+  // und misst 0 von 30 — an seiner Stelle steht jetzt der gemessene Zusatz `tänään`
+  // (55 von 199 in der grossen Erhebung). Kurz bleibt die Zeile ohnehin, weil das Leitwort mit
+  // 17 Einheiten das laengste dieser Tabelle ist.
+  fire: "Metsäpalovaroitus {city} tänään",
   // UNGEMESSEN, UND DAS STEHT HIER ABSICHTLICH. Die Sonde fuer `aurinkopaneelit`,
   // `auringonpaiste` und `aurinkoisuus` lief am 09.10.2026 in Googles Drossel; die vier
   // Nullen, die sie lieferte, waren Sondenfehler und kein Befund (die Antwort war eine
@@ -567,20 +616,47 @@ const VIEW_TITLES: Record<FiViewTitleView, string> = {
   // lämpötila` traegt 28 von 30 und fuehrt deshalb, obwohl es nicht das Fachwort der Seite
   // ist. Dieselbe Lehre wie „zonkracht" gegen „uv index" im Niederlaendischen: fachlich
   // richtig ist nicht dasselbe wie auffindbar.
-  surf: "Veden lämpötila {city} – aallokko ja jää",
+  // ZWEITE MESSUNG: `aallokko` kommt auf 3 von 30 und `aallot` auf 7, und deren Vorschlaege
+  // sind „kuumat aallot" — Hitzewellen, nicht Wellengang. `jäätilanne` dagegen misst 28 von 30,
+  // genau wie `veden lämpötila`. Zwei starke Woerter statt eines starken und eines toten. Der
+  // gemeinsame Titel fuehrt `surffiolosuhteet`: 0 von 30, und in Finnland ohnehin die falsche
+  // Frage — hier geht es ums Wasser und ums EIS, nicht ums Surfen.
+  surf: "Veden lämpötila ja jäätilanne {city}",
   // `ilmasto <kaupunki>` ist in Finnland POLITIK (siehe Kopf). Der Monat traegt, das
   // Klimawort nicht.
-  besttime: "Paras matka-aika {city} – kuukauden sää",
+  //
+  // ZWEITE MESSUNG, UND SIE TRAF DAS LEITWORT SELBST: `paras matka-aika` misst 0 von 30, der
+  // gemeinsame Titel mit `paras aika` 1 von 30 (und dessen einziger Treffer ist „paras ruska
+  // aika rovaniemi"). `kuukauden sää` misst 27 von 30. Das Gemessene gehoert nach VORN, die
+  // Absicht der Seite in den Schwanz.
+  //
+  // DIESE ZEILE IST LOKAL NICHT PRUEFBAR, und ich habe sie deshalb fast zurueckgenommen.
+  // /best-time-to-visit loest nur KURATIERTE Reiseziele auf, und die zugehoerige Tabelle fehlt
+  // dem lokalen Entwicklungsserver: dort antworten /fi/best-time-to-visit/turku, /helsinki und
+  // /rovaniemi mit `noindex` und ohne H1, also mit einer Nichtauflösung. Das sah aus wie
+  // „der Titel feuert nie". An der PRODUKTION nachgesehen (09.10.2026) ist das Gegenteil wahr:
+  //
+  //     /fi/best-time-to-visit/turku       kein robots-Meta   „Paras aika vierailla …"
+  //     /fi/best-time-to-visit/rovaniemi   kein robots-Meta
+  //     /fi/best-time-to-visit/oulu        kein robots-Meta
+  //     /fi/best-time-to-visit/kittila     noindex, follow    (zu klein, das ist richtig)
+  //
+  // Drei von vier sind indexierbar. Wer diese Zeile lokal prueft, bekommt also ein falsches
+  // Negativ — und ein falsches Negativ laesst richtige Arbeit loeschen.
+  besttime: "Kuukauden sää {city} – matkustusaika",
   // `tuulennopeus` in EINEM Wort traegt 3 von 30, `tuulen nopeus` in zwei Woertern 25 von 30.
   // Der Unterschied ist ein Leerzeichen, und er ist der Grund fuer diese Zeile.
-  wind: "Tuulen nopeus {city} – suunta ja puuskat",
+  // ZWEITE MESSUNG: `puuskat` misst 1 von 30 und ist draussen; `tuulen suunta` misst 22 von
+  // 30 und steht jetzt ausgeschrieben da, wo vorher „suunta" als blosses Anhaengsel stand.
+  wind: "Tuulen nopeus ja suunta {city}",
   // `tulva` 22 von 30 und `vedenkorkeus` 22 von 30, beide gleich stark. In Finnland ist die
   // Frage ueberdies saisonal gebunden: die Flut ist die KEVÄTTULVA.
-  // GEMESSEN AM LAENGSTEN NAMEN: mit „Länsi-Turunmaa" schneidet die Kappung den Schwanz auf
-  // „Tulvavaara Länsi-Turunmaa – vedenkorkeus" zurueck, `kevättulva` faellt also fuer die
-  // laengsten Namen weg. Das Leitwort und die gemessene Groesse ueberleben — und beide tragen
-  // je 22 von 30 Listen, der Schwanz ist die schwaechere der beiden Angaben.
-  flood: "Tulvavaara {city} – vedenkorkeus ja kevättulva",
+  // ZWEITE MESSUNG, UND AUCH HIER WAR DAS LEITWORT TOT: `tulvavaara` misst 0 von 30 und
+  // `kevättulva` ebenso — beide sind Komposita, die niemand tippt. Was traegt, ist das blanke
+  // `tulva` mit 23 von 30 und `vedenkorkeus` mit 22. Dieselbe Lehre wie bei tuulennopeus
+  // gegen tuulen nopeus: die Zusammensetzung ist nicht die Suchform. Der gemeinsame Titel
+  // fuehrt `tulvariski` (2 von 30) und `virtaama` (7 von 30).
+  flood: "Tulva ja vedenkorkeus {city}",
 };
 
 /**
@@ -663,6 +739,108 @@ export function fiViewDesc(view: FiViewDescView, label: string, lang: string, pl
   if (!isFiSivu(lang, place.countryCode)) return undefined;
   if (!fiKaupunkiFakta(place)) return undefined;
   return VIEW_DESCS[view].replace("{city}", label);
+}
+
+/**
+ * ── DAS FINNISCHE FAQ, UND ES STEHT AUF EINER GEMESSENEN FRAGEWENDUNG ─────────────────────
+ *
+ * Gemessen am 09.10.2026 ueber die zehn groessten Orte, je sieben finnische Frageformen, alle
+ * siebzig Sonden kamen zurueck. Das Finnische stellt die Entscheidungsfrage mit der Endung
+ * -ko/-kö am Verb, und genau EINE Form ist eine WETTERfrage:
+ *
+ *     sataako <Ort im Inessiv>   10 von 10, und die Fortsetzungen sind rein wetterlich:
+ *                                huomenna, nyt, tänään, LUNTA, vettä, lauantaina
+ *
+ * Die anderen sechs sind es ueberwiegend NICHT, und das ist der eigentliche Befund:
+ *
+ *     milloin / koska <Ort>      Schulferien. „milloin helsingissä on syysloma",
+ *                                „koska tampereella alkaa koulu", „koska … on hiihtoloma"
+ *     onko <Ort>                 Geschaefte und Dienste. „onko tampereella zara",
+ *                                „onko oulussa ikeaa", „onko jyväskylässä uber"
+ *     paljonko / kuinka paljon   Einwohnerzahlen. „paljonko helsingissä on asukkaita"
+ *     montako <Ort>              0 von 10 — die Form existiert als Suche nicht
+ *
+ * Ein FAQ, das „Milloin …?" fragt, konkurriert in Finnland also mit dem Schulkalender. Darum
+ * fuehrt die erste Frage unten die Wendung, die gemessen ist.
+ *
+ * VIER AUSNAHMEN, bei denen die anderen Formen DOCH Wetter sind — und alle vier sind
+ * ausgesprochen finnisch:
+ *
+ *     onko <Ort> metsäpalovaroitus     Jyväskylä und Kuopio, unaufgefordert
+ *     paljonko / onko <Ort> lunta      Rovaniemi, auch „lunta lokakuussa"
+ *     paljonko <Ort> pakkasta          Kuopio, Rovaniemi
+ *     milloin <Ort> laskee aurinko     Oulu, Rovaniemi („koska aurinko laskee")
+ *
+ * Die Schneefrage steht deshalb unten GEGATET: im Norden, wo sie wahr ist. Dieselbe Regel wie
+ * bei den Nordvorlagen.
+ */
+export function fiCityFaq(
+  lang: string,
+  place: FiPaikkaRef,
+  cityLoc?: string,
+): Array<{ q: string; a: string }> {
+  if (!isFiSivu(lang, place.countryCode)) return [];
+  const f = fiKaupunkiFakta(place);
+  if (!f) return [];
+  const nimi = cityLoc ?? localizedCity(place.name, "fi", place.countryCode);
+  // Der eigene Satz beginnt mit einem Grossbuchstaben (so ist die Karteikarte vertraglich
+  // gebaut); mitten im Satz braucht er einen kleinen.
+  const faq: Array<{ q: string; a: string }> = [
+    {
+      // Die gemessene Wendung, woertlich: „sataako <Ort im Inessiv> huomenna" ist die
+      // haeufigste Fortsetzung in sechs der zehn gemessenen Listen.
+      q: `Sataako ${f.ssa} huomenna?`,
+      // DAS „ja" VOR DEM EIGENEN SATZ IST RAUS, und das ist gemessen: 188 der 218 Saetze in
+      // `oma`/`oma2` enthalten SELBST ein „ja". Die erste Fassung schrieb „…, ja jokilaakso
+      // kerää kylmää ilmaa, ja Suomen alin mitattu lämpötila on kirjattu…" — zwei
+      // ja-Glieder in einem Satz, bei 86 % der Orte. Gefunden beim LESEN der gerenderten
+      // Seite, nicht von einem Test: grammatisch ist es nicht falsch, nur schlecht.
+      a: `Huomisen sade ratkeaa ${f.ssa} harvoin sademäärästä ja lähes aina sadealueen kulkusuunnasta: ${nimi} sijaitsee ${f.sijainti}. ${f.oma2}. Vuorokauden päähän ulottuva ennuste on luotettavin, jonka malli tuottaa, joten sen varaan voi suunnitella – ja tuntiennuste kertoo, mihin kohtaan päivää sade osuu. Se on käyttökelpoisempi tieto kuin vuorokauden kokonaismäärä, koska kymmenen minuutin kuuro ja koko iltapäivän sade voivat antaa saman millimetriluvun.`,
+    },
+    {
+      // `tuulen nopeus` 25 von 30, `tuulen suunta` 22 von 30 — und die Richtung ist in
+      // Finnland die eigentliche Auskunft, weil sie sagt, WOHER die Luft kommt.
+      q: `Mistä suunnasta tuulee ${f.ssa}?`,
+      a: `Tuulen suunta kertoo ${f.ssa} huomisesta enemmän kuin lämpötila: lounaistuuli tuo leudon ja kostean ilman, pohjoistuuli kuivan ja kylmän, ja itätuuli talvella kaikkein kylmimmän. Se, kuinka kovaa tuuli tuntuu, riippuu maaston avoimuudesta – ${nimi} sijaitsee ${f.sijainti}. Puuskan huippu on säännöllisesti noin puolitoista kertaa keskituulen verran, ja juuri puuska kaataa puut.`,
+    },
+  ];
+  if (f.vesi) {
+    // FLIESSENDES WASSER VERHAELT SICH ANDERS ALS STEHENDES, und die erste Fassung dieser
+    // Antwort hat das uebersehen: sie erklaerte, dass ein langer Landwind das Oberflaechen-
+    // wasser abkuehlt, weil er tieferes Wasser an den Rand zieht. Das ist Auftrieb, und den
+    // gibt es in einem See und im Meer — in der Ounasjoki unter Kittilä gibt es ihn nicht.
+    // Gefunden beim Lesen der gerenderten Antwort, nicht von einem Waechter.
+    //
+    // Der Fluss hat seinen EIGENEN, ebenso finnischen Mechanismus: er fuehrt Schmelzwasser und
+    // bleibt deshalb bis in den Juni kalt, waehrend die Luft laengst warm ist. Das Suffix
+    // entscheidet, und im Finnischen ist es eindeutig: `-joki` und `-virta` sind Fliessgewaesser,
+    // `-järvi`, `-meri`, `-lahti` und `-salmi` sind es nicht.
+    const virtaava = /(joki|virta)$/i.test(f.vesi);
+    faq.push(
+      virtaava
+        ? {
+            q: `Kuinka lämmintä vesi on ${f.ssa}?`,
+            a: `Virtaava vesi lämpenee eri tahtiin kuin järvi: ${f.vesi} kuljettaa ${f.ssa} keväällä ja alkukesästä sulamisvettä, ja siksi se pysyy kylmänä vielä silloin, kun ilma on jo lämmin. Lämpimimmillään se on heinä- ja elokuussa, pitkän poutajakson jälkeen, kun virtaama on pienimmillään. Rankkasade yläjuoksulla näkyy veden lämpötilassa parissa vuorokaudessa, ja se laskee sitä nopeammin kuin mikään yksittäinen viileä yö.`,
+          }
+        : {
+            // `veden lämpötila <kaupunki>` 28 von 30, und die Fortsetzungen nennen das
+            // Gewaesser beim NAMEN (veden lämpötila helsinki mustikkamaa, … ruissalo,
+            // … pyhäjärvi). Genau dafuer steht `vesi` ueberhaupt in der Faktentabelle.
+            q: `Kuinka lämmintä vesi on ${f.ssa}?`,
+            a: `Vesi laahaa ilman perässä yhdestä kahteen kuukautta: se on kylmimmillään talven lopussa, selvästi kylmimpien öiden jälkeen, ja lämpimimmillään loppukesästä, kauan pisimmän päivän jälkeen. Siksi ${f.vesi} on ${f.ssa} syyskuussa usein miellyttävämpi kuin kesäkuussa, oli se kesäkuun päivä kuinka aurinkoinen tahansa. Pitkä maatuuli viilentää pintaveden parissa päivässä, koska se nostaa syvemmän veden rantaan.`,
+          },
+    );
+  }
+  if (POHJOINEN.has(f.maakunta)) {
+    faq.push({
+      // Gemessen in Rovaniemis Listen: „onko rovaniemellä lunta lokakuussa", „paljonko
+      // rovaniemellä on lunta", „kuinka paljon rovaniemellä on lunta". NUR im Norden — unter
+      // Turku waere es dieselbe Erfindung wie ein Satz ueber die Polarnacht.
+      q: `Paljonko ${f.ssa} on lunta?`,
+      a: `Lumen syvyys vaihtelee ${f.ssa} vuodesta toiseen enemmän kuin lämpötila, ja se on talven havainnollisin mittari: hanki syntyy ensimmäisistä pysyvistä pakkasista ja kestää tavallisesti pitkälle kevääseen. Ratkaisevaa ei ole yksittäinen lumisade vaan se, pysyykö lämpötila nollan alapuolella sen jälkeen – leuto jakso syö kertyneen hangen nopeammin kuin uusi sade sitä kasvattaa.`,
+    });
+  }
+  return faq;
 }
 
 /** ContextView → FiCityView fuer cityVerticalDescription, damit die Beschreibung im
