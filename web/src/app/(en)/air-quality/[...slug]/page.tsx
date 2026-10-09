@@ -14,6 +14,8 @@ import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
+import { gbViewTitle } from "@/lib/seo/gb-city-copy";
+import { usViewTitle } from "@/lib/seo/us-city-copy";
 import { capitalViewTitle } from "@/lib/seo/capital-city-copy";
 import { auViewTitle } from "@/lib/seo/au-city-copy";
 import { AirQuality } from "@/components/seo/AirQuality";
@@ -40,7 +42,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // And the capital/world-city layer in front of it, from the per-view probe: ``<city> air quality today` returned 193 continuations and `air pollution` 141, while the shipped title led on "AQI" and named no country.`
   // Returns undefined for every other place and every other language, so nothing else moves.
   // See lib/seo/capital-city-copy (capitalViewTitle).
-  const title = auViewTitle("air", cityTitle, "en", city)
+  const title = gbViewTitle("air", cityTitle, "en", city)
+    ?? usViewTitle("air", cityTitle, "en", city)
+    ?? auViewTitle("air", cityTitle, "en", city)
     ?? capitalViewTitle("air", cityTitle, "en", city) ?? ps("en", "aqi.metaTitle", { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.

@@ -55,7 +55,7 @@ describe("die Nebenansichts-Titel aller Sprachschichten", () => {
     // Die Liste ist eine Ratsche nach unten: eine Schicht darf dazukommen (dann muss sie kappen),
     // aber keine darf lautlos verschwinden.
     expect(gefunden.length, "zu wenige ViewTitle-Funktionen gefunden — las der Test das Verzeichnis?")
-      .toBeGreaterThanOrEqual(12);
+      .toBeGreaterThanOrEqual(16);
     const ohneDeckel = gefunden
       .filter(({ rumpf: b }) => !b.includes("clampTitle"))
       .map(({ datei, name }) => `${datei}: ${name}`);
@@ -69,7 +69,15 @@ describe("die Nebenansichts-Titel aller Sprachschichten", () => {
   // eines Tages nicht mehr greift (eine Schicht schreibt `export const … = (…) =>`), findet der
   // Test NICHTS und ist trotzdem grün. Diese Liste ist der Anker dagegen — sie nennt die
   // Schichten, die am 09.10.2026 nachgemessen und nachgezogen worden sind.
-  it("findet die zwoelf Schichten, die es am 09.10.2026 gab", () => {
+  it("findet die sechzehn Schichten, die es am 09.10.2026 gab", () => {
+    // SECHZEHN, und die Zahl ist der Grund, warum sie hier im Test-Titel steht. Die Liste stand
+    // morgens auf zwoelf. Im Lauf des Tages landeten VIER Schichten aus drei Sitzungen:
+    // `fiViewTitle` und `plViewTitle` auf main, `gbViewTitle` und `usViewTitle` hier. Beide
+    // Seiten hatten die Schranke darueber unabhaengig von 12 auf 14 gesetzt — DIESELBE Zahl aus
+    // zwei verschiedenen Gruenden —, und weil beide Seiten dieselbe Zahl schrieben, hat der
+    // Rebase daran keinen Konflikt gemeldet. Die Namensliste kollidierte, die Schranke nicht,
+    // und 14 waere lautlos falsch stehen geblieben. Eine Ratsche, die eine ANZAHL nennt, muss
+    // nach jedem Rebase gegen die Liste nachgezaehlt werden, nicht gegen die Erinnerung.
     // ZWOELF, NICHT ELF. Die Vorgabe dieser Arbeit zaehlte elf Schichten; dieser Waechter hat
     // beim ersten Lauf eine zwoelfte gefunden, die niemand auf der Liste hatte:
     // `capitalViewTitle` in capital-city-copy.ts, mit fuenfzehn Aufrufstellen die am weitesten
@@ -83,8 +91,9 @@ describe("die Nebenansichts-Titel aller Sprachschichten", () => {
     // ihren Verlust meldet.
     const ERWARTET = [
       "alpineViewTitle", "auViewTitle", "brViewTitle", "capitalViewTitle", "deViewTitle",
-      "elViewTitle", "esViewTitle", "fiViewTitle", "frViewTitle", "itViewTitle",
-      "maghrebViewTitle", "nlViewTitle", "plViewTitle", "ptViewTitle",
+      "elViewTitle", "esViewTitle", "fiViewTitle", "frViewTitle", "gbViewTitle",
+      "itViewTitle", "maghrebViewTitle", "nlViewTitle", "plViewTitle", "ptViewTitle",
+      "usViewTitle",
     ];
     const namen = alleViewTitles().map((x) => x.name);
     for (const n of ERWARTET) {
@@ -93,27 +102,47 @@ describe("die Nebenansichts-Titel aller Sprachschichten", () => {
     }
   });
 
-  // ── UND WARUM GB HIER NICHT STEHT ─────────────────────────────────────────────────────────
+  // ── WAS HIER ÜBER GB STAND, UND WAS SICH AM 09.10.2026 ABENDS GEÄNDERT HAT ────────────────
   //
-  // Die Vorgabe dieser Arbeit nannte `gbViewTitle` als fuenfte offene Schicht, mit dem Verdacht,
-  // die Verdrahtung fehle und der Titel sei toter Text. Nachgesehen am 09.10.2026: die Funktion
-  // EXISTIERT NICHT, und zwar in keiner Schreibweise — `grep -rn "gbViewTitle" src/` ist leer.
-  // `gb-city-copy.ts` exportiert `gbCityCopy`, `gbCityTitle` und `gbCityFaq`, aber keine
-  // Titelvorlagen fuer die Nebenansichten.
+  // Dieser Test hiess „bestaetigt, dass die GB-Schicht keinen Nebenansichts-Titel hat" und
+  // pruefte `expect(namen).not.toContain("gbViewTitle")`. Er war RICHTIG, als er geschrieben
+  // wurde, und sein Grund gehoert aufbewahrt statt geloescht:
   //
-  // Es ist also weder eine fehlende Verdrahtung noch eine ueberfluessige Funktion, sondern eine
-  // Schicht, die es nicht gibt: britische Orte bekommen auf den Nebenansichten die GEMEINSAME
-  // englische Vorlage ueber `ps("en", "<key>.metaTitle", …)` — und die geht durch
-  // `maybeClampTitle`. Fuer GB gibt es an dieser Stelle darum nichts zu kappen.
+  //   Die Vorgabe jener Arbeit nannte `gbViewTitle` als fuenfte offene Schicht, mit dem
+  //   Verdacht, die Verdrahtung fehle und der Titel sei toter Text. Nachgesehen: die Funktion
+  //   EXISTIERTE NICHT, in keiner Schreibweise. Britische Orte bekamen auf den Nebenansichten
+  //   die GEMEINSAME englische Vorlage ueber `ps("en", "<key>.metaTitle", …)`, und die geht
+  //   durch `maybeClampTitle` — fuer GB gab es an dieser Stelle also nichts zu kappen. Weder
+  //   eine fehlende Verdrahtung noch eine ueberfluessige Funktion, sondern eine Schicht, die
+  //   es nicht gab.
   //
-  // `gbCityTitle` (der Haupt-Wetterseitentitel) ist davon unberuehrt und doppelt gedeckt: er
+  // Seither gibt es sie, und `usViewTitle` daneben. Beide sind in gb-city-copy.ts bzw.
+  // us-city-copy.ts gemessen aufgebaut (die Begruendung je Ansicht steht dort) und beide tun,
+  // was dieser Waechter von jeder Schicht verlangt: sie waehlen die breiteste Stufe, die passt,
+  // und halten `clampTitle` als Boden darunter. Die strukturelle Suche oben erfasst sie damit
+  // automatisch — das war ihr Zweck.
+  //
+  // Was von der alten Lage BLEIBT und darum weiter geprueft wird: die gemeinsame Vorlage ist
+  // immer noch der letzte Zweig jeder dieser Ketten, und sie geht weiter durch
+  // `maybeClampTitle`. Ein britischer oder amerikanischer Ort OHNE Faktenzeile faellt genau
+  // dorthin — die neue Schicht hat die alte also nicht ersetzt, sondern sich davorgestellt.
+  //
+  // `gbCityTitle` (der Haupt-Wetterseitentitel) ist von allem unberuehrt und doppelt gedeckt: er
   // waehlt selbst die breiteste Stufe, die passt, UND seine Aufrufer klammern die ganze Kette
   // (`app/(en)/weather/[...slug]/page.tsx`, Zeilen 138 und 199 — beide `clampTitle(…)`).
-  it("bestaetigt, dass die GB-Schicht keinen Nebenansichts-Titel hat", () => {
-    const namen = alleViewTitles().map((x) => x.name);
-    expect(namen).not.toContain("gbViewTitle");
-    const gb = readFileSync(join(DIR, "gb-city-copy.ts"), "utf8");
-    expect(gb).not.toMatch(/\bgbViewTitle\b/);
+  it("findet die GB- und US-Nebenansichtsschicht, und beide kappen selbst", () => {
+    const gefunden = alleViewTitles();
+    for (const name of ["gbViewTitle", "usViewTitle"]) {
+      const f = gefunden.find((x) => x.name === name);
+      expect(f, `${name} nicht gefunden — umbenannt?`).toBeTruthy();
+      expect(f!.rumpf, `${name} reicht seinen Titel ungekappt weiter`).toContain("clampTitle");
+    }
+    // Die gemeinsame englische Vorlage steht weiter am Ende jeder Kette — die neue Schicht hat
+    // sich davorgestellt, nicht an ihre Stelle gesetzt. Ein Ort ohne Faktenzeile braucht sie.
+    const route = readFileSync(join(process.cwd(), "src", "app/(en)/air-quality/[...slug]/page.tsx"), "utf8");
+    expect(route).toContain('gbViewTitle("air"');
+    expect(route).toContain('usViewTitle("air"');
+    expect(route).toContain('ps("en", "aqi.metaTitle"');
     // Und der Haupttitel der britischen Wetterseite wird von seinen Aufrufern geklammert.
     //
     // ZEILENWEISE PRUEFEN WAERE HIER FALSCH, und die erste Fassung tat es: der zweite Aufruf

@@ -93,7 +93,7 @@
 //      at all. The measured result is a worst-case share at or under the shipped US layer's.
 import { localizedCity } from "@/lib/place-i18n";
 import { gbCityFacts, type GbCityFacts } from "./gb-city-facts";
-import { titleWidth, TITLE_BODY_BUDGET } from "./title-clamp";
+import { titleWidth, TITLE_BODY_BUDGET, clampTitle } from "./title-clamp";
 
 /** The views this paragraph is written for — the same set us-city-copy and de-city-copy cover,
  *  so the language gates all sit on exactly the same surface. */
@@ -654,3 +654,299 @@ export const GB_CITY_VIEWS = Object.keys(TEMPLATES) as GbCityView[];
 /** Raw templates, for the guard only: it checks placeholders and product words without having
  *  to infer them from several thousand rendered paragraphs. */
 export const GB_CITY_TEMPLATES: Readonly<Record<GbCityView, Templates>> = TEMPLATES;
+
+// ── THE SECONDARY-VIEW TITLES ────────────────────────────────────────────────────────────────
+//
+// Until now the 476 British places had NO title of their own on any secondary view: every one of
+// them fell through to the shared English template, which is a literal translation of the German
+// one. Two things were measured before a word of this was written.
+//
+// ── FIRST: WHAT THE SHARED TEMPLATE COSTS TODAY ─────────────────────────────────────────────
+//
+// Run with the real `clampTitle` over all 476 keys (title-cased slug as the name, which is what
+// the existing gb-city-copy tests use and what the store spells to the same WIDTH), the shared
+// English template is cut on:
+//
+//   farming   476 of 476 (100 %)   "… Farming Weather — Soil Temperature"
+//   fire      476 of 476 (100 %)
+//   heat      465 of 476  (98 %)   "Aberdare Heat Stress — Feels-Like"
+//   climate   465 of 476  (98 %)
+//   besttime  437 of 476  (92 %)   "Best Time to Visit Aberdare" — the MONTH gone, and the month
+//                                  is the whole point of that page
+//   pollen    247 of 476  (52 %)
+//   uv/solar/flood  108 each (23 %)
+//   nowcast    82 of 476  (17 %)
+//   air        29 of 476   (6 %)
+//
+// So on five of eleven views the tail is gone for nearly every British place. That is the half
+// of the problem a ladder fixes mechanically.
+//
+// ── SECOND: THE WORDS THEMSELVES ────────────────────────────────────────────────────────────
+//
+// Probed 09.10.2026 with Google's own autocomplete (gl=gb, hl=en) over 20 British cities chosen
+// to avoid a larger American twin — Leeds, Glasgow, Edinburgh, Sheffield, Liverpool, Cardiff,
+// Belfast, Newcastle, Nottingham, Southampton, Brighton, York, Aberdeen, Swansea, Norwich,
+// Leicester, Coventry, Hull, Ipswich, Exeter. Each phrase was read in ITS OWN prefix space,
+// because the two candidate orders of a phrase share a prefix and the broader one buries the
+// narrower: under the bare "<city> air " the list is airbnb, air conditioning and the air
+// ambulance, and "air quality" looks like a minority term at 17/20; under "<city> air q" it is
+// 20/20 at rank 1. Reading the broad prefix only would have mismeasured four of these views.
+//
+// What the shared template says, against what the market types:
+//
+//   air       "AQI, PM2.5" — **0 of 20 lists contain either token.** What they contain is
+//             `air quality` 20/20 rank 1, `air quality index` 19/20 rank 2, `air quality today`
+//             17/20 rank 3. `air quality map` is 9/20, and THIS PAGE HAS NO MAP (AirQuality.tsx
+//             renders a 24-hour trend strip and per-pollutant peaks), so the title does not
+//             claim one — the 24-hour trend is what it does have and what the tail names.
+//   uv        "Sun Safety" — 0/20. `uv index today` is 19/20 at rank 1 inside "uv index ";
+//             `uv index now` 8/20 and `uv index tomorrow` 10/20 are the tail. `uv rating` is
+//             10/20 here against 16/20 in Australia, so it is NOT the British word and stays out.
+//   pollen    "Grass, Birch & Ragweed" — **`ragweed` is 0 of 20.** It is not a British allergen
+//             and the body paragraph has said so since this layer was written. The head is
+//             `pollen count` (20/20 rank 1) and not "pollen forecast" (11/20, rank 4); the
+//             British allergen words are `tree pollen` 12/20 and `grass pollen` 10/20.
+//   solar     "PV Yield & Irradiance" — 0/20 for both. `sunshine hours` is 18/20 at rank 1 in
+//             its own prefix (and invisible under "<city> sun", which belongs to sunset, sunrise
+//             and Sunday league). `sunshine hours per year` 10/20 is the second.
+//   heat      "Heat Stress — Feels-Like & Wet-Bulb" — `heat stress` and `wet bulb` are both
+//             0/20. `humidity today` is 20/20 at rank 1. `humidity by month` is 5/20 in Britain
+//             against 19/20 in the United States, so the British tail is NOT the monthly one —
+//             and HeatStress.tsx has no monthly humidity to promise anyway.
+//   farming   "Soil Temperature, Moisture & Water Balance" — none of it is typed. The British
+//             farming query is frost: `last frost date` 18/20 rank 3, `last frost` 14/20,
+//             `first frost` 7/20, bare `frost` 16/20 rank 1. **The title still does not say
+//             "last frost date", and that is deliberate**: Farming.tsx carries a frost WATCH
+//             over the forecast window (frost nights, frost hours, a minimum), not a
+//             climatological last-frost date. The leading query is one this page cannot answer,
+//             which is a content gap and not a wording one. The head is the word the market
+//             uses for what the page does have.
+//   flood     "River Discharge & Outlook" — 0/20. `flood map` is 20/20 at rank 1 and
+//             `flood risk map` 17/20 at rank 3 — **and RiverFlood.tsx has no map either**, only
+//             EnsembleChart, MonthlyFlowChart and a discharge sparkline. So the strongest
+//             measured phrase in this market is again unanswerable, the title claims no map, and
+//             what is left is `flood risk` (17/20) with the monthly flow behind it. `flood zone`
+//             is 6/20 here against the American 18/20, so Australia's "Flood Zone" tail is wrong
+//             for Britain twice over.
+//   climate   "Monthly Averages, Records & Trends" — `weather by month` is 20/20 at rank 1 and
+//             `average temperature by month` 20/20 at rank 1 in its own prefix; "monthly
+//             averages" is nobody's phrasing. The month formula this layer's PARAGRAPHS carry
+//             ("weather in <place> in September") shows here too — `weather july` 15/20,
+//             `weather january` 13/20.
+//   nowcast   `rain radar` is 20 of 20 at rank 1, the single strongest secondary phrase in the
+//             British market — **and there is no British radar.** lib/radar/coverage.ts carries
+//             DWD (Germany), FMI (Finland), NOAA (contiguous US) and MSC (Canada) and nothing
+//             else, so `nowcastRadarProvider` is null for every one of these 476 places and the
+//             page serves the `_noradar` wording by design. Claiming a radar here would undo
+//             exactly the fix nowcast-title.ts exists for. Second best and answerable:
+//             `rain today` 19/20 and `rain forecast` 20/20, both at rank 3. `rain map` 14/20 is
+//             refused for the same reason as the radar.
+//   besttime  the shared template already carries the right phrase — `best time to visit` 16/20
+//             at rank 2 — so here the ladder buys only the two things the template cannot: the
+//             ", UK" token and the 92 % of places whose month tail the clamp was removing.
+//
+// ── AND NO LITERAL MONTH IN ANY TITLE ───────────────────────────────────────────────────────
+//
+// The month formula is measured and it lives in the BODY, where a sentence can say what it is
+// doing. A literal "September" in a <title> would be a claim about one month on a page that
+// singles out a different one: /climate states this city's own wettest and coldest months from
+// the station record, and the FAQ answers them. Two different months in one SERP row is a
+// contradiction the reader has to resolve. "by Month" and "Month by Month" carry the same
+// intent and claim nothing.
+//
+// ── WHICH VIEWS ARE MISSING, AND WHY ────────────────────────────────────────────────────────
+//
+//   fire          OMITTED on the measurement, not for want of a page. "<city> fire " returns the
+//                 fire brigade (fire department/station/service 19-20 of 20) and "<city> fire ri"
+//                 returns `fire right now` 19/20 and `fire risk assessment` 11/20 — a live-
+//                 incident query and a building-regulations one. `wildfire risk` appears in 0 of
+//                 20 British lists against 11 of 20 American ones, and `wildfire map` in 3.
+//                 There is no British fire-weather query for a title to carry.
+//   river         /river-weather cross-canonicalises onto its /flood-risk twin (the route sets
+//                 `alternates.canonical` to the flood URL), so its own <title> can never appear
+//                 as a SERP row — whatever it says. `river levels` is alive here (12/20 at rank 1
+//                 inside "<city> river l", against the contaminated broad prefix where River
+//                 Island, the clothing shop, takes rank 4), so the words exist; the surface does
+//                 not. The flood ladder carries them instead.
+//   surf          gated on a live marine-data check per place, and the twenty-city sample is
+//                 overwhelmingly inland: `surf report` and `surf forecast` sit at 8/20 each
+//                 behind the surf shop and the university surf society. Measuring this needs a
+//                 coastal sample, which is its own pass.
+//   climaterisk   measured in this house already and twice: `<place> in 2050` came back 10/10
+//                 for capitals and **0 of 20 for British regional cities**, where `flood map`
+//                 leads instead. My own probe agrees from the other side — under "<city> climate "
+//                 the list is `climate by month` 15/20 and `climate today` 19/20, i.e. the
+//                 /climate page's demand, not the projection page's.
+//   mountain, history, longrange, outdoor, soaring, confidence, air-history, windenergy
+//                 all nine are in RETIRED_VIEWS (lib/seo/retired-views.ts) and answer
+//                 RETIRED_ROBOTS — noindex for every place, so a title is invisible by
+//                 construction. The brief for this work listed four of them as indexable; the
+//                 source says otherwise, which is why it was checked.
+//   faq, the four /climate/<slug>/* sub-pages
+//                 noindex for every place, same reason.
+//
+// ── THE SECONDARY FLOOR IS 50,000 WITH NO SEAT EXEMPTION ────────────────────────────────────
+//
+// Worth stating because the brief for this work had it the other way round: `cityDataRobots`
+// calls `cityIndexRobots` with `seatExemption` DEFAULTED OFF, and only `primaryCityRobots`
+// passes it true (robots.ts, and the comment there dates the change to 07.09.2026 with the
+// word-count measurement that justified it). An administrative seat with no population on
+// record therefore clears the floor on /weather and on nothing else.
+
+// ── WHAT THE LADDERS ACTUALLY DELIVER, MEASURED ─────────────────────────────────────────────
+//
+// With the real `clampTitle` over all 476 keys × 10 views — which rung each place lands on, and
+// whether anything overflows:
+//
+//   view      rung 1   rung 2   rung 3   over budget   last rung over budget
+//   climate      415       59        2        0              0
+//   air          283      193        –        0              0
+//   uv           462       14        –        0              0
+//   pollen       209      236       31        0              0
+//   nowcast      389       87        –        0              0
+//   heat         389       85        2        0              0
+//   flood        436       40        –        0              0
+//   solar        436       37        3        0              0
+//   farming      453       23        –        0              0
+//   besttime     415       55        6        0              0
+//
+// No place reaches rung 4 or 5, so the ", UK" token survives for **42 of the 42** places the
+// market was measured to type it for, on every one of the ten views — against the shared
+// template, which has no such token at all. The measured HEAD phrase survives on **476 of 476**
+// for all ten (the guard asserts it per rung, not per delivered title). And `clampTitle` behind
+// the ladder is a no-op on today's table by measurement rather than by hope: 0 last rungs over
+// budget. It is the floor under the place somebody adds tomorrow.
+
+/** The views a British secondary-view title exists for. Not a subset of GB_CITY_VIEWS in spirit
+ *  — it is the measured intersection of "indexable" and "has a phrase this page can answer". */
+export const GB_TITLE_VIEWS: GbCityView[] = [
+  "climate", "air", "uv", "pollen", "nowcast", "heat", "flood", "solar", "farming", "besttime",
+];
+
+/** The ladder of title forms for one view, richest first. `c` is the bare place label, `h` the
+ *  label with its ", UK" token where the market was measured to type one. Hoisted out of
+ *  gbViewTitle so the guard can check EVERY rung and not just the one a place lands on.
+ *
+ *  The degradation rule is the same one the Australian layer measured: where something has to
+ *  go, the ", UK" goes and the product phrase stays. On these pages the product phrase IS the
+ *  query, which is the opposite of the main weather page, where the place is. */
+function gbTitleForms(view: GbCityView, c: string, h: string): string[] | undefined {
+  const FORMS: Partial<Record<GbCityView, string[]>> = {
+    climate: [
+      `${h} Weather by Month — Climate Averages`,
+      `${h} Weather by Month & Averages`,
+      `${h} Weather by Month`,
+      `${c} Weather by Month — Climate Averages`,
+      `${c} Weather by Month`,
+    ],
+    air: [
+      `${h} Air Quality Index Today — 24-Hour Trend`,
+      `${h} Air Quality Index Today`,
+      `${h} Air Quality Index`,
+      `${c} Air Quality Index Today — 24-Hour Trend`,
+      `${c} Air Quality Index Today`,
+    ],
+    uv: [
+      `${h} UV Index Today — Now & Tomorrow`,
+      `${h} UV Index Today — Tomorrow`,
+      `${h} UV Index Today`,
+      `${c} UV Index Today — Now & Tomorrow`,
+      `${c} UV Index Today`,
+    ],
+    pollen: [
+      `${h} Pollen Count Today — Grass & Tree Pollen`,
+      `${h} Pollen Count Today — Grass & Tree`,
+      `${h} Pollen Count Today`,
+      `${c} Pollen Count Today — Grass & Tree Pollen`,
+      `${c} Pollen Count Today`,
+    ],
+    nowcast: [
+      `${h} Rain Today — Next 2 Hours & Forecast`,
+      `${h} Rain Today — Next 2 Hours`,
+      `${h} Rain Today`,
+      `${c} Rain Today — Next 2 Hours & Forecast`,
+      `${c} Rain Today — Next 2 Hours`,
+    ],
+    heat: [
+      `${h} Humidity Today — Feels-Like Forecast`,
+      `${h} Humidity Today — Feels-Like`,
+      `${h} Humidity Today`,
+      `${c} Humidity Today — Feels-Like Forecast`,
+      `${c} Humidity Today`,
+    ],
+    flood: [
+      `${h} Flood Risk — River Levels by Month`,
+      `${h} Flood Risk — River Levels`,
+      `${h} Flood Risk`,
+      `${c} Flood Risk — River Levels by Month`,
+      `${c} Flood Risk & River Levels`,
+    ],
+    solar: [
+      `${h} Sunshine Hours — Solar Panel Yield`,
+      `${h} Sunshine Hours & Solar Yield`,
+      `${h} Sunshine Hours`,
+      `${c} Sunshine Hours — Solar Panel Yield`,
+      `${c} Sunshine Hours`,
+    ],
+    farming: [
+      `${h} Frost Forecast — Farming Weather`,
+      `${h} Frost Forecast`,
+      `${c} Frost Forecast — Farming Weather`,
+      `${c} Frost Forecast`,
+    ],
+    // The place token sits after "Visit" and never after an article: "a {place}" would read
+    // "a Aberdare" for most of this table. See the guard that asserts it for every rung.
+    besttime: [
+      `Best Time to Visit ${h} — Month by Month`,
+      `Best Time to Visit ${h} — by Month`,
+      `Best Time to Visit ${h}`,
+      `Best Time to Visit ${c} — Month by Month`,
+      `Best Time to Visit ${c}`,
+    ],
+  };
+  return FORMS[view];
+}
+
+/**
+ * The `<title>` for a British place's SECONDARY view in English, or `undefined` everywhere else.
+ *
+ * Gated exactly like `gbCityTitle`: English, GB, and a row in the facts table. Picks the richest
+ * rung that FITS the 49-unit body budget, because the secondary-view routes do NOT clamp their
+ * title chain — only the `ps()` branch at the end of it goes through `maybeClampTitle`. The
+ * `?? clampTitle(last)` behind the ladder is the floor under the place somebody adds tomorrow:
+ * on today's 476 keys it is a no-op, and that is a measurement rather than a hope — see the
+ * survival table below.
+ *
+ * `keep` is the place label, so a fallback that does have to be cut keeps the name instead of
+ * shipping a title every British place would share.
+ */
+export function gbViewTitle(
+  view: GbCityView,
+  cityLoc: string,
+  lang: string,
+  place: { countryCode: string; slug?: string },
+): string | undefined {
+  if (lang !== "en") return undefined;
+  if (place.countryCode?.toUpperCase() !== "GB") return undefined;
+  const f = gbCityFacts(place.slug);
+  if (!f) return undefined;
+  const forms = gbTitleForms(view, cityLoc, f.ukSuffix ? `${cityLoc}, UK` : cityLoc);
+  if (!forms) return undefined;
+  const fits = forms.find((t) => titleWidth(t) <= TITLE_BODY_BUDGET);
+  return fits ?? clampTitle(forms[forms.length - 1], undefined, cityLoc);
+}
+
+/** The ladder itself, for the guard — so it can assert the floor of every rung rather than only
+ *  the rung one particular place happened to land on. */
+export function gbViewTitleRungs(
+  view: GbCityView,
+  cityLoc: string,
+  lang: string,
+  place: { countryCode: string; slug?: string },
+): string[] | undefined {
+  if (lang !== "en") return undefined;
+  if (place.countryCode?.toUpperCase() !== "GB") return undefined;
+  const f = gbCityFacts(place.slug);
+  if (!f) return undefined;
+  return gbTitleForms(view, cityLoc, f.ukSuffix ? `${cityLoc}, UK` : cityLoc);
+}

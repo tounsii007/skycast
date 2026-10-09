@@ -17,6 +17,8 @@ import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { RiverFlood } from "@/components/seo/RiverFlood";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
+import { gbViewTitle } from "@/lib/seo/gb-city-copy";
+import { usViewTitle } from "@/lib/seo/us-city-copy";
 import { capitalViewTitle } from "@/lib/seo/capital-city-copy";
 import { auViewTitle } from "@/lib/seo/au-city-copy";
 
@@ -48,7 +50,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // See lib/seo/capital-city-copy (capitalViewTitle). Undefined everywhere else.
   const title = riverCity
     ? ps("en", "flood.metaTitleRiver", { river: city.name })
-    : (auViewTitle("flood", cityLabelWithRegion(city.name, city, "en"), "en", city)
+    : (gbViewTitle("flood", cityLabelWithRegion(city.name, city, "en"), "en", city)
+      ?? usViewTitle("flood", cityLabelWithRegion(city.name, city, "en"), "en", city)
+      ?? auViewTitle("flood", cityLabelWithRegion(city.name, city, "en"), "en", city)
       ?? capitalViewTitle("flood", cityLabelWithRegion(city.name, city, "en"), "en", city)
       ?? ps("en", "flood.metaTitle", { city: cityLabelWithRegion(city.name, city, "en") }));
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's

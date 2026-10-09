@@ -14,6 +14,8 @@ import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
+import { gbViewTitle } from "@/lib/seo/gb-city-copy";
+import { usViewTitle } from "@/lib/seo/us-city-copy";
 import { capitalViewTitle } from "@/lib/seo/capital-city-copy";
 import { auViewTitle } from "@/lib/seo/au-city-copy";
 import { HeatStress } from "@/components/seo/HeatStress";
@@ -41,7 +43,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // continuation — while the head term "heat stress" drew 3 of 12 and drifted to heat stroke
   // and occupational safety, which is the wrong audience.
   // See lib/seo/capital-city-copy (capitalViewTitle). Undefined everywhere else.
-  const title = auViewTitle("heat", cityTitle, "en", city)
+  const title = gbViewTitle("heat", cityTitle, "en", city)
+    ?? usViewTitle("heat", cityTitle, "en", city)
+    ?? auViewTitle("heat", cityTitle, "en", city)
     ?? capitalViewTitle("heat", cityTitle, "en", city) ?? ps("en", "heatstress.metaTitle", { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.

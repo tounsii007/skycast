@@ -53,6 +53,8 @@ import { trCityCopy } from "@/lib/seo/tr-city-copy";
 import { ruCityCopy } from "@/lib/seo/ru-city-copy";
 import { usCityCopy } from "@/lib/seo/us-city-copy";
 import { gbCityCopy } from "@/lib/seo/gb-city-copy";
+import { gbViewTitle } from "@/lib/seo/gb-city-copy";
+import { usViewTitle } from "@/lib/seo/us-city-copy";
 import { capitalCityCopy, capitalViewTitle } from "@/lib/seo/capital-city-copy";
 import { naCityCopy } from "@/lib/seo/nafrica-en-city-copy";
 import { auCityCopy, auViewTitle } from "@/lib/seo/au-city-copy";
@@ -201,7 +203,19 @@ export async function bestTimeMetadata(segments: string[], lang: string): Promis
   // En de Nederlandse titel. Het leidwoord klopte — "beste reistijd" is de Nederlandse
   // wending — maar met 51 eenheden tegen een budget van 49 sneed de kap "weer maand per
   // maand" eraf, en de MAAND is hier het hele punt. Zie lib/seo/nl-city-copy.
-  const title = auViewTitle("besttime", p.name, lang, { name: p.name, countryCode: p.countryCode, slug: p.slug })
+  // Und die beiden englischen Markt-Schichten. Hier kauft die Leiter NICHT das Leitwort — die
+  // gemeinsame Vorlage trug es schon („Best Time to Visit {name}", gemessen 16/20 in GB und
+  // 11/20 in den USA) —, sondern den Ortszusatz und den Monat: der Deckel schnitt
+  // „— Month-by-Month Weather" fuer 437 von 476 britischen und 1.810 von 1.944 amerikanischen
+  // Orten ab, und der MONAT ist auf dieser Seite der ganze Punkt. Dieselbe Lehre wie im
+  // Niederlaendischen direkt darunter. Siehe lib/seo/gb-city-copy und lib/seo/us-city-copy.
+  //
+  // KEIN regionName: diese Ansicht gibt der Schicht nur Name, Land und Slug. Das Staatenkuerzel
+  // kommt darum aus der Faktenzeile (usStateAbbr), und genau dafuer hat die Funktion den
+  // zweiten Weg.
+  const title = gbViewTitle("besttime", p.name, lang, { countryCode: p.countryCode, slug: p.slug })
+    ?? usViewTitle("besttime", p.name, lang, { countryCode: p.countryCode, slug: p.slug })
+    ?? auViewTitle("besttime", p.name, lang, { name: p.name, countryCode: p.countryCode, slug: p.slug })
     ?? capitalViewTitle("besttime", p.name, lang, { name: p.name, countryCode: p.countryCode, slug: p.slug })
     ?? nlViewTitle("besttime", p.name, lang, { name: p.name, countryCode: p.countryCode, slug: p.slug })
     // Und auf Finnisch, aus demselben Grund wie im Niederlaendischen: „ilmasto <kaupunki>" ist
