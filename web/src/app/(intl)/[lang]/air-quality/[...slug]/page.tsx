@@ -23,6 +23,7 @@ import { ptViewTitle } from "@/lib/seo/pt-city-copy";
 import { brViewTitle } from "@/lib/seo/br-city-copy";
 import { esViewTitle } from "@/lib/seo/es-city-copy";
 import { elViewDesc, elViewTitle } from "@/lib/seo/el-city-copy";
+import { ruViewTitle } from "@/lib/seo/ru-city-copy";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { AirQuality } from "@/components/seo/AirQuality";
 
@@ -91,6 +92,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // El ICA es un índice nacional español, así que la puerta exige el país y no solo la lengua.
     ?? esViewTitle("air", cityTitle, lang, city)
     ?? elViewTitle("air", cityTitle, lang, city)
+    // И по-русски. Общий заголовок «{c} — качество воздуха, AQI, PM2.5» несёт верное
+    // ключевое слово, но ставит город в ИМЕНИТЕЛЬНЫЙ падеж, тогда как все десять органических
+    // результатов пишут его в предложном, и ведёт англоязычным сокращением AQI там, где
+    // автодополнение показывает «индекс качества воздуха». PM2.5 остаётся: это измеренный
+    // запрос, и по-русски он тоже пишется латиницей. См. lib/seo/ru-city-copy (ruViewTitle).
+    ?? ruViewTitle("air", cityTitle, lang, city)
     // Και στα ελληνικά, για τα ίδια τρία μετρημένα σφάλματα του κοινού τίτλου «{city}: ποιότητα
     // αέρα — AQI, PM2.5 και γύρη»: το «AQI» είναι αγγλικό ακρωνύμιο εκεί όπου η ελληνική
     // διοίκηση γράφει «δείκτης ποιότητας αέρα», το «PM2.5» είναι λατινική συντομογραφία με
