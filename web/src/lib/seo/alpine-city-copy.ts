@@ -68,7 +68,7 @@
 import { stableHash } from "./stable-hash";
 import { localizedCity } from "@/lib/place-i18n";
 import { frInterpolate } from "./fr-liaison";
-import { titleWidth, TITLE_BODY_BUDGET } from "./title-clamp";
+import { clampTitle, titleWidth, TITLE_BODY_BUDGET } from "./title-clamp";
 import { ALPINE_SPRACHEN, type AlpineLand, type AlpineStadtFakten } from "./alpine-city-types";
 import { chStadtFakten } from "./ch-city-facts";
 import { atStadtFakten } from "./at-city-facts";
@@ -558,18 +558,49 @@ const TITEL_VARIANTE: Record<AlpineLang, Record<string, string>> = {
 // französischen Seite von Genf zu führen sei „une erreur de fait“.
 const TITEL_ANSICHT: Record<AlpineLang, Record<string, string>> = {
   de: {
-    rain: "Regenradar {city} – Regen jetzt, heute & morgen",
+    // „Regen" stand hier ZWEIMAL: einmal im Kopfwort „Regenradar" und einmal als erstes Glied
+    // des Schwanzes. Das zweite kostete vier Einheiten und schob `morgen` – den mit Abstand
+    // staerksten gemessenen Begriff beider deutschsprachigen Maerkte (CH 56,5 · AT 53,4) – aus
+    // dem Budget. Gemessen am 09.10.2026 ueber alle 162 Orte, vorher/nachher:
+    //
+    //     AT   morgen 46 % → 84 %   heute 91 % → 98 %   jetzt 99 % → 100 %
+    //     CH   morgen 74 % → 94 %   heute 99 % → 100 %  jetzt 100 % → 100 %
+    //     LI   morgen 82 % → 100 %  heute 100 %         jetzt 100 %
+    //
+    // Es ist also kein Keyword gestrichen, sondern eine Wiederholung: jede Seite traegt „Regen"
+    // weiter im Kopf. Der Fall ist der Gegenentwurf zu einer Kuerzung, die etwas kostet.
+    rain: "Regenradar {city} – jetzt, heute & morgen",
+    // „7-Tage-Vorhersage" ist EIN Token ohne Listengrenze, also alles-oder-nichts. Gemessen
+    // 84 % (AT) · 94 % (CH) · 100 % (LI) — ueber der 70-%-Schwelle, deshalb bleibt die
+    // Wortwahl des Muttersprachlers stehen. „UV-Index {city} – heute & 7 Tage" haette 98–100 %
+    // gebracht, zerlegt aber das Kompositum und holt `heute` aus dem Kopf; das ist eine
+    // Keyword-Entscheidung, die diese Messung nicht hergibt.
     uv: "UV-Index {city} heute – 7-Tage-Vorhersage",
     climate: "Klimatabelle {city} – Monatswerte & Rekorde",
     pollen: "Pollenflug {city} heute – Gräser & Birke",
+    // Der breiteste oesterreichische Name („Saalfelden am Steinernen Meer", 29) laesst den Kopf
+    // auf 48 von 49 Einheiten anwachsen — eine Einheit Luft. Der Waechter prueft den Kopf
+    // deshalb gegen den breitesten Namen der Tabelle und nicht gegen ein Beispiel.
     air: "Luftqualität {city} heute – Feinstaub & Ozon",
   },
   fr: {
+    // Ein Schwanz ohne Listengrenze ist alles-oder-nichts: gemessen faellt er bei 17 von 70
+    // Schweizer Orten (24 %) ganz weg, die drei Woerter halten 76–77 %. Das liegt ueber der
+    // Schwelle, also bleibt die Formulierung; ein Komma („en direct, les 2 prochaines heures")
+    // haette den Wegfall auf 0 % gedrueckt, dafuer aber `les 2 prochaines heures` selbst auf
+    // 1 % — es verschiebt nur, welche Haelfte stirbt, und erfindet dazu „en direct".
     rain: "Radar de pluie {city} – les 2 prochaines heures",
     uv: "Indice UV {city} – aujourd'hui et demain",
     climate: "Climat de {city} – moyennes mensuelles & records",
     pollen: "Pollens {city} – graminées, bouleau & armoise",
-    air: "Qualité de l'air {city} – particules fines & ozone",
+    // DAS KOMMA STATT DES «&» IST DER GANZE UNTERSCHIED. clampTitle schneidet einen Schwanz nur
+    // an einer Listengrenze, und beide Zeichen sind eine — aber «particules fines» ist 16
+    // Einheiten, und beim breitesten Namen bleiben nur 11 fuer den ganzen Schwanz. Mit «&»
+    // ueberlebte `ozone` auf 30 % der Orte, mit dem Komma auf 54 % (gemessen 09.10.2026, 70
+    // Orte). Keine Reihenfolge bringt beide ueber 70 %: «ozone, particules fines» kehrt es nur
+    // um (ozone 100 %, particules fines 54 %). Die Reihenfolge des Muttersprachlers bleibt
+    // deshalb stehen, weil sie unter dem Strich dasselbe liefert (94+54 gegen 100+54).
+    air: "Qualité de l'air {city} – particules fines, ozone",
   },
 };
 
@@ -640,8 +671,65 @@ export function alpineVariantTitle(
   return titel(TITEL_VARIANTE[lang][variant], label, f.kt, lang);
 }
 
-/** Der <title> einer NEBENANSICHT. `view` ist der Name, den `city-vertical-*` benutzt (also
- *  `rain` für das Regenradar), damit die Aufrufstelle nichts übersetzen muss. */
+/**
+ * Der <title> einer NEBENANSICHT. `view` ist der Name, den `city-vertical-*` benutzt (also
+ * `rain` für das Regenradar), damit die Aufrufstelle nichts übersetzen muss.
+ *
+ * ── DER DECKEL SITZT HIER, UND BIS ZUM 09.10.2026 SASS ER NIRGENDS ───────────────────────────
+ *
+ * `alpineCityTitle` und `alpineVariantTitle` daneben dürfen sich auf den Aufrufer verlassen:
+ * die Wetterroute klammert ihre ganze Kette in einem Zug (`app/(intl)/[lang]/weather/
+ * [...slug]/page.tsx`, Zeilen 181 und 286). Die NEBENANSICHTEN haben diesen Aufrufer nicht —
+ * air-quality, pollen, rain-nowcast, uv-index und ClimateCityView schreiben
+ * `alpineViewTitle(…) ?? … ?? ps(…)`, und nur der `ps()`-Zweig geht durch `maybeClampTitle`.
+ * Dieser Umweg reichte seinen Titel ungeschnitten in die Next-Metadata. Dieselbe Umgehung
+ * stand in elf Sprachschichten; sechs sind am 06.–09.10.2026 nachgezogen worden.
+ *
+ * WAS DAS GEKOSTET HAT, in Zahlen: von den 810 (Ort × Sprache × Ansicht)-Titeln dieser drei
+ * Tabellen waren **176 über dem Budget von 49**, der breiteste mit 67 Einheiten
+ * („Luftqualität Saalfelden am Steinernen Meer heute – Feinstaub & Ozon"). Österreich trug die
+ * Hauptlast (73 der 176), weil seine Namen die längsten sind; Liechtenstein genau einen.
+ *
+ * ERST MESSEN, DANN KÜRZEN, DANN KAPPEN — in dieser Reihenfolge, denn ein naiv davorgesetztes
+ * `clampTitle` VERSCHLECHTERT eine Vorlage, die ihren stärksten Begriff hinter dem Trennzeichen
+ * trägt. Gemessen am 09.10.2026 mit dem echten `clampTitle` über alle 162 Orte der drei
+ * Tabellen (Budget 49), Vorlagen wie sie jetzt dastehen — „roh zu breit" ist der Anteil, den
+ * der Deckel überhaupt anfassen muss, „Schwanz ganz weg" das, was er dafür opfert:
+ *
+ *     Ansicht   Kopf beim breitesten Namen   roh zu breit      Schwanz ganz weg
+ *     ─────────────────────────────────────────────────────────────────────────
+ *     de/rain   CH 29 · AT 40 · LI 23        4 · 13 · 0        0 · 0 · 0
+ *     de/uv     CH 33 · AT 44 · LI 27        4 · 13 · 0        4 · 13 · 0
+ *     de/clim.  CH 31 · AT 42 · LI 25        4 · 17 · 0        0 · 2 · 0
+ *     de/pollen CH 35 · AT 46 · LI 29        3 · 11 · 0        0 · 2 · 0
+ *     de/air    CH 37 · AT 48 · LI 31        5 · 19 · 1        0 · 6 · 0
+ *     fr/rain   CH 33                        17                17
+ *     fr/uv     CH 28                         3                 0
+ *     fr/clim.  CH 28                        24                 0
+ *     fr/pollen CH 26                         6                 0
+ *     fr/air    CH 35                        32                 4
+ *
+ * Breiteste Einsetzungen: „Saalfelden am Steinernen Meer" (29, AT), „Affoltern am Albis" (18,
+ * CH), „Schellenberg" (12, LI). Der Kopf — das gemessene Produktwort — passt damit überall; was
+ * vom SCHWANZ überlebt, steht wortweise an der jeweiligen Vorlage. Zwei davon sind am
+ * 09.10.2026 geändert worden (de/rain, fr/air), jede mit ihrer Zahl an der Zeile selbst.
+ *
+ * Die beiden rechten Spalten sind NICHT dieselbe Zahl, und der Unterschied ist die ganze Arbeit
+ * dieser Funktion: `fr/climate` ist 24-mal zu breit und verliert trotzdem nie seinen Schwanz
+ * (die Liste „moyennes mensuelles & records" hat eine Schnittstelle), `fr/rain` ist 17-mal zu
+ * breit und verliert ihn in allen 17 Fällen (die Phrase „les 2 prochaines heures" hat keine).
+ *
+ * ZUM `keep`: es muss die Form sein, die der Interpolator EINSETZT, nicht die, die der Aufrufer
+ * übergibt — `clampTitle` verwirft ein `keep`, das nicht in der Zeichenkette steht, und
+ * schneidet dann OHNE Namensschutz. Für diese Schicht ist das NACHGEMESSEN und nicht
+ * angenommen: über alle 70 Schweizer Orte und alle fünf französischen Vorlagen steht der Name
+ * unverändert in der fertigen Zeichenkette (`keepVerworfen` = 0). `frInterpolate` fasst nur das
+ * Wort DAVOR an — „Climat d'Uster" statt „Climat de Uster". Die Falle, die daneben existiert,
+ * trifft diese Tabelle nicht: ein Name, der auf „Le "/„Les " öffnet, verliert seinen Artikel an
+ * die Präposition („à Le Kram" → „au Kram"), und die Schweizer Tabelle führt keinen solchen —
+ * ihre drei Artikelnamen sind „La Chaux-de-Fonds", „Lancy" und „Lausanne", und nur der erste
+ * trägt überhaupt einen Artikel, der nach `ownArticle` zur artikellosen Klasse zählt.
+ */
 export function alpineViewTitle(
   view: string,
   label: string,
@@ -651,7 +739,8 @@ export function alpineViewTitle(
   if (!istAlpenSeite(lang, place.countryCode)) return undefined;
   const f = alpineFakten(place.countryCode, place.slug);
   if (!f) return undefined;
-  return titel(TITEL_ANSICHT[lang][view], label, f.kt, lang);
+  const t = titel(TITEL_ANSICHT[lang][view], label, f.kt, lang);
+  return t === undefined ? undefined : clampTitle(t, undefined, label);
 }
 
 /** Für den Wächter: die rohen Titelvorlagen. */

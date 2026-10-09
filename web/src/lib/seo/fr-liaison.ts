@@ -244,6 +244,35 @@ export function frInterpolate(
   return out + tpl.slice(last);
 }
 
+/**
+ * The place name AS `frInterpolate` LEFT IT in `done` — the value to hand `clampTitle` as `keep`.
+ *
+ * ── WHY A TITLE NEEDS THIS ────────────────────────────────────────────────────────────────────
+ *
+ * `clampTitle` protects `keep` only when it can find it: `keepArg && s.includes(keepArg)`. A
+ * `keep` that is not in the string is DISCARDED, and the clamp then cuts with no name protection
+ * at all — which is the one thing a per-place title cannot afford, because two places that lose
+ * their name ship the identical <title>.
+ *
+ * And this interpolator does change the name, in exactly one way: `ownArticle` reads a leading
+ * "Le "/"Les " as the name's own article and hands the preposition the bare form, because that
+ * is what French requires — "à Le Kram" is not French, "au Kram" is. So the caller's label
+ * ("Le Kram") is no longer a substring of the title ("Qualité de l'air au Kram — …").
+ *
+ * Measured 09.10.2026 over the 223 Maghreb places: 2 of them (tn/le-kram, tn/le-bardo) were
+ * clamped with `keep` silently dropped. The feminine and elided articles do NOT fuse — the form
+ * stays "à La Haye", "à L'Aquila" — so those names go in whole and need nothing here; that is
+ * why this asks the FINISHED STRING instead of guessing from the label.
+ *
+ * Generalised: `keep` must be the form the interpolator INSERTS, never the form the caller
+ * passed. The same trap cost Greek 64 of 253 cards, where `seOnoma` inserts the accusative.
+ */
+export function frKeep(done: string, label: string): string {
+  if (done.includes(label)) return label;
+  const own = ownArticle(label);
+  return own && done.includes(own[1]) ? own[1] : label;
+}
+
 /** The article table, for the guard test and for callers that need the class directly. */
 export const FR_COUNTRY_ARTICLE: Readonly<Record<string, Art>> = COUNTRY;
 export const FR_REGION_ARTICLE: Readonly<Record<string, Art>> = REGION;

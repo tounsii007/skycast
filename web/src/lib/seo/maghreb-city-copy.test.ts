@@ -60,6 +60,8 @@ import { FR_CC, FR_VILLES } from "./fr-city-facts";
 import { frCityCopy } from "./fr-city-copy";
 import { cityVerticalDescription } from "./city-vertical-meta";
 import { localizedCity } from "@/lib/place-i18n";
+import { OUTLOOK_CITIES } from "@/lib/outlook-cities";
+import { frInterpolate, frKeep } from "./fr-liaison";
 import { TITLE_BODY_BUDGET, titleWidth } from "./title-clamp";
 import { langIsAdministrative, langMatchesCountry } from "./lang-country";
 import { ADMIN_LANG_SECONDARY_MIN_POP, cityDataRobotsLang } from "./robots";
@@ -374,8 +376,15 @@ describe("maghreb-city: Titel und FAQ", () => {
   it("schreibt im Luftgüte-Titel IQA und nicht AQI", () => {
     expect(MAGHREB_VUE_TITRES.air).toContain("IQA");
     expect(MAGHREB_VUE_TITRES.air).not.toContain("AQI");
+    // UND `indice IQA` STEHT AN ERSTER STELLE DER LISTE, nicht irgendwo darin. Das ist keine
+    // Typografie: `clampTitle` schneidet an der ERSTEN Listengrenze, die ins Budget passt, also
+    // entscheidet die Reihenfolge der Glieder, welches Wort ausgeliefert wird. Als `pollution`
+    // vorn stand, erreichte `indice IQA` 33 % der 223 Orte; jetzt 99 % (gemessen 09.10.2026).
+    expect(MAGHREB_VUE_TITRES.air.split(" — ")[1]).toMatch(/^indice IQA,/);
+    // Und was fuer Casablanca AUSGELIEFERT wird — gekappt, denn der rohe Titel ist 73 Einheiten
+    // breit. Bis zum 09.10.2026 stand hier die rohe Zeichenkette, weil nichts kappte.
     const t = maghrebViewTitle("air", "Casablanca", "fr", ortVon("ma/casablanca"));
-    expect(t).toBe("Qualité de l'air à Casablanca — pollution, indice IQA et particules fines");
+    expect(t).toBe("Qualité de l'air à Casablanca — indice IQA");
   });
 
   it("stellt die Windfrage nur dort, wo ein Wind benannt ist", () => {
@@ -473,5 +482,109 @@ describe("maghreb: das Indexierungstor", () => {
     expect(cityDataRobotsLang({ pop: 300_000, countryCode: "FI", slug: "tampere" }, true, "fr")).toEqual({ index: false, follow: true });
     expect(cityDataRobotsLang({ pop: 300_000, countryCode: "EG", slug: "tanta" }, true, "fr")).toEqual({ index: false, follow: true });
     expect(cityDataRobotsLang({ pop: 300_000, countryCode: "MA", slug: "safi" }, true, "de")).toEqual({ index: false, follow: true });
+  });
+});
+
+// ── DER WAECHTER DES NEBENANSICHTS-TITELS, UEBER DIE GANZE TABELLE ──────────────────────────
+//
+// Bis zum 09.10.2026 ging dieser Zweig durch GAR KEINEN Deckel: die Route schreibt
+// `maghrebViewTitle(…) ?? … ?? ps(…)`, und nur `ps()` geht durch `maybeClampTitle`. Der
+// Funktionskommentar behauptete wörtlich das Gegenteil („l'appelant passe le résultat tel quel
+// à son clamp habituel"), und genau deshalb hat es niemand nachgesehen. Gemessen waren
+// **223 von 223** Titeln über dem Budget — die ganze Schicht, keine Ausnahme.
+describe("Maghreb-Ortsschicht — der Nebenansichts-Titel", () => {
+  /** Slug → der Name, den der Ortsspeicher SCHREIBT. Nur die Breite des AUSGELIEFERTEN Namens
+   *  entscheidet, wo der Deckel schneidet. */
+  const SPEICHER: Record<string, string> = Object.fromEntries(
+    OUTLOOK_CITIES.filter((c) => c.countryCode === "MA" || c.countryCode === "DZ" || c.countryCode === "TN")
+      .map((c) => [`${c.countryCode.toLowerCase()}/${slugify(c.name)}`, c.name]),
+  );
+  const etikett = (cle: string) => {
+    const [cc, slug] = cle.split("/");
+    return localizedCity(
+      SPEICHER[cle] ?? slug.split("-").map((t) => t.charAt(0).toUpperCase() + t.slice(1)).join(" "),
+      "fr",
+      cc.toUpperCase(),
+    );
+  };
+
+  // Drei Zusagen, alle drei Nullen:
+  //   (a) kein Titel über dem Rumpfbudget von 49 Einheiten,
+  //   (b) keiner ohne seine ORTSFORM — und das ist nicht dasselbe wie das Etikett, s. u.,
+  //   (c) keiner ohne das Kopfwort „Qualité de l'air".
+  // Dazu eine Ratsche auf den ganz wegfallenden Schwanz: gemessen 3 von 223 am 09.10.2026.
+  it("haelt bei JEDEM der 223 Orte Budget, Ortsform und Kopfwort", () => {
+    const ueber: string[] = [];
+    const ohneForm: string[] = [];
+    const ohneKopfwort: string[] = [];
+    let ohneSchwanz = 0;
+    for (const cle of CLES) {
+      const name = etikett(cle);
+      const t = maghrebViewTitle("air", name, "fr", ortVon(cle));
+      expect(t, `${cle}: keine Vorlage`).toBeTruthy();
+      // DIE ORTSFORM, NICHT DAS ETIKETT. `frInterpolate` zieht den Artikel eines Namens in die
+      // Präposition — „à Le Kram" ist kein Französisch, „au Kram" ist es —, also steht „Le Kram"
+      // gar nicht in der fertigen Zeichenkette. Ein Wächter, der auf das Etikett prüft, meldet
+      // hier einen Fehler, den es nicht gibt; einer, der die Prüfung deshalb ganz weglässt,
+      // übersieht den, den es gibt. `frKeep` liefert genau die eingesetzte Form, und sie ist
+      // auch das, was `clampTitle` als `keep` bekommt.
+      const roh = frInterpolate(MAGHREB_VUE_TITRES.air, { city: name }, false);
+      const form = frKeep(roh, name);
+      if (titleWidth(t!) > TITLE_BODY_BUDGET) ueber.push(`${cle}: ${titleWidth(t!)} – «${t}»`);
+      if (!t!.includes(form)) ohneForm.push(`${cle}: «${t}» (erwartete Form «${form}»)`);
+      if (!t!.includes("Qualité de l'air")) ohneKopfwort.push(`${cle}: «${t}»`);
+      if (!t!.includes(" — ")) ohneSchwanz++;
+    }
+    expect(CLES.length, "die Sonde sah zu wenige Orte").toBeGreaterThan(200);
+    expect(ueber.slice(0, 8).join(" | "), `${ueber.length} Titel ueber dem Budget`).toBe("");
+    expect(ohneForm.slice(0, 8).join(" | "), `${ohneForm.length} Titel ohne ihre Ortsform`).toBe("");
+    expect(ohneKopfwort.slice(0, 8).join(" | "), `${ohneKopfwort.length} Titel ohne Kopfwort`).toBe("");
+    expect(
+      ohneSchwanz,
+      `der Schwanz faellt bei ${ohneSchwanz} von ${CLES.length} Orten ganz weg (gemessen waren 3)`,
+    ).toBeLessThanOrEqual(3);
+  });
+
+  // Die beiden Orte, an denen der Artikel in die Präposition wandert — namentlich, damit der
+  // Fall nicht wieder unsichtbar wird. Ohne `frKeep` schnitt `clampTitle` sie OHNE Namensschutz.
+  it("schuetzt den Namen auch dort, wo die Praeposition seinen Artikel schluckt", () => {
+    const kontrahiert = CLES.filter((cle) => {
+      const name = etikett(cle);
+      return !frInterpolate(MAGHREB_VUE_TITRES.air, { city: name }, false).includes(name);
+    });
+    expect(kontrahiert, "die Kontraktion gibt es in dieser Tabelle nicht mehr")
+      .toEqual(["tn/le-kram", "tn/le-bardo"]);
+    for (const cle of kontrahiert) {
+      const name = etikett(cle);
+      const t = maghrebViewTitle("air", name, "fr", ortVon(cle))!;
+      // „Le Kram" → „au Kram": der Artikel ist weg, der Name selbst muss drin sein.
+      expect(t, `${cle}: «${t}»`).toContain(name.replace(/^(Le|Les)\s+/, ""));
+      expect(titleWidth(t), `${cle} ueber Budget: «${t}»`).toBeLessThanOrEqual(TITLE_BODY_BUDGET);
+    }
+  });
+
+  // Der KOPF muss fuer den breitesten Namen der Tabelle passen, sonst verliert ein Ort nicht den
+  // Schwanz, sondern seinen eigenen Namen.
+  it("traegt ein Trennzeichen, und der Kopf passt fuer den breitesten Namen", () => {
+    const breitester = CLES.map(etikett).reduce((a, b) => (titleWidth(b) > titleWidth(a) ? b : a));
+    expect(MAGHREB_VUE_TITRES.air).toContain(" — ");
+    const kopf = MAGHREB_VUE_TITRES.air
+      .slice(0, MAGHREB_VUE_TITRES.air.indexOf(" — "))
+      .split("{city}").join(breitester);
+    expect(titleWidth(kopf), `Kopf ${titleWidth(kopf)} bei «${breitester}»`)
+      .toBeLessThanOrEqual(TITLE_BODY_BUDGET);
+  });
+
+  // EIN TITEL, DEN KEINE ROUTE AUFRUFT, IST TOTER TEXT. Darum liest dieser Test die ROUTE.
+  it("wird fuer jede Ansicht der Tabelle auch wirklich von einer Route aufgerufen", () => {
+    const ORT: Record<string, string> = {
+      air: "app/(intl)/[lang]/air-quality/[...slug]/page.tsx",
+    };
+    for (const v of Object.keys(MAGHREB_VUE_TITRES)) {
+      const wo = ORT[v];
+      expect(wo, `${v}: kein Ort in dieser Liste`).toBeTruthy();
+      const src = readFileSync(join(process.cwd(), "src", wo), "utf8");
+      expect(src.includes(`maghrebViewTitle("${v}"`), `${wo} ruft maghrebViewTitle("${v}") nicht auf`).toBe(true);
+    }
   });
 });

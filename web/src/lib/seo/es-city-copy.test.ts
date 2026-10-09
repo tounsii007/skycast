@@ -18,6 +18,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { slugify } from "@/lib/slug";
+import { OUTLOOK_CITIES } from "@/lib/outlook-cities";
 import { RETIRED_VIEWS } from "@/lib/seo/retired-views";
 import { RETIRED_CLIMATE_SUBPAGES } from "@/lib/seo/search-surface";
 import {
@@ -55,6 +56,17 @@ function ortAus(schluessel: string) {
   const [cc, slug] = schluessel.split("/");
   return { name: slug, slug, countryCode: cc.toUpperCase() };
 }
+
+/** Slug → der Name, den der Ortsspeicher SCHREIBT. Fuer die Titelwaechter: nur die Breite des
+ *  ausgelieferten Namens entscheidet, wo der Deckel schneidet, und der Speicher fuehrt Exonyme
+ *  und Schraegstrichformen („Donostia / San Sebastián"), die ein title-gecaster Slug nicht hat. */
+const ES_SPEICHER: Record<string, string> = Object.fromEntries(
+  OUTLOOK_CITIES.filter((c) => c.countryCode === "ES").map((c) => [slugify(c.name), c.name]),
+);
+
+/** Rueckfall fuer die Slugs, die `outlook-cities` (Top 200 je Land) nicht fuehrt. */
+const titelAus = (slug: string) =>
+  slug.split("-").map((t) => t.charAt(0).toUpperCase() + t.slice(1)).join(" ");
 
 const SCHLUESSEL = Object.keys(ES_FICHAS);
 
@@ -982,9 +994,25 @@ describe("es-city-copy: die Titel", () => {
   });
 
   it("die Ansichtstitel nennen das gemessene spanische Produktwort", () => {
+    // DIE WORTWAHL WIRD AN DER VORLAGE GEPRUEFT, NICHT AM AUSGELIEFERTEN TITEL — und das ist
+    // seit dem 09.10.2026 ein Unterschied, weil `esViewTitle` seitdem selbst kappt. Vorher
+    // stand hier `expect(esViewTitle("air", "Madrid", …)).toContain("calima")`, und das war
+    // doppelt irreführend: die Zusicherung sah wie eine Aussage über die Seite aus, war aber
+    // eine über die Tabelle — und für Madrid ist sie als Aussage über die Seite FALSCH. Der
+    // Titel „Calidad del aire en Madrid: ICA, partículas y calima" ist 52 Einheiten breit, der
+    // Deckel schneidet ihn auf 43, und `calima` ist auf 1 % der 514 Orte überhaupt dabei
+    // (gemessen, siehe die Vorlage selbst). Der Test war grün, weil nichts kappte.
+    for (const [wort, view] of [["ICA", "air"], ["calima", "air"], ["gramíneas", "pollen"],
+      ["olivo", "pollen"], ["arizónicas", "pollen"], ["Radar de lluvia", "nowcast"],
+      ["en directo", "nowcast"]] as const) {
+      expect(ES_VISTA_TITULOS[view], `${view} nennt „${wort}" nicht`).toContain(wort);
+    }
+    expect(ES_VISTA_TITULOS.air).not.toContain("AQI");
+    // Was AUSGELIEFERT wird, prüft der Wächter weiter unten über die ganze Tabelle. Hier nur
+    // der kurze Name, bei dem genug Platz ist: er muss das Kopfwort und den Ort tragen.
     const madrid = ortAus("es/madrid");
+    expect(esViewTitle("air", "Madrid", "es", madrid)).toContain("Calidad del aire en Madrid");
     expect(esViewTitle("air", "Madrid", "es", madrid)).toContain("ICA");
-    expect(esViewTitle("air", "Madrid", "es", madrid)).toContain("calima");
     expect(esViewTitle("air", "Madrid", "es", madrid)).not.toContain("AQI");
     expect(esViewTitle("pollen", "Madrid", "es", madrid)).toContain("gramíneas");
     expect(esViewTitle("pollen", "Madrid", "es", madrid)).toContain("olivo");
@@ -1068,18 +1096,122 @@ describe("es-city-copy: die Titel", () => {
     expect(fehlt).toEqual([]);
   });
 
-  it("die Ansichtstitel bleiben für die längsten Namen im Budget", () => {
-    const bericht: string[] = [];
-    for (const [v] of Object.entries(ES_VISTA_TITULOS))
-      for (const name of LANGE_NAMEN) {
-        const roh = esViewTitle(v as keyof typeof ES_VISTA_TITULOS, name, "es", {
-          name, slug: slugify(name), countryCode: "ES",
-        })!;
-        const geklemmt = clampTitle(roh, TITLE_BODY_BUDGET, name);
-        expect(titleWidth(geklemmt), `${v}/${name}: ${geklemmt}`).toBeLessThanOrEqual(TITLE_BODY_BUDGET);
-        expect(geklemmt, `${v}/${name} verliert den Ortsnamen`).toContain(name);
-        if (name === "Las Palmas de Gran Canaria") bericht.push(`${titleWidth(geklemmt).toString().padStart(2)} ${geklemmt}`);
+  // ── DER WAECHTER DER ANSICHTSTITEL, UEBER DIE GANZE TABELLE ──────────────────────────────
+  //
+  // Die erste Fassung las eine HANDVOLL langer Namen und kappte SELBST
+  // (`clampTitle(esViewTitle(…))`). Beides war zu wenig: eine Stichprobe ist keine Tabelle, und
+  // wer selbst kappt, prüft was `clampTitle` tut und nicht was die Seite ausliefert. Bis zum
+  // 09.10.2026 ging dieser Zweig naemlich durch GAR KEINEN Deckel — die Routen schreiben
+  // `esViewTitle(…) ?? … ?? ps(…)`, und nur `ps()` geht durch `maybeClampTitle`. Gemessen waren
+  // 919 der 1.542 Titel ueber dem Budget, in der Ansicht `air` 509 von 514.
+  //
+  // Drei Zusagen, alle drei Nullen:
+  //   (a) kein Titel ueber dem Rumpfbudget von 49 Einheiten,
+  //   (b) keiner ohne seinen Ortsnamen — sonst teilen sich zwei Orte einen Titel,
+  //   (c) keiner ohne das Kopfwort, also das gemessene Produktwort der Ansicht.
+  // Dazu eine Ratsche auf den ganz wegfallenden Schwanz mit den Zahlen vom 09.10.2026, und die
+  // Zusage, dass kein Titel auf einem Funktionswort endet — das war der sichtbarste Schaden der
+  // alten `nowcast`-Vorlage (69 Titel endeten auf ein nacktes „en").
+  it("haelt bei JEDEM der 514 Ortsnamen Budget, Ortsnamen und Kopfwort", () => {
+    const KOPFWORT: Record<keyof typeof ES_VISTA_TITULOS, string> = {
+      air: "Calidad del aire", pollen: "Polen", nowcast: "Radar de lluvia",
+    };
+    /** Wie oft der Schwanz am 09.10.2026 ganz wegfiel. Darf sinken, nicht steigen. */
+    const OHNE_SCHWANZ: Record<keyof typeof ES_VISTA_TITULOS, number> = {
+      air: 8, pollen: 0, nowcast: 77,
+    };
+    const ueber: string[] = [];
+    const ohneName: string[] = [];
+    const ohneKopfwort: string[] = [];
+    const haengend: string[] = [];
+    for (const v of Object.keys(ES_VISTA_TITULOS) as (keyof typeof ES_VISTA_TITULOS)[]) {
+      let ohneSchwanz = 0;
+      for (const schluessel of SCHLUESSEL) {
+        const slug = schluessel.replace(/^es\//, "");
+        // Der Name, den der Ortsspeicher schreibt — nicht der Slug. Nur die Breite des
+        // AUSGELIEFERTEN Namens entscheidet, wo der Deckel schneidet.
+        const name = ES_SPEICHER[slug] ?? titelAus(slug);
+        const t = esViewTitle(v, name, "es", { name, slug, countryCode: "ES" });
+        expect(t, `${v}/${slug}: keine Vorlage`).toBeTruthy();
+        const wo = `${v}/${slug}`;
+        if (titleWidth(t!) > TITLE_BODY_BUDGET) ueber.push(`${wo}: ${titleWidth(t!)} – «${t}»`);
+        if (!t!.includes(name)) ohneName.push(`${wo}: «${t}»`);
+        if (!t!.includes(KOPFWORT[v])) ohneKopfwort.push(`${wo}: «${t}»`);
+        if (/\s(en|de|y|a|la|el|los|del)$/.test(t!)) haengend.push(`${wo}: «${t}»`);
+        if (!t!.includes(": ")) ohneSchwanz++;
       }
-    console.log("[es-view-titles] längster Name:\n" + bericht.join("\n"));
+      expect(
+        ohneSchwanz,
+        `${v}: der Schwanz faellt bei ${ohneSchwanz} von ${SCHLUESSEL.length} Namen ganz weg (gemessen waren ${OHNE_SCHWANZ[v]})`,
+      ).toBeLessThanOrEqual(OHNE_SCHWANZ[v]);
+    }
+    expect(SCHLUESSEL.length, "die Sonde sah zu wenige Namen").toBeGreaterThan(500);
+    expect(ueber.slice(0, 8).join(" | "), `${ueber.length} Titel ueber dem Budget`).toBe("");
+    expect(ohneName.slice(0, 8).join(" | "), `${ohneName.length} Titel ohne Ortsnamen`).toBe("");
+    expect(ohneKopfwort.slice(0, 8).join(" | "), `${ohneKopfwort.length} Titel ohne Kopfwort`).toBe("");
+    expect(haengend.slice(0, 8).join(" | "), `${haengend.length} Titel enden auf ein Funktionswort`).toBe("");
+  });
+
+  // Der KOPF muss fuer den breitesten Namen der Tabelle passen, sonst verliert ein Ort nicht den
+  // Schwanz, sondern seinen eigenen Namen. Genau das war die alte `nowcast`-Vorlage: ihr
+  // „en directo" stand VOR dem Doppelpunkt, der Kopf wurde 56 Einheiten breit, und der Deckel
+  // musste von hinten schneiden statt eine Liste zu kuerzen.
+  it("traegt ein Trennzeichen, und der Kopf passt fuer den breitesten Namen", () => {
+    const breitester = SCHLUESSEL.map((k) => {
+      const slug = k.replace(/^es\//, "");
+      return ES_SPEICHER[slug] ?? titelAus(slug);
+    }).reduce((a, b) => (titleWidth(b) > titleWidth(a) ? b : a));
+    for (const [v, vorlage] of Object.entries(ES_VISTA_TITULOS)) {
+      expect(vorlage, v).toContain(": ");
+      const kopf = vorlage.slice(0, vorlage.indexOf(": ")).split("{city}").join(breitester);
+      expect(titleWidth(kopf), `${v}: Kopf ${titleWidth(kopf)} bei «${breitester}»`)
+        .toBeLessThanOrEqual(TITLE_BODY_BUDGET);
+    }
+  });
+
+  // EIN TITEL, DEN KEINE ROUTE AUFRUFT, IST TOTER TEXT — und von aussen ist das nicht zu sehen.
+  // Darum liest dieser Test die ROUTEN und nicht die Tabelle.
+  it("wird fuer jede Ansicht der Tabelle auch wirklich von einer Route aufgerufen", () => {
+    const ORT: Record<string, string> = {
+      air: "app/(intl)/[lang]/air-quality/[...slug]/page.tsx",
+      pollen: "app/(intl)/[lang]/pollen/[...slug]/page.tsx",
+      nowcast: "app/(intl)/[lang]/rain-nowcast/[...slug]/page.tsx",
+    };
+    for (const v of Object.keys(ES_VISTA_TITULOS)) {
+      const wo = ORT[v];
+      expect(wo, `${v}: kein Ort in dieser Liste`).toBeTruthy();
+      const src = readFileSync(join(process.cwd(), "src", wo), "utf8");
+      expect(src.includes(`esViewTitle("${v}"`), `${wo} ruft esViewTitle("${v}") nicht auf`).toBe(true);
+    }
+  });
+
+  // ── UND DER TEST, DER UEBER DIE TABELLE HINAUSREICHT ─────────────────────────────────────
+  //
+  // Nachgeprueft, indem `clampTitle` in `esViewTitle` einmal entfernt wurde: der Waechter oben
+  // wird dann rot. Dieser hier fuegt die Breite hinzu, die in der Tabelle noch nicht vorkommt.
+  //
+  // DIE BREITE IST BEWUSST GEWAEHLT UND NICHT MAXIMAL: 27 Einheiten, eine mehr als der
+  // breiteste echte Name der Tabelle („San Sebastián de los Reyes", 26) und damit jenseits von
+  // ihr, aber noch im Bereich, den der Deckel retten KANN. Ein noch breiterer Name beweist
+  // nichts — `clampTitle` gibt auf, sobald das Kopfwort plus der Ortsname allein das Budget
+  // sprengt (`trimTailKeeping`: „cannot win; leave it to Google"), und liefert die Zeichenkette
+  // absichtlich ungeschnitten zurueck. Mit 36 Einheiten misst der Test also die
+  // Kapitulationsregel statt der Verdrahtung; das war die erste Fassung und sie meldete rot,
+  // obwohl der Deckel korrekt arbeitete.
+  it("kappt auch einen Namen, der breiter ist als jeder in der Tabelle", () => {
+    const name = "Sanlúcar de Barrameda Norte";
+    const breitesterEchte = SCHLUESSEL.map((k) => {
+      const slug = k.replace(/^es\//, "");
+      return ES_SPEICHER[slug] ?? titelAus(slug);
+    }).reduce((a, b) => (titleWidth(b) > titleWidth(a) ? b : a));
+    expect(titleWidth(name), "der Probename ist nicht breiter als die Tabelle")
+      .toBeGreaterThan(titleWidth(breitesterEchte));
+    for (const v of Object.keys(ES_VISTA_TITULOS) as (keyof typeof ES_VISTA_TITULOS)[]) {
+      const t = esViewTitle(v, name, "es", { name, slug: "madrid", countryCode: "ES" });
+      expect(t, `${v}: keine Vorlage`).toBeTruthy();
+      expect(titleWidth(t!), `${v} ungekappt: «${t}» (${titleWidth(t!)})`)
+        .toBeLessThanOrEqual(TITLE_BODY_BUDGET);
+      expect(t!, `${v} verliert den Ortsnamen: «${t}»`).toContain(name);
+    }
   });
 });

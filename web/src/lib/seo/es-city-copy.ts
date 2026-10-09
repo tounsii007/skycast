@@ -113,6 +113,7 @@
 // este fichero también.
 import { stableHash } from "./stable-hash";
 import { localizedCity } from "@/lib/place-i18n";
+import { clampTitle } from "./title-clamp";
 import {
   CLIMA_MECANICA,
   CLIMA_MECANICA_2,
@@ -710,14 +711,50 @@ const TITULOS_VISTA: Record<EsViewTitleView, string> = {
   // «Ayuntamiento». El ICA es además un índice NACIONAL español, igual que el ATMO en Francia:
   // ponerlo en el título de la página española de Milán sería un error de hecho, no de estilo, y
   // de ahí que la puerta exija el país y no solo la lengua.
+  //
+  // MEDIDO EL 09.10.2026 sobre los 514 nombres de la tabla con el clamp de verdad: ICA 98 %,
+  // `partículas` 73 %, `calima` 1 %. La calima queda escrita aun así, y no por descuido:
+  // quitarla no sube NADA — sin ella ICA sigue en 98 % y `partículas` en 73 %, exactamente lo
+  // mismo. Un recorte que no mueve ninguna cifra no es una mejora, es una decisión de
+  // vocabulario tomada sin dato, y el dato dice que la palabra del nativo no estorba. Donde
+  // recortar sí paga está dos líneas más abajo.
   air: "Calidad del aire en {city}: ICA, partículas y calima",
   // «polen» va primero porque es la palabra que se teclea, y detrás las tres que la SERP pide
   // por su nombre: gramíneas, olivo y arizónicas. El olivo es específicamente español —no sale
   // en la lista alemana ni en la francesa— y no estaba escrito en ninguna parte del sitio.
-  pollen: "Polen en {city}: niveles de gramíneas, olivo y arizónicas",
+  //
+  // «NIVELES DE» ERAN ONCE UNIDADES DE RELLENO DELANTE DE LAS TRES PALABRAS QUE IMPORTAN, y el
+  // clamp las cobraba de las tres. Medido el 09.10.2026 sobre los 514 nombres, antes → después:
+  //
+  //     gramíneas    85 % → 100 %
+  //     olivo        69 % →  95 %
+  //     arizónicas    0 % →  60 %
+  //     cola entera perdida   77 lugares (15 %) → 0
+  //
+  // `arizónicas` llegaba a CERO lugares: estaba escrito y no se publicaba en ninguno. No se ha
+  // quitado ni una sola palabra buscada — se ha quitado el relleno que las tapaba.
+  pollen: "Polen en {city}: gramíneas, olivo y arizónicas",
   // «radar de lluvia» es la forma medida, y «en directo» es lo que piden las asociadas
   // (`radar de lluvia en directo`, `radar lluvia España tiempo real`, `próximas horas`).
-  nowcast: "Radar de lluvia en {city} en directo: próximas horas",
+  //
+  // ESTA PLANTILLA LLEVABA «EN DIRECTO» DELANTE DE LOS DOS PUNTOS, o sea dentro de la CABEZA, y
+  // con ello la cabeza medía 56 unidades contra un presupuesto de 49 en el nombre más ancho.
+  // El clamp no puede soltar una cabeza: recorta desde el final, así que lo medido el 09.10.2026
+  // sobre los 514 nombres fue
+  //
+  //     cola entera perdida   509 de 514 (99 %)
+  //     `próximas horas`      1 %
+  //     títulos acabados en un «en» suelto   69
+  //       p. ej. «Radar de lluvia en San Sebastián de los Reyes en»
+  //
+  // Pasar «en directo» DETRÁS de los dos puntos lo arregla de raíz: la cabeza baja a 45 y la
+  // cola vuelve a ser recortable. Y «próximas horas» se escribe «2 horas» porque así sobrevive:
+  // es la misma promesa medida, en la longitud que cabe.
+  //
+  //     en directo   85 %        (antes: dentro de una cabeza que se cortaba a media frase)
+  //     horas        60 %        (antes: 1 %)
+  //     cola entera perdida   77 de 514 (15 %)   (antes: 509)
+  nowcast: "Radar de lluvia en {city}: en directo, 2 horas",
 };
 
 /** Las plantillas crudas, para el guardián. */
@@ -729,6 +766,46 @@ export const ES_VISTA_TITULOS: Readonly<Record<EsViewTitleView, string>> = TITUL
  * LA PUERTA, y aquí no es cosmética sino necesaria: el ICA es un índice
  * nacional español. Llevarlo al título de la página española de Milán o de Lisboa sería un error
  * de hecho.
+ *
+ * ── EL CLAMP ESTÁ AQUÍ, Y HASTA EL 09.10.2026 NO ESTABA EN NINGUNA PARTE ─────────────────────
+ *
+ * Las rutas escriben `esViewTitle(…) ?? … ?? ps(…)` y sólo la rama `ps()` pasa por
+ * `maybeClampTitle` — así que este atajo entregaba el título SIN CORTAR a la metadata de Next
+ * (comprobado en air-quality, pollen y rain-nowcast, ninguna de las tres llama a clampTitle).
+ * La misma desviación estaba en once capas de idioma; seis se arreglaron entre el 06 y el 09 de
+ * octubre de 2026.
+ *
+ * LO QUE ESO COSTABA, en cifras: de los 1.542 títulos de esta tabla (514 municipios × 3 vistas)
+ * **919 pasaban del presupuesto de 49**, el más ancho con 72 unidades («Calidad del aire en San
+ * Sebastián de los Reyes: ICA, partículas y calima»). En la vista `air` eran 509 de 514 — o sea
+ * el 99 % de las páginas de calidad del aire de España salía con el título cortado por Google en
+ * mitad de una palabra en lugar de por nosotros en una coma.
+ *
+ * PRIMERO MEDIR, LUEGO ACORTAR, LUEGO CORTAR — en ese orden, porque poner el clamp delante sin
+ * medir EMPEORA una plantilla que lleve su palabra fuerte detrás del separador. Medido el
+ * 09.10.2026 con el clamp de verdad sobre los 514 nombres de la tabla (presupuesto 49), con las
+ * plantillas tal como están ahora — «ancha en bruto» es lo que el clamp tiene que tocar, «cola
+ * entera perdida» lo que paga por ello:
+ *
+ *     vista     cabeza en el nombre más ancho   ancha en bruto   cola entera perdida
+ *     ───────────────────────────────────────────────────────────────────────────────────
+ *     air       46                              509 (99 %)       8  (2 %)
+ *     pollen    35                              205 (40 %)       0  (0 %)
+ *     nowcast   45                              205 (40 %)       77 (15 %)
+ *
+ * Las dos columnas de la derecha no son la misma cifra, y la diferencia es el trabajo entero de
+ * esta función: `air` es la que más se pasa de ancha y casi nunca pierde la cola (su cola es una
+ * lista con comas, o sea recortable), mientras `nowcast` se pasa la mitad de veces y la pierde
+ * en 77 (su cola tiene una sola coma y un solo corte posible).
+ *
+ * El nombre más ancho de la tabla es «San Sebastián de los Reyes» (26 unidades) y la cabeza
+ * —que es la frase medida— cabe en las tres. Qué palabras de la COLA sobreviven está anotado
+ * vista por vista en la propia plantilla; dos se reescribieron ese día (pollen y nowcast) y la
+ * tercera se dejó como estaba con su cifra al lado.
+ *
+ * `keep` recibe el nombre del municipio, y aquí eso basta: la interpolación es un `replace`
+ * llano, sin artículo ni flexión, así que la forma que entra es la que el llamante pasó
+ * (medido: 0 títulos sin su nombre sobre los 514).
  */
 export function esViewTitle(
   view: EsViewTitleView,
@@ -737,5 +814,5 @@ export function esViewTitle(
   place: EsMunicipioRef,
 ): string | undefined {
   if (!esPaginaEsEs(lang, place.countryCode)) return undefined;
-  return TITULOS_VISTA[view].replace("{city}", label);
+  return clampTitle(TITULOS_VISTA[view].replace("{city}", label), undefined, label);
 }

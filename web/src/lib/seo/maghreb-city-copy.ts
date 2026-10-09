@@ -81,8 +81,8 @@ import {
   type MaghrebVilleFaits,
   type MaghrebVilleRef,
 } from "./maghreb-city-facts";
-import { frInterpolate } from "./fr-liaison";
-import { TITLE_BODY_BUDGET, titleWidth } from "./title-clamp";
+import { frInterpolate, frKeep } from "./fr-liaison";
+import { clampTitle, TITLE_BODY_BUDGET, titleWidth } from "./title-clamp";
 
 /** L'espace insécable du français, nommé plutôt que posé en clair : invisible dans un éditeur,
  *  il est la cause exacte du bogue `"fr/saint-leu" :` du 06.10.2026, où un U+00A0 devant un
@@ -501,7 +501,30 @@ const VUE_TITRES: Record<MaghrebViewTitreVue, string> = {
   //
   // « pollution » entre à leur place, parce que les recherches associées la portent
   // (« Casablanca pollution classement », « Carte pollution Casablanca »).
-  air: "Qualité de l'air à {city} — pollution, indice IQA et particules fines",
+  //
+  // ── L'ORDRE DE LA QUEUE EST LA MESURE, PAS LE STYLE ─────────────────────────────────────
+  //
+  // « indice IQA » était le DEUXIÈME maillon, derrière « pollution », et clampTitle coupe à la
+  // première limite de liste qui tient. Mesuré le 09.10.2026 avec le vrai clamp sur les 223
+  // villes de la table (budget 49), avant → après l'échange des deux maillons :
+  //
+  //     indice IQA          33 % → 99 %
+  //     pollution           99 % → 33 %
+  //     particules fines     0 % →  0 %
+  //     queue entière perdue   3 villes (1 %)
+  //
+  // L'échange se décide tout seul quand on regarde ce que la TÊTE dit déjà : elle porte
+  // « Qualité de l'air », donc « pollution » y est un quasi-synonyme, tandis que l'IQA est le
+  // sigle que rien d'autre ne nomme — et c'est celui que le premier résultat organique porte
+  // (« Indice de Qualité de l'Air (IQA) à Casablanca »). Le mettre dans la TÊTE
+  // (« Qualité de l'air (IQA) à {city} ») le monte bien à 100 %, mais fait perdre la queue
+  // entière à 22 villes au lieu de 2 : la queue à trois maillons est la forme qui tient.
+  //
+  // « particules fines » reste écrit à 0 % en toute connaissance de cause : c'est le troisième
+  // maillon d'une queue de 41 unités, il ne sort jamais, et le retirer ne monte RIEN (mesuré :
+  // IQA 99 % et pollution 33 % dans les deux cas). Un retrait qui ne déplace aucun chiffre
+  // n'est pas une amélioration, c'est un choix de vocabulaire sans donnée.
+  air: "Qualité de l'air à {city} — indice IQA, pollution et particules fines",
 };
 
 /**
@@ -511,7 +534,46 @@ const VUE_TITRES: Record<MaghrebViewTitreVue, string> = {
  * lisent le Maroc, l'Algérie et la Tunisie. Le porter dans le titre de la page française de
  * Lyon ou de Montréal serait une erreur de fait — là-bas c'est l'ATMO.
  *
- * L'appelant passe le résultat tel quel à son clamp habituel ; rien n'est coupé ici.
+ * ── LE CLAMP EST ICI, ET JUSQU'AU 09.10.2026 IL N'ÉTAIT NULLE PART ───────────────────────────
+ *
+ * Il y avait écrit « l'appelant passe le résultat tel quel à son clamp habituel ; rien n'est
+ * coupé ici ». La deuxième moitié était vraie, la première non : la route écrit
+ * `maghrebViewTitle(…) ?? … ?? ps(…)` et seule la branche `ps()` passe par `maybeClampTitle`
+ * (vérifié dans `app/(intl)/[lang]/air-quality/[...slug]/page.tsx`, qui n'appelle clampTitle
+ * nulle part). Ce détour livrait donc son titre NON COUPÉ à la metadata de Next. La même phrase
+ * était écrite mot pour mot dans dix autres couches de langue.
+ *
+ * CE QUE ÇA COÛTAIT, chiffré : **les 223 titres sur 223 dépassaient** le budget de 49 — pas une
+ * seule ville du Maghreb ne sortait dans les clous. Le plus large faisait 84 unités
+ * (« Qualité de l'air à Souq Sebt Oulad Nemma — indice IQA, pollution et particules fines »),
+ * soit 35 de trop : Google coupait donc lui-même, au milieu d'un mot, sur chacune des 223 pages.
+ * C'est la couche la plus abîmée des cinq examinées, et pour une raison simple — son gabarit est
+ * le plus long de toutes (69 unités avant même d'y mettre un nom).
+ *
+ * MESURER D'ABORD, RACCOURCIR ENSUITE, COUPER EN DERNIER — dans cet ordre, parce qu'un clamp
+ * posé devant sans mesure DÉGRADE un gabarit dont le mot fort est derrière le séparateur, et
+ * c'était exactement le cas ici (`indice IQA` à 33 %). Mesuré le 09.10.2026 avec le vrai
+ * clampTitle sur les 223 villes de la table, gabarit tel qu'il est maintenant :
+ *
+ *     vue   tête au nom le plus large   large en brut   queue entière perdue
+ *     ──────────────────────────────────────────────────────────────────────
+ *     air   40                          223 (100 %)     3  (1 %)
+ *
+ * La queue n'est perdue que 3 fois sur 223 bien que le titre brut soit trop large 223 fois : la
+ * queue est une liste à trois maillons, donc le clamp a deux points de coupe et il garde
+ * toujours au moins le premier. C'est exactement ce que l'ordre des maillons décide, et c'est
+ * pour cela que `indice IQA` est passé en tête de liste.
+ *
+ * Le nom le plus large est « Souq Sebt Oulad Nemma » (21 unités) ; la tête — la phrase mesurée
+ * — tient partout. Le détail mot par mot est noté sur le gabarit lui-même.
+ *
+ * ── LE `keep` N'EST PAS L'ÉTIQUETTE ──────────────────────────────────────────────────────────
+ *
+ * Le gabarit écrit « à {city} », et `frInterpolate` contracte : « à Le Kram » n'est pas du
+ * français, « au Kram » l'est. L'étiquette « Le Kram » n'est donc PLUS dans la chaîne finie,
+ * `clampTitle` jette un `keep` qu'il ne trouve pas, et coupe sans protéger le nom. Deux villes
+ * sur 223 (tn/le-kram, tn/le-bardo) étaient dans ce cas. `frKeep` rend la forme réellement
+ * insérée ; mesuré après : 0 titre sans sa forme de nom.
  */
 export function maghrebViewTitle(
   view: MaghrebViewTitreVue,
@@ -521,7 +583,8 @@ export function maghrebViewTitle(
 ): string | undefined {
   if (!estPageFrMaghreb(lang, place.countryCode)) return undefined;
   if (!maghrebVilleFaits(place)) return undefined;
-  return frInterpolate(VUE_TITRES[view], { city: label }, false);
+  const t = frInterpolate(VUE_TITRES[view], { city: label }, false);
+  return clampTitle(t, undefined, frKeep(t, label));
 }
 
 /** Pour le garde-fou : les gabarits de titres bruts. */

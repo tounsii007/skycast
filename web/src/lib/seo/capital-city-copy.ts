@@ -107,7 +107,7 @@ import { localizedCity } from "@/lib/place-i18n";
 import { countryName as intlCountryName } from "./country";
 import { capitalCityFacts, type CapitalCityFacts } from "./capital-city-facts";
 import { stableHash } from "./stable-hash";
-import { titleWidth, TITLE_BODY_BUDGET } from "./title-clamp";
+import { clampTitle, titleWidth, TITLE_BODY_BUDGET } from "./title-clamp";
 import { slugify } from "@/lib/slug";
 
 /** The views a paragraph is written for — the same surface de-city-copy and us-city-copy cover,
@@ -675,7 +675,27 @@ export function capitalViewTitle(
   if (!f) return undefined;
   const forms = titleForms(view, cityLoc, cityWithCountry(cityLoc, capitalCountryName(f.cc)));
   if (!forms) return undefined;
-  return forms.find((t) => titleWidth(t) <= TITLE_BODY_BUDGET) ?? forms[forms.length - 1];
+  // ── THE LADDER IS THIS LAYER'S CLAMP, AND THE LAST RUNG HAD NOTHING BEHIND IT ──────────────
+  //
+  // The fifteen call sites write `… ?? capitalViewTitle(…) ?? ps("en", "<key>.metaTitle", …)`,
+  // and only the `ps()` branch goes through `maybeClampTitle` — so nothing downstream of here
+  // cuts anything. That is the same bypass found in ten language layers on 06.–09.10.2026; this
+  // layer was already defended against it, because the ladder picks the richest rung that FITS
+  // instead of handing a long title to a clamp.
+  //
+  // What the ladder could not defend is its own `??` fallback: when even the shortest rung
+  // overflows, that rung went out unmeasured. Measured 09.10.2026 over all 251 table keys × 15
+  // views: **0 chosen rungs and 0 last rungs over the 49-unit budget**, so this `clampTitle` is a
+  // no-op on today's table by construction — it returns its input unchanged whenever the input
+  // fits. It is the floor under the row somebody adds tomorrow, and this table is the one where
+  // that matters most: its tail carries a COUNTRY name, and "Bosnia and Herzegovina" is the
+  // worked example in title-clamp.ts of a value that pushes a good template one unit past the
+  // budget.
+  //
+  // `keep` is the place label, so a fallback that does have to be cut keeps its name rather than
+  // shipping a title every capital would share.
+  const fits = forms.find((t) => titleWidth(t) <= TITLE_BODY_BUDGET);
+  return fits ?? clampTitle(forms[forms.length - 1], undefined, cityLoc);
 }
 
 /** The ladder of title forms for one view, richest first. `c` is the bare city label, `h` the

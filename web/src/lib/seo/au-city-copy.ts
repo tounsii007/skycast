@@ -142,7 +142,7 @@
 import { localizedCity } from "@/lib/place-i18n";
 import { auCityFacts, type AuCityFacts } from "./au-city-facts";
 import { stableHash } from "./stable-hash";
-import { titleWidth, TITLE_BODY_BUDGET } from "./title-clamp";
+import { clampTitle, titleWidth, TITLE_BODY_BUDGET } from "./title-clamp";
 
 /** The views a paragraph is written for — the same surface capital-city-copy covers, so the
  *  language gates sit on exactly the same set of pages. */
@@ -573,6 +573,27 @@ export function auFireMetaBase(
  * Each ladder degrades the same way and for the same reason as the weather title: where the
  * state will not fit, the state goes and the product phrase stays — on these pages the product
  * phrase IS the query, which is the opposite of the weather page.
+ *
+ * ── THE LADDER IS THIS LAYER'S CLAMP, AND THE LAST RUNG HAD NOTHING BEHIND IT ────────────────
+ *
+ * Ten routes plus ClimateCityView, BestTimeView and climate-risk-meta write
+ * `auViewTitle(…) ?? … ?? ps(…)`, and only the `ps()` branch goes through `maybeClampTitle` —
+ * checked in all thirteen, none of them calls clampTitle. So nothing downstream of here cuts
+ * anything, which is the same bypass that was found in ten other language layers on 06.–09.10.
+ * 2026. This layer is the one that was already defended, because the ladder picks the richest
+ * rung that FITS rather than handing a long title to a clamp.
+ *
+ * What the ladder could not defend is its own `??` fallback: when even the shortest rung
+ * overflows, that rung went out unmeasured. Measured 09.10.2026 with the real clampTitle over
+ * all 157 table keys × 13 views, using the name the place store writes rather than a title-cased
+ * slug: **0 chosen rungs and 0 last rungs over the 49-unit budget**, so `clampTitle` here is a
+ * no-op on today's table by construction — it returns its input unchanged whenever the input
+ * fits. It is the floor under the row somebody adds tomorrow, which is precisely how
+ * "Tuggeranong Administrative District" (35 units of a 49-unit budget) got in and overflowed the
+ * last rung of six ladders before the guard was written.
+ *
+ * `keep` is the place label, so a fallback that does have to be cut keeps its name instead of
+ * shipping a title every Australian place would share.
  */
 export function auViewTitle(
   view: AuCityView,
@@ -586,7 +607,8 @@ export function auViewTitle(
   if (!abbr) return undefined;
   const forms = titleForms(view, cityLoc, `${cityLoc}, ${abbr}`);
   if (!forms) return undefined;
-  return forms.find((t) => titleWidth(t) <= TITLE_BODY_BUDGET) ?? forms[forms.length - 1];
+  const fits = forms.find((t) => titleWidth(t) <= TITLE_BODY_BUDGET);
+  return fits ?? clampTitle(forms[forms.length - 1], undefined, cityLoc);
 }
 
 /** The ladder of title forms for one view, richest first. `c` is the bare place label, `h` the

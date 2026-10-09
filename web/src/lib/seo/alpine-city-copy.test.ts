@@ -1,4 +1,9 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { slugify } from "@/lib/slug";
+import { OUTLOOK_CITIES } from "@/lib/outlook-cities";
+import { localizedCity } from "@/lib/place-i18n";
 import {
   alpineCityCopy, alpineCityTitle, alpineVariantTitle, alpineViewTitle, alpineVerticalLead,
   alpineFakten, ALPINE_VIEWS, ALPINE_VORLAGEN, ALPINE_KONTEXT_NAMEN, ALPINE_TITEL, ALPINE_LANGS,
@@ -284,16 +289,17 @@ describe("Alpenraum-Ortsschicht — die Titel", () => {
     expect(alpineCityTitle("Vaduz", "de", ort("LI", "vaduz", "Vaduz"))).toContain("Liechtenstein");
   });
 
-  it("hält die Breite auch bei den Zeitvarianten und den Nebenansichten", () => {
+  // Die ZEITVARIANTEN dürfen hier weiter selbst kappen, und das ist kein Versehen: ihr Aufrufer
+  // klammert die ganze Kette in einem Zug (`app/(intl)/[lang]/weather/[...slug]/page.tsx`,
+  // Zeilen 181 und 286), also ist `clampTitle(t)` genau das, was die Seite ausliefert. Für die
+  // NEBENANSICHTEN galt dasselbe Muster und war falsch — sie haben diesen Aufrufer nicht. Ihr
+  // Wächter steht darum eine Ebene tiefer und ruft die Funktion so, wie die Route sie ruft.
+  it("hält die Breite auch bei den Zeitvarianten", () => {
     for (const land of Object.keys(TABELLEN) as AlpineLand[]) {
       for (const slug of Object.keys(TABELLEN[land])) {
         for (const lang of ALPINE_SPRACHEN[land]) {
           for (const v of Object.keys(ALPINE_TITEL.variante[lang]!)) {
             const t = alpineVariantTitle(v, nameVon(slug), lang, ort(land, slug, nameVon(slug)));
-            expect(titleWidth(clampTitle(t!)), `${land}/${lang}/${slug}/${v}: ${t}`).toBeLessThanOrEqual(TITLE_BODY_BUDGET);
-          }
-          for (const v of Object.keys(ALPINE_TITEL.ansicht[lang]!)) {
-            const t = alpineViewTitle(v, nameVon(slug), lang, ort(land, slug, nameVon(slug)));
             expect(titleWidth(clampTitle(t!)), `${land}/${lang}/${slug}/${v}: ${t}`).toBeLessThanOrEqual(TITLE_BODY_BUDGET);
           }
         }
@@ -343,5 +349,183 @@ describe("Alpenraum-Ortsschicht — die Sprachliste", () => {
     expect(ALPINE_SPRACHEN.CH).toEqual(["de", "fr"]);
     expect(ALPINE_SPRACHEN.AT).toEqual(["de"]);
     expect(ALPINE_SPRACHEN.LI).toEqual(["de"]);
+  });
+});
+
+// ── DER WAECHTER DER NEBENANSICHTS-TITEL, UEBER DIE GANZE TABELLE ───────────────────────────
+//
+// Bis zum 09.10.2026 ging dieser Zweig durch GAR KEINEN Deckel: die Routen schreiben
+// `alpineViewTitle(…) ?? … ?? ps(…)`, und nur der `ps()`-Zweig geht durch `maybeClampTitle`.
+// Der alte Waechter kappte deshalb SELBST (`clampTitle(alpineViewTitle(…))`) und pruefte damit,
+// was clampTitle tut — nicht, was die Seite ausliefert. Zwei Nachbarschichten standen aus genau
+// demselben Grund jahrelang gruen: der italienische Waechter las „Roma" (vier Buchstaben), der
+// griechische verglich die Laenge mit 130, wo das Budget 49 ist.
+//
+// Drei Zusagen, alle drei Nullen:
+//   (a) kein Titel ueber dem Rumpfbudget von 49 Einheiten,
+//   (b) keiner ohne seinen Ortsnamen — sonst teilen sich zwei Orte einen Titel,
+//   (c) keiner ohne das Kopfwort, also das gemessene Produktwort der Ansicht.
+// Dazu eine Ratsche auf den ganz wegfallenden Schwanz, mit den Zahlen der Messung vom
+// 09.10.2026. Sie duerfen sinken, nie steigen.
+describe("Alpenraum-Ortsschicht — die Nebenansichts-Titel", () => {
+  /** Der Name, den der Ortsspeicher schreibt — nicht der title-gecaste Slug. Nur die Breite des
+   *  AUSGELIEFERTEN Namens entscheidet, wo der Deckel schneidet, und der Speicher fuehrt
+   *  Exonyme (er schreibt „Biel/Bienne", nicht „Biel Bienne"). */
+  const SPEICHER: Record<AlpineLand, Record<string, string>> = { CH: {}, AT: {}, LI: {} };
+  for (const c of OUTLOOK_CITIES) {
+    if (c.countryCode === "CH" || c.countryCode === "AT" || c.countryCode === "LI") {
+      SPEICHER[c.countryCode as AlpineLand][slugify(c.name)] = c.name;
+    }
+  }
+  const etikett = (land: AlpineLand, slug: string, lang: AlpineLang) =>
+    localizedCity(SPEICHER[land][slug] ?? nameVon(slug), lang, land);
+
+  /** Das gemessene Produktwort je Ansicht — es steht im KOPF und muss ueberall ueberleben. */
+  const KOPFWORT: Record<AlpineLang, Record<string, string>> = {
+    de: {
+      rain: "Regenradar", uv: "UV-Index", climate: "Klimatabelle",
+      pollen: "Pollenflug", air: "Luftqualität",
+    },
+    fr: {
+      rain: "Radar de pluie", uv: "Indice UV", climate: "Climat",
+      pollen: "Pollens", air: "Qualité de l'air",
+    },
+  };
+
+  /** Wie oft der Schwanz am 09.10.2026 ganz wegfiel. Darf sinken, nicht steigen. */
+  const OHNE_SCHWANZ: Record<string, Record<string, number>> = {
+    "CH/de": { rain: 0, uv: 4, climate: 0, pollen: 0, air: 0 },
+    "CH/fr": { rain: 17, uv: 0, climate: 0, pollen: 0, air: 4 },
+    "AT/de": { rain: 0, uv: 13, climate: 2, pollen: 2, air: 6 },
+    "LI/de": { rain: 0, uv: 0, climate: 0, pollen: 0, air: 0 },
+  };
+
+  it("haelt bei JEDEM Ort der drei Tabellen Budget, Ortsnamen und Kopfwort", () => {
+    const ueber: string[] = [];
+    const ohneName: string[] = [];
+    const ohneKopfwort: string[] = [];
+    let gesehen = 0;
+    for (const land of Object.keys(TABELLEN) as AlpineLand[]) {
+      for (const lang of ALPINE_SPRACHEN[land]) {
+        for (const v of Object.keys(ALPINE_TITEL.ansicht[lang]!)) {
+          let ohneSchwanz = 0;
+          for (const slug of Object.keys(TABELLEN[land])) {
+            const name = etikett(land, slug, lang);
+            const t = alpineViewTitle(v, name, lang, ort(land, slug, name));
+            expect(t, `${land}/${lang}/${slug}/${v}: keine Vorlage`).toBeTruthy();
+            gesehen++;
+            const wo = `${land}/${lang}/${slug}/${v}`;
+            if (titleWidth(t!) > TITLE_BODY_BUDGET) ueber.push(`${wo}: ${titleWidth(t!)} – „${t}"`);
+            if (!t!.includes(name)) ohneName.push(`${wo}: „${t}"`);
+            if (!t!.includes(KOPFWORT[lang][v])) ohneKopfwort.push(`${wo}: „${t}"`);
+            // Kein Trennzeichen mehr im Ergebnis heisst: der Schwanz ist ganz weg.
+            if (!t!.includes(" – ")) ohneSchwanz++;
+          }
+          const erwartet = OHNE_SCHWANZ[`${land}/${lang}`][v];
+          expect(erwartet, `${land}/${lang}/${v}: keine gemessene Zahl in OHNE_SCHWANZ`).toBeDefined();
+          expect(
+            ohneSchwanz,
+            `${land}/${lang}/${v}: der Schwanz faellt bei ${ohneSchwanz} Orten ganz weg (gemessen waren ${erwartet})`,
+          ).toBeLessThanOrEqual(erwartet);
+        }
+      }
+    }
+    expect(gesehen, "die Sonde sah zu wenige Titel").toBeGreaterThan(600);
+    expect(ueber.slice(0, 8).join(" | "), `${ueber.length} Titel ueber dem Budget`).toBe("");
+    expect(ohneName.slice(0, 8).join(" | "), `${ohneName.length} Titel ohne Ortsnamen`).toBe("");
+    expect(ohneKopfwort.slice(0, 8).join(" | "), `${ohneKopfwort.length} Titel ohne Kopfwort`).toBe("");
+  });
+
+  // ── UND DER TEST, DER UEBER DIE TABELLE HINAUSREICHT ─────────────────────────────────────
+  //
+  // Nachgeprueft am 09.10.2026, indem `clampTitle` in `alpineViewTitle` einmal entfernt wurde:
+  // der Waechter oben wird dann rot und nennt **176 Titel ueber dem Budget** (der engste war
+  // „CH/de/rapperswil-jona/rain" mit 50). Der Deckel ist hier also keine Versicherung, sondern
+  // Reparaturwerkzeug im Alltagsbetrieb — und das ist auch die Korrektur einer Zahl, die die
+  // Messung zunaechst anders aussehen liess: die Sonde kappte selbst, bevor sie zaehlte, und
+  // meldete darum „0 ueber Budget". Was sie wirklich gemessen hatte, war das Ergebnis NACH dem
+  // Deckel, nicht die Vorlage davor.
+  //
+  // Dieser Test fuegt dem die Breite hinzu, die in der Tabelle noch nicht vorkommt: ein Name
+  // breiter als jeder echte muss trotzdem im Budget UND mit seinem Namen zurueckkommen. Er ist
+  // ohne den Deckel ebenfalls rot (66 Einheiten bei `rain`).
+  //
+  // DIE BREITE IST BEWUSST GEWAEHLT UND NICHT MAXIMAL. „Sankt Wolfgang im Salzkammergut" ist
+  // 31 Einheiten — zwei mehr als der breiteste echte Name („Saalfelden am Steinernen Meer", 29)
+  // und damit jenseits der Tabelle, aber noch im Bereich, den der Deckel retten KANN. Ein noch
+  // breiterer Name beweist naemlich nichts: `clampTitle` gibt auf, sobald das Kopfwort plus der
+  // Ortsname allein das Budget sprengt (`trimTailKeeping`: „cannot win; leave it to Google"),
+  // und liefert die Zeichenkette absichtlich ungeschnitten zurueck. Ein Test mit 45 Einheiten
+  // misst also die Kapitulationsregel und nicht die Verdrahtung — er war die erste Fassung
+  // dieses Tests und meldete rot, obwohl der Deckel korrekt arbeitete.
+  it("kappt auch einen Namen, der breiter ist als jeder in der Tabelle", () => {
+    const lang = "de" as const;
+    const name = "Sankt Wolfgang im Salzkammergut";
+    const breitesterEchte = Object.keys(TABELLEN.AT)
+      .map((slug) => etikett("AT", slug, lang))
+      .reduce((a, b) => (titleWidth(b) > titleWidth(a) ? b : a));
+    expect(titleWidth(name), "der Probename ist nicht breiter als die Tabelle")
+      .toBeGreaterThan(titleWidth(breitesterEchte));
+    for (const v of Object.keys(ALPINE_TITEL.ansicht[lang]!)) {
+      // Ein echter Slug der Tabelle (das Tor verlangt einen Treffer), mit dem erfundenen,
+      // absichtlich zu breiten Anzeigenamen davor.
+      const t = alpineViewTitle(v, name, lang, ort("AT", "amstetten", name));
+      expect(t, `${v}: keine Vorlage`).toBeTruthy();
+      expect(titleWidth(t!), `${v} ungekappt: „${t}" (${titleWidth(t!)})`)
+        .toBeLessThanOrEqual(TITLE_BODY_BUDGET);
+      expect(t!, `${v} verliert den Ortsnamen: „${t}"`).toContain(name);
+    }
+  });
+
+  // Die Gegenprobe: eine Vorlage OHNE Trennzeichen gibt dem Deckel keinen Schnittpunkt und kommt
+  // ungeschnitten zurueck. Und der KOPF muss fuer den breitesten Namen SEINER Tabelle passen,
+  // sonst verliert ein Ort nicht den Schwanz, sondern seinen eigenen Namen. Der engste Fall ist
+  // `de/air` in Oesterreich: 48 von 49 Einheiten bei „Saalfelden am Steinernen Meer".
+  it("traegt ein Trennzeichen, und der Kopf passt fuer den breitesten Namen der Tabelle", () => {
+    for (const land of Object.keys(TABELLEN) as AlpineLand[]) {
+      for (const lang of ALPINE_SPRACHEN[land]) {
+        const breitester = Object.keys(TABELLEN[land])
+          .map((slug) => etikett(land, slug, lang))
+          .reduce((a, b) => (titleWidth(b) > titleWidth(a) ? b : a));
+        for (const [v, vorlage] of Object.entries(ALPINE_TITEL.ansicht[lang]!)) {
+          expect(vorlage, `${land}/${lang}/${v}`).toContain(" – ");
+          const kopf = vorlage.slice(0, vorlage.indexOf(" – ")).split("{city}").join(breitester);
+          expect(
+            titleWidth(kopf),
+            `${land}/${lang}/${v}: Kopf ${titleWidth(kopf)} bei „${breitester}"`,
+          ).toBeLessThanOrEqual(TITLE_BODY_BUDGET);
+        }
+      }
+    }
+  });
+
+  // EIN TITEL, DEN KEINE ROUTE AUFRUFT, IST TOTER TEXT — und von aussen ist das nicht zu sehen:
+  // die Funktion liefert brav eine Zeichenkette, die Waechter oben sind gruen, und die Seite
+  // liefert weiter die gemeinsame Vorlage aus. Darum liest dieser Test die ROUTEN und nicht die
+  // Tabelle. Dass es keine leere Sorge ist, zeigt die niederlaendische Nachbarschicht:
+  // `city-vertical-context` nennt die Radarseite `rain`, jene Tabelle `nowcast`, und dort stand
+  // genau diese Zeile zwischen „funktioniert" und „funktioniert ueberall ausser da".
+  it("wird fuer jede Ansicht der Tabelle auch wirklich von einer Route aufgerufen", () => {
+    // Pfade ab `src/`, denn NICHT jeder Titel haengt an einer Route: `climate` wird in der
+    // KOMPONENTE gesetzt, und wer hier nur unter app/ sucht, haelt eine wirksame Verdrahtung
+    // fuer eine fehlende.
+    const ORT: Record<string, string> = {
+      air: "app/(intl)/[lang]/air-quality/[...slug]/page.tsx",
+      pollen: "app/(intl)/[lang]/pollen/[...slug]/page.tsx",
+      rain: "app/(intl)/[lang]/rain-nowcast/[...slug]/page.tsx",
+      uv: "app/(intl)/[lang]/uv-index/[...slug]/page.tsx",
+      climate: "components/seo/ClimateCityView.tsx",
+    };
+    for (const lang of ALPINE_LANGS) {
+      for (const v of Object.keys(ALPINE_TITEL.ansicht[lang]!)) {
+        const wo = ORT[v];
+        expect(wo, `${v}: kein Ort in dieser Liste`).toBeTruthy();
+        const src = readFileSync(join(process.cwd(), "src", wo), "utf8");
+        expect(
+          src.includes(`alpineViewTitle("${v}"`),
+          `${wo} ruft alpineViewTitle("${v}") nicht auf`,
+        ).toBe(true);
+      }
+    }
   });
 });

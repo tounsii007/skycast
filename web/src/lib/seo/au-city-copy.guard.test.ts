@@ -5,6 +5,8 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { slugify } from "@/lib/slug";
+import { OUTLOOK_CITIES } from "@/lib/outlook-cities";
 import {
   AU_CITY_VIEWS,
   AU_CITY_TEMPLATES,
@@ -577,16 +579,70 @@ describe("the weather title", () => {
 });
 
 describe("the secondary-view titles", () => {
+  // ── THE LABEL IS THE STORE'S, NOT A TITLE-CASED SLUG ──────────────────────────────────────
+  //
+  // Every check in this block used `placeOf(slug).name`, which upper-cases each slug token. That
+  // is not what the routes pass: they pass `cityLabelWithRegion(city.name, …)`, and `city.name`
+  // comes from the place store. Only the width of the DELIVERED name decides where the clamp
+  // cuts, so a guard measuring a name the site never ships can be green while the shipped title
+  // overruns — which is exactly how the Italian layer stayed green while reading "Roma", four
+  // letters, for a template that lost its tail on 647 places.
+  //
+  // Measured 09.10.2026 over all 157 keys: exactly ONE differs, "city-of-port-phillip" →
+  // "City Of Port Phillip" against the store's "City of Port Phillip", and both are 20 units
+  // wide, so no measurement here actually moved. The lookup goes in anyway, because "it happens
+  // to agree today" is the state this whole class of bug lives in.
+  const STORE: Record<string, string> = Object.fromEntries(
+    OUTLOOK_CITIES.filter((c) => c.countryCode === "AU").map((c) => [slugify(c.name), c.name]),
+  );
+  /** The place as a route builds it: store name where the store has one, else the slug. */
+  const labelled = (slug: string) => {
+    const name = STORE[slug] ?? placeOf(slug).name;
+    return { name, place: { countryCode: "AU", slug, name } };
+  };
+
   it("fits the body budget for every place and every view", () => {
     for (const slug of AU_CITY_KEYS) {
+      const { name, place } = labelled(slug);
       for (const v of AU_TITLE_VIEWS) {
-        const t = auViewTitle(v, placeOf(slug).name, "en", placeOf(slug))!;
+        const t = auViewTitle(v, name, "en", place)!;
         expect(titleWidth(t), `${slug}/${v}: ${t}`).toBeLessThanOrEqual(TITLE_BODY_BUDGET);
+        expect(t, `${slug}/${v} loses the place: ${t}`).toContain(name);
       }
     }
   });
 
+  // ── AND THE RUNG WITH NOTHING BEHIND IT ───────────────────────────────────────────────────
+  //
+  // This layer never had the bypass the other ten had, because the ladder IS its clamp: it picks
+  // the richest rung that fits instead of handing a long title to clampTitle. What it did have
+  // is a `?? forms.at(-1)` fallback that went out unmeasured when even the shortest rung
+  // overflows. Measured 09.10.2026: 0 of 157 × 13 titles reach that fallback today, so
+  // `clampTitle` there is a no-op on this table — and that is precisely why it needs its own
+  // test rather than a number in the suite above. The guard below asserts the fallback is
+  // reachable-but-safe by forcing it with a name wider than any in the table.
+  //
+  // The width is chosen, not maximal: clampTitle gives up once the head word plus the place name
+  // alone blow the budget (`trimTailKeeping`: "cannot win; leave it to Google") and returns the
+  // string uncut on purpose. A name long enough to trigger that measures the surrender rule, not
+  // the wiring.
+  it("clamps the last rung for a name wider than any in the table", () => {
+    const widestReal = AU_CITY_KEYS.map((s) => labelled(s).name)
+      .reduce((a, b) => (titleWidth(b) > titleWidth(a) ? b : a));
+    const name = "Greater Shepparton City";
+    expect(titleWidth(name), "the probe name is no wider than the table")
+      .toBeGreaterThan(titleWidth(widestReal));
+    for (const v of AU_TITLE_VIEWS) {
+      const place = { countryCode: "AU", slug: "sydney", name };
+      const t = auViewTitle(v, name, "en", place)!;
+      expect(titleWidth(t), `${v} unclamped: "${t}" (${titleWidth(t)})`)
+        .toBeLessThanOrEqual(TITLE_BODY_BUDGET);
+      expect(t, `${v} loses the place: "${t}"`).toContain(name);
+    }
+  });
+
   it("admits no name that overflows the SHORTEST rung of any ladder", () => {
+    // Still asserted with the STORE label, for the reason written at the top of this block.
     // This is the guard the first run of the suite earned. "Tuggeranong Administrative District"
     // is 35 characters against a 49-unit budget — the next longest name in the table is 20 — and
     // it overflowed the last rung of SIX ladders, so each one was handed to clampTitle to
@@ -595,8 +651,9 @@ describe("the secondary-view titles", () => {
     // because that is the one with no fallback behind it.
     const bad: string[] = [];
     for (const slug of AU_CITY_KEYS) {
+      const { name, place } = labelled(slug);
       for (const v of AU_TITLE_VIEWS) {
-        const last = auViewTitleRungs(v, placeOf(slug).name, "en", placeOf(slug))!.at(-1)!;
+        const last = auViewTitleRungs(v, name, "en", place)!.at(-1)!;
         if (titleWidth(last) > TITLE_BODY_BUDGET) bad.push(`${slug}/${v}: ${last}`);
       }
     }
