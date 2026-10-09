@@ -433,7 +433,7 @@ export function alpineVerticalLead(view: string, lang: string, place: AlpinePlac
 // — anders als im spanischen Markt, wo vierzehn mit 59,8 zu 0,1 gewinnt.
 //
 // Die Hauptseite darf trotzdem nur versprechen, was sie liefert. Sie liefert sechzehn (dasselbe
-// Raster, das der deutsche Titel seit v1.37.57 mit „16-Tage-Trend“ bewirbt), also steht dort
+// Raster, das der deutsche Titel bewirbt — seit v1.37.57, seit 09.10.2026 als „16 Tage“), also dort
 // sechzehn. Die Route `/14-days` liefert VIERZEHN — am 08.10.2026 nachgezählt, H1
 // „14-Tage-Wettervorhersage“, 14 verschiedene Datumswerte im Dokument —, also steht dort
 // vierzehn, obwohl sechzehn die stärkere Anfrage wäre. Weniger zu versprechen als die Seite

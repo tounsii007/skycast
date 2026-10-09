@@ -37,7 +37,7 @@ import { placeLabels } from "@/lib/seo/ld-place-labels";
 import { monthName } from "@/lib/seo/month-name";
 import { dtf } from "@/lib/intl-cache";
 import { labelSep } from "@/lib/i18n-punctuation";
-import { deCityCopy, deVerticalLead, deViewTitle } from "@/lib/seo/de-city-copy";
+import { deCityCopy, deVerticalLead, deViewTitle, deViewH1 } from "@/lib/seo/de-city-copy";
 import { alpineCityCopy, alpineViewTitle } from "@/lib/seo/alpine-city-copy";
 import { frCityCopy } from "@/lib/seo/fr-city-copy";
 import { maghrebCityCopy } from "@/lib/seo/maghreb-city-copy";
@@ -158,6 +158,11 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
   const p = (k: string, vars?: Record<string, string | number>) => ps(lang, k, vars);
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
   const cityLoc = localizedCity(city.name, lang, city.countryCode);
+  // EINMAL fuer alle vier Stellen: zwei sichtbare Ueberschriften und zwei
+  // webPageLd.name. Laufen die auseinander, behauptet der strukturierte Teil etwas
+  // anderes als die Seite. Siehe de-city-copy (deViewH1).
+  const h1 = deViewH1("climate", cityLoc, country, lang, city)
+    ?? p("climate.city.h1", { city: cityLoc, country });
   const num = (n: number, digits = 0) => fmtNum(n, bcp, { maximumFractionDigits: digits });
   const MONTHS_SHORT = monthsShort(bcp);
   const MONTHS_LONG = monthsLong(bcp);
@@ -185,7 +190,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
       ? jsonLdScript([
           trailLd([{ name: p("climate.city.home"), url: prefix || "/" }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: p("climate.city.crumb"), url: selfHref }]),
           placeLd(city, prefix, placeLabels(city, lang)),
-          webPageLd({ path: selfHref, name: p("climate.city.h1", { city: cityLoc, country }), description: p("climate.city.metaDesc", { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
+          webPageLd({ path: selfHref, name: h1, description: p("climate.city.metaDesc", { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
         ])
       : null;
     return (
@@ -199,7 +204,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
           <span className="mx-1.5">/</span>
           <span className="text-ink-soft">{p("climate.city.crumb")}</span>
         </nav>
-        <ViewTitle view="climate" title={p("climate.city.h1", { city: cityLoc, country })} summary={p("climate.city.fallbackIntro", { city: cityLoc })} />
+        <ViewTitle view="climate" title={h1} summary={p("climate.city.fallbackIntro", { city: cityLoc })} />
         <div className="flex flex-wrap gap-2 suggest-row">
           <Link href={`${prefix}${cityPath(city)}`} className="chip">{p("climate.city.link.forecast")}</Link>
           {bestTimeHref && (
@@ -412,7 +417,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
     ? jsonLdScript([
         trailLd([{ name: p("climate.city.home"), url: prefix || "/" }, { name: cityLoc, url: `${prefix}${cityPath(city)}` }, { name: p("climate.city.crumb"), url: selfHref }]),
         placeLd(city, prefix, placeLabels(city, lang)),
-        webPageLd({ path: selfHref, name: p("climate.city.h1", { city: cityLoc, country }), description: p("climate.city.metaDesc", { city: cityLoc, country }), dateModified, inLanguage: bcp }),
+        webPageLd({ path: selfHref, name: h1, description: p("climate.city.metaDesc", { city: cityLoc, country }), dateModified, inLanguage: bcp }),
         datasetLd({
           name: p("climate.city.metaTitle", { city: cityLoc }),
           description: p("climate.city.metaDesc", { city: cityLoc, country }),
@@ -441,7 +446,7 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
         <span className="text-ink-soft">{p("climate.city.crumb")}</span>
       </nav>
 
-      <ViewTitle view="climate" title={p("climate.city.h1", { city: cityLoc, country })} summary={summary} />
+      <ViewTitle view="climate" title={h1} summary={summary} />
 
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{p("climate.city.avgMonthly")}</h2>
