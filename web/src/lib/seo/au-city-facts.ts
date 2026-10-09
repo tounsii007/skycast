@@ -169,8 +169,8 @@
 // templates per view over one shared fact row would be a doorway pattern. Not every row carries
 // them: a row without prose still powers the title, the state in the body of the shared
 // templates and the month FAQ, and au-city-copy returns `undefined` for the paragraph rather
-// than printing an empty one. EVERY independent place carries prose: 62 of the 157 rows, which
-// is all of them bar the metropolitan suburbs below.
+// than printing an empty one. 71 of the 157 rows carry prose: every independent place and every
+// row above the secondary-view index floor, which is the rule the section below explains.
 //
 // ── WHAT IS IN THE TABLE, AND WHAT IS DELIBERATELY NOT ────────────────────────────────────
 //
@@ -179,9 +179,39 @@
 // invented slug for a same-name place is a defect only the sitemap finds, and a row no gate ever
 // reads is a trap for the next guard. 62 of them are independent places and all 62 carry
 // written prose; the remaining 95 are
-// metropolitan suburbs, which the gazetteer marks PPLX and which are in the table for their
-// title and their month FAQ rather than for prose of their own. Writing a distinct climate
-// paragraph for two suburbs eight kilometres apart is the saturation the American campaign hit
+// ── WHICH ROWS GET PROSE IS DECIDED BY THE INDEX FLOOR, NOT BY THE FEATURE CODE (09.10.2026) ─
+//
+// The first rule here was "PPLX is a suburb, so no prose". It was the wrong rule, and measuring
+// the live pages is what showed it. `SECONDARY_CITY_MIN_POP` is 50,000: BELOW it every secondary
+// view of a place is `noindex, follow`, whatever its feature code. Probed on production:
+//
+//   sydney    5.5M   /air-quality, /uv-index, /fire-weather, /flood-risk, /rain-nowcast  index
+//   geelong   283k   the same                                                            index
+//   dubbo      44k   every one of them                                                 NOINDEX
+//   gympie     22k   every one of them                                                 NOINDEX
+//   ashfield   24k   every one of them                                                 NOINDEX
+//
+// So only 41 of these 157 rows have indexable secondary views at all — and under the old rule
+// NINE of those 41 carried no prose (City of Port Phillip 113k, Blue Mountains 78k, Point Cook
+// 67k, Craigieburn 65k, Tarneit 56k, Pakenham 54k, Reservoir 51k, Berwick 50k, Werribee 50k),
+// while 30 of the 62 rows that did carry prose sit on places whose views Google is told to skip.
+// The prose on those 30 still reaches readers; it just is not SEO. The nine are now written.
+//
+// The rule is therefore: A ROW ABOVE 50,000 CARRIES PROSE, whatever the gazetteer calls it. The
+// feature code still decides nothing on its own — Point Cook and Werribee are PPLX and matter,
+// Gympie is PPL and its views are noindex.
+//
+// Two findings from the same probe, neither of them actionable here:
+//   * /pollen is `noindex, follow` even for Sydney and Melbourne, so the population floor is not
+//     what stops it — the market has no pollen data. The measured "pollen count" title and
+//     paragraph in au-city-copy are therefore written for a page no crawler is invited to.
+//   * /climate lives at /climate/<slug> and not under /climate/australia/, and it follows the
+//     same 50,000 floor (geelong indexable, dubbo not).
+//
+// The rest of the table is metropolitan suburbs below the floor, which the gazetteer marks PPLX
+// and which are here for their title and their month FAQ rather than for prose of their own.
+// Writing a distinct climate paragraph for two suburbs eight kilometres apart is the saturation
+// the American campaign hit
 // at its 1,645th place.
 //
 // Superlatives were checked against THIS corpus before being written, not against general
@@ -249,11 +279,11 @@ export const AU_CITY_FACTS: Record<string, AuCityFacts> = {
   // moorabbin airport (9.9 km, meteostat, mean, 1991-2020); Ort 43 m; PPLX, 30159
   "bentleigh-east": { state: "Victoria", hottest: "January and February", coldest: "July", wettest: "November and December", driest: "January and March", stat: "mean" },
   // scoresby (15.5 km, meteostat, mean, 1991-2020); Ort 92 m; PPLX, 50298
-  "berwick": { state: "Victoria", hottest: "January and February", coldest: "June and July", wettest: "November and December", driest: "January and March", stat: "mean" },
+  "berwick": { state: "Victoria", setting: "on the first rise of the hills above the Cardinia flats, south-east of Melbourne", signature: "the ground here sits high enough to stand above the frost that settles on the flats below, which is the difference a few dozen metres make on a clear winter night", second: "the ranges immediately inland lift the westerly fronts, so this corner of the city collects noticeably more rain over a year than the plains on the far side of it", hottest: "January and February", coldest: "June and July", wettest: "November and December", driest: "January and March", stat: "mean" },
   // prospect dam / girraween (5.9 km, meteostat, mean, 1991-2020); Ort 74 m; PPLX, 46942
   "blacktown": { state: "New South Wales", hottest: "January and February", coldest: "July", wettest: "February", stat: "mean" },
   // katoomba (3.2 km, meteostat, mean, 1991-2020); Ort 971 m; PPLX, 78121
-  "blue-mountains": { state: "New South Wales", hottest: "January", coldest: "July", wettest: "February", driest: "July and September", stat: "mean" },
+  "blue-mountains": { state: "New South Wales", setting: "on a sandstone plateau at around a thousand metres, west of Sydney and high above the Cumberland Plain", signature: "a thousand metres of height turns the Sydney basin's subtropical year into a cool-temperate one, with frost through winter, the occasional snowfall and summer afternoons well below the coast's", second: "the plateau collects considerably more rain than the plain below, and the valleys beneath the escarpment fill with cloud on a still morning while the ridge above stands in sun", hottest: "January", coldest: "July", wettest: "February", driest: "July and September", stat: "mean" },
   // scoresby (4.0 km, meteostat, mean, 1991-2020); Ort 104 m; PPLX, 23607
   "boronia": { state: "Victoria", hottest: "January and February", coldest: "June and July", wettest: "November and December", driest: "January and March", stat: "mean" },
   // adelaide airport (2.9 km, meteostat, mean, 1991-2020); Ort 14 m; PPL, 3465
@@ -303,13 +333,13 @@ export const AU_CITY_FACTS: Record<string, AuCityFacts> = {
   // moorabbin airport (5.7 km, meteostat, mean, 1991-2020); Ort 41 m; PPLX, 23992
   "cheltenham": { state: "Victoria", hottest: "January and February", coldest: "July", wettest: "November and December", driest: "January and March", stat: "mean" },
   // point cook (14.2 km, meteostat, mean, 1991-2020); Ort 5 m; PPLX, 112669
-  "city-of-port-phillip": { state: "Victoria", hottest: "January and February", coldest: "July", wettest: "November", driest: "March and July", stat: "mean" },
+  "city-of-port-phillip": { state: "Victoria", setting: "on the Port Phillip shore immediately south of central Melbourne, barely above sea level", signature: "the bay narrows the extremes on this shore more than anywhere else in the city, and a southerly change arrives off the water before it reaches the suburbs inland", second: "this is the dry side of Melbourne, with an annual rainfall well below the eastern foothills', because the fronts reach it across open water rather than rising ground", hottest: "January and February", coldest: "July", wettest: "November", driest: "March and July", stat: "mean" },
   // latrobe university / kingsbury (7.9 km, meteostat, mean, 1991-2020); Ort 58 m; PPLX, 26574
   "coburg": { state: "Victoria", hottest: "January and February", coldest: "July", wettest: "November", stat: "mean" },
   // coffs harbour airport (1.4 km, meteostat, mean, 1991-2020); Ort 9 m; PPL, 78759
   "coffs-harbour": { state: "New South Wales", setting: "where the Great Dividing Range comes closest to the sea, with the ranges rising directly behind the beaches", signature: "that meeting of range and ocean makes this one of the wettest stretches of the New South Wales coast, and the heaviest falls arrive on an easterly stream", second: "the subtropical position keeps the winters mild and the summers humid, and the mountains immediately inland run cooler in every month", hottest: "January and February", coldest: "July", wettest: "February and March", driest: "September", stat: "mean" },
   // essendon airport (12.0 km, meteostat, mean, 1991-2020); Ort 183 m; PPLX, 65178
-  "craigieburn": { state: "Victoria", hottest: "January and February", coldest: "June and July", wettest: "November", driest: "March", stat: "mean" },
+  "craigieburn": { state: "Victoria", setting: "on Melbourne's northern edge, where the plains begin to rise towards the Macedon Ranges", signature: "the hot northerlies of summer arrive here first and undiluted, with no water at all between this ground and the interior", second: "the extra height shows as cooler nights than the inner suburbs, and the annual rainfall sits above the western plains' and below the eastern foothills'", hottest: "January and February", coldest: "June and July", wettest: "November", driest: "March", stat: "mean" },
   // frankston (ballam park) (12.7 km, meteostat, mean, 1991-2020); Ort 47 m; PPLX, 24679
   "cranbourne-east": { state: "Victoria", hottest: "January and February", coldest: "July", wettest: "September", driest: "February", stat: "mean" },
   // frankston (ballam park) (16.1 km, meteostat, mean, 1991-2020); Ort 50 m; PPLX, 24683
@@ -457,7 +487,7 @@ export const AU_CITY_FACTS: Record<string, AuCityFacts> = {
   // orange agricultural institute / bloomfield (4.4 km, meteostat, mean, 1991-2020); Ort 869 m; PPL, 41920
   "orange": { state: "New South Wales", setting: "on the slopes of Mount Canobolas at around eight hundred and seventy metres, high on the central tablelands", signature: "the altitude makes this one of the coldest places in the state, with hard frosts, occasional snow and a growing season short enough to suit apples and cool-climate wine", second: "the same height brings more rain than the plains to the west, and summer afternoons stay well below what the lowlands reach", hottest: "January", coldest: "July", wettest: "December", driest: "April", stat: "mean" },
   // scoresby (24.3 km, meteostat, mean, 1991-2020); Ort 42 m; PPLX, 54118
-  "pakenham": { state: "Victoria", hottest: "January and February", coldest: "June and July", wettest: "November and December", driest: "January and March", stat: "mean" },
+  "pakenham": { state: "Victoria", setting: "on the flats at the foot of the ranges, where the Koo Wee Rup swamp was drained for farmland", signature: "the drained flats make a frost hollow: cold air runs off the hills after dark and settles on ground with nowhere to drain, so the mornings here are colder than the slopes above", second: "this is the wet side of Melbourne, with an annual rainfall well above the western plains', because the fronts have to climb the ranges just inland", hottest: "January and February", coldest: "June and July", wettest: "November and December", driest: "January and March", stat: "mean" },
   // darwin airport (13.2 km, meteostat, mean, 1991-2020); Ort 33 m; PPL, 33695
   "palmerston": { state: "Northern Territory", setting: "on the coastal plain inland of Darwin harbour, deep in the tropics", signature: "the year is a wet season and a dry one rather than warm and cold months, and the inland position makes the build-up before the rains hotter than on the harbour", second: "the dry months bring clear skies and steady south-easterlies, while the wet brings monsoon bursts, afternoon storms and the risk of a cyclone", coldest: "June and July", wettest: "January", stat: "mean" },
   // parramatta (2.0 km, meteostat, mean, 1991-2020); Ort 31 m; PPLA2, 26876
@@ -465,7 +495,7 @@ export const AU_CITY_FACTS: Record<string, AuCityFacts> = {
   // perth (6.9 km, meteostat, mean, 1991-2020); Ort 23 m; PPLA, 2309338
   "perth": { state: "Western Australia", setting: "on the Swan coastal plain between the Indian Ocean and the Darling Scarp", signature: "the winter fronts bring nearly all of the rain, and summer afternoons are turned around by the sea breeze off the Indian Ocean that is known here as the Fremantle Doctor", second: "summer mornings run hot and still before that breeze arrives, and the suburbs below the scarp feel it later and more weakly than the coast does", hottest: "January and February", coldest: "July", wettest: "July", stat: "mean" },
   // point cook (4.6 km, meteostat, mean, 1991-2020); Ort 7 m; PPLX, 66781
-  "point-cook": { state: "Victoria", hottest: "January and February", coldest: "July", wettest: "November", driest: "March and July", stat: "mean" },
+  "point-cook": { state: "Victoria", setting: "on a low basalt point jutting into Port Phillip, west of the Werribee River mouth", signature: "the point is open to the bay on three sides, so the wind off the water reaches it unobstructed and the afternoon southerly is felt here before it is felt inland", second: "the plains around it are the driest ground in greater Melbourne, while the water alongside keeps away the frosts that the inland suburbs still get", hottest: "January and February", coldest: "July", wettest: "November", driest: "March and July", stat: "mean" },
   // port macquarie airport (5.6 km, meteostat, mean, 1991-2020); Ort 9 m; PPL, 51965
   "port-macquarie": { state: "New South Wales", setting: "at the mouth of the Hastings River on the mid-north coast, with the ranges a short way inland", signature: "the subtropical position and the ocean together keep the year narrow, and the heaviest rain comes with the east coast lows rather than with summer storms", second: "the river mouth and the headlands make the wind local, so the swell and the breeze can differ between two beaches a few kilometres apart", hottest: "January and February", coldest: "July", wettest: "February", stat: "mean" },
   // prospect dam / girraween (9.9 km, meteostat, mean, 1991-2020); Ort 38 m; PPLX, 26904
@@ -473,7 +503,7 @@ export const AU_CITY_FACTS: Record<string, AuCityFacts> = {
   // sydney airport (4.8 km, meteostat, mean, 1991-2020); Ort 35 m; PPLX, 28943
   "randwick": { state: "New South Wales", hottest: "January and February", coldest: "July", wettest: "February and June", driest: "September and October", stat: "mean" },
   // latrobe university / kingsbury (4.0 km, meteostat, mean, 1991-2020); Ort 86 m; PPLX, 51096
-  "reservoir": { state: "Victoria", hottest: "January and February", coldest: "July", wettest: "November", stat: "mean" },
+  "reservoir": { state: "Victoria", setting: "in Melbourne's northern middle suburbs, on the Darebin Creek between the basalt plains and the Yarra", signature: "the station Melbourne's own averages are read from stands on this ground, so the figures that describe the city describe these streets first", second: "the creek valleys hold cold air after a clear night, so frost reaches the low ground here while the ridges on either side stay above it", hottest: "January and February", coldest: "July", wettest: "November", stat: "mean" },
   // hinze dam nerang river (11.0 km, meteostat, extremes, 1991-2020); Ort 15 m; PPLX, 23140
   "robina": { state: "Queensland", wettest: "January and February", stat: "extremes" },
   // rockhampton (2.3 km, meteostat, mean, 1991-2020); Ort 13 m; PPL, 81021
@@ -511,7 +541,7 @@ export const AU_CITY_FACTS: Record<string, AuCityFacts> = {
   // tamworth airport (9.2 km, meteostat, mean, 1991-2020); Ort 380 m; PPLA2, 43874
   "tamworth": { state: "New South Wales", setting: "on the Peel River where the north-western slopes fall away from the New England tableland", signature: "the inland position gives hot dry summer afternoons and frosty winter mornings, with most of the rain falling as summer storms", second: "the tableland rising to the east is cooler and wetter in every month, so a short drive changes the weather more than the season does", hottest: "January and February", coldest: "July", wettest: "February", stat: "mean" },
   // point cook (14.2 km, meteostat, mean, 1991-2020); Ort 49 m; PPLX, 56370
-  "tarneit": { state: "Victoria", hottest: "January and February", coldest: "July", wettest: "November", driest: "March and July", stat: "mean" },
+  "tarneit": { state: "Victoria", setting: "on the open basalt plains of Melbourne's west, far enough back from Port Phillip to lose its moderation", signature: "the plains heat through a summer day with nothing to break a northerly, and away from the water the day-to-night swing is wider than it is on the bay", second: "out here the annual total is among the lowest of any part of the city, because the westerlies arrive across flat ground instead of being lifted over it", hottest: "January and February", coldest: "July", wettest: "November", driest: "March and July", stat: "mean" },
   // jandakot (6.8 km, meteostat, mean, 1991-2020); Ort 16 m; PPLX, 23665
   "thornlie": { state: "Western Australia", hottest: "January and February", coldest: "July", wettest: "June and July", stat: "mean" },
   // toowoomba (8.6 km, meteostat, mean, 1991-2020); Ort 598 m; PPL, 142163
@@ -538,7 +568,7 @@ export const AU_CITY_FACTS: Record<string, AuCityFacts> = {
   // warrnambool (9.2 km, meteostat, mean, 1991-2020); Ort 20 m; PPL, 32894
   "warrnambool": { state: "Victoria", setting: "on the Shipwreck Coast where the Southern Ocean meets the south-west of Victoria", signature: "the ocean keeps the year narrow and the wind constant, and the winter fronts arrive here before they reach Melbourne", second: "the rain belongs to those winter fronts and the summers are comparatively dry, which is the reverse of the east coast's pattern", hottest: "January and February", coldest: "July", wettest: "July and August", driest: "January and February", stat: "mean" },
   // point cook (11.7 km, meteostat, mean, 1991-2020); Ort 25 m; PPLX, 50027
-  "werribee": { state: "Victoria", hottest: "January and February", coldest: "July", wettest: "November", driest: "March and July", stat: "mean" },
+  "werribee": { state: "Victoria", setting: "on the Werribee River where the basalt plains run out to Port Phillip, half way to Geelong", signature: "this stretch of plain lies in the rain shadow of the ranges to the west, which is why the market gardens here run on irrigation rather than on rainfall", second: "the bay a few kilometres south keeps the frosts light, while the open ground inland lets a northerly cross the whole district unchecked", hottest: "January and February", coldest: "July", wettest: "November", driest: "March and July", stat: "mean" },
   // hume reservoir (10.3 km, meteostat, mean, 1991-2020); Ort 166 m; PPL, 38949
   "wodonga": { state: "Victoria", setting: "on the Victorian bank of the Murray, opposite Albury and below the Hume reservoir", signature: "the rain falls mostly in winter and the summers run hot and dry, which is the pattern of the inland south-east rather than of the coast", second: "cold air pools along the river on clear winter nights, so fog and frost are common on the flats while the hills above stay clear", hottest: "January and February", coldest: "July", wettest: "July and August", driest: "February and April", stat: "mean" },
   // viewbank (14.2 km, meteostat, mean, 1991-2020); Ort 200 m; PPLX, 24407

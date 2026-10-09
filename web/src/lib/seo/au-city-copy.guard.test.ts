@@ -386,6 +386,29 @@ describe("the facts table", () => {
     }
   });
 
+  it("keeps prose on every row whose secondary views are indexable", () => {
+    // RATCHET, and the reason is a measurement on the live pages rather than a preference.
+    // SECONDARY_CITY_MIN_POP is 50,000, and BELOW it every secondary view of a place is
+    // `noindex, follow` whatever its feature code — probed on production: Sydney and Geelong
+    // index their /air-quality, /uv-index, /fire-weather, /flood-risk and /rain-nowcast, while
+    // Dubbo (44k), Gympie (22k) and the suburb Ashfield (24k) index none of them.
+    //
+    // Only 41 of the 157 rows clear that floor. The first rule here was "PPLX is a suburb, so no
+    // prose", and it left NINE of those 41 empty while 30 rows with prose sat on places whose
+    // views Google is told to skip. The nine are written; this stops the count sliding back.
+    //
+    // The nine are named because a bare number says nothing about what went missing: a later
+    // batch that adds rows and loses one of these would still pass a count alone.
+    const n = AU_CITY_WRITTEN_KEYS.length;
+    expect(n, `rows with prose: ${n}`).toBeGreaterThanOrEqual(71);
+    for (const k of ["city-of-port-phillip", "blue-mountains", "point-cook", "craigieburn",
+                     "tarneit", "pakenham", "reservoir", "berwick", "werribee"]) {
+      const f = auCityFacts(k);
+      expect(f, `${k} has no row`).toBeTruthy();
+      expect(f!.setting, `${k} is above the index floor and has no prose`).toBeTruthy();
+    }
+  });
+
   it("does not lose the coldest month again", () => {
     // RATCHET with the reason written down. `coldest` stood at 94 of 157 rows under an inherited
     // 0.8 K band and at 154 under the measured 0.4 K one — the band was twice as wide as the
