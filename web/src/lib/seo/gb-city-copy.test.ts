@@ -1,7 +1,7 @@
 // GUARD for the English extra paragraph on UK city views (gb-city-copy + gb-city-facts).
 //
 // Modelled on us-city-copy.test.ts, and for the same reason: this paragraph goes onto 18 views
-// times 477 places, so a defect is never one page. Five groups of checks:
+// times 476 places, so a defect is never one page. Five groups of checks:
 //
 //   THE GATE      — nothing may render in another language, for a place outside the UK, for a
 //                   shadowed twin, or without a facts entry. And nothing for LONDON, which
@@ -19,7 +19,7 @@
 //                   This is the UK-specific invariant and it is why coverage is total.
 //   THE PLACE     — a town is called a town and a city a city. The templates said "the city"
 //                   outright, which was true of the 96 places the layer started with and false of
-//                   most of the 380 added after them; see the {place} note in gb-city-copy. This
+//                   most of the 381 added after them; see the {place} note in gb-city-copy. This
 //                   is the group that exists because reading a rendered page found what forty
 //                   structural guards could not.
 //   THE HOUSE     — the English house style. english-house-style.guard.test.ts sweeps `en:`
@@ -174,7 +174,7 @@ describe("English extra paragraph for UK places — the floor that guarantees co
     // Dutch layer was caught this way — a percentage is an alarm, not a diagnosis, and only
     // decomposing the worst pair showed the lever was the draw and not the text.
     //
-    // RE-MEASURED 09.10.2026 over all 477 places: the peak is 11 of 19 and the mode is 6; the
+    // RE-MEASURED 09.10.2026 over all 476 places: the peak is 11 of 19 and the mode is 6; the
     // shipped US layer peaks at 17. It IMPROVED while the table grew five-fold, and the reason is
     // worth keeping: the middle template of every view is the same sentence pair, so a place's
     // worst share is simply how many views its draw sends to that one form. Filling months for
