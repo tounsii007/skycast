@@ -76,6 +76,7 @@ import {
   KLIMA_ONOMA,
   einaiSelidaElGr,
   elKeep,
+  elOnoma,
   elPoliFakela,
   meArthro,
   seOnoma,
@@ -472,7 +473,18 @@ export function elForma(
  */
 export function elCityTitle(label: string, lang: string, place: ElPoliRef): string | undefined {
   if (!einaiSelidaElGr(lang, place.countryCode)) return undefined;
-  return `Καιρός ${label} σήμερα και αύριο — πρόγνωση 16 ημερών`;
+  // ΚΑΙ ΕΔΩ ΜΠΑΙΝΕΙ Ο ΠΡΟΣΔΙΟΡΙΣΜΟΣ, ΚΑΙ ΕΔΩ ΚΟΣΤΙΖΕΙ ΠΕΡΙΣΣΟΤΕΡΟ ΑΠΟ ΟΠΟΥ ΑΛΛΟΥ. Μετρημένο στις
+  // 09.10.2026: αυτή είναι η ΜΟΝΗ από τις τρεις μορφές τίτλου όπου και οι τέσσερις εμπλεκόμενες
+  // σελίδες είναι indexable — οι δύο συνονόματες πληρώνουν εδώ τη μισή ζήτηση του ονόματός τους,
+  // ενώ στον αέρα και στη γύρη η μία πλευρά κάθε ζευγαριού είναι `noindex` (δες `prosdiorismos`).
+  //
+  // ΧΩΡΙΣ ΚΑΡΤΕΛΑ ΔΕΝ ΑΛΛΑΖΕΙ ΤΙΠΟΤΕ, και η πόρτα μένει ανοιχτή: αυτή η συνάρτηση σερβίρει κάθε
+  // ελληνικό τόπο, και οι 253 γραμμές της καρτελοθήκης είναι μόνο ένα κομμάτι τους. Ο τόπος χωρίς
+  // καρτέλα παίρνει το ετικέτο γυμνό, όπως πριν — εδώ δεν υπάρχει κλίση να χαθεί, γιατί ο τίτλος
+  // βάζει την ΟΝΟΜΑΣΤΙΚΗ.
+  const f = elPoliFakela(place);
+  const onoma = f ? elOnoma(label, f).onoma : label;
+  return `Καιρός ${onoma} σήμερα και αύριο — πρόγνωση 16 ημερών`;
 }
 
 /**
@@ -671,10 +683,14 @@ export function elViewTitle(
   // Χωρίς καρτέλα δεν υπάρχει γένος, άρα δεν υπάρχει κλίση — και «Ποιότητα αέρα στην Λάρισα»
   // είναι ακριβώς το σφάλμα που φτιάχνει αυτή η στρώση. Ο κανόνας διορθώνει, δεν μαντεύει.
   if (!f) return undefined;
+  // Ο ΠΡΟΣΔΙΟΡΙΣΜΟΣ ΠΡΩΤΑ, γιατί από εκεί και πέρα είναι μέρος του ονόματος: κλίνεται μαζί του,
+  // προστατεύεται μαζί του από τον κόφτη και μετριέται μαζί του στο μπάτζετ. Δύο γραμμές από τις
+  // 253 τον φέρουν — δες `prosdiorismos` στο el-city-facts για το ποιες, γιατί και με τι τίμημα.
+  const { onoma, klisi } = elOnoma(label, f);
   // Το `keep` είναι η μορφή που ΜΠΑΙΝΕΙ στον τίτλο, όχι η ονομαστική — και το ρωτάμε από τον
   // ΕΤΟΙΜΟ τίτλο, δες πιο πάνω και el-city-facts (`elKeep`).
-  const titlos = OPSIS_TITLOI[view].replace("{sePoli}", seOnoma(label, f));
-  return clampTitle(titlos, undefined, elKeep(titlos, label, f));
+  const titlos = OPSIS_TITLOI[view].replace("{sePoli}", seOnoma(onoma, klisi));
+  return clampTitle(titlos, undefined, elKeep(titlos, onoma, klisi));
 }
 
 /** Οι όψεις των οποίων η ελληνική ΠΕΡΙΓΡΑΦΗ έχει το ίδιο μετρημένο σφάλμα με τον τίτλο τους. */
@@ -727,7 +743,13 @@ export function elViewDesc(
   if (!einaiSelidaElGr(lang, place.countryCode)) return undefined;
   const f = elPoliFakela(place);
   if (!f) return undefined;
-  return OPSIS_PERIGRAFES[view].replace("{sePoli}", seOnoma(label, f));
+  // ΚΑΙ Η ΠΕΡΙΓΡΑΦΗ ΦΕΡΕΙ ΤΟΝ ΠΡΟΣΔΙΟΡΙΣΜΟ, γιατί η μέτρηση της 09.10.2026 βρήκε τα ΙΔΙΑ δύο
+  // ζευγάρια διπλά και εδώ: δύο ομάδες σύγκρουσης σε καθεμία από τις δύο περιγραφές, χαρακτήρα
+  // προς χαρακτήρα. Εδώ είναι και φθηνότερο από τον τίτλο: το composeMetaDesc λογαριάζει σε
+  // χαρακτήρες απόσπασμα (160) και όχι στις 49 μονάδες του τίτλου, και ο προσδιορισμός μπαίνει
+  // μέσα στους πρώτους 72 μαζί με το όνομα — δηλαδή μέσα στο κομμάτι που ο φύλακας απαιτεί.
+  const { onoma, klisi } = elOnoma(label, f);
+  return OPSIS_PERIGRAFES[view].replace("{sePoli}", seOnoma(onoma, klisi));
 }
 
 /** Για τον φύλακα: οι φόρμες των περιγραφών ωμές. */
