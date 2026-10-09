@@ -997,7 +997,7 @@ export const JA_CITY_NAMES: Readonly<Record<string, string>> = {
   "Hirai": "平井（江戸川区）",
   "Morohongō": "毛呂本郷（毛呂山町）",
   "Aobadai": "青葉台（横浜市青葉区）",
-  "Tsuma": "西都市妻",
+  "Tsuma": "妻（西都市）",
   "Haruta": "春田（名古屋市中川区）",
   "Akatsuka": "赤塚（板橋区）",
   "Narimasu": "成増（板橋区）",
@@ -1069,7 +1069,7 @@ export const JA_CITY_NAMES: Readonly<Record<string, string>> = {
   "Toyohama": "豊浜（南知多町）",
   // 新潟県
   "Shirone": "白根（新潟市）",
-  "Maki": "新潟市巻",
+  "Maki": "巻（新潟市西蒲区）",
   "Arai": "新井（妙高市）",
   // 東京都
   "Yokota": "横田（武蔵村山市）",

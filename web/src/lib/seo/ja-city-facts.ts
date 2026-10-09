@@ -1037,7 +1037,16 @@ export function jaStadtFakten(place: JaStadtRef): JaStadtFakten | undefined {
   const cc = place.countryCode;
   if (!cc || !JP_CC.has(cc.toUpperCase())) return undefined;
   if (!place.slug) return undefined;
-  return JA_STAEDTE[place.slug.toLowerCase()];
+  const slug = place.slug.toLowerCase();
+  const stadt = JA_STAEDTE[slug];
+  if (stadt) return stadt;
+  // Charge 4b: die Ortsteile stehen in ihrer EIGENEN Tabelle, damit `full` in JA_STAEDTE
+  // weiterhin „der amtliche Gemeindename“ heisst (siehe den Kopf von JA_ORTSTEILE). Nach aussen
+  // sind sie dieselbe Form: `traeger` tritt an die Stelle von `full`, und weil `{full}` in
+  // KEINER der 54 Vorlagen vorkommt (gezaehlt 09.10.2026), rendert dieses Feld nirgends — es
+  // traegt nur, was die Traegerklammer des Namens ohnehin sagt.
+  const ortsteil = JA_ORTSTEILE[slug];
+  return ortsteil ? { pref: ortsteil.pref, chiho: ortsteil.chiho, full: ortsteil.traeger } : undefined;
 }
 
 /** Wahr, wenn diese Seite die japanische Schicht lesen darf: die Sprache IST Japanisch UND der
@@ -1180,3 +1189,144 @@ export const JA_SITZ_SLUGS: ReadonlySet<string> = new Set([
   "takabo", "tatsuno-kita", "tosayamadacho-nakano", "yakami", "yamashita", "youkaichi",
   "yurigaoka",
 ]);
+
+/**
+ * CHARGE 4B — die 104 Seiten, die einen japanischen NAMEN haben und keine Faktenzeile.
+ *
+ * Charge 4a gab ihnen den Namen mit Traegerklammer (浅草（台東区）), weil sie keine Gemeinde
+ * sind: Stadtteile, Sitze aufgeloester Gemeinden, vier Faelle, bei denen nur die Praefektur
+ * belegbar war. Einen ABSATZ bekamen sie nicht, und damit auch keinen japanischen TITEL —
+ * `jaCityTitle` steigt bei `!f` aus. Live am 09.10.2026 trugen sie deshalb die gemeinsame
+ * Vorlage: 「浅草（台東区）の天気——今日・時間ごと・16日間予報」 mit 16日間 (0 von 132 gemessenen
+ * Listen) und ohne 明日 (125 von 132). Bei 「青葉台（横浜市青葉区）（神奈川）の天気——今日」 kam
+ * ein ZWEITES Klammerpaar dazu und der Deckel schnitt alles bis auf 今日 ab.
+ *
+ * WARUM EINE EIGENE TABELLE und keine Zeilen in JA_STAEDTE: dort heisst `full` „der amtliche
+ * Gemeindename“, und ein Waechter nagelt das fest (`ja-city-copy.test.ts`: jedes `full`
+ * endet auf 市区町村都). Ein Ortsteil hat keine Gemeindeform — 浅草 ist 浅草, nicht 浅草市 —,
+ * und die Zeile mit 「東京都台東区浅草」 zu fuellen waere eine Adresse und kein Name. Die
+ * Trennung haelt beide Zusagen scharf: JA_STAEDTE sind Gemeinden, JA_ORTSTEILE sind es nicht.
+ *
+ * `traeger` ist, was die Klammer des Namens schon sagt, als Feld: die Gemeinde (oder bei den
+ * 27 Bezirken die Bezirkskette 横浜市青葉区, bei vier Faellen nur die Praefektur). `pref` kommt
+ * aus dem admin1 des Bestandssatzes, `chiho` aus der Praefektur-Zuordnung, die die 851
+ * Gemeindezeilen oben schon tragen — eine Quelle, keine zweite Liste.
+ */
+export interface JaOrtsteilFakten {
+  pref: string;
+  chiho: Chiho;
+  /** Die Gemeinde, in der der Ortsteil liegt — der Inhalt der Traegerklammer des Namens. */
+  traeger: string;
+}
+
+export const JA_ORTSTEILE: Readonly<Record<string, JaOrtsteilFakten>> = {
+  "akatsuka": { pref: "東京都", chiho: "関東", traeger: "板橋区" },
+  "akihabara": { pref: "東京都", chiho: "関東", traeger: "千代田区" },
+  "amagi": { pref: "福岡県", chiho: "九州", traeger: "朝倉市" },
+  "aobadai": { pref: "神奈川県", chiho: "関東", traeger: "横浜市青葉区" },
+  "aoto": { pref: "東京都", chiho: "関東", traeger: "葛飾区" },
+  "arai": { pref: "新潟県", chiho: "中部", traeger: "妙高市" },
+  "arashiyama": { pref: "京都府", chiho: "近畿", traeger: "京都市右京区" },
+  "asakusa": { pref: "東京都", chiho: "関東", traeger: "台東区" },
+  "enzan": { pref: "山梨県", chiho: "中部", traeger: "甲州市" },
+  "fujishiro": { pref: "茨城県", chiho: "関東", traeger: "取手市" },
+  "funabori": { pref: "東京都", chiho: "関東", traeger: "江戸川区" },
+  "furukawa": { pref: "宮城県", chiho: "東北", traeger: "大崎市" },
+  "gion": { pref: "広島県", chiho: "中国", traeger: "広島市" },
+  "gohyakkoku": { pref: "富山県", chiho: "中部", traeger: "立山町" },
+  "gushikawa": { pref: "沖縄県", chiho: "沖縄", traeger: "うるま市" },
+  "hakonegasaki": { pref: "東京都", chiho: "関東", traeger: "瑞穂町" },
+  "hanawa": { pref: "秋田県", chiho: "東北", traeger: "鹿角市" },
+  "haruta": { pref: "愛知県", chiho: "中部", traeger: "名古屋市中川区" },
+  // 神栖市 liegt in 茨城県, nicht in 千葉県 — diese Datei sagt es selbst eine Zeile mit
+  // `"kamisu"` weiter oben, und der 4a-Block in place-ja-city-names fuehrt 波崎（神栖市）
+  // unter der Marke 「茨城県」. Die einzige solche Abweichung unter den 104, gefunden vom
+  // zweiten Gegenlese-Tor; wirkungslos (keine Vorlage liest blankes {pref}), aber sie
+  // haette 波崎 in den falschen Praefektur-Hub geschickt.
+  "hasaki": { pref: "茨城県", chiho: "関東", traeger: "神栖市" },
+  "hayashino": { pref: "岡山県", chiho: "中国", traeger: "美作市" },
+  "hikarigaoka": { pref: "東京都", chiho: "関東", traeger: "練馬区" },
+  "hirai": { pref: "東京都", chiho: "関東", traeger: "江戸川区" },
+  "hirara": { pref: "沖縄県", chiho: "沖縄", traeger: "宮古島市" },
+  "hizume": { pref: "岩手県", chiho: "東北", traeger: "紫波町" },
+  "horikiri": { pref: "東京都", chiho: "関東", traeger: "葛飾区" },
+  "horyuji": { pref: "奈良県", chiho: "近畿", traeger: "斑鳩町" },
+  "hotaka": { pref: "長野県", chiho: "中部", traeger: "安曇野市" },
+  "ijuin": { pref: "鹿児島県", chiho: "九州", traeger: "日置市" },
+  "imaichi": { pref: "栃木県", chiho: "関東", traeger: "日光市" },
+  "innoshima": { pref: "広島県", chiho: "中国", traeger: "尾道市" },
+  "isawa": { pref: "山梨県", chiho: "中部", traeger: "笛吹市" },
+  "ishige": { pref: "茨城県", chiho: "関東", traeger: "常総市" },
+  "ishikawa": { pref: "沖縄県", chiho: "沖縄", traeger: "うるま市" },
+  "iwai": { pref: "茨城県", chiho: "関東", traeger: "坂東市" },
+  "iwase": { pref: "茨城県", chiho: "関東", traeger: "桜川市" },
+  "kachidoki": { pref: "東京都", chiho: "関東", traeger: "中央区" },
+  "kajiki": { pref: "鹿児島県", chiho: "九州", traeger: "姶良市" },
+  "kamata": { pref: "東京都", chiho: "関東", traeger: "大田区" },
+  "kamifukuoka": { pref: "埼玉県", chiho: "関東", traeger: "ふじみ野市" },
+  "kamiiso": { pref: "北海道", chiho: "北海道", traeger: "北斗市" },
+  "kokubu-matsuki": { pref: "鹿児島県", chiho: "九州", traeger: "霧島市" },
+  "kurihama": { pref: "神奈川県", chiho: "関東", traeger: "横須賀市" },
+  "kurihashi": { pref: "埼玉県", chiho: "関東", traeger: "久喜市" },
+  "kuroiso": { pref: "栃木県", chiho: "関東", traeger: "那須塩原市" },
+  "kushikino": { pref: "鹿児島県", chiho: "九州", traeger: "鹿児島県" },
+  "machiya": { pref: "東京都", chiho: "関東", traeger: "荒川区" },
+  "maebaru-chuo": { pref: "福岡県", chiho: "九州", traeger: "糸島市" },
+  "maki": { pref: "新潟県", chiho: "中部", traeger: "新潟市" },
+  "makuhari": { pref: "千葉県", chiho: "関東", traeger: "千葉市" },
+  "maruoka": { pref: "福井県", chiho: "中部", traeger: "坂井市" },
+  "matsubase": { pref: "熊本県", chiho: "九州", traeger: "宇城市" },
+  "mie": { pref: "大分県", chiho: "九州", traeger: "豊後大野市" },
+  "mikuni": { pref: "福井県", chiho: "中部", traeger: "坂井市" },
+  "mizusawa": { pref: "岩手県", chiho: "東北", traeger: "奥州市" },
+  "morohongo": { pref: "埼玉県", chiho: "関東", traeger: "毛呂山町" },
+  "nakamura": { pref: "高知県", chiho: "四国", traeger: "四万十市" },
+  "nakatsukuma": { pref: "佐賀県", chiho: "九州", traeger: "みやき町" },
+  "narimasu": { pref: "東京都", chiho: "関東", traeger: "板橋区" },
+  "naruto": { pref: "千葉県", chiho: "関東", traeger: "山武市" },
+  "naze": { pref: "鹿児島県", chiho: "九州", traeger: "奄美市" },
+  "nishiarai": { pref: "東京都", chiho: "関東", traeger: "足立区" },
+  "oami": { pref: "千葉県", chiho: "関東", traeger: "千葉県" },
+  "ogikubo": { pref: "東京都", chiho: "関東", traeger: "杉並区" },
+  "oizumimachi": { pref: "東京都", chiho: "関東", traeger: "練馬区" },
+  "ojima": { pref: "東京都", chiho: "関東", traeger: "江東区" },
+  "omagari": { pref: "秋田県", chiho: "東北", traeger: "大仙市" },
+  "omigawa": { pref: "千葉県", chiho: "関東", traeger: "香取市" },
+  "onoda": { pref: "山口県", chiho: "中国", traeger: "山口県" },
+  "ryuo": { pref: "山梨県", chiho: "中部", traeger: "甲斐市" },
+  "sagara": { pref: "静岡県", chiho: "中部", traeger: "牧之原市" },
+  "sakuradai": { pref: "東京都", chiho: "関東", traeger: "練馬区" },
+  "sawara": { pref: "千葉県", chiho: "関東", traeger: "香取市" },
+  "shimoda": { pref: "高知県", chiho: "四国", traeger: "四万十市" },
+  "shimodate": { pref: "茨城県", chiho: "関東", traeger: "筑西市" },
+  "shirone": { pref: "新潟県", chiho: "中部", traeger: "新潟市" },
+  "shobu": { pref: "埼玉県", chiho: "関東", traeger: "久喜市" },
+  "sobue": { pref: "愛知県", chiho: "中部", traeger: "稲沢市" },
+  "takada": { pref: "岐阜県", chiho: "中部", traeger: "養老町" },
+  "takanawa": { pref: "東京都", chiho: "関東", traeger: "港区" },
+  "takashimadaira": { pref: "東京都", chiho: "関東", traeger: "板橋区" },
+  "takefu": { pref: "福井県", chiho: "中部", traeger: "越前市" },
+  "takinomiya": { pref: "香川県", chiho: "四国", traeger: "綾川町" },
+  "tanashicho": { pref: "東京都", chiho: "関東", traeger: "西東京市" },
+  "tanuma": { pref: "栃木県", chiho: "関東", traeger: "佐野市" },
+  "tenno": { pref: "秋田県", chiho: "東北", traeger: "潟上市" },
+  "tokuyama": { pref: "山口県", chiho: "中国", traeger: "周南市" },
+  "tomobe": { pref: "茨城県", chiho: "関東", traeger: "笠間市" },
+  "toyo": { pref: "東京都", chiho: "関東", traeger: "江東区" },
+  "toyohama": { pref: "愛知県", chiho: "中部", traeger: "南知多町" },
+  "toyosu": { pref: "東京都", chiho: "関東", traeger: "江東区" },
+  "tsuma": { pref: "宮崎県", chiho: "九州", traeger: "西都市" },
+  "tsurusaki": { pref: "大分県", chiho: "九州", traeger: "大分市" },
+  "ujiie": { pref: "栃木県", chiho: "関東", traeger: "さくら市" },
+  "ukima": { pref: "東京都", chiho: "関東", traeger: "北区" },
+  "uwa": { pref: "愛媛県", chiho: "四国", traeger: "西予市" },
+  "wadayama": { pref: "兵庫県", chiho: "近畿", traeger: "朝来市" },
+  "yamoto": { pref: "宮城県", chiho: "東北", traeger: "東松島市" },
+  "yokaichiba": { pref: "千葉県", chiho: "関東", traeger: "匝瑳市" },
+  "yokoshiba": { pref: "千葉県", chiho: "関東", traeger: "千葉県" },
+  "yokota": { pref: "東京都", chiho: "関東", traeger: "武蔵村山市" },
+  "yono": { pref: "埼玉県", chiho: "関東", traeger: "さいたま市" },
+  "yoshioka": { pref: "宮城県", chiho: "東北", traeger: "宮城県大和町" },
+  "yotsuya": { pref: "東京都", chiho: "関東", traeger: "新宿区" },
+  "yoyogi": { pref: "東京都", chiho: "関東", traeger: "渋谷区" },
+};
