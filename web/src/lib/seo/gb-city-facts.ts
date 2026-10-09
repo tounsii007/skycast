@@ -118,14 +118,14 @@
 //
 // ── WHAT THE TABLE COVERS, AND WHAT IT DELIBERATELY DOES NOT ──────────────
 //
-// The 95 places with a city portrait grew to 477 on 09.10.2026, on the model of the US campaign
+// The 95 places with a city portrait grew to 476 on 09.10.2026, on the model of the US campaign
 // (129 portraits -> 1,944 fact rows). It is affordable because an entry here is ENGLISH and sits
 // behind the English gate: unlike a new key in city-desc-overrides, it needs no translation into
 // the other 33 languages.
 //
 // The candidate set is the SITEMAP, not world_cities.json: 586 GB slugs under
 // /weather/united-kingdom/, which is the indexable surface and also the exact canonical slug, so a
-// key can never be a name this codebase invented. 477 of them are written. The 108 left out are
+// key can never be a name this codebase invented. 476 of them are written. The 109 left out are
 // left out on purpose:
 //
 //   • GREATER LONDON (Acton, Brixton, Camden Town, Wembley, …). capital-city-facts owns gb/london,
@@ -137,6 +137,17 @@
 //     "part of X", which the parent entry already says better.
 //   • NAMES THAT ARE NOT A SETTLEMENT (Mendip, High Peak, Fylde, Rossendale, Deeside, Rhondda,
 //     Vale of Leven, Saddleworth). A district or a valley has no one position to write about.
+//   • VILLAGES. The {place} slot asserts "the town", so an entry has to BE one. Checked against the
+//     first sentence of each place's own Wikipedia lead, which is where the class is stated:
+//     `rhosllannerchrugog` ("is a village and community") was written and then taken back out.
+//     Three more were flagged and KEPT after reading, which is the part worth recording:
+//     Thornton-Cleveleys is called a conurbation of a village and a town, but it is one continuous
+//     built-up area under that compound name and contains a town, so "the town" is unremarkable
+//     to a reader — unlike Deeside, which has no settlement of that name at all. Great Malvern is
+//     an area within the town of Malvern and is universally spoken of as a town. Hove is called a
+//     "seaside location" because the class is contested: it is half of the city of Brighton and
+//     Hove, but "the city" would read wrongly in a sentence placing it west of the Brighton
+//     cliffs, so it keeps "the town", which is how it is spoken of locally.
 //
 // A place left out simply gets no paragraph — gbCityCopy's facts lookup is its last gate. The
 // risk this layer carries in either direction is a MISSING paragraph, never a wrong one.
@@ -2975,13 +2986,6 @@ export const GB_CITY_FACTS: Record<string, GbCityFacts> = {
     coldest: "January and February",
     wettest: "December",
     driest: "April",
-  },
-  "rhosllannerchrugog": {
-    region: "Wrexham",
-    nation: "Wales",
-    setting: "on the high ground above the Dee valley in north-east Wales",
-    signature: "the ground is a couple of hundred metres up and takes more rain than the valley below it",
-    second: "the Berwyn hills are close enough west for their weather to arrive here before it reaches the plain",
   },
   "retford": {
     region: "Nottinghamshire",
