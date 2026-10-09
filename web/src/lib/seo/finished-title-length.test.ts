@@ -236,9 +236,12 @@ describe("the templates that build a title from a place name run it through the 
      // chains of this route and left the two needles here untouched — so this test was red on
      // main until it was read. A literal needle is only as current as the last person who
      // changed the chain, which is the price of pinning the shape instead of the behaviour.
-     /clampTitle\(chTitle \?\? deTitle \?\? frTitle \?\? maghrebTitle \?\? ptTitle \?\? brTitle \?\? nlTitle \?\? jaTitle \?\? itTitle \?\? elTitle \?\? \(vs \?/],
+     // `lusoTitle`/`lusoFbTitle` eingehaengt 09.10.2026 (die sechs uebrigen portugiesisch-
+     // sprachigen Laender, lib/seo/lusofonia-city-copy) — diesmal in DERSELBEN Aenderung wie
+     // die Kette, und in beiden Zweigen, weil die Schicht in beiden steht.
+     /clampTitle\(chTitle \?\? deTitle \?\? frTitle \?\? maghrebTitle \?\? ptTitle \?\? brTitle \?\? lusoTitle \?\? nlTitle \?\? jaTitle \?\? itTitle \?\? elTitle \?\? \(vs \?/],
     [join(APP_DIR, "(intl)", "[lang]", "weather", "[...slug]", "page.tsx"),
-     /clampTitle\(chFbTitle \?\? deFbTitle \?\? ptFbTitle \?\? brFbTitle \?\? nlFbTitle \?\? jaFbTitle \?\? itFbTitle \?\? elFbTitle \?\? \(vs \?/],
+     /clampTitle\(chFbTitle \?\? deFbTitle \?\? ptFbTitle \?\? brFbTitle \?\? lusoFbTitle \?\? nlFbTitle \?\? jaFbTitle \?\? itFbTitle \?\? elFbTitle \?\? \(vs \?/],
     ["src/components/seo/AirportWeatherView.tsx", /clampTitle\(s\("metaTitle"/],
     ["src/components/seo/CompareDetailView.tsx", /clampTitle\(interp\(tstr\(lang, "cmp\.metaTitle"\)/],
   ];

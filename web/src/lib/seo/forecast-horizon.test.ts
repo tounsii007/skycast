@@ -200,7 +200,10 @@ describe("the forecast horizon is one number, everywhere", () => {
   // STAND 07.10.2026, beim Rebase auf main gemessen: diese Liste ist NICHT die ganze Wahrheit
   // mehr. Seit dieser Zweig entstand, sind vier weitere Schichten gelandet — nl («14 dagen»),
   // it («15 giorni»), es («14 días») und ja («2週間») — und jede weicht bewusst von den 16
-  // geholten Tagen ab, mit der Messung als Begruendung im jeweiligen Commit. Sie stehen
+  // geholten Tagen ab, mit der Messung als Begruendung im jeweiligen Commit. Am 09.10.2026 kam
+  // die fuenfte dazu: lusofonia-city-copy («14 dias» fuer AO, MZ, CV, GW, ST und TL, gemessen
+  // an den SERP von Angola und Mosambik — derselbe Horizont wie pt, aber ein eigenes Tor).
+  // Sie stehen
   // ABSICHTLICH nicht in SCHICHT_TITEL: sie hier aufzunehmen hiesse, die Ratsche gegen ihren
   // eigenen Zweck zu lockern, und sie stillschweigend zu dulden hiesse, diesen Waechter luegen
   // zu lassen. Also steht es hier: er prueft die vier Schichten, die er NENNT, und nicht mehr.
