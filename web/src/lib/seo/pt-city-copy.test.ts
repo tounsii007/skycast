@@ -550,6 +550,67 @@ describe("pt-city-copy: die Titel der Nebenansichten", () => {
     }
   });
 
+  // ── DIE GEMESSENE UEBERLEBENSQUOTE, UND WARUM SIE EIN WAECHTER BRAUCHT ──────────────────
+  //
+  // Die Vorlage ist eine Liste, und `clampTitle` schneidet sie von RECHTS an den Listengrenzen
+  // ab. Welches Wort ausgeliefert wird, haengt damit an seiner POSITION und an der Breite des
+  // Ortsnamens — zwei Dinge, die eine spaetere Umformulierung lautlos verschiebt. Eine
+  // Zusicherung auf die ganze Zeichenkette wuerde das nicht sehen: sie ist gruen, solange das
+  // Wort irgendwo in der VORLAGE steht, auch wenn es auf keiner Seite mehr HERAUSKOMMT.
+  //
+  // Darum prueft dieser Waechter die MENGE: fuer jeden der 193 Orte den fertigen Titel, und je
+  // Wort den Anteil der Orte, die es wirklich tragen. Die Boeden sind die Messung vom
+  // 09.10.2026, nicht gerundete Wunschzahlen — die Begruendung je Wort steht an der Vorlage.
+  //
+  // WIRD DAS HIER ROT, gibt es genau zwei ehrliche Ausgaenge, und „Boden runter" ist keiner:
+  //   1. eine Umformulierung hat die Reihenfolge verschoben → die Vorlage zurueckordnen;
+  //   2. die Tabelle ist um BREITE Ortsnamen gewachsen → neu messen und die neue Zahl mit dem
+  //      Datum hinschreiben, so wie diese hier entstanden ist.
+  // Einen Boden anzuheben ist von Abschwaechen nicht zu unterscheiden, und das ist der Grund,
+  // dass hier Zahlen und kein Spielraum stehen.
+  const quote = (vista: "air" | "pollen", palavra: string) => {
+    let n = 0;
+    for (const chave of CHAVES) {
+      const t = ptViewTitle(vista, chave.slice(3), "pt", lugarDe(chave));
+      if (t && t.toLowerCase().includes(palavra.toLowerCase())) n++;
+    }
+    return Math.round((n / CHAVES.length) * 100);
+  };
+
+  it("liefert «hoje» und «índice» auf der Luftseite, und zwar GEMESSEN", () => {
+    // «hoje» ist die portugiesische Nachfrage (11/24 in der Autovervollstaendigung, gegen 0/24
+    // fuer «poluição» und «partículas») und steht deshalb im KOPF — der Kopf wird nie
+    // weggeworfen, also 100 %.
+    expect(quote("air", "hoje")).toBeGreaterThanOrEqual(100);
+    expect(quote("air", "índice")).toBeGreaterThanOrEqual(87);
+    // `poluição` ist das dritte Glied und darf tief stehen; es trägt den Schnittpunkt, der
+    // `índice` überhaupt erst herauslässt. Null wäre aber ein Befund: dann ist die Liste
+    // zerfallen.
+    expect(quote("air", "poluição")).toBeGreaterThanOrEqual(26);
+  });
+
+  it("liefert die beiden portugiesischen Pollenarten, und «risco» traegt den Schnitt", () => {
+    expect(quote("pollen", "gramíneas")).toBeGreaterThanOrEqual(99);
+    // 78 % ist der Wert MIT dem dritten Glied. Nimmt man «risco» heraus, faellt die Oliveira
+    // auf 73 %, weil der Deckel dann «gramíneas e oliveira» statt «gramíneas, oliveira»
+    // ausliefern muss — drei Zeichen mehr. Dieser Boden ist der eigentliche Grund, dass ein
+    // Wort mit 13 % stehen bleibt.
+    expect(quote("pollen", "oliveira")).toBeGreaterThanOrEqual(78);
+  });
+
+  it("haelt die Reihenfolge, die die Messung gesetzt hat", () => {
+    // Der Deckel schneidet von rechts, also ist die Quote ueber die Glieder einer Liste
+    // monoton fallend. Das ist eine Eigenschaft des Deckels und nicht der Tabelle: sie bleibt
+    // wahr, auch wenn morgen hundert breite Ortsnamen dazukommen. Faellt sie, ist ein Wort
+    // nach LINKS gewandert, und dann ist die Messung oben nicht mehr die Vorlage.
+    expect(quote("air", "índice")).toBeGreaterThanOrEqual(quote("air", "poluição"));
+    expect(quote("pollen", "gramíneas")).toBeGreaterThanOrEqual(quote("pollen", "oliveira"));
+    expect(quote("pollen", "oliveira")).toBeGreaterThanOrEqual(quote("pollen", "risco"));
+    // Und das staerkste gemessene Wort steht am weitesten LINKS — im Kopf, vor dem Trenner.
+    expect(PT_VISTA_TITULOS.air.split("—")[0]).toContain("hoje");
+    expect(PT_VISTA_TITULOS.pollen.split("—")[0]).toContain("hoje");
+  });
+
   it("bleibt IMMER unter dem echten Deckel, weil hier niemand sonst deckelt", () => {
     // Diese Titel gehen NICHT durch ps() und damit an maybeClampTitle vorbei. Am 06.10.2026
     // lieferte der lokale Server fuer /pt/pollen/portugal/porto einen Titel von 67 Zeichen
