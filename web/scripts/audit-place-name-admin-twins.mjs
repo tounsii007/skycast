@@ -15,9 +15,17 @@
  *   3169851 PPLA3 "Prè Saint Didier"  vs ADM3 6535963 "Pré-Saint-Didier"
  *
  * A DETECTOR, NOT A DECISION. Measured 07.10.2026: 5,083 pairs worldwide, 93 of them in Italy —
- * and among those 93 sits IT/14 Donorì, where the stored name is RIGHT and the administrative
- * row is the one missing its accent. Nothing here may be applied in bulk; the output is a
- * candidate list to read. The two spellings GeoNames also disagrees about silently — a leading
+ * eleven Aosta Valley seats and 82 for the rest of the country. Those 82 were read against
+ * ISTAT's register of comune denominations on 09.10.2026, joined on the ISTAT comune code rather
+ * than the name, and the register backed the administrative row in all 82. That is ONE lineage
+ * agreeing with itself, though, not two sources: GeoNames' Italian A rows are ISTAT-derived.
+ * What the register genuinely settles is DIRECTION, and it reverses the apparent rule fifteen
+ * times — six capitalisation pairs want the CAPITAL ("Morra De Sanctis" is a surname, "Bastia
+ * Umbra" an adjective) and the nine hyphen/space pairs split both ways. Two of the 82 are
+ * deliberately NOT corrected: 2524831 "Donorì" and 3218897 "Comèlico Superiore" would have a
+ * mark removed, which is the one shape the curated table refuses (see place-name-fixes.mjs).
+ * Nothing here may be applied in bulk; the output is a candidate list to READ, one name at a
+ * time, against the register. The two spellings GeoNames also disagrees about silently — a leading
  * accented majuscule (Étroubles, Émarèse) is wrong on BOTH rows and only the record's own
  * alternateNames column has it — are invisible to this audit by construction.
  *
