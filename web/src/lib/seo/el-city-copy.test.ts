@@ -35,10 +35,12 @@
 // Vororte dieser Tabelle identisch; nur das `plaisio` trennt sie. Deshalb ist {plaisio} in JEDER
 // Vorlage Pflicht — eine strukturelle Zusage, keine Statistik, die eines Tages nicht mehr gilt.
 import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { slugify } from "@/lib/slug";
 import { OUTLOOK_CITIES } from "@/lib/outlook-cities";
 import { localizedCity } from "@/lib/place-i18n";
-import { TITLE_BODY_BUDGET, titleWidth } from "./title-clamp";
+import { TITLE_BODY_BUDGET, titleWidth, clampTitle } from "./title-clamp";
 import { PRIMARY_CITY_MIN_POP } from "./place-format";
 import {
   EL_CC,
@@ -52,6 +54,7 @@ import {
   apoOnoma,
   einaiPlithyntikos,
   einaiSelidaElGr,
+  elKeep,
   elPoliFakela,
   krataeiTelikoN,
   meArthro,
@@ -99,6 +102,21 @@ function gymnoSlug(kleidi: string): string {
   const rest = kleidi.slice(3);
   const i = rest.indexOf("/");
   return i >= 0 ? rest.slice(i + 1) : rest;
+}
+
+/** Der griechische Anzeigename je Slug — aus dem ORTSSPEICHER plus place-i18n, nie aus dem
+ *  lateinischen Slug title-gecastet: «gr/athens» liefert «Αθήνα», und nur dessen Breite
+ *  entscheidet, wo der Deckel schneidet. Am Slug ist die Flexion ausserdem UNSICHTBAR — genau
+ *  daran ist der franzoesische Artikelfall jahrelang vorbeigelaufen («Le-Havre» mit Bindestrich
+ *  ist EIN Wort, und der Waechter blieb gruen). */
+const EL_SPEICHER: Record<string, string> = Object.fromEntries(
+  OUTLOOK_CITIES.filter((c) => c.countryCode === "GR").map((c) => [slugify(c.name), c.name]),
+);
+function onomaApoSpeicher(kleidi: string): string {
+  const slug = gymnoSlug(kleidi);
+  const roh = EL_SPEICHER[slug]
+    ?? slug.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+  return localizedCity(roh, "el", "GR");
 }
 
 /** Die griechischsprachigen Nachbarn und ein paar beliebige andere Länder. Zypern zuerst. */
@@ -893,32 +911,26 @@ describe("el-city-copy: die Titel der Nebenansichten", () => {
   // Nominativform, sondern die Akkusativform, die `seOnoma` einsetzt — «στον Πειραιά», nicht
   // «στον Πειραιάς». Ein `keep` mit dem `label` steht also gar nicht in der Zeichenkette,
   // `clampTitle` verwirft es (title-clamp.ts, `keepArg && s.includes(keepArg)`) und schneidet
-  // OHNE Namensschutz. Gemessen am 09.10.2026 ueber alle 253 Zeilen: 64 Karten fuehren `ait`,
-  // und bei allen 64 fehlte das `label` im Titel. Mit der Akkusativform als `keep`: null.
+  // OHNE Namensschutz. Gemessen am 09.10.2026 ueber alle 253 Zeilen, Etiketten aus dem
+  // Ortsspeicher: bei 62 Orten fehlt der Nominativ im Titel, also bei 124 der 506 Titel beider
+  // Ansichten. (NICHT 64, wie hier zuerst stand: so viele Karten FUEHREN ein `ait`, aber bei
+  // `gr/malia` und `gr/spetses` ist es mit dem Nominativ identisch. Die Zahl der ait-Felder ist
+  // nicht die Zahl der veraenderten Namen — nachgezaehlt statt uebernommen.)
   //
-  // Drei Zusagen, alle drei Nullen, plus eine Ratsche auf den ganz wegfallenden Schwanz. Die
+  // Vier Zusagen, alle vier Nullen, plus eine Ratsche auf den ganz wegfallenden Schwanz. Die
   // Zahlen sind die Messung vom 09.10.2026 und duerfen fallen, nie steigen.
   it("haelt bei JEDER der 253 Zeilen Budget, Ortsform und Kopfwort", () => {
     expect(Object.keys(EL_OPSIS_TITLOI)).toEqual(["air", "pollen"]);
     const KOPFWORT = { air: "Ποιότητα αέρα", pollen: "Γύρη" } as const;
     /** Wie oft der Schwanz am 09.10.2026 ganz wegfiel. Darf sinken, nicht steigen. */
     const CHORIS_OURA = { air: 2, pollen: 3 } as const;
-    /** Der griechische Anzeigename je Slug — aus dem Ortsspeicher plus place-i18n, nicht aus
-     *  dem lateinischen Slug: «gr/athens» liefert «Αθήνα», und nur dessen Breite entscheidet,
-     *  wo der Deckel schneidet. Alle 253 Zeilen loesen so nach Griechisch auf. */
-    const SPEICHER = Object.fromEntries(
-      OUTLOOK_CITIES.filter((c) => c.countryCode === "GR").map((c) => [slugify(c.name), c.name]),
-    );
-    const onomaApo = (kleidi: string) => {
-      const slug = gymnoSlug(kleidi);
-      const roh = SPEICHER[slug]
-        ?? slug.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
-      return localizedCity(roh, "el", "GR");
-    };
+    /** Alle 253 Zeilen loesen ueber den Ortsspeicher nach Griechisch auf — s. onomaApoSpeicher. */
+    const onomaApo = onomaApoSpeicher;
 
     const panoApoBudget: string[] = [];
     const chorisOnoma: string[] = [];
     const chorisKefali: string[] = [];
+    const kakoKeep: string[] = [];
     let latinika = 0;
     for (const v of ["air", "pollen"] as const) {
       let chorisOura = 0;
@@ -932,6 +944,13 @@ describe("el-city-copy: die Titel der Nebenansichten", () => {
         if (titleWidth(t) > TITLE_BODY_BUDGET) panoApoBudget.push(`${v}/${k}: ${titleWidth(t)} — ${t}`);
         if (!t.includes(morfi)) chorisOnoma.push(`${v}/${k}: ${morfi} fehlt in „${t}"`);
         if (!t.includes(KOPFWORT[v])) chorisKefali.push(`${v}/${k}: „${t}"`);
+        // ZUSAGE (d): `elKeep` am AUSGELIEFERTEN Titel muss genau die Form liefern, die darin
+        // steht — sonst verwirft `clampTitle` den Schutz (`keepArg && s.includes(keepArg)`) und
+        // schneidet ohne ihn. Die Erwartung ist aus der TABELLE nachgerechnet, nicht von
+        // `seOnoma` geholt: ein Waechter, der die zu pruefende Funktion zum Rechnen benutzt,
+        // prueft nichts.
+        const keep = elKeep(t, onoma, EL_POLEIS[k]!);
+        if (keep !== morfi || !t.includes(keep)) kakoKeep.push(`${v}/${k}: elKeep gab „${keep}", erwartet „${morfi}" in „${t}"`);
         if (!t.includes(" — ")) chorisOura++;
       }
       expect(
@@ -946,6 +965,182 @@ describe("el-city-copy: die Titel der Nebenansichten", () => {
     expect(panoApoBudget.slice(0, 8).join("\n"), `${panoApoBudget.length} Titel ueber dem Budget`).toBe("");
     expect(chorisOnoma.slice(0, 8).join("\n"), `${chorisOnoma.length} Titel ohne Ortsform`).toBe("");
     expect(chorisKefali.slice(0, 8).join("\n"), `${chorisKefali.length} Titel ohne Kopfwort`).toBe("");
+    expect(kakoKeep.slice(0, 8).join("\n"), `${kakoKeep.length} Titel mit einem keep, das clampTitle verwerfen wuerde`).toBe("");
+  });
+
+  // ── DIE FLEKTIERTEN ORTE, NAMENTLICH ────────────────────────────────────────────────────────
+  //
+  // Der Test darueber zaehlt, und eine Zaehlung kann grün bleiben, waehrend der Fall selbst
+  // verschwindet: nimmt jemand das `ait` aus allen Karten, ist «ohne Ortsform» weiter null —
+  // der Titel traegt dann eben die undeklinierte Form, und das ist genau der Fehler, um
+  // dessentwillen diese ganze Schicht existiert («στην πόλη Λάρισα»). Darum stehen hier die
+  // Namen ausgeschrieben: vierzehn von 62, ueber alle sechs Geschlechter und alle drei
+  // Veraenderungsarten, und die Gesamtzahl als Gleichheit.
+  //
+  // Die drei Arten, die der Akkusativ dem Namen antut (gemessen 09.10.2026):
+  //   -ος/-ας -> -ο/-α   Πειραιάς->Πειραιά, Κορυδαλλός->Κορυδαλλό, Ρόδος->Ρόδο, Κως->Κω
+  //   mehrgliedrig       Άγιος Δημήτριος->Άγιο Δημήτριο, Λιμήν Μεσογαίας->Λιμένα Μεσογαίας
+  //   Plural             Άγιοι Ανάργυροι->Αγίους Αναργύρους, Δελφοί->Δελφούς
+  it("nagelt die Orte fest, deren Name sich im Titel VERAENDERT", () => {
+    /** Ort -> [Nominativ, die Form, die wirklich im Titel steht]. Ausgeschrieben, damit der Fall
+     *  nicht wieder unsichtbar wird. */
+    const FLEKTIERT: Record<string, [string, string]> = {
+      "gr/piraeus": ["Πειραιάς", "Πειραιά"],
+      "gr/agios-dimitrios": ["Άγιος Δημήτριος", "Άγιο Δημήτριο"],
+      "gr/korydallos": ["Κορυδαλλός", "Κορυδαλλό"],
+      "gr/agioi-anargyroi": ["Άγιοι Ανάργυροι", "Αγίους Αναργύρους"],
+      "gr/delfoi": ["Δελφοί", "Δελφούς"],
+      "gr/limin-mesoyaias": ["Λιμήν Μεσογαίας", "Λιμένα Μεσογαίας"],
+      "gr/rodos": ["Ρόδος", "Ρόδο"],
+      "gr/kos": ["Κως", "Κω"],
+      "gr/volos": ["Βόλος", "Βόλο"],
+      "gr/zakynthos": ["Ζάκυνθος", "Ζάκυνθο"],
+      "gr/korinthos": ["Κόρινθος", "Κόρινθο"],
+      "gr/mykonos": ["Μύκονος", "Μύκονο"],
+      "gr/chios": ["Χίος", "Χίο"],
+      "gr/agios-ioannis-rentis": ["Άγιος Ιωάννης Ρέντης", "Άγιο Ιωάννη Ρέντη"],
+    };
+    for (const [k, [nom, akk]] of Object.entries(FLEKTIERT)) {
+      const f = EL_POLEIS[k];
+      expect(f, `${k} steht nicht mehr in der Tabelle`).toBeDefined();
+      expect(f!.ait, `${k}: die Karte fuehrt nicht mehr „${akk}"`).toBe(akk);
+      for (const v of ["air", "pollen"] as const) {
+        const t = elViewTitle(v, nom, "el", topos(k))!;
+        // Der Nominativ steht NICHT im Titel — das ist der ganze Grund fuer `elKeep` ...
+        expect(t, `${v}/${k}: der Nominativ „${nom}" steht doch im Titel „${t}"`).not.toContain(nom);
+        // ... und die eingesetzte Form schon, samt Artikel und Praeposition.
+        expect(t, `${v}/${k}: „${akk}" fehlt in „${t}"`).toContain(akk);
+        expect(t).toContain(seOnoma(nom, f!));
+        // Und genau sie ist es, die `elKeep` dem Deckel gibt — nicht das Etikett des Aufrufers.
+        expect(elKeep(t, nom, f!), `${v}/${k}: elKeep gab das Etikett statt der Akkusativform`).toBe(akk);
+      }
+    }
+    // Und die Gesamtzahl als GLEICHHEIT: 62 am 09.10.2026. Faellt sie, hat jemand einer Karte das
+    // `ait` genommen und ihr Titel sagt jetzt «στην Ρόδος»; steigt sie, ist eine Karte dazu
+    // gekommen und gehoert geprueft (die Liste oben ist eine Stichprobe, keine Obergrenze).
+    const flektiert = KLEIDIA.filter((k) => {
+      const onoma = onomaApoSpeicher(k);
+      return !seOnoma(onoma, EL_POLEIS[k]!).includes(onoma);
+    });
+    expect(flektiert.length, `${flektiert.length} statt 62 veraenderte Ortsformen`).toBe(62);
+    for (const k of Object.keys(FLEKTIERT)) {
+      expect(flektiert, `${k} gilt nicht mehr als veraendert`).toContain(k);
+    }
+    // ZWEI KARTEN FUEHREN EIN `ait`, DAS NICHTS TUT: bei ihnen ist der Akkusativ mit dem
+    // Nominativ identisch. Das ist nicht falsch, nur wirkungslos — und es ist der Grund, warum
+    // «64 Karten mit ait» nicht «64 veraenderte Namen» heisst.
+    const aitOhneWirkung = KLEIDIA.filter((k) => {
+      const f = EL_POLEIS[k]!;
+      return f.ait && f.ait === onomaApoSpeicher(k);
+    });
+    expect(aitOhneWirkung).toEqual(["gr/malia", "gr/spetses"]);
+  });
+
+  // ── UND EIN WAECHTER, DER DIE QUELLE LIEST, WEIL KEIN VERHALTEN DIESEN RUECKFALL ZEIGT ──────
+  //
+  // Gemessen am 09.10.2026: mit `elKeep` ist die Ausgabe ueber alle 506 Titel ZEICHENGLEICH mit
+  // der Fassung davor — und zeichengleich auch mit der Fassung, die GAR KEIN `keep` uebergab.
+  // Abgeschaltet war die VERSICHERUNG, nicht das Dach: beide Koepfe passen fuer die breiteste
+  // Einsetzung der Tabelle («στους Αγίους Αναργύρους», 23 Einheiten → Kopf 37 bzw. 45 gegen 49),
+  // also fiel die Kappung immer am ersten Trennzeichen und der Name blieb per Konstruktion drin.
+  //
+  // Daraus folgt beides: der Fix ist heute wirkungslos — und kein Verhaltenstest kann seine
+  // Ruecknahme bemerken. Wer `elKeep` entfernt, bekommt 506 identische Titel und gruene Tests.
+  // Gebraucht wird der Schutz an dem Tag, an dem ein Vorlagenkopf laenger wird oder eine Vorlage
+  // das Leitwort VOR den Namen setzt — dann verlieren genau diese 62 Orte ihren Namen, lautlos
+  // und alle gleichzeitig, und zwei Orte mit demselben Nomos teilen denselben <title>.
+  //
+  // Die Gegenprobe ist gefahren: `elKeep(titlos, label, f)` zurueck auf `f.ait ?? label` und
+  // dann auf `label` gesetzt — alle Verhaltenstests dieser Datei bleiben gruen, nur dieser hier
+  // wird rot.
+  //
+  // GELESEN WIRD DAS ARGUMENT, NICHT DIE ZEILE, und die Klammern werden GEZAEHLT. Die
+  // franzoesische Schwesterarbeit hatte hier erst `/clampTitle\([^)]*,\s*label\)/` stehen, und
+  // das lief auf dem FERTIGEN Code rot: `[^)]*` laeuft ueber die erste schliessende Klammer
+  // hinaus und findet sein `, label)` im inneren `frKeep(titre, label)`.
+  it("gibt in JEDEM clampTitle-Aufruf ein elKeep mit — Quelle gelesen, nicht Verhalten", () => {
+    const src = readFileSync(join(process.cwd(), "src", "lib", "seo", "el-city-copy.ts"), "utf8");
+    const start = src.indexOf("export function elViewTitle(");
+    expect(start, "elViewTitle nicht mehr gefunden — umbenannt?").toBeGreaterThan(-1);
+    const ende = src.indexOf("\n}", start);
+    const rumpf = src.slice(start, ende === -1 ? undefined : ende + 2);
+    // KOMMENTARE WEG, BEVOR GEPRUEFT WIRD. Im Rumpf steht «elKeep» auch in der Erklaerung, und
+    // ein Waechter, der nur die Zeichenkette sucht, waere durch den KOMMENTAR gruen — dieselbe
+    // Blindstelle, die dieses Projekt schon einmal bezahlt hat.
+    const code = rumpf.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^[ \t]*\/\/.*$/gm, "");
+    expect(code, "der Rumpf erklaert elKeep nur noch im Kommentar").toContain("elKeep(");
+
+    /** Jeder `fn(`-Aufruf mit balancierten Klammern — nicht `[^)]*`. */
+    const aufrufe = (s: string, fn: string): string[] => {
+      const out: string[] = [];
+      const nadel = `${fn}(`;
+      for (let i = s.indexOf(nadel); i !== -1; i = s.indexOf(nadel, i + 1)) {
+        let tiefe = 0;
+        let j = i + nadel.length - 1;
+        for (; j < s.length; j++) {
+          if (s[j] === "(") tiefe++;
+          else if (s[j] === ")" && --tiefe === 0) break;
+        }
+        out.push(s.slice(i, j + 1));
+      }
+      return out;
+    };
+    const rufe = aufrufe(code, "clampTitle");
+    expect(rufe.length, "elViewTitle ruft clampTitle nicht mehr auf").toBe(1);
+    for (const r of rufe) {
+      expect(r, `clampTitle ohne elKeep: ${r}`).toContain("elKeep(");
+      // Und das Etikett des Aufrufers darf NICHT direkt das dritte Argument sein: genau das war
+      // der Defekt. Es steht nur noch INNERHALB von elKeep(…).
+      const ohneElKeep = r.split("elKeep(").map((t, i) => (i === 0 ? t : t.slice(t.indexOf(")") + 1))).join("");
+      expect(ohneElKeep, `clampTitle bekommt „label" noch direkt als keep: ${r}`).not.toMatch(/,\s*label\s*\)/);
+    }
+    // Die Gegenprobe zur Klammerzaehlung selbst: ein nachgebauter Aufruf, der GENAU die
+    // franzoesische Falle enthaelt, darf nicht als in Ordnung durchgehen.
+    const falle = 'clampTitle(t, undefined, label)';
+    expect(aufrufe(falle, "clampTitle")[0]).toBe(falle);
+    expect(aufrufe(falle, "clampTitle")[0]).not.toContain("elKeep(");
+  });
+
+  // ── UND `elCityTitle`, GEPRUEFT STATT ANGENOMMEN ─────────────────────────────────────────────
+  //
+  // Dieselbe Frage am Haupttitel der Wetterseite, und dort ist die Antwort eine andere: er setzt
+  // die ONOMASTIKE ein und kliniert gar nichts, also steht das Etikett immer wortwoertlich drin
+  // und es gibt keine veraenderte Form, die verloren gehen koennte. Sein Deckel sitzt beim
+  // Aufrufer (`clampTitle(… ?? elTitle ?? …)` in der Wetterroute, ZWEIMAL — kuratierter Zweig und
+  // Geokodierer-Rueckfall), und zwar ohne `keep`.
+  //
+  // Gemessen am 09.10.2026 ueber alle 253 Zeilen: 237 Titel sind VOR der Kappung ueber dem
+  // Budget, nach der Kappung sind es null — und null verlieren ihren Namen. Der Grund ist die
+  // WORTSTELLUNG: der Name steht als zweites Wort («Καιρός <Πόλη> …»), die Tomé faellt am « — »
+  // weit dahinter. Wer den Namen hinter die Gedankenstriche setzt, braucht hier ein `keep`.
+  it("laesst elCityTitle das Etikett wortwoertlich tragen, und die Route kappt es", () => {
+    let vorDerKappung = 0;
+    const ohneNamen: string[] = [];
+    const ueberNachKappung: string[] = [];
+    for (const k of KLEIDIA) {
+      const onoma = onomaApoSpeicher(k);
+      const roh = elCityTitle(onoma, "el", topos(k))!;
+      expect(roh, `${k}: kein Titel`).toBeTruthy();
+      // Keine Flexion: das Etikett steht unveraendert drin, auch bei den 62 flektierten Orten.
+      expect(roh, `${k}: „${onoma}" fehlt in „${roh}"`).toContain(onoma);
+      if (titleWidth(roh) > TITLE_BODY_BUDGET) vorDerKappung++;
+      const t = clampTitle(roh); // genau wie die Route: ohne keep
+      if (!t.includes(onoma)) ohneNamen.push(`${k}: „${t}"`);
+      if (titleWidth(t) > TITLE_BODY_BUDGET) ueberNachKappung.push(`${k}: ${titleWidth(t)} — „${t}"`);
+    }
+    expect(ohneNamen.slice(0, 6).join("\n"), `${ohneNamen.length} Titel verlieren ihren Namen`).toBe("");
+    expect(ueberNachKappung.slice(0, 6).join("\n"), `${ueberNachKappung.length} Titel ueber Budget`).toBe("");
+    // Die Ratsche auf die Messung: so viele brauchen die Kappung des Aufrufers wirklich. Steigt
+    // die Zahl nicht auf 253, ist das kein Fehler — sinkt sie auf 0, kappt niemand mehr etwas,
+    // und dann ist der Deckel der Route verschwunden.
+    expect(vorDerKappung, `${vorDerKappung} statt 237 Titel brauchen den Deckel des Aufrufers`)
+      .toBeGreaterThanOrEqual(200);
+    // Und der Deckel des Aufrufers steht wirklich da — beide Male.
+    const route = readFileSync(join(process.cwd(), "src", "app", "(intl)", "[lang]", "weather", "[...slug]", "page.tsx"), "utf8");
+    const anweisungen = route.match(/const title = [\s\S]*?;\r?\n/g) ?? [];
+    const mitEl = anweisungen.filter((a) => a.includes("elCityTitle(") || a.includes("elTitle") || a.includes("elFbTitle"));
+    expect(mitEl.length, "kein Block «const title = …» mit dem griechischen Titel").toBe(2);
+    for (const a of mitEl) expect(a, `griechischer Titel in einer Kette ohne clampTitle: ${a.slice(0, 90)}…`).toContain("clampTitle(");
   });
 
   // Die Gegenprobe: eine Vorlage ohne Trennzeichen gibt dem Deckel keinen Schnittpunkt und
