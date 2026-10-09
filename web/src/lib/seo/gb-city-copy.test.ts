@@ -66,12 +66,18 @@ const PRODUCT: Record<GbCityView, RegExp> = {
   pollen: /\bpollen count\b|\bpollen\b|\bhay fever\b/i,
   air: /\bair pollution\b|\bair quality index\b|\bair quality\b/i,
   uv: /\bUV index\b|\bultraviolet\b/i,
-  climate: /\bby month\b|\bclimate\b|\byear round\b/i,
-  history: /\bweather history\b|\bhistorical weather data\b|\barchive\b/i,
+  // "by month" is the long-tail formula (28/30 on its own prefix, see the note in gb-city-copy);
+  // the measured word order for the single months is asserted separately by MONTH_ORDER below,
+  // because it is a word ORDER rather than a word and a view can carry one without the other.
+  climate: /\bby month\b|\bmonth by month\b|\bclimate\b|\byear round\b/i,
+  history: /\bweather history\b|\bhistorical weather data\b|\barchives?\b/i,
   // NOT "14-day": that number belongs to the title, where it is a promise. In a paragraph it
   // would label a sixteen-row grid with a smaller number. See the label/promise test below.
   longrange: /\blong-range\b|\bsixteen days\b|\boutlook\b|\bfortnight\b/i,
-  besttime: /\bbest time to visit\b|\bmonth by month\b|\bvisit\b/i,
+  // visit(s|ors)? — the plural and the agent noun. \bvisit\b matches neither "visits" nor
+  // "visitors", because the word boundary after "visit" fails against the following letter. The
+  // same trap cost this file its wind check: \bwind speed\b does not match "wind speeds".
+  besttime: /\bbest time to visit\b|\bbest months?\b|\bmonth by month\b|\bvisit(?:s|ors)?\b/i,
   // "heatwave" is the measured British term for this view (16/20 cities, first suggestion for
   // 9), NOT "heat-health alert" — I assumed the UKHSA term would lead and it measured 0/20. A
   // bare \bheat\b accepted either and so could not tell them apart.
@@ -100,6 +106,33 @@ const PRODUCT: Record<GbCityView, RegExp> = {
  *  template. There is deliberately no {region} slot — {area} falls back to the nation — because
  *  a gating county emptied the first template of every view for the nine city-regions. */
 const OPTIONAL = ["{hottest}", "{coldest}", "{wettest}", "{driest}"];
+
+const MONTH = "January|February|March|April|May|June|July|August|September|October|November|December";
+
+/** THE MEASURED WORD ORDER: "weather in <place> in <month>", never "<place> <month> weather".
+ *
+ *  Probed 09.10.2026 over 20 UK cities without a US twin (gl=gb). The two candidate orders share
+ *  the prefix "<city> weather ", so neither can be ranked against the other inside one list;
+ *  each was probed in its own narrower prefix space instead:
+ *
+ *    "<city> weather i"   the month form is rank 1 for 19 of 20 and fills the whole ten-item
+ *                         list with months — september, august, october, december, july
+ *    "<city> weather s"   "<city> weather september" is present for 20 of 20 but sits BEHIND
+ *                         "weather saturday" and "weather sunday", at rank 2 or 3
+ *
+ *  So the preposition form owns its prefix and the bare form competes with the weekdays. Three
+ *  views are written for it, and this asserts the order rather than the words: a month alone
+ *  would pass a keyword check while "Leeds September weather" read like a machine. The month may
+ *  be a literal (the demand months, which no station record names) or a facts field. */
+const MONTH_ORDER = new RegExp(
+  "weather in (?:\\{name\\} (?:in|is like in) )?" +
+  "(?:\\{(?:hottest|coldest|wettest|driest)\\}|a given month|any given month|" + MONTH + ")",
+  "i",
+);
+
+/** The views the month brief covers. `longrange` also names a month but is not written for this
+ *  order — its subject is the fortnight ahead, not a calendar month. */
+const MONTH_VIEWS: GbCityView[] = ["climate", "history", "besttime"];
 
 describe("English extra paragraph for UK places — the gate", () => {
   it("renders nothing in any language other than English", () => {
@@ -175,7 +208,8 @@ describe("English extra paragraph for UK places — the floor that guarantees co
     // decomposing the worst pair showed the lever was the draw and not the text.
     //
     // RE-MEASURED 09.10.2026 over all 476 places: the peak is 11 of 19 and the mode is 6; the
-    // shipped US layer peaks at 17. It IMPROVED while the table grew five-fold, and the reason is
+    // shipped US layer peaks at 13, not the 17 this comment used to claim — measured the same way
+    // over all 1,944 places. It IMPROVED while the table grew five-fold, and the reason is
     // worth keeping: the middle template of every view is the same sentence pair, so a place's
     // worst share is simply how many views its draw sends to that one form. Filling months for
     // 136 more places gave those a third form to land on.
@@ -251,7 +285,7 @@ describe("English extra paragraph for UK places — the text", () => {
     expect(bad.slice(0, 10).join("\n")).toBe("");
   });
 
-  it("names no rain month on a view whose component already computes one from ERA5", () => {
+  it("names no station month at all on a view whose component already computes one from ERA5", () => {
     // THE PAGE, NOT THE DATA, decides this. /climate/<place> states a wettest and a driest month
     // TWICE from ERA5 — the rain FAQ in ClimateCityView and climateCityParagraph, both fed
     // clim.monthlyPrecipNormal — and BestTimeView computes the same pair for its rain bands. Our
@@ -265,14 +299,27 @@ describe("English extra paragraph for UK places — the text", () => {
     // convection over the UK — exactly the weakness the facts table refused it for. The stronger
     // number still had to go, because contradicting the FAQ beside it is the worse defect.
     //
-    // The six views where nothing else speaks about rain keep the station months, and so does
+    // The five views where nothing else speaks about rain keep the station months, and so does
     // gbCityFaq on the city page. If a future view starts rendering an ERA5 rain month, add it
     // here; if one stops, it may take {wettest} back.
-    const ERA5_RAIN_VIEWS: GbCityView[] = ["climate", "besttime"];
+    //
+    // EXTENDED 09.10.2026 FROM RAIN TO ALL FOUR FIELDS, because the same two pages name a
+    // TEMPERATURE month as well and that half had never been checked. ClimateCityView computes
+    // `warmest`/`coolest` from clim.monthlyTempNormal and prints them THREE times — the summary
+    // paragraph, the climateA answer and the hottestA answer, which is literally "what is the
+    // hottest month in <city>" — and BestTimeView prints its own warmest and coolest month with
+    // a temperature beside each. Neither template here has ever named {hottest}/{coldest}, so
+    // this half of the assertion starts green; it is here to keep it that way, and because the
+    // US layer DID name them on both views until this run. Measured there over seven cities:
+    // the page names one month where the table names a pair for five of them, and at Denver the
+    // lead month differs outright (page December, table "January and December"). The two are not
+    // the same quantity either — the page ranks the monthly mean, the table the average daily
+    // maximum.
+    const ERA5_MONTH_VIEWS: GbCityView[] = ["climate", "besttime"];
     const bad: string[] = [];
-    for (const view of ERA5_RAIN_VIEWS) {
+    for (const view of ERA5_MONTH_VIEWS) {
       GB_CITY_TEMPLATES[view].forEach((t, i) => {
-        for (const token of ["{wettest}", "{driest}"]) {
+        for (const token of OPTIONAL) {
           if (t.includes(token)) bad.push(`${view}[${i}] names ${token}, but its page computes one from ERA5`);
         }
       });
@@ -280,9 +327,20 @@ describe("English extra paragraph for UK places — the text", () => {
     expect(bad.join("\n")).toBe("");
     // And the other side of it: the station months must still be used SOMEWHERE, or this guard
     // has quietly deleted a measured field instead of relocating it.
-    const elsewhere = GB_CITY_VIEWS.filter((v) => !ERA5_RAIN_VIEWS.includes(v))
-      .filter((v) => GB_CITY_TEMPLATES[v].some((t) => t.includes("{wettest}") || t.includes("{driest}")));
-    expect(elsewhere.length, "no view uses the station rain months any more").toBeGreaterThan(3);
+    // PER FIELD, not a count of views, and the change is a sharpening rather than a relaxation.
+    // The check used to require more than three views to carry a rain month. That number was the
+    // measurement of the day it was written (four: farming, fire, flood, history — the comment
+    // above it said six and was wrong), so it went red the moment history gave {driest} up for
+    // the tie fix, while saying nothing about WHICH field had gone. What it means to assert is
+    // that no field has been quietly deleted instead of relocated, and that is one assertion per
+    // field. A count can be satisfied by four views all naming {wettest} while {driest} has
+    // vanished; this cannot.
+    const outside = GB_CITY_VIEWS.filter((v) => !ERA5_MONTH_VIEWS.includes(v));
+    for (const token of OPTIONAL) {
+      const users = outside.filter((v) => GB_CITY_TEMPLATES[v].some((t) => t.includes(token)));
+      expect(users.length, `${token} is named by no view at all any more — deleted, not relocated`)
+        .toBeGreaterThan(0);
+    }
   });
 
   it("puts no indefinite article in front of a place placeholder", () => {
@@ -339,6 +397,30 @@ describe("English extra paragraph for UK places — the text", () => {
       });
     }
     expect(bad.join("\n")).toBe("");
+  });
+
+  it("carries the measured month word order in every template of climate, history and besttime", () => {
+    // Every template, not merely one per view: a place lands on exactly ONE of the three, so a
+    // form without the order is a place that never sees it. That is also why two of the three
+    // name a LITERAL month — 340 of the 476 places hold no station month, and a {hottest} here
+    // would gate the only form that carried the wording.
+    const bad: string[] = [];
+    for (const view of MONTH_VIEWS) {
+      GB_CITY_TEMPLATES[view].forEach((t, i) => {
+        if (!MONTH_ORDER.test(t)) bad.push(`${view}[${i}] does not carry "weather in … in <month>"`);
+      });
+    }
+    expect(bad.join("\n")).toBe("");
+    // And the order is asserted the other way too: the reversed form must appear nowhere, in any
+    // view. "Leeds September weather" is a live query but a worse sentence, and it is the shape a
+    // later edit would drift into.
+    const reversed = new RegExp("\\{name\\}\\s+(?:" + MONTH + ")\\s+weather", "i");
+    for (const view of GB_CITY_VIEWS) {
+      GB_CITY_TEMPLATES[view].forEach((t, i) => {
+        expect(reversed.test(t), `${view}[${i}] uses the reversed order "<place> <month> weather"`)
+          .toBe(false);
+      });
+    }
   });
 
   it("names the county or the nation in every template of every view", () => {
@@ -440,25 +522,50 @@ describe("English extra paragraph for UK places — the text", () => {
     expect(bad.slice(0, 10).join("\n")).toBe("");
   });
 
-  it("puts no singular verb on a tied month", () => {
-    // The month fields carry a tie honestly as "October and November", and the US run shipped
-    // "July and August is the hottest month" before a reader caught it. Here the templates and
-    // the FAQ are both phrased so that no verb agrees with a month at all — this asserts it
-    // over every rendered string rather than trusting the phrasing.
+  it("puts no singular word on a tied month, on EITHER side of it", () => {
+    // THIS GUARD WAS GREEN WHILE THE DEFECT SHIPPED, and the blind spot is worth stating exactly
+    // because it is the whole lesson of this run. It looked only for a singular verb AFTER the
+    // pair — "July and August is …" — which is the shape the US run shipped and the shape I had
+    // in mind when writing it. The live defect put the singular BEFORE the pair instead:
+    //
+    //   history[2]   "the coldest month is January and February and the driest March and April"
+    //   longrange[2] "the warmest month is July and August and the coldest January and February"
+    //
+    // `coldest` is a tie for 60 of the 95 places that hold it, so that was most of them, on two
+    // indexable views, and the rendered text also ran three "and"s together. Found by rendering
+    // all 476 places and READING them — no rule here saw it, because the rule was aimed at the
+    // other side of the phrase. Both templates are now phrased with the month closing its clause.
+    //
+    // So this checks three shapes: a singular verb after the pair, a singular noun phrase with a
+    // copula before it, and a bare superlative adjective taking a pair as its noun.
     const bad: string[] = [];
     const ties = SLUGS.filter((s) => {
       const f = GB_CITY_FACTS[s];
       return [f.hottest, f.coldest, f.wettest, f.driest].some((m) => m?.includes(" and "));
     });
     expect(ties.length, "no tied months in the corpus — this guard would be vacuous").toBeGreaterThan(5);
+    const PAIR = `(?:${MONTH}) and (?:${MONTH})`;
+    const SHAPES: Array<[string, RegExp]> = [
+      // "July and August is the hottest month"
+      ["singular verb after the pair",
+       new RegExp(`\\b${PAIR}\\b\\s+(?:is|was|has|carries|brings|falls|comes|sits|runs|stands|marks)\\b`)],
+      // "the coldest month is January and February"
+      ["singular noun before the pair",
+       new RegExp(`\\b(?:month|week|stretch|period|time) (?:is|was) ${PAIR}\\b`)],
+      // "and the driest March and April"
+      ["superlative adjective taking the pair as its noun",
+       new RegExp(`\\bthe (?:hottest|coldest|warmest|coolest|wettest|driest) ${PAIR}\\b`)],
+    ];
     for (const slug of ties) {
       const strings = [
-        ...GB_CITY_VIEWS.map((v) => gbCityCopy(v, "en", place(slug))!),
-        ...gbCityFaq("en", place(slug)).map((f) => f.a),
+        ...GB_CITY_VIEWS.map((v) => [v, gbCityCopy(v, "en", place(slug))!] as const),
+        ...gbCityFaq("en", place(slug)).map((f) => ["faq", f.a] as const),
       ];
-      for (const s of strings) {
-        const m = /\b(?:January|February|March|April|May|June|July|August|September|October|November|December) and (?:January|February|March|April|May|June|July|August|September|October|November|December)\b\s+(?:is|was|has|carries|brings|falls|comes)\b/.exec(s);
-        if (m) bad.push(`${slug}: singular verb on a tie — "${m[0]}"`);
+      for (const [where, s] of strings) {
+        for (const [label, re] of SHAPES) {
+          const m = re.exec(s);
+          if (m) bad.push(`${slug}/${where}: ${label} — "${m[0]}"`);
+        }
       }
     }
     expect(bad.slice(0, 10).join("\n")).toBe("");

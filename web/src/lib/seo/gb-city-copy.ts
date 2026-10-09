@@ -165,8 +165,26 @@ const TEMPLATES: Record<GbCityView, Templates> = {
     "How strong the ultraviolet gets in {name} is settled by sun height and cloud together. {Place} lies {setting}. {Signature}. The hourly curve shows when the burn window opens, which at this latitude in {nation} is a narrower part of the day than most people expect.",
   ],
   climate: [
-    "The weather in {name} by month is the mean of many years rather than a forecast. {Place} lies {setting}. {Signature}. The table below sets out month by month what that means for anyone planning around the weather in {area}, and read that way the averages say more than any single day's reading can.",
-    "{name} lies {setting}. {Second}. The monthly averages therefore read differently here than elsewhere in {nation}; temperature and rainfall by month are in the climate table underneath.",
+    // THE WORD ORDER IS "WEATHER IN <PLACE> IN <MONTH>", and it was measured rather than assumed.
+    // Probed 09.10.2026 over 20 UK cities without a US twin (gl=gb): the prefix "<city> weather
+    // in " returns a list that is ALL MONTHS — september 19/20 and the FIRST completion for 15 of
+    // them, august 20/20, july 20/20, october 19/20, december 18/20. The two candidate orders
+    // share the prefix "<city> weather ", so each was probed in its own narrower space: under
+    // "<city> weather i" the month form is rank 1 for 19 of 20 and owns the whole list, while
+    // under "<city> weather s" the bare form ("leeds weather september") sits BEHIND "weather
+    // saturday" and "weather sunday" at rank 2 or 3. The preposition form owns its prefix; the
+    // bare one competes with the weekdays. In the US corpus the same form survives head crowding
+    // outright — six of the ten slots of the undifferentiated "phoenix weather " list are
+    // "in <month>" — which is why us-city-copy carries the identical construction.
+    //
+    // THE MONTH NAMED HERE IS A LITERAL, NOT A FIELD, and that is deliberate twice over. First,
+    // {hottest}/{coldest} would gate the template, and 340 of the 476 places hold no month at
+    // all — they would never see the measured wording. Second, the demand is not for the record
+    // month: it is for SEPTEMBER, the month after the season, which no station record will ever
+    // name. What answers that query is the monthly table, so the sentence carries the reader's
+    // own word order and points at it. The sentence makes no claim about September's values.
+    "The weather in {name} in September, or in any other single month, is a question about climate rather than about the forecast. {Place} lies {setting}. {Signature}. The table below sets out month by month what that means for anyone planning around the weather in {area}, and read that way the averages say more than any single day's reading can.",
+    "{name} lies {setting}. {Second}. The monthly averages therefore read differently here than elsewhere in {nation}; what the weather in {name} is like in a given month, temperature and rainfall both, is in the climate table underneath.",
     // NO {wettest}/{driest} HERE, and the reason is the page rather than the data.
     //
     // /climate/<place> already states a wettest and a driest month TWICE, both computed from
@@ -187,12 +205,28 @@ const TEMPLATES: Record<GbCityView, Templates> = {
     // The station months keep their place on the six views where nothing else speaks about rain
     // (farming, fire, flood, history, outdoor, river) and in gbCityFaq on the city page. Only
     // `climate` and `besttime` render an ERA5 rain month, and only those two gave it up.
-    "Read year round rather than day to day, the climate of {name} is the sum of position and relief. {Place} lies {setting}. {Signature}. In {nation} the gap between the wettest month and the driest is usually narrower than visitors expect, which is why the monthly averages matter more here than a single reading.",
+    "Read year round rather than day to day, the climate of {name} is the sum of position and relief. {Place} lies {setting}. {Signature}. In {nation} the gap between the wettest month and the driest is usually narrower than visitors expect, which is why the weather in {name} in July and in December is better read off the monthly averages than off any single day.",
   ],
   history: [
-    "The weather history for {name} is what actually happened, not what was expected. {Place} lies {setting}. {Signature}. Comparing one day with the long-run average for the same date is what makes a reading mean anything, and in {area} a single warm week says very little on its own.",
-    "{name} lies {setting}. {Second}. Historical weather data for one date says less about the climate of {nation} than the run of years around it, which is why this archive reaches back decade by decade rather than season by season.",
-    "What the archive gives for {name} is the record this week can be judged against. {Place} lies {setting}. {Signature}. On the long-run figures for this part of {nation} the coldest month is {coldest} and the driest {driest}, which is the frame any single reading sits in.",
+    "The weather history for {name} is what actually happened, not what was expected — what the weather in {name} in August was really like, year by year. {Place} lies {setting}. {Signature}. Comparing one day with the long-run average for the same date is what makes a reading mean anything, and in {area} a single warm week says very little on its own.",
+    "{name} lies {setting}. {Second}. Historical weather data for a single date is a fact about that year rather than about the climate of {nation}: what the weather in {name} in September was like in one year says little about the next, which is why this archive reaches back decade by decade rather than season by season.",
+    // TWO DEFECTS IN ONE SENTENCE, both found by rendering all 476 places and reading the result.
+    // It used to say "the coldest month is {coldest} and the driest {driest}".
+    //
+    //   1. A SINGULAR NOUN ON A TIED PAIR. `coldest` is a tie for 60 of the 95 places that hold
+    //      it, so Ipswich rendered "the coldest month is January and February and the driest
+    //      March and April" — a singular "month is" over two months, twice, in a chain of three
+    //      "and"s. The guard for exactly this defect was already here and GREEN: it looks for a
+    //      singular verb AFTER the pair ("July and August is …"), which is the shape the US run
+    //      shipped, and the verb here comes BEFORE it. Phrased with the month at the end of the
+    //      clause, no word has to agree with it at all.
+    //   2. IT NEEDED BOTH FIELDS. {coldest} and {driest} together are held by 70 of 476 places,
+    //      {coldest} alone by 95, so requiring the pair gated the only month-bearing form of this
+    //      view for 25 places that could have filled it.
+    //
+    // The station rain month keeps its place on farming, fire, flood, outdoor and river, which
+    // are the views where nothing else on the page speaks about rain.
+    "What the archive gives for {name} is the record this week can be judged against. {Place} lies {setting}. {Signature}. The long-run figures for this part of {nation} put the coldest weather in {coldest}, and that is the frame any single reading sits in.",
   ],
   longrange: [
     // SIXTEEN here, not fourteen, and the difference is a rule rather than a preference. A
@@ -207,15 +241,26 @@ const TEMPLATES: Record<GbCityView, Templates> = {
     // daily rows and a four-week outlook, not thirty days of forecast. Four weeks is what the
     // page actually holds.
     "{name} lies {setting}. {Second}. A four-week outlook anywhere in {nation} is read as a departure from the average rather than as a forecast, and the spread between the model runs matters as much as the line drawn through them.",
-    "For the weeks ahead in {name} the signal is in the pattern, not the detail. {Place} lies {setting}. {Signature}. Climatology still sets the frame for this part of {nation}: the warmest month is {hottest} and the coldest {coldest}, and no long-range outlook moves either of them.",
+    // "the warmest month is {hottest} and the coldest {coldest}" was the same defect as the one
+    // in history[2] above, and the same render found it: Chelmsford read "the warmest month is
+    // July and August and the coldest January and February". Recast so the month closes its
+    // clause and no singular noun or verb has to agree with a pair. This view is not part of the
+    // month-keyword brief — it is here because it was the identical sentence.
+    "For the weeks ahead in {name} the signal is in the pattern, not the detail. {Place} lies {setting}. {Signature}. Climatology still sets the frame for this part of {nation}: it puts the warmest weather in {hottest}, and the coldest in {coldest}, and no long-range outlook moves either.",
   ],
   besttime: [
-    "The best time to visit {name} depends on what the visit is for, and {place} lies {setting}. {Signature}. For long daylight and the warmest afternoons that means high summer; for fewer crowds and a fair chance of dry weather the shoulder months either side of it usually serve better across {area}.",
-    "{name} lies {setting}. {Second}. Month by month, the trade-off in {nation} is daylight against rainfall rather than heat against heat: midsummer brings sixteen hours of light this far north, and midwinter barely eight.",
+    "The best time to visit {name} depends on what the visit is for, and {place} lies {setting}. {Signature}. For long daylight and the warmest afternoons that means high summer; for fewer crowds and a fair chance of dry weather the shoulder months either side of it usually serve better across {area}, and the weather in {name} in September is the compromise most plans settle on.",
+    // "midsummer brings sixteen hours of light this far north, and midwinter barely eight" was
+    // here before this run and it is true of SOUTHERN ENGLAND only. Daylight at the solstices
+    // runs 16h22m/8h08m at Penzance, 16h58m/7h25m at Leeds and 17h45m/6h30m at Inverness, so
+    // "barely eight" overstated a Scottish midwinter by up to an hour and a half — on a template
+    // that renders for any of the 476 places whose draw lands here. Recast as a floor and a
+    // ceiling, which hold everywhere in the corpus: sixteen or more, and eight at the very best.
+    "{name} lies {setting}. {Second}. What the weather in {name} is like in any given month turns on daylight against rainfall rather than heat against heat — midsummer brings sixteen hours of light or more anywhere in {nation}, midwinter eight at best — so the best time to visit is a question about both at once.",
     // NO {driest} here either: BestTimeView computes `driestMonth` and `wettestMonth` from the
     // same ERA5 array and renders them in its rain bands, so naming the station month put two
     // answers on one page. See the note on the climate template above.
-    "Read month by month, choosing a time to visit {name} is mostly about how much daylight and how much rain the plan can absorb. {Place} lies {setting}. {Signature}. In {nation} no month is reliably dry and a dry fortnight can fall anywhere in the year, so the question is which weeks carry the longest daylight alongside a fair chance of it.",
+    "Read month by month, choosing a time to visit {name} is mostly about how much daylight and how much rain the plan can absorb. {Place} lies {setting}. {Signature}. In {nation} no month is reliably dry and a dry fortnight can fall anywhere in the year, so the weather in {name} in May and in September often comes out much the same, and the question becomes which of those weeks carries the longer daylight.",
   ],
   heat: [
     "A heatwave in {name} is felt differently from one further south, and {place} lies {setting}. {Signature}. Across {area} it is the humidity and the warm nights that make the spell hard rather than the afternoon figure itself, because very little housing here is built to shed heat.",

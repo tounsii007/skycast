@@ -124,14 +124,47 @@ const TEMPLATES: Record<UsCityView, Templates> = {
     "How strong the ultraviolet gets in {name} is settled by sun height and cloud together. {name} sits {setting}. {Signature}. The hourly curve shows when the burn window opens, which in this part of {state} is earlier in the day than most people expect.",
   ],
   climate: [
-    "The climate averages for {name} are the mean of many years. The site lies {setting}. {Signature}. The heat peaks in {hottest} and the cold in {coldest}, and the table below shows month by month what that means for anyone planning around the weather in {state}.",
-    "{name} lies {setting}. {Second}. The monthly averages therefore look different here from elsewhere in {state}; temperature and rainfall by month are in the climate table underneath.",
-    "The weather in {name} year round is the sum of position and relief. {name} sits {setting}. {Signature}. Read as climate rather than as forecast, the monthly figures are the yardstick the current conditions in this part of {state} are measured against.",
+    // THE WORD ORDER IS "WEATHER IN <PLACE> IN <MONTH>", measured 09.10.2026 over 20 US cities
+    // without a UK twin (gl=us). It is the strongest result in this probe: the undifferentiated
+    // "<city> weather " list — ten slots, normally owned by "forecast", "today", "10 day" and
+    // "radar" — carries "in october" for 18 of 20 and "in september" for 17, ABOVE "by month"
+    // (15) and "radar" (16). Phoenix spends six of its ten slots on "in <month>". The bare order
+    // ("phoenix weather september") exists but only inside its own narrow prefix; it never
+    // reaches the shared list. Under "<city> weather in ": october 20/20 and first for 11,
+    // september 20/20 and first for 6, november 20/20, december 20/20, august 20/20.
+    //
+    // THE MONTH IS A LITERAL AND NOT {hottest}, and this is the correction the measurement
+    // forced. What a reader asks for is OCTOBER and SEPTEMBER — travel planning after the
+    // season — which no station record will ever name; and a month field here would gate the
+    // template for the 44 places that hold none.
+    //
+    // THE STATION MONTH IS GONE FROM THIS VIEW ALTOGETHER. It used to read "The heat peaks in
+    // {hottest} and the cold in {coldest}". ClimateCityView already names its own warmest and
+    // coolest month THREE times — in the summary paragraph and in both the climateA and hottestA
+    // FAQ answers — computed by lib/climate.ts from ERA5 monthlyTempNormal. Measured against
+    // that before removing anything, rebuilding the page's formula over ERA5 1991-2020 for seven
+    // cities: the page names ONE month where the facts table names a pair for five of the seven
+    // (Houston page=August against facts "August and July"; San Francisco page=September against
+    // "September and August"), and at Denver the lead month differs outright — the page says
+    // December, the table says "January and December". The two are not even the same quantity:
+    // the page ranks the monthly MEAN, the table the average daily MAXIMUM. A paragraph that
+    // answers the page's own FAQ question a second time, with an extra month in it, is the defect
+    // gb-city-copy took back for rain in v1.40.25. Same rule, same page, this time temperature.
+    "The climate averages for {name} are the mean of many years. The site lies {setting}. {Signature}. The weather in {name} in October, or in January, is a climate question rather than a forecast one, and the table below shows month by month what that means for anyone planning around the weather in {state}.",
+    "{name} lies {setting}. {Second}. The monthly averages therefore look different here from elsewhere in {state}; what the weather in {name} is like in a given month, temperature and rainfall both, is in the climate table underneath.",
+    "The weather in {name} year round is the sum of position and relief. {name} sits {setting}. {Signature}. Read as climate rather than as forecast, the monthly figures are what the weather in September, in December or in any other single month gets measured against in this part of {state}.",
   ],
   history: [
-    "The weather history for {name} is what actually happened, not what was expected. The site lies {setting}. {Signature}. Comparing a single day with the long-run average for the same date in {state} is what makes a reading meaningful.",
-    "{name} lies {setting}. {Second}. Records for a single date say less about the climate of {state} than the run of years around them, which is why the archive here reaches back decade by decade rather than season by season.",
-    "What the archive gives for {name} is the record against which this week can be judged. {name} sits {setting}. {Signature}. Across {state} the highest readings of the year fall in {hottest} and the lowest in {coldest}.",
+    // HistoryCityView names the DATE of a record ("104 °F on 31 Jul 2022"), never a
+    // climatological month, so this is the one view of the three where the station month has the
+    // page to itself — see the note on climate above for the two where it does not.
+    "The weather history for {name} is what actually happened, not what was expected — what the weather in {name} in September was really like, year by year. The site lies {setting}. {Signature}. Comparing a single day with the long-run average for the same date in {state} is what makes a reading meaningful.",
+    "{name} lies {setting}. {Second}. Records for a single date say less about the climate of {state} than the run of years around them: what the weather in {name} in October was like in one year says little about the next, which is why the archive here reaches back decade by decade rather than season by season.",
+    // The month closes its clause and the comma keeps the two apart, so a tie — 937 of the 1,900
+    // places hold one for `hottest` and 801 for `coldest` — reads as "the hottest weather in July
+    // and August, and the coldest in January and December" rather than running three "and"s
+    // together. That chain is what gb-city-copy's history[2] shipped until this run.
+    "What the archive gives for {name} is the record against which this week can be judged. {name} sits {setting}. {Signature}. For this part of {state} the archive puts the hottest weather in {hottest}, and the coldest in {coldest}.",
   ],
   longrange: [
     "A long-range forecast for {name} is a tendency rather than a day-by-day plan. The site lies {setting}. {Signature}. Beyond about ten days the useful question stops being the daily high and becomes whether the coming weeks run warmer, cooler, wetter or drier than normal for {state}.",
@@ -139,9 +172,15 @@ const TEMPLATES: Record<UsCityView, Templates> = {
     "For the weeks ahead in {name} the signal lies in the pattern, not the detail. {name} sits {setting}. {Signature}. Climatology still sets the frame: in this part of {state} the heat peaks in {hottest} and the cold in {coldest}, and no outlook moves either.",
   ],
   besttime: [
-    "The best time to visit {name} depends on what you are willing to put up with. The site lies {setting}. {Signature}. The heat peaks in {hottest} and the cold in {coldest}, so the shoulder seasons are usually where the comfortable weather in {state} sits.",
-    "{name} lies {setting}. {Second}. Which months suit a visit to this corner of {state} has less to do with the calendar than with the local pattern, and the monthly scores below weigh warmth, rain and humidity together rather than ranking temperature alone.",
-    "Picking the best months for {name} means trading heat against rain. {name} sits {setting}. {Signature}. For most travellers to this part of {state} the answer is a spring or autumn window rather than the peak of summer.",
+    // NO MONTH FIELD HERE EITHER, and for the same reason as on climate: BestTimeView computes
+    // its own warmest and coolest month from the ERA5 array and prints BOTH — in the
+    // warmestCoolest line with a temperature beside each, and again in its faqA2 answer — on top
+    // of the driest and wettest month in its rain bands. This template used to add "The heat
+    // peaks in {hottest} and the cold in {coldest}" from the station normals, which is a second
+    // answer to a question the page has already answered twice.
+    "The best time to visit {name} depends on what you are willing to put up with. The site lies {setting}. {Signature}. The shoulder seasons are usually where the comfortable weather in {state} sits, so the weather in {name} in September or in October is the usual compromise between the heat and the crowds.",
+    "{name} lies {setting}. {Second}. What the weather in {name} is like in a given month has less to do with the calendar than with the local pattern of this corner of {state}, and the monthly scores below weigh warmth, rain and humidity together rather than ranking temperature alone — which is what picking a time to visit actually turns on.",
+    "Picking the best months for {name} means trading heat against rain. {name} sits {setting}. {Signature}. For most travellers to this part of {state} the question is what the weather in April or in October is like rather than what it does at the peak of summer.",
   ],
   heat: [
     // "heat wave" measured 18 of 20 cities and was the FIRST suggestion for 12 of them — the
