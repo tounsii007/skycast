@@ -67,11 +67,19 @@ const PRODUCT: Record<GbCityView, RegExp> = {
   // would label a sixteen-row grid with a smaller number. See the label/promise test below.
   longrange: /\blong-range\b|\bsixteen days\b|\boutlook\b|\bfortnight\b/i,
   besttime: /\bbest time to visit\b|\bmonth by month\b|\bvisit\b/i,
-  heat: /\bheat warning\b|\bheat\b|\bhumidity\b/i,
+  // "heatwave" is the measured British term for this view (16/20 cities, first suggestion for
+  // 9), NOT "heat-health alert" — I assumed the UKHSA term would lead and it measured 0/20. A
+  // bare \bheat\b accepted either and so could not tell them apart.
+  heat: /\bheatwave\b|\bheat warning\b/i,
   fire: /\bwildfire\b|\bfire risk\b/i,
   mountain: /\bmountain forecast\b|\bhill fog\b|\bhigh ground\b|\bwind chill\b/i,
   solar: /\bsolar\b|\bpanels?\b/i,
-  wind: /\bwind\b|\bgusts?\b/i,
+  // wind speed 20/20 and wind forecast 16/20 are the measured terms; "gust" is 0/20 in Britain,
+  // so the guard must not accept it as this view's product word.
+  // speeds? — the plural: \bwind speed\b does NOT match "wind speeds", because the boundary
+  // after "speed" fails against the following "s". Two templates say the plural, and the first
+  // version of this guard reported them as carrying no product word at all.
+  wind: /\bwind speeds?\b|\bwind forecast\b|\bwind directions?\b/i,
   farming: /\bsoil temperature\b|\bsoil\b|\bharvest\b|\bseedbed\b/i,
   soaring: /\bsoaring\b|\bthermals?\b|\bcloudbase\b/i,
   confidence: /\bforecast confidence\b|\bforecast accuracy\b|\bforecast\b/i,
@@ -230,6 +238,20 @@ describe("English extra paragraph for UK places — the text", () => {
       }
     }
     expect(bad.slice(0, 10).join("\n")).toBe("");
+  });
+
+  it("puts no indefinite article in front of a place placeholder", () => {
+    // The same defect the US layer shipped ("how a {state} afternoon feels" → "a Arizona"). It
+    // bites here too: England and Essex take "an", every other nation and most counties take
+    // "a", and no template can know which. The phrasing has to avoid the position.
+    const bad: string[] = [];
+    for (const view of GB_CITY_VIEWS) {
+      GB_CITY_TEMPLATES[view].forEach((t, i) => {
+        const m = /\b(?:a|an) \{(?:area|nation|name)\}/i.exec(t);
+        if (m) bad.push(`${view}[${i}]: "${m[0]}" — the article cannot be right for every value`);
+      });
+    }
+    expect(bad.join("\n")).toBe("");
   });
 
   it("never opens the flood and river pages of one city the same way", () => {

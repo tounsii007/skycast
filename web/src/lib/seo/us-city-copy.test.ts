@@ -52,11 +52,18 @@ const PRODUCT: Record<UsCityView, RegExp> = {
   history: /\bweather history\b|\barchive\b|\brecords?\b/i,
   longrange: /\blong-range\b|\b30-day\b|\boutlook\b/i,
   besttime: /\bbest time to visit\b|\bbest months\b|\bvisit\b/i,
-  heat: /\bheat index\b|\bheat stress\b/i,
+  // heat wave 18/20 (first suggestion for 12) and heat advisory 16/20 are the measured leaders;
+  // heat index (18/20, first for 5) was already carried. "heat warning" is only 5/20 here —
+  // the NWS issues an advisory, and that is what people type.
+  heat: /\bheat wave\b|\bheat index\b|\bheat advisory\b/i,
   fire: /\bfire weather\b|\bred-flag\b|\bfire risk\b/i,
   mountain: /\bfreezing level\b|\bslopes?\b|\bhigher ground\b/i,
   solar: /\bsolar\b|\bpanels?\b/i,
-  wind: /\bwind\b|\bgusts?\b/i,
+  // wind speed 19/20, wind forecast 18/20 (first for 8), wind direction 16/20; "gust" only
+  // 5/20, so it may appear in the prose but may not stand in for the product word.
+  // speeds? — the plural: \bwind speed\b does NOT match "wind speeds", because the boundary
+  // after "speed" fails against the following "s".
+  wind: /\bwind speeds?\b|\bwind forecast\b|\bwind directions?\b/i,
   farming: /\bgrowing season\b|\bfrost dates\b|\bcrops?\b/i,
   soaring: /\bsoaring\b|\bthermals?\b|\blift\b/i,
   confidence: /\bforecast\b/i,
@@ -129,6 +136,25 @@ describe("English extra paragraph for US places — the text", () => {
       }
     }
     expect(bad.slice(0, 20).join("\n")).toBe("");
+  });
+
+  it("puts no indefinite article in front of a place placeholder", () => {
+    // SHIPPED DEFECT, found by reading Phoenix: "it is the heat index rather than the thermometer
+    // that decides how a {state} afternoon actually feels" renders "how a Arizona afternoon".
+    // The article depends on the value, and ten states begin with a vowel — Alabama, Alaska,
+    // Arizona, Arkansas, Idaho, Illinois, Indiana, Iowa, Ohio, Oklahoma, Oregon. Every US city
+    // in one of them carried it.
+    //
+    // There is no safe form here: "a/an {state}" cannot be decided at template level, so the
+    // phrasing has to avoid the position entirely ("how an afternoon in {state} feels").
+    const bad: string[] = [];
+    for (const view of US_CITY_VIEWS) {
+      US_CITY_TEMPLATES[view].forEach((t, i) => {
+        const m = /\b(?:a|an) \{(?:state|name)\}/i.exec(t);
+        if (m) bad.push(`${view}[${i}]: "${m[0]}" — the article cannot be right for every value`);
+      });
+    }
+    expect(bad.join("\n")).toBe("");
   });
 
   it("never opens the flood and river pages of one city the same way", () => {
