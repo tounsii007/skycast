@@ -77,8 +77,8 @@
 //   A. A PLACE CLAUSE THAT OPENS A SENTENCE IS CAPITALISED. `signature` and `second` are
 //      complete main clauses stored lower case, so every template that puts one after a full
 //      stop uses {Signature} / {Second}. The lower-case forms are for mid-sentence positions.
-//   B. NOTHING AFTER A PLACE CLAUSE MAY REFER BACK TO ITS CONTENT. Over 96 cities no template
-//      can know what the clause said.
+//   B. NOTHING AFTER A PLACE CLAUSE MAY REFER BACK TO ITS CONTENT. Over four hundred places no
+//      template can know what the clause said.
 //   C. NO TEMPLATE REPEATS A NUMBER THE PAGE ALREADY PRINTS. The tiles carry the live values.
 //      The month names are the exception, and they are evergreen climate, not a reading.
 //   D. ONLY THE MONTHS MAY GATE A TEMPLATE, AND ONLY ONE TEMPLATE PER VIEW MAY USE THEM.
@@ -128,8 +128,15 @@ export interface GbCityPlace {
   shadowed?: boolean;
 }
 
-/** Placeholders: {name} {area} {nation} {setting} {signature} {Signature} {second} {Second}
- *  {hottest} {coldest} {wettest} {driest}.
+/** Placeholders: {name} {area} {nation} {place} {Place} {setting} {signature} {Signature}
+ *  {second} {Second} {hottest} {coldest} {wettest} {driest}.
+ *
+ *  {place} IS NOT OPTIONAL AND NEVER GATES: it resolves to "the town" or, for the sixty-odd
+ *  entries that hold city status, to "the city". The templates said "the city" outright until
+ *  the table grew past the 96 places that were nearly all cities; after that it rendered "The
+ *  city lies on a reclaimed island in the Thames estuary" over Canvey Island, and the same
+ *  mistake on some three hundred other towns. No guard saw it, because every rule it breaks is
+ *  a rule about the place and not about the sentence. It was found by reading a rendered page.
  *
  *  Only the four MONTHS can be absent, and they appear only in the THIRD form of each triple —
  *  so the first two are always fillable and a city with no station record still varies between
@@ -138,34 +145,34 @@ type Templates = readonly [string, string, string];
 
 const TEMPLATES: Record<GbCityView, Templates> = {
   nowcast: [
-    "What matters about {name} for the rain radar is that it lies {setting}. {Signature}. Whether a band of rain crosses the city or clips the edge of it is decided over minutes rather than hours across {area}, and that short window is what the next two hours of this map are for.",
+    "What matters about {name} for the rain radar is that it lies {setting}. {Signature}. Whether a band of rain crosses {place} or clips the edge of it is decided over minutes rather than hours across {area}, and that short window is what the next two hours of this map are for.",
     "{name} lies {setting}, and weather systems cross {nation} broadly from west to east. {Second}. The radar shows which way a band is travelling, not merely that rain is somewhere in the area.",
-    "Anyone checking whether it is raining in {name} wants the next hour, not the next week. The city sits {setting}. {Signature}. Alongside the direction of travel it is worth watching how far a band has come over open water before reaching {nation}, because that decides how much it still has to drop.",
+    "Anyone checking whether it is raining in {name} wants the next hour, not the next week. {Place} sits {setting}. {Signature}. Alongside the direction of travel it is worth watching how far a band has come over open water before reaching {nation}, because that decides how much it still has to drop.",
   ],
   pollen: [
     "The pollen count in {name} follows the weather, and the weather follows a position {setting}. {Signature}. Across {area} birch and the other tree pollens open the season in spring, grass takes over from late May, and it is grass that affects the great majority of British hay-fever sufferers.",
     "{name} lies {setting}. {Second}. For anyone with hay fever in {nation} the timing is the point: the grass season moves with warmth and rainfall rather than with the calendar, so its start shifts by a fortnight or more from one year to the next.",
-    "When the pollen season starts in {name} depends on how the spring runs. The city sits {setting}. {Signature}. A warm, early spring pulls the birch count forward across {nation}, a cold May holds the grasses back, and the four-day outlook names the strongest allergen for each day.",
+    "When the pollen season starts in {name} depends on how the spring runs. {Place} sits {setting}. {Signature}. A warm, early spring pulls the birch count forward across {nation}, a cold May holds the grasses back, and the four-day outlook names the strongest allergen for each day.",
   ],
   air: [
-    "Air pollution in {name} is less a fixed property of the place than a question of how well the air is being exchanged. The city lies {setting}. {Signature}. Particulates run highest in calm, settled weather, while ground-level ozone peaks on hot, clear afternoons — so {area} has a different pollutant to watch in January than in July.",
+    "Air pollution in {name} is less a fixed property of the place than a question of how well the air is being exchanged. {Place} lies {setting}. {Signature}. Particulates run highest in calm, settled weather, while ground-level ozone peaks on hot, clear afternoons — so {area} has a different pollutant to watch in January than in July.",
     "{name} lies {setting}. {Second}. The air quality index always names the pollutant currently driving it, which is why a reading anywhere in {nation} can climb while the weather looks unchanged.",
-    "For air quality in {name} the wind matters more than the source. The city lies {setting}. {Signature}. The last 24 hours show whether the air across this part of {nation} is clearing or filling up, which a single current value cannot.",
+    "For air quality in {name} the wind matters more than the source. {Place} lies {setting}. {Signature}. The last 24 hours show whether the air across this part of {nation} is clearing or filling up, which a single current value cannot.",
   ],
   uv: [
-    "The UV index in {name} today follows the sun's angle, but cloud has the final say. The city lies {setting}. {Signature}. Across {area} the strongest readings fall between late May and mid-July, around the middle of the day — and at this latitude the index is low enough for most of the winter to be no concern at all.",
+    "The UV index in {name} today follows the sun's angle, but cloud has the final say. {Place} lies {setting}. {Signature}. Across {area} the strongest readings fall between late May and mid-July, around the middle of the day — and at this latitude the index is low enough for most of the winter to be no concern at all.",
     "{name} lies {setting}. {Second}. For sun protection the rule in {nation} is that high ultraviolet needs no heat whatever: a clear, cold April day regularly delivers more of it than a humid, hazy afternoon in August.",
-    "How strong the ultraviolet gets in {name} is settled by sun height and cloud together. The city lies {setting}. {Signature}. The hourly curve shows when the burn window opens, which at this latitude in {nation} is a narrower part of the day than most people expect.",
+    "How strong the ultraviolet gets in {name} is settled by sun height and cloud together. {Place} lies {setting}. {Signature}. The hourly curve shows when the burn window opens, which at this latitude in {nation} is a narrower part of the day than most people expect.",
   ],
   climate: [
-    "The weather in {name} by month is the mean of many years rather than a forecast. The city lies {setting}. {Signature}. The table below sets out month by month what that means for anyone planning around the weather in {area}, and read that way the averages say more than any single day's reading can.",
+    "The weather in {name} by month is the mean of many years rather than a forecast. {Place} lies {setting}. {Signature}. The table below sets out month by month what that means for anyone planning around the weather in {area}, and read that way the averages say more than any single day's reading can.",
     "{name} lies {setting}. {Second}. The monthly averages therefore read differently here than elsewhere in {nation}; temperature and rainfall by month are in the climate table underneath.",
-    "Read year round rather than day to day, the climate of {name} is the sum of position and relief. The city lies {setting}. {Signature}. On the long-run figures the wettest month is {wettest} and the driest {driest}, and in {nation} that gap is usually narrower than visitors expect.",
+    "Read year round rather than day to day, the climate of {name} is the sum of position and relief. {Place} lies {setting}. {Signature}. On the long-run figures the wettest month is {wettest} and the driest {driest}, and in {nation} that gap is usually narrower than visitors expect.",
   ],
   history: [
-    "The weather history for {name} is what actually happened, not what was expected. The city lies {setting}. {Signature}. Comparing one day with the long-run average for the same date is what makes a reading mean anything, and in {area} a single warm week says very little on its own.",
+    "The weather history for {name} is what actually happened, not what was expected. {Place} lies {setting}. {Signature}. Comparing one day with the long-run average for the same date is what makes a reading mean anything, and in {area} a single warm week says very little on its own.",
     "{name} lies {setting}. {Second}. Historical weather data for one date says less about the climate of {nation} than the run of years around it, which is why this archive reaches back decade by decade rather than season by season.",
-    "What the archive gives for {name} is the record this week can be judged against. The city lies {setting}. {Signature}. On the long-run figures for this part of {nation} the coldest month is {coldest} and the driest {driest}, which is the frame any single reading sits in.",
+    "What the archive gives for {name} is the record this week can be judged against. {Place} lies {setting}. {Signature}. On the long-run figures for this part of {nation} the coldest month is {coldest} and the driest {driest}, which is the frame any single reading sits in.",
   ],
   longrange: [
     // SIXTEEN here, not fourteen, and the difference is a rule rather than a preference. A
@@ -175,20 +182,20 @@ const TEMPLATES: Record<GbCityView, Templates> = {
     // is what the British market types (91 of 96 cities) while sixteen is the German word. The
     // Spanish layer shipped "la previsión a 14 días" as a paragraph over a sixteen-row table and
     // had to take it back; the same mistake was in this template's first draft.
-    "A long-range forecast for {name} is a tendency rather than a day-by-day plan, and the grid below runs sixteen days out. The city lies {setting}. {Signature}. Beyond about a week the useful question across {area} stops being the daily maximum and becomes whether the coming fortnight runs milder, colder, wetter or drier than normal.",
+    "A long-range forecast for {name} is a tendency rather than a day-by-day plan, and the grid below runs sixteen days out. {Place} lies {setting}. {Signature}. Beyond about a week the useful question across {area} stops being the daily maximum and becomes whether the coming fortnight runs milder, colder, wetter or drier than normal.",
     // "A 30-day outlook" was the first draft and it OVERSTATED: buildLongRange carries sixteen
     // daily rows and a four-week outlook, not thirty days of forecast. Four weeks is what the
     // page actually holds.
     "{name} lies {setting}. {Second}. A four-week outlook anywhere in {nation} is read as a departure from the average rather than as a forecast, and the spread between the model runs matters as much as the line drawn through them.",
-    "For the weeks ahead in {name} the signal is in the pattern, not the detail. The city lies {setting}. {Signature}. Climatology still sets the frame for this part of {nation}: the warmest month is {hottest} and the coldest {coldest}, and no long-range outlook moves either of them.",
+    "For the weeks ahead in {name} the signal is in the pattern, not the detail. {Place} lies {setting}. {Signature}. Climatology still sets the frame for this part of {nation}: the warmest month is {hottest} and the coldest {coldest}, and no long-range outlook moves either of them.",
   ],
   besttime: [
-    "The best time to visit {name} depends on what the visit is for, and the city lies {setting}. {Signature}. For long daylight and the warmest afternoons that means high summer; for fewer crowds and a fair chance of dry weather the shoulder months either side of it usually serve better across {area}.",
+    "The best time to visit {name} depends on what the visit is for, and {place} lies {setting}. {Signature}. For long daylight and the warmest afternoons that means high summer; for fewer crowds and a fair chance of dry weather the shoulder months either side of it usually serve better across {area}.",
     "{name} lies {setting}. {Second}. Month by month, the trade-off in {nation} is daylight against rainfall rather than heat against heat: midsummer brings sixteen hours of light this far north, and midwinter barely eight.",
-    "Read month by month, choosing a time to visit {name} is mostly about how much daylight and how much rain the plan can absorb. The city lies {setting}. {Signature}. The driest month on the long-run figures is {driest}, though in {nation} no month is reliably dry and a dry fortnight can fall anywhere in the year.",
+    "Read month by month, choosing a time to visit {name} is mostly about how much daylight and how much rain the plan can absorb. {Place} lies {setting}. {Signature}. The driest month on the long-run figures is {driest}, though in {nation} no month is reliably dry and a dry fortnight can fall anywhere in the year.",
   ],
   heat: [
-    "A heatwave in {name} is felt differently from one further south, and the city lies {setting}. {Signature}. Across {area} it is the humidity and the warm nights that make the spell hard rather than the afternoon figure itself, because very little housing here is built to shed heat.",
+    "A heatwave in {name} is felt differently from one further south, and {place} lies {setting}. {Signature}. Across {area} it is the humidity and the warm nights that make the spell hard rather than the afternoon figure itself, because very little housing here is built to shed heat.",
     "{name} lies {setting}. {Second}. What the body responds to in {nation} is the combination of temperature, humidity and wind rather than the air temperature alone, which is why a muggy 27 degrees can feel worse than a dry 30 — and why a heat warning rests on more than the forecast maximum.",
     // "heatwave" is the British word for this view — 16 of 20 cities, FIRST suggestion for 9 —
     // and the templates carried only "heat warning" (8/20). It also happens to be the accurate
@@ -197,46 +204,46 @@ const TEMPLATES: Record<GbCityView, Templates> = {
     // NOT "heat-health alert": that is the UKHSA's own term and I assumed it would lead, but it
     // measured 0 of 20. Watch out for the contamination here too — "heat network" (district
     // heating) scored 16/20 and "heat pump" 10/20 on the same prefix.
-    "What counts as a heatwave in {name} is set against what this place is used to rather than against an absolute. The city lies {setting}. {Signature}. The warmest month on the long-run figures is {hottest}, and the threshold {nation} uses is a local figure for exactly that reason.",
+    "What counts as a heatwave in {name} is set against what this place is used to rather than against an absolute. {Place} lies {setting}. {Signature}. The warmest month on the long-run figures is {hottest}, and the threshold {nation} uses is a local figure for exactly that reason.",
   ],
   fire: [
-    "Wildfire in {name} is a moorland and heath risk rather than a forest one, and the city lies {setting}. {Signature}. Across {area} the dangerous weeks are usually in early spring, when last year's dead grass and heather have dried out and this year's green growth has not yet come through.",
+    "Wildfire in {name} is a moorland and heath risk rather than a forest one, and {place} lies {setting}. {Signature}. Across {area} the dangerous weeks are usually in early spring, when last year's dead grass and heather have dried out and this year's green growth has not yet come through.",
     "{name} lies {setting}. {Second}. Fire risk in {nation} tracks a run of dry, breezy days rather than heat on its own, and it can be high in March with the air still cold.",
-    "What drives the fire risk around {name} is how long it has been since the last real rain. The city lies {setting}. {Signature}. The driest month on the long-run figures is {driest}, but anywhere in {nation} the risk follows the current dry spell rather than the calendar.",
+    "What drives the fire risk around {name} is how long it has been since the last real rain. {Place} lies {setting}. {Signature}. The driest month on the long-run figures is {driest}, but anywhere in {nation} the risk follows the current dry spell rather than the calendar.",
   ],
   mountain: [
-    "The hills around {name} carry their own weather, and the city itself lies {setting}. {Signature}. Across {area} the rule on high ground is that the wind rises and the temperature falls faster with height than the valley forecast suggests, and hill fog can close a top that was clear an hour earlier.",
+    "The hills around {name} carry their own weather, and {place} itself lies {setting}. {Signature}. Across {area} the rule on high ground is that the wind rises and the temperature falls faster with height than the valley forecast suggests, and hill fog can close a top that was clear an hour earlier.",
     "{name} lies {setting}. {Second}. A mountain forecast in {nation} is read for the summit rather than the car park: a few hundred metres of ascent regularly means a different season.",
-    "Going up from {name} means leaving the forecast for the city behind. The city sits {setting}. {Signature}. Wind chill on an exposed top in {nation} can take the felt temperature well below freezing in months when the lowlands never do.",
+    "Going up from {name} means leaving the forecast for {place} behind. {Place} sits {setting}. {Signature}. Wind chill on an exposed top in {nation} can take the felt temperature well below freezing in months when the lowlands never do.",
   ],
   solar: [
-    "What a solar panel yields in {name} is set by the sun's angle and the cloud above it, and the city lies {setting}. {Signature}. Across {area} the useful months run from March to September, and the winter output is a fraction of the summer one simply because the sun never gets far above the horizon.",
+    "What a solar panel yields in {name} is set by the sun's angle and the cloud above it, and {place} lies {setting}. {Signature}. Across {area} the useful months run from March to September, and the winter output is a fraction of the summer one simply because the sun never gets far above the horizon.",
     "{name} lies {setting}. {Second}. Panels in {nation} give their best on a cool, bright day rather than a hot one, because cell efficiency falls as the panel heats up.",
-    "Solar output in {name} follows the season harder than it does further south. The city lies {setting}. {Signature}. The brightest part of the year falls either side of {hottest}, and diffuse light through thin cloud still produces usefully — which matters a great deal in {nation}, given how much thin cloud there is.",
+    "Solar output in {name} follows the season harder than it does further south. {Place} lies {setting}. {Signature}. The brightest part of the year falls either side of {hottest}, and diffuse light through thin cloud still produces usefully — which matters a great deal in {nation}, given how much thin cloud there is.",
   ],
   wind: [
     // WIND SPEED and DIRECTION, not the gust. Measured over 20 UK cities: wind speed 20/20,
     // wind today 18/20, wind forecast 16/20 (first for 4), wind direction 11/20 — and "gust"
     // 0 of 20. The first draft led on the gust, which is the right thing meteorologically and
     // the wrong thing for a reader who is typing "leeds wind speed".
-    "Wind is the quantity {name} is most often judged by, and the city lies {setting}. {Signature}. Across {area} the strongest spells come with Atlantic depressions between October and February, and a wind forecast is read for direction as much as for speed — the same wind speed arrives very differently off the sea and off the land.",
+    "Wind is the quantity {name} is most often judged by, and {place} lies {setting}. {Signature}. Across {area} the strongest spells come with Atlantic depressions between October and February, and a wind forecast is read for direction as much as for speed — the same wind speed arrives very differently off the sea and off the land.",
     "{name} lies {setting}. {Second}. Wind in {nation} is steered by the shape of the ground as much as by the pressure pattern, so two sites a few miles apart can record very different wind speeds in the same system.",
-    "How much wind {name} gets depends on the season and on what stands upwind of it. The city lies {setting}. {Signature}. The highest wind speeds across {nation} come in the months around {coldest}, when the Atlantic storm track runs closest to these islands.",
+    "How much wind {name} gets depends on the season and on what stands upwind of it. {Place} lies {setting}. {Signature}. The highest wind speeds across {nation} come in the months around {coldest}, when the Atlantic storm track runs closest to these islands.",
   ],
   farming: [
-    "Farm weather around {name} is about windows rather than averages, and the city lies {setting}. {Signature}. Across {area} the questions are when the ground is dry enough to travel on, when the soil is warm enough to drill into, and how many consecutive dry hours a spray or a cut will get.",
+    "Farm weather around {name} is about windows rather than averages, and {place} lies {setting}. {Signature}. Across {area} the questions are when the ground is dry enough to travel on, when the soil is warm enough to drill into, and how many consecutive dry hours a spray or a cut will get.",
     "{name} lies {setting}. {Second}. Soil temperature and soil moisture in {nation} lag the air by days to weeks, which is why a warm week in March does not yet mean a seedbed.",
-    "What the land around {name} needs from a forecast is the gap between the showers. The city sits {setting}. {Signature}. The wettest month on the long-run figures is {wettest}, and harvest in {nation} is usually a race against the return of that pattern.",
+    "What the land around {name} needs from a forecast is the gap between the showers. {Place} sits {setting}. {Signature}. The wettest month on the long-run figures is {wettest}, and harvest in {nation} is usually a race against the return of that pattern.",
   ],
   soaring: [
-    "Soaring conditions over {name} depend on how hard the ground heats, and the city lies {setting}. {Signature}. Across {area} the good days are the ones behind a cold front, when the air is cold aloft and the sun can get to work on a dry surface.",
+    "Soaring conditions over {name} depend on how hard the ground heats, and {place} lies {setting}. {Signature}. Across {area} the good days are the ones behind a cold front, when the air is cold aloft and the sun can get to work on a dry surface.",
     "{name} lies {setting}. {Second}. Thermals in {nation} are modest by continental standards and the season is short, so the cloudbase and the wind gradient decide a day more than the temperature does.",
-    "A soaring forecast for {name} is read for the air above the city rather than at it. The city sits {setting}. {Signature}. The best weeks cluster around {hottest}, but anywhere in {nation} a bright, unstable April day can beat a hazy one in high summer.",
+    "A soaring forecast for {name} is read for the air above {place} rather than at it. {Place} sits {setting}. {Signature}. The best weeks cluster around {hottest}, but anywhere in {nation} a bright, unstable April day can beat a hazy one in high summer.",
   ],
   confidence: [
-    "How far ahead a forecast for {name} can be trusted depends on the pattern, and the city lies {setting}. {Signature}. Across {area} a settled block is predictable for a week or more, while a run of Atlantic lows can make the timing of tomorrow's rain genuinely uncertain.",
+    "How far ahead a forecast for {name} can be trusted depends on the pattern, and {place} lies {setting}. {Signature}. Across {area} a settled block is predictable for a week or more, while a run of Atlantic lows can make the timing of tomorrow's rain genuinely uncertain.",
     "{name} lies {setting}. {Second}. Forecast confidence in {nation} is lower than in a continental climate for a structural reason: these islands sit under the storm track, where small differences in a depression's path change the day entirely.",
-    "Forecast accuracy for {name} is not one number but a different number for each quantity. The city lies {setting}. {Signature}. Temperature holds up further ahead than rainfall does, and the position of a shower band in {nation} is the first thing to become unreliable.",
+    "Forecast accuracy for {name} is not one number but a different number for each quantity. {Place} lies {setting}. {Signature}. Temperature holds up further ahead than rainfall does, and the position of a shower band in {nation} is the first thing to become unreliable.",
   ],
   flood: [
     // THE BRITISH FLOOD VOCABULARY, measured 09.10.2026 over 20 UK cities without a US twin:
@@ -256,13 +263,13 @@ const TEMPLATES: Record<GbCityView, Templates> = {
     // tidal reaches. A template that runs over 95 counties may assert a mechanism EXISTS in
     // Britain and that a flood map distinguishes them — it may not assert that this place has
     // all three. "where there is one" is doing real work in that last clause.
-    "Flood risk around {name} has more than one source, and the city lies {setting}. {Signature}. A flood map for {area} is worth reading for that reason: a river responds to days of rain on already wet ground, surface water to a single intense hour, and a tidal reach, where there is one, to a surge arriving at high water.",
+    "Flood risk around {name} has more than one source, and {place} lies {setting}. {Signature}. A flood map for {area} is worth reading for that reason: a river responds to days of rain on already wet ground, surface water to a single intense hour, and a tidal reach, where there is one, to a surge arriving at high water.",
     // The alert/warning distinction is the Environment Agency's own and it is what the two
     // measured terms actually MEAN, so naming both earns them honestly rather than by repetition:
     // a flood alert is "flooding is possible, be prepared", a flood warning is "flooding is
     // expected, act now".
     "{name} lies {setting}. {Second}. In {nation} a flood alert means flooding is possible and a flood warning means it is expected, and both are issued against a river level rather than a rainfall total — because what matters is how saturated the catchment already was when the rain arrived.",
-    "What floods around {name} is decided by the catchment upstream as much as by the rain overhead. The city sits {setting}. {Signature}. The wettest month on the long-run figures is {wettest}, and the flood defences along a river in {nation} are built to a return period rather than to the worst thing that can happen.",
+    "What floods around {name} is decided by the catchment upstream as much as by the rain overhead. {Place} sits {setting}. {Signature}. The wettest month on the long-run figures is {wettest}, and the flood defences along a river in {nation} are built to a return period rather than to the worst thing that can happen.",
   ],
   // RiverFlood.tsx renders TWO routes — /flood-risk and /river-weather — and takes a `variant`
   // prop for it. Until now gbCityCopy was called with a hard-wired "flood", so a reader who
@@ -276,7 +283,7 @@ const TEMPLATES: Record<GbCityView, Templates> = {
   // opened. Eleven of the twelve layers still pass "flood" here; five (ch, capital, au, maghreb,
   // it) already pass the variant through.
   river: [
-    "What a river level near {name} is doing is a question about the catchment rather than about the sky overhead. The city lies {setting}. {Signature}. Across {area} the level answers to rain that fell upstream, which is why it can still be climbing on a day that is dry here.",
+    "What a river level near {name} is doing is a question about the catchment rather than about the sky overhead. {Place} lies {setting}. {Signature}. Across {area} the level answers to rain that fell upstream, which is why it can still be climbing on a day that is dry here.",
     "{name} lies {setting}. {Second}. A river level in {nation} is read as a trend and not as a reading: the direction over the past few days says more than the number on any one of them.",
     // NO month placeholder here, deliberately, and it is the pair with `flood` that decides it.
     // flood[2] needs {wettest}; if this one needed it too, then for a city without a rain record
@@ -284,14 +291,14 @@ const TEMPLATES: Record<GbCityView, Templates> = {
     // alike again — which is the very thing passing the variant through was meant to end. Read
     // for Sheffield and Leeds, who have no {wettest}: with three fillable forms here the pair
     // diverges from the first sentence.
-    "Water passing {name} is fed from upstream and arrives with a lag. The city sits {setting}. {Signature}. Across {nation} the size of the catchment sets that lag — hours on a short, steep river and days on a long, flat one — so a crest can pass through after the sky has cleared.",
+    "Water passing {name} is fed from upstream and arrives with a lag. {Place} sits {setting}. {Signature}. Across {nation} the size of the catchment sets that lag — hours on a short, steep river and days on a long, flat one — so a crest can pass through after the sky has cleared.",
   ],
   outdoor: [
-    "Being outdoors in {name} is mostly a question of rain and wind rather than temperature, and the city lies {setting}. {Signature}. Across {area} the planning problem is that a day is rarely wet all through: the useful thing to know is which hours are dry.",
+    "Being outdoors in {name} is mostly a question of rain and wind rather than temperature, and {place} lies {setting}. {Signature}. Across {area} the planning problem is that a day is rarely wet all through: the useful thing to know is which hours are dry.",
     "{name} lies {setting}. {Second}. Conditions underfoot in {nation} lag the weather by a day or two, so a path can still be heavy after the rain has gone and the sun has come out.",
     // "there is barely eight hours of it" was in the first draft and shipped past every guard —
     // found by reading the rendered Sheffield page. Recast so no verb has to agree with a count.
-    "What a day outdoors in {name} turns on is the gap between the showers and how exposed the route is. The city sits {setting}. {Signature}. Daylight is the other half of it: around {coldest} it runs to barely eight hours at this latitude in {nation}, and at midsummer to twice that.",
+    "What a day outdoors in {name} turns on is the gap between the showers and how exposed the route is. {Place} sits {setting}. {Signature}. Daylight is the other half of it: around {coldest} it runs to barely eight hours at this latitude in {nation}, and at midsummer to twice that.",
   ],
 };
 
@@ -322,7 +329,7 @@ function fnv(...parts: string[]): number {
  *
  * This module uses FNV-1a rather than that function, and 16777619 ≡ 2 (mod 3), so the specific
  * collapse does not apply here — but FNV's low bits are weak on short, similar seeds, which is
- * exactly what 96 city slugs are. So the lowbias32 finalizer pulls the high bits down before the
+ * exactly what several hundred British place slugs are. So the lowbias32 finalizer pulls the high bits down before the
  * modulus. `Math.imul` rather than `*`, because an ordinary multiply goes through a double's 53
  * bits and loses precisely the low bits doing the work; and the final `>>> 0` is mandatory,
  * since XOR yields a SIGNED result in JavaScript and a negative modulus indexes nothing.
@@ -353,6 +360,10 @@ function fill(tpl: string, name: string, f: GbCityFacts): string | undefined {
     // a SINGLE template across all eighteen views. Measured: Aberdeen had six distinct openings
     // for eighteen views, thirteen of them identical. The shipped US layer manages twelve or so.
     "{area}": f.region ?? f.nation,
+    // Always present, so this slot can never gate a template. "town" is the default because
+    // the table is now mostly towns; see the note on {place} above.
+    "{place}": f.city ? "the city" : "the town",
+    "{Place}": f.city ? "The city" : "The town",
     "{nation}": f.nation,
     "{setting}": f.setting,
     "{signature}": f.signature,
@@ -384,7 +395,7 @@ function fill(tpl: string, name: string, f: GbCityFacts): string | undefined {
  * of Lake Erie. The city stands directly downwind …" — thirteen place clauses there began with
  * "the city" and so did the templates. That run fixed it by rewriting the thirteen clauses.
  *
- * It is fixed STRUCTURALLY here instead, because over 95 British cities the clash is not a
+ * It is fixed STRUCTURALLY here instead, because over four hundred British places the clash is not a
  * property of any one clause. British geographic prose genuinely opens with "the moors", "the
  * valley", "the estuary", "the plateau", "the vale" — some sixty of the clauses in
  * gb-city-facts do, and that is the right way to write them. Rewriting them all to dodge a
@@ -397,10 +408,10 @@ function fill(tpl: string, name: string, f: GbCityFacts): string | undefined {
  * rule D relies on.
  */
 function repeatsOpener(s: string): boolean {
-  // "The city" is called out separately because it is the one phrase both the templates and a
+  // "The city"/"The town" is called out separately: it is the one phrase both the templates and a
   // place clause may reach for, and twice in one paragraph reads like a generator even when the
   // two sentences are not adjacent.
-  if ((s.match(/\bThe city\b/g) ?? []).length > 1) return true;
+  if ((s.match(/\bThe (?:city|town)\b/g) ?? []).length > 1) return true;
   const openers = (s.match(/(?:^|[.!?]\s+)([A-Z][a-z]+ [a-z]+)/g) ?? []).map((o) =>
     o.replace(/^[.!?]\s+/, "").toLowerCase(),
   );
@@ -573,5 +584,5 @@ export function gbCityFaq(
 export const GB_CITY_VIEWS = Object.keys(TEMPLATES) as GbCityView[];
 
 /** Raw templates, for the guard only: it checks placeholders and product words without having
- *  to infer them from 96 rendered paragraphs. */
+ *  to infer them from several thousand rendered paragraphs. */
 export const GB_CITY_TEMPLATES: Readonly<Record<GbCityView, Templates>> = TEMPLATES;

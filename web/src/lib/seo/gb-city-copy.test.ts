@@ -1,7 +1,7 @@
 // GUARD for the English extra paragraph on UK city views (gb-city-copy + gb-city-facts).
 //
 // Modelled on us-city-copy.test.ts, and for the same reason: this paragraph goes onto 18 views
-// times 95 places, so a defect is never one page. Four groups of checks:
+// times 477 places, so a defect is never one page. Five groups of checks:
 //
 //   THE GATE      — nothing may render in another language, for a place outside the UK, for a
 //                   shadowed twin, or without a facts entry. And nothing for LONDON, which
@@ -17,6 +17,11 @@
 //                   every OPTIONAL field, because nine cities have no `region` and many have no
 //                   month. Without that rung the rotation can run out and a city gets nothing.
 //                   This is the UK-specific invariant and it is why coverage is total.
+//   THE PLACE     — a town is called a town and a city a city. The templates said "the city"
+//                   outright, which was true of the 96 places the layer started with and false of
+//                   most of the 380 added after them; see the {place} note in gb-city-copy. This
+//                   is the group that exists because reading a rendered page found what forty
+//                   structural guards could not.
 //   THE HOUSE     — the English house style. english-house-style.guard.test.ts sweeps `en:`
 //                   blocks and bare `const EN` tables; these two files are neither, so the same
 //                   rules are applied here instead of being quietly exempt.
@@ -169,10 +174,16 @@ describe("English extra paragraph for UK places — the floor that guarantees co
     // Dutch layer was caught this way — a percentage is an alarm, not a diagnosis, and only
     // decomposing the worst pair showed the lever was the draw and not the text.
     //
-    // Measured here, this layer peaks at 14 of 18 and most cities sit at 10; the shipped US
-    // layer peaks at 17 and most sit at 12. The bar below is set at the measured peak, so a
-    // regression that re-gates a template shows up as a failure rather than as prose nobody
-    // reads.
+    // RE-MEASURED 09.10.2026 over all 477 places: the peak is 11 of 19 and the mode is 6; the
+    // shipped US layer peaks at 17. It IMPROVED while the table grew five-fold, and the reason is
+    // worth keeping: the middle template of every view is the same sentence pair, so a place's
+    // worst share is simply how many views its draw sends to that one form. Filling months for
+    // 136 more places gave those a third form to land on.
+    //
+    // The bar is ONE above the measured peak, not at it. A new entry is a new hash draw and can
+    // land a 12 by itself, which would turn the suite red for nothing; a RE-GATED template costs
+    // a whole form, i.e. +6 or more, and still fails. The floor on distinct openings is likewise
+    // one below the measured minimum of 9.
     const bad: string[] = [];
     for (const slug of SLUGS) {
       const heads = GB_CITY_VIEWS.map((v) => {
@@ -182,8 +193,8 @@ describe("English extra paragraph for UK places — the floor that guarantees co
       const counts = new Map<string, number>();
       for (const h of heads) counts.set(h, (counts.get(h) ?? 0) + 1);
       const worst = Math.max(...counts.values());
-      if (worst > 14) bad.push(`${slug}: one opening serves ${worst} of ${heads.length} views`);
-      if (counts.size < 5) bad.push(`${slug}: only ${counts.size} distinct openings`);
+      if (worst > 12) bad.push(`${slug}: one opening serves ${worst} of ${heads.length} views`);
+      if (counts.size < 8) bad.push(`${slug}: only ${counts.size} distinct openings`);
     }
     expect(bad.slice(0, 10).join("\n")).toBe("");
   });
@@ -381,7 +392,10 @@ describe("English extra paragraph for UK places — the text", () => {
     for (const slug of SLUGS) {
       for (const view of GB_CITY_VIEWS) {
         const s = gbCityCopy(view, "en", place(slug))!;
-        if ((s.match(/\bThe city\b/g) ?? []).length > 1) bad.push(`${slug}/${view}: "The city" twice`);
+        // BOTH nouns: {Place} resolves to "The town" for most of the table and "The city" for
+        // the entries that hold city status, so the clash this rule exists for can be either.
+        const noun = (s.match(/\bThe (?:city|town)\b/g) ?? []);
+        if (noun.length > 1) bad.push(`${slug}/${view}: "${noun[0]}" twice`);
         const openers = (s.match(/(?:^|[.!?]\s+)([A-Z][a-z]+ [a-z]+)/g) ?? [])
           .map((o) => o.replace(/^[.!?]\s+/, "").toLowerCase());
         for (let i = 1; i < openers.length; i++) {
@@ -411,6 +425,48 @@ describe("English extra paragraph for UK places — the text", () => {
       for (const s of strings) {
         const m = /\b(?:January|February|March|April|May|June|July|August|September|October|November|December) and (?:January|February|March|April|May|June|July|August|September|October|November|December)\b\s+(?:is|was|has|carries|brings|falls|comes)\b/.exec(s);
         if (m) bad.push(`${slug}: singular verb on a tie — "${m[0]}"`);
+      }
+    }
+    expect(bad.slice(0, 10).join("\n")).toBe("");
+  });
+
+  it("calls a town a town and a city a city", () => {
+    // THE DEFECT THAT PASSED ALL FORTY OF THESE GUARDS, found by reading a rendered page. The
+    // templates said "the city" outright. That was true of the 96 places the layer started with
+    // and false of most of the three hundred-odd added after them: Canvey Island, population
+    // 38,000, was told "The city lies on a reclaimed island in the Thames estuary". Every rule it
+    // broke is a rule about the PLACE, which is why no structural check could see it.
+    //
+    // The slot is {place}/{Place} and the flag is `city`. Four things are asserted: the templates
+    // carry no bare noun any more, the flag decides which word renders, a place clause never
+    // OPENS with that noun (the opener check above would then drop the whole template), and an
+    // entry with city status never calls itself a town in its own prose.
+    for (const view of GB_CITY_VIEWS) {
+      GB_CITY_TEMPLATES[view].forEach((t, i) => {
+        expect(t, `${view}[${i}] names the place with a bare noun; use {place}/{Place}`)
+          .not.toMatch(/\bthe (?:city|town)\b/i);
+      });
+    }
+    const rendered = (slug: string) =>
+      GB_CITY_VIEWS.map((v) => gbCityCopy(v, "en", place(slug))!).join(" ");
+    expect(GB_CITY_VIEWS.some((v) => GB_CITY_TEMPLATES[v].some((t) => t.includes("{Place}")))).toBe(true);
+    expect(rendered("canvey-island")).toMatch(/\b[Tt]he town /);
+    expect(rendered("canvey-island")).not.toMatch(/\b[Tt]he city /);
+    expect(rendered("york")).toMatch(/\b[Tt]he city /);
+    // The flag is a closed list, not a size threshold: city status is granted, so understating is
+    // safe and overstating is not.
+    const cities = SLUGS.filter((s) => GB_CITY_FACTS[s].city);
+    expect(cities.length).toBeGreaterThan(50);
+    expect(cities.length).toBeLessThan(SLUGS.length / 2);
+    const bad: string[] = [];
+    for (const [slug, f] of Object.entries(GB_CITY_FACTS)) {
+      for (const k of ["setting", "signature", "second"] as const) {
+        if (/^the (?:city|town)\b/.test(f[k])) bad.push(`${slug}.${k} opens with the noun {place} supplies`);
+      }
+      // A clause may name a NEIGHBOUR ("snow lies here when Glasgow has rain"), but an entry that
+      // holds city status must not call ITSELF a town anywhere in its own prose.
+      if (f.city && /\bthe town\b/.test(`${f.setting} ${f.signature} ${f.second}`)) {
+        bad.push(`${slug}: has city status but its own clause says "the town"`);
       }
     }
     expect(bad.slice(0, 10).join("\n")).toBe("");
