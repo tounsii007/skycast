@@ -188,9 +188,16 @@ const TEMPLATES: Record<GbCityView, Templates> = {
     "Read month by month, choosing a time to visit {name} is mostly about how much daylight and how much rain the plan can absorb. The city lies {setting}. {Signature}. The driest month on the long-run figures is {driest}, though in {nation} no month is reliably dry and a dry fortnight can fall anywhere in the year.",
   ],
   heat: [
-    "Heat in {name} is felt differently from heat further south, and the city lies {setting}. {Signature}. Across {area} it is the humidity and the warm nights that make a hot spell hard rather than the afternoon figure itself, because very little housing here is built to shed heat.",
-    "{name} lies {setting}. {Second}. What the body responds to in {nation} is the combination of temperature, humidity and wind rather than the air temperature alone, which is why a muggy 27 degrees can feel worse than a dry 30.",
-    "A heat warning for {name} is set against what this place is used to, not against an absolute. The city lies {setting}. {Signature}. The warmest month on the long-run figures is {hottest}, and a spell well above its average is what the alerting thresholds in {nation} are built around.",
+    "A heatwave in {name} is felt differently from one further south, and the city lies {setting}. {Signature}. Across {area} it is the humidity and the warm nights that make the spell hard rather than the afternoon figure itself, because very little housing here is built to shed heat.",
+    "{name} lies {setting}. {Second}. What the body responds to in {nation} is the combination of temperature, humidity and wind rather than the air temperature alone, which is why a muggy 27 degrees can feel worse than a dry 30 — and why a heat warning rests on more than the forecast maximum.",
+    // "heatwave" is the British word for this view — 16 of 20 cities, FIRST suggestion for 9 —
+    // and the templates carried only "heat warning" (8/20). It also happens to be the accurate
+    // framing: the Met Office heatwave threshold is a county-by-county figure, not a national
+    // one, so "set against what this place is used to" is literally how it is defined.
+    // NOT "heat-health alert": that is the UKHSA's own term and I assumed it would lead, but it
+    // measured 0 of 20. Watch out for the contamination here too — "heat network" (district
+    // heating) scored 16/20 and "heat pump" 10/20 on the same prefix.
+    "What counts as a heatwave in {name} is set against what this place is used to rather than against an absolute. The city lies {setting}. {Signature}. The warmest month on the long-run figures is {hottest}, and the threshold {nation} uses is a local figure for exactly that reason.",
   ],
   fire: [
     "Wildfire in {name} is a moorland and heath risk rather than a forest one, and the city lies {setting}. {Signature}. Across {area} the dangerous weeks are usually in early spring, when last year's dead grass and heather have dried out and this year's green growth has not yet come through.",
@@ -208,9 +215,13 @@ const TEMPLATES: Record<GbCityView, Templates> = {
     "Solar output in {name} follows the season harder than it does further south. The city lies {setting}. {Signature}. The brightest part of the year falls either side of {hottest}, and diffuse light through thin cloud still produces usefully — which matters a great deal in {nation}, given how much thin cloud there is.",
   ],
   wind: [
-    "Wind is the quantity {name} is most often judged by, and the city lies {setting}. {Signature}. Across {area} the strongest spells come with Atlantic depressions between October and February, and the gust is what does the damage rather than the mean speed.",
-    "{name} lies {setting}. {Second}. Wind in {nation} is steered by the shape of the ground as much as by the pressure pattern, so two sites a few miles apart can read very differently in the same system.",
-    "How much wind {name} gets depends on the season and on what stands upwind of it. The city lies {setting}. {Signature}. The windiest months across {nation} are the ones around {coldest}, when the Atlantic storm track runs closest to these islands.",
+    // WIND SPEED and DIRECTION, not the gust. Measured over 20 UK cities: wind speed 20/20,
+    // wind today 18/20, wind forecast 16/20 (first for 4), wind direction 11/20 — and "gust"
+    // 0 of 20. The first draft led on the gust, which is the right thing meteorologically and
+    // the wrong thing for a reader who is typing "leeds wind speed".
+    "Wind is the quantity {name} is most often judged by, and the city lies {setting}. {Signature}. Across {area} the strongest spells come with Atlantic depressions between October and February, and a wind forecast is read for direction as much as for speed — the same wind speed arrives very differently off the sea and off the land.",
+    "{name} lies {setting}. {Second}. Wind in {nation} is steered by the shape of the ground as much as by the pressure pattern, so two sites a few miles apart can record very different wind speeds in the same system.",
+    "How much wind {name} gets depends on the season and on what stands upwind of it. The city lies {setting}. {Signature}. The highest wind speeds across {nation} come in the months around {coldest}, when the Atlantic storm track runs closest to these islands.",
   ],
   farming: [
     "Farm weather around {name} is about windows rather than averages, and the city lies {setting}. {Signature}. Across {area} the questions are when the ground is dry enough to travel on, when the soil is warm enough to drill into, and how many consecutive dry hours a spray or a cut will get.",

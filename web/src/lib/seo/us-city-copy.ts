@@ -144,9 +144,16 @@ const TEMPLATES: Record<UsCityView, Templates> = {
     "Picking the best months for {name} means trading heat against rain. The city lies {setting}. {Signature}. For most travellers to this part of {state} the answer is a spring or autumn window rather than the peak of summer.",
   ],
   heat: [
-    "Heat stress in {name} is a question of humidity as much as temperature. The city lies {setting}. {Signature}. The heat peaks in {hottest}, and it is the heat index rather than the thermometer that decides how a {state} afternoon actually feels.",
+    // "heat wave" measured 18 of 20 cities and was the FIRST suggestion for 12 of them — the
+    // strongest term in this view, and it was in none of these templates. "heat index" (18/20,
+    // first for 5) was already here and stays.
+    "A heat wave in {name} is a question of humidity as much as temperature. The city lies {setting}. {Signature}. The heat peaks in {hottest}, and it is the heat index rather than the thermometer that decides how an afternoon in {state} actually feels.",
     "{name} lies {setting}. {Second}. The body cools by evaporation, so a given temperature is harder work in damp air than in dry air, and that is the whole point of the heat index: two cities in {state} with identical highs can be far apart in how they actually feel.",
-    "What makes a hot day dangerous in {name} is how little the night gives back. The city lies {setting}. {Signature}. Overnight lows matter more than the peak of the heat index: across {state} it is a run of warm nights, not one hot afternoon, that turns a hot spell into a health problem.",
+    // "heat advisory" is the National Weather Service's own term and it measured 16 of 20 cities,
+    // against 5 of 20 for "heat warning" — and the advisory IS issued on the heat index rather
+    // than the air temperature, so naming it states a fact rather than placing a keyword.
+    // ("heat wave" leads at 18/20 and first for 12; it is carried by the first template.)
+    "What makes a hot day dangerous in {name} is how little the night gives back, and a heat advisory in {state} is issued on the heat index rather than the air temperature for the same reason. The city lies {setting}. {Signature}. Overnight lows matter more than the peak of the heat index: across {state} it is a run of warm nights, not one hot afternoon, that turns a hot spell into a health problem.",
   ],
   fire: [
     "Fire weather in {name} is a drying problem before it is a wind problem. The city lies {setting}. {Signature}. Fuels dry out through the hottest, clearest weeks, and in {state} it is the first strong wind after that drying which does the damage.",
@@ -164,8 +171,13 @@ const TEMPLATES: Record<UsCityView, Templates> = {
     "What a solar array at {name} earns is set by the sun's angle and the sky above it. The city lies {setting}. {Signature}. In this part of {state} the cold bottoms out in {coldest}, which is also the shortest-day end of the year and where panel output is lowest.",
   ],
   wind: [
-    "Wind at {name} is mostly a matter of what the terrain does to it. The city lies {setting}. {Signature}. Gusts, not the mean speed, are what a {state} forecast has to be read for, because gusts are what move things.",
-    "{name} lies {setting}. {Second}. For wind energy anywhere in {state} the useful figure is the distribution across the year rather than any single reading, since output rises with the cube of the speed.",
+    // SPEED and DIRECTION, not the gust. Measured over 20 US cities: wind speed 19/20, wind
+    // forecast 18/20 (first for 8), wind direction 16/20, wind map 12/20 — and "gust" only
+    // 5/20. The first draft led on gusts, which is the right emphasis meteorologically and the
+    // wrong one for a reader typing "denver wind speed". The gust still earns its sentence; it
+    // just no longer displaces the two terms people actually search.
+    "Wind at {name} is mostly a matter of what the terrain does to it. The city lies {setting}. {Signature}. A wind forecast for {state} is read for speed and direction together, because the same pressure pattern becomes very different wind speeds a few miles apart — and the gusts inside it are what move things.",
+    "{name} lies {setting}. {Second}. For wind energy anywhere in {state} the useful figure is the distribution of wind speeds across the year rather than any single reading, since output rises with the cube of the wind speed.",
     "Whether {name} is a windy place depends on the season as much as the site. The city lies {setting}. {Signature}. Across {state} the strongest sustained wind speeds come in spring, when the temperature contrast over the continent is at its sharpest.",
   ],
   farming: [
