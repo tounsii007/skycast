@@ -671,6 +671,11 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         ?? deCityCopy(variant, lang, city)
         ?? auCityCopy(variant, lang, city)
         ?? capitalCityCopy(variant, lang, city)
+        // E dal 09.10.2026 l'italiano. «domani» e la SECONDA riga dei suggerimenti di
+        // «meteo <citta> » su 8 citta su 8 (rango mediano 2) - piu forte che in qualunque
+        // altro mercato misurato quel giorno, e molto piu forte che nel corpus delle
+        // capitali inglesi, dove la stessa parola usciva nuda su 1 caso su 34.
+        ?? itCityCopy(variant, lang, city)
         ?? cityVerticalContext(variant, lang, city))
       : null;
   if (variant) {

@@ -456,6 +456,18 @@ describe("it-city-copy: le trappole di lingua", () => {
       if (!/\b(dove|in cui|nel quale|perché|quello in cui)\s\{meccanica\}/.test(t)) {
         male.push(`${v}: {meccanica} senza subordinante — ${t.slice(0, 90)}`);
       }
+      // E CHIUDE LA FRASE, perche la fuga porta una PROPOSIZIONE e non un gruppo nominale:
+      // tutto cio che si scrive dopo di essa resta senza soggetto. Il controllo di sopra vede
+      // la subordinante DAVANTI e non vede che la frase continua DIETRO, e il 09.10.2026 due
+      // gabariti nuovi - tomorrow e weekend - sono passati verdi dicendo «... in cui gli
+      // estremi restano piu contenuti ... sposta l'ora in cui la giornata cambia », che in
+      // italiano non vuol dire niente. Misurato sull'intera tabella: su 86 gabariti con
+      // {meccanica} ottantaquattro chiudono li, e i due che proseguono lo fanno DOPO IL PUNTO,
+      // cioe in una frase nuova. L'invariante e quindi il punto, non la fine della stringa.
+      const dietro = t.slice(t.indexOf("{meccanica}") + "{meccanica}".length);
+      if (dietro.trim() !== "" && !/^[\s]*[.!?]/.test(dietro)) {
+        male.push(`${v}: la frase continua dopo {meccanica} - "${dietro.slice(0, 60)}"`);
+      }
     }
     expect(male).toEqual([]);
   });

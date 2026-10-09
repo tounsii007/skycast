@@ -189,7 +189,30 @@ export type ItCityView =
    *  con un ramo scoperto. L'asimmetria di spagnolo e greco è annotata, non corretta: questo
    *  incarico è l'italiano. */
   | "climaterisk"
-  | "outdoor";
+  | "outdoor"
+  /** `/weather/<luogo>/tomorrow` e `/weather/<luogo>/weekend`, le due finestre della pagina
+   *  principale. Aggiunte il 09.10.2026, e la misura dice che la prima NON e una vista di
+   *  rincalzo come le altre due aggiunte prima di lei.
+   *
+   *  «domani» esce come SECONDA riga dei suggerimenti di «meteo <citta> » su 8 citta su 8
+   *  (Roma, Milano, Napoli, Torino, Firenze, Bologna, Palermo, Venezia; rango mediano 2). Per
+   *  confronto, nel corpus delle capitali inglesi `tomorrow` usciva nudo su 1 caso su 34: la
+   *  conclusione di quel giro non si trasporta, e questo e il motivo per cui ogni mercato va
+   *  misurato da solo. «weekend» invece non esce mai da solo (0 su 8) — la pagina merita il
+   *  paragrafo ma non e una leva di posizionamento.
+   *
+   *  Le parole che le due pagine devono dire sono quelle che la stessa sonda ha riportato come
+   *  continuazioni. Per «meteo <citta> domani »: `mattina` 6 volte su 8, `ora per ora` 3,
+   *  `sera` 2, `allerta` 2 — la domanda e l'ORA, non il giorno. Per «meteo <citta> weekend »
+   *  nessuna continuazione domina, e quelle che ci sono distinguono QUALE fine settimana
+   *  (`prossimo`, `questo`) o nominano i due giorni. Per questo i gabariti del weekend dicono
+   *  «sabato» e «domenica» invece di sommarli.
+   *
+   *  Fino a questa riga le due pagine prendevano il paragrafo del latitudine di
+   *  city-vertical-context, che non nomina ne domani ne il fine settimana ed e costruito sulla
+   *  SOLA latitudine: due localita dello stesso parallelo ricevevano la stessa frase. */
+  | "tomorrow"
+  | "weekend";
 
 /** I gabariti di una vista. `vento` serve solo dove la scheda porta un vento con nome
  *  proprio; una località senza non vede mai quelle righe. */
@@ -498,6 +521,39 @@ const GABARITI: Record<ItCityView, Gabariti> = {
     ],
     vento: [
       "{laCitta} {posizione}, {quadro}, e chi esce fa meglio a guardare l'ora in cui si alza il vento regionale — {vento} — che la massima del giorno. Il resto lo fa un {clima}, dove {meccanica}.",
+    ],
+  },
+
+  // ── /weather/<luogo>/tomorrow ─────────────────────────────────────────────────
+  // «domani» e la seconda riga dei suggerimenti su 8 citta su 8. Le continuazioni misurate
+  // dicono che la domanda e l'ORA e non il giorno: mattina 6/8, ora per ora 3, sera 2. I tre
+  // gabariti parlano quindi dello scarto fra le ore della stessa giornata, non di che tempo
+  // fara — quello lo dice la pagina, e un paragrafo perenne non puo saperlo.
+  tomorrow: {
+    base: [
+      "{laCitta} {posizione}, {quadro}: è per questo che fra la mattina e la sera di una stessa giornata lo scarto conta più del numero del giorno. Il regime di fondo è un {clima}, dove {meccanica}.",
+      "Il meteo {diCitta} di domani si legge ora per ora più che a colpo d'occhio. {laCitta} {posizione}, {quadro}, e quello che sposta l'ora in cui la giornata cambia, e non soltanto la sua media, è un {clima} in cui {meccanica}.",
+      "{laCitta} {posizione}, {quadro}. Una previsione {regioneDi} dà un numero per il giorno; la mattina, il pomeriggio e la sera ne vogliono tre, perché qui vale un {clima} nel quale {meccanica}.",
+    ],
+    vento: [
+      "{laCitta} {posizione}, {quadro}, e il vento regionale — {vento} — decide a che ora la giornata di domani cambia faccia. Resta un {clima}, dove {meccanica}.",
+    ],
+  },
+
+  // ── /weather/<luogo>/weekend ──────────────────────────────────────────────────
+  // «weekend» non esce mai come continuazione nuda (0 su 8): la pagina merita il paragrafo, non
+  // e una leva. Le continuazioni che esistono distinguono QUALE fine settimana (`prossimo`,
+  // `questo`) oppure nominano i giorni, e per questo i gabariti dicono sabato e domenica invece
+  // di sommarli in uno. Nessuno dei tre dice quale dei due giorni sia il migliore: sopra
+  // millecinquecento localita non si puo sapere.
+  weekend: {
+    base: [
+      "{laCitta} {posizione}, {quadro}: sabato e domenica non sono lo stesso giorno due volte, e una media del fine settimana nasconde proprio quello su cui si fa un programma. Il regime è un {clima}, dove {meccanica}.",
+      "Un fine settimana {aCitta} si legge un giorno per volta. {laCitta} {posizione}, {quadro}, e quello che può mettere sabato e domenica sotto due arie diverse è un {clima} in cui {meccanica}.",
+      "{laCitta} {posizione}, {quadro}. Il valore di un programma del sabato o della domenica sta nella differenza fra i due giorni, più che nella previsione {regioneDi}: qui vale un {clima} nel quale {meccanica}.",
+    ],
+    vento: [
+      "{laCitta} {posizione}, {quadro}, e fra sabato e domenica è il vento regionale — {vento} — a cambiare le carte più della temperatura. Il regime resta un {clima}, dove {meccanica}.",
     ],
   },
 };
