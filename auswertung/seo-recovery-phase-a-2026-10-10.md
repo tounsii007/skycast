@@ -595,6 +595,57 @@ Stichprobe zu einem Zeitpunkt.
 
 ---
 
+### B-10 · Die Abnahme: 1.339 URLs schwanzgewichtet, sechs Befunde
+
+**Der Lauf, der die Abnahmefrage beantwortet** („steht eine noindex-Seite in den Sitemap-Chunks"),
+10.10.2026, `--per-category=30 --concurrency=3 --all-chunks --sample=tail` über **alle 63
+Chunks in 46 Kategorien**:
+
+| | |
+|---|---:|
+| geprüfte URLs | **1.339** |
+| saubere Kategorien | **40 von 46** |
+| Befunde | **6**, alle `NOINDEX` |
+| 429 / ungeprüft | **0** |
+| NON-CANONICAL, 404, 5xx, Weiterleitungen | **0** |
+
+Und die sechs sind nur **zwei** Sachverhalte:
+
+| Befund | Status |
+|---|---|
+| `/mountains/trolltindene` + die vier lokalisierten Zwillinge (5×) | **B-8, behoben in v1.41.0** — wartet nur auf den Deploy |
+| `/vi/climate/sahiwal` (1×) | neu, siehe unten |
+
+#### B-10a · Sahiwal: ein Ort, dessen Einsegment-URL einem anderen Ort gehört
+
+Die Seite ist **nicht dünn** — im lokalen Chrome gegengeprüft: 2 Tabellen, **132 Zeilen**,
+21 Überschriften, H1 „Climate of Sahiwal, Pakistan". Das Klimaarchiv liefert für die Koordinaten
+saubere Werte (10,0 / 9,5 / 8,7 °C). `ClimateCityView` benutzt bereits `gateHasData`, ein
+eingefrorener Fehlabruf scheidet also aus.
+
+Die Ursache zeigt der Canonical der Geschwisterseiten:
+
+| | Robots | Canonical |
+|---|---|---|
+| `/weather/pakistan/sahiwal` | indexierbar | **`/weather/pakistan/punjab/sahiwal`** |
+| `/uv-index/pakistan/sahiwal` | noindex | `/uv-index/pakistan/punjab/sahiwal` |
+| `/climate/sahiwal` | noindex | `/climate/sahiwal` (selbst) |
+
+Sahiwal ist ein **geschatteter Zwilling**: sein bloßer Slug gehört dem größeren gleichnamigen
+Ort, seine eigene Seite lebt unter der regionsqualifizierten URL. Für `/weather/` existiert diese
+Form — für die **einsegmentigen** Vertikalen (`/climate/<slug>`, `/climate-risk/<slug>`,
+`/best-time-to-visit/<slug>`) gibt es sie nicht. Es gibt also **keine korrekte URL**, unter der
+die Klimaseite dieses Ortes indexieren könnte, und die Sitemap bewirbt trotzdem die eine, die es
+nicht darf.
+
+**Umfang: klein, aber nicht null.** 45 zusätzliche Stichproben aus dem letzten Drittel von
+`climate-0` waren **45 von 45 indexierbar**; der Fall tauchte nur in der lokalisierten Liste auf.
+Eine saubere Bezifferung braucht einen Abgleich von `editorialCities` gegen die
+`is_shadowed`-Markierung — und das ist dieselbe Datenfrage wie B-2, wo die Backend-Sitzung
+**243.385 kollidierende (Land, Slug)-Paare** gezählt hat. Die beiden gehören zusammen untersucht.
+
+---
+
 ## 3. Was der Prompt annimmt und was tatsächlich da ist
 
 Der Prompt plant Phasen C, F, G und K so, als müssten sie gebaut werden. Sie existieren:
