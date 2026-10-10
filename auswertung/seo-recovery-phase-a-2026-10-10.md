@@ -517,6 +517,41 @@ Child-Sitemaps, kein Deploy dazwischen (Produktion lief durchgehend v1.40.94).
 56 der 63 Chunks sind unverändert. Der EN-Zwilling `travel-1` ebenfalls — es trifft nur die
 lokalisierten.
 
+#### KORREKTUR 17:10 · Die 10.390 lokalisierten URLs sind kein Verlust, sondern meine eigene Korrektur
+
+Aufgeschlüsselt nach Pfadform schrumpfte **ausschließlich `best-time-to-visit`**, in allen vier
+Sprachen, und die Restmengen unterscheiden sich **je Sprache**:
+
+| | beach | ski | surf | **best-time** |
+|---|---:|---:|---:|---:|
+| ja | 2.587 → 2.587 | 585 → 585 | 344 → 344 | **4.117 → 1.536** |
+| ko | unverändert | unverändert | unverändert | **4.117 → 1.440** |
+| vi | unverändert | unverändert | unverändert | **4.117 → 1.466** |
+| zh | unverändert | unverändert | unverändert | **4.117 → 1.636** |
+
+Das ist exakt das Muster von B-1: gegatterte best-time-Zwillinge, mit der
+Sprache-vor-Ort-Ausnahme (zh behält am meisten — China hat die meisten Großstädte, und
+`langMatchesCountry` rettet die 50k–500k-Städte des eigenen Landes).
+
+**Die Stichprobe bestätigt es Eintrag für Eintrag:**
+
+| | 11:40 | 17:10 | |
+|---|---|---|---|
+| `preston` (140k, war `noindex`) | drin | **raus** | ✔ gegattert |
+| `shanghai`, `berlin` (Großstadt) | drin | drin | ✔ unberührt |
+| **`bali` (kuratiertes Ziel)** | drin | **drin** | ✔ die Ausnahme hält |
+
+**Und das heißt: v1.40.93 ist live.** Die ausgelieferte Version ist **1.40.94** — sie enthält
+meinen B-1-Commit. Eine Parallelsitzung hat zwischen 12:13 und 16:15 deployt; ich nicht. Meine
+wiederholte Aussage „nichts davon ist deployt" war ab 12:13 falsch, und ich habe die
+Sitemap-Schrumpfung zunächst als Volatilität gelesen, statt als die beabsichtigte Wirkung der
+eigenen Änderung.
+
+**Was von B-9 übrig bleibt:** der News-Einbruch (411 → 3). Der ist nicht durch meine Änderungen
+erklärt — aber der Deploy ist ein plausibler Auslöser, denn er startet die Replicas neu, und das
+ist genau das Szenario vom 28.08.2026. Dass er nach viereinhalb Stunden nicht geheilt war, ist
+der eigentliche Befund, und B-9a adressiert ihn.
+
 #### B-9a · Die News-Sitemap hat 99,3 % verloren, und die Seiten leben
 
 Von 411 News-URLs stehen noch **drei** drin, und es sind andere als vorher. Verschwunden ist
@@ -596,9 +631,14 @@ die indexierbar sein sollten. Das ist die wichtigste offene Frage für Phase D.
 
 ## 5. Priorisierter Maßnahmenplan
 
-> **Stand 10.10.2026:** Maßnahme 1 (v1.40.93) und Maßnahme 8 (v1.40.95) sind umgesetzt, getestet
-> und auf `main`. Maßnahme 2 läuft in einer eigenen Sitzung. **Nichts davon ist deployt** — die
-> Wirkung wird erst sichtbar, wenn die Änderungen auf dem VPS stehen und Google neu crawlt.
+> **Stand 10.10.2026, 17:10 — und eine Korrektur:** ausgeliefert wird **v1.40.94**. Diese Version
+> enthält Maßnahme 1 (v1.40.93), die damit **live ist** — eine Parallelsitzung hat zwischen 12:13
+> und 16:15 deployt, nicht ich. Nachweisbar an der Sitemap: `preston` (noindex) ist aus allen vier
+> lokalisierten travel-Chunks verschwunden, `bali` (kuratiert) steht weiter drin.
+>
+> **Alles ab v1.40.95 ist NICHT deployt** — B-5 (interne Links), `route-5xx.py`, der
+> Backend-`DISTINCT`, der gedeckelte Geocode, die 14 ISR-Hubs, die nordischen Gipfel und die
+> News-Schwelle warten auf einen Deploy.
 
 | # | Maßnahme | Phase | URLs | Risiko | Status / Erfolgskriterium |
 |---|---|---|---|---|---|
