@@ -194,10 +194,39 @@ const VORLAGEN: Record<RuCityView, Vorlagen> = {
   ],
   // ── Pollen. «пыльца» allein ist Handelsware; wetterrelevant sind «пыльца берёзы» (8/10) und
   // im Süden «пыльца амброзии». Russlands Hauptallergen ist die BIRKE, nicht die Gräser.
+  //
+  // UND HIER STAND BIS ZUM 10.10.2026 EIN MONAT. Variante 0 schrieb «пик года, обычно в конце
+  // апреля и начале мая, а травы подхватывают в июне», Variante 1 «холодный май отодвигает
+  // травы». Das ist eine Aussage über den ORT in einer Vorlage, die für alle 676 gilt — dieselbe
+  // Lehre wie [[vorlage-darf-die-ortsklasse-nicht-behaupten]], auf den Monat angewandt. Gemessen
+  // über die 531 Orte, für die der Ortspool eine Koordinate führt: die 267, die im
+  // CAMS-Europa-Gebiet liegen und überhaupt Pollenwerte bekommen (lib/pollen-region.ts, Kasten
+  // 30–72°N / 25°W–45°E), spannen von Владикавказ 43,04°N bis Североморск 69,07°N. 26
+  // Breitengrade, und der Birkenpeak wandert über sie um gut zwei Monate — in den Subtropien von
+  // Сочи und Лазаревское in den März, auf der Kola-Halbinsel in den Juni, und in der Tundra ist
+  // die Birke ein Zwergstrauch. Die restlichen 264 Orte liegen ÖSTLICH von 45°E (Воркута 64°E,
+  // Якутск 130°E, Норильск 88°E): dort ist jeder Pollenwert null, die Seite steht auf noindex und
+  // trägt den Hinweis „keine Daten" — der Absatz wird also gelesen, aber nicht gefunden.
+  //
+  // EIN FELD `pollenPeak` WURDE GEPRÜFT UND VERWORFEN. Ableitbar wäre der Monat nur aus einer
+  // phänologischen Regel über den Breitengrad (Hopkins: rund vier Tage je Grad), und die hat
+  // genau die Eigenschaft, gegen die diese Tabelle gebaut ist: sie liefert für JEDEN Ort eine
+  // Zahl, auch für die, an denen sie nichts bedeutet. Am Südrand ist nicht die Birke das
+  // Leitallergen, sondern Zypresse und später Ambrosia; am Nordrand überschätzt die lineare Regel
+  // die Verspätung um Wochen. Eine gemessene Quelle gibt es — die russischen aerobiologischen
+  // Stationen —, aber sie zählt gut zwanzig Städte, also rund 3 % dieser Tabelle und keine
+  // benannte Normalperiode. Ein geratener Monat liest sich wie ein gemessener; die vier
+  // Monatsfelder dieser Tabelle stehen auf Stationsnormalen mit Entfernungsschranke und
+  // Rauschboden, und ein fünftes auf einer Faustformel hätte diese Zusage entwertet. Also nennt
+  // die Pollenansicht keinen Monat: den Tag nennt der Vier-Tage-Prognosekasten der Seite, die
+  // Jahreszeit nennt {cli}, und die REIHENFOLGE ist ortsunabhängig und bleibt.
+  //
+  // Variante 2 behauptete außerdem «Берёза, ольха и злаки идут здесь в этом порядке» — das ist
+  // auch botanisch falsch herum: die Erle pollt vor der Birke, überall. Beides korrigiert.
   pollen: [
-    "Пыльцевой сезон {vP} идёт за погодой, а погода — за положением {klG}: {set}. {Sig}. Первым поднимается в воздух не трава, а дерево: пыльца берёзы даёт самый резкий пик года, обычно в конце апреля и начале мая, а травы подхватывают в июне.",
-    "{N} {stoit} {set}. {Sec}. Для аллергика важен не календарь, а тепло: тёплая ранняя весна сдвигает пик пыльцы берёзы на одну-две недели раньше, холодный май отодвигает травы, и прогноз на четыре дня ниже называет для каждого дня сильнейший аллерген.",
-    "Когда начнётся сезон пыльцы {vP}, зависит от того, как пойдёт весна. {Kl} лежит {set}. {Sig}. Берёза, ольха и злаки идут здесь в этом порядке, а дождь сбивает концентрацию в воздухе быстрее, чем любой фильтр.",
+    "Пыльцевой сезон {vP} идёт за погодой, а погода — за положением {klG}: {set}. {Sig}. Первым поднимается в воздух не трава, а дерево: главный весенний аллерген России — пыльца берёзы, и её пик проходит задолго до того, как начнут пылить злаки. А насколько рано начнётся сезон, решает не календарь, а климат: здесь он {cli}.",
+    "{N} {stoit} {set}. {Sec}. Для аллергика важен не календарь, а тепло: тёплая ранняя весна сдвигает пик пыльцы берёзы на одну-две недели раньше, затяжной холод отодвигает злаки, и прогноз на четыре дня ниже называет для каждого дня сильнейший аллерген.",
+    "Когда начнётся сезон пыльцы {vP}, зависит от того, как пойдёт весна. {Kl} лежит {set}. {Sig}. Ольха и берёза пылят раньше злаков — этот порядок одинаков везде, а вот сами даты сдвигаются с широтой на недели. Дождь при этом сбивает концентрацию в воздухе быстрее, чем любой фильтр.",
   ],
   // ── Luftgüte. Autocomplete: «качество воздуха {vP} сейчас / сегодня / онлайн / карта», dazu
   // «индекс качества воздуха». Trends-Volumen ist klein (0,1) — der Absatz ist deshalb knapp
