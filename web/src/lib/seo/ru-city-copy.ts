@@ -24,6 +24,15 @@
 //   DER HORIZONT       ist «10 дней» und «на месяц». Trends geo=RU: «погода на месяц» 67,0,
 //                      «на неделю» 63,9, «на 10 дней» 36,3, «на 14 дней» 9,6. Die britische 14
 //                      und die deutsche 16 wären hier beide falsch.
+//   DER MONAT          ist eine eigene Suchform, nicht nur ein Horizont: «погода в <городе> в
+//                      октябре» liefert die Vervollständigung für 10 von 10 geprüften Städten,
+//                      mit Jahreszahlen dahinter, und `на август` 13/20 bzw. `на сентябрь` 12/20
+//                      als Fortsetzung. Seit dem 10.10.2026 nennen drei Ansichten deshalb den
+//                      eigenen Monat des Ortes — {hotN}/{hotP}/{hotG}, {coldN}/{coldP}, {wetP},
+//                      {dryP} — und der Monatsname wird dabei DEKLINIERT (RU_MONATE unten):
+//                      «самый тёплый месяц — июль», «погода в Казани в июле», «норма июля». Die
+//                      Felder sind abgeleitet, nicht geschrieben, und 100 der 329 Orte haben
+//                      keines; die Vorlagen ohne Monatsslot sind deshalb Pflicht und nicht Rest.
 //   DIE RADARSEITE     heißt «карта осадков» und nicht «радар»: 28,2 gegen 0,2 auf Trends, Faktor
 //                      140. Das Wort, das der gemeinsame ru-Titel führt — «наукастинг» — steht
 //                      bei 0,0. Diese Vorlagen sagen deshalb zuerst «карта осадков», dann
@@ -118,6 +127,53 @@ export type RuCityView =
  *  Ort ohne Gewässer), wird bei der Auswahl übersprungen — nicht halb gerendert. */
 type Vorlagen = readonly [string, string, string];
 
+/**
+ * ── DIE MONATE, IN DREI KASUS ──────────────────────────────────────────────────────────────────
+ *
+ * Die Faktentabelle führt den Monat als ZAHL. Die Form entsteht hier, und zwar in drei Kasus,
+ * weil ein russischer Satz über einen Monat alle drei braucht:
+ *
+ *     Nominativ      «самый тёплый месяц — июль»
+ *     Präpositiv     «погода в Казани в июле»          ← das ist die gemessene Suchform
+ *     Genitiv        «норма июля»
+ *
+ * Alle drei sind regelhaft, und zwar ausnahmslos — anders als beim ORTSNAMEN, wo vier Klassen
+ * jede einfache Regel brechen und die Tabelle deshalb Literale führt. Hier sind es zwölf Wörter:
+ * die sechs auf weiches Zeichen tauschen es gegen -е bzw. -я (январь → в январе, января), die
+ * fünf auf Konsonant hängen -е bzw. -а an, und май hat -е und -я. Deshalb steht es als Tabelle
+ * und nicht als Maschine: zwölf nachgeprüfte Zeilen sind billiger zu lesen als eine Regel mit
+ * drei Zweigen, und sie können nicht am dreizehnten Fall scheitern, weil es keinen gibt.
+ *
+ * «во» kommt vor keinem Monatsnamen vor — anders als beim Ortsnamen, wo es die drei Wlad-Städte
+ * gibt. «в феврале» ist die Form, die Russisch verlangt, und nicht «во феврале»; die Vorlagen
+ * dürfen das «в» hier also selbst schreiben, und nur hier.
+ */
+const RU_MONATE: readonly { readonly n: string; readonly p: string; readonly g: string }[] = [
+  { n: "январь", p: "январе", g: "января" },
+  { n: "февраль", p: "феврале", g: "февраля" },
+  { n: "март", p: "марте", g: "марта" },
+  { n: "апрель", p: "апреле", g: "апреля" },
+  { n: "май", p: "мае", g: "мая" },
+  { n: "июнь", p: "июне", g: "июня" },
+  { n: "июль", p: "июле", g: "июля" },
+  { n: "август", p: "августе", g: "августа" },
+  { n: "сентябрь", p: "сентябре", g: "сентября" },
+  { n: "октябрь", p: "октябре", g: "октября" },
+  { n: "ноябрь", p: "ноябре", g: "ноября" },
+  { n: "декабрь", p: "декабре", g: "декабря" },
+];
+
+/** Der Monat in seinen drei Formen — oder `undefined`, wenn das Feld fehlt oder (was TypeScript
+ *  allein nicht verhindert) eine Zahl außerhalb von 1–12 in der Tabelle steht. */
+function monatsformen(m: number | undefined): { n: string; p: string; g: string } | undefined {
+  if (m === undefined || !Number.isInteger(m) || m < 1 || m > 12) return undefined;
+  return RU_MONATE[m - 1];
+}
+
+/** Für den Wächter: die Tabelle selbst, damit er die zwölf Zeilen prüfen kann. */
+export const RU_MONATSFORMEN = RU_MONATE;
+export { monatsformen as ruMonatsformen };
+
 const VORLAGEN: Record<RuCityView, Vorlagen> = {
   // ── Hauptseite. Gemessene Nachfrage: «погода {vP} сегодня» · «сейчас» · «по часам» ·
   // «на 10 дней». Die Zahl steht hier NICHT im Absatz: die Tagessetzung liefert 16 Tage, und ein
@@ -162,10 +218,17 @@ const VORLAGEN: Record<RuCityView, Vorlagen> = {
   ],
   // ── Klima. Autocomplete sucht den GENITIV: «климат москвы / санкт-петербурга / новосибирска»,
   // und der Zusatz ist «по месяцам». Variante 1 braucht {G} und wird ohne sie übersprungen.
+  //
+  // UND HIER STEHEN DIE MONATE. Variante 1 nennt den wärmsten, Variante 3 das Niederschlagspaar;
+  // Variante 2 bleibt FREI von Monatsfeldern, und das ist keine Nachlässigkeit, sondern die
+  // Bedingung: 100 der 329 Orte haben kein einziges Monatsfeld, und trüge jede der drei Varianten
+  // eines, verlören diese Orte den Klimaabsatz ganz. Dieselbe Rechnung wie in der britischen
+  // Charge, wo das Paar {coldest}+{driest} die einzige monatstragende Form einer Ansicht
+  // zugenagelt hätte.
   climate: [
-    "Климат {G} по месяцам читается из одного обстоятельства: город стоит {set}. {Sig}. Он {cli}, и в таблице ниже это читается по амплитуде: разница между средней температурой самого холодного и самого тёплого месяца — та цифра, по которой российские города отличаются друг от друга сильнее всего.",
+    "Климат {G} по месяцам читается из одного обстоятельства: город стоит {set}. {Sig}. Он {cli}, и в таблице ниже это читается по амплитуде: разница между средней температурой самого холодного и самого тёплого месяца — та цифра, по которой российские города отличаются друг от друга сильнее всего. Самый тёплый месяц здесь — {hotN}: норма {hotG} — та строка, с которой сравнивают любое отдельное лето, и погода {vP} в {hotP} отходит от неё в обе стороны год от года.",
     "{N} {stoit} {set}, и климат здесь {cli}. {Sec}. Среднемесячные значения ниже — это климатическая норма, то есть тридцатилетнее среднее, а не прогноз: отдельный год отходит от неё в обе стороны, и именно это отклонение интересно.",
-    "Чем климат {vP} отличается от соседних городов, объясняется его положением: {set}. {Sig}. Нормы по месяцам ниже показывают не только температуру, но и осадки — а в России именно режим осадков, а не тепло, чаще всего разделяет два города одной широты.",
+    "Чем климат {vP} отличается от соседних городов, объясняется его положением: {set}. {Sig}. Нормы по месяцам ниже показывают не только температуру, но и осадки — а в России именно режим осадков, а не тепло, чаще всего разделяет два города одной широты. Больше всего осадков по норме выпадает в {wetP}, меньше всего — в {dryP}, и эта пара месяцев говорит о месте больше, чем годовая сумма.",
   ],
   climaterisk: [
     "Как изменится климат {vP} к середине века, зависит от того, где город стоит: {set}. {Sig}. Для российских городов главный сигнал — не летняя жара сама по себе, а то, что зима теплеет быстрее лета, и там, где лежит устойчивый снежный покров, он ложится позже и сходит раньше.",
@@ -175,7 +238,7 @@ const VORLAGEN: Record<RuCityView, Vorlagen> = {
   // ── Rückblick. Nachfrage: «погода {vP} в <месяце>», mit Jahreszahl. Diese Ansicht ist
   // weltweit noindex (gemessen), der Absatz ist also für Leser geschrieben.
   history: [
-    "Какая погода была {vP} в этом месяце год или пять лет назад, архив показывает по суткам. Город стоит {set}. {Sig}. На длинном ряде хорошо видно то, чего не видно в одном сезоне: насколько сильно отдельный год может отойти от нормы.",
+    "Какая погода была {vP} в этом месяце год или пять лет назад, архив показывает по суткам. Город стоит {set}. {Sig}. На длинном ряде хорошо видно то, чего не видно в одном сезоне: насколько сильно отдельный год может отойти от нормы. Самый холодный месяц по норме — {coldN}, и разброс между годами в {coldP} шире, чем в любой летний месяц.",
     "{N} {stoit} {set}. {Sec}. Архив погоды ниже — это измерения, а не модель: по ним видно, когда {vP} лёг снег, когда он сошёл и сколько раз за зиму температура перешла через ноль.",
     "Чтобы понять погоду {vP}, полезно посмотреть назад. Город лежит {set}. {Sig}. Ряд по месяцам показывает, был ли этот год теплее или холоднее обычного — и насколько, в градусах, а не на ощущение.",
   ],
@@ -185,7 +248,7 @@ const VORLAGEN: Record<RuCityView, Vorlagen> = {
   longrange: [
     "Прогноз погоды {vP} на месяц устроен иначе, чем на три дня: он говорит о тенденции, а не о конкретных сутках. Город стоит {set}. {Sig}. За пределами двух недель осмысленно спрашивать не «будет ли дождь во вторник», а «эта неделя теплее нормы или холоднее».",
     "{N} {lezhit} {set}. {Sec}. Недельные значения ниже — это сигнал о направлении: насколько температура {vP} отклоняется от климатической нормы и в какую сторону, с падающей от недели к неделе уверенностью.",
-    "На месяц вперёд {vP} честно считается немногое, и это немногое важно: устойчивое тепло или устойчивый холод, сухой период или мокрый. Город стоит {set}. {Sig}. Чем дальше неделя, тем шире разброс моделей — он показан рядом с самим значением.",
+    "На месяц вперёд {vP} честно считается немногое, и это немногое важно: устойчивое тепло или устойчивый холод, сухой период или мокрый. Город стоит {set}. {Sig}. Чем дальше неделя, тем шире разброс моделей — он показан рядом с самим значением. Климатическая норма при этом не двигается: самый холодный месяц здесь — {coldN}, и месячный прогноз меняет не его, а только отклонение от него.",
   ],
   besttime: [
     "Когда лучше ехать в {acc}, зависит от того, что именно нужно. Город стоит {set}. {Sig}. Климат {cli}, и комфортный сезон определяется здесь не средней температурой, а тем, сколько месяцев подряд она держится в приемлемом диапазоне.",
@@ -273,6 +336,17 @@ const BRAUCHT: Record<string, (f: RuCityFacts) => boolean> = {
   "{seaP}": (f) => !!f.seaPrep,
   "{reg}": (f) => !!f.region,
   "{regP}": (f) => !!f.regionPrep,
+  // Die Monatsslots. Geprüft wird nicht „Feld gesetzt", sondern „Feld ergibt eine FORM": steht
+  // in der Tabelle eine 13 oder eine 0, liefert `monatsformen` undefined, und dann darf die
+  // Vorlage nicht greifen — sonst stünde «самый тёплый месяц — » im Text. Ein Zahlenfeld kann
+  // falsch sein, ohne leer zu sein, und das unterscheidet es von allen Feldern über dieser Zeile.
+  "{hotN}": (f) => !!monatsformen(f.hottest),
+  "{hotP}": (f) => !!monatsformen(f.hottest),
+  "{hotG}": (f) => !!monatsformen(f.hottest),
+  "{coldN}": (f) => !!monatsformen(f.coldest),
+  "{coldP}": (f) => !!monatsformen(f.coldest),
+  "{wetP}": (f) => !!monatsformen(f.wettest),
+  "{dryP}": (f) => !!monatsformen(f.driest),
 };
 
 function nutzbar(vorlage: string, f: RuCityFacts): boolean {
@@ -283,8 +357,22 @@ function nutzbar(vorlage: string, f: RuCityFacts): boolean {
 }
 
 function fuellen(vorlage: string, nom: string, f: RuCityFacts): string {
+  const hot = monatsformen(f.hottest);
+  const cold = monatsformen(f.coldest);
+  const wet = monatsformen(f.wettest);
+  const dry = monatsformen(f.driest);
   return vorlage
     .replaceAll("{N}", nom)
+    // Die Monatsslots stehen VOR {P} und {G}, und das ist Absicht: «{hotP}» enthält «{P}» nicht
+    // als Teilzeichenkette (die Klammer trennt), aber die Reihenfolge hält das auch dann, wenn
+    // jemand später einen Slot «{P2}» einführt.
+    .replaceAll("{hotN}", hot?.n ?? "")
+    .replaceAll("{hotP}", hot?.p ?? "")
+    .replaceAll("{hotG}", hot?.g ?? "")
+    .replaceAll("{coldN}", cold?.n ?? "")
+    .replaceAll("{coldP}", cold?.p ?? "")
+    .replaceAll("{wetP}", wet?.p ?? "")
+    .replaceAll("{dryP}", dry?.p ?? "")
     .replaceAll("{vP}", ruVPrep(f))
     .replaceAll("{stoit}", f.pl ? "стоят" : "стоит")
     .replaceAll("{lezhit}", f.pl ? "лежат" : "лежит")

@@ -46,11 +46,124 @@
 //
 // ── WELCHE FELDER GESCHRIEBEN UND WELCHE ABGELEITET SIND ──────────────────────────────────────
 //
-// ALLE sind geschrieben. Es gibt in dieser Charge kein abgeleitetes Feld, und insbesondere keine
-// Monatsangaben: `hottest`/`wettest` aus Stationsnormalen wären für Russland wertvoll (die
-// Spannweite ist größer als in jedem anderen bisher bearbeiteten Markt), aber sie brauchen einen
-// eigenen Ableitungslauf mit Entfernungsschranken je Feld, und ein geratener Monat liest sich
-// genau wie ein gemessener. Das ist der nächste Hebel, nicht diese Charge.
+// `prep`, `gen`, `acc`, `region`, `setting`, `signature`, `second`, `river`, `sea` und `climate`
+// sind GESCHRIEBEN. Die vier Monatsfelder — `hottest`, `coldest`, `wettest`, `driest` — sind
+// ABGELEITET und werden nie abgetippt; der Lauf dazu steht im nächsten Abschnitt.
+//
+// ── DIE MONATE: WOHER SIE KOMMEN UND WAS SIE ABDECKEN (10.10.2026) ────────────────────────────
+//
+// «погода в <городе> в октябре» ist gemessene Nachfrage — die Vervollständigung liefert sie für
+// 10 von 10 geprüften Städten, mit Jahreszahlen dahinter, und `на август` 13/20 bzw.
+// `на сентябрь` 12/20 als Fortsetzung. Die Klima- und Rückblickansicht trugen dafür keine Zahl.
+//
+// ZWEI REGELN, beide von der britischen Charge übernommen, weil sie sich dort bewährt haben:
+//
+//   1. EINE ENTFERNUNGSSCHRANKE JE FELD. 60 km für `hottest` und `coldest` — WELCHER Monat der
+//      wärmste ist, ist ein kontinentales Signal. 35 km für `wettest` und `driest` — wie viel
+//      fällt und wann, wechselt über einem Kamm. Für Russland sind beide Schranken konservativ
+//      gewählt und NICHT nach der Landesgröße aufgeweitet: über der Osteuropäischen Ebene wären
+//      100 km unbedenklich, am Kaukasus und über Wladiwostok sind schon 35 km viel, und eine
+//      Schranke, die nach dem größten Fall bemessen ist, liefert im kleinsten eine Erfindung.
+//   2. EIN RAUSCHBODEN. Ein Monat muss mit mindestens 0,2 K bzw. 1,0 mm gegen den Zweiten
+//      gewinnen, sonst bleibt das Feld ABSENT. Das ist in Russland nicht die Ausnahme, sondern
+//      der Hauptgrund für ein fehlendes Feld: der russische Winter hat eine PLATTE und kein
+//      Minimum. 86 Orte verloren `coldest` am Boden, 46 `driest`. MOSKAU ist der Fall, an dem man
+//      es liest — Januar −8,7 °C, Februar −8,8 °C. Moskau hat keinen kältesten Monat, und die
+//      Behauptung „самый холодный месяц — январь" wäre dort auf 0,1 K gebaut.
+//
+// WAS GEMESSEN WIRD, und das ist je Feld EINE Größe und nicht zwei: `hottest` ist der Monat mit
+// dem höchsten mittleren TAGESMAXIMUM, `coldest` der mit dem niedrigsten mittleren TAGESMINIMUM,
+// `wettest` und `driest` gehen über die Monatssumme. Dieselben Größen wie in der britischen
+// Charge, und zwar bewusst gegen die Versuchung, pro Ort die Größe zu nehmen, für die gerade
+// Daten da sind — siehe den Abschnitt zur Monatsreihe weiter unten.
+//
+// QUELLE 1 IST METEOSTAT, Stationsnormalen, Block 1991–2020. Die Stationsdichte wurde geprüft,
+// bevor darauf gebaut wurde, und sie ist gut: 1.266 russische Stationen, 276 der 329 Orte haben
+// eine innerhalb von 35 km. Normalen bis 2020 führen davon aber nur 524, und die liegen so, dass
+// 114 Orte keine innerhalb von 60 km haben und 167 keine innerhalb von 35 km. Daher die zweite
+// Quelle.
+//
+// QUELLE 2 IST «ПОГОДА И КЛИМАТ» (pogodaiklimat.ru), die Klimatabelle DERSELBEN Station — also
+// die Rosgidromet-Stationsreihe, nicht ein Modell und nicht ein Nachdrucker. Sie wird nur
+// gelesen, wo Quelle 1 innerhalb derselben Schranke nicht antwortet.
+//
+// UND HIER IST DIE BRITISCHE CHARGE NICHT ÜBERTRAGBAR, was gemessen wurde statt angenommen.
+// Dort war die zweite Quelle der {{Weather box}} des Ortes in der Wikipedia. Auf Russisch
+// scheitert der Kasten an zwei der vier Bedingungen:
+//
+//     • ER NENNT SEINE PERIODE NICHT. In KEINEM der 144 gefundenen Kästen steht ein Feld
+//       `Период` — die Vorlage {{Климат города}} hat keines. Die Bedingung „Periode 1991–2020"
+//       ist damit am Kasten nicht prüfbar.
+//     • UND DIE ZAHLEN SIND VERALTET. Über die Orte, für die Meteostat 1991–2020 UND ein Kasten
+//       einer nationalen Quelle antworten, sagen die beiden in 19 von 121 Feldern einen ANDEREN
+//       Monat — 15,7 %. Die LIVE-Tabelle derselben Station sagt dagegen in 317 von 324 Feldern
+//       denselben Monat wie Meteostat, also 2,2 %. Dieselbe Station, dieselbe Quelle, nur ein
+//       anderer Stand: der Kasten ist eine alte Abschrift. Das ist der Grund, aus dem Quelle 2
+//       hier die Seite ist und nicht die Wikipedia.
+//
+// Die sieben Felder, in denen die Live-Tabelle und Meteostat sich an DERSELBEN Station doch
+// widersprechen, sind ein Befund und werden nicht gemittelt; Meteostat steht, weil es die
+// benannte Periode trägt: Кингисепп `driest` (März/April), Киров `wettest` (Juni/Juli), Тверь
+// `wettest` (September/Juni), Орёл `driest` (Februar/März), Хабаровск `wettest` (Juli/August),
+// Ростов-на-Дону `hottest` (August/Juli), Ремонтное `driest` (Februar/August).
+//
+// ABDECKUNG JE FELD, über die 329:
+//
+//     hottest  221   (Meteostat 200 · ПиК 21)   июль 202 · август 19
+//     coldest  170   (Meteostat 139 · ПиК 31)   январь 119 · февраль 51
+//     wettest  160   (Meteostat 147 · ПиК 13)   июль 81 · июнь 31 · август 29 · май 6 ·
+//                                               декабрь 5 · сентябрь 3 · январь 2 · октябрь 2 ·
+//                                               ноябрь 1
+//     driest   133   (Meteostat 118 · ПиК 15)   февраль 54 · апрель 42 · март 19 · август 9 ·
+//                                               июнь 4 · январь 3 · май 2
+//
+//     alle vier Felder 83 · mindestens eines 229 · KEINES 100
+//
+// WARUM DIE 100 KEINES HABEN, und das ist die eigentliche Antwort auf „welche nicht und warum":
+// 99 der 100 haben überhaupt keine Reihe aus einer der beiden Quellen innerhalb von 60 km. Nur
+// EIN Ort, Кириши, hatte eine (48 km) und verlor an allen vier Böden. Je Feld aufgeschlüsselt:
+//
+//     hottest  ohne Feld 108 — keine Reihe in Reichweite 99 · Reihe da, keine klare Antwort 9
+//     coldest  ohne Feld 159 — keine Reihe in Reichweite 99 · Reihe da, keine klare Antwort 60
+//     wettest  ohne Feld 169 — keine Reihe in Reichweite 155 · Reihe da, keine klare Antwort 14
+//     driest   ohne Feld 196 — keine Reihe in Reichweite 155 · Reihe da, keine klare Antwort 41
+//
+// Bei `coldest` ist also die MEHRHEIT der Lücken der Rauschboden und nicht die Entfernung, bei
+// den beiden Niederschlagsfeldern umgekehrt die 35-km-Schranke.
+//
+// Dass Челябинск (1,2 Mio.) keinen Monat trägt, ist kein Fehler der Sonde und wurde einzeln
+// nachgesehen: die eigene Station Челябинск-Баландино liegt 17 km entfernt, ihre Normalen enden
+// im Bulk-Satz im Jahr 2000, und ihre Klimatabelle bei «Погода и климат» ist ein LEERES Gerüst —
+// die Seite antwortet mit 200 und zwölf Zeilen ohne Zahlen. Dasselbe Bild bei Липецк, Иваново und
+// Нальчик. Über einen Ort, dessen Station schweigt, behauptet diese Tabelle keinen Monat.
+// `Новая Балахна` hat zusätzlich keinen Wikipedia-Artikel unter diesem Namen.
+//
+// ── DIE DRITTE QUELLE, DIE GEPRÜFT UND DANN NICHT BENUTZT WURDE ───────────────────────────────
+//
+// Meteostat führt neben den Normalen die MONATSREIHE derselben Stationen, und aus ihr lässt sich
+// die Normale 1991–2020 selbst rechnen — mit benannter Periode, also auf dem Papier besser als
+// jede Tabelle ohne Periodenangabe. Gerechnet wurde sie für 174 Stationen in Reichweite, unter
+// der Regel „ein Kalendermonat zählt nur mit mindestens 24 der 30 Jahre"; 103 lieferten eine
+// vollständige Reihe. GEGEN DIE VERÖFFENTLICHTE NORMALE DERSELBEN STATION geprüft: 282 von 282
+// Monaten identisch, größte Abweichung eines einzelnen Monatswerts 0,05. Die Rechnung ist also
+// richtig, und das ist der eigentliche Gewinn dieses Laufs — er bestätigt Quelle 1.
+//
+// BENUTZT wird sie trotzdem nicht, und der Grund ist eine Größenverwechslung, die beinahe
+// durchgegangen wäre. In der Monatsreihe der russischen Stationen sind `tmin` und `tmax`
+// reihenweise leer, `tavg` dagegen voll — die MITTLERE Monatstemperatur. Nimmt man die, steigt
+// `coldest` von 170 auf 225 Orte, was verführerisch aussieht. Es ist aber eine ANDERE Frage:
+// Februar hat über halb Russland das niedrigere mittlere Minimum (klare, windstille Nächte),
+// Januar die niedrigere Mitteltemperatur. Zwei Orte wechselten dadurch ihren Monat (Орёл und
+// Йошкар-Ола, февраль → январь), und ein Feld, das für 139 Orte das Tagesminimum und für 65 die
+// Mitteltemperatur meint, sagt «самый холодный месяц» zweimal Verschiedenes. Also eine Größe je
+// Feld, 55 Orte weniger, und diese Rechnung bleibt, wofür sie taugt: als Gegenprobe.
+//
+// `hottest` ist mit 202 июль gegen 19 август das SCHWÄCHSTE der vier als Unterscheidungsmerkmal —
+// genau der Befund, den die britische Charge für ihr eigenes „July für alle" festgehalten hat.
+// Es bleibt, weil es die gemessene Suchform trägt («самый тёплый месяц»), und die Streuung
+// liefern die anderen drei: `wettest` geht von декабрь an der Schwarzmeerküste über июль in
+// Sibirien bis ноябрь auf Kamtschatka. Sotschi und Jakutsk liegen im selben Land, und in diesem
+// Feld sieht man es.
 //
 // `prep` und `gen` sind LITERALE, obwohl die Deklination weitgehend regelhaft ist. Der Grund
 // steht in scratchpad/morph.mjs und in der Messung: vier Klassen brechen jede einfache Regel, und
@@ -205,6 +318,28 @@ export interface RuCityFacts {
   pl?: true;
   /** Russischer Klimaname — умеренно континентальный, резко континентальный, муссонный … */
   climate: string;
+  /** Wärmster Monat nach dem mittleren Tagesmaximum, als ZAHL 1–12. Die russische Monatsform
+   *  entsteht erst beim Rendern (`RU_MONATE` in ru-city-copy) — ein Russisch braucht drei Kasus
+   *  desselben Monats («самый тёплый месяц — июль», «нормы июля», «в июле»), und drei Felder je
+   *  Monat in dieser Tabelle hieße, dieselbe Deklination 229-mal von Hand zu schreiben.
+   *
+   *  ABLEITUNGSREGEL, zwei Teile, beide aus der britischen Charge übernommen: eine
+   *  ENTFERNUNGSSCHRANKE JE FELD (hier 60 km) und ein RAUSCHBODEN (hier 0,2 K). Fehlt das Feld,
+   *  hat KEINE Station innerhalb der Schranke eine klare Antwort — das ist ein Ergebnis, kein
+   *  Loch, und die Vorlagen überspringen die Form, die es braucht. */
+  hottest?: number;
+  /** Kältester Monat nach dem mittleren Tagesminimum, dieselbe Schranke und derselbe Boden.
+   *  Fehlt für 159 der 329, und zwar überwiegend NICHT aus Datenmangel: Januar und Februar liegen
+   *  über halb Russland dichter beieinander als 0,2 K. Moskau ist der Fall, an dem man es sieht —
+   *  Januar −8,7, Februar −8,8. */
+  coldest?: number;
+  /** Nassester Monat nach der Monatssumme. Schranke 35 km, Boden 1,0 mm: wie viel fällt und wann,
+   *  wechselt über einem Kamm, die Temperaturfrage nicht. */
+  wettest?: number;
+  /** Trockenster Monat, dieselbe Reihe und dieselbe Schranke. Das dünnste der vier Felder, und
+   *  der Boden ist der Grund: Februar, März und April liegen vielerorts innerhalb eines
+   *  Millimeters. */
+  driest?: number;
 }
 
 /** Schlüssel ist der kanonische Slug OHNE Länderpräfix — dieselbe Hälfte, die
@@ -224,6 +359,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Москве-реке",
     riverGen: "Москвы-реки",
     climate: "умеренно континентальный",
+    hottest: 7,
+    wettest: 7,
+    driest: 4,
   },
   "saint-petersburg": {
     // Санкт-Петербург · 5 351 935 · город федерального значения
@@ -241,6 +379,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     sea: "Финский залив",
     seaPrep: "Финском заливе",
     climate: "умеренный с чертами морского",
+    hottest: 7,
+    coldest: 2,
+    wettest: 8,
   },
   "novosibirsk": {
     // Новосибирск · 1 612 833 · Новосибирская область
@@ -258,6 +399,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Оби",
     riverGen: "Оби",
     climate: "континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
+    driest: 2,
   },
   "yekaterinburg": {
     // Екатеринбург · 1 495 066 · Свердловская область
@@ -275,6 +420,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Исети",
     riverGen: "Исети",
     climate: "континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
+    driest: 2,
   },
   "nizhniy-novgorod": {
     // Нижний Новгород · 1 259 013 · Нижегородская область
@@ -292,6 +441,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Волге и Оке",
     riverGen: "Волги и Оки",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
   },
   "kazan": {
     // Казань · 1 243 500 · Татарстан
@@ -309,6 +461,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Волге",
     riverGen: "Волги",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 2,
+    wettest: 7,
+    driest: 4,
   },
   "chelyabinsk": {
     // Челябинск · 1 202 371 · Челябинская область
@@ -343,6 +499,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Иртыше",
     riverGen: "Иртыша",
     climate: "континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
+    driest: 2,
   },
   "samara": {
     // Самара · 1 163 399 · Самарская область
@@ -360,6 +520,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Волге",
     riverGen: "Волги",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 2,
+    wettest: 1,
+    driest: 5,
   },
   "rostov-on-don": {
     // Ростов-на-Дону · 1 130 305 · Ростовская область
@@ -377,6 +541,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Дону",
     riverGen: "Дона",
     climate: "умеренно континентальный, близкий к степному",
+    hottest: 8,
+    coldest: 1,
+    wettest: 12,
+    driest: 4,
   },
   "ufa": {
     // Уфа · 1 120 547 · Башкортостан
@@ -394,6 +562,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Белой",
     riverGen: "Белой",
     climate: "континентальный",
+    hottest: 7,
+    wettest: 6,
+    driest: 4,
   },
   "krasnoyarsk": {
     // Красноярск · 1 090 811 · Красноярский край
@@ -411,6 +582,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Енисее",
     riverGen: "Енисея",
     climate: "резко континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 8,
+    driest: 2,
   },
   "voronezh": {
     // Воронеж · 1 047 549 · Воронежская область
@@ -428,6 +603,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "реке Воронеж",
     riverGen: "реки Воронеж",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 2,
+    wettest: 6,
   },
   "volgograd": {
     // Волгоград · 1 013 533 · Волгоградская область
@@ -445,6 +623,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Волге",
     riverGen: "Волги",
     climate: "засушливый континентальный",
+    hottest: 7,
+    driest: 8,
   },
   "perm": {
     // Пермь · 982 419 · Пермский край
@@ -462,6 +642,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Каме",
     riverGen: "Камы",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 6,
+    driest: 2,
   },
   "krasnodar": {
     // Краснодар · 899 541 · Краснодарский край
@@ -479,6 +663,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Кубани",
     riverGen: "Кубани",
     climate: "умеренно континентальный с чертами субтропического",
+    hottest: 8,
+    coldest: 1,
+    wettest: 6,
+    driest: 8,
   },
   "saratov": {
     // Саратов · 844 858 · Саратовская область
@@ -496,6 +684,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Волге",
     riverGen: "Волги",
     climate: "засушливый континентальный",
+    hottest: 7,
+    coldest: 2,
+    wettest: 6,
+    driest: 8,
   },
   "tyumen": {
     // Тюмень · 768 358 · Тюменская область
@@ -513,6 +705,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Туре",
     riverGen: "Туры",
     climate: "континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
+    driest: 2,
   },
   "tolyatti": {
     // Тольятти · 702 879 · Самарская область
@@ -547,6 +743,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Иже",
     riverGen: "Ижа",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
+    driest: 2,
   },
   "barnaul": {
     // Барнаул · 632 372 · Алтайский край
@@ -564,6 +764,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Оби",
     riverGen: "Оби",
     climate: "континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
+    driest: 2,
   },
   "ulyanovsk": {
     // Ульяновск · 626 540 · Ульяновская область
@@ -598,6 +802,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Ангаре",
     riverGen: "Ангары",
     climate: "резко континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
+    driest: 2,
   },
   "khabarovsk": {
     // Хабаровск · 618 150 · Хабаровский край
@@ -615,6 +823,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Амуре",
     riverGen: "Амура",
     climate: "умеренный муссонный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
+    driest: 2,
   },
   "yaroslavl": {
     // Ярославль · 608 722 · Ярославская область
@@ -632,6 +844,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Волге",
     riverGen: "Волги",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 1,
   },
   "vladivostok": {
     // Владивосток · 604 901 · Приморский край
@@ -649,6 +863,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     seaPrep: "Японском море",
     vo: true,
     climate: "умеренный муссонный",
+    hottest: 8,
+    coldest: 1,
+    wettest: 8,
+    driest: 1,
   },
   "makhachkala": {
     // Махачкала · 596 356 · Дагестан
@@ -665,6 +883,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     sea: "Каспийское море",
     seaPrep: "Каспийском море",
     climate: "полусухой с мягкой зимой",
+    hottest: 7,
+    coldest: 1,
+    wettest: 9,
+    driest: 4,
   },
   "tomsk": {
     // Томск · 574 002 · Томская область
@@ -682,6 +904,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Томи",
     riverGen: "Томи",
     climate: "континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
+    driest: 2,
   },
   "orenburg": {
     // Оренбург · 564 773 · Оренбургская область
@@ -699,6 +925,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Урале",
     riverGen: "Урала",
     climate: "резко континентальный",
+    hottest: 7,
+    wettest: 7,
+    driest: 8,
   },
   "kemerovo": {
     // Кемерово · 558 973 · Кузбасс
@@ -716,6 +945,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Томи",
     riverGen: "Томи",
     climate: "континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
   },
   "novokuznetsk": {
     // Новокузнецк · 539 616 · Кузбасс
@@ -733,6 +965,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Томи",
     riverGen: "Томи",
     climate: "континентальный",
+    hottest: 7,
+    coldest: 1,
   },
   "ryazan": {
     // Рязань · 538 962 · Рязанская область
@@ -750,6 +984,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Оке",
     riverGen: "Оки",
     climate: "умеренно континентальный",
+    hottest: 7,
+    wettest: 7,
+    driest: 3,
   },
   "astrakhan": {
     // Астрахань · 533 925 · Астраханская область
@@ -767,6 +1004,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Волге",
     riverGen: "Волги",
     climate: "полупустынный",
+    hottest: 7,
+    wettest: 5,
+    driest: 2,
   },
   "penza": {
     // Пенза · 523 553 · Пензенская область
@@ -784,6 +1024,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Суре",
     riverGen: "Суры",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 2,
+    wettest: 6,
+    driest: 2,
   },
   "naberezhnyye-chelny": {
     // Набережные Челны · 509 870 · Татарстан
@@ -802,6 +1046,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverGen: "Камы",
     pl: true,
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 2,
+    wettest: 8,
+    driest: 4,
   },
   "lipetsk": {
     // Липецк · 509 735 · Липецкая область
@@ -836,6 +1084,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Вятке",
     riverGen: "Вятки",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 6,
+    driest: 2,
   },
   "cheboksary": {
     // Чебоксары · 492 331 · Чувашия
@@ -854,6 +1106,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverGen: "Волги",
     pl: true,
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
+    driest: 2,
   },
   "tula": {
     // Тула · 482 873 · Тульская область
@@ -871,6 +1127,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Упе",
     riverGen: "Упы",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 2,
+    driest: 3,
   },
   "kaliningrad": {
     // Калининград · 475 056 · Калининградская область
@@ -888,6 +1147,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Преголе",
     riverGen: "Преголи",
     climate: "морской",
+    hottest: 7,
+    coldest: 1,
+    wettest: 8,
+    driest: 4,
   },
   "kursk": {
     // Курск · 448 733 · Курская область
@@ -905,6 +1168,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Сейме",
     riverGen: "Сейма",
     climate: "умеренно континентальный",
+    hottest: 7,
+    wettest: 7,
   },
   "stavropol": {
     // Ставрополь · 433 931 · Ставропольский край
@@ -919,6 +1184,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     signature: "Высота делает своё: лето здесь прохладнее, чем в степи вокруг, а ветер почти не прекращается",
     second: "Зимой при вторжении холода с севера случается гололёд и налипание мокрого снега — следствие высоты, а не широты",
     climate: "умеренно континентальный",
+    coldest: 1,
+    wettest: 6,
   },
   "bryansk": {
     // Брянск · 427 236 · Брянская область
@@ -936,6 +1203,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Десне",
     riverGen: "Десны",
     climate: "умеренно континентальный",
+    hottest: 7,
+    wettest: 7,
   },
   "tver": {
     // Тверь · 420 065 · Тверская область
@@ -953,6 +1222,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Волге",
     riverGen: "Волги",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 2,
+    wettest: 9,
   },
   "magnitogorsk": {
     // Магнитогорск · 413 351 · Челябинская область
@@ -970,6 +1242,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Урале",
     riverGen: "Урала",
     climate: "резко континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
+    driest: 2,
   },
   "ivanovo": {
     // Иваново · 406 113 · Ивановская область
@@ -1021,6 +1297,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Селенге",
     riverGen: "Селенги",
     climate: "резко континентальный",
+    hottest: 7,
+    coldest: 1,
   },
   "vladimir": {
     // Владимир · 357 024 · Владимирская область
@@ -1039,6 +1317,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverGen: "Клязьмы",
     vo: true,
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 6,
+    driest: 3,
   },
   "arkhangelsk": {
     // Архангельск · 349 742 · Архангельская область
@@ -1058,6 +1340,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     sea: "Белое море",
     seaPrep: "Белом море",
     climate: "умеренный с чертами субарктического",
+    hottest: 7,
+    coldest: 1,
+    wettest: 8,
   },
   "chita": {
     // Чита · 349 005 · Забайкальский край
@@ -1075,6 +1360,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Ингоде",
     riverGen: "Ингоды",
     climate: "резко континентальный",
+    hottest: 7,
+    coldest: 1,
+    driest: 2,
   },
   "belgorod": {
     // Белгород · 345 289 · Белгородская область
@@ -1126,6 +1414,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Днепре",
     riverGen: "Днепра",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 2,
+    wettest: 7,
+    driest: 4,
   },
   "sochi": {
     // Сочи · 327 608 · Краснодарский край
@@ -1142,6 +1434,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     sea: "Чёрное море",
     seaPrep: "Чёрном море",
     climate: "влажный субтропический",
+    hottest: 8,
+    wettest: 10,
+    driest: 6,
   },
   "volzhsky": {
     // Волжский · 323 293 · Волгоградская область
@@ -1159,6 +1454,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Волге",
     riverGen: "Волги",
     climate: "засушливый континентальный",
+    hottest: 7,
+    driest: 8,
   },
   "saransk": {
     // Саранск · 318 841 · Мордовия
@@ -1193,6 +1490,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Шексне",
     riverGen: "Шексны",
     climate: "умеренно континентальный",
+    hottest: 7,
+    driest: 4,
   },
   "vologda": {
     // Вологда · 312 420 · Вологодская область
@@ -1210,6 +1509,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "реке Вологда",
     riverGen: "реки Вологда",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
+    driest: 3,
   },
   "kurgan": {
     // Курган · 309 285 · Курганская область
@@ -1227,6 +1530,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Тоболе",
     riverGen: "Тобола",
     climate: "континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
+    driest: 2,
   },
   "vladikavkaz": {
     // Владикавказ · 306 258 · Северная Осетия
@@ -1245,6 +1552,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverGen: "Терека",
     vo: true,
     climate: "умеренно континентальный горный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 6,
   },
   "orel": {
     // Орёл · 303 696 · Орловская область
@@ -1262,6 +1572,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Оке",
     riverGen: "Оки",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 2,
+    wettest: 7,
+    driest: 2,
   },
   "surgut": {
     // Сургут · 300 367 · Ханты-Мансийский автономный округ
@@ -1296,6 +1610,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Сунже",
     riverGen: "Сунжи",
     climate: "умеренно континентальный предгорный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 6,
+    driest: 2,
   },
   "murmansk": {
     // Мурманск · 295 374 · Мурманская область
@@ -1312,6 +1630,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     sea: "Кольский залив",
     seaPrep: "Кольском заливе",
     climate: "субарктический морской",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
+    driest: 2,
   },
   "tambov": {
     // Тамбов · 293 661 · Тамбовская область
@@ -1329,6 +1651,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Цне",
     riverGen: "Цны",
     climate: "умеренно континентальный",
+    hottest: 7,
+    wettest: 6,
   },
   "petrozavodsk": {
     // Петрозаводск · 279 190 · Карелия
@@ -1345,6 +1669,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     sea: "Онежское озеро",
     seaPrep: "Онежском озере",
     climate: "умеренный с чертами морского",
+    hottest: 7,
+    driest: 2,
   },
   "taganrog": {
     // Таганрог · 279 056 · Ростовская область
@@ -1361,6 +1687,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     sea: "Таганрогский залив",
     seaPrep: "Таганрогском заливе",
     climate: "умеренно континентальный, близкий к морскому",
+    hottest: 7,
+    coldest: 1,
+    driest: 8,
   },
   "kostroma": {
     // Кострома · 277 280 · Костромская область
@@ -1378,6 +1707,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Волге",
     riverGen: "Волги",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 1,
+    driest: 2,
   },
   "komsomolsk-on-amur": {
     // Комсомольск-на-Амуре · 275 908 · Хабаровский край
@@ -1412,6 +1744,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Малой Кокшаге",
     riverGen: "Малой Кокшаги",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 2,
+    wettest: 7,
   },
   "sterlitamak": {
     // Стерлитамак · 267 231 · Башкортостан
@@ -1429,6 +1764,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Белой",
     riverGen: "Белой",
     climate: "континентальный",
+    hottest: 7,
+    wettest: 6,
+    driest: 4,
   },
   "bratsk": {
     // Братск · 256 600 · Иркутская область
@@ -1446,6 +1784,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Ангаре",
     riverGen: "Ангары",
     climate: "резко континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 8,
   },
   "orsk": {
     // Орск · 246 836 · Оренбургская область
@@ -1480,6 +1821,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Сысоле",
     riverGen: "Сысолы",
     climate: "умеренно континентальный с чертами субарктического",
+    hottest: 7,
+    coldest: 1,
+    wettest: 8,
   },
   "nizhnevartovsk": {
     // Нижневартовск · 244 937 · Ханты-Мансийский автономный округ
@@ -1514,6 +1858,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Ангаре",
     riverGen: "Ангары",
     climate: "резко континентальный",
+    hottest: 7,
+    coldest: 1,
   },
   "novorossiysk": {
     // Новороссийск · 241 856 · Краснодарский край
@@ -1530,6 +1876,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     sea: "Чёрное море",
     seaPrep: "Чёрном море",
     climate: "субтропический полусухой",
+    hottest: 8,
+    coldest: 1,
   },
   "khimki": {
     // Химки · 239 967 · Московская область
@@ -1545,6 +1893,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     second: "Открытая вода водохранилища добавляет ветра и держит туман над берегом поздней осенью дольше, чем в кварталах выше",
     pl: true,
     climate: "умеренно континентальный",
+    hottest: 7,
+    wettest: 7,
+    driest: 4,
   },
   "nalchik": {
     // Нальчик · 239 300 · Кабардино-Балкария
@@ -1576,6 +1927,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Лене",
     riverGen: "Лены",
     climate: "резко континентальный субарктический",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
+    driest: 3,
   },
   "nizhnekamsk": {
     // Нижнекамск · 234 297 · Татарстан
@@ -1593,6 +1948,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Каме",
     riverGen: "Камы",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 2,
+    wettest: 8,
+    driest: 4,
   },
   "dzerzhinsk": {
     // Дзержинск · 233 126 · Нижегородская область
@@ -1610,6 +1969,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Оке",
     riverGen: "Оки",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
   },
   "staryy-oskol": {
     // Старый Оскол · 226 977 · Белгородская область
@@ -1627,6 +1989,7 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Осколе",
     riverGen: "Оскола",
     climate: "умеренно континентальный",
+    hottest: 7,
   },
   "blagoveshchensk": {
     // Благовещенск · 225 091 · Амурская область
@@ -1644,6 +2007,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Амуре",
     riverGen: "Амура",
     climate: "умеренный муссонный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
   },
   "velikiy-novgorod": {
     // Великий Новгород · 222 868 · Новгородская область
@@ -1661,6 +2027,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Волхове",
     riverGen: "Волхова",
     climate: "умеренный с чертами морского",
+    hottest: 7,
+    coldest: 2,
+    wettest: 7,
+    driest: 3,
   },
   "shakhty": {
     // Шахты · 221 312 · Ростовская область
@@ -1676,6 +2046,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     second: "Осадков около пятисот миллиметров, и половина выпадает в холодную половину года, когда испарение мало",
     pl: true,
     climate: "умеренно континентальный, близкий к степному",
+    hottest: 8,
+    coldest: 1,
   },
   "prokopyevsk": {
     // Прокопьевск · 219 000 · Кузбасс
@@ -1710,6 +2082,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Волге",
     riverGen: "Волги",
     climate: "умеренно континентальный",
+    hottest: 7,
+    wettest: 8,
+    driest: 4,
   },
   "zelenograd": {
     // Зеленоград · 215 727 · Москва
@@ -1727,6 +2102,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Сходне",
     riverGen: "Сходни",
     climate: "умеренно континентальный",
+    hottest: 7,
+    wettest: 7,
+    driest: 4,
   },
   "biysk": {
     // Бийск · 215 430 · Алтайский край
@@ -1744,6 +2122,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Бии",
     riverGen: "Бии",
     climate: "континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
+    driest: 2,
   },
   "pskov": {
     // Псков · 210 501 · Псковская область
@@ -1761,6 +2143,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Великой",
     riverGen: "Великой",
     climate: "умеренный с чертами морского",
+    hottest: 7,
+    coldest: 2,
+    driest: 3,
   },
   "balakovo": {
     // Балаково · 199 572 · Саратовская область
@@ -1795,6 +2180,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Кубани",
     riverGen: "Кубани",
     climate: "умеренно континентальный с чертами субтропического",
+    coldest: 1,
+    wettest: 5,
+    driest: 2,
   },
   "yuzhno-sakhalinsk": {
     // Южно-Сахалинск · 198 973 · Сахалинская область
@@ -1812,6 +2200,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Сусуе",
     riverGen: "Сусуи",
     climate: "умеренный муссонный",
+    hottest: 8,
+    coldest: 2,
+    wettest: 8,
+    driest: 2,
   },
   "engels": {
     // Энгельс · 196 011 · Саратовская область
@@ -1829,6 +2221,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Волге",
     riverGen: "Волги",
     climate: "засушливый континентальный",
+    hottest: 7,
+    coldest: 2,
+    wettest: 6,
+    driest: 8,
   },
   "severodvinsk": {
     // Северодвинск · 194 292 · Архангельская область
@@ -1848,6 +2244,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     sea: "Белое море",
     seaPrep: "Белом море",
     climate: "умеренный с чертами субарктического",
+    hottest: 7,
+    coldest: 1,
   },
   "zlatoust": {
     // Златоуст · 191 366 · Челябинская область
@@ -1865,6 +2263,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Ае",
     riverGen: "Ая",
     climate: "континентальный горный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
+    driest: 2,
   },
   "syzran": {
     // Сызрань · 189 338 · Самарская область
@@ -1899,6 +2301,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Енисее",
     riverGen: "Енисея",
     climate: "резко континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
   },
   "kamensk-uralskiy": {
     // Каменск-Уральский · 182 500 · Свердловская область
@@ -1932,6 +2337,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     sea: "Авачинская бухта",
     seaPrep: "Авачинской бухте",
     climate: "умеренный морской муссонный",
+    hottest: 8,
+    coldest: 1,
+    wettest: 11,
+    driest: 6,
   },
   "podolsk": {
     // Подольск · 179 400 · Московская область
@@ -1949,6 +2358,7 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Пахре",
     riverGen: "Пахры",
     climate: "умеренно континентальный",
+    hottest: 7,
   },
   "berezniki": {
     // Березники · 167 748 · Пермский край
@@ -1984,6 +2394,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Дону",
     riverGen: "Дона",
     climate: "засушливый континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 5,
+    driest: 8,
   },
   "miass": {
     // Миасс · 167 500 · Челябинская область
@@ -1998,6 +2412,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     signature: "Застройка вытянута на двадцать километров вдоль долины, и разница погоды между её концами заметна: у озера прохладнее и ветренее",
     second: "Горы западнее отбирают влагу у атлантического воздуха, поэтому зима здесь солнечнее и морознее, чем в Предуралье",
     climate: "континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
+    driest: 2,
   },
   "novocherkassk": {
     // Новочеркасск · 166 974 · Ростовская область
@@ -2015,6 +2433,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Тузлове",
     riverGen: "Тузлова",
     climate: "умеренно континентальный, близкий к степному",
+    hottest: 8,
+    coldest: 1,
+    wettest: 12,
+    driest: 4,
   },
   "nazran": {
     // Назрань · 164 131 · Ингушетия
@@ -2032,6 +2454,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Сунже",
     riverGen: "Сунжи",
     climate: "умеренно континентальный предгорный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 6,
   },
   "rubtsovsk": {
     // Рубцовск · 161 065 · Алтайский край
@@ -2049,6 +2474,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Алее",
     riverGen: "Алея",
     climate: "континентальный засушливый",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
+    driest: 1,
   },
   "mytishchi": {
     // Мытищи · 160 542 · Московская область
@@ -2067,6 +2496,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverGen: "Яузы",
     pl: true,
     climate: "умеренно континентальный",
+    hottest: 7,
+    wettest: 7,
+    driest: 4,
   },
   "salavat": {
     // Салават · 159 893 · Башкортостан
@@ -2084,6 +2516,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Белой",
     riverGen: "Белой",
     climate: "континентальный",
+    hottest: 7,
+    wettest: 6,
+    driest: 4,
   },
   "ussuriysk": {
     // Уссурийск · 157 068 · Приморский край
@@ -2101,6 +2536,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Раздольной",
     riverGen: "Раздольной",
     climate: "умеренный муссонный",
+    hottest: 8,
+    coldest: 1,
+    wettest: 8,
   },
   "lyubertsy": {
     // Люберцы · 154 650 · Московская область
@@ -2116,6 +2554,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     second: "Московский остров тепла накрывает эти кварталы целиком: зимняя разница с открытым полем за городской границей доходит до пяти градусов",
     pl: true,
     climate: "умеренно континентальный",
+    hottest: 7,
+    wettest: 7,
+    driest: 4,
   },
   "kovrov": {
     // Ковров · 154 224 · Владимирская область
@@ -2150,6 +2591,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Пехорке",
     riverGen: "Пехорки",
     climate: "умеренно континентальный",
+    hottest: 7,
+    wettest: 7,
+    driest: 4,
   },
   "kolomna": {
     // Коломна · 147 690 · Московская область
@@ -2167,6 +2611,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Оке",
     riverGen: "Оки",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 2,
+    wettest: 7,
+    driest: 3,
   },
   "nakhodka": {
     // Находка · 146 920 · Приморский край
@@ -2197,6 +2645,7 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     signature: "Болотистая Мещёра восточнее держит влагу, и туманы здесь обычнее, чем на западе области",
     second: "Край московского острова тепла остаётся далеко западнее: зимней ночью здесь на три-четыре градуса холоднее, чем в столичном центре",
     climate: "умеренно континентальный",
+    hottest: 7,
   },
   "pyatigorsk": {
     // Пятигорск · 142 865 · Ставропольский край
@@ -2214,6 +2663,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Подкумке",
     riverGen: "Подкумка",
     climate: "умеренно континентальный предгорный",
+    hottest: 7,
+    wettest: 6,
+    driest: 2,
   },
   "maykop": {
     // Майкоп · 141 970 · Адыгея
@@ -2248,6 +2700,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Пехорке",
     riverGen: "Пехорки",
     climate: "умеренно континентальный",
+    hottest: 7,
+    wettest: 7,
+    driest: 4,
   },
   "norilsk": {
     // Норильск · 140 800 · Красноярский край
@@ -2265,6 +2720,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Норилке",
     riverGen: "Норилки",
     climate: "субарктический",
+    hottest: 7,
+    coldest: 1,
+    wettest: 8,
+    driest: 3,
   },
   "almetyevsk": {
     // Альметьевск · 140 437 · Татарстан
@@ -2299,6 +2758,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Клязьме",
     riverGen: "Клязьмы",
     climate: "умеренно континентальный",
+    hottest: 7,
+    wettest: 7,
+    driest: 4,
   },
   "kolpino": {
     // Колпино · 138 979 · Санкт-Петербург
@@ -2316,6 +2778,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Ижоре",
     riverGen: "Ижоры",
     climate: "умеренный с чертами морского",
+    hottest: 7,
+    coldest: 2,
+    wettest: 8,
   },
   "odintsovo": {
     // Одинцово · 137 041 · Московская область
@@ -2333,6 +2798,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Сетуни",
     riverGen: "Сетуни",
     climate: "умеренно континентальный",
+    hottest: 7,
+    wettest: 7,
+    driest: 4,
   },
   "nevinnomyssk": {
     // Невинномысск · 134 345 · Ставропольский край
@@ -2350,6 +2818,7 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Кубани",
     riverGen: "Кубани",
     climate: "умеренно континентальный, близкий к степному",
+    coldest: 1,
   },
   "pervouralsk": {
     // Первоуральск · 133 600 · Свердловская область
@@ -2367,6 +2836,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Чусовой",
     riverGen: "Чусовой",
     climate: "континентальный",
+    hottest: 7,
+    coldest: 1,
   },
   "kislovodsk": {
     // Кисловодск · 132 771 · Ставропольский край
@@ -2384,6 +2855,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Подкумке",
     riverGen: "Подкумка",
     climate: "умеренно континентальный горный",
+    hottest: 8,
+    wettest: 6,
   },
   "dimitrovgrad": {
     // Димитровград · 132 226 · Ульяновская область
@@ -2418,6 +2891,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Дону",
     riverGen: "Дона",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 2,
   },
   "kamyshin": {
     // Камышин · 128 626 · Волгоградская область
@@ -2452,6 +2927,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Волге",
     riverGen: "Волги",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
+    driest: 2,
   },
   "serpukhov": {
     // Серпухов · 128 158 · Московская область
@@ -2500,6 +2979,7 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     signature: "Низменность лежит ниже уровня моря, и лето здесь долгое и душное: температура выше тридцати держится неделями",
     second: "Зима короткая и неустойчивая, с частыми переходами через ноль; устойчивого снежного покрова в иные годы не бывает вовсе",
     climate: "полусухой с мягкой зимой",
+    coldest: 1,
   },
   "neftekamsk": {
     // Нефтекамск · 126 805 · Башкортостан
@@ -2517,6 +2997,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Каме",
     riverGen: "Камы",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 1,
   },
   "cherkessk": {
     // Черкесск · 122 395 · Карачаево-Черкесия
@@ -2568,6 +3050,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Чулыме",
     riverGen: "Чулыма",
     climate: "резко континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 8,
+    driest: 2,
   },
   "kyzyl": {
     // Кызыл · 116 983 · Тыва
@@ -2585,6 +3071,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Енисее",
     riverGen: "Енисея",
     climate: "резко континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
+    driest: 3,
   },
   "noginsk": {
     // Ногинск · 115 979 · Московская область
@@ -2602,6 +3092,7 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Клязьме",
     riverGen: "Клязьмы",
     climate: "умеренно континентальный",
+    hottest: 7,
   },
   "yelets": {
     // Елец · 115 688 · Липецкая область
@@ -2619,6 +3110,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Быстрой Сосне",
     riverGen: "Быстрой Сосны",
     climate: "умеренно континентальный",
+    hottest: 7,
+    wettest: 7,
+    driest: 3,
   },
   "tobolsk": {
     // Тобольск · 113 800 · Тюменская область
@@ -2636,6 +3130,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Иртыше",
     riverGen: "Иртыша",
     climate: "континентальный",
+    hottest: 7,
+    coldest: 1,
+    driest: 2,
   },
   "shchyolkovo": {
     // Щёлково · 113 000 · Московская область
@@ -2653,6 +3150,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Клязьме",
     riverGen: "Клязьмы",
     climate: "умеренно континентальный",
+    hottest: 7,
+    wettest: 7,
+    driest: 4,
   },
   "nefteyugansk": {
     // Нефтеюганск · 112 632 · Ханты-Мансийский автономный округ
@@ -2687,6 +3187,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Волге",
     riverGen: "Волги",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 2,
+    wettest: 1,
+    driest: 5,
   },
   "noyabrsk": {
     // Ноябрьск · 110 000 · Ямало-Ненецкий автономный округ
@@ -2718,6 +3222,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Дону",
     riverGen: "Дона",
     climate: "умеренно континентальный, близкий к степному",
+    hottest: 8,
+    coldest: 1,
+    wettest: 12,
+    driest: 4,
   },
   "seversk": {
     // Северск · 109 844 · Томская область
@@ -2735,6 +3243,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Томи",
     riverGen: "Томи",
     climate: "континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
+    driest: 2,
   },
   "arzamas": {
     // Арзамас · 109 479 · Нижегородская область
@@ -2752,6 +3264,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Тёше",
     riverGen: "Тёши",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 1,
   },
   "sergiyev-posad": {
     // Сергиев Посад · 109 252 · Московская область
@@ -2817,6 +3331,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Протве",
     riverGen: "Протвы",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 2,
   },
   "elista": {
     // Элиста · 106 971 · Калмыкия
@@ -2831,6 +3347,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     signature: "Это один из самых сухих и ветреных городов России: осадков около трёхсот миллиметров, а ветер в открытой степи почти не прекращается",
     second: "Летняя жара суха и приходит с юго-востока вместе с пыльной мглой; зима малоснежная, и земля промерзает глубоко",
     climate: "полупустынный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 5,
+    driest: 2,
   },
   "novotroitsk": {
     // Новотроицк · 106 186 · Оренбургская область
@@ -2864,6 +3384,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     sea: "Каспийское море",
     seaPrep: "Каспийском море",
     climate: "полусухой с мягкой зимой",
+    coldest: 2,
+    driest: 6,
   },
   "kiselevsk": {
     // Киселёвск · 104 000 · Кузбасс
@@ -2899,6 +3421,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverGen: "Ловати",
     pl: true,
     climate: "умеренный с чертами морского",
+    hottest: 7,
+    coldest: 2,
+    wettest: 7,
+    driest: 3,
   },
   "pushkino": {
     // Пушкино · 102 816 · Московская область
@@ -2916,6 +3442,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Уче",
     riverGen: "Учи",
     climate: "умеренно континентальный",
+    hottest: 7,
+    wettest: 7,
+    driest: 4,
   },
   "artem": {
     // Артём · 102 300 · Приморский край
@@ -2932,6 +3461,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     sea: "Уссурийский залив",
     seaPrep: "Уссурийском заливе",
     climate: "умеренный муссонный",
+    hottest: 8,
+    coldest: 1,
+    wettest: 8,
+    driest: 1,
   },
   "ukhta": {
     // Ухта · 102 187 · Коми
@@ -2946,6 +3479,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     signature: "Зима здесь длинная и морозная, с устойчивым покровом от конца октября до начала мая и глубиной выше семидесяти сантиметров",
     second: "Лето короткое и прохладное, заморозки возможны и в начале июня, а белые ночи в июне почти не темнеют",
     climate: "умеренно континентальный с чертами субарктического",
+    hottest: 7,
+    coldest: 1,
+    wettest: 6,
+    driest: 2,
   },
   "kansk": {
     // Канск · 101 502 · Красноярский край
@@ -2980,6 +3517,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Иртыше",
     riverGen: "Иртыша",
     climate: "субарктический континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 8,
+    driest: 2,
   },
   "mezhdurechensk": {
     // Междуреченск · 101 026 · Кузбасс
@@ -3065,6 +3606,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Волге",
     riverGen: "Волги",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 2,
   },
   "novoshakhtinsk": {
     // Новошахтинск · 99 478 · Ростовская область
@@ -3079,6 +3622,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     signature: "Степь продувается во все стороны, и ветер здесь определяет погоду сильнее температуры: зимой он даёт гололёд и метель, летом сушь",
     second: "Осадков около пятисот миллиметров, и половина выпадает в холодную половину года, когда испарение мало",
     climate: "умеренно континентальный, близкий к степному",
+    hottest: 8,
+    coldest: 1,
   },
   "sarapul": {
     // Сарапул · 98 830 · Удмуртия
@@ -3096,6 +3641,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Каме",
     riverGen: "Камы",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 8,
+    driest: 4,
   },
   "votkinsk": {
     // Воткинск · 98 633 · Удмуртия
@@ -3110,6 +3659,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     signature: "Пруд в черте города даёт летом бризовую прибавку к ветру и поздней осенью — туман над открытой водой",
     second: "Зима морозная и снежная, лето короткое и тёплое, а переходные сезоны проходят через ноль много раз",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 1,
   },
   "serov": {
     // Серов · 98 438 · Свердловская область
@@ -3144,6 +3695,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Хопре",
     riverGen: "Хопра",
     climate: "засушливый континентальный",
+    hottest: 7,
+    coldest: 2,
+    wettest: 6,
+    driest: 4,
   },
   "zheleznogorsk": {
     // Железногорск · 97 900 · Курская область
@@ -3175,6 +3730,7 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Москве-реке",
     riverGen: "Москвы-реки",
     climate: "умеренно континентальный",
+    hottest: 7,
   },
   "ramenskoye": {
     // Раменское · 96 000 · Московская область
@@ -3189,6 +3745,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     signature: "Торфяники вокруг держат влагу: туманы здесь обычнее, чем на западе области, и ночные заморозки приходят раньше",
     second: "Край московского острова тепла остаётся западнее — зимней ночью здесь на три-четыре градуса холоднее, чем в столичном центре",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 2,
   },
   "novyy-urengoy": {
     // Новый Уренгой · 94 212 · Ямало-Ненецкий автономный округ
@@ -3217,6 +3775,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     signature: "Долина собирает холодный воздух, и зимой утренний мороз здесь сильнее, чем на окрестных высотах",
     second: "Хребет западнее заставляет атлантический воздух отдавать влагу на подъёме, поэтому снега здесь больше, чем в Зауралье",
     climate: "континентальный",
+    hottest: 7,
+    coldest: 1,
   },
   "michurinsk": {
     // Мичуринск · 93 499 · Тамбовская область
@@ -3234,6 +3794,7 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Лесном Воронеже",
     riverGen: "Лесного Воронежа",
     climate: "умеренно континентальный",
+    hottest: 7,
   },
   "kineshma": {
     // Кинешма · 92 983 · Ивановская область
@@ -3268,6 +3829,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Москве-реке",
     riverGen: "Москвы-реки",
     climate: "умеренно континентальный",
+    hottest: 7,
+    wettest: 7,
+    driest: 4,
   },
   "pushkin": {
     // Пушкин · 92 889 · Санкт-Петербург
@@ -3282,6 +3846,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     signature: "Балтика рядом не даёт зиме промёрзнуть и забирает у лета жару, зато оставляет пасмурность: декабрь проходит почти без солнца",
     second: "Низина собирает холодный воздух, и утренний мороз здесь на градус-два сильнее, чем в центре города",
     climate: "умеренный с чертами морского",
+    hottest: 7,
+    coldest: 2,
+    wettest: 8,
   },
   "magadan": {
     // Магадан · 92 782 · Магаданская область
@@ -3298,6 +3865,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     sea: "Охотское море",
     seaPrep: "Охотском море",
     climate: "субарктический морской",
+    coldest: 2,
+    wettest: 8,
+    driest: 2,
   },
   "bugulma": {
     // Бугульма · 91 900 · Татарстан
@@ -3343,6 +3913,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Вятке",
     riverGen: "Вятки",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 6,
+    driest: 2,
   },
   "berdsk": {
     // Бердск · 90 250 · Новосибирская область
@@ -3357,6 +3931,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     signature: "Водохранилище размером с море лежит в открытой лесостепи, и ветер над ним разгоняется так, что волна бывает выше метра",
     second: "Вода сдвигает сезоны: осень здесь мягче новосибирской, а весной лёд тает долго и задерживает приход тепла",
     climate: "континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
+    driest: 2,
   },
   "gatchina": {
     // Гатчина · 89 761 · Ленинградская область
@@ -3371,6 +3949,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     signature: "Плато поднято над Приневской низиной, поэтому снег ложится здесь раньше и сходит позже, чем в самом городе",
     second: "Балтийские циклоны доходят сюда почти без ослабления: зима мягкая и пасмурная, с оттепелями в любом её месяце",
     climate: "умеренный с чертами морского",
+    hottest: 7,
+    coldest: 2,
+    wettest: 7,
   },
   "sarov": {
     // Саров · 88 000 · Нижегородская область
@@ -3435,6 +4016,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     signature: "Это один из самых солнечных уголков Центральной России: лето сухое и жаркое, а майская засуха — обычное явление",
     second: "Зима короткая и неустойчивая, с частыми переходами через ноль; снежный покров нередко сходит в середине сезона",
     climate: "умеренно континентальный",
+    hottest: 7,
+    wettest: 7,
   },
   "chaykovskiy": {
     // Чайковский · 86 712 · Пермский край
@@ -3452,6 +4035,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Каме",
     riverGen: "Камы",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 1,
   },
   "usolye-sibirskoye": {
     // Усолье-Сибирское · 85 900 · Иркутская область
@@ -3483,6 +4068,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     signature: "Болотистая Мещёра вокруг держит влагу: туманы здесь обычнее, чем где-либо в области, а ночные заморозки приходят раньше",
     second: "Край московского острова тепла остаётся далеко западнее — зимней ночью здесь на четыре-пять градусов холоднее, чем в центре столицы",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 2,
+    wettest: 7,
+    driest: 3,
   },
   "anzhero-sudzhensk": {
     // Анжеро-Судженск · 82 526 · Кузбасс
@@ -3497,6 +4086,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     signature: "Снега здесь много и он ложится рано: устойчивый покров обычно появляется в октябре и к марту переваливает за семьдесят сантиметров",
     second: "При зимнем антициклоне безветрие держится сутками, и инверсия запирает у земли и мороз, и всё, что поднимается с неё",
     climate: "континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 6,
+    driest: 2,
   },
   "troitsk": {
     // Троицк · 82 338 · Челябинская область
@@ -3514,6 +4107,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Уе",
     riverGen: "Уя",
     climate: "резко континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
   },
   "azov": {
     // Азов · 82 133 · Ростовская область
@@ -3531,6 +4127,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Дону",
     riverGen: "Дона",
     climate: "умеренно континентальный, близкий к морскому",
+    hottest: 8,
+    coldest: 1,
   },
   "kaspiysk": {
     // Каспийск · 81 752 · Дагестан
@@ -3547,6 +4145,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     sea: "Каспийское море",
     seaPrep: "Каспийском море",
     climate: "полусухой с мягкой зимой",
+    hottest: 7,
+    coldest: 1,
+    wettest: 9,
+    driest: 4,
   },
   "ozersk": {
     // Озёрск · 81 023 · Челябинская область
@@ -3579,6 +4181,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverGen: "Подкумка",
     pl: true,
     climate: "умеренно континентальный предгорный",
+    hottest: 7,
+    wettest: 6,
+    driest: 2,
   },
   "klin": {
     // Клин · 80 778 · Московская область
@@ -3613,6 +4218,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "реке Воркута",
     riverGen: "реки Воркута",
     climate: "субарктический",
+    hottest: 7,
+    coldest: 1,
+    wettest: 8,
+    driest: 4,
   },
   "kropotkin": {
     // Кропоткин · 79 599 · Краснодарский край
@@ -3647,6 +4256,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Исети",
     riverGen: "Исети",
     climate: "континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
+    driest: 2,
   },
   "vyborg": {
     // Выборг · 78 633 · Ленинградская область
@@ -3663,6 +4276,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     sea: "Выборгский залив",
     seaPrep: "Выборгском заливе",
     climate: "умеренный с чертами морского",
+    hottest: 7,
+    coldest: 2,
+    wettest: 8,
+    driest: 4,
   },
   "reutov": {
     // Реутов · 78 370 · Московская область
@@ -3677,6 +4294,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     signature: "Московский остров тепла накрывает эти кварталы целиком: зимняя разница с открытым полем за агломерацией доходит до пяти градусов",
     second: "Мещёрская низменность восточнее держит влагу, и туман приходит сюда с той стороны раньше, чем в центр столицы",
     climate: "умеренно континентальный",
+    hottest: 7,
+    wettest: 7,
+    driest: 4,
   },
   "voskresensk": {
     // Воскресенск · 77 086 · Московская область
@@ -3694,6 +4314,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Москве-реке",
     riverGen: "Москвы-реки",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 2,
+    wettest: 7,
+    driest: 3,
   },
   "mineralnye-vody": {
     // Минеральные Воды · 76 280 · Ставропольский край
@@ -3712,6 +4336,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverGen: "Кумы",
     pl: true,
     climate: "умеренно континентальный, близкий к степному",
+    hottest: 7,
+    wettest: 6,
+    driest: 2,
   },
   "kamensk-shakhtinsky": {
     // Каменск-Шахтинский · 75 814 · Ростовская область
@@ -3774,6 +4401,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     signature: "Хребет западнее отбирает у атлантического воздуха влагу, поэтому зима здесь суше и солнечнее, чем в Предуралье",
     second: "Открытый карьер рядом прогревается сильнее окрестного леса, и летом над ним поднимается собственный термик",
     climate: "континентальный",
+    hottest: 7,
+    coldest: 1,
   },
   "birobidzhan": {
     // Биробиджан · 73 623 · Еврейская автономная область
@@ -3807,6 +4436,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     sea: "Финский залив",
     seaPrep: "Финском заливе",
     climate: "умеренный с чертами морского",
+    hottest: 7,
+    coldest: 2,
+    wettest: 8,
   },
   "minusinsk": {
     // Минусинск · 72 781 · Красноярский край
@@ -3824,6 +4456,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Енисее",
     riverGen: "Енисея",
     climate: "резко континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
   },
   "georgiyevsk": {
     // Георгиевск · 72 649 · Ставропольский край
@@ -3841,6 +4476,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Куме",
     riverGen: "Кумы",
     climate: "засушливый континентальный",
+    hottest: 7,
+    wettest: 6,
+    driest: 2,
   },
   "yelabuga": {
     // Елабуга · 72 643 · Татарстан
@@ -3858,6 +4496,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Каме",
     riverGen: "Камы",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 2,
+    wettest: 8,
+    driest: 4,
   },
   "naro-fominsk": {
     // Наро-Фоминск · 72 632 · Московская область
@@ -3875,6 +4517,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Наре",
     riverGen: "Нары",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 2,
   },
   "sunzha": {
     // Сунжа · 71 841 · Ингушетия
@@ -3889,6 +4533,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     signature: "Хребты с двух сторон запирают воздух, и летняя жара в долине стоит дольше, чем в открытой степи севернее",
     second: "Зима короткая и неустойчивая: фён с гор поднимает температуру за сутки на десять градусов и сгоняет снег",
     climate: "умеренно континентальный предгорный",
+    hottest: 7,
+    coldest: 1,
   },
   "chernogorsk": {
     // Черногорск · 71 582 · Хакасия
@@ -3903,6 +4549,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     signature: "Котловина даёт здесь много солнца и мало осадков — меньше трёхсот миллиметров в год, как в полупустыне",
     second: "Зимой в котловине встаёт инверсия, и при безветрии мороз у земли держится сутками",
     climate: "резко континентальный засушливый",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
   },
   "zelenogorsk": {
     // Зеленогорск · 71 354 · Красноярский край
@@ -3968,6 +4617,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Белой",
     riverGen: "Белой",
     climate: "континентальный горный",
+    hottest: 7,
+    coldest: 1,
   },
   "ishimbay": {
     // Ишимбай · 70 421 · Башкортостан
@@ -3985,6 +4636,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Белой",
     riverGen: "Белой",
     climate: "континентальный",
+    hottest: 7,
+    wettest: 6,
+    driest: 4,
   },
   "adler": {
     // Адлер · 70 200 · Краснодарский край
@@ -4001,6 +4655,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     sea: "Чёрное море",
     seaPrep: "Чёрном море",
     climate: "влажный субтропический",
+    hottest: 8,
+    wettest: 10,
+    driest: 6,
   },
   "chapayevsk": {
     // Чапаевск · 70 147 · Самарская область
@@ -4018,6 +4675,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Чапаевке",
     riverGen: "Чапаевки",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 2,
+    wettest: 7,
   },
   "tuymazy": {
     // Туймазы · 68 829 · Башкортостан
@@ -4097,6 +4757,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     signature: "Открытая вода рядом добавляет ветра и держит туман над берегом поздней осенью дольше, чем в кварталах выше",
     second: "Московский остров тепла накрывает эти кварталы почти целиком: зимняя разница с открытым полем за агломерацией доходит до четырёх градусов",
     climate: "умеренно континентальный",
+    hottest: 7,
+    wettest: 7,
+    driest: 4,
   },
   "budyonnovsk": {
     // Будённовск · 67 962 · Ставропольский край
@@ -4114,6 +4777,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Куме",
     riverGen: "Кумы",
     climate: "полупустынный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 5,
+    driest: 2,
   },
   "belogorsk": {
     // Белогорск · 67 911 · Амурская область
@@ -4145,6 +4812,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "реке Ишим",
     riverGen: "реки Ишим",
     climate: "континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
+    driest: 2,
   },
   "kstovo": {
     // Кстово · 67 242 · Нижегородская область
@@ -4162,6 +4833,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Волге",
     riverGen: "Волги",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
   },
   "aleksin": {
     // Алексин · 66 885 · Тульская область
@@ -4179,6 +4853,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Оке",
     riverGen: "Оки",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 2,
   },
   "kungur": {
     // Кунгур · 66 389 · Пермский край
@@ -4211,6 +4887,7 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     second: "Леса и болота вокруг держат влагу, и туманы здесь обычнее, чем в открытой лесостепи южнее",
     pl: true,
     climate: "умеренно континентальный",
+    hottest: 7,
   },
   "neryungri": {
     // Нерюнгри · 66 320 · Якутия
@@ -4225,6 +4902,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     signature: "Высота и вечная мерзлота вместе дают здесь зиму, которая длится семь месяцев: мороз держится с октября по апрель",
     second: "Лето короткое и прохладное, с грозами в июле; плато продувается, и ветер усиливает мороз заметно сильнее, чем в долинах",
     climate: "резко континентальный субарктический",
+    hottest: 7,
+    wettest: 7,
+    driest: 2,
   },
   "leninogorsk": {
     // Лениногорск · 66 263 · Татарстан
@@ -4256,6 +4936,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Енисее",
     riverGen: "Енисея",
     climate: "резко континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
+    driest: 3,
   },
   "polevskoy": {
     // Полевской · 65 770 · Свердловская область
@@ -4273,6 +4957,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Чусовой",
     riverGen: "Чусовой",
     climate: "континентальный",
+    hottest: 7,
+    coldest: 1,
   },
   "meleuz": {
     // Мелеуз · 65 362 · Башкортостан
@@ -4368,6 +5054,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     sea: "Чёрное море",
     seaPrep: "Чёрном море",
     climate: "влажный субтропический",
+    hottest: 8,
+    wettest: 12,
+    driest: 8,
   },
   "aleksandrov": {
     // Александров · 64 088 · Владимирская область
@@ -4399,6 +5088,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Суре",
     riverGen: "Суры",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 2,
+    wettest: 6,
+    driest: 2,
   },
   "pavlovo": {
     // Павлово · 63 338 · Нижегородская область
@@ -4433,6 +5126,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Майме",
     riverGen: "Маймы",
     climate: "континентальный горный",
+    hottest: 7,
+    coldest: 1,
   },
   "novaya-balakhna": {
     // Новая Балахна · 63 083 · Нижегородская область
@@ -4450,6 +5145,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Волге",
     riverGen: "Волги",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
   },
   "gus-khrustalnyy": {
     // Гусь-Хрустальный · 62 746 · Владимирская область
@@ -4467,6 +5165,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Гусе",
     riverGen: "Гуся",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 1,
   },
   "buynaksk": {
     // Буйнакск · 62 689 · Дагестан
@@ -4481,6 +5181,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     signature: "Котловина закрыта горами, и летняя жара в ней стоит дольше, чем на берегу Каспия",
     second: "С гор спускается фён, и зимой температура за несколько часов поднимается на десять градусов, сгоняя снег",
     climate: "умеренно континентальный предгорный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 6,
+    driest: 4,
   },
   "krasnoturinsk": {
     // Краснотурьинск · 62 600 · Свердловская область
@@ -4512,6 +5216,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     signature: "Возвышенность поднимает город на триста метров, и зима здесь холоднее и снежнее, чем в долине Камы севернее",
     second: "Открытые склоны продуваются во все сезоны: зимой это метель, летом быстрое пересыхание почвы",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 6,
+    driest: 4,
   },
   "rzhev": {
     // Ржев · 62 246 · Тверская область
@@ -4529,6 +5237,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Волге",
     riverGen: "Волги",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 2,
   },
   "chistopol": {
     // Чистополь · 62 200 · Татарстан
@@ -4563,6 +5273,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Тихвинке",
     riverGen: "Тихвинки",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 2,
+    wettest: 8,
   },
   "labinsk": {
     // Лабинск · 61 945 · Краснодарский край
@@ -4580,6 +5293,7 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Лабе",
     riverGen: "Лабы",
     climate: "умеренно континентальный предгорный",
+    coldest: 1,
   },
   "iskitim": {
     // Искитим · 61 827 · Новосибирская область
@@ -4597,6 +5311,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Берди",
     riverGen: "Берди",
     climate: "континентальный",
+    hottest: 7,
+    coldest: 1,
   },
   "revda": {
     // Ревда · 61 785 · Свердловская область
@@ -4614,6 +5330,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Чусовой",
     riverGen: "Чусовой",
     climate: "континентальный",
+    hottest: 7,
+    coldest: 1,
   },
   "lobnya": {
     // Лобня · 61 772 · Московская область
@@ -4628,6 +5346,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     signature: "Гряда поднята над равниной, поэтому снег ложится здесь раньше и сходит позже, чем в самой Москве",
     second: "Открытая вода водохранилища добавляет ветра и держит туман над берегом поздней осенью дольше, чем в кварталах выше",
     climate: "умеренно континентальный",
+    hottest: 7,
+    wettest: 7,
+    driest: 4,
   },
   "vyksa": {
     // Выкса · 61 664 · Нижегородская область
@@ -4642,6 +5363,7 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     signature: "Сосновые боры вокруг остужают ночь и держат влагу: туманы здесь обычнее, чем в открытом ополье севернее",
     second: "Пруды в черте города дают летом бризовую прибавку к ветру и поздней осенью туман над открытой водой",
     climate: "умеренно континентальный",
+    hottest: 7,
   },
   "dmitrov": {
     // Дмитров · 61 607 · Московская область
@@ -4659,6 +5381,7 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Яхроме",
     riverGen: "Яхромы",
     climate: "умеренно континентальный",
+    hottest: 7,
   },
   "sibay": {
     // Сибай · 61 590 · Башкортостан
@@ -4707,6 +5430,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Оби",
     riverGen: "Оби",
     climate: "континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
+    driest: 2,
   },
   "svobodnyy": {
     // Свободный · 61 017 · Амурская область
@@ -4724,6 +5451,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Зее",
     riverGen: "Зеи",
     climate: "умеренный муссонный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
   },
   "salsk": {
     // Сальск · 61 000 · Ростовская область
@@ -4738,6 +5468,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     signature: "Степь продувается во все стороны, и ветер здесь определяет погоду сильнее температуры: зимой гололёд и метель, летом сушь",
     second: "Осадков меньше пятисот миллиметров, и испарение летом превышает их многократно",
     climate: "засушливый континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 5,
+    driest: 2,
   },
   "stupino": {
     // Ступино · 60 999 · Московская область
@@ -4755,6 +5489,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Оке",
     riverGen: "Оки",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 2,
   },
   "prokhladnyy": {
     // Прохладный · 60 800 · Кабардино-Балкария
@@ -4803,6 +5539,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     signature: "Погода почти всегда та же, что в Туле, но без городского прогрева: ночью зимой здесь на градус-два холоднее",
     second: "Весна и осень проходят через ноль много раз, и гололёд здесь более частое явление, чем устойчивый мороз",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 2,
+    driest: 3,
   },
   "bor": {
     // Бор · 60 647 · Нижегородская область
@@ -4820,6 +5559,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Волге",
     riverGen: "Волги",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
   },
   "dubna": {
     // Дубна · 60 604 · Московская область
@@ -4868,6 +5610,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     signature: "Высота около шестисот метров делает лето здесь прохладнее степного, а ветер почти не прекращается",
     second: "Зимой при вторжении холода с севера случается гололёд и налипание мокрого снега — следствие высоты, а не широты",
     climate: "умеренно континентальный",
+    coldest: 1,
+    wettest: 6,
   },
   "kotlas": {
     // Котлас · 59 180 · Архангельская область
@@ -4885,6 +5629,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Северной Двине",
     riverGen: "Северной Двины",
     climate: "умеренно континентальный с чертами субарктического",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
+    driest: 3,
   },
   "verkhnyaya-pyshma": {
     // Верхняя Пышма · 59 061 · Свердловская область
@@ -4902,6 +5650,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Пышме",
     riverGen: "Пышмы",
     climate: "континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
+    driest: 2,
   },
   "talnakh": {
     // Талнах · 59 051 · Красноярский край
@@ -4916,6 +5668,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     signature: "Это один из самых суровых обжитых уголков страны: зима длится девять месяцев, а пурга закрывает дорогу до Норильска на сутки",
     second: "Полярная ночь держится с конца ноября до середины января, полярный день — с конца мая до конца июля",
     climate: "субарктический",
+    hottest: 7,
+    coldest: 1,
+    wettest: 8,
+    driest: 3,
   },
   "mikhaylovka": {
     // Михайловка · 58 898 · Волгоградская область
@@ -4933,6 +5689,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Медведице",
     riverGen: "Медведицы",
     climate: "засушливый континентальный",
+    hottest: 7,
+    coldest: 2,
   },
   "solnechnogorsk": {
     // Солнечногорск · 58 891 · Московская область
@@ -4947,6 +5705,7 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     signature: "Гряда поднята над равниной, поэтому снег ложится здесь раньше и сходит позже, чем в самой Москве",
     second: "Озеро в черте города даёт летом бризовую прибавку к ветру и поздней осенью туман над открытой водой",
     climate: "умеренно континентальный",
+    hottest: 7,
   },
   "arsenyev": {
     // Арсеньев · 58 700 · Приморский край
@@ -4964,6 +5723,7 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Арсеньевке",
     riverGen: "Арсеньевки",
     climate: "умеренный муссонный",
+    hottest: 7,
   },
   "uzlovaya": {
     // Узловая · 58 458 · Тульская область
@@ -4978,6 +5738,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     signature: "Возвышенность открыта востоку, и сухой горячий воздух доходит сюда без препятствий — засушливые периоды растягиваются на недели",
     second: "Зима умеренно морозная и ветреная, а переход через ноль случается здесь десятки раз за сезон",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 2,
   },
   "volzhsk": {
     // Волжск · 58 000 · Марий Эл
@@ -5026,6 +5788,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Адагуме",
     riverGen: "Адагума",
     climate: "умеренно континентальный с чертами субтропического",
+    hottest: 8,
+    coldest: 1,
   },
   "cheremkhovo": {
     // Черемхово · 57 395 · Иркутская область
@@ -5057,6 +5821,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Волге",
     riverGen: "Волги",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 2,
   },
   "roslavl": {
     // Рославль · 56 971 · Смоленская область
@@ -5074,6 +5840,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Остре",
     riverGen: "Остра",
     climate: "умеренно континентальный",
+    hottest: 7,
+    wettest: 7,
   },
   "borovichi": {
     // Боровичи · 56 571 · Новгородская область
@@ -5092,6 +5860,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverGen: "Мсты",
     pl: true,
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 2,
   },
   "kirishi": {
     // Кириши · 56 190 · Ленинградская область
@@ -5145,6 +5915,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "реке Вязьма",
     riverGen: "реки Вязьма",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 2,
+    wettest: 7,
   },
   "nazarovo": {
     // Назарово · 55 252 · Красноярский край
@@ -5162,6 +5935,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Чулыме",
     riverGen: "Чулыма",
     climate: "резко континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 8,
+    driest: 2,
   },
   "klimovsk": {
     // Климовск · 55 206 · Московская область
@@ -5176,6 +5953,7 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     signature: "Погода здесь московская, но без её острова тепла: зимней ночью на три градуса холоднее, чем в центре столицы",
     second: "Возвышенность открыта югу, и тепло приходит сюда на несколько дней раньше, чем в северное Подмосковье",
     climate: "умеренно континентальный",
+    hottest: 7,
   },
   "lesnoy": {
     // Лесной · 55 100 · Свердловская область
@@ -5190,6 +5968,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     signature: "Зима здесь длиннее и морознее екатеринбургской: средняя январская ниже минус восемнадцати, а покров держится больше пяти месяцев",
     second: "Тайга вокруг остужает ночь, и заморозки возможны в начале июня и в конце августа",
     climate: "континентальный",
+    hottest: 7,
+    coldest: 1,
   },
   "berezovskiy": {
     // Берёзовский · 55 000 · Кузбасс
@@ -5204,6 +5984,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     signature: "Снега здесь много и он ложится рано: устойчивый покров обычно появляется в октябре и к марту переваливает за семьдесят сантиметров",
     second: "При зимнем антициклоне безветрие держится сутками, и инверсия запирает у земли и мороз, и всё, что поднимается с неё",
     climate: "континентальный",
+    hottest: 7,
+    coldest: 1,
   },
   "belorechensk": {
     // Белореченск · 54 526 · Краснодарский край
@@ -5268,6 +6050,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     sea: "Кольский залив",
     seaPrep: "Кольском заливе",
     climate: "субарктический морской",
+    hottest: 7,
+    coldest: 1,
+    wettest: 7,
+    driest: 2,
   },
   "domodedovo": {
     // Домодедово · 53 887 · Московская область
@@ -5285,6 +6071,7 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Пахре",
     riverGen: "Пахры",
     climate: "умеренно континентальный",
+    hottest: 7,
   },
   "vyshniy-volochek": {
     // Вышний Волочёк · 53 800 · Тверская область
@@ -5302,6 +6089,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Цне",
     riverGen: "Цны",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 2,
   },
   "anapa": {
     // Анапа · 53 600 · Краснодарский край
@@ -5318,6 +6107,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     sea: "Чёрное море",
     seaPrep: "Чёрном море",
     climate: "полусухой субтропический",
+    hottest: 8,
+    coldest: 1,
+    wettest: 12,
   },
   "buguruslan": {
     // Бугуруслан · 53 511 · Оренбургская область
@@ -5352,6 +6144,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Вопи",
     riverGen: "Вопи",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 2,
   },
   "krasnokamsk": {
     // Краснокамск · 52 689 · Пермский край
@@ -5369,6 +6163,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Каме",
     riverGen: "Камы",
     climate: "умеренно континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 6,
+    driest: 2,
   },
   "fryazino": {
     // Фрязино · 52 255 · Московская область
@@ -5383,6 +6181,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     signature: "Лес и торфяники вокруг остужают ночь и дают туман, которого нет в столичном центре",
     second: "Край московского острова тепла остаётся южнее: зимней ночью здесь на три-четыре градуса холоднее, чем в центре Москвы",
     climate: "умеренно континентальный",
+    hottest: 7,
+    wettest: 7,
+    driest: 4,
   },
   "zarinsk": {
     // Заринск · 52 209 · Алтайский край
@@ -5414,6 +6215,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     signature: "Болота вокруг определяют здесь всё: летом они дают влажность и туманы, зимой — ровный глубокий снег без оттепелей",
     second: "Мороз держится с ноября по март, а лето короткое: безморозный период едва превышает сто дней",
     climate: "субарктический континентальный",
+    hottest: 7,
+    coldest: 1,
   },
   "kimry": {
     // Кимры · 52 070 · Тверская область
@@ -5446,6 +6249,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     signature: "Московский остров тепла накрывает эти кварталы целиком: зимняя разница с открытым полем за агломерацией доходит до четырёх градусов",
     second: "Равнина открыта югу, и тепло приходит сюда на несколько дней раньше, чем в северное Подмосковье",
     climate: "умеренно континентальный",
+    hottest: 7,
+    wettest: 7,
+    driest: 4,
   },
   "tulun": {
     // Тулун · 51 330 · Иркутская область
@@ -5463,6 +6269,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Ие",
     riverGen: "Ии",
     climate: "резко континентальный",
+    hottest: 7,
+    coldest: 1,
+    wettest: 8,
   },
   "ivanteyevka": {
     // Ивантеевка · 51 085 · Московская область
@@ -5480,6 +6289,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Уче",
     riverGen: "Учи",
     climate: "умеренно континентальный",
+    hottest: 7,
+    wettest: 7,
+    driest: 4,
   },
   "donetsk": {
     // Донецк · 50 850 · Ростовская область
@@ -5530,6 +6342,9 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Москве-реке",
     riverGen: "Москвы-реки",
     climate: "умеренно континентальный",
+    hottest: 7,
+    wettest: 7,
+    driest: 4,
   },
   "kingisepp": {
     // Кингисепп · 50 566 · Ленинградская область
@@ -5547,6 +6362,10 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Луге",
     riverGen: "Луги",
     climate: "умеренный с чертами морского",
+    hottest: 7,
+    coldest: 2,
+    wettest: 8,
+    driest: 3,
   },
   "kizlyar": {
     // Кизляр · 50 564 · Дагестан
