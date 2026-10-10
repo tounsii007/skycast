@@ -10,6 +10,8 @@ import { citiesInRegion, topCityParams } from "@/lib/db/seo";
 import {
   resolveCityDbSafeOnce,
   resolveCityLooseOnce,
+  placeStoreOutage,
+  resolveCityGeocodeCappedOnce,
   resolveCityServerOnce,
   resolveRegionOnce,
 } from "@/lib/seo/resolve-request-cached";
@@ -193,7 +195,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // "delegation-de-djerba-midoun") — geocode it so the page is reachable + (if
   // populated) indexable instead of 404ing. Canonical points at the resolved city's
   // clean path so Google consolidates any messy alias onto the real page.
-  const fb = reg ? null : ((await resolveCityDbSafe(citySegs)) ?? (await resolveCityServerOnce(citySegs)));
+  // ── AUSFALLWEICHE (10.10.2026) ─────────────────────────────────────────────────────────────
+  // Steht der Ortsspeicher fest als unerreichbar, fuehrt der normale Weg nur zweimal gegen
+  // dieselbe Wand: resolveCityDbSafe und resolveCityServerOnce fragen BEIDE den Speicher, beide
+  // mit Wiederholungen. Stattdessen genau EINE Geocode-Abfrage mit harter Frist, die den
+  // Speicher gar nicht anfasst. Greift sie nicht, bleibt es beim 5xx — siehe Kettenende.
+  const outage = placeStoreOutage();
+  const fb = outage
+    ? await resolveCityGeocodeCappedOnce(citySegs)
+    : (reg ? null : ((await resolveCityDbSafe(citySegs)) ?? (await resolveCityServerOnce(citySegs))));
   if (fb) {
     const country = countryName(fb.countryCode);
     const basePath = cityPath(fb);
@@ -225,6 +235,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       twitter: { card: "summary_large_image", title, description, images: ogCityImage(fb.name, country, "en", title, { variant: variant ?? undefined, kind: "weather", cc: fb.countryCode }) },
     };
   }
+  // Nichts aufgeloest — und ab hier wird unterschieden, WARUM. Ein 500 sagt dem Crawler "komm
+  // wieder", ein 404 sagt ihm, die Seite existiere nicht; fuer eine Stoerung ist nur das erste
+  // richtig, und auf der meistbesuchten Route der Seite ist es der teurere Unterschied.
+  if (outage) throw outage;
   return { title: "Weather — location not found" };
 }
 
@@ -243,7 +257,19 @@ export default async function CityWeatherPage({ params }: Props) {
     const reg = await resolveRegionOnce(slug);
     if (reg) return <RegionHub region={reg} lang="en" />;
   }
-  const fb = (await resolveCityDbSafe(citySegs)) ?? (await resolveCityServerOnce(citySegs));
+  // ── AUSFALLWEICHE (10.10.2026) ─────────────────────────────────────────────────────────────
+  // Steht der Ortsspeicher fest als unerreichbar, fuehrt der normale Weg nur zweimal gegen
+  // dieselbe Wand: resolveCityDbSafe und resolveCityServerOnce fragen BEIDE den Speicher, beide
+  // mit Wiederholungen. Stattdessen genau EINE Geocode-Abfrage mit harter Frist, die den
+  // Speicher gar nicht anfasst. Greift sie nicht, bleibt es beim 5xx — siehe Kettenende.
+  const outage = placeStoreOutage();
+  const fb = outage
+    ? await resolveCityGeocodeCappedOnce(citySegs)
+    : ((await resolveCityDbSafe(citySegs)) ?? (await resolveCityServerOnce(citySegs)));
   if (fb) return <CityWeather city={fb} lang="en" variant={variant ?? undefined} />;
+  // Nichts aufgeloest — und ab hier wird unterschieden, WARUM. Ein 500 sagt dem Crawler "komm
+  // wieder", ein 404 sagt ihm, die Seite existiere nicht; fuer eine Stoerung ist nur das erste
+  // richtig, und auf der meistbesuchten Route der Seite ist es der teurere Unterschied.
+  if (outage) throw outage;
   notFound();
 }

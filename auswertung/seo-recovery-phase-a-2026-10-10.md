@@ -411,6 +411,21 @@ in `deploy/route-5xx.test.py`, läuft in CI mit.
 
 Es kann hier nicht gegen echte Daten laufen — `logs/` ist lokal leer, die Logs liegen auf dem VPS.
 
+**Umgesetzt dazu (v1.40.98): der gedeckelte Geocode-Weg.** Die erste Fassung dieses Umbaus wurde
+am selben Tag gebaut und **zurückgenommen** — sie beruhte auf der Annahme, Stufe 3 sei der
+Live-Geocode für den Speicherausfall. Das ist sie nicht: `resolveCityServer` wiederholt dreimal
+und wirft dann, ohne den Geocode anzufassen, und fünf Zusagen in
+`resolve-city-unavailable.test.ts` halten genau das fest (Begründung: die Erholungskette macht
+bis zu zwölf Abfragen, Median 20,0 s). Stufe 1 durchzulassen hätte die Versuchssätze gegen den
+sterbenden Dienst von **eins auf drei** erhöht.
+
+Stattdessen steht jetzt ein eigener Weg **neben** dem bestehenden:
+`resolveCityGeocodeCapped` macht genau **eine** Abfrage, auf Englisch, mit harter Wanduhr-Frist
+(2 s), und fasst den Ortsspeicher überhaupt nicht an. Er läuft nur, wenn der Ausfall bereits
+feststeht — also dort, wo heute ein HTTP 500 steht und sonst nichts. Greift er nicht, bleibt es
+beim 5xx; ein 404 kommt in keinem Fall heraus. Die fünf bestehenden Zusagen sind unverändert
+und grün.
+
 ---
 
 ## 3. Was der Prompt annimmt und was tatsächlich da ist

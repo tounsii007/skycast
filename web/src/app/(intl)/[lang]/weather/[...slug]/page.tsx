@@ -6,7 +6,7 @@ import { countryName, cityPath, cityHitMatchesSlug, cityHitYieldsToRegion, PRIMA
 import { citiesInRegion } from "@/lib/db/seo";
 // Dieselbe Auflösung braucht generateMetadata UND der Seitenkörper; die Schicht darüber
 // macht daraus EINEN Abruf je Anfrage. Siehe lib/seo/resolve-request-cached.
-import { resolveCityLooseOnce, resolveCityServerOnce, resolveRegionOnce } from "@/lib/seo/resolve-request-cached";
+import { resolveCityLooseOnce, resolveCityServerOnce, resolveRegionOnce, placeStoreOutage, resolveCityGeocodeCappedOnce } from "@/lib/seo/resolve-request-cached";
 import { canonicalCityPath } from "@/lib/seo/city-canonical";
 import { SITE_URL } from "@/lib/site";
 import { seoDict, pathHreflang, isSeoLang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
@@ -296,7 +296,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Not in the curated dataset (e.g. a reverse-geocoded admin name) — geocode it so the
   // localized page is reachable + (if populated) indexable instead of 404ing. Canonical
   // points at the resolved city's clean path so Google consolidates messy aliases.
-  const fb = await resolveCityServerOnce(variant ? citySegs : slug);
+  // ── AUSFALLWEICHE (10.10.2026) ─────────────────────────────────────────────────────────────
+  // Steht der Ortsspeicher fest als unerreichbar, fuehrt der normale Weg nur zweimal gegen
+  // dieselbe Wand: resolveCityDbSafe und resolveCityServerOnce fragen BEIDE den Speicher, beide
+  // mit Wiederholungen. Stattdessen genau EINE Geocode-Abfrage mit harter Frist, die den
+  // Speicher gar nicht anfasst. Greift sie nicht, bleibt es beim 5xx — siehe Kettenende.
+  const outage = placeStoreOutage();
+  const fb = outage
+    ? await resolveCityGeocodeCappedOnce(variant ? citySegs : slug)
+    : await resolveCityServerOnce(variant ? citySegs : slug);
   if (fb) {
     const t = seoDict(lang);
     // Same treatment as the curated branch above — a geocoded place is no less German on a
@@ -391,6 +399,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       twitter: { card: "summary_large_image", title, description, images: ogCityImage(fb.name, country, lang, title, { variant: variant ?? undefined, kind: "weather", cc: fb.countryCode }) },
     };
   }
+  // Nichts aufgeloest — und ab hier wird unterschieden, WARUM. Ein 500 sagt dem Crawler "komm
+  // wieder", ein 404 sagt ihm, die Seite existiere nicht; fuer eine Stoerung ist nur das erste
+  // richtig, und auf der meistbesuchten Route der Seite ist es der teurere Unterschied.
+  if (outage) throw outage;
   return { title: "Weather — location not found" };
 }
 
@@ -410,7 +422,19 @@ export default async function LocalizedCityWeatherPage({ params }: Props) {
   // Region hubs have no time-variants.
   const reg = variant ? null : await resolveRegionOnce(slug);
   if (reg) return <RegionHub region={reg} lang={lang} />;
-  const fb = await resolveCityServerOnce(variant ? citySegs : slug);
+  // ── AUSFALLWEICHE (10.10.2026) ─────────────────────────────────────────────────────────────
+  // Steht der Ortsspeicher fest als unerreichbar, fuehrt der normale Weg nur zweimal gegen
+  // dieselbe Wand: resolveCityDbSafe und resolveCityServerOnce fragen BEIDE den Speicher, beide
+  // mit Wiederholungen. Stattdessen genau EINE Geocode-Abfrage mit harter Frist, die den
+  // Speicher gar nicht anfasst. Greift sie nicht, bleibt es beim 5xx — siehe Kettenende.
+  const outage = placeStoreOutage();
+  const fb = outage
+    ? await resolveCityGeocodeCappedOnce(variant ? citySegs : slug)
+    : await resolveCityServerOnce(variant ? citySegs : slug);
   if (fb) return <CityWeather city={fb} lang={lang} variant={variant ?? undefined} />;
+  // Nichts aufgeloest — und ab hier wird unterschieden, WARUM. Ein 500 sagt dem Crawler "komm
+  // wieder", ein 404 sagt ihm, die Seite existiere nicht; fuer eine Stoerung ist nur das erste
+  // richtig, und auf der meistbesuchten Route der Seite ist es der teurere Unterschied.
+  if (outage) throw outage;
   notFound();
 }
