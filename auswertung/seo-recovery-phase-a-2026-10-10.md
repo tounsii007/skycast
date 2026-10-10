@@ -104,7 +104,157 @@ behauptet im Doc-Kommentar ausdrücklich „deduped top-N by population" — sie
 
 **Der eigentliche Schaden ist nicht die Dublette:** zwei verschiedene Orte erzeugen dieselbe
 URL. Einer von beiden hat keine erreichbare Seite. Das ist ein Loch in der
-`is_shadowed`-Markierung, drei bekannte Fälle.
+`is_shadowed`-Markierung, drei bekannte Fälle — **es sind 243.385**, siehe Nachtrag.
+
+#### Nachtrag 10.10.2026 — Ursache, Umfang, Fix
+
+**Die Abfragen sind abgesichert.** `topCityPaths` und `topCityParams` tragen jetzt beide
+`SLUG_WINNER_P`, ein `NOT EXISTS`, das je `(country_code, slug)` genau eine nicht-geschattete
+Zeile durchlässt. `DISTINCT ON (c.slug, p.slug)` wäre hier der falsche Griff gewesen: es verlangt
+`ORDER BY c.slug, p.slug` an erster Stelle und hätte die Einwohner-Sortierung zerstört, an der das
+`LIMIT n` hängt — statt den Teilindex `places_indexable` geordnet abzulaufen, hätte Postgres die
+ganze nicht-geschattete Menge sortiert. Ein nacktes `SELECT DISTINCT` geht ohnehin nicht, weil
+`p.id` aus der Projektion fehlt. Dazu kam `HAS_POPULATION_P` (`p.population >= 1`), ohne das die
+neue Bedingung die Abfrage halbiert hätte — Messung weiter unten.
+
+**Welche der zwei Zeilen gewinnt, ist jetzt die Wahl des Resolvers**, nicht die des Plans: die
+Bedingung benutzt genau die Ordnung von `resolveCountryCity` (`population DESC`, dann
+Verwaltungssitz, dann GeoNames vor OSM — OSM-Zeilen tragen **negative ids** —, dann `id`; das ist
+`SEAT_TIEBREAK`, nur als vergleichbare `ROW` geschrieben). Für den **Pfad** ist die Wahl
+gleichgültig (beide Zeilen bauen dieselbe Zeichenkette), für die **Mitgliedschaft in den Top-N**
+nicht: hätte wie in `DEDUP` die kleinste `id` entschieden, trüge die Liste die Einwohnerzahl der
+OSM-Zeile, und Szczecin wäre mit 387.700 statt mit 395.513 einsortiert worden.
+
+**Die drei Fälle, Zeile für Zeile.** Aus der wiederhergestellten Datenbank (Stand 08.07.2026),
+gegengeprüft an der Produktion über `/api/map/places` und `/api/place?lat&lon` (letzteres liefert
+den kanonischen Pfad einer Zeile, also dreistufig genau dann, wenn sie geschattet ist):
+
+| Slug | Gewinner | Verlierer, **nicht geschattet** | was die zwei sind |
+|---|---|---|---|
+| `szczecin` / PL | `3083829` Szczecin, PPLA, **395.513**, west-pomerania | `-2000000342935` Szczecin, PPL, **387.700**, `region_slug` **NULL** | **dieselbe Stadt**, GeoNames + OSM-Import |
+| `benito-juarez` / MX | `6957079` Benito Ju**á**rez, PPLX, **385.439**, mexico-city | `3827406` Benito Ju**a**rez, PPL, **355.017**, mexico-city | **derselbe Bezirk**, zwei GeoNames-Zeilen, Unterschied nur der **Akzent** |
+| `jingan` / CN | `1805701` Jing’an, PPLX, **936.500**, shanghai | `1805704` Jing’an, PPLA3, **186.000**, **guangdong** | **zwei verschiedene Orte**, 1.100 km auseinander |
+
+**Die Ursache ist in allen drei Fällen dieselbe, und sie ist nicht die Regel.** Jedes Paar hat
+*verschiedene* Einwohnerzahlen, die Regel des Laders (`q.population > p.population`,
+`load-geonames-db.mjs:292`) hätte den Verlierer also erfasst. Dass sie es nicht tat, ist an den
+**Geschwistern** zu sehen: von den 17 CN-Zeilen mit Slug `jingan` sind 15 korrekt geschattet,
+auch die mit 57.825 Einwohnern; von den 34 MX-`benito-juarez`-Zeilen alle außer diesen zwei; und
+das pollenlose Szczecin in der Woiwodschaft Łódź (`3083830`) ist geschattet, der OSM-Zwilling
+nicht. **Der Lauf hat stattgefunden — diese Zeilen kamen oder änderten sich danach, ohne dass
+jemand neu gerechnet hat.**
+
+**Und der Hauptverdächtige ist der OSM-Import.** Von den 45.544 Gruppen, in denen die Markierung
+nach der Laderregel nachweislich falsch ist, enthalten **35.965 (79 %)** mindestens eine
+OSM-Zeile (negative id; 2.237.762 der 7,39 Mio. Zeilen sind OSM). Über dem Indexboden 20.000
+sind es **81 von 124**. Die zwei Nachrüst-Skripte decken das nicht ab:
+`shadow-duplicate-twins.mjs` verlangt `a.name = b.name` **und** < 2 km — Szczecin liegt 4,7 km
+auseinander, Benito Juárez unterscheidet sich im Akzent, Jing’an in beidem —, und
+`fix-atomic-letter-slugs.mjs` schreibt `slug` um, ohne `is_shadowed` neu zu rechnen.
+
+Ein Nebenbefund mit eigenem Gewicht: der OSM-Zwilling von Szczecin hat **`region_slug` NULL**.
+Würde man ihn einfach schatten, hätte er **gar keine** Seite mehr — `shadowedCityPaths` verlangt
+einen `region_slug`. Schatten ist für diese Zeilen also nicht die ganze Antwort; OSM-Zeilen ohne
+Region brauchen entweder einen nachgetragenen `region_slug` oder eine Zusammenführung per
+`slug_redirect`, wie `dedupe-osm-name-twins.mjs` sie für die Lingen/Oberursel-Klasse schon schreibt.
+
+**Der Umfang: 243.385 kollidierende (Land, Slug)-Gruppen.** Gemessen am 10.10.2026 gegen
+`skycast.dump` (**Stand 08.07.2026**, 7.392.043 `places`-Zeilen), wiederhergestellt in ein
+Wegwerf-Postgres. Die drei sichtbaren Fälle sind die Spitze eines sehr großen Bergs:
+
+| gemessen (Stand 08.07.2026) | Zahl |
+|---|---|
+| kollidierende `(country_code, slug)`-Gruppen unter nicht-geschatteten Zeilen | **243.385** |
+| davon betroffene Zeilen | 1.174.429 |
+| … Gruppen mit **gleicher** Einwohnerzahl (nur der id-Stichentscheid kann trennen) | 197.841 (81 %) |
+| … Gruppen mit **verschiedenen** Einwohnerzahlen (die Laderregel hätte gegriffen) | **45.544** |
+| … Gruppen, in denen **beide** Zeilen Einwohner > 0 haben | 7.514 |
+| … Gruppen über dem Indexboden 20.000 | **124** |
+| … Gruppen über 50.000 | 46 |
+
+Zwei Zahlen daraus sind die eigentliche Nachricht. **45.544** Gruppen haben verschiedene
+Einwohnerzahlen — dort ist die Markierung nach der Regel des Laders selbst nachweislich falsch, es
+ist keine Auslegungsfrage. Und **197.841**, vier Fünftel, haben identische Einwohnerzahlen: die
+*primäre* Regel (`population >`) kann sie überhaupt nicht trennen, nur der Stichentscheid
+`(= AND q.id < p.id)`. Dass so viele unmarkiert daliegen, passt zur Geschichte des Laders, dessen
+Kommentar den `EXISTS`-Ausdruck ausdrücklich als Ersatz für einen älteren `row_number()`-Ansatz
+beschreibt, der „15+ min lief / hing" — der Stand im Dump sieht aus wie Daten von vor diesem
+Stichentscheid.
+
+**Für SEO zählen davon die 124** über dem Indexboden: nur die haben eine indexierbare Seite, und
+nur dort bedeutet die Kollision „zwei Orte, eine URL, einer ohne erreichbare Seite". Die 243.385
+sind fast alle einwohnerlose Weiler, deren Seiten ohnehin `noindex` tragen.
+
+**Die Abfragen sind auch an dieser Menge geprüft**, nicht nur am Fixture — und sie sind dabei
+schneller geworden, nicht langsamer:
+
+| `topCityPaths(4000)` gegen 7,39 Mio. Zeilen | Ergebnis | Zeit |
+|---|---|---|
+| alt, ohne Bedingung | 4.000 Zeilen, **3.996 eindeutig** | 1,1–1,3 s |
+| mit Bedingung, ohne `population >= 1` | 4.000 / 4.000 | 2,9–5,2 s |
+| **wie ausgeliefert** | **4.000 / 4.000** | **0,10–0,11 s** |
+
+Der Mittelweg zeigt, warum der Boden mitmuss: mit dem `NOT EXISTS` darüber kann der Planer das
+`LIMIT` nicht mehr unter die Sortierung schieben, aus dem top-N-Heapsort (843 kB) wird eine externe
+Sortierung mit 92 MB auf Platte. `population >= 1` schließt den Teilindex `places_indexable` auf —
+`Parallel Index Scan`, **keine** Sortierung —, und das war schon vorher der eigentliche Mangel
+beider Abfragen. Der Anti-Join selbst kostet fast nichts: 4.004 Indexsonden à 0,012 ms.
+Die Einschränkung des Bodens steht an `HAS_POPULATION_P`: er wirkt erst ab n > 427.726 (Zahl der
+nicht-geschatteten Zeilen mit Einwohnern), und der größte Aufrufer ist die Sitemap mit n = 4.000.
+
+**Der Juli-Stand ist nicht der heutige.** Dieselbe Abfrage lieferte im Dump **vier** Dubletten in
+den Top 4.000, in der Produktion sind es heute drei — dieselbe Größenordnung, aber die Tabelle
+oben gehört gegen die Produktionsdatenbank nachgemessen:
+
+```sql
+-- Umfang: wie viele (Land, Slug) haben mehr als eine nicht-geschattete Zeile?
+SELECT count(*) FROM (
+  SELECT country_code, slug FROM places WHERE NOT is_shadowed
+   GROUP BY 1,2 HAVING count(*) > 1) t;
+
+-- Die, die der Lader nach seiner EIGENEN Regel hätte erfassen müssen
+-- (verschiedene Einwohnerzahlen -> die Markierung ist nachweislich veraltet):
+SELECT p.country_code, p.slug, p.id, p.name, p.feature_code, p.population, p.region_slug
+  FROM places p
+ WHERE NOT p.is_shadowed
+   AND EXISTS (SELECT 1 FROM places q WHERE q.country_code = p.country_code
+                AND q.slug = p.slug AND NOT q.is_shadowed AND q.id <> p.id)
+ ORDER BY p.country_code, p.slug, p.population DESC;
+```
+
+**Vorschlag für die Datenseite.** Die Regel des Laders ist richtig, sie muss nur wieder laufen,
+und zwar in dieser Reihenfolge:
+
+1. **`is_shadowed` global neu rechnen**, mit der `EXISTS`-Form aus `load-geonames-db.mjs:292`
+   (nicht dem alten Fensterausdruck). Das erledigt die 45.544 nachweislich falschen Gruppen und,
+   über den Stichentscheid `(population = AND id <)`, auch die 197.841 gleichstehenden.
+   **Vorher** die 124 Gruppen über dem Indexboden ausdrucken und lesen: dort ändert sich eine
+   indexierbare URL, und bei `jingan` entscheidet sich damit, dass Jing’an/Guangdong (186.000)
+   seine zweistufige URL verliert — richtig, aber es gehört gesehen.
+2. **Jeden Schreibpfad nachziehen.** `topup-geonames-db.mjs` rechnet nur für die berührten Länder
+   neu, `fix-atomic-letter-slugs.mjs` und der OSM-Import gar nicht. Wer `slug`, `population` oder
+   `country_code` schreibt, muss danach für die berührten Länder neu rechnen — sonst steht dieser
+   Befund in drei Monaten wieder hier.
+3. **OSM-Zeilen ohne `region_slug`** gehören nicht geschattet, sondern per `slug_redirect`
+   zusammengeführt (siehe `dedupe-osm-name-twins.mjs`) — sonst verlieren sie ihre einzige Seite.
+
+Ein viertes Ding gehört hierher, auch wenn es nicht Ursache dieser drei Fälle ist: das
+`try/catch` in `load-geonames-db.mjs:283` schluckt ein Scheitern des Schattenlaufs mit einem
+`console.warn` und lässt den Lader durchlaufen. Ein Lader, der Millionen Zeilen ungeschattet
+zurücklässt und dabei grün meldet, ist genau die Sorte Lücke, die man nicht sieht.
+
+**Tests.** `PlaceRepositorySlugCollisionIT` baut die Kollision in einem eigenen Schema selbst
+(zwei nicht-geschattete Zeilen, ein Slug; dazu je ein Gleichstand für die Sitz- und die
+GeoNames-vor-OSM-Stufe) und prüft beide Abfragen auf Eindeutigkeit, auf die Reihenfolge des
+Gewinners und darauf, dass `LIMIT` jetzt Pfade zählt statt Zeilen. Ein **Kontrollfall** lässt die
+alte Abfrage ohne die Bedingung gegen dasselbe Fixture laufen und verlangt die Dublette — sonst
+wäre der Test auch an einem Fixture grün, das gar nicht kollidiert. Der IT ist wie
+`PlaceRepositoryIT` auf `SEO_IT_DB=1` gegattert und braucht ein laufendes Postgres; er ist
+**gelaufen** (gegen ein Wegwerf-Postgres 17), und er **beißt**: mit abgeschalteter Bedingung fallen
+genau die drei Eindeutigkeits-Tests, der Kontrollfall bleibt grün. Surefire schließt `*IT` aus den
+Standard-Einschlüssen aus, im normalen `mvn test` läuft er also nicht mit. Immer läuft `TopCityQueryUniquenessTest` — eine
+Ratsche, die nur festhält, dass Bedingung und Boden in **beiden** Abfragen verdrahtet sind. Die
+Java-Suite ist grün: 148 Tests, dazu die 4 des IT.
 
 ---
 

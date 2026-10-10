@@ -638,6 +638,92 @@ public class PlaceRepository {
                     + " WHERE a.country_code = p.country_code AND a.alias_slug = p.slug"
                     + " AND q2.population > p.population))";
 
+    /**
+     * Der Slug-Gewinner: eine Zeile je `(country_code, slug)`, und zwar DIE, die der Resolver
+     * nimmt.
+     *
+     * `'/weather/' || c.slug || '/' || p.slug` ist aus EINER Zeile gebaut, aber `(country_code,
+     * slug)` ist nicht eindeutig -- es gibt kein UNIQUE darauf, mit Absicht (fix-atomic-letter-slugs
+     * schreibt genau darum `--with-collisions` nicht ohne Ansage). Zwei nicht-geschattete Zeilen
+     * desselben Landes mit demselben Slug erzeugen deshalb BUCHSTAEBLICH dieselbe Zeichenkette, und
+     * eine Liste ohne diese Bedingung nennt sie zweimal.
+     *
+     * GEMESSEN AM 10.10.2026 gegen die Produktion: der Sitemap-Index trug 142.134 <loc>-Eintraege
+     * bei 142.122 eindeutigen. Die zwoelf Dubletten waren drei Slugs -- jingan (CN),
+     * benito-juarez (MX), szczecin (PL) -- je zweimal in jeder der vier Dateien
+     * localized-{ja,zh,ko,vi}-cities-0.xml, der einzigen Kategorie, die aus {@link #topCityPaths}
+     * gespeist wird. Jede andere Stadtstrecke hat ihre eigene Entdopplung ({@link #DEDUP} beim
+     * Zaehlen und Blaettern, {@link #OWNS_BARE_URL_P} bei den Schwellenlisten); die beiden
+     * Top-N-Abfragen waren die einzigen ohne. Google dedupliziert still und meldete 142.122 -- in
+     * der Search Console war der Defekt also unsichtbar.
+     *
+     * WARUM NICHT `DISTINCT ON (c.slug, p.slug)`: das verlangt `ORDER BY c.slug, p.slug` an erster
+     * Stelle und zerstoert damit die Einwohner-Sortierung, an der das `LIMIT n` haengt -- die
+     * Abfrage muesste die ganze nicht-geschattete Menge sortieren, statt den Teilindex
+     * `places_indexable` geordnet abzulaufen und nach n Zeilen aufzuhoeren. Ein nacktes
+     * `SELECT DISTINCT` ginge ohnehin nicht, weil `p.id` aus der Projektion fehlt und Postgres
+     * jede ORDER-BY-Spalte in der DISTINCT-Liste verlangt. Das NOT EXISTS laesst die Sortierung in
+     * Ruhe und kostet je gelieferter Zeile eine Indexsonde auf `places_country_slug`.
+     *
+     * WELCHE DER ZWEI ZEILEN GEWINNT, und warum das nicht beliebig sein darf: fuer den PFAD ist die
+     * Wahl gleichgueltig (beide Zeilen bauen dieselbe Zeichenkette), fuer die MITGLIEDSCHAFT in den
+     * Top-N aber nicht. Entschiede hier die kleinste id -- wie in {@link #DEDUP} --, truege die
+     * Liste die Einwohnerzahl der OSM-Zeile (OSM-Zeilen haben NEGATIVE ids, sind also immer die
+     * kleinste), und Szczecin wuerde mit 387.700 statt mit 395.513 einsortiert. Diese Bedingung
+     * benutzt deshalb GENAU die Ordnung des Resolvers: `population DESC`, dann der Verwaltungssitz,
+     * dann GeoNames vor OSM, dann die id -- das ist {@link #SEAT_TIEBREAK}, nur als vergleichbare
+     * ROW geschrieben. Innerhalb einer Slug-Gruppe ist das die VOLLSTAENDIGE Resolver-Ordnung: die
+     * prio-Stufe in {@link #resolveCountryCity} trennt nur Slug- von Alias-Treffern und kann zwei
+     * Zeilen DESSELBEN Slugs nie umdrehen (ein Slug-Treffer ueber der Schwelle hat auch die
+     * groessere Einwohnerzahl).
+     *
+     * Das ist eine EINDEUTIGKEITS-, keine Eigentumsbedingung, und daran haengen zwei Grenzen.
+     * Der Alias-Teil von {@link #OWNS_BARE_URL_P} gehoert nicht dazu -- er wuerde die Liste
+     * inhaltlich beschneiden, und das ist eine andere Frage als die Dublette. Und der Vergleich
+     * laeuft nur gegen NICHT-geschattete Zeilen: ohne diese Einschraenkung wuerde eine geschattete,
+     * aber einwohnerstaerkere Zeile desselben Slugs BEIDE Kandidaten verdraengen und der Pfad fiele
+     * ganz aus der Liste -- eine verlorene URL statt einer entdoppelten. Dass der Resolver eine
+     * solche geschattete Zeile tatsaechlich servieren wuerde (er filtert `is_shadowed` nicht), ist
+     * genau der Fall, den {@link #OWNS_BARE_URL_P} mit seinen eigenen Schwellen behandelt; diese
+     * Bedingung uebernimmt ihn nicht, sondern macht die Liste eindeutig und nichts weiter.
+     */
+    private static String resolverRank(String a) {
+        return "ROW(" + a + ".population,"
+                + " CASE WHEN " + a + ".feature_code IS NULL THEN 2"
+                + " WHEN " + a + ".feature_code IN " + ADMIN_SEATS + " THEN 1 ELSE 0 END,"
+                + " CASE WHEN " + a + ".id > 0 THEN 1 ELSE 0 END, -" + a + ".id)";
+    }
+
+    /**
+     * DER BODEN, DER DEN TEILINDEX AUFSCHLIESST -- und er ist Teil des Dubletten-Fixes, nicht ein
+     * Extra. `places_indexable` ist partiell: `(population DESC, id) WHERE NOT is_shadowed AND
+     * population >= 1`. Ohne den zweiten Teil im WHERE ist er fuer den Planer unbenutzbar, und
+     * beide Top-N-Abfragen lasen schon VORHER die ganze nicht-geschattete Menge sequenziell und
+     * sortierten sie -- nur rettete sie das `LIMIT` in einen top-N-Heapsort (843 kB). Mit dem
+     * NOT EXISTS darueber kann der Planer das LIMIT nicht mehr unter die Sortierung schieben: der
+     * Anti-Join landet UEBER dem Gather Merge, und aus dem Heapsort wird eine externe Sortierung
+     * mit 92 MB auf Platte.
+     *
+     * Gemessen am 10.10.2026 gegen 7.392.043 Zeilen (Dump vom 08.07.2026), n = 4.000:
+     *     alt, ohne Bedingung .................. 1,1-1,3 s  (Seq Scan + top-N-Heapsort)
+     *     mit Bedingung, ohne Boden ............ 2,9-5,2 s  (Seq Scan + externe Sortierung, 92 MB)
+     *     mit Bedingung UND Boden ..............   0,17 s  (Parallel Index Scan, KEINE Sortierung)
+     * Der Anti-Join selbst kostet fast nichts: 4.004 Indexsonden a 0,012 ms, zusammen ~50 ms.
+     *
+     * DIE EINSCHRAENKUNG, ausgeschrieben: der Boden aendert das Ergebnis erst, wenn n groesser ist
+     * als die Zahl der nicht-geschatteten Zeilen mit Einwohnern -- 427.726 im gemessenen Stand.
+     * Der groesste Aufrufer ist die Sitemap mit 4.000 (LOCALIZED_LOC_TOP_CITIES), alle anderen
+     * stehen bei 8 bis 50; zwei Groessenordnungen Luft. Und was der Boden wegnimmt, will kein
+     * Aufrufer: eine Zeile ohne Einwohnerzahl in einer Rangliste NACH Einwohnerzahl, deren Seite
+     * ohnehin `noindex` traegt.
+     */
+    private static final String HAS_POPULATION_P = " AND p.population >= 1";
+
+    static final String SLUG_WINNER_P =
+            " AND NOT EXISTS (SELECT 1 FROM places q WHERE q.country_code = p.country_code"
+                    + " AND q.slug = p.slug AND NOT q.is_shadowed"
+                    + " AND " + resolverRank("q") + " > " + resolverRank("p") + ")";
+
     /** Every region-hub path (`/weather/<country>/<region>`) with ≥1 place. Mirrors allRegionPaths. */
     public List<String> allRegionPaths() {
         return jdbc.query(
@@ -666,24 +752,37 @@ public class PlaceRepository {
                 (rs, i) -> rs.getString("path"), minCities);
     }
 
-    /** Top-N canonical city paths by population (primary/non-shadowed per (country,slug)). */
+    /** Top-N canonical city paths by population -- EXACTLY ONE row per (country, slug), the one
+     *  the resolver serves. `NOT is_shadowed` alone does not give that; see {@link #SLUG_WINNER_P}
+     *  for the three duplicate URLs this used to put into the localized sitemaps. */
     public List<String> topCityPaths(int n) {
-        return jdbc.query(
-                "SELECT '/weather/' || c.slug || '/' || p.slug AS path FROM places p"
-                        + " JOIN countries c ON c.code = p.country_code WHERE NOT p.is_shadowed"
-                        + " ORDER BY p.population DESC, p.id LIMIT ?",
-                (rs, i) -> rs.getString("path"), n);
+        return jdbc.query(TOP_CITY_PATHS_SQL, (rs, i) -> rs.getString("path"), n);
     }
 
-    /** Top-N canonical city paths as {country, city} segments for generateStaticParams. Mirrors
-     *  topCityParams (deduped top-N by population). */
+    static final String TOP_CITY_PATHS_SQL =
+            "SELECT '/weather/' || c.slug || '/' || p.slug AS path FROM places p"
+                    + " JOIN countries c ON c.code = p.country_code WHERE NOT p.is_shadowed"
+                    + HAS_POPULATION_P + SLUG_WINNER_P
+                    + " ORDER BY p.population DESC, p.id LIMIT ?";
+
+    /** Top-N canonical city paths as {country, city} segments for generateStaticParams -- the same
+     *  set as {@link #topCityPaths}, split into segments.
+     *
+     *  Der Doc-Kommentar behauptete hier "deduped top-N by population", und das war er nicht: die
+     *  Abfrage trug kein DISTINCT und keine Eindeutigkeitsbedingung, nur `NOT is_shadowed`. Was
+     *  dedupliziert wurde, war das Ergebnis -- generateStaticParams toleriert einen doppelten
+     *  Parametersatz, es wird nur zweimal derselbe Pfad vorgerendert. Sichtbar wurde der Defekt
+     *  darum erst an der Schwesterabfrage, deren Ergebnis in eine Sitemap geht. */
     public List<CityParam> topCityParams(int n) {
-        return jdbc.query(
-                "SELECT c.slug AS cs, p.slug AS city FROM places p"
-                        + " JOIN countries c ON c.code = p.country_code WHERE NOT p.is_shadowed"
-                        + " ORDER BY p.population DESC, p.id LIMIT ?",
+        return jdbc.query(TOP_CITY_PARAMS_SQL,
                 (rs, i) -> new CityParam(rs.getString("cs"), rs.getString("city")), n);
     }
+
+    static final String TOP_CITY_PARAMS_SQL =
+            "SELECT c.slug AS cs, p.slug AS city FROM places p"
+                    + " JOIN countries c ON c.code = p.country_code WHERE NOT p.is_shadowed"
+                    + HAS_POPULATION_P + SLUG_WINNER_P
+                    + " ORDER BY p.population DESC, p.id LIMIT ?";
 
     /** Up to `cap` canonical city paths, pop-desc, ALL with population >= minPop. Mirrors cityPathsAbovePop. */
     public List<String> cityPathsAbovePop(long minPop, int cap) {
