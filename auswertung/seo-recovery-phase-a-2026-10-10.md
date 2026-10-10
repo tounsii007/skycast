@@ -1,0 +1,274 @@
+# SEO-Recovery — Phase A: Bestandsaufnahme und gemessene Befunde
+
+Stand: 10.10.2026 · Messungen gegen die Produktion (https://weathervio.com) und gegen
+Google Search Console (Property `sc-domain:weathervio.com`, live abgerufen am 10.10.2026).
+
+---
+
+## 0. Was gemessen wurde, und was nicht
+
+| Quelle | Abgerufen | Datenstand |
+|---|---|---|
+| GSC Seitenindexierung | 10.10.2026, live | identisch zu den Screenshots |
+| GSC Leistung (28 Tage) | 10.10.2026, live | Fenster 09.09.–06.10.2026 |
+| GSC Sitemaps | 10.10.2026, live | Hauptindex zuletzt gelesen 09.10.2026 |
+| GSC Datensätze | 10.10.2026, live | 399 gültig / 0 ungültig |
+| Sitemap-Index + 63 Child-Sitemaps | 10.10.2026, eigener Abruf | — |
+| 681 Sitemap-Ziele (15 je Kategorie) | 10.10.2026, eigener Abruf | — |
+| 122 Stichproben `/ja/best-time-to-visit/*` | 10.10.2026, eigener Abruf | — |
+| 36 Stichproben `/pollen/*` | 10.10.2026, eigener Abruf | — |
+
+**Nicht beschafft:** die URL-Listen hinter den GSC-Nichtindexierungsgründen. Die Detail-Tabelle
+im GSC-Bericht nimmt über die Browser-Extension keine Klicks an. Diese Listen (459× 5xx,
+151× 404, 70.151× noindex) müssen manuell exportiert werden — siehe Abschnitt 6.
+
+---
+
+## 1. GSC-Live-Abgleich
+
+Die Ausgangswerte aus dem Prompt sind **unverändert gültig**. Zusätzlich gemessen:
+
+- **Durchschnittliche Position: 68,7** (28 Tage). Das ist die eigentliche Kennzahl, und sie
+  steht in keiner der Tabellen im Prompt.
+- Top-Suchanfragen 28 Tage: `weathervio` 13 Klicks/17 Impr. · `weather vienna` 3/20 ·
+  `temperature` 0/29 · `zurich weather` 0/25 · `malaga weather` 0/25 · `weather turin` 0/23 ·
+  `madrid weather` 0/23 · `turin weather` 0/21 · `berlin weather` 0/20 · `dublin weather` 0/20.
+  Insgesamt 1.000+ Suchanfragen gelistet.
+- Bei **fünf** Nichtindexierungsgründen steht die Validierung auf **„Fehlgeschlagen"** —
+  noindex, 5xx, 404, „Alternative Seite mit richtigem Canonical", „Seite mit Weiterleitung"
+  und „Gecrawlt – zurzeit nicht indexiert".
+
+### Deutung der CTR-Frage aus dem Prompt
+
+Phase H behandelt 1,33 % CTR als Snippet-Problem. Bei Position 68,7 ist das falsch gerahmt:
+Die Seiten erscheinen im Schnitt auf **Seite 7**. Dort ist die erwartbare CTR nahe null, und
+sie war es auch — alle generischen Suchanfragen oben haben **0 Klicks**. Titel-Optimierung
+bewegt an Position 69 nichts. Die 62 Klicks kommen fast vollständig aus der Marke.
+
+Das ändert die Reihenfolge der Maßnahmen: **Ranking vor Snippet.**
+
+---
+
+## 2. Bestätigte Befunde
+
+### B-1 · Die Sitemap bewirbt ~10.500 noindex-URLs (lokalisiertes `best-time-to-visit`)
+
+**Bestätigt, quantifiziert, deterministisch.**
+
+- `/best-time-to-visit/<ort>` (EN) ist indexierbar — kein Robots-Meta, Self-Canonical.
+- `/ja|zh|ko|vi/best-time-to-visit/<ort>` antwortet **`noindex, follow`** mit Self-Canonical.
+- Die Sitemaps `localized-{ja,zh,ko,vi}-travel-{0,1}.xml` listen trotzdem je **4.117**
+  `best-time-to-visit`-URLs.
+- Gemessene noindex-Quote: **78 von 122** systematischen Stichproben = **63,9 %**
+  (95 %-Intervall rund 55–72 %).
+- Hochrechnung: 4.117 × 0,639 ≈ 2.630 je Sprache × 4 Sprachen ≈ **10.500 URLs**.
+
+**Ursache — und sie steht als bewusste Ausnahme im Code:**
+`web/src/lib/seo/sitemap-source.ts` schließt `/best-time-to-visit/` absichtlich aus dem
+Floor-Gatter aus (Kommentar vor `LOCALIZED_FLOOR_SLUG_VERTICAL`, ~Zeile 1040). Begründung dort:
+die kuratierten `vacationSlugs()`-Ziele (Bali, Santorini …) laufen nicht über `editorialCities`,
+ein Gatter auf diese Menge würde ihnen Alternates abziehen. Die Ausnahme beziffert sich selbst
+mit **„~2k travel URLs"**.
+
+**Diese Zahl ist falsch.** Gemessen sind es 16.468 lokalisierte `best-time-to-visit`-URLs,
+davon ~10.500 noindex. Die Ausnahme war als kleine akzeptierte Unschärfe gedacht und ist
+der größte einzelne Sitemap-Defekt der Property — **7,4 % des gesamten Sitemap-Bestands**
+und rund **15 %** des noindex-Eimers (70.151).
+
+Die Seite selbst ist korrekt: `BestTimeView` gattert an der aufgelösten Einwohnerzahl gegen
+`LOCALIZED_SECONDARY_MIN_POP` (500.000). Alle beobachteten noindex-Fälle liegen darunter
+(Preston ~140k, New Orleans ~390k, Catamarca, Madiun, Dagupan, Narayanganj, Zhangjiajie,
+Tai Po, Hami). Es ist die **Datei**, die widerspricht, nicht die Seite.
+
+**Risiko der Korrektur:** gering, aber nicht null — das Gatter darf die kuratierten
+Urlaubsziele nicht treffen. Lösung ist nicht `editorialCities`, sondern dieselbe Frage, die
+die Seite stellt: aufgelöste Einwohnerzahl ≥ 500.000 **oder** kuratiertes Ziel.
+
+---
+
+### B-2 · 12 Dubletten in den lokalisierten Städte-Sitemaps
+
+**Bestätigt, klein, aber Symptom eines Datenfehlers.**
+
+- 63 Child-Sitemaps, **alle HTTP 200**. 142.134 `<loc>`-Einträge, **142.122 eindeutig**.
+- GSC meldet exakt 142.122 — Google dedupliziert, die Differenz ist in GSC unsichtbar.
+- Die 12: `jingan` (CN), `benito-juarez` (MX), `szczecin` (PL), je **zweimal in derselben
+  Datei**, in allen vier `localized-*-cities-0.xml`.
+
+**Ursache:** `api/src/main/java/com/weathervio/api/persistence/PlaceRepository.java:670`,
+`topCityPaths(int n)` —
+`SELECT '/weather/' || c.slug || '/' || p.slug … WHERE NOT p.is_shadowed ORDER BY population DESC`
+**ohne `DISTINCT`**. Zwei nicht-geschattete `places`-Zeilen teilen sich denselben
+(Land, Slug). Die Schwesterfunktion `topCityParams` direkt darunter hat denselben Defekt und
+behauptet im Doc-Kommentar ausdrücklich „deduped top-N by population" — sie ist es nicht.
+
+**Der eigentliche Schaden ist nicht die Dublette:** zwei verschiedene Orte erzeugen dieselbe
+URL. Einer von beiden hat keine erreichbare Seite. Das ist ein Loch in der
+`is_shadowed`-Markierung, drei bekannte Fälle.
+
+---
+
+### B-3 · 5xx ist ein Last-Effekt, kein Routenfehler
+
+**Bestätigt als Klasse, Ursache noch offen.**
+
+- Im Sitemap-Audit (6 parallel): **4 von 15** `/pollen/<land>/<ort>` antworteten **503**.
+- Dieselben URLs sequenziell nachgeprüft: **6 von 6 HTTP 200**, 0,2–3,2 s.
+- Der Fehler ist also nicht an die Route gebunden, sondern an Gleichzeitigkeit bzw.
+  Cold-ISR-Miss mit Upstream-Abruf.
+
+**Wichtige Einschränkung dieser Messung:** Bei einem zweiten, gezielten Lauf (36 Pollen-URLs,
+6 parallel) kamen **3× 429** statt 503 — meine eigene IP lief in `limit_req zone=edge`
+(30 r/s, `$perip_key`). **Googlebot ist davon ausgenommen**: `deploy/nginx.conf` gibt
+IP-verifizierten Google-Netzen über `$google_verified` → `$perip_key` den leeren Schlüssel,
+und nginx überspringt bei leerem Schlüssel die Zone. Die Ausnahme ist IP-basiert, nicht
+User-Agent-basiert — genau so, wie es Phase B verlangt.
+
+Daraus folgt zweierlei:
+
+1. Die Phase-B-Sorge „unbeabsichtigte Googlebot-429" ist **konstruktiv ausgeschlossen**
+   (unter dem Vorbehalt, dass `/etc/nginx/runtime/google-nets*.map` auf der Maschine
+   tatsächlich befüllt ist — das kann ich von hier nicht prüfen).
+2. **Ich kann die 503-Rate nicht so messen, wie Googlebot sie erlebt**, weil ich gedrosselt
+   werde und Googlebot nicht. Die 459 aus GSC sind die einzige unverfälschte Messung dieser
+   Zahl, und dafür brauche ich die URL-Liste.
+
+---
+
+### B-4 · Alles andere im Sitemap-Audit ist sauber
+
+681 Sitemap-Ziele über alle 63 Kategorien, 42 Befunde — davon fallen 38 auf B-1 und 4 auf
+B-3. Konkret **sauber, 15/15**: `cities`, `climate`, `climate-risk`, `airports`, `countries`,
+`core`, `region-hubs`, `compare-picks`, `best-weather`, `flood-risk`, `travel` (EN!), `maps`,
+`variants`, `news`, `events` sowie **alle** `localized-*-cities`, `-climate`, `-countries`,
+`-events`, `-variants`.
+
+Null `NON-CANONICAL`, null 404, null Weiterleitungen in der Stichprobe.
+
+Einzelfall: `/mountains/trolltindene` ist noindex und steht in `mountains` **und** in allen
+vier `localized-*-mountains` — 5 URLs.
+
+---
+
+### B-5 · `climate-risk` und `flood-risk` stehen in der Sitemap, bekommen aber keinen internen Link
+
+**Bestätigt am Beispiel Berlin (Server-HTML, Googlebot-UA, 595 KB).**
+
+Die Stadtseite `/de/weather/germany/berlin` trägt **108 interne Links**, davon **25 mit
+Ortsbezug Berlin** über 15 Ansichten:
+
+`air-quality` · `best-time-to-visit` · `climate` · `farming-weather` · `fire-weather` ·
+`heat-stress` · `long-range-forecast` · `pollen` · `rain-nowcast` · `solar-weather` ·
+`uv-index` · `weather-history` · 4 Prognosevarianten (`hourly`, `tomorrow`, `weekend`,
+`14-days`) · 8 `weather-compare`-Paare · 2 Flughäfen (`ber`, `reb`).
+
+Die Prämisse von Phase D („verwaiste Seiten, fehlende interne Verlinkung") trifft für große
+Städte also **nicht** zu. Zwei Familien fehlen jedoch, und beide sind groß:
+
+| Familie | Sitemap-URLs | Berlin in der Sitemap? | Link von der Stadtseite |
+|---|---:|---|---|
+| `climate-risk` | 3.914 | ja, `/climate-risk/berlin` | **nein** (nur der nackte Hub) |
+| `flood-risk` | 4.302 | ja, `/flood-risk/germany/berlin` | **nein** (nur der nackte Hub) |
+
+Zusammen **8.216 URLs**, die ausschließlich über Sitemap und Hub erreichbar sind — keine
+Verbindung von der jeweils autoritativsten Seite des Ortes. Das ist genau das Profil von
+„Gefunden – zurzeit nicht indexiert" (137.961).
+
+Nicht verlinkt und das **zu Recht**: `surf-weather`, `mountain-weather`, `ski-weather`,
+`beach-weather` — Berlin liegt weder an der Küste noch im Gebirge. Die kontextabhängige
+Verlinkung arbeitet hier korrekt. `forecast-confidence`, `soaring-weather` und
+`air-quality-history` sind stillgelegt (noindex), ihr Fehlen ist ebenfalls richtig.
+
+**Noch zu prüfen:** ob das Muster über andere Städte und Sprachen hält. Eine Stichprobe über
+einen Ort beweist eine Lücke, nicht ihre Größe.
+
+---
+
+### Nebenbefund · Sprachweiterleitung im echten Browser
+
+Im lokalen Chrome (Browsersprache `de`) landet `https://weathervio.com/weather/germany/berlin`
+auf `/de/weather/germany/berlin`. Per `curl` ohne `Accept-Language` bleibt dieselbe URL
+englisch und self-canonical. Googlebot crawlt mit `en-US` aus US-Adressen und sieht damit die
+EN-Fassung — **kein Indexierungsrisiko**, aber es erklärt, warum eine Sichtprüfung im eigenen
+Browser andere URLs zeigt als jedes serverseitige Audit. Für alle weiteren Messungen gilt
+deshalb: `curl`, nicht der Browser.
+
+---
+
+## 3. Was der Prompt annimmt und was tatsächlich da ist
+
+Der Prompt plant Phasen C, F, G und K so, als müssten sie gebaut werden. Sie existieren:
+
+| Phase | Verlangt | Vorhandener Bestand |
+|---|---|---|
+| C (zentrale Indexentscheidung) | `determineIndexability()` bauen | `src/lib/seo/robots.ts`, 516 Z., 19 Exporte: `cityIndexRobots`, `primaryCityRobots`, `microNicheGate`, `cityDataRobotsLang`, `citySecondaryIndexableLang`, gestufte Schwellen 10k/50k/100k/300k/500k + Admin-Sitz-Ausnahme |
+| F (Sitemap-Audit) | automatisiertes Audit erstellen | `web/scripts/audit-sitemap-targets.mjs` — tut genau das, 164 Z., Exit 1 bei Befund |
+| F (Gatter) | noindex-URLs aus Sitemap halten | `src/lib/seo/sitemap-gate.ts` + 9 Testdateien |
+| G (hreflang) | Cluster prüfen | `sitemapHreflang` / `hreflangCluster` / `city-hreflang.ts`, Sitemap spiegelt die Seite bewusst zeichenweise |
+| K (Audit-System) | neu bauen | teilweise da; es fehlt die Seiten-Ebene (Title/H1/JSON-LD/Antwortzeit) |
+
+`src/lib/seo` umfasst **786 Dateien**. Die richtige Arbeit ist hier **nicht Neubau**, sondern
+das Schließen der wenigen dokumentierten Ausnahmen (B-1) und der undokumentierten (B-2).
+
+---
+
+## 4. Die 263.675 bekannten URLs gegen 142.122 Sitemap-URLs
+
+Die Zahlen dürfen nicht gleichgesetzt werden, und die Differenz ist erklärbar:
+
+- Sitemap: 142.122 eindeutige URLs (gemessen, deckungsgleich mit GSCs Meldung).
+- GSC bekannt: 263.675. Differenz **121.553**.
+- Google kennt URLs aus Links, aus alten Crawls und aus früheren Sitemap-Ständen weiter,
+  auch wenn sie heute nicht mehr gelistet sind. Der Rückgang von ~1,1–1,2 Mio. auf 263.675
+  ist daher **zunächst ein Rückgang bekannter URLs, kein Indexierungsverlust** — die
+  indexierten 49.309 sind davon unberührt.
+
+**Noch nicht belegt** und ohne die GSC-Exporte nicht belegbar: ob die 121.553 überwiegend
+die noindex-Seiten (70.151) plus zurückgezogene Varianten sind, oder ob darunter URLs liegen,
+die indexierbar sein sollten. Das ist die wichtigste offene Frage für Phase D.
+
+---
+
+## 5. Priorisierter Maßnahmenplan
+
+| # | Maßnahme | Phase | URLs | Risiko | Erfolgskriterium |
+|---|---|---|---|---|---|
+| 1 | `best-time-to-visit` ins lokalisierte Floor-Gatter, mit Ausnahme für kuratierte Ziele | F/C | ~10.500 | mittel | `audit-sitemap-targets --category=localized-*-travel` → 0 NOINDEX; kuratierte Ziele behalten ihre Alternates |
+| 2 | `DISTINCT` in `topCityPaths`/`topCityParams`; die 3 Slug-Kollisionen in `is_shadowed` auflösen | F | 12 (+3 Orte ohne Seite) | gering | Sitemap-Einträge = eindeutige Einträge |
+| 3 | `/mountains/trolltindene` — noindex-Grund klären, Seite oder Sitemap korrigieren | F | 5 | gering | sauber im Audit |
+| 4 | 5xx-Ursache: Pollen-Route unter Cold-Miss + Upstream-Abruf instrumentieren | B | ~459 | gering | Statuscode/Antwortzeit je Route erfasst |
+| 5 | Audit-Werkzeug um Title/H1/JSON-LD/Antwortzeit/hreflang-Reziprozität erweitern | K | alle | gering | ein Lauf, ein TSV, CI-tauglich |
+| 6 | Ranking statt Snippet: die EN-Städteseiten, die auf Position 60–80 Impressionen sammeln | H | ~220 | mittel | Position der gemessenen Suchanfragen |
+| 7 | Dataset-JSON-LD: Verlauf 3.300 → 399 erklären | I | ~2.900 | gering | belegte Ursache |
+| 8 | `climate-risk` und `flood-risk` von der Stadtseite verlinken (B-5) | D | ~8.200 | gering | jede Sitemap-URL dieser beiden Familien hat ≥ 1 internen Link |
+
+Reihenfolge 1 → 2 → 8 → 4 → 5 → 3 → 7 → 6.
+
+---
+
+## 6. Was ich von dir brauche
+
+Ohne diese drei Exporte bleibt ein Teil der Analyse Hypothese:
+
+1. **GSC → Seitenindexierung → „Serverfehler (5xx)" → Exportieren.** 459 URLs. Damit kann ich
+   die 5xx auf Routenfamilien zurückführen, statt auf meine eigene gedrosselte Messung.
+2. **Dasselbe für „Nicht gefunden (404)"** (151) und **„Durch noindex ausgeschlossen"** (bis
+   1.000 Zeilen exportierbar). Mit letzterem beantworte ich, wie viel der 70.151
+   beabsichtigt ist.
+3. **GSC → Leistung → Seiten → Exportieren**, 3 Monate. Damit finde ich die Seiten, bei denen
+   Rankingarbeit überhaupt lohnt.
+
+Lege die Dateien irgendwo ab und nenne mir den Pfad.
+
+---
+
+## 7. Sitzungsschnitt
+
+- **Sitzung 1 (diese):** Phase A — Bestandsaufnahme, Messungen, Befunde B-1 bis B-4.
+- **Sitzung 2:** Maßnahme 1 + 2 — die zwei bestätigten Sitemap-Defekte, mit Tests.
+- **Sitzung 3:** Phase B — 5xx-Ursache, sobald die GSC-URL-Liste vorliegt.
+- **Sitzung 4:** Phase K — Audit-Werkzeug ausbauen, Vorher-Nachher-Basis festschreiben.
+- **Sitzung 5+:** je Sprache und je Ansicht, wie vorgegeben — Reihenfolge nach indexierbarer
+  Fläche, nicht nach Sitemap-Größe.
+
+**Nichts davon ist deployt.** Es wurde in dieser Sitzung kein Produktionscode geändert.
