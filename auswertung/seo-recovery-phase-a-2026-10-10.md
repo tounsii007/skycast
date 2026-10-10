@@ -499,6 +499,67 @@ Ausweisung fallen zwei Tests, ohne die `null`-Bedingung fällt der, der die Zusa
 
 ---
 
+### B-9 · Die Sitemap ist nicht stabil — 10.800 URLs in viereinhalb Stunden, ohne Deploy
+
+**Gemessen 10.10.2026, zweimal vollständig gezählt: 11:40 und 16:15.** Dieselben 63
+Child-Sitemaps, kein Deploy dazwischen (Produktion lief durchgehend v1.40.94).
+
+| | 11:40 | 16:15 | |
+|---|---:|---:|---|
+| URL-Einträge gesamt | 142.134 | **131.334** | **−10.800** |
+| `localized-ja-travel-1` | 3.633 | 1.052 | −2.581 |
+| `localized-ko-travel-1` | 3.633 | 956 | −2.677 |
+| `localized-vi-travel-1` | 3.633 | 982 | −2.651 |
+| `localized-zh-travel-1` | 3.633 | 1.152 | −2.481 |
+| **`news-0`** | **411** | **3** | **−408** |
+| `cities-5`, `cities-6` | | | −1 je |
+
+56 der 63 Chunks sind unverändert. Der EN-Zwilling `travel-1` ebenfalls — es trifft nur die
+lokalisierten.
+
+#### B-9a · Die News-Sitemap hat 99,3 % verloren, und die Seiten leben
+
+Von 411 News-URLs stehen noch **drei** drin, und es sind andere als vorher. Verschwunden ist
+unter anderem `/weather-news/storm-germany` — **eine der fünf meistgeklickten Seiten der ganzen
+Domain** (Sturm Deutschland, 7 Klicks in drei Monaten).
+
+Die Seiten sind nicht weg, und sie sind nicht dünn:
+
+| | HTTP | Robots | `<tr>` | `<h2>` | in Sitemap |
+|---|---|---|---:|---:|---|
+| `storm-germany` | 200 | **indexierbar** | 31 | 10 | **nein** |
+| `heatwave-ontario` | 200 | indexierbar | 31 | 9 | ja |
+
+Die ausgeschlossene Seite hat **mehr** Inhalt als die gelistete.
+
+**Ursache:** `indexableNewsSlugs` (news-ranking.ts) filtert die Themen danach, ob im geteilten
+Cache ein „last good"-Zeiger (`news-rank:<slug>`) liegt — **nicht danach, ob die Seite etwas
+kann**. Der Kommentar nennt den Handel ausdrücklich: „ON A COLD CACHE THIS RETURNS NOTHING, and
+that is the intended trade". Richtig für einen kalten Start nach einem Deploy. Falsch für
+diesen Fall: der Zustand hält seit mindestens viereinhalb Stunden, also über rund achtzehn
+Memo-Fenster — die Zeiger sind nicht kalt, sie sind **weg** (Redis-Verdrängung ist der
+naheliegende Verdacht, vgl. die Notiz zum ausgelagerten Redis).
+
+**Und der vorhandene Wächter greift nicht.** `buildCategories` kürzt das 15-Minuten-Memo, wenn
+das News-Ergebnis leer ist — `newsIsEmpty` prüft `length === 0`. **Drei ist nicht null.** Der
+Wächter wurde nach dem Vorfall vom 28.08.2026 gebaut, bei dem exakt null Themen herauskamen; der
+eingebrochene, aber nicht leere Fall war nicht vorgesehen und fällt still durch.
+
+#### Was das für jede frühere Messung bedeutet
+
+Jede Aussage über „die Sitemap" gilt nur für den Zeitpunkt ihrer Messung. Der Abnahmelauf, der
+`localized-ja-travel` als **clean** meldete, hatte recht — für die Liste, die zu dem Zeitpunkt
+ausgeliefert wurde. Dieselbe Kategorie enthielt um 11:40 nachweislich 14 von 22 geprüften
+`noindex`-Seiten, und `/ja/best-time-to-visit/preston` ist auch jetzt noch `noindex` (im lokalen
+Chrome gegengeprüft). Die Stichprobe hat ihn nur nicht mehr getroffen, weil die Liste geschrumpft
+ist und die gleichmäßige Spreizung dadurch auf den bevölkerungsstarken Kopf rutscht.
+
+**Folgerung für die Abnahme:** ein einzelner grüner Lauf ist kein Nachweis. Eine Sitemap, deren
+Umfang sich an einem Nachmittag um 7,6 % ändert, braucht eine Zählung über die Zeit, nicht eine
+Stichprobe zu einem Zeitpunkt.
+
+---
+
 ## 3. Was der Prompt annimmt und was tatsächlich da ist
 
 Der Prompt plant Phasen C, F, G und K so, als müssten sie gebaut werden. Sie existieren:

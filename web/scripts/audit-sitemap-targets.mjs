@@ -38,10 +38,26 @@ const ONLY = args.category ?? null;
 // Politeness: the crawl-log shows the production box answering cold ISR misses in 1–2 s, and this
 // deliberately samples the long tail, which is all cold. Six at a time is well under what the
 // Ahrefs audit itself was configured for (100 URL/min).
-const CONCURRENCY = 6;
+//
+// ABER SECHS IST FUER EINEN GROSSEN DURCHLAUF ZU VIEL, gemessen am 10.10.2026: 36 Pollen-URLs
+// mit sechs gleichzeitig ergaben 3 x HTTP 429 — die eigene Drossel (`limit_req zone=edge`,
+// 30 r/s auf `$perip_key`). Googlebot haengt dort nicht drin, diese Sonde schon. Ein Lauf ueber
+// alle Kategorien mit 40 Zielen je Kategorie produziert so Befunde, die nur die eigene Bremse
+// sind. `--concurrency=3` fuer Abnahmelaeufe, die Vorgabe 6 bleibt fuer schnelle Stichproben.
+const CONCURRENCY = Number(args.concurrency ?? 6);
 const TIMEOUT_MS = 30_000;
 
 async function get(url) {
+  const r = await getOnce(url);
+  // Eine Pause, die laenger ist als das Fenster der Drossel — danach ist die Antwort wieder eine
+  // ueber die SEITE. Nur einmal: wer zweimal 429 bekommt, misst zu schnell, und das soll sichtbar
+  // bleiben statt wegretried zu werden.
+  if (r.status !== 429) return r;
+  await new Promise((res) => setTimeout(res, 2500));
+  return getOnce(url);
+}
+
+async function getOnce(url) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
   try {
@@ -82,6 +98,11 @@ const markup = (html) => html.replace(/<script[\s\S]*?<\/script>/gi, " ");
 const sameUrl = (a, b) => a.replace(/\/$/, "") === b.replace(/\/$/, "");
 
 function verdictOf(url, res) {
+  // 429 IST KEIN BEFUND UEBER DIE SEITE, sondern einer ueber den Abrufer: die eigene Drossel hat
+  // abgewiesen, bevor irgendetwas gerendert wurde. Als NOT-200 gezaehlt verwandelt sich jede zu
+  // schnelle Messung in eine Liste kaputter URLs. `get()` wiederholt sie einmal nach einer Pause;
+  // bleibt es dabei, wird sie eigens ausgewiesen und NICHT zu den Befunden gezaehlt.
+  if (res.status === 429) return "THROTTLED (429 — eigene Drossel, kein Seitenbefund)";
   if (res.status !== 200) return res.status === 0 ? "NOT-200 (timeout)" : `NOT-200 (${res.status}${res.location ? ` → ${res.location}` : ""})`;
   const h = markup(res.body);
   const robots = /<meta[^>]+name="robots"[^>]+content="([^"]*)"/i.exec(h)?.[1] ?? "";
@@ -129,11 +150,17 @@ console.log(`${BASE} — ${chunks.length} chunks in ${byCategory.size} categorie
 
 const findings = [];
 let checked = 0;
+let throttledTotal = 0;
 
 for (const [category, files] of [...byCategory].sort()) {
   // One chunk per category is enough for a sample and keeps the run to minutes; a category with a
   // systematic defect shows it in any chunk, and a per-chunk sweep is what --category is for.
-  const picked = ONLY ? files : files.slice(0, 1);
+  // `--all-chunks` hebt die Ein-Chunk-Regel auf, und fuer eine ABNAHME ist das noetig: ein
+  // Defekt, der nur einen Teil der Orte trifft — eine Bevoelkerungsschranke, eine Datenluecke in
+  // einer Region —, sitzt nicht gleichmaessig ueber den Chunks. Die Berg-Datenluecke vom
+  // 10.10.2026 traf 36 von 1.550 Gipfeln, also 2,2 %; eine Stichprobe von 15 findet sie mit rund
+  // einem Drittel Wahrscheinlichkeit. `cities` hat sieben Chunks.
+  const picked = ONLY || args["all-chunks"] ? files : files.slice(0, 1);
   const urls = [];
   for (const f of picked) {
     const chunk = await get(f);
@@ -146,14 +173,21 @@ for (const [category, files] of [...byCategory].sort()) {
   const picks = sample(urls, PER_CATEGORY);
   const results = await mapLimit(picks, CONCURRENCY, async (u) => ({ url: u, verdict: verdictOf(u, await get(u)) }));
   checked += picks.length;
-  const bad = results.filter((r) => r.verdict);
+  // Die Gedrosselten ZUERST heraustrennen: sie sind keine Aussage ueber die Seite, sondern ueber
+  // den Abrufer, und als Befund gezaehlt verwandeln sie einen zu schnellen Lauf in eine Liste
+  // kaputter URLs. Gemeldet werden sie trotzdem — verschweigen waere die andere Haelfte des
+  // Fehlers, denn ein Lauf mit vielen 429 hat diese Ziele NICHT geprueft.
+  const throttled = results.filter((r) => r.verdict?.startsWith("THROTTLED"));
+  const bad = results.filter((r) => r.verdict && !r.verdict.startsWith("THROTTLED"));
+  throttledTotal += throttled.length;
   for (const b of bad) findings.push({ category, url: b.url, verdict: b.verdict });
   const flag = bad.length ? `${bad.length} FINDINGS` : "clean";
-  console.log(`${category.padEnd(22)} ${String(picks.length).padStart(4)} checked   ${flag}`);
+  const thr = throttled.length ? `  (${throttled.length} x 429 UNGEPRUEFT)` : "";
+  console.log(`${category.padEnd(22)} ${String(picks.length).padStart(4)} checked   ${flag}${thr}`);
   for (const b of bad) console.log(`    ${b.verdict}\n      ${b.url}`);
 }
 
-console.log(`\n${checked} URLs checked, ${findings.length} findings.`);
+console.log(`\n${checked} URLs checked, ${findings.length} findings${throttledTotal ? `, ${throttledTotal} UNGEPRUEFT (429 — mit --concurrency=2 wiederholen)` : ""}.`);
 
 if (args.out) {
   const { writeFileSync } = await import("node:fs");
@@ -161,4 +195,6 @@ if (args.out) {
   console.log(`report → ${args.out}`);
 }
 
-process.exit(findings.length ? 1 : 0);
+// Exit 1 auch bei Ungeprueften: ein Lauf, der einen Teil seiner Ziele nie gesehen hat, darf keine
+// Freigabe erteilen — sonst ist die gruenste Antwort die, die am wenigsten geprueft hat.
+process.exit(findings.length || throttledTotal ? 1 : 0);
