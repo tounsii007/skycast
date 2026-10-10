@@ -182,8 +182,21 @@
 // bei diesen 347 hat niemand gefragt. Die Vorlagen behandeln beides gleich und überspringen die
 // Form — ein falscher Satz kann daraus also nicht entstehen, nur ein fehlender.
 //
-// Ein eigener Lauf für dieses Band ist der nächste Hebel, und zwei Dinge daran sind VORHER zu
-// klären, weil sie den Lauf anders machen als diesen:
+// EIN EIGENER LAUF FÜR DIESES BAND IST NICHT DER NÄCHSTE HEBEL, und das ist nachgesehen statt
+// angenommen. Die Aufteilung ist scharf: alle 229 Zeilen MIT Monat liegen ab 50.000, alle 347
+// OHNE darunter, und die drei Ansichten, die einen Monat tragen (`climate`, `history`,
+// `longrange`), sind für dieses Band ausnahmslos noindex —
+//
+//     `SECONDARY_CITY_MIN_POP` in robots.ts ist 50.000, und die Sitz-Ausnahme, die unter dieser
+//     Schranke sonst Seiten rettet, gilt NUR für `primaryCityRobots`: jeder andere Aufrufer von
+//     `cityIndexRobots` ist eine Sekundär-Vertikale und bekommt `seatExemption` nicht
+//     ([[ansichtstitel-brauchen-die-indexfrage-zuerst]]). `history` und `longrange` sind
+//     obendrein weltweit stillgelegt.
+//
+// Ein Monat für diese 347 Zeilen erschiene also auf keiner indexierbaren Seite. Das macht ihn
+// nicht wertlos — ein Leser, der dort landet, liest ihn —, aber es stellt ihn hinter alles, was
+// eine Indexseite verbessert. Wer den Lauf trotzdem ausdehnt, hat zwei Dinge VORHER zu klären,
+// weil sie ihn anders machen als diesen:
 //
 //   • DIE KOORDINATEN. Dieser Lauf hat sie über `latin` aus `nearby-pool.ts` geholt, und das
 //     deckt nur Orte ab 30.000 Einwohnern. Für die 145 Zeilen darunter gibt es dort keine Zeile,
@@ -194,6 +207,11 @@
 //     die 60 und 35 km aufzuweiten: Тольятти hat `hottest` hier um EINEN Kilometer verloren
 //     (nächste brauchbare Reihe 61,0 km), und eine Schranke, die man bei schlechterer Abdeckung
 //     nachlässt, ist keine Schranke.
+//
+// DER HEBEL, DER STATTDESSEN OFFEN IST: die 100 gemessenen Lücken liegen ALLE ab 50.000, also auf
+// Seiten, die indexieren. Челябинск, Тольятти, Липецк, Ульяновск, Иваново, Белгород und Калуга
+// stehen darunter. Sie brauchen keine neue Regel, sondern eine Reihe, die ihre eigene Station
+// liefert — und bei Тольятти reicht dafür ein Kilometer.
 //
 // `prep` und `gen` sind LITERALE, obwohl die Deklination weitgehend regelhaft ist. Der Grund
 // steht in scratchpad/morph.mjs und in der Messung: vier Klassen brechen jede einfache Regel, und
