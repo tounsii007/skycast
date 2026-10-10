@@ -455,7 +455,7 @@ describe("russische Ortsschicht: jede Vorlage für jeden Ort", () => {
         const a = FORMEN[k];
         if (a.pron !== soll.pron) falsch.push(`${a.pron} стоит`);
         // MIT dem Schlusspunkt, und das ist kein Schönheitsschritt: «сама» ENTHÄLT «сам» als
-        // Teilzeichenkette, und eine Wortgrenze gibt es hier nicht — `` ist in JavaScript über
+        // Teilzeichenkette, und eine Wortgrenze gibt es hier nicht — `\b` ist in JavaScript über
         // [A-Za-z0-9_] definiert und kennt keine kyrillische ([[waechter-wortgrenze-ist-ascii]]).
         // Die erste Fassung dieses Wächters meldete darum alle 17 Stanizen und Dörfer, obwohl im
         // Text korrekt «усиливает сама.» stand. Der Punkt ist die Grenze, die es hier gibt.
