@@ -56,7 +56,7 @@ import { gbCityCopy } from "@/lib/seo/gb-city-copy";
 import { gbViewTitle } from "@/lib/seo/gb-city-copy";
 import { usViewTitle } from "@/lib/seo/us-city-copy";
 import { capitalCityCopy, capitalViewTitle } from "@/lib/seo/capital-city-copy";
-import { naCityCopy } from "@/lib/seo/nafrica-en-city-copy";
+import { naCityCopy, naViewTitle } from "@/lib/seo/nafrica-en-city-copy";
 import { auCityCopy, auViewTitle } from "@/lib/seo/au-city-copy";
 import { CitySuggestions } from "@/components/seo/CitySuggestions";
 import { ShuffledDestinations } from "@/components/seo/ShuffledDestinations";
@@ -216,6 +216,13 @@ export async function bestTimeMetadata(segments: string[], lang: string): Promis
   const title = gbViewTitle("besttime", p.name, lang, { countryCode: p.countryCode, slug: p.slug })
     ?? usViewTitle("besttime", p.name, lang, { countryCode: p.countryCode, slug: p.slug })
     ?? auViewTitle("besttime", p.name, lang, { name: p.name, countryCode: p.countryCode, slug: p.slug })
+    // Und fuer Nordafrika auf Englisch, aber NUR fuer 60 der 286 Orte: `best time to visit` ist
+    // ueber die zwoelf Monatsorte 7 von 12 auf Rang 1, und `best month` kam dort 8 von 12 LEER
+    // zurueck — „Best Month" ist also nicht die Wendung. Fuer die uebrigen 226 antwortet
+    // naViewTitle absichtlich `undefined`: ihre Leiter wuerde die gemeinsame Vorlage Wort fuer
+    // Wort wiederholen, und eine Dopplung ist keine Verbesserung. Siehe
+    // lib/seo/nafrica-en-city-copy (naViewTitle, der `besttime`-Zweig).
+    ?? naViewTitle("besttime", p.name, lang, { name: p.name, countryCode: p.countryCode, slug: p.slug })
     ?? capitalViewTitle("besttime", p.name, lang, { name: p.name, countryCode: p.countryCode, slug: p.slug })
     ?? nlViewTitle("besttime", p.name, lang, { name: p.name, countryCode: p.countryCode, slug: p.slug })
     // Und auf Finnisch, aus demselben Grund wie im Niederlaendischen: „ilmasto <kaupunki>" ist
@@ -560,7 +567,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
         {/* The place's own evergreen paragraph (sun geometry, latitude, day length). It needs no
             climate brief at all and was being thrown away with it — the degraded page is where a
             paragraph of real, place-specific text is worth MOST, not least. */}
-        <ViewProse paragraphs={[sunContext, deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, plContext, fiContext, itContext, esContext, jaContext, elContext, ruContext, svContext, trContext, daContext]} />
+        <ViewProse paragraphs={[sunContext, deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, brContext, lusoContext, capContext, naContext, auContext, nlContext, plContext, fiContext, itContext, esContext, jaContext, elContext, ruContext, svContext, trContext, daContext]} />
         <div className="flex flex-wrap gap-2">
           {climateHref && secondaryIndexable && (
             <Link href={climateHref} className="chip">{t("unavailableLink")}</Link>
@@ -961,8 +968,13 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
       {holidayPool.length > 0 && (
         <HolidayCompareStrip pool={holidayPool} initial={holidayInitial} lang={lang} />
       )}
-      {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[sunContext, deContext, alpineContext, usContext, gbContext, frContext, ptContext, capContext, auContext, nlContext, fiContext, itContext, esContext, jaContext, elContext, svContext, trContext]} />
+      {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse.
+          DIESE LISTE UND DIE DES DEGRADIERTEN ZWEIGS (oben) MUESSEN DIESELBEN SEIN. Sie waren es
+          nicht: jede neue Sprachschicht wurde in die ERSTE Liste der Datei eingehaengt, und das
+          ist die des Fallbacks — der volle Zweig, den fast jeder Besucher sieht, verlor so
+          Maghreb, Nordafrika, Polnisch, Russisch und Daenisch. `view-prose-wiring.test.ts`
+          vergleicht die Listen jetzt Zeichen fuer Zeichen. */}
+      <ViewProse paragraphs={[sunContext, deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, brContext, lusoContext, capContext, naContext, auContext, nlContext, plContext, fiContext, itContext, esContext, jaContext, elContext, ruContext, svContext, trContext, daContext]} />
       <FaqList faqs={faqs} lang={lang} />
       {/* Single pre-footer ad (the mid-page unit above already covers this page); keeps ad
           density — and CLS/CWV headroom — sensible on an otherwise strong SEO page. */}

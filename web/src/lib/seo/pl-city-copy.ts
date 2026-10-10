@@ -156,6 +156,41 @@ interface Szablony {
  * byłoby równie nieprawdziwe. Szablon nie może więc rodzaju ZNAĆ; fiszka go zna, a
  * pl-city-copy.test.ts trzyma to słowo poza szablonami.
  */
+/** Wody STOJĄCE z całej tabeli: morze, zalewy, jeziora i zbiorniki zaporowe.
+ *
+ *  Lista jest JAWNA i nie wyprowadzona z nazwy, tak samo jak WODY_Z_TEMPERATURA i z tego
+ *  samego powodu: regex na „jezioro ” złapie każde jezioro, ale nie złapie Bałtyku ani
+ *  Zbiornika Rybnickiego, a regex na „Zalew” nie odróżni zalewu od rzeki o nazwie, która
+ *  tak się zaczyna. Strażnik sprawdza, że KAŻDA woda z fiszek jest tu albo świadomie
+ *  pominięta jako płynąca – pominięcie przez nieuwagę jest wtedy widoczne. */
+/** Wody, nad którymi zdanie o FALI i o temperaturze MORZA jest prawdziwe: otwarty Bałtyk,
+ *  zatoka i zalew. Jezioro tu nie wchodzi – fala na jeziorze rynnowym to inne zjawisko i ma
+ *  własne zdania w fiszkach tych miejscowości. */
+export const WODY_MORSKIE: ReadonlySet<string> = new Set([
+  "Bałtyk",
+  "Zatoka Gdańska",
+  "Zalew Szczeciński",
+]);
+
+export const WODY_STOJACE: ReadonlySet<string> = new Set([
+  "Bałtyk",
+  "Zatoka Gdańska",
+  "Zalew Szczeciński",
+  "jezioro Dąbie",
+  "Zbiornik Rybnicki",
+  "jezioro Niegocin",
+  "jezioro Czos",
+  "jezioro Domowe",
+  "jezioro Drwęckie",
+  "jezioro Jeziorak",
+  "jezioro Charzykowskie",
+  "jezioro Trzesiecko",
+  "jezioro Raduń",
+  "jezioro Nowogardzkie",
+  "jezioro Necko",
+  "jezioro Ełckie",
+]);
+
 const SZABLONY: Record<PlCityView, Szablony> = {
   // ── STRONA GŁÓWNA ────────────────────────────────────────────────────────────────────────
   // Pojawia się TYLKO tam, gdzie miejscowość nie ma portretu pisanego ręcznie
@@ -188,7 +223,12 @@ const SZABLONY: Record<PlCityView, Szablony> = {
       "Czy {wLoc} spadnie deszcz w najbliższych godzinach, zależy nie tylko od frontu, ale i od tego, gdzie miejscowość leży: {polozenie}. {mechanika}. Dlatego komórka widoczna na radarze kilkanaście kilometrów dalej nie musi tu dotrzeć.",
       "{city}{dzielnicaOf} leży {polozenie}, a radar pokazuje tylko, gdzie opad JEST – nie gdzie będzie za godzinę. {mechanika}. O tym drugim rozstrzyga układ terenu, nie sam obraz z radaru.",
       "Burze {wLoc} rzadko przychodzą gotowe z daleka; częściej rozwijają się nad samym miejscem. Miejscowość leży {polozenie}. {mechanika}. Stąd skok od pogody suchej do ulewy bywa tu kwestią kwadransa.",
-      "To, jak szybko komórka burzowa przechodzi nad {gen}, wynika z położenia: {polozenie}. {mechanika}. Radar mówi więc o kierunku i tempie, a nie tylko o tym, że coś nadchodzi.",
+      // „nad” RZĄDZI NARZĘDNIKIEM, a {gen} jest dopełniaczem — stało tu „przechodzi nad {gen}”
+      // i dawało „przechodzi nad Radomia”, „nad Kuźnicy”, „nad gminy Bogatynia”. Ten błąd
+      // wyszedł z PRZECZYTANIA akapitu, nie z testu, i stał na produkcji od v1.40.65, czyli
+      // dotyczył także pierwszej partii. Fiszka narzędnika nie nosi (nie potrzebuje go nigdzie
+      // indziej), więc poprawka wyjmuje przyimek, zamiast dopisywać ósmą formę do tabeli.
+      "To, jak szybko komórka burzowa przechodzi {wLoc}, wynika z położenia: {polozenie}. {mechanika}. Radar mówi więc o kierunku i tempie, a nie tylko o tym, że coś nadchodzi.",
       "{city} leży {polozenie}{wojW}, i to przesądza, którą stroną wchodzi tu opad. {mechanika}. Dwie dzielnice mogą przy jednej burzy dostać zupełnie różne sumy deszczu.",
     ],
   },
@@ -272,10 +312,16 @@ const SZABLONY: Record<PlCityView, Szablony> = {
   // ── NAJLEPSZY CZAS NA WYJAZD ─────────────────────────────────────────────────────────────
   besttime: {
     bazowe: [
-      "Kiedy najlepiej jechać {wLoc}, zależy od tego, co ma się udać – a nie od jednego najlepszego miesiąca. {city} leży {polozenie}. {mechanika}. To przesądza, który miesiąc daje tu najwięcej pogodnych dni.",
+      // Trzeci raz ten sam rząd przypadka i trzeci raz znalazło go czytanie: „jechać {wLoc}”
+      // dawało „jechać w Ostrowi Mazowieckiej” i „jechać na Osiedlu Powstańców Śląskich”.
+      "Kiedy najlepiej jechać do {gen}, zależy od tego, co ma się udać – a nie od jednego najlepszego miesiąca. {city} leży {polozenie}. {mechanika}. To przesądza, który miesiąc daje tu najwięcej pogodnych dni.",
       "{city}{dzielnicaOf} leży {polozenie}, więc sezon układa się tu inaczej niż po drugiej stronie kraju. {mechanika}. Miesiąc po miesiącu widać, gdzie ciepło spotyka się z suchą pogodą.",
       "Najwygodniejsza pora {wLoc} wypada tam, gdzie kończy się chłód, a nie zaczęły jeszcze opady. Miejscowość leży {polozenie}. {mechanika}.",
-      "O tym, kiedy warto przyjechać {wLoc}, decyduje układ, nie kalendarz: {polozenie}. {mechanika}. Dwa tygodnie różnicy w terminie bywają tu ważniejsze niż wybór między dwoma miesiącami.",
+      // „przyjechać” RZĄDZI „do + dopełniacz”, nie miejscownikiem: stało tu „przyjechać
+      // {wLoc}” i dawało „przyjechać w Kuźnicy”, „przyjechać w gminie Police”. Drugi raz ta
+      // sama klasa błędu i drugi raz znalazło go czytanie — czasownik ruchu nie bierze tej
+      // formy, którą fiszka trzyma dla miejsca spoczynku.
+      "O tym, kiedy warto przyjechać do {gen}, decyduje układ, nie kalendarz: {polozenie}. {mechanika}. Dwa tygodnie różnicy w terminie bywają tu ważniejsze niż wybór między dwoma miesiącami.",
     ],
   },
 
@@ -573,8 +619,69 @@ export function plSzablon(view: PlCityView, city: string, f: PlMiejsceFakty, zia
   // morskie, ale to jest pytanie o siatkę modelu, na które tutaj nie ma odpowiedzi. Zdanie o
   // fali pod miejscowością na Wyżynie Łódzkiej byłoby bzdurą, a szablon tej różnicy nie widzi
   // – fiszka widzi.
-  if (view === "surf" && f.strefa !== "baltyk") return null;
-  const wszystkie = f.woda ? [...pool.bazowe, ...(pool.woda ?? [])] : [...pool.bazowe];
+  // ── MORZE PISZE TYLKO TAM, GDZIE JEST MORZE — A STREFA TO ZA MAŁO (10.10.2026) ───────────
+  //
+  // Stało tu `f.strefa !== "baltyk"`, i to była brama o jedno sito za szeroka. Strefa
+  // `baltyk` znaczy w tej tabeli „pas nadmorski i jego bezpośrednie zaplecze”, więc obejmuje
+  // Szczecin, Stargard trzydzieści pięć kilometrów od brzegu, Elbląg, Słupsk i Koszalin, a po
+  // drugiej partii także gminy nad dolną Odrą i górny taras Gdańska. Zdanie o fali i o
+  // temperaturze morza jest tam nieprawdziwe. Przeczytane, nie wytestowane:
+  //
+  //     „Temperatura morza w gminie Gryfino idzie za powietrzem z opóźnieniem…”
+  //      – gmina Gryfino leży nad Odrą, sześćdziesiąt kilometrów od otwartego morza
+  //
+  // Decyduje więc FISZKA, nie strefa, i decyduje tym, co w niej stoi: morze, zatoka albo
+  // zalew w polu `woda`. Zostaje przy tym siedem wierszy – Gdańsk, Gdynia, Sopot, Przymorze
+  // Wielkie, Kołobrzeg, Świnoujście i gmina Police – i każdy z nich leży naprawdę nad wodą,
+  // na której wiatr robi falę. To ta sama reguła, co przy „dużej wodzie” i przy zlewni:
+  // twierdzenie szablonu musi mieć pokrycie w fiszce.
+  if (view === "surf" && !(f.woda && WODY_MORSKIE.has(f.woda))) return null;
+  // ── JEZIORO NIE MA ZLEWNI POWYŻEJ, A MORZE NIE MA WODOWSKAZU (10.10.2026) ────────────────
+  //
+  // Pula `woda` była pisana dla RZEKI, bo pierwsza partia miała w tym polu prawie wyłącznie
+  // rzeki. Druga przyniosła morze, zalew i trzynaście jezior – i trzy szablony z tej puli
+  // zrobiły się wtedy nieprawdziwe. Przeczytane, nie wytestowane:
+  //
+  //     „Bałtyk reaguje w Kołobrzegu na opad z opóźnieniem, które zależy od długości i
+  //      spadku zlewni powyżej”
+  //     „Stan wody jeziora Jeziorak w Iławie mówi o tym, co padało w zlewni”
+  //     „Bałtyk jest w Kołobrzegu najbardziej widocznym kanałem ryzyka: … wyższe szczyty na
+  //      wodowskazie”
+  //
+  // I nie jest to wyłącznie sprawa drugiej partii: PIERWSZA niosła już jezioro Dąbie na
+  // Prawobrzeżu i Zbiornik Rybnicki w Rybniku, czyli ten sam defekt na dwóch stronach stał na
+  // produkcji od v1.40.65. Zdania o zlewni i wodowskazie pisze więc odtąd tylko woda PŁYNĄCA;
+  // dla stojącej zostaje pula bazowa, która o rzece nic nie twierdzi. Pytanie o TEMPERATURĘ
+  // wody pozostaje bez zmian – ono dla jeziora jest nawet trafniejsze niż dla rzeki.
+  // ── A „DUŻA WODA” WYMAGA DUŻEJ WODY (10.10.2026) ─────────────────────────────────────────
+  //
+  // Druga połowa tego samego ustalenia, i ta dotyczy PIERWSZEJ partii mocniej niż drugiej.
+  // Szablony `weather` i `climate` z puli wody mówią o bezwładności cieplnej – „duża woda
+  // opóźnia zarówno ocieplenie wiosną, jak i wychłodzenie w jesieni”, „woda nagrzewa się
+  // wolniej od lądu”. To jest prawda o zatoce, jeziorze i Wiśle, a nieprawda o strumieniu
+  // szerokości kilku metrów. Przeczytane, nie wytestowane:
+  //
+  //     „Na przebieg roku we Wrześni wpływa Wrześnica: duża woda opóźnia…”
+  //      – a dwa zdania dalej ta sama Wrześnica „latem niemal zanika”
+  //     „Na przebieg roku w Radomiu wpływa Mleczna: duża woda…”   (pierwsza partia, v1.40.65)
+  //
+  // Kryterium już istnieje i nie trzeba wymyślać drugiego: WODY_Z_TEMPERATURA to dokładnie
+  // lista wód o własnej bezwładności cieplnej – po to została napisana. Pula wody wchodzi
+  // więc tylko tam, gdzie jej twierdzenie jest prawdziwe:
+  //
+  //     weather, climate        – woda musi mieć BEZWŁADNOŚĆ CIEPLNĄ (morze, zalew, jezioro,
+  //                               zbiornik, wielka rzeka)
+  //     flood, climaterisk      – woda musi PŁYNĄĆ (zlewnia powyżej, wodowskaz)
+  //
+  // Małe cieki (Mleczna, Wrześnica, Srebrna, Utrata…) zostają więc przy puli bazowej w opisie
+  // roku, a swoje zdanie dostają tam, gdzie są naprawdę ważne: przy stanie wody.
+  const zlewniowy = view === "flood" || view === "climaterisk";
+  const bezwladnosciowy = view === "weather" || view === "climate";
+  const wodaPasuje =
+    !!f.woda &&
+    !(zlewniowy && WODY_STOJACE.has(f.woda)) &&
+    !(bezwladnosciowy && !maTemperature(f.woda));
+  const wszystkie = [...pool.bazowe, ...(wodaPasuje ? (pool.woda ?? []) : [])];
   // Ten sam powód, co przy wybor(): parzystość nagiego stableHash jest parzystością sumy
   // znaków, a dwa miejsca o tej samej parzystości ciągnęłyby na KAŻDYM widoku to samo zdanie
   // strefowe. Zmieszanie zamienia to w prawdziwe losowanie.
@@ -791,6 +898,31 @@ const WODY_Z_TEMPERATURA: ReadonlySet<string> = new Set([
   "Łyna",
   "Prosna",
   "Czarna Hańcza",
+  // ── DRUGA CZĘŚĆ: MORZE, ZALEW I JEZIORA ──────────────────────────────────────────────────
+  //
+  // Pierwsza partia nie miała ani jednego wiersza nad otwartym morzem ani nad jeziorem
+  // rynnowym – stąd ta lista była wtedy listą wielkich rzek i jednej zatoki. Druga przynosi
+  // Kołobrzeg, Świnoujście, Zalew Szczeciński i trzynaście jezior, a przy nich pytanie o
+  // temperaturę wody jest DOKŁADNIE tym, o co ktoś pyta: nad jeziorem i nad plażą pyta się o
+  // temperaturę, a nie o stan wody, i jest to odwrotnie niż nad małym ciekiem pod Radomiem,
+  // od którego ta reguła się zaczęła.
+  //
+  // Nadal nie jest to „każda woda z fiszki”: Mławka, Rokitnica, Utrata, Pisia Gągolina,
+  // Srebrna, Wrześnica, Jabłonka, Leśnica, Włodzica, Pełcznica, Piława i reszta małych cieków
+  // zostają przy pytaniu o STAN WODY, bo dla nich ono jest ostrzejsze i prawdziwsze.
+  "Bałtyk",
+  "Zalew Szczeciński",
+  "jezioro Niegocin",
+  "jezioro Czos",
+  "jezioro Domowe",
+  "jezioro Drwęckie",
+  "jezioro Jeziorak",
+  "jezioro Charzykowskie",
+  "jezioro Trzesiecko",
+  "jezioro Raduń",
+  "jezioro Nowogardzkie",
+  "jezioro Necko",
+  "jezioro Ełckie",
 ]);
 
 function maTemperature(woda: string): boolean {
@@ -816,7 +948,24 @@ export function plCityFaq(
   if (f.woda && f.wodaGen && maTemperature(f.woda)) {
     faq.push({
       q: `Jaka jest temperatura wody ${f.wodaGen}?`,
-      a: `Woda idzie za powietrzem z opóźnieniem jednego do dwóch miesięcy: najzimniejsza jest pod koniec zimy, długo po najmroźniejszych nocach, a najcieplejsza pod koniec lata, długo po najdłuższym dniu. Dlatego ${f.woda} ${f.wLoc} bywa we wrześniu przyjemniejsza niż w czerwcu, choćby ten czerwcowy dzień był bardzo słoneczny. ${nazwa} leży ${f.polozenie}. Mocny wiatr od strony lądu potrafi przy tym wychłodzić wodę przy brzegu w ciągu jednego dnia, bo podnosi ku powierzchni warstwę głębszą.`,
+      // ── RODZAJ GRAMATYCZNY WODY, I DLACZEGO TO ZDANIE GO NIE DOTYKA (10.10.2026) ──────
+      //
+      // Stało tu „Dlatego ${f.woda} ${f.wLoc} bywa we wrześniu PRZYJEMNIEJSZA” – przymiotnik
+      // w rodzaju żeńskim, uzgodniony z nazwą wody. Przy pierwszej partii to przechodziło,
+      // bo każda woda z pytaniem o temperaturę była wtedy żeńska (Wisła, Odra, Warta, Brda,
+      // Zatoka Gdańska). Druga partia przyniosła Bałtyk, Zalew Szczeciński i trzynaście
+      // jezior, i wtedy to samo zdanie dało:
+      //
+      //     „Dlatego Bałtyk w Kołobrzegu bywa we wrześniu przyjemniejsza…”
+      //     „Dlatego jezioro Niegocin w Giżycku bywa we wrześniu przyjemniejsza…”
+      //     „Dlatego Zalew Szczeciński w gminie Police bywa we wrześniu przyjemniejsza…”
+      //
+      // Trzy błędy rodzaju na stronach, które są poprawne pod każdym testem – ŻADEN strażnik
+      // tego nie widział, znalazło to CZYTANIE wyniku. Poprawka nie dopisuje rodzaju do
+      // fiszki, bo nie musi: podmiotem jest teraz „woda”, zawsze żeńska, a nazwa stoi przy
+      // niej w dopełniaczu i nie rządzi już niczym. Jedno pole mniej i jedna klasa błędów
+      // mniej, zamiast trzeciej kolumny do uzupełniania przy każdym nowym akwenie.
+      a: `Woda idzie za powietrzem z opóźnieniem jednego do dwóch miesięcy: najzimniejsza jest pod koniec zimy, długo po najmroźniejszych nocach, a najcieplejsza pod koniec lata, długo po najdłuższym dniu. Dlatego woda ${f.wodaGen} ${f.wLoc} bywa we wrześniu przyjemniejsza niż w czerwcu, choćby ten czerwcowy dzień był bardzo słoneczny. ${nazwa} leży ${f.polozenie}. Mocny wiatr od strony lądu potrafi przy tym wychłodzić wodę przy brzegu w ciągu jednego dnia, bo podnosi ku powierzchni warstwę głębszą.`,
     });
   }
   return faq;

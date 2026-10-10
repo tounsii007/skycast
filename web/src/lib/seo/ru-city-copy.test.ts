@@ -12,7 +12,7 @@ import { describe, expect, it } from "vitest";
 import { readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { RU_CITY_FACTS, RU_SECONDARY_FLOOR, ruCityFacts } from "./ru-city-facts";
-import { RU_ANSICHT_TITEL, RU_CITY_VIEWS, RU_CITY_VORLAGEN, RU_TITEL_STUFEN, ruCityCopy, ruCityTitle, ruVPrep, ruViewTitle, ruVorlage } from "./ru-city-copy";
+import { RU_ANSICHT_TITEL, RU_CITY_VIEWS, RU_CITY_VORLAGEN, RU_MONATSFORMEN, RU_TITEL_STUFEN, ruCityCopy, ruCityTitle, ruMonatsformen, ruVPrep, ruViewTitle, ruVorlage } from "./ru-city-copy";
 import { RUSSIAN_EXONYMS } from "@/lib/place-russian-exonyms";
 import { localizedCity } from "@/lib/place-i18n";
 import { TITLE_BODY_BUDGET, titleWidth } from "./title-clamp";
@@ -293,8 +293,16 @@ describe("russische Ortsschicht: jede Vorlage für jeden Ort", () => {
         // dekliniert wie der Ort, und der Entwurf hatte „Уровень Москва-река" und „в бассейне
         // Москва-река" stehen. {riv} zählt als Nominativ, {rivP} als Präpositiv, {rivG} als
         // Genitiv.
-        const ALS: Record<string, string> = { riv: "N", rivP: "P", rivG: "G", sea: "N", seaP: "P" };
-        for (const m of v.matchAll(/([\p{L}]+)\s\{(N|P|G|acc|riv|rivP|rivG|sea|seaP)\}/gu)) {
+        //
+        // UND DIE MONATSSLOTS, seit dem 10.10.2026. Sie sind der Grund, aus dem diese Tabelle
+        // ueberhaupt erweitert werden musste: «в {hotP}» ist richtig, «в {hotN}» waere ein
+        // Nominativ hinter einer Praeposition, und weil der Monatsname aus einer ZAHL entsteht,
+        // sieht man den Fehler in der Vorlage nicht — er entsteht erst beim Rendern.
+        const ALS: Record<string, string> = {
+          riv: "N", rivP: "P", rivG: "G", sea: "N", seaP: "P",
+          hotN: "N", hotP: "P", hotG: "G", coldN: "N", coldP: "P", wetP: "P", dryP: "P",
+        };
+        for (const m of v.matchAll(/([\p{L}]+)\s\{(N|P|G|acc|riv|rivP|rivG|sea|seaP|hotN|hotP|hotG|coldN|coldP|wetP|dryP)\}/gu)) {
           const wort = m[1].toLowerCase();
           const slot = ALS[m[2]] ?? m[2];
           const verlangt = KASUS[wort];
@@ -711,6 +719,248 @@ describe("die beiden Formen, die nur das PAAR kennt", () => {
         expect(v, `${view}/${i} schreibt «во {P}» statt {vP}`).not.toMatch(/во \{P\}/u);
       }
     }
+  });
+});
+
+describe("die Monate", () => {
+  const MONATSSLOTS = ["{hotN}", "{hotP}", "{hotG}", "{coldN}", "{coldP}", "{wetP}", "{dryP}"] as const;
+  /** Welches Faktenfeld ein Slot braucht — dieselbe Zuordnung, die ru-city-copy gatet, hier
+   *  NACHGEBAUT und nicht importiert: eine Sonde, die das Gate mitbenutzt, misst es nicht
+   *  ([[sonde-die-den-schutz-mitbenutzt-misst-ihn-nicht]]). */
+  const FELD: Record<string, "hottest" | "coldest" | "wettest" | "driest"> = {
+    "{hotN}": "hottest", "{hotP}": "hottest", "{hotG}": "hottest",
+    "{coldN}": "coldest", "{coldP}": "coldest", "{wetP}": "wettest", "{dryP}": "driest",
+  };
+
+  it("führt zwölf Monate, kyrillisch und ohne Latein", () => {
+    expect(RU_MONATSFORMEN).toHaveLength(12);
+    const gesehen = new Set<string>();
+    for (const m of RU_MONATSFORMEN) {
+      for (const [k, v] of Object.entries(m)) {
+        expect(KYRILLISCH.test(v), `${k}=${v} ist nicht kyrillisch`).toBe(true);
+        expect(/[A-Za-z]/.test(v), `${k}=${v} enthält Latein`).toBe(false);
+        expect(/ |\s{2}/.test(v), `${k}=${v} enthält NBSP oder doppeltes Leerzeichen`).toBe(false);
+        expect(v.trim(), k).toBe(v);
+      }
+      expect(gesehen.has(m.n), `${m.n} steht zweimal`).toBe(false);
+      gesehen.add(m.n);
+    }
+  });
+
+  it("bildet Präpositiv und Genitiv nach der Regel, die für Monate ausnahmslos gilt", () => {
+    // Anders als beim ORTSNAMEN, wo vier Klassen jede Regel brechen, sind die Monate regelhaft:
+    // der Stamm verliert ein auslautendes ь oder й, dann -е für den Präpositiv und -я bzw. -а
+    // für den Genitiv. Die Regel steht hier NEBEN der Tabelle, nicht in ihr — so prüft sie die
+    // zwölf Literale wirklich, statt sie aus sich selbst herzuleiten.
+    for (const m of RU_MONATSFORMEN) {
+      const weich = /[ьй]$/u.test(m.n);
+      const stamm = weich ? m.n.slice(0, -1) : m.n;
+      expect(m.p, `${m.n}: Präpositiv`).toBe(stamm + "е");
+      expect(m.g, `${m.n}: Genitiv`).toBe(stamm + (weich ? "я" : "а"));
+    }
+    // Und die Stichproben, die ein Leser erkennt — май ist der Fall, an dem eine zu einfache
+    // Regel „майе" liefert.
+    expect(ruMonatsformen(5)).toEqual({ n: "май", p: "мае", g: "мая" });
+    expect(ruMonatsformen(1)).toEqual({ n: "январь", p: "январе", g: "января" });
+    expect(ruMonatsformen(7)).toEqual({ n: "июль", p: "июле", g: "июля" });
+    expect(ruMonatsformen(12)).toEqual({ n: "декабрь", p: "декабре", g: "декабря" });
+  });
+
+  it("weist jede Zahl ab, die kein Monat ist", () => {
+    // Das Feld ist eine ZAHL, und TypeScript hält nur `number` fest, nicht 1–12. Käme eine 0
+    // oder eine 13 in die Tabelle, stünde «самый тёплый месяц — » im Text.
+    for (const m of [undefined, 0, 13, -1, 1.5, Number.NaN]) {
+      expect(ruMonatsformen(m as number | undefined), String(m)).toBeUndefined();
+    }
+  });
+
+  it("trägt in der Tabelle nur Zahlen von 1 bis 12", () => {
+    for (const slug of SLUGS) {
+      const f = RU_CITY_FACTS[slug];
+      for (const k of ["hottest", "coldest", "wettest", "driest"] as const) {
+        if (f[k] === undefined) continue;
+        expect(Number.isInteger(f[k]), `${slug}.${k} = ${f[k]} ist keine ganze Zahl`).toBe(true);
+        expect(f[k]!, `${slug}.${k}`).toBeGreaterThanOrEqual(1);
+        expect(f[k]!, `${slug}.${k}`).toBeLessThanOrEqual(12);
+      }
+    }
+  });
+
+  it("lässt eine Vorlage mit Monatsslot für einen Ort ohne das Feld NICHT greifen", () => {
+    // Der Defekt, gegen den das steht, ist kein Platzhalterrest: `fuellen` setzt für ein fehlendes
+    // Feld die leere Zeichenkette, der Satz bliebe also grammatisch heil und läse sich als
+    // «Самый тёплый месяц здесь — : норма  — та строка …». Kein Platzhalter-Test sieht das.
+    let geprueft = 0;
+    for (const view of RU_CITY_VIEWS) {
+      for (let i = 0; i < 3; i++) {
+        const v = RU_CITY_VORLAGEN[view][i];
+        const slots = MONATSSLOTS.filter((s) => v.includes(s));
+        if (!slots.length) continue;
+        for (const slug of SLUGS) {
+          const f = RU_CITY_FACTS[slug];
+          const fehlt = slots.some((s) => f[FELD[s]] === undefined);
+          const text = ruVorlage(view, i, f);
+          if (fehlt) expect(text, `${slug}/${view}/${i} rendert trotz fehlendem Monatsfeld`).toBeUndefined();
+          else {
+            expect(text, `${slug}/${view}/${i} rendert nicht, obwohl alle Felder da sind`).toBeTruthy();
+            geprueft++;
+          }
+        }
+      }
+    }
+    expect(geprueft, "keine einzige Monatsvorlage gerendert — greift die Zuordnung noch?").toBeGreaterThan(100);
+  });
+
+  it("setzt in JEDEM gerenderten Monatssatz die DEKLINIERTE Form, nicht den Nominativ", () => {
+    // «в июль» statt «в июле» ist der Fehler, den eine Zahl in der Tabelle unsichtbar macht.
+    // Geprüft wird am gerenderten Text: hinter «в » steht der Präpositiv des Monats, und der
+    // Nominativ steht dort nie als eigenes Wort.
+    const befunde: string[] = [];
+    for (const slug of SLUGS) {
+      const f = RU_CITY_FACTS[slug];
+      for (const view of RU_CITY_VIEWS) {
+        for (let i = 0; i < 3; i++) {
+          const v = RU_CITY_VORLAGEN[view][i];
+          const text = ruVorlage(view, i, f);
+          if (!text) continue;
+          for (const slot of MONATSSLOTS) {
+            if (!v.includes(slot)) continue;
+            const form = ruMonatsformen(f[FELD[slot]])!;
+            if (slot.endsWith("P}")) {
+              if (!text.includes(`в ${form.p}`)) befunde.push(`${slug}/${view}/${i}: «в ${form.p}» fehlt`);
+              if (new RegExp(`в ${form.n}($|[^\\p{L}])`, "u").test(text)) befunde.push(`${slug}/${view}/${i}: «в ${form.n}» — Nominativ hinter в`);
+            }
+            if (slot.endsWith("G}") && !text.includes(form.g)) befunde.push(`${slug}/${view}/${i}: Genitiv ${form.g} fehlt`);
+          }
+        }
+      }
+    }
+    expect(befunde, befunde.join(" · ")).toHaveLength(0);
+  });
+
+  it("lässt in JEDER Ansicht mindestens eine Variante ohne Monatsslot", () => {
+    // DAS IST DIE TRAGENDE ZUSAGE DIESER ERWEITERUNG. 100 der 329 Orte haben kein einziges
+    // Monatsfeld; trüge JEDE der drei Varianten einer Ansicht einen Slot, verlören sie den
+    // Absatz ganz.
+    //
+    // DIE SCHWELLE STAND ZUERST BEI ZWEI, und das war aus der Hand geschätzt statt gemessen —
+    // genau die Sorte Zahl, die später nur noch nach oben oder unten geschoben wird
+    // ([[schwelle-aus-dem-zufall-statt-aus-der-hand]]). `climate` trägt Monate in zwei ihrer
+    // drei Varianten, weil die Klimaseite die ist, auf der die Nachfrage steht, und sie fiel
+    // damit durch. Nachgerechnet: der Mittelwert des Streuungstests oben steht dadurch bei
+    // 0,3433 statt bei 0,333 — die Decke liegt bei 0,40, und 106 Orte sind auf `climate` auf
+    // EINE Variante festgelegt, ohne dass zwei von ihnen denselben Absatz tragen (das prüft
+    // der Test „nie denselben Absatz" eigenhändig). Die echte Bedingung ist also EINE freie
+    // Variante, und die beiden Tests, die die Folgen messen, stehen ohnehin daneben.
+    for (const view of RU_CITY_VIEWS) {
+      const frei = [0, 1, 2].filter((i) => !MONATSSLOTS.some((s) => RU_CITY_VORLAGEN[view][i].includes(s)));
+      expect(frei.length, `${view} hat keine Variante ohne Monatsslot`).toBeGreaterThanOrEqual(1);
+    }
+  });
+
+  it("gibt JEDEM Ort auf JEDER Ansicht weiterhin einen Absatz", () => {
+    // Die Gegenprobe zur Zusage darüber, am Ergebnis statt an der Vorlage: kein Ort darf durch
+    // die Monatsfelder eine Ansicht verloren haben.
+    //
+    // `river` und `flood` sind ausgenommen, und das ist ein BEFUND dieses Tests und keine
+    // Nachsicht: alle drei Flutvorlagen verlangen {rivG}, also schweigen beide Ansichten für die
+    // 86 Orte ohne Gewässer. Das stand vor dieser Charge schon so und ist gewollt — über einen
+    // Fluss, den es nicht gibt, ist nichts zu sagen. Die Zahl steht hier, damit auffällt, wenn
+    // sie wächst.
+    const amGewaesser = new Set(["river", "flood"]);
+    for (const view of RU_CITY_VIEWS) {
+      if (amGewaesser.has(view)) continue;
+      const stumm = SLUGS.filter((s) => !ruCityCopy(view, "ru", ort(s)));
+      expect(stumm, `${view}: ohne Absatz — ${stumm.join(", ")}`).toHaveLength(0);
+    }
+    const ohneFluss = SLUGS.filter((s) => !ruCityCopy("flood", "ru", ort(s)));
+    expect(ohneFluss.every((s) => !RU_CITY_FACTS[s].riverGen), "ein Ort MIT Gewässer hat keinen Flutabsatz").toBe(true);
+  });
+
+  it("trägt die gemessene Suchform «погода в <предл.> в <месяце>» mindestens einmal", () => {
+    // Das ist der Grund, aus dem die Felder überhaupt da sind. Ohne diese Zusage kann eine
+    // spätere Umformulierung den Monat behalten und das Keyword verlieren, ohne rot zu werden.
+    const mitMonat = SLUGS.filter((s) => RU_CITY_FACTS[s].hottest !== undefined);
+    expect(mitMonat.length, "kein Ort mit hottest").toBeGreaterThan(100);
+    for (const slug of mitMonat) {
+      const f = RU_CITY_FACTS[slug];
+      const form = ruMonatsformen(f.hottest)!;
+      const treffer = RU_CITY_VIEWS.flatMap((view) => [0, 1, 2].map((i) => ruVorlage(view, i, f)))
+        .filter((t): t is string => !!t && t.includes(`погода ${ruVPrep(f)} в ${form.p}`));
+      expect(treffer.length, `${slug}: keine Variante trägt «погода ${ruVPrep(f)} в ${form.p}»`).toBeGreaterThan(0);
+    }
+  });
+
+  it("nennt die gemessene Abdeckung, damit eine Charge sie nicht still halbiert", () => {
+    // KEINE Ratsche auf eine exakte Zahl: eine spätere Charge, die Orte hinzufügt, verschiebt
+    // sie zu Recht. Geprüft wird die GRÖSSENORDNUNG der Ableitung vom 10.10.2026 — 221 · 170 ·
+    // 160 · 133 — mit Luft nach oben und einer Untergrenze, unter die nur ein Fehler im
+    // Ableitungslauf führt (etwa eine Sonde, die eine 429 als „keine Daten" zählt).
+    //
+    // UND DIE SCHRANKE IST EIN ANTEIL GEWESEN, was derselbe Tag widerlegt hat. Sie lautete
+    // `zahl / SLUGS.length > 0,55` und war gegen 329 Zeilen gerechnet. Am 10.10.2026 wuchs die
+    // Tabelle in derselben Stunde auf 676 Zeilen — die Orte unter 50.000, für die der
+    // Monatslauf NIE lief —, und derselbe Zähler 221 ergab plötzlich 0,33. Der Wächter wurde
+    // rot, ohne dass sich an der Abdeckung etwas verschlechtert hätte: der NENNER war nicht
+    // mehr die abgeleitete Menge ([[waechter-prueft-die-falsche-grundgesamtheit]]).
+    //
+    // Der Nenner, den die Prüfung bräuchte — „die Zeilen ab 50.000, über die der Lauf ging" —
+    // steht in dieser Tabelle nirgends; sie führt keine Einwohnerzahl. Also wird die ZAHL
+    // geprüft und nicht der Anteil. Eine Schwelle hochzusetzen wäre von Abschwächen nicht zu
+    // unterscheiden ([[schwelle-aus-dem-zufall-statt-aus-der-hand]]); eine Schwelle auf die
+    // falsche Grundgesamtheit zu rechnen ist etwas anderes, und sie gehört ersetzt, nicht
+    // verschoben.
+    const zahl = (k: "hottest" | "coldest" | "wettest" | "driest") =>
+      SLUGS.filter((s) => RU_CITY_FACTS[s][k] !== undefined).length;
+    expect(zahl("hottest"), "hottest").toBeGreaterThan(200);
+    expect(zahl("coldest"), "coldest").toBeGreaterThan(150);
+    expect(zahl("wettest"), "wettest").toBeGreaterThan(140);
+    expect(zahl("driest"), "driest").toBeGreaterThan(115);
+    // Und die Ordnung, die aus den Schranken folgt: die Temperaturfelder reichen weiter als die
+    // Niederschlagsfelder, weil ihre Schranke weiter ist. Dreht sich das, stimmt etwas nicht.
+    expect(zahl("hottest"), "hottest muss weiter reichen als wettest").toBeGreaterThan(zahl("wettest"));
+    expect(zahl("wettest"), "wettest muss weiter reichen als driest").toBeGreaterThan(zahl("driest"));
+  });
+
+  it("nennt den EXTREMMONAT nie mit eigenen Worten, sondern nur aus dem Feld", () => {
+    // Die Lehre [[vorlage-darf-die-ortsklasse-nicht-behaupten]], hier auf den Monat angewandt:
+    // ein Monatsname IN einer Vorlage gilt für alle 329 Orte. «оттепели в декабре и январе»
+    // steht zu Recht in Moskaus `signature` — das ist ein ortseigenes Feld —, in einer Vorlage
+    // wäre derselbe Satz eine Behauptung über Sotschi.
+    //
+    // DIE ERSTE FASSUNG VERBOT JEDEN MONATSNAMEN und meldete fünf Bestandsvorlagen. Gelesen
+    // waren vier davon richtig, und das ist der Grund, aus dem das Maß jetzt schärfer ist
+    // ([[das-mass-ist-die-naht-nicht-der-text]]):
+    //
+    //   uv/0       «на конец июня и начало июля» — die Sonnenhöchststände, Himmelsgeometrie
+    //              und keine Eigenschaft des Ortes.
+    //   besttime/1 «июль и сентябрь получают разные баллы» — ein Beispiel für die Mechanik der
+    //              Bewertung, keine Aussage über diesen Ort.
+    //   farming/1  «сухой июнь и мокрый август дают другой год, чем наоборот» — dasselbe.
+    //   river/0    «в сентябре держит тепло» — die Wärmeträgheit des Wassers, nördliche
+    //              Halbkugel.
+    //   pollen/0   «пик … обычно в конце апреля и начале мая, а травы подхватывают в июне» —
+    //              DAS ist eine echte Ortsbehauptung: die Birke blüht in Sotschi früher und in
+    //              Workuta viel später. Ein Befund dieser Charge, der NICHT zu ihr gehört (die
+    //              Pollenansicht trägt kein Monatsfeld) und darum notiert statt geflickt wird.
+    //
+    // Verboten ist deshalb genau die Naht, die mit den Feldern konkurriert: ein Monatsname in
+    // der Nähe des Wortes «месяц». Das ist die Form, in der die Behauptung auftritt
+    // («самый тёплый месяц — июль»), und keine der vier richtigen Zeilen hat sie.
+    const MONATE = RU_MONATSFORMEN.flatMap((m) => [m.n, m.p, m.g]);
+    const MONAT_RE = new RegExp(`(^|[^\\p{L}])(${MONATE.join("|")})($|[^\\p{L}])`, "u");
+    const befunde: string[] = [];
+    for (const view of RU_CITY_VIEWS) {
+      for (let i = 0; i < 3; i++) {
+        const v = RU_CITY_VORLAGEN[view][i].toLowerCase();
+        // „месяц" in allen Beugungen, aber NICHT „среднемесячный" — das ist ein anderes Wort.
+        for (const m of v.matchAll(/месяц[а-я]*/gu)) {
+          const fenster = v.slice(Math.max(0, m.index! - 60), m.index! + m[0].length + 60);
+          if (MONAT_RE.test(fenster)) befunde.push(`${view}/${i}: «${fenster.trim()}»`);
+        }
+      }
+    }
+    expect(befunde, `Extremmonat fest in der Vorlage: ${befunde.join(" · ")}`).toHaveLength(0);
   });
 });
 

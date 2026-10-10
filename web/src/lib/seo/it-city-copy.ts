@@ -794,16 +794,103 @@ export function itCityFaq(
   return faq;
 }
 
-/** Le viste il cui titolo italiano ha un difetto MISURATO. Volutamente corta: gli altri
- *  titoli italiani sono stati riletti il 06.10.2026 contro la SERP e vanno bene. Si mette mano
- *  solo a ciò che è sbagliato. */
-export type ItViewTitoloVista = "pollen" | "climate" | "history";
+/** Le viste il cui titolo italiano ha un difetto MISURATO.
+ *
+ *  ── ERANO TRE SU VENTIQUATTRO, E IL 10.10.2026 LA MISURA HA DETTO QUALI ALTRE ──────────────
+ *
+ *  Le altre ventuno cadevano sul gabarito comune italiano, che è la traduzione letterale di
+ *  quello tedesco. Prima di scrivere un titolo nuovo sono state misurate DUE cose, perché la
+ *  seconda da sola non basta: quali viste la ricerca può vedere, e quali parole il mercato
+ *  italiano scrive davvero.
+ *
+ *  1. CHE COSA INDICIZZA. Sonda del 10.10.2026 su dieci città e ventitré rotte italiane, zero
+ *     non misurati:
+ *
+ *       nove viste sono NOINDEX DAPPERTUTTO, anche su Roma — history, longrange, mountain,
+ *       windenergy, soaring, confidence, outdoor, faq e air-history: sono i RITIRI del
+ *       16./19.09.2026 (retired-views.ts), non un effetto della popolazione.
+ *       Le altre scattano a SECONDARY_CITY_MIN_POP = 50.000, misurato al bordo: Lecco 47.837
+ *       noindex, Cremona 71.901 index.
+ *       /tomorrow e /weekend non hanno pavimento: index su tutte e dieci, Sapri 6.373 compresa.
+ *
+ *     Per l'Italia quel pavimento vale 138 comuni (Wikidata, P31 = comune italiano, ≥ 50.000),
+ *     e questa tabella li serve tutti: 136 per slug esatto, Reggio nell'Emilia con la sua
+ *     grafia ufficiale e Corigliano-Rossano sotto `rossano`, che è il nome che l'archivio porta.
+ *     È su quei ~137 luoghi che un titolo di vista secondaria lavora per la ricerca.
+ *
+ *  2. CHE COSA SI CERCA. Sonda sull'autocompletamento (hl=it&gl=it) su venti città, OGNI
+ *     formula nella propria interrogazione, zero non misurate. Il risultato più utile è
+ *     negativo — queste formule non hanno NESSUNA lista di suggerimenti su venti città su
+ *     venti, e sono esattamente le parole dei titoli spediti:
+ *
+ *       nowcast · nowcast pioggia        20/20 vuote   (la testa del titolo spedito!)
+ *       stress da caldo                  20/20 vuote   (idem)
+ *       previsione solare · resa fotovoltaico  20/20   (idem)
+ *       meteo fluviale                   20/20 vuote   (idem)
+ *       rischio climatico                20/20 vuote   (idem)
+ *       condizioni surf                  20/20 vuote   (idem)
+ *       meteo agricolo · temperatura del suolo  20/20  (idem)
+ *       rischio incendi · pericolo incendi · meteo incendi  20/20 vuote
+ *       livello del fiume 20/20 · bollettino incendi 19/20 · gelate 19/20 · clima 2050 18/20
+ *       irraggiamento 15/20 · portata 15/20 · livello fiume 14/20 · indice qualità aria 14/20
+ *
+ *     E la parola che TUTTE le viste italiane condividono è «oggi»: esce come prima o seconda
+ *     continuazione su radar meteo 19/20, indice uv 19/20, raggi uv 19/20, incendi 20/20,
+ *     alluvione 20/20, allerta meteo 20/20, grandine 19/20, nebbia 17/20, pollini 17/20,
+ *     umidità 16/20, temperatura percepita 16/20, qualità aria 16/20. Nessuno dei titoli
+ *     spediti la portava, tranne quello dei pollini.
+ *
+ *  TRE DOMANDE GRANDI CHE LE NOSTRE PAGINE NON POSSONO ANCORA ANNUNCIARE, ed è il motivo per
+ *  cui questa tabella resta a tredici viste e non a ventiquattro:
+ *
+ *   • `radar meteo` vale 23,4 su Trends — quanto la più forte formula di orizzonte — e
+ *     l'ITALIA NON HA RADAR: coverage.ts porta DWD, FMI, NOAA e MSC, e `nowcastRadarProvider`
+ *     torna null anche a Bolzano e a Udine (provato sulle sette città più settentrionali). Il
+ *     titolo del nowcast NON nomina quindi il radar, e per questo sta nel ramo `_noradar`.
+ *   • `allerta meteo <città>` e `allerta protezione civile <città>` escono su 20 città su 20,
+ *     e NESSUNA pagina per città pubblica un'allerta ufficiale: in RiverFlood «alert» è un
+ *     attributo ARIA, e /severe-weather è una rotta di PAESE. Il titolo delle piene non promette
+ *     quindi un'allerta.
+ *   • `incendi <città> oggi` esce su 20 su 20 al primo rango, ma è una domanda di CRONACA —
+ *     dove sta bruciando adesso — e FireWeather dà indici di pericolo, non notizie. Il titolo
+ *     guida con `siccità` (17/20), che è la cosa che la pagina misura per davvero.
+ *
+ *  DUE VISTE RESTANO SENZA TITOLO PROPRIO, E NON PER DIMENTICANZA. /farming-weather e
+ *  /river-weather sono indicizzabili sopra i 50.000 e non hanno NESSUNA formula viva in
+ *  italiano: tutte e sei quelle provate stanno fra 14/20 e 20/20 di liste vuote. Sostituire una
+ *  parola morta con un'altra parola morta non è un miglioramento, e inventarne una viva che la
+ *  pagina non mantiene è peggio. Sta scritto qui perché la prossima campagna non lo rifaccia.
+ *
+ *  `history` RESTA, e con una nota: /weather-history è una vista RITIRATA dal 19.09.2026, cioè
+ *  noindex su ogni lingua e fuori dalla sitemap. Quel titolo non lavora per la ricerca; lavora
+ *  per chi apre la pagina dal menu. Non si tocca — è italiano giusto — ma non va contato fra
+ *  le leve di posizionamento. */
+export type ItViewTitoloVista =
+  | "pollen"
+  | "climate"
+  | "history"
+  | "nowcast"
+  | "air"
+  | "uv"
+  | "heat"
+  | "flood"
+  | "besttime"
+  | "surf"
+  | "climaterisk"
+  | "fire"
+  | "solar";
 
-// I TRE TITOLI PORTANO IL NOME NUDO, senza preposizione — «Pollini Roma», «Clima Roma», «Meteo
+// I TITOLI PORTANO IL NOME NUDO, senza preposizione — «Pollini Roma», «Clima Roma», «Meteo
 // Roma ieri». Non è pigrizia: è la forma in cui la domanda si scrive. Misurato il 06.10.2026 su
 // Google Trends Italia, «meteo roma» vale 41,7 contro 2,2 di «previsioni roma», e i suggerimenti
 // danno «pollini roma oggi» e «clima roma». Per giunta il nome nudo non ha nessun problema di
 // fusione: «Pollini L'Aquila» e «Clima La Spezia» restano giusti senza tabelle.
+//
+// UNA SOLA ECCEZIONE, e porta la fuga `{aC}` invece di `{c}`: «Quando andare a Roma» è una
+// FRASE, e una frase italiana non può saltare la preposizione. Lì la fusione serve davvero — ad
+// Ancona, all'Aquila, alla Spezia, a La Thuile — e la porta `aCitta`, che questo strato ha già
+// provato su tutta la tabella. La differenza è visibile: `{c}` è un'etichetta, `{aC}` è una
+// preposizione fusa col nome.
 const VISTA_TITOLI: Record<ItViewTitoloVista, string> = {
   // IL TITOLO DEL POLLINE NOMINAVA LE SPECIE SBAGLIATE. Il gabarito italiano comune diceva
   // «Previsioni pollini a {city} – graminacee, betulla e ambrosia», tradotto alla lettera da
@@ -851,6 +938,106 @@ const VISTA_TITOLI: Record<ItViewTitoloVista, string> = {
   // pagina e una domanda vera — ma «meteo ieri» vale 54,9, quasi il doppio, ed era assente.
   // Passa davanti alla lineetta, così un nome lungo perde «ultimi 12 mesi» e non «ieri».
   history: "Meteo {c} ieri — storico e ultimi 12 mesi",
+
+  // ── LE DIECI AGGIUNTE DEL 10.10.2026 ─────────────────────────────────────────────────────
+  //
+  // Ognuna porta in TESTA la parola misurata e nella CODA, dietro la lineetta, ciò che la
+  // pagina mostra per davvero. La coda è scritta con le virgole dove si può, perché il clamp
+  // tiene il prefisso più lungo che entra invece di buttare la frase intera — è la lezione che
+  // la riga `climate` qui sopra ha pagato: senza virgola «temperature medie» spariva da 647
+  // località su 1.521.
+  //
+  // IL TITOLO SPEDITO DEL NOWCAST ERA «Nowcast pioggia a {città}», e non per via del clamp: è
+  // il ramo `_noradar` del gabarito comune, con la coda già tagliata su tutte e sette le città
+  // provate. «nowcast» non ha una sola lista di suggerimenti su venti città, quindi la testa
+  // del titolo era una parola che in Italia nessuno scrive. Le parole vive che questa pagina
+  // mantiene sono tre: `pioggia`, `temporali` (20/20 liste, con `oggi` al primo posto) e la
+  // finestra delle due ore, che è il contenuto del componente. Il radar NON si nomina.
+  nowcast: "Pioggia {c} oggi — temporali, prossime 2 ore",
+  // IL TITOLO SPEDITO DELL'ARIA PARLAVA AMERICANO: «Qualità dell'aria a {città} — AQI, PM2.5 e
+  // pollini». Tre difetti misurati. `aqi <città>` ha liste su 19 città su 20, ma guardandole
+  // dentro sono query in inglese o di altri posti — «milano aqi right now», «aqi verona wi»,
+  // «aqi parma ohio», «aqi bari brahmana»: è il vocabolario di chi cerca in inglese, non
+  // dell'italiano. `pm2.5` è vuoto su 11 città su 20, mentre `pm10` lo è su 4: in Italia la
+  // polvere che si misura e si legge sui giornali è il PM10. E «pollini» nel titolo dell'aria
+  // ruba la parola alla pagina dei pollini, che ne ha una propria.
+  //
+  // In testa va `smog`, che su Trends vale 2,4 contro 1,6 di «qualità dell'aria» — ed entra nel
+  // budget, mentre «Qualità dell'aria {c} oggi» sfora di tre unità col nome più largo della
+  // tabella. La formula ufficiale resta nella coda, dove il clamp la concede al 99 % dei nomi.
+  air: "Smog {c} oggi — qualità dell'aria, PM10",
+  // L'UV AVEVA LA TESTA GIUSTA E LE MANCAVA «OGGI». «indice uv <città> oggi» esce su 19 città
+  // su 20 al rango 1,3, e «raggi uv <città> oggi» su 19 su 20: sono due formule vive, non una
+  // e un sinonimo. La coda porta la seconda più `ora` e `domani`, le due continuazioni che la
+  // sonda ha trovato dietro entrambe. «protezione solare», che stava nel titolo spedito, non è
+  // stata misurata da nessuna parte.
+  uv: "Indice UV {c} oggi — raggi UV, ora e domani",
+  // «STRESS DA CALDO» È UNA TRADUZIONE, NON UNA DOMANDA: 20 città su 20 senza suggerimenti. In
+  // italiano si cerca `caldo` (liste piene, `oggi` 13/20 e `record` 11/20), `afa` (liste piene)
+  // e `temperatura percepita` (liste piene, `oggi` 16/20 al rango 1,4) — e la percepita è
+  // proprio il numero che HeatStress mette in pagina (`apparent`).
+  heat: "Caldo {c} oggi — temperatura percepita, afa e umidità",
+  // LE PIENE: IL TITOLO SPEDITO COMINCIAVA COL NOME NUDO — «Roma — rischio di alluvione,
+  // portata del fiume» — quindi senza nessuna parola di testa, e chiudeva con `portata`, vuota
+  // su 15 città su 20. `alluvione` invece è viva su tutte e venti (con `oggi` al primo posto), e
+  // `rischio alluvione` su otto. La coda nomina i moventi che il componente mostra davvero —
+  // pioggia, terreno saturo, piena — e NON un'allerta: vedi la nota sopra.
+  //
+  // E LA NEVE NE È USCITA DOPO AVER LETTO IL TITOLO DISEGNATO. La prima stesura diceva
+  // «pioggia, neve e terreno saturo», che sono i tre `driver` del componente, e il clamp
+  // consegnava quasi sempre le prime due: «Rischio alluvione Sapri — pioggia, neve» sul golfo
+  // di Policastro, «Rischio alluvione Soleto — pioggia, neve» nel Salento. La fusione della
+  // neve è un movente alpino e padano, non mediterraneo, ed è lo stesso errore della meccanica
+  // sublitoranea che parlava del mare e finiva su Perugia: una coda condivisa da 1.570 località
+  // non può nominare un meccanismo che vale solo per una parte del corpus. Trovato LEGGENDO il
+  // titolo disegnato, non da un guardiano — come le altre tre volte in questo strato.
+  flood: "Rischio alluvione {c} — pioggia, terreno saturo e piene",
+  // IL PERIODO MIGLIORE: QUI L'ORDINE DELLE PAROLE È IL RISULTATO. `periodo migliore per
+  // visitare <città>` esce su 17 città su 20, `miglior periodo per visitare <città>` è vuoto su
+  // 6 su 20 — la stessa inversione che in finlandese costava un fattore dieci. E `quando andare
+  // a <città>` esce su 16 su 20, con «quando conviene», «quando è meglio» e «quando non andare»
+  // come varianti: è la forma più corta e lascia spazio alla coda. Il titolo spedito («Periodo
+  // migliore per visitare {città}») non aveva NESSUNA lineetta, quindi niente da tagliare e
+  // nessuna seconda intenzione.
+  //
+  // E IL MESE NON CI STA, misurato invece che supposto. «Quando andare a Mede — periodo
+  // migliore, mese per mese» fa 54 unità contro 49, e «Mede» è uno dei nomi più CORTI della
+  // tabella: la seconda metà della coda non arriverebbe a NESSUN comune, nemmeno al più
+  // favorevole. Un elemento che il clamp butta sempre non è una coda, è peso morto — e la
+  // scelta è fra le due metà, non fra tenerle entrambe. Vince `periodo migliore`, che è la
+  // formula misurata della domanda (17/20) e arriva al 79 % dei nomi, mentre il mese è la
+  // continuazione di un'ALTRA formula, `clima <città> dicembre` (15/20), e quella la serve il
+  // titolo del clima.
+  besttime: "Quando andare {aC} — periodo migliore",
+  // IL SURF HA UN CANCELLO PROPRIO, come il paragrafo: senza `acqua: "mare"` niente titolo.
+  // «Meteo mare Isernia» sarebbe falso, e il noindex della pagina lo renderebbe invisibile, non
+  // vero. `condizioni surf` — la testa del titolo spedito — è vuota su 20 città su 20, mentre
+  // `meteo mare` vale 30,3 su Trends, quasi quanto la più forte formula di orizzonte, ed è la
+  // formula della costa italiana (`temperatura mare` vale 2,3: tredici volte meno). `onde` da
+  // sola non si può mettere in testa: le sue liste sono piene di portoghese e di «onde d'urto».
+  surf: "Meteo mare {c} oggi — onde, vento e temperatura",
+  // IL 2050 È UNA DOMANDA DA GRANDE CITTÀ, e la misura lo dice due volte: `clima 2050 <città>`
+  // è vuota su 18 città su 20 e `rischio climatico <città>` — la testa del titolo spedito — su
+  // 20 su 20, mentre `notti tropicali <città>` esce su 7 su 20 e sono le più grandi, e `caldo
+  // record` su 18 su 20. È lo stesso profilo del lato inglese, dove `in 2050` usciva su 10
+  // capitali su 10 e su 0 città regionali su 20 — e combacia col cancello della pagina, che
+  // indicizza dai ~50.000 e solo dove esistono le proiezioni. `notti tropicali` è un campo che
+  // ClimateRiskProfile mostra (`tropicalNights`), non una promessa.
+  climaterisk: "Clima {c} nel 2050 — caldo, notti tropicali",
+  // GLI INCENDI: NESSUNA DELLE QUATTRO FORMULE DELLA PAGINA ESISTE. `rischio incendi`,
+  // `pericolo incendi` e `meteo incendi` sono vuote su 20 città su 20, `bollettino incendi` su
+  // 19, `incendi boschivi` su 15. L'unica formula viva è `incendi <città> oggi` (20/20, rango
+  // 1,3) ed è una domanda di cronaca: chi la scrive vuole sapere dove sta bruciando, e questa
+  // pagina dà indici di pericolo. Prometterglielo sarebbe la bugia che il lato inglese ha
+  // evitato con la mappa delle piene. In testa va allora `siccità`, viva su 17 città su 20 ed
+  // esattamente ciò che il componente misura (`daysSinceRain`), e il rischio resta nella coda.
+  fire: "Siccità {c} — rischio incendi, vento e secco",
+  // IL SOLARE: «previsione solare» e «resa fotovoltaico» — la testa e la coda del titolo
+  // spedito — sono vuote su 20 città su 20, e `irraggiamento` su 15. Vive sono `ore di sole
+  // <città>` (13/20, e le continuazioni chiedono «all'anno» e «annue») e `pannelli solari`
+  // (20/20, ma è la domanda di chi cerca un installatore). La testa prende dunque la formula
+  // informativa e la coda nomina i pannelli, che è ciò per cui si guarda questa pagina.
+  solar: "Ore di sole {c} — resa, pannelli solari",
 };
 
 /**
@@ -870,17 +1057,46 @@ const VISTA_TITOLI: Record<ItViewTitoloVista, string> = {
  * portato il clamp dentro, quello francese il 08.10.
  *
  * E mettere il clamp PRIMA di accorciare il gabarito del clima avrebbe peggiorato il titolo,
- * non migliorato: vedi la misura sopra la riga `climate`. Misurato il 09.10.2026 sui 1.521
- * nomi della tabella, budget 49, coi gabariti come stanno adesso:
+ * non migliorato: vedi la misura sopra la riga `climate`. Rimisurato il 10.10.2026 sui 1.570
+ * nomi della tabella (surf sui 230 che hanno il mare), budget 49, coi gabariti come stanno
+ * adesso — e ogni coda è stata SCELTA con questa misura, non a orecchio:
  *
- *     vista     testa (nome più lungo)   fuori budget   coda persa del tutto
- *     pollen    41                       0              14  (1 %)
- *     climate   34                       0              14  (1 %)
- *     history   39                       0              0   (0 %)
+ *     vista        testa (nome più largo)   fuori budget   coda persa   coda intera
+ *     pollen       41                       0               1 %           —
+ *     climate      34                       0               1 %           —
+ *     history      39                       0               0 %           —
+ *     nowcast      41                       0               1 %          49 %
+ *     air          38                       0               6 %          77 %
+ *     uv           43                       0               1 %          59 %
+ *     heat         39                       0              21 %           —
+ *     flood        46                       0               2 %           —
+ *     besttime     44                       0              21 %           —
+ *     surf         42                       0               0 %          11 %
+ *     climaterisk  43                       0               0 %          59 %
+ *     fire         36                       0               1 %          49 %
+ *     solar        40                       0               0 %          77 %
+ *
+ * LA VIRGOLA VALE PIÙ DI OGNI RIFORMULAZIONE, e qui si vede due volte. «temporali nelle
+ * prossime 2 ore» sfora di UNA unità su Roma, quindi essendo una frase sola il clamp la
+ * buttava intera: coda persa 100 %. Con la virgola — «temporali, prossime 2 ore» — scende
+ * all'1 % e metà dei comuni tiene tutto. Il solare fa lo stesso salto, dal 35 % allo 0 %.
+ * Per `heat` invece la scelta è stata l'OPPOSTA: «percepita, umidità e notti» perdeva la coda
+ * solo nel 4 % dei casi, ma non consegnava a nessuno la frase misurata intera, mentre
+ * «temperatura percepita, afa e umidità» la consegna al 79 % — e la frase che si cerca è
+ * quella, non la sua abbreviazione.
  *
  * Il nome più largo della tabella è «Sant'Ambrogio di Valpolicella», 28 unità, ed entra nella
- * testa di tutti e tre. `keep` riceve il nome della località, così il taglio non può far
- * uscire lo stesso titolo per due comuni diversi.
+ * testa di tutti e tredici. `keep` riceve il nome della località — fuso con la preposizione
+ * dove il gabarito la porta — così il taglio non può far uscire lo stesso titolo per due
+ * comuni diversi.
+ *
+ * ── E DAL 10.10.2026 LA SCHEDA SERVE ANCHE COME DATO, in due punti e solo in due ───────────
+ *
+ * `{aC}` chiede `art`, perché «Quando andare a L'Aquila» è il tipo di frase da cui un lettore
+ * italiano vede che il testo è stato tradotto a macchina; e il surf chiede `acqua`, perché
+ * «Meteo mare Isernia» sarebbe falso e il noindex della pagina lo renderebbe invisibile, non
+ * vero. Entrambi i cancelli stanno QUI e non nel chiamante: una rotta che li dimenticasse
+ * scriverebbe la bugia, e la rotta non sa niente della scheda.
  */
 export function itViewTitle(
   view: ItViewTitoloVista,
@@ -889,11 +1105,21 @@ export function itViewTitle(
   place: ItCittaRef,
 ): string | undefined {
   if (!ePaginaItIt(lang, place.countryCode)) return undefined;
-  // La scheda serve come CONDIZIONE e non come dato: un titolo che nomina le graminacee e la
-  // parietaria vale per una località italiana di cui questo strato sa qualcosa, e non per
-  // qualunque punto geocodificato in Italia. Il nome entra nudo, quindi non serve altro da qui.
-  if (!itCittaFatti(place)) return undefined;
-  return clampTitle(VISTA_TITOLI[view].replace("{c}", label), undefined, label);
+  // La scheda serve come CONDIZIONE prima che come dato: un titolo che nomina le graminacee e
+  // la parietaria vale per una località italiana di cui questo strato sa qualcosa, e non per
+  // qualunque punto geocodificato in Italia.
+  const f = itCittaFatti(place);
+  if (!f) return undefined;
+  // Il mare è un FATTO della scheda, non un dettaglio del gabarito.
+  if (view === "surf" && f.acqua !== "mare") return undefined;
+  const gabarito = VISTA_TITOLI[view];
+  // `keep` DEVE essere la forma che il titolo porta davvero. Con `{aC}` il nome esce fuso —
+  // «all'Aquila», «alla Spezia» — e `clampTitle` scarta un `keep` che non trova nella stringa
+  // (title-clamp.ts lo dice e lo spiega: un keep assente lasciava passare 584 titoli non
+  // tagliati). Passare `label` sui titoli con la preposizione avrebbe quindi disattivato in
+  // silenzio la protezione del nome proprio sulle tre righe che portano l'articolo.
+  const nome = gabarito.includes("{aC}") ? aCitta(label, f.art) : label;
+  return clampTitle(gabarito.replace("{aC}", nome).replace("{c}", label), undefined, nome);
 }
 
 /** Per il guardiano: i gabariti dei titoli in chiaro. */

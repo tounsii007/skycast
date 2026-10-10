@@ -3550,6 +3550,175 @@ export const IT_CITTA: Readonly<Record<string, ItCittaFatti>> = {
     quadro: "sul poggio che guarda l'Amiata e la val d'Orcia" },
   "it/cortona": { regione: "Toscana", clima: "temperato-sublitoraneo",
     quadro: "sul fianco dell'Alta Sant'Egidio, sopra la Valdichiana" },
+
+  // ══ CHARGE 14 — LA FASCIA 5.000-10.000, PRIMO LOTTO ═══════════════════════════════════════
+  //
+  // Quarantanove comuni, e la loro provenienza non è una lista scritta a mano: sono i comuni
+  // MANCANTI di quella fascia che stanno a UNA distanza di edit da una chiave gia presente.
+  // L'insieme nasce dal difetto misurato il 09.10.2026 — `turi` serve Torino e `mirano` serve
+  // Milano, due comuni veri senza pagina perche la risoluzione del nome lima una lettera — e
+  // quella sonda ha setacciato proprio i vicini a una lettera. Qui si scrive il resto di quel
+  // setaccio: i casi in cui la pagina c'e, e giusta, e non aveva il paragrafo italiano.
+  //
+  // LA CANDIDATURA, misurata il 10.10.2026 e rifatta da zero (non ripresa dagli appunti):
+  //
+  //     comuni 5.000-9.999 (Wikidata, P31 = comune italiano)        1.155
+  //     di questi, gia nella tabella                                  162
+  //     mancanti                                                      993
+  //     mancanti a UNA distanza di edit da una chiave                  53
+  //
+  // La sottrazione gira su INSIEMI DI SLUG e nelle DUE direzioni — mai sulle cardinalita: in
+  // questa casa «93 meno 12» ha dato 81 una volta, ed erano 82. Controllato anche il verso
+  // inverso: nessuno dei 993 slug mancanti è una chiave, e tutti i 162 presenti lo sono.
+  //
+  // LA SONDA SUI 53, quattro prove indipendenti e «non misurato» invece di «scartato» quando
+  // una manca (HTTP 200 + corpo > 300 KB + canonical + robots), tre tentativi a finestra
+  // crescente:
+  //
+  //     pagina propria (canonical == slug, nessun noindex)             49
+  //     noindex                                                         4   larciano · follo · buja · loria
+  //     non misurati                                                    0
+  //
+  // E IL CANONICAL DECIDE, non il nome: la stessa sonda del 09.10 aveva contato `roma`,
+  // `milano` e `genova` fra le lacune perche il loro h1 corrisponde allo slug, mentre sono
+  // alias con canonical sull'esonimo inglese.
+  //
+  // BRIOLA RILETTA PER TUTTI E 49. Trentanove portano il gradino della regione e tutti e
+  // trentanove concordano con la riga qui sotto; i dieci senza gradino — rosolina, legnaro,
+  // stra, nogara, lavagno, arcole, codogne, larino, rogliano, tortora — sono lo stesso difetto
+  // d'archivio di san-lazzaro-di-savena (manca `admin1`), e per loro la regione viene da
+  // Wikidata. Nessuno dei 49 e in contrasto con l'una o con l'altra fonte.
+  //
+  // UN NOME DIVERGE DALLO SLUG E NON E UN DIFETTO: `codogne` rende «Codognè». E `siano` esce
+  // come «Siano (Campania)», cioe con la disambiguazione degli omonimi, che conferma QUALE
+  // Siano serve lo slug. Provato inoltre che nessuno di questi 49 nomi viene dirottato da un
+  // esonimo di un'altra camera linguistica — la trappola di Marino/«Mar'ino»: localizedCity
+  // rende il nome identico in it, ru, en, de e ja per tutti e 49.
+  //
+  // CHE COSA VEDE LA RICERCA, perche la domanda va posta prima di scrivere e non dopo: la
+  // pagina /weather di tutti e 49 e INDICIZZABILE (misurato, e l'esenzione del capoluogo
+  // amministrativo che tiene basso il pavimento di quella rotta), e con lei le due finestre
+  // /tomorrow e /weekend, che non hanno pavimento di popolazione. Le altre ventuno viste
+  // restano noindex sotto i 50.000 abitanti (SECONDARY_CITY_MIN_POP, misurato: Lecco 47.837
+  // noindex, Cremona 71.901 index). Per questi comuni il paragrafo delle altre viste serve
+  // dunque il LETTORE e non la ricerca — ed e comunque giusto scriverlo, perche la vista la
+  // apre chi arriva dal menu o dal bottone del proprio luogo, e un paragrafo sbagliato
+  // resterebbe sbagliato anche se nessun robot lo leggesse. E la stessa ragione per cui il
+  // surf ha un cancello proprio invece di affidarsi al noindex della pagina.
+  //
+  // ── CHARGE 14: CAMPANIA ─────────────────────
+  "it/polla": { regione: "Campania", clima: "temperato-fresco",
+    quadro: "allo sbocco settentrionale del Vallo di Diano, sul Tanagro" },
+  "it/sapri": { regione: "Campania", clima: "mediterraneo", acqua: "mare", vento: "il libeccio",
+    quadro: "in fondo al golfo di Policastro, sotto i monti del Cilento" },
+  "it/siano": { regione: "Campania", clima: "mediterraneo",
+    quadro: "ai piedi dei monti Mai, sopra l'agro nocerino" },
+  "it/avella": { regione: "Campania", clima: "temperato-sublitoraneo",
+    quadro: "nel Baianese, sotto i monti di Avella" },
+  "it/forino": { regione: "Campania", clima: "temperato-fresco",
+    quadro: "nella conca fra il Partenio e i monti Picentini" },
+  "it/trecase": { regione: "Campania", clima: "mediterraneo",
+    quadro: "sul versante meridionale del Vesuvio, fra le vigne del Lacryma Christi" },
+  "it/meta": { regione: "Campania", clima: "mediterraneo", acqua: "mare", vento: "il libeccio",
+    quadro: "all'imbocco della penisola sorrentina, sopra la spiaggia di Alimuri" },
+  "it/recale": { regione: "Campania", clima: "mediterraneo",
+    quadro: "sulla piana casertana, alle porte meridionali di Caserta" },
+
+  // ── CHARGE 14: TOSCANA ─────────────────────
+  "it/capannoli": { regione: "Toscana", clima: "temperato-sublitoraneo",
+    quadro: "sul poggio sopra l'Era, in Valdera" },
+  "it/manciano": { regione: "Toscana", clima: "mediterraneo",
+    quadro: "sul colle fra l'Albegna e il Fiora, nella Maremma di Grosseto" },
+
+  // ── CHARGE 14: VENETO ─────────────────────
+  "it/rosolina": { regione: "Veneto", clima: "temperato-sublitoraneo", acqua: "mare",
+    quadro: "fra la foce dell'Adige e la laguna di Caleri" },
+  "it/legnaro": { regione: "Veneto", clima: "temperato-subcontinentale",
+    quadro: "nella bassa padovana, lungo il canale Roncajette" },
+  "it/stra": { regione: "Veneto", clima: "temperato-sublitoraneo",
+    quadro: "sulla riviera del Brenta, fra le ville venete" },
+  "it/nogara": { regione: "Veneto", clima: "temperato-subcontinentale",
+    quadro: "lungo il Tartaro, a mezza strada fra Verona e il Po" },
+  "it/lavagno": { regione: "Veneto", clima: "temperato-subcontinentale",
+    quadro: "sulle prime pendici dei Lessini, a oriente di Verona" },
+  "it/arcole": { regione: "Veneto", clima: "temperato-subcontinentale",
+    quadro: "fra l'Alpone e il Guà, dove i vigneti scendono in pianura" },
+  "it/codogne": { regione: "Veneto", clima: "temperato-sublitoraneo",
+    quadro: "nella pianura fra il Monticano e il Piave" },
+
+  // ── CHARGE 14: EMILIA-ROMAGNA ─────────────────────
+  "it/conselice": { regione: "Emilia-Romagna", clima: "temperato-subcontinentale",
+    quadro: "sul Sillaro, dove la Romagna confina col Bolognese" },
+  "it/minerbio": { regione: "Emilia-Romagna", clima: "temperato-subcontinentale",
+    quadro: "nella pianura del Navile, a nord di Bologna" },
+  "it/luzzara": { regione: "Emilia-Romagna", clima: "temperato-subcontinentale",
+    quadro: "sull'argine del Po, all'angolo fra il Reggiano e il Mantovano" },
+
+  // ── CHARGE 14: PUGLIA ─────────────────────
+  "it/corsano": { regione: "Puglia", clima: "mediterraneo", vento: "lo scirocco",
+    quadro: "sulle serre del capo di Leuca, sopra la costa adriatica" },
+  "it/guagnano": { regione: "Puglia", clima: "mediterraneo",
+    quadro: "fra i vigneti dell'Arneo, nel Salento settentrionale" },
+  "it/soleto": { regione: "Puglia", clima: "mediterraneo", vento: "lo scirocco",
+    quadro: "nella Grecìa Salentina, dove si parla ancora il griko" },
+
+  // ── CHARGE 14: PIEMONTE ─────────────────────
+  "it/cerano": { regione: "Piemonte", clima: "temperato-subcontinentale",
+    quadro: "fra le risaie novaresi e la riva del Ticino" },
+  "it/gozzano": { regione: "Piemonte", clima: "temperato-sublitoraneo", acqua: "lago",
+    quadro: "all'estremità meridionale del Cusio, dove il lago si chiude" },
+  "it/bussoleno": { regione: "Piemonte", clima: "temperato-fresco", vento: "il foehn",
+    quadro: "nel mezzo della val di Susa, sotto il Rocciamelone" },
+  "it/carignano": { regione: "Piemonte", clima: "temperato-subcontinentale",
+    quadro: "sul Po, nella pianura a monte di Moncalieri" },
+  "it/nole": { regione: "Piemonte", clima: "temperato-subcontinentale", vento: "il foehn",
+    quadro: "nella piana davanti alle valli di Lanzo" },
+  "it/none": { regione: "Piemonte", clima: "temperato-subcontinentale",
+    quadro: "nella pianura a sud-ovest di Torino, lungo il Chisola" },
+  "it/rosta": { regione: "Piemonte", clima: "temperato-subcontinentale", vento: "il foehn",
+    quadro: "sulla collina morenica all'uscita della val di Susa" },
+
+  // ── CHARGE 14: LOMBARDIA ─────────────────────
+  "it/galbiate": { regione: "Lombardia", clima: "temperato-sublitoraneo",
+    quadro: "sulle pendici del monte Barro, fra il Lario e i laghi briantei" },
+  "it/binasco": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "sul naviglio Pavese, a mezza strada fra Milano e Pavia" },
+  "it/calcinate": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "nella bassa bergamasca, sulla riva del Cherio" },
+  "it/sovere": { regione: "Lombardia", clima: "temperato-sublitoraneo",
+    quadro: "in val Borlezza, poco sopra il Sebino" },
+  "it/trenzano": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "nella bassa bresciana dei fontanili, a ponente del capoluogo" },
+  "it/marnate": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "nella valle dell'Olona, al confine fra il Varesotto e il Milanese" },
+  "it/ferno": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "sulla brughiera, a fianco delle piste di Malpensa" },
+  "it/giussago": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "nella pianura irrigua fra Pavia e la Certosa" },
+  "it/mede": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "nella bassa Lomellina, fra le risaie e il Po" },
+  "it/asola": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "sul Chiese, nell'alto mantovano" },
+  "it/rodigo": { regione: "Lombardia", clima: "temperato-subcontinentale",
+    quadro: "fra le valli del Mincio e la campagna di Mantova" },
+
+  // ── CHARGE 14: IL RESTO D'ITALIA ─────────────────────
+  "it/bolano": { regione: "Liguria", clima: "mediterraneo",
+    quadro: "sul colle sopra la confluenza del Vara nel Magra" },
+  "it/arce": { regione: "Lazio", clima: "temperato-sublitoraneo",
+    quadro: "sul colle sotto la rocca, nella valle del Liri" },
+  "it/larino": { regione: "Molise", clima: "temperato-sublitoraneo",
+    quadro: "sul colle sopra la valle del Biferno, verso l'Adriatico" },
+  "it/rogliano": { regione: "Calabria", clima: "temperato-fresco",
+    quadro: "nella valle del Savuto, sul versante della Sila" },
+  "it/tortora": { regione: "Calabria", clima: "mediterraneo",
+    quadro: "sul colle sopra la marina, dove il Noce segna il confine con la Basilicata" },
+  "it/casoli": { regione: "Abruzzo", clima: "temperato-sublitoraneo",
+    quadro: "sul colle sopra l'invaso dell'Aventino, ai piedi della Maiella" },
+  "it/marineo": { regione: "Sicilia", clima: "mediterraneo",
+    quadro: "ai piedi della Rocca, nell'alta valle dell'Eleuterio" },
+  "it/naro": { regione: "Sicilia", clima: "mediterraneo",
+    quadro: "sulle alture del retroterra agrigentino, verso Licata" },
 };
 
 // ── I SETTANTADUE SLUG DELLA SITEMAP CHE QUESTO STRATO NON SERVE, E PERCHE ─────────────────

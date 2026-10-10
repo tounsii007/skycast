@@ -35,6 +35,7 @@
 // No protected spaces: that is a French rule and does not apply here.
 import { stableHash } from "./stable-hash";
 import { localizedCity } from "@/lib/place-i18n";
+import { titleWidth, TITLE_BODY_BUDGET, clampTitle } from "./title-clamp";
 import {
   CLIMATE_NA_MECH,
   CLIMATE_NA_MECH_2,
@@ -431,4 +432,313 @@ export function naCityFaq(
     faq.push({ q: `How warm is the sea at ${name}?`, a });
   }
   return faq;
+}
+
+// ── THE TITLES: THIS LAYER HAD NONE AT ALL ───────────────────────────────────────────────────
+//
+// Every other market layer in this directory carries at least a `*ViewTitle`. This one carried
+// neither that nor a main-page `*CityTitle`, so all 286 places took the shared English template
+// on all 21 views — a literal translation of the German one. Two things were measured over the
+// WHOLE table before a word of this was written, and both came back differently from what the
+// brief for the work expected.
+//
+// ── FIRST: HOW MUCH OF THIS LAYER IS EVEN VISIBLE ───────────────────────────────────────────
+//
+// Fetched from production on 10.10.2026, all 286 places, status and robots meta read together:
+//
+//   /weather        283 of 286 indexable   (primaryCityRobots: the admin-seat exemption is ON)
+//   /air-quality    180 of 286 indexable   (cityDataRobots: 50,000 hard, NO seat exemption)
+//
+// So the main page is almost fully lit and the secondary views are a third dark. That ratio is
+// the single most important number here, because the Australian layer learnt the expensive way
+// that prose on a noindex page is prose nobody reads: 30 of its 62 written places sat behind
+// noindex while nine indexable ones stayed empty. The ladders below are therefore weighted the
+// other way round from the British ones — the MAIN page gets the fullest treatment, and the
+// secondary set is deliberately small.
+//
+// ── SECOND: THE WORDS, EACH IN ITS OWN PREFIX SPACE ────────────────────────────────────────
+//
+// Google autocomplete (hl=en, gl=gb — the demand is foreign; see the Trends figures in
+// nafrica-en-city-facts), 10.10.2026. Two populations: all 286 names on the bare "<name>
+// weather " prefix, and twenty larger places on fourteen narrower prefixes, because the broad
+// prefix buries the narrow phrase. And one filter without which the whole exercise is fiction:
+// A SUGGESTION ONLY COUNTS WHEN IT NAMES THE PLACE. Google autocorrects a small Egyptian name
+// to a large Gulf one — "Abu Tij weather " returns `abu dhabi weather by month` — and counted
+// blind that put seven towns into the month set that are Abu Dhabi, Riyadh and the North Sea.
+//
+// WHAT THE SHARED MAIN-PAGE TEMPLATE SAYS, against what the market types (all 286):
+//
+//   "Today, Hourly & 16-Day Forecast"
+//        today      32 of 286, median rank 3   <- the one word that holds
+//        forecast   32 of 286, median rank 2
+//        tomorrow   24 of 286, median rank 5
+//        hourly      4 of 286, median rank 7   <- in EVERY title, typed by 1 % of the table
+//        "16"        0 of 286                  <- in EVERY title, typed by nobody
+//
+//   And 169 of the 286 titles never show the rest anyway: measured on the DELIVERED title and
+//   not on the template, "Today, Hourly & 16-Day Forecast" arrives as the bare "Today, Hourly"
+//   for 169 places and in full for 117. So for a clear majority the entire distinguishing tail
+//   of the main title is the word `hourly` — the weakest term of the ten measured.
+//
+// THE HORIZON, which is the genuinely new finding of this market and a trap:
+//
+//   30 days   22 places, best rank 1, median 4    and 9 of 20 in the forecast prefix space
+//   14 days   26 places, best rank 1, median 6    and 5 of 20 there
+//   10 days   16 places                           16 days: zero, in either population
+//
+//   The tourist half of the market wants THIRTY days, and the page cannot serve thirty — the
+//   forecast runs sixteen and /long-range-forecast is in RETIRED_VIEWS, noindex for every place
+//   on earth. So the strongest horizon term in this market has no indexable surface at all.
+//   Fourteen is both the broader figure by place count AND deliverable, and naming fourteen on
+//   a page that serves sixteen understates it without misstating it — which is exactly the
+//   trade the British layer made for the same reason. Hence "14-Day", and `hourly` and `16` out.
+//
+// THE COUNTRY TOKEN, the British ", UK" finding replicating almost exactly: 48 of 286 places
+// carry it inside their own top ten, median rank 3 (Egypt 24, Libya 20, Mauritania 4). It is a
+// disambiguator and the autocomplete says so in one breath — "alexandria weather egypt" sits at
+// rank 4, directly above "alexandria weather mn" and "alexandria weather va". Libya carries it
+// hardest, 20 of 45 rows. Western Sahara carries it ZERO times, which is the one case where a
+// measurement and a principle agree: this layer already refuses to name that territory's
+// administration, and the search does not ask it to. See `ccSuffix`.
+//
+// THE MONTH, which the brief for this work named as the market signature — and it is, but
+// NARROWLY. A month name or a by-month form at rank 3 or better: 12 of 286 places, best median
+// rank of any term measured (2). They are one coherent set — the Red Sea and Mediterranean
+// holiday coast, the Nile monuments, two Cairo satellites — and a month-shaped title on the
+// other 274 would have been a holiday question asked of a Delta mill town. See `titleMonth`.
+//
+// ── WHICH VIEWS GET A TITLE, AND WHY THE SET IS SMALL ──────────────────────────────────────
+//
+// Each phrase read in its OWN prefix space over twenty larger places. The decisive column is
+// how many of the twenty returned an EMPTY list, because an empty list is not a weak signal —
+// it is the absence of one.
+//
+//   climate   "<name> weather by m"   8/20 empty. `weather by month` 11/20 at rank 1, and 9/12
+//             at rank 1 over the month set; `weather averages` 7/12 at rank 5; `climate by
+//             month` 3/20. ClimateCityView really does render a twelve-month series, so the
+//             phrase is answerable. This is the strongest secondary phrase of the market. IN.
+//   air       "<name> air q"          9/20 empty. Bare `air quality` 14/20 at rank 1,
+//             `air quality today` 4/20 at rank 2. **`AQI` and `PM2.5` appear in 0 of 20** and
+//             they are what the shared title says. And `air quality index` is 1 of 20 here
+//             against 19 of 20 in Britain, so the British head phrase is the WRONG one for this
+//             market by a factor of nineteen — the word is plain "Air Quality". No `air quality
+//             map` claim either: AirQuality.tsx renders a 24-hour trend strip and per-pollutant
+//             peaks, which is what the tail names. IN.
+//   heat      "<name> humidity "     11/20 empty. `humidity` 9/20 rank 1, `humidity today` 2/20
+//             rank 1. `heat stress` and `wet bulb` are 0/20 and both are in the shared title.
+//             `humidity by month` is 3/20 at rank 2 and is NOT promised: HeatStress.tsx has the
+//             apparent and wet-bulb temperatures over the forecast window and no monthly series
+//             — the same gap the British measurement found. IN, with the feels-like tail.
+//   uv        "<name> uv index "     11/20 empty. `uv index` 8/20 rank 1, `uv index today` 2/20
+//             rank 1. "Sun Safety", which the shared title says, is 0/20. Six places carry
+//             `uv index <month>` and one carries `uv index by month`, and UvIndex.tsx has
+//             today's hourly curve and the week's daily maxima — no monthly series — so the
+//             month is left unpromised and this ladder has no tail beyond the measured phrase.
+//             A short honest title, IN.
+//   besttime  "<name> best time to visit " 7/12 at rank 1 over the month set (5/20 broad), and
+//             `weather by month` 3/12 inside that very space. `best month` is 8/12 EMPTY, so
+//             "Best Month" is not the phrase. IN — but only for the places that carry the month
+//             or the country token, because for anyone else this ladder would spell exactly what
+//             the shared template already spells and a duplicate is not an improvement.
+//
+// AND THE SEVEN THAT ARE REFUSED, each on its own measurement:
+//
+//   pollen    18 of 20 EMPTY — the emptiest prefix of the whole probe — and the page is noindex
+//             for most of this layer anyway: Open-Meteo pollen comes from the CAMS EUROPEAN
+//             model, whose box starts at 30 degrees North (lib/pollen-region). Verified live:
+//             /pollen is indexable at Alexandria, Port Said and Benghazi on the Mediterranean
+//             and noindex at Luxor, Hurghada, Aswan, Sabha, Dakhla and Nouadhibou. A title for
+//             a dead query on a page that is noindex twice over.
+//   nowcast   11 of 20 EMPTY. `rain` 5/20 and `rainfall` 5/20, and `radar` is 3 of 286 — in
+//             Britain `rain radar` was 20 of 20 and the strongest secondary phrase of that
+//             market. There is also no radar to promise: lib/radar/providers carries DE, US, CA
+//             and FI and nothing else. The one live rain phrase here is `rainfall by month`,
+//             which belongs to /climate and is already in that ladder.
+//   solar     16 of 20 EMPTY, and what the rest returns is the Sunshine Coast and the Sunshine
+//             Boys. `sunshine hours`, 18/20 at rank 1 in Britain, does not exist here.
+//   farming   19 of 20 EMPTY for "<name> soil ". The British farming query was frost; a desert
+//             has neither.
+//   flood     15 of 20 EMPTY, and the five hits are the Aswan High Dam — `high dam flood`,
+//             `dam facts`, `did the flood` — which is a history question, not a weather one.
+//   fire      17 of 20 EMPTY, and the two that answer return `the fire rises` (a film line) and
+//             `fire right now` (a live-incident query). The same shape as the British refusal.
+//   climaterisk  17 of 20 EMPTY for "<name> in 2050". This house has measured twice already that
+//             the projection query belongs to capitals and world cities; this is the third time.
+//   river     canonicalised onto its /flood-risk twin, so its own title can never be a SERP row.
+//
+// The nine views in RETIRED_VIEWS (history, longrange, mountain, outdoor, soaring, confidence,
+// air-history, windenergy, faq) are noindex for every place on earth, so a title there is
+// invisible by construction — and `longrange` being among them is what strands the 30-day query.
+
+// ── WHAT THE LADDERS DELIVER, WITH THE REAL clampTitle OVER ALL 286 ROWS ────────────────────
+//
+// And over the names PRODUCTION PRINTS, not title-cased slugs. The British measurement had to
+// use slugs for want of a store list and said so honestly; the live fetch for this work handed
+// over the real names, so the gap could be closed and measured instead of assumed. The result
+// VINDICATES the slug stand-in rather than refuting it: only 23 of 286 real names are wider than
+// their title-cased slug, and the widest gap is not a diacritic at all but a parenthetical —
+// "Badr (Cairo)" against "Badr", 8 units. The Arabic diacritics in these names are precomposed
+// single code points, so Abu Hummus and Abū Ḩummuş are the SAME width. (A byte count says
+// otherwise — it makes 190 of 286 look wider — which is why this was run through `titleWidth`
+// and not through awk.)
+//
+//   view       rung 1   rung 2   rung 3   answers for   over budget   last rung over budget
+//   main page     33      216       37         286           0                 0
+//   climate      217       62        7         286           0                 0
+//   air          249       37        –         286           0                 0
+//   uv           286        –        –         286           0                 0
+//   heat         197       82        7         286           0                 0
+//   besttime      58        2        –          60           0                 0
+//
+// No place reaches rung 4 or 5. So the country token survives for 48 of the 48 places the market
+// was measured to type it for, on the main page AND on every one of the five views — against the
+// shared template, which has no such token anywhere. The measured HEAD phrase survives 286 of
+// 286 on each view, and "14-Day" survives 286 of 286 on the main page, where the template it
+// replaces delivered its own tail to only 117. The `clampTitle` behind the view ladders is a
+// no-op on today's table by measurement rather than by hope: 0 last rungs over budget.
+//
+// /besttime answers for 60 places and not 286 — the 48 with a country token plus the 12 with a
+// month, two sets that happen not to overlap. The other 226 keep the shared template, which for
+// them says the same words.
+
+/** The country token, where the probe measured one. Western Sahara is absent on purpose and on
+ *  two counts: no row there carries `ccSuffix`, and this layer does not name that territory's
+ *  administration. */
+const NA_COUNTRY: Readonly<Record<string, string>> = { EG: "Egypt", LY: "Libya", MR: "Mauritania" };
+
+/** The views a North African secondary-view title exists for — the measured intersection of
+ *  "indexable", "the market types a phrase" and "this page can answer it". Five, where the
+ *  British layer has ten, and the difference is the measurement rather than the effort: seven of
+ *  the twelve candidate prefixes came back mostly EMPTY. */
+export const NA_TITLE_VIEWS: NaCityView[] = ["climate", "air", "uv", "heat", "besttime"];
+
+/** The ladder of forms for one view, richest first. `c` is the bare place label and `h` the
+ *  label with its country token where the market was measured to type one; `month` is the
+ *  `titleMonth` gate. Hoisted out of naViewTitle so the guard can check EVERY rung and not only
+ *  the one a given place lands on.
+ *
+ *  The degradation rule is the house one: where something has to go, the country token goes and
+ *  the product phrase stays, because on these pages the product phrase IS the query. */
+function naTitleForms(view: NaCityView, c: string, h: string, month: boolean): string[] | undefined {
+  const FORMS: Partial<Record<NaCityView, string[]>> = {
+    climate: [
+      `${h} Weather by Month — Climate Averages`,
+      `${h} Weather by Month & Averages`,
+      `${h} Weather by Month`,
+      `${c} Weather by Month — Climate Averages`,
+      `${c} Weather by Month`,
+    ],
+    air: [
+      `${h} Air Quality Today — 24-Hour Trend`,
+      `${h} Air Quality Today`,
+      `${h} Air Quality`,
+      `${c} Air Quality Today — 24-Hour Trend`,
+      `${c} Air Quality Today`,
+    ],
+    uv: [
+      `${h} UV Index Today`,
+      `${h} UV Index`,
+      `${c} UV Index Today`,
+      `${c} UV Index`,
+    ],
+    heat: [
+      `${h} Humidity Today — Feels-Like Forecast`,
+      `${h} Humidity Today — Feels-Like`,
+      `${h} Humidity Today`,
+      `${c} Humidity Today — Feels-Like Forecast`,
+      `${c} Humidity Today`,
+    ],
+    // The place token sits after "Visit" and never after an article: "a {place}" would read
+    // "a Aswan" across most of this table, and that seam has shipped in this house before.
+    // The month tail only where `titleMonth` was measured; without it this ladder would say
+    // what the shared template already says and only the country token would be new.
+    besttime: month
+      ? [
+        `Best Time to Visit ${h} — Month by Month`,
+        `Best Time to Visit ${h} — by Month`,
+        `Best Time to Visit ${h}`,
+        `Best Time to Visit ${c} — Month by Month`,
+        `Best Time to Visit ${c}`,
+      ]
+      : [
+        `Best Time to Visit ${h}`,
+        `Best Time to Visit ${c}`,
+      ],
+  };
+  return FORMS[view];
+}
+
+/** The head label for a place: the name, plus its country token where measured. */
+function naHead(cityLoc: string, cc: string, f: NaCityFacts): string {
+  const land = NA_COUNTRY[cc.toUpperCase()];
+  return f.ccSuffix && land ? `${cityLoc}, ${land}` : cityLoc;
+}
+
+/**
+ * The `<title>` for a North African place MAIN weather page in English, or `undefined`
+ * everywhere else.
+ *
+ * Gated like every other door in this file: English, one of the four countries, no shadowed
+ * twin, and a row in the table. Picks the richest rung that FITS the 49-unit body budget, which
+ * is what `clampTitle` cannot do for it — the clamp drops the tail at the first separator, so a
+ * 52-unit title comes back as the bare "<Name> Weather". Both callers in
+ * app/(en)/weather/[...slug] wrap the whole chain in `clampTitle`, so this one does not need to
+ * cut; its secondary-view sibling below does, and does.
+ */
+export function naCityTitle(
+  cityLoc: string,
+  lang: string,
+  place: NaCityRef,
+): string | undefined {
+  if (!isEnglishNorthAfricaPage(lang, place.countryCode)) return undefined;
+  const f = naCityFacts(place);
+  if (!f) return undefined;
+  const h = naHead(cityLoc, place.countryCode!, f);
+  const forms = [
+    `${h} Weather — Today, Tomorrow & 14-Day Forecast`,
+    `${h} Weather — Today & 14-Day Forecast`,
+    `${h} Weather — Today & 14-Day`,
+    `${cityLoc} Weather — Today & 14-Day Forecast`,
+    `${cityLoc} Weather — Today & 14-Day`,
+    `${cityLoc} Weather — Today`,
+  ];
+  return forms.find((t) => titleWidth(t) <= TITLE_BODY_BUDGET) ?? forms[forms.length - 1];
+}
+
+/**
+ * The `<title>` for a North African place SECONDARY view in English, or `undefined` elsewhere.
+ *
+ * Self-clamping, and that is not belt-and-braces: the secondary-view routes do NOT clamp their
+ * title chain — only the `ps()` branch at its end goes through `maybeClampTitle`. See
+ * view-title-clamp.guard.test.ts, which asserts this structurally for every layer in this
+ * directory. On today 286 rows the clamp behind the ladder is a no-op by measurement rather
+ * than by hope (see the survival table below); it is the floor under the place added tomorrow.
+ */
+export function naViewTitle(
+  view: NaCityView,
+  cityLoc: string,
+  lang: string,
+  place: NaCityRef,
+): string | undefined {
+  const forms = naViewTitleRungs(view, cityLoc, lang, place);
+  if (!forms) return undefined;
+  const fits = forms.find((t) => titleWidth(t) <= TITLE_BODY_BUDGET);
+  return fits ?? clampTitle(forms[forms.length - 1], undefined, cityLoc);
+}
+
+/** The ladder itself, for the guard — so it can assert the floor of every rung and not only the
+ *  rung one particular place happens to land on. */
+export function naViewTitleRungs(
+  view: NaCityView,
+  cityLoc: string,
+  lang: string,
+  place: NaCityRef,
+): string[] | undefined {
+  if (!isEnglishNorthAfricaPage(lang, place.countryCode)) return undefined;
+  const f = naCityFacts(place);
+  if (!f) return undefined;
+  // /best-time-to-visit answers only where the place carries the month or the country token;
+  // for anyone else its ladder would duplicate the shared template word for word.
+  if (view === "besttime" && !f.titleMonth && !f.ccSuffix) return undefined;
+  return naTitleForms(view, cityLoc, naHead(cityLoc, place.countryCode!, f), !!f.titleMonth);
 }

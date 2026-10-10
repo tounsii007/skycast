@@ -54,8 +54,17 @@ describe("die Nebenansichts-Titel aller Sprachschichten", () => {
     const gefunden = alleViewTitles();
     // Die Liste ist eine Ratsche nach unten: eine Schicht darf dazukommen (dann muss sie kappen),
     // aber keine darf lautlos verschwinden.
+    // NACHGEZAEHLT AM 10.10.2026 UND AUF 21 GESETZT, nicht aus der Erinnerung fortgeschrieben.
+    // Die Schranke stand auf 16, das Verzeichnis trug 21: seit dem letzten Nachziehen sind
+    // `daViewTitle`, `ruViewTitle`, `svViewTitle` und `trViewTitle` aus vier weiteren Sitzungen
+    // gelandet, und `naViewTitle` aus dieser. Keine davon hat die Schranke mitgezogen, und keine
+    // musste es — eine Ratsche nach unten bleibt gruen, wenn Schichten DAZUkommen. Genau darum
+    // sagt sie fuenf Verluste lang nichts, und genau darum ist die Namensliste unten die
+    // eigentliche Pruefung. Gezaehlt wird gegen `export function \w*ViewTitle` im Verzeichnis
+    // OHNE die .test.-Dateien: el-city-copy.test.ts nennt `elViewTitle` in einem String und
+    // macht aus 21 sonst 22.
     expect(gefunden.length, "zu wenige ViewTitle-Funktionen gefunden — las der Test das Verzeichnis?")
-      .toBeGreaterThanOrEqual(16);
+      .toBeGreaterThanOrEqual(21);
     const ohneDeckel = gefunden
       .filter(({ rumpf: b }) => !b.includes("clampTitle"))
       .map(({ datei, name }) => `${datei}: ${name}`);
@@ -89,10 +98,21 @@ describe("die Nebenansichts-Titel aller Sprachschichten", () => {
     // beide mit der Kappe von Anfang an im Inneren — die strukturelle Suche oben hat sie schon
     // beim ersten Lauf mitgezaehlt, diese Liste nennt sie, damit auch ein Umbau des Suchmusters
     // ihren Verlust meldet.
+    // `naViewTitle` dazu am 10.10.2026 (englische Nordafrika-Schicht). Sie war die LETZTE
+    // Ortsschicht des Hauses ohne jede Titelfunktion — weder `naCityTitle` noch `naViewTitle` —
+    // und ihre 286 Orte nahmen auf allen 21 Ansichten die gemeinsame englische Vorlage.
+    //
+    // UND VIER NAMEN, DIE HIER FEHLTEN: `daViewTitle`, `ruViewTitle`, `svViewTitle` und
+    // `trViewTitle`. Alle vier existieren im Verzeichnis, alle vier kappen selbst, und die
+    // strukturelle Suche oben hat sie laengst mitgezaehlt — nur diese Liste kannte sie nicht,
+    // weil jede der vier Sitzungen ihren eigenen Namen eintrug und die Liste danach niemand
+    // gegen das Verzeichnis gelesen hat. Dass eine Namensliste nur meldet, woran sich jemand
+    // erinnert hat, steht seit dem 09.10. im Kommentar darueber. Hier ist der Beleg dafuer.
     const ERWARTET = [
-      "alpineViewTitle", "auViewTitle", "brViewTitle", "capitalViewTitle", "deViewTitle",
-      "elViewTitle", "esViewTitle", "fiViewTitle", "frViewTitle", "gbViewTitle",
-      "itViewTitle", "maghrebViewTitle", "nlViewTitle", "plViewTitle", "ptViewTitle",
+      "alpineViewTitle", "auViewTitle", "brViewTitle", "capitalViewTitle", "daViewTitle",
+      "deViewTitle", "elViewTitle", "esViewTitle", "fiViewTitle", "frViewTitle",
+      "gbViewTitle", "itViewTitle", "maghrebViewTitle", "naViewTitle", "nlViewTitle",
+      "plViewTitle", "ptViewTitle", "ruViewTitle", "svViewTitle", "trViewTitle",
       "usViewTitle",
     ];
     const namen = alleViewTitles().map((x) => x.name);

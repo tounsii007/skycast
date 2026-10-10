@@ -18,6 +18,7 @@ import { gbViewTitle } from "@/lib/seo/gb-city-copy";
 import { usViewTitle } from "@/lib/seo/us-city-copy";
 import { capitalViewTitle } from "@/lib/seo/capital-city-copy";
 import { auViewTitle } from "@/lib/seo/au-city-copy";
+import { naViewTitle } from "@/lib/seo/nafrica-en-city-copy";
 import { AirQuality } from "@/components/seo/AirQuality";
 
 export const revalidate = 1800;
@@ -45,6 +46,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = gbViewTitle("air", cityTitle, "en", city)
     ?? usViewTitle("air", cityTitle, "en", city)
     ?? auViewTitle("air", cityTitle, "en", city)
+    // Egypt, Libya, Mauritania and Western Sahara. The shared template below says "AQI, PM2.5 &
+    // Pollen", and in this market `AQI` and `PM2.5` appear in 0 of 20 autocomplete lists while
+    // the pollen page itself is noindex south of 30 degrees North. Even the British head phrase
+    // is wrong here: `air quality index` is 1 of 20 against 19 of 20 in Britain. See
+    // lib/seo/nafrica-en-city-copy (naViewTitle).
+    ?? naViewTitle("air", cityTitle, "en", city)
     ?? capitalViewTitle("air", cityTitle, "en", city) ?? ps("en", "aqi.metaTitle", { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.

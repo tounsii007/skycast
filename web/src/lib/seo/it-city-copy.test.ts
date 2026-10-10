@@ -72,6 +72,8 @@ const NOMI: Record<string, string> = {
   laquila: "L'Aquila", "la-spezia": "La Spezia", forli: "Forlì",
   "reggio-nellemilia": "Reggio nell'Emilia", "cava-de-tirreni": "Cava De' Tirreni",
   "quartu-santelena": "Quartu Sant'Elena",
+  // Charge 14: l'archivio porta l'accento e lo slug no — provato sull'h1 della pagina viva.
+  codogne: "Codognè",
 };
 const nomeDi = (slug: string) =>
   NOMI[slug] ?? slug.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
@@ -751,6 +753,83 @@ describe("it-city-copy: il titolo", () => {
     for (const v of ["pollen", "climate", "history"] as const) {
       expect(itViewTitle(v, "Roma", "it", luogo("rome"))!.length, v).toBeLessThanOrEqual(49);
     }
+
+    // ── LE DIECI AGGIUNTE DEL 10.10.2026 ───────────────────────────────────────────────────
+    //
+    // La regola di questo blocco: ogni vista porta la parola MISURATA e NON porta la formula
+    // che la sonda ha trovato vuota su venti città su venti. Le formule vuote erano, parola per
+    // parola, quelle dei titoli spediti, e sono elencate qui perché un titolo futuro non le
+    // rimetta dentro per intuizione.
+    const MORTE: Record<string, string[]> = {
+      nowcast: ["Nowcast", "nowcast", "radar", "Radar"],
+      heat: ["Stress da caldo", "stress"],
+      solar: ["Previsione solare", "resa FV", "irradianza", "irraggiamento"],
+      climaterisk: ["Rischio climatico", "rischio climatico"],
+      surf: ["Condizioni surf", "condizioni surf"],
+      air: ["AQI", "PM2.5", "pollini"],
+      flood: ["allerta", "Allerta", "portata"],
+      fire: ["bollettino", "pericolo incendi"],
+      besttime: ["Miglior periodo", "miglior periodo"],
+      uv: ["protezione solare", "ora per ora"],
+    };
+    for (const [vista, parole] of Object.entries(MORTE)) {
+      for (const p of parole) {
+        expect(IT_VISTA_TITOLI[vista as keyof typeof IT_VISTA_TITOLI], `${vista}: ${p}`).not.toContain(p);
+      }
+    }
+    // Il radar NON si nomina, e non è una questione di gusto: coverage.ts porta DWD, FMI, NOAA e
+    // MSC, l'Italia non sta in nessuno dei quattro, e `nowcastRadarProvider` torna null anche a
+    // Bolzano. È la stessa cautela della mappa delle piene sul lato inglese.
+    expect(IT_VISTA_TITOLI.nowcast).toContain("temporali");
+    expect(IT_VISTA_TITOLI.nowcast).toContain("oggi");
+    // «smog» vale 2,4 su Trends contro 1,6 di «qualità dell'aria», e in Italia la polvere che si
+    // misura è il PM10 (`pm2.5` vuota su 11 città su 20, `pm10` su 4).
+    expect(IT_VISTA_TITOLI.air.startsWith("Smog ")).toBe(true);
+    expect(IT_VISTA_TITOLI.air).toContain("PM10");
+    expect(IT_VISTA_TITOLI.air).toContain("qualità dell'aria");
+    expect(IT_VISTA_TITOLI.uv).toContain("Indice UV");
+    // La frase misurata per intero, non la sua abbreviazione: vedi la misura sulla funzione.
+    expect(IT_VISTA_TITOLI.heat).toContain("temperatura percepita");
+    expect(IT_VISTA_TITOLI.heat).toContain("afa");
+    // `alluvione` è viva su 20 città su 20, `portata` è vuota su 15.
+    expect(IT_VISTA_TITOLI.flood).toContain("alluvione");
+    // `periodo migliore per visitare` 17/20 contro `miglior periodo per visitare` vuota su 6/20:
+    // qui l'ordine delle parole È il risultato.
+    expect(IT_VISTA_TITOLI.besttime).toContain("periodo migliore");
+    // Il mese NON ci sta: «Quando andare a Mede — periodo migliore, mese per mese» fa 54 unità
+    // contro 49, e Mede è fra i nomi più corti della tabella. Vedi la nota sul gabarito.
+    expect(IT_VISTA_TITOLI.besttime).not.toContain("mese per mese");
+    expect(IT_VISTA_TITOLI.surf).toContain("Meteo mare");
+    expect(IT_VISTA_TITOLI.climaterisk).toContain("2050");
+    expect(IT_VISTA_TITOLI.fire).toContain("Siccità");
+    expect(IT_VISTA_TITOLI.solar).toContain("Ore di sole");
+
+    // LA PREPOSIZIONE SI FONDE ANCHE NEL TITOLO. `besttime` è l'unico gabarito che porta una
+    // FRASE invece di un'etichetta, quindi l'unico con `{aC}`: «Quando andare a La Spezia» è
+    // esattamente ciò che scrive una vista tradotta a macchina.
+    expect(itViewTitle("besttime", "L'Aquila", "it", luogo("laquila"))).toBe("Quando andare all'Aquila — periodo migliore");
+    expect(itViewTitle("besttime", "La Spezia", "it", luogo("la-spezia"))).toBe("Quando andare alla Spezia — periodo migliore");
+    // La d eufonica: ad Ancona, non a Ancona.
+    expect(itViewTitle("besttime", "Ancona", "it", luogo("ancona"))).toContain("Quando andare ad Ancona");
+    expect(itViewTitle("besttime", "Roma", "it", luogo("rome"))).toBe("Quando andare a Roma — periodo migliore");
+
+    // IL SURF HA UN CANCELLO PROPRIO, come il paragrafo: «Meteo mare Isernia» sarebbe falso, e
+    // il noindex della pagina lo renderebbe invisibile, non vero. Due casi positivi e due
+    // negativi, perché il cancello va provato dalla parte in cui può cedere.
+    for (const slug of ["rimini", "viareggio"]) {
+      expect(IT_CITTA[`it/${slug}`]?.acqua, slug).toBe("mare");
+      expect(itViewTitle("surf", etichetta(slug), "it", luogo(slug)), slug).toContain("Meteo mare");
+    }
+    for (const slug of ["rome", "potenza"]) {
+      expect(IT_CITTA[`it/${slug}`]?.acqua, slug).not.toBe("mare");
+      expect(itViewTitle("surf", etichetta(slug), "it", luogo(slug)), slug).toBeUndefined();
+    }
+    // E le altre viste NON hanno quel cancello: una vista che tornasse undefined per tutti
+    // passerebbe ogni altra riga di questo file senza che nessuno se ne accorga.
+    for (const v of Object.keys(IT_VISTA_TITOLI) as (keyof typeof IT_VISTA_TITOLI)[]) {
+      if (v === "surf") continue;
+      expect(itViewTitle(v, "Potenza", "it", luogo("potenza")), v).toBeTruthy();
+    }
     // Una località italiana SENZA scheda non prende questi titoli: nominare le graminacee e la
     // parietaria è un'affermazione di fatto, non un abbellimento.
     expect(itViewTitle("pollen", "Qualcosa", "it", { countryCode: "IT", name: "Qualcosa", slug: "qualcosa" })).toBeUndefined();
@@ -774,33 +853,57 @@ describe("it-city-copy: il titolo", () => {
   //   (c) la parola di TESTA, quella misurata, su OGNI località.
   // La quarta è una cricca: quante volte la coda cade del tutto. I numeri sono la misura del
   // 09.10.2026 sui 1.521 nomi e possono scendere, non salire.
-  it("tiene budget, nome e parola di testa su TUTTE le 1.521 località della tabella", () => {
-    const TESTA: Record<string, string> = { pollen: "Pollini", climate: "Clima", history: "Meteo" };
-    /** Quante volte la coda cadeva del tutto il 09.10.2026. Può scendere, non salire. */
-    const SENZA_CODA: Record<string, number> = { pollen: 14, climate: 14, history: 0 };
+  it("tiene budget, nome e parola di testa su TUTTE le 1.570 località della tabella", () => {
+    const TESTA: Record<string, string> = {
+      pollen: "Pollini", climate: "Clima", history: "Meteo",
+      nowcast: "Pioggia", air: "Smog", uv: "Indice UV", heat: "Caldo",
+      flood: "Rischio alluvione", besttime: "Quando andare", surf: "Meteo mare",
+      climaterisk: "2050", fire: "Siccità", solar: "Ore di sole",
+    };
+    /** Quante volte la coda cade del tutto. Misurato il 10.10.2026 sui 1.570 nomi (surf sui 230
+     *  che hanno il mare). Può scendere, non salire — e se una charge nuova la fa salire, la
+     *  risposta è una coda con una virgola in più, non un numero più grande qui. */
+    const SENZA_CODA: Record<string, number> = {
+      pollen: 14, climate: 14, history: 0,
+      nowcast: 9, air: 95, uv: 14, heat: 325,
+      flood: 33, besttime: 328, surf: 0, climaterisk: 2, fire: 14, solar: 0,
+    };
+    // Le tre tabelle devono nominare le STESSE viste: una vista aggiunta ai gabariti e
+    // dimenticata qui non verrebbe misurata da nessuna riga di questo file.
     expect(Object.keys(IT_VISTA_TITOLI).slice().sort()).toEqual(Object.keys(TESTA).sort());
+    expect(Object.keys(SENZA_CODA).slice().sort()).toEqual(Object.keys(TESTA).sort());
 
     const oltre: string[] = [];
     const senzaNome: string[] = [];
     const senzaTesta: string[] = [];
     for (const vista of Object.keys(IT_VISTA_TITOLI) as (keyof typeof IT_VISTA_TITOLI)[]) {
       let senzaCoda = 0;
+      let visti = 0;
       for (const chiave of CHIAVI) {
         const slug = chiave.slice(3);
         const nome = etichetta(slug);
-        const t = itViewTitle(vista, nome, "it", luogo(slug))!;
-        expect(t, `${vista}/${chiave}: nessun gabarito`).toBeTruthy();
+        const t = itViewTitle(vista, nome, "it", luogo(slug));
+        // Il surf ha un cancello proprio: senza mare non c'è titolo, e non è una lacuna.
+        if (!t) {
+          expect(vista, `${vista}/${chiave}: nessun gabarito`).toBe("surf");
+          expect(IT_CITTA[chiave].acqua, chiave).not.toBe("mare");
+          continue;
+        }
+        visti++;
         if (titleWidth(t) > TITLE_BODY_BUDGET) oltre.push(`${vista}/${chiave}: ${titleWidth(t)} — ${t}`);
-        if (!t.includes(nome)) senzaNome.push(`${vista}/${chiave}: ${t}`);
+        // Il nome come il titolo lo porta: fuso con la preposizione dove il gabarito la ha.
+        const fuso = IT_VISTA_TITOLI[vista].includes("{aC}") ? aCitta(nome, IT_CITTA[chiave].art) : nome;
+        if (!t.includes(fuso)) senzaNome.push(`${vista}/${chiave}: ${t}`);
         if (!t.includes(TESTA[vista])) senzaTesta.push(`${vista}/${chiave}: ${t}`);
         if (!t.includes(" — ")) senzaCoda++;
       }
+      expect(visti, `${vista}: la sonda non ha visto nomi`).toBeGreaterThan(200);
       expect(
         senzaCoda,
-        `${vista}: la coda cade del tutto su ${senzaCoda} di ${CHIAVI.length} nomi (misurati ${SENZA_CODA[vista]})`,
+        `${vista}: la coda cade del tutto su ${senzaCoda} di ${visti} nomi (misurati ${SENZA_CODA[vista]})`,
       ).toBeLessThanOrEqual(SENZA_CODA[vista]);
     }
-    expect(CHIAVI.length, "la sonda non ha visto nomi").toBeGreaterThan(1400);
+    expect(CHIAVI.length, "la sonda non ha visto nomi").toBeGreaterThan(1500);
     expect(oltre.slice(0, 8).join("\n"), `${oltre.length} titoli oltre il budget`).toBe("");
     expect(senzaNome.slice(0, 8).join("\n"), `${senzaNome.length} titoli senza nome`).toBe("");
     expect(senzaTesta.slice(0, 8).join("\n"), `${senzaTesta.length} titoli senza parola di testa`).toBe("");
@@ -815,7 +918,12 @@ describe("it-city-copy: il titolo", () => {
       .reduce((a, b) => (titleWidth(b) > titleWidth(a) ? b : a));
     for (const [vista, gabarito] of Object.entries(IT_VISTA_TITOLI)) {
       expect(gabarito, vista).toContain(" — ");
-      const testa = gabarito.slice(0, gabarito.indexOf(" — ")).replace("{c}", piuLargo);
+      // `{aC}` va sostituita come la sostituisce la funzione, altrimenti la testa misurata
+      // conterrebbe la fuga in chiaro e il test misurerebbe una stringa che non esiste.
+      const testa = gabarito.slice(0, gabarito.indexOf(" — "))
+        .replace("{aC}", aCitta(piuLargo, undefined))
+        .replace("{c}", piuLargo);
+      expect(testa, `${vista}: fuga non sostituita`).not.toContain("{");
       expect(titleWidth(testa), `${vista}: testa ${titleWidth(testa)} con «${piuLargo}»`)
         .toBeLessThanOrEqual(TITLE_BODY_BUDGET);
     }
