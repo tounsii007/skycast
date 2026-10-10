@@ -215,6 +215,54 @@ deshalb: `curl`, nicht der Browser.
 
 ---
 
+### B-6 · Phase B: die 459 sind nicht die Zahl, um die es geht
+
+**Bestätigt aus den Produktionsmessungen vom 04.–07.10.2026.**
+
+Der Auftrag behandelt „Serverfehler (5xx): 459 URLs" als die Kennzahl. Das ist die Zahl
+*eindeutiger URLs*, die Google in seiner Stichprobe gesehen hat. Die Anzahl *Antworten* im
+selben Zeitraum, aus den nginx-Tageslogs:
+
+| Fenster 03.10. 22:00 – 07.10. 10:00 UTC | |
+|---|---:|
+| Anfragen gesamt | 16.830.457 |
+| davon 5xx | **203.559** |
+| Stunden über 5 % 5xx (von 84) | **31** |
+| Spitze (06.10. 11:00 Berlin) | **66,4 %** |
+| **Googles Seitenversuche, die an 5xx scheiterten** | **19,1 %** |
+| Google-Sitemap-Abrufe, die 5xx endeten | 12,7 % (18 von 142) |
+
+Drei belegte Ursachen, keine davon in der Sitemap oder im Markup:
+
+1. **Haldentode im Frontend** — 83 × exitCode 139 zwischen 04. und 07.10., dazu Neustarts
+   *innerhalb* des Containers, die keine Docker-Statistik sieht (`deploy/crash-rate.py`).
+2. **JDBC-Pool-Erschöpfung** im api — bis 13.536 `CannotGetJdbcConnectionException` in **einer
+   Stunde** (06.10. 18:00 UTC) auf `/api/v1/places/resolve`.
+3. **Offener Circuit-Breaker** auf `open-meteo`, bis 4.480/h.
+
+Und ein viertes, das kein Infrastrukturproblem ist, sondern **zehn Zeilen Code**: die
+`/weather`-Route hat eine dreistufige Ortsauflösung, deren dritte Stufe ausdrücklich für den
+Ausfall des Ortsspeichers gedacht ist (Live-Geocode). **Sie wird nie erreicht** — Stufe 1
+(`resolveCityLoose`) ruft `resolveCityDb` ohne `try/catch`, der wirft `PlaceStoreUnavailableError`,
+und die Seite wirft mit. In zehn Minuten der Nacht zum 08.10.: 1.181 geworfene Fehler, davon
+**775 als HTTP 500 auf Ortsseiten**. Betrifft die meistbesuchte Route der Seite.
+
+**Was das für die Phase-A-Befunde bedeutet:** B-1 und B-5 sind richtig und bleiben richtig, aber
+sie erklären nicht den Impressionseinbruch. Eine Seite, die Googlebot in 19,1 % seiner Versuche
+mit einem Serverfehler antwortet, verliert Ranking unabhängig davon, wie sauber ihre Sitemap ist.
+**Phase B ist die erste Priorität, nicht die vierte.**
+
+**Werkzeug dafür, neu:** [`deploy/route-5xx.py`](deploy/route-5xx.py) faltet die Tageslogs zu
+einer Tabelle je Routenfamilie — Statusverteilung, 429 und 499 getrennt, Latenz als Median/p90/max.
+Mit `--only-google` erkennt es Googlebot **am Netz**, nicht am User-Agent (am 21.08.2026 trugen
+1.833 von 9.972 „Googlebot"-Anfragen eine Adresse, an der Google nicht sitzt), und es filtert
+per Vorgabe auf `host=weathervio.com` (auf derselben IP landen fremde Hostnamen). 24 Zusagen
+in `deploy/route-5xx.test.py`, läuft in CI mit.
+
+Es kann hier nicht gegen echte Daten laufen — `logs/` ist lokal leer, die Logs liegen auf dem VPS.
+
+---
+
 ## 3. Was der Prompt annimmt und was tatsächlich da ist
 
 Der Prompt plant Phasen C, F, G und K so, als müssten sie gebaut werden. Sie existieren:
