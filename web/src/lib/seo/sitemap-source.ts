@@ -1035,15 +1035,35 @@ const LOCALIZED_FLOOR_CITY_VERTICALS = [
   "/long-range-forecast/",
 ];
 
-// The editorial single-segment verticals gated by the same floor. Only the two whose sitemap
-// lists are built EXCLUSIVELY from editorialCities, so cachedLocalizedTwinSlugs is total over
-// them. `/best-time-to-visit/` is deliberately absent: line ~388 also pushes the curated
-// vacationSlugs() destinations (bali, santorini, …), which never pass through editorialCities —
-// gating on a set that does not describe them would strip alternates from pages that do emit
-// them. Its on-page gate still applies (BestTimeView holds the RESOLVED place and its real
-// population); the sitemap simply keeps advertising ~2k travel URLs it always did, instead of
-// the ~686k secondary-vertical URLs this gate is here to fix.
-const LOCALIZED_FLOOR_SLUG_VERTICAL = /^\/(?:climate|climate-risk)\/(?!continent\/|country\/)([^/]+)/;
+// Die einsegmentigen redaktionellen Vertikalen mit derselben Schranke.
+//
+// `/best-time-to-visit/` STAND HIER BIS ZUM 10.10.2026 NICHT, und der Grund dafuer war richtig,
+// seine Zahl nicht. Er lautete: die travel-Liste enthaelt neben den editorialCities auch die
+// kuratierten vacationSlugs() (bali, santorini, …), die nie durch editorialCities laufen — ein
+// Gatter auf eine Menge, die sie nicht beschreibt, zoege Seiten die Alternates ab, die sie sehr
+// wohl emittieren. Dazu stand hier, die Ausnahme koste „~2k travel URLs".
+//
+// GEMESSEN AM 10.10.2026 gegen die Produktion: die vier Dateien localized-<lang>-travel-{0,1}
+// fuehren je 4.117 best-time-Eintraege, zusammen 16.468 — nicht 2.000. Von 122 systematischen
+// Stichproben unter /ja/best-time-to-visit/ antworteten 78 mit `noindex, follow`, also 63,9 %
+// und rund 10.500 URLs, die die DATEI zum Crawl einlaedt und die SEITE zurueckweist. Das sind
+// 7,4 % des gesamten Sitemap-Bestands (142.122 eindeutige URLs) und rund 15 % des
+// noindex-Eimers der Search Console (70.151). Die Ausnahme war als kleine Unschaerfe gedacht
+// und war der groesste Einzeldefekt dieser Datei.
+//
+// Aufgeloest wird sie NICHT dadurch, dass die kuratierten Ziele doch durch editorialCities
+// laufen, sondern dadurch, dass die Frage fuer sie BEANTWORTET statt uebersprungen wird:
+// resolveBestTime loest einen Alias ueber `asDest` mit `pop: Number.MAX_SAFE_INTEGER` auf, die
+// Seite haelt ihn also in JEDER Sprache fuer indexierbar. Genau das sagt VACATION_BEST_TIME_SLUGS
+// unten — kein Schaetzwert, sondern dieselbe Menge, die die Liste oben einspeist.
+const LOCALIZED_FLOOR_SLUG_VERTICAL = /^\/(?:climate|climate-risk|best-time-to-visit)\/(?!continent\/|country\/)([^/]+)/;
+
+/** Die kuratierten Urlaubsziele aus VACATION_ALIASES — exakt die Menge, die `vacationSlugs()`
+ *  weiter oben in die travel-Liste schiebt, und exakt die, die `vacationAlias()` in
+ *  `resolveBestTime` VOR jedem Ortsnachschlag aufloest. Fuer sie kennt die Seite keine
+ *  Bevoelkerungsschranke (pop = MAX_SAFE_INTEGER), also darf die Datei ihnen auch keine
+ *  auferlegen: ihr Cluster bleibt vollstaendig. */
+const VACATION_BEST_TIME_SLUGS: ReadonlySet<string> = new Set(vacationSlugs());
 
 /**
  * Are this URL's `/<lang>/` twins indexable? Mirrors cityDataRobotsLang for the families that
@@ -1067,6 +1087,10 @@ async function localizedTwinsIndexable(path: string): Promise<boolean> {
   }
   const m = LOCALIZED_FLOOR_SLUG_VERTICAL.exec(path);
   if (m) {
+    // Das kuratierte Ziel zuerst, und NUR unter /best-time-to-visit/: `bali` steht weder in der
+    // climate- noch in der climate-risk-Liste, und ein Ortsslug, der zufaellig denselben Namen
+    // traegt, soll dort weiter an editorialCities gemessen werden.
+    if (path.startsWith("/best-time-to-visit/") && VACATION_BEST_TIME_SLUGS.has(m[1])) return true;
     await buildCategories();
     return cachedLocalizedTwinSlugs!.has(m[1]);
   }

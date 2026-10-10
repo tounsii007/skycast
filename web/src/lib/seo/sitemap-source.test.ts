@@ -91,7 +91,7 @@ import {
   REPORTED_VARIANTS,
 } from "./sitemap-reported";
 import { sitemapReady } from "./sitemap-gate";
-import { pathHreflang } from "./i18n-seo";
+import { pathHreflang, localizedHreflang } from "./i18n-seo";
 import { hasBeachLocale } from "./beach-i18n";
 import { hasSkiLocale } from "./ski-i18n";
 import { hasBestTimeLocale } from "./best-time-i18n";
@@ -341,6 +341,43 @@ describe("sitemapHreflang — routes each path to the RIGHT locale gate", () => 
     // city0 never reaches the editorial floor at all, so it has no cluster to gate in the first
     // place — null, not a collapsed map. Guards against the gate inventing an entry.
     expect(await sitemapHreflang("/climate-risk/city0", URL)).toBeNull();
+  });
+
+  // ── /best-time-to-visit/ — dieselbe Schranke, seit 10.10.2026 ─────────────────────────────
+  //
+  // Die Vertikale war vom Floor-Gatter ausgenommen, weil ihre Liste neben den editorialCities
+  // auch die kuratierten vacationSlugs() fuehrt. Gemessen gegen die Produktion kostete die
+  // Ausnahme rund 10.500 URLs, die die Datei bewarb und die Seite mit `noindex, follow`
+  // zurueckwies — nicht die „~2k", die der Kommentar dort veranschlagte. Diese beiden Faelle
+  // sind die Haelften der Aufloesung, und KEINE darf ohne die andere stehen: ohne den ersten
+  // bleibt der Defekt, ohne den zweiten verlieren Bali und Santorini Alternates, die ihre
+  // Seite sehr wohl emittiert.
+  it("der lokalisierte Floor gilt auch fuer /best-time-to-visit — aber NICHT fuer die kuratierten Ziele", async () => {
+    // city20: redaktionelle Stadt zwischen den beiden Schranken (~100k, countryCode "DE").
+    // Die deutsche Seite indexiert (Sprache vor Ort), jede fremde nicht.
+    expect(Object.keys((await sitemapHreflang("/best-time-to-visit/city20", URL))!).sort())
+      .toEqual(["de", "en", "x-default"]);
+    expect((await sitemapHreflang("/best-time-to-visit/city20", URL))!["ja"]).toBeUndefined();
+    expect((await sitemapHreflang("/best-time-to-visit/city20", URL))!["fr"]).toBeUndefined();
+    // city1 raeumt die 500k-Schranke → voller Cluster, nichts faellt weg.
+    expect((await sitemapHreflang("/best-time-to-visit/city1", URL))!["de"])
+      .toBe(`${URL}/de/best-time-to-visit/city1`);
+
+    // UND DIE GEGENPROBE. `bali` ist ein kuratiertes Ziel: resolveBestTime gibt ihm ueber
+    // `asDest` pop = MAX_SAFE_INTEGER, die Seite kennt fuer es also keine Schranke. Sein Cluster
+    // muss deshalb Zeichen fuer Zeichen der UNGEGATTERTE sein — nicht „ungefaehr voll", sondern
+    // identisch mit dem, was localizedHreflang ohne jede Bevoelkerungsfrage liefert.
+    for (const slug of ["bali", "santorini", "mallorca"]) {
+      const path = `/best-time-to-visit/${slug}`;
+      expect(await sitemapHreflang(path, URL), `${path} darf vom Floor nicht angefasst werden`)
+        .toEqual(localizedHreflang(path, URL, hasBestTimeLocale));
+    }
+    // Die Unter-Hubs traegt die negative Vorschau aus dem Muster heraus — sie sind keine Orte
+    // und haben keine Einwohnerzahl, an der man sie messen koennte.
+    for (const path of ["/best-time-to-visit/continent/europe", "/best-time-to-visit/country/spain"]) {
+      expect(await sitemapHreflang(path, URL), `${path} ist ein Hub, kein Ort`)
+        .toEqual(localizedHreflang(path, URL, hasBestTimeLocale));
+    }
   });
 
   // surf-weather used to be excluded from every hreflang family because its sitemap list was an
