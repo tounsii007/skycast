@@ -31,8 +31,10 @@
 //                      eigenen Monat des Ortes — {hotN}/{hotP}/{hotG}, {coldN}/{coldP}, {wetP},
 //                      {dryP} — und der Monatsname wird dabei DEKLINIERT (RU_MONATE unten):
 //                      «самый тёплый месяц — июль», «погода в Казани в июле», «норма июля». Die
-//                      Felder sind abgeleitet, nicht geschrieben, und 100 der 329 Orte haben
-//                      keines; die Vorlagen ohne Monatsslot sind deshalb Pflicht und nicht Rest.
+//                      Felder sind abgeleitet, nicht geschrieben, und 447 der 676 Zeilen haben
+//                      keines (100 gemessen ohne Antwort, 347 nie gefragt — das Band unter
+//                      50.000 kam nach dem Lauf dazu); die Vorlagen OHNE Monatsslot sind deshalb
+//                      Pflicht und nicht Rest, und zwar fuer die Mehrheit der Tabelle.
 //   DIE RADARSEITE     heißt «карта осадков» und nicht «радар»: 28,2 gegen 0,2 auf Trends, Faktor
 //                      140. Das Wort, das der gemeinsame ru-Titel führt — «наукастинг» — steht
 //                      bei 0,0. Diese Vorlagen sagen deshalb zuerst «карта осадков», dann
@@ -221,7 +223,7 @@ const VORLAGEN: Record<RuCityView, Vorlagen> = {
   //
   // UND HIER STEHEN DIE MONATE. Variante 1 nennt den wärmsten, Variante 3 das Niederschlagspaar;
   // Variante 2 bleibt FREI von Monatsfeldern, und das ist keine Nachlässigkeit, sondern die
-  // Bedingung: 100 der 329 Orte haben kein einziges Monatsfeld, und trüge jede der drei Varianten
+  // Bedingung: 447 der 676 Zeilen haben kein einziges Monatsfeld, und trüge jede der drei Varianten
   // eines, verlören diese Orte den Klimaabsatz ganz. Dieselbe Rechnung wie in der britischen
   // Charge, wo das Paar {coldest}+{driest} die einzige monatstragende Form einer Ansicht
   // zugenagelt hätte.

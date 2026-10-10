@@ -839,7 +839,7 @@ describe("die Monate", () => {
   });
 
   it("lässt in JEDER Ansicht mindestens eine Variante ohne Monatsslot", () => {
-    // DAS IST DIE TRAGENDE ZUSAGE DIESER ERWEITERUNG. 100 der 329 Orte haben kein einziges
+    // DAS IST DIE TRAGENDE ZUSAGE DIESER ERWEITERUNG. 447 der 676 Zeilen haben kein einziges
     // Monatsfeld; trüge JEDE der drei Varianten einer Ansicht einen Slot, verlören sie den
     // Absatz ganz.
     //
