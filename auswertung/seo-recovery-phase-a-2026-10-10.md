@@ -646,6 +646,63 @@ Eine saubere Bezifferung braucht einen Abgleich von `editorialCities` gegen die
 
 ---
 
+### B-11 · Die letzten drei Punkte aus Abschnitt 3 — alle drei ohne Befund
+
+Damit sind die zwölf Prüfpunkte aus Abschnitt 3 des Auftrags abgearbeitet.
+
+#### Punkt 9 · Middleware, Weiterleitungen, Rewrites
+
+**Es gibt keine Next-Middleware.** `src/middleware.ts` existiert nicht — ein ganzer
+Fehlerraum (Middleware, die Crawler anders behandelt, Weiterleitungsketten, Cookie-abhängige
+Antworten) entfällt damit konstruktiv.
+
+| Schicht | Umfang |
+|---|---|
+| nginx `return 301` | **genau eine** — die Host-Kanonisierung auf `https://weathervio.com` |
+| `next.config` `rewrites()` | 4, alle technisch: `/airwatch/*`-Proxy, IndexNow-Schlüsseldatei, `/favicon.ico` → `/icon.svg` |
+| Orts-Slug-Umleitungen | `duplicate-place-redirects.ts` (177 Z.) + `slug-redirect-path.ts` (40 Z.), benutzt von `place-format.ts` und `de-city-districts.ts` |
+| Wächter dafür | `sitemap-no-redirects.test.ts`, `mount-redirect.guard.test.ts`, `duplicate-place-redirects.test.ts` |
+
+**Gemessen:** im Abnahmelauf über 1.339 Sitemap-URLs **null** Weiterleitungsziele. GSC meldet
+24 URLs unter „Seite mit Weiterleitung" — bei 263.675 bekannten URLs ist das 0,009 %.
+
+Der einzige Punkt, der hier Aufmerksamkeit verdient, ist **keine** Weiterleitung: die
+Sprachumleitung von `/pfad` nach `/de/pfad` passiert **clientseitig**. Der Server antwortet 200,
+und `Vary` trägt kein `Accept-Language` — Googlebot sieht also die englische Fassung, so wie es
+sein soll. Für Messungen heißt es: der Browser zeigt andere URLs als jedes serverseitige Audit.
+
+#### Punkt 8 · Internationalisierungsarchitektur
+
+**33 SEO-Sprachen plus Englisch**, eine einzige Quelle (`TRANSLATION_LANGS` in `i18n-seo.ts`),
+aus der auch `LANG_COUNT` abgeleitet wird — der Kommentar dort nennt den Grund: die Zahl stand
+vorher als 30 und 33 gemischt in Layout, Org-LD, OG-Bildern und `llms.txt`.
+
+Die Routenspiegelung ist **vollständig**: 107 `(en)`- gegen 106 `(intl)`-Seitenrouten, und die
+eine Differenz ist `/weather-widget` — der Einbett-Generator, absichtlich EN-only.
+
+Die hreflang-Schicht spiegelt die Seite bewusst zeichenweise (`sitemapHreflang` gegen
+`cityHreflang`), je Familie eigen gegattert. Der einzige Architekturdefekt, den ich hier gefunden
+habe, ist **B-6** — und er war genau das Muster, das diese Architektur anfällig macht: 16 von
+106 `(intl)`-Routen fehlte `generateStaticParams`, was **nur hinter dem `[lang]`-Segment**
+etwas ausmacht. Behoben in v1.40.99, mit Wächter über alle 104 Routen.
+
+#### Punkt 11 · Bestand an Tests und Überwachung
+
+| | |
+|---|---:|
+| Testdateien in `web/src` | **798** |
+| davon ausdrückliche Wächter (`*.guard.test.*`) | **91** |
+| allein in `src/lib/seo` | **353** |
+| Betriebstests (`deploy/*.test.py` / `.test.sh`) | **12**, laufen in CI |
+
+Die CI führt über die Vitest-Suite hinaus `nginx -t` gegen das gepinnte Image, Shell- und
+Python-Tests, einen Abhängigkeits-Audit und eine SBOM. **Phase K und L des Auftrags sind damit
+zu weiten Teilen bereits erfüllt** — was fehlte, war nicht die Infrastruktur, sondern zwei
+Messwerkzeuge, und die stehen jetzt: `deploy/route-5xx.py` (Statuscodes und Antwortzeiten je
+Routenfamilie) und `--sample=tail` im Sitemap-Audit.
+
+---
+
 ## 3. Was der Prompt annimmt und was tatsächlich da ist
 
 Der Prompt plant Phasen C, F, G und K so, als müssten sie gebaut werden. Sie existieren:
