@@ -893,9 +893,18 @@ describe("die Monate", () => {
 
   it("nennt die gemessene Abdeckung, damit eine Charge sie nicht still halbiert", () => {
     // KEINE Ratsche auf eine exakte Zahl: eine spätere Charge, die Orte hinzufügt, verschiebt
-    // sie zu Recht. Geprüft wird die GRÖSSENORDNUNG der Ableitung vom 10.10.2026 — 221 · 170 ·
+    // sie zu Recht. Geprüft wird die GRÖSSENORDNUNG der Ableitung vom 10.10.2026 — 227 · 174 ·
     // 160 · 133 — mit Luft nach oben und einer Untergrenze, unter die nur ein Fehler im
     // Ableitungslauf führt (etwa eine Sonde, die eine 429 als „keine Daten" zählt).
+    //
+    // NACHGEZOGEN AM 10.10.2026, als die vierte Quelle (GHCN-Daily, siehe den Dateikopf von
+    // ru-city-facts) zehn Felder ergänzte: 221 → 227 `hottest`, 170 → 174 `coldest`,
+    // `wettest`/`driest` unverändert. Die Schwellen sind um GENAU diese Zahl gestiegen — +6 und
+    // +4 —, nicht auf die neuen Zahlen hin aufgerundet. Der Spielraum bleibt damit der alte
+    // (etwa zwanzig Felder je Feld), die Empfindlichkeit des Wächters also unverändert: er fängt
+    // weiter denselben Verlust, nur von einem höheren Boden aus. Eine Schwelle mit dem Zähler
+    // mitwachsen zu lassen ist das Gegenteil von Abschwächen — hätte man sie stehen lassen,
+    // könnten die zehn neuen Felder samt vierzehn alten verschwinden, ohne rot zu werden.
     //
     // UND DIE SCHRANKE IST EIN ANTEIL GEWESEN, was derselbe Tag widerlegt hat. Sie lautete
     // `zahl / SLUGS.length > 0,55` und war gegen 329 Zeilen gerechnet. Am 10.10.2026 wuchs die
@@ -912,8 +921,8 @@ describe("die Monate", () => {
     // verschoben.
     const zahl = (k: "hottest" | "coldest" | "wettest" | "driest") =>
       SLUGS.filter((s) => RU_CITY_FACTS[s][k] !== undefined).length;
-    expect(zahl("hottest"), "hottest").toBeGreaterThan(200);
-    expect(zahl("coldest"), "coldest").toBeGreaterThan(150);
+    expect(zahl("hottest"), "hottest").toBeGreaterThan(206);
+    expect(zahl("coldest"), "coldest").toBeGreaterThan(154);
     expect(zahl("wettest"), "wettest").toBeGreaterThan(140);
     expect(zahl("driest"), "driest").toBeGreaterThan(115);
     // Und die Ordnung, die aus den Schranken folgt: die Temperaturfelder reichen weiter als die

@@ -111,26 +111,31 @@
 // Tag nicht mehr die ganze Tabelle. Noch am 10.10.2026 wuchs sie von 329 auf 676 Zeilen (das
 // Band unter 50.000, Commit 88c609fb), und über diese 347 neuen Zeilen ist der Ableitungslauf
 // NIE gelaufen: ihre Monatsfelder fehlen nicht, weil keine Station antwortet, sondern weil
-// niemand gefragt hat. Von den jetzigen 676 Zeilen tragen daher 229 mindestens einen Monat und
-// 447 keinen — 100 davon gemessen, 347 ungefragt. Wer die Zahlen unten gegen 676 rechnet, rechnet
+// niemand gefragt hat. Von den jetzigen 676 Zeilen tragen daher 236 mindestens einen Monat und
+// 440 keinen — 93 davon gemessen, 347 ungefragt. Wer die Zahlen unten gegen 676 rechnet, rechnet
 // Zähler und Nenner aus zwei verschiedenen Grundgesamtheiten
 // ([[waechter-prueft-die-falsche-grundgesamtheit]]); genau daran wurde der Abdeckungs-Wächter
 // zuerst rot und steht seither auf absoluten Zahlen statt auf einem Anteil.
 //
-//     hottest  221   (Meteostat 200 · ПиК 21)   июль 202 · август 19
-//     coldest  170   (Meteostat 139 · ПиК 31)   январь 119 · февраль 51
-//     wettest  160   (Meteostat 147 · ПиК 13)   июль 81 · июнь 31 · август 29 · май 6 ·
-//                                               декабрь 5 · сентябрь 3 · январь 2 · октябрь 2 ·
-//                                               ноябрь 1
-//     driest   133   (Meteostat 118 · ПиК 15)   февраль 54 · апрель 42 · март 19 · август 9 ·
-//                                               июнь 4 · январь 3 · май 2
+//     hottest  227   (Meteostat 200 · ПиК 21 · GHCN 6)   июль 207 · август 20
+//     coldest  174   (Meteostat 139 · ПиК 31 · GHCN 4)   январь 123 · февраль 51
+//     wettest  160   (Meteostat 147 · ПиК 13)            июль 81 · июнь 31 · август 29 · май 6 ·
+//                                                        декабрь 5 · сентябрь 3 · январь 2 ·
+//                                                        октябрь 2 · ноябрь 1
+//     driest   133   (Meteostat 118 · ПиК 15)            февраль 54 · апрель 42 · март 19 ·
+//                                                        август 9 · июнь 4 · январь 3 · май 2
 //
-//     alle vier Felder 83 · mindestens eines 229 · KEINES 100
+//     alle vier Felder 83 · mindestens eines 236 · KEINES 93
 //
-// WARUM DIE 100 GEMESSENEN KEINES HABEN, und das ist die eigentliche Antwort auf „welche nicht
-// und warum" (die 347 ungefragten stehen weiter unten):
-// 99 der 100 haben überhaupt keine Reihe aus einer der beiden Quellen innerhalb von 60 km. Nur
-// EIN Ort, Кириши, hatte eine (48 km) und verlor an allen vier Böden. Je Feld aufgeschlüsselt:
+// Die zehn GHCN-Felder sind am 10.10.2026 dazugekommen; woher sie stammen und was sonst geprüft
+// und verworfen wurde, steht im Abschnitt «DIE VIERTE QUELLE» weiter unten. Die Zahlen davor
+// lauteten 221 · 170 · 160 · 133, mindestens eines 229, KEINES 100.
+//
+// WARUM DIE ÜBRIGEN 93 GEMESSENEN KEINES HABEN, und das ist die eigentliche Antwort auf „welche
+// nicht und warum" (die 347 ungefragten stehen weiter unten). Die Aufschlüsselung ist die des
+// ersten Laufs über alle 100 und steht so, wie sie gemessen wurde:
+// 99 der 100 haben überhaupt keine Reihe aus einer der beiden damaligen Quellen innerhalb von
+// 60 km. Nur EIN Ort, Кириши, hatte eine (48 km) und verlor an allen vier Böden. Je Feld:
 //
 //     hottest  ohne Feld 108 — keine Reihe in Reichweite 99 · Reihe da, keine klare Antwort 9
 //     coldest  ohne Feld 159 — keine Reihe in Reichweite 99 · Reihe da, keine klare Antwort 60
@@ -143,9 +148,11 @@
 // Dass Челябинск (1,2 Mio.) keinen Monat trägt, ist kein Fehler der Sonde und wurde einzeln
 // nachgesehen: die eigene Station Челябинск-Баландино liegt 17 km entfernt, ihre Normalen enden
 // im Bulk-Satz im Jahr 2000, und ihre Klimatabelle bei «Погода и климат» ist ein LEERES Gerüst —
-// die Seite antwortet mit 200 und zwölf Zeilen ohne Zahlen. Dasselbe Bild bei Липецк, Иваново und
+// die Seite antwortet mit 200 und zwölf Zeilen ohne Zahlen. Dasselbe Bild bei Иваново und
 // Нальчик. Über einen Ort, dessen Station schweigt, behauptet diese Tabelle keinen Monat.
 // `Новая Балахна` hat zusätzlich keinen Wikipedia-Artikel unter diesem Namen.
+// (Липецк stand bis zum 10.10.2026 in derselben Liste und hat seinen `hottest` seither aus der
+// vierten Quelle — nicht von der eigenen Station, sondern von einer 56 km entfernten.)
 //
 // ── DIE DRITTE QUELLE, DIE GEPRÜFT UND DANN NICHT BENUTZT WURDE ───────────────────────────────
 //
@@ -167,12 +174,176 @@
 // Mitteltemperatur meint, sagt «самый холодный месяц» zweimal Verschiedenes. Also eine Größe je
 // Feld, 55 Orte weniger, und diese Rechnung bleibt, wofür sie taugt: als Gegenprobe.
 //
-// `hottest` ist mit 202 июль gegen 19 август das SCHWÄCHSTE der vier als Unterscheidungsmerkmal —
+// `hottest` ist mit 207 июль gegen 20 август das SCHWÄCHSTE der vier als Unterscheidungsmerkmal —
 // genau der Befund, den die britische Charge für ihr eigenes „July für alle" festgehalten hat.
 // Es bleibt, weil es die gemessene Suchform trägt («самый тёплый месяц»), und die Streuung
 // liefern die anderen drei: `wettest` geht von декабрь an der Schwarzmeerküste über июль in
 // Sibirien bis ноябрь auf Kamtschatka. Sotschi und Jakutsk liegen im selben Land, und in diesem
 // Feld sieht man es.
+//
+// ── DIE VIERTE QUELLE: GHCN-DAILY, UND WARUM SIE NUR ZEHN FELDER BRINGT (10.10.2026) ──────────
+//
+// Die 93 Orte, die oben kein Feld tragen, liegen ALLE ab 50.000 — ihre Klimaansicht indexiert,
+// anders als die der 347 Zeilen darunter. Für sie wurde eigens gesucht. Gefunden wurde eine
+// Quelle, und sie liefert zehn Felder für sieben Orte: Липецк, Находка, Черкесск, Канск,
+// Усолье-Сибирское, Зеленогорск, Александров. Das ist wenig, und der Grund dafür ist der
+// eigentliche Befund dieses Laufs.
+//
+// **DER BEFUND: RUSSLANDS TAGESREIHEN VON tmin/tmax/prcp SIND PERFORIERT, NICHT ABGEBROCHEN.**
+// Das ist der Unterschied, auf den es ankommt, und die erste Fassung dieses Absatzes hatte ihn
+// falsch — „der Austausch hört um 2003 auf" klang plausibel und ist widerlegt: von den 94
+// Stationen in Reichweite der 100 Lücken haben 44 noch 2015 oder später ein dichtes `tmin`-Jahr,
+// und der Median des letzten dichten Jahres ist 2020. Die Reihen reichen also bis heute. Sie sind
+// nur durchlöchert, und die Normale braucht 24 von 30 Jahren:
+//
+//     je Station fast vollständige Jahre (>=330 Tage) in 1991–2020, 94 Stationen in Reichweite:
+//       tmin  Stationen mit >=24 solchen Jahren: **0**  (beste 17 · 74 Stationen haben KEINES)
+//       tmax  Stationen mit >=24 solchen Jahren: **1**  (beste 25 · 58 Stationen haben KEINES)
+//       prcp  Stationen mit >=24 solchen Jahren: **0**  (beste 13 · 28 Stationen haben KEINES)
+//
+// Diese eine `tmax`-Station ist das eine Feld, das Weg a) unten geliefert hat. Челябинск-Баландино
+// liest man das Muster ab: in Meteostats Tagesreihe stehen für 1991–2020 zwar 10.881 Tage, aber
+// `tmin` nur in 1991–2003 und 2018–2020 — und in den gefüllten Jahren nur 170 bis 240 Tage.
+// GHCN-Daily hat für dieselbe Station dasselbe Bild (TMIN 1991–2003, TMAX bis 2012, PRCP bis
+// 2003, TAVG durchgehend bis 2025), und wo beide Archive Werte haben, sind es dieselben: prcp
+// 2.762 gegen 2.763 Tage, tavg 10.858 gegen 10.850. Bei tmin zählt GHCN 2.668 gegen Meteostats
+// 3.566, und der Unterschied ist nicht Datenmenge, sondern GHCNs Qualitätsprüfung, deren
+// beanstandete Werte hier verworfen werden. Es ist eine Lieferung, und `tavg` ist das, was
+// durchgehend gefüllt ist — also genau die Größe, die hier nicht benutzt werden darf.
+//
+// WAS GEPRÜFT WURDE, in dieser Reihenfolge, und was dabei herauskam:
+//
+//   a) **METEOSTATS TAGESREIHE**, selbst zur Normale 1991–2020 aggregiert. Sie trägt `tmin` und
+//      `tmax`, wo die Monatsreihe sie nicht trägt — aber zu dünn. Ergebnis über die 100 Lücken:
+//      EIN Feld. Und das ist nicht die Strenge der Regel: selbst mit „mindestens 15 der 30 Jahre"
+//      statt 24 kommen nur 14 Felder zusammen (gemessen, sechs Regelvarianten). Сургут erreicht
+//      15–19 brauchbare Jahre je Kalendermonat, Саранск 0–8, Белгород 0–4.
+//   b) **VNIIGMI-MCD (meteo.ru)**, das amtliche russische Klimadatenarchiv. Der Datensatz TTTR
+//      („суточная температура воздуха и количество осадков", Reg.-Nr. 2014620942) trägt GENAU
+//      die richtigen Größen: je Tag TMIN, TMEAN, TMAX und die Tagessumme R, mit Qualitätsmerkern,
+//      600 Stationsdateien. ABER: der Zugang läuft ausschließlich über AISORI-M, und das verlangt
+//      ein Benutzerkonto («Переход на страницу авторизации»). Die Auswahlseite antwortet anonym
+//      mit HTTP 200, ihre Stationslisten sind aber LEER (0 Einträge in `form1:hlist1_input`), und
+//      ein Konto anzulegen ist nichts, was hier getan wird. Der Stationskatalog liegt nur als PDF
+//      mit eigener Schriftkodierung vor. Dasselbe gilt für die Replik des NPS «Климат России»
+//      (aisori-m.meteo.ru/climsprn): offener Zugang, aber dieselbe Anmeldeschranke, und ihre
+//      Periode ist ein fortlaufender Beobachtungszeitraum, nicht 1991–2020. **Diese Quelle ist
+//      also die inhaltlich beste und praktisch nicht erreichbar.**
+//   c) **GHCN-DAILY (NOAA)** — hier wurde sie gefunden. Russlands Beitrag hat ZWEI Zweige, und
+//      das ist der Punkt: 1.102 Stationen aus dem WMO-Austausch (`RSM000<WMO>`, dasselbe Loch wie
+//      oben) und **17 Stationen aus ECA&D** (`RSE…`), die Meteostat überhaupt nicht führt. Diese
+//      17 tragen `tmin`, `tmax` UND `prcp` zu 94–95 % vollständig über 1991–2020 (10.256–10.408
+//      von 10.957 Tagen), Quellmerker durchgehend `E`, und GHCNs Qualitätsprüfung verwirft davon
+//      0 bis 12 Werte je Station. Fünf von ihnen stehen in Reichweite eines der 93 Orte.
+//
+// AUSSERDEM GEPRÜFT UND VERWORFEN: **NOAA GSOD**. Es deckt gerade die Jahre, in denen alles
+// andere schweigt (Челябинск hat 2005), aber zwei Messungen schließen es aus. Erstens die Größe:
+// von 1.460 MIN/MAX-Werten zweier Stationsjahre tragen **906 den Merker `*`** — „aus den
+// Terminbeobachtungen gerechnet", nicht vom Extremthermometer gelesen. Die Reihe mischt zwei
+// Größen schon INNERHALB einer Station, 906 zu 554, und genau das verbietet die Regel „eine Größe
+// je Feld" (siehe die tavg-Verwechslung oben). Zweitens die Abdeckung: von 140 WMO-Stationen in
+// Reichweite der Lücken antworten nur **26** — es sind die Flughafenstationen; Липецк und
+// Белгород liefern 404.
+//
+// DIE KREUZPRÜFUNG, bevor benutzt wurde — dieselbe Form, mit der «Погода и климат» freigegeben
+// wurde (dort 317 von 324, 2,2 % Widerspruch), und in der der Wikipedia-Kasten durchfiel (15,7 %):
+//
+//     GHCN-Tagesrechnung gegen die VERÖFFENTLICHTE Normale 1991–2020 DERSELBEN Station,
+//     499 Stationen:   1.395 von 1.404 Feldern derselbe Monat = 99,4 % · Widerspruch 0,64 %
+//       hottest 420/421 · coldest 341/341 · wettest 365/373 · driest 269/269
+//       Zahlenebene: tmin 5.278 Monatspaare, Median 0,044 K, 95. Perzentil 0,343 K
+//                    tmax 5.367 Paare, Median 0,045 K · prcp 5.374 Paare, Median 0,131 mm
+//
+// Dieselbe Prüfung für Meteostats Tagesreihe (Weg a) ergab 1.408 von 1.418 = 99,3 %. Beide Wege
+// sind also RICHTIG; der Unterschied liegt allein in der Dichte der Daten.
+//
+// **UND DER RAUSCHBODEN WURDE GEMESSEN, NICHT GESETZT.** Die Vermutung war, dass eine selbst
+// gerechnete Normale einen höheren Boden braucht als eine veröffentlichte — das 95. Perzentil der
+// Einzelmonatsabweichung liegt bei 0,34 K und damit ÜBER den 0,2 K. Die Frage ist aber nicht die
+// Abweichung eines Monatswerts, sondern wie oft der MONAT kippt. An den Kreuzprüf-Stationen nach
+// Vorsprung gestaffelt:
+//
+//     Temperatur   Vorsprung 0,0–0,1 K: 34,2 % Widerspruch · 0,1–0,2: 12,8 % · 0,2–0,3: 2,9 %
+//                  · 0,3–0,4: 0,0 %. Kumuliert ab 0,2 K: **0,26 %** (90 % der Felder bleiben).
+//     Niederschlag Vorsprung 0,0–0,5 mm: 23,3 % · 0,5–1,0: 11,1 % · ab 1,0 mm kumuliert:
+//                  **2,19 %** (78 % der Felder bleiben); ab 2,0 mm 0,90 % bei 63 %.
+//
+// Der bestehende Boden von 0,2 K bzw. 1,0 mm hält also genau das Niveau, auf dem Quelle 2
+// freigegeben wurde, und wurde NICHT angehoben. Was die Staffel zusätzlich zeigt: unter 0,2 K
+// wäre jeder dritte Temperaturmonat falsch — der Boden ist die Regel, die hier am meisten arbeitet.
+//
+// DIE VOLLSTÄNDIGKEITSREGEL, zwei Stufen, und die untere ist neu, weil Tagesdaten sie brauchen:
+//
+//   1. **WMO-5/3 je Monat eines Jahres.** Ein Kalendermonat eines einzelnen Jahres geht nur ein,
+//      wenn höchstens 5 Tage fehlen UND keine Lücke länger als 3 aufeinanderfolgende Tage ist.
+//      Das ist die Regel aus den «Guidelines on the Calculation of Climate Normals» (WMO-No.
+//      1203), und die zweite Hälfte ist der Grund, sie zu nehmen: fünf über den Monat gestreute
+//      Ausfälle verschieben das Monatsmittel kaum, ein zusammenhängender Block von fünf Tagen in
+//      einer Kältewelle schon — und solche Blöcke sind in diesen Reihen die Regel.
+//   2. **Mindestens 24 der 30 Jahre je Kalendermonat.** Unverändert aus dem Lauf über die
+//      Monatsreihe übernommen, nicht nachgelassen (Weg a oben zeigt, was ein Nachlassen bringt).
+//
+//   Für `prcp` ist die Monatsgröße die SUMME, und ein fehlender Tag ist dort nicht «unbekannt wie
+//   die anderen», sondern fehlende Menge: eine Summe über 27 Tage ist systematisch zu klein.
+//   Darum wird sie auf die Monatslänge hochgerechnet. Bei höchstens 5 fehlenden Tagen ist das
+//   eine Korrektur von unter 18 %, und sie wirkt auf alle Monate gleichsinnig.
+//
+// **DIE ENTFERNUNGSSCHRANKE WURDE NICHT AUFGEWEITET — UND SIE HAT ZWÖLF VON 24 FELDERN KASSIERT.**
+// Das ist die Lehre dieses Laufs, und sie ist eine neue: die Entfernung hängt davon ab, WESSEN
+// Koordinaten man nimmt. Der rohe GHCN-Lauf lieferte 24 Felder. Dann zwei Prüfungen:
+//
+//   • **BEIDE Koordinatensätze müssen die Schranke halten.** GHCN und Meteostat geben für
+//     dieselbe Station verschiedene Positionen. Тольятти bekam `hottest` und `coldest` von
+//     Безенчук, nach GHCN 59,0 km entfernt — nach Meteostat 61,0 km, und das ist genau der
+//     Kilometer, an dem dieser Ort sein Feld schon einmal verloren hat. Белгород/Готня: 58,2
+//     gegen 61,4 km. Волжск: 54,7 gegen 65,1 km. Димитровград: 60,0 gegen 60,9 km. Sieben Felder
+//     waren Scheingewinne aus einem anderen Koordinatensatz, nicht aus besseren Daten.
+//   • **DIE RUNDUNG DER STATIONSKOORDINATE IST SELBST EINE UNSICHERHEIT.** GHCN gibt Безенчук
+//     als 53,0000/49,4000 an — auf GANZE Grad gerundet, also ±55 km. Eine Station, die bei
+//     59,3 km mit EINER Dezimalstelle angegeben ist, kann in Wahrheit 65 km entfernt stehen.
+//     Darum gilt die Schranke erst, wenn sie unter der ungünstigsten mit der Rundung noch
+//     verträglichen Position hält — dieselbe Regel, mit der diese Schicht einen ORT ohne
+//     verlässliche Position gar nicht erst antreten lässt ([[slug-gehoert-einem-anderen-ort]]),
+//     nur auf die Station angewandt. Das kostete fünf weitere Felder: Сергиев Посад `hottest`
+//     (59,3 → 65,5 km), Отрадный `hottest`+`coldest` (57,9 → 63,7), Александров `wettest`+
+//     `driest` (33,8 → 39,9 bei 35-km-Schranke; sein `hottest` bleibt, weil 39,9 < 60).
+//
+// ZWEI FELDER WURDEN NAMENTLICH VERWORFEN, und beide hat das LESEN des Abzugs geholt, nicht ein
+// Wächter:
+//
+//   • **Черкесск `hottest`** stand auf август mit einem Vorsprung von 0,23 K — knapp über dem
+//     Boden von 0,2 — und zwar an einer Station 400 m HÖHER (Зеленчукская, 928 m, Черкесск etwa
+//     530 m). Die tiefer liegenden Nachbarn dieser Tabelle sagen alle июль (Пятигорск, Ессентуки,
+//     Владикавказ); август sagt nur das ebenfalls hoch liegende Кисловодск. Ein Feld, das am
+//     Boden klebt und dessen Station systematisch anders liegt, bleibt ABSENT. `coldest` dieser
+//     Station bleibt (Vorsprung 0,56 K, und январь ist die einstimmige Antwort der Region).
+//   • **Канск `wettest`** (июль, Vorsprung 2,14 mm) wurde verworfen, weil der ECA&D-Zweig für
+//     NIEDERSCHLAG nicht zu prüfen ist — siehe den nächsten Absatz. Dass `second` dieses Orts
+//     «почти все осадки выпадают в июле и августе» sagt, stützt den Monat, ist aber keine Messung.
+//
+// **WAS AN DIESER QUELLE OFFEN BLEIBT, und es ist die wichtigste Einschränkung:** NEUN der zehn
+// genommenen Felder kommen aus dem ECA&D-Zweig (das zehnte von einer WMO-Station, siehe unten),
+// und für ECA&D gibt es KEINE Gleich-Ort-Kreuzprüfung. Keine der 17 ECA&D-Stationen steht
+// innerhalb von 10 km neben
+// einer Station des WMO-Austauschs (innerhalb von 25 km: vier, von 50 km: acht) — die Prüfung
+// «dieselbe Station, zwei Quellen» ist dort unmöglich. Die beste verfügbare Prüfung ist schwächer
+// und wird als solche benannt: gegen die veröffentlichte Normale der NÄCHSTEN Meteostat-Station,
+// über alle 17 ECA&D-Stationen, Entfernungen 12 bis 207 km —
+//
+//     hottest 14/14 · coldest 7/7 · wettest 11/15 · driest 3/6
+//
+// Die Temperaturfelder stimmen in **21 von 21** Fällen über Entfernungen, die die Schranke weit
+// überschreiten; welcher Monat der wärmste oder kälteste ist, ist eben ein kontinentales Signal.
+// Die Niederschlagsfelder stimmen in 14 von 21 — aber über 60 bis 200 km ist eine Abweichung dort
+// auch echte Ortsvariabilität und kein Fehlerbeweis. Das heißt: **nicht prüfbar**, und nicht
+// prüfbar ist in diesem Haus kein Grund zum Benutzen. Darum sind aus ECA&D nur `hottest` und
+// `coldest` genommen und kein einziges Niederschlagsfeld. Wer das ändern will, braucht entweder
+// eine ECA&D-Station neben einer WMO-Station oder den Zugang aus b).
+//
+// Die eine WMO-Station in der Ausbeute ist Партизанск (RSM00031987) für Находка, 35,4 km: `tmax`
+// mit 25–29 brauchbaren Jahren je Kalendermonat, `tmin` nur mit 2–8 — daher `hottest` und kein
+// `coldest`. август stimmt mit Владивосток und Артём überein, und `second` dieses Orts sagt es
+// schon selbst.
 //
 // ── DIE 347 ZEILEN, ÜBER DIE DER LAUF NIE GING ────────────────────────────────────────────────
 //
@@ -208,10 +379,27 @@
 //     (nächste brauchbare Reihe 61,0 km), und eine Schranke, die man bei schlechterer Abdeckung
 //     nachlässt, ist keine Schranke.
 //
-// DER HEBEL, DER STATTDESSEN OFFEN IST: die 100 gemessenen Lücken liegen ALLE ab 50.000, also auf
-// Seiten, die indexieren. Челябинск, Тольятти, Липецк, Ульяновск, Иваново, Белгород und Калуга
-// stehen darunter. Sie brauchen keine neue Regel, sondern eine Reihe, die ihre eigene Station
-// liefert — und bei Тольятти reicht dafür ein Kilometer.
+// DER HEBEL, DER STATTDESSEN OFFEN WAR, IST AM 10.10.2026 ABGEARBEITET — und er hat sieben von
+// 100 Orten gebracht, nicht siebzig. Die Lücken liegen ALLE ab 50.000, also auf Seiten, die
+// indexieren; sie brauchten keine neue Regel, sondern eine Reihe. Gesucht wurde in vier Quellen,
+// gefunden wurde eine (Abschnitt «DIE VIERTE QUELLE» oben), und die Antwort auf „warum nicht
+// mehr" ist kein Werkzeugproblem: **die russischen Tagesreihen von tmin, tmax und Niederschlag
+// sind perforiert** — keine der 94 Stationen in Reichweite hat die 24 fast vollständigen Jahre,
+// die eine Normale braucht —, und durchgehend gefüllt ist allein die Mitteltemperatur, also die
+// falsche Größe. Челябинск, Ульяновск, Иваново, Белгород, Калуга, Саранск, Сургут und Тольятти bleiben
+// deshalb ohne Monat, und das ist jetzt ein BEGRÜNDETES Ergebnis und keine offene Aufgabe mehr.
+//
+// WAS NOCH ETWAS ÄNDERN WÜRDE, wenn jemand es aufnimmt — in dieser Reihenfolge nach Ertrag:
+//
+//   • **Der Zugang zu AISORI-M** (meteo.ru, Weg b oben). Das Archiv TTTR trägt genau die
+//     richtigen Größen für 600 Stationsreihen und ist nur durch ein Benutzerkonto getrennt. Das
+//     ist der einzige Weg, der Челябинск, Липецк `coldest` und die großen Fehlenden erreichen
+//     könnte, und er ist eine Zugangs-, keine Datenfrage.
+//   • **Eine ECA&D-Station neben einer WMO-Station.** Damit wären die Niederschlagsfelder des
+//     ECA&D-Zweigs prüfbar, und Канск `wettest` käme zurück (siehe oben).
+//   • **NICHT: die Schranke.** Тольятти hat `hottest` zweimal verloren, erst bei 61,0 km und am
+//     10.10. noch einmal, weil ein zweiter Koordinatensatz die Station auf 59,0 km rückte. Zwölf
+//     von 24 Feldern dieses Laufs sind an der Schranke gestorben. Sie arbeitet.
 //
 // `prep` und `gen` sind LITERALE, obwohl die Deklination weitgehend regelhaft ist. Der Grund
 // steht in scratchpad/morph.mjs und in der Messung: vier Klassen brechen jede einfache Regel, und
@@ -1184,6 +1372,7 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "реке Воронеж",
     riverGen: "реки Воронеж",
     climate: "умеренно континентальный",
+    hottest: 7,
   },
   "kirov": {
     // Киров · 507 155 · Кировская область
@@ -2748,6 +2937,7 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     sea: "Японское море",
     seaPrep: "Японском море",
     climate: "умеренный муссонный",
+    hottest: 8,
   },
   "elektrostal": {
     // Электросталь · 144 387 · Московская область
@@ -3133,6 +3323,7 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Кубани",
     riverGen: "Кубани",
     climate: "умеренно континентальный предгорный",
+    coldest: 1,
   },
   "orekhovo-zuyevo": {
     // Орехово-Зуево · 120 000 · Московская область
@@ -3617,6 +3808,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Кане",
     riverGen: "Кана",
     climate: "резко континентальный",
+    hottest: 7,
+    coldest: 1,
   },
   "khanty-mansiysk": {
     // Ханты-Мансийск · 101 466 · Ханты-Мансийский автономный округ
@@ -4160,7 +4353,7 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     latin: "Usol’ye-Sibirskoye",
     nom: "Усолье-Сибирское",
     prep: "Усолье-Сибирском",
-    gen: "Усолье-Сибирского",
+    gen: "Усолья-Сибирского",
     acc: "Усолье-Сибирское",
     region: "Иркутская область",
     regionPrep: "Иркутской области",
@@ -4171,6 +4364,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Ангаре",
     riverGen: "Ангары",
     climate: "резко континентальный",
+    hottest: 7,
+    coldest: 1,
   },
   "yegoryevsk": {
     // Егорьевск · 85 200 · Московская область
@@ -4686,6 +4881,8 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     riverPrep: "Кане",
     riverGen: "Кана",
     climate: "резко континентальный",
+    hottest: 7,
+    coldest: 1,
   },
   "kopeysk": {
     // Копейск · 70 780 · Челябинская область
@@ -5188,6 +5385,7 @@ export const RU_CITY_FACTS: Record<string, RuCityFacts> = {
     signature: "Гряда поднята над окружающей равниной, поэтому снег ложится здесь раньше и сходит позже, чем в самой Москве",
     second: "Край столичного острова тепла остаётся далеко южнее: зимней ночью разница с центром Москвы доходит до пяти градусов",
     climate: "умеренно континентальный",
+    hottest: 7,
   },
   "zarechnyy": {
     // Заречный · 63 579 · Пензенская область
