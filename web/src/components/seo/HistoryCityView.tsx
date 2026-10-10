@@ -393,7 +393,7 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
       <NearbyInView city={city} lang={lang} hrefFor={(c) => `${prefix}${cityPath(c).replace("/weather/", "/weather-history/")}`} />
       {/* Ortsabsatz direkt vor den Fragen – derselbe Platz wie auf den übrigen Ansichten
           (ViewProse, v1.26.11). Diese Seite trug als einzige Stadtansicht gar keinen. */}
-      <ViewProse paragraphs={[deContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, plContext, fiContext, itContext, esContext, jaContext, elContext, ruContext, svContext, trContext, daContext]} />
+      <ViewProse paragraphs={[deContext, usContext, gbContext, frContext, maghrebContext, ptContext, brContext, lusoContext, capContext, naContext, auContext, nlContext, plContext, fiContext, itContext, esContext, jaContext, elContext, ruContext, svContext, trContext, daContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

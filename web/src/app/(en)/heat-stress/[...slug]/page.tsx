@@ -18,6 +18,7 @@ import { gbViewTitle } from "@/lib/seo/gb-city-copy";
 import { usViewTitle } from "@/lib/seo/us-city-copy";
 import { capitalViewTitle } from "@/lib/seo/capital-city-copy";
 import { auViewTitle } from "@/lib/seo/au-city-copy";
+import { naViewTitle } from "@/lib/seo/nafrica-en-city-copy";
 import { HeatStress } from "@/components/seo/HeatStress";
 
 export const revalidate = 1800;
@@ -46,6 +47,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = gbViewTitle("heat", cityTitle, "en", city)
     ?? usViewTitle("heat", cityTitle, "en", city)
     ?? auViewTitle("heat", cityTitle, "en", city)
+    // North Africa in English. `heat stress` and `wet bulb` — both in the shared template — are
+    // 0 of 20 lists; `humidity` is 9 of 20 at rank 1. The monthly form is asked for and is NOT
+    // promised, because this component has no monthly series. See lib/seo/nafrica-en-city-copy.
+    ?? naViewTitle("heat", cityTitle, "en", city)
     ?? capitalViewTitle("heat", cityTitle, "en", city) ?? ps("en", "heatstress.metaTitle", { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.

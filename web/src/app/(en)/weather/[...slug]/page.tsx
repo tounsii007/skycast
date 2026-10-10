@@ -29,6 +29,7 @@ import { usCityTitle } from "@/lib/seo/us-city-copy";
 import { gbCityTitle } from "@/lib/seo/gb-city-copy";
 import { capitalCityTitle, capitalViewTitle } from "@/lib/seo/capital-city-copy";
 import { auCityTitle, auViewTitle } from "@/lib/seo/au-city-copy";
+import { naCityTitle } from "@/lib/seo/nafrica-en-city-copy";
 import { composeMetaDesc, fitMetaDesc } from "@/lib/seo/meta-description";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 
@@ -139,7 +140,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // the BBC uses in its own sitelinks. It is not the American ten either. gbCityTitle also adds
     // ", UK" for the 43 cities where the market demonstrably types it, which is mostly the names
     // with a larger American twin. See lib/seo/gb-city-copy (gbCityTitle).
-    const title = clampTitle(usCityTitle(r.city.name, "en", r.city) ?? gbCityTitle(r.city.name, "en", r.city) ?? auCityTitle(r.city.name, "en", r.city) ?? capitalCityTitle(r.city.name, "en", r.city) ?? t.metaTitle(label));
+    // Egypt, Libya, Mauritania and Western Sahara get a fifth branch, and this one is about the
+    // TAIL rather than the horizon word alone. Measured over all 286 places of that layer, the
+    // shared template spends its whole tail on terms the market does not type: `hourly` is 4 of
+    // 286 and "16" is 0 of 286, while 169 of the 286 delivered titles are cut to exactly "Today,
+    // Hourly" and so carry nothing else at all. The horizon this market asks for is THIRTY days,
+    // which no indexable page here can serve (/long-range-forecast is retired), so the title
+    // names fourteen — the broader figure by place count and one the sixteen-day forecast does
+    // keep. It also adds ", Egypt" / ", Libya" / ", Mauritania" for the 48 places whose own
+    // autocomplete puts the country inside their top ten, which is the same finding gbCityTitle
+    // made for ", UK". See lib/seo/nafrica-en-city-copy (naCityTitle).
+    const title = clampTitle(usCityTitle(r.city.name, "en", r.city) ?? gbCityTitle(r.city.name, "en", r.city) ?? auCityTitle(r.city.name, "en", r.city) ?? naCityTitle(r.city.name, "en", r.city) ?? capitalCityTitle(r.city.name, "en", r.city) ?? t.metaTitle(label));
     // Lead with the hand-written profile where one exists (capitals, metropolises, holiday
     // destinations); composeMetaDesc cuts it at a clause boundary and keeps the intent template.
     const description = composeMetaDesc(cityDescOverride(r.city, "en", r.city.name), t.metaDesc(r.city.name, country));
@@ -199,7 +210,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const title = clampTitle(variant
       ? (auViewTitle(variant, fb.name, "en", fb)
         ?? capitalViewTitle(variant, fb.name, "en", fb) ?? VARIANT_META.metaTitle[variant](fb.name))
-      : (usCityTitle(fb.name, "en", fb) ?? gbCityTitle(fb.name, "en", fb) ?? auCityTitle(fb.name, "en", fb) ?? capitalCityTitle(fb.name, "en", fb) ?? seoDict("en").metaTitle(fb.name)));
+      : (usCityTitle(fb.name, "en", fb) ?? gbCityTitle(fb.name, "en", fb) ?? auCityTitle(fb.name, "en", fb) ?? naCityTitle(fb.name, "en", fb) ?? capitalCityTitle(fb.name, "en", fb) ?? seoDict("en").metaTitle(fb.name)));
     const description = windowVariantDescription(variant, "en", fb, variant ? VARIANT_META.metaDesc[variant](fb.name, country) : seoDict("en").metaDesc(fb.name, country));
     const robots = primaryCityRobots(fb, hasForecastData(await getForecastCached(fb.lat, fb.lon, fb.timezone)), variant ? VARIANT_MIN_POP : PRIMARY_CITY_MIN_POP);
     const indexable = !robots;

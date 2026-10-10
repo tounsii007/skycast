@@ -42,6 +42,74 @@ import { SEO_LANGS } from "@/lib/seo/i18n-seo";
  * INDEXIERBAR und verlinkt — sie werden nur nicht mehr beworben. Der Unterschied ist der ganze
  * Punkt, und er steht in lib/seo/search-surface.ts.
  */
+/*
+ * WO DAS noindex JEDER FAMILIE ENTSTEHT — drei Wege, nicht einer (nachverfolgt 10.10.2026).
+ *
+ * Diese Liste sagt, WAS stillgelegt ist, und sagte bisher nicht, WO das wirkt. Am 09.10.2026
+ * wurde an lebenden Seiten gemessen, dass acht per-Ort-Vertikalen fuer jeden Ort der Welt
+ * `noindex, follow` tragen — auch fuer Moskau und Muenchen —, und die naheliegende Vermutung war
+ * ein Verdrahtungsfehler: das `hasData`-Argument von `cityDataRobotsLang` sei fuer sie immer
+ * falsch. Sie war falsch. Es ist genau diese Entscheidung hier, nur auf drei Wegen durchgesetzt:
+ *
+ *   retireMetadata()    outdoor · faq · history · longrange — in der gemeinsamen Komponente
+ *                       (components/seo/*View.tsx), die (en)- und (intl)-Wurzel beide benutzen.
+ *                       ACHTUNG: die Aufrufer berechnen `robots` dort WEITER ueber
+ *                       cityDataRobotsLang, weil der hreflang-Zweig daran haengt — die Huelle
+ *                       wirft das Ergebnis danach weg. Das Datentor entscheidet dort also
+ *                       nichts, und wer es anfasst, hat nichts geaendert.
+ *   RETIRED_ROBOTS      mountain · windenergy — Ternaer am Seitenrand, in (en) UND (intl)
+ *                       je einmal, vor dem Datenabruf. Es gibt keine gemeinsame Komponente.
+ *   microNicheRobots()  soaring · confidence · air-history — das Tor in robots.ts antwortet
+ *                       selbst RETIRED_ROBOTS, sobald alle drei MICRO_NICHE_VIEWS hier stehen.
+ *
+ * Festgeschrieben in retired-views.test.ts: wer eine Familie hier laesst, aber ihren Weg beim
+ * Umbau verliert, macht sie still wieder indexierbar — gegen diese Entscheidung, und ohne dass
+ * die Liste anders aussieht.
+ *
+ * ── UND EINE UNGLEICHE BEWEISLAGE, die beim Reaktivieren zaehlt ───────────────────────────────
+ *
+ * Die FUENF vom 16.09. tragen oben ihre eigenen GSC-Zahlen: 0 bis 276 Impressionen auf 1.971 bis
+ * 12.061 URLs. Das ist gemessene Nullnachfrage.
+ *
+ * Die VIER vom 19.09. tragen keine. Ihre Begruendung ist die Analogie („dieselbe Begruendung wie
+ * bei den fuenf Familien darueber"), und fuer zwei von ihnen widerspricht die spaetere
+ * Keyword-Messung dieser Analogie:
+ *
+ *   • `long-range-forecast` — «погода в <городе> на месяц» steht auf Google Trends Russland bei
+ *     67,0 und damit UEBER «на неделю» (63,9) und «сегодня» (62,0). Gismeteo rankt mit genau
+ *     diesem Titel. Dasselbe Horizontwort traegt die TR-Messung (`30 günlük` in 94 von 285
+ *     Orten die erste Fortsetzung) und die PL-Messung (`długoterminowa`, Medianrang 2).
+ *   • `weather-history` — «погода в <городе> в октябре» mit Jahreszahl ist die gemessene Form;
+ *     im italienischen Markt «meteo ieri» 54,9 gegen «storico meteo» 29,4.
+ *
+ * Das macht die Stilllegung nicht falsch — im Gegenteil, das Crawl-Budget, gegen das sie
+ * entschieden wurde, ist seither ENGER geworden. Die Zahl 78.780 (02.10.2026), die weiter unten
+ * im Haus herumgereicht wird, ist veraltet: GSC am 09.10.2026 nennt 137.961 URLs unter
+ * „Gefunden - zurzeit nicht indexiert", also +75 % in sieben Tagen, bei ~3.000 Entdeckungs-
+ * Abrufen am Tag gegen ein Wachstum von ~8.450/Tag. Die Schlange wird dreimal so schnell
+ * laenger, wie sie abgearbeitet wird. Es macht die Stilllegung nur zu einer Entscheidung, deren
+ * Grundlage fuer diese zwei Familien NICHT gemessen wurde.
+ *
+ * WER SIE REAKTIVIERT, muss wissen, dass die Schranke dieser Familien nicht der Hebel ist. Fuer
+ * `long-range-forecast` durchgerechnet (10.10.2026, Korpus nearby-pool, geprueft an den zwei
+ * Ankerwerten oben: 1.969 Orte ab 300k gegen gemessene 1.971, 12.234 ab 50k gegen 12.061):
+ *
+ *   wie sie heute verdrahtet ist    12.234 EN + 46.085 Zwillinge = 58.319 Seiten
+ *   eigene Schranke 200k            3.021 EN + 40.098           = 43.119
+ *   eigene Schranke 500k            1.177 EN + 38.841           = 40.018
+ *
+ * Die Schranke anzuheben bringt also fast nichts, weil 38.841 Seiten aus der 500k-FREMDsprachen-
+ * stufe von cityDataRobotsLang kommen: jeder Ort ab 500.000 ist in ALLEN 33 Sprachen
+ * indexierbar. Der wirksame Hebel ist diese Stufe, nicht die Schranke:
+ *
+ *   nur EN + Sprache VOR ORT, 50k    12.234 + 8.081 = 20.315
+ *   nur EN + Sprache VOR ORT, 100k    6.130 + 4.179 = 10.309
+ *   nur /ru/, EN bleibt stillgelegt   491 (ab 50k) · 254 (ab 100k) · 124 (ab 200k)
+ *
+ * Die letzte Zeile ist die, die die gemessene russische Nachfrage bedient, ohne das Crawl-Budget
+ * der Domain anzufassen: 254 Seiten sind 0,2 % des Rueckstands von 137.961. Eine Reaktivierung
+ * ist eine Betreiberentscheidung, keine Textaenderung.
+ */
 export const RETIRED_VIEWS = new Set([
   "windenergy", "soaring", "confidence", "air-history", "mountain",
   "outdoor", "faq", "history", "longrange",
