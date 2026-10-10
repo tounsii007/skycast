@@ -561,7 +561,19 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("freezingLevel")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{m(now.freezingLevelM)}</div>
-              <div className="mt-0.5 text-[11px] text-ink-dim">{p("snowLine")} {m(now.snowLineM)}</div>
+              <div className="mt-0.5 text-[11px] text-ink-dim">
+                {p("snowLine")} {m(now.snowLineM)}
+                {/* DIE HERKUNFT, wenn sie von der der uebrigen Kacheln abweicht. In Skandinavien
+                    fuehrt das Regionalmodell (MET Norway) kein `freezing_level_height`, also holt
+                    summit-server den EINEN Wert aus ICON — siehe freezingLevelFallback. Ihn ohne
+                    Vermerk neben die anderen zu stellen waere eine stille Vermischung der
+                    Datenherkunft; bei Wetterdaten ist das die falsche Antwort, auch wenn es
+                    niemandem auffiele. Ein Modellname ist ein Eigenname und braucht keine
+                    Uebersetzung — darum steht hier kein i18n-Schluessel. */}
+                {now.freezingLevelModel ? (
+                  <span className="ml-1 uppercase opacity-70">· {now.freezingLevelModel.replace(/_seamless$/, "")}</span>
+                ) : null}
+              </div>
             </div>
           </HoverTip>
         </div>

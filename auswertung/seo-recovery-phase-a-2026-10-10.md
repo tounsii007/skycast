@@ -479,11 +479,23 @@ Jeder steht in `mountains-0.xml` **und** in allen vier `localized-*-mountains-0.
 **180 Sitemap-URLs, die nie indexieren können**, darunter Galdhøpiggen und Kebnekaise, die
 höchsten Berge zweier Länder.
 
-**Nicht umgesetzt, weil es eine Datenherkunftsfrage ist** und drei vertretbare Antworten hat:
-eine zweite schmale Abfrage gegen ICON nur für diese Variable (günstig, mischt aber Modelle
-innerhalb einer Seite und gehört dann ausgewiesen) · das Gatter den Gefrierpunkt nicht mehr
-verlangen lassen (36 Seiten indexierbar, aber dünner) · die 36 aus der Sitemap nehmen (ehrlich,
-verschenkt aber 36 echte Gipfel).
+**Behoben (v1.41.0).** Von drei vertretbaren Antworten — Zusatzabfrage gegen ICON · das Gatter
+lockern · die 36 aus der Sitemap nehmen — ist die erste gewählt worden.
+
+`summit-server.ts` schlägt den Gefrierpunkt **nur dann** mit `models=icon_seamless` nach, wenn
+das Hauptmodell `null` liefert, und **nur diese eine Variable**. Die übrigen Werte kommen weiter
+aus dem für die Region besten Modell — MET Norway ist in Skandinavien genau deshalb die Vorgabe,
+und ein Modellwechsel für die ganze Seite wäre ein Qualitätsrückschritt, um ein einzelnes Feld
+zu füllen. Die Zusatzabfrage greift bei 36 von 1.550 Gipfeln (rund 2 %).
+
+**Und der Wert wird ausgewiesen.** `SummitNow` trägt ein neues Feld `freezingLevelModel`, die
+Kachel zeigt den Modellnamen daneben. Einen Wert aus einem anderen Modell stillschweigend neben
+die übrigen zu stellen, wäre eine Vermischung der Datenherkunft — bei Wetterdaten die falsche
+Antwort, auch wenn es niemandem auffiele. Ein Modellname ist ein Eigenname, deshalb ohne
+i18n-Schlüssel.
+
+Sechs Zusagen in `summit-freezing-fallback.test.ts`, zwei davon mutationsgeprüft: ohne die
+Ausweisung fallen zwei Tests, ohne die `null`-Bedingung fällt der, der die Zusatzlast verbietet.
 
 ---
 

@@ -72,6 +72,10 @@ export interface SummitNow {
   /** 2 m temperature at the model grid cell — the "valley/base" reference. */
   valleyTempC: number | null;
   freezingLevelM: number | null;
+  /** Das Modell, aus dem `freezingLevelM` stammt — `null`, wenn es das Hauptmodell derselben
+   *  Abfrage war. Gesetzt NUR im Nachschlagfall, damit die Seite die abweichende Herkunft
+   *  ausweisen kann statt sie stillschweigend zu mischen. */
+  freezingLevelModel: string | null;
   snowLineM: number | null;
   snowDepthCm: number | null;
   cloudCover: number | null;
@@ -125,6 +129,68 @@ function nowIndex(times: string[], currentTime?: string): number {
     else break;
   }
   return idx;
+}
+
+/**
+ * ── NACHSCHLAG NUR FUER DEN GEFRIERPUNKT ─────────────────────────────────────────────────────
+ *
+ * In Skandinavien waehlt Open-Meteo ueber `best_match` das MET-Norway-Modell, und DAS FUEHRT
+ * `freezing_level_height` NICHT — es antwortet `null` mit der Einheit `"undefined"`. Gemessen
+ * am 10.10.2026, und die Messung trennt sauber:
+ *
+ *     Norwegen, Schweden, Finnland     12 von 12 FEHLEN
+ *     Island                            3 von 3 vorhanden
+ *     Kontrollgruppe aus 12 Laendern   12 von 12 vorhanden
+ *
+ * Es ist also nicht die Hoehe (Galdhoepiggens Zelle steht korrekt auf 2387 m) und nicht „der
+ * Norden", sondern die Domaene dieses einen Modells; Island liegt ausserhalb. Gegenprobe am
+ * selben Punkt: best_match FEHLT, metno_seamless FEHLT, ecmwf_ifs025 FEHLT, gfs_seamless
+ * 1350 m, icon_seamless 1450 m.
+ *
+ * WAS DAS KOSTETE: `hasSummitData` verlangt einen endlichen `freezingLevelM`, also standen 36
+ * von 1.550 Gipfeln (NO 27, SE 5, FI 4) dauerhaft auf `noindex` — und jeder steht in
+ * `mountains-0.xml` UND in allen vier `localized-*-mountains-0.xml`, zusammen 180 Sitemap-URLs,
+ * die nie indexieren konnten. Darunter Galdhoepiggen und Kebnekaise, die hoechsten Berge zweier
+ * Laender.
+ *
+ * WARUM NUR DIESE EINE VARIABLE UND NUR IM AUSFALL: die uebrigen Werte der Seite kommen weiter
+ * aus dem Modell, das fuer die Region das beste ist — MET Norway ist in Skandinavien genau
+ * deshalb die Vorgabe. Ein Modellwechsel fuer die ganze Seite waere ein Rueckschritt in der
+ * Qualitaet, um ein einzelnes fehlendes Feld zu fuellen. Die Zusatzabfrage greift bei 36 von
+ * 1.550 Gipfeln, also rund 2 % — die Grenze „keine unnoetige Erhoehung der Open-Meteo-Last"
+ * ist damit eingehalten.
+ *
+ * UND SIE WIRD AUSGEWIESEN. Der Rueckgabewert traegt `model`, die Seite zeigt den Namen an der
+ * Kachel. Einen Wert aus einem anderen Modell neben die uebrigen zu stellen, ohne das zu sagen,
+ * waere eine stille Vermischung der Datenherkunft — bei Wetterdaten ist das die falsche
+ * Antwort, auch wenn niemand den Unterschied bemerken wuerde.
+ */
+const FREEZING_FALLBACK_MODEL = "icon_seamless";
+
+async function freezingLevelFallback(
+  lat: number,
+  lon: number,
+  revalidate: number,
+): Promise<{ m: number; model: string } | null> {
+  try {
+    const url = applyOpenMeteoKey(
+      `${OM.forecast}?latitude=${lat}&longitude=${lon}` +
+        `&current=freezing_level_height&models=${FREEZING_FALLBACK_MODEL}`,
+    );
+    const res = await ssrFetch(url, { revalidate });
+    if (!res.ok) return null;
+    const j = (await res.json()) as { current?: Record<string, unknown> };
+    // Open-Meteo haengt bei explizitem `models=` den Modellnamen an den Feldnamen an — mal mit,
+    // mal ohne, je nach Endpunktfassung. Beide Schreibweisen lesen, sonst faellt der Nachschlag
+    // still auf null zurueck und der Defekt sieht aus wie vorher.
+    const c = j.current ?? {};
+    const raw = c["freezing_level_height"] ?? c[`freezing_level_height_${FREEZING_FALLBACK_MODEL}`];
+    return finite(raw) ? { m: Math.round(raw), model: FREEZING_FALLBACK_MODEL } : null;
+  } catch {
+    // Ein gescheiterter Nachschlag darf die Gipfelseite nicht mitnehmen — sie ist ohne ihn
+    // genau so gut wie vorher, naemlich noindex, und das ist kein Grund fuer einen 500er.
+    return null;
+  }
 }
 
 export async function getSummitDirect(mt: Pick<Mountain, "lat" | "lon" | "summitM" | "tier">, revalidate = 1800): Promise<SummitData> {
@@ -259,7 +325,11 @@ export async function getSummitDirect(mt: Pick<Mountain, "lat" | "lon" | "summit
 
   const nowSummitT = scoreHours[0]?.tempC ?? round1(toSummit(t2, "temp", iNow));
   const nowSummitW = scoreHours[0]?.windKmh ?? round(toSummit(ws, "wind", iNow));
-  const freezingLevelM = cn("freezing_level_height") ?? round(fz[iNow]);
+  const freezingPrimary = cn("freezing_level_height") ?? round(fz[iNow]);
+  // Nur wenn das Hauptmodell nichts liefert — siehe freezingLevelFallback.
+  const freezingFb = freezingPrimary == null ? await freezingLevelFallback(mt.lat, mt.lon, revalidate) : null;
+  const freezingLevelM = freezingPrimary ?? freezingFb?.m ?? null;
+  const freezingLevelModel = freezingFb?.model ?? null;
   const snowLineM = freezingLevelM != null ? Math.max(0, freezingLevelM - 200) : null;
   const moon = moonPhase(days[0]?.date ?? times[iNow] ?? "2000-01-06");
 
@@ -277,6 +347,7 @@ export async function getSummitDirect(mt: Pick<Mountain, "lat" | "lon" | "summit
       windDir: round(wd[iNow]),
       valleyTempC: cn("temperature_2m") ?? round1(t2[iNow]),
       freezingLevelM,
+      freezingLevelModel,
       snowLineM,
       snowDepthCm: cn("snow_depth") != null ? Math.round((cn("snow_depth") as number) * 100) : null,
       cloudCover: round(cn("cloud_cover") ?? cc[iNow]),
