@@ -3,6 +3,9 @@ import { cacheSet, __clearKvMem } from "@/lib/server/kv-cache";
 import { NEWS_MIN_ROWS, newsRankingKey } from "./news-ranking";
 import { surfCoveragePaths } from "./surf-coverage";
 import { SUPPRESSED_CATEGORIES, COMPARE_PICKS_SITEMAP_CAP, isNoindexPath } from "./search-surface";
+import { airportCountryFromSlug, airportCountryMetadata } from "@/components/seo/AirportHubView";
+import { indexableAirportCountryCodes } from "./airports";
+import { countrySlugFromCode } from "@/lib/slug";
 
 // sitemap-source now streams its category source arrays from the Java-primary lib/db/seo.
 // Mock it with small fixtures: these tests verify the category/chunk MATHS + hreflang routing,
@@ -411,6 +414,52 @@ describe("sitemapHreflang — routes each path to the RIGHT locale gate", () => 
     // Its gate may return a subset or (in this fixture) a cluster, but x-default must self-reference
     // the air-quality-HISTORY path, proving the /air-quality/ prefix rule did not capture it.
     if (h) expect(h["x-default"]).toBe(`${URL}/air-quality-history/romania/bucharest`);
+  });
+});
+
+// ── Die Flughafen-Laenderseiten: beworben nur, was auch indexiert (11.10.2026) ───────────────
+//
+// Die Kategorie „airports" fuehrt zwei Ebenen: die Flughafenseiten (isIndexableAirport, seit
+// 16.09.2026) und das Verzeichnis darueber, /airport-weather/country/<slug>. Die zweite Ebene
+// hatte nie ein Tor — bis der AdSense-Pruefcrawl vom 01.10.2026 auf 14 fast leeren Laenderseiten
+// landete. Jetzt entscheidet isIndexableAirportCountry, und was diese Funktion sperrt, darf hier
+// nicht mehr stehen. Gegen die GEBAUTEN Zeilen geprueft, nicht gegen die Quellfunktion: genau an
+// dieser Naht entsteht der haeufigste Defekt dieser Datei (siehe sitemap-gate-parity.test.ts).
+describe("airports — die Laenderebene widerspricht ihrer Seite nicht", () => {
+  const countryRows = async () => {
+    const cat = (await nonCityCategories()).find((c) => c.key === "airports");
+    expect(cat, "die Kategorie airports wird nicht gebaut").toBeTruthy();
+    return cat!.build().filter((p) => p.startsWith("/airport-weather/country/"));
+  };
+
+  it("fuehrt genau die 139 indexierbaren Laender", async () => {
+    const rows = await countryRows();
+    expect(rows.length).toBe(139);
+    expect(new Set(rows).size, "doppelte Zeile").toBe(rows.length);
+  });
+
+  it("keine Zeile, deren Seite noindex sagt", async () => {
+    for (const path of await countryRows()) {
+      const cc = airportCountryFromSlug(path.split("/").pop()!);
+      expect(cc, path).toBeTruthy();
+      expect(airportCountryMetadata("en", cc!).robots, path).toBeUndefined();
+    }
+  });
+
+  it("und keine indexierbare Laenderseite fehlt", async () => {
+    const rows = new Set(await countryRows());
+    for (const cc of indexableAirportCountryCodes()) {
+      expect(rows.has(`/airport-weather/country/${countrySlugFromCode(cc)}`), cc).toBe(true);
+    }
+  });
+
+  it("der Rest ist aus der Sitemap verschwunden, nicht aus dem Netz (aruba, singapore)", async () => {
+    const rows = new Set(await countryRows());
+    for (const slug of ["aruba", "antarctica", "singapore", "malta", "monaco"]) {
+      expect(rows.has(`/airport-weather/country/${slug}`), slug).toBe(false);
+      // Die Seite selbst bleibt aufloesbar — gesperrt ist der Index, nicht die URL.
+      expect(airportCountryFromSlug(slug), slug).toBeTruthy();
+    }
   });
 });
 

@@ -22,6 +22,7 @@ import { compass, dewPoint, fmtNum, speedUnit } from "@/lib/units";
 import { conditionLabel, inlineCondition, weatherInfo } from "@/lib/weather-codes";
 import { AirportPlanes } from "@/components/seo/AirportPlanes";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
+import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { SITE_URL } from "@/lib/site";
 import { BCP47, isRtlLang, localizedHreflang, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
@@ -274,6 +275,11 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
   ]);
 
   return (
+    // Anzeigen nur, wo wir auch indexieren — dieselbe Funktion, die oben das robots-Meta setzt
+    // (isIndexableAirport, Zeile 102). 5.048 der 8.601 Flughafenseiten antworten seit dem
+    // 16.09.2026 `noindex, follow` und trugen trotzdem zwei Anzeigenplaetze; das ist dieselbe
+    // Regel, fuer die AdsAllowedContext gebaut wurde, nur auf dieser Familie nie angewandt.
+    <AdsAllowedProvider value={isIndexableAirport(a)}>
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-4 pb-6">
       <SetPagePlace name={`${label} (${a.iata})`} countryCode={a.countryCode} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldFull }} />
@@ -424,5 +430,6 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
       <AdMobileBanner />
       <FreshnessNote lang={lang} />
     </div>
+    </AdsAllowedProvider>
   );
 }

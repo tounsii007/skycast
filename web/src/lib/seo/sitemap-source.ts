@@ -16,7 +16,8 @@ import { cityPath, citySlug, REGION_HUB_MIN_CITIES, PRIMARY_CITY_MIN_POP } from 
 import { SECONDARY_CITY_MIN_POP, MICRO_NICHE_MIN_POP, LOCALIZED_SECONDARY_MIN_POP, SHADOWED_TWIN_MIN_POP, citySecondaryIndexable } from "@/lib/seo/robots";
 import { isPollenCoverage } from "@/lib/pollen-region";
 import { surfCoveragePaths } from "@/lib/seo/surf-coverage";
-import { allAirports, airportPath, isIndexableAirport } from "@/lib/seo/airports";
+import { allAirports, airportPath, isIndexableAirport, indexableAirportCountryCodes } from "@/lib/seo/airports";
+import { countrySlugFromCode } from "@/lib/slug";
 import { skiSlugs, beachSlugs, vacationSlugs } from "@/lib/seo/curated";
 import { surfSpotSlugs } from "@/lib/seo/surf-spots";
 import { hasSurfSpotLocale } from "@/lib/seo/surfspot-i18n";
@@ -40,7 +41,6 @@ import { hasCompareLocale } from "@/components/seo/CompareDetailView";
 import { indexableNewsSlugsStrict } from "./news-ranking";
 import { hasAirportHubLocale } from "./airport-hub-locales";
 import { hasOutdoorHubLocale } from "./outdoor-hub-locales";
-import { airportCountryCodes } from "@/components/seo/AirportHubView";
 import { hasNewsLocale } from "@/lib/seo/news-topics-i18n";
 import { BUNDESLAND_SITEMAP_SLUGS, bundeslandLocalePredicate, isBundeslandNewsSlug } from "@/lib/seo/bundesland-news";
 import { hasOutdoorLocale } from "@/lib/seo/outdoor-i18n";
@@ -425,7 +425,19 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   // The directory tier above them: /airport-weather/country/<slug>, one page per country that
   // actually has an airport. Without it the ~8,600 detail URLs were sitemap-only for all but the
   // six per country the country hub lists.
-  const airportCountries = airportCountryCodes().map((slug) => `/airport-weather/country/${slug}`);
+  //
+  // Seit dem 11.10.2026 nur noch die 139 von 238 Laendern, deren Seite indexierbar IST: ein Land
+  // mit weniger als drei indexierbaren Flughaefen antwortet `noindex, follow`
+  // (isIndexableAirportCountry — dieselbe Funktion, die das robots-Meta und das Anzeigen-Tor
+  // setzt), und eine Sitemap darf nichts bewerben, was die Seite dann verweigert. Genau diese
+  // Art Widerspruch ist der haeufigste Defekt dieser Datei (siehe sitemap-gate-parity.test.ts),
+  // und der Waechter dagegen steht in airport-country-floor.test.ts: er vergleicht die Zeilen
+  // dieser Kategorie gegen das robots-Feld, das airportCountryMetadata wirklich ausgibt.
+  const airportCountries = indexableAirportCountryCodes()
+    .map((cc) => countrySlugFromCode(cc))
+    .filter(Boolean)
+    .sort()
+    .map((slug) => `/airport-weather/country/${slug}`);
 
   // ── The secondary floor, asked BOTH ways ────────────────────────────────────────────────────
   //

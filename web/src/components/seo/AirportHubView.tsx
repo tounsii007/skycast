@@ -18,7 +18,16 @@ import { AirportHubBoard } from "@/components/seo/AirportHubBoard";
 import { HubNearby } from "@/components/seo/HubNearby";
 import { SUMMARY_ROW, SummaryChevron } from "@/components/ui/summary";
 import { fmtNum } from "@/lib/units";
-import { allAirports, isIndexableAirport, type Airport } from "@/lib/seo/airports";
+import {
+  allAirports,
+  countryTileAirports,
+  isIndexableAirport,
+  isIndexableAirportCountry,
+  type Airport,
+} from "@/lib/seo/airports";
+import { airportTiles } from "@/lib/seo/airport-tiles";
+import { AirportTileGrid } from "@/components/seo/AirportTileGrid";
+import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { AdInArticle } from "@/components/ads";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 
@@ -77,7 +86,13 @@ export function airportGroups(lang: PageLang): CountryGroup[] {
     .sort((x, y) => x.heading.localeCompare(y.heading, lang));
 }
 
-/** Per-country metadata for /airport-weather/country/<slug>. */
+/** Per-country metadata for /airport-weather/country/<slug>.
+ *
+ *  Der Indexboden liegt in lib/seo/airports.ts (isIndexableAirportCountry, Schwelle und Messung
+ *  dort begruendet) — dieselbe Funktion, die unten die Anzeigen abschaltet, die Hub-Liste kuerzt
+ *  und die Sitemap fuellt. Ein duennes Land antwortet `noindex, follow` und traegt dann wie jede
+ *  nicht indexierbare Seite dieses Repos NUR das Canonical, keine hreflang-Alternates (dieselbe
+ *  Form wie airportMetadata fuer einen nicht indexierbaren Flughafen). */
 export function airportCountryMetadata(lang: PageLang, cc: string): Metadata {
   const country = localizedCountry(cc, lang);
   const title = airportHubStr(lang, "countryMetaTitle", { country });
@@ -86,10 +101,14 @@ export function airportCountryMetadata(lang: PageLang, cc: string): Metadata {
   const path = `/airport-weather/country/${countrySlugFromCode(cc)}`;
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${path}`;
   const images = ogCityImage(country, "", translated ? lang : "en", title, { kind: "airport", cc });
+  const indexable = isIndexableAirportCountry(cc);
   return {
     title,
     description,
-    alternates: { canonical, languages: localizedHreflang(path, SITE_URL, hasAirportHubLocale) },
+    ...(indexable ? {} : { robots: { index: false, follow: true } }),
+    alternates: indexable
+      ? { canonical, languages: localizedHreflang(path, SITE_URL, hasAirportHubLocale) }
+      : { canonical },
     openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[(translated ? lang : "en") as PageLang], type: "website", images },
     twitter: { card: "summary_large_image", title, description, images },
   };
@@ -147,7 +166,21 @@ export function airportHubMetadata(lang: PageLang): Metadata {
 export function AirportHubView({ lang }: { lang: PageLang }) {
   const prefix = lang === "en" ? "" : `/${lang}`;
   const rtl = isRtlLang(lang);
-  const groups = airportGroups(lang);
+  // ── Das Verzeichnis fuehrt nur noch in die indexierbare Gruppe (11.10.2026) ────────────────
+  //
+  // 139 von 238 Laendern, Tor und Begruendung in lib/seo/airports.ts. Der Grund, warum das
+  // robots-Meta allein nicht genuegt: der AdSense-Pruefer folgt LINKS, nicht dem Suchindex.
+  // Sein Crawl vom 01.10.2026 hat die Hub-Liste von oben abgearbeitet (afghanistan…botswana,
+  // 28 Seiten, 14 davon duenn) — solange die 99 duennen Laender hier als Chip stehen, landet
+  // der naechste Pruefcrawl wieder genau dort.
+  //
+  // Darum GEKUERZT und nicht in ein nachrangiges Verzeichnis gelegt: ein zweites <details>
+  // waere derselbe Link in einem anderen Kasten. `rel="nofollow"` ist eine Bitte an
+  // Suchmaschinen; der Pruefcrawler (Mediapartners-Google) ist keine, und auf den Chips der
+  // Laenderseite steht nofollow seit dem 16.09.2026 genau deshalb schon drauf, ohne dass es
+  // den Pruefer von irgendetwas abgehalten haette. Die 99 Seiten bleiben erreichbar (200,
+  // noindex,follow) fuer wen sie direkt aufruft — nur eingeladen wird dorthin nicht mehr.
+  const groups = airportGroups(lang).filter((g) => isIndexableAirportCountry(g.cc));
   const title = airportHubStr(lang, "hubMetaTitle");
   const description = airportHubStr(lang, "hubMetaDesc");
   const hub = hubStrings(lang);
@@ -253,8 +286,15 @@ export function AirportHubView({ lang }: { lang: PageLang }) {
   );
 }
 
-/** One country&apos;s airports — where the 8,606 chips actually live, spread over 238 pages. */
-export function AirportCountryView({ lang, cc }: { lang: PageLang; cc: string }) {
+/** One country&apos;s airports — where the 8,606 chips actually live, spread over 238 pages.
+ *
+ *  Async seit dem 11.10.2026: die Seite sagt im Einleitungssatz „flight category, cloud ceiling,
+ *  visibility and wind for each one" zu und zeigte darunter graue Namensplaketten und sonst
+ *  leeren Platz — im Browser nachgesehen auf /airport-weather/country/antarctica: zwei Namen,
+ *  kein einziger Messwert. Jetzt liefert sie, was sie zusagt (Kachelreihe, dieselbe Funktion und
+ *  dieselbe Komponente wie der Hub darueber: airportTiles + AirportTileGrid, damit die Ebenen
+ *  nicht zweimal verschieden urteilen). */
+export async function AirportCountryView({ lang, cc }: { lang: PageLang; cc: string }) {
   const prefix = lang === "en" ? "" : `/${lang}`;
   const rtl = isRtlLang(lang);
   const country = localizedCountry(cc, lang);
@@ -263,6 +303,12 @@ export function AirportCountryView({ lang, cc }: { lang: PageLang; cc: string })
   const hubTitle = airportHubStr(lang, "hubMetaTitle");
   const ap = (k: string) => apStr(lang, k);
   const airports = airportGroups(lang).find((g) => g.cc === cc)?.airports ?? [];
+  const indexable = isIndexableAirportCountry(cc);
+  // Die Messwerte, die der Lead zusagt — hoechstens sechs, Auswahl und Deckel in airports.ts
+  // begruendet. Faellt Open-Meteo aus, kommt eine leere Liste zurueck und der Abschnitt
+  // verschwindet ganz, statt eine Ueberschrift ueber sechs Strichen stehen zu lassen
+  // (dieselbe Regel wie AirportHubBoard).
+  const tiles = await airportTiles(countryTileAirports(cc), lang, prefix);
 
   // The detail pages own four questions, asked once for the country. Any question whose text needs
   // a specific airport still carries its {airport}/{iata} placeholder after apStr, so it is dropped
@@ -293,6 +339,11 @@ export function AirportCountryView({ lang, cc }: { lang: PageLang; cc: string })
   ]);
 
   return (
+    // Anzeigen-Tor aus DERSELBEN Funktion wie das robots-Meta oben (isIndexableAirportCountry),
+    // nach der Regel, fuer die AdsAllowedContext gebaut ist: „monetize only what we index".
+    // Keine zweite Liste, kein zweiter Schwellenwert — die Alternative waere genau die Drift,
+    // die die Einzelseiten schon ein Tor haben liess und diese Ebene nicht.
+    <AdsAllowedProvider value={indexable}>
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-4 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
@@ -306,6 +357,24 @@ export function AirportCountryView({ lang, cc }: { lang: PageLang; cc: string })
 
       {/* Derselbe Kopf wie jede Ansicht (ViewTitle: Menue-Symbol + h1), 22.09.2026. */}
       <ViewTitle view="airport" speakable title={title} summary={description} />
+
+      {/* Die Zusage des Leads, eingeloest: Flugkategorie, Sicht, Wind, Wolkenuntergrenze —
+          SSR, also im gecrawlten HTML. Ueber den Plaketten, weil der Messwert die Antwort ist
+          und das Verzeichnis darunter das Nachschlagewerk (dieselbe Reihenfolge wie der Hub). */}
+      {tiles.length > 0 && (
+        <section className="rounded-3xl glass p-5" aria-labelledby="airport-country-board-heading">
+          {/* `flightCategory` („Flugkategorie") und nicht das `popularTitle` des Hubs
+              („Meistgesuchte Flughaefen"): diese Reihe ist nach BAHNLAENGE geordnet, nicht nach
+              Nachfrage — der Datensatz traegt keine Verkehrszahlen. Eine Ueberschrift, die
+              „meistgesucht" behauptet, waere eine Aussage ohne Deckung, und der Schluessel steht
+              in allen 34 Sprachen schon nebenan. */}
+          <h2 id="airport-country-board-heading" className="text-sm font-semibold text-ink">
+            {ap("flightCategory")}
+          </h2>
+          <AirportTileGrid tiles={tiles} />
+          <p className="mt-3 text-xs text-ink-dim">{ap("estimateNote")}</p>
+        </section>
+      )}
 
       {/* SuggestRow: the bare `suggest-row` showed three of a country's airports (the United
           States holds ~1,800) and nothing to open the rest. */}
@@ -338,5 +407,6 @@ export function AirportCountryView({ lang, cc }: { lang: PageLang; cc: string })
       {faqs.length > 0 && <FaqList faqs={faqs} lang={lang} />}
 
     </div>
+    </AdsAllowedProvider>
   );
 }

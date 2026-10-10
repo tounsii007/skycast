@@ -1,12 +1,22 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { AirportCountryView, airportCountryMetadata, airportCountryCodes, airportCountryFromSlug } from "@/components/seo/AirportHubView";
+import { AirportCountryView, airportCountryMetadata, airportCountryFromSlug } from "@/components/seo/AirportHubView";
 
-// The airport dataset is a bundled constant, so every one of these pages is fully static.
-export const revalidate = 86400;
+// 1800, nicht 86400, und KEIN Vorab-Rendern mehr (11.10.2026): seit die Laenderseite die
+// Messwerte zeigt, die ihr Einleitungssatz zusagt (Kachelreihe, AirportCountryView), ist sie
+// nicht mehr allein aus dem gebuendelten Datensatz gerechnet. Ein Tagesfenster haette die Sicht
+// von gestern frueh gezeigt — dieselbe Begruendung wie auf dem Hub darueber.
+//
+// `generateStaticParams` gibt bewusst eine LEERE Liste zurueck (laut Next-Doku genau der
+// Schalter, der ISR zur Laufzeit statt Vorab-Rendern waehlt, und dieselbe Form, die der
+// (intl)-Zwilling schon fuehrt): 238 Laender x 6 Kacheln waeren 1.428 Vorhersageabrufe in
+// EINEM Build, die zuverlaessig in die Drossel der Quelle laufen — und was dort ausfaellt,
+// stand danach als leere Reihe im Cache. So fuellt der erste Abruf je URL die Seite und
+// haelt sie dann eine halbe Stunde.
+export const revalidate = 1800;
 
 export function generateStaticParams(): Array<{ country: string }> {
-  return airportCountryCodes().map((country) => ({ country }));
+  return [];
 }
 
 interface Props {

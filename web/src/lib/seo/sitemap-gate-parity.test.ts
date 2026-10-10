@@ -27,7 +27,10 @@ const DECLARED_GATE: Record<string, string> = {
   "region-hubs": "REGION_HUB_MIN_CITIES — the hub needs ≥10 cities, same test the page runs",
   "shadowed-cities": "shadowedTwinSitemapMinPop() = max(SHADOWED_TWIN_MIN_POP, PRIMARY_CITY_MIN_POP) — primaryCityRobots",
   "compare-picks": "curatedComparePairs() + pairsWithLiveData — isIndexableComparePair + compareDataAvailable",
-  airports: "isIndexableAirport (curated hubs + bookable size class ≥2) — AirportWeatherView robots",
+  // ZWEI Ebenen in einer Kategorie, und die zweite hatte bis zum 11.10.2026 ueberhaupt kein
+  // Tor — der AdSense-Pruefcrawl vom 01.10. landete auf 14 fast leeren Laenderseiten.
+  airports:
+    "zwei Ebenen: isIndexableAirport (curated hubs + bookable size class ≥2) — AirportWeatherView robots; UND isIndexableAirportCountry (≥3 indexierbare Flughaefen je Land) — airportCountryMetadata robots, nachgeprueft in sitemap-source.test.ts und airport-country-floor.test.ts",
   climate: "cityPathsAbovePop(SECONDARY_CITY_MIN_POP, strict) — cityDataRobots + hasClimateData",
   "climate-risk": "same city floor as /climate; the risk profile derives from the same normals",
   "climate-change": "same city floor; projections exist wherever the normals do",
