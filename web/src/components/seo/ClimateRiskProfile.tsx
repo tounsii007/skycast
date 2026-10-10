@@ -310,7 +310,7 @@ export async function ClimateRiskProfile({ city, brief, lang = "en" }: { city: C
               of landing on an alias this page's canonical is busy pointing away from. `lang` is
               widened here because this view still carries "en-US"; both label tables fall back to
               English for it, and withLangPrefix inside the builder maps it to the bare prefix. */}
-          {cityMoreForLinks(city, lang as PageLang).map((l) => (
+          {cityMoreForLinks(city, lang as PageLang, "climate-risk").map((l) => (
             <Link key={l.view} href={l.href} className="chip">{l.label}</Link>
           ))}
         </div>

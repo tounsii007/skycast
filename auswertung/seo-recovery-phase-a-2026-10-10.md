@@ -174,6 +174,26 @@ Zusammen **8.216 URLs**, die ausschließlich über Sitemap und Hub erreichbar si
 Verbindung von der jeweils autoritativsten Seite des Ortes. Das ist genau das Profil von
 „Gefunden – zurzeit nicht indexiert" (137.961).
 
+**Nachgemessen am 10.10.2026, bevor etwas geändert wurde.** `city-vertical-links.ts` schloss
+`/flood-risk/` ausdrücklich aus, mit der Begründung, seine Indexierbarkeit hänge an
+`hasFloodData` (ein echter GloFAS-Wasserlauf, keine Landzelle), das brauche einen
+Upstream-Abruf, und blind zu verlinken schicke Besucher auf „hier ist kein Fluss"-Seiten.
+Beide Hälften gegen die Produktion geprüft:
+
+| Stichprobe | Band | Ergebnis |
+|---|---|---:|
+| 60 Sitemap-Einträge (`flood-risk-0.xml`) | redaktionelle Menge | **60 indexierbar** |
+| 28 Orte aus `cities-2` (27 nachweislich ≥ 50k, am `/uv-index`-Zwilling geprüft) | 50k–250k | **28 indexierbar** |
+| 25 Orte aus `cities-6` | unter 50k | **25 noindex** |
+
+Die dritte Zeile ist der Punkt: unterhalb der Schranke antwortet die Seite ohnehin `noindex`,
+und dort entsteht wegen `tier: "secondary"` gar kein Chip. Im Band darüber waren es **88 von
+88**. Der Inhalt zweier Binnenorte (Upland/Kalifornien, Tschechow/Russland) trug je 321
+Abflusswerte in m³/s — keine „kein Fluss"-Hinweise. Die Sorge war begründet formuliert, trifft
+aber genau dort nicht zu, wo der Verweis entstünde.
+
+`/climate-risk/` stand nicht einmal in dieser Ausnahmeliste — es fehlte ohne Begründung.
+
 Nicht verlinkt und das **zu Recht**: `surf-weather`, `mountain-weather`, `ski-weather`,
 `beach-weather` — Berlin liegt weder an der Küste noch im Gebirge. Die kontextabhängige
 Verlinkung arbeitet hier korrekt. `forecast-confidence`, `soaring-weather` und
@@ -231,18 +251,22 @@ die indexierbar sein sollten. Das ist die wichtigste offene Frage für Phase D.
 
 ## 5. Priorisierter Maßnahmenplan
 
-| # | Maßnahme | Phase | URLs | Risiko | Erfolgskriterium |
+> **Stand 10.10.2026:** Maßnahme 1 (v1.40.93) und Maßnahme 8 (v1.40.95) sind umgesetzt, getestet
+> und auf `main`. Maßnahme 2 läuft in einer eigenen Sitzung. **Nichts davon ist deployt** — die
+> Wirkung wird erst sichtbar, wenn die Änderungen auf dem VPS stehen und Google neu crawlt.
+
+| # | Maßnahme | Phase | URLs | Risiko | Status / Erfolgskriterium |
 |---|---|---|---|---|---|
-| 1 | `best-time-to-visit` ins lokalisierte Floor-Gatter, mit Ausnahme für kuratierte Ziele | F/C | ~10.500 | mittel | `audit-sitemap-targets --category=localized-*-travel` → 0 NOINDEX; kuratierte Ziele behalten ihre Alternates |
+| 1 | `best-time-to-visit` ins lokalisierte Floor-Gatter, mit Ausnahme für kuratierte Ziele | F/C | ~10.500 | mittel | **erledigt, v1.40.93** — beide Hälften mutationsgeprüft, 192 Tests grün |
 | 2 | `DISTINCT` in `topCityPaths`/`topCityParams`; die 3 Slug-Kollisionen in `is_shadowed` auflösen | F | 12 (+3 Orte ohne Seite) | gering | Sitemap-Einträge = eindeutige Einträge |
 | 3 | `/mountains/trolltindene` — noindex-Grund klären, Seite oder Sitemap korrigieren | F | 5 | gering | sauber im Audit |
 | 4 | 5xx-Ursache: Pollen-Route unter Cold-Miss + Upstream-Abruf instrumentieren | B | ~459 | gering | Statuscode/Antwortzeit je Route erfasst |
 | 5 | Audit-Werkzeug um Title/H1/JSON-LD/Antwortzeit/hreflang-Reziprozität erweitern | K | alle | gering | ein Lauf, ein TSV, CI-tauglich |
 | 6 | Ranking statt Snippet: die EN-Städteseiten, die auf Position 60–80 Impressionen sammeln | H | ~220 | mittel | Position der gemessenen Suchanfragen |
 | 7 | Dataset-JSON-LD: Verlauf 3.300 → 399 erklären | I | ~2.900 | gering | belegte Ursache |
-| 8 | `climate-risk` und `flood-risk` von der Stadtseite verlinken (B-5) | D | ~8.200 | gering | jede Sitemap-URL dieser beiden Familien hat ≥ 1 internen Link |
+| 8 | `climate-risk` und `flood-risk` von der Stadtseite verlinken (B-5) | D | ~8.200 | gering | **erledigt, v1.40.95** — beide im `MORE_FOR`-Cluster, Selbstverlinkung auf beiden Ansichten ausgeschlossen |
 
-Reihenfolge 1 → 2 → 8 → 4 → 5 → 3 → 7 → 6.
+Reihenfolge ~~1~~ → 2 → ~~8~~ → 4 → 5 → 3 → 7 → 6. Als Nächstes: **Maßnahme 4 (Phase B)**.
 
 ---
 

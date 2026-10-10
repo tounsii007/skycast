@@ -115,6 +115,51 @@ describe("cityMoreForLinks", () => {
     expect(cityMoreForLinks(marburg, "de", "nowcast").map((l) => l.view).length).toBeGreaterThan(2);
   });
 
+  // ── climate-risk + flood-risk, seit 10.10.2026 im Cluster ────────────────────────────────
+  //
+  // Beide standen in der Sitemap (3.914 bzw. 4.302 URLs) und bekamen von der Stadtseite keinen
+  // einzigen internen Verweis — gemessen am 10.10.2026 an /de/weather/germany/berlin, das 108
+  // interne Links traegt, davon 25 mit Ortsbezug ueber 15 Ansichten, und keinen auf diese zwei.
+  // `climate-risk` fehlte ohne Begruendung, `flood-risk` mit einer, die im Chip-Band nicht
+  // zutrifft (88 von 88 indexierbar ueber der 50k-Schranke, 25 von 25 noindex darunter — dort
+  // entsteht wegen `tier: "secondary"` ohnehin kein Chip).
+  it("fuehrt climate-risk und flood-risk — und nur ueber der Sekundaerschranke", () => {
+    const de = cityMoreForLinks(marburg, "de");
+    const byView = new Map(de.map((l) => [l.view, l.href]));
+    // Einsegment-Form, wie /climate/<ort> — climate-risk traegt kein Landsegment.
+    expect(byView.get("climate-risk")).toBe("/de/climate-risk/marburg-an-der-lahn");
+    // Zweisegment-Form, wie die uebrigen Stadtvertikalen.
+    expect(byView.get("flood-risk")).toBe("/de/flood-risk/germany/marburg-an-der-lahn");
+    // Direkt hinter climate, damit der Normalzustand und seine Projektion beieinander stehen.
+    const views = de.map((l) => l.view);
+    expect(views[views.indexOf("climate") + 1]).toBe("climate-risk");
+
+    // Unter der Schranke: kein Chip. Das ist die Haelfte, die den alten Einwand entkraeftet —
+    // dort antwortet /flood-risk ohnehin noindex, und genau dort entsteht kein Verweis.
+    const small = cityMoreForLinks(village, "de").map((l) => l.view);
+    expect(small).not.toContain("climate-risk");
+    expect(small).not.toContain("flood-risk");
+    // Fremde Sprache unter 500k: ebenfalls kein Chip (Sprache-vor-Ort-Regel).
+    const ja = cityMoreForLinks(marburg, "ja").map((l) => l.view);
+    expect(ja).not.toContain("climate-risk");
+    expect(ja).not.toContain("flood-risk");
+  });
+
+  // /river-weather bleibt draussen: es teilt sein Canonical mit /flood-risk, und zwei Chips auf
+  // ein Canonical sind ein Chip zu viel. RiverFlood.tsx verlinkt den Zwilling selbst.
+  it("nimmt river-weather NICHT mit auf — ein Canonical, ein Chip", () => {
+    expect(MORE_FOR_KEYS).toContain("flood-risk");
+    expect(MORE_FOR_KEYS).toContain("climate-risk");
+    expect(MORE_FOR_KEYS).not.toContain("river-weather");
+    expect(MORE_FOR_KEYS).not.toContain("river");
+    // Und die Seite, die beide Varianten rendert, muss den Schluessel ausschliessen — sonst
+    // verlinkt die flood-Variante sich selbst und die river-Variante doppelt.
+    const src = readFileSync(join(process.cwd(), "src/components/seo/RiverFlood.tsx"), "utf8");
+    expect(src).toContain('cityMoreForLinks(city, lang, "flood-risk")');
+    const cr = readFileSync(join(process.cwd(), "src/components/seo/ClimateRiskProfile.tsx"), "utf8");
+    expect(cr).toContain('"climate-risk"');
+  });
+
   it("keeps the PRIMARY-tier exits on a place below every secondary gate", () => {
     // The dead-end case: an 8k town's secondary verticals are all noindex, but its own
     // forecast and hourly page clear the far lower primary gate, so the cluster is never empty.

@@ -704,14 +704,17 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
       {/* MORE FOR THIS CITY */}
       <ExploreMore heading={ps(lang, "common.exploreMore")}>
         <ExploreGroup label={ps(lang, "common.moreFor", { city: cityName })}>
-          {/* The hydrology twin leads — it is the closest sibling of this page's intent, and the
-              shared cluster deliberately carries neither /flood-risk nor /river-weather. */}
+          {/* The hydrology twin leads — it is the closest sibling of this page's intent. Der
+              gemeinsame Cluster fuehrt seit dem 10.10.2026 /flood-risk fuer jede ANDERE Seite,
+              hier aber auf beiden Varianten ausgeschlossen: auf der flood-Variante waere es die
+              Selbstverlinkung, auf der river-Variante ein zweiter Chip auf dasselbe Canonical,
+              das diese Zeile schon verlinkt. /river-weather steht weiterhin in keinem Cluster. */}
           {otherHref && (
             <Link href={otherHref} className="chip">{ps(lang, variant === "flood" ? "common.riverWeather" : "common.floodRisk")}</Link>
           )}
           {/* A CURATED RIVER is not a place and has no per-city verticals — only the city form of
               this page gets the cluster. */}
-          {!river && cityMoreForLinks(city, lang).map((l) => (
+          {!river && cityMoreForLinks(city, lang, "flood-risk").map((l) => (
             <Link key={l.view} href={l.href} className="chip">{l.label}</Link>
           ))}
           {river && (

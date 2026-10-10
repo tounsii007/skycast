@@ -14,13 +14,37 @@
 //
 // Deliberately NOT included:
 //   • river-weather — cross-canonicalises to its /flood-risk twin, so linking both would just point
-//     two chips at one canonical.
-//   • flood-risk — indexability depends on hasFloodData (a real GloFAS watercourse, not a land
-//     cell), which needs an upstream fetch. The city page must not add a per-vertical fetch just to
-//     decide a link, and linking blind would send visitors to "no river here" pages.
-//   • surf-weather and beach-weather — the same rule for the same reason: both gate on a marine
-//     data check (hasSurfData / the beach payload), so for an inland city like Marburg the chip
-//     would point at a page with nothing on it.
+//     two chips at one canonical. RiverFlood.tsx links the twin itself, auf beiden Varianten.
+//   • surf-weather and beach-weather — both gate on a MARINE data check (hasSurfData / the beach
+//     payload), so for an inland city like Marburg the chip would point at a page with nothing on
+//     it. Dieser Grund steht unberuehrt: er haengt am Meer, nicht an einer Bevoelkerungszahl, und
+//     die Messung unten sagt ueber ihn nichts.
+//
+// `/flood-risk/` STAND BIS ZUM 10.10.2026 IN DIESER LISTE, mit der Begruendung, seine
+// Indexierbarkeit haenge an hasFloodData (ein echter GloFAS-Wasserlauf, keine Landzelle), das
+// brauche einen Upstream-Abruf, und blind zu verlinken schicke Besucher auf „hier ist kein
+// Fluss"-Seiten. Beide Haelften sind gegen die Produktion nachgemessen worden, und beide treffen
+// in dem Band, in dem der Chip ueberhaupt entsteht, NICHT zu:
+//
+//   60 von 60 Sitemap-Eintraegen (flood-risk-0.xml)                        indexierbar
+//   28 von 28 Orten aus cities-2 (27 davon nachweislich ueber der 50k-      indexierbar
+//      Schranke, geprueft am /uv-index-Zwilling)
+//   25 von 25 Orten aus cities-6 (unter 50k)                               noindex
+//
+// Die dritte Zeile ist der Punkt: unterhalb der Schranke antwortet die Seite ohnehin noindex, und
+// dort emittiert `cityMoreForLinks` wegen `tier: "secondary"` gar keinen Chip. Im Band darueber
+// waren es 88 von 88. Der Inhalt zweier Binnenorte (Upland/Kalifornien, Tschechow/Russland) trug
+// je 321 Abflusswerte in m³/s — keine „kein Fluss"-Hinweise. Die GloFAS-Landzelle liefert also
+// auch abseits grosser Stroeme eine Reihe.
+//
+// Dazu kommt das Argument, das keine Messung braucht: die Sitemap bewirbt 4.302 flood-risk-URLs
+// schon heute. Google wird auf sie gezeigt, nur die interne Verlinkung fehlte — das ist keine
+// Vorsicht, sondern ein Widerspruch zwischen zwei Oberflaechen derselben Seite.
+//
+// `/climate-risk/` fehlte hier ohne jede Begruendung — es stand nicht einmal in dieser Liste.
+// Es gattert wie `/climate/` (dieselbe Einsegment-Form, derselbe Floor in
+// LOCALIZED_FLOOR_SLUG_VERTICAL), steht mit 3.914 URLs in der Sitemap und kam im Sitemap-Audit
+// vom 10.10.2026 mit 15 von 15 sauber durch. `climate` war verlinkt, `climate-risk` nicht.
 import type { City } from "@/lib/world-cities";
 import type { PageLang } from "./i18n-seo";
 import { ps } from "./i18n-seo-pages";
@@ -129,6 +153,10 @@ const MORE_FOR: MoreForEntry[] = [
   { key: "longrange", slug: "long-range-forecast", tier: "secondary", label: (l) => tstr(l, "nav.longrange") },
   { key: "history", slug: "weather-history", tier: "secondary", label: (l) => tstr(l, "nav.history") },
   { key: "climate", slug: "climate", tier: "secondary", label: (l) => tstr(l, "nav.climate") },
+  // Direkt hinter `climate`, weil es dieselbe Einsegment-URL und denselben Floor traegt — und
+  // weil die beiden Seiten einander fortsetzen: /climate/<ort> ist der Normalzustand,
+  // /climate-risk/<ort> seine Projektion.
+  { key: "climate-risk", slug: "climate-risk", tier: "secondary", label: (l) => tstr(l, "nav.climateRisk") },
   { key: "uv", slug: "uv-index", tier: "secondary", label: (l) => ps(l, "uv.breadcrumb") },
   { key: "heatstress", slug: "heat-stress", tier: "secondary", label: (l) => ps(l, "heatstress.breadcrumb") },
   { key: "nowcast", slug: "rain-nowcast", tier: "secondary", label: (l) => ps(l, "nowcast.breadcrumb") },
@@ -137,6 +165,10 @@ const MORE_FOR: MoreForEntry[] = [
   { key: "solar", slug: "solar-weather", tier: "secondary", label: (l) => ps(l, "solar.breadcrumb") },
   { key: "farming", slug: "farming-weather", tier: "secondary", label: (l) => ps(l, "farming.breadcrumb") },
   { key: "windenergy", slug: "wind-energy", tier: "secondary", label: (l) => ps(l, "windenergy.breadcrumb") },
+  // Die Hydrologie-Seite. NUR /flood-risk, nie /river-weather: die beiden teilen sich ein
+  // Canonical, und zwei Chips auf ein Canonical sind ein Chip zu viel. RiverFlood.tsx schliesst
+  // diesen Schluessel auf BEIDEN Varianten aus — es verlinkt den Zwilling selbst.
+  { key: "flood-risk", slug: "flood-risk", tier: "secondary", label: (l) => ps(l, "common.floodRisk") },
   { key: "soaring", slug: "soaring-weather", tier: "microNiche", label: (l) => ps(l, "soaring.breadcrumb") },
   { key: "confidence", slug: "forecast-confidence", tier: "microNiche", label: (l) => ps(l, "confidence.breadcrumb") },
   { key: "outdoor", slug: "outdoor-weather", tier: "secondary", enOnly: true, label: () => "Outdoor activity weather" },
