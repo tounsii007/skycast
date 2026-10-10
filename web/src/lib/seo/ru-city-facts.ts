@@ -78,10 +78,10 @@
 // Daten da sind — siehe den Abschnitt zur Monatsreihe weiter unten.
 //
 // QUELLE 1 IST METEOSTAT, Stationsnormalen, Block 1991–2020. Die Stationsdichte wurde geprüft,
-// bevor darauf gebaut wurde, und sie ist gut: 1.266 russische Stationen, 276 der 329 Orte haben
-// eine innerhalb von 35 km. Normalen bis 2020 führen davon aber nur 524, und die liegen so, dass
-// 114 Orte keine innerhalb von 60 km haben und 167 keine innerhalb von 35 km. Daher die zweite
-// Quelle.
+// bevor darauf gebaut wurde, und sie ist gut: 1.266 russische Stationen, und 276 der 329 Orte,
+// über die der Lauf ging, haben eine innerhalb von 35 km. Normalen bis 2020 führen davon aber nur
+// 524, und die liegen so, dass 114 dieser Orte keine innerhalb von 60 km haben und 167 keine
+// innerhalb von 35 km. Daher die zweite Quelle.
 //
 // QUELLE 2 IST «ПОГОДА И КЛИМАТ» (pogodaiklimat.ru), die Klimatabelle DERSELBEN Station — also
 // die Rosgidromet-Stationsreihe, nicht ein Modell und nicht ein Nachdrucker. Sie wird nur
@@ -107,7 +107,15 @@
 // `wettest` (September/Juni), Орёл `driest` (Februar/März), Хабаровск `wettest` (Juli/August),
 // Ростов-на-Дону `hottest` (August/Juli), Ремонтное `driest` (Februar/August).
 //
-// ABDECKUNG JE FELD, über die 329:
+// ABDECKUNG JE FELD, über die 329 ZEILEN, ÜBER DIE DER LAUF GING — und das ist seit demselben
+// Tag nicht mehr die ganze Tabelle. Noch am 10.10.2026 wuchs sie von 329 auf 676 Zeilen (das
+// Band unter 50.000, Commit 88c609fb), und über diese 347 neuen Zeilen ist der Ableitungslauf
+// NIE gelaufen: ihre Monatsfelder fehlen nicht, weil keine Station antwortet, sondern weil
+// niemand gefragt hat. Von den jetzigen 676 Zeilen tragen daher 229 mindestens einen Monat und
+// 447 keinen — 100 davon gemessen, 347 ungefragt. Wer die Zahlen unten gegen 676 rechnet, rechnet
+// Zähler und Nenner aus zwei verschiedenen Grundgesamtheiten
+// ([[waechter-prueft-die-falsche-grundgesamtheit]]); genau daran wurde der Abdeckungs-Wächter
+// zuerst rot und steht seither auf absoluten Zahlen statt auf einem Anteil.
 //
 //     hottest  221   (Meteostat 200 · ПиК 21)   июль 202 · август 19
 //     coldest  170   (Meteostat 139 · ПиК 31)   январь 119 · февраль 51
@@ -119,7 +127,8 @@
 //
 //     alle vier Felder 83 · mindestens eines 229 · KEINES 100
 //
-// WARUM DIE 100 KEINES HABEN, und das ist die eigentliche Antwort auf „welche nicht und warum":
+// WARUM DIE 100 GEMESSENEN KEINES HABEN, und das ist die eigentliche Antwort auf „welche nicht
+// und warum" (die 347 ungefragten stehen weiter unten):
 // 99 der 100 haben überhaupt keine Reihe aus einer der beiden Quellen innerhalb von 60 km. Nur
 // EIN Ort, Кириши, hatte eine (48 km) und verlor an allen vier Böden. Je Feld aufgeschlüsselt:
 //
@@ -164,6 +173,45 @@
 // liefern die anderen drei: `wettest` geht von декабрь an der Schwarzmeerküste über июль in
 // Sibirien bis ноябрь auf Kamtschatka. Sotschi und Jakutsk liegen im selben Land, und in diesem
 // Feld sieht man es.
+//
+// ── DIE 347 ZEILEN, ÜBER DIE DER LAUF NIE GING ────────────────────────────────────────────────
+//
+// Das Band unter 50.000 kam am 10.10.2026 nach der Monatsableitung dazu, bis hinunter zu 21.833
+// Einwohnern (145 der Zeilen liegen unter 30.000). Sie tragen KEIN Monatsfeld, und das ist hier
+// ausdrücklich etwas anderes als ein ABSENT: bei den gemessenen 100 hat eine Station geschwiegen,
+// bei diesen 347 hat niemand gefragt. Die Vorlagen behandeln beides gleich und überspringen die
+// Form — ein falscher Satz kann daraus also nicht entstehen, nur ein fehlender.
+//
+// EIN EIGENER LAUF FÜR DIESES BAND IST NICHT DER NÄCHSTE HEBEL, und das ist nachgesehen statt
+// angenommen. Die Aufteilung ist scharf: alle 229 Zeilen MIT Monat liegen ab 50.000, alle 347
+// OHNE darunter, und die drei Ansichten, die einen Monat tragen (`climate`, `history`,
+// `longrange`), sind für dieses Band ausnahmslos noindex —
+//
+//     `SECONDARY_CITY_MIN_POP` in robots.ts ist 50.000, und die Sitz-Ausnahme, die unter dieser
+//     Schranke sonst Seiten rettet, gilt NUR für `primaryCityRobots`: jeder andere Aufrufer von
+//     `cityIndexRobots` ist eine Sekundär-Vertikale und bekommt `seatExemption` nicht
+//     ([[ansichtstitel-brauchen-die-indexfrage-zuerst]]). `history` und `longrange` sind
+//     obendrein weltweit stillgelegt.
+//
+// Ein Monat für diese 347 Zeilen erschiene also auf keiner indexierbaren Seite. Das macht ihn
+// nicht wertlos — ein Leser, der dort landet, liest ihn —, aber es stellt ihn hinter alles, was
+// eine Indexseite verbessert. Wer den Lauf trotzdem ausdehnt, hat zwei Dinge VORHER zu klären,
+// weil sie ihn anders machen als diesen:
+//
+//   • DIE KOORDINATEN. Dieser Lauf hat sie über `latin` aus `nearby-pool.ts` geholt, und das
+//     deckt nur Orte ab 30.000 Einwohnern. Für die 145 Zeilen darunter gibt es dort keine Zeile,
+//     also braucht es eine andere Quelle — und ein Ort, dessen Position man nicht kennt, darf
+//     keine Entfernungsschranke bestehen ([[slug-gehoert-einem-anderen-ort]]).
+//   • DIE SCHRANKE WIRD HÄRTER, NICHT WEICHER. Ein Ort mit 22.000 Einwohnern hat seltener eine
+//     eigene Station als eine Großstadt, die Lücken werden also zahlreicher. Das ist kein Grund,
+//     die 60 und 35 km aufzuweiten: Тольятти hat `hottest` hier um EINEN Kilometer verloren
+//     (nächste brauchbare Reihe 61,0 km), und eine Schranke, die man bei schlechterer Abdeckung
+//     nachlässt, ist keine Schranke.
+//
+// DER HEBEL, DER STATTDESSEN OFFEN IST: die 100 gemessenen Lücken liegen ALLE ab 50.000, also auf
+// Seiten, die indexieren. Челябинск, Тольятти, Липецк, Ульяновск, Иваново, Белгород und Калуга
+// stehen darunter. Sie brauchen keine neue Regel, sondern eine Reihe, die ihre eigene Station
+// liefert — und bei Тольятти reicht dafür ein Kilometer.
 //
 // `prep` und `gen` sind LITERALE, obwohl die Deklination weitgehend regelhaft ist. Der Grund
 // steht in scratchpad/morph.mjs und in der Messung: vier Klassen brechen jede einfache Regel, und
@@ -390,7 +438,7 @@ export interface RuCityFacts {
   /** Wärmster Monat nach dem mittleren Tagesmaximum, als ZAHL 1–12. Die russische Monatsform
    *  entsteht erst beim Rendern (`RU_MONATE` in ru-city-copy) — ein Russisch braucht drei Kasus
    *  desselben Monats («самый тёплый месяц — июль», «нормы июля», «в июле»), und drei Felder je
-   *  Monat in dieser Tabelle hieße, dieselbe Deklination 229-mal von Hand zu schreiben.
+   *  Monat in dieser Tabelle hieße, dieselbe Deklination für jede Zeile von Hand zu schreiben.
    *
    *  ABLEITUNGSREGEL, zwei Teile, beide aus der britischen Charge übernommen: eine
    *  ENTFERNUNGSSCHRANKE JE FELD (hier 60 km) und ein RAUSCHBODEN (hier 0,2 K). Fehlt das Feld,
@@ -398,9 +446,9 @@ export interface RuCityFacts {
    *  Loch, und die Vorlagen überspringen die Form, die es braucht. */
   hottest?: number;
   /** Kältester Monat nach dem mittleren Tagesminimum, dieselbe Schranke und derselbe Boden.
-   *  Fehlt für 159 der 329, und zwar überwiegend NICHT aus Datenmangel: Januar und Februar liegen
-   *  über halb Russland dichter beieinander als 0,2 K. Moskau ist der Fall, an dem man es sieht —
-   *  Januar −8,7, Februar −8,8. */
+   *  Fehlt für 159 der 329 Zeilen, über die der Lauf ging, und zwar überwiegend NICHT aus
+   *  Datenmangel: Januar und Februar liegen über halb Russland dichter beieinander als 0,2 K.
+   *  Moskau ist der Fall, an dem man es sieht — Januar −8,7, Februar −8,8. */
   coldest?: number;
   /** Nassester Monat nach der Monatssumme. Schranke 35 km, Boden 1,0 mm: wie viel fällt und wann,
    *  wechselt über einem Kamm, die Temperaturfrage nicht. */

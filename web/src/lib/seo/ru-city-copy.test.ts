@@ -839,7 +839,7 @@ describe("die Monate", () => {
   });
 
   it("lässt in JEDER Ansicht mindestens eine Variante ohne Monatsslot", () => {
-    // DAS IST DIE TRAGENDE ZUSAGE DIESER ERWEITERUNG. 100 der 329 Orte haben kein einziges
+    // DAS IST DIE TRAGENDE ZUSAGE DIESER ERWEITERUNG. 447 der 676 Zeilen haben kein einziges
     // Monatsfeld; trüge JEDE der drei Varianten einer Ansicht einen Slot, verlören sie den
     // Absatz ganz.
     //
@@ -922,9 +922,9 @@ describe("die Monate", () => {
     expect(zahl("wettest"), "wettest muss weiter reichen als driest").toBeGreaterThan(zahl("driest"));
   });
 
-  it("nennt den EXTREMMONAT nie mit eigenen Worten, sondern nur aus dem Feld", () => {
+  it("nennt einen MONAT nur dort, wo er nichts über den Ort behauptet", () => {
     // Die Lehre [[vorlage-darf-die-ortsklasse-nicht-behaupten]], hier auf den Monat angewandt:
-    // ein Monatsname IN einer Vorlage gilt für alle 329 Orte. «оттепели в декабре и январе»
+    // ein Monatsname IN einer Vorlage gilt für alle 676 Orte. «оттепели в декабре и январе»
     // steht zu Recht in Moskaus `signature` — das ist ein ortseigenes Feld —, in einer Vorlage
     // wäre derselbe Satz eine Behauptung über Sotschi.
     //
@@ -941,26 +941,60 @@ describe("die Monate", () => {
     //              Halbkugel.
     //   pollen/0   «пик … обычно в конце апреля и начале мая, а травы подхватывают в июне» —
     //              DAS ist eine echte Ortsbehauptung: die Birke blüht in Sotschi früher und in
-    //              Workuta viel später. Ein Befund dieser Charge, der NICHT zu ihr gehört (die
-    //              Pollenansicht trägt kein Monatsfeld) und darum notiert statt geflickt wird.
+    //              Workuta viel später.
     //
-    // Verboten ist deshalb genau die Naht, die mit den Feldern konkurriert: ein Monatsname in
-    // der Nähe des Wortes «месяц». Das ist die Form, in der die Behauptung auftritt
-    // («самый тёплый месяц — июль»), und keine der vier richtigen Zeilen hat sie.
+    // UND DIE ERSTE SCHÄRFUNG WAR DIE FALSCHE, was derselbe Befund zwei Tage später zeigte. Sie
+    // verbot „einen Monatsnamen in der Nähe des Wortes «месяц»" — die Form, in der die Behauptung
+    // bei den Klimafeldern auftritt («самый тёплый месяц — июль»). Die Pollenzeile hat das Wort
+    // «месяц» aber gar nicht, und genau sie war der echte Befund: der Wächter war grün, die
+    // Behauptung stand weiter da, und sie galt inzwischen für 676 statt 329 Orte. Ein Fenstermaß
+    // trennt hier nichts, weil der Unterschied nicht im Text steht, sondern in der SACHE — die
+    // Sonnenhöchststände (uv/0) sind Himmelsgeometrie und über ganz Russland dieselben, der
+    // Birkenpeak wandert über 26 Breitengrade um zwei Monate. Zwischen beidem kann kein Muster
+    // entscheiden ([[das-mass-ist-die-naht-nicht-der-text]] gilt für die Naht, nicht für die
+    // Physik dahinter).
+    //
+    // DESHALB IST DAS MASS JETZT EINE LISTE und kein Muster: JEDER Monatsname in JEDER Vorlage
+    // ist verboten, und erlaubt sind namentlich genau die Stellen, an denen nachgelesen und
+    // begründet ist, dass der Monat nichts über den Ort behauptet. Eine neue Vorlage mit einem
+    // Monat darin ist damit rot, bis jemand sie hier einträgt und den Grund dazuschreibt — das
+    // ist der Unterschied zu einer Schwelle, die man stillschweigend hochsetzt
+    // ([[schwelle-aus-dem-zufall-statt-aus-der-hand]]). Die MonatsFELDER sieht diese Prüfung
+    // nicht: sie liest die Vorlage ROH, und dort steht «{hotN}» und kein Monatsname.
+    const ERLAUBT: Record<string, readonly string[]> = {
+      // Sonnenhöchststand um die Sonnenwende — Himmelsgeometrie, kein Ortsmerkmal.
+      "uv/0": ["июня", "июля"],
+      // Zwei Monate als BEISPIEL für die Mechanik der Bewertung, keine Aussage über den Ort.
+      "besttime/1": ["июль", "сентябрь"],
+      // Dasselbe: ein Beispielpaar für „wie die Niederschläge verteilt sind" zählt.
+      "farming/1": ["июнь", "август"],
+      // Die Wärmeträgheit des Wassers im Herbst — nördliche Halbkugel, nicht dieser Ort.
+      "river/0": ["сентябре"],
+    };
     const MONATE = RU_MONATSFORMEN.flatMap((m) => [m.n, m.p, m.g]);
-    const MONAT_RE = new RegExp(`(^|[^\\p{L}])(${MONATE.join("|")})($|[^\\p{L}])`, "u");
+    const MONAT_RE = new RegExp(`(^|[^\\p{L}])(${MONATE.join("|")})($|[^\\p{L}])`, "giu");
     const befunde: string[] = [];
+    const benutzt = new Set<string>();
     for (const view of RU_CITY_VIEWS) {
       for (let i = 0; i < 3; i++) {
-        const v = RU_CITY_VORLAGEN[view][i].toLowerCase();
-        // „месяц" in allen Beugungen, aber NICHT „среднемесячный" — das ist ein anderes Wort.
-        for (const m of v.matchAll(/месяц[а-я]*/gu)) {
-          const fenster = v.slice(Math.max(0, m.index! - 60), m.index! + m[0].length + 60);
-          if (MONAT_RE.test(fenster)) befunde.push(`${view}/${i}: «${fenster.trim()}»`);
+        const schluessel = `${view}/${i}`;
+        const erlaubt = ERLAUBT[schluessel] ?? [];
+        for (const m of RU_CITY_VORLAGEN[view][i].matchAll(MONAT_RE)) {
+          const monat = m[2].toLowerCase();
+          if (erlaubt.includes(monat)) benutzt.add(`${schluessel}|${monat}`);
+          else befunde.push(`${schluessel}: «${monat}»`);
         }
       }
     }
-    expect(befunde, `Extremmonat fest in der Vorlage: ${befunde.join(" · ")}`).toHaveLength(0);
+    expect(befunde, `Monat fest in der Vorlage: ${befunde.join(" · ")}`).toHaveLength(0);
+    // Und keine Ausnahme ohne Fall: wird eine der vier Zeilen umgeschrieben, soll die Liste
+    // schrumpfen und nicht als Vorrat liegen bleiben, aus dem eine spätere Vorlage still
+    // schöpft. Dieselbe Richtung wie die Abdeckungsprüfung oben — ein Wächter, der nur nach
+    // unten prüft, merkt nicht, wenn seine eigene Grundlage weggezogen wird.
+    const verwaist = Object.entries(ERLAUBT).flatMap(([k, ms]) =>
+      ms.filter((m) => !benutzt.has(`${k}|${m}`)).map((m) => `${k}|${m}`),
+    );
+    expect(verwaist, `Ausnahme ohne Fall in der Vorlage: ${verwaist.join(" · ")}`).toHaveLength(0);
   });
 });
 
