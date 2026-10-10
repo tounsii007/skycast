@@ -55,6 +55,8 @@ import {
   PL_CITY_SZABLONY,
   PL_CITY_VIEWS,
   PL_VIEW_TITLES,
+  WODY_MORSKIE,
+  WODY_STOJACE,
   plCityCopy,
   plCityFaq,
   plCityH1,
@@ -184,10 +186,41 @@ describe("pl-city-facts: die Faktentabelle", () => {
     // MIT Praeposition, und zwar einer von genau drei. Ohne diesen Test waere „Radomiu” ein
     // gueltiger Eintrag, und die Vorlage schriebe „Pogoda Radomiu” — ein Fehler, den man beim
     // Lesen des Feldnamens nicht sieht.
-    for (const { key, f } of ZEILEN) {
-      expect(f.wLoc, key).toMatch(/^(w|we|na) [A-ZŻŹĆŃÓŁĘĄŚ]/);
-      expect(f.wLoc, key).not.toMatch(/\bmieście\b/);
+    //
+    // ── ZWEI NAMENSFORMEN, DEREN EIGENER NAME KLEIN ANFÄNGT (zweite Charge) ────────────────
+    //
+    // Die Grossschreibung direkt hinter der Praeposition war bis zur zweiten Charge richtig,
+    // weil jede Zeile einen Ortsnamen trug. Die Sitemap fuehrt aber auch sieben Adressen
+    // „gmina <Name>” und zwei Breslauer Siedlungen, deren AMTLICHER Name mit einem Gattungs-
+    // wort beginnt — „Rejon placu Grunwaldzkiego”, „Rejon placu Świętego Macieja”. Auf
+    // Polnisch gibt es dort genau eine richtige Form:
+    //
+    //     w gminie Police          — und NICHT „w Policach”, denn Police haben eine eigene
+    //                                Adresse und eine eigene Fiche; beide Seiten wuerden
+    //                                sonst dieselbe H1 tragen
+    //     w rejonie placu Grunwaldzkiego
+    //
+    // „w Gminie Police” waere falsch geschrieben (gmina ist hier kein Namensteil), also kann
+    // die Grossschreibung nicht die Regel bleiben. Die Ausnahme steht darum als LISTE und
+    // nicht als aufgeweichtes Muster: aufgezaehlt ist, welche Zeilen sie haben DÜRFEN, und
+    // geprueft wird, dass jede von ihnen sie auch wirklich hat.
+    const GATTUNGSWORT_IM_NAMEN: ReadonlyMap<string, RegExp> = new Map(
+      ZEILEN.filter((z) => z.f.rodzaj === "gmina")
+        .map((z) => [z.slug, /^w gminie [A-ZŻŹĆŃÓŁĘĄŚ]/] as const)
+        .concat([
+          ["rejon-placu-grunwaldzkiego", /^w rejonie placu [A-ZŻŹĆŃÓŁĘĄŚ]/],
+          ["rejon-placu-swietego-macieja", /^w rejonie placu [A-ZŻŹĆŃÓŁĘĄŚ]/],
+        ]),
+    );
+    for (const z of ZEILEN) {
+      const ausnahme = GATTUNGSWORT_IM_NAMEN.get(z.slug);
+      expect(z.f.wLoc, z.key).toMatch(ausnahme ?? /^(w|we|na) [A-ZŻŹĆŃÓŁĘĄŚ]/);
+      expect(z.f.wLoc, z.key).not.toMatch(/\bmieście\b/);
     }
+    // Und die Liste zeigt wirklich auf Zeilen, die es gibt — sonst waere sie eine stille
+    // Erlaubnis fuer nichts.
+    expect([...GATTUNGSWORT_IM_NAMEN.keys()].filter((s) => !PL_MIASTA[`pl/${s}`])).toEqual([]);
+    expect(ZEILEN.filter((z) => z.f.rodzaj === "gmina").length, "Gemeinden in der Tabelle").toBe(7);
   });
 
   it("schreibt den Lokativ nie gleich dem Nominativ", () => {
@@ -205,7 +238,11 @@ describe("pl-city-facts: die Faktentabelle", () => {
 
   it("gibt jeder Zeile einen Genitiv, der nicht der Nominativ ist", () => {
     for (const z of ZEILEN) {
-      expect(z.f.gen, z.key).toMatch(/^[A-ZŻŹĆŃÓŁĘĄŚ]/);
+      // Dieselbe Ausnahme wie beim Lokativ und aus demselben Grund: „prognoza dla gminy
+      // Police” und „dla rejonu placu Grunwaldzkiego” sind die richtigen Formen, und das
+      // Gattungswort steht in ihnen klein.
+      const gattungswort = z.f.rodzaj === "gmina" || z.slug.startsWith("rejon-placu-");
+      expect(z.f.gen, z.key).toMatch(gattungswort ? /^(gminy|rejonu) [A-ZŻŹĆŃÓŁĘĄŚa-zżźćńółęąś]/ : /^[A-ZŻŹĆŃÓŁĘĄŚ]/);
       expect(z.f.gen, z.key).not.toMatch(/^(w|we|na) /);
       expect(z.f.gen, `${z.key}: Genitiv sieht undekliniert aus`).not.toBe(nameOf(z));
     }
@@ -377,14 +414,23 @@ describe("pl-city-facts: die Abdeckung", () => {
     expect(PL_SITEMAP_PL_ALT.length).toBe(85);
   });
 
-  it("haelt fest, wie viel von der ganzen Sitemap noch fehlt", () => {
-    // Keine Ratsche, ein PROTOKOLL: die zweite Charge schliesst den Rest, und solange sie
-    // nicht da ist, soll die Zahl sichtbar sein statt vergessen. Scheitert dieser Test, weil
-    // die Zahl GESUNKEN ist, dann ist das die gute Richtung und die Erwartung wird angepasst.
+  it("deckt jetzt die GANZE Sitemap ab, nicht nur die Menge mit hreflang-Verweis", () => {
+    // HIER STAND `toBe(164)` UND DAS WAR DAS PROTOKOLL DER ERSTEN CHARGE: so viele der 249
+    // polnischen Sitemap-Adressen hatten noch keine Fiche. Die zweite Charge (10.10.2026)
+    // schliesst sie, und damit wird aus dem Protokoll eine ZUSAGE — ab jetzt ist jede neue
+    // Sitemap-Adresse ein roter Test, und das ist der Sinn: die Momentaufnahme in
+    // pl-sitemap-slugs kann nur in eine Richtung altern (Orte, die NACH dem 09.10.2026
+    // dazukommen), und genau die soll dieser Test sehen.
+    //
+    // Die 85 mit hreflang-Verweis bleiben als eigener Test daneben stehen, weil sie eine
+    // andere Frage beantworten: nicht „hat jede Seite Text”, sondern „erfaehrt Google von
+    // ihr aus der Sitemap”. Das zweite ist eine Sache der BRAMA und liegt ausserhalb dieses
+    // Auftrags, also wird es gemessen und nicht stillschweigend vermischt.
     const haben = new Set(ZEILEN.map((z) => z.slug));
     const offen = PL_SITEMAP_SLUGS.filter((s) => !haben.has(s));
     expect(PL_SITEMAP_SLUGS.length).toBe(249);
-    expect(offen.length, `offen: ${offen.slice(0, 12).join(" ")} …`).toBe(164);
+    expect(offen, `ohne Fiche: ${offen.slice(0, 12).join(" ")}`).toEqual([]);
+    expect(ZEILEN.length, "Zeilen der Tabelle").toBe(249);
   });
 });
 
@@ -429,6 +475,42 @@ describe("pl-city-copy: die Vorlagen", () => {
     for (const { view, pool, t } of VORLAGEN) {
       const rest = t.slice(t.indexOf("{mechanika}") + "{mechanika}".length);
       expect(rest.startsWith("."), `${view}/${pool}: hinter {mechanika} steht „${rest.slice(0, 24)}”`).toBe(true);
+    }
+  });
+
+  it("stellt vor keine Gleuf ein Wort, das einen anderen Fall regiert", () => {
+    // ── DIE NAHT IST DAS MASS, NICHT DER SATZ (10.10.2026) ────────────────────────────────
+    //
+    // Zwei Vorlagen der ersten Charge regierten den falschen Fall, und beide Fehler fand erst
+    // das LESEN des gerenderten Absatzes — getestet war alles, nur nicht die eine Stelle, an
+    // der die Vorlage und die Fiche aneinanderstossen:
+    //
+    //     „przechodzi nad {gen}”   → „przechodzi nad Radomia”     („nad” will den Instrumental)
+    //     „przyjechać {wLoc}”      → „przyjechać w Kuźnicy”       (Bewegungsverb will „do” + Gen.)
+    //
+    // Beide standen seit v1.40.65 auf der Produktion. Dieser Test prueft daher genau das Wort
+    // UNMITTELBAR VOR jeder Gleuf, so wie es die deutsche Kampagne gelernt hat: ein falsches
+    // Mass (der ganze Satz) lieferte dort 190 Treffer bei 188 Fehlalarmen, das richtige Mass
+    // (die Naht) nur die echten.
+    //
+    // `{wLoc}` TRÄGT SCHON SEINE PRÄPOSITION, also darf vor ihr keine zweite stehen, und auch
+    // kein Verb, das eine andere Form verlangt. `{gen}` ist der Genitiv, also darf vor ihm
+    // keine Praeposition stehen, die einen anderen Fall regiert — „do”, „dla”, „z”, „od” sind
+    // erlaubt und richtig.
+    const VOR_WLOC_VERBOTEN = new Set([
+      "w", "we", "na", "do", "dla", "nad", "pod", "przy", "od", "z", "ze", "przez", "o",
+      // Czasowniki ruchu, i lista jest dłuższa, niż się wydawało: „jechać {wLoc}” stało w
+      // szablonie `besttime` obok „przyjechać {wLoc}” i pierwsza wersja tego testu go nie
+      // widziała, bo brakowało formy bez przedrostka.
+      "jechać", "przyjechać", "pojechać", "dojechać", "wyjechać", "wrócić", "trafić", "dotrzeć", "wybrać",
+    ]);
+    const VOR_GEN_VERBOTEN = new Set(["w", "we", "na", "nad", "pod", "przy", "przez", "za", "ku"]);
+    for (const { view, pool, t } of VORLAGEN) {
+      for (const m of t.matchAll(/(\S+)\s\{(wLoc|gen)\}/g)) {
+        const wort = m[1].toLowerCase().replace(/[^a-zżźćńółęąś]/g, "");
+        const verboten = m[2] === "wLoc" ? VOR_WLOC_VERBOTEN : VOR_GEN_VERBOTEN;
+        expect(verboten.has(wort), `${view}/${pool}: „${wort} {${m[2]}}” regiert den falschen Fall`).toBe(false);
+      }
     }
   });
 
@@ -531,13 +613,35 @@ describe("pl-city-copy: die Vorlagen", () => {
     expect(gerendert, "gerenderte Absaetze").toBeGreaterThan(2000);
   });
 
-  it("schreibt den Meeres-Absatz nur an der Ostsee", () => {
+  it("schreibt den Meeres-Absatz nur dort, wo die Fiche Meer, Bucht oder Haff traegt", () => {
     // Ein Satz ueber Wellen unter einem Ort auf der Łódź-Hochflaeche waere Unsinn, und die
     // Vorlage sieht den Unterschied nicht — die Fiche sieht ihn.
+    //
+    // DIE ZONE WAR DAFÜR DAS FALSCHE SIEB, und das ist der dritte Befund aus dem Lesedurchgang
+    // der zweiten Charge. `baltyk` heisst in dieser Tabelle „Kuestenstreifen und unmittelbares
+    // Hinterland”, also auch Szczecin, Stargard (35 km), Elbląg, Słupsk, Koszalin und ab der
+    // zweiten Charge die Gemeinden an der unteren Oder. Gerendert hiess das:
+    //
+    //     „Temperatura morza w gminie Gryfino idzie za powietrzem…”
+    //
+    // Jetzt entscheidet das Wasser in der Fiche. Sieben Zeilen behalten den Absatz, und jede
+    // liegt wirklich an einem Wasser, auf dem Wind Welle macht.
+    const mitMeer = ZEILEN.filter((z) => {
+      const out = plSzablon("surf", nameOf(z), z.f, `${z.slug}|surf`);
+      return out !== null;
+    });
+    expect(mitMeer.map((z) => z.slug).sort()).toEqual([
+      "gdansk", "gdynia", "gmina-police", "kolobrzeg", "przymorze-wielkie", "sopot", "swinoujscie",
+    ]);
     for (const { key, slug, f } of ZEILEN) {
       const out = plSzablon("surf", nameOf({ slug, f }), f, `${slug}|surf`);
-      if (f.strefa === "baltyk") expect(out, key).toBeTruthy();
-      else expect(out, key).toBeNull();
+      if (f.woda && WODY_MORSKIE.has(f.woda)) {
+        expect(out, key).toBeTruthy();
+        // Und wer ihn behaelt, liegt auch in der Kuestenzone — beides muss stimmen.
+        expect(f.strefa, key).toBe("baltyk");
+      } else {
+        expect(out, key).toBeNull();
+      }
     }
   });
 
@@ -596,11 +700,32 @@ describe("pl-city-copy: die Woiwodschaft im Lokativ", () => {
 });
 
 describe("pl-city-copy: der Titel", () => {
-  it("liefert jedem der 85 Orte das gemessene Prognosefenster", () => {
+  it("liefert allen 249 Orten das gemessene Prognosefenster, bis auf zwei lange Namen", () => {
     // DIE BEFUNDZAHL DIESER KAMPAGNE. Die gemeinsame Vorlage lautete „{c}: pogoda – dziś,
     // godzinowa i 16-dniowa prognoza” und lieferte „16-dniowa” an NULL von 85 Orten aus, weil
     // es hinter der Kappe stand. Hier steht „jutro” VOR dem Trennzeichen, wo clampTitle nicht
     // hinkommt, und „16 dni” direkt dahinter.
+    //
+    // ── ZWEI AUSNAHMEN, UND SIE SIND DIE MESSUNG, NICHT EIN VERSEHEN (zweite Charge) ───────
+    //
+    // Mit 249 Zeilen ist „16 dni” bei 247 von ihnen im Titel. Die zwei, die es verlieren,
+    // verlieren es, weil ihr NAME allein den Platz frisst — beides Breslauer Siedlungen mit
+    // amtlich sehr langen Namen, gemessen mit dem echten clampTitle:
+    //
+    //   Pilczyce-Kozanów-Popowice Północne (34 Einheiten) → „Pogoda … jutro”            47
+    //   Rejon placu Świętego Macieja       (28 Einheiten) → „Pogoda … jutro”            41
+    //
+    // Der zweite verfehlt es um EINE Einheit: „… jutro – 16 dni” waere 50 bei einem Budget
+    // von 49. Die naheliegende Rettung — das Trennzeichen von „ – ” auf „, ” wechseln, was
+    // zwei Einheiten spart — ist abgelehnt, und zwar nicht aus Geschmack: sie aendert den
+    // Titel ALLER 249 Orte, um einen einzigen zu retten, und „Pogoda Radom jutro, 16 dni,
+    // godzinowa” liest sich als Aufzaehlung ohne Kopf.
+    //
+    // Was dabei bleibt, ist die RANGFOLGE der Messung, und sie ist genau richtig herum:
+    // `jutro` steht in 178 von 249 Autocomplete-Listen auf Medianrang 3, `16 dni` in 64 von
+    // 249. Verliert ein Titel etwas, dann das kleinere Wort. `jutro` und der Ortsname
+    // ueberleben bei ALLEN 249.
+    const OHNE_16 = new Set(["pilczyce-kozanow-popowice-polnocne", "rejon-placu-swietego-macieja"]);
     let mitJutro = 0, mit16 = 0, mitGodzinowa = 0;
     for (const z of ZEILEN) {
       const name = nameOf(z);
@@ -613,12 +738,13 @@ describe("pl-city-copy: der Titel", () => {
       expect(t.startsWith("Pogoda "), z.key).toBe(true);
       if (t.includes("jutro")) mitJutro++;
       if (t.includes("16 dni")) mit16++;
+      else expect(OHNE_16, `${z.key} verliert „16 dni”, steht aber nicht in der Liste`).toContain(z.slug);
       if (t.includes("godzinowa")) mitGodzinowa++;
     }
     expect(mitJutro, "jutro").toBe(ZEILEN.length);
-    expect(mit16, "16 dni").toBe(ZEILEN.length);
-    // 93 % gemessen; der Rest verliert nur den Schwanz, nie den Kopf.
-    expect(mitGodzinowa / ZEILEN.length, "godzinowa").toBeGreaterThan(0.9);
+    expect(mit16, "16 dni").toBe(ZEILEN.length - OHNE_16.size);
+    // 93 % gemessen bei 85 Orten, 80 % bei 249 — die zweite Charge brachte lange Namen.
+    expect(mitGodzinowa / ZEILEN.length, "godzinowa").toBeGreaterThan(0.75);
   });
 
   it("sagt nie „14 dni”, denn das ist die niederlaendische Zahl", () => {
@@ -646,11 +772,44 @@ describe("pl-city-copy: der Titel", () => {
       flood: "Stan wody",
       farming: "Temperatura gleby",
     };
+    // ── DREI NAMEN, DIE LÄNGER SIND ALS DAS BUDGET ES ZULÄSST (zweite Charge, gemessen) ────
+    //
+    // Sechs von 1.992 Ansichtstiteln (acht Ansichten x 249 Orte) kommen ueber das Budget, und
+    // es sind nur drei Orte — alle drei Breslauer Siedlungen mit amtlich sehr langen Namen:
+    //
+    //   heat/pilczyce-kozanow-popowice-polnocne     „Temperatura odczuwalna …”          57
+    //   climate, farming, air derselbe Ort                                           52/52/51
+    //   heat/rejon-placu-swietego-macieja                                                51
+    //   heat/osiedle-powstancow-slaskich                                                 50
+    //
+    // DAS IST KEINE KAPPE, DIE VERSAGT, sondern eine, die das Richtige waehlt. Diese Vorlagen
+    // sind „<Leitwort> {city} – <Schwanz>”; der Schwanz faellt schon weg, und was bleibt, ist
+    // Leitwort PLUS Name ohne Trennzeichen dazwischen. `keep` ist der Name, also laesst
+    // clampTitle lieber zwei bis acht Einheiten ueberstehen, als das Einzige zu schneiden, was
+    // diese Seite von der nächsten unterscheidet. Der Leser verliert dadurch in der SERP-Zeile
+    // das Ende des Namens; wuerde man dagegen das Leitwort opfern, verlöre die Seite ihr
+    // gemessenes Suchwort, und wuerde man den Namen opfern, trügen vier Seiten denselben
+    // Titel. Von drei schlechten Möglichkeiten ist das die am wenigsten schlechte, und sie
+    // steht hier aufgeschrieben statt stillschweigend gruen.
+    //
+    // Die Liste ist auf ORTE geschlossen, nicht auf Ansichten: kommt eine Ansicht mit noch
+    // laengerem Leitwort hinzu, faellt der Test, und das ist gewollt.
+    const NAME_SPRENGT_DAS_BUDGET = new Set([
+      "pilczyce-kozanow-popowice-polnocne",
+      "rejon-placu-swietego-macieja",
+      "osiedle-powstancow-slaskich",
+    ]);
+    let ueber = 0;
     for (const view of Object.keys(PL_VIEW_TITLES) as Array<keyof typeof PL_VIEW_TITLES>) {
       for (const z of ZEILEN) {
         const name = nameOf(z);
         const t = plViewTitle(view, name, "pl", ort(z.slug, name))!;
-        expect(titleWidth(t), `${view}/${z.key}: „${t}”`).toBeLessThanOrEqual(TITLE_BODY_BUDGET);
+        if (titleWidth(t) > TITLE_BODY_BUDGET) {
+          expect(NAME_SPRENGT_DAS_BUDGET, `${view}/${z.key} ist zu breit: „${t}”`).toContain(z.slug);
+          // Und nicht beliebig weit darueber: gemessen ist 57 der schlechteste Fall.
+          expect(titleWidth(t), `${view}/${z.key}: „${t}”`).toBeLessThanOrEqual(57);
+          ueber++;
+        }
         expect(t, `${view}/${z.key}`).toContain(name);
         expect(t, `${view}/${z.key}: Leitwort verloren`).toContain(LEITWORT[view]);
         // Kein haengendes „i” am Ende, und das ist ein gemessener Befund von clampTitle:
@@ -659,6 +818,9 @@ describe("pl-city-copy: der Titel", () => {
         expect(t, `${view}/${z.key}`).not.toMatch(/[,–]$/);
       }
     }
+    // Die Zahl selbst wird festgehalten, damit ein VIERTER zu langer Name auffaellt, auch
+    // wenn er zufaellig in der Liste oben stehen wuerde.
+    expect(ueber, "Ansichtstitel ueber dem Budget").toBe(6);
   });
 
   it("nennt in keinem Ansichtstitel ein Wort, das die Messung verworfen hat", () => {
@@ -753,6 +915,99 @@ describe("pl-city-copy: Profil, FAQ und der vertikale Vorsatz", () => {
     // Gdańsk DOCH: die Bucht.
     expect(plCityFaq("pl", ort("gdansk", "Gdańsk")).length, "Gdańsk").toBe(2);
     expect(mitFrage.length, "Orte mit Wassertemperaturfrage").toBeGreaterThan(10);
+  });
+
+  it("schreibt kein Wort ueber Einzugsgebiet oder Pegel unter stehendem Wasser", () => {
+    // BEIDE BEFUNDE DIESER CHARGE KAMEN AUS DEM LESEN DES ERGEBNISSES, nicht aus einem Test,
+    // und beide haben dieselbe Ursache: die `woda`-Vorlagen waren fuer FLÜSSE geschrieben,
+    // weil die erste Charge in diesem Feld fast nur Fluesse hatte. Mit Meer, Haff und
+    // dreizehn Seen rendern drei von ihnen Unsinn — „Bałtyk reaguje … na opad z opóźnieniem,
+    // które zależy od … spadku zlewni powyżej”, „Stan wody jeziora Jeziorak … mówi o tym, co
+    // padało w zlewni”, „… wyższe szczyty na wodowskazie”.
+    //
+    // Der Test prueft das ERGEBNIS, und er prueft genau die SUBJEKTSTELLE. Zwei naheliegende
+    // Fassungen taugen nicht, und beide sind hier schon durchgefallen:
+    //
+    //   auf „zlewnia” pruefen — die GRUNDvorlage sagt „ile spadło w górze zlewni” ueber den
+    //       ORT, und das ist auch in Rybnik am Kuehlbecken wahr
+    //   auf den Namen irgendwo im Text pruefen — er steht bei gmina Police in der POSITION
+    //       („między Puszczą Wkrzańską i brzegiem Zalewu Szczecińskiego”), was richtig ist
+    //
+    // Falsch war allein, das stehende Wasser zum Subjekt der Einzugsgebiets- und Pegelaussage
+    // zu machen, und alle drei betroffenen Vorlagen beginnen genau damit: „{woda} reaguje …”,
+    // „Stan wody {wodaGen} …”, „{woda} jest {wLoc} najbardziej widocznym kanałem ryzyka …”.
+    for (const { key, slug, f } of ZEILEN) {
+      if (!f.woda || !WODY_STOJACE.has(f.woda)) continue;
+      for (const view of ["flood", "climaterisk"] as const) {
+        const out = plSzablon(view, nameOf({ slug, f }), f, `${slug}|${view}`)!;
+        expect(out, `${key}/${view}`).toBeTruthy();
+        expect(out.startsWith(f.woda), `${key}/${view}: „${out.slice(0, 60)}”`).toBe(false);
+        expect(out.startsWith(`Stan wody ${f.wodaGen}`), `${key}/${view}: „${out.slice(0, 60)}”`).toBe(false);
+      }
+    }
+    // Und die Liste deckt wirklich jedes stehende Wasser der Tabelle: jede Zeile, deren Wasser
+    // mit „jezioro”, „Zalew”, „Zatoka” oder „Zbiornik” beginnt, MUSS drinstehen. Das ist die
+    // Gegenprobe zur Handarbeit — vergessen wird ein Eintrag, nicht eine Regel.
+    for (const { key, f } of ZEILEN) {
+      if (f.woda && /^(jezioro |Zalew|Zatoka|Zbiornik)/.test(f.woda)) {
+        expect(WODY_STOJACE.has(f.woda), `${key}: „${f.woda}” fehlt in WODY_STOJACE`).toBe(true);
+      }
+    }
+    expect([...WODY_STOJACE].filter((w) => !ZEILEN.some((z) => z.f.woda === w)), "toter Eintrag").toEqual([]);
+  });
+
+  it("sagt „duża woda” nur ueber Wasser, das wirklich Waermespeicher ist", () => {
+    // Die Schwester des Tests darueber, und sie trifft die ERSTE Charge haerter als die
+    // zweite: „Na przebieg roku w Radomiu wpływa Mleczna: duża woda opóźnia…” stand seit
+    // v1.40.65 ueber einem Bach von wenigen Metern Breite, und bei Września widersprach sich
+    // derselbe Absatz sogar selbst („latem niemal zanika” zwei Saetze weiter).
+    //
+    // Geprueft wird die BEHAUPTUNG, nicht der Name — denselben Irrweg hat der Test oben schon
+    // genommen: „w dolinie Kłodnicy” steht in der POSITION von Gliwice und ist dort richtig.
+    // Falsch ist allein der Satz ueber die Waermetraegheit, und alle drei Vorlagen, die ihn
+    // tragen, sagen entweder „duża woda” oder „woda nagrzewa się wolniej”.
+    const BEZWLADNOSC = ["duża woda", "woda nagrzewa się wolniej"];
+    let kleineCieki = 0;
+    for (const { key, slug, f } of ZEILEN) {
+      if (!f.woda) continue;
+      const hatTraegheit = plCityFaq("pl", ort(slug, nameOf({ slug, f }))).length > 1;
+      if (hatTraegheit) continue;
+      kleineCieki++;
+      for (const view of ["weather", "climate"] as const) {
+        const out = plSzablon(view, nameOf({ slug, f }), f, `${slug}|${view}`)!;
+        for (const satz of BEZWLADNOSC) {
+          expect(out, `${key}/${view}: „${satz}” ueber ${f.woda}`).not.toContain(satz);
+        }
+      }
+    }
+    // Und die Behauptung kommt dort, wo sie stimmt, wirklich noch vor — sonst waere die
+    // Regel nicht eine Einschraenkung, sondern eine Abschaffung.
+    const mitBezwladnoscia = ZEILEN.filter((z) => {
+      if (!z.f.woda) return false;
+      return (["weather", "climate"] as const).some((view) =>
+        BEZWLADNOSC.some((s) => plSzablon(view, nameOf(z), z.f, `${z.slug}|${view}`)!.includes(s)),
+      );
+    });
+    expect(mitBezwladnoscia.length, "Orte, die den Satz noch tragen").toBeGreaterThan(10);
+    // Die Menge ist gross genug, dass dieser Test wirklich etwas abdeckt: ueber die Haelfte
+    // der Wasserzeilen sind kleine Cieki.
+    expect(kleineCieki, "Zeilen mit kleinem Ciek").toBeGreaterThan(50);
+  });
+
+  it("uzgadnia die Wassertemperatur-Antwort mit dem Geschlecht jedes Wassers", () => {
+    // Drei Geschlechter in einem Feld: „Bałtyk” maskulin, „Wisła” feminin, „jezioro Niegocin”
+    // neutral. Die Antwort stand mit einem femininen Adjektiv und war damit bei Meer, Haff
+    // und jedem See grammatisch falsch — gefunden durch LESEN. Die Loesung macht „woda” zum
+    // Subjekt, und dieser Test haelt fest, dass niemand den Namen wieder davorsetzt.
+    const mitWasser = ZEILEN.filter((z) => plCityFaq("pl", ort(z.slug, nameOf(z))).length > 1);
+    expect(mitWasser.length, "Orte mit Wassertemperaturfrage").toBeGreaterThan(20);
+    for (const z of mitWasser) {
+      const a = plCityFaq("pl", ort(z.slug, nameOf(z)))[1].a;
+      expect(a, z.key).toContain(`woda ${z.f.wodaGen} ${z.f.wLoc}`);
+      // Der Nominativ des Wassers darf in dieser Antwort gar nicht mehr vorkommen — er ist
+      // genau die Form, die ein Adjektiv regieren wuerde.
+      expect(a, `${z.key}: Nominativ „${z.f.woda}” regiert wieder`).not.toContain(` ${z.f.woda} `);
+    }
   });
 
   it("dekliniert die H1 jedes Orts und behaelt den Namensvetter-Zusatz", () => {
