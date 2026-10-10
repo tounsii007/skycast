@@ -48,7 +48,7 @@
              0.8.14 carries the ASM that parses the JDK 25 RUNTIME classes (v69) the agent reads
              at load time; the emitted app bytecode stays v67 (release 23) which it instruments
              cleanly. An older ASM (0.8.13) would blow up reading the JDK 25 runtime. -->
-        <jacoco.version>0.8.14</jacoco.version>
+        <jacoco.version>0.8.15</jacoco.version>
     </properties>
 
     <dependencies>
