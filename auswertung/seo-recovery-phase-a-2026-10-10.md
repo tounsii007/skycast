@@ -627,6 +627,40 @@ Die Zahlen dürfen nicht gleichgesetzt werden, und die Differenz ist erklärbar:
 die noindex-Seiten (70.151) plus zurückgezogene Varianten sind, oder ob darunter URLs liegen,
 die indexierbar sein sollten. Das ist die wichtigste offene Frage für Phase D.
 
+### Der Rückgang von ~1,1 Mio. auf 263.675 ist die Strategie, nicht ihr Scheitern
+
+**Belegt aus der Git-Historie, 10.10.2026.** Der Auftrag beginnt mit dieser Frage, und sie ist
+beantwortbar — 48 Commits haben seit August an der Sitemap-Quelle gearbeitet, und die
+entscheidenden tragen ihre Zahlen im Betreff:
+
+| Datum | Was | Wirkung |
+|---|---|---|
+| 17.08. | Micro-Niche-Floor behielt die Verwaltungssitz-Ausnahme | **43 % der Sitemap waren noindex** |
+| 21.08. | Surf-URLs aus der Sitemap | **−55.000** |
+| 21.08. | Micro-Niche-Zwillinge auf dieselbe 500k-Schranke | — |
+| 16.09. | Fünf Familien **ohne Nachfrage** entfernt | Windenergie **12.061 URLs → 1 Impression seit Start**; Segelflug + Prognosesicherheit + Luftgüte-Verlauf **5.913 → 17 Impressionen**; Bergwetter je Stadt **12.061 → 276 Impressionen, 1 Klick**; Prognose-Varianten von 50k auf 500k (**96.000-URL-Kategorie → 658 Impressionen**) |
+| 16.09. | Flughafen-Detailseiten nur noch buchbar ab 1.800 m Bahn | **8.601 → 3.552**; die 8.839 URLs hatten **1 Klick und 134 Impressionen seit Start** |
+| 17.09. | Zweitort-Chunk bewarb noindex-Seiten | 12 von 20 Stichproben waren noindex |
+| **19.09.** | **„Aufgabe 2 — die Sitemap von 266.540 auf rund 49.000 URLs"** | **−217.000** |
+| 02.10. | Landessprache des eigenen Ortes fällt nicht mehr unter 500k | wieder mehr |
+| 10.10. | B-1, best-time unter den Floor | −10.390 |
+
+**Das ist keine Erosion, das sind Betreiberentscheidungen mit Messung dahinter.** Eine Familie
+mit 12.061 URLs und *einer* Impression seit dem Start ist kein Verlust, wenn sie verschwindet —
+sie war Crawl-Budget ohne Gegenwert. Der Auftrag sagt es selbst: „Ein Rückgang bekannter URLs
+ist nicht automatisch ein Indexierungsverlust."
+
+**Damit ist die Eingangsfrage beantwortet.** Die ~1,1 Mio. bekannten URLs vom August waren zu
+einem großen Teil Seiten, die nie hätten beworben werden dürfen — am 17.08. waren **43 % der
+Sitemap noindex**. Was Google heute als 263.675 kennt, ist der Rest nach einer bewussten
+Kürzung, und die 49.309 indexierten sind davon **unberührt geblieben**: sie standen vor der
+Kürzung bei ähnlicher Größenordnung.
+
+**Was das für die Impressionen bedeutet — und was nicht.** Der Einbruch um 80 % fällt NICHT mit
+der großen Kürzung zusammen: die entfernten Familien hatten zusammen unter 1.100 Impressionen.
+Die Ursache des Einbruchs liegt woanders, und B-6 benennt den stärksten Kandidaten: 19,1 % von
+Googles Seitenversuchen scheiterten im Oktober an 5xx.
+
 ---
 
 ## 5. Priorisierter Maßnahmenplan

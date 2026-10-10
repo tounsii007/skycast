@@ -45,6 +45,10 @@ const ONLY = args.category ?? null;
 // alle Kategorien mit 40 Zielen je Kategorie produziert so Befunde, die nur die eigene Bremse
 // sind. `--concurrency=3` fuer Abnahmelaeufe, die Vorgabe 6 bleibt fuer schnelle Stichproben.
 const CONCURRENCY = Number(args.concurrency ?? 6);
+// `spread` (Vorgabe) oder `tail` — Begruendung an `sample()`. Fuer eine ABNAHME ist `tail` die
+// richtige Wahl: die Listen sind nach Einwohnerzahl sortiert, und der Kopf ist per Konstruktion
+// indexierbar.
+const SAMPLE_MODE = args.sample === "tail" ? "tail" : "spread";
 const TIMEOUT_MS = 30_000;
 
 async function get(url) {
@@ -114,8 +118,36 @@ function verdictOf(url, res) {
 }
 
 /** Evenly spaced sample — the head of a chunk is the most-populous cities every time. */
-function sample(list, n) {
+/**
+ * ── WARUM DIE GLEICHMAESSIGE SPREIZUNG EINE ABNAHME NICHT TRAEGT (10.10.2026) ────────────────
+ *
+ * Die Kategorielisten sind nach EINWOHNERZAHL absteigend gebaut. Eine gleichmaessig gespreizte
+ * Stichprobe zieht ihre Punkte damit ueberwiegend aus dem Kopf — und der Kopf ist per
+ * Konstruktion indexierbar, weil jede Bevoelkerungsschranke dort erfuellt ist. Sie misst also
+ * genau den Teil, der nicht gefaehrdet ist.
+ *
+ * Gemessen an diesem Tag: `localized-ja-travel` meldete mit `spread` 40 von 40 sauber, waehrend
+ * eine Prueffung der 22 getroffenen best-time-URLs 14 noindex ergab — dieselbe Kategorie, andere
+ * Punkte. Der gruene Lauf war kein Nachweis, er war eine andere Frage.
+ *
+ *   spread  (Vorgabe)  gleichmaessig ueber die ganze Liste — gut fuer „faellt irgendwo etwas auf".
+ *   tail               gleichmaessig ueber das LETZTE DRITTEL — die Abnahmefrage „steht eine
+ *                      noindex-Seite drin", denn dort stehen die kleinen Orte, an denen jede
+ *                      Schranke greift.
+ *
+ * Das letzte Drittel, nicht die letzten n: wer nur die allerletzten Eintraege nimmt, misst einen
+ * einzigen Grenzfall mehrfach und erfaehrt nichts ueber das Band darueber, in dem die Schranken
+ * tatsaechlich entscheiden.
+ */
+function sample(list, n, mode = "spread") {
   if (list.length <= n) return list;
+  if (mode === "tail") {
+    const from = Math.floor(list.length * (2 / 3));
+    const tail = list.slice(from);
+    if (tail.length <= n) return tail;
+    const step = tail.length / n;
+    return Array.from({ length: n }, (_, i) => tail[Math.floor(i * step)]);
+  }
   const step = list.length / n;
   return Array.from({ length: n }, (_, i) => list[Math.floor(i * step)]);
 }
@@ -146,7 +178,7 @@ for (const c of chunks) {
   byCategory.get(name).push(c);
 }
 
-console.log(`${BASE} — ${chunks.length} chunks in ${byCategory.size} categories, sampling ${PER_CATEGORY} URLs each\n`);
+console.log(`${BASE} — ${chunks.length} chunks in ${byCategory.size} categories, sampling ${PER_CATEGORY} URLs each (${SAMPLE_MODE})\n`);
 
 const findings = [];
 let checked = 0;
@@ -170,7 +202,7 @@ for (const [category, files] of [...byCategory].sort()) {
     }
     urls.push(...locs(chunk.body));
   }
-  const picks = sample(urls, PER_CATEGORY);
+  const picks = sample(urls, PER_CATEGORY, SAMPLE_MODE);
   const results = await mapLimit(picks, CONCURRENCY, async (u) => ({ url: u, verdict: verdictOf(u, await get(u)) }));
   checked += picks.length;
   // Die Gedrosselten ZUERST heraustrennen: sie sind keine Aussage ueber die Seite, sondern ueber
