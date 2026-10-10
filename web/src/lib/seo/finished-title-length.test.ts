@@ -206,8 +206,14 @@ describe("the templates that build a title from a place name run it through the 
     // days, not the shared sixteen or the American ten). ALL FIVE have to sit inside the one
     // clamp call, which is what this needle pins: every `??` must be INSIDE clampTitle(, not
     // around it.
+    // Und seit 10.10.2026 ein nordafrikanischer Zweig dazwischen (lib/seo/nafrica-en-city-copy,
+    // naCityTitle): „16-Day" steht in der gemeinsamen Vorlage und kommt in NULL von 286
+    // gemessenen Vorschlagslisten dieses Marktes vor, `hourly` in vier. SECHS Zweige also, und
+    // die Nadel ist in DERSELBEN Aenderung nachgezogen wie die Kette — die achte Beruehrung
+    // dieser Zusage, und die erste, die nicht als rotes main aufgefallen ist, sondern in der
+    // Vollprobe der aendernden Sitzung.
     [join(APP_DIR, "(en)", "weather", "[...slug]", "page.tsx"),
-     /clampTitle\(usCityTitle\([^)]*\) \?\? gbCityTitle\([^)]*\) \?\? auCityTitle\([^)]*\) \?\? capitalCityTitle\([^)]*\) \?\? t\.metaTitle\(label\)\)/],
+     /clampTitle\(usCityTitle\([^)]*\) \?\? gbCityTitle\([^)]*\) \?\? auCityTitle\([^)]*\) \?\? naCityTitle\([^)]*\) \?\? capitalCityTitle\([^)]*\) \?\? t\.metaTitle\(label\)\)/],
     [join(APP_DIR, "(en)", "weather", "[...slug]", "page.tsx"), /clampTitle\(`\$\{reg\.regionName\}/],
     // Seit 06.10.2026 steht in BEIDEN Zweigen dieser Route eine deutsche Schicht vor der
     // gemeinsamen Vorlage (deCityTitle / deVariantTitle, gegated auf de+DE), inzwischen

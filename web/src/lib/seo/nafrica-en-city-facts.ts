@@ -42,7 +42,11 @@
 //
 //   Egypt contains both kinds. Deriving the trait from the country would have written the
 //   month-and-swimming paragraph onto Tanta and Damietta, where nobody asks it. Hence `draw`,
-//   curated by hand from the probe and nothing else — eight of the ninety-four rows carry it.
+//   curated by hand from the probe and nothing else — FOURTEEN of the 286 rows carry it.
+//   (This line said "eight of the ninety-four" until 10.10.2026, and both numbers had moved
+//   under it: the table grew to 286 rows and `draw` to fourteen. A count written into prose
+//   has to be recounted whenever the table it counts is extended, which is why the title work
+//   that followed put its own counts behind a guard instead.)
 //
 //   AND THE AUDIENCE IS LARGELY FOREIGN, which is why the month wins. Google Trends, interest
 //   by region for "hurghada weather", twelve months to 09.10.2026:
@@ -74,12 +78,14 @@
 //   entries and current news — "Egypt braces for early Khamsin winds" — and neither appeared
 //   anywhere in our copy.
 //
-//   THE HARMATTAN IS NOT IN THIS TABLE, and the reason is worth writing down rather than
-//   leaving as a hole: it belongs to Mauritania, and the only Mauritanian row here is
-//   Nouadhibou — Nouakchott is the capital layer's. Nouadhibou's weather is governed by the
-//   cold current and the steady trade wind rather than by desert air, so it gets no named wind.
-//   Adding one to reach a tidier set would be inventing, which is the one thing these tables
-//   must not do.
+//   THE HARMATTAN WAS NOT IN THIS TABLE when these lines were written, and the reason stands
+//   recorded rather than deleted: it belongs to Mauritania, the only Mauritanian row then here
+//   was Nouadhibou, and Nouadhibou's weather is governed by the cold current and the steady
+//   trade wind rather than by desert air — so it got no named wind, because adding one to reach
+//   a tidier set would be inventing. Since then the Mauritanian side grew to seventeen rows
+//   INLAND of that coast (Kiffa, Néma, Atar, Aïoun, Kaédi, Zouérat …), where the harmattan is
+//   the governing wind, and sixteen rows now carry it. Nouadhibou itself still does not, which
+//   is the original finding holding rather than being overturned.
 
 import { slugify } from "@/lib/slug";
 
@@ -139,13 +145,61 @@ export interface NaCityFacts {
    *
    *  Set only where the autocomplete probe of 09.10.2026 showed it, and never derived from the
    *  country or from the climate — Egypt holds both kinds, and the neighbouring Delta towns show
-   *  zero month intent. Eight rows carry it. See the header for the figures. */
+   *  zero month intent. FOURTEEN rows carry it. See the header for the figures.
+   *
+   *  THIS FLAG DRIVES THE PROSE POOL, NOT THE TITLE. `titleMonth` below is a different question
+   *  measured a different way, and the two sets differ — deliberately. See its comment. */
   draw?: "season";
+  /** MEASURED 10.10.2026: does this place's own autocomplete carry the COUNTRY as a modifier?
+   *
+   *  The British analogue is `ukSuffix`, and the criterion is the same one: the token appears
+   *  inside the place's own top ten for the bare "<name> weather " prefix. FORTY-EIGHT of 286
+   *  rows carry it (Egypt 24, Libya 20, Mauritania 4, Western Sahara 0), median rank 3 — a
+   *  selective modifier, not a universal one, exactly as in Britain (42 of 476 there).
+   *
+   *  WHY IT IS WORTH FIVE TO EIGHT CHARACTERS OF A 49-UNIT BUDGET. These names collide with
+   *  larger foreign twins, and the autocomplete says so in the same breath: "alexandria weather
+   *  egypt" sits at rank 4, one line above "alexandria weather mn" and "alexandria weather va".
+   *  Libya carries it hardest — 20 of 45 rows — because "Al Bayda", "Sirte" and "Zawiya" mean
+   *  nothing to an English searcher without it.
+   *
+   *  WHAT IT IS NOT: a disambiguator we invented. Where the probe returned no country token the
+   *  flag stays absent and the title spends those characters on the forecast words instead. */
+  ccSuffix?: boolean;
+  /** MEASURED 10.10.2026: does the search for this place ask for a MONTH, at a rank that counts?
+   *
+   *  The gate is a month name or a by-month form at rank 3 or better in the place's own top ten.
+   *  TWELVE of 286 rows clear it, and they are a coherent set: the Red Sea and Mediterranean
+   *  holiday coast (Hurghada, Sharm el-Sheikh, Dahab, Marsa Alam, Nuweiba, Safaga, Marsa Matruh,
+   *  Dakhla), the Nile monuments (Luxor, Aswan) and two Cairo satellites (Giza, 6th of October).
+   *
+   *  WHY IT IS NOT `draw: "season"`, which is the same question asked earlier of the prose: that
+   *  flag was measured on the 94 rows the table then held, and the table now holds 286. TEN rows
+   *  carry both. The six that differ are the reason this is a second flag rather than a reuse:
+   *  Alexandria, Al Qusayr, Ain Sukhna and Siwah carry `draw` but NOT a month at rank 3
+   *  (Alexandria's first month form is rank 10; Siwah's whole list is two entries long), while
+   *  6th of October City and Nuweiba carry the month and not `draw`. A prose pool and a title
+   *  tail can disagree about a place without either being wrong — and both counts are behind a
+   *  guard now, because the stale "eight of the ninety-four" in the header above is what a count
+   *  written only into prose turns into.
+   *
+   *  AND THE FILTER THAT DECIDES IT, because without it this flag would be fiction: a suggestion
+   *  only counts when it NAMES the place. Google autocorrects a small Egyptian name to a large
+   *  Gulf one, so "Abu Tij weather " returns `abu dhabi weather by month`, "Ar Riyad weather "
+   *  returns `riyadh temperature by month` and "Surman weather " returns `north sea temperature
+   *  by month`. Counted blind, that put six Delta towns and one Libyan town in this set at rank
+   *  2 and 3. They are Abu Dhabi, Riyadh and the North Sea. The set was 21 and is 12. */
+  titleMonth?: boolean;
 }
 
 /** Keys are `<cc>/<slug>` in lower case, the slug being what slugify() makes of the name the
- *  place store holds. All ninety-four were checked one by one against the sitemap served on
- *  09.10.2026: ninety-four present, none missing. Two more had been drafted and were dropped
+ *  place store holds. The first ninety-four were checked one by one against the sitemap served
+ *  on 09.10.2026: ninety-four present, none missing. The table now holds 286, and on 10.10.2026
+ *  all 286 were fetched from production itself — not from the sitemap but from the pages, status
+ *  and robots meta read together. Result: 286 of 286 answer HTTP 200 with real content, so the
+ *  key set is still sound; what the sitemap check could NOT see is in the title block of
+ *  nafrica-en-city-copy, and it is that only 180 of them are indexable on the secondary views.
+ *  Two more had been drafted and were dropped
  *  BY that check — `eg/al-qahirah-al-jadidah` and `ly/az-zawiyah` are absent from the sitemap
  *  because they are second spellings of `eg/new-cairo` and `ly/zawiya`, which are present.
  *
@@ -159,7 +213,7 @@ export interface NaCityFacts {
 export const NAFRICA_EN_CITIES: Readonly<Record<string, NaCityFacts>> = {
   // ── EGYPT · Cairo and its desert edge ────────────────────────────────────────────────────
   "eg/giza": { adm: "Giza", climate: "desert",
-    setting: "on the west bank of the Nile, below the desert plateau that carries the pyramids", wind: "the khamsin", draw: "season" },
+    setting: "on the west bank of the Nile, below the desert plateau that carries the pyramids", wind: "the khamsin", draw: "season", titleMonth: true },
   "eg/shubra-al-khaymah": { adm: "Qalyubia", climate: "delta",
     setting: "on the Nile immediately north of Cairo, at the head of the Delta", wind: "the khamsin" },
   "eg/madinat-an-nasr": { adm: "Cairo", climate: "desert",
@@ -179,7 +233,7 @@ export const NAFRICA_EN_CITIES: Readonly<Record<string, NaCityFacts>> = {
   "eg/al-hawamidiyah": { adm: "Giza", climate: "desert",
     setting: "on the west bank south of Giza, among the cane fields", wind: "the khamsin" },
   "eg/6th-of-october-city": { adm: "Giza", climate: "desert",
-    setting: "on the desert plateau west of the Nile, as a planned city", wind: "the khamsin" },
+    setting: "on the desert plateau west of the Nile, as a planned city", wind: "the khamsin", titleMonth: true },
   "eg/al-ubur": { adm: "Qalyubia", climate: "desert",
     setting: "on the desert road north-east of Cairo", wind: "the khamsin" },
   "eg/al-ashir-min-ramadan": { adm: "Sharqia", climate: "desert",
@@ -195,7 +249,7 @@ export const NAFRICA_EN_CITIES: Readonly<Record<string, NaCityFacts>> = {
   "eg/talkha": { adm: "Dakahlia", climate: "delta",
     setting: "on the west bank of the Damietta branch, facing Mansoura", wind: "the khamsin" },
   "eg/zagazig": { adm: "Sharqia", climate: "delta",
-    setting: "in the eastern Delta, on the Muways canal", wind: "the khamsin" },
+    setting: "in the eastern Delta, on the Muways canal", wind: "the khamsin", ccSuffix: true },
   "eg/damanhur": { adm: "Beheira", climate: "delta",
     setting: "in the western Delta, on the Mahmoudiya canal", wind: "the khamsin" },
   "eg/shibin-al-kawm": { adm: "Monufia", climate: "delta",
@@ -205,7 +259,7 @@ export const NAFRICA_EN_CITIES: Readonly<Record<string, NaCityFacts>> = {
   "eg/ashmun": { adm: "Monufia", climate: "delta",
     setting: "in the southern Delta, close to the Rosetta branch", wind: "the khamsin" },
   "eg/banha": { adm: "Qalyubia", climate: "delta",
-    setting: "in the southern Delta, on the Damietta branch", wind: "the khamsin" },
+    setting: "in the southern Delta, on the Damietta branch", wind: "the khamsin", ccSuffix: true },
   "eg/kafr-ash-shaykh": { adm: "Kafr el-Sheikh", climate: "delta",
     setting: "in the northern Delta, between the cultivation and Lake Burullus", wind: "the khamsin" },
   "eg/disuq": { adm: "Kafr el-Sheikh", climate: "delta",
@@ -219,7 +273,7 @@ export const NAFRICA_EN_CITIES: Readonly<Record<string, NaCityFacts>> = {
   "eg/dikirnis": { adm: "Dakahlia", climate: "delta",
     setting: "in the north-eastern Delta, on the canal network behind Lake Manzala", wind: "the khamsin" },
   "eg/zefta": { adm: "Gharbia", climate: "delta",
-    setting: "on the Damietta branch, at its barrage", wind: "the khamsin" },
+    setting: "on the Damietta branch, at its barrage", wind: "the khamsin", ccSuffix: true },
   "eg/bilbeis": { adm: "Sharqia", climate: "delta",
     setting: "on the eastern edge of the Delta, where the cultivation meets the desert", wind: "the khamsin" },
   "eg/abu-kabir": { adm: "Sharqia", climate: "delta",
@@ -235,27 +289,27 @@ export const NAFRICA_EN_CITIES: Readonly<Record<string, NaCityFacts>> = {
 
   // ── EGYPT · the Mediterranean and canal coasts ───────────────────────────────────────────
   "eg/alexandria": { adm: "Alexandria", climate: "mediterranean",
-    setting: "on a limestone spit between the sea and Lake Mariout", sea: "med", draw: "season" },
+    setting: "on a limestone spit between the sea and Lake Mariout", sea: "med", draw: "season", ccSuffix: true },
   "eg/rosetta": { adm: "Beheira", climate: "mediterranean",
     setting: "near the mouth of the Rosetta branch, a short way up from the sea", sea: "med" },
   "eg/idku": { adm: "Beheira", climate: "mediterranean",
     setting: "between Lake Idku and the coast", sea: "med" },
   "eg/damietta": { adm: "Damietta", climate: "mediterranean",
-    setting: "on the Damietta branch a short way up from its mouth", sea: "med" },
+    setting: "on the Damietta branch a short way up from its mouth", sea: "med", ccSuffix: true },
   "eg/port-said": { adm: "Port Said", climate: "mediterranean",
     setting: "at the Mediterranean mouth of the Suez Canal, between the sea and Lake Manzala", sea: "med" },
   "eg/marsa-matruh": { adm: "Matrouh", climate: "mediterranean",
-    setting: "around a shallow lagoon on the north-west coast", sea: "med", draw: "season" },
+    setting: "around a shallow lagoon on the north-west coast", sea: "med", draw: "season", titleMonth: true },
   "eg/arish": { adm: "North Sinai", climate: "mediterranean",
-    setting: "on the northern coast of Sinai, among its palm groves", sea: "med" },
+    setting: "on the northern coast of Sinai, among its palm groves", sea: "med", ccSuffix: true },
   "eg/ismailia": { adm: "Ismailia", climate: "desert",
-    setting: "midway along the Suez Canal, on the shore of Lake Timsah", wind: "the khamsin" },
+    setting: "midway along the Suez Canal, on the shore of Lake Timsah", wind: "the khamsin", ccSuffix: true },
 
   // ── EGYPT · the Red Sea and the Gulf of Suez ─────────────────────────────────────────────
   "eg/hurghada": { adm: "Red Sea", climate: "red-sea",
-    setting: "on the open Red Sea coast, with the Eastern Desert hills behind", sea: "red", draw: "season" },
+    setting: "on the open Red Sea coast, with the Eastern Desert hills behind", sea: "red", draw: "season", titleMonth: true },
   "eg/suez": { adm: "Suez", climate: "red-sea",
-    setting: "at the head of the Gulf of Suez, where the canal begins", sea: "red" },
+    setting: "at the head of the Gulf of Suez, where the canal begins", sea: "red", ccSuffix: true },
 
   // ── EGYPT · the Nile valley and the Faiyum ───────────────────────────────────────────────
   "eg/al-fayyum": { adm: "Faiyum", climate: "desert",
@@ -263,13 +317,13 @@ export const NAFRICA_EN_CITIES: Readonly<Record<string, NaCityFacts>> = {
   "eg/sinnuris": { adm: "Faiyum", climate: "desert",
     setting: "in the Faiyum depression, towards Lake Qarun", wind: "the khamsin" },
   "eg/bani-suwayf": { adm: "Beni Suef", climate: "nile-valley",
-    setting: "on the west bank where the valley is still broad", wind: "the khamsin" },
+    setting: "on the west bank where the valley is still broad", wind: "the khamsin", ccSuffix: true },
   "eg/bush": { adm: "Beni Suef", climate: "nile-valley",
     setting: "on the west bank of the valley north of Beni Suef", wind: "the khamsin" },
   "eg/al-fashn": { adm: "Beni Suef", climate: "nile-valley",
     setting: "on the west bank at the southern end of its province", wind: "the khamsin" },
   "eg/minya": { adm: "Minya", climate: "nile-valley",
-    setting: "on the west bank, with the desert cliffs close on both sides", wind: "the khamsin" },
+    setting: "on the west bank, with the desert cliffs close on both sides", wind: "the khamsin", ccSuffix: true },
   "eg/samalut": { adm: "Minya", climate: "nile-valley",
     setting: "on the west bank downstream of Minya", wind: "the khamsin" },
   "eg/maghaghah": { adm: "Minya", climate: "nile-valley",
@@ -277,23 +331,23 @@ export const NAFRICA_EN_CITIES: Readonly<Record<string, NaCityFacts>> = {
   "eg/bani-mazar": { adm: "Minya", climate: "nile-valley",
     setting: "on the west bank between Maghagha and Minya", wind: "the khamsin" },
   "eg/mallawi": { adm: "Minya", climate: "nile-valley",
-    setting: "on the west bank, across the river from the Amarna plain", wind: "the khamsin" },
+    setting: "on the west bank, across the river from the Amarna plain", wind: "the khamsin", ccSuffix: true },
   "eg/dayrut": { adm: "Asyut", climate: "nile-valley",
     setting: "on the west bank where the Bahr Yussef canal leaves the Nile", wind: "the khamsin" },
   "eg/manfalut": { adm: "Asyut", climate: "nile-valley",
     setting: "on the west bank downstream of Asyut", wind: "the khamsin" },
   "eg/assiut": { adm: "Asyut", climate: "nile-valley",
-    setting: "on the west bank at the head of the Asyut barrage", wind: "the khamsin" },
+    setting: "on the west bank at the head of the Asyut barrage", wind: "the khamsin", ccSuffix: true },
   "eg/abnub": { adm: "Asyut", climate: "nile-valley",
     setting: "on the east bank opposite Asyut", wind: "the khamsin" },
   "eg/abu-tij": { adm: "Asyut", climate: "nile-valley",
     setting: "on the west bank upstream of Asyut", wind: "the khamsin" },
   "eg/tahta": { adm: "Sohag", climate: "nile-valley",
-    setting: "on the west bank in the northern part of its province", wind: "the khamsin" },
+    setting: "on the west bank in the northern part of its province", wind: "the khamsin", ccSuffix: true },
   "eg/tima": { adm: "Sohag", climate: "nile-valley",
     setting: "on the west bank between Tahta and Sohag", wind: "the khamsin" },
   "eg/sohag": { adm: "Sohag", climate: "nile-valley",
-    setting: "on the west bank where the valley narrows between two desert scarps", wind: "the khamsin" },
+    setting: "on the west bank where the valley narrows between two desert scarps", wind: "the khamsin", ccSuffix: true },
   "eg/akhmim": { adm: "Sohag", climate: "nile-valley",
     setting: "on the east bank facing Sohag", wind: "the khamsin" },
   "eg/girga": { adm: "Sohag", climate: "nile-valley",
@@ -301,58 +355,58 @@ export const NAFRICA_EN_CITIES: Readonly<Record<string, NaCityFacts>> = {
   "eg/qina": { adm: "Qena", climate: "nile-valley",
     setting: "on the east bank at the sharpest bend of the Nile", wind: "the khamsin" },
   "eg/luxor": { adm: "Luxor", climate: "nile-valley",
-    setting: "on the east bank, across the river from the Theban hills", wind: "the khamsin", draw: "season" },
+    setting: "on the east bank, across the river from the Theban hills", wind: "the khamsin", draw: "season", titleMonth: true },
   "eg/esna": { adm: "Luxor", climate: "nile-valley",
-    setting: "on the west bank at its barrage, upstream of Luxor", wind: "the khamsin" },
+    setting: "on the west bank at its barrage, upstream of Luxor", wind: "the khamsin", ccSuffix: true },
   "eg/kom-ombo": { adm: "Aswan", climate: "nile-valley",
-    setting: "on the east bank above a bend the temple looks down on", wind: "the khamsin" },
+    setting: "on the east bank above a bend the temple looks down on", wind: "the khamsin", ccSuffix: true },
   "eg/aswan": { adm: "Aswan", climate: "nile-valley",
-    setting: "on the east bank at the First Cataract, where the valley meets granite", wind: "the khamsin", draw: "season" },
+    setting: "on the east bank at the First Cataract, where the valley meets granite", wind: "the khamsin", draw: "season", titleMonth: true },
 
   // ── LIBYA ────────────────────────────────────────────────────────────────────────────────
   "ly/tajura": { adm: "Tripoli", climate: "mediterranean",
-    setting: "on the coast immediately east of Tripoli", sea: "med", wind: "the ghibli" },
+    setting: "on the coast immediately east of Tripoli", sea: "med", wind: "the ghibli", ccSuffix: true },
   "ly/janzur": { adm: "Tripoli", climate: "mediterranean",
-    setting: "on the coast immediately west of Tripoli", sea: "med", wind: "the ghibli" },
+    setting: "on the coast immediately west of Tripoli", sea: "med", wind: "the ghibli", ccSuffix: true },
   "ly/qasr-bin-ghashir": { adm: "Tripoli", climate: "mediterranean",
     setting: "inland on the Jefara plain south of Tripoli", wind: "the ghibli" },
   "ly/zawiya": { adm: "Zawiya", climate: "mediterranean",
-    setting: "on the coastal plain west of Tripoli", sea: "med", wind: "the ghibli" },
+    setting: "on the coastal plain west of Tripoli", sea: "med", wind: "the ghibli", ccSuffix: true },
   "ly/al-ajaylat": { adm: "Nuqat al Khams", climate: "mediterranean",
     setting: "on the Jefara plain, back from the western coast", wind: "the ghibli" },
   "ly/al-jumayl": { adm: "Nuqat al Khams", climate: "mediterranean",
     setting: "on the western coastal plain, towards the Tunisian border", wind: "the ghibli" },
   "ly/al-khums": { adm: "Murqub", climate: "mediterranean",
-    setting: "on the coast beside the ruins of Leptis Magna", sea: "med", wind: "the ghibli" },
+    setting: "on the coast beside the ruins of Leptis Magna", sea: "med", wind: "the ghibli", ccSuffix: true },
   "ly/zliten": { adm: "Murqub", climate: "mediterranean",
-    setting: "on the coast among its olive groves", sea: "med", wind: "the ghibli" },
+    setting: "on the coast among its olive groves", sea: "med", wind: "the ghibli", ccSuffix: true },
   "ly/misratah": { adm: "Misrata", climate: "mediterranean",
     setting: "on a headland where the coast turns south into the Gulf of Sirte", sea: "med", wind: "the ghibli" },
   "ly/sirte": { adm: "Sirte", climate: "mediterranean",
-    setting: "at the inner bend of the Gulf of Sirte, where the desert reaches the sea", sea: "med", wind: "the ghibli" },
+    setting: "at the inner bend of the Gulf of Sirte, where the desert reaches the sea", sea: "med", wind: "the ghibli", ccSuffix: true },
   "ly/ajdabiya": { adm: "Al Wahat", climate: "mediterranean",
-    setting: "inland of the Gulf of Sirte, at the junction of the coast and desert roads", wind: "the ghibli" },
+    setting: "inland of the Gulf of Sirte, at the junction of the coast and desert roads", wind: "the ghibli", ccSuffix: true },
   "ly/benghazi": { adm: "Benghazi", climate: "mediterranean",
     setting: "on the eastern shore of the Gulf of Sirte, below the Jebel Akhdar", sea: "med", wind: "the ghibli" },
   "ly/al-bayda": { adm: "Jabal al Akhdar", climate: "mediterranean",
-    setting: "high on the Jebel Akhdar, six hundred metres above the sea", wind: "the ghibli" },
+    setting: "high on the Jebel Akhdar, six hundred metres above the sea", wind: "the ghibli", ccSuffix: true },
   "ly/darnah": { adm: "Derna", climate: "mediterranean",
     setting: "where a wadi comes down off the Jebel Akhdar to the sea", sea: "med", wind: "the ghibli" },
   "ly/tobruk": { adm: "Butnan", climate: "mediterranean",
-    setting: "around a deep natural harbour on the eastern coast", sea: "med", wind: "the ghibli" },
+    setting: "around a deep natural harbour on the eastern coast", sea: "med", wind: "the ghibli", ccSuffix: true },
   "ly/sabha": { adm: "Sabha", climate: "desert",
-    setting: "in the Fezzan, deep in the Sahara", wind: "the ghibli" },
+    setting: "in the Fezzan, deep in the Sahara", wind: "the ghibli", ccSuffix: true },
   "ly/al-jadid": { adm: "Sabha", climate: "desert",
     setting: "on the edge of Sabha, in the Fezzan oases", wind: "the ghibli" },
 
   // ── MAURITANIA ───────────────────────────────────────────────────────────────────────────
   "mr/nouadhibou": { adm: "Dakhlet Nouadhibou", climate: "atlantic-desert",
-    setting: "on a long peninsula between the open Atlantic and its bay", sea: "atlantic" },
+    setting: "on a long peninsula between the open Atlantic and its bay", sea: "atlantic", ccSuffix: true },
 
   // ── WESTERN SAHARA ───────────────────────────────────────────────────────────────────────
   // No administrative line, by the reasoning set out on `adm` above.
   "eh/dakhla": { climate: "atlantic-desert",
-    setting: "on a narrow peninsula enclosing a shallow Atlantic lagoon", sea: "atlantic", draw: "season" },
+    setting: "on a narrow peninsula enclosing a shallow Atlantic lagoon", sea: "atlantic", draw: "season", titleMonth: true },
 
   // ══ SECOND TRANCHE · 50,000 TO 100,000 (09.10.2026) ═══════════════════════════════════════
   //
@@ -495,13 +549,13 @@ export const NAFRICA_EN_CITIES: Readonly<Record<string, NaCityFacts>> = {
   "eg/qus": { adm: "Qena", climate: "nile-valley",
     setting: "on the east bank between Qena and Luxor", wind: "the khamsin" },
   "eg/armant": { adm: "Luxor", climate: "nile-valley",
-    setting: "on the west bank a short way upstream of Luxor", wind: "the khamsin" },
+    setting: "on the west bank a short way upstream of Luxor", wind: "the khamsin", ccSuffix: true },
   "eg/edfu": { adm: "Aswan", climate: "nile-valley",
-    setting: "on the west bank beside its temple, between Luxor and Aswan", wind: "the khamsin" },
+    setting: "on the west bank beside its temple, between Luxor and Aswan", wind: "the khamsin", ccSuffix: true },
   "eg/daraw": { adm: "Aswan", climate: "nile-valley",
     setting: "on the east bank a short way below Kom Ombo", wind: "the khamsin" },
   "eg/biba": { adm: "Beni Suef", climate: "nile-valley",
-    setting: "on the west bank south of Beni Suef", wind: "the khamsin" },
+    setting: "on the west bank south of Beni Suef", wind: "the khamsin", ccSuffix: true },
   "eg/sumusta-al-waqf": { adm: "Beni Suef", climate: "nile-valley",
     setting: "on the west bank at the southern end of the Beni Suef stretch", wind: "the khamsin" },
   "eg/ihnasiyah": { adm: "Beni Suef", climate: "nile-valley",
@@ -534,25 +588,25 @@ export const NAFRICA_EN_CITIES: Readonly<Record<string, NaCityFacts>> = {
   "eg/al-kharijah": { adm: "New Valley", climate: "desert",
     setting: "among the palm gardens of the Kharga depression, deep in the Western Desert", wind: "the khamsin" },
   "eg/safaga": { adm: "Red Sea", climate: "red-sea",
-    setting: "on the Red Sea coast south of Hurghada, below the Eastern Desert hills", sea: "red", draw: "season" },
+    setting: "on the Red Sea coast south of Hurghada, below the Eastern Desert hills", sea: "red", draw: "season", titleMonth: true },
 
   // ── LIBYA, second tranche ────────────────────────────────────────────────────────────────
   "ly/al-marj": { adm: "Marj", climate: "mediterranean",
-    setting: "on the Jebel Akhdar plateau north-east of Benghazi", wind: "the ghibli" },
+    setting: "on the Jebel Akhdar plateau north-east of Benghazi", wind: "the ghibli", ccSuffix: true },
   "ly/sabratah": { adm: "Zawiya", climate: "mediterranean",
     setting: "on the coast beside the Roman theatre of Sabratha", sea: "med", wind: "the ghibli" },
   "ly/al-hurshah": { adm: "Zawiya", climate: "mediterranean",
     setting: "just west of Zawiya on the coastal plain", wind: "the ghibli" },
   "ly/surman": { adm: "Zawiya", climate: "mediterranean",
-    setting: "a short way west of Zawiya, back from the shore", wind: "the ghibli" },
+    setting: "a short way west of Zawiya, back from the shore", wind: "the ghibli", ccSuffix: true },
   "ly/msalatah": { adm: "Murqub", climate: "mediterranean",
     setting: "in the hills west of Al Khums, above the coast", wind: "the ghibli" },
   "ly/as-sawani": { adm: "Jafara", climate: "mediterranean",
     setting: "on the Jefara plain south of Tripoli", wind: "the ghibli" },
   "ly/tarhuna": { adm: "Murqub", climate: "mediterranean",
-    setting: "inland on the northern edge of the Jebel Nafusa", wind: "the ghibli" },
+    setting: "inland on the northern edge of the Jebel Nafusa", wind: "the ghibli", ccSuffix: true },
   "ly/al-aziziyah": { adm: "Jafara", climate: "desert",
-    setting: "on the Jefara plain south of Tripoli, where the desert air reaches the coast", wind: "the ghibli" },
+    setting: "on the Jefara plain south of Tripoli, where the desert air reaches the coast", wind: "the ghibli", ccSuffix: true },
 
   // ── MAURITANIA, second tranche ───────────────────────────────────────────────────────────
   // The harmattan belongs here. The first tranche carried none because its only Mauritanian row
@@ -563,9 +617,9 @@ export const NAFRICA_EN_CITIES: Readonly<Record<string, NaCityFacts>> = {
   "mr/dar-naim": { adm: "Nouakchott", climate: "sahel",
     setting: "on the northern edge of Nouakchott, where the city meets the sand", wind: "the harmattan" },
   "mr/kiffa": { adm: "Assaba", climate: "sahel",
-    setting: "in the Assaba hills of the southern Sahel", wind: "the harmattan" },
+    setting: "in the Assaba hills of the southern Sahel", wind: "the harmattan", ccSuffix: true },
   "mr/kaedi": { adm: "Gorgol", climate: "sahel",
-    setting: "on the Senegal River at the southern edge of the country", wind: "the harmattan" },
+    setting: "on the Senegal River at the southern edge of the country", wind: "the harmattan", ccSuffix: true },
   "mr/nema": { adm: "Hodh Ech Chargui", climate: "sahel",
     setting: "in the far south-east, at the end of the road from the capital", wind: "the harmattan" },
   // MBERA IS THE REFUGEE CAMP, not a town — the fact-check turned it up (the Wikipedia hit is
@@ -604,13 +658,13 @@ export const NAFRICA_EN_CITIES: Readonly<Record<string, NaCityFacts>> = {
 
   // ── EGYPT · the Red Sea, Sinai and the Canal ─────────────────────────────────────────────
   "eg/sharm-el-sheikh": { adm: "South Sinai", climate: "red-sea",
-    setting: "at the southern tip of Sinai, where the Gulf of Aqaba meets the open Red Sea", sea: "red", draw: "season" },
+    setting: "at the southern tip of Sinai, where the Gulf of Aqaba meets the open Red Sea", sea: "red", draw: "season", titleMonth: true },
   "eg/el-tor": { adm: "South Sinai", climate: "red-sea",
     setting: "on the Gulf of Suez under the Sinai mountains", sea: "red" },
   "eg/ras-gharib": { adm: "Red Sea", climate: "red-sea",
     setting: "on the Gulf of Suez, among the oil fields of the western shore", sea: "red" },
   "eg/al-qusayr": { adm: "Red Sea", climate: "red-sea",
-    setting: "on the Red Sea coast south of Hurghada, at the end of the old desert road from the Nile", sea: "red", draw: "season" },
+    setting: "on the Red Sea coast south of Hurghada, at the end of the old desert road from the Nile", sea: "red", draw: "season", ccSuffix: true },
   "eg/ain-sukhna": { adm: "Suez", climate: "red-sea",
     setting: "on the Gulf of Suez below the Galala plateau", sea: "red", draw: "season" },
   // THREE RESORTS THAT DO NOT INDEX, and they are the strongest measured demand in the region.
@@ -621,15 +675,15 @@ export const NAFRICA_EN_CITIES: Readonly<Record<string, NaCityFacts>> = {
   // and the day the floor learns to see something other than residents, the text is already
   // there. Worth knowing that the floor and the demand point in opposite directions here.
   "eg/marsa-alam": { adm: "Red Sea", climate: "red-sea",
-    setting: "on the Red Sea coast far south of Hurghada, below the Eastern Desert hills", sea: "red", draw: "season" },
+    setting: "on the Red Sea coast far south of Hurghada, below the Eastern Desert hills", sea: "red", draw: "season", titleMonth: true },
   "eg/dahab": { adm: "South Sinai", climate: "red-sea",
-    setting: "on the Gulf of Aqaba, between the Sinai mountains and the reef", sea: "red", draw: "season" },
+    setting: "on the Gulf of Aqaba, between the Sinai mountains and the reef", sea: "red", draw: "season", titleMonth: true },
   "eg/nuweiba": { adm: "South Sinai", climate: "red-sea",
-    setting: "on the Gulf of Aqaba, on the crossing to Aqaba", sea: "red" },
+    setting: "on the Gulf of Aqaba, on the crossing to Aqaba", sea: "red", titleMonth: true },
   "eg/zaafarana": { climate: "red-sea",
     setting: "on the Gulf of Suez where the coast road turns inland for the Nile", sea: "red" },
   "eg/rafah": { adm: "North Sinai", climate: "mediterranean",
-    setting: "on the northern Sinai coast at the Gaza border", wind: "the khamsin" },
+    setting: "on the northern Sinai coast at the Gaza border", wind: "the khamsin", ccSuffix: true },
   "eg/ash-shaykh-zuwayd": { adm: "North Sinai", climate: "mediterranean",
     setting: "on the northern Sinai coast between Arish and Rafah", wind: "the khamsin" },
   "eg/bir-al-abd": { adm: "North Sinai", climate: "mediterranean",
@@ -647,7 +701,7 @@ export const NAFRICA_EN_CITIES: Readonly<Record<string, NaCityFacts>> = {
 
   // ── EGYPT · the Mediterranean coast and the north-west ───────────────────────────────────
   "eg/abu-qir": { adm: "Alexandria", climate: "mediterranean",
-    setting: "on the headland that closes Abu Qir bay east of Alexandria", sea: "med" },
+    setting: "on the headland that closes Abu Qir bay east of Alexandria", sea: "med", ccSuffix: true },
   "eg/burj-al-arab": { adm: "Alexandria", climate: "mediterranean",
     setting: "inland of the coast south-west of Alexandria" },
   "eg/burj-al-arab-al-jadidah": { adm: "Alexandria", climate: "mediterranean",
@@ -659,7 +713,7 @@ export const NAFRICA_EN_CITIES: Readonly<Record<string, NaCityFacts>> = {
   "eg/siwah": { adm: "Matrouh", climate: "desert",
     setting: "in a depression below sea level in the Western Desert, among its salt lakes and palm gardens", wind: "the khamsin", draw: "season" },
   "eg/mut": { adm: "New Valley", climate: "desert",
-    setting: "in the Dakhla oasis, far out in the Western Desert", wind: "the khamsin" },
+    setting: "in the Dakhla oasis, far out in the Western Desert", wind: "the khamsin", ccSuffix: true },
   // HALAYEB IS DISPUTED between Egypt and Sudan, so this row carries no administrative line —
   // the same restraint as the Western Saharan rows. The setting names the border and nothing
   // about who administers what; the URL already says which country's tree the page sits in, and
@@ -679,7 +733,7 @@ export const NAFRICA_EN_CITIES: Readonly<Record<string, NaCityFacts>> = {
   "eg/sidi-ghazi": { adm: "Kafr el-Sheikh", climate: "delta",
     setting: "a short way north-east of Kafr el-Sheikh", wind: "the khamsin" },
   "eg/aga": { adm: "Dakahlia", climate: "delta",
-    setting: "a short way east of Mahalla el-Kubra, in the central Delta", wind: "the khamsin" },
+    setting: "a short way east of Mahalla el-Kubra, in the central Delta", wind: "the khamsin", ccSuffix: true },
   "eg/mit-salsil": { adm: "Dakahlia", climate: "delta",
     setting: "in the north-eastern Delta, inland of Lake Manzala", wind: "the khamsin" },
   "eg/kafr-al-kurdi": { adm: "Dakahlia", climate: "delta",
@@ -781,31 +835,31 @@ export const NAFRICA_EN_CITIES: Readonly<Record<string, NaCityFacts>> = {
   "ly/sidi-bin-zinah": { adm: "Nuqat al Khams", climate: "mediterranean",
     setting: "on the far western coastal plain", wind: "the ghibli" },
   "ly/gharyan": { adm: "Jabal al Gharbi", climate: "mediterranean",
-    setting: "on the northern escarpment of the Jebel Nafusa, above the Jefara plain", wind: "the ghibli" },
+    setting: "on the northern escarpment of the Jebel Nafusa, above the Jefara plain", wind: "the ghibli", ccSuffix: true },
   "ly/yafran": { adm: "Jabal al Gharbi", climate: "mediterranean",
     setting: "on the Jebel Nafusa escarpment, among its terraces", wind: "the ghibli" },
   "ly/al-asabi-ah": { adm: "Jabal al Gharbi", climate: "mediterranean",
     setting: "on the northern slope of the Jebel Nafusa", wind: "the ghibli" },
   "ly/zintan": { adm: "Jabal al Gharbi", climate: "desert",
-    setting: "on the Jebel Nafusa plateau, back from its northern edge", wind: "the ghibli" },
+    setting: "on the Jebel Nafusa plateau, back from its northern edge", wind: "the ghibli", ccSuffix: true },
   "ly/nalut": { adm: "Nalut", climate: "desert",
-    setting: "at the western end of the Jebel Nafusa, above the desert", wind: "the ghibli" },
+    setting: "at the western end of the Jebel Nafusa, above the desert", wind: "the ghibli", ccSuffix: true },
   "ly/bani-walid": { climate: "desert",
     setting: "in a valley of the pre-desert south-east of Tripoli", wind: "the ghibli" },
   "ly/al-abyar": { adm: "Benghazi", climate: "mediterranean",
     setting: "on the plain east of Benghazi, below the Jebel Akhdar", wind: "the ghibli" },
   "ly/shahhat": { adm: "Jabal al Akhdar", climate: "mediterranean",
-    setting: "high on the Jebel Akhdar beside the ruins of Cyrene", wind: "the ghibli" },
+    setting: "high on the Jebel Akhdar beside the ruins of Cyrene", wind: "the ghibli", ccSuffix: true },
   "ly/al-qubbah": { adm: "Derna", climate: "mediterranean",
     setting: "on the Jebel Akhdar plateau west of Derna", wind: "the ghibli" },
   "ly/al-burayqah": { adm: "Al Wahat", climate: "desert",
     setting: "at the southern bend of the Gulf of Sirte, where the oil terminals stand", sea: "med", wind: "the ghibli" },
   "ly/hun": { adm: "Jufra", climate: "desert",
-    setting: "in the Jufra oases, midway between the coast and the Fezzan", wind: "the ghibli" },
+    setting: "in the Jufra oases, midway between the coast and the Fezzan", wind: "the ghibli", ccSuffix: true },
   "ly/al-ghurayfah": { climate: "desert",
     setting: "in the oases of the central Sahara, far south of the coast", wind: "the ghibli" },
   "ly/ubari": { adm: "Wadi al Hayaa", climate: "desert",
-    setting: "in the Wadi al-Hayat, between the Ubari sand sea and the Messak plateau", wind: "the ghibli" },
+    setting: "in the Wadi al-Hayat, between the Ubari sand sea and the Messak plateau", wind: "the ghibli", ccSuffix: true },
   "ly/murzuk": { adm: "Murzuq", climate: "desert",
     setting: "on the northern edge of the Murzuq sand sea", wind: "the ghibli" },
   "ly/al-jawf": { adm: "Kufra", climate: "desert",
@@ -817,7 +871,7 @@ export const NAFRICA_EN_CITIES: Readonly<Record<string, NaCityFacts>> = {
   "mr/tevragh-zeina": { adm: "Nouakchott", climate: "sahel",
     setting: "in the western quarters of Nouakchott, towards the shore", wind: "the harmattan" },
   "mr/atar": { adm: "Adrar", climate: "desert",
-    setting: "at the foot of the Adrar plateau, where the road to the old caravan towns begins", wind: "the harmattan" },
+    setting: "at the foot of the Adrar plateau, where the road to the old caravan towns begins", wind: "the harmattan", ccSuffix: true },
   "mr/boutilimitt": { adm: "Trarza", climate: "sahel",
     setting: "on the sandy plain east of the Senegal delta", wind: "the harmattan" },
   "mr/tekane": { adm: "Trarza", climate: "sahel",

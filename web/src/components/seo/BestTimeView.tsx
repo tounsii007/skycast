@@ -56,7 +56,7 @@ import { gbCityCopy } from "@/lib/seo/gb-city-copy";
 import { gbViewTitle } from "@/lib/seo/gb-city-copy";
 import { usViewTitle } from "@/lib/seo/us-city-copy";
 import { capitalCityCopy, capitalViewTitle } from "@/lib/seo/capital-city-copy";
-import { naCityCopy } from "@/lib/seo/nafrica-en-city-copy";
+import { naCityCopy, naViewTitle } from "@/lib/seo/nafrica-en-city-copy";
 import { auCityCopy, auViewTitle } from "@/lib/seo/au-city-copy";
 import { CitySuggestions } from "@/components/seo/CitySuggestions";
 import { ShuffledDestinations } from "@/components/seo/ShuffledDestinations";
@@ -216,6 +216,13 @@ export async function bestTimeMetadata(segments: string[], lang: string): Promis
   const title = gbViewTitle("besttime", p.name, lang, { countryCode: p.countryCode, slug: p.slug })
     ?? usViewTitle("besttime", p.name, lang, { countryCode: p.countryCode, slug: p.slug })
     ?? auViewTitle("besttime", p.name, lang, { name: p.name, countryCode: p.countryCode, slug: p.slug })
+    // Und fuer Nordafrika auf Englisch, aber NUR fuer 60 der 286 Orte: `best time to visit` ist
+    // ueber die zwoelf Monatsorte 7 von 12 auf Rang 1, und `best month` kam dort 8 von 12 LEER
+    // zurueck — „Best Month" ist also nicht die Wendung. Fuer die uebrigen 226 antwortet
+    // naViewTitle absichtlich `undefined`: ihre Leiter wuerde die gemeinsame Vorlage Wort fuer
+    // Wort wiederholen, und eine Dopplung ist keine Verbesserung. Siehe
+    // lib/seo/nafrica-en-city-copy (naViewTitle, der `besttime`-Zweig).
+    ?? naViewTitle("besttime", p.name, lang, { name: p.name, countryCode: p.countryCode, slug: p.slug })
     ?? capitalViewTitle("besttime", p.name, lang, { name: p.name, countryCode: p.countryCode, slug: p.slug })
     ?? nlViewTitle("besttime", p.name, lang, { name: p.name, countryCode: p.countryCode, slug: p.slug })
     // Und auf Finnisch, aus demselben Grund wie im Niederlaendischen: „ilmasto <kaupunki>" ist

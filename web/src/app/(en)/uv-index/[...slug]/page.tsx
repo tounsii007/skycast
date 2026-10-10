@@ -18,6 +18,7 @@ import { gbViewTitle } from "@/lib/seo/gb-city-copy";
 import { usViewTitle } from "@/lib/seo/us-city-copy";
 import { capitalViewTitle } from "@/lib/seo/capital-city-copy";
 import { auViewTitle } from "@/lib/seo/au-city-copy";
+import { naViewTitle } from "@/lib/seo/nafrica-en-city-copy";
 import { UvIndex } from "@/components/seo/UvIndex";
 
 export const revalidate = 1800;
@@ -45,6 +46,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = gbViewTitle("uv", cityTitle, "en", city)
     ?? usViewTitle("uv", cityTitle, "en", city)
     ?? auViewTitle("uv", cityTitle, "en", city)
+    // North Africa in English. "Sun Safety", which the shared template says, is 0 of 20 lists;
+    // `uv index today` is the phrase. Six of the twenty places also ask for a MONTH here and
+    // UvIndex has no monthly series, so this ladder does not promise one. See
+    // lib/seo/nafrica-en-city-copy (naViewTitle).
+    ?? naViewTitle("uv", cityTitle, "en", city)
     ?? capitalViewTitle("uv", cityTitle, "en", city) ?? ps("en", "uv.metaTitle", { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.

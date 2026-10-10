@@ -61,7 +61,7 @@ import { gbCityCopy } from "@/lib/seo/gb-city-copy";
 import { gbViewTitle } from "@/lib/seo/gb-city-copy";
 import { usViewTitle } from "@/lib/seo/us-city-copy";
 import { capitalCityCopy, capitalViewTitle } from "@/lib/seo/capital-city-copy";
-import { naCityCopy } from "@/lib/seo/nafrica-en-city-copy";
+import { naCityCopy, naViewTitle } from "@/lib/seo/nafrica-en-city-copy";
 import { auCityCopy, auViewTitle } from "@/lib/seo/au-city-copy";
 
 const round = (n: number) => Math.round(n);
@@ -128,6 +128,12 @@ export async function climateCityMetadata(slug: string, lang: PageLang): Promise
     ?? alpineViewTitle("climate", cityLoc, lang, r.city)
     ?? deViewTitle("climate", cityLoc, lang, r.city)
     ?? auViewTitle("climate", cityLoc, lang, r.city)
+    // Und fuer Aegypten, Libyen, Mauretanien und die Westsahara auf Englisch, wo `weather by
+    // month` der STAERKSTE Nebenansichtsbegriff des ganzen Marktes ist: 11 von 20 auf Rang 1 im
+    // eigenen Praefixraum und 9 von 12 auf Rang 1 ueber die Monatsorte. Von den zwoelf Praefixen,
+    // die fuer diese Schicht gesondet wurden, kamen sieben ueberwiegend LEER zurueck — dieser
+    // nicht. Siehe lib/seo/nafrica-en-city-copy (naViewTitle).
+    ?? naViewTitle("climate", cityLoc, lang, r.city)
     ?? capitalViewTitle("climate", cityLoc, lang, r.city)
     ?? itViewTitle("climate", cityLoc, lang, r.city)
     // I po polsku, bo „klimat <miasto>" to w polskim wyszukiwaniu KLIMATYZACJA: zapytane dla
