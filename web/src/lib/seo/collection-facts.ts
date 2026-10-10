@@ -65,6 +65,10 @@ const FAMILY: Record<string, string> = {
   seaTop: "sea",
 };
 
+/** Die Familiennamen selbst — damit eine Seite, die ihr Thema benennt (`prefer` in
+ *  `composeCollectionProse`), sich nicht vertippen kann und ein Waechter es merkt. */
+export const FACT_FAMILIES: readonly string[] = Object.freeze([...new Set(Object.values(FAMILY))].sort());
+
 /** Ab hier lohnt der Satz. Unter diesen Schwellen sagt die Zahl nichts, was der Leser nicht
  *  ohnehin annimmt — „1 K Unterschied zwischen zwei Straenden" ist kein Fakt, sondern Rauschen. */
 const MIN_SPREAD_K = 4;
@@ -325,13 +329,36 @@ export function composeCollectionProse(
   skip?: ReadonlySet<string>,
   /** Platz dieser Seite in einer kleinen, aufzaehlbaren Menge — siehe `pickPhrasing`. */
   slot?: number,
+  /**
+   * Die Familie(n), mit denen DIESE Seite fuehren soll — ihr eigenes Thema.
+   *
+   * Warum: die Aussagekraft allein kennt das Thema der Seite nicht. /flood-risk fuehrte damit
+   * am 01.10.2026 mit einem Temperatur-Satz („Denver at 29° and London at 13° are 16° apart
+   * today") und sagte ueber Hochwasser kein Wort — auf einer Seite, die Hochwasserrisiko
+   * heisst. Dieselbe Mechanik setzte auf /ski-weather und /weather-news denselben Satztyp an
+   * den Anfang, weil die Fakten aus EINEM Topf kommen.
+   *
+   * Es ist bewusst eine REIHENFOLGE und kein Filter: hat die Seite heute keinen Fakt ihrer
+   * Familie (es regnet nirgends), tritt der naechststarke an — lieber ein Satz ueber die
+   * Temperatur als gar keiner. Nur stehen darf er dann nicht mehr an erster Stelle, wenn ein
+   * eigener da ist.
+   */
+  prefer?: readonly string[],
 ): string {
   const usable = facts.filter((f) => [f.kind, `${f.kind}.2`, `${f.kind}.3`].some((k) => !skip?.has(k) && dict[k]));
   if (!usable.length) return "";
   const seed = stableHash(seedKey);
+  const pref = new Set(prefer ?? []);
   const ranked = usable
     .map((f, i) => ({ f, jitter: ((seed >>> (i % 8)) & 0xff) / 4096 }))
-    .sort((x, y) => y.f.salience + y.jitter - (x.f.salience + x.jitter));
+    .sort((x, y) => {
+      // Erst das Thema der Seite, dann die Aussagekraft. Das Zittern bleibt INNERHALB der
+      // Gruppe: es darf zwei fast gleich starke Fakten tauschen, aber nicht das Thema kippen.
+      const px = pref.has(x.f.family) ? 1 : 0;
+      const py = pref.has(y.f.family) ? 1 : 0;
+      if (px !== py) return py - px;
+      return y.f.salience + y.jitter - (x.f.salience + x.jitter);
+    });
 
   const picked: CollFact[] = [];
   const families = new Set<string>();

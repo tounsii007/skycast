@@ -22,8 +22,8 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { stripComments } from "../api/strip-comments";
 import { COLLECTION_FACT_TEMPLATES } from "./collection-facts-locales";
-import { PHRASING_ORDER, pickPhrasing } from "./collection-facts";
-import { VIEW_PROSE_SLOTS } from "@/components/seo/ViewHubLive";
+import { PHRASING_ORDER, pickPhrasing, composeCollectionProse, FACT_FAMILIES, type CollFact } from "./collection-facts";
+import { VIEW_PROSE_SLOTS, VIEW_LEAD_FAMILIES } from "@/components/seo/ViewHubLive";
 
 const SRC = resolve(process.cwd(), "src");
 
@@ -142,6 +142,64 @@ describe("Ansichts-Hubs: die Formulierung wird reihum vergeben", () => {
     const unknownSlot = (v: string) => (VIEW_PROSE_SLOTS.indexOf(v) < 0 ? undefined : VIEW_PROSE_SLOTS.indexOf(v));
     expect(unknownSlot("erfundene-ansicht")).toBeUndefined();
     expect(unknownSlot(VIEW_PROSE_SLOTS[0])).toBe(0);
+  });
+
+  // ── Das Thema der Seite fuehrt ────────────────────────────────────────────────────────────
+  //
+  // /flood-risk eroeffnete am 01.10.2026 mit einem Temperatur-Satz. Die Aussagekraft allein
+  // kennt den Gegenstand der Seite nicht; `prefer` stellt ihn davor.
+  describe("jede Ansicht fuehrt mit ihrem eigenen Thema", () => {
+    it("jede Ansicht hat eine Leitfamilie — und keine zu viel", () => {
+      const named = Object.keys(VIEW_LEAD_FAMILIES);
+      expect(VIEW_PROSE_SLOTS.filter((v) => !named.includes(v)), "Ansicht ohne Leitfamilie").toEqual([]);
+      expect(named.filter((v) => !VIEW_PROSE_SLOTS.includes(v)), "Leitfamilie fuer eine Ansicht, die es nicht gibt").toEqual([]);
+    });
+
+    it("nennt nur Familien, die es wirklich gibt", () => {
+      for (const [view, fams] of Object.entries(VIEW_LEAD_FAMILIES)) {
+        expect(fams.length, `${view}: leere Leitfamilie`).toBeGreaterThan(0);
+        for (const f of fams) expect(FACT_FAMILIES, `${view}: Familie „${f}" steht in keinem Fakt`).toContain(f);
+      }
+    });
+
+    it("stellt den eigenen Fakt vor den LAUTEREN fremden", () => {
+      // Genau die Lage vom 01.10.: ein Temperatur-Fakt mit hoher Aussagekraft, ein
+      // Regen-Fakt mit niedriger. Ohne Thema gewinnt die Temperatur — mit Thema der Regen.
+      const facts: CollFact[] = [
+        { kind: "spread", salience: 0.95, family: "temp", vars: { warm: "Denver", warmT: "29°", cool: "London", coolT: "13°", delta: "16°" } },
+        { kind: "dryCount", salience: 0.20, family: "rain", vars: { dry: "9", total: "12" } },
+      ];
+      const ohne = composeCollectionProse(COLLECTION_FACT_TEMPLATES.en, facts, "view:flood-risk", 1);
+      const mit = composeCollectionProse(COLLECTION_FACT_TEMPLATES.en, facts, "view:flood-risk", 1, " ", "en", undefined, undefined, ["rain"]);
+      expect(ohne, "ohne Thema sollte die lautere Temperatur fuehren — sonst misst dieser Test nichts").toContain("Denver");
+      expect(mit, "mit Thema muss der Regen fuehren").toContain("9");
+      expect(mit, "mit Thema darf die Temperatur nicht mehr vorn stehen").not.toContain("Denver");
+    });
+
+    it("schweigt nicht, wenn die Seite heute keinen eigenen Fakt hat", () => {
+      // Kein Regen-Fakt vorhanden: lieber ein Temperatur-Satz als ein leerer Absatz.
+      const nurTemp: CollFact[] = [
+        { kind: "spread", salience: 0.9, family: "temp", vars: { warm: "Denver", warmT: "29°", cool: "London", coolT: "13°", delta: "16°" } },
+      ];
+      const got = composeCollectionProse(COLLECTION_FACT_TEMPLATES.en, nurTemp, "view:flood-risk", 3, " ", "en", undefined, undefined, ["rain"]);
+      expect(got).toContain("Denver");
+    });
+
+    it("ohne Thema bleibt die Reihenfolge, wie sie war", () => {
+      // Die Laender- und Kontinent-Hubs geben kein Thema an. Ihre Prosa darf sich durch diese
+      // Aenderung nicht verschieben — eine Regel, die nur an ihren Zielfaellen geprueft wird,
+      // hat hier schon vier Seiten gebrochen, waehrend zehn gruen aussahen.
+      const facts: CollFact[] = [
+        { kind: "spread", salience: 0.95, family: "temp", vars: { warm: "A", warmT: "29°", cool: "B", coolT: "13°", delta: "16°" } },
+        { kind: "dryCount", salience: 0.20, family: "rain", vars: { dry: "9", total: "12" } },
+        { kind: "windTop", salience: 0.50, family: "wind", vars: { name: "C", wind: "40 km/h" } },
+      ];
+      const a = composeCollectionProse(COLLECTION_FACT_TEMPLATES.en, facts, "beach:country:spain", 3);
+      const b = composeCollectionProse(COLLECTION_FACT_TEMPLATES.en, facts, "beach:country:spain", 3, " ", "en", undefined, undefined, undefined);
+      expect(a).toBe(b);
+      // Und die Aussagekraft entscheidet weiterhin: Temperatur (0,95) vor Wind (0,50).
+      expect(a.indexOf("29°")).toBeLessThan(a.indexOf("40 km/h"));
+    });
   });
 
   it("ein negativer oder zu grosser Platz greift nicht daneben", () => {

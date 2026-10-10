@@ -62,6 +62,41 @@ export const VIEW_PROSE_SLOTS: readonly string[] = Object.freeze([
 ]);
 
 /**
+ * Womit jede Ansicht FUEHRT — ihr eigenes Thema (Familiennamen aus `FACT_FAMILIES`).
+ *
+ * Der Befund, der das noetig machte: /flood-risk eroeffnete am 01.10.2026 mit „Denver at 29°
+ * and London at 13° are 16° apart today" und sagte ueber Hochwasser kein Wort. Die
+ * Aussagekraft allein kennt den Gegenstand der Seite nicht — zwoelf Hubs ziehen aus EINEM
+ * Faktentopf, und wer am lautesten ist, gewinnt, egal worum es auf der Seite geht.
+ *
+ * Es ist eine REIHENFOLGE, kein Filter: regnet es heute nirgends, fuehrt /flood-risk eben
+ * doch mit der Temperatur, statt zu schweigen. Nur steht sie dann nicht mehr vorn, wenn ein
+ * eigener Fakt da ist.
+ *
+ * Mehrere Familien heissen „in dieser Rangfolge gleich gut" — fuer /travel-weather zaehlt
+ * Sonne UND Trockenheit, und welche der beiden heute etwas hergibt, entscheiden die Werte.
+ *
+ * Fuer die sechs Ansichten, deren Gegenstand WIRKLICH die Temperatur ist (Vergleich,
+ * Rueckblick, stuendlich, Langfrist, News, Rekorde), steht hier `temp` — das ist kein
+ * Verlegenheitswert. Dass sie trotzdem nicht gleich klingen, besorgt die Reihum-Vergabe der
+ * Formulierungen (siehe VIEW_PROSE_SLOTS) und der je Ansicht eigene Staedtepool.
+ */
+export const VIEW_LEAD_FAMILIES: Readonly<Record<string, readonly string[]>> = Object.freeze({
+  "cities": ["geo"],
+  "compare": ["temp"],
+  "flood-risk": ["rain"],
+  "history": ["temp"],
+  "hourly": ["temp"],
+  "longrange": ["temp"],
+  "news": ["temp"],
+  "nowcast": ["rain"],
+  "outdoor": ["rain", "uv"],
+  "records": ["temp"],
+  "river-weather": ["rain"],
+  "travel": ["uv", "rain"],
+});
+
+/**
  * Die Staedte dieser Ansicht, mit Koordinaten — und ZWEI Quellen, weil die erste ausfallen darf.
  *
  * Der erste Entwurf hing allein an `topWorldCities` (Java-Ortsspeicher). Faellt der aus, gibt er
@@ -166,6 +201,7 @@ export async function ViewHubLive({
     // -1 (Ansicht nicht gelistet) heisst bewusst „kein Platz" und faellt auf den Hash zurueck,
     // statt alle Unbekannten auf Platz 0 zu stapeln. Der Waechter macht das Fehlen rot.
     slot: VIEW_PROSE_SLOTS.indexOf(view) < 0 ? undefined : VIEW_PROSE_SLOTS.indexOf(view),
+    prefer: VIEW_LEAD_FAMILIES[view],
   });
 
   const rows = picked.map((c, i) => ({

@@ -137,6 +137,8 @@ export async function collectionLive(opts: {
   geoAll?: Array<{ name: string; lat: number; lon: number; elevationM?: number }>;
   /** Platz in einer kleinen, aufzaehlbaren Seitenmenge — siehe `collectionProse`. */
   slot?: number;
+  /** Die Familie(n), mit denen diese Seite fuehren soll — siehe composeCollectionProse. */
+  prefer?: readonly string[];
 }): Promise<CollectionLive> {
   const { entries, lang, vertical, region, seedKey } = opts;
   const total = opts.total === null ? null : opts.total ?? entries.length;
@@ -229,6 +231,7 @@ export async function collectionLive(opts: {
       total,
       geoAll: opts.geoAll,
       slot: opts.slot,
+      prefer: opts.prefer,
     }),
   };
 }
@@ -256,6 +259,8 @@ export function collectionProse(
      * Hunderte Seiten verteilt der Hash sauber, eine Reihenfolge gibt es dort gar nicht.
      */
     slot?: number;
+    /** Die Familie(n), mit denen diese Seite fuehren soll — siehe composeCollectionProse. */
+    prefer?: readonly string[];
   },
 ): string {
   const { lang, vertical, region, seedKey } = o;
@@ -297,5 +302,5 @@ export function collectionProse(
   // Koreanisch setzt zwischen Saetzen sehr wohl ein Leerzeichen — nur ja und zh nicht.
   const glue = lang === "ja" || lang === "zh" ? "" : " ";
   const skip = vertical === "mountain" || vertical === "ski" ? MOUNTAIN_SKIP : undefined;
-  return [lead, composeCollectionProse(dict, facts, seedKey, 3, glue, lang, skip, o.slot)].filter(Boolean).join(glue);
+  return [lead, composeCollectionProse(dict, facts, seedKey, 3, glue, lang, skip, o.slot, o.prefer)].filter(Boolean).join(glue);
 }
