@@ -560,7 +560,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
         {/* The place's own evergreen paragraph (sun geometry, latitude, day length). It needs no
             climate brief at all and was being thrown away with it — the degraded page is where a
             paragraph of real, place-specific text is worth MOST, not least. */}
-        <ViewProse paragraphs={[sunContext, deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, capContext, naContext, auContext, nlContext, plContext, fiContext, itContext, esContext, jaContext, elContext, ruContext, svContext, trContext, daContext]} />
+        <ViewProse paragraphs={[sunContext, deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, brContext, lusoContext, capContext, naContext, auContext, nlContext, plContext, fiContext, itContext, esContext, jaContext, elContext, ruContext, svContext, trContext, daContext]} />
         <div className="flex flex-wrap gap-2">
           {climateHref && secondaryIndexable && (
             <Link href={climateHref} className="chip">{t("unavailableLink")}</Link>
@@ -961,8 +961,13 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
       {holidayPool.length > 0 && (
         <HolidayCompareStrip pool={holidayPool} initial={holidayInitial} lang={lang} />
       )}
-      {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[sunContext, deContext, alpineContext, usContext, gbContext, frContext, ptContext, capContext, auContext, nlContext, fiContext, itContext, esContext, jaContext, elContext, svContext, trContext]} />
+      {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse.
+          DIESE LISTE UND DIE DES DEGRADIERTEN ZWEIGS (oben) MUESSEN DIESELBEN SEIN. Sie waren es
+          nicht: jede neue Sprachschicht wurde in die ERSTE Liste der Datei eingehaengt, und das
+          ist die des Fallbacks — der volle Zweig, den fast jeder Besucher sieht, verlor so
+          Maghreb, Nordafrika, Polnisch, Russisch und Daenisch. `view-prose-wiring.test.ts`
+          vergleicht die Listen jetzt Zeichen fuer Zeichen. */}
+      <ViewProse paragraphs={[sunContext, deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, brContext, lusoContext, capContext, naContext, auContext, nlContext, plContext, fiContext, itContext, esContext, jaContext, elContext, ruContext, svContext, trContext, daContext]} />
       <FaqList faqs={faqs} lang={lang} />
       {/* Single pre-footer ad (the mid-page unit above already covers this page); keeps ad
           density — and CLS/CWV headroom — sensible on an otherwise strong SEO page. */}
