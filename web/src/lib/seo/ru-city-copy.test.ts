@@ -167,6 +167,16 @@ describe("russische Ortsschicht: Tabelle und Formregeln", () => {
       // Und wo der Fluss so heißt wie der Ort, MUSS er das Gattungswort tragen: ohne «река»
       // rendert die Flussvorlage «Погода на Воркуте в Воркуте».
       if (f.river === f.nom) expect(f.river, `${slug}: Fluss heißt wie der Ort und trägt kein «река»`).toMatch(/^река /u);
+      // UND DER GENITIV DARF NICHT DER NOMINATIV SEIN. «выше по течению Ирелях» und „в бассейне
+      // Ирелях" standen so im Abzug, weil riverGen aus Versehen den Nominativ trug — der
+      // Platzhalter war gefüllt, der Kasus falsch, und kein Wächter sah es. Drei Flüsse sind
+      // wirklich undeklinierbar und stehen hier NAMENTLICH; bei allen anderen muss der Genitiv
+      // sich vom Nominativ unterscheiden, sobald der Fluss nicht das Gattungswort trägt (hinter
+      // «река» bleibt der Name stehen: «реки Воронеж»).
+      const UNDEKLINIERBAR = new Set(["Уссури", "Псезуапсе"]);
+      if (f.riverGen && !f.river!.startsWith("река ") && !UNDEKLINIERBAR.has(f.river!)) {
+        expect(f.riverGen, `${slug}: riverGen ist der Nominativ «${f.river}»`).not.toBe(f.river);
+      }
     }
   });
 });
@@ -328,6 +338,133 @@ describe("russische Ortsschicht: jede Vorlage für jeden Ort", () => {
     expect(befunde, befunde.join(" · ")).toHaveLength(0);
   });
 
+  it("setzt in keiner Vorlage ein Pronomen auf den ORTSNAMEN", () => {
+    // Die Kehrseite des Geschlechts-Wächters: ein Pronomen, dessen Bezugswort {N} oder {vP} ist,
+    // kann hier nicht richtig werden, weil diese Schicht das Geschlecht des NAMENS nicht führt.
+    // Zwei solche Vorlagen gab es, und beide sind gestrichen; diese Zusage hält sie draußen.
+    const befunde: string[] = [];
+    for (const view of RU_CITY_VIEWS) {
+      for (let i = 0; i < 3; i++) {
+        const v = RU_CITY_VORLAGEN[view][i];
+        for (const w of ["{ego}", "{nego}", "его положением", "её положением", "для него не фон", "для неё не фон"]) {
+          if (v.includes(w)) befunde.push(`${view}/${i}: «${w}»`);
+        }
+      }
+    }
+    expect(befunde, befunde.join(" · ")).toHaveLength(0);
+  });
+
+  it("behauptet in keiner Vorlage, der Ort sei eine STADT", () => {
+    // Die vierte Klasse aus dem Abzug, gefunden am 10.10.2026 beim LESEN und von keinem der
+    // damals 39 Wächter gesehen: in 39 Vorlagen stand das Wort «город» als LITERAL — „Город
+    // стоит {set}", „город усиливает сам", „не в самом городе", „разница между городом и
+    // окрестными высотами". Für die 329 Städte ab 50.000 war das richtig. Mit dem Band darunter
+    // kamen 13 Stanizen, 4 Dörfer und 14 Siedlungen dazu, und «Город стоит на Челбасе» über
+    // станица Каневская ist eine falsche Aussage über den Ort
+    // ([[vorlage-darf-die-ortsklasse-nicht-behaupten]]).
+    //
+    // Die Klasse kommt jetzt aus `klasse` und der Paradigmentabelle. Geprüft wird die
+    // EIGENSCHAFT, nicht die Zahl: jede «город»-Form in einer Vorlage muss in dieser Liste
+    // stehen, und die Liste enthält ausschließlich Wendungen, die über STÄDTE IM ALLGEMEINEN
+    // sprechen und nicht über diesen Ort.
+    const GENERISCH = [
+      "от соседних городов",
+      "Для российских городов",
+      "по которой российские города отличаются",
+      "разделяет два города одной широты",
+    ];
+    const befunde: string[] = [];
+    for (const view of RU_CITY_VIEWS) {
+      for (let i = 0; i < 3; i++) {
+        let v = RU_CITY_VORLAGEN[view][i];
+        for (const g of GENERISCH) v = v.split(g).join("§");
+        for (const m of v.matchAll(/[Гг]ород[а-яё]*/gu)) befunde.push(`${view}/${i}: «${m[0]}»`);
+      }
+    }
+    expect(befunde, befunde.join(" · ")).toHaveLength(0);
+  });
+
+  it("nennt jeden Ort mit eigener Klasse NIE «город» im gerenderten Text", () => {
+    // Die Gegenprobe zur Vorlagenprüfung, und die wichtigere: sie liest den FERTIGEN Absatz.
+    // Eine Vorlage, die das Wort über einen neuen Weg wieder einschleppt, fällt hier auf, auch
+    // wenn sie die Liste oben umgeht.
+    const mitKlasse = SLUGS.filter((s) => RU_CITY_FACTS[s].klasse);
+    expect(mitKlasse.length, "keine Zeile trägt eine Ortsklasse — greift das Feld noch?").toBeGreaterThan(20);
+    const befunde: string[] = [];
+    for (const slug of mitKlasse) {
+      const f = RU_CITY_FACTS[slug];
+      for (const view of RU_CITY_VIEWS) {
+        for (let i = 0; i < 3; i++) {
+          let t = ruVorlage(view, i, f);
+          if (t === undefined) continue;
+          for (const g of ["соседних городов", "российских городов", "российские города", "два города одной широты"]) {
+            t = t.split(g).join("§");
+          }
+          const m = t.match(/[Гг]ород[а-яё]*/u);
+          if (m) befunde.push(`${slug}/${view}/${i}: «${m[0]}»`);
+        }
+      }
+    }
+    expect(befunde, befunde.join(" · ")).toHaveLength(0);
+  });
+
+  it("stellt Pronomen, Reflexivum und Possessivum auf das Geschlecht der Klasse", () => {
+    // «станица» ist feminin, «село» neutrum, und das zieht FÜNF Wörter mit, nicht eines. Die
+    // ersten beiden fand der Wächter, die restlichen drei erst das LESEN des Abzugs:
+    //
+    //     «Он стоит {set}»                 → Она / Оно
+    //     «{kl} усиливает сам»             → сама / само   ← gelesen: «село усиливает сам»
+    //     «не в самом {klP}»               → самой
+    //
+    // Keiner dieser Fehler ist für einen Platzhalter-Test sichtbar: der Platzhalter IST gefüllt,
+    // nur das Wort daneben steht im falschen Geschlecht. Geprüft wird darum die NAHT — die drei
+    // Wendungen mit der jeweils FALSCHEN Form, aufgebaut aus den Formen der anderen Klassen
+    // ([[das-mass-ist-die-naht-nicht-der-text]]).
+    //
+    // ZWEI WEITERE PRONOMEN STANDEN IN DEN VORLAGEN und sind nicht hierher gewandert, sondern
+    // GESTRICHEN worden, und der Grund gehört zu dieser Lehre: «объясняется его положением» und
+    // «река для него не фон» beziehen sich auf den NAMEN, nicht auf das Gattungswort — und der
+    // Name hat sein eigenes Geschlecht (Новая Усмань weiblich, Мостовской männlich, Экажево
+    // sächlich, Вятские Поляны Plural). Diese Form wäre also eine SECHSTE Spalte für alle 676
+    // Zeilen, mit der -ь-Klasse (Пермь weiblich gegen Ярославль männlich) und den
+    // zusammengesetzten Namen als Fallen. Beide Vorlagen sagen jetzt «положением {klG}» und
+    // «для {klG}» und brauchen kein Pronomen. Ein Pronomen, dessen Bezugswort der Ortsname ist,
+    // gehört nicht in diese Vorlagen.
+    const FORMEN: Record<string, { pron: string; sam: string; samP: string }> = {
+      "посёлок": { pron: "Он", sam: "сам", samP: "самом" },
+      "станица": { pron: "Она", sam: "сама", samP: "самой" },
+      "село": { pron: "Оно", sam: "само", samP: "самом" },
+    };
+    const befunde: string[] = [];
+    for (const slug of SLUGS) {
+      const f = RU_CITY_FACTS[slug];
+      if (!f.klasse) continue;
+      const soll = FORMEN[f.klasse];
+      expect(soll, `${f.klasse} hat keine Formen hinterlegt`).toBeTruthy();
+      const falsch: string[] = [];
+      for (const k of Object.keys(FORMEN)) {
+        if (k === f.klasse) continue;
+        const a = FORMEN[k];
+        if (a.pron !== soll.pron) falsch.push(`${a.pron} стоит`);
+        // MIT dem Schlusspunkt, und das ist kein Schönheitsschritt: «сама» ENTHÄLT «сам» als
+        // Teilzeichenkette, und eine Wortgrenze gibt es hier nicht — `` ist in JavaScript über
+        // [A-Za-z0-9_] definiert und kennt keine kyrillische ([[waechter-wortgrenze-ist-ascii]]).
+        // Die erste Fassung dieses Wächters meldete darum alle 17 Stanizen und Dörfer, obwohl im
+        // Text korrekt «усиливает сама.» stand. Der Punkt ist die Grenze, die es hier gibt.
+        if (a.sam !== soll.sam) falsch.push(`усиливает ${a.sam}.`);
+        if (a.samP !== soll.samP) falsch.push(`в ${a.samP} ${FORMEN[f.klasse] && f.klasse === "станица" ? "станице" : f.klasse === "село" ? "селе" : "посёлке"}`);
+      }
+      for (const view of RU_CITY_VIEWS) {
+        for (let i = 0; i < 3; i++) {
+          const t = ruVorlage(view, i, f);
+          if (!t) continue;
+          for (const w of falsch) if (t.includes(w)) befunde.push(`${slug}/${view}/${i} (${f.klasse}): «${w}»`);
+        }
+      }
+    }
+    expect(befunde, befunde.join(" · ")).toHaveLength(0);
+  });
+
   it("hat in JEDER Vorlage einen ortseigenen Platzhalter", () => {
     // Neun britische Städte bedienten 18 Ansichten mit EINER Vorlage, weil ein Gating-Platzhalter
     // leer blieb und die Streuung verschwand ([[gating-platzhalter-frisst-die-streuung]]). Ohne
@@ -461,16 +598,26 @@ describe("russische Ortsschicht: der Titel", () => {
   it("opfert «по часам» vor «сегодня» und nennt die zwei Orte, die beide verlieren", () => {
     // Die Reihenfolge der Leiter ist gemessen: «погода сегодня» steht auf Trends bei 62,0,
     // «погода по часам» bei 6,3. Also fällt zuerst das schwächere Wort. Über die 169 Orte:
-    // 101 tragen alle drei Begriffe, 66 verlieren «по часам», und genau ZWEI fallen bis auf die
-    // letzte Stufe, weil ihr Präpositiv 20 und 25 Zeichen lang ist. Die beiden stehen hier
-    // NAMENTLICH — eine spätere Charge, die einem dritten Ort «сегодня» nimmt, wird rot und muss
-    // gelesen werden ([[waechter-prueft-die-falsche-grundgesamtheit]]).
+    // 101 tragen alle drei Begriffe, 66 verlieren «по часам», und nur die LÄNGSTEN Präpositive
+    // fallen bis auf die letzte Stufe. Sie stehen hier NAMENTLICH — eine spätere Charge, die
+    // einem weiteren Ort «сегодня» nimmt, wird rot und muss gelesen werden
+    // ([[waechter-prueft-die-falsche-grundgesamtheit]]).
+    //
+    // Die Schranke ist nachgerechnet und keine Schätzung: die doppelpunktlose Stufe kostet
+    // «Погода в » (9) + Präpositiv + « сегодня и на 10 дней» (21), passt also bis einschließlich
+    // 19 Zeichen ins Budget von 49. Darüber liegen genau diese vier —
+    //
+    //     Петропавловске-Камчатском   25        Комсомольске-на-Амуре      21
+    //     Железногорске-Илимском      22        Николаевске-на-Амуре       20
+    //                                           Переславле-Залесском       20
+    //
+    // Alle vier sind zusammengesetzte Namen mit Bindestrich oder Beiwort, und alle vier behalten
+    // «на 10 дней» — das ist die Eigenschaft, die der Wächter darüber prüft.
     const ohneSegodnja = SLUGS.filter((s) => !(ruCityTitle("ru", ort(s)) ?? "").includes("сегодня"));
-    // Genau ZWEI, und die Zahl ist nach dem Wachstum auf 329 Orte neu gerechnet: ohne die
-    // doppelpunktlose Zwischenstufe wären es vier gewesen (dazu Каменск-Шахтинский und
-    // Славянск-на-Кубани, beide 19 Zeichen im Präpositiv und damit genau ein Zeichen über der
-    // Stufe mit Doppelpunkt). Diese zwei bleiben, weil ihr Präpositiv 21 und 25 Zeichen hat.
-    expect([...ohneSegodnja].sort()).toEqual(["komsomolsk-on-amur", "petropavlovsk-kamchatsky"]);
+    // Nach dem Wachstum auf das Band unter 50.000 sind es FÜNF: Каменск-Шахтинский und
+    // Славянск-на-Кубани halten sich mit 19 Zeichen gerade noch auf der doppelpunktlosen
+    // Zwischenstufe, Николаевск-на-Амуре und Переславль-Залесский mit 20 nicht mehr.
+    expect([...ohneSegodnja].sort()).toEqual(["komsomolsk-on-amur", "nikolayevsk-on-amure", "pereslavl-zalesskiy", "petropavlovsk-kamchatsky", "zheleznogorsk-ilimskiy"]);
     // Und das schwächere Wort darf fehlen, aber nie bei einem Ort, bei dem noch Platz dafür wäre:
     // wo «по часам» fehlt, passt die vollste Stufe NICHT ins Budget.
     for (const slug of SLUGS) {
@@ -513,10 +660,24 @@ describe("die beiden Formen, die nur das PAAR kennt", () => {
     // «Набережные Челны стоЯТ», «Чебоксары стоЯТ». Der Entwurf schrieb „Набережные Челны стоит".
     // Die Liste wuchs mit jeder Charge, und beim dritten Mal hat dieser Test sie wieder
     // überholt. Also wird sie nicht mehr gepflegt, sondern HERGELEITET: ein Name auf -ы oder -и
-    // ist im Russischen ein Plural — außer den vier, die es namentlich nicht sind. Тольятти,
-    // Сочи und Нерюнгри sind undeklinierbare Singulare, und Славянск-на-Кубани endet nur
-    // deshalb auf -и, weil sein Flussname es tut; der Kopf des Namens ist Singular.
-    const KEIN_PLURAL = new Set(["Тольятти", "Сочи", "Нерюнгри", "Славянск-на-Кубани"]);
+    // ist im Russischen ein Plural — außer den SIEBEN, die es namentlich nicht sind. Тольятти,
+    // Сочи und Нерюнгри sind undeklinierbare Singulare, und Славянск-на-Кубани wie
+    // Камень-на-Оби enden nur deshalb auf -и, weil ihr Flussname es tut; der Kopf des Namens ist
+    // Singular («в Камне-на-Оби», an ru.wikipedia gegengelesen: Камня-на-Оби, Камне-на-Оби,
+    // Камню-на-Оби, kein einziges Камнях).
+    //
+    // Лабытнанги und Шали sind der dritte Fall: undeklinierbar UND im Singular konstruiert.
+    // Gemessen an der Volltextsuche von ru.wikipedia (`insource:`), weil das Augenmaß hier
+    // zweimal in die falsche Richtung gezeigt hat:
+    //
+    //     «в Лабытнанги» 11  gegen «в Лабытнангах»  4     «Лабытнанги находится» 4 gegen
+    //                                                     «Лабытнанги находятся» 0
+    //     «в Шали»       78  gegen «в Шалях»        0     «Шали расположен»      1
+    //
+    // Ohne diese beiden Zeilen stünde «Лабытнанги стоят» und «Шали лежат» im Absatz — ein
+    // Numerusfehler, den der Platzhalter-Test nicht sieht, weil der Platzhalter korrekt gefüllt
+    // ist. Die Herleitung aus der Endung bleibt, die Ausnahmen bleiben NAMENTLICH.
+    const KEIN_PLURAL = new Set(["Тольятти", "Сочи", "Нерюнгри", "Славянск-на-Кубани", "Камень-на-Оби", "Лабытнанги", "Шали"]);
     const soll = new Set(SLUGS
       .map((s) => RU_CITY_FACTS[s].nom)
       .filter((n) => /[ыи]$/u.test(n) && !KEIN_PLURAL.has(n)));
