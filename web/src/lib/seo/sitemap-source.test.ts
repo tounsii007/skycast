@@ -81,7 +81,7 @@ vi.mock("@/lib/db/seo", () => ({
 import {
   sitemapHreflang, categoryChunkCount, nonCityCategories, nonCityPaths, nonCityChunkCount, __resetCategoryMemo,
   LOCALIZED_LOC_LANGS,
-  CHUNK, STATIC,
+  CHUNK, STATIC, NEWS_TOPICS, NEWS_COLD_FLOOR,
 } from "./sitemap-source";
 import {
   REPORTED_CATEGORY,
@@ -577,13 +577,68 @@ describe("sitemapHreflang — localizable set branch (dataset)", () => {
       const nachher = (await nonCityPaths()).filter((p) => p.startsWith("/weather-news/"));
       expect(nachher, "nach dem kurzen Fenster neu gerechnet").toContain("/weather-news/storm-hessen");
 
-      // Gegenprobe: das nicht-leere Ergebnis gilt wieder die volle Viertelstunde. Ein zweiter
-      // Zeiger, 31 s spaeter gesetzt, darf NICHT sofort auftauchen — sonst rechnete jede einzelne
-      // Chunk-Anfrage eines Crawls die Kategorien neu.
-      await cacheSet(`lg:${newsRankingKey("heatwave-hessen")}`, { at: "2026-08-28T00:00:00.000Z", value: rows }, 3600);
+      // SEIT 10.10.2026: ein EINZELNES Thema ist kein volles Ergebnis mehr, sondern ein
+      // eingebrochenes — die Schwelle ist NEWS_COLD_FLOOR, nicht null. Erst genug Zeiger setzen,
+      // damit der Bestand als warm gilt; vorher waere die Gegenprobe unten sinnlos, weil das
+      // kurze Fenster noch griffe.
+      for (const t of NEWS_TOPICS.slice(0, NEWS_COLD_FLOOR)) {
+        await cacheSet(`lg:${newsRankingKey(t)}`, { at: "2026-08-28T00:00:00.000Z", value: rows }, 3600);
+      }
       clock.mockReturnValue(t0 + 62_000);
+      const warmJetzt = (await nonCityPaths()).filter((p) => p.startsWith("/weather-news/"));
+      expect(warmJetzt.length, "ueber dem Boden gilt der Bestand als warm").toBeGreaterThanOrEqual(NEWS_COLD_FLOOR);
+
+      // Gegenprobe: das warme Ergebnis gilt wieder die volle Viertelstunde. Ein weiterer Zeiger,
+      // 31 s spaeter gesetzt, darf NICHT sofort auftauchen — sonst rechnete jede einzelne
+      // Chunk-Anfrage eines Crawls die Kategorien neu.
+      const spaet = NEWS_TOPICS[NEWS_COLD_FLOOR + 1];
+      await cacheSet(`lg:${newsRankingKey(spaet)}`, { at: "2026-08-28T00:00:00.000Z", value: rows }, 3600);
+      clock.mockReturnValue(t0 + 93_000);
       const gemerkt = (await nonCityPaths()).filter((p) => p.startsWith("/weather-news/"));
-      expect(gemerkt, "volles Ergebnis bleibt gemerkt").not.toContain("/weather-news/heatwave-hessen");
+      expect(gemerkt, "warmes Ergebnis bleibt gemerkt").not.toContain(`/weather-news/${spaet}`);
+    } finally {
+      clock.mockRestore();
+      __clearKvMem();
+      __resetCategoryMemo();
+    }
+  });
+
+  // ── DER FALL VOM 10.10.2026 ─────────────────────────────────────────────────────────────
+  //
+  // news-0.xml fuehrte DREI von 411 Themen. Drei ist nicht null, also griff der alte Waechter
+  // (`newsIsEmpty`, `length === 0`) nicht, das volle Viertelstunden-Memo hielt, und der Zustand
+  // ueberlebte mindestens viereinhalb Stunden. Gleichzeitig antwortete
+  // /weather-news/storm-germany — Platz 5 der meistgeklickten Seiten der Domain — mit 200, war
+  // indexierbar und trug 31 Tabellenzeilen, also MEHR Inhalt als ein Thema, das drinstand.
+  //
+  // Die Zusage ist deshalb nicht „leer wird kurz gehalten", sondern „eingebrochen wird kurz
+  // gehalten". Ein Waechter, der nur die Null kennt, laesst den teureren Fall durch.
+  it("haelt ein EINGEBROCHENES (nicht leeres) News-Ergebnis ebenfalls nur kurz fest", async () => {
+    __clearKvMem();
+    __resetCategoryMemo();
+    const t0 = Date.UTC(2026, 9, 10, 12, 0, 0);
+    const clock = vi.spyOn(Date, "now").mockReturnValue(t0);
+    try {
+      const rows = Array.from({ length: NEWS_MIN_ROWS }, (_, i) => ({ name: `City ${i}`, value: 20 + i }));
+      // Drei Zeiger — nicht null, aber weit unter dem Boden.
+      const drei = NEWS_TOPICS.slice(0, 3);
+      expect(drei.length, "der Boden muss ueber drei liegen, sonst prueft dieser Test nichts")
+        .toBeLessThan(NEWS_COLD_FLOOR);
+      for (const t of drei) {
+        await cacheSet(`lg:${newsRankingKey(t)}`, { at: "2026-10-10T00:00:00.000Z", value: rows }, 3600);
+      }
+      const eingebrochen = (await nonCityPaths()).filter((p) => p.startsWith("/weather-news/"));
+      expect(eingebrochen.length, "drei Themen sind drin").toBe(3);
+
+      // Der Warmer holt auf. Nach dem KURZEN Fenster (30 s) muss das sichtbar sein — mit dem
+      // alten `newsIsEmpty` haette hier eine Viertelstunde lang nichts Neues gestanden.
+      for (const t of NEWS_TOPICS.slice(0, NEWS_COLD_FLOOR + 2)) {
+        await cacheSet(`lg:${newsRankingKey(t)}`, { at: "2026-10-10T00:00:00.000Z", value: rows }, 3600);
+      }
+      clock.mockReturnValue(t0 + 31_000);
+      const erholt = (await nonCityPaths()).filter((p) => p.startsWith("/weather-news/"));
+      expect(erholt.length, "nach 31 s neu gerechnet, nicht erst nach 15 min")
+        .toBeGreaterThan(3);
     } finally {
       clock.mockRestore();
       __clearKvMem();

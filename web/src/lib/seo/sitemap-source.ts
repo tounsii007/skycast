@@ -37,7 +37,7 @@ import { hasLongRangeLocale } from "@/lib/seo/longrange-locales";
 import { hasAirportLocale } from "@/lib/seo/airport-locales";
 import { hasFaqCityLocale } from "@/lib/seo/faq-city-locales";
 import { hasCompareLocale } from "@/components/seo/CompareDetailView";
-import { indexableNewsSlugs } from "./news-ranking";
+import { indexableNewsSlugsStrict } from "./news-ranking";
 import { hasAirportHubLocale } from "./airport-hub-locales";
 import { hasOutdoorHubLocale } from "./outdoor-hub-locales";
 import { airportCountryCodes } from "@/components/seo/AirportHubView";
@@ -245,7 +245,7 @@ const MAP_LAYERS = ["rain", "wind", "clouds", "temperature", "lightning"];
 // The live national news topics (keep in sync with NEWS_TOPICS in components/seo/WeatherNewsView.tsx)
 // PLUS the per-Bundesland storm/heat rankings expected to clear the ≥5-city index gate (Berlin's
 // city-state topics are intentionally omitted — see bundesland-news.ts).
-const NEWS_TOPICS = ["heatwave-europe", "cold-snap-europe", "storm-germany", "air-quality-europe", "sahara-dust-europe", "pollen-germany", "heavy-rain-europe", "snow-alps", "uv-index-europe", "tropical-nights-europe", "feels-like-europe", "mugginess-europe", ...BUNDESLAND_SITEMAP_SLUGS];
+export const NEWS_TOPICS = ["heatwave-europe", "cold-snap-europe", "storm-germany", "air-quality-europe", "sahara-dust-europe", "pollen-germany", "heavy-rain-europe", "snow-alps", "uv-index-europe", "tropical-nights-europe", "feels-like-europe", "mugginess-europe", ...BUNDESLAND_SITEMAP_SLUGS];
 
 // Built once (the source arrays are large) and memoized — but for a BOUNDED time, not for the
 // life of the process. The unbounded version was fine while every category was a pure function of
@@ -325,8 +325,8 @@ function buildCategories(): Promise<SitemapCategory[]> {
   cachedCategories = pending;
   pending.then(
     (cats) => {
-      // Leeres News-Ergebnis: nur kurz halten (siehe EMPTY_NEWS_MEMO_MS).
-      if (cachedCategories === pending && newsIsEmpty(cats)) cachedCategoriesTtl = EMPTY_NEWS_MEMO_MS;
+      // Eingebrochenes News-Ergebnis: nur kurz halten (siehe EMPTY_NEWS_MEMO_MS und newsIsCold).
+      if (cachedCategories === pending && newsIsCold(cats)) cachedCategoriesTtl = EMPTY_NEWS_MEMO_MS;
     },
     // Ein abgelehntes Promise NICHT behalten: sonst antwortet jede Sitemap-Anfrage eine
     // Viertelstunde lang mit demselben Fehler, auch wenn die Ursache nach Sekunden weg ist.
@@ -340,10 +340,37 @@ function buildCategories(): Promise<SitemapCategory[]> {
   return pending;
 }
 
-/** Hat die News-Kategorie kein einziges Thema? Der Zustand einer kalten Replica. */
-function newsIsEmpty(cats: readonly SitemapCategory[]): boolean {
+/**
+ * Ist die News-Kategorie EINGEBROCHEN — nicht bloss leer?
+ *
+ * Die Vorgaengerfassung hiess `newsIsEmpty` und pruefte `length === 0`. Sie entstand nach dem
+ * Vorfall vom 28.08.2026, bei dem eine kalte Replica exakt NULL Themen berechnete, und fuer
+ * diesen Fall war sie richtig.
+ *
+ * AM 10.10.2026 FUEHRTE news-0.xml DREI VON 411 THEMEN — und drei ist nicht null, also hielt das
+ * volle Viertelstunden-Memo, und der Zustand ueberlebte mindestens viereinhalb Stunden. Dabei
+ * antwortete /weather-news/storm-germany (Platz 5 der meistgeklickten Seiten der Domain) mit
+ * 200, war indexierbar und trug 31 Tabellenzeilen — mehr Inhalt als ein Thema, das drinstand.
+ *
+ * Die Schwelle ist deshalb nicht mehr „leer", sondern „weit unter dem, was dieser Build selbst
+ * als Themenbestand kennt". NEWS_TOPICS ist diese Zahl, und sie steht in derselben Datei — es
+ * ist kein geschaetzter Grenzwert, sondern der Nenner, gegen den die Kategorie ohnehin gebaut
+ * wird.
+ *
+ * EIN VIERTEL, nicht die Haelfte: die Themen werden einzeln warm, und nach einem Deploy ist ein
+ * teilweise gefuellter Bestand ein normaler Zwischenstand, kein Defekt. Ein Viertel trennt
+ * „waermt gerade auf" von „ist weggebrochen", ohne den normalen Verlauf als Stoerung zu lesen.
+ */
+const NEWS_COLD_FRACTION = 0.25;
+
+/** Der Boden, unter dem die News-Kategorie als eingebrochen gilt. Exportiert, damit der Test
+ *  ihn nicht nachrechnen muss — eine Zusage, die ihre eigene Schwelle schaetzt, prueft nichts. */
+export const NEWS_COLD_FLOOR = Math.ceil(NEWS_TOPICS.length * NEWS_COLD_FRACTION);
+
+function newsIsCold(cats: readonly SitemapCategory[]): boolean {
   const news = cats.find((c) => c.key === "news");
-  return !news || news.build().length === 0;
+  if (!news) return true;
+  return news.build().length < NEWS_COLD_FLOOR;
 }
 
 async function computeCategories(): Promise<SitemapCategory[]> {
@@ -617,7 +644,10 @@ async function computeCategories(): Promise<SitemapCategory[]> {
   // weatherNewsMetadata uses to allow indexing. These two used to be independent: the list was
   // every topic that exists, and on 25.08.2026 that meant 384 URLs in the sitemap of which 376
   // served `noindex` ("Submitted URL marked noindex", 376x). See lib/seo/news-ranking.ts.
-  const news = (await indexableNewsSlugs(NEWS_TOPICS)).map((t) => `/weather-news/${t}`);
+  // STRICT: antwortet der Ranglisten-Cache gar nicht, wird geworfen statt eine leere Liste
+  // zurueckzugeben. Die Ablehnung loescht das Memo (siehe buildCategories) und die Route
+  // beantwortet den Chunk mit 503 — fuer einen Crawler die ehrliche Auskunft „komm wieder".
+  const news = (await indexableNewsSlugsStrict(NEWS_TOPICS)).map((t) => `/weather-news/${t}`);
   // Events: the hub AND every detail page now have a /<lang>/ twin for all 33 languages, with a
   // reciprocal hreflang cluster on the page. Declaring them localizable makes the sitemap say the
   // same thing — one <url> entry per event carrying its 34 alternates.

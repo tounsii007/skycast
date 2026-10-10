@@ -1,5 +1,5 @@
 import "server-only";
-import { cacheGet, cacheGetMany, cacheSet } from "@/lib/server/kv-cache";
+import { cacheGet, cacheGetMany, cacheGetManyOrNull, cacheSet } from "@/lib/server/kv-cache";
 
 /**
  * ── Last-known-good caching for data a PAGE'S INDEXABILITY depends on ─────────────────────
@@ -115,6 +115,20 @@ export async function hasLastGood<T>(key: string): Promise<boolean> {
 export async function lastGoodFlags(keys: readonly string[]): Promise<boolean[]> {
   const hits = await cacheGetMany<Stamped<unknown>>(keys.map((k) => `lg:${k}`));
   return hits.map((h) => h !== null);
+}
+
+/**
+ * Wie `lastGoodFlags`, aber `null`, wenn der Cache NICHT GEANTWORTET hat — im Unterschied zu
+ * „hat geantwortet, kennt den Schluessel nicht" (dann steht `false` im Array).
+ *
+ * Fuer ein Tor ist dieser Unterschied der ganze Punkt: `lastGoodFlags` kann ihn nicht machen,
+ * weil `cacheGetMany` bei einer Stoerung lauter `null` liefert und das Tor daraus „nichts ist
+ * indexierbar" liest. Der Aufrufer bekommt hier `null` und kann entscheiden, ob er lieber gar
+ * nichts ausliefert, als eine Liste auszuliefern, die er sich selbst weggemessen hat.
+ */
+export async function lastGoodFlagsOrNull(keys: readonly string[]): Promise<boolean[] | null> {
+  const hits = await cacheGetManyOrNull<Stamped<unknown>>(keys.map((k) => `lg:${k}`));
+  return hits === null ? null : hits.map((h) => h !== null);
 }
 
 /**

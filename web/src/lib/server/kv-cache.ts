@@ -115,6 +115,39 @@ export async function cacheGetMany<T>(keys: readonly string[]): Promise<(T | nul
 }
 
 /**
+ * Wie `cacheGetMany`, aber es UNTERSCHEIDET die beiden Faelle, die dort zu einem verschmelzen:
+ * „der Schluessel ist nicht da" (ein `null` IM Array) und „der Cache hat nicht geantwortet"
+ * (`null` STATT des Arrays).
+ *
+ * WARUM DAS EINEN EIGENEN EINGANG BRAUCHT. `cacheGetMany` antwortet bei einem Fehler mit lauter
+ * `null` — fail-open, und fuer die meisten Aufrufer ist das richtig: ein fehlender Cache soll
+ * eine Neuberechnung ausloesen, keinen Fehler. Fuer ein TOR ist es genau falsch. Wer aus „nicht
+ * im Cache" auf „gibt es nicht" schliesst, misst bei einer Stoerung sich selbst und nicht den
+ * Bestand, und das Ergebnis sieht aus wie ein Befund.
+ *
+ * Gemessen am 10.10.2026: news-0.xml fuehrte 3 von 411 Themen, waehrend
+ * /weather-news/storm-germany 200 antwortete, indexierbar war und 31 Tabellenzeilen trug — mehr
+ * Inhalt als ein Thema, das drinstand. Dieselbe Falle steht schon an `indexableNewsSlugs`
+ * beschrieben, dort fuer die Fassung mit 382 Einzelabrufen; die gebuendelte Fassung hat sie
+ * geerbt.
+ */
+export async function cacheGetManyOrNull<T>(keys: readonly string[]): Promise<(T | null)[] | null> {
+  if (keys.length === 0) return [];
+  const r = getClient();
+  if (!r) {
+    // Ohne Redis gibt es keine Rundreise, die scheitern koennte — der In-Memory-Pfad antwortet
+    // immer, also ist „nicht da" dort wirklich „nicht da".
+    return await Promise.all(keys.map((k) => cacheGet<T>(k)));
+  }
+  try {
+    const raws = await r.mget(...keys.map((k) => PREFIX + k));
+    return raws.map((raw) => (raw != null ? (JSON.parse(raw) as T) : null));
+  } catch {
+    return null;
+  }
+}
+
+/**
  * Return the cached JSON for `key`, or run `produce()`, cache it for `ttlSeconds`, and return it.
  * Never throws on a cache error — it falls back to running the producer. A producer that throws
  * propagates (nothing is cached), so callers keep their existing try/catch degradation.
