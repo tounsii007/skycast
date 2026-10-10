@@ -135,6 +135,8 @@ export async function collectionLive(opts: {
    * der zwoelf gemessenen Punkte. Werte braucht dieser Satz keine, nur Koordinaten und Hoehen.
    */
   geoAll?: Array<{ name: string; lat: number; lon: number; elevationM?: number }>;
+  /** Platz in einer kleinen, aufzaehlbaren Seitenmenge — siehe `collectionProse`. */
+  slot?: number;
 }): Promise<CollectionLive> {
   const { entries, lang, vertical, region, seedKey } = opts;
   const total = opts.total === null ? null : opts.total ?? entries.length;
@@ -226,6 +228,7 @@ export async function collectionLive(opts: {
       sea: wantsSea && anySea,
       total,
       geoAll: opts.geoAll,
+      slot: opts.slot,
     }),
   };
 }
@@ -246,6 +249,13 @@ export function collectionProse(
     sea?: boolean;
     total?: number | null;
     geoAll?: Array<{ name: string; lat: number; lon: number; elevationM?: number }>;
+    /**
+     * Platz dieser Seite in einer kleinen, aufzaehlbaren Menge, die sich EINE Vorlagentabelle
+     * teilt — die neun Ansichts-Hubs. Dann wird die Formulierung reihum vergeben statt
+     * gewuerfelt; siehe `pickPhrasing`. Die Laender- und Kontinent-Hubs lassen es weg: ueber
+     * Hunderte Seiten verteilt der Hash sauber, eine Reihenfolge gibt es dort gar nicht.
+     */
+    slot?: number;
   },
 ): string {
   const { lang, vertical, region, seedKey } = o;
@@ -277,7 +287,7 @@ export function collectionProse(
   // dieser Satz kann das nicht, weil er Messwerte braucht. Dann schweigt er besser.
   const sampled = o.total != null && o.total > entries.length;
   const facts = sampled ? byVertical.filter((f) => f.kind !== "dryCount") : byVertical;
-  const countTpl = o.total === null ? null : pickPhrasing(dict, `${vertical}.count`, seedKey);
+  const countTpl = o.total === null ? null : pickPhrasing(dict, `${vertical}.count`, seedKey, undefined, o.slot);
   const lead = countTpl
     ? countTpl
         .replace(/\{n\}/g, fmtNum(o.total ?? entries.length, tag, { maximumFractionDigits: 0, useGrouping: true }))
@@ -287,5 +297,5 @@ export function collectionProse(
   // Koreanisch setzt zwischen Saetzen sehr wohl ein Leerzeichen — nur ja und zh nicht.
   const glue = lang === "ja" || lang === "zh" ? "" : " ";
   const skip = vertical === "mountain" || vertical === "ski" ? MOUNTAIN_SKIP : undefined;
-  return [lead, composeCollectionProse(dict, facts, seedKey, 3, glue, lang, skip)].filter(Boolean).join(glue);
+  return [lead, composeCollectionProse(dict, facts, seedKey, 3, glue, lang, skip, o.slot)].filter(Boolean).join(glue);
 }

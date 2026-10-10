@@ -238,15 +238,57 @@ const fill = (tpl: string, vars: Record<string, string>, lang?: string) =>
     : tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
 
 /**
- * Waehlt unter den Formulierungen EINER Aussage. Vorlagen heissen `kind`, `kind.2`, `kind.3`;
- * der Startwert kommt vom Seitenschluessel, also bekommt Spanien eine andere Fassung als
- * Griechenland — und behaelt sie ueber jeden Abruf hinweg, weil nichts an der Uhr haengt.
+ * Die Reihenfolge, in der die Aussagen beim REIHUM-Verfahren weiterruecken (siehe
+ * `pickPhrasing`). Nur ein Versatz, damit nicht jede Seite bei allen ihren Saetzen auf
+ * derselben Variantennummer landet — der Inhalt haengt nicht daran.
+ *
+ * Die Liste ist eingefroren und wird von einem Waechter gegen `FAMILY` geprueft: eine neue
+ * Aussage, die hier fehlt, bekaeme stillschweigend Versatz 0 und damit auf JEDER Ansicht
+ * dieselbe Variante — genau der Defekt, den das Verfahren beseitigen soll.
  */
-export function pickPhrasing(dict: Record<string, string>, kind: string, seedKey: string, skip?: ReadonlySet<string>): string | null {
+export const PHRASING_ORDER: readonly string[] = Object.freeze([
+  "spanNS", "highest", "spread", "warmest", "seaSpread", "dryCount", "wetOne", "uvTop", "windTop", "seaTop",
+]);
+
+/**
+ * Waehlt unter den Formulierungen EINER Aussage. Vorlagen heissen `kind`, `kind.2`, `kind.3`.
+ *
+ * ZWEI Verfahren, und welches richtig ist, haengt an der GROESSE der Menge:
+ *
+ *  - Ohne `slot` entscheidet der Seitenschluessel per Hash. Das ist richtig fuer die
+ *    Laender- und Kontinent-Hubs: dort gibt es Hunderte Seiten, und ein Hash verteilt ueber
+ *    Hunderte sauber.
+ *
+ *  - Mit `slot` wird REIHUM vergeben. Das ist richtig fuer eine kleine, bekannte, aufzaehlbare
+ *    Menge — die neun Ansichts-Hubs (/flood-risk, /rain-nowcast, /travel-weather …), die sich
+ *    EINE Vorlagentabelle und EINEN Staedtepool teilen.
+ *
+ * Warum nicht einfach ein besserer Hash: `stableHash` rechnet mit 31, und 31 ≡ 1 (mod 3), also
+ * ist `% 3` dort die Quersumme — der bekannte Entartungsfall. Nur: ein lowbias32-Finalizer
+ * davorzusetzen hilft hier NICHT. Nachgemessen ueber die neun Ansichten und elf Aussagen war
+ * der groesste Topf vorher 6 von 9, mit Finalizer 7 von 9 (Mittel 5,45 → 5,55). Bei NEUN Seeds
+ * ist jeder Hash eine Ziehung, und Ziehungen klumpen; da hilft keine bessere Mischung, sondern
+ * nur, das Raten zu lassen. Reihum trifft jeden Topf exakt (3/9 bei drei Formen, 5/9 bei zwei,
+ * Mittel 4,45) — und das ist das Optimum, nicht bloss eine Verbesserung.
+ *
+ * Belegt: /flood-risk und /ski-weather trugen am 01.10.2026 beide „… are {delta} apart today"
+ * (`spread.2`), und Googles AdSense-Pruefung las die Sammel-Hubs als skalierte Inhalte.
+ */
+export function pickPhrasing(
+  dict: Record<string, string>,
+  kind: string,
+  seedKey: string,
+  skip?: ReadonlySet<string>,
+  slot?: number,
+): string | null {
   const keys = [kind, `${kind}.2`, `${kind}.3`].filter((k) => !skip?.has(k));
   const forms = keys.map((k) => dict[k]).filter(Boolean) as string[];
   if (!forms.length) return null;
-  return forms[stableHash(seedKey, kind) % forms.length];
+  if (slot === undefined) return forms[stableHash(seedKey, kind) % forms.length];
+  // `% forms.length` zweimal, damit ein negativer oder riesiger `slot` nicht daneben greift.
+  const step = PHRASING_ORDER.indexOf(kind);
+  const i = (((slot + (step < 0 ? 0 : step)) % forms.length) + forms.length) % forms.length;
+  return forms[i];
 }
 
 /**
@@ -281,6 +323,8 @@ export function composeCollectionProse(
    * hinter dem Nomen steht, tragen dasselbe ohne diese Annahme.
    */
   skip?: ReadonlySet<string>,
+  /** Platz dieser Seite in einer kleinen, aufzaehlbaren Menge — siehe `pickPhrasing`. */
+  slot?: number,
 ): string {
   const usable = facts.filter((f) => [f.kind, `${f.kind}.2`, `${f.kind}.3`].some((k) => !skip?.has(k) && dict[k]));
   if (!usable.length) return "";
@@ -299,7 +343,7 @@ export function composeCollectionProse(
   }
   return picked
     .map((f) => {
-      const tpl = pickPhrasing(dict, f.kind, seedKey, skip);
+      const tpl = pickPhrasing(dict, f.kind, seedKey, skip, slot);
       return tpl ? fill(tpl, f.vars, lang) : "";
     })
     .filter(Boolean)

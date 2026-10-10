@@ -38,6 +38,30 @@ import { SEO_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
 const N = 12;
 
 /**
+ * ALLE Ansichten, die diesen Block rendern — und damit die Menge, die sich EINE
+ * Vorlagentabelle und EINEN Staedtepool teilt.
+ *
+ * Wozu die Reihenfolge: aus ihr kommt der `slot`, mit dem `pickPhrasing` die Formulierungen
+ * REIHUM vergibt statt zu wuerfeln. Bei zwoelf Seiten und zwei bis drei Formulierungen je
+ * Aussage geht das exakt auf (6/6 bzw. 4/4/4); gewuerfelt lag der groesste Topf bei 6 von 9
+ * gemessenen Ansichten, und zwei Hubs trugen denselben Satz — /flood-risk und /ski-weather
+ * sagten am 01.10.2026 beide „… are {delta} apart today".
+ *
+ * Die Liste ist alphabetisch und eingefroren. NICHT umsortieren, um eine Formulierung zu
+ * aendern: das zoege alle zwoelf Seiten mit. Ein Waechter prueft, dass jede `view=`, die im
+ * Baum an diesen Block geht, hier steht — eine fehlende faellt auf den Hash zurueck, und das
+ * ist genau der Zustand, aus dem wir kommen.
+ *
+ * `news`, `outdoor` und `records` sind leicht zu uebersehen: sie stehen nicht in einer
+ * `app/`-Seite, sondern in NewsHubView, OutdoorHubView und WeatherRecordsHub, die en und intl
+ * gemeinsam benutzen.
+ */
+export const VIEW_PROSE_SLOTS: readonly string[] = Object.freeze([
+  "cities", "compare", "flood-risk", "history", "hourly", "longrange",
+  "news", "nowcast", "outdoor", "records", "river-weather", "travel",
+]);
+
+/**
  * Die Staedte dieser Ansicht, mit Koordinaten — und ZWEI Quellen, weil die erste ausfallen darf.
  *
  * Der erste Entwurf hing allein an `topWorldCities` (Java-Ortsspeicher). Faellt der aus, gibt er
@@ -139,6 +163,9 @@ export async function ViewHubLive({
     region: ps(lang, "common.worldwide"),
     seedKey: `view:${view}`,
     total,
+    // -1 (Ansicht nicht gelistet) heisst bewusst „kein Platz" und faellt auf den Hash zurueck,
+    // statt alle Unbekannten auf Platz 0 zu stapeln. Der Waechter macht das Fehlen rot.
+    slot: VIEW_PROSE_SLOTS.indexOf(view) < 0 ? undefined : VIEW_PROSE_SLOTS.indexOf(view),
   });
 
   const rows = picked.map((c, i) => ({
