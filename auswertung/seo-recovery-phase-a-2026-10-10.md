@@ -686,6 +686,23 @@ habe, ist **B-6** — und er war genau das Muster, das diese Architektur anfäll
 106 `(intl)`-Routen fehlte `generateStaticParams`, was **nur hinter dem `[lang]`-Segment**
 etwas ausmacht. Behoben in v1.40.99, mit Wächter über alle 104 Routen.
 
+#### Phase B · Cache-Stampedes — ohne Befund
+
+Der Auftrag verlangt unter Phase B ausdrücklich „Verhindere Cache-Stampedes bei gleichzeitigen
+Requests". **Alle sechs Cache-Zonen tragen bereits `proxy_cache_lock`** — gleichzeitige Anfragen
+auf denselben kalten Schlüssel werden gebündelt, nur eine geht nach oben:
+
+`wv_content` (HTML) · `static_cache` · `tiles_cache` · `sitemaps_cache` · `search_cache` ·
+`wg_content`
+
+Die beiden teuersten tragen zusätzlich `proxy_cache_use_stale` + `proxy_cache_background_update`
+mit 30 s `lock_age`/`lock_timeout` — ein frisch gestarteter Upstream hält damit nicht die ganze
+Schlange fest, und während der Erneuerung wird die alte Kopie ausgeliefert statt einer 504.
+
+*Anmerkung zur Messung:* mein erster Prüflauf meldete `sitemaps_cache` als „kein Lock". Das war
+ein zu enges Prüffenster um die `proxy_cache`-Zeile herum, nicht ein Befund — die Direktiven
+stehen 29 Zeilen weiter unten im selben Block. Nachgeprüft, bevor es in den Bericht kam.
+
 #### Punkt 11 · Bestand an Tests und Überwachung
 
 | | |
