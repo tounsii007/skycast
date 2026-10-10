@@ -428,6 +428,65 @@ und grün.
 
 ---
 
+### B-7 · Zwei eigene Befunde zurückgenommen — der Messwert war eine Konserve
+
+**Korrektur, 10.10.2026.** `deploy/nginx.conf` hat einen HTML-Micro-Cache (`wv_content`,
+`proxy_cache_valid 200 300s`), der die **ganze Antwort samt Kopfzeilen** speichert. Jede
+Wiederholung derselben URL innerhalb von fünf Minuten liefert deshalb dieselben
+`x-nextjs-*`-Werte zurück — nicht weil Next sie gerade erzeugt hätte, sondern weil sie in der
+Konserve stehen. In derselben Antwort steht `X-Cache-Status: HIT`; ich hatte beim Filtern genau
+diese Zeile ausgeblendet.
+
+Daraus waren zwei falsche Aussagen entstanden:
+
+1. **„`/de/weather/germany/berlin` ist 5 von 5 MISS, der EN-Zwilling HIT."** Eine Stunde später
+   war der EN-Zwilling ebenfalls MISS, zehn Abrufe hintereinander gaben zehnmal MISS. Mit
+   Cache-Umgehung (`?cb=<zufall>`): **STALE, dann HIT, dann HIT.** Der ISR-Speicher arbeitet für
+   Ortsseiten einwandfrei. **Es gibt keinen zweiten Defekt** — offener Punkt (a) ist erledigt,
+   und zwar als Fehlmessung, nicht als Fehler.
+2. **„Die 14 Hubs rendern bei jeder Anfrage."** Der Code-Befund steht (kein
+   `generateStaticParams` → Next rendert dynamisch, und der fehlende Header überlebt die
+   Konserve). Die **Wirkung** war überzeichnet: der Micro-Cache fängt die Wiederholungen ab, es
+   ist ein Render je Fünf-Minuten-Fenster und URL, nicht je Anfrage. Die Korrektur in v1.40.99
+   bleibt richtig und risikolos, ihr Nutzen ist aber kleiner als im Commit behauptet.
+
+---
+
+### B-8 · 36 nordische Gipfelseiten können nie indexieren — das Modell liefert den Gefrierpunkt nicht
+
+**Bestätigt, quantifiziert, mit getestetem Lösungsweg.** Aus dem Einzelbefund
+`/mountains/trolltindene` geworden.
+
+`summit-meta.ts` gattert an `hasSummitData`, und das verlangt einen endlichen `freezingLevelM`
+(`data-quality.ts:120`). Genau der fehlt — aber nicht überall:
+
+| | `freezing_level_height` |
+|---|---|
+| Norwegen, Schweden, Finnland | **12 von 12 fehlen** (`null`, Einheit `"undefined"`) |
+| Island | 3 von 3 vorhanden |
+| Kontrollgruppe weltweit (12 Länder) | 12 von 12 vorhanden |
+
+Es ist nicht die Höhe (Galdhøpiggens Zelle steht korrekt auf 2387 m) und nicht „der Norden" —
+es ist die **Domäne des MET-Norway-Modells**, das Open-Meteo dort über `best_match` automatisch
+wählt. Island liegt außerhalb. Gegenprobe über die Modelle, derselbe Punkt:
+
+    best_match    FEHLT      gfs_seamless    1350 m
+    metno_seamless FEHLT     icon_seamless   1450 m
+    ecmwf_ifs025  FEHLT
+
+**Umfang:** 1.550 Gipfel im Datensatz, davon NO 27 + SE 5 + FI 4 = **36 dauerhaft noindex**.
+Jeder steht in `mountains-0.xml` **und** in allen vier `localized-*-mountains-0.xml` —
+**180 Sitemap-URLs, die nie indexieren können**, darunter Galdhøpiggen und Kebnekaise, die
+höchsten Berge zweier Länder.
+
+**Nicht umgesetzt, weil es eine Datenherkunftsfrage ist** und drei vertretbare Antworten hat:
+eine zweite schmale Abfrage gegen ICON nur für diese Variable (günstig, mischt aber Modelle
+innerhalb einer Seite und gehört dann ausgewiesen) · das Gatter den Gefrierpunkt nicht mehr
+verlangen lassen (36 Seiten indexierbar, aber dünner) · die 36 aus der Sitemap nehmen (ehrlich,
+verschenkt aber 36 echte Gipfel).
+
+---
+
 ## 3. Was der Prompt annimmt und was tatsächlich da ist
 
 Der Prompt plant Phasen C, F, G und K so, als müssten sie gebaut werden. Sie existieren:
