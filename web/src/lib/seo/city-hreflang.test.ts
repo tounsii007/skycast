@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { pathHreflang, localizedHreflang } from "@/lib/seo/i18n-seo";
-import { LOCALIZED_SECONDARY_MIN_POP } from "@/lib/seo/robots";
+import { ADMIN_LANG_SECONDARY_MIN_POP, LOCALIZED_SECONDARY_MIN_POP } from "@/lib/seo/robots";
 
 const SITE = "https://weathervio.com";
 const PATH = "/air-quality/pakistan/bhawana";
@@ -46,5 +46,56 @@ describe("cityHreflang", () => {
       expect(gated.en).toBe(`${SITE}${PATH}`);
       expect(gated["x-default"]).toBe(`${SITE}${PATH}`);
     }
+  });
+});
+
+/**
+ * ── Die drei Stufen HINTER dieser Funktion, live nachgemessen (10.10.2026) ────────────────────
+ *
+ * Die Faelle oben reichen `big`/`thin` OHNE `countryCode` durch und pruefen damit nur die
+ * 500k-Stufe. Live entscheidet aber `cityDataRobotsLang` auf drei Stufen (robots.ts): die
+ * Landessprache am Ort erbt die 50k-Schranke der englischen Seite, die Verwaltungssprache
+ * bekommt 100k, alles Fremde bleibt bei 500k. Gemessen am Kopf der ausgelieferten Seite,
+ * `Cookie: wv_ok=1`, beide Antworten 200:
+ *
+ *     /rain-nowcast/germany/kassel      3 Alternates   x-default · en · de
+ *     /rain-nowcast/japan/tokyo        35 Alternates   der volle Verbund
+ *
+ * Kassel liegt mit ~200k UNTER der 500k-Schranke und behaelt sein `de` trotzdem — der Beweis,
+ * dass die Landessprachen-Stufe durch diese Funktion hindurch wirkt. Von den Faellen oben war
+ * das nicht abgedeckt, weil keiner einen `countryCode` setzt. Genau diesen Durchgriff haelt der
+ * Kopfkommentar als Voraussetzung fest ("ohne `countryCode` faellt die Antwort auf die
+ * 500k-Schranke zurueck"), und genau dafuer gab es bis hierher keinen Waechter.
+ */
+describe("cityHreflang: die Stufen von cityDataRobotsLang wirken hindurch", () => {
+  const kassel = { pop: 200_000, shadowed: false, countryCode: "DE" };
+
+  it("behaelt die LANDESSPRACHE eines Ortes unter der 500k-Schranke (Kassel: x-default/en/de)", () => {
+    const gated = cityHreflang(pathHreflang("/rain-nowcast/germany/kassel", SITE), kassel);
+    expect(Object.keys(gated).sort()).toEqual(["de", "en", "x-default"]);
+  });
+
+  it("laesst dieselbe Stadt ohne countryCode auf die 500k-Schranke zurueckfallen", () => {
+    // Der im Kopfkommentar dokumentierte Rueckfall: ein Aufrufer, der die VOLLE Stadt nicht
+    // durchreicht, verliert das `de` still — die Seite bliebe indexierbar, ihr Verbund nicht.
+    const gated = cityHreflang(pathHreflang("/rain-nowcast/germany/kassel", SITE), {
+      pop: kassel.pop,
+      shadowed: kassel.shadowed,
+    });
+    expect(Object.keys(gated).sort()).toEqual(["en", "x-default"]);
+  });
+
+  it("gibt der VERWALTUNGSsprache ihre eigene Stufe zwischen den beiden anderen", () => {
+    // Die Tabelle hat genau einen Eintrag: `fr` ist im Maghreb Verwaltungssprache, `ar` dort die
+    // Sprache vor Ort. Ein marokkanischer Ort traegt sein `ar` deshalb ab 50k und sein `fr` erst
+    // ab 100k (ADMIN_LANG_SECONDARY_MIN_POP) — die Stufe sitzt also messbar zwischen den beiden
+    // anderen. Dass dieselbe Sonde auf den zwei Orten ein ANDERES Ergebnis liefert, ist der
+    // Beleg, dass sie ueberhaupt greift: ohne die mittlere Stufe waeren beide gleich.
+    const MA = "/air-quality/morocco/safi";
+    const full = pathHreflang(MA, SITE);
+    const ueber = cityHreflang(full, { pop: ADMIN_LANG_SECONDARY_MIN_POP, shadowed: false, countryCode: "MA" });
+    const unter = cityHreflang(full, { pop: ADMIN_LANG_SECONDARY_MIN_POP - 1, shadowed: false, countryCode: "MA" });
+    expect(Object.keys(ueber).sort()).toEqual(["ar", "en", "fr", "x-default"]);
+    expect(Object.keys(unter).sort()).toEqual(["ar", "en", "x-default"]);
   });
 });
