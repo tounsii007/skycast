@@ -82,9 +82,13 @@ import { SEO_LANGS } from "@/lib/seo/i18n-seo";
  *   • `weather-history` — «погода в <городе> в октябре» mit Jahreszahl ist die gemessene Form;
  *     im italienischen Markt «meteo ieri» 54,9 gegen «storico meteo» 29,4.
  *
- * Das macht die Stilllegung nicht falsch: sie wurde gegen das Crawl-Budget entschieden, und der
- * Rueckstand war am 02.10.2026 bei 78.780 entdeckten, nicht gecrawlten URLs. Es macht sie nur zu
- * einer Entscheidung, deren Grundlage fuer diese zwei Familien NICHT gemessen wurde.
+ * Das macht die Stilllegung nicht falsch — im Gegenteil, das Crawl-Budget, gegen das sie
+ * entschieden wurde, ist seither ENGER geworden. Die Zahl 78.780 (02.10.2026), die weiter unten
+ * im Haus herumgereicht wird, ist veraltet: GSC am 09.10.2026 nennt 137.961 URLs unter
+ * „Gefunden - zurzeit nicht indexiert", also +75 % in sieben Tagen, bei ~3.000 Entdeckungs-
+ * Abrufen am Tag gegen ein Wachstum von ~8.450/Tag. Die Schlange wird dreimal so schnell
+ * laenger, wie sie abgearbeitet wird. Es macht die Stilllegung nur zu einer Entscheidung, deren
+ * Grundlage fuer diese zwei Familien NICHT gemessen wurde.
  *
  * WER SIE REAKTIVIERT, muss wissen, dass die Schranke dieser Familien nicht der Hebel ist. Fuer
  * `long-range-forecast` durchgerechnet (10.10.2026, Korpus nearby-pool, geprueft an den zwei
@@ -103,7 +107,8 @@ import { SEO_LANGS } from "@/lib/seo/i18n-seo";
  *   nur /ru/, EN bleibt stillgelegt   491 (ab 50k) · 254 (ab 100k) · 124 (ab 200k)
  *
  * Die letzte Zeile ist die, die die gemessene russische Nachfrage bedient, ohne das Crawl-Budget
- * der Domain anzufassen. Eine Reaktivierung ist eine Betreiberentscheidung, keine Textaenderung.
+ * der Domain anzufassen: 254 Seiten sind 0,2 % des Rueckstands von 137.961. Eine Reaktivierung
+ * ist eine Betreiberentscheidung, keine Textaenderung.
  */
 export const RETIRED_VIEWS = new Set([
   "windenergy", "soaring", "confidence", "air-history", "mountain",
