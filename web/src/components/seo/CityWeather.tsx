@@ -46,6 +46,7 @@ import { cityClimateIntro } from "@/lib/seo/city-climate-intro";
 import { cityDescOverride, cityProfileHeading } from "@/lib/seo/city-desc-overrides";
 import { usCityFaq, usCityCopy } from "@/lib/seo/us-city-copy";
 import { gbCityFaq, gbCityCopy } from "@/lib/seo/gb-city-copy";
+import { enSituationPhrase } from "@/lib/seo/en-city-districts";
 import { svCityCopy, svCityFaq } from "@/lib/seo/sv-city-copy";
 import { capitalCityCopy, capitalCityFaq } from "@/lib/seo/capital-city-copy";
 import { naCityCopy, naCityFaq } from "@/lib/seo/nafrica-en-city-copy";
@@ -1038,7 +1039,11 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         // sitemappet har kun FIRE et haandskrevet portraet (Koebenhavn, Aarhus, Odense,
         // Aalborg). De oevrige 46 havde paa hovedsiden — den eneste danske side, der
         // indekseres for et sted af deres stoerrelse — ingen stedegen saetning overhovedet.
-        ?? daCityProfile(lang, city));
+        ?? daCityProfile(lang, city)
+        // LETZTE STUFE, und absichtlich die duennste: wo nichts Geschriebenes steht, sagt der
+        // Lagesatz wenigstens, WO der Ort liegt — gerechnet aus den Koordinaten, ohne eine
+        // Behauptung ueber sein Wetter. Siehe lib/seo/en-city-districts.ts. Nur Englisch.
+        ?? enSituationPhrase(lang, city, cityLoc));
 
   /** Wie bisher: auf einer Variantenseite steht das Portraet NICHT — fuenf Kopien eines
    *  Absatzes waeren es sonst. `ownProfile` darueber sagt dagegen, OB der Ort ueberhaupt
