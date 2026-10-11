@@ -1005,7 +1005,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // mit allen anderen also aus. Nachgetragen am 11.10.2026: die 1.944 handgeschriebenen
   // US-Zeilen erreichten die Hauptseite bis dahin nur ueber zwei FAQ-Antworten ganz unten
   // (usCityFaq), waehrend der Rumpf denselben Koordinatensatz trug wie jede Seite der Welt.
-  const ownProfile = (cityDescOverride(city, lang, cityLoc) ?? usCityCopy("weather", lang, city) ?? gbCityCopy("weather", lang, city) ?? auCityCopy("weather", lang, city) ?? deCityProfile(lang, city) ?? frCityCopy("weather", lang, city) ?? frQuartierPhrase(lang, city) ?? maghrebCityCopy("weather", lang, city) ?? ptCityCopy("weather", lang, city) ?? brCityCopy("weather", lang, city) ?? lusoCityCopy("weather", lang, city) ?? nlCityProfile(lang, city) ?? plCityProfile(lang, city) ?? itCityCopy("weather", lang, city) ?? esCityCopy("weather", lang, city) ?? jaCityCopy("weather", lang, city) ?? elCityCopy("weather", lang, city)
+  const writtenProfile = (cityDescOverride(city, lang, cityLoc) ?? usCityCopy("weather", lang, city) ?? gbCityCopy("weather", lang, city) ?? auCityCopy("weather", lang, city) ?? deCityProfile(lang, city) ?? frCityCopy("weather", lang, city) ?? frQuartierPhrase(lang, city) ?? maghrebCityCopy("weather", lang, city) ?? ptCityCopy("weather", lang, city) ?? brCityCopy("weather", lang, city) ?? lusoCityCopy("weather", lang, city) ?? nlCityProfile(lang, city) ?? plCityProfile(lang, city) ?? itCityCopy("weather", lang, city) ?? esCityCopy("weather", lang, city) ?? jaCityCopy("weather", lang, city) ?? elCityCopy("weather", lang, city)
         // Und derselbe Fall auf Finnisch, HINTER cityDescOverride und damit hinter den zehn
         // handgeschriebenen finnischen Portraets (helsinki, espoo, tampere, turku, vantaa,
         // oulu, lahti, kuopio, jyvaskyla, rovaniemi): die bleiben, was sie sind. Die
@@ -1039,11 +1039,20 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         // sitemappet har kun FIRE et haandskrevet portraet (Koebenhavn, Aarhus, Odense,
         // Aalborg). De oevrige 46 havde paa hovedsiden — den eneste danske side, der
         // indekseres for et sted af deres stoerrelse — ingen stedegen saetning overhovedet.
-        ?? daCityProfile(lang, city)
-        // LETZTE STUFE, und absichtlich die duennste: wo nichts Geschriebenes steht, sagt der
-        // Lagesatz wenigstens, WO der Ort liegt — gerechnet aus den Koordinaten, ohne eine
-        // Behauptung ueber sein Wetter. Siehe lib/seo/en-city-districts.ts. Nur Englisch.
-        ?? enSituationPhrase(lang, city, cityLoc));
+        ?? daCityProfile(lang, city));
+
+  /**
+   * Der Absatz, der GEZEICHNET wird — das Geschriebene, und wo es keines gibt, der gerechnete
+   * Lagesatz („Neukölln lies about 5.4 km south of the centre of Berlin.", nur Englisch,
+   * lib/seo/en-city-districts.ts).
+   *
+   * BEWUSST GETRENNT von `writtenProfile`, und das ist der Punkt: das Anzeigen-Tor unten darf
+   * NICHT an diesem Wert haengen. Sonst haetten 2.626 Seiten, die seit v1.41.8 anzeigenfrei
+   * sind, ihre Werbung durch einen gerechneten Einzeiler zurueckbekommen — und die Regel
+   * heisst „monetize only what says something of its own", nicht „was eine Zeile hat".
+   * Eine Entfernungsangabe ist wahr und nuetzlich, aber sie ist nichts Eigenes.
+   */
+  const ownProfile = writtenProfile ?? enSituationPhrase(lang, city, cityLoc);
 
   /** Wie bisher: auf einer Variantenseite steht das Portraet NICHT — fuenf Kopien eines
    *  Absatzes waeren es sonst. `ownProfile` darueber sagt dagegen, OB der Ort ueberhaupt
@@ -1059,7 +1068,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   //
   // ownProfile und NICHT cityProfile: auf einer Variantenseite wird das Portraet bewusst nicht
   // gezeichnet, der Ort HAT es aber. Das Tor haengt am Besitz, nicht an der Darstellung.
-  const adsAllowed = cityAdsAllowed(city, nearCandidates, Boolean(ownProfile));
+  const adsAllowed = cityAdsAllowed(city, nearCandidates, Boolean(writtenProfile));
 
   // Up to two derived sentences about THIS city right now, at most one per family, silent where the
   // week supports nothing worth saying — which on this pool is the common case, by design.
