@@ -147,6 +147,19 @@ import { clampTitle, titleWidth, TITLE_BODY_BUDGET } from "./title-clamp";
 /** The views a paragraph is written for — the same surface capital-city-copy covers, so the
  *  language gates sit on exactly the same set of pages. */
 export type AuCityView =
+  /**
+   * Die HAUPTSEITE `/weather/australia/<ort>` — nachgetragen am 11.10.2026, nach us- und
+   * gb-city-copy. Die vier Fenster-Varianten darunter waren seit dem 09.10. versorgt, die
+   * Grundseite selbst nicht: sie bekam von den 71 geschriebenen Zeilen nichts.
+   *
+   * Die 86 VORSTADTZEILEN der Tabelle (Ashfield, Blacktown, Chatswood, Brunswick, Coburg …)
+   * tragen bewusst kein `setting` — sie fuehren nur Bundesstaat und Monate. Alle drei
+   * Fassungen hier verlangen `setting` und `second`, diese Orte bekommen also KEINEN Absatz,
+   * und das ist das richtige Ergebnis: eine Vorstadt zehn Kilometer neben Sydney hat nichts
+   * Eigenes ueber ihr Wetter zu sagen. Der Waechter prueft ausdruecklich nur die Orte MIT
+   * Prosa (AU_CITY_WRITTEN_KEYS), die Luecke ist also keine, die er zudeckt.
+   */
+  | "weather"
   | "nowcast"
   | "pollen"
   | "air"
@@ -243,6 +256,15 @@ export function stateInSentence(state: string): string {
 type Templates = readonly [string, string, string];
 
 const TEMPLATES: Record<AuCityParagraphView, Templates> = {
+  // Die Hauptseite. Hausform dieser Datei: „{name}, {state}" zusammen, und `{theState}` dort,
+  // wo der Bundesstaat IM Satz steht — `stateInSentence` setzt den Artikel, wo er hingehoert
+  // („the Northern Territory", aber „South Australia"). Keine Tageszahl im Fliesstext: das
+  // Raster darunter hat sechzehn Zeilen, dieselbe Regel wie in gb- und us-city-copy.
+  weather: [
+    "Where {name}, {state} lies — {setting} — sets the terms for its weather before any front arrives. {Second}. The hourly forecast below is drawn for this location rather than for {theState} as a whole.",
+    "For {name}, {state} the weather starts with the ground: {setting}. {Second}. Two places a short drive apart in {theState} can share a forecast on paper and have a different afternoon.",
+    "{Name}, {state} sits {setting}. {Second}. The hourly forecast below follows the ground rather than the map, which is why {name} and a neighbour down the road in {theState} can read differently on the same day.",
+  ],
   nowcast: [
     "The rain radar for {name}, {state} answers a narrower question than the forecast does: whether the next hour here stays dry. {Name} sits {setting}. {Signature}. Watching the loop rather than one frame is the whole trick, because the direction a cell is travelling decides whether it crosses the suburbs or passes a few kilometres to one side.",
     "{Name}, {state} lies {setting}, and storm cells across {theState} broadly travel west to east. {Second}. The live radar shows where the echoes are heading, not merely that rain is somewhere in the district.",

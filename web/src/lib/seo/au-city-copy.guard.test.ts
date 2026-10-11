@@ -50,10 +50,11 @@ const MONTHS = [
 ];
 
 describe("templates", () => {
-  it("covers all twenty-two paragraph views with three variants each", () => {
-    // Twenty secondary views plus /tomorrow and /weekend. /14-days and /hourly are NOT here:
-    // they carry a title and no paragraph, which the title-view guard asserts separately.
-    expect(AU_CITY_VIEWS.length).toBe(22);
+  it("covers all twenty-three paragraph views with three variants each", () => {
+    // Twenty secondary views, /tomorrow und /weekend, und seit dem 11.10.2026 die HAUPTSEITE
+    // selbst (`weather`). /14-days und /hourly sind NICHT hier: sie tragen einen Titel und
+    // keinen Absatz, was der Titel-Waechter gesondert prueft.
+    expect(AU_CITY_VIEWS.length).toBe(23);
     for (const v of AU_CITY_VIEWS) {
       expect(AU_CITY_TEMPLATES[v].length, v).toBe(3);
       for (const t of AU_CITY_TEMPLATES[v]) expect(t.length, `${v}: too short`).toBeGreaterThan(160);
