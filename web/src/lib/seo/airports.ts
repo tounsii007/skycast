@@ -208,6 +208,26 @@ export function indexableAirportCountryCodes(): string[] {
  * Warum gedeckelt und nicht „alle": jede Kachel ist ein Vorhersageabruf. Sechs ist, was die
  * Reihe oben auf dem Hub holt (AirportHubBoard) und was die Laender-Wetterseite verlinkt.
  *
+ * ── Der Deckel, gemessen (11.10.2026) ──────────────────────────────────────────────────────
+ *
+ * Nutzbare (`serviceable`) Flughaefen je INDEXIERBAREM Land, 139 Laender, 7.991 Plaetze:
+ *
+ *     Minimum 3 · p25 11 · Median 20 · p75 46 · p90 95 · p95 211 · Maximum 1.779 (US)
+ *     Histogramm: 3→1 · 4→11 · 5-6→8 · 7-10→14 · 11-20→36 · 21-50→36 · 51-100→20 · >100→13
+ *
+ * Was ein hoeherer Deckel kaufen wuerde — Laender, deren Liste dann VOLLSTAENDIG ist, und die
+ * Abrufe, die ein Aufbau JE SEITE kostet:
+ *
+ *     Deckel  6 →  20/139 (14,4 %)      Deckel 20 →  70/139 (50,4 %)
+ *     Deckel 10 →  34/139 (24,5 %)      Deckel 50 → 106/139 (76,3 %)
+ *
+ * Also: KEIN bezahlbarer Deckel macht „alle Flughaefen" wahr — die vier groessten Laender
+ * (US 1.779, AU 575, CA 388, BR 352) bleiben in jeder Variante unvollstaendig, und schon
+ * Deckel 20 kostet zwanzig Vorhersageabrufe je Seitenaufbau. Darum bleibt es bei sechs, und
+ * der Einleitungssatz sagt seit dem 11.10.2026 „die wichtigsten Flughaefen" statt „alle"
+ * (airport-hub-locales.ts, 34 Sprachen, Waechter airport-country-promise.guard.test.ts).
+ * Wer den Deckel hebt, hebt den Preis je Seitenaufbau — nicht die Wahrheit des Satzes.
+ *
  * Warum NICHT auf indexierbare Flughaefen gefiltert: die Zusage im Einleitungssatz („flight
  * category, cloud ceiling, visibility and wind") steht auf JEDER Laenderseite, auch auf den 99
  * duennen. Elf Laender haben ueberhaupt keinen indexierbaren Flughafen — mit dem Filter haetten
@@ -215,7 +235,9 @@ export function indexableAirportCountryCodes(): string[] {
  * (`serviceable`): eine Kachel mit aktuellen Bedingungen ueber einer Piste, die heute ein
  * Wohngebiet ist, ist eine Empfehlung und falsch.
  */
-export function countryTileAirports(countryCode: string, n = 6): Airport[] {
+export const AIRPORT_COUNTRY_TILE_CAP = 6;
+
+export function countryTileAirports(countryCode: string, n = AIRPORT_COUNTRY_TILE_CAP): Airport[] {
   build();
   const hubSet = new Set(HUBS);
   // Kuratierter Hub ueber Klasse 3, nicht GLEICH Klasse 3 — anders als in cityAirports, und aus
