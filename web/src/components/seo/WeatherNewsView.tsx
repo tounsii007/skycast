@@ -30,7 +30,6 @@ import { ps } from "@/lib/seo/i18n-seo-pages";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { cityWeatherPath } from "@/lib/slug";
 import { dewPoint } from "@/lib/units";
-import { CONTENT_EPOCH } from "@/lib/seo/lastmod";
 import { trailLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 import { METRIC_CFG, type NewsMetric } from "@/lib/seo/news-metrics";
@@ -526,24 +525,64 @@ export async function WeatherNewsView({ slug, lang }: { slug: string; lang: Page
 
   // The ranking's OWN production time, not the render time. With the last-known-good fallback a
   // page can legitimately serve an hour-old ranking, and both the visible "as of" line and
-  // NewsArticle.dateModified have to say so rather than claim the numbers are from this second.
+  // the structured data's `dateModified` have to say so rather than claim the numbers are from
+  // this second.
   const nowIso = rankedAt.at;
-  const publishedIso = `${CONTENT_EPOCH}T00:00:00.000Z`;
   const topicImage = ogCityImage(title, "", heroLang ?? "en", title, { eyebrow: ogLabel, kind: "news" })[0].url;
   const ld = jsonLdScript([
     trailLd([{ name: p("news.crumbHome"), url: prefix || "/" }, { name: p("news.crumb"), url: `${prefix}/weather-news/${slug}` }]),
+    // ── WAS DIESE SEITE IST, UND WAS SIE NICHT IST ───────────────────────────────────────
+    //
+    // Bis zum 12.10.2026 stand hier `NewsArticle`, und das war aus zwei Gruenden falsch.
+    //
+    // ERSTENS: `datePublished` war `CONTENT_EPOCH` — EINE Konstante fuer den ganzen Bestand.
+    // Gemessen an vier Themen auf der Produktion (storm-bayern, heatwave-nrw, heatwave-europe,
+    // uv-index-europe) trugen alle denselben Wert `2026-09-27T00:00:00.000Z`. Das sind 400
+    // „Artikel", die im selben Augenblick erschienen sein sollen. Eine Veroeffentlichungszeit
+    // hat diese Seite nicht, weil sie nichts veroeffentlicht: sie sortiert stuendlich neu.
+    //
+    // ZWEITENS, und das ist der eigentliche Punkt: die Seite ist keine Nachricht. Sie hat
+    // keinen Autor, keinen Bericht und kein Ereignis — sie hat eine Rangliste von 30 Orten,
+    // ein Verteilungsdiagramm und drei beantwortete Fragen. `NewsArticle` dafuer zu erklaeren
+    // ist eine Behauptung ueber die Art des Inhalts, die der Inhalt nicht traegt.
+    //
+    // JETZT STEHT DA, WAS WIRKLICH DA IST: eine `CollectionPage`, deren Hauptsache eine
+    // `ItemList` IST — und die Liste traegt die tatsaechlich gezeigten Orte in der tatsaechlich
+    // gezeigten Reihenfolge. Das ist nicht weniger Strukturdatum, sondern mehr: der Wechsel
+    // tauscht eine unbelegte Gattungsangabe gegen dreissig belegte Zeilen.
+    //
+    // `dateModified` bleibt und behaelt seine Bedeutung (die Produktionszeit der Rangliste,
+    // nicht die Renderzeit — siehe oben). `datePublished` faellt ersatzlos weg: eine Zeit, die
+    // es nicht gibt, ist durch keine andere Zahl zu ersetzen.
     {
       "@context": "https://schema.org",
-      "@type": "NewsArticle",
-      headline: title,
+      "@type": "CollectionPage",
+      name: title,
       description: lead,
       url: `${SITE_URL}${prefix}/weather-news/${slug}`,
-      datePublished: publishedIso,
       dateModified: nowIso,
       image: [topicImage],
       inLanguage: bcp,
-      author: { "@type": "Organization", name: "Weathervio", url: SITE_URL },
+      isPartOf: { "@type": "WebSite", name: "Weathervio", url: SITE_URL },
       publisher: { "@type": "Organization", name: "Weathervio", logo: { "@type": "ImageObject", url: `${SITE_URL}/pwa-icon.svg` } },
+      ...(ranked.length > 0
+        ? {
+            mainEntity: {
+              "@type": "ItemList",
+              numberOfItems: ranked.length,
+              itemListOrder:
+                metric && METRIC_CFG[metric].dir === "asc"
+                  ? "https://schema.org/ItemListOrderAscending"
+                  : "https://schema.org/ItemListOrderDescending",
+              itemListElement: ranked.map((r, i) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                name: localizedCity(r.name, lang, r.cc),
+                ...(r.href ? { url: `${SITE_URL}${prefix}${r.href}` } : {}),
+              })),
+            },
+          }
+        : {}),
     },
     // Only on the indexable, data-backed state — a topic whose ranking is down is noindex, and a
     // FAQPage node on a noindex page is structured data nobody will ever read.
