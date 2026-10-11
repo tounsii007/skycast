@@ -141,6 +141,7 @@
 //      counts how many templates of one view share an opening.
 import { localizedCity } from "@/lib/place-i18n";
 import { auCityFacts, type AuCityFacts } from "./au-city-facts";
+import type { CityFaqOpts } from "./city-faq-opts";
 import { stableHash } from "./stable-hash";
 import { clampTitle, titleWidth, TITLE_BODY_BUDGET } from "./title-clamp";
 
@@ -261,9 +262,9 @@ const TEMPLATES: Record<AuCityParagraphView, Templates> = {
   // („the Northern Territory", aber „South Australia"). Keine Tageszahl im Fliesstext: das
   // Raster darunter hat sechzehn Zeilen, dieselbe Regel wie in gb- und us-city-copy.
   weather: [
-    "Where {name}, {state} lies — {setting} — sets the terms for its weather before any front arrives. {Second}. The hourly forecast below is drawn for this location rather than for {theState} as a whole.",
+    "Where {name}, {state} lies — {setting} — sets the terms for its weather before any front arrives. {Second}. The hourly forecast on this page is drawn for this location rather than for {theState} as a whole.",
     "For {name}, {state} the weather starts with the ground: {setting}. {Second}. Two places a short drive apart in {theState} can share a forecast on paper and have a different afternoon.",
-    "{Name}, {state} sits {setting}. {Second}. The hourly forecast below follows the ground rather than the map, which is why {name} and a neighbour down the road in {theState} can read differently on the same day.",
+    "{Name}, {state} sits {setting}. {Second}. The hourly forecast on this page follows the ground rather than the map, which is why {name} and a neighbour down the road in {theState} can read differently on the same day.",
   ],
   nowcast: [
     "The rain radar for {name}, {state} answers a narrower question than the forecast does: whether the next hour here stays dry. {Name} sits {setting}. {Signature}. Watching the loop rather than one frame is the whole trick, because the direction a cell is travelling decides whether it crosses the suburbs or passes a few kilometres to one side.",
@@ -822,6 +823,7 @@ export function auCityFaq(
   lang: string,
   place: AuCityPlace,
   cityLoc?: string,
+  opts: CityFaqOpts = {},
 ): Array<{ q: string; a: string }> {
   const f = lookup(lang, place);
   if (!f) return [];
@@ -851,7 +853,7 @@ export function auCityFaq(
       // version: Phoenix's coldest-month answer ended on the summer monsoon, because no clause
       // in a facts table knows which question it is standing under. The setting always fits.
       q: `What is the coldest month in ${name}?`,
-      a: `${f.coldest} — on the same normals, that ${plural(f.coldest) ? "pair of months has" : "month has"} ${coldStat} in ${where}${f.setting ? `, which lies ${f.setting}` : ""}.`,
+      a: `${f.coldest} — on the same normals, that ${plural(f.coldest) ? "pair of months has" : "month has"} ${coldStat} in ${where}${f.setting && !opts.settingShown ? `, which lies ${f.setting}` : ""}.`,
     });
   }
   if (f.wettest) {

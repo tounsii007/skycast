@@ -22,7 +22,7 @@ import {
   type AuCityParagraphView,
   type AuCityView,
 } from "./au-city-copy";
-import { AU_CITY_FACTS, AU_CITY_KEYS, AU_CITY_WRITTEN_KEYS, auCityFacts } from "./au-city-facts";
+import { AU_CITY_KEYS, AU_CITY_WRITTEN_KEYS, auCityFacts } from "./au-city-facts";
 import { CAPITAL_CITY_KEYS } from "./capital-city-facts";
 import { capitalCityCopy, capitalCityTitle } from "./capital-city-copy";
 import { SEPARATORS, titleWidth, TITLE_BODY_BUDGET } from "./title-clamp";
@@ -1141,6 +1141,8 @@ describe("the wiring", () => {
 
   it("asks the month questions on the city weather page", () => {
     const src = readFileSync(join(DIR, "CityWeather.tsx"), "utf8");
-    expect(src).toContain("auCityFaq(lang, city, cityLoc)");
+    // Mit dem vierten Parameter, der seit 11.10.2026 verhindert, dass die Lageklausel auf
+    // der Hauptseite zweimal steht — einmal im Absatz, einmal in der Monatsantwort.
+    expect(src).toContain("auCityFaq(lang, city, cityLoc, { settingShown:");
   });
 });

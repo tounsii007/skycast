@@ -472,7 +472,28 @@ describe("Ortsporträt aus den Fakten (für Städte ohne handgeschriebenes)", ()
     for (const datei of stellen) {
       const src = readFileSync(datei, "utf8");
       expect(src, `${datei}: ruft deCityProfile nicht auf`).toContain("deCityProfile(");
-      expect(src, `${datei}: Rangfolge vertauscht`).toMatch(/cityDescOverride\([^)]*\)\s*\?\?\s*deCityProfile\(/);
+      // NICHT MEHR AUF BENACHBARTHEIT, und das ist der Grund: dieser Waechter verlangte
+      // `cityDescOverride(…) ?? deCityProfile(` unmittelbar hintereinander, und genau das war
+      // ein Zufall der damaligen Kettenform, nicht der Vertrag. v1.41.11 schob am 11.10.2026
+      // `usCityCopy("weather", …)` zwischen die beiden, v1.41.12/13 dann gb und au — und
+      // machte diesen Waechter damit ROT. Nachgemessen statt vermutet: das Muster findet sich
+      // in CityWeather.tsx bei `1631966a` (gruen) und nicht mehr bei `03aaabff` (rot). Die
+      // drei Aenderungen sind ausgeliefert worden, ohne dass ein Volllauf sie gesehen hat.
+      //
+      // Geprueft wird darum jetzt die SACHE: das handgeschriebene Portraet steht in der Kette
+      // VOR deCityProfile. Was dazwischen liegt, ist gleichgueltig — es sind Laendertore fuer
+      // US, GB und AU, die auf einer deutschen Seite ohnehin `undefined` liefern.
+      //
+      // Zwei Formen sind zulaessig: direkt im Ausdruck (so in der (intl)-Route) oder als
+      // vorberechnete Konstante `handProfile`, weil die Monats-FAQ weiter oben denselben Wert
+      // braucht (siehe den Schalter `settingShown`).
+      const vorberechnet = /const handProfile = cityDescOverride\(/.test(src);
+      const portraet = vorberechnet
+        ? src.indexOf("handProfile ??")
+        : src.search(/cityDescOverride\([^)]*\)\s*\?\?/);
+      expect(portraet, `${datei}: das handgeschriebene Portraet steht nicht in der Kette`)
+        .toBeGreaterThan(-1);
+      expect(portraet, `${datei}: Rangfolge vertauscht`).toBeLessThan(src.indexOf("deCityProfile("));
     }
   });
 });

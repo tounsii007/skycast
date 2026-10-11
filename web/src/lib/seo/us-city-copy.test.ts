@@ -14,7 +14,7 @@
 //                   blocks and bare `const EN` tables; these two files are neither, so the same
 //                   rules are applied here instead of being quietly exempt.
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { usCityCopy, usCityTitle, usCityFaq, US_CITY_VIEWS, US_CITY_TEMPLATES, US_STATE_ABBR, type UsCityView } from "./us-city-copy";
 import { clampTitle, titleWidth, TITLE_BODY_BUDGET } from "./title-clamp";
@@ -47,7 +47,10 @@ const PRODUCT: Record<UsCityView, RegExp> = {
   // Die Hauptseite. „forecast" fuehrt im US-Modell die Formel an, und die Seite zeigt
   // stuendlich und 16 Tage — darum die drei Formen. NICHT bloss /\bweather\b/: das Wort
   // steht in jeder zweiten Zeile dieser Datei und wuerde nichts pruefen.
-  weather: /\bhourly forecast\b|\bforecast below\b/i,
+  // `forecast below` ist am 11.10.2026 aus dieser Liste GESTRICHEN, nicht nur aus den
+  // Vorlagen: die Ratsche in city-intro-direction.guard verbietet Richtungsangaben auf
+  // dieser Seite, und ein Produktwort, das eine anbietet, holt den Fehler zurueck.
+  weather: /\bhourly forecast\b/i,
   nowcast: /\bradar\b/i,
   pollen: /\bpollen\b/i,
   air: /\bair quality\b|\bAQI\b|\bpollutant\b/i,
@@ -470,7 +473,6 @@ describe("English extra paragraph for US places — the text", () => {
     const dir = join(process.cwd(), "src/components/seo");
     const files = readFileSync(join(process.cwd(), "src/lib/seo/us-city-copy.ts"), "utf8");
     expect(files.length).toBeGreaterThan(1000);
-    const { readdirSync } = require("node:fs") as typeof import("node:fs");
     const calls = new Set<string>();
     for (const f of readdirSync(dir).filter((f) => f.endsWith(".tsx"))) {
       const src = readFileSync(join(dir, f), "utf8");

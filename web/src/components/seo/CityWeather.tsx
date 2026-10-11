@@ -808,11 +808,34 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       ),
     });
   }
+  // ── DIESELBE LAGEKLAUSEL ZWEIMAL AUF EINER SEITE ────────────────────────────────────────
+  //
+  // Die Monats-FAQ der drei englischen Korpora endet ihre Kaelteantwort auf „which lies
+  // <setting>", und seit die Hauptseite ihren eigenen Absatz hat (v1.41.11 bis v1.41.13)
+  // traegt dieser Absatz dasselbe `setting`. GEMESSEN am 11.10.2026: 1.900 der 1.944
+  // US-Zeilen, 95 der 476 britischen und 70 der 157 australischen, zusammen 2.065
+  // Hauptseiten, auf denen dieselbe Klausel zweimal stand. `settingShown` laesst die
+  // FAQ-Haelfte weg — aber NUR, wenn der Absatz hier tatsaechlich gezeichnet wird: auf einer
+  // Variantenseite (/tomorrow …) bleibt das Portraet aus, und dort ist die FAQ-Antwort der
+  // einzige Traeger der Lage.
+  //
+  // HIER OBEN VORBERECHNET, weil die Portraet-Kette erst weit unten entsteht und beide
+  // Stellen denselben Wert brauchen. Jedes der drei ist ein Laendertor auf eine Tabelle im
+  // Speicher, kein zusaetzlicher API- oder DB-Aufruf; `handProfile` wurde unten ohnehin
+  // schon gerufen.
+  const handProfile = cityDescOverride(city, lang, cityLoc);
+  const usWeatherCopy = usCityCopy("weather", lang, city);
+  const gbWeatherCopy = gbCityCopy("weather", lang, city);
+  const auWeatherCopy = auCityCopy("weather", lang, city);
+  /** Zeichnet DIESE Seite den Faktenabsatz des jeweiligen Korpus? Nur dann ist die
+   *  Lageklausel in der FAQ-Antwort eine Wiederholung. */
+  const shown = (own: string | undefined) => Boolean(!variant && !handProfile && own);
+
   // The two evergreen questions Google's own "People also ask" raises for every US city — the
   // hottest and the coldest month. English US places only; an empty list everywhere else, so no
   // other market's FAQ changes. They go BEFORE the source question, which belongs last.
   // See lib/seo/us-city-copy (usCityFaq).
-  faqs.push(...usCityFaq(lang, city, cityLoc));
+  faqs.push(...usCityFaq(lang, city, cityLoc, { settingShown: shown(usWeatherCopy) }));
   // And for UK places, a DIFFERENT set of questions, because the British market asks a
   // different kind. American PAA asks for a month; the British autocompletions are causal —
   // "why is glasgow so rainy", "why is edinburgh so windy", "why is leeds so cold". So gbCityFaq
@@ -820,7 +843,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // actually differs between these cities), the coldest, and for the 15 cities that genuinely
   // carry the reputation a written “why”. English UK places only, London excepted — it is
   // answered by capitalCityFaq below. See lib/seo/gb-city-copy (gbCityFaq).
-  faqs.push(...gbCityFaq(lang, city, cityLoc));
+  faqs.push(...gbCityFaq(lang, city, cityLoc, { settingShown: shown(gbWeatherCopy) }));
   // Och två svenska frågor för svenska orter på den svenska versionen. De är inte de
   // brittiska månadsfrågorna: sv-city-facts har med avsikt inga månadsfält (ingen prövad
   // SMHI-källa i huset, och /sv/climate nämner redan blötaste och torraste månaden två
@@ -852,7 +875,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // mean for 153 of 157 rows: the capital layer's "average daily maximum" phrasing would have
   // been a false claim about a true number on nearly every Australian page.
   // See lib/seo/au-city-copy (auCityFaq).
-  faqs.push(...auCityFaq(lang, city, cityLoc));
+  faqs.push(...auCityFaq(lang, city, cityLoc, { settingShown: shown(auWeatherCopy) }));
   // Et les deux que le « Autres questions » de Google pose pour les communes françaises : le
   // type de climat (typologie Météo-France) et le vent régional nommé. Liste vide pour toute
   // autre langue et tout autre pays, donc aucune autre FAQ ne change.
@@ -1005,7 +1028,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // mit allen anderen also aus. Nachgetragen am 11.10.2026: die 1.944 handgeschriebenen
   // US-Zeilen erreichten die Hauptseite bis dahin nur ueber zwei FAQ-Antworten ganz unten
   // (usCityFaq), waehrend der Rumpf denselben Koordinatensatz trug wie jede Seite der Welt.
-  const writtenProfile = (cityDescOverride(city, lang, cityLoc) ?? usCityCopy("weather", lang, city) ?? gbCityCopy("weather", lang, city) ?? auCityCopy("weather", lang, city) ?? deCityProfile(lang, city) ?? frCityCopy("weather", lang, city) ?? frQuartierPhrase(lang, city) ?? maghrebCityCopy("weather", lang, city) ?? ptCityCopy("weather", lang, city) ?? brCityCopy("weather", lang, city) ?? lusoCityCopy("weather", lang, city) ?? nlCityProfile(lang, city) ?? plCityProfile(lang, city) ?? itCityCopy("weather", lang, city) ?? esCityCopy("weather", lang, city) ?? jaCityCopy("weather", lang, city) ?? elCityCopy("weather", lang, city)
+  const writtenProfile = (handProfile ?? usWeatherCopy ?? gbWeatherCopy ?? auWeatherCopy ?? deCityProfile(lang, city) ?? frCityCopy("weather", lang, city) ?? frQuartierPhrase(lang, city) ?? maghrebCityCopy("weather", lang, city) ?? ptCityCopy("weather", lang, city) ?? brCityCopy("weather", lang, city) ?? lusoCityCopy("weather", lang, city) ?? nlCityProfile(lang, city) ?? plCityProfile(lang, city) ?? itCityCopy("weather", lang, city) ?? esCityCopy("weather", lang, city) ?? jaCityCopy("weather", lang, city) ?? elCityCopy("weather", lang, city)
         // Und derselbe Fall auf Finnisch, HINTER cityDescOverride und damit hinter den zehn
         // handgeschriebenen finnischen Portraets (helsinki, espoo, tampere, turku, vantaa,
         // oulu, lahti, kuopio, jyvaskyla, rovaniemi): die bleiben, was sie sind. Die

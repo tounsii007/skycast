@@ -93,6 +93,7 @@
 //      at all. The measured result is a worst-case share at or under the shipped US layer's.
 import { localizedCity } from "@/lib/place-i18n";
 import { gbCityFacts, type GbCityFacts } from "./gb-city-facts";
+import type { CityFaqOpts } from "./city-faq-opts";
 import { titleWidth, TITLE_BODY_BUDGET, clampTitle } from "./title-clamp";
 
 /** The views this paragraph is written for — the same set us-city-copy and de-city-copy cover,
@@ -162,9 +163,9 @@ const TEMPLATES: Record<GbCityView, Templates> = {
   // nie als Suchbegriff da, sondern als Bezug: die Grafschaft ist im britischen Modell
   // gemessen KEIN Suchzusatz, sie ordnet den Ort nur ein.
   weather: [
-    "Where {name} lies — {setting} — decides more about its weather than its position in {area} does. {Second}. The hourly forecast below is drawn for {place} itself.",
+    "Where {name} lies — {setting} — decides more about its weather than its position in {area} does. {Second}. The hourly forecast on this page is drawn for {place} itself.",
     "For {name} the weather starts with the ground: {setting}. {Second}. Two places a few miles apart in {area} can share a forecast on paper and have a different afternoon.",
-    "{name} sits {setting}. {Second}. The hourly forecast below follows the ground rather than the map, which is why {place} and a neighbour a few miles off in {area} can read differently on the same day.",
+    "{name} sits {setting}. {Second}. The hourly forecast on this page follows the ground rather than the map, which is why {place} and a neighbour a few miles off in {area} can read differently on the same day.",
   ],
   nowcast: [
     "What matters about {name} for the rain radar is that it lies {setting}. {Signature}. Whether a band of rain crosses {place} or clips the edge of it is decided over minutes rather than hours across {area}, and that short window is what the next two hours of this map are for.",
@@ -638,6 +639,7 @@ export function gbCityFaq(
   lang: string,
   place: GbCityPlace,
   cityLoc?: string,
+  opts: CityFaqOpts = {},
 ): Array<{ q: string; a: string }> {
   if (lang !== "en") return [];
   if (place.countryCode?.toUpperCase() !== "GB") return [];
@@ -661,7 +663,7 @@ export function gbCityFaq(
   if (f.coldest) {
     out.push({
       q: `What is the coldest month in ${name}?`,
-      a: `${f.coldest} — the lowest average overnight minimum of the year comes in ${pair(f.coldest) ? "those months" : "that month"} in ${where}, which lies ${f.setting}.`,
+      a: `${f.coldest} — the lowest average overnight minimum of the year comes in ${pair(f.coldest) ? "those months" : "that month"} in ${where}${opts.settingShown ? "" : `, which lies ${f.setting}`}.`,
     });
   }
   if (f.why) {

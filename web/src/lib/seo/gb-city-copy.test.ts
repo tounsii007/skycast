@@ -66,7 +66,10 @@ const PRODUCT: Record<GbCityView, RegExp> = {
   // Platz 1) — hier als eigenes Wort zugelassen, anders als bei den Ansichten, wo ein loses
   // Wort zwei Ansichten nicht auseinanderhalten koennte. Ohne Tageszahl: das Raster darunter
   // hat sechzehn Zeilen, und 14 gehoert in den Titel, wo es ein Versprechen ist.
-  weather: /\bhourly forecast\b|\bforecast below\b|\bforecast\b/i,
+  // `forecast below` ist am 11.10.2026 aus dieser Liste GESTRICHEN, nicht nur aus den
+  // Vorlagen: die Ratsche in city-intro-direction.guard verbietet Richtungsangaben auf
+  // dieser Seite, und ein Produktwort, das eine anbietet, holt den Fehler zurueck.
+  weather: /\bhourly forecast\b|\bforecast\b/i,
   nowcast: /\brain radar\b|\bradar\b|\braining\b/i,
   pollen: /\bpollen count\b|\bpollen\b|\bhay fever\b/i,
   air: /\bair pollution\b|\bair quality index\b|\bair quality\b/i,
@@ -813,7 +816,11 @@ describe("the evergreen UK city FAQ", () => {
     // rot, obwohl die Verdrahtung vollstaendiger war als vorher. Ein Waechter, der an einer
     // exakten Aufrufkette haengt, meldet jede Erweiterung als Defekt.
     expect(txt).toMatch(/import \{[^}]*\bgbCityFaq\b[^}]*\} from "@\/lib\/seo\/gb-city-copy";/);
-    expect(txt).toMatch(/faqs\.push\(\.\.\.gbCityFaq\(lang, city, cityLoc\)\);/);
+    // Und der VIERTE Parameter, der seit 11.10.2026 Pflicht ist, nicht Kosmetik: ohne ihn
+    // stuende die Lageklausel auf der Hauptseite zweimal (einmal im Absatz, einmal in der
+    // Kaeltemonat-Antwort). Darum wird er hier mitgeprueft und die Klammerform nicht mehr
+    // Zeichen fuer Zeichen festgenagelt.
+    expect(txt).toMatch(/faqs\.push\(\.\.\.gbCityFaq\(lang, city, cityLoc, \{ settingShown:/);
     // Und seit v1.41.12 auch der Absatz selbst, in der Portraet-Kette.
     expect(txt).toMatch(/gbCityCopy\("weather", lang, city\)/);
   });

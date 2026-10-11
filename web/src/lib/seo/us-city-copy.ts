@@ -63,6 +63,7 @@
 //      placeholders can all be filled rather than printing an empty slot.
 import { localizedCity } from "@/lib/place-i18n";
 import { usCityFacts, type UsCityFacts } from "./us-city-facts";
+import type { CityFaqOpts } from "./city-faq-opts";
 import { titleWidth, TITLE_BODY_BUDGET, clampTitle } from "./title-clamp";
 
 /** The views this paragraph is written for — the same set de-city-copy covers, so the two
@@ -130,14 +131,14 @@ const TEMPLATES: Record<UsCityView, Templates> = {
   // of any city in the south-west") — jeder Anschluss, der es einordnet, ist fuer die eine
   // Haelfte falsch. Die Vorlagen stellen es darum unkommentiert daneben.
   weather: [
-    "Where {name} lies — {setting} — sets the terms for its weather before any front arrives. {Second}. The hourly forecast below is drawn for this location rather than for {state} as a whole.",
+    "Where {name} lies — {setting} — sets the terms for its weather before any front arrives. {Second}. The hourly forecast on this page is drawn for this location rather than for {state} as a whole.",
     "For {name} the weather starts with the ground: {setting}. {Second}. Neighbouring places in {state} share the same weather systems without sharing the same hourly forecast.",
     // KEINE Tageszahl in diesem Absatz (korrigiert 11.10.2026, einen Commit nach dem Einbau).
     // Die Fassung sagte „A 10-day forecast" — und das Raster darunter ist mit „16-Day Forecast"
     // ueberschrieben. Die Zahl meinte zwar eine gedachte Regionalvorhersage und nicht dieses
     // Raster, stand aber unmittelbar daneben. gb-city-copy traegt die Regel seit laengerem
     // ausdruecklich: eine Tageszahl im Fliesstext etikettiert das Raster, ob man will oder nicht.
-    "Read the hours and days below against where {name} actually sits: {setting}. {Second}. Local ground shapes an hourly forecast more than a place's position within {state} does.",
+    "Read this page's hours and days against where {name} actually sits: {setting}. {Second}. Local ground shapes an hourly forecast more than a place's position within {state} does.",
   ],
   nowcast: [
     "For the radar, what matters about {name} is that it lies {setting}. {Signature}. Whether a shower line crosses the built-up area or passes a few miles to one side is decided in the short term, and across {state} that is a question of minutes rather than hours — which is what the next two hours of this map are for.",
@@ -500,6 +501,7 @@ export function usCityFaq(
   lang: string,
   place: UsCityPlace,
   cityLoc?: string,
+  opts: CityFaqOpts = {},
 ): Array<{ q: string; a: string }> {
   if (lang !== "en") return [];
   if (place.countryCode?.toUpperCase() !== "US") return [];
@@ -519,7 +521,7 @@ export function usCityFaq(
       // no clause in this table knows which question it is standing under. The setting always
       // does fit, whichever month is being asked about.
       q: `What is the coldest month in ${name}?`,
-      a: `${f.coldest} — on the same normals, that ${plural(f.coldest) ? "pair of months has" : "month has"} the lowest average overnight minimum in ${name}, ${f.state}, which lies ${f.setting}.`,
+      a: `${f.coldest} — on the same normals, that ${plural(f.coldest) ? "pair of months has" : "month has"} the lowest average overnight minimum in ${name}, ${f.state}${opts.settingShown ? "" : `, which lies ${f.setting}`}.`,
     },
   ];
 }

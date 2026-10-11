@@ -46,6 +46,8 @@
 // ERZEUGT aus der Ortsdatenbank (scratchpad/gen-districts.js), nicht von Hand getippt.
 
 /** Lage eines Ortes ohne eigenen Absatz: Bezugsstadt, Richtung, Entfernung in km. */
+import { fmtNum } from "@/lib/units";
+
 export interface EnSituation {
   /** Die groessere Bezugsstadt, bereits in ihrer englischen Schreibweise. */
   city: string;
@@ -3215,7 +3217,16 @@ export function enSituationPhrase(
   if (!s) return undefined;
   const name = cityLoc ?? place.name;
   // Unter einem Kilometer ist eine Zahl mit einer Nachkommastelle Scheingenauigkeit.
+  const dp = s.km < 10 ? 1 : 0;
   return s.km < 1
     ? `${name} lies less than a kilometre ${s.dir} of the centre of ${s.city}.`
-    : `${name} lies about ${s.km.toFixed(s.km < 10 ? 1 : 0)} km ${s.dir} of the centre of ${s.city}.`;
+    // `fmtNum` STATT `toFixed`, und das ist keine Kosmetik: die Ratsche in
+    // lib/decimal-separator.guard verbietet einen interpolierten `toFixed`-Wert vor einer
+    // Einheit, weil das Dezimaltrennzeichen dann nicht lokalisiert. Gemeldet wurde genau
+    // diese Zeile beim ersten Volllauf nach v1.41.14 — die Schicht ist zwar englisch
+    // verriegelt (`lang !== "en"` oben), aber eine Ausnahme fuer eine Zahl vor einer Einheit
+    // ist teurer als der richtige Aufruf. Beide Stellenzahlen sind gesetzt, damit die Ausgabe
+    // ZEICHENGLEICH bleibt: `toFixed(1)` fuellt auf („5.0 km"), `maximumFractionDigits`
+    // allein wuerde kuerzen.
+    : `${name} lies about ${fmtNum(s.km, "en", { minimumFractionDigits: dp, maximumFractionDigits: dp })} km ${s.dir} of the centre of ${s.city}.`;
 }

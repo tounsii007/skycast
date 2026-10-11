@@ -28,8 +28,17 @@
 //
 // WAS „EIGENER ABSATZ" HEISST. Nicht nur die 1.643 handgeschriebenen Portraets aus
 // city-desc-overrides, sondern die ganze Kette, die CityWeather ohnehin durchlaeuft: de-, fr-,
-// it-, es-, pt-, br-, nl-, pl-, ja-, el-, fi-, sv-, da-, luso- und maghreb-city-copy. Ein Ort
-// mit eigenem Satz in SEINER Sprache zaehlt, auch wenn er kein englisches Portraet hat.
+// it-, es-, pt-, br-, nl-, pl-, ja-, el-, fi-, sv-, da-, ru-, tr-, luso-, maghreb- und
+// nafrica-en-city-copy — und seit dem 11.10.2026 die drei englischen Korpora us-, gb- und
+// au-city-copy, deren Ansicht `weather` an diesem Tag nachgetragen wurde (v1.41.11 bis
+// v1.41.13), plus en-city-districts (v1.41.14) als letzte Stufe. Ein Ort mit eigenem Satz in
+// SEINER Sprache zaehlt, auch wenn er kein englisches Portraet hat.
+//
+// Die Nachtraege verschieben die Zahl oben NICHT nach unten, sondern stellen sie richtig:
+// 1.816 US-, 381 britische und 57 australische Orte besassen ihren geprueften Absatz schon,
+// er wurde auf der Hauptseite nur nicht gezeichnet. Fuer den Teil von ihnen, der einen
+// groesseren Nachbarn unter 10 km hat, war dieses Tor also zu streng — wie gross dieser Teil
+// ist, haengt an der Ortsdatenbank und ist hier nicht gemessen.
 
 /** Das Noetigste eines Ortes fuer diese Frage — absichtlich nicht `City`, damit die Regel
  *  ohne den halben Ortsspeicher pruefbar ist. */
