@@ -72,6 +72,8 @@ import { ForecastFeedback } from "@/components/seo/ForecastFeedback";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { AirportPlanes } from "./AirportPlanes";
 import { SECONDARY_CITY_MIN_POP, citySecondaryIndexableLang } from "@/lib/seo/robots";
+import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
+import { cityAdsAllowed } from "@/lib/ads/doorway-gate";
 import { cityVerticalLinks } from "@/lib/seo/city-vertical-links";
 import { NearbyAirports } from "@/components/seo/NearbyAirports";
 import { computeInsights, selectInsights } from "@/lib/weather/insights/engine";
@@ -997,9 +999,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // der groesste der drei Faelle: von den 148 Gemeinden der spanischen Tabelle haben 76 KEIN
   // handgeschriebenes Portraet, und die bekamen auf der Hauptseite — der einzigen Seite, die
   // unterhalb von 50.000 Einwohnern ueberhaupt indexiert wird — bisher gar keinen eigenen Satz.
-  const cityProfile = variant
-    ? null
-    : (cityDescOverride(city, lang, cityLoc) ?? deCityProfile(lang, city) ?? frCityCopy("weather", lang, city) ?? frQuartierPhrase(lang, city) ?? maghrebCityCopy("weather", lang, city) ?? ptCityCopy("weather", lang, city) ?? brCityCopy("weather", lang, city) ?? lusoCityCopy("weather", lang, city) ?? nlCityProfile(lang, city) ?? plCityProfile(lang, city) ?? itCityCopy("weather", lang, city) ?? esCityCopy("weather", lang, city) ?? jaCityCopy("weather", lang, city) ?? elCityCopy("weather", lang, city)
+  const ownProfile = (cityDescOverride(city, lang, cityLoc) ?? deCityProfile(lang, city) ?? frCityCopy("weather", lang, city) ?? frQuartierPhrase(lang, city) ?? maghrebCityCopy("weather", lang, city) ?? ptCityCopy("weather", lang, city) ?? brCityCopy("weather", lang, city) ?? lusoCityCopy("weather", lang, city) ?? nlCityProfile(lang, city) ?? plCityProfile(lang, city) ?? itCityCopy("weather", lang, city) ?? esCityCopy("weather", lang, city) ?? jaCityCopy("weather", lang, city) ?? elCityCopy("weather", lang, city)
         // Und derselbe Fall auf Finnisch, HINTER cityDescOverride und damit hinter den zehn
         // handgeschriebenen finnischen Portraets (helsinki, espoo, tampere, turku, vantaa,
         // oulu, lahti, kuopio, jyvaskyla, rovaniemi): die bleiben, was sie sind. Die
@@ -1034,6 +1034,22 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         // Aalborg). De oevrige 46 havde paa hovedsiden — den eneste danske side, der
         // indekseres for et sted af deres stoerrelse — ingen stedegen saetning overhovedet.
         ?? daCityProfile(lang, city));
+
+  /** Wie bisher: auf einer Variantenseite steht das Portraet NICHT — fuenf Kopien eines
+   *  Absatzes waeren es sonst. `ownProfile` darueber sagt dagegen, OB der Ort ueberhaupt
+   *  einen eigenen Absatz hat, und das gilt auch auf der Variante. Die Trennung ist noetig,
+   *  weil das Anzeigen-Tor unten am Besitz haengt und nicht daran, ob er hier gezeichnet wird. */
+  const cityProfile = variant ? null : ownProfile;
+
+  // ── ANZEIGEN-TOR: keine Werbung auf einer Vorstadtseite neben der Grossstadt ──────────────
+  //
+  // Die Regel, ihre Messung und warum der Index unberuehrt bleibt: lib/ads/doorway-gate.ts.
+  // Kurz: eigener Absatz ODER kein groesserer Nachbar unter 10 km → Anzeigen. Betrifft 8.837
+  // der 26.987 indexierten Orte, und nearCandidates liegt ohnehin vor, kostet also nichts.
+  //
+  // ownProfile und NICHT cityProfile: auf einer Variantenseite wird das Portraet bewusst nicht
+  // gezeichnet, der Ort HAT es aber. Das Tor haengt am Besitz, nicht an der Darstellung.
+  const adsAllowed = cityAdsAllowed(city, nearCandidates, Boolean(ownProfile));
 
   // Up to two derived sentences about THIS city right now, at most one per family, silent where the
   // week supports nothing worth saying — which on this pool is the common case, by design.
@@ -1312,6 +1328,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     );
 
     return (
+      <AdsAllowedProvider value={adsAllowed}>
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6">
         <SetPagePlace name={city.name} countryCode={city.countryCode} weatherCode={c.weatherCode} isDay={c.isDay} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: vLd }} />
@@ -1601,12 +1618,19 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         <AdMobileBanner />
         <Link href="/about" className="block px-1 py-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{t.freshness}</Link>
       </div>
+      </AdsAllowedProvider>
     );
   }
 
+  // Content direction follows the CONTENT language (not the app shell) so an EN city
+  // page renders LTR even under an ar/fa app UI, and the /<lang>/ page renders RTL.
+  //
+  // Der Kommentar stand bis zum 11.10.2026 ZWISCHEN `return (` und dem <div>. Das ging nur,
+  // solange das <div> das erste Element war; sobald ein Provider davor kommt, sind die beiden
+  // `//`-Zeilen JSX-TEXT und nicht mehr Kommentar — und „/<lang>/" darin liest TypeScript als
+  // oeffnendes Tag <lang>. Deshalb steht er jetzt vor dem `return`.
   return (
-    // Content direction follows the CONTENT language (not the app shell) so an EN city
-    // page renders LTR even under an ar/fa app UI, and the /<lang>/ page renders RTL.
+    <AdsAllowedProvider value={adsAllowed}>
     <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6">
       <SetPagePlace name={city.name} countryCode={city.countryCode} weatherCode={c.weatherCode} isDay={c.isDay} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
@@ -2265,5 +2289,6 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       <AdMobileBanner />
       <Link href="/about" className="block px-1 py-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{t.freshness}</Link>
     </div>
+    </AdsAllowedProvider>
   );
 }
