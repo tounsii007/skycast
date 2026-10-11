@@ -11,6 +11,7 @@ import { viewPath } from "@/lib/seo/view-path";
 import { aqiBand, fmtNum } from "@/lib/units";
 import { pollenRank, RANK_COLOR } from "@/lib/seo/pollen-rank";
 import { BCP47, type PageLang } from "@/lib/seo/i18n-seo";
+import { ps } from "@/lib/seo/i18n-seo-pages";
 import type { AirBrief } from "@/lib/forecast-server";
 import { ExploreGroup } from "./ExploreMore";
 
@@ -74,11 +75,34 @@ export function AirCityList({
               </span>
             );
           } else if (kind === "pollen" && c.brief?.pollen != null) {
-            const color = RANK_COLOR[pollenRank(c.brief.pollen)];
+            // Das BANDWORT, nicht nur die Zahl.
+            //
+            // Befund 11.10.2026 am ausgelieferten HTML von /pollen: 21 der 22 Staedtechips
+            // trugen „0" (nur Paris „1"). Die Zahl ist richtig — Oktober liegt ausserhalb
+            // jeder Pollensaison —, aber eine nackte Null ist keine Aussage: der Leser
+            // erfaehrt nicht, ob gerade nichts fliegt oder ob nichts gemessen wurde. Die
+            // Ueberschrift der Seite verspricht „today's pollen count", und was ankam, war
+            // ein Wall aus Nullen. Genau das ist der Eindruck, den der AdSense-Pruefcrawl
+            // am 01.10.2026 mitgenommen hat.
+            //
+            // Die Baender stehen seit langem in der Prosa weiter unten — der Zahlenwall
+            // benutzte sie nur nicht. `ps(lang,"pollen.risk.<rang>")` beschriftet dieselben
+            // Raenge schon auf den Ortsseiten (Pollen.tsx), kostet also keine Uebersetzung.
+            //
+            // Rang 0 heisst genau 0 Koerner (pollenRank: `grains <= 0`). Dort ersetzt das
+            // Wort die Zahl, statt sie zu verdoppeln: „Keine" sagt alles, was „0 Keine"
+            // sagen wuerde. Ab Rang 1 traegt die Zahl eine eigene Information und bleibt
+            // vor dem Wort stehen.
+            const rank = pollenRank(c.brief.pollen);
+            const color = RANK_COLOR[rank];
+            const band = ps(lang, `pollen.risk.${rank}`);
             badge = (
               <span className="inline-flex items-center gap-1">
                 <span className="size-1.5 rounded-full" style={{ background: color }} aria-hidden="true" />
-                <span className="tnum font-semibold" style={{ color }}>{fmtNum(Math.round(c.brief.pollen), bcp)}</span>
+                {rank > 0 && (
+                  <span className="tnum font-semibold" style={{ color }}>{fmtNum(Math.round(c.brief.pollen), bcp)}</span>
+                )}
+                <span className="text-[11px] font-medium" style={{ color }}>{band}</span>
               </span>
             );
           }

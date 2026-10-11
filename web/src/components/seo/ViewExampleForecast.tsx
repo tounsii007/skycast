@@ -111,6 +111,16 @@ export async function ViewExampleForecast({
             { key: "cond", label: t("cmp.condition"), cell: cond },
             { key: "hi", label: t("chart.high"), cell: (d) => fmtTemp(d.tempMax, "metric", true, tag) },
             { key: "lo", label: t("chart.low"), cell: (d) => fmtTemp(d.tempMin, "metric", true, tag) },
+            // Die Niederschlagsspalte gehoert HIERHER, nicht nur in "outlook". Befund
+            // 11.10.2026 am ausgelieferten HTML: `conditions` steht auf /rain-nowcast
+            // ("Minute-by-minute precipitation"), auf /hourly-weather ("rain probability")
+            // und auf /weather-map ("Live precipitation radar") — und trug Condition, High,
+            // Low, Wind. Die Seite ueber minutengenauen Regen lieferte im HTML keinen
+            // einzigen Regenwert, waehrend ihre Ueberschrift genau den ankuendigte. Das
+            // Etikett `chart.precip` gibt es in allen 34 Sprachen (es beschriftet dieselbe
+            // Spalte in der Variante "outlook"), kostet also keine Uebersetzung; fuenf
+            // Spalten fuehrt die Variante "hazard" seit v1.35.x.
+            { key: "rain", label: t("chart.precip"), cell: rain },
             { key: "wind", label: t("m.wind"), cell: wind },
           ];
 

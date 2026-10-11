@@ -98,11 +98,15 @@ export async function SevereCountryBoard({ lang: langProp }: { lang?: string }) 
               </span>
               {r.wind && (
                 <span className="mt-0.5 flex flex-wrap items-baseline gap-x-1.5 text-[13px] leading-tight">
+                  {/* Die GROESSE steht sichtbar vor der Zahl, nicht nur im sr-only.
+                      Sie war bis zum 11.10.2026 nur fuer den Screenreader da — fuer einen
+                      Screenreader also „24 km/h Wind", fuer jedes Auge „24 km/h · Wien" unter
+                      einer Karte mit der Ueberschrift „Amtliche Warnungen". Eine Zahl ohne
+                      Gegenstand unter genau dieser Ueberschrift liest sich wie eine
+                      Warnschwelle, und das ist sie nicht. Das Wort gibt es in allen 34
+                      Sprachen (m.wind), kostet also keine Uebersetzung. */}
+                  <span className="text-ink-dim">{tstr(lang, "m.wind")}</span>
                   <span className="tnum font-semibold text-ink">{r.wind}</span>
-                  {/* Die Zahl ist der Wind in der groessten Stadt des Landes, nicht im ganzen Land.
-                      Sichtbar steht der Stadtname daneben; fuer einen Screenreader muss auch die
-                      GROESSE dabeistehen, sonst ist „24 km/h" eine Zahl ohne Gegenstand. */}
-                  <span className="sr-only">{tstr(lang, "m.wind")}</span>
                   {r.cityName && <span className="text-ink-soft">· {r.cityName}</span>}
                 </span>
               )}

@@ -18,6 +18,7 @@ import { compass, fmtNum, fmtPercent, fmtZoned, localizeDigits, speedUnit, tempC
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { CityHourly } from "@/app/(en)/weather/[...slug]/CityHourly";
 import { Cloud, Droplets, Eye, Gauge, SunMedium, Thermometer, Wind } from "lucide-react";
+import { useHydrated } from "@/lib/use-hydrated";
 
 export interface FallbackLabels {
   loading: string;
@@ -55,6 +56,7 @@ export function CityWeatherFallback({
 }) {
   const [fc, setFc] = useState<Forecast | null>(null);
   const [state, setState] = useState<"loading" | "ok" | "error">("loading");
+  const hydrated = useHydrated();
 
   // Only setState ASYNCHRONOUSLY (inside the promise callbacks) so this is safe to call
   // straight from the mount effect without triggering a synchronous cascading render.
@@ -103,15 +105,23 @@ export function CityWeatherFallback({
   }
 
   if (state === "loading" || !fc) {
+    // Der Ladesatz ERST NACH DER HYDRATION. Dieser Rueckweg mountet genau dann, wenn beide
+    // Quellen beim Rendern geschwiegen haben — die Seite traegt also ohnehin keinen
+    // Messwert, und ISR friert diesen Zustand fuer das ganze Fenster ein. Stand der Satz
+    // schon im SSR, war „Loading climate data…" der letzte Stand, den ein Leser ohne
+    // JavaScript und jeder Crawler von dieser Ortsseite bekam: eine Ankuendigung, die in
+    // seiner Fassung nie eingeloest wird. Vor der Hydration laeuft hier kein Abruf, also
+    // wird auch nichts angekuendigt; `aria-busy` sagt dem Vorleser, dass es noch arbeitet.
+    // Dieselbe Trennung wie in WarningStatusLive und ClimateView.
     return (
-      <div className="space-y-4" aria-busy="true" aria-label={labels.loading}>
+      <div className="space-y-4" aria-busy="true" aria-label={hydrated ? labels.loading : undefined}>
         <div className="h-40 animate-pulse rounded-3xl glass" />
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
           {Array.from({ length: 8 }).map((_, i) => (
             <div key={i} className="h-16 animate-pulse rounded-2xl inset-surface" />
           ))}
         </div>
-        <span className="sr-only">{labels.loading}</span>
+        {hydrated && <span className="sr-only">{labels.loading}</span>}
       </div>
     );
   }

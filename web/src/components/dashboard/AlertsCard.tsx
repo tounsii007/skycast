@@ -10,7 +10,7 @@ import { fmtNum } from "@/lib/units";
 import { useAirQuality } from "@/lib/hooks";
 import { deriveAlerts, mergeAlerts, severityColor } from "@/lib/alerts";
 import { useOfficialWarnings } from "@/lib/use-official-warnings";
-import { WarningStatus } from "@/components/weather/WarningStatus";
+import { WarningStatusLive } from "@/components/weather/WarningStatusLive";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { AdUnit } from "@/components/ads";
@@ -66,7 +66,7 @@ export function AlertsCard({ adWhenClear = false }: { adWhenClear?: boolean } = 
     return adWhenClear ? <Skeleton className="h-[200px] rounded-3xl glass" /> : null;
   }
 
-  if (alerts.length === 0 && warningResult.status !== "ok") return <WarningStatus {...warningResult} lang={code} onRetry={warningResult.retry} />;
+  if (alerts.length === 0 && warningResult.status !== "ok") return <WarningStatusLive {...warningResult} lang={code} onRetry={warningResult.retry} />;
 
   if (alerts.length === 0) {
     // No active warnings. On opted-in views (adWhenClear), use this freed slot for

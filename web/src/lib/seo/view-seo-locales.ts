@@ -97,7 +97,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "Le copilote météo vous permet de poser des questions sur la prévision en langage courant — «\u00a0ai-je besoin d'un parapluie cet après-midi\u00a0?\u00a0», «\u00a0quel est le meilleur jour cette semaine pour peindre la clôture\u00a0?\u00a0» — et répond à partir de données de modèle en direct au lieu de vous faire lire un graphique. À côté des réponses, il propose des recommandations pratiques pour votre journée. Trois thèmes\u00a0:",
+      lead: "Le copilote météo vous permet de poser des questions sur la prévision en langage courant — «\u00a0ai-je besoin d'un parapluie cet après-midi\u00a0?\u00a0», «\u00a0quel est le meilleur jour cette semaine pour peindre la clôture\u00a0?\u00a0» — et répond à partir de données de modèle en direct au lieu de vous faire lire un graphique. Trois thèmes\u00a0:",
       groups: [
         { label: "Demandez tout", text: "Des questions en langage courant sur la température, la pluie, le vent ou le meilleur moment pour une activité, auxquelles il répond directement." },
         { label: "Réponses fondées", text: "Les réponses reposent sur les mêmes données de modèles météo en direct que le reste de l'application, et non sur des suppositions." },
@@ -195,7 +195,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "El copiloto meteorológico te permite preguntar sobre el pronóstico en lenguaje natural —«¿necesito paraguas esta tarde?», «¿el mejor día esta semana para pintar la valla?»— y responde a partir de datos de modelo en directo en lugar de hacerte leer un gráfico. Junto a las respuestas, ofrece recomendaciones prácticas para tu día. Tres temas:",
+      lead: "El copiloto meteorológico te permite preguntar sobre el pronóstico en lenguaje natural —«¿necesito paraguas esta tarde?», «¿el mejor día esta semana para pintar la valla?»— y responde a partir de datos de modelo en directo en lugar de hacerte leer un gráfico. Tres temas:",
       groups: [
         { label: "Pregunta lo que sea", text: "Preguntas en lenguaje natural sobre temperatura, lluvia, viento o el mejor momento para una actividad, respondidas directamente." },
         { label: "Respuestas fundamentadas", text: "Las respuestas se basan en los mismos datos de modelos meteorológicos en directo que el resto de la aplicación, no en conjeturas." },
@@ -293,7 +293,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "Il copilota meteo ti permette di chiedere delle previsioni in linguaggio naturale — «mi serve l'ombrello questo pomeriggio?», «qual è il giorno migliore questa settimana per verniciare la recinzione?» — e risponde a partire da dati di modello in tempo reale invece di farti leggere un grafico. Accanto alle risposte, propone consigli pratici per la tua giornata. Tre temi:",
+      lead: "Il copilota meteo ti permette di chiedere delle previsioni in linguaggio naturale — «mi serve l'ombrello questo pomeriggio?», «qual è il giorno migliore questa settimana per verniciare la recinzione?» — e risponde a partire da dati di modello in tempo reale invece di farti leggere un grafico. Tre temi:",
       groups: [
         { label: "Chiedi qualsiasi cosa", text: "Domande in linguaggio naturale su temperatura, pioggia, vento o il momento migliore per un'attività, con risposta diretta." },
         { label: "Risposte fondate", text: "Le risposte si basano sugli stessi dati di modelli meteo in tempo reale del resto dell'app, non su congetture." },
@@ -391,7 +391,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "O copiloto meteorológico permite-lhe perguntar sobre a previsão em linguagem corrente — «preciso de guarda-chuva esta tarde?», «qual o melhor dia esta semana para pintar a vedação?» — e responde a partir de dados de modelo em direto em vez de o obrigar a ler um gráfico. A par das respostas, apresenta recomendações práticas para o seu dia. Três temas:",
+      lead: "O copiloto meteorológico permite-lhe perguntar sobre a previsão em linguagem corrente — «preciso de guarda-chuva esta tarde?», «qual o melhor dia esta semana para pintar a vedação?» — e responde a partir de dados de modelo em direto em vez de o obrigar a ler um gráfico. Três temas:",
       groups: [
         { label: "Pergunte o que quiser", text: "Perguntas em linguagem corrente sobre temperatura, chuva, vento ou o melhor momento para uma atividade, respondidas diretamente." },
         { label: "Respostas fundamentadas", text: "As respostas assentam nos mesmos dados de modelos meteorológicos em direto que o resto da aplicação, e não em suposições." },
@@ -489,7 +489,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "De weercopiloot laat je in gewone taal naar de verwachting vragen – “heb ik vanmiddag een paraplu nodig?”, “wat is deze week de beste dag om de schutting te schilderen?” – en antwoordt op basis van live-modelgegevens in plaats van je een grafiek te laten lezen. Naast antwoorden reikt hij praktische aanbevelingen voor je dag aan. Drie thema's:",
+      lead: "De weercopiloot laat je in gewone taal naar de verwachting vragen – “heb ik vanmiddag een paraplu nodig?”, “wat is deze week de beste dag om de schutting te schilderen?” – en antwoordt op basis van live-modelgegevens in plaats van je een grafiek te laten lezen. Drie thema's:",
       groups: [
         { label: "Vraag van alles", text: "Vragen in gewone taal over temperatuur, regen, wind of het beste moment voor een activiteit, direct beantwoord." },
         { label: "Onderbouwde antwoorden", text: "De antwoorden berusten op dezelfde live-weermodelgegevens als de rest van de app, niet op gissingen." },
@@ -587,7 +587,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "Copilot pogodowy pozwala pytać o prognozę zwykłym językiem – „czy będzie mi po południu potrzebny parasol?”, „który dzień w tym tygodniu jest najlepszy na pomalowanie płotu?” – i odpowiada na podstawie danych modelu na żywo, zamiast kazać ci czytać wykres. Obok odpowiedzi podsuwa praktyczne zalecenia na twój dzień. Trzy tematy:",
+      lead: "Copilot pogodowy pozwala pytać o prognozę zwykłym językiem – „czy będzie mi po południu potrzebny parasol?”, „który dzień w tym tygodniu jest najlepszy na pomalowanie płotu?” – i odpowiada na podstawie danych modelu na żywo, zamiast kazać ci czytać wykres. Trzy tematy:",
       groups: [
         { label: "Pytaj o wszystko", text: "Pytania zwykłym językiem o temperaturę, deszcz, wiatr lub najlepszy moment na aktywność, z bezpośrednią odpowiedzią." },
         { label: "Ugruntowane odpowiedzi", text: "Odpowiedzi opierają się na tych samych danych modeli pogodowych na żywo co reszta aplikacji, a nie na domysłach." },
@@ -685,7 +685,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "Погодный копилот позволяет спрашивать о прогнозе обычным языком — «нужен ли мне сегодня днём зонт?», «какой день на этой неделе лучший, чтобы покрасить забор?» — и отвечает по данным модели в реальном времени, вместо того чтобы заставлять читать график. Наряду с ответами он предлагает практические рекомендации на ваш день. Три темы:",
+      lead: "Погодный копилот позволяет спрашивать о прогнозе обычным языком — «нужен ли мне сегодня днём зонт?», «какой день на этой неделе лучший, чтобы покрасить забор?» — и отвечает по данным модели в реальном времени, вместо того чтобы заставлять читать график. Три темы:",
       groups: [
         { label: "Спрашивайте о чём угодно", text: "Вопросы обычным языком о температуре, дожде, ветре или лучшем времени для активности с прямым ответом." },
         { label: "Обоснованные ответы", text: "Ответы опираются на те же данные погодных моделей в реальном времени, что и остальное приложение, а не на догадки." },
@@ -783,7 +783,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "Погодний копілот дає змогу питати про прогноз звичайною мовою — «чи потрібна мені сьогодні по обіді парасолька?», «який день цього тижня найкращий, щоб пофарбувати паркан?» — і відповідає за даними моделі в реальному часі, замість змушувати читати графік. Поряд із відповідями він пропонує практичні рекомендації на ваш день. Три теми:",
+      lead: "Погодний копілот дає змогу питати про прогноз звичайною мовою — «чи потрібна мені сьогодні по обіді парасолька?», «який день цього тижня найкращий, щоб пофарбувати паркан?» — і відповідає за даними моделі в реальному часі, замість змушувати читати графік. Три теми:",
       groups: [
         { label: "Питайте про будь-що", text: "Питання звичайною мовою про температуру, дощ, вітер або найкращий час для активності з прямою відповіддю." },
         { label: "Обґрунтовані відповіді", text: "Відповіді спираються на ті самі дані погодних моделей у реальному часі, що й решта застосунку, а не на здогади." },
@@ -881,7 +881,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "Copilotul meteo îți permite să întrebi despre prognoză în limbaj obișnuit — „am nevoie de umbrelă în această după-amiază?”, „care e cea mai bună zi din această săptămână pentru a vopsi gardul?” — și răspunde din date de model în timp real, în loc să te pună să citești un grafic. Alături de răspunsuri, oferă recomandări practice pentru ziua ta. Trei teme:",
+      lead: "Copilotul meteo îți permite să întrebi despre prognoză în limbaj obișnuit — „am nevoie de umbrelă în această după-amiază?”, „care e cea mai bună zi din această săptămână pentru a vopsi gardul?” — și răspunde din date de model în timp real, în loc să te pună să citești un grafic. Trei teme:",
       groups: [
         { label: "Întreabă orice", text: "Întrebări în limbaj obișnuit despre temperatură, ploaie, vânt sau cel mai bun moment pentru o activitate, cu răspuns direct." },
         { label: "Răspunsuri fundamentate", text: "Răspunsurile se bazează pe aceleași date de model meteo în timp real ca restul aplicației, nu pe presupuneri." },
@@ -979,7 +979,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "Vädercopiloten låter dig fråga om prognosen på vanligt språk – ”behöver jag ett paraply i eftermiddag?”, ”vilken är veckans bästa dag att måla staketet?” – och svarar utifrån modelldata i realtid i stället för att låta dig läsa ett diagram. Vid sidan av svaren ger den praktiska rekommendationer för din dag. Tre teman:",
+      lead: "Vädercopiloten låter dig fråga om prognosen på vanligt språk – ”behöver jag ett paraply i eftermiddag?”, ”vilken är veckans bästa dag att måla staketet?” – och svarar utifrån modelldata i realtid i stället för att låta dig läsa ett diagram. Tre teman:",
       groups: [
         { label: "Fråga vad som helst", text: "Frågor på vanligt språk om temperatur, regn, vind eller bästa tidpunkten för en aktivitet, besvarade direkt." },
         { label: "Grundade svar", text: "Svaren bygger på samma väderdata i realtid som resten av appen, inte på gissningar." },
@@ -1077,7 +1077,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "Ο συγκυβερνήτης καιρού σάς επιτρέπει να ρωτάτε για την πρόγνωση σε καθημερινή γλώσσα — «χρειάζομαι ομπρέλα σήμερα το απόγευμα;», «ποια είναι η καλύτερη μέρα αυτή την εβδομάδα για να βάψω τον φράχτη;» — και απαντά από δεδομένα μοντέλου σε πραγματικό χρόνο αντί να σας βάζει να διαβάσετε ένα γράφημα. Δίπλα στις απαντήσεις, προσφέρει πρακτικές συστάσεις για τη μέρα σας. Τρία θέματα:",
+      lead: "Ο συγκυβερνήτης καιρού σάς επιτρέπει να ρωτάτε για την πρόγνωση σε καθημερινή γλώσσα — «χρειάζομαι ομπρέλα σήμερα το απόγευμα;», «ποια είναι η καλύτερη μέρα αυτή την εβδομάδα για να βάψω τον φράχτη;» — και απαντά από δεδομένα μοντέλου σε πραγματικό χρόνο αντί να σας βάζει να διαβάσετε ένα γράφημα. Τρία θέματα:",
       groups: [
         { label: "Ρωτήστε οτιδήποτε", text: "Ερωτήσεις σε καθημερινή γλώσσα για θερμοκρασία, βροχή, άνεμο ή την καλύτερη στιγμή για μια δραστηριότητα, με άμεση απάντηση." },
         { label: "Τεκμηριωμένες απαντήσεις", text: "Οι απαντήσεις στηρίζονται στα ίδια δεδομένα μοντέλων καιρού σε πραγματικό χρόνο με την υπόλοιπη εφαρμογή, όχι σε εικασίες." },
@@ -1175,7 +1175,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "Kopilot počasia vám umožňuje pýtať sa na predpoveď bežným jazykom – „budem dnes popoludní potrebovať dáždnik?“, „ktorý deň je tento týždeň najlepší na natretie plota?“ – a odpovedá z údajov modelu v reálnom čase namiesto toho, aby vás nútil čítať graf. Popri odpovediach ponúka praktické odporúčania na váš deň. Tri témy:",
+      lead: "Kopilot počasia vám umožňuje pýtať sa na predpoveď bežným jazykom – „budem dnes popoludní potrebovať dáždnik?“, „ktorý deň je tento týždeň najlepší na natretie plota?“ – a odpovedá z údajov modelu v reálnom čase namiesto toho, aby vás nútil čítať graf. Tri témy:",
       groups: [
         { label: "Pýtajte sa na čokoľvek", text: "Otázky bežným jazykom o teplote, daždi, vetre alebo najlepšom čase na aktivitu s priamou odpoveďou." },
         { label: "Podložené odpovede", text: "Odpovede sa opierajú o rovnaké údaje poveternostných modelov v reálnom čase ako zvyšok aplikácie, nie o dohady." },
@@ -1273,7 +1273,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "Kopilot počasí vám umožňuje ptát se na předpověď běžným jazykem – „budu dnes odpoledne potřebovat deštník?“, „který den je tento týden nejlepší na natření plotu?“ – a odpovídá z dat modelu v reálném čase namísto toho, aby vás nutil číst graf. Vedle odpovědí nabízí praktická doporučení pro váš den. Tři témata:",
+      lead: "Kopilot počasí vám umožňuje ptát se na předpověď běžným jazykem – „budu dnes odpoledne potřebovat deštník?“, „který den je tento týden nejlepší na natření plotu?“ – a odpovídá z dat modelu v reálném čase namísto toho, aby vás nutil číst graf. Tři témata:",
       groups: [
         { label: "Ptejte se na cokoli", text: "Otázky běžným jazykem o teplotě, dešti, větru nebo nejlepším čase pro aktivitu s přímou odpovědí." },
         { label: "Podložené odpovědi", text: "Odpovědi se opírají o stejná data povětrnostních modelů v reálném čase jako zbytek aplikace, ne o dohady." },
@@ -1371,7 +1371,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "Vejr-copiloten lader dig spørge om prognosen i almindeligt sprog – „har jeg brug for en paraply i eftermiddag?“, „hvilken dag i denne uge er bedst til at male hegnet?“ – og svarer ud fra modeldata i realtid i stedet for at lade dig læse en graf. Ved siden af svarene giver den praktiske anbefalinger til din dag. Tre temaer:",
+      lead: "Vejr-copiloten lader dig spørge om prognosen i almindeligt sprog – „har jeg brug for en paraply i eftermiddag?“, „hvilken dag i denne uge er bedst til at male hegnet?“ – og svarer ud fra modeldata i realtid i stedet for at lade dig læse en graf. Tre temaer:",
       groups: [
         { label: "Spørg om alt", text: "Spørgsmål i almindeligt sprog om temperatur, regn, vind eller det bedste tidspunkt for en aktivitet, besvaret direkte." },
         { label: "Underbyggede svar", text: "Svarene bygger på de samme vejrmodeldata i realtid som resten af appen, ikke på gæt." },
@@ -1469,7 +1469,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "Værcopiloten lar deg spørre om prognosen på vanlig språk – «trenger jeg paraply i ettermiddag?», «hvilken dag denne uken er best til å male gjerdet?» – og svarer ut fra modelldata i sanntid i stedet for å la deg lese en graf. Ved siden av svarene gir den praktiske anbefalinger for dagen din. Tre temaer:",
+      lead: "Værcopiloten lar deg spørre om prognosen på vanlig språk – «trenger jeg paraply i ettermiddag?», «hvilken dag denne uken er best til å male gjerdet?» – og svarer ut fra modelldata i sanntid i stedet for å la deg lese en graf. Tre temaer:",
       groups: [
         { label: "Spør om hva som helst", text: "Spørsmål på vanlig språk om temperatur, regn, vind eller det beste tidspunktet for en aktivitet, besvart direkte." },
         { label: "Underbygde svar", text: "Svarene bygger på de samme værmodelldataene i sanntid som resten av appen, ikke på gjetning." },
@@ -1567,7 +1567,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "Sääkopilotti antaa sinun kysyä ennusteesta tavallisella kielellä – ”tarvitsenko sateenvarjon tänä iltapäivänä?”, ”mikä on tämän viikon paras päivä maalata aita?” – ja vastaa reaaliaikaisesta mallidatasta sen sijaan, että sinun pitäisi lukea kaaviota. Vastausten ohella se tarjoaa käytännön suosituksia päivällesi. Kolme teemaa:",
+      lead: "Sääkopilotti antaa sinun kysyä ennusteesta tavallisella kielellä – ”tarvitsenko sateenvarjon tänä iltapäivänä?”, ”mikä on tämän viikon paras päivä maalata aita?” – ja vastaa reaaliaikaisesta mallidatasta sen sijaan, että sinun pitäisi lukea kaaviota. Kolme teemaa:",
       groups: [
         { label: "Kysy mitä tahansa", text: "Kysymyksiä tavallisella kielellä lämpötilasta, sateesta, tuulesta tai parhaasta ajankohdasta toiminnalle, suoraan vastattuina." },
         { label: "Perustellut vastaukset", text: "Vastaukset nojaavat samaan reaaliaikaiseen säämallidataan kuin muu sovellus, eivät arvauksiin." },
@@ -1665,7 +1665,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "Az MI-alapú időjárás-kopilot lehetővé teszi, hogy az előrejelzésről hétköznapi nyelven kérdezz – „kell ma délután esernyő?”, „melyik a hét legjobb napja a kerítés lefestésére?” –, és valós idejű modelladatokból válaszol, ahelyett, hogy grafikont kellene olvasnod. A válaszok mellett gyakorlati ajánlásokat kínál a napodhoz. Három téma:",
+      lead: "Az MI-alapú időjárás-kopilot lehetővé teszi, hogy az előrejelzésről hétköznapi nyelven kérdezz – „kell ma délután esernyő?”, „melyik a hét legjobb napja a kerítés lefestésére?” –, és valós idejű modelladatokból válaszol, ahelyett, hogy grafikont kellene olvasnod. Három téma:",
       groups: [
         { label: "Kérdezz bármit", text: "Hétköznapi nyelvű kérdések hőmérsékletről, esőről, szélről vagy egy tevékenység legjobb időpontjáról, közvetlen válasszal." },
         { label: "Megalapozott válaszok", text: "A válaszok ugyanazokon a valós idejű időjárási modelladatokon alapulnak, mint az alkalmazás többi része, nem találgatáson." },
@@ -1763,7 +1763,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "Метеорологичният копилот ви позволява да питате за прогнозата на обикновен език – „трябва ли ми чадър този следобед?“, „кой е най-добрият ден тази седмица за боядисване на оградата?“ – и отговаря от данни на модел в реално време, вместо да ви кара да четете графика. Наред с отговорите предлага практически препоръки за деня ви. Три теми:",
+      lead: "Метеорологичният копилот ви позволява да питате за прогнозата на обикновен език – „трябва ли ми чадър този следобед?“, „кой е най-добрият ден тази седмица за боядисване на оградата?“ – и отговаря от данни на модел в реално време, вместо да ви кара да четете графика. Три теми:",
       groups: [
         { label: "Питайте за всичко", text: "Въпроси на обикновен език за температура, дъжд, вятър или най-доброто време за дадена дейност, с директен отговор." },
         { label: "Обосновани отговори", text: "Отговорите се опират на същите данни от метеорологични модели в реално време като останалата част от приложението, а не на догадки." },
@@ -1861,7 +1861,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "Vremenski kopilot omogućuje vam da o prognozi pitate običnim jezikom – „trebam li kišobran danas poslijepodne?“, „koji je najbolji dan ovaj tjedan za bojenje ograde?“ – i odgovara iz podataka modela u stvarnom vremenu umjesto da vas tjera na čitanje grafikona. Uz odgovore nudi praktične preporuke za vaš dan. Tri teme:",
+      lead: "Vremenski kopilot omogućuje vam da o prognozi pitate običnim jezikom – „trebam li kišobran danas poslijepodne?“, „koji je najbolji dan ovaj tjedan za bojenje ograde?“ – i odgovara iz podataka modela u stvarnom vremenu umjesto da vas tjera na čitanje grafikona. Tri teme:",
       groups: [
         { label: "Pitajte bilo što", text: "Pitanja običnim jezikom o temperaturi, kiši, vjetru ili najboljem trenutku za aktivnost, s izravnim odgovorom." },
         { label: "Utemeljeni odgovori", text: "Odgovori se oslanjaju na iste podatke vremenskih modela u stvarnom vremenu kao i ostatak aplikacije, a ne na nagađanja." },
@@ -1959,7 +1959,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "Vremenski sopilot vam omogoča, da o napovedi vprašate v vsakdanjem jeziku – „ali danes popoldne potrebujem dežnik?“, „kateri je najboljši dan ta teden za barvanje ograje?“ – in odgovori iz podatkov modela v realnem času, namesto da bi morali brati graf. Ob odgovorih ponuja praktična priporočila za vaš dan. Tri teme:",
+      lead: "Vremenski sopilot vam omogoča, da o napovedi vprašate v vsakdanjem jeziku – „ali danes popoldne potrebujem dežnik?“, „kateri je najboljši dan ta teden za barvanje ograje?“ – in odgovori iz podatkov modela v realnem času, namesto da bi morali brati graf. Tri teme:",
       groups: [
         { label: "Vprašajte karkoli", text: "Vprašanja v vsakdanjem jeziku o temperaturi, dežju, vetru ali najboljšem času za dejavnost, z neposrednim odgovorom." },
         { label: "Utemeljeni odgovori", text: "Odgovori temeljijo na istih podatkih vremenskih modelov v realnem času kot preostanek aplikacije, ne na ugibanju." },
@@ -2057,7 +2057,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "Ilmakaaspilot laseb teil prognoosi kohta küsida tavakeeles – „kas mul on täna pärastlõunal vihmavarju vaja?“, „milline on sel nädalal parim päev aia värvimiseks?“ – ja vastab reaalajas mudeliandmetest, selle asemel et sundida teid graafikut lugema. Vastuste kõrval pakub praktilisi soovitusi teie päevaks. Kolm teemat:",
+      lead: "Ilmakaaspilot laseb teil prognoosi kohta küsida tavakeeles – „kas mul on täna pärastlõunal vihmavarju vaja?“, „milline on sel nädalal parim päev aia värvimiseks?“ – ja vastab reaalajas mudeliandmetest, selle asemel et sundida teid graafikut lugema. Kolm teemat:",
       groups: [
         { label: "Küsige ükskõik mida", text: "Tavakeelsed küsimused temperatuuri, vihma, tuule või tegevuse parima aja kohta, otsese vastusega." },
         { label: "Põhjendatud vastused", text: "Vastused tuginevad samadele reaalajas ilmamudeliandmetele nagu ülejäänud rakendus, mitte oletustele." },
@@ -2155,7 +2155,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "Laika kopilots ļauj jums jautāt par prognozi ikdienas valodā – „vai man šopēcpusdien vajadzēs lietussargu?“, „kura ir labākā diena šonedēļ žoga krāsošanai?“ – un atbild no modeļa datiem reāllaikā, nevis liek jums lasīt grafiku. Līdzās atbildēm tas piedāvā praktiskus ieteikumus jūsu dienai. Trīs tēmas:",
+      lead: "Laika kopilots ļauj jums jautāt par prognozi ikdienas valodā – „vai man šopēcpusdien vajadzēs lietussargu?“, „kura ir labākā diena šonedēļ žoga krāsošanai?“ – un atbild no modeļa datiem reāllaikā, nevis liek jums lasīt grafiku. Trīs tēmas:",
       groups: [
         { label: "Jautājiet jebko", text: "Jautājumi ikdienas valodā par temperatūru, lietu, vēju vai labāko laiku aktivitātei, ar tiešu atbildi." },
         { label: "Pamatotas atbildes", text: "Atbildes balstās uz tiem pašiem laika modeļu datiem reāllaikā kā pārējā lietotne, nevis uz minējumiem." },
@@ -2253,7 +2253,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "Orų kopilotas leidžia klausti apie prognozę įprasta kalba – „ar man šią popietę reikės skėčio?“, „kuri diena šią savaitę geriausia tvorai nudažyti?“ – ir atsako iš modelio duomenų tikruoju laiku, užuot vertęs skaityti grafiką. Šalia atsakymų jis siūlo praktines rekomendacijas jūsų dienai. Trys temos:",
+      lead: "Orų kopilotas leidžia klausti apie prognozę įprasta kalba – „ar man šią popietę reikės skėčio?“, „kuri diena šią savaitę geriausia tvorai nudažyti?“ – ir atsako iš modelio duomenų tikruoju laiku, užuot vertęs skaityti grafiką. Trys temos:",
       groups: [
         { label: "Klauskite bet ko", text: "Klausimai įprasta kalba apie temperatūrą, lietų, vėją ar geriausią laiką veiklai, su tiesioginiu atsakymu." },
         { label: "Pagrįsti atsakymai", text: "Atsakymai remiasi tais pačiais orų modelių duomenimis tikruoju laiku kaip ir likusi programėlė, o ne spėjimais." },
@@ -2351,7 +2351,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "El copilot del temps et permet preguntar sobre la previsió en llenguatge natural — «necessito paraigua aquesta tarda?», «quin és el millor dia aquesta setmana per pintar la tanca?» — i respon a partir de dades de model en directe en lloc de fer-te llegir un gràfic. Al costat de les respostes ofereix recomanacions pràctiques per al teu dia. Tres temes:",
+      lead: "El copilot del temps et permet preguntar sobre la previsió en llenguatge natural — «necessito paraigua aquesta tarda?», «quin és el millor dia aquesta setmana per pintar la tanca?» — i respon a partir de dades de model en directe en lloc de fer-te llegir un gràfic. Tres temes:",
       groups: [
         { label: "Pregunta qualsevol cosa", text: "Preguntes en llenguatge natural sobre temperatura, pluja, vent o el millor moment per a una activitat, amb resposta directa." },
         { label: "Respostes fonamentades", text: "Les respostes es basen en les mateixes dades de models meteorològics en directe que la resta de l'aplicació, no en conjectures." },
@@ -2449,7 +2449,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "Veðurmeðflugmaðurinn gerir þér kleift að spyrja um spána á venjulegu máli – „þarf ég regnhlíf í eftirmiðdaginn?“, „hvaða dagur í vikunni er bestur til að mála girðinguna?“ – og svarar út frá líkangögnum í rauntíma í stað þess að láta þig lesa graf. Samhliða svörum býður hann hagnýtar ráðleggingar fyrir daginn þinn. Þrjú þemu:",
+      lead: "Veðurmeðflugmaðurinn gerir þér kleift að spyrja um spána á venjulegu máli – „þarf ég regnhlíf í eftirmiðdaginn?“, „hvaða dagur í vikunni er bestur til að mála girðinguna?“ – og svarar út frá líkangögnum í rauntíma í stað þess að láta þig lesa graf. Þrjú þemu:",
       groups: [
         { label: "Spyrðu hvers sem er", text: "Spurningar á venjulegu máli um hita, rigningu, vind eða besta tímann fyrir athöfn, með beinu svari." },
         { label: "Rökstudd svör", text: "Svörin byggja á sömu veðurlíkangögnum í rauntíma og restin af forritinu, ekki á ágiskunum." },
@@ -2547,7 +2547,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "Yapay zekâ hava asistanı, tahmini gündelik dille sormanıza olanak tanır – “bu öğleden sonra şemsiyeye ihtiyacım var mı?”, “bu hafta çiti boyamak için en iyi gün hangisi?” – ve sizi bir grafik okumaya zorlamak yerine gerçek zamanlı model verilerinden yanıtlar. Yanıtların yanı sıra gününüz için pratik öneriler sunar. Üç tema:",
+      lead: "Yapay zekâ hava asistanı, tahmini gündelik dille sormanıza olanak tanır – “bu öğleden sonra şemsiyeye ihtiyacım var mı?”, “bu hafta çiti boyamak için en iyi gün hangisi?” – ve sizi bir grafik okumaya zorlamak yerine gerçek zamanlı model verilerinden yanıtlar. Üç tema:",
       groups: [
         { label: "Her şeyi sorun", text: "Sıcaklık, yağmur, rüzgâr veya bir etkinlik için en iyi zaman hakkında gündelik dilde sorular, doğrudan yanıtla." },
         { label: "Temellendirilmiş yanıtlar", text: "Yanıtlar, varsayımlara değil, uygulamanın geri kalanıyla aynı gerçek zamanlı hava modeli verilerine dayanır." },
@@ -2645,7 +2645,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "Trợ lái thời tiết cho phép bạn hỏi về dự báo bằng ngôn ngữ thường ngày — “chiều nay tôi có cần ô không?”, “ngày nào tuần này tốt nhất để sơn hàng rào?” — và trả lời từ dữ liệu mô hình thời gian thực thay vì bắt bạn đọc biểu đồ. Bên cạnh câu trả lời, nó đưa ra các khuyến nghị thiết thực cho ngày của bạn. Ba chủ đề:",
+      lead: "Trợ lái thời tiết cho phép bạn hỏi về dự báo bằng ngôn ngữ thường ngày — “chiều nay tôi có cần ô không?”, “ngày nào tuần này tốt nhất để sơn hàng rào?” — và trả lời từ dữ liệu mô hình thời gian thực thay vì bắt bạn đọc biểu đồ. Ba chủ đề:",
       groups: [
         { label: "Hỏi bất cứ điều gì", text: "Câu hỏi bằng ngôn ngữ thường ngày về nhiệt độ, mưa, gió hoặc thời điểm tốt nhất cho một hoạt động, với câu trả lời trực tiếp." },
         { label: "Câu trả lời có cơ sở", text: "Câu trả lời dựa trên cùng dữ liệu mô hình thời tiết thời gian thực như phần còn lại của ứng dụng, không phải phỏng đoán." },
@@ -2743,7 +2743,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "気象コパイロットは、予報を普段の言葉で尋ねられます。「今日の午後、傘は要る？」「今週フェンスを塗るのに最適な日は？」といった具合です。グラフを読ませる代わりにリアルタイムのモデルデータから答えます。回答に加えて、その日の実用的な提案を提示します。3 つのテーマ：",
+      lead: "気象コパイロットは、予報を普段の言葉で尋ねられます。「今日の午後、傘は要る？」「今週フェンスを塗るのに最適な日は？」といった具合です。グラフを読ませる代わりにリアルタイムのモデルデータから答えます。3 つのテーマ：",
       groups: [
         { label: "何でも聞く", text: "気温・雨・風、または活動に最適な時間についての普段の言葉での質問に、直接回答。" },
         { label: "根拠のある回答", text: "回答は推測ではなく、アプリの他の部分と同じリアルタイムの気象モデルデータに基づきます。" },
@@ -2841,7 +2841,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "天气助手让你用日常语言询问预报——“今天下午需要带伞吗？”“本周哪天最适合刷篱笆？”——并从实时模式数据作答，而不是让你去读图。在给出答案的同时，它还为你的一天提供实用建议。三个主题：",
+      lead: "天气助手让你用日常语言询问预报——“今天下午需要带伞吗？”“本周哪天最适合刷篱笆？”——并从实时模式数据作答，而不是让你去读图。三个主题：",
       groups: [
         { label: "随便问", text: "用日常语言询问气温、降雨、风或某项活动的最佳时机，直接作答。" },
         { label: "有据可依的回答", text: "回答依据与应用其余部分相同的实时气象模式数据，而非猜测。" },
@@ -2939,7 +2939,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "날씨 코파일럿은 예보를 일상적인 말로 물어볼 수 있게 합니다(“오늘 오후에 우산이 필요할까?”, “이번 주에 울타리를 칠하기 가장 좋은 날은?”). 그리고 그래프를 읽게 하는 대신 실시간 모델 데이터로 답합니다. 답과 함께 하루를 위한 실용적 추천을 제시합니다. 세 가지 주제:",
+      lead: "날씨 코파일럿은 예보를 일상적인 말로 물어볼 수 있게 합니다(“오늘 오후에 우산이 필요할까?”, “이번 주에 울타리를 칠하기 가장 좋은 날은?”). 그리고 그래프를 읽게 하는 대신 실시간 모델 데이터로 답합니다. 세 가지 주제:",
       groups: [
         { label: "무엇이든 물어보기", text: "기온, 비, 바람 또는 어떤 활동에 가장 좋은 시간에 대한 일상적인 말의 질문에 직접 답합니다." },
         { label: "근거 있는 답", text: "답은 추측이 아니라, 앱의 나머지와 같은 실시간 기상 모델 데이터에 기반합니다." },
@@ -3037,7 +3037,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "يتيح لك مساعد الطقس السؤال عن التوقعات بلغة يومية — «هل أحتاج مظلة بعد ظهر اليوم؟»، «أي يوم هذا الأسبوع أفضل لطلاء السياج؟» — ويجيب من بيانات النموذج الآنية بدلًا من دفعك لقراءة رسم بياني. إلى جانب الإجابات، يقدّم توصيات عملية ليومك. ثلاثة محاور:",
+      lead: "يتيح لك مساعد الطقس السؤال عن التوقعات بلغة يومية — «هل أحتاج مظلة بعد ظهر اليوم؟»، «أي يوم هذا الأسبوع أفضل لطلاء السياج؟» — ويجيب من بيانات النموذج الآنية بدلًا من دفعك لقراءة رسم بياني. ثلاثة محاور:",
       groups: [
         { label: "اسأل أي شيء", text: "أسئلة بلغة يومية عن الحرارة أو المطر أو الرياح أو أفضل وقت لنشاط، بإجابة مباشرة." },
         { label: "إجابات مؤسَّسة", text: "تستند الإجابات إلى بيانات نماذج الطقس الآنية ذاتها التي يقوم عليها بقية التطبيق، لا إلى تخمينات." },
@@ -3135,7 +3135,7 @@ export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> =
       ],
     },
     copilot: {
-      lead: "دستیار هوا به شما امکان می‌دهد درباره پیش‌بینی به زبان روزمره بپرسید — «امروز بعدازظهر به چتر نیاز دارم؟»، «این هفته کدام روز برای رنگ‌زدن حصار بهترین است؟» — و به‌جای واداشتن شما به خواندن نمودار، از داده‌های مدلِ زنده پاسخ می‌دهد. در کنار پاسخ‌ها، توصیه‌های عملی برای روز شما ارائه می‌دهد. سه محور:",
+      lead: "دستیار هوا به شما امکان می‌دهد درباره پیش‌بینی به زبان روزمره بپرسید — «امروز بعدازظهر به چتر نیاز دارم؟»، «این هفته کدام روز برای رنگ‌زدن حصار بهترین است؟» — و به‌جای واداشتن شما به خواندن نمودار، از داده‌های مدلِ زنده پاسخ می‌دهد. سه محور:",
       groups: [
         { label: "هرچه می‌خواهید بپرسید", text: "پرسش‌ها به زبان روزمره درباره دما، باران، باد یا بهترین زمان برای یک فعالیت، با پاسخ مستقیم." },
         { label: "پاسخ‌های مستند", text: "پاسخ‌ها بر همان داده‌های مدل‌های هواشناسیِ زنده که بقیه برنامه از آن بهره می‌برد استوارند، نه بر حدس." },

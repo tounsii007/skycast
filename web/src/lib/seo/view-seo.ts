@@ -1175,7 +1175,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
     },
     intro: {
       en: {
-        lead: "The weather copilot lets you ask about the forecast in plain language — “do I need an umbrella this afternoon?”, “best day to paint the fence this week?” — and answers from live model data instead of making you read a chart. Alongside answers it surfaces practical recommendations for your day. Three themes:",
+        lead: "The weather copilot lets you ask about the forecast in plain language — “do I need an umbrella this afternoon?”, “best day to paint the fence this week?” — and answers from live model data instead of making you read a chart. Three themes:",
         groups: [
           { label: "Ask anything", text: "Natural-language questions about temperature, rain, wind or the best time for an activity, answered directly." },
           { label: "Grounded answers", text: "Responses are based on the same live numerical weather-model data as the rest of the app, not guesswork." },
@@ -1183,7 +1183,7 @@ export const VIEW_SEO: Record<string, ViewSeoEntry> = {
         ],
       },
       de: {
-        lead: "Der Wetter-Copilot lässt dich in normaler Sprache nach der Vorhersage fragen – „brauche ich heute Nachmittag einen Schirm?“, „bester Tag diese Woche zum Zaunstreichen?“ – und antwortet aus Live-Modelldaten, statt dich ein Diagramm lesen zu lassen. Neben Antworten zeigt er praktische Empfehlungen für deinen Tag. Drei Themen:",
+        lead: "Der Wetter-Copilot lässt dich in normaler Sprache nach der Vorhersage fragen – „brauche ich heute Nachmittag einen Schirm?“, „bester Tag diese Woche zum Zaunstreichen?“ – und antwortet aus Live-Modelldaten, statt dich ein Diagramm lesen zu lassen. Drei Themen:",
         groups: [
           { label: "Alles fragen", text: "Fragen in natürlicher Sprache zu Temperatur, Regen, Wind oder dem besten Zeitpunkt für eine Aktivität, direkt beantwortet." },
           { label: "Fundierte Antworten", text: "Antworten beruhen auf denselben Live-Wettermodell-Daten wie der Rest der App, nicht auf Raten." },

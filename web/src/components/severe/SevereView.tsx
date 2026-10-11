@@ -9,7 +9,7 @@ import { useLocale } from "@/lib/i18n";
 import { wideRange, labelSep } from "@/lib/i18n-punctuation";
 import { useSevere } from "@/lib/hooks";
 import { useOfficialWarnings } from "@/lib/use-official-warnings";
-import { WarningStatus } from "@/components/weather/WarningStatus";
+import { WarningStatusLive } from "@/components/weather/WarningStatusLive";
 import type { WarningResult } from "@/lib/warnings";
 import { severityColor as alertSeverityColor, type WeatherAlert } from "@/lib/alerts";
 import {
@@ -690,7 +690,7 @@ function Warnings({ result, lang, onRetry, t, tag }: { result: WarningResult; la
           </motion.span>
         )}
       </div>
-      <WarningStatus {...result} lang={lang} onRetry={onRetry} />
+      <WarningStatusLive {...result} lang={lang} onRetry={onRetry} />
       {warnings.length === 0 && result.status === "ok" ? (
         <div className="mt-3 flex items-center gap-3">
           <IconTile icon={ShieldCheck} color={ACCENTS.good} size="md" />

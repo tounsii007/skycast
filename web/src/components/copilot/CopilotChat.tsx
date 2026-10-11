@@ -14,6 +14,7 @@ import { orderIntroPrompts } from "@/lib/copilot-prompts";
 import { streamCopilot, type CopilotStatus, type CopilotTurn } from "@/lib/copilot-client";
 import { clearConversation, loadConversation, saveConversation } from "@/lib/copilot-chat-store";
 import { useLocationGate } from "@/lib/location-gate";
+import { useHydrated } from "@/lib/use-hydrated";
 
 interface Msg {
   id: number;
@@ -257,6 +258,7 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const askedInitial = useRef(false);
+  const hydrated = useHydrated();
   const abortRef = useRef<AbortController | null>(null);
   const [copiedId, setCopiedId] = useState<number | null>(null);
   // Whether the scroll view is pinned near the bottom — drives the smart
@@ -581,7 +583,15 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
         </span>
         <div className="min-w-0 flex-1">
           <div className="font-semibold text-ink">WEATHERVIO Copilot</div>
-          <div className="truncate text-xs text-ink-dim">{t("chat.liveContext")} {place.name} · {t("chat.poweredBy")}</div>
+          {/* Der ORTSNAME erst nach der Hydration. Seit der Chat mit-serverseitig gerendert
+              wird (siehe CopilotClient), stand hier im ausgelieferten HTML „Live context for
+              San Francisco" — der Platzhalter-Ort, auf dem LocationProvider jede Sitzung
+              beginnt. Fuer einen Leser ohne JavaScript und fuer einen Crawler waere das eine
+              Behauptung ueber einen Ort, den niemand gewaehlt hat. Vor der Hydration steht
+              deshalb nur die Datenquelle; der Ort kommt, sobald er wirklich feststeht. */}
+          <div className="truncate text-xs text-ink-dim">
+            {hydrated ? `${t("chat.liveContext")} ${place.name} · ${t("chat.poweredBy")}` : t("chat.poweredBy")}
+          </div>
         </div>
         <Tip label={t("chat.newChat")} className="ms-auto">
           <button

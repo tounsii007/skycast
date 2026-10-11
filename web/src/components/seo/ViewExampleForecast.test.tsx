@@ -63,11 +63,16 @@ describe("renders real forecast values per variant", () => {
     expect((html.match(/<tr/g) ?? []).length).toBe(15); // header + 14 days
   });
 
-  it("conditions shows a compact daily strip", async () => {
+  it("conditions shows a compact daily strip — WITH the rain column", async () => {
     getForecastDirect.mockResolvedValue(forecast(10));
     const html = render(await ViewExampleForecast({ variant: "conditions" }));
     expect(html).toContain("21°");
     expect(html).toContain("18 km/h");
+    // Der Niederschlag ist hier keine Zierde: `conditions` ist das SSR-Ersatzstueck auf
+    // /rain-nowcast ("Minute-by-minute precipitation"), /hourly-weather ("rain probability")
+    // und /weather-map ("Live precipitation radar"). Ohne diese Spalte kuendigen drei Hubs
+    // Regen an und liefern im HTML keinen einzigen Regenwert (Befund 11.10.2026).
+    expect(html).toContain("40%");
   });
 
   it("names the anchor city so the example is not mistaken for the user's place", async () => {

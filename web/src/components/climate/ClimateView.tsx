@@ -23,6 +23,7 @@ import { Segmented } from "@/components/ui/Segmented";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { StaleBadge } from "@/components/ui/StaleBadge";
+import { useHydrated } from "@/lib/use-hydrated";
 
 type T = (k: string) => string;
 const WARM = ACCENTS.hot;
@@ -91,6 +92,14 @@ export function ClimateView() {
   const years = useMemo(() => recentYears(), []);
   const [refYear, setRefYear] = useState(() => years[0]);
   const { data: c, loading, error, retry, refresh, staleTs, trendPending } = useClimate(place.latitude, place.longitude, refYear);
+  // Der Ladesatz darf NUR erscheinen, wenn wirklich etwas laeuft. Befund 11.10.2026 am
+  // ausgelieferten HTML der Produktion: „Loading climate data…" war auf /climate der
+  // ENDZUSTAND — der Anfangszustand des Hakens ist `loading`, und der wird mitgerendert, also
+  // las jeder Besucher ohne JavaScript (und der AdSense-Pruefcrawl) eine Ankuendigung, die in
+  // seiner Fassung der Seite nie eingeloest wird. Vor der Hydration hat der Abruf noch nicht
+  // begonnen; dort bleiben die Skelette darunter allein stehen und sagen dasselbe, ohne es
+  // zu behaupten. Dieselbe Trennung wie in WarningStatusLive.
+  const hydrated = useHydrated();
 
   // Localized month labels: SHORT (e.g. "Jan", "Mär") for the dense 12-column
   // axes, and LONG (e.g. "Januar") for the hover tooltips — both via Intl so
@@ -145,11 +154,14 @@ export function ClimateView() {
         {header}
         <div className="space-y-4 sm:space-y-5">
           {/* ERA5 is a slow, rate-limited reanalysis (multi-second load) — say so, so the
-              skeleton reads as "fetching climate data", never a blank/stuck screen. */}
-          <div className="flex items-center justify-center gap-2 py-1 text-sm text-ink-soft" role="status" aria-live="polite">
-            <Loader2 className="size-4 shrink-0 animate-spin text-brand" aria-hidden="true" />
-            {t("clim.loading")}
-          </div>
+              skeleton reads as "fetching climate data", never a blank/stuck screen. Erst nach
+              der Hydration: vorher laeuft kein Abruf, den man ankuendigen koennte (siehe oben). */}
+          {hydrated && (
+            <div className="flex items-center justify-center gap-2 py-1 text-sm text-ink-soft" role="status" aria-live="polite">
+              <Loader2 className="size-4 shrink-0 animate-spin text-brand" aria-hidden="true" />
+              {t("clim.loading")}
+            </div>
+          )}
           <Skeleton className="h-40 rounded-3xl glass" />
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <Skeleton className="h-64 rounded-3xl glass" />

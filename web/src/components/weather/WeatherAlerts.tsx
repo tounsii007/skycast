@@ -32,7 +32,7 @@
 import { useMemo } from "react";
 import { mergeAlerts, type WeatherAlert as AlertModel } from "@/lib/alerts";
 import { useOfficialWarnings } from "@/lib/use-official-warnings";
-import { WarningStatus } from "@/components/weather/WarningStatus";
+import { WarningStatusLive } from "@/components/weather/WarningStatusLive";
 import { WeatherAlertBanner, type AlertBannerItem, type AlertTier } from "./WeatherAlertBanner";
 import type { GeoPlace } from "@/lib/types";
 import { labelSep } from "@/lib/i18n-punctuation";
@@ -77,11 +77,11 @@ export function WeatherAlerts({ place, initial, lang, label, tierLabels, moreHre
 
   const items = useMemo(() => toItems(mergeAlerts(official, initial)), [official, initial]);
 
-  if (items.length === 0) return <WarningStatus {...warningResult} lang={lang} onRetry={warningResult.retry} />;
+  if (items.length === 0) return <WarningStatusLive {...warningResult} lang={lang} onRetry={warningResult.retry} />;
 
   return (
     <>
-      <WarningStatus {...warningResult} lang={lang} onRetry={warningResult.retry} />
+      <WarningStatusLive {...warningResult} lang={lang} onRetry={warningResult.retry} />
       {/*
         Die Ansage laeuft ueber einen EIGENEN, knappen Live-Bereich, nicht ueber den Kasten.
         Eine ganze Region als `aria-live` zu setzen heisst, bei jedem Neuzeichnen den ganzen
