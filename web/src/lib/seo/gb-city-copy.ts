@@ -98,6 +98,18 @@ import { titleWidth, TITLE_BODY_BUDGET, clampTitle } from "./title-clamp";
 /** The views this paragraph is written for — the same set us-city-copy and de-city-copy cover,
  *  so the language gates all sit on exactly the same surface. */
 export type GbCityView =
+  /**
+   * Die HAUPTSEITE `/weather/united-kingdom/<ort>` — nachgetragen am 11.10.2026, aus demselben
+   * Grund wie bei us-city-copy einen Commit zuvor: dieses Korpus belieferte nur die
+   * Nebenansichten, und von den 476 handgeschriebenen Zeilen erreichte die Hauptseite nur das,
+   * was `gbCityFaq` unten herausgibt.
+   *
+   * Zwei britische Besonderheiten gegenueber der US-Fassung: hier gibt es `{Place}` (die Tabelle
+   * fuehrt `city: true`), die Ortsklasse darf also benannt werden — und es gibt KEIN `state`,
+   * dafuer `{area}`, das immer einen Wert hat (Grafschaft, sonst Landesteil). Und keine
+   * Tageszahl: das Raster darunter hat sechzehn Zeilen.
+   */
+  | "weather"
   | "nowcast"
   | "pollen"
   | "air"
@@ -144,6 +156,16 @@ export interface GbCityPlace {
 type Templates = readonly [string, string, string];
 
 const TEMPLATES: Record<GbCityView, Templates> = {
+  // Die Hauptseite. Alle drei tragen `setting` UND `second` — die Eindeutigkeit haengt damit
+  // an zwei ortseigenen Feldern, was der Waechter („never gives two places the same
+  // paragraph") ueber 476 Orte auch verlangt. KEINE Tageszahl, siehe oben. Und `{area}` steht
+  // nie als Suchbegriff da, sondern als Bezug: die Grafschaft ist im britischen Modell
+  // gemessen KEIN Suchzusatz, sie ordnet den Ort nur ein.
+  weather: [
+    "Where {name} lies — {setting} — decides more about its weather than its position in {area} does. {Second}. The hourly forecast below is drawn for {place} itself.",
+    "For {name} the weather starts with the ground: {setting}. {Second}. Two places a few miles apart in {area} can share a forecast on paper and have a different afternoon.",
+    "{name} sits {setting}. {Second}. The hourly forecast below follows the ground rather than the map, which is why {place} and a neighbour a few miles off in {area} can read differently on the same day.",
+  ],
   nowcast: [
     "What matters about {name} for the rain radar is that it lies {setting}. {Signature}. Whether a band of rain crosses {place} or clips the edge of it is decided over minutes rather than hours across {area}, and that short window is what the next two hours of this map are for.",
     "{name} lies {setting}, and weather systems cross {nation} broadly from west to east. {Second}. The radar shows which way a band is travelling, not merely that rain is somewhere in the area.",

@@ -26,7 +26,7 @@
 //                   blocks and bare `const EN` tables; these two files are neither, so the same
 //                   rules are applied here instead of being quietly exempt.
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import {
   gbCityCopy,
@@ -62,6 +62,11 @@ const NO_REGION = new Set([
  *  than "pollen forecast", "air pollution" beside "air quality index", fourteen days rather
  *  than ten. A view whose templates contain none of its own words is interchangeable prose. */
 const PRODUCT: Record<GbCityView, RegExp> = {
+  // Die Hauptseite. „forecast" fuehrt im britischen Modell die Formel an (81 von 96 Orten auf
+  // Platz 1) — hier als eigenes Wort zugelassen, anders als bei den Ansichten, wo ein loses
+  // Wort zwei Ansichten nicht auseinanderhalten koennte. Ohne Tageszahl: das Raster darunter
+  // hat sechzehn Zeilen, und 14 gehoert in den Titel, wo es ein Versprechen ist.
+  weather: /\bhourly forecast\b|\bforecast below\b|\bforecast\b/i,
   nowcast: /\brain radar\b|\bradar\b|\braining\b/i,
   pollen: /\bpollen count\b|\bpollen\b|\bhay fever\b/i,
   air: /\bair pollution\b|\bair quality index\b|\bair quality\b/i,
@@ -631,13 +636,15 @@ describe("English extra paragraph for UK places — the text", () => {
 
   it("has a component for every view that actually calls it", () => {
     const dir = join(process.cwd(), "src", "components", "seo");
-    const files = [
-      "AirQuality.tsx", "BestTimeView.tsx", "ClimateCityView.tsx", "FarmingWeather.tsx",
-      "FireWeather.tsx", "ForecastConfidence.tsx", "HeatStress.tsx", "HistoryCityView.tsx",
-      "LongRangeCityView.tsx", "MountainWeather.tsx", "OutdoorWeatherView.tsx", "Pollen.tsx",
-      "RainNowcast.tsx", "RiverFlood.tsx", "SoaringWeather.tsx", "SolarWeather.tsx",
-      "UvIndex.tsx", "WindEnergy.tsx",
-    ];
+    // STRUKTURELL GELESEN, nicht abgeschrieben (11.10.2026). Hier stand eine Liste von
+    // achtzehn Dateinamen, und sie ist genau so blind geworden, wie eine Literalliste in
+    // diesem Repo blind wird: die Ansicht `weather` wird in CityWeather.tsx verdrahtet, die
+    // Datei stand nicht auf der Liste, und der Waechter haette „nicht verdrahtet" gemeldet,
+    // waehrend sie laengst verdrahtet war — oder umgekehrt eine echte Luecke verschwiegen.
+    // us-city-copy.test.ts liest dasselbe Verzeichnis seit jeher per readdirSync; die beiden
+    // Zwillinge waren nur unterschiedlich gebaut.
+    const files = readdirSync(dir).filter((f) => f.endsWith(".tsx"));
+    expect(files.length, "kein einziges Bauteil gefunden — liest der Waechter das richtige Verzeichnis?").toBeGreaterThan(10);
     const wired = new Set<string>();
     for (const f of files) {
       const txt = readFileSync(join(dir, f), "utf8");
@@ -655,9 +662,22 @@ describe("English extra paragraph for UK places — the text", () => {
       // this asserts the identifier appears MORE THAN ONCE: the declaration plus at least one
       // use. Matching only `{gbContext` would have passed the two inline views and silently
       // exempted the other sixteen.
-      if (txt.includes("gbCityCopy")) {
+      if (txt.includes("gbContext")) {
         const uses = (txt.match(/\bgbContext\b/g) ?? []).length;
         expect(uses, `${f} declares gbContext but never renders it`).toBeGreaterThan(1);
+      } else if (txt.includes("gbCityCopy(")) {
+        // ZWEITE BAUFORM, seit CityWeather (11.10.2026): der Aufruf steht ohne eigene
+        // Variable mitten in einer `??`-Kette, deren Ergebnis gerendert wird. Die
+        // gbContext-Pruefung oben lief dafuer auf 0 und meldete „declares gbContext but never
+        // renders it" ueber eine Datei, die gbContext gar nicht erwaehnt — die Bedingung
+        // pruefte etwas anderes, als ihre Meldung behauptete.
+        //
+        // Was hier bleibt: der Rueckgabewert darf nicht WEGGEWORFEN werden. Ein nackter
+        // Aufruf als Anweisung ist der Fehler, den diese Haelfte fangen soll.
+        for (const line of txt.split("\n")) {
+          if (!line.includes("gbCityCopy(")) continue;
+          expect(/[=?]|return\b/.test(line), `${f}: gbCityCopy(…) wird aufgerufen und das Ergebnis verworfen — ${line.trim().slice(0, 80)}`).toBe(true);
+        }
       }
     }
     const missing = GB_CITY_VIEWS.filter((v) => !wired.has(v));
@@ -788,8 +808,14 @@ describe("the evergreen UK city FAQ", () => {
 
   it("is wired into the city page", () => {
     const txt = readFileSync(join(process.cwd(), "src", "components", "seo", "CityWeather.tsx"), "utf8");
-    expect(txt).toMatch(/import \{ gbCityFaq \} from "@\/lib\/seo\/gb-city-copy";/);
+    // Der Import wird auf den NAMEN geprueft, nicht auf die Zeile: die Zeile trug seit dem
+    // 11.10.2026 zwei Namen (gbCityFaq und gbCityCopy), und die festgenagelte Fassung wurde
+    // rot, obwohl die Verdrahtung vollstaendiger war als vorher. Ein Waechter, der an einer
+    // exakten Aufrufkette haengt, meldet jede Erweiterung als Defekt.
+    expect(txt).toMatch(/import \{[^}]*\bgbCityFaq\b[^}]*\} from "@\/lib\/seo\/gb-city-copy";/);
     expect(txt).toMatch(/faqs\.push\(\.\.\.gbCityFaq\(lang, city, cityLoc\)\);/);
+    // Und seit v1.41.12 auch der Absatz selbst, in der Portraet-Kette.
+    expect(txt).toMatch(/gbCityCopy\("weather", lang, city\)/);
   });
 });
 

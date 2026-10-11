@@ -47,7 +47,7 @@ const PRODUCT: Record<UsCityView, RegExp> = {
   // Die Hauptseite. „forecast" fuehrt im US-Modell die Formel an, und die Seite zeigt
   // stuendlich und 16 Tage — darum die drei Formen. NICHT bloss /\bweather\b/: das Wort
   // steht in jeder zweiten Zeile dieser Datei und wuerde nichts pruefen.
-  weather: /\bhourly forecast\b|\b10-day forecast\b|\bforecast below\b/i,
+  weather: /\bhourly forecast\b|\bforecast below\b/i,
   nowcast: /\bradar\b/i,
   pollen: /\bpollen\b/i,
   air: /\bair quality\b|\bAQI\b|\bpollutant\b/i,
@@ -252,6 +252,20 @@ describe("English extra paragraph for US places — the text", () => {
       }
     }
     expect(bad.slice(0, 20).join("\n")).toBe("");
+  });
+
+  it("puts no day-count in the main-page paragraph", () => {
+    // SHIPPED UND EINEN COMMIT SPAETER KORRIGIERT (11.10.2026). Die erste Fassung sagte
+    // „A 10-day forecast written for {state} as a whole" — gemeint war eine gedachte
+    // Regionalvorhersage, gelesen wird es als Etikett des Rasters unmittelbar darunter, und
+    // das ist mit „16-Day Forecast" ueberschrieben. Der Seitentitel sagt obendrein „10-Day".
+    // Drei Zahlen auf einer Seite sind zwei zu viel; gb-city-copy traegt dieselbe Regel.
+    const bad: string[] = [];
+    US_CITY_TEMPLATES.weather.forEach((t, i) => {
+      const m = /\b\d+[- ]day\b|\b(?:ten|twelve|fourteen|sixteen)[- ]day\b/i.exec(t);
+      if (m) bad.push(`weather[${i}]: "${m[0]}" labels the grid below it`);
+    });
+    expect(bad.join("\n")).toBe("");
   });
 
   it("speaks its own American product word on every view", () => {

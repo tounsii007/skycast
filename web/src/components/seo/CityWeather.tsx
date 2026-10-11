@@ -45,7 +45,7 @@ import { showLessLabel } from "@/lib/disclosure-labels";
 import { cityClimateIntro } from "@/lib/seo/city-climate-intro";
 import { cityDescOverride, cityProfileHeading } from "@/lib/seo/city-desc-overrides";
 import { usCityFaq, usCityCopy } from "@/lib/seo/us-city-copy";
-import { gbCityFaq } from "@/lib/seo/gb-city-copy";
+import { gbCityFaq, gbCityCopy } from "@/lib/seo/gb-city-copy";
 import { svCityCopy, svCityFaq } from "@/lib/seo/sv-city-copy";
 import { capitalCityCopy, capitalCityFaq } from "@/lib/seo/capital-city-copy";
 import { naCityCopy, naCityFaq } from "@/lib/seo/nafrica-en-city-copy";
@@ -1004,7 +1004,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // mit allen anderen also aus. Nachgetragen am 11.10.2026: die 1.944 handgeschriebenen
   // US-Zeilen erreichten die Hauptseite bis dahin nur ueber zwei FAQ-Antworten ganz unten
   // (usCityFaq), waehrend der Rumpf denselben Koordinatensatz trug wie jede Seite der Welt.
-  const ownProfile = (cityDescOverride(city, lang, cityLoc) ?? usCityCopy("weather", lang, city) ?? deCityProfile(lang, city) ?? frCityCopy("weather", lang, city) ?? frQuartierPhrase(lang, city) ?? maghrebCityCopy("weather", lang, city) ?? ptCityCopy("weather", lang, city) ?? brCityCopy("weather", lang, city) ?? lusoCityCopy("weather", lang, city) ?? nlCityProfile(lang, city) ?? plCityProfile(lang, city) ?? itCityCopy("weather", lang, city) ?? esCityCopy("weather", lang, city) ?? jaCityCopy("weather", lang, city) ?? elCityCopy("weather", lang, city)
+  const ownProfile = (cityDescOverride(city, lang, cityLoc) ?? usCityCopy("weather", lang, city) ?? gbCityCopy("weather", lang, city) ?? deCityProfile(lang, city) ?? frCityCopy("weather", lang, city) ?? frQuartierPhrase(lang, city) ?? maghrebCityCopy("weather", lang, city) ?? ptCityCopy("weather", lang, city) ?? brCityCopy("weather", lang, city) ?? lusoCityCopy("weather", lang, city) ?? nlCityProfile(lang, city) ?? plCityProfile(lang, city) ?? itCityCopy("weather", lang, city) ?? esCityCopy("weather", lang, city) ?? jaCityCopy("weather", lang, city) ?? elCityCopy("weather", lang, city)
         // Und derselbe Fall auf Finnisch, HINTER cityDescOverride und damit hinter den zehn
         // handgeschriebenen finnischen Portraets (helsinki, espoo, tampere, turku, vantaa,
         // oulu, lahti, kuopio, jyvaskyla, rovaniemi): die bleiben, was sie sind. Die
