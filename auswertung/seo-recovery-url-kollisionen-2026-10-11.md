@@ -165,9 +165,18 @@ gegen den live ausgelieferten Sitemap.
 
 **Das ist der eigentliche Grund, warum die Kollision den Index nicht erreicht**, und es ist
 nicht, was ich erwartet hatte. Der dreistufige, regionsqualifizierte Pfad, den `cityPath()`
-für geschattete Gleichnamige baut, kommt im Sitemap **überhaupt nicht vor**: geschattete Orte
-werden gar nicht erst aufgenommen. Der dreistufige Pfad existiert für interne Verweise und
-direkten Zugriff, nicht als Indexfläche.
+für geschattete Gleichnamige baut, kommt im Stadt-Sitemap **überhaupt nicht vor**.
+
+> **Korrektur, nachgetragen am 11.10.2026** (siehe
+> [hreflang-Bericht, Abschnitt 3](seo-recovery-hreflang-2026-10-11.md)): hier stand, geschattete
+> Orte würden „gar nicht erst aufgenommen" — als wäre das Absicht. Das war zu schnell
+> geschlossen. `sitemap-source.ts:774` führt eine **eigene Kategorie** `shadowed-cities` für
+> sie, eingeführt in v1.20.41, mit der Schranke 20.000 Einwohner — und sie kommt **leer**
+> zurück: im ausgelieferten Index mit seinen 63 Child-Sitemaps gibt es keine
+> `shadowed-cities-0.xml`. Für die Indexfrage bleibt das Ergebnis dasselbe, die Begründung ist
+> eine andere, und ob die Leere richtig ist oder ein Defekt, entscheidet eine API-Abfrage, die
+> von hier aus nicht erreichbar ist. Dreistufige URLs gibt es im Sitemap übrigens durchaus,
+> nur eine andere Familie: `region-hubs-0.xml` trägt 2.039 `/weather/<land>/<region>`.
 
 Daraus folgt, und das ist die Antwort auf Abschnitt 4 insgesamt: **die historischen „125
 Kollisionsgruppen" sind keine Indexkollisionen.** Je Gruppe steht genau eine URL im Sitemap;
@@ -244,10 +253,12 @@ Muster). B und D erst nach einer Vorher-/Nachher-Messung an einer Stichprobe.
   Produktions-Ortsdatenbank; von hier aus ist die DB nur über die API erreichbar, und
   `/api/v1/*` antwortet von außen mit 404. Geprüft ist stattdessen die **Wirkung** der Gruppen
   auf Index und Sitemap, und die ist null (Abschnitt 3).
-* **hreflang.** Dass die französische Seite für Paris 13 nicht auf Marseille 13 verweist
-  (Abschnitt 6.6 des Auftrags), ist hier **nicht** gemessen — dafür müssten die
-  `xhtml:link`-Alternates je Entität gegeneinander geprüft werden. Die Sitemaps tragen sie
-  (daher 14 MB für 3.979 URLs), die Messung steht aus.
+* **hreflang** — **nachgeholt am 11.10.2026**, siehe
+  [seo-recovery-hreflang-2026-10-11.md](seo-recovery-hreflang-2026-10-11.md). Kurz: der
+  Fehlerfall aus Abschnitt 6.6 tritt **nicht** auf (0 Entitätsbrüche über 24.861 Einträge und
+  sechs Seiten), aber **15.391 der 24.861 Stadt-URLs tragen im Sitemap keinen Alternate,
+  während ihre Seite 35 deklariert** — und 37 Länder sind davon vollständig betroffen,
+  Istanbul eingeschlossen.
 * **Die 243.385 Gruppen**, die eine frühere Messung für `is_shadowed` gemeldet hat. Ob der
   Schattenstand aktuell ist, entscheidet die DB, nicht der Code — und für die Indexfrage ist
   es nach Abschnitt 3.2 ohne Belang, weil geschattete Orte ohnehin nicht im Sitemap stehen.
