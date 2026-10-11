@@ -135,15 +135,74 @@ async function poolFor(geo: Geo): Promise<Array<{ name: string; lat: number; lon
   return list.map((c) => ({ name: c.name, lat: c.lat, lon: c.lon, href: cityWeatherPath(c.name, c.cc), cc: c.cc }));
 }
 
+/**
+ * Eine Rangliste, die „die 30 windigsten STAEDTE des Landes" verspricht, darf keine Stadtteile
+ * und keinen Ort zweimal fuehren.
+ *
+ * GEMESSEN AM 11.10.2026 in der Hessen-Rangliste, drei Fehler unter dreissig Zeilen:
+ *   Platz  4  Frankfurt am Main       Stadt
+ *   Platz 15  Gallus                  STADTTEIL von Frankfurt
+ *   Platz 22  Oberursel               Stadt
+ *   Platz 25  Oberursel (Taunus)      DERSELBE Ort, zweite Schreibweise
+ *   Platz 28  Biebrich                STADTTEIL von Wiesbaden
+ *   Platz 30  Wiesbaden               Stadt
+ *
+ * ZWEI SIEBE, und beide sind eng gefasst:
+ *
+ *   PPLX ist der Merkmalscode fuer einen Stadtteil. Ihn hier zu streichen ist richtig, WEIL
+ *   die Seite Staedte verspricht — und es ist ausdruecklich nicht die Regel, die
+ *   district-slugs.test.ts fuer den INDEX verbietet. Dort waere ein pauschales PPLX-Tor
+ *   schaedlich (Hollywood, Kreuzberg, Harlem, Neukoelln und Altona sind PPLX und werden
+ *   gesucht); sie behalten ihre eigene Seite. Sie gehoeren nur nicht in eine Liste, die nach
+ *   Staedten fragt, zumal ihre Stadt in derselben Liste steht und aus demselben Modellpunkt
+ *   liest.
+ *
+ *   Die Entdoppelung greift am Namen OHNE Klammerzusatz („Oberursel (Taunus)" → „Oberursel")
+ *   und behaelt die groessere Zeile. Zwei Datensaetze desselben Ortes sind in dieser Liste
+ *   genau so falsch wie auf zwei URLs.
+ *
+ * MEHR HOLEN ALS ZEIGEN: gesiebt wird nach dem Abruf, also fragt der Aufruf 45 statt 30 — sonst
+ * stuenden nach dem Sieb nur noch 27 Zeilen da, und die Ueberschrift verspraeche wieder etwas,
+ * das die Tabelle nicht haelt.
+ */
+export const POOL_FETCH = 45;
+export const POOL_SHOW = 30;
+
+/** Name ohne Klammerzusatz und ohne Gross-/Kleinschreibung — der Schluessel der Entdoppelung. */
+function poolKey(name: string): string {
+  return name.replace(/\s*\([^)]*\)\s*$/, "").trim().toLocaleLowerCase();
+}
+
+export function sievePool<T extends { name: string; pop?: number; featureCode?: string }>(rows: T[]): T[] {
+  const best = new Map<string, T>();
+  for (const r of rows) {
+    if (r.featureCode === "PPLX") continue;
+    const k = poolKey(r.name);
+    const prev = best.get(k);
+    if (!prev || (r.pop ?? 0) > (prev.pop ?? 0)) best.set(k, r);
+  }
+  // Die Reihenfolge der Quelle bleibt erhalten (sie ist nach Einwohnern sortiert); `best`
+  // haelt je Schluessel die groesste Zeile, und diese Schleife gibt sie in Quellreihenfolge aus.
+  const seen = new Set<string>();
+  const out: T[] = [];
+  for (const r of rows) {
+    const k = poolKey(r.name);
+    if (seen.has(k) || best.get(k) !== r) continue;
+    seen.add(k);
+    out.push(r);
+  }
+  return out.slice(0, POOL_SHOW);
+}
+
 /** A Bundesland's cities: the English-named admin1 region, falling back to the German-named slug when
  *  the store keyed the state natively (so the ranking self-corrects without a code change). */
 async function bundeslandCities(bl: BundeslandTopic): Promise<Awaited<ReturnType<typeof citiesInRegion>>> {
   const cc = bundeslandCountry(bl);
   // A country-level topic (e.g. Tunisia) ranks the whole country; `regionSlug` is then unused.
-  if (bl.wholeCountry) return topCitiesOf(cc, 30);
-  const primary = await citiesInRegion(cc, bl.regionSlug, 30);
-  if (primary.length || !bl.regionSlugAlt) return primary;
-  return citiesInRegion(cc, bl.regionSlugAlt, 30);
+  if (bl.wholeCountry) return sievePool(await topCitiesOf(cc, POOL_FETCH));
+  const primary = await citiesInRegion(cc, bl.regionSlug, POOL_FETCH);
+  if (primary.length || !bl.regionSlugAlt) return sievePool(primary ?? []);
+  return sievePool((await citiesInRegion(cc, bl.regionSlugAlt, POOL_FETCH)) ?? []);
 }
 
 /** Per-region/whole-country live ranking: the region's most-populous cities ranked by the topic's

@@ -42,29 +42,62 @@ export interface MetricCfg {
   alarm: (v: number) => boolean;
   /** Metrics that carry a localized qualitative band (drives the legend chips). */
   banded?: "aqi" | "uv" | "pollen";
+  /**
+   * Ist der Spitzenwert so niedrig, dass der THEMENBEGRIFF nicht mehr zutrifft?
+   *
+   * GEMESSEN AM 11.10.2026, und es ist der Grund, warum es dieses Feld gibt: die Seite
+   * „Hitze in Hessen – Live-Temperaturen" stand ueber einer Tabelle, deren hoechster Wert
+   * 10 °C war, und „Sturm in Hessen – Wind & Regen live" ueber 7 km/h — Windstaerke 2.
+   * Beide indexierbar, beide im Sitemap. Der Vorspann selbst nennt den Wert korrekt; falsch
+   * ist das Verhaeltnis zur Ueberschrift darueber. Und es ist systematisch: die 425
+   * Bundesland-Themen sind ZWEI feste Begriffe (Sturm, Hitze) ueber alle Laender, waehrend
+   * die Daten live sind — an einem ruhigen Herbsttag trifft keiner von beiden zu.
+   *
+   * KEIN WAECHTER SAH ES, weil die vorhandenen (`newsIsCold`, NEWS_COLD_FLOOR) pruefen, WIE
+   * VIELE Themen ausgeliefert werden — ein Verfuegbarkeitstor gegen einen eingebrochenen
+   * Cache. Keiner vergleicht den gemessenen WERT mit dem behaupteten BEGRIFF.
+   *
+   * DIE SCHWELLEN SIND NICHT ERFUNDEN. Wo die Metrik eine eigene Farbrampe mit Stufen hat,
+   * ist es deren UNTERSTE Grenze — dieselbe Zahl, ab der die Rampe aufhoert, ruhig zu
+   * faerben. Wo die Rampe stufenlos ist (tempColor), steht eine benannte Konvention oder die
+   * Definition, die im Kommentar der Zeile ohnehin schon steht.
+   *
+   * ABSICHTLICH OHNE `quiet` bleiben zwei Gruppen:
+   *   * die BANDMETRIKEN (uv, aqi, pollen) — sie zeichnen ihr Band schon mit lokalisiertem
+   *     Namen, ein zweiter Satz daneben wuerde dasselbe zweimal sagen;
+   *   * die VERGLEICHENDEN (sea, sun, fog) — „das waermste Badewasser", „die sonnigste
+   *     Stadt", „die geringste Sicht" sind Superlative ueber den Bestand und bleiben wahr,
+   *     egal wie hoch der Wert ausfaellt. Ein absoluter Begriff wird dort nicht behauptet.
+   */
+  quiet?: (v: number) => boolean;
 }
 
 export const METRIC_CFG: Record<NewsMetric, MetricCfg> = {
-  heat: { dir: "desc", fmt: (v) => `${round(v)} °C`, color: tempColor, alarm: (v) => v >= 33 },
-  cold: { dir: "asc", fmt: (v) => `${round(v)} °C`, color: tempColor, alarm: (v) => v <= -5 },
-  wind: { dir: "desc", fmt: (v) => `${round(v)} km/h`, color: windColor, alarm: (v) => v >= 50 },
+  // 25 °C ist der SOMMERTAG (DWD-Definition, Tagesmaximum >= 25). Darunter ist „Hitze" kein
+  // Wort, das ein Leser fuer den gemessenen Wert gebrauchen wuerde.
+  heat: { dir: "desc", fmt: (v) => `${round(v)} °C`, color: tempColor, alarm: (v) => v >= 33, quiet: (v) => v < 25 },
+  // Ueber dem Gefrierpunkt ist eine „Kaeltewelle" definitorisch falsch, nicht nur schwach.
+  cold: { dir: "asc", fmt: (v) => `${round(v)} °C`, color: tempColor, alarm: (v) => v <= -5, quiet: (v) => v > 0 },
+  // 20 km/h ist die unterste Stufe von `windColor` — darunter faerbt die Rampe selbst ruhig.
+  // Es ist zugleich das obere Ende von Windstaerke 3 (schwache Brise).
+  wind: { dir: "desc", fmt: (v) => `${round(v)} km/h`, color: windColor, alarm: (v) => v >= 50, quiet: (v) => v < 20 },
   uv: { dir: "desc", fmt: (v) => `UV ${round(v)}`, color: (v) => uvBand(v).color, alarm: (v) => v >= 8, banded: "uv" },
   aqi: { dir: "desc", fmt: (v) => `${round(v)}`, color: (v) => aqiBand(v).color, alarm: (v) => v >= 150, banded: "aqi" },
   pollen: { dir: "desc", fmt: (v) => `${round(v)}`, color: (v) => RANK_COLOR[pollenRank(v)], alarm: (v) => pollenRank(v) >= 4, banded: "pollen" },
-  dust: { dir: "desc", fmt: (v) => `${round(v)} µg/m³`, color: dustColor, alarm: (v) => v >= 100 },
-  rain: { dir: "desc", fmt: (v) => `${Math.round(v * 10) / 10} mm`, color: rainColor, alarm: (v) => v >= 20 },
-  snow: { dir: "desc", fmt: (v) => `${round(v)} cm`, color: snowColor, alarm: () => false },
+  dust: { dir: "desc", fmt: (v) => `${round(v)} µg/m³`, color: dustColor, alarm: (v) => v >= 100, quiet: (v) => v < 25 }, // unterste Stufe von dustColor
+  rain: { dir: "desc", fmt: (v) => `${Math.round(v * 10) / 10} mm`, color: rainColor, alarm: (v) => v >= 20, quiet: (v) => v < 2 }, // unterste Stufe von rainColor
+  snow: { dir: "desc", fmt: (v) => `${round(v)} cm`, color: snowColor, alarm: () => false, quiet: (v) => v < 2 }, // unterste Stufe von snowColor
   // Heat sub-dimensions — all °C on the temperature ramp; each is its own searched topic.
-  warmNight: { dir: "desc", fmt: (v) => `${round(v)} °C`, color: tempColor, alarm: (v) => v >= 20 }, // tropical night ≥ 20 °C
-  feels: { dir: "desc", fmt: (v) => `${round(v)} °C`, color: tempColor, alarm: (v) => v >= 33 },
-  mugginess: { dir: "desc", fmt: (v) => `${round(v)} °C`, color: tempColor, alarm: (v) => v >= 20 }, // dew point ≥ 20 °C = oppressive
+  warmNight: { dir: "desc", fmt: (v) => `${round(v)} °C`, color: tempColor, alarm: (v) => v >= 20, quiet: (v) => v < 20 }, // tropical night ≥ 20 °C — die Definition IST die Schwelle
+  feels: { dir: "desc", fmt: (v) => `${round(v)} °C`, color: tempColor, alarm: (v) => v >= 33, quiet: (v) => v < 25 }, // wie heat
+  mugginess: { dir: "desc", fmt: (v) => `${round(v)} °C`, color: tempColor, alarm: (v) => v >= 20, quiet: (v) => v < 16 }, // dew point ≥ 20 °C = oppressive; unter 16 gilt als behaglich
   // New verticals (Beach / Solar / Fire / winter): each ranks its own live metric.
   sea: { dir: "desc", fmt: (v) => `${round(v)} °C`, color: seaColor, alarm: () => false }, // warmest bathing water
   sun: { dir: "desc", fmt: (v) => `${round(v)} h`, color: sunColor, alarm: () => false }, // sunniest (sunshine hours today)
-  fire: { dir: "desc", fmt: (v) => `${round(v)}`, color: fireColor, alarm: (v) => v >= 30 }, // highest fire-danger score
-  drought: { dir: "desc", fmt: (v) => `${round(v)} d`, color: droughtColor, alarm: (v) => v >= 10 }, // days since ≥1 mm rain
-  windChill: { dir: "asc", fmt: (v) => `${round(v)} °C`, color: tempColor, alarm: (v) => v <= -15 }, // coldest wind-chill
-  frost: { dir: "asc", fmt: (v) => `${round(v)} °C`, color: tempColor, alarm: (v) => v <= -10 }, // hardest overnight frost (tempMin)
+  fire: { dir: "desc", fmt: (v) => `${round(v)}`, color: fireColor, alarm: (v) => v >= 30, quiet: (v) => v < 5 }, // highest fire-danger score; 5 ist die unterste Stufe von fireColor
+  drought: { dir: "desc", fmt: (v) => `${round(v)} d`, color: droughtColor, alarm: (v) => v >= 10, quiet: (v) => v < 3 }, // days since ≥1 mm rain; unterste Stufe von droughtColor
+  windChill: { dir: "asc", fmt: (v) => `${round(v)} °C`, color: tempColor, alarm: (v) => v <= -15, quiet: (v) => v > 0 }, // coldest wind-chill
+  frost: { dir: "asc", fmt: (v) => `${round(v)} °C`, color: tempColor, alarm: (v) => v <= -10, quiet: (v) => v > 0 }, // hardest overnight frost; ueber 0 gibt es keinen Frost
   fog: { dir: "asc", fmt: (v) => `${Math.round(v / 100) / 10} km`, color: fogColor, alarm: (v) => v < 200 }, // lowest visibility (m) = foggiest
 };
 

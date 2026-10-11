@@ -1,6 +1,10 @@
 import { beforeEach, describe, it, expect, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { getBundeslandTopic, bundeslandNativeLocales } from "@/lib/seo/bundesland-news";
+// Die Abrufgroesse steht seit v1.41.18 in der Quelle und wird hier NICHT noch einmal als
+// Zahl festgenagelt: das Sieb (sievePool) holt mehr Zeilen als es zeigt, und ein Test, der die
+// alte 30 festhaelt, meldet die Aenderung als Fehler statt die Sache zu pruefen.
+import { POOL_FETCH } from "@/components/seo/WeatherNewsView";
 
 // Server-render the live weather-news topic page (an async server component) with mocked briefs, so
 // a composition/localization regression is caught without a browser or a live Open-Meteo call. The
@@ -75,8 +79,8 @@ const brief = (temp: number, wind: number) => ({ temperature: temp, apparentTemp
 
 describe("WeatherNewsView", () => {
   beforeEach(() => {
-    topCitiesOf.mockResolvedValue(Array.from({ length: 30 }, (_, i) => ({ name: `City${i}`, lat: i, lon: i })));
-    citiesInRegion.mockResolvedValue(Array.from({ length: 30 }, (_, i) => ({ name: `City${i}`, lat: i, lon: i })));
+    topCitiesOf.mockResolvedValue(Array.from({ length: POOL_FETCH }, (_, i) => ({ name: `City${i}`, lat: i, lon: i, featureCode: "PPL", pop: 1000 - i })));
+    citiesInRegion.mockResolvedValue(Array.from({ length: POOL_FETCH }, (_, i) => ({ name: `City${i}`, lat: i, lon: i, featureCode: "PPL", pop: 1000 - i })));
     getBriefsDirect.mockResolvedValue(Array.from({ length: 30 }, (_, i) => brief(30 - i, 10 + i)));
     getAirBriefs.mockResolvedValue(Array.from({ length: 30 }, (_, i) => ({ usAqi: 40 + i * 5, pollen: 5 + i * 3 })));
     getAirQualityDirect.mockImplementation((lat: number) =>
@@ -209,7 +213,7 @@ describe("WeatherNewsView", () => {
 
   it("renders a per-Bundesland storm ranking scoped to the state's region", async () => {
     const html = renderToStaticMarkup(await WeatherNewsView({ slug: "storm-hessen", lang: "en" }));
-    expect(citiesInRegion).toHaveBeenCalledWith("DE", "hesse", 30); // scoped to Hesse, not all of DE
+    expect(citiesInRegion).toHaveBeenCalledWith("DE", "hesse", POOL_FETCH); // scoped to Hesse, not all of DE
     expect(html).toContain('data-topic="storm-hessen"'); // hero mounted for the Bundesland topic
     expect(html).toContain("data-ranking"); // live ranking present (data-backed)
     // Onward links: rolls up to the national topic, across to a sibling state, over to its heat twin.
@@ -220,7 +224,7 @@ describe("WeatherNewsView", () => {
 
   it("forces a Bundesland page into `de` on the /de twin", async () => {
     const html = renderToStaticMarkup(await WeatherNewsView({ slug: "heatwave-bayern", lang: "de" }));
-    expect(citiesInRegion).toHaveBeenCalledWith("DE", "bavaria", 30);
+    expect(citiesInRegion).toHaveBeenCalledWith("DE", "bavaria", POOL_FETCH);
     expect(html).toContain('data-topic="heatwave-bayern"');
     expect(html).toContain('data-lang="de"');
   });
@@ -228,14 +232,14 @@ describe("WeatherNewsView", () => {
   it("falls back to the German region slug when the English one has no cities", async () => {
     citiesInRegion.mockResolvedValueOnce([]); // primary "saxony" empty → try the German-named slug
     const html = renderToStaticMarkup(await WeatherNewsView({ slug: "storm-sachsen", lang: "en" }));
-    expect(citiesInRegion).toHaveBeenCalledWith("DE", "saxony", 30);
-    expect(citiesInRegion).toHaveBeenCalledWith("DE", "sachsen", 30); // fallback kicked in
+    expect(citiesInRegion).toHaveBeenCalledWith("DE", "saxony", POOL_FETCH);
+    expect(citiesInRegion).toHaveBeenCalledWith("DE", "sachsen", POOL_FETCH); // fallback kicked in
     expect(html).toContain("data-ranking"); // ranking still rendered from the fallback region
   });
 
   it("renders a Dutch province ranking scoped to the NL region, localized in nl", async () => {
     const html = renderToStaticMarkup(await WeatherNewsView({ slug: "storm-noord-holland", lang: "nl" }));
-    expect(citiesInRegion).toHaveBeenCalledWith("NL", "north-holland", 30); // country NL, English admin1 slug
+    expect(citiesInRegion).toHaveBeenCalledWith("NL", "north-holland", POOL_FETCH); // country NL, English admin1 slug
     expect(html).toContain('data-topic="storm-noord-holland"');
     expect(html).toContain('data-lang="nl"'); // native Dutch twin
     expect(html).toContain("data-ranking");
@@ -243,21 +247,21 @@ describe("WeatherNewsView", () => {
 
   it("scopes a US state ranking to the US country code", async () => {
     const html = renderToStaticMarkup(await WeatherNewsView({ slug: "heatwave-texas", lang: "en" }));
-    expect(citiesInRegion).toHaveBeenCalledWith("US", "texas", 30);
+    expect(citiesInRegion).toHaveBeenCalledWith("US", "texas", POOL_FETCH);
     expect(html).toContain('data-topic="heatwave-texas"');
     expect(html).toContain("data-ranking");
   });
 
   it("renders a Canadian province in French on the /fr twin", async () => {
     const html = renderToStaticMarkup(await WeatherNewsView({ slug: "storm-quebec", lang: "fr" }));
-    expect(citiesInRegion).toHaveBeenCalledWith("CA", "quebec", 30);
+    expect(citiesInRegion).toHaveBeenCalledWith("CA", "quebec", POOL_FETCH);
     expect(html).toContain('data-topic="storm-quebec"');
     expect(html).toContain('data-lang="fr"');
   });
 
   it("ranks the whole country (topCitiesOf) for the Tunisia topic, RTL in Arabic", async () => {
     const html = renderToStaticMarkup(await WeatherNewsView({ slug: "heatwave-tunisia", lang: "ar" }));
-    expect(topCitiesOf).toHaveBeenCalledWith("TN", 30); // whole-country, not an admin1 region
+    expect(topCitiesOf).toHaveBeenCalledWith("TN", POOL_FETCH); // whole-country, not an admin1 region
     expect(html).toContain('data-topic="heatwave-tunisia"');
     expect(html).toContain('data-lang="ar"');
     expect(html).toContain('dir="rtl"');
@@ -266,7 +270,7 @@ describe("WeatherNewsView", () => {
 
   it("ranks the whole country (topCitiesOf) for the Egypt topic, RTL in Arabic", async () => {
     const html = renderToStaticMarkup(await WeatherNewsView({ slug: "heatwave-egypt", lang: "ar" }));
-    expect(topCitiesOf).toHaveBeenCalledWith("EG", 30); // whole-country, not an admin1 region
+    expect(topCitiesOf).toHaveBeenCalledWith("EG", POOL_FETCH); // whole-country, not an admin1 region
     expect(html).toContain('data-topic="heatwave-egypt"');
     expect(html).toContain('data-lang="ar"');
     expect(html).toContain('dir="rtl"');
@@ -275,7 +279,7 @@ describe("WeatherNewsView", () => {
 
   it("ranks the whole country (topCitiesOf) for the Italy topic, localized in it", async () => {
     const html = renderToStaticMarkup(await WeatherNewsView({ slug: "heatwave-italy", lang: "it" }));
-    expect(topCitiesOf).toHaveBeenCalledWith("IT", 30);
+    expect(topCitiesOf).toHaveBeenCalledWith("IT", POOL_FETCH);
     expect(html).toContain('data-topic="heatwave-italy"');
     expect(html).toContain('data-lang="it"');
     expect(html).toContain("data-ranking");
@@ -283,7 +287,7 @@ describe("WeatherNewsView", () => {
 
   it("ranks the whole country (topCitiesOf) for the Iraq topic, RTL in Arabic", async () => {
     const html = renderToStaticMarkup(await WeatherNewsView({ slug: "heatwave-iraq", lang: "ar" }));
-    expect(topCitiesOf).toHaveBeenCalledWith("IQ", 30);
+    expect(topCitiesOf).toHaveBeenCalledWith("IQ", POOL_FETCH);
     expect(html).toContain('data-topic="heatwave-iraq"');
     expect(html).toContain('data-lang="ar"');
     expect(html).toContain('dir="rtl"');
@@ -292,7 +296,7 @@ describe("WeatherNewsView", () => {
 
   it("ranks the whole country (topCitiesOf) for the Switzerland topic, localized in de", async () => {
     const html = renderToStaticMarkup(await WeatherNewsView({ slug: "heatwave-switzerland", lang: "de" }));
-    expect(topCitiesOf).toHaveBeenCalledWith("CH", 30);
+    expect(topCitiesOf).toHaveBeenCalledWith("CH", POOL_FETCH);
     expect(html).toContain('data-topic="heatwave-switzerland"');
     expect(html).toContain('data-lang="de"');
     expect(html).toContain("data-ranking");
@@ -300,7 +304,7 @@ describe("WeatherNewsView", () => {
 
   it("ranks the whole country (topCitiesOf) for the Greece topic, localized in el", async () => {
     const html = renderToStaticMarkup(await WeatherNewsView({ slug: "heatwave-greece", lang: "el" }));
-    expect(topCitiesOf).toHaveBeenCalledWith("GR", 30);
+    expect(topCitiesOf).toHaveBeenCalledWith("GR", POOL_FETCH);
     expect(html).toContain('data-topic="heatwave-greece"');
     expect(html).toContain('data-lang="el"');
     expect(html).toContain("data-ranking");
@@ -308,7 +312,7 @@ describe("WeatherNewsView", () => {
 
   it("ranks the whole country (topCitiesOf) for the Japan topic, localized in ja", async () => {
     const html = renderToStaticMarkup(await WeatherNewsView({ slug: "heatwave-japan", lang: "ja" }));
-    expect(topCitiesOf).toHaveBeenCalledWith("JP", 30);
+    expect(topCitiesOf).toHaveBeenCalledWith("JP", POOL_FETCH);
     expect(html).toContain('data-topic="heatwave-japan"');
     expect(html).toContain('data-lang="ja"');
     expect(html).toContain("data-ranking");
@@ -316,14 +320,14 @@ describe("WeatherNewsView", () => {
 
   it("scopes the Scotland topic to the GB region (citiesInRegion), NOT the whole country", async () => {
     const html = renderToStaticMarkup(await WeatherNewsView({ slug: "heatwave-scotland", lang: "en" }));
-    expect(citiesInRegion).toHaveBeenCalledWith("GB", "scotland", 30); // regional, not topCitiesOf("GB")
+    expect(citiesInRegion).toHaveBeenCalledWith("GB", "scotland", POOL_FETCH); // regional, not topCitiesOf("GB")
     expect(html).toContain('data-topic="heatwave-scotland"');
     expect(html).toContain("data-ranking");
   });
 
   it("ranks the whole country (topCitiesOf) for the China heat topic, localized in zh", async () => {
     const html = renderToStaticMarkup(await WeatherNewsView({ slug: "heatwave-china", lang: "zh" }));
-    expect(topCitiesOf).toHaveBeenCalledWith("CN", 30);
+    expect(topCitiesOf).toHaveBeenCalledWith("CN", POOL_FETCH);
     expect(html).toContain('data-topic="heatwave-china"');
     expect(html).toContain('data-lang="zh"');
     expect(html).toContain("data-ranking");
@@ -331,7 +335,7 @@ describe("WeatherNewsView", () => {
 
   it("ranks whole-country AIR QUALITY by US AQI (getAirBriefs) for the India AQI topic", async () => {
     const html = renderToStaticMarkup(await WeatherNewsView({ slug: "air-quality-india", lang: "en" }));
-    expect(topCitiesOf).toHaveBeenCalledWith("IN", 30); // whole-country pool
+    expect(topCitiesOf).toHaveBeenCalledWith("IN", POOL_FETCH); // whole-country pool
     expect(getAirBriefs).toHaveBeenCalled(); // ranked by air quality, not temperature
     expect(html).toContain('data-topic="air-quality-india"');
     expect(html).toContain("data-ranking");
@@ -339,7 +343,7 @@ describe("WeatherNewsView", () => {
 
   it("ranks whole-country COLD (kind cold → coldest-first) for the Russia cold-snap topic", async () => {
     const html = renderToStaticMarkup(await WeatherNewsView({ slug: "cold-snap-russia", lang: "ru" }));
-    expect(topCitiesOf).toHaveBeenCalledWith("RU", 30);
+    expect(topCitiesOf).toHaveBeenCalledWith("RU", POOL_FETCH);
     expect(html).toContain('data-topic="cold-snap-russia"');
     expect(html).toContain('data-lang="ru"');
     expect(html).toContain("data-ranking");
@@ -347,7 +351,7 @@ describe("WeatherNewsView", () => {
 
   it("ranks whole-country WIND for the France storm topic and links its heat twin", async () => {
     const html = renderToStaticMarkup(await WeatherNewsView({ slug: "storm-france", lang: "en" }));
-    expect(topCitiesOf).toHaveBeenCalledWith("FR", 30);
+    expect(topCitiesOf).toHaveBeenCalledWith("FR", POOL_FETCH);
     expect(html).toContain('data-topic="storm-france"');
     expect(html).toContain("data-ranking");
     expect(html).toContain("/weather-news/heatwave-france"); // storm↔heat twin cross-link in More news
@@ -355,7 +359,7 @@ describe("WeatherNewsView", () => {
 
   it("ranks whole-country rain via nowcast for the India heavy-rain topic", async () => {
     const html = renderToStaticMarkup(await WeatherNewsView({ slug: "heavy-rain-india", lang: "en" }));
-    expect(topCitiesOf).toHaveBeenCalledWith("IN", 30);
+    expect(topCitiesOf).toHaveBeenCalledWith("IN", POOL_FETCH);
     expect(getNowcastDirect).toHaveBeenCalled(); // rain metric uses the nowcast helper
     expect(html).toContain('data-topic="heavy-rain-india"');
     expect(html).toContain("data-ranking");
@@ -363,7 +367,7 @@ describe("WeatherNewsView", () => {
 
   it("ranks whole-country fresh snow via getSnowDirect for the Japan snow topic", async () => {
     const html = renderToStaticMarkup(await WeatherNewsView({ slug: "snow-japan", lang: "ja" }));
-    expect(topCitiesOf).toHaveBeenCalledWith("JP", 30);
+    expect(topCitiesOf).toHaveBeenCalledWith("JP", POOL_FETCH);
     expect(getSnowDirect).toHaveBeenCalled(); // snow metric uses the snow helper
     expect(html).toContain('data-topic="snow-japan"');
     expect(html).toContain('data-lang="ja"');
@@ -372,14 +376,14 @@ describe("WeatherNewsView", () => {
 
   it("ranks whole-country UV for the Australia uv-index topic", async () => {
     const html = renderToStaticMarkup(await WeatherNewsView({ slug: "uv-index-australia", lang: "en" }));
-    expect(topCitiesOf).toHaveBeenCalledWith("AU", 30);
+    expect(topCitiesOf).toHaveBeenCalledWith("AU", POOL_FETCH);
     expect(html).toContain('data-topic="uv-index-australia"');
     expect(html).toContain("data-ranking");
   });
 
   it("ranks whole-country sea temperature (getMarineDirect) for the Spain sea topic", async () => {
     const html = renderToStaticMarkup(await WeatherNewsView({ slug: "sea-temperature-spain", lang: "en" }));
-    expect(topCitiesOf).toHaveBeenCalledWith("ES", 30);
+    expect(topCitiesOf).toHaveBeenCalledWith("ES", POOL_FETCH);
     expect(getMarineDirect).toHaveBeenCalled(); // ranked by sea-surface temperature
     expect(html).toContain('data-topic="sea-temperature-spain"');
     expect(html).toContain("data-ranking");
@@ -387,7 +391,7 @@ describe("WeatherNewsView", () => {
 
   it("ranks whole-country sunshine hours (getSolarDirect) for the Australia sunshine topic", async () => {
     const html = renderToStaticMarkup(await WeatherNewsView({ slug: "sunshine-hours-australia", lang: "en" }));
-    expect(topCitiesOf).toHaveBeenCalledWith("AU", 30);
+    expect(topCitiesOf).toHaveBeenCalledWith("AU", POOL_FETCH);
     expect(getSolarDirect).toHaveBeenCalled(); // ranked by today's sunshine duration
     expect(html).toContain('data-topic="sunshine-hours-australia"');
     expect(html).toContain("data-ranking");
@@ -395,7 +399,7 @@ describe("WeatherNewsView", () => {
 
   it("ranks whole-country fog by visibility (getFogBriefs) for the Italy fog topic", async () => {
     const html = renderToStaticMarkup(await WeatherNewsView({ slug: "fog-italy", lang: "en" }));
-    expect(topCitiesOf).toHaveBeenCalledWith("IT", 30);
+    expect(topCitiesOf).toHaveBeenCalledWith("IT", POOL_FETCH);
     expect(getFogBriefs).toHaveBeenCalled(); // ranked by current visibility (foggiest first)
     expect(html).toContain('data-topic="fog-italy"');
     expect(html).toContain("data-ranking");
@@ -403,7 +407,7 @@ describe("WeatherNewsView", () => {
 
   it("ranks whole-country feels-like heat for the Spain feels topic", async () => {
     const html = renderToStaticMarkup(await WeatherNewsView({ slug: "feels-like-spain", lang: "es" }));
-    expect(topCitiesOf).toHaveBeenCalledWith("ES", 30);
+    expect(topCitiesOf).toHaveBeenCalledWith("ES", POOL_FETCH);
     expect(html).toContain('data-topic="feels-like-spain"');
     expect(html).toContain('data-lang="es"');
     expect(html).toContain("data-ranking");
@@ -411,11 +415,11 @@ describe("WeatherNewsView", () => {
 
   it("scopes sub-national heat topics to their region via citiesInRegion (not the whole country)", async () => {
     const es = renderToStaticMarkup(await WeatherNewsView({ slug: "heatwave-andalusia", lang: "es" }));
-    expect(citiesInRegion).toHaveBeenCalledWith("ES", "andalusia", 30); // English primary slug (native alt = fallback)
+    expect(citiesInRegion).toHaveBeenCalledWith("ES", "andalusia", POOL_FETCH); // English primary slug (native alt = fallback)
     expect(es).toContain('data-topic="heatwave-andalusia"');
     expect(es).toContain("data-ranking");
     const jp = renderToStaticMarkup(await WeatherNewsView({ slug: "heatwave-tokyo", lang: "ja" }));
-    expect(citiesInRegion).toHaveBeenCalledWith("JP", "tokyo", 30);
+    expect(citiesInRegion).toHaveBeenCalledWith("JP", "tokyo", POOL_FETCH);
     expect(jp).toContain('data-topic="heatwave-tokyo"');
     expect(jp).toContain('data-lang="ja"');
   });
@@ -427,8 +431,8 @@ describe("weatherNewsMetadata — Bundesland topics", () => {
     // (fire-weather-spain, uv-index-chile, …) pools through topCitiesOf. This block used to mock
     // only the first, so every whole-country topic saw an empty pool, failed the ≥5-city gate and
     // was reported as thin — which is why the champion-batch expectation read as a product bug.
-    citiesInRegion.mockResolvedValue(Array.from({ length: 30 }, (_, i) => ({ name: `City${i}`, lat: i, lon: i })));
-    topCitiesOf.mockResolvedValue(Array.from({ length: 30 }, (_, i) => ({ name: `City${i}`, lat: i, lon: i })));
+    citiesInRegion.mockResolvedValue(Array.from({ length: POOL_FETCH }, (_, i) => ({ name: `City${i}`, lat: i, lon: i, featureCode: "PPL", pop: 1000 - i })));
+    topCitiesOf.mockResolvedValue(Array.from({ length: POOL_FETCH }, (_, i) => ({ name: `City${i}`, lat: i, lon: i, featureCode: "PPL", pop: 1000 - i })));
     getBriefsDirect.mockResolvedValue(Array.from({ length: 30 }, (_, i) => brief(30 - i, 10 + i)));
     getAirBriefs.mockResolvedValue(Array.from({ length: 30 }, (_, i) => ({ usAqi: 40 + i * 5, pollen: 5 + i * 3 })));
     getMarineDirect.mockImplementation((lat: number) => Promise.resolve({ waterTemp: 20 + (lat % 8), waveHeight: 0.5, wavePeriod: 6 }));
