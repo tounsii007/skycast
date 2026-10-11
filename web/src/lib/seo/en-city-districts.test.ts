@@ -40,10 +40,12 @@ describe("die Tabelle", () => {
   });
 
   it("haelt sich an die Grenzen, die im Kopf der Datei stehen", () => {
+    // 20 km ist die weitere der beiden Bezugsregeln. Weiter draussen waere „X liegt bei Y"
+    // keine Lageangabe mehr, sondern eine Behauptung ueber Zugehoerigkeit.
     for (const m of SRC.matchAll(/km: ([\d.]+) \}/g)) {
       const km = Number(m[1]);
-      expect(km, `km=${km} ausserhalb 0,3…15`).toBeGreaterThanOrEqual(0.3);
-      expect(km).toBeLessThanOrEqual(15);
+      expect(km, `km=${km} ausserhalb 0,3…20`).toBeGreaterThanOrEqual(0.3);
+      expect(km).toBeLessThanOrEqual(20);
     }
     const dirs = new Set([...SRC.matchAll(/dir: "([^"]+)"/g)].map((m) => m[1]));
     expect([...dirs].sort()).toEqual(
