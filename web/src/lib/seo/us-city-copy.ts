@@ -68,6 +68,20 @@ import { titleWidth, TITLE_BODY_BUDGET, clampTitle } from "./title-clamp";
 /** The views this paragraph is written for — the same set de-city-copy covers, so the two
  *  language gates sit on exactly the same surface. */
 export type UsCityView =
+  /**
+   * Die HAUPTSEITE `/weather/united-states/<ort>` — nachgetragen am 11.10.2026.
+   *
+   * Bis dahin belieferte dieses Korpus nur die Nebenansichten. Die Hauptseite bekam von den
+   * 1.944 handgeschriebenen Zeilen nur das, was `usCityFaq` unten herausgibt: zwei
+   * Monatsantworten mit `signature` und `setting`, ganz am Ende der Seite. Gemessen am
+   * 10.10.2026 waren Cupertino und Saratoga deshalb zu 88 % wortgleich — zwei FAQ-Antworten
+   * unter 1.550 Woertern aendern daran nichts, und der AdSense-Pruefcrawl vom 01.10. lief
+   * achtzehn solcher Nachbarorte am Stueck ab.
+   *
+   * Diese Vorlagen tragen darum `second` — das EINZIGE Feld der Tabelle, das auf der
+   * Hauptseite bisher nirgends vorkam.
+   */
+  | "weather"
   | "nowcast"
   | "pollen"
   | "air"
@@ -103,6 +117,23 @@ export interface UsCityPlace {
 type Templates = readonly [string, string, string];
 
 const TEMPLATES: Record<UsCityView, Templates> = {
+  // Die Hauptseite. Alle drei Fassungen tragen `setting` UND `second`, damit die
+  // Eindeutigkeit an zwei ortseigenen Feldern haengt und nicht an einem — bei 1.944 Orten
+  // teilen sich sonst zwei Nachbarn mit aehnlicher Lage denselben Absatz, und genau das
+  // prueft der Waechter („never gives two places the same paragraph on one view").
+  //
+  // Was sie BEWUSST NICHT sagen: nichts ueber die Ortsklasse (kein „the town", kein „the
+  // city" — darunter sind Doerfer), nichts darueber, wie die Werte berechnet werden (das
+  // steht schon zweimal auf der Seite), und nichts, was `second` charakterisiert. Das Feld
+  // traegt mal einen Mikroeffekt („the gap in that ridge lets a cool stream of air down into
+  // the town at dusk"), mal eine Statistik („the annual snowfall here is among the heaviest
+  // of any city in the south-west") — jeder Anschluss, der es einordnet, ist fuer die eine
+  // Haelfte falsch. Die Vorlagen stellen es darum unkommentiert daneben.
+  weather: [
+    "Where {name} lies — {setting} — sets the terms for its weather before any front arrives. {Second}. The hourly forecast below is drawn for this location rather than for {state} as a whole.",
+    "For {name} the weather starts with the ground: {setting}. {Second}. Neighbouring places in {state} share the same weather systems without sharing the same hourly forecast.",
+    "Read the hours and days below against where {name} actually sits: {setting}. {Second}. A 10-day forecast written for {state} as a whole cannot carry a detail this local.",
+  ],
   nowcast: [
     "For the radar, what matters about {name} is that it lies {setting}. {Signature}. Whether a shower line crosses the built-up area or passes a few miles to one side is decided in the short term, and across {state} that is a question of minutes rather than hours — which is what the next two hours of this map are for.",
     "{name} lies {setting}, and across {state} storm cells travel broadly west to east. {Second}. The radar shows where the cells are heading, not merely that rain is somewhere in the area.",

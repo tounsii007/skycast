@@ -44,6 +44,10 @@ const STATES = new Set([
 /** One American product word per view — the word the searcher actually types. A view whose
  *  templates contain none of its own words is back to being interchangeable prose. */
 const PRODUCT: Record<UsCityView, RegExp> = {
+  // Die Hauptseite. „forecast" fuehrt im US-Modell die Formel an, und die Seite zeigt
+  // stuendlich und 16 Tage — darum die drei Formen. NICHT bloss /\bweather\b/: das Wort
+  // steht in jeder zweiten Zeile dieser Datei und wuerde nichts pruefen.
+  weather: /\bhourly forecast\b|\b10-day forecast\b|\bforecast below\b/i,
   nowcast: /\bradar\b/i,
   pollen: /\bpollen\b/i,
   air: /\bair quality\b|\bAQI\b|\bpollutant\b/i,
