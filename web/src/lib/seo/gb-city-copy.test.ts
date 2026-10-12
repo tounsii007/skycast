@@ -789,11 +789,58 @@ describe("the evergreen UK city FAQ", () => {
       if (!f.wettest && wet) bad.push(`${slug}: wettest asked without a value`);
       if (f.coldest && !cold?.a.startsWith(f.coldest)) bad.push(`${slug}: coldest answer != ${f.coldest}`);
       if (!f.coldest && cold) bad.push(`${slug}: coldest asked without a value`);
+      // The DRIEST month was added on 2026-10-12: the table holds it for 104 places and the FAQ
+      // never asked, so 104 answers sat unused in the data. It is asked on exactly the same
+      // standard as the two above — a value, or no question.
+      const dry = faqs.find((x) => /driest month/.test(x.q));
+      if (f.driest && !dry?.a.startsWith(f.driest)) bad.push(`${slug}: driest answer != ${f.driest}`);
+      if (!f.driest && dry) bad.push(`${slug}: driest asked without a value`);
       // The HOTTEST month is deliberately not asked: the derivation returned July for almost
-      // every city in the country, so 95 identical answers.
+      // every city in the country, so 95 identical answers. Re-measured 2026-10-12 over all 476
+      // entries: 118 values, THREE distinct, 85 % of them "July". That is why the driest month
+      // (104 values, 13 distinct, 40 % on one) is asked and the hottest is not — the test is
+      // the spread, not the field's existence.
       if (faqs.some((x) => /hottest month/.test(x.q))) bad.push(`${slug}: asks the hottest month`);
     }
     expect(bad.slice(0, 10).join("\n")).toBe("");
+  });
+
+  it("phrases the two rain answers differently — they sit on the same page", () => {
+    // Beide Antworten stehen untereinander auf derselben Seite. Waeren sie gleich gebaut, haette
+    // die Frage nach dem trockensten Monat die Seite laenger, aber nicht reicher gemacht — und
+    // genau das ist der Fehler, gegen den diese ganze Runde arbeitet.
+    const drei = (s: string) => {
+      const w = s.toLowerCase().replace(/[.,—]/g, "").split(/\s+/);
+      return new Set(Array.from({ length: Math.max(0, w.length - 2) }, (_, i) => w.slice(i, i + 3).join(" ")));
+    };
+    const beide = SLUGS.filter((s) => GB_CITY_FACTS[s].wettest && GB_CITY_FACTS[s].driest);
+    expect(beide.length, "kein Ort traegt beide Werte — dieser Test prueft nichts").toBeGreaterThan(50);
+    const bad: string[] = [];
+    for (const slug of beide) {
+      const faqs = gbCityFaq("en", place(slug));
+      const w = faqs.find((x) => /wettest month/.test(x.q))!;
+      const d = faqs.find((x) => /driest month/.test(x.q))!;
+      const a = drei(w.a);
+      const b = drei(d.a);
+      const j = [...a].filter((x) => b.has(x)).length / new Set([...a, ...b]).size;
+      if (j > 0.2) bad.push(`${slug}: die zwei Regenantworten teilen ${(j * 100).toFixed(0)} % ihrer Dreiergruppen`);
+      if (w.q === d.q) bad.push(`${slug}: gleiche Frage`);
+    }
+    expect(bad.slice(0, 5).join("\n")).toBe("");
+  });
+
+  it("holt mit der Trockenfrage die 104 ungenutzten Werte ab", () => {
+    // Die Zahl, um die es bei dieser Aenderung ging: vorher 214 Antworten ueber alle 476 Orte,
+    // nachher 318. Gepinnt wird die Abdeckung, nicht die Summe — eine neue `why`-Zeile oder ein
+    // nachgetragener Monat soll den Test nicht rot machen.
+    const mitDriest = SLUGS.filter((s) => GB_CITY_FACTS[s].driest);
+    expect(mitDriest.length).toBeGreaterThan(100);
+    for (const slug of mitDriest) {
+      const faqs = gbCityFaq("en", place(slug));
+      expect(faqs.some((x) => /driest month/.test(x.q)), `${slug} traegt driest, wird aber nicht gefragt`).toBe(true);
+    }
+    const gesamt = SLUGS.reduce((n, s) => n + gbCityFaq("en", place(s)).length, 0);
+    expect(gesamt, `nur ${gesamt} Antworten ueber ${SLUGS.length} Orte`).toBeGreaterThanOrEqual(300);
   });
 
   it("never gives two cities the same answer", () => {

@@ -678,6 +678,26 @@ export function gbCityFaq(
       a: `${f.wettest} — on the long-run station record the heaviest rainfall of the year falls in ${pair(f.wettest) ? "those two months" : "that month"} in ${where}. ${upperFirst(f.signature)}.`,
     });
   }
+  // Der TROCKENSTE Monat. Gemessen am 12.10.2026, bevor diese Frage dazukam: die Tabelle fuehrt
+  // `driest` fuer 104 Orte, und die FAQ fragte ihn nie — 104 Antworten lagen ungenutzt in den
+  // Daten. Die Streuung tragt sie: 13 verschiedene Werte, groesster Anteil 40 % (March). Das ist
+  // BESSER als `coldest`, das mit 5 verschiedenen Werten und 57 % auf „January and February"
+  // schon gefragt wird, und fast so gut wie `wettest` (9 Werte, 43 % October).
+  //
+  // Der HEISSESTE Monat bleibt draussen, und das ist keine Inkonsequenz: dort liefert die
+  // Ableitung fuer 85 % der Orte „July" — 100 gleiche Antworten waeren genau die Duplizitaet,
+  // gegen die diese ganze Runde arbeitet. Der Waechter haelt das fest.
+  //
+  // Die Formulierung ist ABSICHTLICH anders gebaut als die der Regenfrage darueber: beide
+  // Antworten stehen auf DERSELBEN Seite untereinander, und zweimal „on the long-run station
+  // record the … rainfall of the year falls in" waere eine sichtbare Wiederholung. Sie nimmt
+  // stattdessen Bezug auf dieselbe Quelle, ohne sie neu zu beschreiben.
+  if (f.driest) {
+    out.push({
+      q: `What is the driest month in ${name}?`,
+      a: `${f.driest} — at the other end of the same record, ${pair(f.driest) ? "those two months collect" : "that month collects"} the least rain of the year in ${where}.`,
+    });
+  }
   if (f.coldest) {
     out.push({
       q: `What is the coldest month in ${name}?`,
