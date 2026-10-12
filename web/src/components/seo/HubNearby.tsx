@@ -25,7 +25,7 @@ import { useLocation } from "@/lib/location-context";
 import { useGeolocate } from "@/lib/use-geolocate";
 import { myLocationLabel } from "@/lib/my-location-label";
 import { coarsenCoord } from "@/lib/geo-relocalize";
-import { localizedCountry } from "@/lib/place-i18n";
+import { localizedCountry } from "@/lib/place-i18n-pure";
 import { countryName } from "@/lib/seo/place-format";
 import { Flag } from "@/components/ui/Flag";
 import { Skeleton } from "@/components/ui/Skeleton";

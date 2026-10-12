@@ -8,7 +8,7 @@ import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { useDestinationBriefs } from "@/lib/hooks";
 import { useForecastData } from "@/lib/forecast-context";
-import { localizedCity, localizedCountry } from "@/lib/place-i18n";
+import { localizedCity, localizedCountry, usePlaceNames } from "@/lib/place-i18n-client";
 import { fmtTemp } from "@/lib/units";
 import { cn } from "@/lib/cn";
 import { Flag } from "@/components/ui/Flag";
@@ -30,6 +30,9 @@ export function Sidebar() {
   const pathname = usePathname();
   const { place, recents, favorites, setPlace, toggleFavorite, isFavorite, units } = useLocation();
   const { t, code, tag } = useLocale();
+  // Die Ortsnamen kommen aus der nach Sprache geschnittenen Scheibe (siehe place-i18n-client):
+  // dieser Haken zeichnet neu, sobald sie liegt. Ohne ihn bliebe der lateinische Name stehen.
+  usePlaceNames();
   const prefetchIntent = useIntentPrefetch();
   // The sidebar's "Mehr" disclosure (the less-used Profi views). Starts closed on every page load.
   const [moreOpen, setMoreOpen] = useState(false);

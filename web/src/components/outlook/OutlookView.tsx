@@ -16,7 +16,7 @@ import {
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { isSeoLang } from "@/lib/seo/i18n-seo";
-import { localizedCountry } from "@/lib/place-i18n";
+import { localizedCountry } from "@/lib/place-i18n-pure";
 import { resolveCountry, type CountryShape } from "@/lib/geo/topojson";
 import { citiesOf, pickInitialCountry, spreadCities, COUNTRY_CODES } from "@/lib/country-geo";
 import { pinnedCitiesOf, curatedCitiesOf, mergePinned } from "@/lib/pinned-cities";

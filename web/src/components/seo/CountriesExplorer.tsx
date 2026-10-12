@@ -18,7 +18,7 @@ import { useRouteDict } from "@/components/i18n/RouteDictProvider";
 import { useLocation } from "@/lib/location-context";
 import { inRegion, type TravelRegion } from "@/lib/travel";
 import { fmtTemp } from "@/lib/units";
-import { localizedCountry } from "@/lib/place-i18n";
+import { localizedCountry } from "@/lib/place-i18n-pure";
 import type { CountriesSsr } from "@/lib/seo/countries-hub";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { PLACE_GRID } from "@/lib/place-grid";

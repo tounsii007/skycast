@@ -15,7 +15,7 @@ import { ps } from "@/lib/seo/i18n-seo-pages";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { fmtNum } from "@/lib/units";
 import { localizedMountainName } from "@/lib/seo/mountains-l10n";
-import { localizedCountry } from "@/lib/place-i18n";
+import { localizedCountry } from "@/lib/place-i18n-pure";
 import { summitTempColor, LAPSE_C_PER_KM } from "@/lib/seo/mountain-bands";
 import { regionHubLd } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";

@@ -9,7 +9,7 @@ import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { coarsenCoord } from "@/lib/geo-relocalize";
 import { icuFormat } from "@/lib/i18n-plural";
-import { localizedCity, localizedCountry, localizedRegion, placeContext } from "@/lib/place-i18n";
+import { localizedCity, localizedCountry, localizedRegion, placeContext, usePlaceNames } from "@/lib/place-i18n-client";
 import { Flag } from "@/components/ui/Flag";
 import { FavoriteStar } from "@/components/ui/FavoriteStar";
 import type { GeoPlace } from "@/lib/types";
@@ -41,6 +41,10 @@ interface Props {
 export function CommandSearch({ open, onClose }: Props) {
   const { place, setPlace, recents, toggleFavorite, isFavorite } = useLocation();
   const { code: lang, t } = useLocale();
+  // Die Ortsnamen kommen aus der nach Sprache geschnittenen Scheibe (siehe place-i18n-client):
+  // dieser Haken zeichnet neu, sobald sie liegt. Das Panel rendert ohnehin erst bei `open`, und
+  // seine Treffer kommen aus einem Client-`geocode` — es steht also nie im SSR-HTML.
+  usePlaceNames();
   const [q, setQ] = useState("");
   const [results, setResults] = useState<GeoPlace[]>([]);
   const [loading, setLoading] = useState(false);

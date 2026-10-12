@@ -19,6 +19,7 @@ import { BRAND, ACCENTS } from "@/lib/colors";
 import { cn } from "@/lib/cn";
 import { Sidebar } from "./Sidebar";
 import { TopBar } from "./TopBar";
+import { PlaceNamesLoader } from "@/components/i18n/PlaceNamesLoader";
 import { CommandSearch } from "./CommandSearch";
 import { PageTransition } from "./PageTransition";
 import { ViewTracker } from "./ViewTracker";
@@ -156,6 +157,11 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
   return (
     <MotionConfig reducedMotion="user">
       <ViewTracker />
+      {/* Holt die Ortsnamen-Scheibe der aktiven Sprache nach dem Mounten. Sie ersetzt die
+          Exonymtabelle, die bis zum 12.10.2026 ueber TopBar/Sidebar/PageHeading im geteilten
+          Client-Chunk JEDER Seite stand (396 KB brotli / 1.269 KB roh, zehn Schriftsysteme,
+          weltweit — siehe docs/pagespeed-plan-2026-10-12.md, B2). Rendert nichts. */}
+      <PlaceNamesLoader />
       {/* Fensterweite Rückmeldung „es lädt" — siehe NavProgress. */}
       <NavProgress />
       <a

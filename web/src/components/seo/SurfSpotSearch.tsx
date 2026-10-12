@@ -15,7 +15,7 @@ import { SuggestRow } from "@/components/ui/SuggestRow";
 import { SearchField } from "@/components/ui/SearchField";
 import { STRINGS } from "@/lib/i18n-strings";
 import { EXTRA } from "@/lib/i18n-extra";
-import { localizedCountry } from "@/lib/place-i18n";
+import { localizedCountry } from "@/lib/place-i18n-pure";
 import { showLessLabel } from "@/lib/disclosure-labels";
 import type { PageLang } from "@/lib/seo/i18n-seo";
 

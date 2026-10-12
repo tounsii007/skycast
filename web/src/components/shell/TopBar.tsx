@@ -8,7 +8,7 @@ import { useLocation } from "@/lib/location-context";
 import { pagePlaceStore } from "@/lib/page-place";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocale } from "@/lib/i18n";
-import { localizedCity, localizedCountry, regionIfNotCity, canonicalCityName, shortCityName, placeContext } from "@/lib/place-i18n";
+import { localizedCity, localizedCountry, regionIfNotCity, canonicalCityName, shortCityName, placeContext, usePlaceNames } from "@/lib/place-i18n-client";
 import { conditionLabel, weatherInfo } from "@/lib/weather-codes";
 
 // Which modifier the ⌘K/Ctrl-K hint should name. Read through useSyncExternalStore rather than
@@ -54,6 +54,9 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
   }, []);
   const { forecast } = useForecastData();
   const { t, code } = useLocale();
+  // Die Ortsnamen kommen aus der nach Sprache geschnittenen Scheibe (siehe place-i18n-client):
+  // dieser Haken zeichnet neu, sobald sie liegt. Ohne ihn bliebe der lateinische Name stehen.
+  usePlaceNames();
   const info = forecast ? weatherInfo(forecast.current.weatherCode) : null;
   // The place this SEO page is about (set by SetPagePlace); overrides the saved
   // place in the header so deep-link arrivals show the city they landed on.
