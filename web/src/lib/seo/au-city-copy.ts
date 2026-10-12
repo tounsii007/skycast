@@ -142,6 +142,7 @@
 import { localizedCity } from "@/lib/place-i18n";
 import { auCityFacts, type AuCityFacts } from "./au-city-facts";
 import type { CityFaqOpts } from "./city-faq-opts";
+import { formAvoidingNeighbours, resolveNeighbourForms, type FormPlace } from "./neighbour-form";
 import { stableHash } from "./stable-hash";
 import { clampTitle, titleWidth, TITLE_BODY_BUDGET } from "./title-clamp";
 
@@ -458,6 +459,13 @@ export function auCityCopy(
   view: AuCityView,
   lang: string,
   place: AuCityPlace,
+  /**
+   * Die Nachbarschaft dieses Ortes, damit zwei Orte unter zehn Kilometern nicht dieselbe
+   * Fassung ziehen. `self` traegt Koordinaten und Einwohner (die der Platzhalter oben nicht
+   * hat), `nearby` die Liste, die die Seite ohnehin holt. Begruendung und Messung:
+   * lib/seo/neighbour-form.ts. Fehlt der Wert, bleibt alles wie bisher.
+   */
+  near?: { self: FormPlace; nearby: readonly FormPlace[] },
 ): string | undefined {
   const f = lookup(lang, place);
   if (!f) return undefined;
@@ -474,7 +482,13 @@ export function auCityCopy(
   // English that is what the reader expects to see.
   const name = localizedCity(place.name, "en", place.countryCode);
   const seed = (place.slug || place.name).toLowerCase();
-  const start = pickIndex(seed, view, pool.length);
+  const own = pickIndex(seed, view, pool.length);
+  // Dieselbe `pickIndex` wie oben, auf die Nachbarn angewandt — siehe formAvoidingNeighbours.
+  const start = formAvoidingNeighbours(
+    pool.length,
+    own,
+    near ? resolveNeighbourForms(near.self, near.nearby, pool.length, (sl) => pickIndex(sl.toLowerCase(), view, pool.length)) : [],
+  );
   for (let i = 0; i < pool.length; i++) {
     const out = fill(pool[(start + i) % pool.length], name, f);
     if (out) return out;

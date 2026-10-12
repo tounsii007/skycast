@@ -821,8 +821,14 @@ describe("the evergreen UK city FAQ", () => {
     // Kaeltemonat-Antwort). Darum wird er hier mitgeprueft und die Klammerform nicht mehr
     // Zeichen fuer Zeichen festgenagelt.
     expect(txt).toMatch(/faqs\.push\(\.\.\.gbCityFaq\(lang, city, cityLoc, \{ settingShown:/);
-    // Und seit v1.41.12 auch der Absatz selbst, in der Portraet-Kette.
-    expect(txt).toMatch(/gbCityCopy\("weather", lang, city\)/);
+    // Und seit v1.41.12 auch der Absatz selbst, in der Portraet-Kette. Die Argumentliste bleibt
+    // dabei OFFEN — derselbe Grund wie zwei Absaetze weiter oben, und er ist hier am 12.10.2026
+    // zum zweiten Mal eingetreten: v1.41.22 haengte die Nachbarschaft als viertes Argument an,
+    // und die festgenagelte Klammerform meldete die Erweiterung als fehlende Verdrahtung.
+    expect(txt).toMatch(/gbCityCopy\("weather", lang, city[,)]/);
+    // Dass die Nachbarschaft wirklich mitgeht, wird am NAMEN geprueft, nicht an der Stellung:
+    // ohne sie ziehen zwei Orte unter 10 km dieselbe der drei Fassungen.
+    expect(txt).toMatch(/gbCityCopy\("weather", lang, city, nearForm\)/);
   });
 });
 

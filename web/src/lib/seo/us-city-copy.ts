@@ -64,6 +64,7 @@
 import { localizedCity } from "@/lib/place-i18n";
 import { usCityFacts, type UsCityFacts } from "./us-city-facts";
 import type { CityFaqOpts } from "./city-faq-opts";
+import { formAvoidingNeighbours, resolveNeighbourForms, type FormPlace } from "./neighbour-form";
 import { titleWidth, TITLE_BODY_BUDGET, clampTitle } from "./title-clamp";
 
 /** The views this paragraph is written for — the same set de-city-copy covers, so the two
@@ -361,7 +362,18 @@ function fill(t: string, name: string, f: UsCityFacts): string | undefined {
  * from the slug AND the view, so one city opens differently on two views and two neighbours
  * usually differ on the same view.
  */
-export function usCityCopy(view: UsCityView, lang: string, place: UsCityPlace): string | undefined {
+export function usCityCopy(
+  view: UsCityView,
+  lang: string,
+  place: UsCityPlace,
+  /**
+   * Die Nachbarschaft dieses Ortes, damit zwei Orte unter zehn Kilometern nicht dieselbe
+   * Fassung ziehen. `self` traegt Koordinaten und Einwohner (die der Platzhalter oben nicht
+   * hat), `nearby` die Liste, die die Seite ohnehin holt. Begruendung und Messung:
+   * lib/seo/neighbour-form.ts. Fehlt der Wert, bleibt alles wie bisher.
+   */
+  near?: { self: FormPlace; nearby: readonly FormPlace[] },
+): string | undefined {
   if (lang !== "en") return undefined;
   if (place.countryCode?.toUpperCase() !== "US") return undefined;
   if (place.shadowed) return undefined;
@@ -378,7 +390,14 @@ export function usCityCopy(view: UsCityView, lang: string, place: UsCityPlace): 
   // Stepping one past flood's index guarantees a different shape for every city.
   const seedView = view === "river" ? "flood" : view;
   const drawn = stableHash(place.slug!.toLowerCase(), seedView) % pool.length;
-  const start = view === "river" ? (drawn + 1) % pool.length : drawn;
+  const own = view === "river" ? (drawn + 1) % pool.length : drawn;
+  // Die Nachbarn mit DERSELBEN Streufunktion gerechnet — ihre BASIS-Wahl, nicht ihre
+  // endgueltige; warum das reicht und warum es endlich ist, steht an formAvoidingNeighbours.
+  const start = formAvoidingNeighbours(
+    pool.length,
+    own,
+    near ? resolveNeighbourForms(near.self, near.nearby, pool.length, (sl) => stableHash(sl.toLowerCase(), seedView) % pool.length) : [],
+  );
   // Rotate from the hashed position so a city whose first choice needs an unavailable month
   // still gets a paragraph rather than none.
   for (let i = 0; i < pool.length; i++) {

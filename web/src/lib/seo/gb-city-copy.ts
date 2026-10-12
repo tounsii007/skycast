@@ -94,6 +94,7 @@
 import { localizedCity } from "@/lib/place-i18n";
 import { gbCityFacts, type GbCityFacts } from "./gb-city-facts";
 import type { CityFaqOpts } from "./city-faq-opts";
+import { formAvoidingNeighbours, resolveNeighbourForms, type FormPlace } from "./neighbour-form";
 import { titleWidth, TITLE_BODY_BUDGET, clampTitle } from "./title-clamp";
 
 /** The views this paragraph is written for — the same set us-city-copy and de-city-copy cover,
@@ -519,7 +520,18 @@ function repeatsOpener(s: string): boolean {
  * from the slug AND the view, so one city opens differently on two views and two neighbours
  * usually differ on the same view.
  */
-export function gbCityCopy(view: GbCityView, lang: string, place: GbCityPlace): string | undefined {
+export function gbCityCopy(
+  view: GbCityView,
+  lang: string,
+  place: GbCityPlace,
+  /**
+   * Die Nachbarschaft dieses Ortes, damit zwei Orte unter zehn Kilometern nicht dieselbe
+   * Fassung ziehen. `self` traegt Koordinaten und Einwohner (die der Platzhalter oben nicht
+   * hat), `nearby` die Liste, die die Seite ohnehin holt. Begruendung und Messung:
+   * lib/seo/neighbour-form.ts. Fehlt der Wert, bleibt alles wie bisher.
+   */
+  near?: { self: FormPlace; nearby: readonly FormPlace[] },
+): string | undefined {
   if (lang !== "en") return undefined;
   if (place.countryCode?.toUpperCase() !== "GB") return undefined;
   if (place.shadowed) return undefined;
@@ -538,7 +550,13 @@ export function gbCityCopy(view: GbCityView, lang: string, place: GbCityPlace): 
   // every city, at no cost to the spread within either view.
   const seedView = view === "river" ? "flood" : view;
   const drawn = pick(pool.length, place.slug!.toLowerCase(), seedView);
-  const start = view === "river" ? (drawn + 1) % pool.length : drawn;
+  const own = view === "river" ? (drawn + 1) % pool.length : drawn;
+  // Dieselbe `pick` wie oben, auf die Nachbarn angewandt — siehe formAvoidingNeighbours.
+  const start = formAvoidingNeighbours(
+    pool.length,
+    own,
+    near ? resolveNeighbourForms(near.self, near.nearby, pool.length, (sl) => pick(pool.length, sl.toLowerCase(), seedView)) : [],
+  );
   // Rotate from the picked position so a city whose first choice needs an absent field still
   // gets a paragraph rather than none. The middle template needs no optional field, so the
   // rotation always terminates in a filled string.

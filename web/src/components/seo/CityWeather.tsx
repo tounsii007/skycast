@@ -824,9 +824,19 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // Speicher, kein zusaetzlicher API- oder DB-Aufruf; `handProfile` wurde unten ohnehin
   // schon gerufen.
   const handProfile = cityDescOverride(city, lang, cityLoc);
-  const usWeatherCopy = usCityCopy("weather", lang, city);
-  const gbWeatherCopy = gbCityCopy("weather", lang, city);
-  const auWeatherCopy = auCityCopy("weather", lang, city);
+  // ── ZWEI NACHBARN ZIEHEN NICHT DIESELBE VORLAGE ──────────────────────────────────────────
+  //
+  // GEMESSEN am 12.10.2026 vor und nach dem Deployment von v1.41.21, an den achtzehn Orten des
+  // AdSense-Pruefcrawls: der bereinigte Median fiel von 34,5 auf 32,2 % — Cupertino gegen
+  // Saratoga STIEG aber von 42,5 auf 46,2 %. Beide hatten DIESELBE der drei Fassungen gezogen,
+  // und rund 150 Zeichen Rahmen wiegen dann schwerer als die rund 160 Zeichen eigener Inhalt.
+  //
+  // `nearCandidates` liegt hier ohnehin vor — das Anzeigen-Tor unten benutzt dieselbe Liste und
+  // denselben Radius. Der Griff kostet also keinen zusaetzlichen Abruf.
+  const nearForm = { self: city, nearby: nearCandidates };
+  const usWeatherCopy = usCityCopy("weather", lang, city, nearForm);
+  const gbWeatherCopy = gbCityCopy("weather", lang, city, nearForm);
+  const auWeatherCopy = auCityCopy("weather", lang, city, nearForm);
   /** Zeichnet DIESE Seite den Faktenabsatz des jeweiligen Korpus? Nur dann ist die
    *  Lageklausel in der FAQ-Antwort eine Wiederholung. */
   const shown = (own: string | undefined) => Boolean(!variant && !handProfile && own);
