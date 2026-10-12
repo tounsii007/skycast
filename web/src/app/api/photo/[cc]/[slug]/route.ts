@@ -15,11 +15,27 @@
 // Adresse in die Ablage geraet.
 import { withApiCounter } from "@/lib/api-stats";
 import { getHeroImage, invalidateHeroImage } from "@/lib/images/store";
-import { isHeroWidth, widthVariant } from "@/lib/images/variants";
+import { type HeroFormat, isHeroWidth, negotiateFormat, widthVariant } from "@/lib/images/variants";
 
 /** Ein Ortsfoto aendert sich unter seiner Adresse nie — die Adresse traegt die Orts-Id, und ein
  *  Wechsel des Bildes laeuft ueber `invalidateHeroImage`, nicht ueber dieselbe Adresse. */
 const PHOTO_CACHE = "public, max-age=604800, s-maxage=2592000, stale-while-revalidate=86400";
+
+/**
+ * WARUM DIESE ANTWORT `Vary: Accept` TRAGEN MUSS.
+ *
+ * Seit dem 12.10.2026 haengt der INHALT dieser Antwort am `Accept` des Anfragenden: derselbe
+ * Pfad liefert einem heutigen Browser WebP oder AVIF und einem alten JPEG (siehe
+ * `negotiateFormat` in lib/images/variants). Ohne diesen Kopf darf jeder Zwischenspeicher —
+ * der Browser selbst, ein spaeteres CDN, ein Unternehmensproxy — die erste Antwort an alle
+ * weiterreichen, und dann bekommt irgendwann ein Browser ohne AVIF genau das AVIF und zeigt
+ * ein kaputtes Hero.
+ *
+ * Dass der Schluessel damit feiner wird, ist der Preis und hier tragbar: einen gemeinsamen
+ * Zwischenspeicher gibt es vor diesem Server ohnehin nicht (kein CDN), und im Browser des
+ * einzelnen Besuchers aendert sich sein eigener `Accept` nicht.
+ */
+const PHOTO_VARY = "Accept";
 const UPSTREAM_TIMEOUT_MS = 8000;
 
 /**
@@ -57,6 +73,32 @@ function requestedWidth(url: string): number {
   return isHeroWidth(w) ? w : 1280;
 }
 
+/**
+ * Einen Versuch beim Anbieter — die Adresse bauen, pruefen, holen.
+ *
+ * Als eigene Funktion, weil es sie ZWEIMAL braucht: einmal mit dem ausgehandelten Format und,
+ * wenn das schiefgeht, einmal schlicht (siehe Rueckfall unten).
+ */
+async function fetchUpstream(
+  image: { provider: Parameters<typeof widthVariant>[0]; imageUrl: string },
+  width: number,
+  format: HeroFormat,
+): Promise<Response | null> {
+  const target = allowed(widthVariant(image.provider, image.imageUrl, width, format));
+  if (!target) return null;
+  try {
+    return await fetch(target, {
+      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
+      // Wikimedia verlangt eine sprechende Kennung mit Kontakt (User-Agent-Policy); Pexels
+      // stoert sie nicht.
+      headers: { "user-agent": "WeathervioBot/1.0 (https://weathervio.com/contact; info@weathervio.com)" },
+      cache: "no-store",
+    });
+  } catch {
+    return null;
+  }
+}
+
 /** Der Ortsschluessel aus den beiden Pfadsegmenten. Siehe PlaceKey in lib/images/types. */
 function placeKeyOf(cc: string, slug: string): string | null {
   const a = decodeURIComponent(cc ?? "").trim().toLowerCase();
@@ -86,21 +128,32 @@ async function __GET(req: Request, ctx: { params: Promise<{ cc: string; slug: st
     });
   }
 
-  const target = allowed(widthVariant(image.provider, image.imageUrl, requestedWidth(req.url)));
-  if (!target) {
-    return new Response("forbidden_upstream", { status: 502, headers: { "cache-control": "no-store" } });
+  const width = requestedWidth(req.url);
+  // Das Format entscheidet der Browser mit seinem eigenen `Accept` — siehe `negotiateFormat`.
+  // Ein alter Browser, der nichts Modernes zusagt, bekommt hier "jpeg" und damit genau den
+  // Weg, den es vor dem 12.10.2026 fuer alle gab.
+  const format = negotiateFormat(req.headers.get("accept"));
+
+  let res = await fetchUpstream(image, width, format);
+  let served = format;
+
+  // DER RUECKFALL, und warum er NICHT nur Hoeflichkeit ist.
+  //
+  // Die sparsame Adresse traegt zwei Zutaten, die der Anbieter kennen muss: das `qlow-`-Praefix
+  // und ggf. ein angehaengtes `.webp`. Beide sind gemessen (12.10.2026) und beide koennen uns
+  // der Anbieter eines Tages wegnehmen, ohne zu fragen. Faellt eine davon weg, antwortet
+  // Commons mit 404 — und ohne diesen Zweig liefe das in den Pfad DARUNTER, der ein 404 als
+  // "Bild ist weg" liest und den Eintrag per `invalidateHeroImage` wegwirft. Aus einer
+  // Formatfrage wuerde so ein stiller Datenverlust ueber den ganzen Bestand.
+  //
+  // Darum: bei allem, was nicht 2xx ist, EINMAL die schlichte Adresse. Erst wenn auch die
+  // nichts liefert, ist das Bild wirklich weg.
+  if (format !== "jpeg" && (!res || !res.ok)) {
+    res = await fetchUpstream(image, width, "jpeg");
+    served = "jpeg";
   }
 
-  let res: Response;
-  try {
-    res = await fetch(target, {
-      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
-      // Wikimedia verlangt eine sprechende Kennung mit Kontakt (User-Agent-Policy); Pexels
-      // stoert sie nicht.
-      headers: { "user-agent": "WeathervioBot/1.0 (https://weathervio.com/contact; info@weathervio.com)" },
-      cache: "no-store",
-    });
-  } catch {
+  if (!res) {
     return new Response("upstream_timeout", { status: 504, headers: { "cache-control": "no-store" } });
   }
 
@@ -125,11 +178,16 @@ async function __GET(req: Request, ctx: { params: Promise<{ cc: string; slug: st
     headers: {
       "content-type": type,
       "cache-control": PHOTO_CACHE,
-      // Damit ein Zwischenspeicher die Breiten auseinanderhaelt, falls je jemand `Vary`
-      // braucht — die Breite steht in der Abfrage, also reicht der Standard; der Hinweis
-      // bleibt fuer die Fehlersuche.
-      "x-hero-width": String(requestedWidth(req.url)),
+      // Die BREITE steht in der Abfrage und haelt sich damit von selbst auseinander; das
+      // FORMAT steht im `Accept` und tut das nicht — dafuer ist dieser Kopf da.
+      vary: PHOTO_VARY,
+      // Die drei Hinweise sind reine Fehlersuche und kosten nichts: sie beantworten die drei
+      // Fragen, die man an diese Route stellt, ohne das Bild herunterzuladen — welche Stufe,
+      // welcher Anbieter, und welches Format am Ende wirklich gewaehlt wurde (das kann nach
+      // dem Rueckfall oben ein anderes sein als das ausgehandelte).
+      "x-hero-width": String(width),
       "x-hero-provider": image.provider,
+      "x-hero-format": served,
     },
   });
 }

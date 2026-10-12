@@ -403,6 +403,67 @@ Zwei gangbare Wege, der zweite ist der sauberere:
 **Erwartung:** −50 bis −70 % auf dem LCP-Byte. Lighthouse beziffert den von ihm gesehenen Teil
 auf 139 KiB.
 
+#### Nachtrag 12.10.2026 — umgesetzt, aber auf einem dritten Weg
+
+Zuerst die Bestätigung, die oben noch fehlte: **das Hero-Bild IST das LCP-Element.** Zwei lokale
+Lighthouse-Läufe gegen `/weather/germany/berlin` nennen beide `img.absolute` mit
+`src="/api/photo/de/berlin?w=960"`. Die beiden Läufe widersprechen sich allerdings darin, ob
+seine *Bytes* den LCP tragen, und der Unterschied ist lehrreich:
+
+| Modus | LCP | Load Time | Render Delay | `modern-image-formats` |
+|---|---|---|---|---|
+| `--throttling-method=simulate` (der PSI-Modus) | 26,7 s | 0 ms (0 %) | 24,1 s (90 %) | 0 B |
+| `--throttling-method=devtools` (echte Drosselung) | 14,1 s | **8.435 ms (60 %)** | 121 ms (1 %) | **92.885 B** |
+
+Der `simulate`-Lauf modelliert den Durchsatz und legt das hoch priorisierte Bild im Modell vor
+den Render — dort kostet es definitionsgemäß nichts. Der `devtools`-Lauf misst den Transfer
+wirklich, und dort sind es 8,4 s von 14,1 s. Für die Frage „lohnt sich ein kleineres Bild" ist
+der zweite der belastbare. (Der `simulate`-Lauf war zusätzlich durch einen lokalen Virenscanner
+verzerrt, der 686 KB in die Seite injizierte.)
+
+**Beide im Plan vorgeschlagenen Wege waren falsch, und zwar aus demselben Grund: keiner wurde am
+real benutzten Anbieter gemessen.** In 16 Stichproben über alle Märkte kam *jedes* Hero-Bild von
+Wikimedia Commons; Pexels tritt praktisch nicht auf. Am echten Berliner Hero (960 px):
+
+| Weg | Ergebnis | Bewertung |
+|---|---|---|
+| heute | `image/jpeg` 252.925 B | — |
+| **Plan „kurz"** (`.webp` anhängen) | `image/webp` 243.966 B | **−3,5 %** — der Dienst kodiert WebP genauso hoch |
+| **Plan „richtig"** (eigene AVIF-Stufe, q62) | 146.142 B | −42 %, aber **720 ms CPU je (Bild, Breite)** |
+| **umgesetzt:** `qlow-` + Formatverhandlung | **110.075 B** | **−56,5 %**, null CPU, Anbieter-CDN |
+
+Der große Posten liegt nicht im Format, sondern in der **Gütestufe**: Commons' dokumentiertes
+`qlow-`-Präfix liefert dieselben Abmessungen (960×560, geprüft) sparsamer — über vier Dateien
+und beide Breiten −56 bis −62 % als JPEG, −51 bis −69 % als WebP. Damit schlägt der Anbieter
+unsere eigene AVIF-Kodierung (110 KB gegen 146 KB) bei null eigener Rechenzeit.
+
+**Damit ist Nexts Bildoptimierer für diese Route sachlich erledigt**, nicht nur knapp unterlegen:
+er kostet eine dritte Netzrunde (Besucher → `/_next/image` → `/api/photo` → Anbieter), legt sein
+Ergebnis in `.next/cache/images` — also auf eine Platte im Docker-Image, die **jeder Deploy neu
+baut und die zwei Replicas nicht teilen** —, und liefert bei 131.735 Sitemap-URLs und dem unter
+B1 gemessenen kalten Cache für fast jeden Besucher eine 720-ms-Kodierung auf dem Renderpfad
+eines Servers ohne CDN. Das Gegenargument in `variants.ts` ist durch diese Messung **stärker**
+geworden, nicht schwächer.
+
+Pexels bleibt der zweite Fall und verhält sich genau umgekehrt: dort verhandelt `Accept` (AVIF
+94.158 B gegen JPEG 141.718 B bei w=960) und die Gütestufe steht in der Abfrage. Commons lässt
+`Accept` völlig kalt — das Format muss in den Pfad. Einen gemeinsamen Weg gibt es nicht, und das
+steht jetzt gemessen im Kopf von `variants.ts`.
+
+**Die 640er-Stufe** war bereits da: `PEXELS_WIDTHS` führt 640, und Commons bleibt bei 960, weil
+640 und 780 dort erneut mit HTTP 400 beantwortet wurden — die Messung vom 20.09.2026 gilt
+unverändert.
+
+**OFFEN GEBLIEBEN — die Route holt weiter mit `cache: "no-store"`.** Daran ändert dieser Schritt
+nichts, und das ist eine bewusste Grenze: ein Bildcache bräuchte einen Ort, und keiner der
+vorhandenen taugt. Redis ist auf 384 MB mit `allkeys-lru` begrenzt, liegt auf dem VPS schon zu
+94 MiB im Swap und gehört dem ISR-Cache aus P0-1 — Bilder à 110–250 KB würden genau den
+verdrängen, den B1 retten will. Der Platten-Cache des Containers überlebt keinen Deploy und
+wird von den Replicas nicht geteilt. Ein echter Bildcache ist damit eine eigene Entscheidung
+(Volume oder CDN) und gehört zu **P1-4**, wo das CDN ohnehin steht; danach übernimmt
+`s-maxage=2592000` die Arbeit von selbst. Immerhin wiegt eine Runde zum Anbieter seit diesem
+Schritt weniger als die Hälfte.
+
 ---
 
 ### P1-1 — Mehrsprachige Textkorpora nach Sprache schneiden
