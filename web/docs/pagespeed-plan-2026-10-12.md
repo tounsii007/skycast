@@ -236,21 +236,31 @@ Brotli drückt das auf 57–72 KB über die Leitung, das ist tragbar. Was nicht 
 sind 426–642 KB, die ein Moto G dekomprimieren, parsen und als JavaScript-Strings im Speicher
 halten muss, bevor React überhaupt hydrieren kann.
 
-### B7 — Nach der Hydration wird alles noch einmal geholt
+### B7 — Die Nachlade-Runde ist eine FOLGE der Client-Umleitung, kein eigener Mangel
 
-Ressourcen-Timing einer Stadtseite, ab `t0 ≈ 1.236 ms` (also nach der Hydration):
+> **Korrigiert am 12.10.2026.** Die Erstfassung hieß „nach der Hydration wird alles noch einmal
+> geholt" und las sich wie ein Entwurfsfehler im Datenfluss. Sie war an genau einer Situation
+> gemessen — und zwar an der, die B10 beschreibt. Gegengemessen:
 
-| Aufruf | Größe |
+| Fall | `fetch`-Aufrufe nach der Hydration |
 |---|---|
-| `/api/i18n/fr` | **53 KB** |
-| `/api/forecast` | **59 KB** |
-| `/api/briefs` | 4 KB |
-| `/api/place`, `/api/revgeo` | < 1 KB |
+| `/fr/weather/germany/berlin` **direkt geladen** | **keine** (0) |
+| `/weather/germany/berlin` **direkt geladen**, ohne Umleitung | **keine** (0) |
+| `/weather/germany/berlin` geladen, Umleitung nach `/fr/…` feuert | `/api/i18n/fr` |
+| *(die ursprüngliche Messung, ebenfalls auf dem Umleitungspfad)* | `/api/i18n/fr` 53 KB · `/api/forecast` 59 KB · `/api/briefs` 4 KB · `/api/place`, `/api/revgeo` |
 
-Die Seite wurde serverseitig **auf Französisch** gerendert und holt danach den kompletten
-französischen Übersetzungssatz nach; sie wurde mit Temperaturen gerendert und holt danach die
-Vorhersage nach. `/api/i18n/*` ist immerhin gut gecacht (`max-age=86400, immutable`, 15–20 KB br
-je Sprache), ist also vor allem ein Erstbesuchs- und Hauptthread-Problem, kein Dauerkostenpunkt.
+**Der Datenfluss ist also richtig gebaut.** `lib/i18n.tsx` seedet ausdrücklich `en` **plus die
+Routensprache** und holt nur eine *andere* Sprache nach; `app/(en)/layout.tsx` nennt im Kommentar
+sogar genau den Fetch, den dieses Seeding einspart. Auf einer direkt geladenen Seite ist nichts
+nachzuladen, und so ist es auch.
+
+Nachgeladen wird erst, wenn die Seite **das Dokument wechselt**: der Browser lädt das englische
+Dokument, hydriert, und `LocaleRedirect` schickt ihn danach auf `/fr/…`. Für diese zweite Route
+war die Sprache nie geseedet — also wird sie geholt. Dasselbe gilt für die Vorhersage: im ersten
+Dokument stand sie im HTML, im zweiten muss der Client sie beschaffen.
+
+**Also ist hier nichts zu streichen.** Wer die Nachlade-Runde loswerden will, muss die zweite
+Navigation loswerden — das ist B10, und nur dort gehört die Arbeit hin.
 
 ### B8 — Eine Dauer-Animation auf jeder Seite
 
@@ -311,6 +321,24 @@ Kompression ist in Ordnung: `br` und `gzip` werden ausgeliefert, `zstd` nicht (u
   bezahlen die Seite doppelt. Der Mechanismus ist bewusst so gebaut und SEO-sicher; die Kosten
   trägt trotzdem der Nutzer.
 
+
+**Nachgemessen am 12.10.2026, und es ist reproduzierbar.** Mit `weathervio.locale=fr` im Browser,
+frisches Laden von `https://weathervio.com/weather/germany/berlin`:
+
+```
+Dokument  576 KB HTML (englisch, html lang="en")  +  1.181 KB brotli JS
+hydrieren
+LocaleRedirect feuert   ->  /fr/weather/germany/berlin   (html lang="fr")
+dazu                    ->  /api/i18n/fr
+```
+
+Der Besucher bezahlt also die englische Seite vollständig, bevor die französische überhaupt
+beginnt. **Und das ist Suchverkehr:** wer in Frankreich auf ein Google-Ergebnis der EN-Seite
+klickt, bekommt genau diesen Ablauf.
+
+Die Nachlade-Aufrufe aus B7 hängen vollständig hier dran — auf einer direkt geladenen Seite
+(gleich welcher Sprache) sind es **null**.
+
 ### B11 — Kleinkram
 
 * **Veraltetes JavaScript, 13 KiB** (beide Berichte). *Die Erstfassung dieses Punktes war
@@ -333,6 +361,11 @@ Kompression ist in Ordnung: `br` und `gzip` werden ausgeliefert, `zstd` nicht (u
   Einsparung auf 40 ms — gering, aber billig zu holen.
 * **Cache-Verweildauer, 37–46 KiB:** betrifft die Drittanbieterskripte (AdSense, Ahrefs). Nicht
   in eigener Hand.
+* **Router-Prefetch ist KEIN Posten** — nachgemessen, damit niemand die Fährte noch einmal
+  aufnimmt. Die 431–499 KB, die das Ressourcen-Timing einer Stadtseite unter `initiatorType:
+  "link"` führt, sind Preloads: das Hero-Foto (247 KB), das Stylesheet (175 KB) und zwei
+  Schriften (52 KB). RSC-Prefetches über `fetch` gab es im selben Lauf **null**, auch nach dem
+  Scrollen ans Seitenende.
 
 ---
 
@@ -662,14 +695,16 @@ clientseitig entsteht.
 Besonders lohnt `/weather/…/tomorrow`: dieselben 3.896 KB wie die volle Stadtseite für einen
 Bruchteil des Inhalts.
 
-### P1-3 — Die Nachlade-Runde nach der Hydration streichen
-**Befund:** B7 · **Wirkt auf:** TBT, Hauptthread · **Aufwand:** klein bis mittel ·
-**Risiko:** niedrig
+### P1-3 — ~~Die Nachlade-Runde nach der Hydration streichen~~ **(zurückgezogen 12.10.2026)**
+**Befund:** B7 · **Status: aufgegangen in B10.**
 
-Den Übersetzungssatz der **aktiven** Sprache und die bereits gerenderte Vorhersage als
-Startzustand aus dem Server-Render übernehmen, statt sie nach der Hydration erneut zu holen.
-Spart je Erstbesuch rund 112 KB und, wichtiger, die Verarbeitungszeit auf einem bereits
-blockierten Hauptthread.
+Der Schritt beruhte darauf, dass eine direkt geladene Seite ihre eigenen Daten noch einmal holt.
+Gegengemessen tut sie das **nicht** — null `fetch`-Aufrufe nach der Hydration, in beiden
+Sprachfassungen. Das Seeding in `lib/i18n.tsx` erledigt bereits genau das, was dieser Schritt
+vorschlug.
+
+Die beobachteten 112 KB entstehen erst auf dem Umleitungspfad aus B10 und verschwinden mit ihm.
+Sie hier ein zweites Mal zu bekämpfen, hieße dieselbe Ursache zweimal zu behandeln.
 
 ### P1-4a — `Vary: Accept-Language` **(umgesetzt 12.10.2026, noch nicht ausgerollt)**
 **Befund:** B10 · **Wirkt auf:** Richtigkeit, Voraussetzung für P1-4b · **Aufwand:** klein ·
@@ -745,7 +780,7 @@ sich erst, wenn P0 und P1 stehen — vorher ist es Rauschen.
 | **P0-3** Hero AVIF/WebP | ○ | ●● | ●●● | ○ | klein |
 | P1-1 Textkorpora | ○ | ● | ●● | ●● | mittel |
 | P1-2 Code-Splitting | ○ | ● | ●● | ●●● | mittel |
-| P1-3 Nachlade-Runde | ○ | ○ | ● | ●● | klein–mittel |
+| ~~P1-3 Nachlade-Runde~~ | ○ | ○ | ○ | ○ | **zurückgezogen (B10)** |
 | P1-4a `Vary` | ○ | ○ | ○ | ○ | **klein, erledigt** |
 | P1-4b CDN | ●●● | ●●● | ○ | ○ | mittel |
 | P2-1 RSC-Payload | ○ | ● | ● | ●● | mittel |
