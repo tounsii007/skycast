@@ -77,6 +77,8 @@ import { ptCidadeFactos } from "./pt-city-facts";
 import { svCityFacts } from "./sv-city-facts";
 import { brCidadeFatos } from "./br-city-facts";
 import { trSehirBilgi } from "./tr-city-facts";
+import { maghrebVilleFaits } from "./maghreb-city-facts";
+import { plMiastoFakty } from "./pl-city-facts";
 
 export interface EnAdminPlace {
   countryCode?: string;
@@ -141,6 +143,64 @@ const THE_CCAA: ReadonlySet<string> = new Set([
 ]);
 
 const artikel = (ccaa: string) => (THE_CCAA.has(ccaa) ? "the " : "");
+
+/**
+ * Die DREI Maghreb-Werte, deren franzoesische Form im Englischen anders heisst.
+ *
+ * Alle 78 Werte einzeln durchgelesen — 75 sind im Englischen dieselben (Annaba, Batna, Béjaïa,
+ * Sétif, Tizi Ouzou, Ariana, Sfax, Casablanca-Settat, Fès-Meknès …), und `localizedRegion`
+ * wuerde bei zwoelf davon nur die Diakritika entfernen, was keine Verbesserung ist. Drei sind es
+ * nicht, und zwei davon tragen den franzoesischen ARTIKEL, der im Satz zu „the the" fuehren
+ * wuerde:
+ *
+ *     Alger       → Algiers     die englische Form der Provinz
+ *     l'Oriental  → Oriental    sonst „the l'Oriental region"
+ *     Le Kef      → Kef         sonst „Le Kef Governorate"
+ *
+ * Gefunden durch das LESEN der Liste, nicht von einer Regel. Die Menge ist geschlossen (49
+ * algerische Provinzen, 10 marokkanische Regionen, 19 tunesische Gouvernorate), und der Waechter
+ * zaehlt alle 78 durch — ein nachgetragener Wert mit Artikel wird damit rot.
+ */
+const MAGHREB_ADM_EN: Readonly<Record<string, string>> = {
+  Alger: "Algiers",
+  "l'Oriental": "Oriental",
+  "Le Kef": "Kef",
+};
+
+/**
+ * Die sechzehn polnischen Woiwodschaften auf Englisch — die etablierten Namen.
+ *
+ * Der Korpus fuehrt die polnische ADJEKTIVFORM („mazowieckie"), und `localizedRegion` loest nur
+ * sechs der sechzehn auf, diese sechs ausserdem uneinheitlich: „Warmia-Masuria" (ohne
+ * Ebenenwort), „Kujawsko-Pomorskie" (polnisch gelassen), „Opole Voivodeship" (mit Ebenenwort),
+ * „Lubusz", „Podlasie", „Świętokrzyskie". Zehn bleiben polnisch. Deshalb hier eine kuratierte
+ * Zeile je Woiwodschaft, in der Form, die englische Nachschlagewerke benutzen, und das
+ * Ebenenwort einheitlich am Satz („… Voivodeship").
+ *
+ * Polen hat sechzehn, die Menge ist also geschlossen — der Waechter zaehlt sie durch und wird
+ * rot, wenn der Korpus je einen Wert fuehrt, der hier keine Zeile hat.
+ */
+const PL_WOJ_EN: Readonly<Record<string, string>> = {
+  dolnośląskie: "Lower Silesian",
+  "kujawsko-pomorskie": "Kuyavian-Pomeranian",
+  lubelskie: "Lublin",
+  lubuskie: "Lubusz",
+  łódzkie: "Łódź",
+  małopolskie: "Lesser Poland",
+  mazowieckie: "Masovian",
+  opolskie: "Opole",
+  podkarpackie: "Subcarpathian",
+  podlaskie: "Podlaskie",
+  pomorskie: "Pomeranian",
+  śląskie: "Silesian",
+  świętokrzyskie: "Holy Cross",
+  "warmińsko-mazurskie": "Warmian-Masurian",
+  wielkopolskie: "Greater Poland",
+  zachodniopomorskie: "West Pomeranian",
+};
+
+/** Wie viele Woiwodschaften die Tabelle fuehrt — fuer den Waechter. */
+export const PL_WOJ_EN_COUNT = Object.keys(PL_WOJ_EN).length;
 
 /**
  * Die fuenf brasilianischen Grossregionen auf Englisch — amtliche Namen, geschlossene Menge.
@@ -389,6 +449,47 @@ function admin(place: EnAdminPlace): Admin | undefined {
     // genau das, was der Auftrag „minderwertig" nennt.
     if (gleich(place.name, il)) return undefined;
     return { where: `${il === "İstanbul" ? "Istanbul" : il} Province` };
+  }
+
+  // ── ITERATION 4 (12.10.2026): der Maghreb und Polen ─────────────────────────────────────
+  //
+  // Die vier verbleibenden Korpora einzeln geprueft, und das Ergebnis entscheidet, welche zwei
+  // hier stehen und welche zwei eine eigene Iteration brauchen:
+  //
+  //   MAGHREB  78 Werte, FRANZOESISCH — und das IST die englische Schreibung marokkanischer,
+  //            algerischer und tunesischer Regionen. `localizedRegion` entfernt bei 12 von 78
+  //            nur die Diakritika („Fès-Meknès" → „Fes-Meknes"), also woertlich. ← hier
+  //   PL       16 Werte, polnische ADJEKTIVFORM („mazowieckie"). Sechs uebersetzt die Tabelle,
+  //            und zwar inkonsistent („Warmia-Masuria" gegen „Kujawsko-Pomorskie" gegen „Opole
+  //            Voivodeship"), zehn bleiben polnisch. Also eine kuratierte 16er-Tabelle. ← hier
+  //   RU       82 Werte, und **50 bleiben KYRILLISCH** („Новосибирская область"). Die 32
+  //            uebersetzten sind ausserdem uneinheitlich: „Krasnodar Krai" gegen „Stavropol
+  //            Kray", „Bashkortostan Republic" gegen „Dagestan", und „Амурская область" wird
+  //            „Amur" ohne Ebenenwort. Das braucht eine kuratierte 82er-Tabelle mit einer
+  //            Namenskonvention — eigene Iteration, und sie nuetzt JEDER russischen Seite.
+  //   JA       47 Werte, und **46 bleiben in japanischer Schrift** („宮城県"). Die Romanisierung
+  //            ist aus dem Kanji nicht ableitbar, also 47 Zeilen Tabelle — eigene Iteration.
+
+  if (cc === "MA" || cc === "DZ" || cc === "TN") {
+    const f = maghrebVilleFaits(place);
+    if (!f?.adm) return undefined;
+    const adm = MAGHREB_ADM_EN[f.adm] ?? f.adm;
+    if (gleich(place.name, adm) || gleich(place.name, f.adm)) return undefined;
+    // Das Ebenenwort je Land — die franzoesische Entsprechung steht im Korpus als
+    // `SUBDIVISION` (région / wilaya / gouvernorat), hier die englische Form, in der die
+    // Einheit im Englischen genannt wird.
+    if (cc === "MA") return { where: `the ${adm} region` };
+    return { where: `${adm} ${cc === "DZ" ? "Province" : "Governorate"}` };
+  }
+
+  if (cc === "PL") {
+    const woj = plMiastoFakty(place)?.woj;
+    if (!woj) return undefined;
+    const en2 = PL_WOJ_EN[woj];
+    // Kein Rueckfall auf die polnische Adjektivform: „Rybnik lies in the śląskie Voivodeship"
+    // waere halb englisch. Fehlt eine Zeile, schweigt die Schicht — und der Waechter zaehlt
+    // alle 16 durch, damit „fehlt" nicht unbemerkt bleibt.
+    return en2 ? { where: `${en2} Voivodeship` } : undefined;
   }
 
   if (cc === "NL") {

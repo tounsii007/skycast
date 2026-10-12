@@ -19,12 +19,14 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { EN_ADMIN_FORMS, enAdminPhrase, hasEnAdmin, lanEn } from "./en-admin-copy";
+import { EN_ADMIN_FORMS, PL_WOJ_EN_COUNT, enAdminPhrase, hasEnAdmin, lanEn } from "./en-admin-copy";
 import { DA_STEDER, DA_STEDER_KEYS } from "./da-city-facts";
 import { SV_CITY_SLUGS, svCityFacts } from "./sv-city-facts";
 import { ptCidadeFactos } from "./pt-city-facts";
 import { BR_CIDADES } from "./br-city-facts";
 import { TR_SEHIRLER } from "./tr-city-facts";
+import { MAGHREB_VILLES } from "./maghreb-city-facts";
+import { PL_MIASTA } from "./pl-city-facts";
 
 /** Die portugiesischen Sitemap-Slugs, die eine Fiche haben — Grundgesamtheit fuer den PT-Test. */
 const PT_PROBEN = [
@@ -405,6 +407,99 @@ describe("die englische Verwaltungszeile", () => {
     expect(bad.slice(0, 6)).toEqual([]);
   });
 
+  // ── Block 1d: Iteration 4 — Maghreb und Polen ───────────────────────────────────────────
+  it("druckt alle 78 Maghreb-Einheiten mit dem richtigen Ebenenwort", () => {
+    // Drei Ebenenwoerter, je Land eines: région → „region", wilaya → „Province",
+    // gouvernorat → „Governorate". Und KEIN franzoesischer Artikel im Satz: „the l'Oriental
+    // region" und „Le Kef Governorate" waren die zwei Faelle, die das Lesen der Liste zeigte.
+    const gesehen = new Map<string, Set<string>>();
+    const bad: string[] = [];
+    for (const [key, f] of Object.entries(MAGHREB_VILLES)) {
+      const cc = key.slice(0, 2).toUpperCase();
+      const slug = key.slice(3);
+      (gesehen.get(cc) ?? gesehen.set(cc, new Set()).get(cc)!).add(f.adm);
+      const s = enAdminPhrase("en", place(cc, slug));
+      if (!s) continue; // Tautologie (Ort = Einheit) — eigene Regel
+      const ebene = cc === "MA" ? "region" : cc === "DZ" ? "Province" : "Governorate";
+      if (!s.includes(ebene)) bad.push(`${key}: Ebenenwort „${ebene}" fehlt — „${s}"`);
+      // Der franzoesische Artikel darf NICHT im Satz stehen.
+      if (/\b(?:l'|Le |La |Les )/.test(s.replace(/^[^]*? (?:lies in|belongs to|is part of) /, ""))) {
+        bad.push(`${key}: franzoesischer Artikel — „${s}"`);
+      }
+      if (s.includes("the the")) bad.push(`${key}: doppelter Artikel — „${s}"`);
+      // Diakritika bleiben: „Fès-Meknès" wird nicht „Fes-Meknes".
+      if (f.adm.includes("è") && !s.includes("è")) bad.push(`${key}: Diakritikum verloren — „${s}"`);
+    }
+    const summe = [...gesehen.values()].reduce((a, b) => a + b.size, 0);
+    expect(summe, `${summe} Einheiten gesehen`).toBe(78);
+    expect(gesehen.get("DZ")?.size).toBe(49);
+    expect(gesehen.get("MA")?.size).toBe(10);
+    expect(gesehen.get("TN")?.size).toBe(19);
+    expect(bad.slice(0, 6)).toEqual([]);
+  });
+
+  it("nennt die drei Maghreb-Ausnahmen namentlich", () => {
+    // „Alger" ist die franzoesische Form; die Provinz heisst auf Englisch Algiers. Die anderen
+    // zwei tragen den Artikel und wuerden sonst „the the Oriental" bzw. „Le Kef Governorate".
+    // Gesucht ist ein Ort, der NICHT so heisst wie seine Einheit — und die Frage stellt man
+    // der FUNKTION, nicht einem nachgebauten Vergleich. Mein erster Finder verglich den Slug
+    // mit der FRANZOESISCHEN Form („algiers" gegen „Alger": ungleich) und griff damit Algier
+    // selbst, das zu Recht schweigt, weil es wie seine Provinz heisst (englisch „Algiers").
+    // „expected undefined to be truthy" war also ein Fehler in der Probe, nicht im Satz.
+    const mitAdm = (cc: string, adm: string) =>
+      Object.entries(MAGHREB_VILLES).find(
+        ([k, f]) =>
+          k.startsWith(`${cc.toLowerCase()}/`) &&
+          f.adm === adm &&
+          !!enAdminPhrase("en", place(cc, k.slice(3))),
+      )?.[0];
+    const faelle: [string, string, string, string][] = [
+      ["DZ", "Alger", "Algiers Province", "Alger"],
+      ["MA", "l'Oriental", "the Oriental region", "l'Oriental"],
+      ["TN", "Le Kef", "Kef Governorate", "Le Kef"],
+    ];
+    let geprueft = 0;
+    for (const [cc, adm, soll, nicht] of faelle) {
+      const key = mitAdm(cc, adm);
+      if (!key) continue;
+      geprueft++;
+      const s = enAdminPhrase("en", place(cc, key.slice(3)));
+      expect(s, `${cc}/${adm}`).toBeTruthy();
+      expect(s!, `${cc}/${adm}: „${s}"`).toContain(soll);
+      expect(s!, `${cc}/${adm}: franzoesische Form im Satz`).not.toContain(nicht);
+    }
+    expect(geprueft, "keine der drei Ausnahmen in der Tabelle gefunden").toBe(3);
+  });
+
+  it("druckt alle 16 polnischen Woiwodschaften auf Englisch", () => {
+    // Der Korpus fuehrt die polnische Adjektivform. Kein Rueckfall darauf: „Rybnik lies in the
+    // śląskie Voivodeship" waere halb englisch. Die Menge ist geschlossen (Polen hat 16), also
+    // wird sie durchgezaehlt — fuehrt der Korpus je einen Wert ohne Zeile, wird das hier rot.
+    const ERWARTET: Readonly<Record<string, string>> = {
+      dolnośląskie: "Lower Silesian", "kujawsko-pomorskie": "Kuyavian-Pomeranian",
+      lubelskie: "Lublin", lubuskie: "Lubusz", łódzkie: "Łódź", małopolskie: "Lesser Poland",
+      mazowieckie: "Masovian", opolskie: "Opole", podkarpackie: "Subcarpathian",
+      podlaskie: "Podlaskie", pomorskie: "Pomeranian", śląskie: "Silesian",
+      świętokrzyskie: "Holy Cross", "warmińsko-mazurskie": "Warmian-Masurian",
+      wielkopolskie: "Greater Poland", zachodniopomorskie: "West Pomeranian",
+    };
+    expect(PL_WOJ_EN_COUNT).toBe(16);
+    const gesehen = new Set<string>();
+    const bad: string[] = [];
+    for (const [key, f] of Object.entries(PL_MIASTA)) {
+      if (!f.woj) continue;
+      gesehen.add(f.woj);
+      const soll = ERWARTET[f.woj];
+      if (!soll) { bad.push(`${key}: unbekannte Woiwodschaft „${f.woj}"`); continue; }
+      const s = enAdminPhrase("en", place("PL", key.replace(/^[a-z]{2}\//, "")));
+      if (!s) { bad.push(`${key}: kein Satz, obwohl die Fiche „${f.woj}" fuehrt`); continue; }
+      if (!s.includes(`${soll} Voivodeship`)) bad.push(`${key}: erwartet „${soll} Voivodeship" — „${s}"`);
+      if (s.includes(f.woj)) bad.push(`${key}: polnische Adjektivform im englischen Satz — „${s}"`);
+    }
+    expect(gesehen.size, `${gesehen.size} Woiwodschaften gesehen`).toBe(16);
+    expect(bad.slice(0, 6)).toEqual([]);
+  });
+
   // ── Block 2: was der Satz nicht sagen darf ──────────────────────────────────────────────
   it("sagt kein Wort ueber das Wetter und keine Lage im Gelaende", () => {
     // Der ganze Wert dieser Schicht ist, dass sie nur eine QUELLENBASIERTE Zuordnung nennt.
@@ -441,7 +536,9 @@ describe("die englische Verwaltungszeile", () => {
 
   it("schweigt fuer einen geschatteten Zwilling, ein unbekanntes Land und einen unbekannten Ort", () => {
     expect(enAdminPhrase("en", { ...place("FR", "cannes"), shadowed: true })).toBeUndefined();
-    expect(enAdminPhrase("en", place("PL", "krakow"))).toBeUndefined();
+    // Hier stand bis Iteration 4 Polen — das ist seither gedeckt, der Test war also
+    // veraltet, nicht falsch. Indien hat kein Korpus mit Verwaltungsfeld.
+    expect(enAdminPhrase("en", place("IN", "pune"))).toBeUndefined();
     // Ein Land OHNE Zweig. Hier stand bis Iteration 2 Daenemark — das ist seither gedeckt,
     // und der Test war damit veraltet, nicht falsch. Norwegen hat kein Korpus mit
     // Verwaltungsfeld, siehe die Liste im Modulkopf.
