@@ -72,6 +72,9 @@ import { esMunicipioAdmin } from "./es-city-facts";
 import { frVilleFaits } from "./fr-city-facts";
 import { itCittaFatti } from "./it-city-facts";
 import { nlStadFeiten } from "./nl-city-facts";
+import { daStedFakta } from "./da-city-facts";
+import { ptCidadeFactos } from "./pt-city-facts";
+import { svCityFacts } from "./sv-city-facts";
 
 export interface EnAdminPlace {
   countryCode?: string;
@@ -119,6 +122,32 @@ const THE_CCAA: ReadonlySet<string> = new Set([
 ]);
 
 const artikel = (ccaa: string) => (THE_CCAA.has(ccaa) ? "the " : "");
+
+/**
+ * Das schwedische Laen auf Englisch — „Stockholms län" wird „Stockholm County".
+ *
+ * KEINE Exonymtabelle: `localizedRegion` laesst alle 21 Werte unveraendert stehen, also stuende
+ * „Västerås lies in Stockholms län" auf einer englischen Seite. Die Umformung ist dagegen
+ * mechanisch und an ALLEN 21 Werten nachgerechnet (der Waechter zaehlt sie durch):
+ *
+ *     „ län" weg, ein genitivisches „s" am Ende weg, „ County" dran
+ *
+ *     Stockholms län        → Stockholm County
+ *     Västra Götalands län  → Västra Götaland County
+ *     Dalarnas län          → Dalarna County
+ *     Skåne län             → Skåne County        (kein Genitiv-s, bleibt)
+ *     Kalmar län            → Kalmar County
+ *     Örebro län            → Örebro County
+ *
+ * Das abschliessende „s" abzuwerfen ist bei diesen 21 sicher, weil KEIN schwedischer
+ * Laen-Grundname auf „s" endet — die Menge ist geschlossen (Schweden hat 21), also ist das
+ * nachpruefbar und nicht geraten. Kommt je ein Name mit echtem Schluss-s hinzu, wird der
+ * Waechter rot, und das ist der Zweck seiner Vollzaehlung.
+ */
+export function lanEn(lan: string): string {
+  const basis = lan.replace(/\s*län$/i, "").trim();
+  return `${basis.replace(/s$/, "")} County`;
+}
 
 /**
  * Die AMTLICHE KURZFORM, unter der die Exonymtabelle nicht nachschlaegt.
@@ -208,6 +237,66 @@ function admin(place: EnAdminPlace): Admin | undefined {
         ? `the province of ${prov}`
         : `the province of ${prov}, in ${artikel(ccaa)}${ccaa}`,
     };
+  }
+
+  // ── ITERATION 2 (12.10.2026): DK, PT, SE ────────────────────────────────────────────────
+  //
+  // Dieselbe Methode, dieselbe Pruefung: jeder Wert jeder Tabelle einzeln durch die englische
+  // Abbildung geschickt und gelesen. Was dabei herauskam, steht je Zweig darunter.
+  //
+  // NICHT dabei, und begruendet:
+  //   FI  `maakunta` steht finnisch da, und `localizedRegion` verliert dabei die Diakritika
+  //       („Päijät-Häme" → „Paijat-Hame"). Viele finnische Landschaften haben eine etablierte
+  //       englische Form (Keski-Suomi = Central Finland, Pohjois-Savo = North Savo), die in
+  //       der Tabelle NICHT steht. Das braucht eine eigene 18er-Zuordnung — eigene Iteration.
+  //   GR  `nomos` steht in GRIECHISCHER SCHRIFT und im GENITIV („Αττικής" = „von Attika"),
+  //       36 Werte. Das Feld ist fuer griechische Prosa gebaut und auf Englisch unbrauchbar.
+  //   AT  traegt das Bundesland nur INNERHALB der deutschen Prosa (`regionIn: "im Bundesland
+  //       Wien"`), kein eigenes Feld. CH traegt ein Kanton-KUERZEL (`kt: "ZH"`), also braucht
+  //       es eine 26er-Zuordnung.
+
+  if (cc === "DK") {
+    const r = daStedFakta(place)?.region;
+    if (!r) return undefined;
+    // Alle FUENF danischen Werte bildet `localizedRegion` richtig ab (gemessen, es sind nur
+    // fuenf): Region Hovedstaden → Capital Region, Midtjylland → Central Jutland,
+    // Nordjylland → North Denmark, Sjælland → Zealand, Syddanmark → South Denmark.
+    //
+    // Kein Ebenenwort davor: „the Danish region of Capital Region" waere doppelt. Dafuer der
+    // Artikel, und NUR fuer den einen Wert, der ein Gattungswort traegt — dieselbe Regel wie
+    // bei den spanischen Gemeinschaften, aus demselben Grund.
+    const e = en(r, cc);
+    if (e === place.name) return undefined;
+    return { where: `${e === "Capital Region" ? "the " : ""}${e}` };
+  }
+
+  if (cc === "PT") {
+    // AUSDRUECKLICH NUR PORTUGAL. `ptCidadeFactos` prueft `PT_CC`, und das ist heute nur „PT" —
+    // aber die Tabelle warnt in ihrem eigenen Kopf vor genau dem Fall: „ein portugiesischer
+    // Distrikt, gesagt ueber eine brasilianische Stadt, waere eine falsche Behauptung". Lagoa,
+    // Santo António, Braga und Guarda gibt es auf beiden Seiten des Atlantiks. Also steht die
+    // Bedingung hier noch einmal, und nicht nur in der fremden Datei.
+    const d = ptCidadeFactos(place)?.distrito;
+    if (!d) return undefined;
+    // WOERTLICH, mit EINER Ausnahme. Gemessen: 17 der 18 Distrikte bleiben unveraendert und
+    // sind auch auf Englisch so — aber `localizedRegion` macht aus „Beja" „Béja", und das ist
+    // eine TUNESISCHE Stadt. Dieselbe Klasse wie „Vienne" → „Vienna". Nur „Lisboa" hat eine
+    // echte englische Form.
+    const e = d === "Lisboa" ? "Lisbon" : d;
+    return { where: `the ${e} district` };
+  }
+
+  if (cc === "SE") {
+    // `svCityFacts` nimmt NUR einen Slug — kein Land, keinen Schattencheck. Beides liegt
+    // dennoch vor, und zwar woanders: dieser Zweig greift ausschliesslich fuer `cc === "SE"`,
+    // und `admin()` lehnt einen geschatteten Zwilling in seiner ersten Zeile ab. Der Slug wird
+    // trotzdem ausdruecklich verlangt und faellt NICHT auf den Namen zurueck — sonst findet ein
+    // gleichnamiger Ort die fremde Zeile. (Die Mutationspruefung hat gezeigt, dass der
+    // Landes-Teil dieses Kommentars in seiner ersten Fassung ueberzeichnet war: das Tor ist der
+    // Zweig, nicht diese Zeile.)
+    const lan = place.slug ? svCityFacts(place.slug)?.lan : undefined;
+    if (!lan) return undefined;
+    return { where: lanEn(lan) };
   }
 
   if (cc === "NL") {

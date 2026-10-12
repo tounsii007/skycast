@@ -209,3 +209,118 @@ Volllauf ebenfalls. Lastflattern, keine Regression; nachgeprüft statt angenomme
 `Denmark > Central Jutland`, `Greece > Thessaly` — `regionName` **ist** für die Nordländer und
 Griechenland gefüllt. Es kommt aus der Ortsdatenbank, nicht aus einem Korpus, also wäre dort eine
 Variante dieses Satzes ohne neues Korpus möglich. Das ist die nächste Iteration.
+
+---
+
+# Iteration 2: Dänemark, Portugal, Schweden
+
+Stand: 12.10.2026, derselbe Tag · **nicht ausgeliefert**
+
+## 9. Die Methode ist dieselbe — und sie hat wieder etwas gefunden
+
+Für die acht offenen Länder habe ich zuerst gemessen, ob **admin1 überhaupt da ist**: über
+`/api/map/places` (das rohe Endpunkt, der `region` mitliefert), ein Fenster je Land.
+
+```
+DK 154 Zeilen  100,0 %      BE 127  100,0 %
+SE 147         100,0 %      PT 186   99,5 %
+NO 189         100,0 %      AT  67  100,0 %
+FI 198         100,0 %      CH 126   99,2 %
+GR 172         100,0 %      IE 168  100,0 %
+```
+
+Die Verwaltungsebene ist also **überall** vorhanden. Der Engpass war nie die Datenlage, sondern
+die **englische Schreibung**. Darum derselbe Schritt wie in Iteration 1: jeden Wert jeder Tabelle
+einzeln durch die Abbildung schicken und lesen.
+
+| Korpus | Feld | Werte | Befund |
+|---|---|--:|---|
+| `da-city-facts` | `region` | 5 | alle fünf richtig abgebildet ✓ |
+| `pt-city-facts` | `distrito` | 18 | 17 wörtlich richtig — aber **„Beja" → „Béja"**, eine **tunesische** Stadt |
+| `sv-city-facts` | `lan` | 21 | **alle 21 bleiben schwedisch** („Stockholms län") |
+| `fi-city-facts` | `maakunta` | 18 | bleiben finnisch, und **„Päijät-Häme" → „Paijat-Hame"** verliert die Diakritika |
+| `el-city-facts` | `nomos` | 36 | **griechische Schrift im Genitiv** („Αττικής" = „von Attika") |
+
+**„Beja" → „Béja" ist dieselbe Klasse wie „Vienne" → „Vienna" aus Iteration 1** — ein
+Verwaltungsname, den die Exonymtabelle auf einen fremden Ort abbildet. Portugal druckt deshalb
+wörtlich, mit genau einer Ausnahme (`Lisboa` → `Lisbon`).
+
+### Schweden braucht eine Umformung, keine Übersetzung
+
+`localizedRegion` lässt alle 21 Werte stehen, also stünde „Västerås lies in Stockholms län" auf
+einer englischen Seite. Die Regel ist mechanisch und **an allen 21 Werten nachgerechnet**:
+
+```
+„ län" weg, ein genitivisches „s" weg, „ County" dran
+
+Stockholms län        → Stockholm County        Skåne län     → Skåne County
+Västra Götalands län  → Västra Götaland County  Kalmar län    → Kalmar County
+Dalarnas län          → Dalarna County          Örebro län    → Örebro County
+```
+
+Das Schluss-`s` abzuwerfen ist bei diesen 21 sicher, weil **kein** Län-Grundname auf `s` endet.
+Die Menge ist geschlossen, also ist das nachprüfbar und nicht geraten — und der Wächter zählt alle
+21 namentlich durch, damit ein neuer Wert mit echtem Schluss-s rot wird.
+
+## 10. Das Ergebnis nach beiden Iterationen
+
+| Land | Sitemap | Iter. 0 | **Iter. 1 + 2** | gewonnen |
+|---|--:|--:|--:|--:|
+| FR | 448 | 67,2 % | **100,0 %** | +147 |
+| **DK** | 50 | **8,0 %** | **100,0 %** | **+46** |
+| **SE** | 76 | **15,8 %** | **100,0 %** | **+64** |
+| NL | 229 | 67,2 % | **99,1 %** | +73 |
+| DE | 761 | 64,5 % | **98,3 %** | +257 |
+| **PT** | 113 | 77,9 % | **98,2 %** | **+23** |
+| ES | 516 | 71,1 % | **97,9 %** | +138 |
+| IT | 445 | 56,4 % | **97,8 %** | +184 |
+| GB | 586 | 98,3 % | 98,3 % | – |
+| AT · CH · BE · IE · LU | 245 | 41–77 % | unverändert | – |
+| FI · GR · NO · IS · MT | 194 | 14–33 % | unverändert | – |
+| **GESAMT** | **3.664** | **66,5 %** | **91,9 %** | **+932** |
+
+Beispielsätze:
+
+```
+Randers lies in Central Jutland.
+Helsingor lies in the Capital Region.
+Lund lies in Skåne County.
+Administratively, Boras belongs to Västra Götaland County.
+Beja lies in the Beja district.
+Sesimbra is part of the Setúbal district.
+```
+
+## 11. Der Wächter, und was die Mutationsprüfung diesmal fand
+
+Von 14 auf **18** Zusicherungen, jede mit Vollzählung: alle 21 Län, alle fünf dänischen Regionen,
+die portugiesischen Distrikte, und ein Test, der für die **noch offenen** Länder ausdrücklich
+Schweigen verlangt.
+
+Sechs Mutationen, **vier gefangen, zwei nicht** — und beide Nicht-Treffer waren lehrreich:
+
+* **„Artikel immer setzen" blieb grün.** Mein dänischer Test prüfte `includes(soll)`, und
+  „the Central Jutland" *enthält* „Central Jutland". Ein Maß, das eine Obermenge akzeptiert,
+  fängt genau die Fehler nicht, die etwas **hinzufügen**. Jetzt wird der exakte Schwanz
+  verglichen, und die Mutation fällt.
+* **„Schweden ohne Länderprüfung" blieb grün — und das ist richtig.** Das Länder-Tor *ist* der
+  Zweig (`cc === "SE"`), nicht die Zeile. Mein Kommentar behauptete etwas anderes; er ist
+  korrigiert. Eine nicht gefangene Mutation ist nicht immer eine Lücke im Wächter, manchmal ist
+  sie eine falsche Behauptung im Kommentar.
+
+## 12. Offen, und warum
+
+| Land | Seiten | Grund |
+|---|--:|---|
+| **GR** | 95 | `nomos` ist **griechische Schrift im Genitiv**, 36 Werte. Braucht eine eigene Tabelle. |
+| **FI** | 60 | Viele Landschaften haben eine etablierte englische Form (Keski-Suomi = Central Finland), die in der Fiche **nicht** steht; `localizedRegion` verliert zudem die Diakritika. Braucht eine 18er-Zuordnung. |
+| **BE** | 131 | kein Korpus mit Verwaltungsfeld; Belgien ist zweisprachig (Provinz **und** Region). |
+| **CH** | 44 | `kt` ist ein **Kürzel** („ZH"). Braucht eine 26er-Zuordnung. |
+| **AT** | 44 | das Bundesland steht nur **innerhalb** der deutschen Prosa (`regionIn: "im Bundesland Wien"`). |
+| **NO · IE · IS · MT · LU** | 63 | kein Korpus. |
+
+Für GR, FI und CH ist die Arbeit jeweils eine **geschlossene, aufzählbare Tabelle** — dieselbe
+Methode, nur eine eigene Iteration. Für BE, AT und die kleinen Länder ist es der Weg über
+`city.regionName` aus der Ortsdatenbank, und der ist **offline nicht prüfbar**: `regionName`
+steht in keiner lokalen Tabelle, also lässt sich der gezeichnete Satz erst nach einem Deployment
+lesen. Nach zwei Iterationen, in denen das Lesen des gezeichneten Ergebnisses **sieben**
+Fehlabbildungen gefunden hat, baue ich das nicht blind.

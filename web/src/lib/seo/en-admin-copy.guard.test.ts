@@ -19,7 +19,19 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { EN_ADMIN_FORMS, enAdminPhrase, hasEnAdmin } from "./en-admin-copy";
+import { EN_ADMIN_FORMS, enAdminPhrase, hasEnAdmin, lanEn } from "./en-admin-copy";
+import { DA_STEDER, DA_STEDER_KEYS } from "./da-city-facts";
+import { SV_CITY_SLUGS, svCityFacts } from "./sv-city-facts";
+import { ptCidadeFactos } from "./pt-city-facts";
+
+/** Die portugiesischen Sitemap-Slugs, die eine Fiche haben — Grundgesamtheit fuer den PT-Test. */
+const PT_PROBEN = [
+  "aveiro", "beja", "braga", "braganca", "castelo-branco", "coimbra", "evora", "faro", "guarda",
+  "leiria", "lisbon", "portalegre", "porto", "santarem", "setubal", "viana-do-castelo", "viseu",
+  "sesimbra", "portimao", "olhao", "quarteira", "figueira-da-foz", "felgueiras", "esposende",
+  "vila-do-conde", "caldas-da-rainha", "torres-vedras", "povoa-de-varzim", "arcos-de-valdevez",
+  "sao-joao-da-madeira", "ponte-de-lima", "porto-de-mos",
+];
 import { FR_VILLES } from "./fr-city-facts";
 import { IT_CITTA } from "./it-city-facts";
 import { NL_STEDEN } from "./nl-city-facts";
@@ -191,6 +203,127 @@ describe("die englische Verwaltungszeile", () => {
     expect(bad.slice(0, 5)).toEqual([]);
   });
 
+  // ── Block 1b: Iteration 2 — DK, PT, SE ──────────────────────────────────────────────────
+  it("formt JEDES der 21 schwedischen Laen richtig nach Englisch", () => {
+    // Die Menge ist geschlossen (Schweden hat 21 Laen), also wird sie durchgezaehlt. Die Regel
+    // — „ län" weg, genitivisches „s" weg, „ County" dran — ist nur deshalb zulaessig: kein
+    // Laen-Grundname endet auf „s". Kommt je einer hinzu, wird dieser Test rot, und genau das
+    // ist der Zweck der Vollzaehlung.
+    const ERWARTET: Readonly<Record<string, string>> = {
+      "Blekinge län": "Blekinge County",
+      "Dalarnas län": "Dalarna County",
+      "Gotlands län": "Gotland County",
+      "Gävleborgs län": "Gävleborg County",
+      "Hallands län": "Halland County",
+      "Jämtlands län": "Jämtland County",
+      "Jönköpings län": "Jönköping County",
+      "Kalmar län": "Kalmar County",
+      "Kronobergs län": "Kronoberg County",
+      "Norrbottens län": "Norrbotten County",
+      "Skåne län": "Skåne County",
+      "Stockholms län": "Stockholm County",
+      "Södermanlands län": "Södermanland County",
+      "Uppsala län": "Uppsala County",
+      "Värmlands län": "Värmland County",
+      "Västerbottens län": "Västerbotten County",
+      "Västernorrlands län": "Västernorrland County",
+      "Västmanlands län": "Västmanland County",
+      "Västra Götalands län": "Västra Götaland County",
+      "Örebro län": "Örebro County",
+      "Östergötlands län": "Östergötland County",
+    };
+    const gesehen = new Set<string>();
+    const bad: string[] = [];
+    for (const slug of SV_CITY_SLUGS) {
+      const lan = svCityFacts(slug)?.lan;
+      if (!lan) continue;
+      gesehen.add(lan);
+      const soll = ERWARTET[lan];
+      if (!soll) {
+        bad.push(`${slug}: unbekanntes Laen „${lan}" — die Liste ist nicht mehr vollstaendig`);
+        continue;
+      }
+      if (lanEn(lan) !== soll) bad.push(`${lan}: „${lanEn(lan)}" statt „${soll}"`);
+      const s = enAdminPhrase("en", place("SE", slug));
+      if (s && !s.includes(soll)) bad.push(`${slug}: „${soll}" steht nicht im Satz — „${s}"`);
+    }
+    expect(gesehen.size, "kein Laen gesehen — dieser Test prueft nichts").toBeGreaterThan(15);
+    expect(bad.slice(0, 6)).toEqual([]);
+    // Und kein Satz traegt das schwedische Wort.
+    for (const slug of SV_CITY_SLUGS.slice(0, 60)) {
+      const s = enAdminPhrase("en", place("SE", slug));
+      if (s) expect(s, `${slug}: schwedisches „län" im englischen Satz`).not.toMatch(/län/i);
+    }
+  });
+
+  it("bildet alle FUENF danischen Regionen ab und setzt „the“ nur bei der einen", () => {
+    const ERWARTET: Readonly<Record<string, string>> = {
+      "Region Hovedstaden": "the Capital Region",
+      "Region Midtjylland": "Central Jutland",
+      "Region Nordjylland": "North Denmark",
+      "Region Sjælland": "Zealand",
+      "Region Syddanmark": "South Denmark",
+    };
+    const gesehen = new Set<string>();
+    const bad: string[] = [];
+    for (const key of DA_STEDER_KEYS) {
+      const slug = key.replace(/^[a-z]{2}\//, "");
+      const f = DA_STEDER[key];
+      if (!f) continue;
+      gesehen.add(f.region);
+      const soll = ERWARTET[f.region];
+      if (!soll) {
+        bad.push(`${slug}: unbekannte Region „${f.region}"`);
+        continue;
+      }
+      const s = enAdminPhrase("en", place("DK", slug));
+      if (!s) continue;
+      // Der EXAKTE Schwanz, nicht „enthaelt". Die Mutationspruefung hat gezeigt, warum: mit
+      // „enthaelt" blieb der Test gruen, als der Artikel IMMER gesetzt wurde — „the Central
+      // Jutland" enthaelt „Central Jutland". Ein Mass, das eine Obermenge akzeptiert, faengt
+      // genau die Fehler nicht, die etwas HINZUFUEGEN.
+      const schwanz = s.replace(/^.*?(?:lies in|belongs to|is part of) /, "").replace(/\.$/, "");
+      if (schwanz !== soll) bad.push(`${slug}: erwartet genau „${soll}" — „${s}"`);
+      // Kein daenisches „Region …" davor, und keine daenische Schreibung im Satz.
+      if (/\bRegion (?:Hovedstaden|Midtjylland|Nordjylland|Sjælland|Syddanmark)\b/.test(s)) {
+        bad.push(`${slug}: daenische Form im Satz — „${s}"`);
+      }
+    }
+    expect(gesehen.size, "keine daenische Region gesehen").toBe(5);
+    expect(bad.slice(0, 6)).toEqual([]);
+  });
+
+  it("druckt den portugiesischen Distrikt woertlich — ausser Lisboa", () => {
+    // Gemessen: 17 der 18 Distrikte bleiben unveraendert und sind auch auf Englisch so. Nur
+    // „Lisboa" hat eine echte englische Form. Und „Beja" DARF NICHT „Béja" werden — das ist
+    // eine tunesische Stadt, und es ist genau die Klasse von „Vienne" → „Vienna".
+    expect(enAdminPhrase("en", place("PT", "beja"))).toContain("the Beja district");
+    expect(enAdminPhrase("en", place("PT", "beja"))).not.toContain("Béja");
+    const bad: string[] = [];
+    let geprueft = 0;
+    for (const slug of PT_PROBEN) {
+      const d = ptCidadeFactos({ countryCode: "PT", slug, name: slug })?.distrito;
+      if (!d) continue;
+      geprueft++;
+      const soll = d === "Lisboa" ? "Lisbon" : d;
+      const s = enAdminPhrase("en", place("PT", slug));
+      if (s && !s.includes(`the ${soll} district`)) bad.push(`${slug}: erwartet „the ${soll} district" — „${s}"`);
+      if (s && s.includes("Lisboa")) bad.push(`${slug}: portugiesische Form „Lisboa" im englischen Satz`);
+    }
+    expect(geprueft, "kein portugiesischer Ort geprueft").toBeGreaterThan(10);
+    expect(bad.slice(0, 6)).toEqual([]);
+  });
+
+  it("sagt fuer die noch offenen Laender NICHTS", () => {
+    // FI (finnische Form plus verlorene Diakritika), GR (griechische Schrift im Genitiv), AT
+    // (Bundesland nur in der Prosa), CH (Kanton-Kuerzel), BE, IE, NO, IS, MT. Begruendet im
+    // Modulkopf. Ein Satz, der hier etwas erfindet, waere schlimmer als keiner.
+    for (const [cc, slug] of [["FI", "oulu"], ["GR", "larissa"], ["AT", "graz"], ["CH", "lucerne"],
+      ["BE", "antwerp"], ["IE", "cork"], ["NO", "bergen"], ["IS", "reykjavik"], ["MT", "valletta"]] as const) {
+      expect(enAdminPhrase("en", place(cc, slug)), `${cc}/${slug}`).toBeUndefined();
+    }
+  });
+
   // ── Block 2: was der Satz nicht sagen darf ──────────────────────────────────────────────
   it("sagt kein Wort ueber das Wetter und keine Lage im Gelaende", () => {
     // Der ganze Wert dieser Schicht ist, dass sie nur eine QUELLENBASIERTE Zuordnung nennt.
@@ -228,7 +361,10 @@ describe("die englische Verwaltungszeile", () => {
   it("schweigt fuer einen geschatteten Zwilling, ein unbekanntes Land und einen unbekannten Ort", () => {
     expect(enAdminPhrase("en", { ...place("FR", "cannes"), shadowed: true })).toBeUndefined();
     expect(enAdminPhrase("en", place("PL", "krakow"))).toBeUndefined();
-    expect(enAdminPhrase("en", place("DK", "randers"))).toBeUndefined();
+    // Ein Land OHNE Zweig. Hier stand bis Iteration 2 Daenemark — das ist seither gedeckt,
+    // und der Test war damit veraltet, nicht falsch. Norwegen hat kein Korpus mit
+    // Verwaltungsfeld, siehe die Liste im Modulkopf.
+    expect(enAdminPhrase("en", place("NO", "bergen"))).toBeUndefined();
     expect(enAdminPhrase("en", place("FR", "gibtesnicht"))).toBeUndefined();
     expect(enAdminPhrase("en", { name: "X" })).toBeUndefined();
     expect(hasEnAdmin(place("FR", "gibtesnicht"))).toBe(false);
