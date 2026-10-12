@@ -47,6 +47,7 @@ import { cityDescOverride, cityProfileHeading } from "@/lib/seo/city-desc-overri
 import { usCityFaq, usCityCopy } from "@/lib/seo/us-city-copy";
 import { gbCityFaq, gbCityCopy } from "@/lib/seo/gb-city-copy";
 import { enSituationPhrase } from "@/lib/seo/en-city-districts";
+import { enAdminPhrase } from "@/lib/seo/en-admin-copy";
 import { svCityCopy, svCityFaq } from "@/lib/seo/sv-city-copy";
 import { capitalCityCopy, capitalCityFaq } from "@/lib/seo/capital-city-copy";
 import { naCityCopy, naCityFaq } from "@/lib/seo/nafrica-en-city-copy";
@@ -1085,7 +1086,13 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
    * heisst „monetize only what says something of its own", nicht „was eine Zeile hat".
    * Eine Entfernungsangabe ist wahr und nuetzlich, aber sie ist nichts Eigenes.
    */
-  const ownProfile = writtenProfile ?? enSituationPhrase(lang, city, cityLoc);
+  // Und als LETZTE englische Tuer die Verwaltungszuordnung aus den Marktkorpora. Sie steht
+  // hinter dem Lagesatz, weil der spezifischer ist: wer einen dominanten Nachbarn in 20 km hat,
+  // ist ein Bezirk, und „liegt 6 km suedoestlich von Berlin" sagt mehr als „liegt im Land
+  // Brandenburg". Gemessen am 12.10.2026: 1.228 der 3.664 westeuropaeischen Sitemap-Seiten
+  // hatten auf Englisch GAR KEINEN eigenen Absatz, und 799 davon tragen ein faktengeprueftes
+  // Verwaltungsfeld. Begruendung und die verworfenen Alternativen: lib/seo/en-admin-copy.
+  const ownProfile = writtenProfile ?? enSituationPhrase(lang, city, cityLoc) ?? enAdminPhrase(lang, city, cityLoc);
 
   /** Wie bisher: auf einer Variantenseite steht das Portraet NICHT — fuenf Kopien eines
    *  Absatzes waeren es sonst. `ownProfile` darueber sagt dagegen, OB der Ort ueberhaupt

@@ -354,7 +354,7 @@ const SICHTBARSTE: Array<[string, string, number]> = [
   ["CZ", "Ústí nad Labem Region", 96],
   ["DK", "Central Jutland", 95],
   ["HU", "Borsod-Abaúj-Zemplén", 95],
-  ["IT", "Basilicate", 95],
+  ["IT", "Basilicata", 95],
   ["PH", "Caraga", 95],
   ["RU", "Bashkortostan Republic", 95],
   ["RU", "Moscow", 95],

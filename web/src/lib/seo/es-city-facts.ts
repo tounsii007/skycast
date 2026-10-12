@@ -3863,3 +3863,36 @@ export function esMunicipioFichas(place: EsMunicipioRef, lang: string): EsMunici
   const slug = place.slug?.trim() || slugify(place.name);
   return FICHAS[`es/${slug}`];
 }
+
+/**
+ * Los DOS campos administrativos, SIN la puerta del idioma — provincia y comunidad autónoma.
+ *
+ * Existe para el árbol INGLÉS, que es el que lee el revisor y el que no tiene corpus propio:
+ * `esMunicipioFichas` se cierra en `esPaginaEsEs`, y con razón, porque la prosa de la ficha
+ * (`entorno`, el rasgo del tiempo) está escrita en español y no debe salir en otra lengua. Los
+ * nombres de la provincia y de la comunidad, en cambio, son NOMBRES PROPIOS: ya están
+ * verificados, no se traducen palabra por palabra, y `localizedRegion` conoce su forma inglesa.
+ *
+ * Medido el 12.10.2026: de los 149 municipios españoles del sitemap que en inglés no tenían
+ * ningún párrafo propio, 138 (92,6 %) llevan estos dos campos, con 44 pares distintos. Los 11
+ * que no son distritos — eixample, delicias, casco-antiguo — y es correcto que no lleven nada.
+ *
+ * El gemelo en sombra sigue fuera: su página no es la canónica de ese nombre.
+ */
+export function esMunicipioAdmin(place: EsMunicipioRef): { prov: string; ccaa: string } | undefined {
+  if (place.shadowed) return undefined;
+  const cc = place.countryCode;
+  if (!cc || !ES_CC.has(cc.toUpperCase())) return undefined;
+  const slug = place.slug?.trim() || slugify(place.name);
+  const f = FICHAS[`es/${slug}`];
+  return f ? { prov: f.prov, ccaa: f.ccaa } : undefined;
+}
+
+/**
+ * Los slugs de la tabla, SIN el prefijo «es/» — para los guardianes.
+ *
+ * Existe porque un guardián que lee su población de un archivo externo no comprueba la tabla,
+ * sino ese archivo: si el archivo se queda corto, el guardián sigue verde. La lección está
+ * escrita en [[waechter-prueft-die-falsche-grundgesamtheit]].
+ */
+export const ES_FICHA_SLUGS: readonly string[] = Object.keys(FICHAS).map((k) => k.replace(/^es\//, ""));

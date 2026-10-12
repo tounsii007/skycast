@@ -1,0 +1,259 @@
+// DIE VERWALTUNGSZUORDNUNG AUF DEM ENGLISCHEN BAUM — aus den bereits faktengeprueften Feldern
+// der Marktkorpora, nicht aus einer Feder und nicht aus einer Rechnung.
+//
+// ── WARUM ES DIESE DATEI GIBT, GEMESSEN AM 12.10.2026 ─────────────────────────────────────
+//
+// Der englische Baum ist der, den der AdSense-Pruefer liest (ohne `Accept-Language` liefert `/`
+// `<html lang="en">`, nachgemessen). Und er ist der duenne: jedes Marktkorpus hat ein SPRACHTOR
+// (`lang === "de"` / `"fr"` / `"it"` …), also schweigen sie auf Englisch alle.
+//
+// Gemessen ueber die 3.664 westeuropaeischen Sitemap-Adressen, was auf Englisch einen eigenen
+// Absatz hat (Handportraet, Hauptstadtzeile, gb-Fiche, Lagesatz):
+//
+//     GB     586 Seiten   98,3 %   ← die britische Fiche traegt sie
+//     ES     516          71,1 %
+//     FR     448          67,2 %
+//     NL     229          67,2 %
+//     DE     761          64,5 %
+//     IT     445          56,4 %
+//     DK/SE/NO/FI/GR       8-25 %  ← NULL Lagesaetze: keine dominante Nachbarstadt in 20 km
+//     ─────────────────────────────
+//     GESAMT 3.664        66,5 %   →  1.228 Seiten OHNE eigenen Absatz
+//
+// ── WAS ICH VERWORFEN HABE, UND WARUM ────────────────────────────────────────────────────
+//
+// ERSTER VERSUCH: die Lage im Land aus den Koordinaten RECHNEN („im Suedosten Frankreichs"),
+// so wie `en-city-districts` Entfernung und Himmelsrichtung rechnet. Gebaut, an 39 Orten
+// geprueft, deren Lage unabhaengig bekannt ist — **24 Treffer von 39**. Und die Fehlschlaege
+// sind keine Rechenfehler, sondern Ermessensfragen: ist Brest „west" oder „north-west"? Ist
+// Malmoe „south" oder „south-west"? Eine Richtungsangabe, die ein Einheimischer bestreiten
+// wuerde, ist genau die erfundene Geografie, die der Auftrag verbietet. Der Zweig ist
+// geschlossen. (Nebenbei entlarvte dieselbe Pruefung meine eigene Liste: mein „Salamanca"
+// traf den Madrider ZWILLING statt der Stadt.)
+//
+// ZWEITER VERSUCH, verworfen: die Prosa der Marktkorpora uebersetzen. `entorno` (ES), `lage`
+// (DE), die italienischen Klauseln — alles faktengeprueft, aber Prosa in ihrer Sprache.
+// [[translation-second-pass-pays]] misst, was Maschinenuebersetzung kostet: 40 % Lehnuebersetzungen.
+// 799 Absaetze so zu uebertragen ist eine eigene Kampagne, keine Zeile hier.
+//
+// ── WAS STATTDESSEN IN DEN TABELLEN LAG ──────────────────────────────────────────────────
+//
+// Die fuenf Marktkorpora fuehren EIGENNAMEN der Verwaltungsebene, und Eigennamen brauchen keine
+// Uebersetzung, nur ihre englische Schreibung — die `localizedRegion` schon kennt:
+//
+//     DE   `land`             13 Werte unter den Luecken (Nordrhein-Westfalen 64, Niedersachsen 45)
+//     FR   `dep` + `num`      74 Departements
+//     IT   `regione`          20 Regionen
+//     ES   `prov` + `ccaa`    44 Paare
+//     NL   `prov`             11 Provinzen
+//
+// Deckung dieser Felder ueber die 835 Luecken in diesen fuenf Laendern: **799, also 95,7 %.**
+// Die 36 ohne Feld sind fast alle BEZIRKE — spandau, kalk, mitte, eixample, oost, noord,
+// mestre — und es ist richtig, dass die nichts bekommen.
+//
+// Und der Auftrag verlangt genau das: Abschnitt 3.1 will die Verwaltungszuordnung sichtbar
+// haben, und sie stand bisher in der H1 NICHT.
+//
+// ── DIE GRENZEN, UND SIE SIND ABSICHT ────────────────────────────────────────────────────
+//
+// * KEIN Wort ueber das Wetter. Diese Schicht sagt, WO ein Ort verwaltungsmaessig liegt, und
+//   sonst nichts. Das ist die Bedingung, unter der sie ohne Faktenpruefung ausgeliefert werden
+//   darf — dieselbe Enthaltsamkeit wie in `en-city-districts`.
+// * KEINE gerechnete Himmelsrichtung (siehe oben).
+// * NUR auf dem englischen Baum. Auf Deutsch, Franzoesisch, Italienisch, Spanisch und
+//   Niederlaendisch gibt es das jeweilige Marktkorpus, und das ist besser.
+// * NUR fuenf Laender. DK/SE/NO/FI/GR haben kein Korpus mit Verwaltungsfeld; fuer sie ist die
+//   Luecke gemessen und bleibt offen.
+// * Ein geschatteter Zwilling bekommt nichts — seine Seite ist nicht die kanonische des Namens.
+import { localizedRegion } from "@/lib/place-i18n";
+import { stableHash } from "./stable-hash";
+import { deStadtFakten } from "./de-city-facts";
+import { esMunicipioAdmin } from "./es-city-facts";
+import { frVilleFaits } from "./fr-city-facts";
+import { itCittaFatti } from "./it-city-facts";
+import { nlStadFeiten } from "./nl-city-facts";
+
+export interface EnAdminPlace {
+  countryCode?: string;
+  slug?: string;
+  name: string;
+  shadowed?: boolean;
+}
+
+/** Was eine Zeile hergibt: die Ebene in ENGLISCHER Schreibung, und was davor gehoert. */
+interface Admin {
+  /** Der fertige Satzteil hinter „lies in" — schon mit Artikel und Ebenenwort. */
+  where: string;
+}
+
+/**
+ * Die englische Schreibung einer Region. `localizedRegion` haelt die Exonyme
+ * (Nordrhein-Westfalen → North Rhine-Westphalia, Toscana → Tuscany, Noord-Holland → North
+ * Holland) und faellt auf den Originalnamen zurueck, wenn es keines gibt — was fuer die
+ * franzoesischen Departements der richtige Fall ist: „Alpes-Maritimes" IST die englische Form.
+ */
+const en = (name: string, cc: string) => localizedRegion(name, "en", cc);
+
+/**
+ * „the" vor einer spanischen Gemeinschaft — oder nichts.
+ *
+ * DER ARTIKEL VOR EINEM PLATZHALTER STIMMT NIE FUER ALLE WERTE, und das ist in diesem Haus
+ * schon einmal teuer geworden: „a {state}" wurde „a Arizona" und lief seit der ersten
+ * US-Kampagne mit. „in Valencian Community" ist dieselbe Klasse — richtig ist „in THE Valencian
+ * Community", aber „in the Andalusia" waere falsch.
+ *
+ * Die Entscheidung haengt am englischen NAMEN, nicht am Platzhalter: sechs der siebzehn
+ * Gemeinschaften tragen auf Englisch ein Gattungswort (Community, Country, Islands, Region) und
+ * brauchen den Artikel, die uebrigen elf sind reine Eigennamen (Andalusia, Catalonia, Aragon,
+ * Galicia, Extremadura, Navarre, Cantabria, Asturias, La Rioja, Castile and León,
+ * Castilla-La Mancha). Die Liste ist GESCHLOSSEN — Spanien hat siebzehn —, also ist sie
+ * aufzaehlbar und nachpruefbar, und der Waechter zaehlt sie durch.
+ */
+const THE_CCAA: ReadonlySet<string> = new Set([
+  "Valencian Community",
+  "Community of Madrid",
+  "Basque Country",
+  "Balearic Islands",
+  "Canary Islands",
+  "Region of Murcia",
+]);
+
+const artikel = (ccaa: string) => (THE_CCAA.has(ccaa) ? "the " : "");
+
+/**
+ * Die AMTLICHE KURZFORM, unter der die Exonymtabelle nicht nachschlaegt.
+ *
+ * Alle 19 Gemeinschaftswerte der spanischen Fiche einzeln durchgezaehlt (12.10.2026): siebzehn
+ * loest `localizedRegion` richtig auf oder laesst sie zu Recht stehen (Asturias, Cantabria,
+ * Galicia, Extremadura, La Rioja, Castilla-La Mancha, Ceuta, Melilla sind auch auf Englisch so).
+ * ZWEI nicht:
+ *
+ *     „Canarias"          22 Orte   die Tabelle kennt nur „Islas Canarias" → „Canary Islands"
+ *     „Región de Murcia"  15 Orte   der Lookup lehnt praefixgewickelte Namen ab („Region of …"),
+ *                                   und in der Praxis klappt die Doppelungsregel sie ohnehin ein,
+ *                                   weil Murcia eine EINPROVINZ-Gemeinschaft ist
+ *
+ * Der Waechter zaehlt alle 19 durch, damit ein spaeter nachgetragener Wert nicht still auf
+ * Spanisch stehenbleibt.
+ */
+const ES_CCAA_ALIAS: Readonly<Record<string, string>> = {
+  Canarias: "Islas Canarias",
+  "Región de Murcia": "Region of Murcia",
+};
+
+function admin(place: EnAdminPlace): Admin | undefined {
+  const cc = place.countryCode?.toUpperCase();
+  if (!cc || place.shadowed) return undefined;
+
+  if (cc === "DE") {
+    const land = deStadtFakten(place.slug)?.land;
+    // Die drei Stadtstaaten sind kein „state of X" neben sich selbst: Hamburg liegt nicht im
+    // Bundesland Hamburg, es IST es. Dann sagt diese Schicht nichts.
+    if (!land) return undefined;
+    if (land === place.name || en(land, cc) === place.name) return undefined;
+    return { where: `the German state of ${en(land, cc)}` };
+  }
+
+  if (cc === "FR" || cc === "RE" || cc === "MQ" || cc === "GP" || cc === "GF" || cc === "YT") {
+    const f = frVilleFaits(place);
+    if (!f?.dep) return undefined;
+    // Die Nummer traegt die franzoesische SERP ohnehin („06", „2A", „974") und sie ist ein
+    // eigenes Suchzeichen — auf Englisch steht sie in Klammern, nicht als Wort.
+    // KEINE Uebersetzung. Die Departementsnamen sind im Englischen die franzoesischen —
+    // und `localizedRegion` bildet sie durch die Exonymtabelle ab, mit zwei grob falschen
+    // Ergebnissen von 103 (gemessen am 12.10.2026, jeder Wert einzeln geprueft):
+    //
+    //     Nord     → „Northern State"      falsch
+    //     Vienne   → „Vienna"              falsch, und zwar die oesterreichische Stadt
+    //
+    // 100 der 103 blieben unveraendert, der dritte („Province Sud" → „South Province", Neu-
+    // kaledonien) ist richtig, aber kein Grund fuer die anderen zwei. Darum woertlich.
+    return { where: `the ${f.dep} department${f.num ? ` (${f.num})` : ""}` };
+  }
+
+  if (cc === "IT") {
+    const r = itCittaFatti(place)?.regione;
+    if (!r) return undefined;
+    return { where: `the Italian region of ${en(r, cc)}` };
+  }
+
+  if (cc === "ES") {
+    const a = esMunicipioAdmin(place);
+    if (!a) return undefined;
+    // Die PROVINZ woertlich, die GEMEINSCHAFT uebersetzt. Der Grund ist dieselbe Messung:
+    // `localizedRegion` hebt zwei Provinznamen auf die falsche EBENE — „Madrid" wird
+    // „Community of Madrid" und „Valencia" wird „Valencian Community", also stuende da „the
+    // province of Valencian Community". Die zehn CCAA-Abbildungen dagegen sind alle richtig
+    // (Andalucía → Andalusia, Cataluña → Catalonia, País Vasco → Basque Country …).
+    const prov = a.prov;
+    const ccaa = ES_CCAA_ALIAS[a.ccaa] ? en(ES_CCAA_ALIAS[a.ccaa], cc) || ES_CCAA_ALIAS[a.ccaa] : en(a.ccaa, cc);
+    // Sieben spanische Gemeinschaften bestehen aus EINER Provinz gleichen Namens (Murcia,
+    // Madrid, Asturias, Cantabria, La Rioja, Navarra, Illes Balears). „die Provinz Murcia in
+    // der Region Murcia" ist dann keine zweite Auskunft, sondern eine Wiederholung — der
+    // Vergleich ist auf der ENGLISCHEN Form, weil nur die auf der Seite steht.
+    // Der Vergleich laeuft auf den SPANISCHEN Formen, nicht auf den englischen. Mein erster
+    // Entwurf verglich die englische Gemeinschaft mit der spanischen Provinz — und liess damit
+    // genau die Faelle durch, die er abfangen sollte:
+    //
+    //     „the province of Navarra, in Navarre."              (Navarra == Navarre)
+    //     „the province of Illes Balears, in the Balearic Islands."
+    //
+    // Gefunden hat das der eigene Waechter, nicht das Lesen. Die Doppelung ist eine Eigenschaft
+    // der DATEN — eine Gemeinschaft aus einer einzigen gleichnamigen Provinz —, und die steht in
+    // beiden Feldern in derselben Sprache. Dort gehoert sie gemessen.
+    const doppelt =
+      a.prov === a.ccaa || a.ccaa.includes(a.prov) || a.prov.includes(a.ccaa);
+    return {
+      where: doppelt
+        ? `the province of ${prov}`
+        : `the province of ${prov}, in ${artikel(ccaa)}${ccaa}`,
+    };
+  }
+
+  if (cc === "NL") {
+    const p = nlStadFeiten(place)?.prov;
+    if (!p) return undefined;
+    if (p === place.name || en(p, cc) === place.name) return undefined;
+    return { where: `the Dutch province of ${en(p, cc)}` };
+  }
+
+  return undefined;
+}
+
+/**
+ * Der Satz — EINER, und er sagt nur, wo der Ort verwaltungsmaessig liegt.
+ *
+ * Bewusst EINE Fassung und keine drei: die Formvielfalt aus `en-city-districts` loest das
+ * Problem von 157 fast gleichen Saetzen desselben Haufens. Hier geht es von NULL auf eins, und
+ * ob Vielfalt noetig ist, soll die MESSUNG sagen und nicht meine Vermutung — die Zahl steht im
+ * Bericht (auswertung/seo-recovery-westeuropa-verwaltung-2026-10-12.md).
+ *
+ * `cityLoc` ist der Name, den die Seite in ihrer Kopfzeile zeigt — derselbe Parameter und
+ * dieselbe Reihenfolge wie bei `enSituationPhrase`, damit die Kette in CityWeather gleich
+ * aussieht.
+ */
+const FORMS: ReadonlyArray<(name: string, where: string) => string> = [
+  (name, where) => `${name} lies in ${where}.`,
+  (name, where) => `Administratively, ${name} belongs to ${where}.`,
+  (name, where) => `${name} is part of ${where}.`,
+];
+
+/** Wie viele Fassungen es gibt — fuer den Waechter. */
+export const EN_ADMIN_FORMS = FORMS.length;
+
+export function enAdminPhrase(
+  lang: string,
+  place: EnAdminPlace,
+  cityLoc?: string,
+): string | undefined {
+  if (lang !== "en") return undefined;
+  const a = admin(place);
+  if (!a) return undefined;
+  const key = place.slug?.toLowerCase() || place.name.toLowerCase();
+  return FORMS[stableHash(key, "en-admin") % FORMS.length](cityLoc ?? place.name, a.where);
+}
+
+/** Fuer den Waechter: traegt dieser Ort ueberhaupt ein Verwaltungsfeld? */
+export function hasEnAdmin(place: EnAdminPlace): boolean {
+  return !!admin(place);
+}
