@@ -75,6 +75,8 @@ import { nlStadFeiten } from "./nl-city-facts";
 import { daStedFakta } from "./da-city-facts";
 import { ptCidadeFactos } from "./pt-city-facts";
 import { svCityFacts } from "./sv-city-facts";
+import { brCidadeFatos } from "./br-city-facts";
+import { trSehirBilgi } from "./tr-city-facts";
 
 export interface EnAdminPlace {
   countryCode?: string;
@@ -96,6 +98,23 @@ interface Admin {
  * franzoesischen Departements der richtige Fall ist: „Alpes-Maritimes" IST die englische Form.
  */
 const en = (name: string, cc: string) => localizedRegion(name, "en", cc);
+
+/**
+ * Heisst der Ort wie seine Verwaltungseinheit? Dann ist der Satz eine Tautologie.
+ *
+ * Verglichen wird DIAKRITIKAFREI und ohne Trennzeichen, weil die beiden Seiten aus
+ * verschiedenen Quellen kommen: der Ortsname aus dem Slug oder der Ortsdatenbank („Sao Paulo",
+ * „Istanbul"), die Einheit aus dem Korpus („São Paulo", „İstanbul"). Ein Vergleich auf den rohen
+ * Zeichenketten haette die Faelle durchgelassen, um die es gerade geht.
+ *
+ * Das tuerkische grosse I ist der Grund fuer `toLowerCase` NACH der Zerlegung: „İ" zerfaellt in
+ * „I" plus Punkt, und der Punkt ist ein kombinierendes Zeichen.
+ */
+const gleich = (a: string | undefined, b: string | undefined): boolean => {
+  const n = (s: string) =>
+    s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  return !!a && !!b && n(a) === n(b);
+};
 
 /**
  * „the" vor einer spanischen Gemeinschaft — oder nichts.
@@ -122,6 +141,21 @@ const THE_CCAA: ReadonlySet<string> = new Set([
 ]);
 
 const artikel = (ccaa: string) => (THE_CCAA.has(ccaa) ? "the " : "");
+
+/**
+ * Die fuenf brasilianischen Grossregionen auf Englisch — amtliche Namen, geschlossene Menge.
+ *
+ * `localizedRegion` kennt sie nicht (es sind keine admin1-Einheiten, sondern eine Ebene
+ * darueber), und sie stehen im Korpus portugiesisch da. Fuenf Werte, also aufzaehlbar: der
+ * Waechter prueft, dass JEDER Wert der Fiche hier eine Zeile hat.
+ */
+const BR_REGIAO_EN: Readonly<Record<string, string>> = {
+  Norte: "North",
+  Nordeste: "Northeast",
+  "Centro-Oeste": "Central-West",
+  Sudeste: "Southeast",
+  Sul: "South",
+};
 
 /**
  * Das schwedische Laen auf Englisch — „Stockholms län" wird „Stockholm County".
@@ -297,6 +331,64 @@ function admin(place: EnAdminPlace): Admin | undefined {
     const lan = place.slug ? svCityFacts(place.slug)?.lan : undefined;
     if (!lan) return undefined;
     return { where: lanEn(lan) };
+  }
+
+  // ── ITERATION 3 (12.10.2026): BR und TR, die zwei groessten Luecken der WELT mit Korpus ──
+  //
+  // Gemessen ueber alle 24.845 zugeordneten Stadt-URLs des Sitemaps: **17.214 (69,3 %) haben auf
+  // Englisch keinen eigenen Absatz.** Die groessten Luecken, und ob ein Korpus existiert:
+  //
+  //     IN 2.652  kein Korpus          BR 1.602  br-city-facts  ← hier
+  //     CN 1.585  kein Korpus          RU   807  ru-city-facts
+  //     MX   444  kein Korpus          JP   327  ja-city-facts
+  //     PH   419  kein Korpus          TR   317  tr-city-facts  ← hier
+  //     ID   404  kein Korpus          DZ   271  maghreb
+  //                                    PL   234  pl-city-facts
+  //
+  // Die korpusgestuetzten sind die, die diese Methode decken kann; fuer IN, CN, MX, PH, ID und
+  // die uebrigen ~13.500 Seiten gibt es kein Korpus mit Verwaltungsfeld.
+
+  if (cc === "BR") {
+    const f = brCidadeFatos(place);
+    if (!f?.estado) return undefined;
+    // Alle 27 Staaten einzeln geprueft: 26 bleiben unveraendert, und das ist richtig — die
+    // brasilianischen Staatsnamen sind im Englischen dieselben (Bahia, Minas Gerais, Pará,
+    // São Paulo). NUR „Distrito Federal" hat eine englische Form, und der ist auch KEIN Staat,
+    // also bekommt er das Ebenenwort nicht.
+    if (f.estado === "Distrito Federal") return { where: "the Federal District" };
+    // „São Paulo lies in the Brazilian state of São Paulo" ist wahr und trotzdem keine Auskunft.
+    // Betrifft in Brasilien nur DREI Orte (gemessen), also bekommen die die Grossregion allein.
+    if (gleich(place.name, f.estado)) {
+      const r = BR_REGIAO_EN[f.regiao];
+      return r ? { where: `the ${r} of Brazil` } : undefined;
+    }
+    // Die GROSSREGION als zweite Ebene — fuenf Werte, geschlossene Menge, amtliche englische
+    // Namen. Sie traegt wenig Vielfalt (576 Orte liegen im Sudeste), aber sie ist eine zweite
+    // wahre Auskunft, und bei 314 Orten in São Paulo allein ist jede zweite Ebene etwas wert.
+    const region = BR_REGIAO_EN[f.regiao];
+    return { where: `the Brazilian state of ${f.estado}${region ? `, in the country's ${region}` : ""}` };
+  }
+
+  if (cc === "TR") {
+    const il = trSehirBilgi(place)?.il;
+    if (!il) return undefined;
+    // WOERTLICH, mit genau EINER Ausnahme. Alle 81 Provinzen einzeln geprueft: 79 bleiben
+    // unveraendert, und `localizedRegion` aendert nur zwei — „İstanbul" → „Istanbul" (richtig,
+    // das IST die englische Form) und „Çanakkale" → „Canakkale" (Diakritikum entfernt, waehrend
+    // „İzmir", „Şanlıurfa" und „Diyarbakır" unveraendert blieben). Diese Inkonsequenz ist der
+    // Grund, es NICHT der Tabelle zu ueberlassen: türkische Provinznamen tragen im Englischen
+    // ihre Zeichen, und nur Istanbul hat eine eigene englische Schreibung.
+    //
+    // „<Name> Province" ist die englische Standardform fuer einen türkischen il, und sie
+    // braucht keinen Artikel.
+    // UND HIER SCHWEIGT DIE SCHICHT FUER EIN DRITTEL DER ORTE, und das ist Absicht: in der
+    // Tuerkei traegt JEDE Provinz den Namen ihrer Hauptstadt. „Ankara lies in Ankara Province"
+    // ist wahr und trotzdem keine Auskunft — die Ueberschrift sagt schon „Weather in Ankara,
+    // Turkey". Gemessen: 64 der 192 Orte mit Fiche (33,3 %) sind dieser Fall, und sie bekommen
+    // nichts statt einer Tautologie. Ein Satz, der nichts sagt, ist kein Gewinn, sondern
+    // genau das, was der Auftrag „minderwertig" nennt.
+    if (gleich(place.name, il)) return undefined;
+    return { where: `${il === "İstanbul" ? "Istanbul" : il} Province` };
   }
 
   if (cc === "NL") {

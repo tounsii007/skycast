@@ -23,6 +23,8 @@ import { EN_ADMIN_FORMS, enAdminPhrase, hasEnAdmin, lanEn } from "./en-admin-cop
 import { DA_STEDER, DA_STEDER_KEYS } from "./da-city-facts";
 import { SV_CITY_SLUGS, svCityFacts } from "./sv-city-facts";
 import { ptCidadeFactos } from "./pt-city-facts";
+import { BR_CIDADES } from "./br-city-facts";
+import { TR_SEHIRLER } from "./tr-city-facts";
 
 /** Die portugiesischen Sitemap-Slugs, die eine Fiche haben — Grundgesamtheit fuer den PT-Test. */
 const PT_PROBEN = [
@@ -322,6 +324,85 @@ describe("die englische Verwaltungszeile", () => {
       ["BE", "antwerp"], ["IE", "cork"], ["NO", "bergen"], ["IS", "reykjavik"], ["MT", "valletta"]] as const) {
       expect(enAdminPhrase("en", place(cc, slug)), `${cc}/${slug}`).toBeUndefined();
     }
+  });
+
+  // ── Block 1c: Iteration 3 — BR und TR ───────────────────────────────────────────────────
+  it("druckt alle 27 brasilianischen Staaten und beide Ebenen richtig", () => {
+    // 26 der 27 Staatsnamen sind im Englischen dieselben — das ist kein Zufall und keine
+    // Faulheit, sondern geprueft: Bahia, Minas Gerais, Pará, São Paulo. NUR „Distrito Federal"
+    // hat eine englische Form, und er ist auch kein Staat, bekommt also das Ebenenwort nicht.
+    const REGIONEN = new Set(["North", "Northeast", "Central-West", "Southeast", "South"]);
+    const staaten = new Set<string>();
+    const regionen = new Set<string>();
+    const bad: string[] = [];
+    for (const [key, f] of Object.entries(BR_CIDADES)) {
+      const slug = key.replace(/^[a-z]{2}\//, "");
+      staaten.add(f.estado);
+      regionen.add(f.regiao);
+      const s = enAdminPhrase("en", place("BR", slug));
+      if (!s) { bad.push(`${slug}: kein Satz, obwohl die Fiche „${f.estado}" fuehrt`); continue; }
+      if (f.estado === "Distrito Federal") {
+        if (!s.includes("the Federal District")) bad.push(`${slug}: DF falsch — „${s}"`);
+        if (s.includes("state of")) bad.push(`${slug}: der Bundesdistrikt ist KEIN Staat — „${s}"`);
+        continue;
+      }
+      // Portugiesische Grossregion? Geprueft wird NUR die Regionsklausel, nicht der ganze Satz.
+      // Mein erstes Mass lief ueber den ganzen Satz und meldete „Rio Grande do Sul" und „Rio
+      // Grande do Norte" — der Staatsname ENTHAELT „Sul" bzw. „Norte", und er darf das, denn er
+      // ist auch auf Englisch so. Sechs Fehlalarme, kein Befund: dasselbe Muster wie bei
+      // „North Rhine-Westphalia" und dieselbe Lehre
+      // ([[das-mass-ist-die-naht-nicht-der-text]]) — das Mass ist die Naht.
+      const klausel = s.match(/in the country's ([^.]*)\./)?.[1] ?? "";
+      if (/^(?:Norte|Nordeste|Centro-Oeste|Sudeste|Sul)$/.test(klausel)) {
+        bad.push(`${slug}: portugiesische Grossregion — „${klausel}"`);
+      }
+      if (s.includes("state of")) {
+        if (!s.includes(`the Brazilian state of ${f.estado}`)) bad.push(`${slug}: erwartet „${f.estado}" — „${s}"`);
+        const r = s.match(/in the country's ([A-Za-z-]+)\.$/)?.[1];
+        if (!r || !REGIONEN.has(r)) bad.push(`${slug}: Grossregion fehlt oder unbekannt — „${s}"`);
+      }
+    }
+    expect(staaten.size, `${staaten.size} Staaten gesehen`).toBe(27);
+    expect([...regionen].sort()).toEqual(["Centro-Oeste", "Nordeste", "Norte", "Sudeste", "Sul"]);
+    expect(bad.slice(0, 6)).toEqual([]);
+  });
+
+  it("schweigt, wo der Ort wie seine Verwaltungseinheit heisst", () => {
+    // „Ankara lies in Ankara Province" ist wahr und keine Auskunft — in der Tuerkei traegt JEDE
+    // Provinz den Namen ihrer Hauptstadt, das sind 64 der 192 Orte mit Fiche. In Brasilien sind
+    // es drei, und die bekommen die Grossregion allein statt nichts.
+    for (const slug of ["ankara", "istanbul", "izmir", "bursa", "adana", "konya"]) {
+      expect(enAdminPhrase("en", place("TR", slug)), `TR/${slug}`).toBeUndefined();
+    }
+    // Der Vergleich muss DIAKRITIKAFREI sein: der Ortsname kommt aus dem Slug („Istanbul"),
+    // die Provinz aus dem Korpus („İstanbul"). Ein Vergleich auf den rohen Zeichenketten
+    // haette genau diese Faelle durchgelassen.
+    expect(enAdminPhrase("en", { countryCode: "TR", slug: "istanbul", name: "Istanbul" })).toBeUndefined();
+    expect(enAdminPhrase("en", place("BR", "sao-paulo"))).toMatch(/the Southeast of Brazil\.$/);
+    expect(enAdminPhrase("en", place("BR", "sao-paulo")), "Tautologie").not.toMatch(/state of/);
+    // Und die Orte, FUER die die Provinz eine echte Auskunft ist, bekommen sie.
+    expect(enAdminPhrase("en", place("TR", "alanya"))).toContain("Antalya Province");
+    expect(enAdminPhrase("en", place("TR", "iskenderun"))).toContain("Hatay Province");
+    expect(enAdminPhrase("en", place("BR", "brasilia"))).toContain("the Federal District");
+  });
+
+  it("druckt jede der 81 tuerkischen Provinzen woertlich — ausser Istanbul", () => {
+    const provinzen = new Set<string>();
+    const bad: string[] = [];
+    for (const [key, f] of Object.entries(TR_SEHIRLER)) {
+      const slug = key.replace(/^[a-z]{2}\//, "");
+      provinzen.add(f.il);
+      const s = enAdminPhrase("en", place("TR", slug));
+      if (!s) continue; // Tautologie — eigener Test
+      const soll = f.il === "İstanbul" ? "Istanbul" : f.il;
+      if (!s.includes(`${soll} Province`)) bad.push(`${slug}: erwartet „${soll} Province" — „${s}"`);
+      // KEIN Diakritikum darf verloren gehen: „Çanakkale" bleibt „Çanakkale", nicht
+      // „Canakkale" — sonst waere die Schreibung inkonsistent zu „İzmir" und „Şanlıurfa",
+      // die die Exonymtabelle unveraendert laesst.
+      if (f.il === "Çanakkale" && !s.includes("Çanakkale")) bad.push(`${slug}: Diakritikum verloren — „${s}"`);
+    }
+    expect(provinzen.size, `${provinzen.size} Provinzen gesehen`).toBe(81);
+    expect(bad.slice(0, 6)).toEqual([]);
   });
 
   // ── Block 2: was der Satz nicht sagen darf ──────────────────────────────────────────────
