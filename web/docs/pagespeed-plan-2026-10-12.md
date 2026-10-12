@@ -558,6 +558,46 @@ Die Shell-Komponenten brauchen keine Tabelle, sondern **eine fertige Zeichenkett
 JS-Gewichts der Stadtseite und ein direkter Abzug von den gemessenen 3,6 s JS-Ausführungszeit
 und 8,3 s Hauptthread.
 
+### P0-2b — Die restlichen 27: die Scheibe **generalisiert nicht**
+**Befund:** B2 · **Wirkt auf:** TBT, alle Seiten · **Aufwand:** mittel bis groß ·
+**Risiko:** mittel · **Status: versucht, gemessen verworfen, Ratsche gesetzt (12.10.2026)**
+
+P0-2 (v1.41.32) hat den **Rahmen** jeder Seite befreit und dafür `place-i18n-client` gebaut:
+eine nach Sprache geschnittene Scheibe (94–127 KB brotli statt 396 KB), die `PlaceNamesLoader`
+nach dem Mounten holt. 27 Client-Komponenten erreichen die Tabellen aber weiter.
+
+**Und das kostet noch alles, nicht anteilig.** Turbopack referenziert die ganze Chunk-Gruppe,
+solange **eine** Client-Komponente das Modul importiert — gemessen: nach der Shell-Migration war
+`rootMainFiles` sauber und das Tabellen-Chunk stand trotzdem im HTML von `/about`. Die 396 KB
+sind also erst weg, wenn **alle 27** umgehängt sind.
+
+**Der naheliegende Weg ist versucht und verworfen.** Der Import-Tausch auf `place-i18n-client`
+ist mechanisch — 27 Zeilen plus `usePlaceNames()`, der Tabellenpfad wird sofort grün. Er wäre
+aber eine **SEO-Regression**:
+
+> `place-i18n-client.localizedCity` liest eine Scheibe, die der Client erst **nach dem Mounten**
+> holt. Auf dem Server ist sie leer, und der Rückfall ist der **lateinische** Name. Für die Shell
+> ist das folgenlos, und ihr Kopf begründet das ausdrücklich: sie rendert serverseitig gar keinen
+> echten Ortsnamen, weil `location-context` mit `resolved: false` startet. Für diese 27 gilt das
+> **nicht** — sie rendern Ortslisten, die im SSR-HTML stehen.
+
+Gemessen an `/ja/weather-cities`: **657 Stadt-Anker**, davon 237 von 400 geprüften mit
+japanischem Verweistext (`ロンドンの天気`, `東京の天気`). Die fielen auf `London`, `Tokyo` zurück —
+auf genau den Seiten, für die die japanische Ortsschicht gebaut wurde.
+
+**Der richtige Weg** ist deshalb nicht die Scheibe, sondern **serverseitig aufgelöste Namen als
+Prop** — oder eine serverseitig ins HTML geseedete Scheibe. Und welche der 27 überhaupt Namen
+ins SSR-HTML schreiben, ist **je Komponente zu messen, nicht zu raten**: die rein
+zustandsgetriebenen (`NearbyCities`, `CurrentHero`, `WeatherMap`, `OverviewRadar`, `CountryMap`)
+dürfen die Scheibe nehmen, die listenrendernden nicht.
+
+**Gesetzt wurde eine Ratsche** (`lib/place-i18n-client-pfade.guard.test.ts`): die 27 stehen
+namentlich drin, eine **neue** Client-Komponente mit Tabellenpfad fällt durch, und ein Eintrag,
+der nicht mehr zutrifft, fällt ebenfalls durch — die Liste kann also nur schrumpfen und muss beim
+Migrieren gepflegt werden. Dazu prüft sie, dass jede Datei, die `localizedCity`/`localizedRegion`
+aus der Scheibe liest, auch `usePlaceNames()` aufruft: ohne den Haken zeichnet die Komponente den
+Namen des **ersten** Renders für immer, und nichts wird dabei rot.
+
 ### P0-3 — Hero-Bild in AVIF/WebP ausliefern
 **Befund:** B5 · **Wirkt auf:** LCP (mobil, Stadtseiten) · **Aufwand:** klein · **Risiko:** niedrig
 
