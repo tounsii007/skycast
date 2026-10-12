@@ -313,9 +313,22 @@ Kompression ist in Ordnung: `br` und `gzip` werden ausgeliefert, `zstd` nicht (u
 
 ### B11 — Kleinkram
 
-* **Veraltetes JavaScript, 13 KiB** (beide Berichte): es gibt weder `browserslist` in
-  `web/package.json` noch eine `.browserslistrc`, also baut Next gegen seine Vorgabe und liefert
-  Transpilate für Browser aus, die hier niemand benutzt.
+* **Veraltetes JavaScript, 13 KiB** (beide Berichte). *Die Erstfassung dieses Punktes war
+  falsch* — sie behauptete, es fehle eine `browserslist`-Angabe und Next baue deshalb gegen eine
+  zu alte Vorgabe. Nachgelesen in `node_modules/next/dist/docs/03-architecture/supported-browsers.md`
+  ist Nexts **Vorgabe bereits Chrome 111+, Edge 111+, Firefox 111+, Safari 16.4+**. Eine eigene
+  `browserslist` könnte den Korridor also nur *lockern*, nie verschärfen — der vorgeschlagene
+  Schritt wäre wirkungslose Arbeit gewesen.
+  Die echte Ursache steht in den ausgelieferten Chunks: `0cz1d0mv5g_q7.js` (37 KB br / 109 KB roh)
+  ist praktisch **reines core-js 3.38.1** (`__core-js_shared__`, `mode:"global"`, Lizenzkopf im
+  Klartext), und `core-js` steht in `package-lock.json` **überhaupt nicht**. Der Abgleich löst es
+  auf: die Datei ist **byte-identisch** (112.594 B) mit
+  `node_modules/next/dist/build/polyfills/polyfill-nomodule.js` — es ist Nexts **eigenes
+  Polyfill-Bündel für alte Browser**, und es wird korrekt mit `nomodule` ausgeliefert. Ein
+  moderner Browser lädt es also gar nicht erst. **Es ist nichts zu tun.**
+  (Beim Nachsehen fast falsch geschlossen: Next druckt das Attribut als `noModule=""`, und ein
+  `grep -c 'nomodule'` zählt deshalb **null**. HTML-Attribute sind case-insensitiv, der Browser
+  liest es richtig — dieselbe Falle wie bei `hrefLang`.)
 * **Render-blockierendes CSS:** eine Datei mit 174 KB roh / 24 KB br. Lighthouse beziffert die
   Einsparung auf 40 ms — gering, aber billig zu holen.
 * **Cache-Verweildauer, 37–46 KiB:** betrifft die Drittanbieterskripte (AdSense, Ahrefs). Nicht
@@ -611,10 +624,17 @@ unterhalb des Heros) trägt die Dauer-Animation nichts bei und kostet Hauptthrea
 Kompositor dauerhaft. `PERF.md` um die Entscheidung ergänzen, wenn sie fällt — dort steht die
 Begründung für Sichtbarkeits-Gating bereits, nur nicht für Seitentyp-Gating.
 
-### P2-3 — `browserslist` setzen
-**Befund:** B11. Eine `browserslist`-Angabe in `web/package.json` auf einen realistischen
-Zielkorridor (etwa `defaults and fully supports es6-module`). Nimmt die 13 KiB veraltetes JS
-mit und wirkt auf jedes Chunk.
+### P2-3 — ~~`browserslist` setzen~~ **(zurückgezogen 12.10.2026)**
+**Befund:** B11 · **Status: nicht machen.**
+
+Der Schritt beruhte auf einer Annahme, die ich nicht geprüft hatte. Nexts Vorgabe ist bereits
+Chrome/Edge/Firefox 111+ und Safari 16.4+; eine eigene `browserslist` kann den Korridor nur
+lockern. Und die 13 KiB sind Nexts **eigenes `polyfill-nomodule`-Bündel**, byte-identisch mit
+`node_modules/next/dist/build/polyfills/polyfill-nomodule.js` und korrekt mit `nomodule`
+ausgeliefert — ein moderner Browser lädt es nie.
+
+**Hier ist also gar kein Mangel.** Der Punkt steht nur noch da, damit niemand den Weg ein zweites
+Mal geht.
 
 ### P2-4 — Kritisches CSS
 **Befund:** B11. 174 KB roh in einer render-blockierenden Datei; Lighthouse sieht 40 ms. Lohnt
@@ -636,7 +656,7 @@ sich erst, wenn P0 und P1 stehen — vorher ist es Rauschen.
 | P1-4b CDN | ●●● | ●●● | ○ | ○ | mittel |
 | P2-1 RSC-Payload | ○ | ● | ● | ●● | mittel |
 | P2-2 Hintergrund-Canvas | ○ | ○ | ● | ●● | klein |
-| P2-3 `browserslist` | ○ | ○ | ● | ● | klein |
+| ~~P2-3 `browserslist`~~ | ○ | ○ | ○ | ○ | **zurückgezogen** |
 | P2-4 Kritisches CSS | ○ | ○ | ● | ○ | mittel |
 
 **P0-1 und P0-3 zuerst**, weil beide klein sind und beide direkt am LCP hängen, das die
