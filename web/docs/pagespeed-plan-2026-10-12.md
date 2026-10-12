@@ -617,6 +617,41 @@ gerade um das nicht zu tun.
 jede Ansichtsseite −615 KB br; jede Seite überhaupt −(Anteil von) 521 KB.
 **Abnahme:** die JS-Summen aus Abschnitt 1.3 erneut messen und gegenüberstellen.
 
+
+#### Das Kriterium, das über das Risiko entscheidet: steht der Text im SSR-HTML?
+
+Nachgetragen am 12.10.2026 aus der P0-2-Sitzung, die denselben Umbau für Ortsnamen gemacht hat.
+Es gilt für **alle drei** Korpora und ist der Unterschied zwischen einer sauberen Entlastung und
+einem SEO-Schaden:
+
+* **Steht der Text nicht im SSR-HTML, ist faules Nachladen frei.** Bei der Shell ist das so:
+  `location-context` startet mit `resolved: false` und zeigt bis zum Mounten einen Platzhalter —
+  der echte Ortsname kommt ohnehin erst danach.
+* **Steht er drin, ist faules Nachladen ein Fehler.** Es wäre eine Hydrations-Abweichung, und im
+  SEO-Fall lieferte die Seite englischen Text aus, wo vorher der übersetzte stand. Dann muss die
+  Server-Seite die Kopie auflösen und als Prop hereinreichen.
+
+Das ist **je Komponente und je Routengruppe am ausgelieferten HTML zu prüfen**, nicht
+anzunehmen — ein `curl` auf `/<lang>/<view>` und auf die un-präfixierte Fassung genügt.
+
+#### Das Hausmuster steht bereits
+
+P0-2 hat es für Ortsnamen gebaut, und die Korpora hier brauchen genau dasselbe:
+`/api/place-names/[locale]` (je Sprache über `generateStaticParams` vorgerendert, einen Tag
+`immutable`), `PlaceNamesLoader`, und ein `placeNamesStore`/`usePlaceNames()` über
+`useSyncExternalStore`, damit beim Eintreffen neu gezeichnet wird. Vorbild dafür war wiederum
+`/api/i18n/[locale]`.
+
+Zwei Fallen aus derselben Runde, beide schon einmal bezahlt:
+
+* Die Abfrage braucht **`?v=APP_VERSION`**. Ohne sie behält ein Browser die Sprachscheibe von
+  gestern — bei `/api/i18n` ist genau das schon passiert.
+* Eine neue API-Route zwingt in `lib/api-counter-coverage.test.ts` (META-Erlaubnisliste). Mehrere
+  Sitzungen landen dort gleichzeitig; additiv auflösen, nie die fremde Zeile wegwerfen.
+
+**Größenordnung, gemessen an P0-2:** eine Sprachscheibe kostet **94 KB** brotli (fr/de/en) bis
+**127 KB** (ru) — gegen **396 KB auf jeder Seite** vorher.
+
 ### P1-2 — Code-Splitting für die schweren Ansichten
 **Befund:** B4 · **Wirkt auf:** TBT, FCP · **Aufwand:** mittel · **Risiko:** niedrig
 
