@@ -19,7 +19,14 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { EN_ADMIN_FORMS, PL_WOJ_EN_COUNT, enAdminPhrase, hasEnAdmin, lanEn } from "./en-admin-copy";
+import {
+  EN_ADMIN_FORMS,
+  JP_PREF_EN_COUNT,
+  PL_WOJ_EN_COUNT,
+  enAdminPhrase,
+  hasEnAdmin,
+  lanEn,
+} from "./en-admin-copy";
 import { DA_STEDER, DA_STEDER_KEYS } from "./da-city-facts";
 import { SV_CITY_SLUGS, svCityFacts } from "./sv-city-facts";
 import { ptCidadeFactos } from "./pt-city-facts";
@@ -27,6 +34,8 @@ import { BR_CIDADES } from "./br-city-facts";
 import { TR_SEHIRLER } from "./tr-city-facts";
 import { MAGHREB_VILLES } from "./maghreb-city-facts";
 import { PL_MIASTA } from "./pl-city-facts";
+import { LUSO_CIDADES } from "./lusofonia-city-facts";
+import { JA_STAEDTE } from "./ja-city-facts";
 
 /** Die portugiesischen Sitemap-Slugs, die eine Fiche haben — Grundgesamtheit fuer den PT-Test. */
 const PT_PROBEN = [
@@ -498,6 +507,133 @@ describe("die englische Verwaltungszeile", () => {
     }
     expect(gesehen.size, `${gesehen.size} Woiwodschaften gesehen`).toBe(16);
     expect(bad.slice(0, 6)).toEqual([]);
+  });
+
+  // ── Block 1e: Iteration 5 — die sechs lusofonen Laender ─────────────────────────────────
+  it("druckt alle 61 lusofonen Einheiten woertlich und mit dem richtigen Ebenenwort", () => {
+    // WOERTLICH, wie beim Maghreb: 57 der 61 Werte sind im Englischen dieselben, und von den
+    // vier, die `localizedRegion` aendert, sind drei nur entakzentuiert und EINER verdreht
+    // („Bié" → „Bíe"). Das Ebenenwort kommt aus `divTipo` und ist je Land eindeutig.
+    const EBENE: Readonly<Record<string, string>> = {
+      província: "province", região: "region", município: "municipality", ilha: "island of",
+    };
+    const gesehen = new Set<string>();
+    const typen = new Set<string>();
+    const bad: string[] = [];
+    for (const [key, f] of Object.entries(LUSO_CIDADES)) {
+      const cc = f.pais;
+      const slug = key.replace(/^[a-z]{2}\//, "");
+      gesehen.add(f.div);
+      typen.add(f.divTipo);
+      const s = enAdminPhrase("en", place(cc, slug));
+      if (!s) continue; // Tautologie — eigene Regel
+      // Der Name steht WOERTLICH im Satz, mit seinen Diakritika.
+      if (!s.includes(f.div)) bad.push(`${key}: „${f.div}" steht nicht im Satz — „${s}"`);
+      const ebene = EBENE[f.divTipo];
+      if (!ebene || !s.includes(ebene)) bad.push(`${key}: Ebenenwort „${ebene}" fehlt — „${s}"`);
+      // Und kein portugiesisches Ebenenwort.
+      if (/\b(?:província|região|município|ilha)\b/.test(s)) bad.push(`${key}: portugiesisches Ebenenwort — „${s}"`);
+    }
+    expect(gesehen.size, `${gesehen.size} Einheiten gesehen`).toBe(61);
+    expect([...typen].sort()).toEqual(["ilha", "município", "província", "região"]);
+    expect(bad.slice(0, 6)).toEqual([]);
+  });
+
+  it("sagt bei einer INSEL nie lies-in", () => {
+    // „X lies in the island of Santiago" ist falsches Englisch; „belongs to" und „is part of"
+    // sind beide richtig. Betrifft die Kapverden und São Tomé — vier Sitemap-Seiten, und
+    // deshalb faellt dort Fassung 0 weg statt den Satz umzubauen.
+    let geprueft = 0;
+    for (const [key, f] of Object.entries(LUSO_CIDADES)) {
+      if (f.divTipo !== "ilha") continue;
+      const s = enAdminPhrase("en", place(f.pais, key.replace(/^[a-z]{2}\//, "")));
+      if (!s) continue;
+      geprueft++;
+      expect(s, `${key}: „${s}"`).not.toMatch(/\blies in\b/);
+      expect(s, `${key}: „${s}"`).toMatch(/(?:belongs to|is part of) the island of /);
+    }
+    expect(geprueft, "keine Inselzeile gezeichnet — dieser Test prueft nichts").toBeGreaterThan(5);
+  });
+
+  it("zieht fuer die Inseln trotzdem mehr als EINE Fassung", () => {
+    // Sonst traegt jede Inselseite denselben Rahmen — der Streuwert muss auf die uebrigen
+    // Fassungen wirken, nicht einfach die erste nehmen.
+    const saetze = Object.entries(LUSO_CIDADES)
+      .filter(([, f]) => f.divTipo === "ilha")
+      .map(([k, f]) => enAdminPhrase("en", place(f.pais, k.replace(/^[a-z]{2}\//, ""))))
+      .filter(Boolean) as string[];
+    const formen = new Set(saetze.map((s) => (/^Administratively,/.test(s) ? 1 : 2)));
+    expect(formen.size, `alle ${saetze.length} Inselzeilen tragen dieselbe Fassung`).toBeGreaterThan(1);
+  });
+
+  // ── Block 1f: Iteration 5 — Japan ───────────────────────────────────────────────────────
+  it("druckt alle 47 Praefekturen romanisiert und keine japanische Schrift", () => {
+    // `localizedRegion` loest genau EINE auf (北海道) und laesst 46 in japanischer Schrift
+    // stehen — „Himeji lies in 兵庫県" waere kein englischer Satz. Die Tabelle ist gegen die
+    // Praefekturliste der englischen Wikipedia geschnitten und stimmt exakt; dieser Test prueft
+    // den Schnitt nach, damit ein geaenderter Kanji-Wert nicht still durchfaellt.
+    expect(JP_PREF_EN_COUNT).toBe(47);
+    const gesehen = new Set<string>();
+    const bad: string[] = [];
+    for (const [slug, f] of Object.entries(JA_STAEDTE)) {
+      gesehen.add(f.pref);
+      const s = enAdminPhrase("en", place("JP", slug));
+      if (!s) continue; // Tautologie oder fehlende Zeile — eigene Tests
+      // KEIN CJK-Zeichen im Satz.
+      if (/[　-ヿ㐀-䶿一-鿿]/.test(s)) {
+        bad.push(`${slug}: japanische Schrift im englischen Satz — „${s}"`);
+      }
+    }
+    expect(gesehen.size, `${gesehen.size} Praefekturen im Korpus`).toBe(47);
+    // Jeder Korpuswert muss eine Zeile haben — sonst schweigt die Schicht fuer ein ganzes
+    // Praefekturgebiet, und das faellt sonst niemandem auf. Gefragt wird, ob IRGENDEIN Ort der
+    // Praefektur einen Satz mit ihrem romanisierten Namen traegt.
+    //
+    // NICHT der erste Ort: mein erster Entwurf nahm ihn, und das ist fast immer die
+    // PRAEFEKTURHAUPTSTADT, die wie ihre Praefektur heisst und darum zu Recht schweigt — 24 von
+    // 47 meldeten sich so als „ohne Zeile". Wieder ein Fehler in der Probe, nicht im Satz.
+    const ohneZeile = [...gesehen].filter((pref) => {
+      const slugs = Object.entries(JA_STAEDTE).filter(([, f]) => f.pref === pref).map(([k]) => k);
+      return !slugs.some((slug) => {
+        const satz = enAdminPhrase("en", place("JP", slug));
+        return !!satz;
+      });
+    });
+    expect(bad.slice(0, 6)).toEqual([]);
+    expect(ohneZeile, "Praefekturen, fuer die KEIN Ort einen Satz traegt").toEqual([]);
+  });
+
+  it("haengt Prefecture nur an, wo es hingehoert", () => {
+    // Das Suffix entscheidet: 道 Hokkaido traegt im Englischen KEIN „Prefecture", 都 ist
+    // „Tokyo Metropolis" (das Praefekturgebiet ist groesser als die Stadt, „lies in Tokyo"
+    // waere fuer Hachioji ungenau), 府 und 県 sind „… Prefecture".
+    const sapporo = enAdminPhrase("en", place("JP", "sapporo"));
+    expect(sapporo).toContain("Hokkaido");
+    expect(sapporo, `„${sapporo}"`).not.toContain("Hokkaido Prefecture");
+    expect(sapporo, "Hokkaido ist Praefektur UND Landesteil — nicht zweimal nennen").not.toMatch(/region/);
+    expect(enAdminPhrase("en", place("JP", "setagaya"))).toContain("Tokyo Metropolis");
+    expect(enAdminPhrase("en", place("JP", "sakai"))).toContain("Osaka Prefecture");
+    expect(enAdminPhrase("en", place("JP", "himeji"))).toContain("Hyogo Prefecture");
+    // Okinawa heisst ebenfalls wie sein Landesteil.
+    expect(enAdminPhrase("en", place("JP", "naha")), "Okinawa doppelt").not.toMatch(/Okinawa region/);
+  });
+
+  it("nennt 中国 als Chugoku und NIE als China", () => {
+    // Dasselbe Zeichenpaar heisst im Japanischen die Region Chūgoku UND das Land China. Eine
+    // maschinelle Uebersetzung schreibt „China" auf die Seite von Hiroshima — deshalb eine
+    // kuratierte Zeile und dieser Test.
+    const bad: string[] = [];
+    let geprueft = 0;
+    for (const [slug, f] of Object.entries(JA_STAEDTE)) {
+      if (f.chiho !== "中国") continue;
+      const s = enAdminPhrase("en", place("JP", slug));
+      if (!s) continue;
+      geprueft++;
+      if (!s.includes("Chugoku region")) bad.push(`${slug}: „${s}"`);
+      if (/\bChina\b/.test(s)) bad.push(`${slug}: CHINA statt Chugoku — „${s}"`);
+    }
+    expect(geprueft, "keine Chugoku-Zeile gezeichnet — dieser Test prueft nichts").toBeGreaterThan(20);
+    expect(bad.slice(0, 5)).toEqual([]);
   });
 
   // ── Block 2: was der Satz nicht sagen darf ──────────────────────────────────────────────

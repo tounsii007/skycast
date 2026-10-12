@@ -22,13 +22,13 @@
 //
 // ── WAS ICH VERWORFEN HABE, UND WARUM ────────────────────────────────────────────────────
 //
-// ERSTER VERSUCH: die Lage im Land aus den Koordinaten RECHNEN („im Suedosten Frankreichs"),
+// ERSTER VERSUCH: die Lage im Land aus den Koordinaten RECHNEN („im Suedosten Frankreichs“),
 // so wie `en-city-districts` Entfernung und Himmelsrichtung rechnet. Gebaut, an 39 Orten
 // geprueft, deren Lage unabhaengig bekannt ist — **24 Treffer von 39**. Und die Fehlschlaege
-// sind keine Rechenfehler, sondern Ermessensfragen: ist Brest „west" oder „north-west"? Ist
-// Malmoe „south" oder „south-west"? Eine Richtungsangabe, die ein Einheimischer bestreiten
+// sind keine Rechenfehler, sondern Ermessensfragen: ist Brest „west“ oder „north-west“? Ist
+// Malmoe „south“ oder „south-west“? Eine Richtungsangabe, die ein Einheimischer bestreiten
 // wuerde, ist genau die erfundene Geografie, die der Auftrag verbietet. Der Zweig ist
-// geschlossen. (Nebenbei entlarvte dieselbe Pruefung meine eigene Liste: mein „Salamanca"
+// geschlossen. (Nebenbei entlarvte dieselbe Pruefung meine eigene Liste: mein „Salamanca“
 // traf den Madrider ZWILLING statt der Stadt.)
 //
 // ZWEITER VERSUCH, verworfen: die Prosa der Marktkorpora uebersetzen. `entorno` (ES), `lage`
@@ -79,6 +79,8 @@ import { brCidadeFatos } from "./br-city-facts";
 import { trSehirBilgi } from "./tr-city-facts";
 import { maghrebVilleFaits } from "./maghreb-city-facts";
 import { plMiastoFakty } from "./pl-city-facts";
+import { lusoCidadeFactos } from "./lusofonia-city-facts";
+import { jaStadtFakten } from "./ja-city-facts";
 
 export interface EnAdminPlace {
   countryCode?: string;
@@ -89,15 +91,24 @@ export interface EnAdminPlace {
 
 /** Was eine Zeile hergibt: die Ebene in ENGLISCHER Schreibung, und was davor gehoert. */
 interface Admin {
-  /** Der fertige Satzteil hinter „lies in" — schon mit Artikel und Ebenenwort. */
+  /** Der fertige Satzteil hinter „lies in“ — schon mit Artikel und Ebenenwort. */
   where: string;
+  /**
+   * „lies in“ passt nicht zu dieser Einheit.
+   *
+   * Betrifft genau die INSELN (Kapverden, São Tomé): „X lies in the island of Santiago“ ist
+   * falsches Englisch, „belongs to“ und „is part of“ sind beide richtig. Vier Sitemap-Seiten,
+   * und dafuer eine Form weniger zu ziehen ist billiger, als den Satz um die Praeposition
+   * herumzubauen.
+   */
+  nichtLiesIn?: boolean;
 }
 
 /**
  * Die englische Schreibung einer Region. `localizedRegion` haelt die Exonyme
  * (Nordrhein-Westfalen → North Rhine-Westphalia, Toscana → Tuscany, Noord-Holland → North
  * Holland) und faellt auf den Originalnamen zurueck, wenn es keines gibt — was fuer die
- * franzoesischen Departements der richtige Fall ist: „Alpes-Maritimes" IST die englische Form.
+ * franzoesischen Departements der richtige Fall ist: „Alpes-Maritimes“ IST die englische Form.
  */
 const en = (name: string, cc: string) => localizedRegion(name, "en", cc);
 
@@ -105,12 +116,12 @@ const en = (name: string, cc: string) => localizedRegion(name, "en", cc);
  * Heisst der Ort wie seine Verwaltungseinheit? Dann ist der Satz eine Tautologie.
  *
  * Verglichen wird DIAKRITIKAFREI und ohne Trennzeichen, weil die beiden Seiten aus
- * verschiedenen Quellen kommen: der Ortsname aus dem Slug oder der Ortsdatenbank („Sao Paulo",
- * „Istanbul"), die Einheit aus dem Korpus („São Paulo", „İstanbul"). Ein Vergleich auf den rohen
+ * verschiedenen Quellen kommen: der Ortsname aus dem Slug oder der Ortsdatenbank („Sao Paulo“,
+ * „Istanbul“), die Einheit aus dem Korpus („São Paulo“, „İstanbul“). Ein Vergleich auf den rohen
  * Zeichenketten haette die Faelle durchgelassen, um die es gerade geht.
  *
- * Das tuerkische grosse I ist der Grund fuer `toLowerCase` NACH der Zerlegung: „İ" zerfaellt in
- * „I" plus Punkt, und der Punkt ist ein kombinierendes Zeichen.
+ * Das tuerkische grosse I ist der Grund fuer `toLowerCase` NACH der Zerlegung: „İ“ zerfaellt in
+ * „I“ plus Punkt, und der Punkt ist ein kombinierendes Zeichen.
  */
 const gleich = (a: string | undefined, b: string | undefined): boolean => {
   const n = (s: string) =>
@@ -119,12 +130,12 @@ const gleich = (a: string | undefined, b: string | undefined): boolean => {
 };
 
 /**
- * „the" vor einer spanischen Gemeinschaft — oder nichts.
+ * „the“ vor einer spanischen Gemeinschaft — oder nichts.
  *
  * DER ARTIKEL VOR EINEM PLATZHALTER STIMMT NIE FUER ALLE WERTE, und das ist in diesem Haus
- * schon einmal teuer geworden: „a {state}" wurde „a Arizona" und lief seit der ersten
- * US-Kampagne mit. „in Valencian Community" ist dieselbe Klasse — richtig ist „in THE Valencian
- * Community", aber „in the Andalusia" waere falsch.
+ * schon einmal teuer geworden: „a {state}“ wurde „a Arizona“ und lief seit der ersten
+ * US-Kampagne mit. „in Valencian Community“ ist dieselbe Klasse — richtig ist „in THE Valencian
+ * Community", aber „in the Andalusia“ waere falsch.
  *
  * Die Entscheidung haengt am englischen NAMEN, nicht am Platzhalter: sechs der siebzehn
  * Gemeinschaften tragen auf Englisch ein Gattungswort (Community, Country, Islands, Region) und
@@ -145,17 +156,69 @@ const THE_CCAA: ReadonlySet<string> = new Set([
 const artikel = (ccaa: string) => (THE_CCAA.has(ccaa) ? "the " : "");
 
 /**
+ * Die 47 japanischen Praefekturen auf Englisch — die Romanisierung ist aus dem Kanji nicht
+ * ableitbar, also eine Zeile je Praefektur.
+ *
+ * `localizedRegion` loest genau EINE auf (北海道 → Hokkaido) und laesst 46 in japanischer
+ * Schrift stehen. Die Liste ist gegen die Praefekturtabelle der englischen Wikipedia geschnitten
+ * und stimmt EXAKT: 47 Werte im Korpus, 47 in der Liste, keine Abweichung in beide Richtungen
+ * (gemessen 12.10.2026). Der Waechter prueft diesen Schnitt nach, damit ein geaenderter
+ * Kanji-Wert nicht still durchfaellt.
+ *
+ * DAS SUFFIX ENTSCHEIDET DIE FORM, und es ist nicht Kosmetik:
+ *
+ *     道  Hokkaido        1 Wert   — traegt im Englischen KEIN „Prefecture“
+ *     都  Tokyo           1 Wert   — „Tokyo Metropolis“, siehe unten
+ *     府  Kyoto, Osaka    2 Werte  — „… Prefecture“
+ *     県  die uebrigen   43 Werte  — „… Prefecture“
+ *
+ * „Tokyo Metropolis“ statt „Tokyo“: das Praefekturgebiet ist groesser als die Stadt, und zu
+ * Hachioji oder Machida „lies in Tokyo“ zu sagen waere ungenau. Der Auftrag will die
+ * VERWALTUNGSZUORDNUNG, und das ist ihr englischer Name.
+ */
+const JP_PREF_EN: Readonly<Record<string, string>> = {
+  "北海道": "Hokkaido", "青森県": "Aomori", "岩手県": "Iwate", "宮城県": "Miyagi", "秋田県": "Akita",
+  "山形県": "Yamagata", "福島県": "Fukushima", "茨城県": "Ibaraki", "栃木県": "Tochigi", "群馬県": "Gunma",
+  "埼玉県": "Saitama", "千葉県": "Chiba", "東京都": "Tokyo", "神奈川県": "Kanagawa", "新潟県": "Niigata",
+  "富山県": "Toyama", "石川県": "Ishikawa", "福井県": "Fukui", "山梨県": "Yamanashi", "長野県": "Nagano",
+  "岐阜県": "Gifu", "静岡県": "Shizuoka", "愛知県": "Aichi", "三重県": "Mie", "滋賀県": "Shiga",
+  "京都府": "Kyoto", "大阪府": "Osaka", "兵庫県": "Hyogo", "奈良県": "Nara", "和歌山県": "Wakayama",
+  "鳥取県": "Tottori", "島根県": "Shimane", "岡山県": "Okayama", "広島県": "Hiroshima", "山口県": "Yamaguchi",
+  "徳島県": "Tokushima", "香川県": "Kagawa", "愛媛県": "Ehime", "高知県": "Kochi", "福岡県": "Fukuoka",
+  "佐賀県": "Saga", "長崎県": "Nagasaki", "熊本県": "Kumamoto", "大分県": "Oita", "宮崎県": "Miyazaki",
+  "鹿児島県": "Kagoshima", "沖縄県": "Okinawa",
+};
+
+/** Wie viele Praefekturen die Tabelle fuehrt — fuer den Waechter. */
+export const JP_PREF_EN_COUNT = Object.keys(JP_PREF_EN).length;
+
+/**
+ * Die neun japanischen Landesteile auf Englisch.
+ *
+ * **中国 ist die Region CHŪGOKU, nicht „China“.** Das ist die Falle dieser Tabelle: dasselbe
+ * Zeichenpaar heisst im Japanischen beides, und eine maschinelle Uebersetzung schreibt „China“
+ * auf die Seite von Hiroshima. Deshalb steht hier eine kuratierte Zeile und kein Lookup.
+ *
+ * 近畿 ist amtlich „Kinki“, im Englischen aber durchweg „Kansai“ — das ist die Form, die ein
+ * englischer Leser kennt.
+ */
+const JP_CHIHO_EN: Readonly<Record<string, string>> = {
+  "北海道": "Hokkaido", "東北": "Tohoku", "関東": "Kanto", "中部": "Chubu", "近畿": "Kansai",
+  "中国": "Chugoku", "四国": "Shikoku", "九州": "Kyushu", "沖縄": "Okinawa",
+};
+
+/**
  * Die DREI Maghreb-Werte, deren franzoesische Form im Englischen anders heisst.
  *
  * Alle 78 Werte einzeln durchgelesen — 75 sind im Englischen dieselben (Annaba, Batna, Béjaïa,
  * Sétif, Tizi Ouzou, Ariana, Sfax, Casablanca-Settat, Fès-Meknès …), und `localizedRegion`
  * wuerde bei zwoelf davon nur die Diakritika entfernen, was keine Verbesserung ist. Drei sind es
- * nicht, und zwei davon tragen den franzoesischen ARTIKEL, der im Satz zu „the the" fuehren
+ * nicht, und zwei davon tragen den franzoesischen ARTIKEL, der im Satz zu „the the“ fuehren
  * wuerde:
  *
  *     Alger       → Algiers     die englische Form der Provinz
- *     l'Oriental  → Oriental    sonst „the l'Oriental region"
- *     Le Kef      → Kef         sonst „Le Kef Governorate"
+ *     l'Oriental  → Oriental    sonst „the l'Oriental region“
+ *     Le Kef      → Kef         sonst „Le Kef Governorate“
  *
  * Gefunden durch das LESEN der Liste, nicht von einer Regel. Die Menge ist geschlossen (49
  * algerische Provinzen, 10 marokkanische Regionen, 19 tunesische Gouvernorate), und der Waechter
@@ -170,12 +233,12 @@ const MAGHREB_ADM_EN: Readonly<Record<string, string>> = {
 /**
  * Die sechzehn polnischen Woiwodschaften auf Englisch — die etablierten Namen.
  *
- * Der Korpus fuehrt die polnische ADJEKTIVFORM („mazowieckie"), und `localizedRegion` loest nur
- * sechs der sechzehn auf, diese sechs ausserdem uneinheitlich: „Warmia-Masuria" (ohne
- * Ebenenwort), „Kujawsko-Pomorskie" (polnisch gelassen), „Opole Voivodeship" (mit Ebenenwort),
- * „Lubusz", „Podlasie", „Świętokrzyskie". Zehn bleiben polnisch. Deshalb hier eine kuratierte
+ * Der Korpus fuehrt die polnische ADJEKTIVFORM („mazowieckie“), und `localizedRegion` loest nur
+ * sechs der sechzehn auf, diese sechs ausserdem uneinheitlich: „Warmia-Masuria“ (ohne
+ * Ebenenwort), „Kujawsko-Pomorskie“ (polnisch gelassen), „Opole Voivodeship“ (mit Ebenenwort),
+ * „Lubusz“, „Podlasie“, „Świętokrzyskie“. Zehn bleiben polnisch. Deshalb hier eine kuratierte
  * Zeile je Woiwodschaft, in der Form, die englische Nachschlagewerke benutzen, und das
- * Ebenenwort einheitlich am Satz („… Voivodeship").
+ * Ebenenwort einheitlich am Satz („… Voivodeship“).
  *
  * Polen hat sechzehn, die Menge ist also geschlossen — der Waechter zaehlt sie durch und wird
  * rot, wenn der Korpus je einen Wert fuehrt, der hier keine Zeile hat.
@@ -218,13 +281,13 @@ const BR_REGIAO_EN: Readonly<Record<string, string>> = {
 };
 
 /**
- * Das schwedische Laen auf Englisch — „Stockholms län" wird „Stockholm County".
+ * Das schwedische Laen auf Englisch — „Stockholms län“ wird „Stockholm County“.
  *
  * KEINE Exonymtabelle: `localizedRegion` laesst alle 21 Werte unveraendert stehen, also stuende
- * „Västerås lies in Stockholms län" auf einer englischen Seite. Die Umformung ist dagegen
+ * „Västerås lies in Stockholms län“ auf einer englischen Seite. Die Umformung ist dagegen
  * mechanisch und an ALLEN 21 Werten nachgerechnet (der Waechter zaehlt sie durch):
  *
- *     „ län" weg, ein genitivisches „s" am Ende weg, „ County" dran
+ *     „ län“ weg, ein genitivisches „s“ am Ende weg, „ County“ dran
  *
  *     Stockholms län        → Stockholm County
  *     Västra Götalands län  → Västra Götaland County
@@ -233,8 +296,8 @@ const BR_REGIAO_EN: Readonly<Record<string, string>> = {
  *     Kalmar län            → Kalmar County
  *     Örebro län            → Örebro County
  *
- * Das abschliessende „s" abzuwerfen ist bei diesen 21 sicher, weil KEIN schwedischer
- * Laen-Grundname auf „s" endet — die Menge ist geschlossen (Schweden hat 21), also ist das
+ * Das abschliessende „s“ abzuwerfen ist bei diesen 21 sicher, weil KEIN schwedischer
+ * Laen-Grundname auf „s“ endet — die Menge ist geschlossen (Schweden hat 21), also ist das
  * nachpruefbar und nicht geraten. Kommt je ein Name mit echtem Schluss-s hinzu, wird der
  * Waechter rot, und das ist der Zweck seiner Vollzaehlung.
  */
@@ -251,8 +314,8 @@ export function lanEn(lan: string): string {
  * Galicia, Extremadura, La Rioja, Castilla-La Mancha, Ceuta, Melilla sind auch auf Englisch so).
  * ZWEI nicht:
  *
- *     „Canarias"          22 Orte   die Tabelle kennt nur „Islas Canarias" → „Canary Islands"
- *     „Región de Murcia"  15 Orte   der Lookup lehnt praefixgewickelte Namen ab („Region of …"),
+ *     „Canarias“          22 Orte   die Tabelle kennt nur „Islas Canarias“ → „Canary Islands“
+ *     „Región de Murcia“  15 Orte   der Lookup lehnt praefixgewickelte Namen ab („Region of …“),
  *                                   und in der Praxis klappt die Doppelungsregel sie ohnehin ein,
  *                                   weil Murcia eine EINPROVINZ-Gemeinschaft ist
  *
@@ -270,7 +333,7 @@ function admin(place: EnAdminPlace): Admin | undefined {
 
   if (cc === "DE") {
     const land = deStadtFakten(place.slug)?.land;
-    // Die drei Stadtstaaten sind kein „state of X" neben sich selbst: Hamburg liegt nicht im
+    // Die drei Stadtstaaten sind kein „state of X“ neben sich selbst: Hamburg liegt nicht im
     // Bundesland Hamburg, es IST es. Dann sagt diese Schicht nichts.
     if (!land) return undefined;
     if (land === place.name || en(land, cc) === place.name) return undefined;
@@ -280,16 +343,16 @@ function admin(place: EnAdminPlace): Admin | undefined {
   if (cc === "FR" || cc === "RE" || cc === "MQ" || cc === "GP" || cc === "GF" || cc === "YT") {
     const f = frVilleFaits(place);
     if (!f?.dep) return undefined;
-    // Die Nummer traegt die franzoesische SERP ohnehin („06", „2A", „974") und sie ist ein
+    // Die Nummer traegt die franzoesische SERP ohnehin („06“, „2A“, „974“) und sie ist ein
     // eigenes Suchzeichen — auf Englisch steht sie in Klammern, nicht als Wort.
     // KEINE Uebersetzung. Die Departementsnamen sind im Englischen die franzoesischen —
     // und `localizedRegion` bildet sie durch die Exonymtabelle ab, mit zwei grob falschen
     // Ergebnissen von 103 (gemessen am 12.10.2026, jeder Wert einzeln geprueft):
     //
-    //     Nord     → „Northern State"      falsch
-    //     Vienne   → „Vienna"              falsch, und zwar die oesterreichische Stadt
+    //     Nord     → „Northern State“      falsch
+    //     Vienne   → „Vienna“              falsch, und zwar die oesterreichische Stadt
     //
-    // 100 der 103 blieben unveraendert, der dritte („Province Sud" → „South Province", Neu-
+    // 100 der 103 blieben unveraendert, der dritte („Province Sud“ → „South Province“, Neu-
     // kaledonien) ist richtig, aber kein Grund fuer die anderen zwei. Darum woertlich.
     return { where: `the ${f.dep} department${f.num ? ` (${f.num})` : ""}` };
   }
@@ -304,8 +367,8 @@ function admin(place: EnAdminPlace): Admin | undefined {
     const a = esMunicipioAdmin(place);
     if (!a) return undefined;
     // Die PROVINZ woertlich, die GEMEINSCHAFT uebersetzt. Der Grund ist dieselbe Messung:
-    // `localizedRegion` hebt zwei Provinznamen auf die falsche EBENE — „Madrid" wird
-    // „Community of Madrid" und „Valencia" wird „Valencian Community", also stuende da „the
+    // `localizedRegion` hebt zwei Provinznamen auf die falsche EBENE — „Madrid“ wird
+    // „Community of Madrid“ und „Valencia“ wird „Valencian Community“, also stuende da „the
     // province of Valencian Community". Die zehn CCAA-Abbildungen dagegen sind alle richtig
     // (Andalucía → Andalusia, Cataluña → Catalonia, País Vasco → Basque Country …).
     const prov = a.prov;
@@ -318,8 +381,8 @@ function admin(place: EnAdminPlace): Admin | undefined {
     // Entwurf verglich die englische Gemeinschaft mit der spanischen Provinz — und liess damit
     // genau die Faelle durch, die er abfangen sollte:
     //
-    //     „the province of Navarra, in Navarre."              (Navarra == Navarre)
-    //     „the province of Illes Balears, in the Balearic Islands."
+    //     „the province of Navarra, in Navarre.“              (Navarra == Navarre)
+    //     „the province of Illes Balears, in the Balearic Islands.“
     //
     // Gefunden hat das der eigene Waechter, nicht das Lesen. Die Doppelung ist eine Eigenschaft
     // der DATEN — eine Gemeinschaft aus einer einzigen gleichnamigen Provinz —, und die steht in
@@ -340,10 +403,10 @@ function admin(place: EnAdminPlace): Admin | undefined {
   //
   // NICHT dabei, und begruendet:
   //   FI  `maakunta` steht finnisch da, und `localizedRegion` verliert dabei die Diakritika
-  //       („Päijät-Häme" → „Paijat-Hame"). Viele finnische Landschaften haben eine etablierte
+  //       („Päijät-Häme“ → „Paijat-Hame“). Viele finnische Landschaften haben eine etablierte
   //       englische Form (Keski-Suomi = Central Finland, Pohjois-Savo = North Savo), die in
   //       der Tabelle NICHT steht. Das braucht eine eigene 18er-Zuordnung — eigene Iteration.
-  //   GR  `nomos` steht in GRIECHISCHER SCHRIFT und im GENITIV („Αττικής" = „von Attika"),
+  //   GR  `nomos` steht in GRIECHISCHER SCHRIFT und im GENITIV („Αττικής“ = „von Attika“),
   //       36 Werte. Das Feld ist fuer griechische Prosa gebaut und auf Englisch unbrauchbar.
   //   AT  traegt das Bundesland nur INNERHALB der deutschen Prosa (`regionIn: "im Bundesland
   //       Wien"`), kein eigenes Feld. CH traegt ein Kanton-KUERZEL (`kt: "ZH"`), also braucht
@@ -356,7 +419,7 @@ function admin(place: EnAdminPlace): Admin | undefined {
     // fuenf): Region Hovedstaden → Capital Region, Midtjylland → Central Jutland,
     // Nordjylland → North Denmark, Sjælland → Zealand, Syddanmark → South Denmark.
     //
-    // Kein Ebenenwort davor: „the Danish region of Capital Region" waere doppelt. Dafuer der
+    // Kein Ebenenwort davor: „the Danish region of Capital Region“ waere doppelt. Dafuer der
     // Artikel, und NUR fuer den einen Wert, der ein Gattungswort traegt — dieselbe Regel wie
     // bei den spanischen Gemeinschaften, aus demselben Grund.
     const e = en(r, cc);
@@ -365,7 +428,7 @@ function admin(place: EnAdminPlace): Admin | undefined {
   }
 
   if (cc === "PT") {
-    // AUSDRUECKLICH NUR PORTUGAL. `ptCidadeFactos` prueft `PT_CC`, und das ist heute nur „PT" —
+    // AUSDRUECKLICH NUR PORTUGAL. `ptCidadeFactos` prueft `PT_CC`, und das ist heute nur „PT“ —
     // aber die Tabelle warnt in ihrem eigenen Kopf vor genau dem Fall: „ein portugiesischer
     // Distrikt, gesagt ueber eine brasilianische Stadt, waere eine falsche Behauptung". Lagoa,
     // Santo António, Braga und Guarda gibt es auf beiden Seiten des Atlantiks. Also steht die
@@ -373,8 +436,8 @@ function admin(place: EnAdminPlace): Admin | undefined {
     const d = ptCidadeFactos(place)?.distrito;
     if (!d) return undefined;
     // WOERTLICH, mit EINER Ausnahme. Gemessen: 17 der 18 Distrikte bleiben unveraendert und
-    // sind auch auf Englisch so — aber `localizedRegion` macht aus „Beja" „Béja", und das ist
-    // eine TUNESISCHE Stadt. Dieselbe Klasse wie „Vienne" → „Vienna". Nur „Lisboa" hat eine
+    // sind auch auf Englisch so — aber `localizedRegion` macht aus „Beja“ „Béja“, und das ist
+    // eine TUNESISCHE Stadt. Dieselbe Klasse wie „Vienne“ → „Vienna“. Nur „Lisboa“ hat eine
     // echte englische Form.
     const e = d === "Lisboa" ? "Lisbon" : d;
     return { where: `the ${e} district` };
@@ -413,10 +476,10 @@ function admin(place: EnAdminPlace): Admin | undefined {
     if (!f?.estado) return undefined;
     // Alle 27 Staaten einzeln geprueft: 26 bleiben unveraendert, und das ist richtig — die
     // brasilianischen Staatsnamen sind im Englischen dieselben (Bahia, Minas Gerais, Pará,
-    // São Paulo). NUR „Distrito Federal" hat eine englische Form, und der ist auch KEIN Staat,
+    // São Paulo). NUR „Distrito Federal“ hat eine englische Form, und der ist auch KEIN Staat,
     // also bekommt er das Ebenenwort nicht.
     if (f.estado === "Distrito Federal") return { where: "the Federal District" };
-    // „São Paulo lies in the Brazilian state of São Paulo" ist wahr und trotzdem keine Auskunft.
+    // „São Paulo lies in the Brazilian state of São Paulo“ ist wahr und trotzdem keine Auskunft.
     // Betrifft in Brasilien nur DREI Orte (gemessen), also bekommen die die Grossregion allein.
     if (gleich(place.name, f.estado)) {
       const r = BR_REGIAO_EN[f.regiao];
@@ -433,20 +496,20 @@ function admin(place: EnAdminPlace): Admin | undefined {
     const il = trSehirBilgi(place)?.il;
     if (!il) return undefined;
     // WOERTLICH, mit genau EINER Ausnahme. Alle 81 Provinzen einzeln geprueft: 79 bleiben
-    // unveraendert, und `localizedRegion` aendert nur zwei — „İstanbul" → „Istanbul" (richtig,
-    // das IST die englische Form) und „Çanakkale" → „Canakkale" (Diakritikum entfernt, waehrend
-    // „İzmir", „Şanlıurfa" und „Diyarbakır" unveraendert blieben). Diese Inkonsequenz ist der
+    // unveraendert, und `localizedRegion` aendert nur zwei — „İstanbul“ → „Istanbul“ (richtig,
+    // das IST die englische Form) und „Çanakkale“ → „Canakkale“ (Diakritikum entfernt, waehrend
+    // „İzmir“, „Şanlıurfa“ und „Diyarbakır“ unveraendert blieben). Diese Inkonsequenz ist der
     // Grund, es NICHT der Tabelle zu ueberlassen: türkische Provinznamen tragen im Englischen
     // ihre Zeichen, und nur Istanbul hat eine eigene englische Schreibung.
     //
-    // „<Name> Province" ist die englische Standardform fuer einen türkischen il, und sie
+    // „<Name> Province“ ist die englische Standardform fuer einen türkischen il, und sie
     // braucht keinen Artikel.
     // UND HIER SCHWEIGT DIE SCHICHT FUER EIN DRITTEL DER ORTE, und das ist Absicht: in der
-    // Tuerkei traegt JEDE Provinz den Namen ihrer Hauptstadt. „Ankara lies in Ankara Province"
+    // Tuerkei traegt JEDE Provinz den Namen ihrer Hauptstadt. „Ankara lies in Ankara Province“
     // ist wahr und trotzdem keine Auskunft — die Ueberschrift sagt schon „Weather in Ankara,
     // Turkey". Gemessen: 64 der 192 Orte mit Fiche (33,3 %) sind dieser Fall, und sie bekommen
     // nichts statt einer Tautologie. Ein Satz, der nichts sagt, ist kein Gewinn, sondern
-    // genau das, was der Auftrag „minderwertig" nennt.
+    // genau das, was der Auftrag „minderwertig“ nennt.
     if (gleich(place.name, il)) return undefined;
     return { where: `${il === "İstanbul" ? "Istanbul" : il} Province` };
   }
@@ -458,16 +521,16 @@ function admin(place: EnAdminPlace): Admin | undefined {
   //
   //   MAGHREB  78 Werte, FRANZOESISCH — und das IST die englische Schreibung marokkanischer,
   //            algerischer und tunesischer Regionen. `localizedRegion` entfernt bei 12 von 78
-  //            nur die Diakritika („Fès-Meknès" → „Fes-Meknes"), also woertlich. ← hier
-  //   PL       16 Werte, polnische ADJEKTIVFORM („mazowieckie"). Sechs uebersetzt die Tabelle,
-  //            und zwar inkonsistent („Warmia-Masuria" gegen „Kujawsko-Pomorskie" gegen „Opole
+  //            nur die Diakritika („Fès-Meknès“ → „Fes-Meknes“), also woertlich. ← hier
+  //   PL       16 Werte, polnische ADJEKTIVFORM („mazowieckie“). Sechs uebersetzt die Tabelle,
+  //            und zwar inkonsistent („Warmia-Masuria“ gegen „Kujawsko-Pomorskie“ gegen „Opole
   //            Voivodeship"), zehn bleiben polnisch. Also eine kuratierte 16er-Tabelle. ← hier
-  //   RU       82 Werte, und **50 bleiben KYRILLISCH** („Новосибирская область"). Die 32
-  //            uebersetzten sind ausserdem uneinheitlich: „Krasnodar Krai" gegen „Stavropol
-  //            Kray", „Bashkortostan Republic" gegen „Dagestan", und „Амурская область" wird
-  //            „Amur" ohne Ebenenwort. Das braucht eine kuratierte 82er-Tabelle mit einer
+  //   RU       82 Werte, und **50 bleiben KYRILLISCH** („Новосибирская область“). Die 32
+  //            uebersetzten sind ausserdem uneinheitlich: „Krasnodar Krai“ gegen „Stavropol
+  //            Kray", „Bashkortostan Republic“ gegen „Dagestan“, und „Амурская область“ wird
+  //            „Amur“ ohne Ebenenwort. Das braucht eine kuratierte 82er-Tabelle mit einer
   //            Namenskonvention — eigene Iteration, und sie nuetzt JEDER russischen Seite.
-  //   JA       47 Werte, und **46 bleiben in japanischer Schrift** („宮城県"). Die Romanisierung
+  //   JA       47 Werte, und **46 bleiben in japanischer Schrift** („宮城県“). Die Romanisierung
   //            ist aus dem Kanji nicht ableitbar, also 47 Zeilen Tabelle — eigene Iteration.
 
   if (cc === "MA" || cc === "DZ" || cc === "TN") {
@@ -486,10 +549,63 @@ function admin(place: EnAdminPlace): Admin | undefined {
     const woj = plMiastoFakty(place)?.woj;
     if (!woj) return undefined;
     const en2 = PL_WOJ_EN[woj];
-    // Kein Rueckfall auf die polnische Adjektivform: „Rybnik lies in the śląskie Voivodeship"
+    // Kein Rueckfall auf die polnische Adjektivform: „Rybnik lies in the śląskie Voivodeship“
     // waere halb englisch. Fehlt eine Zeile, schweigt die Schicht — und der Waechter zaehlt
-    // alle 16 durch, damit „fehlt" nicht unbemerkt bleibt.
+    // alle 16 durch, damit „fehlt“ nicht unbemerkt bleibt.
     return en2 ? { where: `${en2} Voivodeship` } : undefined;
+  }
+
+  // ── ITERATION 5 (12.10.2026): die sechs lusofonen Laender ───────────────────────────────
+  //
+  // 169 der 175 Sitemap-Orte dieser sechs Laender haben eine Fiche — mehr als die Tuerkei.
+  // Aufgeschluesselt: AO 98 von 103, MZ 54 von 55, GW 11 von 11, CV 3, TL 2, ST 1.
+  //
+  // WOERTLICH, wie beim Maghreb: alle 61 `div`-Werte einzeln geprueft, 57 bleiben unveraendert
+  // und sind auch auf Englisch so (Luanda, Bengo, Huambo, Cuando Cubango, Cuanza Sul, Cabinda,
+  // Uíge, Malanje, Lunda Norte …). `localizedRegion` aendert vier, und ZWEI davon falsch:
+  //
+  //     Zambézia → Zambezia     nur Diakritika entfernt
+  //     Huíla    → Huila        dasselbe
+  //     Díli     → Dili         dasselbe
+  //     Bié      → „Bíe“        DER AKZENT WANDERT — die Tabelle hat dort einen Dreher
+  //
+  // Das Ebenenwort steht im Korpus als `divTipo` und ist je Land eindeutig: AO und MZ fuehren
+  // Provinzen, GW Regionen, TL Munizipien, CV und ST Inseln.
+  if (cc === "AO" || cc === "MZ" || cc === "CV" || cc === "GW" || cc === "ST" || cc === "TL") {
+    const f = lusoCidadeFactos(place);
+    if (!f?.div) return undefined;
+    if (gleich(place.name, f.div)) return undefined;
+    switch (f.divTipo) {
+      case "província":
+        return { where: `the ${f.div} province` };
+      case "região":
+        return { where: `the ${f.div} region` };
+      case "município":
+        return { where: `the municipality of ${f.div}` };
+      case "ilha":
+        // Siehe `nichtLiesIn`: „lies in the island of“ waere falsch.
+        return { where: `the island of ${f.div}`, nichtLiesIn: true };
+    }
+  }
+
+  if (cc === "JP") {
+    const f = jaStadtFakten(place);
+    if (!f?.pref) return undefined;
+    const pref = JP_PREF_EN[f.pref];
+    // Kein Rueckfall auf die japanische Schrift: „Himeji lies in 兵庫県“ waere kein englischer
+    // Satz. Fehlt eine Zeile, schweigt die Schicht, und der Waechter zaehlt alle 47 durch.
+    if (!pref) return undefined;
+    if (gleich(place.name, pref)) return undefined;
+    const suffix = f.pref.slice(-1);
+    const einheit = suffix === "道" ? pref : suffix === "都" ? `${pref} Metropolis` : `${pref} Prefecture`;
+    const region = JP_CHIHO_EN[f.chiho];
+    // Die Region als zweite Ebene — dieselbe Entscheidung wie in Brasilien, und derselbe
+    // Vorbehalt: 273 der Orte liegen im Kanto, sie traegt also wenig Vielfalt. Sie bleibt,
+    // weil sie eine wahre zweite Auskunft ist. Nicht doppelt nennen: in Hokkaido und auf
+    // Okinawa heissen Praefektur und Landesteil gleich.
+    return {
+      where: region && region !== pref ? `${einheit}, in the ${region} region` : einheit,
+    };
   }
 
   if (cc === "NL") {
@@ -532,7 +648,11 @@ export function enAdminPhrase(
   const a = admin(place);
   if (!a) return undefined;
   const key = place.slug?.toLowerCase() || place.name.toLowerCase();
-  return FORMS[stableHash(key, "en-admin") % FORMS.length](cityLoc ?? place.name, a.where);
+  // Bei einer Insel faellt Fassung 0 („lies in“) weg, siehe `nichtLiesIn`. Gezogen wird dann aus
+  // den uebrigen, und zwar MIT demselben Streuwert — nicht einfach die erste, sonst traegt jede
+  // der vier Inselseiten dieselbe Fassung.
+  const erlaubt = a.nichtLiesIn ? FORMS.slice(1) : FORMS;
+  return erlaubt[stableHash(key, "en-admin") % erlaubt.length](cityLoc ?? place.name, a.where);
 }
 
 /** Fuer den Waechter: traegt dieser Ort ueberhaupt ein Verwaltungsfeld? */
