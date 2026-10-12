@@ -60,7 +60,7 @@ Computer zusätzlich: 7 nicht zusammengesetzte Animationen · erzwungener dynami
 
 Erstbesuch, brotli (= was wirklich über die Leitung geht) und roh (= was geparst werden muss):
 
-| Ansicht | HTML br | HTML roh | #JS | **JS br** | **JS roh** | ISR-Cache |
+| Ansicht | HTML br | HTML roh | #JS | **JS br** | **JS roh** | `x-nextjs-cache` |
 |---|---|---|---|---|---|---|
 | `/` | 57 K | 426 K | 29 | 1.069 K | 3.434 K | HIT |
 | `/de` | 63 K | 441 K | 29 | 1.075 K | 3.450 K | HIT |
@@ -78,6 +78,10 @@ Erstbesuch, brotli (= was wirklich über die Leitung geht) und roh (= was gepars
 | `/weather-compare` | 36 K | 219 K | 28 | 1.111 K | 3.614 K | — |
 | **`/travel-weather`** | 38 K | 250 K | 27 | **3.211 K** | **12.533 K** | — |
 
+Die letzte Spalte ist der **Next-ISR**-Zustand und schwankt (siehe B1). Die Schicht, die den
+Besucher wirklich trifft, ist die nginx-Kante in `X-Cache-Status` — dort ist der erste Aufruf
+jeder dieser URLs MISS und kostet 1,9–3,0 s.
+
 Zum Vergleich: der Median einer Seite im Web liegt bei etwa 600 KB JS roh. Die dünnste Ansicht
 hier liegt bei 2,9 MB, die dickste bei 12,5 MB.
 
@@ -85,32 +89,45 @@ hier liegt bei 2,9 MB, die dickste bei 12,5 MB.
 
 ## 2. Befunde, nach Wirkung sortiert
 
-### B1 — Der ISR-Cache wird für den langen Schwanz NIE geschrieben
+### B1 — Keine der beiden Cache-Schichten hält den langen Schwanz
 
-**Messung.** `/weather/germany/hamburg`, fünfmal hintereinander mit einer Sekunde Abstand:
-`x-nextjs-cache: MISS` — **5 von 5**. `/de` im selben Lauf: `HIT` — 3 von 3.
-Ebenso dauerhaft MISS: `/weather/germany/berlin`, `/weather/germany/berlin/tomorrow`,
-`/weather-cities`, `/pollen`, `/weather-map`, `/es`, `/it`, `/pl`, `/tr`, `/ru`.
+> **Korrigiert am 12.10.2026, nach der Erstfassung.** Die erste Messung sah nur
+> `x-nextjs-cache` und schloss daraus „der ISR-Eintrag wird NIE geschrieben". Das war zu früh
+> geurteilt: nachgemessen mit **beiden** Cache-Kopfzeilen liefert `/weather/germany/berlin`
+> inzwischen `x-nextjs-cache: HIT`, wo es vorher fünfmal MISS lieferte. Der Eintrag wird also
+> geschrieben — er wird nur wieder verdrängt. Und die Schicht, die den Besucher tatsächlich
+> trifft, war in der ersten Messung gar nicht abgefragt: die **nginx-Kante**, die ihren Zustand
+> in `X-Cache-Status` nennt.
 
-**Was das heißt.** Die Route ist korrekt konfiguriert — `web/src/app/(en)/weather/[...slug]/page.tsx`
-setzt `export const revalidate = 1800`, hat `generateStaticParams` und liest **keine** dynamische
-API (kein `headers()`, `cookies()`, `searchParams`). `generateStaticParams` rendert aber nur
-`topCityParams(50)` vor; alles andere soll bei der ersten Anfrage gerendert und **dann gecacht**
-werden. Genau dieser Schreibvorgang findet nicht statt. Was HIT liefert, ist ausnahmslos zur
-Bauzeit vorgerendert.
+**Messung**, dreimal dieselbe URL hintereinander, beide Kopfzeilen:
 
-Folge: **jede einzelne der ~131.735 Sitemap-URLs wird bei jedem einzelnen Aufruf neu
-serverseitig gerendert.** Das ist die Erklärung für TTFB 2,9 s im Feld und für dessen starke
-Schwankung — in meinen Messungen zwischen 0,28 s und 1,28 s für dieselbe URL, im Browser 2,5 s.
+| URL | L1 | L2 | L3 |
+|---|---|---|---|
+| `/weather/germany/hamburg` | 1,87 s · nextjs MISS · edge **MISS** | 0,50 s · edge **HIT** | 0,63 s · edge HIT |
+| `/weather-cities` | 2,96 s · nextjs MISS · edge **MISS** | 0,21 s · edge **HIT** | 0,21 s · edge HIT |
+| `/weather/germany/berlin` | 2,42 s · nextjs HIT · edge **MISS** | 0,23 s · edge **HIT** | 0,36 s · edge HIT |
+| `/pollen` | 0,38 s · nextjs MISS · edge MISS | 0,69 s · edge HIT | 0,33 s · edge HIT |
 
-**Verdächtige, in dieser Reihenfolge zu prüfen.** `web/cache-handler.cjs` ist Redis-gestützt und
-in `next.config.ts` nur gesetzt, wenn `REDIS_URL` da ist; bei Nichterreichbarkeit fällt er
-bewusst auf eine In-Memory-Map zurück — zusammen mit `cacheMaxMemorySize: 0` heißt das: wenn
-Redis die Schreibvorgänge nicht annimmt, wird **nirgends** gecacht. Redis läuft mit
-`--maxmemory 384mb --maxmemory-policy allkeys-lru`; der Kopfkommentar des Handlers dokumentiert
-bereits gemessen, dass **94 MiB des Redis-Prozesses im Swap** liegen. 384 MB LRU gegen 131.735
-Seiten heißt außerdem: selbst bei funktionierendem Schreibpfad fliegt fast jeder Eintrag sofort
-wieder raus.
+**Der Befund steht damit klarer da als vorher:** ein kalter Fehlschlag kostet **1,9–3,0 s TTFB**,
+ein Treffer **0,2–0,6 s**. Das ist der Faktor zehn, und CrUX misst im Feld **2,9 s** — also
+bekommt praktisch jeder echte Besucher den kalten Fall.
+
+**Warum er ihn bekommt — nachgerechnet, nicht vermutet.** `deploy/nginx.conf` setzt für die
+HTML-Zone `max_size=256m inactive=600s` und `proxy_cache_valid 200 5m`. Gespeichert wird
+**unkomprimiert**, weil die Konfiguration `proxy_set_header Accept-Encoding ""` setzt und selbst
+komprimiert — ein Objekt ist also das rohe HTML: 426 KB (Startseite), 579 KB (Ortsseite), 641 KB
+(`/weather-countries`). Bei ~450 KB im Mittel fasst die Zone rund **570 Seiten**. Das Sitemap
+zählt **131.735 URLs**. Die Trefferwahrscheinlichkeit für einen zufälligen Besucher ist damit
+nahe null, und sie wäre es auch mit perfekter Verweildauer.
+
+**Die zweite Schicht kann das nicht auffangen, und zwar nachweislich nicht.** Der ISR-Cache liegt
+in Redis (`web/cache-handler.cjs`). Die Größenhistorie steht vollständig in
+`docker-compose.override.yml`, und sie ist dreimal gemessen worden: 1536 mb, dann 1024 mb, dann
+384 mb. Bei **jeder** Größe lag der größere Teil im Swap (gemessen: 122 MB resident von 1.024 MB),
+die Trefferquote stand bei 53 %, und die großen Fassungen erzeugten Swap-Stürme, die den
+JDBC-Pool der API aushungerten. Der Host ist strukturell überbucht. **RAM ist für 131.735 große,
+kalte Objekte die falsche Schicht** — und „maxmemory erhöhen", was die Erstfassung dieses Plans
+als Option nannte, ist auf diesem Host bereits dreimal versucht und dreimal verworfen worden.
 
 ### B2 — Eine serverseitige Datentabelle liegt im Client-Bundle jeder Seite
 
@@ -300,29 +317,47 @@ Reihenfolge nach **Wirkung auf die Felddaten je Aufwand**. P0 adressiert das, wa
 Core-Web-Vitals heute reißt (TTFB → LCP). P1 adressiert die Laborwerte (TBT, LCP mobil). P2 ist
 Aufräumen mit messbarem, aber kleinerem Ertrag.
 
-### P0-1 — ISR-Cache wieder zum Schreiben bringen
-**Befund:** B1 · **Wirkt auf:** TTFB, LCP (Feld, alle Ansichten) · **Aufwand:** klein bis mittel
-· **Risiko:** niedrig
+### P0-1 — Die nginx-Kante auf die Seitenzahl der Website auslegen
+**Befund:** B1 · **Wirkt auf:** TTFB, LCP (Feld, alle Ansichten) · **Aufwand:** klein ·
+**Risiko:** niedrig · **Status: umgesetzt am 12.10.2026, noch nicht ausgerollt**
 
-1. Nachsehen, **ob** geschrieben wird: im Container `redis-cli --scan --pattern 'weathervio:isr:*' | head`
-   und `INFO stats` (`keyspace_hits`, `keyspace_misses`, `evicted_keys`). `evicted_keys` hoch bei
-   384 MB gegen 131.735 Seiten ist die wahrscheinlichste Antwort.
-2. Fehlschläge im Schreibpfad sichtbar machen: `cache-handler.cjs` verschluckt jeden Redis-Fehler
-   bewusst. Einen Zähler/Log auf den `set`-Pfad legen, sonst bleibt die Diagnose Raten.
-3. Je nach Ergebnis:
-   * **Eviction:** `REDIS_MAXMEMORY` anheben (der Kommentar in `docker-compose.override.yml`
-     dokumentiert, dass 512 MB bereits einmal thrashte — also gegen den Host-RAM entscheiden,
-     nicht blind erhöhen) **oder** den ISR-Cache vom Redis auf Platte legen. Bei dieser
-     Seitenzahl ist Platte die passendere Schicht: die Einträge sind groß, kalt und gut
-     komprimierbar.
-   * **Swap:** das ist ein Host-Speicherproblem und gehört zu [[archive-host-tail-latency-502]].
-4. **Abnahme:** `/weather/germany/hamburg` dreimal hintereinander → der zweite und dritte Aufruf
-   müssen `x-nextjs-cache: HIT` liefern. Dieselbe Prüfung für je eine Ansicht aus `/pollen`,
-   `/weather-cities`, `/es`.
+Platte statt RAM, und zwar auf derselben Maschine, auf der die Sitemap-Zone mit 6 GB seit
+Längerem beweist, dass genau das hier funktioniert. Der Host hat ~59 GB frei.
 
-**Erwartung:** TTFB fällt für die Trefferfälle auf die reine Auslieferungszeit. Das ist der
-einzige Einzelschritt im Plan, der die **4,9 s LCP im Feld** unmittelbar angeht — 2,9 s davon
-sind TTFB.
+Geändert in `deploy/nginx.conf`:
+
+| | vorher | nachher | Wirkung |
+|---|---|---|---|
+| `max_size` | 256 m | **12 g** | ~570 → **~27.000** Seiten bei ~450 KB je Objekt |
+| `inactive` | 600 s | **7 d** | ohne das wirft nginx jeden Eintrag nach 10 min ohne Zugriff weg, unabhängig von seiner Gültigkeit — die Vergrößerung allein wäre wirkungslos geblieben |
+| `proxy_cache_valid 200` | 5 m | **30 m** | die Kante behauptete **sechsmal** kürzer frisch zu sein, als der Ursprung überhaupt neu rendert |
+
+Der letzte Punkt ist der, der am ehesten nach einem Frischeverlust aussieht und keiner ist: die
+Seiten tragen `export const revalidate = 1800` und senden `s-maxage=1800`. Next erzeugt also
+höchstens alle 30 Minuten eine neue Fassung — fünf von sechs Kanten-Erneuerungen holten damit
+eine **byte-gleiche** Seite. 30 Minuten gleicht die Kante an die Zusage der Anwendung an, sie
+erfindet keine Frische dazu. `proxy_cache_background_update on` und
+`proxy_cache_use_stale updating` standen schon da: ein abgelaufener Eintrag geht sofort raus,
+während nginx im Hintergrund erneuert — kein Besucher wartet je auf eine Erneuerung.
+
+`keys_zone` bleibt bei `10m`. Das trägt ~80.000 Schlüssel, also deutlich mehr als die ~27.000
+Objekte, und kostet damit **kein zusätzliches RAM** auf einem Host, der keines hat.
+
+**Zwei Folgen, die dazugehören.** `/var/cache/nginx` ist kein Volume, und
+`deploy/post-deploy-cache.sh` leert die Zone nach jedem Deploy — es **muss** das tun, weil ein
+Rumpf der Vorgängerversion auf Chunk-Adressen zeigt, die es im neuen Abbild nicht mehr gibt. Die
+Kante ist nach jedem Deploy also kalt; der Hinweis steht jetzt im Skript. Das ist kein Grund,
+kleiner zu cachen — es ist einer, nicht ohne Not zu deployen.
+
+**Abnahme nach dem Ausrollen:** `/weather/germany/hamburg` dreimal, dann nach einer Stunde noch
+einmal — der vierte Aufruf muss weiterhin `X-Cache-Status: HIT` liefern (heute wäre er längst
+verdrängt). Dazu im Proxy `du -sh /var/cache/nginx/wv` beobachten: die Zone soll wachsen und
+unter 12 GB bleiben.
+
+**Nicht geprüft, und das muss vor dem Ausrollen passieren:** `nginx -t`. Docker läuft auf dieser
+Maschine nicht, die Konfiguration konnte hier also nicht gegengelesen werden. `deploy/vps-update.sh`
+hat dafür ein eigenes Tor — es baut das Proxy-Abbild und testet die Konfiguration, **bevor** es
+die Flotte anfasst. Das ist das Netz; es ersetzt nicht, dass man beim Deploy hinsieht.
 
 ### P0-2 — `place-i18n` aus dem Client-Bundle lösen
 **Befund:** B2 · **Wirkt auf:** TBT, FCP, LCP (alle Ansichten) · **Aufwand:** mittel ·
@@ -442,7 +477,7 @@ sich erst, wenn P0 und P1 stehen — vorher ist es Rauschen.
 
 | Schritt | TTFB | LCP Feld | LCP Labor mobil | TBT | Aufwand |
 |---|---|---|---|---|---|
-| **P0-1** ISR-Cache | ●●● | ●●● | ○ | ○ | klein–mittel |
+| **P0-1** nginx-Kante | ●●● | ●●● | ○ | ○ | **klein** |
 | **P0-2** `place-i18n` | ○ | ●● | ●● | ●●● | mittel |
 | **P0-3** Hero AVIF/WebP | ○ | ●● | ●●● | ○ | klein |
 | P1-1 Textkorpora | ○ | ● | ●● | ●● | mittel |
