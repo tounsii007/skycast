@@ -45,8 +45,41 @@
 //
 // ERZEUGT aus der Ortsdatenbank (scratchpad/gen-districts.js), nicht von Hand getippt.
 
+//
+// ── DREI SATZFORMEN, UND DER HAUFEN VERTEILT SIE REIHUM (12.10.2026, v1.41.23) ────────────
+//
+// Gemessen am 12.10.2026 waren die Berliner Bezirke mit **42,2 % bereinigter Aehnlichkeit** die
+// schwaechste von fuenf gemessenen Ortsgruppen — schwaecher als Manchester (28,7 %), das Valley
+// (32,2 %) und das Ruhrgebiet (34,3 %). Der Grund ist kein Zufall, sondern diese Datei: zwei
+// Bezirke derselben Stadt haben dasselbe Wetter aus demselben Modellpunkt, dieselbe Region,
+// dasselbe Land, und alles, was sie unterscheidet, waren DREI VARIABLEN in EINER Satzform.
+//
+// Und der Haufen ist gross: Paris traegt 157 Zeilen, Madrid 111, Toronto und Barcelona je 78,
+// Tokyo 75, London 73, New York 67, Berlin 59. Einhundertsiebenundfuenfzig Seiten mit einem
+// Satz, der sich nur in Zahl und Himmelsrichtung unterscheidet.
+//
+// Die Fassung kommt deshalb NICHT aus einer Streufunktion ueber den Slug — bei drei Fassungen
+// und 157 Geschwistern teilt dann immer ein Drittel die Form, und zwar beliebig verteilt. Sie
+// wird fuer den GANZEN Haufen reihum vergeben, geordnet nach **Himmelsrichtung, dann
+// Entfernung, dann Slug**. Diese Ordnung ist der Punkt: die zwei Zeilen, die sich am aehnlichsten
+// sind, liegen in derselben Richtung und etwa gleich weit draussen — also stehen sie in der
+// Ordnung NEBENEINANDER und bekommen garantiert verschiedene Formen. Eine Ordnung nach Slug
+// haette genau das nicht geleistet.
+//
+// Warum kein `neighbour-form.ts` wie bei den us/gb/au-Fichen: dessen Nachbarliste kommt von
+// `nearbyCities`, und die hat einen Einwohnerboden (`SECONDARY_CITY_MIN_POP`), weil sie sonst in
+// die eigenen Bezirke der Seitenstadt entartet. Auf einer Bezirksseite enthaelt sie deshalb
+// gerade NICHT die Geschwisterbezirke — das Werkzeug kann hier nicht greifen. Der Haufen steht
+// dafuer vollstaendig in dieser Tabelle und braucht keinen Abruf.
+//
+// WAS DAMIT NICHT GELOEST IST: die zweite gerechnete GROESSE, die der Plan als P2 nennt. Die
+// Hoehe ueber dem Stadtzentrum waere die richtige — `places.elevation` steht in der DB
+// (`INTEGER, metres, NULL if unknown`) —, aber das Frontend liest die Spalte nirgends, und die
+// Tabelle hier ist aus der DB erzeugt. Das braucht entweder einen DB-Lauf oder ein neues
+// API-Feld und ist damit ein eigener Schritt, keine Zeile hier.
 /** Lage eines Ortes ohne eigenen Absatz: Bezugsstadt, Richtung, Entfernung in km. */
 import { fmtNum } from "@/lib/units";
+import { stableHash } from "./stable-hash";
 
 export interface EnSituation {
   /** Die groessere Bezugsstadt, bereits in ihrer englischen Schreibweise. */
@@ -3194,6 +3227,61 @@ export function enSituation(countryCode: string | undefined, slug: string | unde
 export const EN_SITUATION_COUNT = Object.keys(SITUATIONS).length;
 
 /**
+ * Die drei Formen. Jede sagt DASSELBE und behauptet NICHTS: Name, Entfernung, Himmelsrichtung,
+ * Bezugsstadt — kein Wort ueber das Wetter, kein Wort ueber Zugehoerigkeit. `dist` ist entweder
+ * „about 6.2 km" oder „less than a kilometre", darum steht in Form 2 ein „to the" davor und in
+ * Form 1 und 3 nicht: „sits less than a kilometre to the north" und „lies less than a kilometre
+ * north of" sind beide richtig, „sits less than a kilometre north" waere es nicht.
+ */
+const FORMS: ReadonlyArray<(r: { name: string; dist: string; dir: string; city: string }) => string> = [
+  (r) => `${r.name} lies ${r.dist} ${r.dir} of the centre of ${r.city}.`,
+  (r) => `Measured from the centre of ${r.city}, ${r.name} sits ${r.dist} to the ${r.dir}.`,
+  (r) => `The coordinates this page uses for ${r.name} are ${r.dist} ${r.dir} of the centre of ${r.city}.`,
+];
+
+/** Wie viele Formen es gibt — fuer den Waechter und fuer die Messung. */
+export const EN_SITUATION_FORMS = FORMS.length;
+
+// Haufen → Fassung je Schluessel. EINMAL bei der ersten Frage gebaut, nicht bei jedem Aufruf:
+// die Tabelle hat 3.125 Zeilen, und jede Seite fragt genau einmal.
+let formByKey: Map<string, number> | null = null;
+
+/** Die Fassung dieses Eintrags — reihum ueber den Haufen seiner Bezugsstadt. */
+export function enSituationForm(key: string): number {
+  if (!formByKey) {
+    const haufen = new Map<string, string[]>();
+    for (const [k, s] of Object.entries(SITUATIONS)) {
+      // Der Haufen ist (Land, Bezugsstadt): gleichnamige Bezugsstaedte in zwei Laendern sind
+      // zwei Haufen, und ihre Zeilen stehen nie auf derselben Seite nebeneinander.
+      const hk = `${k.slice(0, k.indexOf("/"))}|${s.city}`;
+      const liste = haufen.get(hk);
+      if (liste) liste.push(k);
+      else haufen.set(hk, [k]);
+    }
+    formByKey = new Map();
+    for (const [hk, keys] of haufen) {
+      // Richtung, dann Entfernung, dann Slug — eine TOTALE Ordnung, damit das Ergebnis nicht
+      // von der Aufzaehlungsreihenfolge des Objekts abhaengt, und eine, in der die zwei
+      // aehnlichsten Zeilen NEBENEINANDER landen (siehe Kopf).
+      keys.sort((a, b) => {
+        const sa = SITUATIONS[a];
+        const sb = SITUATIONS[b];
+        return (
+          (sa.dir < sb.dir ? -1 : sa.dir > sb.dir ? 1 : 0) ||
+          sa.km - sb.km ||
+          (a < b ? -1 : a > b ? 1 : 0)
+        );
+      });
+      // Der Versatz haengt am Haufen, nicht an der Zeile: sonst begaenne JEDE Stadt mit Form 0,
+      // und die erste Zeile jedes Haufens traege weltweit dieselbe.
+      const versatz = stableHash(hk) % FORMS.length;
+      keys.forEach((k, i) => formByKey!.set(k, (versatz + i) % FORMS.length));
+    }
+  }
+  return formByKey.get(key) ?? 0;
+}
+
+/**
  * Der Satz — EINER, und er sagt nur, wo der Ort liegt.
  *
  * Dieselbe Enthaltsamkeit wie `frQuartierPhrase`: kein Wort ueber das Wetter, kein Wort
@@ -3218,15 +3306,18 @@ export function enSituationPhrase(
   const name = cityLoc ?? place.name;
   // Unter einem Kilometer ist eine Zahl mit einer Nachkommastelle Scheingenauigkeit.
   const dp = s.km < 10 ? 1 : 0;
-  return s.km < 1
-    ? `${name} lies less than a kilometre ${s.dir} of the centre of ${s.city}.`
-    // `fmtNum` STATT `toFixed`, und das ist keine Kosmetik: die Ratsche in
-    // lib/decimal-separator.guard verbietet einen interpolierten `toFixed`-Wert vor einer
-    // Einheit, weil das Dezimaltrennzeichen dann nicht lokalisiert. Gemeldet wurde genau
-    // diese Zeile beim ersten Volllauf nach v1.41.14 — die Schicht ist zwar englisch
-    // verriegelt (`lang !== "en"` oben), aber eine Ausnahme fuer eine Zahl vor einer Einheit
-    // ist teurer als der richtige Aufruf. Beide Stellenzahlen sind gesetzt, damit die Ausgabe
-    // ZEICHENGLEICH bleibt: `toFixed(1)` fuellt auf („5.0 km"), `maximumFractionDigits`
-    // allein wuerde kuerzen.
-    : `${name} lies about ${fmtNum(s.km, "en", { minimumFractionDigits: dp, maximumFractionDigits: dp })} km ${s.dir} of the centre of ${s.city}.`;
+  const dist =
+    s.km < 1
+      ? "less than a kilometre"
+      // `fmtNum` STATT `toFixed`, und das ist keine Kosmetik: die Ratsche in
+      // lib/decimal-separator.guard verbietet einen interpolierten `toFixed`-Wert vor einer
+      // Einheit, weil das Dezimaltrennzeichen dann nicht lokalisiert. Gemeldet wurde genau
+      // diese Zeile beim ersten Volllauf nach v1.41.14 — die Schicht ist zwar englisch
+      // verriegelt (`lang !== "en"` oben), aber eine Ausnahme fuer eine Zahl vor einer Einheit
+      // ist teurer als der richtige Aufruf. Beide Stellenzahlen sind gesetzt, damit die Ausgabe
+      // ZEICHENGLEICH bleibt: `toFixed(1)` fuellt auf („5.0 km"), `maximumFractionDigits`
+      // allein wuerde kuerzen.
+      : `about ${fmtNum(s.km, "en", { minimumFractionDigits: dp, maximumFractionDigits: dp })} km`;
+  const key = `${place.countryCode!.toLowerCase()}/${place.slug!.toLowerCase()}`;
+  return FORMS[enSituationForm(key)]({ name, dist, dir: s.dir, city: s.city });
 }
