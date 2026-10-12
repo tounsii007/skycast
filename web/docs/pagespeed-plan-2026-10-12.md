@@ -402,33 +402,64 @@ billiger, dass der Cache dahinter größer ist.
 
 ---
 
-### B13 — Die drei Textkorpora, jeder mit eigenem Einstieg (und einer trifft jede Seite)
+### B13 — Die drei Textkorpora, jeder mit eigenem Einstieg
 
-B3 nannte zwei Datenchunks auf `/travel-weather`. Beim Nachverfolgen der Importpfade kamen
-**drei** Lecks heraus, und das dritte steht im Rahmen jeder Seite.
+> **Korrigiert am 12.10.2026**, nachdem die P0-2-Sitzung gegengemessen hat. Die Erstfassung
+> behauptete, `travel-data.ts` hänge über `Sidebar.tsx` am Rahmen **jeder** Seite, mit 19
+> Client-Pfaden. Das war ein **Werkzeugfehler**: mein Importgraph zählte `import type` mit.
+> `Sidebar.tsx:17` lautet `import type { Destination } from "@/lib/travel-data";` — TypeScript
+> löscht das beim Bauen, es landet kein Byte im Bündel. Nachgemessen mit ausgeschlossenen
+> Typ-Importen sind es **4 echte Pfade auf drei Ansichten**, und die Shell ist keiner davon.
+> Das ist der Unterschied zwischen einem globalen Leck und einer Kleinigkeit.
 
 Verfolgt wurde rückwärts vom Datenmodul bis zum nächsten `"use client"`-Modul
-(`scratchpad/clientgraph.py`, statische Importe, Re-Exporte und `import()`):
+(`scratchpad/clientgraph.py`; statische Importe, Re-Exporte und `import()`, **ohne** reine
+Typ-Importe):
 
-```
-lib/travel-blurbs-data-de.ts   <- lib/travel-blurbs.ts   <- components/travel/TravelExplorer.tsx
-lib/seo/view-seo-locales.ts    <- lib/seo/view-seo.ts    <- components/seo/ViewIntro.tsx
-                                                          <- components/seo/ViewFaq.tsx
-lib/travel-data.ts             <- components/shell/Sidebar.tsx   (und 18 weitere)
-```
+| Korpus | Quellgröße | echte Client-Pfade | nur-Typ-Importeure |
+|---|---|---|---|
+| `lib/travel-blurbs-data-*.ts` (33 Dateien) | 6,2 MB | **1** — `travel-blurbs.ts` ← `travel/TravelExplorer.tsx` | 0 |
+| `lib/seo/view-seo-locales` + `new-views-` + `fire-` | 1,1 MB | **2** — `view-seo.ts` ← `seo/ViewIntro.tsx`, `seo/ViewFaq.tsx` | 0 |
+| `lib/travel-data.ts` | 521 KB | **4** — `dashboard/WorldMetros`, `seo/SeoWorldStrip`, `travel/TravelExplorer`, `seo/WorldAirStrip` (über `air-city-pool.ts`) | 8 |
+| *(zum Vergleich)* `lib/place-major-exonyms.ts` | 335 KB | **38** — über `place-i18n.ts`, Shell inbegriffen | 3 |
+
+Der Vergleich in der letzten Zeile ist der Maßstab: **nur `place-i18n` ist ein Shell-Problem.**
+Die drei Korpora hier hängen an fünf namentlich bekannten Komponenten.
 
 **Die Schlagzeilen stehen zweimal im Repo.** `lib/seo/blurb-locales/*` (34 Dateien, 7,8 MB) ist
 sauber serverseitig — der Dateikopf sagt „SERVER-ONLY … never enter the CLIENT bundle", und der
-Importgraph bestätigt es: **null** Client-Pfade. Dieselben englischen Schlagzeilen liegen aber
-ein zweites Mal unter `lib/travel-blurbs-data-*` (33 Dateien, 6,2 MB), und **dieser** Satz geht
-an den Client. Im ausgelieferten Chunk steht jede Schlagzeile genau **33 mal** — einmal je
-Sprache.
+Importgraph bestätigt es mit **null** Client-Pfaden. Dieselben englischen Schlagzeilen liegen
+aber ein zweites Mal unter `lib/travel-blurbs-data-*`, und **dieser** Satz geht an den Client:
+im ausgelieferten Chunk steht jede Schlagzeile genau **33 mal**, einmal je Sprache.
 
-**Methodische Notiz, weil sie den Befund fast gekostet hätte.** Die erste Fassung der
-Pfadsuche erkannte `"use client"` mit `lstrip().startswith(...)` und übersah damit jede Datei,
-die ihre Direktive hinter einen Kommentar setzt. Sie meldete für ein Modul „0 Client-Pfade",
-das nachweislich im ausgelieferten Chunk steht — ein Werkzeugbefund, der wie ein Sachbefund
-aussah. Das Muster lässt jetzt Kommentare und Leerzeilen davor zu.
+#### Turbopack rechnet nicht anteilig — eine Komponente hält die ganze Gruppe
+
+Von der P0-2-Sitzung gemessen und für die Planung wichtiger als jede Größenangabe: der
+Byte-Gewinn ist **alles oder nichts je Chunk-Gruppe**. Dort war die Shell nach dem Umbau sauber
+(`rootMainFiles` trägt die Exonymtabelle nicht mehr), und trotzdem stand das Tabellen-Chunk
+weiter als `<script async>` im HTML von `/about` — weil noch irgendeine Client-Komponente das
+Modul importiert.
+
+Daraus folgt für P1-1 unmittelbar: **`/travel-weather` fällt erst, wenn `TravelExplorer` alle
+drei Korpora los ist** (`place-i18n`, `travel-data`, `travel-blurbs`). Wer diese Datei anfasst,
+sollte sie in **einem** Zug lösen, sonst wird sie dreimal angefasst und misst zweimal nichts.
+
+#### Methodische Notiz: drei Werkzeugfehler an derselben Stelle
+
+Jeder davon lieferte ein Ergebnis, das wie ein Sachbefund aussah:
+
+1. `"use client"` mit `lstrip().startswith(...)` erkannt — jede Datei, die ihre Direktive hinter
+   einen Kommentar setzt, galt als Server-Modul. Meldete „0 Client-Pfade" für ein Modul, das
+   nachweislich im ausgelieferten Chunk steht.
+2. Die Gegenrichtung, zu lax: „`use client` irgendwo in den ersten 600 Zeichen" meldet
+   Serverhälften als Client, deren **Kommentarkopf** die Zeichenkette enthält — eine davon
+   erklärt dort gerade, warum sie *nicht* `"use client"` ist.
+3. `import type` mitgezählt (dieser Befund). `import { WERT, type T }` ist dagegen ein echter
+   Import — das Modul wird geladen.
+
+Richtig ist: führenden Leerraum und Kommentare abräumen und prüfen, ob die Direktive die **erste
+Anweisung** ist; und Typ-Importe vor dem Zählen ausschließen. Dazu gehört eine Zusicherung
+„findet überhaupt etwas" — ein stiller Nuller sieht sonst wie ein Erfolg aus.
 
 ---
 
@@ -620,11 +651,19 @@ Die Erstfassung dieses Schritts war richtig gedacht, aber zu unscharf, um ihn au
 12.10.2026 sind es **drei getrennte Lecks mit je eigenem Einstieg**, und zwei davon treffen
 weit mehr Seiten als `/travel-weather` — siehe B13 für die Herleitung.
 
-| Korpus | Quelle | Weg ins Client-Bundle | betrifft |
+| Korpus | Quelle | Weg ins Client-Bundle (echte Pfade) | betrifft |
 |---|---|---|---|
-| `lib/travel-blurbs-data-*.ts` | 33 Dateien, **6,2 MB** | `travel-blurbs.ts` ← `components/travel/TravelExplorer.tsx` | `/travel-weather` |
-| `lib/seo/view-seo-locales.ts` + `new-views-view-locales.ts` + `fire-view-locales.ts` | **1,1 MB** | `lib/seo/view-seo.ts` ← `components/seo/ViewIntro.tsx`, `ViewFaq.tsx` | **jede Ansichtsseite** |
-| `lib/travel-data.ts` | **521 KB** | u. a. ← `components/shell/Sidebar.tsx` | **jede Seite** |
+| `lib/travel-blurbs-data-*.ts` | 33 Dateien, **6,2 MB** | **1** — `travel-blurbs.ts` ← `components/travel/TravelExplorer.tsx` | `/travel-weather` |
+| `lib/seo/view-seo-locales.ts` + `new-views-view-locales.ts` + `fire-view-locales.ts` | **1,1 MB** | **2** — `lib/seo/view-seo.ts` ← `components/seo/ViewIntro.tsx`, `ViewFaq.tsx` | **jede Ansichtsseite** |
+| `lib/travel-data.ts` | **521 KB** | **4** — `WorldMetros`, `SeoWorldStrip`, `TravelExplorer`, `WorldAirStrip` (über `air-city-pool.ts`) | drei Ansichten |
+
+*Die Zeile zu `travel-data.ts` stand in der Erstfassung als „u. a. ← `Sidebar.tsx`, also jede
+Seite" — das war ein Werkzeugfehler (mitgezählte `import type`), siehe B13.*
+
+**Und eine Reihenfolge, die Arbeit spart:** `TravelExplorer.tsx` steht in **allen drei** Zeilen
+und zusätzlich auf der `place-i18n`-Liste. Weil Turbopack nicht anteilig rechnet (B13), misst man
+dort nichts, solange auch nur ein Korpus hängen bleibt — diese eine Datei also in **einem** Zug
+von allen vier Modulen lösen, nicht in vier Runden.
 
 **Und der Grund, warum diese Komponenten überhaupt Client-Komponenten sind, ist der Kern der
 Aufgabe.** `ViewIntro` rendert statische Prosa, die auch im SSR-HTML steht — `"use client"` ist
