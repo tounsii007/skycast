@@ -28,7 +28,7 @@ export default async function RiverWeatherIndexPage() {
           Fassung bekommen ihn weiterhin nicht — lieber kein Block als ein englischer. */}
       <HubGuide view="river-weather" lang="en" />
       <ViewIntro view="river-weather" />
-      <ViewFaq view="river-weather" />
+      <ViewFaq view="river-weather" lang="en" />
       <ViewExplore view="river-weather" />
     </div>
   );

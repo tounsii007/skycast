@@ -39,7 +39,7 @@ export default function ClimatePage() {
           Leser noch als erstes Gliederungssignal: bis zum 02.10.2026 war die FAQ-Ueberschrift
           auf fuenfzehn Hubs das erste <h2> der Seite. Das FAQPage-JSON-LD ist davon
           unberuehrt - nur die Stelle im DOM aendert sich. */}
-      <ViewFaq view="climate" />
+      <ViewFaq view="climate" lang="en" />
       {/* Ad zone 3 — desktop-only before-footer leaderboard (3rd unit on large screens). */}
       <AdBanner visibilityClassName="hidden lg:block" />
     </div>

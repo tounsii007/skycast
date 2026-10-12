@@ -29,7 +29,7 @@ export default async function FloodRiskIndexPage() {
           Fassung bekommen ihn weiterhin nicht — lieber kein Block als ein englischer. */}
       <HubGuide view="flood-risk" lang="en" />
       <ViewIntro view="flood-risk" />
-      <ViewFaq view="flood-risk" />
+      <ViewFaq view="flood-risk" lang="en" />
       <ViewExplore view="flood-risk" />
     </div>
   );

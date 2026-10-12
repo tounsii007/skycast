@@ -64,7 +64,7 @@ export default async function HourlyPage() {
       <ViewExampleForecast variant="conditions" lang="en" />
       <ViewHubLive view="hourly" lang="en" />
       <ViewIntro view="hourly" />
-      <ViewFaq view="hourly" />
+      <ViewFaq view="hourly" lang="en" />
       <ViewExplore view="hourly" />
       {/* Der Datenhinweis steht am ENDE, wie "Laufend aktualisiert. Daten: …" auf der
           Wetterseite — zwischen Kopf und erster Karte war er eine lose Zeile, die den Kopf

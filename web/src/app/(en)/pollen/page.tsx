@@ -38,7 +38,7 @@ export default function PollenIndexPage() {
       <AdBanner />
       <AdMobileBanner />
       <ViewIntro view="pollen" />
-      <ViewFaq view="pollen" />
+      <ViewFaq view="pollen" lang="en" />
       {/* Unten, bei der uebrigen Prosa (Nutzerwunsch 18.09.2026): oben gehoert der Platz
           den Messwerten. */}
       <PollenSeasonCalendar lang="en" />

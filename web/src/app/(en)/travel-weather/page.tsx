@@ -30,7 +30,7 @@ export default async function TravelPage() {
       <ViewExampleForecast variant="outlook" days={14} lang="en" />
       <ViewHubLive view="travel" lang="en" />
       <ViewIntro view="travel" />
-      <ViewFaq view="travel" />
+      <ViewFaq view="travel" lang="en" />
       <ViewExplore view="travel" />
     </div>
   );

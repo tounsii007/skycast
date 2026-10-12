@@ -21,7 +21,7 @@ export default async function HistoryPage() {
       <AdMobileBanner />
       <ViewHubLive view="history" lang="en" />
       <ViewIntro view="history" />
-      <ViewFaq view="history" />
+      <ViewFaq view="history" lang="en" />
       {/* Ad zone 2 — tablet/desktop rectangle between FAQ and explore links, plus a
           second mobile banner so phones get the same 2-ad coverage as the sister hubs
           (weather-copilot / climate); previously phones dropped to a single ad here. */}

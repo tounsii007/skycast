@@ -36,7 +36,7 @@ export default function AirQualityIndexPage() {
       <AdBanner />
       <AdMobileBanner />
       <ViewIntro view="air-quality" />
-      <ViewFaq view="air-quality" />
+      <ViewFaq view="air-quality" lang="en" />
       {/* Unten, bei der uebrigen Prosa (Nutzerwunsch 18.09.2026): oben gehoert der Platz
           den Messwerten. */}
       <AirLimitsTable lang="en" />
