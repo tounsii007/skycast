@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { indexDecision } from "./index-value-score";
 import { langIsAdministrative, langMatchesCountry } from "./lang-country";
 import { PRIMARY_CITY_MIN_POP, isAdminSeat } from "./place-format";
+import { isElectoralDistrict } from "./electoral-districts";
 import { RETIRED_ROBOTS, isRetiredView } from "./retired-views";
 
 /**
@@ -138,10 +139,16 @@ export function isGenericDistrictName(city: { slug?: string; featureCode?: strin
 }
 
 export function cityIndexRobots(
-  city: { pop: number; shadowed?: boolean; slug?: string; featureCode?: string },
+  city: { pop: number; shadowed?: boolean; slug?: string; featureCode?: string; countryCode?: string },
   threshold = SECONDARY_CITY_MIN_POP,
   seatExemption = false,
 ): Metadata["robots"] {
+  // Ein WAHLKREIS ist kein Ort, und sein Name sieht aus wie einer. Zuerst geprueft, aus
+  // demselben Grund wie die positionalen Label gleich darunter: einige dieser Zeilen tragen
+  // sechsstellige Einwohnerzahlen — das ist die Bevoelkerung des Wahlkreises — und wuerden
+  // jede Wertpruefung passieren. Die Liste ist handgeprueft und landesgebunden, siehe
+  // lib/seo/electoral-districts.ts; ohne Laendercode greift sie NICHT.
+  if (isElectoralDistrict(city)) return { index: false, follow: true };
   // A positional district label ("Innenstadt", "Stadtmitte") is judged FIRST, ahead of the
   // admin-seat exemption below: some of them carry six-figure populations — that is the city
   // centre's population — and would otherwise sail through every value check.
@@ -254,7 +261,7 @@ export const SHADOWED_TWIN_MIN_POP = 10_000;
  * shadowed twin keeps its index slot — see SHADOWED_TWIN_MIN_POP.
  */
 export function primaryCityRobots(
-  city: { pop: number; shadowed?: boolean; slug?: string; featureCode?: string; region?: string },
+  city: { pop: number; shadowed?: boolean; slug?: string; featureCode?: string; region?: string; countryCode?: string },
   hasData: boolean,
   threshold = PRIMARY_CITY_MIN_POP,
 ): Metadata["robots"] {
@@ -284,7 +291,7 @@ export const MICRO_NICHE_MIN_POP = 300_000;
 const MICRO_NICHE_VIEWS = ["soaring", "confidence", "air-history"];
 
 export function microNicheGate(
-  city: { pop: number; shadowed?: boolean; slug?: string; featureCode?: string },
+  city: { pop: number; shadowed?: boolean; slug?: string; featureCode?: string; countryCode?: string },
   hasData: boolean,
   /**
    * The language the page renders in. English uses MICRO_NICHE_MIN_POP; every localized twin
@@ -328,7 +335,7 @@ export function microNicheGate(
  * Un-retire a view there and microNicheGate — the population/language/data rule — applies again.
  */
 export function microNicheRobots(
-  city: { pop: number; shadowed?: boolean; slug?: string; featureCode?: string },
+  city: { pop: number; shadowed?: boolean; slug?: string; featureCode?: string; countryCode?: string },
   hasData: boolean,
   lang = "en",
 ): Metadata["robots"] {
@@ -339,7 +346,7 @@ export function microNicheRobots(
 /** Combines the stable city-value gate with a page-specific data-availability gate. A route
  * that can only render an unavailable/empty fallback must not remain indexable. */
 export function cityDataRobots(
-  city: { pop: number; shadowed?: boolean; slug?: string; featureCode?: string },
+  city: { pop: number; shadowed?: boolean; slug?: string; featureCode?: string; countryCode?: string },
   hasData: boolean,
   threshold = SECONDARY_CITY_MIN_POP,
   seatExemption = false,
@@ -489,7 +496,7 @@ export function citySecondaryIndexableLang(
  * gate the predicate is true and nothing changes, so no indexable page ever loses an internal link.
  */
 export function citySecondaryIndexable(
-  city: { pop: number; shadowed?: boolean; slug?: string; featureCode?: string },
+  city: { pop: number; shadowed?: boolean; slug?: string; featureCode?: string; countryCode?: string },
 ): boolean {
   return cityIndexRobots(city) === undefined;
 }
@@ -511,6 +518,6 @@ export function cityMicroNicheIndexable(city: { pop: number; shadowed?: boolean 
  * noindex below 500k — /de/outdoor-weather/germany/munich linked eight such pages (Augsburg,
  * Regensburg, Ingolstadt, …), each of which linked the next eight.
  */
-export function cityMicroNicheIndexableLang(city: { pop: number; shadowed?: boolean; slug?: string; featureCode?: string }, lang: string): boolean {
+export function cityMicroNicheIndexableLang(city: { pop: number; shadowed?: boolean; slug?: string; featureCode?: string; countryCode?: string }, lang: string): boolean {
   return microNicheRobots(city, true, lang) === undefined;
 }

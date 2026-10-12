@@ -1,6 +1,7 @@
 import { CHUNK, STATIC, nonCityCategories, categoryChunkCount } from "@/lib/seo/sitemap-source";
 import { CITY_SITEMAP_CAP } from "@/lib/seo/search-surface";
 import { cityChunkBoundaries, cityChunkCountSafe, indexableCityPathsAfter } from "@/lib/db/seo";
+import { isElectoralDistrictPath } from "@/lib/seo/electoral-districts";
 import { sitemapReady } from "@/lib/seo/sitemap-gate";
 import { categorySitemapMeta } from "@/lib/seo/lastmod";
 import { edgeTtlForCategory, liveGatedCollapse, sitemapResponse } from "@/lib/seo/sitemap-http";
@@ -58,7 +59,15 @@ async function entriesFor(category: string, chunk: number): Promise<Entry[] | nu
     // und die siebte truege ohne diese Zeile 28.000 statt 25.000 Eintraege. Begruendung des
     // Deckels an cityChunkCount (lib/db/seo).
     const room = Math.max(0, CITY_SITEMAP_CAP - chunk * CHUNK);
-    return sitemapReady(paths.slice(0, room).map((p) => ({ path: p, priority: 0.9 })));
+    // WAHLKREISE RAUS. Die Liste kommt aus der Java-Seite (`/places/indexable-city-paths`) und
+    // kennt die Wahlkreisregel nicht — gemessen am 12.10.2026 standen `don-valley-north`,
+    // `don-valley-east`, `don-valley-west` und `scarborough-north` mit `noindex, follow` im
+    // Sitemap, und zehn weitere Wahlkreise indexierbar. Ein noindex im Sitemap ist genau die
+    // Widerspruechlichkeit, die eine Indexpruefung bemerkt, darum wird hier gefiltert und nicht
+    // nur das Robots-Tor gesetzt. Begruendung und Herkunft der 18 Eintraege:
+    // lib/seo/electoral-districts.ts.
+    const kept = paths.filter((p) => !isElectoralDistrictPath(p));
+    return sitemapReady(kept.slice(0, room).map((p) => ({ path: p, priority: 0.9 })));
   }
   const cat = (await nonCityCategories()).find((c) => c.key === category);
   if (!cat) return null;
