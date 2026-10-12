@@ -209,7 +209,18 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
   const rows = TYPES.map((key) => {
     const grains = p?.[key];
     const rank = pollenRank(grains);
-    return { key, label: ps(lang, `pollen.type.${key}`), grains, rank, color: RANK_COLOR[rank], riskLabel: ps(lang, `pollen.risk.${rank}`) };
+    // `missing` ist NICHT dasselbe wie Rang 0, und genau darum gibt es das Feld.
+    //
+    // GEMESSEN AM 12.10.2026 auf /de/pollen/australia/sydney: die Seite sagt oben ehrlich
+    // „Fuer Sydney sind derzeit keine Pollendaten verfuegbar." und unten „Am dichtesten sind
+    // die Pollendaten in Europa" — und dazwischen stand eine Tabelle, in der alle sechs Arten
+    // und vier Tage „Keine" lasen. „Keine" ist die Beschriftung von Rang 0 und liest sich als
+    // GEMESSENE NULL; der Wert war aber gar nicht erhoben. Der Auftrag nennt genau das:
+    // „Unterschied zwischen Nullbelastung und fehlenden Daten."
+    //
+    // `pollenRank` bildet beides auf 0 ab, und das ist dort richtig — es ist eine Farb- und
+    // Bandfunktion. Die Unterscheidung gehoert hierher, wo die Zeile gezeichnet wird.
+    return { key, label: ps(lang, `pollen.type.${key}`), grains, rank, missing: grains == null, color: RANK_COLOR[rank], riskLabel: ps(lang, `pollen.risk.${rank}`) };
   });
   const hasData = rows.some((row) => row.grains != null);
   // Dominant allergen = highest risk rank, tie-broken by the higher grain count so the "strongest
@@ -249,7 +260,10 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
   // at-a-glance "is it getting better or worse" strip that a current-only page can't show.
   const outlook = (ext?.pollenDays ?? []).map((d) => {
     const top = TYPES.map((k) => ({ key: k, rank: pollenRank(d[k] ?? undefined) })).reduce((a, b) => (b.rank > a.rank ? b : a));
-    return { date: d.key, topKey: top.key, rank: top.rank, color: RANK_COLOR[top.rank], label: ps(lang, `pollen.risk.${top.rank}`) };
+    // Dieselbe Trennung wie bei den Arten oben: ein Tag ohne einen einzigen Messwert ist nicht
+    // ein Tag ohne Pollen. Ausserhalb der CAMS-Abdeckung las der Ausblick vier Tage „Keine".
+    const missing = TYPES.every((k) => d[k] == null);
+    return { date: d.key, topKey: top.key, rank: top.rank, missing, color: RANK_COLOR[top.rank], label: ps(lang, `pollen.risk.${top.rank}`) };
   });
   // Die Wochenmatrix: je Art eine Zeile, je Tag eine Zelle. Der Ausblick nannte bisher nur die
   // STAERKSTE Art des Tages — wer auf Graeser reagiert und nicht auf Beifuss, las dort vier Tage
@@ -424,8 +438,13 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
         // U+00B7 render at Latin metrics against kana and read as machine output. The answer
         // template already opens the list with ：, so 、 would blur the two levels — both
         // native reviewers named ・ for the outer separator and rejected 、.
-        if (outlook.length > 1) {
-          const trend = nameJoin(outlook.map((d) => labelColon(weekday(d.date), d.label, lang)), lang);
+        // Tage ohne Messwert kommen NICHT in den Trendsatz — sie wuerden dort als „Keine"
+        // erscheinen und damit eine Messung behaupten, die es nicht gab. Bleibt danach
+        // weniger als ein Tagespaar uebrig, entfaellt die Frage ganz: eine Antwort, die einen
+        // einzigen Tag aufzaehlt, ist kein Trend.
+        const trendDays = outlook.filter((d) => !d.missing);
+        if (trendDays.length > 1) {
+          const trend = nameJoin(trendDays.map((d) => labelColon(weekday(d.date), d.label, lang)), lang);
           list.push({ q: pp(lang, "q5", { city: cityName }), a: pp(lang, "a5", { city: cityName, list: trend }) });
         }
         // Best time of day — only when there is a real best-vs-worst contrast; add the rain clause.
@@ -499,7 +518,9 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
             <div className="min-w-0">
               <div className="text-[11px] font-medium text-ink-dim">{pp(lang, "strongestToday")}</div>
               <div className="flex flex-wrap items-baseline gap-x-2 leading-tight">
-                <span className="text-xl font-semibold" style={{ color: worst.color }}>{worst.riskLabel}</span>
+                <span className="text-xl font-semibold" style={{ color: worst.color }}>
+                  {hasData ? worst.riskLabel : <><span aria-hidden="true">—</span><span className="sr-only">{ps(lang, "pollen.noData")}</span></>}
+                </span>
                 {/* Den Namen der Art nur, wenn sie auch fliegt: "Keine · Graeser" nannte an
                     stillen Tagen ein Allergen, das gerade NICHT in der Luft ist. */}
                 {anyFlying && <span className="truncate text-sm text-ink-soft">{worst.label}</span>}
@@ -599,7 +620,9 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
                     <div className="metric-tile flex flex-col items-center gap-1.5 px-2 py-3 text-center sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-2 sm:gap-y-1 sm:py-2.5">
                       <span className="text-[11px] font-medium text-ink-dim">{weekday(d.date)}</span>
                       <span className="size-7 rounded-full" style={{ background: `${tint(d.color, 13)}`, border: `2px solid ${d.color}` }} aria-hidden="true" />
-                      <span className="text-[11px] font-semibold" style={{ color: d.rank > 0 ? d.color : undefined }}>{d.label}</span>
+                      <span className="text-[11px] font-semibold" style={{ color: d.rank > 0 ? d.color : undefined }}>
+                        {d.missing ? <><span aria-hidden="true">—</span><span className="sr-only">{ps(lang, "pollen.noData")}</span></> : d.label}
+                      </span>
                       {d.rank > 0 && <span className="w-full truncate text-[10px] text-ink-dim sm:w-auto">{ps(lang, `pollen.type.${d.topKey}`)}</span>}
                     </div>
                   </th>
@@ -700,7 +723,12 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
               </dt>
               <dd className="relative mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5">
                 <span className="size-2 shrink-0 rounded-full" style={{ background: row.color }} aria-hidden="true" />
-                <span className="text-sm font-semibold" style={{ color: row.rank > 0 ? row.color : undefined }}>{row.riskLabel}</span>
+                {/* Ein Strich, wo nichts gemessen wurde: er behauptet nichts und braucht keine
+                    34 Uebersetzungen. Die Vorlesefassung nennt den Grund mit dem vorhandenen,
+                    lokalisierten Satz. */}
+                <span className="text-sm font-semibold" style={{ color: row.rank > 0 ? row.color : undefined }}>
+                  {row.missing ? <><span aria-hidden="true">—</span><span className="sr-only">{ps(lang, "pollen.noData")}</span></> : row.riskLabel}
+                </span>
                 {row.grains != null && <span className="tnum text-[11px] text-ink-dim">{fmtGrains(row.grains)}/m³</span>}
               </dd>
               <div className="relative"><PollutantMeter pos={pollenLoad(row.grains)} color={row.color} level={meterLevel} /></div>
