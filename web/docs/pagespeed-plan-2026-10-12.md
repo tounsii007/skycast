@@ -266,19 +266,32 @@ feuerte — eine Seite, deren Hauptthread nie zur Ruhe kommt, erreicht keinen Le
 mit großer Wahrscheinlichkeit auch der Grund, warum der PSI-Lauf auf der Stadtseite nach drei
 Minuten noch kein Ergebnis hatte.
 
-### B9 — Ein Server, kein CDN, HTTP/1.1
+### B9 — Ein Server, kein CDN (HTTP/2 läuft dagegen)
+
+> **Korrigiert am 12.10.2026.** Die Erstfassung dieses Abschnitts hieß „…, HTTP/1.1" und war
+> falsch. Das `http=1.1` in meiner Messung kam daher, dass das curl auf dieser Maschine ohne
+> HTTP/2-Unterstützung gebaut ist (`option --http2: the installed libcurl version does not
+> support this`) — es konnte h2 gar nicht erst aushandeln. Nachgeprüft über ALPN
+> (`openssl s_client -alpn h2`) antwortet der Server mit **`ALPN protocol: h2`**, und
+> `deploy/nginx.conf` trägt `http2 on;` auf allen vier TLS-vhosts. **HTTP/2 ist an.** Ein
+> Werkzeug, das etwas nicht kann, ist kein Beweis, dass die Gegenseite es nicht kann.
 
 ```
 ip = 2a02:2479:c7:1000::1 → IONOS SE, Frankfurt am Main, DE
+ALPN                     → h2            (HTTP/2 aktiv)
 alt-svc: (nicht gesetzt) → kein HTTP/3
 dns 0,011 s · connect 0,031 s · tls 0,095 s · ttfb 1,283 s
 ```
 
-Ein einziger Ursprung in Frankfurt, kein `alt-svc`, nginx davor. Für Besucher in den USA,
-Australien, Japan oder Brasilien — also genau die Märkte, für die die Ortsschichten gebaut
-wurden — kommen zu jedem Byte 100–300 ms Laufzeit hinzu, und ohne HTTP/2-Multiplexing auch zu
-jedem der 24–30 JS-Chunks. Das ist der zweite Teil der Erklärung, warum **Computer schlechter
-ist als Mobil**: die Desktop-Stichprobe in CrUX ist internationaler.
+Was bleibt, ist der eigentliche Befund und er bleibt groß: **ein einziger Ursprung in
+Frankfurt, kein CDN.** Für Besucher in den USA, Australien, Japan oder Brasilien — also genau
+die Märkte, für die die Ortsschichten gebaut wurden — kommen zu jedem Byte 100–300 ms Laufzeit
+hinzu. Das ist der zweite Teil der Erklärung, warum **Computer schlechter ist als Mobil**: die
+Desktop-Stichprobe in CrUX ist internationaler.
+
+HTTP/3 fehlt (kein `alt-svc`, kein QUIC in der Konfiguration). Das wäre eine eigene Arbeit — das
+Proxy-Abbild wird in `deploy/proxy/Dockerfile` selbst gebaut, QUIC käme dort hinzu — und steht
+deutlich hinter dem CDN, das denselben Gewinn und mehr brächte.
 
 Kompression ist in Ordnung: `br` und `gzip` werden ausgeliefert, `zstd` nicht (unkritisch).
 
@@ -287,11 +300,10 @@ Kompression ist in Ordnung: `br` und `gzip` werden ausgeliefert, `zstd` nicht (u
 * **Serverseitig:** `/` antwortet mit **307** auf `/de`, `/fr`, … für jede nicht-englische
   `Accept-Language`. Ohne `Accept-Language` (so crawlt Googlebot) kommt 200. SEO-seitig also
   richtig — für den Nutzer eine zusätzliche volle Runde vor dem ersten Byte der echten Seite.
-* **`Vary` nennt `Accept-Language` nicht.** Gemessen:
+* **`Vary` nannte `Accept-Language` nicht** — *behoben am 12.10.2026, siehe P1-4a.* Gemessen war:
   `Vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding`.
   Die Antwort hängt aber nachweislich von `Accept-Language` ab. Jeder gemeinsame Cache (und ein
-  CDN aus P1-4 wäre genau das) würde dadurch die falsche Sprache ausliefern. **Das ist die
-  Voraussetzung für P1-4, nicht nur Kosmetik.**
+  CDN aus P1-4 wäre genau das) hätte dadurch die falsche Sprache ausgeliefert.
 * **Clientseitig:** `web/src/components/seo/LocaleRedirect.tsx` schickt einen Besucher mit
   gespeicherter SEO-Sprache von einer EN-URL nach `/<lang>/…` — aber erst in einem `useEffect`,
   also **nach** vollständigem SSR, Download von 1,2 MB brotli JS und Hydration. Im Browser
@@ -308,6 +320,39 @@ Kompression ist in Ordnung: `br` und `gzip` werden ausgeliefert, `zstd` nicht (u
   Einsparung auf 40 ms — gering, aber billig zu holen.
 * **Cache-Verweildauer, 37–46 KiB:** betrifft die Drittanbieterskripte (AdSense, Ahrefs). Nicht
   in eigener Hand.
+
+---
+
+### B12 — Der Kantencache war für nicht-englische Besucher auf 22 Hub-Adressen abgeschaltet
+
+Gefunden erst beim Schreiben des Wächters zu P1-4a — und der Wächter hat auch gleich meine
+erste, falsche Annahme dazu gefangen.
+
+`deploy/nginx.conf` kennt `$wv_skip_cache`: auf einer *sprachabhängigen* Adresse darf ein
+nicht-plausibel-englischer Besucher weder aus dem geteilten Eintrag bedient werden noch in ihn
+hineinschreiben — sonst bekäme er die zwischengespeicherte englische 200 und die Umleitung
+verschwände. Richtig gedacht. Gespeist wurde die Liste aber aus `proxy.APP_VIEWS`, **23
+Adressen**, und ein Drift-Test hielt beide Seiten aneinander.
+
+**Nur hängen 22 dieser 23 gar nicht von der Sprache ab.** Sie stehen auch in `SEO_NATIVE`, und
+`route()` prüft `SEO_NATIVE` zuerst und antwortet dort mit 200 — der Sprachzweig ist für sie
+unerreichbar. Übrig bleibt `faq`, und das fängt `movedTo()` schon vorher mit einem 301 ab.
+
+In der Produktion gegengeprüft, alle 23, `de` gegen `en`, Status **und** Rumpf:
+
+| | `de` | `en` | |
+|---|---|---|---|
+| `/` | **307 → /de** | 200 | der einzige Unterschied |
+| `/climate` · `/weather-map` · `/weather-cities` · `/travel-weather` · `/hourly-weather` · `/about` · `/contact` · `/privacy` · `/imprint` · `/search` · `/climate-risk` · `/weather-compare` · `/weather-countries` · `/weather-history` · `/severe-weather` · `/aviation-weather` · `/professional-weather` · `/weather-copilot` · `/event-weather` · `/long-range-forecast` · `/weather-map-forecast` · `/weather-records` | 200 | 200 | Rümpfe **byte-gleich** (`cmp`, 225.971–485.611 B) |
+
+Diese Seiten lokalisieren sich clientseitig; ihre un-präfixierte Adresse ist genau das, was
+Canonical, hreflang und Sitemap nennen. Das ist so gewollt und SEO-richtig.
+
+**Die Kosten trug trotzdem der Besucher.** Auf den 22 meistbesuchten Hub-Seiten ging *jeder*
+nicht-englische Besucher am HTML-Cache vorbei — bei einem Publikum, für das dieses Projekt
+Ortsschichten in über zwanzig Sprachen gebaut hat, ist das der größere Teil. Und es wäre auch
+nach der Vergrößerung der Zone auf 12 GB (P0-1) so geblieben: ein Bypass wird nicht dadurch
+billiger, dass der Cache dahinter größer ist.
 
 ---
 
@@ -358,6 +403,30 @@ unter 12 GB bleiben.
 Maschine nicht, die Konfiguration konnte hier also nicht gegengelesen werden. `deploy/vps-update.sh`
 hat dafür ein eigenes Tor — es baut das Proxy-Abbild und testet die Konfiguration, **bevor** es
 die Flotte anfasst. Das ist das Netz; es ersetzt nicht, dass man beim Deploy hinsieht.
+
+### P0-1b — `$wv_lang_sensitive` auf die eine Adresse zurückschneiden, die es braucht
+**Befund:** B12 · **Wirkt auf:** TTFB für alle nicht-englischen Besucher auf den Hubs ·
+**Aufwand:** klein · **Risiko:** niedrig · **Status: umgesetzt am 12.10.2026, noch nicht ausgerollt**
+
+Die nginx-Karte listet statt 23 Adressen nur noch `/` und `faq`. `faq` bleibt bewusst drin: es
+*ist* die einzige Ansicht, die den Sprachzweig erreichen könnte, falls der 301 je wegfiele.
+
+Die Quelle ist jetzt `proxy.LANG_SENSITIVE_VIEWS` — **im Code abgeleitet**
+(`APP_VIEWS` ohne `SEO_NATIVE`), nicht von Hand gepflegt. Zwei handgeführte Listen wären genau
+die Dopplung, die auseinanderläuft; wandert eine Ansicht nach `SEO_NATIVE`, fällt sie jetzt von
+selbst heraus. `proxy-drift.test.ts` hält nginx dagegen und prüft zusätzlich beide
+Gegenrichtungen: keine Adresse in der Karte darf `SEO_NATIVE` sein, und `LANG_SENSITIVE_VIEWS`
+muss eine echte Teilmenge von `APP_VIEWS` bleiben.
+
+**Hier hat der Wächter seinen Preis schon eingespielt.** Meine erste Ableitung war
+handgeschätzt — eine Regex hatte `SEO_NATIVE` zu früh abgeschnitten, ich kam auf sieben Namen
+statt auf einen. Der Test fiel sofort um und nannte die Differenz. Die Zahl im Plan steht
+deshalb heute nicht, weil ich sie für richtig hielt, sondern weil sie gemessen und gegengeprüft
+ist.
+
+**Abnahme nach dem Ausrollen:** `curl -H 'Accept-Language: de-DE,de' https://weathervio.com/climate`
+zweimal — der zweite Aufruf muss `X-Cache-Status: HIT` liefern (heute: immer BYPASS). Und
+`https://weathervio.com/` muss für `de` weiterhin **307** liefern, für `en` **200**.
 
 ### P0-2 — `place-i18n` aus dem Client-Bundle lösen
 **Befund:** B2 · **Wirkt auf:** TBT, FCP, LCP (alle Ansichten) · **Aufwand:** mittel ·
@@ -495,19 +564,38 @@ Startzustand aus dem Server-Render übernehmen, statt sie nach der Hydration ern
 Spart je Erstbesuch rund 112 KB und, wichtiger, die Verarbeitungszeit auf einem bereits
 blockierten Hauptthread.
 
-### P1-4 — CDN davor, und `Vary: Accept-Language`
-**Befund:** B9, B10 · **Wirkt auf:** TTFB, LCP (Feld, international) · **Aufwand:** mittel ·
+### P1-4a — `Vary: Accept-Language` **(umgesetzt 12.10.2026, noch nicht ausgerollt)**
+**Befund:** B10 · **Wirkt auf:** Richtigkeit, Voraussetzung für P1-4b · **Aufwand:** klein ·
+**Risiko:** niedrig
+
+`web/src/proxy.ts` setzt `Vary: Accept-Language` jetzt auf **genau dem einen Zweig**, dessen
+Ausgang von der Sprachverhandlung abhängt (`/` und die App-Ansichten, 200 wie 307). Nicht global:
+die ~131.735 Ortsseiten tragen ihre Sprache im Pfad und hängen gar nicht davon ab — ein `Vary`
+auf denen würde jeden Zwischenspeicher sinnlos zersplittern.
+
+**Das Cookie steht bewusst nicht drin**, obwohl `pick()` es zuerst liest. `Vary: Cookie` macht
+eine Antwort faktisch unteilbar — jeder Besucher trägt andere Kekse. Dieselbe Unterscheidung
+trifft die Kante bereits präziser: `$wv_cookie_foreign` in `deploy/nginx.conf` teilt in **zwei**
+Eimer statt in tausende. Das ist eine bewusste Unvollständigkeit, keine Lücke.
+
+**Und eine Kopplung, die man leicht übersieht:** nginx *beachtet* ein `Vary` vom Upstream und
+hätte den Eintrag danach nach dem **rohen** Headerwert geschlüsselt — und davon gibt es pro
+Browser einen eigenen (`de-DE,de;q=0.9,en-US;q=0.8,en;q=0.7` und tausend Abwandlungen). Das hätte
+ausgerechnet die Zone zerschlagen, die P0-1 gerade vergrößert hat. `deploy/nginx.conf` trägt
+`Vary` deshalb in derselben Änderung in `proxy_ignore_headers` der beiden `wv_content`-Blöcke:
+die eigene Zwei-Eimer-Einteilung ist die bessere und darf nicht überstimmt werden. **Die beiden
+Änderungen gehören zusammen und dürfen nie einzeln ausgerollt werden.**
+
+### P1-4b — CDN davor
+**Befund:** B9 · **Wirkt auf:** TTFB, LCP (Feld, international) · **Aufwand:** mittel ·
 **Risiko:** mittel
 
-**Zuerst `Vary` korrigieren, dann das CDN** — in dieser Reihenfolge, sonst liefert der erste
-Edge-Knoten die falsche Sprache aus. `Vary: Accept-Language` muss auf jede Antwort, deren
-Inhalt oder Status von der Sprachverhandlung abhängt (`/` und die übrigen Wurzelrouten).
-
-Danach ein CDN vor den Ursprung. Die `cache-control`-Kopfzeilen sind dafür schon richtig gesetzt
+Die `cache-control`-Kopfzeilen sind dafür schon richtig gesetzt
 (`s-maxage=1800, stale-while-revalidate=31534200`) — es fehlt nur die Schicht, die sie liest.
-Das bringt zugleich HTTP/2 und HTTP/3 mit, was bei 24–30 JS-Chunten je Seite für sich zählt.
-Bemerkenswert: ein funktionierendes CDN würde B1 teilweise **überdecken** — es ist trotzdem kein
-Ersatz, weil `s-maxage` 30 Minuten ist und jeder Edge-Knoten eigenständig neu anfragt.
+HTTP/2 bringt es **nicht** mehr mit, das läuft bereits (B9); HTTP/3 schon.
+Bemerkenswert: ein CDN würde P0-1 teilweise **überdecken** — es ist trotzdem kein Ersatz, weil
+`s-maxage` 30 Minuten ist und jeder Edge-Knoten eigenständig neu anfragt. Die beiden Schichten
+ergänzen sich: das CDN spart die Laufzeit, die nginx-Zone spart den Render.
 
 ---
 
@@ -544,7 +632,8 @@ sich erst, wenn P0 und P1 stehen — vorher ist es Rauschen.
 | P1-1 Textkorpora | ○ | ● | ●● | ●● | mittel |
 | P1-2 Code-Splitting | ○ | ● | ●● | ●●● | mittel |
 | P1-3 Nachlade-Runde | ○ | ○ | ● | ●● | klein–mittel |
-| P1-4 `Vary` + CDN | ●●● | ●●● | ○ | ○ | mittel |
+| P1-4a `Vary` | ○ | ○ | ○ | ○ | **klein, erledigt** |
+| P1-4b CDN | ●●● | ●●● | ○ | ○ | mittel |
 | P2-1 RSC-Payload | ○ | ● | ● | ●● | mittel |
 | P2-2 Hintergrund-Canvas | ○ | ○ | ● | ●● | klein |
 | P2-3 `browserslist` | ○ | ○ | ● | ● | klein |

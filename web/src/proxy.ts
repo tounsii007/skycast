@@ -132,6 +132,41 @@ export const APP_VIEWS = new Set([
   "privacy", "professional-weather", "search", "severe-weather", "travel-weather", "weather-records",
 ]);
 
+/**
+ * Die Teilmenge von APP_VIEWS, deren Antwort WIRKLICH von der Sprachverhandlung abhaengt.
+ *
+ * GEMESSEN am 12.10.2026, und das Ergebnis ist kleiner als jede Vermutung: von den 23 APP_VIEWS
+ * stehen **22 auch in SEO_NATIVE**, und `route()` prueft SEO_NATIVE zuerst und antwortet dort mit
+ * `next()`. Fuer diese 22 ist der Sprachzweig weiter unten unerreichbar. Uebrig bleibt `faq` —
+ * und das wird in der Produktion schon vorher von `movedTo()` mit 301 auf /weather-cities
+ * geschickt. Faktisch haengt also NUR die Wurzel `/` von der Sprache ab.
+ *
+ * Alle 23 Hub-Adressen in der Produktion gegengeprueft, `de` gegen `en`, Status UND Rumpf:
+ *
+ *   /                 de -> 307 /de     en -> 200          <- der einzige Unterschied
+ *   /climate /weather-map /weather-cities /travel-weather /hourly-weather /about /contact
+ *   /privacy /imprint /search /climate-risk /weather-compare /weather-countries
+ *   /weather-history /severe-weather /aviation-weather /professional-weather /weather-copilot
+ *   /event-weather /long-range-forecast /weather-map-forecast /weather-records
+ *                     de -> 200         en -> 200          Ruempfe BYTE-GLEICH (`cmp`)
+ *
+ * Das ist auch richtig so: diese Seiten lokalisieren sich clientseitig, und ihre un-praefixierte
+ * Adresse ist das, was Canonical, hreflang und Sitemap nennen.
+ *
+ * WARUM DAS NICHT NUR EINE FUSSNOTE IST: deploy/nginx.conf speist `$wv_lang_sensitive` aus dieser
+ * Liste, und `$wv_skip_cache` schaltet darauf den HTML-Cache fuer jeden nicht-englischen Besucher
+ * AB. Mit allen 23 Eintraegen umging ein grosser Teil des Publikums dieser Website den
+ * Kantencache auf 22 Adressen, deren Antwort gar nicht von der Sprache abhaengt — ausgerechnet auf
+ * den meistbesuchten Hub-Seiten, und auch nach der Vergroesserung der Zone auf 12 GB.
+ *
+ * ABGELEITET, NICHT GEPFLEGT: zwei handgefuehrte Listen waeren genau die Art Dopplung, die
+ * auseinanderlaeuft. Wandert eine Ansicht nach SEO_NATIVE, faellt sie hier automatisch heraus, und
+ * proxy-drift.test.ts haelt nginx dagegen. (Die erste Fassung dieser Ableitung hatte ich von Hand
+ * auf sieben Namen geschaetzt — eine Regex hatte SEO_NATIVE zu frueh abgeschnitten. Der Drift-Test
+ * hat es sofort gefangen; genau dafuer ist er da.)
+ */
+export const LANG_SENSITIVE_VIEWS = new Set([...APP_VIEWS].filter((v) => !SEO_NATIVE.has(v)));
+
 const COOKIE = "weathervio.locale";
 
 /**
@@ -497,10 +532,34 @@ function route(req: NextRequest): NextResponse {
   // 200 directly keeps canonical == served URL.
   if (seg1 === "" || APP_VIEWS.has(seg1)) {
     const lang = pick(req);
-    if (lang === "en" || lang === "en-US") return NextResponse.next();
+    // DIESE Antwort haengt von `Accept-Language` ab — und nur diese. Ob hier 200 oder 307 steht,
+    // entscheidet `pick()` aus dem Header (und dem Cookie). Ohne die Zusage darf ein gemeinsamer
+    // Zwischenspeicher die englische 200 an einen deutschen Besucher weiterreichen und
+    // verschluckt damit die Umleitung. Gemessen am 12.10.2026 nannte `Vary` nur
+    // `Accept-Encoding` und die RSC-Felder.
+    //
+    // NUR hier, nicht global: die ~131.735 Ortsseiten haengen NICHT von der Sprache ab (sie
+    // steht im Pfad), und ein `Vary` auf denen wuerde jeden Zwischenspeicher sinnlos zersplittern.
+    //
+    // Das COOKIE steht bewusst NICHT drin, obwohl `pick()` es zuerst liest. `Vary: Cookie` macht
+    // jede Antwort faktisch unteilbar — jeder Besucher traegt andere Kekse —, und dieselbe
+    // Unterscheidung trifft die Kante bereits praeziser: `$wv_cookie_foreign` in deploy/nginx.conf
+    // teilt in ZWEI Eimer (englisch / moeglicherweise nicht) statt in tausende.
+    //
+    // Und darum traegt deploy/nginx.conf seit derselben Aenderung `Vary` in
+    // `proxy_ignore_headers`: nginx wuerde sonst nach dem ROHEN Headerwert schluesseln, und davon
+    // gibt es pro Browser einen eigenen. Die beiden Aenderungen gehoeren zusammen.
+    const vary = "Accept-Language";
+    if (lang === "en" || lang === "en-US") {
+      const res = NextResponse.next();
+      res.headers.append("Vary", vary);
+      return res;
+    }
     const dest = url.clone();
     dest.pathname = `/${lang}${url.pathname === "/" ? "" : url.pathname}`;
-    return NextResponse.redirect(dest);
+    const res = NextResponse.redirect(dest);
+    res.headers.append("Vary", vary);
+    return res;
   }
 
   // Anything else (metadata, unknown) → untouched.
