@@ -81,6 +81,7 @@ import { maghrebVilleFaits } from "./maghreb-city-facts";
 import { plMiastoFakty } from "./pl-city-facts";
 import { lusoCidadeFactos } from "./lusofonia-city-facts";
 import { jaStadtFakten } from "./ja-city-facts";
+import { RU_CITY_FACTS } from "./ru-city-facts";
 
 export interface EnAdminPlace {
   countryCode?: string;
@@ -93,6 +94,26 @@ export interface EnAdminPlace {
 interface Admin {
   /** Der fertige Satzteil hinter „lies in“ — schon mit Artikel und Ebenenwort. */
   where: string;
+  /**
+   * Der NAME der Einheit, ohne Artikel und ohne Ebenenwort — nur fuer die Tautologie-Pruefung.
+   *
+   * WARUM ZENTRAL UND NICHT JE ZWEIG: die Regel „wo der Ort wie seine Einheit heisst, schweigt
+   * die Schicht" kam in Iteration 3 dazu, und ich habe sie in den Zweigen DANACH gesetzt und in
+   * den Zweigen DAVOR vergessen. Gemessen am 12.10.2026 standen deshalb Saetze wie
+   *
+   *     Aveiro is part of the Aveiro district.          (PT)
+   *     Guadalajara lies in the province of Guadalajara, in Castilla-La Mancha.  (ES)
+   *     Kemerovo belongs to Kemerovo Oblast.            (RU)
+   *     Lublin lies in Lublin Voivodeship.              (PL)
+   *     Uppsala lies in Uppsala County.                 (SE)
+   *
+   * auf der Seite — jeder wahr, keiner eine Auskunft. Fuenf Laender, und in Spanien und Portugal
+   * ist es die REGEL, dass die Provinz nach ihrer Hauptstadt heisst. Eine Pruefung, die je Zweig
+   * zu setzen ist, wird beim naechsten Zweig wieder vergessen; eine zentrale nicht.
+   *
+   * Darum liefert jeder Zweig den blanken Namen mit, und `enAdminPhrase` vergleicht EINMAL.
+   */
+  bare: string;
   /**
    * „lies in“ passt nicht zu dieser Einheit.
    *
@@ -154,6 +175,119 @@ const THE_CCAA: ReadonlySet<string> = new Set([
 ]);
 
 const artikel = (ccaa: string) => (THE_CCAA.has(ccaa) ? "the " : "");
+
+/**
+ * Die 82 russischen Foederationssubjekte auf Englisch.
+ *
+ * `localizedRegion` ist hier unbrauchbar: **50 der 82 bleiben kyrillisch**
+ * („Новосибирская область"), und die 32, die es uebersetzt, sind UNEINHEITLICH —
+ *
+ *     Краснодарский край  → „Krasnodar Krai"        Ставропольский край → „Stavropol Kray"
+ *     Татарстан           → „Tatarstan Republic"    Дагестан           → „Dagestan"
+ *     Амурская область    → „Amur"                  ohne Ebenenwort
+ *
+ * Darum eine Zeile je Subjekt, und die englischen Namen stammen aus der Liste der
+ * Foederationssubjekte der englischen Wikipedia. Der Waechter prueft JEDEN Wert gegen diese
+ * Liste, damit kein Name aus meiner Feder stammt.
+ *
+ * ZWEI ENTSCHEIDUNGEN, die genannt gehoeren:
+ *
+ * „Кузбасс" ist seit 2019 der amtliche Zweitname der Oblast Kemerowo („Кемеровская область —
+ * Кузбасс"). Der Korpus fuehrt die Kurzform, der englische Leser kennt aber „Kemerovo Oblast" —
+ * und so steht es in der Liste. Also Kemerovo Oblast.
+ *
+ * „Якутия" steht in der Liste als „Sakha". Bloss „Sakha" ist fuer einen englischen Leser kein
+ * erkennbarer Ort, und der amtliche englische Name ist „Sakha Republic" — das ist keine
+ * Abweichung von der Wahrheit, nur von der Kurzform der Liste. Der Waechter erlaubt deshalb
+ * ausdruecklich die Form „<Listenname> Republic".
+ */
+const RU_REGION_EN: Readonly<Record<string, string>> = {
+  "Московская область": "Moscow Oblast",
+  "Краснодарский край": "Krasnodar Krai",
+  "Свердловская область": "Sverdlovsk Oblast",
+  "Ставропольский край": "Stavropol Krai",
+  "Челябинская область": "Chelyabinsk Oblast",
+  "Ростовская область": "Rostov Oblast",
+  "Башкортостан": "Bashkortostan",
+  "Кузбасс": "Kemerovo Oblast",
+  "Нижегородская область": "Nizhny Novgorod Oblast",
+  "Ханты-Мансийский автономный округ": "Khanty-Mansi Autonomous Okrug",
+  "Иркутская область": "Irkutsk Oblast",
+  "Татарстан": "Tatarstan",
+  "Красноярский край": "Krasnoyarsk Krai",
+  "Пермский край": "Perm Krai",
+  "Приморский край": "Primorsky Krai",
+  "Саратовская область": "Saratov Oblast",
+  "Ленинградская область": "Leningrad Oblast",
+  "Самарская область": "Samara Oblast",
+  "Воронежская область": "Voronezh Oblast",
+  "Оренбургская область": "Orenburg Oblast",
+  "Тульская область": "Tula Oblast",
+  "Тверская область": "Tver Oblast",
+  "Новосибирская область": "Novosibirsk Oblast",
+  "Дагестан": "Dagestan",
+  "Архангельская область": "Arkhangelsk Oblast",
+  "Волгоградская область": "Volgograd Oblast",
+  "Алтайский край": "Altai Krai",
+  "Ивановская область": "Ivanovo Oblast",
+  "Владимирская область": "Vladimir Oblast",
+  "Пензенская область": "Penza Oblast",
+  "Смоленская область": "Smolensk Oblast",
+  "Мурманская область": "Murmansk Oblast",
+  "Коми": "Komi Republic",
+  "Санкт-Петербург": "Saint Petersburg",
+  "Удмуртия": "Udmurtia",
+  "Ярославская область": "Yaroslavl Oblast",
+  "Кировская область": "Kirov Oblast",
+  "Калининградская область": "Kaliningrad Oblast",
+  "Белгородская область": "Belgorod Oblast",
+  "Тамбовская область": "Tambov Oblast",
+  "Амурская область": "Amur Oblast",
+  "Ингушетия": "Ingushetia",
+  "Ямало-Ненецкий автономный округ": "Yamalo-Nenets Autonomous Okrug",
+  "Тюменская область": "Tyumen Oblast",
+  "Хабаровский край": "Khabarovsk Krai",
+  "Томская область": "Tomsk Oblast",
+  "Рязанская область": "Ryazan Oblast",
+  "Липецкая область": "Lipetsk Oblast",
+  "Чувашия": "Chuvashia",
+  "Брянская область": "Bryansk Oblast",
+  "Калужская область": "Kaluga Oblast",
+  "Чечня": "Chechnya",
+  "Якутия": "Sakha Republic",
+  "Карелия": "Karelia",
+  "Костромская область": "Kostroma Oblast",
+  "Марий Эл": "Mari El",
+  "Кабардино-Балкария": "Kabardino-Balkaria",
+  "Сахалинская область": "Sakhalin Oblast",
+  "Омская область": "Omsk Oblast",
+  "Астраханская область": "Astrakhan Oblast",
+  "Курская область": "Kursk Oblast",
+  "Бурятия": "Buryatia",
+  "Забайкальский край": "Zabaykalsky Krai",
+  "Вологодская область": "Vologda Oblast",
+  "Северная Осетия": "North Ossetia–Alania",
+  "Орловская область": "Oryol Oblast",
+  "Новгородская область": "Novgorod Oblast",
+  "Псковская область": "Pskov Oblast",
+  "Хакасия": "Khakassia",
+  "Камчатский край": "Kamchatka Krai",
+  "Ульяновская область": "Ulyanovsk Oblast",
+  "Мордовия": "Mordovia",
+  "Курганская область": "Kurgan Oblast",
+  "Москва": "Moscow",
+  "Адыгея": "Adygea",
+  "Карачаево-Черкесия": "Karachay-Cherkessia",
+  "Тыва": "Tuva",
+  "Калмыкия": "Kalmykia",
+  "Магаданская область": "Magadan Oblast",
+  "Еврейская автономная область": "Jewish Autonomous Oblast",
+  "Республика Алтай": "Altai Republic",
+  "Ненецкий автономный округ": "Nenets Autonomous Okrug",
+};
+
+/** Wie viele Subjekte die Tabelle fuehrt — fuer den Waechter. */
+export const RU_REGION_EN_COUNT = Object.keys(RU_REGION_EN).length;
 
 /**
  * Die 47 japanischen Praefekturen auf Englisch — die Romanisierung ist aus dem Kanji nicht
@@ -336,8 +470,7 @@ function admin(place: EnAdminPlace): Admin | undefined {
     // Die drei Stadtstaaten sind kein „state of X“ neben sich selbst: Hamburg liegt nicht im
     // Bundesland Hamburg, es IST es. Dann sagt diese Schicht nichts.
     if (!land) return undefined;
-    if (land === place.name || en(land, cc) === place.name) return undefined;
-    return { where: `the German state of ${en(land, cc)}` };
+    return { where: `the German state of ${en(land, cc)}`, bare: en(land, cc) };
   }
 
   if (cc === "FR" || cc === "RE" || cc === "MQ" || cc === "GP" || cc === "GF" || cc === "YT") {
@@ -354,13 +487,13 @@ function admin(place: EnAdminPlace): Admin | undefined {
     //
     // 100 der 103 blieben unveraendert, der dritte („Province Sud“ → „South Province“, Neu-
     // kaledonien) ist richtig, aber kein Grund fuer die anderen zwei. Darum woertlich.
-    return { where: `the ${f.dep} department${f.num ? ` (${f.num})` : ""}` };
+    return { where: `the ${f.dep} department${f.num ? ` (${f.num})` : ""}`, bare: f.dep };
   }
 
   if (cc === "IT") {
     const r = itCittaFatti(place)?.regione;
     if (!r) return undefined;
-    return { where: `the Italian region of ${en(r, cc)}` };
+    return { where: `the Italian region of ${en(r, cc)}`, bare: en(r, cc) };
   }
 
   if (cc === "ES") {
@@ -393,6 +526,7 @@ function admin(place: EnAdminPlace): Admin | undefined {
       where: doppelt
         ? `the province of ${prov}`
         : `the province of ${prov}, in ${artikel(ccaa)}${ccaa}`,
+      bare: prov,
     };
   }
 
@@ -423,8 +557,7 @@ function admin(place: EnAdminPlace): Admin | undefined {
     // Artikel, und NUR fuer den einen Wert, der ein Gattungswort traegt — dieselbe Regel wie
     // bei den spanischen Gemeinschaften, aus demselben Grund.
     const e = en(r, cc);
-    if (e === place.name) return undefined;
-    return { where: `${e === "Capital Region" ? "the " : ""}${e}` };
+    return { where: `${e === "Capital Region" ? "the " : ""}${e}`, bare: e };
   }
 
   if (cc === "PT") {
@@ -440,7 +573,7 @@ function admin(place: EnAdminPlace): Admin | undefined {
     // eine TUNESISCHE Stadt. Dieselbe Klasse wie „Vienne“ → „Vienna“. Nur „Lisboa“ hat eine
     // echte englische Form.
     const e = d === "Lisboa" ? "Lisbon" : d;
-    return { where: `the ${e} district` };
+    return { where: `the ${e} district`, bare: e };
   }
 
   if (cc === "SE") {
@@ -453,7 +586,7 @@ function admin(place: EnAdminPlace): Admin | undefined {
     // Zweig, nicht diese Zeile.)
     const lan = place.slug ? svCityFacts(place.slug)?.lan : undefined;
     if (!lan) return undefined;
-    return { where: lanEn(lan) };
+    return { where: lanEn(lan), bare: lanEn(lan).replace(/ County$/, "") };
   }
 
   // ── ITERATION 3 (12.10.2026): BR und TR, die zwei groessten Luecken der WELT mit Korpus ──
@@ -478,18 +611,18 @@ function admin(place: EnAdminPlace): Admin | undefined {
     // brasilianischen Staatsnamen sind im Englischen dieselben (Bahia, Minas Gerais, Pará,
     // São Paulo). NUR „Distrito Federal“ hat eine englische Form, und der ist auch KEIN Staat,
     // also bekommt er das Ebenenwort nicht.
-    if (f.estado === "Distrito Federal") return { where: "the Federal District" };
+    if (f.estado === "Distrito Federal") return { where: "the Federal District", bare: "Federal District" };
     // „São Paulo lies in the Brazilian state of São Paulo“ ist wahr und trotzdem keine Auskunft.
     // Betrifft in Brasilien nur DREI Orte (gemessen), also bekommen die die Grossregion allein.
     if (gleich(place.name, f.estado)) {
       const r = BR_REGIAO_EN[f.regiao];
-      return r ? { where: `the ${r} of Brazil` } : undefined;
+      return r ? { where: `the ${r} of Brazil`, bare: r } : undefined;
     }
     // Die GROSSREGION als zweite Ebene — fuenf Werte, geschlossene Menge, amtliche englische
     // Namen. Sie traegt wenig Vielfalt (576 Orte liegen im Sudeste), aber sie ist eine zweite
     // wahre Auskunft, und bei 314 Orten in São Paulo allein ist jede zweite Ebene etwas wert.
     const region = BR_REGIAO_EN[f.regiao];
-    return { where: `the Brazilian state of ${f.estado}${region ? `, in the country's ${region}` : ""}` };
+    return { where: `the Brazilian state of ${f.estado}${region ? `, in the country's ${region}` : ""}`, bare: f.estado };
   }
 
   if (cc === "TR") {
@@ -510,8 +643,8 @@ function admin(place: EnAdminPlace): Admin | undefined {
     // Turkey". Gemessen: 64 der 192 Orte mit Fiche (33,3 %) sind dieser Fall, und sie bekommen
     // nichts statt einer Tautologie. Ein Satz, der nichts sagt, ist kein Gewinn, sondern
     // genau das, was der Auftrag „minderwertig“ nennt.
-    if (gleich(place.name, il)) return undefined;
-    return { where: `${il === "İstanbul" ? "Istanbul" : il} Province` };
+    const ilEn = il === "İstanbul" ? "Istanbul" : il;
+    return { where: `${ilEn} Province`, bare: ilEn };
   }
 
   // ── ITERATION 4 (12.10.2026): der Maghreb und Polen ─────────────────────────────────────
@@ -537,12 +670,11 @@ function admin(place: EnAdminPlace): Admin | undefined {
     const f = maghrebVilleFaits(place);
     if (!f?.adm) return undefined;
     const adm = MAGHREB_ADM_EN[f.adm] ?? f.adm;
-    if (gleich(place.name, adm) || gleich(place.name, f.adm)) return undefined;
     // Das Ebenenwort je Land — die franzoesische Entsprechung steht im Korpus als
     // `SUBDIVISION` (région / wilaya / gouvernorat), hier die englische Form, in der die
     // Einheit im Englischen genannt wird.
-    if (cc === "MA") return { where: `the ${adm} region` };
-    return { where: `${adm} ${cc === "DZ" ? "Province" : "Governorate"}` };
+    if (cc === "MA") return { where: `the ${adm} region`, bare: adm };
+    return { where: `${adm} ${cc === "DZ" ? "Province" : "Governorate"}`, bare: adm };
   }
 
   if (cc === "PL") {
@@ -552,7 +684,7 @@ function admin(place: EnAdminPlace): Admin | undefined {
     // Kein Rueckfall auf die polnische Adjektivform: „Rybnik lies in the śląskie Voivodeship“
     // waere halb englisch. Fehlt eine Zeile, schweigt die Schicht — und der Waechter zaehlt
     // alle 16 durch, damit „fehlt“ nicht unbemerkt bleibt.
-    return en2 ? { where: `${en2} Voivodeship` } : undefined;
+    return en2 ? { where: `${en2} Voivodeship`, bare: en2 } : undefined;
   }
 
   // ── ITERATION 5 (12.10.2026): die sechs lusofonen Laender ───────────────────────────────
@@ -574,18 +706,46 @@ function admin(place: EnAdminPlace): Admin | undefined {
   if (cc === "AO" || cc === "MZ" || cc === "CV" || cc === "GW" || cc === "ST" || cc === "TL") {
     const f = lusoCidadeFactos(place);
     if (!f?.div) return undefined;
-    if (gleich(place.name, f.div)) return undefined;
     switch (f.divTipo) {
       case "província":
-        return { where: `the ${f.div} province` };
+        return { where: `the ${f.div} province`, bare: f.div };
       case "região":
-        return { where: `the ${f.div} region` };
+        return { where: `the ${f.div} region`, bare: f.div };
       case "município":
-        return { where: `the municipality of ${f.div}` };
+        return { where: `the municipality of ${f.div}`, bare: f.div };
       case "ilha":
         // Siehe `nichtLiesIn`: „lies in the island of“ waere falsch.
-        return { where: `the island of ${f.div}`, nichtLiesIn: true };
+        return { where: `the island of ${f.div}`, bare: f.div, nichtLiesIn: true };
     }
+  }
+
+  // ── ITERATION 6 (12.10.2026): Russland, die letzte korpusgestuetzte Flaeche ──────────────
+  //
+  // `ruCityFacts` hat ein SPRACHTOR (`lang !== "ru"` → undefined), also wird die Tabelle hier
+  // direkt gelesen. Der Schattencheck liegt in `admin()` ganz oben, das Land ist dieser Zweig.
+  //
+  // Der Korpus laesst `region` fuer Moskau und Sankt Petersburg SELBST weg — „weil es dort den
+  // Ortsnamen wiederholen wuerde", sagt sein eigener Kommentar. Die Tautologie-Regel aus
+  // Iteration 3 war dort also laengst da, nur nicht benannt.
+  if (cc === "RU") {
+    const f = RU_CITY_FACTS[place.slug ?? ""];
+    if (!f?.region) return undefined;
+    const en2 = RU_REGION_EN[f.region];
+    // Kein Rueckfall auf das Kyrillische: „Vidnoye lies in Московская область" waere kein
+    // englischer Satz. Fehlt eine Zeile, schweigt die Schicht, und der Waechter zaehlt alle 82
+    // durch.
+    if (!en2) return undefined;
+    // „the" vor einer Republik und vor einem autonomen Bezirk, sonst nichts: „in Moscow Oblast"
+    // und „in Tatarstan" tragen keinen Artikel, „in the Sakha Republic" und „in the Nenets
+    // Autonomous Okrug" schon. Die Entscheidung haengt am ENGLISCHEN Namen, nicht am Subjekt —
+    // dieselbe Regel wie bei den spanischen Gemeinschaften, und aus demselben Grund
+    // ([[unbestimmter-artikel-vor-platzhalter]]).
+    const artikelRu = /\b(?:Republic|Autonomous)\b/.test(en2) ? "the " : "";
+    return {
+      where: `${artikelRu}${en2}`,
+      // OHNE Ebenenwort, sonst faellt „Kemerovo belongs to Kemerovo Oblast" durch.
+      bare: en2.replace(/ (?:Oblast|Krai|Republic|Autonomous Okrug)$/, ""),
+    };
   }
 
   if (cc === "JP") {
@@ -595,7 +755,6 @@ function admin(place: EnAdminPlace): Admin | undefined {
     // Kein Rueckfall auf die japanische Schrift: „Himeji lies in 兵庫県“ waere kein englischer
     // Satz. Fehlt eine Zeile, schweigt die Schicht, und der Waechter zaehlt alle 47 durch.
     if (!pref) return undefined;
-    if (gleich(place.name, pref)) return undefined;
     const suffix = f.pref.slice(-1);
     const einheit = suffix === "道" ? pref : suffix === "都" ? `${pref} Metropolis` : `${pref} Prefecture`;
     const region = JP_CHIHO_EN[f.chiho];
@@ -605,14 +764,14 @@ function admin(place: EnAdminPlace): Admin | undefined {
     // Okinawa heissen Praefektur und Landesteil gleich.
     return {
       where: region && region !== pref ? `${einheit}, in the ${region} region` : einheit,
+      bare: pref,
     };
   }
 
   if (cc === "NL") {
     const p = nlStadFeiten(place)?.prov;
     if (!p) return undefined;
-    if (p === place.name || en(p, cc) === place.name) return undefined;
-    return { where: `the Dutch province of ${en(p, cc)}` };
+    return { where: `the Dutch province of ${en(p, cc)}`, bare: en(p, cc) };
   }
 
   return undefined;
@@ -647,6 +806,8 @@ export function enAdminPhrase(
   if (lang !== "en") return undefined;
   const a = admin(place);
   if (!a) return undefined;
+  // DIE EINE TAUTOLOGIE-PRUEFUNG, fuer alle Laender (Begruendung an `Admin.bare`).
+  if (gleich(place.name, a.bare)) return undefined;
   const key = place.slug?.toLowerCase() || place.name.toLowerCase();
   // Bei einer Insel faellt Fassung 0 („lies in“) weg, siehe `nichtLiesIn`. Gezogen wird dann aus
   // den uebrigen, und zwar MIT demselben Streuwert — nicht einfach die erste, sonst traegt jede

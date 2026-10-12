@@ -22,6 +22,7 @@ import { resolve } from "node:path";
 import {
   EN_ADMIN_FORMS,
   JP_PREF_EN_COUNT,
+  RU_REGION_EN_COUNT,
   PL_WOJ_EN_COUNT,
   enAdminPhrase,
   hasEnAdmin,
@@ -36,6 +37,7 @@ import { MAGHREB_VILLES } from "./maghreb-city-facts";
 import { PL_MIASTA } from "./pl-city-facts";
 import { LUSO_CIDADES } from "./lusofonia-city-facts";
 import { JA_STAEDTE } from "./ja-city-facts";
+import { RU_CITY_FACTS } from "./ru-city-facts";
 
 /** Die portugiesischen Sitemap-Slugs, die eine Fiche haben — Grundgesamtheit fuer den PT-Test. */
 const PT_PROBEN = [
@@ -53,6 +55,12 @@ import { ES_FICHA_SLUGS } from "./es-city-facts";
 
 const titel = (s: string) => s.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
 const place = (cc: string, slug: string) => ({ countryCode: cc, slug, name: titel(slug) });
+
+/** Heisst der Ort (aus dem Slug) wie seine Einheit? Diakritikafrei, wie in der Schicht selbst. */
+const nameGleich = (slug: string, einheit: string) => {
+  const n = (x: string) => x.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  return n(titel(slug)) === n(einheit);
+};
 
 describe("die englische Verwaltungszeile", () => {
   // ── Block 1: KEIN Wert wird mistranslatiert ─────────────────────────────────────────────
@@ -310,8 +318,13 @@ describe("die englische Verwaltungszeile", () => {
     // Gemessen: 17 der 18 Distrikte bleiben unveraendert und sind auch auf Englisch so. Nur
     // „Lisboa" hat eine echte englische Form. Und „Beja" DARF NICHT „Béja" werden — das ist
     // eine tunesische Stadt, und es ist genau die Klasse von „Vienne" → „Vienna".
-    expect(enAdminPhrase("en", place("PT", "beja"))).toContain("the Beja district");
-    expect(enAdminPhrase("en", place("PT", "beja"))).not.toContain("Béja");
+    // „Beja" SELBST schweigt seit der zentralen Tautologie-Pruefung: die Stadt liegt im
+    // Distrikt Beja. Geprueft wird deshalb ueber ALLE portugiesischen Orte, dass nirgends die
+    // tunesische Form „Béja" steht — das ist die Aussage, um die es geht.
+    const alleBeja = PT_PROBEN.map((sl) => enAdminPhrase("en", place("PT", sl))).filter(Boolean) as string[];
+    expect(alleBeja.length, "keine portugiesische Zeile gezeichnet").toBeGreaterThan(8);
+    expect(alleBeja.filter((x) => x.includes("Béja"))).toEqual([]);
+    expect(enAdminPhrase("en", place("PT", "beja")), "Beja liegt im Distrikt Beja").toBeUndefined();
     const bad: string[] = [];
     let geprueft = 0;
     for (const slug of PT_PROBEN) {
@@ -500,8 +513,15 @@ describe("die englische Verwaltungszeile", () => {
       gesehen.add(f.woj);
       const soll = ERWARTET[f.woj];
       if (!soll) { bad.push(`${key}: unbekannte Woiwodschaft „${f.woj}"`); continue; }
-      const s = enAdminPhrase("en", place("PL", key.replace(/^[a-z]{2}\//, "")));
-      if (!s) { bad.push(`${key}: kein Satz, obwohl die Fiche „${f.woj}" fuehrt`); continue; }
+      const slug = key.replace(/^[a-z]{2}\//, "");
+      const s = enAdminPhrase("en", place("PL", slug));
+      // Schweigen ist RICHTIG, wenn der Ort wie seine Woiwodschaft heisst — Lublin, Opole und
+      // Łódź tun das, und die zentrale Tautologie-Pruefung legt sie still. Vorher stand hier
+      // „kein Satz, obwohl die Fiche … fuehrt", und das war nach dem Zentralisieren falsch.
+      if (!s) {
+        if (!nameGleich(slug, soll)) bad.push(`${key}: kein Satz, obwohl die Fiche „${f.woj}" fuehrt`);
+        continue;
+      }
       if (!s.includes(`${soll} Voivodeship`)) bad.push(`${key}: erwartet „${soll} Voivodeship" — „${s}"`);
       if (s.includes(f.woj)) bad.push(`${key}: polnische Adjektivform im englischen Satz — „${s}"`);
     }
@@ -634,6 +654,99 @@ describe("die englische Verwaltungszeile", () => {
     }
     expect(geprueft, "keine Chugoku-Zeile gezeichnet — dieser Test prueft nichts").toBeGreaterThan(20);
     expect(bad.slice(0, 5)).toEqual([]);
+  });
+
+  // ── Block 1g: Iteration 6 — Russland ────────────────────────────────────────────────────
+  //
+  // Die englischen Namen stammen aus der Liste der Foederationssubjekte der englischen
+  // Wikipedia, nicht aus meiner Feder. Diese Liste steht hier als PRUEFAUTORITAET: jeder Wert
+  // der Tabelle muss darin vorkommen, entweder genau so oder als „<Eintrag> Republic".
+  const RU_LISTE = new Set([
+    "Adygea", "Bashkortostan", "Buryatia", "Altai Republic", "Dagestan", "Ingushetia",
+    "Kabardino-Balkaria", "Kalmykia", "Karachay-Cherkessia", "Karelia", "Komi Republic",
+    "Mari El", "Mordovia", "Sakha", "North Ossetia–Alania", "Tatarstan", "Tuva", "Udmurtia",
+    "Khakassia", "Chechnya", "Chuvashia", "Altai Krai", "Krasnodar Krai", "Krasnoyarsk Krai",
+    "Primorsky Krai", "Stavropol Krai", "Khabarovsk Krai", "Amur Oblast", "Arkhangelsk Oblast",
+    "Astrakhan Oblast", "Belgorod Oblast", "Bryansk Oblast", "Vladimir Oblast",
+    "Volgograd Oblast", "Vologda Oblast", "Voronezh Oblast", "Ivanovo Oblast", "Irkutsk Oblast",
+    "Kaliningrad Oblast", "Kaluga Oblast", "Kamchatka Krai", "Kemerovo Oblast", "Kirov Oblast",
+    "Kostroma Oblast", "Kurgan Oblast", "Kursk Oblast", "Leningrad Oblast", "Lipetsk Oblast",
+    "Magadan Oblast", "Moscow Oblast", "Murmansk Oblast", "Nizhny Novgorod Oblast",
+    "Novgorod Oblast", "Novosibirsk Oblast", "Omsk Oblast", "Orenburg Oblast", "Oryol Oblast",
+    "Penza Oblast", "Perm Krai", "Pskov Oblast", "Rostov Oblast", "Ryazan Oblast",
+    "Samara Oblast", "Saratov Oblast", "Sakhalin Oblast", "Sverdlovsk Oblast", "Smolensk Oblast",
+    "Tambov Oblast", "Tver Oblast", "Tomsk Oblast", "Tula Oblast", "Tyumen Oblast",
+    "Ulyanovsk Oblast", "Chelyabinsk Oblast", "Zabaykalsky Krai", "Yaroslavl Oblast", "Moscow",
+    "Saint Petersburg", "Jewish Autonomous Oblast", "Nenets Autonomous Okrug",
+    "Khanty-Mansi Autonomous Okrug", "Chukotka Autonomous Okrug", "Yamalo-Nenets Autonomous Okrug",
+  ]);
+
+  it("druckt alle 82 Foederationssubjekte lateinisch und aus der amtlichen Liste", () => {
+    expect(RU_REGION_EN_COUNT).toBe(82);
+    const gesehen = new Set<string>();
+    const bad: string[] = [];
+    for (const [slug, f] of Object.entries(RU_CITY_FACTS)) {
+      if (!f.region) continue;
+      gesehen.add(f.region);
+      const s = enAdminPhrase("en", place("RU", slug));
+      if (!s) continue; // Tautologie — eigene Regel
+      // KEIN kyrillisches Zeichen im englischen Satz.
+      if (/[Ѐ-ӿ]/.test(s)) bad.push(`${slug}: Kyrillisch im englischen Satz — „${s}"`);
+      // Der Name muss aus der Liste kommen — „<Eintrag>" oder „<Eintrag> Republic".
+      const einheit = s.replace(/^.*? (?:lies in|belongs to|is part of) /, "").replace(/\.$/, "").replace(/^the /, "");
+      if (!RU_LISTE.has(einheit) && !RU_LISTE.has(einheit.replace(/ Republic$/, ""))) {
+        bad.push(`${slug}: „${einheit}" steht nicht in der amtlichen Liste`);
+      }
+    }
+    expect(gesehen.size, `${gesehen.size} Subjekte im Korpus`).toBe(82);
+    expect(bad.slice(0, 6)).toEqual([]);
+  });
+
+  it("setzt the vor Republik und autonomem Bezirk, sonst nicht", () => {
+    const bad: string[] = [];
+    let mitArtikel = 0;
+    let ohneArtikel = 0;
+    for (const [slug, f] of Object.entries(RU_CITY_FACTS)) {
+      if (!f.region) continue;
+      const s = enAdminPhrase("en", place("RU", slug));
+      if (!s) continue;
+      const schwanz = s.replace(/^.*? (?:lies in|belongs to|is part of) /, "").replace(/\.$/, "");
+      const braucht = /\b(?:Republic|Autonomous)\b/.test(schwanz);
+      const hat = schwanz.startsWith("the ");
+      if (braucht !== hat) bad.push(`${slug}: „${schwanz}"`);
+      if (hat) mitArtikel++;
+      else ohneArtikel++;
+    }
+    expect(mitArtikel, "keine Republik/Okrug-Zeile gesehen").toBeGreaterThan(5);
+    expect(ohneArtikel).toBeGreaterThan(100);
+    expect(bad.slice(0, 6)).toEqual([]);
+  });
+
+  // ── Block 1h: die EINE Tautologie-Pruefung, fuer ALLE Laender ───────────────────────────
+  it("legt in JEDEM Land still, wo der Ort wie seine Einheit heisst", () => {
+    // Die Regel kam in Iteration 3 dazu und war in den Zweigen DAVOR vergessen. Gemessen
+    // standen deshalb „Aveiro is part of the Aveiro district", „Guadalajara lies in the
+    // province of Guadalajara", „Kemerovo belongs to Kemerovo Oblast", „Lublin lies in Lublin
+    // Voivodeship" und „Uppsala lies in Uppsala County" auf der Seite. Seit sie ZENTRAL in
+    // `enAdminPhrase` steht, kann sie beim naechsten Zweig nicht wieder vergessen werden —
+    // und dieser Test deckt alle Laender ab, nicht nur die, die mir gerade einfallen.
+    const faelle: [string, string][] = [
+      ["PT", "aveiro"], ["PT", "beja"], ["PT", "braga"], ["PT", "coimbra"], ["PT", "faro"],
+      ["ES", "guadalajara"], ["ES", "toledo"], ["ES", "zamora"], ["ES", "cuenca"],
+      ["RU", "kemerovo"], ["PL", "lublin"], ["PL", "opole"], ["SE", "uppsala"], ["SE", "kalmar"],
+      ["TR", "ankara"], ["TR", "izmir"], ["BR", "sao-paulo"], ["JP", "hiroshima"],
+    ];
+    const bad: string[] = [];
+    let geprueft = 0;
+    for (const [cc, slug] of faelle) {
+      const s = enAdminPhrase("en", place(cc, slug));
+      if (s === undefined) { geprueft++; continue; }
+      // São Paulo darf die GROSSREGION tragen — nur nicht den gleichnamigen Staat.
+      if (cc === "BR" && !/state of/.test(s)) { geprueft++; continue; }
+      bad.push(`${cc}/${slug}: „${s}"`);
+    }
+    expect(geprueft, "keiner der Faelle existiert — dieser Test prueft nichts").toBeGreaterThan(12);
+    expect(bad.slice(0, 8)).toEqual([]);
   });
 
   // ── Block 2: was der Satz nicht sagen darf ──────────────────────────────────────────────
