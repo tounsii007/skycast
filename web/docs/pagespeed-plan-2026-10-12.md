@@ -369,6 +369,36 @@ billiger, dass der Cache dahinter größer ist.
 
 ---
 
+### B13 — Die drei Textkorpora, jeder mit eigenem Einstieg (und einer trifft jede Seite)
+
+B3 nannte zwei Datenchunks auf `/travel-weather`. Beim Nachverfolgen der Importpfade kamen
+**drei** Lecks heraus, und das dritte steht im Rahmen jeder Seite.
+
+Verfolgt wurde rückwärts vom Datenmodul bis zum nächsten `"use client"`-Modul
+(`scratchpad/clientgraph.py`, statische Importe, Re-Exporte und `import()`):
+
+```
+lib/travel-blurbs-data-de.ts   <- lib/travel-blurbs.ts   <- components/travel/TravelExplorer.tsx
+lib/seo/view-seo-locales.ts    <- lib/seo/view-seo.ts    <- components/seo/ViewIntro.tsx
+                                                          <- components/seo/ViewFaq.tsx
+lib/travel-data.ts             <- components/shell/Sidebar.tsx   (und 18 weitere)
+```
+
+**Die Schlagzeilen stehen zweimal im Repo.** `lib/seo/blurb-locales/*` (34 Dateien, 7,8 MB) ist
+sauber serverseitig — der Dateikopf sagt „SERVER-ONLY … never enter the CLIENT bundle", und der
+Importgraph bestätigt es: **null** Client-Pfade. Dieselben englischen Schlagzeilen liegen aber
+ein zweites Mal unter `lib/travel-blurbs-data-*` (33 Dateien, 6,2 MB), und **dieser** Satz geht
+an den Client. Im ausgelieferten Chunk steht jede Schlagzeile genau **33 mal** — einmal je
+Sprache.
+
+**Methodische Notiz, weil sie den Befund fast gekostet hätte.** Die erste Fassung der
+Pfadsuche erkannte `"use client"` mit `lstrip().startswith(...)` und übersah damit jede Datei,
+die ihre Direktive hinter einen Kommentar setzt. Sie meldete für ein Modul „0 Client-Pfade",
+das nachweislich im ausgelieferten Chunk steht — ein Werkzeugbefund, der wie ein Sachbefund
+aussah. Das Muster lässt jetzt Kommentare und Leerzeilen davor zu.
+
+---
+
 ## 3. Plan
 
 Reihenfolge nach **Wirkung auf die Felddaten je Aufwand**. P0 adressiert das, was die
@@ -549,14 +579,43 @@ Schritt weniger als die Hälfte.
 ---
 
 ### P1-1 — Mehrsprachige Textkorpora nach Sprache schneiden
-**Befund:** B3 · **Wirkt auf:** `/travel-weather`, `/pollen`, `/climate`, `/uv-index` ·
-**Aufwand:** mittel · **Risiko:** mittel
+**Befund:** B3, B13 · **Wirkt auf:** `/travel-weather`, `/pollen`, `/climate`, `/uv-index` und
+jede Ansichtsseite · **Aufwand:** mittel · **Risiko:** mittel
 
-Dasselbe Muster wie P0-2, nur bei Fließtext statt Ortsnamen. Die Reiseziel-Schlagzeilen und die
-Erklärabsätze gehören serverseitig aufgelöst oder je Sprache in ein eigenes Modul, das nur die
-aktive Sprache lädt.
-**Erwartung:** `/travel-weather` von 3.211 KB br auf eine Größenordnung von 1.100 KB — also auf
-das Niveau der übrigen Ansichten.
+Die Erstfassung dieses Schritts war richtig gedacht, aber zu unscharf, um ihn auszuführen
+(„die Schlagzeilen und die Erklärabsätze gehören serverseitig aufgelöst"). Nachgemessen am
+12.10.2026 sind es **drei getrennte Lecks mit je eigenem Einstieg**, und zwei davon treffen
+weit mehr Seiten als `/travel-weather` — siehe B13 für die Herleitung.
+
+| Korpus | Quelle | Weg ins Client-Bundle | betrifft |
+|---|---|---|---|
+| `lib/travel-blurbs-data-*.ts` | 33 Dateien, **6,2 MB** | `travel-blurbs.ts` ← `components/travel/TravelExplorer.tsx` | `/travel-weather` |
+| `lib/seo/view-seo-locales.ts` + `new-views-view-locales.ts` + `fire-view-locales.ts` | **1,1 MB** | `lib/seo/view-seo.ts` ← `components/seo/ViewIntro.tsx`, `ViewFaq.tsx` | **jede Ansichtsseite** |
+| `lib/travel-data.ts` | **521 KB** | u. a. ← `components/shell/Sidebar.tsx` | **jede Seite** |
+
+**Und der Grund, warum diese Komponenten überhaupt Client-Komponenten sind, ist der Kern der
+Aufgabe.** `ViewIntro` rendert statische Prosa, die auch im SSR-HTML steht — `"use client"` ist
+sie nur, weil sie `useLocale()` als Rückfall benutzt: auf einer un-präfixierten Ansicht
+(`/climate`) lokalisiert sie den Text nach der Hydration auf die gespeicherte App-Sprache. Weil
+zur Bauzeit nicht feststeht, welche Sprache das sein wird, muss **jede** mitgeliefert werden.
+
+Daraus folgt die eigentliche Entscheidung, und sie ist keine reine Technikfrage:
+
+* **(a) verhaltenserhaltend** — nur die aktive Sprache ausliefern, weitere bei Bedarf über eine
+  API-Route nachladen, genau wie `/api/i18n/<lang>` es für die Oberfläche schon tut (15–20 KB
+  brotli je Sprache, `max-age=86400, immutable`). Der deutsche Besucher auf `/climate` sieht
+  weiterhin deutschen Text.
+* **(b) einfacher, aber sichtbar** — die un-präfixierten Ansichten nicht mehr clientseitig
+  lokalisieren. Sie sind das englische x-default (siehe B12), und `/<lang>/<view>` existiert
+  nativ. Ein deutscher Besucher auf `/climate` sähe dann englische Prosa.
+
+**(a) ist der Weg**, solange niemand (b) ausdrücklich will: (b) nimmt einem Teil des Publikums
+übersetzten Text weg, und dieses Projekt hat in über zwanzig Sprachen Ortsschichten gebaut,
+gerade um das nicht zu tun.
+
+**Erwartung:** `/travel-weather` von 3.211 KB br in die Größenordnung der übrigen Ansichten;
+jede Ansichtsseite −615 KB br; jede Seite überhaupt −(Anteil von) 521 KB.
+**Abnahme:** die JS-Summen aus Abschnitt 1.3 erneut messen und gegenüberstellen.
 
 ### P1-2 — Code-Splitting für die schweren Ansichten
 **Befund:** B4 · **Wirkt auf:** TBT, FCP · **Aufwand:** mittel · **Risiko:** niedrig
