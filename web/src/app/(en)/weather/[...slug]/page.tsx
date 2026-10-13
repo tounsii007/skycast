@@ -34,6 +34,8 @@ import { auCityTitle, auViewTitle } from "@/lib/seo/au-city-copy";
 import { naCityTitle } from "@/lib/seo/nafrica-en-city-copy";
 import { composeMetaDesc, fitMetaDesc } from "@/lib/seo/meta-description";
 import { ps } from "@/lib/seo/i18n-seo-pages";
+import { countrySlugHint } from "@/lib/seo/country-slug-hint";
+import { NotFoundView } from "@/components/seo/NotFoundView";
 
 // ISR: each city page is generated on first request and re-validated every 30 min.
 export const revalidate = 1800;
@@ -271,5 +273,10 @@ export default async function CityWeatherPage({ params }: Props) {
   // wieder", ein 404 sagt ihm, die Seite existiere nicht; fuer eine Stoerung ist nur das erste
   // richtig, und auf der meistbesuchten Route der Seite ist es der teurere Unterschied.
   if (outage) throw outage;
+  // Der Pfad hat nichts getroffen. War das EINE Segment der Slug eines Landes, bekommt
+  // die Nicht-gefunden-Seite den Verweis auf /country/<slug> statt eine Sackgasse zu sein —
+  // Messung und Begruendung an `countrySlugHint`. Sonst bleibt es beim gebrandeten 404.
+  const hint = countrySlugHint(citySegs);
+  if (hint) return <NotFoundView countryHint={hint} />;
   notFound();
 }

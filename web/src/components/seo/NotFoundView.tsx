@@ -26,7 +26,14 @@ const NF_FALLBACK_EN: Record<string, string> = {
     "This forecast drifted off the map — the page you're looking for doesn't exist, but the weather everywhere else is just a click away.",
 };
 
-export function NotFoundView() {
+/**
+ * @param countryHint Wenn der Pfad, der nichts getroffen hat, der Slug eines LANDES war
+ *   (`/weather/nigeria`), bekommt die Seite den Verweis auf `/country/<slug>` als ERSTEN
+ *   Weiterweg. 96 von 248 dieser Adressen waren sonst Sackgassen — gemessen 13.10.2026, siehe
+ *   `lib/seo/country-slug-hint`. Die Beschriftung ist der Landesname, also ein Eigenname: der
+ *   braucht keine Uebersetzung, und diese Ansicht steht in 34 Sprachen.
+ */
+export function NotFoundView({ countryHint }: { countryHint?: { slug: string; name: string } } = {}) {
   // OPTIONAL on purpose. Next renders this component while it is already handling a failure, and
   // depending on which shell it picks for a 404 there may be no LocaleProvider above us. A
   // throwing hook there does not degrade the page, it REPLACES it: measured live on 2026-08-19,
@@ -55,6 +62,16 @@ export function NotFoundView() {
   const overview = localePath("/", code);
 
   const links = [
+    // Der Laenderhinweis zuerst: er ist der einzige Weiterweg, der die FRAGE des Besuchers
+    // beantwortet, waehrend die vier darunter allgemeine Ausgaenge sind.
+    ...(countryHint
+      ? [{
+          href: localePath(`/country/${countryHint.slug}`, code),
+          label: countryHint.name,
+          Icon: Globe2,
+          accent: ACCENTS.good,
+        }]
+      : []),
     { href: overview, label: t("nav.overview"), Icon: Home, accent: ACCENTS.info },
     { href: localePath("/search", code), label: t("nf.search"), Icon: Search, accent: ACCENTS.teal },
     { href: localePath("/weather-countries", code), label: t("nav.countries"), Icon: Globe2, accent: ACCENTS.good },

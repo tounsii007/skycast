@@ -41,6 +41,8 @@ import { trCityCopy, trCityTitle } from "@/lib/seo/tr-city-copy";
 import { plCityProfile, plCityTitle } from "@/lib/seo/pl-city-copy";
 import { jaCityCopy, jaCityTitle } from "@/lib/seo/ja-city-copy";
 import { composeMetaDesc, fitMetaDesc } from "@/lib/seo/meta-description";
+import { countrySlugHint } from "@/lib/seo/country-slug-hint";
+import { NotFoundView } from "@/components/seo/NotFoundView";
 
 // Split a trailing time-variant (tomorrow/weekend/14-days/hourly) off the slug.
 // Variant pages are localized ONLY for languages in `hasVariantLocale` (ar/fa);
@@ -436,5 +438,10 @@ export default async function LocalizedCityWeatherPage({ params }: Props) {
   // wieder", ein 404 sagt ihm, die Seite existiere nicht; fuer eine Stoerung ist nur das erste
   // richtig, und auf der meistbesuchten Route der Seite ist es der teurere Unterschied.
   if (outage) throw outage;
+  // Der Pfad hat nichts getroffen. War das EINE Segment der Slug eines Landes, bekommt
+  // die Nicht-gefunden-Seite den Verweis auf /country/<slug> statt eine Sackgasse zu sein —
+  // Messung und Begruendung an `countrySlugHint`. Sonst bleibt es beim gebrandeten 404.
+  const hint = countrySlugHint(variant ? citySegs : slug);
+  if (hint) return <NotFoundView countryHint={hint} />;
   notFound();
 }
