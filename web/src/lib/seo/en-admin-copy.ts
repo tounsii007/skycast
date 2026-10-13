@@ -833,10 +833,118 @@ function philippinen(regionSlug: string | undefined): Admin | undefined {
   return r ? { where: r.voll, bare: r.bare } : undefined;
 }
 
+/**
+ * UKRAINE: 24 Oblaste und drei Einheiten, die keines sind.
+ *
+ * Gemessen am 13.10.2026 ueber 15 Kacheln (22-41° Ost, 44-53° Nord): **1.267 Ortszeilen, 27
+ * admin1-Slugs** — genau 24 Oblaste + die Autonome Republik Krim + die beiden Staedte mit
+ * Sonderstatus. Keine Zeile ohne Region.
+ *
+ * VIER der Slugs tragen ein `-oblast`-Suffix und zwanzig nicht (`chernihiv-oblast` neben
+ * `poltava`) — dasselbe Muster wie in Iran. Und `kyiv-city` neben `kyiv-oblast` ist die
+ * Unterscheidung, die man nicht verlieren darf: die Stadt Kyjiw ist kein Teil des gleichnamigen
+ * Oblasts. Sie schweigt ueber die Tautologie-Pruefung, Bila Zerkwa im Oblast bekommt den Satz.
+ */
+const UA_OBLASTE: Readonly<Record<string, string>> = {
+  cherkasy: "Cherkasy",
+  "chernihiv-oblast": "Chernihiv",
+  chernivtsi: "Chernivtsi",
+  dnipropetrovsk: "Dnipropetrovsk",
+  donetsk: "Donetsk",
+  "ivano-frankivsk": "Ivano-Frankivsk",
+  kharkiv: "Kharkiv",
+  kherson: "Kherson",
+  khmelnytskyi: "Khmelnytskyi",
+  kirovohrad: "Kirovohrad",
+  "kyiv-oblast": "Kyiv",
+  luhansk: "Luhansk",
+  lviv: "Lviv",
+  mykolaiv: "Mykolaiv",
+  odesa: "Odesa",
+  poltava: "Poltava",
+  "rivne-oblast": "Rivne",
+  sumy: "Sumy",
+  ternopil: "Ternopil",
+  vinnytsia: "Vinnytsia",
+  volyn: "Volyn",
+  zakarpattia: "Zakarpattia",
+  zaporizhzhia: "Zaporizhzhia",
+  "zhytomyr-oblast": "Zhytomyr",
+};
+
+/** Krim und die zwei Staedte mit Sonderstatus. */
+const UA_SONDER: Readonly<Record<string, { voll: string; bare: string }>> = {
+  crimea: { voll: "the Autonomous Republic of Crimea", bare: "Crimea" },
+  "kyiv-city": { voll: "the city of Kyiv", bare: "Kyiv" },
+  "sevastopol-city": { voll: "the city of Sevastopol", bare: "Sevastopol" },
+};
+
+/** Fuer den Waechter: 24 + 3 = 27, so viele wie gemessen. */
+export const UA_ADMIN_COUNT = Object.keys(UA_OBLASTE).length + Object.keys(UA_SONDER).length;
+
+function ukraine(regionSlug: string | undefined): Admin | undefined {
+  if (!regionSlug) return undefined;
+  const slug = regionSlug.toLowerCase();
+  const o = UA_OBLASTE[slug];
+  if (o) return { where: `the ${o} oblast`, bare: o };
+  const s = UA_SONDER[slug];
+  return s ? { where: s.voll, bare: s.bare } : undefined;
+}
+
+/**
+ * MALAYSIA: 13 Staaten und 3 Bundesterritorien.
+ *
+ * Gemessen ueber 12 Kacheln (99-120° Ost, 0-8° Nord): **953 Ortszeilen, 16 admin1-Slugs** (dazu
+ * eine Zeile ohne Region) — genau Malaysias Zahl.
+ *
+ * Alle drei Bundesterritorien sind Stadt UND Einheit (Kuala Lumpur, Putrajaya, Labuan) und
+ * schweigen darum fuer diesen Ort ueber die Tautologie-Pruefung; die Ebene steht trotzdem in der
+ * Tabelle, weil die uebrigen Orte in ihnen sie brauchen.
+ *
+ * „Melaka“ statt „Malacca“: der Platzspeicher fuehrt die amtliche Schreibung, und die Seite
+ * druckt sie im Breadcrumb. Zwei Schreibungen desselben Namens auf einer Seite waeren schlimmer
+ * als die weniger traditionelle — dieselbe Regel wie bei den franzoesischen Departements.
+ */
+const MY_STAATEN: Readonly<Record<string, string>> = {
+  johor: "Johor",
+  kedah: "Kedah",
+  kelantan: "Kelantan",
+  melaka: "Melaka",
+  "negeri-sembilan": "Negeri Sembilan",
+  pahang: "Pahang",
+  penang: "Penang",
+  perak: "Perak",
+  perlis: "Perlis",
+  sabah: "Sabah",
+  sarawak: "Sarawak",
+  selangor: "Selangor",
+  terengganu: "Terengganu",
+};
+
+const MY_TERRITORIEN: Readonly<Record<string, string>> = {
+  "kuala-lumpur": "Kuala Lumpur",
+  labuan: "Labuan",
+  putrajaya: "Putrajaya",
+};
+
+/** Fuer den Waechter: 13 + 3 = 16, so viele wie gemessen. */
+export const MY_ADMIN_COUNT = Object.keys(MY_STAATEN).length + Object.keys(MY_TERRITORIEN).length;
+
+function malaysia(regionSlug: string | undefined): Admin | undefined {
+  if (!regionSlug) return undefined;
+  const slug = regionSlug.toLowerCase();
+  const s = MY_STAATEN[slug];
+  if (s) return { where: `the Malaysian state of ${s}`, bare: s };
+  const t = MY_TERRITORIEN[slug];
+  return t ? { where: `the federal territory of ${t}`, bare: t } : undefined;
+}
+
 function admin(place: EnAdminPlace): Admin | undefined {
   const cc = place.countryCode?.toUpperCase();
   if (!cc || place.shadowed) return undefined;
 
+  if (cc === "UA") return ukraine(place.region);
+  if (cc === "MY") return malaysia(place.region);
   if (cc === "IN") return indien(place.region);
   if (cc === "CN") return china(place.region);
   if (cc === "IR") return iran(place.region);
