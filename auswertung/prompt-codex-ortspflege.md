@@ -334,6 +334,10 @@ Feature-Branches.
 
 ## 10. Die Reihenfolge, die ich empfehlen würde
 
+0. ~~Die Korpuslaender ohne Zweig~~ — **erledigt in v1.41.61**: EG 27 · LY 22 · CH 26 · AT 9 ·
+   MR 15 · AU 8 · FI 18. Die **Westsahara** bekommt bewusst nichts (null admin1-Slugs). Dabei
+   zwei Regeln dazugelernt: `bare` wird gegen die Schreibung der **Ortsliste** geprueft (nicht die
+   des Hubs), und die amtliche Zahl darf **kleiner** sein als die Landesliste (Åland traegt AX).
 1. ~~US und GB~~ — **erledigt in v1.41.60**, mit einer Einschränkung: für die USA (50 Staaten +
    DC) ist die Zeile eine Auskunft, für GB sind es nur die **vier Nationen**, und „Harrogate lies
    in England" ist nahe an keiner Auskunft. **Für GB steht die eigentliche Arbeit noch aus: die
