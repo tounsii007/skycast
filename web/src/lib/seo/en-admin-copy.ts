@@ -2355,10 +2355,204 @@ export const MM_ADMIN_COUNT = Object.keys(MM_EINHEITEN).length;
 export const KR_ADMIN_COUNT = Object.keys(KR_EINHEITEN).length;
 export const BD_ADMIN_COUNT = Object.keys(BD_EINHEITEN).length;
 
+/**
+ * KONGO-KINSHASA: 26 Provinzen — und der Speicher mischt zwei Sprachen.
+ *
+ * Gemessen am 13.10.2026: **1.072 Ortszeilen, 26 admin1-Slugs** — genau die Zahl nach der
+ * Neugliederung von 2015 (vorher 11). Eine aeltere Liste waere hier um fuenfzehn Einheiten zu
+ * kurz.
+ *
+ * DIE KONVENTIONEN LAUFEN INNERHALB DES LANDES AUSEINANDER, und zwar im Speicher selbst:
+ * `north-kivu` und `south-kivu` stehen ENGLISCH da („North Kivu"), `sud-ubangi` und `nord-ubangi`
+ * FRANZOESISCH, `east-kasai` englisch neben `kasai-central`. Und `bas-congo` traegt den ALTEN
+ * Namen — die Provinz heisst seit 2015 Kongo-Central.
+ *
+ * Nach der Regel dieser Reihe wird nichts davon geaendert: gedruckt wird, was die Seite fuehrt,
+ * denn das sind NAMEN und keine Zeichenfehler. Die Ungleichmaessigkeit und der veraltete Name
+ * sind Befunde an den DATEN. Kinshasa ist eine ville-province und heisst darum
+ * „the city-province of Kinshasa".
+ */
+const CD_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  "bas-congo": { voll: "the province of Bas-Congo", bare: "Bas-Congo" },
+  "bas-uele": { voll: "the province of Bas-Uele", bare: "Bas-Uele" },
+  "east-kasai": { voll: "the province of East Kasai", bare: "East Kasai" },
+  equateur: { voll: "the province of Équateur", bare: "Équateur" },
+  "haut-katanga": { voll: "the province of Haut-Katanga", bare: "Haut-Katanga" },
+  "haut-lomami": { voll: "the province of Haut-Lomami", bare: "Haut-Lomami" },
+  "haut-uele": { voll: "the province of Haut-Uele", bare: "Haut-Uele" },
+  ituri: { voll: "the province of Ituri", bare: "Ituri" },
+  kasai: { voll: "the province of Kasai", bare: "Kasai" },
+  "kasai-central": { voll: "the province of Kasai-Central", bare: "Kasai-Central" },
+  kinshasa: { voll: "the city-province of Kinshasa", bare: "Kinshasa" },
+  kwango: { voll: "the province of Kwango", bare: "Kwango" },
+  kwilu: { voll: "the province of Kwilu", bare: "Kwilu" },
+  lomami: { voll: "the province of Lomami", bare: "Lomami" },
+  lualaba: { voll: "the province of Lualaba", bare: "Lualaba" },
+  "mai-ndombe": { voll: "the province of Mai-Ndombe", bare: "Mai-Ndombe" },
+  maniema: { voll: "the province of Maniema", bare: "Maniema" },
+  mongala: { voll: "the province of Mongala", bare: "Mongala" },
+  "nord-ubangi": { voll: "the province of Nord-Ubangi", bare: "Nord-Ubangi" },
+  "north-kivu": { voll: "the province of North Kivu", bare: "North Kivu" },
+  sankuru: { voll: "the province of Sankuru", bare: "Sankuru" },
+  "south-kivu": { voll: "the province of South Kivu", bare: "South Kivu" },
+  "sud-ubangi": { voll: "the province of Sud-Ubangi", bare: "Sud-Ubangi" },
+  tanganyika: { voll: "the province of Tanganyika", bare: "Tanganyika" },
+  tshopo: { voll: "the province of Tshopo", bare: "Tshopo" },
+  tshuapa: { voll: "the province of Tshuapa", bare: "Tshuapa" },
+};
+
+/**
+ * PERU: 24 Departamentos, Callao und die Provinz Lima — und „Lima" steht ZWEIMAL.
+ *
+ * Gemessen: **2.490 Ortszeilen, 26 admin1-Slugs** — genau Perus Zahl.
+ *
+ * `lima-region` und `lima-province` drucken im Speicher BEIDE „Lima": das Departamento und die
+ * Metropolregion. Dasselbe Muster wie Mexiko (`mexico` gegen `mexico-city`) und Zagreb, und die
+ * Ebene muss sie trennen:
+ *
+ *     the department of Lima      das Departamento um die Hauptstadt
+ *     the Lima Province           die Metropolregion
+ *
+ * `bare` ist bei beiden „Lima": die STADT Lima liegt in `lima-province` und schweigt dort ueber
+ * die Tautologie-Pruefung; im Departamento gibt es keinen Ort dieses Namens.
+ *
+ * Callao ist weder Departamento noch Provinz Lima, sondern eine eigene Region.
+ */
+const PE_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  amazonas: { voll: "the department of Amazonas", bare: "Amazonas" },
+  ancash: { voll: "the department of Ancash", bare: "Ancash" },
+  "apurimac-department": { voll: "the department of Apurímac", bare: "Apurímac" },
+  arequipa: { voll: "the department of Arequipa", bare: "Arequipa" },
+  ayacucho: { voll: "the department of Ayacucho", bare: "Ayacucho" },
+  "cajamarca-department": { voll: "the department of Cajamarca", bare: "Cajamarca" },
+  callao: { voll: "the Callao Region", bare: "Callao" },
+  "cuzco-department": { voll: "the department of Cuzco", bare: "Cuzco" },
+  huancavelica: { voll: "the department of Huancavelica", bare: "Huancavelica" },
+  "huanuco-department": { voll: "the department of Huánuco", bare: "Huánuco" },
+  ica: { voll: "the department of Ica", bare: "Ica" },
+  junin: { voll: "the department of Junín", bare: "Junín" },
+  "la-libertad": { voll: "the department of La Libertad", bare: "La Libertad" },
+  lambayeque: { voll: "the department of Lambayeque", bare: "Lambayeque" },
+  "lima-province": { voll: "the Lima Province", bare: "Lima" },
+  "lima-region": { voll: "the department of Lima", bare: "Lima" },
+  loreto: { voll: "the department of Loreto", bare: "Loreto" },
+  "madre-de-dios": { voll: "the department of Madre de Dios", bare: "Madre de Dios" },
+  "moquegua-department": { voll: "the department of Moquegua", bare: "Moquegua" },
+  pasco: { voll: "the department of Pasco", bare: "Pasco" },
+  piura: { voll: "the department of Piura", bare: "Piura" },
+  puno: { voll: "the department of Puno", bare: "Puno" },
+  "san-martin-department": { voll: "the department of San Martín", bare: "San Martín" },
+  tacna: { voll: "the department of Tacna", bare: "Tacna" },
+  tumbes: { voll: "the department of Tumbes", bare: "Tumbes" },
+  ucayali: { voll: "the department of Ucayali", bare: "Ucayali" },
+};
+
+/**
+ * CÔTE D'IVOIRE: 12 Distrikte und 2 autonome.
+ *
+ * Gemessen: **1.179 Ortszeilen, 14 admin1-Slugs** (dazu eine Zeile ohne Region) — genau die Zahl
+ * des Landes.
+ *
+ * Der Speicher wirft das Ebenenwort ab („Savanes", „Comoé") und traegt die franzoesischen
+ * Diakritika („Denguélé", „Vallée du Bandama"). Abidjan und Yamoussoukro sind AUTONOME Distrikte
+ * und bekommen darum ihre eigene Ebene — ein „the Abidjan District" waere die falsche Art.
+ */
+const CI_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  "abidjan-autonomous-district": { voll: "the autonomous district of Abidjan", bare: "Abidjan" },
+  "bas-sassandra-district": { voll: "the Bas-Sassandra District", bare: "Bas-Sassandra" },
+  "comoe-district": { voll: "the Comoé District", bare: "Comoé" },
+  "denguele-district": { voll: "the Denguélé District", bare: "Denguélé" },
+  "goh-djiboua": { voll: "the Goh-Djiboua District", bare: "Goh-Djiboua" },
+  "lacs-district": { voll: "the Lacs District", bare: "Lacs" },
+  "lagunes-district": { voll: "the Lagunes District", bare: "Lagunes" },
+  montagnes: { voll: "the Montagnes District", bare: "Montagnes" },
+  "sassandra-marahoue": { voll: "the Sassandra-Marahoue District", bare: "Sassandra-Marahoue" },
+  "savanes-district": { voll: "the Savanes District", bare: "Savanes" },
+  "vallee-du-bandama-district": { voll: "the Vallée du Bandama District", bare: "Vallée du Bandama" },
+  woroba: { voll: "the Woroba District", bare: "Woroba" },
+  yamoussoukro: { voll: "the autonomous district of Yamoussoukro", bare: "Yamoussoukro" },
+  "zanzan-district": { voll: "the Zanzan District", bare: "Zanzan" },
+};
+
+/**
+ * KENIA: 47 Counties — und zwei Namen sind im Speicher falsch geschrieben.
+ *
+ * Gemessen: **687 Ortszeilen, 47 admin1-Slugs** (dazu eine Zeile ohne Region) — genau Kenias Zahl
+ * seit der Verfassung von 2010.
+ *
+ * Alle 47 stehen ohne Ebenenwort da, das macht die Zeile einfach. ZWEI sind aber Zeichenfehler,
+ * und die werden berichtigt, wie „Vysočina" und „Suchitepéquez":
+ *
+ *     „Tharaka - Nithi"     → „Tharaka-Nithi"      Leerzeichen um den Bindestrich
+ *     „Elegeyo-Marakwet"    → „Elgeyo-Marakwet"    ein „e" zu viel
+ *
+ * Beides sind dieselben Einheiten, nur falsch geschrieben — kein anderer Name. Murang'a behaelt
+ * dagegen seinen typografischen Apostroph, so wie der Speicher ihn fuehrt.
+ */
+const KE_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  baringo: { voll: "Baringo County", bare: "Baringo" },
+  "bomet-county": { voll: "Bomet County", bare: "Bomet" },
+  "bungoma-county": { voll: "Bungoma County", bare: "Bungoma" },
+  "busia-county": { voll: "Busia County", bare: "Busia" },
+  "elegeyo-marakwet": { voll: "Elgeyo-Marakwet County", bare: "Elgeyo-Marakwet" },
+  "embu-county": { voll: "Embu County", bare: "Embu" },
+  "garissa-county": { voll: "Garissa County", bare: "Garissa" },
+  "homa-bay-county": { voll: "Homa Bay County", bare: "Homa Bay" },
+  "isiolo-county": { voll: "Isiolo County", bare: "Isiolo" },
+  "kajiado-county": { voll: "Kajiado County", bare: "Kajiado" },
+  "kakamega-county": { voll: "Kakamega County", bare: "Kakamega" },
+  "kericho-county": { voll: "Kericho County", bare: "Kericho" },
+  "kiambu-county": { voll: "Kiambu County", bare: "Kiambu" },
+  "kilifi-county": { voll: "Kilifi County", bare: "Kilifi" },
+  "kirinyaga-county": { voll: "Kirinyaga County", bare: "Kirinyaga" },
+  "kisii-county": { voll: "Kisii County", bare: "Kisii" },
+  "kisumu-county": { voll: "Kisumu County", bare: "Kisumu" },
+  "kitui-county": { voll: "Kitui County", bare: "Kitui" },
+  "kwale-county": { voll: "Kwale County", bare: "Kwale" },
+  laikipia: { voll: "Laikipia County", bare: "Laikipia" },
+  lamu: { voll: "Lamu County", bare: "Lamu" },
+  "machakos-county": { voll: "Machakos County", bare: "Machakos" },
+  "makueni-county": { voll: "Makueni County", bare: "Makueni" },
+  "mandera-county": { voll: "Mandera County", bare: "Mandera" },
+  "marsabit-county": { voll: "Marsabit County", bare: "Marsabit" },
+  "meru-county": { voll: "Meru County", bare: "Meru" },
+  "migori-county": { voll: "Migori County", bare: "Migori" },
+  "mombasa-county": { voll: "Mombasa County", bare: "Mombasa" },
+  muranga: { voll: "Murang’a County", bare: "Murang’a" },
+  "nairobi-county": { voll: "Nairobi County", bare: "Nairobi" },
+  "nakuru-county": { voll: "Nakuru County", bare: "Nakuru" },
+  nandi: { voll: "Nandi County", bare: "Nandi" },
+  "narok-county": { voll: "Narok County", bare: "Narok" },
+  "nyamira-county": { voll: "Nyamira County", bare: "Nyamira" },
+  "nyandarua-county": { voll: "Nyandarua County", bare: "Nyandarua" },
+  "nyeri-county": { voll: "Nyeri County", bare: "Nyeri" },
+  "samburu-county": { voll: "Samburu County", bare: "Samburu" },
+  "siaya-county": { voll: "Siaya County", bare: "Siaya" },
+  "taita-taveta": { voll: "Taita Taveta County", bare: "Taita Taveta" },
+  "tana-river-county": { voll: "Tana River County", bare: "Tana River" },
+  "tharaka-nithi": { voll: "Tharaka-Nithi County", bare: "Tharaka-Nithi" },
+  "trans-nzoia": { voll: "Trans Nzoia County", bare: "Trans Nzoia" },
+  "turkana-county": { voll: "Turkana County", bare: "Turkana" },
+  "uasin-gishu-county": { voll: "Uasin Gishu County", bare: "Uasin Gishu" },
+  "vihiga-county": { voll: "Vihiga County", bare: "Vihiga" },
+  "wajir-county": { voll: "Wajir County", bare: "Wajir" },
+  "west-pokot-county": { voll: "West Pokot County", bare: "West Pokot" },
+};
+
+/** Fuer den Waechter — je Land so viele, wie gemessen wurden. */
+export const CD_ADMIN_COUNT = Object.keys(CD_EINHEITEN).length;
+export const PE_ADMIN_COUNT = Object.keys(PE_EINHEITEN).length;
+export const CI_ADMIN_COUNT = Object.keys(CI_EINHEITEN).length;
+export const KE_ADMIN_COUNT = Object.keys(KE_EINHEITEN).length;
+
 function admin(place: EnAdminPlace): Admin | undefined {
   const cc = place.countryCode?.toUpperCase();
   if (!cc || place.shadowed) return undefined;
 
+  if (cc === "CD") return ausTabelle(CD_EINHEITEN, place.region);
+  if (cc === "PE") return ausTabelle(PE_EINHEITEN, place.region);
+  if (cc === "CI") return ausTabelle(CI_EINHEITEN, place.region);
+  if (cc === "KE") return ausTabelle(KE_EINHEITEN, place.region);
   if (cc === "MM") return ausTabelle(MM_EINHEITEN, place.region);
   if (cc === "KR") return ausTabelle(KR_EINHEITEN, place.region);
   if (cc === "BD") return ausTabelle(BD_EINHEITEN, place.region);
