@@ -2029,10 +2029,140 @@ export const HR_ADMIN_COUNT = Object.keys(HR_EINHEITEN).length;
 export const LT_ADMIN_COUNT = Object.keys(LT_EINHEITEN).length;
 export const IE_ADMIN_COUNT = Object.keys(IE_EINHEITEN).length;
 
+/**
+ * NORDMAZEDONIEN: 71 GEMEINDEN — die beste Abwechslung der ganzen Reihe.
+ *
+ * Gemessen am 13.10.2026 ueber 4 Kacheln: **436 Ortszeilen, 71 admin1-Slugs**. Nordmazedonien
+ * fuehrt auf admin1 seine Gemeinden, nicht die acht Statistikregionen.
+ *
+ * MEIN ERSTER VERDACHT WAR FALSCH, und das Nachzaehlen hat ihn widerlegt: ich hatte angenommen,
+ * jede Gemeinde trage genau ihren namensgleichen Hauptort, der Satz waere also fast immer eine
+ * Tautologie. Die Verteilung sagt das Gegenteil — `makedonska-kamenica` 60 Orte, `kratovo` 55,
+ * `grad-skopje` 44, `kochani` 22. Nur der namensgleiche Hauptort schweigt; alle uebrigen bekommen
+ * ihren Satz. Auf 25 Stadtseiten kommen 71 Einheiten, das ist die hoechste Vielfalt aller
+ * 36 Laender.
+ *
+ * DREI NAMEN STEHEN KYRILLISCH IM SPEICHER: „Петровец", „Арачиново", „Старо Нагоричане" — auf
+ * einer ENGLISCHEN Seite. Gedruckt wird die lateinische Umschrift, und zwar die, die der Slug und
+ * die uebrigen 68 Namen verwenden („ch" fuer č: Kochani, Chashka). Das ist kein anderer Name,
+ * sondern dieselbe Einheit in der Schrift der Seite — dieselbe Klasse wie die 767 russischen
+ * Namen, die umgekehrt LATEIN gedruckt wurden.
+ *
+ * `grad-skopje` heisst wortwoertlich „Stadt Skopje"; auf Englisch ist das „the City of Skopje".
+ */
+const MK_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  arachinovo: { voll: "the municipality of Arachinovo", bare: "Arachinovo" },
+  berovo: { voll: "the municipality of Berovo", bare: "Berovo" },
+  bitola: { voll: "the municipality of Bitola", bare: "Bitola" },
+  bogdanci: { voll: "the municipality of Bogdanci", bare: "Bogdanci" },
+  bogovinje: { voll: "the municipality of Bogovinje", bare: "Bogovinje" },
+  bosilovo: { voll: "the municipality of Bosilovo", bare: "Bosilovo" },
+  brvenica: { voll: "the municipality of Brvenica", bare: "Brvenica" },
+  "centar-zhupa": { voll: "the municipality of Centar Zhupa", bare: "Centar Zhupa" },
+  "cesinovo-oblesevo": { voll: "the municipality of Češinovo-Obleševo", bare: "Češinovo-Obleševo" },
+  chashka: { voll: "the municipality of Chashka", bare: "Chashka" },
+  "chucher-sandevo": { voll: "the municipality of Chucher-Sandevo", bare: "Chucher-Sandevo" },
+  debar: { voll: "the municipality of Debar", bare: "Debar" },
+  debarca: { voll: "the municipality of Debarca", bare: "Debarca" },
+  delchevo: { voll: "the municipality of Delchevo", bare: "Delchevo" },
+  "demir-hisar": { voll: "the municipality of Demir Hisar", bare: "Demir Hisar" },
+  "demir-kapija": { voll: "the municipality of Demir Kapija", bare: "Demir Kapija" },
+  dojran: { voll: "the municipality of Dojran", bare: "Dojran" },
+  dolneni: { voll: "the municipality of Dolneni", bare: "Dolneni" },
+  gevgelija: { voll: "the municipality of Gevgelija", bare: "Gevgelija" },
+  gostivar: { voll: "the municipality of Gostivar", bare: "Gostivar" },
+  "grad-skopje": { voll: "the City of Skopje", bare: "Skopje" },
+  gradsko: { voll: "the municipality of Gradsko", bare: "Gradsko" },
+  ilinden: { voll: "the municipality of Ilinden", bare: "Ilinden" },
+  jegunovce: { voll: "the municipality of Jegunovce", bare: "Jegunovce" },
+  karbinci: { voll: "the municipality of Karbinci", bare: "Karbinci" },
+  kavadarci: { voll: "the municipality of Kavadarci", bare: "Kavadarci" },
+  kichevo: { voll: "the municipality of Kichevo", bare: "Kichevo" },
+  kochani: { voll: "the municipality of Kochani", bare: "Kochani" },
+  konche: { voll: "the municipality of Konche", bare: "Konche" },
+  kratovo: { voll: "the municipality of Kratovo", bare: "Kratovo" },
+  "kriva-palanka": { voll: "the municipality of Kriva Palanka", bare: "Kriva Palanka" },
+  krivogashtani: { voll: "the municipality of Krivogashtani", bare: "Krivogashtani" },
+  krushevo: { voll: "the municipality of Krushevo", bare: "Krushevo" },
+  kumanovo: { voll: "the municipality of Kumanovo", bare: "Kumanovo" },
+  lipkovo: { voll: "the municipality of Lipkovo", bare: "Lipkovo" },
+  lozovo: { voll: "the municipality of Lozovo", bare: "Lozovo" },
+  "makedonska-kamenica": { voll: "the municipality of Makedonska Kamenica", bare: "Makedonska Kamenica" },
+  "makedonski-brod": { voll: "the municipality of Makedonski Brod", bare: "Makedonski Brod" },
+  "mavrovo-and-rostusa": { voll: "the municipality of Mavrovo and Rostuša", bare: "Mavrovo and Rostuša" },
+  mogila: { voll: "the municipality of Mogila", bare: "Mogila" },
+  negotino: { voll: "the municipality of Negotino", bare: "Negotino" },
+  novaci: { voll: "the municipality of Novaci", bare: "Novaci" },
+  "novo-selo": { voll: "the municipality of Novo Selo", bare: "Novo Selo" },
+  ohrid: { voll: "the municipality of Ohrid", bare: "Ohrid" },
+  pehchevo: { voll: "the municipality of Pehchevo", bare: "Pehchevo" },
+  petrovec: { voll: "the municipality of Petrovec", bare: "Petrovec" },
+  plasnica: { voll: "the municipality of Plasnica", bare: "Plasnica" },
+  prilep: { voll: "the municipality of Prilep", bare: "Prilep" },
+  probishtip: { voll: "the municipality of Probishtip", bare: "Probishtip" },
+  radovish: { voll: "the municipality of Radovish", bare: "Radovish" },
+  rankovce: { voll: "the municipality of Rankovce", bare: "Rankovce" },
+  resen: { voll: "the municipality of Resen", bare: "Resen" },
+  rosoman: { voll: "the municipality of Rosoman", bare: "Rosoman" },
+  shtip: { voll: "the municipality of Shtip", bare: "Shtip" },
+  sopiste: { voll: "the municipality of Sopište", bare: "Sopište" },
+  "staro-nagorichane": { voll: "the municipality of Staro Nagorichane", bare: "Staro Nagorichane" },
+  struga: { voll: "the municipality of Struga", bare: "Struga" },
+  strumica: { voll: "the municipality of Strumica", bare: "Strumica" },
+  studenichani: { voll: "the municipality of Studenichani", bare: "Studenichani" },
+  "sveti-nikole": { voll: "the municipality of Sveti Nikole", bare: "Sveti Nikole" },
+  tearce: { voll: "the municipality of Tearce", bare: "Tearce" },
+  tetovo: { voll: "the municipality of Tetovo", bare: "Tetovo" },
+  valandovo: { voll: "the municipality of Valandovo", bare: "Valandovo" },
+  vasilevo: { voll: "the municipality of Vasilevo", bare: "Vasilevo" },
+  veles: { voll: "the municipality of Veles", bare: "Veles" },
+  vevchani: { voll: "the municipality of Vevchani", bare: "Vevchani" },
+  vinica: { voll: "the municipality of Vinica", bare: "Vinica" },
+  vrapchishte: { voll: "the municipality of Vrapchishte", bare: "Vrapchishte" },
+  zelenikovo: { voll: "the municipality of Zelenikovo", bare: "Zelenikovo" },
+  zhelino: { voll: "the municipality of Zhelino", bare: "Zhelino" },
+  zrnovci: { voll: "the municipality of Zrnovci", bare: "Zrnovci" },
+};
+
+/**
+ * BELARUS: 6 Gebiete und die Stadt Minsk — und zwei Namen, die keine Namen sind.
+ *
+ * Gemessen ueber 12 Kacheln: **481 Ortszeilen, 7 admin1-Slugs** — genau Belarus' Zahl.
+ *
+ * ZWEI ENTSCHEIDUNGEN, beide von der Art „South Moravian":
+ *   • `homyel-voblasc` heisst im Speicher „Homyel' Voblasc'". „Voblasc'" IST das belarussische
+ *     Ebenenwort, unuebersetzt und mit Apostrophen. In einem englischen Satz steht darum „the
+ *     Homyel Region" — das Ebenenwort einmal, auf Englisch.
+ *   • `grodnenskaya` ist eine Adjektivform ohne Nomen. Sie bekommt ihr Nomen („the Grodnenskaya
+ *     Region"), genau wie „South Moravian" in Tschechien. Den STAMM aendere ich NICHT zu
+ *     „Grodno" — das waere ein anderer Name, und die Regel der Reihe ist: Zeichenfehler
+ *     berichtigen, Namen nicht aendern.
+ *
+ * `minsk` ist das GEBIET, `minsk-city` die Stadt — derselbe Doppelname wie Zagreb und Mexiko.
+ * `bare` ist beim Gebiet darum „Minsk Region" und nicht „Minsk": sonst haette die
+ * Tautologie-Pruefung jeden Ort namens Minsk im Gebiet stumm geschaltet, obwohl die Stadt dort
+ * gar nicht liegt.
+ */
+const BY_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  brest: { voll: "the Brest Region", bare: "Brest" },
+  grodnenskaya: { voll: "the Grodnenskaya Region", bare: "Grodnenskaya" },
+  "homyel-voblasc": { voll: "the Homyel Region", bare: "Homyel" },
+  minsk: { voll: "the Minsk Region", bare: "Minsk Region" },
+  "minsk-city": { voll: "the city of Minsk", bare: "Minsk" },
+  mogilev: { voll: "the Mogilev Region", bare: "Mogilev" },
+  vitebsk: { voll: "the Vitebsk Region", bare: "Vitebsk" },
+};
+
+/** Fuer den Waechter — je Land so viele, wie gemessen wurden. */
+export const MK_ADMIN_COUNT = Object.keys(MK_EINHEITEN).length;
+export const BY_ADMIN_COUNT = Object.keys(BY_EINHEITEN).length;
+
 function admin(place: EnAdminPlace): Admin | undefined {
   const cc = place.countryCode?.toUpperCase();
   if (!cc || place.shadowed) return undefined;
 
+  if (cc === "MK") return ausTabelle(MK_EINHEITEN, place.region);
+  if (cc === "BY") return ausTabelle(BY_EINHEITEN, place.region);
   if (cc === "RS") return ausTabelle(RS_EINHEITEN, place.region);
   if (cc === "BG") return ausTabelle(BG_EINHEITEN, place.region);
   if (cc === "SK") return ausTabelle(SK_EINHEITEN, place.region);
