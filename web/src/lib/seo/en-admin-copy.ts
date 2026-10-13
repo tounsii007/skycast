@@ -708,6 +708,131 @@ function pakistan(regionSlug: string | undefined): Admin | undefined {
   return t ? { where: t.voll, bare: t.bare } : undefined;
 }
 
+/**
+ * INDONESIEN: 38 Provinzen, zwei davon mit eigener Ebene.
+ *
+ * Gemessen am 13.10.2026 ueber 40 Kacheln (95-141° Ost, 11° Sued bis 6° Nord): **5.017
+ * Ortszeilen, 38 admin1-Slugs**, keine ohne Region. 38 ist genau Indonesiens heutige Zahl — die
+ * vier papuanischen Provinzen, die 2022 und 2023 dazukamen, sind alle vier dabei
+ * (`central-papua`, `highland-papua`, `south-papua`, `southwest-papua`), und `south-papua` ist mit
+ * 550 Orten die zweitgroesste Einheit des Landes. Eine aeltere Liste mit 34 Provinzen haette hier
+ * 1.000 Orte stumm gelassen.
+ *
+ * Jakarta und Yogyakarta sind keine gewoehnlichen Provinzen, sondern eine Sonderhauptstadtregion
+ * und eine Sonderregion. Beide heissen zudem wie ihre Hauptstadt und schweigen darum fuer DIESEN
+ * Ort ueber die Tautologie-Pruefung — die Sonderebene steht trotzdem in der Tabelle, weil die
+ * uebrigen Orte in ihnen sie brauchen.
+ */
+const ID_PROVINZEN: Readonly<Record<string, string>> = {
+  aceh: "Aceh",
+  bali: "Bali",
+  "bangka-belitung-islands": "Bangka Belitung Islands",
+  banten: "Banten",
+  bengkulu: "Bengkulu",
+  "central-java": "Central Java",
+  "central-kalimantan": "Central Kalimantan",
+  "central-papua": "Central Papua",
+  "central-sulawesi": "Central Sulawesi",
+  "east-java": "East Java",
+  "east-kalimantan": "East Kalimantan",
+  "east-nusa-tenggara": "East Nusa Tenggara",
+  gorontalo: "Gorontalo",
+  "highland-papua": "Highland Papua",
+  jambi: "Jambi",
+  lampung: "Lampung",
+  maluku: "Maluku",
+  "north-kalimantan": "North Kalimantan",
+  "north-maluku": "North Maluku",
+  "north-sulawesi": "North Sulawesi",
+  "north-sumatra": "North Sumatra",
+  papua: "Papua",
+  riau: "Riau",
+  "riau-islands": "Riau Islands",
+  "south-kalimantan": "South Kalimantan",
+  "south-papua": "South Papua",
+  "south-sulawesi": "South Sulawesi",
+  "south-sumatra": "South Sumatra",
+  "southeast-sulawesi": "Southeast Sulawesi",
+  "southwest-papua": "Southwest Papua",
+  "west-java": "West Java",
+  "west-kalimantan": "West Kalimantan",
+  "west-nusa-tenggara": "West Nusa Tenggara",
+  "west-papua": "West Papua",
+  "west-sulawesi": "West Sulawesi",
+  "west-sumatra": "West Sumatra",
+};
+
+/** Die zwei Sonderregionen. */
+const ID_SONDER: Readonly<Record<string, { voll: string; bare: string }>> = {
+  jakarta: { voll: "the Special Capital Region of Jakarta", bare: "Jakarta" },
+  yogyakarta: { voll: "the Special Region of Yogyakarta", bare: "Yogyakarta" },
+};
+
+/** Fuer den Waechter: 36 + 2 = 38, so viele wie gemessen. */
+export const ID_ADMIN_COUNT = Object.keys(ID_PROVINZEN).length + Object.keys(ID_SONDER).length;
+
+function indonesien(regionSlug: string | undefined): Admin | undefined {
+  if (!regionSlug) return undefined;
+  const slug = regionSlug.toLowerCase();
+  const p = ID_PROVINZEN[slug];
+  if (p) return { where: `the Indonesian province of ${p}`, bare: p };
+  const s = ID_SONDER[slug];
+  return s ? { where: s.voll, bare: s.bare } : undefined;
+}
+
+/**
+ * PHILIPPINEN: 17 REGIONEN — hier ist admin1 keine Provinz.
+ *
+ * Gemessen ueber 15 Kacheln (116-127° Ost, 4-21° Nord): **2.045 Ortszeilen, 17 admin1-Slugs**
+ * (dazu eine Zeile ohne Region). Die Philippinen haben 82 Provinzen, aber der Platzspeicher
+ * fuehrt auf admin1 die 17 REGIONEN — wer hier „province“ schreibt, sagt etwas Falsches ueber
+ * jede der 2.045 Zeilen.
+ *
+ * ZWEI ENTSCHEIDUNGEN, die hier begruendet gehoeren:
+ *
+ * 1. `autonomous-region-in-muslim-mindanao` ist ein VERALTETER Name. Die ARMM ist 2019 durch die
+ *    Bangsamoro Autonomous Region in Muslim Mindanao ersetzt worden. Der Slug bezeichnet dasselbe
+ *    Gebiet, also druckt die Zeile den HEUTIGEN Namen — den veralteten zu drucken, weil er im
+ *    Slug steht, waere eine falsche Auskunft an 134 Orte.
+ *
+ * 2. Bei `davao-region` und `zamboanga-peninsula` ist `bare` ABSICHTLICH kuerzer als der
+ *    Regionsname: „Davao“ und „Zamboanga“. Sonst stuende auf der Seite der Stadt Davao „Davao
+ *    lies in the Davao Region“ — dieselbe leere Auskunft wie „Kemerovo belongs to Kemerovo
+ *    Oblast“, die am 12.10. in fuenf Laendern aufgefallen ist
+ *    ([[tautologie-ist-keine-auskunft]]). `bare` dient allein der Pruefung, nicht der Ausgabe.
+ */
+const PH_REGIONEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  "autonomous-region-in-muslim-mindanao": {
+    voll: "the Bangsamoro Autonomous Region in Muslim Mindanao",
+    bare: "Bangsamoro",
+  },
+  "bicol-region": { voll: "the Bicol Region", bare: "Bicol" },
+  "cagayan-valley": { voll: "the Cagayan Valley region", bare: "Cagayan Valley" },
+  calabarzon: { voll: "the Calabarzon region", bare: "Calabarzon" },
+  caraga: { voll: "the Caraga region", bare: "Caraga" },
+  "central-luzon": { voll: "the Central Luzon region", bare: "Central Luzon" },
+  "central-visayas": { voll: "the Central Visayas region", bare: "Central Visayas" },
+  cordillera: { voll: "the Cordillera Administrative Region", bare: "Cordillera" },
+  "davao-region": { voll: "the Davao Region", bare: "Davao" },
+  "eastern-visayas": { voll: "the Eastern Visayas region", bare: "Eastern Visayas" },
+  ilocos: { voll: "the Ilocos Region", bare: "Ilocos" },
+  mimaropa: { voll: "the Mimaropa region", bare: "Mimaropa" },
+  "national-capital-region": { voll: "the National Capital Region", bare: "National Capital Region" },
+  "northern-mindanao": { voll: "the Northern Mindanao region", bare: "Northern Mindanao" },
+  soccsksargen: { voll: "the Soccsksargen region", bare: "Soccsksargen" },
+  "western-visayas": { voll: "the Western Visayas region", bare: "Western Visayas" },
+  "zamboanga-peninsula": { voll: "the Zamboanga Peninsula region", bare: "Zamboanga" },
+};
+
+/** Fuer den Waechter: 17, so viele wie gemessen. */
+export const PH_ADMIN_COUNT = Object.keys(PH_REGIONEN).length;
+
+function philippinen(regionSlug: string | undefined): Admin | undefined {
+  if (!regionSlug) return undefined;
+  const r = PH_REGIONEN[regionSlug.toLowerCase()];
+  return r ? { where: r.voll, bare: r.bare } : undefined;
+}
+
 function admin(place: EnAdminPlace): Admin | undefined {
   const cc = place.countryCode?.toUpperCase();
   if (!cc || place.shadowed) return undefined;
@@ -716,6 +841,8 @@ function admin(place: EnAdminPlace): Admin | undefined {
   if (cc === "CN") return china(place.region);
   if (cc === "IR") return iran(place.region);
   if (cc === "PK") return pakistan(place.region);
+  if (cc === "ID") return indonesien(place.region);
+  if (cc === "PH") return philippinen(place.region);
 
   if (cc === "DE") {
     const land = deStadtFakten(place.slug)?.land;
