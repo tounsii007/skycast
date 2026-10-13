@@ -1315,10 +1315,203 @@ function kanada(regionSlug: string | undefined): Admin | undefined {
   return t ? { where: t.voll, bare: t.bare } : undefined;
 }
 
+/**
+ * BELGIEN: admin1 ist die REGION, und es sind nur drei.
+ *
+ * Gemessen am 13.10.2026 ueber 6 Kacheln (2-7° Ost, 49-52° Nord): **476 Ortszeilen, 3
+ * admin1-Slugs** (dazu eine Zeile ohne Region). Belgien hat zehn Provinzen, aber der
+ * Platzspeicher fuehrt auf admin1 die drei Regionen — wer hier „province“ schreibt, sagt etwas
+ * Falsches ueber jede Zeile.
+ *
+ * Drei Einheiten auf 131 Stadt-URLs sind wenig Abwechslung; die Zeile ist hier die duennste der
+ * ganzen Reihe. Sie ist trotzdem richtig, und sie ist das einzige Verwaltungsfeld, das es fuer
+ * diese Seiten gibt.
+ */
+const BE_REGIONEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  "brussels-capital": { voll: "the Brussels-Capital Region", bare: "Brussels" },
+  flanders: { voll: "Flanders", bare: "Flanders" },
+  wallonia: { voll: "Wallonia", bare: "Wallonia" },
+};
+
+/** Fuer den Waechter: 3, so viele wie gemessen. */
+export const BE_ADMIN_COUNT = Object.keys(BE_REGIONEN).length;
+
+function belgien(regionSlug: string | undefined): Admin | undefined {
+  if (!regionSlug) return undefined;
+  const r = BE_REGIONEN[regionSlug.toLowerCase()];
+  return r ? { where: r.voll, bare: r.bare } : undefined;
+}
+
+/**
+ * UNGARN: 19 Komitate und Budapest.
+ *
+ * Gemessen ueber 6 Kacheln (16-23° Ost, 45-49° Nord): **435 Ortszeilen, 20 admin1-Slugs**, keine
+ * ohne Region — genau Ungarns Zahl.
+ *
+ * DIE DIAKRITIKA SIND GEPRUEFT, NICHT GERATEN: die Slugs werfen sie ab (`gyor-moson-sopron`), der
+ * Platzspeicher fuehrt sie aber. An den indexierbaren Hubs nachgelesen am 13.10.2026:
+ * `hungary/gyor-moson-sopron` druckt „Győr-Moson-Sopron“, `hungary/borsod-abauj-zemplen“ druckt
+ * „Borsod-Abaúj-Zemplén“, `hungary/fejer` druckt „Fejér“. Die Tabelle schreibt also dasselbe wie
+ * der Breadcrumb derselben Seite.
+ *
+ * Sieben Slugs tragen zusaetzlich ein `-county`-Suffix und dreizehn nicht — dasselbe Muster wie
+ * in Iran und der Ukraine.
+ */
+const HU_KOMITATE: Readonly<Record<string, string>> = {
+  "bacs-kiskun": "Bács-Kiskun",
+  baranya: "Baranya",
+  "bekes-county": "Békés",
+  "borsod-abauj-zemplen": "Borsod-Abaúj-Zemplén",
+  csongrad: "Csongrád",
+  fejer: "Fejér",
+  "gyor-moson-sopron": "Győr-Moson-Sopron",
+  "hajdu-bihar": "Hajdú-Bihar",
+  "heves-county": "Heves",
+  "jasz-nagykun-szolnok": "Jász-Nagykun-Szolnok",
+  "komarom-esztergom": "Komárom-Esztergom",
+  nograd: "Nógrád",
+  "pest-county": "Pest",
+  "somogy-county": "Somogy",
+  "szabolcs-szatmar-bereg": "Szabolcs-Szatmár-Bereg",
+  "tolna-county": "Tolna",
+  "vas-county": "Vas",
+  veszprem: "Veszprém",
+  "zala-county": "Zala",
+};
+
+/** Fuer den Waechter: 19 Komitate + Budapest = 20, so viele wie gemessen. */
+export const HU_ADMIN_COUNT = Object.keys(HU_KOMITATE).length + 1;
+
+function ungarn(regionSlug: string | undefined): Admin | undefined {
+  if (!regionSlug) return undefined;
+  const slug = regionSlug.toLowerCase();
+  // Budapest ist kein Komitat. Die Stadt selbst schweigt ueber die Tautologie-Pruefung.
+  if (slug === "budapest") return { where: "Budapest", bare: "Budapest" };
+  const k = HU_KOMITATE[slug];
+  return k ? { where: `${k} County`, bare: k } : undefined;
+}
+
+/**
+ * GRIECHENLAND: 13 Regionen.
+ *
+ * Gemessen ueber 12 Kacheln (19-29° Ost, 34-42° Nord): **1.195 Ortszeilen, 13 admin1-Slugs**,
+ * keine ohne Region — genau Griechenlands Zahl (der Berg Athos hat einen eigenen Hub, kommt aber
+ * in keiner Ortszeile vor).
+ *
+ * DIE NAMEN SIND AM GEZEICHNETEN TEXT NACHGELESEN, alle dreizehn: der Speicher fuehrt „West
+ * Greece“ und „East Macedonia and Thrace“, nicht „Western Greece“ oder „Eastern Macedonia“. Die
+ * Tabelle schreibt darum SEINE Schreibung — die idiomatischere waere ein zweiter Name fuer
+ * dieselbe Region auf derselben Seite.
+ *
+ * Der ARTIKEL ist je Name verschieden: vier Namen sind Inselgruppen oder Landschaften und tragen
+ * ihn vor dem Namen („the South Aegean region“), neun stehen hinter „the region of“. Darum steht
+ * der ganze Satzteil in der Tabelle.
+ */
+const GR_REGIONEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  attica: { voll: "the region of Attica", bare: "Attica" },
+  "central-greece": { voll: "the region of Central Greece", bare: "Central Greece" },
+  "central-macedonia": { voll: "the region of Central Macedonia", bare: "Central Macedonia" },
+  crete: { voll: "the region of Crete", bare: "Crete" },
+  "east-macedonia-and-thrace": {
+    voll: "the region of East Macedonia and Thrace",
+    bare: "East Macedonia and Thrace",
+  },
+  epirus: { voll: "the region of Epirus", bare: "Epirus" },
+  "ionian-islands": { voll: "the Ionian Islands region", bare: "Ionian Islands" },
+  "north-aegean": { voll: "the North Aegean region", bare: "North Aegean" },
+  peloponnese: { voll: "the Peloponnese region", bare: "Peloponnese" },
+  "south-aegean": { voll: "the South Aegean region", bare: "South Aegean" },
+  thessaly: { voll: "the region of Thessaly", bare: "Thessaly" },
+  "west-greece": { voll: "the region of West Greece", bare: "West Greece" },
+  "west-macedonia": { voll: "the region of West Macedonia", bare: "West Macedonia" },
+};
+
+/** Fuer den Waechter: 13, so viele wie gemessen. */
+export const GR_ADMIN_COUNT = Object.keys(GR_REGIONEN).length;
+
+function griechenland(regionSlug: string | undefined): Admin | undefined {
+  if (!regionSlug) return undefined;
+  const r = GR_REGIONEN[regionSlug.toLowerCase()];
+  return r ? { where: r.voll, bare: r.bare } : undefined;
+}
+
+/**
+ * RUMAENIEN: 41 Kreise und Bukarest.
+ *
+ * Gemessen ueber 8 Kacheln (20-30° Ost, 43-49° Nord): **799 Ortszeilen, 42 admin1-Slugs** (dazu
+ * eine Zeile ohne Region) — genau Rumaeniens Zahl.
+ *
+ * DIE DIAKRITIKA SIND GEPRUEFT: an den indexierbaren Hubs nachgelesen druckt `romania/iasi-county`
+ * „Iași“, `romania/brasov-county` „Brașov“, `romania/timis-county` „Timiș“ — mit Komma-Cedille,
+ * wie es im Rumaenischen richtig ist, und OHNE das Wort „County“. Die Tabelle schreibt also
+ * dasselbe wie der Breadcrumb, und das Ebenenwort kommt aus der Zeile.
+ *
+ * 33 der 42 Slugs tragen ein `-county`-Suffix, neun nicht.
+ */
+const RO_KREISE: Readonly<Record<string, string>> = {
+  alba: "Alba",
+  "arad-county": "Arad",
+  arges: "Argeș",
+  "bacau-county": "Bacău",
+  "bihor-county": "Bihor",
+  "bistrita-nasaud-county": "Bistrița-Năsăud",
+  "botosani-county": "Botoșani",
+  "braila-county": "Brăila",
+  "brasov-county": "Brașov",
+  "buzau-county": "Buzău",
+  "calarasi-county": "Călărași",
+  "caras-severin-county": "Caraș-Severin",
+  "cluj-county": "Cluj",
+  "constanta-county": "Constanța",
+  "covasna-county": "Covasna",
+  "dambovita-county": "Dâmbovița",
+  dolj: "Dolj",
+  "galati-county": "Galați",
+  "giurgiu-county": "Giurgiu",
+  "gorj-county": "Gorj",
+  "harghita-county": "Harghita",
+  "hunedoara-county": "Hunedoara",
+  "ialomita-county": "Ialomița",
+  "iasi-county": "Iași",
+  ilfov: "Ilfov",
+  maramures: "Maramureș",
+  "mehedinti-county": "Mehedinți",
+  "mures-county": "Mureș",
+  "neamt-county": "Neamț",
+  olt: "Olt",
+  prahova: "Prahova",
+  "salaj-county": "Sălaj",
+  "satu-mare-county": "Satu Mare",
+  "sibiu-county": "Sibiu",
+  suceava: "Suceava",
+  "teleorman-county": "Teleorman",
+  "timis-county": "Timiș",
+  "tulcea-county": "Tulcea",
+  "valcea-county": "Vâlcea",
+  "vaslui-county": "Vaslui",
+  vrancea: "Vrancea",
+};
+
+/** Fuer den Waechter: 41 Kreise + Bukarest = 42, so viele wie gemessen. */
+export const RO_ADMIN_COUNT = Object.keys(RO_KREISE).length + 1;
+
+function rumaenien(regionSlug: string | undefined): Admin | undefined {
+  if (!regionSlug) return undefined;
+  const slug = regionSlug.toLowerCase();
+  // Bukarest ist kein Kreis. Die Stadt selbst schweigt ueber die Tautologie-Pruefung.
+  if (slug === "bucharest") return { where: "Bucharest", bare: "Bucharest" };
+  const k = RO_KREISE[slug];
+  return k ? { where: `${k} County`, bare: k } : undefined;
+}
+
 function admin(place: EnAdminPlace): Admin | undefined {
   const cc = place.countryCode?.toUpperCase();
   if (!cc || place.shadowed) return undefined;
 
+  if (cc === "BE") return belgien(place.region);
+  if (cc === "HU") return ungarn(place.region);
+  if (cc === "GR") return griechenland(place.region);
+  if (cc === "RO") return rumaenien(place.region);
   if (cc === "MX") return mexiko(place.region);
   if (cc === "CA") return kanada(place.region);
   if (cc === "ZA") return suedafrika(place.region);
