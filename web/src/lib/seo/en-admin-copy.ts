@@ -1713,10 +1713,173 @@ function ausTabelle(
   return e ? { where: e.voll, bare: e.bare } : undefined;
 }
 
+/**
+ * SUEDAMERIKA: Kolumbien, Argentinien, Venezuela, Chile.
+ *
+ * Gemessen am 13.10.2026, alle vier treffen die amtliche Zahl:
+ *
+ *     CO   1.454 Ortszeilen   33 Einheiten   32 Departements + Bogotá D.C.
+ *     VE   1.183 Ortszeilen   25 Einheiten   23 Staaten + Hauptstadtdistrikt + Dependencias
+ *     AR   1.801 Ortszeilen   24 Einheiten   23 Provinzen + Stadt Buenos Aires
+ *     CL     ?   Ortszeilen   16 Einheiten   16 Regionen
+ *
+ * DIE KACHELGRENZE HAT KOLUMBIEN ZUERST VERSTUEMMELT. Mit `-80` als Westgrenze kamen 32 Slugs
+ * heraus, und 32 sah nach „32 Departements“ richtig aus — in Wahrheit fehlte
+ * `san-andres-y-providencia`, weil die Inselgruppe bei 81,7° West liegt. Erst `-82` liefert 33.
+ * Eine Kachelmessung ist nur so vollstaendig wie ihr Rahmen; bei Inselgruppen also weit setzen.
+ *
+ * ALLE 98 NAMEN SIND AM GEZEICHNETEN TEXT GELESEN — und das hat drei Dinge gefunden, die man
+ * nicht raten kann:
+ *
+ * 1. DREI KOLUMBIANISCHE HUB-ADRESSEN SIND STADTSEITEN. `/weather/colombia/narino` loest nicht
+ *    das Departement Nariño auf, sondern eine gleichnamige Gemeinde in Antioquia — die Seite
+ *    verraet es durch ihren Zusatz „(Antioquia)“. Dasselbe bei `bolivar` („(Santander)“) und
+ *    `cordoba` („(Bolívar)“). Der Klammerzusatz ist die Unterscheidung der SEITE und gehoert
+ *    nicht zum Namen; was davor steht, ist dasselbe Wort und traegt die richtige Akzentuierung.
+ *    Bei `amazonas-department` ist der Zusatz „(Colombia)“ dagegen die eigene Unterscheidung des
+ *    Hubs — es IST der Hub, er steht im Sitemap.
+ *
+ * 2. SECHS NAMEN SIND IM SPEICHER UNAKZENTUIERT: „Entre Rios“, „Tucuman“, „Biobio“,
+ *    „Araucania“, „San Andres y Providencia“, „Bogota D.C.“. Hier wird die richtige Schreibung
+ *    gedruckt — dieselbe Regel wie bei „Vysočina“ und „Suchitepéquez“: reine Zeichenfehler
+ *    werden berichtigt, NAMEN werden nicht geaendert.
+ *
+ * 3. UND GENAU DARUM BLEIBT VENEZUELAS `vargas` „Vargas“, obwohl der Staat 2019 in La Guaira
+ *    umbenannt wurde, und `distrito-federal` bleibt „the Federal District“. Das sind keine
+ *    Zeichenfehler, sondern andere Namen; sie zu ersetzen hiesse, dass Fliesstext und Breadcrumb
+ *    derselben Seite zwei verschiedene Namen tragen. Die veralteten Namen sind ein Befund an den
+ *    DATEN und gehoeren dorthin, nicht in diese Schicht.
+ *
+ * Argentinien hat denselben Doppelnamen wie Mexiko: `buenos-aires` ist die PROVINZ,
+ * `buenos-aires-fd` die Stadt. Die Stadt bekommt ihren amtlichen Namen ausgeschrieben, weil
+ * „Buenos Aires F.D.“ im Fliesstext nichts erklaert.
+ *
+ * Chile traegt sein Ebenenwort hinten („the Maule Region“), wie es dort ueblich ist.
+ */
+const CO_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  "amazonas-department": { voll: "the Colombian department of Amazonas", bare: "Amazonas" },
+  antioquia: { voll: "the Colombian department of Antioquia", bare: "Antioquia" },
+  "arauca-department": { voll: "the Colombian department of Arauca", bare: "Arauca" },
+  atlantico: { voll: "the Colombian department of Atlántico", bare: "Atlántico" },
+  "bogota-dc": { voll: "Bogotá D.C.", bare: "Bogotá" },
+  bolivar: { voll: "the Colombian department of Bolívar", bare: "Bolívar" },
+  boyaca: { voll: "the Colombian department of Boyacá", bare: "Boyacá" },
+  "caldas-department": { voll: "the Colombian department of Caldas", bare: "Caldas" },
+  caqueta: { voll: "the Colombian department of Caquetá", bare: "Caquetá" },
+  "casanare-department": { voll: "the Colombian department of Casanare", bare: "Casanare" },
+  "cauca-department": { voll: "the Colombian department of Cauca", bare: "Cauca" },
+  "cesar-department": { voll: "the Colombian department of Cesar", bare: "Cesar" },
+  choco: { voll: "the Colombian department of Chocó", bare: "Chocó" },
+  cordoba: { voll: "the Colombian department of Córdoba", bare: "Córdoba" },
+  cundinamarca: { voll: "the Colombian department of Cundinamarca", bare: "Cundinamarca" },
+  "guainia-department": { voll: "the Colombian department of Guainía", bare: "Guainía" },
+  "guaviare-department": { voll: "the Colombian department of Guaviare", bare: "Guaviare" },
+  "huila-department": { voll: "the Colombian department of Huila", bare: "Huila" },
+  "la-guajira-department": { voll: "the Colombian department of La Guajira", bare: "La Guajira" },
+  "magdalena-department": { voll: "the Colombian department of Magdalena", bare: "Magdalena" },
+  "meta-department": { voll: "the Colombian department of Meta", bare: "Meta" },
+  narino: { voll: "the Colombian department of Nariño", bare: "Nariño" },
+  "norte-de-santander-department": { voll: "the Colombian department of Norte de Santander", bare: "Norte de Santander" },
+  "putumayo-department": { voll: "the Colombian department of Putumayo", bare: "Putumayo" },
+  "quindio-department": { voll: "the Colombian department of Quindío", bare: "Quindío" },
+  "risaralda-department": { voll: "the Colombian department of Risaralda", bare: "Risaralda" },
+  "san-andres-y-providencia": { voll: "the Colombian department of San Andrés y Providencia", bare: "San Andrés y Providencia" },
+  "santander-department": { voll: "the Colombian department of Santander", bare: "Santander" },
+  "sucre-department": { voll: "the Colombian department of Sucre", bare: "Sucre" },
+  "tolima-department": { voll: "the Colombian department of Tolima", bare: "Tolima" },
+  "valle-del-cauca-department": { voll: "the Colombian department of Valle del Cauca", bare: "Valle del Cauca" },
+  vaupes: { voll: "the Colombian department of Vaupés", bare: "Vaupés" },
+  "vichada-department": { voll: "the Colombian department of Vichada", bare: "Vichada" },
+};
+
+const AR_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  "buenos-aires": { voll: "the Argentine province of Buenos Aires", bare: "Buenos Aires" },
+  "buenos-aires-fd": { voll: "the Autonomous City of Buenos Aires", bare: "Buenos Aires F.D." },
+  catamarca: { voll: "the Argentine province of Catamarca", bare: "Catamarca" },
+  chaco: { voll: "the Argentine province of Chaco", bare: "Chaco" },
+  chubut: { voll: "the Argentine province of Chubut", bare: "Chubut" },
+  cordoba: { voll: "the Argentine province of Córdoba", bare: "Córdoba" },
+  corrientes: { voll: "the Argentine province of Corrientes", bare: "Corrientes" },
+  "entre-rios": { voll: "the Argentine province of Entre Ríos", bare: "Entre Ríos" },
+  formosa: { voll: "the Argentine province of Formosa", bare: "Formosa" },
+  jujuy: { voll: "the Argentine province of Jujuy", bare: "Jujuy" },
+  "la-pampa": { voll: "the Argentine province of La Pampa", bare: "La Pampa" },
+  "la-rioja": { voll: "the Argentine province of La Rioja", bare: "La Rioja" },
+  mendoza: { voll: "the Argentine province of Mendoza", bare: "Mendoza" },
+  misiones: { voll: "the Argentine province of Misiones", bare: "Misiones" },
+  neuquen: { voll: "the Argentine province of Neuquén", bare: "Neuquén" },
+  "rio-negro": { voll: "the Argentine province of Río Negro", bare: "Río Negro" },
+  salta: { voll: "the Argentine province of Salta", bare: "Salta" },
+  "san-juan": { voll: "the Argentine province of San Juan", bare: "San Juan" },
+  "san-luis": { voll: "the Argentine province of San Luis", bare: "San Luis" },
+  "santa-cruz": { voll: "the Argentine province of Santa Cruz", bare: "Santa Cruz" },
+  "santa-fe": { voll: "the Argentine province of Santa Fe", bare: "Santa Fe" },
+  "santiago-del-estero": { voll: "the Argentine province of Santiago del Estero", bare: "Santiago del Estero" },
+  "tierra-del-fuego": { voll: "the Argentine province of Tierra del Fuego", bare: "Tierra del Fuego" },
+  tucuman: { voll: "the Argentine province of Tucumán", bare: "Tucumán" },
+};
+
+const VE_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  amazonas: { voll: "the Venezuelan state of Amazonas", bare: "Amazonas" },
+  anzoategui: { voll: "the Venezuelan state of Anzoátegui", bare: "Anzoátegui" },
+  apure: { voll: "the Venezuelan state of Apure", bare: "Apure" },
+  aragua: { voll: "the Venezuelan state of Aragua", bare: "Aragua" },
+  barinas: { voll: "the Venezuelan state of Barinas", bare: "Barinas" },
+  bolivar: { voll: "the Venezuelan state of Bolívar", bare: "Bolívar" },
+  carabobo: { voll: "the Venezuelan state of Carabobo", bare: "Carabobo" },
+  cojedes: { voll: "the Venezuelan state of Cojedes", bare: "Cojedes" },
+  "delta-amacuro": { voll: "the Venezuelan state of Delta Amacuro", bare: "Delta Amacuro" },
+  "dependencias-federales": { voll: "the Federal Dependencies", bare: "Federal Dependencies" },
+  "distrito-federal": { voll: "the Federal District", bare: "Federal District" },
+  falcon: { voll: "the Venezuelan state of Falcón", bare: "Falcón" },
+  guarico: { voll: "the Venezuelan state of Guárico", bare: "Guárico" },
+  lara: { voll: "the Venezuelan state of Lara", bare: "Lara" },
+  merida: { voll: "the Venezuelan state of Mérida", bare: "Mérida" },
+  miranda: { voll: "the Venezuelan state of Miranda", bare: "Miranda" },
+  monagas: { voll: "the Venezuelan state of Monagas", bare: "Monagas" },
+  "nueva-esparta": { voll: "the Venezuelan state of Nueva Esparta", bare: "Nueva Esparta" },
+  portuguesa: { voll: "the Venezuelan state of Portuguesa", bare: "Portuguesa" },
+  sucre: { voll: "the Venezuelan state of Sucre", bare: "Sucre" },
+  tachira: { voll: "the Venezuelan state of Táchira", bare: "Táchira" },
+  trujillo: { voll: "the Venezuelan state of Trujillo", bare: "Trujillo" },
+  vargas: { voll: "the Venezuelan state of Vargas", bare: "Vargas" },
+  yaracuy: { voll: "the Venezuelan state of Yaracuy", bare: "Yaracuy" },
+  zulia: { voll: "the Venezuelan state of Zulia", bare: "Zulia" },
+};
+
+const CL_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  antofagasta: { voll: "the Antofagasta Region", bare: "Antofagasta" },
+  araucania: { voll: "the Araucanía Region", bare: "Araucanía" },
+  "arica-y-parinacota-region": { voll: "the Arica y Parinacota Region", bare: "Arica y Parinacota" },
+  atacama: { voll: "the Atacama Region", bare: "Atacama" },
+  aysen: { voll: "the Aysén Region", bare: "Aysén" },
+  biobio: { voll: "the Biobío Region", bare: "Biobío" },
+  "coquimbo-region": { voll: "the Coquimbo Region", bare: "Coquimbo" },
+  "los-lagos-region": { voll: "the Los Lagos Region", bare: "Los Lagos" },
+  "los-rios-region": { voll: "the Los Ríos Region", bare: "Los Ríos" },
+  "maule-region": { voll: "the Maule Region", bare: "Maule" },
+  nuble: { voll: "the Ñuble Region", bare: "Ñuble" },
+  "ohiggins-region": { voll: "the O'Higgins Region", bare: "O'Higgins" },
+  "region-of-magallanes": { voll: "the Magallanes Region", bare: "Magallanes" },
+  "santiago-metropolitan": { voll: "the Santiago Metropolitan Region", bare: "Santiago Metropolitan" },
+  tarapaca: { voll: "the Tarapacá Region", bare: "Tarapacá" },
+  valparaiso: { voll: "the Valparaíso Region", bare: "Valparaíso" },
+};
+
+/** Fuer den Waechter — je Land so viele, wie gemessen wurden. */
+export const CO_ADMIN_COUNT = Object.keys(CO_EINHEITEN).length;
+export const AR_ADMIN_COUNT = Object.keys(AR_EINHEITEN).length;
+export const VE_ADMIN_COUNT = Object.keys(VE_EINHEITEN).length;
+export const CL_ADMIN_COUNT = Object.keys(CL_EINHEITEN).length;
+
 function admin(place: EnAdminPlace): Admin | undefined {
   const cc = place.countryCode?.toUpperCase();
   if (!cc || place.shadowed) return undefined;
 
+  if (cc === "CO") return ausTabelle(CO_EINHEITEN, place.region);
+  if (cc === "AR") return ausTabelle(AR_EINHEITEN, place.region);
+  if (cc === "VE") return ausTabelle(VE_EINHEITEN, place.region);
+  if (cc === "CL") return ausTabelle(CL_EINHEITEN, place.region);
   if (cc === "CU") return ausTabelle(CU_EINHEITEN, place.region);
   if (cc === "GT") return ausTabelle(GT_EINHEITEN, place.region);
   if (cc === "HN") return ausTabelle(HN_EINHEITEN, place.region);
