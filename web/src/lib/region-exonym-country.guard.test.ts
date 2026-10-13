@@ -80,10 +80,19 @@ describe("die Regionstabelle fragt nach dem Land", () => {
     // `localizedRegion` greift zweimal in REGION_LOOKUP: exakt und nach dem Abwerfen des
     // Ebenenworts. Fehlt die Bedingung am zweiten Griff, kommt „Northern Province" wieder als
     // „Northern (Bahrain)" heraus — darum beide Formen hier.
-    for (const n of ["Nord", "Northern", "Northern Province", "Nord Department"]) {
-      const s = localizedRegion(n, "en", "HT");
-      expect(s, `${n}: „${s}"`).not.toContain("Northern State");
-      expect(s, `${n}: „${s}"`).not.toContain("(Bahrain)");
+    // UND IN MEHREREN LAENDERN. Beim Lesen der Regions-Hubs fuer Iteration 22 (13.10.2026)
+    // standen „Northern (Bahrain)" auch auf /weather/uganda/northern-region und
+    // /weather/ghana/northern — in der AUSGELIEFERTEN Fassung 1.41.36, die diesen Fix noch
+    // nicht hat. Der Fix deckt sie mit ab, weil die Bindung am Land haengt und nicht am Fall;
+    // hier stehen sie trotzdem namentlich, damit das nicht wieder nur fuer Haiti gilt.
+    for (const cc of ["HT", "UG", "GH", "SL", "BF"]) {
+      for (const n of ["Nord", "Northern", "Northern Province", "Nord Department"]) {
+        const s = localizedRegion(n, "en", cc);
+        expect(s, `${cc}/${n}: „${s}"`).not.toContain("Northern State");
+        expect(s, `${cc}/${n}: „${s}"`).not.toContain("(Bahrain)");
+      }
     }
+    // Und das Gegenstueck: in Bahrain selbst DARF die Zeile greifen.
+    expect(localizedRegion("Northern", "en", "BH")).toContain("Northern")
   });
 });

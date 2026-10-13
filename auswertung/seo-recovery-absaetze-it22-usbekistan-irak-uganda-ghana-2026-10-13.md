@@ -91,17 +91,30 @@ Sitemap-Seiten teilen sich also vier Auskünfte. Es ist wahr, es ist wenig, und 
 das Schweigen davor — aber es ist **keine** erledigte Fläche: wo Uganda echten Text bekommen
 soll, führt derselbe Weg wie bei GB über ein Korpus.
 
-## Ein Fund beim Lesen der Hubs, der nicht in diese Schicht gehört
+## Ein „Fund" beim Lesen der Hubs, der keiner war — und warum er trotzdem hier steht
 
 `/weather/uganda/northern-region` und `/weather/ghana/northern` drucken in ihrer **H1**
 
     Weather in Northern (Bahrain), Uganda
     Weather in Northern (Bahrain), Ghana
 
-während der Titel beide Male richtig „Northern Region Weather" sagt. Das ist dieselbe Klasse wie
-die neun Fälle aus v1.41.56 („Nord" → „Northern State"): ein Verwaltungsname wird über die
-Grenze hinweg an eine fremde Einheit gebunden, auf **Englisch**, in der H1. Befund an einer
-anderen Schicht, eigener Fix — hier nur festgehalten, damit er nicht verloren geht.
+während der Titel beide Male richtig „Northern Region Weather" sagt. Ich habe das als neuen
+Befund notiert — **es ist keiner.** Genau dieser Fall ist seit **v1.41.56** behoben
+(`appliesIn` greift jetzt auf beiden Wegen von `localizedRegion`, und `EXONYM_CC` bindet
+„Northern (Bahrain)" an BH); der Wächter in `region-exonym-country.guard.test.ts` prüft ihn.
+
+**Was ich gelesen habe, war die AUSGELIEFERTE Version: `curl` auf die Startseite gibt 1.41.36.**
+Zwischen `main` und live liegen 26 Versionen. Dieselbe Falle, die am 11.10. schon einmal
+aufgeschrieben wurde — und sie trifft genau diese Arbeitsweise, weil die Namen am gezeichneten
+Text der **Produktion** gelesen werden müssen (anders geht es nicht) und der Code daneben 26
+Versionen weiter ist.
+
+**Die Lehre für diese Reihe:** ein Befund am Hub-Text ist erst dann ein Befund, wenn er gegen
+`main` gegengelesen ist. Für die NAMEN ändert das nichts — die kommen aus der Datenbank, nicht
+aus dem Code. Für alles, was nach einem Fehler aussieht, ändert es alles.
+
+Nachgezogen habe ich nur den Wächter: er prüft die Bedingung jetzt auch für UG und GH, nicht nur
+für Haiti.
 
 ## Wächter
 
