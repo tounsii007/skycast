@@ -1153,11 +1153,70 @@ function nigeria(regionSlug: string | undefined): Admin | undefined {
   return s ? { where: `the Nigerian state of ${s}`, bare: s } : undefined;
 }
 
+/**
+ * TANSANIA: 31 Regionen, 26 auf dem Festland und 5 auf Sansibar.
+ *
+ * Gemessen am 13.10.2026 ueber 9 Kacheln (29-41° Ost, 12° Sued bis 1° Nord): **786 Ortszeilen,
+ * 31 admin1-Slugs**, keine ohne Region — genau Tansanias Zahl.
+ *
+ * Drei Namen sind nicht die Titelschreibung ihres Slugs und stehen darum ausdruecklich da:
+ * `dar-es-salaam-region` wirft sein Suffix ab, und die beiden sansibarischen Doppelregionen
+ * heissen mit Schraegstrich („Zanzibar Central/South“, „Zanzibar Urban/West“) und nicht mit
+ * Bindestrich — die Titelschreibung des Slugs ergaebe „Zanzibar Central South“.
+ *
+ * VIELE tansanische Regionen heissen wie ihre Hauptstadt (Arusha, Mbeya, Dodoma, Tanga, Iringa,
+ * Mtwara, Lindi, Tabora, Kigoma, Mwanza, Morogoro) und Dar es Salaam ist der groesste Ort des
+ * Landes. Fuer diese Orte schweigt die Schicht ueber die Tautologie-Pruefung.
+ */
+const TZ_REGIONEN: Readonly<Record<string, string>> = {
+  "arusha": "Arusha",
+  "dar-es-salaam-region": "Dar es Salaam",
+  "dodoma": "Dodoma",
+  "geita": "Geita",
+  "iringa": "Iringa",
+  "kagera": "Kagera",
+  "katavi": "Katavi",
+  "kigoma": "Kigoma",
+  "kilimanjaro": "Kilimanjaro",
+  "lindi": "Lindi",
+  "manyara": "Manyara",
+  "mara": "Mara",
+  "mbeya": "Mbeya",
+  "morogoro": "Morogoro",
+  "mtwara": "Mtwara",
+  "mwanza": "Mwanza",
+  "njombe": "Njombe",
+  "pemba-north": "Pemba North",
+  "pemba-south": "Pemba South",
+  "pwani": "Pwani",
+  "rukwa": "Rukwa",
+  "ruvuma": "Ruvuma",
+  "shinyanga": "Shinyanga",
+  "simiyu": "Simiyu",
+  "singida": "Singida",
+  "songwe": "Songwe",
+  "tabora": "Tabora",
+  "tanga": "Tanga",
+  "zanzibar-central-south": "Zanzibar Central/South",
+  "zanzibar-north": "Zanzibar North",
+  "zanzibar-urban-west": "Zanzibar Urban/West",
+};
+
+/** Fuer den Waechter: 31, so viele wie gemessen. */
+export const TZ_ADMIN_COUNT = Object.keys(TZ_REGIONEN).length;
+
+function tansania(regionSlug: string | undefined): Admin | undefined {
+  if (!regionSlug) return undefined;
+  const r = TZ_REGIONEN[regionSlug.toLowerCase()];
+  return r ? { where: `the ${r} region`, bare: r } : undefined;
+}
+
 function admin(place: EnAdminPlace): Admin | undefined {
   const cc = place.countryCode?.toUpperCase();
   if (!cc || place.shadowed) return undefined;
 
   if (cc === "ZA") return suedafrika(place.region);
+  if (cc === "TZ") return tansania(place.region);
   if (cc === "NG") return nigeria(place.region);
   if (cc === "UA") return ukraine(place.region);
   if (cc === "TH") return thailand(place.region);
