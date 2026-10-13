@@ -59,10 +59,22 @@ jedes mit einer „Northern Province" oder „Northern Region", „North West" j
 
     geprueft 1.976 von 2.039 · Abweichungen 68 · nicht lesbar 63
 
-**Die 63 nicht lesbaren sind mein eigener Fehler, nicht ein Befund:** ich habe den Detektor neben
+**Die 63 nicht lesbaren waren mein eigener Fehler, nicht ein Befund:** ich hatte den Detektor neben
 einer zweiten Sonde laufen lassen, und die Drosselung hat zugeschlagen — genau die Falle, die ich
-mir notiert hatte („eigene Sonde wird gedrosselt, Googlebot NICHT"). Ein ruhiger Wiederholungslauf
-schließt die 63; das Werkzeug liegt dafür im Repo.
+mir notiert hatte („eigene Sonde wird gedrosselt, Googlebot NICHT").
+
+**Nachgelesen, und zwar nur die 63** (ein neuer Volllauf wäre Verschwendung gewesen — die Liste der
+gelesenen Hubs gegen das Sitemap geschnitten ergibt genau die Fehlenden):
+
+    geprueft 63 · Abweichungen 4 · nicht lesbar 0
+
+Damit sind **2.039 von 2.039 Hubs gemessen.** Zwei der vier sind wieder dieselbe Bahrain-Zeile
+(`sri-lanka/northern-province`, `fiji/northern`) und nach dem Fix gegengeprüft richtig
+(„Northern"). Die anderen zwei sind keine Kreuzfehler: `qatar/baladiyat-ad-dawhah` → „Doha" ist
+richtig, und `saudi-arabia/al-jawf-region` → „Al Jawf (Saudi Arabia)" trägt den Klammerzusatz auf
+seiner **eigenen** Seite, wie Bahrain.
+
+**Endstand: 17 Kreuzfälle, alle auf den fünf gebundenen Zeilen. Keine sechste.**
 
 **Fünfzehn Kreuzfälle, und alle fallen auf die fünf gebundenen Zeilen** — der letzte Fund war
 `ghana/northern`, wieder „Northern (Bahrain)". Offline nach dem Fix gegengeprüft:
