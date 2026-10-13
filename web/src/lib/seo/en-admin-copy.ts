@@ -2261,10 +2261,107 @@ const ET_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
 export const VN_ADMIN_COUNT = Object.keys(VN_EINHEITEN).length;
 export const ET_ADMIN_COUNT = Object.keys(ET_EINHEITEN).length;
 
+/**
+ * MYANMAR: 7 Regionen, 7 Staaten, 1 Hauptstadtterritorium — und die EBENE steht nur teils im Slug.
+ *
+ * Gemessen am 13.10.2026: **1.230 Ortszeilen, 15 admin1-Slugs** — genau Myanmars Zahl.
+ *
+ * Der Speicher wirft das Ebenenwort ganz ab („Shan", „Kachin", „Tanintharyi"), und die Slugs
+ * tragen es NUR ZUR HAELFTE: `shan-state` und `tanintharyi-region` schon, `ayeyarwady` und
+ * `yangon` (Regionen) sowie `rakhine` und `mon` (Staaten) nicht. Wer sich hier auf das Suffix
+ * verlaesst, macht aus vier Einheiten die falsche Art. Die Zuordnung ist darum ausgeschrieben, und
+ * sie ist eine Tatsache: Ayeyarwady, Bago, Magway, Mandalay, Sagaing, Tanintharyi und Yangon sind
+ * REGIONEN; Chin, Kachin, Kayah, Kayin, Mon, Rakhine und Shan sind STAATEN; Nay Pyi Taw ist
+ * Hauptstadtterritorium.
+ */
+const MM_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  ayeyarwady: { voll: "the Ayeyarwady Region", bare: "Ayeyarwady" },
+  "bago-region": { voll: "the Bago Region", bare: "Bago" },
+  "chin-state": { voll: "the Chin State", bare: "Chin" },
+  "kachin-state": { voll: "the Kachin State", bare: "Kachin" },
+  "kayah-state": { voll: "the Kayah State", bare: "Kayah" },
+  "kayin-state": { voll: "the Kayin State", bare: "Kayin" },
+  magway: { voll: "the Magway Region", bare: "Magway" },
+  "mandalay-region": { voll: "the Mandalay Region", bare: "Mandalay" },
+  mon: { voll: "the Mon State", bare: "Mon" },
+  "nay-pyi-taw": { voll: "the Nay Pyi Taw Union Territory", bare: "Nay Pyi Taw" },
+  rakhine: { voll: "the Rakhine State", bare: "Rakhine" },
+  "sagaing-region": { voll: "the Sagaing Region", bare: "Sagaing" },
+  "shan-state": { voll: "the Shan State", bare: "Shan" },
+  "tanintharyi-region": { voll: "the Tanintharyi Region", bare: "Tanintharyi" },
+  yangon: { voll: "the Yangon Region", bare: "Yangon" },
+};
+
+/**
+ * SUEDKOREA: 9 Provinzen, 6 Metropolen, Seoul und Sejong — und das Ebenenwort steht KOREANISCH im
+ * Namen.
+ *
+ * Gemessen: **708 Ortszeilen, 17 admin1-Slugs** — genau Suedkoreas Zahl.
+ *
+ * Der Speicher fuehrt „Jeju-do", „Gangwon-do", „Sejong-si": „-do" IST das koreanische Wort fuer
+ * Provinz, „-si" das fuer Stadt. In einem englischen Satz ergaebe „the province of Jeju-do“ also
+ * „die Provinz Jeju-Provinz". Das Suffix wird darum abgeworfen und das Ebenenwort einmal auf
+ * Englisch gesetzt — dieselbe Entscheidung wie bei Belarus' „Homyel' Voblasc'".
+ *
+ * EINE der neun Provinzen bricht das Muster: `north-chungcheong` heisst im Speicher „North
+ * Chungcheong", in englischer Form und ohne Suffix, waehrend ihre Schwester `chungcheongnam-do`
+ * koreanisch steht. Beide bekommen ihr „the province of", und die Ungleichmaessigkeit bleibt
+ * sichtbar — sie ist die des Speichers.
+ */
+const KR_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  busan: { voll: "the metropolitan city of Busan", bare: "Busan" },
+  "chungcheongnam-do": { voll: "the province of Chungcheongnam", bare: "Chungcheongnam" },
+  daegu: { voll: "the metropolitan city of Daegu", bare: "Daegu" },
+  daejeon: { voll: "the metropolitan city of Daejeon", bare: "Daejeon" },
+  "gangwon-do": { voll: "the province of Gangwon", bare: "Gangwon" },
+  gwangju: { voll: "the metropolitan city of Gwangju", bare: "Gwangju" },
+  "gyeonggi-do": { voll: "the province of Gyeonggi", bare: "Gyeonggi" },
+  "gyeongsangbuk-do": { voll: "the province of Gyeongsangbuk", bare: "Gyeongsangbuk" },
+  "gyeongsangnam-do": { voll: "the province of Gyeongsangnam", bare: "Gyeongsangnam" },
+  incheon: { voll: "the metropolitan city of Incheon", bare: "Incheon" },
+  "jeju-do": { voll: "the province of Jeju", bare: "Jeju" },
+  "jeollabuk-do": { voll: "the province of Jeollabuk", bare: "Jeollabuk" },
+  "jeollanam-do": { voll: "the province of Jeollanam", bare: "Jeollanam" },
+  "north-chungcheong": { voll: "the province of North Chungcheong", bare: "North Chungcheong" },
+  "sejong-si": { voll: "the special self-governing city of Sejong", bare: "Sejong" },
+  seoul: { voll: "Seoul", bare: "Seoul" },
+  ulsan: { voll: "the metropolitan city of Ulsan", bare: "Ulsan" },
+};
+
+/**
+ * BANGLADESCH: 8 Divisionen, und eine traegt ihr Ebenenwort schon.
+ *
+ * Gemessen: **357 Ortszeilen, 8 admin1-Slugs** (dazu eine Zeile ohne Region) — genau Bangladeschs
+ * Zahl.
+ *
+ * Sieben Namen stehen ohne („Rangpur", „Khulna"), einer MIT: `dhaka-division` druckt „Dhaka
+ * Division". Eine einzige Vorlage ergaebe dort „the Dhaka Division Division". Darum steht der
+ * ganze Satzteil je Zeile, wie bei Tschechien und Aethiopien — und `bare` traegt den Namen OHNE
+ * das Ebenenwort, damit die Stadt Dhaka ueber die Tautologie-Pruefung schweigt.
+ */
+const BD_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  "barisal-division": { voll: "the Barisal Division", bare: "Barisal" },
+  chittagong: { voll: "the Chittagong Division", bare: "Chittagong" },
+  "dhaka-division": { voll: "the Dhaka Division", bare: "Dhaka" },
+  "khulna-division": { voll: "the Khulna Division", bare: "Khulna" },
+  "mymensingh-division": { voll: "the Mymensingh Division", bare: "Mymensingh" },
+  "rajshahi-division": { voll: "the Rajshahi Division", bare: "Rajshahi" },
+  "rangpur-division": { voll: "the Rangpur Division", bare: "Rangpur" },
+  "sylhet-division": { voll: "the Sylhet Division", bare: "Sylhet" },
+};
+
+/** Fuer den Waechter — je Land so viele, wie gemessen wurden. */
+export const MM_ADMIN_COUNT = Object.keys(MM_EINHEITEN).length;
+export const KR_ADMIN_COUNT = Object.keys(KR_EINHEITEN).length;
+export const BD_ADMIN_COUNT = Object.keys(BD_EINHEITEN).length;
+
 function admin(place: EnAdminPlace): Admin | undefined {
   const cc = place.countryCode?.toUpperCase();
   if (!cc || place.shadowed) return undefined;
 
+  if (cc === "MM") return ausTabelle(MM_EINHEITEN, place.region);
+  if (cc === "KR") return ausTabelle(KR_EINHEITEN, place.region);
+  if (cc === "BD") return ausTabelle(BD_EINHEITEN, place.region);
   if (cc === "VN") return ausTabelle(VN_EINHEITEN, place.region);
   if (cc === "ET") return ausTabelle(ET_EINHEITEN, place.region);
   if (cc === "MK") return ausTabelle(MK_EINHEITEN, place.region);
