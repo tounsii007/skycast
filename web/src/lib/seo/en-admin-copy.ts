@@ -1563,10 +1563,164 @@ function tschechien(regionSlug: string | undefined): Admin | undefined {
   return r ? { where: r.voll, bare: r.bare } : undefined;
 }
 
+/**
+ * KARIBIK UND MITTELAMERIKA: Kuba, Guatemala, Honduras, Dominikanische Republik.
+ *
+ * Gemessen am 13.10.2026, alle vier treffen die amtliche Zahl:
+ *
+ *     CU   1.314 Ortszeilen   16 Slugs   15 Provinzen + Isla de la Juventud
+ *     DO     722 Ortszeilen   32 Slugs   31 Provinzen + Distrito Nacional
+ *     HN     653 Ortszeilen   18 Slugs   18 Departements
+ *     GT     235 Ortszeilen   22 Slugs   22 Departements
+ *
+ * ALLE 88 NAMEN SIND AM GEZEICHNETEN TEXT GELESEN, keiner abgeleitet. 60 Einheiten haben einen
+ * indexierbaren Regions-Hub; die uebrigen 28 Hubs sind nur `noindex`, die Seite gibt es trotzdem,
+ * und ihre H1 nennt den Namen genauso. Der Speicher fuehrt die vollen spanischen Diakritika —
+ * Ciego de Ávila, Camagüey, Sancti Spíritus, Sacatepéquez, Totonicapán, Francisco Morazán,
+ * Intibucá, San Pedro de Macorís, Monseñor Nouel, María Trinidad Sánchez —, und die Slugs werfen
+ * sie alle ab. Nachlesen war hier also keine Formalie, sondern die ganze Arbeit.
+ *
+ * DREI NAMEN TRAGEN IHRE EBENE NICHT, und einer ist falsch:
+ *   • `isla-de-la-juventud` ist keine Provinz, sondern Kubas Sondergemeinde.
+ *   • `bay-islands` ist ein Plural und traegt seinen Artikel selbst („the Bay Islands
+ *     department“), wie die Northwest Territories in Kanada.
+ *   • `nacional` heisst im Speicher nur „Nacional“ — das ist kein Name, sondern ein Adjektiv.
+ *     Gedruckt wird „the Distrito Nacional“. Die Stadt Santo Domingo liegt darin (und NICHT in
+ *     der gleichnamigen Provinz), bekommt also eine Auskunft und keine Tautologie.
+ *   • `suchitepeque` ist im Speicher BESCHNITTEN; das Departement heisst Suchitepéquez. Hier
+ *     drucke ich die richtige Schreibung — dieselbe begruendete Ausnahme wie „Vysočina“ in
+ *     Tschechien, und aus demselben Grund: eine Seite soll einen falschen Namen nicht an einer
+ *     zweiten Stelle wiederholen.
+ *
+ * DAS LAND STEHT UEBERALL DABEI („the Cuban province of“, „the Guatemalan department of“), weil
+ * sich die Namen zwischen diesen vier Laendern wiederholen — Santa Rosa, La Paz, Santiago, El
+ * Progreso. Die eine Ausnahme ist Guatemalas Departement Guatemala: „the Guatemalan department of
+ * Guatemala“ waere zirkulaer, dort steht „the Guatemala Department“.
+ */
+const CU_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  artemisa: { voll: "the Cuban province of Artemisa", bare: "Artemisa" },
+  camaguey: { voll: "the Cuban province of Camagüey", bare: "Camagüey" },
+  "ciego-de-avila-province": { voll: "the Cuban province of Ciego de Ávila", bare: "Ciego de Ávila" },
+  "cienfuegos-province": { voll: "the Cuban province of Cienfuegos", bare: "Cienfuegos" },
+  "granma-province": { voll: "the Cuban province of Granma", bare: "Granma" },
+  "guantanamo-province": { voll: "the Cuban province of Guantánamo", bare: "Guantánamo" },
+  havana: { voll: "the Cuban province of Havana", bare: "Havana" },
+  "holguin-province": { voll: "the Cuban province of Holguín", bare: "Holguín" },
+  "isla-de-la-juventud": { voll: "the special municipality of Isla de la Juventud", bare: "Isla de la Juventud" },
+  "las-tunas-province": { voll: "the Cuban province of Las Tunas", bare: "Las Tunas" },
+  "matanzas-province": { voll: "the Cuban province of Matanzas", bare: "Matanzas" },
+  mayabeque: { voll: "the Cuban province of Mayabeque", bare: "Mayabeque" },
+  "pinar-del-rio": { voll: "the Cuban province of Pinar del Río", bare: "Pinar del Río" },
+  "sancti-spiritus-province": { voll: "the Cuban province of Sancti Spíritus", bare: "Sancti Spíritus" },
+  "santiago-de-cuba-province": { voll: "the Cuban province of Santiago de Cuba", bare: "Santiago de Cuba" },
+  "villa-clara-province": { voll: "the Cuban province of Villa Clara", bare: "Villa Clara" },
+};
+
+const GT_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  "alta-verapaz": { voll: "the Guatemalan department of Alta Verapaz", bare: "Alta Verapaz" },
+  "baja-verapaz": { voll: "the Guatemalan department of Baja Verapaz", bare: "Baja Verapaz" },
+  chimaltenango: { voll: "the Guatemalan department of Chimaltenango", bare: "Chimaltenango" },
+  chiquimula: { voll: "the Guatemalan department of Chiquimula", bare: "Chiquimula" },
+  "el-progreso": { voll: "the Guatemalan department of El Progreso", bare: "El Progreso" },
+  escuintla: { voll: "the Guatemalan department of Escuintla", bare: "Escuintla" },
+  guatemala: { voll: "the Guatemala Department", bare: "Guatemala Department" },
+  huehuetenango: { voll: "the Guatemalan department of Huehuetenango", bare: "Huehuetenango" },
+  "izabal-department": { voll: "the Guatemalan department of Izabal", bare: "Izabal" },
+  jalapa: { voll: "the Guatemalan department of Jalapa", bare: "Jalapa" },
+  jutiapa: { voll: "the Guatemalan department of Jutiapa", bare: "Jutiapa" },
+  peten: { voll: "the Guatemalan department of Petén", bare: "Petén" },
+  quetzaltenango: { voll: "the Guatemalan department of Quetzaltenango", bare: "Quetzaltenango" },
+  quiche: { voll: "the Guatemalan department of Quiché", bare: "Quiché" },
+  retalhuleu: { voll: "the Guatemalan department of Retalhuleu", bare: "Retalhuleu" },
+  sacatepequez: { voll: "the Guatemalan department of Sacatepéquez", bare: "Sacatepéquez" },
+  "san-marcos": { voll: "the Guatemalan department of San Marcos", bare: "San Marcos" },
+  "santa-rosa-department": { voll: "the Guatemalan department of Santa Rosa", bare: "Santa Rosa" },
+  solola: { voll: "the Guatemalan department of Sololá", bare: "Sololá" },
+  suchitepeque: { voll: "the Guatemalan department of Suchitepéquez", bare: "Suchitepéquez" },
+  totonicapan: { voll: "the Guatemalan department of Totonicapán", bare: "Totonicapán" },
+  zacapa: { voll: "the Guatemalan department of Zacapa", bare: "Zacapa" },
+};
+
+const HN_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  "atlantida-department": { voll: "the Honduran department of Atlántida", bare: "Atlántida" },
+  "bay-islands": { voll: "the Bay Islands department", bare: "Bay Islands" },
+  "choluteca-department": { voll: "the Honduran department of Choluteca", bare: "Choluteca" },
+  "colon-department": { voll: "the Honduran department of Colón", bare: "Colón" },
+  "comayagua-department": { voll: "the Honduran department of Comayagua", bare: "Comayagua" },
+  "copan-department": { voll: "the Honduran department of Copán", bare: "Copán" },
+  "cortes-department": { voll: "the Honduran department of Cortés", bare: "Cortés" },
+  "el-paraiso-department": { voll: "the Honduran department of El Paraíso", bare: "El Paraíso" },
+  "francisco-morazan-department": { voll: "the Honduran department of Francisco Morazán", bare: "Francisco Morazán" },
+  "gracias-a-dios-department": { voll: "the Honduran department of Gracias a Dios", bare: "Gracias a Dios" },
+  "intibuca-department": { voll: "the Honduran department of Intibucá", bare: "Intibucá" },
+  "la-paz-department": { voll: "the Honduran department of La Paz", bare: "La Paz" },
+  "lempira-department": { voll: "the Honduran department of Lempira", bare: "Lempira" },
+  "ocotepeque-department": { voll: "the Honduran department of Ocotepeque", bare: "Ocotepeque" },
+  "olancho-department": { voll: "the Honduran department of Olancho", bare: "Olancho" },
+  "santa-barbara-department": { voll: "the Honduran department of Santa Bárbara", bare: "Santa Bárbara" },
+  "valle-department": { voll: "the Honduran department of Valle", bare: "Valle" },
+  "yoro-department": { voll: "the Honduran department of Yoro", bare: "Yoro" },
+};
+
+const DO_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  "azua-province": { voll: "the Dominican province of Azua", bare: "Azua" },
+  "baoruco-province": { voll: "the Dominican province of Baoruco", bare: "Baoruco" },
+  "barahona-province": { voll: "the Dominican province of Barahona", bare: "Barahona" },
+  dajabon: { voll: "the Dominican province of Dajabón", bare: "Dajabón" },
+  "duarte-province": { voll: "the Dominican province of Duarte", bare: "Duarte" },
+  "el-seibo": { voll: "the Dominican province of El Seíbo", bare: "El Seíbo" },
+  "elias-pina": { voll: "the Dominican province of Elías Piña", bare: "Elías Piña" },
+  "espaillat-province": { voll: "the Dominican province of Espaillat", bare: "Espaillat" },
+  "hato-mayor-province": { voll: "the Dominican province of Hato Mayor", bare: "Hato Mayor" },
+  "hermanas-mirabal": { voll: "the Dominican province of Hermanas Mirabal", bare: "Hermanas Mirabal" },
+  independencia: { voll: "the Dominican province of Independencia", bare: "Independencia" },
+  "la-altagracia-province": { voll: "the Dominican province of La Altagracia", bare: "La Altagracia" },
+  "la-romana": { voll: "the Dominican province of La Romana", bare: "La Romana" },
+  "la-vega": { voll: "the Dominican province of La Vega", bare: "La Vega" },
+  "maria-trinidad-sanchez": { voll: "the Dominican province of María Trinidad Sánchez", bare: "María Trinidad Sánchez" },
+  "monsenor-nouel": { voll: "the Dominican province of Monseñor Nouel", bare: "Monseñor Nouel" },
+  "monte-cristi-province": { voll: "the Dominican province of Monte Cristi", bare: "Monte Cristi" },
+  "monte-plata-province": { voll: "the Dominican province of Monte Plata", bare: "Monte Plata" },
+  nacional: { voll: "the Distrito Nacional", bare: "Distrito Nacional" },
+  "pedernales-province": { voll: "the Dominican province of Pedernales", bare: "Pedernales" },
+  peravia: { voll: "the Dominican province of Peravia", bare: "Peravia" },
+  "puerto-plata": { voll: "the Dominican province of Puerto Plata", bare: "Puerto Plata" },
+  samana: { voll: "the Dominican province of Samaná", bare: "Samaná" },
+  "san-cristobal": { voll: "the Dominican province of San Cristóbal", bare: "San Cristóbal" },
+  "san-jose-de-ocoa": { voll: "the Dominican province of San José de Ocoa", bare: "San José de Ocoa" },
+  "san-juan-province": { voll: "the Dominican province of San Juan", bare: "San Juan" },
+  "san-pedro-de-macoris": { voll: "the Dominican province of San Pedro de Macorís", bare: "San Pedro de Macorís" },
+  "sanchez-ramirez": { voll: "the Dominican province of Sánchez Ramírez", bare: "Sánchez Ramírez" },
+  "santiago-province": { voll: "the Dominican province of Santiago", bare: "Santiago" },
+  "santiago-rodriguez": { voll: "the Dominican province of Santiago Rodríguez", bare: "Santiago Rodríguez" },
+  "santo-domingo-province": { voll: "the Dominican province of Santo Domingo", bare: "Santo Domingo" },
+  "valverde-province": { voll: "the Dominican province of Valverde", bare: "Valverde" },
+};
+
+/** Fuer den Waechter — je Land so viele, wie gemessen wurden. */
+export const CU_ADMIN_COUNT = Object.keys(CU_EINHEITEN).length;
+export const GT_ADMIN_COUNT = Object.keys(GT_EINHEITEN).length;
+export const HN_ADMIN_COUNT = Object.keys(HN_EINHEITEN).length;
+export const DO_ADMIN_COUNT = Object.keys(DO_EINHEITEN).length;
+
+/** Eine Nachschlagefunktion fuer alle vier — die Tabellen tragen den ganzen Satzteil schon. */
+function ausTabelle(
+  tabelle: Readonly<Record<string, { voll: string; bare: string }>>,
+  regionSlug: string | undefined,
+): Admin | undefined {
+  if (!regionSlug) return undefined;
+  const e = tabelle[regionSlug.toLowerCase()];
+  return e ? { where: e.voll, bare: e.bare } : undefined;
+}
+
 function admin(place: EnAdminPlace): Admin | undefined {
   const cc = place.countryCode?.toUpperCase();
   if (!cc || place.shadowed) return undefined;
 
+  if (cc === "CU") return ausTabelle(CU_EINHEITEN, place.region);
+  if (cc === "GT") return ausTabelle(GT_EINHEITEN, place.region);
+  if (cc === "HN") return ausTabelle(HN_EINHEITEN, place.region);
+  if (cc === "DO") return ausTabelle(DO_EINHEITEN, place.region);
   if (cc === "CZ") return tschechien(place.region);
   if (cc === "BE") return belgien(place.region);
   if (cc === "HU") return ungarn(place.region);
