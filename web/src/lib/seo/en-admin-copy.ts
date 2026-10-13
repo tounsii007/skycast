@@ -1504,10 +1504,70 @@ function rumaenien(regionSlug: string | undefined): Admin | undefined {
   return k ? { where: `${k} County`, bare: k } : undefined;
 }
 
+/**
+ * TSCHECHIEN: 13 Regionen und Prag — und der SPEICHER selbst ist hier uneinheitlich.
+ *
+ * Gemessen am 13.10.2026 ueber 3 Kacheln (12-19° Ost, 48-51° Nord): **241 Ortszeilen, 14
+ * admin1-Slugs**, keine ohne Region — genau Tschechiens Zahl.
+ *
+ * ALLE VIERZEHN NAMEN SIND AM GEZEICHNETEN TEXT NACHGELESEN, und kein anderes Land der Reihe sah
+ * so aus:
+ *
+ *     moravian-silesian-region  → „Moravian-Silesian Region"   Ebenenwort IM Namen
+ *     olomouc-region            → „Olomouc Region"             Ebenenwort IM Namen
+ *     carlsbad-region           → „Carlsbad Region"            Ebenenwort IM Namen
+ *     plzen-region              → „Plzeň"                      ohne
+ *     usti-nad-labem-region     → „Ústí nad Labem"             ohne
+ *     south-moravian            → „South Moravian"             Adjektiv OHNE Nomen
+ *     vysocina                  → „Vysocina"                   UNakzentuiert
+ *
+ * Drei Namen tragen das Ebenenwort schon — „the region of Olomouc Region" waere der Fehler, auf
+ * den eine einzige Vorlage hier laufen wuerde. Darum steht wie bei Suedafrika der GANZE Satzteil
+ * in der Tabelle.
+ *
+ * ZWEI ABWEICHUNGEN VOM SPEICHER, beide bewusst:
+ *   • „South Moravian" ist ein Adjektiv ohne Nomen; die Zeile macht „the South Moravian Region"
+ *     daraus. Das ist kein anderer Name, sondern das Nomen, das das Adjektiv braucht.
+ *   • „Vysocina" ist im Speicher ohne Hatschek, richtig ist „Vysočina". Hier drucke ich die
+ *     RICHTIGE Schreibung, obwohl der Breadcrumb derselben Seite die falsche zeigt. Ein Zeichen
+ *     Unterschied ist kein zweiter Name — und eine Seite, die den Namen falsch schreibt, soll es
+ *     nicht an einer zweiten Stelle wiederholen. Sonst gilt in dieser Reihe die Regel, die
+ *     Schreibung des Speichers zu uebernehmen (siehe Griechenland: „West Greece", nicht „Western
+ *     Greece"); dies ist die eine begruendete Ausnahme.
+ */
+const CZ_REGIONEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  "carlsbad-region": { voll: "the Carlsbad Region", bare: "Carlsbad" },
+  "central-bohemia": { voll: "the region of Central Bohemia", bare: "Central Bohemia" },
+  "hradec-kralove-region": { voll: "the region of Hradec Králové", bare: "Hradec Králové" },
+  "liberec-region": { voll: "the region of Liberec", bare: "Liberec" },
+  "moravian-silesian-region": { voll: "the Moravian-Silesian Region", bare: "Moravian-Silesia" },
+  "olomouc-region": { voll: "the Olomouc Region", bare: "Olomouc" },
+  "pardubice-region": { voll: "the region of Pardubice", bare: "Pardubice" },
+  "plzen-region": { voll: "the region of Plzeň", bare: "Plzeň" },
+  "south-bohemian-region": { voll: "the region of South Bohemia", bare: "South Bohemia" },
+  "south-moravian": { voll: "the South Moravian Region", bare: "South Moravia" },
+  "usti-nad-labem-region": { voll: "the region of Ústí nad Labem", bare: "Ústí nad Labem" },
+  vysocina: { voll: "the Vysočina Region", bare: "Vysočina" },
+  zlin: { voll: "the region of Zlín", bare: "Zlín" },
+};
+
+/** Fuer den Waechter: 13 Regionen + Prag = 14, so viele wie gemessen. */
+export const CZ_ADMIN_COUNT = Object.keys(CZ_REGIONEN).length + 1;
+
+function tschechien(regionSlug: string | undefined): Admin | undefined {
+  if (!regionSlug) return undefined;
+  const slug = regionSlug.toLowerCase();
+  // Prag ist keine Region. Die Stadt selbst schweigt ueber die Tautologie-Pruefung.
+  if (slug === "prague") return { where: "Prague", bare: "Prague" };
+  const r = CZ_REGIONEN[slug];
+  return r ? { where: r.voll, bare: r.bare } : undefined;
+}
+
 function admin(place: EnAdminPlace): Admin | undefined {
   const cc = place.countryCode?.toUpperCase();
   if (!cc || place.shadowed) return undefined;
 
+  if (cc === "CZ") return tschechien(place.region);
   if (cc === "BE") return belgien(place.region);
   if (cc === "HU") return ungarn(place.region);
   if (cc === "GR") return griechenland(place.region);
