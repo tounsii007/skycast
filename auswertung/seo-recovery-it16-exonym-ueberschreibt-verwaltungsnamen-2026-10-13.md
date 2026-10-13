@@ -55,10 +55,31 @@ der Tabelle: „Northern State" trifft jedes Land mit einem Departement „Nord"
 jedes mit einer „Northern Province" oder „Northern Region", „North West" jedes mit einer
 „North-West". Eine falsch gebundene Zeile ist also kein Einzelfall, sondern eine FLÄCHE.
 
-Stand der Messung bei Abgabe: **1.724 von 2.039 Hubs geprüft, 59 Abweichungen, davon diese 13
-Kreuzfälle** (einer davon, `bahrain/northern`, ist sein eigenes Land und bleibt). Der Rest des
-Laufs kann weitere Opfer derselben drei Zeilen zeigen — gedeckt sind sie alle. Das Werkzeug liegt
-im Repo und ist wiederholbar.
+## Der Lauf ist durch — und es kam keine vierte Zeile dazu
+
+    geprueft 1.976 von 2.039 · Abweichungen 68 · nicht lesbar 63
+
+**Die 63 nicht lesbaren sind mein eigener Fehler, nicht ein Befund:** ich habe den Detektor neben
+einer zweiten Sonde laufen lassen, und die Drosselung hat zugeschlagen — genau die Falle, die ich
+mir notiert hatte („eigene Sonde wird gedrosselt, Googlebot NICHT"). Ein ruhiger Wiederholungslauf
+schließt die 63; das Werkzeug liegt dafür im Repo.
+
+**Fünfzehn Kreuzfälle, und alle fallen auf die fünf gebundenen Zeilen** — der letzte Fund war
+`ghana/northern`, wieder „Northern (Bahrain)". Offline nach dem Fix gegengeprüft:
+
+    Northern/GH · Northern Region/GH   → „Northern"        (war „Northern (Bahrain)")
+    Northern Province/ZM · /RW         → „Northern"
+    North-West/CM · /BW                → „North-West"      behalten ihre eigene Form
+    Northern/BH                        → „Northern (Bahrain)"   das eigene Land behält ihn
+
+Bilanz: **elf echte Kreuzfehler behoben**, drei Bindestrich-Fälle normalisiert, Bahrains eigener
+Name unberührt. **Keine vierte falsch gebundene Zeile** — die Klasse ist damit geschlossen, soweit
+die 1.976 Hubs reichen.
+
+Offen bleibt eine Kosmetik, die kein Kreuzfehler ist: `zambia/north-western` wird weiter zu
+„North Western" (Bindestrich zu Leerzeichen), und `bahrain/northern` trägt auf seiner **eigenen**
+Seite den Klammerzusatz „(Bahrain)". Beides ist dieselbe Einheit, nur unschön geschrieben — und
+nach der Regel dieser Reihe wird ein Name nicht geändert, nur ein Zeichenfehler berichtigt.
 
 Alle auf dem **englischen** Baum, in H1 **und** im JSON-LD-Breadcrumb indexierbarer Seiten.
 
