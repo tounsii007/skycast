@@ -173,7 +173,21 @@ services:
       POSTGRES_DB: ${POSTGRES_DB:-skycast}
       POSTGRES_USER: ${POSTGRES_USER:-skycast}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
-      POSTGRES_POOL_MAX: ${POSTGRES_POOL_MAX:-10}
+      # EIN KNOPF FUER ZWEI DIENSTE (entkoppelt 13.10.2026). Die Server-.env setzt
+      # POSTGRES_POOL_MAX=40, weil der API-Pool mit 10 erschoepft war; `wetter-getter` unten liest
+      # denselben Namen, hat aber den Default 6. `env-drift.py` warnte deshalb bei JEDEM Deploy
+      # ("the compose files disagree on its default").
+      #
+      # HEUTE richtet das keinen Schaden an: `wetter-getter` steht seit 20.08.2026 hinter einem
+      # Profil und laeuft nicht, belegt also null Verbindungen — nachgerechnet mit
+      # `docker compose config`, dort erscheint nur `api` mit 40. Der Schaden entstuende beim
+      # WIEDERANSCHALTEN: der Dienst bekaeme still 40 statt 6, und bei Postgres-Default
+      # `max_connections=100` (nirgends ueberschrieben) waeren 80 von 100 belegt.
+      #
+      # Jeder Dienst hat darum jetzt seinen EIGENEN Namen; der geteilte bleibt als Rueckfall
+      # stehen, damit sich am ausgelieferten Wert durch diese Aenderung NICHTS aendert (`api`
+      # liest weiter 40, nachgerechnet).
+      POSTGRES_POOL_MAX: ${API_POSTGRES_POOL_MAX:-${POSTGRES_POOL_MAX:-10}}
     # edge: reachable via the nginx proxy (/api/v1/*). internal: reach postgres for the SEO tier.
     networks: [edge, internal]
     depends_on:
@@ -494,7 +508,8 @@ services:
       POSTGRES_DB: ${POSTGRES_DB:-skycast}
       POSTGRES_USER: ${POSTGRES_USER:-skycast}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
-      POSTGRES_POOL_MAX: ${POSTGRES_POOL_MAX:-6}
+      # Eigener Knopf, geteilter Rueckfall — Begruendung steht am api-Dienst oben.
+      POSTGRES_POOL_MAX: ${WETTERGETTER_POSTGRES_POOL_MAX:-${POSTGRES_POOL_MAX:-6}}
       DB_LOOKUP_CACHE_MAX: ${DB_LOOKUP_CACHE_MAX:-20000}
       NEXT_PUBLIC_SITE_URL: ${WETTERGETTER_SITE_URL:-https://wettergetter.de}
     depends_on:
