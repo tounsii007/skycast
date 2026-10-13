@@ -65,7 +65,8 @@ const VERBOTEN = [
 ];
 
 /**
- * Die Client-Komponenten, die eine Tabelle NOCH erreichen. Stand 12.10.2026 (nach v1.41.32).
+ * Die Client-Komponenten, die eine Tabelle NOCH erreichen. Stand 13.10.2026 (nach v1.41.36:
+ * `TravelExplorer` ist migriert und hier gestrichen — genau diese Pflege erzwingt der zweite Test).
  * Diese Liste darf nur SCHRUMPFEN — jeder neue Eintrag ist ein Rueckschritt, und solange sie
  * nicht leer ist, faellt wegen der Chunk-Gruppierung kein Byte.
  */
@@ -96,7 +97,6 @@ const NOCH_OFFEN = [
   "components/seo/SkiHubView.tsx",
   "components/seo/SkiRegionHub.tsx",
   "components/seo/WorldAirStrip.tsx",
-  "components/travel/TravelExplorer.tsx",
 ];
 
 /** Die Direktive muss die ERSTE Anweisung sein — davor nur Leerraum und Kommentare.
