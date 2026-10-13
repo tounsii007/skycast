@@ -552,11 +552,68 @@ function indien(regionSlug: string | undefined): Admin | undefined {
   return undefined;
 }
 
+/**
+ * CHINA: dieselbe Methode, 1.696 Stadt-URLs.
+ *
+ * Gemessen am 13.10.2026 ueber 66 Kacheln (73-135° Ost, 18-54° Nord): **5.899 Ortszeilen, 31
+ * verschiedene admin1-Slugs** (zwei Zeilen ohne Region). 31 ist genau die Zahl der
+ * Verwaltungseinheiten auf Provinzebene OHNE Hongkong, Macau und Taiwan — die tragen eigene
+ * Laendercodes (HK, MO, TW) und kommen hier gar nicht vor: **22 Provinzen, 5 autonome Gebiete,
+ * 4 regierungsunmittelbare Staedte.** Kein Ueberschuss, kein Fehlender.
+ *
+ * Shanxi und Shaanxi sind ZWEI Provinzen, und beide stehen in der Messung — die Slugs
+ * unterscheiden sie, der Anzeigename auch. Wer hier eine Zeile spart, verwechselt sie.
+ *
+ * Die fuenf autonomen Gebiete tragen ihren amtlichen englischen Namen („the Xinjiang Uygur
+ * Autonomous Region“), nicht die Umschreibung „the autonomous region of Xinjiang“: der amtliche
+ * Name ist der, unter dem ein englischer Leser sie kennt, und er nennt die Nationalitaet mit.
+ */
+const CN_PROVINZEN: Readonly<Record<string, string>> = {
+  anhui: "Anhui", fujian: "Fujian", gansu: "Gansu", guangdong: "Guangdong", guizhou: "Guizhou",
+  hainan: "Hainan", hebei: "Hebei", heilongjiang: "Heilongjiang", henan: "Henan", hubei: "Hubei",
+  hunan: "Hunan", jiangsu: "Jiangsu", jiangxi: "Jiangxi", jilin: "Jilin", liaoning: "Liaoning",
+  qinghai: "Qinghai", shaanxi: "Shaanxi", shandong: "Shandong", shanxi: "Shanxi",
+  sichuan: "Sichuan", yunnan: "Yunnan", zhejiang: "Zhejiang",
+};
+
+/** Die fuenf autonomen Gebiete, mit amtlichem englischem Namen und blankem Namen fuer die
+ *  Tautologie-Pruefung. */
+const CN_AUTONOM: Readonly<Record<string, { voll: string; bare: string }>> = {
+  "inner-mongolia": { voll: "the Inner Mongolia Autonomous Region", bare: "Inner Mongolia" },
+  guangxi: { voll: "the Guangxi Zhuang Autonomous Region", bare: "Guangxi" },
+  ningxia: { voll: "the Ningxia Hui Autonomous Region", bare: "Ningxia" },
+  tibet: { voll: "the Tibet Autonomous Region", bare: "Tibet" },
+  xinjiang: { voll: "the Xinjiang Uygur Autonomous Region", bare: "Xinjiang" },
+};
+
+/** Die vier regierungsunmittelbaren Staedte. Die Stadt selbst schweigt ueber die
+ *  Tautologie-Pruefung — „Beijing lies in the municipality of Beijing“ ist keine Auskunft. */
+const CN_STAEDTE: Readonly<Record<string, string>> = {
+  beijing: "Beijing", chongqing: "Chongqing", shanghai: "Shanghai", tianjin: "Tianjin",
+};
+
+/** Fuer den Waechter: 22 + 5 + 4 = 31, so viele wie gemessen. */
+export const CN_ADMIN_COUNT =
+  Object.keys(CN_PROVINZEN).length + Object.keys(CN_AUTONOM).length + Object.keys(CN_STAEDTE).length;
+
+function china(regionSlug: string | undefined): Admin | undefined {
+  if (!regionSlug) return undefined;
+  const slug = regionSlug.toLowerCase();
+  const p = CN_PROVINZEN[slug];
+  if (p) return { where: `the Chinese province of ${p}`, bare: p };
+  const a = CN_AUTONOM[slug];
+  if (a) return { where: a.voll, bare: a.bare };
+  const m = CN_STAEDTE[slug];
+  if (m) return { where: `the municipality of ${m}`, bare: m };
+  return undefined;
+}
+
 function admin(place: EnAdminPlace): Admin | undefined {
   const cc = place.countryCode?.toUpperCase();
   if (!cc || place.shadowed) return undefined;
 
   if (cc === "IN") return indien(place.region);
+  if (cc === "CN") return china(place.region);
 
   if (cc === "DE") {
     const land = deStadtFakten(place.slug)?.land;
