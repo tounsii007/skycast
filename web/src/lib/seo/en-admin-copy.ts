@@ -2157,10 +2157,116 @@ const BY_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
 export const MK_ADMIN_COUNT = Object.keys(MK_EINHEITEN).length;
 export const BY_ADMIN_COUNT = Object.keys(BY_EINHEITEN).length;
 
+/**
+ * VIETNAM: 34 Einheiten — und die Reform von 2025 ist im Speicher NICHT angekommen.
+ *
+ * Gemessen am 13.10.2026: **674 Ortszeilen, 34 admin1-Slugs**. 34 ist die Zahl NACH der Reform
+ * von 2025 (vorher 63), die Slugmenge ist also aktuell. Die NAMEN sind es nicht ganz.
+ *
+ * Diese Schicht war zwei Iterationen lang aufgeschoben, weil ich erst am gezeichneten Text sehen
+ * wollte, was die Seite selbst fuehrt. Jetzt gelesen, und es sind zwei Befunde:
+ *
+ * 1. `thua-thien-hue-province` druckt „Thừa Thiên Huế" — den Namen der PROVINZ. Seit 2025 ist das
+ *    die Municipality Huế. Der Speicher ist hier also hinterher, und nach der Regel dieser Reihe
+ *    wird ein NAME nicht geaendert: gedruckt wird, was die Seite fuehrt, und die Ebene folgt dem
+ *    Slug. Als Staedte gelten darum nur die fuenf, die der Speicher selbst so ausweist (`hanoi`,
+ *    `ho-chi-minh-city-hcmc`, `da-nang-city`, `can-tho-city`, `hai-phong`). Der Rueckstand ist ein
+ *    Befund an den DATEN, kein Grund, hier etwas zu behaupten.
+ *
+ * 2. ZWOELF der 34 Namen tragen KEINE Diakritika, 22 die vollen: „Quang Tri" und „Dak Lak" neben
+ *    „Quảng Ninh" und „Điện Biên". Zwoelf vietnamesische Namen aus dem Gedaechtnis zu
+ *    diakritisieren ist etwas anderes, als ein fehlendes Hatschek zu ergaenzen („Vysočina") —
+ *    jedes falsch gesetzte Zeichen waere ein anderer Name. Gedruckt wird darum die Schreibung des
+ *    Speichers, mit ihrer Ungleichmaessigkeit. Auch das gehoert an die Daten.
+ */
+const VN_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  "an-giang": { voll: "the Vietnamese province of An Giang", bare: "An Giang" },
+  "bac-ninh": { voll: "the Vietnamese province of Bắc Ninh", bare: "Bắc Ninh" },
+  "ca-mau": { voll: "the Vietnamese province of Cà Mau", bare: "Cà Mau" },
+  "can-tho-city": { voll: "the municipality of Can Tho", bare: "Can Tho" },
+  "cao-bang-province": { voll: "the Vietnamese province of Cao Bằng", bare: "Cao Bằng" },
+  "da-nang-city": { voll: "the municipality of Da Nang", bare: "Da Nang" },
+  "dak-lak": { voll: "the Vietnamese province of Dak Lak", bare: "Dak Lak" },
+  "dien-bien-province": { voll: "the Vietnamese province of Điện Biên", bare: "Điện Biên" },
+  "dong-nai": { voll: "the Vietnamese province of Đồng Nai", bare: "Đồng Nai" },
+  "dong-thap": { voll: "the Vietnamese province of Dong Thap", bare: "Dong Thap" },
+  "gia-lai": { voll: "the Vietnamese province of Gia Lai", bare: "Gia Lai" },
+  "ha-tinh-province": { voll: "the Vietnamese province of Hà Tĩnh", bare: "Hà Tĩnh" },
+  "hai-phong": { voll: "the municipality of Hai Phong", bare: "Hai Phong" },
+  hanoi: { voll: "the municipality of Hanoi", bare: "Hanoi" },
+  "ho-chi-minh-city-hcmc": { voll: "the municipality of Ho Chi Minh City", bare: "Ho Chi Minh City" },
+  "hung-yen-province": { voll: "the Vietnamese province of Hưng Yên", bare: "Hưng Yên" },
+  "khanh-hoa": { voll: "the Vietnamese province of Khanh Hoa", bare: "Khanh Hoa" },
+  "lai-chau-province": { voll: "the Vietnamese province of Lai Châu", bare: "Lai Châu" },
+  "lam-dong": { voll: "the Vietnamese province of Lam Dong", bare: "Lam Dong" },
+  "lang-son-province": { voll: "the Vietnamese province of Lạng Sơn", bare: "Lạng Sơn" },
+  "lao-cai": { voll: "the Vietnamese province of Lào Cai", bare: "Lào Cai" },
+  "nghe-an-province": { voll: "the Vietnamese province of Nghệ An", bare: "Nghệ An" },
+  "ninh-binh": { voll: "the Vietnamese province of Ninh Bình", bare: "Ninh Bình" },
+  "phu-tho": { voll: "the Vietnamese province of Phú Thọ", bare: "Phú Thọ" },
+  "quang-ngai": { voll: "the Vietnamese province of Quảng Ngãi", bare: "Quảng Ngãi" },
+  "quang-ninh": { voll: "the Vietnamese province of Quảng Ninh", bare: "Quảng Ninh" },
+  "quang-tri": { voll: "the Vietnamese province of Quang Tri", bare: "Quang Tri" },
+  "son-la-province": { voll: "the Vietnamese province of Sơn La", bare: "Sơn La" },
+  "tay-ninh": { voll: "the Vietnamese province of Tây Ninh", bare: "Tây Ninh" },
+  "thai-nguyen": { voll: "the Vietnamese province of Thái Nguyên", bare: "Thái Nguyên" },
+  "thanh-hoa-province": { voll: "the Vietnamese province of Thanh Hóa", bare: "Thanh Hóa" },
+  "thua-thien-hue-province": { voll: "the Vietnamese province of Thừa Thiên Huế", bare: "Thừa Thiên Huế" },
+  "tuyen-quang": { voll: "the Vietnamese province of Tuyên Quang", bare: "Tuyên Quang" },
+  "vinh-long": { voll: "the Vietnamese province of Vĩnh Long", bare: "Vĩnh Long" },
+};
+
+/**
+ * AETHIOPIEN: 12 Regionen und 2 Stadtstaaten — drei Namen tragen ihre Ebene schon.
+ *
+ * Gemessen: **1.103 Ortszeilen, 14 admin1-Slugs**. 14 ist Aethiopiens heutige Zahl nach den
+ * Umgliederungen von 2020 bis 2023 — Sidama, South West Ethiopia Peoples', South Ethiopia und
+ * Central Ethiopia sind alle vier dabei, eine aeltere Liste haette sie nicht gekannt.
+ *
+ * Auch dieses Land war aufgeschoben, und zwar zu Recht: die Namen sehen aus wie vier verschiedene
+ * Konventionen in einer Tabelle. Gelesen:
+ *
+ *     south-west-ethiopia-peoples-region  „South West Ethiopia Peoples' Region"  Ebene IM Namen
+ *     south-ethiopia-regional-state       „South Ethiopia Regional State"        Ebene IM Namen
+ *     central-ethiopia-regional-state     „Central Ethiopia Regional State"      Ebene IM Namen
+ *     sidama-region                       „Sidama"                               ohne
+ *     gambela                             „Gambēla"                              MAKRON
+ *     binshangul-gumuz                    „Bīnshangul Gumuz"                     MAKRON
+ *     afar                                „Āfar"                                 MAKRON
+ *
+ * Darum steht wie bei Suedafrika und Tschechien der GANZE Satzteil je Zeile — eine Vorlage
+ * ergaebe „the South Ethiopia Regional State Region". Die Makrons bleiben: sie sind die
+ * Umschrift des Speichers, und „Gambela" statt „Gambēla" waere eine Namensaenderung, nicht die
+ * Berichtigung eines Zeichenfehlers. Addis Ababa und Dire Dawa sind Stadtstaaten und tragen gar
+ * kein Ebenenwort.
+ */
+const ET_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  "addis-ababa": { voll: "Addis Ababa", bare: "Addis Ababa" },
+  afar: { voll: "the Āfar Region", bare: "Āfar" },
+  amhara: { voll: "the Amhara Region", bare: "Amhara" },
+  "binshangul-gumuz": { voll: "the Bīnshangul Gumuz Region", bare: "Bīnshangul Gumuz" },
+  "central-ethiopia-regional-state": { voll: "the Central Ethiopia Regional State", bare: "Central Ethiopia Regional State" },
+  "dire-dawa": { voll: "Dire Dawa", bare: "Dire Dawa" },
+  gambela: { voll: "the Gambēla Region", bare: "Gambēla" },
+  harari: { voll: "the Harari Region", bare: "Harari" },
+  oromiya: { voll: "the Oromiya Region", bare: "Oromiya" },
+  "sidama-region": { voll: "the Sidama Region", bare: "Sidama" },
+  somali: { voll: "the Somali Region", bare: "Somali" },
+  "south-ethiopia-regional-state": { voll: "the South Ethiopia Regional State", bare: "South Ethiopia Regional State" },
+  "south-west-ethiopia-peoples-region": { voll: "the South West Ethiopia Peoples' Region", bare: "South West Ethiopia Peoples' Region" },
+  tigray: { voll: "the Tigray Region", bare: "Tigray" },
+};
+
+/** Fuer den Waechter — je Land so viele, wie gemessen wurden. */
+export const VN_ADMIN_COUNT = Object.keys(VN_EINHEITEN).length;
+export const ET_ADMIN_COUNT = Object.keys(ET_EINHEITEN).length;
+
 function admin(place: EnAdminPlace): Admin | undefined {
   const cc = place.countryCode?.toUpperCase();
   if (!cc || place.shadowed) return undefined;
 
+  if (cc === "VN") return ausTabelle(VN_EINHEITEN, place.region);
+  if (cc === "ET") return ausTabelle(ET_EINHEITEN, place.region);
   if (cc === "MK") return ausTabelle(MK_EINHEITEN, place.region);
   if (cc === "BY") return ausTabelle(BY_EINHEITEN, place.region);
   if (cc === "RS") return ausTabelle(RS_EINHEITEN, place.region);
