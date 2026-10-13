@@ -17,7 +17,7 @@ import { isForecastVariant, hasVariantLocale, variantStrings, VARIANT_MIN_POP, t
 import { CityWeather } from "@/components/seo/CityWeather";
 import { RegionHub } from "@/components/seo/RegionHub";
 import { getForecastCached } from "@/lib/seo/air-cached";
-import { primaryCityRobots } from "@/lib/seo/robots";
+import { primaryCityRobots, bareCityPathRobots } from "@/lib/seo/robots";
 import { localizedCity, localizedCountry, localizedRegion } from "@/lib/place-i18n";
 import { hasForecastData } from "@/lib/seo/data-quality";
 import { windowVariantDescription } from "@/lib/seo/city-vertical-meta";
@@ -251,7 +251,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // VERIFIED canonical — same rule as the (en) twin (lib/seo/city-canonical).
     const path = await canonicalCityPath(r.city, segs);
     const canonical = `${SITE_URL}/${lang}${path}${variant ? `/${variant}` : ""}`;
-    const robots = primaryCityRobots(r.city, hasForecastData(await getForecastCached(r.city.lat, r.city.lon, r.city.timezone)), variant ? VARIANT_MIN_POP : PRIMARY_CITY_MIN_POP);
+    const robots = bareCityPathRobots(segs) ?? primaryCityRobots(r.city, hasForecastData(await getForecastCached(r.city.lat, r.city.lon, r.city.timezone)), variant ? VARIANT_MIN_POP : PRIMARY_CITY_MIN_POP);
     const indexable = !robots;
     return {
       title,
@@ -382,7 +382,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const description = fbLead
       ? composeMetaDesc(fbLead, fbBase)
       : windowVariantDescription(variant, lang, fb, fbBase);
-    const robots = primaryCityRobots(fb, hasForecastData(await getForecastCached(fb.lat, fb.lon, fb.timezone)), variant ? VARIANT_MIN_POP : PRIMARY_CITY_MIN_POP);
+    const robots = bareCityPathRobots(segs) ?? primaryCityRobots(fb, hasForecastData(await getForecastCached(fb.lat, fb.lon, fb.timezone)), variant ? VARIANT_MIN_POP : PRIMARY_CITY_MIN_POP);
     const indexable = !robots;
     return {
       title,

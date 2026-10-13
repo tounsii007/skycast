@@ -19,6 +19,41 @@ export function seoRobots(pop: number, threshold = PRIMARY_CITY_MIN_POP): Metada
 export const SECONDARY_CITY_MIN_POP = 50_000;
 
 /**
+ * EIN NACKTER STADTPFAD IST NIE KANONISCH — also nie indexierbar.
+ *
+ * `/weather/<ort>` ohne Land loest ueber `resolveCityLoose` den bevoelkerungsreichsten Ort dieses
+ * Namens auf, und sein Canonical zeigt immer auf die ZWEISTUFIGE Adresse. Gemessen am 12.10.2026
+ * ueber sechzehn Laender-Slugs an der Produktion:
+ *
+ *     /weather/germany   → „Weather in Germany, United States"   canonical /weather/united-states/germany
+ *     /weather/france    → „Weather in France, Mozambique"       canonical /weather/mozambique/france
+ *     /weather/brazil    → „Weather in Brazil, United States"    canonical /weather/united-states/brazil   INDEX
+ *     /weather/mexico    → „Weather in Mexico, Philippines"       canonical /weather/philippines/mexico     INDEX
+ *     /weather/peru      · /weather/chile · /weather/egypt                                                 INDEX
+ *
+ * Elf der sechzehn antworteten `noindex, follow`, **fuenf aber `index`** — weil die Entscheidung
+ * allein an der Einwohnerzahl hing und diese fuenf Orte den Boden ueberschreiten. Eine
+ * indexierbare Seite, deren Canonical woanders zeigt, ist ein gemischtes Signal und ein
+ * verschwendeter Crawl-Platz.
+ *
+ * WARUM KEIN 301, und das ist die Korrektur einer eigenen Fehlannahme: `country-canonical` hat
+ * diesen Pfad bewusst ausgenommen — „`/weather/turkey` mit nichts dahinter ist echt ambig, denn
+ * `resolveCityPath` nimmt den bevoelkerungsreichsten Ort dieses Namens, und das kann Turkey, North
+ * Carolina sein". Die Begruendung steht und sie ist richtig: ein 301 auf `/country/<slug>` naehme
+ * eine LEGITIME Ortsseite weg. Was falsch war, ist nicht die Route, sondern ihr Indexsignal.
+ *
+ * WARUM DIE EIN-SEGMENT-REGEL BEWEISBAR SICHER IST: kein kanonischer Stadtpfad hat ein Segment.
+ * Gemessen am 11.10.2026 ueber die Live-Sitemap — **24.861 von 24.861** Stadt-Adressen sind
+ * zweistufig ([[kollisionsgruppen-erreichen-den-index-nicht]]). Diese Regel kann also keine
+ * Adresse treffen, die beworben wird; sie trifft genau die Aliasse, die niemand bewirbt.
+ *
+ * `follow` bleibt: die Seite rendert echte Links, und die soll der Crawler weiterverfolgen.
+ */
+export function bareCityPathRobots(citySegs: readonly string[]): Metadata["robots"] | undefined {
+  return citySegs.length === 1 ? { index: false, follow: true } : undefined;
+}
+
+/**
  * Value-aware index gate for the SECONDARY per-city routes (air-quality / pollen /
  * outdoor / faq / history / climate). Layers the Index Value Score (index-value-score.ts)
  * ON TOP of the plain population gate so that a SHADOWED place — a non-primary same-name
