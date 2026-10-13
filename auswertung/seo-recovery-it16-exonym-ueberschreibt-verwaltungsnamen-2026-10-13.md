@@ -1,0 +1,121 @@
+# Iteration 16 — die Exonymtabelle benannte Verwaltungseinheiten nach fremden Orten
+
+**13.10.2026 · `lib/place-i18n.ts`, `scripts/audit-region-exonyms.mjs`**
+
+Aus Iteration 14 blieb ein Befund offen: `/weather/ireland/munster` druckt in H1 und
+JSON-LD-Breadcrumb **„Münster, Ireland"**. Diese Iteration hat gemessen, wie groß die Klasse ist,
+und sie behoben.
+
+## Der Detektor
+
+Ein Regions-Hub nennt seine Einheit **zweimal**, auf zwei Wegen:
+
+    <title>   „<Name> Weather — …"          ROH aus dem Platzspeicher
+    <h1>      „Weather in <Name>, <Land>"   durch `localizedRegion`
+
+Gehen die beiden auseinander, hat die Exonymtabelle ersetzt. Das Maß ist dabei **„enthalten"** und
+nicht „gleich": der Titel trägt das Ebenenwort mit („Kursk Oblast" gegen H1 „Kursk"), und das ist
+gewollt. An 40 Hubs gegengeprüft liefert „gleich" 16 Treffer bei 15 Fehlalarmen, „enthalten" einen
+Treffer und keinen Fehlalarm.
+
+Das Werkzeug liegt jetzt im Repo: `scripts/audit-region-exonyms.mjs`.
+
+## Eine Abweichung ist nicht automatisch ein Fehler
+
+Das ist der Grund, warum die Liste zum **Lesen** ist und nicht zum automatischen Abarbeiten. Von
+den Abweichungen ist die Mehrheit die Tabelle bei ihrer Arbeit:
+
+    germany/baden-wurttemberg   „Baden-Wurttemberg" → „Baden-Württemberg"    RICHTIG
+    germany/rheinland-pfalz     „Rheinland-Pfalz"   → „Rhineland-Palatinate" RICHTIG
+    angola/luanda-norte         „Luanda Norte"      → „Lunda Norte"          RICHTIG (Tippfehler!)
+    switzerland/saint-gallen    „Saint Gallen"      → „St. Gallen"           RICHTIG
+    russia/mordoviya-republic   „Mordoviya Republic"→ „Mordovia"             RICHTIG
+
+**Die Lösung war darum nicht, die Tabelle für Regionen abzuschalten** — sie berichtigt auch Fehler
+des Speichers. Gesucht war die engere Regel.
+
+## Die echten Fehler: ein fremder Ort als Name einer Einheit
+
+    haiti/nord                      „Nord"              → „Northern State"      Sudans Staat
+    burkina-faso/nord               „Nord"              → „Northern State"
+    france/nord (Departement)       „Nord"              → „Northern State"
+    sierra-leone/northern-province  „Northern Province" → „Northern (Bahrain)"  Ort in Bahrain
+    malawi/northern-region          „Northern Region"   → „Northern (Bahrain)"
+    uganda/northern-region          „Northern Region"   → „Northern (Bahrain)"
+    zambia/northern-province        „Northern Province" → „Northern (Bahrain)"
+    rwanda/northern-province        „Northern Province" → „Northern (Bahrain)"
+    ireland/munster                 „Munster"           → „Münster"             deutsche Stadt
+    suriname/para-district          „Para District"     → „Pará"                Brasiliens Staat
+    haiti/nord-ouest                „Nord-Ouest"        → „North West"          Südafrikas Provinz
+    botswana/north-west             „North-West"        → „North West"
+    cameroon/north-west             „North-West"        → „North West"
+
+**Es sind mehr, als beim ersten Blick zu sehen war**, und sie verteilen sich auf nur drei Zeilen
+der Tabelle: „Northern State" trifft jedes Land mit einem Departement „Nord", „Northern (Bahrain)"
+jedes mit einer „Northern Province" oder „Northern Region", „North West" jedes mit einer
+„North-West". Eine falsch gebundene Zeile ist also kein Einzelfall, sondern eine FLÄCHE.
+
+Stand der Messung bei Abgabe: **1.724 von 2.039 Hubs geprüft, 59 Abweichungen, davon diese 13
+Kreuzfälle** (einer davon, `bahrain/northern`, ist sein eigenes Land und bleibt). Der Rest des
+Laufs kann weitere Opfer derselben drei Zeilen zeigen — gedeckt sind sie alle. Das Werkzeug liegt
+im Repo und ist wiederholbar.
+
+Alle auf dem **englischen** Baum, in H1 **und** im JSON-LD-Breadcrumb indexierbarer Seiten.
+
+## Zwei Wurzeln, und die Messung hat sie getrennt
+
+Das war der entscheidende Schritt. Offline nachgemessen:
+
+    localizedCity("Nord", "en", "HT")    →  „Nord"            RICHTIG
+    localizedRegion("Nord", "en", "HT")  →  „Northern State"   FALSCH
+
+Die **Stadt**tabelle fragt seit längerem nach dem Land (`appliesIn`, das `EXONYM_CC` liest). Die
+**Regions**tabelle fragte **gar nicht** — die Bedingung fehlte allein auf diesem Weg. Und bei
+„Munster" lag es an der zweiten Wurzel: die Zeile der deutschen Stadt hatte keine Länderbindung,
+galt also überall.
+
+Bemerkenswert: **auf Deutsch war derselbe Name richtig.** Die Zeile führt ein eigenes `de`, und nur
+das englische Feld trug den fremden Ort. Ein Fehler, der nur eine Sprache trifft, und zwar die, die
+der AdSense-Prüfer liest.
+
+## Die Behebung
+
+1. **`appliesIn` auch in `localizedRegion`** — an *beiden* Griffen in die Regionstabelle (exakt und
+   nach dem Abwerfen des Ebenenworts). Ohne den zweiten kommt „Northern Province" wieder als
+   „Northern (Bahrain)" heraus.
+2. **Fünf fehlende Bindungen in `EXONYM_CC`**: `Northern State` → SD, `Northern (Bahrain)` → BH,
+   `Münster` → DE, `Pará` → BR, `North West` → ZA.
+
+Genau der Fall, für den diese Tabelle gebaut ist — ihr eigener Kommentar sagt es: „ein falscher
+Treffer auf *Milan* benennt Milan, Tennessee um". Nur dass hier eine **Verwaltungseinheit**
+umbenannt wurde.
+
+**Bei „North West" war die Entscheidung nicht sofort klar** — es könnte auch eine Übersetzung sein.
+Den Ausschlag gab die Konsistenz *innerhalb* Haitis: die Geschwisterdepartements bleiben
+unübersetzt („Sud-Est", „Nord-Est", „Sud-Ouest", „Centre"), nur Nord-Ouest wurde englisch, und zwar
+genau zum Namen einer anderen Verwaltungseinheit.
+
+## Die Bindung nimmt nichts weg, sie ordnet zu
+
+    Nord/SD        →  „Northern State"      Sudan behält seinen Namen
+    Münster/DE     →  „Münster"             die deutsche Stadt behält ihren
+    Pará/BR        →  „Pará"
+    North West/ZA  →  „North West"
+
+Ohne diese Hälfte wäre der Fix ein Verlust gewesen, und ein eigener Test verlangt sie.
+
+## Wächter
+
+`region-exonym-country.guard.test.ts`, fünf Zusicherungen. Vier Mutationen fallen — **einschließlich
+des faulen Wegs**:
+
+| Eingriff | Wächter |
+|---|---|
+| Bedingung am ersten Griff weg | fällt |
+| Bedingung am **zweiten** Griff weg | fällt |
+| die fünf Bindungen weg | fällt |
+| ganze Regionstabelle abgeschaltet | fällt |
+
+Die letzte Zeile ist die wichtigste: ein Test, der nur das Falsche verbietet, ließe sich später
+durch Abschalten der ganzen Tabelle „erfüllen". Darum prüft derselbe Test, dass
+Baden-Württemberg, Rhineland-Palatinate, Masovia und das deutsche „Kiew" **bleiben**.

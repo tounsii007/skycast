@@ -852,6 +852,28 @@ export function canonicalEnglishName(name: string | undefined): string | undefin
 //     the opposite of what this guard is for. Dakhla shipped that way and this fixes it.
 //   • Jerusalem (IL/PS) and Hong Kong (HK/CN) for the same mechanical reason.
 const EXONYM_CC: Record<string, string> = {
+  // DREI BINDUNGEN AUS DER MESSUNG VOM 13.10.2026 — sie standen hier nicht, und darum galten
+  // diese Namen UEBERALL. Gefunden hat sie `scripts/audit-region-exonyms.mjs` an den
+  // Regions-Hubs, wo Titel und H1 dieselbe Einheit zweimal nennen (roh gegen lokalisiert):
+  //
+  //     haiti/nord, burkina-faso/nord   H1 „Northern State"       Sudans Staat
+  //     france/nord (Departement)       H1 „Northern State"
+  //     sierra-leone/northern-province  H1 „Northern (Bahrain)"   ein Ort in Bahrain
+  //     ireland/munster                 H1 „Münster, Ireland"     die deutsche Stadt
+  //
+  // Genau der Fall, fuer den diese Tabelle gebaut ist („ein falscher Treffer auf Milan benennt
+  // Milan, Tennessee um") — nur dass hier eine VERWALTUNGSEINHEIT umbenannt wurde, in der H1 und
+  // im JSON-LD-Breadcrumb indexierbarer Seiten. Auf Deutsch war derselbe Name richtig: die Zeile
+  // fuehrt ein eigenes `de`, und nur das englische Feld trug den fremden Ort.
+  "Northern State": "SD", "Northern (Bahrain)": "BH", "Münster": "DE",
+  // Zwei weitere aus demselben Lauf, nachgeprueft:
+  //   suriname/para-district  „Para" wurde „Pará"            Brasiliens Staat
+  //   haiti/nord-ouest        „Nord-Ouest" wurde „North West"  Suedafrikas Provinz
+  // Bei „North West" war die Entscheidung nicht sofort klar — es koennte auch eine Uebersetzung
+  // sein. Den Ausschlag gab die Konsistenz INNERHALB Haitis: die Geschwisterdepartements bleiben
+  // unuebersetzt („Sud-Est", „Nord-Est", „Sud-Ouest", „Centre"), nur Nord-Ouest wurde englisch —
+  // und zwar genau zum Namen einer anderen Verwaltungseinheit.
+  "Pará": "BR", "North West": "ZA",
   "Abu Dhabi": "AE", Accra: "GH", "Addis Ababa": "ET", Aden: "YE", Adrar: "DZ",
   Agadir: "MA", Ahvaz: "IR", Aleppo: "SY", Alexandria: "EG", Algiers: "DZ",
   Almaty: "KZ", Amman: "JO", Amsterdam: "NL", Ankara: "TR", Annaba: "DZ",
@@ -1379,8 +1401,20 @@ export function localizedRegion(name: string | undefined, locale: string, cc?: s
   // Exakt zuerst, dann gefaltet: normKey vereinheitlicht Diakritika UND Trennzeichen, sodass die
   // Schreibweise der Ortsdatenbank ("Baden-Wurttemberg") die kuratierte Zeile ("Baden-Württemberg")
   // findet. Ohne den zweiten Griff blieb der Name in jeder Sprache unuebersetzt stehen.
+  // UND `appliesIn` AUCH HIER — die Regionstabelle fragte bisher NICHT nach dem Land, und das
+  // hat live Schaden angerichtet (gemessen 13.10.2026 ueber alle 2.039 Regions-Hubs):
+  //
+  //     haiti/nord                      „Nord"              → „Northern State"   (Sudan!)
+  //     burkina-faso/nord               „Nord"              → „Northern State"
+  //     france/nord (Departement)       „Nord"              → „Northern State"
+  //     sierra-leone/northern-province  „Northern Province" → „Northern (Bahrain)"
+  //
+  // Eine Zeile, deren englischer Name in `EXONYM_CC` an ein ANDERES Land gebunden ist, darf eine
+  // Region nicht umbenennen — dieselbe Bedingung, die `localizedCity` fuer die Stadttabelle schon
+  // kannte. `localizedCity("Nord", "en", "HT")` gab darum richtig „Nord" zurueck, waehrend
+  // `localizedRegion` „Northern State" lieferte: die Bedingung fehlte nur auf DIESEM Weg.
   const entry = REGION_LOOKUP.get(raw.toLowerCase()) ?? REGION_LOOKUP.get(normKey(raw));
-  if (entry) {
+  if (entry && appliesIn(entry, cc)) {
     const v = pick(entry);
     if (v) return v;
   }
@@ -1388,7 +1422,7 @@ export function localizedRegion(name: string | undefined, locale: string, cc?: s
   const base = raw.replace(REGION_PREFIX, "").replace(REGION_SUFFIX, "").trim();
   if (base && base.toLowerCase() !== raw.toLowerCase()) {
     const stripped = REGION_LOOKUP.get(base.toLowerCase());
-    if (stripped) return pick(stripped) ?? base;
+    if (stripped && appliesIn(stripped, cc)) return pick(stripped) ?? base;
     const c = localizedCity(base, locale, cc);
     if (c !== base && !istJaGemeindeform(c, locale, cc)) return c;
     // The wrapper is not part of the name in ANY language ("State of Berlin"), so an
