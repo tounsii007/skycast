@@ -84,6 +84,12 @@ Tabelle vollständig. Alle 45 bisher bearbeiteten Länder trafen sie.
   Departements" richtig aus. In Wahrheit fehlte `san-andres-y-providencia` (81,7° West) und Bogotá
   war mitgezählt. Erst −82° gibt 33. **Die gefährlichste falsche Zahl ist die, die mit der
   erwarteten übereinstimmt.**
+* **Und der `cap` kann eine ganze Einheit verdecken, auch bei weitem Rahmen.** Die USA lieferten
+  mit Schritt 8° **50** Slugs, und 50 sah nach „50 Staaten" aus — es waren 49 Staaten und der
+  District of Columbia: **Vermont fehlte.** In denselben Kacheln füllten Massachusetts (592 Orte)
+  und New Hampshire (528) den `cap=500`, und Vermonts 510 Orte fielen heraus. **In dichten
+  Gebieten den Schritt verkleinern** (1° genügte) und das Ergebnis nie für bestätigt halten, nur
+  weil die Zahl passt. Zweimal dieselbe Lehre, zwei verschiedene Ursachen.
 
 ### 3.2 Den Anzeigenamen am Regions-Hub LESEN
 
@@ -328,8 +334,11 @@ Feature-Branches.
 
 ## 10. Die Reihenfolge, die ich empfehlen würde
 
-1. **US und GB** — ~310 Seiten, ein Zweig je Land (50 Staaten + DC; 4 Nationen oder die Grafschaften,
-   je nachdem was admin1 führt). Beste Wirkung je Aufwand.
+1. ~~US und GB~~ — **erledigt in v1.41.60**, mit einer Einschränkung: für die USA (50 Staaten +
+   DC) ist die Zeile eine Auskunft, für GB sind es nur die **vier Nationen**, und „Harrogate lies
+   in England" ist nahe an keiner Auskunft. **Für GB steht die eigentliche Arbeit noch aus: die
+   ~110 fehlenden Korpuseinträge**, also echte Prosa mit geprüften Fakten. Die Zeile verhindert
+   dort nur das Schweigen.
 2. **EG, AU, FI, LY, CH, AT, MR, EH** — der Rest der Korpusländer ohne Zweig.
 3. **Die 23 Länder ab 50 Seiten** (1.604 URLs): UZ IQ UG GH IL SA MG CM SY KP KZ SD HK TW ZM LK ML
    EC SN SG BJ BF AE.
