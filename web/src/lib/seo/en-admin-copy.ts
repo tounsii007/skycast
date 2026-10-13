@@ -1697,6 +1697,254 @@ const DO_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
   "valverde-province": { voll: "the Dominican province of Valverde", bare: "Valverde" },
 };
 
+
+// ── ITERATION 21 (13.10.2026): die letzten Korpuslaender ohne Verwaltungszweig ──────────
+//
+// AEGYPTEN, LIBYEN, DIE SCHWEIZ, OESTERREICH, MAURETANIEN, AUSTRALIEN, FINNLAND — und
+// die WESTSAHARA, die KEINEN Zweig bekommt, weil der Speicher dort keine Ebene fuehrt.
+
+/**
+ * AEGYPTEN: 27 Gouvernorate — und der Korpus deckt nur die grossen Orte.
+ *
+ * Gemessen am 13.10.2026: **1.986 Ortszeilen, 27 admin1-Slugs** (dazu sieben Zeilen ohne Region)
+ * — genau Aegyptens Zahl. `nafrica-en-city-copy` fuehrt 286 Orte, das Sitemap aber mehr: fuer die
+ * Differenz gab es bisher keinen Rueckfall.
+ *
+ * Elf Gouvernorate heissen wie ihre Hauptstadt (Kairo, Alexandria, Luxor, Sues, Port Said,
+ * Damiette, Gizeh, Minya, Assuan, Asyut, Sohag). Dort schweigt die Zeile ueber die
+ * Tautologie-Pruefung, und das ist richtig: „Cairo lies in the Cairo Governorate" sagt nichts.
+ * Die 226 Orte im Gouvernorat Alexandria, die NICHT Alexandria heissen, bekommen die Auskunft.
+ */
+const EG_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  alexandria: { voll: "the Alexandria Governorate", bare: "Alexandria" },
+  aswan: { voll: "the Aswan Governorate", bare: "Aswan" },
+  asyut: { voll: "the Asyut Governorate", bare: "Assiut" },
+  beheira: { voll: "the Beheira Governorate", bare: "Beheira" },
+  sohag: { voll: "the Sohag Governorate", bare: "Sohag" },
+  matruh: { voll: "the Matruh Governorate", bare: "Marsá Maţrūḩ" },
+  qena: { voll: "the Qena Governorate", bare: "Qena" },
+  sharqia: { voll: "the Sharqia Governorate", bare: "Sharqia" },
+  ismailia: { voll: "the Ismailia Governorate", bare: "Ismailia" },
+  "red-sea": { voll: "the Red Sea Governorate", bare: "Red Sea" },
+  "new-valley": { voll: "the New Valley Governorate", bare: "New Valley" },
+  faiyum: { voll: "the Faiyum Governorate", bare: "Al Fayyum" },
+  "north-sinai": { voll: "the North Sinai Governorate", bare: "North Sinai" },
+  dakahlia: { voll: "the Dakahlia Governorate", bare: "Dakahlia" },
+  "beni-suweif": { voll: "the Beni Suweif Governorate", bare: "Banī Suwayf" },
+  "port-said": { voll: "the Port Said Governorate", bare: "Port Said" },
+  luxor: { voll: "the Luxor Governorate", bare: "Luxor" },
+  gharbia: { voll: "the Gharbia Governorate", bare: "Gharbia" },
+  suez: { voll: "the Suez Governorate", bare: "Suez" },
+  giza: { voll: "the Giza Governorate", bare: "Giza" },
+  "kafr-el-sheikh": { voll: "the Kafr el-Sheikh Governorate", bare: "Kafr ash Shaykh" },
+  "south-sinai": { voll: "the South Sinai Governorate", bare: "South Sinai" },
+  minya: { voll: "the Minya Governorate", bare: "Minya" },
+  qalyubia: { voll: "the Qalyubia Governorate", bare: "Qalyubia" },
+  monufia: { voll: "the Monufia Governorate", bare: "Monufia" },
+  cairo: { voll: "the Cairo Governorate", bare: "Cairo" },
+  damietta: { voll: "the Damietta Governorate", bare: "Damietta" },
+};
+
+/**
+ * LIBYEN: 22 Distrikte (schaʿbiyat).
+ *
+ * Gemessen: **746 Ortszeilen, 22 admin1-Slugs** (dazu 30 ohne Region) — genau die Zahl der
+ * Neugliederung von 2007. Eine aeltere Liste haette hier 32 oder 25 Einheiten gefuehrt.
+ *
+ * Der Speicher wirft das Ebenenwort ab und traegt die Namen in gemischter Umschrift. Gedruckt
+ * wird, was die Seite fuehrt — es sind NAMEN, keine Zeichenfehler.
+ */
+const LY_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  "al-butnan": { voll: "the district of Al Butnan", bare: "Al Butnan" },
+  "al-jabal-al-akhdar": { voll: "the district of Al Jabal al Akhdar", bare: "Al Jabal al Akhdar" },
+  "al-jafarah": { voll: "the district of Al Jafarah", bare: "Al Jafarah" },
+  "al-jufrah": { voll: "the district of Al Jufrah", bare: "Al Jufrah" },
+  "al-kufrah": { voll: "the district of Al Kufrah", bare: "Al Kufrah" },
+  "al-marj": { voll: "the district of Al Marj", bare: "Al Marj" },
+  "al-marqab": { voll: "the district of Al Marqab", bare: "Al Marqab" },
+  "al-wahat": { voll: "the district of Al Wahat", bare: "Al Wahat" },
+  "an-nuqat-al-khams": { voll: "the district of An Nuqat al Khams", bare: "An Nuqat al Khams" },
+  "az-zawiyah": { voll: "the district of Zawiya", bare: "Az Zāwīyah" },
+  banghazi: { voll: "the district of Benghazi", bare: "Benghazi" },
+  darnah: { voll: "the district of Darnah", bare: "Darnah" },
+  ghat: { voll: "the district of Ghat", bare: "Ghat" },
+  "jabal-al-gharbi": { voll: "the district of Jabal al Gharbi", bare: "Jabal al Gharbi" },
+  misratah: { voll: "the district of Misrata", bare: "Misratah" },
+  "murzuq-district": { voll: "the district of Murzuq", bare: "Murzuk" },
+  nalut: { voll: "the district of Nālūt", bare: "Nālūt" },
+  "sabha-district": { voll: "the district of Sabha", bare: "Sabha" },
+  surt: { voll: "the district of Surt", bare: "Sirte" },
+  tripoli: { voll: "the district of Tripoli", bare: "Tripoli" },
+  "wadi-al-hayat": { voll: "the district of Wadi al Hayat", bare: "Wadi al Hayat" },
+  "wadi-ash-shati": { voll: "the district of Wadi ash Shati'", bare: "Wadi ash Shati'" },
+};
+
+/**
+ * DIE SCHWEIZ: 26 Kantone — hier liegt die Zeile UNTER einem zweisprachigen Korpus.
+ *
+ * Gemessen: **976 Ortszeilen, 26 admin1-Slugs** (dazu 74 ohne Region) — genau die Zahl der
+ * Kantone. `ch-city-copy` fuehrt 35 Orte, das Sitemap 44: die Differenz steht ohne Absatz da.
+ *
+ * Der Kanton ist in der Schweiz eine echte Auskunft und kein Beiwerk — die Sprachgrenze laeuft
+ * entlang der Kantonsgrenzen, und die Kantonsabkuerzung ist Teil der Alltagssprache (gemessen im
+ * Keyword-Modell vom 08.10.). Darum traegt die Zeile das Ebenenwort: „the canton of Thurgau".
+ *
+ * Basel-Stadt und Basel-Landschaft stehen GETRENNT im Speicher, Appenzell ebenso — beide Paare
+ * sind eigene Kantone und keine Dubletten.
+ */
+const CH_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  aargau: { voll: "the canton of Aargau", bare: "Aargau" },
+  "appenzell-ausserrhoden": { voll: "the canton of Appenzell Ausserrhoden", bare: "Appenzell Ausserrhoden" },
+  "appenzell-innerrhoden": { voll: "the canton of Appenzell Innerrhoden", bare: "Appenzell Innerrhoden" },
+  "basel-city": { voll: "the canton of Basel-City", bare: "Basel" },
+  "basel-landschaft": { voll: "the canton of Basel-Landschaft", bare: "Basel-Landschaft" },
+  bern: { voll: "the canton of Bern", bare: "Bern" },
+  fribourg: { voll: "the canton of Fribourg", bare: "Fribourg" },
+  geneva: { voll: "the canton of Geneva", bare: "Geneva" },
+  glarus: { voll: "the canton of Glarus", bare: "Glarus" },
+  grisons: { voll: "the canton of Grisons", bare: "Grisons" },
+  jura: { voll: "the canton of Jura", bare: "Jura" },
+  lucerne: { voll: "the canton of Lucerne", bare: "Luzern" },
+  neuchatel: { voll: "the canton of Neuchâtel", bare: "Neuchâtel" },
+  nidwalden: { voll: "the canton of Nidwalden", bare: "Nidwalden" },
+  obwalden: { voll: "the canton of Obwalden", bare: "Obwalden" },
+  "saint-gallen": { voll: "the canton of St. Gallen", bare: "Sankt Gallen" },
+  schaffhausen: { voll: "the canton of Schaffhausen", bare: "Schaffhausen" },
+  schwyz: { voll: "the canton of Schwyz", bare: "Schwyz" },
+  solothurn: { voll: "the canton of Solothurn", bare: "Solothurn" },
+  thurgau: { voll: "the canton of Thurgau", bare: "Thurgau" },
+  ticino: { voll: "the canton of Ticino", bare: "Ticino" },
+  uri: { voll: "the canton of Uri", bare: "Uri" },
+  valais: { voll: "the canton of Valais", bare: "Valais" },
+  vaud: { voll: "the canton of Vaud", bare: "Vaud" },
+  zug: { voll: "the canton of Zug", bare: "Zug" },
+  zurich: { voll: "the canton of Zurich", bare: "Zurich" },
+};
+
+/**
+ * OESTERREICH: 9 Bundeslaender.
+ *
+ * Gemessen: **1.997 Ortszeilen, 9 admin1-Slugs** (dazu 113 ohne Region) — genau die Zahl.
+ * `at-city-copy` fuehrt 81 Orte, das Sitemap 44 Stadt-URLs; die Luecke sind die
+ * Bezirkshauptstaedte, die der Korpus nicht erreicht hat (Befund vom 09.10.).
+ *
+ * Zwei Slugs tragen das Ebenenwort schon IM Namen: `state-of-salzburg` und `state-of-vienna`,
+ * weil Stadt und Land gleich heissen. Die Zeile nennt darum nur „Salzburg" bzw. „Vienna" und
+ * setzt das Ebenenwort selbst davor; die STAEDTE Salzburg und Wien schweigen ueber die
+ * Tautologie-Pruefung.
+ */
+const AT_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  burgenland: { voll: "the state of Burgenland", bare: "Burgenland" },
+  carinthia: { voll: "the state of Carinthia", bare: "Carinthia" },
+  "lower-austria": { voll: "the state of Lower Austria", bare: "Lower Austria" },
+  "state-of-salzburg": { voll: "the state of Salzburg", bare: "Salzburg" },
+  "state-of-vienna": { voll: "the state of Vienna", bare: "Vienna" },
+  styria: { voll: "the state of Styria", bare: "Styria" },
+  tyrol: { voll: "the state of Tyrol", bare: "Tyrol" },
+  "upper-austria": { voll: "the state of Upper Austria", bare: "Upper Austria" },
+  vorarlberg: { voll: "the state of Vorarlberg", bare: "Vorarlberg" },
+};
+
+/**
+ * MAURETANIEN: 15 Regionen (wilayas) — und meine Annahme war 13.
+ *
+ * Gemessen: **489 Ortszeilen, 15 admin1-Slugs** (dazu neun ohne Region, darunter Nouakchott
+ * selbst). **Dreizehn** waere die Zahl VOR 2014 gewesen; seither ist Nouakchott in drei Regionen
+ * geteilt, und der Speicher fuehrt alle drei (`nouakchott-north`, `-west`, `-south`). Haette ich
+ * eine Liste abgeschrieben statt zu messen, waeren zwei Einheiten stumm geblieben.
+ */
+const MR_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  adrar: { voll: "the Adrar region", bare: "Adrar" },
+  assaba: { voll: "the Assaba region", bare: "Assaba" },
+  brakna: { voll: "the Brakna region", bare: "Brakna" },
+  "dakhlet-nouadhibou": { voll: "the Dakhlet Nouadhibou region", bare: "Dakhlet Nouadhibou" },
+  gorgol: { voll: "the Gorgol region", bare: "Gorgol" },
+  guidimaka: { voll: "the Guidimaka region", bare: "Guidimaka" },
+  "hodh-ech-chargi": { voll: "the Hodh Ech Chargi region", bare: "Hodh Ech Chargi" },
+  "hodh-el-gharbi": { voll: "the Hodh El Gharbi region", bare: "Hodh El Gharbi" },
+  inchiri: { voll: "the Inchiri region", bare: "Inchiri" },
+  "nouakchott-north": { voll: "the Nouakchott North region", bare: "Nouakchott North" },
+  "nouakchott-south": { voll: "the Nouakchott South region", bare: "Nouakchott South" },
+  "nouakchott-west": { voll: "the Nouakchott West region", bare: "Nouakchott West" },
+  tagant: { voll: "the Tagant region", bare: "Tagant" },
+  "tiris-zemmour": { voll: "the Tiris Zemmour region", bare: "Tiris Zemmour" },
+  trarza: { voll: "the Trarza region", bare: "Trarza" },
+};
+
+/**
+ * AUSTRALIEN: sechs Staaten und zwei Territorien — und die Ebene steht NICHT fuer alle gleich.
+ *
+ * Gemessen: **5.851 Ortszeilen, 8 admin1-Slugs** — genau die Zahl. Nachgemessen mit Schritt 1°
+ * ueber dem dichten Suedosten, weil das grobe Raster am `cap` log: es zaehlte fuer New South Wales
+ * **1.046** statt 4.651 Orte und fuer das Hauptstadtterritorium **4** statt 122. Keine Einheit
+ * fiel heraus — aber nur, weil Australien bloss acht hat.
+ *
+ * Das Jervis-Bay-Territorium ist KEIN neunter Slug: seine Zeilen (darunter „Wreck Bay Aboriginal
+ * Land") tragen gar keine Region.
+ *
+ * „the state of Queensland", aber „the Northern Territory" und „the Australian Capital
+ * Territory": die beiden Territorien tragen ihre Ebene schon im Namen, und ein „the state of
+ * Northern Territory" waere sachlich falsch.
+ */
+const AU_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  "new-south-wales": { voll: "the state of New South Wales", bare: "New South Wales" },
+  queensland: { voll: "the state of Queensland", bare: "Queensland" },
+  "south-australia": { voll: "the state of South Australia", bare: "South Australia" },
+  tasmania: { voll: "the state of Tasmania", bare: "Tasmania" },
+  victoria: { voll: "the state of Victoria", bare: "Victoria" },
+  "western-australia": { voll: "the state of Western Australia", bare: "Western Australia" },
+  "australian-capital-territory": { voll: "the Australian Capital Territory", bare: "Australian Capital Territory" },
+  "northern-territory": { voll: "the Northern Territory", bare: "Northern Territory" },
+};
+
+/**
+ * FINNLAND: 18 Landschaften — die 19. ist Åland und traegt einen eigenen Laendercode.
+ *
+ * Gemessen: **3.532 Ortszeilen, 18 admin1-Slugs** (dazu eine Zeile ohne Region). Finnland hat 19
+ * Maakunnat; Åland (AX) ist in GeoNames ein eigenes Land und faellt darum heraus. 18 ist hier
+ * also die vollstaendige Menge und nicht eine fehlende Einheit.
+ *
+ * EIN ZEICHENFEHLER: `paijat-hame` druckt „Paijat-Hame" OHNE Umlaute, die Schwesterzeile
+ * `kanta-hame` aber „Kanta-Häme" MIT. Derselbe Speicher kann die Umlaute also — damit ist das
+ * kein anderer Name, sondern eine falsche Schreibung wie „Vysočina" oder „Tharaka - Nithi", und
+ * sie wird berichtigt: **Päijät-Häme**.
+ */
+const FI_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  "central-finland": { voll: "the region of Central Finland", bare: "Central Finland" },
+  "central-ostrobothnia": { voll: "the region of Central Ostrobothnia", bare: "Central Ostrobothnia" },
+  kainuu: { voll: "the region of Kainuu", bare: "Kainuu" },
+  "kanta-hame": { voll: "the region of Kanta-Häme", bare: "Kanta-Häme" },
+  kymenlaakso: { voll: "the region of Kymenlaakso", bare: "Kymenlaakso" },
+  lapland: { voll: "the region of Lapland", bare: "Lapland" },
+  "north-karelia": { voll: "the region of North Karelia", bare: "North Karelia" },
+  "north-ostrobothnia": { voll: "the region of North Ostrobothnia", bare: "North Ostrobothnia" },
+  "north-savo": { voll: "the region of North Savo", bare: "North Savo" },
+  ostrobothnia: { voll: "the region of Ostrobothnia", bare: "Ostrobothnia" },
+  "paijat-hame": { voll: "the region of Päijät-Häme", bare: "Päijät-Häme" },
+  pirkanmaa: { voll: "the region of Pirkanmaa", bare: "Pirkanmaa" },
+  satakunta: { voll: "the region of Satakunta", bare: "Satakunta" },
+  "south-karelia": { voll: "the region of South Karelia", bare: "South Karelia" },
+  "south-ostrobothnia": { voll: "the region of South Ostrobothnia", bare: "South Ostrobothnia" },
+  "south-savo": { voll: "the region of South Savo", bare: "South Savo" },
+  "southwest-finland": { voll: "the region of Southwest Finland", bare: "Southwest Finland" },
+  uusimaa: { voll: "the region of Uusimaa", bare: "Uusimaa" },
+};
+
+// WESTSAHARA: KEINE Zeile — und das ist der Befund.
+//
+// Gemessen: **46 Ortszeilen, NULL admin1-Slugs.** Jede Zeile traegt „(ohne)", auch Laayoune.
+// Diese Schicht kann dort nichts sagen, weil der Speicher keine Verwaltungsebene fuehrt. Ein
+// erfundenes „the Laâyoune-Sakia El Hamra region" waere genau das, was diese Reihe nicht tut.
+// Die vier Sitemap-Seiten bleiben auf dem Korpus angewiesen.
+
+export const EG_ADMIN_COUNT = Object.keys(EG_EINHEITEN).length;
+export const LY_ADMIN_COUNT = Object.keys(LY_EINHEITEN).length;
+export const CH_ADMIN_COUNT = Object.keys(CH_EINHEITEN).length;
+export const AT_ADMIN_COUNT = Object.keys(AT_EINHEITEN).length;
+export const MR_ADMIN_COUNT = Object.keys(MR_EINHEITEN).length;
+export const AU_ADMIN_COUNT = Object.keys(AU_EINHEITEN).length;
+export const FI_ADMIN_COUNT = Object.keys(FI_EINHEITEN).length;
+
 /** Fuer den Waechter — je Land so viele, wie gemessen wurden. */
 export const CU_ADMIN_COUNT = Object.keys(CU_EINHEITEN).length;
 export const GT_ADMIN_COUNT = Object.keys(GT_EINHEITEN).length;
@@ -2658,6 +2906,13 @@ function admin(place: EnAdminPlace): Admin | undefined {
   if (!cc || place.shadowed) return undefined;
 
   if (cc === "US") return ausTabelle(US_EINHEITEN, place.region);
+  if (cc === "EG") return ausTabelle(EG_EINHEITEN, place.region);
+  if (cc === "LY") return ausTabelle(LY_EINHEITEN, place.region);
+  if (cc === "CH") return ausTabelle(CH_EINHEITEN, place.region);
+  if (cc === "AT") return ausTabelle(AT_EINHEITEN, place.region);
+  if (cc === "MR") return ausTabelle(MR_EINHEITEN, place.region);
+  if (cc === "AU") return ausTabelle(AU_EINHEITEN, place.region);
+  if (cc === "FI") return ausTabelle(FI_EINHEITEN, place.region);
   if (cc === "GB") return ausTabelle(GB_EINHEITEN, place.region);
   if (cc === "CD") return ausTabelle(CD_EINHEITEN, place.region);
   if (cc === "PE") return ausTabelle(PE_EINHEITEN, place.region);
