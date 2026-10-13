@@ -88,6 +88,12 @@ export interface EnAdminPlace {
   slug?: string;
   name: string;
   shadowed?: boolean;
+  /**
+   * Der admin1-SLUG des Ortes, wie der Platzspeicher ihn traegt („assam“, „tamil-nadu“) — nicht
+   * der Anzeigename. Gebraucht von den Laendern OHNE Marktkorpus, die ihre Verwaltungseinheit
+   * nirgends sonst hinterlegt haben; `CityWeather` uebergibt dafuer `city`, das das Feld fuehrt.
+   */
+  region?: string;
 }
 
 /** Was eine Zeile hergibt: die Ebene in ENGLISCHER Schreibung, und was davor gehoert. */
@@ -461,9 +467,96 @@ const ES_CCAA_ALIAS: Readonly<Record<string, string>> = {
   "Región de Murcia": "Region of Murcia",
 };
 
+/**
+ * INDIEN: DIE EINHEIT KOMMT AUS DEM ORT, NICHT AUS EINEM KORPUS.
+ *
+ * Indien ist mit **2.688 Stadt-URLs** der groesste Einzelblock des Sitemaps und hat kein
+ * Marktkorpus — gemessen am 13.10.2026 am ausgelieferten v1.41.36 trug **1 von 18** Seiten einen
+ * eigenen englischen Absatz (die eine war Mumbai, aus der Hauptstadt-Schicht). Am 12.10. hatte ich
+ * diesen Block noch als Wand notiert, weil `regionName` in keiner lokalen Tabelle steht und der
+ * gezeichnete Satz offline nicht lesbar war. Beides ist jetzt geloest, und zwar anders als
+ * gedacht:
+ *
+ * DER SCHLUESSEL IST DER SLUG, NICHT DER ANZEIGENAME. `/api/map/places` ist die rohe Quelle
+ * ([[weathervio-db-von-aussen-messen]]) und liefert `region` als Slug. Ueber 42 Kacheln von
+ * 68-98° Ost und 6-37° Nord gezaehlt: **3.620 Ortszeilen, 36 verschiedene admin1-Slugs** — genau
+ * Indiens 28 Staaten und 8 Unionsterritorien, kein Ueberschuss, kein Fehlender (eine einzige
+ * Zeile, die Insel Bitra, traegt gar keine Region; die bleibt still). Die Tabelle unten ist also
+ * GEMESSEN und nicht geraten.
+ *
+ * Auf dem Slug zu schluesseln umgeht zudem die bekannte Falle: `localizedRegion` bildet
+ * Verwaltungsnamen durch die Exonymtabelle ab und hat dabei schon „Nord“ zu „Northern State“ und
+ * „Vienne“ zu „Vienna“ gemacht. Der Anzeigename kommt hier aus `bare`, nicht aus dem Speicher.
+ *
+ * DIE EBENE IST EINE TATSACHE, keine Formulierung: Staat oder Unionsterritorium. Jammu and
+ * Kashmir und Ladakh sind seit 2019 Unionsterritorien, Delhi traegt den eigenen Namen
+ * „National Capital Territory“. Wo Ort und Einheit gleich heissen (Chandigarh, Delhi, Puducherry),
+ * schweigt die Schicht ueber die zentrale Tautologie-Pruefung von selbst.
+ */
+const IN_STAATEN: Readonly<Record<string, string>> = {
+  "andhra-pradesh": "Andhra Pradesh",
+  "arunachal-pradesh": "Arunachal Pradesh",
+  assam: "Assam",
+  bihar: "Bihar",
+  chhattisgarh: "Chhattisgarh",
+  goa: "Goa",
+  gujarat: "Gujarat",
+  haryana: "Haryana",
+  "himachal-pradesh": "Himachal Pradesh",
+  jharkhand: "Jharkhand",
+  karnataka: "Karnataka",
+  kerala: "Kerala",
+  "madhya-pradesh": "Madhya Pradesh",
+  maharashtra: "Maharashtra",
+  manipur: "Manipur",
+  meghalaya: "Meghalaya",
+  mizoram: "Mizoram",
+  nagaland: "Nagaland",
+  odisha: "Odisha",
+  punjab: "Punjab",
+  rajasthan: "Rajasthan",
+  sikkim: "Sikkim",
+  "tamil-nadu": "Tamil Nadu",
+  telangana: "Telangana",
+  tripura: "Tripura",
+  "uttar-pradesh": "Uttar Pradesh",
+  uttarakhand: "Uttarakhand",
+  "west-bengal": "West Bengal",
+};
+
+/** Die acht Unionsterritorien. Delhi traegt seinen eigenen Ebenennamen. */
+const IN_TERRITORIEN: Readonly<Record<string, string>> = {
+  "andaman-and-nicobar": "Andaman and Nicobar Islands",
+  chandigarh: "Chandigarh",
+  "dadra-and-nagar-haveli-and-daman-and-diu": "Dadra and Nagar Haveli and Daman and Diu",
+  "jammu-and-kashmir": "Jammu and Kashmir",
+  ladakh: "Ladakh",
+  lakshadweep: "Lakshadweep",
+  puducherry: "Puducherry",
+};
+
+/** Fuer den Waechter: 28 + 7 + Delhi = 36, so viele wie gemessen. */
+export const IN_ADMIN_COUNT = Object.keys(IN_STAATEN).length + Object.keys(IN_TERRITORIEN).length + 1;
+
+function indien(regionSlug: string | undefined): Admin | undefined {
+  if (!regionSlug) return undefined;
+  const slug = regionSlug.toLowerCase();
+  if (slug === "delhi") {
+    return { where: "the National Capital Territory of Delhi", bare: "Delhi" };
+  }
+  const staat = IN_STAATEN[slug];
+  if (staat) return { where: `the Indian state of ${staat}`, bare: staat };
+  const ut = IN_TERRITORIEN[slug];
+  if (ut) return { where: `the union territory of ${ut}`, bare: ut };
+  // Ein unbekannter Slug sagt NICHTS — besser still als eine erfundene Ebene.
+  return undefined;
+}
+
 function admin(place: EnAdminPlace): Admin | undefined {
   const cc = place.countryCode?.toUpperCase();
   if (!cc || place.shadowed) return undefined;
+
+  if (cc === "IN") return indien(place.region);
 
   if (cc === "DE") {
     const land = deStadtFakten(place.slug)?.land;
