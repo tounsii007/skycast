@@ -939,11 +939,123 @@ function malaysia(regionSlug: string | undefined): Admin | undefined {
   return t ? { where: `the federal territory of ${t}`, bare: t } : undefined;
 }
 
+/**
+ * THAILAND: 76 Provinzen und Bangkok.
+ *
+ * Gemessen am 13.10.2026 ueber 12 Kacheln (97-106° Ost, 5-21° Nord): **881 Ortszeilen, 77
+ * admin1-Slugs** (dazu eine Zeile ohne Region) — genau Thailands Zahl. Bangkok ist keine Provinz,
+ * sondern ein Sonderverwaltungsgebiet, und steht darum ausserhalb der Tabelle.
+ *
+ * Die Tabelle ist aus den GEMESSENEN Slugs erzeugt und danach durchgelesen, nicht abgeschrieben:
+ * jeder Anzeigename ist die Titelschreibung seines eigenen Slugs, damit die Seite nicht zwei
+ * Schreibungen derselben Provinz traegt. Genau ein Slug fuehrt ein `-province`-Suffix
+ * (`ranong-province`), das abgeworfen wird.
+ *
+ * SEHR VIELE thailaendische Provinzen heissen wie ihre Hauptstadt — Chiang Mai, Phuket, Krabi,
+ * Trat, Rayong, Lampang, Nan, Phrae, Tak, Trang, Surin, Yala, Satun und weitere. Fuer DIESE Orte
+ * schweigt die Schicht ueber die zentrale Tautologie-Pruefung; die vielen kleineren Orte in
+ * denselben Provinzen bekommen den Satz. Das ist der Grund, warum die Zeile hier weniger Seiten
+ * gewinnt als in Indien, und es ist richtig so.
+ */
+const TH_PROVINZEN: Readonly<Record<string, string>> = {
+  "amnat-charoen": "Amnat Charoen",
+  "ang-thong": "Ang Thong",
+  "bueng-kan": "Bueng Kan",
+  "buriram": "Buriram",
+  "chachoengsao": "Chachoengsao",
+  "chai-nat": "Chai Nat",
+  "chaiyaphum": "Chaiyaphum",
+  "chanthaburi": "Chanthaburi",
+  "chiang-mai": "Chiang Mai",
+  "chiang-rai": "Chiang Rai",
+  "chon-buri": "Chon Buri",
+  "chumphon": "Chumphon",
+  "kalasin": "Kalasin",
+  "kamphaeng-phet": "Kamphaeng Phet",
+  "kanchanaburi": "Kanchanaburi",
+  "khon-kaen": "Khon Kaen",
+  "krabi": "Krabi",
+  "lampang": "Lampang",
+  "lamphun": "Lamphun",
+  "loei": "Loei",
+  "lopburi": "Lopburi",
+  "mae-hong-son": "Mae Hong Son",
+  "maha-sarakham": "Maha Sarakham",
+  "mukdahan": "Mukdahan",
+  "nakhon-nayok": "Nakhon Nayok",
+  "nakhon-pathom": "Nakhon Pathom",
+  "nakhon-phanom": "Nakhon Phanom",
+  "nakhon-ratchasima": "Nakhon Ratchasima",
+  "nakhon-sawan": "Nakhon Sawan",
+  "nakhon-si-thammarat": "Nakhon Si Thammarat",
+  "nan": "Nan",
+  "narathiwat": "Narathiwat",
+  "nong-bua-lamphu": "Nong Bua Lamphu",
+  "nong-khai": "Nong Khai",
+  "nonthaburi": "Nonthaburi",
+  "pathum-thani": "Pathum Thani",
+  "pattani": "Pattani",
+  "phang-nga": "Phang Nga",
+  "phatthalung": "Phatthalung",
+  "phayao": "Phayao",
+  "phetchabun": "Phetchabun",
+  "phetchaburi": "Phetchaburi",
+  "phichit": "Phichit",
+  "phitsanulok": "Phitsanulok",
+  "phra-nakhon-si-ayutthaya": "Phra Nakhon Si Ayutthaya",
+  "phrae": "Phrae",
+  "phuket": "Phuket",
+  "prachin-buri": "Prachin Buri",
+  "prachuap-khiri-khan": "Prachuap Khiri Khan",
+  "ranong-province": "Ranong",
+  "ratchaburi": "Ratchaburi",
+  "rayong": "Rayong",
+  "roi-et": "Roi Et",
+  "sa-kaeo": "Sa Kaeo",
+  "sakon-nakhon": "Sakon Nakhon",
+  "samut-prakan": "Samut Prakan",
+  "samut-sakhon": "Samut Sakhon",
+  "samut-songkhram": "Samut Songkhram",
+  "saraburi": "Saraburi",
+  "satun": "Satun",
+  "si-sa-ket": "Si Sa Ket",
+  "sing-buri": "Sing Buri",
+  "songkhla": "Songkhla",
+  "sukhothai": "Sukhothai",
+  "suphan-buri": "Suphan Buri",
+  "surat-thani": "Surat Thani",
+  "surin": "Surin",
+  "tak": "Tak",
+  "trang": "Trang",
+  "trat": "Trat",
+  "ubon-ratchathani": "Ubon Ratchathani",
+  "udon-thani": "Udon Thani",
+  "uthai-thani": "Uthai Thani",
+  "uttaradit": "Uttaradit",
+  "yala": "Yala",
+  "yasothon": "Yasothon",
+};
+
+/** Fuer den Waechter: 76 Provinzen + Bangkok = 77, so viele wie gemessen. */
+export const TH_ADMIN_COUNT = Object.keys(TH_PROVINZEN).length + 1;
+
+function thailand(regionSlug: string | undefined): Admin | undefined {
+  if (!regionSlug) return undefined;
+  const slug = regionSlug.toLowerCase();
+  // Bangkok ist keine Provinz. „lies in Bangkok" ist fuer einen Ort im Stadtgebiet richtig und
+  // vollstaendig; ein Ebenenwort waere hier eine Behauptung ueber eine Verwaltungsform, die der
+  // Leser nicht braucht.
+  if (slug === "bangkok") return { where: "Bangkok", bare: "Bangkok" };
+  const p = TH_PROVINZEN[slug];
+  return p ? { where: `the Thai province of ${p}`, bare: p } : undefined;
+}
+
 function admin(place: EnAdminPlace): Admin | undefined {
   const cc = place.countryCode?.toUpperCase();
   if (!cc || place.shadowed) return undefined;
 
   if (cc === "UA") return ukraine(place.region);
+  if (cc === "TH") return thailand(place.region);
   if (cc === "MY") return malaysia(place.region);
   if (cc === "IN") return indien(place.region);
   if (cc === "CN") return china(place.region);
