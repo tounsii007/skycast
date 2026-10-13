@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { ps } from "./i18n-seo-pages";
 import { SEO_LANGS, type PageLang } from "./i18n-seo";
 import { titleWidth, titleBudgetFor } from "./title-clamp";
-import { AIR_WORLD_POOL } from "@/lib/air-city-pool";
+import { AIR_WORLD_POOL } from "@/lib/air-world-pool";
 import { COUNTRIES_STATIC } from "./countries-static";
 
 /**

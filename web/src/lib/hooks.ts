@@ -297,6 +297,16 @@ export function useDestinationBriefs(dests: Destination[]): {
       setLoading(false);
       return;
     }
+    // Eine LEERE Liste hat nichts zu holen: ohne diesen Kurzschluss fuhr
+    // `getBriefsForCoords([], [])` einen Stapelabruf ohne eine einzige Koordinate. Sichtbar
+    // wurde das, als `TravelExplorer` seine Listen faul nachlaedt (B13) und die erste
+    // Renderrunde darum mit einer leeren Liste laeuft; der „In der Naehe"-Reiter tat es schon
+    // vorher bei jedem Ortswechsel.
+    if (dests.length === 0) {
+      setData([]);
+      setLoading(false);
+      return;
+    }
     setLoading(true);
     const lats = dests.map((d) => d.lat);
     const lons = dests.map((d) => d.lon);

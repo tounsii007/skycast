@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { ps } from "./i18n-seo-pages";
 import { type PageLang } from "./i18n-seo";
 import { titleWidth, TITLE_BODY_BUDGET } from "./title-clamp";
-import { AIR_WORLD_POOL } from "@/lib/air-city-pool";
+import { AIR_WORLD_POOL } from "@/lib/air-world-pool";
 import { COUNTRIES_STATIC } from "./countries-static";
 
 /**

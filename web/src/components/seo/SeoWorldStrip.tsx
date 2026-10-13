@@ -27,7 +27,7 @@ import { localeTag } from "@/lib/i18n";
 import { localizedCity } from "@/lib/place-i18n";
 import { fmtTemp } from "@/lib/units";
 import { cityWeatherPath } from "@/lib/slug";
-import { LINKABLE_CITIES, type Destination } from "@/lib/travel-data";
+import { LINKABLE_CITIES, type Destination } from "@/lib/travel-cities";
 import { SUGGEST_CC } from "@/lib/seo/suggest-scope";
 import type { PageLang } from "@/lib/seo/i18n-seo";
 import { Tip } from "@/components/ui/chart-tooltip";

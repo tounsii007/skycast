@@ -1,3 +1,9 @@
+// SERVER-ONLY (seit 12.10.2026, docs/pagespeed-plan-2026-10-12.md B3/B13): diese 33
+// Sprachdateien standen ueber `travel-blurbs.ts` <- `travel/TravelExplorer.tsx` im
+// Client-Buendel von `/travel-weather` — 1.583 KB brotli / 7.223 KB roh, mit JEDER
+// Schlagzeile genau 33 mal im Chunk, einmal je Sprache. Der Browser bekommt jetzt nur
+// seine eigene ueber /api/travel-destinations/<locale>.
+import "server-only";
 // AUTO-GENERATED registry — per-language travel-card tagline (blurb) dictionaries, keyed by the
 // exact English caption. localizedBlurb() falls back to the English blurb for any locale/caption
 // without a translation, and normalizes it (tidyBlurb) to drop em-dashes. Regenerate via

@@ -22,7 +22,7 @@ import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { fmtTemp } from "@/lib/units";
 import { destinationId } from "@/lib/travel";
 import { cityWeatherPath } from "@/lib/slug";
-import { LINKABLE_CITIES, type Destination } from "@/lib/travel-data";
+import { LINKABLE_CITIES, type Destination } from "@/lib/travel-cities";
 import { SUGGEST_CC } from "@/lib/seo/suggest-scope";
 import { useShownCities, withinKm } from "@/lib/shown-cities";
 import type { GeoPlace } from "@/lib/types";

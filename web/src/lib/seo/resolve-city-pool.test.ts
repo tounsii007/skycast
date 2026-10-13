@@ -21,7 +21,7 @@ vi.mock("@/lib/db/seo", async (importOriginal) => {
 vi.mock("@/lib/forecast-server", () => ({ geocodeDirect: (...a: unknown[]) => geocodeDirect(...a) }));
 
 import { resolveCityAny } from "./resolve-city-server";
-import { AIR_WORLD_POOL } from "@/lib/air-city-pool";
+import { AIR_WORLD_POOL } from "@/lib/air-world-pool";
 import { cityWeatherPath } from "@/lib/slug";
 
 beforeEach(() => {

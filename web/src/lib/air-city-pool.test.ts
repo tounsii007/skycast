@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { spreadPool, pickRandomPool, oneCountryEach, AIR_WORLD_POOL, AIR_LINK_POOL, POLLEN_CC } from "./air-city-pool";
+import { spreadPool, pickRandomPool, oneCountryEach, AIR_LINK_POOL, POLLEN_CC } from "./air-city-pool";
+import { AIR_WORLD_POOL } from "./air-world-pool";
 import { SUGGEST_CC } from "./seo/suggest-scope";
 import { BEACHES, CITIES } from "@/lib/travel-data";
 import type { Destination } from "./travel-data";

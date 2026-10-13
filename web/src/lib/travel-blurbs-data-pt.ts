@@ -1,3 +1,9 @@
+// SERVER-ONLY (seit 12.10.2026, docs/pagespeed-plan-2026-10-12.md B3/B13): diese 33
+// Sprachdateien standen ueber `travel-blurbs.ts` <- `travel/TravelExplorer.tsx` im
+// Client-Buendel von `/travel-weather` — 1.583 KB brotli / 7.223 KB roh, mit JEDER
+// Schlagzeile genau 33 mal im Chunk, einmal je Sprache. Der Browser bekommt jetzt nur
+// seine eigene ueber /api/travel-destinations/<locale>.
+import "server-only";
 // AUTO-GENERATED — native pt travel-card taglines (blurbs). Keyed by the exact English
 // blurb. 3406 entries. Regenerate via scratchpad assemble_travel.py.
 export const BLURB_PT: Record<string, string> = {

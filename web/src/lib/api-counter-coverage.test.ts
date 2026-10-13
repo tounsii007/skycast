@@ -28,6 +28,12 @@ const META_ALLOWLIST = new Set([
   // Ansichtsseite (docs/pagespeed-plan-2026-10-12.md, B3/B13); ein Laufzeitzaehler wuerde
   // hier aus demselben Grund untertreiben wie dort.
   "src/app/api/view-seo/[locale]/route.ts",
+  // Und dasselbe fuer die REISEZIELE (seit 12.10.2026): generateStaticParams baut je
+  // Sprache ein statisches JSON mit den kuratierten Listen und ihren Schlagzeilen,
+  // immutable einen Tag. Es ersetzt 1.583 KB brotli Schlagzeilen in 33 Sprachen plus
+  // 98 KB Zieldaten, die bis dahin im Buendel von /travel-weather lagen
+  // (docs/pagespeed-plan-2026-10-12.md, B3/B13).
+  "src/app/api/travel-destinations/[locale]/route.ts",
   // NOT an application endpoint: the IndexNow key VERIFICATION file. It sits under /api only
   // because next.config rewrites /<key>.txt onto it, and the URL a search engine fetches is that
   // root path. Counting it would file a static verification asset alongside the app's real

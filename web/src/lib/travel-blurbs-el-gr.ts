@@ -1,3 +1,9 @@
+// SERVER-ONLY (seit 12.10.2026, docs/pagespeed-plan-2026-10-12.md B3/B13): diese 33
+// Sprachdateien standen ueber `travel-blurbs.ts` <- `travel/TravelExplorer.tsx` im
+// Client-Buendel von `/travel-weather` — 1.583 KB brotli / 7.223 KB roh, mit JEDER
+// Schlagzeile genau 33 mal im Chunk, einmal je Sprache. Der Browser bekommt jetzt nur
+// seine eigene ueber /api/travel-destinations/<locale>.
+import "server-only";
 // ΕΛΛΗΝΙΚΕΣ ΛΕΖΑΝΤΕΣ ΓΙΑ ΤΟΥΣ ΕΛΛΗΝΙΚΟΥΣ ΠΡΟΟΡΙΣΜΟΥΣ — μία γλώσσα, μία χώρα.
 //
 // Τρίτο κομμάτι της καμπάνιας της 06.10.2026 (ελληνικά κείμενα για ελληνικούς τόπους), μετά τα

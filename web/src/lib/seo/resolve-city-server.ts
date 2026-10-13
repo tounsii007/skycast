@@ -11,7 +11,7 @@ import { resolveCityDb, topCitiesOf, storeCountrySlug, type ResolvedCity } from 
 import { geocodeDirect } from "@/lib/forecast-server";
 import { countrySlugFromCode, cityWeatherPath, slugify } from "@/lib/slug";
 import { countryCcsFromSlug } from "@/lib/seo/country-slug";
-import { AIR_WORLD_POOL } from "@/lib/air-city-pool";
+import { AIR_WORLD_POOL } from "@/lib/air-world-pool";
 import { withDeadlineOr } from "@/lib/server/deadline";
 import type { City } from "@/lib/world-cities";
 

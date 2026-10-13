@@ -10,7 +10,26 @@ import { dtf } from "@/lib/intl-cache";
 import { useLocation } from "@/lib/location-context";
 import { useLocale, localeTag } from "@/lib/i18n";
 import { useRouteDict } from "@/components/i18n/RouteDictProvider";
-import { AFRICA, ASIA, BEACHES, CITIES, COLDEST, HISTORIC, HOTTEST, INDUSTRIAL, ISLANDS, LAKE, MIDDLE_EAST, MOUNTAINS, PARTY, SKI, type Destination } from "@/lib/travel-data";
+import type { Destination } from "@/lib/travel-cities";
+// DIE REISEZIELE KOMMEN AUS /api/travel-destinations/<lang>, NICHT MEHR AUS DEM BUENDEL.
+//
+// Diese Datei war der EINZIGE echte Client-Pfad von `travel-data` (521 KB Quelle) UND von
+// `travel-blurbs` (33 Sprachdateien, 6,2 MB) und holte beide in das Buendel von
+// `/travel-weather`: 98 + 1.583 KB brotli, bei den Schlagzeilen mit JEDER genau 33 mal im
+// Chunk, einmal je Sprache (gemessen 12.10.2026, docs/pagespeed-plan-2026-10-12.md B3/B13).
+// `/travel-weather` war damit mit 3.212 KB brotli die schwerste Ansicht der App.
+//
+// Jetzt loest der Server beides auf — Liste UND Schlagzeile in der aktiven Sprache — und der
+// Browser holt eine Scheibe, einen Tag unveraenderlich gecacht. `dest.blurb` ist deshalb unten
+// schon lokalisiert; `localizedBlurb` wird hier nicht mehr gebraucht.
+import {
+  hasTravelDestinations,
+  installTravelDestinations,
+  useTravelDestinationsSlice,
+  type TravelDestinationsSlice,
+  type TravelListKey,
+} from "@/lib/travel-destinations-client";
+import { APP_VERSION } from "@/lib/version";
 import {
   beachScoreWith,
   briefWarning,
@@ -34,8 +53,13 @@ import { RingGauge } from "@/components/dashboard/MetricViz";
 import { fmtNum, fmtPercent, fmtSpeed, fmtTemp, speedUnit, tempInk, uvBand} from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCondition } from "@/lib/weather-codes";
-import { localizedCity, localizedCountry } from "@/lib/place-i18n";
-import { localizedBlurb } from "@/lib/travel-blurbs";
+// `place-i18n-client`, nicht `place-i18n`: die Exonymtabellen (396 KB brotli / 1.269 KB roh)
+// bleiben serverseitig, der Browser liest die Scheibe seiner Sprache, die `PlaceNamesLoader`
+// in der AppShell holt. Genau wie die 27 anderen umgehaengten Komponenten — und erlaubt ist es
+// hier aus demselben Grund: die Reisekarten stehen NICHT im ausgelieferten HTML (nachgemessen
+// auf /travel-weather und de/fr/ja: null Treffer, 27 Skeletons), es gibt also kein
+// server-gerendertes Markup, von dem der Client abweichen koennte.
+import { localizedCity, localizedCountry, usePlaceNames } from "@/lib/place-i18n-client";
 import { Flag } from "@/components/ui/Flag";
 import { Tip } from "@/components/ui/chart-tooltip";
 import { CardEdge, useSpotlight } from "@/components/ui/CardEdge";
@@ -66,7 +90,8 @@ import { useResultStep } from "@/lib/use-small-viewport";
 // der jede Kategorie nach Kontinent schneidet), "WM-Staedte" ist alle vier Jahre aktuell,
 // und "Party" ist ein Etikett, kein Wetter.
 //
-// Die drei LISTEN bleiben im dynamischen Vorrat (siehe DYNAMIC_POOL): "Am heissesten",
+// Die drei LISTEN bleiben im dynamischen Vorrat (die Liste `dynamic` der Scheibe, serverseitig
+// aus `dynamicPool()` in lib/travel-destinations.ts): "Am heissesten",
 // "Am kaeltesten" und "Warnungen" ranken weiter ueber afrikanische, asiatische und
 // Party-Ziele, sonst waere die Auswahl europalastig geworden.
 type Cat = "nearby" | "cities" | "middleEast" | "hottest" | "coldest" | "warnings" | "beaches" | "islands" | "ski" | "mountains" | "historic" | "lake" | "industrial";
@@ -81,19 +106,11 @@ type Cat = "nearby" | "cities" | "middleEast" | "hottest" | "coldest" | "warning
 // rank this pool by live weather (briefs are ≤60s fresh) and surface the top
 // results. Deduped by name and capped under the /api/briefs batch limit (400) so
 // the whole pool still costs a single request.
-const DYNAMIC_POOL: Destination[] = (() => {
-  const seen = new Set<string>();
-  const out: Destination[] = [];
-  for (const d of [
-    ...HOTTEST, ...COLDEST, ...MIDDLE_EAST, ...AFRICA, ...ASIA, ...CITIES,
-    ...BEACHES, ...ISLANDS, ...PARTY, ...MOUNTAINS, ...HISTORIC, ...LAKE,
-  ]) {
-    if (seen.has(d.name)) continue;
-    seen.add(d.name);
-    out.push(d);
-  }
-  return out.slice(0, 360);
-})();
+//
+// Er entsteht seit dem 12.10.2026 SERVERSEITIG (`dynamicPool()` in lib/travel-destinations.ts)
+// und kommt als Liste `dynamic` in der Scheibe an. Das ist der Grund, warum `AFRICA`, `ASIA`,
+// `PARTY`, `HOTTEST` und `COLDEST` hier nicht mehr vorkommen: sie waren nur seine Zutat und
+// haben seit dem Umbau der Reiterleiste keinen eigenen Reiter mehr.
 
 /** A GeoPlace for a travel destination (favorites / set-as-location). */
 function geoFrom(dest: Destination, timezone: string): GeoPlace {
@@ -208,6 +225,9 @@ interface CatDef {
   labelKey: string;
   icon: typeof Building2;
   list: Destination[];
+  /** Welche Liste der Scheibe diese Kategorie fuellt (`undefined` = sie bringt ihre eigene:
+   *  „In der Naehe" aus /api/travel/nearby, und „Ski" nach der Halbkugel gefiltert). */
+  source?: TravelListKey;
   score: (b: CurrentBrief) => ScoreResult;
   /** Optional override of the SORT order (default: by `score` desc). Used by the
    *  hottest/coldest tabs to rank by live temperature instead of comfort. */
@@ -223,19 +243,23 @@ interface CatDef {
   limit?: number;
 }
 
+// `list` ist hier IMMER leer: die Listen kommen aus der Scheibe und werden in der Komponente
+// eingesetzt (`mitListen`). Die Definitionen bleiben trotzdem auf Modulebene, weil `KOPF_CAT`,
+// `MISCH_CATS` und die Mischreihenfolge sich auf ihre Reihenfolge stuetzen.
+const LEER: Destination[] = [];
 const CATS: CatDef[] = [
-  { key: "cities", labelKey: "travel.cities", icon: Building2, list: CITIES, score: comfortScoreWith },
-  { key: "middleEast", labelKey: "travel.middleEast", icon: Sun, list: MIDDLE_EAST, score: comfortScoreWith },
-  { key: "hottest", labelKey: "travel.hottest", icon: Flame, list: DYNAMIC_POOL, score: comfortScoreWith, sortKey: (b) => b.temperature, tempBadge: true, limit: 36 },
-  { key: "coldest", labelKey: "travel.coldest", icon: Snowflake, list: DYNAMIC_POOL, score: comfortScoreWith, sortKey: (b) => -b.temperature, tempBadge: true, limit: 36 },
-  { key: "warnings", labelKey: "travel.warnings", icon: AlertTriangle, list: DYNAMIC_POOL, score: comfortScoreWith, sortKey: warningScore, filter: (b) => briefWarning(b) !== null, warnBadge: true, limit: 48 },
-  { key: "beaches", labelKey: "travel.beaches", icon: Waves, list: BEACHES, score: beachScoreWith },
-  { key: "islands", labelKey: "travel.islands", icon: Palmtree, list: ISLANDS, score: comfortScoreWith },
-  { key: "ski", labelKey: "travel.ski", icon: Snowflake, list: SKI, score: skiScoreWith },
-  { key: "mountains", labelKey: "travel.mountains", icon: Mountain, list: MOUNTAINS, score: comfortScoreWith },
-  { key: "historic", labelKey: "travel.historic", icon: Landmark, list: HISTORIC, score: comfortScoreWith },
-  { key: "lake", labelKey: "travel.lake", icon: Droplets, list: LAKE, score: comfortScoreWith },
-  { key: "industrial", labelKey: "travel.industrial", icon: Factory, list: INDUSTRIAL, score: comfortScoreWith },
+  { key: "cities", labelKey: "travel.cities", icon: Building2, list: LEER, source: "cities", score: comfortScoreWith },
+  { key: "middleEast", labelKey: "travel.middleEast", icon: Sun, list: LEER, source: "middleEast", score: comfortScoreWith },
+  { key: "hottest", labelKey: "travel.hottest", icon: Flame, list: LEER, source: "dynamic", score: comfortScoreWith, sortKey: (b) => b.temperature, tempBadge: true, limit: 36 },
+  { key: "coldest", labelKey: "travel.coldest", icon: Snowflake, list: LEER, source: "dynamic", score: comfortScoreWith, sortKey: (b) => -b.temperature, tempBadge: true, limit: 36 },
+  { key: "warnings", labelKey: "travel.warnings", icon: AlertTriangle, list: LEER, source: "dynamic", score: comfortScoreWith, sortKey: warningScore, filter: (b) => briefWarning(b) !== null, warnBadge: true, limit: 48 },
+  { key: "beaches", labelKey: "travel.beaches", icon: Waves, list: LEER, source: "beaches", score: beachScoreWith },
+  { key: "islands", labelKey: "travel.islands", icon: Palmtree, list: LEER, source: "islands", score: comfortScoreWith },
+  { key: "ski", labelKey: "travel.ski", icon: Snowflake, list: LEER, score: skiScoreWith },
+  { key: "mountains", labelKey: "travel.mountains", icon: Mountain, list: LEER, source: "mountains", score: comfortScoreWith },
+  { key: "historic", labelKey: "travel.historic", icon: Landmark, list: LEER, source: "historic", score: comfortScoreWith },
+  { key: "lake", labelKey: "travel.lake", icon: Droplets, list: LEER, source: "lake", score: comfortScoreWith },
+  { key: "industrial", labelKey: "travel.industrial", icon: Factory, list: LEER, source: "industrial", score: comfortScoreWith },
 ];
 
 /**
@@ -333,6 +357,58 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
   const [region, setRegion] = useState<TravelRegion>("worldwide");
   const [radiusIdx, setRadiusIdx] = useState(1); // default 100 km
 
+  // DIE ZIELLISTEN. Sie standen bis zum 12.10.2026 als Modulkonstanten hier und kosteten
+  // `/travel-weather` 98 KB brotli Zieldaten plus 1.583 KB Schlagzeilen in 33 Sprachen; jetzt
+  // kommt die Scheibe der AKTIVEN Sprache von /api/travel-destinations/<lang> (B3/B13 des
+  // Plans). `useTravelDestinations()` haengt die Komponente an den Modulspeicher, damit sie
+  // neu zeichnet, sobald die Scheibe liegt; `usePlaceNames()` tut dasselbe fuer die
+  // Ortsnamen-Scheibe, die der PlaceNamesLoader der AppShell holt.
+  // Die Scheibe kommt als SCHNAPPSCHUSS des Speichers, nicht als Aufruf im Renderkoerper: so
+  // sieht der React-Compiler die Abhaengigkeit, und es gibt nichts zu memoisieren (die
+  // Begruendung steht an `useTravelDestinationsSlice`). `usePlaceNames()` daneben weckt die
+  // Komponente, wenn die Ortsnamen-Scheibe eintrifft — `localizedCity` wird unten im JSX
+  // direkt aufgerufen.
+  const lists = useTravelDestinationsSlice(code)?.lists;
+  usePlaceNames();
+
+  // Solange die Scheibe unterwegs ist, bleibt jede Liste leer. Sichtbar ist das kaum: die
+  // Karten entstehen ohnehin erst mit den Kurzberichten aus /api/briefs, und DIE haengen an
+  // dieser Liste — es gibt also keinen Zustand, in dem vorher schon etwas dastand.
+  //
+  // Ein fehlgeschlagener Abruf (offline, 404) muss die Skeletons aber BEENDEN, sonst laedt die
+  // Seite ewig: vorher lag die Liste im Buendel und ein Fehlschlag konnte nur /api/briefs
+  // treffen, was in „keine Ergebnisse" endete. Dieselbe Auskunft gibt es jetzt hier.
+  //
+  // Gespeichert wird die SPRACHE, die fehlschlug, nicht ein blankes `true`: wechselt der
+  // Besucher die Sprache, passt der Schluessel nicht mehr und der Zustand verfaellt beim
+  // Rendern — ohne einen Effekt, der Zustand aus Zustand nachzieht (genau das lehnt die
+  // react-hooks-Regel `set-state-in-effect` ab, und zu Recht; dieselbe Loesung wie bei `seite`
+  // weiter unten).
+  const [destsFailed, setDestsFailed] = useState("");
+  const destsBase = code.split("-")[0];
+  const destsReady = lists !== undefined || destsFailed === destsBase;
+  useEffect(() => {
+    const base = code.split("-")[0];
+    if (!base || hasTravelDestinations(base)) return;
+    let alive = true;
+    // `?v=` = die App-Version, aus demselben Grund wie bei /api/i18n und /api/place-names: die
+    // Route antwortet `immutable, max-age=86400` auf einer URL, die sich zwischen zwei
+    // Auslieferungen nicht aendert, und ein Browser behielte sonst die Scheibe von gestern.
+    fetch(`/api/travel-destinations/${encodeURIComponent(base)}?v=${APP_VERSION}`)
+      .then((r) => (r.ok ? (r.json() as Promise<TravelDestinationsSlice>) : Promise.reject(r.status)))
+      .then((s) => {
+        if (alive) installTravelDestinations(s);
+      })
+      .catch(() => {
+        // offline / 404 -> „keine Ergebnisse", dieselbe Auskunft wie bei einem
+        // fehlgeschlagenen /api/briefs. Nicht endlos Skeletons.
+        if (alive) setDestsFailed(base);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [code]);
+
   // Category order is reshuffled on every page open / refresh so the chip row
   // reads differently each visit. Client-only (after mount) so SSR and the first
   // paint stay deterministic — no hydration mismatch; `null` is the stable SSR
@@ -416,22 +492,27 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
         : skiSeasonActive(month, -1) // Southern winter active?
           ? "S"
           : null;
+  const ski = lists?.ski ?? LEER;
   const skiList =
     skiHemisphere === "N"
-      ? SKI.filter((d) => d.lat >= 0)
+      ? ski.filter((d) => d.lat >= 0)
       : skiHemisphere === "S"
-        ? SKI.filter((d) => d.lat < 0)
+        ? ski.filter((d) => d.lat < 0)
         : [];
+
+  // Die Liste aus der Scheibe in eine Kategoriedefinition einsetzen. Ohne Scheibe bleibt sie
+  // leer — dasselbe, was die Modulkonstanten vor dem ersten /api/briefs auch waren.
+  const mitListen = (c: CatDef): CatDef => (c.source ? { ...c, list: lists?.[c.source] ?? LEER } : c);
 
   // Visible categories: the Ski tab is only present when it is ski season for the
   // displayed hemisphere, and then carries only that hemisphere's resorts.
   const orderedCATS = catShuffle ? catShuffle.map((i) => MISCH_CATS[i]) : MISCH_CATS;
   const cats: CatDef[] = [
-    KOPF_CAT,
-    ZWEITE_CAT,
-    DRITTE_CAT,
+    mitListen(KOPF_CAT),
+    mitListen(ZWEITE_CAT),
+    mitListen(DRITTE_CAT),
     ...orderedCATS.flatMap((c) => {
-      if (c.key !== "ski") return [c];
+      if (c.key !== "ski") return [mitListen(c)];
       return skiHemisphere ? [{ ...c, list: skiList }] : [];
     }),
     // Zuletzt und fest: „In der Naehe". Er haengt als einziger Reiter am Standort und am
@@ -473,7 +554,11 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
     showRegion && effectiveRegion !== "worldwide"
       ? active.list.filter((d) => inRegion(d.countryCode, effectiveRegion))
       : active.list;
-  const { data, loading } = useDestinationBriefs(list);
+  const { data, loading: briefsLoading } = useDestinationBriefs(list);
+  // Solange die Ziel-Scheibe unterwegs ist, stehen die Skeletons — nicht „keine Ergebnisse".
+  // `useDestinationBriefs` meldet fuer eine leere Liste sofort `loading: false` (es gibt nichts
+  // zu holen), und das waere hier die falsche Auskunft: es ist noch nicht entschieden.
+  const loading = briefsLoading || !destsReady;
 
   // Category tabs — the shared Segmented control owns the roving-tabindex +
   // arrow/Home/End keyboard a11y (added by hand in iteration 7) and the tablist
@@ -546,7 +631,9 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
           {REGIONS.map((r) => {
             const n = regionCounts[r.key];
             const selected = effectiveRegion === r.key;
-            const disabled = n === 0;
+            // `destsReady &&`: ohne die Scheibe sind ALLE Zaehler 0, und eine Leiste, in der
+            // fuer einen Augenblick jede Region gesperrt ist, waere eine falsche Auskunft.
+            const disabled = destsReady && n === 0;
             return (
               <button
                 key={r.key}
@@ -570,9 +657,17 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
                     4,5:1). Auf der gewaehlten Pille grenzt jetzt ein Ring die Zahl ab, statt sie
                     ein zweites Mal zu uebertuenchen; sie steht damit auf demselben Grund wie die
                     Beschriftung daneben, die den Wert schon haelt. */}
-                <span className={`tnum rounded-full px-1.5 text-[10px] ${selected ? "ring-1 ring-brand/40" : "bg-veil"}`}>
-                  {fmtNum(n, tag)}
-                </span>
+                {/* Die ZAHL erst, wenn die Ziel-Scheibe da ist. Vorher waere sie eine falsche
+                    0 — und mit der Scheibe hat sich auch das ausgelieferte HTML geaendert: die
+                    Zaehler standen dort als 119/46/22/… (live gemessen 12.10.2026), weil die
+                    Listen Modulkonstanten waren. Eine HYDRATIONSABWEICHUNG ist das nicht:
+                    `useSyncExternalStore` gibt serverseitig und im ersten Client-Render
+                    denselben leeren Stand, der Span fehlt also auf beiden Seiten. */}
+                {destsReady && (
+                  <span className={`tnum rounded-full px-1.5 text-[10px] ${selected ? "ring-1 ring-brand/40" : "bg-veil"}`}>
+                    {fmtNum(n, tag)}
+                  </span>
+                )}
               </button>
             );
           })}
@@ -783,7 +878,10 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
                         </span>
                       </Tip>
                     )}
-                    {r.dest.blurb && <span className="ms-auto min-w-0 truncate italic">{localizedBlurb(r.dest.blurb, code)}</span>}
+                    {/* Schon lokalisiert: die Scheibe von /api/travel-destinations/<lang> traegt
+                        die Schlagzeile in der aktiven Sprache (zuvor `localizedBlurb(…, code)`
+                        gegen ein 33-sprachiges Woerterbuch im Buendel). */}
+                    {r.dest.blurb && <span className="ms-auto min-w-0 truncate italic">{r.dest.blurb}</span>}
                   </div>
                   </a>
 

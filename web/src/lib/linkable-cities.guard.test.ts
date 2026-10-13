@@ -42,8 +42,12 @@ describe("alias-freie Staedteliste", () => {
 
   it.each(VERLINKENDE)("%s zieht aus LINKABLE_CITIES, nicht aus CITIES", (rel) => {
     const src = readFileSync(join(SRC, rel), "utf8");
-    const importZeile = src.match(/import\s*\{[^}]*\}\s*from\s*"@\/lib\/travel-data";/)?.[0] ?? "";
-    expect(importZeile, `kein travel-data-Import in ${rel} gefunden — Muster geaendert?`).not.toBe("");
+    // `travel-cities` seit dem 12.10.2026: die kuratierten Grossstaedte sind aus `travel-data`
+    // herausgetrennt und die client-erlaubte Haelfte, damit die `"use client"`-Bauteile hier
+    // nicht die ~2.400 Straende ins Buendel holen (docs/pagespeed-plan-2026-10-12.md, B13).
+    // Die Frage dieses Waechters bleibt dieselbe: LINKABLE_CITIES, nicht das rohe CITIES.
+    const importZeile = src.match(/import\s*\{[^}]*\}\s*from\s*"@\/lib\/travel-(?:data|cities)";/)?.[0] ?? "";
+    expect(importZeile, `kein travel-data/-cities-Import in ${rel} gefunden — Muster geaendert?`).not.toBe("");
     // `LINKABLE_CITIES` enthaelt "CITIES" als Teilzeichenkette — die Wortgrenze davor ist
     // der ganze Punkt dieser Pruefung.
     const rohesCities = /(^|[^A-Z_])CITIES\b/.test(importZeile.replace(/LINKABLE_CITIES/g, "×"));
