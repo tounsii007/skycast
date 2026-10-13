@@ -2545,10 +2545,120 @@ export const PE_ADMIN_COUNT = Object.keys(PE_EINHEITEN).length;
 export const CI_ADMIN_COUNT = Object.keys(CI_EINHEITEN).length;
 export const KE_ADMIN_COUNT = Object.keys(KE_EINHEITEN).length;
 
+/**
+ * DIE USA: 50 Staaten und der District of Columbia — der RUECKFALL hinter dem Korpus.
+ *
+ * Die USA haben mit `us-city-copy` ein Korpus mit **1.944 handgeschriebenen Orten**, aber das
+ * Sitemap fuehrt **2.142** Stadt-URLs. Fuer die Differenz gab es bisher KEINEN Rueckfall: der
+ * Korpus schweigt, `enSituationPhrase` auch, und ein admin-Zweig fehlte. Rund zweihundert Seiten
+ * standen also ohne eigenen Absatz da — mehr als jedes einzelne der 125 Laender ohne Schicht.
+ *
+ * DIE MESSUNG HAT MICH ZWEIMAL GETAEUSCHT, und beide Male sah das Ergebnis richtig aus:
+ *
+ * 1. Das grobe Raster (Schritt 8°) lieferte **50** Slugs — und 50 sah nach „50 Staaten" aus. Es
+ *    waren 49 Staaten UND der District of Columbia: **Vermont fehlte.** Nicht der Rahmen war zu
+ *    eng wie bei Kolumbien, sondern der CAP: in denselben Kacheln fuellten Massachusetts und New
+ *    Hampshire die 500 Zeilen, und Vermonts 510 Orte fielen heraus. Feiner nachgemessen (Schritt
+ *    1° ueber dem Nordosten) steht Vermont mit 510 Orten da.
+ * 2. ACHT Slugs loesen eine STADTSEITE auf, nicht den Staaten-Hub — es gibt Orte, die wie ein
+ *    Staat heissen: „California (Maryland)", „Florida (New York)", „Michigan (North Dakota)",
+ *    „Nevada (Missouri)", „Ohio (Illinois)", „Oregon (Ohio)", „Washington (District of
+ *    Columbia)", „Wyoming (Michigan)". Der Klammerzusatz ist die Unterscheidung der SEITE; davor
+ *    steht dasselbe Wort, also liefert auch die Stadtseite die richtige Schreibung.
+ *
+ * „the US state of Georgia" nennt das Land, und das ist hier nicht Kosmetik: Georgia ist auch ein
+ * STAAT in Europa, und beide stehen im Sitemap. Dasselbe Argument wie bei Punjab (IN gegen PK).
+ *
+ * Der District of Columbia ist kein Staat. Die Stadt Washington liegt darin und bekommt ihren
+ * Satz — wie Abuja im Hauptstadtterritorium.
+ */
+const US_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  alabama: { voll: "the US state of Alabama", bare: "Alabama" },
+  alaska: { voll: "the US state of Alaska", bare: "Alaska" },
+  arizona: { voll: "the US state of Arizona", bare: "Arizona" },
+  arkansas: { voll: "the US state of Arkansas", bare: "Arkansas" },
+  california: { voll: "the US state of California", bare: "California" },
+  colorado: { voll: "the US state of Colorado", bare: "Colorado" },
+  connecticut: { voll: "the US state of Connecticut", bare: "Connecticut" },
+  delaware: { voll: "the US state of Delaware", bare: "Delaware" },
+  "district-of-columbia": { voll: "the District of Columbia", bare: "District of Columbia" },
+  florida: { voll: "the US state of Florida", bare: "Florida" },
+  georgia: { voll: "the US state of Georgia", bare: "Georgia" },
+  hawaii: { voll: "the US state of Hawaii", bare: "Hawaii" },
+  idaho: { voll: "the US state of Idaho", bare: "Idaho" },
+  illinois: { voll: "the US state of Illinois", bare: "Illinois" },
+  indiana: { voll: "the US state of Indiana", bare: "Indiana" },
+  iowa: { voll: "the US state of Iowa", bare: "Iowa" },
+  kansas: { voll: "the US state of Kansas", bare: "Kansas" },
+  kentucky: { voll: "the US state of Kentucky", bare: "Kentucky" },
+  louisiana: { voll: "the US state of Louisiana", bare: "Louisiana" },
+  maine: { voll: "the US state of Maine", bare: "Maine" },
+  maryland: { voll: "the US state of Maryland", bare: "Maryland" },
+  massachusetts: { voll: "the US state of Massachusetts", bare: "Massachusetts" },
+  michigan: { voll: "the US state of Michigan", bare: "Michigan" },
+  minnesota: { voll: "the US state of Minnesota", bare: "Minnesota" },
+  mississippi: { voll: "the US state of Mississippi", bare: "Mississippi" },
+  missouri: { voll: "the US state of Missouri", bare: "Missouri" },
+  montana: { voll: "the US state of Montana", bare: "Montana" },
+  nebraska: { voll: "the US state of Nebraska", bare: "Nebraska" },
+  nevada: { voll: "the US state of Nevada", bare: "Nevada" },
+  "new-hampshire": { voll: "the US state of New Hampshire", bare: "New Hampshire" },
+  "new-jersey": { voll: "the US state of New Jersey", bare: "New Jersey" },
+  "new-mexico": { voll: "the US state of New Mexico", bare: "New Mexico" },
+  "new-york": { voll: "the US state of New York", bare: "New York" },
+  "north-carolina": { voll: "the US state of North Carolina", bare: "North Carolina" },
+  "north-dakota": { voll: "the US state of North Dakota", bare: "North Dakota" },
+  ohio: { voll: "the US state of Ohio", bare: "Ohio" },
+  oklahoma: { voll: "the US state of Oklahoma", bare: "Oklahoma" },
+  oregon: { voll: "the US state of Oregon", bare: "Oregon" },
+  pennsylvania: { voll: "the US state of Pennsylvania", bare: "Pennsylvania" },
+  "rhode-island": { voll: "the US state of Rhode Island", bare: "Rhode Island" },
+  "south-carolina": { voll: "the US state of South Carolina", bare: "South Carolina" },
+  "south-dakota": { voll: "the US state of South Dakota", bare: "South Dakota" },
+  tennessee: { voll: "the US state of Tennessee", bare: "Tennessee" },
+  texas: { voll: "the US state of Texas", bare: "Texas" },
+  utah: { voll: "the US state of Utah", bare: "Utah" },
+  vermont: { voll: "the US state of Vermont", bare: "Vermont" },
+  virginia: { voll: "the US state of Virginia", bare: "Virginia" },
+  washington: { voll: "the US state of Washington", bare: "Washington" },
+  "west-virginia": { voll: "the US state of West Virginia", bare: "West Virginia" },
+  wisconsin: { voll: "the US state of Wisconsin", bare: "Wisconsin" },
+  wyoming: { voll: "the US state of Wyoming", bare: "Wyoming" },
+};
+
+/**
+ * GROSSBRITANNIEN: vier Nationen — und das ist die duennste Zeile der ganzen Reihe.
+ *
+ * Gemessen: **2.247 Ortszeilen, 4 admin1-Slugs** — England, Scotland, Wales, Northern Ireland.
+ * Dazu **548 Ortszeilen OHNE Region**, ein Viertel des Landes; dort schweigt die Schicht ohnehin.
+ *
+ * DAS IST BEWUSST EINGEBAUT UND BEWUSST ALS BODEN BENANNT. `gb-city-copy` fuehrt 476 Orte, das
+ * Sitemap 586 — fuer die ~110 uebrigen ist „Harrogate lies in England" das einzige, was diese
+ * Schicht sagen kann. Es ist wahr, und die Nation steht nicht in der H1 (die nennt „United
+ * Kingdom"). Aber es ist fuer einen englischsprachigen Leser nahe an keiner Auskunft, anders als
+ * „Flanders" in Belgien oder „Central Serbia".
+ *
+ * DER EIGENTLICHE HEBEL FUER GB IST EIN ANDERER: die ~110 fehlenden KORPUSEINTRAEGE, also echte
+ * Prosa mit geprueften Fakten. Das ist Schreibarbeit und nicht Tabellenarbeit, und sie ist nicht
+ * blind zu machen. Diese Zeile ersetzt sie nicht — sie verhindert nur das Schweigen.
+ */
+const GB_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  england: { voll: "England", bare: "England" },
+  "northern-ireland": { voll: "Northern Ireland", bare: "Northern Ireland" },
+  scotland: { voll: "Scotland", bare: "Scotland" },
+  wales: { voll: "Wales", bare: "Wales" },
+};
+
+/** Fuer den Waechter — je Land so viele, wie gemessen wurden. */
+export const US_ADMIN_COUNT = Object.keys(US_EINHEITEN).length;
+export const GB_ADMIN_COUNT = Object.keys(GB_EINHEITEN).length;
+
 function admin(place: EnAdminPlace): Admin | undefined {
   const cc = place.countryCode?.toUpperCase();
   if (!cc || place.shadowed) return undefined;
 
+  if (cc === "US") return ausTabelle(US_EINHEITEN, place.region);
+  if (cc === "GB") return ausTabelle(GB_EINHEITEN, place.region);
   if (cc === "CD") return ausTabelle(CD_EINHEITEN, place.region);
   if (cc === "PE") return ausTabelle(PE_EINHEITEN, place.region);
   if (cc === "CI") return ausTabelle(CI_EINHEITEN, place.region);
