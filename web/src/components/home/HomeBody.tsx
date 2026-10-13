@@ -31,8 +31,9 @@ import type { GeoPlace, Forecast } from "@/lib/types";
  * The homepage dashboard, shared by `/` (English x-default) and `/<lang>` (localized twin).
  *
  * Extracted so the two routes cannot drift: the board itself is client-rendered and localizes
- * itself after hydration, but the sr-only H1 and intro are SSR text — and those were English on
- * every localized home URL, which is precisely the text a search result shows.
+ * itself after hydration, but the sr-only H1 is SSR text — and it was English on every localized
+ * home URL, which is precisely the text a search result shows. (`home.intro` stood here too,
+ * wortgleich mit dem sichtbaren Absatz in `HomeExplore`; siehe die Begruendung an der H1.)
  */
 export function HomeBody({ lang, seedPlace, seedForecast }: { lang: PageLang; seedPlace?: GeoPlace; seedForecast?: Forecast }) {
   const board = (
@@ -42,9 +43,21 @@ export function HomeBody({ lang, seedPlace, seedForecast }: { lang: PageLang; se
         OverviewMotion wrapper below does the framer-motion half. Both are scoped to the overview
         deliberately — DashboardGate is shared with /hourly-weather. */}
     <div data-still="1" className="grid content-start gap-4 pb-6">
+      {/* NUR DIE H1 — `home.intro` STEHT SCHON SICHTBAR IM DOKUMENT.
+
+          Gemessen am 13.10.2026 am ausgelieferten HTML von `/` und `/de`: der Einleitungssatz
+          kam in ECHTEN Absaetzen genau zweimal vor — hier unsichtbar und in `HomeExplore`
+          sichtbar, wortgleich. (Die 16 Vorkommen, die eine rohe Zaehlung findet, sind zu 11 die
+          RSC-Nutzlast in `<script>` und zu 3 die drei `<meta>`-Beschreibungen; die zaehlen
+          nicht.) Ein wortgleicher Satz zweimal auf derselben Seite ist genau das Muster, das der
+          AdSense-Bescheid vom 02.10.2026 „minderwertige Inhalte" nennt, und auf der Startseite
+          steht es an der sichtbarsten Stelle, die die Domain hat.
+
+          Fuer Vorleseprogramme geht nichts verloren: der Satz bleibt auf der Seite, nur eben im
+          Dokumentfluss statt zusaetzlich versteckt. Die H1 bleibt hier, weil die Gestaltung der
+          Uebersicht keine sichtbare traegt. */}
       <header className="sr-only">
         <h1>{ps(lang, "home.h1")}</h1>
-        <p>{ps(lang, "home.intro")}</p>
       </header>
     {/* DIE SEITENSPALTE IST 300 PX BREIT, NICHT EIN DRITTEL.
  
