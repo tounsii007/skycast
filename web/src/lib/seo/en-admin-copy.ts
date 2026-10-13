@@ -2901,10 +2901,163 @@ const GB_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
 export const US_ADMIN_COUNT = Object.keys(US_EINHEITEN).length;
 export const GB_ADMIN_COUNT = Object.keys(GB_EINHEITEN).length;
 
+/**
+ * USBEKISTAN: 12 Viloyats, die Republik Karakalpakstan und die Stadt Taschkent.
+ *
+ * Gemessen am 13.10.2026: **8.000 Ortszeilen, 14 admin1-Slugs** — genau die Zahl des Landes.
+ * Die Kachelmessung teilt seit dieser Iteration jede Kachel, die GENAU den `cap` liefert, und
+ * fragt die vier Viertel nach; 66 der 336 usbekischen Kacheln waren so abgeschnitten. Ohne das
+ * haette hier dasselbe passieren koennen wie mit Vermont in den USA.
+ *
+ * DER SPEICHER FUEHRT DAS EBENENWORT NUR ZUR HAELFTE — dieselbe Falle wie in Myanmar: acht Slugs
+ * tragen `-region` (`andijan-region`, `jizzakh-region`, `navoiy-region`, `samarqand-region`,
+ * `sirdaryo-region`, `surxondaryo-region`, `tashkent-region`, `xorazm-region`), vier nicht
+ * (`fergana`, `namangan`, `bukhara`, `qashqadaryo`). Wer sich auf das Suffix verlaesst, gibt vier
+ * Einheiten die falsche Art.
+ *
+ * UND DIE SCHREIBUNG LAEUFT INNERHALB DES LANDES AUSEINANDER: `Qashqadaryo`, `Surxondaryo`,
+ * `Sirdaryo`, `Xorazm`, `Navoiy` und `Samarqand` stehen in usbekischer Lateinschrift da,
+ * `Andijan`, `Fergana`, `Bukhara`, `Tashkent` und `Karakalpakstan` in der englischen. Das sind
+ * NAMEN, keine Zeichenfehler — gedruckt wird, was die Seite fuehrt.
+ *
+ * ZWEIMAL „TASHKENT", und die Ebene muss sie trennen (wie `mexico`/`mexico-city` und
+ * `lima-region`/`lima-province`): `tashkent` ist die STADT, ein eigenes Subjekt auf admin1,
+ * `tashkent-region` das Gebiet ringsum. Beim Gebiet ist `bare` darum „Tashkent Region" und nicht
+ * „Tashkent" — die Stadt liegt gar nicht darin, und sonst waere jeder gleichnamige Ort im Gebiet
+ * stumm. Dieselbe Entscheidung wie beim Gebiet Minsk.
+ *
+ * Karakalpakstan ist keine Viloyat, sondern eine autonome Republik. Das ist eine Tatsache, keine
+ * Formulierung.
+ */
+const UZ_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  "andijan-region": { voll: "the Andijan Region", bare: "Andijan" },
+  bukhara: { voll: "the Bukhara Region", bare: "Bukhara" },
+  fergana: { voll: "the Fergana Region", bare: "Fergana" },
+  "jizzakh-region": { voll: "the Jizzakh Region", bare: "Jizzakh" },
+  karakalpakstan: { voll: "the Republic of Karakalpakstan", bare: "Karakalpakstan" },
+  namangan: { voll: "the Namangan Region", bare: "Namangan" },
+  "navoiy-region": { voll: "the Navoiy Region", bare: "Navoiy" },
+  qashqadaryo: { voll: "the Qashqadaryo Region", bare: "Qashqadaryo" },
+  "samarqand-region": { voll: "the Samarqand Region", bare: "Samarqand" },
+  "sirdaryo-region": { voll: "the Sirdaryo Region", bare: "Sirdaryo" },
+  "surxondaryo-region": { voll: "the Surxondaryo Region", bare: "Surxondaryo" },
+  tashkent: { voll: "the city of Tashkent", bare: "Tashkent" },
+  "tashkent-region": { voll: "the Tashkent Region", bare: "Tashkent Region" },
+  "xorazm-region": { voll: "the Xorazm Region", bare: "Xorazm" },
+};
+
+/**
+ * IRAK: 19 Gouvernements — und `halabja` steht mit EINER einzigen Ortszeile da.
+ *
+ * Gemessen: **22.443 Ortszeilen, 19 admin1-Slugs**, dazu eine einzige Zeile ohne Region. 19 ist
+ * die Zahl seit 2014, als Halabja aus Sulaimaniyya herausgeloest wurde; eine aeltere Liste fuehrt
+ * 18 und waere genau um das Gouvernement zu kurz, das hier am leisesten ist.
+ *
+ * **Und es waere beinahe durchgefallen:** eine Einheit mit einer einzigen Ortszeile ueberlebt
+ * keinen gefuellten `cap`. Gefunden hat sie die Vierteilung dichter Kacheln — 165 der 702
+ * irakischen Kacheln waren am Deckel abgeschnitten, und der Irak ist das dichteste Land dieser
+ * Iteration.
+ *
+ * Die Schreibung ist auch hier uneinheitlich: `Al-Qadisiyah` traegt den Artikel, `Anbar`,
+ * `Muthanna` und `Basra` nicht, obwohl sie amtlich Al Anbar, Al Muthanna und Al Basrah heissen.
+ * Gedruckt wird, was die Seite fuehrt.
+ *
+ * Fast jedes irakische Gouvernement traegt den Namen seiner Hauptstadt (Baghdad, Erbil, Kirkuk,
+ * Najaf, Karbala, Sulaymaniyah, Duhok, Halabja, Basra). Diese Orte bekommen ueber die
+ * Tautologie-Pruefung NICHTS, und das ist richtig — dieselbe Lage wie in der Tuerkei.
+ */
+const IQ_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  "al-qadisiyah": { voll: "the Al-Qadisiyah Governorate", bare: "Al-Qadisiyah" },
+  anbar: { voll: "the Anbar Governorate", bare: "Anbar" },
+  babil: { voll: "the Babil Governorate", bare: "Babil" },
+  baghdad: { voll: "the Baghdad Governorate", bare: "Baghdad" },
+  basra: { voll: "the Basra Governorate", bare: "Basra" },
+  "dhi-qar": { voll: "the Dhi Qar Governorate", bare: "Dhi Qar" },
+  diyala: { voll: "the Diyala Governorate", bare: "Diyala" },
+  duhok: { voll: "the Duhok Governorate", bare: "Duhok" },
+  erbil: { voll: "the Erbil Governorate", bare: "Erbil" },
+  halabja: { voll: "the Halabja Governorate", bare: "Halabja" },
+  karbala: { voll: "the Karbala Governorate", bare: "Karbala" },
+  kirkuk: { voll: "the Kirkuk Governorate", bare: "Kirkuk" },
+  maysan: { voll: "the Maysan Governorate", bare: "Maysan" },
+  muthanna: { voll: "the Muthanna Governorate", bare: "Muthanna" },
+  najaf: { voll: "the Najaf Governorate", bare: "Najaf" },
+  nineveh: { voll: "the Nineveh Governorate", bare: "Nineveh" },
+  "salah-ad-din": { voll: "the Salah ad Din Governorate", bare: "Salah ad Din" },
+  sulaymaniyah: { voll: "the Sulaymaniyah Governorate", bare: "Sulaymaniyah" },
+  wasit: { voll: "the Wasit Governorate", bare: "Wasit" },
+};
+
+/**
+ * UGANDA: vier Regionen — und das ist derselbe BODEN wie bei Grossbritannien.
+ *
+ * Gemessen: **11.455 Ortszeilen, 4 admin1-Slugs.** Uganda gliedert sich amtlich in ueber 140
+ * Distrikte, aber der Speicher fuehrt auf admin1 die vier Regionen, und die Distrikte stehen
+ * nirgends. Also ist „Mbale lies in the Eastern Region of Uganda" alles, was diese Schicht hier
+ * sagen kann.
+ *
+ * Es ist wahr, und es ist wenig: 93 Sitemap-Seiten teilen sich vier Auskuenfte. Das gehoert
+ * gesagt statt verschwiegen — besser als das Schweigen davor ist es trotzdem.
+ *
+ * DAS LAND GEHOERT IN DEN SATZ, und zwar zwingend: **Ghana fuehrt dieselben vier
+ * Himmelsrichtungen als Regionsnamen**, und beide Laender stehen im selben Sitemap. „the Eastern
+ * Region" allein waere zweimal dieselbe Zeichenkette fuer zwei verschiedene Einheiten —
+ * dasselbe Argument wie bei Punjab (IN gegen PK).
+ */
+const UG_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  "central-region": { voll: "the Central Region of Uganda", bare: "Central Region" },
+  "eastern-region": { voll: "the Eastern Region of Uganda", bare: "Eastern Region" },
+  "northern-region": { voll: "the Northern Region of Uganda", bare: "Northern Region" },
+  "western-region": { voll: "the Western Region of Uganda", bare: "Western Region" },
+};
+
+/**
+ * GHANA: 16 Regionen — die Gliederung von 2019, nicht die alten zehn.
+ *
+ * Gemessen: **15.964 Ortszeilen, 16 admin1-Slugs.** Ghana hat seine zehn Regionen 2018/19 auf
+ * sechzehn aufgeteilt, und der Speicher fuehrt die NEUE Menge: `ahafo`, `bono`, `bono-east`,
+ * `north-east`, `oti`, `savannah` und `western-north` sind die sieben, die es vorher nicht gab.
+ * Eine abgeschriebene Zehnerliste haette sie stumm gelassen — und waere gruen geblieben; genau
+ * der indonesische Fall, nur mit sieben statt vier Einheiten.
+ *
+ * `oti` steht mit 101 Ortszeilen am unteren Rand, `savannah` mit 452.
+ *
+ * Das Land steht im Satz, aus demselben Grund wie bei Uganda: `eastern`, `western`, `central`
+ * und `northern` heissen in BEIDEN Laendern so.
+ */
+const GH_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  ahafo: { voll: "the Ahafo Region of Ghana", bare: "Ahafo" },
+  ashanti: { voll: "the Ashanti Region of Ghana", bare: "Ashanti" },
+  bono: { voll: "the Bono Region of Ghana", bare: "Bono" },
+  "bono-east": { voll: "the Bono East Region of Ghana", bare: "Bono East" },
+  central: { voll: "the Central Region of Ghana", bare: "Central" },
+  eastern: { voll: "the Eastern Region of Ghana", bare: "Eastern" },
+  "greater-accra": { voll: "the Greater Accra Region of Ghana", bare: "Greater Accra" },
+  "north-east": { voll: "the North East Region of Ghana", bare: "North East" },
+  northern: { voll: "the Northern Region of Ghana", bare: "Northern" },
+  oti: { voll: "the Oti Region of Ghana", bare: "Oti" },
+  savannah: { voll: "the Savannah Region of Ghana", bare: "Savannah" },
+  "upper-east": { voll: "the Upper East Region of Ghana", bare: "Upper East" },
+  "upper-west": { voll: "the Upper West Region of Ghana", bare: "Upper West" },
+  volta: { voll: "the Volta Region of Ghana", bare: "Volta" },
+  western: { voll: "the Western Region of Ghana", bare: "Western" },
+  "western-north": { voll: "the Western North Region of Ghana", bare: "Western North" },
+};
+
+/** Fuer den Waechter — je Land so viele, wie gemessen wurden. */
+export const UZ_ADMIN_COUNT = Object.keys(UZ_EINHEITEN).length;
+export const IQ_ADMIN_COUNT = Object.keys(IQ_EINHEITEN).length;
+export const UG_ADMIN_COUNT = Object.keys(UG_EINHEITEN).length;
+export const GH_ADMIN_COUNT = Object.keys(GH_EINHEITEN).length;
+
 function admin(place: EnAdminPlace): Admin | undefined {
   const cc = place.countryCode?.toUpperCase();
   if (!cc || place.shadowed) return undefined;
 
+  if (cc === "UZ") return ausTabelle(UZ_EINHEITEN, place.region);
+  if (cc === "IQ") return ausTabelle(IQ_EINHEITEN, place.region);
+  if (cc === "UG") return ausTabelle(UG_EINHEITEN, place.region);
+  if (cc === "GH") return ausTabelle(GH_EINHEITEN, place.region);
   if (cc === "US") return ausTabelle(US_EINHEITEN, place.region);
   if (cc === "EG") return ausTabelle(EG_EINHEITEN, place.region);
   if (cc === "LY") return ausTabelle(LY_EINHEITEN, place.region);
