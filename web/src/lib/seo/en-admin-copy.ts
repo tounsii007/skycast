@@ -1211,10 +1211,116 @@ function tansania(regionSlug: string | undefined): Admin | undefined {
   return r ? { where: `the ${r} region`, bare: r } : undefined;
 }
 
+/**
+ * MEXIKO: 31 Staaten und Mexiko-Stadt — und zwei Slugs, die man nicht verwechseln darf.
+ *
+ * Gemessen am 13.10.2026 ueber 28 Kacheln (118-86° West, 14-33° Nord): **3.010 Ortszeilen, 32
+ * admin1-Slugs**, keine ohne Region — genau Mexikos Zahl.
+ *
+ * `mexico` IST NICHT `mexico-city`, UND KEINES VON BEIDEN IST DAS LAND. Der Slug `mexico`
+ * bezeichnet den Bundesstaat México, der die Hauptstadt umschliesst; `mexico-city` ist die
+ * Hauptstadt selbst, die kein Staat ist. „the Mexican state of Mexico“ waere fuer einen
+ * englischen Leser nicht vom Land zu unterscheiden — darum steht dort der Eigenname „the State of
+ * México“ mit grossem S. Dieselbe Klasse wie Shanxi/Shaanxi in China.
+ *
+ * DIE DIAKRITIKA BLEIBEN: Michoacán, Nuevo León, Querétaro, San Luis Potosí, Yucatán. Sie
+ * entakzentuiert zu drucken war schon zweimal ein Fehler („Päijät-Häme“, „Çanakkale“), und die
+ * Seite fuehrt die akzentuierte Schreibung auch im Breadcrumb.
+ */
+const MX_STAATEN: Readonly<Record<string, string>> = {
+  aguascalientes: "Aguascalientes",
+  "baja-california": "Baja California",
+  "baja-california-sur": "Baja California Sur",
+  campeche: "Campeche",
+  chiapas: "Chiapas",
+  chihuahua: "Chihuahua",
+  coahuila: "Coahuila",
+  colima: "Colima",
+  durango: "Durango",
+  guanajuato: "Guanajuato",
+  guerrero: "Guerrero",
+  hidalgo: "Hidalgo",
+  jalisco: "Jalisco",
+  michoacan: "Michoacán",
+  morelos: "Morelos",
+  nayarit: "Nayarit",
+  "nuevo-leon": "Nuevo León",
+  oaxaca: "Oaxaca",
+  puebla: "Puebla",
+  queretaro: "Querétaro",
+  "quintana-roo": "Quintana Roo",
+  "san-luis-potosi": "San Luis Potosí",
+  sinaloa: "Sinaloa",
+  sonora: "Sonora",
+  tabasco: "Tabasco",
+  tamaulipas: "Tamaulipas",
+  tlaxcala: "Tlaxcala",
+  veracruz: "Veracruz",
+  yucatan: "Yucatán",
+  zacatecas: "Zacatecas",
+};
+
+/** Fuer den Waechter: 30 gewoehnliche + der Staat México + Mexiko-Stadt = 32, so viele wie
+ *  gemessen. */
+export const MX_ADMIN_COUNT = Object.keys(MX_STAATEN).length + 2;
+
+function mexiko(regionSlug: string | undefined): Admin | undefined {
+  if (!regionSlug) return undefined;
+  const slug = regionSlug.toLowerCase();
+  if (slug === "mexico") return { where: "the State of México", bare: "México" };
+  if (slug === "mexico-city") return { where: "Mexico City", bare: "Mexico City" };
+  const s = MX_STAATEN[slug];
+  return s ? { where: `the Mexican state of ${s}`, bare: s } : undefined;
+}
+
+/**
+ * KANADA: 10 Provinzen und 3 Territorien.
+ *
+ * Gemessen ueber 48 Kacheln (141-52° West, 42-70° Nord): **2.548 Ortszeilen, 13 admin1-Slugs**,
+ * keine ohne Region — genau Kanadas Zahl.
+ *
+ * DER ARTIKEL IST AUCH HIER JE NAME VERSCHIEDEN: „the Northwest Territories“ ist ein PLURAL und
+ * traegt seinen Artikel selbst, Yukon und Nunavut nicht. Eine Vorlage `the territory of {X}`
+ * ergaebe „the territory of the Northwest Territories“. Darum steht der ganze Satzteil in der
+ * Tabelle — dieselbe Entscheidung wie bei den suedafrikanischen Provinzen.
+ */
+const CA_PROVINZEN: Readonly<Record<string, string>> = {
+  alberta: "Alberta",
+  "british-columbia": "British Columbia",
+  manitoba: "Manitoba",
+  "new-brunswick": "New Brunswick",
+  "newfoundland-and-labrador": "Newfoundland and Labrador",
+  "nova-scotia": "Nova Scotia",
+  ontario: "Ontario",
+  "prince-edward-island": "Prince Edward Island",
+  quebec: "Quebec",
+  saskatchewan: "Saskatchewan",
+};
+
+const CA_TERRITORIEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  "northwest-territories": { voll: "the Northwest Territories", bare: "Northwest Territories" },
+  nunavut: { voll: "the territory of Nunavut", bare: "Nunavut" },
+  yukon: { voll: "the territory of Yukon", bare: "Yukon" },
+};
+
+/** Fuer den Waechter: 10 + 3 = 13, so viele wie gemessen. */
+export const CA_ADMIN_COUNT = Object.keys(CA_PROVINZEN).length + Object.keys(CA_TERRITORIEN).length;
+
+function kanada(regionSlug: string | undefined): Admin | undefined {
+  if (!regionSlug) return undefined;
+  const slug = regionSlug.toLowerCase();
+  const p = CA_PROVINZEN[slug];
+  if (p) return { where: `the Canadian province of ${p}`, bare: p };
+  const t = CA_TERRITORIEN[slug];
+  return t ? { where: t.voll, bare: t.bare } : undefined;
+}
+
 function admin(place: EnAdminPlace): Admin | undefined {
   const cc = place.countryCode?.toUpperCase();
   if (!cc || place.shadowed) return undefined;
 
+  if (cc === "MX") return mexiko(place.region);
+  if (cc === "CA") return kanada(place.region);
   if (cc === "ZA") return suedafrika(place.region);
   if (cc === "TZ") return tansania(place.region);
   if (cc === "NG") return nigeria(place.region);
