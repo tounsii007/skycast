@@ -12,6 +12,7 @@ import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
+import { viewFaqItems, viewIntro } from "@/lib/seo/view-seo";
 
 // Localized twin of /aviation-weather — see app/(intl)/[lang]/hourly/page.tsx for the pattern.
 
@@ -53,14 +54,14 @@ export default async function LocalizedAviationPage({ params }: { params: Promis
       <AviationHubBoard lang={lang} />
       <AdBanner />
       <AdMobileBanner />
-      <ViewIntro view="aviation" lang={lang} />
+      <ViewIntro view="aviation" intro={viewIntro("aviation", lang)} lang={lang} />
       <ViewExplore view="aviation" lang={lang} />
       {/* Die FAQ steht ZULETZT. Sie beantwortet Fragen, die beim Lesen entstehen, und kann
           deshalb nicht vor dem Inhalt stehen, auf den sie sich bezieht - weder fuer einen
           Leser noch als erstes Gliederungssignal: bis zum 02.10.2026 war die FAQ-Ueberschrift
           auf fuenfzehn Hubs das erste <h2> der Seite. Das FAQPage-JSON-LD ist davon
           unberuehrt - nur die Stelle im DOM aendert sich. */}
-      <ViewFaq view="aviation" lang={lang} />
+      <ViewFaq view="aviation" items={viewFaqItems("aviation", lang)} lang={lang} />
     </div>
   );
 }

@@ -11,23 +11,41 @@
 // (a /de/<view> URL serves SSR-identical English HTML consolidated via a self-canonical
 // to /<view>), so English SSR copy is the correct indexable surface.
 //
-// NOTE: this module is imported by CLIENT components (ViewIntro/ViewFaq), so it must
-// stay free of any server-only import (e.g. ./jsonld → ./locations pulls in the
-// server-only place dataset). The WebApplication node is assembled in ViewJsonLd (a
-// server component) from viewApp() below, not here.
+// DIESES MODUL IST SERVERSEITIG — und das ist der Kern des Umbaus vom 12.10.2026.
+//
+// Bis dahin stand hier das Gegenteil („this module is imported by CLIENT components
+// (ViewIntro/ViewFaq), so it must stay free of any server-only import"), und genau das war der
+// Mangel: `view-seo.ts` zieht neun Sprachkorpora mit 2,1 MB Quelltext nach sich
+// (`view-seo-locales` 746 KB, `new-views-` 553 KB, `flood-` 161 KB, `solar-` 116 KB,
+// `fire-` 103 KB, `windenergy-` 102 KB, `confidence-` 100 KB, `uv-` 95 KB,
+// `climate-risk-hub-l10n`), und weil `ViewIntro`/`ViewFaq` `"use client"` waren, ging das
+// Ganze als geteiltes Chunk von **616 KiB brotli / 1.927 KiB roh** (genau 630.518 bzw.
+// 1.972.768 B, `/_next/static/chunks/08jty9e26pmhn.js`) in das HTML JEDER
+// Ansichtsseite — gemessen, siehe docs/pagespeed-plan-2026-10-12.md, B3/B13. In derselben
+// ausgelieferten Datei standen der deutsche UV-Absatz, der japanische, der russische und der
+// kroatische Surf-Text; ein Besucher laedt ~34 Fassungen, um EINE zu lesen.
+//
+// Seither reichen die Seiten den fertigen Text als Prop herein: `viewIntro(view, lang)` und
+// `viewFaqItems(view, lang)` laufen auf dem SERVER, die lokalisierte Prosa steht unveraendert
+// im SSR-HTML (das ist die SEO-Zusage der /<lang>/<view>-Seiten, am ausgelieferten HTML
+// nachgeprueft), und die Korpora erreichen den Browser nicht mehr. Die un-praefixierten
+// Ansichten holen eine abweichende App-Sprache nach dem Mounten ueber
+// `/api/view-seo/<locale>` nach — eine Sprachscheibe statt aller.
+//
+// Die Typen liegen in `./view-seo-types` (client-sicher) und werden hier nur
+// weiter-exportiert, damit die vielen bestehenden Importstellen unveraendert bleiben.
+// `view-seo-leak.guard.test.ts` verfolgt den Importgraphen rueckwaerts und besteht auf NULL
+// Pfaden von einem Korpus zu einem `"use client"`-Modul.
+import "server-only";
 
-export interface ViewIntroGroup {
-  label: string;
-  text: string;
-}
-export interface ViewIntroContent {
-  lead: string;
-  groups: ViewIntroGroup[];
-}
-export interface ViewFaqItem {
-  q: string;
-  a: string;
-}
+export type {
+  ViewIntroGroup,
+  ViewIntroContent,
+  ViewFaqItem,
+  ViewSeoSlice,
+} from "./view-seo-types";
+import type { ViewIntroContent, ViewFaqItem, ViewSeoSlice } from "./view-seo-types";
+
 export interface ViewSeoEntry {
   /** WebApplication node fields. path defaults to `/<key>`. */
   app: { name: string; description: string; features: string[]; path?: string };
@@ -1325,4 +1343,35 @@ export function viewApp(key: string): { name: string; description: string; path:
   const e = VIEW_SEO[key];
   if (!e) return null;
   return { name: e.app.name, description: e.app.description, path: e.app.path ?? `/${key}`, features: e.app.features };
+}
+
+// ---------------------------------------------------------------------------------------------
+// DIE NACH SPRACHE GESCHNITTENE SCHEIBE — fuer /api/view-seo/<locale>.
+//
+// Nur die un-praefixierten Ansichten brauchen sie: dort steht Englisch im SSR-HTML, und wenn
+// die gespeicherte App-Sprache eine andere ist, holt `ViewIntro` nach dem Mounten die Scheibe
+// dieser EINEN Sprache nach. Auf /<lang>/<view> passiert hier nichts — dort loest der Server
+// auf, und ein Nachladen waere eine Hydrations-Abweichung (und im SEO-Fall englischer Text, wo
+// vorher der uebersetzte stand).
+//
+// Die Scheibe traegt Intro UND FAQ jeder Ansicht. Die FAQ wird heute nirgends clientseitig
+// nachgeholt (jede FAQ-Aufrufstelle ist serverseitig auf ihre Sprache festgelegt), gehoert aber
+// in die Antwort, weil sonst die Route ihren Namen nicht einhaelt und der naechste Umbau sie
+// zweimal anfassen muesste.
+import { SEO_LANGS } from "./i18n-seo";
+
+/** Jede Sprache, fuer die eine Scheibe ausgeliefert wird: Englisch plus jede SEO-Sprache. */
+export const VIEW_SEO_SLICE_LANGS: string[] = ["en", ...SEO_LANGS];
+
+/** Intro + FAQ aller Ansichten in EINER Sprache, mit demselben Rueckfall wie die Zugriffe oben. */
+export function viewSeoSlice(lang: string): ViewSeoSlice {
+  const intro: Record<string, ViewIntroContent> = {};
+  const faq: Record<string, ViewFaqItem[]> = {};
+  for (const key of Object.keys(VIEW_SEO)) {
+    const i = viewIntro(key, lang);
+    if (i) intro[key] = i;
+    const f = viewFaqItems(key, lang);
+    if (f.length) faq[key] = f;
+  }
+  return { lang, intro, faq };
 }

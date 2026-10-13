@@ -11,7 +11,7 @@ import { AdBanner, AdMobileBanner } from "@/components/ads";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { isSeoLang, OG_LOCALE, altLocales, localizedHreflang } from "@/lib/seo/i18n-seo";
-import { isViewTranslated } from "@/lib/seo/view-seo";
+import { isViewTranslated, viewFaqItems, viewIntro } from "@/lib/seo/view-seo";
 import { retireMetadata } from "@/lib/seo/retired-views";
 
 export const revalidate = 86400;
@@ -81,8 +81,8 @@ export default async function LocalizedForecastConfidenceHubPage({ params }: Pro
       <ViewMyPlace view="confidence" segment="forecast-confidence" label={ps(lang, "confidence.breadcrumb")} lang={lang} />
       <AdBanner />
       <AdMobileBanner />
-      <ViewIntro view="confidence" lang={lang} />
-      <ViewFaq view="confidence" lang={lang} />
+      <ViewIntro view="confidence" intro={viewIntro("confidence", lang)} lang={lang} />
+      <ViewFaq view="confidence" items={viewFaqItems("confidence", lang)} lang={lang} />
       <ViewExplore view="confidence" lang={lang} />
     </div>
   );

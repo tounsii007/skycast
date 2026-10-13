@@ -8,6 +8,7 @@ import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
+import { viewFaqItems, viewIntro } from "@/lib/seo/view-seo";
 
 export default function FlugwetterPage() {
   return (
@@ -29,14 +30,14 @@ export default function FlugwetterPage() {
       <AdBanner />
       <AdMobileBanner />
       {/* Crawlable FAQ (SSR EN for indexing; re-localizes on the client). */}
-      <ViewIntro view="aviation" />
+      <ViewIntro view="aviation" intro={viewIntro("aviation", "en")} />
       <ViewExplore view="aviation" />
       {/* Die FAQ steht ZULETZT. Sie beantwortet Fragen, die beim Lesen entstehen, und kann
           deshalb nicht vor dem Inhalt stehen, auf den sie sich bezieht - weder fuer einen
           Leser noch als erstes Gliederungssignal: bis zum 02.10.2026 war die FAQ-Ueberschrift
           auf fuenfzehn Hubs das erste <h2> der Seite. Das FAQPage-JSON-LD ist davon
           unberuehrt - nur die Stelle im DOM aendert sich. */}
-      <ViewFaq view="aviation" lang="en" />
+      <ViewFaq view="aviation" items={viewFaqItems("aviation", "en")} lang="en" />
     </div>
   );
 }

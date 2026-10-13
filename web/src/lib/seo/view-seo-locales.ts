@@ -4,7 +4,16 @@
 // All copy is native, professionally-worded prose (NOT raw machine translation), kept
 // consistent with the established terminology in pro-faq.ts. Any (lang, view) not present
 // falls back to English via the accessors in view-seo.ts.
-import type { ViewIntroContent, ViewFaqItem } from "./view-seo";
+// SERVER-ONLY. Dieses Korpus ist ein mehrsprachiges Textwerk und darf das Client-Buendel NICHT
+// erreichen. Es stand bis zum 12.10.2026 ueber `view-seo.ts` an den Client-Komponenten
+// `ViewIntro`/`ViewFaq` und ging als geteiltes Chunk von 616 KiB brotli / 1.927 KiB roh in das HTML
+// JEDER Ansichtsseite (docs/pagespeed-plan-2026-10-12.md, B3/B13). Der Waechter dagegen ist
+// zweiteilig: dieses `import "server-only"` bricht den BUILD, sobald ein Client-Modul es zieht,
+// und `view-seo-leak.guard.test.ts` verfolgt den Importgraphen rueckwaerts bis zum naechsten
+// "use client" und besteht auf NULL Pfaden.
+import "server-only";
+
+import type { ViewIntroContent, ViewFaqItem } from "./view-seo-types";
 
 export const VIEW_INTRO_L10N: Record<string, Record<string, ViewIntroContent>> = {
   fr: {

@@ -2,18 +2,38 @@
 
 // Crawlable intro (lead + metric-group cards) for an interactive app-view. Rendered
 // ABOVE the client/geolocation-gated board so the page ships real, keyword-rich
-// content in its SSR HTML. Localized copy comes from lib/seo/view-seo (viewIntro,
-// native prose with an English fallback — no new coverage-gated string).
+// content in its SSR HTML.
+//
+// DER TEXT KOMMT SEIT DEM 12.10.2026 ALS PROP, nicht mehr aus einem Import. Vorher importierte
+// diese Datei `lib/seo/view-seo` — und zog damit neun Sprachkorpora mit 2,1 MB Quelltext als
+// geteiltes Chunk von 616 KiB brotli / 1.927 KiB roh in das HTML JEDER Ansichtsseite: derselbe
+// Absatz in ~34 Sprachen gleichzeitig, deutscher UV-Text und kroatischer Surf-Text in derselben
+// Datei (docs/pagespeed-plan-2026-10-12.md, B3/B13). Jetzt loest die SEITE `viewIntro(view, lang)`
+// serverseitig auf und reicht das Ergebnis herein; `view-seo` bleibt `server-only`.
 import { useLocale } from "@/lib/i18n";
-import { viewIntro } from "@/lib/seo/view-seo";
+import { useViewIntroSlice } from "@/lib/seo/view-seo-client";
+import type { ViewIntroContent } from "@/lib/seo/view-seo-types";
 
-// `lang` (optional): when a server route passes it (the localized /<lang>/<view> pages),
-// the intro is resolved for THAT language at SSR time — the client `useLocale()` returns
-// "en" during SSR, so without an explicit lang the SSR copy would always be English. The
-// un-prefixed app-views omit it and keep the client-localized behaviour unchanged.
-export function ViewIntro({ view, lang: propLang }: { view: string; lang?: string }) {
+// `intro`: die serverseitig aufgeloeste Fassung — auf /<lang>/<view> die lokalisierte, auf der
+// un-praefixierten Ansicht die englische. Sie steht damit unveraendert im SSR-HTML.
+//
+// `lang` (optional): gesetzt heisst FESTGELEGT. Die lokalisierten Routen uebergeben ihr `lang`;
+// dann wird clientseitig nichts geholt und nichts ueberschrieben — ein Nachladen waere dort eine
+// Hydrations-Abweichung und im SEO-Fall englischer Text, wo vorher der uebersetzte stand.
+// Die un-praefixierten Ansichten lassen es weg und behalten damit ihr altes Verhalten: ist die
+// gespeicherte App-Sprache eine andere, kommt deren Fassung NACH dem Mounten ueber
+// /api/view-seo/<locale> nach (eine Sprachscheibe statt aller).
+export function ViewIntro({
+  view,
+  intro: serverIntro,
+  lang: propLang,
+}: {
+  view: string;
+  intro: ViewIntroContent | null;
+  lang?: string;
+}) {
   const { code } = useLocale();
-  const intro = viewIntro(view, propLang ?? code);
+  const intro = useViewIntroSlice(view, propLang ? undefined : code, serverIntro);
   if (!intro) return null;
   return (
     // Abstaende: 24 px nach oben, 16 px nach unten. Seit v1.35.15 steht der Absatz VOR der FAQ

@@ -12,6 +12,7 @@ import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ClimateMethodology } from "@/components/seo/climate/ClimateMethodology";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
+import { viewFaqItems, viewIntro } from "@/lib/seo/view-seo";
 
 // Localized twin of the /climate HUB. Its intro + FAQ ship in all 33 languages, so it gets a native
 // title, a self-canonical and a reciprocal hreflang cluster.
@@ -60,7 +61,7 @@ export default async function LocalizedClimatePage({ params }: { params: Promise
           Seiteninhalts auf 33 Sprachfassungen. Jetzt hat er ein Sprachtor: eigene Fassung oder
           gar nichts, nie Englisch unter fremdem hreflang. */}
       <HubGuide view="climate" lang={lang} />
-      <ViewIntro view="climate" lang={lang} />
+      <ViewIntro view="climate" intro={viewIntro("climate", lang)} lang={lang} />
       <AdRectangle />
       <AdMobileBanner />
       {/* Canonical home of the CMIP6 methodology — the per-city sub-pages link here
@@ -72,7 +73,7 @@ export default async function LocalizedClimatePage({ params }: { params: Promise
           Leser noch als erstes Gliederungssignal: bis zum 02.10.2026 war die FAQ-Ueberschrift
           auf fuenfzehn Hubs das erste <h2> der Seite. Das FAQPage-JSON-LD ist davon
           unberuehrt - nur die Stelle im DOM aendert sich. */}
-      <ViewFaq view="climate" lang={lang} />
+      <ViewFaq view="climate" items={viewFaqItems("climate", lang)} lang={lang} />
       <AdBanner visibilityClassName="hidden lg:block" />
     </div>
   );

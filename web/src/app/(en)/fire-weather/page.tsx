@@ -12,7 +12,7 @@ import { AdBanner, AdMobileBanner } from "@/components/ads";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { OG_LOCALE, altLocales, localizedHreflang } from "@/lib/seo/i18n-seo";
-import { isViewTranslated } from "@/lib/seo/view-seo";
+import { isViewTranslated, viewFaqItems, viewIntro } from "@/lib/seo/view-seo";
 
 // 1800 statt 86400 (02.10.2026). Seit dieser Hub einen Werteblock traegt (ViewHubBoard), ist seine
 // Frist nicht mehr die eines statischen Verzeichnisses: eine gefuehlte Temperatur, ein Gefahrenwert
@@ -71,14 +71,14 @@ export default function FireWeatherHubPage() {
       <ViewHubBoard view="fire" lang="en" />
       <AdBanner />
       <AdMobileBanner />
-      <ViewIntro view="fire" lang="en" />
+      <ViewIntro view="fire" intro={viewIntro("fire", "en")} lang="en" />
       <ViewExplore view="fire" lang="en" />
       {/* Die FAQ steht ZULETZT. Sie beantwortet Fragen, die beim Lesen entstehen, und
           kann deshalb nicht vor dem Inhalt stehen, auf den sie sich bezieht — weder fuer
           einen Leser noch als erstes Gliederungssignal: bis zum 02.10.2026 war
           „Haeufig gestellte Fragen" das erste <h2> dieser Seite. Das FAQPage-JSON-LD
           (ViewJsonLd) ist davon unberuehrt — nur die Stelle im DOM aendert sich. */}
-      <ViewFaq view="fire" lang="en" />
+      <ViewFaq view="fire" items={viewFaqItems("fire", "en")} lang="en" />
     </div>
   );
 }

@@ -12,6 +12,7 @@ import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { LocalCityCta } from "@/components/seo/LocalCityCta";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
+import { viewFaqItems, viewIntro } from "@/lib/seo/view-seo";
 
 // Localized river-weather hub — the /<lang>/ twin of /river-weather.
 export const revalidate = 1800;
@@ -59,8 +60,8 @@ export default async function LocalizedRiverWeatherHubPage({ params }: { params:
           Seiteninhalts auf 33 Sprachfassungen. Jetzt hat er ein Sprachtor: eigene Fassung oder
           gar nichts, nie Englisch unter fremdem hreflang. */}
       <HubGuide view="river-weather" lang={lang} />
-      <ViewIntro view="river-weather" lang={lang} />
-      <ViewFaq view="river-weather" lang={lang} />
+      <ViewIntro view="river-weather" intro={viewIntro("river-weather", lang)} lang={lang} />
+      <ViewFaq view="river-weather" items={viewFaqItems("river-weather", lang)} lang={lang} />
       <ViewExplore view="river-weather" lang={lang} />
     </div>
   );

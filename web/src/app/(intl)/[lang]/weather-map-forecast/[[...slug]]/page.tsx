@@ -16,6 +16,7 @@ import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
+import { viewFaqItems, viewIntro } from "@/lib/seo/view-seo";
 
 const interp = (s: string, p: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => p[k] ?? "");
 
@@ -67,7 +68,7 @@ export default async function LocalizedOutlookPage({ params }: { params: Promise
           Sie verschwindet, sobald der Standort feststeht (ExampleUntilLocated). Seit
           v1.36.11 spricht sie die Sprache der Seite, kostet also keine Uebersetzung. */}
       <ViewExampleForecast variant="outlook" lang={lang} />
-      <ViewIntro view="outlook" lang={lang} />
+      <ViewIntro view="outlook" intro={viewIntro("outlook", lang)} lang={lang} />
       {/* The only crawlable path to the other country outlooks — see OutlookCountryLinks. */}
       <OutlookCountryLinks lang={lang} current={slug?.[0]} />
       <ViewExplore view="outlook" lang={lang} />
@@ -76,7 +77,7 @@ export default async function LocalizedOutlookPage({ params }: { params: Promise
           Leser noch als erstes Gliederungssignal: bis zum 02.10.2026 war die FAQ-Ueberschrift
           auf fuenfzehn Hubs das erste <h2> der Seite. Das FAQPage-JSON-LD ist davon
           unberuehrt - nur die Stelle im DOM aendert sich. */}
-      <ViewFaq view="outlook" lang={lang} />
+      <ViewFaq view="outlook" items={viewFaqItems("outlook", lang)} lang={lang} />
     </div>
   );
 }

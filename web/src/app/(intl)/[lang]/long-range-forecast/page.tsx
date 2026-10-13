@@ -13,6 +13,7 @@ import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
+import { viewFaqItems, viewIntro } from "@/lib/seo/view-seo";
 
 // Localized twin of /long-range-forecast — see app/(intl)/[lang]/hourly/page.tsx for the pattern.
 
@@ -54,14 +55,14 @@ export default async function LocalizedLongrangePage({ params }: { params: Promi
       <AdBanner />
       <AdMobileBanner />
       <ViewHubLive view="longrange" lang={lang} />
-      <ViewIntro view="longrange" lang={lang} />
+      <ViewIntro view="longrange" intro={viewIntro("longrange", lang)} lang={lang} />
       <ViewExplore view="longrange" lang={lang} />
       {/* Die FAQ steht ZULETZT. Sie beantwortet Fragen, die beim Lesen entstehen, und kann
           deshalb nicht vor dem Inhalt stehen, auf den sie sich bezieht - weder fuer einen
           Leser noch als erstes Gliederungssignal: bis zum 02.10.2026 war die FAQ-Ueberschrift
           auf fuenfzehn Hubs das erste <h2> der Seite. Das FAQPage-JSON-LD ist davon
           unberuehrt - nur die Stelle im DOM aendert sich. */}
-      <ViewFaq view="longrange" lang={lang} />
+      <ViewFaq view="longrange" items={viewFaqItems("longrange", lang)} lang={lang} />
       {/* Datenhinweis am Ende wie auf der Wetterseite (22.09.2026), nicht zwischen Kopf und Daten. */}
       <FreshnessNote lang={lang} className="mt-6" />
     </div>

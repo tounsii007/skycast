@@ -14,6 +14,7 @@ import { HubPlaceNow } from "@/components/seo/HubPlaceNow";
 import { PollenSeasonCalendar } from "@/components/seo/PollenSeasonCalendar";
 import { HubAirCities } from "@/components/seo/HubAirCities";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
+import { viewFaqItems, viewIntro } from "@/lib/seo/view-seo";
 
 // Localized pollen hub — the /<lang>/ twin of /pollen.
 //
@@ -76,8 +77,8 @@ export default async function LocalizedPollenHubPage({ params }: { params: Promi
           Inhalts verloren (/de/air-quality 412 gegen 747 Woerter). Sprachen ohne eigene
           Fassung bekommen ihn weiterhin nicht — lieber kein Block als ein englischer. */}
       <HubGuide view="pollen" lang={lang} />
-      <ViewIntro view="pollen" lang={lang} />
-      <ViewFaq view="pollen" lang={lang} />
+      <ViewIntro view="pollen" intro={viewIntro("pollen", lang)} lang={lang} />
+      <ViewFaq view="pollen" items={viewFaqItems("pollen", lang)} lang={lang} />
       {/* Unten, bei der uebrigen Prosa (Nutzerwunsch 18.09.2026): oben gehoert der Platz
           den Messwerten. */}
       <PollenSeasonCalendar lang={lang} />

@@ -21,6 +21,13 @@ const META_ALLOWLIST = new Set([
   // (docs/pagespeed-plan-2026-10-12.md, B2). Ein Laufzeitzaehler auf einem statischen Pfad
   // unterzaehlt hier aus demselben Grund wie oben.
   "src/app/api/place-names/[locale]/route.ts",
+  // Dieselbe Art Anlage wie das Woerterbuch darueber, nur fuer die Ansichts-Prosa: eine
+  // nach Sprache geschnittene Scheibe der Erklaerabsaetze und FAQ, ueber
+  // generateStaticParams je Sprache vorgerendert und einen Tag `immutable` ausgeliefert.
+  // Sie ersetzt seit dem 12.10.2026 ein Client-Chunk von 616 KiB brotli auf JEDER
+  // Ansichtsseite (docs/pagespeed-plan-2026-10-12.md, B3/B13); ein Laufzeitzaehler wuerde
+  // hier aus demselben Grund untertreiben wie dort.
+  "src/app/api/view-seo/[locale]/route.ts",
   // NOT an application endpoint: the IndexNow key VERIFICATION file. It sits under /api only
   // because next.config rewrites /<key>.txt onto it, and the URL a search engine fetches is that
   // root path. Counting it would file a static verification asset alongside the app's real

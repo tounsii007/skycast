@@ -2,7 +2,16 @@
 // assembled from scratch-i18n/hub/*.json by scripts/assemble-cr-hub-l10n.mjs. English + German
 // live inline in view-seo.ts (VIEW_SEO["climate-risk"]); these are merged into VIEW_INTRO_L10N /
 // VIEW_FAQ_L10N at load so /<lang>/climate-risk renders native and self-canonicalises.
-import type { ViewIntroContent, ViewFaqItem } from "./view-seo";
+// SERVER-ONLY. Dieses Korpus ist ein mehrsprachiges Textwerk und darf das Client-Buendel NICHT
+// erreichen. Es stand bis zum 12.10.2026 ueber `view-seo.ts` an den Client-Komponenten
+// `ViewIntro`/`ViewFaq` und ging als geteiltes Chunk von 616 KiB brotli / 1.927 KiB roh in das HTML
+// JEDER Ansichtsseite (docs/pagespeed-plan-2026-10-12.md, B3/B13). Der Waechter dagegen ist
+// zweiteilig: dieses `import "server-only"` bricht den BUILD, sobald ein Client-Modul es zieht,
+// und `view-seo-leak.guard.test.ts` verfolgt den Importgraphen rueckwaerts bis zum naechsten
+// "use client" und besteht auf NULL Pfaden.
+import "server-only";
+
+import type { ViewIntroContent, ViewFaqItem } from "./view-seo-types";
 
 export const CR_HUB_INTRO: Record<string, ViewIntroContent> = {
   "ar": {

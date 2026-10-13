@@ -8,6 +8,7 @@ import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { LocalCityCta } from "@/components/seo/LocalCityCta";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
+import { viewFaqItems, viewIntro } from "@/lib/seo/view-seo";
 
 // Crawlable river-weather hub: SSR intro + FAQ + WebApplication/FAQPage/Breadcrumb JSON-LD +
 // explore links into the per-city /river-weather pages. Same GloFAS source as the flood hub,
@@ -27,8 +28,8 @@ export default async function RiverWeatherIndexPage() {
           Inhalts verloren (/de/air-quality 412 gegen 747 Woerter). Sprachen ohne eigene
           Fassung bekommen ihn weiterhin nicht — lieber kein Block als ein englischer. */}
       <HubGuide view="river-weather" lang="en" />
-      <ViewIntro view="river-weather" />
-      <ViewFaq view="river-weather" lang="en" />
+      <ViewIntro view="river-weather" intro={viewIntro("river-weather", "en")} />
+      <ViewFaq view="river-weather" items={viewFaqItems("river-weather", "en")} lang="en" />
       <ViewExplore view="river-weather" />
     </div>
   );

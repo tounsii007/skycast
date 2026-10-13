@@ -10,6 +10,7 @@ import { HubPlaceNow } from "@/components/seo/HubPlaceNow";
 import { PollenSeasonCalendar } from "@/components/seo/PollenSeasonCalendar";
 import { HubAirCities } from "@/components/seo/HubAirCities";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
+import { viewFaqItems, viewIntro } from "@/lib/seo/view-seo";
 
 // Crawlable pollen hub (hardened like /severe, /climate). Was a noindex LocationRedirect
 // shell → now an indexable "pollen forecast" landing page: SSR intro + FAQ + WebApplication/
@@ -37,8 +38,8 @@ export default function PollenIndexPage() {
       <HubGuide view="pollen" lang="en" />
       <AdBanner />
       <AdMobileBanner />
-      <ViewIntro view="pollen" />
-      <ViewFaq view="pollen" lang="en" />
+      <ViewIntro view="pollen" intro={viewIntro("pollen", "en")} />
+      <ViewFaq view="pollen" items={viewFaqItems("pollen", "en")} lang="en" />
       {/* Unten, bei der uebrigen Prosa (Nutzerwunsch 18.09.2026): oben gehoert der Platz
           den Messwerten. */}
       <PollenSeasonCalendar lang="en" />

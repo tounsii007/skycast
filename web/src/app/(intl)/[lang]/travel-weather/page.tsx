@@ -13,6 +13,7 @@ import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { CityDistributor } from "@/components/seo/CityDistributor";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
+import { viewFaqItems, viewIntro } from "@/lib/seo/view-seo";
 
 // Localized twin of /travel-weather — see app/(intl)/[lang]/hourly/page.tsx for the pattern.
 
@@ -61,8 +62,8 @@ export default async function LocalizedTravelPage({ params }: { params: Promise<
           v1.36.11 spricht sie die Sprache der Seite, kostet also keine Uebersetzung. */}
       <ViewExampleForecast variant="outlook" days={14} lang={lang} />
       <ViewHubLive view="travel" lang={lang} />
-      <ViewIntro view="travel" lang={lang} />
-      <ViewFaq view="travel" lang={lang} />
+      <ViewIntro view="travel" intro={viewIntro("travel", lang)} lang={lang} />
+      <ViewFaq view="travel" items={viewFaqItems("travel", lang)} lang={lang} />
       <ViewExplore view="travel" lang={lang} />
     </div>
   );

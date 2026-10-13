@@ -11,7 +11,7 @@ import { AdBanner, AdMobileBanner } from "@/components/ads";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { isSeoLang, OG_LOCALE, altLocales, localizedHreflang } from "@/lib/seo/i18n-seo";
-import { isViewTranslated } from "@/lib/seo/view-seo";
+import { isViewTranslated, viewFaqItems, viewIntro } from "@/lib/seo/view-seo";
 import { retireMetadata } from "@/lib/seo/retired-views";
 
 export const revalidate = 86400;
@@ -81,8 +81,8 @@ export default async function LocalizedMountainHubPage({ params }: Props) {
       <ViewMyPlace view="mountain" segment="mountain-weather" label={ps(lang, "mountain.breadcrumb")} lang={lang} />
       <AdBanner />
       <AdMobileBanner />
-      <ViewIntro view="mountain" lang={lang} />
-      <ViewFaq view="mountain" lang={lang} />
+      <ViewIntro view="mountain" intro={viewIntro("mountain", lang)} lang={lang} />
+      <ViewFaq view="mountain" items={viewFaqItems("mountain", lang)} lang={lang} />
       <ViewExplore view="mountain" lang={lang} />
     </div>
   );

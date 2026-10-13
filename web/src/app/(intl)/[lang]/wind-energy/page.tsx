@@ -11,7 +11,7 @@ import { AdBanner, AdMobileBanner } from "@/components/ads";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { isSeoLang, OG_LOCALE, altLocales, localizedHreflang } from "@/lib/seo/i18n-seo";
-import { isViewTranslated } from "@/lib/seo/view-seo";
+import { isViewTranslated, viewFaqItems, viewIntro } from "@/lib/seo/view-seo";
 import { retireMetadata } from "@/lib/seo/retired-views";
 
 export const revalidate = 86400;
@@ -81,14 +81,14 @@ export default async function LocalizedWindEnergyHubPage({ params }: Props) {
       <ViewMyPlace view="windenergy" segment="wind-energy" label={ps(lang, "windenergy.breadcrumb")} lang={lang} />
       <AdBanner />
       <AdMobileBanner />
-      <ViewIntro view="windenergy" lang={lang} />
+      <ViewIntro view="windenergy" intro={viewIntro("windenergy", lang)} lang={lang} />
       <ViewExplore view="windenergy" lang={lang} />
       {/* Die FAQ steht ZULETZT. Sie beantwortet Fragen, die beim Lesen entstehen, und kann
           deshalb nicht vor dem Inhalt stehen, auf den sie sich bezieht - weder fuer einen
           Leser noch als erstes Gliederungssignal: bis zum 02.10.2026 war die FAQ-Ueberschrift
           auf fuenfzehn Hubs das erste <h2> der Seite. Das FAQPage-JSON-LD ist davon
           unberuehrt - nur die Stelle im DOM aendert sich. */}
-      <ViewFaq view="windenergy" lang={lang} />
+      <ViewFaq view="windenergy" items={viewFaqItems("windenergy", lang)} lang={lang} />
     </div>
   );
 }

@@ -12,7 +12,7 @@ import { AdBanner, AdMobileBanner } from "@/components/ads";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { OG_LOCALE, altLocales, localizedHreflang } from "@/lib/seo/i18n-seo";
-import { isViewTranslated } from "@/lib/seo/view-seo";
+import { isViewTranslated, viewFaqItems, viewIntro } from "@/lib/seo/view-seo";
 
 export const revalidate = 1800;
 
@@ -63,8 +63,8 @@ export default async function MountainHubPage() {
           v1.36.11 spricht sie die Sprache der Seite, kostet also keine Uebersetzung. */}
       <ViewExampleForecast variant="conditions" lang="en" />
       <ViewHubLive view="nowcast" lang="en" />
-      <ViewIntro view="nowcast" lang="en" />
-      <ViewFaq view="nowcast" lang="en" />
+      <ViewIntro view="nowcast" intro={viewIntro("nowcast", "en")} lang="en" />
+      <ViewFaq view="nowcast" items={viewFaqItems("nowcast", "en")} lang="en" />
       <ViewExplore view="nowcast" lang="en" />
     </div>
   );

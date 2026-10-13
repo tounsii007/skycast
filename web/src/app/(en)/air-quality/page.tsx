@@ -10,6 +10,7 @@ import { HubPlaceNow } from "@/components/seo/HubPlaceNow";
 import { AirLimitsTable } from "@/components/seo/AirLimitsTable";
 import { HubAirCities } from "@/components/seo/HubAirCities";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
+import { viewFaqItems, viewIntro } from "@/lib/seo/view-seo";
 
 // Crawlable air-quality hub (hardened like /pollen, /severe). Was a noindex LocationRedirect
 // shell → now an indexable "air quality index" landing page: SSR intro + FAQ + WebApplication/
@@ -35,8 +36,8 @@ export default function AirQualityIndexPage() {
       <HubGuide view="air-quality" lang="en" />
       <AdBanner />
       <AdMobileBanner />
-      <ViewIntro view="air-quality" />
-      <ViewFaq view="air-quality" lang="en" />
+      <ViewIntro view="air-quality" intro={viewIntro("air-quality", "en")} />
+      <ViewFaq view="air-quality" items={viewFaqItems("air-quality", "en")} lang="en" />
       {/* Unten, bei der uebrigen Prosa (Nutzerwunsch 18.09.2026): oben gehoert der Platz
           den Messwerten. */}
       <AirLimitsTable lang="en" />

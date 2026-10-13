@@ -11,6 +11,7 @@ import { ViewHubLive } from "@/components/seo/ViewHubLive";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
+import { viewFaqItems, viewIntro } from "@/lib/seo/view-seo";
 
 // Localized twin of the /weather-history HUB (bare route only — hub-only native). Its intro + FAQ
 // ship in all 33 languages. Per-place /weather-history/<city> pages stay EN-consolidated.
@@ -47,8 +48,8 @@ export default async function LocalizedHistoryPage({ params }: { params: Promise
       <AdBanner />
       <AdMobileBanner />
       <ViewHubLive view="history" lang={lang} />
-      <ViewIntro view="history" lang={lang} />
-      <ViewFaq view="history" lang={lang} />
+      <ViewIntro view="history" intro={viewIntro("history", lang)} lang={lang} />
+      <ViewFaq view="history" items={viewFaqItems("history", lang)} lang={lang} />
       <AdRectangle />
       <ViewExplore view="history" lang={lang} />
       <AdBanner visibilityClassName="hidden lg:block" />

@@ -14,6 +14,7 @@ import { HubPlaceNow } from "@/components/seo/HubPlaceNow";
 import { AirLimitsTable } from "@/components/seo/AirLimitsTable";
 import { HubAirCities } from "@/components/seo/HubAirCities";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
+import { viewFaqItems, viewIntro } from "@/lib/seo/view-seo";
 
 // Localized air-quality hub — the /<lang>/ twin of /air-quality.
 //
@@ -71,8 +72,8 @@ export default async function LocalizedAirQualityHubPage({ params }: { params: P
           Inhalts verloren (/de/air-quality 412 gegen 747 Woerter). Sprachen ohne eigene
           Fassung bekommen ihn weiterhin nicht — lieber kein Block als ein englischer. */}
       <HubGuide view="air-quality" lang={lang} />
-      <ViewIntro view="air-quality" lang={lang} />
-      <ViewFaq view="air-quality" lang={lang} />
+      <ViewIntro view="air-quality" intro={viewIntro("air-quality", lang)} lang={lang} />
+      <ViewFaq view="air-quality" items={viewFaqItems("air-quality", lang)} lang={lang} />
       {/* Unten, bei der uebrigen Prosa (Nutzerwunsch 18.09.2026): oben gehoert der Platz
           den Messwerten. */}
       <AirLimitsTable lang={lang} />

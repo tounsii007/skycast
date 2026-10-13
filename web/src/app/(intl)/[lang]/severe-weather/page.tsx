@@ -12,6 +12,7 @@ import { SevereCountryBoard } from "@/components/seo/SevereCountryBoard";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
+import { viewFaqItems, viewIntro } from "@/lib/seo/view-seo";
 
 // Localized twin of /severe — see app/(intl)/[lang]/hourly/page.tsx for the pattern.
 
@@ -58,14 +59,14 @@ export default async function LocalizedSeverePage({ params }: { params: Promise<
       <SevereView />
       <AdBanner />
       <AdMobileBanner />
-      <ViewIntro view="severe" lang={lang} />
+      <ViewIntro view="severe" intro={viewIntro("severe", lang)} lang={lang} />
       <ViewExplore view="severe" lang={lang} />
       {/* Die FAQ steht ZULETZT. Sie beantwortet Fragen, die beim Lesen entstehen, und kann
           deshalb nicht vor dem Inhalt stehen, auf den sie sich bezieht - weder fuer einen
           Leser noch als erstes Gliederungssignal: bis zum 02.10.2026 war die FAQ-Ueberschrift
           auf fuenfzehn Hubs das erste <h2> der Seite. Das FAQPage-JSON-LD ist davon
           unberuehrt - nur die Stelle im DOM aendert sich. */}
-      <ViewFaq view="severe" lang={lang} />
+      <ViewFaq view="severe" items={viewFaqItems("severe", lang)} lang={lang} />
     </div>
   );
 }

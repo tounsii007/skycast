@@ -8,6 +8,7 @@ import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 import { ViewExampleForecast } from "@/components/seo/ViewExampleForecast";
+import { viewFaqItems, viewIntro } from "@/lib/seo/view-seo";
 
 export default function SeverePage() {
   return (
@@ -27,14 +28,14 @@ export default function SeverePage() {
       {/* Ad — AFTER all active warnings, never between/beside them. */}
       <AdBanner />
       <AdMobileBanner />
-      <ViewIntro view="severe" />
+      <ViewIntro view="severe" intro={viewIntro("severe", "en")} />
       <ViewExplore view="severe" />
       {/* Die FAQ steht ZULETZT. Sie beantwortet Fragen, die beim Lesen entstehen, und kann
           deshalb nicht vor dem Inhalt stehen, auf den sie sich bezieht - weder fuer einen
           Leser noch als erstes Gliederungssignal: bis zum 02.10.2026 war die FAQ-Ueberschrift
           auf fuenfzehn Hubs das erste <h2> der Seite. Das FAQPage-JSON-LD ist davon
           unberuehrt - nur die Stelle im DOM aendert sich. */}
-      <ViewFaq view="severe" lang="en" />
+      <ViewFaq view="severe" items={viewFaqItems("severe", "en")} lang="en" />
     </div>
   );
 }

@@ -9,6 +9,7 @@ import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { CityDistributor } from "@/components/seo/CityDistributor";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
+import { viewFaqItems, viewIntro } from "@/lib/seo/view-seo";
 
 export default async function TravelPage() {
   return (
@@ -29,8 +30,8 @@ export default async function TravelPage() {
           v1.36.11 spricht sie die Sprache der Seite, kostet also keine Uebersetzung. */}
       <ViewExampleForecast variant="outlook" days={14} lang="en" />
       <ViewHubLive view="travel" lang="en" />
-      <ViewIntro view="travel" />
-      <ViewFaq view="travel" lang="en" />
+      <ViewIntro view="travel" intro={viewIntro("travel", "en")} />
+      <ViewFaq view="travel" items={viewFaqItems("travel", "en")} lang="en" />
       <ViewExplore view="travel" />
     </div>
   );

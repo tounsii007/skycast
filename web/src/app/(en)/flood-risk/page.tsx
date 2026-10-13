@@ -8,6 +8,7 @@ import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { LocalCityCta } from "@/components/seo/LocalCityCta";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
+import { viewFaqItems, viewIntro } from "@/lib/seo/view-seo";
 
 // Crawlable river-flood-risk hub: SSR intro + FAQ + WebApplication/FAQPage/Breadcrumb JSON-LD +
 // explore links into the per-city /flood-risk pages. The visitor's local page is one tap away via
@@ -28,8 +29,8 @@ export default async function FloodRiskIndexPage() {
           Inhalts verloren (/de/air-quality 412 gegen 747 Woerter). Sprachen ohne eigene
           Fassung bekommen ihn weiterhin nicht — lieber kein Block als ein englischer. */}
       <HubGuide view="flood-risk" lang="en" />
-      <ViewIntro view="flood-risk" />
-      <ViewFaq view="flood-risk" lang="en" />
+      <ViewIntro view="flood-risk" intro={viewIntro("flood-risk", "en")} />
+      <ViewFaq view="flood-risk" items={viewFaqItems("flood-risk", "en")} lang="en" />
       <ViewExplore view="flood-risk" />
     </div>
   );

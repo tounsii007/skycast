@@ -12,6 +12,7 @@ import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
+import { viewFaqItems, viewIntro } from "@/lib/seo/view-seo";
 
 // Localized twin of /weather-copilot — see app/(intl)/[lang]/hourly/page.tsx for the pattern.
 
@@ -54,7 +55,7 @@ export default async function LocalizedCopilotPage({ params }: { params: Promise
       {/* Ad count scales with the viewport (phone 1 · tablet 2 · desktop 3) — see /weather-copilot. */}
       <AdBanner />
       <AdMobileBanner />
-      <ViewIntro view="copilot" lang={lang} />
+      <ViewIntro view="copilot" intro={viewIntro("copilot", lang)} lang={lang} />
       <AdRectangle />
 
       {/* Second mobile unit — the rectangle above is tablet/desktop only, so without this the
@@ -68,7 +69,7 @@ export default async function LocalizedCopilotPage({ params }: { params: Promise
           Leser noch als erstes Gliederungssignal: bis zum 02.10.2026 war die FAQ-Ueberschrift
           auf fuenfzehn Hubs das erste <h2> der Seite. Das FAQPage-JSON-LD ist davon
           unberuehrt - nur die Stelle im DOM aendert sich. */}
-      <ViewFaq view="copilot" lang={lang} />
+      <ViewFaq view="copilot" items={viewFaqItems("copilot", lang)} lang={lang} />
       <AdBanner visibilityClassName="hidden lg:block" />
     </div>
   );

@@ -13,6 +13,7 @@ import { MajorCitiesTable, type CityConditionRow } from "@/components/weather/Ma
 import { cityWeatherPath } from "@/lib/slug";
 import { localizedCondition } from "@/lib/weather-codes";
 import { ViewExampleForecast } from "@/components/seo/ViewExampleForecast";
+import { viewFaqItems, viewIntro } from "@/lib/seo/view-seo";
 
 // ISR: the SSR "major cities now" table refreshes on the forecast cadence, shared across
 // all requests (one batched upstream fetch per window) so it never blocks the client map.
@@ -67,14 +68,14 @@ export default async function MapPage() {
       <ViewExampleForecast variant="conditions" lang="en" />
       {/* SSR data + no-JS alternative to the WebGL map: current conditions in major cities. */}
       <MajorCitiesTable rows={cityRows} lang="en" />
-      <ViewIntro view="map" />
+      <ViewIntro view="map" intro={viewIntro("map", "en")} />
       <ViewExplore view="map" />
       {/* Die FAQ steht ZULETZT. Sie beantwortet Fragen, die beim Lesen entstehen, und kann
           deshalb nicht vor dem Inhalt stehen, auf den sie sich bezieht - weder fuer einen
           Leser noch als erstes Gliederungssignal: bis zum 02.10.2026 war die FAQ-Ueberschrift
           auf fuenfzehn Hubs das erste <h2> der Seite. Das FAQPage-JSON-LD ist davon
           unberuehrt - nur die Stelle im DOM aendert sich. */}
-      <ViewFaq view="map" lang="en" />
+      <ViewFaq view="map" items={viewFaqItems("map", "en")} lang="en" />
     </div>
   );
 }

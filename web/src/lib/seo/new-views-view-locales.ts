@@ -1,6 +1,15 @@
 // AUTO-GENERATED — native translations of the 6 new views' hub intro + FAQ in 32 languages.
 // Regenerate with scratchpad/i18n-src/assemble.mjs. EN + DE stay inline in view-seo.ts.
-import type { ViewIntroContent, ViewFaqItem } from "./view-seo";
+// SERVER-ONLY. Dieses Korpus ist ein mehrsprachiges Textwerk und darf das Client-Buendel NICHT
+// erreichen. Es stand bis zum 12.10.2026 ueber `view-seo.ts` an den Client-Komponenten
+// `ViewIntro`/`ViewFaq` und ging als geteiltes Chunk von 616 KiB brotli / 1.927 KiB roh in das HTML
+// JEDER Ansichtsseite (docs/pagespeed-plan-2026-10-12.md, B3/B13). Der Waechter dagegen ist
+// zweiteilig: dieses `import "server-only"` bricht den BUILD, sobald ein Client-Modul es zieht,
+// und `view-seo-leak.guard.test.ts` verfolgt den Importgraphen rueckwaerts bis zum naechsten
+// "use client" und besteht auf NULL Pfaden.
+import "server-only";
+
+import type { ViewIntroContent, ViewFaqItem } from "./view-seo-types";
 export const NEW_VIEWS_VIEW_LOCALES: Record<string, Record<string, { intro: ViewIntroContent; faq: ViewFaqItem[] }>> = {
   "fr": {
     "mountain": {

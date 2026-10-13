@@ -12,6 +12,7 @@ import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { LocalCityCta } from "@/components/seo/LocalCityCta";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
+import { viewFaqItems, viewIntro } from "@/lib/seo/view-seo";
 
 // Localized flood-risk hub — the /<lang>/ twin of /flood-risk.
 export const revalidate = 1800;
@@ -59,8 +60,8 @@ export default async function LocalizedFloodRiskHubPage({ params }: { params: Pr
           Seiteninhalts auf 33 Sprachfassungen. Jetzt hat er ein Sprachtor: eigene Fassung oder
           gar nichts, nie Englisch unter fremdem hreflang. */}
       <HubGuide view="flood-risk" lang={lang} />
-      <ViewIntro view="flood-risk" lang={lang} />
-      <ViewFaq view="flood-risk" lang={lang} />
+      <ViewIntro view="flood-risk" intro={viewIntro("flood-risk", lang)} lang={lang} />
+      <ViewFaq view="flood-risk" items={viewFaqItems("flood-risk", lang)} lang={lang} />
       <ViewExplore view="flood-risk" lang={lang} />
     </div>
   );
