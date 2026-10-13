@@ -608,12 +608,114 @@ function china(regionSlug: string | undefined): Admin | undefined {
   return undefined;
 }
 
+/**
+ * IRAN: 31 Provinzen, und die Slugs sind UNEINHEITLICH.
+ *
+ * Gemessen am 13.10.2026 ueber 20 Kacheln (44-64° Ost, 25-40° Nord): **2.559 Ortszeilen, 31
+ * admin1-Slugs** (dazu sechs Zeilen ohne Region, darunter die Insel Tunb-e Bozorg). 31 ist genau
+ * Irans Provinzzahl.
+ *
+ * ZWOELF der 31 Slugs tragen ein `-province`-Suffix, neunzehn nicht: `gilan-province` neben `kerman`,
+ * `qom-province` neben `fars`. Der Anzeigename muss es also abwerfen, und zwar je Zeile — eine
+ * Regel „Suffix immer weg“ waere richtig, aber die Tabelle sagt es ausdruecklich, damit kein
+ * spaeter nachgetragener Slug still „Yazd Province“ druckt.
+ *
+ * DASS VIELE PROVINZEN NACH IHRER HAUPTSTADT HEISSEN, ist hier ein Vorteil: Teheran, Buschehr,
+ * Yazd, Qazvin, Zanjan, Qom, Kermanshah, Hamadan, Ardabil und Ilam schweigen ueber die zentrale
+ * Tautologie-Pruefung von selbst — und die normalisiert dabei auch die Diakritika weg
+ * („Hamadān“ gegen „Hamadan“).
+ */
+const IR_PROVINZEN: Readonly<Record<string, string>> = {
+  "alborz-province": "Alborz",
+  "ardabil-province": "Ardabil",
+  bushehr: "Bushehr",
+  "chaharmahal-and-bakhtiari": "Chaharmahal and Bakhtiari",
+  "east-azerbaijan": "East Azerbaijan",
+  fars: "Fars",
+  "gilan-province": "Gilan",
+  golestan: "Golestan",
+  "hamadan-province": "Hamadan",
+  hormozgan: "Hormozgan",
+  "ilam-province": "Ilam",
+  isfahan: "Isfahan",
+  kerman: "Kerman",
+  "kermanshah-province": "Kermanshah",
+  khuzestan: "Khuzestan",
+  "kohgiluyeh-and-boyer-ahmad": "Kohgiluyeh and Boyer-Ahmad",
+  "kurdistan-province": "Kurdistan",
+  "lorestan-province": "Lorestan",
+  markazi: "Markazi",
+  mazandaran: "Mazandaran",
+  "north-khorasan": "North Khorasan",
+  "qazvin-province": "Qazvin",
+  "qom-province": "Qom",
+  "razavi-khorasan": "Razavi Khorasan",
+  semnan: "Semnan",
+  "sistan-and-baluchestan": "Sistan and Baluchestan",
+  "south-khorasan-province": "South Khorasan",
+  tehran: "Tehran",
+  "west-azerbaijan": "West Azerbaijan",
+  "yazd-province": "Yazd",
+  zanjan: "Zanjan",
+};
+
+/** Fuer den Waechter. */
+export const IR_ADMIN_COUNT = Object.keys(IR_PROVINZEN).length;
+
+function iran(regionSlug: string | undefined): Admin | undefined {
+  if (!regionSlug) return undefined;
+  const n = IR_PROVINZEN[regionSlug.toLowerCase()];
+  return n ? { where: `the Iranian province of ${n}`, bare: n } : undefined;
+}
+
+/**
+ * PAKISTAN: sieben Einheiten, und drei davon sind keine Provinz.
+ *
+ * Gemessen ueber 20 Kacheln (60-78° Ost, 23-37° Nord): **1.767 Ortszeilen, 7 admin1-Slugs** — und
+ * sieben ist genau Pakistans Zahl auf oberster Ebene: vier Provinzen, dazu Gilgit-Baltistan, Azad
+ * Kashmir und das Hauptstadtterritorium. Keine Zeile ohne Region.
+ *
+ * „the Pakistani province of Punjab“ steht ausdruecklich mit Land davor: Punjab heisst in INDIEN
+ * genauso, und beide Seiten stehen im Sitemap (IN 82 Orte, PK 303). Ohne das Land waere der Satz
+ * fuer einen Leser nicht entscheidbar.
+ *
+ * Die drei uebrigen tragen ihre eigene Ebene und nicht „province“ — das ist eine Tatsache und
+ * keine Formulierung. Islamabad ist Stadt UND Territorium und schweigt ueber die
+ * Tautologie-Pruefung.
+ */
+const PK_PROVINZEN: Readonly<Record<string, string>> = {
+  balochistan: "Balochistan",
+  "khyber-pakhtunkhwa": "Khyber Pakhtunkhwa",
+  punjab: "Punjab",
+  sindh: "Sindh",
+};
+
+const PK_TERRITORIEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  "azad-kashmir": { voll: "the territory of Azad Kashmir", bare: "Azad Kashmir" },
+  "gilgit-baltistan": { voll: "the territory of Gilgit-Baltistan", bare: "Gilgit-Baltistan" },
+  islamabad: { voll: "the Islamabad Capital Territory", bare: "Islamabad" },
+};
+
+/** Fuer den Waechter: 4 + 3 = 7, so viele wie gemessen. */
+export const PK_ADMIN_COUNT = Object.keys(PK_PROVINZEN).length + Object.keys(PK_TERRITORIEN).length;
+
+function pakistan(regionSlug: string | undefined): Admin | undefined {
+  if (!regionSlug) return undefined;
+  const slug = regionSlug.toLowerCase();
+  const p = PK_PROVINZEN[slug];
+  if (p) return { where: `the Pakistani province of ${p}`, bare: p };
+  const t = PK_TERRITORIEN[slug];
+  return t ? { where: t.voll, bare: t.bare } : undefined;
+}
+
 function admin(place: EnAdminPlace): Admin | undefined {
   const cc = place.countryCode?.toUpperCase();
   if (!cc || place.shadowed) return undefined;
 
   if (cc === "IN") return indien(place.region);
   if (cc === "CN") return china(place.region);
+  if (cc === "IR") return iran(place.region);
+  if (cc === "PK") return pakistan(place.region);
 
   if (cc === "DE") {
     const land = deStadtFakten(place.slug)?.land;
