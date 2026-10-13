@@ -1872,10 +1872,174 @@ export const AR_ADMIN_COUNT = Object.keys(AR_EINHEITEN).length;
 export const VE_ADMIN_COUNT = Object.keys(VE_EINHEITEN).length;
 export const CL_ADMIN_COUNT = Object.keys(CL_EINHEITEN).length;
 
+/**
+ * OSTEUROPA UND NORDEUROPA: Serbien, Bulgarien, Slowakei, Norwegen, Kroatien, Litauen, Irland.
+ *
+ * Gemessen am 13.10.2026, alle sieben treffen die amtliche Zahl:
+ *
+ *     BG   443 Ortszeilen   28 Provinzen (Sofia-Stadt getrennt von Sofia-Provinz)
+ *     HR   661 Ortszeilen   21 Einheiten (20 Komitate + Stadt Zagreb)
+ *     NO 1.033 Ortszeilen   15 Fylker — die Zahl NACH der Reform von 2024
+ *     LT   649 Ortszeilen   10 Kreise
+ *     SK   246 Ortszeilen    8 Regionen
+ *     IE 1.150 Ortszeilen    4 PROVINZEN (nicht die 26 Grafschaften)
+ *     RS   346 Ortszeilen    2 Einheiten (Zentralserbien + Vojvodina)
+ *
+ * NORWEGEN BESTAETIGT, DASS DIE DATEN FRISCH SIND: 15 ist der Stand nach der Reform von 2024
+ * (vorher 11, davor 18). Eine abgeschriebene Liste waere hier doppelt veraltet gewesen.
+ *
+ * ZWEI ADRESSEN LOESTEN EINE STADT AUF, nicht die Einheit — dasselbe wie bei den drei
+ * kolumbianischen Slugs:
+ *   • `norway/troms` druckt „Tromsø“, die STADT; die Einheit heisst Troms.
+ *   • `ireland/munster` druckt „Münster“ — und das ist KEINE Kollision, sondern ein FEHLER in
+ *     den Daten: die Seite IST der Hub (ihr Titel sagt „Munster Weather“, sie steht im
+ *     Hub-Sitemap), aber H1 und JSON-LD-Breadcrumb tragen den deutschen Stadtnamen. Das ist
+ *     `localizedRegion`, das Verwaltungsnamen durch die Exonymtabelle schiebt — dieselbe Klasse
+ *     wie „Vienne“ → „Vienna“ und „Nord“ → „Northern State“, hier zum ersten Mal auf dem
+ *     ENGLISCHEN Baum erwischt. Diese Schicht druckt „Munster“; der Hub bleibt ein eigener
+ *     Befund.
+ *
+ * `telsiai` ist im Speicher ohne Hatschek („Telsiai“); richtig ist Telšiai — berichtigt, wie
+ * „Vysočina“ und „Suchitepéquez“.
+ *
+ * DIE DOPPELNAMEN: `croatia/zagreb` ist die STADT Zagreb (eine eigene Einheit), `zagreb-county`
+ * das Komitat. Beide drucken im Speicher „Zagreb“, also muss die Ebene sie trennen: „the City of
+ * Zagreb“ gegen „Zagreb County“. Dasselbe bei Sofia (Provinz gegen Sofia-Capital).
+ *
+ * UND EINE EHRLICHE EINSCHRAENKUNG: Serbien hat ZWEI Einheiten fuer 40 Stadtseiten, Irland VIER
+ * fuer 24. Mit drei Fassungen sind das 6 bzw. 12 verschiedene Saetze — wenig Abwechslung, aber
+ * nicht weniger als Belgien (3 Einheiten auf 131 Seiten), und es ist das einzige Verwaltungsfeld,
+ * das diese Seiten haben.
+ */
+const RS_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  "central-serbia": { voll: "Central Serbia", bare: "Central Serbia" },
+  vojvodina: { voll: "the autonomous province of Vojvodina", bare: "Vojvodina" },
+};
+
+const BG_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  blagoevgrad: { voll: "the province of Blagoevgrad", bare: "Blagoevgrad" },
+  burgas: { voll: "the province of Burgas", bare: "Burgas" },
+  dobrich: { voll: "the province of Dobrich", bare: "Dobrich" },
+  gabrovo: { voll: "the province of Gabrovo", bare: "Gabrovo" },
+  haskovo: { voll: "the province of Haskovo", bare: "Haskovo" },
+  kardzhali: { voll: "the province of Kardzhali", bare: "Kardzhali" },
+  kyustendil: { voll: "the province of Kyustendil", bare: "Kyustendil" },
+  lovech: { voll: "the province of Lovech", bare: "Lovech" },
+  montana: { voll: "the province of Montana", bare: "Montana" },
+  pazardzhik: { voll: "the province of Pazardzhik", bare: "Pazardzhik" },
+  pernik: { voll: "the province of Pernik", bare: "Pernik" },
+  pleven: { voll: "the province of Pleven", bare: "Pleven" },
+  plovdiv: { voll: "the province of Plovdiv", bare: "Plovdiv" },
+  razgrad: { voll: "the province of Razgrad", bare: "Razgrad" },
+  ruse: { voll: "the province of Ruse", bare: "Ruse" },
+  shumen: { voll: "the province of Shumen", bare: "Shumen" },
+  silistra: { voll: "the province of Silistra", bare: "Silistra" },
+  sliven: { voll: "the province of Sliven", bare: "Sliven" },
+  smolyan: { voll: "the province of Smolyan", bare: "Smolyan" },
+  sofia: { voll: "the province of Sofia", bare: "Sofia" },
+  "sofia-capital": { voll: "the Sofia-Capital province", bare: "Sofia-Capital" },
+  "stara-zagora": { voll: "the province of Stara Zagora", bare: "Stara Zagora" },
+  targovishte: { voll: "the province of Targovishte", bare: "Targovishte" },
+  varna: { voll: "the province of Varna", bare: "Varna" },
+  "veliko-tarnovo": { voll: "the province of Veliko Tarnovo", bare: "Veliko Tarnovo" },
+  vidin: { voll: "the province of Vidin", bare: "Vidin" },
+  vratsa: { voll: "the province of Vratsa", bare: "Vratsa" },
+  yambol: { voll: "the province of Yambol", bare: "Yambol" },
+};
+
+const SK_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  "banska-bystrica-region": { voll: "the Banská Bystrica Region", bare: "Banská Bystrica" },
+  "bratislava-region": { voll: "the Bratislava Region", bare: "Bratislava" },
+  "kosice-region": { voll: "the Košice Region", bare: "Košice" },
+  "nitra-region": { voll: "the Nitra Region", bare: "Nitra" },
+  "presov-region": { voll: "the Prešov Region", bare: "Prešov" },
+  "trencin-region": { voll: "the Trenčín Region", bare: "Trenčín" },
+  "trnava-region": { voll: "the Trnava Region", bare: "Trnava" },
+  "zilina-region": { voll: "the Žilina Region", bare: "Žilina" },
+};
+
+const NO_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  agder: { voll: "the county of Agder", bare: "Agder" },
+  akershus: { voll: "the county of Akershus", bare: "Akershus" },
+  buskerud: { voll: "the county of Buskerud", bare: "Buskerud" },
+  finnmark: { voll: "the county of Finnmark", bare: "Finnmark" },
+  innlandet: { voll: "the county of Innlandet", bare: "Innlandet" },
+  "more-og-romsdal": { voll: "the county of Møre og Romsdal", bare: "Møre og Romsdal" },
+  nordland: { voll: "the county of Nordland", bare: "Nordland" },
+  oslo: { voll: "Oslo", bare: "Oslo" },
+  ostfold: { voll: "the county of Østfold", bare: "Østfold" },
+  rogaland: { voll: "the county of Rogaland", bare: "Rogaland" },
+  telemark: { voll: "the county of Telemark", bare: "Telemark" },
+  troms: { voll: "the county of Troms", bare: "Troms" },
+  trondelag: { voll: "the county of Trøndelag", bare: "Trøndelag" },
+  vestfold: { voll: "the county of Vestfold", bare: "Vestfold" },
+  vestland: { voll: "the county of Vestland", bare: "Vestland" },
+};
+
+const HR_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  "bjelovar-bilogora": { voll: "Bjelovar-Bilogora County", bare: "Bjelovar-Bilogora" },
+  "brod-posavina": { voll: "Brod-Posavina County", bare: "Brod-Posavina" },
+  "county-of-osijek-baranja": { voll: "Osijek-Baranja County", bare: "Osijek-Baranja" },
+  "dubrovnik-neretva": { voll: "Dubrovnik-Neretva County", bare: "Dubrovnik-Neretva" },
+  istria: { voll: "Istria County", bare: "Istria" },
+  karlovac: { voll: "Karlovac County", bare: "Karlovac" },
+  "koprivnica-krizevci": { voll: "Koprivnica-Križevci County", bare: "Koprivnica-Križevci" },
+  "krapina-zagorje": { voll: "Krapina-Zagorje County", bare: "Krapina-Zagorje" },
+  "lika-senj": { voll: "Lika-Senj County", bare: "Lika-Senj" },
+  medimurje: { voll: "Međimurje County", bare: "Međimurje" },
+  "pozega-slavonia": { voll: "Požega-Slavonia County", bare: "Požega-Slavonia" },
+  "primorje-gorski-kotar": { voll: "Primorje-Gorski Kotar County", bare: "Primorje-Gorski Kotar" },
+  "sibenik-knin": { voll: "Šibenik-Knin County", bare: "Šibenik-Knin" },
+  "sisak-moslavina": { voll: "Sisak-Moslavina County", bare: "Sisak-Moslavina" },
+  "split-dalmatia": { voll: "Split-Dalmatia County", bare: "Split-Dalmatia" },
+  varazdin: { voll: "Varaždin County", bare: "Varaždin" },
+  "virovitica-podravina": { voll: "Virovitica-Podravina County", bare: "Virovitica-Podravina" },
+  "vukovar-srijem": { voll: "Vukovar-Srijem County", bare: "Vukovar-Srijem" },
+  zadar: { voll: "Zadar County", bare: "Zadar" },
+  zagreb: { voll: "the City of Zagreb", bare: "Zagreb" },
+  "zagreb-county": { voll: "Zagreb County", bare: "Zagreb County" },
+};
+
+const LT_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  alytus: { voll: "Alytus County", bare: "Alytus" },
+  kaunas: { voll: "Kaunas County", bare: "Kaunas" },
+  "klaipeda-county": { voll: "Klaipėda County", bare: "Klaipėda" },
+  "marijampole-county": { voll: "Marijampolė County", bare: "Marijampolė" },
+  panevezys: { voll: "Panevėžys County", bare: "Panevėžys" },
+  siauliai: { voll: "Šiauliai County", bare: "Šiauliai" },
+  "taurage-county": { voll: "Tauragė County", bare: "Tauragė" },
+  telsiai: { voll: "Telšiai County", bare: "Telšiai" },
+  utena: { voll: "Utena County", bare: "Utena" },
+  vilnius: { voll: "Vilnius County", bare: "Vilnius" },
+};
+
+const IE_EINHEITEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  connacht: { voll: "the province of Connacht", bare: "Connacht" },
+  leinster: { voll: "the province of Leinster", bare: "Leinster" },
+  munster: { voll: "the province of Munster", bare: "Munster" },
+  ulster: { voll: "the province of Ulster", bare: "Ulster" },
+};
+
+/** Fuer den Waechter — je Land so viele, wie gemessen wurden. */
+export const RS_ADMIN_COUNT = Object.keys(RS_EINHEITEN).length;
+export const BG_ADMIN_COUNT = Object.keys(BG_EINHEITEN).length;
+export const SK_ADMIN_COUNT = Object.keys(SK_EINHEITEN).length;
+export const NO_ADMIN_COUNT = Object.keys(NO_EINHEITEN).length;
+export const HR_ADMIN_COUNT = Object.keys(HR_EINHEITEN).length;
+export const LT_ADMIN_COUNT = Object.keys(LT_EINHEITEN).length;
+export const IE_ADMIN_COUNT = Object.keys(IE_EINHEITEN).length;
+
 function admin(place: EnAdminPlace): Admin | undefined {
   const cc = place.countryCode?.toUpperCase();
   if (!cc || place.shadowed) return undefined;
 
+  if (cc === "RS") return ausTabelle(RS_EINHEITEN, place.region);
+  if (cc === "BG") return ausTabelle(BG_EINHEITEN, place.region);
+  if (cc === "SK") return ausTabelle(SK_EINHEITEN, place.region);
+  if (cc === "NO") return ausTabelle(NO_EINHEITEN, place.region);
+  if (cc === "HR") return ausTabelle(HR_EINHEITEN, place.region);
+  if (cc === "LT") return ausTabelle(LT_EINHEITEN, place.region);
+  if (cc === "IE") return ausTabelle(IE_EINHEITEN, place.region);
   if (cc === "CO") return ausTabelle(CO_EINHEITEN, place.region);
   if (cc === "AR") return ausTabelle(AR_EINHEITEN, place.region);
   if (cc === "VE") return ausTabelle(VE_EINHEITEN, place.region);
