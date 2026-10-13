@@ -1050,10 +1050,115 @@ function thailand(regionSlug: string | undefined): Admin | undefined {
   return p ? { where: `the Thai province of ${p}`, bare: p } : undefined;
 }
 
+/**
+ * SUEDAFRIKA: neun Provinzen — und der ARTIKEL passt nicht fuer alle.
+ *
+ * Gemessen am 13.10.2026 ueber 20 Kacheln (16-33° Ost, 22-35° Sued): **2.233 Ortszeilen, 9
+ * admin1-Slugs** (dazu eine Zeile ohne Region) — genau Suedafrikas Zahl.
+ *
+ * HIER STEHT DER GANZE SATZTEIL IN DER TABELLE, nicht nur der Name, und das ist der Grund: fuenf
+ * der neun Namen sind beschreibend und tragen im Englischen ihren Artikel („the Eastern Cape“,
+ * „the Free State“, „the North West“), vier sind Eigennamen ohne („Limpopo“, „Gauteng“,
+ * „Mpumalanga“, „KwaZulu-Natal“). Eine Vorlage `the province of {X}` ergaebe „the province of the
+ * Eastern Cape“, eine Vorlage `the {X} province` ergaebe „the Limpopo province“ — jede einzelne
+ * Regel ist fuer die eine Haelfte falsch. Dieselbe Klasse wie „a {state}“ → „a Arizona“
+ * ([[unbestimmter-artikel-vor-platzhalter]]).
+ */
+const ZA_PROVINZEN: Readonly<Record<string, { voll: string; bare: string }>> = {
+  "eastern-cape": { voll: "the Eastern Cape province", bare: "Eastern Cape" },
+  "free-state": { voll: "the Free State province", bare: "Free State" },
+  gauteng: { voll: "the province of Gauteng", bare: "Gauteng" },
+  "kwazulu-natal": { voll: "the province of KwaZulu-Natal", bare: "KwaZulu-Natal" },
+  limpopo: { voll: "the province of Limpopo", bare: "Limpopo" },
+  mpumalanga: { voll: "the province of Mpumalanga", bare: "Mpumalanga" },
+  "north-west": { voll: "the North West province", bare: "North West" },
+  "northern-cape": { voll: "the Northern Cape province", bare: "Northern Cape" },
+  "western-cape": { voll: "the Western Cape province", bare: "Western Cape" },
+};
+
+/** Fuer den Waechter: 9, so viele wie gemessen. */
+export const ZA_ADMIN_COUNT = Object.keys(ZA_PROVINZEN).length;
+
+function suedafrika(regionSlug: string | undefined): Admin | undefined {
+  if (!regionSlug) return undefined;
+  const p = ZA_PROVINZEN[regionSlug.toLowerCase()];
+  return p ? { where: p.voll, bare: p.bare } : undefined;
+}
+
+/**
+ * NIGERIA: 36 Staaten und das Hauptstadtterritorium.
+ *
+ * Gemessen ueber 12 Kacheln (2-15° Ost, 4-14° Nord): **1.328 Ortszeilen, 37 admin1-Slugs**, keine
+ * ohne Region — genau Nigerias Zahl.
+ *
+ * NEUNUNDZWANZIG der 36 Staats-Slugs tragen ein `-state`-Suffix und sieben nicht (`borno-state` neben
+ * `bauchi`, `lagos`, `sokoto`, `delta`). Das Suffix wird abgeworfen; durchgereicht ergaebe es
+ * „the Nigerian state of Borno State“. `fct` ist ueberhaupt kein Staat.
+ *
+ * Lagos ist Staat UND Stadt und schweigt fuer diese Stadt ueber die Tautologie-Pruefung — es ist
+ * mit Abstand der groesste Ort des Landes, und „Lagos lies in the Nigerian state of Lagos“ waere
+ * dort die leere Auskunft.
+ */
+const NG_STAATEN: Readonly<Record<string, string>> = {
+  "abia-state": "Abia",
+  adamawa: "Adamawa",
+  "akwa-ibom-state": "Akwa Ibom",
+  anambra: "Anambra",
+  bauchi: "Bauchi",
+  "bayelsa-state": "Bayelsa",
+  "benue-state": "Benue",
+  "borno-state": "Borno",
+  "cross-river-state": "Cross River",
+  delta: "Delta",
+  "ebonyi-state": "Ebonyi",
+  "edo-state": "Edo",
+  "ekiti-state": "Ekiti",
+  "enugu-state": "Enugu",
+  "gombe-state": "Gombe",
+  "imo-state": "Imo",
+  "jigawa-state": "Jigawa",
+  "kaduna-state": "Kaduna",
+  "kano-state": "Kano",
+  "katsina-state": "Katsina",
+  kebbi: "Kebbi",
+  "kogi-state": "Kogi",
+  "kwara-state": "Kwara",
+  lagos: "Lagos",
+  "nasarawa-state": "Nasarawa",
+  "niger-state": "Niger",
+  "ogun-state": "Ogun",
+  "ondo-state": "Ondo",
+  "osun-state": "Osun",
+  "oyo-state": "Oyo",
+  "plateau-state": "Plateau",
+  "rivers-state": "Rivers",
+  sokoto: "Sokoto",
+  "taraba-state": "Taraba",
+  "yobe-state": "Yobe",
+  "zamfara-state": "Zamfara",
+};
+
+/** Fuer den Waechter: 36 Staaten + FCT = 37, so viele wie gemessen. */
+export const NG_ADMIN_COUNT = Object.keys(NG_STAATEN).length + 1;
+
+function nigeria(regionSlug: string | undefined): Admin | undefined {
+  if (!regionSlug) return undefined;
+  const slug = regionSlug.toLowerCase();
+  // `bare` ist hier ABSICHTLICH der Territoriumsname und nicht „Abuja“: Abuja LIEGT im
+  // Hauptstadtterritorium, es ist nicht dasselbe. „Abuja lies in the Federal Capital Territory“
+  // ist eine Auskunft, keine Tautologie — mit `bare: "Abuja"` haette ich die groesste Seite des
+  // Landes nach Lagos stumm geschaltet.
+  if (slug === "fct") return { where: "the Federal Capital Territory", bare: "Federal Capital Territory" };
+  const s = NG_STAATEN[slug];
+  return s ? { where: `the Nigerian state of ${s}`, bare: s } : undefined;
+}
+
 function admin(place: EnAdminPlace): Admin | undefined {
   const cc = place.countryCode?.toUpperCase();
   if (!cc || place.shadowed) return undefined;
 
+  if (cc === "ZA") return suedafrika(place.region);
+  if (cc === "NG") return nigeria(place.region);
   if (cc === "UA") return ukraine(place.region);
   if (cc === "TH") return thailand(place.region);
   if (cc === "MY") return malaysia(place.region);
