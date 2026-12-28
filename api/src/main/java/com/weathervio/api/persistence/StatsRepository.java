@@ -32,8 +32,7 @@ import java.util.List;
  * TELEMETRY persistence — per-endpoint API counters ({@code api_stats}) and frontend view hits
  * ({@code view_stats}). Direct port of the Next.js {@code lib/api-stats} SQL: additive UPSERT on
  * flush (each server instance folds its own delta, so the DB row is the true global total across
- * horizontal scaling), reads roll the raw rows up to totals + derived rates. Tables are created
- * lazily & idempotently, exactly like the Next.js side, so a fresh DB needs no migration.
+ * horizontal scaling), reads roll the raw rows up to totals + derived rates. Application tables are managed by shared, versioned Flyway migrations.
  *
  * <p>Counts are BIGINT (to 9.2e18 — effectively unbounded for call counters) and are surfaced as
  * decimal STRINGS on the read side so JSON never rounds them (a JS number is exact only to 2^53).
@@ -45,54 +44,11 @@ import java.util.List;
 public class StatsRepository {
 
     private final JdbcTemplate jdbc;
+    private final DatabaseMigrations migrations;
 
-    private volatile boolean tablesReady = false;
-
-    /** Create the two telemetry tables on first use (idempotent, memoized). */
+    /** Validate/apply shared migrations before telemetry access. */
     private void ensureTables() {
-        if (tablesReady) return;
-        jdbc.execute("""
-            CREATE TABLE IF NOT EXISTS api_stats (
-              endpoint     TEXT        NOT NULL,
-              method       TEXT        NOT NULL,
-              call_count   BIGINT      NOT NULL DEFAULT 0,
-              err_count    BIGINT      NOT NULL DEFAULT 0,
-              total_ms     BIGINT      NOT NULL DEFAULT 0,
-              first_called TIMESTAMPTZ NOT NULL DEFAULT now(),
-              last_called  TIMESTAMPTZ NOT NULL DEFAULT now(),
-              PRIMARY KEY (endpoint, method)
-            )""");
-        jdbc.execute("""
-            CREATE TABLE IF NOT EXISTS view_stats (
-              view       TEXT        PRIMARY KEY,
-              hit_count  BIGINT      NOT NULL DEFAULT 0,
-              first_seen TIMESTAMPTZ NOT NULL DEFAULT now(),
-              last_seen  TIMESTAMPTZ NOT NULL DEFAULT now()
-            )""");
-        // Per-PAGE hit counters (aggregated, anonymous — no IP, no per-visit rows). `path` is the
-        // canonical, locale-stripped, query-free page path; `category` is its first segment so the
-        // dashboard can roll up to categories without re-parsing. Bounded by the page count (~232k).
-        jdbc.execute("""
-            CREATE TABLE IF NOT EXISTS page_stats (
-              path       TEXT        PRIMARY KEY,
-              category   TEXT        NOT NULL DEFAULT '',
-              hit_count  BIGINT      NOT NULL DEFAULT 0,
-              first_seen TIMESTAMPTZ NOT NULL DEFAULT now(),
-              last_seen  TIMESTAMPTZ NOT NULL DEFAULT now()
-            )""");
-        jdbc.execute("CREATE INDEX IF NOT EXISTS page_stats_cat_idx ON page_stats (category)");
-        // Per-DIMENSION hit counters (country/lang/device/engine/source × low-cardinality bucket).
-        // Global breakdowns only (no path×dim explosion) — a few hundred rows total.
-        jdbc.execute("""
-            CREATE TABLE IF NOT EXISTS dim_stats (
-              dim        TEXT        NOT NULL,
-              value      TEXT        NOT NULL,
-              hit_count  BIGINT      NOT NULL DEFAULT 0,
-              first_seen TIMESTAMPTZ NOT NULL DEFAULT now(),
-              last_seen  TIMESTAMPTZ NOT NULL DEFAULT now(),
-              PRIMARY KEY (dim, value)
-            )""");
-        tablesReady = true;
+        migrations.ensureMigrated();
     }
 
     // ── Ingest (batched flush) — additive upsert ──────────────────────────────────

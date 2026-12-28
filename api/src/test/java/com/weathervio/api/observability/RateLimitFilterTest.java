@@ -1,6 +1,6 @@
 package com.weathervio.api.observability;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.weathervio.api.ApiPaths;
 import com.weathervio.api.config.WeathervioProperties;
 import com.weathervio.api.exception.GlobalExceptionHandler;

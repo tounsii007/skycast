@@ -1,6 +1,6 @@
 package com.weathervio.api.observability;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import jakarta.servlet.FilterChain;
 import org.junit.jupiter.api.Test;
 import org.springframework.mock.web.MockHttpServletRequest;
@@ -83,6 +83,8 @@ class InternalApiAuthFilterTest {
         assertTrue(InternalApiAuthFilter.isProtectedPath("/api/v1/stats/api"));
         assertTrue(InternalApiAuthFilter.isProtectedPath("/api/v1/vitals"));
         assertTrue(InternalApiAuthFilter.isProtectedPath("/api/v1/feedback"));
+        assertTrue(InternalApiAuthFilter.isProtectedPath("/api/v1/controlled-weather/forecast"));
+        assertTrue(InternalApiAuthFilter.isProtectedPath("/api/v1/hero-images/de/berlin"));
     }
 
     @Test
@@ -91,6 +93,8 @@ class InternalApiAuthFilterTest {
         assertTrue(InternalApiAuthFilter.isProtectedPath("/api;x=y/v1/places/top-world"));
         assertTrue(InternalApiAuthFilter.isProtectedPath("/api/v1;x=y/seo/search"));
         assertTrue(InternalApiAuthFilter.isProtectedPath("/api/v1/feedback;x=y"));
+        assertTrue(InternalApiAuthFilter.isProtectedPath("/api/v1/hero-images;x=y/de/berlin"));
+        assertTrue(InternalApiAuthFilter.isProtectedPath("/api/v1/controlled-weather;x=y/forecast"));
     }
 
     @Test
@@ -108,6 +112,8 @@ class InternalApiAuthFilterTest {
         assertTrue(InternalApiAuthFilter.isProtectedPath("/api/v1/st%61ts/api"));           // stats
         assertTrue(InternalApiAuthFilter.isProtectedPath("/api/v1/%70laces/top-world"));    // places
         assertTrue(InternalApiAuthFilter.isProtectedPath("/api/v1/feed%62ack"));            // feedback
+        assertTrue(InternalApiAuthFilter.isProtectedPath("/api/v1/hero%2dimages/de/berlin")); // hero-images
+        assertTrue(InternalApiAuthFilter.isProtectedPath("/api/v1/controlled%2dweather/forecast"));
         // Encoded matrix separator (%3B = ';') is stripped after decoding, too.
         assertTrue(InternalApiAuthFilter.isProtectedPath("/api/v1/places%3Bx=y/top-world"));
         // The bypass is closed end-to-end via shouldNotFilter (the servlet's own entry point).

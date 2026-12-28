@@ -6,8 +6,8 @@ import com.weathervio.api.dto.PushSubscriptionDto;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.jdbc.AutoConfigureTestDatabase;
-import org.springframework.boot.test.autoconfigure.jdbc.JdbcTest;
+import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabase;
+import org.springframework.boot.jdbc.test.autoconfigure.JdbcTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -23,7 +23,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  */
 @JdbcTest
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
-@Import({AppStateRepository.class, PlaceRepository.class})
+@Import({AppStateRepository.class, PlaceRepository.class, DatabaseMigrations.class})
 @EnabledIfEnvironmentVariable(named = "SEO_IT_DB", matches = "1")
 // No per-test rollback: the lazy CREATE TABLE IF NOT EXISTS must PERSIST (else the memoized
 // tablesReady flag lies for later tests). Tests use unique slugs/endpoints + clean up after.
@@ -56,11 +56,28 @@ class AppStateRepositoryIT {
     @Test
     void pushCrudRoundTrips() {
         String ep = "https://push.example/it-" + System.nanoTime();
-        store.savePush(new PushSubscriptionDto(ep, "p256", "auth", 48.1, 11.5, "de", "metric", "München", "DE", null, null));
-        assertThat(store.allPush()).anyMatch(s -> s.endpoint().equals(ep) && s.countryCode().equals("DE"));
-        store.markPushSent(ep, "alert-1");
-        assertThat(store.allPush()).anyMatch(s -> s.endpoint().equals(ep) && "alert-1".equals(s.lastAlert()));
-        store.deletePush(ep);
+        assertThat(store.savePush(new PushSubscriptionDto(ep, "p256", "auth", 48.1, 11.5, "de", "metric", "München", "DE", null, null))).isTrue();
+        try {
+            assertThat(store.allPush()).anyMatch(s -> s.endpoint().equals(ep) && s.countryCode().equals("DE"));
+            assertThat(store.pushLocation(ep, "p256", "invalid")).isNull();
+            assertThat(store.pushLocation(ep, "p256", "auth").name()).isEqualTo("München");
+            store.markPushSent(ep, "alert-1");
+            assertThat(store.allPush()).anyMatch(s -> s.endpoint().equals(ep) && "alert-1".equals(s.lastAlert()));
+            store.clearPushAlert(ep, "obsolete");
+            assertThat(store.allPush()).anyMatch(s -> s.endpoint().equals(ep) && "alert-1".equals(s.lastAlert()));
+            store.clearPushAlert(ep, "alert-1");
+            assertThat(store.allPush()).anyMatch(s -> s.endpoint().equals(ep) && s.lastAlert() == null);
+            store.markPushSent(ep, "alert-2");
+            assertThat(store.savePush(new PushSubscriptionDto(ep, "p256", "auth", 52.52, 13.4, "de", "metric", "Berlin", "DE", null, null))).isTrue();
+            assertThat(store.allPush()).anyMatch(s -> s.endpoint().equals(ep) && s.name().equals("Berlin") && s.lastAlert() == null);
+            assertThat(store.savePush(new PushSubscriptionDto(ep, "p256", "other", 48.1, 11.5, "de", "metric", "München", "DE", null, null))).isFalse();
+            assertThat(store.savePush(new PushSubscriptionDto(ep, "other", "auth", 48.1, 11.5, "de", "metric", "München", "DE", null, null))).isFalse();
+            store.deletePush(ep, "p256", "other");
+            store.deletePush(ep, "other", "auth");
+            assertThat(store.pushLocation(ep, "p256", "auth").name()).isEqualTo("Berlin");
+        } finally {
+            store.deletePush(ep, "p256", "auth");
+        }
         assertThat(store.allPush()).noneMatch(s -> s.endpoint().equals(ep));
     }
 

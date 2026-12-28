@@ -1,8 +1,9 @@
 package com.weathervio.api.service;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.weathervio.api.client.OpenMeteoClient;
 import com.weathervio.api.dto.AirQuality;
+import com.weathervio.api.exception.UpstreamException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -25,8 +26,10 @@ public class AirQualityService {
 
     public AirQuality airQuality(double lat, double lon) {
         JsonNode root = client.airQuality(lat, lon);
-        JsonNode c = root.get("current");
-        double aqi = d(c, "us_aqi");
+        JsonNode c = root != null ? root.get("current") : null;
+        JsonNode reading = c != null ? c.get("us_aqi") : null;
+        double aqi = reading != null && reading.isNumber() ? reading.doubleValue() : Double.NaN;
+        if (!Double.isFinite(aqi) || aqi < 0) throw new UpstreamException("Air quality provider returned no AQI");
 
         Map<String, Double> pollen = new LinkedHashMap<>();
         for (String p : POLLEN) {

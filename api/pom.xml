@@ -4,58 +4,62 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <!-- SECURITY: keep the final 3.5.x maintenance line current; 3.5.16 pulls
-         Spring Framework 6.2.19+ with the June 2026 security fixes. -->
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.5.16</version>
+        <version>4.2.0</version>
     </parent>
 
     <groupId>com.weathervio</groupId>
     <artifactId>weathervio-api</artifactId>
-    <version>1.3.6</version>
+    <version>1.3.9</version>
     <name>Weathervio API</name>
-    <description>Weather-intelligence aggregation backend — Java 25, Spring Boot 3.5, RestClient, Caffeine, virtual threads. One API for the SKYCAST web &amp; mobile apps, fusing Open-Meteo and MET Norway.</description>
+    <description>Weather-intelligence aggregation backend — Java 25, Spring Boot 4.2, RestClient, Caffeine, virtual threads. One API for the SKYCAST web &amp; mobile apps, fusing Open-Meteo and MET Norway.</description>
 
     <properties>
-        <!-- SECURITY/SUPPORT: build & run on JDK 25 (Dockerfile + CI) — the supported
-             runtime for Boot 3.5.16. Emit release-23 bytecode (class-file v67): this is the
-             PROVEN combination the JaCoCo 0.8.14 agent and Spring's classpath-scanning ASM
-             both parse cleanly and that keeps the coverage gate green. Matching compile==
-             runtime (release 25 → v69) regressed JaCoCo instrumentation. Source uses only
-             features stable at <=23 (records / pattern-switch / text-blocks / unnamed `_`). -->
+        <!-- Build and run on JDK 25 in Docker and CI. The application emits Java 23 bytecode. -->
         <java.version>25</java.version>
         <maven.compiler.release>23</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
-        <!-- springdoc 2.8.x is the line that targets Spring Boot 3.5. Do NOT
-             jump to 3.x (that targets Boot 4 and drags Boot-4 web jars in). -->
-        <springdoc.version>2.8.9</springdoc.version>
+        <!-- November security fixes shipped after the Tomcat version in Boot 4.2.0. -->
+        <tomcat.version>11.0.29</tomcat.version>
+        <springdoc.version>3.2.1</springdoc.version>
         <!-- Lombok 1.18.40+ carries the Java 24-26 stability fixes. -->
-        <lombok.version>1.18.46</lombok.version>
+        <lombok.version>1.18.48</lombok.version>
         <!-- Resilience4j: retry + circuit breaker on upstream calls. NOT managed by the
-             Spring Boot BOM, so the version is pinned here. 2.3.x targets Spring Boot 3.x. -->
-        <resilience4j.version>2.3.0</resilience4j.version>
+             Spring Boot BOM, so the version is pinned here. -->
+        <resilience4j.version>2.4.0</resilience4j.version>
         <!-- Bucket4j: per-IP token-bucket rate limiting on the public read API. The
              jdk17-core artifact is the JDK 17+ baseline build of the 8.x line; it is NOT
              BOM-managed, so the version is pinned here. -->
-        <bucket4j.version>8.15.0</bucket4j.version>
+        <bucket4j.version>8.23.0</bucket4j.version>
         <!-- SECURITY: Boot's BOM may lag emergency driver releases. 42.7.12 fixes
              the 2026 SCRAM CPU-DoS and channel-binding authentication issues. -->
-        <postgresql.version>42.7.12</postgresql.version>
+        <postgresql.version>42.7.15</postgresql.version>
         <!-- JaCoCo: backend line/branch coverage. Pinned here because it is NOT BOM-managed.
-             0.8.14 carries the ASM that parses the JDK 25 RUNTIME classes (v69) the agent reads
-             at load time; the emitted app bytecode stays v67 (release 23) which it instruments
-             cleanly. An older ASM (0.8.13) would blow up reading the JDK 25 runtime. -->
-        <jacoco.version>0.8.14</jacoco.version>
+             The agent needs ASM support for JDK 25 runtime classes (v69). -->
+        <jacoco.version>0.8.16</jacoco.version>
     </properties>
 
     <dependencies>
+        <!-- Versioned, checksum-validated PostgreSQL schema upgrades. Version managed by Boot. -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-flyway</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-database-postgresql</artifactId>
+        </dependency>
         <!-- REST + RestClient (the modern synchronous HTTP client, great with virtual threads) -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-web</artifactId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-restclient</artifactId>
         </dependency>
 
         <!-- Apache HttpClient 5: pooled, blocking-socket HTTP client. Spring Boot
@@ -109,12 +113,12 @@
 
         <!-- Resilience4j: @Retry + @CircuitBreaker on the upstream client calls so a
              transient blip is retried and a downed provider fails fast instead of
-             tying up the HttpClient pool. Needs spring-boot-starter-aop for its
+             tying up the HttpClient pool. Needs spring-boot-starter-aspectj for its
              annotation aspects; resilience4j-micrometer wires breaker/retry metrics
              into the existing actuator surface. -->
         <dependency>
             <groupId>io.github.resilience4j</groupId>
-            <artifactId>resilience4j-spring-boot3</artifactId>
+            <artifactId>resilience4j-spring-boot4</artifactId>
             <version>${resilience4j.version}</version>
         </dependency>
         <dependency>
@@ -124,7 +128,7 @@
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-aop</artifactId>
+            <artifactId>spring-boot-starter-aspectj</artifactId>
         </dependency>
 
         <!-- Bucket4j: in-memory per-IP token buckets behind a OncePerRequestFilter on /api/v1/**.
@@ -155,7 +159,12 @@
         <!-- Tests -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-test</artifactId>
+            <artifactId>spring-boot-starter-webmvc-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-jdbc-test</artifactId>
             <scope>test</scope>
         </dependency>
     </dependencies>

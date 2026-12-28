@@ -1,6 +1,6 @@
 package com.weathervio.api.client;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.weathervio.api.config.WeathervioProperties;
 import com.weathervio.api.exception.UpstreamException;
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;

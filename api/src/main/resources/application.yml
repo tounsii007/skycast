@@ -10,6 +10,13 @@ server:
 spring:
   application:
     name: weathervio-api
+  # Keep the existing JSON wire defaults while using Jackson 3.
+  jackson:
+    use-jackson2-defaults: true
+  # Lazy migration preserves local operation without PostgreSQL. All repositories
+  # share DatabaseMigrations, which validates/applies SQL before their first query.
+  flyway:
+    enabled: false
   # Java 21+ virtual threads — one carrier thread per upstream call, cheap fan-out.
   threads:
     virtual:
@@ -62,6 +69,103 @@ logging:
 
 # Upstream weather providers (free tier by default; commercial Open-Meteo is optional).
 skycast:
+  controlled-weather:
+    enabled: "${WEATHER_PROVIDERS_ENABLED:false}"
+    cache-only: "${WEATHER_PROVIDERS_CACHE_ONLY:false}"
+    weatherapi:
+      base-url: "${WEATHERAPI_BASE_URL:https://api.weatherapi.com/v1}"
+      per-second: "${WEATHERAPI_MAX_REQUESTS_PER_SECOND:1}"
+      per-minute: "${WEATHERAPI_MAX_REQUESTS_PER_MINUTE:30}"
+      per-hour: "${WEATHERAPI_MAX_REQUESTS_PER_HOUR:200}"
+      per-day: "${WEATHERAPI_MAX_REQUESTS_PER_DAY:2900}"
+      per-month: "${WEATHERAPI_MAX_REQUESTS_PER_MONTH:90000}"
+      days: "${WEATHERAPI_FORECAST_DAYS:3}"
+      current-minutes: "${WEATHERAPI_CURRENT_CACHE_MINUTES:55}"
+      forecast-hours: "${WEATHERAPI_FORECAST_CACHE_HOURS:6}"
+      reset-timezone: "${WEATHERAPI_MONTHLY_RESET_TIMEZONE:UTC}"
+      allow-paid-features: "${WEATHERAPI_ALLOW_PAID_FEATURES:false}"
+      allow-overage: "${WEATHERAPI_ALLOW_OVERAGE:false}"
+    sources:
+      met:
+        enabled: "${MET_ENABLED:false}"
+        license-reviewed: "${MET_LICENSE_REVIEWED:false}"
+        attribution-ready: "${MET_ATTRIBUTION_READY:false}"
+        zero-cost-verified: "${MET_ZERO_COST_VERIFIED:false}"
+        exclusive-account: "${MET_EXCLUSIVE_ACCOUNT:false}"
+        verified-at: "${MET_VERIFIED_AT:1970-01-01T00:00:00Z}"
+        verified-until: "${MET_VERIFIED_UNTIL:1970-01-01T00:00:00Z}"
+        external-units: "${MET_EXTERNAL_UNITS:-1}"
+        user-agent: "${MET_USER_AGENT:}"
+      openweather:
+        enabled: "${OPENWEATHER_ENABLED:false}"
+        license-reviewed: "${OPENWEATHER_LICENSE_REVIEWED:false}"
+        attribution-ready: "${OPENWEATHER_ATTRIBUTION_READY:false}"
+        zero-cost-verified: "${OPENWEATHER_ZERO_COST_VERIFIED:false}"
+        exclusive-account: "${OPENWEATHER_EXCLUSIVE_ACCOUNT:false}"
+        verified-at: "${OPENWEATHER_VERIFIED_AT:1970-01-01T00:00:00Z}"
+        verified-until: "${OPENWEATHER_VERIFIED_UNTIL:1970-01-01T00:00:00Z}"
+        external-units: "${OPENWEATHER_EXTERNAL_UNITS:-1}"
+        secret: "${OPENWEATHER_API_KEY:}"
+      weatherapi:
+        enabled: "${WEATHERAPI_ENABLED:false}"
+        license-reviewed: "${WEATHERAPI_LICENSE_REVIEWED:false}"
+        attribution-ready: "${WEATHERAPI_ATTRIBUTION_READY:false}"
+        zero-cost-verified: "${WEATHERAPI_ZERO_COST_VERIFIED:false}"
+        exclusive-account: "${WEATHERAPI_EXCLUSIVE_ACCOUNT:false}"
+        verified-at: "${WEATHERAPI_VERIFIED_AT:1970-01-01T00:00:00Z}"
+        verified-until: "${WEATHERAPI_VERIFIED_UNTIL:1970-01-01T00:00:00Z}"
+        external-units: "${WEATHERAPI_EXTERNAL_UNITS:-1}"
+        secret: "${WEATHERAPI_API_KEY:}"
+      visual-crossing:
+        enabled: "${VISUAL_CROSSING_ENABLED:false}"
+        license-reviewed: "${VISUAL_CROSSING_LICENSE_REVIEWED:false}"
+        attribution-ready: "${VISUAL_CROSSING_ATTRIBUTION_READY:false}"
+        zero-cost-verified: "${VISUAL_CROSSING_ZERO_COST_VERIFIED:false}"
+        exclusive-account: "${VISUAL_CROSSING_EXCLUSIVE_ACCOUNT:false}"
+        verified-at: "${VISUAL_CROSSING_VERIFIED_AT:1970-01-01T00:00:00Z}"
+        verified-until: "${VISUAL_CROSSING_VERIFIED_UNTIL:1970-01-01T00:00:00Z}"
+        external-units: "${VISUAL_CROSSING_EXTERNAL_UNITS:-1}"
+        secret: "${VISUAL_CROSSING_API_KEY:}"
+      bright-sky:
+        enabled: "${BRIGHT_SKY_ENABLED:false}"
+        license-reviewed: "${BRIGHT_SKY_LICENSE_REVIEWED:false}"
+        attribution-ready: "${BRIGHT_SKY_ATTRIBUTION_READY:false}"
+        zero-cost-verified: "${BRIGHT_SKY_ZERO_COST_VERIFIED:false}"
+        exclusive-account: "${BRIGHT_SKY_EXCLUSIVE_ACCOUNT:false}"
+        verified-at: "${BRIGHT_SKY_VERIFIED_AT:1970-01-01T00:00:00Z}"
+        verified-until: "${BRIGHT_SKY_VERIFIED_UNTIL:1970-01-01T00:00:00Z}"
+        external-units: "${BRIGHT_SKY_EXTERNAL_UNITS:-1}"
+        user-agent: "${BRIGHT_SKY_USER_AGENT:}"
+      hko:
+        enabled: "${HKO_ENABLED:false}"
+        license-reviewed: "${HKO_LICENSE_REVIEWED:false}"
+        attribution-ready: "${HKO_ATTRIBUTION_READY:false}"
+        zero-cost-verified: "${HKO_ZERO_COST_VERIFIED:false}"
+        exclusive-account: "${HKO_EXCLUSIVE_ACCOUNT:false}"
+        verified-at: "${HKO_VERIFIED_AT:1970-01-01T00:00:00Z}"
+        verified-until: "${HKO_VERIFIED_UNTIL:1970-01-01T00:00:00Z}"
+        external-units: "${HKO_EXTERNAL_UNITS:-1}"
+      nws:
+        enabled: "${NWS_ENABLED:false}"
+        license-reviewed: "${NWS_LICENSE_REVIEWED:false}"
+        attribution-ready: "${NWS_ATTRIBUTION_READY:false}"
+        zero-cost-verified: "${NWS_ZERO_COST_VERIFIED:false}"
+        exclusive-account: "${NWS_EXCLUSIVE_ACCOUNT:false}"
+        verified-at: "${NWS_VERIFIED_AT:1970-01-01T00:00:00Z}"
+        verified-until: "${NWS_VERIFIED_UNTIL:1970-01-01T00:00:00Z}"
+        external-units: "${NWS_EXTERNAL_UNITS:-1}"
+        user-agent: "${NWS_USER_AGENT:}"
+      geosphere:
+        enabled: "${GEOSPHERE_ENABLED:false}"
+        license-reviewed: "${GEOSPHERE_LICENSE_REVIEWED:false}"
+        attribution-ready: "${GEOSPHERE_ATTRIBUTION_READY:false}"
+        zero-cost-verified: "${GEOSPHERE_ZERO_COST_VERIFIED:false}"
+        exclusive-account: "${GEOSPHERE_EXCLUSIVE_ACCOUNT:false}"
+        verified-at: "${GEOSPHERE_VERIFIED_AT:1970-01-01T00:00:00Z}"
+        verified-until: "${GEOSPHERE_VERIFIED_UNTIL:1970-01-01T00:00:00Z}"
+        external-units: "${GEOSPHERE_EXTERNAL_UNITS:-1}"
+  database:
+    migrate-on-startup: ${SKYCAST_DB_MIGRATE_ON_STARTUP:false}
   user-agent: "weathervio-api/1.0 (https://weathervio.com)"
   sitemap:
     # Keep sitemap discovery aligned with the page-level noindex floor. May be raised, not lowered.

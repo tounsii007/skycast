@@ -1,6 +1,6 @@
 package com.weathervio.api.observability;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.weathervio.api.exception.GlobalExceptionHandler.ApiError;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -26,7 +26,8 @@ public class InternalApiAuthFilter extends OncePerRequestFilter {
     public static final String TOKEN_HEADER = "X-Skycast-Internal-Token";
     private static final String[] PROTECTED_ROOTS = {
             "/api/v1/places", "/api/v1/push", "/api/v1/seo", "/api/v1/stats",
-            "/api/v1/vitals", "/api/v1/feedback"
+            "/api/v1/vitals", "/api/v1/feedback", "/api/v1/controlled-weather",
+            "/api/v1/hero-images"
     };
 
     private final ObjectMapper objectMapper;

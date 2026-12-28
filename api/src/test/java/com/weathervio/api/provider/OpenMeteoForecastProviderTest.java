@@ -1,7 +1,7 @@
 package com.weathervio.api.provider;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import com.weathervio.api.client.OpenMeteoClient;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
@@ -95,6 +95,22 @@ class OpenMeteoForecastProviderTest {
         assertThat(pf.daily().get(0).sunshineHours()).isEqualTo(9.4);
         assertThat(pf.daily().get(1).sunshineHours()).isEqualTo(3.5);
         assertThat(pf.daily().get(1).snowfallSum()).isEqualTo(1.4);
+    }
+
+    @Test
+    void preservesReportedZeroSeparatelyFromMissingProbability() throws Exception {
+        JsonNode fixture = M.readTree(FIXTURE
+                .replace("[10, 5, 0]", "[null, 5, 0]")
+                .replace("[10, 60]", "[0, null]"));
+        OpenMeteoClient client = Mockito.mock(OpenMeteoClient.class);
+        Mockito.when(client.forecast(37.77, -122.42, null)).thenReturn(fixture);
+
+        ProviderForecast forecast = new OpenMeteoForecastProvider(client).fetch(37.77, -122.42);
+
+        assertThat(forecast.hourly()).extracting(ProviderForecast.Hour::precipitationProbability)
+                .containsExactly(null, 5, 0);
+        assertThat(forecast.daily()).extracting(ProviderForecast.Day::precipitationProbability)
+                .containsExactly(0, null);
     }
 
     @Test

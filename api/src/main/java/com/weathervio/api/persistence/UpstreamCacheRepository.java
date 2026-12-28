@@ -4,7 +4,7 @@ import com.zaxxer.hikari.HikariDataSource;
 import jakarta.annotation.PreDestroy;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.autoconfigure.jdbc.DataSourceProperties;
+import org.springframework.boot.jdbc.autoconfigure.DataSourceProperties;
 import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -22,7 +22,7 @@ import java.util.List;
  * each such query fetched from Open-Meteo AT MOST ONCE, ever, then served from the DB forever and
  * across replicas/restarts. Resilient by design: read/write failures are swallowed and the caller
  * falls back to the upstream, so a DB blip degrades to the L1-only behaviour rather than breaking the
- * data path. The table is created lazily &amp; idempotently, so a fresh DB needs no migration.
+ * data path. Shared Flyway migrations validate the schema before cache access.
  *
  * <h2>"Forever" hat einen Preis — hier ist er, gemessen am 02.09.2026</h2>
  *
@@ -144,10 +144,11 @@ public class UpstreamCacheRepository {
     static final int QUERY_TIMEOUT_S = 3;
 
     private final JdbcTemplate jdbc;
+    private final DatabaseMigrations migrations;
     private final HikariDataSource ownPool;
 
     @Autowired
-    public UpstreamCacheRepository(DataSourceProperties props) {
+    public UpstreamCacheRepository(DataSourceProperties props, DatabaseMigrations migrations) {
         HikariDataSource ds = new HikariDataSource();
         ds.setPoolName("cache-pool");
         ds.setJdbcUrl(props.determineUrl());
@@ -163,12 +164,14 @@ public class UpstreamCacheRepository {
         t.setQueryTimeout(QUERY_TIMEOUT_S);
         this.jdbc = t;
         this.ownPool = ds;
+        this.migrations = migrations;
     }
 
     /** Fuer Tests: ein fertiges JdbcTemplate, kein eigener Pool. */
-    UpstreamCacheRepository(JdbcTemplate jdbc) {
+    UpstreamCacheRepository(JdbcTemplate jdbc, DatabaseMigrations migrations) {
         this.jdbc = jdbc;
         this.ownPool = null;
+        this.migrations = migrations;
     }
 
     @PreDestroy
@@ -176,20 +179,9 @@ public class UpstreamCacheRepository {
         if (ownPool != null) ownPool.close();
     }
 
-    private volatile boolean tablesReady = false;
-
-    /** Create the immutable-cache table on first use (idempotent, memoized). */
+    /** Validate/apply shared migrations before cache access. */
     private void ensureTables() {
-        if (tablesReady) return;
-        jdbc.execute("""
-            CREATE TABLE IF NOT EXISTS om_immutable_cache (
-              source     TEXT        NOT NULL,
-              query_hash TEXT        NOT NULL,
-              body       TEXT        NOT NULL,
-              created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-              PRIMARY KEY (source, query_hash)
-            )""");
-        tablesReady = true;
+        migrations.ensureMigrated();
     }
 
     /** L2 read: the stored immutable body for ({@code source}, {@code hash}), or {@code null} on miss/DB error. */
@@ -200,7 +192,7 @@ public class UpstreamCacheRepository {
                     "SELECT body FROM om_immutable_cache WHERE source = ? AND query_hash = ?",
                     String.class, source, hash);
             return rows.isEmpty() ? null : rows.get(0);
-        } catch (DataAccessException e) {
+        } catch (DataAccessException | org.flywaydb.core.api.FlywayException e) {
             log.warn("upstream-cache read failed (falling back to upstream): {}", e.getMessage());
             return null;
         }
@@ -214,7 +206,7 @@ public class UpstreamCacheRepository {
                     "INSERT INTO om_immutable_cache(source, query_hash, body) VALUES (?, ?, ?) "
                             + "ON CONFLICT (source, query_hash) DO NOTHING",
                     source, hash, body);
-        } catch (DataAccessException e) {
+        } catch (DataAccessException | org.flywaydb.core.api.FlywayException e) {
             log.warn("upstream-cache write failed (ignored): {}", e.getMessage());
         }
     }

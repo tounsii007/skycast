@@ -15,9 +15,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.Callable;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 
 /**
  * Provider-agnostic forecast orchestrator. Pulls a normalized {@link ProviderForecast} from the
@@ -31,6 +35,8 @@ import java.util.concurrent.Future;
  */
 @Service
 public class ForecastService {
+
+    private static final long COMPARISON_BUDGET_NANOS = Duration.ofSeconds(2).toNanos();
 
     private final ForecastProvider primary;
     private final List<WeatherProvider> weatherProviders;
@@ -58,7 +64,9 @@ public class ForecastService {
      * the upstream's auto detection.
      */
     public ForecastResponse forecast(double lat, double lon, String tz) {
-        try (ExecutorService pool = Executors.newVirtualThreadPerTaskExecutor()) {
+        ExecutorService pool = Executors.newVirtualThreadPerTaskExecutor();
+        long comparisonDeadline = System.nanoTime() + COMPARISON_BUDGET_NANOS;
+        try {
             // Kick off every consensus reading concurrently, then fetch the primary payload on this
             // thread — the two upstream families run in parallel rather than back-to-back.
             List<Future<ProviderReading>> readingFutures = weatherProviders.stream()
@@ -66,7 +74,9 @@ public class ForecastService {
                     .toList();
 
             ProviderForecast pf = primary.fetch(lat, lon, tz);
-            return map(pf, buildComparison(pf.current().temperature(), readingFutures));
+            return map(pf, buildComparison(pf.current().temperature(), readingFutures, comparisonDeadline));
+        } finally {
+            pool.shutdownNow();
         }
     }
 
@@ -83,14 +93,15 @@ public class ForecastService {
      * (openMeteoTemp/metNoTemp pair) is preserved for the web/Flutter clients; the consensus math
      * itself is delegated to the strategy.
      */
-    private Comparison buildComparison(double primaryTemp, List<Future<ProviderReading>> readingFutures) {
+    private Comparison buildComparison(double primaryTemp, List<Future<ProviderReading>> readingFutures,
+                                       long comparisonDeadline) {
         Map<String, Double> bySource = new java.util.LinkedHashMap<>();
         List<ProviderReading> readings = new ArrayList<>();
         readings.add(new ProviderReading(primary.id(), primaryTemp, 1.0));
         bySource.put(primary.id(), primaryTemp);
 
         for (Future<ProviderReading> f : readingFutures) {
-            ProviderReading r = await(f);
+            ProviderReading r = await(f, comparisonDeadline);
             if (r != null) {
                 readings.add(r);
                 bySource.put(r.sourceId(), r.tempC());
@@ -108,11 +119,14 @@ public class ForecastService {
     /** Internal carrier pairing the DTO comparison with the contributing source-id list. */
     private record Comparison(ForecastResponse.ModelComparison model, List<String> sources) {}
 
-    private static ProviderReading await(Future<ProviderReading> f) {
+    private static ProviderReading await(Future<ProviderReading> f, long deadline) {
         try {
-            return f.get();
-        } catch (Exception e) {
-            return null; // a slow/failed second-opinion provider must not fail the forecast
+            return f.get(Math.max(0, deadline - System.nanoTime()), TimeUnit.NANOSECONDS);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            return null;
+        } catch (CancellationException | ExecutionException | TimeoutException e) {
+            return null;
         }
     }
 

@@ -28,6 +28,44 @@ import static org.springframework.test.web.client.response.MockRestResponseCreat
  * bound: a realistic multi-location query is forwarded, only a truly abusive one is refused.
  */
 class UpstreamProxyServiceTest {
+    @Test
+    void rejectedCredentialsStopRepeatedCallsWithoutBlockingOtherFamilies() {
+        RestClient.Builder builder = RestClient.builder();
+        MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();
+        UpstreamProxyService svc = new UpstreamProxyService(builder);
+        server.expect(requestTo(containsString("air-quality-api.open-meteo.com")))
+                .andRespond(org.springframework.test.web.client.response.MockRestResponseCreators
+                        .withStatus(org.springframework.http.HttpStatus.BAD_REQUEST)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .body("{\"reason\":\"The supplied API key is invalid.\"}"));
+        server.expect(requestTo(containsString("api.open-meteo.com/v1/forecast")))
+                .andRespond(withSuccess("{}", MediaType.APPLICATION_JSON));
+
+        ResponseEntity<String> first = svc.fetchAirPass("latitude=52&longitude=13");
+        ResponseEntity<String> second = svc.fetchAirPass("latitude=48&longitude=11");
+        assertThat(first.getStatusCode().value()).isEqualTo(503);
+        assertThat(second.getHeaders().getFirst("X-Upstream-Failure")).isEqualTo("configuration");
+        assertThat(second.getHeaders().getFirst("X-Upstream-Status")).isEqualTo("400");
+        assertThat(second.getBody()).doesNotContain("API key");
+        assertThat(svc.fetchForecastPass("latitude=52&longitude=13").getStatusCode().value()).isEqualTo(200);
+        server.verify();
+    }
+
+    @Test
+    void invalidCoordinatesDoNotOpenCredentialCooldown() {
+        RestClient.Builder builder = RestClient.builder();
+        MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();
+        UpstreamProxyService svc = new UpstreamProxyService(builder);
+        server.expect(requestTo(containsString("air-quality-api.open-meteo.com")))
+                .andRespond(org.springframework.test.web.client.response.MockRestResponseCreators
+                        .withStatus(org.springframework.http.HttpStatus.BAD_REQUEST)
+                        .body("latitude must be between -90 and 90"));
+        server.expect(requestTo(containsString("air-quality-api.open-meteo.com")))
+                .andRespond(withSuccess("{}", MediaType.APPLICATION_JSON));
+        assertThat(svc.fetchAirPass("latitude=999").getStatusCode().value()).isEqualTo(400);
+        assertThat(svc.fetchAirPass("latitude=52").getStatusCode().value()).isEqualTo(200);
+        server.verify();
+    }
 
     /** A realistic 200-coordinate forecast query (~4 KB) — the exact shape getBriefsSparse sends. */
     private static String multiLocationQuery(int n) {

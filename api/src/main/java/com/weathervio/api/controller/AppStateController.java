@@ -4,13 +4,18 @@ import com.weathervio.api.ApiPaths;
 import com.weathervio.api.config.StandardErrorResponses;
 import com.weathervio.api.dto.PushSubscriptionDto;
 import com.weathervio.api.persistence.AppStateRepository;
+import com.weathervio.api.persistence.VitalHistogram;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.Max;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -53,9 +58,16 @@ public class AppStateController {
         String metric = b.name() == null ? "" : b.name().toUpperCase();
         String rating = b.rating() == null ? "" : b.rating();
         Double value = b.value();
-        if (METRICS.contains(metric) && RATINGS.contains(rating) && value != null && Double.isFinite(value)) {
-            store.recordVital(metric, rating, value);
+        if (METRICS.contains(metric) && RATINGS.contains(rating) && value != null && VitalHistogram.valid(metric, value)) {
+            store.recordVital(metric, rating, value, b.routeFamily(), b.deviceClass());
         }
+    }
+
+    @GetMapping("/vitals/summary")
+    @Operation(summary = "Anonymous hourly histogram summary; p75 is an upper bucket bound")
+    public List<AppStateRepository.VitalSummary> vitalSummary(
+            @RequestParam(defaultValue = "7") @Min(1) @Max(30) int days) {
+        return store.vitalSummary(days);
     }
 
     // ── Per-place feedback ───────────────────────────────────────────────────────
@@ -82,22 +94,39 @@ public class AppStateController {
     // ── Web-Push subscriptions ───────────────────────────────────────────────────
     @PostMapping("/push/subscribe")
     @Operation(summary = "Upsert a Web-Push subscription")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void subscribe(@RequestBody PushSubscriptionDto sub) {
-        if (sub.endpoint() != null && !sub.endpoint().isBlank()) store.savePush(sub);
+    public ResponseEntity<Void> subscribe(@Valid @RequestBody PushSubscriptionDto sub) {
+        return store.savePush(sub) ? ResponseEntity.noContent().build() : ResponseEntity.status(HttpStatus.CONFLICT).build();
     }
 
-    @DeleteMapping("/push/subscribe")
-    @Operation(summary = "Remove a Web-Push subscription by endpoint")
+    @PostMapping("/push/unsubscribe")
+    @Operation(summary = "Remove a Web-Push subscription for matching credentials")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void unsubscribe(@RequestParam @NotBlank @Size(max = 512) String endpoint) {
-        store.deletePush(endpoint);
+    public void unsubscribe(@Valid @RequestBody PushCredentials credentials) {
+        store.deletePush(credentials.endpoint(), credentials.p256dh(), credentials.auth());
     }
 
     @GetMapping("/push/subscriptions")
     @Operation(summary = "All Web-Push subscriptions (the sender iterates these)")
     public List<PushSubscriptionDto> subscriptions() {
         return store.allPush();
+    }
+
+    public record PushCredentials(@NotBlank @Size(max = 512) String endpoint,
+                                  @NotBlank @Size(max = 256) String p256dh,
+                                  @NotBlank @Size(max = 256) String auth) {}
+    public record PushStatus(AppStateRepository.PushLocation location) {}
+
+    @PostMapping("/push/status")
+    @Operation(summary = "Read the subscribed location for matching browser push credentials")
+    public PushStatus pushStatus(@Valid @RequestBody PushCredentials credentials) {
+        return new PushStatus(store.pushLocation(credentials.endpoint(), credentials.p256dh(), credentials.auth()));
+    }
+
+    @DeleteMapping("/push/mark-sent")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void clearSent(@RequestParam @NotBlank @Size(max = 512) String endpoint,
+                          @RequestParam @NotBlank @Size(max = 200) String previousAlert) {
+        store.clearPushAlert(endpoint, previousAlert);
     }
 
     @PostMapping("/push/mark-sent")
@@ -110,7 +139,7 @@ public class AppStateController {
     }
 
     /** CWV beacon body. */
-    public record VitalBody(String name, String rating, Double value) {}
+    public record VitalBody(String name, String rating, Double value, String routeFamily, String deviceClass) {}
 
     /** Feedback vote body. */
     public record FeedbackBody(String slug, String countryCode, String verdict) {}

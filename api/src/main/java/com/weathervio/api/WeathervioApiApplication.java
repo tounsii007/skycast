@@ -3,7 +3,6 @@ package com.weathervio.api;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
-import org.springframework.cache.annotation.EnableCaching;
 
 /**
  * Weathervio API — a single weather-intelligence backend shared by the SKYCAST
@@ -12,7 +11,6 @@ import org.springframework.cache.annotation.EnableCaching;
  * REST surface, documented live at {@code /swagger-ui.html}.
  */
 @SpringBootApplication
-@EnableCaching
 @ConfigurationPropertiesScan
 public class WeathervioApiApplication {
 

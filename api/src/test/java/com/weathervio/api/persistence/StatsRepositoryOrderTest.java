@@ -29,7 +29,7 @@ class StatsRepositoryOrderTest {
     @Test
     void apiDeltasAreSentInKeyOrder() {
         JdbcTemplate jdbc = Mockito.mock(JdbcTemplate.class);
-        new StatsRepository(jdbc).recordApi(List.of(
+        new StatsRepository(jdbc, Mockito.mock(DatabaseMigrations.class)).recordApi(List.of(
                 new ApiDelta("location", "GET", 1, 0, 5, 0),
                 new ApiDelta("air", "POST", 1, 0, 5, 0),
                 new ApiDelta("air", "GET", 1, 0, 5, 0)));
@@ -40,7 +40,7 @@ class StatsRepositoryOrderTest {
     @Test
     void dimDeltasAreSentInKeyOrder() {
         JdbcTemplate jdbc = Mockito.mock(JdbcTemplate.class);
-        new StatsRepository(jdbc).recordDim(List.of(
+        new StatsRepository(jdbc, Mockito.mock(DatabaseMigrations.class)).recordDim(List.of(
                 new DimDelta("lang", "ja", 1, 0),
                 new DimDelta("lang", "de", 1, 0),
                 new DimDelta("device", "mobile", 1, 0)));

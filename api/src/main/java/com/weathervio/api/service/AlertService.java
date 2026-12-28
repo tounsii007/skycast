@@ -60,7 +60,7 @@ public class AlertService {
             out.add(new WeatherAlert("flood", "watch", "🌊", "Flood Watch",
                     "Heavy rainfall of %.0f mm expected today. Localized flooding possible.".formatted(today.precipitationSum())));
 
-        double maxGust = Math.max(f.current().windGusts(), today != null ? today.windSpeedMax() : 0);
+        double maxGust = Math.max(f.current().windGusts(), today != null ? today.windGustsMax() : 0);
         if (maxGust >= 60) out.add(new WeatherAlert("wind", maxGust >= 90 ? "warning" : "watch", "💨", "High Wind Advisory",
                 "Gusts up to %.0f km/h. Secure loose objects and take care driving.".formatted(maxGust)));
 

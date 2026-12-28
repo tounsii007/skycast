@@ -16,6 +16,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 /**
  * Same-shape provider passthrough so the clients route ALL weather/geocode-provider access
  * through this backend instead of calling a provider directly. Each endpoint mirrors one
@@ -137,15 +139,21 @@ public class UpstreamProxyController {
      *  public — a tile 404 as immutable for a day, an upstream 429/5xx for 60 s — so any shared cache
      *  or fetch cache in front pinned the failure instead of asking again. */
     private static final String NO_STORE = "no-store";
+    private static final List<String> PROVIDER_HEADERS = List.of(
+            "Retry-After", "X-Retryable", "X-Circuit-Open", "X-Upstream-Failure", "X-Upstream-Status");
 
     /** Re-wrap the upstream response, FORWARDING its content type (JSON for most, ATOM/XML for
      *  meteoalarm) so XML feeds are not mislabelled as JSON; short shared cache. */
     private static ResponseEntity<String> json(ResponseEntity<String> upstream) {
         MediaType ct = upstream.getHeaders().getContentType();
-        return ResponseEntity.status(upstream.getStatusCode())
+        var response = ResponseEntity.status(upstream.getStatusCode())
                 .contentType(ct != null ? ct : MediaType.APPLICATION_JSON)
                 .header("Cache-Control", upstream.getStatusCode().is2xxSuccessful()
-                        ? "public, max-age=60, s-maxage=60" : NO_STORE)
-                .body(upstream.getBody());
+                        ? "public, max-age=60, s-maxage=60" : NO_STORE);
+        for (String header : PROVIDER_HEADERS) {
+            String value = upstream.getHeaders().getFirst(header);
+            if (value != null) response.header(header, value);
+        }
+        return response.body(upstream.getBody());
     }
 }

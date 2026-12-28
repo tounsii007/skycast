@@ -1,6 +1,6 @@
 package com.weathervio.api.service;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.weathervio.api.client.OpenMeteoClient;
 import com.weathervio.api.dto.GeoPlace;
 import lombok.RequiredArgsConstructor;

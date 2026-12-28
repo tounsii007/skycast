@@ -1,5 +1,6 @@
 package com.weathervio.api.observability;
 
+import com.weathervio.api.provider.freeweather.LegacyWeatherEgress;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpRequest;
 import org.springframework.http.client.ClientHttpRequestExecution;
@@ -28,6 +29,7 @@ public class UpstreamLatencyInterceptor implements ClientHttpRequestInterceptor 
                                         @NonNull ClientHttpRequestExecution execution) throws IOException {
         long start = System.nanoTime();
         String host = request.getURI().getHost();
+        if (LegacyWeatherEgress.blocked(host)) throw new IOException("weather_egress_requires_budget");
         try {
             ClientHttpResponse response = execution.execute(request, body);
             long ms = (System.nanoTime() - start) / 1_000_000;
@@ -40,7 +42,7 @@ public class UpstreamLatencyInterceptor implements ClientHttpRequestInterceptor 
             return response;
         } catch (IOException | RuntimeException e) {
             long ms = (System.nanoTime() - start) / 1_000_000;
-            log.warn("upstream {} {} failed in {}ms: {}", request.getMethod(), host, ms, e.getMessage());
+            log.warn("upstream {} {} failed in {}ms: {}", request.getMethod(), host, ms, e.getClass().getSimpleName());
             throw e;
         }
     }

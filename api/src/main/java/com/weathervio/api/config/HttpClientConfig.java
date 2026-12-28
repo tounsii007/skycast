@@ -12,7 +12,7 @@ import org.apache.hc.core5.http.HttpResponse;
 import org.apache.hc.core5.http.protocol.HttpContext;
 import org.apache.hc.core5.util.TimeValue;
 import org.apache.hc.core5.util.Timeout;
-import org.springframework.boot.web.client.RestClientCustomizer;
+import org.springframework.boot.restclient.RestClientCustomizer;
 
 import java.time.Duration;
 import org.springframework.context.annotation.Bean;
@@ -58,6 +58,7 @@ public class HttpClientConfig {
                 .setDefaultRequestConfig(requestConfig)
                 .evictIdleConnections(TimeValue.of(pool.idleEvict()))
                 .evictExpiredConnections()
+                .disableRedirectHandling()
                 .setRetryStrategy(IO_ONLY_RETRY)
                 // A descriptive default User-Agent is required by MET Norway's ToS and polite for all.
                 .setUserAgent(props.userAgent())

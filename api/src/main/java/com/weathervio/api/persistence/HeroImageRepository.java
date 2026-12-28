@@ -19,9 +19,8 @@ import java.util.List;
  * 200 Anfragen je Stunde. Diese Tabelle ist der Boden darunter.
  *
  * WARUM HIER UND NICHT IN NEXT. ADR-0007: die Java-`api` ist die einzige Datenschicht; Next.js
- * hat keine Datenbankverbindung mehr. Dass die Tabelle lazy und idempotent entsteht
- * (CREATE TABLE IF NOT EXISTS), ist ebenfalls Hausform — eine frische Datenbank braucht keinen
- * Wanderungsschritt.
+ * hat keine Datenbankverbindung mehr. Das Schema wird durch gemeinsame
+ * versionierte Flyway-Migrationen geprueft und erweitert.
  *
  * DER SCHLUESSEL ist `<laendercode>:<slug>`, also `de:marburg` — dasselbe Paar, das die URL der
  * Ortsseite bildet. Nicht die GeoNames-Id: die `City`, mit der die SSR-Schicht arbeitet, traegt
@@ -39,46 +38,10 @@ import java.util.List;
 public class HeroImageRepository {
 
     private final JdbcTemplate jdbc;
-
-    private volatile boolean tableReady = false;
+    private final DatabaseMigrations migrations;
 
     private void ensureTable() {
-        if (tableReady) return;
-        jdbc.execute("""
-            CREATE TABLE IF NOT EXISTS location_hero_images (
-              place_key         TEXT        PRIMARY KEY,
-              provider          TEXT        NOT NULL DEFAULT '',
-              provider_image_id TEXT        NOT NULL DEFAULT '',
-              image_url         TEXT        NOT NULL DEFAULT '',
-              photographer      TEXT        NOT NULL DEFAULT '',
-              photographer_url  TEXT        NOT NULL DEFAULT '',
-              provider_url      TEXT        NOT NULL DEFAULT '',
-              width             INT         NOT NULL DEFAULT 0,
-              height            INT         NOT NULL DEFAULT 0,
-              dominant_color    TEXT        NOT NULL DEFAULT '',
-              object_position   TEXT        NOT NULL DEFAULT 'center',
-              query_used        TEXT        NOT NULL DEFAULT '',
-              title             TEXT        NOT NULL DEFAULT '',
-              quality_score     DOUBLE PRECISION NOT NULL DEFAULT 0,
-              rules_version     INT         NOT NULL DEFAULT 0,
-              verified          BOOLEAN     NOT NULL DEFAULT false,
-              place             TEXT        NOT NULL DEFAULT '',
-              last_checked_at   TIMESTAMPTZ NOT NULL DEFAULT now()
-            )""");
-        // Der Wartungslauf sucht die aeltesten Fehltreffer, um sie neu aufzuloesen: ein Ort ohne
-        // Bild heute kann in einem Jahr eines haben. Ohne diesen Index ist das ein Seq-Scan
-        // ueber die ganze Tabelle.
-        jdbc.execute(
-                "CREATE INDEX IF NOT EXISTS hero_images_misses ON location_hero_images (last_checked_at)"
-                        + " WHERE image_url = ''");
-        // Die Spalte kam spaeter dazu; eine bestehende Tabelle bekommt sie hier. ADD COLUMN IF
-        // NOT EXISTS ist idempotent, genau wie das CREATE darueber — eine frische Datenbank
-        // braucht weiterhin keinen Wanderungsschritt.
-        jdbc.execute("ALTER TABLE location_hero_images ADD COLUMN IF NOT EXISTS rules_version INT NOT NULL DEFAULT 0");
-        // Der Titel beim Anbieter. Er steht hier, damit eine spaetere Regelverschaerfung ohne
-        // Netzabruf neu urteilen kann — die Bildart erkennt man am Titel.
-        jdbc.execute("ALTER TABLE location_hero_images ADD COLUMN IF NOT EXISTS title TEXT NOT NULL DEFAULT ''");
-        tableReady = true;
+        migrations.ensureMigrated();
     }
 
     private static final RowMapper<HeroImageRow> MAPPER = (rs, i) -> new HeroImageRow(

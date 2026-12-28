@@ -1,6 +1,6 @@
 package com.weathervio.api.provider;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.weathervio.api.client.OpenMeteoClient;
 import com.weathervio.api.exception.UpstreamException;
 import org.springframework.stereotype.Component;
@@ -80,7 +80,7 @@ public class OpenMeteoForecastProvider implements ForecastProvider {
                     atIndex(h.get("temperature_2m"), k),
                     atIndex(h.get("apparent_temperature"), k),
                     intAt(h.get("weather_code"), k),
-                    intAt(h.get("precipitation_probability"), k),
+                    probabilityAt(h.get("precipitation_probability"), k),
                     atIndex(h.get("precipitation"), k),
                     boolAt(h.get("is_day"), k),
                     atIndex(h.get("wind_speed_10m"), k),
@@ -101,7 +101,7 @@ public class OpenMeteoForecastProvider implements ForecastProvider {
                     intAt(dy.get("weather_code"), k),
                     atIndex(dy.get("temperature_2m_max"), k),
                     atIndex(dy.get("temperature_2m_min"), k),
-                    intAt(dy.get("precipitation_probability_max"), k),
+                    probabilityAt(dy.get("precipitation_probability_max"), k),
                     atIndex(dy.get("precipitation_sum"), k),
                     strAt(dy.get("sunrise"), k),
                     strAt(dy.get("sunset"), k),
@@ -118,6 +118,13 @@ public class OpenMeteoForecastProvider implements ForecastProvider {
         return new ProviderForecast(
                 d(root, "latitude"), d(root, "longitude"), s(root, "timezone"),
                 current, hourly, daily);
+    }
+
+    private static Integer probabilityAt(JsonNode values, int index) {
+        JsonNode value = values == null ? null : values.get(index);
+        if (value == null || !value.isNumber()) return null;
+        double probability = value.asDouble();
+        return probability >= 0 && probability <= 100 ? (int) Math.round(probability) : null;
     }
 
     /** Rejects a missing/null/non-array expected field as an {@link UpstreamException} (→ 502). */

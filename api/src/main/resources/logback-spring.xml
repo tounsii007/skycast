@@ -14,11 +14,11 @@
   writes straight into the resolved <fileNamePattern> (…-2026-07-22.log) and switches to a
   fresh file at midnight on its own — no logrotate, no restart.
 
-  LOG_DIR defaults to /logs/api (the ./logs bind mount from docker-compose); override with the
-  LOG_DIR env var. Outside the container the folder is simply created on first write.
+  LOG_DIR defaults to logs/api relative to the working directory. Docker explicitly sets
+  /logs/api for its bind mount; local development and CI do not require a root-level folder.
 -->
 <configuration>
-  <property name="LOG_DIR" value="${LOG_DIR:-/logs/api}"/>
+  <property name="LOG_DIR" value="${LOG_DIR:-logs/api}"/>
   <property name="PATTERN"
             value="%d{yyyy-MM-dd HH:mm:ss.SSS} %5p [%X{correlationId:-}] %logger{36} - %msg%n"/>
 

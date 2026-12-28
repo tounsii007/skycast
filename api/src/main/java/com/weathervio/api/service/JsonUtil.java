@@ -1,6 +1,6 @@
 package com.weathervio.api.service;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 
 /**
  * Null-safe readers over Jackson trees — keeps the mapping in the provider adapters and the

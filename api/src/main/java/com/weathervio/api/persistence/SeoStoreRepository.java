@@ -15,7 +15,7 @@ import java.util.List;
 /**
  * SEO HISTORY STORE — nightly GSC/AdSense snapshots turned into trends. Direct port of the Next.js
  * lib/seo/seo-store SQL: the three history tables (seo_gsc_search / seo_sitemap_status / seo_adsense)
- * are created lazily & idempotently, writes are batched upserts, and the reads return raw rows (the
+ * are versioned by Flyway, writes are batched upserts, and the reads return raw rows (the
  * caller keeps the pure mover/language/coverage rollups). Only the ingest route + ops dashboard use it.
  */
 @Repository
@@ -24,34 +24,10 @@ import java.util.List;
 public class SeoStoreRepository {
 
     private final JdbcTemplate jdbc;
-
-    private volatile boolean schemaReady = false;
+    private final DatabaseMigrations migrations;
 
     private void ensureSchema() {
-        if (schemaReady) return;
-        jdbc.execute("""
-            CREATE TABLE IF NOT EXISTS seo_gsc_search (
-              date DATE NOT NULL, dim TEXT NOT NULL, key TEXT NOT NULL,
-              clicks INT NOT NULL DEFAULT 0, impressions INT NOT NULL DEFAULT 0,
-              ctr DOUBLE PRECISION NOT NULL DEFAULT 0, position DOUBLE PRECISION NOT NULL DEFAULT 0,
-              PRIMARY KEY (date, dim, key)
-            )""");
-        jdbc.execute("CREATE INDEX IF NOT EXISTS seo_gsc_search_dim_date ON seo_gsc_search (dim, date)");
-        jdbc.execute("""
-            CREATE TABLE IF NOT EXISTS seo_sitemap_status (
-              date DATE NOT NULL, sitemap TEXT NOT NULL,
-              submitted BIGINT NOT NULL DEFAULT 0, indexed BIGINT NOT NULL DEFAULT 0,
-              warnings INT NOT NULL DEFAULT 0, errors INT NOT NULL DEFAULT 0,
-              PRIMARY KEY (date, sitemap)
-            )""");
-        jdbc.execute("""
-            CREATE TABLE IF NOT EXISTS seo_adsense (
-              date DATE NOT NULL, dim TEXT NOT NULL, key TEXT NOT NULL,
-              earnings NUMERIC(12,2) NOT NULL DEFAULT 0, page_views BIGINT NOT NULL DEFAULT 0,
-              clicks BIGINT NOT NULL DEFAULT 0,
-              PRIMARY KEY (date, dim, key)
-            )""");
-        schemaReady = true;
+        migrations.ensureMigrated();
     }
 
     // ── Writes (ingest) — batched upserts ─────────────────────────────────────────

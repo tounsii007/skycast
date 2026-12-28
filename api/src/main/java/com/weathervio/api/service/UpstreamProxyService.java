@@ -74,6 +74,12 @@ public class UpstreamProxyService {
 
     private final RestClient http;
     private final String openMeteoApiKey;
+    private record AuthFailure(long until, int status) { }
+    private final java.util.concurrent.ConcurrentMap<Host, AuthFailure> authFailures =
+            new java.util.concurrent.ConcurrentHashMap<>();
+    private static final Pattern INVALID_KEY = Pattern.compile(
+            "api[ _-]?key.{0,60}(invalid|missing|expired)|(invalid|missing|expired).{0,60}api[ _-]?key",
+            Pattern.CASE_INSENSITIVE);
     /** CARTO-Basemaps-Schluessel (seit 2026 Pflicht, sonst "API KEY REQUIRED" auf jeder Kachel).
      *  Nur hier, serverseitig — er steht nie in einer Client-Adresse und nie in einem Log. */
     private final String cartoKey;
@@ -353,6 +359,11 @@ public class UpstreamProxyService {
                 && query.matches("(?i)(?:^|.*&)apikey(?:=.*)?(?:&.*|$)")) {
             return ResponseEntity.badRequest().body("{\"error\":\"reserved_parameter\"}");
         }
+        AuthFailure failure = authFailures.get(host);
+        if (failure != null) {
+            if (failure.until() > System.currentTimeMillis()) return authUnavailable(failure);
+            authFailures.remove(host, failure);
+        }
         String base = host.openMeteo
                 ? OpenMeteoUrls.endpoint(host.base, openMeteoApiKey)
                 : host.base;
@@ -368,14 +379,35 @@ public class UpstreamProxyService {
             return ResponseEntity.badRequest().body("{\"error\":\"bad_query\"}");
         }
         try {
-            return http.get()
+            ResponseEntity<String> response = http.get()
                     .uri(uri)
                     .retrieve()
                     .onStatus(status -> true, (req, res) -> { /* forward all statuses; do not throw */ })
                     .toEntity(String.class);
+            int status = response.getStatusCode().value();
+            String body = response.getBody();
+            if (host.openMeteo && (status == 401 || status == 403 || (status == 400 && body != null
+                    && INVALID_KEY.matcher(body.substring(0, Math.min(body.length(), 4096))).find()))) {
+                AuthFailure rejected = new AuthFailure(System.currentTimeMillis() + 300_000, status);
+                authFailures.put(host, rejected);
+                log.warn("Upstream credentials rejected: family={}, status={}", host, status);
+                return authUnavailable(rejected);
+            }
+            return response;
         } catch (RestClientException e) {
             throw new UpstreamException("upstream proxy failed: " + host);
         }
+    }
+
+    private ResponseEntity<String> authUnavailable(AuthFailure failure) {
+        long seconds = Math.max(1, (failure.until() - System.currentTimeMillis() + 999) / 1000);
+        return ResponseEntity.status(503).contentType(MediaType.APPLICATION_JSON)
+                .header("Cache-Control", "no-store")
+                .header("Retry-After", Long.toString(seconds))
+                .header("X-Upstream-Failure", "configuration")
+                .header("X-Upstream-Status", Integer.toString(failure.status()))
+                .header("X-Circuit-Open", Long.toString(seconds))
+                .body("{\"error\":\"upstream_configuration\"}");
     }
 
     /** MeteoAlarm legacy ATOM feed — the country slug is part of the path (no query). */
