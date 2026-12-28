@@ -32,6 +32,24 @@ const SEITEN = [
   { name: "Ortsseite", url: "/weather/germany/berlin" },
 ] as const;
 
+test("mobile weather hero leaves space for the forecast", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await seedApp(page);
+  await mockWeatherApis(page);
+  await page.goto("/");
+  const hero = page.locator("[data-weather-hero]").first();
+  await expect(hero).toBeVisible();
+  const box = await hero.boundingBox();
+  expect(box).not.toBeNull();
+  expect(box!.height).toBeLessThan(430);
+  const pressure = hero.locator("dt").filter({ hasText: "Pressure" });
+  await expect(pressure).toBeHidden();
+  await hero.getByRole("button", { expanded: false }).press("Enter");
+  await expect(pressure).toBeVisible();
+  await expect(hero.getByRole("button", { expanded: true })).toBeVisible();
+  await expect(page.locator("[class*='snap-x']").first()).toBeVisible();
+});
+
 /**
  * §26: „4–6 Stunden gleichzeitig sichtbar" auf dem Telefon.
  *
@@ -79,13 +97,7 @@ test.describe("kein waagerechtes Rollen auf schmalen Geräten", () => {
 
         // Auf den ersten Inhalt warten, der breit werden KANN: die Stundenleiste ist der
         // Kandidat, und vor ihrem Erscheinen misst der Test eine leere Seite.
-        await page
-          .locator("[class*='overflow-x-auto']")
-          .first()
-          .waitFor({ state: "attached", timeout: 20_000 })
-          .catch(() => {
-            /* eine Seite ohne Leiste ist kein Fehler — dann misst der Test eben den Rest */
-          });
+        await expect(page.locator("[class*='snap-x']").first()).toBeVisible();
 
         const { client, scroll, breiteste } = await page.evaluate(() => {
           const de = document.documentElement;

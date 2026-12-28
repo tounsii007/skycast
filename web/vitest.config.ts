@@ -6,6 +6,9 @@ export default defineConfig({
     // Default node env; component tests opt into jsdom via a
     // `// @vitest-environment jsdom` docblock at the top of the file.
     environment: "node",
+    // Several suites load the full place index. One worker bounds their combined
+    // heap on local machines; --maxWorkers can override this on larger builders.
+    maxWorkers: 1,
     include: ["src/**/*.test.ts", "src/**/*.test.tsx"],
     setupFiles: ["./src/test/setup-dom.ts"],
     // The default 5s per-test budget is fine for `vitest run`, but the v8

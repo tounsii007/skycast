@@ -9,6 +9,8 @@ import { defineConfig, devices } from "@playwright/test";
 // once before `npm run e2e` (CI installs them in its own step).
 
 const PORT = Number(process.env.E2E_PORT ?? 3333);
+const production = process.env.E2E_PRODUCTION === "1";
+const weatherFixture = process.env.E2E_WEATHER_FIXTURE === "1";
 // MUST be localhost, not 127.0.0.1: Next 16's dev server only serves the full
 // client runtime to allowed dev origins — over 127.0.0.1 the page renders
 // (SSR) but NEVER hydrates (no fibers, dead interactivity, failing HMR ws),
@@ -46,7 +48,12 @@ export default defineConfig({
     {
       name: "chromium",
       // Desktop viewport so the persistent left sidebar nav (lg:flex) is present.
-      use: { ...devices["Desktop Chrome"] },
+      use: { ...devices["Desktop Chrome"], ...(process.env.E2E_CHROME_CHANNEL ? { channel: process.env.E2E_CHROME_CHANNEL } : {}) },
+    },
+    {
+      name: "webkit",
+      use: { ...devices["Desktop Safari"] },
+      testMatch: /(?:smoke|prefs|data-tier|accessible-controls)\.spec\.ts/,
     },
   ],
 
@@ -55,9 +62,11 @@ export default defineConfig({
   // Swap to `npm run build && npm run start -- -p <PORT>` for a production-mode
   // smoke run.
   webServer: {
-    command: `npm run dev -- -p ${PORT}`,
+    command: weatherFixture ? "node scripts/local-preview.mjs"
+      : production ? `npm run start -- -p ${PORT}` : `npm run dev -- -p ${PORT}`,
+    ...(weatherFixture && { env: { LOCAL_PREVIEW_PORT: String(PORT), LOCAL_PREVIEW_BUILT: production ? "1" : "0" } }),
     url: BASE_URL,
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: process.env.E2E_REUSE_SERVER === "1" || (!weatherFixture && !process.env.CI && !production),
     timeout: 120_000,
     stdout: "ignore",
     stderr: "pipe",

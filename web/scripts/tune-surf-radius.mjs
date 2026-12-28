@@ -86,7 +86,7 @@ for (const c of NEARBY_POOL) {
 // Measured verdicts.
 const rows = [];
 for (const line of readFileSync(process.argv[2], "utf8").split("\n").slice(1)) {
-  const [chunk, url, status, robots] = line.split("\t");
+  const [, url, status, robots] = line.split("\t");
   if (!url || !url.includes("/surf-weather/")) continue;
   const weatherPath = url.replace("https://weathervio.com", "").replace("/surf-weather/", "/weather/");
   const d = dist.get(weatherPath);

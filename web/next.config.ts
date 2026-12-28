@@ -137,6 +137,9 @@ function contentSecurityPolicy(): string {
       AHREFS_ANALYTICS_ORIGIN, // the analytics.js loader
       ...(dev ? ["'unsafe-eval'"] : []),
     ],
+    // Keep inline event-handler attributes blocked even though Next's streamed
+    // App Router bootstrap scripts require the documented inline-script allowance.
+    "script-src-attr": ["'none'"],
     "style-src": ["'self'", "'unsafe-inline'"],
     // Tiles + flags are now same-origin (served by /api/tiles), so 'self' covers
     // them; data:/blob: remain for inline icons and MapLibre's blob textures.
@@ -190,6 +193,15 @@ const embedHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // The edge reuses the same HTML for browsers, search and link previews. Keep metadata
+  // in the initial head for every cache fill, including those started by a browser.
+  htmlLimitedBots: /.*/,
+  // Useful on constrained review machines: large persistent packs are optional.
+  webpack(config) {
+    if (process.env.NO_WEBPACK_FS_CACHE === "1") config.cache = false;
+    return config;
+  },
+  ...(process.env.NEXT_PUBLIC_LOCAL_PREVIEW === "1" ? { devIndicators: false as const } : {}),
   // TEMPORAER (nur zum Messen im Worktree): das node_modules ist eine Junction auf den
   // Haupt-Checkout, und Turbopack lehnt einen Symlink ab, der aus der FS-Wurzel zeigt.
   // Per Env geschaltet, damit die Datei unveraendert committet bleibt.
@@ -198,6 +210,9 @@ const nextConfig: NextConfig = {
   // Self-contained server bundle (.next/standalone/server.js) for a slim runtime
   // container image — see the root Dockerfile.
   output: "standalone",
+  outputFileTracingIncludes: {
+    "/*": ["./public/fonts/*.ttf", "./public/fonts/OFL-*.txt", "./node_modules/next/dist/compiled/@vercel/og/Geist-Regular.ttf"],
+  },
   // SSG at gazetteer scale: each build worker first inflates the ~3.5M-place SEO
   // dataset (world-places) once, so a page's FIRST render in a worker can far
   // exceed the 60s default; the sitemap chunks additionally scan the full set.
@@ -215,6 +230,8 @@ const nextConfig: NextConfig = {
   // collapses page-data collection into the main process, which DOES honor the 6 GB
   // NODE_OPTIONS cap, so a 10–11 GB builder stays green (slower, single-threaded).
   experimental: {
+    // Match the verified production setting on memory-constrained builders.
+    webpackMemoryOptimizations: true,
     // Serve app/global-not-found.tsx for URLs that match no route. REQUIRED here, not a nicety:
     // the app has TWO root layouts (app/(en) and app/(intl) — see components/shell/RootDocument),
     // and an unmatched URL belongs to neither route group. Without this flag Next falls back to

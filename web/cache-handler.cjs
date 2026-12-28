@@ -82,6 +82,7 @@ function redis() {
   try {
     const Redis = require("ioredis");
     client = new Redis(REDIS_URL, {
+      protocol: 2,
       maxRetriesPerRequest: 1,
       enableOfflineQueue: false,
       connectTimeout: 1000,

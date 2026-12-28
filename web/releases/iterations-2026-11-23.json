@@ -1,0 +1,281 @@
+{
+  "baseVersion": "1.35.79",
+  "observedProductionVersion": "1.41.36",
+  "productionSource": "resolved: authenticated root SSH, clean VPS /opt/weathervio at commit 4c00458af95baff00f5e19d8cd3640c5ace5bcda; production source reconciled in separate worktree",
+  "iterations": [
+    {
+      "id": "iteration-1",
+      "title": "Preserve last-good age across shared caches and expose upstream failures",
+      "checks": [
+        "7 targeted test files: 94 tests passed",
+        "Node syntax checks for version and live data probes"
+      ],
+      "from": "1.35.79",
+      "version": "1.35.80",
+      "completedAt": "2026-11-23T07:40:38.666Z",
+      "priority": "P1-01"
+    },
+    {
+      "id": "iteration-2",
+      "title": "Keep unavailable air and pollen readings distinct from measured zero and all-clear",
+      "checks": [
+        "7 targeted test files: 91 tests passed",
+        "Product-state dictionaries synchronized for all 34 languages"
+      ],
+      "from": "1.35.80",
+      "version": "1.35.81",
+      "completedAt": "2026-11-23T07:46:24.176Z",
+      "priority": "P1-02"
+    },
+    {
+      "id": "iteration-3",
+      "title": "Display actual forecast horizons and propagate provider identity into pages and metadata",
+      "checks": [
+        "9 targeted test files: 234 tests passed",
+        "Full TypeScript check passed",
+        "Product-state dictionaries synchronized for all 34 languages"
+      ],
+      "from": "1.35.81",
+      "version": "1.35.82",
+      "completedAt": "2026-11-23T08:02:53.909Z",
+      "priority": "P1-03"
+    },
+    {
+      "id": "iteration-4",
+      "title": "Load noncritical dashboard modules near the viewport and bound optional server readings",
+      "checks": [
+        "4 targeted test files: 20 tests passed",
+        "Production-build baseline captured in Chrome: 3880645 decoded JavaScript bytes",
+        "6 targeted test files after cancellation propagation: 65 tests passed",
+        "Webpack production build and Next TypeScript checks passed (1066 static pages, constrained detail prerender)",
+        "Chrome production-build deferred-module journey passed",
+        "Production dashboard decoded JavaScript budget: 3600000 bytes; browser journey included in the existing production CI job"
+      ],
+      "from": "1.35.82",
+      "version": "1.35.83",
+      "completedAt": "2026-11-23T08:08:45.654Z",
+      "localAssetComparison": {
+        "beforeVersion": "1.35.79",
+        "afterVersion": "1.35.83",
+        "beforeDecodedBytes": 3880645,
+        "afterDecodedBytes": 3424396,
+        "reductionPercent": 11.8,
+        "method": "Same local Chrome viewport and mocked-weather journey, captured 1500ms after hero visibility; not field Core Web Vitals"
+      },
+      "priority": "P2-01"
+    },
+    {
+      "id": "iteration-5",
+      "title": "Show local official warning status before compact country navigation and model results",
+      "checks": [
+        "4 targeted test files: warning-country HTML, warning-board, status and refresh behavior passed"
+      ],
+      "from": "1.35.83",
+      "version": "1.35.84",
+      "completedAt": "2026-11-23T08:24:04.962Z",
+      "priority": "P2-02"
+    },
+    {
+      "id": "iteration-6",
+      "title": "Provide a self-contained styled global 404 with localized navigation and a no-JavaScript fallback",
+      "checks": [
+        "Global-not-found rendering, locale and RTL tests passed",
+        "Unsupported-locale proxy tests passed",
+        "Generated not-found vocabulary matches the canonical shell in 34 languages"
+      ],
+      "from": "1.35.84",
+      "version": "1.35.85",
+      "completedAt": "2026-11-23T08:25:46.509Z",
+      "priority": "P2-03"
+    },
+    {
+      "id": "iteration-7",
+      "title": "Community feedback sample sizes and city isolation",
+      "checks": [
+        "24 tests across feedback validation, component behavior, translations and beacon API passed",
+        "Percentages withheld below 20 votes; sample counts always visible for nonempty samples",
+        "Late responses and saved votes remain isolated per city; translated sample labels in all 34 languages"
+      ],
+      "from": "1.35.85",
+      "version": "1.35.86",
+      "completedAt": "2026-11-23T08:31:31.000Z",
+      "priority": "P2-04"
+    },
+    {
+      "id": "iteration-8",
+      "priority": "P2-03",
+      "title": "Route unknown root paths to a complete 404 document before a dynamic root layout can throw",
+      "checks": [
+        "128 routing tests in 7 files passed, including real-route directory drift protection",
+        "Selected ESLint checks passed",
+        "Unknown root paths, unsupported languages and prototype property names keep their URL and use the routing-level 404; valid root routes remain routable",
+        "All four version fields agree at 1.35.87; dependency lock versions unchanged"
+      ],
+      "from": "1.35.86",
+      "version": "1.35.87",
+      "completedAt": "2026-11-23T12:14:28.934Z"
+    },
+    {
+      "id": "seo-20261202-01-data-and-claims",
+      "title": "Substantive climate indexing and truthful localized forecast metadata",
+      "checks": [
+        "119 targeted tests passed across all 34 SEO languages",
+        "TypeScript noEmit passed"
+      ],
+      "scope": [
+        "climate direct SSR loader and payload gate",
+        "actual daily horizon in city long-range metadata/body",
+        "provider-independent long-range hub copy",
+        "aviation metadata without unsupported METAR/TAF promise",
+        "runtime search ownership verification aliases"
+      ],
+      "from": "1.41.72",
+      "version": "1.41.73",
+      "completedAt": "2026-12-02T08:27:35.505Z"
+    },
+    {
+      "id": "seo-20261202-02-localized-widget",
+      "title": "Native weather widget landing pages in all 34 languages",
+      "checks": [
+        "157 routing, SSR, metadata, sitemap and widget tests passed",
+        "14 widget document, parser and qualified source-link tests passed after attribution update",
+        "TypeScript noEmit passed"
+      ],
+      "scope": [
+        "34 native widget landing pages with reciprocal canonicals and hreflang",
+        "localized controls, embeds, structured data and homepage discovery link",
+        "safe city URL parsing and HTML attribute escaping",
+        "nofollow for automatically distributed source credits"
+      ],
+      "from": "1.41.73",
+      "version": "1.41.74",
+      "completedAt": "2026-12-02T08:36:41.366Z"
+    },
+    {
+      "id": "seo-20261202-03-native-schema-and-body",
+      "title": "Localized application schema and truthful visible forecast copy",
+      "checks": [
+        "138 targeted body, schema and localization tests passed",
+        "150 final targeted tests passed after native-name and climate-heading corrections",
+        "TypeScript noEmit passed"
+      ],
+      "scope": [
+        "native WebApplication names, descriptions, feature lists and inLanguage across 34 languages",
+        "fixed 35-day promises removed from served long-range introductions, FAQ and application schema",
+        "climatology heading independent of the available forecast length",
+        "canonical shared city paths in widget examples",
+        "invalid production provider key independently diagnosed without exporting secrets"
+      ],
+      "from": "1.41.74",
+      "version": "1.41.75",
+      "completedAt": "2026-12-02T08:50:36.491Z"
+    },
+    {
+      "id": "seo-20261202-04-regression-closure",
+      "title": "SSR dictionary consistency and SEO regression corrections",
+      "checks": [
+        "479 regression tests passed across the eight previously failing files",
+        "34-language shell dictionary regenerated from the current application dictionaries"
+      ],
+      "scope": [
+        "SSR English title and subtitle match localized client copy",
+        "US English aliases the corrected English dictionary",
+        "obsolete METAR/TAF snippet entries removed rather than padded",
+        "native French typography corrected",
+        "quality-gate tests distinguish empty placeholders from usable stale payloads",
+        "existing precipitation UI test matches its displayed percentage"
+      ],
+      "from": "1.41.75",
+      "version": "1.41.76",
+      "completedAt": "2026-12-02T08:57:02.911Z"
+    },
+    {
+      "id": "localization-european-2026-12-02",
+      "title": "European localization: clearer comparison and flight states, counted labels, natural forecast wording",
+      "checks": [
+        "Three review rounds; 141 web values improved across 28 European languages; 110 selected mobile values synchronized",
+        "1148 focused web tests passed, including localization, typography, history, severe weather, long-range forecast and shared drift guards",
+        "9 Flutter localization tests passed using the existing workspace SDK",
+        "Web TypeScript and targeted Dart analysis passed",
+        "308 counted-label cases match between web and mobile",
+        "Arabic, Persian, Japanese, Chinese, Korean and Vietnamese dictionaries preserved; excluded mobile locale blocks byte-identical"
+      ],
+      "from": "1.41.76",
+      "version": "1.41.77",
+      "completedAt": "2026-12-02T15:21:12.767Z"
+    },
+    {
+      "id": "web-localization-recovery-2026-12-02",
+      "title": "Localize offline and global error states in all web languages",
+      "checks": [
+        "109 tests passed, including server-rendered error pages and offline DOM states for all 35 locale settings"
+      ],
+      "from": "1.41.77",
+      "version": "1.41.78",
+      "completedAt": "2026-12-02T15:53:13.272Z"
+    },
+    {
+      "id": "web-localization-history-copilot-2026-12-02",
+      "title": "Localize history table day headings and Copilot budget-exhaustion messages in every web language",
+      "checks": [
+        "Targeted history, chart and Copilot API tests passed",
+        "Real mocked API requests exhaust the tool budget and return localized text for all 35 locale settings"
+      ],
+      "from": "1.41.78",
+      "version": "1.41.79",
+      "completedAt": "2026-12-02T15:55:06.453Z"
+    },
+    {
+      "id": "web-localization-social-2026-12-02",
+      "title": "Localize weather-records metadata and all affected social-card templates, preserving Arabic and Persian script",
+      "checks": [
+        "187 focused tests passed including all 35 locale settings for social metadata and recovery states",
+        "Web TypeScript and ESLint passed",
+        "Real PNG samples passed for 11 scripts/languages including native Arabic and Persian; visual inspection completed",
+        "Bundled OFL Arabic font is explicitly included in standalone output tracing"
+      ],
+      "from": "1.41.79",
+      "version": "1.41.80",
+      "completedAt": "2026-12-02T16:11:03.135Z"
+    },
+    {
+      "id": "2026-12-04-map-fallback-release",
+      "title": "Weather map fallback and release identity",
+      "checks": [
+        "39 tests passed across the map, service worker, release version and typography suites"
+      ],
+      "from": "1.41.84",
+      "version": "1.41.85",
+      "completedAt": "2026-12-04T09:06:19.965Z"
+    },
+    {
+      "id": "2026-12-04-npm-ci-compatibility",
+      "title": "Strict npm installs and WetterGetter CI",
+      "checks": [
+        "Both applications passed npm 12 strict clean installs and lint",
+        "WetterGetter passed 194 tests and a production build",
+        "Weathervio passed 9847 tests and coverage thresholds"
+      ],
+      "from": "1.41.85",
+      "version": "1.41.86",
+      "completedAt": "2026-12-04T15:21:09.193Z"
+    }
+  ],
+  "productionDeployment": "Web 1.41.52 / API 1.3.8 deployed and verified; responsive audit 2026-11-24; source 62b26c0c91358d08a8401ef3cf91d54f090510fa",
+  "openProductionWork": [
+    "valid commercial Open-Meteo key unavailable",
+    "representative real-user LCP/INP samples pending",
+    "observe existing transient 429 edge load protection"
+  ],
+  "productionCandidate": {
+    "webVersion": "1.41.52",
+    "apiVersion": "1.3.8",
+    "workingCopy": ".validation-cache/production-worktree",
+    "report": "auswertung/responsive-review-2026-11-24/implementation-status.md",
+    "patch": "auswertung/responsive-review-2026-11-24/release-1.41.52.patch",
+    "deployed": true,
+    "releaseCommit": "62b26c0c91358d08a8401ef3cf91d54f090510fa",
+    "branch": "codex/production-review-1.41.50",
+    "deploymentReceipt": "auswertung/responsive-review-2026-11-24/deployment-1.41.52.json"
+  }
+}

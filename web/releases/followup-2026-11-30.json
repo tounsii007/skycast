@@ -1,0 +1,31 @@
+{
+  "version": "1.41.60",
+  "previousVersion": "1.41.59",
+  "completedAt": "2026-12-01T09:30:55.258966+00:00",
+  "productionDeployment": false,
+  "validationSummary": "auswertung/optimization-2026-11-29/nov30-summary.json",
+  "fixes": [
+    "Next-hours summary accepts UTC and explicit offsets, rejects mixed/invalid clocks, and includes the complete final-hour interval.",
+    "Already cancelled SSR requests neither fetch nor wait indefinitely for a semaphore permit.",
+    "Search results belong to the current query, language and location context; superseded completions cannot replace current results.",
+    "IME confirmation keys do not select a place or close the search.",
+    "Forecast, history, aviation and long-range hooks ignore obsolete successful requests after a place change.",
+    "Temperature curves and value labels are visible in SSR and hydrate identically under reduced motion.",
+    "Favorite accessible labels use the locale-specific separator, including French protected spacing.",
+    "Windows-compatible source guards and LF shebang handling restore two previously failing suites.",
+    "Validation defaults use one Vitest worker, a reproducible 4 GiB typecheck command and a 6 GiB local-preview heap ceiling."
+  ],
+  "checks": {
+    "canonicalRegressionTests": 110,
+    "candidateRegressionTests": 97,
+    "browserCases": 26,
+    "controlsE2ECases": 6,
+    "typecheck": "both passed",
+    "eslint": "passed"
+  },
+  "remaining": [
+    "Live provider acceptance requires a valid commercial Open-Meteo key (previously confirmed unavailable).",
+    "No new standalone production runtime build/package was produced in this follow-up. The earlier 1.41.58 sample ZIP remains historical.",
+    "Physical-device/screen-reader checks and real-user performance measurements remain separate acceptance work."
+  ]
+}

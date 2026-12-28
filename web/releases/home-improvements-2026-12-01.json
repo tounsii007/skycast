@@ -1,0 +1,91 @@
+{
+  "baseVersion": "1.41.60",
+  "productionDeployment": false,
+  "iterations": [
+    {
+      "id": "1",
+      "version": "1.41.61",
+      "completedAt": "2026-12-01T10:03:10.684868+00:00",
+      "title": "Consistent rain estimates and recommended windows; keyboard hour selection",
+      "findings": [
+        "F1",
+        "F5",
+        "F7"
+      ],
+      "checks": [
+        "17 candidate tests passed",
+        "17 canonical tests passed",
+        "Changed candidate source passed ESLint"
+      ],
+      "productionDeployment": false
+    },
+    {
+      "id": "2",
+      "version": "1.41.62",
+      "completedAt": "2026-12-01T10:15:49.239503+00:00",
+      "title": "Responsive text sizing, readable details and visible mobile wind notes",
+      "findings": [
+        "F2",
+        "F4",
+        "F6"
+      ],
+      "checks": [
+        "12 candidate tests passed",
+        "12 canonical tests passed",
+        "Phone light, desktop dark and final 200% root text browser checks passed without horizontal overflow or axe violations"
+      ],
+      "productionDeployment": false
+    },
+    {
+      "id": "3",
+      "version": "1.41.63",
+      "completedAt": "2026-12-01T10:25:15.746542+00:00",
+      "title": "Compact overview, integrated hourly brief, extended forecast link and readable attribution",
+      "findings": [
+        "F3",
+        "F9"
+      ],
+      "checks": [
+        "31 candidate tests passed",
+        "Canonical component tests passed after compact-mode expectation recheck (12 CurrentHero tests)",
+        "390px, 320px and desktop dark browser checks: no overflow, page errors or axe violations; translated toggle corrected afterwards and covered by tests"
+      ],
+      "productionDeployment": false
+    },
+    {
+      "id": "4",
+      "version": "1.41.64",
+      "completedAt": "2026-12-01T10:31:39.685086+00:00",
+      "title": "Conditional radar loading and resilient selection after forecast refresh",
+      "findings": [
+        "F8",
+        "additional refreshed-hour selection bug"
+      ],
+      "checks": [
+        "61 focused candidate tests passed",
+        "Candidate TypeScript check passed",
+        "Changed candidate TypeScript/TSX lint passed without warnings",
+        "13 Chrome scenarios passed page-error, overflow and axe checks; dry radar chunk absent and rainy radar chunk requested"
+      ],
+      "productionDeployment": false
+    },
+    {
+      "id": "5",
+      "version": "1.41.65",
+      "completedAt": "2026-12-01T10:38:08.201773+00:00",
+      "title": "Container-based header reflow and scalable location heading",
+      "findings": [
+        "F2",
+        "F6 visual polish"
+      ],
+      "checks": [
+        "18 hero tests passed in both checkouts",
+        "Changed hero lint passed in both checkouts",
+        "10 Chrome cases passed, including 200% root text, all target widths, both themes, RTL keys and stacked large-text header",
+        "6 final WebKit cases passed, including large-text reflow, both themes and RTL keys"
+      ],
+      "productionDeployment": false
+    }
+  ],
+  "latestVersion": "1.41.65"
+}

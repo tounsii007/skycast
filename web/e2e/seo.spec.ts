@@ -19,11 +19,17 @@ test.describe("crawl plumbing", () => {
     // Needs the Postgres place store (cityChunkCount keyset counting) — set
     // E2E_DB=1 in environments where the DB is provisioned and healthy.
     test.skip(process.env.E2E_DB !== "1", "requires the Postgres place store");
-    const res = await request.get("/sitemap-index.xml");
+    const res = await request.get("/sitemap.xml", { maxRedirects: 0 });
     expect(res.status()).toBe(200);
     const body = await res.text();
     expect(body).toContain("<sitemapindex");
     expect(body).toContain("<loc>");
+  });
+
+  test("the legacy sitemap path redirects permanently to the canonical index", async ({ request }) => {
+    const res = await request.get("/sitemap-index.xml", { maxRedirects: 0 });
+    expect(res.status()).toBe(308);
+    expect(res.headers().location).toMatch(/\/sitemap\.xml$/);
   });
 
   test("the PWA manifest is served with app identity + icons", async ({ request }) => {
@@ -37,6 +43,24 @@ test.describe("crawl plumbing", () => {
 });
 
 test.describe("page-level SEO", () => {
+  test("city response contains SEO markup before browser scripts run", async ({ request }) => {
+    const path = "/de/weather/germany/berlin";
+    const response = await request.get(path, { maxRedirects: 0 });
+    expect(response.status()).toBe(200);
+    const html = await response.text();
+    const markup = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+
+    expect(markup).toMatch(/<html\b[^>]*\blang="de-DE"/i);
+    expect(markup).toMatch(/<title>[^<]*Berlin[^<]*<\/title>/i);
+    expect(markup).toMatch(/<h1\b[^>]*>[^<]*Berlin[^<]*<\/h1>/i);
+    expect(markup).toMatch(/<meta\b[^>]*\bname="description"[^>]*>/i);
+    expect(markup).toMatch(/<link\b[^>]*\brel="canonical"[^>]*\/de\/weather\/germany\/berlin"/i);
+
+    const structuredData = [...html.matchAll(/<script\b[^>]*\btype="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
+    expect(structuredData.length).toBeGreaterThan(0);
+    for (const [, body] of structuredData) expect(() => JSON.parse(body)).not.toThrow();
+  });
+
   test("city page emits canonical + JSON-LD", async ({ page }) => {
     await seedApp(page);
     await mockWeatherApis(page);
@@ -80,9 +104,11 @@ test.describe("page-level SEO", () => {
     expect(res?.status()).toBe(404);
   });
 
-  test("the homepage OG card endpoint responds with an image", async ({ request }) => {
-    const res = await request.get("/opengraph-image");
-    expect(res.status()).toBe(200);
-    expect(res.headers()["content-type"] ?? "").toContain("image/");
+  test("the homepage social card endpoints respond with images", async ({ request }) => {
+    for (const path of ["/opengraph-image", "/twitter-image"]) {
+      const res = await request.get(path);
+      expect(res.status(), path).toBe(200);
+      expect(res.headers()["content-type"] ?? "", path).toContain("image/png");
+    }
   });
 });
