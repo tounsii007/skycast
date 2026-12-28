@@ -2,7 +2,9 @@ import 'dart:convert';
 import 'dart:ui' show PlatformDispatcher;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/network/json_cache.dart';
+import '../../../../core/network/warnings_api.dart';
 import '../../../../core/providers/app_providers.dart';
+import '../../../../core/config/app_config.dart';
 import '../../../../core/l10n/locale_provider.dart';
 import '../../../../core/utils/units.dart';
 import '../../../severe/domain/official_warning.dart';
@@ -195,6 +197,7 @@ const forecastTag = 'forecast';
 /// never triggers a redundant refetch. Falls back to the last good copy when the
 /// network fails, reporting its age so the home screen can say so.
 final forecastProvider = FutureProvider<Forecast>((ref) async {
+  if (AppConfig.controlledWeather) throw UnsupportedError('legacy_forecast_unavailable');
   final (lat, lon) = ref.watch(selectedPlaceProvider.select((p) => (p.latitude, p.longitude)));
   final hit = await ref.read(jsonCacheProvider).model<Forecast>(
         JsonCache.placeKey('forecast', lat, lon),
@@ -211,11 +214,15 @@ final forecastProvider = FutureProvider<Forecast>((ref) async {
 /// failure, so the severe screen / notifications fall back to derived estimates.
 /// Watches only the coordinates + language, so a language-only re-localization of
 /// the place text doesn't refetch.
-final officialWarningsProvider = FutureProvider<List<OfficialWarning>>((ref) async {
+final officialWarningsResultProvider = FutureProvider<OfficialWarningsResult>((ref) async {
   final place = ref.watch(selectedPlaceProvider);
   final lang = ref.watch(localeProvider)?.languageCode ??
       PlatformDispatcher.instance.locale.languageCode;
-  return ref.read(warningsApiProvider).fetch(place, lang);
+  return ref.read(warningsApiProvider).fetchResult(place, lang);
+});
+
+final officialWarningsProvider = FutureProvider<List<OfficialWarning>>((ref) async {
+  return (await ref.watch(officialWarningsResultProvider.future)).warnings;
 });
 
 /// Screen tag for air quality. Separate from [forecastTag]: the two come from
@@ -223,6 +230,7 @@ final officialWarningsProvider = FutureProvider<List<OfficialWarning>>((ref) asy
 const airQualityTag = 'air';
 
 final airQualityProvider = FutureProvider<AirQuality>((ref) async {
+  if (AppConfig.controlledWeather) throw UnsupportedError('air_data_unavailable');
   final (lat, lon) = ref.watch(selectedPlaceProvider.select((p) => (p.latitude, p.longitude)));
   final hit = await ref.read(jsonCacheProvider).model<AirQuality>(
         JsonCache.placeKey('aqi', lat, lon),

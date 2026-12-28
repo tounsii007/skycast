@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'plural.dart';
 import 'strings_generated.dart';
 import 'activity_strings.dart';
 import 'besttime_strings.dart';
@@ -71,6 +72,9 @@ class AppLocalizations {
       feedbackStrings['en']?[key] ??
       floodStrings['en']?[key] ??
       key;
+
+  /// Resolve the shared CLDR forms syntax before displaying a counted label.
+  String counted(String key, num count) => formatCounted(t(key), code, count);
 }
 
 extension AppLocalizationsX on BuildContext {

@@ -51,6 +51,7 @@ dependencies:
   timezone: ^0.11.0
   flutter_timezone: ^5.1.0
   share_plus: ^13.1.0
+  url_launcher: ^6.3.2
   package_info_plus: ^10.1.0
 
   # Native home-screen / lock-screen widgets (Android AppWidget + iOS WidgetKit),
@@ -68,3 +69,4 @@ flutter:
     - assets/travel_data.json
     - assets/world_cities.json
     - assets/country_outlines.json
+    - assets/openweather.png

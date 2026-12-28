@@ -4,7 +4,13 @@ Ausgangspunkt: Mobile war bei **v1.14.2+62** (29.06.2026) eingefroren; Web ist s
 funktional weitergezogen. Diese Roadmap holt die funktionalen Lücken nach und härtet/
 modernisiert die App in vielen kleinen, jeweils grün getesteten & gepushten Iterationen.
 
-**Stand 28.09.2026 — v1.58.8+150.** Diese Datei stand monatelang falsch: sie führte 17
+**Historischer Release-Stand 28.09.2026 — v1.58.8+150.**
+
+**Lokale Ergänzung 22.11.2026:** Wind-Partikel, Warnstatus und konfigurierbare
+Erinnerungen sind implementiert und gezielt getestet. Dieser Arbeitsstand ist noch
+nicht veröffentlicht; die frühere Blockade der Windrichtung ist behoben.
+
+**Frühere Bewertung:** Diese Datei stand monatelang falsch: sie führte 17
 Punkte als offen, von denen 14 nachweisbar ausgeliefert waren — der Nowcast-Blend, das
 Genauigkeits-Feedback, die ganze Compare-Ansicht. Eine Roadmap, die Fertiges als offen
 führt, kostet mehr als eine, die gar nicht existiert: sie lässt dieselbe Arbeit zweimal
@@ -50,8 +56,9 @@ Gate pro Iteration: `flutter analyze` sauber + `flutter test` grün + Version-Bu
       (`cities_screen.dart:128–143`).
 - [x] **Style-Picker-Thumbnails** — eine echte z3-Kachel je Stil als Vorschau
       (`basemaps.dart:111`), an denselben Tag gebunden wie der Stil selbst.
-- [ ] Wind-Partikel — WEITER BLOCKIERT, und zwar an der Datenschicht: `CurrentBrief` trägt
-      keine Windrichtung. Das ist eine DTO-Erweiterung im Backend, keine UI-Aufgabe.
+- [x] Wind-Partikel — lokal implementiert: `wind_particle_layer.dart`, optionale
+      Windrichtung in `CurrentBrief`, `wind_vector.dart`; 22.11.2026 gezielt geprüft
+      mit Windvektor- und Karten-Widget-Tests. Noch keine Aussage über einen Store-Release.
 
 ## Phase 4 — Home-Dashboard — ABGESCHLOSSEN
 - [x] **48h-Ribbon** — `weather/domain/dayparts.dart` + `next_hours_card.dart`.

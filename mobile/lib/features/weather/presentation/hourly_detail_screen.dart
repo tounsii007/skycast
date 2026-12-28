@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
+import '../../../core/config/app_config.dart';
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/units.dart';
@@ -15,6 +16,7 @@ import '../../../shell/view_links.dart';
 import '../domain/entities/weather_entities.dart';
 import '../domain/hourly_export.dart';
 import 'providers/weather_providers.dart';
+import 'widgets/controlled_forecast_panel.dart';
 
 /// Full 48-hour hourly table with a CSV share/export action — the mobile counterpart of
 /// the web HourlyTable + HourlyExportMenu. Every field per hour, progressively scrollable,
@@ -25,6 +27,13 @@ class HourlyDetailScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
+    if (AppConfig.controlledWeather) {
+      return ViewScaffold(
+        icon: Icons.table_rows_rounded,
+        title: l.t('title.hourlyDetail'),
+        children: const [ControlledForecastPanel(onlyHours: true)],
+      );
+    }
     final units = ref.watch(unitsProvider);
     final async = ref.watch(forecastProvider);
     final forecast = async.asData?.value;

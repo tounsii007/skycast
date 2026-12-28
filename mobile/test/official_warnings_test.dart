@@ -75,6 +75,16 @@ void main() {
   });
 
   group('WarningsApi.fetch', () {
+    test('keeps partial warnings and never treats missing status as an all-clear', () async {
+      final partial = WarningsApi(_FakeDio((_, _) => {'status': 'partial', 'warnings': [_warn({})]}));
+      final result = await partial.fetchResult(_place, 'de');
+      expect(result.status, WarningStatus.partial);
+      expect(result.warnings, hasLength(1));
+      final legacy = WarningsApi(_FakeDio((_, _) => {'warnings': []}));
+      expect((await legacy.fetchResult(_place, 'de')).status, WarningStatus.unavailable);
+      final unsupported = WarningsApi(_FakeDio((_, _) => {'status': 'unsupported', 'warnings': []}));
+      expect((await unsupported.fetchResult(_place, 'de')).status, WarningStatus.unsupported);
+    });
     test('sends country code + lang + admin1 and parses warnings', () async {
       final dio = _FakeDio((url, q) => {
             'warnings': [_warn({}), _warn({'id': 'w2', 'severity': 'watch'})],

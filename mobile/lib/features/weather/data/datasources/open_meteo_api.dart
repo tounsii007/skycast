@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import '../../../../core/network/dio_client.dart';
 import '../../../../core/network/upstream.dart';
 import '../../../../core/utils/json.dart';
+import '../../../../core/utils/wind_vector.dart';
 import '../../domain/entities/weather_entities.dart';
 import 'forecast_blend.dart';
 import 'nowcast_blend.dart';
@@ -186,7 +187,7 @@ class OpenMeteoApi {
     final data = await client.getJson(_forecast, query: {
       'latitude': lat,
       'longitude': lon,
-      'current': 'temperature_2m,apparent_temperature,weather_code,is_day,wind_speed_10m,relative_humidity_2m,cloud_cover',
+      'current': 'temperature_2m,apparent_temperature,weather_code,is_day,wind_speed_10m,wind_direction_10m,relative_humidity_2m,cloud_cover',
       'daily': 'uv_index_max,precipitation_probability_max,temperature_2m_max,temperature_2m_min',
       'models': _modelsParam, // single-location brief → multi-model blend (graceful fallback)
       'timezone': 'auto',
@@ -200,6 +201,7 @@ class OpenMeteoApi {
     }
 
     return CurrentBrief(
+      windDirection: parseWindDirection(firstOf(c, 'wind_direction_10m', _models)),
       temperature: blendScalar(c, 'temperature_2m', _models),
       apparentTemperature: blendScalar(c, 'apparent_temperature', _models),
       weatherCode: blendCodeScalar(c, 'weather_code', _models),
@@ -224,7 +226,7 @@ class OpenMeteoApi {
     final data = await client.getJson(_forecast, query: {
       'latitude': coords.map((c) => c[0].toStringAsFixed(4)).join(','),
       'longitude': coords.map((c) => c[1].toStringAsFixed(4)).join(','),
-      'current': 'temperature_2m,apparent_temperature,weather_code,is_day,wind_speed_10m,relative_humidity_2m,cloud_cover',
+      'current': 'temperature_2m,apparent_temperature,weather_code,is_day,wind_speed_10m,wind_direction_10m,relative_humidity_2m,cloud_cover',
       'daily': 'uv_index_max,precipitation_probability_max,temperature_2m_max,temperature_2m_min',
       'timezone': 'auto',
       'forecast_days': 1,
@@ -237,6 +239,7 @@ class OpenMeteoApi {
         final c = m['current'] as Map<String, dynamic>;
         final dy = m['daily'] as Map<String, dynamic>;
         out.add(CurrentBrief(
+          windDirection: parseWindDirection(c['wind_direction_10m']),
           temperature: _d(c['temperature_2m']),
           apparentTemperature: _d(c['apparent_temperature']),
           weatherCode: _i(c['weather_code']),

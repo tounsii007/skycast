@@ -122,7 +122,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
     final tempTrend = t.tempChange > 0.5 ? (l.t('hist.warming'), AppColors.hot) : t.tempChange < -0.5 ? (l.t('hist.cooling'), AppColors.cold) : (l.t('hist.steady'), AppColors.inkSoft);
     final windTrend = t.windChange > 1 ? (l.t('hist.windier'), AppColors.warning) : t.windChange < -1 ? (l.t('hist.calmer'), AppColors.success) : (l.t('hist.steady'), AppColors.inkSoft);
     return MetricGrid([
-      _stat('${t.count}', l.t('hist.windowDays'), AppColors.ink),
+      _stat('${t.count}', l.counted('hist.windowDays', t.count), AppColors.ink),
       _stat(fmtTemp(t.meanTemp, units), l.t('hist.avg'), AppColors.accent),
       _stat(tempTrend.$1, l.t('hist.temperature'), tempTrend.$2),
       _stat(windTrend.$1, l.t('m.wind'), windTrend.$2),

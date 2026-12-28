@@ -28,6 +28,7 @@ import '../data/world_cities.dart';
 import '../domain/basemaps.dart';
 import '../domain/map_field.dart';
 import '../domain/isotherms.dart';
+import 'wind_particle_layer.dart';
 
 /// Below this zoom the map labels switch from cities to countries (web COUNTRY_ZOOM).
 const _countryZoom = 5.2;
@@ -425,6 +426,12 @@ class _CitiesScreenState extends ConsumerState<CitiesScreen> {
                 // Isotherm contour lines on top of the temperature raster.
                 if (_overlay == MapOverlay.temp && _isotherms.isNotEmpty)
                   _IsothermLayer(_isotherms, units),
+                if (_overlay == MapOverlay.wind)
+                  WindParticleLayer(samples: [
+                    for (final mark in _marks)
+                      if (mark.brief.windDirection != null)
+                        (lat: mark.city.lat, lon: mark.city.lon, speed: mark.brief.windSpeed, direction: mark.brief.windDirection!),
+                  ]),
                 // Ambient weather animation — only in the calm "none" overlay, so
                 // it never competes with radar / satellite / field overlays.
                 if (_overlay == MapOverlay.none && fc != null)

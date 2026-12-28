@@ -23,6 +23,8 @@ import '../../weather/presentation/providers/weather_providers.dart';
 import '../domain/alerts.dart';
 import '../domain/hazards.dart';
 import '../domain/official_warning.dart';
+import '../../../core/network/warnings_api.dart';
+import '../../../core/l10n/product_states.dart';
 
 class SevereScreen extends ConsumerWidget {
   const SevereScreen({super.key});
@@ -35,6 +37,8 @@ class SevereScreen extends ConsumerWidget {
     final air = ref.watch(airQualityProvider).asData?.value;
     final alerts = forecast == null ? <WeatherAlert>[] : deriveAlerts(forecast, air);
     final official = ref.watch(officialWarningsProvider).asData?.value ?? const <OfficialWarning>[];
+    final warningState = ref.watch(officialWarningsResultProvider);
+    final warningStatus = warningState.asData?.value.status;
 
     return ViewScaffold(
       icon: Icons.warning_amber_rounded,
@@ -46,6 +50,7 @@ class SevereScreen extends ConsumerWidget {
       onRefresh: () async {
         ref.invalidate(forecastProvider);
         ref.invalidate(airQualityProvider);
+        ref.invalidate(officialWarningsResultProvider);
         await ref.read(forecastProvider.future);
       },
       note: forecast == null ? null : FreshnessNote(l.t('severe.source')),
@@ -54,6 +59,21 @@ class SevereScreen extends ConsumerWidget {
         links: relatedTo(context, AppView.severe),
       ),
       children: [
+          if (warningStatus != WarningStatus.ok) ...[
+            Text(productState(l.code, warningState.isLoading ? 'loadingWarnings' : switch (warningStatus) {
+              WarningStatus.partial => 'warningsPartial',
+              WarningStatus.unsupported => 'warningsUnsupported',
+              _ => 'warningsUnavailable',
+            })),
+            if (!warningState.isLoading && warningStatus != WarningStatus.unsupported)
+              TextButton(onPressed: () => ref.invalidate(officialWarningsResultProvider), child: Text(productState(l.code, 'retry'))),
+            const SizedBox(height: 16),
+          ],
+          if (official.isNotEmpty) ...[
+            SectionHeading(l.t('sec.officialWarnings'), top: 0),
+            ...official.asMap().entries.map((e) => _officialCard(l, e.value, e.key)),
+            const SizedBox(height: 22),
+          ],
           // A failed forecast used to spin here for ever: the screen read only the data
           // case, so an error and a still-loading load looked identical — and this is
           // the screen a user opens BECAUSE they expect bad weather.
@@ -75,15 +95,9 @@ class SevereScreen extends ConsumerWidget {
             const SizedBox(height: 16),
             _stormMotion(l, forecast),
             const SizedBox(height: 16),
-            // OFFICIAL government warnings first — these are real, not estimates.
-            if (official.isNotEmpty) ...[
-              SectionHeading(l.t('sec.officialWarnings'), top: 0),
-              ...official.asMap().entries.map((e) => _officialCard(l, e.value, e.key)),
-              const SizedBox(height: 22),
-            ],
             _disclaimer(l),
             const SizedBox(height: 16),
-            if (alerts.isEmpty && official.isEmpty)
+            if (alerts.isEmpty && official.isEmpty && warningStatus == WarningStatus.ok)
               _allClear(l)
             else if (alerts.isNotEmpty) ...[
               SectionHeading(l.t('sec.activeAlerts'), top: 0),

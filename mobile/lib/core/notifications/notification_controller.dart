@@ -10,6 +10,8 @@ import '../l10n/locale_provider.dart';
 import '../../core/utils/units.dart';
 import '../l10n/app_localizations.dart';
 import '../providers/app_providers.dart';
+import 'briefing_preferences.dart';
+import 'briefing_copy.dart';
 
 /// Invisible host that bridges live weather data to the [NotificationService].
 ///
@@ -17,8 +19,7 @@ import '../providers/app_providers.dart';
 ///  - listens to [forecastProvider] + [airQualityProvider] and, whenever fresh
 ///    data arrives, recomputes [deriveAlerts] and calls `syncAlerts` (which
 ///    dedupes, so a steady alert won't re-notify every refresh);
-///  - schedules the daily briefing once, after the first forecast loads, using
-///    the last-known place + that forecast.
+///  - maintains a localized daily reminder without repeating stale forecasts.
 ///
 /// Side effects live in `ref.listen` callbacks and a post-frame hook — never in
 /// `build()` per frame — so home_screen's per-frame alert rebuild is unaffected.
@@ -32,12 +33,16 @@ class NotificationController extends ConsumerStatefulWidget {
 }
 
 class _NotificationControllerState extends ConsumerState<NotificationController> {
-  bool _briefingScheduled = false;
+  String? _briefingKey;
+  Future<void> _briefingQueue = Future<void>.value();
 
-  /// Morning-briefing fire time (local). 7:00 is a sensible default; a future
-  /// settings toggle can make this user-configurable.
-  static const _briefingHour = 7;
-  static const _briefingMinute = 0;
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _syncBriefing();
+    });
+  }
 
   String _t(String key) => AppLocalizations(_lang).t(key);
 
@@ -53,7 +58,6 @@ class _NotificationControllerState extends ConsumerState<NotificationController>
     final service = ref.read(notificationServiceProvider);
     // Raise notifications for newly-appeared alerts (deduped inside the service).
     service.syncAlerts(alerts, _t, placeName: place.name);
-    _maybeScheduleBriefing(forecast, alerts);
     _refreshWidget();
   }
 
@@ -67,33 +71,28 @@ class _NotificationControllerState extends ConsumerState<NotificationController>
     WidgetSync.update(f, ref.read(selectedPlaceProvider), ref.read(unitsProvider), _lang);
   }
 
-  void _maybeScheduleBriefing(Forecast forecast, List<WeatherAlert> alerts) {
-    if (_briefingScheduled) return;
-    _briefingScheduled = true;
-    final place = ref.read(selectedPlaceProvider);
+  void _syncBriefing() {
+    final prefs = ref.read(briefingPreferencesProvider);
+    final copy = briefingCopy[_lang] ?? briefingCopy['en']!;
+    final key = '${prefs.enabled}:${prefs.minutes}:$_lang';
+    if (key == _briefingKey) return;
+    _briefingKey = key;
     final service = ref.read(notificationServiceProvider);
-    service.scheduleDailyBriefing(
-      hour: _briefingHour,
-      minute: _briefingMinute,
-      title: '${_t('sec.aiSummary')} · ${place.name}',
-      body: _briefingBody(forecast, alerts),
-    );
-  }
-
-  /// Compact, dependency-free briefing line built from the forecast + derived
-  /// alerts, localized via the existing alert/label keys. Deliberately does NOT
-  /// touch the copilot engine so the two features stay decoupled.
-  String _briefingBody(Forecast forecast, List<WeatherAlert> alerts) {
-    if (forecast.daily.isEmpty) {
-      return _t('lbl.today');
-    }
-    final today = forecast.daily.first;
-    final hi = today.tempMax.round();
-    final lo = today.tempMin.round();
-    final headline = alerts.isEmpty
-        ? _t('lbl.allClear')
-        : '${alerts.first.icon} ${_t(alerts.first.titleKey)}';
-    return '$headline · ${_t('lbl.today')} $hi° / $lo°';
+    // Serialize changes so a slow old schedule cannot overwrite a later disable.
+    _briefingQueue = _briefingQueue.then((_) async {
+      if (!prefs.enabled) {
+        await service.cancelDailyBriefing();
+      } else {
+        await service.scheduleDailyBriefing(
+          hour: prefs.minutes ~/ 60,
+          minute: prefs.minutes % 60,
+          title: copy.$1,
+          body: copy.$2,
+        );
+      }
+    }).catchError((Object error) {
+      if (_briefingKey == key) _briefingKey = null;
+    });
   }
 
   @override
@@ -121,6 +120,7 @@ class _NotificationControllerState extends ConsumerState<NotificationController>
     // Reformat the widget when the user switches units or language (no refetch).
     ref.listen<UnitSystem>(unitsProvider, (_, _) => _refreshWidget());
     ref.listen<Locale?>(localeProvider, (_, _) => _refreshWidget());
+    ref.listen<BriefingPreferences>(briefingPreferencesProvider, (_, _) => _syncBriefing());
 
     return widget.child;
   }

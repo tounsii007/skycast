@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 /// Build-time configuration read from `--dart-define` environment values.
 ///
 /// Nothing here is a committed secret: the API key defaults to empty, and the
@@ -55,6 +57,11 @@ class AppConfig {
   static const String webBase = String.fromEnvironment(
     'WEATHERVIO_WEB',
     defaultValue: origin,
+  );
+
+  static const controlledWeather = bool.fromEnvironment(
+    'WEATHERVIO_CONTROLLED_WEATHER',
+    defaultValue: kReleaseMode,
   );
 
   /// Anthropic Messages endpoint the [LlmCopilotBackend] POSTs to. Defaults to the

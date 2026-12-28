@@ -360,6 +360,8 @@ class PollenForecast {
 }
 
 class CurrentBrief {
+  /// Meteorological direction (degrees FROM); null when the source omits it.
+  final double? windDirection;
   final double temperature;
   final double apparentTemperature;
   final int weatherCode;
@@ -372,6 +374,7 @@ class CurrentBrief {
   final double tempMin;
   final int cloudCover; // % — drives the "sunniest" travel sort + clouds field
   const CurrentBrief({
+    this.windDirection,
     required this.temperature,
     required this.apparentTemperature,
     required this.weatherCode,

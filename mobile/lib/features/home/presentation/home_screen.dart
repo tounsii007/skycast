@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
+import '../../../core/config/app_config.dart';
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/flag.dart';
@@ -17,6 +18,8 @@ import '../../severe/domain/alerts.dart';
 import '../../weather/domain/entities/weather_entities.dart';
 import '../../weather/presentation/providers/weather_providers.dart';
 import '../../weather/presentation/widgets/city_search_sheet.dart';
+import '../../weather/presentation/widgets/controlled_forecast_panel.dart';
+import '../../weather/presentation/providers/controlled_weather_provider.dart';
 import '../../../core/utils/geo.dart';
 import '../../../core/design/section_heading.dart';
 import '../../../core/design/icon_tile.dart';
@@ -38,6 +41,24 @@ class HomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final place = ref.watch(selectedPlaceProvider);
     final units = ref.watch(unitsProvider);
+    if (AppConfig.controlledWeather) {
+      return Scaffold(
+        body: SafeArea(
+          bottom: false,
+          child: Column(children: [
+            _TopBar(place: place, units: units),
+            Expanded(child: RefreshIndicator(
+              onRefresh: () async { await ref.refresh(controlledWeatherProvider.future); },
+              child: ListView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: const EdgeInsets.fromLTRB(16, 6, 16, 120),
+                children: const [ControlledForecastPanel(), SizedBox(height: 14), _Favorites(), _NearbyCities()],
+              ),
+            )),
+          ]),
+        ),
+      );
+    }
     final forecastAsync = ref.watch(forecastProvider);
     final airAsync = ref.watch(airQualityProvider);
 
@@ -140,7 +161,7 @@ class _TopBar extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final fc = ref.watch(forecastProvider).asData?.value;
+    final fc = AppConfig.controlledWeather ? null : ref.watch(forecastProvider).asData?.value;
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 6),
       child: Row(

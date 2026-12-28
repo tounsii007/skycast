@@ -5,6 +5,8 @@ import '../../../core/home_widget/widget_preview.dart';
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/l10n/locale_provider.dart';
 import '../../../core/providers/app_providers.dart';
+import '../../../core/notifications/briefing_preferences.dart';
+import '../../../core/notifications/briefing_copy.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/theme_mode_provider.dart';
 import '../../../core/utils/flag.dart';
@@ -39,6 +41,9 @@ class ProfileScreen extends ConsumerWidget {
     final langName = locale == null ? l.t('set.system') : (AppLocalizations.languageNames[locale.languageCode] ?? locale.languageCode);
     final fc = ref.watch(forecastProvider).asData?.value;
     final themeMode = ref.watch(themeModeProvider);
+    final briefing = ref.watch(briefingPreferencesProvider);
+    final reminder = briefingCopy[l.code] ?? briefingCopy['en']!;
+    final reminderTime = TimeOfDay(hour: briefing.minutes ~/ 60, minute: briefing.minutes % 60);
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -79,6 +84,20 @@ class ProfileScreen extends ConsumerWidget {
                 _divider(),
                 _tile(Icons.notifications_none_rounded, l.t('set.notifications'),
                     trailing: l.t('set.smartAlerts'), onTap: () => _enableNotifications(context, ref)),
+                SwitchListTile.adaptive(
+                  title: Text(reminder.$1),
+                  value: briefing.enabled,
+                  onChanged: (value) async {
+                    if (value && !await ref.read(notificationServiceProvider).requestPermission()) return;
+                    await ref.read(briefingPreferencesProvider.notifier).update(enabled: value);
+                  },
+                ),
+                if (briefing.enabled) _tile(Icons.schedule_rounded, reminderTime.format(context), onTap: () async {
+                  final picked = await showTimePicker(context: context, initialTime: reminderTime);
+                  if (picked != null && context.mounted) {
+                    await ref.read(briefingPreferencesProvider.notifier).update(minutes: picked.hour * 60 + picked.minute);
+                  }
+                }),
                 _divider(),
                 _tile(Icons.widgets_outlined, l.t('set.addWidget'), onTap: () => showWidgetPreview(context, ref)),
                 _divider(),
