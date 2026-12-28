@@ -42,8 +42,8 @@ export function NearbyAirports({ lat, lon, pop, lang, prefix = "", asGroup = fal
   );
   if (asGroup) return <ExploreGroup label={heading} raw>{body}</ExploreGroup>;
   return (
-    <section className="rounded-3xl glass p-5" aria-label={heading}>
-      <h2 className="text-sm font-semibold text-ink">{heading}</h2>
+    <section className="rounded-3xl glass p-5" aria-labelledby="nearby-airports-heading">
+      <h2 id="nearby-airports-heading" className="text-sm font-semibold text-ink">{heading}</h2>
       {body}
     </section>
   );

@@ -19,7 +19,7 @@ import { Sparkline } from "@/components/ui/Sparkline";
 import { BarSeries } from "@/components/ui/BarSeries";
 import { tempColor, fmtNum, fmtPercent } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
-import { numRange } from "@/lib/i18n-punctuation";
+import { numRange, labelSep } from "@/lib/i18n-punctuation";
 import { DayRangeBar, DayStat as Stat } from "@/components/weather/DayParts";
 
 export interface DayHours {
@@ -192,7 +192,7 @@ function DayPanel({ d, labels, kmh, tag, left, width }: { d: DayDetail; labels: 
               // overlay stays unlabelled — it is context, not the reading).
               formatValue={(n) => `${fmtNum(round(n), tag)}°`}
               times={h.labels}
-              ariaLabel={`${d.dayLabel}: ${numRange(fmtNum(round(d.tempMin), tag), fmtNum(round(d.tempMax), tag), tag)}°`}
+              ariaLabel={`${d.dayLabel}${labelSep(tag)}${numRange(fmtNum(round(d.tempMin), tag), fmtNum(round(d.tempMax), tag), tag)}°`}
               tip={(i) => ({ label: h.labels[i], value: `${fmtNum(round(h.temps[i]), tag)}°`, sub: `${labels.feelsLike} ${fmtNum(round(h.feels[i]), tag)}°`, accent: tempColor(h.temps[i]) })}
             />
           </div>

@@ -21,6 +21,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import pg from "pg";
 import { from as copyFrom } from "pg-copy-streams";
+import { fixPlaceName } from "./lib/place-name-fixes.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -133,7 +134,9 @@ async function main() {
         if (f[6] !== "P" || !KEEP_FCODE.has(f[7])) continue;
         const id = f[0];
         if (!id || seen.has(id)) continue;
-        const name = f[1];
+        // Same curated correction the full loader applies, so a per-country top-up cannot
+        // reintroduce a misspelling the reload had fixed (slug-neutral, no URL moves).
+        const name = fixPlaceName(f[0], f[1]);
         const lat = +f[4];
         const lon = +f[5];
         const fcc = f[8];

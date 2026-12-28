@@ -7,6 +7,9 @@ import { ps } from "@/lib/seo/i18n-seo-pages";
 import { outdoorHubStr, hasOutdoorHubLocale } from "@/lib/seo/outdoor-hub-locales";
 import { trailLd, itemListLd, webPageLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { ViewMyPlace } from "@/components/seo/ViewMyPlace";
+import { ViewExampleForecast } from "@/components/seo/ViewExampleForecast";
+import { ViewHubLive } from "@/components/seo/ViewHubLive";
+import { ViewExplore } from "@/components/seo/ViewExplore";
 import { AdInArticle } from "@/components/ads";
 import { GUIDE_DATA } from "@/components/seo/ActivityGuide";
 import { ACTIVITY_GUIDE_TEMPLATES } from "@/lib/seo/activity-guide-locales";
@@ -139,6 +142,19 @@ export function OutdoorHubView({ lang }: { lang: PageLang }) {
       {/* The visitor&apos;s own town. Client-rendered on purpose: the target is per-visitor and,
           below the population gate, noindex — so it must not become an SSR crawl path. */}
       <ViewMyPlace view="outdoor" segment="outdoor-weather" label={crumb} lang={lang} />
+
+      {/* ── Drei Bloecke, die diese Seite bisher nicht hatte ────────────────────────────────
+          Gemessen an der Produktion am 02.10.2026 (ausgeliefertes HTML, Huelle abgezogen,
+          Verweisbloecke mitgezaehlt) trug /outdoor-weather 247 Woerter und FUENF Messwerte —
+          die duennste indexierbare Ansicht der Website. Sie beschrieb fuenf Taetigkeiten und
+          zeigte zu keiner eine Zahl.
+
+          Alle drei Bloecke sind fertig lokalisiert und kosten keine neue Zeichenkette:
+          die Beispielvorhersage seit v1.36.11, die Weltweit-Zeile und das Verweisraster
+          ohnehin. */}
+      <ViewExampleForecast variant="conditions" lang={lang} />
+      <ViewHubLive view="outdoor" lang={lang} />
+      <ViewExplore view="outdoor" lang={lang} />
 
       <AdInArticle />
     </div>

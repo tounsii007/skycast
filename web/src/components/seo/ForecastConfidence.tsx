@@ -3,8 +3,10 @@
 // ensemble members measures how much the models agree, i.e. how reliable the forecast is. Shows a
 // temperature uncertainty cone (median high with the p10–p90 band), rain probability from member
 // agreement, and a per-day confidence table. All copy localized.
+import { svCityCopy } from "@/lib/seo/sv-city-copy";
 import { ViewTitle } from "@/components/shell/ViewTitle";
 import { dtf } from "@/lib/intl-cache";
+import { weekdayShortInPhrase } from "@/lib/weekday-in-phrase";
 import Link from "next/link";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, cityPath } from "@/lib/seo/place-format";
@@ -31,11 +33,32 @@ import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
+import { deCityCopy } from "@/lib/seo/de-city-copy";
+import { daCityCopy } from "@/lib/seo/da-city-copy";
+import { frCityCopy } from "@/lib/seo/fr-city-copy";
+import { maghrebCityCopy } from "@/lib/seo/maghreb-city-copy";
+import { nlCityCopy } from "@/lib/seo/nl-city-copy";
+import { fiCityCopy } from "@/lib/seo/fi-city-copy";
+import { plCityCopy } from "@/lib/seo/pl-city-copy";
+import { jaCityCopy } from "@/lib/seo/ja-city-copy";
+import { ptCityCopy } from "@/lib/seo/pt-city-copy";
+import { brCityCopy } from "@/lib/seo/br-city-copy";
+import { lusoCityCopy } from "@/lib/seo/lusofonia-city-copy";
+import { itCityCopy } from "@/lib/seo/it-city-copy";
+import { esCityCopy } from "@/lib/seo/es-city-copy";
+import { elCityCopy } from "@/lib/seo/el-city-copy";
+import { trCityCopy } from "@/lib/seo/tr-city-copy";
+import { ruCityCopy } from "@/lib/seo/ru-city-copy";
+import { usCityCopy } from "@/lib/seo/us-city-copy";
+import { gbCityCopy } from "@/lib/seo/gb-city-copy";
+import { capitalCityCopy } from "@/lib/seo/capital-city-copy";
+import { naCityCopy } from "@/lib/seo/nafrica-en-city-copy";
+import { auCityCopy } from "@/lib/seo/au-city-copy";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { dayColumnLabel } from "@/lib/day-column";
 import type { City } from "@/lib/world-cities";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
-import { numRange } from "@/lib/i18n-punctuation";
+import { numRange, labelSep } from "@/lib/i18n-punctuation";
 
 const CONF_ACCENT: Record<ConfidenceLevel, string> = { high: ACCENTS.good, medium: ACCENTS.mod, low: ACCENTS.bad };
 
@@ -53,7 +76,17 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
   const n = (v: number | null, digits = 0) => (v == null ? "—" : fmtNum(v, bcp, { maximumFractionDigits: digits }));
   const deg = (v: number | null) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 0 })}°`);
   const pctOf = (v: number | null) => (v == null ? "—" : `${Math.round(v * 100)}%`);
-  const wd = (date: string) => dtf(bcp, { weekday: "short" }).format(new Date(`${date}T12:00:00`));
+  // `weekdayShortInPhrase`, nicht `dtf(..., {weekday:"short"})`: der Tag steht hier HINTER
+  // einem Etikett bzw. einer Praeposition, also in Satzstellung. CLDR haelt dafuer eine
+  // eigene Form, und in Lettisch unterscheidet sie sich in der Grossschreibung
+  // („ceturtd." statt „Ceturtd."). Siehe lib/weekday-in-phrase.ts.
+  const wd = (date: string) => weekdayShortInPhrase(new Date(`${date}T12:00:00`), bcp);
+  // Der AUSGESCHRIEBENE Tag fuer die nur VORGELESENEN Saetze. `wd` ist die Abkuerzung,
+  // weil eine Spalte oder Pille schmal ist — ein sr-only-Absatz hat keine Breite. ICU
+  // liefert fuer Japanisch 「木」 und Koreanisch 「목」, je ein einzelnes Zeichen, und eine
+  // Vorlesestimme liest das isolierte 木 als „ki": „Baum". Estnisch bekommt den blanken
+  // Buchstaben „N", Litauisch „kt". Siehe v1.37.34, wo dasselbe fuer SkiView behoben wurde.
+  const spokenDay = (date: string) => dtf(bcp, { weekday: "long" }).format(new Date(`${date}T12:00:00`));
 
   const data = await getEnsembleCached(city.lat, city.lon);
   // ONE canonical path per render, built from the RESOLVED place: the breadcrumb leaf, the WebPage
@@ -138,13 +171,13 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
   // darunter, und die ist ihre vorgelesene Fassung; sie hier zu wiederholen waere Doppelung.
   const coneText = days.some((d) => d.tHighP10 != null && d.tHighP90 != null)
     ? days
-        .map((d) => `${wd(d.date)}: ${deg(d.tHighMedian)}${d.tHighP10 != null && d.tHighP90 != null ? ` (${p("range")} ${numRange(deg(d.tHighP10), deg(d.tHighP90), lang)})` : ""}`)
+        .map((d) => `${spokenDay(d.date)}${labelSep(lang)}${deg(d.tHighMedian)}${d.tHighP10 != null && d.tHighP90 != null ? ` (${p("range")} ${numRange(deg(d.tHighP10), deg(d.tHighP90), lang)})` : ""}`)
         .join(". ")
     : null;
   // Die Regenreihe: die Wahrscheinlichkeit steht zwar in der Tabelle, die MENGE aber nicht -
   // die lag ausschliesslich im Tooltip der Balken.
   const rainText = days.some((d) => d.rainProb != null)
-    ? days.map((d) => `${wd(d.date)}: ${pctOf(d.rainProb)}, ${p("rainMedian")} ${n(d.rainMedianMm, 1)} mm`).join(". ")
+    ? days.map((d) => `${spokenDay(d.date)}${labelSep(lang)}${pctOf(d.rainProb)}, ${p("rainMedian")} ${n(d.rainMedianMm, 1)} mm`).join(". ")
     : null;
 
   // Cross-links: this country's other cities' confidence pages.
@@ -184,6 +217,104 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
 
   // Evergreen, per-place context (place-sun-geometry.ts) — see city-vertical-context.ts.
   const sunContext = cityVerticalContext("confidence", lang as never, city);
+  // Deutscher Zusatzabsatz, nur für deutsche Orte auf der deutschen Fassung dieser Seite
+  // (lib/seo/de-city-copy). Gibt überall sonst undefined zurück; ViewProse verwirft das.
+  const deContext = deCityCopy("confidence", lang, city);
+  // Dansk afsnit, kun for danske steder paa den danske udgave af denne side
+  // (lib/seo/da-city-copy). Overalt ellers undefined, og ViewProse kasserer det.
+  const daContext = daCityCopy("confidence", lang, city);
+  // English extra paragraph, only for US places on the English version of
+  // this page (lib/seo/us-city-copy). Undefined everywhere else, and the
+  // caller drops that, so at worst a paragraph is missing.
+  const usContext = usCityCopy("confidence", lang, city);
+  // English paragraph for UK places on the English version of this page only
+  // (lib/seo/gb-city-copy). It speaks this view's own MEASURED BRITISH product word, which is
+  // not always the American one — "rain radar" rather than "radar", birch and grass rather
+  // than ragweed, fourteen days rather than ten — and it names the county and the nation, which
+  // every competitor title carries and ours carried nowhere. Undefined everywhere else,
+  // including London, which capital-city-copy already owns, and the caller drops that.
+  const gbContext = gbCityCopy("confidence", lang, city);
+  // English paragraph for the world's capitals and the curated world cities, on the English
+  // version of this page only (lib/seo/capital-city-copy). It speaks this view's own measured
+  // English product word and names the country, which Trends ranks as a primary query modifier
+  // ("portugal lisbon weather" at 100). Undefined everywhere else — including US places, which
+  // us-city-copy above already owns — and ViewProse drops that.
+  const capContext = capitalCityCopy("confidence", lang, city);
+  // And the same for Egypt, Libya, Mauritania and Western Sahara, on the English page: the
+  // paragraph names the governorate or district — which every competitor carries in its title
+  // and which appears nowhere on our pages — and the word this view actually owns. The gate is
+  // English PLUS one of those four countries, so it cannot fire anywhere else, and the capital
+  // layer above keeps Cairo, Tripoli, Nouakchott and Laayoune. See lib/seo/nafrica-en-city-copy.
+  const naContext = naCityCopy("confidence", lang, city);
+  // And the same for Australian places on the English version of this page
+  // (lib/seo/au-city-copy). It speaks this view's own MEASURED AUSTRALIAN product word —
+  // "bushfire" rather than "wildfire", "flood map", "rain radar" and its loop, "UV rating",
+  // "rainfall totals" — and names the state, which every national competitor's title carries
+  // and ours carried nowhere. Undefined everywhere else, including the capitals layer's own
+  // places, which now refuses Australia; ViewProse drops undefined.
+  const auContext = auCityCopy("confidence", lang, city);
+  // Paragraphe français, uniquement pour les communes françaises sur la version
+  // française de cette page (lib/seo/fr-city-copy). undefined partout ailleurs, et
+  // l'appelant l'écarte, donc au pire il manque un paragraphe.
+  const frContext = frCityCopy("confidence", lang, city);
+  // Et le paragraphe français des villes du Maghreb, même porte et même raison : langue `fr`
+  // ET Maroc, Algérie ou Tunisie. Il nomme la région, la wilaya ou le gouvernorat — l'entité
+  // par laquelle ce marché trie ses lieux — et le mot propre à cette vue. Voir
+  // lib/seo/maghreb-city-copy. Les deux portes françaises sont disjointes par construction :
+  // fr-city-copy exige un territoire français, celle-ci les exclut.
+  const maghrebContext = maghrebCityCopy("confidence", lang, city);
+  const ptContext = ptCityCopy("confidence", lang, city);
+  const brContext = brCityCopy("confidence", lang, city);
+  const lusoContext = lusoCityCopy("confidence", lang, city);
+  // E lo stesso per le localita italiane sulla versione italiana: il paragrafo nomina la
+  // regione — l'entita con cui il mercato italiano ordina i luoghi — e parla la parola
+  // italiana misurata di questa vista. Vedi lib/seo/it-city-copy.
+  const itContext = itCityCopy("confidence", lang, city);
+  // Nederlandse alinea, uitsluitend voor plaatsen in Nederland op de Nederlandse versie
+  // van deze pagina (lib/seo/nl-city-copy). Overal elders undefined, en de aanroeper laat
+  // haar dan weg — in het slechtste geval ontbreekt er dus een alinea.
+  const nlContext = nlCityCopy("confidence", lang, city);
+  // Polski akapit, wyłącznie dla polskich miejscowości na polskiej wersji tej strony
+  // (lib/seo/pl-city-copy). Wszędzie indziej undefined, a wywołujący wtedy go pomija — w
+  // najgorszym razie brakuje więc akapitu, nigdy nie pojawia się akapit błędny.
+  const plContext = plCityCopy("confidence", lang, city);
+  // Finnischer Absatz, nur fuer finnische Orte auf der finnischen Fassung dieser Seite
+  // (lib/seo/fi-city-copy). Die gemeinsame finnische Reihe sagt „16 päivän ennuste" — ein
+  // Horizontwort, das in NULL von 199 gemessenen Autovervollstaendigungslisten vorkommt;
+  // gesucht werden 10 vrk und 15 vrk. undefined ueberall sonst, und ViewProse verwirft das.
+  const fiContext = fiCityCopy("confidence", lang, city);
+  // Y el párrafo español para los municipios españoles, con la misma puerta: lengua `es`
+  // Y país ES. Fuera de ahí devuelve undefined y ViewProse lo descarta.
+  const esContext = esCityCopy("confidence", lang, city);
+  // Japanischer Absatz, nur fuer japanische Orte auf der japanischen Fassung
+  // (lib/seo/ja-city-copy). Die gemeinsame Vorlage sagte 16日間 — ein Fenster, das in
+  // NULL von 132 gemessenen Autovervollstaendigungslisten vorkommt. undefined
+  // ueberall sonst, und ViewProse verwirft das.
+  const jaContext = jaCityCopy("confidence", lang, city);
+  // Και το ίδιο για τους ελληνικούς τόπους στην ελληνική έκδοση. Η παράγραφος ηλιακής
+  // γεωμετρίας βγαίνει από το γεωγραφικό πλάτος ΜΟΝΟ, άρα δύο πόλεις στον ίδιο παράλληλο
+  // έμπαιναν στα αποτελέσματα με την ίδια περίοδο και χωρίς καμία ελληνική λέξη του
+  // αντικειμένου. Ο νομός, ο τύπος κλίματος και η λέξη της όψης μπαίνουν από εδώ.
+  // undefined σε κάθε άλλη γλώσσα και κάθε άλλη χώρα. Δες lib/seo/el-city-copy.
+  const elContext = elCityCopy("confidence", lang, city);
+  // Und der russische Absatz fuer russische Orte auf der russischen Fassung. Derselbe
+  // Grund wie bei den Schwesterschichten und ein eigener dazu: der sonnengeometrische
+  // Absatz kommt aus dem BREITENGRAD allein, und 767 von 813 russischen Seiten druckten
+  // ihren Ortsnamen ueberdies LATEINISCH. Tor: Sprache `ru` UND Land RU. Siehe
+  // lib/seo/ru-city-copy; ueberall sonst undefined, und ViewProse verwirft das.
+  const ruContext = ruCityCopy("confidence", lang, city);
+  // Och den svenska paragrafen, för svenska orter på den svenska versionen av den här sidan
+  // (lib/seo/sv-city-copy). Den talar vyns egna MÄTTA svenska produktord — `regnradar`,
+  // `pollenprognos` med björkens årscykel i stället för en uppräkning av datalagren,
+  // i stället för `klimat`, `soltimmar` med december som det ord marknaden faktiskt lägger
+  // till — och den nämner LÄNET, som varje svensk konkurrent bär och som våra sidor inte
+  // nämnde någonstans i löpande text. undefined överallt annars, Finland och Åland
+  // inräknade, och ViewProse kastar bort det.
+  const svContext = svCityCopy("confidence", lang, city);
+  // Ve Turk yerlerinin Turkce sayfasi. Bu gorunumler bugune kadar enlemden turetilmis
+  // ORTAK bir paragrafi tasiyordu — iki sayisi degismis ayni cumle. undefined her baska
+  // dil ve ulkede atlanir. Bkz. lib/seo/tr-city-copy.
+  const trContext = trCityCopy("confidence", lang, city);
   return (
     <AdsAllowedProvider value={cityMicroNicheIndexableLang(city, lang)}>
     <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6">
@@ -201,17 +332,17 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
       <ViewHero view="confidence" title={p("h1", { city: cityLabel, country })} summary={summary} />
 
       {/* ── Now: near-term confidence headline ──────────────────────────────── */}
-      <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>
-        <h2 className="mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="forecast-confidence-now-heading">
+        <h2 id="forecast-confidence-now-heading" className="mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <HoverTip className="block" ariaLabel={p("confidenceLevel")} tip={{ label: p("confidenceLevel"), value: levelLabel, sub: level ? p(`levelNote.${level}`) : undefined, accent: levelAccent }}>
+          <HoverTip className="block" ariaLabel={`${p("confidenceLevel")}${labelSep(lang)}${levelLabel} · ${p("nearTermLabel")}`} tip={{ label: p("confidenceLevel"), value: levelLabel, sub: level ? p(`levelNote.${level}`) : undefined, accent: levelAccent }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("confidenceLevel")}</div>
               <div className="mt-1 text-2xl font-semibold" style={{ color: levelAccent }}>{levelLabel}</div>
               <div className="mt-0.5 text-[11px] text-ink-dim">{p("nearTermLabel")}</div>
             </div>
           </HoverTip>
-          <HoverTip className="block" ariaLabel={p("spreadLabel")} tip={{ label: p("spreadLabel"), value: data.nearTermSpread != null ? `${n(data.nearTermSpread, 1)} °C` : "—", sub: p("spreadNote"), accent: levelAccent }}>
+          <HoverTip className="block" ariaLabel={`${p("spreadLabel")}: ±${n(data.nearTermSpread != null ? data.nearTermSpread / 2 : null, 1)} °C · ${p("spreadRange", { spread: `${n(data.nearTermSpread, 1)} °C` })}`} tip={{ label: p("spreadLabel"), value: data.nearTermSpread != null ? `${n(data.nearTermSpread, 1)} °C` : "—", sub: p("spreadNote"), accent: levelAccent }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("spreadLabel")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">±{n(data.nearTermSpread != null ? data.nearTermSpread / 2 : null, 1)}<span className="text-sm"> °C</span></div>
@@ -227,16 +358,25 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
       </section>
 
       {/* ── Temperature uncertainty cone ────────────────────────────────────── */}
-      <section className="rounded-3xl glass p-5" aria-label={p("coneHeading")}>
-        <h2 className="mb-1 text-sm font-semibold text-ink">{p("coneHeading")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="forecast-confidence-cone-heading">
+        <h2 id="forecast-confidence-cone-heading" className="mb-1 text-sm font-semibold text-ink">{p("coneHeading")}</h2>
         <p className="mb-3 text-[12px] leading-relaxed text-ink-dim">{p("coneNote")}</p>
         {/* Die eine Auskunft, wegen der man auf diese Seite kommt: wie weit die Vorhersage traegt.
             Sie liess sich aus der Tabelle herauslesen - jetzt steht sie da. */}
         <div className="mb-4 flex flex-wrap items-center gap-2">
           {reliableThrough ? (
             <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: tint(ACCENTS.good, 14), color: ACCENTS.good }}>
+              {/* KEIN `capitalize` am Wochentag. Die Klasse veraendert genau die 21 Sprachen,
+                  in denen ICU die Abkuerzung kleinschreibt — und Englisch und Deutsch, die
+                  beiden, deren Rechtschreibung den Grossbuchstaben WILL, bekommen ihn schon von
+                  ICU und sind unberuehrt. Sie wirkte also ausschliesslich dort, wo sie falsch
+                  ist: „Fiable jusqu'a Jeu.", „Spolehlive do Ct", „Tillforlitligt till Tors".
+                  Hier steht der Wochentag mitten in der Phrase, hinter einer Praeposition.
+                  Fuenf der sechs Gegenleser-Gruppen haben es unabhaengig gemeldet (04.10.2026).
+                  Die Spaltenkoepfe weiter unten behalten `capitalize`: dort steht der Tag ALLEIN
+                  in einer Zelle, und eine Zelle darf satzinitial sein. */}
               {p("reliableThrough")}
-              <span className="font-medium capitalize opacity-80">{wd(reliableThrough.date)}</span>
+              <span className="font-medium opacity-80">{wd(reliableThrough.date)}</span>
             </span>
           ) : (
             <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: tint(ACCENTS.bad, 14), color: ACCENTS.bad }}>
@@ -266,8 +406,8 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
       <AdInArticle />
 
       {/* ── Rain agreement ──────────────────────────────────────────────────── */}
-      <section className="rounded-3xl glass p-5" aria-label={p("rainHeading")}>
-        <h2 className="mb-1 text-sm font-semibold text-ink">{p("rainHeading")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="forecast-confidence-rain-heading">
+        <h2 id="forecast-confidence-rain-heading" className="mb-1 text-sm font-semibold text-ink">{p("rainHeading")}</h2>
         <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("rainNote")}</p>
         <ScrubOverlay
           ariaLabel={p("rainHeading")}
@@ -277,7 +417,7 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
             content: {
               label: wd(d.date),
               value: pctOf(d.rainProb),
-              sub: `${p("rainMedian")}: ${n(d.rainMedianMm, 1)} mm`,
+              sub: `${p("rainMedian")}${labelSep(lang)}${n(d.rainMedianMm, 1)} mm`,
               accent: ACCENTS.info,
             },
           }))}
@@ -286,7 +426,10 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
               below its content, so the strip ran 26 px out of the card (342 in 316, 15.09.2026).
               Same cure as the mountain outlook: `dense-cols` (globals.css) lets columns shrink and,
               below sm, prints every other day's `col-val` only — every value stays one tap away in
-              the scrub tooltip. */}
+              the scrub tooltip. Die Beschriftung darunter traegt dieselbe Marke: 16 px Spalte gegen
+              ein 21 px breites "Mon" lasen sich als "Sat SunMon Tue Wed" (390 px, 04.10.2026), und
+              `col-day` laesst in `dense-cols` jede zweite weichen — je 36 px, Achse in
+              Zweitagesschritten, in derselben Paritaet wie die Werte darueber. */}
           <div className={`flex items-end justify-between gap-1.5${days.length > 10 ? " dense-cols" : ""}`} dir="ltr">
             {days.map((d) => {
               const prob = d.rainProb ?? 0;
@@ -297,7 +440,7 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
                   <div className="flex h-20 w-full items-end justify-center">
                     <div className="w-full max-w-[1.75rem] rounded-t-md" style={{ height: `${Math.max(3, prob * 100)}%`, background: `linear-gradient(to top, ${strong ? ACCENTS.info : tint(ACCENTS.info, 45)}, ${tint(ACCENTS.info, 70)})` }} />
                   </div>
-                  <span className="text-[10px] font-medium capitalize text-ink-soft">{dayColumnLabel(d.date, bcp)}</span>
+                  <span className="col-day text-[10px] font-medium capitalize text-ink-soft">{dayColumnLabel(d.date, bcp)}</span>
                 </div>
               );
             })}
@@ -309,8 +452,8 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
       </section>
 
       {/* ── Per-day confidence table ────────────────────────────────────────── */}
-      <section className="rounded-3xl glass p-5" aria-label={p("tableHeading")}>
-        <h2 className="mb-4 text-sm font-semibold text-ink">{p("tableHeading")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="forecast-confidence-table-heading">
+        <h2 id="forecast-confidence-table-heading" className="mb-4 text-sm font-semibold text-ink">{p("tableHeading")}</h2>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[30rem] text-start text-[12px]">
             <thead>
@@ -366,7 +509,7 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
 
 
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[sunContext]} />
+      <ViewProse paragraphs={[sunContext, deContext, usContext, gbContext, frContext, maghrebContext, ptContext, brContext, lusoContext, capContext, naContext, auContext, nlContext, plContext, fiContext, itContext, esContext, jaContext, elContext, ruContext, svContext, trContext, daContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

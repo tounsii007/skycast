@@ -91,6 +91,20 @@ const SLUG_TO_CCS: Map<string, string[]> = (() => {
   return m;
 })();
 
+/**
+ * JEDER Slug, den diese Karte aufloest — die Vokabel-Liste der Intl-Haelfte.
+ *
+ * `countryCodeForSlug` (lib/db/seo) ist `placesApi.countryCodeForSlug(slug) ?? countryCcFromSlug(slug)`,
+ * also nimmt JEDE Laender-Hub-Seite diese Slugs an, auch wenn der Ortsspeicher sie nicht kennt. Die
+ * Proxy-Sonde in `subhub-vocab.ts` muss deshalb genau DIESE Menge als gueltig durchlassen und nicht
+ * eine Teilmenge davon: die Karte laeuft ueber alle AA..ZZ, die CLDR als Region fuehrt, und das sind
+ * mehr als die 248 Eintraege von COUNTRIES_STATIC. Aus der Momentaufnahme abgeleitet waere die Sonde
+ * zu eng und legte eine lebende Seite hart auf 404.
+ */
+export function intlCountrySlugs(): ReadonlySet<string> {
+  return new Set(SLUG_TO_CCS.keys());
+}
+
 /** All ISO-2 codes an Intl-derived country slug maps to (canonical code first). Empty if unknown. */
 export function countryCcsFromSlug(slug: string): string[] {
   return SLUG_TO_CCS.get(slug) ?? [];

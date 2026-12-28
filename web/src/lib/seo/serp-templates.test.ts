@@ -8,8 +8,8 @@ describe("validateSerp — clean copy passes", () => {
   it("a well-formed city title + description has no issues", () => {
     const issues = validateSerp({
       pageType: "city-weather",
-      title: "Berlin Weather — Today, Hourly & 16-Day Forecast",
-      description: "Live weather for Berlin: current temperature, feels-like, wind, the hourly and 16-day forecast, air quality and UV.",
+      title: "Berlin Weather — Today, Hourly & 14-Day Forecast",
+      description: "Live weather for Berlin: current temperature, feels-like, wind, the hourly and 14-day forecast, air quality and UV.",
       subject: "Berlin",
       brand: "Weathervio",
     });

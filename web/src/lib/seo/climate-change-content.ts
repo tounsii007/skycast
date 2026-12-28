@@ -9,12 +9,27 @@ import { fmt, type ClimateChangeDict } from "@/lib/seo/climate-change-i18n";
 import { dsVars } from "@/lib/seo/dataset-variables";
 import { listJoin, numRange } from "@/lib/i18n-punctuation";
 import { monthName } from "@/lib/seo/month-name";
+import { fmtNum } from "@/lib/units";
+import { BCP47, type PageLang } from "@/lib/seo/i18n-seo";
 
-/** Signed number with the app's typographic minus (language-independent latn digits). */
-export const signed = (v: number, digits = 1): string => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(digits)}`;
-export const round = (v: number): string => Math.round(v).toString();
-export const oneDp = (v: number): string => v.toFixed(1);
-export const pctStr = (v: number): string => `${signed(v, 0)} %`;
+/** Vorzeichen + Zahl in der Schreibweise der SPRACHE.
+ *
+ *  Diese drei Helfer sind die schwerste Stelle der ganzen Kampagne: sie bauen nicht nur die
+ *  sichtbaren Kacheln, sondern ueber `buildContent` auch den Lead, den Kontextabsatz und die
+ *  FAQ-Antworten — und die FAQ wandert als FAQPage-Markup in die strukturierten Daten. Ein
+ *  `toFixed` hier schrieb den Punkt also in 28 Sprachen bis in Googles Rich Result.
+ *
+ *  Das Vorzeichen bleibt handgesetzt (typografisches Minus U+2212, kein ASCII-Bindestrich);
+ *  durch `fmtNum` geht nur der ABSOLUTE Wert. Die Ziffernschrift bleibt lateinisch — das
+ *  erledigt `fmtNum` ueber stableCalendarTag, auch fuer ar/fa. */
+const tagOf = (lang: string): string => BCP47[lang as PageLang] ?? "en";
+const nz = (lang: string, v: number, digits: number): string =>
+  fmtNum(Math.abs(v), tagOf(lang), { minimumFractionDigits: digits, maximumFractionDigits: digits });
+export const signed = (lang: string, v: number, digits = 1): string =>
+  `${v > 0 ? "+" : v < 0 ? "−" : ""}${nz(lang, v, digits)}`;
+export const round = (lang: string, v: number): string => nz(lang, Math.round(v), 0);
+export const oneDp = (lang: string, v: number): string => nz(lang, v, 1);
+export const pctStr = (lang: string, v: number): string => `${signed(lang, v, 0)} %`;
 
 /** Localised meteorological-season month ranges (Intl month names; Gregorian/latn). */
 export function monthRange(lang: string): Record<"DJF" | "MAM" | "JJA" | "SON", string> {
@@ -58,15 +73,15 @@ export function buildContent(seg: SubSeg, city: City, country: string, proj: Cli
       const warmestSeason = [...proj.seasons].sort((a, b) => b.tempDelta - a.tempDelta)[0];
       const v = {
         city: city.name, country, models, category: cat,
-        delta: signed(proj.meanTemp.delta), low: signed(proj.meanTemp.deltaLow), high: signed(proj.meanTemp.deltaHigh),
-        hotDays: signed(proj.hotDays.delta, 0), hotDelta: signed(proj.hotDays.delta, 0), hotBase: round(proj.hotDays.baseline), hotFut: round(proj.hotDays.future),
-        tropDelta: signed(proj.tropicalNights.delta, 0),
-        precipPct: pctStr(proj.annualPrecip.pctChange ?? 0), precipBase: round(proj.annualPrecip.baseline), precipFut: round(proj.annualPrecip.future),
+        delta: signed(lang, proj.meanTemp.delta), low: signed(lang, proj.meanTemp.deltaLow), high: signed(lang, proj.meanTemp.deltaHigh),
+        hotDays: signed(lang, proj.hotDays.delta, 0), hotDelta: signed(lang, proj.hotDays.delta, 0), hotBase: round(lang, proj.hotDays.baseline), hotFut: round(lang, proj.hotDays.future),
+        tropDelta: signed(lang, proj.tropicalNights.delta, 0),
+        precipPct: pctStr(lang, proj.annualPrecip.pctChange ?? 0), precipBase: round(lang, proj.annualPrecip.baseline), precipFut: round(lang, proj.annualPrecip.future),
         // Context-only values — deliberately NOT in the lead, so the paragraph adds information
         // instead of restating it.
-        season: sl[warmestSeason.season], seasonDelta: signed(warmestSeason.tempDelta),
-        frostDelta: signed(proj.frostDays.delta, 0),
-        cddPct: pctStr(proj.cdd.pctChange ?? 0), hddPct: pctStr(proj.hdd.pctChange ?? 0),
+        season: sl[warmestSeason.season], seasonDelta: signed(lang, warmestSeason.tempDelta),
+        frostDelta: signed(lang, proj.frostDays.delta, 0),
+        cddPct: pctStr(lang, proj.cdd.pctChange ?? 0), hddPct: pctStr(lang, proj.hdd.pctChange ?? 0),
       };
       return {
         h1: fmt(d.future.h1, v, lang), lead: fmt(d.future.lead, v, lang), context: fmt(pickContext(d.future.context, city, seg), v, lang),
@@ -80,11 +95,11 @@ export function buildContent(seg: SubSeg, city: City, country: string, proj: Cli
       const seasonLabel = sl[warmest.season];
       const v = {
         city: city.name, country, models, category: cat, season: seasonLabel, seasonLong: seasonLabel,
-        delta: signed(proj.meanTemp.delta), low: signed(proj.meanTemp.deltaLow), high: signed(proj.meanTemp.deltaHigh),
-        seasonDelta: signed(warmest.tempDelta), seasonBase: oneDp(warmest.tempBaseline), seasonFut: oneDp(warmest.tempFuture),
-        hotDelta: signed(proj.hotDays.delta, 0), frostDelta: signed(proj.frostDays.delta, 0),
+        delta: signed(lang, proj.meanTemp.delta), low: signed(lang, proj.meanTemp.deltaLow), high: signed(lang, proj.meanTemp.deltaHigh),
+        seasonDelta: signed(lang, warmest.tempDelta), seasonBase: oneDp(lang, warmest.tempBaseline), seasonFut: oneDp(lang, warmest.tempFuture),
+        hotDelta: signed(lang, proj.hotDays.delta, 0), frostDelta: signed(lang, proj.frostDays.delta, 0),
         // Context-only: the absolute means and the ice-day count, which the lead never states.
-        baseAbs: oneDp(proj.meanTemp.baseline), futAbs: oneDp(proj.meanTemp.future), iceDelta: signed(proj.iceDays.delta, 0),
+        baseAbs: oneDp(lang, proj.meanTemp.baseline), futAbs: oneDp(lang, proj.meanTemp.future), iceDelta: signed(lang, proj.iceDays.delta, 0),
       };
       return {
         h1: fmt(d.temperature.h1, v, lang), lead: fmt(d.temperature.lead, v, lang), context: fmt(pickContext(d.temperature.context, city, seg), v, lang),
@@ -97,11 +112,11 @@ export function buildContent(seg: SubSeg, city: City, country: string, proj: Cli
       const noteKey = `${hk}Note` as "lowNote" | "moderateNote" | "highNote" | "veryHighNote";
       const v = {
         city: city.name, country, models, heatClass: d.heat[hk], note: d.heat[noteKey],
-        hotFut: round(proj.hotDays.future), hotBase: round(proj.hotDays.baseline), hotDelta: signed(proj.hotDays.delta, 0),
-        low: signed(proj.hotDays.deltaLow, 0), high: signed(proj.hotDays.deltaHigh, 0),
-        tropFut: round(proj.tropicalNights.future), tropBase: round(proj.tropicalNights.baseline), tropDelta: signed(proj.tropicalNights.delta, 0),
-        cddPct: pctStr(proj.cdd.pctChange ?? 0), hddPct: pctStr(proj.hdd.pctChange ?? 0),
-        frostDelta: signed(proj.frostDays.delta, 0), iceDelta: signed(proj.iceDays.delta, 0),
+        hotFut: round(lang, proj.hotDays.future), hotBase: round(lang, proj.hotDays.baseline), hotDelta: signed(lang, proj.hotDays.delta, 0),
+        low: signed(lang, proj.hotDays.deltaLow, 0), high: signed(lang, proj.hotDays.deltaHigh, 0),
+        tropFut: round(lang, proj.tropicalNights.future), tropBase: round(lang, proj.tropicalNights.baseline), tropDelta: signed(lang, proj.tropicalNights.delta, 0),
+        cddPct: pctStr(lang, proj.cdd.pctChange ?? 0), hddPct: pctStr(lang, proj.hdd.pctChange ?? 0),
+        frostDelta: signed(lang, proj.frostDays.delta, 0), iceDelta: signed(lang, proj.iceDays.delta, 0),
       };
       return {
         h1: fmt(d.heatRisk.h1, v, lang), lead: fmt(d.heatRisk.lead, v, lang), context: fmt(pickContext(d.heatRisk.context, city, seg), v, lang),
@@ -115,12 +130,12 @@ export function buildContent(seg: SubSeg, city: City, country: string, proj: Cli
       // The space INSIDE an item stays — it separates a Japanese month span from a Latin
       // number ("12月–2月 +8 %"), which is where Japanese typography wants one. Only the join
       // between items is a sentence mark, and there Japanese takes 、.
-      const seasonList = listJoin(proj.seasons.map((s) => `${sl[s.season]} ${pctStr(s.precipPct ?? 0)}`), lang);
+      const seasonList = listJoin(proj.seasons.map((s) => `${sl[s.season]} ${pctStr(lang, s.precipPct ?? 0)}`), lang);
       const v = {
         city: city.name, country, models, direction, seasonList,
-        annPct: pctStr(annPct), base: round(proj.annualPrecip.baseline), fut: round(proj.annualPrecip.future),
-        low: signed(proj.annualPrecip.deltaLow, 0), high: signed(proj.annualPrecip.deltaHigh, 0),
-        heavyDelta: signed(proj.heavyRainDays.delta, 0), rxDelta: signed(proj.maxDailyPrecip.delta),
+        annPct: pctStr(lang, annPct), base: round(lang, proj.annualPrecip.baseline), fut: round(lang, proj.annualPrecip.future),
+        low: signed(lang, proj.annualPrecip.deltaLow, 0), high: signed(lang, proj.annualPrecip.deltaHigh, 0),
+        heavyDelta: signed(lang, proj.heavyRainDays.delta, 0), rxDelta: signed(lang, proj.maxDailyPrecip.delta),
       };
       return {
         h1: fmt(d.rainfall.h1, v, lang), lead: fmt(d.rainfall.lead, v, lang), context: fmt(pickContext(d.rainfall.context, city, seg), v, lang),

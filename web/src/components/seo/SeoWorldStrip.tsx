@@ -27,7 +27,7 @@ import { localeTag } from "@/lib/i18n";
 import { localizedCity } from "@/lib/place-i18n";
 import { fmtTemp } from "@/lib/units";
 import { cityWeatherPath } from "@/lib/slug";
-import { LINKABLE_CITIES, type Destination } from "@/lib/travel-data";
+import { LINKABLE_CITIES, type Destination } from "@/lib/travel-cities";
 import { SUGGEST_CC } from "@/lib/seo/suggest-scope";
 import type { PageLang } from "@/lib/seo/i18n-seo";
 import { Tip } from "@/components/ui/chart-tooltip";
@@ -156,9 +156,9 @@ export function SeoWorldStrip({
   );
   if (asGroup) return <ExploreGroup label={heading} raw>{body}</ExploreGroup>;
   return (
-    <section className="rounded-3xl glass p-5" aria-label={heading}>
+    <section className="rounded-3xl glass p-5" aria-labelledby="seo-world-strip-heading">
       {/* Ohne Globus: keine andere Kartenueberschrift traegt ein Symbol (wie WorldMetros). */}
-      <h2 className="text-sm font-semibold text-ink">{heading}</h2>
+      <h2 id="seo-world-strip-heading" className="text-sm font-semibold text-ink">{heading}</h2>
       {body}
     </section>
   );

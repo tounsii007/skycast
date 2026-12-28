@@ -31,7 +31,7 @@ import {
   type AloftLevel,
 } from "@/lib/flugwetter";
 import { categoryRuns, firstRunAbove, nextCategoryChange, peakIndex, worstAhead } from "@/lib/flugwetter-outlook";
-import { listJoin, wideRange } from "@/lib/i18n-punctuation";
+import { listJoin, wideRange, labelSep } from "@/lib/i18n-punctuation";
 import { compass, fmtNum } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
 import { svgCoord } from "@/lib/svg-coord";
@@ -152,6 +152,7 @@ export function FlugwetterView() {
       >
         <motion.div variants={tileVariant}>
           <PerfTile
+            tag={tag}
             icon={Mountain}
             color={fw.densityAltitudeFt > fw.elevationFt + 2000 ? ACCENTS.warn : ACCENTS.info}
             label={t("fw.densityAltitude")}
@@ -173,6 +174,7 @@ export function FlugwetterView() {
               dessen, was die Zahl schon sagt. Die Frage dahinter ist aber die Vereisung, und
               welche Niveaus sie betrifft, steht im Datensatz (icingRisk je Schicht). */}
           <PerfTile
+            tag={tag}
             icon={Snowflake}
             color={icing ? (icing.likely ? ACCENTS.bad : ACCENTS.warn) : ACCENTS.cold}
             label={t("fw.freezingLevel")}
@@ -182,7 +184,7 @@ export function FlugwetterView() {
             tip={{
               label: t("fw.freezingLevel"),
               value: fzKnown ? `${n0(fw.freezingLevelFt, tag)} ft` : "—",
-              sub: icing ? `${t("fw.icing")}: ${wideRange(n0(icing.fromFt, tag), n0(icing.toFt, tag), tag)} ft` : "0 °C",
+              sub: icing ? `${t("fw.icing")}${labelSep(tag)}${wideRange(n0(icing.fromFt, tag), n0(icing.toFt, tag), tag)} ft` : "0 °C",
               delta: fzKnown ? `${fw.freezingLevelFt - fw.elevationFt >= 0 ? "+" : ""}${n0(fw.freezingLevelFt - fw.elevationFt, tag)} ft · ${t("fw.fieldElev")}` : undefined,
               deltaColor: icing ? (icing.likely ? ACCENTS.bad : ACCENTS.warn) : ACCENTS.cold,
               accent: icing ? (icing.likely ? ACCENTS.bad : ACCENTS.warn) : ACCENTS.cold,
@@ -194,6 +196,7 @@ export function FlugwetterView() {
         </motion.div>
         <motion.div variants={tileVariant}>
           <PerfTile
+            tag={tag}
             icon={Wind}
             color={windColor(fw.surface.gustKt)}
             label={t("fw.gustFactor")}
@@ -301,7 +304,7 @@ function CategoryBanner({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
         <div className="flex items-center gap-4">
           <motion.span
             role="img"
-            aria-label={`${t("fw.category")}: ${fw.category} — ${decode}`}
+            aria-label={`${t("fw.category")}${labelSep(tag)}${fw.category} — ${decode}`}
             // Four-letter categories (MVFR, LIFR) are wider than the badge at text-2xl/3xl — "MVFR"
             // measured 67 px in a 64 px box, 83 in 80 (15.09.2026) — so they get one step smaller.
             className={`grid size-16 shrink-0 place-items-center rounded-2xl font-bold tracking-tight sm:size-20 ${fw.category.length > 3 ? "text-xl sm:text-2xl" : "text-2xl sm:text-3xl"}`}
@@ -492,7 +495,7 @@ function WindComp({ label, value, gust, unit, tag, color, sub, alert, tip }: { l
     <HoverTip
       tip={tip}
       className="rounded-2xl"
-      ariaLabel={`${label}: ${tip.value}${tip.sub ? ` · ${tip.sub}` : ""}${tip.delta ? ` · ${tip.delta}` : ""}`}
+      ariaLabel={`${label}${labelSep(tag)}${tip.value}${tip.sub ? ` · ${tip.sub}` : ""}${tip.delta ? ` · ${tip.delta}` : ""}`}
     >
       {card}
     </HoverTip>
@@ -635,7 +638,7 @@ function WindsAloft({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
 /** Der 0-°C-Strich zwischen zwei Hoehenzeilen. */
 function FreezingLine({ ft, t, tag }: { ft: number; t: T; tag: string }) {
   return (
-    <div className="flex items-center gap-2 px-2" role="group" aria-label={`${t("fw.freezingLevel")}: ${n0(ft, tag)} ft`}>
+    <div className="flex items-center gap-2 px-2" role="group" aria-label={`${t("fw.freezingLevel")}${labelSep(tag)}${n0(ft, tag)} ft`}>
       <span className="tnum w-14 shrink-0 text-[10px] font-semibold" style={{ color: ACCENTS.cold }}>
         {n0(ft, tag)} ft
       </span>
@@ -691,7 +694,7 @@ function AloftRow({ lvl, label, t, tag, index, shearBand }: { lvl: AloftSlot; la
                 label: `${label ?? `${lvl.hPa} hPa`} · ${n0(lvl.altitudeFt, tag)} ft`,
                 value: `${n0(lvl.windKt, tag)} kt ${compass(lvl.windDir, tag)}`,
                 sub: `${tempStr}${icingWord ? ` · ${icingWord}` : ""}`,
-                delta: shearWord ? `${t("fw.turbulence")}: ${shearWord}` : undefined,
+                delta: shearWord ? `${t("fw.turbulence")}${labelSep(tag)}${shearWord}` : undefined,
                 deltaColor: shearBand === "strong" ? ACCENTS.bad : shearBand === "moderate" ? ACCENTS.warn : ACCENTS.info,
                 accent: col,
               }}
@@ -739,7 +742,7 @@ function AloftRow({ lvl, label, t, tag, index, shearBand }: { lvl: AloftSlot; la
 
 /* ------------------------------ QNH + perf tiles -------------------------- */
 
-function PerfTile({ icon: Icon, color, label, value, caption, alert, tip }: { icon: typeof Wind; color: string; label: string; value: React.ReactNode; caption: string; alert?: boolean; tip?: TipContent }) {
+function PerfTile({ icon: Icon, color, label, value, caption, alert, tip, tag }: { icon: typeof Wind; color: string; label: string; value: React.ReactNode; caption: string; alert?: boolean; tip?: TipContent; tag: string }) {
   const reduce = useReducedMotion();
   const pulse = alert && !reduce;
   const card = (
@@ -767,7 +770,7 @@ function PerfTile({ icon: Icon, color, label, value, caption, alert, tip }: { ic
     <HoverTip
       tip={tip}
       className="h-full rounded-3xl"
-      ariaLabel={`${label}: ${tip.value}${tip.sub ? ` · ${tip.sub}` : ""}${tip.delta ? ` · ${tip.delta}` : ""}`}
+      ariaLabel={`${label}${labelSep(tag)}${tip.value}${tip.sub ? ` · ${tip.sub}` : ""}${tip.delta ? ` · ${tip.delta}` : ""}`}
     >
       {card}
     </HoverTip>
@@ -1058,9 +1061,9 @@ function CategoryTimeline({ fw, t, tag, heading }: { fw: Flugwetter; t: T; tag: 
       {/* Beide Spuren werden vorgelesen - die Kategorie als Abschnitte, der Seitenwind als
           Spitze und Grenzfenster. Eine Kurve mit 24 Punkten vorzulesen hilft niemandem. */}
       <p className="sr-only">
-        {`${t("fw.timeline")}: ${spoken}`}
+        {`${t("fw.timeline")}${labelSep(tag)}${spoken}`}
         {xwPeak != null
-          ? ` ${t("fw.crosswind")} ${t("fw.runway")} ${designator(heading)}: ${t("chart.peak")} ${n0(xwSeries[xwPeak], tag)} kt ${labels[xwPeak]}.${xwLimitRun ? ` ${XW_LIMIT_KT} kt+ ${xwLimitRun.from === xwLimitRun.to ? labels[xwLimitRun.from] : wideRange(labels[xwLimitRun.from], labels[xwLimitRun.to], tag)}.` : ""}`
+          ? ` ${t("fw.crosswind")} ${t("fw.runway")} ${designator(heading)}${labelSep(tag)}${t("chart.peak")} ${n0(xwSeries[xwPeak], tag)} kt ${labels[xwPeak]}.${xwLimitRun ? ` ${XW_LIMIT_KT} kt+ ${xwLimitRun.from === xwLimitRun.to ? labels[xwLimitRun.from] : wideRange(labels[xwLimitRun.from], labels[xwLimitRun.to], tag)}.` : ""}`
           : ""}
       </p>
     </GlassCard>
@@ -1088,7 +1091,7 @@ function CloudDecks({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
           <HoverTip
             key={d.key}
             className="flex items-center gap-3 rounded-lg"
-            ariaLabel={`${d.label}: ${n0(d.cover, tag)}% · ${oktaLabel(d.cover)}${d.key === ceilingDeck ? ` · ${t("fw.ceiling")}` : ""}`}
+            ariaLabel={`${d.label}${labelSep(tag)}${n0(d.cover, tag)}% · ${oktaLabel(d.cover)}${d.key === ceilingDeck ? ` · ${t("fw.ceiling")}` : ""}`}
             tip={{
               label: d.label,
               value: `${n0(d.cover, tag)} %`,
@@ -1130,7 +1133,7 @@ function CloudDecks({ fw, t, tag }: { fw: Flugwetter; t: T; tag: string }) {
             const s = windShearKtPer1000(a.windKt, a.windDir, b.windKt, b.windDir, b.altitudeFt - a.altitudeFt);
             if (rank[s.band] > rank[band]) band = s.band;
           }
-          return <> · {t("fw.turbulence")}: {band === "light" ? t("fw.shearLight") : band === "moderate" ? t("fw.shearMod") : t("fw.shearStrong")}</>;
+          return <> · {t("fw.turbulence")}{labelSep(tag)}{band === "light" ? t("fw.shearLight") : band === "moderate" ? t("fw.shearMod") : t("fw.shearStrong")}</>;
         })()}
       </div>
     </GlassCard>

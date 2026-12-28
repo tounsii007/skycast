@@ -11,6 +11,7 @@ export const metadata: Metadata = localizedViewMetadata({
   titleKey: "page.floodRiskTitle",
   descKey: "page.floodRiskDesc",
   path: "/flood-risk",
+  metaTitleView: "flood",
   hasChildren: true,
   ogEyebrow: "Flood Risk",
   ogSubtitle: "GloFAS discharge · ensemble · return levels",

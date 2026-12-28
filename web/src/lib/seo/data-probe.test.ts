@@ -49,6 +49,7 @@ describe("the climate family routes its robots gate through it", () => {
     ["src/lib/seo/climate-risk-meta.ts", /gateHasData\(hasRiskData\(brief\)/],
     ["src/components/seo/ClimateCityView.tsx", /gateHasData\(hasClimateData\(clim\)/],
     ["src/components/seo/climate/render.tsx", /gateHasData\(has, projProbe\)/],
+    ["src/components/seo/BestTimeView.tsx", /gateHasData\(hasClimateData\(climProbe\.data\), climProbe\)/],
   ];
   for (const [file, needle] of CASES) {
     it(`${file} gates through gateHasData`, () => {
@@ -87,15 +88,20 @@ describe("what is NOT converted yet — the same shape in the other verticals", 
       .filter((f) => !readFileSync(f, "utf8").includes("gateHasData("));
     // Measured 01.09.2026: 32 files match the grep, two of them converted here (ClimateCityView and
     // climate/render). climate-risk-meta does not match at all — its gate reads a probe field, not
-    // a hasXData call. That leaves THIRTY per-city routes still conflating an outage with thin
+    // a hasXData call. That left THIRTY per-city routes still conflating an outage with thin
     // content: air-quality, farming-weather, fire-weather, flood-risk, heat-stress,
     // mountain-weather, pollen, rain-nowcast, river-weather, solar-weather, surf-weather, uv-index
     // and wind-energy in both trees, plus faq / history / long-range / outdoor.
+    //
+    // 04.10.2026: TWENTY-NINE. /best-time-to-visit converted while that vertical was being
+    // modernised — `getClimateDirectCached` swallowed an archive failure into null exactly like
+    // the three before it, so one hiccup took a destination page noindex for the full 24-hour
+    // revalidate window. It now gates through `getClimateDirectProbeCached` + gateHasData.
     //
     // Untouched on purpose: converting thirty routes in one change, to repair a finding measured on
     // three of them, is a worse trade than doing it vertical by vertical. This number keeps the
     // remaining work visible instead of letting it be rediscovered. Lower is better; a RISE means a
     // new vertical copied the pattern and should adopt lib/seo/data-probe instead.
-    expect(unconverted.length, `still conflating an outage with thin content:\n  ${unconverted.join("\n  ")}`).toBeLessThanOrEqual(30);
+    expect(unconverted.length, `still conflating an outage with thin content:\n  ${unconverted.join("\n  ")}`).toBeLessThanOrEqual(29);
   });
 });

@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { ViewIntro } from "@/components/seo/ViewIntro";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
+import { ViewHubBoard } from "@/components/seo/ViewHubBoard";
+import { ViewHubNearby } from "@/components/seo/ViewHubNearby";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { ViewMyPlace } from "@/components/seo/ViewMyPlace";
@@ -11,9 +13,18 @@ import { AdBanner, AdMobileBanner } from "@/components/ads";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { isSeoLang, OG_LOCALE, altLocales, localizedHreflang } from "@/lib/seo/i18n-seo";
-import { isViewTranslated } from "@/lib/seo/view-seo";
+import { isViewTranslated, viewFaqItems, viewIntro } from "@/lib/seo/view-seo";
 
-export const revalidate = 86400;
+// 1800 statt 86400 (02.10.2026). Seit dieser Hub einen Werteblock traegt (ViewHubBoard), ist seine
+// Frist nicht mehr die eines statischen Verzeichnisses: eine gefuehlte Temperatur, ein Gefahrenwert
+// oder ein Wellengang von gestern ist nicht alt, er ist falsch. 1800 ist dieselbe Frist, die
+// /mountains und die Ortsseiten derselben Vertikalen fuehren.
+//
+// Nachtrag, der die Entscheidung ohnehin erzwingt: ein einzelner fetch mit kleinerem `revalidate`
+// zieht die GANZE Route auf seinen Wert (Next-Doku, caching-without-cache-components). Die Abrufe
+// hinter dem Werteblock stehen auf 1800 — die Route lief damit schon auf 1800, und die 86400
+// darueber waren Zierde. Jetzt steht die Zahl dort, wo sie gilt.
+export const revalidate = 1800;
 
 // ISR switch. Behind the [lang] segment a route WITHOUT this export renders ON REQUEST:
 // the `revalidate` above is then decoration, nothing reaches the ISR cache, and the streamed
@@ -73,11 +84,21 @@ export default async function LocalizedMountainHubPage({ params }: Props) {
           per-visitor and below the population gates it is noindex, so it must not become an SSR
           crawl path. */}
       <ViewMyPlace view="surf" segment="surf-weather" label={ps(lang, "surf.breadcrumb")} lang={lang} />
+      {/* Erst die Antwort, dann das Verzeichnis. Der Nahbereich haengt am Besucher und ist
+          deshalb ein Client (dieselbe Begruendung wie ViewMyPlace); der Werteblock darunter ist
+          die crawlbare Haelfte und steht im ausgelieferten HTML. */}
+      <ViewHubNearby view="surf" lang={lang} />
+      <ViewHubBoard view="surf" lang={lang} />
       <AdBanner />
       <AdMobileBanner />
-      <ViewIntro view="surf" lang={lang} />
-      <ViewFaq view="surf" lang={lang} />
+      <ViewIntro view="surf" intro={viewIntro("surf", lang)} lang={lang} />
       <ViewExplore view="surf" lang={lang} />
+      {/* Die FAQ steht ZULETZT. Sie beantwortet Fragen, die beim Lesen entstehen, und
+          kann deshalb nicht vor dem Inhalt stehen, auf den sie sich bezieht — weder fuer
+          einen Leser noch als erstes Gliederungssignal: bis zum 02.10.2026 war
+          „Haeufig gestellte Fragen" das erste <h2> dieser Seite. Das FAQPage-JSON-LD
+          (ViewJsonLd) ist davon unberuehrt — nur die Stelle im DOM aendert sich. */}
+      <ViewFaq view="surf" items={viewFaqItems("surf", lang)} lang={lang} />
     </div>
   );
 }

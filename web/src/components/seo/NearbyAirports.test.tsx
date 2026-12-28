@@ -64,7 +64,8 @@ describe("<NearbyAirports>", () => {
 
   it("labels the section for assistive tech with the same words as the heading", () => {
     const out = html({ ...LONDON, lang: "de", prefix: "/de" });
-    expect(out).toContain('aria-label="Flughäfen in der Nähe"');
+    expect(out).toContain('aria-labelledby="nearby-airports-heading"');
+    expect(out).toMatch(/<h2 id="nearby-airports-heading"[^>]*>Flughäfen in der Nähe</);
   });
 
   it("localizes the heading in an RTL language and still renders the distances", () => {

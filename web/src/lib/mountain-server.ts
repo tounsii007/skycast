@@ -1,6 +1,6 @@
 import "server-only";
 import { OM, applyOpenMeteoKey } from "@/app/api/_upstream";
-import { ssrFetch } from "@/lib/server/upstream";
+import { ssrFetch, SSR_UPSTREAM_SOLE_SOURCE_TIMEOUT_MS } from "@/lib/server/upstream";
 
 // Mountain / altitude weather for a coordinate, server-side and ISR-cached. Built on the
 // Open-Meteo forecast API's PRESSURE-LEVEL fields: winds and temperature aloft at standard
@@ -137,7 +137,12 @@ export async function getMountainDirect(lat: number, lon: number, revalidate = 1
       `&current=${CURRENT}&hourly=${HOURLY}&daily=${DAILY}` +
       `&timezone=auto&forecast_days=7`,
   );
-  const res = await ssrFetch(url, { revalidate });
+  // Einzige Quelle dieser Seite: kein zweiter Anbieter, keine Wiederholung dahinter. Siehe
+  // SSR_UPSTREAM_SOLE_SOURCE_TIMEOUT_MS — und beachte, dass dieser Abruf anders als /weather
+  // praktisch IMMER kalt ist: der Warmer faehrt die Forecast-Abfrage der Wetterseite vor, nicht
+  // die Druckflaechen-Abfrage von hier, und der Cache des api ist nach der rohen Abfragezeile
+  // geschluesselt (om-forecast-pass, 10 min) — zwei verschiedene Zeilen, zwei Eintraege.
+  const res = await ssrFetch(url, { revalidate, timeoutMs: SSR_UPSTREAM_SOLE_SOURCE_TIMEOUT_MS });
   if (!res.ok) throw new Error(`mountain_${res.status}`);
   const d = (await res.json()) as {
     elevation?: number;

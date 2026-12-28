@@ -761,12 +761,16 @@ export interface RawAir {
   _meta?: DataProvenance;
 }
 interface MarineCurrent {
+  /** Ortszeit der Quelle („YYYY-MM-DDTHH:MM", timezone=auto) — der Anker fuer die
+   *  stuendliche Reihe. */
+  time?: string;
   wave_height?: number;
   wave_direction?: number;
   wave_period?: number;
 }
 interface RawMarine {
   current: MarineCurrent;
+  hourly?: { time?: string[]; wave_height?: Array<number | null> };
 }
 
 export async function getAirQuality(
@@ -829,6 +833,10 @@ export interface MarineNow {
   waveHeight: number; // m
   waveDirection: number; // deg
   wavePeriod: number; // s
+  /** Stuendliche Wellenhoehe der naechsten 24 Stunden (m), beginnend bei der laufenden
+   *  Stunde. Leer, wenn die Quelle keine stuendliche Reihe liefert — die Karte zeichnet dann
+   *  kein Diagramm, statt eine Nullreihe zu zeigen, die es nicht gibt. */
+  series: number[];
   available: boolean;
 }
 
@@ -842,14 +850,28 @@ export async function getMarine(
     const d = await getJSON<RawMarine>(url, signal);
     const c = d.current;
     const h = maybe(c.wave_height);
+    // Die stuendliche Reihe ab der LAUFENDEN Stunde, damit sie zur Zeitachse der uebrigen
+    // Karten passt. Findet sich die laufende Stunde nicht im Raster, faengt die Reihe vorne
+    // an — das ist immer noch eine richtige Reihe, nur um Stunden versetzt, und besser als
+    // gar keine.
+    const ht = d.hourly?.time ?? [];
+    const hv = d.hourly?.wave_height ?? [];
+    // Die Quelle liefert mit `timezone=auto` ORTSZEIT ohne Zeitzonenangabe. Der Anker muss
+    // deshalb aus ihrer eigenen `current.time` kommen; `new Date().toISOString()` waere UTC
+    // und haette die Reihe in jeder Zeitzone ausser UTC um Stunden verschoben.
+    const nowKey = String(c.time ?? "").slice(0, 13);
+    let i0 = ht.findIndex((t) => t.slice(0, 13) === nowKey);
+    if (i0 < 0) i0 = 0;
+    const series = hv.slice(i0, i0 + 24).map((v) => (typeof v === "number" && Number.isFinite(v) ? v : 0));
     return {
       waveHeight: h ?? 0,
       waveDirection: num(c.wave_direction),
       wavePeriod: num(c.wave_period),
+      series: hv.length ? series : [],
       available: h != null,
     };
   } catch {
-    return { waveHeight: 0, waveDirection: 0, wavePeriod: 0, available: false };
+    return { waveHeight: 0, waveDirection: 0, wavePeriod: 0, series: [], available: false };
   }
 }
 

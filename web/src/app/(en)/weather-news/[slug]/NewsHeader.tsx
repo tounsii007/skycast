@@ -231,6 +231,38 @@ export function NewsHeader({ topic, lead, lang, metric, generatedAt }: {
   // down as a CSS variable so the rule under the heading and the leader pill's edge pick it up
   // without either of them having to know which metric they are on.
   const accent = metric ? METRIC_ACCENT[metric] : "var(--color-brand)";
+  // ── WENN DER THEMENBEGRIFF GERADE NICHT ZUTRIFFT, SAGT DIE SEITE DAS ──────────────────────
+  //
+  // Gemessen am 11.10.2026: „Hitze in Hessen — Live-Temperaturen" stand ueber einer Tabelle,
+  // deren hoechster Wert 10 °C war, und „Sturm in Hessen" ueber 7 km/h (Windstaerke 2). Der
+  // Vorspann darueber nennt den Wert korrekt — falsch ist das Verhaeltnis zur Ueberschrift.
+  // Und es ist systematisch: die 425 Bundesland-Themen sind ZWEI feste Begriffe ueber alle
+  // Laender, waehrend die Daten live sind.
+  //
+  // Der Satz wird aus dem GEMESSENEN Wert abgeleitet und ist damit wahr per Konstruktion; die
+  // Schwelle je Metrik steht in METRIC_CFG.quiet, dort mit ihrer Herkunft begruendet.
+  //
+  // NUR de UND en, und das ist Absicht statt Bequemlichkeit: die uebrigen 31 Sprachen tragen
+  // ihre News-Texte handgeschrieben, und ein englischer Satz auf einer japanischen Seite waere
+  // schlechter als keiner — genau das, was der Auftrag ausdruecklich verbietet. Die anderen
+  // Sprachen bleiben, wie sie sind, bis ihre Fassung geprueft ist; schlechter als heute wird
+  // dort nichts.
+  const quietNote = (() => {
+    if (!cfg?.quiet || lead.value == null || !cfg.quiet(lead.value)) return null;
+    const v = cfg.fmt(lead.value);
+    const asc = cfg.dir === "asc";
+    if (code === "de") {
+      return asc
+        ? `Zurzeit ist davon wenig zu messen: der niedrigste Wert dieser Rangliste liegt bei ${v}. Die Liste zeigt trotzdem, wo es am stärksten ausgeprägt ist.`
+        : `Zurzeit ist davon wenig zu messen: der höchste Wert dieser Rangliste liegt bei ${v}. Die Liste zeigt trotzdem, wo es am stärksten ausgeprägt ist.`;
+    }
+    if (code === "en") {
+      return asc
+        ? `There is little of it to measure right now — the lowest reading in this ranking is ${v}. The list still shows where it is most pronounced.`
+        : `There is little of it to measure right now — the highest reading in this ranking is ${v}. The list still shows where it is most pronounced.`;
+    }
+    return null;
+  })();
   return (
     <header style={{ ["--news-accent" as string]: accent }}>
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
@@ -241,6 +273,7 @@ export function NewsHeader({ topic, lead, lang, metric, generatedAt }: {
           scene behind it, and it is the one piece of chrome that differs on every topic. */}
       <span aria-hidden className="mt-2.5 block h-[3px] w-14 rounded-full" style={{ background: "linear-gradient(90deg, var(--news-accent), transparent)" }} />
       <p className="mt-2.5 text-sm text-ink-soft">{entry.lead(lead)}</p>
+      {quietNote && <p className="mt-2 text-sm text-ink-dim">{quietNote}</p>}
       {showLeader && (
         <p
           className="mt-3.5 inline-flex items-baseline gap-2.5 rounded-2xl glass px-4 py-2"

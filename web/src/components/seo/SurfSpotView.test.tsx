@@ -241,7 +241,8 @@ describe("SurfSpotView", () => {
     getSurfCached.mockResolvedValue(surfData(true));
     getSurfTideCached.mockResolvedValue(tideFixture);
     const html = renderToStaticMarkup(await SurfSpotView({ slug: "uluwatu", lang: "en" }));
-    expect(html).toContain('aria-label="Tide"'); // module heading section
+    expect(html).toContain('aria-labelledby="surf-spot-view-surfspot-tide-heading"');
+    expect(html).toMatch(/<h2 id="surf-spot-view-surfspot-tide-heading"[^>]*>Tide</); // der Verweis trifft diese Ueberschrift
     expect(html).toContain("Rising"); // trend
     expect(html).toContain("Next high");
     expect(html).toContain("<polyline"); // the tide curve
@@ -258,7 +259,8 @@ describe("SurfSpotView", () => {
     getSurfCached.mockResolvedValue(surfData(true));
     getSurfCurrentCached.mockResolvedValue({ velKmh: 4.2, dirTo: 180 }); // strong
     const html = renderToStaticMarkup(await SurfSpotView({ slug: "uluwatu", lang: "en" }));
-    expect(html).toContain('aria-label="Ocean current"');
+    expect(html).toContain('aria-labelledby="surf-spot-view-surfspot-current-heading"');
+    expect(html).toMatch(/<h2 id="surf-spot-view-surfspot-current-heading"[^>]*>Ocean current</);
     expect(html).toContain("Strong");
     expect(html).toContain("4.2 km/h");
   });
@@ -267,7 +269,7 @@ describe("SurfSpotView", () => {
     getSurfCached.mockResolvedValue(surfData(true));
     getSurfCurrentCached.mockResolvedValue(null);
     const html = renderToStaticMarkup(await SurfSpotView({ slug: "uluwatu", lang: "en" }));
-    expect(html).not.toContain('aria-label="Ocean current"');
+    expect(html).not.toContain('surf-spot-view-surfspot-current-heading');
   });
 
   it("renders the water-temperature climatology module (strip + warmest/coldest)", async () => {
@@ -298,5 +300,28 @@ describe("SurfSpotView", () => {
   it("returns null for an unknown slug (route calls notFound before this)", async () => {
     getSurfCached.mockResolvedValue(surfData(true));
     expect(await SurfSpotView({ slug: "not-a-break", lang: "en" })).toBeNull();
+  });
+
+  // ── Die Fuge vor dem Doppelpunkt, am gerenderten Markup ────────────────────────────────
+  // Die Wertzeilen dieser Karte werden erst beim Rendern gefuegt — `{s("period")}: {sec(…)}`
+  // —, und das Fugenzeichen stand bis v1.37.4 als ASCII im JSX. Auf den franzoesischen
+  // Seiten las sich das als „Période: 13 s"; das Franzoesische verlangt dort ein
+  // geschuetztes Leerzeichen. Die Sprachtabellen waren nie das Problem (sie schreiben
+  // „Données\u00a0: Open-Meteo" korrekt), weshalb typography.guard.test.ts gruen blieb.
+  //
+  // Dieser Test liest das MARKUP, nicht den Quelltext: er faellt auch dann, wenn der
+  // Helfer noch da ist, aber nicht mehr greift.
+  it("setzt im Franzoesischen das geschuetzte Leerzeichen vor den Doppelpunkt", async () => {
+    getSurfCached.mockResolvedValue(surfData(true));
+    const fr = renderToStaticMarkup(await SurfSpotView({ slug: "uluwatu", lang: "fr" }));
+    expect(fr).toContain("Période\u00a0: ");
+    expect(fr).not.toContain("Période: ");
+    // Die Hausform ist U+00A0, nicht das schmale U+202F.
+    expect(fr).not.toContain("\u202f:");
+
+    // …und ueberall sonst bleibt der blanke Doppelpunkt.
+    const en = renderToStaticMarkup(await SurfSpotView({ slug: "uluwatu", lang: "en" }));
+    expect(en).toContain("Period: ");
+    expect(en).not.toContain("\u00a0: ");
   });
 });

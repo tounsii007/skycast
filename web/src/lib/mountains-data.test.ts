@@ -50,7 +50,26 @@ describe("mountains dataset integrity", () => {
       expect(m.countryCode).not.toBe("IL");
       expect(CONTINENTS.has(m.continent), `bad continent ${m.slug}`).toBe(true);
       expect([1, 2, 3]).toContain(m.tier);
-      if (m.valleyM != null) expect(m.valleyM).toBeLessThan(m.summitM + 1);
+      // STRIKT darunter, und mit Abstand. Die Hoehenleiter der Gipfelseite setzt den Talboden
+      // nur dann als eigene Zeile, wenn er mindestens 50 m unter dem Gipfel liegt
+      // (FOOT_MIN_RELIEF_M in lib/seo/mountain-bands.ts); ein Tal AUF dem Gipfel waere eine
+      // Zeile, die nichts sagt, und `< summitM + 1` hat Gleichheit durchgelassen. Gemessen am
+      // 04.10.2026: kein einziger der 1.550 Gipfel verletzt die strengere Regel, sie kostet
+      // also nichts und haelt die Annahme fest.
+      if (m.valleyM != null) {
+        expect(m.valleyM, `${m.slug}: Tal auf oder ueber dem Gipfel`).toBeLessThan(m.summitM);
+        expect(m.summitM - m.valleyM, `${m.slug}: Relief unter 50 m`).toBeGreaterThanOrEqual(50);
+        // UNTER Meereshoehe ist erlaubt und kommt vor: Telescope Peak blickt mit -85 m ins
+        // Death Valley, den tiefsten Punkt Nordamerikas. Die Grenze ist deshalb der tiefste
+        // Landpunkt der Erde (Totes Meer, rund -430 m) mit etwas Luft - sie faengt einen
+        // Tippfehler, nicht die Geografie. (Meine erste Messung meldete hier null Faelle: der
+        // Suchausdruck `valleyM: (\d+)` kann ein Minuszeichen gar nicht sehen. Der Test sah es
+        // sofort.)
+        expect(m.valleyM, `${m.slug}: Tal unplausibel tief`).toBeGreaterThanOrEqual(-500);
+      }
+      // Die Schartenhoehe kann die Gipfelhoehe ERREICHEN (ein Kontinent-Hochpunkt wie Everest
+      // oder Aconcagua hat seine Schluesselscharte auf Meereshoehe), aber nicht uebersteigen.
+      if (m.prominenceM != null) expect(m.prominenceM, `${m.slug}: Schartenhoehe ueber Gipfelhoehe`).toBeLessThanOrEqual(m.summitM);
     }
   });
 

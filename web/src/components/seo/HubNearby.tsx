@@ -25,7 +25,7 @@ import { useLocation } from "@/lib/location-context";
 import { useGeolocate } from "@/lib/use-geolocate";
 import { myLocationLabel } from "@/lib/my-location-label";
 import { coarsenCoord } from "@/lib/geo-relocalize";
-import { localizedCountry } from "@/lib/place-i18n";
+import { localizedCountry } from "@/lib/place-i18n-pure";
 import { countryName } from "@/lib/seo/place-format";
 import { Flag } from "@/components/ui/Flag";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -43,6 +43,14 @@ interface NearItem {
   countryCode: string;
   km: number;
   elevationM?: number;
+  /** Am Strand UND am Gipfel (`live=1`): der fertig formatierte Live-Wert, z. B. „24 °C". Fertig
+   *  formatiert, damit im Browser-Bundle keine Einheitenlogik landet — dieselbe Form, in der
+   *  der Stadt- und der Flughafen-Nahbereich ihre Werte bekommen. */
+  value?: string | null;
+  /** Das uebersetzte Bandwort dazu („Angenehm zum Schwimmen"), nur fuer Screenreader. */
+  band?: string | null;
+  /** Die Farbe des Bandes als Token-Verweis. */
+  bandColor?: string | null;
 }
 
 /** Wohin ein Treffer verlinkt — je Vertikale ein anderer Pfad. */
@@ -99,7 +107,10 @@ export function HubNearby({
     // `live=1` nur fuer Flughaefen: dort zeigt der Block Sicht, Wind und Bewoelkung, wie die
     // Reihe darueber. Fuer Gipfel, Straende und Skigebiete bleibt es beim Chip — und bei der
     // langen Zwischenspeicherung, die ein reines Namens-und-Abstand-Ergebnis erlaubt.
-    const live = kind === "airport" ? "&live=1" : "";
+    // `live=1` fuer Flughaefen UND Straende: dort traegt der Block Messwerte wie die Reihe
+    // darueber. Gipfel und Skigebiete bleiben beim reinen Namens-und-Abstand-Chip — und damit
+    // bei der langen Zwischenspeicherung, die ein Ergebnis ohne Live-Werte erlaubt.
+    const live = kind === "airport" || kind === "beach" || kind === "summit" ? "&live=1" : "";
     fetch(`/api/hubs/nearby?kind=${kind}&lat=${coarsenCoord(lat)}&lon=${coarsenCoord(lon)}&n=${kind === "airport" ? 6 : 8}&lang=${lang}${live}`, { signal: ctrl.signal })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
       .then((j: { items?: NearItem[]; tiles?: AirportTile[] }) => {
@@ -125,9 +136,9 @@ export function HubNearby({
   if (items != null && items.length === 0) return null;
 
   return (
-    <section className="rounded-3xl glass p-5" aria-label={title}>
+    <section className="rounded-3xl glass p-5" aria-labelledby="hub-nearby-title">
       {/* Ohne Symbol vor der Ueberschrift, wie jede Karte auf Uebersicht und Wetterseite (22.09.2026). */}
-      <h2 className="text-sm font-semibold text-ink">{title}</h2>
+      <h2 id="hub-nearby-title" className="text-sm font-semibold text-ink">{title}</h2>
 
       {lat == null || lon == null ? (
         <button
@@ -166,6 +177,16 @@ export function HubNearby({
                 · {fmtNum(it.km, bcp, { maximumFractionDigits: 0 })} km
                 {it.elevationM != null ? ` · ${fmtNum(it.elevationM, bcp, { maximumFractionDigits: 0 })} m` : ""}
               </span>
+              {/* Der Live-Wert in seiner Bandfarbe — dieselben vier Stufen wie auf der
+                  Strandseite und in der Weltreihe darueber. Das Bandwort steht nur fuer
+                  Screenreader daneben: „24 °C" neben einem Ortsnamen ist sonst eine Zahl ohne
+                  Gegenstand, und die Farbe allein traegt keine Bedeutung (SC 1.4.1). */}
+              {it.value && (
+                <span dir="ltr" className="tnum font-semibold" style={it.bandColor ? { color: it.bandColor } : undefined}>
+                  {it.value}
+                  {it.band && <span className="sr-only"> {it.band}</span>}
+                </span>
+              )}
               {/* Das Land steht nicht im Chip (die Flagge trägt es visuell), aber ein
                   Screenreader braucht es — sonst sind zwei gleichnamige Orte nicht
                   auseinanderzuhalten. */}

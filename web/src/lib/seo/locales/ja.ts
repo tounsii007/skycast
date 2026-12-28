@@ -39,6 +39,17 @@ export const seoSimple: Record<string, string> = {
  "faqRain": "今日、{c}で雨は降りますか？",
  "faqTodayA": "{c}の今日の天気は{cond}、気温は{tmin}〜{tmax} °C、降水確率は{p}%です。上の時間別予報を見れば、暖かさやにわか雨が一日のどこに来るかが分かります。日中の気温幅だけを見るより、この並びのほうが役に立ちます。",
  "faqTomorrowQ": "{c}の明日の天気は？",
+ // 「下の16日間表示で」 BLEIBT SECHZEHN, und das ist nachgemessen, nicht uebernommen (09.10.2026).
+ // Die japanische Messung sagt, dass 「16日間」 in NULL von 132 Autovervollstaendigungslisten
+ // vorkommt und 「2週間」 in 121 — deshalb traegt der TITEL der japanischen Ortsseiten 2週間
+ // (lib/seo/ja-city-copy). Dieser Satz ist aber kein Keyword-Slot, sondern ein VERWEIS: er
+ // benennt den Abschnitt unten, dessen H2 「16日間予報」 lautet (`forecast16` zwei Dutzend Zeilen
+ // weiter oben) und unter dem `CityForecastDays` sechzehn Zeilen rendert — `forecast_days=16` in
+ // lib/forecast-server.ts, kein Trim auf dem Weg (CityWeather.tsx, Kommentar ueber dem
+ // forecast16-Abschnitt). 「2週間表示」 wuerde auf einen Abschnitt zeigen, der so nicht heisst,
+ // und sechzehn Zeilen unterbieten. Die Hausregel dazu steht ausfuehrbar in
+ // seo/forecast-horizon.test.ts und nennt `faqTomorrowA` dort ausdruecklich: nur wo die Zahl
+ // WIRBT, folgt sie der Messung; wo sie etwas BENENNT, folgt sie dem, was die Seite tut.
  "faqTomorrowA": "{c}の明日は{cond}の見込みで、気温{tmin}〜{tmax} °C、降水確率{p}%です。翌日予報はモデルが出すもののなかで最も信頼できるので、これを基準に予定を組めます。下の16日間表示で、この傾向がどこまで続くかを確認できます。",
  "faqSourceQ": "{c}の気象データはどこから来ていますか？",
  "faqSourceA": "{c}の予報は、ECMWFやGFSをはじめとする主要な全球モデルをOpen-Meteo経由で統合し、MET Norwayの高解像度モデルが対象地域をカバーする場合はそれも取り入れています。いずれも単一の観測所の値ではありません。{c}の座標そのものに対して計算し、新しいモデル実行が届くたびに更新しています。",

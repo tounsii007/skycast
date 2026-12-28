@@ -14,6 +14,7 @@ import "server-only";
 // (e.g. http://api:8080), NOT the public NEXT_PUBLIC_ one — these calls never leave the private network.
 import type { City } from "@/lib/world-cities";
 import { INTERNAL_ACCEPT_HEADERS, INTERNAL_API_CONFIGURED } from "./internal-auth";
+import { withDeadline } from "@/lib/server/deadline";
 
 const BASE = (process.env.WEATHERVIO_BACKEND_ORIGIN ?? "").trim().replace(/\/+$/, "");
 const PLACES = BASE && INTERNAL_API_CONFIGURED ? `${BASE}/api/v1/places` : "";
@@ -135,11 +136,20 @@ async function get<T>(
   if (!PLACES) return null;
   let res: Response;
   try {
-    res = await fetch(`${PLACES}${path}${qs(params)}`, {
-      signal: AbortSignal.timeout(timeoutMs),
-      headers: INTERNAL_ACCEPT_HEADERS,
-      next: { revalidate },
-    });
+    // `withDeadline` UM das `fetch`, nicht nur ein Signal DARIN. `next: { revalidate }` macht aus
+    // diesem `fetch` Nexts Ersatz, und der wartet zuerst auf `incrementalCache.lock` und
+    // `incrementalCache.get` — ohne das Signal zu kennen — und stellt die Anfrage erst danach.
+    // `TIMEOUT_MS` war damit eine Obergrenze fuer die Netzzeit und keine fuer den Aufruf.
+    // Siehe lib/server/deadline.ts fuer die Zeilennummern und fuer den Produktionsbefund.
+    res = await withDeadline(
+      fetch(`${PLACES}${path}${qs(params)}`, {
+        signal: AbortSignal.timeout(timeoutMs),
+        headers: INTERNAL_ACCEPT_HEADERS,
+        next: { revalidate },
+      }),
+      timeoutMs,
+      `places${path}`,
+    );
   } catch (e) {
     // Timeout (AbortSignal) or a transport error — the store never answered.
     if (strict) throw new PlaceStoreUnavailableError(path, { cause: e });
@@ -167,11 +177,15 @@ async function get<T>(
       // store returns; it only makes this a distinct entry in Next's fetch cache, so the failed
       // first response cannot be reused. The short revalidate keeps a failed retry from being
       // pinned for the caller's full window — which is the property the 429 fix was after.
-      res = await fetch(`${PLACES}${path}${qs(params)}${qs(params) ? "&" : "?"}_retry=1`, {
-        signal: AbortSignal.timeout(timeoutMs),
-        headers: INTERNAL_ACCEPT_HEADERS,
-        next: { revalidate: RETRY_REVALIDATE_S },
-      });
+      res = await withDeadline(
+        fetch(`${PLACES}${path}${qs(params)}${qs(params) ? "&" : "?"}_retry=1`, {
+          signal: AbortSignal.timeout(timeoutMs),
+          headers: INTERNAL_ACCEPT_HEADERS,
+          next: { revalidate: RETRY_REVALIDATE_S },
+        }),
+        timeoutMs,
+        `places${path}#retry`,
+      );
     } catch (e) {
       if (strict) throw new PlaceStoreUnavailableError(path, { cause: e });
       return null;
@@ -185,7 +199,10 @@ async function get<T>(
     return null;
   }
   try {
-    return (await res.json()) as T;
+    // Auch der Rumpf bekommt eine Frist. Bei einem `fetch` mit `revalidate` haengt der Rumpf an
+    // einem `tee()` aus Nexts `createCachedDynamicResponse`, dessen zweiter Zweig in den Cache
+    // geschrieben wird — es ist nicht mehr nur unser Socket, an dem dieser Lesevorgang haengt.
+    return (await withDeadline(res.json(), timeoutMs, `places${path}#body`)) as T;
   } catch (e) {
     if (strict) throw new PlaceStoreUnavailableError(`${path} → unparseable body`, { cause: e });
     return null;

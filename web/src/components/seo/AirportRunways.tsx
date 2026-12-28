@@ -43,8 +43,8 @@ export function AirportRunways({ lang, kind, iata, data, lat, lon, tzLabel, wind
   return (
     <>
       {/* ── Airport information ── */}
-      <section className="rounded-3xl glass p-5" aria-label={s("apInfoTitle")}>
-        <h2 className="text-sm font-semibold text-ink">{s("apInfoTitle")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="airport-runways-ap-info-title">
+        <h2 id="airport-runways-ap-info-title" className="text-sm font-semibold text-ink">{s("apInfoTitle")}</h2>
         <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
           {info.map(({ Icon, label, value }) => (
             <div key={label} className="inset-surface relative min-w-0 rounded-2xl pe-3 ps-14 py-2.5">
@@ -60,8 +60,8 @@ export function AirportRunways({ lang, kind, iata, data, lat, lon, tzLabel, wind
 
       {/* ── Runways & crosswind ── */}
       {runways.length > 0 && (
-        <section className="rounded-3xl glass p-5" aria-label={s("runwaysTitle")}>
-          <h2 className="text-sm font-semibold text-ink">{s("runwaysTitle")}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="airport-runways-title">
+          <h2 id="airport-runways-title" className="text-sm font-semibold text-ink">{s("runwaysTitle")}</h2>
 
           {/* Active-runway wind breakdown — NOT on a closed field.
               The same care as AirportWeatherView's ops panel, which stops one component too

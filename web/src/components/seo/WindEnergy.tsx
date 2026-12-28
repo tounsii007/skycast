@@ -3,6 +3,7 @@
 // and direction at 10/80/120/180 m. Wind grows with height (boundary-layer shear), which is why
 // turbines are tall — so a vertical wind profile plus a generic onshore turbine power curve turns
 // the raw wind into a capacity-factor estimate for a modern turbine. All copy localized.
+import { svCityCopy } from "@/lib/seo/sv-city-copy";
 import { ViewTitle } from "@/components/shell/ViewTitle";
 import { dtf } from "@/lib/intl-cache";
 import Link from "next/link";
@@ -34,9 +35,30 @@ import { ps } from "@/lib/seo/i18n-seo-pages";
 import { aqiUi } from "@/lib/seo/seo-page-labels";
 import { HourlyBarStrip, type HourBar } from "@/components/seo/HourlyBarStrip";
 import { formatHours } from "@/lib/seo/tz-offset";
-import { wideRange } from "@/lib/i18n-punctuation";
+import { wideRange, labelSep } from "@/lib/i18n-punctuation";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
+import { deCityCopy } from "@/lib/seo/de-city-copy";
+import { daCityCopy } from "@/lib/seo/da-city-copy";
+import { frCityCopy } from "@/lib/seo/fr-city-copy";
+import { maghrebCityCopy } from "@/lib/seo/maghreb-city-copy";
+import { nlCityCopy } from "@/lib/seo/nl-city-copy";
+import { fiCityCopy } from "@/lib/seo/fi-city-copy";
+import { plCityCopy } from "@/lib/seo/pl-city-copy";
+import { jaCityCopy } from "@/lib/seo/ja-city-copy";
+import { ptCityCopy } from "@/lib/seo/pt-city-copy";
+import { brCityCopy } from "@/lib/seo/br-city-copy";
+import { lusoCityCopy } from "@/lib/seo/lusofonia-city-copy";
+import { itCityCopy } from "@/lib/seo/it-city-copy";
+import { esCityCopy } from "@/lib/seo/es-city-copy";
+import { elCityCopy } from "@/lib/seo/el-city-copy";
+import { trCityCopy } from "@/lib/seo/tr-city-copy";
+import { ruCityCopy } from "@/lib/seo/ru-city-copy";
+import { usCityCopy } from "@/lib/seo/us-city-copy";
+import { gbCityCopy } from "@/lib/seo/gb-city-copy";
+import { capitalCityCopy } from "@/lib/seo/capital-city-copy";
+import { naCityCopy } from "@/lib/seo/nafrica-en-city-copy";
+import { auCityCopy } from "@/lib/seo/au-city-copy";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { dayColumnLabel } from "@/lib/day-column";
 import { windSiteParagraph } from "@/lib/seo/wind-site-facts";
@@ -172,7 +194,7 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
       if (last && last.key === k) last.to = h.time;
       else spans.push({ key: k, from: h.time, to: h.time });
     }
-    return spans.map((sp) => `${p(`rating.${sp.key}`)}: ${wideRange(hm(sp.from), hm(sp.to), lang)}`).join(". ");
+    return spans.map((sp) => `${p(`rating.${sp.key}`)}${labelSep(lang)}${wideRange(hm(sp.from), hm(sp.to), lang)}`).join(". ");
   })();
 
   // ── Turbine power-curve samples (0 → 28 m/s). cf(v) via the shared model, so the illustration
@@ -267,6 +289,104 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
 
   // Evergreen, per-place context (place-sun-geometry.ts) — see city-vertical-context.ts.
   const sunContext = cityVerticalContext("wind", lang as never, city);
+  // Deutscher Zusatzabsatz, nur für deutsche Orte auf der deutschen Fassung dieser Seite
+  // (lib/seo/de-city-copy). Gibt überall sonst undefined zurück; ViewProse verwirft das.
+  const deContext = deCityCopy("wind", lang, city);
+  // Dansk afsnit, kun for danske steder paa den danske udgave af denne side
+  // (lib/seo/da-city-copy). Overalt ellers undefined, og ViewProse kasserer det.
+  const daContext = daCityCopy("wind", lang, city);
+  // English extra paragraph, only for US places on the English version of
+  // this page (lib/seo/us-city-copy). Undefined everywhere else, and the
+  // caller drops that, so at worst a paragraph is missing.
+  const usContext = usCityCopy("wind", lang, city);
+  // English paragraph for UK places on the English version of this page only
+  // (lib/seo/gb-city-copy). It speaks this view's own MEASURED BRITISH product word, which is
+  // not always the American one — "rain radar" rather than "radar", birch and grass rather
+  // than ragweed, fourteen days rather than ten — and it names the county and the nation, which
+  // every competitor title carries and ours carried nowhere. Undefined everywhere else,
+  // including London, which capital-city-copy already owns, and the caller drops that.
+  const gbContext = gbCityCopy("wind", lang, city);
+  // English paragraph for the world's capitals and the curated world cities, on the English
+  // version of this page only (lib/seo/capital-city-copy). It speaks this view's own measured
+  // English product word and names the country, which Trends ranks as a primary query modifier
+  // ("portugal lisbon weather" at 100). Undefined everywhere else — including US places, which
+  // us-city-copy above already owns — and ViewProse drops that.
+  const capContext = capitalCityCopy("wind", lang, city);
+  // And the same for Egypt, Libya, Mauritania and Western Sahara, on the English page: the
+  // paragraph names the governorate or district — which every competitor carries in its title
+  // and which appears nowhere on our pages — and the word this view actually owns. The gate is
+  // English PLUS one of those four countries, so it cannot fire anywhere else, and the capital
+  // layer above keeps Cairo, Tripoli, Nouakchott and Laayoune. See lib/seo/nafrica-en-city-copy.
+  const naContext = naCityCopy("wind", lang, city);
+  // And the same for Australian places on the English version of this page
+  // (lib/seo/au-city-copy). It speaks this view's own MEASURED AUSTRALIAN product word —
+  // "bushfire" rather than "wildfire", "flood map", "rain radar" and its loop, "UV rating",
+  // "rainfall totals" — and names the state, which every national competitor's title carries
+  // and ours carried nowhere. Undefined everywhere else, including the capitals layer's own
+  // places, which now refuses Australia; ViewProse drops undefined.
+  const auContext = auCityCopy("wind", lang, city);
+  // Paragraphe français, uniquement pour les communes françaises sur la version
+  // française de cette page (lib/seo/fr-city-copy). undefined partout ailleurs, et
+  // l'appelant l'écarte, donc au pire il manque un paragraphe.
+  const frContext = frCityCopy("wind", lang, city);
+  // Et le paragraphe français des villes du Maghreb, même porte et même raison : langue `fr`
+  // ET Maroc, Algérie ou Tunisie. Il nomme la région, la wilaya ou le gouvernorat — l'entité
+  // par laquelle ce marché trie ses lieux — et le mot propre à cette vue. Voir
+  // lib/seo/maghreb-city-copy. Les deux portes françaises sont disjointes par construction :
+  // fr-city-copy exige un territoire français, celle-ci les exclut.
+  const maghrebContext = maghrebCityCopy("wind", lang, city);
+  const ptContext = ptCityCopy("wind", lang, city);
+  const brContext = brCityCopy("wind", lang, city);
+  const lusoContext = lusoCityCopy("wind", lang, city);
+  // E lo stesso per le localita italiane sulla versione italiana: il paragrafo nomina la
+  // regione — l'entita con cui il mercato italiano ordina i luoghi — e parla la parola
+  // italiana misurata di questa vista. Vedi lib/seo/it-city-copy.
+  const itContext = itCityCopy("wind", lang, city);
+  // Nederlandse alinea, uitsluitend voor plaatsen in Nederland op de Nederlandse versie
+  // van deze pagina (lib/seo/nl-city-copy). Overal elders undefined, en de aanroeper laat
+  // haar dan weg — in het slechtste geval ontbreekt er dus een alinea.
+  const nlContext = nlCityCopy("wind", lang, city);
+  // Polski akapit, wyłącznie dla polskich miejscowości na polskiej wersji tej strony
+  // (lib/seo/pl-city-copy). Wszędzie indziej undefined, a wywołujący wtedy go pomija — w
+  // najgorszym razie brakuje więc akapitu, nigdy nie pojawia się akapit błędny.
+  const plContext = plCityCopy("wind", lang, city);
+  // Finnischer Absatz, nur fuer finnische Orte auf der finnischen Fassung dieser Seite
+  // (lib/seo/fi-city-copy). Die gemeinsame finnische Reihe sagt „16 päivän ennuste" — ein
+  // Horizontwort, das in NULL von 199 gemessenen Autovervollstaendigungslisten vorkommt;
+  // gesucht werden 10 vrk und 15 vrk. undefined ueberall sonst, und ViewProse verwirft das.
+  const fiContext = fiCityCopy("wind", lang, city);
+  // Y el párrafo español para los municipios españoles, con la misma puerta: lengua `es`
+  // Y país ES. Fuera de ahí devuelve undefined y ViewProse lo descarta.
+  const esContext = esCityCopy("wind", lang, city);
+  // Japanischer Absatz, nur fuer japanische Orte auf der japanischen Fassung
+  // (lib/seo/ja-city-copy). Die gemeinsame Vorlage sagte 16日間 — ein Fenster, das in
+  // NULL von 132 gemessenen Autovervollstaendigungslisten vorkommt. undefined
+  // ueberall sonst, und ViewProse verwirft das.
+  const jaContext = jaCityCopy("wind", lang, city);
+  // Και το ίδιο για τους ελληνικούς τόπους στην ελληνική έκδοση. Η παράγραφος ηλιακής
+  // γεωμετρίας βγαίνει από το γεωγραφικό πλάτος ΜΟΝΟ, άρα δύο πόλεις στον ίδιο παράλληλο
+  // έμπαιναν στα αποτελέσματα με την ίδια περίοδο και χωρίς καμία ελληνική λέξη του
+  // αντικειμένου. Ο νομός, ο τύπος κλίματος και η λέξη της όψης μπαίνουν από εδώ.
+  // undefined σε κάθε άλλη γλώσσα και κάθε άλλη χώρα. Δες lib/seo/el-city-copy.
+  const elContext = elCityCopy("wind", lang, city);
+  // Und der russische Absatz fuer russische Orte auf der russischen Fassung. Derselbe
+  // Grund wie bei den Schwesterschichten und ein eigener dazu: der sonnengeometrische
+  // Absatz kommt aus dem BREITENGRAD allein, und 767 von 813 russischen Seiten druckten
+  // ihren Ortsnamen ueberdies LATEINISCH. Tor: Sprache `ru` UND Land RU. Siehe
+  // lib/seo/ru-city-copy; ueberall sonst undefined, und ViewProse verwirft das.
+  const ruContext = ruCityCopy("wind", lang, city);
+  // Och den svenska paragrafen, för svenska orter på den svenska versionen av den här sidan
+  // (lib/seo/sv-city-copy). Den talar vyns egna MÄTTA svenska produktord — `regnradar`,
+  // `pollenprognos` med björkens årscykel i stället för en uppräkning av datalagren,
+  // i stället för `klimat`, `soltimmar` med december som det ord marknaden faktiskt lägger
+  // till — och den nämner LÄNET, som varje svensk konkurrent bär och som våra sidor inte
+  // nämnde någonstans i löpande text. undefined överallt annars, Finland och Åland
+  // inräknade, och ViewProse kastar bort det.
+  const svContext = svCityCopy("wind", lang, city);
+  // Ve Turk yerlerinin Turkce sayfasi. Bu gorunumler bugune kadar enlemden turetilmis
+  // ORTAK bir paragrafi tasiyordu — iki sayisi degismis ayni cumle. undefined her baska
+  // dil ve ulkede atlanir. Bkz. lib/seo/tr-city-copy.
+  const trContext = trCityCopy("wind", lang, city);
   return (
     <AdsAllowedProvider value={secondaryIndexable}>
     <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6">
@@ -284,24 +404,31 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
       <ViewHero view="windenergy" title={p("h1", { city: cityLabel, country })} summary={summary} />
 
       {/* ── Now: hub-height wind, capacity factor, gusts, direction ──────────── */}
-      <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>
-        <h2 className="mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="wind-energy-now-heading">
+        <h2 id="wind-energy-now-heading" className="mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <HoverTip className="block" ariaLabel={p("hubWind")} tip={{ label: p("hubWind", { height: `${data.hubHeightM} m` }), value: kmh(cur.hubWindKmh), sub: p("hubWindNote", { height: `${data.hubHeightM} m` }), accent: ACCENTS.teal }}>
+          {/* MIT der Hoehe — `p("hubWind")` ohne Variable hiess hier woertlich „Wind at {height}",
+              und das war der zugaengliche Name der Kachel, nicht nur ein Tooltip-Text. Dieselbe
+              Falle wie bei `summit.outlookHeading` (v1.36.93); seit v1.37.0 haelt
+              aria-label-placeholder.guard.test.ts sie app-weit fest.
+              UND mit dem WERT: `role="img"` macht den Inhalt der Kachel praesentationell, also
+              blieb auch nach dem Einsetzen der Hoehe nur „Wind in 100 m" zu hoeren — ohne Zahl,
+              ohne Einheit, ohne die zweite Zeile. Siehe hovertip-speech.guard.test.ts. */}
+          <HoverTip className="block" ariaLabel={`${p("hubWind", { height: `${data.hubHeightM} m` })}${labelSep(lang)}${kmh(cur.hubWindKmh)} · ${cur.windDir != null ? compass(cur.windDir, lang) : "—"} · ${p("surface")} ${kmh(cur.surfaceWindKmh)}`} tip={{ label: p("hubWind", { height: `${data.hubHeightM} m` }), value: kmh(cur.hubWindKmh), sub: p("hubWindNote", { height: `${data.hubHeightM} m` }), accent: ACCENTS.teal }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("hubWind", { height: `${data.hubHeightM} m` })}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.hubWindKmh)} <span className="text-xs font-normal text-ink-dim">{speedUnit("metric", lang)}</span></div>
               <div className="mt-0.5 text-[11px] text-ink-dim">{cur.windDir != null ? compass(cur.windDir, lang) : "—"} · {p("surface")} {n(cur.surfaceWindKmh)}</div>
             </div>
           </HoverTip>
-          <HoverTip className="block" ariaLabel={p("capacityFactor")} tip={{ label: p("capacityFactor"), value: pct(cur.capacityFactor), sub: p("capacityFactorNote"), accent: rating?.accent ?? ACCENTS.teal }}>
+          <HoverTip className="block" ariaLabel={`${p("capacityFactor")}${labelSep(lang)}${pct(cur.capacityFactor)} · ${ratingLabel}`} tip={{ label: p("capacityFactor"), value: pct(cur.capacityFactor), sub: p("capacityFactorNote"), accent: rating?.accent ?? ACCENTS.teal }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("capacityFactor")}</div>
               <div className="tnum mt-1 text-2xl font-semibold" style={{ color: rating?.accent ?? undefined }}>{pct(cur.capacityFactor)}</div>
               <div className="mt-0.5 text-[11px] font-medium" style={{ color: rating?.accent ?? undefined }}>{ratingLabel}</div>
             </div>
           </HoverTip>
-          <HoverTip className="block" ariaLabel={p("gusts")} tip={{ label: p("gusts"), value: kmh(cur.gustKmh), sub: p("gustsNote"), accent: ACCENTS.info }}>
+          <HoverTip className="block" ariaLabel={`${p("gusts")}${labelSep(lang)}${kmh(cur.gustKmh)}`} tip={{ label: p("gusts"), value: kmh(cur.gustKmh), sub: p("gustsNote"), accent: ACCENTS.info }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("gusts")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.gustKmh)} <span className="text-xs font-normal text-ink-dim">{speedUnit("metric", lang)}</span></div>
@@ -316,8 +443,8 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
       </section>
 
       {/* ── Wind profile by height (the shear hero) ─────────────────────────── */}
-      <section className="rounded-3xl glass p-5" aria-label={p("profileHeading")}>
-        <h2 className="mb-1 text-sm font-semibold text-ink">{p("profileHeading")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="wind-energy-profile-heading">
+        <h2 id="wind-energy-profile-heading" className="mb-1 text-sm font-semibold text-ink">{p("profileHeading")}</h2>
         <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("profileNote")}</p>
         <ul className="space-y-2.5" dir="ltr">
           {bands.slice().reverse().map((b) => {
@@ -367,8 +494,8 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
 
       {/* ── Ertragsverlauf der naechsten 24 Stunden (die eigentliche Heldengrafik) ───── */}
       {hourBars.length >= 4 && (
-        <section className="rounded-3xl glass p-5" aria-label={aqiUi(lang, "next24h")}>
-          <h2 className="mb-1 text-sm font-semibold text-ink">{aqiUi(lang, "next24h")}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="wind-energy-next24h">
+          <h2 id="wind-energy-next24h" className="mb-1 text-sm font-semibold text-ink">{aqiUi(lang, "next24h")}</h2>
           <p className="mb-3 text-[12px] leading-relaxed text-ink-dim">{p("capacityFactorNote")}</p>
           {/* Drei Chips aus derselben Reihe: tragende Stunden, Flaute, Sturmabschaltung. Jeder
               nur, wenn er etwas zu melden hat — eine "0 h Sturmabschaltung" ist keine Auskunft. */}
@@ -403,8 +530,8 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
       )}
 
       {/* ── Turbine power curve, with the current wind marked ───────────────── */}
-      <section className="rounded-3xl glass p-5" aria-label={p("powerCurveHeading")}>
-        <h2 className="mb-1 text-sm font-semibold text-ink">{p("powerCurveHeading")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="wind-energy-power-curve-heading">
+        <h2 id="wind-energy-power-curve-heading" className="mb-1 text-sm font-semibold text-ink">{p("powerCurveHeading")}</h2>
         <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("powerCurveNote")}</p>
         <ScrubOverlay ariaLabel={p("powerCurveHeading")} cols={curveCols}>
           <svg viewBox={`0 0 ${W} ${H}`} className="block w-full" style={{ height: "9rem" }} preserveAspectRatio="none" role="img" aria-hidden="true">
@@ -466,8 +593,8 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
 
       {/* ── 7-day generation outlook ────────────────────────────────────────── */}
       {data.days.length >= 2 && (
-        <section className="rounded-3xl glass p-5" aria-label={p("outlookHeading")}>
-          <h2 className="mb-4 text-sm font-semibold text-ink">{p("outlookHeading")}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="wind-energy-outlook-heading">
+          <h2 id="wind-energy-outlook-heading" className="mb-4 text-sm font-semibold text-ink">{p("outlookHeading")}</h2>
           <ScrubOverlay
             ariaLabel={p("outlookHeading")}
             cols={data.days.map((d, i) => ({
@@ -476,7 +603,7 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
               content: {
                 label: dtf(bcp, { weekday: "short" }).format(new Date(`${d.date}T12:00:00`)),
                 value: pct(d.capacityFactorMean),
-                sub: `${p("meanWind")}: ${kmh(d.hubWindMeanKmh)}${d.windDirDominant != null ? ` ${compass(d.windDirDominant, lang)}` : ""}${(d.gustMaxKmh ?? 0) / 3.6 >= 25 ? ` · ${p("rating.shutdown")} (${p("gusts")} ${kmh(d.gustMaxKmh)})` : ""}`,
+                sub: `${p("meanWind")}${labelSep(lang)}${kmh(d.hubWindMeanKmh)}${d.windDirDominant != null ? ` ${compass(d.windDirDominant, lang)}` : ""}${(d.gustMaxKmh ?? 0) / 3.6 >= 25 ? ` · ${p("rating.shutdown")} (${p("gusts")} ${kmh(d.gustMaxKmh)})` : ""}`,
                 accent: ACCENTS.teal,
               },
             }))}
@@ -544,7 +671,7 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
       <AdInArticle />
 
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[siteStory, sunContext]} />
+      <ViewProse paragraphs={[siteStory, sunContext, deContext, usContext, gbContext, frContext, maghrebContext, ptContext, brContext, lusoContext, capContext, naContext, auContext, nlContext, plContext, fiContext, itContext, esContext, jaContext, elContext, ruContext, svContext, trContext, daContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

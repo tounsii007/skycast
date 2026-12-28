@@ -124,6 +124,135 @@ export function airportPath(a: Airport): string {
   return `/airport-weather/${a.iata.toLowerCase()}`;
 }
 
+// ── Der Indexboden EINE Ebene hoeher: /airport-weather/country/<slug> ────────────────────────
+//
+// `isIndexableAirport` steht seit dem 16.09.2026 und entscheidet ueber die 8.601 EINZELseiten.
+// Die 238 LAENDERseiten darueber haben nie ein Tor bekommen — und genau dort hat der
+// AdSense-Pruefer am 01.10.2026 gelesen: 28 dieser Seiten im Zugriffslog, alphabetisch
+// afghanistan…botswana, also einfach der Anfang der Hub-Liste. Vierzehn davon, genau die
+// Haelfte, lagen in der duennen Gruppe.
+//
+// Was die Seiten dort zeigen, Wortvergleich antarctica gegen aruba: 373 von 388 Woertern
+// identisch (96 %), fuenf abweichende Bloecke — viermal der Landesname, einmal die
+// Flughafenliste, ZWEI Namen gegen EINEN. Der ganze Unterschied zwischen zwei Seiten dieser
+// Familie war also ein Landesname und ein Flughafenname.
+//
+// ── Die Schwelle, gemessen (airports.json, 11.10.2026) ──────────────────────────────────────
+//
+// Indexierbare Flughaefen je Land, 238 Laender, 3.553 indexierbare Flughaefen:
+//
+//     0 →  11 Laender   ·   1 →  61   ·   2 →  27   ·   3 →  20   ·   4 →  14   ·   5 →  12
+//
+// Drei ist die kleinste Zahl, bei der die Seite etwas sagt, was keine ihrer Unterseiten sagt:
+//
+//   • Bei EINEM indexierbaren Flughafen (61 Laender) ist die Laenderseite ein Duplikat ihres
+//     einzigen Kindes. Dieselbe Entitaet, dieselbe Frage — und das Kind traegt zusaetzlich
+//     Pisten, METAR-Zeile und Windrose. Zwei Seiten konkurrieren um eine Suchanfrage, und die
+//     schlechtere ist die Laenderseite.
+//   • Bei ZWEI (27 Laender) ist es der gemessene Fall oben: Landesname plus zwei Namen. Auch
+//     hier beantwortet „Flughafenwetter in X" die Flughafenseite besser — Singapur, Hongkong,
+//     Macao, Malta, Bahrain, Luxemburg sind Stadtstaaten und Kleinstaaten, deren Nachfrage auf
+//     SIN, HKG, MFM, MLA, BAH, LUX zeigt und nicht auf ein Verzeichnis mit zwei Zeilen.
+//   • Ab DREI ist die Liste ein Vergleich, den keine Einzelseite fuehrt: Zypern (Larnaka,
+//     Paphos, Ercan), Ungarn, Nepal, Costa Rica, Groenland, Franzoesisch-Polynesien.
+//
+// Nicht hoeher, weil jede ausgeschlossene Seite verzichteter Suchtraffic ist: 4 haette 20
+// weitere Laender gekostet (Island, Estland, Georgien, Ghana, Puerto Rico, Serbien …) und am
+// Mass der Einzigartigkeit nichts gewonnen. Preis der Schwelle 3: 99 der 238 Seiten (41,6 %)
+// fallen aus dem Index, sie enthalten aber nur 115 der 3.553 indexierbaren Flughaefen (3,2 %) —
+// und jeder einzelne davon behaelt seinen HTML-Link von der Laender-Wetterseite
+// (/country/<slug>, components/seo/Country.tsx: sechs je Land) und von den Stadtseiten in
+// Reichweite (cityAirports).
+export const AIRPORT_COUNTRY_MIN_INDEXABLE = 3;
+
+/** Indexierbare Flughaefen je Landescode — EINMAL gezaehlt, nicht je Seitenaufruf. */
+let idxByCc: Map<string, number> | null = null;
+function indexableCounts(): Map<string, number> {
+  if (idxByCc) return idxByCc;
+  build();
+  const m = new Map<string, number>();
+  for (const a of byIata!.values()) {
+    if (isIndexableAirport(a)) m.set(a.countryCode, (m.get(a.countryCode) ?? 0) + 1);
+  }
+  idxByCc = m;
+  return m;
+}
+
+/** Wie viele Flughaefen dieses Landes eine indexierbare EIGENE Seite haben. */
+export function indexableAirportCount(countryCode: string): number {
+  return indexableCounts().get(countryCode) ?? 0;
+}
+
+/**
+ * Darf /airport-weather/country/<slug> indexiert, beworben, verlinkt und monetarisiert werden?
+ *
+ * DIE Quelle fuer alle vier Fragen — robots-Meta (airportCountryMetadata), Anzeigen
+ * (AdsAllowedProvider), die Hub-Liste und die Sitemap lesen diese eine Funktion. Zwei
+ * nebeneinander gepflegte Listen waren hier der Fehler, der ueberhaupt erst moeglich gemacht
+ * hat, dass die Einzelseiten ein Tor haben und die Ebene darueber nicht.
+ */
+export function isIndexableAirportCountry(countryCode: string): boolean {
+  return indexableAirportCount(countryCode) >= AIRPORT_COUNTRY_MIN_INDEXABLE;
+}
+
+/** Die Landescodes, deren Laenderseite indexierbar ist — sortiert, damit Aufrufer stabil sind. */
+export function indexableAirportCountryCodes(): string[] {
+  return [...indexableCounts().keys()].filter(isIndexableAirportCountry).sort();
+}
+
+/**
+ * Die Flughaefen, die auf der Laenderseite MESSWERTE bekommen (Kachelreihe) — die groessten
+ * zuerst, Bahnlaenge als Mass, kuratierter Hub als Klasse 3 gelesen (dieselbe Lesart wie
+ * cityAirports, und aus demselben Grund: O'Hare hat keine Pistenzeile).
+ *
+ * Warum gedeckelt und nicht „alle": jede Kachel ist ein Vorhersageabruf. Sechs ist, was die
+ * Reihe oben auf dem Hub holt (AirportHubBoard) und was die Laender-Wetterseite verlinkt.
+ *
+ * ── Der Deckel, gemessen (11.10.2026) ──────────────────────────────────────────────────────
+ *
+ * Nutzbare (`serviceable`) Flughaefen je INDEXIERBAREM Land, 139 Laender, 7.991 Plaetze:
+ *
+ *     Minimum 3 · p25 11 · Median 20 · p75 46 · p90 95 · p95 211 · Maximum 1.779 (US)
+ *     Histogramm: 3→1 · 4→11 · 5-6→8 · 7-10→14 · 11-20→36 · 21-50→36 · 51-100→20 · >100→13
+ *
+ * Was ein hoeherer Deckel kaufen wuerde — Laender, deren Liste dann VOLLSTAENDIG ist, und die
+ * Abrufe, die ein Aufbau JE SEITE kostet:
+ *
+ *     Deckel  6 →  20/139 (14,4 %)      Deckel 20 →  70/139 (50,4 %)
+ *     Deckel 10 →  34/139 (24,5 %)      Deckel 50 → 106/139 (76,3 %)
+ *
+ * Also: KEIN bezahlbarer Deckel macht „alle Flughaefen" wahr — die vier groessten Laender
+ * (US 1.779, AU 575, CA 388, BR 352) bleiben in jeder Variante unvollstaendig, und schon
+ * Deckel 20 kostet zwanzig Vorhersageabrufe je Seitenaufbau. Darum bleibt es bei sechs, und
+ * der Einleitungssatz sagt seit dem 11.10.2026 „die wichtigsten Flughaefen" statt „alle"
+ * (airport-hub-locales.ts, 34 Sprachen, Waechter airport-country-promise.guard.test.ts).
+ * Wer den Deckel hebt, hebt den Preis je Seitenaufbau — nicht die Wahrheit des Satzes.
+ *
+ * Warum NICHT auf indexierbare Flughaefen gefiltert: die Zusage im Einleitungssatz („flight
+ * category, cloud ceiling, visibility and wind") steht auf JEDER Laenderseite, auch auf den 99
+ * duennen. Elf Laender haben ueberhaupt keinen indexierbaren Flughafen — mit dem Filter haetten
+ * genau die weiter eine Zusage ohne Messwert getragen. Geschlossene Plaetze bleiben draussen
+ * (`serviceable`): eine Kachel mit aktuellen Bedingungen ueber einer Piste, die heute ein
+ * Wohngebiet ist, ist eine Empfehlung und falsch.
+ */
+export const AIRPORT_COUNTRY_TILE_CAP = 6;
+
+export function countryTileAirports(countryCode: string, n = AIRPORT_COUNTRY_TILE_CAP): Airport[] {
+  build();
+  const hubSet = new Set(HUBS);
+  // Kuratierter Hub ueber Klasse 3, nicht GLEICH Klasse 3 — anders als in cityAirports, und aus
+  // einem Grund: dort entscheidet innerhalb der Klasse der ABSTAND, hier gibt es keinen, also
+  // entscheidet die alphabetische Notfallordnung. Mit Hub = 3 fuehrte die Reihe der Vereinigten
+  // Staaten „ABQ" (Albuquerque, Klasse 3) und O'Hare stand nicht darin — derselbe Fehler, den
+  // der Kommentar an AirportSizeClass fuer Muenchen und Dachau-Groebenried beschreibt. Der
+  // Waechter airport-country-floor.test.ts hat ihn beim ersten Lauf gefangen.
+  const rank = (a: Airport) => (hubSet.has(a.iata.toLowerCase()) ? 4 : a.sizeClass ?? 0);
+  return [...byIata!.values()]
+    .filter((a) => a.countryCode === countryCode && serviceable(a))
+    .sort((x, y) => rank(y) - rank(x) || x.iata.localeCompare(y.iata))
+    .slice(0, n);
+}
+
 /** Every airport in the dataset. The hub groups these by country; nothing else needs the whole
  *  set, which is why the module otherwise only exposes slices. */
 export function allAirports(): Airport[] {

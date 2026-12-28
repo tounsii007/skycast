@@ -20,7 +20,7 @@ import { LetterBar } from "@/components/ui/LetterBar";
 import { SearchField } from "@/components/ui/SearchField";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { localizedBeachName } from "@/lib/seo/beach-names-l10n";
-import { hubStrings } from "@/lib/seo/hub-i18n";
+import { beachCountLabel, hubStrings } from "@/lib/seo/hub-i18n";
 import { indexBucket, indexLetters } from "@/lib/letter-index";
 import { HubNearby } from "@/components/seo/HubNearby";
 import { seoDict, isRtlLang, SEO_LANGS, type PageLang } from "@/lib/seo/i18n-seo";
@@ -50,7 +50,22 @@ export interface PlaceSeed {
   lon: number;
 }
 
-export function BeachHubView({ lang, places, live }: { lang: string; places: PlaceSeed[]; live?: ReactNode }) {
+export function BeachHubView({
+  lang,
+  places,
+  live,
+  liveByCc,
+  liveLabel = "",
+}: {
+  lang: string;
+  places: PlaceSeed[];
+  live?: ReactNode;
+  /** Je Land EIN gemessener Strand — Wert, Bandfarbe und der Slug, dem beides gehoert. */
+  liveByCc?: Record<string, { slug: string; chip: string; color: string | null }>;
+  /** Das Vorlesewort dazu. Steht in der ROUTENsprache, wie der Live-Block darueber: beide
+   *  kommen vom Server und wandern nicht mit der App-Sprache mit. */
+  liveLabel?: string;
+}) {
   const { code, tag, t: tApp } = useLocale();
   // SSR + first paint use the route language (deterministic, crawlable); after mount reflect
   // the app locale — gated on `mounted` so there is no hydration mismatch.
@@ -226,9 +241,14 @@ export function BeachHubView({ lang, places, live }: { lang: string; places: Pla
                   <Flag code={g.cc} className="size-4 shrink-0 rounded-[3px]" />
                   <span suppressHydrationWarning className="hyphens-auto text-sm font-semibold leading-snug text-ink">{g.country}</span>
                 </h3>
+                {/* DIE ZAHL BRAUCHT EINEN GEGENSTAND. Hier stand ein Wellensymbol und „25", sonst
+                    nichts; das Symbol ist `aria-hidden`, wie es sich gehoert, und damit las ein
+                    Screenreader „Ägypten 25" (SC 1.3.1). Das Wort kommt aus der Zeile, die auf
+                    derselben Seite schon steht — siehe `beachCountLabel`, keine neue Uebersetzung. */}
                 <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-veil px-2 py-0.5 text-[11px] font-semibold tabular-nums text-ink-dim">
                   <SpriteIcon id={WAVES_ID} className="size-3" />
-                  {g.items.length}
+                  <span aria-hidden="true">{g.items.length}</span>
+                  <span className="sr-only">{beachCountLabel(loc, g.items.length)}</span>
                 </span>
               </div>
 
@@ -236,10 +256,26 @@ export function BeachHubView({ lang, places, live }: { lang: string; places: Pla
                   fuehrt DIESES Land vollstaendig und schreibt seine Zahl ins Abzeichen
                   daneben; drei von 25 ohne Weg zum Rest waeren ein abgeschnittener Satz. */}
               <SuggestRow className="relative mt-3 flex flex-wrap gap-2" tight labelMore={tApp("nav.more")} labelLess={showLessLabel(code)} tag={tag}>
-                {g.items.map((it) => (
-                  <Link key={it.slug} href={`${prefix}/beach-weather/${it.slug}`} className="group link-chip">
-                    {it.name}                  </Link>
-                ))}
+                {g.items.map((it) => {
+                  // DER WERT GEHOERT AN DEN STRAND, NICHT AN DAS LAND: „Spanien 21°" waere
+                  // erfunden, die Kueste reicht von den Kanaren bis ans Kantabrische Meer.
+                  // Zugeordnet ueber den Slug, nicht ueber die Stellung — Suche und
+                  // Buchstabenfilter ordnen die Chips um.
+                  const l = liveByCc?.[g.cc];
+                  const hit = l && l.slug === it.slug ? l : null;
+                  return (
+                    <Link key={it.slug} href={`${prefix}/beach-weather/${it.slug}`} className="group link-chip">
+                      {it.name}
+                      {hit && (
+                        <>
+                          {" "}
+                          <span dir="ltr" className="tnum font-semibold" style={hit.color ? { color: hit.color } : undefined}>{hit.chip}</span>
+                          <span className="sr-only"> {liveLabel}</span>
+                        </>
+                      )}
+                    </Link>
+                  );
+                })}
               </SuggestRow>
             </section>
           );

@@ -11,7 +11,8 @@ import { resolveCityDb, topCitiesOf, storeCountrySlug, type ResolvedCity } from 
 import { geocodeDirect } from "@/lib/forecast-server";
 import { countrySlugFromCode, cityWeatherPath, slugify } from "@/lib/slug";
 import { countryCcsFromSlug } from "@/lib/seo/country-slug";
-import { AIR_WORLD_POOL } from "@/lib/air-city-pool";
+import { AIR_WORLD_POOL } from "@/lib/air-world-pool";
+import { withDeadlineOr } from "@/lib/server/deadline";
 import type { City } from "@/lib/world-cities";
 
 /** Resolve a city DETERMINISTICALLY from the DB when the country slug is an Intl-derived one
@@ -396,4 +397,64 @@ export async function resolveCityServer(segments: string[]): Promise<City | null
     }
   }
   return null;
+}
+
+/**
+ * ── DER GEDECKELTE GEOCODE-WEG FUER DEN SPEICHERAUSFALL (10.10.2026) ─────────────────────────
+ *
+ * Eine EIGENE Funktion neben `resolveCityServer`, nicht in ihr. Der Unterschied ist der ganze
+ * Punkt, und er ist gemessen:
+ *
+ *   resolveCityServer   Ortsspeicher zuerst, mit Wiederholungen; bei Ausfall wirft es
+ *                       PlaceStoreUnavailableError und ruehrt den Geocode NICHT an. Dafuer gibt
+ *                       es fuenf Zusagen in resolve-city-unavailable.test.ts und einen Grund:
+ *                       die Erholungskette macht bis zu zwoelf Abfragen hintereinander
+ *                       (Median 20,0 s, Maximum 29,1 s im Vorfall vom 18.08.2026). Zwanzig
+ *                       Sekunden Wartezeit vor demselben falschen 404 sind keine Rettung.
+ *                       DIESE FUNKTION AENDERT DARAN NICHTS. Die fuenf Zusagen gelten weiter.
+ *
+ *   diese Funktion      GENAU EINE Abfrage, eine Sprache, ein hartes Zeitbudget, und sie fasst
+ *                       den Ortsspeicher ueberhaupt nicht an. Sie laeuft NUR, wenn der Speicher
+ *                       bereits als unerreichbar feststeht — also an einer Stelle, an der heute
+ *                       ein HTTP 500 steht und sonst nichts.
+ *
+ * WARUM UEBERHAUPT. Gemessen in der Nacht zum 08.10.2026, zehn Minuten: 1.181 x
+ * PlaceStoreUnavailableError, davon 775 als HTTP 500 auf Ortsseiten. Am 06.10. dasselbe
+ * 2¾ Stunden lang auf JEDER Ortsseite. Im Fenster 04.-07.10. verlor Googlebot 19,1 % seiner
+ * Seitenversuche an 5xx. Eine echte Seite aus schwaecherer Quelle ist mehr wert als ein
+ * Serverfehler — Betreiberentscheidung vom 10.10.2026.
+ *
+ * WAS SIE NICHT TUT, und jede dieser Grenzen hat einen Vorfall hinter sich:
+ *   • Kein Ortsspeicher. Der ist gerade der Grund, warum wir hier sind; ihn noch einmal zu
+ *     fragen, waere die dritte Anfrage an einen Dienst, der schon zweimal nicht konnte.
+ *   • Kein Kandidatenfaecher. `resolveCityServer` probiert bis zu sechs Schreibweisen in zwei
+ *     Sprachen; hier ist es der volle Name auf Englisch, sonst nichts.
+ *   • KEIN landloser Treffer. Ohne Landsegment gibt es nichts, womit man den Geocode
+ *     einschraenken koennte, und ein unbeschraenkter Welttreffer ist genau der Weg, auf dem
+ *     "/weather/marburg" in Australien landete. Dieselbe Pruefung wie oben, bewusst doppelt:
+ *     Land UND Namensplausibilitaet (`geocodeHitMatchesSlug`).
+ *
+ * `budgetMs` ist eine WANDUHR ueber dem ganzen Aufruf, nicht eine Netzfrist: `geocodeDirect`
+ * wiederholt intern (GEOCODE_TRIES, Vorgabe 3, mit Backoff), und nur eine Uhr darueber begrenzt
+ * die Summe. Das ist die Lehre aus "AbortSignal ist keine Wanduhr".
+ */
+export async function resolveCityGeocodeCapped(segments: string[], budgetMs = 2_000): Promise<City | null> {
+  const countrySeg = segments.length > 1 ? segments[0] : null;
+  // Ohne Land kein Treffer — siehe oben. Frueher Ausstieg, bevor irgendetwas das Netz beruehrt.
+  if (!countrySeg) return null;
+  const words = (segments[segments.length - 1] ?? "").split("-").filter(Boolean);
+  if (!words.length) return null;
+  const countryCcs = countryCcsFromSlug(countrySeg);
+
+  const one = async (): Promise<City | null> => {
+    const results = await geocodeDirect(words.join(" "), "en");
+    const inCountry = (r: { countryCode: string }) =>
+      countryCcs.length ? countryCcs.includes(r.countryCode) : countrySlugFromCode(r.countryCode) === countrySeg;
+    const hit = results.find((r) => inCountry(r) && geocodeHitMatchesSlug(words, r.name));
+    return hit ? { name: hit.name, countryCode: hit.countryCode, lat: hit.latitude, lon: hit.longitude, pop: hit.population ?? 0 } : null;
+  };
+  // Scheitert der Geocode oder reisst er die Frist, ist das Ergebnis `null` — und der Aufrufer
+  // wirft dann den Speicherausfall weiter, es bleibt also beim 5xx. Ein Fehler hier darf unter
+  // keinen Umstaenden zu einem 404 werden.
+  return withDeadlineOr(one(), budgetMs, null, "geocode-capped");
 }

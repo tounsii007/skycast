@@ -10,7 +10,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
   "es": {
     "beach.faqTitle": "Preguntas frecuentes",
     "beach.faqQ1": "¿Qué playa tiene el mejor tiempo ahora mismo?",
-    "beach.faqA1": "Cada playa de la lista lleva un índice de confort para el baño actualizado en directo, calculado a partir de la temperatura del mar, las olas, el viento y los rayos UV, así que puedes ver de un vistazo cuál de las mejores playas del mundo tiene hoy las mejores condiciones — y luego abrir cualquiera para ver la previsión marina completa.",
+    "beach.faqA1": "Cada página de playa lleva un índice de confort para el baño en directo, construido a partir de la temperatura del mar, las olas, el viento y los rayos UV. La fila de la parte superior de esta página toma playas de todo el mundo y las ordena de agua más cálida a más fría, así que ves de un vistazo dónde el mar resulta hoy más apetecible.",
     "beach.faqQ2": "¿Qué significa el índice de confort para el baño?",
     "beach.faqA2": "Combina la temperatura del aire y del mar, la nubosidad y la altura de las olas en una única valoración de 0 a 100 sobre lo agradable que resulta un día de playa ahora mismo: cuanto más alta, más cálido, tranquilo y soleado.",
     "beach.faqQ3": "¿Con qué frecuencia se actualiza el tiempo en la playa?",
@@ -61,7 +61,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
   "fr": {
     "beach.faqTitle": "Questions fréquentes",
     "beach.faqQ1": "Quelle plage bénéficie de la meilleure météo en ce moment\u00a0?",
-    "beach.faqA1": "Chaque plage de la liste affiche un indice de confort de baignade en direct, établi à partir de la température de la mer, des vagues, du vent et des UV\u00a0: vous voyez d'un coup d'œil laquelle des plus belles plages du monde offre les meilleures conditions aujourd'hui — puis vous ouvrez celle de votre choix pour la prévision marine complète.",
+    "beach.faqA1": "Chaque page de plage affiche un indice de confort de baignade en direct, établi à partir de la température de la mer, des vagues, du vent et des UV. La rangée en haut de cette page prélève des plages du monde entier et les classe de l'eau la plus chaude à la plus fraîche : vous voyez d'un coup d'œil où la mer est la plus engageante aujourd'hui.",
     "beach.faqQ2": "Que signifie l'indice de confort de baignade\u00a0?",
     "beach.faqA2": "Il combine la température de l'air et de la mer, la couverture nuageuse et la hauteur des vagues en une seule note de 0 à 100 indiquant à quel point une journée à la plage est agréable en ce moment — plus elle est élevée, plus il fait chaud, calme et ensoleillé.",
     "beach.faqQ3": "À quelle fréquence la météo des plages est-elle mise à jour\u00a0?",
@@ -112,7 +112,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
   "it": {
     "beach.faqTitle": "Domande frequenti",
     "beach.faqQ1": "Quale spiaggia ha il meteo migliore in questo momento?",
-    "beach.faqA1": "Ogni spiaggia dell'elenco riporta un indice di comfort balneare in tempo reale, costruito su temperatura del mare, onde, vento e UV: così vedi a colpo d'occhio quale tra le migliori spiagge del mondo ha oggi le condizioni migliori — e puoi aprirne una qualsiasi per le previsioni marine complete.",
+    "beach.faqA1": "Ogni pagina di spiaggia riporta un indice di comfort balneare in tempo reale, costruito su temperatura del mare, onde, vento e UV. La riga in cima a questa pagina pesca spiagge da tutto il mondo e le ordina dall'acqua più calda, così vedi a colpo d'occhio dove il mare è oggi più invitante.",
     "beach.faqQ2": "Che cosa significa l'indice di comfort balneare?",
     "beach.faqA2": "Combina la temperatura dell'aria e del mare, la nuvolosità e l'altezza delle onde in un unico punteggio da 0 a 100 su quanto sia piacevole una giornata in spiaggia in questo momento: più è alto, più la giornata è calda, calma e soleggiata.",
     "beach.faqQ3": "Con quale frequenza viene aggiornato il meteo delle spiagge?",
@@ -163,7 +163,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
   "pt": {
     "beach.faqTitle": "Perguntas frequentes",
     "beach.faqQ1": "Que praia tem o melhor tempo neste momento?",
-    "beach.faqA1": "Cada praia da lista apresenta um índice de conforto para banhos em direto, construído a partir da temperatura do mar, das ondas, do vento e dos UV, para que veja de relance qual das melhores praias do mundo tem hoje as melhores condições — e depois abra qualquer uma para a previsão marítima completa.",
+    "beach.faqA1": "Cada página de praia apresenta um índice de conforto para banhos em direto, construído a partir da temperatura do mar, das ondas, do vento e dos UV. A linha no topo desta página recolhe praias de todo o mundo e ordena-as da água mais quente para a mais fria, para que veja de relance onde o mar está hoje mais convidativo.",
     "beach.faqQ2": "O que significa o índice de conforto para banhos?",
     "beach.faqA2": "Combina a temperatura do ar e do mar, a nebulosidade e a altura das ondas numa única pontuação de 0 a 100 sobre o quão agradável está um dia de praia neste momento — quanto mais alta, mais quente, calmo e solarengo.",
     "beach.faqQ3": "Com que frequência é atualizado o tempo na praia?",
@@ -214,7 +214,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
   "nl": {
     "beach.faqTitle": "Veelgestelde vragen",
     "beach.faqQ1": "Welk strand heeft nu het beste weer?",
-    "beach.faqA1": "Elk strand in de lijst heeft een live zwemcomfortscore, opgebouwd uit zeetemperatuur, golven, wind en UV, zodat je in één oogopslag ziet welk van de topstranden ter wereld vandaag de beste omstandigheden heeft – open er vervolgens een voor de volledige zeeverwachting.",
+    "beach.faqA1": "Elke strandpagina draagt een live-score voor zwemcomfort, opgebouwd uit zeewatertemperatuur, golven, wind en UV. De rij boven aan deze pagina pikt stranden van over de hele wereld en zet ze op volgorde van het warmste water, zodat je in één oogopslag ziet waar de zee vandaag het meest uitnodigt.",
     "beach.faqQ2": "Wat betekent de zwemcomfortscore?",
     "beach.faqA2": "Die combineert lucht- en zeetemperatuur, bewolking en golfhoogte tot één cijfer van 0–100 voor hoe aangenaam een stranddag op dit moment is – hoger betekent warmer, rustiger en zonniger.",
     "beach.faqQ3": "Hoe vaak wordt het strandweer bijgewerkt?",
@@ -253,7 +253,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
     "dir.pick2L": "Voorbij de lijst",
     "dir.pick2": "Miljoenen andere plaatsen hebben een eigen weerpagina, bereikbaar via de zoekbalk of via de landenpagina; er ontbreekt niets alleen omdat het hier niet is afgedrukt.",
     "dir.pick3L": "Wat elke stadspagina geeft",
-    "dir.pick3": "Een actuele verwachting, uur voor uur en tot 16 dagen, plus klimaatgemiddelden, luchtkwaliteit en pollen waar er voor die plaats gegevens zijn.",
+    "dir.pick3": "Een actuele verwachting, uur voor uur en 14 dagen vooruit (zelfs tot 16), plus klimaatgemiddelden, luchtkwaliteit en pollen waar er voor die plaats gegevens zijn.",
     "dir.statCountries": "Landen in de lijst",
     "dir.statCities": "Steden in de selectie",
     "dir.statSearch": "Via zoeken bereikbaar",
@@ -265,7 +265,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
   "pl": {
     "beach.faqTitle": "Najczęstsze pytania",
     "beach.faqQ1": "Na której plaży jest teraz najlepsza pogoda?",
-    "beach.faqA1": "Każda plaża na liście ma aktualny wskaźnik komfortu kąpieli obliczany na podstawie temperatury morza, fal, wiatru i UV, więc od razu widzisz, która z najlepszych plaż świata ma dziś najlepsze warunki – a potem możesz otworzyć dowolną, aby zobaczyć pełną prognozę morską.",
+    "beach.faqA1": "Każda strona plaży zawiera aktualną ocenę komfortu kąpieli, zbudowaną z temperatury morza, fal, wiatru i UV. Rząd u góry tej strony wybiera plaże z całego świata i układa je od najcieplejszej wody, więc od razu widać, gdzie morze kusi dziś najbardziej.",
     "beach.faqQ2": "Co oznacza wskaźnik komfortu kąpieli?",
     "beach.faqA2": "Łączy temperaturę powietrza i morza, zachmurzenie oraz wysokość fal w jedną ocenę 0–100 tego, jak przyjemny jest teraz dzień na plaży – wyższa wartość oznacza cieplej, spokojniej i słoneczniej.",
     "beach.faqQ3": "Jak często aktualizowana jest pogoda na plaży?",
@@ -316,7 +316,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
   "ru": {
     "beach.faqTitle": "Частые вопросы",
     "beach.faqQ1": "На каком пляже сейчас лучшая погода?",
-    "beach.faqA1": "У каждого пляжа в списке есть актуальный индекс комфорта для купания, рассчитанный по температуре моря, волнам, ветру и УФ, так что вы сразу видите, где из лучших пляжей мира сегодня самые благоприятные условия, — а затем можете открыть любой, чтобы посмотреть полный морской прогноз.",
+    "beach.faqA1": "На каждой странице пляжа есть оценка комфорта для купания в реальном времени — из температуры моря, волн, ветра и УФ-индекса. Ряд вверху этой страницы берёт пляжи со всего мира и выстраивает их от самой тёплой воды, так что сразу видно, где море сегодня приветливее всего.",
     "beach.faqQ2": "Что означает индекс комфорта для купания?",
     "beach.faqA2": "Он объединяет температуру воздуха и моря, облачность и высоту волн в единую оценку от 0 до 100 того, насколько приятен пляжный день прямо сейчас: чем выше, тем теплее, спокойнее и солнечнее.",
     "beach.faqQ3": "Как часто обновляется погода на пляже?",
@@ -367,7 +367,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
   "uk": {
     "beach.faqTitle": "Поширені запитання",
     "beach.faqQ1": "На якому пляжі зараз найкраща погода?",
-    "beach.faqA1": "Кожен пляж у списку має актуальний індекс комфорту для купання, розрахований за температурою моря, хвилями, вітром та УФ, тож ви одразу бачите, де з найкращих пляжів світу сьогодні найсприятливіші умови, — а потім можете відкрити будь-який, щоб переглянути повний морський прогноз.",
+    "beach.faqA1": "Кожна сторінка пляжу має оцінку комфорту для купання в реальному часі — з температури моря, хвиль, вітру та УФ-індексу. Ряд угорі цієї сторінки добирає пляжі з усього світу й шикує їх від найтеплішої води, тож одразу видно, де море сьогодні найпривітніше.",
     "beach.faqQ2": "Що означає індекс комфорту для купання?",
     "beach.faqA2": "Він поєднує температуру повітря та моря, хмарність і висоту хвиль в єдину оцінку від 0 до 100 того, наскільки приємним є пляжний день просто зараз: що вища, то тепліше, спокійніше й сонячніше.",
     "beach.faqQ3": "Як часто оновлюється погода на пляжі?",
@@ -418,7 +418,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
   "ro": {
     "beach.faqTitle": "Întrebări frecvente",
     "beach.faqQ1": "Care plajă are cea mai bună vreme chiar acum?",
-    "beach.faqA1": "Fiecare plajă din listă are un scor live de confort la scăldat, construit din temperatura apei, valuri, vânt și UV, așa că vezi dintr-o privire care dintre cele mai renumite plaje ale lumii are cele mai bune condiții astăzi — apoi deschide oricare pentru prognoza marină completă.",
+    "beach.faqA1": "Fiecare pagină de plajă poartă un scor de confort la scăldat în timp real, construit din temperatura mării, valuri, vânt și UV. Rândul din capul acestei pagini alege plaje din toată lumea și le ordonează după apa cea mai caldă, așa că vezi dintr-o privire unde marea e azi cea mai ispititoare.",
     "beach.faqQ2": "Ce înseamnă scorul de confort la scăldat?",
     "beach.faqA2": "Îmbină temperatura aerului și a apei, nebulozitatea și înălțimea valurilor într-un singur scor 0–100 pentru cât de plăcută este o zi la plajă chiar acum — mai mare înseamnă mai cald, mai calm și mai însorit.",
     "beach.faqQ3": "Cât de des se actualizează vremea de pe plajă?",
@@ -469,7 +469,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
   "el": {
     "beach.faqTitle": "Συχνές ερωτήσεις",
     "beach.faqQ1": "Ποια παραλία έχει τον καλύτερο καιρό αυτή τη στιγμή;",
-    "beach.faqA1": "Κάθε παραλία στη λίστα φέρει μια ζωντανή βαθμολογία άνεσης κολύμβησης, φτιαγμένη από τη θερμοκρασία της θάλασσας, τα κύματα, τον άνεμο και την UV ακτινοβολία, ώστε να βλέπετε με μια ματιά ποια από τις κορυφαίες παραλίες του κόσμου έχει τις καλύτερες συνθήκες σήμερα — και μετά να ανοίγετε όποια θέλετε για την πλήρη θαλάσσια πρόγνωση.",
+    "beach.faqA1": "Κάθε σελίδα παραλίας φέρει ζωντανή βαθμολογία άνεσης για κολύμπι, που προκύπτει από τη θερμοκρασία της θάλασσας, τον κυματισμό, τον άνεμο και τον δείκτη UV. Η σειρά στην κορυφή αυτής της σελίδας επιλέγει παραλίες από όλον τον κόσμο και τις κατατάσσει από τα πιο ζεστά νερά, ώστε να δείτε με μια ματιά πού η θάλασσα είναι σήμερα πιο δελεαστική.",
     "beach.faqQ2": "Τι σημαίνει η βαθμολογία άνεσης κολύμβησης;",
     "beach.faqA2": "Συνδυάζει τη θερμοκρασία αέρα και θάλασσας, τη νέφωση και το ύψος των κυμάτων σε μία ενιαία βαθμολογία 0–100 για το πόσο ευχάριστη είναι μια μέρα στην παραλία αυτή τη στιγμή — υψηλότερη σημαίνει πιο ζεστά, πιο ήρεμα και πιο ηλιόλουστα.",
     "beach.faqQ3": "Πόσο συχνά ενημερώνεται ο καιρός της παραλίας;",
@@ -520,7 +520,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
   "sk": {
     "beach.faqTitle": "Časté otázky",
     "beach.faqQ1": "Ktorá pláž má práve teraz najlepšie počasie?",
-    "beach.faqA1": "Každá pláž v zozname má aktuálne skóre pohodlia pri kúpaní, zostavené z teploty mora, vĺn, vetra a UV, takže na prvý pohľad vidíte, ktorá z najlepších pláží sveta má dnes najlepšie podmienky – a otvorením ktorejkoľvek zobrazíte úplnú morskú predpoveď.",
+    "beach.faqA1": "Každá stránka pláže nesie živé hodnotenie pohodlia pri kúpaní, zostavené z teploty mora, vĺn, vetra a UV. Riadok v hornej časti tejto stránky vyberá pláže z celého sveta a zoraďuje ich od najteplejšej vody, takže na prvý pohľad vidíte, kde more dnes najviac láka.",
     "beach.faqQ2": "Čo znamená skóre pohodlia pri kúpaní?",
     "beach.faqA2": "Spája teplotu vzduchu a mora, oblačnosť a výšku vĺn do jediného hodnotenia 0–100 vyjadrujúceho, aký príjemný je práve teraz deň na pláži – vyššie znamená teplejšie, pokojnejšie a slnečnejšie.",
     "beach.faqQ3": "Ako často sa počasie na pláži aktualizuje?",
@@ -571,7 +571,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
   "sv": {
     "beach.faqTitle": "Vanliga frågor",
     "beach.faqQ1": "Vilken strand har bäst väder just nu?",
-    "beach.faqA1": "Varje strand i listan har ett badkomfortbetyg i realtid byggt på vattentemperatur, vågor, vind och UV, så att du med en blick ser vilken av världens främsta stränder som har de bästa förhållandena idag – öppna sedan valfri strand för den fullständiga havsprognosen.",
+    "beach.faqA1": "Varje strandsida har en livepoäng för badkomfort, byggd på vattentemperatur, vågor, vind och UV. Raden högst upp på den här sidan plockar stränder från hela världen och sorterar dem efter varmast vatten, så att du med en blick ser var havet lockar mest i dag.",
     "beach.faqQ2": "Vad betyder badkomfortbetyget?",
     "beach.faqA2": "Det väger samman luft- och vattentemperatur, molnighet och våghöjd till ett enda betyg från 0–100 för hur behaglig en stranddag är just nu – högre betyder varmare, lugnare och soligare.",
     "beach.faqQ3": "Hur ofta uppdateras strandvädret?",
@@ -622,7 +622,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
   "fi": {
     "beach.faqTitle": "Usein kysytyt kysymykset",
     "beach.faqQ1": "Millä rannalla on paras sää juuri nyt?",
-    "beach.faqA1": "Jokaisella listan rannalla on reaaliaikaiset uintimukavuuspisteet, jotka perustuvat veden lämpötilaan, aaltoihin, tuuleen ja UV-säteilyyn, joten näet yhdellä silmäyksellä, millä maailman huippurannoista on tänään parhaat olosuhteet – avaa sitten mikä tahansa niistä nähdäksesi koko meriennusteen.",
+    "beach.faqA1": "Jokaisella rantasivulla on reaaliaikainen uintimukavuuden pistemäärä, joka perustuu meriveden lämpötilaan, aaltoihin, tuuleen ja UV-indeksiin. Tämän sivun yläreunan rivi poimii rantoja eri puolilta maailmaa ja järjestää ne lämpimimmän veden mukaan, joten näet yhdellä silmäyksellä, missä meri houkuttaa tänään eniten.",
     "beach.faqQ2": "Mitä uintimukavuuspisteet tarkoittavat?",
     "beach.faqA2": "Ne yhdistävät ilman ja veden lämpötilan, pilvisyyden ja aallonkorkeuden yhdeksi 0–100-arvoksi siitä, kuinka miellyttävä rantapäivä on juuri nyt – korkeampi tarkoittaa lämpimämpää, tyynempää ja aurinkoisempaa.",
     "beach.faqQ3": "Kuinka usein rantasää päivittyy?",
@@ -673,7 +673,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
   "nb": {
     "beach.faqTitle": "Vanlige spørsmål",
     "beach.faqQ1": "Hvilken strand har det beste været akkurat nå?",
-    "beach.faqA1": "Hver strand i listen har en badekomfort-score i sanntid, bygget på sjøtemperatur, bølger, vind og UV, så du ser med et øyekast hvilken av verdens beste strender som har de beste forholdene i dag – åpne så en av dem for hele havvarselet.",
+    "beach.faqA1": "Hver strandside har en sanntidsscore for badekomfort, bygd på sjøtemperatur, bølger, vind og UV. Raden øverst på denne siden plukker strender fra hele verden og sorterer dem etter varmest vann, så du ser med ett blikk hvor sjøen frister mest i dag.",
     "beach.faqQ2": "Hva betyr badekomfort-scoren?",
     "beach.faqA2": "Den kombinerer luft- og sjøtemperatur, skydekke og bølgehøyde til én score fra 0–100 for hvor behagelig en stranddag er akkurat nå – høyere betyr varmere, roligere og mer sol.",
     "beach.faqQ3": "Hvor ofte oppdateres strandværet?",
@@ -724,7 +724,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
   "bg": {
     "beach.faqTitle": "Често задавани въпроси",
     "beach.faqQ1": "Кой плаж има най-доброто време в момента?",
-    "beach.faqA1": "Всеки плаж в списъка носи актуална оценка за комфорт при къпане, изградена от температурата на морето, вълните, вятъра и UV, така че с един поглед виждате кой от водещите световни плажове има най-добрите условия днес – след което отворете който и да е за пълната морска прогноза.",
+    "beach.faqA1": "Всяка страница на плаж носи оценка за комфорт при къпане на живо, съставена от температурата на морето, вълните, вятъра и UV. Редът в горната част на тази страница подбира плажове от цял свят и ги подрежда от най-топлата вода надолу, така че с един поглед виждате къде морето днес е най-приканващо.",
     "beach.faqQ2": "Какво означава оценката за комфорт при къпане?",
     "beach.faqA2": "Тя съчетава температурата на въздуха и морето, облачността и височината на вълните в единна оценка от 0 до 100 за това колко приятен е плажният ден в момента – по-висока означава по-топло, по-спокойно и по-слънчево.",
     "beach.faqQ3": "Колко често се обновява времето на плажа?",
@@ -775,7 +775,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
   "hr": {
     "beach.faqTitle": "Česta pitanja",
     "beach.faqQ1": "Koja plaža ima najbolje vrijeme upravo sada?",
-    "beach.faqA1": "Svaka plaža na popisu nosi ocjenu udobnosti kupanja uživo, izračunanu na temelju temperature mora, valova, vjetra i UV-a, pa na prvi pogled vidite koja od najboljih svjetskih plaža ima najbolje uvjete danas – zatim otvorite bilo koju za punu morsku prognozu.",
+    "beach.faqA1": "Svaka stranica plaže nosi ocjenu ugode kupanja uživo, sastavljenu od temperature mora, valova, vjetra i UV-a. Red na vrhu ove stranice bira plaže iz cijeloga svijeta i slaže ih od najtoplijeg mora, pa na prvi pogled vidite gdje je more danas najprimamljivije.",
     "beach.faqQ2": "Što znači ocjena udobnosti kupanja?",
     "beach.faqA2": "Ona objedinjuje temperaturu zraka i mora, naoblaku i visinu valova u jedinstvenu ocjenu od 0 do 100 za to koliko je dan na plaži ugodan upravo sada – viša znači toplije, mirnije i sunčanije.",
     "beach.faqQ3": "Koliko se često ažurira vrijeme na plaži?",
@@ -826,7 +826,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
   "lv": {
     "beach.faqTitle": "Biežāk uzdotie jautājumi",
     "beach.faqQ1": "Kurā pludmalē pašlaik ir vislabākie laikapstākļi?",
-    "beach.faqA1": "Katrai saraksta pludmalei ir tiešraides peldēšanas komforta vērtējums, kas veidots no jūras temperatūras, viļņiem, vēja un UV, tāpēc vienā acu uzmetienā vari redzēt, kurā no pasaules labākajām pludmalēm šodien ir vislabākie apstākļi – un tad atvērt jebkuru, lai skatītu pilnu jūras prognozi.",
+    "beach.faqA1": "Katrā pludmales lapā ir tiešsaistes peldēšanās komforta vērtējums, kas veidots no jūras temperatūras, viļņiem, vēja un UV. Šīs lapas augšdaļas rinda izvēlas pludmales no visas pasaules un sakārto tās pēc siltākā ūdens, tāpēc ar vienu skatienu redzams, kur jūra šodien ir vilinošākā.",
     "beach.faqQ2": "Ko nozīmē peldēšanas komforta vērtējums?",
     "beach.faqA2": "Tas apvieno gaisa un jūras temperatūru, mākoņainību un viļņu augstumu vienā 0–100 vērtējumā par to, cik patīkama pašlaik ir diena pludmalē – jo augstāks, jo siltāk, mierīgāk un saulaināk.",
     "beach.faqQ3": "Cik bieži tiek atjaunināti pludmales laikapstākļi?",
@@ -877,7 +877,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
   "et": {
     "beach.faqTitle": "Korduma kippuvad küsimused",
     "beach.faqQ1": "Millisel rannal on praegu parim ilm?",
-    "beach.faqA1": "Igal loendi rannal on reaalajas ujumismugavuse hinne, mis on koostatud merevee temperatuurist, lainetest, tuulest ja UV-st, nii et näed ühe pilguga, millisel maailma parimatest randadest on täna parimad tingimused – ja saad seejärel avada ükskõik millise, et näha täielikku mereprognoosi.",
+    "beach.faqA1": "Iga ranna leht kannab reaalajas ujumismugavuse hinnet, mis arvestab merevee temperatuuri, laineid, tuult ja UV-indeksit. Selle lehe ülaosa rida valib randu üle maailma ja järjestab need kõige soojema vee järgi, nii näed ühe pilguga, kus meri täna kõige ahvatlevam on.",
     "beach.faqQ2": "Mida ujumismugavuse hinne tähendab?",
     "beach.faqA2": "See ühendab õhu- ja merevee temperatuuri, pilvisuse ja lainekõrguse üheks 0–100 hindeks selle kohta, kui meeldiv on praegu rannapäev – kõrgem tähendab soojemat, rahulikumat ja päikselisemat.",
     "beach.faqQ3": "Kui sageli rannailma uuendatakse?",
@@ -928,7 +928,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
   "ca": {
     "beach.faqTitle": "Preguntes freqüents",
     "beach.faqQ1": "Quina platja té el millor temps ara mateix?",
-    "beach.faqA1": "Cada platja de la llista porta una puntuació de confort de bany en directe, calculada a partir de la temperatura del mar, les onades, el vent i l'UV, així que pots veure d'un cop d'ull quina de les millors platges del món té les millors condicions avui — i després obrir-ne qualsevol per veure la previsió marina completa.",
+    "beach.faqA1": "Cada pàgina de platja porta un índex de confort per al bany en directe, construït a partir de la temperatura del mar, les onades, el vent i els UV. La filera de dalt d'aquesta pàgina tria platges d'arreu del món i les ordena de l'aigua més càlida a la més freda, així veus d'un cop d'ull on el mar és avui més temptador.",
     "beach.faqQ2": "Què significa la puntuació de confort de bany?",
     "beach.faqA2": "Combina la temperatura de l'aire i del mar, la nuvolositat i l'alçada de les onades en una única valoració de 0–100 sobre com d'agradable és ara mateix un dia de platja — com més alta, més càlid, tranquil i assolellat.",
     "beach.faqQ3": "Amb quina freqüència s'actualitza el temps a la platja?",
@@ -979,7 +979,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
   "is": {
     "beach.faqTitle": "Algengar spurningar",
     "beach.faqQ1": "Hvaða strönd er með besta veðrið núna?",
-    "beach.faqA1": "Hver strönd á listanum ber lifandi þægindastig fyrir sund, byggt á sjávarhita, öldum, vindi og UV, svo þú sérð í fljótu bragði hvaða strönd af bestu ströndum heims er með bestu aðstæðurnar í dag – og getur svo opnað hverja sem er til að sjá fullu sjávarspána.",
+    "beach.faqA1": "Hver strandsíða ber rauntímaeinkunn fyrir baðþægindi, byggða á sjávarhita, öldu, vindi og UV. Röðin efst á þessari síðu velur strendur um allan heim og raðar þeim eftir heitasta sjónum, svo þú sérð í einni sjónhendingu hvar sjórinn er mest aðlaðandi í dag.",
     "beach.faqQ2": "Hvað þýðir þægindastigið fyrir sund?",
     "beach.faqA2": "Það sameinar loft- og sjávarhita, skýjahulu og ölduhæð í eina 0–100 einkunn um hversu notalegur strandadagur er núna – hærra þýðir hlýrra, kyrrara og sólríkara.",
     "beach.faqQ3": "Hversu oft er strandveðrið uppfært?",
@@ -1030,7 +1030,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
   "tr": {
     "beach.faqTitle": "Sıkça Sorulan Sorular",
     "beach.faqQ1": "Şu anda hangi plajda hava en iyi?",
-    "beach.faqA1": "Listedeki her plaj; deniz sıcaklığı, dalga, rüzgâr ve UV'den oluşan canlı bir yüzme konforu puanı taşır. Böylece dünyanın en iyi plajlarından hangisinde bugün koşulların en iyi olduğunu bir bakışta görebilir, ardından herhangi birini açıp tam deniz tahminine ulaşabilirsiniz.",
+    "beach.faqA1": "Her plaj sayfası; deniz suyu sıcaklığı, dalga, rüzgâr ve UV'den oluşan canlı bir yüzme konforu puanı taşır. Bu sayfanın üstündeki sıra dünyanın dört bir yanından plajlar seçer ve onları en sıcak sudan başlayarak dizer; böylece denizin bugün nerede en davetkâr olduğunu bir bakışta görürsünüz.",
     "beach.faqQ2": "Yüzme konforu puanı ne anlama geliyor?",
     "beach.faqA2": "Hava ve deniz sıcaklığını, bulut örtüsünü ve dalga yüksekliğini, bir plaj gününün şu anda ne kadar keyifli olduğunu gösteren tek bir 0–100 puanında birleştirir – puan yükseldikçe daha sıcak, daha sakin ve daha güneşli demektir.",
     "beach.faqQ3": "Plaj hava durumu ne sıklıkla güncelleniyor?",
@@ -1081,7 +1081,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
   "ar": {
     "beach.faqTitle": "الأسئلة الشائعة",
     "beach.faqQ1": "أي شاطئ يتمتع بأفضل طقس الآن؟",
-    "beach.faqA1": "يحمل كل شاطئ في القائمة مؤشرًا مباشرًا لراحة السباحة مبنيًا على درجة حرارة البحر والأمواج والرياح والأشعة فوق البنفسجية، فترى بلمحة واحدة أيّ شواطئ العالم الكبرى يتمتع بأفضل الأحوال اليوم — ثم تفتح أيًّا منها للاطلاع على توقعات البحر الكاملة.",
+    "beach.faqA1": "تحمل كل صفحة شاطئ درجة راحة للسباحة محدَّثة مباشرة، تُبنى من حرارة البحر والموج والرياح والأشعة فوق البنفسجية. أما الصف في أعلى هذه الصفحة فيختار شواطئ من مختلف أنحاء العالم ويرتّبها من الأدفأ ماءً، لترى بنظرة واحدة أين يكون البحر اليوم أكثر إغراءً.",
     "beach.faqQ2": "ماذا يعني مؤشر راحة السباحة؟",
     "beach.faqA2": "يمزج درجتَي حرارة الهواء والبحر والغطاء السحابي وارتفاع الأمواج في تقييم واحد من 0–100 يبيّن مدى متعة يوم الشاطئ الآن — فكلما ارتفع كان الجو أدفأ وأهدأ وأكثر إشراقًا.",
     "beach.faqQ3": "كم مرة يُحدَّث طقس الشواطئ؟",
@@ -1132,7 +1132,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
   "cs": {
     "beach.faqTitle": "Časté dotazy",
     "beach.faqQ1": "Na které pláži je právě teď nejlepší počasí?",
-    "beach.faqA1": "Každá pláž v seznamu má aktuální skóre pohodlí ke koupání sestavené z teploty moře, vln, větru a UV, takže na první pohled vidíte, která z nejlepších pláží světa má dnes nejlepší podmínky – a kteroukoli si pak můžete otevřít pro úplnou mořskou předpověď.",
+    "beach.faqA1": "Každá stránka pláže nese živé hodnocení pohodlí ke koupání, které vychází z teploty moře, vln, větru a UV. Řádek v horní části této stránky vybírá pláže z celého světa a řadí je od nejteplejší vody, takže na první pohled vidíte, kde moře dnes nejvíc láká.",
     "beach.faqQ2": "Co znamená skóre pohodlí ke koupání?",
     "beach.faqA2": "Spojuje teplotu vzduchu a moře, oblačnost a výšku vln do jediného hodnocení 0–100, jak příjemný je den na pláži právě teď – čím vyšší, tím tepleji, klidněji a slunečněji.",
     "beach.faqQ3": "Jak často se počasí na pláži aktualizuje?",
@@ -1183,7 +1183,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
   "hu": {
     "beach.faqTitle": "Gyakori kérdések",
     "beach.faqQ1": "Melyik strandon a legjobb most az idő?",
-    "beach.faqA1": "A listán minden strandhoz élő fürdőzési komfortpontszám tartozik, amely a tengervíz-hőmérsékletből, a hullámokból, a szélből és az UV-ből épül fel, így egy pillantással látod, a világ legjobb strandjai közül melyiken a legjobbak ma a viszonyok – majd bármelyiket megnyithatod a teljes tengeri előrejelzésért.",
+    "beach.faqA1": "Minden strandoldalon valós idejű fürdőkomfort-pontszám szerepel, amely a tengervíz hőmérsékletéből, a hullámokból, a szélből és az UV-indexből áll össze. Az oldal tetején lévő sor a világ minden tájáról válogat strandokat, és a legmelegebb víz szerint rendezi őket, így egy pillantásra látszik, hol a legcsábítóbb ma a tenger.",
     "beach.faqQ2": "Mit jelent a fürdőzési komfortpontszám?",
     "beach.faqA2": "A levegő és a tenger hőmérsékletét, a felhőzetet és a hullámmagasságot egyetlen 0–100 közötti értékbe vonja össze, amely megmutatja, mennyire kellemes most egy strandnap – minél magasabb, annál melegebb, nyugodtabb és naposabb.",
     "beach.faqQ3": "Milyen gyakran frissül a strandidőjárás?",
@@ -1234,7 +1234,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
   "da": {
     "beach.faqTitle": "Ofte stillede spørgsmål",
     "beach.faqQ1": "Hvilken strand har det bedste vejr lige nu?",
-    "beach.faqA1": "Hver strand på listen har en live-badekomfortscore, der bygger på vandtemperatur, bølger, vind og UV, så du med ét blik kan se, hvilken af verdens bedste strande der har de bedste forhold i dag – åbn derefter en vilkårlig for hele havprognosen.",
+    "beach.faqA1": "Hver strandside har en live-score for badekomfort, bygget på vandtemperatur, bølger, vind og UV. Rækken øverst på denne side udvælger strande fra hele verden og sorterer dem efter varmest vand, så du med ét blik kan se, hvor havet er mest indbydende i dag.",
     "beach.faqQ2": "Hvad betyder badekomfortscoren?",
     "beach.faqA2": "Den samler luft- og vandtemperatur, skydække og bølgehøjde i én score fra 0–100 for, hvor behagelig en stranddag er lige nu – jo højere, jo varmere, mere roligt og mere solrigt.",
     "beach.faqQ3": "Hvor ofte opdateres strandvejret?",
@@ -1285,7 +1285,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
   "sl": {
     "beach.faqTitle": "Pogosta vprašanja",
     "beach.faqQ1": "Katera plaža ima trenutno najboljše vreme?",
-    "beach.faqA1": "Vsaka plaža na seznamu ima živo oceno udobja kopanja, sestavljeno iz temperature morja, valov, vetra in UV, tako da lahko na prvi pogled vidite, katera od najboljših svetovnih plaž ima danes najboljše razmere – nato odprite katero koli za celotno morsko napoved.",
+    "beach.faqA1": "Vsaka stran plaže nosi oceno udobja za kopanje v živo, sestavljeno iz temperature morja, valov, vetra in UV. Vrsta na vrhu te strani izbere plaže z vsega sveta in jih razvrsti od najtoplejše vode, tako da na prvi pogled vidite, kje morje danes najbolj vabi.",
     "beach.faqQ2": "Kaj pomeni ocena udobja kopanja?",
     "beach.faqA2": "Združuje temperaturo zraka in morja, oblačnost in višino valov v enotno oceno od 0–100 za to, kako prijeten je trenutno dan na plaži – višja pomeni topleje, mirneje in bolj sončno.",
     "beach.faqQ3": "Kako pogosto se posodablja vreme na plaži?",
@@ -1336,7 +1336,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
   "lt": {
     "beach.faqTitle": "DUK",
     "beach.faqQ1": "Kuriame paplūdimyje dabar geriausi orai?",
-    "beach.faqA1": "Kiekvienas sąraše esantis paplūdimys turi tiesioginį maudymosi komforto įvertį, sudarytą iš jūros temperatūros, bangų, vėjo ir UV, todėl iš karto matysite, kuris iš geriausių pasaulio paplūdimių šiandien turi geriausias sąlygas – tada atverkite bet kurį, kad pamatytumėte visą jūros prognozę.",
+    "beach.faqA1": "Kiekviename paplūdimio puslapyje rodomas tiesioginis maudymosi komforto įvertis, sudarytas iš jūros temperatūros, bangų, vėjo ir UV. Šio puslapio viršuje esanti eilė atrenka paplūdimius iš viso pasaulio ir rikiuoja juos nuo šilčiausio vandens, tad iš karto matyti, kur jūra šiandien viliojamiausia.",
     "beach.faqQ2": "Ką reiškia maudymosi komforto įvertis?",
     "beach.faqA2": "Jis sujungia oro ir jūros temperatūrą, debesuotumą ir bangų aukštį į vieną įvertį nuo 0 iki 100, rodantį, kaip malonu dabar praleisti dieną paplūdimyje – didesnis reiškia šilčiau, ramiau ir saulėčiau.",
     "beach.faqQ3": "Kaip dažnai atnaujinami paplūdimio orai?",
@@ -1387,7 +1387,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
   "fa": {
     "beach.faqTitle": "پرسش‌های متداول",
     "beach.faqQ1": "کدام ساحل هم‌اکنون بهترین آب‌وهوا را دارد؟",
-    "beach.faqA1": "هر ساحل در فهرست، امتیاز زندهٔ راحتی شنا دارد که از دمای دریا، امواج، باد و UV ساخته می‌شود، تا در یک نگاه ببینید کدام‌یک از برترین سواحل جهان امروز بهترین شرایط را دارد — سپس هر کدام را برای پیش‌بینی کامل دریایی باز کنید.",
+    "beach.faqA1": "هر صفحهٔ ساحل امتیاز زندهٔ آسایش شنا را بر پایهٔ دمای دریا، موج، باد و شاخص فرابنفش نشان می‌دهد. ردیف بالای این صفحه نیز ساحل‌هایی از سراسر جهان را برمی‌گزیند و آن‌ها را از گرم‌ترین آب مرتب می‌کند تا با یک نگاه ببینید امروز دریا کجا دلپذیرتر است.",
     "beach.faqQ2": "امتیاز راحتی شنا به چه معناست؟",
     "beach.faqA2": "این امتیاز، دمای هوا و دریا، پوشش ابر و ارتفاع موج را در یک امتیاز واحد 0–100 برای میزان دلپذیریِ اکنونِ یک روز ساحلی ترکیب می‌کند — بالاتر یعنی گرم‌تر، آرام‌تر و آفتابی‌تر.",
     "beach.faqQ3": "آب‌وهوای ساحل هر چند وقت به‌روزرسانی می‌شود؟",
@@ -1438,7 +1438,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
   "ja": {
     "beach.faqTitle": "よくある質問",
     "beach.faqQ1": "今、最も天気が良いビーチはどこですか？",
-    "beach.faqA1": "リストに載っているすべてのビーチには、海水温・波・風・UVから算出したリアルタイムの遊泳快適度スコアが付いています。世界の人気ビーチのうち今日どこが最もコンディションが良いかをひと目で確認でき、気になるビーチを開けば海の詳しい予報も見られます。",
+    "beach.faqA1": "ビーチの各ページには、海水温・波・風・紫外線から算出した遊泳快適度のリアルタイム評価が表示されます。このページ上部の行は世界各地のビーチを抜き出し、海水温の高い順に並べているので、今日どこの海が最も心地よいか一目でわかります。",
     "beach.faqQ2": "遊泳快適度スコアとは何ですか？",
     "beach.faqA2": "気温と海水温、雲量、波の高さを組み合わせ、今のビーチの快適さを0〜100で表した指標です。数値が高いほど暖かく、穏やかで、晴れていることを意味します。",
     "beach.faqQ3": "ビーチの天気はどのくらいの頻度で更新されますか？",
@@ -1489,7 +1489,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
   "zh": {
     "beach.faqTitle": "常见问题",
     "beach.faqQ1": "现在哪片海滩天气最好？",
-    "beach.faqA1": "列表中的每片海滩都带有实时的游泳舒适度评分，由海水温度、海浪、风力和紫外线综合得出，让你一眼看清世界顶级海滩中今天哪一片条件最佳，再打开任意一片即可查看完整的海洋预报。",
+    "beach.faqA1": "每个海滩页面都带有实时的戏水舒适度评分，由海水温度、浪高、风力和紫外线共同算出。本页顶部的一行从全球各地挑选海滩，并按水温从高到低排列，一眼就能看出今天哪片海最宜人。",
     "beach.faqQ2": "游泳舒适度评分是什么意思？",
     "beach.faqA2": "它将气温、海水温度、云量和浪高综合成一个0–100的评分，衡量此刻在海滩上有多惬意——分数越高，代表越温暖、越平静、越晴朗。",
     "beach.faqQ3": "海滩天气多久更新一次？",
@@ -1540,7 +1540,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
   "ko": {
     "beach.faqTitle": "자주 묻는 질문",
     "beach.faqQ1": "지금 날씨가 가장 좋은 해변은 어디인가요?",
-    "beach.faqA1": "목록의 모든 해변에는 수온, 파도, 바람, 자외선을 종합한 실시간 물놀이 쾌적도 점수가 표시되어, 세계 최고의 해변 중 오늘 어디가 가장 좋은 조건인지 한눈에 확인할 수 있습니다. 원하는 해변을 열면 전체 해양 예보도 볼 수 있습니다.",
+    "beach.faqA1": "각 해변 페이지에는 수온, 파도, 바람, 자외선으로 산출한 실시간 물놀이 쾌적도 점수가 실려 있습니다. 이 페이지 상단의 줄은 전 세계 해변을 추려 수온이 높은 순으로 정렬하므로, 오늘 어느 바다가 가장 좋은지 한눈에 알 수 있습니다.",
     "beach.faqQ2": "물놀이 쾌적도 점수는 무엇을 의미하나요?",
     "beach.faqA2": "기온과 수온, 구름량, 파고를 하나의 0–100 점수로 종합해 지금 해변에서 얼마나 쾌적한지를 나타냅니다. 점수가 높을수록 더 따뜻하고, 잔잔하며, 화창하다는 뜻입니다.",
     "beach.faqQ3": "해변 날씨는 얼마나 자주 갱신되나요?",
@@ -1591,7 +1591,7 @@ export const HUB_FAQ_LOCALES: Record<string, Record<string, string>> = {
   "vi": {
     "beach.faqTitle": "Câu hỏi thường gặp",
     "beach.faqQ1": "Bãi biển nào đang có thời tiết đẹp nhất lúc này?",
-    "beach.faqA1": "Mỗi bãi biển trong danh sách đều có điểm thoải mái khi tắm biển được cập nhật trực tiếp, tính từ nhiệt độ nước biển, sóng, gió và tia UV, nên bạn có thể thấy ngay bãi nào trong số các bãi biển hàng đầu thế giới có điều kiện tốt nhất hôm nay — rồi mở bất kỳ bãi nào để xem dự báo biển đầy đủ.",
+    "beach.faqA1": "Mỗi trang bãi biển đều có điểm thoải mái khi tắm biển theo thời gian thực, dựa trên nhiệt độ nước biển, sóng, gió và tia UV. Hàng ở đầu trang này chọn các bãi biển khắp thế giới và xếp theo nước ấm nhất trước, nên bạn thấy ngay hôm nay biển ở đâu dễ chịu nhất.",
     "beach.faqQ2": "Điểm thoải mái khi tắm biển có ý nghĩa gì?",
     "beach.faqA2": "Nó kết hợp nhiệt độ không khí và nước biển, lượng mây và độ cao sóng thành một điểm số duy nhất từ 0–100 cho biết một ngày ở biển dễ chịu đến đâu ngay lúc này — điểm càng cao nghĩa là càng ấm, càng lặng sóng và càng nắng.",
     "beach.faqQ3": "Thời tiết bãi biển được cập nhật thường xuyên như thế nào?",

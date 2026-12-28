@@ -24,6 +24,8 @@ import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { localizedSkiName } from "@/lib/seo/ski-names-l10n";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
+import { elSkiCopy } from "@/lib/seo/el-ski-copy";
+import { frSpotCopy } from "@/lib/seo/fr-city-copy";
 import { NearbyCityLink } from "@/components/seo/NearbyCityLink";
 import { Breadcrumb } from "@/components/seo/Breadcrumb";
 import { FaqList } from "@/components/seo/FaqList";
@@ -39,6 +41,7 @@ import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 import { AdInArticle, AdBanner, AdMobileBanner } from "@/components/ads";
 import { countryLabel } from "@/lib/seo/ld-place-labels";
+import { labelSep } from "@/lib/i18n-punctuation";
 
 const round = (n: number) => Math.round(n);
 const clamp = (n: number) => Math.max(0, Math.min(100, n));
@@ -153,7 +156,20 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
   const snowBars = snow.days.map((d) => ({ label: fmtDay(d.date), value: d.snowfallCm, color: SNOW_BAND_COLOR[snowBandOf(d.snowfallCm)] }));
   // Vorgelesen wird die STUFE je Tag, nicht die Zentimeter: die stehen als sichtbarer Text im
   // Ausblicksraster direkt darunter. Was fehlte, war das Wort zur Farbe.
-  const snowBandText = snow.days.map((d) => `${fmtDay(d.date)}: ${t(`snowBand.${snowBandOf(d.snowfallCm)}`)}`).join(". ");
+  //
+  // DER TAG WIRD HIER AUSGESCHRIEBEN, nicht abgekuerzt wie in den Balken. `fmtDay` ist
+  // `weekday: "short"`, weil eine Balkenspalte 52 px breit ist — aber dieser Satz ist
+  // `sr-only` und hat keine Breite. Zwei Gegenleser haben unabhaengig voneinander gemeldet,
+  // was die Abkuerzung dort anrichtet: ICU liefert fuer Japanisch 「木」 und fuer Koreanisch
+  // 「목」, je ein einzelnes Zeichen, und eine Vorlesestimme liest das isolierte 木 als „ki"
+  // — also „Baum: Pulverschnee". Estnisch bekommt den blanken Buchstaben „N", Litauisch
+  // „kt", Finnisch „to". In einem Raster traegt die Reihe diese Formen; allein vor einem
+  // Doppelpunkt tragen sie nichts.
+  //
+  // Die Regenleiter macht es seit immer richtig: `BestTimeView` baut ihren gesprochenen Satz
+  // aus `MONTHS_LONG`, nicht aus `MONTHS_SHORT`. Die Schneeleiter war die Abweichung.
+  const spokenDay = (iso: string) => dtf(lang, { weekday: "long", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+  const snowBandText = snow.days.map((d) => `${spokenDay(d.date)}${labelSep(lang)}${t(`snowBand.${snowBandOf(d.snowfallCm)}`)}`).join(". ");
   const powder =
     snow.freshSnow7dCm >= 25 ? { text: t("powderAlert", { cm: snow.freshSnow7dCm }), color: ACCENTS.good }
     : snow.freshSnow7dCm >= 8 ? { text: t("powderSome", { cm: snow.freshSnow7dCm }), color: "var(--color-cold)" }
@@ -176,6 +192,17 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
   const seasonText = t("season", { name, from: monthName(sw.from), to: monthName(sw.to) });
   // Evergreen, per-resort context: midwinter daylight and sun angle — see city-vertical-context.ts.
   const sunContext = cityVerticalContext("ski", lang as never, { name, lat: r.lat, countryCode: r.countryCode });
+  // Και η ελληνική παράγραφος (lib/seo/el-ski-copy). Diese Ansicht trug bisher in KEINER
+  // Sprachschicht einen eigenen Absatz, und sie hat — wie die Strandseite — keine
+  // Einwohnerschwelle: sie gatet auf `snowAvailable`. Die sechs griechischen Zentren liegen
+  // ueber Orten von wenigen tausend Einwohnern, deren Ortsseiten nur durch die
+  // Verwaltungssitz-Ausnahme indexierbar sind.
+  const elContext = elSkiCopy(slug, lang, r.countryCode, name);
+  // Paragraphe français, uniquement pour les lieux français sur la version française
+  // (lib/seo/fr-city-copy). Ces pages tirent d'un AUTRE bestand que les communes —
+  // lib/travel-data, adressé par curatedSlug — et ne portaient jusqu'ici aucun texte de
+  // pays. undefined partout ailleurs, et le rendu reste alors ce qu'il était.
+  const frContext = frSpotCopy("ski", lang, { name, countryCode: r.countryCode });
   // FAQ — the snow-depth answer used to be the page summary verbatim; it now reads the depth
   // AND says what that depth means for the pistes, which is the part a visitor cannot get from
   // the number alone. Same for fresh snow and the snow line.
@@ -246,6 +273,8 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
       {/* Evergreen, per-resort daylight geometry — the only text on this page that is about THIS
           resort and does not change with the snow report. See city-vertical-context.ts. */}
       {sunContext && <p className="text-sm leading-relaxed text-ink-soft">{sunContext}</p>}
+      {elContext && <p className="text-sm leading-relaxed text-ink-soft">{elContext}</p>}
+      {frContext && <p className="text-sm leading-relaxed text-ink-soft">{frContext}</p>}
 
       {/* Single native in-article unit right after the hero + intro — the only ad on
           this SEO landing page (keeps the animated hero uncluttered). */}
@@ -262,16 +291,25 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
         <dl className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
           {stats.map((s) => (
             <div key={s.label} className="inset-surface rounded-2xl px-3 py-3">
-              <dt className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide" style={{ color: s.accent }}>{s.icon}<span className="truncate text-ink-dim">{s.label}</span>{s.tip && <InfoTip label={s.tip} place="bottom" className="ms-auto" />}</dt>
+              {/* KEINE Versalien mehr, und der Name wird nicht mehr abgeschnitten.
+                  Beides haengt zusammen: `uppercase tracking-wide` macht denselben Text rund ein
+                  Achtel breiter, und `truncate` schnitt ihn dann ab — auf 390 px stand hier
+                  „Neuschnee (7 T…", „Schneefallgrenz…" und „Tag/Nacht-Tem…" (gemessen
+                  03.10.2026). Die Versalien sind ausserdem Bestand aus der Zeit vor v1.33.42,
+                  die 182 solcher Etiketten app-weit auf normale Schreibung gebracht hat; die
+                  Skiseite war eine der uebriggebliebenen.
+                  `leading-tight` statt `truncate`: zwei kurze Zeilen sagen den ganzen Namen,
+                  ein abgeschnittener sagt ihn nicht. */}
+              <dt className="flex items-start gap-1.5 text-[10px] font-semibold" style={{ color: s.accent }}>{s.icon}<span className="hyphens-auto leading-tight text-ink-dim [overflow-wrap:break-word]">{s.label}</span>{s.tip && <InfoTip label={s.tip} place="bottom" className="ms-auto" />}</dt>
               <dd className="tnum mt-1 text-lg font-semibold text-ink">{s.value}</dd>
             </div>
           ))}
         </dl>
       </section>
 
-      <section className="rounded-3xl glass p-5" aria-label={t("avTitle")}>
+      <section className="rounded-3xl glass p-5" aria-labelledby="ski-view-av-title">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="flex items-center gap-1.5 text-sm font-semibold text-ink">{t("avTitle")} <span className="font-normal text-ink-dim">· {t("avEstimated")}</span><InfoTip label={t("avTip")} /></h2>
+          <h2 id="ski-view-av-title" className="flex items-center gap-1.5 text-sm font-semibold text-ink">{t("avTitle")} <span className="font-normal text-ink-dim">· {t("avEstimated")}</span><InfoTip label={t("avTip")} /></h2>
           <span className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: `${tint(avColor, 12)}`, color: avColor }}>
             {avLevel > 0 ? t("avScore", { n: avLevel, label: avLabel }) : avLabel}
           </span>

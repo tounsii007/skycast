@@ -67,7 +67,9 @@ function surfRelated(ctx: { countryCc?: string; continentKey?: string }): Relate
     .map((slug) => ({ slug, region: SLUG_REGION[slug], count: by.get(SLUG_REGION[slug])?.length ?? 0 }))
     .filter((c) => c.count >= SURF_CONTINENT_MIN)
     .map((c) => ({ key: REGION_KEY[c.region], slug: c.slug, count: c.count }));
-  return buildRelatedHubs({ countryHubs, continentHubs, ctx });
+  // Dieselbe Einteilung, aus der die Kontinentseite ihre Breaks zaehlt (lib/travel), nicht die
+  // von lib/continents — sonst stuende ein Land unter einem Kontinent, dessen Liste es nicht fuehrt.
+  return buildRelatedHubs({ countryHubs, continentHubs, ctx, continentKeyOfCc: (cc) => { const r = continentOf(cc); return r ? REGION_KEY[r] : null; } });
 }
 
 /** Title + description for a surf region hub. */
@@ -94,6 +96,11 @@ export function countrySurfHub(slug: string, lang: PageLang): SurfRegionData | n
   if (spots.length < SURF_COUNTRY_MIN) return null;
   return { regionName: localizedCountry(cc, lang, countryName(cc)), spots, showCountry: false, related: surfRelated({ countryCc: cc }) };
 }
+
+/** Jeder Kontinent-Slug, den diese Vertikale UEBERHAUPT bedienen kann — die Vokabel-Liste, nicht
+ *  die der Seiten, die das Mengentor passieren. `lib/seo/subhub-vocab.ts` haelt dieselbe Liste als
+ *  reine Zeichenketten fuer den Proxy nach; `subhub-vocab.test.ts` haelt beide gleich. */
+export const SURF_CONTINENT_SLUGS: readonly string[] = Object.keys(SLUG_REGION);
 
 export function surfContinentParams(): Array<{ continent: string }> {
   const by = spotsByRegion();

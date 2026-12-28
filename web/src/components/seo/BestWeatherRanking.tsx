@@ -201,8 +201,8 @@ export function BestWeatherRanking({
   if (!ranked.length) return null;
 
   return (
-    <section className="min-w-0 rounded-3xl glass p-5" aria-label={title}>
-      <h2 className="mb-3 text-sm font-semibold text-ink">{title}</h2>
+    <section className="min-w-0 rounded-3xl glass p-5" aria-labelledby={`best-weather-ranking-${pool}`}>
+      <h2 id={`best-weather-ranking-${pool}`} className="mb-3 text-sm font-semibold text-ink">{title}</h2>
       <ol className="space-y-2">
         {ranked.map((r, i) => {
           const cond = conditionLabel(weatherInfo(r.code).kind, lang);

@@ -17,7 +17,7 @@ export const STRINGS: Record<string, Dict> = {
     "conf.modelAgreement": "Model agreement",
     "search.placeholder": "Search any city, town or village…",
     "search.h1": "Search weather",
-    "search.intro": "Find the live weather and 16-day forecast for any city worldwide.",
+    "search.intro": "Find the live weather and 14-day forecast for any city worldwide.",
     "search.noMatch": "No city matched “{query}”. Try one of these, or search again:",
     "place.place": "Place",
     "place.capital": "Capital",

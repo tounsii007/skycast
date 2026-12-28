@@ -6,6 +6,7 @@ import { localizedViewMetadata } from "@/lib/seo/app-view-meta";
 import { WeatherMapLoader } from "@/components/map/WeatherMapLoader";
 import { PageHeading } from "@/components/shell/PageHeading";
 import { ViewIntro } from "@/components/seo/ViewIntro";
+import { ViewExampleForecast } from "@/components/seo/ViewExampleForecast";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
@@ -16,6 +17,7 @@ import { ANCHOR_CITIES } from "@/lib/weather/anchor-cities";
 import { MajorCitiesTable, type CityConditionRow } from "@/components/weather/MajorCitiesTable";
 import { cityWeatherPath } from "@/lib/slug";
 import { localizedCondition } from "@/lib/weather-codes";
+import { viewFaqItems, viewIntro } from "@/lib/seo/view-seo";
 
 // Localized twin of /weather-map — see app/(intl)/[lang]/hourly/page.tsx for the pattern.
 export const revalidate = 1800;
@@ -76,9 +78,20 @@ export default async function LocalizedMapPage({ params }: { params: Promise<{ l
       <AdBanner />
       <AdMobileBanner />
       <MajorCitiesTable rows={cityRows} lang={lang} />
-      <ViewIntro view="map" lang={lang} />
-      <ViewFaq view="map" lang={lang} />
+      {/* Die Beispielvorhersage. Sie stand bis zum 02.10.2026 nur auf der englischen Route
+          und war durchgehend hartes Englisch - Spaltennamen, Wochentage, Wetterlage. Damit
+          fehlte dem lokalisierten Zwilling genau dieser Block: /de dieser Ansicht trug
+          deutlich weniger Woerter als die Vorlage. Jetzt tragen beide ihn, jeder in seiner
+          Sprache. */}
+      <ViewExampleForecast variant="conditions" lang={lang} />
+      <ViewIntro view="map" intro={viewIntro("map", lang)} lang={lang} />
       <ViewExplore view="map" lang={lang} />
+      {/* Die FAQ steht ZULETZT. Sie beantwortet Fragen, die beim Lesen entstehen, und kann
+          deshalb nicht vor dem Inhalt stehen, auf den sie sich bezieht - weder fuer einen
+          Leser noch als erstes Gliederungssignal: bis zum 02.10.2026 war die FAQ-Ueberschrift
+          auf fuenfzehn Hubs das erste <h2> der Seite. Das FAQPage-JSON-LD ist davon
+          unberuehrt - nur die Stelle im DOM aendert sich. */}
+      <ViewFaq view="map" items={viewFaqItems("map", lang)} lang={lang} />
     </div>
   );
 }

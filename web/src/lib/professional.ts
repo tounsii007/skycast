@@ -42,6 +42,11 @@ export interface ProInsights {
    *  every `series` below (they all start at the current hour). Lets a chart
    *  label a hovered point with its wall-clock time. Up to 24 entries. */
   times: string[];
+  /** Tageslicht je Stunde, gleich indiziert wie `times`. Jede Kurve des Boards laeuft ueber
+   *  dieselben Stunden; ohne diese Reihe konnte keine von ihnen zeigen, WARUM Solarertrag und
+   *  UV-Index nachts auf null liegen — die Null stand da wie ein Ausfall. Die Diagramme
+   *  hinterlegen die Nachtstunden damit als dunkles Band. */
+  isDay: boolean[];
   /** Glanceable 48-hour strips powering the aggregate visualizations (a
    *  temperature heatmap ribbon + a precipitation-window bar series). All four
    *  arrays are index-aligned and start at the current hour. */
@@ -72,7 +77,13 @@ export interface ProInsights {
     gdd: number; // growing degree days (base 10)
     sprayOk: boolean;
     rainNext6h: number; // mm
-    rainSeries: number[]; // next-6h hourly precipitation (mm) — WHEN rain lands
+    /** Stuendlicher Niederschlag der naechsten 24 Stunden (mm) — WANN der Regen faellt.
+     *
+     *  Sechs Stunden waren zu kurz: in einer trockenen Nacht ist die Reihe sechs Mal null und
+     *  das Diagramm eine waagerechte Linie ueber ein Drittel der Karte. Der Zeitraum, den ein
+     *  Anbauer plant — ein Spritzfenster, ein Schnitt —, reicht ohnehin ueber den Tag. Die
+     *  6-Stunden-SUMME (`rainNext6h`) bleibt unveraendert, sie steht in der Fussleiste. */
+    rainSeries: number[];
   };
   /** Consumer gardening decision-support — the same Open-Meteo fields the agri
    *  block reads, reframed as plain "should I …?" verdicts for hobby gardeners. */
@@ -99,6 +110,14 @@ export interface ProInsights {
     windDir: number;
     gust: number;
     cloudCover: number;
+    /** Geschaetzte Wolkenuntergrenze in Fuss, oder `null`, wenn keine geschlossene tiefe Decke
+     *  eine bildet (der Himmel gilt dann als unbegrenzt).
+     *
+     *  Die Flugkategorie ist die SCHLECHTERE aus Untergrenze und Sicht — die Karte nannte
+     *  bisher nur die Sicht. Bei „IFR trotz 40 km Sicht" stand die Begruendung also nirgends,
+     *  und die Bewoelkung in Prozent daneben ist keine: eine hohe geschlossene Decke bildet
+     *  ueberhaupt keine Untergrenze. */
+    ceilingFt: number | null;
     series: number[]; // next-12h visibility (km) — the deterioration trend
   };
   marine: MarineNow;
@@ -115,8 +134,21 @@ export interface ProInsights {
     color: string;
     rh: number;
     gust: number;
+    /** Lufttemperatur jetzt, °C — der Rohwert zum Waerme-Teilwert in `drivers`. */
+    tempNow: number;
     antecedentRain: number;
     redFlag: boolean;
+    /** Die drei Teilwerte, aus denen sich `risk` zusammensetzt, je 0…1 — Waerme, Trockenheit
+     *  der Luft, Wind.
+     *
+     *  Die Karte zeigte den Gesamtwert als Rundanzeige und daneben drei Rohwerte (56 %,
+     *  4 km/h, 14,4 mm) in drei verschiedenen Einheiten. Aus denen laesst sich nicht ablesen,
+     *  WELCHER von ihnen den Wert treibt — genau das ist bei einem zusammengesetzten Index
+     *  aber die Frage. Als Teilwerte sind die drei vergleichbar und ergeben drei Balken einer
+     *  Skala. Die Gewichte (0,35 / 0,40 / 0,25) bleiben in der Rechnung; die Oberflaeche zeigt
+     *  die Teilwerte selbst, nicht ihre gewichteten Beitraege — sonst haette ein Balken zwei
+     *  Bedeutungen. */
+    drivers: { temp: number; rh: number; wind: number };
   };
   uv: {
     now: number;
@@ -431,6 +463,7 @@ export async function getProfessional(
 
   return {
     times: hourTimes,
+    isDay: isDayStrip.slice(0, 24),
     outlook: { times: stripTimes, temp: tempStrip, pop: popStrip, isDay: isDayStrip },
     solar: { nowGHI, peakGHI, kWhPerKWp, peakSunHours, series: ghiSeries },
     wind: { now100, capacityFactorNow, avgCF24h, series: cfSeries, rose: windRose },
@@ -441,7 +474,7 @@ export async function getProfessional(
       gdd,
       sprayOk: windNow < 15 && rainNext6h < 0.2,
       rainNext6h,
-      rainSeries: next24(d.hourly.precipitation).slice(0, 6),
+      rainSeries: next24(d.hourly.precipitation),
     },
     garden: {
       soilMoisture: soilMoisturePct,
@@ -464,6 +497,10 @@ export async function getProfessional(
       windDir: n(d.current.wind_direction_10m),
       gust: n(d.current.wind_gusts_10m),
       cloudCover: cloud,
+      // `Infinity` heisst bei estimateCeilingFt(): keine geschlossene tiefe Decke, also keine
+      // Untergrenze. Nach aussen wird daraus `null` — eine Zahl, die die Oberflaeche formatieren
+      // muesste, waere hier keine.
+      ceilingFt: Number.isFinite(ceilingFt) ? Math.round(ceilingFt) : null,
       series: next24(d.hourly.visibility).slice(0, 12).map((v) => v / 1000),
     },
     marine,
@@ -474,8 +511,10 @@ export async function getProfessional(
       color: fireBand.color,
       rh: rhNow,
       gust: gustNow,
+      tempNow: tNow,
       antecedentRain,
       redFlag: fireRedFlag,
+      drivers: { temp: tempScore, rh: rhScore, wind: windScore },
     },
     uv: {
       now: uvNow,

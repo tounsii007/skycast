@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { SEO_LANGS as PROXY_SEO_LANGS, SEO_NATIVE as PROXY_SEO_NATIVE, SEO_NATIVE_SUBPAGE_ONLY, APP_VIEWS } from "./proxy";
+import { SEO_LANGS as PROXY_SEO_LANGS, SEO_NATIVE as PROXY_SEO_NATIVE, SEO_NATIVE_SUBPAGE_ONLY, APP_VIEWS, LANG_SENSITIVE_VIEWS } from "./proxy";
 import { SEO_LANGS as I18N_SEO_LANGS } from "./lib/seo/i18n-seo";
 
 // The proxy (Next middleware) keeps its OWN copies of the language + native-view lists because it
@@ -35,13 +35,23 @@ describe("proxy list drift guard", () => {
     expect(sorted(declared)).toEqual(sorted(dirs));
   });
 
-  // nginx caches SSR HTML for 5 minutes keyed on the URL. On the URLs where the middleware
-  // may LANGUAGE-REDIRECT (the un-prefixed root + app views), that cache must be skipped for
-  // non-English visitors — otherwise the first English 200 is replayed to everyone and the
-  // redirect silently disappears (exactly the bug this map was added to fix). If a new app
-  // view is added to proxy.APP_VIEWS but not to nginx's $wv_lang_sensitive map, that view
+  // nginx caches SSR HTML keyed on the URL. On the URLs where the proxy may LANGUAGE-REDIRECT,
+  // that cache must be skipped for non-English visitors — otherwise the first English 200 is
+  // replayed to everyone and the redirect silently disappears (exactly the bug this map was added
+  // to fix). If such a view is added to the proxy but not to nginx's $wv_lang_sensitive map, it
   // starts serving cached English to German/French/… visitors. This guards that.
-  it("nginx $wv_lang_sensitive lists exactly proxy.APP_VIEWS", () => {
+  //
+  // DIE GRUNDGESAMTHEIT WAR BIS ZUM 12.10.2026 ZU WEIT, und das kostete still Leistung. Sie stand
+  // auf APP_VIEWS (23 Adressen) — aber 16 davon stehen AUCH in SEO_NATIVE, und `route()` prueft
+  // SEO_NATIVE zuerst und antwortet dort mit 200; der Sprachzweig ist fuer sie unerreichbar. In der
+  // Produktion nachgemessen liefern /climate, /weather-map, /weather-cities, /travel-weather und
+  // /hourly-weather auf `de` wie auf `en` BYTE-GLEICHE Ruempfe. `$wv_skip_cache` schaltete den
+  // HTML-Cache dort also fuer jeden nicht-englischen Besucher ab, um eine Unterscheidung zu
+  // schuetzen, die es gar nicht gab.
+  //
+  // Die Menge ist jetzt LANG_SENSITIVE_VIEWS (APP_VIEWS ohne SEO_NATIVE) und im Code ABGELEITET,
+  // nicht gepflegt — wandert eine Ansicht nach SEO_NATIVE, faellt sie hier von selbst heraus.
+  it("nginx $wv_lang_sensitive lists exactly proxy.LANG_SENSITIVE_VIEWS", () => {
     const conf = readFileSync(resolve(process.cwd(), "../deploy/nginx.conf"), "utf8");
     const map = /map \$uri \$wv_lang_sensitive \{([\s\S]*?)\n {2}\}/.exec(conf);
     expect(map, "the $wv_lang_sensitive map is missing from deploy/nginx.conf").not.toBeNull();
@@ -50,7 +60,13 @@ describe("proxy list drift guard", () => {
     expect(alternation, "the app-view alternation is missing from the map").not.toBeNull();
     const inNginx = alternation![1].split("|");
 
-    expect(sorted(inNginx)).toEqual(sorted(APP_VIEWS));
+    expect(sorted(inNginx)).toEqual(sorted(LANG_SENSITIVE_VIEWS));
+    // Und die Gegenrichtung, damit niemand die Liste versehentlich wieder aufblaeht: keine
+    // Adresse in der Karte darf eine SEO_NATIVE-Ansicht sein — die antworten sprachunabhaengig.
+    expect(inNginx.filter((v) => PROXY_SEO_NATIVE.has(v))).toEqual([]);
+    // Die Ableitung selbst muss eine echte Teilmenge bleiben: wird LANG_SENSITIVE_VIEWS je von
+    // Hand gepflegt, faellt das hier auf.
+    expect([...LANG_SENSITIVE_VIEWS].every((v) => APP_VIEWS.has(v))).toBe(true);
     // The root must be language-sensitive too — it is the URL most visitors land on.
     expect(map![1]).toMatch(/^\s*"\/"\s+1;\s*$/m);
   });

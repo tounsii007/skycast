@@ -43,13 +43,42 @@ export interface RegionHubData {
   related: RelatedHubs;
 }
 
+/**
+ * Land → Kontinentschluessel, ausgezaehlt aus DEMSELBEN Datensatz, aus dem die Kontinentseite ihre
+ * Gipfel nimmt.
+ *
+ * Nicht `continentOf` aus lib/travel und nicht lib/continents: diese Vertikale gruppiert nach dem
+ * Feld `continent` JEDES GIPFELS (mountainsByContinent), hat darum sieben Kontinente statt fuenf
+ * (Nord/Suedamerika getrennt, Antarktis eigen) und ordnet einzelne Gipfel anders ein als eine
+ * Landtabelle es koennte. Ein Land unter einem Kontinent zu listen, dessen Liste es nicht fuehrt,
+ * waere derselbe Fehler eine Ebene tiefer.
+ *
+ * Fuenf Laender haben Gipfel auf ZWEI Kontinenten (gemessen 04.10.2026: RU 21 Europa / 20 Asien,
+ * ID 28 Asien / 2 Ozeanien, ES 34 Europa / 4 Afrika, GE 9 Europa / 6 Asien, NL 6 Europa / 1
+ * Nordamerika). Es gewinnt der Kontinent mit den MEISTEN Gipfeln des Landes — damit enthaelt die
+ * Liste jener Kontinentseite immer auch Gipfel dieses Landes, und bei Gleichstand entscheidet der
+ * Name, damit die Zuordnung nicht von der Reihenfolge des Datensatzes abhaengt.
+ */
+const ccContinentKey = new Map<string, string | null>();
+function continentKeyOfCountry(cc: string): string | null {
+  const code = cc.toUpperCase();
+  const hit = ccContinentKey.get(code);
+  if (hit !== undefined) return hit;
+  const tally = new Map<Mountain["continent"], number>();
+  for (const m of mountainsByCountry(code)) tally.set(m.continent, (tally.get(m.continent) ?? 0) + 1);
+  const best = [...tally.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0];
+  const key = best ? CONTINENT_KEY[best[0]] : null;
+  ccContinentKey.set(code, key);
+  return key;
+}
+
 /** Related-hub inventory for the mountains vertical (country hubs ≥ gate, continent hubs ≥ gate). */
 function mountainRelated(ctx: { countryCc?: string; continentKey?: string }): RelatedHubs {
   const countryHubs = mountainCountryCodes(COUNTRY_MIN_PEAKS).map((cc) => ({ cc, count: mountainsByCountry(cc).length }));
   const continentHubs = mountainContinents()
     .filter((c) => c.count >= CONTINENT_MIN_PEAKS)
     .map((c) => ({ key: CONTINENT_KEY[c.continent], slug: c.slug, count: c.count }));
-  return buildRelatedHubs({ countryHubs, continentHubs, ctx });
+  return buildRelatedHubs({ countryHubs, continentHubs, ctx, continentKeyOfCc: continentKeyOfCountry });
 }
 
 /** Resolve a continent sub-hub, or null when the slug is unknown / too sparse. */

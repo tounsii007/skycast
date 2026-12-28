@@ -7,15 +7,24 @@
 import { m as motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { Flag } from "@/components/ui/Flag";
+import { tint } from "@/lib/colors";
 
 export type PeakRow = { name: string; cc: string; elevM: number; elevLabel: string; href: string; rankLabel: string };
 
-// Altitude tint: vegetation → rock → high rock → snow.
+/**
+ * Altitude tint: vegetation → rock → high rock → snow — ueber THEME-MARKEN.
+ *
+ * Vorher feste Hex-Werte, im dunklen Thema gewaehlt. Gemessen am 04.10.2026 auf /mountains im
+ * HELLEN Thema, Balkenende gegen sein eigenes Gleis (rgb(223,226,234)): 1,11:1 fuer die Stufe
+ * ab 5.000 m, 1,38:1 ab 3.500 m, 2,44 und 2,51 fuer die beiden unteren. Eine
+ * bedeutungstragende Grafik braucht 3:1 — und die oberste Stufe traegt die zwoelf
+ * Achttausender, also genau die Zeilen, um die es in dieser Rangliste geht.
+ */
 function altColor(m: number): string {
-  if (m >= 5000) return "#e8eef7";
-  if (m >= 3500) return "#b9c2d6";
-  if (m >= 2000) return "#b08a5c";
-  return "#5b9d63";
+  if (m >= 5000) return "var(--color-alt-snow)";
+  if (m >= 3500) return "var(--color-alt-rock-high)";
+  if (m >= 2000) return "var(--color-alt-rock)";
+  return "var(--color-alt-veg)";
 }
 
 export function ElevationRanking({ rows, max, ariaLabel }: { rows: PeakRow[]; max: number; ariaLabel: string }) {
@@ -43,9 +52,9 @@ export function ElevationRanking({ rows, max, ariaLabel }: { rows: PeakRow[]; ma
             <span className="relative col-span-3 h-4 overflow-hidden rounded-full bg-veil-strong sm:col-span-1">
               <motion.span
                 className="absolute inset-y-0 start-0 rounded-full rtl:-scale-x-100"
-                style={{ background: `linear-gradient(90deg, #6b788f66, ${altColor(r.elevM)})` }}
+                style={{ background: `linear-gradient(90deg, ${tint(altColor(r.elevM), 45)}, ${altColor(r.elevM)})` }}
                 {...(reduce
-                  ? { style: { width: `${pct(r.elevM)}%`, background: `linear-gradient(90deg, #6b788f66, ${altColor(r.elevM)})` } }
+                  ? { style: { width: `${pct(r.elevM)}%`, background: `linear-gradient(90deg, ${tint(altColor(r.elevM), 45)}, ${altColor(r.elevM)})` } }
                   : { initial: { width: 0 }, whileInView: { width: `${pct(r.elevM)}%` }, viewport: { once: true }, transition: { duration: 0.6, delay: Math.min(i * 0.04, 0.5), ease: "easeOut" } })}
               />
             </span>

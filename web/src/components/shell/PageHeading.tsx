@@ -4,7 +4,7 @@ import { useHydrated } from "@/lib/use-hydrated";
 import { useT, useLocale } from "@/lib/i18n";
 import { useRouteDict } from "@/components/i18n/RouteDictProvider";
 import { useLocation } from "@/lib/location-context";
-import { localizedCity } from "@/lib/place-i18n";
+import { localizedCity, usePlaceNames } from "@/lib/place-i18n-client";
 import { usePathname } from "next/navigation";
 import { ViewTitle } from "./ViewTitle";
 import { viewIconFor } from "./nav-items";
@@ -38,6 +38,9 @@ export function PageHeading({
   const t = useT();
   const tRoute = useRouteDict();
   const { code } = useLocale();
+  // Die Ortsnamen kommen aus der nach Sprache geschnittenen Scheibe (siehe place-i18n-client):
+  // dieser Haken zeichnet neu, sobald sie liegt. Ohne ihn bliebe der lateinische Name stehen.
+  usePlaceNames();
   const { place } = useLocation();
   const mounted = useHydrated();
   const tr = (k: string) => (propLang ? tRoute(k) : t(k));

@@ -7,7 +7,20 @@ import { localizedCountry } from "./place-i18n";
 import { SEO_LANGS } from "./seo/i18n-seo";
 
 // Every region code ICU names, minus the aggregates and pseudo-locales no list on the site shows.
-const NOT_COUNTRIES = new Set(["EU", "EZ", "UN", "QO", "XA", "XB", "ZZ"]);
+//
+// CQ joined that list on 08.10.2026, and the reason matters more than the entry: it is NOT a new
+// country. CQ is an *exceptionally reserved* ISO 3166-1 code for Sark, reserved at the request of
+// the United Kingdom and, in ISO's own words, not endorsed for general use — the same category as
+// the EU already in this set. It reached CLDR through Emoji 16.0, which gave the island a flag, and
+// from there into `Intl.DisplayNames`, which is what this list is generated from. So the test began
+// failing without a line of this repo changing: ICU data drift, not a regression.
+//
+// It cannot reach any bar on the site either way. The country grids are fed by the place store
+// (`allCountriesDetailed`), and Sark's places carry GG — the Bailiwick of Guernsey — not CQ. And
+// CLDR has no name for it in ANY language: measured over all 273 codes ICU knows, CQ is the ONLY
+// one with no native spelling in el, ru, uk, bg, ar, fa, ja or ko, so `localizedCountry` falls back
+// to the English "Sark" and a Greek or Japanese bar has no letter for it.
+const NOT_COUNTRIES = new Set(["EU", "EZ", "UN", "QO", "XA", "XB", "ZZ", "CQ"]);
 const en = new Intl.DisplayNames(["en"], { type: "region" });
 const CODES: string[] = [];
 for (let a = 65; a <= 90; a++) {
@@ -31,7 +44,18 @@ describe("letter index", () => {
       if (!indexLetters(lang)) continue;
       for (const cc of CODES) {
         const name = localizedCountry(cc, lang, en.of(cc));
-        if (indexBucket(name, lang) === "#") unreachable.push(`${lang} ${cc} ${name}`);
+        if (indexBucket(name, lang) === "#") {
+          // Ob CLDR die Sprache ueberhaupt kennt, entscheidet, welcher Fix der richtige ist:
+          // fehlt der Name, ist es Datendrift (reservierter Code -> NOT_COUNTRIES); ist er da und
+          // faellt doch ins "#", fehlt dem Alphabet in letter-index.ts ein Buchstabe.
+          let cldr: string | undefined;
+          try {
+            cldr = new Intl.DisplayNames([lang], { type: "region", fallback: "none" }).of(cc);
+          } catch {
+            cldr = undefined;
+          }
+          unreachable.push(`${lang} ${cc} ${name}${cldr ? "" : " [CLDR hat keinen Namen — reservierter Code? dann in NOT_COUNTRIES]"}`);
+        }
       }
     }
     expect(unreachable).toEqual([]);

@@ -14,6 +14,10 @@ import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
+import { gbViewTitle } from "@/lib/seo/gb-city-copy";
+import { usViewTitle } from "@/lib/seo/us-city-copy";
+import { capitalViewTitle } from "@/lib/seo/capital-city-copy";
+import { auViewTitle } from "@/lib/seo/au-city-copy";
 import { FarmingWeather } from "@/components/seo/FarmingWeather";
 
 export const revalidate = 1800;
@@ -35,7 +39,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // The heading carries the region for same-name places (place-disambiguation.ts); the <title>
   // has to match it, or the SERP row stays as ambiguous as the page used to be.
   const cityTitle = cityLabelWithRegion(city.name, city, "en");
-  const title = ps("en", "farming.metaTitle", { city: cityTitle });
+  // And the capital/world-city branch in front of it, from the per-view probe: this one gains ONLY THE COUNTRY, deliberately. Three separate probes — `farming weather`,
+  // `soil temperature`, `frost dates` — came back 1 to 2 of 12, so there is no better phrase to
+  // lead on and inventing one would be a keyword list, not a title.
+  // See lib/seo/capital-city-copy (capitalViewTitle). Undefined everywhere else.
+  const title = gbViewTitle("farming", cityTitle, "en", city)
+    ?? usViewTitle("farming", cityTitle, "en", city)
+    ?? auViewTitle("farming", cityTitle, "en", city)
+    ?? capitalViewTitle("farming", cityTitle, "en", city) ?? ps("en", "farming.metaTitle", { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.
   const description = cityVerticalDescription("farming", "en", city, ps("en", "farming.metaDesc", { city: city.name, country }));

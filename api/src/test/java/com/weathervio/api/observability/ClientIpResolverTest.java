@@ -107,4 +107,23 @@ class ClientIpResolverTest {
         assertThat(ClientIpResolver.resolve(req, true, java.util.Set.of("198.51.100.1")))
                 .isEqualTo("203.0.113.7");
     }
+
+    @Test
+    void trustsForwardedHeadersFromAnIpv6UniqueLocalPeer() {
+        // A proxy that reached us over the edge network's IPv6 (fd4a:7e2b:1c3d::/64) is our own
+        // infrastructure — but no JDK predicate says so for fc00::/7, so it counted as a public peer
+        // and its appended hop was discarded. Same blind spot that throttled the SSR tier for two
+        // days; the whole story is at ClientIpResolver#isInternal.
+        var req = request("203.0.113.7", null, "fd4a:7e2b:1c3d::4");
+        assertThat(ClientIpResolver.resolve(req, true, java.util.Set.of()))
+                .isEqualTo("203.0.113.7");
+    }
+
+    @Test
+    void stillIgnoresForwardedHeadersFromAGloballyRoutableIpv6Peer() {
+        // The counter-test: trusting fc00::/7 must not turn into trusting IPv6 as such.
+        var req = request("203.0.113.7", null, "2001:db8::99");
+        assertThat(ClientIpResolver.resolve(req, true, java.util.Set.of()))
+                .isEqualTo("2001:db8::99");
+    }
 }

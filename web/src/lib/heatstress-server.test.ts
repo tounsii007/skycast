@@ -10,7 +10,15 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 // samt der Ausnahme fuer eine Tageszeile ohne Stunden.
 
 const ssrFetch = vi.fn();
-vi.mock("@/lib/server/upstream", () => ({ ssrFetch: (...a: unknown[]) => ssrFetch(...a) }));
+// Der Mock muss JEDEN Export nennen, den das geprüfte Modul aus `upstream` liest — sonst
+// scheitert nicht die Zusicherung, sondern der Import, und zwar mit „No \"X\" export is defined
+// on the mock". heatstress-server liest seit v1.38.34 zusätzlich die Frist der EINZIGEN Quelle
+// (sie hat nur Open-Meteo), und dieser Mock war seither unvollständig: main war drei Tests rot.
+// Der Wert ist der Standardwert des echten Moduls; der Test misst ihn nicht, er braucht ihn nur.
+vi.mock("@/lib/server/upstream", () => ({
+  ssrFetch: (...a: unknown[]) => ssrFetch(...a),
+  SSR_UPSTREAM_SOLE_SOURCE_TIMEOUT_MS: 8000,
+}));
 
 import { getHeatStressDirect, heatStressLevel } from "./heatstress-server";
 

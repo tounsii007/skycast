@@ -116,6 +116,56 @@ describe("per-place <title> width", () => {
     expect(titleWidth("東京")).toBe(4);
     expect(titleWidth("Tokyo")).toBe(5);
   });
+
+  // ── U+2014 IST AMBIGUOUS, UND DAS HAT JEDEN JAPANISCHEN TITEL ZU SCHMAL GEMESSEN ──────────
+  //
+  // Der Gedankenstrich liegt bei 0x2014, unter allen Breitbereichen des Modells, und zaehlte
+  // darum ueberall EINE Einheit. In einem lateinischen Titel ist das richtig — " — " ist das
+  // Trennzeichen der englischen, deutschen und spanischen Vorlagen. In einem CJK-Satz nicht:
+  // Unicode gibt U+2014 die East_Asian_Width „Ambiguous", und eine japanische Schrift setzt es
+  // vollbreit. Genau darauf bauen die Vorlagen — `seo/locales/ja.ts` schreibt 「——」 OHNE
+  // umgebende Leerzeichen, weil das Paar zwei vollbreite Zellen fuellen soll.
+  //
+  // Gemessen 09.10.2026: ALLE 851 Zeilen von JA_STAEDTE erzeugen einen Titel mit 「——」, also war
+  // jeder japanische Ortstitel zwei Einheiten schmaler im Modell als auf der Seite.
+  //
+  // DIE NAHELIEGENDE KORREKTUR WAERE DIE FALSCHE: U+2014 global breit zu zaehlen haette jeden
+  // lateinischen Titel mit " — " neu gemessen und neu gekappt. Darum folgt die Breite dem
+  // SCHRIFTKONTEXT, lokal verankert: ein Lauf von Gedankenstrichen ist vollbreit, wenn das
+  // Zeichen neben dem LAUF selbst vollbreit ist.
+  it("rechnet das 2連ダーシ im CJK-Satz vollbreit — und laest den lateinischen Strich in Ruhe", () => {
+    expect(titleWidth("の天気——今日")).toBe(14); // 6 CJK-Zeichen + 2 vollbreite Striche
+    expect(titleWidth("気—今")).toBe(6); // ein EINZELNER Strich zwischen CJK zaehlt genauso
+    // Der lateinische Separator bleibt, wie er war — sonst wandern Tausende Titel.
+    expect(titleWidth("Weather in Rome — Today")).toBe(23);
+    expect(titleWidth("Tempo em mocimboa-da-praia hoje e amanhã — 14 dias")).toBe(50);
+    // DER ABSTAND: ein doppelter Gedankenstrich OHNE CJK daneben bleibt schmal. Vietnamesische
+    // Prosa in `beach-desc-overrides` und `surfspot-wind-locales` schreibt 「mịn——loại」, und eine
+    // Regel nach der Form „gehoert zu einem 「——」-Paar" haette auch die mitgenommen.
+    expect(titleWidth("mịn——loại")).toBe(9);
+  });
+
+  // ── UND DESHALB DARF DER DECKEL NICHT MIT SUMMEN RECHNEN ───────────────────────────────────
+  //
+  // Eine kontextabhaengige Breite ist NICHT ADDITIV, und `clampTitle` rechnete genau so:
+  // `titleWidth(head) + titleWidth(sep)` und `room = max − titleWidth(head) − titleWidth(sep)`.
+  // 「——」 fuer sich allein hat keinen vollbreiten Nachbarn und misst 2, im Satz 4 — die Summe lag
+  // also um 2 zu niedrig, `room` um 2 zu hoch, und der Zweig „(unreachable in practice)" gab den
+  // Titel UNGEKUERZT zurueck. 14 ja/zh-Tripel kamen so mit 50 oder 51 Einheiten heraus, obwohl ein
+  // Schnitt am 「——」 einen Kopf von 31 Einheiten gelassen haette.
+  //
+  // `clamp-entity-only-head.test.ts` faehrt den Sweep ueber alle 3.000+ gerenderten Titel; diese
+  // Zusage haelt den EINEN Fall fest, an dem es aufgefallen ist, mit seinen Zahlen.
+  it("kuerzt einen CJK-Titel, dessen Trennzeichen erst im Satz vollbreit ist", () => {
+    const roh = "Bosconia (Cundinamarca)の大気質——AQI・PM2.5・花粉";
+    expect(titleWidth(roh)).toBe(51);
+    expect(titleWidth("Bosconia (Cundinamarca)の大気質")).toBe(31); // der Kopf passt mit Abstand
+    const aus = clampTitle(roh);
+    expect(aus, "der Deckel hat den Titel ungekuerzt durchgelassen").not.toBe(roh);
+    expect(titleWidth(aus)).toBeLessThanOrEqual(TITLE_BODY_BUDGET);
+    expect(aus.startsWith("Bosconia (Cundinamarca)")).toBe(true); // der Ortsname bleibt
+    expect(aus).toContain("大気質"); // und das Suchwort der Ansicht auch
+  });
 });
 
 /**

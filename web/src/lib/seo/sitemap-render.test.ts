@@ -101,4 +101,32 @@ describe("sitemap-render — full-chunk byte size stays well under Google's 50 M
     // can never approach the 50 MB cliff again.
     expect(CHUNK).toBeLessThanOrEqual(4000);
   });
+
+  // Every <loc> must appear in its OWN hreflang cluster. The homepage broke that live: its
+  // <loc> read `${SITE_URL}/` while the x-default and en alternates in the SAME <url> block
+  // read `${SITE_URL}` — because sitemap-source builds the homepage cluster from the EMPTY
+  // path on purpose (to match the page's canonical, which also has no trailing slash).
+  // A reciprocal cluster that does not contain the URL it belongs to is the one thing the
+  // specification is explicit about, and it was invisible to every other test here: they
+  // assert that alternates EXIST, not that the loc is among them.
+  it("puts every loc inside its own hreflang cluster — the root included", async () => {
+    const xml = await urlset(
+      [{ path: "/", priority: 1 }, { path: "/weather-map", priority: 0.7 }],
+      "2026-10-02",
+      "daily",
+    );
+    const bloecke = xml.match(/<url>[\s\S]*?<\/url>/g) ?? [];
+    expect(bloecke.length, "the fixture rendered no <url> blocks").toBe(2);
+    const fehler: string[] = [];
+    for (const b of bloecke) {
+      const loc = /<loc>([^<]*)<\/loc>/.exec(b)?.[1];
+      const alts = [...b.matchAll(/hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => m[2]);
+      expect(loc, "a <url> block without a <loc>").toBeTruthy();
+      expect(alts.length, `${loc} carries no alternates — the cluster is gone`).toBeGreaterThan(2);
+      if (!alts.includes(loc!)) {
+        fehler.push(`${loc} is not in its own cluster; en/x-default say ${alts[0]}`);
+      }
+    }
+    expect(fehler.join("\n")).toBe("");
+  });
 });

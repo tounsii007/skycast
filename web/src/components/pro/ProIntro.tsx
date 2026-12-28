@@ -9,6 +9,7 @@ import { PlaneTakeoff, Sailboat, SolarPanel, Sprout, Thermometer, type LucideIco
 import { useLocale } from "@/lib/i18n";
 import { proIntro } from "@/lib/pro-faq";
 import { NavIcon } from "@/components/shell/NavIcon";
+import { cn } from "@/lib/cn";
 import type { NavTone } from "@/components/shell/nav-items";
 
 // One glyph + hue per metric group (v1.26.0). The five groups stand in the same order in every
@@ -37,11 +38,17 @@ export function ProIntro({ lang: propLang }: { lang?: string }) {
     // etwas, das nirgends auf dem Schirm steht - dieselbe Entscheidung wie bei ViewIntro.
     <section className="mt-4 rounded-3xl glass p-5">
       <p className="text-sm leading-relaxed text-ink-soft">{lead}</p>
-      <ul className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+      {/* Fuenf Gruppen auf drei Spalten liessen in der zweiten Zeile eine leere Zelle stehen —
+          dasselbe Loch wie in der Gefahren-Sektion des Boards darueber. Ein Raster aus SECHS
+          Spalten loest es ohne Umsortieren: die ersten drei Kacheln nehmen je zwei Spalten,
+          die letzten beiden je drei. Zeile eins ist dreigeteilt, Zeile zwei halbiert, und
+          keine Zelle bleibt leer. Unter lg bleibt es bei ein bzw. zwei Spalten. */}
+      <ul className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-6">
         {groups.map((g, i) => {
           const deco = GROUP_ICONS[i] ?? GROUP_ICONS[0];
+          const wide = groups.length === 5 && i >= 3;
           return (
-            <li key={g.label} className="metric-tile flex gap-3 p-3.5">
+            <li key={g.label} className={cn("metric-tile flex gap-3 p-3.5", wide ? "lg:col-span-3" : "lg:col-span-2")}>
               <NavIcon icon={deco.icon} tone={deco.tone} />
               <span className="min-w-0">
                 <span className="block text-sm font-semibold leading-snug text-ink">{g.label}</span>

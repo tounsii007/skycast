@@ -78,7 +78,7 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
     show: { opacity: 1, y: 0, transition: { duration: reduce ? 0 : 0.4, ease: [0.2, 0.8, 0.2, 1] as const } },
   };
 
-  const lCity = localizedCity(venue.city, code);
+  const lCity = localizedCity(venue.city, code, venue.countryCode);
   const lCountry = localizedCountry(venue.countryCode, code, venue.country);
 
   const dfLong = dtf(tag, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
@@ -224,8 +224,8 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
 
       {/* What to expect — fest-wide averages */}
       {avgMax != null && (
-        <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={t("okt.expectTitle")}>
-          <h2 className="text-sm font-semibold text-ink">{t("okt.expectTitle")}</h2>
+        <motion.section variants={item} className="rounded-3xl glass p-5" aria-labelledby="oktoberfest-view-okt-expect-title">
+          <h2 id="oktoberfest-view-okt-expect-title" className="text-sm font-semibold text-ink">{t("okt.expectTitle")}</h2>
           <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">
             {interp(t("okt.expectBody"), {
               city: lCity,
@@ -255,8 +255,8 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
 
       {/* Weekend vs. weekday — the busiest days vs. the quieter ones */}
       {showSplit && (
-        <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={t("okt.wxTitle")}>
-          <h2 className="text-sm font-semibold text-ink">{t("okt.wxTitle")}</h2>
+        <motion.section variants={item} className="rounded-3xl glass p-5" aria-labelledby="oktoberfest-view-okt-wx-title">
+          <h2 id="oktoberfest-view-okt-wx-title" className="text-sm font-semibold text-ink">{t("okt.wxTitle")}</h2>
           <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
             {([
               [t("okt.wxWeekend"), weekend],
@@ -289,9 +289,9 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
       </motion.div>
 
       {/* Day-by-day weather grid — one card per fest day */}
-      <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={interp(t("okt.gridTitle"), { year }, code)}>
+      <motion.section variants={item} className="rounded-3xl glass p-5" aria-labelledby="oktoberfest-view-okt-grid-title">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-sm font-semibold text-ink">{interp(t("okt.gridTitle"), { year }, code)}</h2>
+          <h2 id="oktoberfest-view-okt-grid-title" className="text-sm font-semibold text-ink">{interp(t("okt.gridTitle"), { year }, code)}</h2>
           <span className="text-[11px] text-ink-dim">{anyLive ? t("okt.gridSubLive") : t("okt.gridSubTypical")}</span>
         </div>
         {bestDay && (
@@ -422,8 +422,8 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
       </motion.section>
 
       {/* Data-driven packing list — basics + climate-conditional items */}
-      <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={t("okt.packTitle")}>
-        <h2 className="text-sm font-semibold text-ink">{t("okt.packTitle")}</h2>
+      <motion.section variants={item} className="rounded-3xl glass p-5" aria-labelledby="oktoberfest-view-okt-pack-title">
+        <h2 id="oktoberfest-view-okt-pack-title" className="text-sm font-semibold text-ink">{t("okt.packTitle")}</h2>
         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
           {packTips.map(({ Icon, text }) => (
             <li key={text} className="inset-surface flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5">
@@ -435,8 +435,8 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
       </motion.section>
 
       {/* Venue */}
-      <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={t("okt.whereTitle")}>
-        <h2 className="text-sm font-semibold text-ink">{t("okt.whereTitle")}</h2>
+      <motion.section variants={item} className="rounded-3xl glass p-5" aria-labelledby="oktoberfest-view-okt-where-title">
+        <h2 id="oktoberfest-view-okt-where-title" className="text-sm font-semibold text-ink">{t("okt.whereTitle")}</h2>
         <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">
           {interp(t("okt.whereBody"), { venue: venue.name, area: facts.areaHectares, city: lCity, country: lCountry, tents: facts.bigTents }, code)}
         </p>
@@ -455,8 +455,8 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
       {/* Good to know — practical facts (hours, tapping, beer, admission). Values are
           neutral (times, the Bavarian "O'zapft is!" quote, "1 L Maß") so only the short
           labels are localized. */}
-      <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={t("okt.knowTitle")}>
-        <h2 className="text-sm font-semibold text-ink">{t("okt.knowTitle")}</h2>
+      <motion.section variants={item} className="rounded-3xl glass p-5" aria-labelledby="oktoberfest-view-okt-know-title">
+        <h2 id="oktoberfest-view-okt-know-title" className="text-sm font-semibold text-ink">{t("okt.knowTitle")}</h2>
         <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
           {([
             [Beer, t("okt.knowTapping"), `„O'zapft is!" · ${facts.tappingHour}:00`],
@@ -479,8 +479,8 @@ export function OktoberfestView({ year, start, end, todayEpochDay, days, facts, 
 
       {/* Onward links — explore weather across Bavaria, its lakes and nearby regions */}
       {places.length > 0 && (
-        <motion.section variants={item} className="rounded-3xl glass p-5" aria-label={t("okt.placesTitle")}>
-          <h2 className="text-sm font-semibold text-ink">{t("okt.placesTitle")}</h2>
+        <motion.section variants={item} className="rounded-3xl glass p-5" aria-labelledby="oktoberfest-view-okt-places-title">
+          <h2 id="oktoberfest-view-okt-places-title" className="text-sm font-semibold text-ink">{t("okt.placesTitle")}</h2>
           <div className="mt-3 space-y-3">
             {([
               ["cities", t("okt.placesCities")],

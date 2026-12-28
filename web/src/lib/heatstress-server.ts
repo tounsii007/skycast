@@ -1,6 +1,6 @@
 import "server-only";
 import { OM, applyOpenMeteoKey } from "@/app/api/_upstream";
-import { ssrFetch } from "@/lib/server/upstream";
+import { ssrFetch, SSR_UPSTREAM_SOLE_SOURCE_TIMEOUT_MS } from "@/lib/server/upstream";
 
 // Heat-stress (Hitzestress) for a coordinate, server-side and ISR-cached. Built on the Open-Meteo
 // forecast API: the apparent ("feels-like") temperature and — the physiologically decisive metric
@@ -124,7 +124,8 @@ export async function getHeatStressDirect(lat: number, lon: number, revalidate =
       `&current=${CURRENT}&hourly=${HOURLY}&daily=${DAILY}` +
       `&timezone=auto&forecast_days=5`,
   );
-  const res = await ssrFetch(url, { revalidate });
+  // Einzige Quelle dieser Seite — siehe SSR_UPSTREAM_SOLE_SOURCE_TIMEOUT_MS.
+  const res = await ssrFetch(url, { revalidate, timeoutMs: SSR_UPSTREAM_SOLE_SOURCE_TIMEOUT_MS });
   if (!res.ok) throw new Error(`heatstress_${res.status}`);
   const d = (await res.json()) as {
     timezone?: string;

@@ -3,6 +3,9 @@ import { cacheSet, __clearKvMem } from "@/lib/server/kv-cache";
 import { NEWS_MIN_ROWS, newsRankingKey } from "./news-ranking";
 import { surfCoveragePaths } from "./surf-coverage";
 import { SUPPRESSED_CATEGORIES, COMPARE_PICKS_SITEMAP_CAP, isNoindexPath } from "./search-surface";
+import { airportCountryFromSlug, airportCountryMetadata } from "@/components/seo/AirportHubView";
+import { indexableAirportCountryCodes } from "./airports";
+import { countrySlugFromCode } from "@/lib/slug";
 
 // sitemap-source now streams its category source arrays from the Java-primary lib/db/seo.
 // Mock it with small fixtures: these tests verify the category/chunk MATHS + hreflang routing,
@@ -33,9 +36,19 @@ vi.mock("@/lib/db/seo", () => ({
     Array.from({ length: Math.min(n, 50) }, (_, i) => `/weather/germany/city${i}`),
   // Honour minPop: the 500k call (LOCALIZED_SECONDARY_MIN_POP) must return a STRICTLY smaller set
   // than the 50k one, or the localized-floor gate is untested — every path would look eligible.
-  cityPathsAbovePop: async (minPop: number, cap: number) => {
+  //
+  // Und `strict` ebenfalls. Der Mock hat das dritte Argument bis zum 02.10.2026 verschluckt,
+  // obwohl die Quelle an drei Stellen betont, dass es tragend ist („STRICT is load-bearing, not
+  // decoration"): ohne Ausnahme liefert die Abfrage alle ~46k Verwaltungssitze unabhaengig von
+  // ihrer Einwohnerzahl. Genau das beschreibt der Kopfkommentar oben fuer „secu" — ein
+  // rumaenisches Dorf, das nur ueber die Sitz-Ausnahme in die 50k-Liste geraet. Solange der Mock
+  // das nicht abbildet, sieht jede Pruefung, die auf STRIKT baut, eine Welt ohne Sitze und
+  // bestaetigt sich selbst.
+  cityPathsAbovePop: async (minPop: number, cap: number, strict?: boolean) => {
     const base = Array.from({ length: Math.min(cap, 30) }, (_, i) => `/weather/germany/city${i}`);
-    return minPop >= 500_000
+    if (minPop >= 500_000) return [...base, ...BIG_CITY_PATHS].slice(0, cap);
+    // Nur die NICHT-strikte 50k-Abfrage traegt den Sitz mit.
+    return strict
       ? [...base, ...BIG_CITY_PATHS].slice(0, cap)
       : [...base, ...BIG_CITY_PATHS, ...SMALL_CITY_PATHS].slice(0, cap);
   },
@@ -71,9 +84,17 @@ vi.mock("@/lib/db/seo", () => ({
 import {
   sitemapHreflang, categoryChunkCount, nonCityCategories, nonCityPaths, nonCityChunkCount, __resetCategoryMemo,
   LOCALIZED_LOC_LANGS,
-  CHUNK, STATIC,
+  CHUNK, STATIC, NEWS_TOPICS, NEWS_COLD_FLOOR,
 } from "./sitemap-source";
-import { pathHreflang } from "./i18n-seo";
+import {
+  REPORTED_CATEGORY,
+  REPORTED_CLIMATE,
+  REPORTED_MISSING,
+  REPORTED_NO_HOME,
+  REPORTED_VARIANTS,
+} from "./sitemap-reported";
+import { sitemapReady } from "./sitemap-gate";
+import { pathHreflang, localizedHreflang } from "./i18n-seo";
 import { hasBeachLocale } from "./beach-i18n";
 import { hasSkiLocale } from "./ski-i18n";
 import { hasBestTimeLocale } from "./best-time-i18n";
@@ -306,15 +327,61 @@ describe("sitemapHreflang — routes each path to the RIGHT locale gate", () => 
   );
 
   // Sitemap and <head> must not disagree: cityHreflang applies the identical filter on the page.
-  it("the localized floor collapses /climate + /climate-risk to the English self-reference", async () => {
+  it("the localized floor collapses /climate + /climate-risk to English PLUS die Sprache vor Ort", async () => {
     // city20 sits between the two floors; city1 clears the localized one.
-    expect(Object.keys((await sitemapHreflang("/climate/city20", URL))!).sort()).toEqual(["en", "x-default"]);
-    expect(Object.keys((await sitemapHreflang("/climate-risk/city20", URL))!).sort()).toEqual(["en", "x-default"]);
+    //
+    // SEIT 02.10.2026: die Fixture-Staedte tragen countryCode "DE", city20 ist also eine deutsche
+    // Stadt von ~100k. Ihre DEUTSCHE Seite indexiert (Sprache vor Ort, 50k-Schranke), ihre
+    // japanische nicht — der Cluster faellt daher auf en + x-default + de zusammen statt auf
+    // en + x-default. Das ist die Korrektur, nicht ein Leck: cityHreflang filtert auf der Seite
+    // identisch, Datei und <head> bleiben einig.
+    expect(Object.keys((await sitemapHreflang("/climate/city20", URL))!).sort()).toEqual(["de", "en", "x-default"]);
+    expect(Object.keys((await sitemapHreflang("/climate-risk/city20", URL))!).sort()).toEqual(["de", "en", "x-default"]);
+    // Die fremde Sprache bleibt im selben Band draussen — der urspruengliche Zweck der Schranke.
+    expect((await sitemapHreflang("/climate/city20", URL))!["ja"]).toBeUndefined();
+    expect((await sitemapHreflang("/climate-risk/city20", URL))!["fr"]).toBeUndefined();
     expect((await sitemapHreflang("/climate/city1", URL))!["de"]).toBe(`${URL}/de/climate/city1`);
     expect((await sitemapHreflang("/climate-risk/city1", URL))!["de"]).toBe(`${URL}/de/climate-risk/city1`);
     // city0 never reaches the editorial floor at all, so it has no cluster to gate in the first
     // place — null, not a collapsed map. Guards against the gate inventing an entry.
     expect(await sitemapHreflang("/climate-risk/city0", URL)).toBeNull();
+  });
+
+  // ── /best-time-to-visit/ — dieselbe Schranke, seit 10.10.2026 ─────────────────────────────
+  //
+  // Die Vertikale war vom Floor-Gatter ausgenommen, weil ihre Liste neben den editorialCities
+  // auch die kuratierten vacationSlugs() fuehrt. Gemessen gegen die Produktion kostete die
+  // Ausnahme rund 10.500 URLs, die die Datei bewarb und die Seite mit `noindex, follow`
+  // zurueckwies — nicht die „~2k", die der Kommentar dort veranschlagte. Diese beiden Faelle
+  // sind die Haelften der Aufloesung, und KEINE darf ohne die andere stehen: ohne den ersten
+  // bleibt der Defekt, ohne den zweiten verlieren Bali und Santorini Alternates, die ihre
+  // Seite sehr wohl emittiert.
+  it("der lokalisierte Floor gilt auch fuer /best-time-to-visit — aber NICHT fuer die kuratierten Ziele", async () => {
+    // city20: redaktionelle Stadt zwischen den beiden Schranken (~100k, countryCode "DE").
+    // Die deutsche Seite indexiert (Sprache vor Ort), jede fremde nicht.
+    expect(Object.keys((await sitemapHreflang("/best-time-to-visit/city20", URL))!).sort())
+      .toEqual(["de", "en", "x-default"]);
+    expect((await sitemapHreflang("/best-time-to-visit/city20", URL))!["ja"]).toBeUndefined();
+    expect((await sitemapHreflang("/best-time-to-visit/city20", URL))!["fr"]).toBeUndefined();
+    // city1 raeumt die 500k-Schranke → voller Cluster, nichts faellt weg.
+    expect((await sitemapHreflang("/best-time-to-visit/city1", URL))!["de"])
+      .toBe(`${URL}/de/best-time-to-visit/city1`);
+
+    // UND DIE GEGENPROBE. `bali` ist ein kuratiertes Ziel: resolveBestTime gibt ihm ueber
+    // `asDest` pop = MAX_SAFE_INTEGER, die Seite kennt fuer es also keine Schranke. Sein Cluster
+    // muss deshalb Zeichen fuer Zeichen der UNGEGATTERTE sein — nicht „ungefaehr voll", sondern
+    // identisch mit dem, was localizedHreflang ohne jede Bevoelkerungsfrage liefert.
+    for (const slug of ["bali", "santorini", "mallorca"]) {
+      const path = `/best-time-to-visit/${slug}`;
+      expect(await sitemapHreflang(path, URL), `${path} darf vom Floor nicht angefasst werden`)
+        .toEqual(localizedHreflang(path, URL, hasBestTimeLocale));
+    }
+    // Die Unter-Hubs traegt die negative Vorschau aus dem Muster heraus — sie sind keine Orte
+    // und haben keine Einwohnerzahl, an der man sie messen koennte.
+    for (const path of ["/best-time-to-visit/continent/europe", "/best-time-to-visit/country/spain"]) {
+      expect(await sitemapHreflang(path, URL), `${path} ist ein Hub, kein Ort`)
+        .toEqual(localizedHreflang(path, URL, hasBestTimeLocale));
+    }
   });
 
   // surf-weather used to be excluded from every hreflang family because its sitemap list was an
@@ -348,6 +415,52 @@ describe("sitemapHreflang — routes each path to the RIGHT locale gate", () => 
     // Its gate may return a subset or (in this fixture) a cluster, but x-default must self-reference
     // the air-quality-HISTORY path, proving the /air-quality/ prefix rule did not capture it.
     if (h) expect(h["x-default"]).toBe(`${URL}/air-quality-history/romania/bucharest`);
+  });
+});
+
+// ── Die Flughafen-Laenderseiten: beworben nur, was auch indexiert (11.10.2026) ───────────────
+//
+// Die Kategorie „airports" fuehrt zwei Ebenen: die Flughafenseiten (isIndexableAirport, seit
+// 16.09.2026) und das Verzeichnis darueber, /airport-weather/country/<slug>. Die zweite Ebene
+// hatte nie ein Tor — bis der AdSense-Pruefcrawl vom 01.10.2026 auf 14 fast leeren Laenderseiten
+// landete. Jetzt entscheidet isIndexableAirportCountry, und was diese Funktion sperrt, darf hier
+// nicht mehr stehen. Gegen die GEBAUTEN Zeilen geprueft, nicht gegen die Quellfunktion: genau an
+// dieser Naht entsteht der haeufigste Defekt dieser Datei (siehe sitemap-gate-parity.test.ts).
+describe("airports — die Laenderebene widerspricht ihrer Seite nicht", () => {
+  const countryRows = async () => {
+    const cat = (await nonCityCategories()).find((c) => c.key === "airports");
+    expect(cat, "die Kategorie airports wird nicht gebaut").toBeTruthy();
+    return cat!.build().filter((p) => p.startsWith("/airport-weather/country/"));
+  };
+
+  it("fuehrt genau die 139 indexierbaren Laender", async () => {
+    const rows = await countryRows();
+    expect(rows.length).toBe(139);
+    expect(new Set(rows).size, "doppelte Zeile").toBe(rows.length);
+  });
+
+  it("keine Zeile, deren Seite noindex sagt", async () => {
+    for (const path of await countryRows()) {
+      const cc = airportCountryFromSlug(path.split("/").pop()!);
+      expect(cc, path).toBeTruthy();
+      expect(airportCountryMetadata("en", cc!).robots, path).toBeUndefined();
+    }
+  });
+
+  it("und keine indexierbare Laenderseite fehlt", async () => {
+    const rows = new Set(await countryRows());
+    for (const cc of indexableAirportCountryCodes()) {
+      expect(rows.has(`/airport-weather/country/${countrySlugFromCode(cc)}`), cc).toBe(true);
+    }
+  });
+
+  it("der Rest ist aus der Sitemap verschwunden, nicht aus dem Netz (aruba, singapore)", async () => {
+    const rows = new Set(await countryRows());
+    for (const slug of ["aruba", "antarctica", "singapore", "malta", "monaco"]) {
+      expect(rows.has(`/airport-weather/country/${slug}`), slug).toBe(false);
+      // Die Seite selbst bleibt aufloesbar — gesperrt ist der Index, nicht die URL.
+      expect(airportCountryFromSlug(slug), slug).toBeTruthy();
+    }
   });
 });
 
@@ -438,13 +551,17 @@ describe("localized-<lang> Kategorien — eigene <loc> fuer die Zwillinge", () =
   });
 
   it("laesst den Floor am ENGLISCHEN Pfad entscheiden", async () => {
-    // city15+ liegt zwischen den beiden Floors: die englische Seite indexiert, die Zwillinge sind
-    // noindex. Der Cluster faellt deshalb auf en + x-default zusammen — und zwar fuer den
-    // Zwilling genauso wie fuer das Original, sonst widersprechen sich die beiden.
+    // city15+ liegt zwischen den beiden Floors: die englische Seite indexiert, die FREMDsprachigen
+    // Zwillinge sind noindex. Der Cluster faellt deshalb auf en + x-default + die Sprache vor Ort
+    // zusammen (city15 traegt countryCode "DE") — und zwar fuer den Zwilling genauso wie fuer das
+    // Original, sonst widersprechen sich die beiden. DAS ist der eigentliche Gegenstand dieser
+    // Pruefung: dass der `/ja/`-Pfad denselben Cluster bekommt wie sein englisches Original, statt
+    // seinen eigenen zu erfinden.
     const en = "/climate/city15";
     const enCluster = await sitemapHreflang(en, URL);
     if (!enCluster) return;
-    expect(Object.keys(enCluster).sort()).toEqual(["en", "x-default"]);
+    expect(Object.keys(enCluster).sort()).toEqual(["de", "en", "x-default"]);
+    expect(enCluster["ja"]).toBeUndefined();
     expect(await sitemapHreflang(`/ja${en}`, URL)).toEqual(enCluster);
   });
 });
@@ -510,13 +627,68 @@ describe("sitemapHreflang — localizable set branch (dataset)", () => {
       const nachher = (await nonCityPaths()).filter((p) => p.startsWith("/weather-news/"));
       expect(nachher, "nach dem kurzen Fenster neu gerechnet").toContain("/weather-news/storm-hessen");
 
-      // Gegenprobe: das nicht-leere Ergebnis gilt wieder die volle Viertelstunde. Ein zweiter
-      // Zeiger, 31 s spaeter gesetzt, darf NICHT sofort auftauchen — sonst rechnete jede einzelne
-      // Chunk-Anfrage eines Crawls die Kategorien neu.
-      await cacheSet(`lg:${newsRankingKey("heatwave-hessen")}`, { at: "2026-08-28T00:00:00.000Z", value: rows }, 3600);
+      // SEIT 10.10.2026: ein EINZELNES Thema ist kein volles Ergebnis mehr, sondern ein
+      // eingebrochenes — die Schwelle ist NEWS_COLD_FLOOR, nicht null. Erst genug Zeiger setzen,
+      // damit der Bestand als warm gilt; vorher waere die Gegenprobe unten sinnlos, weil das
+      // kurze Fenster noch griffe.
+      for (const t of NEWS_TOPICS.slice(0, NEWS_COLD_FLOOR)) {
+        await cacheSet(`lg:${newsRankingKey(t)}`, { at: "2026-08-28T00:00:00.000Z", value: rows }, 3600);
+      }
       clock.mockReturnValue(t0 + 62_000);
+      const warmJetzt = (await nonCityPaths()).filter((p) => p.startsWith("/weather-news/"));
+      expect(warmJetzt.length, "ueber dem Boden gilt der Bestand als warm").toBeGreaterThanOrEqual(NEWS_COLD_FLOOR);
+
+      // Gegenprobe: das warme Ergebnis gilt wieder die volle Viertelstunde. Ein weiterer Zeiger,
+      // 31 s spaeter gesetzt, darf NICHT sofort auftauchen — sonst rechnete jede einzelne
+      // Chunk-Anfrage eines Crawls die Kategorien neu.
+      const spaet = NEWS_TOPICS[NEWS_COLD_FLOOR + 1];
+      await cacheSet(`lg:${newsRankingKey(spaet)}`, { at: "2026-08-28T00:00:00.000Z", value: rows }, 3600);
+      clock.mockReturnValue(t0 + 93_000);
       const gemerkt = (await nonCityPaths()).filter((p) => p.startsWith("/weather-news/"));
-      expect(gemerkt, "volles Ergebnis bleibt gemerkt").not.toContain("/weather-news/heatwave-hessen");
+      expect(gemerkt, "warmes Ergebnis bleibt gemerkt").not.toContain(`/weather-news/${spaet}`);
+    } finally {
+      clock.mockRestore();
+      __clearKvMem();
+      __resetCategoryMemo();
+    }
+  });
+
+  // ── DER FALL VOM 10.10.2026 ─────────────────────────────────────────────────────────────
+  //
+  // news-0.xml fuehrte DREI von 411 Themen. Drei ist nicht null, also griff der alte Waechter
+  // (`newsIsEmpty`, `length === 0`) nicht, das volle Viertelstunden-Memo hielt, und der Zustand
+  // ueberlebte mindestens viereinhalb Stunden. Gleichzeitig antwortete
+  // /weather-news/storm-germany — Platz 5 der meistgeklickten Seiten der Domain — mit 200, war
+  // indexierbar und trug 31 Tabellenzeilen, also MEHR Inhalt als ein Thema, das drinstand.
+  //
+  // Die Zusage ist deshalb nicht „leer wird kurz gehalten", sondern „eingebrochen wird kurz
+  // gehalten". Ein Waechter, der nur die Null kennt, laesst den teureren Fall durch.
+  it("haelt ein EINGEBROCHENES (nicht leeres) News-Ergebnis ebenfalls nur kurz fest", async () => {
+    __clearKvMem();
+    __resetCategoryMemo();
+    const t0 = Date.UTC(2026, 9, 10, 12, 0, 0);
+    const clock = vi.spyOn(Date, "now").mockReturnValue(t0);
+    try {
+      const rows = Array.from({ length: NEWS_MIN_ROWS }, (_, i) => ({ name: `City ${i}`, value: 20 + i }));
+      // Drei Zeiger — nicht null, aber weit unter dem Boden.
+      const drei = NEWS_TOPICS.slice(0, 3);
+      expect(drei.length, "der Boden muss ueber drei liegen, sonst prueft dieser Test nichts")
+        .toBeLessThan(NEWS_COLD_FLOOR);
+      for (const t of drei) {
+        await cacheSet(`lg:${newsRankingKey(t)}`, { at: "2026-10-10T00:00:00.000Z", value: rows }, 3600);
+      }
+      const eingebrochen = (await nonCityPaths()).filter((p) => p.startsWith("/weather-news/"));
+      expect(eingebrochen.length, "drei Themen sind drin").toBe(3);
+
+      // Der Warmer holt auf. Nach dem KURZEN Fenster (30 s) muss das sichtbar sein — mit dem
+      // alten `newsIsEmpty` haette hier eine Viertelstunde lang nichts Neues gestanden.
+      for (const t of NEWS_TOPICS.slice(0, NEWS_COLD_FLOOR + 2)) {
+        await cacheSet(`lg:${newsRankingKey(t)}`, { at: "2026-10-10T00:00:00.000Z", value: rows }, 3600);
+      }
+      clock.mockReturnValue(t0 + 31_000);
+      const erholt = (await nonCityPaths()).filter((p) => p.startsWith("/weather-news/"));
+      expect(erholt.length, "nach 31 s neu gerechnet, nicht erst nach 15 min")
+        .toBeGreaterThan(3);
     } finally {
       clock.mockRestore();
       __clearKvMem();
@@ -701,5 +873,67 @@ describe("die Sitemap bewirbt nichts, was noindex traegt", () => {
     expect(all.filter((p) => /^\/climate\/[^/]+\/(future|heat-risk|temperature-change|rainfall-change)$/.test(p)).length).toBe(0);
     // Gegenprobe: /climate/<ort> selbst ist noch da.
     expect(all.some((p) => /^\/climate\/[^/]+$/.test(p)), "/climate/<ort> ist mit weggefallen").toBe(true);
+  });
+});
+
+// ── Die Einzelmeldungen der Suchkonsolen (03.10.2026) ────────────────────────────────────────
+//
+// Gegenstand ist nicht die LISTE — die ist von Hand gefuehrt und live geprueft, das kann kein
+// Test nachholen. Gegenstand ist der MECHANISMUS: jede gemeldete Zeile steht hinterher in genau
+// einer Datei, und sie steht dort nur, solange keine Regel sie schon traegt.
+describe("Bings Einzelmeldungen landen genau einmal in der Sitemap", () => {
+  it("jede gemeldete URL steht in genau EINER Kategorie", async () => {
+    __resetCategoryMemo();
+    const all = (await nonCityCategories()).flatMap((c) => c.build());
+    for (const p of REPORTED_MISSING) {
+      expect(all.filter((q) => q === p).length, `${p} steht ${all.filter((q) => q === p).length}x drin`).toBe(1);
+    }
+  });
+
+  it("die mit eigener Heimat stehen DORT, nicht in der Sammeldatei", async () => {
+    __resetCategoryMemo();
+    const cats = await nonCityCategories();
+    const climate = cats.find((c) => c.key === "climate")!.build();
+    const variants = cats.find((c) => c.key === "variants")!.build();
+    for (const p of REPORTED_CLIMATE) expect(climate, `${p} fehlt in climate`).toContain(p);
+    for (const p of REPORTED_VARIANTS) expect(variants, `${p} fehlt in variants`).toContain(p);
+    const reported = cats.find((c) => c.key === REPORTED_CATEGORY)?.build() ?? [];
+    for (const p of [...REPORTED_CLIMATE, ...REPORTED_VARIANTS]) {
+      expect(reported, `${p} ist doppelt untergebracht`).not.toContain(p);
+    }
+  });
+
+  it("die heimatlosen stehen in der eigenen Datei — und tragen ihren Sprachpraefix", async () => {
+    __resetCategoryMemo();
+    const reported = (await nonCityCategories()).find((c) => c.key === REPORTED_CATEGORY)!.build();
+    expect(reported.sort()).toEqual([...REPORTED_NO_HOME].sort());
+    // Die fuenf lokalisierten Zwillinge sind der Grund dieser Datei: ein Alternate zaehlt Bing
+    // nicht als eingereicht. Als <loc> steht er damit genau hier.
+    expect(reported.filter((p) => /^\/(?:ja|es|uk|fr)\//.test(p)).length).toBe(5);
+  });
+
+  it("weicht, sobald eine Regel die Zeile selbst traegt — keine URL in zwei Dateien", async () => {
+    __resetCategoryMemo();
+    const cats = await nonCityCategories();
+    const others = new Set(cats.filter((c) => c.key !== REPORTED_CATEGORY).flatMap((c) => c.build()));
+    const reported = cats.find((c) => c.key === REPORTED_CATEGORY)!.build();
+    const both = reported.filter((p) => others.has(p));
+    expect(both, `doppelt gefuehrt: ${both.join(", ")}`).toEqual([]);
+  });
+
+  it("die Sammeldatei traegt NUR Gemeldetes (kein Platz fuer Beifang)", async () => {
+    __resetCategoryMemo();
+    const reported = (await nonCityCategories()).find((c) => c.key === REPORTED_CATEGORY)!.build();
+    const fremd = reported.filter((p) => !REPORTED_MISSING.includes(p));
+    expect(fremd, `ungemeldete Pfade in der Sammeldatei: ${fremd.join(", ")}`).toEqual([]);
+  });
+
+  it("jede gemeldete Zeile ueberlebt das Ausgangsgatter (kein noindex, kein Umzug)", async () => {
+    for (const p of REPORTED_MISSING) {
+      expect(isNoindexPath(p), `${p} traegt noindex`).toBe(false);
+      expect(sitemapReady([{ path: p, priority: 0.7 }]), `${p} wuerde umgezogen oder verworfen`).toEqual([
+        { path: p, priority: 0.7 },
+      ]);
+    }
   });
 });

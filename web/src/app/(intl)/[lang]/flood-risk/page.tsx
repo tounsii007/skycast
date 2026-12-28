@@ -4,6 +4,7 @@ import { isSeoLang } from "@/lib/seo/i18n-seo";
 import { localizedViewMetadata } from "@/lib/seo/app-view-meta";
 import { PageHeading } from "@/components/shell/PageHeading";
 import { ViewIntro } from "@/components/seo/ViewIntro";
+import { HubGuide } from "@/components/seo/HubGuide";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewHubLive } from "@/components/seo/ViewHubLive";
@@ -11,6 +12,7 @@ import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { LocalCityCta } from "@/components/seo/LocalCityCta";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
+import { viewFaqItems, viewIntro } from "@/lib/seo/view-seo";
 
 // Localized flood-risk hub — the /<lang>/ twin of /flood-risk.
 export const revalidate = 1800;
@@ -34,6 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     titleKey: "page.floodRiskTitle",
     descKey: "page.floodRiskDesc",
     path: "/flood-risk",
+    metaTitleView: "flood",
     ogEyebrow: "Flood Risk",
     ogSubtitle: "GloFAS discharge · ensemble · return levels",
   });
@@ -49,13 +52,16 @@ export default async function LocalizedFloodRiskHubPage({ params }: { params: Pr
       <ViewBreadcrumb titleKey="page.floodRiskTitle" className="mb-2" lang={lang} />
       <PageHeading view="flood" titleKey="page.floodRiskTitle" descKey="page.floodRiskDesc" lang={lang} withPlace />
       <LocalCityCta kind="flood-risk" labelKey="page.floodRiskLocalCta" />
-      {/* No HubGuide here: its copy is English-only, so a localized twin omits it — as the localized
-          /climate hub does. Until v1.25.98 it put an English section on all 33 language pages. */}
       <AdBanner />
       <AdMobileBanner />
       <ViewHubLive view="flood-risk" lang={lang} />
-      <ViewIntro view="flood-risk" lang={lang} />
-      <ViewFaq view="flood-risk" lang={lang} />
+      {/* Der Lesehilfe-Block. Bis zum 02.10.2026 stand hier der Vermerk, er sei englisch und
+          werde deshalb weggelassen — richtig entschieden, aber der Preis war die Haelfte des
+          Seiteninhalts auf 33 Sprachfassungen. Jetzt hat er ein Sprachtor: eigene Fassung oder
+          gar nichts, nie Englisch unter fremdem hreflang. */}
+      <HubGuide view="flood-risk" lang={lang} />
+      <ViewIntro view="flood-risk" intro={viewIntro("flood-risk", lang)} lang={lang} />
+      <ViewFaq view="flood-risk" items={viewFaqItems("flood-risk", lang)} lang={lang} />
       <ViewExplore view="flood-risk" lang={lang} />
     </div>
   );

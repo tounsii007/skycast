@@ -53,8 +53,8 @@ export function OktoberfestTrend({ days, title, labelTemp, labelRain }: { days: 
   const yFor = (t: number) => bandTop + bandH * (1 - (t - lo) / span);
 
   return (
-    <section className="rounded-3xl glass p-5" aria-label={title}>
-      <h2 className="text-sm font-semibold text-ink">{title}</h2>
+    <section className="rounded-3xl glass p-5" aria-labelledby="oktoberfest-trend-title">
+      <h2 id="oktoberfest-trend-title" className="text-sm font-semibold text-ink">{title}</h2>
       <div className="mt-3 -mx-1 overflow-x-auto">
         <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full min-w-[560px]" role="img" aria-label={title}>
           {/* Faint temperature gridlines (quarter splits) */}

@@ -34,8 +34,8 @@ export const OUTDOOR_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
       "¿Hace buen tiempo para estar fuera? Puntuaciones en directo para senderismo, correr, ciclismo, acampada y barbacoa: rankings mundiales y tu ciudad.",
   },
   fr: {
-    hubMetaTitle : "Météo plein air — randonnée, course et vélo",
-    hubMetaDesc :
+    hubMetaTitle: "Météo plein air — randonnée, course et vélo",
+    hubMetaDesc:
       "Fait-il bon dehors ? Scores en direct pour la randonnée, la course, le vélo, le camping et le barbecue : classements mondiaux et la ville de votre choix.",
   },
   it: {
@@ -169,7 +169,14 @@ export const OUTDOOR_HUB_LOCALES: Partial<Record<PageLang, Record<string, string
       "هوا برای بیرون بودن مناسب است؟ امتیازهای زنده برای پیاده‌روی، دویدن، دوچرخه‌سواری، کمپینگ و کباب: رتبه‌بندی جهانی و هر شهری که بخواهید.",
   },
   ja: {
-    hubMetaTitle: "アウトドアの天気——ハイキング・ランニング・自転車",
+    // 「アウトドアの天気」 war 50 Einheiten gegen ein Budget von 49, und das wurde erst sichtbar,
+    // als `titleWidth` das 2連ダーシ 「——」 mit seiner wirklichen Breite rechnete (09.10.2026) —
+    // vorher las das Modell 48. Gefallen ist das 「の」, nicht eine der drei Aktivitaeten: die
+    // Partikel ist Grammatik, die Begriffe sind der Inhalt, und die japanische Wetterbranche
+    // bildet solche Rubriken ohnehin als Kompositum (tenki.jp fuehrt 「登山天気」 und
+    // 「釣り天気」, nicht 「登山の天気」). Zum Vergleich steht zh eine Zeile weiter mit
+    // 「户外天气——…」 genauso ohne Verbindungspartikel. Jetzt 48.
+    hubMetaTitle: "アウトドア天気——ハイキング・ランニング・自転車",
     hubMetaDesc:
       "外で過ごすのに良い天気？ハイキング、ランニング、サイクリング、キャンプ、バーベキューの5つのアクティビティを、気温・降水確率・風・雲量などから0〜100点でリアルタイムに評価します。活動ごとの世界ランキングに加え、任意の都市の評価も確認できます。",
   },

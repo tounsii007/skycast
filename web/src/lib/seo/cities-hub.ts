@@ -4,7 +4,8 @@
 // all 33 languages). Mirrors beach-hub.ts / ski-hub.ts.
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/site";
-import { hubStrings, hasHubLocale } from "@/lib/seo/hub-i18n";
+import { hubStrings, hubStringRaw, hasHubLocale } from "@/lib/seo/hub-i18n";
+import { absoluteTitle, fullWidthTitle } from "@/lib/seo/title-clamp";
 import { localizedHreflang, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
 import { collectionPageLd, itemListLd, trailLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { ogCityImage } from "@/lib/seo/og-url";
@@ -51,15 +52,26 @@ export function citiesHubMetadata(lang: string): Metadata {
   const t = hubStrings(lang);
   const translated = lang !== "en" && hasHubLocale(lang);
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${PATH}`;
-  const title = t("dir.metaTitle");
+  // UNGEKLAMMERT nachschlagen und selbst budgetieren. `hubStrings` haette den Titel auf 49
+  // Spalten geklammert und damit den Schwanz weggeworfen, in dem der Suchbegriff steht: aus
+  // „Weather by City — City Directory for Every Country" wurde ausgeliefert „Weather by City"
+  // (gemessen an der Produktion 02.10.2026, 30 Zeichen inklusive Marke, die halbe Zeile leer).
+  // absoluteTitle budgetiert den eigenen Text auf die volle Breite und haengt die Marke nur an,
+  // wenn sie noch passt — siehe ActivityRanking, dort steht die Messung dahinter.
+  const rawTitle = hubStringRaw(lang, "dir.metaTitle");
+  const title = absoluteTitle(rawTitle);
+  // Die Social-Felder bekommen keine Marke angehaengt, also auch keinen Markenabzug.
+  const socialTitle = fullWidthTitle(rawTitle);
   const description = t("dir.metaDesc");
-  const images = ogCityImage(t("dir.crumb"), "", translated ? lang : "en", title, { kind: "cities" });
+  const images = ogCityImage(t("dir.crumb"), "", translated ? lang : "en", socialTitle, { kind: "cities" });
   return {
-    title,
+    // `absolute`, weil absoluteTitle bereits entschieden hat, ob die Marke passt — ohne das
+    // haengt die Wurzelvorlage sie ein zweites Mal an.
+    title: { absolute: title },
     description,
     alternates: { canonical, languages: localizedHreflang(PATH, SITE_URL, hasHubLocale) },
-    openGraph: { title, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[(translated ? lang : "en") as PageLang], type: "website", images },
-    twitter: { card: "summary_large_image", title, description, images },
+    openGraph: { title: socialTitle, description, url: canonical, siteName: "Weathervio", locale: OG_LOCALE[(translated ? lang : "en") as PageLang], type: "website", images },
+    twitter: { card: "summary_large_image", title: socialTitle, description, images },
   };
 }
 

@@ -2,6 +2,7 @@ package com.weathervio.api.observability;
 
 import jakarta.servlet.http.HttpServletRequest;
 
+import java.net.Inet6Address;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
 import java.util.ArrayList;
@@ -135,14 +136,64 @@ public final class ClientIpResolver {
     private static boolean isPublicRoutable(String ip) {
         try {
             InetAddress addr = InetAddress.getByName(ip);
-            return !(addr.isLoopbackAddress()
-                    || addr.isLinkLocalAddress()
-                    || addr.isSiteLocalAddress()
-                    || addr.isAnyLocalAddress()
-                    || addr.isMulticastAddress());
+            return !(isInternal(addr) || addr.isMulticastAddress());
         } catch (UnknownHostException e) {
             // Not a parseable literal IP — treat as opaque/public so we still bucket on it.
             return true;
         }
+    }
+
+    /**
+     * True for an address that can only belong to our own infrastructure: loopback, the wildcard,
+     * link-local, IPv4 private space (10/8, 172.16/12, 192.168/16) — AND an IPv6 <b>Unique Local
+     * Address</b> (fc00::/7), which the JDK recognises NOWHERE.
+     *
+     * <p>The SINGLE answer to "is this peer us?", used both here (may this peer's forwarded headers
+     * be believed?) and by {@link RateLimitFilter} (is this our SSR tier, exempt from the per-IP
+     * limit?). It is one method because the IPv6 gap below bit the second call site for two days and
+     * was sitting unnoticed in the first one as well — a question asked twice must not have two
+     * answers.
+     *
+     * <p><b>The IPv6 gap, measured during the outage of 05.10.2026.</b>
+     * {@link InetAddress#isSiteLocalAddress()} recognises, for IPv6, ONLY the deprecated site-local
+     * prefix {@code fec0::/10} (RFC 3879 withdrew it in 2004). It returns false for {@code fd00::/8},
+     * the Unique Local Addresses Docker hands out on an IPv6-enabled bridge, and there is no
+     * {@code isUniqueLocalAddress()} to ask instead. Our edge network is
+     * {@code fd4a:7e2b:1c3d::/64}, so a server-side call from the SSR tier that arrived as
+     * {@code fd4a:7e2b:1c3d::5} matched none of the JDK predicates and looked EXACTLY like a public
+     * client.
+     *
+     * <p>The consequence was not a slow path, it was an outage: the whole front-end fleet shared ONE
+     * public bucket of {@code requests-per-minute: 60}. Every cache miss went to {@code /resolve},
+     * the bucket stayed empty, the SSR tier threw
+     * {@code PlaceStoreUnavailableError: /resolve → 429}, and the site answered 500 behind nginx —
+     * 190.125 of them on {@code /places/resolve} in 48 h, peaking at 14.044 in one hour, plus
+     * 799.860 on {@code /ext/met-no}. The replicas wedged under the retries and the host monitor
+     * restarted them 132 times on 05.10. up to 07:30. The exemption was never missing: it was
+     * written, documented and wired into {@code shouldNotFilter}. It only failed to recognise the
+     * address family the network actually uses. The IPv4 half (172.20.0.0/16) worked the whole time,
+     * which is why this never showed up on an IPv4-only bridge.
+     *
+     * <p>fc00::/7 covers fc00::/8 (unassigned) and fd00::/8 (locally assigned). Both are
+     * non-routable on the public internet, so treating the whole /7 as internal adds no exposure: a
+     * packet from such a source cannot reach us from outside, and a forged one would carry a
+     * forwarding header and be rejected before this is asked.
+     */
+    static boolean isInternal(InetAddress addr) {
+        return addr.isLoopbackAddress()
+                || addr.isAnyLocalAddress()
+                || addr.isLinkLocalAddress()
+                || addr.isSiteLocalAddress()
+                || isIpv6UniqueLocal(addr);
+    }
+
+    /** fc00::/7 per RFC 4193 — the high 7 bits of the first byte are {@code 1111110}, i.e. an fc00::
+     *  or fd00:: address. Tested on the raw bytes because no JDK predicate covers this range. */
+    private static boolean isIpv6UniqueLocal(InetAddress addr) {
+        if (!(addr instanceof Inet6Address)) {
+            return false;
+        }
+        byte[] bytes = addr.getAddress();
+        return bytes.length == 16 && (bytes[0] & 0xFE) == 0xFC;
     }
 }

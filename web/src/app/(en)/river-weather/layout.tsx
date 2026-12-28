@@ -11,6 +11,7 @@ export const metadata: Metadata = localizedViewMetadata({
   titleKey: "page.riverWeatherTitle",
   descKey: "page.riverWeatherDesc",
   path: "/river-weather",
+  metaTitleView: "river",
   hasChildren: true,
   ogEyebrow: "River Weather",
   ogSubtitle: "Discharge · flow vs. normal · ensemble",

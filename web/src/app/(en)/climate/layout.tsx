@@ -11,6 +11,7 @@ export const metadata: Metadata = localizedViewMetadata({
   titleKey: "page.climateTitle",
   descKey: "page.climateDesc",
   path: "/climate",
+  metaTitleView: "climate",
   hasChildren: true,
   ogEyebrow: "Climate & Averages",
   ogSubtitle: "Temperature · rainfall · records · trend",

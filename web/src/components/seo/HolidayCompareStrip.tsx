@@ -32,15 +32,23 @@ export function HolidayCompareStrip({
   initial,
   count = 6,
   lang,
+  label: labelProp,
+  bare = false,
 }: {
   pool: HolidayComparePair[];
   initial: HolidayComparePair[];
   count?: number;
   lang?: string;
+  /** Die Ueberschrift, wenn der Aufrufer sie schon kennt (die Vergleichsseite bekommt sie vom
+   *  Server). Ohne sie nimmt der Streifen sie aus seiner eigenen Tabelle. */
+  label?: string;
+  /** Nur die Reihe, ohne Karte und ohne Ueberschrift — fuer den Einbau als eine Zeile unter
+   *  anderen (`ExploreGroup`), wo Rahmen und Titel von der umgebenden Karte kommen. */
+  bare?: boolean;
 }) {
   const loc = useLocale();
   const code = lang ?? loc.code;
-  const label = compareSuggestLabels(code).holiday;
+  const label = labelProp ?? compareSuggestLabels(code).holiday;
   // Start from the SSR sample (matches server HTML), then re-shuffle once after mount. The shuffle
   // is drawn in a lazy initializer so Math.random runs once per mount rather than on every render,
   // and only replaces the SSR sample once hydration is past.
@@ -49,12 +57,10 @@ export function HolidayCompareStrip({
   const items = (useHydrated() ? shuffled : initial).slice(0, count);
 
   if (items.length === 0) return null;
-  return (
-    <section className="rounded-3xl glass p-5" aria-label={label}>
-      <h2 className="text-sm font-semibold text-ink">{label}</h2>
-      {/* Six rendered, 3 / 4 / 5 / 6 shown by width (`.suggest-row-6`), no "more" toggle: the strip is a
-          pick of top holiday pairs, not a list someone needs to see in full (14.09.2026). */}
-      <div className="suggest-row-6 mt-3 flex flex-wrap gap-2">
+  /* Six rendered, 3 / 4 / 5 / 6 shown by width (`.suggest-row-6`), no "more" toggle: the strip is a
+     pick of top holiday pairs, not a list someone needs to see in full (14.09.2026). */
+  const row = (
+    <div className={`suggest-row-6 flex flex-wrap gap-2${bare ? "" : " mt-3"}`}>
         {items.map(({ pair, a, aLabel, aCc, b, bLabel, bCc }) => (
           <Link
             key={pair}
@@ -68,7 +74,13 @@ export function HolidayCompareStrip({
             {localizeHolidayLabel(b, bLabel, code)}
           </Link>
         ))}
-      </div>
+    </div>
+  );
+  if (bare) return row;
+  return (
+    <section className="rounded-3xl glass p-5" aria-labelledby="holiday-compare-strip-label">
+      <h2 id="holiday-compare-strip-label" className="text-sm font-semibold text-ink">{label}</h2>
+      {row}
     </section>
   );
 }

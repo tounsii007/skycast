@@ -36,6 +36,15 @@ REDIS_CONTAINER="${REDIS_CONTAINER:-skycast-redis}"
 ISR_CACHE_PREFIX="${ISR_CACHE_PREFIX:-weathervio:isr:}"
 # wv = the HTML micro-cache, sitemaps = the XML chunk cache. Both hold whole response bodies from
 # the previous build; neither is expensive to refill.
+#
+# NACHTRAG 12.10.2026: "nicht teuer nachzufuellen" stimmt fuer die Fuellung JE SEITE weiter, aber
+# die Zone ist seit heute nicht mehr 256 MB/5 min, sondern 12 GB/7 d (deploy/nginx.conf) — sie
+# traegt also rund 27.000 statt rund 570 Seiten. Dieses Purge wirft damit erheblich mehr weg, und
+# weil /var/cache/nginx KEIN Volume ist, tut ein Container-Neubau dasselbe noch einmal. Das ist
+# trotzdem richtig und muss so bleiben: ein Rumpf der Vorgaengerversion zeigt auf Chunk-Adressen,
+# die es im neuen Abbild nicht mehr gibt (der Messwert darueber). Die Folge ist nur, dass die
+# Kante nach JEDEM Deploy kalt ist und der Warmer (DEPLOYMENT.md) entsprechend mehr Arbeit hat —
+# ein Grund mehr, nicht ohne Not zu deployen, kein Grund, kleiner zu cachen.
 NGINX_CACHE_DIRS="${NGINX_CACHE_DIRS:-/var/cache/nginx/wv /var/cache/nginx/sitemaps}"
 DEL_BATCH="${DEL_BATCH:-200}"
 

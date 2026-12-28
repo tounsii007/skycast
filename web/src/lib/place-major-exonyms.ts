@@ -645,7 +645,7 @@ export const MAJOR_EXONYMS: Record<string, string>[] = [
   { en: "Jamshedpur", zh: "詹谢普尔", ja: "ジャムシェドプル", ko: "잠셰드푸르", ar: "جامشيدبور", fa: "جامشیدپور", el: "Τζαμσεντπούρ", ru: "Джамшедпур", uk: "Джамшедпур", bg: "Джамшедпур" },
   { en: "Douala", zh: "杜阿拉", ja: "ドゥアラ", ko: "두알라", ar: "دوالا", fa: "دوآلا", el: "Ντουάλα", ru: "Дуала", uk: "Дуала", bg: "Дуала" },
   { en: "Dallas", zh: "达拉斯", ja: "ダラス", ko: "댈러스", ar: "دالاس", fa: "دالاس", el: "Ντάλας", ru: "Даллас", uk: "Даллас", bg: "Далас" },
-  { en: "Saitama", zh: "埼玉", ja: "さいたま", ko: "사이타마", ar: "سايتاما", fa: "سایتاما", el: "Σαϊτάμα", ru: "Сайтама", uk: "Сайтама", bg: "Сайтама" },
+  { en: "Saitama", zh: "埼玉", ja: "さいたま市", ko: "사이타마", ar: "سايتاما", fa: "سایتاما", el: "Σαϊτάμα", ru: "Сайтама", uk: "Сайтама", bg: "Сайтама" },
   { en: "Rasapūdipalem", zh: "拉萨普迪帕勒姆", ja: "ラサプディパレム", ko: "라사푸디팔렘", ar: "راسابوديبالم", fa: "راساپودیپالم", el: "Ρασαπουντιπάλεμ", ru: "Расапудипалем", uk: "Расапудіпалем", bg: "Расапудипалем" },
   { en: "Gorakhpur", zh: "戈勒克布尔", ja: "ゴーラクプル", ko: "고라크푸르", ar: "غوراخبور", fa: "گورکپور", el: "Γκορακπούρ", ru: "Горакхпур", uk: "Горакхпур", bg: "Горакхпур" },
   { en: "Niamey", zh: "尼亚美", ja: "ニアメ", ko: "니아메", ar: "نيامي", fa: "نیامی", el: "Νιαμέι", ru: "Ниамей", uk: "Ніамей", bg: "Ниамей" },
@@ -930,7 +930,7 @@ export const MAJOR_EXONYMS: Record<string, string>[] = [
   { en: "Malatya", zh: "马拉蒂亚", ja: "マラティヤ", ko: "말라티아", ar: "ملطية", fa: "ملطیه", el: "Μαλάτεια", ru: "Малатья", uk: "Малатья", bg: "Малатия" },
   { en: "Winnipeg", zh: "温尼伯", ja: "ウィニペグ", ko: "위니펙", ar: "وينيبيغ", fa: "وینیپگ", el: "Ουίνιπεγκ", ru: "Виннипег", uk: "Вінніпег", bg: "Уинипег" },
   { en: "Bağcılar", zh: "巴奇拉尔", ja: "バージュラル", ko: "바으즐라르", ar: "باغجلار", fa: "باغجیلار", el: "Μπαγτζιλάρ", ru: "Багджылар", uk: "Багджилар", bg: "Бааджълар" },
-  { en: "Ōta", zh: "大田", ja: "大田", ko: "오타", ar: "أوتا", fa: "اوتا", el: "Ότα", ru: "Ота", uk: "Ота", bg: "Ота" },
+  { en: "Ōta", zh: "大田", ja: "大田区", ko: "오타", ar: "أوتا", fa: "اوتا", el: "Ότα", ru: "Ота", uk: "Ота", bg: "Ота" },
   { en: "Andijon", zh: "安集延", ja: "アンディジャン", ko: "안디잔", ar: "أنديجان", fa: "اندیجان", el: "Αντιτζάν", ru: "Андижан", uk: "Андижан", bg: "Андижан" },
   { en: "Bareilly", zh: "巴雷利", ja: "バレーリー", ko: "바레일리", ar: "باريلي", fa: "بریلی", el: "Μπαρέιλι", ru: "Барейли", uk: "Барейлі", bg: "Барейли" },
   { en: "São Bernardo do Campo", zh: "圣贝尔纳多-杜坎普", ja: "サンベルナルド・ド・カンポ", ko: "상베르나르두두캄푸", ar: "ساو برناردو دو كامبو", fa: "سائو برناردو دو کامپو", el: "Σάο Μπερνάρντο ντο Κάμπο", ru: "Сан-Бернарду-ду-Кампу", uk: "Сан-Бернарду-ду-Кампу", bg: "Сао Бернардо до Кампо" },
@@ -1348,7 +1348,15 @@ export const MAJOR_EXONYMS: Record<string, string>[] = [
   { en: "Orlando", zh: "奥兰多", ja: "オーランド", ko: "올랜도", ar: "أورلاندو", fa: "اورلاندو", el: "Ορλάντο", ru: "Орландо", uk: "Орландо", bg: "Орландо" },
   { en: "Stanford", zh: "斯坦福", ja: "スタンフォード", ko: "스탠퍼드", ar: "ستانفورد", fa: "استنفورد", el: "Στάνφορντ", ru: "Стэнфорд", uk: "Стенфорд", bg: "Станфорд" },
   { en: "Miyagi", zh: "宫城", ja: "宮城", ko: "미야기", ar: "مياغي", fa: "میاگی", el: "Μιγιάγκι", ru: "Мияги", uk: "Міягі", bg: "Мияги" },
-  { en: "Ibaraki", zh: "茨城", ja: "茨城", ko: "이바라키", ar: "إيباراكي", fa: "ایباراکی", el: "Ιμπαράκι", ru: "Ибараки", uk: "Ібаракі", bg: "Ибараки" },
+  // ja 茨木 statt 茨城 (06.10.2026). Der Ort, den dieser Schlüssel bedient, liegt nach der
+  // Pool-Koordinate bei 34,82 N / 135,57 O — das ist 茨木市 in der Präfektur Osaka (Wikidata
+  // P625: 34,8164 / 135,5686, also 0,4 km daneben), und /ja/weather/japan/ibaraki liefert
+  // genau diesen Ort. 茨城 ist die PRÄFEKTUR Ibaraki im Kantō, rund 400 km entfernt: gleiche
+  // Lesung, andere Kanji, anderer Ort. `zh` trägt denselben Fehler und bleibt hier unberührt —
+  // für Chinesisch lag kein Gegenleser vor, und eine Sprache ohne Leser anzufassen ist genau
+  // der Fehler, den das Haus sich abgewöhnt hat (dieselbe Begründung wie bei der
+  // CJK-Zeichensetzung in lib/i18n-punctuation).
+  { en: "Ibaraki", zh: "茨城", ja: "茨木", ko: "이바라키", ar: "إيباراكي", fa: "ایباراکی", el: "Ιμπαράκι", ru: "Ибараки", uk: "Ібаракі", bg: "Ибараки" },
   { en: "Oita", zh: "大分", ja: "大分", ko: "오이타", ar: "أويتا", fa: "اویتا", el: "Όιτα", ru: "Оита", uk: "Оіта", bg: "Оита" },
   { en: "Seogwipo", zh: "西归浦", ja: "西帰浦", ko: "서귀포", ar: "سوغويبو", fa: "سوگویپو", el: "Σεογκουίπο", ru: "Согвипхо", uk: "Согвіпхо", bg: "Согуипо" },
   { en: "Port Elizabeth", zh: "伊丽莎白港", ja: "ポート・エリザベス", ko: "포트엘리자베스", ar: "بورت إليزابيث", fa: "پورت الیزابت", el: "Πορτ Ελίζαμπεθ", ru: "Порт-Элизабет", uk: "Порт-Елізабет", bg: "Порт Елизабет" },

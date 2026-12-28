@@ -3,6 +3,7 @@
 // freezing-level height (Nullgradgrenze), a modelled snow line, and winds + temperature ALOFT at
 // standard altitude bands (each band's real height from geopotential_height) — the numbers that
 // change sharply with elevation and matter for hikers, alpinists and skiers. All copy localized.
+import { svCityCopy } from "@/lib/seo/sv-city-copy";
 import { ViewTitle } from "@/components/shell/ViewTitle";
 import { dtf } from "@/lib/intl-cache";
 import Link from "next/link";
@@ -30,22 +31,41 @@ import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { HourlyBarStrip, type HourBar } from "@/components/seo/HourlyBarStrip";
-import { numRange } from "@/lib/i18n-punctuation";
+import { numRange, labelSep } from "@/lib/i18n-punctuation";
 import { Mountain, Wind } from "lucide-react";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
+import { deCityCopy } from "@/lib/seo/de-city-copy";
+import { daCityCopy } from "@/lib/seo/da-city-copy";
+import { frCityCopy } from "@/lib/seo/fr-city-copy";
+import { maghrebCityCopy } from "@/lib/seo/maghreb-city-copy";
+import { nlCityCopy } from "@/lib/seo/nl-city-copy";
+import { fiCityCopy } from "@/lib/seo/fi-city-copy";
+import { plCityCopy } from "@/lib/seo/pl-city-copy";
+import { jaCityCopy } from "@/lib/seo/ja-city-copy";
+import { ptCityCopy } from "@/lib/seo/pt-city-copy";
+import { brCityCopy } from "@/lib/seo/br-city-copy";
+import { lusoCityCopy } from "@/lib/seo/lusofonia-city-copy";
+import { itCityCopy } from "@/lib/seo/it-city-copy";
+import { esCityCopy } from "@/lib/seo/es-city-copy";
+import { elCityCopy } from "@/lib/seo/el-city-copy";
+import { trCityCopy } from "@/lib/seo/tr-city-copy";
+import { ruCityCopy } from "@/lib/seo/ru-city-copy";
+import { usCityCopy } from "@/lib/seo/us-city-copy";
+import { gbCityCopy } from "@/lib/seo/gb-city-copy";
+import { capitalCityCopy } from "@/lib/seo/capital-city-copy";
+import { naCityCopy } from "@/lib/seo/nafrica-en-city-copy";
+import { auCityCopy } from "@/lib/seo/au-city-copy";
 import { mountainSiteParagraph } from "@/lib/seo/mountain-site-facts";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { dayColumnLabel } from "@/lib/day-column";
 import type { City } from "@/lib/world-cities";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
 import { isRetiredView } from "@/lib/seo/retired-views";
+import { windAloftColor, snowColor, FROST, TEMP_SCALE_C } from "@/lib/seo/mountain-bands";
 
 // `slug` (the requested segments) is still accepted for route parity but deliberately NOT read:
 // every URL this page publishes about itself is derived from the RESOLVED `city`.
-// Feste Achse fuer die Temperaturbalken der Hoehenleiter (± °C um die Null) und die Frostfarbe.
-const TEMP_SCALE_C = 25;
-const FROST = "#7fb2ff";
 
 export async function MountainWeather({ city, lang }: { city: City; lang: PageLang; slug: string[] }) {
   const bcp = BCP47[lang];
@@ -57,7 +77,10 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
   const prefix = lang === "en" ? "" : `/${lang}`;
   const p = (k: string, vars?: Record<string, string | number>) => ps(lang, `mountain.${k}`, vars);
   const n = (v: number | null, digits = 0) => (v == null ? "—" : fmtNum(v, bcp, { maximumFractionDigits: digits }));
-  const m = (v: number | null) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 0 })} m`);
+  /** Hoehe in Metern, mit Tausendertrennung und geschuetztem Leerzeichen vor der Einheit —
+   *  `fmtNum` hat `useGrouping` standardmaessig AUS, und "4.806" darf nicht von seinem "m"
+   *  getrennt umbrechen. */
+  const m = (v: number | null) => (v == null ? "—" : `${fmtNum(v, bcp, { maximumFractionDigits: 0, useGrouping: true })} m`);
 
   const data = await getMountainCached(city.lat, city.lon);
 
@@ -205,11 +228,109 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
   const fzMin = fzWin.length ? Math.min(...fzWin.map((h) => h.freezingLevelM as number)) : null;
   const fzPeak = fzWin.length ? Math.max(...fzWin.map((h) => h.freezingLevelM as number)) : null;
   const fzText = fzWin.length
-    ? fzWin.map((h) => `${hm(h.time)}: ${m(h.freezingLevelM)}`).filter((_, i) => i % 3 === 0).join(". ")
+    ? fzWin.map((h) => `${hm(h.time)}${labelSep(lang)}${m(h.freezingLevelM)}`).filter((_, i) => i % 3 === 0).join(". ")
     : "";
 
   // Evergreen, per-place context (place-sun-geometry.ts) — see city-vertical-context.ts.
   const sunContext = cityVerticalContext("mountain", lang as never, city);
+  // Deutscher Zusatzabsatz, nur für deutsche Orte auf der deutschen Fassung dieser Seite
+  // (lib/seo/de-city-copy). Gibt überall sonst undefined zurück; ViewProse verwirft das.
+  const deContext = deCityCopy("mountain", lang, city);
+  // Dansk afsnit, kun for danske steder paa den danske udgave af denne side
+  // (lib/seo/da-city-copy). Overalt ellers undefined, og ViewProse kasserer det.
+  const daContext = daCityCopy("mountain", lang, city);
+  // English extra paragraph, only for US places on the English version of
+  // this page (lib/seo/us-city-copy). Undefined everywhere else, and the
+  // caller drops that, so at worst a paragraph is missing.
+  const usContext = usCityCopy("mountain", lang, city);
+  // English paragraph for UK places on the English version of this page only
+  // (lib/seo/gb-city-copy). It speaks this view's own MEASURED BRITISH product word, which is
+  // not always the American one — "rain radar" rather than "radar", birch and grass rather
+  // than ragweed, fourteen days rather than ten — and it names the county and the nation, which
+  // every competitor title carries and ours carried nowhere. Undefined everywhere else,
+  // including London, which capital-city-copy already owns, and the caller drops that.
+  const gbContext = gbCityCopy("mountain", lang, city);
+  // English paragraph for the world's capitals and the curated world cities, on the English
+  // version of this page only (lib/seo/capital-city-copy). It speaks this view's own measured
+  // English product word and names the country, which Trends ranks as a primary query modifier
+  // ("portugal lisbon weather" at 100). Undefined everywhere else — including US places, which
+  // us-city-copy above already owns — and ViewProse drops that.
+  const capContext = capitalCityCopy("mountain", lang, city);
+  // And the same for Egypt, Libya, Mauritania and Western Sahara, on the English page: the
+  // paragraph names the governorate or district — which every competitor carries in its title
+  // and which appears nowhere on our pages — and the word this view actually owns. The gate is
+  // English PLUS one of those four countries, so it cannot fire anywhere else, and the capital
+  // layer above keeps Cairo, Tripoli, Nouakchott and Laayoune. See lib/seo/nafrica-en-city-copy.
+  const naContext = naCityCopy("mountain", lang, city);
+  // And the same for Australian places on the English version of this page
+  // (lib/seo/au-city-copy). It speaks this view's own MEASURED AUSTRALIAN product word —
+  // "bushfire" rather than "wildfire", "flood map", "rain radar" and its loop, "UV rating",
+  // "rainfall totals" — and names the state, which every national competitor's title carries
+  // and ours carried nowhere. Undefined everywhere else, including the capitals layer's own
+  // places, which now refuses Australia; ViewProse drops undefined.
+  const auContext = auCityCopy("mountain", lang, city);
+  // Paragraphe français, uniquement pour les communes françaises sur la version
+  // française de cette page (lib/seo/fr-city-copy). undefined partout ailleurs, et
+  // l'appelant l'écarte, donc au pire il manque un paragraphe.
+  const frContext = frCityCopy("mountain", lang, city);
+  // Et le paragraphe français des villes du Maghreb, même porte et même raison : langue `fr`
+  // ET Maroc, Algérie ou Tunisie. Il nomme la région, la wilaya ou le gouvernorat — l'entité
+  // par laquelle ce marché trie ses lieux — et le mot propre à cette vue. Voir
+  // lib/seo/maghreb-city-copy. Les deux portes françaises sont disjointes par construction :
+  // fr-city-copy exige un territoire français, celle-ci les exclut.
+  const maghrebContext = maghrebCityCopy("mountain", lang, city);
+  const ptContext = ptCityCopy("mountain", lang, city);
+  const brContext = brCityCopy("mountain", lang, city);
+  const lusoContext = lusoCityCopy("mountain", lang, city);
+  // E lo stesso per le localita italiane sulla versione italiana: il paragrafo nomina la
+  // regione — l'entita con cui il mercato italiano ordina i luoghi — e parla la parola
+  // italiana misurata di questa vista. Vedi lib/seo/it-city-copy.
+  const itContext = itCityCopy("mountain", lang, city);
+  // Nederlandse alinea, uitsluitend voor plaatsen in Nederland op de Nederlandse versie
+  // van deze pagina (lib/seo/nl-city-copy). Overal elders undefined, en de aanroeper laat
+  // haar dan weg — in het slechtste geval ontbreekt er dus een alinea.
+  const nlContext = nlCityCopy("mountain", lang, city);
+  // Polski akapit, wyłącznie dla polskich miejscowości na polskiej wersji tej strony
+  // (lib/seo/pl-city-copy). Wszędzie indziej undefined, a wywołujący wtedy go pomija — w
+  // najgorszym razie brakuje więc akapitu, nigdy nie pojawia się akapit błędny.
+  const plContext = plCityCopy("mountain", lang, city);
+  // Finnischer Absatz, nur fuer finnische Orte auf der finnischen Fassung dieser Seite
+  // (lib/seo/fi-city-copy). Die gemeinsame finnische Reihe sagt „16 päivän ennuste" — ein
+  // Horizontwort, das in NULL von 199 gemessenen Autovervollstaendigungslisten vorkommt;
+  // gesucht werden 10 vrk und 15 vrk. undefined ueberall sonst, und ViewProse verwirft das.
+  const fiContext = fiCityCopy("mountain", lang, city);
+  // Y el párrafo español para los municipios españoles, con la misma puerta: lengua `es`
+  // Y país ES. Fuera de ahí devuelve undefined y ViewProse lo descarta.
+  const esContext = esCityCopy("mountain", lang, city);
+  // Japanischer Absatz, nur fuer japanische Orte auf der japanischen Fassung
+  // (lib/seo/ja-city-copy). Die gemeinsame Vorlage sagte 16日間 — ein Fenster, das in
+  // NULL von 132 gemessenen Autovervollstaendigungslisten vorkommt. undefined
+  // ueberall sonst, und ViewProse verwirft das.
+  const jaContext = jaCityCopy("mountain", lang, city);
+  // Και το ίδιο για τους ελληνικούς τόπους στην ελληνική έκδοση. Η παράγραφος ηλιακής
+  // γεωμετρίας βγαίνει από το γεωγραφικό πλάτος ΜΟΝΟ, άρα δύο πόλεις στον ίδιο παράλληλο
+  // έμπαιναν στα αποτελέσματα με την ίδια περίοδο και χωρίς καμία ελληνική λέξη του
+  // αντικειμένου. Ο νομός, ο τύπος κλίματος και η λέξη της όψης μπαίνουν από εδώ.
+  // undefined σε κάθε άλλη γλώσσα και κάθε άλλη χώρα. Δες lib/seo/el-city-copy.
+  const elContext = elCityCopy("mountain", lang, city);
+  // Und der russische Absatz fuer russische Orte auf der russischen Fassung. Derselbe
+  // Grund wie bei den Schwesterschichten und ein eigener dazu: der sonnengeometrische
+  // Absatz kommt aus dem BREITENGRAD allein, und 767 von 813 russischen Seiten druckten
+  // ihren Ortsnamen ueberdies LATEINISCH. Tor: Sprache `ru` UND Land RU. Siehe
+  // lib/seo/ru-city-copy; ueberall sonst undefined, und ViewProse verwirft das.
+  const ruContext = ruCityCopy("mountain", lang, city);
+  // Och den svenska paragrafen, för svenska orter på den svenska versionen av den här sidan
+  // (lib/seo/sv-city-copy). Den talar vyns egna MÄTTA svenska produktord — `regnradar`,
+  // `pollenprognos` med björkens årscykel i stället för en uppräkning av datalagren,
+  // i stället för `klimat`, `soltimmar` med december som det ord marknaden faktiskt lägger
+  // till — och den nämner LÄNET, som varje svensk konkurrent bär och som våra sidor inte
+  // nämnde någonstans i löpande text. undefined överallt annars, Finland och Åland
+  // inräknade, och ViewProse kastar bort det.
+  const svContext = svCityCopy("mountain", lang, city);
+  // Ve Turk yerlerinin Turkce sayfasi. Bu gorunumler bugune kadar enlemden turetilmis
+  // ORTAK bir paragrafi tasiyordu — iki sayisi degismis ayni cumle. undefined her baska
+  // dil ve ulkede atlanir. Bkz. lib/seo/tr-city-copy.
+  const trContext = trCityCopy("mountain", lang, city);
 
   return (
     <AdsAllowedProvider value={secondaryIndexable}>
@@ -231,11 +352,14 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
       {/* Die Karte traegt die eine Bewertung, die am Berg zaehlt: liegt die Null ueber oder
           unter mir? Vorher waren alle vier Kacheln gleich grau, egal ob die Grenze 2000 m
           ueber dem Ort lag oder 300 m darunter. */}
-      <section className="relative overflow-hidden rounded-3xl glass p-5" aria-label={p("nowHeading")}>
+      <section className="relative overflow-hidden rounded-3xl glass p-5" aria-labelledby="mtn-now">
         <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-32" style={{ background: `linear-gradient(to bottom, ${tint(freezeColor, 12)}, transparent)` }} />
-        <h2 className="relative mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
+        <h2 id="mtn-now" className="relative mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
         <div className="relative grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <HoverTip className="block" ariaLabel={p("freezingLevel")} tip={{ label: p("freezingLevel"), value: m(freezing), sub: p("freezingLevelNote"), accent: ACCENTS.info }}>
+          {/* `HoverTip` setzt `role="img"`: der Inhalt der Kachel ist damit fuer einen
+              Screenreader praesentationell, gelesen wird nur dieses Etikett. Es nannte den
+              NAMEN der Groesse und nicht ihren Wert — "Nullgradgrenze", und dann nichts. */}
+          <HoverTip className="block" ariaLabel={[`${p("freezingLevel")}${labelSep(lang)}${m(freezing)}`, aboveBase != null ? `${aboveBase > 0 ? "+" : ""}${m(aboveBase)}` : null].filter(Boolean).join(" · ")} tip={{ label: p("freezingLevel"), value: m(freezing), sub: p("freezingLevelNote"), accent: ACCENTS.info }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("freezingLevel")}</div>
               <div className="tnum mt-1 text-2xl font-semibold" style={{ color: freezeColor }}>{m(freezing)}</div>
@@ -247,7 +371,7 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
               )}
             </div>
           </HoverTip>
-          <HoverTip className="block" ariaLabel={p("snowLine")} tip={{ label: p("snowLine"), value: m(snowLine), sub: p("snowLineNote"), accent: "#dbe7ff" }}>
+          <HoverTip className="block" ariaLabel={`${p("snowLine")}${labelSep(lang)}${m(snowLine)}`} tip={{ label: p("snowLine"), value: m(snowLine), sub: p("snowLineNote"), accent: "#dbe7ff" }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("snowLine")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{m(snowLine)}</div>
@@ -256,7 +380,7 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
           <div className="metric-tile px-3.5 py-3">
             <div className="text-[11px] font-medium text-ink-dim">{p("baseTemp")}</div>
             <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.tempC, 0)}<span className="text-sm">°</span></div>
-            <div className="mt-0.5 text-[11px] text-ink-dim">{p("baseElevation")}: {m(data.elevationM)}</div>
+            <div className="mt-0.5 text-[11px] text-ink-dim">{p("baseElevation")}{labelSep(lang)}{m(data.elevationM)}</div>
           </div>
           <div className="metric-tile px-3.5 py-3">
             <div className="text-[11px] font-medium text-ink-dim">{p("wind")}</div>
@@ -277,8 +401,8 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
       </section>
 
       {/* ── Conditions by altitude (the mountain hero) ──────────────────────── */}
-      <section className="rounded-3xl glass p-5" aria-label={p("altitudeHeading")}>
-        <h2 className="mb-1 text-sm font-semibold text-ink">{p("altitudeHeading")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="mtn-altitude">
+        <h2 id="mtn-altitude" className="mb-1 text-sm font-semibold text-ink">{p("altitudeHeading")}</h2>
         <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("altitudeNote")}</p>
         <ul className="space-y-2.5" dir="ltr">
           {bands.slice().reverse().map((b, i) => {
@@ -300,8 +424,8 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
               <li key={i}>
                 <HoverTip
                   className="block"
-                  ariaLabel={`${m(b.altitudeM)} · ${n(b.tempC, 1)} °C`}
-                  tip={{ label: m(b.altitudeM), value: `${n(b.tempC, 1)} °C`, sub: b.windKmh != null ? `${p("wind")} ${n(b.windKmh)} ${speedUnit("metric", lang)} ${b.windDir != null ? compass(b.windDir, lang) : ""}`.trim() : undefined, accent: cold ? "#7fb2ff" : ACCENTS.info }}
+                  ariaLabel={[`${m(b.altitudeM)}${b.base ? ` · ${p("baseShort")}` : ""}`, `${n(b.tempC, 1)} °C`, b.windKmh != null ? `${p("wind")} ${n(b.windKmh)} ${speedUnit("metric", lang)}` : null].filter(Boolean).join(" · ")}
+                  tip={{ label: m(b.altitudeM), value: `${n(b.tempC, 1)} °C`, sub: b.windKmh != null ? `${p("wind")} ${n(b.windKmh)} ${speedUnit("metric", lang)} ${b.windDir != null ? compass(b.windDir, lang) : ""}`.trim() : undefined, accent: cold ? FROST : ACCENTS.info }}
                 >
                   <div className="flex items-center gap-3">
                     <div className="w-16 shrink-0 text-end text-[11px] font-semibold tabular-nums text-ink-soft">{m(b.altitudeM)}{b.base && <span className="ms-1 text-[10px] font-normal text-ink-dim">·{p("baseShort")}</span>}</div>
@@ -341,15 +465,15 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
           {bands
             .slice()
             .reverse()
-            .map((b) => `${m(b.altitudeM)}: ${n(b.tempC, 1)} °C${b.windKmh != null ? `, ${p("wind")} ${n(b.windKmh)} ${speedUnit("metric", lang)}` : ""}`)
+            .map((b) => `${m(b.altitudeM)}${labelSep(lang)}${n(b.tempC, 1)} °C${b.windKmh != null ? `, ${p("wind")} ${n(b.windKmh)} ${speedUnit("metric", lang)}` : ""}`)
             .join(". ")}
         </p>
       </section>
 
       {/* ── Die Nullgradgrenze der naechsten 24 Stunden ────────────────────── */}
       {fzBars.length >= 4 && (
-        <section className="rounded-3xl glass p-5" aria-label={p("freezingLevel")}>
-          <h2 className="mb-1 text-sm font-semibold text-ink">{p("freezingLevel")}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="mtn-freezing">
+          <h2 id="mtn-freezing" className="mb-1 text-sm font-semibold text-ink">{p("freezingLevel")}</h2>
           <p className="mb-3 text-[12px] leading-relaxed text-ink-dim">{p("freezingLevelNote")}</p>
           <div className="mb-3 flex flex-wrap items-center gap-2">
             {fzMin != null && fzPeak != null && (
@@ -381,8 +505,8 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
 
       {/* ── 7-day snowfall + temperature outlook ────────────────────────────── */}
       {data.days.length >= 2 && (
-        <section className="rounded-3xl glass p-5" aria-label={p("outlookHeading")}>
-          <h2 className="mb-4 text-sm font-semibold text-ink">{p("outlookHeading")}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="mtn-outlook">
+          <h2 id="mtn-outlook" className="mb-4 text-sm font-semibold text-ink">{p("outlookHeading")}</h2>
           <ScrubOverlay
             ariaLabel={p("outlookHeading")}
             cols={data.days.map((d, i) => ({
@@ -391,7 +515,7 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
               content: {
                 label: dtf(bcp, { weekday: "short" }).format(new Date(`${d.date}T12:00:00`)),
                 value: `${n(d.tMaxC, 0)}° / ${n(d.tMinC, 0)}°`,
-                sub: [d.snowfallCm != null && d.snowfallCm > 0 ? `${p("snowfall")}: ${n(d.snowfallCm, 1)} cm` : null, d.gustMaxKmh != null ? `${p("gusts")}: ${n(d.gustMaxKmh)} ${speedUnit("metric", lang)}` : null].filter(Boolean).join(" · ") || undefined,
+                sub: [d.snowfallCm != null && d.snowfallCm > 0 ? `${p("snowfall")}${labelSep(lang)}${n(d.snowfallCm, 1)} cm` : null, d.gustMaxKmh != null ? `${p("gusts")}${labelSep(lang)}${n(d.gustMaxKmh)} ${speedUnit("metric", lang)}` : null].filter(Boolean).join(" · ") || undefined,
                 accent: ACCENTS.info,
               },
             }))}
@@ -426,7 +550,7 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
           {/* Die Woche als Satz: Hoechst- und Tiefstwert, Neuschnee, Boee. */}
           <p className="sr-only">
             {data.days
-              .map((d) => `${dayColumnLabel(d.date, bcp)}: ${n(d.tMaxC, 0)}° / ${n(d.tMinC, 0)}°${d.snowfallCm != null && d.snowfallCm > 0 ? `, ${p("snowfall")} ${n(d.snowfallCm, 1)} cm` : ""}${d.gustMaxKmh != null ? `, ${p("gusts")} ${n(d.gustMaxKmh)} ${speedUnit("metric", lang)}` : ""}`)
+              .map((d) => `${dayColumnLabel(d.date, bcp)}${labelSep(lang)}${n(d.tMaxC, 0)}° / ${n(d.tMinC, 0)}°${d.snowfallCm != null && d.snowfallCm > 0 ? `, ${p("snowfall")} ${n(d.snowfallCm, 1)} cm` : ""}${d.gustMaxKmh != null ? `, ${p("gusts")} ${n(d.gustMaxKmh)} ${speedUnit("metric", lang)}` : ""}`)
               .join(". ")}
           </p>
           <div className="mt-2 text-[10px] text-ink-dim">{p("snowfall")} · °C</div>
@@ -459,7 +583,7 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
       <AdInArticle />
 
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[siteStory, sunContext]} />
+      <ViewProse paragraphs={[siteStory, sunContext, deContext, usContext, gbContext, frContext, maghrebContext, ptContext, brContext, lusoContext, capContext, naContext, auContext, nlContext, plContext, fiContext, itContext, esContext, jaContext, elContext, ruContext, svContext, trContext, daContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />
@@ -468,21 +592,4 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
     </div>
     </AdsAllowedProvider>
   );
-}
-
-/** Farbe des Windes auf Hoehe: ab 25 km/h spuerbar, ab 40 anstrengend, ab 60 am Grat gefaehrlich. */
-function windAloftColor(kmh: number | null): string {
-  if (kmh == null) return "var(--color-ink-dim)";
-  if (kmh >= 60) return ACCENTS.bad;
-  if (kmh >= 40) return ACCENTS.warn;
-  if (kmh >= 25) return ACCENTS.mod;
-  return "var(--color-ink-dim)";
-}
-
-/** Farbe der Neuschneesaeule nach Menge — ab 5 cm wird es fuer eine Tour relevant, ab 20 cm
- *  aendert es die Lage (Spuren, Lawinensituation). */
-function snowColor(cm: number): string {
-  if (cm >= 20) return "#8b7bff";
-  if (cm >= 5) return "#7fb2ff";
-  return "#bcd4f6";
 }

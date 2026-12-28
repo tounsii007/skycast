@@ -7,11 +7,15 @@ import {
   getClimateProjection,
   __clearProjectionCache,
   CLIMATE_MODELS,
+  PROJECTION_TIMEOUT_MS,
+  BASELINE_PERIOD,
+  FUTURE_PERIOD,
   type DailySeries,
   type PeriodStats,
   type ClimateModel,
 } from "./climate-change-projection";
 import { __clearKvMem } from "@/lib/server/kv-cache";
+import { readFileSync } from "node:fs";
 
 vi.mock("@/lib/server/weather-egress", () => ({ legacyWeatherProxy: () => false }));
 
@@ -204,5 +208,34 @@ describe("getClimateProjection (stubbed upstream)", () => {
     vi.stubGlobal("fetch", vi.fn(async () => new Response("nope", { status: 500 })));
     const proj = await getClimateProjection(10, 10);
     expect(proj).toBeNull();
+  });
+});
+
+describe("PROJECTION_TIMEOUT_MS — das Seitenbudget von /climate/*/future", () => {
+  // 25_000 -> 15_000 am 08.10.2026 auf Ansage des Betreibers. In der Abnahme von v1.39.60 war die
+  // EINZIGE Anfrage ueber 20 s ein rt=26,012 auf /zh/climate/luzhou/future — diese Frist plus
+  // Render-Nachlauf. Eine Abnahmegrenze von 20 s war damit per Konstruktion unerreichbar.
+  it("liegt unter der Abnahmegrenze von 20 s, mit Luft fuer den Render-Nachlauf", () => {
+    expect(PROJECTION_TIMEOUT_MS).toBeLessThanOrEqual(15_000);
+    // Der gemessene Nachlauf war ~1 s (25 s Frist -> 26,012 s rt). 17 s als Decke laesst ihn
+    // dreifach zu und bleibt unter 20.
+    expect(PROJECTION_TIMEOUT_MS + 2_000).toBeLessThan(20_000);
+  });
+
+  it("bleibt gross genug fuer einen echten Mehr-Dekaden-Pull", () => {
+    // Der Archiv-Default liegt bei 6 s; diese Abrufe sind erheblich schwerer (sieben Modelle,
+    // sieben Tagesvariablen, zwanzig Jahre). Unter 10 s waere es keine Frist mehr, sondern ein
+    // Abschalten der Ansicht.
+    expect(PROJECTION_TIMEOUT_MS).toBeGreaterThanOrEqual(10_000);
+  });
+
+  it("wird je SEITE einmal ausgegeben, nicht je Fenster — die zwei Fenster laufen parallel", () => {
+    // Das ist die Voraussetzung dafuer, dass 15 s eine Seitendecke von ~16 s ergeben und nicht von
+    // ~31 s: `buildProjection` holt BASELINE_PERIOD und FUTURE_PERIOD in EINEM Promise.all. Faellt
+    // das auseinander, verdoppelt sich die Decke lautlos und diese Datei muss es melden.
+    const src = readFileSync(new URL("./climate-change-projection.ts", import.meta.url), "utf8");
+    const parallel = /await Promise\.all\(\[\s*fetchWindow\([^)]*BASELINE_PERIOD[\s\S]{0,200}?fetchWindow\([^)]*FUTURE_PERIOD/;
+    expect(src).toMatch(parallel);
+    expect(BASELINE_PERIOD.startYear).toBeLessThan(FUTURE_PERIOD.startYear);
   });
 });

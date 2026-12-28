@@ -1,5 +1,6 @@
 import "server-only";
 import { createHash } from "node:crypto";
+import { cacheGet, cacheSet } from "@/lib/server/kv-cache";
 
 /**
  * Conditional-GET support for the sitemap tree.
@@ -89,6 +90,75 @@ const EDGE_TTL_S = 86400;
  */
 const LIVE_GATED = new Set(["news", "compare"]);
 export const edgeTtlForCategory = (category: string): number => (LIVE_GATED.has(category) ? 3600 : EDGE_TTL_S);
+
+/**
+ * ── Der Einbruch ist derselbe Selbstbefund wie die Null ───────────────────────────────────
+ *
+ * Die Route weist einen Chunk ab, der zu NULL Eintraegen aufloest (503, Begruendung dort). Dieser
+ * Deckel sitzt aber auf einer Klippe, und das Versagen, gegen das er geschrieben wurde, ist
+ * verhaeltnismaessig: ein live-gegatetes Gatter, dessen Datenquelle wegbricht, laesst nicht
+ * zuverlaessig null Themen uebrig, sondern die paar, bei denen die Pruefung noch durchkam.
+ *
+ * Gemessen am 05.10.2026, nach dem vierstuendigen Ausfall: `news-0.xml` bot GENAU EINE URL an
+ * (`/weather-news/heatwave-australia`), gegen 382 am 30.08. Die Null haette 503 bekommen; die Eins
+ * ging als 200 durch — und ist die schlechtere Antwort, denn sie ist eine ausdrueckliche Zusage
+ * ("diese Datei haelt genau diese eine Adresse"), und die eine Seite trug selbst `noindex`. Genau
+ * die Fehlerklasse "Submitted URL marked noindex", gegen die das Gatter gebaut wurde.
+ *
+ * Also merkt sich jeder live-gegatete Chunk seinen letzten GUTEN Umfang und weist eine Antwort ab,
+ * die darunter einbricht. 503 + no-store, nicht die alte Liste: die alte Liste wieder auszuliefern
+ * hiesse Themen zu bewerben, deren Seiten jetzt `noindex` tragen — dasselbe Uebel von der anderen
+ * Seite. "Komm wieder" ist die einzige Antwort, die nichts Falsches behauptet.
+ *
+ * ZWEI Dinge halten das davon ab, sich selbst festzuziehen:
+ *
+ *   • Der Merker verfaellt nach 48 Stunden. Schrumpft eine Familie wirklich dauerhaft, laeuft die
+ *     Zahl aus (es wird ja nicht mehr ausgeliefert, also auch nicht erneuert) und der kleinere
+ *     Umfang wird wieder bedient. Das Fenster ueberdauert einen Ausfall vom 05.10. (vier Stunden)
+ *     um ein Vielfaches und kostet im Dauerfall zwei Tage 503 — gegen eine Sitemap, die Google
+ *     erzaehlt, hier stehe nur noch eine Adresse, ist das der bessere Handel.
+ *   • Ein Cache-Fehler faellt NICHT in die Abweisung. `cacheGet` beantwortet Fehlschlag und
+ *     Fehltreffer beide mit `null` (kv-cache, fail-open), und daraus "eingebrochen" zu folgern
+ *     wuerde die Sitemap bei einem Redis-Schluckauf abschalten. Ohne Merker wird ausgeliefert.
+ *
+ * WAS ER NICHT FAENGT, damit niemand mehr Schutz unterstellt, als da ist:
+ *
+ *   • Den ERSTEN Umfang nach einem Neustart. Der Merker entsteht beim Ausliefern, also lernt ein
+ *     frischer Prozess die Zahl, die er zuerst sieht — auch eine schlechte. Am 05.10.2026 war das
+ *     live zu sehen: dieselbe Datei lieferte binnen einer halben Stunde 1, dann 504, dann 60
+ *     Themen, waehrend die Rangberechnungen zurueckkamen. Der Waechter schuetzt also gegen den
+ *     NAECHSTEN Einbruch, nicht gegen den, in dem er eingebaut wurde.
+ *   • Den langsamen Verfall. Die Schranke steht am ZULETZT ausgelieferten Umfang, nicht an einem
+ *     Hoechststand, also laeuft eine Folge wie 382 -> 300 -> 200 -> 130 -> 80 ohne eine einzige
+ *     Abweisung durch. Das ist Absicht: ein Hoechststand, der nur beim Ausliefern erneuert wird,
+ *     zieht sich an einer echt geschrumpften Familie dauerhaft zu. Gefangen werden soll der
+ *     Zusammenbruch in Stunden, und der ist die Form, die hier zweimal gemessen wurde.
+ */
+const LIVE_GATED_COUNT_TTL_S = 48 * 3600;
+
+/** Unter diesem Bruchteil des letzten guten Umfangs gilt eine Antwort als eingebrochen. Die Haelfte
+ *  ist bewusst grosszuegig: gefangen werden soll der Zusammenbruch (382 -> 1), nicht das Atmen
+ *  eines Gatters, das Themen kommen und gehen sieht. */
+const COLLAPSE_FRACTION = 2;
+
+const liveGatedCountKey = (category: string, chunk: number) => `sitemap-count:${category}-${chunk}`;
+
+/**
+ * Ist `count` ein Einbruch gegen den letzten guten Umfang dieses Chunks? Gibt dann DIESE Zahl
+ * zurueck (fuer die Begruendung in der Antwort), sonst null — und schreibt im Normalfall den
+ * Umfang als neuen Merker fort.
+ *
+ * Nur fuer die live-gegateten Familien: bei allen anderen ist die Mitgliedschaft eine Liste aus
+ * dem Deploy, und ein Einbruch dort ist eine Aenderung am Repo, kein Betriebszustand.
+ */
+export async function liveGatedCollapse(category: string, chunk: number, count: number): Promise<number | null> {
+  if (!LIVE_GATED.has(category)) return null;
+  const key = liveGatedCountKey(category, chunk);
+  const lastGood = await cacheGet<number>(key);
+  if (typeof lastGood === "number" && lastGood > 0 && count * COLLAPSE_FRACTION < lastGood) return lastGood;
+  await cacheSet(key, count, LIVE_GATED_COUNT_TTL_S);
+  return null;
+}
 
 /**
  * @param sMaxAgeS how long the EDGE may serve this body without re-asking. Shorten it for a chunk

@@ -25,9 +25,9 @@ export async function AirportHubBoard({ lang, prefix, heading }: { lang: PageLan
   if (!tiles.length) return null;
 
   return (
-    <section className="rounded-3xl glass p-5" aria-label={heading}>
+    <section className="rounded-3xl glass p-5" aria-labelledby="airport-hub-board-heading">
       {/* Ohne Symbol vor der Ueberschrift, wie jede Karte auf Uebersicht und Wetterseite (22.09.2026). */}
-      <h2 className="text-sm font-semibold text-ink">{heading}</h2>
+      <h2 id="airport-hub-board-heading" className="text-sm font-semibold text-ink">{heading}</h2>
       <AirportTileGrid tiles={tiles} />
       <p className="mt-3 text-xs text-ink-dim">{apStr(lang, "estimateNote")}</p>
     </section>

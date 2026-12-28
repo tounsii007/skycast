@@ -46,7 +46,6 @@ export default function ProPage() {
       <ProIntro />
       {/* Crawlable FAQ (SSR EN for indexing; re-localizes to the app language on the
           client). Moved out of ProBoard so it is never hidden behind the load gate. */}
-      <ProFaq />
       {/* Phones only. The board's two rectangles already show on every width, so desktop stays at
           2 units; this third one appears solely on mobile, after the FAQ. The pro board is a very
           long scroll on a phone — 16 specialist values across five themes — so a reader who gets
@@ -55,6 +54,12 @@ export default function ProPage() {
       {/* Internal-link backbone (popular-city deep links + sibling views) — /professional-weather was the
           only gated view without one, leaving its live board sitemap-only for crawlers. */}
       <ViewExplore view="pro" />
+      {/* Die FAQ steht ZULETZT. Sie beantwortet Fragen, die beim Lesen entstehen, und kann
+          deshalb nicht vor dem Inhalt stehen, auf den sie sich bezieht - weder fuer einen
+          Leser noch als erstes Gliederungssignal: bis zum 02.10.2026 war die FAQ-Ueberschrift
+          auf fuenfzehn Hubs das erste <h2> der Seite. Das FAQPage-JSON-LD ist davon
+          unberuehrt - nur die Stelle im DOM aendert sich. */}
+      <ProFaq />
     </div>
   );
 }

@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ViewIntro } from "@/components/seo/ViewIntro";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
+import { ViewHubBoard } from "@/components/seo/ViewHubBoard";
+import { ViewHubNearby } from "@/components/seo/ViewHubNearby";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { ViewMyPlace } from "@/components/seo/ViewMyPlace";
@@ -10,9 +12,18 @@ import { AdBanner, AdMobileBanner } from "@/components/ads";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { OG_LOCALE, altLocales, localizedHreflang } from "@/lib/seo/i18n-seo";
-import { isViewTranslated } from "@/lib/seo/view-seo";
+import { isViewTranslated, viewFaqItems, viewIntro } from "@/lib/seo/view-seo";
 
-export const revalidate = 86400;
+// 1800 statt 86400 (02.10.2026). Seit dieser Hub einen Werteblock traegt (ViewHubBoard), ist seine
+// Frist nicht mehr die eines statischen Verzeichnisses: eine gefuehlte Temperatur, ein Gefahrenwert
+// oder ein Wellengang von gestern ist nicht alt, er ist falsch. 1800 ist dieselbe Frist, die
+// /mountains und die Ortsseiten derselben Vertikalen fuehren.
+//
+// Nachtrag, der die Entscheidung ohnehin erzwingt: ein einzelner fetch mit kleinerem `revalidate`
+// zieht die GANZE Route auf seinen Wert (Next-Doku, caching-without-cache-components). Die Abrufe
+// hinter dem Werteblock stehen auf 1800 — die Route lief damit schon auf 1800, und die 86400
+// darueber waren Zierde. Jetzt steht die Zahl dort, wo sie gilt.
+export const revalidate = 1800;
 
 const HUB_PATH = "/heat-stress";
 const ogImage = [
@@ -53,11 +64,21 @@ export default function MountainHubPage() {
           per-visitor and below the population gates it is noindex, so it must not become an SSR
           crawl path. */}
       <ViewMyPlace view="heatstress" segment="heat-stress" label={ps("en", "heatstress.breadcrumb")} lang="en" />
+      {/* Erst die Antwort, dann das Verzeichnis. Der Nahbereich haengt am Besucher und ist
+          deshalb ein Client (dieselbe Begruendung wie ViewMyPlace); der Werteblock darunter ist
+          die crawlbare Haelfte und steht im ausgelieferten HTML. */}
+      <ViewHubNearby view="heatstress" lang="en" />
+      <ViewHubBoard view="heatstress" lang="en" />
       <AdBanner />
       <AdMobileBanner />
-      <ViewIntro view="heatstress" lang="en" />
-      <ViewFaq view="heatstress" lang="en" />
+      <ViewIntro view="heatstress" intro={viewIntro("heatstress", "en")} lang="en" />
       <ViewExplore view="heatstress" lang="en" />
+      {/* Die FAQ steht ZULETZT. Sie beantwortet Fragen, die beim Lesen entstehen, und
+          kann deshalb nicht vor dem Inhalt stehen, auf den sie sich bezieht — weder fuer
+          einen Leser noch als erstes Gliederungssignal: bis zum 02.10.2026 war
+          „Haeufig gestellte Fragen" das erste <h2> dieser Seite. Das FAQPage-JSON-LD
+          (ViewJsonLd) ist davon unberuehrt — nur die Stelle im DOM aendert sich. */}
+      <ViewFaq view="heatstress" items={viewFaqItems("heatstress", "en")} lang="en" />
     </div>
   );
 }

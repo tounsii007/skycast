@@ -149,10 +149,22 @@ COPY --from=build --chown=app:app /app/public ./public
 COPY --from=build --chown=app:app /app/scripts ./scripts
 USER app
 EXPOSE 3000
-# Lightweight liveness probe (no curl in alpine node image — use node). Targets the
-# dependency-free /api/healthz — the old /api/map/anchors target needs Postgres, which
-# the DB-less `frontend` tier lacks, so it logged a spurious error every 15s AND would
-# have hidden a real DB outage behind a graceful-degrade 200.
-HEALTHCHECK --interval=15s --timeout=5s --start-period=20s --retries=5 \
-  CMD node -e "fetch('http://127.0.0.1:'+(process.env.PORT||3000)+'/api/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+# Liveness probe. Targets the dependency-free /api/healthz — the old /api/map/anchors target
+# needs Postgres, which the DB-less `frontend` tier lacks, so it logged a spurious error every
+# 15s AND would have hidden a real DB outage behind a graceful-degrade 200.
+#
+# THE PROBE IS A SCRIPT, NOT A `node -e` ONE-LINER (05.10.2026). Starting a node per check
+# measures the HOST'S MEMORY PRESSURE, not the app: the same command took 0,08 s at 12:18 UTC
+# and 37,5 s at 11:04 UTC with 3,8 GB in swap, and at a 25s timeout Docker scores that as a
+# failure on a container that is serving. scripts/health-probe.sh carries the full measurement;
+# its fast path is a file-age test (one busybox, no process start) and only a stale heartbeat
+# costs an HTTP request — via busybox `wget`, which IS in this image. It is `curl` that is
+# missing, and the old parenthetical here ("no curl — use node") drew the wrong conclusion from
+# that: wget was there the whole time.
+#
+# THESE TIMINGS ARE WHAT THE `backend` TIER RUNS. It has no healthcheck override in
+# docker-compose.yml, so it inherited this block — including, until today, the 5s timeout that
+# v1.37.45 had already diagnosed as wrong for the `frontend` and fixed only there.
+HEALTHCHECK --interval=15s --timeout=10s --start-period=60s --retries=2 \
+  CMD sh /app/scripts/health-probe.sh
 CMD ["node", "server.js"]

@@ -24,7 +24,7 @@ import { useForecastDataOptional } from "@/lib/forecast-context";
 import { useLocale } from "@/lib/i18n";
 import { useGeolocate } from "@/lib/use-geolocate";
 import { myLocationLabel } from "@/lib/my-location-label";
-import { localizedCity } from "@/lib/place-i18n";
+import { localizedCity, usePlaceNames } from "@/lib/place-i18n-client";
 import { tint } from "@/lib/colors";
 import { NAV_TONES, viewIconFor } from "@/components/shell/nav-items";
 import { NavIcon } from "@/components/shell/NavIcon";
@@ -55,6 +55,9 @@ export function ViewMyPlace({
 }) {
   const { place, resolved, setPlace } = useLocation();
   const { code } = useLocale();
+  // Die Ortsnamen kommen aus der nach Sprache geschnittenen Scheibe (siehe place-i18n-client):
+  // dieser Haken zeichnet neu, sobald sie liegt. Ohne ihn bliebe der lateinische Name stehen.
+  usePlaceNames();
   const { locate, status } = useGeolocate();
   const tone = viewIconFor(view)?.tone ?? "brand";
   const accent = NAV_TONES[tone];

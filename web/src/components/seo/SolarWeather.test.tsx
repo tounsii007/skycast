@@ -139,7 +139,13 @@ describe("SolarWeather page (SSR)", () => {
 
   it("renders localized German copy end to end", async () => {
     const html = await render({ withSatellite: true, lang: "de" });
-    expect(html).toContain("Solar-Prognose für Berlin");
+    // 1310c2ec (v1.39.64) hat das Produktwort gemessen gewechselt: „solarwetter " schlaegt in der
+    // Autovervollstaendigung Staedte vor, „solar prognose <stadt>" gibt NICHTS. Die H1 kommt seit
+    // dem aus `ANSICHT_H1` in de-city-copy.ts und nicht mehr aus `solar.h1` der gemeinsamen
+    // Vorlage — die traegt das alte Wort weiter, weil sie auch /de/solar-weather/italy/rome
+    // bedient. Darum die VOLLE H1 samt Land: der alte Erwartungswert war ein Praefix und haette
+    // ein verlorenes `{country}` am Ende nicht gesehen.
+    expect(html).toContain("Solarwetter für Berlin, Germany");
     expect(html).toContain("Wolkenverlust");
     expect(html).toContain("Bestes Fenster für Eigenverbrauch");
     expect(html).toContain("Performance Ratio"); // German PV usage keeps the English term, capitalised

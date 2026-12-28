@@ -4,6 +4,7 @@ import { isSeoLang } from "@/lib/seo/i18n-seo";
 import { localizedViewMetadata } from "@/lib/seo/app-view-meta";
 import { PageHeading } from "@/components/shell/PageHeading";
 import { ViewIntro } from "@/components/seo/ViewIntro";
+import { HubGuide } from "@/components/seo/HubGuide";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
@@ -13,6 +14,7 @@ import { HubPlaceNow } from "@/components/seo/HubPlaceNow";
 import { PollenSeasonCalendar } from "@/components/seo/PollenSeasonCalendar";
 import { HubAirCities } from "@/components/seo/HubAirCities";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
+import { viewFaqItems, viewIntro } from "@/lib/seo/view-seo";
 
 // Localized pollen hub — the /<lang>/ twin of /pollen.
 //
@@ -46,6 +48,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     titleKey: "page.pollenTitle",
     descKey: "page.pollenDesc",
     path: "/pollen",
+    metaTitleView: "pollen",
     ogEyebrow: "Pollen & Allergy",
     ogSubtitle: "Grass · birch · ragweed · risk & outlook",
   });
@@ -69,8 +72,13 @@ export default async function LocalizedPollenHubPage({ params }: { params: Promi
       </div>
       <AdBanner />
       <AdMobileBanner />
-      <ViewIntro view="pollen" lang={lang} />
-      <ViewFaq view="pollen" lang={lang} />
+      {/* Der Lesehilfe-Block. Er stand bis zum 02.10.2026 nur auf der englischen Route und
+          war hartes Englisch, weshalb die lokalisierten Zwillinge rund die Haelfte ihres
+          Inhalts verloren (/de/air-quality 412 gegen 747 Woerter). Sprachen ohne eigene
+          Fassung bekommen ihn weiterhin nicht — lieber kein Block als ein englischer. */}
+      <HubGuide view="pollen" lang={lang} />
+      <ViewIntro view="pollen" intro={viewIntro("pollen", lang)} lang={lang} />
+      <ViewFaq view="pollen" items={viewFaqItems("pollen", lang)} lang={lang} />
       {/* Unten, bei der uebrigen Prosa (Nutzerwunsch 18.09.2026): oben gehoert der Platz
           den Messwerten. */}
       <PollenSeasonCalendar lang={lang} />

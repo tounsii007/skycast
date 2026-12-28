@@ -47,5 +47,5 @@ export default async function MountainsCountryPage({ params }: Props) {
     entries: data.peaks.map((e) => ({ name: e.name, lat: e.lat, lon: e.lon, elevationM: e.summitM })),
     lang: "en", vertical: "mountain", region: data.regionName, seedKey: `mountain:country:${country}`,
   });
-  return <MountainRegionHub lang="en" regionName={data.regionName} peaks={data.peaks} showCountry={data.showCountry} related={data.related} live={live.chips} liveLabel={live.chipLabel} prose={live.prose} />;
+  return <MountainRegionHub lang="en" regionName={data.regionName} peaks={data.peaks} showCountry={data.showCountry} related={data.related} live={live.chips} liveValues={live.values} liveLabel={live.chipLabel} prose={live.prose} />;
 }

@@ -21,32 +21,12 @@ import { ISLAND_REGION_SLUGS, localizeHolidayLabel } from "@/lib/seo/holiday-lab
 import { localizedDestinationName } from "@/lib/seo/destination-name";
 import type { City } from "@/lib/world-cities";
 
-// Established, already-known comparison URLs — kept as the canonical form for their pair.
-export const SHOWCASE_PAIRS = [
-  "london-vs-paris",
-  "new-york-city-vs-los-angeles",
-  "tokyo-vs-singapore",
-  "dubai-vs-doha",
-  "barcelona-vs-rome",
-];
-
-// Some showcase slugs are stored in NON-alphabetical order (e.g. "tokyo-vs-singapore", whose
-// canonical alphabetical form is "singapore-vs-tokyo") because that URL may already rank. Their
-// alphabetical twin is the SAME comparison and must consolidate onto the showcase URL — otherwise
-// BOTH get indexed self-canonical (duplicate content). This maps the alphabetical twin slug →
-// its showcase slug so the page canonicalizes the twin to the showcase form + noindexes it, and
-// isIndexableComparePair rejects the twin (it is represented by the showcase entry, which the
-// generator already emits in its place via the showcase skip-set).
-export const SHOWCASE_CANONICAL: Record<string, string> = (() => {
-  const m: Record<string, string> = {};
-  for (const s of SHOWCASE_PAIRS) {
-    const [a, b] = s.split("-vs-");
-    if (!a || !b) continue;
-    const bare = comparePairSlug(a, b);
-    if (bare !== s) m[bare] = s; // non-alphabetical showcase → alphabetical twin maps to it
-  }
-  return m;
-})();
+// SHOWCASE_PAIRS / SHOWCASE_CANONICAL liegen seit 04.10.2026 in lib/seo/compare-showcase, neben
+// der kuratierten Hub-Liste, die sie betreffen — diese Datei importiert `@/lib/db/seo` und ist
+// damit serverseitig, die Hub-Ansicht braucht sie aber auch. Re-Export, damit kein Aufrufer
+// umziehen muss.
+export { SHOWCASE_PAIRS, SHOWCASE_CANONICAL } from "./compare-showcase";
+import { SHOWCASE_PAIRS, SHOWCASE_CANONICAL, ALL_COMPARE_PAIRS } from "./compare-showcase";
 
 // Size of the global city pool that gets paired exhaustively. Keep this deliberately small:
 // 100 cities produce 4,950 unordered pairs, enough to cover internationally meaningful
@@ -118,13 +98,10 @@ async function topBySlug(): Promise<Map<string, City>> {
   // ambiguous name that a bigger same-name city would shadow, and no 404 URL can be emitted.
   // Only DESTINATION lists are eligible (home-city lists stay pop-guarded, e.g. bare "venice"
   // is left dropped because it can resolve to a larger US Venice).
-  const curatedDest = new Set<string>([
-    ...DE_HOLIDAY, ...UK_HOLIDAY, ...US_HOLIDAY, ...ISLANDS, ...ASIA_BEACH, ...FAMOUS,
-    ...NOMAD_POOL, ...SUNBELT_POOL, ...HONEYMOON_POOL, ...CITYBREAK_POOL,
-    // Verified destination-model slugs (islands/regions/resorts) so the holiday-pool pairs below
-    // resolve + become INDEXABLE. Each was live-verified to resolve to the intended place.
-    ...HOLIDAY_DESTS.map((d) => d.slug),
-  ]);
+  // Die Zielmenge steht jetzt als CURATED_DESTINATION_SLUGS neben der Registry (dieselben
+  // Listen, dieselbe Vereinigung) — sie ist die Grundgesamtheit, die
+  // holiday-slug-identity.guard.test.ts prueft, und ein Waechter kann nur pruefen, was er sieht.
+  const curatedDest = CURATED_DESTINATION_SLUGS;
   await Promise.all(
     [...curatedDest].map(async (s) => {
       if (m.has(s)) return;
@@ -263,13 +240,20 @@ const DE_HOLIDAY = [
   "hurghada", "sharm-el-sheikh", "marsa-alam", "dahab", "agadir", "marrakesh",
   "hammamet", "sousse", "monastir", "nabeul", "houmt-souk", "santa-cruz-de-tenerife",
   "arrecife", "malaga", "alicante", "benidorm", "marbella", "faro", "albufeira", "funchal",
-  "rodos", "kos", "corfu", "chania", "irakleio", "zakynthos", "mykonos", "naxos", "paros",
+  "rodos", "kos", "corfu", "chania", "irakleion", "zakynthos", "mykonos", "naxos", "paros",
   "dubrovnik", "split", "zadar", "rovinj", "rimini", "budva", "kotor", "varna",
   "paphos", "larnaca", "protaras", "westerland", "norderney",
-  // Menorca (mahon), Fuerteventura (puerto-del-rosario), Gran Canaria (las-palmas),
+  // Menorca (mahon), Fuerteventura (puerto-del-rosario), Gran Canaria
+  // (las-palmas-de-gran-canaria — der nackte `las-palmas` traegt ein Dorf in PANAMA mit 1.291
+  // Einwohnern, korrigiert 09.10.2026; die Praeambel der Registry nennt „las-palmas→MX" selbst
+  // als Falle, die Pools hatten den Slug nur nie nachgezogen),
   // Formentera, Santorini (fira), Bali (denpasar) + big-metro destinations Germans compare
-  // against (Miami, Geneva). Unambiguous, 200-verified; the resolve-guard drops any miss.
-  "mahon", "puerto-del-rosario", "las-palmas", "formentera", "fira", "denpasar", "miami", "geneva",
+  // against (Miami, Geneva). 200-verified; the resolve-guard drops any miss — DAS HEISST ABER
+  // NICHT, dass der Slug den gemeinten Ort trifft: er prueft nur, ob er UEBERHAUPT aufloest.
+  // `mahon` steht hier noch offen (Maó liegt unter 30.000 und damit unter der offline
+  // messbaren Grenze, waehrend die Registry-Praeambel „mahon→AR" als Falle nennt und fuer
+  // Menorca `ciutadella` benutzt) — siehe holiday-slug-identity.guard.test.ts, Kopf.
+  "mahon", "puerto-del-rosario", "las-palmas-de-gran-canaria", "formentera", "fira", "denpasar", "miami", "geneva",
 ];
 const UK_CITIES = ["london", "manchester", "birmingham", "liverpool", "glasgow", "edinburgh",
   "leeds", "sheffield", "bristol", "cardiff", "newcastle", "nottingham", "leicester", "belfast",
@@ -344,7 +328,7 @@ const PT_CITIES = ["lisbon", "porto", "braga", "coimbra", "amadora", "almada", "
   "matosinhos", "vila-nova-de-gaia", "barreiro", "loures", "odivelas", "viana-do-castelo",
   "portimao"];
 // Greek MAINLAND/major cities — the Greek ISLANDS (rodos, kos, corfu, mykonos, naxos, paros,
-// fira, chania, irakleio, zakynthos) already live in DE_HOLIDAY as destinations, so they're
+// fira, chania, irakleion, zakynthos) already live in DE_HOLIDAY as destinations, so they're
 // omitted here. One spelling per city (larissa, not larisa). resolve-guarded.
 const GR_CITIES = ["athens", "thessaloniki", "patras", "piraeus", "larissa", "volos", "ioannina",
   "kavala", "chalkida", "serres", "katerini", "kalamata", "trikala", "lamia", "komotini",
@@ -448,7 +432,7 @@ export const HOME_MARKETS: Array<[string[], string[]]> = [
 const ASIA_BEACH = ["krabi", "koh-samui", "hoi-an", "da-nang", "nha-trang", "sanya"];
 // The full holiday-destination pool (all resorts + islands, deduped) — paired with
 // EACH OTHER so destination-vs-destination decisions get indexed pages: "Mallorca vs
-// Kreta" (palma-vs-irakleio), "Antalya vs Hurghada", "Ibiza vs Mykonos", … These are
+// Kreta" (palma-vs-irakleion), "Antalya vs Hurghada", "Ibiza vs Mykonos", … These are
 // the highest-intent "which holiday spot?" comparisons, not just home-city × spot.
 const HOLIDAY_POOL = Array.from(new Set([...DE_HOLIDAY, ...UK_HOLIDAY, ...US_HOLIDAY, ...ISLANDS, ...ASIA_BEACH]));
 // Intent-driven audience pools — each paired WITHIN itself so the high-demand "which of these
@@ -457,7 +441,7 @@ const HOLIDAY_POOL = Array.from(new Set([...DE_HOLIDAY, ...UK_HOLIDAY, ...US_HOL
 // pop-scan cutoff). Kept as distinct pools (not one mega-pool) so we DON'T emit zero-intent
 // cross-pairs like "Phoenix vs Tbilisi".
 // #1 Relocation / digital-nomad hubs — "where to live/winter, climate compared".
-const NOMAD_POOL = ["lisbon", "barcelona", "valencia", "malaga", "funchal", "las-palmas",
+const NOMAD_POOL = ["lisbon", "barcelona", "valencia", "malaga", "funchal", "las-palmas-de-gran-canaria",
   "chiang-mai", "bangkok", "da-nang", "ho-chi-minh-city", "denpasar", "kuala-lumpur",
   "mexico-city", "medellin", "buenos-aires", "cape-town", "tbilisi", "istanbul", "budapest",
   "prague", "tallinn", "dubai", "tirana", "split", "canggu"];
@@ -467,7 +451,9 @@ const SUNBELT_POOL = ["phoenix", "scottsdale", "las-vegas", "san-diego", "los-an
   "charlotte", "raleigh", "nashville", "atlanta", "jacksonville", "denver"];
 // #3 Long-haul honeymoon / beach paradises — highest-intent "which dream island?" (Seychelles =
 // mahe; Bora Bora omitted — no unambiguous bare slug).
-const HONEYMOON_POOL = ["male", "denpasar", "port-louis", "mahe", "phuket", "zanzibar", "nadi",
+// Die Seychellen stehen als `anse-royale` hier, wie in der Registry: der naheliegende `mahe`
+// ist Mahē in Kerala (41.816, 11,7/75,53), 3.000 km daneben — korrigiert 09.10.2026.
+const HONEYMOON_POOL = ["male", "denpasar", "port-louis", "anse-royale", "phuket", "zanzibar", "nadi",
   "papeete", "colombo", "punta-cana"];
 // #4 European city-break rivals — weekend-trip "X vs Y" demand (sevilla, not the seville twin).
 const CITYBREAK_POOL = ["prague", "budapest", "vienna", "krakow", "amsterdam", "berlin", "lisbon",
@@ -530,6 +516,29 @@ export async function curatedComparePairs(): Promise<string[]> {
     const bare = comparePairSlug(a, b);
     out.push(SHOWCASE_CANONICAL[bare] ?? bare);
   };
+
+  // DIE KURATIERTEN HUB-PAARE ZUERST, und ungedeckelt.
+  //
+  // Der Hub zeigt zweiundzwanzig Paare als seine Auswahl. Ob sie im indexierbaren Korpus landen,
+  // hat bis zum 04.10.2026 niemand geprueft — gemessen an der Produktion antworteten SIEBEN
+  // davon mit `noindex, follow`. Die Listen waren schlicht unverbunden: die eine haendisch
+  // gepflegt, die andere generiert und budgetiert.
+  //
+  // Sie stehen vor dem Deckel, weil der Deckel die GENERIERTE Masse begrenzen soll, nicht eine
+  // Auswahl von zweiundzwanzig, die ein Mensch getroffen und auf einer Hub-Seite ausgestellt hat.
+  // `add` setzt dabei von selbst die richtige Richtung (SHOWCASE_CANONICAL) und ueberspringt, was
+  // der Ortsspeicher nicht aufloest.
+  {
+    const wasCapped = capped;
+    capped = false;
+    for (const p of ALL_COMPARE_PAIRS) {
+      const i = p.slug.indexOf("-vs-");
+      if (i < 0) continue;
+      const [x, y] = [p.slug.slice(0, i), p.slug.slice(i + 4)];
+      if (ok(x) && ok(y)) add(x, y);
+    }
+    capped = wasCapped;
+  }
 
   // Home market × destination. Two things happen here that did not before.
   //
@@ -816,8 +825,13 @@ const HOLIDAY_DEST_ROWS: Array<[string, string, string, string, HolidayTier]> = 
   ["palma", "Mallorca", "ES", "bal", 1], ["ibiza", "Ibiza", "ES", "bal", 1], ["formentera", "Formentera", "ES", "bal", 3],
   // Canaries (ES)
   ["santa-cruz-de-tenerife", "Tenerife", "ES", "can", 1], ["lanzarote", "Lanzarote", "ES", "can", 2], ["puerto-del-rosario", "Fuerteventura", "ES", "can", 2],
-  // Greek islands (GR)
-  ["irakleio", "Crete", "GR", "grk", 1], ["fira", "Santorini", "GR", "grk", 1], ["rodos", "Rhodes", "GR", "grk", 1], ["corfu", "Corfu", "GR", "grk", 2], ["mykonos", "Mykonos", "GR", "grk", 1], ["kos", "Kos", "GR", "grk", 2], ["zakynthos", "Zakynthos", "GR", "grk", 2], ["naxos", "Naxos", "GR", "grk", 3], ["paros", "Paros", "GR", "grk", 3], ["chania", "Chania", "GR", "grk", 3],
+  // Greek islands (GR) — Kreta ist `irakleion` (Heraklion, 137.154, 35,33/25,14) und NICHT
+  // `irakleio`: das ist Ηράκλειο Αττικής, ein Athener Nordvorort mit 49.642 Einwohnern, 325 km
+  // daneben. Bis 09.10.2026 stand der Vorort hier als Tier-1-Ziel „Crete", und kein Waechter
+  // konnte es sehen — der Resolve-Schutz fragt nur, OB ein Slug aufloest, und `irakleio` loest
+  // auf. Was ein Slug BEDEUTET, prueft jetzt holiday-slug-identity.guard.test.ts an den
+  // Koordinaten.
+  ["irakleion", "Crete", "GR", "grk", 1], ["fira", "Santorini", "GR", "grk", 1], ["rodos", "Rhodes", "GR", "grk", 1], ["corfu", "Corfu", "GR", "grk", 2], ["mykonos", "Mykonos", "GR", "grk", 1], ["kos", "Kos", "GR", "grk", 2], ["zakynthos", "Zakynthos", "GR", "grk", 2], ["naxos", "Naxos", "GR", "grk", 3], ["paros", "Paros", "GR", "grk", 3], ["chania", "Chania", "GR", "grk", 3],
   // Turkish Riviera (TR)
   ["antalya", "Antalya", "TR", "tur", 1], ["alanya", "Alanya", "TR", "tur", 2], ["side", "Side", "TR", "tur", 2], ["bodrum", "Bodrum", "TR", "tur", 2], ["marmaris", "Marmaris", "TR", "tur", 2], ["kemer", "Kemer", "TR", "tur", 3], ["fethiye", "Fethiye", "TR", "tur", 2],
   // Italian islands (IT)
@@ -919,6 +933,22 @@ const HOLIDAY_DEST_ROWS: Array<[string, string, string, string, HolidayTier]> = 
 ];
 export const HOLIDAY_DESTS: HolidayDest[] = HOLIDAY_DEST_ROWS.map(([slug, label, cc, cluster, tier]) => ({ slug, label, cc, cluster, tier }));
 const HOLIDAY_BY_SLUG = new Map<string, HolidayDest>(HOLIDAY_DESTS.map((d) => [d.slug, d]));
+/**
+ * JEDES kuratierte ZIEL-Slug: die Pools plus die Registry.
+ *
+ * Dieselbe Vereinigung, die `topBySlug` benutzt, um diese Slugs am Einwohner-Tor VORBEI in die
+ * Paarbildung zu heben — und genau deshalb die Grundgesamtheit, an der die Identitaet eines Slugs
+ * geprueft werden muss. Der vorhandene Schutz fragt nur, OB ein Slug aufloest; dass er auf den
+ * GEMEINTEN Ort aufloest, fragt niemand. Am 09.10.2026 zeigten drei von ihnen woanders hin
+ * (`irakleio` auf einen Athener Vorort statt auf Kreta, `las-palmas` auf ein Dorf in Panama,
+ * `mahe` nach Kerala). Die Menge ist exportiert, weil ein Waechter nur pruefen kann, was er sieht:
+ * siehe holiday-slug-identity.guard.test.ts.
+ */
+export const CURATED_DESTINATION_SLUGS: ReadonlySet<string> = new Set<string>([
+  ...CURATED_POOLS.flat(),
+  ...HOLIDAY_DESTS.map((d) => d.slug),
+]);
+
 
 /** Natural, LOCALIZED holiday label for a resolvable ISLAND/REGION slug ("Mallorca"/"Kreta"/"Крит"
  *  for palma) — used to relabel the compare page's title/heading for search intent. Returns undefined
@@ -952,9 +982,9 @@ export type HolidayComparePair = { pair: string; a: string; aLabel: string; aCc:
 // then the pool is filled algorithmically. Slugs are the verified registry slugs (labels attached
 // from the registry). Grouped: Mediterranean, winter-sun, long-haul, Australia/Pacific.
 const HOLIDAY_MARQUEE: Array<[string, string]> = [
-  ["palma", "irakleio"], ["palma", "rodos"], ["palma", "antalya"], ["palma", "faro"], ["palma", "santa-cruz-de-tenerife"],
-  ["ibiza", "mykonos"], ["mykonos", "fira"], ["irakleio", "rodos"], ["irakleio", "paphos"], ["paphos", "valletta"],
-  ["antalya", "irakleio"], ["funchal", "santa-cruz-de-tenerife"],
+  ["palma", "irakleion"], ["palma", "rodos"], ["palma", "antalya"], ["palma", "faro"], ["palma", "santa-cruz-de-tenerife"],
+  ["ibiza", "mykonos"], ["mykonos", "fira"], ["irakleion", "rodos"], ["irakleion", "paphos"], ["paphos", "valletta"],
+  ["antalya", "irakleion"], ["funchal", "santa-cruz-de-tenerife"],
   ["dubai", "hurghada"], ["dubai", "santa-cruz-de-tenerife"], ["dubai", "muscat"], ["hurghada", "sharm-el-sheikh"],
   ["hurghada", "marsa-alam"], ["hurghada", "santa-cruz-de-tenerife"], ["houmt-souk", "hurghada"],
   ["denpasar", "phuket"], ["denpasar", "koh-samui"], ["phuket", "krabi"], ["phuket", "koh-samui"], ["denpasar", "male"],

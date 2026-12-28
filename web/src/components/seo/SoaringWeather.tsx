@@ -3,6 +3,7 @@
 // forecast fields that matter to a free-flying pilot: the convective boundary-layer height (the
 // "thermal top" a thermal can climb to), instability (CAPE, lifted index), the day's best thermal
 // window, and wind at the 10 m / 925 hPa / 850 hPa flight levels. All copy localized.
+import { svCityCopy } from "@/lib/seo/sv-city-copy";
 import { ViewTitle } from "@/components/shell/ViewTitle";
 import { dtf } from "@/lib/intl-cache";
 import Link from "next/link";
@@ -31,6 +32,27 @@ import { AdsAllowedProvider } from "@/lib/ads/AdsAllowedContext";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { ViewHero } from "@/components/seo/ViewHero";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
+import { deCityCopy } from "@/lib/seo/de-city-copy";
+import { daCityCopy } from "@/lib/seo/da-city-copy";
+import { frCityCopy } from "@/lib/seo/fr-city-copy";
+import { maghrebCityCopy } from "@/lib/seo/maghreb-city-copy";
+import { nlCityCopy } from "@/lib/seo/nl-city-copy";
+import { fiCityCopy } from "@/lib/seo/fi-city-copy";
+import { plCityCopy } from "@/lib/seo/pl-city-copy";
+import { jaCityCopy } from "@/lib/seo/ja-city-copy";
+import { ptCityCopy } from "@/lib/seo/pt-city-copy";
+import { brCityCopy } from "@/lib/seo/br-city-copy";
+import { lusoCityCopy } from "@/lib/seo/lusofonia-city-copy";
+import { itCityCopy } from "@/lib/seo/it-city-copy";
+import { esCityCopy } from "@/lib/seo/es-city-copy";
+import { elCityCopy } from "@/lib/seo/el-city-copy";
+import { trCityCopy } from "@/lib/seo/tr-city-copy";
+import { ruCityCopy } from "@/lib/seo/ru-city-copy";
+import { usCityCopy } from "@/lib/seo/us-city-copy";
+import { gbCityCopy } from "@/lib/seo/gb-city-copy";
+import { capitalCityCopy } from "@/lib/seo/capital-city-copy";
+import { naCityCopy } from "@/lib/seo/nafrica-en-city-copy";
+import { auCityCopy } from "@/lib/seo/au-city-copy";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
 import { strengthOf, type SoaringHour } from "@/lib/soaring-server";
@@ -39,7 +61,7 @@ import { flightWindVerdict, strongShear } from "@/lib/seo/soaring-wind";
 import type { AirVerdict } from "@/lib/seo/air-guidance";
 import { Clock3, TrendingUp, ArrowRight } from "lucide-react";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
-import { numRange } from "@/lib/i18n-punctuation";
+import { numRange, labelSep } from "@/lib/i18n-punctuation";
 
 const SOAR = "#f0a04b"; // warm thermal accent
 
@@ -192,7 +214,7 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
       if (last && last.k === k) last.to = h.time;
       else spans.push({ k, from: h.time, to: h.time });
     });
-    return spans.map((sp) => `${p(`strength.${sp.k}`)}: ${numRange(hhmm(sp.from), hhmm(sp.to), lang)}`).join(". ");
+    return spans.map((sp) => `${p(`strength.${sp.k}`)}${labelSep(lang)}${numRange(hhmm(sp.from), hhmm(sp.to), lang)}`).join(". ");
   })();
 
   const profileCols: ScrubCol[] = chartHours.map((h, i) => ({
@@ -221,6 +243,104 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
   // Evergreen, per-place context (place-sun-geometry.ts) — see city-vertical-context.ts.
   const shearWarn = strongShear(windBands[0]?.v ?? null, windBands[2]?.v ?? null);
   const sunContext = cityVerticalContext("soaring", lang as never, city);
+  // Deutscher Zusatzabsatz, nur für deutsche Orte auf der deutschen Fassung dieser Seite
+  // (lib/seo/de-city-copy). Gibt überall sonst undefined zurück; ViewProse verwirft das.
+  const deContext = deCityCopy("soaring", lang, city);
+  // Dansk afsnit, kun for danske steder paa den danske udgave af denne side
+  // (lib/seo/da-city-copy). Overalt ellers undefined, og ViewProse kasserer det.
+  const daContext = daCityCopy("soaring", lang, city);
+  // English extra paragraph, only for US places on the English version of
+  // this page (lib/seo/us-city-copy). Undefined everywhere else, and the
+  // caller drops that, so at worst a paragraph is missing.
+  const usContext = usCityCopy("soaring", lang, city);
+  // English paragraph for UK places on the English version of this page only
+  // (lib/seo/gb-city-copy). It speaks this view's own MEASURED BRITISH product word, which is
+  // not always the American one — "rain radar" rather than "radar", birch and grass rather
+  // than ragweed, fourteen days rather than ten — and it names the county and the nation, which
+  // every competitor title carries and ours carried nowhere. Undefined everywhere else,
+  // including London, which capital-city-copy already owns, and the caller drops that.
+  const gbContext = gbCityCopy("soaring", lang, city);
+  // English paragraph for the world's capitals and the curated world cities, on the English
+  // version of this page only (lib/seo/capital-city-copy). It speaks this view's own measured
+  // English product word and names the country, which Trends ranks as a primary query modifier
+  // ("portugal lisbon weather" at 100). Undefined everywhere else — including US places, which
+  // us-city-copy above already owns — and ViewProse drops that.
+  const capContext = capitalCityCopy("soaring", lang, city);
+  // And the same for Egypt, Libya, Mauritania and Western Sahara, on the English page: the
+  // paragraph names the governorate or district — which every competitor carries in its title
+  // and which appears nowhere on our pages — and the word this view actually owns. The gate is
+  // English PLUS one of those four countries, so it cannot fire anywhere else, and the capital
+  // layer above keeps Cairo, Tripoli, Nouakchott and Laayoune. See lib/seo/nafrica-en-city-copy.
+  const naContext = naCityCopy("soaring", lang, city);
+  // And the same for Australian places on the English version of this page
+  // (lib/seo/au-city-copy). It speaks this view's own MEASURED AUSTRALIAN product word —
+  // "bushfire" rather than "wildfire", "flood map", "rain radar" and its loop, "UV rating",
+  // "rainfall totals" — and names the state, which every national competitor's title carries
+  // and ours carried nowhere. Undefined everywhere else, including the capitals layer's own
+  // places, which now refuses Australia; ViewProse drops undefined.
+  const auContext = auCityCopy("soaring", lang, city);
+  // Paragraphe français, uniquement pour les communes françaises sur la version
+  // française de cette page (lib/seo/fr-city-copy). undefined partout ailleurs, et
+  // l'appelant l'écarte, donc au pire il manque un paragraphe.
+  const frContext = frCityCopy("soaring", lang, city);
+  // Et le paragraphe français des villes du Maghreb, même porte et même raison : langue `fr`
+  // ET Maroc, Algérie ou Tunisie. Il nomme la région, la wilaya ou le gouvernorat — l'entité
+  // par laquelle ce marché trie ses lieux — et le mot propre à cette vue. Voir
+  // lib/seo/maghreb-city-copy. Les deux portes françaises sont disjointes par construction :
+  // fr-city-copy exige un territoire français, celle-ci les exclut.
+  const maghrebContext = maghrebCityCopy("soaring", lang, city);
+  const ptContext = ptCityCopy("soaring", lang, city);
+  const brContext = brCityCopy("soaring", lang, city);
+  const lusoContext = lusoCityCopy("soaring", lang, city);
+  // E lo stesso per le localita italiane sulla versione italiana: il paragrafo nomina la
+  // regione — l'entita con cui il mercato italiano ordina i luoghi — e parla la parola
+  // italiana misurata di questa vista. Vedi lib/seo/it-city-copy.
+  const itContext = itCityCopy("soaring", lang, city);
+  // Nederlandse alinea, uitsluitend voor plaatsen in Nederland op de Nederlandse versie
+  // van deze pagina (lib/seo/nl-city-copy). Overal elders undefined, en de aanroeper laat
+  // haar dan weg — in het slechtste geval ontbreekt er dus een alinea.
+  const nlContext = nlCityCopy("soaring", lang, city);
+  // Polski akapit, wyłącznie dla polskich miejscowości na polskiej wersji tej strony
+  // (lib/seo/pl-city-copy). Wszędzie indziej undefined, a wywołujący wtedy go pomija — w
+  // najgorszym razie brakuje więc akapitu, nigdy nie pojawia się akapit błędny.
+  const plContext = plCityCopy("soaring", lang, city);
+  // Finnischer Absatz, nur fuer finnische Orte auf der finnischen Fassung dieser Seite
+  // (lib/seo/fi-city-copy). Die gemeinsame finnische Reihe sagt „16 päivän ennuste" — ein
+  // Horizontwort, das in NULL von 199 gemessenen Autovervollstaendigungslisten vorkommt;
+  // gesucht werden 10 vrk und 15 vrk. undefined ueberall sonst, und ViewProse verwirft das.
+  const fiContext = fiCityCopy("soaring", lang, city);
+  // Y el párrafo español para los municipios españoles, con la misma puerta: lengua `es`
+  // Y país ES. Fuera de ahí devuelve undefined y ViewProse lo descarta.
+  const esContext = esCityCopy("soaring", lang, city);
+  // Japanischer Absatz, nur fuer japanische Orte auf der japanischen Fassung
+  // (lib/seo/ja-city-copy). Die gemeinsame Vorlage sagte 16日間 — ein Fenster, das in
+  // NULL von 132 gemessenen Autovervollstaendigungslisten vorkommt. undefined
+  // ueberall sonst, und ViewProse verwirft das.
+  const jaContext = jaCityCopy("soaring", lang, city);
+  // Και το ίδιο για τους ελληνικούς τόπους στην ελληνική έκδοση. Η παράγραφος ηλιακής
+  // γεωμετρίας βγαίνει από το γεωγραφικό πλάτος ΜΟΝΟ, άρα δύο πόλεις στον ίδιο παράλληλο
+  // έμπαιναν στα αποτελέσματα με την ίδια περίοδο και χωρίς καμία ελληνική λέξη του
+  // αντικειμένου. Ο νομός, ο τύπος κλίματος και η λέξη της όψης μπαίνουν από εδώ.
+  // undefined σε κάθε άλλη γλώσσα και κάθε άλλη χώρα. Δες lib/seo/el-city-copy.
+  const elContext = elCityCopy("soaring", lang, city);
+  // Und der russische Absatz fuer russische Orte auf der russischen Fassung. Derselbe
+  // Grund wie bei den Schwesterschichten und ein eigener dazu: der sonnengeometrische
+  // Absatz kommt aus dem BREITENGRAD allein, und 767 von 813 russischen Seiten druckten
+  // ihren Ortsnamen ueberdies LATEINISCH. Tor: Sprache `ru` UND Land RU. Siehe
+  // lib/seo/ru-city-copy; ueberall sonst undefined, und ViewProse verwirft das.
+  const ruContext = ruCityCopy("soaring", lang, city);
+  // Och den svenska paragrafen, för svenska orter på den svenska versionen av den här sidan
+  // (lib/seo/sv-city-copy). Den talar vyns egna MÄTTA svenska produktord — `regnradar`,
+  // `pollenprognos` med björkens årscykel i stället för en uppräkning av datalagren,
+  // i stället för `klimat`, `soltimmar` med december som det ord marknaden faktiskt lägger
+  // till — och den nämner LÄNET, som varje svensk konkurrent bär och som våra sidor inte
+  // nämnde någonstans i löpande text. undefined överallt annars, Finland och Åland
+  // inräknade, och ViewProse kastar bort det.
+  const svContext = svCityCopy("soaring", lang, city);
+  // Ve Turk yerlerinin Turkce sayfasi. Bu gorunumler bugune kadar enlemden turetilmis
+  // ORTAK bir paragrafi tasiyordu — iki sayisi degismis ayni cumle. undefined her baska
+  // dil ve ulkede atlanir. Bkz. lib/seo/tr-city-copy.
+  const trContext = trCityCopy("soaring", lang, city);
   return (
     <AdsAllowedProvider value={cityMicroNicheIndexableLang(city, lang)}>
     <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6">
@@ -240,32 +360,32 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
       {/* ── Now: thermal top, strength, energy, wind ────────────────────────── */}
       {/* Die Karte traegt die Bewertung: ein Schleier in der Farbe der Thermikstufe, damit
           "schwach" und "stark" sich vor der ersten Zahl unterscheiden. */}
-      <section className="relative overflow-hidden rounded-3xl glass p-5" aria-label={p("nowHeading")}>
+      <section className="relative overflow-hidden rounded-3xl glass p-5" aria-labelledby="soaring-weather-now-heading">
         <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-36" style={{ background: `linear-gradient(to bottom, ${tint(curColor, 14)}, transparent)` }} />
-        <h2 className="relative mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
+        <h2 id="soaring-weather-now-heading" className="relative mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
         <div className="relative grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <HoverTip className="block" ariaLabel={p("thermalTop")} tip={{ label: p("thermalTop"), value: m(cur.thermalTopM), sub: p("thermalTopNote"), accent: SOAR }}>
+          <HoverTip className="block" ariaLabel={[`${p("thermalTop")}${labelSep(lang)}${m(cur.thermalTopM)}`, cur.cloudBaseM != null ? `${p("cloudBase")}${labelSep(lang)}${m(cur.cloudBaseM)}` : null].filter(Boolean).join(" · ")} tip={{ label: p("thermalTop"), value: m(cur.thermalTopM), sub: p("thermalTopNote"), accent: SOAR }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("thermalTop")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{m(cur.thermalTopM)}</div>
-              {cur.cloudBaseM != null && <div className="mt-0.5 text-[11px] text-ink-dim">{p("cloudBase")}: {m(cur.cloudBaseM)}</div>}
+              {cur.cloudBaseM != null && <div className="mt-0.5 text-[11px] text-ink-dim">{p("cloudBase")}{labelSep(lang)}{m(cur.cloudBaseM)}</div>}
             </div>
           </HoverTip>
-          <HoverTip className="block" ariaLabel={p("strength.label")} tip={{ label: p("strength.label"), value: strengthLabel(cur.strength), sub: p("strengthNote"), accent: SOAR }}>
+          <HoverTip className="block" ariaLabel={`${p("strength.label")}${labelSep(lang)}${strengthLabel(cur.strength)}`} tip={{ label: p("strength.label"), value: strengthLabel(cur.strength), sub: p("strengthNote"), accent: SOAR }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("strength.label")}</div>
               <div className="mt-1 text-2xl font-semibold" style={{ color: curColor }}>{strengthLabel(cur.strength)}</div>
             </div>
           </HoverTip>
-          <HoverTip className="block" ariaLabel={p("instability")} tip={{ label: p("instability"), value: `${n(cur.cape)} J/kg`, sub: p("instabilityNote"), accent: ACCENTS.info }}>
+          <HoverTip className="block" ariaLabel={[`${p("instability")}${labelSep(lang)}${n(cur.cape)} J/kg`, `${p("liftedIndex")}${labelSep(lang)}${n(cur.liftedIndex, 1)}`, cinNow != null && cinNow >= 25 ? `${soarUi(lang, "cin")}${labelSep(lang)}${n(cinNow)} J/kg` : null].filter(Boolean).join(" · ")} tip={{ label: p("instability"), value: `${n(cur.cape)} J/kg`, sub: p("instabilityNote"), accent: ACCENTS.info }}>
             <div className="metric-tile px-3.5 py-3">
               <div className="text-[11px] font-medium text-ink-dim">{p("instability")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.cape)} <span className="text-xs font-normal text-ink-dim">J/kg</span></div>
-              <div className="mt-0.5 text-[11px] text-ink-dim">{p("liftedIndex")}: {n(cur.liftedIndex, 1)}</div>
+              <div className="mt-0.5 text-[11px] text-ink-dim">{p("liftedIndex")}{labelSep(lang)}{n(cur.liftedIndex, 1)}</div>
               {/* Der Deckel: ohne ihn ausgeloest zu haben, nuetzt die beste Grenzschicht nichts.
                   cin liegt je Stunde vor und stand bisher nirgends. */}
               {cinNow != null && cinNow >= 25 && (
-                <div className="mt-0.5 text-[11px] font-medium" style={{ color: ACCENTS.warn }}>{soarUi(lang, "cin")}: {n(cinNow)} J/kg</div>
+                <div className="mt-0.5 text-[11px] font-medium" style={{ color: ACCENTS.warn }}>{soarUi(lang, "cin")}{labelSep(lang)}{n(cinNow)} J/kg</div>
               )}
             </div>
           </HoverTip>
@@ -297,8 +417,8 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
       </section>
 
       {/* ── Thermal profile through the day (the hero chart) ─────────────────── */}
-      <section className="rounded-3xl glass p-5" aria-label={p("profileHeading")}>
-        <h2 className="mb-1 text-sm font-semibold text-ink">{p("profileHeading")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="soaring-weather-profile-heading">
+        <h2 id="soaring-weather-profile-heading" className="mb-1 text-sm font-semibold text-ink">{p("profileHeading")}</h2>
         <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("profileNote")}</p>
         <ScrubOverlay ariaLabel={p("profileHeading")} cols={profileCols} className="w-full">
           <div className="relative h-40 w-full" dir="ltr">
@@ -359,7 +479,7 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
         </div>
         <div className="mt-2 flex justify-between text-[10px] text-ink-dim" dir="ltr">
           <span>{chartHours.length ? hhmm(chartHours[0].time) : ""}</span>
-          <span>{p("thermalTop")} (m) · {p("peak")}: {m(maxBL)}</span>
+          <span>{p("thermalTop")} (m) · {p("peak")}{labelSep(lang)}{m(maxBL)}</span>
           <span>{chartHours.length ? hhmm(chartHours[chartHours.length - 1].time) : ""}</span>
         </div>
       </section>
@@ -367,8 +487,8 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
       <AdInArticle />
 
       {/* ── Wind at flight levels ───────────────────────────────────────────── */}
-      <section className="rounded-3xl glass p-5" aria-label={p("windHeading")}>
-        <h2 className="mb-1 text-sm font-semibold text-ink">{p("windHeading")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="soaring-weather-wind-heading">
+        <h2 id="soaring-weather-wind-heading" className="mb-1 text-sm font-semibold text-ink">{p("windHeading")}</h2>
         <p className="mb-4 text-[12px] leading-relaxed text-ink-dim">{p("windNote")}</p>
         {/* Jede Ebene traegt ihre Einordnung (siehe lib/seo/soaring-wind): drei nackte Zahlen
             ueberliessen dem Leser genau die Entscheidung, wegen der er hier ist. Die Woerter
@@ -396,9 +516,9 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
             wird zerrissen und der Versatz gross. Ohne neues Wort — zwei Zahlen und ein Pfeil. */}
         {shearWarn && (
           <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px]" style={{ color: WIND_VERDICT_COLOR.avoid }}>
-            <span className="tnum">{p("windSurface")}: {n(windBands[0].v)}</span>
+            <span className="tnum">{p("windSurface")}{labelSep(lang)}{n(windBands[0].v)}</span>
             <ArrowRight className="size-3.5 shrink-0" aria-hidden="true" />
-            <span className="tnum font-semibold">{p("wind850")}: {n(windBands[2].v)} {speedUnit("metric", lang)}</span>
+            <span className="tnum font-semibold">{p("wind850")}{labelSep(lang)}{n(windBands[2].v)} {speedUnit("metric", lang)}</span>
           </p>
         )}
       </section>
@@ -426,7 +546,7 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
 
 
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[sunContext]} />
+      <ViewProse paragraphs={[sunContext, deContext, usContext, gbContext, frContext, maghrebContext, ptContext, brContext, lusoContext, capContext, naContext, auContext, nlContext, plContext, fiContext, itContext, esContext, jaContext, elContext, ruContext, svContext, trContext, daContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

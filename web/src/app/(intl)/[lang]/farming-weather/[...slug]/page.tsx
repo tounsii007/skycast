@@ -1,4 +1,8 @@
 import type { Metadata } from "next";
+import { frViewTitle } from "@/lib/seo/fr-city-copy";
+import { daViewTitle } from "@/lib/seo/da-city-copy";
+import { nlViewTitle } from "@/lib/seo/nl-city-copy";
+import { plViewTitle } from "@/lib/seo/pl-city-copy";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
@@ -43,7 +47,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // The heading carries the region for same-name places (place-disambiguation.ts); the <title>
   // has to match it, or the SERP row stays as ambiguous as the page used to be.
   const cityTitle = cityLabelWithRegion(cityLoc, city, lang);
-  const title = ps(lang, "farming.metaTitle", { city: cityTitle });
+    // Et le titre français des communes françaises, qui est la seule vue où le CODE POSTAL a été
+  // mesuré dans le titre : sur « météo agricole reims » (08.10.2026), DIX résultats sur dix
+  // écrivent « (51100) », et toutes les recherches associées sont des horizons — 10 jours, 15
+  // jours, heure par heure — pas une grandeur agronomique. Le titre commun promettait
+  // « température du sol, humidité et bilan hydrique ». Voir lib/seo/fr-city-copy.
+  // En de Nederlandse titel: `landbouwweer` blijft leiden (BASF voert het zelf), maar de
+  // GEVRAAGDE maat is `bodemtemperatuur` — KNMI, Meteo Noord West en Aaltjesonline voeren
+  // haar alle drie — en die stond met 63 eenheden achter de kap. Zie lib/seo/nl-city-copy.
+  const title = frViewTitle("farming", cityTitle, lang, city)
+    ?? nlViewTitle("farming", cityTitle, lang, city)
+    ?? plViewTitle("farming", cityTitle, lang, city)
+    ?? daViewTitle("farming", cityTitle, lang, city)
+    ?? ps(lang, "farming.metaTitle", { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.
   const description = cityVerticalDescription("farming", lang, city, ps(lang, "farming.metaDesc", { city: cityLoc, country: countryLoc }));

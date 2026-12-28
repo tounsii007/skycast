@@ -57,10 +57,18 @@ export function paren(inner: string, lang: string): string {
   return p ? `${p[0]}${inner}${p[1]}` : ` (${inner})`;
 }
 
-/** `Etikett: Wert` innerhalb eines Satzes, im Japanischen mit dem vollbreiten Doppelpunkt. */
+/**
+ * `Etikett: Wert` innerhalb eines Satzes, im Japanischen mit dem vollbreiten Doppelpunkt
+ * und im Französischen mit dem geschützten Leerzeichen davor.
+ *
+ * Für die schmale Zeile unter einem Wert und für ein aria-label ist `labelSep` unten
+ * zuständig — dort bleibt Japanisch beim halbbreiten Doppelpunkt, siehe die Begründung
+ * am Ende dieser Datei.
+ */
 export function labelColon(label: string, value: string, lang: string): string {
   const c = COLON[lang];
-  return c ? `${label}${c}${value}` : `${label}: ${value}`;
+  if (c) return `${label}${c}${value}`;
+  return `${label}${labelSep(lang)}${value}`;
 }
 
 /** Separator for compact labels, including the French protected space. */
@@ -116,4 +124,58 @@ export function numRange(from: string | number, to: string | number, lang: strin
 export function wideRange(from: string | number, to: string | number, lang: string): string {
   const d = rangeDash(lang);
   return d === "–" ? `${from} ${d} ${to}` : `${from}${d}${to}`;
+}
+
+// ── Die Fuge zwischen Etikett und Wert ──────────────────────────────────────
+//
+// Dieselbe Falle wie bei `listJoin` oben, eine Ebene tiefer: 164 Stellen in 40 Bauteilen —
+// und zwei weitere unter src/lib — setzen „Etikett: Wert" erst beim Rendern zusammen, und
+// das Fugenzeichen stand als ASCII `": "` fest im JSX:
+//
+//     {cur.cloudBaseM != null && <div ...>{p("cloudBase")}: {m(cur.cloudBaseM)}</div>}
+//
+// Das Franzoesische setzt vor den Doppelpunkt ein GESCHUETZTES Leerzeichen, damit kein
+// Zeilenumbruch ihn an den Zeilenanfang stellt — „Base des nuages : 1 750 m", nicht
+// „Base des nuages: 1 750 m". Die Regel ist dieselbe, die `scripts/lib/wc-typography.mjs`
+// beim Zusammenbauen der Tabellen anwendet, und `seo/typography.guard.test.ts` haelt die
+// Tabellen seither bei 100 %.
+//
+// Warum es trotzdem jahrelang falsch auf dem Schirm stand: dieser Waechter liest seine
+// FILES-Liste, also die Sprachtabellen. Ein Doppelpunkt, den ein .tsx erst beim Rendern
+// anfuegt, liegt ausserhalb seines Bereichs — es gibt ihn als Literal nirgends. Die
+// Tabellen waren sauber, die Fuge war es nie.
+//
+// NUR fr. Unter den 34 ausgelieferten Sprachen ist es die einzige mit dieser Konvention;
+// wc-typography.mjs nennt genau sie, und Katalanisch folgt hier dem Spanischen (ohne
+// Leerzeichen). U+00A0 und nicht das schmale U+202F, weil das die Hausform ist: der
+// Waechter verlangt sie, seit die Stadtportraet-Chargen 01-18 mit der schmalen Form
+// aufgefallen sind.
+//
+// JAPANISCH bleibt hier beim halbbreiten ASCII-Doppelpunkt, anders als in `labelColon`
+// darueber. Das ist kein Versehen: die beiden Muttersprachler, die den vollbreiten
+// Doppelpunkt im SATZ bestaetigt haben, haben die aria-labels und die schmale Zeile unter
+// dem Wert ausdruecklich davon ausgenommen — „dort steht kein Satz, und die Zeile ist
+// breitenkritisch". Genau diese Stellen sind es hier: 11-px-Etiketten in Wertkarten und
+// gesprochene Namen. `labelColon` bleibt die Fuge fuer den Satz, `labelSep` die fuer die
+// Karte.
+
+/** Fuge vor dem Doppelpunkt, je Sprache. Fehlt die Sprache, gilt das blanke `": "`. */
+const LABEL_SEP: Record<string, string> = { fr: "\u00a0: " };
+
+/**
+ * Das Fugenzeichen zwischen einem lokalisierten Etikett und seinem Wert: „\u00a0: " im
+ * Franzoesischen, „: " sonst.
+ *
+ * Nimmt `lang` ODER ein BCP-47-Tag ("fr-FR") — die Diagramm-Bauteile reichen nur `tag`
+ * bzw. `bcp` durch, und ein Helfer, der daran vorbeigreift, waere genau die stille
+ * Luecke, die er schliessen soll (dieselbe Vorsichtsmassnahme wie in `rangeDash`).
+ *
+ * Bewusst das SEPARATOR-Zeichen und nicht ein `labelValue(etikett, wert, lang)`: an den
+ * meisten der 166 Stellen laeuft der Wert weiter („{s("period")}: {sec(p)} ·
+ * {dir(d)}"), und ein Fuegehelfer muesste den Rest in ein zweites Template klammern.
+ * Als Fuge bleibt der Eingriff eine Ersetzung — und der SICHTBARE Text und das
+ * zugehoerige aria-label bekommen garantiert dieselbe.
+ */
+export function labelSep(lang: string): string {
+  return LABEL_SEP[lang.split("-")[0]] ?? ": ";
 }

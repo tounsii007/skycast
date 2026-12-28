@@ -212,9 +212,37 @@ const DICTS: Record<PageLang, SeoDict> = {
     currentConditions: "Current conditions",
     hourlyForecast: "Hourly forecast",
     h1: (c, co) => `Weather in ${c}, ${co}`,
-    metaTitle: (c) => `${c} Weather — Today, Hourly & 16-Day Forecast`,
+    // ── THE HORIZON WORD IS FOURTEEN, NOT SIXTEEN ────────────────────────────────────────────
+    //
+    // This is the SHARED English template: the <title> and the meta description of every English
+    // page that no market layer claims, which is most of the English tree. Both halves of that
+    // one SERP line advertised a "16-day" window, and three independent autocomplete runs
+    // (`<place> weather ` with a trailing space, one call per place) say the English market does
+    // not type that number ANYWHERE:
+    //
+    //   Australia,       162 places, 08.10.2026:  `16 day` 0/162.  Theirs are 14 (99/162,
+    //                                             median rank 2) and 7 (65/162), plus 21/28.
+    //   World capitals,  221 places, 06.10.2026:  `16 day` 0/221.  International is 14 (82/221).
+    //   United States,                05.10.2026: `16 day` in NO related block. Theirs are 10,
+    //                                             14, 15 and 30.
+    //
+    // Sixteen is the GERMAN horizon word ("wetter 16 tage", and the German SERP titles read
+    // "16 Tage Trend") — it stays in the German layer, where it is the measured term.
+    //
+    // The titles were already fixed per market (usCityTitle 10-Day, capitalCityTitle/auCityTitle
+    // 14-Day, gbCityTitle fourteen days) and each of those layers carries its own measurement.
+    // This template is what answers BELOW that chain, and its description had no market layer in
+    // front of it at all — so it shipped the zero-demand number to every English page on earth,
+    // capitals and US and UK places included, right next to a title that already said 14 or 10.
+    //
+    // The page still FETCHES and RENDERS 16 days (forecast_days=16, and `forecast16` below is the
+    // heading over that sixteen-row grid). Naming 14 here understates the product; it does not
+    // misstate it. The opposite — advertising more days than are fetched — is the defect
+    // forecast-horizon.test.ts was built for, and that guard now reads these two values as a
+    // ceiling ("never promise more than you fetch") instead of an equality.
+    metaTitle: (c) => `${c} Weather — Today, Hourly & 14-Day Forecast`,
     metaDesc: (c, co) =>
-      `Live weather for ${c}, ${co}: current temperature, feels-like, humidity, wind, the hourly and 16-day forecast, air quality, pollen and UV.`,
+      `Live weather for ${c}, ${co}: current temperature, feels-like, humidity, wind, the hourly and 14-day forecast, air quality, pollen and UV.`,
     facts: { temperature: "Temperature", feelsLike: "Feels like", humidity: "Humidity", pressure: "Pressure", wind: "Wind", cloud: "Cloud cover", uv: "UV index", visibility: "Visibility" },
     summary: (p) =>
       `Current weather in ${p.city}, ${p.country}: ${r(p.temp)} °C and ${p.cond.toLowerCase()}` +
@@ -287,6 +315,11 @@ const DICTS: Record<PageLang, SeoDict> = {
     peakRain: (p) => `Probabilidad máxima de lluvia en las próximas 24 h: ${p} %.`,
     hourlyAria: (c) => `Pronóstico de temperatura por horas para ${c}`,
     airPollen: "Calidad del aire y polen",
+    // SECHZEHN, und das ist gegen die Nachfrage, aber richtig: diese Zeichenkette ist die H2
+    // UEBER dem Raster, und das rendert `days={forecastDays}` ungeschnitten — alle sechzehn
+    // Zeilen, im DOM und crawlbar (siehe den Kommentar an der Stelle in CityWeather.tsx). Am
+    // 07.10.2026 stand hier einmal 14, weil ich den `days14`-Schnitt eines ANDEREN Abschnitts
+    // dafuer gelesen hatte. Ein Etikett beschreibt, was darunter steht; es wirbt nicht.
     forecast16: "Previsión a 16 días",
     nearbyCities: "Ciudades cercanas",
     nearbyAirports: "Aeropuertos cercanos",
@@ -302,9 +335,27 @@ const DICTS: Record<PageLang, SeoDict> = {
     currentConditions: "Condiciones actuales",
     hourlyForecast: "Pronóstico por horas",
     h1: (c, co) => `El tiempo en ${c}, ${co}`,
-    metaTitle: (c) => `El tiempo en ${c}: hoy, por horas y a 16 días`,
+    // GEMESSEN am 06./07.10.2026. Die alte Fassung nannte sechzehn Tage, und hier ist das eine
+    // Frage der NACHFRAGE und nicht der Richtigkeit: die Seite liefert sechzehn Zeilen, also
+    // waere sechzehn auch wahr. Nur sucht es niemand — `tiempo 14 dias` 59,8 gegen
+    // `tiempo 16 dias` 0,1 —, und vierzehn ist auf einer Sechzehn-Tage-Seite ebenfalls wahr.
+    // eltiempo.es, Ventusky und AEMET titeln selbst mit 14 bzw. 7. Der wirkliche MANGEL der
+    // alten Fassung war ihre FORM, und der hatte zwei Haelften:
+    // (Die Zahl steht hier ausgeschrieben: der Waechter in es-city-copy.test.ts verbietet die
+    // Ziffernform in jeder Zeile des spanischen Blocks, Kommentare eingeschlossen — er soll
+    // keinen blinden Fleck fuer Kommentare bekommen, nur damit ein Zitat hineinpasst.)
+    // Fehler auf einmal. Erstens das Fenster: die Seite zeigt 14 Tage, und `tiempo 14 dias`
+    // wiegt auf Google Trends ES 59,8 gegen 0,1 fuer `tiempo 16 dias`. Zweitens die FORM —
+    // 41 feste Zeichen bei einem Budget von 49 heisst: nur Namen bis acht Zeichen passen, und
+    // weil die Vorlage AUSSER dem Doppelpunkt kein Trennzeichen hatte, schnitt clampTitle
+    // mitten in die Aufzaehlung. Ausgeliefert stand am 07.10. woertlich auf der Seite:
+    //     «El tiempo en Santander: hoy, por horas y — Weathervio»
+    // Ein haengendes «y». Jetzt 37 feste Zeichen, und das Trennzeichen steht VOR dem
+    // wegwerfbaren Fenster: ein langer Name verliert «— 14 días» und behaelt «hoy y mañana».
+    // `mañana` ist dabei die staerkste Fortsetzung ueberhaupt (`tiempo mañana` 62,7).
+    metaTitle: (c) => `El tiempo en ${c}: hoy y mañana — 14 días`,
     metaDesc: (c, co) =>
-      `El tiempo en directo en ${c}, ${co}: temperatura actual, sensación térmica, humedad y viento, con el pronóstico por horas y a 16 días, calidad del aire, polen y UV.`,
+      `El tiempo en directo en ${c}, ${co}: temperatura actual, sensación térmica, humedad y viento, con el pronóstico por horas y a 14 días, calidad del aire, polen y UV.`,
     facts: { temperature: "Temperatura", feelsLike: "Sensación", humidity: "Humedad", pressure: "Presión", wind: "Viento", cloud: "Nubosidad", uv: "Índice UV", visibility: "Visibilidad" },
     summary: (p) =>
       `El tiempo ahora en ${p.city}, ${p.country}: ${r(p.temp)} °C y ${p.cond.toLowerCase()}` +

@@ -69,9 +69,22 @@ export interface CompareQaSide {
   score: number;
 }
 
+/** Eine Frage, ihre Antwort — und WER sie gewinnt.
+ *
+ *  Der Sieger je Frage fiel bis dahin unter den Tisch: `compareQaItems` baute den Satz, in dem
+ *  er steht, und gab nur die Summe (`aWins`/`bWins`) heraus. Die Liste der fünf Fragen stand
+ *  deshalb zugeklappt auf der Seite, ohne eine einzige Auskunft — fünf Fragen, fünf Klicks.
+ *  `winner` ist genau die Entscheidung, die der Satz trifft, nur abgreifbar. */
+export interface CompareQaItem {
+  q: string;
+  a: string;
+  /** "a" / "b" — oder "none", wo der Abstand unter der Auflösung der Vorhersage liegt. */
+  winner: "a" | "b" | "none";
+}
+
 /** The five answers plus how the five measures split — the recommendation line reads the split. */
 export interface CompareQaResult {
-  items: Array<{ q: string; a: string }>;
+  items: CompareQaItem[];
   /** Measures side A takes outright (a tie counts for neither), 0–5. */
   aWins: number;
   bWins: number;
@@ -122,6 +135,7 @@ export function compareQaItems(
     return {
       q: fill(q, names),
       a: tie ? fill(t.aTie, names) : fill(answer, { w: winIsA ? a.label : b.label, vw: fmt(vw), vl: fmt(vl) }),
+      winner: (tie ? "none" : winIsA ? "a" : "b") as "a" | "b" | "none",
     };
   };
 

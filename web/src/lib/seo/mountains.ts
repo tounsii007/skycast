@@ -85,6 +85,11 @@ const SLUG_CONTINENT: Record<string, Mountain["continent"]> = Object.fromEntries
   Object.entries(CONTINENT_SLUG).map(([c, s]) => [s, c as Mountain["continent"]]),
 ) as Record<string, Mountain["continent"]>;
 
+/** Jeder Kontinent-Slug, den die Gipfel-Vertikale UEBERHAUPT bedienen kann — die Vokabel-Liste,
+ *  nicht die der Seiten, die das Mengentor passieren. `lib/seo/subhub-vocab.ts` haelt dieselbe Liste
+ *  als reine Zeichenketten fuer den Proxy nach; `subhub-vocab.test.ts` haelt beide gleich. */
+export const MOUNTAIN_CONTINENT_SLUGS: readonly string[] = Object.keys(SLUG_CONTINENT);
+
 export function continentSlug(c: Mountain["continent"]): string {
   return CONTINENT_SLUG[c];
 }

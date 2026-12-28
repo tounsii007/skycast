@@ -5,12 +5,19 @@
 // the per-city climate page's trend section. Server passes the annual means (serializable);
 // the diverging colour is computed here. Reduced-motion aware.
 import { m as motion, useReducedMotion } from "framer-motion";
+import { fmtNum } from "@/lib/units";
+import { labelSep } from "@/lib/i18n-punctuation";
 
 type Props = {
   stripes: { year: number; value: number }[];
   ariaLabel: string;
   firstLabel: string;
   lastLabel: string;
+  /** BCP-47-Tag der Seite. Das Dezimaltrennzeichen der Jahrestemperaturen gehoert der Sprache:
+   *  `toFixed(1)` schrieb bis v1.36.60 "10.4 °C" in den Streifen-Tooltip UND in die sr-only-
+   *  Tabelle darunter — in 28 Sprachen, die ein Komma schreiben. Die Tabelle wiegt dabei
+   *  schwerer als der Tooltip: sie ist der Text, den Vorleser und Crawler sehen. */
+  tag: string;
 };
 
 // RdBu-style 5-stop diverging ramp; t in [-1, 1] (negative = cooler, positive = warmer).
@@ -33,8 +40,9 @@ function divColor(t: number): string {
   return `rgb(${c(0)}, ${c(1)}, ${c(2)})`;
 }
 
-export function WarmingStripes({ stripes, ariaLabel, firstLabel, lastLabel }: Props) {
+export function WarmingStripes({ stripes, ariaLabel, firstLabel, lastLabel, tag }: Props) {
   const reduce = useReducedMotion();
+  const oneDp = (v: number) => fmtNum(v, tag, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const mean = stripes.reduce((s, d) => s + d.value, 0) / Math.max(1, stripes.length);
   const maxAbs = Math.max(0.1, ...stripes.map((d) => Math.abs(d.value - mean)));
 
@@ -53,7 +61,7 @@ export function WarmingStripes({ stripes, ariaLabel, firstLabel, lastLabel }: Pr
             key={d.year}
             className="h-full flex-1"
             style={{ background: divColor((d.value - mean) / maxAbs) }}
-            title={`${d.year}: ${d.value.toFixed(1)} °C`}
+            title={`${d.year}${labelSep(tag)}${oneDp(d.value)} °C`}
             {...(reduce ? {} : { variants: { hidden: { opacity: 0 }, show: { opacity: 1 } }, transition: { duration: 0.35 } })}
           />
         ))}
@@ -70,7 +78,7 @@ export function WarmingStripes({ stripes, ariaLabel, firstLabel, lastLabel }: Pr
           {stripes.map((d) => (
             <tr key={d.year}>
               <th scope="row">{d.year}</th>
-              <td>{d.value.toFixed(1)} °C</td>
+              <td>{oneDp(d.value)} °C</td>
             </tr>
           ))}
         </tbody>

@@ -1,4 +1,8 @@
 import type { Metadata } from "next";
+import { frViewTitle } from "@/lib/seo/fr-city-copy";
+import { daViewTitle } from "@/lib/seo/da-city-copy";
+import { fiViewTitle } from "@/lib/seo/fi-city-copy";
+import { plViewTitle } from "@/lib/seo/pl-city-copy";
 import { notFound } from "next/navigation";
 import { countryName } from "@/lib/seo/place-format";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
@@ -45,7 +49,29 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const countryLoc = localizedCountry(city.countryCode, lang, country);
   // Same-name places carry their region in the <title> here too — the river branch does not,
   // because a river's name is not ambiguous in the way a town's is.
-  const title = riverCity ? ps(lang, "flood.metaTitleRiver", { river: localizedRiverName(riverCity.slug ?? "", lang) }) : ps(lang, "flood.metaTitle", { city: cityLabelWithRegion(cityLoc, city, lang) });
+  // Et le français, pour la page de COMMUNE seulement — la page de rivière porte le nom du
+  // cours d'eau et pas celui d'un lieu. « perspectives » est la traduction d'« outlook » et ne
+  // survivait qu'à 1 % au clamp ; le mot que la recherche emploie est « vigilance crue ».
+  // Voir lib/seo/fr-city-copy (frViewTitle), qui dit aussi pourquoi « zone inondable » reste
+  // dehors : cette requête-là est institutionnelle et cette page ne la sert pas.
+  // A po polsku: wspólny szablon mówił „ryzyko powodzi, przepływ rzeki”, a zmierzone hasła są
+  // dwa i oba inne. W jednej serii Trendów PL `stan wody` 26,3 przy `zagrożenie powodziowe` 0,2,
+  // ale z nazwą miejscowości autouzupełnianie podpowiada właśnie „zagrożenie powodziowe” na
+  // MEDIANIE POZYCJI 1 w 11 z 22 list. Dlatego `stan wody` prowadzi, a drugie stoi za
+  // separatorem. Patrz lib/seo/pl-city-copy.
+  const title = riverCity
+    ? ps(lang, "flood.metaTitleRiver", { river: localizedRiverName(riverCity.slug ?? "", lang) })
+    : (plViewTitle("flood", cityLoc, lang, city)
+      ?? frViewTitle("flood", cityLabelWithRegion(cityLoc, city, lang), lang, city)
+      // Und auf Finnisch, wo die Flut SAISONAL gebunden ist: gemessen tragen `tulva` und
+      // `vedenkorkeus` je 22 von 30 Listen, und die finnische Frage ist die kevaettulva — die
+      // Schneeschmelze, nicht der Starkregen. Siehe lib/seo/fi-city-copy.
+      ?? fiViewTitle("flood", cityLabelWithRegion(cityLoc, city, lang), lang, city)
+      // Og på dansk, hvor ordet er OVERSVØMMELSE og ikke stormflod: Trends DK 6,53 mod 0,38.
+      // Stormfloden er mekanismen, oversvømmelsen er det ord, folk skriver. Se
+      // lib/seo/da-city-copy.
+      ?? daViewTitle("flood", cityLabelWithRegion(cityLoc, city, lang), lang, city)
+      ?? ps(lang, "flood.metaTitle", { city: cityLabelWithRegion(cityLoc, city, lang) }));
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.
   const description = cityVerticalDescription("flood", lang, city, ps(lang, "flood.metaDesc", { city: cityLoc, country: countryLoc }));

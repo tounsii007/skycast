@@ -10,7 +10,7 @@ import { AdBanner, AdMobileBanner } from "@/components/ads";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { OG_LOCALE, altLocales, localizedHreflang } from "@/lib/seo/i18n-seo";
-import { isViewTranslated } from "@/lib/seo/view-seo";
+import { isViewTranslated, viewFaqItems, viewIntro } from "@/lib/seo/view-seo";
 import { retireMetadata } from "@/lib/seo/retired-views";
 
 export const revalidate = 86400;
@@ -61,8 +61,8 @@ export default function ForecastConfidenceHubPage() {
       <ViewMyPlace view="confidence" segment="forecast-confidence" label={ps("en", "confidence.breadcrumb")} lang="en" />
       <AdBanner />
       <AdMobileBanner />
-      <ViewIntro view="confidence" lang="en" />
-      <ViewFaq view="confidence" lang="en" />
+      <ViewIntro view="confidence" intro={viewIntro("confidence", "en")} lang="en" />
+      <ViewFaq view="confidence" items={viewFaqItems("confidence", "en")} lang="en" />
       <ViewExplore view="confidence" lang="en" />
     </div>
   );

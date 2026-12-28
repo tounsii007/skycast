@@ -7,6 +7,7 @@
 // chrome from surfspot.*. English is canonical; untranslated languages fall back through ps().
 import Link from "next/link";
 import { dtf } from "@/lib/intl-cache";
+import { weekdayShortInPhrase } from "@/lib/weekday-in-phrase";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { WeatherExample } from "@/components/weather/WeatherExample";
 import { countryName, cityPath } from "@/lib/seo/place-format";
@@ -48,7 +49,8 @@ import { BCP47, isRtlLang, localizedHreflang, OG_LOCALE, type PageLang } from "@
 import { dayColumnLabel } from "@/lib/day-column";
 import { hasSurfSpotLocale } from "@/lib/seo/surfspot-i18n";
 import { SITE_URL } from "@/lib/site";
-import { wideRange } from "@/lib/i18n-punctuation";
+import { wideRange, labelSep } from "@/lib/i18n-punctuation";
+import { nlSurfSpotCopy } from "@/lib/seo/nl-beach-copy";
 
 const SEA = ACCENTS.teal;
 const SWELL = ACCENTS.info;
@@ -177,6 +179,10 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
 
   // Evergreen, per-break context: the swell-generating belt — see city-vertical-context.ts.
   const sunContext = cityVerticalContext("surf", lang as never, { name: spotName, lat: spot.lat, countryCode: spot.countryCode });
+  // Nederlandse alinea voor de twee Nederlandse surfplekken (lib/seo/nl-beach-copy). Zij kijkt
+  // bewust naar iets anders dan de strandalinea van dezelfde plaats: /beach-weather/domburg en
+  // /surf-spots/domburg staan één klik uit elkaar en mogen niet hetzelfde zeggen.
+  const nlContext = nlSurfSpotCopy(slug, lang, spot.countryCode, spotName);
 
   const updatedIso = new Date().toISOString();
 
@@ -211,7 +217,17 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
   // in fuenf Stufen, wie die Schwester-Ansicht es fuer ihre Stundenreihe tut.
   const days = data.days.filter((d) => d.waveMaxM != null);
   const maxWave = Math.max(0.5, ...days.map((d) => d.waveMaxM ?? 0));
-  const wd = (date: string) => dtf(bcp, { weekday: "short" }).format(new Date(`${date}T12:00:00`));
+  // `weekdayShortInPhrase`, nicht `dtf(..., {weekday:"short"})`: der Tag steht hier HINTER
+  // einem Etikett bzw. einer Praeposition, also in Satzstellung. CLDR haelt dafuer eine
+  // eigene Form, und in Lettisch unterscheidet sie sich in der Grossschreibung
+  // („ceturtd." statt „Ceturtd."). Siehe lib/weekday-in-phrase.ts.
+  const wd = (date: string) => weekdayShortInPhrase(new Date(`${date}T12:00:00`), bcp);
+  // Der AUSGESCHRIEBENE Tag fuer die nur VORGELESENEN Saetze. `wd` ist die Abkuerzung,
+  // weil eine Spalte oder Pille schmal ist — ein sr-only-Absatz hat keine Breite. ICU
+  // liefert fuer Japanisch 「木」 und Koreanisch 「목」, je ein einzelnes Zeichen, und eine
+  // Vorlesestimme liest das isolierte 木 als „ki": „Baum". Estnisch bekommt den blanken
+  // Buchstaben „N", Litauisch „kt". Siehe v1.37.34, wo dasselbe fuer SkiView behoben wurde.
+  const spokenDay = (date: string) => dtf(bcp, { weekday: "long" }).format(new Date(`${date}T12:00:00`));
   const dayTier = (d: { waveMaxM: number | null; wavePeriodMaxS: number | null }) => surfQuality(d.waveMaxM, d.wavePeriodMaxS)?.tier ?? "flat";
   const dayColor = (d: { waveMaxM: number | null; wavePeriodMaxS: number | null }) => TIER_COLOR[dayTier(d)];
   const outlookCols: ScrubCol[] = days.map((d, i) => ({
@@ -221,7 +237,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
       label: wd(d.date),
       // Die Stufe steht in der Unterzeile: die Balkenfarbe bekommt damit ihr Wort.
       value: `${mtr(d.waveMaxM)} · ${s(`quality.${dayTier(d)}`)}`,
-      sub: `${s("period")}: ${sec(d.wavePeriodMaxS)}${d.waveDirDeg != null ? ` · ${dir(d.waveDirDeg)}` : ""}`,
+      sub: `${s("period")}${labelSep(lang)}${sec(d.wavePeriodMaxS)}${d.waveDirDeg != null ? ` · ${dir(d.waveDirDeg)}` : ""}`,
       accent: dayColor(d),
     },
   }));
@@ -237,7 +253,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
   const bestDay = days.length >= 2 && bestIdx > 0 ? days[bestIdx] : null;
   // Der Ausblick als Satz: je Tag Hoehe, Periode, Richtung und Stufe.
   const outlookText = days
-    .map((d) => `${wd(d.date)}: ${mtr(d.waveMaxM)}, ${s("period")} ${sec(d.wavePeriodMaxS)}${d.waveDirDeg != null ? `, ${dir(d.waveDirDeg)}` : ""} — ${s(`quality.${dayTier(d)}`)}`)
+    .map((d) => `${spokenDay(d.date)}${labelSep(lang)}${mtr(d.waveMaxM)}, ${s("period")} ${sec(d.wavePeriodMaxS)}${d.waveDirDeg != null ? `, ${dir(d.waveDirDeg)}` : ""} — ${s(`quality.${dayTier(d)}`)}`)
     .join(". ");
 
   return (
@@ -256,8 +272,8 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
       <SurfWaveHero eyebrow={p("surfspot.breadcrumb")} title={p("surfspot.h1", { spot: spotName })} summary={summary} dir={rtl ? "rtl" : "ltr"} />
 
       {/* ── About the break ─────────────────────────────────────────────────── */}
-      <section className="rounded-3xl glass p-5" aria-label={p("surfspot.breakInfo")}>
-        <h2 className="text-sm font-semibold text-ink">{p("surfspot.breakInfo")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="surf-spot-view-surfspot-break-info">
+        <h2 id="surf-spot-view-surfspot-break-info" className="text-sm font-semibold text-ink">{p("surfspot.breakInfo")}</h2>
         <p className="mt-1.5 text-[13px] leading-relaxed text-ink-dim">{descOverride ?? localizedSurfBlurb(spot.blurb, lang)}</p>
         <div className="mt-3 flex flex-wrap gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-ink" style={{ background: tint(SEA, 16) }}>
@@ -274,9 +290,9 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
 
       {/* ── Best season ─────────────────────────────────────────────────────── */}
       {season && (
-        <section className="rounded-3xl glass p-5" aria-label={p("surfspot.season.heading")}>
+        <section className="rounded-3xl glass p-5" aria-labelledby="surf-spot-view-surfspot-season-heading">
           <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-sm font-semibold text-ink">{p("surfspot.season.heading")}</h2>
+            <h2 id="surf-spot-view-surfspot-season-heading" className="text-sm font-semibold text-ink">{p("surfspot.season.heading")}</h2>
             {seasonLabel && (
               <span className="rounded-full px-2.5 py-1 text-[11px] font-semibold text-ink" style={{ background: tint(SWELL, 18) }}>{seasonLabel}</span>
             )}
@@ -290,19 +306,19 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
 
       {/* ── Water temperature by month (SST climatology) ────────────────────── */}
       {climate && (
-        <section className="rounded-3xl glass p-5" aria-label={p("surfspot.sst.heading")}>
-          <h2 className="mb-3 text-sm font-semibold text-ink">{p("surfspot.sst.heading")}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="surf-spot-view-surfspot-sst-heading">
+          <h2 id="surf-spot-view-surfspot-sst-heading" className="mb-3 text-sm font-semibold text-ink">{p("surfspot.sst.heading")}</h2>
           <div className="text-ink-soft">
             <SurfSstStrip monthly={climate.monthly} minM={climate.minM} maxM={climate.maxM} bcp={bcp} ariaLabel={p("surfspot.sst.heading")} />
           </div>
           <div className="mt-3 grid grid-cols-2 gap-3 sm:max-w-md">
             <div className="metric-tile px-3.5 py-3">
-              <div className="text-[11px] font-medium text-ink-dim">{p("surfspot.sst.warmest")}</div>
+              <div className="hyphens-auto text-[11px] font-medium text-ink-dim [overflow-wrap:break-word]">{p("surfspot.sst.warmest")}</div>
               <div className="tnum mt-1 text-xl font-semibold text-ink">{degC(climate.maxM)}</div>
               <div className="mt-0.5 text-[11px] capitalize text-ink-dim">{monShort(climate.warmMonth)}</div>
             </div>
             <div className="metric-tile px-3.5 py-3">
-              <div className="text-[11px] font-medium text-ink-dim">{p("surfspot.sst.coldest")}</div>
+              <div className="hyphens-auto text-[11px] font-medium text-ink-dim [overflow-wrap:break-word]">{p("surfspot.sst.coldest")}</div>
               <div className="tnum mt-1 text-xl font-semibold text-ink">{degC(climate.minM)}</div>
               <div className="mt-0.5 text-[11px] capitalize text-ink-dim">{monShort(climate.coldMonth)}</div>
             </div>
@@ -312,40 +328,40 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
       )}
 
       {/* ── Now: quality + wave / swell / wind-wave / temperature ───────────── */}
-      <section className="rounded-3xl glass p-5" aria-label={s("nowHeading")}>
+      <section className="rounded-3xl glass p-5" aria-labelledby="surf-spot-view-now-heading">
         <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-sm font-semibold text-ink">{s("nowHeading")}</h2>
+          <h2 id="surf-spot-view-now-heading" className="text-sm font-semibold text-ink">{s("nowHeading")}</h2>
           <span className="rounded-full px-2.5 py-1 text-[11px] font-semibold text-ink" style={{ background: tint(SEA, 18) }}>
-            {s("qualityLabel")}: {qLabel}
+            {s("qualityLabel")}{labelSep(lang)}{qLabel}
           </span>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <HoverTip className="block" ariaLabel={s("waveHeight")} tip={{ label: s("waveHeight"), value: mtr(cur.waveH), sub: s("waveHeightNote"), accent: SEA }}>
+          <HoverTip className="block" ariaLabel={`${s("waveHeight")}${labelSep(lang)}${mtr(cur.waveH)} · ${s("period")}${labelSep(lang)}${sec(cur.waveP)} · ${dir(cur.waveDir)}`} tip={{ label: s("waveHeight"), value: mtr(cur.waveH), sub: s("waveHeightNote"), accent: SEA }}>
             <div className="metric-tile px-3.5 py-3">
-              <div className="text-[11px] font-medium text-ink-dim">{s("waveHeight")}</div>
+              <div className="hyphens-auto text-[11px] font-medium text-ink-dim [overflow-wrap:break-word]">{s("waveHeight")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{mtr(cur.waveH)}</div>
-              <div className="mt-0.5 text-[11px] text-ink-dim">{s("period")}: {sec(cur.waveP)} · {dir(cur.waveDir)}</div>
+              <div className="mt-0.5 text-[11px] text-ink-dim">{s("period")}{labelSep(lang)}{sec(cur.waveP)} · {dir(cur.waveDir)}</div>
             </div>
           </HoverTip>
-          <HoverTip className="block" ariaLabel={s("swell")} tip={{ label: s("swell"), value: mtr(cur.swellH), sub: s("swellNote"), accent: SWELL }}>
+          <HoverTip className="block" ariaLabel={`${s("swell")}${labelSep(lang)}${mtr(cur.swellH)} · ${sec(cur.swellP)} · ${dir(cur.swellDir)}`} tip={{ label: s("swell"), value: mtr(cur.swellH), sub: s("swellNote"), accent: SWELL }}>
             <div className="metric-tile px-3.5 py-3">
-              <div className="text-[11px] font-medium text-ink-dim">{s("swell")}</div>
+              <div className="hyphens-auto text-[11px] font-medium text-ink-dim [overflow-wrap:break-word]">{s("swell")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{mtr(cur.swellH)}</div>
               <div className="mt-0.5 text-[11px] text-ink-dim">{sec(cur.swellP)} · {dir(cur.swellDir)}</div>
             </div>
           </HoverTip>
-          <HoverTip className="block" ariaLabel={s("windWave")} tip={{ label: s("windWave"), value: mtr(cur.windWaveH), sub: s("windWaveNote"), accent: ACCENTS.mod }}>
+          <HoverTip className="block" ariaLabel={`${s("windWave")}${labelSep(lang)}${mtr(cur.windWaveH)} · ${cur.windWaveP != null ? sec(cur.windWaveP) : "—"}`} tip={{ label: s("windWave"), value: mtr(cur.windWaveH), sub: s("windWaveNote"), accent: ACCENTS.mod }}>
             <div className="metric-tile px-3.5 py-3">
-              <div className="text-[11px] font-medium text-ink-dim">{s("windWave")}</div>
+              <div className="hyphens-auto text-[11px] font-medium text-ink-dim [overflow-wrap:break-word]">{s("windWave")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{mtr(cur.windWaveH)}</div>
               <div className="mt-0.5 text-[11px] text-ink-dim">{cur.windWaveP != null ? sec(cur.windWaveP) : "—"}</div>
             </div>
           </HoverTip>
-          <HoverTip className="block" ariaLabel={s("waterTemp")} tip={{ label: s("waterTemp"), value: `${n(cur.sst, 1)} °C`, sub: s("waterTempNote"), accent: ACCENTS.info }}>
+          <HoverTip className="block" ariaLabel={`${s("waterTemp")}${labelSep(lang)}${n(cur.sst, 1)} °C · ${s("direction")}${labelSep(lang)}${dir(cur.waveDir)}`} tip={{ label: s("waterTemp"), value: `${n(cur.sst, 1)} °C`, sub: s("waterTempNote"), accent: ACCENTS.info }}>
             <div className="metric-tile px-3.5 py-3">
-              <div className="text-[11px] font-medium text-ink-dim">{s("waterTemp")}</div>
+              <div className="hyphens-auto text-[11px] font-medium text-ink-dim [overflow-wrap:break-word]">{s("waterTemp")}</div>
               <div className="tnum mt-1 text-2xl font-semibold text-ink">{n(cur.sst, 1)}<span className="text-sm">°</span></div>
-              <div className="mt-0.5 text-[11px] text-ink-dim">{s("direction")}: {dir(cur.waveDir)}</div>
+              <div className="mt-0.5 text-[11px] text-ink-dim">{s("direction")}{labelSep(lang)}{dir(cur.waveDir)}</div>
             </div>
           </HoverTip>
         </div>
@@ -354,8 +370,8 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
 
       {/* ── Wind vs swell: offshore / onshore ───────────────────────────────── */}
       {(windFrom != null || sh) && (
-        <section className="rounded-3xl glass p-5" aria-label={p("surfspot.wind.heading")}>
-          <h2 className="mb-4 text-sm font-semibold text-ink">{p("surfspot.wind.heading")}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="surf-spot-view-surfspot-wind-heading">
+          <h2 id="surf-spot-view-surfspot-wind-heading" className="mb-4 text-sm font-semibold text-ink">{p("surfspot.wind.heading")}</h2>
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
             {sh && swellFrom != null && windFrom != null && shMeta && (
               <div className="mx-auto text-ink-soft sm:mx-0" dir="ltr">
@@ -368,17 +384,17 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
                   {p(`surfspot.wind.band.${shMeta.band}`)}
                 </span>
               )}
-              <div className="mt-3 grid grid-cols-3 gap-3">
+              <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
                 <div className="metric-tile px-3.5 py-3">
-                  <div className="text-[11px] font-medium text-ink-dim">{p("surfspot.wind.speed")}</div>
+                  <div className="hyphens-auto text-[11px] font-medium text-ink-dim [overflow-wrap:break-word]">{p("surfspot.wind.speed")}</div>
                   <div className="tnum mt-1 text-xl font-semibold text-ink">{kmh(wind?.speedKmh)}</div>
                 </div>
                 <div className="metric-tile px-3.5 py-3">
-                  <div className="text-[11px] font-medium text-ink-dim">{p("surfspot.wind.gust")}</div>
+                  <div className="hyphens-auto text-[11px] font-medium text-ink-dim [overflow-wrap:break-word]">{p("surfspot.wind.gust")}</div>
                   <div className="tnum mt-1 text-xl font-semibold text-ink">{kmh(wind?.gustKmh)}</div>
                 </div>
                 <div className="metric-tile px-3.5 py-3">
-                  <div className="text-[11px] font-medium text-ink-dim">{p("surfspot.wind.direction")}</div>
+                  <div className="hyphens-auto text-[11px] font-medium text-ink-dim [overflow-wrap:break-word]">{p("surfspot.wind.direction")}</div>
                   <div className="tnum mt-1 text-xl font-semibold text-ink">{windFrom != null ? compass(windFrom, lang) : "—"}</div>
                 </div>
               </div>
@@ -396,9 +412,9 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
 
       {/* ── Tide ────────────────────────────────────────────────────────────── */}
       {tide && (
-        <section className="rounded-3xl glass p-5" aria-label={p("surfspot.tide.heading")}>
+        <section className="rounded-3xl glass p-5" aria-labelledby="surf-spot-view-surfspot-tide-heading">
           <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-sm font-semibold text-ink">{p("surfspot.tide.heading")}</h2>
+            <h2 id="surf-spot-view-surfspot-tide-heading" className="text-sm font-semibold text-ink">{p("surfspot.tide.heading")}</h2>
             <span className="rounded-full px-2.5 py-1 text-[11px] font-semibold text-ink" style={{ background: tint(SEA, 18) }}>
               {p(`surfspot.tide.${tide.trend}`)}
             </span>
@@ -406,9 +422,9 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
           <div className="text-ink-soft">
             <SurfTideCurve tide={tide} color={SEA} ariaLabel={`${p("surfspot.tide.heading")} — ${p(`surfspot.tide.${tide.trend}`)}`} />
           </div>
-          <div className="mt-3 grid grid-cols-3 gap-3">
+          <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
             <div className="metric-tile px-3.5 py-3">
-              <div className="text-[11px] font-medium text-ink-dim">{p("surfspot.tide.now")}</div>
+              <div className="hyphens-auto text-[11px] font-medium text-ink-dim [overflow-wrap:break-word]">{p("surfspot.tide.now")}</div>
               <div className="tnum mt-1 text-xl font-semibold text-ink">{mtr(tide.levelM)}</div>
               {/* Fullness bar: where the live level sits between the local low and high. */}
               <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full" style={{ background: tint(SEA, 14) }}>
@@ -421,12 +437,12 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
               </div>
             </div>
             <div className="metric-tile px-3.5 py-3">
-              <div className="text-[11px] font-medium text-ink-dim">{p("surfspot.tide.nextHigh")}</div>
+              <div className="hyphens-auto text-[11px] font-medium text-ink-dim [overflow-wrap:break-word]">{p("surfspot.tide.nextHigh")}</div>
               <div className="tnum mt-1 text-xl font-semibold text-ink">{tide.nextHigh ? hm(tide.nextHigh.time) : "—"}</div>
               <div className="mt-0.5 text-[11px] text-ink-dim">{tide.nextHigh ? mtr(tide.nextHigh.m) : ""}</div>
             </div>
             <div className="metric-tile px-3.5 py-3">
-              <div className="text-[11px] font-medium text-ink-dim">{p("surfspot.tide.nextLow")}</div>
+              <div className="hyphens-auto text-[11px] font-medium text-ink-dim [overflow-wrap:break-word]">{p("surfspot.tide.nextLow")}</div>
               <div className="tnum mt-1 text-xl font-semibold text-ink">{tide.nextLow ? hm(tide.nextLow.time) : "—"}</div>
               <div className="mt-0.5 text-[11px] text-ink-dim">{tide.nextLow ? mtr(tide.nextLow.m) : ""}</div>
             </div>
@@ -437,20 +453,20 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
 
       {/* ── Ocean current ───────────────────────────────────────────────────── */}
       {current && curStrength && curColor && (
-        <section className="rounded-3xl glass p-5" aria-label={p("surfspot.current.heading")}>
+        <section className="rounded-3xl glass p-5" aria-labelledby="surf-spot-view-surfspot-current-heading">
           <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-sm font-semibold text-ink">{p("surfspot.current.heading")}</h2>
+            <h2 id="surf-spot-view-surfspot-current-heading" className="text-sm font-semibold text-ink">{p("surfspot.current.heading")}</h2>
             <span className="rounded-full px-2.5 py-1 text-[11px] font-semibold text-ink" style={{ background: tint(curColor, 20) }}>
               {p(`surfspot.current.band.${curStrength}`)}
             </span>
           </div>
           <div className="grid grid-cols-2 gap-3 sm:max-w-md">
             <div className="metric-tile px-3.5 py-3">
-              <div className="text-[11px] font-medium text-ink-dim">{p("surfspot.current.speed")}</div>
+              <div className="hyphens-auto text-[11px] font-medium text-ink-dim [overflow-wrap:break-word]">{p("surfspot.current.speed")}</div>
               <div className="tnum mt-1 text-xl font-semibold text-ink">{kmh1(current.velKmh)}</div>
             </div>
             <div className="metric-tile px-3.5 py-3">
-              <div className="text-[11px] font-medium text-ink-dim">{p("surfspot.current.direction")}</div>
+              <div className="hyphens-auto text-[11px] font-medium text-ink-dim [overflow-wrap:break-word]">{p("surfspot.current.direction")}</div>
               <div className="tnum mt-1 text-xl font-semibold text-ink">{current.dirTo != null ? compass(current.dirTo, lang) : "—"}</div>
             </div>
           </div>
@@ -462,14 +478,14 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
 
       {/* ── 5-day wave outlook ──────────────────────────────────────────────── */}
       {days.length >= 2 && (
-        <section className="rounded-3xl glass p-5" aria-label={s("outlookHeading")}>
-          <h2 className="mb-1 text-sm font-semibold text-ink">{s("outlookHeading")}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="surf-spot-view-outlook-heading">
+          <h2 id="surf-spot-view-outlook-heading" className="mb-1 text-sm font-semibold text-ink">{s("outlookHeading")}</h2>
           <p className="mb-3 text-[12px] leading-relaxed text-ink-dim">{s("outlookNote")}</p>
           {bestDay && (
             <div className="mb-4 flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold" style={{ background: tint(dayColor(bestDay), 14), color: dayColor(bestDay) }}>
                 {s("bestDay")}
-                <span className="font-medium capitalize opacity-80">{wd(bestDay.date)}</span>
+                <span className="font-medium opacity-80">{wd(bestDay.date)}</span>
                 <span className="tnum font-medium opacity-80">{mtr(bestDay.waveMaxM)}</span>
               </span>
             </div>
@@ -521,7 +537,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
       </section>
 
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[sunContext]} />
+      <ViewProse paragraphs={[sunContext, nlContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

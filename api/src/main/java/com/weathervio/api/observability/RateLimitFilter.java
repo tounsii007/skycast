@@ -146,9 +146,12 @@ public class RateLimitFilter extends OncePerRequestFilter {
             return false; // arrived via a proxy → treat as public, keep it limited
         }
         try {
-            InetAddress addr = InetAddress.getByName(request.getRemoteAddr());
-            return addr.isLoopbackAddress() || addr.isSiteLocalAddress()
-                    || addr.isLinkLocalAddress() || addr.isAnyLocalAddress();
+            // "Internal" — loopback/private/link-local/wildcard PLUS the IPv6 Unique Local range the
+            // edge network actually uses — is answered by ClientIpResolver#isInternal. It lived here
+            // as a private isUniqueLocalIpv6 for the length of one commit (v1.37.41); it moved
+            // because ClientIpResolver#isPublicRoutable asks the SAME question for forwarded-header
+            // trust and had the SAME blind spot. One question, one answer.
+            return ClientIpResolver.isInternal(InetAddress.getByName(request.getRemoteAddr()));
         } catch (Exception e) {
             return false; // unresolvable → fail closed (stay limited)
         }

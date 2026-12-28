@@ -74,6 +74,17 @@ const BASE: Record<string, Record<string, string>> = {
     faqQ5: "How big are the waves at {name}?",
     faqA5: "Waves at {name} are running about {wave} m. Up to roughly half a metre is easy swimming; around one metre is choppy but manageable for a confident swimmer; beyond that the water is better watched than entered, and any current runs stronger. Wave height is one of the four parts of the beach-comfort score above.",
     spfAdvice: "Sun protection is recommended around midday.",
+    "verdict.excellent": "Excellent",
+    "verdict.great": "Great",
+    "verdict.good": "Good",
+    "verdict.fair": "Fair",
+    "verdict.poor": "Poor",
+    "todayLabel": "Today",
+    "limiting": "Holding today back: {part}.",
+    "scoreName": "Beach score",
+    "outlookTodayNote": "The first column is today and carries the live score from the top of the page.",
+    "tideRising": "Rising",
+    "tideFalling": "Falling",
   },
   de: {
     metaTitle: "Strandwetter {name} – Wassertemperatur, UV & Wellen",
@@ -138,10 +149,31 @@ const BASE: Record<string, Record<string, string>> = {
     faqQ5: "Wie hoch sind die Wellen an {name}?",
     faqA5: "Die Wellen an {name} laufen aktuell mit etwa {wave} m. Bis rund einen halben Meter schwimmt es sich bequem; um einen Meter wird es kabbelig, für geübte Schwimmer aber machbar; darüber schaut man dem Wasser besser zu, und die Strömung nimmt deutlich zu. Die Wellenhöhe ist einer der vier Bestandteile des Badekomfort-Werts oben.",
     spfAdvice: "Um die Mittagszeit wird Sonnenschutz empfohlen.",
+    "verdict.excellent": "Ausgezeichnet",
+    "verdict.great": "Sehr gut",
+    "verdict.good": "Gut",
+    "verdict.fair": "Mäßig",
+    "verdict.poor": "Schlecht",
+    "todayLabel": "Heute",
+    "limiting": "Was heute bremst: {part}.",
+    "scoreName": "Strand-Score",
+    "outlookTodayNote": "Die erste Spalte ist heute und trägt den Live-Wert vom Seitenkopf.",
+    "tideRising": "Steigend",
+    "tideFalling": "Fallend",
   },
 };
 
 const T: Record<string, Record<string, string>> = { ...BASE, ...EXTRA_LOCALES };
+
+/**
+ * Der englische Schluesselsatz — alles, was die Strandansicht anfordern kann.
+ *
+ * Exportiert fuer den Deckungs-Waechter (beach-locales.coverage.test.ts). Der muss gegen die
+ * QUELLE pruefen und nicht gegen die Vereinigung der Uebersetzungen: ein Schluessel, den en
+ * fuehrt und KEINE andere Sprache, faellt sonst durch jede Pruefung, die sich ihre Erwartung
+ * aus den Uebersetzungen selbst zusammensucht.
+ */
+export const BEACH_KEYS_EN: readonly string[] = Object.keys(BASE.en);
 
 export function hasBeachLocale(lang: string): boolean {
   return Object.prototype.hasOwnProperty.call(T, lang);

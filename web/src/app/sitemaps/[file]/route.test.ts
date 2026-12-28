@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect, vi, beforeEach } from "vitest";
 import { sitemapReady } from "@/lib/seo/sitemap-gate";
 
 // How many `cities` chunks the place store claims to have. Mutable because two different answers
@@ -62,6 +62,12 @@ import { GET } from "./route";
 import { GET as INDEX_GET } from "@/app/sitemap.xml/route";
 import { COUNTRY_CODES } from "@/lib/country-geo";
 import { CITY_DAILY_CHUNKS, CONTENT_EPOCH, categorySitemapMeta } from "@/lib/seo/lastmod";
+import { __clearKvMem, cacheSet } from "@/lib/server/kv-cache";
+import { LAST_GOOD_TTL_S } from "@/lib/seo/last-good";
+import { newsRankingKey } from "@/lib/seo/news-ranking";
+import { BUNDESLAND_SITEMAP_SLUGS } from "@/lib/seo/bundesland-news";
+import { __resetCategoryMemo } from "@/lib/seo/sitemap-source";
+import { liveGatedCollapse } from "@/lib/seo/sitemap-http";
 
 const body = async (file: string) => {
   const res = await GET(new Request(`https://weathervio.com/sitemaps/${file}`), {
@@ -292,5 +298,98 @@ describe("sitemap freshness", () => {
         "das tägliche Band und der Schwanz folgen derselben Regel",
       ).not.toBe(categorySitemapMeta("cities", fixed, CITY_DAILY_CHUNKS).lastmod);
     });
+  });
+});
+
+/**
+ * Der Einbruch ist derselbe Selbstbefund wie die Null.
+ *
+ * Gemessen am 05.10.2026, nach dem vierstuendigen Ausfall: `news-0.xml` bot GENAU EINE URL an
+ * (`/weather-news/heatwave-australia`) gegen 382 am 30.08. — und die eine Seite trug selbst
+ * `noindex`. Die Null haette der Deckel oben abgewiesen; die Eins ging als 200 durch, obwohl sie
+ * die schlechtere Antwort ist: eine ausdrueckliche Zusage ueber genau eine nicht indexierbare
+ * Adresse, also die Fehlerklasse "Submitted URL marked noindex", gegen die das Gatter gebaut wurde.
+ *
+ * Gefahren wird es hier durch die ECHTE Kette — Cache-Zeiger, Gatter, Kategorienbau, Route — und
+ * nicht gegen eine nachgebildete Zahl. Genau daran scheiterte die Paritaetspruefung der Kategorien
+ * (sitemap-gate-parity.test.ts sagt das selbst): sie BENENNT das Tor, sie MISST es nicht.
+ */
+describe("ein live-gegateter Chunk weist den Einbruch ab, nicht nur die Null", () => {
+  // Zwanzig Themen genuegen; die Eigenschaft haengt am Verhaeltnis, nicht am Umfang.
+  const SEEDED = BUNDESLAND_SITEMAP_SLUGS.slice(0, 20);
+
+  /** Genau `slugs` haben einen last-good-Zeiger — das ist, was `indexableNewsSlugs` abfragt. */
+  const seedNews = async (slugs: readonly string[]) => {
+    __clearKvMem();
+    __resetCategoryMemo();
+    for (const slug of slugs) {
+      await cacheSet(`lg:${newsRankingKey(slug)}`, { at: "2026-10-05T00:00:00.000Z", value: [1, 2, 3, 4, 5] }, LAST_GOOD_TTL_S);
+    }
+  };
+
+  /** Dieselben Zeiger wie zuvor setzen, OHNE den Umfangs-Merker zu loeschen. */
+  const reseedNews = async (slugs: readonly string[]) => {
+    __resetCategoryMemo();
+    for (const slug of SEEDED) await cacheSet(`lg:${newsRankingKey(slug)}`, null, 1);
+    for (const slug of slugs) {
+      await cacheSet(`lg:${newsRankingKey(slug)}`, { at: "2026-10-05T00:00:00.000Z", value: [1, 2, 3, 4, 5] }, LAST_GOOD_TTL_S);
+    }
+  };
+
+  beforeEach(() => {
+    __clearKvMem();
+    __resetCategoryMemo();
+  });
+
+  it("bewirbt die Themen, solange ihre Zeiger stehen", async () => {
+    await seedNews(SEEDED);
+    const { status, xml } = await body("news-0.xml");
+    expect(status).toBe(200);
+    expect((xml.match(/<loc>/g) ?? []).length).toBe(SEEDED.length);
+  });
+
+  it("weist 1 von 20 ab, statt die eine URL als Zusage auszuliefern", async () => {
+    await seedNews(SEEDED);
+    expect((await body("news-0.xml")).status, "der gute Umfang muss zuerst bedient werden").toBe(200);
+
+    await reseedNews(SEEDED.slice(0, 1));
+    const collapsed = await body("news-0.xml");
+    expect(collapsed.status).toBe(503);
+    expect(collapsed.xml).toContain("collapsed from 20 to 1");
+  });
+
+  // Die Gegenprobe, ohne die der Waechter nur „weist ab" koennte: ein Gatter, das Themen kommen
+  // und gehen sieht, darf nicht an jedem Atemzug ersticken.
+  it("liefert einen Rueckgang innerhalb der Haelfte aus und zieht den Merker nach", async () => {
+    await seedNews(SEEDED);
+    expect((await body("news-0.xml")).status).toBe(200);
+
+    await reseedNews(SEEDED.slice(0, 12));
+    expect((await body("news-0.xml")).status, "12 von 20 ist kein Einbruch").toBe(200);
+
+    // Und der Merker steht jetzt auf 12, nicht mehr auf 20: 5 ist gegen 12 ein Einbruch.
+    await reseedNews(SEEDED.slice(0, 5));
+    expect((await body("news-0.xml")).status).toBe(503);
+  });
+
+  it("kennt keine Familie, deren Mitgliedschaft aus dem Deploy kommt", async () => {
+    expect(await liveGatedCollapse("maps", 0, 400)).toBeNull();
+    // Und auch danach nicht — es wird fuer sie nichts gemerkt.
+    expect(await liveGatedCollapse("maps", 0, 1)).toBeNull();
+  });
+
+  it("liefert ohne Merker aus, statt beim ersten Mal abzuweisen", async () => {
+    expect(await liveGatedCollapse("news", 0, 1)).toBeNull();
+  });
+
+  // Ein leerer Cache ist auch die Antwort, die `cacheGet` auf einen FEHLER gibt (fail-open, siehe
+  // kv-cache). Daraus "eingebrochen" zu folgern wuerde die Sitemap bei einem Redis-Schluckauf
+  // abschalten — die Richtung des Versagens ist hier die ganze Aussage.
+  it("faellt bei einem Cache-Fehler auf ausliefern, nicht auf abweisen", async () => {
+    await seedNews(SEEDED);
+    expect((await body("news-0.xml")).status).toBe(200);
+    __clearKvMem(); // modelliert den Cache, der nichts mehr beantwortet
+    __resetCategoryMemo();
+    expect(await liveGatedCollapse("news", 0, 1)).toBeNull();
   });
 });

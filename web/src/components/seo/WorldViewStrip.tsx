@@ -64,9 +64,9 @@ export function WorldViewStrip({
   ));
   if (asGroup) return <ExploreGroup label={heading}>{links}</ExploreGroup>;
   return (
-    <section className="rounded-3xl glass p-5" aria-label={heading}>
+    <section className="rounded-3xl glass p-5" aria-labelledby="world-view-strip-heading">
       {/* Ohne Symbol vor der Ueberschrift, wie jede Karte auf Uebersicht und Wetterseite (22.09.2026). */}
-      <h2 className="text-sm font-semibold text-ink">{heading}</h2>
+      <h2 id="world-view-strip-heading" className="text-sm font-semibold text-ink">{heading}</h2>
       <div className="mt-3 flex flex-wrap gap-2 suggest-row">{links}</div>
     </section>
   );

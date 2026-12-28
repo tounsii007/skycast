@@ -103,6 +103,24 @@ describe("beach-names-l10n coverage", () => {
     // coordinates, because that is the only thing that settles it.
     const DIFFERENT_PLACE = new Set([
       "samara", // Sámara, Costa Rica (9.88, -85.53) — the city table's Samara is the Russian one
+      // Okinawa (26.2124, 127.6809, "Ryukyu reefs") is the ISLAND, not the city 沖縄市. The
+      // coordinate sits 0.3 km from Naha and 18.4 km from 沖縄市's centre, and the beach table
+      // reads 沖縄 / 冲绳 / Окинава accordingly. The city table's answer became 沖縄市 on
+      // 07.10.2026: the city shares its name with the prefecture WITHOUT being its capital (that
+      // is 那覇市), so the prefecture bracket is suppressed and the bare 沖縄 would promise a whole
+      // prefecture — see place-ja-city-names.test.ts. Agreeing with it here would put a city's
+      // name on an island's beach.
+      "okinawa",
+      // Shimoda (34.67, 138.945, "Izu-peninsula white sand") is 下田市 in 静岡県. The city table's
+      // answer is a different 下田, 583 km away: the place store holds FIFTEEN records under this
+      // name, and the largest is the one in 高知県 (32.946 / 132.986, 32'694) — bigger than the
+      // Izu town (21'402) — so the name-keyed table resolves to it, and since that 下田 merged
+      // into 四万十市 in 2005 its display carries the carrier bracket 下田（四万十市）.
+      //
+      // Worth knowing beyond this gate: that also means 下田市 静岡県 has no city weather page of
+      // its own. `shimoda` is the only slug in the Japanese sitemap that starts with it, and it
+      // serves the Kōchi record. Same pattern as 府中町 広島県.
+      "shimoda",
     ]);
     for (const b of BEACHES) {
       const slug = curatedSlug(b.name);

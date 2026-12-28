@@ -473,8 +473,27 @@ management:
       enabled: false
   endpoints:
     web:
+      # `metrics` ergaenzt am 08.10.2026, weil die entscheidende Frage dieser Nacht OHNE sie nicht
+      # beantwortbar war. Befund: der api meldete 5.579 x `CannotGetJdbcConnectionException`
+      # ("Database busy") in zehn Minuten, waehrend Postgres im selben Moment 43 Verbindungen als
+      # `idle` fuehrte und GENAU EINE aktive Abfrage hatte (die der Messung selbst).
+      #
+      # Das ist nur scheinbar ein Widerspruch: `idle` in pg_stat_activity heisst "fuehrt gerade
+      # keine Abfrage aus" — eine vom Anwendungsfaden AUSGELIEHENE Verbindung sieht genauso aus.
+      # Von aussen sind die beiden Faelle also nicht zu trennen, und damit auch nicht "Pool zu
+      # klein" von "Verbindungen zu lange gehalten". Die Antwort steht allein in
+      # `hikaricp.connections.{active,idle,pending,timeout,acquire}` — und die lieferte
+      # /actuator/metrics bis hierher leer, weil der Endpunkt nicht freigegeben war.
+      #
+      # OHNE SICHERHEITSFOLGE, und das ist geprueft, nicht angenommen: `/actuator` steht in
+      # `$scanner_ua`/der Sperrliste von deploy/nginx.conf (dort die Zeile mit
+      # `boaform|gponform|/cgi-bin/|/actuator|jndi:`), und von aussen gemessen antworten
+      # /actuator/health UND /actuator/metrics mit 000 — die Verbindung wird geschlossen. Der
+      # Endpunkt ist damit nur containerintern erreichbar, so wie `health` und `info` auch.
+      # Sollte diese Edge-Sperre je fallen, gehoert `metrics` hier wieder heraus: die Liste
+      # enthaelt Speicher-, Thread- und Pool-Kennzahlen, die niemand von draussen braucht.
       exposure:
-        include: health, info
+        include: health, info, metrics
   endpoint:
     health:
       # Component detail (per-provider breaker states from the `providers` indicator) is shown only

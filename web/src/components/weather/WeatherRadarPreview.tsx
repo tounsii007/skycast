@@ -60,10 +60,17 @@ interface Props {
    * in der Seitensprache vorschreibt, wie DWD und ECCC es fuer die Radardaten tun.
    */
   tileCredit?: string;
+  /**
+   * Der Alternativtext der Kachelbilder. Wie `tileCredit` eine Prop und keine feste
+   * Zeichenkette: der Standard setzt sich aus `label` und `place` zusammen, die beide fertig
+   * lokalisiert hereinkommen, und ist damit in allen 34 Sprachen richtig, ohne einen neuen
+   * Schluessel zu erfinden. Ueberschreiben lohnt nur, wo eine Flaeche etwas anderes zeigt.
+   */
+  tileAlt?: string;
   children?: ReactNode;
 }
 
-export function WeatherRadarPreview({ label, detail, place, lat, lon, href, linkLabel, scheme = "dark", tileCredit = CANVAS_TILE_CREDIT, children }: Props) {
+export function WeatherRadarPreview({ label, detail, place, lat, lon, href, linkLabel, scheme = "dark", tileCredit = CANVAS_TILE_CREDIT, tileAlt, children }: Props) {
   if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
 
   const { x, y } = tileXY(lat, lon, Z);
@@ -80,6 +87,18 @@ export function WeatherRadarPreview({ label, detail, place, lat, lon, href, link
   // Kachelgrenzen liegen ja nicht dort, wo die Stadt liegt.
   const offX = (x - tx + 1) * TILE;
   const offY = (y - ty + 1) * TILE;
+
+  // Die neun Kacheln sind EIN Bild in neun Teilen, also tragen sie denselben Text — und einen
+  // NICHT LEEREN: Bing Webmasters zaehlt `alt=""` als fehlendes Attribut und meldet die Seite
+  // unter "The <img> tag does not have an ALT attribute defined". Genau dieselbe Eigenheit
+  // wurde am 17.09.2026 schon fuer die Flaggen abgestellt (siehe Flag.tsx) — dort blieb sie
+  // zurueck, weil dieses Modul serverseitig gegated ist und nur bei Niederschlag im HTML
+  // steht: an einem trockenen Tag findet keine Messung die Stelle, der Scanner an einem
+  // nassen schon. Die Umschliessung traegt weiter `aria-hidden`, Vorleseprogramme hoeren
+  // davon also nichts; der Text spricht nur, wenn eine Kachel nicht laedt.
+  // EHRLICH (§52): die Vorschau traegt kein Radarbild, deshalb nennt der Text den Ort und
+  // die Lage — nicht "Radar". `label` und `place` kommen fertig lokalisiert herein.
+  const mosaicAlt = tileAlt ?? `${label} — ${place}`;
 
   return (
     <section className="overflow-hidden rounded-3xl glass" aria-label={label}>
@@ -112,7 +131,7 @@ export function WeatherRadarPreview({ label, detail, place, lat, lon, href, link
                 key={`${dx},${dy}`}
                 // ACHTUNG Reihenfolge: Esri adressiert z/y/x, CARTO adressierte z/x/y.
                 src={`/api/tiles/arcgis/${service}/${Z}/${ty + dy}/${tx + dx}`}
-                alt=""
+                alt={mosaicAlt}
                 width={TILE}
                 height={TILE}
                 loading="lazy"

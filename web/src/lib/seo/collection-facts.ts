@@ -65,6 +65,10 @@ const FAMILY: Record<string, string> = {
   seaTop: "sea",
 };
 
+/** Die Familiennamen selbst — damit eine Seite, die ihr Thema benennt (`prefer` in
+ *  `composeCollectionProse`), sich nicht vertippen kann und ein Waechter es merkt. */
+export const FACT_FAMILIES: readonly string[] = Object.freeze([...new Set(Object.values(FAMILY))].sort());
+
 /** Ab hier lohnt der Satz. Unter diesen Schwellen sagt die Zahl nichts, was der Leser nicht
  *  ohnehin annimmt — „1 K Unterschied zwischen zwei Straenden" ist kein Fakt, sondern Rauschen. */
 const MIN_SPREAD_K = 4;
@@ -154,7 +158,12 @@ export function collectionFacts(entries: CollectionEntry[], o: FactOptions): Col
   if (tempPool.length >= 2) {
     const warm = tempPool.reduce((a, b) => (b.t > a.t ? b : a));
     const cool = tempPool.reduce((a, b) => (b.t < a.t ? b : a));
-    const delta = Math.round(warm.t - cool.t);
+    // DIE DIFFERENZ DER ANGEZEIGTEN ZAHLEN, nicht der gemessenen. `o.temp()` rundet jeden
+    // Endpunkt auf eine ganze Zahl (fmtTemp), die Differenz wurde aber aus den Rohwerten
+    // gebildet. Auf /de/beach-weather/country/spain stand dadurch am 03.10.2026: „Menorca
+    // meldet 26°, Playa de Rodas nur 16° – 11° Unterschied." 26 minus 16 ist 10; der Leser
+    // rechnet mit, und der Satz widerspricht sich selbst. (26,4 − 15,6 = 10,8 → 11.)
+    const delta = Math.round(warm.t) - Math.round(cool.t);
 
     if (delta >= MIN_SPREAD_K && warm.name !== cool.name) {
       // Der Spannungs-Satz ist der staerkste, den eine Landesliste hat: er sagt etwas, das auf
@@ -233,14 +242,57 @@ const fill = (tpl: string, vars: Record<string, string>, lang?: string) =>
     : tpl.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
 
 /**
- * Waehlt unter den Formulierungen EINER Aussage. Vorlagen heissen `kind`, `kind.2`, `kind.3`;
- * der Startwert kommt vom Seitenschluessel, also bekommt Spanien eine andere Fassung als
- * Griechenland — und behaelt sie ueber jeden Abruf hinweg, weil nichts an der Uhr haengt.
+ * Die Reihenfolge, in der die Aussagen beim REIHUM-Verfahren weiterruecken (siehe
+ * `pickPhrasing`). Nur ein Versatz, damit nicht jede Seite bei allen ihren Saetzen auf
+ * derselben Variantennummer landet — der Inhalt haengt nicht daran.
+ *
+ * Die Liste ist eingefroren und wird von einem Waechter gegen `FAMILY` geprueft: eine neue
+ * Aussage, die hier fehlt, bekaeme stillschweigend Versatz 0 und damit auf JEDER Ansicht
+ * dieselbe Variante — genau der Defekt, den das Verfahren beseitigen soll.
  */
-export function pickPhrasing(dict: Record<string, string>, kind: string, seedKey: string): string | null {
-  const forms = [dict[kind], dict[`${kind}.2`], dict[`${kind}.3`]].filter(Boolean) as string[];
+export const PHRASING_ORDER: readonly string[] = Object.freeze([
+  "spanNS", "highest", "spread", "warmest", "seaSpread", "dryCount", "wetOne", "uvTop", "windTop", "seaTop",
+]);
+
+/**
+ * Waehlt unter den Formulierungen EINER Aussage. Vorlagen heissen `kind`, `kind.2`, `kind.3`.
+ *
+ * ZWEI Verfahren, und welches richtig ist, haengt an der GROESSE der Menge:
+ *
+ *  - Ohne `slot` entscheidet der Seitenschluessel per Hash. Das ist richtig fuer die
+ *    Laender- und Kontinent-Hubs: dort gibt es Hunderte Seiten, und ein Hash verteilt ueber
+ *    Hunderte sauber.
+ *
+ *  - Mit `slot` wird REIHUM vergeben. Das ist richtig fuer eine kleine, bekannte, aufzaehlbare
+ *    Menge — die neun Ansichts-Hubs (/flood-risk, /rain-nowcast, /travel-weather …), die sich
+ *    EINE Vorlagentabelle und EINEN Staedtepool teilen.
+ *
+ * Warum nicht einfach ein besserer Hash: `stableHash` rechnet mit 31, und 31 ≡ 1 (mod 3), also
+ * ist `% 3` dort die Quersumme — der bekannte Entartungsfall. Nur: ein lowbias32-Finalizer
+ * davorzusetzen hilft hier NICHT. Nachgemessen ueber die neun Ansichten und elf Aussagen war
+ * der groesste Topf vorher 6 von 9, mit Finalizer 7 von 9 (Mittel 5,45 → 5,55). Bei NEUN Seeds
+ * ist jeder Hash eine Ziehung, und Ziehungen klumpen; da hilft keine bessere Mischung, sondern
+ * nur, das Raten zu lassen. Reihum trifft jeden Topf exakt (3/9 bei drei Formen, 5/9 bei zwei,
+ * Mittel 4,45) — und das ist das Optimum, nicht bloss eine Verbesserung.
+ *
+ * Belegt: /flood-risk und /ski-weather trugen am 01.10.2026 beide „… are {delta} apart today"
+ * (`spread.2`), und Googles AdSense-Pruefung las die Sammel-Hubs als skalierte Inhalte.
+ */
+export function pickPhrasing(
+  dict: Record<string, string>,
+  kind: string,
+  seedKey: string,
+  skip?: ReadonlySet<string>,
+  slot?: number,
+): string | null {
+  const keys = [kind, `${kind}.2`, `${kind}.3`].filter((k) => !skip?.has(k));
+  const forms = keys.map((k) => dict[k]).filter(Boolean) as string[];
   if (!forms.length) return null;
-  return forms[stableHash(seedKey, kind) % forms.length];
+  if (slot === undefined) return forms[stableHash(seedKey, kind) % forms.length];
+  // `% forms.length` zweimal, damit ein negativer oder riesiger `slot` nicht daneben greift.
+  const step = PHRASING_ORDER.indexOf(kind);
+  const i = (((slot + (step < 0 ? 0 : step)) % forms.length) + forms.length) % forms.length;
+  return forms[i];
 }
 
 /**
@@ -263,13 +315,50 @@ export function composeCollectionProse(
   glue = " ",
   /** Nur fuer die franzoesische Verschmelzung vor dem Platzhalter noetig — siehe fr-liaison. */
   lang = "en",
+  /**
+   * Formulierungen, die diese Seite NICHT nehmen darf — volle Variantenschluessel wie
+   * `uvTop.2`.
+   *
+   * Der Grund ist Grammatik, nicht Geschmack: ein Teil der Vorlagen setzt eine
+   * ORTSPRAEPOSITION vor den Platzhalter, weil sie fuer Staedte geschrieben wurden. Auf einer
+   * Gipfelseite kommt daraus "In Mount Everest steigt der UV-Index" und "Am windigsten ist es
+   * in Glittertind" — im Deutschen falsch (am Everest, auf dem Glittertind), und in jeder
+   * Sprache mit Kasus oder Artikel ebenso. Die Vorlagen, deren Platzhalter im Subjekt oder
+   * hinter dem Nomen steht, tragen dasselbe ohne diese Annahme.
+   */
+  skip?: ReadonlySet<string>,
+  /** Platz dieser Seite in einer kleinen, aufzaehlbaren Menge — siehe `pickPhrasing`. */
+  slot?: number,
+  /**
+   * Die Familie(n), mit denen DIESE Seite fuehren soll — ihr eigenes Thema.
+   *
+   * Warum: die Aussagekraft allein kennt das Thema der Seite nicht. /flood-risk fuehrte damit
+   * am 01.10.2026 mit einem Temperatur-Satz („Denver at 29° and London at 13° are 16° apart
+   * today") und sagte ueber Hochwasser kein Wort — auf einer Seite, die Hochwasserrisiko
+   * heisst. Dieselbe Mechanik setzte auf /ski-weather und /weather-news denselben Satztyp an
+   * den Anfang, weil die Fakten aus EINEM Topf kommen.
+   *
+   * Es ist bewusst eine REIHENFOLGE und kein Filter: hat die Seite heute keinen Fakt ihrer
+   * Familie (es regnet nirgends), tritt der naechststarke an — lieber ein Satz ueber die
+   * Temperatur als gar keiner. Nur stehen darf er dann nicht mehr an erster Stelle, wenn ein
+   * eigener da ist.
+   */
+  prefer?: readonly string[],
 ): string {
-  const usable = facts.filter((f) => dict[f.kind] || dict[`${f.kind}.2`]);
+  const usable = facts.filter((f) => [f.kind, `${f.kind}.2`, `${f.kind}.3`].some((k) => !skip?.has(k) && dict[k]));
   if (!usable.length) return "";
   const seed = stableHash(seedKey);
+  const pref = new Set(prefer ?? []);
   const ranked = usable
     .map((f, i) => ({ f, jitter: ((seed >>> (i % 8)) & 0xff) / 4096 }))
-    .sort((x, y) => y.f.salience + y.jitter - (x.f.salience + x.jitter));
+    .sort((x, y) => {
+      // Erst das Thema der Seite, dann die Aussagekraft. Das Zittern bleibt INNERHALB der
+      // Gruppe: es darf zwei fast gleich starke Fakten tauschen, aber nicht das Thema kippen.
+      const px = pref.has(x.f.family) ? 1 : 0;
+      const py = pref.has(y.f.family) ? 1 : 0;
+      if (px !== py) return py - px;
+      return y.f.salience + y.jitter - (x.f.salience + x.jitter);
+    });
 
   const picked: CollFact[] = [];
   const families = new Set<string>();
@@ -281,7 +370,7 @@ export function composeCollectionProse(
   }
   return picked
     .map((f) => {
-      const tpl = pickPhrasing(dict, f.kind, seedKey);
+      const tpl = pickPhrasing(dict, f.kind, seedKey, skip, slot);
       return tpl ? fill(tpl, f.vars, lang) : "";
     })
     .filter(Boolean)

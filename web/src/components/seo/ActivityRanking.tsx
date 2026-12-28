@@ -5,7 +5,7 @@ import { speedUnit } from "@/lib/units";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Activity as ActivityIcon, ArrowDown, ArrowUp, Bike, Droplet, Flame, Footprints, Tent, Trophy, Wind, type LucideIcon } from "lucide-react";
-import { cityPath, countryName } from "@/lib/seo/place-format";
+import { cityPath, countryName, countrySlug } from "@/lib/seo/place-format";
 import { topWorldCities } from "@/lib/db/seo";
 import { getActivityForecasts } from "@/lib/seo/activity-forecast-server";
 import { activityWindow, activityWindowLabel } from "@/lib/seo/activity-window";
@@ -28,7 +28,30 @@ import { ViewRecovery } from "./ViewRecovery";
 import { ActivityGuide } from "@/components/seo/ActivityGuide";
 import { FaqList } from "@/components/seo/FaqList";
 
-const N = 60;
+/**
+ * Die Groesse des Bewertungspools und die Zahl der gezeigten Zeilen.
+ *
+ * Beide waren 60 und 30 — und das war der arithmetische Grund, warum die fuenf Ranglisten
+ * einander glichen: wer die HAELFTE eines Pools zeigt, zeigt zwangslaeufig weitgehend dieselben
+ * Orte, egal wie die Reihenfolge zustande kommt. Gemessen am 02.10.2026 ueber die Produktion
+ * teilten sich die fuenf Seiten in den ersten 30 Plaetzen 92 % derselben Staedte.
+ *
+ * Simuliert ueber dieselbe Bewertungsfunktion (Pool x gezeigte Zeilen -> mittlere Schnittmenge):
+ *
+ *      60 x 30  81 %      120 x 30  62 %      240 x 20  51 %
+ *      60 x 20  71 %      120 x 20  57 %      300 x 16  44 %
+ *
+ * 150 x 20 ist der Punkt, an dem die Schnittmenge deutlich faellt, OHNE dass ein zweiter
+ * Netzabruf noetig wird (getBriefsSparse buendelt bis 200 Koordinaten in eine Anfrage) und ohne
+ * dass die Rangliste in Orte abrutscht, die niemand sucht.
+ *
+ * Unter 15 % kommt man damit NICHT, und das ist kein Einstellungsfehler: vier der fuenf
+ * Taetigkeiten wollen trockenes, windstilles, nicht extremes Wetter, also bewerten sie
+ * denselben Tag aehnlich. Der Rest ist eine Produktfrage (fuenf Seiten oder eine mit Umschalter),
+ * keine, die sich hier ehrlich wegrechnen laesst.
+ */
+const N = 150;
+const SHOWN = 20;
 const round = (n: number) => Math.round(n);
 const scoreColor = (s: number) => (s >= 80 ? ACCENTS.good : s >= 60 ? ACCENTS.mod : s >= 40 ? ACCENTS.warn : ACCENTS.bad);
 
@@ -150,12 +173,29 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
       })
       .filter((r): r is NonNullable<typeof r> => r !== null)
       .sort((a, b) => b.score - a.score)
-      .slice(0, 30);
+      .slice(0, SHOWN);
   } catch {
     ranked = [];
   }
 
   const best = ranked[0];
+
+  // Die Laender dieser Rangliste in ihrer Reihenfolge, jedes einmal, mit der besten Punktzahl, die
+  // ein Ort dieses Landes HIER erreicht. Reihenfolge und Punktzahl kommen aus der Rangliste, sind
+  // also je Aktivitaet verschieden — anders als eine feste Laenderliste, die auf allen fuenf
+  // Seiten dieselbe waere und das Duplikatproblem nur verlagert haette.
+  const rankedCountries = (() => {
+    const seen = new Map<string, { cc: string; slug: string; name: string; best: number }>();
+    for (const r of ranked) {
+      const cc = r.city.countryCode;
+      if (seen.has(cc)) continue;
+      const slug = countrySlug(cc);
+      if (!slug) continue;
+      seen.set(cc, { cc, slug, name: localizedCountry(cc, lang, countryName(cc)), best: r.score });
+    }
+    return [...seen.values()].slice(0, 24);
+  })();
+
   const summary = best
     ? S.summaryBest(act, localizedCity(best.city.name, lang, best.city.countryCode), `${best.score}`)
     : S.summaryNone(act);
@@ -305,6 +345,29 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
           (ranked === []), where the page is noindexed and degrades to the shared
           keyword-swap template — no ad on that thin/unindexed state. */}
       {ranked.length > 0 && <AdInArticle />}
+
+      {/* ── Die Laender dieser Rangliste, als Verweis in den /best-weather-Baum ──────────────
+          Befund vom 02.10.2026: diese fuenf Seiten verteilten in KEINEN Baum. Ihre 30 Stadtlinks
+          zeigen in den /weather-Baum (richtig und unveraendert — das ist die kanonische Ortsseite),
+          aber auf die Laender-Ranglisten unter /best-weather/<land>, also auf die Seiten, fuer die
+          diese Familie der Verteiler ist, zeigte von hier keine einzige.
+          Die Liste ist je Aktivitaet eine ANDERE, weil die Rangfolge es ist — das ist dieselbe
+          Unterscheidung, die auch die Tabelle darueber traegt, nur verdichtet. */}
+      {rankedCountries.length > 0 && (
+        <section className="rounded-3xl glass p-5" aria-labelledby="activity-ranking-best-countries">
+          <h2 id="activity-ranking-best-countries" className="text-sm font-semibold text-ink">{S.crumbBest(act)}</h2>
+          <div className="mt-3 flex flex-wrap gap-2 suggest-row">
+            {rankedCountries.map((c) => (
+              <Link key={c.cc} href={`${prefix}/best-weather/${c.slug}`} className="chip">
+                {c.name}
+                {/* Die beste Punktzahl, die ein Ort dieses Landes in DIESER Rangliste erreicht —
+                    ein Messwert je Zeile, und je Aktivitaet ein anderer. */}
+                <span className="ms-1.5 tnum font-semibold text-ink-dim">{c.best}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Interlink the activity family so none of the five rankings is orphaned. */}
       <section className="rounded-3xl glass p-5" aria-label={S.otherAria}>

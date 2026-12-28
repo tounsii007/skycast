@@ -13,7 +13,7 @@ import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Search Weather — Find Any City or Town Worldwide",
-  description: "Search Weathervio for the live weather and 16-day forecast in any city worldwide.",
+  description: "Search Weathervio for the live weather and 14-day forecast in any city worldwide.",
   alternates: { canonical: `${SITE_URL}/search` },
   robots: { index: false, follow: true },
 };

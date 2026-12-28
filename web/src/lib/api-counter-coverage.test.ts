@@ -15,6 +15,25 @@ const META_ALLOWLIST = new Set([
   // language and it is served immutable for a day, so almost no request reaches the handler.
   // A runtime counter there would under-report by design and put work on a hot static path.
   "src/app/api/i18n/[locale]/route.ts",// static, edge-cached dictionary asset
+  // Dieselbe Sache fuer ORTSNAMEN (seit 12.10.2026): generateStaticParams baut je Sprache ein
+  // statisches JSON mit der Staedte-/Regionsnamen-Scheibe, immutable einen Tag. Es ersetzt die
+  // 396 KB brotli Exonymtabelle, die bis dahin im geteilten Client-Chunk JEDER Seite stand
+  // (docs/pagespeed-plan-2026-10-12.md, B2). Ein Laufzeitzaehler auf einem statischen Pfad
+  // unterzaehlt hier aus demselben Grund wie oben.
+  "src/app/api/place-names/[locale]/route.ts",
+  // Dieselbe Art Anlage wie das Woerterbuch darueber, nur fuer die Ansichts-Prosa: eine
+  // nach Sprache geschnittene Scheibe der Erklaerabsaetze und FAQ, ueber
+  // generateStaticParams je Sprache vorgerendert und einen Tag `immutable` ausgeliefert.
+  // Sie ersetzt seit dem 12.10.2026 ein Client-Chunk von 616 KiB brotli auf JEDER
+  // Ansichtsseite (docs/pagespeed-plan-2026-10-12.md, B3/B13); ein Laufzeitzaehler wuerde
+  // hier aus demselben Grund untertreiben wie dort.
+  "src/app/api/view-seo/[locale]/route.ts",
+  // Und dasselbe fuer die REISEZIELE (seit 12.10.2026): generateStaticParams baut je
+  // Sprache ein statisches JSON mit den kuratierten Listen und ihren Schlagzeilen,
+  // immutable einen Tag. Es ersetzt 1.583 KB brotli Schlagzeilen in 33 Sprachen plus
+  // 98 KB Zieldaten, die bis dahin im Buendel von /travel-weather lagen
+  // (docs/pagespeed-plan-2026-10-12.md, B3/B13).
+  "src/app/api/travel-destinations/[locale]/route.ts",
   // NOT an application endpoint: the IndexNow key VERIFICATION file. It sits under /api only
   // because next.config rewrites /<key>.txt onto it, and the URL a search engine fetches is that
   // root path. Counting it would file a static verification asset alongside the app's real

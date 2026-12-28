@@ -11,82 +11,37 @@
 /* ------------------------------- countries ------------------------------- */
 
 import { MENA_EXONYMS } from "./place-mena-exonyms";
+import { JA_CITY_NAMES } from "./place-ja-city-names";
 import { DEST_EXONYMS } from "./place-dest-exonyms";
 import { MAJOR_EXONYMS, QUALIFIED_NAME_EXONYMS } from "./place-major-exonyms";
+import { GREEK_EXONYMS } from "./place-greek-exonyms";
+import { RUSSIAN_EXONYMS } from "./place-russian-exonyms";
+import { CH_CITY_NAMES } from "./place-ch-city-names";
 import { EU_REGION_EXONYMS } from "./place-region-exonyms";
-import { pinnedRegionName } from "./region-names";
+// Das Sprachgebiet einer Kampagne — `ru` fuehrt dort RU/BY/KZ/KG, `el` GR/CY, `ar` die 24
+// arabischen Laender. Nur ein TYP-Import geht in die andere Richtung, also kein Zyklus.
+import { langMatchesCountry } from "./seo/lang-country";
+// Der tabellenfreie Teil liegt in `place-i18n-pure` — er ist das einzige Stueck, das ein
+// Client-Buendel laden darf (siehe den Dateikopf dort). Von HIER aus wird es zurueckimportiert
+// und weiterexportiert, damit es nur EINE Fassung dieser Funktionen gibt: `localizedCity`
+// speist H1, Brotkrume, JSON-LD und Titel, und zwei auseinanderlaufende Fassungen waeren ein
+// Fehler, den kein Test sieht.
+import {
+  localizedCountry,
+  canonicalCityName,
+  shortCityName,
+  looksReversedArabic,
+  placeContext,
+  normKey,
+  base_lang,
+  istJaGemeindeform,
+  LOCATIVE,
+  REGION_PREFIX,
+  REGION_SUFFIX,
+} from "./place-i18n-pure";
 
-// The server serializes the route language's region-name table into the page
-// (components/i18n/RegionSeed) so the client never has to recompute a name its own ICU may not
-// have. Read lazily and cached: the data island is inert JSON that is already in the parsed
-// document before React hydrates, so the very first lookup during the hydration render sees it.
-//
-// On the SERVER `document` is undefined and this returns undefined — there the ICU tables ARE
-// the source, and the seed is built FROM them. A locale we did not seed also returns undefined
-// and falls through to the same path as before, so this is purely additive.
-let seededRegions: Record<string, Record<string, string>> | null = null;
-function seededRegionName(cc: string, locale: string): string | undefined {
-  if (typeof document === "undefined") return undefined;
-  if (!seededRegions) {
-    seededRegions = {};
-    try {
-      document.querySelectorAll<HTMLScriptElement>("script[data-wv-regions]").forEach((el) => {
-        const loc = el.dataset.wvRegions;
-        if (!loc || !el.textContent) return;
-        try {
-          seededRegions![loc] = JSON.parse(el.textContent) as Record<string, string>;
-        } catch {
-          /* a truncated island is not worth failing a render over — fall back to ICU */
-        }
-      });
-    } catch {
-      /* no DOM access (worker, test harness) → ICU as before */
-    }
-  }
-  const base = locale.split("-")[0];
-  return seededRegions[locale]?.[cc] ?? seededRegions[base]?.[cc];
-}
+export { localizedCountry, canonicalCityName, shortCityName, looksReversedArabic, placeContext };
 
-const regionCache = new Map<string, Intl.DisplayNames | null>();
-function regionNames(locale: string): Intl.DisplayNames | null {
-  if (regionCache.has(locale)) return regionCache.get(locale)!;
-  let dn: Intl.DisplayNames | null = null;
-  try {
-    // fallback:"none" → unknown/invalid codes return undefined (we use our own
-    // fallback) instead of a localized "unknown region" placeholder.
-    dn = new Intl.DisplayNames([locale, "en"], { type: "region", fallback: "none" });
-  } catch {
-    dn = null;
-  }
-  regionCache.set(locale, dn);
-  return dn;
-}
-
-/** Localized country name from an ISO-3166 alpha-2 code (e.g. "DE","fr" → "Allemagne"). */
-export function localizedCountry(code: string | undefined, locale: string, fallback = ""): string {
-  const cc = (code || "").trim().toUpperCase();
-  if (cc.length !== 2) return fallback;
-  // What the SERVER rendered wins, when it sent it. Intl.DisplayNames is not a pure function of
-  // (cc, locale) — it is only as good as the runtime's CLDR — so on a localized route the client
-  // reads the server's own table instead of recomputing. Closes the case pinning cannot: a
-  // browser with NO data for the language (Electron has none for `is`) answered in English for
-  // all 255 codes where the server answered natively.
-  const seeded = seededRegionName(cc, locale);
-  if (seeded) return seeded;
-  // Then the pins: four codes whose CLDR spelling differs between every Node and every browser,
-  // which turns a hydrated country label into a #418 and — because the browse lists SORT by this
-  // string — reorders whole grids. See lib/region-names.ts. (The seed already contains them; this
-  // covers the English tree and anything rendered before a seed exists.)
-  const pinned = pinnedRegionName(cc, locale);
-  if (pinned) return pinned;
-  try {
-    const name = regionNames(locale)?.of(cc);
-    if (name && name !== cc) return name;
-  } catch {
-    /* unsupported code/locale */
-  }
-  return fallback || cc;
-}
 
 /* --------------------------------- cities -------------------------------- */
 
@@ -108,6 +63,64 @@ const CITY_EXONYMS: Names[] = [
   { en: "Venice", de: "Venedig", fr: "Venise", es: "Venecia", it: "Venezia", pt: "Veneza", nl: "Venetië", pl: "Wenecja", ru: "Венеция", ar: "البندقية", fa: "ونیز", cs: "Benátky", sk: "Benátky", hu: "Velence", ro: "Veneția", hr: "Venecija", sl: "Benetke", lt: "Venecija", lv: "Venēcija", et: "Veneetsia", fi: "Venetsia", is: "Feneyjar", ca: "Venècia", tr: "Venedik" },
   { en: "Naples", de: "Neapel", fr: "Naples", es: "Nápoles", it: "Napoli", pt: "Nápoles", nl: "Napels", pl: "Neapol", ru: "Неаполь", ar: "نابولي", fa: "ناپل", hu: "Nápoly", hr: "Napulj", sl: "Neapelj", lt: "Neapolis", lv: "Neapole", is: "Napólí", ca: "Nàpols" },
   { en: "Turin", de: "Turin", fr: "Turin", es: "Turín", it: "Torino", pt: "Turim", nl: "Turijn", pl: "Turyn", ru: "Турин", ar: "تورينو", fa: "تورین", lt: "Turinas", lv: "Turīna", is: "Tórínó", ca: "Torí" },
+  // Padua e Mantua mancavano del tutto a questa tabella, e l'archivio dei luoghi le scrive con
+  // il loro ESONIMO INGLESE — misurato il 06.10.2026 in lib/outlook-cities: ["Padua","IT",…].
+  // Senza una riga qui localizedCity restituisce il nome grezzo, e la pagina ITALIANA di una
+  // citta italiana si intitolava «Padua» invece di «Padova». Padova e un capoluogo di provincia
+  // con 203.725 abitanti: e la prima cosa da cui un lettore italiano vede che la pagina non e
+  // scritta per lui.
+  //
+  // Qui entra SOLO `it`, perche l'incarico del 06.10.2026 riguarda l'italiano e nient'altro.
+  // Per ogni altra lingua il risultato non cambia di una virgola: senza la riga ricevevano il
+  // nome grezzo «Padua», con la riga ricevono `entry.en`, che e la stessa parola. Le altre
+  // lingue hanno i loro esonimi (fr «Padoue», pl «Padwa», pt «Padua») e li aggiungera chi
+  // lavorera su quelle — aggiungerli adesso sarebbe il contrario di «solo in italiano».
+  { en: "Padua", it: "Padova" },
+  { en: "Mantua", it: "Mantova" },
+  // ── Valle d'Aosta: otto nomi che l'archivio scrive senza i segni che li compongono ──────
+  //
+  // Questi NON sono esonimi. «Verrès» e «Verres» sono la stessa parola, e la seconda non e una
+  // grafia italiana del nome francese: e il nome con l'accento caduto. Misurato il 07.10.2026
+  // leggendo il <title> delle 43 pagine comunali valdostane in italiano: 35 sono corrette, 8 no.
+  //
+  //   Chatillon            →  Châtillon        (circonflesso assente)
+  //   Etroubles            →  Étroubles        (accento assente sulla maiuscola)
+  //   Hone                 →  Hône             (circonflesso assente)
+  //   Jovencan             →  Jovençan         (cediglia assente)
+  //   Verres               →  Verrès           (accento assente)
+  //   Antey-Saint-Andrè    →  Antey-Saint-André  (grave invece di acuto)
+  //   Saint Marcel         →  Saint-Marcel     (trattino assente)
+  //   Prè Saint Didier     →  Pré-Saint-Didier (accento sbagliato E due trattini assenti)
+  //
+  // Gli ultimi tre sono i piu gravi: un accento girato e un nome composto spezzato non sono una
+  // semplificazione tipografica, sono un errore ortografico sul nome proprio del comune — e sta
+  // nel titolo, nell'h1 e in ogni frase che nomina il luogo.
+  //
+  // RADICE INDIVIDUATA, 07.10.2026 — e non e un'esonimia ne una normalizzazione nostra: GeoNames
+  // scrive male la colonna `name` di questi record, e scrive BENE la stessa parola altrove nello
+  // stesso file (la riga ADM3 del comune, oppure la colonna alternateNames: 3177330 porta
+  // `Etroble,Etroubles,Étroubles` e si chiama «Etroubles»). Il loader copia `name` alla lettera, e
+  // li sta il difetto. L'apparato per ripararlo esiste ora: scripts/lib/place-name-fixes.mjs (la
+  // tabella, dodici nomi valdostani — quattro in piu degli otto visti qui, perche la rilevazione
+  // sui titoli live ne aveva mancati quattro sotto i 200 abitanti), applicata dal loader e
+  // retro-applicabile a un archivio gia caricato con scripts/fix-place-names.mjs. QUESTE RIGHE SI
+  // CANCELLANO quando quello script ha girato sull'archivio di produzione: allora il nome e giusto
+  // in tutte le 34 lingue e non solo in italiano, e tenerle qui coprirebbe il prossimo errore
+  // d'archivio. Fino a quel momento restano, perche l'archivio non e raggiungibile da qui.
+  //
+  // Come per Padova entra SOLO `it`: le altre lingue ricevevano il nome grezzo e ora ricevono
+  // `entry.en`, che e la stessa parola. Il difetto resta quindi visibile fuori dall'italiano, e
+  // questo e detto apposta: la radice sta nell'archivio dei luoghi, non qui, e qui c'e il rimedio
+  // per l'incarico in corso. Nessuna riga ha bisogno del vincolo di paese: dove questi nomi
+  // esistono anche in Francia o in Svizzera, la grafia con l'accento e corretta anche la.
+  { en: "Chatillon", it: "Châtillon" },
+  { en: "Etroubles", it: "Étroubles" },
+  { en: "Hone", it: "Hône" },
+  { en: "Jovencan", it: "Jovençan" },
+  { en: "Verres", it: "Verrès" },
+  { en: "Antey-Saint-Andrè", it: "Antey-Saint-André" },
+  { en: "Saint Marcel", it: "Saint-Marcel" },
+  { en: "Prè Saint Didier", it: "Pré-Saint-Didier" },
   { en: "Prague", de: "Prag", ca: "Praga", fr: "Prague", es: "Praga", it: "Praga", pt: "Praga", nl: "Praag", pl: "Praga", ru: "Прага", cs: "Praha", el: "Πράγα", ar: "براغ", fa: "پراگ", hu: "Prága", lv: "Prāga" },
   { en: "Warsaw", de: "Warschau", fr: "Varsovie", es: "Varsovia", it: "Varsavia", pt: "Varsóvia", nl: "Warschau", pl: "Warszawa", ru: "Варшава", ar: "وارسو", fa: "ورشو", cs: "Varšava", sk: "Varšava", hu: "Varsó", ro: "Varșovia", hr: "Varšava", sl: "Varšava", lt: "Varšuva", lv: "Varšava", et: "Varssavi", fi: "Varsova", is: "Varsjá", ca: "Varsòvia", tr: "Varşova" },
   { en: "Cracow", ca: "Cracòvia", de: "Krakau", fr: "Cracovie", es: "Cracovia", it: "Cracovia", pt: "Cracóvia", nl: "Krakau", pl: "Kraków", ru: "Краков", ar: "كراكوف", fa: "کراکوف" },
@@ -117,6 +130,13 @@ const CITY_EXONYMS: Names[] = [
   { en: "Copenhagen", de: "Kopenhagen", fr: "Copenhague", es: "Copenhague", it: "Copenaghen", pt: "Copenhaga", nl: "Kopenhagen", pl: "Kopenhaga", da: "København", ru: "Копенгаген", ar: "كوبنهاغن", fa: "کپنهاگ", cs: "Kodaň", sk: "Kodaň", hu: "Koppenhága", lv: "Kopenhāgena", et: "Kopenhaagen", fi: "Kööpenhamina", sv: "Köpenhamn", is: "Kaupmannahöfn", ca: "Copenhaguen", tr: "Kopenhag" },
   { en: "Brussels", de: "Brüssel", fr: "Bruxelles", es: "Bruselas", it: "Bruxelles", pt: "Bruxelas", nl: "Brussel", pl: "Bruksela", ru: "Брюссель", ar: "بروكسل", fa: "بروکسل", cs: "Brusel", sk: "Brusel", hu: "Brüsszel", sl: "Bruselj", lt: "Briuselis", lv: "Brisele", fi: "Bryssel", sv: "Bryssel", ca: "Brussel·les", tr: "Brüksel" },
   { en: "Antwerp", de: "Antwerpen", fr: "Anvers", es: "Amberes", it: "Anversa", pt: "Antuérpia", nl: "Antwerpen", pl: "Antwerpia", ar: "أنتويرب", fa: "آنتورپ", cs: "Antverpy", sk: "Antverpy", lt: "Antverpenas", lv: "Antverpene" },
+  // "Almere Stad" is de GeoNames-naam van het CENTRALE STADSDEEL, niet van de stad. In het
+  // Nederlands heet de plaats Almere, en de zoekopdracht bevestigt dat: "weer almere " vult
+  // aan met 14 dagen, morgen en per uur, terwijl "weer almere stad " alleen rariteiten geeft
+  // ("weer almere stad almere"). Alleen `nl` krijgt de correctie — de campagne van
+  // 06.10.2026 raakt de Nederlandse pagina's van Nederlandse plaatsen en verder niets, dus de
+  // overige drieendertig talen vallen zoals altijd terug op de Engelse schrijfwijze.
+  { en: "Almere Stad", nl: "Almere" },
   { en: "The Hague", de: "Den Haag", fr: "La Haye", es: "La Haya", it: "L'Aia", pt: "Haia", nl: "Den Haag", pl: "Haga", ar: "لاهاي", fa: "لاهه", cs: "Haag", sk: "Haag", hu: "Hága", hr: "Haag", sl: "Haag", lv: "Hāga", et: "Haag", fi: "Haag", da: "Haag", sv: "Haag", nb: "Haag", is: "Haag", ca: "La Haia", tr: "Lahey" },
   { en: "Seville", de: "Sevilla", fr: "Séville", es: "Sevilla", it: "Siviglia", pt: "Sevilha", nl: "Sevilla", pl: "Sewilla", ar: "إشبيلية", fa: "سویل" },
   { en: "Nuremberg", de: "Nürnberg", fr: "Nuremberg", es: "Núremberg", it: "Norimberga", pt: "Nuremberga", nl: "Neurenberg", pl: "Norymberga", ar: "نورمبرغ", fa: "نورنبرگ", cs: "Norimberk", sk: "Norimberg", lt: "Niurnbergas", lv: "Nirnberga" },
@@ -616,6 +636,44 @@ function registerSpellings(entry: Names): void {
   }
 }
 
+// ── EIN `en`, DAS NUR DER SCHLUESSEL IST, IST KEIN NAME ────────────────────────────────────────
+//
+// Die drei FUELLENDEN Einsprachen-Tabellen (MENA, GREEK, RUSSIAN) legen fuer einen Ort, den die
+// Welttabellen nicht kennen, eine NEUE Zeile an — und deren `en` ist nicht ein englischer
+// Ortsname, sondern die lateinische Umschrift, mit der die Kampagne ihre Zeile adressiert:
+// `{ en: "Mar’ino", ru: "Марьино" }`, `{ en: "Al Ḩudaydah", ar: "…" }`. Fuer `ru` bzw. `ar` ist
+// das richtig; fuer die anderen 32 Sprachen hat die Zeile NICHTS, und `localizedCity` fiel dann
+// auf `entry.en` zurueck — also auf den Schluessel. Gemessen 10.10.2026: RUSSIAN 90 Zeilen,
+// MENA 629, GREEK 0 (die griechische Kampagne hat ihre Zeilen per `EXONYM_CC` auf GR/CY
+// festgenagelt und ist dadurch nie hineingelaufen).
+//
+// UND DIESES `en` IST TROTZDEM EINE ANTWORT — ein Umweg, den diese Sitzung erst gebaut und dann
+// zurueckgenommen hat, weil die Vollprobe ihn widerlegte. Der naheliegende Schluss war, das `en`
+// einer Kampagnenzeile gar nicht mehr auszugeben („ein Schluessel ist keine Uebersetzung").
+// Dagegen stand `place-greek-exonyms.test.ts > macht den griechischen Namen rueckwaerts
+// auffindbar`:
+//
+//     localizedCity("Πάτρα", "en", "GR")  ->  "Pátra"
+//
+// Das ist kein Leck, sondern eine ZUSAGE: `registerSpellings` traegt jede Schreibung als EINGANG
+// ein, damit die Suche eine Stadt unter ihrem einheimischen Namen findet und die lateinische Form
+// zurueckbekommt. Fuer einen griechischen oder russischen Ort IST die Umschrift die englische
+// Antwort. Die Unterdrueckung nahm genau das weg — ein Fix, der zehn Anker richtet und vier
+// bricht.
+//
+// Was WIRKLICH falsch war, ist also nicht der Rueckfall, sondern allein der unscharfe Treffer,
+// der ihn aus einem anderen Land heraus erreichbar machte. Darum bleibt `entry.en` unveraendert
+// in der Antwort, und die einzige Schranke sitzt auf der Faltung (siehe
+// `faltungVerlaesstDasSprachgebiet` unten). Diese Map traegt deshalb nur noch eines: die SPRACHE,
+// deren Kampagne diesen Schluessel gesetzt hat.
+const KEY_ONLY_EN = new Map<Names, string>();
+
+/** Zeile anlegen UND die Sprache der Kampagne vermerken, der ihr Schluessel gehoert. */
+function registerKeyOnly(entry: Names, kampagnenSprache: string): void {
+  KEY_ONLY_EN.set(entry, kampagnenSprache);
+  registerSpellings(entry);
+}
+
 for (const [en, n] of Object.entries(CJK_EXONYMS)) {
   const entry = CITY_LOOKUP.get(en.toLowerCase());
   if (entry) {
@@ -637,7 +695,8 @@ for (const [en, n] of Object.entries(MENA_EXONYMS)) {
     if (n.fa && !entry.fa) entry.fa = n.fa;
     registerSpellings(entry);
   } else {
-    registerSpellings(n.fa ? { en, ar: n.ar, fa: n.fa } : { en, ar: n.ar });
+    // `en` ist hier die Umschrift, mit der diese Tabelle adressiert wird, kein englischer Name.
+    registerKeyOnly(n.fa ? { en, ar: n.ar, fa: n.fa } : { en, ar: n.ar }, "ar");
   }
 }
 
@@ -659,30 +718,63 @@ for (const entry of MAJOR_EXONYMS) {
   }
 }
 
+// Greece's own towns in Greek. The audit above walked the world's top 600 places, so it never
+// reached them: Πάτρα is the 3rd city of Greece and roughly the 1500th of the world. Re-run over
+// the 200 Greek rows of outlook-cities on 06.10.2026, localizedCity(name, "el", "GR") returned
+// the LATIN spelling for 195 of them — /el/weather/greece/patra printed "Pátra" in its <title>,
+// its H1 and its breadcrumb JSON-LD, so the one string a Greek searcher actually types was on
+// the page nowhere. Same merge as MENA above and for the same shape of table (one language's
+// column over one country's places), FILL-ONLY so a curated or natively reviewed spelling wins:
+// Αθήνα, Θεσσαλονίκη, Ρόδος, Κέρκυρα and Μύκονος already had theirs and keep them.
+//
+// ONLY `el` is written. The other 33 languages see byte-identical output, which is the whole
+// brief of the Greek campaign — see place-greek-exonyms.ts.
+for (const [en, n] of Object.entries(GREEK_EXONYMS)) {
+  const entry = CITY_LOOKUP.get(en.toLowerCase());
+  if (entry) {
+    if (!entry.el) entry.el = n.el;
+    registerSpellings(entry);
+  } else {
+    registerKeyOnly({ en, el: n.el }, "el");
+  }
+}
 
-// Trailing locative qualifier on a full canonical name ("Frankfurt am Main",
-// "Frankfurt (Oder)", "Marburg an der Lahn") — stripped to recover the base city
-// so it still localizes when the dataset/geocoder returns the long form.
-const LOCATIVE = /\s+(?:\(.*\)|(?:am|an der|an dem|an|ob der|im|in der|auf|bei)\s+\S.*)$/i;
+// Russlands eigene Städte auf Russisch. Derselbe Fall wie Griechenland darüber, nur größer: am
+// 09.10.2026 wurden alle 813 russischen Slugs der Sitemap live gelesen, und 767 von ihnen
+// druckten ihren Ortsnamen LATEINISCH mitten in russischem Text — „Revda (Свердловская
+// область): погода сегодня" im Titel, „Abakan" im H1 und im Breadcrumb-JSON-LD. Der String, den
+// ein russischer Suchender abgleicht, stand auf diesen Seiten nirgends. Gleicher Einhang wie
+// GREEK_EXONYMS und für dieselbe Form von Tabelle (eine Sprachspalte über die Orte eines
+// Landes), FÜLLEND, damit eine kuratierte oder abgenommene Schreibung gewinnt: Москва,
+// Санкт-Петербург, Казань, Новосибирск und 42 weitere haben ihre schon und behalten sie.
+//
+// Nur `ru` wird geschrieben; die anderen 33 Sprachen sehen byteidentische Ausgabe.
+//
+// UND HIER WIRD NICHTS FESTGENAGELT — kein `EXONYM_CC`-Eintrag, anders als bei der japanischen
+// und der griechischen Schicht. `ru` führt in lang-country.ts RU, BY, KZ und KG; ein
+// gleichnamiger Ort in Belarus, Kasachstan oder Kirgistan SOLL seinen russischen Namen tragen.
+// Dazu ist die russische Form hier keine Übersetzung, sondern die kyrillische Schreibung
+// desselben Wortes, also auch für einen gleichnamigen Ort anderswo richtig: gemessen tragen 11
+// der 170 Namen außerhalb der russophonen Länder noch einen zweiten Ort (Armavir AM 29.700,
+// Dimitrovgrad BG 38.015, Pushkino AZ 18.182, Derbent TR, Tula IT/MX, Ivanovo BG/HR …), und
+// Армавир, Димитровград, Пушкино, Дербент sind dort genau das, was eine russische Seite setzen
+// würde. Die Begründung steht ausführlich im Kopf von place-russian-exonyms.ts.
+for (const [en, n] of Object.entries(RUSSIAN_EXONYMS)) {
+  const entry = CITY_LOOKUP.get(en.toLowerCase());
+  if (entry) {
+    if (!entry.ru) entry.ru = n.ru;
+    registerSpellings(entry);
+  } else {
+    registerKeyOnly({ en, ru: n.ru }, "ru");
+  }
+}
+
+
 
 // The whole qualified name, for the languages that cannot build it from base + qualifier
 // (place-major-exonyms → QUALIFIED_NAME_EXONYMS). Keyed case-insensitively like CITY_LOOKUP.
 const QUALIFIED = new Map(Object.entries(QUALIFIED_NAME_EXONYMS).map(([name, byLang]) => [name.toLowerCase(), byLang]));
 
-// Transliteration-insensitive key: different data sources spell the same place with
-// different diacritics / glottal marks ("Ḥadāʾiq al Qubbah" vs "Ḩadā'iq al Qubbah",
-// "Béja" vs "Beja"). Fold to a bare ASCII-ish form so an exact-miss can still match a
-// curated exonym regardless of which transliteration the source used.
-function normKey(s: string): string {
-  return s
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "") // combining marks (macron, dot-below, cedilla, acute…)
-    .replace(/[ʰ-˿‘’‛ʼ'`´]/g, "") // modifier letters + apostrophe/glottal variants
-    .toLowerCase()
-    .replace(/[^0-9a-zß-ɏ]+/g, " ") // non-letters/digits → space (keeps ß + Latin-ext)
-    .replace(/\s+/g, " ")
-    .trim();
-}
 // normKey(spelling) → entry, built from EVERY spelling in CITY_LOOKUP (after all
 // merges), first-wins. Consulted only after an exact lookup miss, so it never
 // overrides a precise match — just recovers diacritic/transliteration variants.
@@ -760,6 +852,28 @@ export function canonicalEnglishName(name: string | undefined): string | undefin
 //     the opposite of what this guard is for. Dakhla shipped that way and this fixes it.
 //   • Jerusalem (IL/PS) and Hong Kong (HK/CN) for the same mechanical reason.
 const EXONYM_CC: Record<string, string> = {
+  // DREI BINDUNGEN AUS DER MESSUNG VOM 13.10.2026 — sie standen hier nicht, und darum galten
+  // diese Namen UEBERALL. Gefunden hat sie `scripts/audit-region-exonyms.mjs` an den
+  // Regions-Hubs, wo Titel und H1 dieselbe Einheit zweimal nennen (roh gegen lokalisiert):
+  //
+  //     haiti/nord, burkina-faso/nord   H1 „Northern State"       Sudans Staat
+  //     france/nord (Departement)       H1 „Northern State"
+  //     sierra-leone/northern-province  H1 „Northern (Bahrain)"   ein Ort in Bahrain
+  //     ireland/munster                 H1 „Münster, Ireland"     die deutsche Stadt
+  //
+  // Genau der Fall, fuer den diese Tabelle gebaut ist („ein falscher Treffer auf Milan benennt
+  // Milan, Tennessee um") — nur dass hier eine VERWALTUNGSEINHEIT umbenannt wurde, in der H1 und
+  // im JSON-LD-Breadcrumb indexierbarer Seiten. Auf Deutsch war derselbe Name richtig: die Zeile
+  // fuehrt ein eigenes `de`, und nur das englische Feld trug den fremden Ort.
+  "Northern State": "SD", "Northern (Bahrain)": "BH", "Münster": "DE",
+  // Zwei weitere aus demselben Lauf, nachgeprueft:
+  //   suriname/para-district  „Para" wurde „Pará"            Brasiliens Staat
+  //   haiti/nord-ouest        „Nord-Ouest" wurde „North West"  Suedafrikas Provinz
+  // Bei „North West" war die Entscheidung nicht sofort klar — es koennte auch eine Uebersetzung
+  // sein. Den Ausschlag gab die Konsistenz INNERHALB Haitis: die Geschwisterdepartements bleiben
+  // unuebersetzt („Sud-Est", „Nord-Est", „Sud-Ouest", „Centre"), nur Nord-Ouest wurde englisch —
+  // und zwar genau zum Namen einer anderen Verwaltungseinheit.
+  "Pará": "BR", "North West": "ZA",
   "Abu Dhabi": "AE", Accra: "GH", "Addis Ababa": "ET", Aden: "YE", Adrar: "DZ",
   Agadir: "MA", Ahvaz: "IR", Aleppo: "SY", Alexandria: "EG", Algiers: "DZ",
   Almaty: "KZ", Amman: "JO", Amsterdam: "NL", Ankara: "TR", Annaba: "DZ",
@@ -777,7 +891,7 @@ const EXONYM_CC: Record<string, string> = {
   Havana: "CU", Helsinki: "FI", "Hong Kong": "HK CN", Hurghada: "EG", Isfahan: "IR",
   Islamabad: "PK", Istanbul: "TR", Izmir: "TR", Jakarta: "ID", Jeddah: "SA",
   Jerusalem: "IL PS", Johannesburg: "ZA", Kabul: "AF", Kairouan: "TN", Karachi: "PK",
-  Khartoum: "SD", Kolkata: "IN", "Kuwait City": "KW", Kyiv: "UA", Kyoto: "JP",
+  Khartoum: "SD", Kochi: "IN", Kolkata: "IN", "Kuwait City": "KW", Kyiv: "UA", Kyoto: "JP",
   "Laâyoune": "EH MA", Lagos: "NG", Lahore: "PK", Lima: "PE", Lisbon: "PT",
   Ljubljana: "SI", London: "GB", "Los Angeles": "US", Luxor: "EG", Lyon: "FR",
   Madrid: "ES", Manama: "BH", Manila: "PH", Marrakesh: "MA", Marseille: "FR",
@@ -793,7 +907,7 @@ const EXONYM_CC: Record<string, string> = {
   Shiraz: "IR", Singapore: "SG", Sofia: "BG", Sousse: "TN", Stockholm: "SE",
   Strasbourg: "FR", Stuttgart: "DE", Sydney: "AU", Tabriz: "IR", Tallinn: "EE",
   Tamanrasset: "DZ", Tangier: "MA", Tashkent: "UZ", Tbilisi: "GE", Tehran: "IR",
-  "The Hague": "NL", Thessaloniki: "GR", Tokyo: "JP", Toronto: "CA", Tripoli: "LY",
+  "Almere Stad": "NL", "The Hague": "NL", Thessaloniki: "GR", Tokyo: "JP", Toronto: "CA", Tripoli: "LY",
   Tunis: "TN", Turin: "IT", Venice: "IT", Vienna: "AT", Vilnius: "LT",
   Warsaw: "PL", Washington: "US", Yerevan: "AM", Zagreb: "HR", Zurich: "CH",
   // Holiday destinations given an Arabic/Persian name on 15.09.2026 (place-major-exonyms), each
@@ -817,7 +931,173 @@ const EXONYM_CC: Record<string, string> = {
   Ouarzazate: "MA", Ifrane: "MA", Siwa: "EG", Fethiye: "TR", Pamukkale: "TR",
   "Ölüdeniz": "TR", Aqaba: "JO", Nizwa: "OM", Musandam: "OM", AlUla: "SA",
   Podgorica: "ME", Kutaisi: "GE", Cairns: "AU",
+  // The one Greek name of place-greek-exonyms that the store also carries outside Greece:
+  // Sparta, Guyana. Without this gate it would wear Σπάρτη on the Greek pages; with it the
+  // Guyanese town falls back to Latin, which is the right failure per the note above.
+  Sparta: "GR",
 };
+
+// ── DIE JAPANISCHEN STÄDTE BEKOMMEN IHREN JAPANISCHEN NAMEN (06.10.2026) ───────────────────
+//
+// `/ja/weather/japan/himeji` schrieb bis hierher „Himeji“ — im Titel, in der H1, in der
+// Beschreibung und in jedem Feld des JSON-LD, rund dreißig Mal auf einer Seite. Wer 「姫路 天気」
+// sucht, traf davon nichts. 163 der 200 japanischen Orte des Pools hatten kein Exonym; die
+// Begründung, die Quelle und die drei verworfenen Beschaffungswege stehen in
+// place-ja-city-names.ts.
+//
+// EINGEHÄNGT WIE CJK_EXONYMS, mit `registerSpellings` — das ist der Grund, es hier und nicht in
+// CC_EXONYMS zu tun. registerSpellings macht den Namen auch als EINGABE erreichbar, und ohne das
+// bliebe die japanische Ortssuche für diese 163 Städte leer: wer 「姫路」 ins Suchfeld tippt,
+// findet den Ort nur, wenn die Schreibweise im Nachschlagewerk steht (siehe den Kommentar an
+// registerSpellings, der genau diesen Fehler für 東京 beschreibt).
+//
+// JEDE ZEILE WIRD AUF JP FESTGENAGELT. Ohne das gälte ein japanischer Name für JEDEN
+// gleichnamigen Ort der Welt — und unter den 163 sind Namen, die es mehrfach gibt: Toyota,
+// Nara, Fuji, Izumi, Tsu, Yao, Hino, Minato, Kita, Chūō. `appliesIn` liest EXONYM_CC und gibt
+// für ein fremdes Land den lateinischen Namen zurück, also genau das, was dort richtig ist.
+// Ein `?? "JP"` wäre falsch: ein Name, der schon ein Heimatland trägt, behält es (Kochi steht
+// mit IN dort und wird über CC_EXONYMS bedient).
+//
+// Für die übrigen 33 Sprachen ändert sich NICHTS. Die Zeilen tragen nur `en` und `ja`, und
+// `localizedCity` löst `entry[locale] ?? entry.en ?? raw` auf — für `de` also weiter „Himeji“.
+for (const [en, ja] of Object.entries(JA_CITY_NAMES)) {
+  const entry = CITY_LOOKUP.get(en.toLowerCase());
+  if (entry) {
+    if (!entry.ja) entry.ja = ja;
+    registerSpellings(entry);
+  } else {
+    registerSpellings({ en, ja });
+  }
+  if (!EXONYM_CC[en]) EXONYM_CC[en] = "JP";
+}
+
+// DIE GRIECHISCHEN NAMEN WERDEN AUF GRIECHENLAND FESTGENAGELT — dieselbe Zeile und derselbe Grund
+// wie beim japanischen Block darueber. Eine eigene Schleife, weil GREEK_EXONYMS viel weiter oben
+// eingehaengt wird (vor der Deklaration von EXONYM_CC) und der Einhang dort die Schreibungen
+// registrieren MUSS, bevor CC_EXONYMS gelesen wird.
+//
+// CITY_LOOKUP ist nach NAMEN geschluesselt, also galt ein griechischer Name bisher fuer JEDEN
+// gleichnamigen Ort der Welt. Gemessen am 07.10.2026: 192 der 194 Zeilen waren so offen. Nur
+// Spárti und Trípoli waren festgenagelt, und zwar von Hand, weil sie beim Schreiben aufgefallen
+// waren — der Rest nicht, und unter den Namen der Inselcharge sind mehrere, die es mehrfach gibt:
+// Andros liegt auch auf den Bahamas, Milos, Paros, Naxos, Patmos, Symi und Lindos kommen anderswo
+// vor. `appliesIn` liest EXONYM_CC und gibt fuer ein fremdes Land den lateinischen Namen zurueck,
+// was dort genau das Richtige ist.
+//
+// `if (!...)` und nicht `??= "GR"` aus dem Grund, den die japanische Schicht nennt: ein Name, der
+// schon ein Heimatland traegt, behaelt es. Trípoli steht mit LY dort und wird ueber CC_EXONYMS
+// bedient — ohne diese Bedingung waere die libysche Hauptstadt griechisch geworden.
+for (const en of Object.keys(GREEK_EXONYMS)) {
+  if (!EXONYM_CC[en]) EXONYM_CC[en] = "GR";
+}
+
+/**
+ * Country-specific rows for a name that exists in TWO countries with DIFFERENT established
+ * exonyms. CITY_LOOKUP is keyed by NAME and holds exactly one row per spelling, so the second
+ * city cannot have its own entry there — EXONYM_CC only stops it from wearing the FIRST city's
+ * name, after which it falls back to Latin. That is the right failure (a Latin name beats the
+ * wrong city) but it is still a gap: `/ja/weather/japan/kochi` printed "Kochi" in the middle of
+ * a Japanese sentence. This map is consulted BEFORE CITY_LOOKUP whenever a country is known.
+ *
+ * Keyed `<spelling>|<CC>`, lowercased spelling, upper-case country. Register EVERY spelling the
+ * place store and the region tables can hand in — the diacritic-folding last resort in
+ * localizedCity runs much later and would be reached only after this map has already missed.
+ *
+ * Kōchi, Japan is the first entry, and it is the ONLY name in the corpus where the two cities
+ * carry genuinely different established forms: a cross of EXONYM_CC against the place store found
+ * 24 names in more than one country, and for all the others (Barcelona ES/VE, London GB/CA,
+ * Tripoli LY/LB, Sydney AU/CA …) the second city's form is the SAME, so the gate costs a
+ * localization, not a correctness. Sources are per language, verified at the article text:
+ *   ja/zh 高知 — the city writes the same kanji in both (zh.wikipedia 高知市)
+ *   ko 고치  — Korean renders the Japanese reading with plain ㄱ/ㅊ and reserves 코치 for the
+ *             Indian city, which is exactly the collision we are escaping (ko.wikipedia keeps
+ *             고치시 and 코치 (인도) apart). The Sino-Korean reading 고지 is NOT in use.
+ *   ru Коти  — Polivanov ち = ти (ru.wikipedia Коти (город)); Cochin is Кочин, no overlap
+ *   uk Коті  — the titles of both the city and the prefecture use Коті; uk.wikipedia's own lead
+ *             sentences write Кочі, which is its title for the INDIAN city, so Коті is the form
+ *             that keeps them apart and matches the ru transcription
+ *   bg Кочи  — bg.wikipedia Кочи; Cochin is Кочин there
+ *   ar/fa    — genuinely homographic: both cities are كوتشي / کوچی. The values have to be
+ *             REPEATED here anyway, because without them the country gate suppresses the row
+ *             and the page falls back to Latin.
+ * NO `el`: Greek has no established form (el.wikipedia has no article, and Κοτσί is taken by
+ * Cochin). An invented transcription looks like knowledge; the Latin name is worse but honest.
+ *
+ * ZWEI WEITERE, GEFUNDEN AM 07.10.2026 — und sie waren schlimmer als Kōchi. Der Satz oben sagt,
+ * Kōchi sei der einzige Fall im Korpus. Das stimmte für den Kreuzvergleich, der ihn fand
+ * (EXONYM_CC gegen den Ortsspeicher). Ein ANDERER Kreuzvergleich — die belegten japanischen
+ * Gemeinden der neuen Chargen gegen place-major-exonyms — liefert zwei Namen, bei denen nicht
+ * eine Lokalisierung FEHLTE, sondern die FALSCHE STADT auf der Seite stand:
+ *
+ *   Chita → die Tabelle führt Чита / チタ, also Tschita in Transbaikalien. Die Seite
+ *           /ja/weather/japan/chita liegt bei 35,00267 / 136,8642, und das ist 知多市 in Aichi
+ *           (0,7 km von Q495826). Sie zeigte 「チタ（日本）の天気」 — russisches
+ *           Katakana über einer japanischen Stadt.
+ *   Takeo → die Tabelle führt タケオ, also Takêo in Kambodscha. /ja/weather/japan/takeo liegt
+ *           bei 33,19009 / 130,02084, und das ist 武雄市 in Saga (2,7 km von Q877220). Sie
+ *           zeigte 「タケオ（日本）の天気」.
+ *
+ * Darum stehen sie HIER und nicht in place-ja-city-names: CITY_LOOKUP hält je Schreibweise genau
+ * eine Zeile, die Einhängung dort ist first-wins, und die fremde Zeile war zuerst da. Ein
+ * Eintrag in der Namenstabelle wäre eine Zeile gewesen, die aussieht, als wirkte sie, und nichts
+ * getan hätte — der Wächter „löst JEDEN Schlüssel auf“ hätte sie rot gemeldet.
+ *
+ * NUR `en` und `ja`. Für die übrigen Sprachen ist auch das eine Verbesserung: ohne eigenen Wert
+ * fällt `localizedCity` auf `en` zurück, also auf „Chita“ und „Takeo“ statt auf Чита
+ * beziehungsweise die kambodschanische Form. Ein lateinischer Name ist schwächer als ein
+ * lokalisierter, aber er benennt den richtigen Ort. Welche Form Russisch, Chinesisch oder
+ * Koreanisch für 知多 und 武雄 wirklich führen, liest diese Sitzung nicht, und eine erfundene
+ * Umschrift sieht aus wie Wissen.
+ *
+ * WAS HIER AUSDRÜCKLICH NICHT STEHT, UND WARUM — Ōta und Saitama. Bei beiden war am 07.10.2026
+ * ebenfalls der japanische Wert falsch: 大田 statt 大田区 und さいたま statt さいたま市. Bei einem
+ * Sonderbezirk ist 区 kein abtrennbares Verwaltungswort, sondern Teil des gebräuchlichen Namens
+ * (niemand sagt 「大田の天気」), und blankes さいたま liest ein japanischer Leser als die
+ * PRÄFEKTUR 埼玉 in Kana-Schrift — die Seite verspräche damit das Wetter eines ganzen
+ * Regierungsbezirks.
+ *
+ * Trotzdem gehören sie NICHT hierher, sondern in place-major-exonyms, wo nur der `ja`-Wert
+ * berichtigt wurde. Der Unterschied zu Chita und Takeo ist der entscheidende: dort benennt die
+ * ganze Zeile die falsche Stadt, also sind auch zh, ko, ru, uk, bg, ar, fa und el falsch, und
+ * ein Rückfall auf den lateinischen Namen ist für sie eine Verbesserung. Bei Ōta und Saitama ist
+ * die Zeile richtig und nur ihr japanischer Wert unvollständig — ein Eintrag hier mit bloß `en`
+ * und `ja` hätte zh 大田, ko 오타/사이타마 und sechs weitere Sprachen auf Latein zurückfallen
+ * lassen. Das wäre eine Verschlechterung gewesen, die niemandem aufgefallen wäre, weil sie
+ * genau die Sprachen trifft, die hier niemand liest.
+ */
+const CC_EXONYMS = new Map<string, Names>();
+for (const [spellings, cc, names] of [
+  [["Kochi", "K\u014dchi"], "JP",
+   { en: "Kochi", ja: "\u9ad8\u77e5", zh: "\u9ad8\u77e5", ko: "\uace0\uce58", ru: "\u041a\u043e\u0442\u0438",
+     uk: "\u041a\u043e\u0442\u0456", bg: "\u041a\u043e\u0447\u0438", ar: "\u0643\u0648\u062a\u0634\u064a",
+     fa: "\u06a9\u0648\u0686\u06cc" }],
+  [["Chita"], "JP", { en: "Chita", ja: "\u77e5\u591a\u5e02" }],
+  [["Takeo"], "JP", { en: "Takeo", ja: "\u6b66\u96c4" }],
+  // Τρίπολη Αρκαδίας. Not a different form — Greek calls the Libyan capital Τρίπολη too — but a
+  // different ROW: the base table's Tripoli carries es/pt "Trípoli", so registerSpellings claimed
+  // the key "trípoli" for the Libyan entry, and EXONYM_CC pins that entry to LY. The Arcadian
+  // capital therefore fell through to Latin while every other Greek town resolved (the single
+  // miss left by place-greek-exonyms). This map is read first when a country is known, so the
+  // Greek page gets Τρίπολη and /el/weather/libya/tripoli keeps the Libyan row.
+  [["Tr\u00edpoli"], "GR", { en: "Tr\u00edpoli", el: "\u03a4\u03c1\u03af\u03c0\u03bf\u03bb\u03b7" }],
+] as [string[], string, Names][]) {
+  for (const spelling of spellings) CC_EXONYMS.set(`${spelling.toLowerCase()}|${cc}`, names);
+}
+
+// ── DIE SCHWEIZER ZEILEN, auf CH festgenagelt ────────────────────────────────────────────────
+//
+// Dieselbe Tabelle, derselbe Grund wie bei Trípoli darüber: der Name allein genügt nicht, das
+// LAND entscheidet. „Zug", „Emmen", „Chur", „Thun" und „Biel/Bienne" sind keine schweizweit
+// eindeutigen Zeichenketten — „Zug" ist auch eine deutsche Stadt, „Emmen" eine niederländische
+// (beide haben eine eigene indexierbare Seite auf dieser Domain), und „meteo Biel" führt in der
+// französischen Autovervollständigung nach Aragonien. Über CC_EXONYMS gilt jede Zeile
+// ausschließlich für `cc === "CH"`; ohne Länderkennung wird sie gar nicht erst gelesen.
+//
+// Die Zeilen tragen `en` auf dem heutigen Rohwert, damit sich für Englisch und die 32 übrigen
+// Sprachen nichts ändert — die Begründung steht in place-ch-city-names.
+for (const row of CH_CITY_NAMES) {
+  CC_EXONYMS.set(`${row.en.toLowerCase()}|CH`, { en: row.en, de: row.de, fr: row.fr });
+}
 
 /** Does this entry's exonym apply in `cc`? A caller without a country gets the old behaviour. */
 function appliesIn(entry: Names, cc: string | undefined): boolean {
@@ -846,6 +1126,12 @@ function appliesIn(entry: Names, cc: string | undefined): boolean {
 export function localizedCity(name: string | undefined, locale: string, cc?: string): string {
   const raw = (name || "").trim();
   if (!raw) return raw;
+  // A name that belongs to two countries with different exonyms: the country decides, and this
+  // has to come FIRST — CITY_LOOKUP holds the other city's row under the same key.
+  if (cc) {
+    const own = CC_EXONYMS.get(`${raw.toLowerCase()}|${cc.toUpperCase()}`);
+    if (own) return own[locale] ?? own.en ?? raw;
+  }
   const entry = CITY_LOOKUP.get(raw.toLowerCase());
   if (entry) return appliesIn(entry, cc) ? entry[locale] ?? entry.en ?? raw : raw;
   const base = raw.replace(LOCATIVE, "").trim();
@@ -885,9 +1171,76 @@ export function localizedCity(name: string | undefined, locale: string, cc?: str
   const key = normKey(raw);
   if (key.length >= 4 && /[a-zß-ɏ]/.test(key)) {
     const norm = CITY_NORM.get(key);
-    if (norm && appliesIn(norm, cc)) return norm[locale] ?? norm.en ?? raw;
+    if (norm && appliesIn(norm, cc) && !faltungVerlaesstDasSprachgebiet(norm, cc)) {
+      return norm[locale] ?? norm.en ?? raw;
+    }
   }
   return raw;
+}
+
+// ── DIE FALTUNG DARF DAS SPRACHGEBIET DER KAMPAGNE NICHT VERLASSEN ────────────────────────────
+//
+// DER AUSGELIEFERTE FEHLER (gemeldet und am 10.10.2026 nachgemessen). Die italienische Gemeinde
+// Marino im Lazio hiess auf JEDER Sprachfassung 「Mar’ino」 — und auf Russisch 「Марьино」, also
+// der Moskauer Stadtteil, 2.400 km entfernt. Ursache: `normKey` wirft den geschweiften Apostroph
+// weg, damit zwei Umschriften DESSELBEN Namens zueinander finden ("Alatyr" → "Alatyr’"). Genau
+// dieselbe Faltung macht aber aus zwei VERSCHIEDENEN Namen einen: "Marino" und "Mar’ino" falten
+// beide auf `marino`. `localizedCity` speist H1, Brotkrume, JSON-LD und Titel, der Schaden war
+// also nicht auf Absaetze begrenzt — die italienische Schicht rendert diesen einen Ort in 23
+// Ansichten.
+//
+// WARUM DIE LOESUNG NICHT IST, DIE TABELLE FESTZUNAGELN. Der Kopf von `place-russian-exonyms`
+// begruendet ausdruecklich, warum dort KEIN `EXONYM_CC`-Eintrag steht: `ru` ist auch in BY, KZ
+// und KG Amtssprache, und die kyrillische Form ist keine Uebersetzung, sondern dieselbe
+// Schreibung — fuer einen gleichnamigen Ort anderswo also richtig. Gemessen tragen 11 der Namen
+// ausserhalb der russophonen Laender noch einen zweiten Ort (Armavir AM, Dimitrovgrad BG,
+// Pushkino AZ, Derbent TR, Tula IT/MX, Ivanovo BG/HR), und Армавир, Димитровград, Пушкино,
+// Дербент sind dort genau das, was eine russische Seite setzen wuerde. Ein Pin naehme ihnen das.
+//
+// DIE SCHRANKE GEHOERT DESHALB AUF DIE FALTUNG UND NUR AUF SIE, und das kostet nachgemessen
+// NICHTS: alle elf dieser Namen haben einen reinen ASCII-Schluessel ohne Apostroph und ohne
+// Trema, nehmen den Faltungsweg also nie — sie treffen EXAKT und bleiben unberuehrt. Was hier
+// faellt, ist allein der unscharfe Treffer, und ein unscharfer Treffer ist schon eine Vermutung;
+// eine Vermutung darf nicht das Land wechseln. Dasselbe Muster wie beim unscharfen Treffer, der
+// den kleinen Ort verschluckt — `turi` lieferte Turin, `mirano` Mailand.
+//
+// Gilt nur fuer die drei fuellenden Einsprachen-Tabellen: eine Weltzeile traegt einen echten
+// englischen Namen und gehoert keiner Kampagne, also auch keinem Sprachgebiet.
+// ── UND DAS SPRACHGEBIET IST DIE VEREINIGUNG UEBER DIE SPRACHEN DES EINTRAGS ──────────────────
+//
+// Die erste Fassung fragte die SPRACHE DER KAMPAGNE, unter der die Zeile registriert wurde — fuer
+// MENA also `ar`. Das haette 192 iranische Orte ihren Namen gekostet, auf `/fa` UND auf `/ar`:
+//
+//     countriesOfLang("ar")  =  DZ,BH,TD,KM,DJ,EG,ER,IQ,JO,KW,LB,LY,MR,MA,OM,PS,QA,SA,SO,SD,SY,TN,AE,YE
+//     countriesOfLang("fa")  =  IR,AF            <- Iran steht NUR hier
+//
+// `MENA_EXONYMS` traegt zwei Sprachen je Eintrag (`{ ar, fa }`) und kein eigenes Laenderfeld. Von
+// den 652 faltbaren Schluesseln tragen 194 ein `fa`, und fuer sie IST die Faltung der lebende
+// Weg: die Tabelle schreibt `Ardabīl` mit Makron, der Ortsspeicher `Ardabil`. Gemessen mit der
+// Kampagnensprache als Schranke: 192 Orte fielen auf die nackte Umschrift zurueck — Ardabil,
+// Hamadan (528k), Arak (503k), Gorgan (244k) —, und auf der ausgelieferten Fassung v1.39.60
+// druckt /fa/weather/iran/ardabil heute 「آب‌وهوای اردبیل، ایران」. Das waere also kein Fix
+// gewesen, sondern ein Tausch: ein falscher Ort weg, 192 richtige Namen hin.
+//
+// Die Laender eines Eintrags sind deshalb die VEREINIGUNG ueber die Sprachen, die er ANBIETET,
+// nicht die der Kampagne, die ihn eingetragen hat. `{ ar, fa }` deckt die 24 arabischen Laender
+// und IR/AF; `{ ru }` deckt RU/BY/KZ/KG; `{ el }` deckt GR/CY. Damit trennt die Regel genau die
+// Faelle, die getrennt werden sollen:
+//
+//     Mar’ino  -> Marino / IT    {ru}      IT nicht drin   BLOCKT    richtig
+//     Salé     -> Sale / GB      {ar}      GB nicht drin   BLOCKT    richtig
+//     Béja     -> Beja / PT      {ar}      PT nicht drin   BLOCKT    richtig
+//     Ardabīl  -> Ardabil / IR   {ar,fa}   IR DRIN         ERLAUBT   richtig
+//
+// `en` zaehlt dabei NICHT mit: es ist der Schluessel der Zeile und keine angebotene Sprache —
+// mitgezaehlt wuerde es GB/US/AU/… oeffnen und die Schranke fuer den halben Globus aufheben.
+function faltungVerlaesstDasSprachgebiet(entry: Names, cc: string | undefined): boolean {
+  if (!KEY_ONLY_EN.has(entry) || !cc) return false;
+  for (const lang of Object.keys(entry)) {
+    if (lang === "en" || lang === "db") continue;
+    if (langMatchesCountry(lang, cc)) return false;
+  }
+  return true;
 }
 
 /* --------------------------------- regions ------------------------------- */
@@ -1020,19 +1373,6 @@ for (const entry of [...REGION_EXONYMS, ...EU_REGION_EXONYMS]) {
   }
 }
 
-// Administrative-level qualifier on an English admin1 ("… Region", "… Province",
-// "… Governorate", "Emirate of …") — stripped so a region named after its capital
-// can reuse the (vetted) city exonym table, e.g. "Riyadh Region" → "Riyadh" → الرياض,
-// "Cairo Governorate" → "Cairo" → القاهرة, "Isfahan Province" → "Isfahan" → اصفهان.
-// `Municipality`, `novads` (lettisch) und `Rajons` kamen dazu, als der Navigationspfad in
-// Slowenien und Lettland auffiel: die Ortsdatenbank fuehrt dort "Aizkraukle Municipality" und
-// "Madonas novads", also den Ortsnamen MIT englischem bzw. lettischem Verwaltungswort. Ohne
-// diese drei findet der Lookup den nackten Namen nicht, und auf einer japanischen Stadtseite
-// stand "スロベニア / Urban Municipality of Maribor / Maribor".
-const REGION_SUFFIX = /\s+(Region|Department|Parish|Division|Province|Governorate|Emirate|District|Prefecture|County|State|Oblast|Voivodeship|Metropolitan City|Regional Corporation|Municipality|novads|Rajons|Rayon|City)$/i;
-// `Opština` (montenegrinisch) und `Raionul` (rumaenisch/moldauisch) sind dieselbe Sache in
-// der Landessprache: das Wort fuer Gemeinde bzw. Rajon vor dem Ortsnamen.
-const REGION_PREFIX = /^(Emirate of|Governorate of|Province of|Muhafazat|Mintaqat|(?:Free )?State of|Region of|Autonomous Community of|(?:Urban |City )?Municipality of|Opština|Raionul)\s+/i;
 
 /**
  * Localized admin1/region name for the active language. Tries, in order: the
@@ -1041,13 +1381,14 @@ const REGION_PREFIX = /^(Emirate of|Governorate of|Province of|Muhafazat|Mintaqa
  * emirate/province named exactly like its city, e.g. "Dubai" → دبي, "Isfahan" →
  * اصفهان). Returns the input unchanged when nothing matches — so the common case
  * (a region with no curated/city translation) is a no-op, never a wrong guess.
+ *
+ * `cc` is the ISO country of the region, and the two city fallbacks need it for the same reason
+ * localizedCity does: an exonym bound to ANOTHER country applies when no country is passed. The
+ * bare-name fallback made that concrete — `localizedRegion("Kochi", "zh")` returned 科钦, which is
+ * Cochin in Kerala, for Kōchi Prefecture in Japan, and "Kōchi" and "Kochi Prefecture" both fell
+ * through to it as well. As with localizedCity, omitting it keeps the previous behaviour.
  */
-/** Base subtag of a locale ("de-AT" → "de") so a regional code finds its language's row. */
-function base_lang(locale: string): string {
-  return locale.split("-")[0];
-}
-
-export function localizedRegion(name: string | undefined, locale: string): string {
+export function localizedRegion(name: string | undefined, locale: string, cc?: string): string {
   const raw = (name || "").trim();
   if (!raw) return raw;
   // A row's `en` doubles as its LOOKUP KEY, so for rows keyed on the store's wrapped name
@@ -1060,8 +1401,20 @@ export function localizedRegion(name: string | undefined, locale: string): strin
   // Exakt zuerst, dann gefaltet: normKey vereinheitlicht Diakritika UND Trennzeichen, sodass die
   // Schreibweise der Ortsdatenbank ("Baden-Wurttemberg") die kuratierte Zeile ("Baden-Württemberg")
   // findet. Ohne den zweiten Griff blieb der Name in jeder Sprache unuebersetzt stehen.
+  // UND `appliesIn` AUCH HIER — die Regionstabelle fragte bisher NICHT nach dem Land, und das
+  // hat live Schaden angerichtet (gemessen 13.10.2026 ueber alle 2.039 Regions-Hubs):
+  //
+  //     haiti/nord                      „Nord"              → „Northern State"   (Sudan!)
+  //     burkina-faso/nord               „Nord"              → „Northern State"
+  //     france/nord (Departement)       „Nord"              → „Northern State"
+  //     sierra-leone/northern-province  „Northern Province" → „Northern (Bahrain)"
+  //
+  // Eine Zeile, deren englischer Name in `EXONYM_CC` an ein ANDERES Land gebunden ist, darf eine
+  // Region nicht umbenennen — dieselbe Bedingung, die `localizedCity` fuer die Stadttabelle schon
+  // kannte. `localizedCity("Nord", "en", "HT")` gab darum richtig „Nord" zurueck, waehrend
+  // `localizedRegion` „Northern State" lieferte: die Bedingung fehlte nur auf DIESEM Weg.
   const entry = REGION_LOOKUP.get(raw.toLowerCase()) ?? REGION_LOOKUP.get(normKey(raw));
-  if (entry) {
+  if (entry && appliesIn(entry, cc)) {
     const v = pick(entry);
     if (v) return v;
   }
@@ -1069,145 +1422,168 @@ export function localizedRegion(name: string | undefined, locale: string): strin
   const base = raw.replace(REGION_PREFIX, "").replace(REGION_SUFFIX, "").trim();
   if (base && base.toLowerCase() !== raw.toLowerCase()) {
     const stripped = REGION_LOOKUP.get(base.toLowerCase());
-    if (stripped) return pick(stripped) ?? base;
-    const c = localizedCity(base, locale);
-    if (c !== base) return c;
+    if (stripped && appliesIn(stripped, cc)) return pick(stripped) ?? base;
+    const c = localizedCity(base, locale, cc);
+    if (c !== base && !istJaGemeindeform(c, locale, cc)) return c;
     // The wrapper is not part of the name in ANY language ("State of Berlin"), so an
     // untranslated region is still better off without it.
     return base;
   }
   // Bare emirate/province spelled exactly like its city (e.g. "Dubai", "Isfahan").
-  const c2 = localizedCity(raw, locale);
-  if (c2 !== raw) return c2;
+  const c2 = localizedCity(raw, locale, cc);
+  if (c2 !== raw && !istJaGemeindeform(c2, locale, cc)) return c2;
   return raw;
 }
 
 /** The localized admin1 region, but "" when it just REPEATS the city name — city-states
  *  (Berlin/Hamburg/Bremen) have region == city, so the sub-line should read "Berlin,
  *  Deutschland", not "Berlin, Berlin, Deutschland". `displayCity` is the already-localized
- *  city name the header shows. */
-export function regionIfNotCity(admin1: string | undefined, displayCity: string, locale: string): string {
-  const region = localizedRegion(admin1, locale);
+ *  city name the header shows. `cc` is the country of the place, and localizedRegion needs it:
+ *  a region named after its capital falls back to the city table, where an exonym bound to
+ *  ANOTHER country applies when no country is passed — Kōchi Prefecture read as Cochin. */
+export function regionIfNotCity(admin1: string | undefined, displayCity: string, locale: string, cc?: string): string {
+  const region = localizedRegion(admin1, locale, cc);
   if (!region) return "";
   return region.trim().toLowerCase() === (displayCity || "").trim().toLowerCase() ? "" : region;
 }
 
-/** Canonical, unambiguous city name. Some sources emit a bare, ambiguous short
- *  form (Open-Meteo admin3 "Frankfurt", a travel-data "Frankfurt") for places that
- *  have an established full name. This maps them to the disambiguated form using the
- *  region (admin1) or longitude. Currently the two German Frankfurts; extend as
- *  more ambiguous names surface. Non-matching names pass through unchanged. */
-export function canonicalCityName(
-  name: string | undefined,
-  opts: { admin1?: string; countryCode?: string; lon?: number } = {},
-): string {
-  const raw = (name ?? "").trim();
-  if (!raw) return raw;
-  if ((opts.countryCode ?? "").toUpperCase() === "DE" && /^frankfurt$/i.test(raw)) {
-    const a1 = (opts.admin1 ?? "").toLowerCase();
-    if (a1.includes("brandenburg")) return "Frankfurt (Oder)";
-    if (a1.includes("hess")) return "Frankfurt am Main";
-    if (typeof opts.lon === "number") return opts.lon > 13 ? "Frankfurt (Oder)" : "Frankfurt am Main";
-    return "Frankfurt am Main"; // the major one by default
+
+/* ------------------------- die Scheibe fuer den Client ------------------------- */
+
+/**
+ * EINE SPRACHE AUS DEN EXONYMTABELLEN HERAUSGESCHNITTEN — das Gegenstueck zu `i18n-dict`
+ * fuer Ortsnamen statt UI-Zeichenketten.
+ *
+ * WARUM (gemessen 12.10.2026, docs/pagespeed-plan-2026-10-12.md B2). Die Tabellen hinter
+ * dieser Datei sind 1,64 MB Quelltext und standen ueber `shell/TopBar`/`Sidebar`/`PageHeading`
+ * im geteilten Client-Chunk JEDER Seite: 396 KB brotli / 1.269 KB roh, Staedtenamen in zehn
+ * Schriftsystemen, weltweit — fuer eine Seite, die EINEN Ortsnamen braucht.
+ *
+ * NACHGEMESSEN, warum eine Scheibe das loest (Werte-Bytes je Sprache ueber alle acht Tabellen):
+ * ar 91 KB · ru 89 KB · el 88 KB · uk 76 KB · bg 75 KB · fa/ja 73 KB · ko 54 KB · zh 50 KB ·
+ * de 29 KB · fr/es/it 5,9 KB · nl/pt/tr/pl ~5 KB. Die TEUERSTE Sprache ist also ein Viertel
+ * dessen, was heute jeder Besucher in jeder Sprache gleichzeitig bekommt, und die Sprachen der
+ * meisten Maerkte sind ein Fuenfzigstel davon.
+ *
+ * WAS DIE SCHEIBE TRAEGT, ist genau das, was `localizedCity`/`localizedRegion` lesen — nicht
+ * mehr: den aufgeloesten Namen plus die zwei Metadaten, von denen die beiden Schranken abhaengen,
+ * die NICHT vorberechnet werden koennen, weil sie das Land des AUFRUFERS brauchen:
+ *   • `home`  — `EXONYM_CC[entry.en]`, die Laenderliste von `appliesIn`.
+ *   • `langs` — die vom Eintrag ANGEBOTENEN Sprachen, aber nur fuer die Zeilen aus
+ *               `KEY_ONLY_EN`: allein sie durchlaufen `faltungVerlaesstDasSprachgebiet`, und
+ *               dort ist die Vereinigung ueber die Sprachen des Eintrags die Schranke (siehe
+ *               den langen Befund dort — die Kampagnensprache waere falsch gewesen und haette
+ *               192 iranische Orte ihren Namen gekostet).
+ * Damit geht der Client denselben Weg wie der Server, statt ihn naeherungsweise nachzubauen.
+ * `place-i18n-client.equivalence.test.ts` prueft das ueber den GANZEN Korpus x alle Sprachen
+ * nach — der Teil, der schiefgehen kann, ist genau dieser.
+ *
+ * DER SCHLUESSELSATZ IST BESCHNITTEN, und das ist der einzige Freiheitsgrad hier.
+ * `CITY_LOOKUP` ist nach JEDER Schreibung jedes Eintrags geschluesselt (57.798 Werte ueber alle
+ * Tabellen), damit `canonicalEnglishName` eine Stadt auch unter 「東京」 oder «Москва» findet.
+ * Das braucht die Suche, und die Suche laeuft serverseitig. Angezeigt wird clientseitig der Name,
+ * den der Ortsspeicher fuehrt, plus der der aktiven Sprache. Aufgenommen werden deshalb nur
+ * Schluessel in LATEINISCHER Schrift (was der Speicher fuehrt) und Schluessel, die eine
+ * Schreibung der AKTIVEN Sprache sind. Ein weggelassener Schluessel ist kein falscher Name,
+ * sondern derselbe Rueckfall wie bei einer fehlenden Zeile: der Name bleibt, wie er kam.
+ */
+export type SliceRow = string | [name: string, home: string, langs: string];
+
+export type PlaceNamesSlice = {
+  lang: string;
+  /** Schreibung (klein) -> Zeile. Entspricht CITY_LOOKUP. */
+  city: Record<string, SliceRow>;
+  /** `<schreibung>|<CC>` -> aufgeloester Name. Entspricht CC_EXONYMS. */
+  cc: Record<string, string>;
+  /** Ganzer qualifizierter Name (klein) -> aufgeloester Name. Entspricht QUALIFIED. */
+  qual: Record<string, string>;
+  /** normKey(Schreibung) -> Zeile. Entspricht CITY_NORM. */
+  norm: Record<string, SliceRow>;
+  /** Schreibung/normKey -> aufgeloester Regionsname. Entspricht REGION_LOOKUP nach `pick`. */
+  region: Record<string, string>;
+};
+
+/** Traegt diese Schreibung nur lateinische Buchstaben? Dann kann der Ortsspeicher sie fuehren. */
+const LATIN_KEY = /^[\p{Script=Latin}\p{N}\p{P}\p{Zs}\p{Sk}]+$/u;
+
+function sliceRow(entry: Names, locale: string): SliceRow {
+  // AUCH DIE WERTLOSE ZEILE WIRD AUFGENOMMEN, als leerer Name. Die Serverfassung kehrt bei
+  // einem Treffer in CITY_LOOKUP sofort zurueck (`entry[locale] ?? entry.en ?? raw`) und geht
+  // gar nicht mehr in den Lokativ- und Faltungspfad. Liesse die Scheibe die Zeile weg, fiele
+  // der Client weiter und koennte dort einen Namen finden, den der Server nie ausgibt. Heute
+  // traegt jede Zeile ein `en`, der Fall ist also unerreichbar; er soll es auch bleiben.
+  const name = entry[locale] ?? entry.en ?? "";
+  const home = EXONYM_CC[entry.en] ?? "";
+  // `langs` nur fuer die Zeilen, die die Faltungsschranke ueberhaupt durchlaufen — sonst traegt
+  // die Scheibe Bytes fuer eine Abfrage, die nie kommt.
+  const langs = KEY_ONLY_EN.has(entry)
+    ? Object.keys(entry).filter((l) => l !== "en" && l !== "db").join(" ")
+    : "";
+  return home || langs ? [name, home, langs] : name;
+}
+
+/** Soll diese Schreibung ein Schluessel der Scheibe sein? (Siehe „DER SCHLUESSELSATZ".) */
+function keepKey(spelling: string, entry: Names, locale: string): boolean {
+  if (LATIN_KEY.test(spelling)) return true;
+  const own = entry[locale];
+  return !!own && own.toLowerCase() === spelling;
+}
+
+/** Die vollstaendige Ortsnamen-Scheibe EINER Sprache. */
+export function placeNamesSlice(locale: string): PlaceNamesSlice {
+  const lang = base_lang(locale);
+  const city: Record<string, SliceRow> = {};
+  const norm: Record<string, SliceRow> = {};
+  const ccOut: Record<string, string> = {};
+  const qual: Record<string, string> = {};
+  const region: Record<string, string> = {};
+
+  for (const [spelling, entry] of CITY_LOOKUP) {
+    if (!keepKey(spelling, entry, lang)) continue;
+    city[spelling] = sliceRow(entry, lang);
   }
-  return raw;
-}
-
-// A trailing German locational qualifier ("… an der Lahn", "… am Main", "… vor der
-// Höhe", "… im Breisgau") or a parenthetical river ("Halle (Saale)", "Frankfurt (Oder)").
-const DE_QUALIFIER = /\s+\b(?:an|am|ob|vor|im|in|unter|bei|auf|nahe)\b\s+.*$/i;
-const DE_PAREN_RIVER = /\s*\((?:Oder|Saale|Elbe|Werra|Weser|Havel|Spree|Rhein|Main|Donau|Lahn|Ilm|Fulda|Aisch|Tauber)\)\s*$/i;
-// A German administrative qualifier that prefixes an admin value with the bare place:
-// "Kreisfreie Stadt München", "Stadt Köln", "Landkreis …", "Regierungsbezirk …".
-const DE_ADMIN_PREFIX = /^(?:kreisfreie stadt|stadtkreis|landkreis|regierungsbezirk|kreis|bezirk|stadt)\s+/i;
-
-// The same thing in the other languages the geocoder emits — this was German-only, so an
-// English row kept a qualifier that just restated the city and ate the width the region and
-// country needed: "Berlin — City of Berlin, New Hampshire, United States", "Springfield —
-// Township of Springfield, Missouri, …". On a 375px row that redundant prefix is ~20 of the
-// characters that get ellipsised off the END, which is where the disambiguating country sits.
-// Safe by construction: a stripped value is only DROPPED when it equals the city or the state,
-// so a genuine parent ("Township of Manheim" for a place called Marburg) still survives.
-const ADMIN_PREFIX_INTL =
-  /^(?:city|town|township|borough|village|municipality|county|parish|district|province|prefecture|canton|commune|comune|ville|municipio|gemeinde|gemeente|kommun|kommune|comuna|opstina|obec|gmina)\s+(?:of|de|di|du|des|del|van|d')?\s*/i;
-
-/** Short form of a German city name for the compact TOP BAR: "Marburg an der Lahn" →
- *  "Marburg", "Bad Homburg vor der Höhe" → "Bad Homburg", "Halle (Saale)" → "Halle".
- *  The hero keeps the full official name; this only trims the header. No-op for a name
- *  without such a qualifier (and callers apply it only for DE places, so an English
- *  "Newcastle upon Tyne" is never touched). */
-export function shortCityName(name: string | undefined): string {
-  const raw = (name || "").trim();
-  if (!raw) return raw;
-  const short = raw.replace(DE_PAREN_RIVER, "").replace(DE_QUALIFIER, "").trim();
-  return short || raw;
-}
-
-/** Detects an Arabic string whose characters are in REVERSED (visual) order — a known
- *  Open-Meteo geocoding-data corruption that affects many Arabic admin names, e.g.
- *  Mahdia's admin2 "ةيدهملا" (= "المهدية" backwards) or Sousse's "ةنيدملا ةسوس"
- *  (= "سوسة المدينة" backwards). Signal: a teh-marbuta (ة) or alef-maksura (ى) only
- *  ever occurs word-FINALLY in correct Arabic, so one immediately FOLLOWED by another
- *  Arabic letter (rather than a space or end-of-string) means the word is reversed.
- *  Correct multi-word values ("معتمدية صفاقس المدينة", "ولاية قابس") never match. */
-const REVERSED_ARABIC = /[ةى][ء-ي]/;
-export function looksReversedArabic(s: string): boolean {
-  return REVERSED_ARABIC.test(s);
-}
-
-/** A disambiguating locality for same-name places — e.g. searching "Höchst"
- *  returns several towns; this resolves "Frankfurt am Main" vs "Odenwaldkreis" vs
- *  "Wetteraukreis". Picks the most useful admin level BELOW the state: admin3
- *  (Kreis / city) first, then admin2 (region), then admin4 (municipality). The
- *  value is canonicalized (bare "Frankfurt" → "Frankfurt am Main") and any value
- *  equal to the place name (after canonicalization) or the state is skipped, so it
- *  never repeats what's already shown. Returns undefined when nothing distinguishes. */
-export function placeContext(p: {
-  name?: string;
-  admin1?: string;
-  admin2?: string;
-  admin3?: string;
-  admin4?: string;
-  countryCode?: string;
-}): string | undefined {
-  const nameLow = (p.name ?? "").trim().toLowerCase();
-  const nameShort = shortCityName(p.name).trim().toLowerCase();
-  const stateLow = (p.admin1 ?? "").trim().toLowerCase();
-  const reversed = (s: string) => [...s].reverse().join("");
-  for (const a of [p.admin3, p.admin2, p.admin4]) {
-    const raw = a?.trim();
-    if (!raw) continue;
-    const v = canonicalCityName(raw, { admin1: p.admin1, countryCode: p.countryCode });
-    // Skip any admin value whose Arabic characters arrive in reversed (visual) order —
-    // a broad Open-Meteo corruption across Arabic cities. Skipping (not returning) lets
-    // a cleaner admin level (e.g. a correct admin3) still be used as the context.
-    if (looksReversedArabic(v)) continue;
-    const low = v.toLowerCase();
-    // Skip a redundant admin value that just restates the city/state:
-    //   • the whole value, or its first comma-segment  → "Berlin, Stadt"
-    //   • the value after stripping a German admin qualifier → "Kreisfreie Stadt München",
-    //     "Stadt Köln", "Landkreis Bonn" all reduce to the bare city.
-    // Compared against the city name AND its short form, so "Kreisfreie Stadt Marburg"
-    // matches "Marburg an der Lahn" too. A genuine parent ("Landkreis München" for a
-    // village named Garching) survives, since its stripped form ≠ that village's name.
-    const firstSeg = low.split(",")[0].trim();
-    const stripped = low
-      .replace(DE_ADMIN_PREFIX, "")
-      .replace(ADMIN_PREFIX_INTL, "")
-      .replace(DE_QUALIFIER, "")
-      .replace(DE_PAREN_RIVER, "")
-      .trim();
-    if (
-      low === nameLow || low === stateLow ||
-      firstSeg === nameLow || firstSeg === stateLow ||
-      stripped === nameLow || stripped === nameShort || stripped === stateLow
-    ) continue;
-    // Also skip a value that is the city/state name stored CHARACTER-REVERSED in ANY
-    // script (belt-and-suspenders for reversals the Arabic heuristic above can't see,
-    // e.g. a name with no teh-marbuta): if reversing it yields the city/state, drop it.
-    const rev = reversed(low);
-    if (rev === nameLow || rev === stateLow) continue;
-    return v;
+  for (const [key, entry] of CITY_NORM) {
+    if (!keepKey(key, entry, lang) && !LATIN_KEY.test(key)) continue;
+    norm[key] = sliceRow(entry, lang);
   }
-  return undefined;
+  for (const [key, names] of CC_EXONYMS) {
+    // AUCH MIT LEEREM WERT aufnehmen. Die Serverfassung kehrt bei einem Treffer in CC_EXONYMS
+    // SOFORT zurueck (`if (own) return own[locale] ?? own.en ?? raw;`) — sie geht also gar nicht
+    // mehr in die Staedtetabelle. Liesse die Scheibe die wertlose Zeile weg, fiele der Client
+    // weiter und koennte dort einen Namen finden, den der Server nie ausgibt. Heute traegt jede
+    // Zeile ein `en`, der Fall ist also unerreichbar; er soll es auch bleiben, wenn jemand eine
+    // Zeile ohne `en` eintraegt.
+    ccOut[key] = names[lang] ?? names.en ?? "";
+  }
+  for (const [key, byLang] of QUALIFIED) {
+    const v = (byLang as Names)[lang];
+    if (v) qual[key] = v;
+  }
+  for (const [key, entry] of REGION_LOOKUP) {
+    if (!LATIN_KEY.test(key)) continue; // admin1 kommt aus der Ortsdatenbank, also lateinisch
+    const v = entry[lang] ?? entry[base_lang(lang)] ?? entry.en;
+    if (v && !REGION_PREFIX.test(v)) region[key] = v;
+  }
+  return { lang, city, cc: ccOut, qual, norm, region };
 }
+
+/**
+ * Die Sprachen, fuer die eine Scheibe ueberhaupt etwas enthaelt — abgeleitet aus den TABELLEN,
+ * nicht aus einer handgepflegten Liste. Eine handgepflegte Liste hinkt hinterher
+ * ([[handgepflegte-dateiliste-laeuft-hinterher]]), und eine Sprache, die neu in die Tabellen
+ * kommt, bekommt so ihre Scheibe und ihren Gleichwertigkeitstest ohne Zutun.
+ *
+ * `db` ist kein Sprachcode, sondern das Aliasfeld der Ortsdatenbank, und `alt` ebenso.
+ */
+export const CLIENT_SLICE_LANGS: string[] = (() => {
+  const seen = new Set<string>();
+  for (const entry of CITY_LOOKUP.values()) {
+    for (const lang of Object.keys(entry)) seen.add(lang);
+  }
+  for (const entry of REGION_LOOKUP.values()) {
+    for (const lang of Object.keys(entry)) seen.add(lang);
+  }
+  seen.delete("db");
+  seen.delete("alt");
+  return [...seen].sort();
+})();

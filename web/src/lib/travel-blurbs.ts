@@ -1,3 +1,9 @@
+// SERVER-ONLY (seit 12.10.2026, docs/pagespeed-plan-2026-10-12.md B3/B13): diese 33
+// Sprachdateien standen ueber `travel-blurbs.ts` <- `travel/TravelExplorer.tsx` im
+// Client-Buendel von `/travel-weather` — 1.583 KB brotli / 7.223 KB roh, mit JEDER
+// Schlagzeile genau 33 mal im Chunk, einmal je Sprache. Der Browser bekommt jetzt nur
+// seine eigene ueber /api/travel-destinations/<locale>.
+import "server-only";
 // AUTO-GENERATED registry — per-language travel-card tagline (blurb) dictionaries, keyed by the
 // exact English caption. localizedBlurb() falls back to the English blurb for any locale/caption
 // without a translation, and normalizes it (tidyBlurb) to drop em-dashes. Regenerate via
@@ -36,6 +42,7 @@ import { BLURB_TR } from "./travel-blurbs-data-tr";
 import { BLURB_UK } from "./travel-blurbs-data-uk";
 import { BLURB_VI } from "./travel-blurbs-data-vi";
 import { BLURB_ZH } from "./travel-blurbs-data-zh";
+import { BLURB_EL_GR } from "./travel-blurbs-el-gr";
 
 const DICTS: Record<string, Record<string, string>> = {
   ar: BLURB_AR,
@@ -44,7 +51,15 @@ const DICTS: Record<string, Record<string, string>> = {
   cs: BLURB_CS,
   da: BLURB_DA,
   de: BLURB_DE,
-  el: BLURB_EL,
+  // ΕΛΛΗΝΙΚΗ ΕΠΙΣΤΡΩΣΗ. Το travel-blurbs-data-el.ts είναι παραγόμενο, οπότε μια διόρθωση με το
+  // χέρι μέσα σε αυτό θα χανόταν στην επόμενη παραγωγή· η επίστρωση στρώνεται από πάνω εδώ, όπως
+  // το city-desc-overrides πάνω από τη γενικευμένη εισαγωγή. Στρώνεται ΜΟΝΟ στο `el` και μόνο
+  // πάνω σε λεζάντες που χρησιμοποιούν αποκλειστικά ελληνικοί προορισμοί — δες
+  // travel-blurbs-el-gr.ts και τον φύλακά του.
+  //
+  // Νέο αντικείμενο και ΟΧΙ Object.assign πάνω στο BLURB_EL: εκείνο είναι εισηγμένη σταθερά και
+  // η μεταλλαγή του θα άλλαζε ό,τι βλέπει κάθε άλλος εισαγωγέας της, εδώ και στο μέλλον.
+  el: { ...BLURB_EL, ...BLURB_EL_GR },
   es: BLURB_ES,
   et: BLURB_ET,
   fa: BLURB_FA,
@@ -75,6 +90,9 @@ const DICTS: Record<string, Record<string, string>> = {
 
 /** Exposed for the coverage test. Do not mutate. */
 export const TRAVEL_BLURB_DICTS = DICTS;
+
+/** Για τον φύλακα: η ελληνική επίστρωση ωμή. */
+export const TRAVEL_BLURB_EL_GR = BLURB_EL_GR;
 
 /** Locales whose dictionary fully covers the curated English tagline set (coverage-tested). */
 export const TRAVEL_BLURB_LANGS = ["ar", "bg", "ca", "cs", "da", "de", "el", "es", "et", "fa", "fi", "fr", "hr", "hu", "is", "it", "ja", "ko", "lt", "lv", "nb", "nl", "pl", "pt", "ro", "ru", "sk", "sl", "sv", "tr", "uk", "vi", "zh"] as const;

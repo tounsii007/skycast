@@ -15,6 +15,8 @@ import { OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
+import { capitalViewTitle } from "@/lib/seo/capital-city-copy";
+import { auViewTitle } from "@/lib/seo/au-city-copy";
 import { RiverFlood } from "@/components/seo/RiverFlood";
 
 // Same GloFAS source as /flood-risk (one shared per-request fetch), framed around everyday flow.
@@ -37,7 +39,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const country = countryName(city.countryCode);
   // Same-name places carry their region in the <title> here too — the river branch does not,
   // because a river's name is not ambiguous in the way a town's is.
-  const title = riverCity ? ps("en", "river.metaTitleRiver", { river: city.name }) : ps("en", "river.metaTitle", { city: cityLabelWithRegion(city.name, city, "en") });
+  // And the capital/world-city branch in front of it, from the per-view probe: this one also gains ONLY THE COUNTRY. `<city> river level` scored 9 of 12 but the result is
+  // CONTAMINATED — "new madrid mississippi river level", "longest river in lisbon" — and
+  // `<city> river weather` 6 of 12 returned "london eye river cruise weather". A probe that
+  // answers about somewhere else is not evidence.
+  // See lib/seo/capital-city-copy (capitalViewTitle). Undefined everywhere else.
+  const title = riverCity
+    ? ps("en", "river.metaTitleRiver", { river: city.name })
+    : (auViewTitle("river", cityLabelWithRegion(city.name, city, "en"), "en", city)
+      ?? capitalViewTitle("river", cityLabelWithRegion(city.name, city, "en"), "en", city)
+      ?? ps("en", "river.metaTitle", { city: cityLabelWithRegion(city.name, city, "en") }));
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.
   const description = cityVerticalDescription("flood", "en", city, ps("en", "river.metaDesc", { city: city.name, country }));

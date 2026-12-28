@@ -13,7 +13,7 @@ describe("localizeHolidayPairs", () => {
     const ar = byPair("ar");
     const dh = ar.get("dubai-vs-hurghada")!;
     expect([dh.aLabel, dh.bLabel]).toEqual(["دبي", "الغردقة"]);
-    const pi = ar.get("palma-vs-irakleio")!;
+    const pi = ar.get("palma-vs-irakleion")!;
     expect([pi.aLabel, pi.bLabel]).toEqual(["مايوركا", "كريت"]);
     const cp = ar.get("cancun-vs-punta-cana")!;
     expect(LATIN.test(cp.aLabel + cp.bLabel), `${cp.aLabel} vs ${cp.bLabel}`).toBe(false);

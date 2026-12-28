@@ -30,8 +30,9 @@ chmod +x "$WORK/docker"
 run() {
   STUB_DIR="$WORK" DOCKER="$WORK/docker" \
   HEALTHCHECK_STATE_DIR="$WORK/state" HEALTHCHECK_COOLDOWN="${1:-120}" \
-  bash "$SCRIPT" >/dev/null 2>&1
+  bash "$SCRIPT" > "$WORK/out.log" 2>&1
 }
+output() { cat "$WORK/out.log" 2>/dev/null || true; }
 calls() { cat "$WORK/restart.calls" 2>/dev/null || true; }
 reset_calls() { : > "$WORK/restart.calls"; }
 reset_state() { rm -rf "$WORK/state"; }   # forget prior per-container cooldown stamps
@@ -39,13 +40,37 @@ reset_state() { rm -rf "$WORK/state"; }   # forget prior per-container cooldown 
 fail() { echo "FAIL: $1"; exit 1; }
 pass() { echo "ok: $1"; }
 
-# --- case 1: two unhealthy containers are both restarted --------------------------------------
-printf 'weathervio-frontend-1\nweathervio-frontend-2\n' > "$WORK/unhealthy"
+# --- case 1: two unhealthy REPLICAS of one service → only ONE is restarted per run ------------
+# The 05.10.2026 outage: both frontend replicas unhealthy from one shared cause, both restarted 12 s
+# apart, no upstream left for nginx. A shared cause may degrade the site, never stop it.
+printf 'weathervio-frontend-116\nweathervio-frontend-117\n' > "$WORK/unhealthy"
 : > "$WORK/restarting"; reset_calls; reset_state
 run
-[ "$(calls | sort | tr '\n' ' ')" = "weathervio-frontend-1 weathervio-frontend-2 " ] \
-  || fail "unhealthy containers should both be restarted (got: $(calls | tr '\n' ' '))"
-pass "restarts every unhealthy container"
+[ "$(calls | wc -l | tr -d ' ')" = "1" ] \
+  || fail "only one replica of a service may be restarted per run (got: $(calls | tr '\n' ' '))"
+case "$(calls)" in weathervio-frontend-11[67]) : ;; *) fail "unexpected restart target: $(calls)" ;; esac
+output | grep -q 'hold (one replica of weathervio-frontend already restarted this run)' \
+  || fail "the held sibling should be logged (got: $(output))"
+pass "restarts one replica per service and holds the sibling"
+
+# --- case 1b: the sibling stays held on the NEXT run while the first is still warming up -------
+reset_calls
+run
+[ -z "$(calls)" ] || fail "sibling must stay held within the cooldown (got: $(calls))"
+output | grep -q 'hold (sibling replica of weathervio-frontend restarted' \
+  || fail "the group cooldown should be logged (got: $(output))"
+pass "group cooldown holds the sibling across runs"
+
+# --- case 1c: unrelated services with container_name are NOT folded into one group -------------
+# `${name%-*}` would make skycast-api and skycast-proxy one group and let one block the other.
+printf 'skycast-api\nskycast-proxy\n' > "$WORK/unhealthy"
+reset_calls; reset_state
+run
+[ "$(calls | sort | tr '\n' ' ')" = "skycast-api skycast-proxy " ] \
+  || fail "distinct single-container services must both be restarted (got: $(calls | tr '\n' ' '))"
+pass "distinct services are not folded into one replica group"
+
+printf 'weathervio-frontend-1\n' > "$WORK/unhealthy"; reset_state
 
 # --- case 2: nothing unhealthy → no restarts --------------------------------------------------
 : > "$WORK/unhealthy"; reset_calls

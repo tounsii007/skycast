@@ -1,9 +1,10 @@
 import { CHUNK, STATIC, nonCityCategories, categoryChunkCount } from "@/lib/seo/sitemap-source";
 import { CITY_SITEMAP_CAP } from "@/lib/seo/search-surface";
 import { cityChunkBoundaries, cityChunkCountSafe, indexableCityPathsAfter } from "@/lib/db/seo";
+import { isElectoralDistrictPath } from "@/lib/seo/electoral-districts";
 import { sitemapReady } from "@/lib/seo/sitemap-gate";
 import { categorySitemapMeta } from "@/lib/seo/lastmod";
-import { edgeTtlForCategory, sitemapResponse } from "@/lib/seo/sitemap-http";
+import { edgeTtlForCategory, liveGatedCollapse, sitemapResponse } from "@/lib/seo/sitemap-http";
 import { type Entry, urlset, warnIfNearLimit } from "@/lib/seo/sitemap-render";
 
 /**
@@ -58,7 +59,15 @@ async function entriesFor(category: string, chunk: number): Promise<Entry[] | nu
     // und die siebte truege ohne diese Zeile 28.000 statt 25.000 Eintraege. Begruendung des
     // Deckels an cityChunkCount (lib/db/seo).
     const room = Math.max(0, CITY_SITEMAP_CAP - chunk * CHUNK);
-    return sitemapReady(paths.slice(0, room).map((p) => ({ path: p, priority: 0.9 })));
+    // WAHLKREISE RAUS. Die Liste kommt aus der Java-Seite (`/places/indexable-city-paths`) und
+    // kennt die Wahlkreisregel nicht — gemessen am 12.10.2026 standen `don-valley-north`,
+    // `don-valley-east`, `don-valley-west` und `scarborough-north` mit `noindex, follow` im
+    // Sitemap, und zehn weitere Wahlkreise indexierbar. Ein noindex im Sitemap ist genau die
+    // Widerspruechlichkeit, die eine Indexpruefung bemerkt, darum wird hier gefiltert und nicht
+    // nur das Robots-Tor gesetzt. Begruendung und Herkunft der 18 Eintraege:
+    // lib/seo/electoral-districts.ts.
+    const kept = paths.filter((p) => !isElectoralDistrictPath(p));
+    return sitemapReady(kept.slice(0, room).map((p) => ({ path: p, priority: 0.9 })));
   }
   const cat = (await nonCityCategories()).find((c) => c.key === category);
   if (!cat) return null;
@@ -126,6 +135,18 @@ export async function GET(req: Request, ctx: { params: Promise<{ file: string }>
       status: 503,
       headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store", "retry-after": "60" },
     });
+  }
+  // Und derselbe Befund ein Stueck weiter: ein EINBRUCH gegen den letzten guten Umfang. Der
+  // Deckel oben sitzt auf der Null, das Versagen eines live-gegateten Gatters ist aber
+  // verhaeltnismaessig — am 05.10.2026 bot news-0.xml genau EINE von 382 URLs an, und die trug
+  // selbst noindex. Begruendung, Fenster und die zwei Sicherungen gegen ein Festziehen stehen an
+  // `liveGatedCollapse` (lib/seo/sitemap-http.ts).
+  const collapsedFrom = await liveGatedCollapse(category, chunk, entries.length);
+  if (collapsedFrom !== null) {
+    return new Response(
+      `Sitemap chunk ${file} collapsed from ${collapsedFrom} to ${entries.length} entries — refusing to advertise it`,
+      { status: 503, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } },
+    );
   }
   // Truthful freshness: forecast-driven categories are daily/today; structural pages carry
   // their editorial epoch + weekly/monthly changefreq (not "today" on every ISR rebuild).

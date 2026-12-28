@@ -65,7 +65,20 @@ _OPENER = urllib.request.build_opener(_NoRedirect)
 
 
 def fetch(url, timeout):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "gzip"})
+    # `wv_ok=1` MUSS mit, sonst misst dieser Waechter die Haustuer statt die Sitemap.
+    #
+    # Seit v1.37.44 setzt die Kante das Cookie auf der 429-Antwort selbst (nginx.conf,
+    # @wv_admit): ein Browser traegt es ab dem zweiten Aufruf und geht an `limit_conn
+    # globalconn` vorbei, ein Pruefer ohne Cookie bekommt die Abweisung JEDES MAL. Gemessen
+    # am 05.10.2026: die Abnahme nach dem Deploy war mit urllib ohne Cookie nicht durch-
+    # fuehrbar — jede Seite 429 —, waehrend derselbe Abruf mit Cookie 200 lieferte.
+    #
+    # Es verfaelscht die Messung nicht: das Cookie oeffnet ausschliesslich den Verbindungs-
+    # deckel. Was dieser Waechter prueft — Status, noindex, Canonical — ruehrt es nicht an,
+    # und es traegt keinen Wert ausser der Eins (kein Ausweis, siehe die Map in nginx.conf).
+    req = urllib.request.Request(
+        url, headers={"User-Agent": UA, "Accept-Encoding": "gzip", "Cookie": "wv_ok=1"}
+    )
     try:
         with _OPENER.open(req, timeout=timeout) as r:
             status, headers, body = r.status, r.headers, r.read()

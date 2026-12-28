@@ -23,4 +23,56 @@ export const DEST_EXONYMS: Record<string, string>[] = [
   { en: "Mauritius", de: "Mauritius", fr: "Maurice", es: "Mauricio", it: "Mauritius", pt: "Maurícia", nl: "Mauritius", ca: "Maurici", da: "Mauritius", nb: "Mauritius", sv: "Mauritius", is: "Máritíus", fi: "Mauritius", et: "Mauritius", pl: "Mauritius", cs: "Mauricius", sk: "Maurícius", sl: "Mavricij", hr: "Mauricijus", ro: "Mauritius", hu: "Mauritius", el: "Μαυρίκιος", bg: "Мавриций", ru: "Маврикий", uk: "Маврикій", lt: "Mauricijus", lv: "Maurīcija", tr: "Mauritius", ar: "موريشيوس", fa: "موریس", ja: "モーリシャス", ko: "모리셔스", vi: "Mauritius", zh: "毛里求斯" },
   { en: "Zanzibar", de: "Sansibar", fr: "Zanzibar", es: "Zanzíbar", it: "Zanzibar", pt: "Zanzibar", nl: "Zanzibar", ca: "Zanzíbar", da: "Zanzibar", nb: "Zanzibar", sv: "Zanzibar", is: "Sansibar", fi: "Sansibar", et: "Sansibar", pl: "Zanzibar", cs: "Zanzibar", sk: "Zanzibar", sl: "Zanzibar", hr: "Zanzibar", ro: "Zanzibar", hu: "Zanzibár", el: "Ζανζιβάρη", bg: "Занзибар", ru: "Занзибар", uk: "Занзібар", lt: "Zanzibaras", lv: "Zanzibāra", tr: "Zanzibar", ar: "زنجبار", fa: "زنگبار", ja: "ザンジバル", ko: "잔지바르", vi: "Zanzibar", zh: "桑给巴尔" },
   { en: "Fiji", de: "Fidschi", fr: "Fidji", es: "Fiyi", it: "Figi", pt: "Fiji", nl: "Fiji", ca: "Fiji", da: "Fiji", nb: "Fiji", sv: "Fiji", is: "Fídjieyjar", fi: "Fidži", et: "Fidži", pl: "Fidżi", cs: "Fidži", sk: "Fidži", sl: "Fidži", hr: "Fidži", ro: "Fiji", hu: "Fidzsi", el: "Φίτζι", bg: "Фиджи", ru: "Фиджи", uk: "Фіджі", lt: "Fidžis", lv: "Fidži", tr: "Fiji", ar: "فيجي", fa: "فیجی", ja: "フィジー", ko: "피지", vi: "Fiji", zh: "斐济" },
+  /* ── THREE ISLANDS THAT WERE MISSING FROM THIS TABLE ──────────────────────────────────────
+     Measured on 04.10.2026 over all 42 curated holiday islands x 33 languages. Sardinia is
+     localized in 29 of them, Corsica in 29, Crete in 32 — and { en: "Sicily", de: "Sizilien", fr: "Sicile", es: "Sicilia", it: "Sicilia", pt: "Sicília", nl: "Sicilië", ca: "Sicília", da: "Sicilien", nb: "Sicilia", sv: "Sicilien", is: "Sikiley", fi: "Sisilia", et: "Sitsiilia", pl: "Sycylia", cs: "Sicílie", sk: "Sicília", sl: "Sicilija", hr: "Sicilija", ro: "Sicilia", hu: "Szicília", el: "Σικελία", bg: "Сицилия", ru: "Сицилия", uk: "Сицилія", lt: "Sicilija", lv: "Sicīlija", tr: "Sicilya", ar: "صقلية", fa: "سیسیل", ja: "シチリア", ko: "시칠리아", vi: "Sicilia", zh: "西西里" } in two (ar, fa). The German
+     destination strip of /de/best-time-to-visit/<ort> therefore read "Teneriffa, Mallorca, Ibiza,
+     Gran Canaria, Lanzarote, Fuerteventura, Sardinien, Sicily, Korsika, Madeira": one English
+     word among nine localized ones. Bali and Mallorca had the same hole for the seven non-Latin
+     scripts, where an untranslated name is Latin letters inside Cyrillic, Greek or CJK copy.
+
+     NOT ONE NEW TRANSLATION. Every value below already existed in this repository, in a table
+     this lookup does not read:
+       * Sicily — the full 34-language row of place-region-exonyms.ts, copied verbatim.
+       * Bali — the row in place-region-exonyms.ts; the Latin languages write "Bali" and need no
+         entry, since the fallback is the English name.
+       * Mallorca — ar/fa from place-major-exonyms.ts; bg and ja from the reviewed travel blurbs
+         ("Майорка", "マヨルカ"); el/ru/uk/zh/ko from the "Palma de Mallorca" row of
+         place-major-exonyms, with the city part dropped. The island suffix follows the Balearic
+         and Canary rows already here (ja 島, zh 岛), not a fresh decision.
+
+     The header of seo/beach-names-l10n.ts names Sicily as its EXAMPLE of an established exonym.
+     The example was there; the row was not. ── */
+  { en: "Sicily", de: "Sizilien", fr: "Sicile", es: "Sicilia", it: "Sicilia", pt: "Sicília", nl: "Sicilië", ca: "Sicília", da: "Sicilien", nb: "Sicilia", sv: "Sicilien", is: "Sikiley", fi: "Sisilia", et: "Sitsiilia", pl: "Sycylia", cs: "Sicílie", sk: "Sicília", sl: "Sicilija", hr: "Sicilija", ro: "Sicilia", hu: "Szicília", el: "Σικελία", bg: "Сицилия", ru: "Сицилия", uk: "Сицилія", lt: "Sicilija", lv: "Sicīlija", tr: "Sicilya", ar: "صقلية", fa: "سیسیل", ja: "シチリア", ko: "시칠리아", vi: "Sicilia", zh: "西西里" },
+  { en: "Bali", de: "Bali", el: "Μπαλί", bg: "Бали", ru: "Бали", uk: "Балі", ar: "بالي", fa: "بالی", ja: "バリ", ko: "발리", zh: "巴厘" },
+  { en: "Mallorca", el: "Μαγιόρκα", bg: "Майорка", ru: "Мальорка", uk: "Мальорка", ar: "مايوركا", fa: "مایورکا", ja: "マヨルカ島", ko: "마요르카", zh: "马略卡岛" },
+  /* -- VIERZEHN ZIELE, DIE DER HUB NICHT LOKALISIEREN KONNTE --------------------------------
+     Der /best-time-to-visit-Hub ist eine Client-Komponente: der Server reicht absichtlich die
+     ENGLISCHEN Namen durch (sonst ritte die serverseitige Zieltabelle ins Browser-Buendel), und
+     der Client lokalisiert sie nach der Hydration mit `localizedCity`. Nur liest
+     `localizedCity` die SLUG-Tabellen nicht, in denen die Inselnamen stehen -- das tut allein
+     `localizedDestinationName` auf der Detailseite. Gemessen am 04.10.2026: 90 Insel-Sprach-
+     Paare, bei denen der HUB lateinisch schrieb und die DETAILSEITE derselben Insel nativ
+     ("Koh Samui" gegen die japanische Form, "Punta Cana" gegen die russische). An der
+     Produktion gesehen auf /ja/best-time-to-visit und /ru/best-time-to-visit.
+
+     Jeder Wert kommt WOERTLICH von der Detailseite, damit die beiden Flaechen nicht zwei
+     verschiedene Namen fuer denselben Ort zeigen; nichts ist hier neu uebersetzt. Die Zeilen
+     sind VOLLSTAENDIG und nicht nur die Luecken: DEST_EXONYMS ueberschreibt den vorhandenen
+     CITY_LOOKUP-Eintrag, eine duenne Zeile haette also bestehende Uebersetzungen verworfen.
+     hub-destination-names.guard.test.ts haelt beide Flaechen aneinander. -- */
+  { en: "Koh Samui", ru: "Ко-Самуи", uk: "Ко-Самуї", el: "Κο Σαμούι", bg: "Ко Самуи", ar: "كو ساموي", fa: "کو ساموئی", ja: "サムイ島", zh: "苏梅岛", ko: "코사무이" },
+  { en: "Krabi", ru: "Краби", uk: "Крабі", el: "Κράμπι", bg: "Краби", ar: "كرابي", fa: "کرابی", ja: "クラビ", zh: "甲米", ko: "끄라비" },
+  { en: "Hammamet", ru: "Хаммамет", uk: "Хаммамет", el: "Χαμαμέτ", bg: "Хамамет", ar: "الحمامات", fa: "حمامات", ja: "ハンマメット", zh: "哈马马特", ko: "함마메트" },
+  { en: "Sousse", es: "Susa", it: "Susa", ru: "Сус", uk: "Сус", el: "Σους", bg: "Сус", tr: "Sus", ar: "سوسة", fa: "سوسه", ja: "スース", zh: "苏塞", ko: "수스" },
+  { en: "Punta Cana", ru: "Пунта-Кана", uk: "Пунта-Кана", el: "Πούντα Κάνα", bg: "Пунта Кана", ar: "بونتا كانا", fa: "پونتا کانا", ja: "プンタ・カナ", zh: "蓬塔卡纳", ko: "푼타카나" },
+  { en: "Malta", fr: "Malte", ru: "Мальта", uk: "Мальта", el: "Μάλτα", bg: "Малта", ar: "مالطا", hu: "Málta", fa: "مالت", ja: "マルタ", zh: "马耳他", ko: "몰타" },
+  { en: "Maui", ru: "Мауи", uk: "Мауї", el: "Μάουι", bg: "Мауи", ar: "ماوي", fa: "مائویی", ja: "マウイ島", zh: "毛伊岛", ko: "마우이" },
+  { en: "Waikiki", ru: "Вайкики", uk: "Вайкікі", el: "Γουαϊκίκι", bg: "Уайкики", ar: "وايكيكي", fa: "وایکیکی", ja: "ワイキキ", zh: "威基基", ko: "와이키키" },
+  { en: "Algarve", ru: "Алгарве", uk: "Алгарве", el: "Αλγκάρβε", bg: "Алгарве", ar: "الغارف", fa: "آلگاروه", ja: "アルガルヴェ", zh: "阿尔加维", ko: "알가르브" },
+  { en: "Amalfi", ru: "Амальфи", uk: "Амальфі", el: "Αμάλφι", bg: "Амалфи", ar: "أمالفي", fa: "آمالفی", ja: "アマルフィ", zh: "阿马尔菲", ko: "아말피" },
+  { en: "Bodrum", ru: "Бодрум", uk: "Бодрум", el: "Αλικαρνασσός", bg: "Бодрум", ar: "بودروم", fa: "بدروم", ja: "ボドルム", zh: "博德鲁姆", ko: "보드룸" },
+  { en: "Sharm El Sheikh", ru: "Шарм-эль-Шейх", uk: "Шарм-ель-Шейх", el: "Σαρμ ελ Σέιχ", bg: "Шарм ел Шейх", ar: "شرم الشيخ", fa: "شرم‌الشیخ", ja: "シャルム・エル・シェイク", zh: "沙姆沙伊赫", ko: "샤름엘셰이크" },
+  { en: "Hurghada", ru: "Хургада", uk: "Хургада", el: "Χουργκάντα", bg: "Хургада", lv: "Hurgada", et: "Al-Ghardaqah", tr: "Hurgada", ar: "الغردقة", sl: "Hurgada", lt: "Hurgada", fa: "هورگادا", ja: "フルガダ", zh: "赫尔格达", ko: "후르가다" },
+  { en: "Boracay", ru: "Боракай", uk: "Боракай", el: "Μπορακάι", bg: "Боракай", ar: "بوراكاي", fa: "بوراکای", ja: "ボラカイ島", zh: "长滩岛", ko: "보라카이" },
 ];

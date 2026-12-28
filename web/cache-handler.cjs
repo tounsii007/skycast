@@ -18,6 +18,73 @@ const gunzipAsync = promisify(gunzip);
 const KEY_PREFIX = process.env.ISR_CACHE_PREFIX || "weathervio:isr:";
 const TTL_SECONDS = Number(process.env.ISR_CACHE_TTL_SECONDS) > 0 ? Number(process.env.ISR_CACHE_TTL_SECONDS) : 86_400; // 24 h safety eviction
 const REDIS_URL = process.env.REDIS_URL;
+// ── WARUM HIER EINE HARTE FRIST STEHT (08.10.2026) ────────────────────────────────────────────
+// Dieser Handler sitzt an der heissesten und empfindlichsten Stelle des Servers, und zwar an
+// einer, die sich bei Stillstand NICHT auf eine Anfrage beschraenkt:
+//
+//   Nexts ISR-Antwortcache (`next/dist/server/response-cache/index.js`) liegt auf der
+//   Route-Modul-Instanz (`route-modules/route-module.js:620`, memoisiert) — also EINE pro Prozess
+//   — und sein `getBatcher` fasst alle gleichzeitigen Anfragen unter dem PFAD zusammen
+//   (`index.js:78`). Das Erste, was im Batcher passiert, ist `await incrementalCache.get(key)`
+//   (`index.js:190`), und das ist genau die `get()` hier unten. Der Eintrag im Batcher
+//   verschwindet erst, wenn dieser Aufruf zurueckkommt (`lib/batcher.js:57`, `finally`).
+//
+// Loest `get()` also nicht auf, dann antwortet diese Replica auf DIESEN Pfad nie wieder, bedient
+// jeden anderen Pfad aber normal weiter und hat einen voellig freien Event-Loop.
+//
+// DIE AUSLOESUNG IST GEMESSEN, und sie macht aus dieser Luecke den belegten Fall: auf dem VPS
+// liegen **94 MiB des Redis-Prozesses im Swap** (VmSwap 96.624 kB, Host 230 MiB frei, 3,2 GiB
+// ausgelagert; `mem_fragmentation_ratio 0,73` — unter 1 heisst ausgelagert, nicht fragmentiert).
+// Ein `get`, das eine ausgelagerte Seite beruehrt, braucht einen Plattenzugriff auf einer Platte,
+// die Docker, Postgres und drei Next-Prozesse teilen. Die Kette, jeder Schritt gemessen:
+// Host-Speichernot -> Redis teils im Swap -> ein ISR-`get` stockt -> KEIN `commandTimeout` ->
+// Nexts Batcher haelt jeden weiteren Aufruf auf DIESEM Pfad fest. Siehe
+// [[redis-liegt-teils-im-swap]].
+//
+// Und warum der Slowlog dagegen nichts beweist: er verzeichnet nur, was Redis AUSGEFUEHRT hat
+// (Spitze dort: 67,9 ms fuer `get weathervio:isr:/index`). Ein Befehl, auf dessen Antwort nie
+// etwas zurueckkommt, erscheint dort PER KONSTRUKTION nicht.
+//
+// Nicht verwechseln mit dem zweiten, unabhaengigen Defekt derselben zwei Routen: `rt` EXAKT auf
+// `proxy_read_timeout 75s` kam von einem fehlenden Gesamtbudget je Seite
+// ([[klimaschwere-ansichten-ohne-gesamtbudget]]) und ist in BestTimeView / CompareDetailView
+// behoben. Zwei Defekte, eine Signatur — deshalb sahen beide nach demselben aus.
+//
+// `connectTimeout`
+// deckt nur den Verbindungsaufbau, `maxRetriesPerRequest` nur Wiederholungen NACH einem
+// Reconnect — ein abgeschickter Befehl auf einem offenen, aber nicht mehr antwortenden Socket
+// wartet ewig. Der eigene Client der Anwendung (`src/lib/server/kv-cache.ts`) setzt
+// `commandTimeout: 2000` seit immer; dieser hier war der einzige ohne.
+//
+// Zwei Schichten, weil `commandTimeout` allein zu wenig ist: der Codec (`decode`/`encode`,
+// brotli) laeuft auf dem libuv-Threadpool und steht ausserhalb von ioredis. Die Frist unten
+// umschliesst deshalb die GANZE Operation, nicht nur den Redis-Befehl.
+//
+// Beides ist vertragskonform: ein `get()`, das `null` liefert, heisst laut Next-Doku
+// ("Returns the cached value or `null` if not found") schlicht Fehltreffer → Next rendert neu;
+// ein aufgegebenes `set()` heisst, der Eintrag wird nicht geteilt. Teurer, nie haengend.
+const OP_TIMEOUT_MS = Number(process.env.ISR_CACHE_OP_TIMEOUT_MS) > 0 ? Number(process.env.ISR_CACHE_OP_TIMEOUT_MS) : 2000;
+// Die Markenentwertung darf laenger brauchen (sie laeuft nicht auf dem Renderpfad), muss aber
+// ebenfalls enden.
+const TAG_TIMEOUT_MS = Number(process.env.ISR_CACHE_TAG_TIMEOUT_MS) > 0 ? Number(process.env.ISR_CACHE_TAG_TIMEOUT_MS) : 5000;
+
+/** Sentinel fuer "die Frist lief ab / Redis hat gestoert" in get(). Nicht `null`: `null` ist dort
+ *  die GUELTIGE Antwort "Redis hat geantwortet, hat aber keinen Eintrag" und darf die
+ *  Speicher-Rueckfallebene nicht ausloesen (sonst liefert ein geloeschter Eintrag wieder den
+ *  alten Stand aus dem Prozessspeicher). */
+const MISSED = Symbol("isr-cache-op-missed");
+
+/** Das Gegenstueck zu `withDeadline` in src/lib/server/deadline.ts — hier noch einmal, weil diese
+ *  Datei als CommonJS von Next geladen wird und nicht durch die TS-Pipeline laeuft.
+ *  Liefert `fallback`, sobald `ms` um ist, egal wo `work` steht. */
+function bounded(work, ms, fallback) {
+  return new Promise((resolve) => {
+    const timer = setTimeout(() => resolve(fallback), ms);
+    if (timer.unref) timer.unref();
+    const done = (v) => { clearTimeout(timer); resolve(v); };
+    work.then(done, () => done(fallback));
+  });
+}
 const MEM_MAX = 2000; // bounded in-memory fallback (LRU-ish: delete oldest on overflow)
 // Byte budget on top of the count (21.09.2026): 2000 full pages is 1–2 GB, not a "fallback".
 const MEM_MAX_BYTES = Number(process.env.ISR_MEM_MAX_BYTES) > 0 ? Number(process.env.ISR_MEM_MAX_BYTES) : 64 * 1024 * 1024;
@@ -86,6 +153,9 @@ function redis() {
       maxRetriesPerRequest: 1,
       enableOfflineQueue: false,
       connectTimeout: 1000,
+      // Ohne das wartet ein abgeschickter Befehl auf einem offenen, stummen Socket unbegrenzt —
+      // siehe die Begruendung bei OP_TIMEOUT_MS. `bounded()` unten faengt zusaetzlich den Codec.
+      commandTimeout: OP_TIMEOUT_MS,
       retryStrategy: (t) => (t > 8 ? null : Math.min(t * 200, 2000)),
     });
     client.on("error", () => { /* individual ops are guarded; keep the process quiet */ });
@@ -250,17 +320,24 @@ module.exports = class CacheHandler {
     this.options = options;
   }
 
+  // JEDE der drei Methoden ist in `bounded(...)` gefasst. Die Frist umschliesst den Redis-Befehl
+  // UND den Codec, denn brotli laeuft auf dem libuv-Threadpool und kennt `commandTimeout` nicht.
+  // Der Ersatzwert ist in allen drei Faellen der, den Next ohnehin als "nichts da" liest.
+
   async get(key) {
     const r = redis();
     if (r) {
-      try {
-        // getBuffer, not get: the value is gzip — a utf8 string round-trip would corrupt it.
-        const raw = await r.getBuffer(KEY_PREFIX + key);
-        if (raw != null) return await decode(raw);
-        return null;
-      } catch {
-        /* fall through to memory */
-      }
+      const hit = await bounded(
+        (async () => {
+          // getBuffer, not get: the value is gzip — a utf8 string round-trip would corrupt it.
+          const raw = await r.getBuffer(KEY_PREFIX + key);
+          return raw != null ? await decode(raw) : null;
+        })(),
+        OP_TIMEOUT_MS,
+        MISSED, // eigener Sentinel: `null` ist hier eine echte Antwort ("kein Eintrag")
+      );
+      if (hit !== MISSED) return hit;
+      /* Frist abgelaufen oder Redis-Fehler → Speicher-Rueckfallebene */
     }
     return memGet(key);
   }
@@ -269,19 +346,23 @@ module.exports = class CacheHandler {
     const entry = { value: data, lastModified: Date.now(), tags: (ctx && ctx.tags) || [] };
     const r = redis();
     if (!r) { memSet(key, entry); return; }
-    try {
-      await r.set(KEY_PREFIX + key, await encode(entry), "EX", TTL_SECONDS);
-      const tags = entry.tags;
-      if (tags && tags.length) {
-        const pipe = r.pipeline();
-        for (const t of tags) { pipe.sadd(KEY_PREFIX + "tag:" + t, key); pipe.expire(KEY_PREFIX + "tag:" + t, TTL_SECONDS); }
-        await pipe.exec();
-      }
-    } catch {
-      // Redis write failed: keep a per-replica copy so this replica can still serve it while Redis
-      // is away (get() falls back to the Map on a Redis error).
-      memSet(key, entry);
-    }
+    const ok = await bounded(
+      (async () => {
+        await r.set(KEY_PREFIX + key, await encode(entry), "EX", TTL_SECONDS);
+        const tags = entry.tags;
+        if (tags && tags.length) {
+          const pipe = r.pipeline();
+          for (const t of tags) { pipe.sadd(KEY_PREFIX + "tag:" + t, key); pipe.expire(KEY_PREFIX + "tag:" + t, TTL_SECONDS); }
+          await pipe.exec();
+        }
+        return true;
+      })(),
+      OP_TIMEOUT_MS,
+      false,
+    );
+    // Redis write failed or timed out: keep a per-replica copy so this replica can still serve it
+    // while Redis is away (get() falls back to the Map on a Redis error).
+    if (!ok) memSet(key, entry);
   }
 
   async revalidateTag(tag) {
@@ -292,20 +373,22 @@ module.exports = class CacheHandler {
     // redis
     const r = redis();
     if (!r) return;
-    try {
-      for (const t of tags) {
-        const setKey = KEY_PREFIX + "tag:" + t;
-        const keys = await r.smembers(setKey);
-        if (keys.length) {
-          const pipe = r.pipeline();
-          for (const k of keys) pipe.del(KEY_PREFIX + k);
-          pipe.del(setKey);
-          await pipe.exec();
+    await bounded(
+      (async () => {
+        for (const t of tags) {
+          const setKey = KEY_PREFIX + "tag:" + t;
+          const keys = await r.smembers(setKey);
+          if (keys.length) {
+            const pipe = r.pipeline();
+            for (const k of keys) pipe.del(KEY_PREFIX + k);
+            pipe.del(setKey);
+            await pipe.exec();
+          }
         }
-      }
-    } catch {
-      /* ignore */
-    }
+      })(),
+      TAG_TIMEOUT_MS,
+      undefined,
+    );
   }
 
   // ── Next 16 tag-coordination (shared-cache) ───────────────────────────────

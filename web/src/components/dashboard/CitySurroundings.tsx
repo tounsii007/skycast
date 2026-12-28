@@ -83,7 +83,7 @@ export function nearestDeduped(
   for (const d of nearest) {
     if (skip?.has(coordKey(d.lat, d.lon))) continue;
     const cname = canonicalCityName(d.name, { countryCode: d.countryCode, lon: d.lon });
-    const k = localizedCity(cname, code).toLowerCase();
+    const k = localizedCity(cname, code, d.countryCode).toLowerCase();
     if (seen.has(k)) continue;
     seen.add(k);
     out.push({ ...d, name: cname });

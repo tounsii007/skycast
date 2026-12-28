@@ -67,6 +67,25 @@ const FLUSH_THRESHOLD = BigInt(500); // flush early if any single bucket gets th
 // (existing keys still count); legit cardinality (a few thousand pages) stays far under.
 const MAX_DISTINCT_KEYS = 50_000;
 
+/**
+ * Wie viele DISTINKTE Schluessel die vier Zaehler-Karten gerade halten — fuer die Haldenzeile in
+ * lib/server/heap-watch.
+ *
+ * Diese Karten sind der einzige Ort in der Anfragebahn, der absichtlich bis zu MAX_DISTINCT_KEYS
+ * Eintraege je Karte behaelt, und der Deckel ist bei 135.240 gecrawlten URLs erreichbar. Bei einem
+ * fehlschlagenden Flush wird der Schnappschuss ZURUECKGELEGT (siehe flush()), die Karten koennen
+ * also am Deckel stehenbleiben, solange der Vorlauf schweigt. Ob sie es tun, war am 07.10.2026
+ * nicht zu beantworten, weil niemand danach gefragt hat. Jetzt steht es jede Minute im Log.
+ */
+export function pendingStatsSizes(): { api: number; views: number; pages: number; dims: number } {
+  return {
+    api: pending.size,
+    views: pendingViews.size,
+    pages: pendingPages.size,
+    dims: pendingDims.size,
+  };
+}
+
 let flushTimer: ReturnType<typeof setInterval> | null = null;
 let flushing = false;
 

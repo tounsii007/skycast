@@ -1,5 +1,7 @@
+import type { ReactNode } from "react";
 import { SUMMARY_ROW, SummaryChevron } from "@/components/ui/summary";
 import { PROSE_CAP } from "@/components/seo/ViewProse";
+import { stableHash } from "@/lib/seo/stable-hash";
 
 const FAQ_HEADING: Record<string, string> = {
   en: "Frequently asked questions",
@@ -68,24 +70,56 @@ export function FaqList({
   faqs,
   lang = "en",
   heading,
+  headingId,
 }: {
-  faqs: Array<{ q: string; a: string }>;
+  /** `badge` ist das einzige Zugestaendnis an die zugeklappte Form: ein kurzes Zeichen in der
+   *  Zeile, das die Antwort ANDEUTET, ohne sie zu wiederholen (auf der Vergleichsseite die
+   *  Flagge und der Name der Stadt, die diese Frage gewinnt). Fuenf Fragen ohne jede Auskunft
+   *  sind fuenf Klicks; fuenf Fragen mit Sieger sind eine Liste, die man ueberfliegt — und der
+   *  ganze Satz steht beim Klick weiterhin darunter, unveraendert und im FAQPage-Markup. */
+  faqs: Array<{ q: string; a: string; badge?: ReactNode }>;
   lang?: string;
   /** Override the section heading (e.g. a view-specific "Event weather — FAQ"). */
   heading?: string;
+  /** Override the `<h2>` id that names the section. Only needed if a page ever renders two FAQ
+   *  blocks whose heading AND questions are identical — see the note on `headingDomId` below. */
+  headingId?: string;
 }) {
   if (!faqs.length) return null;
   const title = heading ?? FAQ_HEADING[lang] ?? FAQ_HEADING[lang.split("-")[0]] ?? FAQ_HEADING.en;
+
+  /** DER NAME DES ABSCHNITTS IST DIE UEBERSCHRIFT — nicht eine zweite Ausfertigung davon.
+   *
+   *  Hier stand `aria-label={title}`, waehrend das `<h2>` darunter dasselbe `title` rendert. Zwei
+   *  Quellen fuer einen Namen, und auf den Gipfelseiten ist aus genau dieser Bauform ein Etikett
+   *  geworden, das woertlich „{days}-day outlook" vorlas: das `<section>` rief die Vorlage ohne
+   *  ihre Variable, die Ueberschrift mit (v1.36.93). `aria-labelledby` kann das nicht — es ZEIGT
+   *  auf die Ueberschrift, es kopiert sie nicht, und damit gibt es nichts, was auseinanderlaufen
+   *  koennte.
+   *
+   *  Die Kennung kommt aus dem INHALT, weil die Vergleichsseite zwei FAQ-Bloecke in EINEM
+   *  Seitenbaum hat (die „Kernfragen" aus den Messwerten und die allgemeine Liste, CompareView
+   *  631 und 911). Eine feste Kennung waere dort eine doppelte id — ungueltiges HTML, und
+   *  `aria-labelledby` loest auf das erste Vorkommen auf, also traegt der zweite Block den Namen
+   *  des ersten. `stableHash` ist dafuer schon da: billig, synchron und auf Server und Client
+   *  identisch, was hier zaehlt, weil ViewFaq diese Liste in einer Client-Komponente rendert
+   *  (`useId` ist in einer Server-Komponente nicht zu haben, und CityWeather ist eine).
+   *
+   *  Die Fragen gehen mit in den Hash, nicht nur die Ueberschrift: auf der Wetterseite tragen
+   *  beide Bloecke die DEFAULT-Ueberschrift, unterschieden sind sie nur an ihren Fragen. */
+  const headingDomId = headingId ?? `faq-h-${stableHash(title, ...faqs.map((f) => f.q)).toString(36)}`;
+
   return (
-    <section className="rounded-3xl glass p-5" aria-label={title}>
-      <h2 className="text-sm font-semibold text-ink">{title}</h2>
+    <section className="rounded-3xl glass p-5" aria-labelledby={headingDomId}>
+      <h2 id={headingDomId} className="text-sm font-semibold text-ink">{title}</h2>
       {/* `divide-border` statt `divide-white/5`: die weisse Trennlinie war im hellen Thema
           unsichtbar — dieselbe Falle wie bei den Kacheln des Kopfbereichs (v1.25.22). */}
       <div className="mt-2 divide-y divide-border">
         {faqs.map((f, i) => (
           <details key={i} className="faq-item group py-1">
             <summary className={SUMMARY_ROW}>
-              <h3 className="text-sm font-medium text-ink">{f.q}</h3>
+              <h3 className="min-w-0 text-sm font-medium text-ink">{f.q}</h3>
+              {f.badge ? <span className="ms-auto shrink-0">{f.badge}</span> : null}
               <SummaryChevron />
             </summary>
             {/* DER 75-ZEICHEN-DECKEL GILT FUER JEDE ANTWORT — auch fuer die langen.

@@ -133,7 +133,96 @@ services:
     # 500s in 21:50–21:54 (20.09.). Heap profiling belongs on a staging box with headroom, not
     # here. The recycle cron still prunes logs/heap, so stale files do not accumulate.
     environment:
-      NODE_OPTIONS: --max-old-space-size=1600
+      # --dns-result-order / --no-network-family-autoselection (05.10.2026): REACH THE API OVER IPv4.
+      # The edge network carries IPv6 too (fd4a:7e2b:1c3d::/64, for the proxy's visitor-IP fix), and
+      # Node 20+ connects with Happy Eyeballs — it RACES both families, so the DNS order alone
+      # decides nothing: measured on the live api, 25 of 223 SSR connections sat on IPv6. Those were
+      # the ones the api's per-IP limiter capped at 60/min for the whole tier (it could not tell a
+      # ULA from a public address), which is what produced 190.125 × 429 on /places/resolve in 48 h,
+      # an HTTP 500 per indexed city page, and 132 forced replica restarts on 05.10. alone.
+      #
+      # The api-side fix (ClientIpResolver#isInternal) is the real one and makes the family
+      # irrelevant. This pair stays because it costs nothing and removes the race itself: one family,
+      # one address, no 250 ms attempt window per connection.
+      # --report-on-fatalerror (07.10.2026): DER ZEUGE, DEN DIE ABSTUERZE BISHER NICHT HATTEN.
+      #
+      # Lage: 04.-07.10. endeten die Replicas 85-mal, 83-mal mit exitCode=139 und 2-mal mit 137
+      # (je Tag 2 / 28 / 38 / 17). Der einzige Zeuge war Dockers exitCode. `journalctl -k | grep
+      # segfault` hat NULL Treffer, und ein exitCode allein sagt nicht, WER gestorben ist: diese
+      # Kiste hat schon einmal eine Heap-Erschoepfung mit "ExitCode 0, OOMKilled false" gemeldet
+      # (siehe deploy/frontend-recycle.sh). Ohne Diagnose wird hier also eine Zahl interpretiert,
+      # nicht eine Ursache gefunden.
+      #
+      # WARUM EIN REPORT UND KEIN CORE-DUMP / HEAP-SNAPSHOT. Das ist hier keine Geschmacksfrage,
+      # sondern am 21.09.2026 auf DIESER Kiste gemessen (Begruendung oben): ein Snapshot des
+      # ~1,5 GB-Heaps braucht nochmal so viel, bei 300-500 MB freiem RAM wurde keine Datei je
+      # fertig (alle 0 Bytes) UND der Versuch trieb die Box in den Swap-Sturm, in dem der
+      # JDBC-Pool des api verhungerte — 3.700 x HTTP 500 in vier Minuten. Ein Core-Dump waere
+      # dasselbe nochmal, zusaetzlich auf eine Platte, die am 15.09. schon vollgelaufen war.
+      # Dazu ist `/proc/sys/kernel/core_pattern` eine HOST-WEITE Kerneleinstellung: sie fuer
+      # einen Container zu setzen, aendert das Verhalten jedes anderen Containers mit.
+      #
+      # Der Diagnosebericht kostet das nicht. Gemessen am 07.10.2026 mit genau diesen Flags
+      # (node, erzwungene V8-OOM): EINE Datei, 15.614 Bytes, mit `event: "Allocation failed -
+      # JavaScript heap out of memory"`, `trigger: OOMError`, 12 Frames nativem Stack, dem
+      # JS-Stack, den Heap-Zahlen und den offenen libuv-Handles. Also genau die Auskunft, um die
+      # es geht — fuer 15 KB statt 1,6 GB. `--report-on-fatalerror` schreibt hoechstens einen
+      # Bericht je Prozesstod (bei 40 Abstuerzen/Tag ~600 KB/Tag), darum steht hier BEWUSST NICHT
+      # `--report-uncaught-exception`: das waere ein unbegrenzter Schreibpfad auf dieser Platte.
+      #
+      # WAS DER BERICHT NICHT LEISTET, damit niemand das Fehlen falsch liest: er faellt bei
+      # Node-/V8-FATALERROR an (OOM, V8-Abbruch). Ein echter SIGSEGV aus nativem Code kann ohne
+      # Bericht sterben. Bleibt der Ordner nach dem naechsten 139er LEER, ist das daher selbst
+      # ein Befund — dann ist es kein V8-Abbruch, und erst dann lohnt der teure Weg (ein
+      # begrenzter Dump auf EINER Replica, in einem lastarmen Fenster).
+      #
+      # DIESER SCHLUSS GILT JE TIER, NICHT ALLGEMEIN — und das ist keine Spitzfindigkeit: er setzt
+      # voraus, dass der Tier, dessen Ordner man ansieht, die Flagge TRAEGT und in SEIN eigenes
+      # Verzeichnis schreibt. Der `backend` hatte sie bis 08.10. nicht, sein Ordner war nach einem
+      # 139er daher zwangslaeufig leer, und beinahe wurde genau das als "kein V8-Abbruch" gelesen.
+      # Jetzt tragen beide Tiers die Flagge, jeder mit eigenem Verzeichnis (`report` hier,
+      # `report-backend` unten) — ohne die Trennung waere "leer" in einem gemeinsamen Ordner
+      # ohnehin nicht entscheidbar.
+      #
+      # ZWEI HANDGRIFFE VOR DEM DEPLOY, sonst ist die Diagnose still wirkungslos:
+      #   1. Node legt das Zielverzeichnis NICHT an. Fehlt es, verfaellt der Bericht lautlos —
+      #      dieselbe Falle wie die 0-Byte-Snapshots. Also auf dem Host:
+      #        mkdir -p /opt/weathervio/logs/report && chmod 0777 /opt/weathervio/logs/report
+      #   2. Der Bericht enthaelt `environmentVariables`, und das sind hier REDIS_PASSWORD und
+      #      SKYCAST_INTERNAL_API_TOKEN — in einem bind-gemounteten Verzeichnis. Wer die Dateien
+      #      von der Kiste holt, holt die Geheimnisse mit. `--report-exclude-env` loest das (am
+      #      07.10. gegen Node 25 geprueft: der Block verschwindet, 9.185 statt 15.614 Bytes),
+      #      ist aber NICHT in NODE_OPTIONS aufgenommen, weil es diese Flagge in Node 22
+      #      moeglicherweise nicht gibt — und eine unbekannte Flagge in NODE_OPTIONS laesst node
+      #      NICHT STARTEN, also beide Replicas auf einmal. Erst pruefen, dann ergaenzen:
+      #        docker run --rm node:22-alpine node --report-exclude-env -e 0 && echo OK
+      # 1600 → 3600 (2026-10-08, Betreiberentscheidung): EINE Replica mit dem Budget beider statt
+      # zwei mit halbem. Die Halde ist der Hebel, weil sie die gemessene Ursache der Abstuerze ist
+      # — `FATAL ERROR: Ineffective mark-compacts near heap limit` bei ~1.550 von 1.624 MB, 109 x
+      # exitCode 139 am 07.10. Mit 3.600 MB dauert dieselbe Fuellrate mehr als doppelt so lange.
+      #
+      # DER ABSTAND ZUM LIMIT BLEIBT EXAKT 400 MB (4000 - 3600), und das ist Absicht, nicht
+      # Rundung: er ist laut dem Kommentar unten kein Spielraum, sondern der Nicht-Halden-Teil
+      # eines Node-Prozesses (nativ, Code, Puffer). Wer die Halde ohne das Limit hebt, tauscht
+      # einen V8-Abbruch, der sauber neu startet, gegen einen cgroup-OOM mitten in der Antwort.
+      #
+      # WAS DIESE ZAHL NICHT LOEST: eine groessere alte Generation macht die mark-compact-Pause
+      # LAENGER, wenn sie doch kommt. Das ist der Preis, und er zeigt sich als Latenzspitze, nicht
+      # als Absturz. Falls die p99 nach oben geht, ohne dass die Abstuerze verschwinden, ist diese
+      # Richtung widerlegt und 1600 mit zwei Replicas war besser.
+      # --report-directory: `/app/logs/report` → `/logs/report` (08.10.2026). Der Frontend-Container
+      # hat GENAU EINEN Mount, `/opt/weathervio/logs -> /logs`; ein `/app/logs` gibt es darin nicht.
+      # Node legt das Zielverzeichnis nicht an und meldet auch nicht, dass es fehlt — der Bericht
+      # waere also lautlos verfallen, genau die Falle, die der Kommentar oben beschreibt. Nachweis
+      # im Container: `touch /app/logs/report/.probe` → "No such file or directory".
+      # Und er MUSS auf dem Bind-Mount liegen, nicht in der Container-Schicht: er entsteht beim
+      # Prozesstod, und gelesen wird er nach dem Neustart — in der Schicht waere er dann weg.
+      # 3600 → 1600 ZURUECK (08.10.2026, ~23:00 UTC). Der Einzelinstanz-Versuch ist GEMESSEN
+      # widerlegt, siehe den Block an den Limits unten. Die Halde MUSS mit zurueck: 3.600 MB bei
+      # 2.000 MB Container-Limit ist genau die Falle, die der Kommentar hier beschreibt — V8 haelt
+      # sich fuer reich, der cgroup toetet bei 2.000 MB, und aus einem sauberen V8-Abbruch wird ein
+      # OOM-Kill mitten in der Antwort. Abstand Limit/Halde wieder 400 MB.
+      NODE_OPTIONS: --max-old-space-size=1600 --dns-result-order=ipv4first --no-network-family-autoselection --report-on-fatalerror --report-directory=/logs/report --report-compact
     deploy:
       replicas: ${WEATHERVIO_FRONTEND_REPLICAS:-2}
       resources:
@@ -148,11 +237,75 @@ services:
         # crash was 1326 MB against a 1152 MB heap. Raising the heap without raising the limit
         # would trade a V8 abort — which restarts cleanly — for a cgroup OOM kill mid-response.
         # 1728M → 2000M (2026-09-13): heap 1344 → 1600, the 400M non-heap gap unchanged.
+        #
+        # 2026-10-08, Betreiberentscheidung: EINE Replica statt zwei (WEATHERVIO_FRONTEND_REPLICAS=1
+        # in der .env auf dem Host), und sie bekommt das Budget BEIDER — 2 x 2.0 CPU → 4.0, 2 x
+        # 2000M → 4000M. Die Summe der Limits dieser Schicht bleibt damit unveraendert, der Rest
+        # des Umschlags wird nicht angetastet. Heap 1600 → 3600, Abstand zum Limit weiter 400M.
+        #
+        # WAS DAS KOSTET, gemessen und nicht geschaetzt — zwei Dinge, die der Umschlag nicht zeigt:
+        #   1. EIN JS-RENDER-FADEN STATT ZWEI. Im Container laeuft genau EIN Prozess
+        #      (`next-server`, PID 1) mit 15 Threads; das sind GC- und libuv-Threads, keine
+        #      parallelen Render-Faeden. Die 4.0 CPU helfen der GC und dem Threadpool, nicht dem
+        #      Rendern. Die Spitzenleistung beim Rendern halbiert sich also, unabhaengig vom
+        #      CPU-Limit — gemessen liefen beide Replicas vorher bei 104 % und 204 % ihrer 2.0.
+        #   2. KEIN AUSFALLSCHUTZ MEHR. Bisher deckte die Schwester jeden Absturz ab; nginx
+        #      schwenkte um. Mit einer Instanz ist jeder Neustart ein vollstaendiger Ausfall fuer
+        #      seine Dauer (10-40 s, unter Speicherdruck laenger).
+        #   3. Nebenwirkung: `deploy/frontend-recycle.sh` nimmt die EINZIGE Replica nicht vom Netz
+        #      ("1 replica(s) of 'frontend' — nothing to stagger, skipping"). Der Druckausloeser
+        #      von v1.39.26-34 ist damit untaetig. Die groessere Halde muss also allein tragen.
+        #
+        # ZURUECKGENOMMEN am 08.10.2026, ~23:00 UTC, nach 8 Minuten Messung — und zwar nicht aus
+        # Vorsicht, sondern weil die Zahlen eindeutig sind. Je Minute mit EINER Instanz:
+        #   Seitenabrufe 319-546, davon ausgeliefert 0 / 0 / 2 / 1 / 0
+        #   Upstream-Antworten: 74 % davon 504 (mit zwei Replicas: 9,15 %)
+        #   CPU der Instanz 108-117 % von 400 zugeteilten — sie kann die 4.0 gar nicht nutzen
+        # Unabhaengig gegengezaehlt direkt im Vollog fuer die Minute 22:48: 180 Antworten mit
+        # Status 200, davon 180 ASSETS und 0 HTML-Seiten. Also kein Messartefakt, sondern ein
+        # vollstaendiger Ausfall der gerenderten Schicht.
+        #
+        # WARUM: der Container fuehrt EINEN Node-Prozess mit EINEM JS-Faden. Die 4.0 CPU helfen
+        # der GC, nicht dem Rendern. Bei `limit_conn globalconn 8` warten acht gleichzeitige
+        # Renders auf einem Faden, jeder ueberschreitet `proxy_read_timeout 30s`, nginx verwirft
+        # die Antwort — und die ganze Rechenarbeit war umsonst. Mit zwei Faeden blieb dieselbe
+        # Last knapp unter der Grenze. Das ist keine Feinabstimmung, das ist ein Schwellenwert.
+        #
+        # Wer es erneut versuchen will, muss den Verbindungsdeckel MITNEHMEN: die Begruendung
+        # dieser Datei rechnet 8 aus "zwei Frontends ziehen ~3,8 Kerne"; bei einem Frontend ergibt
+        # dieselbe Rechnung 3-4. Ohne das ist eine Einzelinstanz nicht langsamer, sondern leer.
         limits: { cpus: "2.0", memory: 2000M }
         reservations: { memory: 320M }
   backend:
     environment:
-      NODE_OPTIONS: --max-old-space-size=768
+      # IPv4 to the api — see the frontend's NODE_OPTIONS above for why.
+      #
+      # --report-on-fatalerror AUCH HIER (08.10.2026). Dieser Tier stirbt mit DERSELBEN Signatur:
+      # am 08.10. um 03:34 UTC endete `weathervio-backend-1` mit exitCode=139 (RestartCount 2),
+      # danach wieder healthy — 2 Enden in 28 h, also keine Schleife, aber dieselbe Todesart wie
+      # vorne. Wirkung gemessen: 55 x 502 in EINER Minute auf `/api/briefs` und `/api/air`, ab der
+      # naechsten Minute wieder null. Die Seiten rissen dabei nicht ab (35 echte HTML-Seiten in
+      # derselben Minute), ihre Brief- und Luftdaten fielen auf `last-good` — das ist die Quelle
+      # der `[last-good] farm|flood|solar|fire`-Zeilen in den Frontend-Logs (`getBriefsDirect`
+      # und `getAirQualityDirect` zeigen auf genau diese zwei Endpunkte).
+      #
+      # UND DER GRUND, WARUM DAS HIER STEHEN MUSS, ist ein Fehlschluss, den der Kommentar beim
+      # frontend sonst einlaedt: dort steht "bleibt der Ordner nach dem naechsten 139er LEER, ist
+      # das selbst ein Befund — dann war es kein V8-Abbruch". Dieser Schluss gilt NUR fuer einen
+      # Tier, der die Flagge auch traegt. Der backend hatte sie nicht, sein Ordner war nach dem
+      # 139er daher zwangslaeufig leer, und genau das wurde fast als Befund gelesen. Eine
+      # Schlussregel, die nach einer allgemeinen klingt und nur fuer eine Teilmenge gilt, ist eine
+      # Falle; mit der Flagge hier gilt sie fuer beide Tiers.
+      #
+      # EIGENES Verzeichnis, nicht das des frontend: beide Tiers mounten dasselbe `./logs:/logs`,
+      # und Nodes Dateinamen (`report.<datum>.<zeit>.<pid>…`) nennen den Tier nicht. In einem
+      # gemeinsamen Ordner waere "leer nach einem backend-139er" wieder nicht entscheidbar, weil
+      # ein frontend-Bericht darin liegen koennte. Also: `logs/report-backend` auf dem Host
+      # anlegen (Node legt es NICHT an — fehlt es, verfaellt der Bericht lautlos):
+      #   mkdir -p /opt/weathervio/logs/report-backend && chmod 0777 /opt/weathervio/logs/report-backend
+      # Der Bericht enthaelt `environmentVariables`, hier also REDIS_PASSWORD und
+      # SKYCAST_INTERNAL_API_TOKEN — dieselbe Einschraenkung wie vorne, Begruendung dort.
+      NODE_OPTIONS: --max-old-space-size=768 --dns-result-order=ipv4first --no-network-family-autoselection --report-on-fatalerror --report-directory=/logs/report-backend --report-compact
     deploy:
       resources:
         # 640→768M + heap 512→640 (2026-08-06): backend ran at ~82% of 640M. Modest bump into the
@@ -167,7 +320,8 @@ services:
         reservations: { memory: 224M }
   wetter-getter:
     environment:
-      NODE_OPTIONS: --max-old-space-size=640
+      # IPv4 to the api — see the frontend's NODE_OPTIONS above for why.
+      NODE_OPTIONS: --max-old-space-size=640 --dns-result-order=ipv4first --no-network-family-autoselection
     deploy:
       replicas: ${WETTER_GETTER_REPLICAS:-2}
       resources:
@@ -200,7 +354,8 @@ services:
     environment:
       # Heap 192→128: measured peak RSS is 151M for the WHOLE container, so a 192M heap ceiling was
       # never reachable inside a 256M cgroup anyway.
-      NODE_OPTIONS: --max-old-space-size=128
+      # IPv4 to the api — see the frontend's NODE_OPTIONS above for why.
+      NODE_OPTIONS: --max-old-space-size=128 --dns-result-order=ipv4first --no-network-family-autoselection
     deploy:
       resources:
         # 256→192M (2026-08-19): memory.peak 151M across a full sweep (2,331 URLs incl. the 328

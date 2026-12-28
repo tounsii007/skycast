@@ -1,4 +1,8 @@
 import type { Metadata } from "next";
+import { frViewTitle } from "@/lib/seo/fr-city-copy";
+import { daViewTitle } from "@/lib/seo/da-city-copy";
+import { nlViewTitle } from "@/lib/seo/nl-city-copy";
+import { fiViewTitle } from "@/lib/seo/fi-city-copy";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
@@ -43,7 +47,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // The heading carries the region for same-name places (place-disambiguation.ts); the <title>
   // has to match it, or the SERP row stays as ambiguous as the page used to be.
   const cityTitle = cityLabelWithRegion(cityLoc, city, lang);
-  const title = ps(lang, "fire.metaTitle", { city: cityTitle });
+    // Et le titre français des communes françaises : « météo des feux » est un calque. Mesuré le
+  // 08.10.2026 sur « risque incendie marseille », les dix premiers titres disent « risque
+  // incendie » et « feux de forêt », aucun ne dit « météo des feux » — et comme pour la
+  // canicule, la carte est publiée par DÉPARTEMENT. Voir lib/seo/fr-city-copy (frViewTitle).
+  // En de Nederlandse titel: `natuurbrandrisico` is het woord van de Brandweer en stond al
+  // vooraan, maar met 63 eenheden sneed de kap de staart eraf. De "risicofase" waar de
+  // Nederlandse zoekresultaten om draaien staat er bewust NIET in — die voeren wij niet.
+  // Zie lib/seo/nl-city-copy (VIEW_TITELS.fire).
+  const title = frViewTitle("fire", cityTitle, lang, city)
+    ?? nlViewTitle("fire", cityTitle, lang, city)
+    ?? fiViewTitle("fire", cityTitle, lang, city)
+    ?? daViewTitle("fire", cityTitle, lang, city)
+    ?? ps(lang, "fire.metaTitle", { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.
   const description = cityVerticalDescription("fire", lang, city, ps(lang, "fire.metaDesc", { city: cityLoc, country: countryLoc }));

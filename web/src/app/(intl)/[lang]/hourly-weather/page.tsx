@@ -7,6 +7,7 @@ import { HourlyTable } from "@/components/dashboard/HourlyTable";
 import { DashboardGate } from "@/components/dashboard/DashboardGate";
 import { PageHeading } from "@/components/shell/PageHeading";
 import { ViewIntro } from "@/components/seo/ViewIntro";
+import { ViewExampleForecast } from "@/components/seo/ViewExampleForecast";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewHubLive } from "@/components/seo/ViewHubLive";
@@ -15,6 +16,7 @@ import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { CityDistributor } from "@/components/seo/CityDistributor";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
+import { viewFaqItems, viewIntro } from "@/lib/seo/view-seo";
 
 // Localized twin of /hourly. The /<lang>/hourly URL now renders SSR content in the route
 // language (intro, FAQ, heading, breadcrumb, JSON-LD all take `lang`) so it is a genuinely
@@ -78,9 +80,14 @@ export default async function LocalizedHourlyPage({ params }: { params: Promise<
       </DashboardGate>
       {/* Distributor: crawlable city index → per-city /weather/<city>/hourly leaves. */}
       <CityDistributor lang={lang} kind="hourly" />
+      {/* Die Beispielvorhersage: echte Messwerte im ausgelieferten HTML, statt einer
+          Beschreibung dessen, was der standortgebundene Block darueber zeigen WIRD.
+          Sie verschwindet, sobald der Standort feststeht (ExampleUntilLocated). Seit
+          v1.36.11 spricht sie die Sprache der Seite, kostet also keine Uebersetzung. */}
+      <ViewExampleForecast variant="conditions" lang={lang} />
       <ViewHubLive view="hourly" lang={lang} />
-      <ViewIntro view="hourly" lang={lang} />
-      <ViewFaq view="hourly" lang={lang} />
+      <ViewIntro view="hourly" intro={viewIntro("hourly", lang)} lang={lang} />
+      <ViewFaq view="hourly" items={viewFaqItems("hourly", lang)} lang={lang} />
       <ViewExplore view="hourly" lang={lang} />
       {/* Der Datenhinweis steht am ENDE, wie "Laufend aktualisiert. Daten: …" auf der
           Wetterseite — zwischen Kopf und erster Karte war er eine lose Zeile, die den Kopf

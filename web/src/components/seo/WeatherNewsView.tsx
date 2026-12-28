@@ -30,7 +30,6 @@ import { ps } from "@/lib/seo/i18n-seo-pages";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { cityWeatherPath } from "@/lib/slug";
 import { dewPoint } from "@/lib/units";
-import { CONTENT_EPOCH } from "@/lib/seo/lastmod";
 import { trailLd, faqLd, jsonLdScript } from "@/lib/seo/jsonld";
 import { FaqList } from "@/components/seo/FaqList";
 import { METRIC_CFG, type NewsMetric } from "@/lib/seo/news-metrics";
@@ -123,16 +122,75 @@ export function isAnyNewsSlug(s: string): boolean {
   return isNewsTopic(s) || isBundeslandNewsSlug(s);
 }
 
-export type NewsRow = { name: string; value: number; temp?: number; tempMax?: number; tempMin?: number; wind?: number; code?: number; href?: string };
+export type NewsRow = { name: string; cc?: string; value: number; temp?: number; tempMax?: number; tempMin?: number; wind?: number; code?: number; href?: string };
 
 /** The curated coordinate pool for a national topic's geography, each row carrying its forecast link. */
-async function poolFor(geo: Geo): Promise<Array<{ name: string; lat: number; lon: number; href?: string }>> {
+async function poolFor(geo: Geo): Promise<Array<{ name: string; lat: number; lon: number; href?: string; cc?: string }>> {
   if (geo === "germany") {
     const cities = await topCitiesOf("DE", 30);
-    return cities.map((c) => ({ name: c.name, lat: c.lat, lon: c.lon, href: cityPath(c) }));
+    return cities.map((c) => ({ name: c.name, lat: c.lat, lon: c.lon, href: cityPath(c), cc: "DE" }));
   }
   const list = geo === "alps" ? ALPS_RESORTS : EUROPE_CITIES;
-  return list.map((c) => ({ name: c.name, lat: c.lat, lon: c.lon, href: cityWeatherPath(c.name, c.cc) }));
+  return list.map((c) => ({ name: c.name, lat: c.lat, lon: c.lon, href: cityWeatherPath(c.name, c.cc), cc: c.cc }));
+}
+
+/**
+ * Eine Rangliste, die „die 30 windigsten STAEDTE des Landes" verspricht, darf keine Stadtteile
+ * und keinen Ort zweimal fuehren.
+ *
+ * GEMESSEN AM 11.10.2026 in der Hessen-Rangliste, drei Fehler unter dreissig Zeilen:
+ *   Platz  4  Frankfurt am Main       Stadt
+ *   Platz 15  Gallus                  STADTTEIL von Frankfurt
+ *   Platz 22  Oberursel               Stadt
+ *   Platz 25  Oberursel (Taunus)      DERSELBE Ort, zweite Schreibweise
+ *   Platz 28  Biebrich                STADTTEIL von Wiesbaden
+ *   Platz 30  Wiesbaden               Stadt
+ *
+ * ZWEI SIEBE, und beide sind eng gefasst:
+ *
+ *   PPLX ist der Merkmalscode fuer einen Stadtteil. Ihn hier zu streichen ist richtig, WEIL
+ *   die Seite Staedte verspricht — und es ist ausdruecklich nicht die Regel, die
+ *   district-slugs.test.ts fuer den INDEX verbietet. Dort waere ein pauschales PPLX-Tor
+ *   schaedlich (Hollywood, Kreuzberg, Harlem, Neukoelln und Altona sind PPLX und werden
+ *   gesucht); sie behalten ihre eigene Seite. Sie gehoeren nur nicht in eine Liste, die nach
+ *   Staedten fragt, zumal ihre Stadt in derselben Liste steht und aus demselben Modellpunkt
+ *   liest.
+ *
+ *   Die Entdoppelung greift am Namen OHNE Klammerzusatz („Oberursel (Taunus)" → „Oberursel")
+ *   und behaelt die groessere Zeile. Zwei Datensaetze desselben Ortes sind in dieser Liste
+ *   genau so falsch wie auf zwei URLs.
+ *
+ * MEHR HOLEN ALS ZEIGEN: gesiebt wird nach dem Abruf, also fragt der Aufruf 45 statt 30 — sonst
+ * stuenden nach dem Sieb nur noch 27 Zeilen da, und die Ueberschrift verspraeche wieder etwas,
+ * das die Tabelle nicht haelt.
+ */
+export const POOL_FETCH = 45;
+export const POOL_SHOW = 30;
+
+/** Name ohne Klammerzusatz und ohne Gross-/Kleinschreibung — der Schluessel der Entdoppelung. */
+function poolKey(name: string): string {
+  return name.replace(/\s*\([^)]*\)\s*$/, "").trim().toLocaleLowerCase();
+}
+
+export function sievePool<T extends { name: string; pop?: number; featureCode?: string }>(rows: T[]): T[] {
+  const best = new Map<string, T>();
+  for (const r of rows) {
+    if (r.featureCode === "PPLX") continue;
+    const k = poolKey(r.name);
+    const prev = best.get(k);
+    if (!prev || (r.pop ?? 0) > (prev.pop ?? 0)) best.set(k, r);
+  }
+  // Die Reihenfolge der Quelle bleibt erhalten (sie ist nach Einwohnern sortiert); `best`
+  // haelt je Schluessel die groesste Zeile, und diese Schleife gibt sie in Quellreihenfolge aus.
+  const seen = new Set<string>();
+  const out: T[] = [];
+  for (const r of rows) {
+    const k = poolKey(r.name);
+    if (seen.has(k) || best.get(k) !== r) continue;
+    seen.add(k);
+    out.push(r);
+  }
+  return out.slice(0, POOL_SHOW);
 }
 
 /** A Bundesland's cities: the English-named admin1 region, falling back to the German-named slug when
@@ -140,10 +198,10 @@ async function poolFor(geo: Geo): Promise<Array<{ name: string; lat: number; lon
 async function bundeslandCities(bl: BundeslandTopic): Promise<Awaited<ReturnType<typeof citiesInRegion>>> {
   const cc = bundeslandCountry(bl);
   // A country-level topic (e.g. Tunisia) ranks the whole country; `regionSlug` is then unused.
-  if (bl.wholeCountry) return topCitiesOf(cc, 30);
-  const primary = await citiesInRegion(cc, bl.regionSlug, 30);
-  if (primary.length || !bl.regionSlugAlt) return primary;
-  return citiesInRegion(cc, bl.regionSlugAlt, 30);
+  if (bl.wholeCountry) return sievePool(await topCitiesOf(cc, POOL_FETCH));
+  const primary = await citiesInRegion(cc, bl.regionSlug, POOL_FETCH);
+  if (primary.length || !bl.regionSlugAlt) return sievePool(primary ?? []);
+  return sievePool((await citiesInRegion(cc, bl.regionSlugAlt, POOL_FETCH)) ?? []);
 }
 
 /** Per-region/whole-country live ranking: the region's most-populous cities ranked by the topic's
@@ -151,7 +209,8 @@ async function bundeslandCities(bl: BundeslandTopic): Promise<Awaited<ReturnType
  *  first, rain/snow/uv/pollen/… all handled centrally. Rows carry the value plus secondary columns. */
 async function bundeslandRows(bl: BundeslandTopic): Promise<NewsRow[]> {
   const cities = await bundeslandCities(bl);
-  const pool = cities.map((c) => ({ name: c.name, lat: c.lat, lon: c.lon, href: cityPath(c) }));
+  const cc = bundeslandCountry(bl);
+  const pool = cities.map((c) => ({ name: c.name, lat: c.lat, lon: c.lon, href: cityPath(c), cc }));
   try {
     return await metricRows(pool, BUNDESLAND_METRIC[bl.kind]);
   } catch {
@@ -163,10 +222,10 @@ async function bundeslandRows(bl: BundeslandTopic): Promise<NewsRow[]> {
  *  empties and sort by the metric's direction. Shared by the national topics (curated geo pools) and
  *  the per-country/region topics (the region's cities). Non-brief metrics load their (single-point)
  *  helper lazily so the module graph — and the SSR unit test — stays lean. */
-async function metricRows(pool: Array<{ name: string; lat: number; lon: number; href?: string }>, metric: NewsMetric): Promise<NewsRow[]> {
+async function metricRows(pool: Array<{ name: string; lat: number; lon: number; href?: string; cc?: string }>, metric: NewsMetric): Promise<NewsRow[]> {
   if (!pool.length) return [];
   const pts = pool.map((c) => ({ lat: c.lat, lon: c.lon }));
-  const at = (i: number, value: number, extra: Partial<NewsRow> = {}): NewsRow => ({ name: pool[i].name, value, href: pool[i].href, ...extra });
+  const at = (i: number, value: number, extra: Partial<NewsRow> = {}): NewsRow => ({ name: pool[i].name, cc: pool[i].cc, value, href: pool[i].href, ...extra });
   const wx = (b: { temperature: number; tempMax: number; tempMin: number; windSpeed: number; weatherCode: number }) => ({ temp: b.temperature, tempMax: b.tempMax, tempMin: b.tempMin, wind: b.windSpeed, code: b.weatherCode });
   let rows: NewsRow[] = [];
 
@@ -444,7 +503,7 @@ export async function WeatherNewsView({ slug, lang }: { slug: string; lang: Page
   // inside otherwise native sentences. The 658 lead templates interpolate whatever `city` holds,
   // so localizing HERE fixes all of them at once — and it is the same call ActivityRanking and the
   // city views already make.
-  const topName = ranked[0] ? localizedCity(ranked[0].name, lang) : "";
+  const topName = ranked[0] ? localizedCity(ranked[0].name, lang, ranked[0].cc) : "";
   if (ranked[0]) {
     lead = bl
       ? bundeslandCopy(bl, lang).lead({ city: topName, value: round(ranked[0].value), count: ranked.length })
@@ -466,24 +525,64 @@ export async function WeatherNewsView({ slug, lang }: { slug: string; lang: Page
 
   // The ranking's OWN production time, not the render time. With the last-known-good fallback a
   // page can legitimately serve an hour-old ranking, and both the visible "as of" line and
-  // NewsArticle.dateModified have to say so rather than claim the numbers are from this second.
+  // the structured data's `dateModified` have to say so rather than claim the numbers are from
+  // this second.
   const nowIso = rankedAt.at;
-  const publishedIso = `${CONTENT_EPOCH}T00:00:00.000Z`;
   const topicImage = ogCityImage(title, "", heroLang ?? "en", title, { eyebrow: ogLabel, kind: "news" })[0].url;
   const ld = jsonLdScript([
     trailLd([{ name: p("news.crumbHome"), url: prefix || "/" }, { name: p("news.crumb"), url: `${prefix}/weather-news/${slug}` }]),
+    // ── WAS DIESE SEITE IST, UND WAS SIE NICHT IST ───────────────────────────────────────
+    //
+    // Bis zum 12.10.2026 stand hier `NewsArticle`, und das war aus zwei Gruenden falsch.
+    //
+    // ERSTENS: `datePublished` war `CONTENT_EPOCH` — EINE Konstante fuer den ganzen Bestand.
+    // Gemessen an vier Themen auf der Produktion (storm-bayern, heatwave-nrw, heatwave-europe,
+    // uv-index-europe) trugen alle denselben Wert `2026-09-27T00:00:00.000Z`. Das sind 400
+    // „Artikel", die im selben Augenblick erschienen sein sollen. Eine Veroeffentlichungszeit
+    // hat diese Seite nicht, weil sie nichts veroeffentlicht: sie sortiert stuendlich neu.
+    //
+    // ZWEITENS, und das ist der eigentliche Punkt: die Seite ist keine Nachricht. Sie hat
+    // keinen Autor, keinen Bericht und kein Ereignis — sie hat eine Rangliste von 30 Orten,
+    // ein Verteilungsdiagramm und drei beantwortete Fragen. `NewsArticle` dafuer zu erklaeren
+    // ist eine Behauptung ueber die Art des Inhalts, die der Inhalt nicht traegt.
+    //
+    // JETZT STEHT DA, WAS WIRKLICH DA IST: eine `CollectionPage`, deren Hauptsache eine
+    // `ItemList` IST — und die Liste traegt die tatsaechlich gezeigten Orte in der tatsaechlich
+    // gezeigten Reihenfolge. Das ist nicht weniger Strukturdatum, sondern mehr: der Wechsel
+    // tauscht eine unbelegte Gattungsangabe gegen dreissig belegte Zeilen.
+    //
+    // `dateModified` bleibt und behaelt seine Bedeutung (die Produktionszeit der Rangliste,
+    // nicht die Renderzeit — siehe oben). `datePublished` faellt ersatzlos weg: eine Zeit, die
+    // es nicht gibt, ist durch keine andere Zahl zu ersetzen.
     {
       "@context": "https://schema.org",
-      "@type": "NewsArticle",
-      headline: title,
+      "@type": "CollectionPage",
+      name: title,
       description: lead,
       url: `${SITE_URL}${prefix}/weather-news/${slug}`,
-      datePublished: publishedIso,
       dateModified: nowIso,
       image: [topicImage],
       inLanguage: bcp,
-      author: { "@type": "Organization", name: "Weathervio", url: SITE_URL },
+      isPartOf: { "@type": "WebSite", name: "Weathervio", url: SITE_URL },
       publisher: { "@type": "Organization", name: "Weathervio", logo: { "@type": "ImageObject", url: `${SITE_URL}/pwa-icon.svg` } },
+      ...(ranked.length > 0
+        ? {
+            mainEntity: {
+              "@type": "ItemList",
+              numberOfItems: ranked.length,
+              itemListOrder:
+                metric && METRIC_CFG[metric].dir === "asc"
+                  ? "https://schema.org/ItemListOrderAscending"
+                  : "https://schema.org/ItemListOrderDescending",
+              itemListElement: ranked.map((r, i) => ({
+                "@type": "ListItem",
+                position: i + 1,
+                name: localizedCity(r.name, lang, r.cc),
+                ...(r.href ? { url: `${SITE_URL}${prefix}${r.href}` } : {}),
+              })),
+            },
+          }
+        : {}),
     },
     // Only on the indexable, data-backed state — a topic whose ranking is down is noindex, and a
     // FAQPage node on a noindex page is structured data nobody will ever read.
@@ -540,7 +639,7 @@ export async function WeatherNewsView({ slug, lang }: { slug: string; lang: Page
           server — NewsRanking is a client component, and importing localizedCity there would ship
           the whole exonym table to every news reader. The href keeps its canonical slug. */}
       {metric && ranked.length > 0 && (
-        <NewsRanking rows={ranked.slice(0, 30).map((r) => ({ ...r, name: localizedCity(r.name, lang) }))} metric={metric} lang={heroLang} />
+        <NewsRanking rows={ranked.slice(0, 30).map((r) => ({ ...r, name: localizedCity(r.name, lang, r.cc) }))} metric={metric} lang={heroLang} />
       )}
 
       {hasExplainer && (
@@ -572,11 +671,11 @@ export async function WeatherNewsView({ slug, lang }: { slug: string; lang: Page
           (each prefixed with the active /<lang>). Gives the news hub a geographic onward tier. */}
       <WorldViewStrip lang={lang} view="weather" heading={ps(lang, "common.worldwide")} prefix={prefix} />
 
-      <section className="rounded-3xl glass p-5" aria-label={p("news.more")}>
-        <h2 className="text-sm font-semibold text-ink">{p("news.more")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="weather-news-view-more">
+        <h2 id="weather-news-view-more" className="text-sm font-semibold text-ink">{p("news.more")}</h2>
         <div className="mt-3 flex flex-wrap gap-2 suggest-row">
           {moreLinks.map((l) => (
-            <Link key={l.slug} href={`${prefix}/weather-news/${l.slug}`} className="chip">{l.label}</Link>
+            <Link key={l.slug} href={`${l.en ? "" : prefix}/weather-news/${l.slug}`} className="chip">{l.label}</Link>
           ))}
         </div>
       </section>
@@ -590,17 +689,28 @@ function buildMoreLinks(
   slug: string,
   bl: BundeslandTopic | undefined,
   lang: PageLang,
-): Array<{ slug: string; label: string }> {
+): Array<{ slug: string; label: string; en?: boolean }> {
   const p = (k: string) => ps(lang, k);
   const nationalLabel = (tp: NewsTopic) => p(`${TOPIC_KEY[tp]}.label`);
-  const links: Array<{ slug: string; label: string }> = [];
+  // EIN VERWEIS, DEN DIE SEITE SOFORT WIEDER ABGIBT.
+  //
+  // 110 der 432 Bundesland-Themen tragen fuer 26 Sprachen gar keine eigene Fassung;
+  // `bundeslandCopy` faellt dann auf das Englische zurueck. Das Sprachtor behandelt das richtig —
+  // /ja/weather-news/heatwave-bayern kanonisiert auf die englische Adresse (an der Produktion
+  // geprueft). Der Chip bewarb aber trotzdem die /ja/-Adresse, und zwar mit englischem Etikett:
+  // eine japanische Seite verwies auf eine japanische URL, die sich selbst wieder abgibt, unter
+  // dem Namen „Heatwave in Bavaria". Traegt das Thema in dieser Sprache nichts, zeigt der Verweis
+  // jetzt dorthin, wo der Text steht — auf die englische Adresse. Etikett und Ziel sagen damit
+  // dasselbe, und kein /<lang>/-Pfad wird beworben, den der Canonical gleich darauf verwirft.
+  const blLink = (t: BundeslandTopic) => ({ slug: t.slug, label: bundeslandCopy(t, lang).label, en: !bundeslandHasLocale(t, lang) });
+  const links: Array<{ slug: string; label: string; en?: boolean }> = [];
   if (bl) {
     // Region page → national counterpart (if any), same-country same-kind siblings, own metric twin.
     const nat = nationalCounterpart(bl);
     if (nat) links.push({ slug: nat, label: nationalLabel(nat as NewsTopic) });
-    for (const s of siblingBundesland(bl)) links.push({ slug: s.slug, label: bundeslandCopy(s, lang).label });
+    for (const s of siblingBundesland(bl)) links.push(blLink(s));
     const twin = getBundeslandTopic(`${bl.kind === "storm" ? "heatwave" : "storm"}-${bl.slug.replace(/^(storm|heatwave)-/, "")}`);
-    if (twin) links.push({ slug: twin.slug, label: bundeslandCopy(twin, lang).label });
+    if (twin) links.push(blLink(twin));
     return links;
   }
   // National topic → the other national topics, plus the matching-kind Bundesland pages (storm-germany
@@ -611,7 +721,7 @@ function buildMoreLinks(
     // Only the German regions roll up under the German/Europe national topics (Dutch provinces form
     // their own cluster, reached via the sitemap + their intra-province sibling links).
     for (const t of BUNDESLAND_TOPICS.filter((t) => t.kind === kind && bundeslandCountry(t) === "DE")) {
-      links.push({ slug: t.slug, label: bundeslandCopy(t, lang).label });
+      links.push(blLink(t));
     }
   }
   return links;

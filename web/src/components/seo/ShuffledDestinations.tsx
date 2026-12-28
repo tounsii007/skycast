@@ -40,7 +40,14 @@ export function ShuffledDestinations({ items, basePath, count = 12 }: { items: D
           style={{ animationDelay: `${Math.min(i * 0.03, 0.3)}s` }}
         >
           <Flag code={d.cc} />
-          <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink">{d.name}</span>
+          {/* Zwei Zeilen statt drei Punkte — dieselbe Behandlung, die BestTimeHubView am
+              24.09.2026 bekommen hat, mit derselben Begruendung: ein gekuerzter Reisezielname
+              ist kein Reiseziel. Diese Liste auf den Detailseiten hatte sie nicht: bei 320 px
+              zeigte sie „Fuerteve…" (49 px verloren), „Lanzaro…" (23 px) und „Mallorc…" (14 px),
+              bei 390 px immer noch „Gran Cana…" (gemessen 03.10.2026 auf
+              /de/best-time-to-visit/bali). `truncate` bleibt nicht als Bremse stehen, weil
+              `line-clamp-2` den Ueberlauf selbst begrenzt. */}
+          <span className="line-clamp-2 min-w-0 flex-1 hyphens-auto text-sm font-medium leading-snug text-ink">{d.name}</span>
           <HoverArrow className="size-3.5 shrink-0 text-ink-dim opacity-0 transition group-hover:opacity-100" />
         </Link>
       ))}

@@ -51,7 +51,38 @@ interface Props {
     color: string;
     /** Formats the overlay's own min/max labels. Without it the overlay gets no extremes. */
     format?: (n: number) => string;
+    /** Beide Reihen auf EINER y-Skala statt je einer eigenen.
+     *
+     *  Zwei y-Skalen in einem Diagramm sind der haeufigste Diagrammfehler ueberhaupt: die
+     *  Ausrichtung der beiden Skalen ist willkuerlich, und das Bild behauptet damit einen
+     *  Zusammenhang, der in den Daten nicht steht — zwei Kurven kreuzen sich an einer Stelle,
+     *  die allein daher kommt, wie man die Achsen uebereinandergelegt hat.
+     *
+     *  Erlaubt ist die Ueberlagerung nur, wenn beide Reihen auf EINER Skala vergleichbar sind.
+     *  Der Aufrufer muss sie also vorher auf eine gemeinsame Groesse bringen; diese Eigenschaft
+     *  sagt der Komponente, dass er das getan hat. */
+    sharedScale?: boolean;
   };
+  /** Tageslicht je Datenpunkt, gleich lang wie `values`. Die Nachtstunden werden als dunkles
+   *  Band hinter der Kurve gezeichnet. Ohne das erklaert nichts, warum Solarertrag und UV-Index
+   *  ueber Stunden auf null liegen — die flache Nacht sah aus wie ein Ausfall der Quelle.
+   *  Gezeichnet wird das Band VOR jedem Referenzband, damit farbige Guetebaender darueber
+   *  lesbar bleiben. */
+  daylight?: boolean[];
+  /** Ein Wort fuer den Fall, dass die Reihe ueber den ganzen Zeitraum KONSTANT ist (bereits
+   *  uebersetzt — die Komponente bringt keinen eigenen Text mit). Es steht dann zusammen mit
+   *  dem gleichbleibenden Wert an der Ruhelinie. Ohne das bleibt bei null Spanne ein
+   *  gestrichelter Strich ohne Zahl stehen, und der Leser weiss nicht, ob die Reihe null ist
+   *  oder die Quelle nichts geliefert hat. */
+  restLabel?: string;
+  /** Die Kurve fuellt die uebrige Hoehe ihrer Karte, statt auf `height` festzustehen.
+   *
+   *  Eine Rasterzeile ist so hoch wie ihre hoechste Karte. Karten, die mit einem Diagramm
+   *  ENDEN, hatten darunter deshalb einen toten Block — und die Kurve am Boden zu verankern
+   *  half nicht: dann stossen ihre Hoch-/Tief-Beschriftungen an den Kartenrand. Waechst die
+   *  Kurve stattdessen mit, wird aus dem toten Block Diagrammflaeche. `height` bleibt die
+   *  Mindesthoehe, damit eine Karte ohne Ueberschuss unveraendert aussieht. */
+  grow?: boolean;
   /** Anchor the y-axis at 0 so curve height reflects absolute magnitude (default
    *  false). Use for non-negative metrics so a flat-low series doesn't get
    *  stretched to fill the height and exaggerate tiny fluctuations. */
@@ -111,6 +142,9 @@ export function Sparkline({
   band,
   bands,
   overlayLine,
+  daylight,
+  restLabel,
+  grow = false,
   zeroBaseline = false,
   formatValue,
   tip,
@@ -133,16 +167,21 @@ export function Sparkline({
   // a large screen. Before measuring, the SVG stretches to the box instead (a slightly wider
   // stroke for a moment); after it, the 1:1 viewBox takes over as before.
   const [measured, setMeasured] = useState(false);
+  // Gemessene Hoehe, nur fuer `grow`. Ohne `grow` setzt die Komponente die Hoehe selbst, und
+  // sie zurueckzulesen waere eine Schleife; mit `grow` gibt das Flex-Layout sie vor und die
+  // Messung ist die einzige Quelle.
+  const [hMeasured, setHMeasured] = useState(0);
   useEffect(() => {
     const el = wrapRef.current;
     if (!el || typeof ResizeObserver === "undefined") return;
     const ro = new ResizeObserver((entries) => {
-      const cw = entries[0]?.contentRect.width;
-      if (cw && cw > 0) { setW(cw); setMeasured(true); }
+      const box = entries[0]?.contentRect;
+      if (box?.width && box.width > 0) { setW(box.width); setMeasured(true); }
+      if (grow && box?.height && box.height > 0) setHMeasured(Math.round(box.height));
     });
     ro.observe(el);
     return () => ro.disconnect();
-  }, []);
+  }, [grow]);
 
   // All curve geometry (point map + d3 paths + y-scale) is memoized so it is
   // computed ONCE per data/size change — not on every scrub-hover re-render, which
@@ -162,11 +201,34 @@ export function Sparkline({
   // Label band added ABOVE and BELOW the requested height (one row, two when a second series
   // may need to step aside). The curve keeps exactly `height`; the box grows by 2 × band.
   const bandPx = hasExtremes ? EXTREME_BAND + (hasOvExtremes ? EXTREME_ROW : 0) : 0;
-  const H = height + bandPx * 2;
+  // `height` ist die Hoehe der KURVE; die Beschriftungsbaender kommen oben und unten dazu.
+  // Mit `grow` gibt stattdessen die gemessene Box die Gesamthoehe vor — nie unter dem, was
+  // die Kurve plus ihre Baender mindestens brauchen.
+  // Eine Reihe ohne jede Spanne ist keine Kurve, sondern ein Zustand: UV nach Sonnenuntergang,
+  // CAPE bei 0 J/kg, sechs regenfreie Stunden. Sie wird zur gestrichelten Ruhelinie — und sie
+  // waechst NICHT mit: eine Ruhelinie auf 200 px Hoehe ist ein grosses leeres Feld mit einem
+  // Strich darin und sieht nach Ausfall aus, gerade WEIL sie so viel Platz bekommt. Sie bleibt
+  // schlank; der Ueberschuss faellt an den Kartenfuss, wo das Auge ihn als Rand liest.
+  // Eine Ueberlagerungsreihe mit eigener Spanne hebt den Ruhezustand auf.
+  const restLine =
+    values.length > 0 && values.every((v) => v === values[0]) && !overlaySeries?.values?.length;
+  const canGrow = grow && !restLine;
+  // Wachstum mit Obergrenze. Ohne sie fuellte eine 24-Stunden-Kurve die ganze Karte: bei
+  // zeroBaseline und einem Hoechstwert von 17 % lag die Linie dann in den unteren zwei
+  // Zehnteln einer 380 px hohen Flaeche — mehr Leere als vorher, nur anders verteilt. Das
+  // Doppelte der angesagten Hoehe nimmt den ueblichen Ueberschuss einer Rasterzeile auf und
+  // haelt das Seitenverhaeltnis einer Kurve, die noch als Kurve liest.
+  const growCap = height * 2 + bandPx * 2;
+  const H = canGrow
+    ? Math.min(growCap, Math.max(height + bandPx * 2, hMeasured))
+    : height + bandPx * 2;
   const geom = useMemo(() => {
     if (!values.length) return null;
-    const dataMin = Math.min(...values);
-    const dataMax = Math.max(...values);
+    // Bei gemeinsamer Skala spannen BEIDE Reihen die Achse auf — sonst liefe die
+    // Ueberlagerung oben oder unten aus dem Bild, sobald sie weiter reicht als die erste.
+    const ovAll = overlaySeries?.sharedScale ? (overlaySeries.values ?? []) : [];
+    const dataMin = Math.min(...values, ...ovAll);
+    const dataMax = Math.max(...values, ...ovAll);
     const min = zeroBaseline ? Math.min(0, dataMin) : dataMin;
     const max = dataMax;
     const span = max - min || 1;
@@ -187,6 +249,11 @@ export function Sparkline({
     const ovPts: [number, number][] | null =
       overlaySeries && ovVals.length
         ? (() => {
+            // Gemeinsame Skala: dieselbe Abbildung wie die Hauptreihe. Sonst je eine eigene —
+            // das bleibt fuer Aufrufer erhalten, die bewusst nur die FORM vergleichen.
+            if (overlaySeries.sharedScale) {
+              return ovVals.map((v, i) => [pad + i * stepX, padY + (1 - (v - min) / span) * plotH] as [number, number]);
+            }
             const oMin0 = Math.min(...ovVals);
             const oMax = Math.max(...ovVals);
             const oMin = zeroBaseline ? Math.min(0, oMin0) : oMin0;
@@ -275,14 +342,23 @@ export function Sparkline({
   }
   const keyboard = interactive && !!ariaLabel;
 
-  const showLive = dot && live && hover === null;
-  const showEndDot = dot && hover === null;
+  const showLive = dot && live && hover === null && !restLine;
+  const showEndDot = dot && hover === null && !restLine;
 
   return (
     <div
       ref={wrapRef}
-      className={cn("relative outline-none", interactive && "cursor-crosshair", keyboard && "focus-visible:ring-2 focus-visible:ring-white/40", className)}
-      style={{ height: H, touchAction: interactive ? "pan-y" : undefined }}
+      className={cn("relative outline-none", canGrow && "min-h-0 flex-1", interactive && "cursor-crosshair", keyboard && "focus-visible:ring-2 focus-visible:ring-white/40", className)}
+      style={{
+        // Mit `grow` bestimmt das Flex-Layout die Hoehe — eine feste Hoehe hier wuerde sie
+        // wieder festnageln. Die Mindesthoehe haelt die Kurve lesbar, wenn nichts uebrig ist.
+        height: canGrow ? undefined : H,
+        minHeight: canGrow ? height + bandPx * 2 : undefined,
+        // Die Obergrenze gehoert auch an die Box, nicht nur an die Rechnung — sonst waechst
+        // der Kasten weiter, waehrend die Zeichnung darin stehen bleibt.
+        maxHeight: canGrow ? growCap : undefined,
+        touchAction: interactive ? "pan-y" : undefined,
+      }}
       role={ariaLabel ? "img" : undefined}
       aria-label={ariaLabel}
       tabIndex={keyboard ? 0 : undefined}
@@ -302,11 +378,48 @@ export function Sparkline({
       >
         <defs>
           <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={color} stopOpacity="0.34" />
-            <stop offset="55%" stopColor={color} stopOpacity="0.10" />
+            <stop offset="0%" stopColor={color} stopOpacity="0.12" />
+            <stop offset="55%" stopColor={color} stopOpacity="0.05" />
             <stop offset="100%" stopColor={color} stopOpacity="0" />
           </linearGradient>
         </defs>
+
+        {/* Nachtbaender — zusammenhaengende Laeufe ohne Tageslicht, je als ein Rechteck. Die
+            Kante liegt auf der MITTE zwischen der letzten Tag- und der ersten Nachtstunde, nicht
+            auf dem Stundenpunkt: der Uebergang faellt zwischen zwei Messungen, und eine Kante
+            genau auf dem Punkt haette die Daemmerungsstunde willkuerlich einer Seite zugeschlagen. */}
+        {daylight?.length === values.length && (() => {
+          const runs: Array<[number, number]> = [];
+          for (let i = 0; i < daylight.length; i++) {
+            if (daylight[i]) continue;
+            const start = i;
+            while (i + 1 < daylight.length && !daylight[i + 1]) i++;
+            runs.push([start, i]);
+          }
+          if (!runs.length || runs.length === 1 && runs[0][0] === 0 && runs[0][1] === daylight.length - 1) {
+            // Durchgehende Nacht braucht kein Band — ein Rechteck ueber die ganze Karte traegt
+            // keine Auskunft und verdunkelt nur die Kurve.
+            return null;
+          }
+          const mid = (a: number, b: number) => (pts[a][0] + pts[b][0]) / 2;
+          return runs.map(([a, b]) => {
+            const x0 = a === 0 ? 0 : mid(a - 1, a);
+            const x1 = b === daylight.length - 1 ? w : mid(b, b + 1);
+            return (
+              <rect
+                key={`n${a}`}
+                x={x0}
+                // Ueber die GANZE Hoehe, nicht nur ueber den Kurvenbereich: auf halber Hoehe
+                // abgeschnitten las das Band sich als gefuellte Flaeche UNTER der Kurve — also
+                // als Wert — statt als Zeitraum. Ein Zeitraum reicht von oben bis unten.
+                y={0}
+                width={Math.max(0, x1 - x0)}
+                height={H}
+                fill="var(--color-night-band)"
+              />
+            );
+          });
+        })()}
 
         {band && (() => {
           const yA = yOf(band.from);
@@ -337,7 +450,7 @@ export function Sparkline({
           />
         )}
 
-        {fill && (
+        {fill && !restLine && (
           <motion.path
             d={area}
             fill={`url(#${id})`}
@@ -353,10 +466,12 @@ export function Sparkline({
           d={line}
           fill="none"
           stroke={color}
-          strokeWidth={strokeWidth}
+          strokeWidth={restLine ? 1.5 : strokeWidth}
+          strokeOpacity={restLine ? 0.7 : 1}
+          strokeDasharray={restLine ? "4 6" : undefined}
           strokeLinecap="round"
           strokeLinejoin="round"
-          style={{ filter: `drop-shadow(0 0 2px ${color})` }}
+          style={restLine ? undefined : { filter: `drop-shadow(0 0 2px ${color})` }}
           initial={animated ? { pathLength: 0 } : false}
           animate={{ pathLength: 1 }}
           transition={{ duration: 1.05, ease: EASE }}
@@ -420,12 +535,33 @@ export function Sparkline({
       )}
       {showEndDot && (
         <motion.span
-          className="pointer-events-none absolute size-1.5 rounded-full"
+          className="pointer-events-none absolute size-2 rounded-full"
           style={{ left: leftPct(values.length - 1), top: topPx(values.length - 1), translate: "-50% -50%", background: color, boxShadow: `0 0 0 3px ${tint(color, 20)}, 0 0 8px 1px ${color}` }}
           initial={animated ? { scale: 0, opacity: 0 } : false}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ delay: animated ? 0.95 : 0, duration: 0.4, ease: EASE }}
         />
+      )}
+
+      {/* Die Ruhelinie beschriftet sich selbst: Wort + gleichbleibender Wert, rechtsbuendig auf
+          der Linie. Sie tritt an die Stelle der Hoch-/Tief-Marken, die eine Reihe ohne Spanne
+          nicht hat. */}
+          {/* Wort und Wert durch den Mittelpunkt getrennt, nicht nur durch ein Leerzeichen.
+              `pro.dd.trendSteady` ist nicht ueberall ein blankes Adverb: pl „bez zmian" und bg
+              „без промяна" sind Praepositionalphrasen, cs „setrvalý stav" ist eine
+              Nominalphrase. Direkt vor eine Zahl gestellt ergaebe das „bez zmian 0 mm" — zwei
+              Bruchstuecke. Mit dem Mittelpunkt bleiben es zwei Angaben nebeneinander, genau wie
+              an seiner urspruenglichen Stelle („Kuehllast · gleichbleibend") und wie an den
+              Hoch-/Tief-Marken („17° · 02:00"). */}
+      {restLine && restLabel && formatValue && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute end-0 whitespace-nowrap text-[11px] font-medium leading-none"
+          style={{ top: `${pts[0][1]}px`, translate: "0 calc(-100% - 6px)", color }}
+        >
+          <span className="opacity-80">{restLabel} · </span>
+          <span className="font-semibold tabular-nums">{formatValue(values[0])}</span>
+        </span>
       )}
 
       {/* Always-on extremes: a dot on the highest and the lowest point of each series, with its
@@ -478,7 +614,7 @@ export function Sparkline({
           return (
             <span key={m.key} aria-hidden="true">
               <span
-                className="pointer-events-none absolute size-2 rounded-full ring-2 ring-white/80"
+                className="pointer-events-none absolute size-2 rounded-full ring-2 ring-[var(--color-panel)]"
                 style={{ left: `${(m.x / w) * 100}%`, top: `${m.y}px`, translate: "-50% -50%", background: m.c }}
               />
               <span

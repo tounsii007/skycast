@@ -150,4 +150,51 @@ describe("localizedRegion", () => {
       expect(src, `REGION_BLOCK_${i} wird nicht zusammengefuegt`).toContain(`...REGION_BLOCK_${i},`);
     }
   });
+
+  // ALLE 47 JAPANISCHEN PRAEFEKTUREN, nicht eine Stichprobe.
+  //
+  // Wie sie beantwortet werden, ist zweistufig: 29 haben eine kuratierte Zeile in
+  // `place-region-exonyms` (blanker Name, 北海道/青森/栃木/沖縄 — ohne 県, das ist die
+  // Hauskonvention), die uebrigen 18 fallen in `localizedRegion` auf die STAEDTEtabelle zurueck.
+  // Das traegt meistens, weil 41 der 47 wie ihre Hauptstadt heissen — aber nicht immer, und der
+  // Laendercode kann es nicht retten, wenn Praefektur UND gleichnamige Stadt in Japan liegen.
+  //
+  // Gefunden an einer Live-Sonde am 08.10.2026: /ja/weather/japan/omiya (ein Ortsteil von
+  // 常陸大宮市 in IBARAKI) trug im Titel 「Ōmiya（茨木）」 — 茨木市 liegt in 大阪府, 300 km weg.
+  //
+  // Diese Zusage prueft die GANZE Menge, weil eine Stichprobe genau den Fall verfehlt, der sie
+  // ausgeloest hat: meine erste Sonde befragte die Staedtetabelle direkt statt
+  // `localizedRegion` und meldete sechs Defekte, von denen fuenf keine waren.
+  describe("japanische Praefekturen", () => {
+    const PRAEFEKTUREN: Record<string, string> = {
+      Hokkaido: "北海道", Aomori: "青森", Iwate: "岩手", Miyagi: "宮城", Akita: "秋田",
+      Yamagata: "山形", Fukushima: "福島", Ibaraki: "茨城", Tochigi: "栃木", Gunma: "群馬",
+      Saitama: "埼玉", Chiba: "千葉", Tokyo: "東京", Kanagawa: "神奈川", Niigata: "新潟",
+      Toyama: "富山", Ishikawa: "石川", Fukui: "福井", Yamanashi: "山梨", Nagano: "長野",
+      Gifu: "岐阜", Shizuoka: "静岡", Aichi: "愛知", Mie: "三重", Shiga: "滋賀",
+      Kyoto: "京都", Osaka: "大阪", Hyogo: "兵庫", Nara: "奈良", Wakayama: "和歌山",
+      Tottori: "鳥取", Shimane: "島根", Okayama: "岡山", Hiroshima: "広島", Yamaguchi: "山口",
+      Tokushima: "徳島", Kagawa: "香川", Ehime: "愛媛", Kochi: "高知", Fukuoka: "福岡",
+      Saga: "佐賀", Nagasaki: "長崎", Kumamoto: "熊本", Oita: "大分", Miyazaki: "宮崎",
+      Kagoshima: "鹿児島", Okinawa: "沖縄",
+    };
+
+    it("antworten auf Japanisch mit ihrem eigenen Namen — alle 47", () => {
+      const falsch = Object.entries(PRAEFEKTUREN)
+        .map(([en, ja]) => ({ en, soll: ja, ist: localizedRegion(en, "ja", "JP") }))
+        .filter((x) => x.ist !== x.soll);
+      expect(falsch, `Praefekturen mit falschem japanischem Namen:\n${
+        falsch.map((x) => `  ${x.en}: ist „${x.ist}“, soll „${x.soll}“`).join("\n")}`).toEqual([]);
+    });
+
+    it("der Staedte-Rueckfall traegt die 18 ohne kuratierte Zeile — er darf nicht wegfallen", () => {
+      // DER ABSTAND: ohne diese Zusage bliebe die obige auch dann gruen, wenn jemand den
+      // Rueckfall entfernt und alle 18 durch kuratierte Zeilen ersetzt — was in Ordnung waere —,
+      // aber auch dann, wenn er ihn entfernt und die 18 LATEINISCH stehen bleiben. Diese drei
+      // haben KEINE Zeile in place-region-exonyms und kommen allein ueber die Staedtetabelle.
+      expect(localizedRegion("Chiba", "ja", "JP")).toBe("千葉");
+      expect(localizedRegion("Okayama", "ja", "JP")).toBe("岡山");
+      expect(localizedRegion("Kumamoto", "ja", "JP")).toBe("熊本");
+    });
+  });
 });

@@ -14,6 +14,11 @@ import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
+import { gbViewTitle } from "@/lib/seo/gb-city-copy";
+import { usViewTitle } from "@/lib/seo/us-city-copy";
+import { capitalViewTitle } from "@/lib/seo/capital-city-copy";
+import { auViewTitle } from "@/lib/seo/au-city-copy";
+import { naViewTitle } from "@/lib/seo/nafrica-en-city-copy";
 import { AirQuality } from "@/components/seo/AirQuality";
 
 export const revalidate = 1800;
@@ -35,7 +40,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // The heading carries the region for same-name places (place-disambiguation.ts); the <title>
   // has to match it, or the SERP row stays as ambiguous as the page used to be.
   const cityTitle = cityLabelWithRegion(city.name, city, "en");
-  const title = ps("en", "aqi.metaTitle", { city: cityTitle });
+  // And the capital/world-city layer in front of it, from the per-view probe: ``<city> air quality today` returned 193 continuations and `air pollution` 141, while the shipped title led on "AQI" and named no country.`
+  // Returns undefined for every other place and every other language, so nothing else moves.
+  // See lib/seo/capital-city-copy (capitalViewTitle).
+  const title = gbViewTitle("air", cityTitle, "en", city)
+    ?? usViewTitle("air", cityTitle, "en", city)
+    ?? auViewTitle("air", cityTitle, "en", city)
+    // Egypt, Libya, Mauritania and Western Sahara. The shared template below says "AQI, PM2.5 &
+    // Pollen", and in this market `AQI` and `PM2.5` appear in 0 of 20 autocomplete lists while
+    // the pollen page itself is noindex south of 30 degrees North. Even the British head phrase
+    // is wrong here: `air quality index` is 1 of 20 against 19 of 20 in Britain. See
+    // lib/seo/nafrica-en-city-copy (naViewTitle).
+    ?? naViewTitle("air", cityTitle, "en", city)
+    ?? capitalViewTitle("air", cityTitle, "en", city) ?? ps("en", "aqi.metaTitle", { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.
   const description = cityVerticalDescription("air", "en", city, ps("en", "aqi.metaDesc", { city: city.name, country }));

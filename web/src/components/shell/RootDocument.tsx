@@ -63,6 +63,37 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
 `;
 
+/**
+ * Die Consent-Mode-v2-Vorgaben als eigenes Bauteil — damit sie als ERSTES Kind von <body>
+ * stehen koennen und ein Waechter das pruefen kann.
+ *
+ * WAS HIER NICHT GEHT, UND WARUM. Das Richtige waere, diesen Code in <head> VOR den
+ * AdSense-Loader zu setzen. Mit React 19 und dem App Router geht das nicht:
+ *
+ *  - React hebt NUR `<script async src>` in den Head. Der AdSense-Loader ist genau das und
+ *    landet deshalb bei Byte 2.638. Ein INLINE-Skript wird nicht gehoben und bleibt dort
+ *    stehen, wo der Baum es rendert — also im Body.
+ *  - `next/script` mit `strategy="beforeInteractive"` gibt im App Router gar kein Tag aus,
+ *    sondern reiht die Quelle auf `self.__next_s` ein, die Nexts Client-Laufzeit erst nach
+ *    dem Hauptbundle ausfuehrt. Das ist spaeter, nicht frueher.
+ *  - Den Loader selbst per JavaScript einzuhaengen waere die saubere Reihenfolge, nimmt aber
+ *    dem AdSense-Abgleich den woertlichen Schnipsel aus der HTML — genau der Zustand, den
+ *    Google als „Ueberpruefung erforderlich" meldet (siehe AdSenseScript).
+ *
+ * BLEIBT ALSO EIN RENNEN, und das ist hier gemessen statt behauptet (11.10.2026, ausgelieferte
+ * HTML von /de/weather/germany/berlin): Loader-Tag bei Byte 2.638, </head> bei 11.575, dieses
+ * Skript jetzt bei ~11,6 KB. Der Loader ist `async`, muss also erst uebers Netz — der Parser
+ * ist bei 11,6 KB praktisch immer schneller, und in der Messung stand `dataLayer[0]` auch
+ * wirklich auf der Consent-Vorgabe. Bei warmem HTTP-Cache ist es nicht garantiert.
+ *
+ * Wer das schliessen will, hat genau eine Stellschraube: den Loader von `async` auf `defer`
+ * und damit aus Reacts Hebung heraus. Dann steht der Schnipsel im Body statt im Head — und
+ * das ist waehrend einer laufenden AdSense-Pruefung nichts, was man nebenbei aendert.
+ */
+function ConsentDefaults() {
+  return <script dangerouslySetInnerHTML={{ __html: CONSENT_DEFAULT_SCRIPT }} />;
+}
+
 export function RootDocument({
   lang,
   dir,
@@ -106,6 +137,14 @@ export function RootDocument({
       className={`${geistSans.variable} ${geistMono.variable} antialiased`}
     >
       <body suppressHydrationWarning>
+        {/* ERSTES Kind von <body>, und das ist Absicht — siehe den langen Hinweis am
+            Consent-Skript weiter unten. Gemessen am 11.10.2026 in der ausgelieferten HTML von
+            /de/weather/germany/berlin: </head> endet bei Byte 11.575, der AdSense-Loader steht
+            bei 2.638 (von React in den Head gehoben), das Consent-Skript stand bei 13.997 —
+            also 11,4 KB NACH dem Loader-Tag. Ganz nach vorn gezogen sind es noch 11,6 KB statt
+            14,0 KB, die der Parser bis dahin liest. Das schliesst das Rennen nicht, es
+            verkuerzt es; warum es sich mit React/Next nicht schliessen laesst, steht unten. */}
+        <ConsentDefaults />
         {/* The <symbol> definitions the repeated link-chip arrow references — once per document,
             before any <use> that points at it. */}
         <IconSprite />
@@ -128,20 +167,6 @@ export function RootDocument({
               "document.addEventListener('click',function(e){if(window.__wvHydrated)return;var t=e.target;t=t&&t.closest&&t.closest('[data-open-search]');if(t)window.__wvSearchPending=true},true)",
           }}
         />
-        {/* Google Consent Mode v2 defaults — MUST run before the AdSense loader, so nothing
-            is stored or sent until Google's CMP has collected a choice and issued the
-            'update'. A PLAIN inline script, like the theme one above, NOT next/script: in the App
-            Router `strategy="beforeInteractive"` does not emit a script tag at all, it
-            queues the source on `self.__next_s` for Next's client runtime to run once the
-            main bundle has downloaded and executed — far too late to still be "before the
-            loader", which React hoists into <head> as a plain async tag. Inline and
-            parser-executed, this runs while the document is still being parsed.
-            It sits ABOVE the i18n seeds deliberately: those serialize ~43 KB of dictionary
-            JSON, and every byte between <head> and this tag is parsing the async loader
-            could finish downloading during. Nothing here depends on them, so keeping the
-            consent state the first thing after the theme script leaves the loader almost
-            no window in which to win the race. */}
-        <script dangerouslySetInnerHTML={{ __html: CONSENT_DEFAULT_SCRIPT }} />
         {/* Per-locale i18n seed — the English dictionary as the universal fallback, so a
             language the visitor switches to before its /api/i18n fetch lands still resolves.
             It is emitted ONLY on a localized route: on the English tree the route dictionary

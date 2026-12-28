@@ -54,5 +54,5 @@ export default async function LocalizedBeachContinentPage({ params }: Props) {
     entries: data.beaches.map((b) => ({ name: b.name, lat: b.lat, lon: b.lon })),
     lang: lang, vertical: "beach", region: data.regionName, seedKey: `beach:continent:${continent}`,
   });
-  return <BeachRegionHub lang={lang} regionName={data.regionName} beaches={data.beaches} showCountry={data.showCountry} related={data.related} latSpan={data.latSpan} live={live.chips} liveLabel={live.chipLabel} prose={live.prose} />;
+  return <BeachRegionHub lang={lang} regionName={data.regionName} beaches={data.beaches} showCountry={data.showCountry} related={data.related} latSpan={data.latSpan} live={live.chips} liveValues={live.values} liveLabel={live.chipLabel} prose={live.prose} />;
 }

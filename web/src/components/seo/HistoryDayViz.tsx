@@ -80,8 +80,8 @@ export function HistoryDayViz({ condCode, condLabel, high, low, highLabel, lowLa
 
       {/* 7-day heat-ribbon — the days around the date, focus day highlighted. */}
       {strip.length > 1 && (
-        <section className="rounded-3xl glass p-5" aria-label={labels.around}>
-          <h2 className="mb-3 text-sm font-semibold text-ink">{labels.around}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="history-day-viz-around">
+          <h2 id="history-day-viz-around" className="mb-3 text-sm font-semibold text-ink">{labels.around}</h2>
           <div className="flex items-end gap-1.5 sm:gap-2">
             {strip.map((d, i) => {
               const h = 28 + ((d.high - dMin) / span) * 44; // 28–72px bar height by warmth

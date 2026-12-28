@@ -8,6 +8,7 @@ import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
+import { viewFaqItems, viewIntro } from "@/lib/seo/view-seo";
 
 // Server component: the interactive chat lives in CopilotClient (client), so the page
 // can render structured data + a crawlable intro/FAQ into the SSR HTML — the copilot
@@ -19,7 +20,7 @@ export default function CopilotPage() {
       <ViewBreadcrumb titleKey="page.copilotTitle" className="mb-2" />
       <PageHeading titleKey="page.copilotTitle" descKey="page.copilotDesc" className="mb-3" />
       {/* SSR daily conditions so the copilot page is not a data-free description. */}
-      <ViewExampleForecast variant="conditions" heading="Example conditions the copilot reads" />
+      <ViewExampleForecast variant="conditions" lang="en" />
       {/* Visible data-source + freshness cue (SSR EN, the indexable surface). */}
       <FreshnessNote lang="en" className="mb-4" />
       <CopilotClient />
@@ -27,8 +28,7 @@ export default function CopilotPage() {
           viewport: phone shows the mobile banner only, sm+ shows the leaderboard. */}
       <AdBanner />
       <AdMobileBanner />
-      <ViewIntro view="copilot" />
-      <ViewFaq view="copilot" />
+      <ViewIntro view="copilot" intro={viewIntro("copilot", "en")} />
       {/* Ad zone 2 — a tablet/desktop rectangle between FAQ and the explore links. */}
       <AdRectangle />
 
@@ -38,6 +38,12 @@ export default function CopilotPage() {
           interrupting one. */}
       <AdMobileBanner />
       <ViewExplore view="copilot" />
+      {/* Die FAQ steht ZULETZT. Sie beantwortet Fragen, die beim Lesen entstehen, und kann
+          deshalb nicht vor dem Inhalt stehen, auf den sie sich bezieht - weder fuer einen
+          Leser noch als erstes Gliederungssignal: bis zum 02.10.2026 war die FAQ-Ueberschrift
+          auf fuenfzehn Hubs das erste <h2> der Seite. Das FAQPage-JSON-LD ist davon
+          unberuehrt - nur die Stelle im DOM aendert sich. */}
+      <ViewFaq view="copilot" items={viewFaqItems("copilot", "en")} lang="en" />
       {/* Ad zone 3 — desktop-only before-footer leaderboard (the 3rd unit large screens get). */}
       <AdBanner visibilityClassName="hidden lg:block" />
     </div>

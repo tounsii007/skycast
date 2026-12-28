@@ -33,8 +33,14 @@ import { aht } from "@/lib/seo/air-history-i18n";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
-import { numRange } from "@/lib/i18n-punctuation";
+import { numRange, labelSep } from "@/lib/i18n-punctuation";
 import { ps } from "@/lib/seo/i18n-seo-pages";
+import { elCityCopy } from "@/lib/seo/el-city-copy";
+import { trCityCopy } from "@/lib/seo/tr-city-copy";
+import { ruCityCopy } from "@/lib/seo/ru-city-copy";
+import { daCityCopy } from "@/lib/seo/da-city-copy";
+import { esCityCopy } from "@/lib/seo/es-city-copy";
+import { ViewProse } from "@/components/seo/ViewProse";
 
 const round = (n: number) => Math.round(n);
 const round1 = (n: number) => Math.round(n * 10) / 10;
@@ -59,6 +65,23 @@ function verdict(pm25: number, lang: PageLang): { label: string; color: string }
 // `slug` (the requested segments) is still accepted for route parity but deliberately NOT read:
 // every URL this page publishes about itself is derived from the RESOLVED `city`.
 export async function AirQualityHistory({ city, lang }: { city: City; lang: PageLang; slug: string[] }) {
+  // Η ελληνική παράγραφος για ελληνικούς τόπους. Αυτή η όψη δεν είχε ΚΑΜΙΑ γλωσσική στρώση
+  // ως τις 07.10.2026 — ούτε τη γερμανική, ούτε τη γαλλική, ούτε την πορτογαλική. undefined σε
+  // κάθε άλλη γλώσσα και κάθε άλλη χώρα. Δες lib/seo/el-city-copy.
+  const elContext = elCityCopy("airhistory", lang, city);
+  // Und der russische Absatz fuer russische Orte auf der russischen Fassung. Derselbe
+  // Grund wie bei den Schwesterschichten und ein eigener dazu: der sonnengeometrische
+  // Absatz kommt aus dem BREITENGRAD allein, und 767 von 813 russischen Seiten druckten
+  // ihren Ortsnamen ueberdies LATEINISCH. Tor: Sprache `ru` UND Land RU. Siehe
+  // lib/seo/ru-city-copy; ueberall sonst undefined, und ViewProse verwirft das.
+  const ruContext = ruCityCopy("airhistory", lang, city);
+  // Ve Turk yerlerinin Turkce sayfasi. Bu gorunumler bugune kadar enlemden turetilmis
+  // ORTAK bir paragrafi tasiyordu — iki sayisi degismis ayni cumle. undefined her baska
+  // dil ve ulkede atlanir. Bkz. lib/seo/tr-city-copy.
+  const trContext = trCityCopy("airhistory", lang, city);
+  // Dansk afsnit, kun for danske steder paa den danske udgave af denne side
+  // (lib/seo/da-city-copy). Overalt ellers undefined, og ViewProse kasserer det.
+  const daContext = daCityCopy("airhistory", lang, city);
   const bcp = BCP47[lang];
   const country = localizedCountry(city.countryCode, lang, countryName(city.countryCode));
   const cityName = localizedCity(city.name, lang, city.countryCode);
@@ -147,13 +170,13 @@ export async function AirQualityHistory({ city, lang }: { city: City; lang: Page
   const pmBand = (v: number | null) => (v == null ? null : aqLevelLabel(lang, pollutantLevel("pm25", v)));
   const monthlyText = h.monthly.some((m) => m.pm25 != null)
     ? h.monthly
-        .map((m) => `${monthShort(m.month)}: ${m.pm25 == null ? "—" : `${fmtNum(round1(m.pm25), bcp)} µg/m³ — ${pmBand(m.pm25)}`}`)
+        .map((m) => `${monthShort(m.month)}${labelSep(bcp)}${m.pm25 == null ? "—" : `${fmtNum(round1(m.pm25), bcp)} µg/m³ — ${pmBand(m.pm25)}`}`)
         .join(". ")
     : null;
   // Der Tagesgang: 24 Balken, deren Hoehe die ganze Aussage war.
   const cycleText = h.hourOfDay.some((x) => x.pm25 != null)
     ? h.hourOfDay
-        .map((x) => `${hourLabel(x.hour)}: ${x.pm25 == null ? "—" : `${fmtNum(round1(x.pm25), bcp)} µg/m³`}`)
+        .map((x) => `${hourLabel(x.hour)}${labelSep(bcp)}${x.pm25 == null ? "—" : `${fmtNum(round1(x.pm25), bcp)} µg/m³`}`)
         .join(", ")
     : null;
   // Die drei Grenzwertbalken: der Wert, die beiden Marken, und ob er darunter liegt. Die Marken
@@ -435,6 +458,7 @@ export async function AirQualityHistory({ city, lang }: { city: City; lang: Page
         </div>
       </section>
 
+      <ViewProse paragraphs={[esCityCopy("airhistory", lang, city), elContext, ruContext, trContext, daContext]} />
       <FaqList faqs={[
         { q: aht(lang, "faqQ1", { city: cityName }), a: trendSentence ?? summary },
         { q: aht(lang, "faqQ2", { city: cityName }), a: `${worst} — ${aht(lang, "lPm25")} ${fmtNum(round1(h.monthly[(h.worstMonth ?? 1) - 1].pm25 ?? pm25), bcp)} µg/m³.` },
@@ -588,7 +612,7 @@ function AirCalendar({ days, lang }: { days: AirHistory["calendar"]; lang: PageL
           Label, und nacheinander abgehoert waeren sie Rauschen, keine Auskunft. Was eine
           Waermekarte tatsaechlich zeigt, ist die VERTEILUNG — wie viele Tage in welcher Stufe
           lagen. Genau das steht hier, in der Reihenfolge der Stufen und ohne die leeren. */}
-      {bandTally.length > 0 && <p className="sr-only">{bandTally.map(([label, n]) => `${label}: ${fmtNum(n, bcp)}`).join(". ")}</p>}
+      {bandTally.length > 0 && <p className="sr-only">{bandTally.map(([label, n]) => `${label}${labelSep(bcp)}${fmtNum(n, bcp)}`).join(". ")}</p>}
       <div className="mt-3 flex items-center gap-1.5 text-[10px] text-ink-dim">
         <span>{aqiBand(20, lang).label}</span>
         {[20, 75, 125, 175, 250].map((a) => <span key={a} className="rounded-sm" style={{ width: CELL, height: CELL, background: aqiBand(a, lang).color }} aria-hidden="true" />)}

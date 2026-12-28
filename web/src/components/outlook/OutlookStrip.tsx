@@ -11,6 +11,7 @@ import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCondition } from "@/lib/weather-codes";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { labelSep } from "@/lib/i18n-punctuation";
 
 /** A number that eases up from 0 to `value` on mount (premium "count-up"). Honours
  *  reduced motion by rendering the final value immediately. */
@@ -40,6 +41,7 @@ function MiniStat({
   tone,
   delay,
   label,
+  lang,
 }: {
   Icon: typeof Droplets;
   value: number;
@@ -48,6 +50,7 @@ function MiniStat({
   tone: string;
   delay: number;
   label: string;
+  lang: string;
 }) {
   const clamped = Math.max(0, Math.min(100, pct));
   return (
@@ -71,7 +74,7 @@ function MiniStat({
         />
       </span>
       <span className="sr-only">
-        {label}: {Math.round(value)}
+        {label}{labelSep(lang)}{Math.round(value)}
         {suffix}
       </span>
     </div>
@@ -222,6 +225,7 @@ export function OutlookStrip({
             {(d.precipProb != null || d.windMax != null || d.cloudCover != null) && (
               <div className="mt-0.5 grid w-full grid-cols-3 gap-2 border-t border-white/10 pt-3">
                 <MiniStat
+                  lang={tag}
                   Icon={Droplets}
                   value={d.precipProb ?? 0}
                   suffix="%"
@@ -231,6 +235,7 @@ export function OutlookStrip({
                   label={t("cmp.rain")}
                 />
                 <MiniStat
+                  lang={tag}
                   Icon={Wind}
                   value={Math.round(toSpeed(d.windMax ?? 0, units))}
                   suffix={` ${speedUnit(units, code)}`}
@@ -240,6 +245,7 @@ export function OutlookStrip({
                   label={t("m.wind")}
                 />
                 <MiniStat
+                  lang={tag}
                   Icon={Cloud}
                   value={d.cloudCover ?? 0}
                   suffix="%"

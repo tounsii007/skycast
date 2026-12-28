@@ -18,6 +18,7 @@ import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { AdBanner, AdRectangle, AdMobileBanner } from "@/components/ads";
 import { PLACE_GRID_COLS } from "@/lib/place-grid";
+import { viewFaqItems, viewIntro } from "@/lib/seo/view-seo";
 
 export async function ClimateRiskHub({ lang = "en" }: { lang?: string }) {
   const t = crt(lang);
@@ -52,11 +53,11 @@ export async function ClimateRiskHub({ lang = "en" }: { lang?: string }) {
           an SSR crawl path. Bare-slug shape — /climate-risk/<city>, no country segment. */}
       <ViewMyPlace view="climate-risk" segment="climate-risk" shape="city" label={t.crumb} lang={lang} />
 
-      <ViewIntro view="climate-risk" lang={lang} />
+      <ViewIntro view="climate-risk" intro={viewIntro("climate-risk", lang)} lang={lang} />
 
       {cities.length > 0 && (
-        <section className="mt-6" aria-label={t.hubCities}>
-          <h2 className="text-sm font-semibold text-ink">{t.hubCities}</h2>
+        <section className="mt-6" aria-labelledby="climate-risk-hub-cities">
+          <h2 id="climate-risk-hub-cities" className="text-sm font-semibold text-ink">{t.hubCities}</h2>
           <ul className={`mt-3 grid ${PLACE_GRID_COLS} gap-x-4 gap-y-1.5`}>
             {cities.map((d) => (
               <li key={`${d.cc}/${d.slug}`}>
@@ -86,7 +87,7 @@ export async function ClimateRiskHub({ lang = "en" }: { lang?: string }) {
 
       <AdBanner />
       <AdMobileBanner />
-      <ViewFaq view="climate-risk" lang={lang} />
+      <ViewFaq view="climate-risk" items={viewFaqItems("climate-risk", lang)} lang={lang} />
       <AdRectangle />
       <AdMobileBanner />
       <ViewExplore view="climate-risk" lang={lang} />

@@ -10,11 +10,13 @@ import { OutlookCountryLinks } from "@/components/outlook/OutlookCountryLinks";
 import { outlookCc, isServableOutlookSlug } from "@/lib/seo/outlook-route";
 import { PageHeading } from "@/components/shell/PageHeading";
 import { ViewIntro } from "@/components/seo/ViewIntro";
+import { ViewExampleForecast } from "@/components/seo/ViewExampleForecast";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewJsonLd } from "@/components/seo/ViewJsonLd";
 import { ViewBreadcrumb } from "@/components/seo/ViewBreadcrumb";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
+import { viewFaqItems, viewIntro } from "@/lib/seo/view-seo";
 
 const interp = (s: string, p: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => p[k] ?? "");
 
@@ -61,11 +63,21 @@ export default async function LocalizedOutlookPage({ params }: { params: Promise
       <OutlookView routeCc={slug?.[0]} routeDay={slug?.[1]} />
       <AdBanner />
       <AdMobileBanner />
-      <ViewIntro view="outlook" lang={lang} />
-      <ViewFaq view="outlook" lang={lang} />
+      {/* Die Beispielvorhersage: echte Messwerte im ausgelieferten HTML, statt einer
+          Beschreibung dessen, was der standortgebundene Block darueber zeigen WIRD.
+          Sie verschwindet, sobald der Standort feststeht (ExampleUntilLocated). Seit
+          v1.36.11 spricht sie die Sprache der Seite, kostet also keine Uebersetzung. */}
+      <ViewExampleForecast variant="outlook" lang={lang} />
+      <ViewIntro view="outlook" intro={viewIntro("outlook", lang)} lang={lang} />
       {/* The only crawlable path to the other country outlooks — see OutlookCountryLinks. */}
       <OutlookCountryLinks lang={lang} current={slug?.[0]} />
       <ViewExplore view="outlook" lang={lang} />
+      {/* Die FAQ steht ZULETZT. Sie beantwortet Fragen, die beim Lesen entstehen, und kann
+          deshalb nicht vor dem Inhalt stehen, auf den sie sich bezieht - weder fuer einen
+          Leser noch als erstes Gliederungssignal: bis zum 02.10.2026 war die FAQ-Ueberschrift
+          auf fuenfzehn Hubs das erste <h2> der Seite. Das FAQPage-JSON-LD ist davon
+          unberuehrt - nur die Stelle im DOM aendert sich. */}
+      <ViewFaq view="outlook" items={viewFaqItems("outlook", lang)} lang={lang} />
     </div>
   );
 }

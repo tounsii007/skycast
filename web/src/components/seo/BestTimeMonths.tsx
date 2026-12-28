@@ -9,9 +9,10 @@
 //               wrapper switches to `display: contents` and its children turn into grid cells.
 // Every label is an existing, already translated key (history: avg high/low/rainfall, beach: wind/
 // humidity/sunshine, climate-change: wet days) — nothing here needs a new translation.
-import { Droplet, Droplets, Sparkles, Sun, Umbrella, Wind } from "lucide-react";
+import { Droplet, Droplets, Minus, Sparkles, Sun, Umbrella, Wind } from "lucide-react";
 import { ACCENTS, tint } from "@/lib/colors";
 import { hotStyle } from "@/lib/hot";
+import { labelSep } from "@/lib/i18n-punctuation";
 
 export interface MonthRow {
   m: number;
@@ -32,6 +33,15 @@ export interface MonthRow {
   tagLabel: string;
   tagColor: string;
   best: boolean;
+  /** 0-100 travel-comfort score. */
+  score: number;
+  /**
+   * The already-localized word for what holds this month back ("Rainy", "Hot", "Humidity", …), or
+   * null when nothing is. A weak month used to wear a colour and a band word and say nothing about
+   * WHY — and the colour is the one part of a rating a reader cannot act on. See `limiting` in
+   * lib/seo/best-time-bands for which factors are even allowed to be named.
+   */
+  limit: string | null;
 }
 
 export interface MonthLabels {
@@ -87,11 +97,15 @@ export function MonthStrip({ rows, labels, lang }: { rows: MonthRow[]; labels: M
         {rows.map((r, i) => {
           const top = nn(r.high) ? r.high : r.mean;
           const chance = chanceOf(r);
+          // The spoken label carries what the tile SHOWS plus what its colour MEANS — the band
+          // word, and the reason behind a weak one. The colour and the ring are the two things a
+          // screen reader cannot see, so they are the two things that have to be in words.
           const aria = [
             r.long,
             r.bandLabel,
             nn(r.high) && nn(r.low) ? `${labels.high} ${f.int(r.high)}°, ${labels.low} ${f.int(r.low)}°` : nn(r.mean) ? `${f.int(r.mean)}°` : "",
             nn(r.rain) ? `${labels.rain} ${f.int(r.rain)} mm` : "",
+            r.limit ?? "",
             r.best ? labels.bestWindow : "",
           ].filter(Boolean).join(" · ");
           return (
@@ -108,7 +122,10 @@ export function MonthStrip({ rows, labels, lang }: { rows: MonthRow[]; labels: M
                 animationDelay: `${Math.min(i * 0.025, 0.3)}s`,
               }}
             >
-              {r.best && <Sparkles className="absolute end-1 top-1 hidden size-2.5 sm:block" style={{ color: r.bandColor }} aria-hidden="true" />}
+              {/* Shown at EVERY width. It was `hidden sm:block`, so on a phone the legend below
+                  announced a sparkle that the strip never drew — a key to a mark that is not
+                  there. The glyph is 10 px in a ~45 px tile at 375 px, which fits. */}
+              {r.best && <Sparkles className="absolute end-1 top-1 size-2.5" style={{ color: r.bandColor }} aria-hidden="true" />}
               <span className="max-w-full truncate text-[11px] font-semibold text-ink-soft">{r.short}</span>
               <span className="mt-0.5 text-[15px] font-bold leading-none tnum" style={nn(top) ? hotStyle(top) : undefined}>
                 {nn(top) ? `${f.int(top)}°` : "—"}
@@ -116,7 +133,10 @@ export function MonthStrip({ rows, labels, lang }: { rows: MonthRow[]; labels: M
               <span className="mt-0.5 h-3 text-[10px] leading-3 text-ink-dim tnum">{nn(r.low) ? `${f.int(r.low)}°` : ""}</span>
               {chance != null && (
                 <span className="mt-1.5 h-1 w-4/5 overflow-hidden rounded-full bg-veil-strong" aria-hidden="true">
-                  <span className="block h-full rounded-full" style={{ width: `${Math.max(6, Math.round(chance * 100))}%`, background: ACCENTS.info }} />
+                  {/* A month with NO rainy days gets an empty track, not the 6 % minimum: a visible
+                      mark for zero is a mark that says something happened. The minimum still
+                      applies to any month that does have rainy days, so one day does not vanish. */}
+                  {chance > 0 && <span className="block h-full rounded-full" style={{ width: `${Math.max(6, Math.round(chance * 100))}%`, background: ACCENTS.info }} />}
                 </span>
               )}
             </li>
@@ -176,11 +196,14 @@ function TempRange({ r, min, max, f }: { r: MonthRow; min: number; max: number; 
 /** One cell that is a pill on mobile and a right-aligned table cell from `xl` up. */
 // dir="ltr" on every value: "43 mm", "23 km/h", "8,1 h" are LTR runs, and inside an RTL page (ar, fa)
 // the bidi algorithm otherwise renders them unit-first — "mm 43" — as measured on /ar on 13.09.2026.
-function Metric({ icon, label, value, sub, compact }: { icon: React.ReactNode; label: string; value: string; sub?: string; compact?: string }) {
+function Metric({ icon, label, value, sub, compact, lang }: { icon: React.ReactNode; label: string; value: string; sub?: string; compact?: string; lang: string }) {
   return (
     <span className="inline-flex items-center gap-1 rounded-full bg-veil-strong px-2 py-0.5 text-[11px] text-ink-soft tnum xl:flex xl:flex-col xl:items-end xl:gap-0 xl:rounded-none xl:bg-transparent xl:p-0 xl:text-xs">
       <span className="xl:hidden" aria-hidden="true">{icon}</span>
-      <span className="sr-only">{label}: </span>
+      {/* labelSep, not a hardcoded ": " — French sets a narrow no-break space before the colon,
+          and this label is the ONLY thing a screen reader gets for the pill (the icon is
+          decorative). The visible text of the app went through labelSep; this did not. */}
+      <span className="sr-only">{label}{labelSep(lang)}</span>
       {compact != null ? (
         <>
           <span dir="ltr" className="font-medium text-ink-soft xl:hidden">{compact}</span>
@@ -226,31 +249,64 @@ export function MonthTable({ rows, labels, lang }: { rows: MonthRow[]; labels: M
         {rows.map((r) => {
           const chance = chanceOf(r);
           return (
+            // THE TABLE NEVER SAID WHICH MONTHS WERE THE ANSWER. Twelve rows, each with a
+            // coloured edge and a rating word, and nothing to mark the ones the card at the top
+            // of the page is recommending — while the tile strip five lines above marks them
+            // with a ring and a sparkle. A reader who scrolls past the tiles lost the window.
             <li
               key={r.m}
-              className={`grid grid-cols-[2.75rem_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 rounded-2xl border-s-[3px] bg-veil px-3 py-2.5 transition duration-200 hover:bg-veil-strong ${grid}`}
-              style={{ borderInlineStartColor: r.bandColor }}
+              className={`grid grid-cols-[2.75rem_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 rounded-2xl border-s-[3px] px-3 py-2.5 transition duration-200 hover:bg-veil-strong ${r.best ? "" : "bg-veil"} ${grid}`}
+              style={{
+                borderInlineStartColor: r.bandColor,
+                ...(r.best
+                  ? { background: `linear-gradient(90deg, ${tint(r.bandColor, 9)}, var(--color-veil))`, boxShadow: `inset 0 0 0 1px ${tint(r.bandColor, 20)}` }
+                  : null),
+              }}
             >
-              <span className="text-xs font-semibold text-ink-soft" title={r.long}>{r.short}</span>
+              <span className="flex items-center gap-1 text-xs font-semibold text-ink-soft" title={r.long}>
+                {r.best && <Sparkles className="size-2.5 shrink-0" style={{ color: r.bandColor }} aria-hidden="true" />}
+                {r.short}
+              </span>
               <TempRange r={r} min={min} max={max} f={f} />
-              <span
-                className="justify-self-end rounded-full px-2.5 py-1 text-[11px] font-semibold xl:order-last"
-                style={{ background: tint(r.tagColor, 12), color: r.tagColor }}
-              >
-                {r.tagLabel}
+              {/* The rating, and — new — what holds it back. A month that reads "Mild 48" with
+                  no reason beside it leaves the reader with a colour they cannot act on; "Mild ·
+                  Rainy" is the sentence a travel decision is actually made on. The word comes
+                  from the single weakest FACTOR that could have cost the month a band (see
+                  `limiting`), never from a factor too light to matter. */}
+              <span className="flex flex-col items-end justify-self-end gap-0.5 xl:order-last">
+                <span
+                  className="rounded-full px-2.5 py-1 text-[11px] font-semibold"
+                  style={{ background: tint(r.tagColor, 12), color: r.tagColor }}
+                >
+                  {r.tagLabel}
+                </span>
+                {r.limit && (
+                  <span className="inline-flex max-w-[6rem] items-center gap-0.5 truncate text-[10px] leading-tight text-ink-dim" title={r.limit}>
+                    <Minus className="size-2.5 shrink-0" aria-hidden="true" />
+                    {r.limit}
+                  </span>
+                )}
+                {/* The score itself, as a rail rather than a number: a band word alone cannot
+                    tell a 56 from a 74, and the difference between two "Pleasant" months is the
+                    choice the reader is making. Graphics only — the word above it is what gets
+                    read out, and the aria-label of the tile strip already carries the figures. */}
+                <span className="h-1 w-14 overflow-hidden rounded-full bg-veil-strong" aria-hidden="true">
+                  <span className="block h-full rounded-full" style={{ width: `${Math.max(3, Math.min(100, r.score))}%`, background: r.tagColor }} />
+                </span>
               </span>
               <div className="col-span-3 flex flex-wrap gap-1.5 xl:contents">
-                <Metric icon={<Droplets className="size-3 text-cold" />} label={labels.rain} value={nn(r.rain) ? `${f.int(r.rain)} mm` : "—"} />
+                <Metric lang={lang} icon={<Droplets className="size-3 text-cold" />} label={labels.rain} value={nn(r.rain) ? `${f.int(r.rain)} mm` : "—"} />
                 <Metric
+                  lang={lang}
                   icon={<Umbrella className="size-3" style={{ color: ACCENTS.info }} />}
                   label={labels.wetDays}
                   value={nn(r.wetDays) ? f.int(r.wetDays) : "—"}
                   sub={chance != null ? f.pct(chance) : undefined}
                   compact={chance != null ? f.pct(chance) : undefined}
                 />
-                {hasTravel && <Metric icon={<Wind className="size-3 text-ink-dim" />} label={labels.wind} value={nn(r.wind) ? `${f.int(r.wind)} km/h` : "—"} />}
-                {hasTravel && <Metric icon={<Sun className="size-3" style={{ color: ACCENTS.mod }} />} label={labels.sun} value={nn(r.sun) ? `${f.one(r.sun)} h` : "—"} />}
-                {hasTravel && <Metric icon={<Droplet className="size-3 text-ink-dim" />} label={labels.humidity} value={nn(r.humidity) ? f.pct(r.humidity / 100) : "—"} />}
+                {hasTravel && <Metric lang={lang} icon={<Wind className="size-3 text-ink-dim" />} label={labels.wind} value={nn(r.wind) ? `${f.int(r.wind)} km/h` : "—"} />}
+                {hasTravel && <Metric lang={lang} icon={<Sun className="size-3" style={{ color: ACCENTS.mod }} />} label={labels.sun} value={nn(r.sun) ? `${f.one(r.sun)} h` : "—"} />}
+                {hasTravel && <Metric lang={lang} icon={<Droplet className="size-3 text-ink-dim" />} label={labels.humidity} value={nn(r.humidity) ? f.pct(r.humidity / 100) : "—"} />}
               </div>
             </li>
           );

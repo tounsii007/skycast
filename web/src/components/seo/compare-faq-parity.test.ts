@@ -47,3 +47,29 @@ describe("compare FAQ parity between the rendered page and its FAQPage node", ()
     expect(thresholds(view) + thresholds(route)).toBeLessThanOrEqual(2);
   });
 });
+
+// Dieselbe Klasse, andere Auszeichnung: die sichtbare Krume und der BreadcrumbList-Knoten der
+// Route beschreiben denselben Pfad — oder sie widersprechen sich.
+//
+// Der Anlass: beide fuehrten „Start / London vs Paris" und liessen den Hub aus, von dem die ganze
+// Seite handelt. Ueber zehntausend Vergleichsseiten ohne einen Verweis auf /weather-compare. Beim
+// Nachtragen muessen BEIDE mitgehen, und zwar in jedem Zweig der Route — auch in dem, der ohne
+// Live-Daten rendert.
+describe("compare breadcrumb parity", () => {
+  it("die sichtbare Krume fuehrt ueber den Hub", () => {
+    expect(view).toMatch(/href: localePath\("\/weather-compare", code\)/);
+    // Und sie benutzt den gemeinsamen Baustein, nicht wieder einen eigenen <nav>.
+    expect(view).toContain("<Breadcrumb");
+    expect(view).not.toMatch(/<nav[^>]*aria-label=\{t\("lbl\.breadcrumb"\)\}/);
+  });
+
+  it("jeder trailLd der Route traegt dieselbe Hub-Sprosse", () => {
+    const trails = route.match(/trailLd\(\[[\s\S]*?\]\)/g) ?? [];
+    // Zwei Zweige: mit Live-Daten und ohne. Eine leere Fundmenge waere ein stiller Durchlauf.
+    expect(trails.length, "kein trailLd gefunden — die Sonde liest die falsche Datei").toBe(2);
+    for (const t of trails) {
+      expect(t, t.slice(0, 60)).toContain("/weather-compare`");
+      expect(t).toContain('hubStrings(lang)("cmp.crumb")');
+    }
+  });
+});

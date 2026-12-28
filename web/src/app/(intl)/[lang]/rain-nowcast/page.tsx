@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewIntro } from "@/components/seo/ViewIntro";
+import { ViewExampleForecast } from "@/components/seo/ViewExampleForecast";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
 import { ViewHubLive } from "@/components/seo/ViewHubLive";
@@ -12,7 +13,7 @@ import { AdBanner, AdMobileBanner } from "@/components/ads";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { isSeoLang, OG_LOCALE, altLocales, localizedHreflang } from "@/lib/seo/i18n-seo";
-import { isViewTranslated } from "@/lib/seo/view-seo";
+import { isViewTranslated, viewFaqItems, viewIntro } from "@/lib/seo/view-seo";
 
 export const revalidate = 1800;
 
@@ -76,9 +77,14 @@ export default async function LocalizedMountainHubPage({ params }: Props) {
       <ViewMyPlace view="nowcast" segment="rain-nowcast" label={ps(lang, "nowcast.breadcrumb")} lang={lang} />
       <AdBanner />
       <AdMobileBanner />
+      {/* Die Beispielvorhersage: echte Messwerte im ausgelieferten HTML, statt einer
+          Beschreibung dessen, was der standortgebundene Block darueber zeigen WIRD.
+          Sie verschwindet, sobald der Standort feststeht (ExampleUntilLocated). Seit
+          v1.36.11 spricht sie die Sprache der Seite, kostet also keine Uebersetzung. */}
+      <ViewExampleForecast variant="conditions" lang={lang} />
       <ViewHubLive view="nowcast" lang={lang} />
-      <ViewIntro view="nowcast" lang={lang} />
-      <ViewFaq view="nowcast" lang={lang} />
+      <ViewIntro view="nowcast" intro={viewIntro("nowcast", lang)} lang={lang} />
+      <ViewFaq view="nowcast" items={viewFaqItems("nowcast", lang)} lang={lang} />
       <ViewExplore view="nowcast" lang={lang} />
     </div>
   );

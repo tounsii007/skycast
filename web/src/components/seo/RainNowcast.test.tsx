@@ -22,6 +22,8 @@ vi.mock("@/components/ads", () => ({ AdBanner: () => null, AdInArticle: () => nu
 vi.mock("@/components/seo/CityRadarMap", () => ({ CityRadarMap: () => null }));
 
 import { RainNowcast } from "@/components/seo/RainNowcast";
+import { BCP47 } from "@/lib/seo/i18n-seo";
+import { dtf } from "@/lib/intl-cache";
 
 const city = { name: "Berlin", countryCode: "DE", lat: 52.52, lon: 13.4, slug: "berlin", pop: 3_600_000 } as never;
 const T0 = Date.parse("2026-09-24T14:00:00Z");
@@ -75,23 +77,55 @@ describe("RainNowcast page (SSR)", () => {
     expect((passages[1].match(/%/g) ?? []).length).toBe(6);
   });
 
-  it("names the window total and the driest stretch", async () => {
+  it("names the window total and the longest dry stretch", async () => {
     getNowcastCached.mockResolvedValue(shower());
     const html = await render();
     // 4 steps x 0.6 mm — the one number twelve bars cannot be read off.
     expect(html).toContain("Total");
     expect(html).toContain("2.4");
     // The counterpart to the peak pill: the longest run that stays plannably dry.
-    expect(html).toContain("Driest stretch");
+    expect(html).toContain("Longest dry stretch");
   });
 
-  it("withholds the driest stretch when no run of hours stays dry", async () => {
+  // The label said "Driest stretch" in 33 of 34 languages while the code picked
+  // the LONGEST run (`run.len > best.len`) — a shorter, much drier stretch loses. Only Arabic
+  // described what the code does. This pins the label to the code: the reported range must be
+  // the long 18 % run, not the short 2 % one.
+  it("reports the LONGEST dry run, not the driest — the label's own claim", async () => {
+    const d = shower();
+    d.hours = d.hours.map((hr, i) => ({
+      ...hr,
+      // 0–1: bone dry but only two hours. 2: wet. 3–5: barely dry and three hours long.
+      probabilityPct: i < 2 ? 2 : i === 2 ? 90 : 18,
+      precipMm: i === 2 ? 1.2 : 0,
+    }));
+    getNowcastCached.mockResolvedValue(d);
+    const html = await render();
+    // Through the app's own formatter, not a hand-rolled one: `dtf` forces hourCycle h23.
+    const hourOf = (i: number) => dtf(BCP47.en, { hour: "2-digit" }).format(new Date(T0 + i * 3_600_000));
+    expect(html).toContain(`${hourOf(3)}–${hourOf(5)}`);
+    expect(html).not.toContain(`${hourOf(0)}–${hourOf(1)}`);
+  });
+
+  it("gives the negative answer when no TWO hours in a row stay dry", async () => {
     const wet = shower();
     wet.hours = wet.hours.map((hr) => ({ ...hr, probabilityPct: 80 }));
     getNowcastCached.mockResolvedValue(wet);
     const html = await render();
-    expect(html).not.toContain("Driest stretch");
+    expect(html).not.toContain("Longest dry stretch");
+    expect(html).toContain("No two hours in a row stay reliably dry.");
     expect(html).toContain("Peak"); // the rest of the card still stands
+  });
+
+  // A SINGLE dry hour is not a window — and that is the case the old wording ("No hour in this
+  // window stays reliably dry") got wrong, because there plainly is one.
+  it("calls a lone dry hour no window, without denying that it is dry", async () => {
+    const wet = shower();
+    wet.hours = wet.hours.map((hr, i) => ({ ...hr, probabilityPct: i === 3 ? 5 : 80 }));
+    getNowcastCached.mockResolvedValue(wet);
+    const html = await render();
+    expect(html).not.toContain("Longest dry stretch");
+    expect(html).toContain("No two hours in a row stay reliably dry.");
   });
 
   it("withholds the total when nothing falls in the window", async () => {
@@ -109,7 +143,7 @@ describe("RainNowcast page (SSR)", () => {
     getNowcastCached.mockResolvedValue(shower());
     const html = await render("de");
     expect(html).toContain("Summe");
-    expect(html).toContain("Trockenste Strecke");
+    expect(html).toContain("Längste trockene Phase");
     expect(spoken(html)[0]).toContain("Leichter Regen");
     expect(html).not.toContain("nowcast."); // no raw i18n keys leaked
   });

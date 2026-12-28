@@ -18,6 +18,9 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { CLIMATE_INTRO_DATA } from "./city-page-locales-data";
 import { TRANSLATION_LANGS, type PageLang } from "./i18n-seo";
+import { US_CITY_TEMPLATES } from "./us-city-copy";
+import { GB_CITY_TEMPLATES } from "./gb-city-copy";
+import { AU_CITY_TEMPLATES } from "./au-city-copy";
 
 /** Direction AND ordering expressions, per language: the word the old copy used, plus its
  *  opposite (so a later "fix" cannot just flip it) and the near neighbours a rewrite might reach
@@ -138,6 +141,60 @@ describe("climate-intro closing sentence — no direction words", () => {
       if (hits(pool![1], w)) bad.push(w);
     }
     expect(bad, "English closing sentences still pointing somewhere").toEqual([]);
+  });
+
+  it("holds for the three English city corpora on the MAIN page too", () => {
+    // DIE LUECKE DIESER RATSCHE, und sie hat eine ausgelieferte Verletzung gekostet.
+    //
+    // Der Waechter las bis zum 11.10.2026 nur CLIMATE_INTRO_DATA und den englischen
+    // Klima-Intro-Bauer. us-, gb- und au-city-copy lagen ausserhalb — und als v1.41.11 bis
+    // v1.41.13 die Ansicht `weather` in alle drei nachtrugen, trugen sie „The hourly forecast
+    // BELOW" und „Read the hours and days BELOW" auf 1.944 + 476 + 71 Hauptseiten. Jeder
+    // Waechter dieses Hauses war dabei gruen, dieser eingeschlossen, weil er die Dateien
+    // nicht kannte.
+    //
+    // Die Begruendung ist dieselbe wie oben und gilt hier doppelt: der Absatz traegt
+    // `data-speakable`, in einer gesprochenen Antwort zeigt „below" auf nichts — UND auf der
+    // Hauptseite steht `HourlyForecast` seit §24/§26 DIREKT UNTER DEM HERO, das Portraet
+    // darunter. Die stuendliche Vorhersage ist also OBERHALB des Absatzes: „below" war dort
+    // nicht bloss unbrauchbar, sondern falsch.
+    //
+    // DER GELTUNGSBEREICH IST DIE ANSICHT `weather`, und das ist gemessen, nicht gespart.
+    // Ein erster Entwurf las ALLE Vorlagen der drei Korpora und meldete zehn Treffer.
+    // Sortiert sind es zwei verschiedene Sachen:
+    //
+    //   SECHS sind echte TOPOGRAFIE und richtig — „On the slopes above", „Conditions above
+    //   {name}", „the air above {place}" (Berg, Segelflug), „the sun's angle above" (Solar),
+    //   „leaving the forecast for {place} below" (Aufstieg). Dort bezeichnet das Wort eine
+    //   HOEHE, keine Stelle auf der Seite; ein Verbot haette sie verschlechtert.
+    //
+    //   VIER sind Seitenrichtungen auf NEBENansichten (us[15], us[25], gb[15], gb[21] —
+    //   climate, history, longrange: „the table below"). Dieselbe Fehlerklasse, aber ob sie
+    //   dort falsch sind, haengt daran, wo `ViewProse` den Absatz im jeweiligen Bauteil
+    //   setzt — zwanzig Ansichten mal drei Korpora, und das ist nicht gemessen. Offener
+    //   Punkt in auswertung/seo-recovery-richtungswoerter-2026-10-11.md.
+    //
+    // UND DIE PRUEFUNG GILT DEN VORLAGEN, NICHT DER AUSGABE. In 472 US-, 146 GB- und 18
+    // AU-GEZEICHNETEN Absaetzen steht „above"/„below" aus den FAKTENKLAUSELN („the ridge
+    // above the town"). Wer die Ratsche auf die Ausgabe ansetzt, schreibt 636 korrekte
+    // geografische Saetze kaputt.
+    const corpora: Array<[string, readonly string[]]> = [
+      ["us-city-copy", US_CITY_TEMPLATES.weather],
+      ["gb-city-copy", GB_CITY_TEMPLATES.weather],
+      ["au-city-copy", AU_CITY_TEMPLATES.weather],
+    ];
+    const offenders: string[] = [];
+    for (const [name, templates] of corpora) {
+      // Drei Fassungen je Korpus — faellt eine weg, soll der Waechter das sagen und nicht
+      // still gruen werden, weil er nichts mehr zu lesen hat.
+      expect(templates.length, `${name}: keine drei weather-Vorlagen gelesen`).toBe(3);
+      templates.forEach((t, i) => {
+        for (const w of BANNED.en) {
+          if (hits(t, w)) offenders.push(`${name}.weather[${i}]: "${w}" — ${t.slice(0, 60)}`);
+        }
+      });
+    }
+    expect(offenders.slice(0, 10).join("\n"), "Vorlagen, die irgendwohin zeigen").toBe("");
   });
 
   it("covers every shipped language (no silent gap in the banned-word table)", () => {

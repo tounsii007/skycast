@@ -11,6 +11,7 @@ export const metadata: Metadata = localizedViewMetadata({
   titleKey: "page.pollenTitle",
   descKey: "page.pollenDesc",
   path: "/pollen",
+  metaTitleView: "pollen",
   hasChildren: true,
   ogEyebrow: "Pollen & Allergy",
   ogSubtitle: "Grass · birch · ragweed · risk & outlook",

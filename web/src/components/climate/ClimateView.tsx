@@ -9,7 +9,7 @@ import { dtf } from "@/lib/intl-cache";
 import { useLocale } from "@/lib/i18n";
 import { useClimate } from "@/lib/hooks";
 import { baselineLabel, type Climate, type ClimateRecord, type PercentileClass } from "@/lib/climate";
-import { numRange } from "@/lib/i18n-punctuation";
+import { numRange, labelSep } from "@/lib/i18n-punctuation";
 import { fmtNum, fmtPrecip, fmtTemp, tempColor } from "@/lib/units";
 import { ACCENTS, tint } from "@/lib/colors";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
@@ -23,6 +23,7 @@ import { Segmented } from "@/components/ui/Segmented";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { StaleBadge } from "@/components/ui/StaleBadge";
+import { useHydrated } from "@/lib/use-hydrated";
 
 type T = (k: string) => string;
 const WARM = ACCENTS.hot;
@@ -91,6 +92,14 @@ export function ClimateView() {
   const years = useMemo(() => recentYears(), []);
   const [refYear, setRefYear] = useState(() => years[0]);
   const { data: c, loading, error, retry, refresh, staleTs, trendPending } = useClimate(place.latitude, place.longitude, refYear);
+  // Der Ladesatz darf NUR erscheinen, wenn wirklich etwas laeuft. Befund 11.10.2026 am
+  // ausgelieferten HTML der Produktion: „Loading climate data…" war auf /climate der
+  // ENDZUSTAND — der Anfangszustand des Hakens ist `loading`, und der wird mitgerendert, also
+  // las jeder Besucher ohne JavaScript (und der AdSense-Pruefcrawl) eine Ankuendigung, die in
+  // seiner Fassung der Seite nie eingeloest wird. Vor der Hydration hat der Abruf noch nicht
+  // begonnen; dort bleiben die Skelette darunter allein stehen und sagen dasselbe, ohne es
+  // zu behaupten. Dieselbe Trennung wie in WarningStatusLive.
+  const hydrated = useHydrated();
 
   // Localized month labels: SHORT (e.g. "Jan", "Mär") for the dense 12-column
   // axes, and LONG (e.g. "Januar") for the hover tooltips — both via Intl so
@@ -145,11 +154,14 @@ export function ClimateView() {
         {header}
         <div className="space-y-4 sm:space-y-5">
           {/* ERA5 is a slow, rate-limited reanalysis (multi-second load) — say so, so the
-              skeleton reads as "fetching climate data", never a blank/stuck screen. */}
-          <div className="flex items-center justify-center gap-2 py-1 text-sm text-ink-soft" role="status" aria-live="polite">
-            <Loader2 className="size-4 shrink-0 animate-spin text-brand" aria-hidden="true" />
-            {t("clim.loading")}
-          </div>
+              skeleton reads as "fetching climate data", never a blank/stuck screen. Erst nach
+              der Hydration: vorher laeuft kein Abruf, den man ankuendigen koennte (siehe oben). */}
+          {hydrated && (
+            <div className="flex items-center justify-center gap-2 py-1 text-sm text-ink-soft" role="status" aria-live="polite">
+              <Loader2 className="size-4 shrink-0 animate-spin text-brand" aria-hidden="true" />
+              {t("clim.loading")}
+            </div>
+          )}
           <Skeleton className="h-40 rounded-3xl glass" />
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <Skeleton className="h-64 rounded-3xl glass" />
@@ -271,7 +283,7 @@ function AnomalyHero({ c, units, t, tag, monthLabels, monthLong }: { c: Climate;
             role="img"
             tabIndex={0}
             style={{ touchAction: "pan-y" }}
-            aria-label={`${t("clim.anomaly")} ${fmtNum(c.refYear, tag, { useGrouping: false })}: ${noData ? "—" : (c.annualAnomaly >= 0 ? "+" : "") + fmtNum(Math.round(anomDisp * 10) / 10, tag, { maximumFractionDigits: 1 }) + "°, " + t(`clim.${c.anomalyClass}`)}`}
+            aria-label={`${t("clim.anomaly")} ${fmtNum(c.refYear, tag, { useGrouping: false })}${labelSep(tag)}${noData ? "—" : (c.annualAnomaly >= 0 ? "+" : "") + fmtNum(Math.round(anomDisp * 10) / 10, tag, { maximumFractionDigits: 1 }) + "°, " + t(`clim.${c.anomalyClass}`)}`}
             onPointerMove={(e) => {
               const r = e.currentTarget.getBoundingClientRect();
               const frac = Math.max(0, Math.min(0.9999, (e.clientX - r.left) / r.width));
@@ -354,7 +366,13 @@ function AnomalyHero({ c, units, t, tag, monthLabels, monthLong }: { c: Climate;
               .filter(Boolean)
               .join(". ")}
           </p>
-          <div className="mt-1 flex text-[10px] text-ink-dim">
+          {/* 9 px auf dem Telefon, wie in AnimatedBars: bei 320 px fehlten den dreibuchstabigen
+              Monaten rund zwei Pixel, und `truncate` machte daraus „Mär…", „Sep…", „Okt…",
+              „Nov…" (gemessen 03.10.2026). Die zweite Monatszeile dieser Ansicht loest dasselbe
+              seit dem 24.09.2026 anders — sie blendet jeden zweiten Monat aus —, weil ihre
+              Spalten nur 13 px breit sind; hier reichen 9 px Schrift, und alle zwoelf Monate
+              bleiben stehen. */}
+          <div className="mt-1 flex text-[9px] text-ink-dim sm:text-[10px]">
             {monthLabels.slice(0, visibleMonths).map((l, m) => (
               <span key={m} className={`flex-1 truncate text-center transition ${hover === m ? "font-semibold text-ink-soft" : ""}`}>{l}</span>
             ))}
@@ -425,7 +443,7 @@ function MonthlyBand({
     .map((m, i) =>
       minN[i] == null || maxN[i] == null
         ? null
-        : `${m}: ${numRange(fmtTemp(minN[i] as number, units, true, tag), fmtTemp(maxN[i] as number, units, true, tag), tag)}`,
+        : `${m}${labelSep(tag)}${numRange(fmtTemp(minN[i] as number, units, true, tag), fmtTemp(maxN[i] as number, units, true, tag), tag)}`,
     )
     .filter(Boolean)
     .join(". ");
@@ -530,7 +548,7 @@ function MonthlyBand({
                     ].filter(Boolean).join(" · ") || undefined,
                     delta:
                       thisYear[hover] != null && mean[hover] != null
-                        ? `${fmtNum(c.refYear, tag, { useGrouping: false })}: ${fmtTemp(thisYear[hover] as number, units, true, tag)}`
+                        ? `${fmtNum(c.refYear, tag, { useGrouping: false })}${labelSep(tag)}${fmtTemp(thisYear[hover] as number, units, true, tag)}`
                         : undefined,
                     deltaColor: thisYear[hover] != null && mean[hover] != null && (thisYear[hover] as number) >= (mean[hover] as number) ? WARM : COLD,
                     accent: tempColor((mean[hover] ?? maxN[hover]) as number),
@@ -548,7 +566,11 @@ function MonthlyBand({
             <span
               key={m}
               className={cn(
-                "flex-1 truncate text-center text-[10px] leading-tight",
+                // 9 px auf dem Telefon, wie in der Anomaliezeile darueber und in AnimatedBars.
+                // Das Ausblenden jedes zweiten Monats (unten) allein reichte nicht: den
+                // verbliebenen fehlten bei 320 px immer noch zwei Pixel, und `truncate` machte
+                // daraus „Mär…", „Sep…", „Okt…", „Nov…" (gemessen 03.10.2026).
+                "flex-1 truncate text-center text-[9px] leading-tight sm:text-[10px]",
                 // Nur jeder zweite Monat unter sm: bei 320 px sind je Spalte 13 px da, ein
                 // dreibuchstabiger Name braucht 20 (gemessen 24.09.2026). Der aktuelle Monat
                 // bleibt immer stehen.
@@ -561,7 +583,7 @@ function MonthlyBand({
           ))}
         </div>
       </div>
-      <p className="sr-only">{`${t("clim.normals")} ${baseline}: ${spoken}`}</p>
+      <p className="sr-only">{`${t("clim.normals")} ${baseline}${labelSep(tag)}${spoken}`}</p>
     </div>
   );
 }
@@ -749,7 +771,7 @@ function DegreeDays({ c, t, tag }: { c: Climate; t: T; tag: string }) {
             <HoverTip
               key={r.key}
               className="rounded-[1rem]"
-              ariaLabel={`${t(`clim.${r.key}`)}: ${fmtNum(Math.round(r.year), tag)} · ${t("clim.normalShort")} ${fmtNum(r.normal, tag)} (${delta >= 0 ? "+" : ""}${fmtNum(delta, tag)})`}
+              ariaLabel={`${t(`clim.${r.key}`)}${labelSep(tag)}${fmtNum(Math.round(r.year), tag)} · ${t("clim.normalShort")} ${fmtNum(r.normal, tag)} (${delta >= 0 ? "+" : ""}${fmtNum(delta, tag)})`}
               tip={{
                 label: t(`clim.${r.key}`),
                 value: fmtNum(Math.round(r.year), tag),
@@ -832,7 +854,7 @@ function ThresholdDays({ c, t, tag }: { c: Climate; t: T; tag: string }) {
               // Fuenf Kenntage in zwei Spalten: die letzte fuellt am Telefon beide, statt ein Loch
               // zu lassen (Regel aus "Heute", 22.09.2026).
               className={`rounded-[1rem]${items.length % 2 === 1 && i === items.length - 1 ? " max-sm:col-span-2" : ""}`}
-              ariaLabel={`${t(`clim.${it.key}`)}: ${fmtNum(Math.round(it.year), tag)} · ${t("clim.normalShort")} ${fmtNum(it.normal, tag)} (${delta >= 0 ? "+" : ""}${fmtNum(delta, tag)})`}
+              ariaLabel={`${t(`clim.${it.key}`)}${labelSep(tag)}${fmtNum(Math.round(it.year), tag)} · ${t("clim.normalShort")} ${fmtNum(it.normal, tag)} (${delta >= 0 ? "+" : ""}${fmtNum(delta, tag)})`}
               tip={{
                     label: t(`clim.${it.key}`),
                     value: `${fmtNum(Math.round(it.year), tag)} ${t("clim.daysUnit")}`,
@@ -919,7 +941,7 @@ function Records({ c, units, t, tag }: { c: Climate; units: "metric" | "imperial
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: reduce ? 0 : i * 0.07, duration: 0.35, ease: [0.2, 0.8, 0.2, 1] }}
               tabIndex={tile.rec ? 0 : undefined}
-              aria-label={tile.rec ? `${t(tile.key)}: ${tile.rec.top.map((o) => `${tile.fmt(o.value)} ${fmtDate(o.date)}`).join(", ")}` : undefined}
+              aria-label={tile.rec ? `${t(tile.key)}${labelSep(tag)}${tile.rec.top.map((o) => `${tile.fmt(o.value)} ${fmtDate(o.date)}`).join(", ")}` : undefined}
             >
               {/* Hidden on coarse pointers: a tap on Android sticks :hover and
                   satisfies :focus-within, leaving the tip pinned over the tile.

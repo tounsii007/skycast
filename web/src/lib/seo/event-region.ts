@@ -105,6 +105,11 @@ export function countryEventHub(slug: string, lang: PageLang): EventRegionData |
   return { regionName: localizedCountry(cc, lang, countryName(cc)), cards, related: relatedEventHubs({ countryCc: cc }) };
 }
 
+/** Jeder Kontinent-Slug, den diese Vertikale UEBERHAUPT bedienen kann — die Vokabel-Liste, nicht
+ *  die der Seiten, die das Mengentor passieren. `lib/seo/subhub-vocab.ts` haelt dieselbe Liste als
+ *  reine Zeichenketten fuer den Proxy nach; `subhub-vocab.test.ts` haelt beide gleich. */
+export const EVENT_CONTINENT_SLUGS: readonly string[] = Object.keys(SLUG_TO_KEY);
+
 export function eventContinentParams(): Array<{ continent: string }> {
   const by = new Map<string, number>();
   for (const c of buildEventCards()) by.set(c.region, (by.get(c.region) ?? 0) + 1);

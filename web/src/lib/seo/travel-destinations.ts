@@ -10,26 +10,37 @@ import { localizedDestinationName } from "@/lib/seo/destination-name";
 
 export interface Dest { slug: string; name: string; cc: string }
 
-// Globally famous tourist cities, in appeal order (so the deterministic SSR slice a crawler
-// sees leads with the marquee names). Matched by name against the world-cities index so the
-// slug + country are always correct; a name that doesn't match just drops out. (No "Bali"
-// here — the island lives in ISLANDS with the correct Indonesia slug.)
-const FAMOUS_ORDER = [
+/**
+ * Globally famous tourist cities, in appeal order (so the deterministic SSR slice a crawler sees
+ * leads with the marquee names). Matched by name against the world-cities index so the slug +
+ * country are always correct; a name that doesn't match just drops out. (No "Bali" here — the
+ * island lives in ISLANDS with the correct Indonesia slug.)
+ *
+ * AN ENTRY MAY LIST SPELLINGS. The index is a gazetteer, and it does not always hold the English
+ * exonym: "Munich", "Venice", "Seville", "Cologne" and "Athens" matched nothing at all, so five
+ * of Europe's best-known destinations were absent from every hub of this vertical (measured on
+ * the live continent hubs, 04.10.2026). The first spelling that matches wins, so the English name
+ * stays the preferred key and the endonym is only a fallback. A spelling that matches nothing
+ * costs nothing — it simply never fires.
+ */
+const FAMOUS_ORDER: Array<string | string[]> = [
   "Paris", "London", "New York", "Tokyo", "Barcelona", "Rome", "Dubai", "Istanbul", "Bangkok", "Amsterdam",
-  "Singapore", "Hong Kong", "Sydney", "Los Angeles", "San Francisco", "Vienna", "Prague", "Lisbon", "Venice", "Marrakesh",
-  "Madrid", "Berlin", "Kyoto", "Seoul", "Cape Town", "Rio de Janeiro", "Las Vegas", "Miami", "Florence", "Milan",
-  "Munich", "Athens", "Dublin", "Edinburgh", "Budapest", "Abu Dhabi", "Doha", "Kuala Lumpur", "Osaka", "Melbourne",
+  "Singapore", "Hong Kong", "Sydney", "Los Angeles", "San Francisco", ["Vienna", "Wien"], ["Prague", "Praha"], ["Lisbon", "Lisboa"], ["Venice", "Venezia"], ["Marrakesh", "Marrakech"],
+  "Madrid", "Berlin", "Kyoto", "Seoul", "Cape Town", "Rio de Janeiro", "Las Vegas", "Miami", ["Florence", "Firenze"], "Milan",
+  ["Munich", "München"], ["Athens", "Athína", "Athina"], "Dublin", "Edinburgh", "Budapest", "Abu Dhabi", "Doha", "Kuala Lumpur", "Osaka", "Melbourne",
   "Auckland", "Chicago", "Toronto", "Vancouver", "Mexico City", "Buenos Aires", "Casablanca", "Cairo", "Nairobi", "Mumbai",
-  "Delhi", "Jaipur", "Hanoi", "Reykjavik", "Copenhagen", "Stockholm", "Oslo", "Helsinki", "Zurich", "Geneva",
-  "Brussels", "Warsaw", "Krakow", "Nice", "Marseille", "Naples", "Seville", "Valencia", "Porto", "Frankfurt am Main",
-  "Hamburg", "Cologne", "Antalya", "Tbilisi", "Bucharest", "Sofia", "Zagreb",
+  "Delhi", "Jaipur", "Hanoi", ["Reykjavik", "Reykjavík"], ["Copenhagen", "København"], "Stockholm", "Oslo", "Helsinki", ["Zurich", "Zürich"], ["Geneva", "Genève"],
+  "Brussels", "Warsaw", ["Krakow", "Kraków"], "Nice", "Marseille", ["Naples", "Napoli"], ["Seville", "Sevilla"], "Valencia", "Porto", "Frankfurt am Main",
+  "Hamburg", ["Cologne", "Köln"], "Antalya", "Tbilisi", "Bucharest", "Sofia", "Zagreb",
 ];
 
 // Famous vacation islands / beach spots. Slugs resolve via vacation aliases or curated beaches.
 // Named through localizedDestinationName, not localizedCity: most of these are not settlements,
 // and on /ar the city table alone left Koh Samui, Maui, Amalfi and Punta Cana in Latin although
 // their own beach pages name them natively.
-const ISLANDS: Array<{ slug: string; en: string; cc: string }> = [
+/** Exported for island-exonyms.guard.test.ts, which checks every one of them renders
+ *  natively in the nine non-Latin-script languages. */
+export const ISLANDS: Array<{ slug: string; en: string; cc: string }> = [
   { slug: "bali", en: "Bali", cc: "ID" }, { slug: "maldives", en: "Maldives", cc: "MV" }, { slug: "tenerife", en: "Tenerife", cc: "ES" },
   { slug: "mallorca", en: "Mallorca", cc: "ES" }, { slug: "ibiza", en: "Ibiza", cc: "ES" }, { slug: "gran-canaria", en: "Gran Canaria", cc: "ES" },
   { slug: "lanzarote", en: "Lanzarote", cc: "ES" }, { slug: "fuerteventura", en: "Fuerteventura", cc: "ES" }, { slug: "santorini", en: "Santorini", cc: "GR" },
@@ -72,13 +83,51 @@ export async function worldDestinations(lang: string): Promise<Dest[]> {
   return data;
 }
 
+/**
+ * Look up marquee place names in a population-ordered gazetteer.
+ *
+ * TWO BUGS LIVED IN THE ONE LINE THIS REPLACES, and only one of them had been fixed — in
+ * `popularDestinations` below, not in `buildWorldDestinations` above, which is the function that
+ * feeds the whole /best-time-to-visit hub tree. Measured on the live continent hubs on
+ * 04.10.2026:
+ *
+ * 1. `new Map(pool.map((c) => [c.name, c]))` keeps the LAST entry for a duplicated key, and the
+ *    pool is ordered by population DESCENDING — so every shared name resolved to the SMALLEST
+ *    namesake in the top 6000. /best-time-to-visit/continent/americas was therefore offering
+ *    `venezuela/barcelona`, `colombia/madrid`, `united-states/athens` and `united-states/valencia`
+ *    as world-famous destinations, and /best-time-to-visit/country/spain — whose four marquee
+ *    cities those are — listed six islands and not one mainland city.
+ * 2. A name the gazetteer spells differently drops out silently. Munich, Venice, Seville, Cologne
+ *    and Athens matched nothing, so five of Europe's best-known destinations appeared on no hub
+ *    of this vertical at all. An entry may now carry alternative spellings; the first that
+ *    matches wins, so the English name stays preferred and the endonym is only a fallback.
+ *
+ * Pure and unit-tested (travel-destinations.test.ts) — it is the sort of thing that reads as
+ * obviously correct and is not.
+ */
+export function pickByName<T extends { name: string; countryCode: string }>(
+  pool: readonly T[],
+  names: ReadonlyArray<string | readonly string[]>,
+): T[] {
+  const byName = new Map<string, T>();
+  for (const c of pool) if (!byName.has(c.name)) byName.set(c.name, c);
+  const out: T[] = [];
+  for (const entry of names) {
+    const spellings = typeof entry === "string" ? [entry] : entry;
+    for (const sp of spellings) {
+      const hit = byName.get(sp);
+      if (hit) { out.push(hit); break; }
+    }
+  }
+  return out;
+}
+
 async function buildWorldDestinations(lang: string): Promise<Dest[]> {
   const out: Dest[] = [];
   const seen = new Set<string>();
   const add = (slug: string, name: string, cc: string) => { if (slug && !seen.has(slug)) { seen.add(slug); out.push({ slug, name, cc }); } };
   const pool = await topWorldCities(6000);
-  const byName = new Map(pool.map((c) => [c.name, c] as const));
-  const famous = FAMOUS_ORDER.map((nm) => byName.get(nm)).filter((c): c is NonNullable<typeof c> => Boolean(c));
+  const famous = pickByName(pool, FAMOUS_ORDER);
   // looseCitySlug is a per-place DB lookup — resolve the marquee + fill slices in parallel.
   const cities = await Promise.all(famous.map(async (c) => ({ slug: await looseCitySlug(c), name: localizedCity(c.name, lang, c.countryCode), cc: c.countryCode })));
   const islands = ISLANDS.map((i) => ({ slug: i.slug, name: localizedDestinationName(i.en, i.cc, lang, i.slug), cc: i.cc }));
@@ -140,13 +189,10 @@ async function buildPopularDestinations(lang: string): Promise<{ data: Dest[]; c
   const seen = new Set<string>();
   const add = (slug: string, name: string, cc: string) => { if (slug && !seen.has(slug)) { seen.add(slug); out.push({ slug, name, cc }); } };
   const pool = await topWorldCities(6000).catch(() => [] as Awaited<ReturnType<typeof topWorldCities>>);
-  // FIRST occurrence wins: the index is ordered by population, so a name shared by a metro and a
-  // small namesake resolves to the metro (new Map(pool.map(...)) would keep the LAST one).
-  const byName = new Map<string, (typeof pool)[number]>();
-  for (const c of pool) if (!byName.has(c.name)) byName.set(c.name, c);
-  const picked = [...FAMOUS_ORDER, ...POPULAR_EXTRA_NAMES]
-    .map((nm) => byName.get(nm))
-    .filter((c): c is NonNullable<typeof c> => c != null && isPopularPick(c.name, c.countryCode));
+  // Both halves of the lookup live in pickByName — see its header for the two bugs that were
+  // fixed here and not, for months, in buildWorldDestinations.
+  const picked = pickByName(pool, [...FAMOUS_ORDER, ...POPULAR_EXTRA_NAMES])
+    .filter((c) => isPopularPick(c.name, c.countryCode));
   const cities = await Promise.all(picked.map(async (c) => ({ slug: await looseCitySlug(c), name: localizedCity(c.name, lang, c.countryCode), cc: c.countryCode })));
   const islands = ISLANDS.filter((i) => POPULAR_CC.has(i.cc)).map((i) => ({ slug: i.slug, name: localizedDestinationName(i.en, i.cc, lang, i.slug), cc: i.cc }));
   // Two cities per island keeps the deterministic SSR slice city-led while still mixing both.

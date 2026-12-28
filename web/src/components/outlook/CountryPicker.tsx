@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ChevronDown, Search } from "lucide-react";
 import { COUNTRY_CODES } from "@/lib/country-geo";
 import { useLocale } from "@/lib/i18n";
-import { localizedCountry } from "@/lib/place-i18n";
+import { localizedCountry } from "@/lib/place-i18n-pure";
 import { Flag } from "@/components/ui/Flag";
 
 /** Flag + localized-name combobox over the renderable countries. Mouse AND

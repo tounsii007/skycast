@@ -20,6 +20,7 @@ import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { AdBanner, AdInArticle, AdMobileBanner } from "@/components/ads";
 import { countryLabel } from "@/lib/seo/ld-place-labels";
+import { nlCountryCopy } from "@/lib/seo/nl-region-copy";
 
 export async function Country({ countryCode, lang }: { countryCode: string; lang: PageLang }) {
   // Localized country name for the page language ("Germany" → "Deutschland" on /de) — drives
@@ -77,6 +78,12 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
       </nav>
 
       <ViewTitle view="countries" title={ps(lang, "country.h1", { country })} summary={ps(lang, "country.metaDesc", { country })} />
+      {/* Nederlandse alinea voor de landpagina (lib/seo/nl-region-copy). Hieronder stond alleen
+          de gedeelde `country.metaDesc`, en die zin is voor elk land ter wereld dezelfde op een
+          ingevulde naam na. Undefined overal elders, dus geen ander land verandert. */}
+      {nlCountryCopy(countryCode, lang) && (
+        <p className="max-w-[75ch] px-1 text-sm leading-relaxed text-ink-soft">{nlCountryCopy(countryCode, lang)}</p>
+      )}
 
       <section className="rounded-3xl glass p-5">
         <h2 className="text-sm font-semibold text-ink">{ps(lang, "country.explore", { country })}</h2>
@@ -88,8 +95,8 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
         </div>
       </section>
 
-      <section className="rounded-3xl glass p-5" aria-label={ps(lang, "country.cities", { country })}>
-        <h2 className="mb-3 text-sm font-semibold text-ink">{ps(lang, "country.cities", { country })}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="country-cities">
+        <h2 id="country-cities" className="mb-3 text-sm font-semibold text-ink">{ps(lang, "country.cities", { country })}</h2>
         {/* Client grid: localizes city names to the app language + shows a live min/max
             temperature per city + animates in. Paths are precomputed here so the client
             component never imports the 50MB place dataset. */}
@@ -107,8 +114,8 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
       {/* Region tier — so admin1 region hubs aren't reachable only via a single city's
           breadcrumb. Localized (the region hub has a /<lang>/ variant). */}
       {regions.length > 0 && (
-        <section className="rounded-3xl glass p-5" aria-label={ps(lang, "country.regions", { country })}>
-          <h2 className="text-sm font-semibold text-ink">{ps(lang, "country.regions", { country })}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="country-regions">
+          <h2 id="country-regions" className="text-sm font-semibold text-ink">{ps(lang, "country.regions", { country })}</h2>
           <div className="mt-3 flex flex-wrap gap-2 suggest-row">
             {/* localizedRegion, nicht r.name: die Ortsdatenbank fuehrt admin1 auf ENGLISCH, und
                 Intl.DisplayNames kennt keine Verwaltungsebenen. Ungefiltert stand hier auf JEDER
@@ -117,7 +124,7 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
                 auch den englischen Verwaltungszusatz weg ("Free State of Saxony" -> "Sachsen"). */}
             {regions.map((r) => (
               <Link key={r.slug} href={`${prefix}/weather/${cs}/${r.slug}`} className="chip">
-                {localizedRegion(r.name, lang)}
+                {localizedRegion(r.name, lang, countryCode)}
               </Link>
             ))}
           </div>
@@ -128,8 +135,8 @@ export async function Country({ countryCode, lang }: { countryCode: string; lang
           (SEO_NATIVE_SUBPAGE_ONLY), so link them from EVERY language's hub with the
           localized prefix + heading — real inbound HTML links, not sitemap-only. */}
       {airports.length > 0 && (
-        <section className="rounded-3xl glass p-5" aria-label={ps(lang, "country.airports", { country })}>
-          <h2 className="text-sm font-semibold text-ink">{ps(lang, "country.airports", { country })}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="country-airports">
+          <h2 id="country-airports" className="text-sm font-semibold text-ink">{ps(lang, "country.airports", { country })}</h2>
           <div className="mt-3 flex flex-wrap gap-2 suggest-row">
             {/* Der Flughafendatensatz ist englisch: auf /de/country/germany stand "Munich (MUC)".
                 localizedAirportName ist der kuratierte Abgleich, mit dem die Flughafenseite ihre

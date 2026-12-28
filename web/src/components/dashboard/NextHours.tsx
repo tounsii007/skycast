@@ -12,6 +12,7 @@ import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { BarSeries } from "@/components/ui/BarSeries";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { NextHoursCurve } from "@/components/dashboard/NextHoursCurve";
+import { labelSep } from "@/lib/i18n-punctuation";
 
 // Warm amber for the temperature card's breathing edge (matches the heatmap's hot end).
 const ACCENT_WARM = "#ff9f43";
@@ -71,7 +72,7 @@ export function NextHoursTempCard() {
         code={code}
         units={units}
         labels={{ low: t("chart.low"), high: t("chart.high"), now: t("lbl.now") }}
-        ariaLabel={`${t("pro.temp48.title")}: ${t("chart.low")} ${fmtTemp(tMin, units, true, tag)}, ${t("chart.high")} ${fmtTemp(tMax, units, true, tag)}`}
+        ariaLabel={`${t("pro.temp48.title")}${labelSep(tag)}${t("chart.low")} ${fmtTemp(tMin, units, true, tag)}, ${t("chart.high")} ${fmtTemp(tMax, units, true, tag)}`}
       />
       {/* Die Stundenreihe zusaetzlich als Tabelle fuer Vorleseprogramme — die Kurve ist ein
           Bild, und ein Bild kann man nicht durchblaettern. */}

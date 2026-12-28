@@ -134,7 +134,7 @@ export async function eventMetadata(slug: string, lang: PageLang): Promise<Metad
     const ogLang = ogLangFor(lang);
     const fmtShort = (iso: string) => dtf(BCP47[ogLang], { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
     const ogDates = ogLang === lang ? dates : editionLabel({ start: ed.start, end: ed.end, year: ed.year, exact: true } as Edition, "en");
-    const venue = `Theresienwiese · ${localizedCity("Munich", ogLang)}, ${localizedCountry("DE", ogLang, "Germany")}`;
+    const venue = `Theresienwiese · ${localizedCity("Munich", ogLang, "DE")}, ${localizedCountry("DE", ogLang, "Germany")}`;
     const ogParams = new URLSearchParams({ y: String(ed.year), d: wideRange(fmtShort(ed.start), ogDates, ogLang), v: venue });
     const images = [{ url: `${SITE_URL}/og/oktoberfest?${ogParams.toString()}`, width: 1200, height: 630, alt: title }];
     return {
@@ -154,7 +154,7 @@ export async function eventMetadata(slug: string, lang: PageLang): Promise<Metad
   // "Kölner Karneval"). Most events are proper nouns and keep the English name.
   const { name: nativeName } = await eventCopy(slug, lang, e.name, e.blurb, e.context ?? null);
   const name = titleName(nativeName, ed.year);
-  const city = localizedCity(e.primary.city, lang);
+  const city = localizedCity(e.primary.city, lang, e.countryCode);
   const country = localizedCountry(e.countryCode, lang, e.country);
   const dates = editionLabel(ed, lang);
   // Event names are long ("Formula 1 Japanese Grand Prix 2027"), so the descriptive tail is
@@ -283,7 +283,7 @@ export async function EventPageBody({ slug, lang }: { slug: string; lang: PageLa
   // structured data always matches the visible text a crawler sees at this URL.
   const m = eventMetaStrings(lang);
   const path = eventPath(slug, lang);
-  const lCity = localizedCity(e.primary.city, lang);
+  const lCity = localizedCity(e.primary.city, lang, e.countryCode);
   const lCountry = localizedCountry(e.countryCode, lang, e.country);
   const name = titleName(copy.name, edition.year);
   const monthsLabel = months.map((mo) => monthName(mo, lang)).join("–");
@@ -407,7 +407,7 @@ async function OktoberfestPage({ lang }: { lang: PageLang }) {
   const m = eventMetaStrings(lang);
   const path = eventPath("oktoberfest", lang);
   const tag = BCP47[lang];
-  const lCity = localizedCity(city, lang);
+  const lCity = localizedCity(city, lang, countryCode);
   const lCountry = localizedCountry(countryCode, lang, country);
 
   const days = await getFestWeather(ed, lat, lon);
@@ -459,7 +459,7 @@ async function OktoberfestPage({ lang }: { lang: PageLang }) {
   const ogTag = BCP47[ogLang];
   const ogDay = (iso: string) => dtf(ogTag, { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
   const ogDayY = (iso: string) => dtf(ogTag, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
-  const ogImage = `${SITE_URL}/og/oktoberfest?${new URLSearchParams({ y: String(ed.year), d: wideRange(ogDay(ed.start), ogDayY(ed.end), ogLang), v: `${venueName} · ${localizedCity(city, ogLang)}, ${localizedCountry(countryCode, ogLang, country)}` }).toString()}`;
+  const ogImage = `${SITE_URL}/og/oktoberfest?${new URLSearchParams({ y: String(ed.year), d: wideRange(ogDay(ed.start), ogDayY(ed.end), ogLang), v: `${venueName} · ${localizedCity(city, ogLang, countryCode)}, ${localizedCountry(countryCode, ogLang, country)}` }).toString()}`;
   // Same connected @graph as the generic event pages, but with Oktoberfest's real specifics
   // kept: the Place is the fixed VENUE (Theresienwiese, full street address), the Festival
   // carries its genuine organizer (the City of Munich) and free-admission fact. All entities

@@ -827,6 +827,56 @@ export async function getBriefsSparse(
 }
 
 /**
+ * BELIEBIGE Open-Meteo-Felder fuer VIELE Koordinaten in EINER Anfrage — index-gleich,
+ * luecken-tolerant, wirft nie.
+ *
+ * Warum das noch einmal neben getBriefsSparse steht: dieses traegt einen FESTEN Feldsatz
+ * (BRIEF_CURRENT_VARS/BRIEF_DAILY_VARS), und die Vertikalen-Hubs brauchen je Hub einen anderen —
+ * /solar-weather die Einstrahlungssumme, /fire-weather die Trockenheitsgeschichte der letzten
+ * zehn Tage, /farming-weather die Bodentemperatur. Einzeln geholt waeren das 24 Anfragen je Hub
+ * und Zwischenspeicher-Fenster (acht Hubs, 34 Sprachen); so ist es EINE je Hub, und weil der
+ * Schluessel die Koordinaten plus die Felder sind, teilen sich alle 34 Sprachfassungen denselben
+ * Abruf. Dieselbe Rechnung wie bei getMarineSparse.
+ *
+ * `query` ist der Teil der Abfrage OHNE latitude/longitude, z. B.
+ * "current=soil_temperature_0cm&timezone=auto&forecast_days=1". Die Antwort kommt roh heraus;
+ * das Lesen der Felder gehoert zum Aufrufer, der auch weiss, was er bestellt hat.
+ *
+ * KEIN MET-Norway-Rueckfall: der liefert diese Spezialfelder nicht. Faellt Open-Meteo aus,
+ * stehen hier `null`-Eintraege, und der Hub zeigt seine Zeilen OHNE Wert — nicht mit Strich
+ * und nicht mit Null.
+ */
+export async function getPointsSparse<T = Record<string, unknown>>(
+  points: Array<{ lat: number; lon: number }>,
+  query: string,
+  revalidate = 1800,
+): Promise<Array<T | null>> {
+  if (SKIP_DETAIL_PRERENDER) return points.map(() => null);
+  if (!points.length) return [];
+  const CHUNK = 200;
+  const out: Array<T | null> = [];
+  for (let i = 0; i < points.length; i += CHUNK) {
+    const slice = points.slice(i, i + CHUNK);
+    const url = applyOpenMeteoKey(
+      `${OM.forecast}?latitude=${slice.map((p) => p.lat).join(",")}&longitude=${slice.map((p) => p.lon).join(",")}&${query}`,
+    );
+    try {
+      const res = await ssrFetch(url, { revalidate });
+      if (!res.ok) {
+        for (const _ of slice) out.push(null);
+        continue;
+      }
+      const data = (await res.json()) as unknown;
+      const arr = Array.isArray(data) ? data : [data];
+      for (let k = 0; k < slice.length; k++) out.push((arr[k] as T | undefined) ?? null);
+    } catch {
+      for (const _ of slice) out.push(null);
+    }
+  }
+  return out;
+}
+
+/**
  * Meereszustand fuer VIELE Koordinaten in EINER Anfrage — index-gleich, luecken-tolerant.
  *
  * Die Meeres-Schnittstelle nimmt dieselbe Mehrpunkt-Form wie die Vorhersage (komma-getrennte

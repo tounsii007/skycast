@@ -10,7 +10,7 @@ import { AdBanner, AdMobileBanner } from "@/components/ads";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { OG_LOCALE, altLocales, localizedHreflang } from "@/lib/seo/i18n-seo";
-import { isViewTranslated } from "@/lib/seo/view-seo";
+import { isViewTranslated, viewFaqItems, viewIntro } from "@/lib/seo/view-seo";
 import { retireMetadata } from "@/lib/seo/retired-views";
 
 export const revalidate = 86400;
@@ -61,8 +61,8 @@ export default function MountainHubPage() {
       <ViewMyPlace view="soaring" segment="soaring-weather" label={ps("en", "soaring.breadcrumb")} lang="en" />
       <AdBanner />
       <AdMobileBanner />
-      <ViewIntro view="soaring" lang="en" />
-      <ViewFaq view="soaring" lang="en" />
+      <ViewIntro view="soaring" intro={viewIntro("soaring", "en")} lang="en" />
+      <ViewFaq view="soaring" items={viewFaqItems("soaring", "en")} lang="en" />
       <ViewExplore view="soaring" lang="en" />
     </div>
   );

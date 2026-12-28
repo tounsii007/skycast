@@ -45,9 +45,9 @@ export function SunPanel({ lang, sunriseIso, sunsetIso, uvMax, tz }: {
   ];
 
   return (
-    <section className="rounded-3xl glass p-5" aria-label={s("sunTitle")}>
+    <section className="rounded-3xl glass p-5" aria-labelledby="sun-panel-title">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="text-sm font-semibold text-ink">{s("sunTitle")}</h2>
+        <h2 id="sun-panel-title" className="text-sm font-semibold text-ink">{s("sunTitle")}</h2>
         <span className="rounded-full px-2.5 py-0.5 text-xs font-semibold" style={{ background: tint(uv.color, 14), color: uv.color }}>
           {s("sunUv")} {Math.round(uvMax)} · {uv.label}
         </span>

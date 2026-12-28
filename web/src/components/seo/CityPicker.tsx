@@ -155,7 +155,11 @@ export function CityPicker({ label, flagCode, onSelect }: { label: string; flagC
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-label={t("act.search")}
-        className="group mx-auto flex w-full max-w-full items-center justify-center gap-1 rounded-full px-1 py-0.5 text-sm font-semibold text-ink outline-none transition hover:bg-veil-strong focus-visible:ring-2 focus-visible:ring-brand/60 sm:text-base"
+        // `min-h-6`: die Flaeche war auf 390 px 21,5 px hoch und damit unter der Mindestgroesse
+        // einer Trefferflaeche (WCAG 2.5.8, 24 px). Eine Mindesthoehe statt mehr Polster, damit
+        // die Ausrichtung der beiden Koepfe im Vergleich unveraendert bleibt — die Zeile dort ist
+        // ohnehin auf 2,9 rem festgelegt, damit die Ringe darunter auf einer Hoehe stehen.
+        className="group mx-auto flex min-h-6 w-full max-w-full items-center justify-center gap-1 rounded-full px-1 py-0.5 text-sm font-semibold text-ink outline-none transition hover:bg-veil-strong focus-visible:ring-2 focus-visible:ring-brand/60 sm:text-base"
       >
         {flagCode && <Flag code={flagCode} className="shrink-0 text-base" />}
         {/* Long names (e.g. "Marburg an der Lahn", "Frankfurt-Flughafen") wrap to TWO
@@ -246,7 +250,7 @@ export function CityPicker({ label, flagCode, onSelect }: { label: string; flagC
                         {/* localizedRegion, not the raw admin1 — the header search localizes the
                             region and this one did not, so the same place read differently on
                             two screens of the same app. */}
-                        {[placeContext(p), localizedRegion(p.admin1, code), localizedCountry(p.countryCode, code, p.country)]
+                        {[placeContext(p), localizedRegion(p.admin1, code, p.countryCode), localizedCountry(p.countryCode, code, p.country)]
                           .filter(Boolean)
                           .join(", ")}
                       </span>

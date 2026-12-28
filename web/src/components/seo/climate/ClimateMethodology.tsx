@@ -14,8 +14,8 @@ export function ClimateMethodology({ lang = "en" }: { lang?: string }) {
   const d = getClimateDict(lang);
   return (
     // scroll-mt clears the sticky header when the sub-pages link straight to #methodology.
-    <section id="methodology" className="scroll-mt-24 rounded-3xl glass p-5" aria-label={d.method.title}>
-      <h2 className="text-sm font-semibold text-ink">{d.method.title}</h2>
+    <section id="methodology" className="scroll-mt-24 rounded-3xl glass p-5" aria-labelledby="climate-methodology-method-title">
+      <h2 id="climate-methodology-method-title" className="text-sm font-semibold text-ink">{d.method.title}</h2>
       <p className="mt-1 text-sm text-ink-soft">{fmt(d.method.body, { models: CLIMATE_MODELS.length }, lang)}</p>
     </section>
   );

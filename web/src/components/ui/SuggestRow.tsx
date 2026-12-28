@@ -1,11 +1,52 @@
 "use client";
 
-import { Children, useState, type ReactNode } from "react";
+import { Children, useCallback, useState, useSyncExternalStore, type ReactNode } from "react";
 import { DisclosureButton } from "@/components/ui/DisclosureButton";
-import { useLargeViewport, useSmallViewport } from "@/lib/use-small-viewport";
+
 import { useLocaleOptional } from "@/lib/i18n";
 import { showLessLabel } from "@/lib/disclosure-labels";
 import { fmtNum } from "@/lib/units";
+
+/**
+ * Wie viele Chips die CSS-Regel bei welcher Breite stehen laesst — die GENAUE Gegenseite der
+ * `.suggest-row`-Leiter in globals.css, von der breitesten Stufe abwaerts.
+ *
+ * DIE ZWEI HAELFTEN WAREN AUSEINANDERGELAUFEN. Am 26.09.2026 bekam die CSS-Leiter zwei Stufen
+ * dazu (3 / 4 / 5 / 7 / 9 statt 3 / 4 / 5), die Zaehlung am Knopf nicht — sie rechnete weiter
+ * mit `klein ? 3 : gross ? 5 : 4`. Ab 1280 px zeigte das CSS also sieben Chips und der Knopf bot
+ * zwei weitere an, ab 1536 px neun und vier weitere; gemessen am 04.10.2026 auf
+ * /best-time-to-visit/country/spain bei genau 1280 px: sechs Ziele, alle sechs sichtbar, darunter
+ * „Mehr · 1". Ein Knopf, der nichts aufdeckt, ist schlimmer als keiner — er behauptet, die Seite
+ * halte etwas zurueck.
+ *
+ * `suggest-row.guard.test.ts` liest die Leiter aus globals.css und vergleicht sie mit dieser.
+ */
+export const SUGGEST_CAP_STEPS: ReadonlyArray<{ minPx: number; cap: number }> = [
+  { minPx: 1536, cap: 9 },
+  { minPx: 1280, cap: 7 },
+  { minPx: 1024, cap: 5 },
+  { minPx: 640, cap: 4 },
+  { minPx: 0, cap: 3 },
+];
+
+/** Die Deckelung dieser Breite. Server: die 640er-Stufe, wie bisher — der Server kennt die
+ *  Breite nicht, und die Zahl am Knopf korrigiert sich nach der Hydration. */
+function useSuggestCap(): number {
+  const subscribe = useCallback((onChange: () => void) => {
+    if (typeof window === "undefined" || !window.matchMedia) return () => {};
+    const mqls = SUGGEST_CAP_STEPS.filter((s) => s.minPx > 0).map((s) => window.matchMedia(`(min-width: ${s.minPx}px)`));
+    for (const m of mqls) m.addEventListener("change", onChange);
+    return () => { for (const m of mqls) m.removeEventListener("change", onChange); };
+  }, []);
+  return useSyncExternalStore(
+    subscribe,
+    () => {
+      if (typeof window === "undefined" || !window.matchMedia) return 4;
+      return (SUGGEST_CAP_STEPS.find((s) => s.minPx === 0 || window.matchMedia(`(min-width: ${s.minPx}px)`).matches) ?? SUGGEST_CAP_STEPS[SUGGEST_CAP_STEPS.length - 1]).cap;
+    },
+    () => 4,
+  );
+}
 
 /**
  * Eine Vorschlagsreihe mit eigenem Umschalter — drei bis fuenf Chips, und auf Wunsch alle.
@@ -56,10 +97,10 @@ export function SuggestRow({
 }) {
   const [offenState, setOffen] = useState(false);
   const loc = useLocaleOptional();
-  const klein = useSmallViewport();
-  const gross = useLargeViewport();
+  const breit = useSuggestCap();
   const offen = offenState || forceOpen;
-  const deckel = tight ? 3 : klein ? 3 : gross ? 5 : 4;
+  // `.suggest-row-tight` deckelt in globals.css fest bei drei, unabhaengig von der Breite.
+  const deckel = tight ? 3 : breit;
   const gesamt = Children.count(children);
   const versteckt = Math.max(0, gesamt - deckel);
   const more = labelMore ?? loc?.t("nav.more") ?? "More";

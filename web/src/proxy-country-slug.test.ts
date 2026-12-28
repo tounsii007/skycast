@@ -50,6 +50,16 @@ const SHAPES = (slug: string) => [
   `/wind-energy/${slug}/ankara`,
   `/faq/${slug}/ankara`,
   `/weather-history/${slug}/ankara`,
+  // Die Reise-Unterhubs: das Land steht an Segment 3, und diese Familie fehlte. Vor dem 04.10.2026
+  // war /beach-weather/country/turkey ein 200 mit null <h1> — ein Soft-404 je abweichender
+  // Schreibweise, weil die Seite nur den Intl-Slug aufloest. Siehe COUNTRY_AT_3_SUBHUB.
+  `/airport-weather/country/${slug}`,
+  `/beach-weather/country/${slug}`,
+  `/best-time-to-visit/country/${slug}`,
+  `/event-weather/country/${slug}`,
+  `/mountains/country/${slug}`,
+  `/ski-weather/country/${slug}`,
+  `/surf-spots/country/${slug}`,
 ];
 
 describe("country slug aliases — the table", () => {

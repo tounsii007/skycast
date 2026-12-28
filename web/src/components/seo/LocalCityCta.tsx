@@ -20,6 +20,7 @@ import { SEO_LANGS } from "@/lib/seo/i18n-seo";
 import { countrySlugFromCode, slugify } from "@/lib/slug";
 import { localizedCity } from "@/lib/place-i18n";
 import type { GeoPlace } from "@/lib/types";
+import { labelSep } from "@/lib/i18n-punctuation";
 
 export function LocalCityCta({ kind, labelKey }: { kind: "pollen" | "air-quality" | "flood-risk" | "river-weather"; labelKey: string }) {
   const { place } = useLocation();
@@ -49,7 +50,7 @@ export function LocalCityCta({ kind, labelKey }: { kind: "pollen" | "air-quality
     <PlaceCtaCard href={target.href} tone={viewIconFor(`/${kind}`)?.tone} className="mb-4">
       {/* The stored place carries the geocoder's name ("Marburg"); on /ar/pollen that stood in Latin
           after an Arabic label. Same lookup the page heading uses for the same place. */}
-      {t(labelKey)}: {localizedCity(target.name, code, target.cc)}
+      {t(labelKey)}{labelSep(code)}{localizedCity(target.name, code, target.cc)}
       {kind === "air-quality" && <LiveAqi lat={place.latitude} lon={place.longitude} locale={code} />}
       {kind === "pollen" && <LivePollen lat={place.latitude} lon={place.longitude} locale={code} />}
     </PlaceCtaCard>

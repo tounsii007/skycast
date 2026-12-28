@@ -82,3 +82,33 @@ export function finalize(warns: Warn[], cap = 6): Warn[] {
   // would mutate the caller's array (a subtle side effect when a source's list is reused).
   return [...warns].sort((a, b) => SEV_RANK[b.severity] - SEV_RANK[a.severity]).slice(0, cap);
 }
+
+// ── Deckung vs. Fehlschlag ──────────────────────────────────────────────────
+//
+// Zwei Zustaende, die bis v1.35.83 beide als „konnte nicht geprueft werden" herauskamen und
+// die der Leser voellig verschieden behandeln muss:
+//
+//   unavailable — es GIBT einen amtlichen Dienst, aber der Abruf kam nicht an. Nochmal
+//                 versuchen kann helfen; die Lage ist unbekannt.
+//   unsupported — fuer diesen Ort gibt es ueberhaupt keinen amtlichen Warndienst, den wir
+//                 erreichen koennen. Nochmal versuchen aendert nichts, und die Abwesenheit
+//                 von Warnungen sagt hier gar nichts ueber das Wetter aus.
+//
+// Ausgeloest wird der zweite Fall an genau zwei Stellen: kein Laenderkuerzel (dann laesst
+// sich gar nicht erst zu einer Quelle routen) und ein Land, das die WMO-Sammelliste nicht
+// fuehrt — die ist der weltweite Auffang hinter allen nationalen Quellen.
+export type WarnStatus = "ok" | "unavailable" | "unsupported";
+
+/** Kein amtlicher Warndienst fuer diesen Ort — ausdruecklich KEIN Abruffehler. */
+export class NoWarningCoverage extends Error {
+  constructor(country?: string) {
+    super(country ? `warning_coverage_unknown: ${country}` : "warning_coverage_unknown");
+    this.name = "NoWarningCoverage";
+  }
+}
+
+/** Erkennt den Fall auch dann, wenn `instanceof` nicht traegt — etwa ueber eine
+ *  Modulgrenze hinweg, die ein Test gemockt hat. Der Name ist der Vertrag. */
+export function isNoWarningCoverage(e: unknown): boolean {
+  return e instanceof NoWarningCoverage || (e instanceof Error && e.name === "NoWarningCoverage");
+}

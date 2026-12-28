@@ -5,6 +5,7 @@
 //
 // A prominent, permanent disclaimer keeps this MODEL guidance clearly separate from — and
 // subordinate to — official flood warnings, with a link to the app's severe-weather warnings.
+import { svCityCopy } from "@/lib/seo/sv-city-copy";
 import { ViewTitle } from "@/components/shell/ViewTitle";
 import { TriangleAlert } from "lucide-react";
 import { Notice } from "@/components/ui/Notice";
@@ -24,7 +25,7 @@ import { localizeWarning } from "@/lib/warn-i18n";
 import { iconFor, SEV_RANK, type Severity } from "@/lib/warnings/types";
 import { fmtNum } from "@/lib/units";
 import { monthName } from "@/lib/seo/month-name";
-import { numRange } from "@/lib/i18n-punctuation";
+import { numRange, labelSep } from "@/lib/i18n-punctuation";
 import { ACCENTS, tint } from "@/lib/colors";
 import { RingGauge } from "@/components/dashboard/MetricViz";
 import { HoverTip } from "@/components/ui/chart-tooltip";
@@ -43,6 +44,28 @@ import { ViewHero } from "@/components/seo/ViewHero";
 import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
+import { deCityCopy } from "@/lib/seo/de-city-copy";
+import { alpineCityCopy } from "@/lib/seo/alpine-city-copy";
+import { frCityCopy } from "@/lib/seo/fr-city-copy";
+import { maghrebCityCopy } from "@/lib/seo/maghreb-city-copy";
+import { nlCityCopy } from "@/lib/seo/nl-city-copy";
+import { fiCityCopy } from "@/lib/seo/fi-city-copy";
+import { plCityCopy } from "@/lib/seo/pl-city-copy";
+import { daCityCopy } from "@/lib/seo/da-city-copy";
+import { jaCityCopy, jaViewH1Klammer } from "@/lib/seo/ja-city-copy";
+import { ptCityCopy } from "@/lib/seo/pt-city-copy";
+import { brCityCopy } from "@/lib/seo/br-city-copy";
+import { lusoCityCopy } from "@/lib/seo/lusofonia-city-copy";
+import { itCityCopy } from "@/lib/seo/it-city-copy";
+import { esCityCopy } from "@/lib/seo/es-city-copy";
+import { elCityCopy } from "@/lib/seo/el-city-copy";
+import { trCityCopy } from "@/lib/seo/tr-city-copy";
+import { ruCityCopy } from "@/lib/seo/ru-city-copy";
+import { usCityCopy } from "@/lib/seo/us-city-copy";
+import { gbCityCopy } from "@/lib/seo/gb-city-copy";
+import { capitalCityCopy } from "@/lib/seo/capital-city-copy";
+import { naCityCopy } from "@/lib/seo/nafrica-en-city-copy";
+import { auCityCopy } from "@/lib/seo/au-city-copy";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
 import { dtf } from "@/lib/intl-cache";
 
@@ -76,6 +99,10 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
   // Themse, 湄公河 …); for a city page, the city's localized name. The river register always sets
   // `slug`, so the dropped request-segment fallback had no live case to cover.
   const cityName = river ? localizedRiverName(city.slug ?? city.name, lang) : localizedCity(city.name, lang, city.countryCode);
+  // Die H1-Klammer trug das LAND; fuer einen japanischen Ort gehoert dort die Praefektur hin.
+  // NUR fuer die Stadtansicht: auf einer FLUSS-Seite ist der Gegenstand der Fluss, und eine
+  // Praefektur hinter einem Flussnamen waere falsch — ein Fluss durchquert mehrere.
+  const h1Land = (river ? undefined : jaViewH1Klammer(cityName, lang, city)) ?? country;
   const prefix = lang === "en" ? "" : `/${lang}`;
   const kp = variant; // "flood" | "river" — page-identity string namespace
   // The two views draw the SAME GloFAS discharge data and frame it differently — /flood-risk
@@ -106,7 +133,7 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
   const otherPath = river ? riverViewPath(otherView, city) : viewPath(otherView, city);
   const basePath = selfPath && `${prefix}${selfPath}`;
   const otherHref = otherPath && `${prefix}${otherPath}`;
-  const h1Text = river ? pv("h1River", { river: cityName }) : pv("h1", { city: cityName, country });
+  const h1Text = river ? pv("h1River", { river: cityName }) : pv("h1", { city: cityName, country: h1Land });
 
   // Shared per-request fetch — generateMetadata already probed this to gate indexability.
   const data = await getFloodCached(city.lat, city.lon);
@@ -151,14 +178,14 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
         .map((d) => {
           const band = floodBandOf(d.max ?? d.median, levels);
           const mid = d.median ?? d.discharge;
-          return `${dayLabel(d.date)}: ${mid != null ? dnum(mid, bcp) : "—"} ${data.units}${d.min != null && d.max != null ? ` (${numRange(dnum(d.min, bcp), dnum(d.max, bcp), lang)})` : ""} — ${h(`risk.${band}`)}`;
+          return `${dayLabel(d.date)}${labelSep(bcp)}${mid != null ? dnum(mid, bcp) : "—"} ${data.units}${d.min != null && d.max != null ? ` (${numRange(dnum(d.min, bcp), dnum(d.max, bcp), lang)})` : ""} — ${h(`risk.${band}`)}`;
         })
         .join(". ")
     : null;
   // Das Monatsmuster als Satz — zwoelf Balken, die sonst nur eine Silhouette sind.
   const seasonText = data.monthlyNormal.some((v) => v != null)
     ? data.monthlyNormal
-        .map((v, i) => `${monthName(bcp, i)}: ${v != null ? dnum(v, bcp) : "—"}${data.monthlyHigh[i] != null ? ` / ${dnum(data.monthlyHigh[i] as number, bcp)}` : ""} ${data.units}`)
+        .map((v, i) => `${monthName(bcp, i)}${labelSep(bcp)}${v != null ? dnum(v, bcp) : "—"}${data.monthlyHigh[i] != null ? ` / ${dnum(data.monthlyHigh[i] as number, bcp)}` : ""} ${data.units}`)
         .join(", ")
     : null;
   // Die 90-Tage-Ganglinie: vorgelesen wird nicht jeder Tag, sondern was man an ihr abliest —
@@ -170,11 +197,19 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
         const hi = pastVals.reduce((a, b) => (b.discharge > a.discharge ? b : a));
         const first = pastVals[0];
         const last = pastVals[pastVals.length - 1];
+        // Alle VIER Satzteile nehmen dieselbe Fuge. Die beiden mittleren hatten ein blankes
+        // Leerzeichen, also rendert Franzoesisch — wo `labelSep` das geschuetzte Leerzeichen
+        // plus Doppelpunkt setzt — eine Haelfte des Satzes nach der Doppelpunktregel und die
+        // andere ganz ohne: „lundi : 120 m³/s. Valeur la plus basse 95 m³/s (mardi)."
+        // Ein Etikett, das unmittelbar an eine Zahl stoesst, liest in allen romanischen
+        // Sprachen wie ein verschluckter Doppelpunkt; im Ungarischen fehlt der Nullkopula
+        // das Bindeglied. Von zwei Gegenlesern unabhaengig gemeldet (fr, hu), beide mit
+        // derselben Abhilfe. Die Etiketten selbst sind richtig — der Befund lag im Code.
         return [
-          `${dayLabel(first.date)}: ${dnum(first.discharge, bcp)} ${data.units}`,
-          `${h("lowest")} ${dnum(lo.discharge, bcp)} ${data.units} (${dayLabel(lo.date)})`,
-          `${h("highest")} ${dnum(hi.discharge, bcp)} ${data.units} (${dayLabel(hi.date)})`,
-          `${dayLabel(last.date)}: ${dnum(last.discharge, bcp)} ${data.units}`,
+          `${dayLabel(first.date)}${labelSep(bcp)}${dnum(first.discharge, bcp)} ${data.units}`,
+          `${h("lowest")}${labelSep(bcp)}${dnum(lo.discharge, bcp)} ${data.units} (${dayLabel(lo.date)})`,
+          `${h("highest")}${labelSep(bcp)}${dnum(hi.discharge, bcp)} ${data.units} (${dayLabel(hi.date)})`,
+          `${dayLabel(last.date)}${labelSep(bcp)}${dnum(last.discharge, bcp)} ${data.units}`,
         ].join(". ");
       })()
     : null;
@@ -279,7 +314,7 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
         )
       : null,
     placeLd(city, prefix, placeLabels(city, lang)),
-    basePath ? webPageLd({ path: basePath, name: river ? pv("h1River", { river: cityName }) : pv("h1", { city: cityName, country }), description: pv("metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: bcp }) : null,
+    basePath ? webPageLd({ path: basePath, name: river ? pv("h1River", { river: cityName }) : pv("h1", { city: cityName, country: h1Land }), description: pv("metaDesc", { city: cityName, country }), dateModified: updatedIso, inLanguage: bcp }) : null,
     basePath
       ? datasetLd({
           name: river ? pv("metaTitleRiver", { river: cityName }) : pv("metaTitle", { city: cityName }),
@@ -299,8 +334,8 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
   // outlook (movement toward the flood thresholds), river-weather leads with the seasonal pattern
   // (what the river is typically like now), then the other follows.
   const secEnsemble = (
-    <section key="ensemble" className="rounded-3xl glass p-5" aria-label={h("ensembleSection")}>
-      <h2 className="mb-1 text-sm font-semibold text-ink">{h("ensembleSection")}</h2>
+    <section key="ensemble" className="rounded-3xl glass p-5" aria-labelledby="river-flood-ensemble-section">
+      <h2 id="river-flood-ensemble-section" className="mb-1 text-sm font-semibold text-ink">{h("ensembleSection")}</h2>
       <p className="mb-3 text-[12px] leading-relaxed text-ink-dim">{hasFan ? h("ensembleFanNote") : h("ensembleNote")}</p>
       {hasFan ? (
         <EnsembleFanChart dates={members!.dates} members={members!.members} bcp={bcp} unit={data.units} medianLabel={h("median")} membersLabel={h("members")} rangeLabel={h("range")} />
@@ -313,8 +348,8 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
     </section>
   );
   const secSeason = (
-    <section key="season" className="rounded-3xl glass p-5" aria-label={h("seasonSection")}>
-      <h2 className="mb-1 text-sm font-semibold text-ink">{h("seasonSection")}</h2>
+    <section key="season" className="rounded-3xl glass p-5" aria-labelledby="river-flood-season-section">
+      <h2 id="river-flood-season-section" className="mb-1 text-sm font-semibold text-ink">{h("seasonSection")}</h2>
       <p className="mb-3 text-[12px] leading-relaxed text-ink-dim">{h("seasonNote", { start: data.climoStartYear, end: data.climoEndYear })}</p>
       <MonthlyFlowChart
         monthlyNormal={data.monthlyNormal}
@@ -333,6 +368,130 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
 
   // Evergreen, per-place context (place-sun-geometry.ts) — see city-vertical-context.ts.
   const sunContext = cityVerticalContext("flood", lang as never, city);
+  // Deutscher Zusatzabsatz, nur für deutsche Orte auf der deutschen Fassung dieser Seite
+  // (lib/seo/de-city-copy). Gibt überall sonst undefined zurück; ViewProse verwirft das.
+  const deContext = deCityCopy("flood", lang, city);
+  // Alpenraum-Zusatzabsatz fuer die Schweiz, Oesterreich und Liechtenstein (lib/seo/alpine-city-copy):
+  // Deutsch fuer alle drei, Franzoesisch nur fuer die Schweiz. Die drei fallen durch das deutsche
+  // Tor (verlangt DE) wie durch das franzoesische (verlangt FR); hier bekommen sie ihren eigenen.
+  // Ueberall sonst undefined, und ViewProse verwirft das.
+  const alpineContext = alpineCityCopy(variant === "river" ? "river" : "flood", lang, city);
+  // English extra paragraph, only for US places on the English version of
+  // this page (lib/seo/us-city-copy). Undefined everywhere else, and the
+  // caller drops that, so at worst a paragraph is missing.
+  // The VARIANT, not a hard-wired "flood": this component renders both /flood-risk and
+  // /river-weather, and passing "flood" on both handed every visitor to /river-weather/<city> a
+  // flood-risk paragraph. A reading fix rather than a ranking one — /river-weather consolidates
+  // its ranking signals onto the flood-risk twin by cross-canonical — but it was the wrong text
+  // for the page over 1,944 US places. Five layers below already do this; eleven still do not.
+  const usContext = usCityCopy(variant === "river" ? "river" : "flood", lang, city);
+  // English paragraph for UK places on the English version of this page only
+  // (lib/seo/gb-city-copy). It speaks this view's own MEASURED BRITISH product word, which is
+  // not always the American one — "rain radar" rather than "radar", birch and grass rather
+  // than ragweed, fourteen days rather than ten — and it names the county and the nation, which
+  // every competitor title carries and ours carried nowhere. Undefined everywhere else,
+  // including London, which capital-city-copy already owns, and the caller drops that.
+  const gbContext = gbCityCopy(variant === "river" ? "river" : "flood", lang, city);
+  // English paragraph for the world's capitals and the curated world cities, on the English
+  // version of this page only (lib/seo/capital-city-copy). It speaks this view's own measured
+  // English product word and names the country, which Trends ranks as a primary query modifier
+  // ("portugal lisbon weather" at 100). Undefined everywhere else — including US places, which
+  // us-city-copy above already owns — and ViewProse drops that.
+  // KEYED OFF THE VARIANT, not fixed to "flood". /river-weather and /flood-risk are two
+  // indexable families rendered by this one component, and with a fixed key both printed the
+  // identical paragraph — the river page's subject is the river, the flood page's is the risk.
+  // The sibling language layers above still share theirs; that is their call to make, not a
+  // change to slip in here.
+  const capContext = capitalCityCopy(variant === "river" ? "river" : "flood", lang, city);
+  // And the same for Egypt, Libya, Mauritania and Western Sahara, on the English page: the
+  // paragraph names the governorate or district — which every competitor carries in its title
+  // and which appears nowhere on our pages — and the word this view actually owns. The gate is
+  // English PLUS one of those four countries, so it cannot fire anywhere else, and the capital
+  // layer above keeps Cairo, Tripoli, Nouakchott and Laayoune. See lib/seo/nafrica-en-city-copy.
+  const naContext = naCityCopy(variant === "river" ? "river" : "flood", lang, city);
+  // And the same for Australian places on the English version of this page
+  // (lib/seo/au-city-copy). It speaks this view's own MEASURED AUSTRALIAN product word —
+  // "bushfire" rather than "wildfire", "flood map", "rain radar" and its loop, "UV rating",
+  // "rainfall totals" — and names the state, which every national competitor's title carries
+  // and ours carried nowhere. Undefined everywhere else, including the capitals layer's own
+  // places, which now refuses Australia; ViewProse drops undefined.
+  const auContext = auCityCopy(variant === "river" ? "river" : "flood", lang, city);
+  // Paragraphe français, uniquement pour les communes françaises sur la version
+  // française de cette page (lib/seo/fr-city-copy). undefined partout ailleurs, et
+  // l'appelant l'écarte, donc au pire il manque un paragraphe.
+  const frContext = frCityCopy("flood", lang, city);
+  // Et le paragraphe français des villes du Maghreb, même porte et même raison : langue `fr`
+  // ET Maroc, Algérie ou Tunisie. Il nomme la région, la wilaya ou le gouvernorat — l'entité
+  // par laquelle ce marché trie ses lieux — et le mot propre à cette vue. Voir
+  // lib/seo/maghreb-city-copy. Les deux portes françaises sont disjointes par construction :
+  // fr-city-copy exige un territoire français, celle-ci les exclut.
+  // …et `variant` est PASSÉ. Ce composant rend deux pages indexées, /flood-risk et
+  // /river-weather, et onze des douze couches de langue appellent ici « flood » en dur — les
+  // deux pages portent alors le même paragraphe au caractère près (mesuré le 08.10.2026 sur
+  // Vérone). La ligne de capitalCityCopy plus haut fait déjà la distinction ; celle-ci aussi.
+  const maghrebContext = maghrebCityCopy(variant === "river" ? "river" : "flood", lang, city);
+  const ptContext = ptCityCopy("flood", lang, city);
+  const brContext = brCityCopy("flood", lang, city);
+  const lusoContext = lusoCityCopy("flood", lang, city);
+  // E lo stesso per le localita italiane sulla versione italiana: il paragrafo nomina la
+  // regione — l'entita con cui il mercato italiano ordina i luoghi — e parla la parola
+  // italiana misurata di questa vista. Vedi lib/seo/it-city-copy.
+  // …e `variant` va PASSATO. Questo componente rende due pagine indicizzate, /flood-risk e
+  // /river-weather; con `"flood"` fisso le due portavano lo stesso paragrafo, carattere per
+  // carattere (misurato l'08.10.2026 su Verona). La riga di capitalCityCopy qui sopra lo
+  // faceva già giusto. Gli altri dieci strati hanno ancora la costante: l'incarico in corso è
+  // l'italiano, quindi qui si corregge solo questa riga, e il difetto degli altri è annotato.
+  const itContext = itCityCopy(variant === "river" ? "river" : "flood", lang, city);
+  // Nederlandse alinea, uitsluitend voor plaatsen in Nederland op de Nederlandse versie
+  // van deze pagina (lib/seo/nl-city-copy). Overal elders undefined, en de aanroeper laat
+  // haar dan weg — in het slechtste geval ontbreekt er dus een alinea.
+  const nlContext = nlCityCopy("flood", lang, city);
+  // Polski akapit, wyłącznie dla polskich miejscowości na polskiej wersji tej strony
+  // (lib/seo/pl-city-copy). Wszędzie indziej undefined, a wywołujący wtedy go pomija — w
+  // najgorszym razie brakuje więc akapitu, nigdy nie pojawia się akapit błędny.
+  const plContext = plCityCopy("flood", lang, city);
+  // Finnischer Absatz, nur fuer finnische Orte auf der finnischen Fassung dieser Seite
+  // (lib/seo/fi-city-copy). Die gemeinsame finnische Reihe sagt „16 päivän ennuste" — ein
+  // Horizontwort, das in NULL von 199 gemessenen Autovervollstaendigungslisten vorkommt;
+  // gesucht werden 10 vrk und 15 vrk. undefined ueberall sonst, und ViewProse verwirft das.
+  const fiContext = fiCityCopy("flood", lang, city);
+  // Dansk afsnit, kun for danske steder paa den danske udgave. STYRET AF VARIANTEN, ligesom
+  // den italienske linje ovenfor: /river-weather og /flood-risk er to indekserbare familier,
+  // som denne ene komponent render, og med en fast noegle ville de baere samme afsnit tegn
+  // for tegn. De oevrige ti lag har stadig konstanten; det er noteret, ikke rettet her.
+  const daContext = daCityCopy(variant === "river" ? "river" : "flood", lang, city);
+  // Y el párrafo español para los municipios españoles, con la misma puerta: lengua `es`
+  // Y país ES. Fuera de ahí devuelve undefined y ViewProse lo descarta.
+  const esContext = esCityCopy("flood", lang, city);
+  // Japanischer Absatz, nur fuer japanische Orte auf der japanischen Fassung
+  // (lib/seo/ja-city-copy). Die gemeinsame Vorlage sagte 16日間 — ein Fenster, das in
+  // NULL von 132 gemessenen Autovervollstaendigungslisten vorkommt. undefined
+  // ueberall sonst, und ViewProse verwirft das.
+  const jaContext = jaCityCopy("flood", lang, city);
+  // Και το ίδιο για τους ελληνικούς τόπους στην ελληνική έκδοση. Η παράγραφος ηλιακής
+  // γεωμετρίας βγαίνει από το γεωγραφικό πλάτος ΜΟΝΟ, άρα δύο πόλεις στον ίδιο παράλληλο
+  // έμπαιναν στα αποτελέσματα με την ίδια περίοδο και χωρίς καμία ελληνική λέξη του
+  // αντικειμένου. Ο νομός, ο τύπος κλίματος και η λέξη της όψης μπαίνουν από εδώ.
+  // undefined σε κάθε άλλη γλώσσα και κάθε άλλη χώρα. Δες lib/seo/el-city-copy.
+  const elContext = elCityCopy("flood", lang, city);
+  // Und der russische Absatz fuer russische Orte auf der russischen Fassung. Derselbe
+  // Grund wie bei den Schwesterschichten und ein eigener dazu: der sonnengeometrische
+  // Absatz kommt aus dem BREITENGRAD allein, und 767 von 813 russischen Seiten druckten
+  // ihren Ortsnamen ueberdies LATEINISCH. Tor: Sprache `ru` UND Land RU. Siehe
+  // lib/seo/ru-city-copy; ueberall sonst undefined, und ViewProse verwirft das.
+  const ruContext = ruCityCopy(variant === "river" ? "river" : "flood", lang, city);
+  // Och den svenska paragrafen, för svenska orter på den svenska versionen av den här sidan
+  // (lib/seo/sv-city-copy). Den talar vyns egna MÄTTA svenska produktord — `regnradar`,
+  // `pollenprognos` med björkens årscykel i stället för en uppräkning av datalagren,
+  // i stället för `klimat`, `soltimmar` med december som det ord marknaden faktiskt lägger
+  // till — och den nämner LÄNET, som varje svensk konkurrent bär och som våra sidor inte
+  // nämnde någonstans i löpande text. undefined överallt annars, Finland och Åland
+  // inräknade, och ViewProse kastar bort det.
+  const svContext = svCityCopy("flood", lang, city);
+  // Ve Turk yerlerinin Turkce sayfasi. Bu gorunumler bugune kadar enlemden turetilmis
+  // ORTAK bir paragrafi tasiyordu — iki sayisi degismis ayni cumle. undefined her baska
+  // dil ve ulkede atlanir. Bkz. lib/seo/tr-city-copy.
+  const trContext = trCityCopy(variant === "river" ? "river" : "flood", lang, city);
   return (
     <AdsAllowedProvider value={secondaryIndexable}>
     <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6">
@@ -401,8 +560,8 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
       </Notice>
 
       {/* RISK / FLOW STATUS */}
-      <section className="rounded-3xl glass p-5" aria-label={pv("riskSection")}>
-        <h2 className="mb-4 text-sm font-semibold text-ink">{pv("riskSection")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="river-flood-risk-section">
+        <h2 id="river-flood-risk-section" className="mb-4 text-sm font-semibold text-ink">{pv("riskSection")}</h2>
         <div className="flex items-center gap-4">
           <HoverTip
             className="shrink-0"
@@ -423,8 +582,8 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
       </section>
 
       {/* CURRENT LEVEL + SCALE */}
-      <section className="rounded-3xl glass p-5" aria-label={h("currentSection")}>
-        <h2 className="mb-4 text-sm font-semibold text-ink">{h("currentSection")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="river-flood-current-section">
+        <h2 id="river-flood-current-section" className="mb-4 text-sm font-semibold text-ink">{h("currentSection")}</h2>
         {/* Zwei Spalten am Telefon wie "Heute"; der aktuelle Abfluss fuellt dort die erste
             Zeile allein (22.09.2026 — vorher drei Kacheln einzeln in voller Breite). */}
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
@@ -437,7 +596,7 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
             <div className="tnum mt-1 text-2xl font-semibold" style={{ color: dev == null || Math.abs(dev) < 10 ? ACCENTS.info : dev > 0 ? ACCENTS.warn : ACCENTS.good }}>
               {dev == null ? "—" : `${dev > 0 ? "+" : ""}${round(dev)}%`}
             </div>
-            {data.seasonalNormal != null && <div className="mt-0.5 text-[11px] text-ink-dim tnum">{h("seasonalNormal")}: {dnum(data.seasonalNormal, bcp)} {data.units}</div>}
+            {data.seasonalNormal != null && <div className="mt-0.5 text-[11px] text-ink-dim tnum">{h("seasonalNormal")}{labelSep(bcp)}{dnum(data.seasonalNormal, bcp)} {data.units}</div>}
           </div>
           <div className="metric-tile px-3.5 py-3">
             <div className="text-[11px] font-medium text-ink-dim">{h("percentile")}</div>
@@ -463,8 +622,8 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
       </section>
 
       {/* TREND */}
-      <section className="rounded-3xl glass p-5" aria-label={h("trendSection")}>
-        <h2 className="mb-4 text-sm font-semibold text-ink">{h("trendSection")}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="river-flood-trend-section">
+        <h2 id="river-flood-trend-section" className="mb-4 text-sm font-semibold text-ink">{h("trendSection")}</h2>
         {/* Ein Raster ueber die volle Breite statt drei 112-px-Kacheln, die links klebten und am
             Telefon zu 2 + 1 umbrachen (22.09.2026). */}
         <div className="grid grid-cols-3 gap-2.5">
@@ -496,8 +655,8 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
 
       {/* METEOROLOGICAL DRIVERS — the "why" behind the discharge (rain / soil / snow). */}
       {drivers && (
-        <section className="rounded-3xl glass p-5" aria-label={h("driverSection")}>
-          <h2 className="mb-1 text-sm font-semibold text-ink">{h("driverSection")}</h2>
+        <section className="rounded-3xl glass p-5" aria-labelledby="river-flood-driver-section">
+          <h2 id="river-flood-driver-section" className="mb-1 text-sm font-semibold text-ink">{h("driverSection")}</h2>
           <p className="mb-3 text-[12px] leading-relaxed text-ink-dim">{h("driverNote")}</p>
           {/* Die Kacheln sind bedingt (Schnee nur mit Schneedecke) — eine ungerade letzte fuellt
               am Telefon beide Spalten, per Selektor statt per Zaehlung. */}
@@ -545,14 +704,17 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
       {/* MORE FOR THIS CITY */}
       <ExploreMore heading={ps(lang, "common.exploreMore")}>
         <ExploreGroup label={ps(lang, "common.moreFor", { city: cityName })}>
-          {/* The hydrology twin leads — it is the closest sibling of this page's intent, and the
-              shared cluster deliberately carries neither /flood-risk nor /river-weather. */}
+          {/* The hydrology twin leads — it is the closest sibling of this page's intent. Der
+              gemeinsame Cluster fuehrt seit dem 10.10.2026 /flood-risk fuer jede ANDERE Seite,
+              hier aber auf beiden Varianten ausgeschlossen: auf der flood-Variante waere es die
+              Selbstverlinkung, auf der river-Variante ein zweiter Chip auf dasselbe Canonical,
+              das diese Zeile schon verlinkt. /river-weather steht weiterhin in keinem Cluster. */}
           {otherHref && (
             <Link href={otherHref} className="chip">{ps(lang, variant === "flood" ? "common.riverWeather" : "common.floodRisk")}</Link>
           )}
           {/* A CURATED RIVER is not a place and has no per-city verticals — only the city form of
               this page gets the cluster. */}
-          {!river && cityMoreForLinks(city, lang).map((l) => (
+          {!river && cityMoreForLinks(city, lang, "flood-risk").map((l) => (
             <Link key={l.view} href={l.href} className="chip">{l.label}</Link>
           ))}
           {river && (
@@ -579,7 +741,7 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
 
 
       {/* This place's own paragraphs, moved here from under the hero (v1.26.11): see ViewProse. */}
-      <ViewProse paragraphs={[sunContext]} />
+      <ViewProse paragraphs={[sunContext, deContext, alpineContext, usContext, gbContext, frContext, maghrebContext, ptContext, brContext, lusoContext, capContext, naContext, auContext, nlContext, plContext, fiContext, itContext, esContext, jaContext, elContext, ruContext, svContext, trContext, daContext]} />
       <FaqList faqs={faqs} lang={lang} />
       <AdBanner />
       <AdMobileBanner />

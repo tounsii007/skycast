@@ -119,7 +119,7 @@ export async function localReverseGeocode(lat: number, lon: number, lang = "en")
           // BigDataCloud distinguished `city` (municipality) from `locality` (finer settlement).
           // Our store has one name per row, so both carry it — callers reading either keep working.
           locality: city,
-          principalSubdivision: localizedRegion(region ?? undefined, lang),
+          principalSubdivision: localizedRegion(region ?? undefined, lang, place.countryCode),
           countryName: localizedCountry(place.countryCode, lang),
           countryCode: place.countryCode,
         };

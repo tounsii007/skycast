@@ -57,7 +57,9 @@ function skiRelated(ctx: { countryCc?: string; continentKey?: string }): Related
     .map((slug) => ({ slug, region: SLUG_REGION[slug], count: by.get(SLUG_REGION[slug])?.length ?? 0 }))
     .filter((c) => c.count >= SKI_CONTINENT_MIN)
     .map((c) => ({ key: REGION_KEY[c.region], slug: c.slug, count: c.count }));
-  return buildRelatedHubs({ countryHubs, continentHubs, ctx });
+  // Dieselbe Einteilung, aus der die Kontinentseite ihre Resorts zaehlt (lib/travel), nicht die
+  // von lib/continents — sonst stuende ein Land unter einem Kontinent, dessen Liste es nicht fuehrt.
+  return buildRelatedHubs({ countryHubs, continentHubs, ctx, continentKeyOfCc: (cc) => { const r = continentOf(cc); return r ? REGION_KEY[r] : null; } });
 }
 
 /** Title + description for a ski region hub (hubStrings has no {token} interpolation). */
@@ -86,6 +88,11 @@ export function countrySkiHub(slug: string, lang: PageLang): SkiRegionData | nul
   if (resorts.length < SKI_COUNTRY_MIN) return null;
   return { regionName: localizedCountry(cc, lang, countryName(cc)), resorts, showCountry: false, related: skiRelated({ countryCc: cc }), latSpan: latSpanOf(resorts, lang) };
 }
+
+/** Jeder Kontinent-Slug, den diese Vertikale UEBERHAUPT bedienen kann — die Vokabel-Liste, nicht
+ *  die der Seiten, die das Mengentor passieren. `lib/seo/subhub-vocab.ts` haelt dieselbe Liste als
+ *  reine Zeichenketten fuer den Proxy nach; `subhub-vocab.test.ts` haelt beide gleich. */
+export const SKI_CONTINENT_SLUGS: readonly string[] = Object.keys(SLUG_REGION);
 
 export function skiContinentParams(): Array<{ continent: string }> {
   const by = resortsByRegion();

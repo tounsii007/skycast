@@ -11,6 +11,7 @@ export const metadata: Metadata = localizedViewMetadata({
   titleKey: "page.airQualityTitle",
   descKey: "page.airQualityDesc",
   path: "/air-quality",
+  metaTitleView: "air",
   hasChildren: true,
   ogEyebrow: "Air Quality",
   ogSubtitle: "EAQI · PM2.5 · health read · 24-h trend",

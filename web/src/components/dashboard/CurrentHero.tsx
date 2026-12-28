@@ -218,7 +218,7 @@ export function CurrentHero({ compact = false }: { compact?: boolean } = {}) {
 
   // The displayed city name (localized + canonical) — reused for the heading and to
   // decide whether the region line would just repeat it (city-states).
-  const heroCity = localizedCity(canonicalCityName(place.name, { admin1: place.admin1, countryCode: place.countryCode, lon: place.longitude }), code);
+  const heroCity = localizedCity(canonicalCityName(place.name, { admin1: place.admin1, countryCode: place.countryCode, lon: place.longitude }), code, place.countryCode);
 
   // Die Farbwelt — dieselbe Tabelle, aus der die Ortsseite liest. §43: Startseite und
   // Ortsseite duerfen nicht wie zwei verschiedene Apps aussehen.
@@ -283,7 +283,7 @@ export function CurrentHero({ compact = false }: { compact?: boolean } = {}) {
         // Flaechen an genau der Stelle verschieden aus, an der §43 sie gleich haben will.
         flag={<Flag code={place.countryCode} className="size-5 shrink-0 rounded-[3px]" />}
         place={[heroCity, placeContext(place)].filter(Boolean).join(", ")}
-        placeContext={[regionIfNotCity(place.admin1, heroCity, code), localizedCountry(place.countryCode, code, place.country)].filter(Boolean).join(", ")}
+        placeContext={[regionIfNotCity(place.admin1, heroCity, code, place.countryCode), localizedCountry(place.countryCode, code, place.country)].filter(Boolean).join(", ")}
         timeLabel={`${dateStr} · ${timeStr} ${t("lbl.local")}`}
         temperature={fmtTemp(c.temperature, units, false, tag)}
         temperatureUnit={u}

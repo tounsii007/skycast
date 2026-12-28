@@ -49,7 +49,12 @@ export function SummitProfile({
   const fzY = freezingLevelM != null ? Math.min(baseY, Math.max(peakY - 6, yOf(freezingLevelM))) : null;
   const rock = "#6b7280";
   const rockDark = "#4b5563";
-  const cold = "#7fb2ff";
+  // Die Farbe der Nullgradgrenze — Linie UND Beschriftung. Als Theme-Marke, nicht als Hex:
+  // `#7fb2ff` auf dem hellen Glas ergab fuer die 10-px-Beschriftung 1,93:1, und zwar auf jedem
+  // der 1.410 Querschnitte (gemessen 04.10.2026). Im dunklen Thema war derselbe Wert in
+  // Ordnung, weshalb es nur im hellen auffiel — und nur, wenn man SVG-Text mitmisst, was eine
+  // Sonde auf `span, div, p` nicht tut.
+  const cold = "var(--color-frost)";
   const snow = "#eaf2ff";
 
   return (

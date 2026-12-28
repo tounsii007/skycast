@@ -37,7 +37,7 @@ const BASE: Record<string, Record<string, string>> = {
     "beach.continent.oceania": "Oceania",
     "beach.faqTitle": "Frequently asked questions",
     "beach.faqQ1": "Which beach has the best weather right now?",
-    "beach.faqA1": "Every beach in the list carries a live swim-comfort score built from sea temperature, waves, wind and UV, so you can see at a glance which of the world's top beaches has the best conditions today — then open any one for the full marine forecast.",
+    "beach.faqA1": "Every beach page carries a live swim-comfort score built from sea temperature, waves, wind and UV. The row at the top of this page samples beaches worldwide and lists them warmest water first, so you can see at a glance where the sea is most inviting today.",
     "beach.faqQ2": "What does the swim-comfort score mean?",
     "beach.faqA2": "It blends air and sea temperature, cloud cover and wave height into a single 0–100 rating for how pleasant a beach day is right now — higher means warmer, calmer and sunnier.",
     "beach.faqQ3": "How often is the beach weather updated?",
@@ -100,7 +100,7 @@ const BASE: Record<string, Record<string, string>> = {
     "cmp.metaTitle": "Compare Weather — Two Cities Side by Side",
     "cmp.metaDesc": "Compare the weather of any two cities side by side: temperature, rain, sunshine, humidity and the best time to visit — live now and month by month.",
     "cmp.h1": "Compare the Weather of Two Cities",
-    "cmp.intro": "Put any two cities side by side and see which has the better weather — live conditions now, plus a month-by-month climate comparison for temperature, rain and sunshine.",
+    "cmp.intro": "Put any two cities side by side and see which has the better weather — live conditions now, plus a month-by-month climate comparison for temperature and rain.",
     "cmp.crumb": "Compare",
     "cmp.ctaTitle": "Compare your location",
     "cmp.ctaText": "Start from where you are — compare your current city against a popular destination.",
@@ -113,7 +113,7 @@ const BASE: Record<string, Record<string, string>> = {
     "cmp.dimSun": "Sunshine",
     "cmp.dimSunD": "Cloud cover and sunshine, so you can chase the clearer skies.",
     "cmp.dimHumidity": "Humidity",
-    "cmp.dimHumidityD": "How muggy or dry each place feels, via humidity and dew point.",
+    "cmp.dimHumidityD": "How muggy or dry each place feels, via humidity.",
     "cmp.dimBestTime": "Best time to visit",
     "cmp.dimBestTimeD": "The ideal travel months for each city, compared at a glance.",
     "cmp.dimMonthly": "Month by month",
@@ -192,7 +192,7 @@ const BASE: Record<string, Record<string, string>> = {
     "beach.continent.oceania": "Ozeanien",
     "beach.faqTitle": "Häufige Fragen",
     "beach.faqQ1": "Welcher Strand hat gerade das beste Wetter?",
-    "beach.faqA1": "Jeder Strand in der Liste trägt einen Live-Badekomfort-Score aus Wassertemperatur, Wellen, Wind und UV – so siehst du auf einen Blick, welcher der Top-Strände der Welt heute die besten Bedingungen hat, und öffnest ihn für die vollständige Meeres-Vorhersage.",
+    "beach.faqA1": "Jede Strandseite trägt einen Live-Badekomfort-Score aus Wassertemperatur, Wellen, Wind und UV. Die Reihe oben auf dieser Seite greift Strände aus aller Welt heraus und sortiert sie nach der wärmsten Wassertemperatur – so siehst du auf einen Blick, wo das Meer heute am einladendsten ist.",
     "beach.faqQ2": "Was bedeutet der Badekomfort-Score?",
     "beach.faqA2": "Er verbindet Luft- und Wassertemperatur, Bewölkung und Wellenhöhe zu einer einzigen 0–100-Bewertung dafür, wie angenehm ein Strandtag gerade ist – höher heißt wärmer, ruhiger und sonniger.",
     "beach.faqQ3": "Wie oft wird das Strandwetter aktualisiert?",
@@ -255,7 +255,7 @@ const BASE: Record<string, Record<string, string>> = {
     "cmp.metaTitle": "Wetter vergleichen – zwei Städte nebeneinander, Monat für Monat",
     "cmp.metaDesc": "Vergleiche das Wetter zweier Städte direkt nebeneinander: Temperatur, Regen, Sonne, Luftfeuchtigkeit und beste Reisezeit – live und Monat für Monat.",
     "cmp.h1": "Das Wetter zweier Städte vergleichen",
-    "cmp.intro": "Stelle zwei beliebige Städte nebeneinander und sieh, welche das bessere Wetter hat – aktuelle Bedingungen plus ein Monat-für-Monat-Klimavergleich für Temperatur, Regen und Sonne.",
+    "cmp.intro": "Stelle zwei beliebige Städte nebeneinander und sieh, welche das bessere Wetter hat – aktuelle Bedingungen plus ein Monat-für-Monat-Klimavergleich für Temperatur und Regen.",
     "cmp.crumb": "Vergleich",
     "cmp.ctaTitle": "Deinen Standort vergleichen",
     "cmp.ctaText": "Starte von deinem Standort – vergleiche deine aktuelle Stadt mit einem beliebten Reiseziel.",
@@ -268,7 +268,7 @@ const BASE: Record<string, Record<string, string>> = {
     "cmp.dimSun": "Sonnenschein",
     "cmp.dimSunD": "Bewölkung und Sonne – so findest du den klareren Himmel.",
     "cmp.dimHumidity": "Luftfeuchtigkeit",
-    "cmp.dimHumidityD": "Wie schwül oder trocken sich jeder Ort anfühlt – über Feuchte und Taupunkt.",
+    "cmp.dimHumidityD": "Wie schwül oder trocken sich jeder Ort anfühlt – über Feuchte.",
     "cmp.dimBestTime": "Beste Reisezeit",
     "cmp.dimBestTimeD": "Die idealen Reisemonate beider Städte auf einen Blick verglichen.",
     "cmp.dimMonthly": "Monat für Monat",
@@ -393,6 +393,28 @@ export function hasHubLocale(lang: string): boolean {
  *
  * `vars` is optional, so the 35 call sites that pass a plain key are unaffected.
  */
+/**
+ * Derselbe Nachschlag OHNE die Klammer — fuer Aufrufer, die den Titel selbst budgetieren.
+ *
+ * `hubStrings` klammert jeden Titelschluessel auf das Koerperbudget von 49 Spalten, weil die
+ * Titelvorlage " — Weathervio" anfuegt. Das ist fuer die meisten Seiten richtig und fuer die
+ * Verzeichnis-Hubs falsch: deren uebersetzter Titel traegt den Suchbegriff im SCHWANZ, und die
+ * Klammer wirft genau den weg.
+ *
+ * Gemessen an der Produktion am 02.10.2026: `dir.metaTitle` steht in 34 Sprachen als
+ * „Weather by City — City Directory for Every Country" (49 Spalten) in der Tabelle — ausgeliefert
+ * wurde „Weather by City — Weathervio", also 30 Zeichen, der halbe Platz leer und kein einziger
+ * Begriff aus dem Schwanz. Nicht die Uebersetzung fehlte, die Klammer hat sie abgeschnitten.
+ *
+ * Der Aufrufer nimmt dann `absoluteTitle`: das budgetiert den eigenen Text auf die volle
+ * SERP-Breite und haengt die Marke nur an, wenn sie noch passt. Dieselbe Entscheidung wie in
+ * components/seo/ActivityRanking, dort steht die Messung dahinter.
+ */
+export function hubStringRaw(lang: string, key: string): string {
+  const M = T[hasHubLocale(lang) ? lang : "en"];
+  return M[key] ?? T.en[key] ?? key;
+}
+
 export function hubStrings(lang: string) {
   const M = T[hasHubLocale(lang) ? lang : "en"];
   const EN = T.en;
@@ -402,4 +424,26 @@ export function hubStrings(lang: string) {
     else if (vars) for (const k in vars) s = s.split(`{${k}}`).join(String(vars[k]));
     return maybeClampTitle(key, s, entityOf(vars));
   };
+}
+
+/**
+ * „25 Straende" in der Seitensprache — die ZAHL ALLEIN hat keinen Gegenstand.
+ *
+ * Befund vom 04.10.2026 auf /de/beach-weather: jede der 178 Laenderkarten traegt oben rechts
+ * ein Wellensymbol und eine Zahl, sonst nichts. Ein Screenreader liest dort „Ägypten 25" — 25
+ * was? Das Symbol ist `aria-hidden`, wie es sich fuer ein Symbol gehoert, und damit ist die
+ * Zahl nackt (SC 1.3.1: was das Bild sagt, muss auch im Text stehen).
+ *
+ * KEINE NEUE UEBERSETZUNG. Dieselbe Seite schreibt zwei Bildschirme weiter oben
+ * `beach.countCountries` — „{countries} Länder · {beaches} Strände" —, und in allen 34
+ * Sprachen trennt derselbe Mittelpunkt zwei fuer sich stehende Haelften: „الشواطئ: {beaches}",
+ * „pláže: {beaches}", 「{beaches}ビーチ」, „{beaches} 个海滩". Also wird die Haelfte mit
+ * `{beaches}` genommen statt ein 35. Wort erfunden. `hub-i18n.beach-count.test.ts` prueft
+ * Sprache fuer Sprache, dass die Teilung genau eine solche Haelfte ergibt.
+ */
+export function beachCountLabel(lang: string, n: number): string {
+  const raw = hubStrings(lang)("beach.countCountries");
+  const half = raw.split("·").map((s) => s.trim()).find((s) => s.includes("{beaches}"));
+  // Ohne Mittelpunkt (oder ohne Platzhalter) lieber die Zahl allein als ein halber Satz.
+  return half ? half.split("{beaches}").join(String(n)) : String(n);
 }

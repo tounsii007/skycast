@@ -22,7 +22,7 @@ const stripes = [
 
 describe("WarmingStripes", () => {
   it("exposes the per-year annual means as an sr-only table", () => {
-    const html = renderToStaticMarkup(<WarmingStripes stripes={stripes} ariaLabel="Warming trend" firstLabel="2000" lastLabel="2002" />);
+    const html = renderToStaticMarkup(<WarmingStripes stripes={stripes} ariaLabel="Warming trend" firstLabel="2000" lastLabel="2002" tag="en" />);
     expect(html).toContain("sr-only");
     expect(html).toContain("<caption>Warming trend</caption>");
     expect(html).toContain(">2000</th>");
@@ -32,7 +32,7 @@ describe("WarmingStripes", () => {
   });
 
   it("labels the visual stripe band as a single role=img", () => {
-    const html = renderToStaticMarkup(<WarmingStripes stripes={stripes} ariaLabel="Warming trend" firstLabel="2000" lastLabel="2002" />);
+    const html = renderToStaticMarkup(<WarmingStripes stripes={stripes} ariaLabel="Warming trend" firstLabel="2000" lastLabel="2002" tag="en" />);
     expect(html).toContain('role="img"');
     expect(html).toContain('aria-label="Warming trend"');
   });

@@ -44,13 +44,22 @@ describe("cityVerticalLinks", () => {
     expect(cityVerticalLinks(village, "de")).toEqual([]);
   });
 
-  // GSC 16.09.2026: 60,721 URLs "Excluded by noindex", 169 of 180 samples localized twins. A 77k
-  // town's German vertical pages answer noindex (localized floor 500k), so a German page must not
-  // link them — while its English page, which IS indexable, keeps every chip.
-  it("gates by the page LANGUAGE: a 77k town gets no localized vertical links, its English page does", () => {
-    expect(cityVerticalLinks(marburg, "de")).toEqual([]);
+  // GSC 16.09.2026: 60,721 URLs "Excluded by noindex", 169 of 180 samples localized twins — ein
+  // Verweis auf eine noindex-Seite hilft ihr nicht, er laedt Googlebot nur ein.
+  //
+  // SEIT 02.10.2026 entscheidet nicht mehr „lokalisiert ja/nein", sondern ob die Sprache die
+  // Sprache VOR ORT ist (lang-country.ts). Marburg ist eine DEUTSCHE Stadt ueber 50k: „Regenradar
+  // Marburg" ist eine echte deutsche Anfrage, die deutsche Seite ist indexierbar und wird
+  // verlinkt. Die 500k-Schranke gilt unveraendert fuer jede FREMDE Sprache — und genau das ist
+  // der Fall, fuer den sie geschrieben wurde.
+  it("gates by the page LANGUAGE: die Sprache vor Ort wird verlinkt, die fremde nicht", () => {
+    expect(cityVerticalLinks(marburg, "de").length).toBeGreaterThan(0);
     expect(cityVerticalLinks(marburg, "en").length).toBeGreaterThan(0);
+    expect(cityVerticalLinks(marburg, "ja")).toEqual([]);
+    expect(cityVerticalLinks(marburg, "fi")).toEqual([]);
+    // Ueber 500k traegt auch die fremde Sprache.
     expect(cityVerticalLinks(metro, "de").length).toBeGreaterThan(0);
+    expect(cityVerticalLinks(metro, "ja").length).toBeGreaterThan(0);
   });
 
   it("targets the vertical route, not /weather, and keeps the language prefix", () => {
@@ -99,8 +108,56 @@ describe("cityMoreForLinks", () => {
     expect(keys).not.toContain("nowcast");
   });
 
-  it("keeps only the PRIMARY-tier exits on a localized page below the 500k floor", () => {
-    expect(cityMoreForLinks(marburg, "de", "nowcast").map((l) => l.view)).toEqual(["weather", "hourly"]);
+  it("keeps only the PRIMARY-tier exits on a FOREIGN-language page below the 500k floor", () => {
+    // Seit 02.10.2026 ist „lokalisiert" nicht mehr die Frage, sondern „fremd": die japanische
+    // Seite einer 77k-Stadt in Deutschland bleibt noindex, ihre deutsche nicht.
+    expect(cityMoreForLinks(marburg, "ja", "nowcast").map((l) => l.view)).toEqual(["weather", "hourly"]);
+    expect(cityMoreForLinks(marburg, "de", "nowcast").map((l) => l.view).length).toBeGreaterThan(2);
+  });
+
+  // ── climate-risk + flood-risk, seit 10.10.2026 im Cluster ────────────────────────────────
+  //
+  // Beide standen in der Sitemap (3.914 bzw. 4.302 URLs) und bekamen von der Stadtseite keinen
+  // einzigen internen Verweis — gemessen am 10.10.2026 an /de/weather/germany/berlin, das 108
+  // interne Links traegt, davon 25 mit Ortsbezug ueber 15 Ansichten, und keinen auf diese zwei.
+  // `climate-risk` fehlte ohne Begruendung, `flood-risk` mit einer, die im Chip-Band nicht
+  // zutrifft (88 von 88 indexierbar ueber der 50k-Schranke, 25 von 25 noindex darunter — dort
+  // entsteht wegen `tier: "secondary"` ohnehin kein Chip).
+  it("fuehrt climate-risk und flood-risk — und nur ueber der Sekundaerschranke", () => {
+    const de = cityMoreForLinks(marburg, "de");
+    const byView = new Map(de.map((l) => [l.view, l.href]));
+    // Einsegment-Form, wie /climate/<ort> — climate-risk traegt kein Landsegment.
+    expect(byView.get("climate-risk")).toBe("/de/climate-risk/marburg-an-der-lahn");
+    // Zweisegment-Form, wie die uebrigen Stadtvertikalen.
+    expect(byView.get("flood-risk")).toBe("/de/flood-risk/germany/marburg-an-der-lahn");
+    // Direkt hinter climate, damit der Normalzustand und seine Projektion beieinander stehen.
+    const views = de.map((l) => l.view);
+    expect(views[views.indexOf("climate") + 1]).toBe("climate-risk");
+
+    // Unter der Schranke: kein Chip. Das ist die Haelfte, die den alten Einwand entkraeftet —
+    // dort antwortet /flood-risk ohnehin noindex, und genau dort entsteht kein Verweis.
+    const small = cityMoreForLinks(village, "de").map((l) => l.view);
+    expect(small).not.toContain("climate-risk");
+    expect(small).not.toContain("flood-risk");
+    // Fremde Sprache unter 500k: ebenfalls kein Chip (Sprache-vor-Ort-Regel).
+    const ja = cityMoreForLinks(marburg, "ja").map((l) => l.view);
+    expect(ja).not.toContain("climate-risk");
+    expect(ja).not.toContain("flood-risk");
+  });
+
+  // /river-weather bleibt draussen: es teilt sein Canonical mit /flood-risk, und zwei Chips auf
+  // ein Canonical sind ein Chip zu viel. RiverFlood.tsx verlinkt den Zwilling selbst.
+  it("nimmt river-weather NICHT mit auf — ein Canonical, ein Chip", () => {
+    expect(MORE_FOR_KEYS).toContain("flood-risk");
+    expect(MORE_FOR_KEYS).toContain("climate-risk");
+    expect(MORE_FOR_KEYS).not.toContain("river-weather");
+    expect(MORE_FOR_KEYS).not.toContain("river");
+    // Und die Seite, die beide Varianten rendert, muss den Schluessel ausschliessen — sonst
+    // verlinkt die flood-Variante sich selbst und die river-Variante doppelt.
+    const src = readFileSync(join(process.cwd(), "src/components/seo/RiverFlood.tsx"), "utf8");
+    expect(src).toContain('cityMoreForLinks(city, lang, "flood-risk")');
+    const cr = readFileSync(join(process.cwd(), "src/components/seo/ClimateRiskProfile.tsx"), "utf8");
+    expect(cr).toContain('"climate-risk"');
   });
 
   it("keeps the PRIMARY-tier exits on a place below every secondary gate", () => {

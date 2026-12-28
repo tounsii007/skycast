@@ -40,8 +40,8 @@ export async function CitySuggestions({ lat, lon, basePath, heading, lang = "en"
     .slice(0, 8);
   if (!list.length) return null;
   return (
-    <section className="rounded-3xl glass p-5" aria-label={heading}>
-      <h2 className="text-sm font-semibold text-ink">{heading}</h2>
+    <section className="rounded-3xl glass p-5" aria-labelledby="city-suggestions-heading">
+      <h2 id="city-suggestions-heading" className="text-sm font-semibold text-ink">{heading}</h2>
       <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
         {list.map(({ c, slug }) => (
           <Link

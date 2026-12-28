@@ -54,7 +54,7 @@ export function AdUnit({ format, className, visibilityClassName }: Props) {
   // falls back to English in that one place instead of taking the page down.
   const localeCode = useLocaleOptional()?.code ?? "en";
   const pushed = useRef(false);
-  const containerRef = useRef<HTMLElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
 
   const live = shouldShowAds({ format, isPremium, adsAllowed }) && Boolean(slot);
@@ -143,15 +143,31 @@ function AdFrame({
   className?: string;
   visibilityClassName?: string;
   placeholder?: boolean;
-  containerRef?: React.Ref<HTMLElement>;
+  containerRef?: React.Ref<HTMLDivElement>;
   children: React.ReactNode;
 }) {
   const meta = AD_FORMAT[format];
   return (
-    <aside
+    // KEINE LANDMARKE. Hier stand `<aside role="complementary" aria-label={label}>`, und jede
+    // Seite setzt mehrere Einheiten: /mountains traegt AdInArticle, AdBanner und AdMobileBanner.
+    // Weil die beiden Banner per `display:none` gegenlaeufig ein-/ausgeblendet werden, stehen zu
+    // jeder Fensterbreite ZWEI davon im Barrierefreiheitsbaum (drei im DOM) — zwei Landmarken mit
+    // demselben Namen „Anzeige", die beim Springen von Bereich zu Bereich nicht auseinanderzu-
+    // halten sind. Dieselbe Entscheidung wie bei der Werte-Karte der Strandseite: ein Etikett,
+    // das ein zweites Mal auftritt, ist schlechter als keins.
+    //
+    // Eindeutige Namen waeren die andere Loesung („Anzeige 1 von 3") und sind hier die falsche:
+    // zu einer Anzeige SPRINGT niemand. Eine Landmarke ist ein Angebot zur Navigation, und dieses
+    // Angebot hat keinen Wert — es verlaengert nur die Liste, in der die FAQ, der Ausblick und die
+    // Nachbarorte stehen.
+    //
+    // Die KENNZEICHNUNG bleibt vollstaendig: das Wort steht sichtbar ueber dem Rahmen (unten) und
+    // damit in der Leserichtung, es wird also weiterhin vorgelesen — nur einmal statt zweimal,
+    // denn `aria-label` am `<aside>` hat denselben Text direkt davor noch einmal angesagt. Aus
+    // `<aside>` wird ein `<div>`, weil ein nicht eingebettetes `<aside>` die Rolle
+    // `complementary` SCHON OHNE Zutun traegt; `role` zu entfernen allein genuegt nicht.
+    <div
       ref={containerRef}
-      role="complementary"
-      aria-label={label}
       className={cn("ad-slot my-6", visibilityClassName ?? meta.visibilityClass, meta.maxWidthClass, className)}
     >
       <div className="mb-1 flex items-center justify-center">
@@ -166,6 +182,6 @@ function AdFrame({
       >
         {children}
       </div>
-    </aside>
+    </div>
   );
 }

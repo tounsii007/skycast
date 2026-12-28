@@ -106,6 +106,7 @@ export function ClimateChangeShell({
   h1,
   lead,
   context,
+  extraContext,
   modelCount,
   computedAt,
   ld,
@@ -122,6 +123,11 @@ export function ClimateChangeShell({
   /** The per-city context paragraph (buildContent). Optional so the data-less fallback shell,
    *  which has no projection to interpret, can leave it out. */
   context?: string;
+  /** Ein zweiter, SPRACHEIGENER Absatz — derzeit die niederlaendische Ortsschicht
+   *  (lib/seo/nl-city-copy). Diese vier Unterseiten trugen bis zum 07.10.2026 in keiner
+   *  Sprachschicht etwas Ortsgenaues; `context` ist je Sprache gleich gebaut, dieser hier
+   *  gilt nur fuer diesen einen Ort. Undefined ueberall sonst, also aendert sich nichts. */
+  extraContext?: string;
   modelCount: number;
   computedAt?: string;
   ld: string;
@@ -162,6 +168,7 @@ export function ClimateChangeShell({
 
       <ViewTitle view="climate" title={h1} summary={lead}>
         {context && <p className="mt-2 text-sm leading-relaxed text-ink-soft">{context}</p>}
+        {extraContext && <p className="mt-2 text-sm leading-relaxed text-ink-soft">{extraContext}</p>}
       </ViewTitle>
 
       {/* sub-navigation across the climate-change set — only when indexable (below the 50k gate
@@ -199,8 +206,8 @@ export function ClimateChangeShell({
 
       <AdInArticle />
 
-      <section className="rounded-3xl glass p-5" aria-label={d.method.title}>
-        <h2 className="text-sm font-semibold text-ink">{d.method.title}</h2>
+      <section className="rounded-3xl glass p-5" aria-labelledby="climate-change-shell-method-title">
+        <h2 id="climate-change-shell-method-title" className="text-sm font-semibold text-ink">{d.method.title}</h2>
         {/* The full 113-word methodology lives once, on the /climate hub, and is linked from
             here. Repeating it verbatim on every city × sub-page was the largest single block of
             duplicate text on the site; the summary keeps the E-E-A-T signal on the page. */}

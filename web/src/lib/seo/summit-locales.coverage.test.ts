@@ -1,5 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { SUMMIT_LOCALES } from "./summit-locales";
+import { SUMMIT_LABEL_L10N } from "./mountains-l10n";
+import { EN_PAGE_STRINGS } from "./i18n-seo-pages";
 import { TRANSLATION_LANGS } from "./i18n-seo";
 
 // Drift guard for the native summit.* translations (iter 2). EN + DE are authored inline in
@@ -30,6 +32,29 @@ describe("summit-locales coverage", () => {
       for (const l of langs) {
         expect(ph(SUMMIT_LOCALES[l as keyof typeof SUMMIT_LOCALES]![k]), `${l} / ${k}`).toBe(want);
       }
+    }
+  });
+
+  // GEGEN DIE QUELLE, nicht die Sprachen untereinander.
+  //
+  // Die drei Zusicherungen oben vergleichen jede Sprache mit der ERSTEN Sprache. Ein
+  // summit.*-Schluessel, der in EN steht und in KEINER der 32 Sprachen, faellt dabei durch:
+  // alle 32 fehlen ihn einvernehmlich, `refKeys` kennt ihn gar nicht, der Test bleibt gruen.
+  // Genau so standen `summit.freshTotal` ("Fresh snow") und `summit.snowiestDay` ("Most snow")
+  // auf 32 Sprachen ENGLISCH im Wochenausblick jeder Gipfelseite — 1.550 Gipfel x 32 Sprachen,
+  // gemessen am 03.10.2026. Siehe auch beach-locales.coverage.test.ts, wo dieselbe Luecke
+  // 32 Sprachen lang offenstand.
+  it("jeder englische summit.*-Schluessel steht in allen 32 Sprachen", () => {
+    const enSummitKeys = Object.keys(EN_PAGE_STRINGS).filter((k) => k.startsWith("summit."));
+    // Nicht leerlaufen: ohne diese Zusicherung ist eine leere Schluesselliste ein gruener Test.
+    expect(enSummitKeys.length, "EN traegt summit.*-Schluessel").toBeGreaterThan(100);
+    for (const l of EXPECTED) {
+      const covered = new Set([
+        ...Object.keys(SUMMIT_LOCALES[l] ?? {}),
+        ...Object.keys(SUMMIT_LABEL_L10N[l] ?? {}),
+      ]);
+      const missing = enSummitKeys.filter((k) => !covered.has(k));
+      expect(missing, `${l} fehlen summit.*-Schluessel`).toEqual([]);
     }
   });
 

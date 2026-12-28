@@ -25,6 +25,21 @@ export interface RelatedContinentLink {
 export interface RelatedHubs {
   neighbors: RelatedCountryLink[];
   european: RelatedCountryLink[];
+  /**
+   * Die Laender-Hubs DIESES Kontinents — leer, solange ein Aufrufer keine Zuordnung mitgibt.
+   *
+   * Befund vom 04.10.2026 auf /de/beach-weather/continent/asia: die einzigen Laenderlinks der
+   * Asien-Seite waren Spanien, Griechenland, Italien, Portugal, Kroatien und Frankreich, unter
+   * der Ueberschrift „Strände in europäischen Ländern". Dieselben sechs auf Afrika und Amerika.
+   * `european` wird ohne Blick auf `ctx.continentKey` gebaut, also stand auf jeder Kontinentseite
+   * dieselbe europaeische Liste — und die Laender-Hubs des eigenen Kontinents (Thailand,
+   * Indonesien, Philippinen …) bekamen von ihrer eigenen Kontinentseite keinen Link.
+   *
+   * Additiv, nicht ersetzend: `european` bleibt, wie es war. Die vier anderen Vertikalen teilen
+   * sich diesen Bauteil, und eine stille Umstellung ihrer Verlinkung gehoerte nicht in einen
+   * Strand-Auftrag.
+   */
+  sameContinent: RelatedCountryLink[];
   continents: RelatedContinentLink[];
 }
 
@@ -35,6 +50,13 @@ export function buildRelatedHubs(opts: {
   continentHubs: Array<{ key: string; slug: string; count: number }>;
   /** The current hub, so it is excluded from its own lists. */
   ctx: { countryCc?: string; continentKey?: string };
+  /**
+   * Der Kontinentschluessel eines Landes — in der Einteilung der VERTIKALEN, nicht in der von
+   * `lib/continents`. Die beiden sind nicht deckungsgleich (Tuerkei, Russland, Zypern, Mexiko),
+   * und ein Land unter „Asien" zu listen, dessen Straende in der Europa-Liste gezaehlt werden,
+   * waere derselbe Fehler eine Ebene tiefer. Fehlt die Zuordnung, bleibt `sameContinent` leer.
+   */
+  continentKeyOfCc?: (cc: string) => string | null;
 }): RelatedHubs {
   const { countryHubs, continentHubs, ctx } = opts;
   const countByCc = new Map(countryHubs.map((c) => [c.cc, c.count]));
@@ -62,5 +84,14 @@ export function buildRelatedHubs(opts: {
       .sort((a, b) => b.count - a.count)
       .map((c) => countryLink(c.cc));
   }
-  return { neighbors, european, continents };
+  const keyOf = opts.continentKeyOfCc;
+  const sameContinent =
+    ctx.continentKey && keyOf
+      ? countryHubs
+          .filter((c) => c.cc !== ctx.countryCc && keyOf(c.cc) === ctx.continentKey)
+          .sort((a, b) => b.count - a.count)
+          .map((c) => countryLink(c.cc))
+      : [];
+
+  return { neighbors, european, sameContinent, continents };
 }

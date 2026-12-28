@@ -24,6 +24,7 @@ import type { Dest } from "@/lib/seo/travel-destinations";
 import { FaqList } from "@/components/seo/FaqList";
 import { PLACE_GRID } from "@/lib/place-grid";
 import { RegionExplore } from "@/components/ui/RegionExplore";
+import { BestTimeMethod } from "@/components/seo/BestTimeMethod";
 
 /** Continent-region → URL slug, for the "explore by region" sub-hub links. Gate mirrors
  *  BT_COUNTRY_MIN / BT_CONTINENT_MIN in besttime-region.ts so every link resolves to a built hub. */
@@ -95,7 +96,10 @@ export function BestTimeHubView({ lang, dests }: { lang: string; dests: Dest[] }
           base={`${prefix}/best-time-to-visit`}
       />
 
-      <section aria-label={t("bt.h1")}>
+      {/* The grid has no heading of its own — the h1 above IS its heading — so it takes the
+          crumb label as its name rather than transcribing the whole page title into a second
+          place where it can drift. */}
+      <section aria-label={t("bt.crumb")}>
         <div className={PLACE_GRID}>
           {dests.map((d) => {
             const accent = continentAccent(d.cc);
@@ -122,20 +126,16 @@ export function BestTimeHubView({ lang, dests }: { lang: string; dests: Dest[] }
       {/* Methodology — the hub was a 96-link grid with an intro sentence: plenty of crawl paths,
           nothing that answered "best time to visit" on the page itself. This states how the
           recommendation is computed (and, just as importantly, what it leaves out), which is the
-          one thing this page can say that a list of destinations cannot. */}
-      <section className="rounded-3xl glass p-5" aria-labelledby="bt-method">
-        <h2 id="bt-method" className="text-sm font-semibold text-ink">{t("bt.methodTitle")}</h2>
-        <p className="mt-2 text-sm leading-relaxed text-ink-soft">{t("bt.method")}</p>
-        <ul className="mt-4 grid gap-2 sm:grid-cols-3">
-          {[["bt.f1L", "bt.f1"], ["bt.f2L", "bt.f2"], ["bt.f3L", "bt.f3"]].map(([l, x]) => (
-            <li key={l} className="inset-surface rounded-2xl px-3.5 py-3">
-              <span className="block text-xs font-semibold text-accent">{t(l)}</span>
-              <span className="mt-1 block text-[13px] leading-snug text-ink-soft">{t(x)}</span>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-4 text-[13px] leading-relaxed text-ink-dim">{t("bt.limits")}</p>
-      </section>
+          one thing this page can say that a list of destinations cannot. Shared with the country
+          and continent hubs since v1.37.x — see BestTimeMethod. */}
+      <BestTimeMethod
+        labels={{
+          title: t("bt.methodTitle"),
+          lead: t("bt.method"),
+          factors: [["bt.f1L", "bt.f1"], ["bt.f2L", "bt.f2"], ["bt.f3L", "bt.f3"]].map(([l, x]) => ({ label: t(l), text: t(x) })),
+          limits: t("bt.limits"),
+        }}
+      />
 
       {/* Ad zone 2 — tablet/desktop rectangle between the destinations grid and the FAQ. */}
       <AdRectangle />

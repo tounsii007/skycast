@@ -42,7 +42,7 @@ export function cityLabelWithRegion(cityLoc: string, city: City, lang: PageLang)
   // needs district NAMES imported first; until then, staying silent is the honest option.
   const slug = city.slug && city.slug.length ? city.slug : citySlug(city);
   if (SAME_REGION_SLUGS.has(`${city.countryCode}/${slug}`)) return cityLoc;
-  const region = localizedRegion(city.regionName, lang);
+  const region = localizedRegion(city.regionName, lang, city.countryCode);
   return region && region !== cityLoc ? parenthesize(cityLoc, region, lang) : cityLoc;
 }
 
@@ -121,6 +121,6 @@ export function sameNameTwins(
         ? `${langPrefix}/weather/${cs}/${slug}`
         : `${langPrefix}/weather/${cs}/${regionSlug}/${slug}`,
       // The region name is the whole point of the link, so it is localized like the heading is.
-      label: parenthesize(city.name, localizedRegion(regionName, lang) || regionName, lang),
+      label: parenthesize(city.name, localizedRegion(regionName, lang, city.countryCode) || regionName, lang),
     }));
 }

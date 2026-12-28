@@ -17,6 +17,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import pg from "pg";
 import { from as copyFrom } from "pg-copy-streams";
+import { fixPlaceName, unusedPlaceNameFixes } from "./lib/place-name-fixes.mjs";
+import { isForeignCountryAlias } from "./lib/country-slug-alias.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const SCHEMA = join(__dirname, "..", "db", "schema.sql");
@@ -133,6 +135,10 @@ async function main() {
   }
 
   // ---- countries ----
+  // Slug → ISO-Code, aus genau den Namen, aus denen auch die Laenderseiten ihren Slug ziehen.
+  // Gebraucht wird das unten in `collectAliases`: ein Alias, der wie ein LAND heisst, darf nicht
+  // auf einen Ort in einem ANDEREN Land zeigen (`egypt` → Goodyear/Arizona).
+  const countrySlugCc = new Map();
   const cinfo = read("countryInfo.txt");
   if (cinfo) {
     const seen = new Set();
@@ -148,6 +154,7 @@ async function main() {
       if (seenSlug.has(slug)) continue; // honour UNIQUE(slug)
       seen.add(code);
       seenSlug.add(slug);
+      countrySlugCc.set(slug, code);
       // 0 ISO,1 ISO3,4 Country,5 Capital,6 Area,7 Population,8 Continent,10 Currency,12 Phone,15 Languages
       lines.push(
         [esc(code), esc(f[1]), esc(name), esc(slug), esc(f[5]), esc(f[8]), num(f[7]), num(f[6]), esc(f[10]), esc(f[15]), esc(f[12])].join("\t") + "\n",
@@ -163,7 +170,9 @@ async function main() {
 
   // ---- places (cities500 + every per-country dump, full depth, deduped by id) ----
   const seenId = new Set();
+  const nameFixesApplied = new Set();
   const aliasBest = new Map(); // `${cc}|${aSlug}` -> { id, pop }
+  const aliasFremdesLand = []; // verworfene Laender-Aliasse, nur fuer das Protokoll
   let placeCount = 0;
 
   // Parse ONE tab-split GeoNames row → a COPY TSV line (or null to skip). Dedupes
@@ -172,7 +181,10 @@ async function main() {
     if (f[6] !== "P" || !KEEP_FCODE.has(f[7])) return null;
     const id = f[0];
     if (!id || seenId.has(id)) return null;
-    const name = f[1];
+    // GeoNames ships a handful of names misspelled in its `name` column while carrying the
+    // right spelling on its own ADM row or in alternateNames; this puts those back. Slug-neutral
+    // by construction, so no URL moves — see scripts/lib/place-name-fixes.mjs.
+    const name = fixPlaceName(f[0], f[1], nameFixesApplied);
     const lat = +f[4];
     const lon = +f[5];
     const cc = f[8];
@@ -220,6 +232,14 @@ async function main() {
       const aSlug = slugify(raw);
       if (!aSlug || aSlug.length < 2 || aSlug === citySlug) continue;
       if (!/^[a-z][a-z0-9-]*$/.test(aSlug)) continue;
+      // Ein Laendername ist kein Ortsalias in einem ANDEREN Land — Begruendung und Messung
+      // stehen an `isForeignCountryAlias`.
+      if (isForeignCountryAlias(aSlug, cc, countrySlugCc)) {
+        if (aliasFremdesLand.length < 40) {
+          aliasFremdesLand.push(`${aSlug} (${countrySlugCc.get(aSlug)}) !-> ${name}/${cc}`);
+        }
+        continue;
+      }
       const key = `${cc}|${aSlug}`;
       const prev = aliasBest.get(key);
       if (prev && prev.pop >= pop) continue;
@@ -245,6 +265,12 @@ async function main() {
   }
   await copyInto(client, PLACES_COLS, streamPlaceLines(sources));
   console.log(`places: ${placeCount} from ${sources.length} source file(s)`);
+  console.log(`name fixes applied: ${nameFixesApplied.size}/${nameFixesApplied.size + unusedPlaceNameFixes(nameFixesApplied).length}`);
+  // A curated fix that never fired means its `stored` guard no longer matches the dump —
+  // GeoNames may have corrected the record itself, in which case the entry belongs deleted.
+  for (const f of unusedPlaceNameFixes(nameFixesApplied)) {
+    console.warn(`  (unused name fix: ${f.id} ${f.cc} "${f.stored}" -> "${f.name}" — dump no longer carries that spelling)`);
+  }
 
   // ---- place_aliases ----
   const aliasLines = [];
@@ -256,6 +282,11 @@ async function main() {
     await copyInto(client, "COPY place_aliases (alias_slug, country_code, place_id) FROM STDIN", aliasLines);
   }
   console.log(`aliases: ${aliasLines.length}`);
+  if (!countrySlugCc.size) {
+    console.warn("aliases: WARNUNG — countryInfo.txt fehlte, die Laendernamen-Sperre lief NICHT");
+  } else if (aliasFremdesLand.length) {
+    console.log(`aliases: ${aliasFremdesLand.length} Laendernamen verworfen — ${aliasFremdesLand.join(", ")}`);
+  }
 
   // Mark the most-populous place of each (country_code, slug) as primary — it owns
   // the clean 2-level URL; same-name shadows get a region-qualified URL (cityPath).

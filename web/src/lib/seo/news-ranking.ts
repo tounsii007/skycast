@@ -1,5 +1,5 @@
 import "server-only";
-import { hasLastGood } from "@/lib/seo/last-good";
+import { lastGoodFlags, lastGoodFlagsOrNull } from "@/lib/seo/last-good";
 
 /**
  * The contract between a news topic's PAGE and its SITEMAP entry, in one place because they used
@@ -33,7 +33,39 @@ export const NEWS_RANK_TTL_S = 3600;
  * pages and delivered 8. The warmer sidecar walks these URLs, so the list refills within one warm
  * cycle of a deploy.
  */
+export class NewsRankingUnavailableError extends Error {
+  constructor() {
+    super("news ranking cache did not answer");
+    this.name = "NewsRankingUnavailableError";
+  }
+}
+
+/**
+ * Wie `indexableNewsSlugs`, aber es WIRFT, wenn der Cache nicht geantwortet hat, statt eine
+ * leere Liste zurueckzugeben.
+ *
+ * DER UNTERSCHIED IST NICHT AKADEMISCH. Am 10.10.2026 fuehrte news-0.xml 3 von 411 Themen,
+ * waehrend /weather-news/storm-germany — eine der fuenf meistgeklickten Seiten der Domain —
+ * 200 antwortete, indexierbar war und 31 Tabellenzeilen trug, also MEHR Inhalt als ein Thema,
+ * das drinstand. Das Tor hatte nicht die Seiten gemessen, sondern den Cache.
+ *
+ * Eine Sitemap, die 408 funktionierende Seiten verschweigt, ist schlechter als gar keine
+ * Antwort: die Route beantwortet einen leeren Chunk mit 503 („komm wieder"), und das ist fuer
+ * einen Crawler die ehrliche Auskunft. Wer stattdessen drei Eintraege ausliefert, sagt „das ist
+ * alles" — und das stimmt nicht.
+ */
+export async function indexableNewsSlugsStrict(slugs: readonly string[]): Promise<string[]> {
+  const flags = await lastGoodFlagsOrNull(slugs.map((s) => newsRankingKey(s)));
+  if (flags === null) throw new NewsRankingUnavailableError();
+  return slugs.filter((_, i) => flags[i]);
+}
+
 export async function indexableNewsSlugs(slugs: readonly string[]): Promise<string[]> {
-  const flags = await Promise.all(slugs.map((s) => hasLastGood(newsRankingKey(s))));
+  // EIN Rundgang, nicht einer je Thema. `Promise.all(slugs.map(hasLastGood))` waren 382 einzelne
+  // GETs in einem Schwung, jeder unter dem 2-Sekunden-Deckel des Clients — unter Last reisst der
+  // Deckel, `cacheGet` antwortet fail-open `null`, und dieses Tor liest `null` als "nicht
+  // indexierbar". Die Sonde hat dann sich selbst gemessen und nicht den Bestand. Begruendung
+  // ausfuehrlich an `cacheGetMany`.
+  const flags = await lastGoodFlags(slugs.map((s) => newsRankingKey(s)));
   return slugs.filter((_, i) => flags[i]);
 }

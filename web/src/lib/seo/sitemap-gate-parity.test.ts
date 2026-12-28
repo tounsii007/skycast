@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { REPORTED_CATEGORY } from "./sitemap-reported";
 
 /**
  * RATCHET — every sitemap category must declare WHICH page gate it mirrors.
@@ -26,7 +27,10 @@ const DECLARED_GATE: Record<string, string> = {
   "region-hubs": "REGION_HUB_MIN_CITIES — the hub needs ≥10 cities, same test the page runs",
   "shadowed-cities": "shadowedTwinSitemapMinPop() = max(SHADOWED_TWIN_MIN_POP, PRIMARY_CITY_MIN_POP) — primaryCityRobots",
   "compare-picks": "curatedComparePairs() + pairsWithLiveData — isIndexableComparePair + compareDataAvailable",
-  airports: "isIndexableAirport (curated hubs + bookable size class ≥2) — AirportWeatherView robots",
+  // ZWEI Ebenen in einer Kategorie, und die zweite hatte bis zum 11.10.2026 ueberhaupt kein
+  // Tor — der AdSense-Pruefcrawl vom 01.10. landete auf 14 fast leeren Laenderseiten.
+  airports:
+    "zwei Ebenen: isIndexableAirport (curated hubs + bookable size class ≥2) — AirportWeatherView robots; UND isIndexableAirportCountry (≥3 indexierbare Flughaefen je Land) — airportCountryMetadata robots, nachgeprueft in sitemap-source.test.ts und airport-country-floor.test.ts",
   climate: "cityPathsAbovePop(SECONDARY_CITY_MIN_POP, strict) — cityDataRobots + hasClimateData",
   "climate-risk": "same city floor as /climate; the risk profile derives from the same normals",
   "climate-change": "same city floor; projections exist wherever the normals do",
@@ -45,9 +49,22 @@ const DECLARED_GATE: Record<string, string> = {
   travel: "curated destinations + best-time cities — cityDataRobotsLang",
   maps: "static map hubs",
   variants: "VARIANT_SITEMAP_MIN_POP (sitemap) over VARIANT_MIN_POP (page) — deliberately stricter",
-  news: "hasLastGood(topic) — the ranking page indexes only with a last-good ranking",
+  // ZWEI Fragen, nicht eine — und das ist am 05.10.2026 live auseinandergelaufen. Die Sitemap
+  // fragt, ob ein `lg:`-Zeiger EXISTIERT; die Seite fragt, ob `newsRanking(slug)` ihr am Ende
+  // >= NEWS_MIN_ROWS Zeilen liefert. Das faellt zusammen, solange der Cache antwortet, und laeuft
+  // auseinander, sobald er es nicht tut: `cacheGet` beantwortet Fehlschlag wie Fehltreffer mit
+  // `null` (kv-cache, fail-open), die beiden Tore lesen dieses eine mehrdeutige `null` in
+  // ENTGEGENGESETZTE Richtungen (Sitemap: Thema fallen lassen; Seite: noindex), und `revalidate =
+  // 3600` friert die Antwort der Seite danach eine Stunde ein. Gemessen: news-0.xml bot genau
+  // /weather-news/heatwave-australia an — die Seite trug noindex und 0 Ortslinks.
+  news: "hasLastGood(topic) ADVERTISES; die Seite indexiert erst bei newsRanking().value.length >= NEWS_MIN_ROWS — nicht dieselbe Frage, siehe den Einbruch-Waechter in sitemap-http.ts",
   events: "curated events with live copy",
   compare: "budgetedComparePairs + pairsWithLiveData — isIndexableComparePair",
+  // Das eine Gatter, das nicht nachgebildet, sondern GEMESSEN wurde: jede der Zeilen in
+  // sitemap-reported.ts ist am 03.10.2026 mit bingbot-UA abgerufen worden (200, self-canonical,
+  // kein noindex). Von Hand gefuehrt und genau deshalb hier ausdruecklich benannt — eine Liste
+  // ohne Regel darf nicht durchrutschen, nur weil sie kurz ist.
+  "reported-missing": "von Hand gefuehrt, je Zeile live geprueft (200/self-canonical/index) — sitemap-reported.ts",
 };
 
 /** Retired views (lib/seo/retired-views.ts) must NOT appear as categories at all. */
@@ -58,7 +75,14 @@ function categoryKeys(): string[] {
   const start = src.indexOf("const defs: Array<[string, number, string[]]> = [");
   expect(start, "the category table moved — update this test").toBeGreaterThan(0);
   const end = src.indexOf("\n  ];", start);
-  return [...src.slice(start, end).matchAll(/^\s*\["([a-z-]+)",/gm)].map((m) => m[1]);
+  return [
+    ...[...src.slice(start, end).matchAll(/^\s*\["([a-z-]+)",/gm)].map((m) => m[1]),
+    // Die Einzelmeldungen stehen NICHT in der Tabelle: ihre Liste ist eine Differenz gegen den
+    // fertigen Bestand und entsteht erst in nonCityCategories (dort begruendet). Eine Kategorie
+    // ist sie trotzdem — also hier mitzaehlen, sonst erklaert der Waechter sie fuer nicht
+    // vorhanden und beide Richtungen seiner Pruefung gehen ins Leere.
+    REPORTED_CATEGORY,
+  ];
 }
 
 describe("sitemap categories declare the page gate they mirror", () => {

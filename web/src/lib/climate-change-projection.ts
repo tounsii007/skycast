@@ -456,8 +456,34 @@ const PROJECTION_REDIS_TTL_S = Number(process.env.CLIMATE_PROJECTION_TTL_S) > 0 
 /** ISR revalidate for the underlying upstream fetch (mirrors the Redis TTL, capped for fetch). */
 const PROJECTION_REVALIDATE_S = 30 * 24 * 60 * 60;
 /** These are big, slow, call-weighted requests fetched at most once per city — a generous
- *  wall-clock budget (not the tight 6 s archive default), since nothing hot ever waits on it. */
-const PROJECTION_TIMEOUT_MS = Math.max(5_000, Math.min(60_000, Number(process.env.CLIMATE_PROJECTION_TIMEOUT_MS) || 25_000));
+ *  wall-clock budget (not the tight 6 s archive default), since nothing hot ever waits on it.
+ *
+ *  25_000 -> 15_000 am 08.10.2026, auf Ansage des Betreibers. Begruendung und Messung:
+ *
+ *  • In der Abnahme von v1.39.60 (31 Minuten, 12.989 Seiten) blieb GENAU EINE Anfruf ueber 20 s
+ *    uebrig: `rt=26,012` auf /zh/climate/luzhou/future. Das waren diese 25 s plus Render-Nachlauf —
+ *    also kein Loch, sondern ein Budget, das greift, nur ueber der Abnahmegrenze von 20 s gesetzt.
+ *    Eine Grenze von 20 s war damit per Konstruktion unerreichbar.
+ *  • Die zwei Fenster unten laufen in EINEM `Promise.all` (`fetchWindow` fuer BASELINE_PERIOD und
+ *    FUTURE_PERIOD), die Decke ist also das LAENGERE der beiden und nicht ihre Summe. 15 s ergeben
+ *    eine Seitendecke von ~16 s — unter 20 s, und weit unter nginx' `proxy_read_timeout 75s`.
+ *  • Diese Frist bindet ueberhaupt erst, seit `ssrFetch` sie als Wanduhr fuehrt (v1.39.57). Vorher
+ *    war `timeoutMs` nur ein `AbortSignal` an einem cachebaren `fetch`, und das erreicht die
+ *    Cache-Arbeit nicht, die Nexts Ersatz-`fetch` davor verrichtet — siehe lib/server/deadline.ts.
+ *    Dass in der Abnahme 26 s und nicht 75 s zu sehen waren, ist der Beleg dafuer.
+ *
+ *  Was es kostet: mehr `/climate/<ort>/future`-Seiten zeigen ihren Ausweichzweig. Was es NICHT kostet:
+ *  die Indexierung — `getClimateProjectionProbeCached` laeuft durch `probeUpstream`, und
+ *  components/seo/climate/render.tsx gated ueber `gateHasData`, ein Zeitablauf kann also keine
+ *  echte Stadt auf noindex setzen (lib/seo/data-probe). Es bleibt die ISR-Abwaegung: eine
+ *  degradierte Seite haelt ihr Fenster.
+ *
+ *  ACHTUNG beim Nachstellen per Umgebung: `CLIMATE_PROJECTION_TIMEOUT_MS` erreicht die Container
+ *  NICHT ueber `/opt/weathervio/.env` — die Compose-`environment:`-Bloecke von `frontend` und
+ *  `backend` fuehren den Schluessel nicht, und nur gelistete Schluessel werden interpoliert. Der
+ *  einzige Env-Weg ist `web/.env.local` (das `env_file` beider Dienste). Deshalb steht der Wert
+ *  hier als Vorgabe und nicht in einer .env. Gleiches gilt fuer SSR_UPSTREAM_* in .env.example. */
+export const PROJECTION_TIMEOUT_MS = Math.max(5_000, Math.min(60_000, Number(process.env.CLIMATE_PROJECTION_TIMEOUT_MS) || 15_000));
 
 // L1 in-process cache + in-flight de-dupe, so a burst of crawler hits on the same city
 // computes once (the L2 Redis populate races otherwise).

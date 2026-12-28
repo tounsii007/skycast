@@ -132,6 +132,55 @@ class RateLimitFilterTest {
         verify(chain, times(10)).doFilter(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any());
     }
 
+    /**
+     * THE ADDRESS FAMILY THE NETWORK ACTUALLY USES. Every exemption test above keys on the IPv4
+     * Docker range, and that half always worked — which is why the IPv6 gap survived until it took
+     * the site down on 05.10.2026.
+     *
+     * `InetAddress.isSiteLocalAddress()` recognises, for IPv6, only the DEPRECATED `fec0::/10`
+     * (RFC 3879 withdrew it in 2004). It returns false for `fd00::/8`, the Unique Local Addresses
+     * Docker hands out on an IPv6 bridge. Our edge network is `fd4a:7e2b:1c3d::/64`, and
+     * `getent hosts api` inside a front-end answers with the IPv6 address FIRST — so the whole SSR
+     * tier arrived as `fd4a:7e2b:1c3d::5` and shared ONE public bucket of 60 requests a minute.
+     *
+     * The address below is the one measured in the production log, not an invented one.
+     */
+    @Test
+    void internalCallsOverDockerIpv6AreExemptFromRateLimit() throws Exception {
+        RateLimitFilter filter = new RateLimitFilter(props(true, 60, 1), MAPPER);
+        FilterChain chain = mock(FilterChain.class);
+        String placesUri = ApiPaths.API_V1 + "/places/resolve";
+
+        for (int i = 0; i < 10; i++) {
+            MockHttpServletResponse res = new MockHttpServletResponse();
+            filter.doFilter(request(placesUri, "fd4a:7e2b:1c3d:0:0:0:0:5"), res, chain);
+            assertThat(res.getStatus()).as("request %d over the Docker IPv6 ULA", i).isEqualTo(200);
+        }
+        assertThat(filter.trackedClients()).as("never entered the bucket store").isZero();
+        verify(chain, times(10)).doFilter(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any());
+    }
+
+    /**
+     * Die Gegenprobe zur Ausnahme: `fc00::/7` ist nicht routbar, eine OEFFENTLICHE IPv6-Adresse
+     * aber schon — und die muss weiter in den Eimer. Ohne diesen Test koennte die Ausnahme auf
+     * „jedes IPv6" lauten und der Test darueber waere trotzdem gruen.
+     */
+    @Test
+    void publicIpv6StaysRateLimited() throws Exception {
+        RateLimitFilter filter = new RateLimitFilter(props(true, 60, 1), MAPPER);
+        FilterChain chain = mock(FilterChain.class);
+        String uri = ApiPaths.API_V1 + "/places/resolve";
+
+        MockHttpServletResponse first = new MockHttpServletResponse();
+        filter.doFilter(request(uri, "2a00:1450:4001:80f:0:0:0:200e"), first, chain);
+        assertThat(first.getStatus()).as("der erste Aufruf passt in den burst").isEqualTo(200);
+
+        MockHttpServletResponse second = new MockHttpServletResponse();
+        filter.doFilter(request(uri, "2a00:1450:4001:80f:0:0:0:200e"), second, chain);
+        assertThat(second.getStatus()).as("der zweite muss abgewiesen werden").isEqualTo(HttpStatus.TOO_MANY_REQUESTS.value());
+        assertThat(filter.trackedClients()).as("eine oeffentliche Adresse gehoert in den Speicher").isEqualTo(1);
+    }
+
     @Test
     void directInternalWeatherCallsAreExemptFromRateLimit() throws Exception {
         RateLimitFilter filter = new RateLimitFilter(props(true, 60, 1), MAPPER);

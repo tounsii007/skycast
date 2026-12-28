@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
+import { daViewTitle } from "@/lib/seo/da-city-copy";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
 import { microNicheRobots } from "@/lib/seo/robots";
 import { getAirHistoryCached } from "@/lib/seo/air-cached";
@@ -13,6 +14,9 @@ import { ogCityImage } from "@/lib/seo/og-url";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { AirQualityHistory } from "@/components/seo/AirQualityHistory";
+import { elCityCopy } from "@/lib/seo/el-city-copy";
+import { esCityCopy } from "@/lib/seo/es-city-copy";
+import { composeMetaDesc } from "@/lib/seo/meta-description";
 
 export const revalidate = 604800;
 
@@ -41,8 +45,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const countryLoc = localizedCountry(city.countryCode, lang, country);
   // Same-name places carry their region in the <title> here too — the river branch does not,
   // because a river's name is not ambiguous in the way a town's is.
-  const title = aht(lang, "metaTitle", { city: cityLabelWithRegion(cityLoc, city, lang) });
-  const description = aht(lang, "metaDesc", { city: cityLoc, country: countryLoc });
+  // Dansk titel for danske steder. Se lib/seo/da-city-copy.
+  const title = daViewTitle("airhistory", cityLabelWithRegion(cityLoc, city, lang), lang, city)
+    ?? aht(lang, "metaTitle", { city: cityLabelWithRegion(cityLoc, city, lang) });
+  // Για τους ελληνικούς τόπους οδηγεί η ελληνική παράγραφος, όπως σε όλες τις άλλες όψεις:
+  // αλλιώς κάθε πόλη μπαίνει στα αποτελέσματα με την ίδια φόρμα. undefined αλλού, άρα η
+  // περιγραφή μένει ακριβώς ό,τι ήταν. Δες lib/seo/el-city-copy.
+  // Y lo mismo para los municipios españoles en español (lib/seo/es-city-copy). El `??` une DOS
+  // llamadas completas; metido en el tercer argumento de una de ellas —`city ?? esCityCopy(…)`—
+  // compilaría igual, porque la expresión se estrecha a `City`, y el párrafo no saldría nunca.
+  const description = composeMetaDesc(
+    esCityCopy("airhistory", lang as PageLang, city) ?? elCityCopy("airhistory", lang as PageLang, city),
+    aht(lang, "metaDesc", { city: cityLoc, country: countryLoc }),
+  );
   // From the RESOLVED place, not the requested slug — see the note in the (en) twin. It matters
   // twice as much here: `path` also feeds airHistoryLanguages(), so an alias echoed back would put
   // the dead slug into all ~34 hreflang alternates at once.

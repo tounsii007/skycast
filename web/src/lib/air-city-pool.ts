@@ -1,12 +1,20 @@
 // Worldwide candidate pool for the AQI / pollen "worldwide" city lists — famous metropolises
 // PLUS touristic islands and beach/resort towns (Bora Bora, Malé, Santorini, Ibiza, Phuket,
 // Funchal, …), so the rotating list surfaces real holiday destinations, not just capitals.
-// Client-safe (pure data from travel-data) → imported by BOTH the server page (deterministic
-// SSR slice) and the client WorldAirStrip (reshuffle on every refresh).
-import { CITIES, ISLANDS, BEACHES, TOWNS, type Destination } from "@/lib/travel-data";
+// Client-safe → imported by BOTH the server page (deterministic SSR slice) and the client
+// WorldAirStrip (reshuffle on every refresh).
+//
+// CLIENT-SICHER IST ES SEIT DEM 12.10.2026 AUCH IM WORTSINN (docs/pagespeed-plan-2026-10-12.md,
+// B13): es liest nur noch `travel-cities` (die kuratierten Grossstaedte, ~130 Zeilen) statt des
+// ganzen `travel-data` mit seinen ~2.400 Straenden. `AIR_WORLD_POOL`, der die Straende braucht,
+// ist nach `air-world-pool.ts` ausgezogen und dort `server-only` — gelesen wird er ohnehin nur
+// von `seo/resolve-city-server.ts`. Vorher zahlten die fuenf Client-Komponenten, die hier
+// `AIR_LINK_POOL` holen, die Straende mit.
+import { CITIES, type Destination } from "@/lib/travel-cities";
 import { SUGGEST_CC } from "@/lib/seo/suggest-scope";
 
-function dedupe(list: Destination[]): Destination[] {
+/** Entdoppelt nach Land + kleingeschriebenem Namen. Exportiert fuer `air-world-pool`. */
+export function dedupeDestinations(list: Destination[]): Destination[] {
   const seen = new Set<string>();
   const out: Destination[] = [];
   for (const d of list) {
@@ -17,11 +25,6 @@ function dedupe(list: Destination[]): Destination[] {
   }
   return out;
 }
-
-/** Global pool: notable cities + touristic islands + beach/resort towns. RESOLUTION ONLY since
- *  v1.26.4 — resolve-city-server keys its slug fallback on it, so every destination that was
- *  ever linked keeps a live page. Do not link from it; use AIR_LINK_POOL. */
-export const AIR_WORLD_POOL: Destination[] = dedupe([...CITIES, ...ISLANDS, ...BEACHES, ...TOWNS]);
 
 /**
  * What the "worldwide" strips (air quality, pollen, solar) LINK to: the curated metropolises only.
@@ -39,7 +42,7 @@ export const AIR_WORLD_POOL: Destination[] = dedupe([...CITIES, ...ISLANDS, ...B
  * lib/seo/suggest-scope.ts. 37 statt 119 Zielen, dafür alles Großstädte über jeder
  * Indexschwelle: die Randziele stellten die noindex-Fälle.
  */
-export const AIR_LINK_POOL: Destination[] = dedupe(
+export const AIR_LINK_POOL: Destination[] = dedupeDestinations(
   CITIES.filter((c) => !c.name.includes("(") && SUGGEST_CC.has(c.countryCode)),
 );
 

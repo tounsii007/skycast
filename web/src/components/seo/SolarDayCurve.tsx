@@ -5,6 +5,7 @@
 // data (renders nothing below two points). Points are the daylight hours only.
 import { fmtNum } from "@/lib/units";
 import { ScrubOverlay, type ScrubCol } from "@/components/ui/ScrubOverlay";
+import { labelSep } from "@/lib/i18n-punctuation";
 
 export interface SolarCurvePoint {
   /** "HH:MM" axis label. */
@@ -69,7 +70,7 @@ export function SolarDayCurve({
       content: {
         label: p.label,
         value: `${f2(p.actual)} kW/kWp`,
-        sub: `${clearLegend}: ${f2(p.clear)} kW/kWp`,
+        sub: `${clearLegend}${labelSep(bcp)}${f2(p.clear)} kW/kWp`,
         delta: lossPct != null ? `−${lossPct}%` : undefined,
         deltaColor: "var(--color-warn)",
         accent: "var(--color-hot)",

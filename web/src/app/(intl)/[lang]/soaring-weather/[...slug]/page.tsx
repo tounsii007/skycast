@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { countryName, cityPath } from "@/lib/seo/place-format";
+import { daViewTitle } from "@/lib/seo/da-city-copy";
 import { resolveCityAny } from "@/lib/seo/resolve-city-server";
 import { microNicheRobots } from "@/lib/seo/robots";
 import { getSoaringCached } from "@/lib/seo/soaring-cached";
@@ -43,7 +44,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // The heading carries the region for same-name places (place-disambiguation.ts); the <title>
   // has to match it, or the SERP row stays as ambiguous as the page used to be.
   const cityTitle = cityLabelWithRegion(cityLoc, city, lang);
-  const title = ps(lang, "soaring.metaTitle", { city: cityTitle });
+  // Dansk titel for danske steder paa dansk — det maalte danske ledeord for denne
+  // visning staar foerst, saa det overlever laengdedaekslet. Se lib/seo/da-city-copy.
+  const title = daViewTitle("soaring", cityTitle, lang, city) ?? ps(lang, "soaring.metaTitle", { city: cityTitle });
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's
   // snippet stops being one template sentence repeated across every city in it.
   const description = cityVerticalDescription("soaring", lang, city, ps(lang, "soaring.metaDesc", { city: cityLoc, country: countryLoc }));
