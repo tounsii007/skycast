@@ -37,6 +37,7 @@ if (
 }
 
 let ok = true;
+ok = step("shared product-state translations", "node", ["scripts/sync-product-states.mjs", "--check"]) && ok;
 // 2. Mobile must match the canonical.
 ok =
   step("mobile drift guard", "flutter", ["test", "test/shared_i18n_drift_test.dart"], {

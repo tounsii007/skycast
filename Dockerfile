@@ -1,9 +1,12 @@
+# syntax=docker/dockerfile:1
 # SkyCast app (Next.js) — multi-stage build to a slim standalone runtime image.
 # Build context is the repo root; the app lives in web/.
-# syntax=docker/dockerfile:1
+
+FROM node:26.14.0-alpine AS base
+RUN npm install --global npm@12.2.3
 
 # --- deps: install with a clean, reproducible lockfile ----------------------
-FROM node:22-alpine AS deps
+FROM base AS deps
 WORKDIR /app
 COPY web/package.json web/package-lock.json ./
 # BuildKit npm cache mount. We bump the app version on EVERY commit, and the version
@@ -17,7 +20,7 @@ COPY web/package.json web/package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm npm ci
 
 # --- build: compile the Next standalone server ------------------------------
-FROM node:22-alpine AS build
+FROM base AS build
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 # 6144, not 4096: next.config documents that each SSG worker (cpus:3) holds a ~2.3 GB
@@ -44,6 +47,9 @@ ENV NEXT_PUBLIC_CONTACT_EMAIL=$NEXT_PUBLIC_CONTACT_EMAIL
 # nothing is invented, the operator sets real values or gets nothing.
 ARG NEXT_PUBLIC_SITE_URL=
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
+# Used only by the explicit local sample runner; production leaves it empty.
+ARG NEXT_PUBLIC_LOCAL_PREVIEW=
+ENV NEXT_PUBLIC_LOCAL_PREVIEW=$NEXT_PUBLIC_LOCAL_PREVIEW
 ARG NEXT_PUBLIC_SITE_OPERATOR=
 ENV NEXT_PUBLIC_SITE_OPERATOR=$NEXT_PUBLIC_SITE_OPERATOR
 ARG NEXT_PUBLIC_SITE_ADDRESS=
@@ -125,8 +131,10 @@ RUN sed -i 's/isolatedMemory: true/isolatedMemory: false/g' node_modules/next/di
 RUN npm run build
 
 # --- runner: minimal image, non-root ----------------------------------------
-FROM node:22-alpine AS runner
+FROM base AS runner
 WORKDIR /app
+ARG GIT_REVISION=unknown
+ENV WEATHERVIO_BUILD_REVISION=$GIT_REVISION
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 # The standalone server binds HOSTNAME:PORT; 0.0.0.0 so the proxy can reach it.

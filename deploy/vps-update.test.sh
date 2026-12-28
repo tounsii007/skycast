@@ -14,13 +14,21 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 
-mkdir -p "$WORK/repo/deploy" "$WORK/repo/web" "$WORK/repo/api" "$WORK/bin"
+mkdir -p "$WORK/repo/deploy" "$WORK/repo/web/scripts" "$WORK/repo/api" "$WORK/bin"
 cp "$HERE/vps-update.sh" "$HERE/env-drift.py" "$WORK/repo/deploy/"
 # The real env-drift.py runs against a two-line compose file; its own suite covers the parsing.
 printf 'services:\n  api:\n    environment:\n      SKYCAST_SITEMAP_MIN_POP: ${SITEMAP_MIN_POP:-20000}\n      OPEN_METEO_API_KEY: ${OPEN_METEO_API_KEY:-}\n' \
   > "$WORK/repo/docker-compose.yml"
-PY="$(command -v python3 || command -v python)"
+PY="${PYTHON:-$(command -v python3 || command -v python)}"
 echo '{"version":"9.9.9"}' > "$WORK/repo/web/package.json"
+cat > "$WORK/repo/web/scripts/data-health.mjs" <<'STUB'
+import { appendFileSync, readFileSync } from "node:fs";
+const args = process.argv.slice(2);
+appendFileSync(new URL("../../../trace", import.meta.url), "data-health " + args.join(" ") + "\n");
+if (args.includes("--cache-only")) {
+  process.exitCode = Number(readFileSync(new URL("../../../stage_exit", import.meta.url), "utf8"));
+}
+STUB
 # The parent's <version> comes first in the real pom; the check must read the api's own.
 printf '<project>\n  <parent>\n    <artifactId>spring-boot-starter-parent</artifactId>\n    <version>3.5.16</version>\n  </parent>\n  <artifactId>weathervio-api</artifactId>\n  <version>9.9.9</version>\n</project>\n' \
   > "$WORK/repo/api/pom.xml"
@@ -48,10 +56,11 @@ case "$1 ${2:-}" in
 esac
 case "$1 ${2:-}" in
   "info --format")  echo "$STUB_DIR/dockerroot" ;;
-  "compose ps")     cat "$STUB_DIR/replicas" ;;
-  "compose config") exit 0 ;;
+  "compose ps")     case "$*" in *" -q warmer") echo warm111 ;; *) cat "$STUB_DIR/replicas" ;; esac ;;
+  "compose config") case "$*" in *"--format json") cat "$STUB_DIR/compose_json" ;; esac ;;
   "compose exec")   cat "$STUB_DIR/api_info" ;;
-  "compose build")  sleep "$(cat "$STUB_DIR/build_secs" 2>/dev/null || echo 0)"
+  "compose build")  [ "${3:-}" = proxy ] && exit 0
+                    sleep "$(cat "$STUB_DIR/build_secs" 2>/dev/null || echo 0)"
                     code="$(cat "$STUB_DIR/build_exit" 2>/dev/null || echo 0)"
                     if [ "$code" = 0 ]; then
                       [ "${3:-}" = api ]     && echo "${GIT_REVISION:-}" > "$STUB_DIR/api_rev"
@@ -130,6 +139,14 @@ reset_state() {
   echo 50000 > "$WORK/free_mb"
   echo 0     > "$WORK/build_exit"
   echo 0     > "$WORK/build_secs"
+  echo 0     > "$WORK/stage_exit"
+  cat > "$WORK/compose_json" <<STUB
+{"services":{"api":{"environment":{"WEATHER_PROVIDERS_ENABLED":"true","WEATHER_PROVIDERS_CACHE_ONLY":"false",
+"WEATHERAPI_ENABLED":"true","WEATHERAPI_LICENSE_REVIEWED":"true","WEATHERAPI_ATTRIBUTION_READY":"true",
+"WEATHERAPI_ZERO_COST_VERIFIED":"true","WEATHERAPI_EXCLUSIVE_ACCOUNT":"true","WEATHERAPI_API_KEY":"synthetic-only",
+"WEATHERAPI_EXTERNAL_UNITS":"0","WEATHERAPI_VERIFIED_AT":"$(date -u +%Y-%m-%dT%H:%M:00Z)",
+"WEATHERAPI_VERIFIED_UNTIL":"$(date -u -d '+30 minutes' +%Y-%m-%dT%H:%M:00Z)"}}}}
+STUB
   : > "$WORK/trace"
   : > "$WORK/out"
 }
@@ -138,7 +155,7 @@ run_deploy() {
   TRACE="$WORK/trace" STUB_DIR="$WORK" PATH="$WORK/bin:$PATH" \
   COMPOSE_DIR="$WORK/repo" DOCKER="$WORK/bin/docker" COMPOSE="$WORK/bin/docker compose" \
   GIT="$WORK/bin/git" WATCH_INTERVAL=1 BUILD_TIMEOUT=60 FLEET_TIMEOUT=5 \
-  PYTHON="$PY" STRICT_ENV="$T_STRICT_ENV" \
+  PYTHON="$PY" STRICT_ENV="$T_STRICT_ENV" STAGING_WEATHER_ORIGIN="https://stage.example.test" \
     bash "$WORK/repo/deploy/vps-update.sh" > "$WORK/out" 2>&1
 }
 
@@ -147,7 +164,7 @@ ok()   { echo "  ok   — $1"; pass=$((pass+1)); }
 fail() { echo "  FAIL — $1" >&2; echo "--- trace ---" >&2; cat "$WORK/trace" >&2;
          echo "--- out ---" >&2; cat "$WORK/out" >&2; exit 1; }
 at() {
-  local n; n="$(grep -n -- "$1" "$WORK/trace" | head -1 | cut -d: -f1)"
+  local n; n="$(grep -n -- "$1" "$WORK/trace" | head -1 | cut -d: -f1 || true)"
   [ -n "$n" ] || fail "trace has no line matching: $1"
   echo "$n"
 }
@@ -164,6 +181,9 @@ ok "tags :prev before pruning"
 
 before 'builder prune' 'compose build backend';        ok "reclaims disk before the build"
 before 'entrypoint nginx' 'compose stop warmer';       ok "tests nginx.conf before touching the fleet"
+before 'data-health .*--cache-only' 'docker tag skycast-app:latest skycast-app:prev'
+before 'rolling-frontend SERVICE=backend' 'data-health .*--base=https://weathervio.com .*--controlled-only'
+ok "requires a cached forecast from the staging revision before touching the fleet and verifies the live forecast afterward"
 
 # 07.08.2026: a recreate started while the build ran and froze the host for three hours.
 for recreate in 'compose up -d --no-deps' 'rolling-frontend SERVICE=frontend' 'force-recreate warmer'; do
@@ -307,7 +327,7 @@ grep -q 'compose build backend' "$WORK/trace" || fail "a warning stopped the bui
 ok "reports an .env value that beats a compose default, without printing .env values"
 reset_state; printf 'SITEMAP_MIN_POP=2000\n' > "$WORK/repo/.env"; T_STRICT_ENV=1
 run_deploy && fail "STRICT_ENV did not stop the run" || true
-grep -q 'deploy/env-overrides.allow does not list' "$WORK/out" || fail "no STRICT_ENV abort message"
+grep -q 'could not validate the server .env against deploy/env-overrides.allow' "$WORK/out" || fail "no STRICT_ENV abort message"
 absent 'compose build' "built despite STRICT_ENV and a drifting .env"
 ok "STRICT_ENV stops before anything is built"
 
@@ -328,6 +348,23 @@ grep -q 'compose build' "$WORK/trace" && fail "built anyway on a dirty checkout"
   || ok "refuses to run on a dirty checkout, and builds nothing"
 
 echo
+echo "weather preflight"
+reset_state
+sed 's/"WEATHER_PROVIDERS_ENABLED":"true"/"WEATHER_PROVIDERS_ENABLED":"false"/' "$WORK/compose_json" > "$WORK/disabled_json"
+mv "$WORK/disabled_json" "$WORK/compose_json"
+run_deploy && fail "accepted an inactive production weather profile" || true
+grep -q 'currently approved global weather source' "$WORK/out" || fail "disabled profile report missing"
+absent 'compose stop' "stopped a service with weather disabled"
+absent 'builder prune' "pruned before rejecting an inactive weather profile"
+ok "blocks rollout before mutations when production weather is disabled"
+
+reset_state; echo 1 > "$WORK/stage_exit"
+run_deploy && fail "accepted an unavailable staged forecast" || true
+grep -q 'staging did not return a fresh cached forecast' "$WORK/out" || fail "staging failure report missing"
+absent 'compose stop' "stopped a service before staging passed"
+ok "blocks rollout when the exact staging revision and forecast cannot be verified"
+
+echo
 echo "failed build"
 reset_state; echo 1 > "$WORK/build_exit"
 run_deploy && fail "a failed build did not stop the run" || true
@@ -335,8 +372,9 @@ for forbidden in 'rolling-frontend' 'post-deploy-cache' 'docker rm '; do
   grep -q "$forbidden" "$WORK/trace" && fail "rolled out after a failed build ($forbidden)" || true
 done
 ok "a failed build rolls nothing out"
-grep -q 'scale frontend=2' "$WORK/out" || fail "does not tell the operator how to restore the replica"
-ok "names the command that restores the stopped replica"
+at '^docker start bbb222$' >/dev/null
+at '^docker start warm111$' >/dev/null
+ok "restarts the original paused replica and warmer after a failed build"
 
 echo
 echo "disk floor during the build"
@@ -345,6 +383,7 @@ run_deploy && fail "the run continued past the abort floor" || true
 grep -q 'abort floor' "$WORK/out"     || fail "no abort-floor message"
 grep -q 'rolling-frontend' "$WORK/trace" && fail "rolled out after aborting on low disk" \
   || ok "aborts the build on low disk and rolls nothing out"
+at '^docker start bbb222$' >/dev/null
 
 echo
 echo "lone replica"

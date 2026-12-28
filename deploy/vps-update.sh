@@ -11,10 +11,8 @@
 # possible here: the build is awaited by construction, and the roll goes through
 # rolling-frontend.sh, which never lets the fleet reach zero serving replicas.
 #
-# WHAT IT DOES NOT DO: it does not decide anything. No rollback on failure, no retry, no
-# "helpful" cleanup beyond the two prunes below. A failed step stops the run with the host in a
-# known state and prints the rollback command, because an unattended rollback of a half-rolled
-# fleet is how a bad deploy becomes an outage.
+# A failed build restarts only the containers paused for build capacity. After the rollout
+# begins, failures stop the run for inspection and operator-directed image rollback.
 #
 # Usage (on the server, as the user that owns /opt/weathervio):
 #   bash deploy/vps-update.sh                 # full run
@@ -25,7 +23,7 @@
 # default 5120 / 2048), BUILD_TIMEOUT (s, default 5400), SKIP_PRUNE=1, SKIP_PROXY=1,
 # FORCE_API=1 / SKIP_API=1 (override the api rebuild decision), STRICT_ENV=1 (abort when the
 # server .env overrides a compose default without an allow-list entry), DOCKER / COMPOSE / GIT /
-# PYTHON (binaries, overridable for tests).
+# PYTHON (binaries, overridable for tests). STAGING_WEATHER_ORIGIN is the tested staging proxy.
 set -euo pipefail
 
 COMPOSE_DIR="${COMPOSE_DIR:-/opt/weathervio}"
@@ -44,6 +42,7 @@ FORCE_API="${FORCE_API:-}"
 SKIP_API="${SKIP_API:-}"
 STRICT_ENV="${STRICT_ENV:-}"
 PYTHON="${PYTHON:-python3}"
+STAGING_WEATHER_ORIGIN="${STAGING_WEATHER_ORIGIN:-}"
 
 ts()   { date -Is; }
 log()  { echo "$(ts) [deploy] $*"; }
@@ -205,10 +204,60 @@ telemetry() {
 step "Preflight"
 # A modified deploy/nginx.conf is the classic reason the ff-pull fails halfway; catching it here
 # costs a second and saves a half-updated checkout.
-dirty="$($GIT status --porcelain 2>/dev/null || true)"
+dirty="$($GIT status --porcelain)" || die "could not read checkout status"
 [ -z "$dirty" ] || die "working tree is not clean — commit, stash or restore first:"$'\n'"$dirty"
 
+step "Pull"
+before_sha="$($GIT rev-parse --short HEAD)"
+run $GIT pull --ff-only || die "ff-only pull failed — the checkout has diverged from origin"
+after_sha="$($GIT rev-parse --short HEAD)"
+log "HEAD ${before_sha} → ${after_sha}"
+GIT_REVISION="$($GIT rev-parse HEAD | tr -d '\r')"
+export GIT_REVISION
+
 $COMPOSE config --quiet || die "docker compose config is invalid — fix that before touching the running stack"
+web_expected="$(node -p 'require(process.argv[1]).version' "$COMPOSE_DIR/web/package.json")"
+
+step "Weather readiness"
+if [ -z "$DRY_RUN" ]; then
+  # Pipe Compose output directly to the check. It includes secrets.
+  if ! $COMPOSE config --format json | node --input-type=module -e '
+    import { readFileSync } from "node:fs";
+    const api = JSON.parse(readFileSync(0, "utf8")).services?.api?.environment ?? {};
+    const ready = api.WEATHER_PROVIDERS_ENABLED === "true" && api.WEATHER_PROVIDERS_CACHE_ONLY === "false";
+    const global = ["MET", "OPENWEATHER", "WEATHERAPI", "VISUAL_CROSSING"];
+    const now = new Date();
+    const configured = global.some(name => {
+      const read = suffix => api[name + "_" + suffix];
+      const start = Date.parse(read("VERIFIED_AT"));
+      const end = Date.parse(read("VERIFIED_UNTIL"));
+      const external = read("EXTERNAL_UNITS");
+      const credential = read(name === "MET" ? "USER_AGENT" : "API_KEY");
+      return ["ENABLED", "LICENSE_REVIEWED", "ATTRIBUTION_READY", "ZERO_COST_VERIFIED", "EXCLUSIVE_ACCOUNT"]
+        .every(suffix => read(suffix) === "true")
+        && credential?.trim() && /^\d+$/.test(external ?? "") && Number(external) <= 1000000
+        && start <= +now && end > +now && end - start <= 86400000
+        && new Date(start).toISOString().slice(0, 7) === now.toISOString().slice(0, 7);
+    });
+    process.exitCode = ready && configured ? 0 : 1;
+  ' 2>/dev/null; then
+    die "the production API needs live fetching and a currently approved global weather source; no service has been restarted"
+  fi
+  [ -n "$STAGING_WEATHER_ORIGIN" ] || die "set STAGING_WEATHER_ORIGIN to the isolated, tested staging proxy"
+  node "$COMPOSE_DIR/web/scripts/data-health.mjs" --base="$STAGING_WEATHER_ORIGIN" \
+    --expected-version="$web_expected" --expected-revision="$GIT_REVISION" --controlled-only --cache-only ||
+    die "staging did not return a fresh cached forecast from this revision; no service has been restarted"
+else
+  log "[dry-run] would validate the production weather profile and staging revision and forecast"
+fi
+
+if [ -f "$COMPOSE_DIR/.env" ] && [ -f "$COMPOSE_DIR/deploy/env-drift.py" ]; then
+  step "Server .env vs compose defaults"
+  if ! "$PYTHON" "$COMPOSE_DIR/deploy/env-drift.py" --env "$COMPOSE_DIR/.env" \
+        --allow "$COMPOSE_DIR/deploy/env-overrides.allow" ${STRICT_ENV:+--strict}; then
+    die "could not validate the server .env against deploy/env-overrides.allow — nothing was built"
+  fi
+fi
 
 free_before="$(disk_free_mb)"
 log "disk before prune: ${free_before:-?}MiB free on $(docker_root)"
@@ -238,21 +287,12 @@ log "disk after prune: ${free_after:-?}MiB free (reclaimed $(( ${free_after:-0} 
 [ "${free_after:-0}" -ge "$DISK_WARN_MB" ] ||
   warn "only ${free_after:-?}MiB free, below the ${DISK_WARN_MB}MiB comfort floor — the build may not fit"
 
-# ── pull ────────────────────────────────────────────────────────────────────────────────────
-step "Pull"
-before_sha="$($GIT rev-parse --short HEAD)"
-run $GIT pull --ff-only || die "ff-only pull failed — the checkout has diverged from origin"
-after_sha="$($GIT rev-parse --short HEAD)"
-log "HEAD ${before_sha} → ${after_sha}"
-
 # ── api image vs checkout ───────────────────────────────────────────────────────────────────
 # The api is its own image (skycast-api, built from ./api), and until v1.26.58 this script never
 # built it: "Java change → build the api" was left to the operator and was forgotten three times —
 # 14.08. (region breadcrumb never rendered), 29.08. (tiers on commits weeks apart), 15.09.2026 (the
 # sitemap kept the 2.000 population floor and advertised ~61.000 noindex city pages).
 step "api image vs checkout"
-GIT_REVISION="$($GIT rev-parse HEAD | tr -d '\r')"
-export GIT_REVISION
 api_build=""
 if api_needs_build; then
   api_build=1
@@ -288,21 +328,9 @@ log "nginx.conf wird gegen $proxy_image geprueft (traegt die brotli-Module)"
 run $DOCKER run --rm \
   -v "$COMPOSE_DIR/deploy/nginx.conf:/etc/nginx/nginx.conf:ro" \
   -v "$COMPOSE_DIR/deploy/certs:/etc/nginx/certs:ro" \
+  -v "$COMPOSE_DIR/runtime:/etc/nginx/runtime:ro" \
   --entrypoint nginx "$proxy_image" -t ||
   die "nginx.conf does not parse — NOT recreating the proxy (a syntax error takes the whole site offline)"
-
-# ── server .env vs compose defaults ─────────────────────────────────────────────────────────
-# A value in the server's .env silently beats `${NAME:-default}` in the compose files being rolled
-# out. SITEMAP_MIN_POP=2000 sat under the repo's 20000 that way until 15.09.2026. After the pull on
-# purpose: the defaults that matter are the ones this run deploys. Names only, never values — the
-# .env holds the secrets. A warning by default; STRICT_ENV=1 stops here, before anything is built.
-if [ -f "$COMPOSE_DIR/.env" ] && [ -f "$COMPOSE_DIR/deploy/env-drift.py" ]; then
-  step "Server .env vs compose defaults"
-  if ! $PYTHON "$COMPOSE_DIR/deploy/env-drift.py" --env "$COMPOSE_DIR/.env" \
-        --allow "$COMPOSE_DIR/deploy/env-overrides.allow" ${STRICT_ENV:+--strict}; then
-    die "the server .env overrides compose defaults that deploy/env-overrides.allow does not list (STRICT_ENV is set) — nothing was built"
-  fi
-fi
 
 # ── free RAM for the build ──────────────────────────────────────────────────────────────────
 # The host is structurally overbooked (~130 % of the limits). A build alongside the full fleet
@@ -312,16 +340,32 @@ fi
 step "Free RAM for the build"
 mapfile -t replicas < <($COMPOSE ps -q "$SERVICE" 2>/dev/null | tr -d '\r' || true)
 [ "${#replicas[@]}" -ge 1 ] || die "no $SERVICE replica is running — refusing to build blind"
-run $COMPOSE stop warmer || warn "could not stop warmer — continuing"
+mapfile -t active_warmers < <($COMPOSE ps --status running -q warmer | tr -d '\r')
+if [ "${#active_warmers[@]}" -gt 0 ]; then
+  run $COMPOSE stop warmer || warn "could not stop warmer — continuing"
+fi
 stopped_replica=""
 if [ "${#replicas[@]}" -ge 2 ]; then
-  stopped_replica="${replicas[-1]}"
-  log "stopping the last $SERVICE replica ${stopped_replica:0:12} (${#replicas[@]} running, 1 keeps serving)"
-  run $DOCKER stop "$stopped_replica" || warn "could not stop replica — continuing"
+  replica_to_pause="${replicas[-1]}"
+  log "stopping the last $SERVICE replica ${replica_to_pause:0:12} (${#replicas[@]} running, 1 keeps serving)"
+  if run $DOCKER stop "$replica_to_pause"; then
+    stopped_replica="$replica_to_pause"
+  else
+    warn "could not stop replica — continuing"
+  fi
 else
   warn "only one $SERVICE replica is running — leaving it up; the build will share RAM with it"
 fi
 telemetry
+
+restore_paused_containers() {
+  if [ -n "$stopped_replica" ]; then
+    run $DOCKER start "$stopped_replica" || warn "restart the paused replica manually: $DOCKER start $stopped_replica"
+  fi
+  if [ "${#active_warmers[@]}" -gt 0 ]; then
+    run $DOCKER start "${active_warmers[@]}" || warn "restart the previous warmer manually"
+  fi
+}
 
 # ── build ───────────────────────────────────────────────────────────────────────────────────
 # Detached via setsid+nohup so a dropped SSH session does not take the build with it, and awaited
@@ -363,20 +407,24 @@ if [ -z "$DRY_RUN" ]; then
     if [ "${free_mb:-0}" -lt "$DISK_ABORT_MB" ]; then
       warn "only ${free_mb}MiB free — below the ${DISK_ABORT_MB}MiB abort floor; killing the build"
       kill -TERM "-$build_pid" 2>/dev/null || kill -TERM "$build_pid" 2>/dev/null || true
-      die "build aborted on low disk. Reclaim space, then re-run. Fleet is untouched; :prev still tagged."
+      restore_paused_containers
+      die "build aborted on low disk. Reclaim space, then re-run. The previous images are still tagged."
     elif [ "${free_mb:-0}" -lt "$DISK_WARN_MB" ]; then
       warn "disk down to ${free_mb}MiB (warn floor ${DISK_WARN_MB}MiB)"
     fi
 
     if [ "$elapsed" -ge "$BUILD_TIMEOUT" ]; then
-      die "build still running after ${elapsed}s (timeout ${BUILD_TIMEOUT}s) — inspect $BUILD_LOG by hand"
+      kill -TERM "-$build_pid" 2>/dev/null || kill -TERM "$build_pid" 2>/dev/null || true
+      restore_paused_containers
+      die "build stopped after ${elapsed}s (timeout ${BUILD_TIMEOUT}s) — inspect $BUILD_LOG"
     fi
   done
   build_exit="$(grep '^BUILD_EXIT=' "$BUILD_LOG" | tail -1 | cut -d= -f2)"
   [ "$build_exit" = "0" ] || {
     warn "build FAILED (exit $build_exit) — the fleet still runs the old image, nothing was rolled"
     tail -n 40 "$BUILD_LOG" >&2
-    die "stopping here. Restart the stopped replica with: $COMPOSE up -d --no-deps --no-recreate --scale $SERVICE=2 $SERVICE"
+    restore_paused_containers
+    die "stopping before any running image was replaced"
   }
   log "build finished, exit 0 (${elapsed}s)"
   telemetry
@@ -534,6 +582,13 @@ if [ -z "$DRY_RUN" ]; then
   [ "$mismatch" = 0 ] || die "the running stack does not match the checkout ${GIT_REVISION:0:12} — see the warnings above"
   log "every app container runs the image built for ${GIT_REVISION:0:12}"
   $COMPOSE ps
+  # A healthy container can still serve missing provider data. Report this as a
+  # separate rollout check so an external provider outage does not trigger a restart.
+  node "$COMPOSE_DIR/web/scripts/data-health.mjs" --base=https://weathervio.com \
+    --expected-version="$web_expected" --expected-revision="$GIT_REVISION" --controlled-only ||
+    die "the public forecast failed after rollout; investigate or restore the previous API and web images"
+  node "$COMPOSE_DIR/web/scripts/data-health.mjs" --base=https://weathervio.com --expected-version="$web_expected" ||
+    warn "live data check failed — investigate endpoint results before accepting the rollout"
 fi
 
 log "done. Rollback if needed: docker tag skycast-app:prev skycast-app:latest && bash deploy/rolling-frontend.sh"

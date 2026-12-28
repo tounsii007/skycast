@@ -1,0 +1,29 @@
+name: Live weather data
+
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: live-weather-data
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e
+        with:
+          node-version-file: .nvmrc
+      - name: Check production data and repeat a failed sample
+        run: |
+          node web/scripts/data-health.mjs --base=https://weathervio.com && exit 0
+          sleep 20
+          if ! node web/scripts/data-health.mjs --base=https://weathervio.com; then
+            echo "::error::Live weather data failed in two consecutive samples. See the endpoint results above."
+            exit 1
+          fi

@@ -57,3 +57,10 @@ build.log
 # schmutzigem Arbeitsbaum ab und der naechste Deploy waere blockiert.
 runtime/
 deploy/__pycache__/
+
+# Local validation tool state (SDKs remain read-only).
+.validation-cache/
+
+# Runtime output from local servers and Flutter tool crash reports.
+/logs/
+mobile/flutter_*.log

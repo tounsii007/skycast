@@ -9,6 +9,9 @@ on:
 permissions:
   contents: read
 
+env:
+  NPM_VERSION: 12.2.3
+
 # One pipeline for the whole SKYCAST monorepo: mobile + web + the shared-data
 # drift gate. A divergence on either side fails the build.
 jobs:
@@ -58,12 +61,29 @@ jobs:
         working-directory: web
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          fetch-depth: 2
       - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: npm
           cache-dependency-path: web/package-lock.json
-      - run: npm ci
+      - run: npm install --global npm@$NPM_VERSION
+      - run: npm ci --strict-peer-deps
+      - run: npm run lint
+      - name: Check release version against the base commit
+        env:
+          RELEASE_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -n "$RELEASE_BASE_SHA" ] &&
+             [ "$RELEASE_BASE_SHA" != "0000000000000000000000000000000000000000" ] &&
+             ! git cat-file -e "$RELEASE_BASE_SHA^{commit}" 2>/dev/null; then
+            git fetch --no-tags --depth=1 origin "$RELEASE_BASE_SHA"
+          fi
+          npm run check:release
+      - run: node --test scripts/data-health.test.mjs scripts/vitals-report.test.mjs
+      - run: node scripts/gen-not-found-copy.mjs --check
+      - run: node scripts/gen-offline-copy.mjs --check
         # test:coverage runs the full vitest suite AND enforces the per-directory
         # coverage thresholds (vitest.config.ts) — so the gates actually block PRs.
       - run: npm run test:coverage
@@ -73,6 +93,25 @@ jobs:
       - run: npm run build
         env:
           NODE_OPTIONS: --max-old-space-size=6144
+
+  wetter-getter:
+    name: WetterGetter (Next.js)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: wetter-getter-frontend
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: wetter-getter-frontend/package-lock.json
+      - run: npm install --global npm@$NPM_VERSION
+      - run: npm ci --strict-peer-deps
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
 
   e2e:
     name: Web E2E (Playwright)
@@ -85,11 +124,12 @@ jobs:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
       - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: npm
           cache-dependency-path: web/package-lock.json
+      - run: npm install --global npm@$NPM_VERSION
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium webkit
         # Boots the dev server itself (playwright.config webServer). DB-gated
         # specs (sitemap index, unknown-slug 404) skip unless E2E_DB=1 — the
         # runner has no Postgres place store.
@@ -103,9 +143,99 @@ jobs:
             web/test-results
           retention-days: 7
 
+  data-integration:
+    name: PostgreSQL integration and production browser smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: skycast
+          POSTGRES_PASSWORD: fixture-only
+          POSTGRES_DB: skycast
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U skycast"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      POSTGRES_HOST: localhost
+      POSTGRES_USER: skycast
+      POSTGRES_PASSWORD: fixture-only
+      POSTGRES_DB: skycast
+      PGPASSWORD: fixture-only
+      SEO_FIXTURE_DB: '1'
+      SKYCAST_DB_MIGRATE_ON_STARTUP: 'true'
+      LOG_DIR: ${{ runner.temp }}/skycast-api-logs
+      E2E_DB: '1'
+      E2E_PRODUCTION: '1'
+      WEATHERVIO_BACKEND_ORIGIN: http://localhost:8080
+      SKYCAST_INTERNAL_API_TOKEN: ci-disposable-fixture-token
+      SKIP_DETAIL_PRERENDER: '1'
+      NODE_OPTIONS: --max-old-space-size=6144
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+      - uses: actions/setup-java@03ad4de0992f5dab5e18fcb136590ce7c4a0ac95 # v5.6.0
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm install --global npm@$NPM_VERSION
+      - name: Load disposable place store
+        run: |
+          psql -h localhost -U skycast -d skycast -v ON_ERROR_STOP=1 -f web/db/schema.sql
+          psql -h localhost -U skycast -d skycast -v ON_ERROR_STOP=1 -f api/src/test/resources/places-fixture.sql
+      - name: Test repositories against PostgreSQL and package API
+        working-directory: api
+        env:
+          SEO_IT_DB: '1'
+        run: mvn -B -ntp '-Dtest=PlaceRepositoryFixtureIT,DatabaseMigrationsFixtureIT,AppStateRepositoryIT#pushCrudRoundTrips' package
+      - name: Start real Java data tier
+        run: |
+          java -jar api/target/weathervio-api-*.jar > api-integration.log 2>&1 &
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://localhost:8080/actuator/health > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat api-integration.log
+          exit 1
+      - run: npm ci
+        working-directory: web
+      - run: npm run build
+        working-directory: web
+      - run: npx playwright install --with-deps chromium webkit
+        working-directory: web
+      - name: Verify data chain and production hydration
+        working-directory: web
+        run: npm run e2e -- data-tier.spec.ts smoke.spec.ts prefs.spec.ts accessible-controls.spec.ts deferred-dashboard.spec.ts warning-priority.spec.ts not-found-recovery.spec.ts viewport.spec.ts
+      - name: Verify actual PostgreSQL backup and isolated restore
+        env:
+          BACKUP_CONTAINER: ${{ job.services.postgres.id }}
+          BACKUP_DIR: ${{ runner.temp }}/skycast-backup
+          BACKUP_LOCAL_ONLY: '1'
+        run: |
+          archive="$(python3 deploy/backup.py backup)"
+          python3 deploy/backup.py restore-test "$archive"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        if: failure()
+        with:
+          name: data-integration-failures
+          path: |
+            api-integration.log
+            api/target/surefire-reports
+            web/test-results
+          retention-days: 7
+
   api:
     name: API (Spring Boot)
     runs-on: ubuntu-latest
+    env:
+      LOG_DIR: ${{ runner.temp }}/skycast-api-logs
     defaults:
       run:
         working-directory: api
@@ -131,11 +261,12 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: npm
           cache-dependency-path: |
             web/package-lock.json
             wetter-getter-frontend/package-lock.json
+      - run: npm install --global npm@$NPM_VERSION
       - name: Audit Weathervio production dependencies
         run: npm audit --omit=dev --audit-level=high
         working-directory: web
@@ -179,6 +310,8 @@ jobs:
       # proves the pinned digest is pullable. Throwaway certs satisfy ssl_certificate at test.
       - name: nginx -t against the pinned image
         run: |
+          python3 deploy/crawler-policy.py --check
+          docker build --tag weathervio-nginx-check deploy/proxy
           mkdir -p certs logs/nginx
           openssl req -x509 -newkey rsa:2048 -nodes -days 1 \
             -keyout certs/privkey.pem -out certs/fullchain.pem -subj "/CN=localhost"
@@ -186,7 +319,7 @@ jobs:
             -v "$PWD/deploy/nginx.conf:/etc/nginx/nginx.conf:ro" \
             -v "$PWD/certs:/etc/nginx/certs:ro" \
             -v "$PWD/logs:/logs" \
-            nginx:1.30.4-alpine@sha256:97d490c12ba55b4946b01546d1c3ed324e8d41ab1c9fcb2a616aa470620e5b46 \
+            weathervio-nginx-check \
             nginx -t
 
   deploy:
@@ -226,9 +359,10 @@ jobs:
           cache: true
       - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: npm
           cache-dependency-path: web/package-lock.json
+      - run: npm install --global npm@$NPM_VERSION
       - run: flutter pub get
         working-directory: mobile
       - run: npm ci

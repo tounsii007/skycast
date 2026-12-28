@@ -197,10 +197,9 @@ docker exec skycast-postgres psql -U skycast -d skycast -c \
 
 ## Wartung & Betrieb
 
-- **Regelmäßiges Backup** (auf dem Server, z. B. täglich per Cron):
-  ```bash
-  docker exec skycast-postgres pg_dump -U skycast -Fc skycast > /opt/skycast/backups/skycast-$(date +\%F).dump
-  ```
+- **Geprüfte Backups und Wiederherstellung:** `deploy/backup.py` ersetzt den einfachen
+  Dump-Cron. Einrichtung und externe Kopie stehen unter
+  [Verified backups and restore drills](#verified-backups-and-restore-drills).
 - **WetterGetter ist deaktiviert (20.08.2026).** Der Dienst steht hinter dem Compose-Profil
   `wettergetter` und wird von keinem gewöhnlichen `docker compose up -d` mehr gestartet — und
   vor allem nicht mehr **gebaut**. Das ist der eigentliche Grund für das Profil: der Dienst hat
@@ -413,7 +412,9 @@ falsche Schlüsse. `botstats.py` klassifiziert bewusst nach UA und zeigt die ASN
 Log und verfälscht die nächste Auswertung. `-H 'User-Agent: weathervio-seo-audit/1.0'` nehmen.
 
 Weiter server-local (bewusst nicht im Repo, siehe `.git/info/exclude` auf dem VPS): `gcrawl.py`,
-`geostats.py`, `geostats-trend.py`, `backup.sh`, `cert-deploy.sh`, `geoip-update.sh`.
+`geostats.py`, `geostats-trend.py`, `cert-deploy.sh`, `geoip-update.sh`.
+Den bisherigen serverlokalen Backup-Cron nach erfolgreichem Probelauf durch die
+versionierte Routine unten ersetzen; nicht beide parallel installieren.
 
 ---
 
@@ -441,3 +442,176 @@ Nur falls du bewusst von null startest statt den Dump einzuspielen:
 5. Ortsfotos weltweit: `node wetter-getter-frontend/scripts/backfill-all-images.mjs ALL`.
 
 → Dauert Stunden und ist fehleranfälliger. **Dump/Restore ist der empfohlene Weg.**
+
+
+## Verified backups and restore drills
+
+`deploy/backup.py` erzeugt PostgreSQL-Sicherungen im komprimierten Custom-Format,
+prüft SHA-256 und `pg_restore --list` und kopiert Archiv, Prüfsumme und Prüfbeleg
+per SSH/`rsync --checksum` auf einen zweiten Rechner.
+
+1. `deploy/backup.env.example` außerhalb des Repositories als
+   `/etc/skycast-backup.env` ablegen. Tatsächlichen Container, lokale Pfade und den
+   **separaten** Backup-Rechner eintragen; die Datei nur für den Backup-Benutzer
+   lesbar machen.
+2. Python 3, rsync, Docker-Zugriff und SSH-Zugang mit Schlüssel und bekanntem
+   Host-Schlüssel bereitstellen. Zielverzeichnis vorher anlegen. SSH läuft ohne
+   Passwortabfrage und mit 15 Sekunden Verbindungsaufbau; Hostprüfung bleibt aktiv.
+3. Mit gesetzter Umgebung `python3 deploy/backup.py backup` und anschließend
+   `python3 deploy/backup.py restore-latest` ausführen. Erfolgreichen
+   `.restore-test.json`-Beleg prüfen. Der Probelauf braucht zusätzlich Platz für
+   eine vollständige wiederhergestellte Datenbank.
+4. Erst danach `deploy/backup.cron` an die tatsächliche Installation anpassen und
+   installieren. Die Vorlage sichert täglich um 03:00 und prüft sonntags um 04:00
+   die letzte geprüfte Sicherung. Alten Dump-Cron dabei ersetzen.
+
+Ohne `BACKUP_REMOTE=user@host:/verzeichnis` bricht die Sicherung ab.
+`BACKUP_LOCAL_ONLY=1` ist eine ausdrückliche Ausnahme für lokale Tests und die
+wegwerfbare CI-Datenbank. Zugangsdaten gehören nicht ins Repository; Zugriffsschutz
+und Verschlüsselung auf dem Backup-Speicher entsprechend dessen Betrieb einrichten.
+
+Lokal bleiben standardmäßig 14 Tage erhalten (`BACKUP_RETENTION_DAYS`, 1–365).
+Bei fehlgeschlagener Sicherung, Prüfung oder Übertragung wird der Altbestand nicht
+bereinigt. Die Aufbewahrung am externen Ziel separat konfigurieren, z. B. 30 Tage.
+Die Routine verwendet eine Betriebssystem-Sperre gegen parallele Sicherungsläufe.
+
+`restore-test <archiv>` prüft die Prüfsumme, führt `pg_restore --exit-on-error` in
+`skycast_restore_test_<zufallswert>` aus und verlangt einen nicht leeren
+`places`-Datensatz. Nur diese neu erzeugte Datenbank wird danach entfernt. Der
+Erfolg wird in `<archiv>.restore-test.json` dokumentiert. Eine echte Wiederherstellung
+in Produktion bleibt ein eigener Betriebsschritt.
+
+Cronfehler und fehlende Tagesarchive/Wochenbelege müssen einen Betriebsalarm auslösen.
+Tägliche Sicherung bedeutet bis zu 24 Stunden Datenverlust; die tatsächliche
+Wiederherstellungsdauer anhand des vollständigen Probelaufs messen. Der echte
+PostgreSQL-Roundtrip in CI arbeitet mit einer kleinen Fixture und ersetzt diese
+Produktionsmessung nicht. Die Vorlagen werden durch einen Quellcode-Deploy weder
+installiert noch mit externen Zugangsdaten versehen.
+
+## Versionierte Schemaänderungen
+
+Docker aktiviert `SKYCAST_DB_MIGRATE_ON_STARTUP=true`: Flyway prüft und migriert die
+Anwendungstabellen, bevor die API gesund und das abhängige Frontend gestartet wird.
+Bestehende Datenbanken werden auf Version 0 übernommen und führen danach die
+additive V1 und folgende Migrationen aus. Vor dem ersten Rollout ein geprüftes
+Backup erstellen. SQL unter `api/src/main/resources/db/migration/` nach Anwendung
+nicht bearbeiten; Korrekturen erhalten eine neue Version. Kein automatisches
+`repair`, `clean` oder Schema-Downgrade. GeoNames-Importe bleiben separat.
+
+Lokal ist die Migration beim Start standardmäßig aus; der erste persistente Zugriff
+prüft dann das Schema. Weitere Einzelheiten und der geschützte Performance-Bericht
+stehen in [api/README.md](api/README.md).
+
+### Wetterprüfung vor dem VPS-Rollout
+
+Baue den Release aus einem sauberen Checkout des aktuellen VPS-Quellstands. Gib beim
+Staging-Build den vollständigen Git-Hash als `GIT_REVISION` an. Prüfe Backup und
+Wiederherstellung mit einer separaten Staging-Datenbank. Starte die API einmal mit V3
+und danach mit V4. Prüfe anschließend das vorherige API-Image auf dem migrierten
+Staging-Schema. Die Datenbank bleibt dabei auf V4. Prüfe auch das vorherige Web-Image
+und die zugehörige Proxy-Konfiguration.
+
+Mit einem zugelassenen Staging-Profil lädt dieser Aufruf Vorhersagen für Berlin und
+London über den Proxy und prüft Daten, Webversion und Commit:
+
+```sh
+node web/scripts/data-health.mjs --base="$STAGING_WEATHER_ORIGIN" \
+  --expected-version="$WEB_VERSION" --expected-revision="$GIT_REVISION" --controlled-only
+```
+
+`deploy/vps-update.sh` verlangt eine aktuell geprüfte weltweite Quelle in der
+Produktionskonfiguration und die passende, frische Vorhersage im Staging-Cache.
+Es prüft beides vor dem ersten Dienststopp. Setze dafür `STAGING_WEATHER_ORIGIN`
+auf den geprüften Staging-Proxy. Der Cache-Test im Rollout löst keine neuen
+Anbieterabrufe aus. Der anschließende Produktionstest prüft die tatsächliche
+Vorhersage der veröffentlichten Revision.
+
+Scheitert bereits der Build, startet das Skript die zuvor pausierten Container
+mit ihren bisherigen Images. Für einen Rollback nach der Umschaltung prüfe die
+vorherigen API-, Web- und Proxy-Images als zusammengehörigen Stand. Lasse die
+Schemaänderungen stehen und prüfe Vorhersage und Datenbereitschaft nach der
+Rückkehr. Beim Rückwechsel auf einen API-Stand ohne gemeinsame Quotenverwaltung
+muss der bisherige Egress-Schutz weiterhin greifen.
+
+`WEATHER_PROVIDERS_CACHE_ONLY=true` pausiert neue Abrufe. Mit
+`WEATHER_PROVIDERS_ENABLED=true` liefert die API vorhandene Vorhersagen bis zur
+jeweiligen Daten- und Freigabefrist aus. Für deaktivierte Quellen oder leere Caches
+bleibt die Vorhersage unverfügbar. Der globale Ausschalter
+`WEATHER_PROVIDERS_ENABLED=false` schaltet die gesamte kontrollierte Auslieferung ab.
+
+## Datenbereitschaft nach dem Produktionsreview vom 23. November 2026
+
+Der lokale Web-Quellstand wurde in acht Iterationen von 1.35.79 auf 1.35.87
+weiterentwickelt. Die beobachtete Produktion meldet 1.41.36; deren privater
+Quellstand ist hier nicht authentifiziert erreichbar. Vor einem Rollout die
+Änderungen gegen diesen Quellstand übernehmen und die Version auf dessen
+Release-Linie fortführen. Das lokale Versionsupdate ist kein Produktionsupdate.
+
+`cd web` und `npm run smoke:data -- --base=https://weathervio.com` prüfen per GET
+Luftdaten für Berlin und London, Modellgefahren und Basisvorhersage für Berlin
+sowie amtliche Warnungen für Berlin, London, New York und Sydney. Der Bericht
+weist Datenalter und Antwortzeit getrennt aus. Amtliche Abrufe über fünf
+Sekunden gelten als langsam. Beim Rollout vergleicht `--expected-version` die
+Version der veröffentlichten deutschen Startseite mit dem lokalen Paketstand.
+Auch HTTP 200 mit Fehlerhülle, ungültigen Daten oder Last-good-Fallback gilt als
+nicht bereit. Jeder Aufruf hat eine Frist von 15 Sekunden. Die Prüfung schreibt
+keine Stimmen, Benachrichtigungen oder anderen Nutzdaten.
+
+Beim Review antworteten `/api/air` und `/api/severe` mit 502, amtliche Warnungen
+mit 200. Die Ursache dieser produktiven 502 ist ohne Serverlogs und aktive
+Konfiguration nicht belegt. Im echten Deployment die Backend-Erreichbarkeit,
+Proxyzuordnung, Upstream-Antwort und Providerkonfiguration anhand der betroffenen
+Requests prüfen. Die neuen gedrosselten Serverdiagnosen protokollieren
+Request-Familie und Status ohne Zugangsdaten oder Koordinaten;
+`x-upstream-status`, `x-data-source` und `x-data-checked-at` helfen beim Zuordnen.
+Ein alter Last-good-Wert verbessert die Darstellung, ersetzt aber keinen grünen
+Datenbereitschaftstest. Nach der Ursachenbehebung Probe erneut ausführen und
+die Warnungs-/Luftdatenansichten im Browser prüfen.
+# November 29 release verification
+
+Review the production-based candidate described below before choosing the
+release source. Run `npm run check:release`, lint, unit tests, a production build and
+the `accessible-controls.spec.ts` browser journey before rollout.
+
+After a rollout, run `npm run smoke:data -- --base=https://weathervio.com`
+from `web/`. A `provider_configuration` failure means that the deployed
+Open-Meteo credentials were rejected. Supply the valid commercial key through
+the existing secret/environment configuration and restart the affected API/web
+services. The implementation intentionally does not switch commercial traffic
+to a free endpoint. Rejected credentials produce a sanitized 503 with a
+five-minute cooldown; corrected configuration is picked up after restart.
+Last-good responses retain their original age and are marked stale.
+The VPS rollout script runs the public probe during verification. The
+`Live weather data` GitHub workflow runs twice per hour on the default branch
+and reports a failed run when both samples fail.
+
+The edge access log now records `rl`, `cl`, `pf` and `cache` so 429s can be
+separated into request-rate, connection and Next prefetch activity. Summarize a
+copied log with `python deploy/edge-health.py path/to/access.log`.
+Compare non-prefetch 429 counts before changing proxy limits; the limits are
+unchanged by this release. Real-user LCP/INP samples still need to accumulate
+after deployment; browser fixture results are not field-performance evidence.
+
+Mit konfiguriertem internem API-Zugriff zeigt `cd web && npm run report:vitals`
+LCP, INP und CLS je Seitentyp und Geräteklasse. `--days=14` wählt den Zeitraum,
+`--min-samples=100` die Mindestgröße für die Auswertung. Der Bericht weist die
+Obergrenze des p75-Histogrammintervalls sowie die jeweilige Stichprobengröße aus.
+
+
+### Production-based review candidate, November 30
+
+The working `web/` tree and the recorded production source differ beyond this
+optimization. The reviewed integration lives in
+`.validation-cache/production-candidate-20261130`, based on production verification
+commit `c3ec33addd6e7abe06361bcece1aeb8156f99dd8` (application 1.41.52).
+Use the source overlay recorded in
+`auswertung/optimization-2026-11-29/candidate-source.json` to review this release
+against that base. Preserve other local work when applying it. The candidate
+keeps production deadlines, live warning status, current browser classification
+and existing CI checks. Its release version is 1.41.59; it has not been deployed.
+
+The 1.41.58 local review ZIP is an earlier Windows sample build, explicitly
+labelled as sample data. It is not a live deployment package and predates the
+1.41.59 hydration fixes. A fresh production build and browser acceptance with
+live data remain required before rollout. The commercial provider key was
+confirmed unavailable on November 30; no credentials belong in chat or archives.

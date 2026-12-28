@@ -1,0 +1,2 @@
+# Keep the shebang valid when Vite imports the cache warmer on Windows.
+web/scripts/warm-cache.mjs text eol=lf

@@ -3,8 +3,8 @@
 Language-neutral, app-neutral data that **both** WEATHERVIO codebases consume, so
 the two can't silently drift apart:
 
-- `skycast_mobile` — Flutter app (this repo, the authoritative producer)
-- `skycast` — Next.js web app (sibling checkout: `../skycast`)
+- `mobile/` — Flutter app (this repo, the authoritative producer)
+- `web/` — Next.js web app (this repository)
 
 This is ADR-001 option **B-hardened**: keep both codebases, but pull the data
 that has historically drifted into one source plus an automated **drift guard**
@@ -37,7 +37,7 @@ flutter test --dart-define=WEATHERVIO_GEN=true test/gen_shared_i18n_test.dart
 | Side  | Guard | Enforces |
 |-------|-------|----------|
 | Mobile | `test/shared_i18n_drift_test.dart` (always on) | all 6 datasets, exactly |
-| Web   | `skycast/src/test/shared-i18n-drift.test.ts` | conditions/uv/aqi/pollen exactly; **wmo → kind** (logic, not display copy); **phrases** minus a documented backlog |
+| Web   | `web/src/test/shared-i18n-drift.test.ts` | conditions/uv/aqi/pollen exactly; **wmo → kind** (logic, not display copy); **phrases** minus a documented backlog |
 
 Both guards **skip** when the canonical isn't present, so a missing canonical
 never reddens CI (the mobile repo is not durable in every sandbox).
@@ -57,12 +57,12 @@ canonical + deleting its entry is always allowed (never reddens).
 
 ## Combined CI
 
-`skycast/scripts/check-shared-drift.mjs` regenerates the canonical from mobile
-and runs **both** guards, failing the build if either app diverges. It is
-layout-independent via `WEATHERVIO_MOBILE_DIR` and `WEATHERVIO_SHARED`:
+`scripts/check-shared-drift.mjs` regenerates the canonical from `mobile/`
+and runs both applications' translation and logic-parity guards. It also checks
+the generated product-state consumers. Run it from the monorepo root:
 
 ```sh
-node scripts/check-shared-drift.mjs      # from the web repo, mobile as sibling
+node scripts/check-shared-drift.mjs      # from the monorepo root
 ```
 
 ## Roadmap
@@ -75,3 +75,12 @@ node scripts/check-shared-drift.mjs      # from the web repo, mobile as sibling
    remove the drift *risk*; this removes the duplication.
 3. **Extend further** — copilot intent keywords + the copilot's own lowercase
    condition/UV/AQI prose are the remaining shared surfaces.
+
+## Product recovery states
+
+`i18n/product-states.json` is maintained directly as the canonical dictionary for
+warning coverage, retries, empty search results and other recovery states (34
+languages). It is an exception to the mobile-producer model above. Generate the
+web JSON and mobile Dart consumers with `node scripts/sync-product-states.mjs`;
+`node scripts/sync-product-states.mjs --check` fails on drift. Use the repository's
+French apostrophe and RTL digit/calendar policies when editing translations.

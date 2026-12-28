@@ -1,0 +1,5 @@
+# Template: install only after configuring /etc/skycast-backup.env, SSH and the remote directory.
+# Alert on a nonzero exit / a missing daily archive or weekly restore receipt.
+SHELL=/bin/bash
+0 3 * * * set -e; set -a; source /etc/skycast-backup.env; set +a; python3 /opt/skycast/deploy/backup.py backup >> /opt/skycast/logs/backup.log 2>&1
+0 4 * * 0 set -e; set -a; source /etc/skycast-backup.env; set +a; python3 /opt/skycast/deploy/backup.py restore-latest >> /opt/skycast/logs/backup-restore.log 2>&1

@@ -1,9 +1,10 @@
 # Keep the build context small + reproducible (lockfile-driven install).
 **/node_modules
 **/.next
+**/.next-*
 **/.git
 **/.env
-**/.env.local
+**/.env.*
 **/test-results
 **/playwright-report
 **/blob-report
@@ -11,3 +12,16 @@ web/scripts/*.txt
 web/scripts/*.zip
 *.log
 .claude/
+.validation-cache/
+/auswertung/
+/local-app/
+/mobile/
+/Microsoft/
+**/target/
+**/*.dump
+/deploy/certs/
+/logs/
+/runtime/
+/.aws/
+/.agents/
+/.codex/
