@@ -1,5 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { GET, rankBackendGeo } from "./route";
+import { GET } from "./route";
+import { rankBackendGeo } from "./backend-rank";
+
+vi.mock("@/lib/server/weather-egress", () => ({ legacyWeatherProxy: () => false }));
 
 // /api/geocode?q&lang — same-origin proxy for Open-Meteo geocoding search. The
 // query is length-validated (2..120) and the lang is sanitised before any

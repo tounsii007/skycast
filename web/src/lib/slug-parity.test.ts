@@ -21,7 +21,6 @@ function slugifyFromScript(rel: string): (s: string) => string {
   const table = src.match(/const TRANSLITERATE = \[[\s\S]*?\n\];/);
   const fn = src.match(/function slugify\(s\) \{[\s\S]*?\n\}/);
   if (!table || !fn) throw new Error(`${rel}: no TRANSLITERATE/slugify found`);
-  // eslint-disable-next-line @typescript-eslint/no-implied-eval
   return new Function(`${table[0]}\n${fn[0]}\nreturn slugify;`)() as (s: string) => string;
 }
 

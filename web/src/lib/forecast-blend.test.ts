@@ -370,6 +370,15 @@ describe("blendForecastBody", () => {
     expect(body.minutely_15.precipitation).toEqual([3, 5]);
   });
 
+  it("preserves later hours from longer models and the best-match current value", () => {
+    const body = blendForecastBody({
+      current: { temperature_2m: 7, temperature_2m_ecmwf_ifs025: null },
+      hourly: { time: ["t0", "t1", "t2"], temperature_2m_ecmwf_ifs025: [8], temperature_2m_icon_seamless: [8, 9] },
+    }) as { current: { temperature_2m: number }; hourly: { temperature_2m: number[] } };
+    expect(body.current.temperature_2m).toBe(7);
+    expect(body.hourly.temperature_2m).toEqual([8, 9, null]);
+  });
+
   it("passes a single-model body through unchanged (no per-model keys)", () => {
     const input = { current: { temperature_2m: 9, time: "t" }, hourly: { temperature_2m: [9, 8] } };
     const body = blendForecastBody(structuredClone(input));

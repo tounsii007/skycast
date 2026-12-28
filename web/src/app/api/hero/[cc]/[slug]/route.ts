@@ -18,6 +18,7 @@ import { countryName } from "@/lib/seo/country";
 import { resolveLocationHero } from "@/lib/images/resolver";
 import type { PlaceHint } from "@/lib/images/types";
 import { isAutomatedAgent, lookupPolicy } from "@/lib/images/lookup-gate";
+import { photoPlaceParts } from "@/lib/images/photo-proxy";
 
 /**
  * Kurz zwischenspeichern, nicht lang.
@@ -46,13 +47,11 @@ function clean(raw: string | null, max: number): string {
 
 async function __GET(req: Request, ctx: { params: Promise<{ cc: string; slug: string }> }): Promise<Response> {
   const { cc, slug } = await ctx.params;
-  const a = decodeURIComponent(cc ?? "").trim().toLowerCase();
-  const b = decodeURIComponent(slug ?? "").trim().toLowerCase();
-  // Dieselbe enge Pruefung wie im Bildproxy: ein Laendercode sind zwei Buchstaben, ein Slug
-  // ist das, was auch die URL der Seite traegt.
-  if (!/^[a-z]{2}$/.test(a) || !/^[a-z0-9-]{1,120}$/.test(b)) {
+  const place = photoPlaceParts(cc, slug);
+  if (!place) {
     return Response.json({ type: "weather-fallback" }, { status: 400, headers: { "cache-control": "no-store" } });
   }
+  const { cc: a, slug: b } = place;
 
   const url = new URL(req.url);
   // `Number(null)` ist 0, nicht NaN: OHNE die Vorpruefung auf einen vorhandenen Wert wurde aus
@@ -66,7 +65,7 @@ async function __GET(req: Request, ctx: { params: Promise<{ cc: string; slug: st
   };
   const lat = zahl("lat");
   const lon = zahl("lon");
-  if (!Number.isFinite(lat) || !Number.isFinite(lon)) {
+  if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) {
     // Ohne Koordinaten kann die Geosuche nicht laufen. Das ist kein Fehler — es heisst nur,
     // dass fuer einen noch unbekannten Ort nichts gefunden werden kann.
     return Response.json({ type: "weather-fallback" }, { headers: { "cache-control": CACHE } });

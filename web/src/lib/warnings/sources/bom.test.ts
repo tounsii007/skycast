@@ -54,8 +54,22 @@ describe("bom adapter", () => {
     expect(out[0].id).toBe("b");
   });
 
-  it("returns [] when no location resolves", async () => {
+  it("allows a fallback when no location resolves", async () => {
     stub([[/locations\?search=/, () => okJson({ data: [] })]]);
-    expect(await bom(ctx())).toEqual([]);
+    await expect(bom(ctx())).rejects.toThrow("bom_location_unresolved");
+  });
+
+  it("distinguishes an empty warning list from a malformed response", async () => {
+    stub([
+      [/locations\?search=/, () => okJson({ data: [{ geohash: "r3gx2f" }] })],
+      [/warnings/, () => okJson({ data: { warnings: [] } })],
+    ]);
+    await expect(bom(ctx())).rejects.toThrow("bom_invalid_warnings");
+    __clearWarnCache();
+    stub([
+      [/locations\?search=/, () => okJson({ data: [{ geohash: "r3gx2f" }] })],
+      [/warnings/, () => okJson({ data: [] })],
+    ]);
+    await expect(bom(ctx())).resolves.toEqual([]);
   });
 });

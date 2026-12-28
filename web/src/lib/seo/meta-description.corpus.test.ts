@@ -17,7 +17,7 @@ import { curatedSlug } from "./curated";
 import { ps } from "./i18n-seo-pages";
 import { beachStrings } from "./beach-i18n";
 import { skiStrings } from "./ski-i18n";
-import { SKI, BEACHES } from "@/lib/travel-data";
+import { BEACHES } from "@/lib/travel-data";
 import { MOUNTAINS } from "@/lib/mountains-data";
 
 const LANGS = ["en", ...TRANSLATION_LANGS];

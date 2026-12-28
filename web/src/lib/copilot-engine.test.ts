@@ -9,6 +9,7 @@ import {
   type CopilotContext,
 } from "@/lib/copilot-engine";
 import type { AirQuality, CurrentWeather, DayPoint, Forecast, GeoPlace, HourPoint } from "@/lib/types";
+import { mapRawAir } from "@/lib/open-meteo";
 
 const NOW = "2026-06-14T12:00";
 const NOW_MS = new Date(NOW).getTime();
@@ -217,6 +218,52 @@ describe("answer — localization", () => {
   });
 });
 
+describe("answer — official warnings (never from rain probability)", () => {
+  const rain40 = forecast({ hourly: [hour(0), hour(1, { precipitationProbability: 40, weatherCode: 61 })] });
+  const none = { status: "ok" as const, warnings: [], checkedAt: "2026-06-14T10:00:00Z" };
+
+  it("40% rain + no official warning → no warning claim, rain noted separately", () => {
+    const a = answer("Gibt es Unwetterwarnungen?", ctx({ lang: "de", forecast: rain40, warnings: none }));
+    expect(a).toContain("keine amtlichen Wetterwarnungen");
+    expect(a).toContain("40");
+    expect(a).toContain("keine amtliche Warnung");
+    expect(a).not.toMatch(/^Ja/);
+  });
+
+  it("active official warning is reported with title and area", () => {
+    const a = answer("Are there any weather warnings?", ctx({
+      warnings: { status: "ok", checkedAt: "2026-06-14T10:00:00Z", warnings: [{ id: "w1", severity: "warning", icon: "⚠️", title: "Thunderstorm warning", detail: "", source: "Meteoalarm", area: "Vienna" }] },
+    }));
+    expect(a).toContain("official weather warnings are in effect");
+    expect(a).toContain("Thunderstorm warning (Vienna)");
+  });
+
+  it("unavailable warning source → not verifiable, never all-clear", () => {
+    const a = answer("Gibt es Wetterwarnungen?", ctx({ lang: "de", warnings: { status: "unavailable", warnings: [], checkedAt: null } }));
+    expect(a).toContain("nicht prüfen");
+    expect(a).not.toContain("keine amtlichen");
+  });
+
+  it("missing warning context → not verifiable", () => {
+    const a = answer("Any severe weather warnings?", ctx());
+    expect(a).toContain("can't verify official weather warnings");
+  });
+
+  it("rain + warning in one question → warning branch wins over umbrella", () => {
+    const a = answer("Regen und Unwetterwarnungen heute?", ctx({ lang: "de", forecast: rain40, warnings: none }));
+    expect(a).toContain("keine amtlichen Wetterwarnungen");
+    expect(a).not.toContain("Regenschirm mit");
+  });
+
+  it("derived advisories never become official warnings", () => {
+    const a = answer("Weather warnings?", ctx({
+      warnings: { status: "partial", checkedAt: null, warnings: [{ id: "storm", severity: "watch", icon: "⛈️", title: "Derived storm", detail: "", derived: true }] },
+    }));
+    expect(a).toContain("can't verify");
+    expect(a).not.toContain("Derived storm");
+  });
+});
+
 describe("recommendations", () => {
   it("recommends heavy layers when it feels freezing and adds rain gear when wet", () => {
     const r = recommendations(ctx({ forecast: forecast({ current: cur({ apparentTemperature: -3, weatherCode: 61 }) }) }));
@@ -229,9 +276,29 @@ describe("recommendations", () => {
     expect(r.health.some((h) => h.title.toLowerCase().includes("uv"))).toBe(true);
   });
 
-  it("returns a low-pollen allergy card when no air data exists", () => {
+  it("does not turn a failed air fetch into low pollen or a health all-clear", () => {
     const r = recommendations(ctx({ air: null }));
-    expect(r.allergy[0].title).toBe("Low pollen");
+    expect(r.allergy[0].status).toBe("unknown");
+    expect(r.health[0].status).toBe("unknown");
+    expect(r.allergy[0].title).not.toBe("Low pollen");
+  });
+
+  it("distinguishes measured zero pollen from absent coverage", () => {
+    const air: AirQuality = {time:NOW,aqi:0,euAqi:0,pm25:0,pm10:0,ozone:0,no2:0,so2:0,co:0,dust:0,
+      pollen:{grass:0,birch:0,alder:0,olive:0,ragweed:0,mugwort:0}};
+    const known = recommendations(ctx({ air }));
+    expect(known.allergy[0].title).toBe('Low pollen');
+    expect(known.health[0].status).toBeUndefined();
+    expect(recommendations(ctx({air:{...air,pollen:{grass:0}}})).allergy[0].status).toBe('unknown');
+    const old = {...air,provenance:{status:'stale' as const,checkedAt:'2026-11-22T08:00:00Z'}};
+    expect(recommendations(ctx({air:old})).allergy[0].status).toBe('unknown');
+    expect(recommendations(ctx({air:old})).health[0].status).toBe('unknown');
+  });
+
+  it("does not interpret a missing upstream AQI as a real zero", () => {
+    const air = mapRawAir({current:{time:NOW}});
+    expect(air.availability?.aqi).toBe(false);
+    expect(recommendations(ctx({air})).health[0].status).toBe('unknown');
   });
 
   it("ranks the strongest pollen first when air data is present", () => {

@@ -7,6 +7,7 @@
 // Attribution: "Source: Japan Meteorological Agency".
 import { distanceKm } from "../../travel";
 import { cachedText } from "../http";
+import { WarningSourceError } from "../source-error";
 import { finalize, type Severity, type Warn, type WarnCtx, type WarnKind } from "../types";
 
 const FEED = (office: string) => `https://www.jma.go.jp/bosai/warning/data/warning/${office}.json`;
@@ -136,7 +137,7 @@ interface JmaFeed {
 
 export async function jma(ctx: WarnCtx): Promise<Warn[]> {
   const office = officeFor(ctx);
-  if (!office) return [];
+  if (!office) throw new WarningSourceError("unsupported");
   const feed = JSON.parse(await cachedText(FEED(office), { signal: ctx.signal })) as JmaFeed;
 
   // Active (発表 issued / 継続 ongoing) warnings across the office's sub-prefecture

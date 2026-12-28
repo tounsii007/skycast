@@ -7,6 +7,12 @@
 const LKG_PREFIX = "weathervio.lkg:";
 const LKG_TTL_MS = 24 * 60 * 60 * 1000; // serve stale up to a day old
 
+export function isLastKnownGoodTimestamp(value: unknown): value is number {
+  if (typeof value !== "number" || !Number.isFinite(value) || value < 0) return false;
+  const age = Date.now() - value;
+  return age >= -60_000 && age <= LKG_TTL_MS;
+}
+
 /** Read the last-known-good entry for `memKey`, or null when absent, expired, or
  *  unparseable (and when localStorage is unavailable — SSR / privacy mode). */
 export function lkgGet<T>(memKey: string): { data: T; ts: number } | null {
@@ -15,7 +21,7 @@ export function lkgGet<T>(memKey: string): { data: T; ts: number } | null {
     const raw = localStorage.getItem(LKG_PREFIX + memKey);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as { data: T; ts: number };
-    if (typeof parsed?.ts !== "number" || Date.now() - parsed.ts > LKG_TTL_MS) return null;
+    if (!isLastKnownGoodTimestamp(parsed?.ts)) return null;
     return parsed;
   } catch {
     return null;

@@ -1,5 +1,29 @@
 @import "tailwindcss";
 
+:root {
+  --wv-mobile-nav-clearance: calc(6rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (width < 48rem) {
+  /* Keep controls brought into view between the sticky header and the mobile navigation. */
+  html:has([data-mobile-primary-nav]) {
+    scroll-padding-block-start: calc(8.5rem + env(safe-area-inset-top, 0px));
+    scroll-padding-block-end: calc(var(--wv-mobile-nav-clearance) + 0.25rem);
+  }
+}
+
+
+/* Enlarged text must wrap city chips without widening the homepage grid. */
+[data-home-cities] > *,
+[data-home-cities] .suggest-row > *,
+[data-home-cities] .suggest-row a {
+  min-width: 0;
+  max-width: 100%;
+}
+[data-home-cities] .suggest-row a { flex-wrap: wrap; }
+
+
+
 /* Bind Tailwind's `dark:` variant to the APP theme (html[data-theme]), NOT the OS
    `prefers-color-scheme`. The theme is stamped as html[data-theme="dark"|"light"] pre-hydration
    (see lib/theme.ts) and dark is the default (:root). Tailwind v4's out-of-the-box `dark:` keys
@@ -460,6 +484,12 @@ body {
    Markenname und ein Tastaturhinweis — dort ist 0,1 em Sperrung Schmuck, kein Traeger. */
 html[dir="rtl"] * {
   letter-spacing: normal;
+}
+
+/* Leave room for ascenders and diacritics on dense Arabic and Persian readouts. */
+html:lang(ar) [data-still] :is(.leading-tight, .leading-snug),
+html:lang(fa) [data-still] :is(.leading-tight, .leading-snug) {
+  line-height: 1.4;
 }
 
 /* Thin, premium scrollbars */

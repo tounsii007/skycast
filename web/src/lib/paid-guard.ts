@@ -2,6 +2,7 @@ import "server-only";
 import { SlidingWindowLimiter, GlobalRateLimiter, GlobalDailyCounter, clientIp } from "./rate-limit";
 import { distributedBudget } from "./copilot-distributed-budget";
 import { readBodyCapped } from "./http-body";
+import { isSameRequestOrigin } from "./request-origin";
 
 // Re-exported so callers can pull the guard + body cap from one place.
 export { readBodyCapped };
@@ -69,35 +70,6 @@ const jsonError = (msg: string, status: number): Response =>
     headers: { "content-type": "application/json", "cache-control": "no-store" },
   });
 
-/** Same-origin defense-in-depth (mirrors /api/copilot's sameOriginOk). A browser
- * Origin/Referer must match this request's host; a request with no Origin/Referer
- * but a cross-site Sec-Fetch-Site (unforgeable browser metadata) is rejected, while
- * genuine server-to-server / SSR callers (no browser metadata at all) are allowed. */
-function sameOriginOk(req: Request): boolean {
-  const stated = req.headers.get("origin") || req.headers.get("referer");
-  if (!stated) {
-    const sfs = req.headers.get("sec-fetch-site");
-    if (sfs && sfs !== "same-origin" && sfs !== "same-site") return false;
-    return true;
-  }
-  // Compare HOST NAMES only (ignore port). nginx forwards Host via $host (no port), but a
-  // browser's Origin carries the port on non-standard-port deploys (e.g. :8080), so a
-  // host:port comparison would always mismatch and 403 legitimate same-origin calls.
-  const selfRaw = (req.headers.get("x-forwarded-host") || req.headers.get("host") || "").split(",")[0].trim();
-  const selfHost = hostname(selfRaw);
-  const statedHost = hostname(stated);
-  return !!selfHost && statedHost === selfHost;
-}
-
-/** Extract the lowercased host name (no port) from an origin/referer/host string. */
-function hostname(v: string): string {
-  try {
-    return new URL(v.includes("://") ? v : `http://${v}`).hostname.toLowerCase();
-  } catch {
-    return "";
-  }
-}
-
 /**
  * Admission gate for a paid weather-proxy request. Returns a Response to REJECT the
  * request (403 forbidden_origin / 429 rate_limited / 503 daily_cap), or null to
@@ -106,7 +78,7 @@ function hostname(v: string): string {
  */
 export async function guardPaidRoute(req: Request): Promise<Response | null> {
   // 1. Same-origin gate (defense-in-depth).
-  if (!sameOriginOk(req)) return jsonError("forbidden_origin", 403);
+  if (!isSameRequestOrigin(req, TRUST_PROXY)) return jsonError("forbidden_origin", 403);
 
   // 2. Per-IP burst cap — only when a trusted proxy gives us a REAL per-client key.
   //    Without one, clientIp() collapses everyone into a single shared bucket, which

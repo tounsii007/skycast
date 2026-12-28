@@ -32,14 +32,7 @@ describe("Service Worker — Frische nach einem Deploy", () => {
     expect(REG, "die Registrierung traegt keine Version").toMatch(/\/sw\.js\?v=\$\{encodeURIComponent\(APP_VERSION\)\}/);
   });
 
-  it("wirft beim Aktivieren alles weg, was nicht zu diesem Build gehoert", () => {
-    const activate = SW.slice(SW.indexOf('addEventListener("activate"'));
-    expect(activate).toMatch(/caches\.keys\(\)/);
-    expect(activate).toMatch(/k !== PRECACHE && k !== RUNTIME/);
-    expect(activate).toMatch(/caches\.delete\(k\)/);
-    expect(activate, "uebernimmt die offenen Tabs nicht").toMatch(/clients\.claim\(\)/);
-  });
-
+  // Behavioral cache ownership and route identity are tested in service-worker.behavior.test.ts.
   it("wartet nicht auf das Schliessen des letzten Tabs", () => {
     const install = SW.slice(SW.indexOf('addEventListener("install"'), SW.indexOf('addEventListener("activate"'));
     expect(install).toMatch(/skipWaiting\(\)/);
@@ -67,14 +60,7 @@ describe("Service Worker — Frische nach einem Deploy", () => {
     }
   });
 
-  it("legt ein Dokument unter seiner EIGENEN Adresse ab", () => {
-    const nav = SW.slice(SW.indexOf("async function navigationHandler"), SW.indexOf('addEventListener("fetch"'));
-    expect(nav).toMatch(/cache\.put\(request, response\.clone\(\)\)/);
-    // "/" wird nur noch gewaermt, wenn die Anfrage WIRKLICH "/" war — vorher ueberschrieb
-    // jede besuchte Seite die Huelle, und ein kalter Offline-Start zeigte irgendeine Ortsseite.
-    expect(nav).toMatch(/path === "\/"/);
-  });
-
+  // Behavioral cache ownership and route identity are tested in service-worker.behavior.test.ts.
   it("fasst die Datenschicht weiterhin nicht an", () => {
     expect(SW).toMatch(/url\.pathname\.startsWith\("\/api\/"\)\) return/);
   });

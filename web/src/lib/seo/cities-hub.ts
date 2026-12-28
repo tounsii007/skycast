@@ -12,6 +12,7 @@ import { countrySlug, citySlug } from "@/lib/seo/place-format";
 import { topCitiesOf, topWorldCities, cityCounts } from "@/lib/db/seo";
 import { DIRECTORY_CC, CITIES_PER_COUNTRY } from "@/lib/seo/cities-showcase";
 import type { DirGroup, DirCity } from "@/components/seo/CitiesDirectory";
+import { uniqueCityTargets } from "@/lib/directory-cities";
 
 const PATH = "/weather-cities";
 
@@ -26,7 +27,7 @@ export async function buildCitiesGroups(): Promise<DirGroup[]> {
         const slug = c.slug ?? citySlug(c);
         return { name: c.name, cc, slug, path: `/weather/${cs}/${slug}`, lat: c.lat, lon: c.lon };
       });
-      return cities.length ? { cc, countrySlug: cs, count: counts[cc] ?? 0, cities } : null;
+      return cities.length ? { cc, countrySlug: cs, count: counts[cc] ?? 0, cities: uniqueCityTargets(cities) } : null;
     }),
   );
   return groups.filter((g): g is DirGroup => g !== null);
@@ -34,10 +35,10 @@ export async function buildCitiesGroups(): Promise<DirGroup[]> {
 
 /** The most-populous cities worldwide — the "Popular cities" quick row (flags + links). */
 export async function buildPopularCities(): Promise<DirCity[]> {
-  return (await topWorldCities(24)).map((c) => {
+  return uniqueCityTargets((await topWorldCities(24)).map((c) => {
     const slug = c.slug ?? citySlug(c);
     return { name: c.name, cc: c.countryCode, slug, path: `/weather/${countrySlug(c.countryCode)}/${slug}`, lat: c.lat, lon: c.lon };
-  });
+  }));
 }
 
 /**

@@ -172,7 +172,7 @@ export async function getMountainDirect(lat: number, lon: number, revalidate = 1
   const wc = arr(h, "weather_code");
   const ws = arr(h, "wind_speed_10m");
   const wg = arr(h, "wind_gusts_10m");
-  const wd = arr(h, "wind_direction_10m");
+  
   const isDay = arr(h, "is_day");
   const cc = arr(h, "cloud_cover");
 

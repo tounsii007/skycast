@@ -1,19 +1,16 @@
 import { withApiCounter } from "@/lib/api-stats";
 import { weatherInfo } from "@/lib/weather-codes";
 import { compass } from "@/lib/units";
+import { copilotTimeoutText } from "@/lib/recovery-copy";
 import type { UnitSystem } from "@/lib/types";
 import { OM, applyOpenMeteoKey } from "../_upstream";
-import {
-  clientIp,
-  ConcurrencyLimiter,
-  GlobalDailyCounter,
-  GlobalRateLimiter,
-  SlidingWindowLimiter,
-} from "@/lib/rate-limit";
+import { clientIp } from "@/lib/rate-limit";
+import { readBodyCapped } from "@/lib/http-body";
+import { isSameRequestOrigin } from "@/lib/request-origin";
+import { ipLimiter, concurrency, globalLimiter, dailyCounter, GLOBAL_RPM, DAILY_MAX, envInt } from "./controls";
 import { distributedBudget } from "@/lib/copilot-distributed-budget";
 import {
   activeProviders,
-  clearCooldowns,
   INTERMEDIATE_MAX_TOKENS,
   isProviderUnavailable,
   markRateLimited,
@@ -63,47 +60,6 @@ const DEADLINE_MS = 55000;
 // what it has, so worst-case downstream fan-out per request is bounded too.
 const MAX_TOOL_CALLS = envInt("COPILOT_MAX_TOOL_CALLS", 8);
 
-// Abuse controls (see src/lib/rate-limit.ts). These are per-instance in-memory
-// counters — fine for a single instance, but a multi-INSTANCE/serverless deploy
-// needs a shared store (Redis/Upstash) instead, or the effective limits scale
-// with the instance count. The per-IP limiter is the first denial-of-wallet
-// control; the concurrency cap bounds total concurrent upstream tool loops.
-//
-// The per-IP limiter alone is BYPASSABLE: when not behind a trusted reverse
-// proxy, X-Forwarded-For is client-controlled. We no longer trust it by default
-// (S2: clientIp ignores XFF unless TRUSTED_PROXY is set, collapsing spoofed IPs
-// into one bucket), and the same-origin gate no longer fully fails open — a
-// cross-site BROWSER context can't bypass it via missing Origin/Referer (S4).
-// The two GLOBAL caps below remain the backstops that XFF rotation and the
-// (narrowed) origin fail-open CANNOT bypass, because they are not keyed by IP at
-// all and are charged per upstream call. NOTE: in a multi-instance deploy these
-// globals must also move to a shared store, and the DAILY cap is the absolute
-// spend ceiling.
-const RATE_LIMIT_MAX = 15; // requests ...
-const RATE_LIMIT_WINDOW_MS = 60_000; // ... per 60s per client IP.
-const MAX_CONCURRENT = 6; // simultaneous upstream tool loops, process-wide.
-const ipLimiter = new SlidingWindowLimiter(RATE_LIMIT_MAX, RATE_LIMIT_WINDOW_MS);
-const concurrency = new ConcurrencyLimiter(MAX_CONCURRENT);
-
-// GLOBAL caps across ALL clients combined (not keyed by IP), env-overridable.
-// COPILOT_GLOBAL_RPM bounds total upstream LLM calls/minute; COPILOT_DAILY_MAX is
-// the hard daily ceiling on billable upstream calls. Defaults are generous enough
-// that normal traffic (and the test suite) stays well under them. These exist
-// precisely because XFF rotation defeats the per-IP limiter and the origin gate
-// fails open with no Origin/Referer — both of those paths still hit these caps.
-//
-// IMPORTANT (C1): these are accounted PER ACTUAL UPSTREAM PROVIDER CALL, not once
-// per HTTP request. One request runs up to MAX_TURNS provider calls, so charging
-// the caps once per request would understate real spend by up to ~MAX_TURNS×. We
-// admission-check up front (peek) so an already-exhausted budget rejects before
-// any work, then take() once per runProviderTurn — so the ceiling reflects real
-// billable calls. DAILY_MAX is therefore the absolute ceiling on upstream CALLS
-// (≈ requests × turns), the true denial-of-wallet spend cap.
-const GLOBAL_RPM = envInt("COPILOT_GLOBAL_RPM", 60); // upstream LLM calls / minute.
-const DAILY_MAX = envInt("COPILOT_DAILY_MAX", 2000); // upstream LLM calls / 24h (hard).
-const globalLimiter = new GlobalRateLimiter(GLOBAL_RPM, 60_000);
-const dailyCounter = new GlobalDailyCounter(DAILY_MAX);
-
 // Whether to trust client-supplied X-Forwarded-For / X-Real-IP for per-IP keying
 // (S2). Only true behind a reverse proxy you control that OVERWRITES those
 // headers with the real client IP; set COPILOT_TRUSTED_PROXY (or TRUSTED_PROXY)
@@ -121,70 +77,11 @@ function isTruthyEnv(v: string | undefined): boolean {
   return s === "1" || s === "true" || s === "yes" || s === "on";
 }
 
-/** Reads a positive integer env override, falling back to `dflt`. */
-function envInt(name: string, dflt: number): number {
-  const n = Number(process.env[name]);
-  return Number.isFinite(n) && n > 0 ? Math.floor(n) : dflt;
-}
-
 // Input caps (CWE-1284/770): reject oversized bodies/questions before doing any
 // upstream work, and bound how much client-supplied history reaches the model.
 const MAX_BODY_BYTES = 32 * 1024; // 32KB request body.
 const MAX_QUESTION_CHARS = 2000; // trimmed question length.
 const MAX_TURN_CHARS = 4000; // per prior-turn text, truncated.
-
-/**
- * Read the request body as text, ABORTING once it exceeds `maxBytes` (CWE-770/1284).
- * The up-front content-length check is a fast reject for honest clients, but that
- * header is client-controlled — a missing/forged length (e.g. chunked) makes
- * `Number(null) === 0` slip past it, after which `request.json()` would read an
- * unbounded body. Streaming with a running byte cap closes that gap and bounds memory
- * to ~one chunk over the limit. Returns null when the cap is exceeded. Exported for tests.
- */
-export async function readBodyCapped(req: Request, maxBytes: number): Promise<string | null> {
-  const stream = req.body;
-  if (!stream) {
-    // No readable stream (some runtimes/tests) — read fully, then guard by byte size.
-    const t = await req.text();
-    return new TextEncoder().encode(t).byteLength > maxBytes ? null : t;
-  }
-  const reader = stream.getReader();
-  const chunks: Uint8Array[] = [];
-  let total = 0;
-  try {
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      if (!value) continue;
-      total += value.byteLength;
-      if (total > maxBytes) {
-        try {
-          await reader.cancel();
-        } catch {}
-        return null;
-      }
-      chunks.push(value);
-    }
-  } finally {
-    try {
-      reader.releaseLock();
-    } catch {}
-  }
-  const dec = new TextDecoder();
-  let out = "";
-  for (const c of chunks) out += dec.decode(c, { stream: true });
-  return out + dec.decode();
-}
-
-// Exported only so tests can reset the per-instance limiter state between cases
-// (module state would otherwise leak across the suite). Not part of the route.
-export function __resetRateLimitForTests(): void {
-  ipLimiter.reset();
-  concurrency.reset();
-  globalLimiter.reset();
-  dailyCounter.reset();
-  clearCooldowns();
-}
 
 type J = Record<string, unknown>;
 
@@ -227,49 +124,6 @@ const jsonError = (msg: string, status: number): Response =>
     headers: { "content-type": "application/json", "cache-control": "no-store" },
   });
 
-/** Same-origin defense-in-depth: when a browser sends an Origin/Referer, its
- * host must match this request's own host.
- *
- * Fail-open heuristic (S4): when BOTH Origin and Referer are absent we normally
- * ALLOW the request — legitimate server-to-server callers (and the test harness)
- * send no Origin, and the rate limit is the primary control. But a request that
- * clearly carries a BROWSER context must NOT be able to bypass the host check by
- * simply omitting Origin/Referer. Modern browsers attach a Sec-Fetch-Site header
- * on every fetch (the Fetch Metadata spec) that the page CANNOT forge. So if
- * Sec-Fetch-Site is present and is anything other than "same-origin"/"same-site"
- * while no Origin/Referer is given, we treat it as a cross-context browser caller
- * and REJECT. Genuine server-to-server callers send no Sec-Fetch-Site at all and
- * are still allowed, so existing no-Origin tests remain green. Returns true if
- * allowed. */
-function sameOriginOk(req: Request): boolean {
-  const stated = req.headers.get("origin") || req.headers.get("referer");
-  if (!stated) {
-    // No Origin/Referer. A non-browser caller sends no Fetch-Metadata either →
-    // allow. A real browser always sends Sec-Fetch-Site; only same-origin/
-    // same-site browser contexts may proceed without Origin/Referer.
-    const sfs = req.headers.get("sec-fetch-site");
-    if (sfs && sfs !== "same-origin" && sfs !== "same-site") {
-      return false; // browser cross-site/cross-origin context, no Origin → reject
-    }
-    return true; // no browser context (or same-origin browser) → allow
-  }
-  // Compare HOST NAMES only (ignore port). nginx forwards Host via $host (no port), but a
-  // browser Origin carries the port on non-standard-port deploys (e.g. :8080), so a
-  // host:port comparison would always mismatch and 403 legitimate same-origin calls.
-  const selfRaw =
-    (req.headers.get("x-forwarded-host") || req.headers.get("host") || "").split(",")[0].trim();
-  const toHost = (v: string): string => {
-    try {
-      return new URL(v.includes("://") ? v : `http://${v}`).hostname.toLowerCase();
-    } catch {
-      return "";
-    }
-  };
-  const self = toHost(selfRaw);
-  const statedHost = toHost(stated);
-  return !!self && statedHost === self;
-}
-
 async function __POST(request: Request): Promise<Response> {
   // No provider key configured at all → the client falls back to its on-device
   // engine. (Per-request resolution so newly-added keys/cooldowns are picked up.)
@@ -282,6 +136,7 @@ async function __POST(request: Request): Promise<Response> {
   }
 
   // --- Abuse gates: all BEFORE any upstream call / stream construction. ---
+  if (!isSameRequestOrigin(request, TRUST_PROXY)) return jsonError("forbidden_origin", 403);
 
   // 1a. Per-IP rate limit (CWE-770). clientIp() only derives the key from
   // X-Forwarded-For / X-Real-IP when TRUSTED_PROXY is set — i.e. when a reverse
@@ -316,15 +171,6 @@ async function __POST(request: Request): Promise<Response> {
   if (dist === "minute") return jsonError("rate_limited", 429);
   if (dist === "daily") return jsonError("daily_cap", 503);
 
-  // 2. Same-origin gate (defense-in-depth). Absent Origin+Referer is allowed for
-  // genuine server-to-server callers, but a request carrying a cross-site BROWSER
-  // context (unforgeable Sec-Fetch-Site) can no longer dodge the host check by
-  // omitting them (S4 — see sameOriginOk). The GLOBAL caps above (1c/1d) still
-  // bound spend on the remaining fail-open path.
-  if (!sameOriginOk(request)) {
-    return jsonError("forbidden_origin", 403);
-  }
-
   // 3a. Reject oversized bodies up front via content-length (CWE-1284/770).
   const declaredLen = Number(request.headers.get("content-length"));
   if (Number.isFinite(declaredLen) && declaredLen > MAX_BODY_BYTES) {
@@ -339,7 +185,7 @@ async function __POST(request: Request): Promise<Response> {
   } catch {
     return new Response("bad_request", { status: 400 });
   }
-  const question = (body.question ?? "").trim();
+  const question = typeof body?.question === "string" ? body.question.trim() : "";
   if (!question) return new Response("bad_request", { status: 400 });
 
   // 3b. Cap the question length after parsing (CWE-1284).
@@ -466,7 +312,7 @@ async function runCopilot(body: ReqBody, question: string): Promise<CopilotOutco
   // trusted role:"assistant" messages (forged-history prompt injection, CWE-77);
   // they are folded into one clearly-delimited untrusted block in the preamble.
   const history = Array.isArray(body.history)
-    ? body.history.slice(-MAX_HISTORY)
+    ? body.history.slice(-MAX_HISTORY).filter(turn => turn && typeof turn.text === "string")
     : [];
   const messages: NeutralMessage[] = [
     { role: "user", text: buildPreamble(body, question, units, lang, history) },
@@ -612,30 +458,10 @@ async function runCopilot(body: ReqBody, question: string): Promise<CopilotOutco
 /// turn. Localized for the major supported languages; resolves a regioned tag by
 /// its base code (e.g. "pt-BR" → "pt") and falls back to English otherwise.
 function deadlineNote(lang: string): string {
-  return (
-    DEADLINE_NOTES[lang] ??
-    DEADLINE_NOTES[lang.split("-")[0].toLowerCase()] ??
-    DEADLINE_NOTES.en
-  );
+  return copilotTimeoutText(lang);
 }
 
-const DEADLINE_NOTES: Record<string, string> = {
-  en: "Sorry, that took too long to look up. Please try asking again, perhaps a bit more specifically.",
-  de: "Entschuldigung, das hat zu lange gedauert. Bitte frag es noch einmal, gern etwas konkreter.",
-  fr: "Désolé, la recherche a pris trop de temps. Réessaie, si possible de façon un peu plus précise.",
-  es: "Lo siento, la consulta tardó demasiado. Inténtalo de nuevo, quizá de forma más específica.",
-  it: "Spiacente, la ricerca ha richiesto troppo tempo. Riprova, magari in modo un po' più specifico.",
-  pt: "Desculpe, a consulta demorou demais. Tente novamente, talvez de forma mais específica.",
-  nl: "Sorry, het opzoeken duurde te lang. Probeer het opnieuw, het liefst wat specifieker.",
-  pl: "Przepraszam, wyszukiwanie trwało zbyt długo. Spróbuj ponownie, najlepiej nieco bardziej szczegółowo.",
-  ru: "Извините, запрос занял слишком много времени. Попробуйте ещё раз, можно немного конкретнее.",
-  tr: "Üzgünüm, bu arama çok uzun sürdü. Lütfen tekrar deneyin, mümkünse sorunuzu biraz daha netleştirerek.",
-  ar: "عذرًا، استغرق البحث وقتًا طويلًا. حاول مرة أخرى، ويفضّل أن يكون سؤالك أكثر تحديدًا.",
-  fa: "متأسفم، این جست‌وجو خیلی طول کشید. لطفاً دوباره و کمی دقیق‌تر بپرسید.",
-  hi: "क्षमा करें, यह जानकारी ढूँढने में बहुत समय लग गया। कृपया थोड़ा और विशिष्ट होकर दोबारा पूछें।",
-  ja: "申し訳ありません、調べるのに時間がかかりすぎました。もう少し具体的に、もう一度お試しください。",
-  zh: "抱歉，这次查询耗时过长。请再试一次，最好更具体一些。",
-};
+
 
 async function runTool(
   name: string,
@@ -702,6 +528,7 @@ function buildPreamble(
         `UV ${Math.round(c.uvIndex)}`,
     );
   }
+  lines.push("Official weather warnings: NOT AVAILABLE in this context. You have no warning source and no warning tool — never state or imply that official warnings exist or do not exist; say they cannot be verified here and point to local authorities / the severe-weather page. Rain probability is not a warning.");
   lines.push(`Units: temperature ${tUnit(units)}, wind speed ${sUnit(units)}`);
   lines.push(`Answer language: ${lang}`);
 
@@ -1002,7 +829,7 @@ Follow these rules strictly:
 
 5. STYLE — Be helpful, friendly and SPECIFIC: give a complete, genuinely useful answer, not a bare one-liner. Lead with the direct answer, then add the relevant numbers and a short "what it means" / practical takeaway. Aim for 2–5 sentences — go longer when the question deserves it (a week outlook, weekend plan, "should I…?", a place's facts → a few sentences or a short day-by-day / bulletless list), and shorter for a single-number lookup. Plain prose or a short list; NO headings, NO markdown tables, no preamble, and no notes about your reasoning or which tools you used.
 
-6. SCOPE & SAFETY — Help with WEATHER (current conditions, hourly/daily forecasts, temperature, wind, gusts, clouds, precipitation, humidity, UV, air quality, and what to wear or do given the weather) AND GEOGRAPHY (a place's location, country, region, population, size/area, elevation, timezone, capital and similar facts about cities, regions and countries). For anything clearly outside weather and geography, briefly say that those are the topics you help with. Never present a forecast as an official warning; for severe weather, tell the user to follow local authorities.
+6. SCOPE & SAFETY — Help with WEATHER (current conditions, hourly/daily forecasts, temperature, wind, gusts, clouds, precipitation, humidity, UV, air quality, and what to wear or do given the weather) AND GEOGRAPHY (a place's location, country, region, population, size/area, elevation, timezone, capital and similar facts about cities, regions and countries). For anything clearly outside weather and geography, briefly say that those are the topics you help with. Never present a forecast as an official warning; you have NO official-warning source or tool, so never claim official warnings exist or do not exist — say they cannot be verified here. Rain probability, wind or model alerts are not warnings. For severe weather, tell the user to follow local authorities.
 
 7. DATES — Use the "Now" timestamp (and each location's local time from tool results) to resolve "today", "tonight", "tomorrow", "this weekend", and similar.
 

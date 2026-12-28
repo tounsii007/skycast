@@ -63,11 +63,7 @@ function skiRelated(ctx: { countryCc?: string; continentKey?: string }): Related
 /** Title + description for a ski region hub (hubStrings has no {token} interpolation). */
 export function skiRegionMeta(data: SkiRegionData, lang: PageLang): { title: string; description: string } {
   const t = hubStrings(lang);
-  const fill = (k: string, vars: Record<string, string | number>) => {
-    let s = t(k);
-    for (const [kk, v] of Object.entries(vars)) s = s.split(`{${kk}}`).join(String(v));
-    return s;
-  };
+  
   return {
     title: t("ski.regionMetaTitle", { region: data.regionName }),
     description: t("ski.regionMetaDesc", { region: data.regionName, count: data.resorts.length }),

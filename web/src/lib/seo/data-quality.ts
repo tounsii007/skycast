@@ -9,16 +9,18 @@ export function hasForecastData(value: unknown): boolean {
   const current = record(forecast?.current);
   const hourly = forecast?.hourly;
   const daily = forecast?.daily;
-  if (!current || !finite(current.temperature) || !finite(current.weatherCode)) return false;
+  if (forecast?.example === true || !current || !finite(current.temperature) || !finite(current.weatherCode)) return false;
   if (!Array.isArray(hourly) || !Array.isArray(daily)) return false;
-  const validHours = hourly.filter((item) => {
+  const validHours = new Set(hourly.flatMap((item) => {
     const hour = record(item);
-    return !!hour && typeof hour.time === "string" && finite(hour.temperature) && finite(hour.weatherCode);
-  }).length;
-  const validDays = daily.filter((item) => {
+    return hour && typeof hour.time === "string" && hour.time.includes("T") &&
+      finite(hour.temperature) && finite(hour.weatherCode) ? [hour.time] : [];
+  })).size;
+  const validDays = new Set(daily.flatMap((item) => {
     const day = record(item);
-    return !!day && typeof day.date === "string" && finite(day.tempMax) && finite(day.tempMin) && finite(day.weatherCode);
-  }).length;
+    return day && typeof day.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(day.date) &&
+      finite(day.tempMax) && finite(day.tempMin) && finite(day.weatherCode) ? [day.date] : [];
+  })).size;
   return validHours >= 6 && validDays >= 3;
 }
 
@@ -27,6 +29,11 @@ export function hasAirQualityData(value: unknown): boolean {
   const ext = record(value);
   const current = record(ext?.current);
   const hours = ext?.hours;
+  // availability.aqi === false heisst: die Quelle fuehrte gar keinen AQI, und der Mapper hat
+  // ihn auf 0 genullt (num(null)) — ein falscher "AQI 0 / gut", kein Messwert. Ein echter
+  // AQI 0 traegt availability.aqi === true und bleibt gueltig. Das Flag sitzt auf
+  // current (AirQuality), wird hier aber auch auf der Huelle akzeptiert.
+  if (record(ext?.availability)?.aqi === false || record(current?.availability)?.aqi === false) return false;
   if (!current || !finite(current.aqi) || !Array.isArray(hours)) return false;
   const currentPollutants = [current.pm25, current.pm10, current.ozone, current.no2, current.so2, current.co]
     .filter(finite).length;

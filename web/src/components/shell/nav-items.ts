@@ -187,7 +187,7 @@ export function proGroupsFor(pollenCovered: boolean): NavGroup[] {
  *  Locale-prefix tolerant: /de/weather-map highlights the /weather-map item. */
 export function isActive(pathname: string, href: string): boolean {
   const bare = stripLocale(pathname);
-  return href === "/" ? bare === "/" : bare.startsWith(href);
+  return href === "/" ? bare === "/" : bare === href || bare.startsWith(`${href}/`);
 }
 
 /** The featured Profi views, each with its section's tone, in menu order. */

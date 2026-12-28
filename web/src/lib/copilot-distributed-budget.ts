@@ -25,6 +25,7 @@ function getClient(): Redis | null {
   }
   try {
     const c = new Redis(url, {
+      protocol: 2,
       // Let a command wait for the (fast, local) connection to come up instead of being
       // rejected mid-connect; a genuinely dead Redis still fails within connectTimeout →
       // caught below → fail-open. maxRetriesPerRequest:1 keeps that failure fast.

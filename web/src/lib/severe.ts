@@ -9,6 +9,7 @@
 
 import { num } from "./weathervio-api";
 import type { SevForecastResponse } from "./severe-fields";
+import { provenanceFromHeaders, type DataProvenance } from "./data-provenance";
 
 const rad = (deg: number) => (deg * Math.PI) / 180;
 
@@ -286,6 +287,7 @@ export function stormMotion(meanSpeedKmh: number, meanFromDeg: number): { bearin
 const FREEZING_CODES = new Set([56, 57, 66, 67]);
 
 export interface Severe {
+  provenance?: DataProvenance;
   latitude: number;
   longitude: number;
   timezone: string;
@@ -460,5 +462,5 @@ const API_SEVERE = "/api/severe";
 export async function getSevere(lat: number, lon: number, signal?: AbortSignal): Promise<Severe> {
   const res = await fetch(`${API_SEVERE}?lat=${lat}&lon=${lon}`, { signal });
   if (!res.ok) throw new Error(`severe_${res.status}`);
-  return mapSevere((await res.json()) as SevForecastResponse);
+  return { ...mapSevere((await res.json()) as SevForecastResponse), provenance: provenanceFromHeaders(res.headers) };
 }

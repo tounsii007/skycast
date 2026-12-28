@@ -20,7 +20,7 @@ import { EVERGREEN_FAMILIES, isEvergreenPath } from "./lib/seo/crawl-validators"
 //     v1.20.63, and re-adding one would undo all of this without any test failing. So: no
 //     sub_filter on the frontend HTML locations, ever.
 
-const CONF = readFileSync(resolve(process.cwd(), "../deploy/nginx.conf"), "utf8");
+const CONF = readFileSync(resolve(process.cwd(), "../deploy/nginx.conf"), "utf8").replace(/\r\n?/g, "\n");
 
 const EVERGREEN_SELECTOR =
   'location ~ "^/(?:[a-z]{2}(?:-[A-Za-z]{2})?/)?(?:climate-risk|climate|weather-history|air-quality-history|mountains)(?:/|$)" {';

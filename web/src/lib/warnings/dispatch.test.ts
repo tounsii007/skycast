@@ -12,7 +12,8 @@ vi.mock("./sources/wmo", () => ({ wmo: vi.fn() }));
 vi.mock("./sources/meteoalarm", () => ({ meteoalarm: vi.fn(), MA: { FR: true, IT: true, ES: true } }));
 vi.mock("./sources/backend", () => ({ backendAlerts: vi.fn() }));
 
-import { resolveWarnings, type Warn, type WarnCtx } from "./dispatch";
+import { resolveWarnings, resolveWarningsResult, type Warn, type WarnCtx } from "./dispatch";
+import { WarningSourceError } from "./source-error";
 import { nws } from "./sources/nws";
 import { dwd } from "./sources/dwd";
 import { meteoalarm } from "./sources/meteoalarm";
@@ -79,6 +80,31 @@ describe("withFallback — throw falls back, clean empty is authoritative", () =
     m(bom).mockRejectedValue(new Error("bom down"));
     m(wmo).mockResolvedValue([warn("heat", "warning")]);
     expect((await resolveWarnings(ctx("AU"))).map((w) => w.kind)).toEqual(["heat"]);
+  });
+
+  it("reserves time for WMO when the Australian primary reaches its deadline", async () => {
+    const request = new AbortController();
+    const primaryDeadline = new AbortController();
+    const timeout = vi.spyOn(AbortSignal, "timeout").mockReturnValue(primaryDeadline.signal);
+    try {
+      m(bom).mockImplementation(({ signal }) => new Promise((_, reject) => {
+        signal?.addEventListener("abort", () => reject(signal.reason), { once: true });
+      }));
+      m(wmo).mockResolvedValue([warn("heat", "warning")]);
+      const pending = resolveWarningsResult({ ...ctx("AU"), signal: request.signal }, false);
+      primaryDeadline.abort(new DOMException("Primary deadline exceeded", "TimeoutError"));
+      await expect(pending).resolves.toMatchObject({ status: "ok", warnings: [expect.objectContaining({ kind: "heat" })] });
+      expect(timeout).toHaveBeenCalledWith(3000);
+      expect(wmo).toHaveBeenCalledWith(expect.objectContaining({ signal: request.signal }));
+    } finally {
+      timeout.mockRestore();
+    }
+  });
+
+  it("reports an outage when the primary fails and the fallback has no coverage", async () => {
+    m(bom).mockRejectedValue(new Error("primary timeout"));
+    m(wmo).mockRejectedValue(new WarningSourceError("unsupported"));
+    await expect(resolveWarningsResult(ctx("AU"), false)).resolves.toMatchObject({ status: "unavailable", checkedAt: null });
   });
 });
 

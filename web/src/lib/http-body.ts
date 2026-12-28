@@ -1,19 +1,14 @@
-// Dependency-free request-body helper shared by the public write/beacon routes.
+// Dependency-free body reader shared by the public write routes and the weather cache.
 // Kept standalone (no server-only, no ioredis) so light routes like the analytics
 // beacon can bound their body without pulling the paid-guard's Redis client in.
 
 /**
- * Stream a request body with a hard byte cap, returning the text or null if the cap
- * is exceeded. Closes the Content-Length-only gap: a chunked request omits
- * Content-Length, so a header check alone is skipped and an unbounded body would
- * otherwise stream fully into memory. Never throws on a well-formed stream.
+ * Stream a body with a hard byte cap, returning text or null if the cap is exceeded.
+ * The limit applies independently of Content-Length.
  */
-export async function readBodyCapped(req: Request, maxBytes: number): Promise<string | null> {
-  const stream = req.body;
-  if (!stream) {
-    const t = await req.text();
-    return new TextEncoder().encode(t).byteLength > maxBytes ? null : t;
-  }
+export async function readBodyCapped(message: Request | Response, maxBytes: number): Promise<string | null> {
+  const stream = message.body;
+  if (!stream) return "";
   const reader = stream.getReader();
   const chunks: Uint8Array[] = [];
   let total = 0;
@@ -24,9 +19,8 @@ export async function readBodyCapped(req: Request, maxBytes: number): Promise<st
       if (!value) continue;
       total += value.byteLength;
       if (total > maxBytes) {
-        try {
-          await reader.cancel();
-        } catch {}
+        // A cloned response's cancellation can stay pending until the client reads the original.
+        void reader.cancel().catch(() => {});
         return null;
       }
       chunks.push(value);

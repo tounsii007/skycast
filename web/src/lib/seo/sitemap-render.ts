@@ -41,7 +41,7 @@ export function esc(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
-export async function urlset(entries: Entry[], lastmod: string, changefreq: string): Promise<string> {
+export async function urlset(entries: Entry[], lastmod: string | null, changefreq: string): Promise<string> {
   // sitemapHreflang is async. It used to be called WITHOUT await, so `hl` was a Promise —
   // always truthy, and Object.entries(promise) is [] — which meant every chunk shipped with
   // zero <xhtml:link> alternates while looking like it emitted them. The xmlns is declared
@@ -56,7 +56,7 @@ export async function urlset(entries: Entry[], lastmod: string, changefreq: stri
             .join("")
         : "";
       return (
-        `<url><loc>${esc(SITE_URL + e.path)}</loc><lastmod>${lastmod}</lastmod>` +
+        `<url><loc>${esc(SITE_URL + e.path)}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}` +
         `<changefreq>${changefreq}</changefreq><priority>${e.priority}</priority>${alts}</url>`
       );
     })

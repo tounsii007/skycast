@@ -6,11 +6,9 @@
 // `last_alert` + `last_sent_at` dedupe so a standing warning isn't re-pushed hourly.
 //
 // JAVA-ONLY: persistence goes exclusively through the Java app-state tier
-// (/api/v1/push/*); the Next.js process holds no Postgres connection. Every call fails
-// SOFT: if the backend is unavailable the functions return a neutral value (false / []),
-// so a missing backend degrades push to "off" instead of 500-ing subscribe or crashing
-// the sender.
-import { savePushApi, deletePushApi, allPushApi, markPushSentApi } from "@/lib/api/appstate";
+// (/api/v1/push/*); the Next.js process holds no Postgres connection. Preserve store
+// failures so callers can distinguish an unavailable store from an empty list.
+import { savePushApi, deletePushApi, allPushApi, markPushSentApi, clearPushAlertApi, type PushCredentials } from "@/lib/api/appstate";
 
 export interface PushSubscriptionRow {
   endpoint: string;
@@ -39,21 +37,25 @@ export interface PushSubscriptionInput {
 }
 
 /** Upsert a subscription (re-subscribing the same endpoint updates its place/lang). */
-export function savePushSubscription(s: PushSubscriptionInput): Promise<boolean> {
+export function savePushSubscription(s: PushSubscriptionInput) {
   return savePushApi(s);
 }
 
 /** Remove a subscription (user opted out, or its endpoint went 404/410 at send time). */
-export function deletePushSubscription(endpoint: string): Promise<boolean> {
-  return deletePushApi(endpoint);
+export function deletePushSubscription(credentials: PushCredentials): Promise<boolean> {
+  return deletePushApi(credentials);
 }
 
-/** All subscriptions (sender iterates these). Empty array when the backend is unavailable. */
-export async function allPushSubscriptions(): Promise<PushSubscriptionRow[]> {
-  return (await allPushApi()) ?? [];
+/** All subscriptions, or null when the store is unavailable. */
+export function allPushSubscriptions(): Promise<PushSubscriptionRow[] | null> {
+  return allPushApi();
 }
 
 /** Record the alert we just pushed, so a standing warning isn't re-sent every run. */
-export async function markPushSent(endpoint: string, alertId: string): Promise<void> {
-  await markPushSentApi(endpoint, alertId);
+export function markPushSent(endpoint: string, alertId: string): Promise<boolean> {
+  return markPushSentApi(endpoint, alertId);
+}
+
+export function clearPushAlert(endpoint: string, previousAlert: string): Promise<boolean> {
+  return clearPushAlertApi(endpoint, previousAlert);
 }

@@ -42,7 +42,7 @@ describe("i18n seed: one copy per language", () => {
   it("mounts RouteDictProvider ABOVE Providers", () => {
     // The order is what makes (1) possible: a context can only be read from below.
     const rdp = root.indexOf("<RouteDictProvider");
-    const prov = root.indexOf("<Providers>");
+    const prov = root.search(/<Providers(?=\s|>)/);
     expect(rdp).toBeGreaterThan(-1);
     expect(prov).toBeGreaterThan(-1);
     expect(rdp, "RouteDictProvider must wrap Providers, not the other way round").toBeLessThan(prov);

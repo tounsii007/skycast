@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { hourlyCsvHeader, hourlyCsvRows, hourlyJson, hourlyXml, hourlyPdfLines, HOURLY_PDF_HEADER, type HourlyCsvLabels } from "./hourly-export";
+import { hourlyCsvHeader, hourlyCsvRows, hourlyJson, hourlyXml, hourlyPdfTable, type HourlyCsvLabels } from "./hourly-export";
 import { hourlyTableStrings } from "./hourly-table-i18n";
 import type { HourPoint } from "./types";
 
@@ -28,14 +28,14 @@ const hour = (over: Partial<HourPoint> = {}): HourPoint => ({
 });
 
 describe("hourlyCsvHeader", () => {
-  it("has one entry per exported column (12)", () => {
-    expect(hourlyCsvHeader(LABELS)).toHaveLength(12);
+  it("has one entry per exported column (15)", () => {
+    expect(hourlyCsvHeader(LABELS)).toHaveLength(15);
   });
 
-  it("leads with time and ends with UV", () => {
+  it("leads with the ISO timestamp and ends with provenance", () => {
     const h = hourlyCsvHeader(LABELS);
-    expect(h[0]).toBe("Time");
-    expect(h[h.length - 1]).toBe("UV");
+    expect(h[0]).toBe("Time (ISO 8601)");
+    expect(h.slice(-3)).toEqual(["time_zone", "precipitation_probability_raw_pct", "precipitation_probability_estimated"]);
   });
 
   it("annotates columns with their unit", () => {
@@ -49,21 +49,39 @@ describe("hourlyCsvHeader", () => {
   it("localizes via hourlyTableStrings (German differs)", () => {
     const de = hourlyTableStrings("de");
     const h = hourlyCsvHeader({ ...LABELS, time: de.time, temp: de.temp, rainChance: de.rainChance });
-    expect(h[0]).toBe("Uhrzeit");
+    expect(h[0]).toBe("Uhrzeit (ISO 8601)");
     expect(h.join("|")).toContain("Temperatur (°C)");
   });
 });
 
 describe("hourlyCsvRows", () => {
-  it("emits one row per hour with 12 columns", () => {
-    const rows = hourlyCsvRows([hour(), hour()]);
-    expect(rows).toHaveLength(2);
-    expect(rows[0]).toHaveLength(12);
+  it("preserves reported zero alongside the rain amount without fabricating a probability", () => {
+    const time = "2026-12-01T23:00:00Z";
+    const timezone = "Europe/Paris";
+    const hours = [hour({ time, weatherCode: 61, precipitation: 1.2, precipitationProbability: 0 })];
+    const rows = hourlyCsvRows(hours, timezone);
+    expect(rows[0][0]).toBe(time);
+    expect(rows[0][3]).toBe(0);
+    expect(rows[0].slice(12)).toEqual([timezone, 0, "false"]);
+    expect(hourlyPdfTable(hourlyCsvHeader(LABELS), rows).rows[0][3]).toBe("0");
+    expect(JSON.parse(hourlyJson(hours, "Paris", timezone))).toMatchObject({
+      timezone,
+      hours: [{ time, precipitation_probability_pct: 0, precipitation_probability_estimated_pct: null }],
+    });
+    const xml = hourlyXml(hours, "Paris", timezone);
+    expect(xml).toContain('timezone="Europe/Paris"');
+    expect(xml).not.toContain("<precipitation_probability_estimated_pct>80</precipitation_probability_estimated_pct>");
   });
 
-  it("formats time as HH:MM and rounds temperatures + probability", () => {
+  it("emits one row per hour with 15 columns", () => {
+    const rows = hourlyCsvRows([hour(), hour()]);
+    expect(rows).toHaveLength(2);
+    expect(rows[0]).toHaveLength(15);
+  });
+
+  it("preserves the full timestamp and rounds temperatures and probability", () => {
     const [r] = hourlyCsvRows([hour()]);
-    expect(r[0]).toBe("14:00");
+    expect(r[0]).toBe("2026-07-05T14:00");
     expect(r[1]).toBe(22); // 22.4
     expect(r[2]).toBe(21); // 20.6
     expect(r[3]).toBe(61); // 60.6 → 61
@@ -108,11 +126,10 @@ describe("hourlyJson", () => {
     const parsed = JSON.parse(hourlyJson([hour(), hour()], "Marburg"));
     expect(parsed.place).toBe("Marburg");
     expect(parsed.hours).toHaveLength(2);
-    // every field present (12 data fields incl. time)
     expect(Object.keys(parsed.hours[0]).sort()).toEqual(
       [
         "cloud_cover_pct", "feels_like_c", "gusts_kmh", "humidity_pct", "precipitation_mm",
-        "precipitation_probability_pct", "pressure_hpa", "temperature_c", "time",
+        "precipitation_probability_estimated_pct", "precipitation_probability_pct", "pressure_hpa", "temperature_c", "time",
         "uv_index", "visibility_km", "wind_kmh",
       ].sort(),
     );
@@ -158,22 +175,14 @@ describe("hourlyXml", () => {
 });
 
 // ── PDF lines (fixed-width table fed to the PDF renderer) ─────────────────────
-describe("hourlyPdfLines", () => {
-  it("emits a header, a rule and one line per row — all columns present", () => {
-    const rows = hourlyCsvRows([hour(), hour(), hour()]);
-    const lines = hourlyPdfLines(rows);
-    expect(lines).toHaveLength(2 + rows.length); // header + rule + rows
-    expect(lines[0].split(/\s{2,}/).filter(Boolean)).toHaveLength(HOURLY_PDF_HEADER.length);
-    expect(lines[1]).toMatch(/^-+/); // rule
-    // data survives into the last line (right-aligned numeric columns)
-    expect(lines[lines.length - 1]).toContain("14:00");
-    expect(lines[lines.length - 1]).toContain("22");
-  });
-
-  it("pads columns to a consistent width (aligned table)", () => {
-    const rows = hourlyCsvRows([hour(), hour({ temperature: 5 })]);
-    const lines = hourlyPdfLines(rows);
-    const widths = lines.map((l) => l.length);
-    expect(new Set(widths).size).toBe(1); // every line the same width
+describe("hourlyPdfTable", () => {
+  it("keeps Unicode labels, units and the twelve measurement columns", () => {
+    const header = hourlyCsvHeader({ ...LABELS, time: "الوقت", temp: "درجة الحرارة" });
+    const { columns, rows } = hourlyPdfTable(header, hourlyCsvRows([hour(), hour({ temperature: 5 })]));
+    expect(columns.slice(0, 2)).toEqual(["الوقت (ISO 8601)", "درجة الحرارة (°C)"]);
+    expect(columns).toHaveLength(12);
+    expect(rows).toHaveLength(2);
+    expect(rows[1]).toHaveLength(12);
+    expect(rows[1].slice(0, 2)).toEqual(["2026-07-05T14:00", "5"]);
   });
 });

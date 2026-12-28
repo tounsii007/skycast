@@ -85,6 +85,7 @@ const URL = "https://weathervio.com";
 
 describe("sitemapHreflang — routes each path to the RIGHT locale gate", () => {
   const cases: Array<[string, (l: string) => boolean]> = [
+    ["/weather-widget", () => true],
     ["/beach-weather", hasHubLocale],
     ["/ski-weather", hasHubLocale],
     ["/best-time-to-visit", hasHubLocale],

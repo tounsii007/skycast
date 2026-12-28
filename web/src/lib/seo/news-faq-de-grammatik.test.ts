@@ -24,7 +24,8 @@ import { join } from "node:path";
 const QUELLE = join(__dirname, "news-faq-locales.ts");
 
 function deutscherBlock(): string {
-  const s = readFileSync(QUELLE, "utf8");
+  // Git can check this source out with CRLF on Windows; the prose is unchanged.
+  const s = readFileSync(QUELLE, "utf8").replace(/\r\n/g, "\n");
   // `[\s\S]` statt des s-Flags (dotAll): tsconfig zielt unter es2018, wo es das noch nicht gibt.
   const m = /\n {2}de: \{([\s\S]*?)\n {2}\},\n {2}[a-z]{2}: \{/.exec(s);
   expect(m, "deutscher Sprachblock nicht gefunden").not.toBeNull();

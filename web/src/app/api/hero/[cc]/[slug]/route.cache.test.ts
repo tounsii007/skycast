@@ -8,8 +8,8 @@
  */
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
-const antwort = vi.hoisted(() => ({ wert: {} as Record<string, unknown> }));
-vi.mock("@/lib/images/resolver", () => ({ resolveLocationHero: async () => antwort.wert }));
+const antwort = vi.hoisted(() => ({ wert: {} as Record<string, unknown>, resolver: vi.fn() }));
+vi.mock("@/lib/images/resolver", () => ({ resolveLocationHero: antwort.resolver }));
 vi.mock("@/lib/api-stats", () => ({ withApiCounter: (_a: string, _b: string, f: unknown) => f }));
 
 import { GET } from "./route";
@@ -28,6 +28,7 @@ async function frage() {
 describe("Cache-Kopf der Hero-Route", () => {
   beforeEach(() => {
     antwort.wert = {};
+    antwort.resolver.mockReset().mockImplementation(async () => antwort.wert);
   });
 
   it("„laeuft noch“: no-store", async () => {
@@ -38,6 +39,15 @@ describe("Cache-Kopf der Hero-Route", () => {
   it("ein Foto darf liegen bleiben", async () => {
     antwort.wert = { type: "photo", src: "/api/photo/ma/rabat?w=1280" };
     expect(await frage()).toContain("max-age");
+  });
+
+  it("does not resolve a photo for a malformed place or an out-of-range location", async () => {
+    const request = new Request("https://weathervio.example/api/hero/ma/rabat?lat=91&lon=0");
+    const invalidPlace = await GET(request, { params: Promise.resolve({ cc: "ma", slug: "rabat%" }) });
+    const invalidLocation = await GET(request, { params: Promise.resolve({ cc: "ma", slug: "rabat" }) });
+    expect(invalidPlace.status).toBe(400);
+    expect(await invalidLocation.json()).toEqual({ type: "weather-fallback" });
+    expect(antwort.resolver).not.toHaveBeenCalled();
   });
 
   it("die Absage an einen Crawler (kleiner Ort) liegt NICHT im Zwischenspeicher", async () => {

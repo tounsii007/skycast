@@ -8,7 +8,7 @@ export interface HourRow {
   /** HH:MM local label. */
   time: string;
   temp: number; // °C
-  precipProb: number; // %
+  precipProb: number | null; // %
   precip: number; // mm
   wind: number; // km/h
 }
@@ -18,7 +18,7 @@ export interface DailyRow {
   date: string;
   tempMax: number;
   tempMin: number;
-  precipProb: number;
+  precipProb: number | null;
   wind: number;
 }
 
@@ -33,7 +33,7 @@ export function hourlyRows(fc: Forecast, n = 24): HourRow[] {
   return (ahead.length ? ahead : fc.hourly).slice(0, n).map((h) => ({
     time: hhmm(h.time),
     temp: r0(h.temperature),
-    precipProb: r0(h.precipitationProbability ?? 0),
+    precipProb: h.precipitationProbability == null ? null : r0(h.precipitationProbability),
     precip: r1(h.precipitation ?? 0),
     wind: r0(h.windSpeed ?? 0),
   }));
@@ -45,7 +45,7 @@ export function dailyRows(fc: Forecast, n = 7): DailyRow[] {
     date: d.date,
     tempMax: r0(d.tempMax),
     tempMin: r0(d.tempMin),
-    precipProb: r0(d.precipitationProbability ?? 0),
+    precipProb: d.precipitationProbability == null ? null : r0(d.precipitationProbability),
     wind: r0(d.windSpeedMax ?? 0),
   }));
 }

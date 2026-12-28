@@ -14,8 +14,8 @@ const BASE = (process.env.WEATHERVIO_BACKEND_ORIGIN ?? "").trim().replace(/\/+$/
 const V1 = BASE && INTERNAL_API_CONFIGURED ? `${BASE}/api/v1` : "";
 const TIMEOUT_MS = 4000;
 
-async function post(path: string, body: unknown): Promise<boolean> {
-  if (!V1) return false;
+async function postStatus(path: string, body: unknown): Promise<number> {
+  if (!V1) return 503;
   try {
     const res = await fetch(`${V1}${path}`, {
       method: "POST",
@@ -23,10 +23,15 @@ async function post(path: string, body: unknown): Promise<boolean> {
       body: JSON.stringify(body),
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
-    return res.ok;
+    return res.status;
   } catch {
-    return false;
+    return 503;
   }
+}
+
+async function post(path: string, body: unknown): Promise<boolean> {
+  const status = await postStatus(path, body);
+  return status >= 200 && status < 300;
 }
 
 async function del(path: string): Promise<boolean> {
@@ -58,8 +63,8 @@ async function getJson<T>(path: string): Promise<T | null> {
 }
 
 // ── Core Web Vitals ────────────────────────────────────────────────────────────
-export function recordVital(name: string, rating: string, value: number): Promise<boolean> {
-  return post("/vitals", { name, rating, value });
+export function recordVital(name: string, rating: string, value: number, routeFamily = "other", deviceClass = "unknown"): Promise<boolean> {
+  return post("/vitals", { name, rating, value, routeFamily, deviceClass });
 }
 
 // ── Per-place feedback ─────────────────────────────────────────────────────────
@@ -76,18 +81,42 @@ export interface PushSubJson {
   lang: string; units: string; name: string; countryCode: string;
   lastAlert: string | null; lastSentAt: string | null;
 }
-export function savePushApi(sub: {
-  endpoint: string; p256dh: string; auth: string; lat: number; lon: number;
+export type PushCredentials = Pick<PushSubJson, "endpoint" | "p256dh" | "auth">;
+
+export async function savePushApi(sub: PushCredentials & {
+  lat: number; lon: number;
   lang?: string; units?: string; name?: string; countryCode?: string;
-}): Promise<boolean> {
-  return post("/push/subscribe", sub);
+}): Promise<"saved" | "conflict" | "unavailable"> {
+  const status = await postStatus("/push/subscribe", sub);
+  if (status >= 200 && status < 300) return "saved";
+  return status === 409 ? "conflict" : "unavailable";
 }
-export function deletePushApi(endpoint: string): Promise<boolean> {
-  return del(`/push/subscribe?endpoint=${encodeURIComponent(endpoint)}`);
+export function deletePushApi({ endpoint, p256dh, auth }: PushCredentials): Promise<boolean> {
+  return post("/push/unsubscribe", { endpoint, p256dh, auth });
 }
 export function allPushApi(): Promise<PushSubJson[] | null> {
   return getJson("/push/subscriptions");
 }
 export function markPushSentApi(endpoint: string, alertId: string): Promise<boolean> {
   return post(`/push/mark-sent?endpoint=${encodeURIComponent(endpoint)}&alertId=${encodeURIComponent(alertId)}`, {});
+}
+export function clearPushAlertApi(endpoint: string, previousAlert: string): Promise<boolean> {
+  const params = new URLSearchParams({ endpoint, previousAlert });
+  return del(`/push/mark-sent?${params}`);
+}
+
+export async function readPushLocationApi(credentials: PushCredentials) {
+  if (!V1) return null;
+  try {
+    const res = await fetch(`${V1}/push/status`, {
+      method: "POST",
+      headers: INTERNAL_JSON_HEADERS,
+      body: JSON.stringify(credentials),
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    if (!res.ok) return null;
+    return await res.json() as { location: { lat: number; lon: number; name: string; countryCode: string } | null };
+  } catch {
+    return null;
+  }
 }

@@ -1,41 +1,27 @@
 "use client";
 
-import { useCallback, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
+import { PrefetchBudget } from "./prefetch-budget";
 
-/**
- * Vorabruf bei ABSICHT statt bei Sichtbarkeit.
- *
- * Die Navigationselemente stehen bewusst auf `prefetch={false}`: die Seitenleiste hat ~35
- * Einträge und die untere Leiste ist auf jeder Seite sichtbar — mit dem Vorgabeverhalten zöge
- * allein das Laden der Startseite den Routenbaum jeder Vertikalen mit (bei /travel-weather
- * ~2,9 MB, die als „ungenutztes JavaScript“ liegen blieben). In der App-Router-Fassung heißt
- * `prefetch={false}` allerdings NIE — auch nicht beim Überfahren mit der Maus. Ergebnis: jede
- * Navigation begann bei null, und der Nutzer sah bis zur Antwort das alte Bild.
- *
- * Dieser Haken holt die Route in dem Moment, in dem der Nutzer sie ANSTEUERT — Zeiger
- * darüber, Finger aufgesetzt, Tastaturfokus. Das sind je Sitzung eine Handvoll Routen statt
- * fünfunddreißig beim Laden, und zwischen „Maus über dem Eintrag“ und „Klick“ liegen typisch
- * 200–400 ms, die der Vorabruf nutzt.
- *
- * Ein Ziel wird höchstens EINMAL geholt (die Menge unten); Next hält das Ergebnis selbst
- * vorrätig, ein zweiter Aufruf wäre nur Rauschen. Der Vorabruf ist im Entwicklungsmodus
- * ohnehin abgeschaltet — dort kostet der Haken nichts und tut nichts.
- */
+const budget = new PrefetchBudget();
+type Connection = { saveData?: boolean; effectiveType?: string };
+
+/** Wait for sustained intent and share a small budget across sidebar and tabs. */
 export function useIntentPrefetch(): (href: string) => void {
   const router = useRouter();
-  const seen = useRef<Set<string>>(new Set());
-  return useCallback(
-    (href: string) => {
-      if (!href || seen.current.has(href)) return;
-      seen.current.add(href);
-      try {
-        router.prefetch(href);
-      } catch {
-        // Ein fehlgeschlagener Vorabruf ist folgenlos: der Klick lädt die Route regulär.
-        // Auf keinen Fall darf er den Zeiger-Handler abbrechen lassen.
-      }
-    },
-    [router],
-  );
+  const pending = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (pending.current) clearTimeout(pending.current); }, []);
+  return useCallback((href: string) => {
+    if (pending.current) clearTimeout(pending.current);
+    if (process.env.NODE_ENV !== "production") return;
+    pending.current = setTimeout(() => {
+      pending.current = null;
+      const connection = (navigator as Navigator & { connection?: Connection }).connection;
+      if (!navigator.onLine || document.visibilityState === "hidden" || connection?.saveData ||
+        /^(slow-2g|2g|3g)$/.test(connection?.effectiveType ?? "")) return;
+      if (!budget.take(href)) return;
+      try { router.prefetch(href); } catch { budget.failed(href); }
+    }, 180);
+  }, [router]);
 }

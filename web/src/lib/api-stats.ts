@@ -92,6 +92,7 @@ function ensureTimer(): void {
  * `ok=false` (status ≥ 500 or a thrown handler) increments the error counter.
  */
 export function recordApiCall(endpoint: string, method: string, ok: boolean, ms: number): void {
+  if (process.env.LOCAL_PREVIEW === "1") return;
   const d = bucket(endpoint + SEP + method);
   d.calls += BigInt(1);
   if (!ok) d.errs += BigInt(1);
@@ -106,6 +107,7 @@ export function recordApiCall(endpoint: string, method: string, ok: boolean, ms:
  * synchronous, never throws. `view` is a normalized screen name.
  */
 export function recordView(view: string): void {
+  if (process.env.LOCAL_PREVIEW === "1") return;
   let d = pendingViews.get(view);
   if (!d) {
     if (pendingViews.size >= MAX_DISTINCT_KEYS) return; // cardinality cap (CWE-770)
@@ -123,6 +125,7 @@ export function recordView(view: string): void {
  * query-free page path; `category` is its first segment. Hot path — synchronous, never throws.
  */
 export function recordPage(path: string, category: string): void {
+  if (process.env.LOCAL_PREVIEW === "1") return;
   let d = pendingPages.get(path);
   if (!d) {
     if (pendingPages.size >= MAX_DISTINCT_KEYS) return; // cardinality cap (CWE-770)
@@ -138,6 +141,7 @@ export function recordPage(path: string, category: string): void {
 
 /** Record one per-DIMENSION hit (country/lang/device/engine/source). Hot path — never throws. */
 export function recordDim(dim: string, value: string): void {
+  if (process.env.LOCAL_PREVIEW === "1") return;
   const k = dim + SEP + value;
   let d = pendingDims.get(k);
   if (!d) {

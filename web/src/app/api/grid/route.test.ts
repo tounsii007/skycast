@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { POST } from "./route";
 
+vi.mock("@/lib/server/weather-egress", () => ({ legacyWeatherProxy: () => false }));
+
 // /api/grid (POST) — the MULTI-coordinate Open-Meteo proxy (country outlook grid
 // + city pills). The coord-list body is forwarded to a FIXED upstream variable
 // set, and Open-Meteo's array (or single-object) response is returned verbatim.
@@ -131,12 +133,25 @@ describe("POST /api/grid", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it("returns 400 bad_request for an unparseable JSON body", async () => {
+  it("returns 400 bad_request for invalid JSON or a non-object body", async () => {
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
-    const res = await POST(post("{not json", {}));
-    expect(res.status).toBe(400);
-    expect(await res.json()).toEqual({ error: "bad_request" });
+    for (const body of ["{not json", null, []]) {
+      const res = await POST(post(body));
+      expect(res.status).toBe(400);
+      expect(await res.json()).toEqual({ error: "bad_request" });
+    }
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("rejects values that are not numeric coordinates before calling the provider", async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    for (const value of [null, true, "", " ", [], {}]) {
+      const res = await POST(post({ lats: [value], lons: [1], current: true }));
+      expect(res.status).toBe(400);
+      expect(await res.json()).toEqual({ error: "bad_coords" });
+    }
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -148,6 +163,27 @@ describe("POST /api/grid", () => {
     );
     expect(res.status).toBe(413);
     expect(await res.json()).toEqual({ error: "payload_too_large" });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("limits the actual bytes read even when the declared size is missing or smaller", async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    const body = JSON.stringify({ lats: [1], lons: [2], current: true, padding: "ü".repeat(17_000) });
+    for (const declaredLength of [undefined, "512"]) {
+      const res = await POST(post(body, declaredLength ? { "content-length": declaredLength } : {}));
+      expect(res.status).toBe(413);
+      expect(await res.json()).toEqual({ error: "payload_too_large" });
+    }
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("applies the paid-route admission gate before a provider fetch", async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    const res = await POST(post({ lats: [1], lons: [2], current: true }, { "sec-fetch-site": "cross-site" }));
+    expect(res.status).toBe(403);
+    expect(await res.json()).toEqual({ error: "forbidden_origin" });
     expect(fetchMock).not.toHaveBeenCalled();
   });
 

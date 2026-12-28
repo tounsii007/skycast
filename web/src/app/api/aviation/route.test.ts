@@ -2,6 +2,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { GET } from "./route";
 import { __clearUpstreamCache } from "../_upstream";
 
+vi.mock("@/lib/server/weather-egress", () => ({ legacyWeatherProxy: () => false }));
+
 // /api/aviation?lat&lon — same-origin proxy for the Open-Meteo aviation slice.
 // Backend UseCase + input-validation regression. fetch is stubbed (no real network).
 function get(qs: string): Request {

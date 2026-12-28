@@ -1,4 +1,4 @@
-import { describe, it, expect, afterEach, vi } from "vitest";
+import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
 import { siteVerification } from "./site-verification";
 
 const G = "NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION";
@@ -11,8 +11,20 @@ const SEZNAM_TOKEN = "seznam-token-xyz";
 const SEZNAM = { "seznam-wmt": SEZNAM_TOKEN };
 
 afterEach(() => vi.unstubAllEnvs());
+beforeEach(() => {
+  vi.stubEnv("GOOGLE_SITE_VERIFICATION", "");
+  vi.stubEnv("BING_SITE_VERIFICATION", "");
+});
 
 describe("siteVerification", () => {
+  it("prefers trimmed runtime tokens without requiring public build-time variables", () => {
+    vi.stubEnv("GOOGLE_SITE_VERIFICATION", " runtime-google\n");
+    vi.stubEnv("BING_SITE_VERIFICATION", " runtime-bing ");
+    vi.stubEnv(G, "old-google");
+    vi.stubEnv(B, "old-bing");
+    vi.stubEnv(S, "");
+    expect(siteVerification()).toEqual({ google: "runtime-google", other: { "msvalidate.01": "runtime-bing" } });
+  });
   it("is empty when nothing is configured", () => {
     vi.stubEnv(S, SEZNAM_TOKEN);
     vi.stubEnv(G, "");

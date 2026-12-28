@@ -68,6 +68,27 @@ describe("istLaufendeStunde — faengt die veraltete Antwort ab", () => {
 });
 
 describe("stundenFenster", () => {
+  it("beginnt nach einer Datenlücke mit der nächsten Prognose, ohne Jetzt-Label", () => {
+    const hours = [reihe[0], reihe[3], reihe[4]];
+    expect(stundenFenster(hours, "2026-09-27T09:30")).toEqual({
+      startIdx: 1, hours: reihe.slice(3), jetztIdx: -1,
+    });
+    expect(stundenFenster(hours, "2026-09-27T08:59").jetztIdx).toBe(0);
+  });
+
+  it("erkennt eine ungültige Ortszeit nicht als laufende Stunde", () => {
+    expect(stundenFenster([{ time: "unbekannt" }], "2026-09-27T10:00").jetztIdx).toBe(-1);
+  });
+
+  it("vergleicht Z, Sekundenbruchteile und Versatz als denselben Zeitpunkt", () => {
+    const hours = [
+      { time: "2026-12-01T22:00:00Z" },
+      { time: "2026-12-02T00:00:00+01:00" },
+    ];
+    expect(stundenFenster(hours, "2026-12-01T23:00:00.000Z")).toMatchObject({ startIdx: 1, jetztIdx: 0 });
+    expect(stundenFenster(hours, "2026-12-02T00:00:00Z").jetztIdx).toBe(-1);
+  });
+
   it("beginnt bei der laufenden Stunde und meldet die Jetzt-Position", () => {
     const { hours, jetztIdx, startIdx } = stundenFenster(reihe, "2026-09-27T10:45", 3);
     expect(startIdx).toBe(2);

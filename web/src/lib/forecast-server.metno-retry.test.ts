@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
 // Open-Meteo down (circuit-open / 429) is the common production state (its keyless daily quota is
 // easily exhausted). getForecastDirect must then fall back to MET Norway — and RETRY it, so a lone
@@ -16,6 +16,7 @@ vi.mock("@/app/api/_metno", () => ({
 }));
 
 import { getForecastDirect } from "./forecast-server";
+import { hasForecastData } from "./seo/data-quality";
 
 // A minimal but valid OpenMeteo-shaped payload (what fetchMetNoForecast returns) that mapRawForecast
 // can consume into a Forecast.
@@ -44,13 +45,80 @@ beforeEach(() => {
   ssrFetch.mockReset();
   fetchMetNoForecast.mockReset();
 });
+afterEach(() => vi.useRealTimers());
 
 describe("getForecastDirect — MET Norway fallback resilience", () => {
+  it("shares a total deadline across the primary source and fallback", async () => {
+    vi.useFakeTimers();
+    ssrFetch.mockImplementation(() => new Promise((_, reject) => setTimeout(() => reject(new Error("down")), 4000)));
+    fetchMetNoForecast.mockImplementation((_lat, _lon, signal: AbortSignal) => new Promise((_, reject) => {
+      signal.addEventListener("abort", () => reject(signal.reason), { once: true });
+    }));
+    const result = getForecastDirect(7.4, 3.9);
+    const rejected = expect(result).rejects.toMatchObject({ name: "TimeoutError" });
+    await vi.advanceTimersByTimeAsync(10000);
+    await rejected;
+    expect(fetchMetNoForecast).toHaveBeenCalledTimes(1);
+  });
   it("uses Open-Meteo when it is available (no met.no call)", async () => {
     ssrFetch.mockResolvedValue({ ok: true, json: async () => metnoShaped });
     const fc = await getForecastDirect(7.4, 3.9);
     expect(Number.isFinite(fc.current.temperature)).toBe(true);
     expect(fetchMetNoForecast).not.toHaveBeenCalled();
+  });
+
+  it("ignores a successful provider response with no forecast data", async () => {
+    ssrFetch.mockResolvedValue({ ok: true, json: async () => ({ current: {}, hourly: { time: [] } }) });
+    fetchMetNoForecast.mockResolvedValue(metnoShaped);
+    const fc = await getForecastDirect(7.4, 3.9);
+    expect(fc.current.temperature).toBe(27);
+    expect(fetchMetNoForecast).toHaveBeenCalledOnce();
+  });
+
+  it("tries MET Norway for a successful but incomplete response when the caller needs a full outlook", async () => {
+    const complete = {
+      ...metnoShaped,
+      _source: "metno",
+      hourly: {
+        ...metnoShaped.hourly,
+        time: metnoShaped.hourly.time.concat(["2026-07-16T14:00", "2026-07-16T15:00", "2026-07-16T16:00", "2026-07-16T17:00"]),
+        temperature_2m: [27, 28, 29, 29, 28, 27],
+        weather_code: [3, 3, 3, 3, 3, 3],
+      },
+      daily: {
+        ...metnoShaped.daily,
+        time: ["2026-07-16", "2026-07-17", "2026-07-18"],
+        temperature_2m_max: [31, 32, 31],
+        temperature_2m_min: [23, 24, 23],
+        weather_code: [3, 3, 3],
+      },
+    };
+    ssrFetch.mockResolvedValue({ ok: true, json: async () => metnoShaped });
+    fetchMetNoForecast.mockResolvedValue(complete);
+    const forecast = await getForecastDirect(7.4, 3.9, 1800, "Africa/Lagos", hasForecastData);
+    expect(hasForecastData(forecast)).toBe(true);
+    expect(forecast.source).toBe("metno");
+    expect(fetchMetNoForecast).toHaveBeenCalledOnce();
+  });
+
+  it("keeps the usable portion of the primary answer after one failed fallback attempt", async () => {
+    ssrFetch.mockResolvedValue({ ok: true, json: async () => metnoShaped });
+    fetchMetNoForecast.mockRejectedValue(new Error("down"));
+    const forecast = await getForecastDirect(7.4, 3.9, 1800, "Africa/Lagos", hasForecastData);
+    expect(forecast).toMatchObject({ source: "open-meteo", current: { temperature: 27 } });
+    expect(fetchMetNoForecast).toHaveBeenCalledOnce();
+  });
+
+  it("does not pass a missing current condition through as clear skies on a city page", async () => {
+    ssrFetch.mockResolvedValue({ ok: true, json: async () => ({
+      ...metnoShaped,
+      current: { ...metnoShaped.current, weather_code: null },
+    }) });
+    fetchMetNoForecast.mockResolvedValue({ ...metnoShaped, _source: "metno" });
+
+    const forecast = await getForecastDirect(7.4, 3.9, 1800, "Africa/Lagos", hasForecastData);
+
+    expect(forecast).toMatchObject({ source: "metno", current: { weatherCode: 3 } });
   });
 
   it("falls back to met.no when Open-Meteo throws (circuit open)", async () => {
@@ -77,6 +145,14 @@ describe("getForecastDirect — MET Norway fallback resilience", () => {
     fetchMetNoForecast.mockRejectedValue(new Error("down"));
     await expect(getForecastDirect(7.4, 3.9)).rejects.toBeTruthy();
     expect(fetchMetNoForecast).toHaveBeenCalledTimes(4); // all retries used (METNO_FALLBACK_TRIES default)
+  });
+
+  it("does not retry MET Norway while the provider is throttling requests", async () => {
+    ssrFetch.mockRejectedValue(new Error("primary unavailable"));
+    const throttled = Object.assign(new Error("metno_upstream_429"), { status: 429, retryAfter: "30" });
+    fetchMetNoForecast.mockRejectedValue(throttled);
+    await expect(getForecastDirect(7.4, 3.9)).rejects.toBe(throttled);
+    expect(fetchMetNoForecast).toHaveBeenCalledOnce();
   });
 
   it("gives the met.no fallback its OWN (longer) timeout signal, not the tight interactive cap", async () => {

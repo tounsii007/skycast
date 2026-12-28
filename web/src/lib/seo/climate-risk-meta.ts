@@ -61,9 +61,7 @@ export async function climateRiskCityMetadata(city: City, lang: string): Promise
   // distinct /<lang>/ page (localized 500k gate); an untranslated one renders English and
   // canonicalises back to the English URL, so it takes the English gate (no noindex+canonical
   // conflict — the canonical fold-back already keeps the partly-English twin out of the index).
-  // gateHasData is the whole fix for the frozen noindex: the DATA half of the gate may only fire
-  // when the upstream actually answered. The reasoning, and the fifteen million-cities it was
-  // measured on, live in lib/seo/data-probe.
+  // Empty placeholders stay out of the index; usable cached data remains eligible.
   const robots = enPath ? cityDataRobotsLang(city, gateHasData(hasRiskData(brief), { upstreamOk }), effLang) : NO_URL_ROBOTS;
   const images = ogCityImage(city.name, enCountry, undefined, undefined, { kind: "climateRisk", cc: city.countryCode });
   // Indexable (robots undefined) → self-canonical + reciprocal hreflang; gated → canonical only;

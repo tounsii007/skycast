@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { NextRequest } from "next/server";
-import { proxy, isUnsupportedLocalePrefix, UNSUPPORTED_LOCALE_TARGET } from "./proxy";
+import { proxy, isUnsupportedLocalePrefix, isKnownRootRoute, UNSUPPORTED_LOCALE_TARGET } from "./proxy";
 
 /**
  * A language prefix we don't publish must be a real 404, not a page.
@@ -69,6 +69,17 @@ describe("unsupported language prefixes", () => {
     );
     expect(top.length).toBeGreaterThan(40);
     expect(top.filter(isUnsupportedLocalePrefix)).toEqual([]);
+    expect(top.filter(name => !isKnownRootRoute(name))).toEqual([]);
+  });
+
+  it("sends unknown root names to the routing-level 404 without a redirect", () => {
+    for (const path of ["/review-missing-route-20261123", "/wp-admin", "/unknown/weather/germany/berlin", "/constructor", "/__proto__"]) {
+      expect(rewrittenTo(path)).toBe(UNSUPPORTED_LOCALE_TARGET);
+      expect(proxy(req(path)).headers.get("location")).toBeNull();
+    }
+    for (const path of ["/embed", "/weather-widget", "/sitemaps/0", "/og", "/opengraph-image", "/twitter-image", UNSUPPORTED_LOCALE_TARGET]) {
+      expect(rewrittenTo(path)).toBeNull();
+    }
   });
 
   // The rewrite target must stay UNMATCHED: [lang] takes its first segment, and nothing under

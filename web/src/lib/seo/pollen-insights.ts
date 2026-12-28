@@ -101,7 +101,7 @@ export function pollenInsights(loads: HourLoad[]): PollenInsights {
 export interface RainHour {
   time: string; // ISO local hour
   precipitation: number; // mm
-  precipitationProbability: number; // %
+  precipitationProbability: number | null; // %
 }
 
 /** The first upcoming hour (at/after `fromIso`) where meaningful rain is expected — the point at

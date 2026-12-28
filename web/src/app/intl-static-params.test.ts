@@ -48,7 +48,7 @@ function pageFiles(dir: string): string[] {
   return out;
 }
 
-const HAS_REVALIDATE = /^export const revalidate\s*=\s*\d+/m;
+const HAS_REVALIDATE = /^export const revalidate\s*=\s*[1-9]\d*/m;
 const HAS_STATIC_PARAMS = /export\s+(async\s+)?function\s+generateStaticParams\b/;
 
 describe("app/(intl)/[lang] — ISR eligibility", () => {
@@ -59,7 +59,7 @@ describe("app/(intl)/[lang] — ISR eligibility", () => {
   });
 
   it.each(pages.map((p) => [relative(LANG_DIR, p).replace(/\\/g, "/"), p] as const))(
-    "%s exports generateStaticParams because it declares revalidate",
+    "%s exports generateStaticParams when it declares a positive revalidate",
     (_name, file) => {
       const src = readFileSync(file, "utf8");
       if (!HAS_REVALIDATE.test(src)) return; // claims no ISR window → nothing to hold it to

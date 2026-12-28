@@ -6,6 +6,9 @@ import type { Warn } from "@/lib/warnings/types";
 import { hasAirQualityData, hasForecastData, hasFloodData } from "@/lib/seo/data-quality";
 import { cacheGet, cacheSet, cachedJson } from "@/lib/server/kv-cache";
 import { withLastGood } from "@/lib/seo/last-good";
+import { dtf, safeTimeZone } from "@/lib/intl-cache";
+import { fmtZoned } from "@/lib/units";
+import type { Forecast } from "@/lib/types";
 
 // Per-request-memoised upstream fetches (React cache), shared by a page's generateMetadata
 // (to decide indexability) and its render, so a single request fetches the upstream at most
@@ -35,13 +38,22 @@ const airExtKey = (lat: number, lon: number) => `airext:v1:${lat.toFixed(3)},${l
 
 export const getAirExtCached = cache(async (lat: number, lon: number) => {
   const key = airExtKey(lat, lon);
+  type Ext = Awaited<ReturnType<typeof getAirQualityExtended>>;
+  let fresh: Ext | null = null;
   try {
-    const fresh = await getAirQualityExtended(lat, lon);
-    if (hasAirQualityData(fresh)) await cacheSet(key, fresh, AIR_EXT_STALE_TTL_S);
-    return fresh;
+    fresh = await getAirQualityExtended(lat, lon);
   } catch {
-    return await cacheGet<Awaited<ReturnType<typeof getAirQualityExtended>>>(key);
+    // Wie im Forecast-Pfad (loadForecastWithFallback): nicht nur ein Wurf, auch eine
+    // aufgeloeste, aber ungueltige Antwort (200 mit Nullen/leerer Reihe, availability.aqi
+    // === false) darf eine bekannte gute Stadt nicht auf noindex kippen.
   }
+  if (fresh && hasAirQualityData(fresh)) {
+    await cacheSet(key, fresh, AIR_EXT_STALE_TTL_S);
+    return fresh;
+  }
+  const saved = await cacheGet<Ext>(key);
+  if (saved && hasAirQualityData(saved)) return saved;
+  return fresh;
 });
 
 /** Multi-year historical air-quality climatology (/air-quality-history page). Long ISR window —
@@ -139,6 +151,9 @@ export const timezoneForCoords = cache(async (lat: number, lon: number): Promise
 /** Live forecast (airport / faq / outdoor pages), null on failure. */
 const FORECAST_STALE_TTL_S = 6 * 3600;
 const forecastKey = (lat: number, lon: number) => `fc:v1:${lat.toFixed(3)},${lon.toFixed(3)}`;
+const pendingForecasts = new Map<string, Promise<Forecast | null>>();
+const FORECAST_REUSE_MS = process.env.LOCAL_PREVIEW === "1" ? 0 : 60_000;
+type SavedForecast = { forecast: Forecast; savedAt: number };
 
 /**
  * The city forecast, with the same LAST-GOOD fallback as the air reading above — and for the same
@@ -151,19 +166,75 @@ const forecastKey = (lat: number, lon: number) => `fc:v1:${lat.toFixed(3)},${lon
  * (Open-Meteo, then MET Norway) have to fail for the throw to happen, which is exactly the moment
  * the page must NOT drop out of the index.
  *
- * A stale forecast is shown only in that failure window; the page's own freshness note carries the
- * reading's time. A place that never produced a forecast still yields null.
+ * A saved forecast can be reused after a failed or incomplete refresh within its local
+ * forecast day. Several consumers label daily[0] as today.
  */
-export const getForecastCached = cache(async (lat: number, lon: number, tz?: string) => {
-  const key = forecastKey(lat, lon);
+function sameForecastDay(forecast: Forecast, now: number, tz?: string): boolean {
+  const timeZone = safeTimeZone(forecast.timezone);
+  const requestedZone = safeTimeZone(tz);
+  if (!timeZone || (requestedZone && requestedZone !== timeZone)) return false;
+  const dateOptions = { year: "numeric", month: "2-digit", day: "2-digit" } as const;
+  const todayHere = dtf("sv-SE", { ...dateOptions, timeZone }).format(now);
+  const currentDay = fmtZoned(forecast.current.time, "sv-SE", dateOptions, timeZone);
+  return forecast.daily[0]?.date === todayHere && currentDay === todayHere;
+}
+
+async function loadForecastWithFallback(lat: number, lon: number, key: string, tz?: string): Promise<Forecast | null> {
+  const saved = await cacheGet<SavedForecast>(key);
+  const now = Date.now();
+  const age = saved ? now - saved.savedAt : Infinity;
+  const usable = saved && age >= 0 && age < FORECAST_STALE_TTL_S * 1000 &&
+    hasForecastData(saved.forecast) && sameForecastDay(saved.forecast, now, tz);
+  if (usable && age < FORECAST_REUSE_MS) return saved.forecast;
+  let fresh: Forecast | null = null;
   try {
     // tz = the place's IANA zone; keeps the local clock right when the MET Norway fallback
     // (which has no zone of its own) stands in for a throttled Open-Meteo.
-    const fresh = await getForecastDirect(lat, lon, 1800, tz);
-    if (hasForecastData(fresh)) await cacheSet(key, fresh, FORECAST_STALE_TTL_S);
-    return fresh;
+    // Next caches HTTP 200 bodies before forecast validation. Keep that raw
+    // layer shorter so a partial response does not keep winning after recovery.
+    fresh = await getForecastDirect(lat, lon, 300, tz, hasForecastData);
   } catch {
-    return await cacheGet<Awaited<ReturnType<typeof getForecastDirect>>>(key);
+    // Both failed and incomplete refreshes can use the same saved forecast.
+  }
+  if (fresh && !fresh.example && !fresh.cacheFallback && fresh.provenance?.status !== "stale" &&
+      hasForecastData(fresh) && sameForecastDay(fresh, Date.now(), tz)) {
+    await cacheSet(key, { forecast: fresh, savedAt: Date.now() }, FORECAST_STALE_TTL_S);
+    return fresh;
+  }
+  if (usable && Date.now() - saved.savedAt < FORECAST_STALE_TTL_S * 1000 &&
+      sameForecastDay(saved.forecast, Date.now(), tz)) return { ...saved.forecast, cacheFallback: true };
+
+  // v1 used rounded coordinates and encoded missing probabilities as zero. Let existing
+  // entries expire naturally while retaining a compatible local-day fallback.
+  const legacy = await cacheGet<Forecast>(forecastKey(lat, lon));
+  if (legacy && hasForecastData(legacy) && sameForecastDay(legacy, Date.now(), tz)) {
+    return {
+      ...legacy,
+      hourly: legacy.hourly.map((hour) => ({ ...hour, precipitationProbability: hour.precipitationProbability || null })),
+      daily: legacy.daily.map((day) => ({ ...day, precipitationProbability: day.precipitationProbability || null })),
+      cacheFallback: true,
+    };
+  }
+  // The mapped current reading may still be useful, but a full previous-day outlook
+  // would label yesterday as today and satisfy the metadata gate incorrectly.
+  return fresh && hasForecastData(fresh) && !sameForecastDay(fresh, Date.now(), tz)
+    ? { ...fresh, daily: [] }
+    : fresh;
+}
+
+export const getForecastCached = cache(async (lat: number, lon: number, tz?: string) => {
+  // Metadata and the page share React's request cache. Different locale requests
+  // can also share the same bounded provider attempt within this process.
+  const key = `fc:v2:${JSON.stringify([lat, lon, safeTimeZone(tz) ?? null])}`;
+  const pending = pendingForecasts.get(key);
+  if (pending) return pending;
+
+  const refresh = loadForecastWithFallback(lat, lon, key, tz);
+  pendingForecasts.set(key, refresh);
+  try {
+    return await refresh;
+  } finally {
+    pendingForecasts.delete(key);
   }
 });
 

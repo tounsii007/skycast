@@ -34,14 +34,21 @@ export const dynamic = "force-dynamic";
 
 export async function GET(req: Request): Promise<Response> {
   const now = new Date();
+  const cityChunks = await cityChunkCountSafe(CHUNK);
+  if (cityChunks === 0) {
+    // The safe count conflates an unavailable place store with zero. A partial
+    // index would turn the outage into a cacheable removal of all city shards.
+    return new Response("City sitemap temporarily unavailable", {
+      status: 503,
+      headers: { "cache-control": "no-store", "retry-after": "60" },
+    });
+  }
 
   const files: string[] = ["core-0"];
   for (const cat of await nonCityCategories()) {
     const chunks = await categoryChunkCount(cat.key);
     for (let i = 0; i < chunks; i++) files.push(`${cat.key}-${i}`);
   }
-  // City bulk (0 when the place store is unreachable — graceful).
-  const cityChunks = await cityChunkCountSafe(CHUNK);
   for (let i = 0; i < cityChunks; i++) files.push(`cities-${i}`);
 
   // Each child's lastmod comes from the SAME resolver the chunk route uses, so the two levels

@@ -3,16 +3,13 @@ import { probeUpstream, type DataProbe } from "@/lib/seo/data-probe";
 import { getClimateBrief, getClimateBriefDirect } from "@/lib/climate-server";
 import { SITE_URL } from "@/lib/site";
 
-/**
- * Per-request climate probe shared by metadata and render, reporting WHY the brief is missing.
- *
- * The old wrapper swallowed failures into null "so the route can render a useful fallback while
- * its metadata safely prevents thin-content indexing" — and that second clause is the defect: a
- * failed fetch is not thin content, and ISR freezes the resulting noindex. See lib/seo/data-probe.
- */
+/** Metadata and body share the direct SSR loader and its stale-capable climate cache.
+ * This avoids a request back through the public host/admission gate during rendering.
+ * The probe distinguishes errors from valid empty responses for diagnostics; both
+ * still need substantive content before a quality gate permits indexing. */
 export const getClimateProbeCached = cache(
   (lat: number, lon: number, year: number): Promise<DataProbe<Awaited<ReturnType<typeof getClimateBrief>>>> =>
-    probeUpstream(() => getClimateBrief(SITE_URL, lat, lon, year)),
+    probeUpstream(() => getClimateBriefDirect(lat, lon, year)),
 );
 
 /** Just the brief — for renderers, which show their fallback when there is none. */

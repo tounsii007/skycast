@@ -75,13 +75,26 @@ export function useHeroImage(place: HeroPlace | null, seed?: { key: string; hero
     const ABSTAENDE = [2_000, 4_000, 8_000, 15_000, 30_000];
     let timer: ReturnType<typeof setTimeout> | undefined;
 
+    // Ein FEHLER (Netz weg, Route 5xx, kaputtes JSON) ist nicht endgueltig: frueher endete
+    // er sofort im Verlauf, auch wenn der naechste Versuch Sekunden spaeter das Foto
+    // gebracht haette. Er teilt sich deshalb dasselbe wachsende Budget wie `pending`
+    // (2, 4, 8, 15, 30 s, dann Schluss) — mehr als gut eine Minute Nachfragen waere
+    // kein Wiederholen mehr, sondern Haemmern auf einer kaputten Route.
     const frage = (versuch: number) => {
+      const spaeterNochmal = () => {
+        if (versuch < ABSTAENDE.length) {
+          timer = setTimeout(() => frage(versuch + 1), ABSTAENDE[versuch]);
+        }
+      }; 
       // Kein `cache: "no-store"` hier: die ROUTE schickt fuer eine vorlaeufige Antwort selbst
       // `Cache-Control: no-store`, und nur die darf nicht im Browser liegen bleiben. (Der
       // Waechter lib/api/render-path-caching.test.ts duldet no-store in lib/ grundsaetzlich
       // nicht — zu Recht, denn im Renderpfad nimmt es eine Route aus der ISR.)
       fetch(adresse, { signal: ctl.signal })
-        .then((r) => (r.ok ? r.json() : FALLBACK))
+        .then((r) => {
+          if (!r.ok) throw new Error(`hero ${r.status}`);
+          return r.json();
+        })
         .then((j: HeroResolution) => {
           if (!aktuell) return;
           if (j?.type === "photo") {
@@ -89,13 +102,15 @@ export function useHeroImage(place: HeroPlace | null, seed?: { key: string; hero
             return;
           }
           setGeholt({ key, hero: FALLBACK });
-          if (j?.pending && versuch < ABSTAENDE.length) {
-            timer = setTimeout(() => frage(versuch + 1), ABSTAENDE[versuch]);
-          }
+          if (j?.pending) spaeterNochmal(); 
         })
         .catch(() => {
-          // Jeder Fehlerweg endet im Wetterverlauf — und der ist gestaltet, kein Fehlerzustand.
-          if (aktuell) setGeholt({ key, hero: FALLBACK });
+          // Der Verlauf steht sofort (gestaltet, kein Fehlerzustand) — aber der Versuch
+          // wird mit Backoff wiederholt statt endgueltig aufgegeben. Nach einem
+          // Ortswechsel/Unmount (`aktuell` falsch, Abort) fragt nichts mehr nach.
+          if (!aktuell) return;
+          setGeholt({ key, hero: FALLBACK });
+          spaeterNochmal(); 
         });
     };
     frage(0);

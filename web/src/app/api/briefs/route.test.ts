@@ -1,6 +1,15 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { POST } from "./route";
 
+vi.mock("@/lib/server/weather-egress", () => ({ legacyWeatherProxy: () => false }));
+
+// The MET Norway fallback resolves each destination's real IANA zone via
+// timezoneForCoords (dynamically imported by the route); stub the DB lookup.
+vi.mock("@/lib/seo/air-cached", () => ({
+  timezoneForCoords: async (lat: number) =>
+    lat > 39 && lat < 40 ? "Europe/Madrid" : lat > 41 && lat < 41.5 ? "Europe/Lisbon" : undefined,
+}));
+
 // /api/briefs (POST) — the BATCHED Open-Meteo "current brief" proxy. The Travel
 // Explorer ranks 100+ destinations per category, so this collapses what used to
 // be one /api/brief request per city into a SINGLE multi-coordinate upstream
@@ -124,5 +133,43 @@ describe("POST /api/briefs", () => {
 
     vi.stubGlobal("fetch", vi.fn(async () => new Response("err", { status: 500 })));
     expect((await POST(post({ lats: [1], lons: [2] }))).status).toBe(502);
+  });
+
+  it("MET Norway fallback briefs carry the destinations' real IANA zones", async () => {
+    const metNo = {
+      geometry: { coordinates: [-0.38, 39.47] },
+      properties: {
+        timeseries: [
+          {
+            time: "2026-06-14T12:00:00Z",
+            data: {
+              instant: { details: { air_temperature: 28, relative_humidity: 40, wind_speed: 3 } },
+              next_1_hours: { summary: { symbol_code: "clearsky_day" }, details: { precipitation_amount: 0 } },
+            },
+          },
+        ],
+      },
+    };
+    vi.stubGlobal("fetch", vi.fn(async (input: string | URL | Request) =>
+      String(input).includes("api.met.no")
+        ? upstreamJson(metNo)
+        : new Response("rate", { status: 429 })));
+    // Valencia + Porto: longitude alone estimates UTC / Etc/GMT+1 (an hour off
+    // under DST); the fallback must report Europe/Madrid / Europe/Lisbon.
+    const res = await POST(post({ lats: [39.47, 41.16], lons: [-0.38, -8.61] }));
+    expect(res.status).toBe(200);
+    expect(res.headers.get("x-briefs-source")).toBe("metno");
+    const body = await res.json();
+    expect(body.map((b: { timezone: string }) => b.timezone)).toEqual(["Europe/Madrid", "Europe/Lisbon"]);
+  });
+
+  it("reports MET Norway's cooldown when Open-Meteo is unreachable", async () => {
+    vi.stubGlobal("fetch", vi.fn(async (input: string | URL | Request) =>
+      String(input).includes("api.met.no")
+        ? upstreamJson({ error: "provider_cooling_down" }, 429, { "retry-after": "120" })
+        : upstreamJson({ error: "upstream_unreachable" }, 502)));
+    const res = await POST(post({ lats: [9], lons: [10] }));
+    expect(res.status).toBe(429);
+    expect(res.headers.get("retry-after")).toBe("120");
   });
 });

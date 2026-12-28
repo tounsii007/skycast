@@ -1,6 +1,8 @@
 // @vitest-environment jsdom
 import { renderHook, waitFor, act } from "@testing-library/react";
 import { afterEach, beforeEach, describe, it, expect, vi } from "vitest";
+import { createElement, type ReactNode } from "react";
+import { LegacyWeatherRequestsProvider } from "./legacy-weather-requests";
 
 // The three data-fetch hooks lean on a MODULE-LEVEL, per-coordinate TTL cache
 // (MEM_TTL_MS = 60_000) plus a stale-while-error fallback in localStorage. The
@@ -11,11 +13,13 @@ import { afterEach, beforeEach, describe, it, expect, vi } from "vitest";
 // TTL in beforeEach — that guarantees no entry written by an earlier test is
 // still "fresh" when the next one reads, keeping the suite order-independent.
 
-const { getForecast, getAirQuality, getBriefsForCoords, getFlugwetter } = vi.hoisted(() => ({
+const { getForecast, getAirQuality, getBriefsForCoords, getFlugwetter, getHistory, getLongrange } = vi.hoisted(() => ({
   getForecast: vi.fn(),
   getAirQuality: vi.fn(),
   getBriefsForCoords: vi.fn(),
   getFlugwetter: vi.fn(),
+  getHistory: vi.fn(),
+  getLongrange: vi.fn(),
 }));
 
 vi.mock("@/lib/open-meteo", () => ({
@@ -25,16 +29,22 @@ vi.mock("@/lib/open-meteo", () => ({
 }));
 
 vi.mock("@/lib/flugwetter", () => ({ getFlugwetter }));
+vi.mock("@/lib/history", () => ({ getHistory }));
+vi.mock("@/lib/longrange", () => ({ getLongrange }));
 
 import {
+  primeForecast,
   useForecast,
   useAirQuality,
   useDestinationBriefs,
   useFlugwetter,
+  useHistory,
+  useLongrange,
 } from "./hooks";
 import type { Destination } from "./travel-data";
 import type { AirQuality, Forecast } from "./types";
 import type { CurrentBrief } from "./open-meteo";
+import { WeatherRateLimitError } from "./example-weather";
 
 /* ------------------------------- fixtures -------------------------------- */
 
@@ -133,6 +143,8 @@ function makeStorage(): Storage {
 
 beforeEach(() => {
   getForecast.mockReset();
+  getHistory.mockReset();
+  getLongrange.mockReset();
   getAirQuality.mockReset();
   getBriefsForCoords.mockReset();
   getFlugwetter.mockReset();
@@ -150,6 +162,33 @@ afterEach(() => {
 /* --------------------------- useDestinationBriefs ------------------------ */
 
 describe("useDestinationBriefs", () => {
+  it("keeps secondary places browsable without requesting legacy weather in the controlled profile", async () => {
+    const { lat, lon } = freshCoord();
+    const wrapper = ({ children }: { children: ReactNode }) =>
+      createElement(LegacyWeatherRequestsProvider, { enabled: false, children });
+    const { result } = renderHook(() => ({
+      briefs: useDestinationBriefs([{ name: "Fixture", country: "Germany", countryCode: "DE", lat, lon }]),
+      air: useAirQuality(lat, lon),
+    }), { wrapper });
+    await act(async () => { result.current.air.retry(); });
+    expect(result.current.briefs).toEqual({ data: [], loading: false, rateLimited: false });
+    expect(result.current.air).toMatchObject({ data: null, loading: false, error: "air_data_unavailable", stale: null });
+    expect(getBriefsForCoords).not.toHaveBeenCalled();
+    expect(getAirQuality).not.toHaveBeenCalled();
+  });
+  it("retries throttled batches and reports recovery without exposing synthetic briefs", async () => {
+    vi.useFakeTimers();
+    const { lat, lon } = freshCoord();
+    const dests = [makeDest("Berlin", lat, lon)];
+    getBriefsForCoords.mockRejectedValueOnce(new WeatherRateLimitError("rate_limited", 30_000))
+      .mockResolvedValueOnce([makeBrief(22)]);
+    const { result } = renderHook(() => useDestinationBriefs(dests));
+    await act(async () => { await vi.advanceTimersByTimeAsync(0); });
+    expect(result.current).toMatchObject({ rateLimited: true, loading: false, data: [] });
+    await act(async () => { await vi.advanceTimersByTimeAsync(30_000); });
+    expect(result.current).toMatchObject({ rateLimited: false, data: [{ brief: { temperature: 22 } }] });
+  });
+
   it("pairs each brief back to its destination by index, then exposes loading→data", async () => {
     const { lat, lon } = freshCoord();
     const dests = [
@@ -202,6 +241,18 @@ describe("useDestinationBriefs", () => {
 
     await waitFor(() => expect(result.current.loading).toBe(false));
     expect(result.current.data).toEqual([]);
+    expect(getBriefsForCoords).not.toHaveBeenCalled();
+  });
+
+  it("reuses brief data with the current destination labels", async () => {
+    const { lat, lon } = freshCoord();
+    const original = makeDest("Vienna", lat, lon);
+    getBriefsForCoords.mockResolvedValue([makeBrief(10)]);
+    const { result, rerender } = renderHook(({ dest }) => useDestinationBriefs([dest]), { initialProps: { dest: original } });
+    await waitFor(() => expect(result.current.data[0]?.dest.name).toBe("Vienna"));
+    rerender({ dest: { ...original, name: "Wien" } });
+    expect(result.current.data[0]?.dest.name).toBe("Wien");
+    expect(getBriefsForCoords).toHaveBeenCalledOnce();
   });
 
   it("reuses the cached batch for the SAME coordinate key without refetching (within TTL)", async () => {
@@ -238,6 +289,103 @@ describe("useDestinationBriefs", () => {
 /* -------------------------------- useForecast ---------------------------- */
 
 describe("useForecast", () => {
+  it("keeps local examples until live weather returns and honors the provider retry time", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-11-23T23:05:00Z"));
+    const { lat, lon } = freshCoord();
+    getForecast.mockRejectedValueOnce(new WeatherRateLimitError("rate_limited", 75_000))
+      .mockRejectedValueOnce(new Error("upstream_timeout"))
+      .mockResolvedValueOnce(makeForecast(29));
+    const { result } = renderHook(() => useForecast(lat, lon, "Europe/Berlin"));
+
+    await act(async () => { await vi.advanceTimersByTimeAsync(0); });
+    expect(result.current.data).toMatchObject({ example: true, latitude: lat, longitude: lon, timezone: "Europe/Berlin" });
+    expect(result.current.data?.daily[0].date).toBe("2026-11-24");
+    const sample = result.current.data;
+    expect(localStorage.getItem("weathervio.lastForecast")).toBeNull();
+
+    await act(async () => { await vi.advanceTimersByTimeAsync(74_999); });
+    expect(getForecast).toHaveBeenCalledTimes(1);
+    await act(async () => { await vi.advanceTimersByTimeAsync(1); });
+    expect(getForecast).toHaveBeenCalledTimes(2);
+    expect(result.current.data).toBe(sample);
+    expect(localStorage.getItem("weathervio.lastForecast")).toBeNull();
+
+    await act(async () => { await vi.advanceTimersByTimeAsync(60_000); });
+    expect(getForecast).toHaveBeenCalledTimes(3);
+    expect(result.current.data?.example).toBeUndefined();
+    expect(result.current.data?.current.temperature).toBe(29);
+  });
+
+  it("auto-retries after a normal upstream failure, not only rate limits", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-11-23T23:05:00Z"));
+    const { lat, lon } = freshCoord();
+    getForecast.mockRejectedValueOnce(new Error("upstream_timeout"))
+      .mockResolvedValueOnce(makeForecast(21));
+    const { result } = renderHook(() => useForecast(lat, lon, "Europe/Berlin"));
+    await act(async () => { await vi.advanceTimersByTimeAsync(0); });
+    expect(result.current.error).toBe("upstream_timeout");
+    expect(result.current.errorKind).toBe("timeout");
+    expect(result.current.retryAt).toBe(Date.now() + 60_000);
+    await act(async () => { await vi.advanceTimersByTimeAsync(59_999); });
+    expect(getForecast).toHaveBeenCalledTimes(1);
+    await act(async () => { await vi.advanceTimersByTimeAsync(1); });
+    expect(getForecast).toHaveBeenCalledTimes(2);
+    expect(result.current.error).toBeNull();
+    expect(result.current.data?.current.temperature).toBe(21);
+  });
+
+  it("shows coordinate-specific examples when throttling is reported with a stale forecast", async () => {
+    const first = freshCoord(), second = freshCoord();
+    getForecast.mockResolvedValue({
+      ...makeForecast(99),
+      provenance: { status: "stale", checkedAt: "2026-11-23T12:00:00Z", rateLimitedForMs: 60_000 },
+    });
+    const { result, rerender } = renderHook(({ lat, lon }) => useForecast(lat, lon), { initialProps: first });
+    await waitFor(() => expect(result.current.data).toMatchObject({ example: true, latitude: first.lat, longitude: first.lon }));
+    rerender(second);
+    expect(result.current.data).toBeNull();
+    await waitFor(() => expect(result.current.data).toMatchObject({ example: true, latitude: second.lat, longitude: second.lon }));
+    expect(result.current.stale).toBeNull();
+  });
+
+  it("does not show the previous city's forecast while a new city is loading", async () => {
+    const first = freshCoord(), second = freshCoord();
+    let provideNext!: (value: Forecast) => void;
+    getForecast.mockResolvedValueOnce(makeForecast(15))
+      .mockImplementationOnce(() => new Promise<Forecast>(resolve => { provideNext = resolve; }));
+    const { result, rerender } = renderHook(({ lat, lon }) => useForecast(lat, lon), { initialProps: first });
+    await waitFor(() => expect(result.current.data?.current.temperature).toBe(15));
+    rerender(second);
+    expect(result.current).toMatchObject({ data: null, loading: true, stale: null });
+    await waitFor(() => expect(getForecast).toHaveBeenCalledTimes(2));
+    await act(async () => provideNext(makeForecast(22)));
+    expect(result.current.data?.current.temperature).toBe(22);
+  });
+
+  it("requests the forecast again when the location's time zone becomes known", async () => {
+    const { lat, lon } = freshCoord();
+    getForecast.mockResolvedValueOnce(makeForecast(15)).mockResolvedValueOnce({ ...makeForecast(15), timezone: "America/New_York" });
+    const { result, rerender } = renderHook(({ zone }) => useForecast(lat, lon, zone), { initialProps: { zone: "auto" } });
+    await waitFor(() => expect(result.current.data?.timezone).toBe("UTC"));
+    rerender({ zone: "America/New_York" });
+    await waitFor(() => expect(result.current.data?.timezone).toBe("America/New_York"));
+    expect(getForecast).toHaveBeenLastCalledWith(lat, lon, expect.any(AbortSignal), "America/New_York");
+  });
+
+  it("shows server fallback data with its original timestamp and leaves local persistence alone", async () => {
+    const { lat, lon } = freshCoord();
+    const checkedAt = "2026-06-18T12:00:00Z";
+    getForecast.mockResolvedValue({ ...makeForecast(15), provenance: { status: "stale", checkedAt } });
+    const { result } = renderHook(() => useForecast(lat, lon));
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    expect(result.current.data).toBeNull();
+    expect(result.current.error).toBe("upstream_unavailable");
+    expect(result.current.stale?.ts).toBe(Date.parse(checkedAt));
+    expect(localStorage.getItem("weathervio.lastForecast")).toBeNull();
+  });
+
   it("success path: returns data, clears loading, no error", async () => {
     const { lat, lon } = freshCoord();
     getForecast.mockResolvedValue(makeForecast(15));
@@ -311,13 +459,22 @@ describe("useForecast", () => {
     expect(getForecast).toHaveBeenCalledTimes(2);
   });
 
+  it("bounds the memory cache across many recently viewed locations", async () => {
+    getForecast.mockResolvedValue(makeForecast(15));
+    for (let i = 0; i < 97; i++) await primeForecast(-70 + i * 0.003, 5);
+    expect(getForecast).toHaveBeenCalledTimes(97);
+    await primeForecast(-70, 5);
+    expect(getForecast).toHaveBeenCalledTimes(98);
+  });
+
   it("on error WITH a matching localStorage entry, stale is populated and error is set", async () => {
     const { lat, lon } = freshCoord();
     const coordKey = `${lat.toFixed(3)},${lon.toFixed(3)}`;
     const staleForecast = makeForecast(7);
+    const ts = Date.now() - 3_600_000;
     localStorage.setItem(
       "weathervio.lastForecast",
-      JSON.stringify({ coordKey, forecast: staleForecast, ts: 1234 }),
+      JSON.stringify({ coordKey, forecast: staleForecast, ts }),
     );
     getForecast.mockRejectedValue(new Error("offline"));
 
@@ -328,7 +485,29 @@ describe("useForecast", () => {
     expect(result.current.data).toBeNull();
     expect(result.current.stale).not.toBeNull();
     expect(result.current.stale?.forecast.current.temperature).toBe(7);
-    expect(result.current.stale?.ts).toBe(1234);
+    expect(result.current.stale?.ts).toBe(ts);
+  });
+
+  it("expires the persisted forecast after 24 hours", async () => {
+    const { lat, lon } = freshCoord();
+    const coordKey = `${lat.toFixed(3)},${lon.toFixed(3)}`;
+    localStorage.setItem("weathervio.lastForecast", JSON.stringify({
+      coordKey, forecast: makeForecast(7), ts: Date.now() - 25 * 60 * 60 * 1000,
+    }));
+    getForecast.mockRejectedValue(new Error("offline"));
+    const { result } = renderHook(() => useForecast(lat, lon));
+    await waitFor(() => expect(result.current.error).toBe("offline"));
+    expect(result.current.stale).toBeNull();
+  });
+
+  it("rejects a saved forecast with missing display fields", async () => {
+    const { lat, lon } = freshCoord();
+    const coordKey = `${lat.toFixed(3)},${lon.toFixed(3)}`;
+    localStorage.setItem("weathervio.lastForecast", JSON.stringify({ coordKey, forecast: {}, ts: Date.now() }));
+    getForecast.mockRejectedValue(new Error("offline"));
+    const { result } = renderHook(() => useForecast(lat, lon));
+    await waitFor(() => expect(result.current.error).toBe("offline"));
+    expect(result.current.stale).toBeNull();
   });
 
   it("on error WITHOUT a matching localStorage entry, stale stays null", async () => {
@@ -350,6 +529,43 @@ describe("useForecast", () => {
 /* ------------------------------- useAirQuality --------------------------- */
 
 describe("useAirQuality", () => {
+  it("keeps valid cache data when a successful response has no air readings", async () => {
+    const { lat, lon } = freshCoord();
+    getAirQuality.mockResolvedValueOnce(makeAir(80)).mockResolvedValueOnce({
+      ...makeAir(0), availability: { aqi: false, pollen: false },
+    });
+    const { result } = renderHook(() => useAirQuality(lat, lon));
+    await waitFor(() => expect(result.current.data?.aqi).toBe(80));
+    const saved = localStorage.getItem("weathervio.lastAir");
+    act(() => result.current.retry());
+    await waitFor(() => expect(result.current.stale?.air.aqi).toBe(80));
+    expect(localStorage.getItem("weathervio.lastAir")).toBe(saved);
+  });
+
+  it("clears the previous location's air readings before the new request finishes", async () => {
+    const first = freshCoord(), second = freshCoord();
+    let provideNext!: (value: AirQuality) => void;
+    getAirQuality.mockResolvedValueOnce(makeAir(80))
+      .mockImplementationOnce(() => new Promise<AirQuality>(resolve => { provideNext = resolve; }));
+    const { result, rerender } = renderHook(({ lat, lon }) => useAirQuality(lat, lon), { initialProps: first });
+    await waitFor(() => expect(result.current.data?.aqi).toBe(80));
+    rerender(second);
+    expect(result.current).toMatchObject({ data: null, loading: true, stale: null });
+    await waitFor(() => expect(getAirQuality).toHaveBeenCalledTimes(2));
+    await act(async () => provideNext(makeAir(15)));
+    expect(result.current.data?.aqi).toBe(15);
+  });
+
+  it("surfaces a server-side last-good response with its original timestamp instead of persisting it as fresh", async () => {
+    const { lat, lon } = freshCoord();
+    const checkedAt = '2026-11-22T07:00:00Z';
+    getAirQuality.mockResolvedValue({...makeAir(0), provenance:{status:'stale',checkedAt}});
+    const { result } = renderHook(() => useAirQuality(lat, lon));
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    expect(result.current.data).toBeNull();
+    expect(result.current.stale?.ts).toBe(Date.parse(checkedAt));
+    expect(localStorage.getItem('weathervio.lastAir')).toBeNull();
+  });
   it("success path: returns data, clears loading, no error", async () => {
     const { lat, lon } = freshCoord();
     getAirQuality.mockResolvedValue(makeAir(42));
@@ -400,9 +616,10 @@ describe("useAirQuality", () => {
   it("on error WITH a matching localStorage entry, stale is populated and error is set", async () => {
     const { lat, lon } = freshCoord();
     const coordKey = `${lat.toFixed(3)},${lon.toFixed(3)}`;
+    const ts = Date.now() - 3_600_000;
     localStorage.setItem(
       "weathervio.lastAir",
-      JSON.stringify({ coordKey, air: makeAir(88), ts: 555 }),
+      JSON.stringify({ coordKey, air: makeAir(88), ts }),
     );
     getAirQuality.mockRejectedValue(new Error("air offline"));
 
@@ -412,7 +629,7 @@ describe("useAirQuality", () => {
     expect(result.current.error).toBe("air offline");
     expect(result.current.data).toBeNull();
     expect(result.current.stale?.air.aqi).toBe(88);
-    expect(result.current.stale?.ts).toBe(555);
+    expect(result.current.stale?.ts).toBe(ts);
   });
 });
 
@@ -461,5 +678,33 @@ describe("useFlugwetter stale-while-error", () => {
 
     expect(result.current.data).toBeNull();
     expect(result.current.staleTs).toBeNull();
+  });
+});
+
+
+describe("obsolete location responses", () => {
+  it.each([
+    { name: "forecast", useData: useForecast, fetcher: getForecast },
+    { name: "history", useData: useHistory, fetcher: getHistory },
+    { name: "aviation", useData: useFlugwetter, fetcher: getFlugwetter },
+    { name: "long-range", useData: useLongrange, fetcher: getLongrange },
+  ])("keeps the current city's $name when a cancelled request finishes late", async ({ useData, fetcher }) => {
+    const first = freshCoord(), second = freshCoord();
+    const previous = makeForecast(5), current = makeForecast(22);
+    let resolveOld!: (value: Forecast) => void;
+    const old = new Promise<Forecast>(resolve => { resolveOld = resolve; });
+    fetcher.mockReturnValueOnce(old).mockResolvedValueOnce(current);
+    const { result, rerender, unmount } = renderHook(({ lat, lon }) => useData(lat, lon), { initialProps: first });
+    try {
+      await waitFor(() => expect(fetcher).toHaveBeenCalledOnce());
+      rerender(second);
+      await waitFor(() => expect(result.current.data).toEqual(current));
+      await act(async () => { resolveOld(previous); await old; });
+      expect(result.current.data).toEqual(current);
+      if (fetcher === getForecast) {
+        expect(JSON.parse(localStorage.getItem("weathervio.lastForecast")!).coordKey)
+          .toBe(`${second.lat.toFixed(3)},${second.lon.toFixed(3)}`);
+      }
+    } finally { unmount(); }
   });
 });

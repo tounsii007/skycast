@@ -3,10 +3,8 @@ import { dtf } from "@/lib/intl-cache";
  * The embeddable weather widget: a self-contained HTML document that third-party sites frame with
  * an <iframe>, served by app/embed/weather/route.ts.
  *
- * WHY IT EXISTS. Bing Webmaster (17.09.2026) listed "Your site lacks inbound links from
- * high-quality domains": one referring domain in total. A widget that site owners put on their own
- * pages carries a followed link back to the city page it shows, which is the one backlink source
- * the code itself can offer. Sister site WetterGetter has had the same motor since v2.2.176.
+ * Site owners can embed a compact forecast with a visible source credit. Automatically distributed
+ * widget links are qualified with nofollow; they must not be a mechanism for manipulating rankings.
  *
  * WHY A ROUTE HANDLER AND NOT A PAGE. Every page renders inside RootDocument: navigation, footer,
  * AdSense with its consent defaults, analytics and the service worker. None of that belongs inside
@@ -136,8 +134,8 @@ export function renderWidgetHtml(w: WidgetData): string {
     `<div style="min-width:0"><div class="n">${escapeHtml(place)}</div><div class="c">${escapeHtml(w.condition)}</div></div>` +
     `<div class="now">${formatTemp(w.temperature, w.unit)}</div></div>` +
     (days ? `<ul>${days}</ul>` : "") +
-    // The backlink. target=_blank because a click must leave the host's iframe, not replace it.
-    `<a href="${escapeHtml(w.href)}" target="_blank" rel="noopener">${escapeHtml(w.city)} · Weathervio</a>` +
+    // Visible attribution. Open outside the iframe; qualify automatically distributed links.
+    `<a href="${escapeHtml(w.href)}" target="_blank" rel="noopener nofollow">${escapeHtml(w.city)} · Weathervio</a>` +
     `</div></body></html>`
   );
 }
@@ -150,7 +148,7 @@ export function renderWidgetError(theme: WidgetTheme): string {
     `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex">` +
     `<title>Weathervio</title></head>` +
     `<body style="margin:0;background:${p.bg};color:${p.soft};font:13px system-ui,sans-serif;padding:12px">` +
-    `<a href="https://weathervio.com/" target="_blank" rel="noopener" style="color:${p.link}">Weathervio</a>` +
+    `<a href="https://weathervio.com/" target="_blank" rel="noopener nofollow" style="color:${p.link}">Weathervio</a>` +
     `</body></html>`
   );
 }

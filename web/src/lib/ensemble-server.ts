@@ -18,7 +18,7 @@ const MODEL = "gfs_seamless";
 const WET_DAY_MM = 1.0;
 
 const finite = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
-const round = (v: number | null | undefined): number | null => (finite(v) ? Math.round(v) : null);
+
 const round1 = (v: number | null | undefined): number | null => (finite(v) ? Math.round(v * 10) / 10 : null);
 
 /** Linear-interpolated percentile (0..100) of a numeric sample. Returns null if empty. */

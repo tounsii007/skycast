@@ -22,15 +22,19 @@
  *    Stundenwert des Modells, waehrend der Hero daneben die Messung zeigt. Die laufende
  *    Stunde ist ein Mittelwert ueber sechzig Minuten — "Jetzt" verspricht etwas anderes.
  *
- * VERGLICHEN WIRD ALS ZEICHENKETTE, nicht ueber `new Date()`. Die Zeitstempel der
- * Vorhersage tragen keinen Versatz ("2026-09-27T10:00") und meinen ORTSZEIT; `new Date()`
- * liest sie als Zeit des Servers oder des Browsers. Ein Vergleich zweier ISO-Zeichenketten
- * gleicher Form ist lexikografisch derselbe wie der zeitliche, kostet kein Parsen und kann
- * zwischen Node und Chromium nicht auseinanderlaufen.
+ * Ortszeit ohne Versatz wird als ISO-Zeichenkette verglichen, unabhängig von der Umgebung.
+ * Bei zwei Zeitstempeln mit Versatz zählt der tatsächliche Zeitpunkt.
  */
 
 export interface HatZeit {
   time: string;
+}
+
+const zoneSuffix = /(?:Z|[+-]\d{2}:?\d{2})$/i;
+
+function compareTimes(a: string, b: string): number {
+  if (zoneSuffix.test(a) && zoneSuffix.test(b)) return Date.parse(a) - Date.parse(b);
+  return a < b ? -1 : a > b ? 1 : 0;
 }
 
 /**
@@ -45,7 +49,7 @@ export function laufendeStundeIndex(hourly: readonly HatZeit[], currentTime: str
   if (!hourly.length || !currentTime) return 0;
   let idx = -1;
   for (let i = 0; i < hourly.length; i++) {
-    if (hourly[i].time <= currentTime) idx = i;
+    if (compareTimes(hourly[i].time, currentTime) <= 0) idx = i;
     else break; // die Reihe ist aufsteigend — ab hier ist alles Zukunft
   }
   return idx < 0 ? 0 : idx;
@@ -61,19 +65,12 @@ export function laufendeStundeIndex(hourly: readonly HatZeit[], currentTime: str
 export function istLaufendeStunde(hourly: readonly HatZeit[], idx: number, currentTime: string): boolean {
   const h = hourly[idx];
   if (!h || !currentTime) return false;
-  if (h.time > currentTime) return false; // die Stunde hat noch nicht begonnen
-  const naechste = hourly[idx + 1];
-  if (naechste) return currentTime < naechste.time;
-  // OHNE NACHFOLGER reicht "hat begonnen" NICHT. Genau daran haengt der Fall, der den
-  // Befund erzeugt hat: eine Antwort aus dem Zwischenspeicher, deren Reihe vor dem
-  // aktuellen Moment endet. Ihre letzte Stunde hat begonnen — und ist laengst vorbei.
-  // Das Ende wird hier gerechnet, und zwar mit einem angehaengten "Z" auf BEIDEN Seiten:
-  // damit liest `Date.parse` beide als UTC, der Versatz hebt sich auf, und das Ergebnis
-  // haengt nicht an der Zeitzone des Auswertenden.
-  const beginn = Date.parse(`${h.time}Z`);
-  const jetzt = Date.parse(`${currentTime}Z`);
-  if (!Number.isFinite(beginn) || !Number.isFinite(jetzt)) return true; // unlesbar → nicht raten
-  return jetzt < beginn + 3600_000;
+  // Ortszeiten werden für diese Rechnung wie UTC gelesen, vorhandene Versätze bleiben erhalten.
+  const parse = (iso: string) => Date.parse(zoneSuffix.test(iso) ? iso : iso + "Z");
+  const elapsed = parse(currentTime) - parse(h.time);
+  const next = hourly[idx + 1];
+  if (next && compareTimes(currentTime, next.time) >= 0) return false;
+  return elapsed >= 0 && elapsed < 3600_000;
 }
 
 /**
@@ -86,10 +83,14 @@ export function stundenFenster<T extends HatZeit>(
   currentTime: string,
   anzahl = 24,
 ): { startIdx: number; hours: T[]; jetztIdx: number } {
-  const startIdx = laufendeStundeIndex(hourly, currentTime);
+  const currentIdx = laufendeStundeIndex(hourly, currentTime);
+  const isCurrent = istLaufendeStunde(hourly, currentIdx, currentTime);
+  // Bei einer Datenlücke mit der nächsten verfügbaren Prognosestunde beginnen.
+  const hasGap = !isCurrent && hourly[currentIdx + 1] && compareTimes(hourly[currentIdx].time, currentTime) < 0;
+  const startIdx = hasGap ? currentIdx + 1 : currentIdx;
   const hours = hourly.slice(startIdx, startIdx + anzahl);
   // Position der "Jetzt"-Zelle IM FENSTER — oder -1, wenn keine Stunde den Moment traegt
   // (veraltete Antwort, oder eine Reihe, die erst in der Zukunft beginnt).
-  const jetztIdx = istLaufendeStunde(hourly, startIdx, currentTime) ? 0 : -1;
+  const jetztIdx = hours.length > 0 && isCurrent ? 0 : -1;
   return { startIdx, hours, jetztIdx };
 }

@@ -47,18 +47,21 @@ export async function bom(ctx: WarnCtx): Promise<Warn[]> {
       headers,
     }),
   ) as { data?: BomLocation[] };
-  const geohash = loc.data?.[0]?.geohash;
-  if (!geohash) return [];
+  const geohash = Array.isArray(loc?.data) ? loc.data[0]?.geohash : undefined;
+  if (typeof geohash !== "string" || !/^[a-z0-9]+$/i.test(geohash)) {
+    throw new Error("bom_location_unresolved");
+  }
 
   // 2) geohash → active warnings (already location-scoped by BOM).
   const res = JSON.parse(
     await cachedText(`${BASE}/locations/${geohash}/warnings`, { signal: ctx.signal, headers }),
   ) as { data?: BomWarning[] };
+  if (!Array.isArray(res?.data)) throw new Error("bom_invalid_warnings");
 
   const now = Date.now();
   const seen = new Set<string>();
   const out: Warn[] = [];
-  for (const w of res.data ?? []) {
+  for (const w of res.data) {
     if ((w.phase ?? "").toLowerCase() === "cancelled") continue;
     const expires = Date.parse(w.expiry_time ?? "");
     if (Number.isFinite(expires) && expires < now) continue;

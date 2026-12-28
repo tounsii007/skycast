@@ -6,6 +6,7 @@
 // Attribution: the issuing national authority (we tag the badge with its abbreviation).
 import { resolveCapFeed } from "../capFeed";
 import { cachedJson } from "../http";
+import { WarningSourceError } from "../source-error";
 import type { Warn, WarnCtx } from "../types";
 
 const SOURCES_URL = "https://severeweather.wmo.int/json/sources.json";
@@ -61,10 +62,10 @@ async function countryMap(signal?: AbortSignal): Promise<Map<string, CountrySour
 }
 
 export async function wmo(ctx: WarnCtx): Promise<Warn[]> {
-  if (!ctx.country) return [];
+  if (!ctx.country) throw new WarningSourceError("unsupported");
   const map = await countryMap(ctx.signal);
   const src = map.get(ctx.country);
-  if (!src) return [];
+  if (!src) throw new WarningSourceError("unsupported");
   return resolveCapFeed(feedUrl(src.sourceId), ctx, { source: src.abbrev || "WMO" });
 }
 

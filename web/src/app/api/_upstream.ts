@@ -7,6 +7,9 @@
 
 import type { ErrorResponse } from "@/lib/api-types";
 import { breakerHeaders, noteUpstreamOk, noteUpstreamThrottled, upstreamBlockedMs } from "@/lib/upstream-breaker";
+import { upstreamFailure } from "@/lib/server/upstream-diagnostics";
+import { captureProviderAuth, providerAuthResponse } from "@/lib/server/provider-auth";
+import { legacyWeatherProxy } from "@/lib/server/weather-egress";
 
 // Upstream Open-Meteo origins. These appear ONLY here and in the other server-side
 // route files — never in client code.
@@ -125,7 +128,7 @@ export function omFamily(url: string): string {
     const viaBackend = u.pathname.match(/\/api\/v1\/om\/([a-z-]+)/i);
     if (viaBackend) return viaBackend[1].toLowerCase();
     const h = u.hostname;
-    if (h === "api.open-meteo.com") return "forecast";
+    if (h === "api.open-meteo.com" || h === "customer-api.open-meteo.com") return "forecast";
     const m = h.match(/^(?:customer-)?([a-z-]+)-api\.open-meteo\.com$/i);
     if (m) return m[1].toLowerCase();
   } catch {
@@ -200,6 +203,7 @@ export async function proxyJson(
   cacheControl: string,
   signal?: AbortSignal,
 ): Promise<Response> {
+  if (legacyWeatherProxy(url)) return jsonError("weather_egress_requires_budget", 503);
   // Compose the caller's abort with our own upstream timeout.
   const timeout = AbortSignal.timeout(UPSTREAM_TIMEOUT_MS);
   const composed = signal ? anySignal([signal, timeout]) : timeout;
@@ -208,6 +212,8 @@ export async function proxyJson(
   // Answering instantly beats spending the round-trip to hear it again. Keyed per family so a
   // throttled free family (ensemble / flood) never short-circuits a paid one (air / forecast).
   const family = omFamily(url);
+  const configurationFailure = providerAuthResponse(family);
+  if (configurationFailure) return configurationFailure;
   const blocked = upstreamBlockedMs(family);
   if (blocked > 0) {
     return new Response(errBody("rate_limited"), {
@@ -222,6 +228,7 @@ export async function proxyJson(
   } catch (e) {
     // The timeout fires a TimeoutError; a real client abort surfaces as AbortError.
     const name = (e as { name?: string })?.name;
+    upstreamFailure(family, name === "TimeoutError" ? "timeout" : "network");
     if (name === "TimeoutError") return jsonError("upstream_timeout", 504);
     if (name === "AbortError") return jsonError("aborted", 504);
     return jsonError("upstream_unreachable", 502);
@@ -242,7 +249,16 @@ export async function proxyJson(
       },
     });
   }
-  if (!res.ok) return jsonError("upstream_error", 502);
+  if (!res.ok) {
+    upstreamFailure(family, res.status);
+    if (family !== "default") {
+      const configuration = await captureProviderAuth(res, family);
+      if (configuration) return configuration;
+    }
+    const error = jsonError("upstream_error", 502);
+    error.headers.set("x-upstream-status", String(res.status));
+    return error;
+  }
 
   // Stream the body straight through, preserving the upstream content-type but
   // applying OUR cache policy (the browser only ever caches the same-origin route).
@@ -252,6 +268,7 @@ export async function proxyJson(
     headers: {
       "content-type": res.headers.get("content-type") ?? "application/json",
       "cache-control": cacheControl,
+      "x-data-checked-at": new Date().toISOString(),
     },
   });
 }
@@ -336,6 +353,8 @@ function staleResponse(hit: CacheEntry, upstreamStatus?: number): Response {
       // Short browser cache — the data is stale, so re-check soon.
       "cache-control": "public, max-age=30",
       "x-data-source": "stale",
+      "x-data-checked-at": new Date(hit.at).toISOString(),
+      "x-data-age-seconds": String(Math.max(0, Math.floor((_now() - hit.at) / 1000))),
       ...(upstreamStatus ? { "x-upstream-status": String(upstreamStatus) } : {}),
     },
   });
@@ -356,6 +375,7 @@ export async function proxyJsonResilient(
   signal?: AbortSignal,
   positiveTtlMs?: number,
 ): Promise<Response> {
+  if (legacyWeatherProxy(url)) return jsonError("weather_egress_requires_budget", 503);
   // Positive cache (opt-in): for slow-changing OVERVIEW data (the country-outlook
   // grid, the map IDW field) the SAME coordinates re-request identically on every
   // visit. When the caller passes a TTL and a fresh-enough cached body exists,
@@ -367,7 +387,7 @@ export async function proxyJsonResilient(
     if (fresh && _now() - fresh.at <= positiveTtlMs) {
       return new Response(fresh.body, {
         status: 200,
-        headers: { "content-type": fresh.contentType, "cache-control": cacheControl, "x-data-source": "cached" },
+        headers: { "content-type": fresh.contentType, "cache-control": cacheControl, "x-data-source": "cached", "x-data-checked-at": new Date(fresh.at).toISOString() },
       });
     }
   }
@@ -381,8 +401,9 @@ export async function proxyJsonResilient(
   // which is exactly what we would have done after the upstream refused us anyway. Per-family
   // (see omFamily) so ensemble/flood throttles stay off the paid families' circuits.
   const family = omFamily(url);
+  const knownConfigurationFailure = providerAuthResponse(family);
   const blocked = upstreamBlockedMs(family);
-  if (blocked === 0) {
+  if (!knownConfigurationFailure && blocked === 0) {
     try {
       res = await fetch(applyOpenMeteoKey(url), { signal: composed, headers: { accept: "application/json" } });
     } catch (e) {
@@ -405,15 +426,26 @@ export async function proxyJsonResilient(
         "content-type": contentType,
         "cache-control": cacheControl,
         "x-data-source": "live",
+        "x-data-checked-at": new Date(_now()).toISOString(),
       },
     });
   }
 
   // --- failure (throttle / upstream error / network): try the stale net ---
+  if (res) upstreamFailure(family, res.status);
+  else if (errName && !signal?.aborted) upstreamFailure(family, errName === "TimeoutError" ? "timeout" : "network");
+  const configurationFailure = knownConfigurationFailure ??
+    (res && family !== "default" ? await captureProviderAuth(res, family) : null);
   const hit = resilientCache.get(url);
   if (hit && _now() - hit.at <= STALE_MAX_MS) {
-    return staleResponse(hit, res?.status);
+    const stale = staleResponse(hit, res?.status);
+    if (configurationFailure) {
+      stale.headers.set("x-upstream-failure", "configuration");
+      stale.headers.set("x-upstream-status", configurationFailure.headers.get("x-upstream-status") ?? String(configurationFailure.status));
+    }
+    return stale;
   }
+  if (configurationFailure) return configurationFailure;
 
   // --- no usable cache: identical to proxyJson's mapping ---
   // The circuit was open and nothing was cached: tell the client not to retry, so the view drops
@@ -436,7 +468,9 @@ export async function proxyJsonResilient(
         },
       });
     }
-    return jsonError("upstream_error", 502);
+    const error = jsonError("upstream_error", 502);
+    error.headers.set("x-upstream-status", String(res.status));
+    return error;
   }
   if (errName === "TimeoutError") return jsonError("upstream_timeout", 504);
   if (errName === "AbortError") return jsonError("aborted", 504);

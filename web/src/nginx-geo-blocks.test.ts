@@ -2,32 +2,6 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
-// ── Wächter für die `geo`-Blöcke in deploy/nginx.conf ───────────────────────────────────────────
-//
-// WOZU. Am 27.09.2026 meldete nginx beim Laden der Produktionskonfiguration:
-//
-//   nginx: [warn] duplicate network "34.100.182.96/28", value: "1", old value: "1"
-//
-// Das Netz stand ZWEIMAL in `geo $google_verified` — einmal aus `include runtime/google-nets*.map`
-// (Googles 1.085 veröffentlichte Präfixe, wöchentlich nachgezogen) und einmal von Hand in der
-// Rückfallebene darunter, wortgleich abgeschrieben. In der Wirkung folgenlos, beide Seiten sagen 1.
-// Teuer ist die Dauerhaftigkeit: die Zeile stand bei JEDEM Start und jedem Reload im Log und deckt
-// dort die nächste echte Warnung zu.
-//
-// Die Meldung kommt NUR auf dem VPS, weil die erzeugte Liste dort liegt — ein `nginx -t` ohne
-// gemountetes runtime/ (so testet das Deploy-Skript) ist still. Deswegen steht der Fall hier als
-// Test und nicht als Hoffnung auf den nächsten Blick ins Log.
-//
-// ZWEI REGELN, und die zweite ist die eigentliche:
-//
-//  1. Kein `geo`-Block definiert dasselbe Netz zweimal. Fängt die Dubletten, die in DIESER Datei
-//     sichtbar sind (28 Bing-Präfixe, 79 Scanner-Netze, 29 Sperrnetze von Hand gepflegt).
-//  2. Die Rückfallebene in `geo $google_verified` besteht nur aus Sammelbereichen. Das ist die
-//     Regel, die 1. nicht sehen kann: die zweite Hälfte der Dublette steht in einer Datei, die
-//     dieser Test nicht hat. Google veröffentlicht kleine Präfixe (/24 bis /32) — ein von Hand
-//     eingetragenes /28 ist deshalb mit hoher Wahrscheinlichkeit abgeschrieben und kollidiert,
-//     während die tragenden Sammelbereiche (/15 bis /20) so nie veröffentlicht werden.
-
 const CONF = readFileSync(join(__dirname, "..", "..", "deploy", "nginx.conf"), "utf8");
 
 type GeoEntry = { net: string; line: number };
@@ -77,12 +51,12 @@ const BLOCKS = geoBlocks();
 describe("geo-Blöcke in deploy/nginx.conf", () => {
   it("findet die Blöcke überhaupt (sonst prüfen die Tests unten nichts)", () => {
     const names = BLOCKS.map((b) => b.name);
-    expect(names).toContain("$google_verified");
-    expect(names).toContain("$bingbot_net");
+    expect(names).toContain("$wv_net_google");
+    expect(names).toContain("$wv_net_bing");
     // Ein Wächter, der die Datei nicht mehr versteht, wäre grün und wertlos — deshalb eine
     // Untergrenze an Netzen statt nur „Block gefunden".
     const total = BLOCKS.reduce((n, b) => n + b.entries.length, 0);
-    expect(total, `nur ${total} Netze in ${BLOCKS.length} geo-Blöcken gefunden`).toBeGreaterThan(150);
+    expect(total, `nur ${total} Netze in ${BLOCKS.length} geo-Blöcken gefunden`).toBeGreaterThan(100);
   });
 
   it("kein geo-Block definiert dasselbe Netz zweimal", () => {
@@ -98,24 +72,11 @@ describe("geo-Blöcke in deploy/nginx.conf", () => {
     expect(dupes, `nginx warnt beim Laden über jede dieser Zeilen:\n${dupes.join("\n")}`).toEqual([]);
   });
 
-  it("die Rückfallebene in geo $google_verified besteht nur aus Sammelbereichen", () => {
-    const google = BLOCKS.find((b) => b.name === "$google_verified");
-    expect(google, "geo $google_verified fehlt in nginx.conf").toBeDefined();
-    // Die Rückfallebene ist nur sinnvoll, solange die erzeugte Liste daneben steht.
-    expect(google!.includes.join(" ")).toContain("google-nets");
-
-    // Googles Listen führen /24 und kleiner bei IPv4 und /32 und kleiner bei IPv6; alles, was hier
-    // von Hand steht, muss GRÖBER sein als das Gröbste davon, sonst ist es abgeschrieben.
-    const MAX_V4 = 20;
-    const MAX_V6 = 32;
-    const tooSpecific = google!.entries.filter((e) => {
-      const bits = Number(e.net.split("/")[1]);
-      return e.net.includes(":") ? bits > MAX_V6 : bits > MAX_V4;
-    });
-    expect(
-      tooSpecific.map((e) => `Zeile ${e.line}: ${e.net}`),
-      "diese Einträge sind kein Sammelbereich — steht eines davon so in Googles Listen, " +
-        "definiert der Block es zweimal und nginx warnt bei jedem Reload",
-    ).toEqual([]);
+  it("takes Google and Bing ranges only from their published feed", () => {
+    for (const [name, feed] of [["$wv_net_google", "google-nets"], ["$wv_net_bing", "crawler-bing"]]) {
+      const block = BLOCKS.find((entry) => entry.name === name);
+      expect(block?.includes).toEqual([`/etc/nginx/runtime/${feed}*.map`]);
+      expect(block?.entries).toEqual([]);
+    }
   });
 });

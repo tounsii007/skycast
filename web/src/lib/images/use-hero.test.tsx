@@ -74,6 +74,62 @@ describe("useHeroImage", () => {
     expect(f).toHaveBeenCalledTimes(1);
   });
 
+  it("wiederholt nach einem Netzfehler mit Backoff statt endgueltig aufzugeben", async () => {
+    let i = 0;
+    const f = vi.fn(async () => {
+      if (i++ === 0) throw new Error("network down");
+      return new Response(JSON.stringify(FOTO), { status: 200, headers: { "content-type": "application/json" } });
+    });
+    globalThis.fetch = f as unknown as typeof fetch;
+    const { result } = renderHook(() => useHeroImage(ORT));
+    await act(abwarten);
+    // Sofort der Verlauf, aber der zweite Versuch ist schon eingeplant (2 s).
+    expect(result.current.type).toBe("weather-fallback");
+    expect(f).toHaveBeenCalledTimes(1);
+    await act(async () => {
+      vi.advanceTimersByTime(2_000);
+      await abwarten();
+    });
+    expect(f).toHaveBeenCalledTimes(2);
+    expect(result.current.type).toBe("photo");
+  });
+
+  it("wiederholt auch nach einer 5xx-Antwort der Route", async () => {
+    let i = 0;
+    const f = vi.fn(async () =>
+      i++ === 0
+        ? new Response("kaputt", { status: 502 })
+        : new Response(JSON.stringify(FOTO), { status: 200, headers: { "content-type": "application/json" } }),
+    );
+    globalThis.fetch = f as unknown as typeof fetch;
+    const { result } = renderHook(() => useHeroImage(ORT));
+    await act(abwarten);
+    expect(result.current.type).toBe("weather-fallback");
+    await act(async () => {
+      vi.advanceTimersByTime(2_000);
+      await abwarten();
+    });
+    expect(f).toHaveBeenCalledTimes(2);
+    expect(result.current.type).toBe("photo");
+  });
+
+  it("gibt nach dem Backoff-Budget auch bei Dauerfehler auf", async () => {
+    const f = vi.fn(async () => {
+      throw new Error("network down");
+    });
+    globalThis.fetch = f as unknown as typeof fetch;
+    renderHook(() => useHeroImage(ORT));
+    await act(abwarten);
+    for (let k = 0; k < 10; k++) {
+      await act(async () => {
+        vi.advanceTimersByTime(30_000);
+        await abwarten();
+      });
+    }
+    // Erster Abruf plus fuenf Wiederholungen (2, 4, 8, 15, 30 s) — dann ist Schluss.
+    expect(f).toHaveBeenCalledTimes(6);
+  });
+
   it("hoert nach gut einer Minute auf — dann ist der Verlauf die richtige Antwort", async () => {
     const f = antworten([{ type: "weather-fallback", pending: true }]);
     renderHook(() => useHeroImage(ORT));

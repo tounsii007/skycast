@@ -86,7 +86,7 @@ describe("mapHistory — structure & robustness across locations", () => {
       // sunshine seconds → hours
       expect(h.days[0].sunshineHours).toBe(5);
       // max >= mean >= min always holds for our fixture
-      expect(h.days.every((d) => d.tempMax >= d.tempMean && d.tempMean >= d.tempMin)).toBe(true);
+      expect(h.days.every((d) => d.tempMax !== null && d.tempMean !== null && d.tempMin !== null && d.tempMax >= d.tempMean && d.tempMean >= d.tempMin)).toBe(true);
     }
   });
 
@@ -95,20 +95,37 @@ describe("mapHistory — structure & robustness across locations", () => {
     const tMax: Array<number | null> = ramp(20, 10, 0.5);
     [3, 4, 11, 12, 18, 19].forEach((i) => (tMax[i] = i % 2 ? null : NaN));
     const h = mapHistory(
-      payload({ lat: 0, lon: -160, timezone: "Pacific/Honolulu", startDate: "2026-04-01", tMax, tMean: ramp(20, 9, 0.5) }),
+      payload({ lat: 0, lon: -160, timezone: "Pacific/Honolulu", startDate: "2026-04-01", tMax }),
     );
     expect(h.days).toHaveLength(14);
     expect(h.days.every((d) => Number.isFinite(d.tempMax))).toBe(true);
   });
 
-  it("tolerates ragged / partial upstreams without throwing (missing fields → 0)", () => {
+  it("keeps missing values distinct from measured zeros", () => {
     // Only tMax present; every other field absent.
     const h = mapHistory(payload({ lat: 89.9, lon: 179.9, timezone: "UTC", startDate: "2026-01-01", tMax: ramp(15, -20, 0.3) }));
     expect(h.days).toHaveLength(15);
-    expect(h.days[0].windMax).toBe(0);
+    expect(h.days[0]).toMatchObject({ windMax: null, precipitationSum: null, sunshineHours: null, tempMin: null, weatherCode: null });
+    expect(historyTrends(h)).toMatchObject({ meanTemp: null, totalPrecip: null, totalSunshine: null, coldest: null });
+  });
+
+  it("keeps rain measurements when the daily maximum is unavailable", () => {
+    const h = mapHistory(payload({ lat: 52.5, lon: 13.4, timezone: "Europe/Berlin", startDate: "2026-03-01", tMax: [null, 12], precip: [7, 0] }));
+    expect(h.days).toHaveLength(2);
+    expect(historyTrends(h)).toMatchObject({ totalPrecip: 7, wettest: { tempMax: null, precipitationSum: 7 }, warmest: { tempMax: 12 } });
+  });
+
+  it("excludes missing samples from aggregates, wind directions and adjacent-day changes", () => {
+    const h = mapHistory(payload({
+      lat: 52.5, lon: 13.4, timezone: "Europe/Berlin", startDate: "2026-03-01",
+      tMax: [20, 20, null, 18], tMean: [15, null, null, 10], tMin: [10, null, null, 5],
+      windMax: [15, 15, null, 15], windDir: [0, null, null, 90], precip: [0, null, null, 2],
+    }));
     expect(h.days[0].precipitationSum).toBe(0);
-    expect(h.days[0].sunshineHours).toBe(0);
-    expect(Number.isFinite(h.days[0].tempMin)).toBe(true);
+    expect(historyTrends(h)).toMatchObject({ meanTemp: 12.5, totalPrecip: 2, tempDeltas: [null, null], biggestTempJump: null, coldest: { tempMin: 5 } });
+    const rose = windRose(h);
+    expect(rose[0].freq).toBe(1);
+    expect(rose[4].freq).toBe(1);
   });
 
   it("handles empty / missing daily payloads", () => {
@@ -153,7 +170,7 @@ describe("historyTrends — invariants across climates", () => {
     expect(cooling.tempChange).toBeLessThan(0);
     expect(cooling.windChange).toBeLessThan(0);
     // a flat series → ~no change
-    expect(Math.abs(historyTrends(build(ramp(28, 18, 0), ramp(28, 14, 0))).tempChange)).toBeLessThan(0.05);
+    expect(historyTrends(build(ramp(28, 18, 0), ramp(28, 14, 0))).tempChange).toBe(0);
   });
 
   it("flags the single biggest day-over-day swing with the correct date", () => {
@@ -189,7 +206,7 @@ describe("historyTrends — invariants across climates", () => {
     const one = historyTrends(build([14], [9]));
     expect(one.count).toBe(1);
     expect(one.tempDeltas).toEqual([]);
-    expect(Number.isFinite(one.tempChange)).toBe(true);
+    expect(one.tempChange).toBeNull();
     expect(one.warmest?.tempMax).toBe(16);
   });
 
@@ -216,7 +233,7 @@ describe("historyTrends — invariants across climates", () => {
       expect(Number.isFinite(tr.tempChange) && Number.isFinite(tr.windChange)).toBe(true);
       expect(tr.tempChange).toBeGreaterThan(0); // rising ramp → warming everywhere
       expect(tr.meanTemp).toBeCloseTo(p.base + 0.15 * 12, 0); // mean of the ramp
-      expect(tr.warmest!.tempMax).toBeGreaterThanOrEqual(tr.coldest!.tempMax);
+      expect(tr.warmest!.tempMax).toBeGreaterThanOrEqual(tr.coldest!.tempMin!);
     }
   });
 });

@@ -2,6 +2,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { GET } from "./route";
 import { __clearUpstreamCache } from "../_upstream";
 
+vi.mock("@/lib/server/weather-egress", () => ({ legacyWeatherProxy: () => false }));
+
 // /api/longrange-ensemble?lat&lon — same-origin proxy for the Open-Meteo 35-day
 // ICON ensemble (confidence cone). Backend UseCase + input-validation regression.
 function get(qs: string): Request {

@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { resolveCapFeed } from "./capFeed";
 import { __clearWarnCache } from "./http";
+import { WarningSourceError } from "./source-error";
 import type { WarnCtx } from "./types";
 
 // Shared CAP-feed resolver (MetService / WMO): index → linked CAP XML → point-in-polygon,
@@ -28,6 +29,33 @@ afterEach(() => {
 });
 
 describe("resolveCapFeed", () => {
+  it("retains matched alerts but reports partial coverage when another document fails", async () => {
+    vi.stubGlobal("fetch", vi.fn(async (input: string) => {
+      if (String(input).endsWith("good.xml")) return okText(capAlert({ id: "good", polygon: square }));
+      if (String(input).endsWith("bad.xml")) throw new Error("offline");
+      return okText('<feed><link href="https://x/good.xml"/><link href="https://x/bad.xml"/></feed>');
+    }));
+    await expect(resolveCapFeed("https://x/feed", ctx(), { source: "WMO" }))
+      .rejects.toMatchObject({ status: "partial", warnings: [expect.objectContaining({ id: "good" })] });
+  });
+
+  it("does not report an all-clear when all linked documents fail", async () => {
+    vi.stubGlobal("fetch", vi.fn(async (input: string) => {
+      if (String(input).endsWith(".xml")) return new Response("unavailable", { status: 503 });
+      return okText('<feed><link href="https://x/bad.xml"/></feed>');
+    }));
+    await expect(resolveCapFeed("https://x/feed", ctx(), { source: "WMO" }))
+      .rejects.toEqual(new WarningSourceError("unavailable"));
+  });
+
+  it("reports incomplete coverage when fan-out is capped or a CAP document is invalid", async () => {
+    vi.stubGlobal("fetch", vi.fn(async (input: string) => String(input).endsWith(".xml")
+      ? okText("<html>upstream error</html>")
+      : okText('<feed><link href="https://x/a.xml"/><link href="https://x/b.xml"/></feed>')));
+    await expect(resolveCapFeed("https://x/feed", ctx(), { source: "WMO", max: 1 }))
+      .rejects.toMatchObject({ status: "unavailable" });
+  });
+
   it("matches an INLINE CAP alert whose polygon contains the point", async () => {
     vi.stubGlobal("fetch", vi.fn(async () => okText(`<feed>${capAlert({ id: "a1", polygon: square })}</feed>`)));
     const out = await resolveCapFeed("https://x/feed", ctx(), { source: "MetService" });

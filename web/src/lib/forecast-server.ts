@@ -17,10 +17,12 @@ import {
   BRIEF_DAILY_VARS,
   HISTORY_DAILY_VARS,
 } from "@/lib/open-meteo-fields";
-import { mapRawForecast, mapRawAir, mapBrief, type RawForecast, type RawAir, type CurrentBrief } from "@/lib/open-meteo";
+import { assertForecastData, mapRawForecast, mapRawAir, mapBrief, type RawForecast, type RawAir, type CurrentBrief } from "@/lib/open-meteo";
 import { blendForecastBody, FORECAST_MODELS } from "@/lib/forecast-blend";
 import { mapHistory, type History, type RawHistory } from "@/lib/history";
 import { ssrFetch } from "@/lib/server/upstream";
+import { upstreamFailure, type UpstreamFailureStatus } from "@/lib/server/upstream-diagnostics";
+import { boundedEnv, withRequestBudget } from "@/lib/server/request-budget";
 import { isIanaZone } from "@/lib/intl-cache";
 import { defaultSolarSystem, type SolarData, type SolarHour, type SolarDay, type SolarSatelliteObs } from "@/lib/solar";
 import type { Forecast, AirQuality, GeoPlace } from "@/lib/types";
@@ -38,75 +40,124 @@ export async function getForecastDirect(
    *  longitude-derived fixed offset ("Etc/GMT-9") — no half-hour zones, no DST, so the local
    *  clock reads up to 1.5 h wrong. Passing the real zone lets us override that. */
   tz?: string,
+  /** Views that need an hourly and daily outlook can ask the fallback to fill an incomplete response. */
+  isUsable?: (forecast: Forecast) => boolean,
 ): Promise<Forecast> {
-  // Only a real geographic zone may override — "Etc/GMT-9" is exactly the guess we're fixing.
-  const withTz = (fc: Forecast): Forecast => (isIanaZone(tz) ? { ...fc, timezone: tz! } : fc);
-  const url = applyOpenMeteoKey(
-    `${OM.forecast}?latitude=${lat}&longitude=${lon}` +
-      `&current=${FORECAST_CURRENT_VARS}&hourly=${FORECAST_HOURLY_VARS}&daily=${FORECAST_DAILY_VARS}` +
-      `&models=${FORECAST_MODELS}` + // multi-model blend (collapsed below) — also for SEO pages
-      // 16, not 15: every title, description and FAQ answer on the site says "16-day forecast"
-      // — 181 strings across 34 languages — while this asked for 15 and the pages rendered 15
-      // rows under a 16-day heading. 16 is Open-Meteo's documented maximum, and the codebase
-      // already assumed it elsewhere (long-range.ts and CityWeatherFallback both slice to 16).
-      `&timezone=auto&forecast_days=16`,
-  );
-  // Skip Open-Meteo entirely while the circuit is open: it has already refused us repeatedly, and
-  // the attempt costs a full upstream round-trip (up to the 12 s timeout) before we reach the
-  // MET Norway fallback that was going to serve this page anyway.
-  if (upstreamBlockedMs("forecast") === 0) {
-    try {
-      const res = await ssrFetch(url, { revalidate });
-      // Collapse per-model keys → blended base keys before the (unchanged) mapper.
-      if (res.ok) {
-        noteUpstreamOk("forecast");
-        return withTz(mapRawForecast(blendForecastBody(await res.json()) as RawForecast));
+  let partial: Forecast | undefined;
+  return withRequestBudget(FORECAST_TOTAL_BUDGET_MS, async (budget) => {
+    // Only a real geographic zone may override — "Etc/GMT-9" is exactly the guess we're fixing.
+    const withTz = (fc: Forecast): Forecast => (isIanaZone(tz) ? { ...fc, timezone: tz! } : fc);
+    const url = applyOpenMeteoKey(
+      `${OM.forecast}?latitude=${lat}&longitude=${lon}` +
+        `&current=${FORECAST_CURRENT_VARS}&hourly=${FORECAST_HOURLY_VARS}&daily=${FORECAST_DAILY_VARS}` +
+        `&models=${FORECAST_MODELS}` + // multi-model blend (collapsed below) — also for SEO pages
+        // 16, not 15: every title, description and FAQ answer on the site says "16-day forecast"
+        // — 181 strings across 34 languages — while this asked for 15 and the pages rendered 15
+        // rows under a 16-day heading. 16 is Open-Meteo's documented maximum, and the codebase
+        // already assumed it elsewhere (long-range.ts and CityWeatherFallback both slice to 16).
+        `&timezone=auto&forecast_days=16`,
+    );
+    // Skip Open-Meteo entirely while the circuit is open: it has already refused us repeatedly, and
+    // the attempt costs an upstream round-trip before we reach the
+    // MET Norway fallback that was going to serve this page anyway.
+    if (upstreamBlockedMs("forecast") === 0) {
+      try {
+        const res = await ssrFetch(url, { revalidate, signal: budget.signal });
+        // Collapse per-model keys → blended base keys before the (unchanged) mapper.
+        if (res.ok) {
+          const forecast = blendForecastBody(await res.json());
+          assertForecastData(forecast);
+          if (isUsable && !Number.isFinite(forecast.current.weather_code)) {
+            // The common mapper defaults missing scalars to zero, which would imply clear skies.
+            throw new Error("malformed_forecast");
+          }
+          noteUpstreamOk("forecast");
+          const mapped = withTz(mapRawForecast({ ...forecast, _source: "open-meteo" }, Boolean(isUsable)));
+          if (!isUsable || isUsable(mapped)) return mapped;
+          upstreamFailure("ssr-forecast-open-meteo", "incomplete");
+          partial = mapped;
+        } else {
+          upstreamFailure("ssr-forecast-open-meteo",
+            res.headers?.get("x-upstream-failure") === "configuration" ? "configuration" : res.status);
+        }
+        if (res.status === 429) noteUpstreamThrottled(Number(res.headers.get("retry-after")), "forecast");
+      } catch (error) {
+        upstreamFailure("ssr-forecast-open-meteo", forecastFailure(error));
       }
-      if (res.status === 429) noteUpstreamThrottled(Number(res.headers.get("retry-after")), "forecast");
-    } catch {
-      /* circuit open / timeout / network → MET Norway below */
+    } else {
+      upstreamFailure("ssr-forecast-open-meteo", "circuit_open");
     }
-  }
-  // Open-Meteo down/throttled (429 — its keyless daily quota is easily exhausted) → MET Norway,
-  // mapped into the same shape. This is the SOLE source for the whole city page, so a single
-  // transient blip here would ISR-CACHE an empty page for the whole revalidate window (the "only
-  // the title renders" bug). MET Norway is effectively 100% available, so RETRY it a few times
-  // with a short backoff — that turns a rare timeout under render-burst concurrency into a
-  // populated page instead of a 30-min-cached empty one.
-  let lastErr: unknown;
-  for (let attempt = 0; attempt < METNO_FALLBACK_TRIES; attempt++) {
-    // Backoff WITH jitter so a synchronised render-burst (crawler / cache-warm) doesn't
-    // retry in lockstep and re-collide on the same overloaded moment.
-    if (attempt > 0) await sleep(180 * attempt + Math.floor(Math.random() * 140));
-    try {
-      // Give the LAST-RESORT fallback its OWN, more generous wall-clock budget: the tight
-      // 4.5 s interactive cap is right for a live user call, but here a 30-min-cached EMPTY
-      // page is far worse than an 8 s wait — so let MET Norway finish rather than abort it
-      // early under burst-concurrency queueing (the "only the title renders" root cause).
-      // Pass the real zone INTO the mapper, not just onto the result: met.no returns absolute
-      // instants, and the mapper buckets them into daily min/max by local day. Given no zone it
-      // falls back to a longitude-derived solar offset — which put Kiritimati (+14, but at
-      // longitude -157°) and Tonga (+13, at -175°) a full DAY behind their real local date.
-      // withTz() below only relabels the timezone field; by then the buckets are already wrong.
-      const metno = await fetchMetNoForecast(lat, lon, AbortSignal.timeout(METNO_SSR_TIMEOUT_MS), tz);
-      return withTz(mapRawForecast(metno as unknown as RawForecast));
-    } catch (e) {
-      lastErr = e;
+    // Open-Meteo down/throttled (429 — its keyless daily quota is easily exhausted) → MET Norway,
+    // mapped into the same shape. This is the SOLE source for the whole city page, so a single
+    // transient blip here would ISR-CACHE an empty page for the whole revalidate window (the "only
+    // the title renders" bug). Retry transient MET Norway failures inside the shared deadline
+    // with a short backoff — that turns a rare timeout under render-burst concurrency into a
+    // populated page instead of a 30-min-cached empty one.
+    let lastErr: unknown;
+    const attempts = partial ? 1 : METNO_FALLBACK_TRIES;
+    for (let attempt = 0; attempt < attempts; attempt++) {
+      budget.signal.throwIfAborted();
+      // Backoff WITH jitter so a synchronised render-burst (crawler / cache-warm) doesn't
+      // retry in lockstep and re-collide on the same overloaded moment.
+      if (attempt > 0) await budget.wait(180 * attempt + Math.floor(Math.random() * 140));
+      try {
+        // Give the LAST-RESORT fallback its OWN, more generous wall-clock budget: the tight
+        // 4.5 s interactive cap is right for a live user call, but here a 30-min-cached EMPTY
+        // page is far worse than an 8 s wait — so let MET Norway finish rather than abort it
+        // early under burst-concurrency queueing (the "only the title renders" root cause).
+        // Pass the real zone INTO the mapper, not just onto the result: met.no returns absolute
+        // instants, and the mapper buckets them into daily min/max by local day. Given no zone it
+        // falls back to a longitude-derived solar offset — which put Kiritimati (+14, but at
+        // longitude -157°) and Tonga (+13, at -175°) a full DAY behind their real local date.
+        // withTz() below only relabels the timezone field; by then the buckets are already wrong.
+        const signal = AbortSignal.any([budget.signal, AbortSignal.timeout(METNO_SSR_TIMEOUT_MS)]);
+        // A city page built during a provider incident should retry its short-lived
+        // representation sooner than a complete primary-forecast response.
+        const metno = await fetchMetNoForecast(lat, lon, signal, tz, isUsable ? 60 : undefined);
+        const mapped = withTz(mapRawForecast(metno as unknown as RawForecast, Boolean(isUsable)));
+        if (!isUsable || isUsable(mapped)) return mapped;
+        upstreamFailure("ssr-forecast-met-norway", "incomplete");
+        return partial ?? mapped;
+      } catch (e) {
+        upstreamFailure("ssr-forecast-met-norway", forecastFailure(e));
+        if (e instanceof Error && "status" in e && e.status === 429) throw e;
+        lastErr = e;
+      }
     }
+    throw lastErr; // both sources exhausted (extremely rare) — caller degrades gracefully
+  }).catch((error: unknown) => {
+    if (partial) return partial;
+    throw error;
+  });
+}
+
+function forecastFailure(error: unknown): UpstreamFailureStatus {
+  if (error instanceof Error) {
+    if ("status" in error && typeof error.status === "number") return error.status;
+    if ("reason" in error && (error.reason === "circuit_open" || error.reason === "queue_timeout")) return error.reason;
+    if (error.name === "TimeoutError") return "timeout";
+    if (error instanceof SyntaxError || error.message === "malformed_forecast") return "invalid_payload";
   }
-  throw lastErr; // both sources exhausted (extremely rare) — caller degrades gracefully
+  return "network";
 }
 
 /** MET Norway is the reliable fallback when Open-Meteo is quota-throttled; retry it so a lone
  *  timeout under concurrency can't cache an empty city page. Env-tunable. */
-const METNO_FALLBACK_TRIES = Number(process.env.METNO_FALLBACK_TRIES) > 0 ? Number(process.env.METNO_FALLBACK_TRIES) : 4;
+const METNO_FALLBACK_TRIES = boundedEnv(process.env.METNO_FALLBACK_TRIES, 4, 1, 6);
 /** Dedicated (longer) wall-clock budget for the SSR MET Norway fallback leg — the last line of
  *  defence before an empty ISR-cached page, so it gets more time than the interactive cap. */
-const METNO_SSR_TIMEOUT_MS = Number(process.env.METNO_SSR_TIMEOUT_MS) > 0 ? Number(process.env.METNO_SSR_TIMEOUT_MS) : 8000;
+const METNO_SSR_TIMEOUT_MS = boundedEnv(process.env.METNO_SSR_TIMEOUT_MS, 8000, 500, 15000);
+// Includes Open-Meteo, MET Norway, JSON reads and every retry/backoff.
+const FORECAST_TOTAL_BUDGET_MS = boundedEnv(process.env.SSR_FORECAST_BUDGET_MS, 10000, 1000, 20000);
 
 /** Tiny promise delay for the fallback backoff. */
-function sleep(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
+function sleep(ms: number, signal?: AbortSignal): Promise<void> {
+  signal?.throwIfAborted();
+  return new Promise((resolve, reject) => {
+    const abort = () => { clearTimeout(timer); reject(signal?.reason); };
+    const timer = setTimeout(() => { signal?.removeEventListener("abort", abort); resolve(); }, ms);
+    signal?.addEventListener("abort", abort, { once: true });
+  });
 }
 
 /** SERVER-ONLY geocoding (mirrors the /api/geocode proxy, so it honours
@@ -148,6 +199,7 @@ export async function geocodeDirect(query: string, language = "en", revalidate =
       // steht in lib/api/places.ts, dort aus demselben Anlass.
       const tryUrl = attempt === 0 ? url : `${url}&_retry=${attempt}`;
       const res = await ssrFetch(tryUrl, { revalidate: attempt === 0 ? revalidate : GEOCODE_RETRY_REVALIDATE_S });
+      if (res.headers.get("x-upstream-failure") === "configuration") break;
       if (!res.ok) continue; // transient (429/5xx) → retry
       const data = (await res.json()) as {
         results?: Array<{ id?: number; name: string; latitude: number; longitude: number; country?: string; country_code?: string; admin1?: string; timezone?: string; population?: number; feature_code?: string }>;
@@ -207,7 +259,7 @@ const AIR_FETCH_TRIES = Number(process.env.AIR_FETCH_TRIES) > 0 ? Number(process
  *  ISR-caches an empty/unavailable page for the whole revalidate window. Retries a non-ok response
  *  OR a transient throw (circuit/timeout) with a short jittered backoff; throws `${label}_${status}`
  *  only once every attempt is exhausted (the caller then degrades to its "unavailable" UI). */
-async function ssrFetchRetry(url: string, revalidate: number, label = "upstream", tries = AIR_FETCH_TRIES): Promise<Response> {
+async function ssrFetchRetry(url: string, revalidate: number, label = "upstream", tries = AIR_FETCH_TRIES, signal?: AbortSignal): Promise<Response> {
   // The retry ladder is worth walking for a per-minute burst limit. It is worth nothing once the
   // upstream has cut us off for the day — then every attempt, and every backoff between them, is
   // spent to be refused again. This is the SSR half of the same circuit the /api routes use, and
@@ -218,33 +270,36 @@ async function ssrFetchRetry(url: string, revalidate: number, label = "upstream"
 
   let lastStatus = "unreachable";
   for (let attempt = 0; attempt < tries; attempt++) {
-    if (attempt > 0) await sleep(220 * attempt + Math.floor(Math.random() * 120));
+    signal?.throwIfAborted();
+    if (attempt > 0) await sleep(220 * attempt + Math.floor(Math.random() * 120), signal);
     try {
-      const res = await ssrFetch(url, { revalidate });
+      const res = await ssrFetch(url, { revalidate, signal });
       if (res.ok) {
         noteUpstreamOk(label);
         return res;
       }
       lastStatus = String(res.status);
+      if (res.headers.get("x-upstream-failure") === "configuration") break;
       if (res.status === 429) {
         noteUpstreamThrottled(Number(res.headers.get("retry-after")), label);
         // Re-check: this throttle may have been the one that tripped the circuit.
         if (upstreamBlockedMs(label) > 0) break;
       }
     } catch {
+      signal?.throwIfAborted();
       /* circuit_open / timeout → retry */
     }
   }
   throw new Error(`${label}_${lastStatus}`);
 }
 /** Air-quality alias (keeps the `air_<status>` error contract the pollen/AQI pages + tests rely on). */
-const fetchAirWithRetry = (url: string, revalidate: number): Promise<Response> => ssrFetchRetry(url, revalidate, "air");
+const fetchAirWithRetry = (url: string, revalidate: number, signal?: AbortSignal): Promise<Response> => ssrFetchRetry(url, revalidate, "air", AIR_FETCH_TRIES, signal);
 
 /** Fetch + map the current air-quality (AQI, pollutants, pollen) for a coordinate,
  *  server-side, ISR-cached. Retries the rate-limited upstream; throws only if all attempts fail. */
-export async function getAirQualityDirect(lat: number, lon: number, revalidate = 1800): Promise<AirQuality> {
+export async function getAirQualityDirect(lat: number, lon: number, revalidate = 1800, signal?: AbortSignal): Promise<AirQuality> {
   const url = applyOpenMeteoKey(`${OM.air}?latitude=${lat}&longitude=${lon}&current=${AIR_CURRENT_VARS}&timezone=auto`);
-  const res = await fetchAirWithRetry(url, revalidate);
+  const res = await fetchAirWithRetry(url, revalidate, signal);
   const d = (await res.json()) as RawAir;
   return mapRawAir(d);
 }
@@ -683,12 +738,14 @@ export async function getFogBriefs(
 export async function getBriefsDirect(
   points: Array<{ lat: number; lon: number }>,
   revalidate = 1800,
+  signal?: AbortSignal,
 ): Promise<CurrentBrief[]> {
   if (SKIP_DETAIL_PRERENDER) return []; // Constrained-Build: keine Multi-Location-Fetches beim Prerender
   if (!points.length) return [];
   const CHUNK = 200;
   const out: CurrentBrief[] = [];
   for (let i = 0; i < points.length; i += CHUNK) {
+    signal?.throwIfAborted();
     const slice = points.slice(i, i + CHUNK);
     const lats = slice.map((p) => p.lat).join(",");
     const lons = slice.map((p) => p.lon).join(",");
@@ -698,7 +755,7 @@ export async function getBriefsDirect(
     );
     let arr: RawForecast[] | null = null;
     try {
-      const res = await ssrFetch(url, { revalidate });
+      const res = await ssrFetch(url, { revalidate, signal });
       if (res.ok) {
         const data = (await res.json()) as RawForecast | RawForecast[];
         arr = Array.isArray(data) ? data : [data];
@@ -707,10 +764,11 @@ export async function getBriefsDirect(
       /* network error → MET Norway below */
     }
     if (!arr) {
+      signal?.throwIfAborted();
       // Open-Meteo throttled → bounded per-point MET Norway fallback (the leading
       // contiguous run stays index-aligned with the caller's points), so the
       // /best-weather rankings + /compare populate under a 429 instead of going empty.
-      const metno = await fetchMetNoBriefs(slice.map((p) => p.lat), slice.map((p) => p.lon), Math.min(slice.length, 30), 8);
+      const metno = await fetchMetNoBriefs(slice.map((p) => p.lat), slice.map((p) => p.lon), Math.min(slice.length, 30), 8, signal);
       if (!metno.length) throw new Error("briefs_429");
       arr = metno as unknown as RawForecast[];
     }
@@ -782,6 +840,7 @@ export async function getBriefsSparse(
 export interface MarineBrief {
   waterTemp: number | null;
   waveHeight: number | null;
+  wavePeriod?: number | null;
 }
 
 export async function getMarineSparse(
@@ -797,19 +856,19 @@ export async function getMarineSparse(
     const slice = points.slice(i, i + CHUNK);
     const url = applyOpenMeteoKey(
       `${OM.marine}?latitude=${slice.map((p) => p.lat).join(",")}&longitude=${slice.map((p) => p.lon).join(",")}` +
-        `&current=sea_surface_temperature,wave_height&timezone=auto`,
+        `&current=sea_surface_temperature,wave_height,wave_period&timezone=auto`,
     );
     try {
       const res = await ssrFetch(url, { revalidate });
-      if (!res.ok) { for (const _ of slice) out.push(null); continue; }
+      if (!res.ok) { out.push(...slice.map(() => null)); continue; }
       const data = (await res.json()) as unknown;
       const arr = Array.isArray(data) ? data : [data];
       for (let k = 0; k < slice.length; k++) {
-        const c = (arr[k] as { current?: { sea_surface_temperature?: number; wave_height?: number } } | undefined)?.current;
-        out.push(c ? { waterTemp: finite(c.sea_surface_temperature), waveHeight: finite(c.wave_height) } : null);
+        const c = (arr[k] as { current?: { sea_surface_temperature?: number; wave_height?: number; wave_period?: number } } | undefined)?.current;
+        out.push(c ? { waterTemp: finite(c.sea_surface_temperature), waveHeight: finite(c.wave_height), wavePeriod: finite(c.wave_period) } : null);
       }
     } catch {
-      for (const _ of slice) out.push(null);
+      out.push(...slice.map(() => null));
     }
   }
   return out;

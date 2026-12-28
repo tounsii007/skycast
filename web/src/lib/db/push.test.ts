@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 
 // Java-only: push subscriptions persist exclusively through the Java app-state client.
 vi.mock("@/lib/api/appstate", () => ({
-  savePushApi: vi.fn(async () => true),
+  savePushApi: vi.fn(async () => "saved"),
   deletePushApi: vi.fn(async () => true),
   allPushApi: vi.fn(async () => null),
   markPushSentApi: vi.fn(async () => true),
@@ -17,7 +17,7 @@ const mark = vi.mocked(markPushSentApi);
 
 beforeEach(() => {
   save.mockReset();
-  save.mockResolvedValue(true);
+  save.mockResolvedValue("saved");
   del.mockReset();
   del.mockResolvedValue(true);
   all.mockReset();
@@ -30,25 +30,27 @@ const sub = { endpoint: "https://push/x", p256dh: "key", auth: "auth", lat: 52.5
 
 describe("savePushSubscription", () => {
   it("forwards the subscription to the Java client and returns true", async () => {
-    expect(await savePushSubscription(sub)).toBe(true);
+    expect(await savePushSubscription(sub)).toBe("saved");
     expect(save).toHaveBeenCalledWith(sub);
   });
 
-  it("fails SOFT (returns false) when the backend write fails", async () => {
-    save.mockResolvedValue(false);
-    await expect(savePushSubscription(sub)).resolves.toBe(false);
+  it("preserves conflict and store failure outcomes", async () => {
+    save.mockResolvedValueOnce("conflict").mockResolvedValueOnce("unavailable");
+    await expect(savePushSubscription(sub)).resolves.toBe("conflict");
+    await expect(savePushSubscription(sub)).resolves.toBe("unavailable");
   });
 });
 
 describe("deletePushSubscription", () => {
-  it("deletes by endpoint and returns true", async () => {
-    expect(await deletePushSubscription("https://push/x")).toBe(true);
-    expect(del).toHaveBeenCalledWith("https://push/x");
+  const credentials = { endpoint: sub.endpoint, p256dh: sub.p256dh, auth: sub.auth };
+  it("forwards the browser credentials and returns true", async () => {
+    expect(await deletePushSubscription(credentials)).toBe(true);
+    expect(del).toHaveBeenCalledWith(credentials);
   });
 
   it("fails soft to false on backend error", async () => {
     del.mockResolvedValue(false);
-    await expect(deletePushSubscription("e")).resolves.toBe(false);
+    await expect(deletePushSubscription(credentials)).resolves.toBe(false);
   });
 });
 
@@ -62,15 +64,18 @@ describe("allPushSubscriptions", () => {
     expect(await allPushSubscriptions()).toEqual([row]);
   });
 
-  it("returns [] (never throws) when the backend is unavailable", async () => {
+  it("preserves an unavailable store distinctly from an empty list", async () => {
     all.mockResolvedValue(null);
+    await expect(allPushSubscriptions()).resolves.toBeNull();
+    all.mockResolvedValue([]);
     await expect(allPushSubscriptions()).resolves.toEqual([]);
   });
 });
 
 describe("markPushSent", () => {
   it("forwards endpoint + alertId to the Java client", async () => {
-    await markPushSent("https://push/x", "alert-42");
+    mark.mockResolvedValue(false);
+    expect(await markPushSent("https://push/x", "alert-42")).toBe(false);
     expect(mark).toHaveBeenCalledWith("https://push/x", "alert-42");
   });
 });

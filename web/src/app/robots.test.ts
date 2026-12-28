@@ -86,19 +86,37 @@ describe("robots.txt: the nginx edge copy matches the app route", () => {
     expect(wildcardDisallows(edgeBody()).sort()).toEqual(appDisallows().sort());
   });
 
-  it("blocks the same set of user-agents", () => {
-    // Order and grouping differ between the two by nature; the SET is what must agree.
-    const agentsIn = (body: string) =>
-      new Set([...body.matchAll(/^User-agent:\s*(.+?)\s*$/gim)].map((m) => m[1]).filter((a) => a !== "*"));
+  it("publishes the same allow and disallow directives for every group", () => {
+    const normalize = (entries: [string, string[]][]) => {
+      const byAgent = new Map<string, Set<string>>();
+      for (const [agent, directives] of entries) {
+        const key = agent.toLowerCase();
+        const merged = byAgent.get(key) ?? new Set<string>();
+        directives.forEach((value) => merged.add(value));
+        byAgent.set(key, merged);
+      }
+      return Object.fromEntries([...byAgent].map(([agent, values]) => [agent, [...values].sort()]));
+    };
+
+    const edge: [string, string[]][] = [];
+    for (const group of edgeBody().split(/\r?\n\s*\r?\n/)) {
+      const agents = [...group.matchAll(/^User-agent:[ \t]*(.+)$/gim)].map(([, agent]) => agent.trim());
+      const directives = [...group.matchAll(/^(Allow|Disallow):[ \t]*(.+)$/gim)]
+        .map(([, directive, path]) => directive.toLowerCase() + ":" + path.trim());
+      edge.push(...agents.map((agent): [string, string[]] => [agent, directives]));
+    }
+
     const rules = robots().rules;
-    const list = Array.isArray(rules) ? rules : [rules];
-    const appAgents = new Set(
-      list.flatMap((r) => (Array.isArray(r.userAgent) ? r.userAgent : r.userAgent ? [r.userAgent] : []))
-        .filter((a) => a !== "*"),
-    );
-    const edgeAgents = agentsIn(edgeBody());
-    const onlyEdge = [...edgeAgents].filter((a) => !appAgents.has(a));
-    const onlyApp = [...appAgents].filter((a) => !edgeAgents.has(a));
-    expect({ onlyEdge, onlyApp }).toEqual({ onlyEdge: [], onlyApp: [] });
+    const array = (value: string | string[] | undefined) => Array.isArray(value) ? value : value ? [value] : [];
+    const app = (Array.isArray(rules) ? rules : [rules]).flatMap((rule) => {
+      const directives = [
+        ...array(rule.allow).map((path) => "allow:" + path),
+        ...array(rule.disallow).map((path) => "disallow:" + path),
+      ];
+      return array(rule.userAgent).map((agent): [string, string[]] => [agent, directives]);
+    });
+
+    expect(normalize(edge)).toEqual(normalize(app));
+    expect(edgeBody().match(/^Sitemap:[ \t]*(.+)$/im)?.[1]?.trim()).toBe(robots().sitemap);
   });
 });

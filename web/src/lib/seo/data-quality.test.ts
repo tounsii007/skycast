@@ -7,8 +7,14 @@ const days = Array.from({ length: 7 }, (_, i) => ({ date: `2026-01-0${i + 1}`, t
 describe("SEO substantive-data validators", () => {
   it("requires current, hourly and daily forecast substance", () => {
     expect(hasForecastData({ current: { temperature: 10, weatherCode: 1 }, hourly: hours, daily: days })).toBe(true);
+    expect(hasForecastData({ example: true, current: { temperature: 10, weatherCode: 1 }, hourly: hours, daily: days })).toBe(false);
     expect(hasForecastData({ current: { temperature: 10, weatherCode: 1 }, hourly: [], daily: days })).toBe(false);
     expect(hasForecastData({ current: {}, hourly: hours, daily: days })).toBe(false);
+    expect(hasForecastData({
+      current: { temperature: 10, weatherCode: 0 },
+      hourly: hours.map(() => hours[0]),
+      daily: days,
+    })).toBe(false);
   });
 
   it("requires current pollutants and a six-hour AQI trend", () => {
@@ -16,6 +22,13 @@ describe("SEO substantive-data validators", () => {
     expect(hasAirQualityData({ current, hours })).toBe(true);
     expect(hasAirQualityData({ current, hours: [] })).toBe(false);
     expect(hasAirQualityData({ current: { aqi: 30 }, hours })).toBe(false);
+  });
+
+  it("rejects a zero-filled AQI the source never carried, but keeps a real AQI 0", () => {
+    const zero = { aqi: 0, pm25: 4, pm10: 8 };
+    expect(hasAirQualityData({ current: { ...zero, availability: { aqi: false, pollen: true } }, hours })).toBe(false);
+    expect(hasAirQualityData({ current: zero, availability: { aqi: false, pollen: true }, hours })).toBe(false);
+    expect(hasAirQualityData({ current: { ...zero, availability: { aqi: true, pollen: true } }, hours })).toBe(true);
   });
 
   it("requires seven valid history days", () => {

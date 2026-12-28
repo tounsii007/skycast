@@ -11,7 +11,7 @@
 // The variable set matches /api/brief exactly so the same client mapper applies.
 import { withApiCounter } from "@/lib/api-stats";
 import { CACHE, OM, jsonError, proxyJsonResilient } from "../_upstream";
-import { fetchMetNoBriefs } from "../_metno";
+import { fetchMetNoBriefs, MetNoUpstreamError } from "../_metno";
 import { guardPaidRoute, readBodyCapped } from "@/lib/paid-guard";
 import { BRIEF_CURRENT_VARS as CURRENT_VARS, BRIEF_DAILY_VARS as DAILY_VARS } from "@/lib/open-meteo-fields";
 
@@ -100,12 +100,33 @@ async function __POST(req: Request): Promise<Response> {
   // prefix so cities still appear (ranked on real, if slightly coarser, weather).
   if (res.status === 429 || res.status >= 500) {
     try {
+      // Thread each destination's real IANA zone into the fallback: met.no
+      // carries none, so without it the brief is stamped with a longitude-
+      // derived Etc/GMT offset (no DST — Valencia/Porto read an hour off).
+      // Dynamic import: air-cached pulls the forecast-server chain, which the
+      // hot path must not pay for; only this cold fallback resolves zones,
+      // and only for the prefix fetchMetNoBriefs will actually fetch. Any
+      // failure leaves that entry undefined → the old offset estimate.
+      const tzs = await import("@/lib/seo/air-cached")
+        .then(({ timezoneForCoords }) =>
+          Promise.all(
+            lats.slice(0, METNO_FALLBACK_MAX).map(async (lat, i) => {
+              try {
+                return await timezoneForCoords(lat, lons[i]);
+              } catch {
+                return undefined;
+              }
+            }),
+          ),
+        )
+        .catch(() => undefined); // zone lookup must never sink the fallback itself
       const briefs = await fetchMetNoBriefs(
         lats,
         lons,
         METNO_FALLBACK_MAX,
         METNO_FALLBACK_CONCURRENCY,
         req.signal,
+        tzs,
       );
       if (briefs.length > 0) {
         return new Response(JSON.stringify(briefs), {
@@ -117,8 +138,14 @@ async function __POST(req: Request): Promise<Response> {
           },
         });
       }
-    } catch {
-      /* met.no also unavailable → fall through to the original status below */
+    } catch (error) {
+      if (error instanceof MetNoUpstreamError && error.status === 429) {
+        const retryAfter = error.retryAfter ?? res.headers.get("retry-after");
+        return Response.json({ error: "rate_limited" }, {
+          status: 429,
+          headers: { "cache-control": "no-store", ...(retryAfter ? { "retry-after": retryAfter } : {}) },
+        });
+      }
     }
   }
   return res;

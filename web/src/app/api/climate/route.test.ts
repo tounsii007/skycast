@@ -2,6 +2,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { GET } from "./route";
 import { __clearUpstreamCache } from "../_upstream";
 
+vi.mock("@/lib/server/weather-egress", () => ({ legacyWeatherProxy: () => false }));
+
 // /api/climate?lat&lon&start&end&set — ERA5 archive proxy. Backend UseCase +
 // input-validation regression (date-range guard, fixed var set). fetch stubbed.
 function get(qs: string): Request {

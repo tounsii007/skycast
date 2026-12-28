@@ -6,13 +6,13 @@
 import { withApiCounter } from "@/lib/api-stats";
 import { nearestNamedPlace, regionDisplayName } from "@/lib/db/seo";
 import { cityPath } from "@/lib/seo/place-format";
-import { jsonError } from "../_upstream";
+import { finiteNum, jsonError } from "../_upstream";
 
 async function __GET(req: Request): Promise<Response> {
   const url = new URL(req.url);
-  const lat = Number(url.searchParams.get("lat"));
-  const lon = Number(url.searchParams.get("lon"));
-  if (!Number.isFinite(lat) || !Number.isFinite(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180) {
+  const lat = finiteNum(url.searchParams.get("lat"));
+  const lon = finiteNum(url.searchParams.get("lon"));
+  if (lat == null || lon == null || lat < -90 || lat > 90 || lon < -180 || lon > 180) {
     return jsonError("bad_coords", 400);
   }
   try {

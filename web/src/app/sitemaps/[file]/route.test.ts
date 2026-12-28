@@ -134,8 +134,11 @@ describe("sitemap chunk route", () => {
   // The safety valve: cityChunkCountSafe answers 0 when the place store is unreachable. Without
   // the count > 0 guard a backend blip would turn all ~33 cities chunks into 410s and tell Google
   // to forget 128k URLs. A count of 0 means "we don't know", never "it is gone".
-  it("does not 410 city chunks when the place store reports nothing", async () => {
-    expect((await body("cities-5.xml")).status).toBe(200);
+  it("keeps an unavailable city chunk out of crawler caches", async () => {
+    expect((await body("cities-5.xml")).status).toBe(503);
+    const index = await INDEX_GET(new Request("https://weathervio.com/sitemap.xml"));
+    expect(index.status).toBe(503);
+    expect(index.headers.get("cache-control")).toBe("no-store");
   });
 
   // The alternates were silently absent for every localized URL in every chunk: the writer
@@ -229,19 +232,12 @@ describe("sitemap chunk route", () => {
 describe("sitemap freshness", () => {
   const lastmodOf = (xml: string) => xml.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1];
 
-  it("stamps the top city chunks daily and the tail with the content epoch", async () => {
+  it("omits unverified daily dates from city URLs and keeps the tail content epoch", async () => {
     await withCityChunks(CITY_DAILY_CHUNKS + 2, async () => {
       const head = await body("cities-0.xml");
       expect(head.status).toBe(200);
-      expect(lastmodOf(head.xml)).toBe(categorySitemapMeta("cities", new Date(), 0).lastmod);
+      expect(lastmodOf(head.xml)).toBeUndefined();
       expect(head.xml).toContain("<changefreq>daily</changefreq>");
-      // Die Behauptung ist "der tägliche Stempel ist HEUTE" — also prüfen wir das direkt, statt
-      // über den Umweg "er ist nicht die Epoche". Der Umweg hielt nur, solange die Epoche in der
-      // Vergangenheit lag; am 05.09.2026 wurde sie auf denselben Tag gesetzt, und der Test fiel,
-      // obwohl das Produkt richtig war. Diese Fassung hält an jedem Tag, auch am Tag des Sprungs.
-      const todayUtc = new Date().toISOString().slice(0, 10);
-      expect(lastmodOf(head.xml), "der tägliche Stempel muss das heutige Datum sein")
-        .toBe(`${todayUtc}T00:00:00.000Z`);
 
       // One chunk past the daily band — the first that must NOT claim yesterday's change.
       const tail = await body(`cities-${CITY_DAILY_CHUNKS}.xml`);
@@ -265,7 +261,7 @@ describe("sitemap freshness", () => {
   // contradicts its children on every file is a signal Google drops wholesale. Both sides must
   // therefore ask the same question with the same chunk index — the index route parses it back out
   // of the file name for exactly that reason.
-  it("the index advertises, per file, the same lastmod the chunk itself carries", async () => {
+  it("the index describes the forecast shard and agrees with dated per-URL entries", async () => {
     await withCityChunks(CITY_DAILY_CHUNKS + 2, async () => {
       const index = await (await INDEX_GET(new Request("https://weathervio.com/sitemap.xml"))).text();
       const row = (file: string) =>
@@ -274,7 +270,13 @@ describe("sitemap freshness", () => {
       for (const chunk of [0, CITY_DAILY_CHUNKS, CITY_DAILY_CHUNKS + 1]) {
         const file = `cities-${chunk}`;
         expect(row(file), `${file} must be listed in the index`).toBeDefined();
-        expect(row(file), `${file}: index and chunk disagree`).toBe(lastmodOf((await body(`${file}.xml`)).xml));
+        const chunkDate = lastmodOf((await body(`${file}.xml`)).xml);
+        if (chunk === 0) {
+          expect(chunkDate).toBeUndefined();
+          expect(row(file)).toBe(categorySitemapMeta("cities", new Date(), chunk).lastmod);
+        } else {
+          expect(row(file)).toBe(chunkDate);
+        }
       }
       // And the two bands really are different, so the check above cannot pass by both being wrong
       // in the same direction.

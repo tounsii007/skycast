@@ -35,7 +35,7 @@ function hash(s: string): number {
  *  different hash of the place, so two same-zone/same-hemisphere cities rarely share the
  *  same wording (4 × 3 × 3 = 36 combinations per zone/hemisphere vs. the old 4) — a
  *  stronger hedge against the "templated at scale" Helpful-Content signal. Pure + stable. */
-export function cityClimateIntro(name: string, country: string, lat: number, lon: number): string {
+export function cityClimateIntro(name: string, country: string, lat: number, lon: number, forecastDays = 16): string {
   const z = ZONE[climateZone(lat)];
   const bare = z.climate.replace(/^an? /, "");
   const south = lat < 0;
@@ -80,5 +80,6 @@ export function cityClimateIntro(name: string, country: string, lat: number, lon
     `See how the current conditions in ${name} line up with this baseline in the live hourly and 16-day forecast on this page.`,
   ][hash(name + "|" + latKey) % 3];
 
-  return `${climate} ${geography} ${seasons} ${closing}`;
+  const actualClosing = closing.replace(/\b16\b/g, String(forecastDays)).replace(/\b1 days\b/g, "1 day");
+  return `${climate} ${geography} ${seasons} ${actualClosing}`;
 }

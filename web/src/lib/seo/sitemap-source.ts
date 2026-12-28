@@ -23,7 +23,7 @@ import { hasSurfSpotLocale } from "@/lib/seo/surfspot-i18n";
 import { sitemapComparePairs, sitemapCuratedComparePairs } from "@/lib/seo/compare-pairs";
 import { liveEventSlugs } from "@/lib/seo/events";
 import { eventContinentParams, eventCountryParams } from "@/lib/seo/event-region";
-import { FORECAST_VARIANTS, VARIANT_MIN_POP } from "@/lib/seo/forecast-variant";
+import { FORECAST_VARIANTS } from "@/lib/seo/forecast-variant";
 import { pathHreflang, localizedHreflang, SEO_LANGS } from "@/lib/seo/i18n-seo";
 import { SITE_URL } from "@/lib/site";
 import { sitemapReady } from "@/lib/seo/sitemap-gate";
@@ -151,8 +151,8 @@ const STATIC_ALL: Array<{ path: string; priority: number }> = [
   // The outdoor family index — five worldwide activity rankings under one roof. Its per-city
   // pages were already linked; the hub above them was the 404.
   { path: "/outdoor-weather", priority: 0.6 },
-  // The widget builder (17.09.2026). English only, so no hreflang cluster: hreflangCluster has no rule
-  // for it and returns null, matching the page's own canonical-only <head>.
+  // Widget builder: all published language versions share a reciprocal cluster.
+  // The landing pages are localized; the framed documents themselves remain noindex.
   { path: "/weather-widget", priority: 0.4 },
   { path: "/privacy", priority: 0.3 },
   { path: "/imprint", priority: 0.3 },
@@ -856,6 +856,7 @@ export async function localizableSet(): Promise<Set<string>> {
 //   sitemap <url> carrying this full cluster. The exact-match here wins over the "/air-quality/" and
 //   "/pollen/" per-city GLOBAL_CITY_VERTICALS prefix rule below (bare hub has no trailing segment).
 const LOCALIZED_STATIC_HUBS = new Set<string>([
+  "/weather-widget",
   "/weather-map",
   "/weather-map-forecast",
   "/travel-weather",

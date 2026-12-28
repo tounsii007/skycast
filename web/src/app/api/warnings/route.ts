@@ -7,7 +7,7 @@
 // SECURITY-relevant: it must degrade to an empty list, never throw, on any failure.
 import { withApiCounter } from "@/lib/api-stats";
 import { anySignal, UPSTREAM_TIMEOUT_MS, clampLat, clampLon } from "../_upstream";
-import { resolveWarnings } from "@/lib/warnings/dispatch";
+import { resolveWarningsResult } from "@/lib/warnings/dispatch";
 import { localizeWarning } from "@/lib/warn-i18n";
 
 export const dynamic = "force-dynamic";
@@ -20,12 +20,14 @@ function upstreamSignal(signal?: AbortSignal): AbortSignal {
 }
 
 async function __GET(req: Request) {
+  // Sample forecasts must never imply a live official warning check.
+  if (process.env.LOCAL_PREVIEW === "1") return Response.json({ warnings: [], status: "unavailable", checkedAt: null });
   const url = new URL(req.url);
   // Validate coords like every other upstream route (finite + in range). Invalid coords
   // degrade to an empty list up front — no NaN into the matcher, no wasted upstream fan-out.
   const lat = clampLat(url.searchParams.get("lat"));
   const lon = clampLon(url.searchParams.get("lon"));
-  if (lat === null || lon === null) return Response.json({ warnings: [] });
+  if (lat === null || lon === null) return Response.json({ warnings: [], status: "unavailable", checkedAt: null }, { status: 400 });
   const country = (url.searchParams.get("country") || "").toUpperCase();
   const name = url.searchParams.get("name") || "";
   const admin1 = url.searchParams.get("admin1") || "";
@@ -39,7 +41,7 @@ async function __GET(req: Request) {
   // Abfrage — und verhindert, dass dieselbe Lage zweimal beim Aufrufer ankommt.
   const withDerived = url.searchParams.get("derived") !== "0";
   try {
-    const warnings = await resolveWarnings({
+    const result = await resolveWarningsResult({
       lat,
       lon,
       country,
@@ -47,10 +49,10 @@ async function __GET(req: Request) {
       admin1,
       signal: upstreamSignal(req.signal),
     }, withDerived);
-    const out = lang ? warnings.map((w) => ({ ...w, ...localizeWarning(w, lang) })) : warnings;
-    return Response.json({ warnings: out });
+    const out = lang ? result.warnings.map((w) => ({ ...w, ...localizeWarning(w, lang) })) : result.warnings;
+    return Response.json({ ...result, warnings: out });
   } catch {
-    return Response.json({ warnings: [] });
+    return Response.json({ warnings: [], status: "unavailable", checkedAt: null });
   }
 }
 

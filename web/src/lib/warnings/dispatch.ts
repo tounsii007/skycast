@@ -18,6 +18,7 @@ import { metservice } from "./sources/metservice";
 import { wmo } from "./sources/wmo";
 import { backendAlerts } from "./sources/backend";
 import { finalize } from "./types";
+import { WarningSourceError } from "./source-error";
 
 export type { Warn, WarnCtx };
 
@@ -34,33 +35,42 @@ async function safe(fn: Source, ctx: WarnCtx): Promise<Warn[]> {
 
 /** Try `primary`; if it THROWS (upstream failure), fall back to `secondary`. A clean
  *  empty result from `primary` is authoritative (no fallback) — it means "no warnings". */
-async function withFallback(primary: Source, secondary: Source, ctx: WarnCtx): Promise<Warn[]> {
+async function withFallback(primary: Source, secondary: Source, ctx: WarnCtx, primaryTimeoutMs?: number): Promise<Warn[]> {
+  ctx.signal?.throwIfAborted();
+  const timeout = primaryTimeoutMs === undefined ? undefined : AbortSignal.timeout(primaryTimeoutMs);
+  const signal = ctx.signal && timeout ? AbortSignal.any([ctx.signal, timeout]) : timeout ?? ctx.signal;
   try {
-    return await primary(ctx);
-  } catch {
-    return safe(secondary, ctx);
+    return await primary(timeout ? { ...ctx, signal } : ctx);
+  } catch (error) {
+    ctx.signal?.throwIfAborted();
+    try { return await secondary(ctx); }
+    catch (fallbackError) {
+      if (error instanceof WarningSourceError && error.warnings.length) throw error;
+      if (fallbackError instanceof WarningSourceError && fallbackError.status === "unsupported") throw error;
+      throw fallbackError;
+    }
   }
 }
 
 function officialFor(ctx: WarnCtx): Promise<Warn[]> {
   const c = ctx.country;
-  if (!c) return Promise.resolve([]);
+  if (!c) return Promise.reject(new WarningSourceError("unsupported"));
   switch (c) {
     case "US":
-      return safe(nws, ctx);
+      return nws(ctx);
     case "DE":
       return withFallback(dwd, meteoalarm, ctx); // richer DWD, Meteoalarm if DWD is down
     case "CA":
-      return safe(eccc, ctx);
+      return eccc(ctx);
     case "NZ":
-      return safe(metservice, ctx);
+      return metservice(ctx);
     case "JP":
-      return safe(jma, ctx);
+      return jma(ctx);
     case "AU":
-      return withFallback(bom, wmo, ctx); // BOM is unofficial → WMO (au-bom) on failure
+      return withFallback(bom, wmo, ctx, 3000); // Keep part of the warning request budget for WMO.
   }
-  if (c in MA) return safe(meteoalarm, ctx); // other EUMETNET members
-  return safe(wmo, ctx); // global fallback (≈147 countries)
+  if (c in MA) return meteoalarm(ctx);
+  return wmo(ctx);
 }
 
 // Append the backend's derived advisories AFTER the official warnings, dropping any that
@@ -84,7 +94,22 @@ function mergeDerived(official: Warn[], derived: Warn[]): Warn[] {
  *  der Weg zum Java-Backend reine Doppelarbeit — und ihr Ergebnis sogar schlechter, weil
  *  es englisch bleibt und keine Einheiten umrechnet. */
 export async function resolveWarnings(ctx: WarnCtx, withDerived = true): Promise<Warn[]> {
-  if (!withDerived) return officialFor(ctx);
-  const [official, derived] = await Promise.all([officialFor(ctx), safe(backendAlerts, ctx)]);
-  return mergeDerived(official, derived);
+  return (await resolveWarningsResult(ctx, withDerived)).warnings;
+}
+
+/** Preserve official-source failure even when derived advisories are available. */
+export async function resolveWarningsResult(ctx: WarnCtx, withDerived = true) {
+  const [official, derived] = await Promise.all([
+    officialFor(ctx).then(warnings => {
+      if (ctx.signal?.aborted) throw new Error("warnings_aborted");
+      return { warnings, status: "ok" as const, checkedAt: new Date().toISOString() };
+    })
+      .catch((error: unknown) => ({
+        warnings: error instanceof WarningSourceError ? error.warnings : [] as Warn[],
+        status: error instanceof WarningSourceError ? error.status : "unavailable" as const,
+        checkedAt: null,
+      })),
+    withDerived ? safe(backendAlerts, ctx) : Promise.resolve([] as Warn[]),
+  ]);
+  return { ...official, warnings: mergeDerived(official.warnings, derived) };
 }

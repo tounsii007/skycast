@@ -14,11 +14,13 @@
  * Sie gelten in °C, weil die Definitionen in °C gelten; die Ansicht rechnet erst beim Anzeigen um.
  */
 
+import { consecutiveHistoryDays } from "./history";
+
 export interface IndexDay {
   date: string;
-  tempMax: number;
-  tempMin: number;
-  precipitationSum: number;
+  tempMax: number | null;
+  tempMin: number | null;
+  precipitationSum: number | null;
 }
 
 export const WET_DAY_MM = 1;
@@ -45,6 +47,7 @@ function longestStreak(days: readonly IndexDay[], matches: (d: IndexDay) => bool
     start = -1;
   };
   for (let i = 0; i < days.length; i++) {
+    if (i > 0 && !consecutiveHistoryDays(days[i - 1].date, days[i].date)) close(i - 1);
     if (matches(days[i])) {
       if (start < 0) start = i;
     } else {
@@ -56,12 +59,12 @@ function longestStreak(days: readonly IndexDay[], matches: (d: IndexDay) => bool
 }
 
 export function longestDryStreak(days: readonly IndexDay[]): Streak | null {
-  return longestStreak(days, (d) => (d.precipitationSum ?? 0) < WET_DAY_MM);
+  return longestStreak(days, (d) => d.precipitationSum !== null && d.precipitationSum < WET_DAY_MM);
 }
 
 /** Dieselbe Rechnung fuer die nasse Seite: die laengste Strecke mit Regen an jedem Tag. */
 export function longestWetStreak(days: readonly IndexDay[]): Streak | null {
-  return longestStreak(days, (d) => (d.precipitationSum ?? 0) >= WET_DAY_MM);
+  return longestStreak(days, (d) => d.precipitationSum !== null && d.precipitationSum >= WET_DAY_MM);
 }
 
 export interface DayCounts {
@@ -80,11 +83,13 @@ export interface DayCounts {
 export function dayCounts(days: readonly IndexDay[]): DayCounts {
   const out: DayCounts = { wet: 0, frost: 0, ice: 0, summer: 0, hot: 0 };
   for (const d of days) {
-    if ((d.precipitationSum ?? 0) >= WET_DAY_MM) out.wet++;
-    if (Number.isFinite(d.tempMin) && d.tempMin < 0) out.frost++;
-    if (Number.isFinite(d.tempMax) && d.tempMax < 0) out.ice++;
-    if (Number.isFinite(d.tempMax) && d.tempMax >= 25) out.summer++;
-    if (Number.isFinite(d.tempMax) && d.tempMax >= 30) out.hot++;
+    if (d.precipitationSum !== null && d.precipitationSum >= WET_DAY_MM) out.wet++;
+    if (d.tempMin !== null && Number.isFinite(d.tempMin) && d.tempMin < 0) out.frost++;
+    if (d.tempMax !== null && Number.isFinite(d.tempMax)) {
+      if (d.tempMax < 0) out.ice++;
+      if (d.tempMax >= 25) out.summer++;
+      if (d.tempMax >= 30) out.hot++;
+    }
   }
   return out;
 }

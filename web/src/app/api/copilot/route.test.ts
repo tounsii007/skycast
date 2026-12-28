@@ -112,7 +112,7 @@ function reqBody(question: string, lang = "de"): Record<string, unknown> {
 }
 
 function post(body: unknown, headers: Record<string, string> = {}): Request {
-  return new Request("http://test/api/copilot", {
+  return new Request("https://weathervio.example/api/copilot", {
     method: "POST",
     headers: { "content-type": "application/json", ...headers },
     body: JSON.stringify(body),
@@ -379,18 +379,42 @@ describe("POST /api/copilot (abuse gates)", () => {
     expect(await res.json()).toEqual({ error: "forbidden_origin" });
   });
 
-  it("honours x-forwarded-host for the same-origin check", async () => {
+  it("accepts the external origin when forwarding is explicitly trusted", async () => {
+    vi.stubEnv("WEATHERVIO_TRUSTED_PROXY", "1");
     stubOkAnthropic();
     const { POST } = await import("./route");
     const res = await POST(
       post(reqBody("is it hot", "en"), {
         host: "internal:3000",
         "x-forwarded-host": "weathervio.example",
+        "x-forwarded-proto": "https",
         referer: "https://weathervio.example/app",
       }),
     );
     expect(res.status).toBe(200);
     await res.text();
+  });
+
+  it("rejects a conflicting browser origin before contacting the provider", async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    const { POST } = await import("./route");
+    const res = await POST(post(reqBody("is it hot", "en"), {
+      origin: "https://weathervio.example:8443",
+      "sec-fetch-site": "same-site",
+    }));
+    expect(res.status).toBe(403);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("rejects JSON with an invalid question before contacting the provider", async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    const { POST } = await import("./route");
+    for (const body of [null, { question: 42 }, { question: " " }]) {
+      expect((await POST(post(body))).status).toBe(400);
+    }
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   // S4: the no-Origin/Referer path no longer fails fully open. A real browser
@@ -506,7 +530,8 @@ describe("POST /api/copilot (untrusted proxy → XFF rotation can't mint buckets
 
   it("rate-limits despite rotating XFF when no trusted proxy is configured", async () => {
     stubOkAnthropic();
-    const { POST, __resetRateLimitForTests } = await import("./route");
+    const { POST } = await import("./route");
+    const { __resetRateLimitForTests } = await import("./controls");
     __resetRateLimitForTests();
     // The per-IP cap is 15/window. With XFF untrusted, all 15 rotated IPs share
     // the single "untrusted" bucket, so the 16th rotated IP is still blocked.
@@ -544,7 +569,8 @@ describe("POST /api/copilot (global denial-of-wallet caps)", () => {
     vi.stubEnv("COPILOT_GLOBAL_RPM", "3"); // tiny global per-minute cap
     vi.stubEnv("COPILOT_DAILY_MAX", "1000"); // daily must not trip first
     stubOkAnthropic();
-    const { POST, __resetRateLimitForTests } = await import("./route");
+    const { POST } = await import("./route");
+    const { __resetRateLimitForTests } = await import("./controls");
     __resetRateLimitForTests();
 
     // Each request rotates X-Forwarded-For, so the per-IP limiter is defeated —
@@ -563,7 +589,8 @@ describe("POST /api/copilot (global denial-of-wallet caps)", () => {
     vi.stubEnv("COPILOT_GLOBAL_RPM", "1000"); // per-minute must not trip first
     vi.stubEnv("COPILOT_DAILY_MAX", "2"); // tiny hard daily ceiling
     stubOkAnthropic();
-    const { POST, __resetRateLimitForTests } = await import("./route");
+    const { POST } = await import("./route");
+    const { __resetRateLimitForTests } = await import("./controls");
     __resetRateLimitForTests();
 
     // Distinct IPs again, so only the global daily counter can stop the spend.
@@ -603,7 +630,8 @@ describe("POST /api/copilot (global denial-of-wallet caps)", () => {
         return json({}, 404);
       }),
     );
-    const { POST, __resetRateLimitForTests } = await import("./route");
+    const { POST } = await import("./route");
+    const { __resetRateLimitForTests } = await import("./controls");
     __resetRateLimitForTests();
 
     // First request runs all 3 upstream calls → spends the entire daily budget.

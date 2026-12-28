@@ -228,7 +228,7 @@ function collapseBlock(block: Record<string, unknown>): void {
       if (DETERMINISTIC.has(base)) {
         block[base] = arrays[0];
       } else {
-        const n = Math.min(...arrays.map((a) => a.length));
+        const n = Array.isArray(block.time) ? block.time.length : Math.max(...arrays.map((a) => a.length));
         const out: Array<number | null> = new Array(n);
         for (let i = 0; i < n; i++) {
           const v = blendValues(base, arrays.map((a) => a[i]));
@@ -243,10 +243,10 @@ function collapseBlock(block: Record<string, unknown>): void {
     } else {
       // Scalar (current).
       if (DETERMINISTIC.has(base)) {
-        block[base] = series.find((v) => v != null) ?? null;
+        block[base] = series.find((v) => v != null) ?? block[base] ?? null;
       } else {
         const v = blendValues(base, series);
-        block[base] = Number.isFinite(v as number) ? (v as number) : 0;
+        block[base] = isNum(v) ? v : isNum(block[base]) ? block[base] : null;
       }
     }
 

@@ -1,6 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GET } from "./route";
 import { __clearKvMem } from "@/lib/server/kv-cache";
+import { providerAuthResponse } from "@/lib/server/provider-auth";
+
+vi.mock("@/lib/server/weather-egress", () => ({ legacyWeatherProxy: () => false }));
 
 // The coord cache (coordCached) memoizes by rounded lat/lon; these cases reuse the same coords with
 // DIFFERENT mocked upstreams, so clear it between cases or the first response leaks to the rest.
@@ -208,33 +211,146 @@ describe("GET /api/forecast — MET Norway fallback", () => {
     expect(res.status).toBe(502);
     expect(await res.json()).toEqual({ error: "upstream_unreachable" });
   });
-});
 
-describe("GET /api/forecast — shared overall deadline (R4)", () => {
-  afterEach(() => vi.unstubAllGlobals());
+  it("preserves MET Norway's retry time when the primary is unreachable", async () => {
+    vi.stubGlobal("fetch", vi.fn(async (input: string) => {
+      if (input.includes(OM_HOST)) throw new TypeError("network down");
+      return jsonRes({ error: "provider_cooling_down" }, 429, { "retry-after": "35" });
+    }));
+    const res = await GET(get("lat=35.68&lon=139.69"));
+    expect(res.status).toBe(429);
+    expect(res.headers.get("retry-after")).toBe("35");
+    expect(res.headers.get("cache-control")).toBe("no-store");
+  });
 
-  it("ties BOTH upstream legs to ONE shared abort signal (not a fresh per-leg timeout)", async () => {
-    // Capture the signal each leg's fetch is given. R4 makes Open-Meteo + the
-    // met.no fallback share a single ~12s budget, so both fetches must receive the
-    // SAME AbortSignal instance — otherwise the fallback would start a fresh 12s.
-    const signals: (AbortSignal | undefined)[] = [];
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(async (input: string | URL | Request, init?: RequestInit) => {
-        const u = String(input);
-        signals.push(init?.signal ?? undefined);
-        if (u.includes(OM_HOST)) throw new TypeError("network down"); // force the fallback
-        if (u.includes(METNO_HOST)) return jsonRes(metnoPayload);
-        return jsonRes({}, 404);
-      }),
-    );
-
+  it("tries MET Norway when the primary response fails while reading its body", async () => {
+    vi.stubGlobal("fetch", vi.fn(async (input: string) => {
+      if (!input.includes(OM_HOST)) return jsonRes(metnoPayload);
+      return new Response(new ReadableStream({ start(controller) { controller.error(new TypeError("body closed")); } }));
+    }));
     const res = await GET(get("lat=35.68&lon=139.69"));
     expect(res.status).toBe(200);
     expect(res.headers.get("x-forecast-source")).toBe("metno");
-    // Two upstream fetches (OM then met.no), both carrying the one shared signal.
-    expect(signals).toHaveLength(2);
-    expect(signals[0]).toBeInstanceOf(AbortSignal);
-    expect(signals[0]).toBe(signals[1]);
+  });
+
+  it("falls back when Open-Meteo returns HTTP 200 without forecast data", async () => {
+    vi.stubGlobal("fetch", vi.fn(async (input: string) => input.includes(OM_HOST)
+      ? jsonRes({ current: { temperature_2m: null }, hourly: { time: [] } })
+      : jsonRes(metnoPayload)));
+    const res = await GET(get("lat=35.68&lon=139.69"));
+    expect(res.status).toBe(200);
+    expect(res.headers.get("x-forecast-source")).toBe("metno");
+  });
+
+  it("returns an uncached error when neither successful HTTP response contains forecast data", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => jsonRes({ properties: { timeseries: [] } })));
+    const res = await GET(get("lat=35.68&lon=139.69"));
+    expect(res.status).toBe(502);
+    expect(res.headers.get("cache-control")).toBe("no-store");
+  });
+});
+
+it("keeps credential diagnostics and skips the failing provider during its cooldown", async () => {
+  vi.useFakeTimers();
+  try {
+    const fetchMock = vi.fn(async (input: string) => input.includes(OM_HOST)
+      ? jsonRes({ error: "upstream_configuration" }, 503, {
+        "x-upstream-failure": "configuration", "x-upstream-status": "400", "retry-after": "60",
+      })
+      : jsonRes({}, 502));
+    vi.stubGlobal("fetch", fetchMock);
+    const res = await GET(get("lat=35.68&lon=139.69"));
+    expect(res.status).toBe(503);
+    expect(res.headers.get("x-upstream-failure")).toBe("configuration");
+    expect(res.headers.get("x-upstream-status")).toBe("400");
+    await GET(get("lat=35.69&lon=139.70"));
+    expect(fetchMock.mock.calls.filter(([url]) => url.includes(OM_HOST))).toHaveLength(1);
+    vi.advanceTimersByTime(60_000);
+    expect(providerAuthResponse("forecast")).toBeNull();
+  } finally {
+    vi.unstubAllGlobals();
+    vi.useRealTimers();
+  }
+});
+
+it("preserves the primary configuration failure when MET Norway is throttled", async () => {
+  vi.useFakeTimers();
+  try {
+    vi.stubGlobal("fetch", vi.fn(async (input: string) => input.includes(OM_HOST)
+      ? jsonRes({ error: "upstream_configuration" }, 503, {
+        "x-upstream-failure": "configuration", "x-upstream-status": "400", "retry-after": "60",
+      })
+      : jsonRes({ error: "rate_limited" }, 429, { "retry-after": "17" })));
+    const res = await GET(get("lat=35.68&lon=139.69"));
+    expect(res.status).toBe(429);
+    expect(res.headers.get("retry-after")).toBe("17");
+    expect(res.headers.get("x-upstream-failure")).toBe("configuration");
+    expect(res.headers.get("x-upstream-status")).toBe("400");
+    expect(await res.json()).toEqual({ error: "rate_limited" });
+  } finally {
+    vi.advanceTimersByTime(60_000);
+    providerAuthResponse("forecast");
+    vi.unstubAllGlobals();
+    vi.useRealTimers();
+  }
+});
+
+it("keeps the original age when both providers fail and the last forecast is still usable", async () => {
+  vi.useFakeTimers();
+  vi.setSystemTime(new Date("2026-06-14T12:00:00Z"));
+  const request = get("lat=35.68&lon=139.69");
+  try {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValueOnce(jsonRes(omPayload))
+      .mockImplementation(async () => jsonRes({}, 502)));
+    expect((await GET(request)).status).toBe(200);
+    vi.advanceTimersByTime(16 * 60_000);
+    const stale = await GET(request);
+    expect(stale.headers.get("x-data-source")).toBe("stale");
+    expect(stale.headers.get("x-data-checked-at")).toBe("2026-06-14T12:00:00.000Z");
+    expect(stale.headers.get("cache-control")).toBe("no-store");
+    vi.advanceTimersByTime(15 * 60_000);
+    expect((await GET(request)).status).toBe(502);
+  } finally {
+    vi.unstubAllGlobals();
+    vi.useRealTimers();
+  }
+});
+
+describe("GET /api/forecast — shared overall deadline (R4)", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it("reserves time for the fallback while both legs still share the route deadline", async () => {
+    const total = new AbortController();
+    const primary = new AbortController();
+    const timeout = vi.spyOn(AbortSignal, "timeout").mockImplementation(ms => ms === 7000 ? primary.signal : total.signal);
+    const signals: (AbortSignal | undefined)[] = [];
+    let startPrimary!: () => void;
+    let startFallback!: () => void;
+    const primaryStarted = new Promise<void>(resolve => { startPrimary = resolve; });
+    const fallbackStarted = new Promise<void>(resolve => { startFallback = resolve; });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((_input: string | URL | Request, init?: RequestInit) => {
+        const signal = init?.signal ?? undefined;
+        signals.push(signal);
+        if (signals.length === 1) startPrimary();
+        else startFallback();
+        return new Promise((_, reject) => signal?.addEventListener("abort", () => reject(signal.reason), { once: true }));
+      }),
+    );
+
+    const pending = GET(get("lat=35.68&lon=139.69&force=1"));
+    await primaryStarted;
+    primary.abort(new DOMException("Primary deadline exceeded", "TimeoutError"));
+    await fallbackStarted;
+    expect(signals[0]?.aborted).toBe(true);
+    expect(signals[1]?.aborted).toBe(false);
+    total.abort(new DOMException("Total deadline exceeded", "TimeoutError"));
+    expect((await pending).status).toBe(504);
+    expect(signals[1]?.aborted).toBe(true);
+    expect(timeout.mock.calls.map(([ms]) => ms)).toEqual([12000, 7000]);
   });
 });

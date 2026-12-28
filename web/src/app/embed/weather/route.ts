@@ -41,7 +41,12 @@ export async function GET(req: Request): Promise<Response> {
   if (!city) return fail();
   const r = { city };
   const fc = await getForecastDirect(r.city.lat, r.city.lon, 1800, r.city.timezone).catch(() => null);
-  if (!fc?.current || !Number.isFinite(fc.current.temperature)) return fail();
+  if (!fc?.current || !Number.isFinite(fc.current.temperature)) {
+    return new Response(renderWidgetError(theme), {
+      status: 503,
+      headers: { ...HEADERS, "Cache-Control": "no-store", "Retry-After": "60" },
+    });
+  }
 
   // Link the language version only where that page is indexable — a backlink into a noindex page
   // is wasted. The primary /weather page uses the same floor in every language.

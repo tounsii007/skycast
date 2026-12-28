@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { getDailyForCoords, getCurrentForCoords, getForecast } from "@/lib/open-meteo";
+import { getDailyForCoords, getCurrentForCoords, getForecast, mapRawAir } from "@/lib/open-meteo";
 import { clearRequestDedupe } from "@/lib/request-dedupe";
 
 /**
@@ -50,6 +50,12 @@ afterEach(() => {
 });
 
 describe("getJSON backoff-retry (via getCurrentForCoords)", () => {
+  it("does not retry a provider configuration cooldown", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(jsonRes(null, { status: 503, headers: { "x-circuit-open": "300" } }));
+    vi.stubGlobal("fetch", fetchMock);
+    await expect(getCurrentForCoords([1], [2])).rejects.toThrow("upstream cooling down");
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
   it("retries 429 → 429 → 200 and finally succeeds", async () => {
     vi.useFakeTimers();
     const fetchMock = vi
@@ -101,7 +107,7 @@ describe("getJSON backoff-retry (via getCurrentForCoords)", () => {
     await assertion;
   });
 
-  it("honors a numeric Retry-After header (capped at 8s) for the backoff delay", async () => {
+  it("honors a numeric Retry-After header within the retry window", async () => {
     vi.useFakeTimers();
     const fetchMock = vi
       .fn()
@@ -117,6 +123,29 @@ describe("getJSON backoff-retry (via getCurrentForCoords)", () => {
     const out = await p;
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(out[0].isDay).toBe(false);
+  });
+
+  it("does not retry before a long provider cooldown expires", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(jsonRes(null, { status: 429, headers: { "retry-after": "60" } }));
+    vi.stubGlobal("fetch", fetchMock);
+    await expect(getCurrentForCoords([1], [2])).rejects.toThrow("Request failed (429)");
+    expect(fetchMock).toHaveBeenCalledOnce();
+  });
+
+  it("enforces the overall request deadline even with a caller-provided signal", async () => {
+    const deadline = new AbortController();
+    const timeout = vi.spyOn(AbortSignal, "timeout").mockReturnValue(deadline.signal);
+    const fetchMock = vi.fn((_url: string, init?: RequestInit) => new Promise((_, reject) => {
+      init?.signal?.addEventListener("abort", () => reject(init.signal?.reason), { once: true });
+    }));
+    vi.stubGlobal("fetch", fetchMock);
+    const caller = new AbortController();
+    const request = getCurrentForCoords([1], [2], caller.signal);
+    const error = expect(request).rejects.toMatchObject({ name: "TimeoutError" });
+    deadline.abort(new DOMException("Request deadline exceeded", "TimeoutError"));
+    await error;
+    expect(timeout).toHaveBeenCalledWith(15000);
+    expect(fetchMock).toHaveBeenCalledOnce();
   });
 
   it("retries a network blip (rejected fetch) then succeeds", async () => {
@@ -352,5 +381,24 @@ describe("getForecast — WEATHERVIO backend configured (primary path)", () => {
     // backendForecast swallows its own abort into null (best-effort), but the
     // fallback route must then surface the caller's abort as a real AbortError.
     await expect(mod.getForecast(1, 2, ac.signal)).rejects.toMatchObject({ name: "AbortError" });
+  });
+});
+
+describe("mapRawAir — timezone/utc_offset", () => {
+  it("passes the zone and offset of the naive local time through verbatim", () => {
+    const air = mapRawAir({
+      timezone: "Europe/Berlin",
+      utc_offset_seconds: 3600,
+      current: { time: "2026-12-28T14:00", us_aqi: 42, pm2_5: 8, pm10: 14 },
+    });
+    expect(air.time).toBe("2026-12-28T14:00");
+    expect(air.timezone).toBe("Europe/Berlin");
+    expect(air.utcOffsetSeconds).toBe(3600);
+  });
+
+  it("omits zone/offset the source did not carry instead of inventing them", () => {
+    const air = mapRawAir({ current: { time: "2026-12-28T14:00", us_aqi: 42 } });
+    expect(air.timezone).toBeUndefined();
+    expect(air.utcOffsetSeconds).toBeUndefined();
   });
 });

@@ -11,6 +11,8 @@ import {
   solarElevationDeg,
 } from "./_metno";
 
+vi.mock("@/lib/server/weather-egress", () => ({ legacyWeatherProxy: () => false }));
+
 // ─────────────────────────────────────────────────────────────────────────────
 // STRESS suite for the MET Norway fallback solar + time math.
 //

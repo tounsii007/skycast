@@ -24,4 +24,4 @@ async function __GET(req: Request): Promise<Response> {
 }
 
 // API call counters (per endpoint + method) — see src/lib/api-stats.ts
-export const GET = withApiCounter("air", "GET", coordCached("air", 1800, __GET));
+export const GET = withApiCounter("air", "GET", coordCached("air", 900, __GET, { staleIfErrorSec: 1800 }));

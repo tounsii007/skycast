@@ -63,6 +63,11 @@ export function labelColon(label: string, value: string, lang: string): string {
   return c ? `${label}${c}${value}` : `${label}: ${value}`;
 }
 
+/** Separator for compact labels, including the French protected space. */
+export function labelSep(lang: string): string {
+  return lang.split("-")[0] === "fr" ? "\u00a0: " : ": ";
+}
+
 // ── Zahlenbereiche ──────────────────────────────────────────────────────────
 //
 // Ein Bereich zwischen zwei Zahlen wird im Japanischen mit der Wellenlinie 〜 (U+301C)

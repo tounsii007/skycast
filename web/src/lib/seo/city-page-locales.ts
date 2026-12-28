@@ -116,7 +116,7 @@ export function provenanceText(lang: PageLang, city: string): string | null {
 
 /** Localized evergreen climate intro, or null if not translated yet. English is served
  *  by cityClimateIntro() in city-climate-intro.ts and is intentionally NOT handled here. */
-export function climateIntroLocalized(lang: PageLang, name: string, country: string, lat: number, lon?: number): string | null {
+export function climateIntroLocalized(lang: PageLang, name: string, country: string, lat: number, lon?: number, forecastDays = 16): string | null {
   const d = CLIMATE_INTRO[lang];
   if (!d) return null;
   const z = climateZone(lat);
@@ -142,7 +142,7 @@ export function climateIntroLocalized(lang: PageLang, name: string, country: str
   const seasonsPool = [d.seasons, ...(d.seasonsAlt ?? [])];
   const closingPool = [d.closing, ...(d.closingAlt ?? [])];
   const seasons = fill(seasonsPool[hash(country + "|" + name) % seasonsPool.length], vars, lang);
-  const closing = fill(closingPool[hash(name + "|" + Math.round(lat * 10)) % closingPool.length], vars, lang);
+  const closing = forecastDays === 16 ? fill(closingPool[hash(name + "|" + Math.round(lat * 10)) % closingPool.length], vars, lang) : "";
   // The geography sentence is the only per-CITY unique text in the paragraph (it names the exact
   // forecast coordinate), which is why English carries one and the localized twins did not. It is
   // skipped when the caller has no longitude, so an older call site degrades instead of breaking.

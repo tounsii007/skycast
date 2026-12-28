@@ -876,6 +876,8 @@ export function softwareAppLd(opts: {
   /** Honest last editorial-change date (ISO). Emitted as dateModified so the tool node
    *  carries a freshness signal instead of none — pass CONTENT_EPOCH, not the request time. */
   dateModified?: string;
+  /** Language of the visible application description and feature names. */
+  inLanguage?: string;
 }): object {
   return {
     "@context": "https://schema.org",
@@ -891,6 +893,7 @@ export function softwareAppLd(opts: {
     provider: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
     ...(opts.features && opts.features.length ? { featureList: opts.features } : {}),
     ...(opts.dateModified ? { dateModified: opts.dateModified } : {}),
+    ...(opts.inLanguage ? { inLanguage: opts.inLanguage } : {}),
   };
 }
 

@@ -17,6 +17,14 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 300; // GSC pagination + AdSense can take a while for a daily pull
 
 const NO_STORE = { "cache-control": "no-store" };
+const SOURCES = new Set(["all", "gsc", "adsense"]);
+
+/** Accept a real UTC calendar day, and never write snapshots dated in the future. */
+function isIngestDate(value: string, now = new Date()): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const parsed = new Date(`${value}T00:00:00.000Z`);
+  return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value && value <= now.toISOString().slice(0, 10);
+}
 
 /** N days before today, UTC, as YYYY-MM-DD. */
 function daysAgo(n: number): string {
@@ -30,7 +38,14 @@ export async function POST(req: Request): Promise<Response> {
 
   const url = new URL(req.url);
   const source = url.searchParams.get("source") ?? "all";
-  const date = url.searchParams.get("date") ?? daysAgo(3);
+  const requestedDate = url.searchParams.get("date");
+  const date = requestedDate ?? daysAgo(3);
+  if (!SOURCES.has(source) || !isIngestDate(date)) {
+    return Response.json(
+      { error: "invalid_parameters", allowedSources: [...SOURCES], dateFormat: "YYYY-MM-DD (not in the future)" },
+      { status: 400, headers: NO_STORE },
+    );
+  }
   const doGsc = source === "all" || source === "gsc";
   const doAds = source === "all" || source === "adsense";
 

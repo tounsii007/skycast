@@ -48,6 +48,22 @@ describe("dedupeRequest — coalescing", () => {
     await expect(dedupeRequest("k", work)).resolves.toBe("ok");
     expect(work).toHaveBeenCalledTimes(2);
   });
+
+  it("releases a completed entry when its result window expires", async () => {
+    vi.useFakeTimers();
+    try {
+      const work = vi.fn(async () => "v");
+      await dedupeRequest("k", work);
+      expect(vi.getTimerCount()).toBe(1);
+      await vi.advanceTimersByTimeAsync(10_000);
+      expect(vi.getTimerCount()).toBe(0);
+      await dedupeRequest("k", work);
+      expect(work).toHaveBeenCalledTimes(2);
+    } finally {
+      clearRequestDedupe();
+      vi.useRealTimers();
+    }
+  });
 });
 
 describe("dedupeRequest — cancellation semantics", () => {
@@ -64,6 +80,7 @@ describe("dedupeRequest — cancellation semantics", () => {
     ac.abort();
     const work = vi.fn(async () => "v");
     await expect(dedupeRequest("k", work, ac.signal)).rejects.toMatchObject({ name: "AbortError" });
+    expect(work).not.toHaveBeenCalled();
   });
 
   // The whole point of sharing: one card unmounting must not cancel the request its

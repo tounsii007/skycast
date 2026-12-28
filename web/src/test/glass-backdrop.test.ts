@@ -48,7 +48,6 @@ describe("Glas-Weichzeichner", () => {
     const decls = [...CODE.matchAll(/(?<!-)\bbackdrop-filter\s*:\s*([^;}]+)/g)].map((m) => m[1].trim());
     expect(decls.length, "keine backdrop-filter-Deklaration gefunden").toBeGreaterThan(0);
 
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
     const lightningcss = require("lightningcss") as {
       transform: (o: { filename: string; code: Buffer; targets?: Record<string, number> }) => { code: Buffer };
     };

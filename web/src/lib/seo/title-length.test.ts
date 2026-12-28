@@ -18,7 +18,9 @@ import { titleWidth, TITLE_SUFFIX_WIDTH } from "./title-clamp";
 // The same `.length` assumption sat in app-view-meta's brand gate until v1.24.92, where it let
 // /ja/climate-risk ship 75 columns.
 const SUFFIX = TITLE_SUFFIX_WIDTH;
-const VIEWS = ["hourly", "copilot", "pro", "severe", "flight"] as const;
+// Aviation uses its native page heading: the former longer snippets advertised METAR/TAF
+// feeds the board does not provide. Do not pad a truthful title to meet a length heuristic.
+const VIEWS = ["hourly", "copilot", "pro", "severe"] as const;
 const HEADING_KEY: Record<string, string> = {
   hourly: "page.hourlyTitle",
   copilot: "page.copilotTitle",
@@ -28,7 +30,7 @@ const HEADING_KEY: Record<string, string> = {
 };
 
 describe("every configured language covers every view", () => {
-  it.each(Object.keys(VIEW_META_TITLES))("%s has all five views", (lang) => {
+  it.each(Object.keys(VIEW_META_TITLES))("%s has all configured snippet views", (lang) => {
     // A partial language would silently fall back to the short title for the missing views —
     // no error, just a wasted snippet. Either a language is in, or it is absent entirely.
     expect(Object.keys(VIEW_META_TITLES[lang]).sort()).toEqual([...VIEWS].sort());

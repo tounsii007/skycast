@@ -54,6 +54,18 @@ describe("eine Drossel antwortet 429, nicht 503", () => {
     expect(wrong, `limit_req_status mit ${wrong.join(", ")} statt 429`).toEqual([]);
   });
 
+  it("kein Auto-Reload-Loop und Retry-After an den Content-Locations", () => {
+    // Live-Befund 28.12.2026: eine Zwischenseite lud nach zwei Sekunden neu und
+    // traf damit dieselbe Drossel wieder. Eine 429-Antwort muss dem Client eine
+    // ehrliche Wartezeit geben (Retry-After), statt ihn in einen Reload-Loop zu
+    // schicken. Die Zwischenseite selbst stammt nicht aus dieser Datei — dieser
+    // Guard stellt sicher, dass sie hier auch nicht entsteht.
+    expect(CONF).not.toMatch(/http-equiv=["']?refresh["']?[^>]*content=["']?2\b/i);
+    expect(CONF).not.toMatch(/setTimeout\([^)]*location\.reload[^)]*,\s*2000\)/);
+    const retryAfter = CONF.match(/add_header Retry-After \$wv_retry_after always;/g) ?? [];
+    expect(retryAfter.length).toBeGreaterThanOrEqual(2);
+  });
+
   it("dasselbe fuer den Verbindungsdeckel, wo er gesetzt ist", () => {
     const wrong = [...CONF.matchAll(/limit_conn_status\s+(\d+);/g)]
       .map((m) => m[1])

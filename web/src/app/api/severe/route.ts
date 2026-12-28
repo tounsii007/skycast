@@ -8,6 +8,7 @@
 import { withApiCounter } from "@/lib/api-stats";
 import { OM, clampLat, clampLon, jsonError, proxyJsonResilient } from "../_upstream";
 import { severeQuery } from "@/lib/severe-fields";
+import { coordCached } from "@/lib/server/api-cache";
 
 async function __GET(req: Request): Promise<Response> {
   const url = new URL(req.url);
@@ -23,4 +24,4 @@ async function __GET(req: Request): Promise<Response> {
 }
 
 // API call counters (per endpoint + method) — see src/lib/api-stats.ts
-export const GET = withApiCounter("severe", "GET", __GET);
+export const GET = withApiCounter("severe", "GET", coordCached("severe", 60, __GET, { staleIfErrorSec: 1800 }));

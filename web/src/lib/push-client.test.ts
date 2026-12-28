@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { urlBase64ToUint8Array, pushSupported, notificationPermission } from "./push-client";
 
 const bytes = (a: number[]) => Uint8Array.from(a);
@@ -58,4 +58,31 @@ describe("capability guards", () => {
     const p = notificationPermission();
     expect(["default", "granted", "denied", "unsupported"]).toContain(p);
   });
+});
+
+it("keeps browser credentials available for a retry until server-side removal succeeds", async () => {
+  const credentials = { endpoint: "https://fcm.googleapis.com/fixture", keys: { p256dh: "fixture-key", auth: "fixture-auth" } };
+  const unsubscribe = vi.fn(async () => true);
+  const getSubscription = vi.fn(async () => ({ toJSON: () => credentials, unsubscribe }));
+  Object.defineProperty(navigator, "serviceWorker", {
+    configurable: true, value: { ready: Promise.resolve({ pushManager: { getSubscription } }) },
+  });
+  const post = vi.fn().mockResolvedValueOnce(Response.json({ ok: false }, { status: 503 })).mockResolvedValueOnce(Response.json({ ok: true }));
+  vi.stubGlobal("PushManager", class {});
+  vi.stubGlobal("Notification", class {});
+  vi.stubGlobal("fetch", post);
+  vi.stubEnv("NEXT_PUBLIC_VAPID_PUBLIC_KEY", "fixture-public");
+  vi.resetModules();
+  try {
+    const { unsubscribeFromPush } = await import("./push-client");
+    expect(await unsubscribeFromPush()).toBe(false);
+    expect(unsubscribe).not.toHaveBeenCalled();
+    expect(await unsubscribeFromPush()).toBe(true);
+    expect(post).toHaveBeenNthCalledWith(2, "/api/push/unsubscribe", expect.objectContaining({ body: JSON.stringify({ subscription: credentials }) }));
+    expect(unsubscribe).toHaveBeenCalledOnce();
+  } finally {
+    Reflect.deleteProperty(navigator, "serviceWorker");
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+  }
 });

@@ -16,6 +16,7 @@ import { detectIpLocation, IP_FALLBACK_NAME } from "./geo-ip";
 import { settleLocation } from "./location-gate";
 import { primeForecast } from "./hooks";
 import { useLocale } from "./i18n";
+import { mergeFavorites, readSavedPlace } from "./favorites-backup";
 
 const DEFAULT_PLACE: GeoPlace = {
   id: 5391959,
@@ -41,6 +42,7 @@ interface LocationState {
   favorites: GeoPlace[];
   // Star toggle: add the place to favorites if absent, remove it if present.
   toggleFavorite: (p: GeoPlace) => void;
+  importFavorites: (places: GeoPlace[]) => void;
   // Whether a place id is currently starred (drives the glowing star UI).
   isFavorite: (id: number) => boolean;
   units: UnitSystem;
@@ -60,6 +62,26 @@ const UNITS_KEY = "weathervio.units";
 const RECENT_KEY = "weathervio.recents";
 // Starred favorites — persisted separately from the search history.
 const FAVORITES_KEY = "weathervio.favorites";
+
+function readStoredJson(key: string): unknown {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function readStoredPlaces(key: string): GeoPlace[] {
+  const items = readStoredJson(key);
+  if (!Array.isArray(items)) return [];
+  return items.map(readSavedPlace).filter(place => place !== null);
+}
+
+function persistFavorites(places: GeoPlace[]): GeoPlace[] {
+  try { localStorage.setItem(FAVORITES_KEY, JSON.stringify(places)); } catch {}
+  return places;
+}
 
 // The three regions that use US-customary/imperial units for weather: the
 // United States, Liberia and Myanmar. Everywhere else defaults to metric.
@@ -158,7 +180,9 @@ async function resolveFinalPlace(ip: GeoPlace, code: string, signal: AbortSignal
   return out;
 }
 
-export function LocationProvider({ children }: { children: ReactNode }) {
+export function LocationProvider({ children, primeLegacyWeather = true }: {
+  children: ReactNode; primeLegacyWeather?: boolean;
+}) {
   const [place, setPlaceState] = useState<GeoPlace>(DEFAULT_PLACE);
   // Stays false (→ header shows a placeholder, never the SF default) until a real
   // place lands from localStorage / IP / device geolocation. SSR + first client
@@ -183,17 +207,9 @@ export function LocationProvider({ children }: { children: ReactNode }) {
     // here rather than inside the microtask below: it decides whether the IP lookup runs at
     // all, and that decision must be made before the request is started. Parsed defensively —
     // corrupt storage falls through to detection instead of stranding the session.
-    let savedPlace: GeoPlace | null = null;
-    try {
-      const raw = localStorage.getItem(PLACE_KEY);
-      const p = raw ? (JSON.parse(raw) as GeoPlace) : null;
-      if (p && typeof p.latitude === "number" && typeof p.longitude === "number") savedPlace = p;
-    } catch {
-      /* corrupt storage → treat as "no saved place" */
-    }
+    const savedPlace = readSavedPlace(readStoredJson(PLACE_KEY));
     queueMicrotask(() => {
-    if (cancelled) return;
-    try {
+      if (cancelled) return;
       if (savedPlace) {
         setPlaceState(savedPlace);
         setResolved(true); // a saved place is a real place → reveal it immediately
@@ -203,18 +219,11 @@ export function LocationProvider({ children }: { children: ReactNode }) {
       // derive the initial default from the locale/region (US, LR, MM →
       // imperial, else metric). Computed here in the mount effect so it stays
       // SSR-safe and never triggers a hydration mismatch.
-      const u = localStorage.getItem(UNITS_KEY);
-      if (u === "metric" || u === "imperial") setUnitsState(u);
-      else setUnitsState(localeDefaultUnits());
-      const r = localStorage.getItem(RECENT_KEY);
-      if (r) setRecents(JSON.parse(r));
-      // Hydrate starred favorites the same SSR-safe way (mount effect only, so
-      // the server render and first client render agree → no hydration mismatch).
-      const f = localStorage.getItem(FAVORITES_KEY);
-      if (f) setFavorites(JSON.parse(f));
-    } catch {
-      /* ignore corrupt storage */
-    }
+      let units: string | null = null;
+      try { units = localStorage.getItem(UNITS_KEY); } catch { /* storage blocked */ }
+      setUnitsState(units === "metric" || units === "imperial" ? units : localeDefaultUnits());
+      setRecents(readStoredPlaces(RECENT_KEY));
+      setFavorites(readStoredPlaces(FAVORITES_KEY));
     });
 
     const ctrl = new AbortController();
@@ -268,7 +277,7 @@ export function LocationProvider({ children }: { children: ReactNode }) {
       // together — no anchor temperature briefly showing under the new city). Bounded
       // by a 2.5 s cap so a slow/rate-limited forecast never blocks the reveal: on a
       // miss, useForecast fetches normally on reveal (busy-gate keeps the anchor).
-      await Promise.race([
+      if (primeLegacyWeather) await Promise.race([
         primeForecast(finalPlace.latitude, finalPlace.longitude, finalPlace.timezone, ctrl.signal),
         new Promise((resolve) => setTimeout(resolve, 2500)),
       ]);
@@ -411,11 +420,11 @@ export function LocationProvider({ children }: { children: ReactNode }) {
     setFavorites((prev) => {
       const exists = prev.some((x) => x.id === p.id);
       const next = exists ? prev.filter((x) => x.id !== p.id) : [p, ...prev];
-      try {
-        localStorage.setItem(FAVORITES_KEY, JSON.stringify(next));
-      } catch {}
-      return next;
+      return persistFavorites(next);
     });
+  }, []);
+  const importFavorites = useCallback((places: GeoPlace[]) => {
+    setFavorites((previous) => persistFavorites(mergeFavorites(previous, places)));
   }, []);
 
   const isFavorite = useCallback((id: number) => favorites.some((x) => x.id === id), [favorites]);
@@ -427,13 +436,14 @@ export function LocationProvider({ children }: { children: ReactNode }) {
       recents,
       favorites,
       toggleFavorite,
+      importFavorites,
       isFavorite,
       units,
       setUnits,
       toggleUnits: () => setUnits(units === "metric" ? "imperial" : "metric"),
       resolved,
     }),
-    [place, setPlace, recents, favorites, toggleFavorite, isFavorite, units, setUnits, resolved],
+    [place, setPlace, recents, favorites, toggleFavorite, importFavorites, isFavorite, units, setUnits, resolved],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

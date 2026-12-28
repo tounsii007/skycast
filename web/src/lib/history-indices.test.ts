@@ -28,6 +28,11 @@ describe("longestDryStreak", () => {
     expect(longestDryStreak([3, 4].map((mm, i) => day(i, mm)))).toBeNull();
     expect(longestDryStreak([])).toBeNull();
   });
+
+  it("unterbricht Trockenstrecken bei fehlendem Niederschlagswert und fehlendem Kalendertag", () => {
+    const d = [day(0, 0), { ...day(1, 0), precipitationSum: null }, day(2, 0), day(4, 0), day(5, 0)];
+    expect(longestDryStreak(d)).toEqual({ from: 3, to: 4, days: 2 });
+  });
 });
 
 describe("longestWetStreak", () => {

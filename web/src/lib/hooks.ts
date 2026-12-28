@@ -1,14 +1,17 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { getAirQuality, getBriefsForCoords, getForecast, type CurrentBrief } from "./open-meteo";
 import { getHistory, type History } from "./history";
 import { getFlugwetter, type Flugwetter } from "./flugwetter";
 import { getSevere, type Severe } from "./severe";
 import { type Climate } from "./climate";
 import { getLongrange, type Longrange } from "./longrange";
-import { lkgGet, lkgSet } from "./lkg";
+import { isLastKnownGoodTimestamp, lkgGet, lkgSet } from "./lkg";
 import { useLocationGate } from "./location-gate";
+import { useLegacyWeatherRequests } from "./legacy-weather-requests";
+import { safeTimeZone } from "./intl-cache";
+import { DEFAULT_WEATHER_RETRY_MS, exampleForecast, WeatherRateLimitError } from "./example-weather";
 import type { Destination } from "./travel-data";
 import type { AirQuality, Forecast } from "./types";
 
@@ -30,6 +33,7 @@ interface AsyncState<T> {
 
 /** ~60s freshness window — matches the same-origin routes' s-maxage. */
 const MEM_TTL_MS = 60_000;
+const MAX_MEMORY_ENTRIES = 96;
 
 interface MemEntry<T> {
   data: T;
@@ -38,8 +42,7 @@ interface MemEntry<T> {
 
 const memCache = new Map<string, MemEntry<unknown>>();
 
-/** Read a still-fresh entry for `key`, or null when absent/expired (expired
- *  entries are evicted on read so the map can't grow unbounded for dead cities). */
+/** Read a still-fresh entry for `key` and evict expired entries on read. */
 function memGet<T>(key: string): T | null {
   const hit = memCache.get(key);
   if (!hit) return null;
@@ -52,6 +55,11 @@ function memGet<T>(key: string): T | null {
 
 /** Store/refresh the entry for `key` with the current timestamp. */
 function memSet<T>(key: string, data: T): void {
+  memCache.delete(key);
+  if (memCache.size >= MAX_MEMORY_ENTRIES) {
+    const oldest = memCache.keys().next().value;
+    if (oldest !== undefined) memCache.delete(oldest);
+  }
   memCache.set(key, { data, ts: Date.now() });
 }
 
@@ -65,8 +73,13 @@ export interface StaleForecast {
   ts: number;
 }
 
+export type WeatherErrorKind = "rate_limited" | "timeout" | "upstream";
+
 export type ForecastResult = AsyncState<Forecast> & {
   retry: () => void;
+  /** Epoch ms of the scheduled auto-retry while `error` is set, if any. */
+  retryAt?: number;
+  errorKind?: WeatherErrorKind;
   /** Cached last-successful forecast for the active coordinate, present only
    *  while `error` is set and a cache entry exists. */
   stale: StaleForecast | null;
@@ -99,6 +112,13 @@ function persistForecast(entry: CachedForecast): void {
   }
 }
 
+function rememberForecast(memKey: string, coordKey: string, forecast: Forecast): void {
+  if (forecast.example || forecast.provenance?.status === "stale") return;
+  memSet(memKey, forecast);
+  const checkedAt = Date.parse(forecast.provenance?.checkedAt ?? "");
+  persistForecast({ coordKey, forecast, ts: Number.isFinite(checkedAt) ? checkedAt : Date.now() });
+}
+
 /** Read the cached forecast, returning it only when it matches `coordKey`
  *  (we never show another city's data). Client-only, best-effort. */
 function readCachedForecast(coordKey: string): StaleForecast | null {
@@ -109,10 +129,13 @@ function readCachedForecast(coordKey: string): StaleForecast | null {
     const parsed = JSON.parse(raw) as Partial<CachedForecast>;
     if (
       parsed.coordKey === coordKey &&
-      parsed.forecast &&
-      typeof parsed.ts === "number"
+      parsed.forecast && !parsed.forecast.example &&
+      Number.isFinite(parsed.forecast.current?.temperature) &&
+      Array.isArray(parsed.forecast.hourly) &&
+      Array.isArray(parsed.forecast.daily) &&
+      isLastKnownGoodTimestamp(parsed.ts)
     ) {
-      return { forecast: parsed.forecast as Forecast, ts: parsed.ts };
+      return { forecast: parsed.forecast, ts: parsed.ts };
     }
   } catch {
     /* ignore corrupt storage */
@@ -153,8 +176,9 @@ function readCachedAir(coordKey: string): StaleAir | null {
     const raw = localStorage.getItem(LAST_AIR_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Partial<CachedAir>;
-    if (parsed.coordKey === coordKey && parsed.air && typeof parsed.ts === "number") {
-      return { air: parsed.air as AirQuality, ts: parsed.ts };
+    if (parsed.coordKey === coordKey && parsed.air && Number.isFinite(parsed.air.aqi) &&
+        parsed.air.pollen && isLastKnownGoodTimestamp(parsed.ts)) {
+      return { air: parsed.air, ts: parsed.ts };
     }
   } catch {
     /* ignore corrupt storage */
@@ -179,35 +203,42 @@ export async function primeForecast(
   signal?: AbortSignal,
 ): Promise<Forecast | null> {
   const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
-  const memKey = `forecast:${key}`;
+  const zone = safeTimeZone(tz);
+  const memKey = `forecast:${key}:${zone ?? ""}`;
   const cached = memGet<Forecast>(memKey);
   if (cached) return cached;
   try {
-    const data = await getForecast(lat, lon, signal, tz);
-    memSet(memKey, data);
-    persistForecast({ coordKey: key, forecast: data, ts: Date.now() });
+    const data = await getForecast(lat, lon, signal, zone);
+    rememberForecast(memKey, key, data);
     return data;
   } catch {
     return null;
   }
 }
 
+function useRetryAt(retryAt: number | undefined, retry: () => void) {
+  useEffect(() => {
+    if (retryAt === undefined) return;
+    const delay = Math.min(2_147_483_647, Math.max(0, retryAt - Date.now()));
+    const timer = setTimeout(retry, delay);
+    return () => clearTimeout(timer);
+  }, [retry, retryAt]);
+}
+
 export function useForecast(lat: number, lon: number, tz?: string, initial?: Forecast): ForecastResult {
   const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
-  const memKey = `forecast:${key}`;
+  const zone = safeTimeZone(tz);
+  const memKey = `forecast:${key}:${zone ?? ""}`;
   // A server-provided seed for THIS coordinate (the homepage anchor) → start resolved, so the hero
   // paints server-side instead of skeletoning until the client fetch returns. The initializer runs
   // identically on server + first client render, so there is no hydration mismatch.
-  const seedMatches = initial != null && `${initial.latitude.toFixed(3)},${initial.longitude.toFixed(3)}` === key;
-  const [state, setState] = useState<AsyncState<Forecast>>(
-    seedMatches ? { data: initial!, loading: false, error: null } : { data: null, loading: true, error: null },
-  );
-  // Last-known-good forecast for the active coordinate, exposed when the live
-  // fetch errors (stale-while-error). Hydrated from localStorage in the effect.
-  const [stale, setStale] = useState<StaleForecast | null>(null);
+  const seedMatches = initial != null && !initial.example && initial.provenance?.status !== "stale" &&
+    (!zone || initial.timezone === zone) && `${initial.latitude.toFixed(3)},${initial.longitude.toFixed(3)}` === key;
+  const [state, setState] = useState<AsyncState<Forecast> & { key: string; stale: StaleForecast | null; retryAt?: number; errorKind?: WeatherErrorKind }>({
+    key: memKey, data: seedMatches ? initial : null, loading: !seedMatches, error: null, stale: null,
+  });
   // Bumped by retry() to re-run the effect for the same coordinates.
   const [nonce, setNonce] = useState(0);
-  const lastKey = useRef("");
 
   const deferred = useLocationGate(lat, lon);
   useEffect(() => {
@@ -224,45 +255,67 @@ export function useForecast(lat: number, lon: number, tz?: string, initial?: For
     // user-driven retry always refetches.
     const cached = memGet<Forecast>(memKey);
     if (cached) {
-      lastKey.current = key;
-      setStale(null);
-      setState({ data: cached, loading: false, error: null });
+      setState({ key: memKey, data: cached, loading: false, error: null, stale: null });
       return;
     }
-    setState((s) => ({ ...s, loading: true, error: null }));
-    getForecast(lat, lon, ctrl.signal, tz)
+    setState((s) => ({ key: memKey, data: s.key === memKey ? s.data : null, loading: true, error: null, stale: null }));
+    getForecast(lat, lon, ctrl.signal, zone)
       .then((data) => {
-        lastKey.current = key;
-        const ts = Date.now();
-        // Cache the fresh forecast (in-memory TTL + localStorage last-known-good)
-        // and clear any stale fallback — the live data is now authoritative.
-        memSet(memKey, data);
-        persistForecast({ coordKey: key, forecast: data, ts });
-        setStale(null);
-        setState({ data, loading: false, error: null });
+        if (ctrl.signal.aborted) return;
+        if (data.provenance?.status === "stale") {
+          if (data.provenance.rateLimitedForMs !== undefined) {
+            throw new WeatherRateLimitError("rate_limited", data.provenance.rateLimitedForMs);
+          }
+          const stale = { forecast: data, ts: Date.parse(data.provenance.checkedAt) };
+          const retryAt = Date.now() + DEFAULT_WEATHER_RETRY_MS;
+          setState(previous => previous.key === memKey && previous.data?.example
+            ? { ...previous, loading: false, retryAt }
+            : { key: memKey, data: null, loading: false, error: "upstream_unavailable", stale, retryAt, errorKind: "upstream" as const });
+          return;
+        }
+        rememberForecast(memKey, key, data);
+        setState({ key: memKey, data, loading: false, error: null, stale: null });
       })
       .catch((e: unknown) => {
         if (ctrl.signal.aborted) return;
-        // On failure, surface the last good forecast for this coordinate (if
-        // any) so consumers can show stale data alongside the error/retry.
-        setStale(readCachedForecast(key));
-        setState({
+        const now = Date.now();
+        const limited = e instanceof WeatherRateLimitError;
+        const sample = limited ? exampleForecast(lat, lon, zone, now) : null;
+        const retryAt = now + Math.max(15_000, limited ? e.retryAfterMs : DEFAULT_WEATHER_RETRY_MS);
+        const message = e instanceof Error ? e.message : "Failed to load forecast";
+        const errorKind: WeatherErrorKind = limited
+          ? "rate_limited"
+          : /timeout|timed out|abort/i.test(message) ? "timeout" : "upstream";
+        // Auto-retry auch im normalen Fehlerpfad (nicht nur Example/Rate-Limit):
+        // retryAt respektiert 429/Circuit über WeatherRateLimitError.retryAfterMs
+        // bzw. DEFAULT_WEATHER_RETRY_MS als Backoff-Boden.
+        const fallback = {
+          key: memKey,
           data: null,
           loading: false,
-          error: e instanceof Error ? e.message : "Failed to load forecast",
+          error: message,
+          stale: readCachedForecast(key),
+          retryAt,
+          errorKind,
+        };
+        setState(previous => {
+          const example = sample ?? (previous.key === memKey && previous.data?.example ? previous.data : null);
+          return example ? { key: memKey, data: example, loading: false, error: null, stale: null, retryAt } : fallback;
         });
       });
     });
     return () => ctrl.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [deferred, key, nonce]);
+  }, [deferred, memKey, nonce]);
 
   const retry = useCallback(() => {
     // Drop any cached entry so the re-run fetches fresh data, not the stale hit.
     memCache.delete(memKey);
     setNonce((n) => n + 1);
   }, [memKey]);
-  return { ...state, retry, stale };
+  useRetryAt(state.key === memKey ? state.retryAt : undefined, retry);
+  if (state.key !== memKey) return { data: null, loading: true, error: null, retry, stale: null };
+  return { data: state.data, loading: state.loading, error: state.error, retry, stale: state.stale, retryAt: state.retryAt, errorKind: state.errorKind };
 }
 
 export interface DestBrief {
@@ -279,52 +332,57 @@ export interface DestBrief {
 export function useDestinationBriefs(dests: Destination[]): {
   data: DestBrief[];
   loading: boolean;
+  rateLimited: boolean;
 } {
-  const [data, setData] = useState<DestBrief[]>([]);
-  const [loading, setLoading] = useState(true);
-  const key = dests.map((d) => `${d.lat},${d.lon}`).join("|");
+  const enabled = useLegacyWeatherRequests();
+  const [batch, setBatch] = useState<{ key: string; briefs: CurrentBrief[]; retryAt?: number } | null>(null);
+  const [nonce, setNonce] = useState(0);
+  const key = enabled ? dests.map((d) => `${d.lat},${d.lon}`).join("|") : "";
   const memKey = `briefs:${key}`;
+  const retry = useCallback(() => setNonce(n => n + 1), []);
+  const retryAt = batch?.key === key ? batch.retryAt : undefined;
+  useRetryAt(retryAt, retry);
 
   useEffect(() => {
+    if (!key) return;
     const ctrl = new AbortController();
     queueMicrotask(() => {
-    if (ctrl.signal.aborted) return;
-    // Reuse a still-fresh batched result for this exact destination set instead
-    // of re-firing the (heavy, multi-coordinate) /api/briefs request on remount.
-    const cached = memGet<DestBrief[]>(memKey);
-    if (cached) {
-      setData(cached);
-      setLoading(false);
-      return;
-    }
-    setLoading(true);
-    const lats = dests.map((d) => d.lat);
-    const lons = dests.map((d) => d.lon);
-    getBriefsForCoords(lats, lons, ctrl.signal)
-      .then((briefs) => {
-        if (ctrl.signal.aborted) return;
-        // The brief array is index-aligned with `dests`; pair each back to its
-        // destination. A short/over-long array (partial upstream) is tolerated —
-        // only positions present in BOTH survive.
-        const rows: DestBrief[] = [];
-        for (let i = 0; i < dests.length && i < briefs.length; i++) {
-          rows.push({ dest: dests[i], brief: briefs[i] });
-        }
-        memSet(memKey, rows);
-        setData(rows);
-        setLoading(false);
-      })
-      .catch(() => {
-        if (ctrl.signal.aborted) return;
-        setData([]);
-        setLoading(false);
-      });
+      if (ctrl.signal.aborted) return;
+      const cached = memGet<CurrentBrief[]>(memKey);
+      if (cached) {
+        setBatch({ key, briefs: cached });
+        return;
+      }
+      const lats = dests.map(d => d.lat);
+      const lons = dests.map(d => d.lon);
+      getBriefsForCoords(lats, lons, ctrl.signal)
+        .then(briefs => {
+          if (ctrl.signal.aborted) return;
+          memSet(memKey, briefs);
+          setBatch({ key, briefs });
+        })
+        .catch((error: unknown) => {
+          if (ctrl.signal.aborted) return;
+          const limited = error instanceof WeatherRateLimitError;
+          const nextRetry = Date.now() + Math.max(15_000, limited ? error.retryAfterMs : DEFAULT_WEATHER_RETRY_MS);
+          setBatch(previous => ({ key, briefs: [],
+            retryAt: limited || (previous?.key === key && previous.retryAt !== undefined) ? nextRetry : undefined }));
+        });
     });
     return () => ctrl.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key]);
+  }, [key, nonce]);
 
-  return { data, loading };
+  const data = useMemo(() => {
+    const rows: DestBrief[] = [];
+    if (key && batch?.key === key) {
+      for (let i = 0; i < dests.length && i < batch.briefs.length; i++) {
+        rows.push({ dest: dests[i], brief: batch.briefs[i] });
+      }
+    }
+    return rows;
+  }, [batch, dests, key]);
+  return { data, loading: Boolean(key) && batch?.key !== key, rateLimited: retryAt !== undefined };
 }
 
 export type HistoryResult = AsyncState<History> & { retry: () => void };
@@ -363,6 +421,7 @@ export function useHistory(lat: number, lon: number, days = 30): HistoryResult {
     setState((s) => ({ ...s, loading: true, error: null }));
     getHistory(lat, lon, days, ctrl.signal)
       .then((data) => {
+        if (ctrl.signal.aborted) return;
         memSet(memKey, data);
         setState({ data, loading: false, error: null });
       })
@@ -423,6 +482,7 @@ export function useFlugwetter(lat: number, lon: number): FlugwetterResult {
     setState((s) => ({ ...s, loading: true, error: null }));
     getFlugwetter(lat, lon, ctrl.signal)
       .then((data) => {
+        if (ctrl.signal.aborted) return;
         memSet(memKey, data);
         lkgSet(memKey, data);
         setStaleTs(null);
@@ -455,7 +515,7 @@ export function useFlugwetter(lat: number, lon: number): FlugwetterResult {
   return { ...state, retry, staleTs };
 }
 
-export type SevereResult = AsyncState<Severe> & { retry: () => void; staleTs: number | null };
+export type SevereResult = AsyncState<Severe> & { retry: () => void; staleTs: number | null; retryAt?: number };
 
 /** Load the Unwetter-Zentrale (severe) brief for a coordinate. Mirrors
  *  useFlugwetter: per-coord TTL cache (namespaced `severe:`), AbortController,
@@ -464,6 +524,7 @@ export type SevereResult = AsyncState<Severe> & { retry: () => void; staleTs: nu
 export function useSevere(lat: number, lon: number): SevereResult {
   const [state, setState] = useState<AsyncState<Severe>>({ data: null, loading: true, error: null });
   const [staleTs, setStaleTs] = useState<number | null>(null);
+  const [retryAt, setRetryAt] = useState<number | undefined>(undefined);
   const [nonce, setNonce] = useState(0);
   const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
   const memKey = `severe:${key}`;
@@ -484,6 +545,13 @@ export function useSevere(lat: number, lon: number): SevereResult {
     setState((s) => ({ ...s, loading: true, error: null }));
     getSevere(lat, lon, ctrl.signal)
       .then((data) => {
+        if (ctrl.signal.aborted) return;
+        setRetryAt(undefined); 
+        if (data.provenance?.status === "stale") {
+          setStaleTs(Date.parse(data.provenance.checkedAt));
+          setState({ data, loading: false, error: null });
+          return;
+        }
         memSet(memKey, data);
         lkgSet(memKey, data);
         setStaleTs(null);
@@ -498,6 +566,8 @@ export function useSevere(lat: number, lon: number): SevereResult {
           return;
         }
         setStaleTs(null);
+        // Auto-Retry wie useForecast; 429-Wartezeit respektieren.
+        setRetryAt(Date.now() + Math.max(15_000, e instanceof WeatherRateLimitError ? e.retryAfterMs : DEFAULT_WEATHER_RETRY_MS));
         setState({ data: null, loading: false, error: e instanceof Error ? e.message : "Failed to load severe weather" });
       });
     });
@@ -507,9 +577,11 @@ export function useSevere(lat: number, lon: number): SevereResult {
 
   const retry = useCallback(() => {
     memCache.delete(memKey);
+    setRetryAt(undefined);
     setNonce((n) => n + 1);
   }, [memKey]);
-  return { ...state, retry, staleTs };
+  useRetryAt(retryAt, retry);
+  return { ...state, retry, staleTs, retryAt };
 }
 
 export type ClimateResult = AsyncState<Climate> & {
@@ -661,6 +733,7 @@ export function useLongrange(lat: number, lon: number): LongrangeResult {
     setState((s) => ({ ...s, loading: true, error: null }));
     getLongrange(lat, lon, ctrl.signal)
       .then((data) => {
+        if (ctrl.signal.aborted) return;
         memSet(memKey, data);
         lkgSet(memKey, data);
         setStaleTs(null);
@@ -690,23 +763,24 @@ export function useLongrange(lat: number, lon: number): LongrangeResult {
 }
 
 export function useAirQuality(lat: number, lon: number): AirQualityResult {
-  const [state, setState] = useState<AsyncState<AirQuality>>({
+  const enabled = useLegacyWeatherRequests();
+  const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
+  const memKey = `air:${key}`;
+  const [state, setState] = useState<AsyncState<AirQuality> & { key: string; stale: StaleAir | null }>({
+    key,
     data: null,
     loading: true,
     error: null,
+    stale: null,
   });
-  // Last-known-good air quality, exposed when the live fetch errors so a card
-  // can render stale data instead of a frozen skeleton (mirrors useForecast).
-  const [stale, setStale] = useState<StaleAir | null>(null);
   // Bumped by retry() to re-run the effect for the same coordinates.
   const [nonce, setNonce] = useState(0);
-  const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
-  const memKey = `air:${key}`;
 
   const deferred = useLocationGate(lat, lon);
   useEffect(() => {
     // Wait for the real location — never fetch for the placeholder (see useLocationGate).
     if (deferred) return;
+    if (!enabled) return;
     const ctrl = new AbortController();
     queueMicrotask(() => {
     if (ctrl.signal.aborted) return;
@@ -714,39 +788,51 @@ export function useAirQuality(lat: number, lon: number): AirQualityResult {
     // instead of re-hitting /api/air. retry() evicts first, so it always refetches.
     const cached = memGet<AirQuality>(memKey);
     if (cached) {
-      setStale(null);
-      setState({ data: cached, loading: false, error: null });
+      setState({ key, data: cached, loading: false, error: null, stale: null });
       return;
     }
-    setState((s) => ({ ...s, loading: true, error: null }));
+    setState((s) => ({ key, data: s.key === key ? s.data : null, loading: true, error: null, stale: null }));
     getAirQuality(lat, lon, ctrl.signal)
       .then((data) => {
+        if (ctrl.signal.aborted) return;
+        if (data.availability?.aqi === false && data.availability.pollen === false) {
+          throw new Error("air_data_unavailable");
+        }
+        if (data.provenance?.status === "stale") {
+          setState({ key, data: null, loading: false, error: "air_data_stale",
+            stale: { air: data, ts: Date.parse(data.provenance.checkedAt) } });
+          return;
+        }
         // Cache the fresh value (in-memory TTL + localStorage last-known-good)
         // and clear any stale fallback.
         memSet(memKey, data);
-        persistAir({ coordKey: key, air: data, ts: Date.now() });
-        setStale(null);
-        setState({ data, loading: false, error: null });
+        const checkedAt = Date.parse(data.provenance?.checkedAt ?? "");
+        persistAir({ coordKey: key, air: data, ts: Number.isFinite(checkedAt) ? checkedAt : Date.now() });
+        setState({ key, data, loading: false, error: null, stale: null });
       })
       .catch((e: unknown) => {
         if (ctrl.signal.aborted) return;
         // On failure, surface the last good air quality for this coordinate (if
         // any) so the card can show stale data alongside an error/retry.
-        setStale(readCachedAir(key));
         setState({
+          key,
           data: null,
           loading: false,
           error: e instanceof Error ? e.message : "Failed to load air quality",
+          stale: readCachedAir(key),
         });
       });
     });
     return () => ctrl.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [deferred, key, nonce]);
+  }, [deferred, enabled, key, nonce]);
 
   const retry = useCallback(() => {
+    if (!enabled) return;
     memCache.delete(memKey);
     setNonce((n) => n + 1);
-  }, [memKey]);
-  return { ...state, retry, stale };
+  }, [enabled, memKey]);
+  if (!enabled) return { data: null, loading: false, error: "air_data_unavailable", retry, stale: null };
+  if (state.key !== key) return { data: null, loading: true, error: null, retry, stale: null };
+  return { data: state.data, loading: state.loading, error: state.error, retry, stale: state.stale };
 }

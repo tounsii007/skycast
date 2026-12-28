@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ssrFetch, UpstreamUnavailableError, __resetUpstreamState, __setUpstreamClock } from "./upstream";
 
+vi.mock("./weather-egress", () => ({ legacyWeatherProxy: () => false }));
+
 // Exercises the audit-critical hardening: the circuit breaker (repeated upstream failures
 // short-circuit to a fast throw instead of each paying the timeout) and the success/reset path.
 // Concurrency + timeout are env-tuned module constants; here we drive the breaker via a mocked
@@ -10,6 +12,21 @@ const OK = () => new Response("{}", { status: 200, headers: { "content-type": "a
 const R429 = () => new Response("rate", { status: 429 });
 
 describe("ssrFetch — upstream hardening", () => {
+  it("stops repeating invalid credentials across coordinates and recovers after cooldown", async () => {
+    vi.useFakeTimers();
+    try {
+      const mock = vi.fn(async () => Response.json({ reason: "The supplied API key is invalid." }, { status: 400 }));
+      vi.stubGlobal("fetch", mock);
+      const url = "https://satellite-api.open-meteo.com/v1/archive";
+      expect((await ssrFetch(url + "?latitude=1")).status).toBe(503);
+      expect((await ssrFetch(url + "?latitude=2")).status).toBe(503);
+      expect(mock).toHaveBeenCalledTimes(1);
+      vi.advanceTimersByTime(300_000);
+      mock.mockImplementation(async () => Response.json({ current: {} }));
+      expect((await ssrFetch(url + "?latitude=2")).status).toBe(200);
+      expect(mock).toHaveBeenCalledTimes(2);
+    } finally { vi.useRealTimers(); }
+  });
   let now = 1_000_000;
   beforeEach(() => {
     now = 1_000_000;
@@ -20,6 +37,13 @@ describe("ssrFetch — upstream hardening", () => {
     vi.unstubAllGlobals();
     __setUpstreamClock(null);
     __resetUpstreamState();
+  });
+
+  it("preserves an unrelated 400 response body for its caller", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("latitude is invalid", { status: 400 })));
+    const response = await ssrFetch("https://marine-api.open-meteo.com/v1/marine?bad-coordinate");
+    expect(response.status).toBe(400);
+    expect(await response.text()).toBe("latitude is invalid");
   });
 
   it("passes a successful response straight through", async () => {

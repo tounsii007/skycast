@@ -32,6 +32,7 @@ interface Entry {
   refs: number;
   /** Set once the promise settles; until then the entry is "in flight" and always reused. */
   settledAt?: number;
+  expiryTimer?: ReturnType<typeof setTimeout>;
 }
 
 const entries = new Map<string, Entry>();
@@ -101,6 +102,7 @@ export function dedupeRequest<T>(
   work: (signal: AbortSignal) => Promise<T>,
   signal?: AbortSignal,
 ): Promise<T> {
+  if (signal?.aborted) return Promise.reject(abortError());
   // HARD SERVER GUARD. This map lives at module scope, which in the browser means "per tab"
   // (exactly what we want) but on the server would mean "shared by every visitor of every
   // request" — one person's coordinates could then be served to the next. Server-side there
@@ -115,12 +117,18 @@ export function dedupeRequest<T>(
     if (hit.settledAt === undefined) hit.refs += 1;
     return attach<T>(key, hit, signal);
   }
+  if (hit?.expiryTimer !== undefined) clearTimeout(hit.expiryTimer);
 
   const controller = new AbortController();
   const entry: Entry = { promise: undefined as unknown as Promise<unknown>, controller, refs: 1 };
   entry.promise = work(controller.signal).then(
     (v) => {
       entry.settledAt = Date.now();
+      if (entries.get(key) === entry) {
+        entry.expiryTimer = setTimeout(() => {
+          if (entries.get(key) === entry) entries.delete(key);
+        }, RESULT_TTL_MS);
+      }
       return v;
     },
     (e) => {
@@ -159,5 +167,6 @@ export function dedupedFetchJson<T>(
 
 /** Test seam / hard reset (e.g. on locale change, where cached bodies are language-specific). */
 export function clearRequestDedupe(): void {
+  for (const entry of entries.values()) clearTimeout(entry.expiryTimer);
   entries.clear();
 }

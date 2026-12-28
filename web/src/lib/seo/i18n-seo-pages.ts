@@ -44,10 +44,10 @@ import { REGION_HUB_FAQ_LOCALES } from "./region-hub-faq-locales";
 import { RECORDS_NEWS_FAQ_LOCALES } from "./records-news-faq-locales";
 
 const EN: Record<string, string> = {
-  "home.metaTitle": "Weather Today, 16-Day Forecast & Rain Radar — Weathervio",
-  "home.metaDesc": "Current weather, hourly and 16-day forecast, rain radar, wind, air quality, pollen and UV for over a million places worldwide.",
+  "home.metaTitle": "Weather Today, Forecast & Rain Radar — Weathervio",
+  "home.metaDesc": "Current weather, hourly forecasts, rain radar, air quality and climate for places worldwide.",
   "home.h1": "Weathervio — live weather, radar, air quality and climate worldwide",
-  "home.intro": "Fast, accurate weather forecasts for over a million places: current conditions, an hourly and 16-day forecast, rain radar, wind, air quality, pollen, UV and climate records — in 34 languages.",
+  "home.intro": "Current weather, hourly forecasts, rain radar, air quality and climate for places worldwide.",
   "common.weatherForecast": "Weather forecast",
   "common.breadcrumb": "Breadcrumb",
   "common.worldwide": "Worldwide",

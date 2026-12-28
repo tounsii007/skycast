@@ -16,6 +16,8 @@
 // server-only place dataset). The WebApplication node is assembled in ViewJsonLd (a
 // server component) from viewApp() below, not here.
 
+import { FORECAST_OUTLOOK_COPY } from "./forecast-outlook-copy";
+
 export interface ViewIntroGroup {
   label: string;
   text: string;
@@ -1274,6 +1276,20 @@ for (const [lang, { intro, faq }] of Object.entries(FIRE_VIEW_LOCALES)) {
 for (const [lang, { intro, faq }] of Object.entries(UV_VIEW_LOCALES)) {
   (VIEW_INTRO_L10N[lang] ??= {}).uv = intro;
   (VIEW_FAQ_L10N[lang] ??= {}).uv = faq;
+}
+
+// Forecast coverage is provider-dependent. Apply the same honest wording to the server-visible
+// intro and application schema as to the title/description. Keep the native precipitation and
+// uncertainty explanations; remove the fixed-period group and FAQ, which promised 35 days even
+// when no extended ensemble was available.
+const longrange = VIEW_SEO.longrange;
+longrange.app.description = FORECAST_OUTLOOK_COPY.en;
+longrange.app.features = longrange.app.features.filter(feature => !/35/.test(feature));
+for (const [lang, lead] of Object.entries(FORECAST_OUTLOOK_COPY)) {
+  const intro = longrange.intro[lang] ?? VIEW_INTRO_L10N[lang]?.longrange;
+  const faq = longrange.faq[lang] ?? VIEW_FAQ_L10N[lang]?.longrange;
+  if (intro) longrange.intro[lang] = { lead, groups: intro.groups.slice(1) };
+  if (faq) longrange.faq[lang] = faq.slice(1);
 }
 
 /** Intro copy for a view + locale, falling back to the base language then English. */

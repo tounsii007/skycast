@@ -27,6 +27,7 @@ import { geocodeDirect } from "./forecast-server";
 
 const okGeo = () => ({
   ok: true,
+  headers: new Headers(),
   json: async () => ({
     results: [
       { id: 1, name: "Marburg", latitude: 50.8, longitude: 8.77, country: "Germany", country_code: "DE" },
@@ -45,7 +46,7 @@ describe("geocodeDirect — jede Wiederholung holt wirklich neu", () => {
   });
 
   it("gibt jedem Versuch nach einem 429 eine EIGENE Adresse", async () => {
-    ssrFetch.mockResolvedValueOnce({ ok: false, status: 429 }).mockResolvedValueOnce(okGeo());
+    ssrFetch.mockResolvedValueOnce({ ok: false, status: 429, headers: new Headers() }).mockResolvedValueOnce(okGeo());
     const r = await geocodeDirect("marburg");
     expect(r).toHaveLength(1);
 
@@ -61,7 +62,7 @@ describe("geocodeDirect — jede Wiederholung holt wirklich neu", () => {
   });
 
   it("schreibt die Antwort eines Wiederholversuchs nicht fuer einen Tag fest", async () => {
-    ssrFetch.mockResolvedValueOnce({ ok: false, status: 429 }).mockResolvedValueOnce(okGeo());
+    ssrFetch.mockResolvedValueOnce({ ok: false, status: 429, headers: new Headers() }).mockResolvedValueOnce(okGeo());
     await geocodeDirect("marburg");
 
     const ersteOpts = (ssrFetch.mock.calls[0] as [string, { revalidate: number }])[1];
@@ -82,7 +83,7 @@ describe("geocodeDirect — jede Wiederholung holt wirklich neu", () => {
   it("gibt eine saubere 200 ohne Treffer SOFORT zurueck — das ist keine Stoerung", async () => {
     // Ein unbekannter Ort ist eine Antwort, kein Fehler. Ihn zu wiederholen kostet nur Zeit,
     // und die echten 404er sollen schnell bleiben.
-    ssrFetch.mockResolvedValue({ ok: true, json: async () => ({ results: [] }) });
+    ssrFetch.mockResolvedValue({ ok: true, headers: new Headers(), json: async () => ({ results: [] }) });
     const r = await geocodeDirect("gibtesnicht");
     expect(r).toEqual([]);
     expect(ssrFetch).toHaveBeenCalledTimes(1);

@@ -63,6 +63,11 @@ describe("lkg (last-known-good store)", () => {
     expect(lkgGet("old")).toBeNull();
   });
 
+  it("rejects stored observations from the future", () => {
+    localStorage.setItem("weathervio.lkg:future", JSON.stringify({ data: { x: 1 }, ts: Date.now() + 120_000 }));
+    expect(lkgGet("future")).toBeNull();
+  });
+
   it("serves an entry that is still within the TTL", () => {
     localStorage.setItem("weathervio.lkg:fresh", JSON.stringify({ data: { x: 9 }, ts: Date.now() - 60_000 }));
     expect(lkgGet<{ x: number }>("fresh")?.data.x).toBe(9);

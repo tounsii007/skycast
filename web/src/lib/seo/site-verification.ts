@@ -13,8 +13,8 @@ function trimmedEnv(raw: string | undefined): string | undefined {
 /** The `verification` block for Next's Metadata — only present keys for configured
  *  engines. Returns `{}` when nothing is set (Next then emits no verification tags). */
 export function siteVerification(): NonNullable<Metadata["verification"]> {
-  const google = trimmedEnv(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION);
-  const bing = trimmedEnv(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION);
+  const google = trimmedEnv(process.env.GOOGLE_SITE_VERIFICATION) ?? trimmedEnv(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION);
+  const bing = trimmedEnv(process.env.BING_SITE_VERIFICATION) ?? trimmedEnv(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION);
   const out: NonNullable<Metadata["verification"]> = {};
   if (google) out.google = google;
   // `other` sammelt ALLE Anbieter ohne eigenes Next-Feld. Frueher stand hier

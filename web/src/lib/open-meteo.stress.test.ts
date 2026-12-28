@@ -653,8 +653,9 @@ describe("getJSON resilience: 429 backoff retries then succeeds / surfaces", () 
     expect(out[0].temperature).toBe(1);
   });
 
-  it("a non-numeric Retry-After ('Wed, 21 Oct 2026 07:28:00 GMT') is ignored → falls back to exp backoff", async () => {
+  it("honors a Retry-After HTTP date", async () => {
     vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-10-21T07:27:57Z"));
     const fetchMock = vi
       .fn()
       .mockResolvedValueOnce(jsonRes(null, { status: 429, headers: { "retry-after": "Wed, 21 Oct 2026 07:28:00 GMT" } }))
@@ -663,7 +664,9 @@ describe("getJSON resilience: 429 backoff retries then succeeds / surfaces", () 
       );
     vi.stubGlobal("fetch", fetchMock);
     const p = getCurrentForCoords([0], [0]);
-    await vi.runAllTimersAsync(); // exp backoff (≤ ~650ms) drains
+    await vi.advanceTimersByTimeAsync(2900);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(200);
     const out = await p;
     expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(out[0].temperature).toBe(2);

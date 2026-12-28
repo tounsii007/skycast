@@ -46,12 +46,16 @@ const ROUTE_HANDLER_ONLY = [
   join("lib", "api", "stats.ts"), // app/api/stats + app/api/views/pages
   join("lib", "paid-guard.ts"), // request-time authorization
   join("lib", "stats-auth.ts"),
+  join("lib", "images", "photo-proxy.ts"), // only used by app/api/photo and app/api/hero
 ];
+const RETENTION_RENDER = join("components", "seo", "ControlledWeather.tsx");
+const RETENTION_TRANSPORT = join("lib", "server", "controlled-weather.ts");
 
 describe("no render-path fetch opts its route out of ISR", () => {
   const offenders = files(SRC)
     .filter((f) => !f.includes(`${sep}app${sep}api${sep}`))
     .filter((f) => !ROUTE_HANDLER_ONLY.some((allowed) => f.endsWith(allowed)))
+    .filter((f) => !f.endsWith(RETENTION_TRANSPORT))
     .filter((f) => NO_STORE.test(stripComments(readFileSync(f, "utf8"))))
     .map((f) => f.slice(SRC.length + 1));
 
@@ -67,6 +71,21 @@ describe("no render-path fetch opts its route out of ISR", () => {
     expect(code).toMatch(/_retry=1/);
     expect(code).toMatch(/next: \{ revalidate: RETRY_REVALIDATE_S \}/);
     expect(code).not.toMatch(NO_STORE);
+  });
+
+  it("keeps weather subject to retention out of both ISR and the Nginx HTML cache", () => {
+    const render = stripComments(readFileSync(join(SRC, RETENTION_RENDER), "utf8"));
+    const transport = stripComments(readFileSync(join(SRC, RETENTION_TRANSPORT), "utf8"));
+    expect(transport).toMatch(NO_STORE);
+    expect(render).toContain("await connection()");
+    for (const route of ["app/(en)/weather/[...slug]/page.tsx", "app/(intl)/[lang]/weather/[...slug]/page.tsx"]) {
+      const source = stripComments(readFileSync(join(SRC, route), "utf8"));
+      expect(source).toContain("export const revalidate = 0;");
+      expect(source).not.toContain("generateStaticParams");
+    }
+    const nginx = readFileSync(resolve(SRC, "..", "..", "deploy", "nginx.conf"), "utf8");
+    expect(nginx).toMatch(/proxy_cache_bypass[^;]+\$wv_weather_html;/);
+    expect(nginx).toMatch(/proxy_no_cache[^;]+\$wv_weather_html;/);
   });
 
   it("scans a plausible number of files (a broken walk would pass vacuously)", () => {

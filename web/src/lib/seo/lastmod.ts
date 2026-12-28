@@ -73,7 +73,9 @@ export interface CategorySitemapMeta {
 // TRAGEN — nie, ob sie noch stimmt. Ein Wert, den nur ein Mensch pflegen kann und den kein Test
 // anmahnt, verfaellt lautlos. Der Waechter dagegen steht jetzt in lastmod.guard.test.ts
 // (CONTENT_EPOCH_MAX_AGE_DAYS).
-export const CONTENT_EPOCH = "2026-09-27";
+// 22.11.2026: compact shared weather hero, explicit warning-source recovery states,
+// localized search and hourly activity windows change the shared page structure.
+export const CONTENT_EPOCH = "2026-11-22";
 
 /**
  * Ab wann der Waechter die Epoche anmahnt.

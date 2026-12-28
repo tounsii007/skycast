@@ -3,7 +3,8 @@ import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { resolve, join } from "node:path";
 import { NextRequest } from "next/server";
 import { proxy, PARENT_ALIAS } from "@/proxy";
-import { EN_DIR } from "@/test/app-tree";
+import { EN_DIR, INTL_DIR } from "@/test/app-tree";
+import { isSeoLang } from "@/lib/seo/i18n-seo";
 
 /**
  * ── No path the site's own structure implies may answer 404 ────────────────────────────────
@@ -42,10 +43,12 @@ const PENDING_HUB: Record<string, string> = {};
 
 /** A hub can also be the segment's own optional catch-all (`[[...slug]]`), which answers the bare
  *  path as well as its children — /weather-map-forecast is built that way and returns 200. */
-function hasHubPage(seg: string): boolean {
-  if (existsSync(join(EN_DIR, seg, "page.tsx"))) return true;
-  return readdirSync(join(EN_DIR, seg), { withFileTypes: true }).some(
-    (k) => k.isDirectory() && k.name.startsWith("[[") && existsSync(join(EN_DIR, seg, k.name, "page.tsx")),
+function hasHubPage(seg: string, root = EN_DIR): boolean {
+  const directory = join(root, seg);
+  if (!existsSync(directory)) return false;
+  if (existsSync(join(directory, "page.tsx"))) return true;
+  return readdirSync(directory, { withFileTypes: true }).some(
+    (k) => k.isDirectory() && k.name.startsWith("[[") && existsSync(join(directory, k.name, "page.tsx")),
   );
 }
 
@@ -107,12 +110,15 @@ describe("llms.txt advertises only live URLs", () => {
   });
 
   it.each(paths)("%s resolves to a route", (path) => {
-    const seg = path.split("/")[1];
-    const dir = join(EN_DIR, seg);
+    const [, first, second] = path.split("/");
+    const localized = first !== "en" && isSeoLang(first);
+    const seg = localized ? second ?? "" : first;
+    const root = localized ? INTL_DIR : EN_DIR;
+    const dir = join(root, seg);
     const resolves =
-      hasHubPage(seg) || // a hub
+      hasHubPage(seg, root) || // a hub
       Boolean(PARENT_ALIAS[seg]) || // or an alias to one
-      (existsSync(dir) && readdirSync(dir).some((k) => k.startsWith("["))); // or a dynamic child
+      (existsSync(dir) && readdirSync(dir).some((k) => k.startsWith("[") && existsSync(join(dir, k, "page.tsx"))));
     expect(resolves, `llms.txt advertises ${path}, which has no route`).toBe(true);
   });
 });

@@ -2,6 +2,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { GET } from "./route";
 import { __clearUpstreamCache } from "../_upstream";
 
+vi.mock("@/lib/server/weather-egress", () => ({ legacyWeatherProxy: () => false }));
+
 // /api/history?lat&lon&days — recent past via Open-Meteo past_days. Backend UseCase
 // + input-validation regression (clampDays window, fixed var set). fetch stubbed.
 function get(qs: string): Request {
@@ -29,22 +31,22 @@ describe("GET /api/history", () => {
     expect(res.headers.get("cache-control")).toBe("public, max-age=900, s-maxage=900");
     expect(cap.url()).toContain("/v1/forecast");
     expect(cap.url()).toContain("temperature_2m_max");
-    expect(cap.url()).toContain("past_days=30"); // default window
+    expect(cap.url()).toContain("past_days=29"); // default window
     expect(cap.url()).toContain("forecast_days=1");
   });
 
   it("clamps the days window to 14..30 (default 30)", async () => {
     let cap = captureUrl();
     await GET(get("lat=1&lon=2&days=5")); // below floor
-    expect(cap.url()).toContain("past_days=14");
+    expect(cap.url()).toContain("past_days=13");
     __clearUpstreamCache();
     cap = captureUrl();
     await GET(get("lat=3&lon=4&days=100")); // above ceiling
-    expect(cap.url()).toContain("past_days=30");
+    expect(cap.url()).toContain("past_days=29");
     __clearUpstreamCache();
     cap = captureUrl();
     await GET(get("lat=5&lon=6&days=21")); // in range
-    expect(cap.url()).toContain("past_days=21");
+    expect(cap.url()).toContain("past_days=20");
   });
 
   it("returns 400 bad_coords for invalid coordinates (no upstream call)", async () => {

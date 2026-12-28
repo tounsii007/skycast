@@ -9,6 +9,8 @@ import {
   safeLang,
 } from "./_upstream";
 
+vi.mock("@/lib/server/weather-egress", () => ({ legacyWeatherProxy: () => false }));
+
 // Unit tests for the shared upstream helper used by every same-origin DATA proxy
 // route. These cover the input-validation primitives (clampLat/clampLon/safeLang)
 // and proxyJson's upstream-status → client-status mapping with a mocked fetch.

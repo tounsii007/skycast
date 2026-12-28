@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { PAGE_EN_DICT, shellString } from "@/lib/i18n-shell";
+import { shellString } from "@/lib/i18n-shell";
 import { mergedDict } from "@/lib/i18n-dict";
 import { EXTRA } from "@/lib/i18n-extra";
 import { STRINGS } from "@/lib/i18n-strings";

@@ -13,6 +13,7 @@ import { usePathname } from "next/navigation";
 import { RouteDictCtx } from "@/components/i18n/RouteDictProvider";
 import { shellString } from "./i18n-shell";
 import { APP_VERSION } from "./version";
+import { documentLocaleForPath } from "./seo-url";
 
 // Runs BEFORE the browser paints on the client (so a locale flip is never visible),
 // but degrades to useEffect on the server where useLayoutEffect would warn.
@@ -233,7 +234,8 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   // starting at "en" instead made every /<lang>/ page hydrate English over server-rendered
   // German (etc.) — a guaranteed text hydration mismatch (React #418) on every page load.
   const routeSeg = (pathname ?? "").split("/")[1] ?? "";
-  const [code, setCodeState] = useState(() => (SUPPORTED.has(routeSeg) ? routeSeg : "en"));
+  const [preferredCode, setCodeState] = useState(() => (SUPPORTED.has(routeSeg) ? routeSeg : "en"));
+  const code = documentLocaleForPath(pathname ?? "/", preferredCode);
 
   // The ROUTE language's dictionary, handed down as hydration data by the root layout. It is
   // available during SSR *and* in the first client render, which is what makes it a better seed
@@ -321,8 +323,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   // not clobbered by — nor clobbers — any per-route effect.)
   useEffect(() => {
     if (typeof document === "undefined") return;
-    const seg = (pathname ?? "").split("/")[1] ?? "";
-    const effective = SUPPORTED.has(seg) ? seg : code;
+    const effective = documentLocaleForPath(pathname ?? "/", code);
     document.documentElement.lang = effective;
     document.documentElement.dir = isRtlLang(effective) ? "rtl" : "ltr";
   }, [code, pathname]);

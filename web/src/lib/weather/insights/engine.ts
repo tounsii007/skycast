@@ -53,7 +53,7 @@ function driestWindow(fc: Forecast, models: string[]): WeatherInsight | null {
   const ahead = upcomingHours(fc);
   const hours = ahead.filter((h) => h.isDay);
   if (hours.length < 3) return null;
-  const dry = (h: HourPoint) => (h.precipitationProbability ?? 0) <= 20 && (h.precipitation ?? 0) < 0.2;
+  const dry = (h: HourPoint) => h.precipitationProbability != null && h.precipitationProbability <= 20 && (h.precipitation ?? 0) < 0.2;
   if (hours.every(dry)) {
     return {
       id: "dry-all-day",

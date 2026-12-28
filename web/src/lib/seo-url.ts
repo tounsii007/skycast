@@ -53,6 +53,24 @@ export function localeUrlForLang(pathname: string, lang: string): string {
  *  x-default surface every page canonicalises and every sitemap lists). */
 const EN_CODES = new Set(["en", "en-US"]);
 
+// Detail bodies are server-rendered in the URL language, independently of the
+// visitor's saved language for the application chrome. Map views are client-localized.
+const SERVER_DETAIL_FAMILIES = new Set([
+  "air-quality", "air-quality-history", "airport-weather", "beach-weather", "best-time-to-visit", "best-weather",
+  "climate", "climate-risk", "country", "event-weather", "faq", "farming-weather", "fire-weather", "flood-risk",
+  "forecast-confidence", "heat-stress", "long-range-forecast", "mountain-weather", "mountains", "outdoor-weather",
+  "pollen", "rain-nowcast", "river-weather", "severe-weather", "ski-weather", "soaring-weather", "solar-weather",
+  "surf-spots", "surf-weather", "uv-index", "weather", "weather-compare", "weather-history", "weather-news",
+  "weather-records", "wind-energy",
+]);
+
+export function documentLocaleForPath(pathname: string, preferred: string): string {
+  const segments = pathname.split("/").filter(Boolean);
+  if (ALL_LOCALE_CODES.has(segments[0])) return segments[0];
+  if (pathname === "/weather-widget" || segments.length > 1 && SERVER_DETAIL_FAMILIES.has(segments[0])) return "en";
+  return preferred;
+}
+
 /** Prefix an internal in-app-view href with the active language so client
  *  navigation lands on the prefixed route directly (no proxy redirect hop).
  *  Leaves external/anchor hrefs, already-prefixed paths and SEO-family routes
@@ -94,6 +112,20 @@ export function cityWeatherHref(path: string, code: string): string {
   if (!path) return path;
   const base = code.split("-")[0];
   return isSeoLang(base) ? `/${base}${path}` : path;
+}
+
+/**
+ * Nav href for a localViewPath() result. localePath() leaves SEO families
+ * (/air-quality/…, /pollen/…) un-prefixed, so a German visitor clicking the
+ * AQI/Pollen nav entry first landed on the English page and only then got
+ * bounced to /de/… — the same wasted hop cityWeatherHref removes for
+ * /weather/. Prefix SEO-family results when the active code is an SEO lang;
+ * everything else (English, a non-SEO code, an already-prefixed path, a
+ * non-SEO view) keeps localePath()'s existing behaviour unchanged.
+ */
+export function localizedNavHref(href: string, code: string): string {
+  if (isSeoLang(code) && SEO_FAMILIES.some((r) => href.startsWith(r))) return `/${code}${href}`;
+  return localePath(href, code);
 }
 
 /** Strip a leading supported-locale prefix from a pathname ("/de/climate" → "/climate",

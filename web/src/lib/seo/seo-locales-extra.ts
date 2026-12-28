@@ -59,7 +59,7 @@ const JA: Fns = {
     (p.feels != null ? `（体感${r(p.feels)} °C）` : "") +
     `。湿度${r(p.humidity)}%、風 ${r(p.wind)} km/h ${p.compass}。` +
     (p.tMin != null && p.tMax != null
-      ? `本日の気温は${r(p.tMin)}〜${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? `、降水確率${r(p.precipProb)}%。` : `で、降水はほとんどない見込みです。`)
+      ? `本日の気温は${r(p.tMin)}〜${r(p.tMax)} °C` + (p.precipProb != null && p.precipProb >= 0 && p.precipProb <= 100 ? `、降水確率${r(p.precipProb)}%。` : "です。")
       : ""),
   faqTempA: (c, t, cond, f) => `${c}の現在の気温は${t} °C、${cond}です${f != null ? `（体感${f} °C）` : ""}。`,
   faqRainA: (c, p) => (p >= 30 ? `${c}では本日、降水確率${p}%です。傘を用意しておくと安心です。` : `${c}では本日、雨の可能性は低く、降水確率はわずか${p}%です。`),
@@ -71,7 +71,7 @@ const ZH: Fns = {
     (p.feels != null ? `，体感${r(p.feels)} °C` : "") +
     `。湿度${r(p.humidity)}%，风速${r(p.wind)} km/h ${p.compass}。` +
     (p.tMin != null && p.tMax != null
-      ? `今日气温${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? `，降水概率${r(p.precipProb)}%。` : `，预计降水很少。`)
+      ? `今日气温${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb != null && p.precipProb >= 0 && p.precipProb <= 100 ? `，降水概率${r(p.precipProb)}%。` : "。")
       : ""),
   faqTempA: (c, t, cond, f) => `${c}当前气温${t} °C，${cond}${f != null ? `，体感${f} °C` : ""}。`,
   faqRainA: (c, p) => (p >= 30 ? `${c}今日有${p}%的降雨概率，建议随身带伞。` : `${c}今日降雨可能性较低，降水概率仅为${p}%，预计天气干燥。`),
@@ -83,7 +83,7 @@ const KO: Fns = {
     (p.feels != null ? `, 체감 ${r(p.feels)} °C` : "") +
     `. 습도 ${r(p.humidity)}%, 바람 ${r(p.wind)} km/h ${p.compass}.` +
     (p.tMin != null && p.tMax != null
-      ? ` 오늘 기온은 ${r(p.tMin)}~${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? `, 강수 확률 ${r(p.precipProb)}%입니다.` : `이며 강수는 거의 없을 것으로 예상됩니다.`)
+      ? ` 오늘 기온은 ${r(p.tMin)}~${r(p.tMax)} °C` + (p.precipProb != null && p.precipProb >= 0 && p.precipProb <= 100 ? `, 강수 확률 ${r(p.precipProb)}%입니다.` : "입니다.")
       : ""),
   faqTempA: (c, t, cond, f) => `${c}의 현재 기온은 ${t} °C, ${cond}입니다${f != null ? ` (체감 ${f} °C)` : ""}.`,
   faqRainA: (c, p) => (p >= 30 ? `${c}에는 오늘 비가 올 확률이 ${p}%이므로 우산을 챙기는 것이 좋습니다.` : `${c}에는 오늘 비가 올 가능성이 낮으며, 강수 확률은 ${p}%에 불과합니다.`),
@@ -95,7 +95,7 @@ const VI: Fns = {
     (p.feels != null ? `, cảm giác như ${r(p.feels)} °C` : "") +
     `. Độ ẩm ${r(p.humidity)}%, gió ${r(p.wind)} km/h ${p.compass}.` +
     (p.tMin != null && p.tMax != null
-      ? ` Hôm nay nhiệt độ dao động ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` với ${r(p.precipProb)}% khả năng có mưa.` : `, lượng mưa dự kiến không đáng kể.`)
+      ? ` Hôm nay nhiệt độ dao động ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb != null && p.precipProb >= 0 && p.precipProb <= 100 ? ` với ${r(p.precipProb)}% khả năng có mưa.` : ".")
       : ""),
   faqTempA: (c, t, cond, f) => `Hiện tại ${c} đang ${t} °C — ${cond}${f != null ? `, cảm giác như ${f} °C` : ""}.`,
   faqRainA: (c, p) => (p >= 30 ? `Hôm nay ${c} có ${p}% khả năng mưa, nên mang theo ô để chắc chắn.` : `Hôm nay ${c} ít khả năng mưa — xác suất mưa chỉ ${p}%, nên trời sẽ khô ráo.`),

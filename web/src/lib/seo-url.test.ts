@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { seoUrlForLang } from "./seo-url";
+import { localizedNavHref, seoUrlForLang } from "./seo-url";
 
 // The "change language in one view, keep it after navigating" contract: on a
 // server-rendered SEO route the picker must produce the equivalent URL in the new
@@ -39,5 +39,32 @@ describe("seoUrlForLang", () => {
   it("falls back to the un-prefixed EN route for an unsupported target language", () => {
     // 'zz' is not an SEO lang → no /zz/ route exists → serve the EN page.
     expect(seoUrlForLang("/de/weather/germany/marburg", "zz")).toBe("/weather/germany/marburg");
+  });
+});
+
+// Nav entries whose localViewPath() result is an SEO-family city URL: localePath()
+// alone left them un-prefixed, so the AQI/Pollen entries bounced a German visitor
+// through the English page first. localizedNavHref prefixes exactly those.
+describe("localizedNavHref", () => {
+  it("prefixes AQI/Pollen SEO-family results for an SEO language", () => {
+    expect(localizedNavHref("/air-quality/germany/berlin", "de")).toBe("/de/air-quality/germany/berlin");
+    expect(localizedNavHref("/pollen/germany/berlin", "de")).toBe("/de/pollen/germany/berlin");
+  });
+
+  it("leaves English and non-SEO codes un-prefixed on SEO families", () => {
+    expect(localizedNavHref("/air-quality/germany/berlin", "en")).toBe("/air-quality/germany/berlin");
+    expect(localizedNavHref("/pollen/germany/berlin", "en-US")).toBe("/pollen/germany/berlin");
+    expect(localizedNavHref("/air-quality/germany/berlin", "zz")).toBe("/air-quality/germany/berlin");
+  });
+
+  it("does not double-prefix an already-prefixed path", () => {
+    expect(localizedNavHref("/de/air-quality/germany/berlin", "de")).toBe("/de/air-quality/germany/berlin");
+    expect(localizedNavHref("/de/pollen/germany/berlin", "de")).toBe("/de/pollen/germany/berlin");
+  });
+
+  it("keeps localePath behaviour for non-SEO views", () => {
+    expect(localizedNavHref("/climate", "de")).toBe("/de/climate");
+    expect(localizedNavHref("/climate", "en")).toBe("/climate");
+    expect(localizedNavHref("/air-quality", "de")).toBe("/de/air-quality"); // bare view, no city → not an SEO-family URL
   });
 });

@@ -1,3 +1,5 @@
+import type { NavigationPlace } from "./local-view-path";
+
 /**
  * Tiny client-only external store for the "place this page is about" — set by SEO
  * city pages (SetPagePlace) and read by the TopBar via useSyncExternalStore. Lets
@@ -12,6 +14,7 @@ export type PagePlace = {
   name: string;
   countryCode: string;
   admin1?: string;
+  navigationPlace?: NavigationPlace;
   /** The page place's CURRENT weather — lets the shell's animated background + accent follow
    *  the viewed/searched location (not the visitor's geolocated home). Omitted by pages that
    *  only want the header pill (then the bg keeps following the user's own forecast). */

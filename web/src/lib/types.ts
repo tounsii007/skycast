@@ -55,7 +55,7 @@ export interface HourPoint {
   time: string;
   temperature: number;
   weatherCode: number;
-  precipitationProbability: number;
+  precipitationProbability: number | null;
   isDay: boolean;
   windSpeed: number;
   /** Wind direction (° from). Optional: Open-Meteo hourly provides it; the met.no
@@ -80,7 +80,7 @@ export interface DayPoint {
   weatherCode: number;
   tempMax: number;
   tempMin: number;
-  precipitationProbability: number;
+  precipitationProbability: number | null;
   precipitationSum: number;
   sunrise: string;
   sunset: string;
@@ -97,10 +97,15 @@ export interface NowcastPoint {
   /** Precipitation in this 15-min bucket, mm. */
   precipitation: number;
   /** Precipitation probability, %. */
-  precipitationProbability: number;
+  precipitationProbability: number | null;
 }
 
 export interface Forecast {
+  example?: true;
+  /** The server served saved data because it could not refresh this forecast. */
+  cacheFallback?: true;
+  source?: import("./forecast-availability").ForecastSource;
+  provenance?: import("./data-provenance").DataProvenance;
   latitude: number;
   longitude: number;
   timezone: string;
@@ -124,7 +129,16 @@ export interface Forecast {
 }
 
 export interface AirQuality {
+  provenance?: import("./data-provenance").DataProvenance;
+  availability?: { aqi: boolean; pollen: boolean };
+  /** Naive Ortszeit der Quelle ("2026-12-28T14:00", ohne Offset) — verbatim anzeigen,
+   *  nie durch Date/Intl schieben, sonst wandert die Stunde in eine andere Zone. */
   time: string;
+  /** IANA-Zone, in der `time` steht (Open-Meteo `timezone=auto`). Fehlt auf Pfaden ohne
+   *  Zonenangabe (z. B. Backend); AirQualityExtended traegt sie ueber `current` mit. */
+  timezone?: string;
+  /** UTC-Offset der Quelle in Sekunden zum Messzeitpunkt (Open-Meteo `utc_offset_seconds`). */
+  utcOffsetSeconds?: number;
   aqi: number; // US AQI
   /**
    * Europaeischer Luftguete-Index (EAQI, 0–100+). `null`, wenn die Quelle ihn nicht fuehrt —

@@ -31,13 +31,13 @@ describe("extractNowcast", () => {
     expect(out[1]).toEqual({ time: "2026-07-03T09:30", precipitation: 0, precipitationProbability: 10 });
   });
 
-  it("coerces null/missing precip to 0 and rounds probability", () => {
+  it("keeps the provider probability before presentation rounding", () => {
     const out = extractNowcast({
       current: { time: "2026-07-03T09:00" },
       minutely_15: { time: ["2026-07-03T09:00"], precipitation: [null], precipitation_probability: [55.6] },
     });
     expect(out[0].precipitation).toBe(0);
-    expect(out[0].precipitationProbability).toBe(56);
+    expect(out[0].precipitationProbability).toBe(55.6);
   });
 });
 

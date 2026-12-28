@@ -517,10 +517,11 @@ describe("recommendations — coherent, non-empty advice for each extreme", () =
     expect(r.clothing.some((cl) => cl.title === "Bring rain gear")).toBe(true);
   });
 
-  it("perfect mild day → outdoor activity ideas (run first) and a clean bill of health", () => {
+  it("perfect mild weather supports running but cannot imply healthy air without readings", () => {
     const r = recommendations(ctx({ apparentTemperature: 22, temperature: 22, weatherCode: 0, windSpeed: 6, uvIndex: 4 }, { place: place() }));
     expect(r.activity[0].title).toBe("Go for a run");
-    expect(r.health[0].title).toBe("No health flags"); // nothing to flag
+    expect(r.health.some(h => h.status === "unknown")).toBe(true);
+    expect(r.health.some(h => h.title === "No health flags")).toBe(false);
   });
 
   it("activity advice is weather-specific (clear → run, thunderstorm → indoors)", () => {
@@ -575,8 +576,8 @@ describe("recommendations severity ordering is sane across the matrix", () => {
   it("counts MORE health flags for the desert/polar extremes than for the mild day", () => {
     const flags = (current: Partial<CurrentWeather>, over: Partial<CopilotContext> = {}) => {
       const r = recommendations(ctx(current, { place: place(), ...over }));
-      // "No health flags" is the empty-state card — it means zero real flags.
-      return r.health.filter((h) => h.title !== "No health flags").length;
+      // Unknown air availability is a neutral status, not an additional weather hazard.
+      return r.health.filter((h) => h.title !== "No health flags" && h.status !== "unknown").length;
     };
     const mild = flags({ apparentTemperature: 22, temperature: 22, weatherCode: 0, uvIndex: 4 });
     const desert = flags({ temperature: 44, apparentTemperature: 45, weatherCode: 0, uvIndex: 11 });

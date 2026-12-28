@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect } from "vitest";
 import { execSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { probeUpstream, gateHasData } from "./data-probe";
@@ -33,8 +33,11 @@ describe("gateHasData", () => {
     expect(gateHasData(false, { upstreamOk: true })).toBe(false); // the real thin case
   });
 
-  it("refuses to call a page thin when the fetch failed", () => {
-    expect(gateHasData(false, { upstreamOk: false })).toBe(true);
+  it("does not index an empty fallback merely because its upstream failed", () => {
+    expect(gateHasData(false, { upstreamOk: false })).toBe(false);
+    expect(gateHasData(false, { upstreamOk: false }, true)).toBe(true);
+    expect(gateHasData(true, { upstreamOk: false })).toBe(true);
+    expect(gateHasData(false, { upstreamOk: true }, true)).toBe(false);
   });
 });
 

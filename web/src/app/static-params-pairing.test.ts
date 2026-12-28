@@ -49,7 +49,7 @@ import { join, relative, resolve } from "node:path";
 
 const APP = resolve(process.cwd(), "src/app");
 
-const HAS_REVALIDATE = /^export const revalidate\s*=\s*\d+/m;
+const HAS_REVALIDATE = /^export const revalidate\s*=\s*[1-9]\d*/m;
 const HAS_STATIC_PARAMS = /export\s+(?:async\s+)?function\s+generateStaticParams\b|export\s+const\s+generateStaticParams\b/;
 
 /** Every page.tsx under `dir`, skipping the API and OG-image trees (not indexable routes). */

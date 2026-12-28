@@ -6,13 +6,18 @@ import type { Instrumentation } from "next";
 // warm the smaller worldwide "Nearby" travel pool (built at module load). Node runtime only;
 // failures never block startup.
 export async function register(): Promise<void> {
-  if (process.env.NEXT_RUNTIME !== "nodejs") return;
+  if (process.env.NEXT_RUNTIME === "nodejs") {
+    const { installWeatherEgressGuard } = await import("@/lib/server/weather-egress");
+    installWeatherEgressGuard();
+  }
+  if (process.env.NEXT_RUNTIME === "nodejs" && process.env.NEXT_PUBLIC_LOCAL_PREVIEW !== "1") {
   const { logApp, logError } = await import("@/lib/server-logger");
   try {
     await import("@/lib/nearby"); // builds the worldwide "Nearby" travel pool at module load
     logApp("server instance started", { role: process.env.APP_ROLE ?? "web" });
   } catch (e) {
     logError("nearby pre-warm skipped", e, { role: process.env.APP_ROLE ?? "web" });
+  }
   }
 }
 

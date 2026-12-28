@@ -34,3 +34,14 @@ export function accuracyPct(accurate: number, off: number): number | null {
   if (total <= 0) return null;
   return Math.round((accurate / total) * 100);
 }
+
+export const MIN_FEEDBACK_PERCENT_VOTES = 20;
+
+/** Display counts for small samples without suggesting a reliable percentage. */
+export function feedbackSummary(accurate: unknown, off: unknown) {
+  if (typeof accurate !== "number" || typeof off !== "number" ||
+      !Number.isSafeInteger(accurate) || !Number.isSafeInteger(off) || accurate < 0 || off < 0) return null;
+  const total = accurate + off;
+  if (!Number.isSafeInteger(total) || total === 0) return null;
+  return { accurate, off, total, pct: total >= MIN_FEEDBACK_PERCENT_VOTES ? accuracyPct(accurate, off) : null };
+}

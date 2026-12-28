@@ -77,7 +77,7 @@ describe("buildSeoInventory", () => {
     expect(inv.languages.localizableBasePaths).toBe(2);
     expect(inv.languages.localizedVariants).toBe(6);
 
-    expect(inv.sitemapIndex).toBe("https://example.test/sitemap-index.xml");
+    expect(inv.sitemapIndex).toBe("https://example.test/sitemap.xml");
   });
 
   it("degrades gracefully when the place backend is unreachable", async () => {

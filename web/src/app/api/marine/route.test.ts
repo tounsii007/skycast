@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { GET } from "./route";
 
+vi.mock("@/lib/server/weather-egress", () => ({ legacyWeatherProxy: () => false }));
+
 // /api/marine?lat&lon — same-origin proxy for Open-Meteo marine (wave height/
 // direction/period). Upstream JSON returned verbatim.
 

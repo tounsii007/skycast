@@ -1,3 +1,4 @@
+import { readPrecipitationProbability } from "./precipitation-probability";
 // NOWCAST BLENDING — short-range precipitation accuracy.
 //
 // For the next ~2 hours, a radar-based nowcast beats any NWP model. Open-Meteo's
@@ -67,7 +68,7 @@ export function hourIndexFor(hourlyTimes: string[], isoNow: string): number {
  *  `current.time`) from a parsed Open-Meteo body's minutely_15 block. Returns [] when
  *  there's no minutely coverage (most regions / the MET Norway fallback), so the caller
  *  can attach it unconditionally and the UI hides an empty series. Pure + defensive. */
-export function extractNowcast(body: unknown, count = 8): Array<{ time: string; precipitation: number; precipitationProbability: number }> {
+export function extractNowcast(body: unknown, count = 8): Array<{ time: string; precipitation: number; precipitationProbability: number | null }> {
   try {
     const b = body as {
       current?: { time?: string };
@@ -80,13 +81,13 @@ export function extractNowcast(body: unknown, count = 8): Array<{ time: string; 
     const now = (b.current?.time ?? "").slice(0, 16);
     let start = times.findIndex((t) => t.slice(0, 16) >= now);
     if (start < 0) start = 0;
-    const out: Array<{ time: string; precipitation: number; precipitationProbability: number }> = [];
+    const out: Array<{ time: string; precipitation: number; precipitationProbability: number | null }> = [];
     for (let i = start; i < Math.min(start + count, times.length); i++) {
       const p = precip[i];
       out.push({
         time: times[i],
         precipitation: typeof p === "number" && Number.isFinite(p) ? p : 0,
-        precipitationProbability: Math.round(Number(prob[i]) || 0),
+        precipitationProbability: readPrecipitationProbability(prob[i]),
       });
     }
     return out;

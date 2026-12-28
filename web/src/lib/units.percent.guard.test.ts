@@ -45,7 +45,12 @@ describe("the percent sign is spaced the way each language spaces it", () => {
     const bad: string[] = [];
     for (const p of files) {
       const src = readFileSync(p, "utf8");
-      for (const m of src.matchAll(/\$\{fmtNum\((?:[^{}]|\{[^{}]*\})*\)\}%/g)) {
+      // Also check JSX in the overview components covered by this formatting pass.
+      const overview = /\/dashboard\/(?:TenDay|Metrics|StatsChart|HourlyStrip|NextHours)\.tsx$/.test(p);
+      const formatWithBarePercent = overview
+        ? /\{fmtNum\((?:[^{}]|\{[^{}]*\})*\)\}%/g
+        : /\$\{fmtNum\((?:[^{}]|\{[^{}]*\})*\)\}%/g;
+      for (const m of src.matchAll(formatWithBarePercent)) {
         bad.push(`${p.replace(/^.*\/src\//, "src/")}: ${m[0].slice(0, 70)}`);
       }
     }

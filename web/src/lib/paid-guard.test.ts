@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { guardPaidRoute, readBodyCapped, __resetPaidGuardForTests } from "./paid-guard";
+import { isSameRequestOrigin } from "./request-origin";
 
 // The guard defaults (no WEATHERVIO_DATA_* env in the test env): per-IP skipped in
 // untrusted mode, global/daily ceilings off. So only the same-origin gate is
@@ -20,10 +21,25 @@ describe("guardPaidRoute — same-origin gate", () => {
     expect(res).toBeNull();
   });
 
-  it("allows a same-host Origin that carries a port the forwarded Host lacks (:8080 deploy)", async () => {
-    // Browser Origin includes the port; nginx forwards Host via $host without it.
-    const res = await guardPaidRoute(req({ origin: "https://localhost:8080", "x-forwarded-host": "localhost" }, "{}"));
-    expect(res).toBeNull();
+  it("accepts a trusted proxy's external scheme and port", () => {
+    const request = new Request("http://internal:3000/api/briefs", { headers: {
+      host: "internal:3000", origin: "https://weathervio.com:8443",
+      "x-forwarded-host": "weathervio.com:8443", "x-forwarded-proto": "https",
+    } });
+    expect(isSameRequestOrigin(request, true)).toBe(true);
+    expect(isSameRequestOrigin(request, false)).toBe(false);
+  });
+
+  it("rejects browser requests with a different scheme or port", async () => {
+    for (const origin of ["http://weathervio.com", "https://weathervio.com:8443"]) {
+      expect((await guardPaidRoute(req({ origin }, "{}")))?.status).toBe(403);
+    }
+  });
+
+  it("ignores an untrusted forwarded host and rejects same-site cross-origin metadata", async () => {
+    const request = req({ origin: "https://other.example", "x-forwarded-host": "other.example" }, "{}");
+    expect((await guardPaidRoute(request))?.status).toBe(403);
+    expect((await guardPaidRoute(req({ "sec-fetch-site": "same-site" }, "{}")))?.status).toBe(403);
   });
 
   it("rejects a cross-origin Origin with 403", async () => {

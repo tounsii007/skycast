@@ -21,9 +21,23 @@ function configured(raw: string | undefined): string | undefined {
  *
  * No trailing slash — callers append paths (`${SITE_URL}/weather-map`).
  */
-export const SITE_URL = (
-  configured(process.env.NEXT_PUBLIC_SITE_URL) ?? "https://weathervio.com"
-).replace(/\/$/, "");
+/**
+ * Normalize a configured origin. In production an http:// public origin is a
+ * misconfiguration, not a choice: canonical/hreflang/sitemap would advertise
+ * http URLs that nginx 301s to https, splitting indexing signals (observed in
+ * the search index for compare pages). Upgrade it instead of shipping it.
+ * Localhost stays http so local previews keep working.
+ */
+export function normalizeSiteUrl(raw: string, nodeEnv: string | undefined): string {
+  const trimmed = raw.trim().replace(/\/$/, "");
+  if (nodeEnv !== "production") return trimmed;
+  return trimmed.replace(/^http:\/\/(?!(?:localhost|127\.0\.0\.1)(?::|\/|$))/i, "https://");
+}
+
+export const SITE_URL = normalizeSiteUrl(
+  configured(process.env.NEXT_PUBLIC_SITE_URL) ?? "https://weathervio.com",
+  process.env.NODE_ENV,
+);
 
 /** The brand display name — single source so OG/JSON-LD casing can never drift. */
 export const SITE_NAME = "Weathervio";

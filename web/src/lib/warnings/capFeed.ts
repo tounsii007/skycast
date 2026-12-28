@@ -7,6 +7,7 @@
 import { parseCapAlerts, type CapAlert } from "./cap";
 import { hasGeometry, pointInArea } from "./match";
 import { cachedText } from "./http";
+import { WarningSourceError } from "./source-error";
 import { classifyWarnKind, finalize, iconFor, type Warn, type WarnCtx } from "./types";
 
 /** Whole-word tokens ≥4 chars, diacritics stripped — for the no-geometry name fallback. */
@@ -113,6 +114,7 @@ export async function resolveCapFeed(
     accept: "application/atom+xml, application/rss+xml, application/xml",
   });
   const now = Date.now();
+  if (!/<(?:[a-z0-9]+:)?(?:feed|rss|alert)\b/i.test(feed)) throw new WarningSourceError("unavailable");
   const out: Warn[] = [];
   const seen = new Set<string>();
 
@@ -125,8 +127,9 @@ export async function resolveCapFeed(
   }
 
   // Path B: dereference linked CAP documents (bounded fan-out).
-  const links = capLinks(feed, feedUrl).slice(0, opts.max ?? 12);
-  const docs = await Promise.all(
+  const allLinks = capLinks(feed, feedUrl);
+  const links = allLinks.slice(0, opts.max ?? 12);
+  const docs = await Promise.allSettled(
     links.map((u) =>
       cachedText(u, {
         signal: ctx.signal,
@@ -135,16 +138,23 @@ export async function resolveCapFeed(
         // Feed-derived URL: don't follow redirects, so a same-site link can't bounce us
         // to an internal host and defeat the sameSite() allowlist above.
         redirect: "error",
-      }).catch(() => ""),
+      }),
     ),
   );
+  let incomplete = allLinks.length > links.length;
   for (const doc of docs) {
-    for (const a of parseCapAlerts(doc)) {
+    if (doc.status === "rejected") { incomplete = true; continue; }
+    const alerts = parseCapAlerts(doc.value);
+    // A linked CAP document must contain an alert, even if it is expired or elsewhere.
+    if (!alerts.length) incomplete = true;
+    for (const a of alerts) {
       if (matches(a, ctx, now) && !seen.has(a.identifier)) {
         seen.add(a.identifier);
         out.push(toWarn(a, opts.source));
       }
     }
   }
-  return finalize(out);
+  const warnings = finalize(out);
+  if (incomplete) throw new WarningSourceError(warnings.length ? "partial" : "unavailable", warnings);
+  return warnings;
 }

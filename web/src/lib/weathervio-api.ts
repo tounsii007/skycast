@@ -1,3 +1,4 @@
+import { readPrecipitationProbability } from "./precipitation-probability";
 import type { AirQuality, CurrentWeather, DayPoint, Forecast, HourPoint } from "./types";
 
 // Shared WEATHERVIO Spring Boot backend — the same API the mobile app and the
@@ -113,7 +114,7 @@ function map(d: RawBackend): Forecast {
     time: String(h.time),
     temperature: n(h.temperature),
     weatherCode: n(h.weatherCode),
-    precipitationProbability: n(h.precipitationProbability),
+    precipitationProbability: readPrecipitationProbability(h.precipitationProbability),
     isDay: h.isDay === true,
     windSpeed: n(h.windSpeed),
     apparentTemperature: n(h.apparentTemperature),
@@ -130,7 +131,7 @@ function map(d: RawBackend): Forecast {
     weatherCode: n(day.weatherCode),
     tempMax: n(day.tempMax),
     tempMin: n(day.tempMin),
-    precipitationProbability: n(day.precipitationProbability),
+    precipitationProbability: readPrecipitationProbability(day.precipitationProbability),
     precipitationSum: n(day.precipitationSum),
     sunrise: String(day.sunrise),
     sunset: String(day.sunset),
@@ -196,6 +197,10 @@ function mapAir(d: RawBackendAir): AirQuality {
   };
   return {
     time: String(d.time ?? ""),
+    availability: {
+      aqi: typeof d.aqi === "number" && Number.isFinite(d.aqi),
+      pollen: ["alder", "birch", "grass", "mugwort", "olive", "ragweed"].every(k => p(k) !== undefined),
+    },
     aqi: n(d.aqi),
     // Das Backend fuehrt den europaeischen Index heute nicht. `null` statt 0 ist hier
     // wichtig: eine 0 waere auf der EAQI-Skala "sehr gute Luft" und damit eine Behauptung.

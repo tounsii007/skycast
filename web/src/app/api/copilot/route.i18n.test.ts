@@ -1,4 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {LOCALES} from '@/lib/i18n';
+import {copilotTimeoutText} from '@/lib/recovery-copy';
 
 // Worldwide + multilingual coverage for the streaming Claude copilot route.
 // Proves the two things that make "ask anything about weather, anywhere, in any
@@ -102,6 +104,20 @@ function geoForecastMock(place: string, lat: number, lon: number, country: strin
 describe("copilot · multilingual answer language", () => {
   beforeEach(() => vi.resetModules());
   afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
+
+  it.each([...LOCALES.map(l=>l.code),'hi','hi-IN'])('%s returns a localized response when its tool-step budget is exhausted',async lang=>{
+    vi.stubEnv('ANTHROPIC_API_KEY','k-test');
+    vi.stubGlobal('fetch',vi.fn(async (input:string|URL|Request)=>{
+      const url=String(input);
+      if(isAnthropic(url))return sse(sseToolUse('repeat','geocode',{name:'London'}));
+      if(isGeocode(url))return geoJson('London',51.5,-0.1,'United Kingdom','GB');
+      return json({},404);
+    }));
+    const {POST}=await import('./route');
+    const response=await POST(post(reqBody('What is the weather?',lang)));
+    expect(response.status).toBe(200);
+    expect(await response.text()).toBe(copilotTimeoutText(lang));
+  });
 
   // (lang code, a realistic native-script question, the city it asks about)
   const CASES: Array<[string, string, string]> = [

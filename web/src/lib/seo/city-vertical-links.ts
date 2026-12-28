@@ -28,7 +28,7 @@ import { tstr } from "@/lib/i18n-server";
 import { cityPath } from "./place-format";
 import { viewCityTarget } from "./internal-links";
 import { viewPath, withLangPrefix } from "./view-path";
-import { citySecondaryIndexable, citySecondaryIndexableLang, cityMicroNicheIndexableLang } from "./robots";
+import { citySecondaryIndexableLang, cityMicroNicheIndexableLang } from "./robots";
 import { isRetiredView } from "./retired-views";
 
 /** view key (as used by viewCityTarget + the "<key>.breadcrumb" label, translated in all 34

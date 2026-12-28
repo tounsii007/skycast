@@ -1,3 +1,5 @@
+import crawlerPolicy from "../seo/crawler-policy.json";
+
 // Is this request from an automated browser rather than a person?
 //
 // ONLY for measurement endpoints. This is not a security control and must never gate content:
@@ -27,10 +29,15 @@ const AUTOMATED =
   // "page[ -]?speed" carries the space because PSI has shipped the UA both ways over the years.
   /(?:bot\b|bot[/;)\s]|crawler|spider|slurp|headlesschrome|lighthouse|page[ -]?speed|ptst\/|phantomjs|puppeteer|playwright|selenium|webdriver)/i;
 
+const namedAgents = crawlerPolicy.bots.filter((bot) => !bot.repOnly)
+  .flatMap((bot) => [bot.name, ...(bot.aliases ?? [])])
+  .map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+const namedAutomation = new RegExp(`(?:^|[\\s;(])(?:${namedAgents.join("|")})(?:/[0-9][A-Za-z0-9._-]*)?(?=$|[\\s;)])`, "i");
+
 /** True when the User-Agent declares an automated browser. Empty/absent UA counts as automated:
  *  a real browser always sends one, and a beacon without one is not a person we can describe. */
 export function isAutomatedClient(ua: string | null | undefined): boolean {
   const s = (ua ?? "").trim();
   if (!s) return true;
-  return AUTOMATED.test(s);
+  return namedAutomation.test(s) || AUTOMATED.test(s);
 }

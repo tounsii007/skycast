@@ -82,9 +82,6 @@ describe("the forecast horizon is one number, everywhere", () => {
     ["src/lib/seo/i18n-seo.ts", /forecast16:\s*"(\d+)-Day Forecast"/, "the city-page section label"],
     ["src/lib/seo/i18n-seo.ts", /metaTitle:\s*\(c\) =>[^\n]*?(\d+)-Day Forecast/, "the city-page <title>"],
     ["src/lib/seo/i18n-seo.ts", /the hourly and (\d+)-day forecast/, "the city-page meta description"],
-    ["src/lib/seo/i18n-seo-pages.ts", /"home\.metaTitle":\s*"[^"]*?(\d+)-Day Forecast/, "the homepage <title>"],
-    ["src/lib/seo/i18n-seo-pages.ts", /"home\.metaDesc":\s*"[^"]*?hourly and (\d+)-day forecast/, "the homepage description"],
-    ["src/app/(en)/page.tsx", /HOME_TITLE = "[^"]*?(\d+)-Day Forecast/, "the English homepage title literal"],
   ];
 
   it.each(CLAIMS)("%s: %s states the fetched horizon", (path, re, what) => {
@@ -107,7 +104,7 @@ describe("the forecast horizon is one number, everywhere", () => {
     expect(offenders, `${offenders.length} localized values still say 15`).toEqual([]);
   });
 
-  it("every locale's homepage title states the horizon", () => {
+  it("localized home titles do not promise a fixed provider horizon", () => {
     // The counterpart of the check above: not just "no 15 left" but "the right number is there",
     // so a value that loses its horizon entirely is caught too.
     const src = read("src/lib/seo/home-locales.ts");
@@ -119,9 +116,9 @@ describe("the forecast horizon is one number, everywhere", () => {
       const start = src.indexOf(`\n  ${lang}: {`);
       const block = src.slice(start, src.indexOf("\n  },", start));
       const title = block.match(/"home\.metaTitle": "([^"]*)"/)?.[1] ?? "";
-      if (!new RegExp(`(?<!\\d)${ssr}(?!\\d)`).test(title)) missing.push(`${lang}: "${title}"`);
+      if (!title || /(?<!\d)(?:14|16)(?!\d)/.test(title)) missing.push(`${lang}: "${title}"`);
     }
-    expect(missing, `${missing.length} homepage titles do not state ${ssr} days`).toEqual([]);
+    expect(missing, `${missing.length} homepage titles still guarantee a fixed provider horizon`).toEqual([]);
   });
 
   it("no shipped English string still advertises the old 15-day horizon", () => {

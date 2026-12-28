@@ -221,7 +221,7 @@ const DICTS: Record<PageLang, SeoDict> = {
       (p.feels != null ? `, feels like ${r(p.feels)} °C` : "") +
       `. Humidity ${r(p.humidity)}%, wind ${r(p.wind)} km/h ${p.compass}.` +
       (p.tMin != null && p.tMax != null
-        ? ` Today's range is ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` with a ${r(p.precipProb)}% chance of precipitation.` : `, with little precipitation expected.`)
+        ? ` Today's range is ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb != null && p.precipProb >= 0 && p.precipProb <= 100 ? ` with a ${r(p.precipProb)}% chance of precipitation.` : ".")
         : ""),
     faqWeatherToday: (c) => `What is the weather in ${c} today?`,
     faqTempNow: (c) => `What is the temperature in ${c} right now?`,
@@ -266,7 +266,7 @@ const DICTS: Record<PageLang, SeoDict> = {
       (p.feels != null ? `, gefühlt ${r(p.feels)} °C` : "") +
       `. Luftfeuchtigkeit ${r(p.humidity)} %, Wind ${r(p.wind)} km/h aus ${p.compass}.` +
       (p.tMin != null && p.tMax != null
-        ? ` Die Temperaturen bewegen sich heute zwischen ${r(p.tMin)} und ${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` bei einer Niederschlagswahrscheinlichkeit von ${r(p.precipProb)} %.` : `, dabei ist kaum Niederschlag zu erwarten.`)
+        ? ` Die Temperaturen bewegen sich heute zwischen ${r(p.tMin)} und ${r(p.tMax)} °C` + (p.precipProb != null && p.precipProb >= 0 && p.precipProb <= 100 ? ` bei einer Niederschlagswahrscheinlichkeit von ${r(p.precipProb)} %.` : ".")
         : ""),
     faqWeatherToday: (c) => `Wie ist das Wetter heute in ${c}?`,
     faqTempNow: (c) => `Wie warm ist es gerade in ${c}?`,
@@ -311,7 +311,7 @@ const DICTS: Record<PageLang, SeoDict> = {
       (p.feels != null ? `, sensación de ${r(p.feels)} °C` : "") +
       `. Humedad ${r(p.humidity)} %, viento ${r(p.wind)} km/h ${p.compass}.` +
       (p.tMin != null && p.tMax != null
-        ? ` Hoy oscila entre ${r(p.tMin)} y ${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` con un ${r(p.precipProb)} % de probabilidad de precipitación.` : `, con pocas precipitaciones previstas.`)
+        ? ` Hoy oscila entre ${r(p.tMin)} y ${r(p.tMax)} °C` + (p.precipProb != null && p.precipProb >= 0 && p.precipProb <= 100 ? ` con un ${r(p.precipProb)} % de probabilidad de precipitación.` : ".")
         : ""),
     faqWeatherToday: (c) => `¿Qué tiempo hace hoy en ${c}?`,
     faqTempNow: (c) => `¿Qué temperatura hace ahora en ${c}?`,
@@ -356,7 +356,7 @@ const DICTS: Record<PageLang, SeoDict> = {
       (p.feels != null ? `, ressenti ${r(p.feels)} °C` : "") +
       `. Humidité ${r(p.humidity)} %, vent ${r(p.wind)} km/h ${p.compass}.` +
       (p.tMin != null && p.tMax != null
-        ? ` Aujourd'hui de ${r(p.tMin)} à ${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` avec ${r(p.precipProb)} % de probabilité de précipitations.` : `, avec peu de précipitations prévues.`)
+        ? ` Aujourd'hui de ${r(p.tMin)} à ${r(p.tMax)} °C` + (p.precipProb != null && p.precipProb >= 0 && p.precipProb <= 100 ? ` avec ${r(p.precipProb)} % de probabilité de précipitations.` : ".")
         : ""),
     faqWeatherToday: (c) => `Quel temps fait-il aujourd'hui à ${c}\u00a0?`,
     faqTempNow: (c) => `Quelle température fait-il à ${c} en ce moment\u00a0?`,
@@ -401,7 +401,7 @@ const DICTS: Record<PageLang, SeoDict> = {
       (p.feels != null ? `, percepiti ${r(p.feels)} °C` : "") +
       `. Umidità ${r(p.humidity)} %, vento ${r(p.wind)} km/h ${p.compass}.` +
       (p.tMin != null && p.tMax != null
-        ? ` Oggi la temperatura oscilla tra ${r(p.tMin)} e ${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` con il ${r(p.precipProb)} % di probabilità di precipitazioni.` : `, con precipitazioni scarse o assenti.`)
+        ? ` Oggi la temperatura oscilla tra ${r(p.tMin)} e ${r(p.tMax)} °C` + (p.precipProb != null && p.precipProb >= 0 && p.precipProb <= 100 ? ` con il ${r(p.precipProb)} % di probabilità di precipitazioni.` : ".")
         : ""),
     faqWeatherToday: (c) => `Che tempo fa oggi a ${c}?`,
     faqTempNow: (c) => `Quanti gradi ci sono adesso a ${c}?`,
@@ -446,7 +446,7 @@ const DICTS: Record<PageLang, SeoDict> = {
       (p.feels != null ? `, sensação térmica de ${r(p.feels)} °C` : "") +
       `. Humidade ${r(p.humidity)} %, vento ${r(p.wind)} km/h ${p.compass}.` +
       (p.tMin != null && p.tMax != null
-        ? ` Hoje a temperatura varia entre ${r(p.tMin)} e ${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` com ${r(p.precipProb)} % de probabilidade de precipitação.` : `, com pouca precipitação prevista.`)
+        ? ` Hoje a temperatura varia entre ${r(p.tMin)} e ${r(p.tMax)} °C` + (p.precipProb != null && p.precipProb >= 0 && p.precipProb <= 100 ? ` com ${r(p.precipProb)} % de probabilidade de precipitação.` : ".")
         : ""),
     faqWeatherToday: (c) => `${c}: como está o tempo hoje?`,
     faqTempNow: (c) => `${c}: qual é a temperatura agora?`,
@@ -491,7 +491,7 @@ const DICTS: Record<PageLang, SeoDict> = {
       (p.feels != null ? `, voelt aan als ${r(p.feels)} °C` : "") +
       `. Luchtvochtigheid ${r(p.humidity)} %, wind ${r(p.wind)} km/h ${p.compass}.` +
       (p.tMin != null && p.tMax != null
-        ? ` Vandaag ligt de temperatuur tussen ${r(p.tMin)} en ${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` met ${r(p.precipProb)} % kans op neerslag.` : `, en er wordt weinig neerslag verwacht.`)
+        ? ` Vandaag ligt de temperatuur tussen ${r(p.tMin)} en ${r(p.tMax)} °C` + (p.precipProb != null && p.precipProb >= 0 && p.precipProb <= 100 ? ` met ${r(p.precipProb)} % kans op neerslag.` : ".")
         : ""),
     faqWeatherToday: (c) => `Wat voor weer is het vandaag in ${c}?`,
     faqTempNow: (c) => `Hoe warm is het nu in ${c}?`,
@@ -536,7 +536,7 @@ const DICTS: Record<PageLang, SeoDict> = {
       (p.feels != null ? `, odczuwalna ${r(p.feels)} °C` : "") +
       `. Wilgotność ${r(p.humidity)} %, wiatr ${r(p.wind)} km/h ${p.compass}.` +
       (p.tMin != null && p.tMax != null
-        ? ` Dzisiejszy zakres temperatur to ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` z ${r(p.precipProb)} % szansą na opady.` : `, przy niewielkich spodziewanych opadach.`)
+        ? ` Dzisiejszy zakres temperatur to ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb != null && p.precipProb >= 0 && p.precipProb <= 100 ? ` z ${r(p.precipProb)} % szansą na opady.` : ".")
         : ""),
     faqWeatherToday: (c) => `Jaka jest dziś pogoda w mieście ${c}?`,
     faqTempNow: (c) => `Jaka jest teraz temperatura w mieście ${c}?`,
@@ -581,7 +581,7 @@ const DICTS: Record<PageLang, SeoDict> = {
       (p.feels != null ? `, ощущается как ${r(p.feels)} °C` : "") +
       `. Влажность ${r(p.humidity)} %, ветер ${r(p.wind)} км/ч ${p.compass}.` +
       (p.tMin != null && p.tMax != null
-        ? ` Сегодня температура в пределах ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` с вероятностью осадков ${r(p.precipProb)} %.` : `, осадков почти не ожидается.`)
+        ? ` Сегодня температура в пределах ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb != null && p.precipProb >= 0 && p.precipProb <= 100 ? ` с вероятностью осадков ${r(p.precipProb)} %.` : ".")
         : ""),
     faqWeatherToday: (c) => `Какая погода сегодня в городе ${c}?`,
     faqTempNow: (c) => `Какая температура сейчас в городе ${c}?`,
@@ -626,7 +626,7 @@ const DICTS: Record<PageLang, SeoDict> = {
       (p.feels != null ? `, відчувається як ${r(p.feels)} °C` : "") +
       `. Вологість ${r(p.humidity)} %, вітер ${r(p.wind)} км/год ${p.compass}.` +
       (p.tMin != null && p.tMax != null
-        ? ` Сьогоднішній діапазон температур ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` з імовірністю опадів ${r(p.precipProb)} %.` : `, опадів майже не очікується.`)
+        ? ` Сьогоднішній діапазон температур ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb != null && p.precipProb >= 0 && p.precipProb <= 100 ? ` з імовірністю опадів ${r(p.precipProb)} %.` : ".")
         : ""),
     faqWeatherToday: (c) => `Яка погода в місті ${c} сьогодні?`,
     faqTempNow: (c) => `Яка зараз температура в місті ${c}?`,
@@ -671,7 +671,7 @@ const DICTS: Record<PageLang, SeoDict> = {
       (p.feels != null ? `, se resimt ${r(p.feels)} °C` : "") +
       `. Umiditate ${r(p.humidity)} %, vânt ${r(p.wind)} km/h ${p.compass}.` +
       (p.tMin != null && p.tMax != null
-        ? ` Astăzi temperatura variază în intervalul ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` cu o probabilitate de precipitații de ${r(p.precipProb)} %.` : `, fără să se aștepte precipitații semnificative.`)
+        ? ` Astăzi temperatura variază în intervalul ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb != null && p.precipProb >= 0 && p.precipProb <= 100 ? ` cu o probabilitate de precipitații de ${r(p.precipProb)} %.` : ".")
         : ""),
     faqWeatherToday: (c) => `Cum este vremea în ${c} astăzi?`,
     faqTempNow: (c) => `Cât este temperatura în ${c} acum?`,
@@ -716,7 +716,7 @@ const DICTS: Record<PageLang, SeoDict> = {
       (p.feels != null ? `, με θερμική αίσθηση ${r(p.feels)} °C` : "") +
       `. Υγρασία ${r(p.humidity)} %, άνεμος ${r(p.wind)} km/h ${p.compass}.` +
       (p.tMin != null && p.tMax != null
-        ? ` Το σημερινό εύρος θερμοκρασίας είναι ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` με ${r(p.precipProb)} % πιθανότητα βροχόπτωσης.` : `, ενώ αναμένεται ελάχιστη βροχόπτωση.`)
+        ? ` Το σημερινό εύρος θερμοκρασίας είναι ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb != null && p.precipProb >= 0 && p.precipProb <= 100 ? ` με ${r(p.precipProb)} % πιθανότητα βροχόπτωσης.` : ".")
         : ""),
     faqWeatherToday: (c) => `Τι καιρό κάνει σήμερα στην περιοχή ${c};`,
     faqTempNow: (c) => `Πόσους βαθμούς έχει τώρα η πόλη ${c};`,
@@ -761,7 +761,7 @@ const DICTS: Record<PageLang, SeoDict> = {
       (p.feels != null ? `, pocitovo ${r(p.feels)} °C` : "") +
       `. Vlhkosť ${r(p.humidity)} %, vietor ${r(p.wind)} km/h ${p.compass}.` +
       (p.tMin != null && p.tMax != null
-        ? ` Dnešné rozpätie teplôt je ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` s ${r(p.precipProb)} % pravdepodobnosťou zrážok.` : `, pričom sa očakáva málo zrážok.`)
+        ? ` Dnešné rozpätie teplôt je ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb != null && p.precipProb >= 0 && p.precipProb <= 100 ? ` s ${r(p.precipProb)} % pravdepodobnosťou zrážok.` : ".")
         : ""),
     faqWeatherToday: (c) => `Aké je dnes počasie v meste ${c}?`,
     faqTempNow: (c) => `Aká je momentálne teplota v meste ${c}?`,
@@ -806,7 +806,7 @@ const DICTS: Record<PageLang, SeoDict> = {
       (p.feels != null ? `, känns som ${r(p.feels)} °C` : "") +
       `. Luftfuktighet ${r(p.humidity)} %, vind ${r(p.wind)} km/h ${p.compass}.` +
       (p.tMin != null && p.tMax != null
-        ? ` Dagens intervall är ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` med ${r(p.precipProb)} % risk för nederbörd.` : `, med lite nederbörd att vänta.`)
+        ? ` Dagens intervall är ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb != null && p.precipProb >= 0 && p.precipProb <= 100 ? ` med ${r(p.precipProb)} % risk för nederbörd.` : ".")
         : ""),
     faqWeatherToday: (c) => `Hur är vädret i ${c} idag?`,
     faqTempNow: (c) => `Vad är temperaturen i ${c} just nu?`,
@@ -851,7 +851,7 @@ const DICTS: Record<PageLang, SeoDict> = {
       (p.feels != null ? `, tuntuu kuin ${r(p.feels)} °C` : "") +
       `. Ilmankosteus ${r(p.humidity)} %, tuuli ${r(p.wind)} km/h ${p.compass}.` +
       (p.tMin != null && p.tMax != null
-        ? ` Päivän lämpötila vaihtelee välillä ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` ja sateen todennäköisyys on ${r(p.precipProb)} %.` : `, ja sadetta on odotettavissa vain vähän.`)
+        ? ` Päivän lämpötila vaihtelee välillä ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb != null && p.precipProb >= 0 && p.precipProb <= 100 ? ` ja sateen todennäköisyys on ${r(p.precipProb)} %.` : ".")
         : ""),
     faqWeatherToday: (c) => `Millainen sää on kohteessa ${c} tänään?`,
     faqTempNow: (c) => `Mikä on lämpötila kohteessa ${c} juuri nyt?`,
@@ -896,7 +896,7 @@ const DICTS: Record<PageLang, SeoDict> = {
       (p.feels != null ? `, føles som ${r(p.feels)} °C` : "") +
       `. Luftfuktighet ${r(p.humidity)} %, vind ${r(p.wind)} km/t ${p.compass}.` +
       (p.tMin != null && p.tMax != null
-        ? ` Dagens temperaturer ligger mellom ${r(p.tMin)} og ${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` med ${r(p.precipProb)} % sjanse for nedbør.` : `, og det ventes lite nedbør.`)
+        ? ` Dagens temperaturer ligger mellom ${r(p.tMin)} og ${r(p.tMax)} °C` + (p.precipProb != null && p.precipProb >= 0 && p.precipProb <= 100 ? ` med ${r(p.precipProb)} % sjanse for nedbør.` : ".")
         : ""),
     faqWeatherToday: (c) => `Hvordan er været i ${c} i dag?`,
     faqTempNow: (c) => `Hva er temperaturen i ${c} akkurat nå?`,
@@ -941,7 +941,7 @@ const DICTS: Record<PageLang, SeoDict> = {
       (p.feels != null ? `, усеща се като ${r(p.feels)} °C` : "") +
       `. Влажност ${r(p.humidity)} %, вятър ${r(p.wind)} км/ч ${p.compass}.` +
       (p.tMin != null && p.tMax != null
-        ? ` Днешните стойности са между ${r(p.tMin)} и ${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` с ${r(p.precipProb)} % вероятност за валежи.` : `, като се очакват слаби валежи.`)
+        ? ` Днешните стойности са между ${r(p.tMin)} и ${r(p.tMax)} °C` + (p.precipProb != null && p.precipProb >= 0 && p.precipProb <= 100 ? ` с ${r(p.precipProb)} % вероятност за валежи.` : ".")
         : ""),
     faqWeatherToday: (c) => `Какво е времето в ${c} днес?`,
     faqTempNow: (c) => `Каква е температурата в ${c} сега?`,
@@ -986,7 +986,7 @@ const DICTS: Record<PageLang, SeoDict> = {
       (p.feels != null ? `, osjeća se kao ${r(p.feels)} °C` : "") +
       `. Vlažnost ${r(p.humidity)} %, vjetar ${r(p.wind)} km/h ${p.compass}.` +
       (p.tMin != null && p.tMax != null
-        ? ` Današnji raspon temperature je ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` uz ${r(p.precipProb)} % vjerojatnosti oborina.` : `, uz malo očekivanih oborina.`)
+        ? ` Današnji raspon temperature je ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb != null && p.precipProb >= 0 && p.precipProb <= 100 ? ` uz ${r(p.precipProb)} % vjerojatnosti oborina.` : ".")
         : ""),
     faqWeatherToday: (c) => `Kakvo je vrijeme danas u gradu ${c}?`,
     faqTempNow: (c) => `Kolika je trenutačna temperatura u gradu ${c}?`,
@@ -1031,7 +1031,7 @@ const DICTS: Record<PageLang, SeoDict> = {
       (p.feels != null ? `, sajūtu temperatūra ${r(p.feels)} °C` : "") +
       `. Mitrums ${r(p.humidity)} %, vējš ${r(p.wind)} km/h ${p.compass}.` +
       (p.tMin != null && p.tMax != null
-        ? ` Šodienas temperatūra svārstās no ${r(p.tMin)} līdz ${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` ar ${r(p.precipProb)} % nokrišņu iespējamību.` : `, gaidāmi nelieli nokrišņi vai to nebūs.`)
+        ? ` Šodienas temperatūra svārstās no ${r(p.tMin)} līdz ${r(p.tMax)} °C` + (p.precipProb != null && p.precipProb >= 0 && p.precipProb <= 100 ? ` ar ${r(p.precipProb)} % nokrišņu iespējamību.` : ".")
         : ""),
     faqWeatherToday: (c) => `Kādi laikapstākļi šodien ir pilsētā ${c}?`,
     faqTempNow: (c) => `Kāda šobrīd ir temperatūra pilsētā ${c}?`,
@@ -1077,7 +1077,7 @@ const DICTS: Record<PageLang, SeoDict> = {
       (p.feels != null ? `, tundub nagu ${r(p.feels)} °C` : "") +
       `. Õhuniiskus ${r(p.humidity)} %, tuul ${r(p.wind)} km/h ${p.compass}.` +
       (p.tMin != null && p.tMax != null
-        ? ` Tänane temperatuurivahemik on ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` ja sademete tõenäosus on ${r(p.precipProb)} %.` : `, sademeid on oodata vähe.`)
+        ? ` Tänane temperatuurivahemik on ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb != null && p.precipProb >= 0 && p.precipProb <= 100 ? ` ja sademete tõenäosus on ${r(p.precipProb)} %.` : ".")
         : ""),
     faqWeatherToday: (c) => `Milline on täna ilm asukohas ${c}?`,
     faqTempNow: (c) => `Milline on praegu temperatuur asukohas ${c}?`,
@@ -1122,7 +1122,7 @@ const DICTS: Record<PageLang, SeoDict> = {
       (p.feels != null ? `, amb una sensació de ${r(p.feels)} °C` : "") +
       `. Humitat ${r(p.humidity)} %, vent de ${r(p.wind)} km/h ${p.compass}.` +
       (p.tMin != null && p.tMax != null
-        ? ` Avui les temperatures oscil·len entre els ${r(p.tMin)} i els ${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` amb un ${r(p.precipProb)} % de probabilitat de precipitació.` : `, amb poca precipitació prevista.`)
+        ? ` Avui les temperatures oscil·len entre els ${r(p.tMin)} i els ${r(p.tMax)} °C` + (p.precipProb != null && p.precipProb >= 0 && p.precipProb <= 100 ? ` amb un ${r(p.precipProb)} % de probabilitat de precipitació.` : ".")
         : ""),
     faqWeatherToday: (c) => `Quin temps fa a ${c} avui?`,
     faqTempNow: (c) => `Quina temperatura fa a ${c} ara mateix?`,
@@ -1167,7 +1167,7 @@ const DICTS: Record<PageLang, SeoDict> = {
       (p.feels != null ? `, upplifað sem ${r(p.feels)} °C` : "") +
       `. Raki ${r(p.humidity)} %, vindur ${r(p.wind)} km/klst ${p.compass}.` +
       (p.tMin != null && p.tMax != null
-        ? ` Hitabilið í dag er ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` með ${r(p.precipProb)} % líkur á úrkomu.` : `, en lítil úrkoma er væntanleg.`)
+        ? ` Hitabilið í dag er ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb != null && p.precipProb >= 0 && p.precipProb <= 100 ? ` með ${r(p.precipProb)} % líkur á úrkomu.` : ".")
         : ""),
     faqWeatherToday: (c) => `Hvernig er veðrið í ${c} í dag?`,
     faqTempNow: (c) => `Hvert er hitastigið í ${c} núna?`,
@@ -1212,7 +1212,7 @@ const DICTS: Record<PageLang, SeoDict> = {
       (p.feels != null ? `, hissedilen ${r(p.feels)} °C` : "") +
       `. Nem %${r(p.humidity)}, rüzgâr ${r(p.wind)} km/h ${p.compass}.` +
       (p.tMin != null && p.tMax != null
-        ? ` Bugünün sıcaklık aralığı ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` ve %${r(p.precipProb)} yağış olasılığı var.` : `, çok az yağış bekleniyor.`)
+        ? ` Bugünün sıcaklık aralığı ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb != null && p.precipProb >= 0 && p.precipProb <= 100 ? ` ve %${r(p.precipProb)} yağış olasılığı var.` : ".")
         : ""),
     faqWeatherToday: (c) => `${c} şehrinde bugün hava nasıl?`,
     faqTempNow: (c) => `${c} şehrinde sıcaklık şu anda kaç derece?`,
@@ -1257,7 +1257,7 @@ const DICTS: Record<PageLang, SeoDict> = {
       (p.feels != null ? `، مع حرارة محسوسة تعادل ${r(p.feels)} °C` : "") +
       `. الرطوبة ${r(p.humidity)}%، والرياح ${r(p.wind)} km/h ${p.compass}.` +
       (p.tMin != null && p.tMax != null
-        ? ` تتراوح درجات الحرارة اليوم بين ${r(p.tMin)} و${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` مع احتمال هطول بنسبة ${r(p.precipProb)}%.` : `، مع توقّع هطول ضئيل.`)
+        ? ` تتراوح درجات الحرارة اليوم بين ${r(p.tMin)} و${r(p.tMax)} °C` + (p.precipProb != null && p.precipProb >= 0 && p.precipProb <= 100 ? ` مع احتمال هطول بنسبة ${r(p.precipProb)}%.` : ".")
         : ""),
     faqWeatherToday: (c) => `ما حالة الطقس في ${c} اليوم؟`,
     faqTempNow: (c) => `كم درجة الحرارة في ${c} الآن؟`,
@@ -1302,7 +1302,7 @@ const DICTS: Record<PageLang, SeoDict> = {
       (p.feels != null ? `, pocitově ${r(p.feels)} °C` : "") +
       `. Vlhkost ${r(p.humidity)} %, vítr ${r(p.wind)} km/h ${p.compass}.` +
       (p.tMin != null && p.tMax != null
-        ? ` Dnešní rozmezí je ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` s ${r(p.precipProb)} % pravděpodobností srážek.` : `, přičemž se očekává jen málo srážek.`)
+        ? ` Dnešní rozmezí je ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb != null && p.precipProb >= 0 && p.precipProb <= 100 ? ` s ${r(p.precipProb)} % pravděpodobností srážek.` : ".")
         : ""),
     faqWeatherToday: (c) => `Jaké je dnes počasí ve městě ${c}?`,
     faqTempNow: (c) => `Jaká je právě teď teplota ve městě ${c}?`,
@@ -1347,7 +1347,7 @@ const DICTS: Record<PageLang, SeoDict> = {
       (p.feels != null ? `, hőérzet ${r(p.feels)} °C` : "") +
       `. Páratartalom ${r(p.humidity)} %, szél ${r(p.wind)} km/h ${p.compass}.` +
       (p.tMin != null && p.tMax != null
-        ? ` A mai hőmérséklet ${r(p.tMin)}–${r(p.tMax)} °C között alakul` + (p.precipProb && p.precipProb > 0 ? `, ${r(p.precipProb)} %-os csapadékeséllyel.` : `, csapadék alig várható.`)
+        ? ` A mai hőmérséklet ${r(p.tMin)}–${r(p.tMax)} °C között alakul` + (p.precipProb != null && p.precipProb >= 0 && p.precipProb <= 100 ? `, ${r(p.precipProb)} %-os csapadékeséllyel.` : ".")
         : ""),
     faqWeatherToday: (c) => `Milyen idő van ma ${c} városában?`,
     faqTempNow: (c) => `Mennyi most a hőmérséklet ${c} városában?`,
@@ -1392,7 +1392,7 @@ const DICTS: Record<PageLang, SeoDict> = {
       (p.feels != null ? `, føles som ${r(p.feels)} °C` : "") +
       `. Luftfugtighed ${r(p.humidity)} %, vind ${r(p.wind)} km/t ${p.compass}.` +
       (p.tMin != null && p.tMax != null
-        ? ` Dagens temperaturinterval er ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` med ${r(p.precipProb)} % risiko for nedbør.` : `, og der ventes kun lidt nedbør.`)
+        ? ` Dagens temperaturinterval er ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb != null && p.precipProb >= 0 && p.precipProb <= 100 ? ` med ${r(p.precipProb)} % risiko for nedbør.` : ".")
         : ""),
     faqWeatherToday: (c) => `Hvordan er vejret i ${c} i dag?`,
     faqTempNow: (c) => `Hvad er temperaturen i ${c} lige nu?`,
@@ -1437,7 +1437,7 @@ const DICTS: Record<PageLang, SeoDict> = {
       (p.feels != null ? `, občutek kot ${r(p.feels)} °C` : "") +
       `. Vlažnost ${r(p.humidity)} %, veter ${r(p.wind)} km/h ${p.compass}.` +
       (p.tMin != null && p.tMax != null
-        ? ` Današnji razpon je ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? ` z ${r(p.precipProb)} % verjetnostjo padavin.` : `, pri čemer je padavin pričakovati malo.`)
+        ? ` Današnji razpon je ${r(p.tMin)}–${r(p.tMax)} °C` + (p.precipProb != null && p.precipProb >= 0 && p.precipProb <= 100 ? ` z ${r(p.precipProb)} % verjetnostjo padavin.` : ".")
         : ""),
     faqWeatherToday: (c) => `Kakšno je danes vreme v kraju ${c}?`,
     faqTempNow: (c) => `Kakšna je trenutno temperatura v kraju ${c}?`,
@@ -1482,7 +1482,7 @@ const DICTS: Record<PageLang, SeoDict> = {
       (p.feels != null ? `, juntama kaip ${r(p.feels)} °C` : "") +
       `. Drėgmė ${r(p.humidity)} %, vėjas ${r(p.wind)} km/h ${p.compass}.` +
       (p.tMin != null && p.tMax != null
-        ? ` Šiandienos temperatūra svyruoja nuo ${r(p.tMin)} iki ${r(p.tMax)} °C` + (p.precipProb && p.precipProb > 0 ? `, kritulių tikimybė ${r(p.precipProb)} %.` : `, kritulių beveik nesitikima.`)
+        ? ` Šiandienos temperatūra svyruoja nuo ${r(p.tMin)} iki ${r(p.tMax)} °C` + (p.precipProb != null && p.precipProb >= 0 && p.precipProb <= 100 ? `, kritulių tikimybė ${r(p.precipProb)} %.` : ".")
         : ""),
     faqWeatherToday: (c) => `Koks oras mieste ${c} šiandien?`,
     faqTempNow: (c) => `Kokia dabar temperatūra mieste ${c}?`,
@@ -1527,7 +1527,7 @@ const DICTS: Record<PageLang, SeoDict> = {
       (p.feels != null ? `، با دمای محسوس ${r(p.feels)} °C` : "") +
       `. رطوبت ${r(p.humidity)}%، باد ${r(p.wind)} km/h ${p.compass}.` +
       (p.tMin != null && p.tMax != null
-        ? ` بازهٔ دمایی امروز ${r(p.tMin)}–${r(p.tMax)} °C است` + (p.precipProb && p.precipProb > 0 ? ` با ${r(p.precipProb)}% احتمال بارش.` : `، و بارش اندکی پیش‌بینی می‌شود.`)
+        ? ` بازهٔ دمایی امروز ${r(p.tMin)}–${r(p.tMax)} °C است` + (p.precipProb != null && p.precipProb >= 0 && p.precipProb <= 100 ? ` با ${r(p.precipProb)}% احتمال بارش.` : ".")
         : ""),
     faqWeatherToday: (c) => `آب‌وهوای ${c} امروز چگونه است؟`,
     faqTempNow: (c) => `دمای ${c} همین حالا چقدر است؟`,

@@ -13,6 +13,8 @@ import {
 } from "./climate-change-projection";
 import { __clearKvMem } from "@/lib/server/kv-cache";
 
+vi.mock("@/lib/server/weather-egress", () => ({ legacyWeatherProxy: () => false }));
+
 /* ------------------------------ synthetic data ----------------------------- */
 
 /** Build a constant-value daily series for [startYear, endYear]: mean=T, max=T+hi, min=T−lo,

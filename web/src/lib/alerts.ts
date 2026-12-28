@@ -117,6 +117,7 @@ export function deriveAlerts(
   t: (key: string) => string,
   units: UnitSystem = "metric",
 ): WeatherAlert[] {
+  if (f.example) return [];
   const tr = (key: string, vars: Record<string, string | number> = {}) => fill(t(key), vars);
   const out: WeatherAlert[] = [];
   const now = new Date(f.current.time).getTime();

@@ -103,7 +103,7 @@ describe("pressure", () => {
   it("stays silent when the provider omits pressure, rather than reading undefined as zero", () => {
     // The MET Norway fallback has no pressure. A engine treating that as 0 hPa would announce the
     // deepest low in recorded history on every fallback page.
-    const h = hours().map(({ pressure, ...rest }) => rest);
+    const h = hours().map((hour) => { const rest: Partial<typeof hour> = { ...hour }; delete rest.pressure; return rest; });
     expect(kinds(site({ hours: h as CitySite["hours"] }))).not.toContain("pressureDeepLow");
   });
 });
@@ -179,7 +179,7 @@ describe("cloud and visibility", () => {
   });
 
   it("stays silent when the provider omits visibility", () => {
-    const h = hours().map(({ visibility, ...rest }) => rest);
+    const h = hours().map((hour) => { const rest: Partial<typeof hour> = { ...hour }; delete rest.visibility; return rest; });
     const k = kinds(site({ hours: h as CitySite["hours"] }));
     expect(k).not.toContain("visFar");
     expect(k).not.toContain("visMurky");

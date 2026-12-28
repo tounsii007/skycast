@@ -33,12 +33,10 @@ import { brandIconElement } from "./brand-icon";
 export const OG_SIZE = { width: 1200, height: 630 };
 export const OG_CONTENT_TYPE = "image/png";
 
-// next/og (Satori) ships only a Latin/CJK-capable default font — Arabic-script and Hebrew
-// glyphs are absent, so a localized ar/fa/ur/he title makes the render THROW ("failed to
-// pipe response" → 5xx; confirmed live: /og/view?title=<arabic> → 502 while CJK/Cyrillic
-// render fine). Strip those runs and fall back to the brand so the card ALWAYS renders a
-// valid PNG instead of erroring. (A fully native-script card would need a bundled Noto Sans
-// Arabic/Hebrew font passed via `fonts` — a follow-up.) ASCII-only source (RegExp string) so
+// Legacy renderers that use Satori without script fonts still need this fallback.
+// renderWeatherOg preserves Arabic/Persian through nativeOgText instead: joined
+// glyphs are shaped with the bundled font before Satori composes the card.
+// ASCII-only source (RegExp string) so
 // the ranges can't be mangled by editor/encoding. Covers Hebrew/Arabic/Syriac/Thaana/NKo/
 // Samaritan/Mandaic/Arabic-Ext + the Hebrew/Arabic presentation forms; leaves CJK, Cyrillic,
 // Greek, Latin untouched.
@@ -125,6 +123,21 @@ export interface WeatherOgCardProps {
   chips?: string[];
 }
 
+export interface OgTextImage { src: string; width: number; height: number }
+export interface OgTextImages {
+  title: OgTextImage;
+  eyebrow: OgTextImage;
+  country?: OgTextImage;
+  subtitle?: OgTextImage;
+  chips: OgTextImage[];
+}
+
+function TextImage({image}: {image: OgTextImage}) {
+  // The text has already been shaped into a transparent PNG by the native font engine.
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={image.src} width={image.width} height={image.height} alt="" />;
+}
+
 /** The card as an element. `renderWeatherOg` turns it into the PNG; the review sheet scales it. */
 export function weatherOgCard({
   cityName,
@@ -134,20 +147,20 @@ export function weatherOgCard({
   kind = "weather",
   countryCode,
   chips = [],
-}: WeatherOgCardProps): ReactElement {
-  // Sanitize every text field up front so an Arabic/Hebrew value can never reach Satori.
+}: WeatherOgCardProps, textImages?: OgTextImages): ReactElement {
   const safeCity = ogSafe(cityName, "Weathervio");
   const safeCountry = ogSafe(country);
   const safeEyebrow = ogSafe(eyebrow, "Weathervio");
   const safeSubtitle = ogSafe(subtitle ?? "");
-  const safeChips = chips.map((c) => ogSafe(c)).filter(Boolean).slice(0, 3);
+  const safeChips: Array<string | OgTextImage> = textImages?.chips ?? chips.map((c) => ogSafe(c)).filter(Boolean).slice(0, 3);
   const spec = OG_KINDS[kind] ?? OG_KINDS.weather;
   const { accent, accent2 } = spec;
   const flag = countryCode ? flagDataUri(countryCode) : null;
   // On a COUNTRY card the place name already is the country, so the flag stands alone in that
   // row — at the small "beside the country name" size it would read as a stray pixel block.
-  const flagW = safeCountry ? 60 : 92;
-  const flagH = safeCountry ? 42 : 64;
+  const hasCountry = Boolean(safeCountry || textImages?.country);
+  const flagW = hasCountry ? 60 : 92;
+  const flagH = hasCountry ? 42 : 64;
 
   return (
     <div
@@ -220,13 +233,13 @@ export function weatherOgCard({
             backgroundImage: `linear-gradient(120deg, ${accent}2b, ${accent}12)`,
             border: `1px solid ${accent}4d`,
             fontSize: 27,
-            letterSpacing: "3px",
+            letterSpacing: textImages ? 0 : "3px",
             textTransform: "uppercase",
             color: accent,
           }}
         >
           {ogIcon(spec.icon, 32, accent, accent2)}
-          {safeEyebrow}
+          {textImages ? <TextImage image={textImages.eyebrow} /> : safeEyebrow}
         </div>
 
         <div
@@ -235,19 +248,19 @@ export function weatherOgCard({
             marginTop: 28,
             fontSize: headlineSize(safeCity),
             fontWeight: 700,
-            letterSpacing: "-2.5px",
+            letterSpacing: textImages ? 0 : "-2.5px",
             lineHeight: 0.98,
             color: "#ffffff",
             maxWidth: 680,
           }}
         >
-          {safeCity}
+          {textImages ? <TextImage image={textImages.title} /> : safeCity}
         </div>
 
         {/* short accent rule: structure between the name and its context line, without a divider */}
         <div style={{ display: "flex", marginTop: 24, width: 84, height: 4, borderRadius: 2, backgroundImage: `linear-gradient(90deg, ${accent}, ${accent}00)` }} />
 
-        {safeCountry || flag ? (
+        {hasCountry || flag ? (
           <div style={{ display: "flex", alignItems: "center", gap: 18, marginTop: 20 }}>
             {flag ? (
               <div
@@ -264,23 +277,23 @@ export function weatherOgCard({
                 <img src={flag} width={flagW} height={flagH} alt="" />
               </div>
             ) : null}
-            {safeCountry ? (
-              <div style={{ display: "flex", fontSize: 42, fontWeight: 500, color: "#cfe0f5" }}>{safeCountry}</div>
+            {hasCountry ? (
+              <div style={{ display: "flex", fontSize: 42, fontWeight: 500, color: "#cfe0f5" }}>{textImages?.country ? <TextImage image={textImages.country} /> : safeCountry}</div>
             ) : null}
           </div>
         ) : null}
 
-        {safeSubtitle ? (
+        {safeSubtitle || textImages?.subtitle ? (
           <div style={{ display: "flex", marginTop: 24, fontSize: 30, color: "#93a3bd", lineHeight: 1.3, maxWidth: 640 }}>
-            {safeSubtitle}
+            {textImages?.subtitle ? <TextImage image={textImages.subtitle} /> : safeSubtitle}
           </div>
         ) : null}
 
         {safeChips.length ? (
           <div style={{ display: "flex", marginTop: 28, gap: 11 }}>
-            {safeChips.map((c) => (
+            {safeChips.map((c, i) => (
               <div
-                key={c}
+                key={i}
                 style={{
                   display: "flex",
                   alignItems: "center",
@@ -296,7 +309,7 @@ export function weatherOgCard({
                 }}
               >
                 <div style={{ display: "flex", width: 9, height: 9, borderRadius: 5, backgroundColor: accent }} />
-                {c}
+                {typeof c === "string" ? c : <TextImage image={c} />}
               </div>
             ))}
           </div>
@@ -315,8 +328,25 @@ export function weatherOgCard({
   );
 }
 
-export function renderWeatherOg(props: WeatherOgCardProps): ImageResponse {
-  const res = new ImageResponse(weatherOgCard(props), OG_SIZE);
+export function renderWeatherOg(props: WeatherOgCardProps): Response {
+  const arabic = /[\u0600-\u06ff\u0750-\u077f\u08a0-\u08ff]/u.test(
+    [props.cityName, props.country, props.eyebrow, props.subtitle, ...(props.chips ?? [])].join(" "),
+  );
+  // Satori's OpenType engine cannot shape this font's contextual substitutions.
+  // Pango/HarfBuzz (via sharp) shapes the native text first; Satori keeps drawing
+  // the existing card layout, accents, pictogram and brand around those images.
+  const res = arabic
+    ? new Response(new ReadableStream<Uint8Array>({
+        async start(controller) {
+          try {
+            const {nativeOgText} = await import("./og-native-text");
+            const image = new ImageResponse(weatherOgCard(props, await nativeOgText(props)), OG_SIZE);
+            controller.enqueue(new Uint8Array(await image.arrayBuffer()));
+            controller.close();
+          } catch (error) { controller.error(error); }
+        },
+      }), {headers: {"content-type": OG_CONTENT_TYPE}})
+    : new ImageResponse(weatherOgCard(props), OG_SIZE);
   // City/country cards are effectively immutable — let the CDN + social scrapers
   // cache them hard so we never re-render the same card on repeated shares/crawls.
   res.headers.set("Cache-Control", "public, max-age=86400, s-maxage=604800, stale-while-revalidate=604800");

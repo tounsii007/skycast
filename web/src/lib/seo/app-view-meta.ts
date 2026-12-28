@@ -8,6 +8,7 @@ import { viewOgKind } from "@/lib/seo/view-og-kind";
 import { titleWidth, TITLE_BODY_BUDGET } from "@/lib/seo/title-clamp";
 import { fitMetaDesc } from "@/lib/seo/meta-description";
 import type { OgKind } from "@/lib/seo/og-kind";
+import { viewSocialCopy } from "@/lib/seo/view-social-copy";
 
 /**
  * Metadata for a LOCALIZED app-view route (/<lang>/<view>) and its English x-default
@@ -75,10 +76,13 @@ export function localizedViewMetadata(opts: {
   for (const l of SEO_LANGS) if (nativelyTranslated(l)) languages[l] = `${SITE_URL}/${l}${path}`;
 
   const ogLocale = OG_LOCALE[effLang as PageLang] ?? OG_LOCALE.en;
+  const socialCopy = effLang === "en"
+    ? { eyebrow: opts.ogEyebrow ?? "", subtitle: opts.ogSubtitle ?? "" }
+    : viewSocialCopy(view, effLang, title);
   const images = opts.ogEyebrow
     ? [
         {
-          url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent(opts.ogEyebrow)}&title=${encodeURIComponent(title)}${opts.ogSubtitle ? `&subtitle=${encodeURIComponent(opts.ogSubtitle)}` : ""}&k=${viewOgKind(view, opts.ogKind)}`,
+          url: `${SITE_URL}/og/view?eyebrow=${encodeURIComponent(socialCopy.eyebrow)}&title=${encodeURIComponent(title)}${socialCopy.subtitle ? `&subtitle=${encodeURIComponent(socialCopy.subtitle)}` : ""}&k=${viewOgKind(view, opts.ogKind)}`,
           width: 1200,
           height: 630,
           alt: title,

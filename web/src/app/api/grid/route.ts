@@ -11,6 +11,7 @@
 // client mappers (which already handle both the single-object and array forms)
 // are unchanged.
 import { withApiCounter } from "@/lib/api-stats";
+import { guardPaidRoute, readBodyCapped } from "@/lib/paid-guard";
 import { CACHE, OM, jsonError, proxyJsonResilient } from "../_upstream";
 
 // Bound the request so a huge coordinate list can't be used to hammer upstream
@@ -36,6 +37,7 @@ function numArray(v: unknown): number[] | null {
   if (!Array.isArray(v)) return null;
   const out: number[] = [];
   for (const x of v) {
+    if (typeof x !== "number" && (typeof x !== "string" || !x.trim())) return null;
     const n = typeof x === "number" ? x : Number(x);
     if (!Number.isFinite(n)) return null;
     out.push(n);
@@ -44,7 +46,7 @@ function numArray(v: unknown): number[] | null {
 }
 
 async function __POST(req: Request): Promise<Response> {
-  // Reject oversized bodies up front via content-length (CWE-1284/770).
+  // Use the declared length for early rejection and cap the bytes read from the stream.
   const declaredLen = Number(req.headers.get("content-length"));
   if (Number.isFinite(declaredLen) && declaredLen > MAX_BODY_BYTES) {
     return jsonError("payload_too_large", 413);
@@ -52,10 +54,13 @@ async function __POST(req: Request): Promise<Response> {
 
   let body: Body;
   try {
-    body = (await req.json()) as Body;
+    const raw = await readBodyCapped(req, MAX_BODY_BYTES);
+    if (raw === null) return jsonError("payload_too_large", 413);
+    body = JSON.parse(raw) as Body;
   } catch {
     return jsonError("bad_request", 400);
   }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return jsonError("bad_request", 400);
 
   const lats = numArray(body.lats);
   const lons = numArray(body.lons);
@@ -67,9 +72,12 @@ async function __POST(req: Request): Promise<Response> {
   const wantCurrent = body.current === true;
   const wantDaily = body.daily === true;
   if (!wantCurrent && !wantDaily) return jsonError("nothing_requested", 400);
+  const denied = await guardPaidRoute(req);
+  if (denied) return denied;
 
   // Clamp days to a small sane window (defaults to 3, matching the callers).
-  const daysRaw = typeof body.days === "number" ? body.days : Number(body.days);
+  const daysRaw = typeof body.days === "number" ? body.days :
+    typeof body.days === "string" && body.days.trim() ? Number(body.days) : NaN;
   const days = Number.isFinite(daysRaw) ? Math.max(1, Math.min(16, Math.round(daysRaw))) : 3;
 
   // Coordinates are formatted server-side to 3 decimals (same as the old client

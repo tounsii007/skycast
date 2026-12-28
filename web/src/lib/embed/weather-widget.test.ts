@@ -22,11 +22,9 @@ const base: WidgetData = {
 };
 
 describe("widget document", () => {
-  it("carries the followed backlink to the city page, opening outside the iframe", () => {
+  it("carries a qualified source credit to the city page, opening outside the iframe", () => {
     const html = renderWidgetHtml(base);
-    expect(html).toContain('<a href="https://weathervio.com/de/weather/germany/berlin" target="_blank" rel="noopener">');
-    // A nofollow would throw away the whole point of the widget.
-    expect(html).not.toMatch(/nofollow/);
+    expect(html).toContain('<a href="https://weathervio.com/de/weather/germany/berlin" target="_blank" rel="noopener nofollow">');
   });
 
   it("is noindex itself and runs no script", () => {
@@ -86,12 +84,35 @@ describe("builder", () => {
     expect(placeFromInput("")).toBeNull();
   });
 
+  it("preserves a city or region segment named weather in bare place paths", () => {
+    expect(placeFromInput("united-states/weather")).toBe("united-states/weather");
+    expect(placeFromInput("united-states/texas/weather")).toBe("united-states/texas/weather");
+    expect(placeFromInput("country/weather/place")).toBe("country/weather/place");
+    expect(placeFromInput("https://weathervio.com/de/weather/united-states/texas/weather/hourly")).toBe("united-states/texas/weather");
+  });
+
   it("emits an iframe on the production origin with escaped ampersands", () => {
     const src = embedSrc({ place: "germany/berlin", lang: "de", unit: "c", theme: "dark", days: 3 });
     expect(src).toBe("https://weathervio.com/embed/weather?place=germany%2Fberlin&lang=de&unit=c&theme=dark&days=3");
     const html = iframeSnippet(src, 190, "Berlin weather – Weathervio");
     expect(html).toContain("&amp;lang=de");
     expect(html).toContain('loading="lazy"');
+  });
+
+  it("rejects foreign hosts, credentials and unsupported language prefixes", () => {
+    for (const input of [
+      "https://weathervio.com.evil.example/weather/germany/berlin",
+      "https://example.com/weather/germany/berlin",
+      "https://user@weathervio.com/weather/germany/berlin",
+      "javascript:alert(1)", "//weathervio.com/weather/germany/berlin",
+      "/unknown/weather/germany/berlin", "/de/extra/weather/germany/berlin",
+    ]) expect(placeFromInput(input), input).toBeNull();
+  });
+
+  it("escapes URL and title attribute delimiters in copied HTML", () => {
+    const html = iframeSnippet('https://weathervio.com/embed/weather?q="<&', 190, 'Paris "<&>');
+    expect(html).toContain('q=&quot;&lt;&amp;"');
+    expect(html).toContain('title="Paris &quot;&lt;&amp;&gt;"');
   });
 });
 

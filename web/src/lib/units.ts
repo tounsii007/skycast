@@ -1,6 +1,6 @@
 import type { UnitSystem, Units } from "./types";
 import { AQI_LABELS, UV_LABELS } from "./weather-i18n";
-import { stableCalendarTag, clockOptions } from "./intl-cache";
+import { stableCalendarTag, clockOptions, dtf } from "./intl-cache";
 import { uvBandIndexOf } from "./weather/uv-scale";
 import { ACCENTS, inkSafe } from "./colors";
 
@@ -211,6 +211,26 @@ export function fmtSpeed(kmh: number, system: UnitSystem, tag?: string): string 
   return tag ? fmtNum(v, tag) : `${v}`;
 }
 
+const DURATION_LIST = new Map<string, Intl.ListFormat>();
+
+/** Daylight and countdown readout using the same digits as other weather values. */
+export function fmtDurationMinutes(totalMinutes: number, tag: string): string {
+  if (!Number.isFinite(totalMinutes) || totalMinutes < 0) return "—";
+  const total = Math.round(totalMinutes);
+  const hours = Math.floor(total / 60);
+  const minutes = total % 60;
+  const parts: string[] = [];
+  if (hours > 0) parts.push(fmtNum(hours, tag, { style: "unit", unit: "hour", unitDisplay: "short" }));
+  if (minutes > 0 || hours === 0) parts.push(fmtNum(minutes, tag, { style: "unit", unit: "minute", unitDisplay: "short" }));
+  if (parts.length === 1) return parts[0];
+  let formatter = DURATION_LIST.get(tag);
+  if (!formatter) {
+    formatter = new Intl.ListFormat(tag, { style: "narrow", type: "unit" });
+    DURATION_LIST.set(tag, formatter);
+  }
+  return formatter.format(parts);
+}
+
 /**
  * Languages that set the percent sign TIGHT against the number. Everyone else takes a NO-BREAK
  * space, per ISO 31-0 (% is a unit like any other). This is the house rule that
@@ -287,14 +307,14 @@ export function fmtZoned(iso: string, tag: string, opts: Intl.DateTimeFormatOpti
   if (/(Z|[+-]\d\d:?\d\d)$/.test(iso)) {
     const d = new Date(iso);
     if (Number.isNaN(d.getTime())) return "";
-    return new Intl.DateTimeFormat(withDigits(tag), clockOptions({ ...opts, timeZone: tz })).format(d);
+    return dtf(tag, { ...opts, timeZone: tz }).format(d);
   }
   // Naive-local (or date-only): pin the wall-clock parts to UTC + format in UTC so
   // the value never drifts with the browser OR the location zone.
   const m = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/.exec(iso);
   if (!m) return "";
   const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +(m[4] ?? "0"), +(m[5] ?? "0")));
-  return new Intl.DateTimeFormat(withDigits(tag), clockOptions({ ...opts, timeZone: "UTC" })).format(d);
+  return dtf(tag, { ...opts, timeZone: "UTC" }).format(d);
 }
 
 /** Minutes-of-day (0–1439) of a naive-local clock string ("…T14:30" → 870), or null. */

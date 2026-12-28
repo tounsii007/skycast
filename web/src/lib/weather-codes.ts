@@ -1,3 +1,4 @@
+import { readPrecipitationProbability } from "@/lib/precipitation-probability";
 import type { WeatherKind } from "./types";
 import { CONDITIONS } from "./weather-i18n";
 
@@ -143,4 +144,9 @@ export function effectivePop(
   const fromCode = popForCode(weatherCode);
   if (fromCode === 0 && (precipitationMm ?? 0) > 0) return 60;
   return fromCode;
+}
+
+/** Keep the display/export shape while only reporting provider values. */
+export function precipitationChance(probability: number | null | undefined) {
+  return { value: readPrecipitationProbability(probability), estimated: false };
 }

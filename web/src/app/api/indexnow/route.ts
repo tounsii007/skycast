@@ -14,12 +14,18 @@
 // Body: { urls: string[] } (absolute, same-host, ≤10k). Gated by STATS_TOKEN,
 // force-dynamic (never cached).
 import { requireStatsToken } from "@/lib/stats-auth";
+import { readBodyCapped } from "@/lib/http-body";
 import { submitIndexNow, indexNowConfigured } from "@/lib/seo/indexnow";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
 const NO_STORE = { "cache-control": "no-store" };
+const MAX_BODY_BYTES = 1024 * 1024;
+
+function payloadTooLarge(): Response {
+  return Response.json({ error: "payload_too_large" }, { status: 413, headers: NO_STORE });
+}
 
 export async function POST(req: Request): Promise<Response> {
   const denied = requireStatsToken(req);
@@ -29,9 +35,12 @@ export async function POST(req: Request): Promise<Response> {
     return Response.json({ error: "INDEXNOW_KEY unset" }, { status: 503, headers: NO_STORE });
   }
 
+  if (Number(req.headers.get("content-length")) > MAX_BODY_BYTES) return payloadTooLarge();
   let urls: unknown;
   try {
-    ({ urls } = (await req.json()) as { urls?: unknown });
+    const raw = await readBodyCapped(req, MAX_BODY_BYTES);
+    if (raw === null) return payloadTooLarge();
+    ({ urls } = JSON.parse(raw) as { urls?: unknown });
   } catch {
     return Response.json({ error: "invalid JSON body" }, { status: 400, headers: NO_STORE });
   }

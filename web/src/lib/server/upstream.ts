@@ -1,4 +1,6 @@
 import "server-only";
+import { captureProviderAuth, providerAuthResponse, providerFamily } from "./provider-auth";
+import { legacyWeatherProxy } from "./weather-egress";
 // Shared, hardened wrapper for SERVER-SIDE upstream weather fetches on the SSR/ISR render
 // path (the /weather, /best-time-to-visit, /climate … pages that call forecast-server +
 // climate-server). Three defences, all learned from the production latency audit:
@@ -63,6 +65,9 @@ let active = 0;
 const waiters: Array<() => void> = [];
 
 function acquire(signal: AbortSignal): Promise<void> {
+  // An abort event is not replayed for listeners added after cancellation.
+  // Reject before taking a permit or adding a waiter that could never wake up.
+  if (signal.aborted) return Promise.reject(signal.reason);
   if (active < SSR_UPSTREAM_MAX_CONCURRENCY) {
     active++;
     return Promise.resolve();
@@ -168,7 +173,12 @@ export interface SsrFetchOpts {
  * `revalidate`; a cache HIT still counts against concurrency only for the brief resolve.
  */
 export async function ssrFetch(url: string, opts: SsrFetchOpts = {}): Promise<Response> {
+  if (legacyWeatherProxy(url)) return new Response(null, { status: 503,
+    headers: { "cache-control": "no-store", "x-upstream-failure": "configuration" } });
   const key = opts.breakerKey ? `${endpointKey(url)}#${opts.breakerKey}` : endpointKey(url);
+  const family = providerFamily(url);
+  const configuration = family ? providerAuthResponse(family) : null;
+  if (configuration) return configuration;
   if (breakerOpen(key)) throw new UpstreamUnavailableError(key, "circuit_open");
 
   const timeoutMs = opts.timeoutMs ?? SSR_UPSTREAM_TIMEOUT_MS;
@@ -190,6 +200,14 @@ export async function ssrFetch(url: string, opts: SsrFetchOpts = {}): Promise<Re
       ...(opts.revalidate != null ? { next: { revalidate: opts.revalidate } } : {}),
       headers: { accept: opts.accept ?? "application/json", ...opts.headers },
     });
+    if (!res.ok && family) {
+      // Clone only a small 400 body; callers may still inspect an unrelated 400.
+      const failure = await captureProviderAuth(res.status === 400 ? res.clone() : res, family);
+        if (failure) {
+          void res.body?.cancel().catch(() => {});
+          return failure;
+        }
+    }
     if (res.status === 429 || res.status >= 500) recordFailure(key);
     else recordSuccess(key);
     return res;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { normalizeVerdict, isValidSlug, normalizeCc, accuracyPct } from "./feedback";
+import { normalizeVerdict, isValidSlug, normalizeCc, accuracyPct, feedbackSummary } from "./feedback";
 
 describe("normalizeVerdict", () => {
   it("maps positive synonyms to 'accurate'", () => {
@@ -40,5 +40,22 @@ describe("accuracyPct", () => {
   });
   it("returns null when there are no votes", () => {
     expect(accuracyPct(0, 0)).toBeNull();
+  });
+});
+
+
+describe("feedbackSummary", () => {
+  it("shows counts and withholds percentages below twenty votes", () => {
+    expect(feedbackSummary(2, 0)).toEqual({ accurate: 2, off: 0, total: 2, pct: null });
+    expect(feedbackSummary(18, 2)?.pct).toBe(90);
+    expect(feedbackSummary(0, 20)?.pct).toBe(0);
+  });
+  it("rejects missing or invalid samples", () => {
+    expect(feedbackSummary(0, 0)).toBeNull();
+    for (const value of [-1, NaN, Infinity, 1.5, "2", null, Number.MAX_SAFE_INTEGER + 1]) {
+      expect(feedbackSummary(value, 2)).toBeNull();
+      expect(feedbackSummary(2, value)).toBeNull();
+    }
+    expect(feedbackSummary(Number.MAX_SAFE_INTEGER, 1)).toBeNull();
   });
 });

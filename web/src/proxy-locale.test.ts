@@ -155,13 +155,18 @@ describe("proxy — routing decisions for un-prefixed URLs", () => {
     expect(statusOf(req("/", al("xx-YY")))).toBe(200);
   });
 
-  it("redirects an app view and preserves the path", () => {
-    // /search is a redirect-only APP_VIEW: English-only, noindex, and with no localized twin, so
-    // a non-English visitor is sent to its prefixed route. airport-weather used to be the example
-    // here and graduated into SEO_NATIVE when it got a hub twin, like climate before it.
-    const res = proxy(req("/search", al("fr")));
-    expect(res.status).toBe(307);
-    expect(res.headers.get("location")).toBe("https://weathervio.com/fr/search");
+  it("keeps the native app view on its English x-default URL", () => {
+    const res = proxy(req("/weather-map", al("fr")));
+    expect(res.status).toBe(200);
+    expect(res.headers.get("location")).toBeNull();
+  });
+
+  it("serves native search pages without a language redirect", () => {
+    for (const path of ["/search?q=berlin", "/fr/search?q=berlin"]) {
+      const res = proxy(req(path, al("fr")));
+      expect(res.status).toBe(200);
+      expect(res.headers.get("location")).toBeNull();
+    }
   });
 
   it("full native: /<lang>/climate renders the hub twin and /<lang>/climate/<city> renders the [slug] twin", () => {

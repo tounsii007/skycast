@@ -42,17 +42,17 @@ export function generateCityFaqs(cityName: string, country: string, fc: Forecast
   const rainAmt = (d?: typeof today) => (d && d.precipitationSum >= 1 ? s("aRainAmount", { mm: n(d.precipitationSum) }) : "");
 
   if (isWet) {
-    out.push({ q: s("qWhyRain"), a: s("aWhyRain", { cond, cloud: n(c.cloudCover), p: n(today?.precipitationProbability ?? 0), hum: n(c.humidity) }) + rainAmt(today) });
-  } else {
+    if (today?.precipitationProbability != null) out.push({ q: s("qWhyRain"), a: s("aWhyRain", { cond, cloud: n(c.cloudCover), p: n(today.precipitationProbability), hum: n(c.humidity) }) + rainAmt(today) });
+  } else if (today?.precipitationProbability != null) {
     out.push({
       q: s("qWillRainToday"),
-      a: today && today.precipitationProbability >= 30 ? s("aWillRainYes", { p: n(today.precipitationProbability) }) : s("aWillRainNo", { p: n(today?.precipitationProbability ?? 0) }),
+      a: today.precipitationProbability >= 30 ? s("aWillRainYes", { p: n(today.precipitationProbability) }) : s("aWillRainNo", { p: n(today.precipitationProbability) }),
     });
   }
 
   out.push({
     q: s("qWillRainTomorrow"),
-    a: tomorrow
+    a: tomorrow?.precipitationProbability != null
       ? s("aWillRainTomorrow", { cond: conditionLabel(weatherInfo(tomorrow.weatherCode).kind, lang).toLowerCase(), p: n(tomorrow.precipitationProbability), min: n(tomorrow.tempMin), max: n(tomorrow.tempMax) }) + rainAmt(tomorrow)
       : s("aWillRainTomorrowNA"),
   });

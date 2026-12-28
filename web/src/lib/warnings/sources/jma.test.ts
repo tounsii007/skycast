@@ -53,10 +53,10 @@ describe("jma adapter", () => {
     expect(url).toContain("warning/data/warning/016000.json");
   });
 
-  it("returns [] for an unrecognized prefecture without fetching", async () => {
+  it("reports unsupported coverage for an unrecognized prefecture without fetching", async () => {
     const f = vi.fn();
     vi.stubGlobal("fetch", f);
-    expect(await jma(ctx("Atlantis"))).toEqual([]);
+    await expect(jma(ctx("Atlantis"))).rejects.toMatchObject({ status: "unsupported" });
     expect(f).not.toHaveBeenCalled();
   });
 });

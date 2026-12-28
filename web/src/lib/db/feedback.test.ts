@@ -28,12 +28,18 @@ describe("recordFeedback", () => {
     await recordFeedback("berlin", "DE", "off");
     expect(rec).toHaveBeenCalledWith("berlin", "DE", "off");
   });
+
+  it("forwards the write result so the route can acknowledge only saved votes", async () => {
+    rec.mockResolvedValueOnce(false);
+    await expect(recordFeedback("berlin", "DE", "off")).resolves.toBe(false);
+    await expect(recordFeedback("berlin", "DE", "off")).resolves.toBe(true);
+  });
 });
 
 describe("getFeedback", () => {
-  it("returns zeros when the backend has no row / is unavailable", async () => {
+  it("preserves the unavailable state separately from an empty aggregate", async () => {
     getF.mockResolvedValue(null);
-    expect(await getFeedback("nowhere", "ZZ")).toEqual({ accurate: 0, off: 0 });
+    expect(await getFeedback("nowhere", "ZZ")).toBeNull();
   });
 
   it("passes the backend counts through, keyed by (slug, country)", async () => {

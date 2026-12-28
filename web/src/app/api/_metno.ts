@@ -1,3 +1,4 @@
+import { readPrecipitationProbability } from "@/lib/precipitation-probability";
 // Second forecast provider — MET Norway (Yr) Locationforecast 2.0 *compact*.
 //
 // Open-Meteo is the app's primary upstream (see ../_upstream.ts + forecast/route.ts).
@@ -21,6 +22,10 @@
 
 import { BACKEND } from "./_upstream";
 import { SSR_UPSTREAM_TIMEOUT_MS } from "@/lib/server/upstream";
+import { legacyWeatherProxy } from "@/lib/server/weather-egress";
+import { safeTimeZone } from "@/lib/intl-cache";
+
+export { safeTimeZone } from "@/lib/intl-cache";
 
 // Routed through the Java backend's passthrough when WEATHERVIO_BACKEND_ORIGIN is set
 // (the backend sends met.no's mandatory contact User-Agent), else hit met.no directly.
@@ -35,74 +40,8 @@ const USER_AGENT = `Weathervio/1.0 ${(process.env.METNO_CONTACT ?? "github.com/w
 
 /* --------------------------- symbol → WMO map --------------------------- */
 
-// met.no encodes weather as a "symbol_code" (e.g. "partlycloudy_day",
-// "heavyrainshowers_night", "lightsleet"). We collapse the day/night/polartwilight
-// suffix and look the BASE symbol up in this table to get the closest WMO weather
-// code (the vocabulary the rest of the app — icons, summaries, getForecast — speaks).
-//
-// WMO reference: 0 clear · 1 mainly clear · 2 partly cloudy · 3 overcast ·
-// 45 fog · 51/53/55 drizzle · 61/63/65 rain · 66/67 freezing rain ·
-// 71/73/75 snow · 80/81/82 rain showers · 85/86 snow showers · 95 thunder ·
-// 96/99 thunder w/ hail. Sleet maps onto the freezing-rain band (66/67).
-export const SYMBOL_TO_WMO: Readonly<Record<string, number>> = {
-  // clear / cloud cover
-  clearsky: 0,
-  fair: 1,
-  partlycloudy: 2,
-  cloudy: 3,
-  fog: 45,
-
-  // drizzle / light–heavy rain
-  lightrain: 51,
-  rain: 63,
-  heavyrain: 65,
-
-  // rain showers
-  lightrainshowers: 80,
-  rainshowers: 81,
-  heavyrainshowers: 82,
-
-  // sleet (mixed) → freezing-rain band
-  lightsleet: 66,
-  sleet: 67,
-  heavysleet: 67,
-  lightsleetshowers: 66,
-  sleetshowers: 67,
-  heavysleetshowers: 67,
-
-  // snow
-  lightsnow: 71,
-  snow: 73,
-  heavysnow: 75,
-  lightsnowshowers: 85,
-  snowshowers: 86,
-  heavysnowshowers: 86,
-
-  // thunderstorms (met.no prefixes the precip type with the thunder variant)
-  lightrainandthunder: 95,
-  rainandthunder: 95,
-  heavyrainandthunder: 95,
-  lightrainshowersandthunder: 95,
-  rainshowersandthunder: 95,
-  heavyrainshowersandthunder: 95,
-  lightsleetandthunder: 95,
-  sleetandthunder: 95,
-  heavysleetandthunder: 95,
-  lightsleetshowersandthunder: 95,
-  sleetshowersandthunder: 95,
-  heavysleetshowersandthunder: 95,
-  lightsnowandthunder: 95,
-  snowandthunder: 95,
-  heavysnowandthunder: 95,
-  lightsnowshowersandthunder: 95,
-  snowshowersandthunder: 95,
-  heavysnowshowersandthunder: 95,
-};
-
-/** Strip met.no's `_day` / `_night` / `_polartwilight` suffix from a symbol_code. */
-export function baseSymbol(symbolCode: string): string {
-  return symbolCode.replace(/_(day|night|polartwilight)$/i, "");
-}
+import { baseSymbol, SYMBOL_TO_WMO } from "@/lib/met-symbols";
+export { baseSymbol, SYMBOL_TO_WMO } from "@/lib/met-symbols";
 
 /** Map a met.no symbol_code (with or without day/night suffix) → a WMO code.
  *  Unknown/missing symbols fall back to 0 (clear) so a code is always present. */
@@ -156,6 +95,7 @@ interface MetNoResponse {
 // in src/lib/open-meteo.ts). Optional UV/visibility are emitted as null-filled
 // arrays since met.no's free compact product does not carry them.
 export interface OpenMeteoShaped {
+  _source?: "metno";
   latitude: number;
   longitude: number;
   timezone: string;
@@ -486,7 +426,7 @@ export function mapMetNoToOpenMeteo(
     const pop =
       next1?.details?.probability_of_precipitation ??
       next6?.details?.probability_of_precipitation;
-    precipitation_probability.push(pop != null && Number.isFinite(pop) ? pop : 0);
+    precipitation_probability.push(readPrecipitationProbability(pop));
 
     // Estimate UV from the sun's elevation + this hour's cloud cover (compact has
     // no UV); visibility has no estimate so stays null.
@@ -525,7 +465,7 @@ export function mapMetNoToOpenMeteo(
     const p = precipitation[i];
     if (typeof p === "number") acc.precip += p;
     const pp = precipitation_probability[i];
-    if (typeof pp === "number" && pp > 0) acc.pops.push(pp);
+    if (pp != null) acc.pops.push(pp);
     const wc = weather_code[i];
     if (typeof wc === "number") acc.code = Math.max(acc.code, wc);
   }
@@ -563,7 +503,7 @@ export function mapMetNoToOpenMeteo(
     dMax.push(Math.round(acc.tmax * 10) / 10);
     dMin.push(Math.round(acc.tmin * 10) / 10);
     dPrecipSum.push(Math.round(acc.precip * 10) / 10);
-    dPopMax.push(acc.pops.length ? Math.max(...acc.pops) : 0);
+    dPopMax.push(acc.pops.length ? Math.max(...acc.pops) : null);
     // compact has no astronomy — getForecast tolerates "" sunrise/sunset.
     dSunrise.push("");
     dSunset.push("");
@@ -630,6 +570,7 @@ export function mapMetNoToOpenMeteo(
 
   return {
     latitude: outLat,
+    _source: "metno",
     longitude: outLon,
     timezone: outTimezone,
     current,
@@ -669,26 +610,16 @@ export function mapMetNoToOpenMeteo(
 
 /* ------------------------------ the fetch ------------------------------- */
 
-/**
- * Accept a client-supplied IANA/Etc time zone only if it's well-formed AND one
- * `Intl.DateTimeFormat` actually accepts (it throws RangeError on bad zones, so
- * Intl is the authority). Returns the zone, or undefined to fall back to the
- * longitude offset. Guards against arbitrary strings reaching Intl downstream.
- */
-export function safeTimeZone(tz: string | null | undefined): string | undefined {
-  if (!tz || !/^[A-Za-z][A-Za-z0-9_+\-/]{0,63}$/.test(tz)) return undefined;
-  try {
-    new Intl.DateTimeFormat("en", { timeZone: tz });
-    return tz;
-  } catch {
-    return undefined;
+export class MetNoUpstreamError extends Error {
+  constructor(public readonly status: number, public readonly retryAfter: string | null) {
+    super(`metno_upstream_${status}`);
   }
 }
 
 /**
  * Fetch MET Norway's compact forecast for (lat, lon) and return it already mapped
  * into the Open-Meteo shape. Throws on a non-ok upstream / network error so the
- * route's outer catch can map it to the existing 502/504 when BOTH providers fail.
+ * route can preserve throttling and report failures when both providers fail.
  *
  * @param signal optional caller AbortSignal (composed with no internal timeout —
  *               the route owns the wall-clock budget for the fallback leg).
@@ -704,30 +635,41 @@ export async function fetchMetNoForecast(
   lon: number,
   signal?: AbortSignal,
   tz?: string,
+  revalidate?: number,
 ): Promise<OpenMeteoShaped> {
   // met.no rounds coordinates to 4 dp and asks callers NOT to send more precision.
   const url = `${METNO_BASE}?lat=${lat.toFixed(4)}&lon=${lon.toFixed(4)}`;
+  if (legacyWeatherProxy(url)) throw new MetNoUpstreamError(403, null);
   // When a caller signal is given (the /api/forecast route) it OWNS the wall-clock budget and
   // ties both upstream legs to one shared signal — so we must NOT compose our own timeout onto it.
   // Only when NO signal is passed (the SSR getForecastDirect fallback) do we impose a tight default
   // timeout, so the render-path fallback leg can't stall for 30 s (latency-audit rec.).
   const res = await fetch(url, {
     signal: signal ?? AbortSignal.timeout(SSR_UPSTREAM_TIMEOUT_MS),
+    ...(revalidate == null ? {} : { next: { revalidate } }),
     headers: { accept: "application/json", "user-agent": USER_AGENT },
   });
   if (!res.ok) {
-    throw new Error(`metno_upstream_${res.status}`);
+    void res.body?.cancel().catch(() => {});
+    throw new MetNoUpstreamError(res.status, res.headers.get("retry-after"));
   }
   const raw = (await res.json()) as MetNoResponse;
+  const series = raw?.properties?.timeseries;
+  const valid = Array.isArray(series) ? series.filter(entry =>
+    typeof entry?.time === "string" && Number.isFinite(Date.parse(entry.time)) &&
+    Number.isFinite(entry.data?.instant?.details?.air_temperature),
+  ) : [];
+  if (valid.length === 0) throw new Error("malformed_forecast");
+  const forecast = { ...raw, properties: { timeseries: valid } };
   // Pass "now" so the CURRENT block aligns to the actual current hour rather than
   // met.no's possibly-lagged series[0] (an hour-old analysis step).
   const zone = safeTimeZone(tz);
   return zone
     // Real IANA zone available → DST-correct daily bucketing + reported timezone.
-    ? mapMetNoToOpenMeteo(raw, lat, lon, zone, undefined, Date.now())
+    ? mapMetNoToOpenMeteo(forecast, lat, lon, zone, undefined, Date.now())
     // No zone → best-effort whole-hour offset for the coordinate: solar time from
     // longitude, except on the anti-meridian where the legal offset is a day away.
-    : mapMetNoToOpenMeteo(raw, lat, lon, "UTC", utcOffsetHours(lat, lon), Date.now());
+    : mapMetNoToOpenMeteo(forecast, lat, lon, "UTC", utcOffsetHours(lat, lon), Date.now());
 }
 
 /**
@@ -738,7 +680,7 @@ export async function fetchMetNoForecast(
  * met.no's fair-use. Returns the leading CONTIGUOUS run of successes mapped into
  * the Open-Meteo array shape the brief mapper reads, so the result stays
  * index-aligned with the caller's destinations (met.no is reliable, so in
- * practice this is the full `max`). Empty array ⇒ caller keeps its original 429.
+ * practice this is the full `max`). A cooldown is surfaced if no usable prefix is available.
  */
 export async function fetchMetNoBriefs(
   lats: number[],
@@ -746,17 +688,23 @@ export async function fetchMetNoBriefs(
   max: number,
   limit: number,
   signal?: AbortSignal,
+  // Optional index-aligned IANA zones (the destinations' real timezones). Without
+  // them each brief falls back to a longitude-derived Etc/GMT offset — no DST, so
+  // e.g. Valencia/Porto read an hour off. Missing entries keep that old behaviour.
+  tzs?: ReadonlyArray<string | undefined>,
 ): Promise<OpenMeteoShaped[]> {
   const n = Math.min(lats.length, lons.length, Math.max(0, max));
   if (n === 0) return [];
   const results: (OpenMeteoShaped | null)[] = new Array(n).fill(null);
+  let throttled: MetNoUpstreamError | undefined;
   let next = 0;
   const worker = async () => {
-    while (next < n) {
+    while (next < n && !signal?.aborted) {
       const i = next++;
       try {
-        results[i] = await fetchMetNoForecast(lats[i], lons[i], signal);
-      } catch {
+        results[i] = await fetchMetNoForecast(lats[i], lons[i], signal, tzs?.[i]);
+      } catch (error) {
+        if (error instanceof MetNoUpstreamError && error.status === 429) throttled ??= error;
         results[i] = null; // a single flaky point shouldn't kill the whole list
       }
     }
@@ -769,6 +717,7 @@ export async function fetchMetNoBriefs(
     if (!results[i]) break;
     out.push(results[i]!);
   }
+  if (out.length === 0 && throttled) throw throttled;
   return out;
 }
 
@@ -785,16 +734,18 @@ export async function fetchMetNoBriefsSparse(
   max: number,
   limit: number,
   signal?: AbortSignal,
+  // Optional index-aligned IANA zones, as in fetchMetNoBriefs.
+  tzs?: ReadonlyArray<string | undefined>,
 ): Promise<(OpenMeteoShaped | null)[]> {
   const n = Math.min(lats.length, lons.length, Math.max(0, max));
   if (n === 0) return [];
   const results: (OpenMeteoShaped | null)[] = new Array(n).fill(null);
   let next = 0;
   const worker = async () => {
-    while (next < n) {
+    while (next < n && !signal?.aborted) {
       const i = next++;
       try {
-        results[i] = await fetchMetNoForecast(lats[i], lons[i], signal);
+        results[i] = await fetchMetNoForecast(lats[i], lons[i], signal, tzs?.[i]);
       } catch {
         results[i] = null; // gaps are tolerated by the grid callers
       }

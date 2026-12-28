@@ -6,17 +6,24 @@ import { CopilotL10n } from "./copilot-i18n";
 import { localeTag } from "./i18n";
 import { latnDigits } from "./intl-cache";
 import { uvBandOf, type UvBand } from "./weather/uv-scale";
+import { currentAirAvailable, currentPollenAvailable } from "./air-availability";
+import { reviewCopy } from "./review-copy";
+import type { WarningResult } from "./warnings";
 
 export interface CopilotContext {
   place: GeoPlace;
   forecast: Forecast;
   air?: AirQuality | null;
+  /** Amtlicher Warnstatus (useOfficialWarnings). Fehlt er, darf die Engine
+   *  keine Warnlage behaupten — nur "nicht prüfbar" (siehe answer/warn). */
+  warnings?: WarningResult | null;
   units: UnitSystem;
   /** UI language (BCP-47 short code). Defaults to English. */
   lang?: string;
 }
 
 export interface Recommendation {
+  status?: "unknown";
   icon: string; // emoji
   title: string;
   detail: string;
@@ -96,14 +103,16 @@ export function recommendations(ctx: CopilotContext): {
   }
   if (c.temperature >= 32) health.push(r("🥵", "r.hlth.heat"));
   if (c.temperature <= -5) health.push(r("🥶", "r.hlth.cold"));
-  if (air && air.aqi > 100) {
+  if (currentAirAvailable(air) && air.aqi > 100) {
     health.push(rec("😷",
       l.fmt("r.hlth.air.t", { cat: l.aqi(aqiKey(air.aqi)) }),
       l.fmt("r.hlth.air.d", { aqi: Math.round(air.aqi) })));
   }
-  if (health.length === 0) health.push(r("✅", "r.hlth.none"));
+  if (!currentAirAvailable(air)) {
+    health.push({ ...rec("?", reviewCopy(ctx.lang ?? "en").airUnknown, l.p("a.airNoData")), status: "unknown" });
+  } else if (health.length === 0) health.push(r("✅", "r.hlth.none"));
 
-  return { clothing, activity, health, allergy: pollenAdvice(air, l) };
+  return { clothing, activity, health, allergy: pollenAdvice(air, l, ctx.lang ?? "en") };
 }
 
 /** Weather-appropriate activity ideas (three per condition) — keyed off the
@@ -140,9 +149,10 @@ function activityRecs(ctx: CopilotContext, l: CopilotL10n): Recommendation[] {
   r("🏃", "r.act2.run"); r("🥾", "r.act2.hike"); r("🧺", "r.act2.picnic"); return out;
 }
 
-function pollenAdvice(air: AirQuality | null | undefined, l: CopilotL10n): Recommendation[] {
+function pollenAdvice(air: AirQuality | null | undefined, l: CopilotL10n, lang: string): Recommendation[] {
   const lowCard = () => rec("🌿", l.p("r.alg.low.t"), l.p("r.alg.low.d"));
-  if (!air) return [lowCard()];
+  const unknown = (): Recommendation => ({ ...rec("?", reviewCopy(lang).pollenUnknown, reviewCopy(lang).unavailable), status: "unknown" });
+  if (!air || air.provenance?.status === "stale") return [unknown()];
   const p = air.pollen as Record<string, number | undefined>;
   // `k` is the ALLERGEN KEY, not display text — it is translated via l.pollenType() below.
   // It used to be the hard-coded English genus, which leaked straight into every language
@@ -154,8 +164,8 @@ function pollenAdvice(air: AirQuality | null | undefined, l: CopilotL10n): Recom
     { k: "olive", v: p.olive },
     { k: "ragweed", v: p.ragweed },
     { k: "mugwort", v: p.mugwort },
-  ].filter((x) => x.v != null && (x.v as number) > 0) as { k: string; v: number }[];
-  if (items.length === 0) return [lowCard()];
+  ].filter((x) => typeof x.v === "number" && Number.isFinite(x.v) && x.v > 0) as { k: string; v: number }[];
+  if (items.length === 0) return [currentPollenAvailable(air) ? lowCard() : unknown()];
   return items
     .sort((a, b) => b.v - a.v)
     .slice(0, 3)
@@ -171,6 +181,67 @@ function pollenAdvice(air: AirQuality | null | undefined, l: CopilotL10n): Recom
 
 /* ------------------------------- Q&A engine ------------------------------- */
 
+/** True when the question asks about OFFICIAL warnings. Checked before every
+ *  other intent: a question mentioning both rain and warnings must never be
+ *  answered from rain probability (production bug 2026-12-28: 40 % rain was
+ *  presented as a severe-weather warning while DWD reported none). */
+// Bewusst NICHT in copilot-i18n.ts: deren Coverage-Test verlangt jeden Key in
+// allen 35 Sprachen. Warntexte sind sicherheitskritisch und starten mit DE/EN;
+// andere Sprachen fallen auf Englisch zurück, bis sie übersetzt sind.
+const WARN_KEYWORDS = [
+  "unwetterwarnung", "wetterwarnung", "amtliche warnung", "warnungen", "warnung", "unwetter",
+  "official warning", "weather warning", "severe weather warning", "storm warning", "warnings", "warning",
+];
+const WARN_COPY = {
+  en: {
+    none: (place: string, checked: string) => `No official weather warnings are currently in effect for ${place} (checked ${checked}).`,
+    active: (place: string, warnings: string, checked: string) => `Yes — official weather warnings are in effect for ${place}: ${warnings} (checked ${checked}). Please follow local authorities.`,
+    unknown: (place: string) => `I can't verify official weather warnings for ${place} right now, so I won't guess. Please check the severe-weather page or local authorities.`,
+    rainNote: (prob: number, label: string, when: string) => `Separately, the forecast shows a ${prob}% chance of ${label} around ${when}; that is a model probability, not an official warning.`,
+  },
+  de: {
+    none: (place: string, checked: string) => `Für ${place} liegen aktuell keine amtlichen Wetterwarnungen vor (Stand ${checked}).`,
+    active: (place: string, warnings: string, checked: string) => `Ja – für ${place} liegen amtliche Wetterwarnungen vor: ${warnings} (Stand ${checked}). Bitte beachte die Hinweise der Behörden.`,
+    unknown: (place: string) => `Amtliche Wetterwarnungen für ${place} kann ich gerade nicht prüfen, deshalb rate ich nicht. Bitte sieh auf der Unwetter-Seite oder bei den Behörden nach.`,
+    rainNote: (prob: number, label: string, when: string) => `Unabhängig davon zeigt die Vorhersage ${prob} % Wahrscheinlichkeit für ${label} gegen ${when}; das ist eine Modellwahrscheinlichkeit, keine amtliche Warnung.`,
+  },
+} as const;
+
+export function isOfficialWarningQuestion(question: string, _lang?: string): boolean {
+  const q = question.toLowerCase();
+  return WARN_KEYWORDS.some((w) => q.includes(w));
+}
+
+function warningAnswer(ctx: CopilotContext, l: CopilotL10n): string {
+  const w = ctx.warnings;
+  const checked = w?.checkedAt
+    ? (() => {
+        try {
+          return dtf(latnDigits(l.lang), { hour: "numeric", minute: "2-digit", timeZone: ctx.forecast.timezone }).format(new Date(w.checkedAt));
+        } catch {
+          return w.checkedAt;
+        }
+      })()
+    : "—";
+  // Only authority-issued entries count; derived advisories never become an
+  // "official warning" here.
+  const official = (w?.warnings ?? []).filter((x) => x.source && !x.derived);
+  const copy = l.lang === "de" ? WARN_COPY.de : WARN_COPY.en;
+  let main: string;
+  if ((w?.status === "ok" || w?.status === "partial") && official.length > 0) {
+    const list = official.map((x) => (x.area ? `${x.title} (${x.area})` : x.title)).join("; ");
+    main = copy.active(ctx.place.name, list, checked);
+  } else if (w?.status === "ok") {
+    main = copy.none(ctx.place.name, checked);
+  } else {
+    // loading / unavailable / unsupported / partial-without-official / no data:
+    // never an all-clear, never a warning claim.
+    main = copy.unknown(ctx.place.name);
+  }
+  const rain = nextRainHour(ctx.forecast, l);
+  return rain ? `${main} ${copy.rainNote(rain.prob, rain.label, rain.when)}` : main;
+}
+
 export function answer(question: string, ctx: CopilotContext): string {
   const l = new CopilotL10n(ctx.lang ?? "en");
   const tag = localeTag(ctx.lang ?? "en");
@@ -180,6 +251,7 @@ export function answer(question: string, ctx: CopilotContext): string {
   const spd = units === "imperial" ? "mph" : "km/h";
   const has = (intent: string) => l.keywords(intent).some((w) => q.includes(w));
 
+  if (isOfficialWarningQuestion(question, ctx.lang)) return warningAnswer(ctx, l);
   if (has("rain")) {
     const r = nextRainHour(f, l);
     return r
@@ -217,7 +289,7 @@ export function answer(question: string, ctx: CopilotContext): string {
   }
   if (has("tomorrow") && f.daily.length > 1) {
     const d = f.daily[1];
-    return l.fmt("a.tomorrow", { place: ctx.place.name, cond: l.condition(weatherInfo(d.weatherCode).kind), min: fmtTemp(d.tempMin, units, true, tag), max: fmtTemp(d.tempMax, units, true, tag), prob: d.precipitationProbability });
+    return l.fmt("a.tomorrow", { place: ctx.place.name, cond: l.condition(weatherInfo(d.weatherCode).kind), min: fmtTemp(d.tempMin, units, true, tag), max: fmtTemp(d.tempMax, units, true, tag), prob: d.precipitationProbability ?? "\u2014" });
   }
   if (has("week") && f.daily.length > 0) {
     // Mirrors the mobile copilot's 'week' branch: the next 5 days, one line
@@ -229,7 +301,7 @@ export function answer(question: string, ctx: CopilotContext): string {
         cond: l.condition(weatherInfo(d.weatherCode).kind),
         min: fmtTemp(d.tempMin, units, true, tag),
         max: fmtTemp(d.tempMax, units, true, tag),
-        prob: d.precipitationProbability,
+        prob: d.precipitationProbability ?? "\u2014",
       }),
     ).join("\n");
     return l.fmt("a.week", { place: ctx.place.name, days: lines });
@@ -312,7 +384,7 @@ export interface HourScore {
    *  hourly strip can overlay a temperature line + a richer per-hour tooltip. */
   temp: number;
   code: number;
-  pop: number;
+  pop: number | null;
 }
 
 /** Per-hour outdoor-suitability score (0-100) for the next `n` hours, starting
@@ -341,8 +413,8 @@ function hourScore(h: HourPoint): number {
   else if (kind === "drizzle") s -= 25;
   else if (kind === "fog") s -= 20;
   else if (kind === "cloudy") s -= 8;
-  if (h.precipitationProbability >= 60) s -= 22;
-  else if (h.precipitationProbability >= 30) s -= 10;
+  if ((h.precipitationProbability ?? 0) >= 60) s -= 22;
+  else if ((h.precipitationProbability ?? 0) >= 30) s -= 10;
   const t = h.temperature;
   if (t < -5 || t > 35) s -= 35;
   else if (t < 3 || t > 30) s -= 18;
@@ -384,9 +456,9 @@ function nextRainHour(
   for (const h of f.hourly) {
     const t = new Date(h.time).getTime();
     if (t < now - 3600_000) continue;
-    if (h.precipitationProbability >= 40 || [51, 53, 55, 61, 63, 65, 80, 81, 82, 95, 96, 99].includes(h.weatherCode)) {
+    if (h.precipitationProbability != null && h.precipitationProbability >= 40) {
       return {
-        prob: Math.max(h.precipitationProbability, 40),
+        prob: h.precipitationProbability,
         when: hourLabel(h.time, l.lang, f.timezone),
         label: l.condition(weatherInfo(h.weatherCode).kind),
       };

@@ -2,6 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GET } from "./route";
 import { __clearKvMem } from "@/lib/server/kv-cache";
 
+vi.mock("@/lib/server/weather-egress", () => ({ legacyWeatherProxy: () => false }));
+
 // The coord cache (coordCached) memoizes by rounded lat/lon; these cases reuse the same coords with
 // DIFFERENT mocked upstreams, so clear it between cases or the first response leaks to the rest.
 beforeEach(() => __clearKvMem());

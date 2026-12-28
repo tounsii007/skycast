@@ -251,7 +251,7 @@ describe("isIanaZone — keeps a guessed fixed offset from posing as authoritati
   });
 
   it("rejects non-zones and junk without throwing", () => {
-    for (const tz of ["UTC", "GMT", "", "   ", "Berlin", null, undefined]) {
+    for (const tz of ["UTC", "GMT", "", "   ", "Berlin", "Europe/Nowhere", " Europe/Berlin ", null, undefined]) {
       expect(isIanaZone(tz as string), String(tz)).toBe(false);
     }
   });

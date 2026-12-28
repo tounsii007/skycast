@@ -68,6 +68,19 @@ const QUOTE: Record<string, string> = {
 };
 const PAIRS = ["„“", "„”", "“”", "«»", "「」"];
 
+// The corpus is immutable during a test run. All rules inspect the same snapshot
+// rather than reading and reparsing hundreds of large dictionaries for each rule.
+const sources = new Map<string, string>();
+function sourceOf(path: string): string {
+  let source = sources.get(path);
+  if (source === undefined) {
+    source = readFileSync(path, "utf8");
+    sources.set(path, source);
+  }
+  return source;
+}
+const segmentCache = new Map<string, Map<string, [string, string][]>>();
+
 function walk(dir: string, out: string[] = [], withTests = false): string[] {
   let entries: string[];
   try { entries = readdirSync(dir); } catch { return out; }
@@ -157,6 +170,15 @@ function commentsOut(text: string): string {
  *  A `de: { … }` block holds `"Jaws — Maui tow-in": "Jaws – Maui-Tow-in"`: English key,
  *  German value, two different dashes, and only the second one is German. */
 function segments(path: string, src: string, strip = true): [string, string][] {
+  const key = `${path}:${strip}`;
+  let variants = segmentCache.get(key);
+  if (!variants) { variants = new Map(); segmentCache.set(key, variants); }
+  let result = variants.get(src);
+  if (!result) { result = scanSegments(path, src, strip); variants.set(src, result); }
+  return result;
+}
+
+function scanSegments(path: string, src: string, strip: boolean): [string, string][] {
   const whole = path.match(/(?:^|\/|-)([a-z]{2})\.(?:tsx?|dart|mjs)$/);
   const cut = (t: string) => (strip ? valuesOnly(t) : t);
   if (whole && LANGS.has(whole[1])) return [[whole[1], cut(src)]];
@@ -213,14 +235,14 @@ describe("localisation typography", () => {
     // FAQ von pro-faq, climate-risk-hub-l10n und view-seo lief an allen Regeln vorbei.
     let arrays = 0;
     for (const p of FILES)
-      arrays += segments(p, readFileSync(p, "utf8"), false).filter(([, t]) => t.startsWith("[")).length;
+      arrays += segments(p, sourceOf(p), false).filter(([, t]) => t.startsWith("[")).length;
     expect(arrays).toBeGreaterThan(50);
   });
 
   it("sets the parenthetical dash the way each language does", () => {
     const bad: string[] = [];
     for (const p of FILES) {
-      for (const [lang, text] of segments(p, readFileSync(p, "utf8"))) {
+      for (const [lang, text] of segments(p, sourceOf(p))) {
         const CJK_DASH = lang === "ja" || lang === "zh";
         const want = EN_DASH.has(lang) ? " – " : CJK_DASH ? "——" : " — ";
         // The doubled-dash languages have TWO ways to get this wrong, and only the first was
@@ -270,7 +292,7 @@ describe("localisation typography", () => {
     // Stadtportraets …), und keine davon hat die Regel oben je gesehen.
     const bad: string[] = [];
     for (const p of FILES) {
-      for (const [lang, text] of segments(p, readFileSync(p, "utf8"))) {
+      for (const [lang, text] of segments(p, sourceOf(p))) {
         if (!EN_DASH.has(lang)) continue;
         const m = /\s—[,.;:!?)]/u.exec(text);
         if (m) bad.push(`[${lang}] ${p.split("/").slice(-2).join("/")} wants "–": …${text.slice(Math.max(0, m.index - 40), m.index + 20).replace(/\s+/g, " ")}…`);
@@ -282,7 +304,7 @@ describe("localisation typography", () => {
   it("uses the quotation marks of the language, not of the source it was drafted from", () => {
     const bad: string[] = [];
     for (const p of FILES) {
-      for (const [lang, text] of segments(p, readFileSync(p, "utf8"))) {
+      for (const [lang, text] of segments(p, sourceOf(p))) {
         const home = QUOTE[lang];
         if (!home) continue;
         for (const pair of PAIRS) {
@@ -309,7 +331,7 @@ describe("localisation typography", () => {
     // Measured on the RAW segment: the escaped quote is exactly what valuesOnly() would cut at.
     const bad: string[] = [];
     for (const p of FILES) {
-      for (const [lang, text] of segments(p, readFileSync(p, "utf8"), false)) {
+      for (const [lang, text] of segments(p, sourceOf(p), false)) {
         // Der ESCAPE `\"` ist nur die eine Haelfte des Befundes. In einem TEMPLATE-Literal
         // (Backtick) steht die Schreibmaschinen-Anfuehrung ROH mitten im Satz, und dieselbe
         // Regel lief daran vorbei: „Blutregen" und „gefuehlt" standen so in
@@ -332,7 +354,7 @@ describe("localisation typography", () => {
   it("keeps the space in front of the degree sign", () => {
     const bad: string[] = [];
     for (const p of FILES) {
-      for (const [lang, text] of segments(p, readFileSync(p, "utf8"))) {
+      for (const [lang, text] of segments(p, sourceOf(p))) {
         // U+2103 ℃ is a single codepoint for the whole unit, so it slips past a rule that looks
         // for a digit followed by "°C": four Japanese strings shipped as 「約6.5℃」 against 451
         // house-form 「 °C」. It is a legitimate Japanese unit block (JIS X 0208), so this is a
@@ -374,7 +396,7 @@ describe("localisation typography", () => {
     const LATIN_SOURCE = /ERA5 1991–2020/u;
     const bad: string[] = [];
     for (const p of FILES) {
-      for (const [lang, text] of segments(p, readFileSync(p, "utf8"), false)) {
+      for (const [lang, text] of segments(p, sourceOf(p), false)) {
         if (lang !== "ja") continue;
         for (const [body] of valueLiterals(text)) {
           const probe = body.replace(LATIN_SOURCE, "");
@@ -397,7 +419,7 @@ describe("localisation typography", () => {
     // match, and neither does a runway like "13/31 C".
     const bad: string[] = [];
     for (const p of FILES) {
-      for (const [lang, text] of segments(p, readFileSync(p, "utf8"))) {
+      for (const [lang, text] of segments(p, sourceOf(p))) {
         const m = /\d\s(?:C|F)(?![\p{L}\p{N}°])/u.exec(text);
         if (m) bad.push(`[${lang}] ${p.split("/").slice(-2).join("/")}: …${text.slice(Math.max(0, m.index - 30), m.index + 14).replace(/\s+/g, " ")}…`);
       }
@@ -418,7 +440,7 @@ describe("localisation typography", () => {
     const OFFENDING = /[^\s\u00a0\u202f][ ]?[;?!»]|[^\s\u00a0\u202f][ ]?:(?![\d/])|«[ ][^\s\u00a0\u202f]/u;
     const bad: string[] = [];
     for (const p of FILES) {
-      const src = readFileSync(p, "utf8").split("\\u00a0").join("\u00a0").split("\\u202f").join("\u202f");
+      const src = sourceOf(p).split("\\u00a0").join("\u00a0").split("\\u202f").join("\u202f");
       // RAW segment: valuesOnly() cuts each line at '": "' and leaves the quotes
       // unbalanced, which throws the literal scanner out of phase. valueLiterals()
       // does the key/value split itself.
@@ -445,7 +467,7 @@ describe("localisation typography", () => {
     // carries it, and a hand-written table that carries the other one can only drift.
     const bad: string[] = [];
     for (const p of FILES) {
-      const src = readFileSync(p, "utf8").split("\\u202f").join("\u202f");
+      const src = sourceOf(p).split("\\u202f").join("\u202f");
       for (const [lang, text] of segments(p, src, false)) {
         if (lang !== "fr") continue;
         for (const [body] of valueLiterals(text)) {
@@ -471,7 +493,7 @@ describe("localisation typography", () => {
     // one side of it, and French quotes with « » anyway — that is the rule two above.
     const bad: string[] = [];
     for (const p of FILES) {
-      for (const [lang, text] of segments(p, readFileSync(p, "utf8"), false)) {
+      for (const [lang, text] of segments(p, sourceOf(p), false)) {
         if (lang !== "fr") continue;
         for (const [body] of valueLiterals(text)) {
           const m = /\p{L}\u2019\p{L}/u.exec(body);
@@ -495,7 +517,7 @@ describe("localisation typography", () => {
     const AFTER_CJK = /[぀-ヿ一-鿿]\(/u;
     const bad: string[] = [];
     for (const p of FILES) {
-      for (const [lang, text] of segments(p, readFileSync(p, "utf8"), false)) {
+      for (const [lang, text] of segments(p, sourceOf(p), false)) {
         if (lang !== "ja" && lang !== "zh") continue;
         for (const [body] of valueLiterals(text)) {
           const m = AFTER_CJK.exec(body);
@@ -517,7 +539,7 @@ describe("localisation typography", () => {
     const OPEN_CLOSE = /(^|[\s(«»„“”—–-])'([^']{2,70})'(?=[\s.,;:!?)»«„“”—–]|$)/u;
     const bad: string[] = [];
     for (const p of FILES) {
-      const src = readFileSync(p, "utf8");
+      const src = sourceOf(p);
       for (const [lang, text] of segments(p, src, false)) {
         if (lang === "en" || !QUOTE[lang]) continue;
         for (const [body, delim] of valueLiterals(text)) {
@@ -546,7 +568,7 @@ describe("localisation typography", () => {
     const NBSP = String.fromCharCode(0x00a0);
     const bad: string[] = [];
     for (const p of FILES) {
-      const src = readFileSync(p, "utf8").split("\\u00a0").join(NBSP).split("\\u202f").join("\u202f");
+      const src = sourceOf(p).split("\\u00a0").join(NBSP).split("\\u202f").join("\u202f");
       for (const [lang, text] of segments(p, src, false)) {
         if (!LANGS.has(lang)) continue;
         const tight = TIGHT.has(lang);
@@ -578,7 +600,7 @@ describe("localisation typography", () => {
     // What each of those must NOT contain any more: the symbol it was unified away from.
     const bad: string[] = [];
     for (const p of FILES) {
-      const src = readFileSync(p, "utf8");
+      const src = sourceOf(p);
       for (const [lang, text] of segments(p, src, false)) {
         const want = NATIVE[lang];
         if (!want) continue;
@@ -620,7 +642,7 @@ describe("localisation typography", () => {
     const UNIT = /[\d}][  ]?(m\/s|km|mm|cm|m)(?![\p{L}\p{N}/²³°])/u;
     const bad: string[] = [];
     for (const p of FILES) {
-      const src = readFileSync(p, "utf8");
+      const src = sourceOf(p);
       for (const [lang, text] of segments(p, src, false)) {
         const want = NATIVE[lang];
         if (!want) continue;
@@ -643,7 +665,7 @@ describe("localisation typography", () => {
   it("has no Latin letter hiding inside a Cyrillic word", () => {
     const bad: string[] = [];
     for (const p of FILES) {
-      const src = readFileSync(p, "utf8");
+      const src = sourceOf(p);
       for (const [lang, text] of segments(p, src)) {
         for (const m of text.matchAll(/[\p{L}\p{M}]{2,}/gu)) {
           const w = m[0];
@@ -700,7 +722,7 @@ describe("localisation typography", () => {
     const rw = new RegExp(`(?<![${T}])([A-ZÇĞİÖŞÜ][${T}]*)['’](${SUF})(?![${T}])`, "gu");
     const rn = new RegExp(`(?<![${T}])([A-ZÇĞİÖŞÜ][${T}]*?)(${SUF})(?![${T}])`, "gu");
     for (const p of FILES) {
-      const src = readFileSync(p, "utf8");
+      const src = sourceOf(p);
       for (const [lang, text] of segments(p, src)) {
         if (lang !== "tr") continue;
         let m: RegExpExecArray | null;
@@ -767,7 +789,7 @@ describe("localisation typography", () => {
     const bad: string[] = [];
     const seen = new Set<string>();
     for (const p of FILES) {
-      const src = readFileSync(p, "utf8");
+      const src = sourceOf(p);
       for (const [lang, text] of segments(p, src, false)) {
         if (lang !== "en") continue;
         for (const [body] of valueLiterals(text)) {
@@ -809,7 +831,7 @@ describe("localisation typography", () => {
     const bad: string[] = [];
     for (const p of FILES) {
       if (!SURFACES.test(p)) continue;
-      const src = readFileSync(p, "utf8");
+      const src = sourceOf(p);
       for (const [lang, text] of segments(p, src, false)) {
         if (lang !== "ja") continue;
         for (const [body] of valueLiterals(text)) {
@@ -841,7 +863,7 @@ describe("localisation typography", () => {
     const bad: string[] = [];
     for (const p of FILES) {
       if (!SURFACES.test(p)) continue;
-      const src = readFileSync(p, "utf8");
+      const src = sourceOf(p);
       for (const [lang, text] of segments(p, src, false)) {
         if (lang !== "ko") continue;
         for (const [body] of valueLiterals(text)) {
@@ -874,7 +896,7 @@ describe("localisation typography", () => {
       // twice during this rule's first week. A vanished file is simply not part of the corpus;
       // crashing on it would turn a race into a red build and teach people to ignore the guard.
       let src: string;
-      try { src = readFileSync(p, "utf8"); } catch { continue; }
+      try { src = sourceOf(p); } catch { continue; }
       for (let i = 0; i < src.length; i++) {
         const c = src.charCodeAt(i);
         if (c >= 0x20 || ALLOWED.has(c)) continue;

@@ -46,7 +46,7 @@ import { resolve } from "node:path";
  * this file exists to catch.
  */
 
-const CONF = readFileSync(resolve(process.cwd(), "../deploy/nginx.conf"), "utf8");
+const CONF = readFileSync(resolve(process.cwd(), "../deploy/nginx.conf"), "utf8").replace(/\r\n?/g, "\n");
 
 /** The `geo $rl_exempt { … }` body. */
 const exemptBlock = (): string => {
@@ -118,18 +118,26 @@ describe("the global HTML brake still exists at all", () => {
     // The exempt list stays load-bearing even with the rate brake off: the same $globalhtml_key
     // keys limit_conn, and that one is live at both content locations. If this ever reaches zero,
     // the whole geo block above is dead weight and the file's premise needs revisiting.
-    expect(CONF).toMatch(/limit_conn_zone \$globalhtml_key zone=globalconn:\d+m;/);
+    // Since 28.12.2026 the zone is keyed on $globalconn_key (navigation only);
+    // prefetch draws from its own lower zone so it cannot starve navigation.
+    expect(CONF).toMatch(/limit_conn_zone \$globalconn_key zone=globalconn:\d+m;/);
+    expect(CONF).toMatch(/limit_conn_zone \$globalprefetchconn_key zone=globalprefetchconn:\d+m;/);
     const conn = directives(CONF).match(/limit_conn globalconn \d+;/g) ?? [];
     expect(conn.length, "limit_conn globalconn is applied at the content locations").toBe(2);
+    const prefetch = directives(CONF).match(/limit_conn globalprefetchconn (\d+);/g) ?? [];
+    expect(prefetch.length, "prefetch cap is applied at both content locations").toBe(2);
+    // Prefetch must stay strictly below the navigation cap, and the navigation
+    // cap itself must not silently grow — it is the measured OOM brake.
+    expect(conn.every((l) => l === "limit_conn globalconn 8;")).toBe(true);
+    expect(prefetch.every((l) => l === "limit_conn globalprefetchconn 4;")).toBe(true);
+    expect(CONF).toMatch(/map "\$globalhtml_key:\$wv_prefetch" \$globalconn_key/);
+    expect(CONF).toMatch(/map "\$globalhtml_key:\$wv_prefetch" \$globalprefetchconn_key/);
   });
 });
 
 describe("the exempt list", () => {
-  it("keeps the verified search-engine networks", () => {
-    const block = exemptBlock();
-    for (const net of ["66.249.64.0/19", "2001:4860::/32", "40.77.0.0/16", "207.46.0.0/16"]) {
-      expect(block, `${net} dropped out of the exempt list`).toContain(net);
-    }
+  it("keeps broad vendor networks out of the operator and stack exceptions", () => {
+    expect(exemptDirectives().join("\n")).not.toMatch(/66\.249|2001:4860|40\.77|207\.46/);
   });
 
   it("exempts our own containers by SUBNET, not by a container address", () => {
@@ -162,7 +170,46 @@ describe("the exempt list", () => {
     // verified search-engine range, our own private network, or the operator's line. A new entry
     // should be a deliberate act, so this counts them and fails when the number moves.
     const granted = exemptDirectives().filter((r) => / 1;$/.test(r));
-    // Measured 02.09.2026: 9 Google ranges (incl. IPv6) + 5 Bing + operator + 2 own subnets = 17.
-    expect(granted.length, `exempt entries:\n  ${granted.join("\n  ")}`).toBe(17);
+    expect(granted, `exempt entries:\n  ${granted.join("\n  ")}`).toHaveLength(3);
+  });
+});
+
+describe("internal API boundary parity: nginx block list vs Java auth filter", () => {
+  // The same internal-route boundary is maintained twice by hand: nginx returns
+  // 404 for /api/v1/<group> publicly, and InternalApiAuthFilter demands the
+  // internal token if the API is reached directly. hero-images was in the nginx
+  // list but missing from the filter (found 28.12.2026) — defense in depth only
+  // works if both lists move together, so this pins them against each other.
+  const FILTER = readFileSync(
+    resolve(
+      process.cwd(),
+      "../api/src/main/java/com/weathervio/api/observability/InternalApiAuthFilter.java",
+    ),
+    "utf8",
+  );
+
+  const filterRoots = (): string[] => {
+    const block = /PROTECTED_ROOTS\s*=\s*\{([\s\S]*?)\};/.exec(FILTER)?.[1] ?? "";
+    return [...block.matchAll(/"\/api\/v1\/([a-z-]+)"/g)].map((m) => m[1]);
+  };
+
+  const nginxBlocked = (): string[] => {
+    const m = /location ~ "\^\/api\/v1\/\(\?:([a-z| -]+)\)/.exec(directives(CONF));
+    return (m?.[1] ?? "").split("|");
+  };
+
+  it("every token-protected route group is also blocked at the public edge", () => {
+    const blocked = nginxBlocked();
+    expect(blocked.length).toBeGreaterThan(0);
+    for (const root of filterRoots()) {
+      expect(blocked, `/api/v1/${root} is token-protected but not nginx-blocked`).toContain(root);
+    }
+  });
+
+  it("hero-images and controlled-weather are protected in BOTH lists", () => {
+    expect(filterRoots()).toContain("hero-images");
+    expect(filterRoots()).toContain("controlled-weather");
+    expect(nginxBlocked()).toContain("hero-images");
+    expect(nginxBlocked()).toContain("controlled-weather");
   });
 });

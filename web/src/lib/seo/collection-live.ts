@@ -28,6 +28,7 @@ export interface CollectionLive {
    *  Lufttemperatur. Geht als sr-only-Wort mit, sonst ist „24 °C" neben einem Ortsnamen
    *  fuer einen Screenreader eine Zahl ohne Gegenstand. */
   chipLabel: string;
+  details?: Array<string | null>;
   /** Der Absatz dieser Seite — Zaehlsatz plus bis zu drei Fakten aus den Werten. */
   prose: string;
 }
@@ -68,7 +69,6 @@ export async function collectionLive(opts: {
   const { entries, lang, vertical, region, seedKey } = opts;
   const total = opts.total === null ? null : opts.total ?? entries.length;
   const tag = BCP47[lang];
-  const dict = collectionTemplates(lang);
   const points = entries.slice(0, MAX_POINTS);
 
   const coords = points.map((p) => ({ lat: p.lat, lon: p.lon }));
@@ -79,7 +79,7 @@ export async function collectionLive(opts: {
   // Nie fatal: die Seite trug bis heute ueberhaupt keine Werte, sie darf an ihnen nicht
   // sterben. Ohne Briefs bleibt der Zaehlsatz, und der stimmt immer.
   const [marine, briefs] = await Promise.all([
-    wantsSea ? getMarineSparse(coords) : Promise.resolve([] as Array<{ waterTemp: number | null } | null>),
+    wantsSea ? getMarineSparse(coords) : Promise.resolve([] as Awaited<ReturnType<typeof getMarineSparse>>),
     getBriefsSparse(coords).catch(() => [] as Awaited<ReturnType<typeof getBriefsSparse>>),
   ]);
 
@@ -90,6 +90,8 @@ export async function collectionLive(opts: {
   const seaOf = (i: number) => (wantsSea ? marine[i]?.waterTemp ?? null : null);
   const chips: Array<string | null> = entries.map((_, i) => {
     const sea = seaOf(i);
+    if (vertical === "surf") return marine[i]?.waveHeight != null ? `${fmtNum(marine[i]!.waveHeight!, tag, { maximumFractionDigits: 1 })} m` : null;
+    if (wantsSea && sea == null) return null;
     if (sea != null) return fmtTemp(sea, "metric", true, tag);
     const b = briefs[i];
     return b ? fmtTemp(b.temperature, "metric", true, tag) : null;
@@ -107,7 +109,16 @@ export async function collectionLive(opts: {
 
   return {
     chips,
-    chipLabel: anySea ? ps(lang, "surf.waterTemp") : ps(lang, "nowcast.temperature"),
+    details: entries.map((_, i) => {
+      const sea = marine[i];
+      if (wantsSea) return [
+        vertical === "beach" && sea?.waveHeight != null ? `${ps(lang, "surf.waveHeight")}: ${fmtNum(sea.waveHeight, tag)} m` : null,
+        sea?.wavePeriod != null ? `${ps(lang, "surf.period")}: ${fmtNum(sea.wavePeriod, tag)} s` : null,
+        vertical === "surf" && sea?.waterTemp != null ? `${ps(lang, "surf.waterTemp")}: ${fmtTemp(sea.waterTemp, "metric", true, tag)}` : null,
+      ].filter(Boolean).join(" · ") || null;
+      return briefs[i] ? `${ps(lang, "windenergy.wind10") === "windenergy.wind10" ? "Wind" : ps(lang, "windenergy.wind10")}: ${fmtNum(briefs[i]!.windSpeed, tag)} ${speedUnit("metric", lang)}` : null;
+    }),
+    chipLabel: vertical === "surf" ? ps(lang, "surf.waveHeight") : anySea ? ps(lang, "surf.waterTemp") : ps(lang, "nowcast.temperature"),
     prose: collectionProse(withLive, {
       lang,
       vertical,
@@ -141,7 +152,7 @@ export function collectionProse(
   const { lang, vertical, region, seedKey } = o;
   const tag = BCP47[lang];
   const dict = collectionTemplates(lang);
-  const facts = collectionFacts(entries, {
+  const allFacts = collectionFacts(entries, {
     sea: o.sea ?? false,
     geoAll: o.geoAll,
     temp: (c) => fmtTemp(c, "metric", true, tag),
@@ -157,6 +168,7 @@ export function collectionProse(
   // Der Zaehlsatz fuehrt: er sagt, WAS diese Seite ist, bevor die Werte kommen. Er ist der
   // einzige Satz, der die Gattung nennt, und steht deshalb je Vertikale in seiner eigenen,
   // fertig gebeugten Zeile.
+  const facts = vertical === "city" ? allFacts : allFacts.filter(f => vertical === "mountain" || vertical === "ski" ? /wind|rain|snow|elevation/i.test(f.kind) : /sea|water|wave/i.test(f.kind));
   const countTpl = o.total === null ? null : pickPhrasing(dict, `${vertical}.count`, seedKey);
   const lead = countTpl
     ? countTpl

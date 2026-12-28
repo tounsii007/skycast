@@ -1,0 +1,240 @@
+{
+  "en": {
+    "nf.body": "This forecast drifted off the map — the page you're looking for doesn't exist, but the weather everywhere else is just a click away.",
+    "nf.search": "Search a city",
+    "nav.overview": "Weather overview",
+    "nav.countries": "Countries",
+    "nav.travel": "Travel weather"
+  },
+  "de": {
+    "nf.body": "Diese Vorhersage ist von der Karte abgekommen – die gesuchte Seite gibt es nicht, doch das Wetter überall sonst ist nur einen Klick entfernt.",
+    "nf.search": "Stadt suchen",
+    "nav.overview": "Wetterübersicht",
+    "nav.countries": "Länder",
+    "nav.travel": "Reisewetter"
+  },
+  "fr": {
+    "nf.body": "Cette prévision est partie à la dérive — la page que vous cherchez n'existe pas, mais la météo du monde entier n'est qu'à un clic.",
+    "nf.search": "Rechercher une ville",
+    "nav.overview": "Aperçu météo",
+    "nav.countries": "Pays",
+    "nav.travel": "Météo voyage"
+  },
+  "es": {
+    "nf.body": "Parece que este pronóstico se perdió en el mapa: la página que buscas no existe, pero el tiempo de cualquier otro lugar está a solo un clic.",
+    "nf.search": "Buscar una ciudad",
+    "nav.overview": "Resumen del tiempo",
+    "nav.countries": "Países",
+    "nav.travel": "Tiempo para viajar"
+  },
+  "it": {
+    "nf.body": "Questa previsione è finita fuori mappa: la pagina che cerchi non esiste, ma il meteo di ogni altro angolo del mondo è a un solo clic.",
+    "nf.search": "Cerca una città",
+    "nav.overview": "Panoramica meteo",
+    "nav.countries": "Paesi",
+    "nav.travel": "Meteo viaggi"
+  },
+  "pt": {
+    "nf.body": "Esta previsão saiu do mapa — a página que procura não existe, mas o tempo de todos os outros locais está a um clique de distância.",
+    "nf.search": "Procurar uma cidade",
+    "nav.overview": "Visão geral do tempo",
+    "nav.countries": "Países",
+    "nav.travel": "Tempo para viagens"
+  },
+  "nl": {
+    "nf.body": "Deze voorspelling is van de kaart gewaaid – de pagina die je zoekt bestaat niet, maar het weer overal elders is maar één klik verwijderd.",
+    "nf.search": "Zoek een stad",
+    "nav.overview": "Weeroverzicht",
+    "nav.countries": "Landen",
+    "nav.travel": "Reisweer"
+  },
+  "pl": {
+    "nf.body": "Ta prognoza gdzieś się zawieruszyła – strona, której szukasz, nie istnieje, ale pogoda z każdego innego zakątka świata jest o jedno kliknięcie stąd.",
+    "nf.search": "Wyszukaj miasto",
+    "nav.overview": "Przegląd pogody",
+    "nav.countries": "Kraje",
+    "nav.travel": "Pogoda w podróży"
+  },
+  "ru": {
+    "nf.body": "Похоже, этот прогноз унесло за пределы карты: нужной страницы здесь нет, зато погода всего остального мира — в одном клике.",
+    "nf.search": "Найти город",
+    "nav.overview": "Обзор погоды",
+    "nav.countries": "Страны",
+    "nav.travel": "Погода в поездке"
+  },
+  "uk": {
+    "nf.body": "Цей прогноз загубився десь за межами карти — сторінки, яку ви шукаєте, не існує, але погода в усіх інших куточках світу лише за один клік.",
+    "nf.search": "Знайти місто",
+    "nav.overview": "Огляд погоди",
+    "nav.countries": "Країни",
+    "nav.travel": "Погода в подорожі"
+  },
+  "ro": {
+    "nf.body": "Această prognoză s-a rătăcit de pe hartă — pagina pe care o cauți nu există, dar vremea din restul lumii e la doar un clic distanță.",
+    "nf.search": "Caută un oraș",
+    "nav.overview": "Prezentare vreme",
+    "nav.countries": "Țări",
+    "nav.travel": "Vremea pentru călătorii"
+  },
+  "el": {
+    "nf.body": "Αυτή η πρόγνωση ξέφυγε από τον χάρτη — η σελίδα που ψάχνετε δεν υπάρχει, αλλά ο καιρός οπουδήποτε αλλού απέχει μόλις ένα κλικ.",
+    "nf.search": "Αναζήτηση πόλης",
+    "nav.overview": "Επισκόπηση καιρού",
+    "nav.countries": "Χώρες",
+    "nav.travel": "Καιρός ταξιδιού"
+  },
+  "cs": {
+    "nf.body": "Tahle předpověď se nám zatoulala mimo mapu – stránka, kterou hledáte, neexistuje, ale počasí všude jinde máte na dosah jediného kliknutí.",
+    "nf.search": "Najít město",
+    "nav.overview": "Přehled počasí",
+    "nav.countries": "Země",
+    "nav.travel": "Počasí na cesty"
+  },
+  "sk": {
+    "nf.body": "Táto predpoveď sa nám stratila z mapy – stránka, ktorú hľadáte, neexistuje, no počasie všade inde máte na jeden klik.",
+    "nf.search": "Vyhľadať mesto",
+    "nav.overview": "Prehľad počasia",
+    "nav.countries": "Krajiny",
+    "nav.travel": "Počasie na cesty"
+  },
+  "hu": {
+    "nf.body": "Úgy tűnik, ez az előrejelzés lesodródott a térképről – a keresett oldal nem létezik, de a világ többi részének időjárása csupán egy kattintásnyira van.",
+    "nf.search": "Város keresése",
+    "nav.overview": "Időjárás-áttekintés",
+    "nav.countries": "Országok",
+    "nav.travel": "Utazási időjárás"
+  },
+  "sv": {
+    "nf.body": "Den här prognosen har blåst bort från kartan – sidan du söker finns inte, men vädret överallt annars är bara ett klick bort.",
+    "nf.search": "Sök efter en stad",
+    "nav.overview": "Väderöversikt",
+    "nav.countries": "Länder",
+    "nav.travel": "Resväder"
+  },
+  "da": {
+    "nf.body": "Denne udsigt drev væk fra kortet – siden, du leder efter, findes ikke, men vejret alle andre steder er kun ét klik væk.",
+    "nf.search": "Søg efter en by",
+    "nav.overview": "Vejroversigt",
+    "nav.countries": "Lande",
+    "nav.travel": "Rejsevejr"
+  },
+  "fi": {
+    "nf.body": "Tämä ennuste ajelehti kartan ulkopuolelle – etsimääsi sivua ei ole olemassa, mutta muun maailman sää on vain klikkauksen päässä.",
+    "nf.search": "Hae kaupunkia",
+    "nav.overview": "Sääkatsaus",
+    "nav.countries": "Maat",
+    "nav.travel": "Matkasää"
+  },
+  "nb": {
+    "nf.body": "Dette værvarselet har drevet av sted utenfor kartet – siden du leter etter finnes ikke, men været overalt ellers er bare ett klikk unna.",
+    "nf.search": "Søk etter en by",
+    "nav.overview": "Væroversikt",
+    "nav.countries": "Land",
+    "nav.travel": "Reisevær"
+  },
+  "bg": {
+    "nf.body": "Тази прогноза се е изгубила някъде извън картата – страницата, която търсите, не съществува, но времето навсякъде другаде е само на един клик разстояние.",
+    "nf.search": "Търси град",
+    "nav.overview": "Преглед на времето",
+    "nav.countries": "Държави",
+    "nav.travel": "Време за пътуване"
+  },
+  "hr": {
+    "nf.body": "Čini se da je ova prognoza odlutala s karte – stranica koju tražite ne postoji, ali vrijeme svugdje drugdje udaljeno je samo jedan klik.",
+    "nf.search": "Pretraži grad",
+    "nav.overview": "Pregled vremena",
+    "nav.countries": "Zemlje",
+    "nav.travel": "Vrijeme za putovanja"
+  },
+  "sl": {
+    "nf.body": "Zdi se, da je ta napoved odplula z zemljevida – strani, ki jo iščete, ni, a vreme povsod drugod je le klik stran.",
+    "nf.search": "Poišči mesto",
+    "nav.overview": "Pregled vremena",
+    "nav.countries": "Države",
+    "nav.travel": "Vreme za potovanja"
+  },
+  "lt": {
+    "nf.body": "Atrodo, kad ši prognozė nuklydo nuo žemėlapio – ieškomo puslapio nėra, bet visų kitų vietų orai vos per vieną spustelėjimą.",
+    "nf.search": "Ieškoti miesto",
+    "nav.overview": "Orų apžvalga",
+    "nav.countries": "Šalys",
+    "nav.travel": "Kelionių orai"
+  },
+  "lv": {
+    "nf.body": "Šī prognoze ir aizdreifējusi prom no kartes – meklētās lapas nav, taču laikapstākļi visur citur ir tikai viena klikšķa attālumā.",
+    "nf.search": "Meklēt pilsētu",
+    "nav.overview": "Laika pārskats",
+    "nav.countries": "Valstis",
+    "nav.travel": "Ceļojumu laikapstākļi"
+  },
+  "et": {
+    "nf.body": "See ilmaennustus triivis kaardilt minema – otsitavat lehte pole olemas, kuid mujal valitsev ilm on vaid ühe kliki kaugusel.",
+    "nf.search": "Otsi linna",
+    "nav.overview": "Ilmaülevaade",
+    "nav.countries": "Riigid",
+    "nav.travel": "Reisiilm"
+  },
+  "ca": {
+    "nf.body": "Aquesta predicció s'ha esfumat del mapa: la pàgina que busques no existeix, però el temps de la resta del món és a només un clic.",
+    "nf.search": "Cerca una ciutat",
+    "nav.overview": "El temps",
+    "nav.countries": "Països",
+    "nav.travel": "Temps per viatjar"
+  },
+  "is": {
+    "nf.body": "Þessi spá fauk út af kortinu – síðan sem þú leitar að er ekki til, en veðrið alls staðar annars staðar er aðeins einum smelli í burtu.",
+    "nf.search": "Leita að borg",
+    "nav.overview": "Veðuryfirlit",
+    "nav.countries": "Lönd",
+    "nav.travel": "Ferðaveður"
+  },
+  "tr": {
+    "nf.body": "Bu tahmin haritanın dışına savruldu – aradığınız sayfa mevcut değil, ama başka her yerin hava durumu yalnızca bir tık uzakta.",
+    "nf.search": "Şehir ara",
+    "nav.overview": "Hava durumu",
+    "nav.countries": "Ülkeler",
+    "nav.travel": "Seyahat havası"
+  },
+  "ar": {
+    "nf.body": "يبدو أنّ هذه التوقعات قد ضلّت طريقها خارج الخريطة — الصفحة التي تبحث عنها غير موجودة، لكنّ طقس بقية العالم على بُعد نقرة واحدة.",
+    "nf.search": "ابحث عن مدينة",
+    "nav.overview": "نظرة عامة على الطقس",
+    "nav.countries": "الدول",
+    "nav.travel": "طقس السفر"
+  },
+  "fa": {
+    "nf.body": "انگار این پیش‌بینی از روی نقشه پرت شده — صفحه‌ای که دنبالش هستید وجود ندارد، اما هوای همه‌جای دیگر فقط یک کلیک با شما فاصله دارد.",
+    "nf.search": "جست‌وجوی شهر",
+    "nav.overview": "نمای کلی آب‌وهوا",
+    "nav.countries": "کشورها",
+    "nav.travel": "آب‌وهوای سفر"
+  },
+  "ja": {
+    "nf.body": "この予報は地図の外へ流れていってしまったようです。お探しのページは見つかりませんでしたが、ほかの地域の天気ならワンクリックで確認できます。",
+    "nf.search": "都市を検索",
+    "nav.overview": "天気概況",
+    "nav.countries": "国",
+    "nav.travel": "旅行天気"
+  },
+  "zh": {
+    "nf.body": "这份预报飘出了地图，您要找的页面不存在，不过其他地方的天气只需轻点一下即可查看。",
+    "nf.search": "搜索城市",
+    "nav.overview": "天气概览",
+    "nav.countries": "国家",
+    "nav.travel": "旅行天气"
+  },
+  "ko": {
+    "nf.body": "이 예보는 지도 밖으로 흘러가 버렸습니다. 찾으시는 페이지는 없지만, 다른 모든 곳의 날씨는 클릭 한 번이면 확인하실 수 있습니다.",
+    "nf.search": "도시 검색",
+    "nav.overview": "날씨 개요",
+    "nav.countries": "국가",
+    "nav.travel": "여행 날씨"
+  },
+  "vi": {
+    "nf.body": "Dự báo này đã trôi ra khỏi bản đồ rồi — trang bạn tìm không tồn tại, nhưng thời tiết ở mọi nơi khác chỉ cách một cú nhấp chuột.",
+    "nf.search": "Tìm một thành phố",
+    "nav.overview": "Tổng quan thời tiết",
+    "nav.countries": "Quốc gia",
+    "nav.travel": "Thời tiết du lịch"
+  }
+}

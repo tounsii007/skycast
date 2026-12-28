@@ -1,7 +1,11 @@
+import { readPrecipitationProbability } from "./precipitation-probability";
 import { backendAirQuality, backendForecast, num } from "./weathervio-api";
 import { isIanaZone } from "./intl-cache";
 import { dedupeRequest } from "./request-dedupe";
 import { coarsenCoord } from "./geo-relocalize";
+import { provenanceFromHeaders, type DataProvenance } from "./data-provenance";
+import { forecastSourceFromHeaders, type ForecastSource } from "./forecast-availability";
+import { weatherRetryDelay, WeatherRateLimitError } from "./example-weather";
 import type {
   AirQuality,
   CurrentWeather,
@@ -39,19 +43,12 @@ function backoffMs(attempt: number): number {
   return Math.min(400 * 2 ** attempt, 4000) + Math.floor(Math.random() * 250);
 }
 
-/** Honor a numeric Retry-After header (seconds), capped so the UI never hangs. */
-function retryAfterMs(header: string | null): number | undefined {
-  if (!header) return undefined;
-  const s = Number(header);
-  return Number.isFinite(s) ? Math.min(Math.max(s, 0) * 1000, 8000) : undefined;
-}
-
 function sleep(ms: number, signal?: AbortSignal): Promise<void> {
   return new Promise((resolve, reject) => {
-    if (signal?.aborted) return reject(abortError());
+    if (signal?.aborted) return reject(signal.reason ?? abortError());
     const onAbort = () => {
       clearTimeout(id);
-      reject(abortError());
+      reject(signal?.reason ?? abortError());
     };
     const id = setTimeout(() => {
       signal?.removeEventListener("abort", onAbort);
@@ -70,31 +67,54 @@ function sleep(ms: number, signal?: AbortSignal): Promise<void> {
 // the multi-coordinate /api/grid route, whose coordinate lists are too long for
 // a GET query string.
 async function fetchJSON<T>(url: string, signal?: AbortSignal, body?: unknown, maxRetries: number = MAX_RETRIES): Promise<T> {
+  const deadline = AbortSignal.timeout(15000);
+  const budget = signal ? AbortSignal.any([signal, deadline]) : deadline;
   const init: RequestInit = body !== undefined
-    ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), signal }
-    : { signal };
+    ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), signal: budget }
+    : { signal: budget };
   for (let attempt = 0; ; attempt++) {
+    budget.throwIfAborted();
     let res: Response;
     try {
-      res = await fetch(url, { ...init, signal: init.signal ?? AbortSignal.timeout(12000) });
+      res = await fetch(url, init);
     } catch (err) {
+      budget.throwIfAborted();
       if ((err as { name?: string })?.name === "AbortError" || attempt >= maxRetries) throw err;
-      await sleep(backoffMs(attempt), signal);
+      await sleep(backoffMs(attempt), budget);
       continue;
     }
-    if (res.ok) return (await res.json()) as T;
+    if (res.ok) {
+      const data = await res.json();
+      const provenance = provenanceFromHeaders(res.headers);
+      const source = forecastSourceFromHeaders(res.headers);
+      return ((provenance || source) && data && typeof data === "object" && !Array.isArray(data)
+        ? { ...data, ...(provenance ? { _meta: provenance } : {}), ...(source ? { _source: source } : {}) } : data) as T;
+    }
     // The server's circuit breaker has already established that the upstream is refusing us.
     // Backing off and asking again would spend the whole retry ladder to be told the same thing —
     // exactly the seconds the breaker exists to save. Fail now so the view drops to
     // last-known-good immediately.
-    if (res.status === 429 && res.headers.get("x-circuit-open")) {
-      throw new Error("Request failed (429, upstream cooling down)");
+    if ((res.status === 429 || res.status === 503) && res.headers.get("x-circuit-open")) {
+      void res.body?.cancel().catch(() => {});
+      const message = `Request failed (${res.status}, upstream cooling down)`;
+      if (res.status === 429 || res.headers.get("x-upstream-status") === "429") {
+        throw new WeatherRateLimitError(message, weatherRetryDelay(res.headers.get("retry-after")));
+      }
+      throw new Error(message);
     }
-    if (RETRYABLE.has(res.status) && attempt < maxRetries) {
-      await sleep(retryAfterMs(res.headers.get("retry-after")) ?? backoffMs(attempt), signal);
+    const hardLimit = res.headers.get("x-retryable") === "false" ||
+      (res.status === 503 && (await res.json().catch(() => null))?.error === "daily_cap");
+    if (!res.bodyUsed) void res.body?.cancel().catch(() => {});
+    const delay = weatherRetryDelay(res.headers.get("retry-after"));
+    if (!hardLimit && (delay === undefined || delay <= 8000) && RETRYABLE.has(res.status) && attempt < maxRetries) {
+      await sleep(delay ?? backoffMs(attempt), budget);
       continue;
     }
-    throw new Error(`Request failed (${res.status})`);
+    const message = `Request failed (${res.status})`;
+    if (res.status === 429 || res.headers.get("x-upstream-status") === "429") {
+      throw new WeatherRateLimitError(message, delay);
+    }
+    throw new Error(message);
   }
 }
 
@@ -224,7 +244,7 @@ interface ForecastHourly {
   temperature_2m?: number[];
   apparent_temperature?: number[];
   weather_code?: number[];
-  precipitation_probability?: number[];
+  precipitation_probability?: Array<number | null>;
   is_day?: number[];
   wind_speed_10m?: number[];
   wind_direction_10m?: number[];
@@ -241,7 +261,7 @@ interface ForecastDaily {
   weather_code?: number[];
   temperature_2m_max?: number[];
   temperature_2m_min?: number[];
-  precipitation_probability_max?: number[];
+  precipitation_probability_max?: Array<number | null>;
   precipitation_sum?: number[];
   sunrise?: string[];
   sunset?: string[];
@@ -250,6 +270,8 @@ interface ForecastDaily {
   wind_gusts_10m_max?: number[];
 }
 export interface RawForecast {
+  _source?: ForecastSource;
+  _meta?: DataProvenance;
   latitude: number;
   longitude: number;
   timezone: string;
@@ -257,7 +279,7 @@ export interface RawForecast {
   hourly: ForecastHourly;
   daily?: ForecastDaily;
   /** Compact next-2h minutely nowcast injected by the /api/forecast route. */
-  nowcast?: Array<{ time: string; precipitation: number; precipitationProbability: number }>;
+  nowcast?: Array<{ time: string; precipitation: number; precipitationProbability: number | null }>;
 }
 
 // The exact current/hourly/daily variable sets now live SERVER-SIDE in the
@@ -279,6 +301,16 @@ function assertForecastShape(d: unknown): asserts d is RawForecast {
     r.hourly == null ||
     !Array.isArray((r.hourly as RawForecast["hourly"]).time)
   ) {
+    throw new Error("malformed_forecast");
+  }
+}
+
+/** Require actual forecast data before treating a provider response as a success. */
+export function assertForecastData(d: unknown): asserts d is RawForecast {
+  assertForecastShape(d);
+  const times = d.hourly.time;
+  if (!Number.isFinite(d.current.temperature_2m) || !times?.length ||
+      !times.every(time => typeof time === "string" && time.length > 0)) {
     throw new Error("malformed_forecast");
   }
 }
@@ -323,7 +355,7 @@ export async function getForecast(
 
 /** Map a raw Open-Meteo forecast body to the typed Forecast — shared by the
  *  client getForecast and the server-side SEO-page loader (forecast-server). */
-export function mapRawForecast(d: RawForecast): Forecast {
+export function mapRawForecast(d: RawForecast, requireWeatherFields = false): Forecast {
   const c = d.current;
   // UV + visibility live in hourly; align to the current hour.
   const nowIdx = nearestHourIndex(d.hourly.time as string[], c.time as string);
@@ -348,23 +380,26 @@ export function mapRawForecast(d: RawForecast): Forecast {
   };
 
   const hours = (d.hourly.time as string[]) ?? [];
-  const hourly: HourPoint[] = hours.map((t, i) => ({
-    time: t,
-    temperature: num(d.hourly.temperature_2m?.[i]),
-    weatherCode: num(d.hourly.weather_code?.[i]),
-    precipitationProbability: num(d.hourly.precipitation_probability?.[i]),
-    isDay: num(d.hourly.is_day?.[i]) === 1,
-    windSpeed: num(d.hourly.wind_speed_10m?.[i]),
-    windDirection: num(d.hourly.wind_direction_10m?.[i]),
-    apparentTemperature: num(d.hourly.apparent_temperature?.[i]),
-    windGusts: num(d.hourly.wind_gusts_10m?.[i]),
-    humidity: num(d.hourly.relative_humidity_2m?.[i]),
-    precipitation: num(d.hourly.precipitation?.[i]),
-    uvIndex: num(d.hourly.uv_index?.[i]),
-    cloudCover: num(d.hourly.cloud_cover?.[i]),
-    pressure: num(d.hourly.pressure_msl?.[i]),
-    visibility: num(d.hourly.visibility?.[i]),
-  }));
+  const hourly: HourPoint[] = hours.flatMap((t, i) => {
+    if (requireWeatherFields && (!Number.isFinite(d.hourly.temperature_2m?.[i]) || !Number.isFinite(d.hourly.weather_code?.[i]))) return [];
+    return [{
+      time: t,
+      temperature: num(d.hourly.temperature_2m?.[i]),
+      weatherCode: num(d.hourly.weather_code?.[i]),
+      precipitationProbability: readPrecipitationProbability(d.hourly.precipitation_probability?.[i]),
+      isDay: num(d.hourly.is_day?.[i]) === 1,
+      windSpeed: num(d.hourly.wind_speed_10m?.[i]),
+      windDirection: num(d.hourly.wind_direction_10m?.[i]),
+      apparentTemperature: num(d.hourly.apparent_temperature?.[i]),
+      windGusts: num(d.hourly.wind_gusts_10m?.[i]),
+      humidity: num(d.hourly.relative_humidity_2m?.[i]),
+      precipitation: num(d.hourly.precipitation?.[i]),
+      uvIndex: num(d.hourly.uv_index?.[i]),
+      cloudCover: num(d.hourly.cloud_cover?.[i]),
+      pressure: num(d.hourly.pressure_msl?.[i]),
+      visibility: num(d.hourly.visibility?.[i]),
+    }];
+  });
 
   // `d.daily?.` throughout: assertForecastShape only guarantees current + hourly,
   // so a valid-but-daily-less body (or daily:null) must degrade to daily:[] rather
@@ -376,13 +411,14 @@ export function mapRawForecast(d: RawForecast): Forecast {
   // beach, ski and long-range day lists that round the same field. Only MISSING values count, so a
   // real 0 °C day keeps its numbers.
   const hasTemps = (i: number) =>
-    maybe(d.daily?.temperature_2m_max?.[i]) !== undefined && maybe(d.daily?.temperature_2m_min?.[i]) !== undefined;
+    maybe(d.daily?.temperature_2m_max?.[i]) !== undefined && maybe(d.daily?.temperature_2m_min?.[i]) !== undefined &&
+    (!requireWeatherFields || Number.isFinite(d.daily?.weather_code?.[i]));
   const daily: DayPoint[] = days.flatMap((t, i) => (hasTemps(i) ? [{
     date: t,
     weatherCode: num(d.daily?.weather_code?.[i]),
     tempMax: num(d.daily?.temperature_2m_max?.[i]),
     tempMin: num(d.daily?.temperature_2m_min?.[i]),
-    precipitationProbability: num(d.daily?.precipitation_probability_max?.[i]),
+    precipitationProbability: readPrecipitationProbability(d.daily?.precipitation_probability_max?.[i]),
     precipitationSum: num(d.daily?.precipitation_sum?.[i]),
     sunrise: String(d.daily?.sunrise?.[i] ?? ""),
     sunset: String(d.daily?.sunset?.[i] ?? ""),
@@ -395,6 +431,8 @@ export function mapRawForecast(d: RawForecast): Forecast {
     latitude: d.latitude,
     longitude: d.longitude,
     timezone: d.timezone,
+    ...(d._source ? { source: d._source } : {}),
+    ...(d._meta ? { provenance: d._meta } : {}),
     current,
     hourly,
     daily,
@@ -717,6 +755,10 @@ interface AirCurrent {
 }
 export interface RawAir {
   current: AirCurrent;
+  /** IANA-Zone der naiven `current.time` (Open-Meteo `timezone=auto`). */
+  timezone?: string;
+  utc_offset_seconds?: number;
+  _meta?: DataProvenance;
 }
 interface MarineCurrent {
   wave_height?: number;
@@ -748,7 +790,19 @@ export async function getAirQuality(
 export function mapRawAir(d: RawAir): AirQuality {
   const c = d.current;
   return {
+    ...(d._meta ? { provenance: d._meta } : {}),
+    availability: {
+      aqi: typeof c.us_aqi === "number" && Number.isFinite(c.us_aqi),
+      pollen: [c.alder_pollen, c.birch_pollen, c.grass_pollen, c.mugwort_pollen, c.olive_pollen, c.ragweed_pollen]
+        .every(v => typeof v === "number" && Number.isFinite(v)),
+    },
     time: String(c.time),
+    // Zone + Offset der naiven Ortszeit durchreichen (nicht umrechnen): ohne sie ist
+    // `time` nicht einzuordnen, und jede Anzeige muesste die Zone raten.
+    ...(typeof d.timezone === "string" && d.timezone ? { timezone: d.timezone } : {}),
+    ...(typeof d.utc_offset_seconds === "number" && Number.isFinite(d.utc_offset_seconds)
+      ? { utcOffsetSeconds: d.utc_offset_seconds }
+      : {}),
     aqi: num(c.us_aqi),
     euAqi: typeof c.european_aqi === "number" && Number.isFinite(c.european_aqi) ? c.european_aqi : null,
     pm25: num(c.pm2_5),

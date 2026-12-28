@@ -1,5 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { GET } from "./route";
+import { __clearKvMem } from "@/lib/server/kv-cache";
+
+vi.mock("@/lib/server/weather-egress", () => ({ legacyWeatherProxy: () => false }));
 
 // /api/air?lat&lon — same-origin proxy for Open-Meteo air quality. The browser
 // only ever sees the same-origin route; the upstream JSON is returned verbatim.
@@ -19,7 +22,7 @@ function upstreamJson(obj: unknown, status = 200, headers: Record<string, string
 }
 
 describe("GET /api/air", () => {
-  afterEach(() => vi.unstubAllGlobals());
+  afterEach(() => { vi.unstubAllGlobals(); __clearKvMem(); });
 
   it("proxies the upstream air-quality JSON verbatim with a cache header", async () => {
     const upstream = { current: { us_aqi: 42, pm2_5: 7.1 } };

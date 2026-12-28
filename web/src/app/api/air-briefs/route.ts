@@ -20,6 +20,7 @@ function numArray(v: unknown): number[] | null {
   if (!Array.isArray(v)) return null;
   const out: number[] = [];
   for (const x of v) {
+    if (typeof x !== "number" && (typeof x !== "string" || !x.trim())) return null;
     const n = typeof x === "number" ? x : Number(x);
     if (!Number.isFinite(n)) return null;
     out.push(n);
@@ -44,6 +45,7 @@ async function __POST(req: Request): Promise<Response> {
   } catch {
     return jsonError("bad_request", 400);
   }
+  if (!body || typeof body !== "object") return jsonError("bad_request", 400);
   const lats = numArray(body.lats);
   const lons = numArray(body.lons);
   if (!lats || !lons || lats.length === 0 || lats.length !== lons.length) return jsonError("bad_coords", 400);

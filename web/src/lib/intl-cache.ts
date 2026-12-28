@@ -6,6 +6,25 @@
 // (locale × option) combinations, so it stays tiny.
 
 const dtfCache = new Map<string, Intl.DateTimeFormat>();
+const checkedTimeZones = new Map<string, boolean>();
+
+/** Validates configured time zones against the runtime's time-zone data. */
+export function safeTimeZone(zone: string | null | undefined): string | undefined {
+  if (typeof zone !== "string" || !/^[A-Za-z][A-Za-z0-9_+\-/]{0,63}$/.test(zone)) return undefined;
+  const key = zone.toLowerCase();
+  let valid = checkedTimeZones.get(key);
+  if (valid === undefined) {
+    try {
+      new Intl.DateTimeFormat("en", { timeZone: zone });
+      valid = true;
+    } catch {
+      valid = false;
+    }
+    if (checkedTimeZones.size >= 512) checkedTimeZones.clear();
+    checkedTimeZones.set(key, valid);
+  }
+  return valid ? zone : undefined;
+}
 
 // Pin the numbering system to Western (latn) for the RTL locales so date/time
 // labels (day numbers, "14:00") render in Latin digits — matching the rest of the
@@ -55,11 +74,7 @@ export function stableCalendarTag(locale: string): string {
  * that keeps that guess from overriding the place's real zone.
  */
 export function isIanaZone(tz: string | null | undefined): boolean {
-  if (typeof tz !== "string") return false;
-  const t = tz.trim();
-  if (!t.includes("/")) return false; // "UTC", "GMT", "" → not a geographic zone
-  if (/^Etc\//i.test(t)) return false; // fixed-offset placeholder
-  return true;
+  return typeof tz === "string" && tz.includes("/") && !/^Etc\//i.test(tz) && safeTimeZone(tz) !== undefined;
 }
 
 /**

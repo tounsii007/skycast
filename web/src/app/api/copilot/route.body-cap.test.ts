@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { readBodyCapped } from "./route";
+import { readBodyCapped } from "@/lib/http-body";
 
 // Security regression (CWE-770/1284): the request-body size cap must hold even when
 // content-length is missing or forged (chunked / streamed bodies), where the header

@@ -13,5 +13,8 @@
 export const dynamic = "force-dynamic"; // never cache a liveness probe
 
 export function GET(): Response {
-  return Response.json({ ok: true }, { headers: { "cache-control": "no-store" } });
+  const revision = process.env.WEATHERVIO_BUILD_REVISION;
+  const headers = new Headers({ "cache-control": "no-store" });
+  if (revision && /^[0-9a-f]{40}$/.test(revision)) headers.set("x-weathervio-revision", revision);
+  return Response.json({ ok: true }, { headers });
 }

@@ -129,7 +129,7 @@ export async function buildSeoInventory(generatedAt: string): Promise<SeoInvento
   return {
     generatedAt,
     siteUrl: SITE_URL,
-    sitemapIndex: `${SITE_URL}/sitemap-index.xml`,
+    sitemapIndex: `${SITE_URL}/sitemap.xml`,
     minPop,
     dbAvailable: cityUrls !== null && countryData !== null,
     totals: { urls: totalUrls, chunks: totalChunks },

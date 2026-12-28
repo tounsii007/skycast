@@ -10,20 +10,20 @@ const API_HISTORY = "/api/history";
 export interface HistoryDay {
   /** Local calendar day, "YYYY-MM-DD". */
   date: string;
-  weatherCode: number;
-  tempMax: number;
-  tempMin: number;
-  tempMean: number;
-  apparentMax: number;
-  apparentMin: number;
-  precipitationSum: number; // mm
-  rainSum: number; // mm
-  snowfallSum: number; // cm
-  precipitationHours: number; // h
-  windMax: number; // km/h
-  windGustMax: number; // km/h
-  windDirection: number; // dominant, degrees (meteorological "from")
-  sunshineHours: number; // h (from sunshine_duration seconds)
+  weatherCode: number | null;
+  tempMax: number | null;
+  tempMin: number | null;
+  tempMean: number | null;
+  apparentMax: number | null;
+  apparentMin: number | null;
+  precipitationSum: number | null; // mm
+  rainSum: number | null; // mm
+  snowfallSum: number | null; // cm
+  precipitationHours: number | null; // h
+  windMax: number | null; // km/h
+  windGustMax: number | null; // km/h
+  windDirection: number | null; // dominant, degrees (meteorological "from")
+  sunshineHours: number | null; // h (from sunshine_duration seconds)
 }
 
 export interface History {
@@ -43,37 +43,45 @@ export interface RawHistory {
 
 const round1 = (v: number) => Math.round(v * 10) / 10;
 
+function measurement(raw: number | string | null | undefined): number | null {
+  if (raw == null || (typeof raw === "string" && !raw.trim())) return null;
+  const value = Number(raw);
+  return Number.isFinite(value) ? value : null;
+}
+
+export function consecutiveHistoryDays(previous: string, next: string): boolean {
+  return Date.parse(next) - Date.parse(previous) === 86_400_000;
+}
+
 /**
- * Map Open-Meteo's daily history payload into the typed series. Days whose max
- * temperature is missing/non-finite are DROPPED — Open-Meteo can return short or
- * NaN-padded arrays for remote/ocean points, and the view's promise is "14–30
- * days depending on what the API actually has". Tolerates ragged arrays (each
- * field guarded independently) so a partial upstream never throws.
+ * Map Open-Meteo's daily history payload into the typed series. Keep days with
+ * any measurement so a gap in one field never discards the other fields.
  */
 export function mapHistory(raw: RawHistory): History {
   const dy = raw.daily ?? {};
   const time = (dy.time as string[] | undefined) ?? [];
   const days: HistoryDay[] = [];
   for (let i = 0; i < time.length; i++) {
-    const tMaxRaw = dy.temperature_2m_max?.[i];
-    if (tMaxRaw == null || !Number.isFinite(Number(tMaxRaw))) continue; // drop no-data days
-    days.push({
-      date: String(time[i] ?? ""),
-      weatherCode: num(dy.weather_code?.[i]),
-      tempMax: num(dy.temperature_2m_max?.[i]),
-      tempMin: num(dy.temperature_2m_min?.[i]),
-      tempMean: num(dy.temperature_2m_mean?.[i]),
-      apparentMax: num(dy.apparent_temperature_max?.[i]),
-      apparentMin: num(dy.apparent_temperature_min?.[i]),
-      precipitationSum: num(dy.precipitation_sum?.[i]),
-      rainSum: num(dy.rain_sum?.[i]),
-      snowfallSum: num(dy.snowfall_sum?.[i]),
-      precipitationHours: num(dy.precipitation_hours?.[i]),
-      windMax: num(dy.wind_speed_10m_max?.[i]),
-      windGustMax: num(dy.wind_gusts_10m_max?.[i]),
-      windDirection: num(dy.wind_direction_10m_dominant?.[i]),
-      sunshineHours: round1(num(dy.sunshine_duration?.[i]) / 3600),
-    });
+    const date = time[i];
+    if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date))) continue;
+    const sunshineSeconds = measurement(dy.sunshine_duration?.[i]);
+    const measurements = {
+      tempMax: measurement(dy.temperature_2m_max?.[i]),
+      weatherCode: measurement(dy.weather_code?.[i]),
+      tempMin: measurement(dy.temperature_2m_min?.[i]),
+      tempMean: measurement(dy.temperature_2m_mean?.[i]),
+      apparentMax: measurement(dy.apparent_temperature_max?.[i]),
+      apparentMin: measurement(dy.apparent_temperature_min?.[i]),
+      precipitationSum: measurement(dy.precipitation_sum?.[i]),
+      rainSum: measurement(dy.rain_sum?.[i]),
+      snowfallSum: measurement(dy.snowfall_sum?.[i]),
+      precipitationHours: measurement(dy.precipitation_hours?.[i]),
+      windMax: measurement(dy.wind_speed_10m_max?.[i]),
+      windGustMax: measurement(dy.wind_gusts_10m_max?.[i]),
+      windDirection: measurement(dy.wind_direction_10m_dominant?.[i]),
+      sunshineHours: sunshineSeconds === null ? null : round1(sunshineSeconds / 3600),
+    };
+    if (Object.values(measurements).some(value => value !== null)) days.push({ date, ...measurements });
   }
   return {
     latitude: num(raw.latitude),
@@ -98,16 +106,16 @@ export async function getHistory(
 
 export interface HistoryTrends {
   count: number;
-  /** Day-over-day mean-temp change; aligned with days[1..n-1]. */
-  tempDeltas: number[];
+  /** Day-over-day mean-temp change; null across gaps, aligned with days[1..n-1]. */
+  tempDeltas: (number | null)[];
   /** Day-over-day max-wind change. */
-  windDeltas: number[];
+  windDeltas: (number | null)[];
   /** Whole-window change = mean(recent half) − mean(earlier half). + = warming/windier. */
-  tempChange: number;
-  windChange: number;
-  meanTemp: number;
-  totalPrecip: number;
-  totalSunshine: number; // h, summed over the window
+  tempChange: number | null;
+  windChange: number | null;
+  meanTemp: number | null;
+  totalPrecip: number | null;
+  totalSunshine: number | null; // h, summed over the window
   warmest: HistoryDay | null;
   coldest: HistoryDay | null;
   wettest: HistoryDay | null;
@@ -117,22 +125,49 @@ export interface HistoryTrends {
   biggestWindJump: { date: string; delta: number } | null;
 }
 
-const EMPTY_TRENDS: HistoryTrends = {
-  count: 0,
-  tempDeltas: [],
-  windDeltas: [],
-  tempChange: 0,
-  windChange: 0,
-  meanTemp: 0,
-  totalPrecip: 0,
-  totalSunshine: 0,
-  warmest: null,
-  coldest: null,
-  wettest: null,
-  windiest: null,
-  biggestTempJump: null,
-  biggestWindJump: null,
-};
+type DayMetric = (day: HistoryDay) => number | null;
+
+function aggregate(days: HistoryDay[], metric: DayMetric, average = false): number | null {
+  let count = 0;
+  let total = 0;
+  for (const day of days) {
+    const value = metric(day);
+    if (value === null) continue;
+    count++;
+    total += value;
+  }
+  return count === 0 ? null : total / (average ? count : 1);
+}
+
+function difference(previous: number | null, next: number | null): number | null {
+  return previous === null || next === null ? null : round1(next - previous);
+}
+
+function changes(days: HistoryDay[], metric: DayMetric) {
+  let biggest: HistoryTrends["biggestTempJump"] = null;
+  const deltas: (number | null)[] = [];
+  for (let i = 1; i < days.length; i++) {
+    const previous = days[i - 1];
+    const day = days[i];
+    const delta = consecutiveHistoryDays(previous.date, day.date) ? difference(metric(previous), metric(day)) : null;
+    if (delta !== null && (!biggest || Math.abs(delta) > Math.abs(biggest.delta))) biggest = { date: day.date, delta };
+    deltas.push(delta);
+  }
+  return { deltas, biggest };
+}
+
+function extreme(days: HistoryDay[], metric: DayMetric, lowest = false): HistoryDay | null {
+  let best: HistoryDay | null = null;
+  let bestValue = lowest ? Infinity : -Infinity;
+  for (const day of days) {
+    const value = metric(day);
+    if (value !== null && (lowest ? value < bestValue : value > bestValue)) {
+      best = day;
+      bestValue = value;
+    }
+  }
+  return best;
+}
 
 /**
  * Derive the changes the History view surfaces. `tempChange`/`windChange` compare
@@ -141,61 +176,29 @@ const EMPTY_TRENDS: HistoryTrends = {
  * noisy series). `biggest*Jump` flags the single most dramatic day-over-day swing.
  */
 export function historyTrends(h: History): HistoryTrends {
-  const d = h.days;
-  const n = d.length;
-  if (n === 0) return { ...EMPTY_TRENDS };
-
-  const tempDeltas: number[] = [];
-  const windDeltas: number[] = [];
-  let biggestTempJump: HistoryTrends["biggestTempJump"] = null;
-  let biggestWindJump: HistoryTrends["biggestWindJump"] = null;
-  for (let i = 1; i < n; i++) {
-    const dt = round1(d[i].tempMean - d[i - 1].tempMean);
-    const dw = round1(d[i].windMax - d[i - 1].windMax);
-    tempDeltas.push(dt);
-    windDeltas.push(dw);
-    if (!biggestTempJump || Math.abs(dt) > Math.abs(biggestTempJump.delta)) {
-      biggestTempJump = { date: d[i].date, delta: dt };
-    }
-    if (!biggestWindJump || Math.abs(dw) > Math.abs(biggestWindJump.delta)) {
-      biggestWindJump = { date: d[i].date, delta: dw };
-    }
-  }
-
-  const half = Math.max(1, Math.floor(n / 2));
-  const mean = (arr: HistoryDay[], f: (x: HistoryDay) => number) =>
-    arr.length ? arr.reduce((a, x) => a + f(x), 0) / arr.length : 0;
-  const earlier = d.slice(0, half);
-  const recent = d.slice(n - half);
-  const tempChange = round1(mean(recent, (x) => x.tempMean) - mean(earlier, (x) => x.tempMean));
-  const windChange = round1(mean(recent, (x) => x.windMax) - mean(earlier, (x) => x.windMax));
-
-  let warmest = d[0];
-  let coldest = d[0];
-  let wettest = d[0];
-  let windiest = d[0];
-  for (const day of d) {
-    if (day.tempMax > warmest.tempMax) warmest = day;
-    if (day.tempMin < coldest.tempMin) coldest = day;
-    if (day.precipitationSum > wettest.precipitationSum) wettest = day;
-    if (day.windGustMax > windiest.windGustMax) windiest = day;
-  }
-
+  const days = h.days;
+  const half = Math.floor(days.length / 2);
+  const earlier = days.slice(0, half);
+  const recent = days.slice(days.length - half);
+  const temperature = changes(days, day => day.tempMean);
+  const wind = changes(days, day => day.windMax);
+  const windowChange = (metric: DayMetric) => difference(aggregate(earlier, metric, true), aggregate(recent, metric, true));
+  const rounded = (value: number | null) => value === null ? null : round1(value);
   return {
-    count: n,
-    tempDeltas,
-    windDeltas,
-    tempChange,
-    windChange,
-    meanTemp: round1(mean(d, (x) => x.tempMean)),
-    totalPrecip: round1(d.reduce((a, x) => a + x.precipitationSum, 0)),
-    totalSunshine: round1(d.reduce((a, x) => a + x.sunshineHours, 0)),
-    warmest,
-    coldest,
-    wettest,
-    windiest,
-    biggestTempJump,
-    biggestWindJump,
+    count: days.length,
+    tempDeltas: temperature.deltas,
+    windDeltas: wind.deltas,
+    tempChange: windowChange(day => day.tempMean),
+    windChange: windowChange(day => day.windMax),
+    meanTemp: rounded(aggregate(days, day => day.tempMean, true)),
+    totalPrecip: rounded(aggregate(days, day => day.precipitationSum)),
+    totalSunshine: rounded(aggregate(days, day => day.sunshineHours)),
+    warmest: extreme(days, day => day.tempMax),
+    coldest: extreme(days, day => day.tempMin, true),
+    wettest: extreme(days, day => day.precipitationSum),
+    windiest: extreme(days, day => day.windGustMax),
+    biggestTempJump: temperature.biggest,
+    biggestWindJump: wind.biggest,
   };
 }
 
@@ -217,7 +220,7 @@ export interface RoseSector {
 export function windRose(h: History): RoseSector[] {
   const acc = Array.from({ length: 16 }, () => ({ freq: 0, sum: 0 }));
   for (const day of h.days) {
-    if (!Number.isFinite(day.windDirection) || day.windMax <= 0) continue;
+    if (day.windDirection === null || !Number.isFinite(day.windDirection) || day.windMax === null || day.windMax <= 0) continue;
     const norm = ((day.windDirection % 360) + 360) % 360; // wrap into [0,360)
     const idx = Math.round(norm / 22.5) % 16; // nearest of 16 sectors
     acc[idx].freq += 1;

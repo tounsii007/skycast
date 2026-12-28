@@ -26,7 +26,7 @@ import { resolve, join, sep } from "node:path";
  */
 const SRC = resolve(process.cwd(), "src");
 
-/** Der `revalidate`-Wert der Seiten, um die es geht. Ändert er sich, muss das hier auffallen. */
+/** Untergrenze für Hilfsabrufe, die auch von statisch gecachten Seiten genutzt werden. */
 const ORTSSEITE_REVALIDATE = 1800;
 
 import { stripComments } from "./strip-comments";
@@ -41,7 +41,7 @@ function files(dir: string, out: string[] = []): string[] {
 }
 
 describe("die Ortsseite deklariert, was sie meint", () => {
-  it("beide Ortsseiten-Routen stehen auf demselben revalidate", () => {
+  it("beide Wetter-Ortsseiten rendern mit den aktuellen Daten des Backend-Caches", () => {
     for (const p of [
       join(SRC, "app", "(intl)", "[lang]", "weather", "[...slug]", "page.tsx"),
       join(SRC, "app", "(en)", "weather", "[...slug]", "page.tsx"),
@@ -49,7 +49,7 @@ describe("die Ortsseite deklariert, was sie meint", () => {
       const code = readFileSync(p, "utf8");
       const m = /export const revalidate = (\d+)/.exec(code);
       expect(m, `kein revalidate in ${p}`).not.toBeNull();
-      expect(Number(m![1]), p).toBe(ORTSSEITE_REVALIDATE);
+      expect(Number(m![1]), p).toBe(0);
     }
   });
 });

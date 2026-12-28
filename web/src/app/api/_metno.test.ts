@@ -14,6 +14,8 @@ import {
   symbolToWmo,
 } from "./_metno";
 
+vi.mock("@/lib/server/weather-egress", () => ({ legacyWeatherProxy: () => false }));
+
 // Unit tests for the MET Norway fallback mapper: it must turn a met.no
 // Locationforecast 2.0 compact response into the SAME Open-Meteo JSON shape the
 // client mapper (src/lib/open-meteo.ts → getForecast) consumes, so the /api/forecast
@@ -460,6 +462,21 @@ describe("fetchMetNoBriefs (bounded multi-coord fallback)", () => {
     );
     const out = await fetchMetNoBriefs([1, 2, 3], [1, 2, 3], 12, 1); // concurrency 1 → deterministic order
     expect(out).toHaveLength(1);
+  });
+
+  it("threads index-aligned IANA zones; missing entries keep the Etc/GMT estimate", async () => {
+    vi.stubGlobal("fetch", ok());
+    // Valencia (lon -0.38 → Etc/GMT estimate would be UTC) + Porto (lon -8.61 →
+    // Etc/GMT+1): both read an hour off without their real zone (DST).
+    const out = await fetchMetNoBriefs(
+      [39.47, 41.16, 59.9],
+      [-0.38, -8.61, 10.7],
+      12,
+      4,
+      undefined,
+      ["Europe/Madrid", "Europe/Lisbon", undefined],
+    );
+    expect(out.map((b) => b.timezone)).toEqual(["Europe/Madrid", "Europe/Lisbon", "Etc/GMT-1"]);
   });
 
   it("returns [] for an empty coordinate list (caller keeps its 429)", async () => {

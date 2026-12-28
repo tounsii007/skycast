@@ -88,6 +88,12 @@ export async function GET(req: Request, ctx: { params: Promise<{ file: string }>
   // through to the old behaviour instead of asserting something irreversible.
   const count = await chunkCountFor(category);
   if (count === null) return new Response("Not found", { status: 404 });
+  if (category === "cities" && count === 0) {
+    return new Response("City sitemap temporarily unavailable", {
+      status: 503,
+      headers: { "cache-control": "no-store", "retry-after": "60" },
+    });
+  }
   if (count > 0 && chunk >= count) {
     return new Response("Gone", {
       status: 410,
@@ -118,7 +124,7 @@ export async function GET(req: Request, ctx: { params: Promise<{ file: string }>
   if (entries.length === 0 && count > 0 && chunk < count) {
     return new Response(`Sitemap chunk ${file} resolved to zero entries — refusing to serve it as empty`, {
       status: 503,
-      headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" },
+      headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store", "retry-after": "60" },
     });
   }
   // Truthful freshness: forecast-driven categories are daily/today; structural pages carry
@@ -126,7 +132,9 @@ export async function GET(req: Request, ctx: { params: Promise<{ file: string }>
   // The chunk index goes in because `cities` is ordered population DESC, so it is the only thing
   // that tells the resolver whether this file holds Shanghai or a 400-soul village.
   const { lastmod, changefreq } = categorySitemapMeta(category, now, chunk);
-  const body = await urlset(entries, lastmod, changefreq);
+  // The forecast-driven date describes the shard generation schedule. It does
+  // not establish that each linked page received a new provider forecast today.
+  const body = await urlset(entries, changefreq === "daily" ? null : lastmod, changefreq);
   warnIfNearLimit(file, body, entries.length);
   // Same lastmod the INDEX advertises for this file (both call categorySitemapMeta), so the two
   // levels can never contradict each other — and the ETag lets an unchanged chunk answer 304.

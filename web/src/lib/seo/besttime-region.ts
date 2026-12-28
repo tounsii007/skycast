@@ -92,11 +92,7 @@ async function btRelated(ctx: { countryCc?: string; continentKey?: string }): Pr
 /** Title + description for a best-time region hub (hubStrings has no {token} interpolation). */
 export function bestTimeRegionMeta(data: BestTimeRegionData, lang: PageLang): { title: string; description: string } {
   const t = hubStrings(lang);
-  const fill = (k: string, vars: Record<string, string | number>) => {
-    let s = t(k);
-    for (const [kk, v] of Object.entries(vars)) s = s.split(`{${kk}}`).join(String(v));
-    return s;
-  };
+  
   return {
     title: t("bt.regionMetaTitle", { region: data.regionName }),
     description: t("bt.regionMetaDesc", { region: data.regionName, count: data.dests.length }),

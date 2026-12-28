@@ -7,13 +7,13 @@ import type { Warn } from "@/lib/warnings/types";
  * shared per-request (React cache) between generateMetadata and the page. Bounded 8 s, [] on any
  * failure (the page then renders the "no active warnings" state, which self-heals next revalidation).
  */
-export const getCountryWarningsCached = cache(async (cc: string): Promise<Warn[]> => {
+export const getCountryWarningsCached = cache(async (cc: string): Promise<{ warnings: Warn[]; status: "ok" | "unavailable"; checkedAt: string | null }> => {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 8000);
   try {
-    return await meteoalarmCountry(cc, ctrl.signal);
+    return { warnings: await meteoalarmCountry(cc, ctrl.signal), status: "ok", checkedAt: new Date().toISOString() };
   } catch {
-    return [];
+    return { warnings: [], status: "unavailable", checkedAt: null };
   } finally {
     clearTimeout(timer);
   }

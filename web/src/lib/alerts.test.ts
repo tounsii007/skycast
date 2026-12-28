@@ -96,6 +96,11 @@ describe("deriveAlerts — no triggers", () => {
   it("returns an empty list for benign weather", () => {
     expect(deriveAlerts(forecast(), null, T("en"))).toEqual([]);
   });
+
+  it("does not derive warnings from example weather", () => {
+    const sample = forecast({ example: true, hourly: [hour(0, { weatherCode: 95 })] });
+    expect(deriveAlerts(sample, null, T("en"))).toEqual([]);
+  });
 });
 
 describe("deriveAlerts — storm", () => {

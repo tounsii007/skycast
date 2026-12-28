@@ -194,9 +194,9 @@ describe("the templates that build a title from a place name run it through the 
   // Grep, not execution: these live inside route modules that pull the place datasets, and the
   // point is that the CALL SITE is wrapped — which is exactly what was missing.
   const CASES: Array<[file: string, needle: RegExp]> = [
-    [join(APP_DIR, "(en)", "weather", "[...slug]", "page.tsx"), /clampTitle\(t\.metaTitle\(label\)\)/],
+    [join(APP_DIR, "(en)", "weather", "[...slug]", "page.tsx"), /clampTitle\(liveMeta\.title\)/],
     [join(APP_DIR, "(en)", "weather", "[...slug]", "page.tsx"), /clampTitle\(`\$\{reg\.regionName\}/],
-    [join(APP_DIR, "(intl)", "[lang]", "weather", "[...slug]", "page.tsx"), /clampTitle\(vs \?/],
+    [join(APP_DIR, "(intl)", "[lang]", "weather", "[...slug]", "page.tsx"), /clampTitle\(vs && variant !== "14-days" \? vs\.metaTitle\[variant!\]\(label\) : liveMeta\.title\)/],
     ["src/components/seo/AirportWeatherView.tsx", /clampTitle\(s\("metaTitle"/],
     ["src/components/seo/CompareDetailView.tsx", /clampTitle\(interp\(tstr\(lang, "cmp\.metaTitle"\)/],
   ];
