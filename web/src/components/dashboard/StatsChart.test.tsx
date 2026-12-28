@@ -192,6 +192,52 @@ describe("StatsChart", () => {
     expect(vals).toEqual(expect.arrayContaining(["26°", "11°"]));
   });
 
+  it("shows mm bars instead of an invented probability when every probability is null", () => {
+    const daily = FIXTURE.daily.map((d, i) => ({
+      ...d,
+      precipitationProbability: null,
+      precipitationSum: [0, 2, 6][i],
+    }));
+    forecastState = { forecast: { ...FIXTURE, daily }, loading: false };
+    const { container } = renderChart();
+    fireEvent.click(screen.getByRole("tab", { name: "Precipitation" }));
+    // Aria summary peaks at the wettest day's AMOUNT, never a guessed percentage.
+    expect(screen.getByRole("img").getAttribute("aria-label")).toMatch(/^Precipitation: Peak 6(\.0)? mm$/);
+    // One bar per day (the 0 mm day is a zero-height bar), scaled to the 6 mm peak:
+    // the 2 mm bar is a third as tall as the 6 mm bar.
+    const bars = [...container.querySelectorAll('svg rect[fill^="url"]')];
+    expect(bars).toHaveLength(3);
+    const heights = bars.map((b) => Number(b.getAttribute("height")));
+    expect(heights[0]).toBe(0);
+    expect(heights[2]).toBeGreaterThan(0);
+    expect(heights[1] / heights[2]).toBeCloseTo(1 / 3, 5);
+    // Value labels carry mm, no percentage anywhere in the overlay.
+    const vals = [...container.querySelectorAll('[aria-hidden="true"] span.tabular-nums')].map((s) => s.textContent);
+    expect(vals.some((v) => /6(\.0)? mm/.test(v ?? ""))).toBe(true);
+    expect(vals.join(" ")).not.toContain("%");
+    // Screen-reader rows likewise: amount only, no dash-percent pairing.
+    const table = screen.getByRole("table");
+    expect(within(table).getAllByText(/mm/).length).toBe(3);
+    expect(table.textContent).not.toContain("%");
+  });
+
+  it("keeps the dash but adds the amount on probability-less days in a mixed forecast", () => {
+    const daily = FIXTURE.daily.map((d, i) => ({
+      ...d,
+      precipitationProbability: [null, 40, null][i],
+      precipitationSum: [3, 1.2, 0][i],
+    }));
+    forecastState = { forecast: { ...FIXTURE, daily }, loading: false };
+    const { container } = renderChart();
+    fireEvent.click(screen.getByRole("tab", { name: "Precipitation" }));
+    expect(screen.getByRole("img")).toHaveAttribute("aria-label", "Precipitation: Peak 40%");
+    // Only the day WITH a probability gets a bar; mm heights would not be comparable.
+    expect(container.querySelectorAll('svg rect[fill^="url"]')).toHaveLength(1);
+    const vals = [...container.querySelectorAll('[aria-hidden="true"] span.tabular-nums')].map((s) => s.textContent);
+    expect(vals.some((v) => /— · 3(\.0)? mm/.test(v ?? ""))).toBe(true);
+    expect(vals).toContain("40%");
+  });
+
   it("falls back to the skeleton while loading (no geometry computed)", () => {
     forecastState = { forecast: null, loading: true };
     renderChart();

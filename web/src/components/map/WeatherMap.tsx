@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { m as motion } from "framer-motion";
 import type { Map as MLMap, Marker, RasterTileSource, StyleSpecification } from "maplibre-gl";
-import { Ban, ChevronDown, CloudRain, Cloudy, Loader2, LocateFixed, Minus, Pause, Play, Plus, Repeat, Thermometer, Wind as WindIcon, X } from "lucide-react";
+import { Ban, ChevronDown, CloudRain, Cloudy, Loader2, LocateFixed, Minus, Pause, Play, Plus, Repeat, Share2, Thermometer, Wind as WindIcon, X } from "lucide-react";
 import {
   getCurrentBrief,
   getCurrentForCoords,
@@ -21,6 +21,8 @@ import { radarProviderIdFor } from "@/lib/radar/coverage";
 import { RADAR_MIN_ZOOM } from "@/lib/radar/tile-request";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
+import { WeatherExample } from "@/components/weather/WeatherExample";
+import { ErrorState } from "@/components/ui/ErrorState";
 import { numRange } from "@/lib/i18n-punctuation";
 import { useGeolocate } from "@/lib/use-geolocate";
 import { legendAriaLabel } from "@/lib/legend";
@@ -32,6 +34,8 @@ import { hotCls, hotStyle } from "@/lib/hot";
 import { tempLegendStops } from "@/lib/outlook-layers";
 import type { City } from "@/lib/world-cities";
 import { fetchMapCities, fetchCountryAnchors, type CountryAnchor } from "@/lib/map-cities-client";
+import { readMapViewport, sharedMapUrl } from "@/lib/map-share";
+import { shareCopy, shareLink } from "@/lib/share";
 import {
   BASEMAPS,
   BASEMAP_LIST,
@@ -259,10 +263,12 @@ interface CityMark {
 }
 
 export function WeatherMap() {
-  const { place, units, setPlace } = useLocation();
+  const { place, resolved, units, setPlace } = useLocation();
   const { t, code, tag } = useLocale();
   const { locate, status: geoStatus } = useGeolocate();
   const sp = useSearchParams();
+  const [initialViewport] = useState(() => readMapViewport(sp?.get("view")));
+  const [shareResult, setShareResult] = useState<string | null>(null);
 
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MLMap | null>(null);
@@ -274,6 +280,7 @@ export function WeatherMap() {
 
   const [ready, setReady] = useState(false);
   const [mapInstance, setMapInstance] = useState<MLMap | null>(null);
+  const [mapInitFailed, setMapInitFailed] = useState(false);
 
   // Orthogonal axes — seeded from the URL (?style=&overlay=&cities=) for shareable
   // deep links, falling back to the last-used choice in localStorage, then the
@@ -330,7 +337,7 @@ export function WeatherMap() {
   const [centerNow, setCenterNow] = useState<PointNow | null>(null);
   const [centerName, setCenterName] = useState<string | null>(null);
 
-  const [zoom, setZoom] = useState(6);
+  const [zoom, setZoom] = useState(initialViewport?.zoom ?? 6);
   // True while the camera is mid-zoom — fades the app-rendered labels/pills so they
   // don't snap to new positions during the zoom (cinematic; see the map effect).
   const [zooming, setZooming] = useState(false);
@@ -389,7 +396,7 @@ export function WeatherMap() {
     let disposed = false;
 
     (async () => {
-      const maplibre = (await import("maplibre-gl")).default;
+      const maplibre = await import("maplibre-gl");
       if (disposed || !containerRef.current) return;
       const map = new maplibre.Map({
         container: containerRef.current,
@@ -397,8 +404,8 @@ export function WeatherMap() {
         // renders the right style from the first frame — appliedBasemapRef matches
         // it, so the apply-basemap effect is a no-op until the user switches.
         style: buildInitialStyle(basemap),
-        center: [place.longitude, place.latitude],
-        zoom: 6,
+        center: initialViewport ? [initialViewport.lon, initialViewport.lat] : [place.longitude, place.latitude],
+        zoom: initialViewport?.zoom ?? 6,
         attributionControl: false,
         cooperativeGestures: true,
         dragRotate: false,
@@ -413,8 +420,8 @@ export function WeatherMap() {
           "CooperativeGesturesHandler.MobileHelpText": t("map.zoomHintTouch"),
         },
       });
-      map.addControl(new maplibre.AttributionControl({ compact: true }), "bottom-left");
       mapRef.current = map;
+      map.addControl(new maplibre.AttributionControl({ compact: true }), "bottom-left");
       if (!disposed) setMapInstance(map);
 
       // Living "you are here" marker: a breathing core dot with two staggered
@@ -548,7 +555,13 @@ export function WeatherMap() {
           setRvError((v) => (v ? false : v));
         }
       });
-    })();
+    })().catch(() => {
+      if (disposed) return;
+      mapRef.current?.remove();
+      mapRef.current = null;
+      setMapInstance(null);
+      setMapInitFailed(true);
+    });
 
     return () => {
       disposed = true;
@@ -585,16 +598,16 @@ export function WeatherMap() {
   useEffect(() => lsSet(LS_CITIES, showCities ? "on" : "off"), [showCities]);
   useEffect(() => {
     if (typeof window === "undefined") return;
-    // Only NON-default axes go in the query string so shared links stay clean.
     const params = new URLSearchParams(window.location.search);
-    if (basemap === DEFAULT_BASEMAP) params.delete("style");
+    const shared = readMapViewport(params.get("view")) !== null;
+    if (!shared && basemap === DEFAULT_BASEMAP) params.delete("style");
     else params.set("style", basemap);
-    if (overlay === "precip") params.delete("overlay");
+    if (!shared && overlay === "precip") params.delete("overlay");
     else params.set("overlay", overlay);
-    if (showCities) params.delete("cities");
-    else params.set("cities", "off");
+    if (!shared && showCities) params.delete("cities");
+    else params.set("cities", showCities ? "on" : "off");
     const qs = params.toString();
-    window.history.replaceState(null, "", window.location.pathname + (qs ? `?${qs}` : ""));
+    window.history.replaceState(null, "", window.location.pathname + (qs ? `?${qs}` : "") + window.location.hash);
   }, [basemap, overlay, showCities]);
 
   /* ---- fetch radar frames of every provider (retried via rvReload) ---- */
@@ -631,18 +644,25 @@ export function WeatherMap() {
   }, []);
 
   /* ---- recenter when the place changes ---- */
-  const framedRef = useRef(false);
+  const lastFramedPlace = useRef<string | null>(null);
+  const lat = place.latitude;
+  const lon = place.longitude;
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready) return;
-    markerRef.current?.setLngLat([place.longitude, place.latitude]);
-    if (!framedRef.current) {
-      framedRef.current = true;
-      return;
+    markerRef.current?.setLngLat([lon, lat]);
+    if (initialViewport && !resolved && pendingZoomRef.current === null) return;
+    const first = lastFramedPlace.current === null;
+    const key = `${lat},${lon}`;
+    if (lastFramedPlace.current === key && pendingZoomRef.current === null) return;
+    lastFramedPlace.current = key;
+    if (first && initialViewport && pendingZoomRef.current === null) return;
+    const center = map.getCenter();
+    if (Math.abs(center.lat - lat) > 1e-5 || Math.abs(center.lng - lon) > 1e-5 || pendingZoomRef.current !== null) {
+      map.flyTo({ center: [lon, lat], zoom: pendingZoomRef.current ?? 6, speed: 1.2 });
     }
-    map.flyTo({ center: [place.longitude, place.latitude], zoom: pendingZoomRef.current ?? 6, speed: 1.2 });
     pendingZoomRef.current = null;
-  }, [place, ready]);
+  }, [initialViewport, lat, lon, ready, resolved]);
 
   /* ---- build two double-buffered radar raster layers PER provider once data is ready ---- */
   // Each source is fenced to its composite's box (MapLibre never requests a tile outside it) and
@@ -982,7 +1002,11 @@ export function WeatherMap() {
   const onLocate = async () => {
     const p = await locate();
     if (p) {
-      pendingZoomRef.current = 12;
+      if (p.latitude === lat && p.longitude === lon) {
+        mapRef.current?.flyTo({ center: [lon, lat], zoom: 12, speed: 1.2 });
+      } else {
+        pendingZoomRef.current = 12;
+      }
       setPlace(p);
     }
   };
@@ -1040,6 +1064,18 @@ export function WeatherMap() {
   const activeOverlayLabel = t(OVERLAYS.find((o) => o.key === overlay)?.labelKey ?? "map.overlayNone");
   const activeBasemapLabel = t(BASEMAPS[basemap].labelKey);
   const zoomLabel = `${t("map.zoomLevel")} ${fmtNum(Math.round(zoom), tag)}`;
+  const share = shareCopy(code);
+  const shareViewport = async () => {
+    const map = mapRef.current;
+    if (!map || !ready) return;
+    const center = map.getCenter();
+    const url = sharedMapUrl(window.location.href, { lat: center.lat, lon: center.lng, zoom: map.getZoom() },
+      { basemap, overlay, showCities }).href;
+    setShareResult(null);
+    const result = await shareLink({ title: t("nav.map"), url });
+    if (result === "copied") setShareResult("copied");
+    if (result === "manual") setShareResult(url);
+  };
   const mapLabel = `${t("nav.map")} — ${place.name} — ${activeBasemapLabel} — ${activeOverlayLabel} — ${zoomLabel}`;
 
   const legendFor = {
@@ -1082,6 +1118,10 @@ export function WeatherMap() {
   const labelShadowSoft = lightBase
     ? "0 1px 2px rgba(255,255,255,.95), 0 0 4px rgba(255,255,255,.9)"
     : "0 1px 2px rgba(0,0,0,.95), 0 0 3px rgba(0,0,0,.8)";
+
+  if (mapInitFailed) {
+    return <ErrorState message={t("map.unavailable")} />;
+  }
 
   return (
     <div className="relative flex h-[calc(100dvh-13.5rem-env(safe-area-inset-bottom))] min-h-[360px] flex-col overflow-hidden rounded-3xl glass-strong lg:h-[calc(100dvh-5.5rem)] lg:min-h-[520px]">
@@ -1202,11 +1242,14 @@ export function WeatherMap() {
           label failure must NOT claim the whole map is unavailable — it just shows no
           pills and silently retries on the next pan. */}
       {(rvError || sampleError) && (
-        <div role="alert" className="pointer-events-auto absolute bottom-3 left-1/2 z-30 flex max-w-[88vw] -translate-x-1/2 items-center gap-3 rounded-2xl glass-strong px-4 py-2.5 text-sm shadow-xl">
-          <span className="text-ink-soft">{t("map.unavailable")}</span>
-          <button onClick={retryLoad} className="shrink-0 rounded-lg bg-brand/20 px-2.5 py-1 text-xs font-semibold text-brand transition hover:bg-brand/30">
-            {t("map.retry")}
-          </button>
+        <div role="alert" className="pointer-events-auto absolute bottom-3 left-1/2 z-30 w-max max-w-[88vw] -translate-x-1/2 space-y-3 rounded-2xl glass-strong px-4 py-2.5 text-sm shadow-xl">
+          <div className="flex items-center gap-3">
+            <span className="text-ink-soft">{t("map.unavailable")}</span>
+            <button onClick={retryLoad} className="shrink-0 rounded-lg bg-brand/20 px-2.5 py-1 text-xs font-semibold text-brand transition hover:bg-brand/30">
+              {t("map.retry")}
+            </button>
+          </div>
+          {sampleError && resolved && <WeatherExample place={{ ...place, name: localizedCity(place.name, code, place.countryCode) }} />}
         </div>
       )}
 
@@ -1364,6 +1407,9 @@ export function WeatherMap() {
 
       {/* Navigation cluster (right) — zoom + cities toggle + locate */}
       <div className="pointer-events-auto absolute end-3 bottom-3 z-10 flex flex-col gap-0.5 rounded-2xl glass p-1 md:end-4 md:gap-1 [&>button]:size-9 md:[&>button]:size-10">
+        <button type="button" onClick={shareViewport} disabled={!ready} aria-label={share.share} title={share.share} className="grid place-items-center rounded-xl text-ink-soft transition hover:bg-veil hover:text-ink disabled:opacity-40">
+          <Share2 className="size-5" aria-hidden="true" />
+        </button>
         <button onClick={() => mapRef.current?.zoomIn({ duration: 300 })} aria-label={t("map.zoomIn")} title={t("map.zoomIn")} className="grid size-10 place-items-center rounded-xl text-ink-soft transition hover:bg-veil hover:text-ink hover:scale-110 active:scale-95">
           <Plus className="size-5" />
         </button>
@@ -1392,6 +1438,14 @@ export function WeatherMap() {
           {geoStatus === "locating" ? <Loader2 className="size-5 animate-spin text-brand" /> : <LocateFixed className="size-5" />}
         </button>
       </div>
+      {shareResult !== null && (
+        <div className="absolute bottom-28 end-16 z-20 max-w-[calc(100%-5rem)] rounded-2xl glass-strong p-2 text-sm text-ink sm:end-20">
+          {shareResult === "copied" ? <span role="status">{share.copied}</span> : (
+            <input aria-label={t("act.copy")} dir="ltr" readOnly value={shareResult} onFocus={(event) => event.currentTarget.select()} className="max-w-full rounded-lg bg-veil px-2 py-1" />
+          )}
+          <button type="button" onClick={() => setShareResult(null)} aria-label={t("act.close")} className="ms-2 inline-flex rounded-lg p-1 align-middle hover:bg-veil"><X className="size-4" aria-hidden="true" /></button>
+        </div>
+      )}
 
       {/* Radar timeline (precip) — sits ABOVE the basemap swatch row, and always stops
           short of the right-side nav cluster (it used to run under it from sm up). */}

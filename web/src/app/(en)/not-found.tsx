@@ -24,6 +24,11 @@ import { NotFoundView } from "@/components/seo/NotFoundView";
 // dem Zugriffslog eine Nicht-gefunden-Seite, und alle Hub-Routen zusammen kamen auf 68 Anfragen
 // am Tag. Der Preis lohnt den Ertrag also nicht — die Entscheidung ist gemessen, nicht geraten.
 //
+// UPDATE 28.12.2026: app/(en)/loading.tsx no longer exists in the tree, so the
+// mechanism above may no longer apply and the status may be a real 404 again.
+// That is NOT verified — re-measure status + noindex live before relying on
+// either behaviour, then replace this note with the measured result.
+//
 // Mirrored by app/(intl)/not-found.tsx: with two root layouts each route group needs its
 // own copy. A URL that matches no route at all has no group, and is handled by
 // app/global-not-found.tsx.

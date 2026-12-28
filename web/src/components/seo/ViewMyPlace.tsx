@@ -28,6 +28,7 @@ import { localizedCity } from "@/lib/place-i18n";
 import { tint } from "@/lib/colors";
 import { NAV_TONES, viewIconFor } from "@/components/shell/nav-items";
 import { NavIcon } from "@/components/shell/NavIcon";
+import { WeatherExample } from "@/components/weather/WeatherExample";
 import { PlaceCtaCard, PLACE_CTA_SURFACE } from "./PlaceCtaCard";
 
 export function ViewMyPlace({
@@ -76,10 +77,10 @@ export function ViewMyPlace({
   // The UV hub showed a link and no number — "UV-Index weltweit", then an FAQ (live, 12.09.2026).
   // The visitor's current UV is already in the app-wide forecast context, so the card can carry it.
   const forecast = useForecastDataOptional()?.forecast;
-  const uvNow = view === "uv" && forecast?.current?.uvIndex != null ? Math.round(forecast.current.uvIndex) : null;
+  const uvNow = view === "uv" && !forecast?.example && forecast?.current?.uvIndex != null ? Math.round(forecast.current.uvIndex) : null;
 
   return (
-    <div className="mt-3">
+    <div className="mt-3 space-y-3">
       {target ? (
         <PlaceCtaCard href={`${prefix}${target}`} tone={tone} eyebrow={here}>
           {/* localizedCity, nicht place.name roh: die Ueberschrift derselben Seite bildet
@@ -107,6 +108,7 @@ export function ViewMyPlace({
           <span>{here}</span>
         </button>
       )}
+      {resolved && forecast?.example && <WeatherExample place={place} />}
     </div>
   );
 }

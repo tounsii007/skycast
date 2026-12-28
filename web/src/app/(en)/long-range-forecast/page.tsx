@@ -27,11 +27,11 @@ export default async function LongrangePage() {
       <ViewBreadcrumb titleKey="page.longrangeTitle" className="mb-2" />
       <PageHeading titleKey="page.longrangeTitle" descKey="page.longrangeDesc" withPlace />
       {/* SSR two-week outlook so the page carries real temperature/rain figures. */}
-      <ViewExampleForecast variant="outlook" days={14} heading="Example 14-day outlook" />
+      <ViewExampleForecast variant="outlook" days={14} heading="Example outlook for the available forecast period" />
       {cityLinks.length > 0 && (
         <section className="mb-4 rounded-3xl glass p-5" aria-label="Long-range forecasts by city">
           <h2 className="text-sm font-semibold text-ink">Long-range forecasts by city</h2>
-          <p className="mt-1 text-sm text-ink-soft">A detailed 16-day forecast plus a seasonal outlook for weeks 3–6, for major cities:</p>
+          <p className="mt-1 text-sm text-ink-soft">Available daily forecasts for major cities, with a separate seasonal outlook when climate normals are available:</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {cityLinks.map((c) => (
               <Link key={c.href} href={c.href} className="chip">{c.label}</Link>

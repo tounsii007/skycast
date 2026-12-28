@@ -5,8 +5,9 @@ import { AlertTriangle, Building2, Clock, Droplets, Factory, Flame, Landmark, Ma
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useDestinationBriefs } from "@/lib/hooks";
+import { WeatherExample } from "@/components/weather/WeatherExample";
 import { showLessLabel } from "@/lib/disclosure-labels";
-import { dtf } from "@/lib/intl-cache";
+import { dtf, isIanaZone } from "@/lib/intl-cache";
 import { useLocation } from "@/lib/location-context";
 import { useLocale, localeTag } from "@/lib/i18n";
 import { useRouteDict } from "@/components/i18n/RouteDictProvider";
@@ -182,7 +183,10 @@ function LocalClock({ timezone, tag }: { timezone: string; tag: string }) {
     };
   }, []);
   let text = "--:--:--";
-  if (now != null) {
+  // Only a real IANA zone earns a clock: a fixed-offset placeholder ("UTC",
+  // "Etc/GMT±N" from the MET Norway fallback) has no DST and can read an hour
+  // off, so it keeps the placeholder instead of showing a wrong local time.
+  if (now != null && isIanaZone(timezone)) {
     try {
       text = dtf(tag, {
         timeZone: timezone,
@@ -473,7 +477,7 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
     showRegion && effectiveRegion !== "worldwide"
       ? active.list.filter((d) => inRegion(d.countryCode, effectiveRegion))
       : active.list;
-  const { data, loading } = useDestinationBriefs(list);
+  const { data, loading, rateLimited } = useDestinationBriefs(list);
 
   // Category tabs — the shared Segmented control owns the roving-tabindex +
   // arrow/Home/End keyboard a11y (added by hand in iteration 7) and the tablist
@@ -513,6 +517,7 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
   const listenSchluessel = `${cat}|${region}|${radiusIdx}`;
   const gezeigt = seite.schluessel === listenSchluessel ? Math.max(seite.n, schritt) : schritt;
   const sichtbareRanked = ranked.slice(0, gezeigt);
+  const remainingResults = (rateLimited ? list.length : ranked.length) - gezeigt;
 
 
   return (
@@ -610,6 +615,10 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
       >
         {(loading || (isNearby && nearbyCands === null)) && ranked.length === 0 ? (
           Array.from({ length: 9 }).map((_, i) => <Skeleton key={i} className="h-44 rounded-3xl glass" />)
+        ) : rateLimited ? (
+          list.slice(0, gezeigt).map(dest => <WeatherExample key={`${dest.lat},${dest.lon}`} place={{
+            latitude: dest.lat, longitude: dest.lon, name: localizedCity(dest.name, code, dest.countryCode),
+          }} />)
         ) : ranked.length === 0 ? (
           <div className="col-span-full grid place-items-center py-12 text-center text-sm text-ink-dim">
             {t(active.warnBadge ? "travel.noWarnings" : "travel.noResults")}
@@ -808,13 +817,13 @@ export function TravelExplorer({ lang }: { lang?: string } = {}) {
       {/* Zwei Reihen je Klick, solange noch welche da sind. `open` ist hier immer false: der
           Knopf laedt nach, er klappt nichts zu — die Liste hat keinen Endzustand, den man
           wieder einklappen wuerde. */}
-      {ranked.length > sichtbareRanked.length && (
+      {remainingResults > 0 && (
         <DisclosureButton
           open={false}
           onToggle={() => setSeite({ schluessel: listenSchluessel, n: gezeigt + schritt })}
           labelMore={t("nav.more")}
           labelLess={showLessLabel(code)}
-          count={fmtNum(Math.min(schritt, ranked.length - sichtbareRanked.length), tag)}
+          count={fmtNum(Math.min(schritt, remainingResults), tag)}
           className="mt-4"
         />
       )}

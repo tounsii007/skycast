@@ -89,7 +89,7 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
   if (!data || !hasUvData(data)) {
     return (
       <div dir={rtl ? "rtl" : "ltr"} className="pb-6">
-        <ViewTitle view="uv" title={p("h1", { city: cityLabel, country })} summary={p("unavailable")} />
+        <ViewTitle view="uv" title={p("h1", { city: cityLabel, country })} summary={p("unavailable")} examplePlace={{ latitude: city.lat, longitude: city.lon, timezone: city.timezone }} />
       </div>
     );
   }
@@ -278,8 +278,8 @@ export async function UvIndex({ city, lang }: { city: City; lang: PageLang; slug
       <ViewHero view="uv" title={p("h1", { city: cityLabel, country })} summary={summary} />
 
       {/* ── UV gauge ────────────────────────────────────────────────────────── */}
-      <section className="rounded-3xl glass p-5" aria-label={p("nowHeading")}>
-        <h2 className="mb-4 text-sm font-semibold text-ink">{p("nowHeading")}</h2>
+      <section className="rounded-3xl glass p-5" aria-label={showingPeak ? p("peakLabel") : p("nowHeading")}>
+        <h2 className="mb-4 text-sm font-semibold text-ink">{showingPeak ? p("peakLabel") : p("nowHeading")}</h2>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
           <div className="shrink-0">
             <div className="text-[11px] font-medium text-ink-dim">{showingPeak ? p("peakLabel") : uvUi(lang, "now")}</div>

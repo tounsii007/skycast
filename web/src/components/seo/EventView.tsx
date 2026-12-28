@@ -100,7 +100,7 @@ const atUTC = (iso: string) => new Date(`${iso}T00:00:00Z`);
 // Staggered entrance: each block fades up as the view mounts (reduced-motion safe).
 const container = { hidden: {}, show: { transition: { staggerChildren: 0.07 } } };
 
-export function EventView({ slug, name, displayName, blurb, copy, city, countryCode, country, months, climate, baseline, days, live, hosts, edition, phase, theme, category, daysUntil, children }: EventViewProps) {
+export function EventView({ name, displayName, blurb, copy, city, countryCode, country, months, climate, baseline, days, live, hosts, edition, phase, theme, category, daysUntil, children }: EventViewProps) {
   const { t, tag, code } = useLocale();
   const { units } = useLocation();
   const reduce = useReducedMotion() ?? false;

@@ -20,6 +20,7 @@ import { ViewHubLive } from "@/components/seo/ViewHubLive";
 import { Flag } from "@/components/ui/Flag";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
 import { ogCityImage } from "@/lib/seo/og-url";
+import { fitMetaDesc } from "@/lib/seo/meta-description";
 
 // Hub / distributor for the per-country /weather-records/<slug> leaves. The PRO_NAV "records"
 // entry links to /weather-records, but only the country leaves existed — so the hub itself 404'd
@@ -46,7 +47,7 @@ export function weatherRecordsHubMetadata(lang: string): Metadata {
   // document <title>; OG/Twitter get the branded form explicitly (no template applies there).
   const title = tstr(lang, "nav.records");
   const branded = `${title} — Weathervio`;
-  const description = `Live weather extremes by country — the hottest, coldest, windiest and wettest cities right now, ranked. Pick a country for its current records.`;
+  const description = fitMetaDesc(hubStrings(lang)("records.hubIntro"));
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${PATH}`;
   // The hub shipped no og:image (an openGraph block without `images` also suppresses the
   // root card), so a share of the extremes hub previewed as plain text.

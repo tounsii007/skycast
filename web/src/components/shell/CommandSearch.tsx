@@ -1,14 +1,17 @@
 "use client";
 
 import { AnimatePresence, m as motion } from "framer-motion";
-import { Loader2, MapPin, Navigation, Search, X } from "lucide-react";
+import { Loader2, MapPin, Navigation, Search, UsersRound, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { geocode } from "@/lib/open-meteo";
 import type { RevGeoResponse } from "@/lib/types";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { coarsenCoord } from "@/lib/geo-relocalize";
 import { icuFormat } from "@/lib/i18n-plural";
+import { labelSep } from "@/lib/i18n-punctuation";
+import { fmtNum } from "@/lib/units";
 import { localizedCity, localizedCountry, localizedRegion, placeContext } from "@/lib/place-i18n";
 import { Flag } from "@/components/ui/Flag";
 import { FavoriteStar } from "@/components/ui/FavoriteStar";
@@ -39,17 +42,17 @@ interface Props {
 }
 
 export function CommandSearch({ open, onClose }: Props) {
-  const { place, setPlace, recents, toggleFavorite, isFavorite } = useLocation();
-  const { code: lang, t } = useLocale();
+  const router = useRouter();
+  const { place, setPlace, recents, favorites, toggleFavorite, isFavorite } = useLocation(); 
+  const { code: lang, tag, t } = useLocale();
   const [q, setQ] = useState("");
   const [results, setResults] = useState<GeoPlace[]>([]);
-  const [loading, setLoading] = useState(false);
   // The query whose search has actually COME BACK, and whether it failed. The empty and
   // error states are keyed off this instead of `results.length === 0`: between a keystroke
   // and the debounced request there is no search in flight AND no results yet, and reading
   // that as "nothing found" made the panel claim «no places found “Berl”» while the user
   // was still typing the rest of "Berlin" — measured on every single keystroke.
-  const [settled, setSettled] = useState<{ q: string; failed: boolean } | null>(null);
+  const [settled, setSettled] = useState<{ key: string; failed: boolean } | null>(null);
   // Bumped by the retry button so the effect below runs again for the same query.
   const [retryNonce, setRetryNonce] = useState(0);
   const [active, setActive] = useState(0);
@@ -61,20 +64,7 @@ export function CommandSearch({ open, onClose }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const restoreRef = useRef<HTMLElement | null>(null);
-  // Cached, refreshable list of focusable elements for the Tab focus trap.
-  const focusablesRef = useRef<HTMLElement[]>([]);
-
-  // Recompute the dialog's tabbable elements. The list changes as the user types
-  // (result rows + their stars appear/disappear), so the trap can't rely on a
-  // single snapshot — we refresh on demand at the moment Tab is pressed.
-  const refreshFocusables = () => {
-    const nodes = dialogRef.current?.querySelectorAll<HTMLElement>(
-      'a[href],button:not([disabled]),input,[tabindex]:not([tabindex="-1"])',
-    );
-    focusablesRef.current = nodes ? Array.from(nodes) : [];
-    return focusablesRef.current;
-  };
-
+  const locationRequest = useRef<AbortController | null>(null);
   // Reset when the dialog closes, using React's documented "adjust state when a prop changes"
   // pattern rather than an effect. It was an effect wrapped in requestAnimationFrame, which does
   // not run at all while the tab is backgrounded — so closing the dialog there kept the old query
@@ -89,6 +79,7 @@ export function CommandSearch({ open, onClose }: Props) {
       setSettled(null);
       setActive(0);
       setGeoError(null);
+      setLocating(false);
     }
   }
 
@@ -102,14 +93,9 @@ export function CommandSearch({ open, onClose }: Props) {
     }
     // Remember what was focused so we can return focus when the dialog closes.
     restoreRef.current = document.activeElement as HTMLElement | null;
-    // Focus NOW, not after a timer. It used to wait 60 ms for the dialog to mount, and every key
-    // typed in that window landed on <body>: click the search, type "Berl" straight away, and the
-    // field stayed empty (reproduced live on 12.09.2026). The input also carries autoFocus, so it
-    // is focused in the same commit that mounts it; this call covers a reopen of a mounted input.
+    // Focus immediately so the first keystroke lands in the search field.
     inputRef.current?.focus();
-    // The focus-trap cache still waits one frame for the rows to exist.
-    const focusTimer = window.setTimeout(refreshFocusables, 60);
-    return () => window.clearTimeout(focusTimer);
+    return () => locationRequest.current?.abort();
   }, [open]);
 
   // Sortier-Anker für die Suche: der Ort, an dem der Nutzer gerade steht. Als Primitive in
@@ -118,6 +104,7 @@ export function CommandSearch({ open, onClose }: Props) {
   const nearLat = place?.latitude;
   const nearLon = place?.longitude;
   const nearCc = place?.countryCode;
+  const searchKey = JSON.stringify([q.trim(), lang, retryNonce, nearLat, nearLon, nearCc]);
 
   useEffect(() => {
     const near = nearLat != null && nearLon != null
@@ -129,38 +116,87 @@ export function CommandSearch({ open, onClose }: Props) {
     // `settledNow` below) instead of clearing state here, so there is nothing to reset and no
     // frame callback to depend on. Reporting "no places found" for a query that was never
     // searched is a false negative.
-    if (term.length < 2) return;
+    if (!open || term.length < 2) return;
     const ctrl = new AbortController();
     const t = setTimeout(() => {
-      setLoading(true);
       // Der aktuelle Ort geht als Sortier-Anker mit. Ohne ihn kam auf die Eingabe „Marb"
       // in Marburg an erster Stelle Koronadal City (Philippinen) und Marburg gar nicht —
       // die Reihenfolge kannte nur die Einwohnerzahl. Siehe lib/geo-rank.ts.
       geocode(term, ctrl.signal, lang, undefined, near)
         .then((r) => {
+          if (ctrl.signal.aborted) return;
           setResults(r);
           setActive(0);
-          setSettled({ q: term, failed: false });
+          setSettled({ key: searchKey, failed: false });
         })
         .catch((err) => {
           // An abort is this run being superseded by the next keystroke — not a failure,
           // and the newer run owns the state from here. Anything else (backend down,
           // network gone) IS a failure and must not be dressed up as "no such place".
-          if ((err as { name?: string })?.name === "AbortError") return;
+          if (ctrl.signal.aborted || (err as { name?: string })?.name === "AbortError") return;
           setResults([]);
-          setSettled({ q: term, failed: true });
-        })
-        .finally(() => setLoading(false));
+          setSettled({ key: searchKey, failed: true });
+        });
     }, 240);
     return () => {
       clearTimeout(t);
       ctrl.abort();
     };
-  }, [q, lang, retryNonce, nearLat, nearLon, nearCc]);
+  }, [q, lang, retryNonce, nearLat, nearLon, nearCc, open, searchKey]);
 
+  const close = () => {
+    locationRequest.current?.abort();
+    setLocating(false);
+    onClose();
+  };
+
+  // Auswahl = kanonische Stadt-URL. Frueher blieb die Suche auf der Uebersicht stehen
+  // (nur setPlace) — die Ortsseite mit ihrer teilbaren URL wurde nie erreicht.
+  // `setPlace` laeuft trotzdem ZUERST und immer: es traegt das bestehende Enrichment
+  // (seoPath, Recents/Favoriten-Persistenz im Location-Context), und es ist zugleich
+  // der Rueckfall, wenn /api/place nicht antwortet — dann bleibt es beim bisherigen
+  // Verhalten statt bei einer toten Auswahl. Liefert die Route einen angereicherten
+  // Ort mit, wird er ueber denselben setPlace-Weg uebernommen (kein zweiter Speicherpfad).
   const choose = (p: GeoPlace) => {
     setPlace(p);
-    onClose();
+    close();
+    if (!Number.isFinite(p.latitude) || !Number.isFinite(p.longitude)) return;
+    void (async () => {
+      try {
+        const r = await fetch(`/api/place?lat=${p.latitude}&lon=${p.longitude}`, {
+          signal: AbortSignal.timeout(6000),
+        });
+        if (!r.ok) return;
+        const j = (await r.json()) as {
+          path?: unknown;
+          url?: unknown;
+          seoPath?: unknown;
+          place?: (Partial<GeoPlace> & { path?: unknown; seoPath?: unknown }) | null;
+        };
+        const raw = [j.path, j.url, j.seoPath, j.place?.path, j.place?.seoPath].find(
+          (v): v is string => typeof v === "string" && v.startsWith("/") && !v.startsWith("//"),
+        );
+        if (!raw) return;
+        if (j.place && typeof j.place === "object") setPlace({ ...p, ...j.place });
+        // Sprachpraefix: en ist die Wurzelsprache ohne Praefix, alle anderen tragen
+        // /<lang> davor. Traegt der Pfad das Praefix schon, wird es nicht verdoppelt.
+        const target =
+          lang === "en" || raw === `/${lang}` || raw.startsWith(`/${lang}/`)
+            ? raw
+            : `/${lang}${raw}`;
+        router.push(target);
+      } catch {
+        // /api/place nicht erreichbar/zu langsam: setPlace oben ist schon gelaufen,
+        // die Auswahl wirkt wie bisher auf der Uebersicht. Kein Fehlerzustand.
+      }
+    })();
+  };
+
+  // Der eigene Standort bleibt bewusst auf der Uebersicht: er ist ein Dashboard-Ort,
+  // keine Stadtseite, zu der man navigieren wuerde.
+  const chooseLocal = (p: GeoPlace) => {
+    setPlace(p);
+    close();
   };
 
   const useMyLocation = () => {
@@ -170,10 +206,14 @@ export function CommandSearch({ open, onClose }: Props) {
       setGeoError(t("map.locateUnavailable"));
       return;
     }
+    locationRequest.current?.abort();
+    const request = new AbortController();
+    locationRequest.current = request;
     setGeoError(null);
     setLocating(true);
     navigator.geolocation.getCurrentPosition(
       async (pos) => {
+        if (request.signal.aborted) return;
         const { latitude, longitude } = pos.coords;
         // Localized fallback name (was a hardcoded English "Current location").
         let name = t("search.currentLocation");
@@ -186,6 +226,7 @@ export function CommandSearch({ open, onClose }: Props) {
           // keeps full-precision lat/lon.
           const r = await fetch(
             `/api/revgeo?lat=${coarsenCoord(latitude)}&lon=${coarsenCoord(longitude)}&lang=${encodeURIComponent(lang)}`,
+            { signal: AbortSignal.any([request.signal, AbortSignal.timeout(6000)]) },
           );
           if (!r.ok) throw new Error(`revgeo ${r.status}`);
           const j = (await r.json()) as RevGeoResponse;
@@ -194,13 +235,15 @@ export function CommandSearch({ open, onClose }: Props) {
           cc = j.countryCode || "";
           admin1 = j.principalSubdivision || "";
         } catch (err) {
+          if (request.signal.aborted) return;
           // The fix is still good — we just couldn't name it. Don't abort the
           // selection (the coords stand), but don't swallow the failure either:
           // log it so a broken /api/revgeo route is diagnosable.
           console.warn("revgeo lookup failed; using coordinate fallback name", err);
         }
-        choose({
-          id: Math.round(latitude * 1000 + longitude),
+        if (request.signal.aborted) return;
+        chooseLocal({
+          id: Math.round(latitude * 1000 + longitude), 
           name,
           latitude,
           longitude,
@@ -209,9 +252,9 @@ export function CommandSearch({ open, onClose }: Props) {
           admin1,
           timezone: "auto",
         });
-        setLocating(false);
       },
       (err) => {
+        if (request.signal.aborted) return;
         // Denied / timeout / position-unavailable used to be a silent dead end.
         // Mirror CityWeatherMap: a permission denial gets the "denied" copy,
         // everything else (timeout, position unavailable) the generic one.
@@ -231,29 +274,38 @@ export function CommandSearch({ open, onClose }: Props) {
   // the rows and the settled marker of an EARLIER query must not be shown — derived here rather
   // than cleared in an effect, which is what makes deleting the query reliable.
   const searchable = term.length >= 2;
-  const rows = searchable ? results : [];
-  const settledNow = searchable && settled?.q === term ? settled : null;
-  const list = term ? rows : recents;
+  const settledNow = searchable && settled?.key === searchKey ? settled : null;
+  // Old rows must disappear before the debounce starts, including for Enter.
+  const rows = settledNow && !settledNow.failed ? results : [];
+  const recentPlaces = recents.filter((recent) => !favorites.some((favorite) => favorite.id === recent.id));
+  const list = term ? rows : [...favorites, ...recentPlaces];
+  const activeIndex = Math.min(active, Math.max(0, list.length - 1));
+  const activePlace = list[activeIndex];
 
   // Stable ids wiring the combobox input to the listbox + its active option.
   const listboxId = "command-search-listbox";
   const optionId = (i: number) => `command-search-opt-${i}`;
 
-  // Keep the keyboard selection visible. The result list scrolls (max-h-[46vh]), so
+  const optionGroups = term ? [{ label: null, start: 0, places: rows }] : [
+    { label: t("nav.favorites"), start: 0, places: favorites },
+    { label: t("lbl.recent"), start: favorites.length, places: recentPlaces },
+  ].filter((group) => group.places.length > 0);
+
+  // Keep the keyboard selection visible in the scrollable result list, so
   // arrowing past the fold moved aria-activedescendant onto a row that stayed off-screen:
   // a keyboard-only user was selecting a place they could not see.
   useEffect(() => {
     if (!open || !list.length) return;
     // Optional CALL, not just optional chain: jsdom (the unit-test DOM) defines the element
     // but not scrollIntoView, and a hard call there throws inside the effect.
-    document.getElementById(optionId(active))?.scrollIntoView?.({ block: "nearest" });
-  }, [active, open, list.length]);
+    document.getElementById(optionId(activeIndex))?.scrollIntoView?.({ block: "nearest" });
+  }, [activeIndex, open, list.length]);
 
   // True from the moment a searchable query exists until the search for THAT query has come
   // back — i.e. the debounce window plus the request. It is the state that had no visual: the
   // hint disappeared at the second character and nothing replaced it until the response, so
   // the panel body collapsed from 168px to 72px and back out to 336px on every first search.
-  const pending = searchable && (loading || !settledNow);
+  const pending = searchable && !settledNow;
 
   // Live-region announcement. Silent while a search is in flight: a type-ahead that speaks on
   // every keystroke drowns out its own result. It also no longer repeats the failure text —
@@ -267,11 +319,14 @@ export function CommandSearch({ open, onClose }: Props) {
       : "";
 
   const onKey = (e: React.KeyboardEvent) => {
-    if (e.key === "Escape") onClose();
+    // IME uses Enter/arrows to finish text, before they can select a place.
+    if (e.nativeEvent.isComposing || e.nativeEvent.keyCode === 229) return;
+    if (e.key === "Escape") close();
     if (e.key === "Tab") {
-      // Trap focus within the dialog. Refresh the cache on each Tab because the
-      // tabbable set changes as results render in/out.
-      const f = refreshFocusables();
+      // Query on Tab since search results can change the set of tabbable controls.
+      const f = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>(
+        'a[href],button:not([disabled]),input,[tabindex]:not([tabindex="-1"])',
+      ) ?? []).filter((node) => node.tabIndex >= 0);
       if (!f.length) {
         // Nothing tabbable yet (e.g. mid-render) — keep focus on the dialog
         // itself rather than letting Tab walk out to the page behind it.
@@ -295,26 +350,26 @@ export function CommandSearch({ open, onClose }: Props) {
         first.focus();
       }
     }
-    if (e.key === "ArrowDown") {
+    if (e.target === inputRef.current && e.key === "ArrowDown") {
       e.preventDefault();
-      setActive((a) => Math.min(a + 1, list.length - 1));
+      if (list.length) setActive(Math.min(activeIndex + 1, list.length - 1));
     }
-    if (e.key === "ArrowUp") {
+    if (e.target === inputRef.current && e.key === "ArrowUp") {
       e.preventDefault();
-      setActive((a) => Math.max(a - 1, 0));
+      if (list.length) setActive(Math.max(activeIndex - 1, 0));
     }
-    if (e.key === "Enter" && list[active]) choose(list[active]);
+    if (e.target === inputRef.current && e.key === "Enter" && activePlace) { e.preventDefault(); choose(activePlace); }
   };
 
   return (
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-50 flex items-start justify-center px-4 pt-[12vh]"
+          className="fixed inset-0 z-50 flex items-start justify-center pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] px-4 pt-[max(12dvh,env(safe-area-inset-top,0px))]"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          onMouseDown={onClose}
+          onMouseDown={close}
         >
           <div className="absolute inset-0 bg-black/55 backdrop-blur-sm" aria-hidden="true" />
           <motion.div
@@ -322,7 +377,7 @@ export function CommandSearch({ open, onClose }: Props) {
             role="dialog"
             aria-modal="true"
             aria-label={t("act.search")}
-            className="glass-strong relative w-full max-w-xl overflow-hidden rounded-3xl"
+            className="glass-strong relative flex max-h-full w-full max-w-xl flex-col overflow-hidden rounded-3xl"
             initial={{ y: -16, scale: 0.98, opacity: 0 }}
             animate={{ y: 0, scale: 1, opacity: 1 }}
             exit={{ y: -10, scale: 0.98, opacity: 0 }}
@@ -330,12 +385,15 @@ export function CommandSearch({ open, onClose }: Props) {
             onMouseDown={(e) => e.stopPropagation()}
             onKeyDown={onKey}
           >
-            <div className="flex items-center gap-3 border-b border-border px-4 py-3.5">
+            <div className="flex shrink-0 items-center gap-2 border-b border-border px-3 py-2 sm:gap-3 sm:px-4 sm:py-3.5">
               <Search className="size-5 shrink-0 text-ink-dim" />
               <input suppressHydrationWarning
                 ref={inputRef}
                 value={q}
-                onChange={(e) => setQ(e.target.value)}
+                onChange={(e) => {
+                  setQ(e.target.value);
+                  setActive(0);
+                }}
                 placeholder={t("search.placeholder")}
                 // A placeholder is not an accessible name — it is gone the moment the user types.
                 aria-label={t("search.placeholder")}
@@ -359,24 +417,24 @@ export function CommandSearch({ open, onClose }: Props) {
                 aria-expanded={open}
                 aria-controls={listboxId}
                 aria-autocomplete="list"
-                aria-activedescendant={list[active] ? optionId(active) : undefined}
+                aria-activedescendant={activePlace ? optionId(activeIndex) : undefined}
                 // WebKit's native search-cancel button is suppressed HERE only: this dialog
                 // already shows a ✕ about 30px to its right, and two adjacent ✕ glyphs meaning
                 // different things ("clear the field" vs "close the search") is worse than none.
                 // The CityPicker popover has no competing control and keeps its clear button.
-                className="w-full bg-transparent text-[15px] text-ink outline-none placeholder:text-ink-dim [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-cancel-button]:appearance-none"
+                className="min-w-0 flex-1 bg-transparent text-base text-ink md:text-[15px] outline-none placeholder:text-ink-dim [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-cancel-button]:appearance-none"
               />
-              {loading && <Loader2 className="size-4 animate-spin text-ink-dim" />}
+              {pending && <Loader2 className="size-4 shrink-0 animate-spin text-ink-dim" />}
               <button
-                onClick={onClose}
+                onClick={close}
                 aria-label={t("act.close")}
-                className="rounded-lg p-1 text-ink-dim transition hover:bg-veil hover:text-ink"
+                className="grid size-8 shrink-0 place-items-center rounded-lg text-ink-dim transition hover:bg-veil hover:text-ink pointer-coarse:size-11"
               >
                 <X className="size-4" />
               </button>
             </div>
 
-            <div className="max-h-[46vh] overflow-y-auto p-2">
+            <div className="@container min-h-0 overflow-y-auto overscroll-contain p-2 lg:max-h-[46dvh]">
               <button
                 onClick={useMyLocation}
                 className="flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-start transition hover:bg-veil"
@@ -399,15 +457,7 @@ export function CommandSearch({ open, onClose }: Props) {
                 </div>
               )}
 
-              {!term && recents.length > 0 && (
-                <div className="eyebrow px-3 pb-1 pt-3 text-[11px] font-semibold text-ink-dim">
-                  {t("lbl.recent")}
-                </div>
-              )}
-
-              {/* Empty state: no query and nothing in history → a one-line hint
-                  instead of a blank panel (the "use my location" row aside). */}
-              {!term && recents.length === 0 && (
+              {!term && list.length === 0 && (
                 <div className="px-3 py-6 text-center text-sm text-ink-dim">
                   <Search className="mx-auto mb-2 size-5 opacity-60" />
                   {t("search.emptyHint")}
@@ -420,64 +470,72 @@ export function CommandSearch({ open, onClose }: Props) {
               </div>
 
               <div id={listboxId} role="listbox" aria-label={t("act.search")} aria-busy={pending}>
-                {list.map((p, i) => {
-                  const fav = isFavorite(p.id);
-                  return (
-                    // Row wrapper: the option button stays the listbox option; the
-                    // star sits beside it (not nested) so favoriting never selects
-                    // the place and the combobox/listbox a11y is unchanged.
-                    <div
-                      key={`${p.id}-${i}`}
-                      className={`flex items-center gap-1 rounded-2xl pe-1.5 transition ${
-                        i === active ? "bg-veil-strong" : "hover:bg-veil"
-                      }`}
-                    >
-                      <button
-                        id={optionId(i)}
-                        role="option"
-                        aria-selected={i === active}
-                        onMouseEnter={() => setActive(i)}
-                        onClick={() => choose(p)}
-                        className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl px-3 py-2.5 text-start"
-                      >
-                        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-veil text-lg">
-                          <Flag code={p.countryCode} />
-                        </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="block truncate text-sm font-medium text-ink">{localizedCity(p.name, lang, p.countryCode)}</span>
-                          {/* On a phone this line is ~199px wide and the parts that matter sit at
-                              its END: "Clark County, Ohio, United States" needs 209px, so the
-                              COUNTRY — the one thing that tells two same-named places apart — was
-                              always the part ellipsised away. Below sm it wraps to a second line
-                              instead; short contexts still occupy one, so rows only grow when the
-                              text actually needs it. Desktop keeps single-line truncation (measured
-                              302-388px available there, nothing clipped). */}
-                          <span className="block truncate text-xs text-ink-dim max-sm:overflow-hidden max-sm:whitespace-normal max-sm:[display:-webkit-box] max-sm:[-webkit-box-orient:vertical] max-sm:[-webkit-line-clamp:2]">
-                            {[placeContext(p), localizedRegion(p.admin1, lang), localizedCountry(p.countryCode, lang, p.country)].filter(Boolean).join(", ")}
-                          </span>
-                        </span>
-                        {/* Population + place-type badge are secondary, but on a phone they
-                            took so much of the row that the NAME and its region — the two
-                            things that tell five Springfields apart — were ellipsised to
-                            ~80px. Hide them below sm and give the name the width. */}
-                        <span className="hidden shrink-0 items-center gap-2 text-xs text-ink-dim sm:flex">
-                          {p.population ? `${(p.population / 1000).toFixed(0)}k` : ""}
-                          <span className="rounded-full bg-veil px-2 py-0.5">{t(placeTypeKey(p.featureCode))}</span>
-                        </span>
-                      </button>
-                      <FavoriteStar
-                        active={fav}
-                        label={fav ? t("act.removeFavorite") : t("act.addFavorite")}
-                        onToggle={(e) => {
-                          // Favorite directly from search — don't select the place.
-                          e.stopPropagation();
-                          toggleFavorite(p);
-                        }}
-                      />
-                    </div>
-                  );
-                })}
+                {optionGroups.map(({ label, start, places }) => (
+                  <div key={label ?? "search"} role={label ? "group" : "presentation"} aria-label={label ?? undefined}>
+                    {label && (
+                      <div aria-hidden="true" className="eyebrow px-3 pb-1 pt-3 text-[11px] font-semibold text-ink-dim">
+                        {label}
+                      </div>
+                    )}
+                    {places.map((p, index) => {
+                      const i = start + index;
+                      return (
+                        <div
+                          key={`${p.id}-${i}`}
+                          role="presentation"
+                          className={`flex items-center gap-1 rounded-2xl pe-1.5 transition ${
+                            i === activeIndex ? "bg-veil-strong" : "hover:bg-veil"
+                          }`}
+                        >
+                          <button
+                            id={optionId(i)}
+                            role="option"
+                            tabIndex={-1}
+                            aria-selected={i === activeIndex}
+                            onMouseEnter={() => setActive(i)}
+                            onClick={() => choose(p)}
+                            className="flex min-w-0 flex-1 items-center gap-3 rounded-2xl px-3 py-2.5 text-start"
+                          >
+                            <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-veil text-lg">
+                              <Flag code={p.countryCode} />
+                            </span>
+                            <span className="min-w-0 flex-1">
+                              <span className="block text-sm font-medium leading-snug text-ink hyphens-auto [overflow-wrap:anywhere]">{localizedCity(p.name, lang, p.countryCode)}</span>
+                              <span className="block text-xs leading-snug text-ink-dim hyphens-auto [overflow-wrap:anywhere]">
+                                {[placeContext(p), localizedRegion(p.admin1, lang), localizedCountry(p.countryCode, lang, p.country)].filter(Boolean).join(", ")}
+                              </span>
+                            </span>
+                            <span className="hidden shrink-0 items-center gap-2 text-xs text-ink-dim @min-[26rem]:flex">
+                              {p.population != null && p.population > 0 && (
+                                <span className="inline-flex items-center gap-1">
+                                  <UsersRound className="size-3.5 shrink-0" aria-hidden="true" />
+                                  <bdi className="tnum" aria-hidden="true">{fmtNum(p.population, tag, { notation: "compact" })}</bdi>
+                                  <span className="sr-only">{t("search.population")}{labelSep(lang)}<bdi>{fmtNum(p.population, tag, { useGrouping: true })}</bdi></span>
+                                </span>
+                              )}
+                              <span className="rounded-full bg-veil px-2 py-0.5">{t(placeTypeKey(p.featureCode))}</span>
+                            </span>
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ))}
               </div>
+
+              {activePlace && (
+                <div role="group" aria-label={t("nav.favorites")} className="mt-2 flex items-center gap-3 rounded-2xl border border-border bg-veil px-3 py-2">
+                  <div className="min-w-0 flex-1">
+                    <span className="block text-[11px] font-medium text-ink-dim">{t("nav.favorites")}</span>
+                    <span className="block text-sm font-medium leading-snug text-ink hyphens-auto [overflow-wrap:anywhere]">{localizedCity(activePlace.name, lang, activePlace.countryCode)}</span>
+                  </div>
+                  <FavoriteStar
+                    active={isFavorite(activePlace.id)}
+                    label={`${t(isFavorite(activePlace.id) ? "act.removeFavorite" : "act.addFavorite")}${labelSep(lang)}${localizedCity(activePlace.name, lang, activePlace.countryCode)}`}
+                    onToggle={(event) => { event.stopPropagation(); toggleFavorite(activePlace); }}
+                  />
+                </div>
+              )}
 
               {/* A search is on its way and there is nothing yet to show it against (the first
                   query of a session, or the one after a miss). Placeholder rows keep the panel
@@ -510,7 +568,7 @@ export function CommandSearch({ open, onClose }: Props) {
               {/* The search FAILED (backend down, network gone). This used to render as
                   "no places found “Berlin”" — telling the user their city does not exist
                   when the truth was a 502. Say what happened and offer another go. */}
-              {!loading && settledNow?.failed && (
+              {settledNow?.failed && (
                 <div role="alert" className="px-3 py-8 text-center text-sm text-ink-dim">
                   <MapPin className="mx-auto mb-2 size-5 opacity-60" />
                   <p>{t("search.failed")}</p>
@@ -529,7 +587,7 @@ export function CommandSearch({ open, onClose }: Props) {
 
               {/* Genuinely nothing matched — shown only once the search for THIS query has
                   come back, never during the debounce window before it was even sent. */}
-              {!loading && settledNow && !settledNow.failed && rows.length === 0 && (
+              {settledNow && !settledNow.failed && rows.length === 0 && (
                 <div className="px-3 py-8 text-center text-sm text-ink-dim">
                   <MapPin className="mx-auto mb-2 size-5 opacity-60" />
                   {/* The query in bold rather than in quotes: the English “…” pair was wrong in every

@@ -7,7 +7,8 @@ import { ChartTip, type TipContent } from "./chart-tooltip";
 
 interface Props {
   /** One value per cell (e.g. hourly temperature). */
-  values: number[];
+  values: (number | null)[];
+  missingLabel?: string;
   /** Maps a value to a cell colour (e.g. the temperature ramp). */
   colorFor: (v: number) => string;
   /** Wall-clock label per cell — shown in the scrub tooltip. */
@@ -42,6 +43,7 @@ type Hot = { i: number; x: number; top: number; bottom: number } | null;
  */
 export function HeatStrip({
   values,
+  missingLabel = "—",
   colorFor,
   times,
   isDay,
@@ -54,10 +56,17 @@ export function HeatStrip({
   className,
 }: Props) {
   const reduce = useReducedMotion() ?? false;
-  const [hot, setHot] = useState<Hot>(null);
+  const [selection, setHot] = useState<Hot>(null);
+  const hot = selection && selection.i < values.length ? selection : null;
   const stripRef = useRef<HTMLDivElement>(null);
   if (!values.length) return null;
   const n = values.length;
+
+  const tipAt = (i: number): TipContent => {
+    const value = values[i];
+    if (value === null) return { label: times?.[i], value: missingLabel };
+    return tip?.(i) ?? { label: times?.[i], value: formatValue ? formatValue(value) : String(value), accent: colorFor(value) };
+  };
 
   const at = (i: number, rect: DOMRect) =>
     setHot({ i, x: rect.left + ((i + 0.5) / n) * rect.width, top: rect.top, bottom: rect.bottom });
@@ -107,7 +116,7 @@ export function HeatStrip({
               key={i}
               className="h-full flex-1 transition-[opacity,filter]"
               style={{
-                background: colorFor(v),
+                background: v === null ? undefined : colorFor(v),
                 opacity: night ? 0.5 : 1,
                 filter: night ? "saturate(0.7)" : undefined,
                 outline: hot?.i === i ? "1.5px solid rgba(255,255,255,0.85)" : undefined,
@@ -141,13 +150,7 @@ export function HeatStrip({
       <ChartTip
         anchor={hot ? { x: hot.x, top: hot.top, bottom: hot.bottom } : null}
         reduced={reduce}
-        content={
-          hot
-            ? tip
-              ? tip(hot.i)
-              : { label: times?.[hot.i], value: formatValue ? formatValue(values[hot.i]) : String(values[hot.i]), accent: colorFor(values[hot.i]) }
-            : { value: "" }
-        }
+        content={hot ? tipAt(hot.i) : { value: "" }}
       />
     </div>
   );

@@ -1,5 +1,6 @@
 "use client";
 
+import { formatPrecipitationProbability } from "@/lib/precipitation-probability";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocale } from "@/lib/i18n";
 import { fmtNum, fmtZoned } from "@/lib/units";
@@ -51,7 +52,7 @@ export function NowcastCard() {
         tip={(i) => ({
           label: labels[i],
           value: `${fmtNum(Math.round(mm[i] * 10) / 10, tag)} mm`,
-          sub: `${fmtNum(pts[i].precipitationProbability, tag)} %`,
+          sub: formatPrecipitationProbability(pts[i].precipitationProbability, tag),
           accent: "#4cc9ff",
         })}
         tickEvery={2}

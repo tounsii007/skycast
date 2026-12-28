@@ -40,14 +40,14 @@ export function DayRangeBar({
   className?: string;
 }) {
   const style: CSSProperties = {
-    left: `${left}%`,
+    insetInlineStart: `${left}%`,
     width: `${Math.max(width, 6)}%`,
-    background: `linear-gradient(90deg, ${tempColor(min)}, ${tempColor(max)})`,
+    background: `linear-gradient(var(--range-angle, 90deg), ${tempColor(min)}, ${tempColor(max)})`,
     boxShadow: glow ? `0 0 10px ${tempColor(max)}66` : undefined,
   };
   return (
     <span className={className} aria-hidden="true">
-      <span className="absolute inset-y-0 rounded-full" style={style} />
+      <span className="absolute inset-y-0 rounded-full rtl:[--range-angle:270deg]" style={style} />
     </span>
   );
 }
@@ -58,8 +58,8 @@ export function DayStat({ icon: Icon, value, caption }: { icon: LucideIcon; valu
     <div className="flex items-center gap-2">
       <Icon className="size-4 shrink-0 text-brand/80" aria-hidden="true" />
       <div className="min-w-0">
-        <div className="tnum font-semibold leading-tight text-ink">{value}</div>
-        <div className="tnum text-[10px] leading-tight text-ink-dim [overflow-wrap:anywhere]">{caption}</div>
+        <div className="tnum font-semibold leading-tight text-ink"><bdi>{value}</bdi></div>
+        <div className="tnum text-xs leading-snug text-ink-soft [overflow-wrap:anywhere]"><bdi>{caption}</bdi></div>
       </div>
     </div>
   );

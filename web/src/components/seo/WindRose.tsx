@@ -77,9 +77,9 @@ export function WindRose({ deg, speedText, gustText, unit, dirAbbr, calm, labels
         {!calm && (
           <motion.g
             style={{ transformOrigin: `${C}px ${C}px` }}
-            initial={reduce ? { rotate: deg, opacity: 0 } : { rotate: deg - 45, opacity: 0 }}
+            initial={{ rotate: deg, opacity: 0 }}
             animate={{ rotate: deg, opacity: 1 }}
-            transition={reduce ? { duration: 0.2 } : { type: "spring", stiffness: 90, damping: 14 }}
+            transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 90, damping: 14 }}
           >
             {/* head (toward source, up) + short opposite tail */}
             <polygon points={`${C},${C - 62} ${C - 8},${C - 42} ${C + 8},${C - 42}`} fill={ACCENTS.info} style={{ filter: `drop-shadow(0 0 5px ${ACCENTS.info})` }} />

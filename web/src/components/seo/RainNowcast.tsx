@@ -137,7 +137,8 @@ export async function RainNowcast({ city, lang }: { city: City; lang: PageLang; 
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6">
         {/* Derselbe Kopf wie die volle Seite (Menue-Symbol + h1), auch wenn die Reihe fehlt. */}
-        <ViewHero view="nowcast" title={p(tk("h1"), { city: cityLabel, country })} summary={p("unavailable")} />
+        <ViewHero view="nowcast" title={p(tk("h1"), { city: cityLabel, country })} summary={p("unavailable")}
+          examplePlace={{ latitude: city.lat, longitude: city.lon, timezone: city.timezone }} />
         {radar}
       </div>
     );

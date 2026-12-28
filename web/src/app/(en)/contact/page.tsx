@@ -3,13 +3,13 @@
 import type { Metadata } from "next";
 import { legalHubMetadata } from "@/lib/seo/legal-hub";
 import { SITE_URL, SITE_NAME, SITE_CONTACT_EMAIL } from "@/lib/site";
-import { selfHreflang, SEO_LANGS } from "@/lib/seo/i18n-seo";
+import { SEO_LANGS } from "@/lib/seo/i18n-seo";
 import { jsonLdScript, trailLd } from "@/lib/seo/jsonld";
 import { CONTENT_EPOCH } from "@/lib/seo/lastmod";
 import { ContactView } from "@/components/legal/LegalViews";
 import { LegalLinks } from "@/components/seo/LegalLinks";
 
-const CONTACT_OG = `${SITE_URL}/og/view?eyebrow=${encodeURIComponent("Contact")}&title=${encodeURIComponent("Get in touch")}&subtitle=${encodeURIComponent("Questions · feedback · data-protection requests")}&k=brand`;
+
 
 export const metadata: Metadata = legalHubMetadata("contact", "en");
 

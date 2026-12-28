@@ -61,14 +61,14 @@ export function SunPanel({ lang, sunriseIso, sunsetIso, uvMax, tz }: {
         {rows.map(({ Icon, label, value, color }) => (
           <div
             key={label}
-            className="flex items-center gap-3 rounded-2xl px-3 py-2.5"
+            className="relative min-w-0 rounded-2xl pe-3 ps-14 py-2.5"
             style={{ background: `linear-gradient(180deg, ${tint(color, 10)}, ${tint(color, 3)})`, border: `1px solid ${tint(color, 16)}` }}
           >
-            <IconTile icon={Icon} color={color} size="md" />
-            <div className="min-w-0">
-              <dt className="text-[11px] font-medium text-ink-dim">{label}</dt>
+              <dt className="text-[11px] font-medium text-ink-dim">
+                <span className="absolute start-3 top-1/2 -translate-y-1/2"><IconTile icon={Icon} color={color} size="md" /></span>
+                {label}
+              </dt>
               <dd className="tnum truncate text-sm font-semibold" style={{ color }} dir="ltr">{value}</dd>
-            </div>
           </div>
         ))}
       </dl>

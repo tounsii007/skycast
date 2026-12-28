@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LOCALES } from "@/lib/i18n";
+import { forecastDayCountLabel } from "@/lib/forecast-availability";
+import type { WidgetCopy } from "@/lib/seo/widget-locales";
 
 /**
  * Builder for the embeddable weather widget (/embed/weather, lib/embed/weather-widget.ts): pick a
@@ -22,11 +24,20 @@ export interface BuilderCity {
 export function placeFromInput(input: string): string | null {
   let s = input.trim().toLowerCase();
   if (!s) return null;
-  s = s.replace(/^https?:\/\/(www\.)?weathervio\.com/, "");
-  s = s.split(/[?#]/)[0].replace(/^\/+|\/+$/g, "");
-  const parts = s.split("/");
-  const at = parts.indexOf("weather");
-  const rest = at >= 0 ? parts.slice(at + 1) : parts;
+  const isUrl = /^[a-z][a-z0-9+.-]*:|^\/\//i.test(s);
+  if (isUrl) {
+    try {
+      const url = new URL(s);
+      if (!/^https?:$/.test(url.protocol) || !["weathervio.com", "www.weathervio.com"].includes(url.hostname) || url.username || url.password) return null;
+      s = url.pathname;
+    } catch { return null; }
+  }
+  const path = s.split(/[?#]/)[0];
+  const parts = path.replace(/^\/+|\/+$/g, "").split("/");
+  const prefix = parts[0] === "weather" ? 1
+    : parts[1] === "weather" && LOCALES.some(l => l.code.toLowerCase() === parts[0]) ? 2 : 0;
+  if (!prefix && (isUrl || (path.startsWith("/") && parts[1] === "weather"))) return null;
+  const rest = parts.slice(prefix);
   const tail = new Set(["hourly", "tomorrow", "weekend", "14-days"]);
   while (rest.length > 2 && tail.has(rest[rest.length - 1])) rest.pop();
   if (rest.length < 2 || rest.length > 3) return null;
@@ -39,18 +50,20 @@ export function embedSrc(o: { place: string; lang: string; unit: string; theme: 
 }
 
 export function iframeSnippet(src: string, height: number, title: string): string {
-  return `<iframe src="${src.replace(/&/g, "&amp;")}" width="320" height="${height}" style="border:0;max-width:100%" loading="lazy" title="${title.replace(/"/g, "&quot;")}"></iframe>`;
+  const attr = (value: string) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  return `<iframe src="${attr(src)}" width="320" height="${height}" style="border:0;max-width:100%" loading="lazy" title="${attr(title)}"></iframe>`;
 }
 
 const HEIGHT_BY_DAYS = [120, 190, 190, 190, 190, 190];
 
-export function WeatherWidgetBuilder({ cities, langs }: { cities: BuilderCity[]; /** Language codes the widget renders natively. */ langs: string[] }) {
+export function WeatherWidgetBuilder({ cities, langs, uiLang, labels }: { cities: BuilderCity[]; /** Language codes the widget renders natively. */ langs: string[]; uiLang: string; labels: WidgetCopy }) {
   const [input, setInput] = useState(cities[0]?.place ?? "");
-  const [lang, setLang] = useState("en");
+  const [lang, setLang] = useState(langs.includes(uiLang) ? uiLang : "en");
   const [unit, setUnit] = useState("c");
   const [theme, setTheme] = useState("light");
   const [days, setDays] = useState(3);
-  const [copied, setCopied] = useState(false);
+  const [confirmation, setConfirmation] = useState<{ snippet: string } | null>(null);
+  const codeField = useRef<HTMLTextAreaElement>(null);
 
   const place = placeFromInput(input);
   const src = place ? embedSrc({ place, lang, unit, theme, days }) : null;
@@ -58,19 +71,27 @@ export function WeatherWidgetBuilder({ cities, langs }: { cities: BuilderCity[];
   // Ohne useMemo: der React-Compiler konnte die Memoisierung nicht erhalten (die Abhaengigkeit
   // `place` entsteht im Render) und meldete sie als Fehler. Gespart wird hier ohnehin nichts -
   // es ist ein `find` ueber die Handvoll Staedte, die der Baukasten anbietet.
-  const title = cities.find((c) => c.place === place)?.label ?? "Weather";
-  const snippet = src ? iframeSnippet(src, height, `${title} weather – Weathervio`) : "";
+  const title = cities.find((c) => c.place === place)?.label ?? place;
+  const snippet = src ? iframeSnippet(src, height, `${title} · ${labels.title} · Weathervio`) : "";
+  const copied = confirmation?.snippet === snippet;
   // The preview frames the same-origin route, so it also works on localhost and staging.
   const previewSrc = place ? embedSrc({ place, lang, unit, theme, days }, "") : null;
+
+  useEffect(() => {
+    if (!confirmation) return;
+    const timer = setTimeout(() => setConfirmation(null), 2000);
+    return () => clearTimeout(timer);
+  }, [confirmation]);
 
   const copy = async () => {
     if (!snippet) return;
     try {
       await navigator.clipboard.writeText(snippet);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      setConfirmation({ snippet });
     } catch {
-      setCopied(false);
+      setConfirmation(null);
+      codeField.current?.focus();
+      codeField.current?.select();
     }
   };
 
@@ -80,8 +101,8 @@ export function WeatherWidgetBuilder({ cities, langs }: { cities: BuilderCity[];
     <div className="grid gap-4 md:grid-cols-2">
       <div className="glass space-y-3 rounded-3xl p-5">
         <label className="block space-y-1 text-sm">
-          <span className="text-ink-soft">City (pick one or paste any Weathervio city URL)</span>
-          <input className={field} list="widget-cities" value={input} onChange={(e) => setInput(e.target.value)} spellCheck={false} />
+          <span className="text-ink-soft">{labels.city}</span>
+          <input dir="ltr" className={field} list="widget-cities" value={input} onChange={(e) => setInput(e.target.value)} placeholder="germany/berlin" spellCheck={false} />
           <datalist id="widget-cities">
             {cities.map((c) => (
               <option key={c.place} value={c.place}>
@@ -89,11 +110,11 @@ export function WeatherWidgetBuilder({ cities, langs }: { cities: BuilderCity[];
               </option>
             ))}
           </datalist>
-          {!place && <span className="block text-xs text-rose-300">Not a city path — try germany/berlin or a full city page URL.</span>}
+          {!place && <span className="block text-xs text-rose-300">{labels.invalid}</span>}
         </label>
         <div className="grid grid-cols-2 gap-3">
           <label className="block space-y-1 text-sm">
-            <span className="text-ink-soft">Language</span>
+            <span className="text-ink-soft">{labels.language}</span>
             <select className={field} value={lang} onChange={(e) => setLang(e.target.value)}>
               {langs.map((code) => (
                 <option key={code} value={code}>
@@ -103,33 +124,33 @@ export function WeatherWidgetBuilder({ cities, langs }: { cities: BuilderCity[];
             </select>
           </label>
           <label className="block space-y-1 text-sm">
-            <span className="text-ink-soft">Days</span>
+            <span className="text-ink-soft">{labels.days}</span>
             <select className={field} value={days} onChange={(e) => setDays(Number(e.target.value))}>
               {[0, 1, 2, 3, 4, 5].map((n) => (
                 <option key={n} value={n}>
-                  {n === 0 ? "Current only" : `${n} day${n > 1 ? "s" : ""}`}
+                  {n === 0 ? labels.current : forecastDayCountLabel(n, uiLang)}
                 </option>
               ))}
             </select>
           </label>
           <label className="block space-y-1 text-sm">
-            <span className="text-ink-soft">Unit</span>
+            <span className="text-ink-soft">°C / °F</span>
             <select className={field} value={unit} onChange={(e) => setUnit(e.target.value)}>
               <option value="c">°C</option>
               <option value="f">°F</option>
             </select>
           </label>
           <label className="block space-y-1 text-sm">
-            <span className="text-ink-soft">Theme</span>
+            <span className="text-ink-soft">{labels.theme}</span>
             <select className={field} value={theme} onChange={(e) => setTheme(e.target.value)}>
-              <option value="light">Light</option>
-              <option value="dark">Dark</option>
+              <option value="light">{labels.light}</option>
+              <option value="dark">{labels.dark}</option>
             </select>
           </label>
         </div>
         <label className="block space-y-1 text-sm">
-          <span className="text-ink-soft">Embed code</span>
-          <textarea className={`${field} h-28 font-mono text-xs`} readOnly value={snippet} onFocus={(e) => e.currentTarget.select()} />
+          <span className="text-ink-soft">{labels.code}</span>
+          <textarea dir="ltr" ref={codeField} className={`${field} h-28 font-mono text-xs`} readOnly value={snippet} onFocus={(e) => e.currentTarget.select()} />
         </label>
         <button
           type="button"
@@ -137,13 +158,13 @@ export function WeatherWidgetBuilder({ cities, langs }: { cities: BuilderCity[];
           disabled={!snippet}
           className="rounded-xl bg-sky-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-sky-400 disabled:opacity-50"
         >
-          {copied ? "Copied" : "Copy code"}
+          {copied ? labels.copied : labels.copy}
         </button>
       </div>
       <div className="glass flex flex-col items-center justify-center gap-2 rounded-3xl p-5">
-        <span className="self-start text-sm text-ink-soft">Preview</span>
+        <span className="self-start text-sm text-ink-soft">{labels.preview}</span>
         {previewSrc ? (
-          <iframe key={previewSrc} src={previewSrc} width={320} height={height} style={{ border: 0, maxWidth: "100%" }} title="Widget preview" />
+          <iframe key={previewSrc} src={previewSrc} width={320} height={height} style={{ border: 0, maxWidth: "100%" }} title={labels.preview} loading="lazy" />
         ) : (
           <div className="text-sm text-ink-soft">—</div>
         )}

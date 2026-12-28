@@ -7,9 +7,9 @@ import Link from "next/link";
 import { Activity as ActivityIcon, ArrowDown, ArrowUp, Bike, Droplet, Flame, Footprints, Tent, Trophy, Wind, type LucideIcon } from "lucide-react";
 import { cityPath, countryName } from "@/lib/seo/place-format";
 import { topWorldCities } from "@/lib/db/seo";
-import { getBriefsSparse } from "@/lib/forecast-server";
-import { cachedJson, RANK_BRIEFS_TTL } from "@/lib/server/kv-cache";
-import { activityScore, activityBand, type Activity } from "@/lib/seo/activity-score";
+import { getActivityForecasts } from "@/lib/seo/activity-forecast-server";
+import { activityWindow, activityWindowLabel } from "@/lib/seo/activity-window";
+import { activityBand, type Activity } from "@/lib/seo/activity-score";
 import { activityStrings, activityName, hasActivityLocale, type ActivityLang } from "@/lib/seo/activity-i18n";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
@@ -24,6 +24,7 @@ import { localizedHreflang, OG_LOCALE, isRtlLang, type PageLang } from "@/lib/se
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { RankBadge } from "@/components/ui/RankBadge";
 import { RingGauge } from "@/components/dashboard/MetricViz";
+import { ViewRecovery } from "./ViewRecovery";
 import { ActivityGuide } from "@/components/seo/ActivityGuide";
 import { FaqList } from "@/components/seo/FaqList";
 
@@ -97,7 +98,7 @@ export async function activityMetadata(a: Activity, lang: ActivityLang = "en"): 
   // ranking can't be built (total upstream failure → ranked === []), the page degrades to a
   // near-duplicate template, so noindex,follow it until the ranking is back. Reuses the same
   // shared-cache briefs the render awaits (one fetch per TTL across all activities + replicas).
-  const rankable = await rankBriefsAvailable();
+  const rankable = await rankBriefsAvailable(a);
   return {
     ...(rankable ? {} : { robots: { index: false, follow: true } as const }),
     // `absolute` because absoluteTitle has already decided whether the brand fits; without it
@@ -115,13 +116,11 @@ export async function activityMetadata(a: Activity, lang: ActivityLang = "en"): 
 /** True when the world-ranking briefs can be built (≥1 usable city). Probes the SAME shared
  *  cache key the render awaits, so this adds no extra upstream fetch beyond the per-TTL one.
  *  False on total upstream failure → drives the metadata thin-content noindex gate. */
-async function rankBriefsAvailable(): Promise<boolean> {
+async function rankBriefsAvailable(activity: Activity): Promise<boolean> {
   try {
     const cities = await topWorldCities(N);
-    const briefs = await cachedJson(`rank:world:${N}`, RANK_BRIEFS_TTL, () =>
-      getBriefsSparse(cities.map((c) => ({ lat: c.lat, lon: c.lon })), { metnoCap: cities.length }),
-    );
-    return Array.isArray(briefs) && briefs.filter(Boolean).length >= 10;
+    const forecasts = await getActivityForecasts(cities);
+    return forecasts.filter(f => f && activityWindow(activity, f)).length >= 10;
   } catch {
     return false;
   }
@@ -136,21 +135,18 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
   const ActIcon = ACT_ICON[activity];
   const cities = await topWorldCities(N);
 
-  let ranked: Array<{ city: (typeof cities)[number]; score: number; temp: number; tempMin: number; tempMax: number; code: number; isDay: boolean; windSpeed: number; precip: number }> = [];
+  let ranked: Array<{ city: (typeof cities)[number] } & NonNullable<ReturnType<typeof activityWindow>>> = [];
   try {
     // Gap-tolerant (see BestWeather): getBriefsDirect truncates to the leading contiguous run
     // under an Open-Meteo 429, collapsing the activity ranking to 2–3 cities; sparse fills ~all.
     // The world-city briefs are activity-INDEPENDENT (only the scoring differs), so cache them once
     // per TTL under a shared key — one upstream fetch then serves EVERY activity ranking + replica.
-    const briefs = await cachedJson(`rank:world:${N}`, RANK_BRIEFS_TTL, () =>
-      getBriefsSparse(cities.map((c) => ({ lat: c.lat, lon: c.lon })), { metnoCap: cities.length }),
-    );
+    const forecasts = await getActivityForecasts(cities);
     ranked = cities
       .map((city, i) => {
-        const b = briefs[i];
-        if (!b) return null;
-        const score = activityScore(activity, { temp: b.temperature, windSpeed: b.windSpeed, precipProb: b.precipProbMax, cloudCover: b.cloudCover, weatherCode: b.weatherCode });
-        return { city, score, temp: b.temperature, tempMin: b.tempMin, tempMax: b.tempMax, code: b.weatherCode, isDay: b.isDay, windSpeed: b.windSpeed, precip: b.precipProbMax };
+        const forecast = forecasts[i];
+        const window = forecast ? activityWindow(activity, forecast) : null;
+        return window ? { city, ...window } : null;
       })
       .filter((r): r is NonNullable<typeof r> => r !== null)
       .sort((a, b) => b.score - a.score)
@@ -208,7 +204,7 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
       </header>
 
       {ranked.length === 0 ? (
-        <p className="text-sm text-ink-dim">{S.unavailable}</p>
+        <ViewRecovery lang={lang} segment="outdoor-weather" message={S.unavailable} />
       ) : (
         <>
           {/* #1 — featured winner card, matching the /best-weather ranking hero. */}
@@ -226,6 +222,7 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
                 <span aria-hidden="true" className="pointer-events-none absolute -right-12 -top-12 size-48 rounded-full opacity-25 blur-3xl" style={{ background: col }} />
                 {/* Oversized activity glyph, barely-there — reinforces "this is the cycling page". */}
                 <ActIcon aria-hidden="true" strokeWidth={1.25} className="pointer-events-none absolute -bottom-5 end-3 size-28 opacity-[0.07]" style={{ color: accent }} />
+                <p className="relative mb-3 text-xs text-ink-soft">{activityWindowLabel(r.start, r.end, r.timezone, lang)}</p>
                 <div className="relative flex items-center gap-4">
                   <div className="relative shrink-0">
                     <AnimatedWeatherIcon code={r.code} isDay={r.isDay} temp={r.temp} windSpeed={r.windSpeed} label={cond} className="size-16" />
@@ -265,6 +262,7 @@ export async function ActivityRanking({ activity, lang = "en" }: { activity: Act
               const col = scoreColor(r.score);
               return (
                 <li key={`${r.city.name}-${r.city.lat}`} className="animate-rise" style={{ animationDelay: `${Math.min(i * 0.035, 0.6)}s` }}>
+                  <p className="px-4 py-1 text-xs text-ink-soft">{activityWindowLabel(r.start, r.end, r.timezone, lang)}</p>
                   <Link href={`${prefix}${cityPath(r.city)}`} className="group flex items-center gap-3 rounded-2xl glass px-4 py-3 transition duration-200 hover:-translate-y-0.5 hover:bg-veil hover:shadow-[0_10px_28px_-16px_rgba(0,0,0,0.7)] hover:ring-1 hover:ring-white/15">
                     <RankBadge rank={rank} size="sm" />
                     <AnimatedWeatherIcon code={r.code} isDay={r.isDay} temp={r.temp} windSpeed={r.windSpeed} label={cond} className="size-9 shrink-0" />

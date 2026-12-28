@@ -1,21 +1,24 @@
 "use client";
 
+import { formatPrecipitationProbability } from "@/lib/precipitation-probability";
 import { m as motion } from "framer-motion";
 import { ArrowDown, ArrowUp, Cloud, CloudRain, Droplets, SunMedium, Thermometer, Wind } from "lucide-react";
 import { useState } from "react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
+import { ForecastAvailability } from "@/components/weather/ForecastAvailability";
 import { numRange } from "@/lib/i18n-punctuation";
-import { fmtNum, fmtPercent, fmtSpeed, fmtTemp, fmtZoned, speedUnit } from "@/lib/units";
+import { fmtNum, fmtPercent, fmtPrecip, fmtSpeed, fmtTemp, fmtZoned, speedUnit } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
-import { localizedCondition, effectivePop } from "@/lib/weather-codes";
+import { localizedCondition, precipitationChance } from "@/lib/weather-codes";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
 import { HourlyForecast, type HourCell } from "@/components/weather/HourlyForecast";
 import { stundenFenster } from "@/lib/weather/current-hour";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { NextHoursBrief } from "@/components/home/NextHoursBrief";
 
-export function HourlyStrip() {
+export function HourlyStrip({ withBrief = false }: { withBrief?: boolean } = {}) {
   const { forecast, loading } = useForecastData();
   const { units } = useLocation();
   const { t, tag, code } = useLocale();
@@ -41,8 +44,11 @@ export function HourlyStrip() {
     24,
   );
 
-  const sh = hours[Math.min(sel, hours.length - 1)] ?? hours[0];
+  const selectedIndex = Math.min(sel, Math.max(0, hours.length - 1));
+  const sh = hours[selectedIndex];
   const selTime = sh ? fmtZoned(sh.time, tag, { hour: "2-digit", minute: "2-digit" }, forecast.timezone) : "";
+  const selectedChance = sh ? precipitationChance(sh.precipitationProbability) : null;
+  const chanceText = (chance: { value: number | null; estimated: boolean }) => `${chance.estimated ? "≈" : ""}${formatPrecipitationProbability(chance.value, tag)}`;
 
   /**
    * Die Stunden als Zellen des GEMEINSAMEN Bauteils (components/weather/HourlyForecast).
@@ -58,7 +64,8 @@ export function HourlyStrip() {
   const zellen: HourCell[] = hours.map((h, idx) => {
     const istJetzt = idx === jetztIdx;
     const label = istJetzt ? t("lbl.now") : fmtZoned(h.time, tag, { hour: "numeric" }, forecast.timezone);
-    const pp = Math.round(effectivePop(h.precipitationProbability, h.weatherCode, h.precipitation));
+    const chance = precipitationChance(h.precipitationProbability);
+    const pp = chance.value == null ? null : Math.round(chance.value);
     // "Jetzt" traegt die MESSUNG, nicht den Stundenwert des Modells. Der Stundenwert ist ein
     // Mittel ueber sechzig Minuten; direkt unter einem Hero, der die Messung zeigt, sind das
     // zwei Zahlen fuer denselben Moment (gemessen 2,1 Grad auseinander). Jede andere Stunde
@@ -95,15 +102,17 @@ export function HourlyStrip() {
       // der Prosa. units.percent.guard.test.ts haelt das fest — und hat es hier gefangen.
       // (Der Waechter liest den Quelltext, Kommentare eingeschlossen: das Muster darf hier
       // also auch nicht als Beispiel stehen.)
-      pop: pp >= 20 ? fmtPercent(pp, tag) : undefined,
-      active: idx === sel,
+      pop: pp != null && pp >= 20 ? chanceText(chance) : undefined,
+      active: idx === selectedIndex,
       now: istJetzt,
-      ariaLabel: `${label}, ${fmtTemp(grad, units, true, tag)}, ${localizedCondition(h.weatherCode, code)}`,
+      ariaLabel: `${label}, ${fmtTemp(grad, units, true, tag)}, ${localizedCondition(h.weatherCode, code)}, ${t("m.rain")} ${chanceText(chance)}`,
       onSelect: () => setSel(idx),
     };
   });
 
   return (
+    <>
+    {!withBrief && forecast.example && <ForecastAvailability forecast={forecast} lang={code} />}
     <HourlyForecast
       label={t("sec.hourly")}
       hours={zellen}
@@ -131,6 +140,7 @@ export function HourlyStrip() {
           inner motion.div remounts, keyed on the hour) announces the newly
           selected hour's detail without interrupting. polite, not assertive:
           this is a user-driven browse, not an alert. */}
+      {withBrief && <NextHoursBrief compact />}
       <div aria-live="polite">
         {sh && (
           <motion.div
@@ -143,20 +153,27 @@ export function HourlyStrip() {
             <div className="mb-2.5 flex items-center gap-2">
               <WeatherIcon code={sh.weatherCode} isDay={sh.isDay} className="size-6 text-ink-soft" aria-hidden="true" />
               <span className="tnum text-sm font-semibold text-ink">{selTime}</span>
-              <span className="truncate text-xs text-ink-soft">· {localizedCondition(sh.weatherCode, code)}</span>
+              <span className="min-w-0 break-words text-sm text-ink-soft">· {localizedCondition(sh.weatherCode, code)}</span>
             </div>
-            <div className="grid grid-cols-3 gap-3 gap-y-3 text-xs sm:grid-cols-6">
+            <div className="grid min-w-0 grid-cols-1 gap-3 text-sm @min-[14rem]:grid-cols-2 @min-[30rem]:grid-cols-3 @min-[48rem]:grid-cols-6">
               <Stat icon={Thermometer} caption={t("lbl.feelsLike")} value={fmtTemp(sh.apparentTemperature, units, true, tag)} />
               <Stat icon={Wind} caption={t("m.wind")} value={sh.windGusts > sh.windSpeed ? `${numRange(fmtSpeed(sh.windSpeed, units, tag), fmtSpeed(sh.windGusts, units, tag), tag)} ${spd}` : `${fmtSpeed(sh.windSpeed, units, tag)} ${spd}`} />
-              <Stat icon={CloudRain} caption={`${sh.precipitation.toFixed(1)} mm`} value={fmtPercent(sh.precipitationProbability, tag)} />
+              {/* DAS DEZIMALTRENNZEICHEN GEHOERT DER SPRACHE, und die EINHEIT auch. `toFixed(1)`
+                  schrieb hier immer einen Punkt ("0.1 mm") — auf /de gemessen am 03.10.2026, in
+                  jeder der 28 Sprachen mit Dezimalkomma genau einmal. Dazu stand "mm" fest, wo
+                  ru/uk/bg "мм" schreiben, und ein Nutzer mit imperialen Einheiten bekam Millimeter
+                  mit dem Etikett "mm" statt Zoll. `fmtPrecip` loest alle drei auf einmal. */}
+              <Stat icon={CloudRain} caption={fmtPrecip(sh.precipitation, units, tag, 1)} value={chanceText(selectedChance!)} />
               <Stat icon={Droplets} caption={t("m.humidity")} value={fmtPercent(sh.humidity, tag)} />
               <Stat icon={SunMedium} caption={t("m.uvIndex")} value={fmtNum(Math.round(sh.uvIndex), tag)} />
               <Stat icon={Cloud} caption={t("m.cloud")} value={fmtPercent(sh.cloudCover, tag)} />
             </div>
+            {selectedChance?.estimated && <p className="mt-3 text-xs leading-relaxed text-ink-soft">{t("home.rainEstimate")}</p>}
           </motion.div>
         )}
       </div>
     </HourlyForecast>
+    </>
   );
 }
 
@@ -165,10 +182,10 @@ function Stat({ icon: Icon, caption, value }: { icon: typeof Wind; caption: stri
     <div className="flex items-center gap-2">
       <Icon className="size-4 shrink-0 text-brand/80" />
       <div className="min-w-0">
-        <div className="tnum font-semibold leading-tight text-ink">{value}</div>
+        <div className="tnum font-semibold leading-tight text-ink"><bdi dir="ltr">{value}</bdi></div>
         {/* hyphens first, `anywhere` only as the last resort that lets the 3-column grid shrink:
             alone it broke "Luftfeuchtigke|it" mid-syllable with no hyphen (15.09.2026). */}
-        <div className="tnum text-[10px] leading-tight text-ink-dim hyphens-auto [overflow-wrap:anywhere]">{caption}</div>
+        <div className="tnum text-sm leading-snug text-ink-soft hyphens-auto [overflow-wrap:anywhere]"><bdi>{caption}</bdi></div>
       </div>
     </div>
   );

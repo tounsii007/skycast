@@ -1,13 +1,17 @@
 "use client";
 
+import { formatPrecipitationProbability } from "@/lib/precipitation-probability";
 import { AnimatePresence, m as motion } from "framer-motion";
 import { ArrowDown, ArrowUp, Clock, Droplet, Droplets, SunMedium, Sunrise, Sunset, Wind } from "lucide-react";
 import { AUFKLAPP_ZEILE, RowChevron } from "@/components/ui/summary";
 import { useState } from "react";
+import Link from "next/link";
+import { localePath } from "@/lib/seo-url";
+import { localViewPath } from "@/lib/local-view-path";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
-import { fmtNum, fmtPercent, fmtSpeed, fmtTemp, fmtZoned, speedUnit } from "@/lib/units";
+import { fmtDurationMinutes, fmtNum, fmtPrecip, fmtSpeed, fmtTemp, fmtZoned, speedUnit } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
 import { localizedCondition } from "@/lib/weather-codes";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
@@ -18,7 +22,7 @@ import { DayRangeBar, DayStat as Stat } from "@/components/weather/DayParts";
 
 export function TenDay() {
   const { forecast, loading } = useForecastData();
-  const { units } = useLocation();
+  const { units, place } = useLocation();
   const { t, tag, code } = useLocale();
   const [expanded, setExpanded] = useState<number | null>(null);
 
@@ -56,21 +60,22 @@ export function TenDay() {
   // zeichengleich (ueber 15 Sprachen geprueft), hydratisieren also ohne Abweichung. Das Wort
   // davor kommt aus dem vorhandenen `nav.outlookShort` — dieselbe Bauart wie
   // "WETTERSTATISTIK · 11 TAGE" eine Karte weiter.
-  const tageLabel = new Intl.NumberFormat(tag, { style: "unit", unit: "day", unitDisplay: "long" }).format(TAGE);
+  const tageLabel = fmtNum(days.length, tag, { style: "unit", unit: "day", unitDisplay: "long" });
 
   // Location-local clock for sunrise/sunset, correct across viewer zones (fmtZoned
   // renders naive-local Open-Meteo strings verbatim, met.no UTC-Z in the place zone).
   const fmtTime = (iso: string) => fmtZoned(iso, tag, { hour: "2-digit", minute: "2-digit" }, forecast.timezone) || "—";
   const daylight = (a: string, b: string) => {
-    const ms = new Date(b).getTime() - new Date(a).getTime();
+    // Provider wall-clock times are already local. Avoid the viewer’s timezone here.
+    const epoch = (time: string) => Date.parse(/(?:Z|[+-]\d{2}:?\d{2})$/i.test(time) ? time : time + "Z");
+    const ms = epoch(b) - epoch(a);
     if (!Number.isFinite(ms) || ms <= 0) return "—";
-    const m = Math.round(ms / 60000);
-    return `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, "0")}m`;
+    return fmtDurationMinutes(ms / 60_000, tag);
   };
 
   return (
     <GlassCard edge="ring">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <CardLabel>{t("nav.outlookShort")} · {tageLabel}</CardLabel>
         <span className="tnum text-xs text-ink-dim">
           {fmtTemp(weekMin, units, true, tag)} · <span className={hotCls("", weekMax)} style={hotStyle(weekMax)}>{fmtTemp(weekMax, units, true, tag)}</span>
@@ -103,9 +108,9 @@ export function TenDay() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: Math.min(i * 0.03, 0.24), duration: 0.25 }}
-                className={`${AUFKLAPP_ZEILE} grid w-full grid-cols-[minmax(0,1.2fr)_26px_38px_minmax(92px,2fr)_auto] items-center gap-2 py-2.5 text-start @[380px]:gap-3`}
+                className={`${AUFKLAPP_ZEILE} grid w-full grid-cols-[auto_auto_minmax(0,1fr)_auto] items-center gap-2 py-2.5 @max-[12rem]:grid-cols-[auto_minmax(0,1fr)_auto] text-start @min-[24rem]:grid-cols-[minmax(0,1.2fr)_auto_auto_minmax(0,2fr)_auto] @min-[24rem]:gap-3`}
               >
-                <div className="min-w-0">
+                <div className="col-span-full min-w-0 @min-[24rem]:col-span-1">
                   <div className={`text-sm font-medium ${i === 0 ? "text-brand" : "text-ink"}`}>{name}</div>
                   {/* Datum UND Zustand. Der Zustand hing bisher allein am Hover-Tip ueber dem
                       Symbol — auf einem Telefon gibt es kein Hover, dort war er nur durch
@@ -115,7 +120,7 @@ export function TenDay() {
                       shared line showed "16. Sept. · Ni…" — the condition this line exists for was
                       the part cut off (15.09.2026). */}
                   <div className="tnum text-xs text-ink-dim">{fmtZoned(d.date, tag, { month: "short", day: "numeric" }, forecast.timezone)}</div>
-                  <div className="line-clamp-2 text-[11px] leading-snug text-ink-dim hyphens-auto">{localizedCondition(d.weatherCode, code)}</div>
+                  <div className="text-xs leading-snug text-ink-soft hyphens-auto [overflow-wrap:anywhere]">{localizedCondition(d.weatherCode, code)}</div>
                 </div>
                 {/* Condition surfaced on hover via the modern styled Tip (replaces
                     the bare native title=); the icon keeps its own a11y label. */}
@@ -125,16 +130,16 @@ export function TenDay() {
                 {/* Precip probability — ALWAYS shown so the column is consistent
                     (an empty cell read as a bug). Dimmed when low/zero, brand-
                     coloured once it's worth noticing. */}
-                <span className={`tnum flex items-center gap-0.5 text-xs ${d.precipitationProbability >= 30 ? "text-brand" : "text-ink-dim"}`}>
+                <span className={`tnum flex items-center gap-0.5 text-xs ${(d.precipitationProbability ?? 0) >= 30 ? "text-brand" : "text-ink-dim"}`}>
                   <Droplet className="size-2.5 shrink-0" />
-                  {fmtNum(d.precipitationProbability, tag)}%
+                  <bdi dir="ltr">{formatPrecipitationProbability(d.precipitationProbability, tag)}</bdi>
                 </span>
-                <div className="flex min-w-0 items-center gap-1.5 sm:gap-2.5">
-                  <span className="tnum w-7 shrink-0 text-end text-xs text-ink-dim">{fmtTemp(d.tempMin, units, true, tag)}</span>
+                <div className="flex min-w-0 items-center gap-1.5 sm:gap-2.5 @max-[12rem]:col-span-full @max-[12rem]:row-start-3">
+                  <span className="tnum shrink-0 text-end text-xs text-ink-dim"><bdi dir="ltr">{fmtTemp(d.tempMin, units, true, tag)}</bdi></span>
                   {/* Der helle Rand hebt die naechste Zeile heraus — frueher war das "heute".
                       Gemeinsamer Balken mit der Ortsseite (DayParts). */}
                   <DayRangeBar min={d.tempMin} max={d.tempMax} left={left} width={width} glow={i === 0} />
-                  <span className={hotCls("tnum w-7 shrink-0 text-xs font-medium text-ink", d.tempMax)} style={hotStyle(d.tempMax)}>{fmtTemp(d.tempMax, units, true, tag)}</span>
+                  <span className={hotCls("tnum shrink-0 text-xs font-medium text-ink", d.tempMax)} style={hotStyle(d.tempMax)}><bdi dir="ltr">{fmtTemp(d.tempMax, units, true, tag)}</bdi></span>
                   {/* Warmer / cooler than the previous day — a glanceable trend
                       column (fixed width so the bars stay aligned). Decorative, so
                       it drops out on the narrowest cards to protect the layout. */}
@@ -164,8 +169,8 @@ export function TenDay() {
                       <div className="mb-2.5 text-xs font-medium text-ink-soft">
                         {localizedCondition(d.weatherCode, code)}
                       </div>
-                      <div className="grid grid-cols-2 gap-3 gap-y-3 text-xs sm:grid-cols-3">
-                        <Stat icon={Droplets} caption={`${d.precipitationSum.toFixed(1)} mm`} value={fmtPercent(d.precipitationProbability, tag)} />
+                      <div className="grid grid-cols-1 gap-3 text-sm @min-[13rem]:grid-cols-2 @min-[27rem]:grid-cols-3">
+                        <Stat icon={Droplets} caption={fmtPrecip(d.precipitationSum, units, tag, 1)} value={formatPrecipitationProbability(d.precipitationProbability, tag)} />
                         <Stat icon={Wind} caption={t("m.wind")} value={`${fmtSpeed(d.windSpeedMax, units, tag)} ${spd}`} />
                         <Stat icon={SunMedium} caption={t("m.uvIndex")} value={fmtNum(Math.round(d.uvIndexMax), tag)} />
                         <Stat icon={Sunrise} caption={t("m.sunrise")} value={fmtTime(d.sunrise)} />
@@ -180,6 +185,10 @@ export function TenDay() {
           );
         })}
       </div>
+      <Link href={localePath(place ? localViewPath("/long-range-forecast", place) : "/long-range-forecast", code)}
+        className="mt-3 inline-flex min-h-11 max-w-full items-center rounded-xl px-2 text-sm font-medium text-brand hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
+        {t("nav.longrange")}
+      </Link>
       {/* KEIN "Mehr"-Knopf mehr. Er klappte die restlichen dreizehn Tage auf — die Karte
           heisst jetzt nach dem, was sie zeigt, und die lange Fassung steht als
           Langfrist-Vorhersage in der Navigation. */}
@@ -202,17 +211,17 @@ function TenDaySkeleton() {
         <Skeleton className="h-4 w-28 rounded" />
         <Skeleton className="h-3 w-20 rounded" />
       </div>
-      <div className="mt-2 flex flex-col">
+      <div className="@container mt-2 flex flex-col">
         {Array.from({ length: 3 }).map((_, i) => (
           <div key={i} className="border-t border-white/[0.04] first:border-t-0">
-            <div className="grid w-full grid-cols-[54px_26px_38px_minmax(0,1fr)_auto] items-center gap-2 py-2.5 sm:gap-3">
-              <div>
+            <div className="grid w-full grid-cols-[auto_auto_minmax(0,1fr)_auto] items-center gap-2 py-2.5 @max-[12rem]:grid-cols-[auto_minmax(0,1fr)_auto] @min-[24rem]:grid-cols-[minmax(0,1.2fr)_auto_auto_minmax(0,2fr)_auto]">
+              <div className="col-span-full @min-[24rem]:col-span-1">
                 <Skeleton className="h-5 w-9 rounded" />
                 <Skeleton className="h-4 w-7 rounded" />
               </div>
               <Skeleton className="size-6 rounded-full" />
               <Skeleton className="h-4 w-6 rounded" />
-              <div className="flex items-center gap-1.5 sm:gap-2.5">
+              <div className="flex items-center gap-1.5 sm:gap-2.5 @max-[12rem]:col-span-full @max-[12rem]:row-start-3">
                 <Skeleton className="h-3 w-7 rounded" />
                 <Skeleton className="h-2 flex-1 rounded-full" />
                 <Skeleton className="h-3 w-7 rounded" />

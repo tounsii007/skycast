@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { RotateCw } from "lucide-react";
 import { StaleForecastProvider, useForecastData } from "@/lib/forecast-context";
+import { useRetryCountdown } from "@/lib/hooks";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { StaleBadge } from "@/components/ui/StaleBadge";
 import { useT } from "@/lib/i18n";

@@ -7,6 +7,8 @@ import Link from "next/link";
 import { ArrowDown, ArrowUp, Flower2, Footprints, Leaf, Shirt, Sprout, Sun, TreeDeciduous, TreePine, Trees, Wheat, Wind, type LucideIcon } from "lucide-react";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { ViewHero } from "@/components/seo/ViewHero";
+import { WeatherExample } from "@/components/weather/WeatherExample";
+import { isPollenCoverage } from "@/lib/pollen-region";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
 import { citySecondaryIndexableLang } from "@/lib/seo/robots";
@@ -41,8 +43,27 @@ import { BCP47, isRtlLang, type PageLang } from "@/lib/seo/i18n-seo";
 import type { City } from "@/lib/world-cities";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
 import { listJoin, nameJoin, labelColon, numRange } from "@/lib/i18n-punctuation";
+import { PollenSeasonCalendar } from "@/components/seo/PollenSeasonCalendar";
+import { POLLEN_SEASON } from "@/lib/seo/pollen-hub-copy";
 
 const round = (n: number) => Math.round(n);
+
+/** Monat (1–12) in einer IANA-Zone, oder null ohne/bei ungueltiger Zone. Der Monat der
+ *  Stadt entscheidet ueber die Saison, nicht der des Servers — am Monatswechsel liegen
+ *  dazwischen sonst bis zu einem Tag und die falsche Jahreszeit. */
+export function monthInTimeZone(timeZone?: string | null, now: Date = new Date()): number | null {
+  if (!timeZone) return null;
+  try {
+    const m = Number(dtf("en-US", { month: "numeric", timeZone }).format(now));
+    return m >= 1 && m <= 12 ? m : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Ausserhalb jeder Allergenspanne des Saisonkalenders (Nov/Dez im europaeischen Mittel). */
+export const isPollenOffSeasonMonth = (month: number): boolean =>
+  !POLLEN_SEASON.some((r) => month >= r.from && month <= r.to);
 
 const TYPES = ["grass", "birch", "mugwort", "ragweed", "olive", "alder"] as const;
 // A distinct botanical icon per allergen so each card has its own identity at a glance
@@ -99,6 +120,20 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
   // alle auf null — und eine Seite, die dann eine leere Leiste, eine Nullreihe und sechs Kacheln
   // "Keine" zeigt, laesst den Leser nach dem Fehler suchen, statt ihm zu sagen: heute nichts.
   const anyFlying = rows.some((r) => r.rank > 0);
+  // Abdeckung vs. Stoerung trennen: fehlt die Messung INNERHALB der CAMS-Abdeckung, ist
+  // das ein voruebergehender Ausfall (Unavailable/Refresh) — der Abdeckungssatz
+  // ("pollen.noData") wuerde dort eine falsche Geografie behaupten. Ausserhalb bleibt er.
+  const inCoverage = isPollenCoverage(city.lat, city.lon);
+  const noDataReason = inCoverage ? ps(lang, "aqi.unavailable") : ps(lang, "pollen.noData");
+  // Off-Season: echte Messung, alle sechs Arten exakt 0, Monat ausserhalb jeder
+  // Allergenspanne. Dann erklaert der Saisonkalender das Nullbild, statt die Seite als
+  // leere Messwand stehen zu lassen. Monat aus der Stadt-Zeitzone (Quelle, sonst Stadt),
+  // ersatzweise aus der naiven Ortszeit der Messung, sonst UTC.
+  const naiveMonth = Number(ext?.current.time?.slice(5, 7));
+  const cityMonth =
+    monthInTimeZone(ext?.current.timezone || city.timezone) ??
+    (naiveMonth >= 1 && naiveMonth <= 12 ? naiveMonth : new Date().getUTCMonth() + 1);
+  const offSeason = hasData && rows.every((r) => r.grains === 0) && isPollenOffSeasonMonth(cityMonth);
   // Anteil JEDER Art an der heutigen Last — in Koernern, nicht in Rangstufen. Die Leiste wuchs
   // vorher nach Rang: "gering" und "sehr hoch" bekamen 1 und 4 Teile, obwohl zwischen ihnen
   // Faktor hundert liegen kann. So zeigt sie, was die Luft wirklich ausmacht.
@@ -316,10 +351,11 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
         // São Paulo; the pages are already noindex outside CAMS-Europe, so this was never an
         // indexing problem, only a worthless answer for whoever followed an internal link here.
         //
-        // The WHY is the useful half and it already exists in all 34 languages: CAMS covers
-        // Europe densely and little else. Both strings are existing translations, so this needs
-        // no new copy.
-        { q: ps(lang, "pollen.faqQ1", { city: cityName }), a: `${advice} ${ps(lang, "pollen.noData")}` },
+        // The WHY is the useful half and it already exists in all 34 languages: outside the
+        // CAMS domain it is the coverage sentence, inside it the unavailable/refresh one
+        // (noDataReason) — a transient outage must not read as a geography fact. Both are
+        // existing translations, so this needs no new copy.
+        { q: ps(lang, "pollen.faqQ1", { city: cityName }), a: `${advice} ${noDataReason}` },
       ];
   const updatedIso = new Date().toISOString();
   const ld = jsonLdScript([
@@ -362,6 +398,9 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
       </nav>
 
       <ViewHero view="pollen" title={ps(lang, "pollen.h1", { city: cityLabel, country })} summary={advice} />
+      {!hasData && inCoverage && (
+        <WeatherExample place={{ latitude: city.lat, longitude: city.lon, timezone: city.timezone }} refreshRoute />
+      )}
 
       {hasData && (
         <section className="rounded-3xl glass p-5">
@@ -445,6 +484,10 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
           levelLabel={{ good: pp(lang, "lvlGood"), mod: pp(lang, "lvlMod"), poor: pp(lang, "lvlPoor") }}
         />
       )}
+
+      {/* Off-Season (alle Arten 0, Monat ausserhalb der Saison): der Kalender des Hubs
+          erklaert auf der Stadtseite, warum nichts fliegt und wann es wieder losgeht. */}
+      {offSeason && <PollenSeasonCalendar lang={lang} />}
 
       {/* 4-day outlook — worst allergen per day, so allergy sufferers can plan ahead
           (the current-only page could never show whether tomorrow is better or worse). */}
@@ -589,7 +632,7 @@ export async function Pollen({ city, lang }: { city: City; lang: PageLang; slug:
             );
           })}
         </dl>
-        {!hasData && <p className="mt-3 text-[11px] text-ink-dim">{ps(lang, "pollen.noData")}</p>}
+        {!hasData && <p className="mt-3 text-[11px] text-ink-dim">{noDataReason}</p>}
       </section>
 
       <ExploreMore heading={ps(lang, "common.exploreMore")}>

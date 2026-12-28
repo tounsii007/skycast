@@ -54,7 +54,7 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
   }, []);
   const { forecast } = useForecastData();
   const { t, code } = useLocale();
-  const info = forecast ? weatherInfo(forecast.current.weatherCode) : null;
+  const info = forecast && !forecast.example ? weatherInfo(forecast.current.weatherCode) : null;
   // The place this SEO page is about (set by SetPagePlace); overrides the saved
   // place in the header so deep-link arrivals show the city they landed on.
   const pageCity = useSyncExternalStore(pagePlaceStore.subscribe, pagePlaceStore.get, () => null);
@@ -67,6 +67,19 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
   // The place label (flag + city + region/country context + condition). Rendered in the
   // desktop top row (lg+) AND — below lg, where the branded sidebar is hidden — on its own
   // full-width row so the city name never gets truncated to "Fra…" by the controls.
+  // Voller Ortsname + Kontext als title: beide Spans sind `truncate`, und ohne title war
+  // ein abgeschnittener Name ("Friedrichshafen…") nirgends vollstaendig zu sehen. Fuer
+  // Screenreader steht der volle Text ohnehin im DOM (truncate ist rein visuell), ein
+  // aria-label auf einem generischen Span waere dagegen verbotenes ARIA.
+  const placeName = pageCity
+    ? pageCity.isCountry
+      ? localizedCountry(pageCity.countryCode, code, pageCity.name)
+      : localizedCity(pageCity.name, code, pageCity.countryCode)
+    : localizedCity(barCityName, code);
+  const placeContextText = pageCity
+    ? [placeContext(pageCity), regionIfNotCity(pageCity.admin1, localizedCity(pageCity.name, code, pageCity.countryCode), code), localizedCountry(pageCity.countryCode, code, "")].filter(Boolean).join(", ")
+    : [placeContext(place), regionIfNotCity(place.admin1, localizedCity(barCityName, code), code), localizedCountry(place.countryCode, code, place.country)].filter(Boolean).join(", ");
+
   const renderPlace = () => (
     <>
       {/* On a city SEO page (deep link / Google) show ITS city + country flag;
@@ -81,20 +94,18 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
         <MapPin className="size-4 shrink-0 text-brand" />
       )}
       {pageCity ? (
-        <span className="truncate font-semibold text-ink">
-          {pageCity.isCountry ? localizedCountry(pageCity.countryCode, code, pageCity.name) : localizedCity(pageCity.name, code, pageCity.countryCode)}
+        <span className="truncate font-semibold text-ink" title={placeName}>
+          {placeName}
         </span>
       ) : !resolved ? (
         // Neutral placeholder while the place resolves — never the SF default.
         <span className="h-3.5 w-28 animate-pulse rounded bg-veil-strong" aria-hidden="true" />
       ) : (
-        <span className="truncate font-semibold text-ink">{localizedCity(barCityName, code)}</span>
+        <span className="truncate font-semibold text-ink" title={placeName}>{placeName}</span>
       )}
-      {(pageCity ? !pageCity.isCountry : resolved) && (
-        <span className="truncate text-ink-dim">
-          {pageCity
-            ? [placeContext(pageCity), regionIfNotCity(pageCity.admin1, localizedCity(pageCity.name, code, pageCity.countryCode), code), localizedCountry(pageCity.countryCode, code, "")].filter(Boolean).join(", ")
-            : [placeContext(place), regionIfNotCity(place.admin1, localizedCity(barCityName, code), code), localizedCountry(place.countryCode, code, place.country)].filter(Boolean).join(", ")}
+      {(pageCity ? !pageCity.isCountry : resolved) && placeContextText && (
+        <span className="truncate text-ink-dim" title={placeContextText}>
+          {placeContextText}
         </span>
       )}
       {info && !pageCity && resolved && (
@@ -106,7 +117,7 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
   );
 
   return (
-    <header className="sticky top-0 z-30 flex flex-col gap-2 px-4 py-3.5 sm:px-6 before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-gradient-to-b before:from-bg/95 before:via-bg/80 before:to-transparent before:backdrop-blur-md">
+    <header className="sticky top-0 z-30 flex flex-col gap-2 px-4 py-3.5 has-[[role=menu]]:z-50 sm:px-6 before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-gradient-to-b before:from-bg/95 before:via-bg/80 before:to-transparent before:backdrop-blur-md">
       {/* EINE Zeile, kein Umbruch mehr.
           Vorher stand hier `flex-wrap`, weil Marke und fuenf einzelne Bedienelemente auf einem
           375-px-Geraet nicht nebeneinander passten (Marke 126 px + Bedienleiste 302 px auf
@@ -115,12 +126,12 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
           des Displays, die ganze Sitzung lang. Seit alle Bedienelemente in EINEM Menue liegen
           (TopBarMenu) ist die Zeile schmal genug fuer jedes Geraet, und `flex-wrap` waere nur
           noch eine stille Falle fuer den naechsten Knopf, den jemand hier ablegt. */}
-      <div className="flex items-center gap-x-3">
+      <div className="flex min-w-0 items-center gap-x-3">
       {/* Symbol UND Name der App, immer und bei jeder Breite. Unter lg fuehrt die Seitenleiste
           die Marke nicht (sie ist ausgeblendet), also traegt sie die Kopfleiste. */}
-      <Link href={localePath("/", code)} aria-label="Weathervio" className="flex shrink-0 items-center gap-2 lg:hidden">
+      <Link href={localePath("/", code)} aria-label="Weathervio" className="flex min-w-0 items-center gap-2 lg:hidden">
         <BrandMark id="topbar-logo" className="size-8 rounded-xl shadow-md shadow-brand/25" />
-        <span className="text-base font-bold tracking-tight text-ink">Weathervio</span>
+        <span className="min-w-0 truncate text-base font-bold tracking-tight text-ink" title="Weathervio">Weathervio</span>
       </Link>
       {/* Desktop place label — lives in the top row; on mobile it moves to its own row below. */}
       <div className="hidden min-w-0 items-center gap-2 text-sm lg:flex">
@@ -172,7 +183,10 @@ export function TopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
         className="glass group flex h-[38px] w-full items-center gap-2 rounded-2xl px-3.5 text-sm text-ink-soft transition hover:text-ink active:scale-[0.99] lg:hidden pointer-coarse:h-11"
       >
         <Search className="size-4 shrink-0 text-ink-dim transition group-hover:text-brand" aria-hidden="true" />
-        <span className="flex-1 truncate text-start text-ink-dim group-hover:text-ink-soft">{t("search.placeholder")}</span>
+        <span className="min-w-0 flex-1 text-start text-ink-dim group-hover:text-ink-soft">
+          <span className="min-[375px]:hidden">{t("act.search")}</span>
+          <span className="hidden truncate min-[375px]:block">{t("search.placeholder")}</span>
+        </span>
       </button>
     </header>
   );

@@ -19,6 +19,7 @@ import { BUNDESLAND_TOPICS, bundeslandCopy, bundeslandCountry } from "@/lib/seo/
 import { regionChipLabel } from "@/lib/seo/news-region-chip";
 import { NEWS_DEFS, TOPIC_KEY, type NewsTopic } from "@/components/seo/WeatherNewsView";
 import { AdInArticle } from "@/components/ads";
+import { reviewCopy } from "@/lib/review-copy";
 import { ViewHubLive } from "@/components/seo/ViewHubLive";
 
 /**
@@ -229,16 +230,16 @@ export function NewsHubView({ lang }: { lang: PageLang }) {
       </nav>
 
       <header className="space-y-2">
-        <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{title}</h1>
+        <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{lang === "de" || lang === "en" ? reviewCopy(lang).topics : title}</h1>
         {/* Unterzeile der Ueberschrift, ein bis zwei Zeilen — kein Fliesstext, also kein
             Deckel (dieselbe Unterscheidung wie in shell/ViewTitle). */}
-        <p data-speakable className="text-sm leading-relaxed text-ink-soft">{p("news.weather.metaDesc")}</p>
+        <p data-speakable className="text-sm leading-relaxed text-ink-soft">{lang === "de" || lang === "en" ? reviewCopy(lang).topicsNote : p("news.weather.metaDesc")}</p>
         {/* Zwei Kennzahlen statt eines Satzes: die Groesse dieses Verteilers ist die Aussage, und
             sie steht in Zahlen, die sich mit dem Bestand mitbewegen. Beide Woerter besitzt die App
             schon in allen 34 Sprachen (nachgezaehlt), also kostet die Zeile keine Uebersetzung. */}
         <dl className="flex flex-wrap items-center gap-2 pt-1">
           {[
-            { n: totalTopics, w: p("news.crumb") },
+            { n: totalTopics, w: lang === "de" || lang === "en" ? reviewCopy(lang).topics : p("news.crumb") },
             { n: countryCount, w: wort("nav.countries") },
           ].map((s) => (
             <div key={s.w} className="inset-surface flex items-baseline gap-1.5 rounded-full px-3 py-1.5">

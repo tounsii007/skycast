@@ -71,7 +71,7 @@ export async function MountainWeather({ city, lang }: { city: City; lang: PageLa
   if (!data || !hasMountainData(data)) {
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
-        <ViewTitle view="mountain" title={p("h1", { city: cityLabel, country })} summary={p("unavailable")} />
+        <ViewTitle view="mountain" title={p("h1", { city: cityLabel, country })} summary={p("unavailable")} examplePlace={{ latitude: city.lat, longitude: city.lon, timezone: city.timezone }} />
       </div>
     );
   }

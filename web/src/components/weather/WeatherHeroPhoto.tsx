@@ -50,26 +50,85 @@ interface Props {
   priority?: boolean;
 }
 
+/** Wie lange ein sichtbares Hero-Foto laden darf, bevor Verlauf + kein Nachweis gilt. */
+const LOAD_TIMEOUT_MS = 8_000;
+
 export function WeatherHeroPhoto({ src, srcSet, sizes, objectPosition, filter, alt, priority = false }: Props) {
   const ref = useRef<HTMLImageElement>(null);
   // Das vorrangige Bild startet sichtbar (siehe Docblock). Alle anderen starten verborgen und
   // blenden ein.
   const [shown, setShown] = useState(priority);
   const [failed, setFailed] = useState(false);
+  // `loaded` ist NICHT `shown`: das vorrangige Bild ist ab dem ersten Anstrich sichtbar,
+  // aber erst `loaded` (onLoad bzw. complete-Pruefung) beweist, dass es wirklich da ist.
+  // Erst dann darf der Fotonachweis erscheinen — vorher stand er auch ueber einem Bild,
+  // das nie ankam. Der Nachweis selbst steht serverseitig im Hero (WeatherHero rendert ihn
+  // mit `data-hero-credit`, anfangs opacity-0, damit sein Platz reserviert bleibt und
+  // nichts springt); diese Client-Insel schaltet ihn ueber den gemeinsamen Hero-Rahmen.
+  const [loaded, setLoaded] = useState(false);
+  // Der Nachweis-Knoten, beim Einhaengen festgehalten: nach einem Fehler rendert diese
+  // Komponente `null`, das <img> ist weg und ueber `closest` waere nichts mehr zu finden.
+  const creditRef = useRef<HTMLElement | null>(null); 
 
   // War das Bild schon fertig, bevor React es uebernommen hat, feuert `onLoad` nicht mehr —
-  // dann waere es ohne diese Pruefung dauerhaft unsichtbar.
+  // dann waere es ohne diese Pruefung dauerhaft unsichtbar (und der Nachweis bliebe weg).
   useEffect(() => {
     const img = ref.current;
     if (!img) return;
+    creditRef.current = img.closest("[data-weather-hero]")?.querySelector<HTMLElement>("[data-hero-credit]") ?? null;
     if (img.complete) {
-      if (img.naturalWidth > 0) setShown(true);
-      else setFailed(true);
+      if (img.naturalWidth > 0) {
+        setShown(true);
+        setLoaded(true);
+      } else setFailed(true);
     }
   }, []);
 
-  const onLoad = useCallback(() => setShown(true), []);
-  const onError = useCallback(() => setFailed(true), []);
+  // Timeout: haengt das Laden (langsamer Proxy, toter Anbieter), gilt nach ~8 s dasselbe
+  // wie beim Fehler — kein Bild, kein Nachweis, der Verlauf bleibt. Die Uhr startet erst,
+  // wenn das Bild sichtbar ist: ein lazy Bild unterhalb des Falzes laedt absichtlich noch
+  // nicht und darf nicht fuer sein Warten bestraft werden. Ohne IntersectionObserver
+  // (aeltere Browser, Tests) startet sie sofort.
+  useEffect(() => {
+    if (loaded || failed) return;
+    const img = ref.current;
+    if (!img) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const start = () => {
+      timer ??= setTimeout(() => setFailed(true), LOAD_TIMEOUT_MS);
+    };
+    if (priority || typeof IntersectionObserver === "undefined") {
+      start();
+      return () => clearTimeout(timer);
+    }
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        start();
+        io.disconnect();
+      }
+    });
+    io.observe(img);
+    return () => {
+      io.disconnect();
+      clearTimeout(timer);
+    };
+  }, [loaded, failed, priority]);
+
+  // Nachweis an den Bildzustand koppeln: sichtbar erst nach `loaded`, bei Fehler/Timeout
+  // ganz weg (display:none — auch aus dem Screenreader, denn es gibt kein Bild mehr, auf
+  // das er sich beziehen koennte).
+  useEffect(() => {
+    const credit = creditRef.current;
+    if (!credit) return;
+    if (failed) credit.style.display = "none";
+    else if (loaded) credit.style.opacity = "1";
+  }, [loaded, failed]);
+
+  const onLoad = useCallback(() => {
+    setShown(true);
+    setLoaded(true);
+  }, []);
+  const onError = useCallback(() => setFailed(true), []); 
 
   // Gescheitert: gar nichts rendern. Der Wetterverlauf darunter ist die fertige Flaeche, und
   // ein leeres <img> waere in manchen Browsern ein Rahmen mit Bruchsymbol.
@@ -93,6 +152,7 @@ export function WeatherHeroPhoto({ src, srcSet, sizes, objectPosition, filter, a
       fetchPriority={priority ? "high" : "auto"}
       onLoad={onLoad}
       onError={onError}
+      data-hero-loaded={loaded || undefined}
       className="absolute inset-0 size-full object-cover motion-safe:transition-opacity motion-safe:duration-500"
       style={{ objectPosition, filter, opacity: shown ? 1 : 0 }}
     />

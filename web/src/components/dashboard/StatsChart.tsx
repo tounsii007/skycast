@@ -1,19 +1,20 @@
 "use client";
 
+import { formatPrecipitationProbability, peakPrecipitationProbability } from "@/lib/precipitation-probability";
 import { useMemo, useRef, useState } from "react";
 import { m as motion, useReducedMotion } from "framer-motion";
 import { smoothPath } from "@/lib/smooth";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
-import { fmtNum, fmtPercent, fmtPrecip, fmtZoned, speedUnit, toSpeed, toTemp } from "@/lib/units";
+import { fmtNum, fmtPrecip, fmtZoned, speedUnit, toSpeed, toTemp } from "@/lib/units";
 import { pluralFrom } from "@/lib/plural";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { cn } from "@/lib/cn";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { Segmented } from "@/components/ui/Segmented";
 import { BRAND, ACCENT, ACCENTS } from "@/lib/colors";
-import { popForCode, weatherInfo } from "@/lib/weather-codes";
+import { weatherInfo } from "@/lib/weather-codes";
 import { factLevel } from "@/lib/seo/fact-levels";
 import { ChartTip, type TipContent } from "@/components/ui/chart-tooltip";
 import type { DayPoint } from "@/lib/types";
@@ -164,21 +165,38 @@ export function StatsChart() {
         accent: ACCENTS.warn,
       }));
     } else if (tab === "precip") {
-      const hi = Math.max(...days.map((d) => (d.precipitationProbability > 0 ? d.precipitationProbability : popForCode(d.weatherCode))));
-      svgLabel = `${t("chart.precip")}: ${t("chart.peak")} ${fmtPercent(hi, tag)}`;
-      srRows = days.map((d, i) => {
-        const pp = d.precipitationProbability > 0 ? d.precipitationProbability : popForCode(d.weatherCode);
-        return { day: labels[i], value: `${fmtPercent(pp, tag)} · ${fmtPrecip(d.precipitationSum, units, tag)}` };
-      });
-      tips = days.map((d) => {
-        const pp = d.precipitationProbability > 0 ? d.precipitationProbability : popForCode(d.weatherCode);
-        return {
+      // Manche Anbieter liefern gar keine Wahrscheinlichkeit (alle Tage null), aber eine
+      // Niederschlagssumme. Dann zeigen die Balken die MENGE (mm) statt einer erfundenen
+      // Wahrscheinlichkeit — skaliert auf den nassesten Tag (siehe Geometrie unten).
+      const mmFallback =
+        days.every((d) => d.precipitationProbability == null) &&
+        days.some((d) => Number.isFinite(d.precipitationSum));
+      if (mmFallback) {
+        const peakSum = Math.max(...days.map((d) => d.precipitationSum));
+        svgLabel = `${t("chart.precip")}: ${t("chart.peak")} ${fmtPrecip(peakSum, units, tag)}`;
+        srRows = days.map((d, i) => ({ day: labels[i], value: fmtPrecip(d.precipitationSum, units, tag) }));
+        tips = days.map((d) => ({
           label: fmtZoned(d.date, tag, { weekday: "long" }),
-          value: fmtPercent(pp, tag),
-          sub: fmtPrecip(d.precipitationSum, units, tag),
+          value: fmtPrecip(d.precipitationSum, units, tag),
           accent: BRAND,
-        };
-      });
+        }));
+      } else {
+        const hi = peakPrecipitationProbability(days.map((d) => d.precipitationProbability));
+        svgLabel = `${t("chart.precip")}: ${t("chart.peak")} ${formatPrecipitationProbability(hi, tag)}`;
+        srRows = days.map((d, i) => {
+          const pp = d.precipitationProbability;
+          return { day: labels[i], value: `${formatPrecipitationProbability(pp, tag)} · ${fmtPrecip(d.precipitationSum, units, tag)}` };
+        });
+        tips = days.map((d) => {
+          const pp = d.precipitationProbability;
+          return {
+            label: fmtZoned(d.date, tag, { weekday: "long" }),
+            value: formatPrecipitationProbability(pp, tag),
+            sub: fmtPrecip(d.precipitationSum, units, tag),
+            accent: BRAND,
+          };
+        });
+      }
     } else {
       const hi = Math.max(...days.map((d) => toSpeed(d.windSpeedMax, units)));
       svgLabel = `${t("chart.wind")}: ${t("chart.peak")} ${fmtNum(Math.round(hi), tag)} ${spdUnit}`;
@@ -193,7 +211,7 @@ export function StatsChart() {
     // Pre-resolve each tab's path/point geometry so the JSX renders straight
     // from numbers (no Math.min/max spreads or path-string joins at render).
     let temp: { area: string; lineMax: string; lineMin: string; maxV: number[]; minV: number[]; yMax: number[]; yMin: number[] } | null = null;
-    let precip: { vals: number[]; bw: number; heights: number[] } | null = null;
+    let precip: { vals: Array<number | null>; bw: number; heights: number[]; mmFallback: boolean; barLabels: string[] } | null = null;
     let wind: { vals: number[]; line: string; ys: number[] } | null = null;
 
     if (tab === "temp") {
@@ -215,11 +233,27 @@ export function StatsChart() {
       const area = `${lineMax} ${smoothPath([...minPts].reverse()).replace(/^M/, "L")} Z`;
       temp = { area, lineMax, lineMin, maxV, minV, yMax, yMin };
     } else if (tab === "precip") {
-      const vals = days.map((d) => (d.precipitationProbability > 0 ? d.precipitationProbability : popForCode(d.weatherCode)));
+      const vals = days.map((d) => (d.precipitationProbability));
+      const sums = days.map((d) => d.precipitationSum);
+      // Kein einziger Tag hat eine Wahrscheinlichkeit, aber Summen liegen vor: Balken =
+      // Menge, relativ zum nassesten Tag. Eine Wahrscheinlichkeit wird NICHT geschaetzt.
+      const mmFallback = vals.every((v) => v == null) && sums.some((s) => Number.isFinite(s));
       // Capped so four columns read as bars, not as slabs filling the card.
       const bw = Math.min(band - 8, 44);
-      const heights = vals.map((v) => (v / 100) * innerH);
-      precip = { vals, bw, heights };
+      const peakSum = Math.max(...sums, 0);
+      const heights = mmFallback
+        ? sums.map((s) => (peakSum > 0 ? (Math.max(s, 0) / peakSum) * innerH : 0))
+        : vals.map((v) => ((v ?? 0) / 100) * innerH);
+      const barLabels = days.map((d, i) => {
+        if (mmFallback) return fmtPrecip(d.precipitationSum, units, tag);
+        // Gemischt: ein Tag ohne Wahrscheinlichkeit behaelt seinen Strich, bekommt aber
+        // die Menge dazu — sonst stuende dort ein nacktes "—" ueber einer leeren Spalte.
+        // Einen Balken bekommt er nicht: seine Hoehe waere mit den %-Balken unvergleichbar.
+        return vals[i] == null && Number.isFinite(d.precipitationSum)
+          ? `${formatPrecipitationProbability(null, tag)} · ${fmtPrecip(d.precipitationSum, units, tag)}`
+          : formatPrecipitationProbability(vals[i], tag);
+      });
+      precip = { vals, bw, heights, mmFallback, barLabels };
     } else {
       const vals = days.map((d) => toSpeed(d.windSpeedMax, units));
       const hi = Math.max(...vals) || 1;
@@ -341,17 +375,19 @@ export function StatsChart() {
 
         {geom.precip &&
           (() => {
-            const { vals, bw, heights } = geom.precip;
+            const { vals, bw, heights, mmFallback } = geom.precip;
             return (
               <g>
                 {vals.map((v, i) => {
+                  // Im mm-Fallback ist v ueberall null — der Balken traegt dann die Menge.
+                  if (v == null && !mmFallback) return null;
                   const h = heights[i];
                   return (
                     <g key={i}>
                       {/* A likely-wet day (≥ 50 %) stands out by SATURATION, in the rain colour. It
                           used ACCENTS.warn — the same orange-brown as the max-temperature line one
                           tab over — so the wettest day read as the warmest one. */}
-                      <rect x={x(i) - bw / 2} y={plotBottom - h} width={bw} height={h} rx="3" fill={v >= 50 ? "url(#pbarHi)" : "url(#pbar)"} />
+                      <rect x={x(i) - bw / 2} y={plotBottom - h} width={bw} height={h} rx="3" fill={v != null && v >= 50 ? "url(#pbarHi)" : "url(#pbar)"} />
                     </g>
                   );
                 })}
@@ -430,10 +466,10 @@ export function StatsChart() {
             ) : null,
           )}
         {geom.precip &&
-          geom.precip.vals.map((v, i) =>
+          geom.precip.barLabels.map((label, i) =>
             labelled(i) ? (
               <span key={`p${i}`} className={VALUE_CLS} style={{ ...at(x(i), plotBottom - geom.precip!.heights[i] - 5), translate: "-50% -100%", color: BRAND }}>
-                {fmtNum(v, tag)}%
+                {label}
               </span>
             ) : null,
           )}

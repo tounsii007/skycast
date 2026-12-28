@@ -4,6 +4,7 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 
 afterEach(() => {
   cleanup();
+  mapHandle.failInit = false;
   // The map persists its axis choices to localStorage; clear so each test starts
   // from the hard defaults (satellite + precip + cities-on), not a prior write.
   try {
@@ -41,14 +42,18 @@ vi.mock("next/navigation", () => ({
 // Shared handle so a test can drive the (otherwise internal) map: fire its `load`
 // handler to flip `ready`, and read the source-id log to assert the basemap switch
 // never reuses an id (the bug that corrupted MapLibre's source cache).
-const mapHandle = vi.hoisted(() => ({ current: null as null | FakeMapShape, sourceLog: [] as string[] }));
+const mapHandle = vi.hoisted(() => ({
+  current: null as null | FakeMapShape,
+  sourceLog: [] as string[],
+  failInit: false,
+}));
 interface FakeMapShape {
   _layers: { id: string }[];
   _sources: Set<string>;
   _fire: (ev: string) => void;
 }
 
-// maplibre-gl — dynamic import reads `.default`. FakeMap is STATEFUL: addSource
+// FakeMap is stateful: addSource
 // throws on a duplicate id (as real MapLibre does), and layers/sources mutate via
 // add/remove so getStyle()/getSource() reflect reality. `load` is stored and fired
 // on demand (mapHandle._fire) so a test can exercise the ready-gated basemap path.
@@ -57,7 +62,11 @@ vi.mock("maplibre-gl", () => {
     _layers: { id: string }[] = [{ id: "bg" }, { id: "base-0" }, { id: "labels" }];
     _sources = new Set<string>(["base-0", "labels"]);
     _handlers: Record<string, ((e?: unknown) => void)[]> = {};
-    constructor() { mapHandle.current = this as unknown as FakeMapShape; mapHandle.sourceLog.length = 0; }
+    constructor() {
+      if (mapHandle.failInit) throw new Error("WebGL2 is required");
+      mapHandle.current = this as unknown as FakeMapShape;
+      mapHandle.sourceLog.length = 0;
+    }
     on(ev: string, cb: (e?: unknown) => void) { (this._handlers[ev] ??= []).push(cb); return this; }
     off() { return this; }
     once() { return this; }
@@ -100,7 +109,7 @@ vi.mock("maplibre-gl", () => {
     addTo() { return this; }
     remove() {}
   }
-  return { default: { Map: FakeMap, Marker: FakeMarker, NavigationControl: class {}, AttributionControl: class {} } };
+  return { Map: FakeMap, Marker: FakeMarker, AttributionControl: class {} };
 });
 vi.mock("maplibre-gl/dist/maplibre-gl.css", () => ({}));
 
@@ -134,6 +143,13 @@ import { WeatherMap } from "./WeatherMap";
 
 const OVERLAY_LABELS = ["None", "Precipitation", "Clouds", "Temperature", "Wind"] as const;
 const BASEMAP_LABELS = ["Satellite", "Dark map", "Light map", "Streets", "Terrain", "Ocean", "NatGeo", "Live satellite"] as const;
+
+it("shows a fallback if the browser cannot initialize WebGL2", async () => {
+  mapHandle.failInit = true;
+  render(<WeatherMap />, { wrapper: LocaleProvider });
+  expect(await screen.findByRole("alert")).toHaveTextContent("Couldn't load map data.");
+  expect(screen.queryByRole("button", { name: "Precipitation" })).toBeNull();
+});
 
 describe("WeatherMap overlay switcher", () => {
   it("mounts all five weather-overlay buttons", () => {

@@ -43,6 +43,29 @@ const renderStrip = () => render(<LocaleProvider><HourlyStrip /></LocaleProvider
 afterEach(() => { cleanup(); state = { forecast: FIXTURE, loading: false }; });
 
 describe("HourlyStrip", () => {
+  it("keeps reported zero separate from the forecast condition and rain amount", () => {
+    state = { loading: false, forecast: { ...FIXTURE, hourly: [hour({ weatherCode: 61, precipitation: 1.2, precipitationProbability: 0 }), ...FIXTURE.hourly.slice(1)] } };
+    const { container } = renderStrip();
+    const first = within(screen.getByRole("group")).getAllByRole("button")[0];
+    expect(first).toHaveAccessibleName(/Rain.*0\s?%/i);
+    expect(container.querySelector('[aria-live="polite"]')).toHaveTextContent(/0\s?%/);
+  });
+
+  it("uses one tab stop and arrow, Home and End keys to change the selected hour", () => {
+    renderStrip();
+    const buttons = within(screen.getByRole("group")).getAllByRole("button");
+    expect(buttons.map(b => b.tabIndex)).toEqual([0, -1, -1]);
+    buttons[0].focus();
+    fireEvent.keyDown(buttons[0], { key: "ArrowRight" });
+    expect(document.activeElement).toBe(buttons[1]);
+    expect(buttons[1]).toHaveAttribute("aria-pressed", "true");
+    expect(buttons.map(b => b.tabIndex)).toEqual([-1, 0, -1]);
+    fireEvent.keyDown(buttons[1], { key: "End" });
+    expect(document.activeElement).toBe(buttons[2]);
+    fireEvent.keyDown(buttons[2], { key: "Home" });
+    expect(document.activeElement).toBe(buttons[0]);
+  });
+
   it("renders an hour chip per hour and the selected-hour detail panel", () => {
     renderStrip();
     const chips = within(screen.getByRole("group")).getAllByRole("button");
@@ -79,4 +102,17 @@ describe("HourlyStrip", () => {
     renderStrip();
     expect(screen.queryByRole("group")).not.toBeInTheDocument();
   });
+});
+
+
+it("retains a selected, keyboard reachable hour when refreshed data has fewer hours", () => {
+  const { rerender } = renderStrip();
+  const buttons = within(screen.getByRole("group")).getAllByRole("button");
+  fireEvent.click(buttons[2]);
+  state = { loading: false, forecast: { ...FIXTURE, hourly: FIXTURE.hourly.slice(0, 1) } };
+  rerender(<LocaleProvider><HourlyStrip /></LocaleProvider>);
+  const remaining = within(screen.getByRole("group")).getByRole("button");
+  expect(remaining).toHaveAttribute("aria-pressed", "true");
+  expect(remaining.tabIndex).toBe(0);
+  expect(screen.getByText("58%")).toBeInTheDocument();
 });

@@ -104,7 +104,7 @@ export function FlugwetterView() {
     );
   }
   if (error || !fw) {
-    return <ErrorState onRetry={retry} />;
+    return <ErrorState onRetry={retry} examplePlace={place} />;
   }
 
   // Die Pistenrichtung gehoert jetzt der Ansicht, nicht mehr nur der Pistenkarte: die

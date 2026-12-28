@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { pagePlaceStore } from "@/lib/page-place";
+import type { NavigationPlace } from "@/lib/local-view-path";
 
 /**
  * Tells the shell which place this SEO page is about, so a deep-link/Google arrival shows the
@@ -13,6 +14,7 @@ export function SetPagePlace({
   name,
   countryCode,
   admin1,
+  navigationPlace,
   weatherCode,
   isDay,
   isCountry,
@@ -20,13 +22,14 @@ export function SetPagePlace({
   name: string;
   countryCode: string;
   admin1?: string;
+  navigationPlace?: NavigationPlace;
   weatherCode?: number;
   isDay?: boolean;
   isCountry?: boolean;
 }) {
   useEffect(() => {
-    pagePlaceStore.set({ name, countryCode, admin1, weatherCode, isDay, isCountry });
+    pagePlaceStore.set({ name, countryCode, admin1, weatherCode, isDay, isCountry, navigationPlace });
     return () => pagePlaceStore.set(null);
-  }, [name, countryCode, admin1, weatherCode, isDay, isCountry]);
+  }, [name, countryCode, admin1, weatherCode, isDay, isCountry, navigationPlace]);
   return null;
 }

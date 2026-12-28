@@ -1,6 +1,7 @@
 "use client";
 
 import { useReportWebVitals } from "next/web-vitals";
+import { vitalRouteFamily } from "@/lib/vitals-sample";
 
 // Field Core Web Vitals reporter. Streams the real user LCP / INP / CLS / FCP / TTFB
 // to Google Analytics via the gtag() that the Consent Mode bootstrap (root layout)
@@ -11,14 +12,18 @@ import { useReportWebVitals } from "next/web-vitals";
 // values, flagged non_interaction so it never skews engagement/bounce.
 type GtagFn = (command: string, event: string, params: Record<string, unknown>) => void;
 
-export function WebVitals() {
-  useReportWebVitals((metric) => {
+const reportVital: Parameters<typeof useReportWebVitals>[0] = (metric) => {
     // 1) First-party OWNED field data → /api/vitals (Postgres aggregate). Independent
     //    of analytics/consent: anonymous metric name+value+rating only, no cookie, no
     //    PII — so we can watch the ranking-relevant vitals even when GA isn't configured
     //    (or a visitor declined analytics). sendBeacon survives page unload.
     try {
-      const body = JSON.stringify({ name: metric.name, value: metric.value, rating: metric.rating, id: metric.id });
+      const width = window.innerWidth;
+      // Navigation timing entries describe the initial document, even after SPA navigation.
+      const navigation = performance.getEntriesByType("navigation")[0];
+      const routeFamily = vitalRouteFamily(navigation ? new URL(navigation.name).pathname : window.location.pathname);
+      const body = JSON.stringify({ name: metric.name, value: metric.value, rating: metric.rating,
+        routeFamily, deviceClass: width < 768 ? "mobile" : width < 1024 ? "tablet" : "desktop" });
       // Skip an automated browser before the request is even made. `navigator.webdriver` is set
       // by every CDP/WebDriver-driven Chrome, which is what a rendering crawler is. This is only
       // the cheap first line — a crawler that clears the flag is still dropped SERVER-side by
@@ -44,6 +49,9 @@ export function WebVitals() {
       metric_rating: metric.rating,
       non_interaction: true,
     });
-  });
+};
+
+export function WebVitals() {
+  useReportWebVitals(reportVital);
   return null;
 }

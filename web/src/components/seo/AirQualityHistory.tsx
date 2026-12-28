@@ -92,7 +92,7 @@ export async function AirQualityHistory({ city, lang }: { city: City; lang: Page
   if (!h || !hasAirHistoryData(h)) {
     return (
       <div dir={dir} className="pb-6">
-        <ViewTitle view="air-history" title={aht(lang, "h1", { city: cityLabel, country })} summary={aht(lang, "unavailable")} />
+        <ViewTitle view="air-history" title={aht(lang, "h1", { city: cityLabel, country })} summary={aht(lang, "unavailable")} examplePlace={{ latitude: city.lat, longitude: city.lon, timezone: city.timezone }} />
         <div className="mt-4 flex flex-wrap gap-2">
           {airHref && secondaryIndexable && (
             <Link href={airHref} className="chip">{aht(lang, "moreForAir")}</Link>

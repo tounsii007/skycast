@@ -3,7 +3,9 @@ import { notFound } from "next/navigation";
 import { isSeoLang, type PageLang } from "@/lib/seo/i18n-seo";
 import { compareDetailMetadata, CompareDetailView, hasCompareLocale } from "@/components/seo/CompareDetailView";
 
-export const revalidate = 1800;
+// Matches the EN twin: 600s bounds how long an unavailable placeholder or stale
+// live values can be served before ISR retries (see (en) page for rationale).
+export const revalidate = 600;
 
 // ISR switch. Behind the [lang] segment a route WITHOUT this export renders ON REQUEST:
 // the `revalidate` above is then decoration, nothing reaches the ISR cache, and the streamed

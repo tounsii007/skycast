@@ -1,5 +1,7 @@
+// @vitest-environment jsdom
 import { describe, it, expect, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
+import { fireEvent, render, screen } from "@testing-library/react";
 import type { CompareSide } from "./CompareView";
 
 // The SEO audit flagged the compare view as possibly rendering its core module (the metric table
@@ -28,7 +30,7 @@ vi.mock("framer-motion", () => ({
 }));
 vi.mock("lucide-react", () => {
   const Icon = () => null;
-  return { ArrowLeftRight: Icon, Check: Icon, CloudSun: Icon, Crown: Icon, Droplets: Icon, Globe2: Icon, Share2: Icon, SunMedium: Icon, Thermometer: Icon, ThermometerSun: Icon, Trophy: Icon, Umbrella: Icon, Wind: Icon };
+  return { ArrowLeftRight: Icon, Check: Icon, CloudSun: Icon, Crown: Icon, Droplets: Icon, Globe2: Icon, Share2: Icon, SunMedium: Icon, Thermometer: Icon, ThermometerSun: Icon, Trophy: Icon, Umbrella: Icon, Wind: Icon, X: Icon };
 });
 vi.mock("@/components/dashboard/MetricViz", () => ({ RingGauge: () => null }));
 vi.mock("@/components/seo/CityPicker", () => ({ CityPicker: () => null }));
@@ -40,6 +42,37 @@ const { CompareView } = await import("./CompareView");
 const side = (name: string, country: string, cc: string, path: string, over: Partial<CompareSide> = {}): CompareSide => ({
   name, country, countryCode: cc, path,
   temp: 24, apparent: 25, tempMax: 27, tempMin: 18, code: 1, precip: 10, wind: 14, humidity: 60, uv: 6, score: 78, ...over,
+});
+
+it("lets the user select the comparison link if native sharing and copying fail", async () => {
+  const url = window.location.href;
+  window.history.replaceState(null, "", "/weather-compare/lisbon-vs-porto");
+  const share = vi.fn().mockRejectedValue(new DOMException("Unavailable", "NotAllowedError"));
+  const writeText = vi.fn().mockRejectedValue(new DOMException("Blocked", "NotAllowedError"));
+  Object.defineProperties(navigator, {
+    share: { configurable: true, value: share },
+    clipboard: { configurable: true, value: { writeText } },
+  });
+  const a = side("Lisbon", "Portugal", "PT", "/weather/portugal/lisbon");
+  const b = side("Porto", "Portugal", "PT", "/weather/portugal/porto");
+  const view = render(<CompareView a={a} b={b} />);
+  try {
+    const button = screen.getByRole("button", { name: "Share" });
+    fireEvent.click(button);
+    const field = await screen.findByRole<HTMLInputElement>("textbox", { name: "Copy" });
+    expect(writeText).toHaveBeenCalledWith(window.location.href);
+    expect(field).toHaveValue(window.location.href);
+    expect(field).toHaveFocus();
+    expect(field.selectionEnd).toBe(field.value.length);
+    fireEvent.keyDown(field, { key: "Escape" });
+    expect(screen.queryByRole("textbox", { name: "Copy" })).toBeNull();
+    expect(button).toHaveFocus();
+  } finally {
+    view.unmount();
+    Reflect.deleteProperty(navigator, "share");
+    Reflect.deleteProperty(navigator, "clipboard");
+    window.history.replaceState(null, "", url);
+  }
 });
 
 describe("CompareView — core content is server-rendered (crawlable)", () => {

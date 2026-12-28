@@ -39,7 +39,6 @@ export function I18nSeed({ locale, fallbackFor }: { locale: string; fallbackFor?
     <script
       type="application/json"
       data-wv-i18n={locale}
-      // eslint-disable-next-line react/no-danger -- inert JSON data island, not executable script
       dangerouslySetInnerHTML={{ __html: json }}
     />
   );

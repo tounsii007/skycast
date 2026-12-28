@@ -174,7 +174,7 @@ export function ClimateView() {
     return (
       <div>
         {header}
-        <ErrorState onRetry={retry} />
+        <ErrorState onRetry={retry} examplePlace={place} />
       </div>
     );
   }

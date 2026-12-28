@@ -1,7 +1,7 @@
 "use client";
 
 import { Notice } from "@/components/ui/Notice";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { AnimatePresence, m as motion, useReducedMotion } from "framer-motion";
 import { area as d3area, curveMonotoneX, line as d3line } from "d3-shape";
 import { Droplet, Layers, Sparkles } from "lucide-react";
@@ -46,7 +46,7 @@ export function LongrangeView() {
       </div>
     );
   }
-  if (error || !lr) return <ErrorState onRetry={retry} />;
+  if (error || !lr) return <ErrorState onRetry={retry} examplePlace={place} />;
 
   return (
     <div className="space-y-4 sm:space-y-5">
@@ -232,6 +232,7 @@ function PhaseStrip({ days, t, tag }: { days: LrDay[]; t: T; tag: string }) {
 function Spine({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "imperial"; t: T; tag: string }) {
   const reduce = useReducedMotion();
   const [hover, setHover] = useState<number | null>(null);
+  const selectionId = useId();
   const days = lr.days;
   if (days.length === 0) return null; // guard: no spine → no Infinity-based geometry
   const lo = Math.min(...days.map((d) => d.tmin));
@@ -244,6 +245,10 @@ function Spine({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "imperi
   const fmtWd = (iso: string) => dtf(tag, { weekday: "short", timeZone: "UTC" }).format(at(iso));
   const fmtDn = (iso: string) => dtf(tag, { day: "numeric", timeZone: "UTC" }).format(at(iso));
   const skillFrac = Math.min(1, lr.skillHorizonDay / days.length);
+  const selectedIndex = Math.min(hover ?? 0, days.length - 1);
+  const selected = days[selectedIndex];
+  const selectedRange = numRange(fmtTemp(selected.tmin, units, true, tag), fmtTemp(selected.tmax, units, true, tag), tag);
+  const selectedText = [fmtWd(selected.date), fmtDay(selected.date), selectedRange, localizedCondition(selected.weatherCode, tag)].join(", ");
 
   // Achse und Extrempunkte (Befund vom 31.08.2026: ohne Skala liess sich nichts ablesen). Ab sm
   // traegt jeder Balken seine beiden Werte; auf dem Handy nur die Extreme, sonst waere es unlesbar.
@@ -265,6 +270,7 @@ function Spine({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "imperi
           <span style={{ color: tempInk(hi) }}>↑ {fmtTemp(hi, units, true, tag)}</span>
         </span>
       </div>
+      <span id={selectionId} className="sr-only">{selectedText}</span>
       <div className="mt-6 flex items-stretch gap-1.5" dir="ltr">
         {/* Y-Achse. Ausserhalb des Diagramm-Elements, damit die Zeiger-Rechnung darin
             (clientX - left) / width unveraendert auf die Tage abbildet. */}
@@ -276,18 +282,23 @@ function Spine({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "imperi
           ))}
         </div>
         <div
-          className="relative flex flex-1 cursor-crosshair items-end gap-px outline-none focus-visible:ring-2 focus-visible:ring-white/30"
+          className="relative flex flex-1 cursor-crosshair items-end gap-px outline-none focus-visible:ring-2 focus-visible:ring-brand"
           style={{ height, touchAction: "pan-y" }}
-          role="img"
+          role="slider"
           aria-label={t("lr.spine")}
+          aria-valuemin={1}
+          aria-valuemax={days.length}
+          aria-valuenow={selectedIndex + 1}
+          aria-valuetext={selectedText}
+          aria-describedby={selectionId}
           tabIndex={0}
           onPointerMove={pick}
           onPointerDown={pick}
           onPointerLeave={() => setHover(null)}
           onBlur={() => setHover(null)}
           onKeyDown={(e) => {
-            if (e.key === "ArrowRight" || e.key === "ArrowUp") { setHover((h) => Math.min(days.length - 1, (h ?? -1) + 1)); e.preventDefault(); }
-            else if (e.key === "ArrowLeft" || e.key === "ArrowDown") { setHover((h) => Math.max(0, (h ?? days.length) - 1)); e.preventDefault(); }
+            if (e.key === "ArrowRight" || e.key === "ArrowUp") { setHover((h) => Math.min(days.length - 1, (h ?? 0) + 1)); e.preventDefault(); }
+            else if (e.key === "ArrowLeft" || e.key === "ArrowDown") { setHover((h) => Math.max(0, (h ?? 0) - 1)); e.preventDefault(); }
             else if (e.key === "Home") { setHover(0); e.preventDefault(); }
             else if (e.key === "End") { setHover(days.length - 1); e.preventDefault(); }
             else if (e.key === "Escape") setHover(null);
@@ -463,11 +474,15 @@ const niceStep = (span: number) => (span <= 8 ? 2 : span <= 20 ? 5 : 10);
 function ConfidenceCone({ lr, units, t, tag }: { lr: Longrange; units: "metric" | "imperial"; t: T; tag: string }) {
   const reduce = useReducedMotion();
   const [hover, setHover] = useState<number | null>(null);
+  const selectionId = useId();
   const W = 1000;
   const H = 240;
   const PAD = 10;
   const cone = lr.cone;
   const N = cone.length;
+  if (N === 0) return null;
+  const selectedIndex = Math.min(hover ?? 0, N - 1);
+  const selected = cone[selectedIndex];
   const conv = (c: number) => (units === "imperial" ? c * 1.8 + 32 : c);
   const all = cone.flatMap((c) => [conv(c.p10), conv(c.p90)]);
   const step = niceStep(Math.max(...all) - Math.min(...all));
@@ -489,6 +504,12 @@ function ConfidenceCone({ lr, units, t, tag }: { lr: Longrange; units: "metric" 
   const bandPath = areaGen(bandPts) ?? "";
 
   const fmtDay = (iso: string) => dtf(tag, { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+  const selectedRange = numRange(fmtTemp(selected.p10, units, true, tag), fmtTemp(selected.p90, units, true, tag), tag);
+  const selectedText = [
+    fmtDay(selected.date),
+    t("lr.likely") + " " + fmtTemp(selected.p50, units, true, tag),
+    t("lr.range80") + " " + selectedRange,
+  ].join(", ");
   // Weekly date ticks plus the last day (a weekly tick too close to it is dropped).
   const xTicks = [...new Set([0, 7, 14, 21, 28].filter((i) => i === 0 || i < N - 3).concat(N - 1))];
   const skillIdx = lr.skillHorizonDay < N - 1 ? lr.skillHorizonDay : null;
@@ -548,6 +569,7 @@ function ConfidenceCone({ lr, units, t, tag }: { lr: Longrange; units: "metric" 
         </div>
       </div>
       <p className="mt-1 text-[11px] text-ink-dim">{t("lr.coneCaption")}</p>
+      <span id={selectionId} className="sr-only">{selectedText}</span>
       <div className="mt-4 flex items-stretch gap-1.5" dir="ltr">
         <div className="relative h-52 w-9 shrink-0 sm:h-60" aria-hidden="true">
           {yTicks.map((v) => (
@@ -557,18 +579,23 @@ function ConfidenceCone({ lr, units, t, tag }: { lr: Longrange; units: "metric" 
           ))}
         </div>
         <div
-          className="relative h-52 flex-1 cursor-crosshair outline-none focus-visible:ring-2 focus-visible:ring-white/30 sm:h-60"
+          className="relative h-52 flex-1 cursor-crosshair outline-none focus-visible:ring-2 focus-visible:ring-brand sm:h-60"
           style={{ touchAction: "pan-y" }}
-          role="img"
+          role="slider"
           aria-label={ariaLabel}
+          aria-valuemin={1}
+          aria-valuemax={N}
+          aria-valuenow={selectedIndex + 1}
+          aria-valuetext={selectedText}
+          aria-describedby={selectionId}
           tabIndex={0}
           onPointerMove={pick}
           onPointerDown={pick}
           onPointerLeave={() => setHover(null)}
           onBlur={() => setHover(null)}
           onKeyDown={(e) => {
-            if (e.key === "ArrowRight" || e.key === "ArrowUp") { setHover((h) => Math.min(N - 1, (h ?? -1) + 1)); e.preventDefault(); }
-            else if (e.key === "ArrowLeft" || e.key === "ArrowDown") { setHover((h) => Math.max(0, (h ?? N) - 1)); e.preventDefault(); }
+            if (e.key === "ArrowRight" || e.key === "ArrowUp") { setHover((h) => Math.min(N - 1, (h ?? 0) + 1)); e.preventDefault(); }
+            else if (e.key === "ArrowLeft" || e.key === "ArrowDown") { setHover((h) => Math.max(0, (h ?? 0) - 1)); e.preventDefault(); }
             else if (e.key === "Home") { setHover(0); e.preventDefault(); }
             else if (e.key === "End") { setHover(N - 1); e.preventDefault(); }
             else if (e.key === "Escape") setHover(null);

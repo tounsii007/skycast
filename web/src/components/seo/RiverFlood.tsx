@@ -114,7 +114,7 @@ export async function RiverFlood({ city, lang, variant, river = false }: { city:
   if (!data || !hasFloodData(data)) {
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
-        <ViewTitle view="river" title={h1Text} summary={h("unavailable")} />
+        <ViewTitle view="river" title={h1Text} summary={h("unavailable")} examplePlace={{ latitude: city.lat, longitude: city.lon, timezone: city.timezone }} />
         <div className="mt-4"><Link href={weatherHref} className="text-sm text-accent transition hover:underline">{ps(lang, river ? (variant === "flood" ? "common.floodRisk" : "common.riverWeather") : "common.weatherForecast")}</Link></div>
       </div>
     );

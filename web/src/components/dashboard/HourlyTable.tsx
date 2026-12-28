@@ -1,24 +1,27 @@
 "use client";
 
+import { formatPrecipitationProbability } from "@/lib/precipitation-probability";
 import { Fragment, useState } from "react";
 import { Cloud, Droplets, Eye, Gauge, Wind as WindIcon } from "lucide-react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
-import { fmtNum, fmtSpeed, fmtTemp, fmtZoned } from "@/lib/units";
+import { localizedCity } from "@/lib/place-i18n";
+import { fmtNum, fmtPercent, fmtPrecip, fmtSpeed, fmtTemp, fmtZoned, precipUnit, toDistance, unitsFor } from "@/lib/units";
 import { hourlyTableStrings } from "@/lib/hourly-table-i18n";
-import { hourlyCsvHeader, hourlyCsvRows } from "@/lib/hourly-export";
+import { hourlyCsvHeader } from "@/lib/hourly-export";
 import { HourlyExportMenu } from "@/components/ui/HourlyExportMenu";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { DisclosureButton } from "@/components/ui/DisclosureButton";
 import { WeatherIcon } from "@/components/ui/WeatherIcon";
-import { effectivePop } from "@/lib/weather-codes";
+import { precipitationChance } from "@/lib/weather-codes";
+import { stundenFenster } from "@/lib/weather/current-hour";
 import { Tip } from "@/components/ui/chart-tooltip";
 import { Skeleton } from "@/components/ui/Skeleton";
 
 // Detailed hour-by-hour table: every field the hourly feed exposes, next 48 hours, with a
 // column-priority responsive layout (only the essentials on a phone), header tooltips, and a
-// CSV export. Styled entirely with Weathervio's own tokens (glass card, ink text, brand accent,
+// data export. Styled entirely with Weathervio's own tokens (glass card, ink text, brand accent,
 // Tip tooltip) — this ADDS the feature without changing the app's visual language.
 
 // Progressive disclosure: core columns always show; the rest reveal as the viewport widens.
@@ -32,8 +35,6 @@ const COL = {
   cloud: "hidden lg:table-cell",
   vis: "hidden lg:table-cell",
 } as const;
-
-const dayKey = (iso: string) => iso.slice(0, 10);
 
 // FUENF Stunden zuerst, und jeder Klick legt fuenf nach — nicht mehr 24 und dann alle 48.
 //
@@ -55,10 +56,7 @@ export function HourlyTable() {
   if (loading || !forecast) return <Skeleton className="h-[240px] rounded-3xl glass" />;
 
   const ht = hourlyTableStrings(code);
-  const now = new Date(forecast.current.time).getTime();
-  const hours = forecast.hourly
-    .filter((h) => new Date(h.time).getTime() >= now - 3600_000)
-    .slice(0, 48);
+  const { hours, jetztIdx } = stundenFenster(forecast.hourly, forecast.current.time, 48);
   if (hours.length === 0) return null;
 
   // `shown` bleibt ein PRAEFIX von `hours` — daran haengt die Tagestrennung darunter, die auf
@@ -74,15 +72,18 @@ export function HourlyTable() {
     humidity: t("m.humidity"), cloud: t("m.cloud"), visibility: t("m.visibility"), uv: t("m.uvIndex"),
   };
   const csvHeader = hourlyCsvHeader({ time: ht.time, temp: ht.temp, ...L });
-  const csvRows = hourlyCsvRows(hours);
 
   const timeCell = (iso: string, isNow: boolean) =>
     isNow ? t("lbl.now") : fmtZoned(iso, tag, { hour: "2-digit", minute: "2-digit" }, forecast.timezone);
   const dayLabel = (iso: string) =>
     fmtZoned(iso, tag, { weekday: "long", day: "numeric", month: "long" }, forecast.timezone);
 
+  const { temp: degreeUnit, speed: windUnit, distance: visibilityUnit } = unitsFor(units, tag);
+  const rainUnit = precipUnit(units, tag);
+  const shownDays = shown.map((h) => dayLabel(h.time));
+  const chances = shown.map((h) => precipitationChance(h.precipitationProbability));
   const th = (label: string, content: React.ReactNode, extra = "") => (
-    <th className={`py-2 pe-3 font-medium ${extra}`}>
+    <th scope="col" aria-label={label} className={`py-2 pe-3 font-medium ${extra}`}>
       <Tip label={label}><span className="cursor-help">{content}</span></Tip>
     </th>
   );
@@ -95,36 +96,39 @@ export function HourlyTable() {
             doppelt gerenderter Block (22.09.2026). */}
         <CardLabel>{t("home.d.hourly")}</CardLabel>
         {/* Export the FULL 48h (not just the expanded rows) as CSV / JSON / XML / PDF. */}
-        <HourlyExportMenu hours={hours} csvHeader={csvHeader} csvRows={csvRows} place={place.name} title={t("sec.hourly")} />
+        {!forecast.example && <HourlyExportMenu hours={hours} csvHeader={csvHeader} timezone={forecast.timezone} place={place.name}
+          placeLabel={localizedCity(place.name, code, place.countryCode)} />}
       </div>
-      <div className="-mx-1 overflow-x-auto px-1">
+      <div className="-mx-1 overflow-x-auto px-1 focus-visible:outline-2 focus-visible:outline-brand" role="region" aria-label={t("home.d.hourly")} tabIndex={0}>
         <table className="w-full text-start text-sm tabular-nums">
           <thead>
             <tr className="border-b border-strong text-[11px] font-medium text-ink-dim">
               {th(ht.time, ht.time)}
-              {th(ht.temp, "°")}
-              {th(L.feels, L.feels, COL.feels)}
+              {th(ht.temp + " (" + degreeUnit + ")", <bdi dir="ltr">{degreeUnit}</bdi>)}
+              {th(L.feels + " (" + degreeUnit + ")", L.feels, COL.feels)}
               {th(L.rainChance, <span className="inline-flex items-center gap-1"><Droplets className="size-3.5" />%</span>)}
-              {th(L.precip, "mm")}
-              {th(L.wind, <WindIcon className="size-3.5" />, COL.wind)}
-              {th(L.gusts, L.gusts, COL.gusts)}
-              {th(L.pressure, <Gauge className="size-3.5" />, COL.pressure)}
+              {th(L.precip + " (" + rainUnit + ")", <bdi dir="ltr">{rainUnit}</bdi>)}
+              {th(L.wind + " (" + windUnit + ")", <WindIcon className="size-3.5" />, COL.wind)}
+              {th(L.gusts + " (" + windUnit + ")", L.gusts, COL.gusts)}
+              {th(L.pressure + " (hPa)", <Gauge className="size-3.5" />, COL.pressure)}
               {th(L.humidity, <Droplets className="size-3.5" />, COL.humidity)}
               {th(L.cloud, <Cloud className="size-3.5" />, COL.cloud)}
-              {th(L.visibility, <Eye className="size-3.5" />, COL.vis)}
+              {th(L.visibility + " (" + visibilityUnit + ")", <Eye className="size-3.5" />, COL.vis)}
               {th(L.uv, "UV", COL.uv)}
             </tr>
           </thead>
           <tbody>
             {shown.map((h, i) => {
-              const isNow = i === 0;
-              const newDay = i > 0 && dayKey(h.time) !== dayKey(shown[i - 1].time);
+              const isNow = i === jetztIdx;
+              const newDay = i === 0 || shownDays[i] !== shownDays[i - 1];
+              const temp = isNow && Number.isFinite(forecast.current.temperature) ? forecast.current.temperature : h.temperature;
+              const chance = chances[i];
               return (
                 <Fragment key={h.time}>
-                  {(isNow || newDay) && (
+                  {newDay && (
                     <tr>
                       <td colSpan={12} className="pb-1 pt-3 text-[11px] font-semibold text-brand">
-                        {dayLabel(h.time)}
+                        {shownDays[i]}
                       </td>
                     </tr>
                   )}
@@ -133,19 +137,19 @@ export function HourlyTable() {
                     <td className="py-1.5 pe-3">
                       <span className="inline-flex items-center gap-1.5">
                         <WeatherIcon code={h.weatherCode} isDay={h.isDay} className="size-4" />
-                        <span className="font-semibold text-ink">{fmtTemp(h.temperature, units, true, tag)}</span>
+                        <span className="font-semibold text-ink"><bdi dir="ltr">{fmtTemp(temp, units, true, tag)}</bdi></span>
                       </span>
                     </td>
                     <td className={`py-1.5 pe-3 text-ink-soft ${COL.feels}`}>{fmtTemp(h.apparentTemperature, units, true, tag)}</td>
-                    <td className="py-1.5 pe-3 text-brand">{fmtNum(Math.round(effectivePop(h.precipitationProbability, h.weatherCode, h.precipitation)), tag)}%</td>
-                    <td className="py-1.5 pe-3 text-ink-soft">{h.precipitation >= 0.1 ? h.precipitation.toFixed(1) : "–"}</td>
+                    <td className="py-1.5 pe-3 text-brand"><bdi dir="ltr">{chance.estimated ? "≈" : ""}{formatPrecipitationProbability(chance.value, tag)}</bdi></td>
+                    <td className="py-1.5 pe-3 text-ink-soft">{h.precipitation >= 0.1 ? <bdi dir="ltr">{fmtPrecip(h.precipitation, units, tag)}</bdi> : "–"}</td>
                     <td className={`py-1.5 pe-3 text-ink-soft ${COL.wind}`}>{fmtSpeed(h.windSpeed, units, tag)}</td>
                     <td className={`py-1.5 pe-3 text-ink-soft ${COL.gusts}`}>{fmtSpeed(h.windGusts, units, tag)}</td>
                     <td className={`py-1.5 pe-3 text-ink-soft ${COL.pressure}`}>{h.pressure ? fmtNum(Math.round(h.pressure), tag) : "–"}</td>
-                    <td className={`py-1.5 pe-3 text-ink-soft ${COL.humidity}`}>{fmtNum(Math.round(h.humidity), tag)}%</td>
-                    <td className={`py-1.5 pe-3 text-ink-soft ${COL.cloud}`}>{fmtNum(Math.round(h.cloudCover), tag)}%</td>
-                    <td className={`py-1.5 pe-3 text-ink-soft ${COL.vis}`}>{h.visibility == null ? "–" : `${Math.round(h.visibility / 1000)} km`}</td>
-                    <td className="py-1.5 text-ink-soft">{Math.round(h.uvIndex)}</td>
+                    <td className={`py-1.5 pe-3 text-ink-soft ${COL.humidity}`}>{fmtPercent(Math.round(h.humidity), tag)}</td>
+                    <td className={`py-1.5 pe-3 text-ink-soft ${COL.cloud}`}>{fmtPercent(Math.round(h.cloudCover), tag)}</td>
+                    <td className={`py-1.5 pe-3 text-ink-soft ${COL.vis}`}>{h.visibility == null ? "–" : fmtNum(toDistance(h.visibility / 1000, units), tag)}</td>
+                    <td className={`py-1.5 text-ink-soft ${COL.uv}`}>{fmtNum(Math.round(h.uvIndex), tag)}</td>
                   </tr>
                 </Fragment>
               );
@@ -153,6 +157,9 @@ export function HourlyTable() {
           </tbody>
         </table>
       </div>
+      {chances.some((chance) => chance.estimated) && (
+        <p className="mt-2 text-xs leading-relaxed text-ink-soft">{t("home.rainEstimate")}</p>
+      )}
       {hours.length > SCHRITT && (
         // Solange noch Stunden fehlen, legt der Knopf fuenf nach; sind alle da, faltet er die
         // Tabelle wieder auf fuenf zusammen. `open` sagt genau das: offen ist sie erst, wenn

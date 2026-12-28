@@ -7,15 +7,15 @@ import { useLocale } from "@/lib/i18n";
 import { numRange } from "@/lib/i18n-punctuation";
 import { useAirQuality } from "@/lib/hooks";
 import {
-  bestOutdoorWindow,
-  hourlyOutdoor,
   outdoorScore,
   recommendations,
   type CopilotContext,
   type Recommendation,
 } from "@/lib/copilot-engine";
 import { pollenReading } from "@/lib/copilot-i18n";
+import { currentAirAvailable, currentPollenAvailable } from "@/lib/air-availability";
 import { weatherInfo } from "@/lib/weather-codes";
+import { nextHoursBrief } from "@/lib/next-hours-brief";
 import { fmtZoned } from "@/lib/units";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Gauge } from "@/components/ui/Gauge";
@@ -47,7 +47,7 @@ export function CopilotRecommendations({ showSun = true, pollenElsewhere = false
   const { t, code, tag } = useLocale();
   const { data: air } = useAirQuality(place.latitude, place.longitude);
 
-  if (!forecast) {
+  if (!forecast || forecast.example) {
     return <Skeleton className="h-[520px] rounded-3xl glass" />;
   }
   const ctx: CopilotContext = { place, forecast, air, units, lang: code };
@@ -57,12 +57,11 @@ export function CopilotRecommendations({ showSun = true, pollenElsewhere = false
 
   // Hourly outdoor-suitability + the best window today — a data-only strip
   // (numbers, colors, Intl-localized hours), so no new translation strings.
-  const hours = hourlyOutdoor(ctx, 14);
-  const best = bestOutdoorWindow(hours, 3);
+  const best = nextHoursBrief(forecast)?.window;
   // Location-local clocks, correct across the viewer's browser zone (fmtZoned).
   // Omitting hour12 lets Intl emit the locale's own spoken hour label so the bare
   // "19" reads clearly as a clock time — de "19 Uhr", fr "19 h", en "7 PM", etc.
-  const fmtH = (iso: string) => fmtZoned(iso, tag, { hour: "numeric" }, forecast.timezone);
+  const fmtH = (iso: string) => fmtZoned(iso, tag, { hour: "2-digit", minute: "2-digit" }, forecast.timezone);
   const fmtClock = (iso: string) => fmtZoned(iso, tag, { hour: "numeric", minute: "2-digit" }, forecast.timezone);
 
   // Sun window today (sunrise → now → sunset) — data only.
@@ -88,8 +87,8 @@ export function CopilotRecommendations({ showSun = true, pollenElsewhere = false
   let sevHealth = 0;
   if (cur.uvIndex >= 9 || cur.temperature >= 35 || cur.temperature <= -10) sevHealth = 2;
   else if (cur.uvIndex >= 6 || cur.temperature >= 32 || cur.temperature <= -5) sevHealth = 1;
-  if (air && air.aqi > 150) sevHealth = 2;
-  else if (air && air.aqi > 100) sevHealth = Math.max(sevHealth, 1);
+  if (currentAirAvailable(air) && air.aqi > 150) sevHealth = 2;
+  else if (currentAirAvailable(air) && air.aqi > 100) sevHealth = Math.max(sevHealth, 1);
   let sevAllergy = 0;
   if (air) {
     const grains = Object.values(air.pollen as Record<string, number | undefined>).map((v) => v ?? 0);
@@ -112,7 +111,7 @@ export function CopilotRecommendations({ showSun = true, pollenElsewhere = false
     //     Luftkarte zeigt unter einem Korn nichts, und diese Zeile waere trotzdem weg
     //     (gemessen fuer Marburg am 27.09.2026: Graeser 0,2, Beifuss 0,3).
     .filter(
-      (g) => !(g.key === "allergy" && pollenElsewhere && g.sev === 0 && pollenReading(code, air?.pollen) !== null),
+      (g) => !(g.key === "allergy" && pollenElsewhere && currentPollenAvailable(air) && g.sev === 0 && pollenReading(code, air?.pollen) !== null),
     )
     .sort((a, b) => b.sev - a.sev);
   // Groups with nothing to report. They keep their place in the card, not their own frame.
@@ -130,7 +129,7 @@ export function CopilotRecommendations({ showSun = true, pollenElsewhere = false
         <CardLabel>{t("cop.outdoor")}</CardLabel>
         {/* Always-on radar sweep behind the score gauge — ambient motion (like radar)
             while the card is displayed, reduced-motion-safe. Scoped to THIS gauge. */}
-        <div className="relative mt-2 inline-grid place-items-center">
+        <div className="relative mt-2 inline-grid max-w-full place-items-center">
           <span className="gauge-radar" style={{ "--gauge-accent": scoreColor } as React.CSSProperties} aria-hidden="true" />
           <Gauge
             value={score}
@@ -139,6 +138,7 @@ export function CopilotRecommendations({ showSun = true, pollenElsewhere = false
             label={`${score}`}
             labelNode={<CountUp value={score} format={(n) => `${Math.round(n)}`} />}
             sublabel={t("cop.outOf100")}
+            sublabelBelow
             name={t("cop.outdoor")}
             tip={{
               label: t("cop.outdoor"),
@@ -160,10 +160,8 @@ export function CopilotRecommendations({ showSun = true, pollenElsewhere = false
             muss. Was das Diagramm als EINZIGES wirklich sagte, steht jetzt als Zeile darunter:
             wann es heute am besten ist. */}
         {best && (
-          <p className="mt-2 text-center text-[11px] text-ink-dim">
-            {t("sec.bestToday")} · <span className="tnum">{numRange(fmtH(best.startTime), fmtH(best.endTime), tag)}</span> ·{" "}
-            <span className="font-semibold" style={{ color: scoreHue(best.score) }}>{best.score}</span>
-            <span className="text-ink-dim">/100</span>
+          <p data-best-weather-window className="mt-2 text-center text-xs text-ink-dim">
+            {t("nav.bestWeather")} · <bdi dir="ltr" className="tnum">{numRange(fmtH(best.start), fmtH(best.end), tag)}</bdi>
           </p>
         )}
       </GlassCard>
@@ -218,7 +216,7 @@ export function CopilotRecommendations({ showSun = true, pollenElsewhere = false
           Quiet groups now share ONE card, one line each: the group's own name and the headline
           of its first recommendation. Nothing is hidden — the same words, without four frames
           around them — and no new string was invented for it. */}
-      {quiet.length > 0 && <QuietGroups groups={quiet} accent={ACCENTS.good} spanClass={quietSpan(1 + (showSun && sunValid && day0 ? 1 : 0) + groups.filter((g) => g.sev > 0).length)} />}
+      {quiet.length > 0 && <QuietGroups groups={quiet} accent={quiet.some(g => g.recs.some(r => r.status === "unknown")) ? ACCENTS.info : ACCENTS.good} spanClass={quietSpan(1 + (showSun && sunValid && day0 ? 1 : 0) + groups.filter((g) => g.sev > 0).length)} />}
     </div>
     </div>
   );

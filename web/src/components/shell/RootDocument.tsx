@@ -19,6 +19,7 @@ import type { ReactNode } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import "@/app/globals.css";
 import { Providers } from "@/components/shell/Providers";
+import { controlledWeatherUi } from "@/lib/server/controlled-weather";
 import { AppShell } from "@/components/shell/AppShell";
 import { SeoFooter } from "@/components/seo/SeoFooter";
 import { LocaleRedirect } from "@/components/seo/LocaleRedirect";
@@ -170,7 +171,7 @@ export function RootDocument({
             and this one is needed for SSR anyway (the island can only be read from the DOM,
             which does not exist during the server render). */}
         <RouteDictProvider locale={seedLocale ?? "en"} dict={dict}>
-          <Providers>
+          <Providers controlledWeather={controlledWeatherUi}>
             {/* On an EN SEO route, sends SEO-language visitors to the localized /<lang>/
                 route (title + body in their language); no-ops elsewhere + for Googlebot. */}
             <LocaleRedirect />

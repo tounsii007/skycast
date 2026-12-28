@@ -143,3 +143,18 @@ committed file. German setup guide: `ANLEITUNG.md` §5.
 
 > Built as a keyless, runnable foundation — clone, `npm install`, `npm run dev`,
 > and every panel shows live weather for anywhere on Earth.
+
+
+## Isolated local review
+
+`npm run preview:local` serves a labelled sample preview on localhost:3005 with
+its sample backend on loopback port 3006. This is local development validation,
+not production-mode or live-data acceptance. Use `npm run audit:local` for the
+browser review and `npm run audit:offline` for the isolated service-worker check.
+`npm run check:release` checks the four application-version fields.
+
+Run `npm run typecheck` for a clean TypeScript check with a 4 GiB heap ceiling.
+Vitest uses one worker by default because individual suites load the full place
+index; larger builders can override this with `npm test -- --maxWorkers=2`.
+The isolated preview defaults to a 6 GiB heap ceiling to avoid Next restarting
+mid-review. An explicit heap limit in `NODE_OPTIONS` takes precedence.

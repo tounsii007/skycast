@@ -29,6 +29,7 @@ import { usePathname } from "next/navigation";
 import { ChevronLeft, ChevronRight, Check, FileText, Info, Loader2, LocateFixed, Mail, Menu, Moon, ShieldCheck, Sun, Thermometer, X, type LucideIcon } from "lucide-react";
 import { NavIcon } from "./NavIcon";
 import { useLocale, LOCALES, REVIEWED_LOCALES } from "@/lib/i18n";
+import { reviewCopy } from "@/lib/review-copy";
 import { useLocation } from "@/lib/location-context";
 import { useTheme } from "@/lib/theme-context";
 import { useGeolocate } from "@/lib/use-geolocate";
@@ -63,8 +64,9 @@ export function TopBarMenu() {
   const panelRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelId = useId();
+  const restoreLanguageRow = useRef(false);
 
-  const menuLabel = t("nav.more");
+  const menuLabel = reviewCopy(code).settings;
   const locating = status === "locating";
   const isDark = mounted ? resolved === "dark" : true;
   const themeLabel = themeActionLabel(code, isDark);
@@ -72,6 +74,7 @@ export function TopBarMenu() {
   const close = () => {
     setOpen(false);
     setView("root");
+    restoreLanguageRow.current = false;
     triggerRef.current?.focus();
   };
 
@@ -81,7 +84,13 @@ export function TopBarMenu() {
   useEffect(() => {
     if (!open) return;
     const id = window.setTimeout(() => {
-      panelRef.current?.querySelector<HTMLElement>("button,a[href]")?.focus();
+      const target = view === "language"
+        ? panelRef.current?.querySelector<HTMLElement>('[role="menuitemradio"][aria-checked="true"]')
+        : restoreLanguageRow.current
+          ? panelRef.current?.querySelector<HTMLElement>('[data-language-trigger]')
+          : null;
+      (target ?? panelRef.current?.querySelector<HTMLElement>('[role^="menuitem"]:not([disabled])'))?.focus();
+      restoreLanguageRow.current = false;
     }, 0);
     return () => window.clearTimeout(id);
   }, [open, view]);
@@ -94,7 +103,7 @@ export function TopBarMenu() {
       if (e.key !== "Escape") return;
       e.preventDefault();
       // Aus der Sprachliste erst eine Ebene zurück, dann zu.
-      if (view === "language") setView("root");
+      if (view === "language") { restoreLanguageRow.current = true; setView("root"); }
       else close();
     };
     window.addEventListener("keydown", onKey);
@@ -109,7 +118,7 @@ export function TopBarMenu() {
     const search = typeof window !== "undefined" ? window.location.search : "";
     const target = localeUrlForLang(here, c);
     if (typeof window !== "undefined" && target !== here) {
-      window.location.assign(target + search);
+      window.location.assign(target + search + window.location.hash);
       return; // die Seite geht ohnehin weg
     }
     close();
@@ -129,7 +138,7 @@ export function TopBarMenu() {
       <button
         ref={triggerRef}
         type="button"
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => { if (open) close(); else setOpen(true); }}
         aria-label={menuLabel}
         aria-haspopup="menu"
         aria-expanded={open}
@@ -146,12 +155,40 @@ export function TopBarMenu() {
             ref={panelRef}
             id={panelId}
             role="menu"
+            tabIndex={view === "root" ? 0 : undefined}
             aria-label={menuLabel}
+            onKeyDown={(event) => {
+              const items = Array.from(panelRef.current?.querySelectorAll<HTMLElement>('[role^="menuitem"]:not([disabled])') ?? []);
+              const current = items.indexOf(document.activeElement as HTMLElement);
+              let next: HTMLElement | undefined;
+              if (event.key === "ArrowDown") next = items[(current + 1) % items.length];
+              if (event.key === "ArrowUp") next = items[current < 0 ? items.length - 1 : (current - 1 + items.length) % items.length];
+              if (event.key === "Home") next = items[0];
+              if (event.key === "End") next = items.at(-1);
+              const backKey = getComputedStyle(event.currentTarget).direction === "rtl" ? "ArrowRight" : "ArrowLeft";
+              if (event.key === backKey && view === "language") {
+                event.preventDefault(); restoreLanguageRow.current = true; setView("root"); return;
+              }
+              if (event.key === "Tab") { close(); return; }
+              if (event.key.length === 1 && event.key.trim() && !event.ctrlKey && !event.altKey && !event.metaKey) {
+                const key = event.key.toLocaleLowerCase(code);
+                const ordered = [...items.slice(current + 1), ...items.slice(0, current + 1)];
+                next = ordered.find((item) => (item.getAttribute("aria-label") ?? item.textContent ?? "").trim().toLocaleLowerCase(code).startsWith(key));
+              }
+              if (next) {
+                event.preventDefault();
+                next.focus({ preventScroll: true });
+                next.scrollIntoView?.({ block: "nearest", inline: "nearest" });
+              }
+            }}
             // Auf schmalen Geräten am VIEWPORT verankert, nicht am Knopf: ein
             // knopfverankertes Panel wächst nach links aus dem Bild heraus und wird von
             // body{overflow-x:hidden} abgeschnitten — dieselbe Falle, die die Sprachliste
             // vorher schon hatte. Ab md sitzt es wieder am Knopf.
-            className="fixed end-3 top-[60px] z-50 w-[min(92vw,20rem)] rounded-2xl border border-border bg-menu p-1.5 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.85)] backdrop-blur-2xl md:absolute md:end-0 md:top-[46px]"
+            className={cn(
+              "fixed end-3 top-[calc(60px+env(safe-area-inset-top,0px))] z-50 max-h-[calc(100dvh-76px-env(safe-area-inset-top,0px)-env(safe-area-inset-bottom,0px))] w-[min(92vw,20rem)] rounded-2xl border border-border bg-menu p-1.5 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.85)] backdrop-blur-2xl md:absolute md:end-0 md:top-[46px]",
+              view === "root" ? "overflow-y-auto overscroll-contain" : "flex flex-col overflow-hidden",
+            )}
           >
             {view === "root" ? (
               <>
@@ -159,6 +196,7 @@ export function TopBarMenu() {
                 <button
                   type="button"
                   role="menuitem"
+                  tabIndex={-1}
                   className={ROW}
                   disabled={locating}
                   aria-busy={locating}
@@ -179,9 +217,10 @@ export function TopBarMenu() {
                 <button
                   type="button"
                   role="menuitem"
+                  tabIndex={-1}
+                  data-language-trigger
                   className={ROW}
                   onClick={() => setView("language")}
-                  aria-haspopup="listbox"
                 >
                   <span className="grid size-7 shrink-0 place-items-center rounded-[9px] bg-veil" aria-hidden="true">
                     <Flag code={locale.country} className="text-base" />
@@ -196,6 +235,7 @@ export function TopBarMenu() {
                 <button
                   type="button"
                   role="menuitemradio"
+                  tabIndex={-1}
                   aria-checked={units === "imperial"}
                   aria-label={units === "metric" ? t("aria.toFahrenheit") : t("aria.toCelsius")}
                   className={ROW}
@@ -203,9 +243,11 @@ export function TopBarMenu() {
                 >
                   <NavIcon icon={Thermometer} tone="brand" size="sm" />
                   <span className="flex-1" aria-hidden="true">
-                    <span className={units === "metric" ? "font-semibold text-ink" : ""}>°C</span>
-                    <span className="mx-1.5 text-ink-dim">/</span>
-                    <span className={units === "imperial" ? "font-semibold text-ink" : ""}>°F</span>
+                    <bdi dir="ltr">
+                      <span className={units === "metric" ? "font-semibold text-ink" : ""}>°C</span>
+                      <span className="mx-1.5 text-ink-dim">/</span>
+                      <span className={units === "imperial" ? "font-semibold text-ink" : ""}>°F</span>
+                    </bdi>
                   </span>
                 </button>
 
@@ -213,6 +255,7 @@ export function TopBarMenu() {
                 <button
                   type="button"
                   role="menuitemcheckbox"
+                  tabIndex={-1}
                   aria-checked={!isDark}
                   className={ROW}
                   onClick={toggleTheme}
@@ -228,6 +271,7 @@ export function TopBarMenu() {
                     key={it.href}
                     href={localePath(it.href, code)}
                     role="menuitem"
+                    tabIndex={-1}
                     onClick={close}
                     className={ROW}
                   >
@@ -238,21 +282,23 @@ export function TopBarMenu() {
               </>
             ) : (
               <>
-                <button type="button" className={cn(ROW, "font-semibold text-ink")} onClick={() => setView("root")}>
+                <button type="button" role="menuitem" tabIndex={-1} className={cn(ROW, "shrink-0 font-semibold text-ink")} onClick={() => { restoreLanguageRow.current = true; setView("root"); }}>
                   <ChevronLeft className="size-4 shrink-0 text-ink-dim rtl:rotate-180" aria-hidden="true" />
                   <span className="flex-1 truncate">{t("lbl.language")}</span>
                 </button>
                 <ul
-                  role="listbox"
+                  role="group"
                   aria-label={t("lbl.language")}
-                  className="mt-1 max-h-[min(60vh,26rem)] overflow-y-auto overscroll-contain"
+                  tabIndex={0}
+                  className="mt-1 min-h-0 flex-auto max-h-[min(60dvh,26rem)] overflow-y-auto overscroll-contain"
                 >
                   {LOCALES.map((l) => (
-                    <li key={l.code}>
+                    <li key={l.code} role="none">
                       <button
                         type="button"
-                        role="option"
-                        aria-selected={l.code === code}
+                        role="menuitemradio"
+                        tabIndex={-1}
+                        aria-checked={l.code === code}
                         onClick={() => commitLang(l.code)}
                         className={cn(ROW, l.code === code && "bg-veil text-ink")}
                       >

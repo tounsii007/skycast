@@ -46,9 +46,6 @@ export function ActivityGuide({ activity, lang = "en", act }: { activity: Activi
       <p className="text-sm leading-relaxed text-ink-soft">
         {sub(M.lead, { act, ...band, factor: factorNoun(d.dominant) }, lang)}
       </p>
-      {M[`nuance.${activity}`] && (
-        <p className="text-sm leading-relaxed text-ink-dim">{M[`nuance.${activity}`]}</p>
-      )}
       <ul className="space-y-1.5">
         {d.factors.map((f) => (
           <li key={f} className="flex gap-2 text-sm text-ink-dim">

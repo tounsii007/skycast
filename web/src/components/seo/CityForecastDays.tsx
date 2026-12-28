@@ -7,6 +7,7 @@
 // temperature curve (with a feels-like overlay) + precip-probability bars when hourly data
 // reaches that far, plus a stat grid (feels-like, wind+gusts, UV, humidity, cloud, sun times,
 // daylight). Reduced-motion-safe via the global MotionConfig.
+import { formatPrecipitationProbability } from "@/lib/precipitation-probability";
 import { AnimatePresence, m as motion } from "framer-motion";
 import { Clock, Cloud, Droplet, Droplets, SunMedium, Sunrise, Sunset, Wind } from "lucide-react";
 import { useState } from "react";
@@ -25,7 +26,7 @@ export interface DayHours {
   labels: string[];
   temps: number[];
   feels: number[];
-  precipProb: number[];
+  precipProb: Array<number | null>;
   humidity: number[];
   cloud: number[];
 }
@@ -38,7 +39,7 @@ export interface DayDetail {
   tempMin: number;
   tempMax: number;
   precipSum: number;
-  precipProb: number;
+  precipProb: number | null;
   uvMax: number;
   windMin: number;
   windMax: number;
@@ -107,9 +108,9 @@ export function CityForecastDays({ days, labels, kmh, tag }: { days: DayDetail[]
                 <Wind className="size-3 shrink-0" aria-hidden="true" />
                 {numRange(fmtNum(round(d.windMin), tag), fmtNum(round(d.windMax), tag), tag)} {kmh}
               </span>
-              <span className={`tnum ms-auto inline-flex w-11 shrink-0 items-center justify-end gap-0.5 text-xs sm:ms-0 ${d.precipProb >= 30 ? "text-brand" : "text-ink-dim"}`}>
+              <span className={`tnum ms-auto inline-flex w-11 shrink-0 items-center justify-end gap-0.5 text-xs sm:ms-0 ${(d.precipProb ?? 0) >= 30 ? "text-brand" : "text-ink-dim"}`}>
                 <Droplet className="size-3 shrink-0" aria-hidden="true" />
-                {fmtNum(round(d.precipProb), tag)}%
+                {formatPrecipitationProbability(d.precipProb, tag)}
               </span>
               {/* The day's span on the fortnight's scale, from sm up (a phone row has no room): the
                   shape of the whole list reads down the column without opening a single day.
@@ -195,7 +196,7 @@ function DayPanel({ d, labels, kmh, tag, left, width }: { d: DayDetail; labels: 
               tip={(i) => ({ label: h.labels[i], value: `${fmtNum(round(h.temps[i]), tag)}°`, sub: `${labels.feelsLike} ${fmtNum(round(h.feels[i]), tag)}°`, accent: tempColor(h.temps[i]) })}
             />
           </div>
-          {h.precipProb.some((p) => p > 0) && (
+          {h.precipProb.some((p) => p != null) && (
             <div className="flex items-center gap-2">
               <Droplet className="size-3 shrink-0 text-brand" aria-hidden="true" />
               <div className="min-w-0 flex-1">
@@ -204,8 +205,8 @@ function DayPanel({ d, labels, kmh, tag, left, width }: { d: DayDetail; labels: 
                   max={100}
                   height={28}
                   color="var(--brand)"
-                  ariaLabel={fmtPercent(round(d.precipProb), tag)}
-                  tip={(i) => ({ label: h.labels[i], value: fmtPercent(round(h.precipProb[i]), tag), accent: "var(--brand)" })}
+                  ariaLabel={formatPrecipitationProbability(d.precipProb, tag)}
+                  tip={(i) => ({ label: h.labels[i], value: formatPrecipitationProbability(h.precipProb[i], tag), accent: "var(--brand)" })}
                 />
               </div>
             </div>
@@ -218,7 +219,7 @@ function DayPanel({ d, labels, kmh, tag, left, width }: { d: DayDetail; labels: 
         {feelsLo !== null && feelsHi !== null && (
           <Stat icon={SunMedium} value={feelsLo === feelsHi ? `${fmtNum(feelsLo, tag)}°` : `${numRange(fmtNum(feelsLo, tag), fmtNum(feelsHi, tag), tag)}°`} caption={labels.feelsLike} />
         )}
-        <Stat icon={Droplets} value={`${fmtNum(d.precipSum, tag, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} mm`} caption={fmtPercent(round(d.precipProb), tag)} />
+        <Stat icon={Droplets} value={`${fmtNum(d.precipSum, tag, { minimumFractionDigits: 1, maximumFractionDigits: 1 })} mm`} caption={formatPrecipitationProbability(d.precipProb, tag)} />
         <Stat icon={Wind} value={`${numRange(fmtNum(round(d.windMin), tag), fmtNum(round(d.windMax), tag), tag)} ${kmh}`} caption={labels.wind} />
         <Stat icon={SunMedium} value={`${fmtNum(round(d.uvMax), tag)}`} caption={labels.uv} />
         {humAvg !== null && <Stat icon={Droplet} value={fmtPercent(humAvg, tag)} caption={labels.humidity} />}

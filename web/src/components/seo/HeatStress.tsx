@@ -101,7 +101,7 @@ export async function HeatStress({ city, lang }: { city: City; lang: PageLang; s
   if (!data || !hasHeatStressData(data)) {
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
-        <ViewTitle view="heatstress" title={p("h1", { city: cityLabel, country })} summary={p("unavailable")} />
+        <ViewTitle view="heatstress" title={p("h1", { city: cityLabel, country })} summary={p("unavailable")} examplePlace={{ latitude: city.lat, longitude: city.lon, timezone: city.timezone }} />
       </div>
     );
   }

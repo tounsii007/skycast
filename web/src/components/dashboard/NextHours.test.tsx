@@ -80,7 +80,7 @@ describe("NextHoursPrecipCard", () => {
   it("erscheint, sobald Regen wahrscheinlich ist", () => {
     forecastState = { forecast: fixture(85), loading: false };
     zeigeRegen();
-    expect(screen.getByText("85")).toBeInTheDocument();
+    expect(screen.getByText("85%")).toBeInTheDocument();
     expect(screen.getByText(/rain chance/i)).toBeInTheDocument();
   });
 

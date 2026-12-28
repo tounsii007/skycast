@@ -1,11 +1,13 @@
 "use client";
 
+import { formatPrecipitationProbability, peakPrecipitationProbability } from "@/lib/precipitation-probability";
+import { useId } from "react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
-import { fmtNum, fmtPercent, fmtTemp, fmtZoned, tempInk } from "@/lib/units";
+import { fmtPercent, fmtTemp, fmtZoned } from "@/lib/units";
 import { hotCls, hotStyle } from "@/lib/hot";
-import { localizedCondition, effectivePop } from "@/lib/weather-codes";
+import { localizedCondition, precipitationChance } from "@/lib/weather-codes";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { BarSeries } from "@/components/ui/BarSeries";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -105,18 +107,20 @@ export function NextHoursTempCard() {
 const REGENRISIKO_SCHWELLE = 75;
 
 export function NextHoursPrecipCard() {
+  const estimateId = useId();
   const { forecast, loading } = useForecastData();
   const { t, tag, code } = useLocale();
   if (loading || !forecast) return null;
   const hours = forwardHours(forecast, 24);
   if (!hours.length) return null;
-  // Show a code-derived probability when the upstream reports 0 for a rainy/snowy hour
-  // (Open-Meteo drops POP past ~7 days; MET Norway ships none) — never "0%" while it rains.
-  const pop = hours.map((h) => effectivePop(h.precipitationProbability, h.weatherCode, h.precipitation));
-  const peak = pop.length ? Math.max(...pop) : 0;
+  const chances = hours.map((h) => precipitationChance(h.precipitationProbability));
+  const pop = chances.map((chance) => chance.value);
+  const peak = peakPrecipitationProbability(pop);
+  const peakEstimated = !chances.some((chance) => chance.value === peak && !chance.estimated);
+  const hasEstimates = chances.some((chance) => chance.estimated);
   // Gerundet geprueft, damit die Karte zu der Zahl passt, die sie ANZEIGT: bei 75,4 % stuende
   // sonst "75 %" ueber einer Karte, die es laut Regel gar nicht geben duerfte.
-  if (Math.round(peak) <= REGENRISIKO_SCHWELLE) return null;
+  if (peak == null || Math.round(peak) <= REGENRISIKO_SCHWELLE) return null;
   const labels = hours.map((h) => hourLabel(h.time, forecast.timezone, tag));
   return (
     <GlassCard edge="breathe" className="group flex flex-col">
@@ -124,8 +128,8 @@ export function NextHoursPrecipCard() {
           der Ansicht hat eines (21.09.2026). */}
       <CardLabel>{t("chart.precip")}</CardLabel>
       <div className="mt-2 flex items-end gap-2">
-        <span className="tnum text-3xl font-semibold text-ink">{fmtNum(Math.round(peak), tag)}</span>
-        <span className="mb-1 text-sm text-ink-soft">% {t("pro.storm.rainChance")}</span>
+        <span className="tnum text-3xl font-semibold text-ink"><bdi dir="ltr">{peakEstimated ? "≈" : ""}{fmtPercent(Math.round(peak), tag)}</bdi></span>
+        <span className="mb-1 text-sm text-ink-soft">{t("pro.storm.rainChance")}</span>
       </div>
       <BarSeries
         values={pop}
@@ -138,14 +142,16 @@ export function NextHoursPrecipCard() {
         // Enriched tooltip: time + rain-chance% + the hour's condition (localized, no new i18n).
         tip={(i) => ({
           label: labels[i],
-          value: fmtPercent(Math.round(pop[i]), tag),
+          value: (chances[i].estimated ? "≈" : "") + formatPrecipitationProbability(pop[i], tag),
           sub: localizedCondition(hours[i].weatherCode, code),
           accent: "#4cc9ff",
         })}
         tickEvery={6}
         tickLabel={(i) => labels[i] ?? ""}
         ariaLabel={t("chart.precip")}
+        describedBy={hasEstimates ? estimateId : undefined}
       />
+      {hasEstimates && <p id={estimateId} className="mt-2 text-xs leading-relaxed text-ink-soft">{t("home.rainEstimate")}</p>}
     </GlassCard>
   );
 }

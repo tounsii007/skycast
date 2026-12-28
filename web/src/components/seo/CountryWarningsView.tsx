@@ -6,6 +6,8 @@ import { countryName, countrySlug } from "@/lib/seo/place-format";
 import { countryCodeForSlug } from "@/lib/db/seo";
 import { MA } from "@/lib/warnings/sources/meteoalarm";
 import { getCountryWarningsCached } from "@/lib/seo/severe-country-server";
+import { WarningStatus } from "@/components/weather/WarningStatus";
+import { reviewCopy } from "@/lib/review-copy";
 import { severeStr, hasSevereLocale } from "@/lib/seo/severe-locales";
 import type { Severity } from "@/lib/warnings/types";
 import { localizeWarning } from "@/lib/warn-i18n";
@@ -60,16 +62,17 @@ export async function CountryWarningsView({ slug, lang }: { slug: string; lang: 
   const path = `/severe-weather/${cs}`;
   const s = (k: string, vars?: Record<string, string | number>) => severeStr(lang, k, vars);
   const num = (n: number) => fmtNum(n, bcp, { maximumFractionDigits: 0 });
-  const warns = await getCountryWarningsCached(cc);
+  const result = await getCountryWarningsCached(cc);
+  const warns = result.warnings;
 
   const bySev: Record<Severity, typeof warns> = { warning: [], watch: [], advisory: [] };
   for (const w of warns) bySev[w.severity].push(w);
   const SEV_LABEL: Record<Severity, string> = { warning: s("sevWarning"), watch: s("sevWatch"), advisory: s("sevAdvisory") };
 
-  const summary = warns.length ? s("summaryActive", { n: num(warns.length), country }) : s("summaryNone", { country });
+  const summary = result.status !== "ok" ? reviewCopy(lang).warningsUnavailable : warns.length ? s("summaryActive", { n: num(warns.length), country }) : s("summaryNone", { country });
   const faqs = [
     // Own answer instead of the page summary verbatim.
-    { q: s("faqQ1", { country }), a: warns.length ? s("faqA1", { country, n: num(warns.length) }) : s("faqA1none", { country }) },
+    { q: s("faqQ1", { country }), a: result.status !== "ok" ? summary : warns.length ? s("faqA1", { country, n: num(warns.length) }) : s("faqA1none", { country }) },
     { q: s("faqQ2", { country }), a: s("faqA2", { country }) },
     { q: s("faqQ3"), a: s("faqA3") },
   ];
@@ -109,7 +112,8 @@ export async function CountryWarningsView({ slug, lang }: { slug: string; lang: 
       {/* Derselbe Kopf wie jede Ansicht (ViewTitle: Menue-Symbol + h1), 22.09.2026. */}
       <ViewTitle view="severe" title={s("h1", { country })} />
 
-      <WarningsBoard
+      <WarningStatus {...result} lang={lang} />
+      {result.status === "ok" && <WarningsBoard
         clear={clear}
         statusColor={statusColor}
         statusTitle={clear ? s("noneTitle") : SEV_LABEL[topSev]}
@@ -117,7 +121,7 @@ export async function CountryWarningsView({ slug, lang }: { slug: string; lang: 
         total={warns.length}
         counts={boardCounts}
         groups={boardGroups}
-      />
+      />}
 
       <AdInArticle />
 

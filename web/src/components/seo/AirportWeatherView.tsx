@@ -124,7 +124,8 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
   const kindLabel = airportKindLabel(lang, a.kind);
   const profile = airportProfile(a.iata, lang, a.name);
 
-  const fc = await getForecastCached(a.lat, a.lon, await timezoneForCoords(a.lat, a.lon));
+  const timezone = await timezoneForCoords(a.lat, a.lon);
+  const fc = await getForecastCached(a.lat, a.lon, timezone);
 
   if (!fc || !hasForecastData(fc)) {
     const apName = localizedAirportName(a.name, lang, a.countryCode);
@@ -133,7 +134,8 @@ export async function AirportWeatherView({ iata, lang }: { iata: string; lang: P
       <div dir={rtl ? "rtl" : "ltr"} className="pb-6">
         <SetPagePlace name={`${label} (${a.iata})`} countryCode={a.countryCode} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
-        <ViewTitle view="airport" title={s("h1", { airport: label, iata: a.iata })} summary={s("fallbackBody")} />
+        <ViewTitle view="airport" title={s("h1", { airport: label, iata: a.iata })} summary={s("fallbackBody")}
+          examplePlace={{ latitude: a.lat, longitude: a.lon, timezone }} />
       </div>
     );
   }

@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { legalHubMetadata } from "@/lib/seo/legal-hub";
 import { SITE_URL } from "@/lib/site";
-import { selfHreflang, LANGUAGE_CLAIM } from "@/lib/seo/i18n-seo";
+
 import { jsonLdScript, trailLd } from "@/lib/seo/jsonld";
 import { CONTENT_EPOCH } from "@/lib/seo/lastmod";
 import { AboutView } from "@/components/seo/AboutView";
@@ -14,7 +14,7 @@ import { AboutExtra } from "@/components/seo/AboutExtra";
 import { LegalLinks } from "@/components/seo/LegalLinks";
 
 // Page-specific branded OG card (was the generic site card) via the /og/view generator.
-const ABOUT_OG = `${SITE_URL}/og/view?eyebrow=${encodeURIComponent("About")}&title=${encodeURIComponent("How Weathervio works")}&subtitle=${encodeURIComponent("Forecasting approach · sources · scoring methodology")}&k=brand`;
+
 
 export const metadata: Metadata = legalHubMetadata("about", "en");
 

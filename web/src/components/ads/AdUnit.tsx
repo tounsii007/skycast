@@ -87,7 +87,7 @@ export function AdUnit({ format, className, visibilityClassName }: Props) {
   }, [live, inView]);
 
   // Premium → no ads, ever.
-  if (isPremium) return null;
+  if (isPremium || process.env.NEXT_PUBLIC_LOCAL_PREVIEW === "1") return null;
 
   // Thin long-tail page → render nothing at all (not even the dev placeholder),
   // so an ad-free page looks genuinely ad-free while building.

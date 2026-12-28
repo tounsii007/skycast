@@ -1,5 +1,7 @@
 "use client";
 
+import { CityPicker } from "./CityPicker";
+import { reviewCopy } from "@/lib/review-copy";
 import { IconTile } from "@/components/ui/IconTile";
 import { ViewTitle } from "@/components/shell/ViewTitle";
 import { useState } from "react";
@@ -55,6 +57,8 @@ export function CompareHubView({ lang }: { lang?: string } = {}) {
   const router = useRouter();
   const t = hubStrings(code);
   const [busy, setBusy] = useState(false);
+  const [first, setFirst] = useState<GeoPlace | null>(null);
+  const [second, setSecond] = useState<GeoPlace | null>(null);
 
   const compareMyCity = () => {
     setBusy(true);
@@ -85,6 +89,14 @@ export function CompareHubView({ lang }: { lang?: string } = {}) {
 
       {/* Derselbe Kopf wie jede Ansicht (ViewTitle: Menue-Symbol + h1, die h1 zuerst im DOM), 22.09.2026. */}
       <ViewTitle view="compare" title={t("cmp.h1")} summary={t("cmp.intro")} />
+
+      <section className="grid gap-3 rounded-3xl glass p-4 sm:grid-cols-[1fr_1fr_auto]" aria-label={t("cmp.h1")}>
+        <CityPicker label={first ? localizedCity(first.name, code, first.countryCode) : reviewCopy(code).choosePlace + " ? 1"} flagCode={first?.countryCode} onSelect={setFirst} />
+        <CityPicker label={second ? localizedCity(second.name, code, second.countryCode) : reviewCopy(code).choosePlace + " ? 2"} flagCode={second?.countryCode} onSelect={setSecond} />
+        <button type="button" disabled={!first || !second || first.id === second.id} className="min-h-11 rounded-xl bg-brand px-4 text-on-brand disabled:opacity-50" onClick={() => {
+          if (first && second) router.push(localePath(`/weather-compare/${tokenFor(first.name, first.countryCode)}-vs-${tokenFor(second.name, second.countryCode)}`, code));
+        }}>{t("cmp.crumb")}</button>
+      </section>
 
       {/* Compare-your-location CTA */}
       <div className="flex flex-col items-start gap-3 rounded-3xl p-5 sm:flex-row sm:items-center sm:justify-between" style={{ background: "linear-gradient(135deg, color-mix(in srgb, var(--color-accent) 16%, transparent), color-mix(in srgb, var(--color-accent) 6%, transparent))", border: "1px solid color-mix(in srgb, var(--color-accent) 25%, transparent)" }}>

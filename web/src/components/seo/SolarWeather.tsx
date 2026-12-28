@@ -104,7 +104,7 @@ export async function SolarWeather({ city, lang }: { city: City; lang: PageLang;
   if (!data || !hasSolarData(data)) {
   return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
-        <ViewTitle view="solar" title={ps(lang, "solar.h1", { city: cityLabel, country })} summary={ps(lang, "solar.unavailable")} />
+        <ViewTitle view="solar" title={ps(lang, "solar.h1", { city: cityLabel, country })} summary={ps(lang, "solar.unavailable")} examplePlace={{ latitude: city.lat, longitude: city.lon, timezone: city.timezone }} />
       </div>
     );
   }

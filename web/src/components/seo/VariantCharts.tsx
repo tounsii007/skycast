@@ -16,7 +16,7 @@ const round = (n: number) => Math.round(n);
 const precipColor = (v: number) => `rgba(76, 201, 255, ${(0.3 + (0.55 * Math.min(v, 100)) / 100).toFixed(2)})`;
 
 /** Hourly (or daily) rain-probability bars — the practical "when will it rain". */
-export function PrecipBars({ values, labels, label }: { values: number[]; labels: string[]; label: string }) {
+export function PrecipBars({ values, labels, label }: { values: Array<number | null>; labels: string[]; label: string }) {
   return (
     <div className="mt-4">
       <div className="mb-1.5 text-xs font-medium text-ink-dim">{label}</div>

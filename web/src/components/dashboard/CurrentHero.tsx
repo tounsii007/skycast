@@ -15,8 +15,9 @@ import { weatherTheme } from "@/lib/weather/themes";
 import { useHeroImage } from "@/lib/images/use-hero";
 import { slugify } from "@/lib/slug";
 import { useMinuteClock } from "@/lib/use-minute-clock";
+import { ForecastAvailability } from "@/components/weather/ForecastAvailability";
 
-export function CurrentHero() {
+export function CurrentHero({ compact = false }: { compact?: boolean } = {}) {
   const { forecast, loading } = useForecastData();
   const { place, units } = useLocation();
   const { t, tag, code } = useLocale();
@@ -76,8 +77,19 @@ export function CurrentHero() {
   );
 
   if (loading || !forecast) {
-    return <Skeleton className="h-[260px] rounded-3xl glass-strong" />;
-  }
+    // Dieselben Mindesthoehen wie der echte Hero (WeatherHero: min-h-[320px]
+    // sm:470 lg:440 xl:500, Radius 28px) — mit festen 260px sprang die Seite beim
+    // Laden um bis zu 240px. Nur die kompakte Uebersicht ist wirklich ~260px hoch.
+    return (
+      <Skeleton
+        className={
+          compact
+            ? "h-[260px] rounded-[28px] glass-strong"
+            : "min-h-[320px] rounded-[28px] glass-strong sm:min-h-[470px] lg:min-h-[440px] xl:min-h-[500px]"
+        }
+      />
+    );
+  } 
 
   const c = forecast.current;
   const info = weatherInfo(c.weatherCode);
@@ -247,7 +259,7 @@ export function CurrentHero() {
   ].filter((m) => m.value !== "");
 
   return (
-    <div className="space-y-3 sm:space-y-4">
+    <div className="min-w-0 space-y-3 sm:space-y-4">
       {/* DERSELBE HERO WIE AUF DER ORTSSEITE (§43). Was hier frueher stand, war eine
           Glaskarte mit Ueberschrift, Symbol, Temperatur und einem Raster aus bis zu sieben
           Kacheln — dieselbe Information, aber in einer anderen Formensprache als die
@@ -261,7 +273,11 @@ export function CurrentHero() {
           erste Ansicht zu ueberladen (§1/§3). Die Werte selbst bleiben alle da; nur ihre
           Bilder nicht. Die Visualisierungen leben in MetricViz weiter und stehen den
           Fachansichten weiter zur Verfuegung. */}
+      {forecast.example && <ForecastAvailability forecast={forecast} lang={code} />}
       <WeatherHero
+        compact={compact}
+        mobileDetailsLabel={compact ? t("home.showWeatherDetails") : undefined}
+        mobileDetailsOpenLabel={compact ? t("home.hideWeatherDetails") : undefined}
         as="h2"
         // Die Flagge steht auf der Ortsseite vor dem Namen; ohne sie saehen die beiden
         // Flaechen an genau der Stelle verschieden aus, an der §43 sie gleich haben will.
@@ -292,7 +308,7 @@ export function CurrentHero() {
             v1.33.37 und ist auf Wunsch des Betreibers entfernt (21.09.2026): eine Aussage ueber
             die Vorhersagemodelle ist im Hero Nebensache. Die Ortsseite behaelt ihre
             ausfuehrliche Karte dazu weiter unten (ForecastConfidenceCard). */}
-        {sunNext && (
+        {sunNext && !compact && (
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
             <span className="inline-flex items-center gap-1.5 opacity-80" suppressHydrationWarning>
               <sunNext.Icon className="size-3.5 shrink-0" aria-hidden="true" />
@@ -301,6 +317,7 @@ export function CurrentHero() {
           </div>
         )}
       </WeatherHero>
+      {!forecast.example && <ForecastAvailability forecast={forecast} lang={code} />}
 
     </div>
   );

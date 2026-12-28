@@ -71,13 +71,12 @@ export function AdblockNotice() {
 
   return (
     <div
-      role="dialog"
-      aria-modal="false"
+      role="region"
       aria-label={t.title}
       // Sits above the floating mobile bottom-nav (bottom-3, ~64px) on small screens;
       // drops to bottom-3 on lg+ where the nav becomes a sidebar. Same anchor as the
       // cookie banner — but they never show together (gated on consent-chosen).
-      className="animate-rise fixed inset-x-0 bottom-[6.5rem] z-[55] px-3 md:bottom-3"
+      className="mx-auto w-full max-w-[75ch] px-4 pb-28 pt-4 md:pb-6"
     >
       {/* Tighter than the cookie card on purpose: little text, so the box stays compact
           (px-4/py-3.5 instead of p-4/p-5 — roughly a sixth less height). */}

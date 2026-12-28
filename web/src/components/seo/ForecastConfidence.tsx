@@ -66,7 +66,7 @@ export async function ForecastConfidence({ city, lang }: { city: City; lang: Pag
   if (!data || !hasEnsembleData(data)) {
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
-        <ViewTitle view="confidence" title={p("h1", { city: cityLabel, country })} summary={p("unavailable")} />
+        <ViewTitle view="confidence" title={p("h1", { city: cityLabel, country })} summary={p("unavailable")} examplePlace={{ latitude: city.lat, longitude: city.lon, timezone: city.timezone }} />
       </div>
     );
   }

@@ -1,3 +1,4 @@
+import { formatPrecipitationProbability } from "@/lib/precipitation-probability";
 import { ViewTitle } from "@/components/shell/ViewTitle";
 import type { Metadata } from "next";
 import { Suspense } from "react";
@@ -16,6 +17,7 @@ import { getClimateDirectCached } from "@/lib/seo/climate-cached";
 import { hasClimateData } from "@/lib/seo/climate-quality";
 import { getForecastDirect } from "@/lib/forecast-server";
 import { timezoneForCoords } from "@/lib/seo/air-cached";
+import { WeatherExample } from "@/components/weather/WeatherExample";
 import { seasonOf, type Season } from "@/lib/climate";
 import { weatherInfo, conditionLabel } from "@/lib/weather-codes";
 import { SITE_URL } from "@/lib/site";
@@ -273,9 +275,10 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
   const listMonths = (names: string[]) => { try { return new Intl.ListFormat(lang, { type: "conjunction" }).format(names); } catch { return names.join(", "); } };
 
   const year = new Date().getUTCFullYear();
+  const timezone = await timezoneForCoords(p.lat, p.lon);
   const [clim, forecast, travel] = await Promise.all([
     getClimateDirectCached(p.lat, p.lon, year),
-    getForecastDirect(p.lat, p.lon, 1800, await timezoneForCoords(p.lat, p.lon)).catch(() => null),
+    getForecastDirect(p.lat, p.lon, 1800, timezone).catch(() => null),
     // Optional wind / sunshine / humidity normals — never throws, null hides those columns.
     getTravelNormalsCached(p.lat, p.lon, year),
   ]);
@@ -291,12 +294,13 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
     // getClimateBriefDirect). Still render a USEFUL page — the live 2-week outlook + nearby places +
     // popular destinations — instead of a near-empty "unavailable" shell, so no city/island/country
     // ever shows a blank best-time page.
-    const fbOutlook = (forecast?.daily ?? []).slice(0, 16).map((d) => ({ date: new Date(`${d.date}T00:00:00Z`), code: d.weatherCode, hi: round(d.tempMax), lo: round(d.tempMin), pop: round(d.precipitationProbability) }));
+    const fbOutlook = (forecast?.daily ?? []).slice(0, 16).map((d) => ({ date: new Date(`${d.date}T00:00:00Z`), code: d.weatherCode, hi: round(d.tempMax), lo: round(d.tempMin), pop: d.precipitationProbability }));
     const fbDests = await popularDestinations(lang);
     return (
       <>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
         <p data-speakable className="text-sm text-ink-soft">{t("unavailableBody", { name: p.name })}</p>
+        {!forecast && <WeatherExample place={{ latitude: p.lat, longitude: p.lon, timezone }} refreshRoute />}
         {fbOutlook.length > 0 && (
           <section className="rounded-3xl glass p-5">
             <div className="flex items-center gap-2">
@@ -312,7 +316,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
                     <AnimatedWeatherIcon code={d.code} isDay temp={d.hi} label={cond} className="size-7" />
                     <span className="text-xs font-semibold text-ink tnum"><span className={hotCls("", d.hi)} style={hotStyle(d.hi)}>{d.hi}°</span></span>
                     <span className="text-[10px] text-ink-dim tnum">{d.lo}°</span>
-                    <span className="inline-flex items-center gap-0.5 text-[10px] text-cold tnum"><Droplets className="size-2.5" aria-hidden="true" />{d.pop}%</span>
+                    <span className="inline-flex items-center gap-0.5 text-[10px] text-cold tnum"><Droplets className="size-2.5" aria-hidden="true" />{formatPrecipitationProbability(d.pop, lang)}</span>
                   </div>
                 );
               })}
@@ -439,7 +443,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
     ? precs.map((r, m) => (nn(r) ? `${MONTHS_LONG[m]}: ${t(`rainBand.${bandOf(r)}`)}` : null)).filter(Boolean).join(". ")
     : null;
 
-  const outlook = (forecast?.daily ?? []).slice(0, 16).map((d) => ({ date: new Date(`${d.date}T00:00:00Z`), code: d.weatherCode, hi: round(d.tempMax), lo: round(d.tempMin), pop: round(d.precipitationProbability) }));
+  const outlook = (forecast?.daily ?? []).slice(0, 16).map((d) => ({ date: new Date(`${d.date}T00:00:00Z`), code: d.weatherCode, hi: round(d.tempMax), lo: round(d.tempMin), pop: d.precipitationProbability }));
 
   const summary = bestNames.length
     ? t("summaryBest", { name: p.name, months: listMonths(bestNames), temp: String(avgBest) })
@@ -515,7 +519,7 @@ async function BestTimeBody({ p, lang }: { p: ResolvedPlace; lang: string }) {
                   <AnimatedWeatherIcon code={d.code} isDay temp={d.hi} label={cond} className="size-7" />
                   <span className="text-xs font-semibold text-ink tnum"><span className={hotCls("", d.hi)} style={hotStyle(d.hi)}>{d.hi}°</span></span>
                   <span className="text-[10px] text-ink-dim tnum">{d.lo}°</span>
-                  <span className="inline-flex items-center gap-0.5 text-[10px] text-cold tnum"><Droplets className="size-2.5" aria-hidden="true" />{d.pop}%</span>
+                  <span className="inline-flex items-center gap-0.5 text-[10px] text-cold tnum"><Droplets className="size-2.5" aria-hidden="true" />{formatPrecipitationProbability(d.pop, lang)}</span>
                 </div>
               );
             })}

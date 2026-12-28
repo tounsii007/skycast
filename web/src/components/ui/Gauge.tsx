@@ -16,6 +16,7 @@ interface Props {
    *  place of `label` visually; `label` is still used for the aria string. */
   labelNode?: ReactNode;
   sublabel?: string;
+  sublabelBelow?: boolean;
   /** Accessible name for the gauge (e.g. "Fire weather"). Composed with the
    *  value/sublabel into the SVG's aria-label so screen readers get the data. */
   name?: string;
@@ -36,6 +37,7 @@ export function Gauge({
   label,
   labelNode,
   sublabel,
+  sublabelBelow = false,
   name,
   tip,
 }: Props) {
@@ -70,7 +72,7 @@ export function Gauge({
     .filter(Boolean)
     .join(": ");
 
-  return (
+  const meter = (
     <div
       ref={wrapRef}
       className={tip ? "relative inline-grid cursor-help place-items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-white/40" : "relative inline-grid place-items-center"}
@@ -135,7 +137,7 @@ export function Gauge({
           {(labelNode ?? label) != null && (
             <div className="tnum text-3xl font-semibold leading-none text-ink">{labelNode ?? label}</div>
           )}
-          {sublabel && (
+          {sublabel && !sublabelBelow && (
             // The sublabel sits BELOW the centre, where the ring's inner opening is a chord and
             // not the full diameter — at 104px with a 9px ring there are only ~78px of clear
             // space on that line. German "Ausgezeichnet" renders 83px at text-xs and crossed the
@@ -151,6 +153,16 @@ export function Gauge({
           )}
         </div>
       </div>
+    </div>
+  );
+
+  if (!sublabelBelow || !sublabel) return meter;
+  return (
+    <div className="flex min-w-0 max-w-full flex-col items-center">
+      {meter}
+      <p className="mt-1 text-center text-xs font-medium leading-snug [overflow-wrap:anywhere]" style={{ color }}>
+        {sublabel}
+      </p>
     </div>
   );
 }

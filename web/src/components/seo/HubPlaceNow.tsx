@@ -15,6 +15,8 @@
 //
 // Solange kein Ort feststeht, steht an derselben Stelle der „Mein Standort"-Knopf; waehrend
 // des Ladens ein Geruest in Blockhoehe. In keinem der drei Zustaende springt das Layout.
+import { ViewRecovery } from "./ViewRecovery";
+import { WeatherExample } from "@/components/weather/WeatherExample";
 import { IconTile } from "@/components/ui/IconTile";
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -44,6 +46,7 @@ export function HubPlaceNow({ kind, lang: langProp }: { kind: "pollen" | "air-qu
 
   const [block, setBlock] = useState<Block | null>(null);
   const [failed, setFailed] = useState(false);
+  const [retryNonce, setRetryNonce] = useState(0);
 
   const lat = resolved ? place?.latitude : undefined;
   const lon = resolved ? place?.longitude : undefined;
@@ -51,6 +54,9 @@ export function HubPlaceNow({ kind, lang: langProp }: { kind: "pollen" | "air-qu
   useEffect(() => {
     if (lat == null || lon == null) return;
     const ctrl = new AbortController();
+    const reset = requestAnimationFrame(() => { setFailed(false); setBlock(null); });
+    const timeout = setTimeout(() => ctrl.abort(), 15000);
+    let active = true;
     // Name und Laenderkennung des GEWAEHLTEN Ortes gehen mit: ohne sie loeste die Route den
     // Namen aus den Koordinaten auf und traf dabei den naechsten Datensatz statt den Ort der
     // Ueberschrift — „Südviertel" statt „Marburg an der Lahn". Begruendung in der Route.
@@ -65,19 +71,26 @@ export function HubPlaceNow({ kind, lang: langProp }: { kind: "pollen" | "air-qu
     fetch(`/api/hubs/place?${q.toString()}`, { signal: ctrl.signal })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
       .then((j: { block?: Block | null }) => {
+        if (!active) return;
         setFailed(!j.block);
         setBlock(j.block ?? null);
       })
-      .catch((err) => {
-        if ((err as { name?: string })?.name === "AbortError") return;
+      .catch(() => {
+        if (!active) return;
         // Ein Fehlschlag darf den Hub nicht beschaedigen: der Block verschwindet still, der
         // Rest der Seite (Kalender/Grenzwerte, Staedtelisten, FAQ) traegt sie ohnehin.
         setFailed(true);
       });
-    return () => ctrl.abort();
-  }, [kind, lat, lon, lang, place?.name, place?.countryCode]);
+    return () => { active = false; cancelAnimationFrame(reset); clearTimeout(timeout); ctrl.abort(); };
+  }, [kind, lat, lon, lang, place?.name, place?.countryCode, retryNonce]);
 
-  if (failed) return null;
+  if (failed && lat != null && lon != null) return (
+    <div className="space-y-3">
+      <ViewRecovery lang={lang} segment={kind} />
+      <WeatherExample place={{ latitude: lat, longitude: lon, timezone: place?.timezone }}
+        onRetry={() => setRetryNonce(n => n + 1)} />
+    </div>
+  );
 
   // Ziel des „alle Werte"-Links: derselbe Segmenttausch, den ViewMyPlace macht — aus dem
   // kanonischen /weather/<land>/<ort> der Ortsaufloesung wird /<kind>/<land>/<ort>. Kein

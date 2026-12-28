@@ -109,7 +109,7 @@ export async function SkiView({ slug, lang }: { slug: string; lang: string }) {
     return (
       <div dir={dir} className="pb-6">
         <SetPagePlace name={name} countryCode={r.countryCode} />
-        <ViewTitle view="ski" title={t("h1", { name })} summary={t("unavailableBody")} />
+        <ViewTitle view="ski" title={t("h1", { name })} summary={t("unavailableBody")} examplePlace={{ latitude: r.lat, longitude: r.lon }} />
       </div>
     );
   }

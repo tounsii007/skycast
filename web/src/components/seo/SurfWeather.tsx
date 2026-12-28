@@ -89,7 +89,7 @@ export async function SurfWeather({ city, lang }: { city: City; lang: PageLang; 
   if (!data || !hasSurfData(data)) {
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
-        <ViewTitle view="surf" title={p("h1", { city: cityLabel, country })} summary={p("unavailable", { city: cityName })} />
+        <ViewTitle view="surf" title={p("h1", { city: cityLabel, country })} summary={p("unavailable", { city: cityName })} examplePlace={{ latitude: city.lat, longitude: city.lon, timezone: city.timezone }} />
         {/* The copy tells the visitor to "try a coastal town nearby" — so offer them. Without
             these the empty state named an action it did not provide, and the only way on was
             back to the plain forecast. Curated breaks, nearest first. */}

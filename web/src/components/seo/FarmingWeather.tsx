@@ -89,7 +89,7 @@ export async function FarmingWeather({ city, lang }: { city: City; lang: PageLan
   if (!data || !hasFarmingData(data)) {
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
-        <ViewTitle view="farming" title={p("h1", { city: cityLabel, country })} summary={p("unavailable")} />
+        <ViewTitle view="farming" title={p("h1", { city: cityLabel, country })} summary={p("unavailable")} examplePlace={{ latitude: city.lat, longitude: city.lon, timezone: city.timezone }} />
       </div>
     );
   }

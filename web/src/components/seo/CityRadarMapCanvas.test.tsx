@@ -20,7 +20,7 @@ vi.mock("maplibre-gl", () => {
       return this;
     }
   }
-  return { default: { Map: FakeMap, Marker: FakeMarker } };
+  return { Map: FakeMap, Marker: FakeMarker };
 });
 const fetchRadarFrames = vi.fn(async (provider: string) => [
   { provider, time: 1789586400000, tiles: `/api/tiles/radar/${provider}/20260916T2200Z/{z}/{x}/{y}.png` },

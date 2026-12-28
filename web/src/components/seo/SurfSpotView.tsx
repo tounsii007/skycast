@@ -8,6 +8,7 @@
 import Link from "next/link";
 import { dtf } from "@/lib/intl-cache";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
+import { WeatherExample } from "@/components/weather/WeatherExample";
 import { countryName, cityPath } from "@/lib/seo/place-format";
 import { nearestNamedPlace } from "@/lib/db/seo";
 import { localizedCountry, localizedCity } from "@/lib/place-i18n";
@@ -134,6 +135,7 @@ export async function SurfSpotView({ slug, lang }: { slug: string; lang: PageLan
       <div dir={rtl ? "rtl" : "ltr"} className="space-y-4 pb-6">
         <SetPagePlace name={spotName} countryCode={spot.countryCode} />
         <SurfWaveHero eyebrow={p("surfspot.breadcrumb")} title={p("surfspot.h1", { spot: spotName })} summary={p("surfspot.unavailable", { spot: spotName })} dir={rtl ? "rtl" : "ltr"} />
+        {!data && <WeatherExample place={{ latitude: spot.lat, longitude: spot.lon }} refreshRoute />}
         {nearby.length > 0 && (
           <NearbySection spots={nearby} prefix={prefix} heading={p("surfspot.nearby")} lang={lang} />
         )}

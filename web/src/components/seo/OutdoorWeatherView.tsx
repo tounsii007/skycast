@@ -1,3 +1,4 @@
+import { formatPrecipitationProbability } from "@/lib/precipitation-probability";
 import { ViewTitle } from "@/components/shell/ViewTitle";
 import { dtf } from "@/lib/intl-cache";
 import type { Metadata } from "next";
@@ -119,7 +120,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
         <SetPagePlace name={city.name} countryCode={city.countryCode} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
         {crumb}
-        <ViewTitle view="outdoor" className="mt-3" title={p("outdoor.h1Fallback", { city: cityLabel, country })} summary={p("outdoor.unavailable")} />
+        <ViewTitle view="outdoor" className="mt-3" title={p("outdoor.h1Fallback", { city: cityLabel, country })} summary={p("outdoor.unavailable")} examplePlace={{ latitude: city.lat, longitude: city.lon, timezone: city.timezone }} />
       </div>
     );
   }
@@ -133,12 +134,12 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
     const todayScore = activityScore(a, {
       temp: c.temperature,
       windSpeed: c.windSpeed,
-      precipProb: today ? today.precipitationProbability : 0,
+      precipProb: today?.precipitationProbability ?? 0,
       cloudCover: c.cloudCover,
       weatherCode: c.weatherCode,
     });
     const days = week.map((d) => {
-      const s = activityScore(a, { temp: d.tempMax, windSpeed: d.windSpeedMax, precipProb: d.precipitationProbability, cloudCover: cloudFromCode(d.weatherCode), weatherCode: d.weatherCode });
+      const s = activityScore(a, { temp: d.tempMax, windSpeed: d.windSpeedMax, precipProb: d.precipitationProbability ?? 0, cloudCover: cloudFromCode(d.weatherCode), weatherCode: d.weatherCode });
       return { label: fmtDay(d.date), score: s, color: scoreColor(s) };
     });
     const best = days.reduce((x, y) => (y.score > x.score ? y : x), days[0]);
@@ -164,7 +165,7 @@ export async function OutdoorWeatherView({ slug, lang }: { slug: string[]; lang:
   const [hiking, running] = items;
   const cond = {
     temp: `${n(c.temperature)} °C`,
-    precip: `${n(today ? today.precipitationProbability : 0)} %`,
+    precip: formatPrecipitationProbability(today?.precipitationProbability ?? null, bcp),
     wind: `${n(c.windSpeed)} ${speedUnit("metric", lang)}`,
   };
   const faqs = [

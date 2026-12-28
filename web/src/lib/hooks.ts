@@ -225,6 +225,22 @@ function useRetryAt(retryAt: number | undefined, retry: () => void) {
   }, [retry, retryAt]);
 }
 
+/** Seconds until the scheduled auto-retry, ticking once per second so error
+ *  cards can show a live countdown instead of a static (or missing) one.
+ *  Undefined when no retry is scheduled or it has already fired. */
+export function useRetryCountdown(retryAt: number | undefined): number | undefined {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    if (retryAt === undefined) return;
+    setNow(Date.now());
+    const timer = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, [retryAt]);
+  if (retryAt === undefined) return undefined;
+  const seconds = Math.ceil((retryAt - now) / 1000);
+  return seconds > 0 ? seconds : undefined;
+}
+
 export function useForecast(lat: number, lon: number, tz?: string, initial?: Forecast): ForecastResult {
   const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
   const zone = safeTimeZone(tz);

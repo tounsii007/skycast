@@ -12,7 +12,7 @@ import { getHistoryCached } from "@/lib/seo/air-cached";
 import { getYearHistoryCached } from "@/lib/seo/history-year-server";
 import { hasHistoryData } from "@/lib/seo/data-quality";
 import { historyTrends } from "@/lib/history";
-import { fmtNum, speedUnit, tempColor } from "@/lib/units";
+import { fmtNum, speedUnit } from "@/lib/units";
 import { ACCENTS } from "@/lib/colors";
 import { SITE_URL } from "@/lib/site";
 import { BCP47, isRtlLang, localizedHreflang, OG_LOCALE, type PageLang } from "@/lib/seo/i18n-seo";
@@ -32,6 +32,7 @@ import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { dtf } from "@/lib/intl-cache";
+import { dayColumnLabel } from "@/lib/date-field-label";
 
 const round = (n: number) => Math.round(n);
 // `dtf` statt `toLocaleDateString(bcp, …)`: der rohe Tag laesst ICU fuer ar/fa die
@@ -41,7 +42,7 @@ const round = (n: number) => Math.round(n);
 // `dtf` geht durch stableCalendarTag und haelt beides beieinander.
 const dOf = (iso: string, bcp: string, opts: Intl.DateTimeFormatOptions) => dtf(bcp, { ...opts, timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
 const monthShort = (ym: string, bcp: string) => {
-  const [y, m] = ym.split("-").map(Number);
+  const m = Number(ym.split("-")[1]);
   return monthName(bcp, m - 1, "short");
 };
 
@@ -105,7 +106,8 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
     return (
       <div dir={rtl ? "rtl" : "ltr"} className="pb-6">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
-        <ViewTitle view="history" title={s("fallbackH1", { city: cityLoc })} summary={s("fallbackBody")} />
+        <ViewTitle view="history" title={s("fallbackH1", { city: cityLoc })} summary={s("fallbackBody")}
+          examplePlace={{ latitude: city.lat, longitude: city.lon, timezone: city.timezone }} />
       </div>
     );
   }
@@ -133,23 +135,31 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
   // ── Recent 3 weeks ──
   const t = hasRecent ? historyTrends(h!) : null;
   const recentRange = hasRecent
-    ? h!.days.map((d) => ({ label: dOf(d.date, bcp, { weekday: "narrow" }), high: round(d.tempMax), low: round(d.tempMin), highLabel: `${num(d.tempMax)}°`, lowLabel: `${num(d.tempMin)}°` }))
+    ? h!.days.map((d) => ({
+        label: dOf(d.date, bcp, { weekday: "narrow" }),
+        high: d.tempMax === null ? null : round(d.tempMax), low: d.tempMin === null ? null : round(d.tempMin),
+        highLabel: d.tempMax === null ? "—" : `${num(d.tempMax)}°`, lowLabel: d.tempMin === null ? "—" : `${num(d.tempMin)}°`,
+      }))
     : [];
-  const trendWord = t ? s(t.tempChange >= 0.5 ? "trendWarming" : t.tempChange <= -0.5 ? "trendCooling" : "trendSteady") : "";
-  const recentSummary = t ? s("recentSummary", { n: num(h!.days.length), mean: num(t.meanTemp), precip: num(t.totalPrecip), trend: trendWord }) : "";
+  const recentSummary = t && t.tempChange !== null && t.meanTemp !== null && t.totalPrecip !== null &&
+    h!.days.every(day => day.tempMean !== null && day.precipitationSum !== null)
+    ? s("recentSummary", {
+        n: num(t.count), mean: num(t.meanTemp), precip: num(t.totalPrecip),
+        trend: s(t.tempChange >= 0.5 ? "trendWarming" : t.tempChange <= -0.5 ? "trendCooling" : "trendSteady"),
+      }) : "";
   const recentRecords = t
     ? [
-        t.warmest && { label: s("recWarmest"), value: `${num(t.warmest.tempMax)} °C`, date: dOf(t.warmest.date, bcp, { day: "numeric", month: "short" }), accent: ACCENTS.bad },
-        t.coldest && { label: s("recColdest"), value: `${num(t.coldest.tempMin)} °C`, date: dOf(t.coldest.date, bcp, { day: "numeric", month: "short" }), accent: "var(--color-cold)" },
-        t.wettest && { label: s("recWettest"), value: `${num(t.wettest.precipitationSum)} mm`, date: dOf(t.wettest.date, bcp, { day: "numeric", month: "short" }), accent: ACCENTS.info },
-        t.windiest && { label: s("recWindiest"), value: `${num(t.windiest.windMax)} ${speedUnit("metric", lang)}`, date: dOf(t.windiest.date, bcp, { day: "numeric", month: "short" }), accent: ACCENTS.warn },
+        t.warmest?.tempMax != null && { label: s("recWarmest"), value: `${num(t.warmest.tempMax)} °C`, date: dOf(t.warmest.date, bcp, { day: "numeric", month: "short" }), accent: ACCENTS.bad },
+        t.coldest?.tempMin != null && { label: s("recColdest"), value: `${num(t.coldest.tempMin)} °C`, date: dOf(t.coldest.date, bcp, { day: "numeric", month: "short" }), accent: "var(--color-cold)" },
+        t.wettest?.precipitationSum != null && { label: s("recWettest"), value: `${num(t.wettest.precipitationSum)} mm`, date: dOf(t.wettest.date, bcp, { day: "numeric", month: "short" }), accent: ACCENTS.info },
+        t.windiest?.windMax != null && { label: s("recWindiest"), value: `${num(t.windiest.windMax)} ${speedUnit("metric", lang)}`, date: dOf(t.windiest.date, bcp, { day: "numeric", month: "short" }), accent: ACCENTS.warn },
       ].filter(Boolean) as Array<{ label: string; value: string; date: string; accent: string }>
     : [];
 
   const headline = yearSummary || recentSummary;
   const faqs = [
-    { q: s("faqYearQ", { city: cityLoc }), a: yearSummary || recentSummary },
-    ...(hasRecent ? [{ q: s("faqRecentQ", { city: cityLoc }), a: recentSummary }] : []),
+    ...(headline ? [{ q: s("faqYearQ", { city: cityLoc }), a: headline }] : []),
+    ...(recentSummary ? [{ q: s("faqRecentQ", { city: cityLoc }), a: recentSummary }] : []),
     ...(year && year.warmest && year.coldest
       ? [{ q: s("faqExtremesQ", { city: cityLoc }), a: s("faqExtremesA", { hotV: num(year.warmest.value), hotD: dOf(year.warmest.date, bcp, { day: "numeric", month: "short", year: "numeric" }), coldV: num(year.coldest.value), coldD: dOf(year.coldest.date, bcp, { day: "numeric", month: "short", year: "numeric" }), wetV: year.wettest ? num(year.wettest.value) : "0" }) }]
       : []),
@@ -223,7 +233,7 @@ export async function HistoryCityView({ citySegs, lang }: { citySegs: string[]; 
           <section className="rounded-3xl glass p-5" aria-label={s("last3wTitle")}>
             <h2 className="text-sm font-semibold text-ink">{s("last3wTitle")}</h2>
             {recentSummary && <p className="mt-1 text-sm text-ink-soft">{recentSummary}</p>}
-            <div className="mt-4"><DayRangeChart days={recentRange} ariaLabel={s("last3wTitle")} colLabels={{ high: s("thHigh"), low: s("thLow") }} /></div>
+            <div className="mt-4"><DayRangeChart days={recentRange} ariaLabel={s("last3wTitle")} colLabels={{ day: dayColumnLabel(bcp), high: s("thHigh"), low: s("thLow") }} /></div>
           </section>
 
           {recentRecords.length > 0 && (

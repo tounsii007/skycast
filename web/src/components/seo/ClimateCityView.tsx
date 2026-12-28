@@ -163,7 +163,8 @@ export async function ClimateCityView({ slug, lang }: { slug: string; lang: Page
           <span className="mx-1.5">/</span>
           <span className="text-ink-soft">{p("climate.city.crumb")}</span>
         </nav>
-        <ViewTitle view="climate" title={p("climate.city.h1", { city: cityLoc, country })} summary={p("climate.city.fallbackIntro", { city: cityLoc })} />
+        <ViewTitle view="climate" title={p("climate.city.h1", { city: cityLoc, country })} summary={p("climate.city.fallbackIntro", { city: cityLoc })}
+          examplePlace={{ latitude: city.lat, longitude: city.lon, timezone: city.timezone }} />
         <div className="flex flex-wrap gap-2 suggest-row">
           <Link href={`${prefix}${cityPath(city)}`} className="chip">{p("climate.city.link.forecast")}</Link>
           {bestTimeHref && (

@@ -30,7 +30,9 @@ vi.mock("@/lib/hooks", () => ({ useAirQuality: () => ({ data: null }) }));
 // Steuerbar, damit der Doppel-Fall geprueft werden kann: die Route liefert AUCH die im
 // Java-Backend berechneten Meldungen, und genau die kollidierten mit deriveAlerts.
 let official: unknown[] = [];
-vi.mock("@/lib/warnings", () => ({ fetchOfficialWarnings: () => Promise.resolve(official) }));
+vi.mock("@/lib/warnings", () => ({
+  fetchOfficialWarningsResult: () => Promise.resolve({ warnings: official, status: "ok", checkedAt: null }),
+}));
 
 import { AlertsCard } from "./AlertsCard";
 

@@ -1,110 +1,153 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { ChevronDown, Download } from "lucide-react";
 import { useLocale } from "@/lib/i18n";
 import { toCsv, type CsvCell } from "@/lib/csv";
-import { hourlyJson, hourlyXml, hourlyPdfLines } from "@/lib/hourly-export";
-import { textTablePdf } from "@/lib/pdf";
+import { hourlyCsvRows, hourlyJson, hourlyXml, hourlyPdfTable } from "@/lib/hourly-export";
+import { downloadFile } from "@/lib/download-file";
 import { slugify } from "@/lib/slug";
 import type { HourPoint } from "@/lib/types";
 
-// Turns the hourly table into a downloadable file in four formats. CSV/JSON/XML/PDF all
-// carry the SAME complete data (metric SI); the serializers live in lib (unit-tested) and
-// this shell just wires a menu + triggers the download. Styled with the app's own tokens.
-function download(bytes: BlobPart | Uint8Array, mime: string, filename: string) {
-  const blob = new Blob([bytes as BlobPart], { type: mime });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  URL.revokeObjectURL(url);
-}
+const FORMATS = ["CSV", "JSON", "XML", "PDF"] as const;
+type Format = typeof FORMATS[number];
 
 export function HourlyExportMenu({
   hours,
   csvHeader,
-  csvRows,
+  timezone,
   place,
-  title,
+  placeLabel,
 }: {
   hours: HourPoint[];
   csvHeader: CsvCell[];
-  csvRows: CsvCell[][];
+  timezone: string;
   place: string;
-  title: string;
+  placeLabel: string;
 }) {
-  const { t } = useLocale();
+  const { t, code } = useLocale();
+  const menuId = useId();
   const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
+  const [failed, setFailed] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const wrapper = useRef<HTMLDivElement>(null);
+  const menu = useRef<HTMLDivElement>(null);
+  const initialItem = useRef(0);
+
+  const closeAndRestore = () => {
+    setOpen(false);
+    trigger.current?.focus();
+  };
+
   useEffect(() => {
     if (!open) return;
-    const onDoc = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    menu.current?.querySelectorAll<HTMLButtonElement>('[role="menuitem"]')[initialItem.current]?.focus();
+    const outside = (e: PointerEvent) => {
+      if (!wrapper.current?.contains(e.target as Node)) setOpen(false);
     };
-    const onEsc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    document.addEventListener("mousedown", onDoc);
-    document.addEventListener("keydown", onEsc);
-    return () => {
-      document.removeEventListener("mousedown", onDoc);
-      document.removeEventListener("keydown", onEsc);
-    };
+    document.addEventListener("pointerdown", outside);
+    return () => document.removeEventListener("pointerdown", outside);
   }, [open]);
 
-  const base = `${slugify(place) || "hourly"}-${new Date().toISOString().slice(0, 10)}`;
-  const items: Array<{ key: string; run: () => void }> = [
-    { key: "CSV", run: () => download(toCsv(csvHeader, csvRows), "text/csv;charset=utf-8", `${base}.csv`) },
-    { key: "JSON", run: () => download(hourlyJson(hours, place), "application/json;charset=utf-8", `${base}.json`) },
-    { key: "XML", run: () => download(hourlyXml(hours, place), "application/xml;charset=utf-8", `${base}.xml`) },
-    {
-      key: "PDF",
-      run: () =>
-        download(
-          textTablePdf({ title: place, subtitle: title, lines: hourlyPdfLines(csvRows) }),
-          "application/pdf",
-          `${base}.pdf`,
-        ),
-    },
-  ];
+  async function exportFile(format: Format) {
+    closeAndRestore();
+    setFailed(false);
+    const base = (slugify(place) || "hourly") + "-" + new Date().toISOString().slice(0, 10);
+    try {
+      if (format === "CSV") {
+        downloadFile(toCsv(csvHeader, hourlyCsvRows(hours, timezone)), "text/csv;charset=utf-8", base + ".csv");
+      } else if (format === "JSON") {
+        downloadFile(hourlyJson(hours, place, timezone), "application/json;charset=utf-8", base + ".json");
+      } else if (format === "XML") {
+        downloadFile(hourlyXml(hours, place, timezone), "application/xml;charset=utf-8", base + ".xml");
+      } else {
+        const { makeHourlyPdf } = await import("@/lib/hourly-pdf");
+        const rows = hourlyCsvRows(hours, timezone);
+        const pdf = await makeHourlyPdf({
+          title: placeLabel,
+          subtitle: [t("home.d.hourly"), timezone].filter(Boolean).join(" · "),
+          note: rows.some(row => row[14] === "true") ? t("home.rainEstimate") : undefined,
+          rtl: code === "ar" || code === "fa",
+          ...hourlyPdfTable(csvHeader, rows),
+        });
+        downloadFile(pdf, "application/pdf", base + ".pdf");
+      }
+    } catch {
+      setFailed(true);
+    }
+  }
+
+  const onMenuKey = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "Tab") {
+      // Return to the trigger before the browser continues in the tab direction.
+      closeAndRestore();
+      return;
+    }
+    if (event.key === "Escape") {
+      event.preventDefault();
+      event.stopPropagation();
+      closeAndRestore();
+      return;
+    }
+    const items = [...event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="menuitem"]')];
+    const current = items.indexOf(document.activeElement as HTMLButtonElement);
+    let next: number;
+    if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = items.length - 1;
+    else if (event.key === "ArrowDown") next = (current + 1) % items.length;
+    else if (event.key === "ArrowUp") next = (current + items.length - 1) % items.length;
+    else return;
+    event.preventDefault();
+    items[next]?.focus();
+  };
 
   return (
-    <div className="relative" ref={ref}>
+    <div className="relative shrink-0" ref={wrapper} onBlur={(event) => {
+      if (open && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+    }}>
       <button
+        ref={trigger}
         type="button"
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => { initialItem.current = 0; setOpen(value => !value); }}
+        onKeyDown={(event) => {
+          if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+          event.preventDefault();
+          initialItem.current = event.key === "ArrowUp" ? FORMATS.length - 1 : 0;
+          setOpen(true);
+        }}
         aria-haspopup="menu"
         aria-expanded={open}
+        aria-controls={open ? menuId : undefined}
         aria-label={t("act.export")}
-        className="inline-flex items-center gap-1.5 rounded-full border border-strong bg-veil px-2.5 py-1 text-xs font-medium text-ink-soft transition hover:text-ink"
+        className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-strong bg-veil px-2.5 py-1 text-xs font-medium text-ink-soft transition hover:text-ink focus-visible:outline-2 focus-visible:outline-brand"
       >
-        <Download className="size-3.5" /> {t("act.export")}
-        <ChevronDown className={`size-3 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
+        <Download className="size-3.5" aria-hidden="true" /> {t("act.export")}
+        <ChevronDown className={open ? "size-3 rotate-180 transition-transform" : "size-3 transition-transform"} aria-hidden="true" />
       </button>
       {open && (
         <div
+          ref={menu}
+          id={menuId}
           role="menu"
           aria-label={t("act.export")}
-          className="absolute end-0 top-full z-50 mt-1.5 w-28 rounded-xl border border-border bg-menu p-1 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.85)] backdrop-blur-2xl"
+          onKeyDown={onMenuKey}
+          className="absolute end-0 top-full z-50 mt-1.5 w-max min-w-28 rounded-xl border border-border bg-menu p-1 shadow-xl"
         >
-          {items.map((it) => (
+          {FORMATS.map((format) => (
             <button
-              key={it.key}
+              key={format}
               role="menuitem"
               type="button"
-              onClick={() => {
-                it.run();
-                setOpen(false);
-              }}
-              className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-start text-xs font-medium text-ink-soft transition hover:bg-veil hover:text-ink"
+              tabIndex={-1}
+              onClick={() => { void exportFile(format); }}
+              className="flex min-h-11 w-full items-center rounded-lg px-2.5 py-1.5 text-start text-sm font-medium text-ink-soft hover:bg-veil hover:text-ink focus-visible:outline-2 focus-visible:outline-brand"
             >
-              {it.key}
+              {format}
             </button>
           ))}
         </div>
       )}
+      {failed && <p role="alert" className="mt-1 text-xs text-ink-soft">{t("error.retry")}</p>}
     </div>
   );
 }

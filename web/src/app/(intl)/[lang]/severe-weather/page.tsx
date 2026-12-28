@@ -1,9 +1,9 @@
+import { SevereCountries } from "@/components/severe/SevereCountries";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isSeoLang } from "@/lib/seo/i18n-seo";
 import { localizedViewMetadata } from "@/lib/seo/app-view-meta";
 import { SevereView } from "@/components/severe/SevereView";
-import { PageHeading } from "@/components/shell/PageHeading";
 import { ViewIntro } from "@/components/seo/ViewIntro";
 import { ViewFaq } from "@/components/seo/ViewFaq";
 import { ViewExplore } from "@/components/seo/ViewExplore";
@@ -24,8 +24,7 @@ export default async function LocalizedSeverePage({ params }: { params: Promise<
     <div className="pb-6">
       <ViewJsonLd view="severe" lang={lang} />
       <ViewBreadcrumb titleKey="page.severeTitle" className="mb-2" lang={lang} />
-      <PageHeading titleKey="page.severeTitle" descKey="page.severeDesc" lang={lang} withPlace />
-      <SevereView />
+      <SevereView lang={lang}><SevereCountries lang={lang} /></SevereView>
       <AdBanner />
       <AdMobileBanner />
       <ViewIntro view="severe" lang={lang} />

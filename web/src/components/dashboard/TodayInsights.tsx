@@ -31,15 +31,15 @@
 import { CloudRain, Sunrise, Sunset, SunMedium } from "lucide-react";
 import { useForecastData } from "@/lib/forecast-context";
 import { useLocale } from "@/lib/i18n";
-import { fmtNum, fmtPercent, fmtZoned, uvBand } from "@/lib/units";
+import { fmtNum, fmtZoned, uvBand } from "@/lib/units";
 import { ACCENTS, METRIC } from "@/lib/colors";
-import { effectivePop } from "@/lib/weather-codes";
+import { formatPrecipitationProbability, peakPrecipitationProbability } from "@/lib/precipitation-probability";
 import { TodayConditions, type TodayItem } from "@/components/weather/TodayConditions";
 
 const round = (n: number) => Math.round(n);
 const dayOf = (iso: string) => (iso || "").slice(0, 10);
 
-export function TodayInsights() {
+export function TodayInsights({ sunInSidebar = false }: { sunInSidebar?: boolean } = {}) {
   const { forecast, loading } = useForecastData();
   const { t, tag, code } = useLocale();
 
@@ -58,19 +58,15 @@ export function TodayInsights() {
   let uvMax = d0.uvIndexMax ?? 0;
   for (const h of dayHours) if (h.uvIndex != null && h.uvIndex > uvMax) uvMax = h.uvIndex;
 
-  // effectivePop: eine Stunde, die nach ihrem Wettercode eindeutig regnet, zaehlt auch dann,
-  // wenn die gemeldete Wahrscheinlichkeit null ist.
-  const regen = Math.max(
-    round(d0.precipitationProbability ?? 0),
-    ...dayHours.map((h) => round(effectivePop(h.precipitationProbability, h.weatherCode, h.precipitation))),
-    0,
-  );
+  const regen = peakPrecipitationProbability([
+    d0.precipitationProbability, ...dayHours.map((hour) => hour.precipitationProbability),
+  ]);
 
   const band = uvBand(uvMax, code);
 
   const items: TodayItem[] = [];
-  if (d0.sunrise) items.push({ key: "sunrise", label: t("m.sunrise"), value: hhmm(d0.sunrise), icon: <Sunrise className="size-4" aria-hidden="true" />, accent: ACCENTS.warn });
-  if (d0.sunset) items.push({ key: "sunset", label: t("m.sunset"), value: hhmm(d0.sunset), icon: <Sunset className="size-4" aria-hidden="true" />, accent: ACCENTS.hot });
+  if (d0.sunrise) items.push({ hideOnDesktop: sunInSidebar, key: "sunrise", label: t("m.sunrise"), value: hhmm(d0.sunrise), icon: <Sunrise className="size-4" aria-hidden="true" />, accent: ACCENTS.warn });
+  if (d0.sunset) items.push({ hideOnDesktop: sunInSidebar, key: "sunset", label: t("m.sunset"), value: hhmm(d0.sunset), icon: <Sunset className="size-4" aria-hidden="true" />, accent: ACCENTS.hot });
   items.push({
     key: "uv",
     label: t("m.uvIndex"),
@@ -83,7 +79,7 @@ export function TodayInsights() {
   items.push({
     key: "rain",
     label: t("m.rain"),
-    value: fmtPercent(regen, tag),
+    value: formatPrecipitationProbability(regen, tag),
     icon: <CloudRain className="size-4" aria-hidden="true" />,
     accent: METRIC.precip,
   });

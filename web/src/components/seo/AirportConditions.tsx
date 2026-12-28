@@ -41,7 +41,7 @@ export interface AirportMetric {
 }
 
 export function AirportConditions({
-  category, categoryColor, categoryDesc, categoryLabel, conditionsLabel, note, metrics,
+  category, categoryColor, categoryDesc, categoryLabel, note, metrics,
 }: {
   category: string;
   categoryColor: string;
@@ -69,11 +69,9 @@ export function AirportConditions({
         {/* MVFR / LIFR do not fit the 64 px badge at text-2xl — one step smaller for four letters. */}
         <div className={`relative grid size-16 shrink-0 place-items-center rounded-2xl font-extrabold tracking-tight ${String(category).length > 3 ? "text-xl" : "text-2xl"}`}
           style={{ background: tint(categoryColor, 14), color: categoryColor }}>
-          {!reduce && (
-            <motion.span className="absolute inset-0 rounded-2xl" style={{ boxShadow: `0 0 0 2px ${categoryColor}` }}
-              initial={{ opacity: 0.5, scale: 1 }} animate={{ opacity: 0, scale: 1.35 }}
-              transition={{ duration: 2.2, repeat: Infinity, ease: "easeOut" }} aria-hidden />
-          )}
+            <motion.span className="absolute inset-0 rounded-2xl motion-reduce:hidden" style={{ boxShadow: `0 0 0 2px ${categoryColor}` }}
+                initial={{ opacity: 0.5, scale: 1 }} animate={reduce ? { opacity: 0, scale: 1 } : { opacity: 0, scale: 1.35 }}
+                transition={reduce ? { duration: 0 } : { duration: 2.2, repeat: Infinity, ease: "easeOut" }} aria-hidden />
           {category}
         </div>
         <div className="min-w-0">
@@ -86,14 +84,14 @@ export function AirportConditions({
       {/* metric chips — staggered in, each with icon + accent + optional mini-viz */}
       <motion.dl
         className="relative mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4"
-        variants={GRID_V} initial={reduce ? false : "hidden"} animate="show"
+        variants={GRID_V} initial={false} animate="show"
       >
         {metrics.map((m) => {
           const { Icon, accent, viz } = META[m.key];
           return (
             <motion.div
               key={m.key}
-              variants={reduce ? undefined : TILE_V}
+              variants={TILE_V}
               whileHover={reduce ? undefined : { y: -3, boxShadow: `0 16px 38px -18px ${tint(accent, 40)}` }}
               className="relative overflow-hidden rounded-2xl px-3.5 py-3"
               // Nur gesetzt, wo ein Wert FEHLT: die Erklaerung, warum die Zelle keine Zahl
@@ -104,8 +102,10 @@ export function AirportConditions({
                 border: "1px solid var(--color-veil-strong)",
               }}
             >
-              <span aria-hidden className="pointer-events-none absolute -right-6 -top-6 size-16 rounded-full opacity-40 blur-2xl" style={{ background: accent }} />
-              <dt className="relative text-[10px] font-semibold uppercase leading-tight tracking-[0.04em] text-ink-dim [overflow-wrap:anywhere]">{m.label}</dt>
+              <dt className="relative text-[10px] font-semibold uppercase leading-tight tracking-[0.04em] text-ink-dim [overflow-wrap:anywhere]">
+                <span aria-hidden className="pointer-events-none absolute -right-6 -top-6 size-16 rounded-full opacity-40 blur-2xl" style={{ background: accent }} />
+                {m.label}
+              </dt>
               <dd className="relative mt-2 flex items-center gap-2.5">
                 {viz === "compass" && m.raw != null ? (
                   <CompassDial dir={m.raw} color={accent} />
@@ -116,7 +116,7 @@ export function AirportConditions({
                 )}
                 <span dir="ltr" className="tnum min-w-0 text-base font-semibold [overflow-wrap:anywhere] sm:truncate" style={{ color: accent }}>{m.value}</span>
               </dd>
-              {viz === "scale" && m.raw != null && <ScaleBar frac={m.raw} color={accent} />}
+              {viz === "scale" && m.raw != null && <dd><ScaleBar frac={m.raw} color={accent} /></dd>}
             </motion.div>
           );
         })}

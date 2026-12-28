@@ -74,7 +74,7 @@ export async function FireWeather({ city, lang }: { city: City; lang: PageLang; 
   if (!data || !hasFireData(data)) {
     return (
       <div dir={rtl ? "rtl" : "ltr"} className="pb-6">
-        <ViewTitle view="fire" title={p("h1", { city: cityLabel, country })} summary={p("unavailable")} />
+        <ViewTitle view="fire" title={p("h1", { city: cityLabel, country })} summary={p("unavailable")} examplePlace={{ latitude: city.lat, longitude: city.lon, timezone: city.timezone }} />
       </div>
     );
   }

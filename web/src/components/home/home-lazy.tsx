@@ -3,6 +3,8 @@
 import dynamic from "next/dynamic";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { useLargeViewport } from "@/lib/use-small-viewport";
+import { ViewportDeferred } from "@/components/ui/ViewportDeferred";
+import type { ComponentProps } from "react";
 
 // Below-the-fold, purely-visual dashboard cards (NO crawlable links, so SEO is unaffected) split into
 // lazy client chunks so their JavaScript — StatsChart's d3-shape path math, the Copilot advice engine
@@ -11,12 +13,21 @@ import { useLargeViewport } from "@/lib/use-small-viewport";
 // byte-identical to each card's OWN loading skeleton (same height), so the client mount/swap adds no
 // layout shift. Cards that carry crawlable links (TravelCard, the city-suggestion lists) are
 // deliberately left server-rendered.
-export const StatsChartLazy = dynamic(
+const StatsChartChunk = dynamic(
   () => import("@/components/dashboard/StatsChart").then((m) => m.StatsChart),
   { ssr: false, loading: () => <Skeleton className="h-[290px] rounded-3xl glass" /> },
 );
 
-export const CopilotRecommendationsLazy = dynamic(
+const AirQualityCardChunk = dynamic(
+  () => import("@/components/dashboard/Metrics").then((m) => m.AirQualityCard),
+  { ssr: false, loading: () => <Skeleton className="h-[230px] rounded-3xl glass" /> },
+);
+
+export function AirQualityCardLazy() {
+  return <ViewportDeferred placeholder={<Skeleton className="h-[230px] rounded-3xl glass" />}><AirQualityCardChunk /></ViewportDeferred>;
+}
+
+const CopilotRecommendationsChunk = dynamic(
   () => import("@/components/copilot/CopilotRecommendations").then((m) => m.CopilotRecommendations),
   { ssr: false, loading: () => <Skeleton className="h-[520px] rounded-3xl glass" /> },
 );
@@ -29,7 +40,7 @@ export const CopilotRecommendationsLazy = dynamic(
 // costs no stable SEO content. Skeleton heights approximate the loaded cards (both below the fold, so
 // any residual shift is within the ~0.006 non-forecast CLS budget).
 
-export const WorldMetrosLazy = dynamic(
+const WorldMetrosChunk = dynamic(
   () => import("@/components/dashboard/WorldMetros").then((m) => m.WorldMetros),
   // Das Skelett steht INNERHALB der gemeinsamen Karte der drei Ortsspuren (HomeBody), nicht
   // mehr an ihrer Stelle: eine Glaskarte waere dort eine Karte in einer Karte. Die Hoehe ist
@@ -46,15 +57,15 @@ export const WorldMetrosLazy = dynamic(
 // no CLS-counting shift (same contract as the lazy cards above). The metric GAUGES are deliberately
 // NOT deferred — on desktop they sit near the fold, where a deferred mount could shift visible
 // content and regress the (good) desktop CLS.
-export const SunriseSunsetCardLazy = dynamic(
+const SunriseSunsetCardChunk = dynamic(
   () => import("@/components/dashboard/Metrics").then((m) => m.SunriseSunsetCard),
   { ssr: false, loading: () => <Skeleton className="h-[230px] rounded-3xl glass" /> },
 );
-export const NextHoursTempCardLazy = dynamic(
+const NextHoursTempCardChunk = dynamic(
   () => import("@/components/dashboard/NextHours").then((m) => m.NextHoursTempCard),
   { ssr: false, loading: () => <Skeleton className="h-[188px] rounded-3xl glass" /> },
 );
-export const NextHoursPrecipCardLazy = dynamic(
+const NextHoursPrecipCardChunk = dynamic(
   () => import("@/components/dashboard/NextHours").then((m) => m.NextHoursPrecipCard),
   { ssr: false, loading: () => <Skeleton className="h-[132px] rounded-3xl glass" /> },
 );
@@ -73,4 +84,23 @@ export const NextHoursPrecipCardLazy = dynamic(
  */
 export function SunriseSunsetCardDesktop() {
   return useLargeViewport() ? <SunriseSunsetCardLazy /> : null;
+}
+
+export function StatsChartLazy() {
+  return <ViewportDeferred placeholder={<Skeleton className="h-[290px] rounded-3xl glass" />}><StatsChartChunk /></ViewportDeferred>;
+}
+export function CopilotRecommendationsLazy(props: { showSun?: boolean; pollenElsewhere?: boolean }) {
+  return <ViewportDeferred placeholder={<Skeleton className="h-[520px] rounded-3xl glass" />}><CopilotRecommendationsChunk {...props} /></ViewportDeferred>;
+}
+export function WorldMetrosLazy(props: ComponentProps<typeof WorldMetrosChunk>) {
+  return <ViewportDeferred placeholder={<Skeleton className="h-[66px] rounded-2xl" />}><WorldMetrosChunk {...props} /></ViewportDeferred>;
+}
+export function SunriseSunsetCardLazy() {
+  return <ViewportDeferred placeholder={<Skeleton className="h-[230px] rounded-3xl glass" />}><SunriseSunsetCardChunk /></ViewportDeferred>;
+}
+export function NextHoursTempCardLazy() {
+  return <ViewportDeferred placeholder={<Skeleton className="h-[188px] rounded-3xl glass" />}><NextHoursTempCardChunk /></ViewportDeferred>;
+}
+export function NextHoursPrecipCardLazy() {
+  return <ViewportDeferred placeholder={<Skeleton className="h-[132px] rounded-3xl glass" />}><NextHoursPrecipCardChunk /></ViewportDeferred>;
 }

@@ -77,7 +77,7 @@ export async function MountainPage({ mountain: mt, lang }: { mountain: Mountain;
   if (!data || !hasSummitData(data)) {
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
-        <ViewTitle view="summit" title={p("h1", { mountain: displayName })} summary={p("unavailable")} />
+        <ViewTitle view="summit" title={p("h1", { mountain: displayName })} summary={p("unavailable")} examplePlace={{ latitude: mt.lat, longitude: mt.lon }} />
       </div>
     );
   }

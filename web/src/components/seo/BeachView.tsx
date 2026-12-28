@@ -133,7 +133,7 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
     return (
       <div dir={dir} className="pb-6">
         <SetPagePlace name={name} countryCode={r.countryCode} />
-        <ViewTitle view="beach" title={t("h1", { name })} summary={t("unavailableBody")} />
+        <ViewTitle view="beach" title={t("h1", { name })} summary={t("unavailableBody")} examplePlace={{ latitude: r.lat, longitude: r.lon }} />
       </div>
     );
   }
@@ -203,8 +203,8 @@ export async function BeachView({ slug, lang }: { slug: string; lang: string }) 
 
   const outlook = fc.daily.slice(0, 5).map((d) => {
     const air = band(d.tempMax, 24, 33, 6);
-    const dry = 100 - d.precipitationProbability;
-    return { date: new Date(`${d.date}T00:00:00Z`), code: d.weatherCode, hi: round(d.tempMax), lo: round(d.tempMin), s: Math.round(Math.max(0, Math.min(100, air * 0.6 + dry * 0.4))) };
+    const dry = d.precipitationProbability == null ? null : 100 - d.precipitationProbability;
+    return { date: new Date(`${d.date}T00:00:00Z`), code: d.weatherCode, hi: round(d.tempMax), lo: round(d.tempMin), s: Math.round(Math.max(0, Math.min(100, dry == null ? air : air * 0.6 + dry * 0.4))) };
   });
 
   const breakdown = [

@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
-import { useForecast, type StaleForecast } from "./hooks";
+import { useForecast, type StaleForecast, type WeatherErrorKind } from "./hooks";
 import { useLocation } from "./location-context";
 import { applyWeatherPreview, EMPTY_PREVIEW, type PreviewParams } from "./weather-preview";
 import type { Forecast } from "./types";
@@ -77,10 +77,10 @@ function LegacyForecastProvider({ children, initialForecast }: { children: React
   // When the place changes, useForecast waits for matching data.
   const busy = state.loading && forecast == null;
   const gated = resolved
-    ? { forecast, loading: busy, error: state.error, stale }
+    ? { forecast, loading: busy, error: state.error, stale, retryAt: state.retryAt, errorKind: state.errorKind }
     : seeded
-      ? { forecast, loading: busy, error: null, stale: null }
-      : { forecast: null, loading: true, error: null, stale: null };
+      ? { forecast, loading: busy, error: null, stale: null, retryAt: undefined, errorKind: undefined }
+      : { forecast: null, loading: true, error: null, stale: null, retryAt: undefined, errorKind: undefined };
 
   return (
     <Ctx.Provider value={{ ...gated, retry: state.retry }}>
@@ -114,18 +114,22 @@ export function useForecastDataOptional(): ForecastState | null {
 export function StaleForecastProvider({
   stale,
   retry,
+  retryAt,
+  errorKind,
   children,
 }: {
   stale: StaleForecast;
   retry: () => void;
+  retryAt?: number;
+  errorKind?: WeatherErrorKind;
   children: ReactNode;
 }) {
   // `error` is intentionally null for children so they render the stale
   // forecast normally; the real error stays available to the gate (which reads
   // the outer context) to drive the stale marker + retry affordance.
   const value = useMemo<ForecastState>(
-    () => ({ forecast: stale.forecast, loading: false, error: null, retry, stale }),
-    [stale, retry],
+    () => ({ forecast: stale.forecast, loading: false, error: null, retry, stale, retryAt, errorKind }),
+    [stale, retry, retryAt, errorKind],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

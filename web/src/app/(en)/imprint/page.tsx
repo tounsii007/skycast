@@ -2,8 +2,8 @@
 // (ImprintView) localizes to the app language. Required for ad-network / provider approval.
 import type { Metadata } from "next";
 import { legalHubMetadata } from "@/lib/seo/legal-hub";
-import { SITE_URL } from "@/lib/site";
-import { selfHreflang } from "@/lib/seo/i18n-seo";
+
+
 import { jsonLdScript, trailLd, webPageLd } from "@/lib/seo/jsonld";
 import { LEGAL_UPDATED } from "@/lib/legal-i18n";
 import { ImprintView } from "@/components/legal/LegalViews";

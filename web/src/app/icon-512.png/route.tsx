@@ -3,7 +3,6 @@ export const dynamic = "force-dynamic"; // on-demand: satori-Bildgenerierung nic
 import { brandIconElement } from "@/lib/seo/brand-icon";
 
 // Raster 512×512 PWA icon (manifest `icons`) — install splash / high-DPI launchers.
-export const contentType = "image/png";
 
 export function GET(): ImageResponse {
   return new ImageResponse(brandIconElement(512), {

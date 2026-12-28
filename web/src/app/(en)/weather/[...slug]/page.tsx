@@ -1,16 +1,17 @@
+import { cityForecastMeta } from "@/lib/forecast-availability";
 import type { Metadata } from "next";
 import { clampTitle } from "@/lib/seo/title-clamp";
-import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import { notFound } from "next/navigation";
 import { countryName, cityPath, cityHitMatchesSlug, cityHitYieldsToRegion, PRIMARY_CITY_MIN_POP, REGION_HUB_MIN_CITIES } from "@/lib/seo/place-format";
 import { canonicalCityPath } from "@/lib/seo/city-canonical";
 import { resolveCityServer } from "@/lib/seo/resolve-city-server";
-import { citiesInRegion, resolveCityDb, resolveCityLoose, resolveRegion, topCityParams } from "@/lib/db/seo";
+import { citiesInRegion, resolveCityDb, resolveCityLoose, resolveRegion } from "@/lib/db/seo";
 import { SITE_URL } from "@/lib/site";
 import { seoDict, pathHreflang, OG_LOCALE, altLocales } from "@/lib/seo/i18n-seo";
 import { ogCityImage } from "@/lib/seo/og-url";
 import { isForecastVariant, variantStrings, VARIANT_MIN_POP, type ForecastVariant } from "@/lib/seo/forecast-variant";
 import { CityWeather } from "@/components/seo/CityWeather";
+import { controlledWeatherUi, controlledWeatherMetadata } from "@/components/seo/ControlledWeather";
 import { RegionHub } from "@/components/seo/RegionHub";
 import { getForecastCached } from "@/lib/seo/air-cached";
 import { cityLabelWithRegion } from "@/lib/seo/place-disambiguation";
@@ -21,15 +22,8 @@ import { cityDescOverride } from "@/lib/seo/city-desc-overrides";
 import { composeMetaDesc, fitMetaDesc } from "@/lib/seo/meta-description";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 
-// ISR: each city page is generated on first request and re-validated every 30 min.
-export const revalidate = 1800;
-
-// Pre-render the busiest cities at build (SSG); the long tail (~234 k) + the
-// time-variants are generated on-demand and cached.
-export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
-  if (SKIP_DETAIL_PRERENDER) return [];
-  return await topCityParams(50);
-}
+// Forecast HTML expires with the selected provider's data. Cache the data in the backend.
+export const revalidate = 0;
 
 interface Props {
   params: Promise<{ slug: string[] }>;
@@ -86,10 +80,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // built by interpolating a place name into a template, and a long place name is exactly what
     // pushes them over. Measured live 01.09.2026 on a 330-URL sample: 13 titles over 70 characters,
     // 6 of them region-qualified city pages. See lib/seo/title-clamp.
-    const title = clampTitle(VARIANT_META.metaTitle[variant](label));
-      const description = windowVariantDescription(variant, "en", r.city, VARIANT_META.metaDesc[variant](r.city.name, country));
+    const controlled = controlledWeatherUi ? await controlledWeatherMetadata(r.city, variant) : null;
+    const forecast = controlled ? null : await getForecastCached(r.city.lat, r.city.lon, r.city.timezone);
+    const liveMeta = cityForecastMeta(forecast && variant === "14-days" ? {daily:forecast.daily.slice(0,14)} : forecast, "en", seoDict("en").h1(label, country), seoDict("en").currentConditions, controlled?.days);
+    const title = clampTitle(variant === "14-days" ? liveMeta.title : VARIANT_META.metaTitle[variant](label));
+      const description = variant === "14-days" ? liveMeta.description : windowVariantDescription(variant, "en", r.city, VARIANT_META.metaDesc[variant](r.city.name, country));
       const canonical = `${SITE_URL}${basePath}/${variant}`;
-      const robots = primaryCityRobots(r.city, hasForecastData(await getForecastCached(r.city.lat, r.city.lon, r.city.timezone)), VARIANT_MIN_POP);
+      const robots = primaryCityRobots(r.city, controlled?.available ?? hasForecastData(forecast), VARIANT_MIN_POP);
       const indexable = !robots;
       return {
         title,
@@ -106,12 +103,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       };
     }
     const t = seoDict("en");
-    const title = clampTitle(t.metaTitle(label));
+    const controlled = controlledWeatherUi ? await controlledWeatherMetadata(r.city) : null;
+    const forecast = controlled ? null : await getForecastCached(r.city.lat, r.city.lon, r.city.timezone);
+    const liveMeta = cityForecastMeta(forecast, "en", t.h1(label, country), t.currentConditions, controlled?.days);
+    const title = clampTitle(liveMeta.title);
     // Lead with the hand-written profile where one exists (capitals, metropolises, holiday
     // destinations); composeMetaDesc cuts it at a clause boundary and keeps the intent template.
-    const description = composeMetaDesc(cityDescOverride(r.city, "en", r.city.name), t.metaDesc(r.city.name, country));
+    const description = composeMetaDesc(cityDescOverride(r.city, "en", r.city.name), liveMeta.description);
     const canonical = `${SITE_URL}${basePath}`;
-    const robots = primaryCityRobots(r.city, hasForecastData(await getForecastCached(r.city.lat, r.city.lon, r.city.timezone)), PRIMARY_CITY_MIN_POP);
+    const robots = primaryCityRobots(r.city, controlled?.available ?? hasForecastData(forecast), PRIMARY_CITY_MIN_POP);
     const indexable = !robots;
     return {
       title,
@@ -154,9 +154,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const country = countryName(fb.countryCode);
     const basePath = cityPath(fb);
     const canonical = `${SITE_URL}${basePath}${variant ? `/${variant}` : ""}`;
-    const title = clampTitle(variant ? VARIANT_META.metaTitle[variant](fb.name) : seoDict("en").metaTitle(fb.name));
-    const description = windowVariantDescription(variant, "en", fb, variant ? VARIANT_META.metaDesc[variant](fb.name, country) : seoDict("en").metaDesc(fb.name, country));
-    const robots = primaryCityRobots(fb, hasForecastData(await getForecastCached(fb.lat, fb.lon, fb.timezone)), variant ? VARIANT_MIN_POP : PRIMARY_CITY_MIN_POP);
+    const controlled = controlledWeatherUi ? await controlledWeatherMetadata(fb, variant ?? undefined) : null;
+    const forecast = controlled ? null : await getForecastCached(fb.lat, fb.lon, fb.timezone);
+    const t = seoDict("en");
+    const liveMeta = cityForecastMeta(forecast && variant === "14-days" ? {daily:forecast.daily.slice(0,14)} : forecast, "en", t.h1(fb.name, country), t.currentConditions, controlled?.days);
+    const title = clampTitle(variant && variant !== "14-days" ? VARIANT_META.metaTitle[variant](fb.name) : liveMeta.title);
+    const description = windowVariantDescription(variant, "en", fb, variant && variant !== "14-days" ? VARIANT_META.metaDesc[variant](fb.name, country) : liveMeta.description);
+    const robots = primaryCityRobots(fb, controlled?.available ?? hasForecastData(forecast), variant ? VARIANT_MIN_POP : PRIMARY_CITY_MIN_POP);
     const indexable = !robots;
     return {
       title,

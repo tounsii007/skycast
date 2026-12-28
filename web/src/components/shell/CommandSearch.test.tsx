@@ -26,8 +26,11 @@ vi.mock("framer-motion", async () => {
 
 // Shared mock fns declared via vi.hoisted so they exist before the hoisted
 // vi.mock factories below reference them.
-const { setPlace, geocode } = vi.hoisted(() => ({
+const { setPlace, geocode, toggleFavorite, saved, routerPush } = vi.hoisted(() => ({
   setPlace: vi.fn(),
+  toggleFavorite: vi.fn(),
+  routerPush: vi.fn(), 
+  saved: { favorites: [] as Array<{ id: number; name: string; countryCode: string; country: string }>, recents: [] as Array<{ id: number; name: string; countryCode: string; country: string }> },
   // Geocode resolves to a single realistic GeoPlace (every required field of
   // the GeoPlace type is present) so typing yields a deterministic result row.
   geocode: vi.fn().mockResolvedValue([
@@ -48,10 +51,14 @@ const { setPlace, geocode } = vi.hoisted(() => ({
 // Location context: hand the component a no-op setter and no recents, so the
 // list is driven purely by the (mocked) geocode results.
 vi.mock("@/lib/location-context", () => ({
-  useLocation: () => ({ setPlace, recents: [], favorites: [], isFavorite: () => false, toggleFavorite: vi.fn() }),
+  useLocation: () => ({ setPlace, ...saved, isFavorite: () => false, toggleFavorite }),
 }));
 
 vi.mock("@/lib/open-meteo", () => ({ geocode }));
+
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push: routerPush }),
+})); 
 
 import { LocaleProvider } from "@/lib/i18n";
 import { CommandSearch } from "./CommandSearch";
@@ -65,7 +72,10 @@ const PLACEHOLDER_PREFIX = "Search any city, town or village";
 // between tests to avoid duplicate dialogs leaking across cases.
 afterEach(() => {
   cleanup();
-});
+  saved.favorites = [];
+  saved.recents = [];
+  routerPush.mockClear();
+});  
 
 const renderOpen = (open: boolean) =>
   render(
@@ -88,6 +98,53 @@ const renderOpen = (open: boolean) =>
  * an. Eine gruene Zusage, die das Verhalten gar nicht ausfuehrt, waere schlechter als keine.
  */
 describe("CommandSearch: Tastatur", () => {
+  it("offers a favorite before recents in empty search and selects it with the keyboard", () => {
+    const paris = { id: 2, name: "Paris", countryCode: "FR", country: "France" };
+    const berlin = { id: 1, name: "Berlin", countryCode: "DE", country: "Germany" };
+    saved.favorites = [paris];
+    saved.recents = [berlin, paris];
+    setPlace.mockClear();
+    renderOpen(true);
+    const options = screen.getAllByRole("option");
+    expect(options).toHaveLength(2);
+    expect(options[0].textContent).toContain("Paris");
+    expect(options[1].textContent).toContain("Berlin");
+    const input = () => screen.getByRole("combobox");
+    fireEvent.keyDown(input(), { key: "ArrowDown" });
+    expect(input()).toHaveAttribute("aria-activedescendant", options[1].id);
+    fireEvent.keyDown(input(), { key: "ArrowUp" });
+    fireEvent.keyDown(input(), { key: "Enter" });
+    expect(setPlace).toHaveBeenCalledExactlyOnceWith(paris);
+  });
+
+  it("does not select a place when Enter confirms an IME composition", async () => {
+    setPlace.mockClear();
+    renderOpen(true);
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "Berlin" } });
+    await screen.findByRole("option");
+    fireEvent.keyDown(screen.getByRole("combobox"), { key: "Enter", isComposing: true });
+    expect(setPlace).not.toHaveBeenCalled();
+    fireEvent.keyDown(screen.getByRole("combobox"), { key: "Enter", keyCode: 229 });
+    expect(setPlace).not.toHaveBeenCalled();
+    fireEvent.keyDown(screen.getByRole("combobox"), { key: "Enter" });
+    expect(setPlace).toHaveBeenCalledOnce();
+  });
+
+  it("keeps the favorite action outside the listbox and never selects a place on its Enter key", async () => {
+    setPlace.mockClear(); toggleFavorite.mockClear();
+    renderOpen(true);
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "Berlin" } });
+    await screen.findByRole("option");
+    const favorite = screen.getByRole("button", { name: /add.*favou?rite.*Berlin/i });
+    expect(screen.getByRole("listbox").contains(favorite)).toBe(false);
+    fireEvent.keyDown(favorite, { key: "Enter" });
+    fireEvent.click(favorite);
+    expect(toggleFavorite).toHaveBeenCalledOnce();
+    expect(setPlace).not.toHaveBeenCalled();
+    const { default: axe } = await import("axe-core");
+    const result = await axe.run(screen.getByRole("dialog"), { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa"] }, rules: { "color-contrast": { enabled: false } } });
+    expect(result.violations.map((issue) => issue.id)).toEqual([]);
+  });
   it("schliesst auf Escape", () => {
     const onClose = vi.fn();
     render(
@@ -121,6 +178,35 @@ describe("CommandSearch: Tastatur", () => {
 });
 
 describe("CommandSearch overlay", () => {
+  it("does not select results belonging to the previous query while the new query is pending", async () => {
+    setPlace.mockClear();
+    renderOpen(true);
+    const input = screen.getByRole("combobox");
+    fireEvent.change(input, { target: { value: "Berlin" } });
+    await screen.findByRole("option", { name: /Berlin/ });
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "Frankfurt" } });
+    fireEvent.keyDown(screen.getByRole("combobox"), { key: "Enter" });
+    expect(setPlace).not.toHaveBeenCalled();
+    expect(screen.queryByRole("option")).not.toBeInTheDocument();
+    expect(screen.getByRole("listbox")).toHaveAttribute("aria-busy", "true");
+  });
+
+  it("ignores a superseded response even if the geocoder completes after cancellation", async () => {
+    let resolveOld!: (value: unknown[]) => void;
+    const old = new Promise<unknown[]>(resolve => { resolveOld = resolve; });
+    geocode.mockClear();
+    geocode.mockImplementationOnce(() => old);
+    renderOpen(true);
+    const input = screen.getByRole("combobox");
+    fireEvent.change(input, { target: { value: "Paris" } });
+    await waitFor(() => expect(geocode).toHaveBeenCalledOnce());
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "Berlin" } });
+    await screen.findByRole("option", { name: /Berlin/ });
+    await act(async () => { resolveOld([]); await old; });
+    expect(screen.getByRole("option", { name: /Berlin/ })).toBeInTheDocument();
+    expect(screen.getByRole("listbox")).toHaveAttribute("aria-busy", "false");
+  });
+
   it("exposes a modal dialog with the search field and current-location row when open", () => {
     renderOpen(true);
 
@@ -218,7 +304,7 @@ describe("CommandSearch overlay", () => {
     fireEvent.change(input, { target: { value: "Berlin" } });
 
     // Result list is populated from the resolved geocode promise.
-    expect(await screen.findByText("Berlin")).toBeInTheDocument();
+    expect(await screen.findByRole("option", { name: /Berlin/ })).toBeInTheDocument();
   });
 
   it("shows the empty-state hint when there is no query and no recents", () => {
@@ -249,6 +335,53 @@ describe("CommandSearch overlay", () => {
       vi.unstubAllGlobals();
     }
   });
+
+  it("keeps the selected place when an older device-location request finishes", async () => {
+    let providePosition!: PositionCallback;
+    const fetch = vi.fn();
+    vi.stubGlobal("fetch", fetch);
+    vi.stubGlobal("navigator", { ...navigator, geolocation: {
+      getCurrentPosition: (success: PositionCallback) => { providePosition = success; },
+    } });
+    const paris = { id: 2, name: "Paris", countryCode: "FR", country: "France" };
+    saved.favorites = [paris];
+    setPlace.mockClear();
+    try {
+      renderOpen(true);
+      fireEvent.click(screen.getByText("Use my current location"));
+      fireEvent.keyDown(screen.getByRole("combobox"), { key: "Enter" });
+      await act(async () => providePosition({ coords: { latitude: 52.52, longitude: 13.4 } } as GeolocationPosition));
+      expect(setPlace).toHaveBeenCalledExactlyOnceWith(paris);
+      expect(fetch).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("aborts a reverse-geocode lookup when the dialog closes", async () => {
+    let providePosition!: PositionCallback;
+    let complete!: (result: Response) => void;
+    const fetch = vi.fn<(url: string, init: RequestInit) => Promise<Response>>(() =>
+      new Promise(resolve => { complete = resolve; }),
+    );
+    vi.stubGlobal("fetch", fetch);
+    vi.stubGlobal("navigator", { ...navigator, geolocation: {
+      getCurrentPosition: (success: PositionCallback) => { providePosition = success; },
+    } });
+    setPlace.mockClear();
+    try {
+      renderOpen(true);
+      fireEvent.click(screen.getByText("Use my current location"));
+      const callback = providePosition({ coords: { latitude: 52.52, longitude: 13.4 } } as GeolocationPosition);
+      const signal = fetch.mock.calls[0][1].signal;
+      fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
+      expect(signal?.aborted).toBe(true);
+      await act(async () => { complete(Response.json({ city: "Berlin" })); await callback; });
+      expect(setPlace).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
   it("keeps the panel busy while the debounced search is on its way (U6)", async () => {
     // Between the second character and the response there is no hint, no results and — before
     // this — nothing at all: the panel body collapsed to the location row and jumped back open
@@ -262,7 +395,7 @@ describe("CommandSearch overlay", () => {
     // The pre-search hint must NOT be what fills the gap — a search IS running.
     expect(screen.queryByText("Search for a place")).not.toBeInTheDocument();
 
-    await screen.findByText("Berlin");
+    await screen.findByRole("option", { name: /Berlin/ });
     await waitFor(() => expect(screen.getByRole("listbox")).toHaveAttribute("aria-busy", "false"));
   });
 
@@ -275,7 +408,7 @@ describe("CommandSearch overlay", () => {
     // Announcing on every keystroke drowns out the result; it used to read out the PLACEHOLDER.
     expect(screen.getByRole("status")).toHaveTextContent("");
 
-    await screen.findByText("Berlin");
+    await screen.findByRole("option", { name: /Berlin/ });
     // ONE result reads "1 place found": search.resultCount is an ICU plural and the call
     // site fills it through icuFormat(), so the live region no longer announces "1 places".
     await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent("1 place found"));
@@ -304,7 +437,7 @@ describe("CommandSearch overlay", () => {
     );
     const input = screen.getByPlaceholderText(new RegExp(PLACEHOLDER_PREFIX));
     fireEvent.change(input, { target: { value: "Berlin" } });
-    await screen.findByText("Berlin");
+    await screen.findByRole("option", { name: /Berlin/ });
 
     rerender(
       <LocaleProvider>
@@ -321,3 +454,68 @@ describe("CommandSearch overlay", () => {
     expect(screen.queryByRole("option")).not.toBeInTheDocument();
   });
 });
+
+describe("CommandSearch: kanonische Stadt-URL", () => {
+  async function waehleBerlin() {
+    renderOpen(true);
+    fireEvent.change(screen.getByRole("combobox"), { target: { value: "Berlin" } });
+    const option = await screen.findByRole("option", { name: /Berlin/ });
+    fireEvent.click(option);
+  }
+
+  it("navigiert nach der Auswahl zur Stadt-URL (en ohne Praefix) und setzt den Ort", async () => {
+    window.localStorage.setItem("weathervio.locale", "en");
+    setPlace.mockClear();
+    const fetch = vi.fn(async () =>
+      Response.json({ path: "/weather/de/berlin" }),
+    );
+    vi.stubGlobal("fetch", fetch);
+    try {
+      await waehleBerlin();
+      await waitFor(() => expect(routerPush).toHaveBeenCalledExactlyOnceWith("/weather/de/berlin"));
+      expect(fetch).toHaveBeenCalledWith(
+        "/api/place?lat=52.52&lon=13.4",
+        expect.objectContaining({ signal: expect.anything() }),
+      );
+      // setPlace (Enrichment/Persistenz) laeuft wie bisher, sofort bei der Auswahl.
+      expect(setPlace).toHaveBeenCalledOnce();
+      expect(setPlace.mock.calls[0][0]).toMatchObject({ name: "Berlin", latitude: 52.52 });
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it("stellt der Stadt-URL das Sprachpraefix voran (de)", async () => {
+    window.localStorage.setItem("weathervio.locale", "de");
+    const fetch = vi.fn(async () => Response.json({ path: "/weather/de/berlin" }));
+    vi.stubGlobal("fetch", fetch);
+    try {
+      await waehleBerlin();
+      await waitFor(() => expect(routerPush).toHaveBeenCalledExactlyOnceWith("/de/weather/de/berlin"));
+    } finally {
+      vi.unstubAllGlobals();
+      window.localStorage.setItem("weathervio.locale", "en");
+    }
+  });
+
+  it("bleibt beim bisherigen setPlace-Verhalten, wenn /api/place fehlschlaegt", async () => {
+    window.localStorage.setItem("weathervio.locale", "en");
+    setPlace.mockClear();
+    const fetch = vi.fn(async () => {
+      throw new Error("offline");
+    });
+    vi.stubGlobal("fetch", fetch);
+    try {
+      await waehleBerlin();
+      await waitFor(() => expect(fetch).toHaveBeenCalledOnce());
+      // Kurz warten, damit ein (fehlerhafter) spaeter Push noch auffallen wuerde.
+      await act(async () => {
+        await Promise.resolve();
+      });
+      expect(setPlace).toHaveBeenCalledOnce();
+      expect(routerPush).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+}); 

@@ -19,7 +19,7 @@ export function AiCard() {
   const { t, code } = useLocale();
   const { data: air } = useAirQuality(place.latitude, place.longitude);
 
-  const text = forecast ? summarize({ place, forecast, air, units, lang: code }) : t("cop.analyzing");
+  const text = forecast && !forecast.example ? summarize({ place, forecast, air, units, lang: code }) : t("cop.analyzing");
 
   return (
     <GlassCard strong className="flex h-full flex-col">

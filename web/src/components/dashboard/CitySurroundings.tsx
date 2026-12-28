@@ -27,13 +27,12 @@ import { cityWeatherHref } from "@/lib/seo-url";
 import { useDestinationBriefs } from "@/lib/hooks";
 import { localizedCity, localizedCountry, canonicalCityName } from "@/lib/place-i18n";
 import { fmtTemp } from "@/lib/units";
-import { destinationId } from "@/lib/travel";
+import { suggestedPlace } from "@/lib/suggested-place";
 import { cityWeatherPath } from "@/lib/slug";
 import { sliceNearby, fetchNearbyCandidates, type NearbyCandidate } from "@/lib/nearby-slice";
 import type { Destination } from "@/lib/travel-data";
-import type { GeoPlace } from "@/lib/types";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
-import { Tip } from "@/components/ui/chart-tooltip";
+
 import { useLocationGate } from "@/lib/location-gate";
 import { useRegisterShownCities } from "@/lib/shown-cities";
 import { useSingleRow } from "@/lib/single-row";
@@ -93,18 +92,6 @@ export function nearestDeduped(
   return out;
 }
 
-function geoFrom(dest: Destination, timezone: string): GeoPlace {
-  return {
-    id: destinationId(dest.name, dest.lat, dest.lon),
-    name: dest.name,
-    latitude: dest.lat,
-    longitude: dest.lon,
-    country: dest.country,
-    countryCode: dest.countryCode,
-    timezone: timezone || "auto",
-  };
-}
-
 /**
  * `asLane`: die Karte NICHT selbst setzen, nur die Spur (Beschriftung + Reihe).
  *
@@ -145,7 +132,7 @@ export function CitySurroundings({ asLane = false }: { asLane?: boolean } = {}) 
         if ((e as { name?: string })?.name !== "AbortError") setData({ key, cands: [] });
       });
     return () => ctrl.abort();
-  }, [key, place.latitude, place.longitude, data?.key]);
+  }, [deferred, key, place.latitude, place.longitude, data?.key]);
 
   const pool = useMemo(() => {
     const cands = data?.key === key ? data.cands : [];
@@ -188,7 +175,8 @@ export function CitySurroundings({ asLane = false }: { asLane?: boolean } = {}) 
           // (new tab / window) fall through to the browser and navigate the href. The
           // hover label rides on <Tip> (the app's styled title= replacement), so no native
           // title= here — just aria-label for the accessible name.
-          const href = cityWeatherHref(cityWeatherPath(d.name, d.countryCode), code);
+          const seoPath = cityWeatherPath(d.name, d.countryCode);
+          const href = cityWeatherHref(seoPath, code);
           return (
             <CityChip
               key={`${d.name}-${d.lat}-${d.lon}`}
@@ -205,7 +193,7 @@ export function CitySurroundings({ asLane = false }: { asLane?: boolean } = {}) 
               onPick={(e) => {
                 if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                 e.preventDefault();
-                setPlace(geoFrom(d, place.timezone));
+                setPlace(suggestedPlace(d, seoPath));
                 if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
               }}
             />

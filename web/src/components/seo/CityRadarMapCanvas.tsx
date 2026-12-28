@@ -89,7 +89,7 @@ export default function CityRadarMapCanvas({ provider, lat, lon, cityName, bcp, 
     let disposed = false;
     let observer: MutationObserver | null = null;
     (async () => {
-      const maplibre = (await import("maplibre-gl")).default;
+      const maplibre = await import("maplibre-gl");
       if (disposed || !containerRef.current) return;
       let theme = themeOf();
       const map = new maplibre.Map({

@@ -125,8 +125,9 @@ export function Segmented<T extends string>({
 
   const onKey = (e: React.KeyboardEvent, i: number) => {
     let next = i;
-    if (e.key === "ArrowRight" || e.key === "ArrowDown") next = weiter(i, 1);
-    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = weiter(i, -1);
+    const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
+    if (e.key === (rtl ? "ArrowLeft" : "ArrowRight") || e.key === "ArrowDown") next = weiter(i, 1);
+    else if (e.key === (rtl ? "ArrowRight" : "ArrowLeft") || e.key === "ArrowUp") next = weiter(i, -1);
     else if (e.key === "Home") next = erster();
     else if (e.key === "End") next = erster(true);
     else return;

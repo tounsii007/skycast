@@ -5,13 +5,13 @@
 // (useLocale) — labels, verdict, table and FAQ — with unit-aware values. SSR (default
 // 'en') matches the JSON-LD for Googlebot; the user sees their language.
 import { useHydrated } from "@/lib/use-hydrated";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { m as motion, useReducedMotion } from "framer-motion";
-import { ArrowLeftRight, Check, CloudSun, Crown, Droplets, Globe2, Share2, SunMedium, Thermometer, ThermometerSun, Umbrella, Wind } from "lucide-react";
+import { ArrowLeftRight, Check, CloudSun, Crown, Droplets, Globe2, Share2, SunMedium, Thermometer, ThermometerSun, Umbrella, Wind, X } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { compareShareText } from "@/lib/share";
+import { compareShareText, shareCopy, shareLink } from "@/lib/share";
 import { compareQA, compareQaItems } from "@/lib/seo/compare-qa-i18n";
 import { compareBetterAnswer, compareFaq, compareHowAnswer, compareTempAnswer } from "@/lib/seo/compare-faq-i18n";
 import { clockGap, formatHours } from "@/lib/seo/tz-offset";
@@ -38,6 +38,62 @@ import type { GeoPlace } from "@/lib/types";
 import { FaqList } from "@/components/seo/FaqList";
 import { ViewProse } from "@/components/seo/ViewProse";
 import { frInterpolate } from "@/lib/seo/fr-liaison";
+
+function CompareShare({ names, code, copyLabel, closeLabel }: { names: [string, string]; code: string; copyLabel: string; closeLabel: string }) {
+  const [result, setResult] = useState<{ status: "copied" } | { status: "manual"; url: string } | null>(null);
+  const [busy, setBusy] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+  const field = useRef<HTMLInputElement>(null);
+  const labels = shareCopy(code);
+  const copied = result?.status === "copied";
+
+  useEffect(() => {
+    if (result?.status === "manual") field.current?.focus();
+    if (result?.status === "copied") {
+      const timer = setTimeout(() => setResult(null), 1500);
+      return () => clearTimeout(timer);
+    }
+  }, [result]);
+
+  async function share() {
+    setBusy(true);
+    const url = window.location.href;
+    const status = await shareLink({ ...compareShareText(...names), url });
+    setResult(status === "manual" ? { status, url } : status === "copied" ? { status } : null);
+    setBusy(false);
+  }
+
+  function close() {
+    setResult(null);
+    button.current?.focus();
+  }
+
+  return (
+    <div className="relative shrink-0">
+      <button
+        ref={button}
+        type="button"
+        onClick={share}
+        disabled={busy}
+        aria-label={labels.share}
+        title={labels.share}
+        className="inline-flex items-center gap-1.5 rounded-full bg-veil px-3 py-1.5 text-xs font-medium text-ink-soft outline-none transition hover:bg-veil-strong hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/60 active:scale-95 disabled:opacity-50"
+      >
+        {copied ? <Check className="size-3.5 text-good" aria-hidden="true" /> : <Share2 className="size-3.5" aria-hidden="true" />}
+        <span className="hidden sm:inline">{copied ? labels.copied : labels.share}</span>
+      </button>
+      <span className="sr-only" role="status">{copied ? labels.copied : ""}</span>
+      {result?.status === "manual" && (
+        <div className="absolute end-0 top-full z-30 mt-2 flex w-72 max-w-[calc(100vw-2rem)] items-center gap-2 rounded-2xl glass-strong p-2 text-sm text-ink" onKeyDown={(event) => {
+          if (event.key === "Escape") close();
+        }}>
+          <input ref={field} aria-label={copyLabel} dir="ltr" readOnly value={result.url} onFocus={(event) => event.currentTarget.select()} className="min-w-0 flex-1 rounded-lg bg-veil px-2 py-1" />
+          <button type="button" onClick={close} aria-label={closeLabel} className="grid size-9 shrink-0 place-items-center rounded-lg hover:bg-veil"><X className="size-4" aria-hidden="true" /></button>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export interface CompareSide {
   name: string;
@@ -115,28 +171,6 @@ const SUGGEST_LABELS: Record<string, { country: string }> = {
   vi: { country: "Thêm thành phố ở {country}" },
 };
 
-// Local 30-locale labels for the share button + copied feedback (avoids a new
-// app-i18n key for two short words; mirrors the BestWeatherRanking TITLES pattern).
-const SHARE_I18N: Record<string, { share: string; copied: string }> = {
-  en: { share: "Share", copied: "Copied!" }, de: { share: "Teilen", copied: "Kopiert!" },
-  fr: { share: "Partager", copied: "Copié\u00a0!" }, es: { share: "Compartir", copied: "¡Copiado!" },
-  it: { share: "Condividi", copied: "Copiato!" }, pt: { share: "Partilhar", copied: "Copiado!" },
-  nl: { share: "Delen", copied: "Gekopieerd!" }, pl: { share: "Udostępnij", copied: "Skopiowano!" },
-  ru: { share: "Поделиться", copied: "Скопировано!" }, uk: { share: "Поділитися", copied: "Скопійовано!" },
-  ro: { share: "Distribuie", copied: "Copiat!" }, el: { share: "Κοινοποίηση", copied: "Αντιγράφηκε!" },
-  cs: { share: "Sdílet", copied: "Zkopírováno!" }, sk: { share: "Zdieľať", copied: "Skopírované!" },
-  hu: { share: "Megosztás", copied: "Másolva!" }, sv: { share: "Dela", copied: "Kopierat!" },
-  da: { share: "Del", copied: "Kopieret!" }, fi: { share: "Jaa", copied: "Kopioitu!" },
-  nb: { share: "Del", copied: "Kopiert!" }, bg: { share: "Сподели", copied: "Копирано!" },
-  hr: { share: "Podijeli", copied: "Kopirano!" }, sl: { share: "Deli", copied: "Kopirano!" },
-  lt: { share: "Bendrinti", copied: "Nukopijuota!" }, lv: { share: "Kopīgot", copied: "Nokopēts!" },
-  et: { share: "Jaga", copied: "Kopeeritud!" }, ca: { share: "Comparteix", copied: "Copiat!" },
-  is: { share: "Deila", copied: "Afritað!" }, tr: { share: "Paylaş", copied: "Kopyalandı!" },
-  ar: { share: "مشاركة", copied: "تم النسخ!" }, fa: { share: "اشتراک‌گذاری", copied: "کپی شد!" },
-  ja: { share: "共有", copied: "コピーしました！" }, zh: { share: "分享", copied: "已复制！" },
-  ko: { share: "공유", copied: "복사됨!" }, vi: { share: "Chia sẻ", copied: "Đã sao chép!" },
-};
-
 export type CompareMonthly = { aTemp: (number | null)[]; aPrecip: (number | null)[]; bTemp: (number | null)[]; bPrecip: (number | null)[] };
 export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lang, holidayPool = [], holidayInitial = [], popularLabels = {}, monthly = null, prose = [] }: { a: CompareSide; b: CompareSide; countryCities?: Array<[string, string]>; suggestTargets?: Record<string, string>; lang?: string; holidayPool?: HolidayComparePair[]; holidayInitial?: HolidayComparePair[]; popularLabels?: Record<string, string>; monthly?: CompareMonthly | null; prose?: Array<string | null> }) {
   // On the /<lang>/ SEO twin a `lang` is forced so the comparison SSRs in that language
@@ -149,29 +183,6 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
   const code = lang ?? loc.code;
   const tag = lang ? (BCP47[lang as keyof typeof BCP47] ?? lang) : loc.tag;
   const t = lang ? tRoute : loc.t;
-  const [copied, setCopied] = useState(false);
-  const share = SHARE_I18N[code] ?? SHARE_I18N.en;
-  const onShare = async () => {
-    const { title, text } = compareShareText(a.name, b.name);
-    const url = typeof window !== "undefined" ? window.location.href : "";
-    // Native share sheet where available (mobile); cancel/error is swallowed (no copy
-    // fallback on an intentional cancel). Otherwise copy the link with brief feedback.
-    if (typeof navigator !== "undefined" && navigator.share) {
-      try {
-        await navigator.share({ title, text, url });
-      } catch {
-        /* user dismissed the sheet, or share unsupported mid-flight */
-      }
-      return;
-    }
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
-    } catch {
-      /* clipboard blocked (insecure context / permissions) — no-op */
-    }
-  };
   const { units } = useLocation();
   const reduce = useReducedMotion() ?? false;
   const router = useRouter();
@@ -361,16 +372,7 @@ export function CompareView({ a, b, countryCities = [], suggestTargets = {}, lan
           <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{interp(t("cmp.title"), { a: aName, b: bName }, code)}</h1>
           <p className="mt-2 text-sm text-ink-soft">{summary}</p>
         </div>
-        <button
-          type="button"
-          onClick={onShare}
-          aria-label={share.share}
-          title={share.share}
-          className="group inline-flex shrink-0 items-center gap-1.5 self-start rounded-full bg-veil px-3 py-1.5 text-xs font-medium text-ink-soft outline-none transition hover:bg-veil-strong hover:text-ink focus-visible:ring-2 focus-visible:ring-brand/60 active:scale-95"
-        >
-          {copied ? <Check className="size-3.5 text-good" aria-hidden="true" /> : <Share2 className="size-3.5" aria-hidden="true" />}
-          <span className="hidden sm:inline">{copied ? share.copied : share.share}</span>
-        </button>
+        <CompareShare key={`${a.path}:${b.path}:${code}`} names={[aName, bName]} code={code} copyLabel={t("act.copy")} closeLabel={t("act.close")} />
       </header>
 
       {/* `relative z-20` IS THE FIX FOR A CUT-OFF SEARCH LIST, not decoration. The CityPicker popover

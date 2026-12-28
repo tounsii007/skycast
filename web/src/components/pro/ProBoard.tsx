@@ -110,7 +110,7 @@ export function ProBoard() {
   }, [deferred, place.latitude, place.longitude, nonce]);
 
   if (error && !data) {
-    return <ErrorState onRetry={() => setNonce((x) => x + 1)} />;
+    return <ErrorState onRetry={() => setNonce((x) => x + 1)} examplePlace={place} />;
   }
 
   if (loading || !data) {

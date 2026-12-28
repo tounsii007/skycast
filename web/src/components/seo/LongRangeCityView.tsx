@@ -1,3 +1,8 @@
+import { forecastDayCountLabel } from "@/lib/forecast-availability";
+import { FORECAST_OUTLOOK_COPY } from "@/lib/seo/forecast-outlook-copy";
+import { clampTitle } from "@/lib/seo/title-clamp";
+import { fitMetaDesc } from "@/lib/seo/meta-description";
+import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import type { Metadata } from "next";
 import { retireMetadata } from "@/lib/seo/retired-views";
 import Link from "next/link";
@@ -28,7 +33,6 @@ import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { cityHreflang } from "@/lib/seo/city-hreflang";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
-import { cityVerticalDescription } from "@/lib/seo/city-vertical-meta";
 import { placeLabels } from "@/lib/seo/ld-place-labels";
 import { numRange, wideRange } from "@/lib/i18n-punctuation";
 import { dtf } from "@/lib/intl-cache";
@@ -69,10 +73,11 @@ export async function longRangeMetadata(segs: string[], lang: PageLang): Promise
   const translated = lang !== "en" && hasLongRangeLocale(lang);
   const canonical = `${SITE_URL}${translated ? `/${lang}` : ""}${enPath}`;
   const robots = cityDataRobotsLang(city, !!lr, lang);
-  const title = s("metaTitle", { city: cityLoc });
+  const heading = s("fallbackH1", { city: cityLoc });
+  const title = clampTitle(lr ? `${heading} · ${forecastDayCountLabel(lr.days.length, BCP47[lang])}` : heading, undefined, cityLoc);
   // Lead with the same evergreen, per-city paragraph the body opens with, so this view's snippet
   // stops being one template sentence repeated across every city in it.
-  const description = cityVerticalDescription("longrange", lang, city, s("metaDesc", { city: cityLoc, country }));
+  const description = fitMetaDesc(`${title}. ${FORECAST_OUTLOOK_COPY[lang]}`);
   const images = ogCityImage(city.name, country, (translated ? lang : "en"), title, { kind: "longrange", cc: city.countryCode });
   // RUHESTAND (19.09.2026): die Familie ist aus dem Index und aus der Sitemap. Die Seite bleibt
   // vollstaendig, wer sie oeffnet bekommt alles — sie wird nur nicht mehr beworben.
@@ -109,12 +114,14 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
     const fbLd = jsonLdScript([
       trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: weatherHref }, { name: s("crumb"), url: path }]),
       placeLd(city, prefix, placeLabels(city, lang)),
-      webPageLd({ path, name: s("fallbackH1", { city: cityLoc }), description: s("metaDesc", { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
+      webPageLd({ path, name: s("fallbackH1", { city: cityLoc }), description: FORECAST_OUTLOOK_COPY[lang], dateModified: new Date().toISOString(), inLanguage: bcp }),
     ]);
     return (
       <div dir={rtl ? "rtl" : "ltr"} className="pb-6">
+        <SetPagePlace name={city.name} countryCode={city.countryCode} navigationPlace={{ seoPath: cityPath(city), latitude: city.lat, longitude: city.lon }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
-        <ViewTitle view="longrange" title={s("fallbackH1", { city: cityLoc })} summary={s("fallbackBody")} />
+        <ViewTitle view="longrange" title={s("fallbackH1", { city: cityLoc })} summary={s("fallbackBody")}
+          examplePlace={{ latitude: city.lat, longitude: city.lon, timezone: city.timezone }} />
       </div>
     );
   }
@@ -130,7 +137,7 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
   }));
   const outlookMean = lr.outlook.length ? round(lr.outlook.reduce((a, w) => a + w.normalMeanC, 0) / lr.outlook.length) : null;
   const summary =
-    s("summaryBase", { city: cityLoc, country, forecastTo: dShort(lr.forecastTo, bcp) }) +
+    s("summaryBase", { city: cityLoc, country, days: lr.days.length, forecastTo: dShort(lr.forecastTo, bcp) }) +
     " " +
     (lr.outlook.length && outlookMean != null
       ? s("summaryOutlook", { outlookTo: dShort(lr.outlookTo!, bcp), mean: num(outlookMean) })
@@ -150,7 +157,7 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
   const ld = jsonLdScript([
     trailLd([{ name: s("home"), url: prefix || "/" }, { name: cityLoc, url: weatherHref }, { name: s("crumb"), url: path }]),
     placeLd(city, prefix, placeLabels(city, lang)),
-    webPageLd({ path, name: s("h1", { city: cityLoc }), description: s("metaDesc", { city: cityLoc, country }), dateModified: new Date().toISOString(), inLanguage: bcp }),
+    webPageLd({ path, name: `${s("fallbackH1", { city: cityLoc })} · ${forecastDayCountLabel(lr.days.length, bcp)}`, description: FORECAST_OUTLOOK_COPY[lang], dateModified: new Date().toISOString(), inLanguage: bcp }),
     faqLd(faqs),
   ]);
 
@@ -158,6 +165,7 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
   const sunContext = cityVerticalContext("longrange", lang as never, city);
   return (
     <AdsAllowedProvider value={secondaryIndexable}>
+      <SetPagePlace name={city.name} countryCode={city.countryCode} navigationPlace={{ seoPath: cityPath(city), latitude: city.lat, longitude: city.lon }} />
     <div dir={rtl ? "rtl" : "ltr"} className="space-y-4 pb-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
 
@@ -170,7 +178,7 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
       </nav>
 
       {/* Derselbe Kopf wie jede Ansicht (ViewTitle: Menue-Symbol + h1), 22.09.2026. */}
-      <ViewTitle view="longrange" title={s("h1", { city: cityLoc })} summary={summary}>
+      <ViewTitle view="longrange" title={`${s("fallbackH1", { city: cityLoc })} · ${forecastDayCountLabel(lr.days.length, bcp)}`} summary={summary}>
         {/* Evergreen, per-place paragraph: how much of a 35-day outlook is simply the season
             turning at this latitude. Derived from geometry — see city-vertical-context.ts. */}
         {sunContext && <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-ink-soft">{sunContext}</p>}
@@ -184,8 +192,8 @@ export async function LongRangeCityView({ segs, lang }: { segs: string[]; lang: 
       <AdInArticle />
 
       {lr.outlook.length > 0 && (
-        <section className="rounded-3xl glass p-5" aria-label={s("outlookTitle")}>
-          <h2 className="text-sm font-semibold text-ink">{s("outlookTitle")}</h2>
+        <section className="rounded-3xl glass p-5" aria-label={s("linkClimate")}>
+          <h2 className="text-sm font-semibold text-ink">{s("linkClimate")}</h2>
           <p className="mt-1 text-sm text-ink-soft">{s("outlookNote", { city: cityLoc })}</p>
           <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
             {lr.outlook.map((w, i) => (

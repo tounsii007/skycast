@@ -72,7 +72,7 @@ export async function SoaringWeather({ city, lang }: { city: City; lang: PageLan
   if (!data || !hasSoaringData(data)) {
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
-        <ViewTitle view="soaring" title={p("h1", { city: cityLabel, country })} summary={p("unavailable")} />
+        <ViewTitle view="soaring" title={p("h1", { city: cityLabel, country })} summary={p("unavailable")} examplePlace={{ latitude: city.lat, longitude: city.lon, timezone: city.timezone }} />
       </div>
     );
   }

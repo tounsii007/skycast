@@ -47,12 +47,12 @@ export function AirportRunways({ lang, kind, iata, data, lat, lon, tzLabel, wind
         <h2 className="text-sm font-semibold text-ink">{s("apInfoTitle")}</h2>
         <dl className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
           {info.map(({ Icon, label, value }) => (
-            <div key={label} className="inset-surface flex items-center gap-3 rounded-2xl px-3 py-2.5">
-              <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-veil"><Icon className="size-4 text-ink-soft" aria-hidden="true" /></span>
-              <div className="min-w-0">
-                <dt className="text-[11px] font-medium text-ink-dim">{label}</dt>
-                <dd className="tnum min-w-0 text-sm font-medium text-ink [overflow-wrap:anywhere] sm:truncate" dir="ltr">{value}</dd>
-              </div>
+            <div key={label} className="inset-surface relative min-w-0 rounded-2xl pe-3 ps-14 py-2.5">
+              <dt className="text-[11px] font-medium text-ink-dim">
+                <span className="absolute start-3 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-xl bg-veil"><Icon className="size-4 text-ink-soft" aria-hidden="true" /></span>
+                {label}
+              </dt>
+              <dd className="tnum min-w-0 text-sm font-medium text-ink [overflow-wrap:anywhere] sm:truncate" dir="ltr">{value}</dd>
             </div>
           ))}
         </dl>

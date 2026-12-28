@@ -16,7 +16,7 @@ import {
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { isSeoLang } from "@/lib/seo/i18n-seo";
-import { localizedCountry } from "@/lib/place-i18n";
+import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { resolveCountry, type CountryShape } from "@/lib/geo/topojson";
 import { citiesOf, pickInitialCountry, spreadCities, COUNTRY_CODES } from "@/lib/country-geo";
 import { pinnedCitiesOf, curatedCitiesOf, mergePinned } from "@/lib/pinned-cities";
@@ -101,7 +101,7 @@ function gridN(frame: CountryShape["frame"]): number {
 
 export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?: string }) {
   const { place, units } = useLocation();
-  const { t } = useLocale();
+  const { t, code } = useLocale();
   const router = useRouter();
   const pathname = usePathname();
   // Preserve the CURRENT URL's language prefix on every client navigation. Without this, a visitor
@@ -144,9 +144,16 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
    */
   useEffect(() => {
     if (validCc) return;
-    const saved = typeof window !== "undefined" ? localStorage.getItem(CC_KEY) : null;
-    const resolved = normCc(saved);
-    if (resolved) setFallbackCc(resolved);
+    let active = true;
+    // External storage may be unavailable. Defer restoration until after hydration.
+    queueMicrotask(() => {
+      if (!active) return;
+      try {
+        const resolved = normCc(localStorage.getItem(CC_KEY));
+        if (resolved) setFallbackCc(resolved);
+      } catch { /* retain the detected country */ }
+    });
+    return () => { active = false; };
   }, [validCc]);
 
   // Pick a country → persist + navigate (the new URL re-seeds cc and refetches).
@@ -182,6 +189,7 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
   const [staleTs, setStaleTs] = useState<number | null>(null); // serving cached snapshot
   const [retryNonce, setRetryNonce] = useState(0); // bump → re-run the data effect
   const reqRef = useRef(0);
+  const sampleCity = error ? citiesOf(cc)[0] : undefined;
 
   useEffect(() => {
     const reqId = ++reqRef.current;
@@ -445,7 +453,9 @@ export function OutlookView({ routeCc, routeDay }: { routeCc?: string; routeDay?
           <Skeleton className="absolute inset-0 rounded-3xl" />
         ) : error ? (
           <div className="absolute inset-0 grid place-items-center p-4">
-            <ErrorState onRetry={() => setRetryNonce((n) => n + 1)} />
+            <ErrorState onRetry={() => setRetryNonce((n) => n + 1)}
+              examplePlace={sampleCity && { latitude: sampleCity.lat, longitude: sampleCity.lon, timezone: sampleCity.timezone,
+                name: localizedCity(sampleCity.name, code, sampleCity.countryCode) }} />
           </div>
         ) : (
           <div className="absolute inset-0 grid place-items-center text-sm text-ink-dim">{t("outlook.noData")}</div>

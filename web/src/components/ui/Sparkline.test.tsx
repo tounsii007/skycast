@@ -106,7 +106,9 @@ describe("Sparkline", () => {
     const place = (c: HTMLElement, key: string) => {
       const el = c.querySelector(`[data-extreme="${key}"]`) as HTMLElement;
       const x = (Number(el.style.left.replace("%", "")) / 100) * 240;
-      const m = el.style.translate.match(/^clamp\((-?[\d.]+)px, (-?[\d.]+)%, calc\((-?[\d.]+)px - 100%\)\) /);
+      // CSSOM may simplify the third argument to "-100% + Npx".
+      const translate = el.style.translate.replace(/-100% \+ (-?[\d.]+)px/, "calc($1px - 100%)");
+      const m = translate.match(/^clamp\((-?[\d.]+)px, (-?[\d.]+)%, calc\((-?[\d.]+)px - 100%\)\) /);
       if (!m) throw new Error(`unexpected translate: ${el.style.translate}`);
       return { x, min: Number(m[1]), share: Number(m[2]), max: Number(m[3]) };
     };
@@ -117,8 +119,9 @@ describe("Sparkline", () => {
       const { container } = render(<Sparkline values={[17, 18, 19, 22]} times={hours} extremes={extT} />);
       const p = place(container, "max");
       expect(p.x).toBeGreaterThan(230); // the last point, 4.5 px from the edge
-      expect(p.min).toBeCloseTo(-p.x, 5); // left edge never before 0 …
-      expect(p.max).toBeCloseTo(240 - p.x, 5); // … right edge never past the box
+      // The serialized percentage is rounded before it is converted back to pixels.
+      expect(p.min).toBeCloseTo(-p.x, 3); // left edge never before 0 …
+      expect(p.max).toBeCloseTo(240 - p.x, 3); // … right edge never past the box
       expect(p.share).toBe(-92); // mostly to the inward side
     });
 
@@ -126,8 +129,8 @@ describe("Sparkline", () => {
       const { container } = render(<Sparkline values={[12, 18, 19, 20]} times={hours} extremes={extT} />);
       const p = place(container, "min");
       expect(p.x).toBeLessThan(10);
-      expect(p.min).toBeCloseTo(-p.x, 5);
-      expect(p.max).toBeCloseTo(240 - p.x, 5);
+      expect(p.min).toBeCloseTo(-p.x, 3);
+      expect(p.max).toBeCloseTo(240 - p.x, 3);
       expect(p.share).toBe(-8);
     });
 

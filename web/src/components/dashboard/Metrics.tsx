@@ -7,7 +7,7 @@ import { useForecastData } from "@/lib/forecast-context";
 import { useLocation } from "@/lib/location-context";
 import { useLocale } from "@/lib/i18n";
 import { useAirQuality } from "@/lib/hooks";
-import { aqiBand, clockMinutes, compass, compassRose, dewPoint, fmtNum, fmtSpeed, fmtTemp, fmtZoned, minutesOfDayInZone, speedUnit, toDistance } from "@/lib/units";
+import { aqiBand, clockMinutes, compass, compassRose, dewPoint, fmtDurationMinutes, fmtNum, fmtPercent, fmtSpeed, fmtTemp, fmtZoned, minutesOfDayInZone, speedUnit, toDistance } from "@/lib/units";
 import { EAQI_SKALA_MAX, US_AQI_SKALA_MAX, aqiStandardFor, aqiStandardLabel, eaqiLevel } from "@/lib/weather/aqi-standard";
 import { AQ_COLORS, aqLevelLabel } from "@/lib/seo/fact-levels";
 import { weatherKind } from "@/lib/weather-codes";
@@ -17,9 +17,11 @@ import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
 import { Tip } from "@/components/ui/chart-tooltip";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { ErrorState } from "@/components/ui/ErrorState";
+import { StaleBadge } from "@/components/ui/StaleBadge";
 import { ACCENTS, tint } from "@/lib/colors";
 import { pollenReading } from "@/lib/copilot-i18n";
 import { svgCoord } from "@/lib/svg-coord";
+import { reviewCopy } from "@/lib/review-copy";
 
 /* ------------------------------ Air quality ------------------------------ */
 export function AirQualityCard() {
@@ -30,6 +32,8 @@ export function AirQualityCard() {
   // Prefer live data; on a hard failure fall back to the last-known-good reading
   // for this place (stale-while-error) so the card still shows something.
   const air = data ?? stale?.air ?? null;
+  const copy = reviewCopy(code);
+  const checkedAt = air?.provenance?.checkedAt ? Date.parse(air.provenance.checkedAt) : stale?.ts;
 
   // Still loading and nothing cached → skeleton. But once the fetch has HARD-
   // FAILED with no usable data, don't sit on the skeleton forever — surface the
@@ -37,7 +41,7 @@ export function AirQualityCard() {
   // the dashboard consumes ErrorState).
   if (!air) {
     if (error && !loading) {
-      return <ErrorState onRetry={retry} className="h-[230px]" />;
+      return <ErrorState onRetry={retry} message={copy.airUnknown} examplePlace={place} />;
     }
     return <Skeleton className="h-[230px] rounded-3xl glass" />;
   }
@@ -59,6 +63,9 @@ export function AirQualityCard() {
   const standard = aqiStandardFor(place.countryCode);
   const zeigeEu = standard === "eaqi" && air.euAqi != null;
   const wert = zeigeEu ? (air.euAqi as number) : air.aqi;
+  if (!Number.isFinite(wert) || wert < 0 || air.availability?.aqi === false) {
+    return <ErrorState onRetry={retry} message={copy.airUnknown} className="h-[230px]" />;
+  }
   const band = zeigeEu
     ? { color: AQ_COLORS[eaqiLevel(air.euAqi as number)], label: aqLevelLabel(code, eaqiLevel(air.euAqi as number)) }
     : aqiBand(air.aqi, code);
@@ -69,6 +76,10 @@ export function AirQualityCard() {
   return (
     <GlassCard edge="breathe" edgeColor={band.color} className="group flex flex-col items-center">
       <CardLabel>{t("m.airQuality")} · {aqiStandardLabel(zeigeEu ? "eaqi" : "us")}</CardLabel>
+      {(stale || air.provenance?.status === "stale") && <p role="status" className="mt-2 text-center text-sm text-ink-soft">
+        {copy.unavailable}
+        {checkedAt != null && Number.isFinite(checkedAt) && <StaleBadge ts={checkedAt} />}
+      </p>}
       <div className="mt-2">
         <Gauge
           value={wert}
@@ -77,6 +88,7 @@ export function AirQualityCard() {
           label={fmtNum(Math.round(wert), tag)}
           labelNode={<CountUp value={wert} format={(n) => fmtNum(Math.round(n), tag)} />}
           sublabel={band.label}
+          sublabelBelow
           name={t("m.airQuality")}
         />
       </div>
@@ -93,9 +105,9 @@ export function AirQualityCard() {
           eine, und "Ambrosia 0" liest sich, als waere ausgerechnet Ambrosia das Thema.
           Dieselbe Regel wie auf der Ortsseite. */}
       <div className="mt-2 flex w-full justify-around text-center text-xs text-ink-dim">
-        <div><div className="tnum font-semibold text-ink-soft">{fmtNum(Math.round(air.pm25), tag)}</div>PM2.5</div>
-        <div><div className="tnum font-semibold text-ink-soft">{fmtNum(Math.round(air.pm10), tag)}</div>PM10</div>
-        <div><div className="tnum font-semibold text-ink-soft">{fmtNum(Math.round(air.ozone), tag)}</div>O₃</div>
+        <div><div className="tnum font-semibold text-ink-soft">{Number.isFinite(air.pm25) ? fmtNum(Math.round(air.pm25), tag) : "—"}</div>PM2.5</div>
+        <div><div className="tnum font-semibold text-ink-soft">{Number.isFinite(air.pm10) ? fmtNum(Math.round(air.pm10), tag) : "—"}</div>PM10</div>
+        <div><div className="tnum font-semibold text-ink-soft">{Number.isFinite(air.ozone) ? fmtNum(Math.round(air.ozone), tag) : "—"}</div>O₃</div>
         {pollen && (
           <div className="min-w-0">
             <div className="tnum font-semibold" style={{ color: AQ_COLORS[pollen.severity] }}>{fmtNum(pollen.value, tag)}</div>
@@ -329,8 +341,6 @@ export function SunriseSunsetCard() {
 
   const fmt = (iso: string) => fmtZoned(iso, tag, { hour: "numeric", minute: "2-digit" }, forecast.timezone) || "—";
   const lengthMin = sunValid ? setMin - riseMin : NaN;
-  const h = Math.floor(lengthMin / 60);
-  const m = Math.floor(lengthMin % 60);
 
   // Sun position along the daylight arc (frac = elapsed daylight).
   const angle = Math.PI * (1 - frac);
@@ -377,9 +387,7 @@ export function SunriseSunsetCard() {
       }
     }
     if (mins != null && mins >= 0) {
-      const hh = Math.floor(mins / 60);
-      const mm = mins % 60;
-      cdValue = hh > 0 ? `${hh}h ${mm}m` : `${mm}m`;
+      cdValue = fmtDurationMinutes(mins, tag);
     }
   }
 
@@ -447,7 +455,7 @@ export function SunriseSunsetCard() {
         {cdValue && (
           <div className="pointer-events-none absolute inset-x-0 top-[52%] flex -translate-y-1/2 flex-col items-center gap-0.5 text-center">
             <div className="tnum text-lg font-bold leading-none text-ink">{cdValue}</div>
-            <div className="max-w-[92%] truncate text-[10px] font-medium text-ink-dim">{cdLabel}</div>
+            <div className="max-w-[92%] text-xs leading-tight font-medium text-ink-dim">{cdLabel}</div>
           </div>
         )}
       </div>
@@ -460,17 +468,17 @@ export function SunriseSunsetCard() {
           <SunriseIcon className="size-4 shrink-0 text-warn" />
           <div className="min-w-0">
             <div className="tnum text-sm font-medium text-ink">{fmt(today.sunrise)}</div>
-            <div className="truncate text-[11px] text-ink-dim">{t("m.sunrise")}</div>
+            <div className="text-xs leading-snug text-ink-soft hyphens-auto [overflow-wrap:anywhere]">{t("m.sunrise")}</div>
           </div>
         </div>
         <div className="shrink-0 text-center text-xs text-ink-dim">
-          <div className="tnum font-medium text-ink-soft">{sunValid ? `${h}h ${m}m` : "—"}</div>
+          <div className="tnum font-medium text-ink-soft">{fmtDurationMinutes(lengthMin, tag)}</div>
           {t("m.daylight")}
         </div>
         <div className="flex min-w-0 items-center justify-end gap-1.5">
           <div className="min-w-0 text-end">
             <div className="tnum text-sm font-medium text-ink">{fmt(today.sunset)}</div>
-            <div className="truncate text-[11px] text-ink-dim">{t("m.sunset")}</div>
+            <div className="text-xs leading-snug text-ink-soft hyphens-auto [overflow-wrap:anywhere]">{t("m.sunset")}</div>
           </div>
           <SunsetIcon className="size-4 shrink-0 text-hot" />
         </div>
@@ -771,7 +779,7 @@ export function HumidityCard() {
       <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-ink-dim">
         <span className="whitespace-nowrap">{level}</span>
         <span className="whitespace-nowrap">{t("m.dewPt")} {fmtTemp(dp, units, true, tag)}</span>
-        <span className="whitespace-nowrap">{t("m.cloud")} {fmtNum(c.cloudCover, tag)}%</span>
+        <span className="whitespace-nowrap">{t("m.cloud")} {fmtPercent(c.cloudCover, tag)}</span>
       </div>
     </GlassCard>
   );

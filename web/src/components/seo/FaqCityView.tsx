@@ -7,6 +7,7 @@ import { resolveCityLooseAny } from "@/lib/seo/resolve-city-server";
 import { cityDataRobotsLang, citySecondaryIndexableLang } from "@/lib/seo/robots";
 import { cityMoreForLinks } from "@/lib/seo/city-vertical-links";
 import { getForecastCached } from "@/lib/seo/air-cached";
+import { WeatherExample } from "@/components/weather/WeatherExample";
 import { hasForecastData } from "@/lib/seo/data-quality";
 import { generateCityFaqs } from "@/lib/seo/faq-gen";
 import { SITE_URL } from "@/lib/site";
@@ -84,6 +85,9 @@ export async function FaqCityView({ slug, lang }: { slug: string[]; lang: PageLa
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fbLd }} />
         <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{s("fallbackH1", { city: cityLoc })}</h1>
         <p className="mt-3 text-sm text-ink-dim">{s("fallbackBody")}</p>
+        <div className="mt-3">
+          <WeatherExample place={{ latitude: city.lat, longitude: city.lon, timezone: city.timezone }} refreshRoute />
+        </div>
       </div>
     );
   }

@@ -125,13 +125,13 @@ export function WeatherAlertBanner({ label, items, tierLabels, moreHref, moreLab
                     Schrift auf durchscheinendem Glas — blank faellt Rot und Orange ueber
                     einem hellen Grund unter AA (siehe contrast.test.ts). Der beinahe
                     schwarze Schein je Zeichen hebt jede Stufe ueber 4,5 : 1. */}
-                <span className="on-glass min-w-0 text-sm font-semibold" style={{ color: farbe }}>
+                <span className="on-glass min-w-0 text-sm font-semibold [overflow-wrap:anywhere]" style={{ color: farbe }}>
                   {it.title}
                 </span>
                 {/* Das WORT zur Farbe (§39). Es steht immer, nicht nur bei Rot: sonst waere
                     die Abwesenheit des Wortes selbst wieder eine Farbaussage. */}
                 <span
-                  className="eyebrow on-glass shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold"
+                  className="eyebrow on-glass min-w-0 max-w-full rounded-full [overflow-wrap:anywhere] px-2 py-0.5 text-[10px] font-semibold"
                   style={{ background: `color-mix(in oklab, ${farbe} 14%, transparent)`, color: farbe }}
                 >
                   {tierLabels[tier]}
@@ -139,12 +139,12 @@ export function WeatherAlertBanner({ label, items, tierLabels, moreHref, moreLab
                 {/* Das Quellen-Abzeichen sagt "eine Behoerde hat gewarnt" — eine selbst
                     gerechnete Meldung darf das nicht behaupten. */}
                 {it.source && !it.derived && (
-                  <span className="eyebrow ms-auto shrink-0 rounded bg-veil-strong px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-ink-soft">
+                  <span className="eyebrow ms-auto min-w-0 max-w-full rounded [overflow-wrap:anywhere] bg-veil-strong px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-ink-soft">
                     {it.source}
                   </span>
                 )}
               </div>
-              {it.detail && <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-ink-soft" title={it.detail}>{it.detail}</p>}
+              {it.detail && <p data-warning-detail dir="auto" className="mt-1 text-sm leading-relaxed text-ink-soft hyphens-auto [overflow-wrap:anywhere]">{it.detail}</p>}
             </div>
           );
         })}

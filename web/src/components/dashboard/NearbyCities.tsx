@@ -21,13 +21,11 @@ import { useDestinationBriefs } from "@/lib/hooks";
 import { useForecastData } from "@/lib/forecast-context";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { fmtTemp } from "@/lib/units";
-import { destinationId } from "@/lib/travel";
+import { suggestedPlace } from "@/lib/suggested-place";
 import { cityWeatherPath } from "@/lib/slug";
 import { fetchNearbyCandidates, type NearbyCandidate } from "@/lib/nearby-slice";
-import type { Destination } from "@/lib/travel-data";
-import type { GeoPlace } from "@/lib/types";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
-import { Tip } from "@/components/ui/chart-tooltip";
+
 import { nearestDeduped, coordKey, SURROUNDINGS_MAX } from "./CitySurroundings";
 import { useLocationGate } from "@/lib/location-gate";
 import { useRegisterShownCities } from "@/lib/shown-cities";
@@ -39,18 +37,6 @@ const POOL = 30; // rank a generous nearby set, then temp-filter down to what is
 // Vorrat (POOL) bleibt gross, damit der Temperaturfilter noch etwas zum Auswaehlen hat.
 const SHOW = 3;
 const MAX = 10;
-
-function geoFrom(dest: Destination, timezone: string): GeoPlace {
-  return {
-    id: destinationId(dest.name, dest.lat, dest.lon),
-    name: dest.name,
-    latitude: dest.lat,
-    longitude: dest.lon,
-    country: dest.country,
-    countryCode: dest.countryCode,
-    timezone: timezone || "auto",
-  };
-}
 
 /**
  * `asLane`: die Karte NICHT selbst setzen, nur die Spur (Beschriftung + Reihe).
@@ -92,7 +78,7 @@ export function NearbyCities({ asLane = false }: { asLane?: boolean } = {}) {
         if ((e as { name?: string })?.name !== "AbortError") setData({ key, cands: [] });
       });
     return () => ctrl.abort();
-  }, [key, place.latitude, place.longitude, data?.key]);
+  }, [deferred, key, place.latitude, place.longitude, data?.key]);
 
   // Exclude the nearest SURROUNDINGS_SHOW places (the surroundings list owns those),
   // then take the next nearby cities. Deterministic from the same candidate set, so
@@ -156,7 +142,8 @@ export function NearbyCities({ asLane = false }: { asLane?: boolean } = {}) {
               ? t("tip.currentTemp").replace("{city}", cityName).replace("{temp}", fmtTemp(temp, units, true, tag))
               : cityName;
           // Real crawlable link (SEO + a11y); plain left-click keeps the in-app switch.
-          const href = cityWeatherHref(cityWeatherPath(d.name, d.countryCode), code);
+          const seoPath = cityWeatherPath(d.name, d.countryCode);
+          const href = cityWeatherHref(seoPath, code);
           return (
             <CityChip
               key={`${d.name}-${d.lat}-${d.lon}`}
@@ -173,7 +160,7 @@ export function NearbyCities({ asLane = false }: { asLane?: boolean } = {}) {
               onPick={(e) => {
                 if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                 e.preventDefault();
-                setPlace(geoFrom(d, place.timezone));
+                setPlace(suggestedPlace(d, seoPath));
                 if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
               }}
             />

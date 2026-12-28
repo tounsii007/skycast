@@ -9,6 +9,7 @@ import { jsonLdScript, itemListLd, webPageLd, softwareAppLd } from "@/lib/seo/js
 import { CONTENT_EPOCH } from "@/lib/seo/lastmod";
 import { HomeBody } from "@/components/home/HomeBody";
 import { homeAnchorSeed } from "@/lib/home-anchor";
+import { controlledWeatherUi } from "@/lib/server/controlled-weather";
 
 // Localized twin of the homepage.
 //
@@ -121,7 +122,7 @@ export default async function LocalizedHomePage({ params }: { params: Promise<{ 
     }),
     itemListLd(ps(l, "home.h1"), await homeExploreItems()),
   ]);
-  const seed = await homeAnchorSeed();
+  const seed = controlledWeatherUi ? null : await homeAnchorSeed();
 
   return (
     <>

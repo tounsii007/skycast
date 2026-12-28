@@ -1,12 +1,10 @@
+import { Fragment } from "react";
 import type { PageLang } from "@/lib/seo/i18n-seo";
 import { ps } from "@/lib/seo/i18n-seo-pages";
 import { CurrentHero } from "@/components/dashboard/CurrentHero";
 import { TodayInsights } from "@/components/dashboard/TodayInsights";
 import { HourlyStrip } from "@/components/dashboard/HourlyStrip";
 import { TenDay } from "@/components/dashboard/TenDay";
-import {
-  AirQualityCard,
-} from "@/components/dashboard/Metrics";
 import { OverviewAlerts } from "@/components/home/OverviewAlerts";
 import { OverviewRadar } from "@/components/home/OverviewRadar";
 import { WeatherAlertsOptIn } from "@/components/shell/WeatherAlertsOptIn";
@@ -16,13 +14,15 @@ import { OverviewMotion } from "@/components/home/OverviewMotion";
 // initial homepage bundle + the initial hydration burst. Same skeleton height, so no layout shift.
 // SunriseSunset + NextHours (#6.3) join StatsChart/Copilot/Travel/WorldMetros here — the deepest
 // below-fold cards, taken out of the critical-path hydration to lower mobile TBT/main-thread.
-import { StatsChartLazy, CopilotRecommendationsLazy, WorldMetrosLazy, SunriseSunsetCardDesktop, NextHoursTempCardLazy, NextHoursPrecipCardLazy } from "@/components/home/home-lazy";
+import { AirQualityCardLazy, StatsChartLazy, CopilotRecommendationsLazy, WorldMetrosLazy, SunriseSunsetCardDesktop, NextHoursTempCardLazy, NextHoursPrecipCardLazy } from "@/components/home/home-lazy";
 import { CitySurroundings } from "@/components/dashboard/CitySurroundings";
 import { NearbyCities } from "@/components/dashboard/NearbyCities";
 import { ShownCitiesProvider } from "@/lib/shown-cities";
 import { AdBanner, AdRectangle, AdMobileBanner, AdSidebar } from "@/components/ads";
 import { SeedLocationProvider } from "@/lib/location-context";
 import { ForecastProvider } from "@/lib/forecast-context";
+import { controlledWeatherUi } from "@/lib/server/controlled-weather";
+import { ControlledOverview } from "@/components/dashboard/ControlledOverview";
 // Built server-side so the heavy travel-data arrays stay out of the client bundle;
 // only the minimal pool rows cross to the client TravelCard as props.
 import type { GeoPlace, Forecast } from "@/lib/types";
@@ -35,13 +35,14 @@ import type { GeoPlace, Forecast } from "@/lib/types";
  * every localized home URL, which is precisely the text a search result shows.
  */
 export function HomeBody({ lang, seedPlace, seedForecast }: { lang: PageLang; seedPlace?: GeoPlace; seedForecast?: Forecast }) {
+  const Gate = controlledWeatherUi ? Fragment : DashboardGate;
   const board = (
     <OverviewMotion>
-    <DashboardGate>
+    <Gate>
     {/* `data-still` marks this board for the phone-sized still-mode rule in globals.css; the
         OverviewMotion wrapper below does the framer-motion half. Both are scoped to the overview
         deliberately — DashboardGate is shared with /hourly-weather. */}
-    <div data-still="1" className="grid content-start gap-4 pb-6">
+    <div data-still="1" className="grid min-w-0 grid-cols-1 content-start gap-4 pb-6">
       <header className="sr-only">
         <h1>{ps(lang, "home.h1")}</h1>
         <p>{ps(lang, "home.intro")}</p>
@@ -62,9 +63,9 @@ export function HomeBody({ lang, seedPlace, seedForecast }: { lang: PageLang; se
         `minmax(0,...)` und nicht `1fr` allein: die automatische Mindestbreite eines
         Rasterelements ist sonst seine min-content-Breite, und die Hauptspalte traegt die
         Stundenleiste. Siehe HourlyForecast. */}
-    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
-      <div className="grid content-start gap-4">
-        <CurrentHero />
+    <div className="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_300px]">
+      <div className="grid min-w-0 grid-cols-1 content-start gap-4">
+        {controlledWeatherUi ? <ControlledOverview /> : <CurrentHero compact />}
         {/* WARNUNGEN direkt unter dem Hero (§28), in der HAUPTspalte.
 
             Sie standen in der Seitenspalte. Auf dem Desktop war das eine gute Stelle; auf dem
@@ -84,13 +85,13 @@ export function HomeBody({ lang, seedPlace, seedForecast }: { lang: PageLang; se
         {/* Compact, interactive hourly glance. The detailed 48-hour TABLE now lives
             on its own /hourly view (nav: "Hourly forecast") so the overview stays
             scannable. */}
-        <HourlyStrip />
-        <TodayInsights />
+        {!controlledWeatherUi && <HourlyStrip withBrief />}
+        {!controlledWeatherUi && <TodayInsights sunInSidebar />}
         {/* Das Niederschlagsmodul (§29) — und zwar NUR, wenn es etwas zu sehen gibt. Die
             Entscheidung faellt in lib/weather/precip-context: es regnet jetzt, es faengt in
             den naechsten drei Stunden an, oder es gewittert. An einem klaren Tag rendert es
             nichts. */}
-        <OverviewRadar />
+        {!controlledWeatherUi && <OverviewRadar />}
         {/* Ad — between the hourly forecast and the 10-day/metrics block. Never
             over the hero or live weather data; hidden on mobile (see the inline
             mobile banner before the footer instead). */}
@@ -102,12 +103,12 @@ export function HomeBody({ lang, seedPlace, seedForecast }: { lang: PageLang; se
             rows than the metric stack — and far fewer on the MET Norway fallback,
             which forecasts ~10 days, not 15) it sizes to its content instead of
             stretching to the taller column and showing a tall empty card tail. */}
-        <div className="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+        <div className="grid min-w-0 grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
           {/* Left cell: the 16-day list + a rectangle ad that fills the free
               space beneath it (the list is shorter than the metric stack beside
               it). Tablet/desktop only — hidden on mobile. */}
           <div className="grid content-start gap-4">
-            <TenDay />
+            {!controlledWeatherUi && <TenDay />}
             <AdRectangle />
           </div>
           <div className="grid content-start gap-4">
@@ -130,15 +131,15 @@ export function HomeBody({ lang, seedPlace, seedForecast }: { lang: PageLang; se
                 Die Luftqualität BLEIBT: sie kommt aus einer eigenen Quelle, hat keine
                 Hero-Kachel und trägt mit PM2.5/PM10/O₃ drei Werte, die sonst nirgends
                 stehen. Sie ist keine Dopplung, sondern die einzige Darstellung. */}
-            <AirQualityCard />
+            {!controlledWeatherUi && <AirQualityCardLazy />}
             {/* A 48h temperature ribbon + a 24h rain-probability timeline fill the
                 space beside the tall 16-day list with glanceable, non-redundant
                 data (the dashboard had no compact hourly heatmap or precip bars). */}
-            <NextHoursTempCardLazy />
-            <NextHoursPrecipCardLazy />
+            {!controlledWeatherUi && <NextHoursTempCardLazy />}
+            {!controlledWeatherUi && <NextHoursPrecipCardLazy />}
           </div>
         </div>
-        <StatsChartLazy />
+        {!controlledWeatherUi && <StatsChartLazy />}
         {/* A SECOND mobile-only ad mid-dashboard — this is a long overview, so
             phones show 2 ads (this + the one before the footer). Hidden ≥sm, where
             the banner + rectangle already provide the tablet/desktop coverage. */}
@@ -151,8 +152,8 @@ export function HomeBody({ lang, seedPlace, seedForecast }: { lang: PageLang; se
           times, then the travel ranking. */}
       <div className="grid content-start gap-4">
         <WeatherAlertsOptIn />
-        <CopilotRecommendationsLazy showSun={false} pollenElsewhere />
-        <SunriseSunsetCardDesktop />
+        {!controlledWeatherUi && <CopilotRecommendationsLazy showSun={false} pollenElsewhere />}
+        {!controlledWeatherUi && <SunriseSunsetCardDesktop />}
         {/* The 300×600 skyscraper was rejected here once because it overhung the sidebar. That
             objection no longer holds: with the alerts, opt-in, copilot advice and sun-times cards
             the column now measures ~2680 px on a 1440-wide desktop — as tall as the main column,
@@ -194,7 +195,7 @@ export function HomeBody({ lang, seedPlace, seedForecast }: { lang: PageLang; se
           nichts zu zeigen haben (kein Ort gewaehlt, keine Nachbarn gefunden). Ohne die Regel
           bliebe dann eine leere Glaskarte stehen. `divide-y` zeichnet die Trennlinien rein
           ueber CSS, also ohne zusaetzliche Knoten, die `:empty` wieder brechen wuerden. */}
-      <div className="grid rounded-3xl glass p-5 divide-y divide-border empty:hidden [&>*]:py-4 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
+      <div data-home-cities className="grid min-w-0 grid-cols-1 rounded-3xl glass p-5 divide-y divide-border empty:hidden [&>*]:py-4 [&>*:first-child]:pt-0 [&>*:last-child]:pb-0">
         {/* Surroundings FIRST — the selected city's immediate area (closest villages /
             suburbs / districts, 0–25 km) with live temps, nearest-first and unfiltered. */}
         <CitySurroundings asLane />
@@ -212,7 +213,7 @@ export function HomeBody({ lang, seedPlace, seedForecast }: { lang: PageLang; se
     <AdBanner />
     <AdMobileBanner />
     </div>
-    </DashboardGate>
+    </Gate>
     </OverviewMotion>
   );
 

@@ -9,7 +9,8 @@ import { useLocale } from "@/lib/i18n";
 import { useAirQuality } from "@/lib/hooks";
 import { CardEdge } from "@/components/ui/CardEdge";
 import { Tip } from "@/components/ui/chart-tooltip";
-import { answer, summarize, type CopilotContext } from "@/lib/copilot-engine";
+import { answer, isOfficialWarningQuestion, summarize, type CopilotContext } from "@/lib/copilot-engine";
+import { useOfficialWarnings } from "@/lib/use-official-warnings";
 import { orderIntroPrompts } from "@/lib/copilot-prompts";
 import { streamCopilot, type CopilotStatus, type CopilotTurn } from "@/lib/copilot-client";
 import { clearConversation, loadConversation, saveConversation } from "@/lib/copilot-chat-store";
@@ -242,10 +243,12 @@ const MessageBubble = memo(function MessageBubble({
 });
 
 export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
-  const { forecast } = useForecastData();
+  const { forecast: displayForecast } = useForecastData();
+  const forecast = displayForecast?.example ? null : displayForecast;
   const { place, units } = useLocation();
   const { t, code } = useLocale();
   const { data: air } = useAirQuality(place.latitude, place.longitude);
+  const warnings = useOfficialWarnings(place, code); // amtliche Warnlage für Warnfragen
   const reduceMotion = useReducedMotion() ?? false;
 
   const [messages, setMessages] = useState<Msg[]>([]);
@@ -291,10 +294,10 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
       }
     }, 500);
     return () => clearInterval(id);
-  }, [cooldownUntil]);
+  }, [cooldownUntil, deferred]);
   const cooldownActive = cooldownLeft > 0;
 
-  const ctx: CopilotContext | null = forecast ? { place, forecast, air, units, lang: code } : null;
+  const ctx: CopilotContext | null = forecast ? { place, forecast, air, warnings, units, lang: code } : null;
 
   // Context-relevant follow-up prompts (drop ones that don't apply right now).
   const rainSoon =
@@ -302,7 +305,7 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
     forecast.hourly.some((h) => {
       const ms = new Date(h.time).getTime();
       const now = new Date(forecast.current.time).getTime();
-      return ms >= now - 3600_000 && ms <= now + 14 * 3600_000 && h.precipitationProbability >= 40;
+      return ms >= now - 3600_000 && ms <= now + 14 * 3600_000 && (h.precipitationProbability ?? 0) >= 40;
     });
   const highUv = !!forecast && forecast.current.uvIndex >= 6;
   // Filtered + priority-ordered prompt pool: drop prompts that don't apply right now,
@@ -437,6 +440,13 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
       { id: botId, role: "assistant", text: "", thinking: true, query: text },
     ]);
     setInput("");
+    // Amtliche Warnfragen beantwortet die Regel-Engine aus useOfficialWarnings —
+    // nie das LLM (es hat keine Warnquelle) und nie aus Regenwahrscheinlichkeit.
+    if (isOfficialWarningQuestion(text, code)) {
+      const local = answer(text, liveCtx);
+      setMessages((m) => m.map((msg) => (msg.id === botId ? { ...msg, text: local, thinking: false, status: "online" as CopilotStatus } : msg)));
+      return;
+    }
     setBusy(true);
 
     // Abort a previous in-flight stream and arm a fresh controller for this one.
@@ -575,15 +585,12 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
   return (
     <div className="relative flex h-[72vh] min-h-[520px] flex-col overflow-hidden rounded-3xl glass-strong">
       <CardEdge variant="aurora" />
-      <div className="flex items-center gap-3 border-b border-border px-5 py-4">
-        <span className="grid size-10 place-items-center rounded-2xl bg-gradient-to-br from-accent to-brand-2 shadow-lg shadow-accent/30">
+      <div className="flex flex-wrap items-center gap-2 border-b border-border px-3 py-3 sm:gap-x-3 sm:px-5 sm:py-4">
+        <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-accent to-brand-2 shadow-lg shadow-accent/30 sm:size-10 sm:rounded-2xl">
           <Sparkles className="size-5 text-white" />
         </span>
-        <div className="min-w-0 flex-1">
-          <div className="font-semibold text-ink">WEATHERVIO Copilot</div>
-          <div className="truncate text-xs text-ink-dim">{t("chat.liveContext")} {place.name} · {t("chat.poweredBy")}</div>
-        </div>
-        <Tip label={t("chat.newChat")} className="ms-auto">
+        <div className="min-w-min flex-1 text-sm font-semibold text-ink sm:text-base">WEATHERVIO Copilot</div>
+        <Tip label={t("chat.newChat")} className="shrink-0">
           <button
             type="button"
             onClick={newChat}
@@ -594,7 +601,7 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
           </button>
         </Tip>
         <span
-          className={`flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium ${
+          className={`flex max-w-full items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium ${
             headerOnline ? "bg-good/12 text-good" : "bg-warn/12 text-warn"
           }`}
         >
@@ -610,6 +617,9 @@ export function CopilotChat({ initialQuery }: { initialQuery?: string }) {
             </>
           )}
         </span>
+        <p data-copilot-context className="basis-full text-xs leading-relaxed text-ink-dim [overflow-wrap:anywhere]">
+          {t("chat.liveContext")} <bdi>{place.name}</bdi>{" · "}{t("chat.poweredBy")}
+        </p>
       </div>
 
       <div

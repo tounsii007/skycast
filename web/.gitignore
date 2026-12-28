@@ -15,6 +15,7 @@
 
 # next.js
 /.next/
+/.next-*/
 # Isolated dev/audit build dir (AUDIT_DISTDIR escape hatch — see next.config.ts)
 /.next-audit/
 

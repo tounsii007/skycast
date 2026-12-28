@@ -1,15 +1,21 @@
 "use client";
 
 import { Notice } from "@/components/ui/Notice";
-import { useEffect, useState } from "react";
+import { Suspense, useMemo, type ReactNode } from "react";
+import { useSearchParams } from "next/navigation";
 import { m as motion, useReducedMotion } from "framer-motion";
 import { CloudRain, Droplets, Flame, Navigation, ShieldCheck, Snowflake, UmbrellaOff, Wind, Zap } from "lucide-react";
-import { useLocation } from "@/lib/location-context";
+import { CityLocationProvider, useLocation } from "@/lib/location-context";
+import { readWarningLocation } from "@/lib/warning-location";
+import { PageHeading } from "@/components/shell/PageHeading";
 import { useLocale } from "@/lib/i18n";
+import { pluralFrom } from "@/lib/plural";
 import { wideRange } from "@/lib/i18n-punctuation";
 import { useSevere } from "@/lib/hooks";
-import { fetchOfficialWarnings } from "@/lib/warnings";
-import { severityColor as alertSeverityColor, type WeatherAlert } from "@/lib/alerts";
+import { useOfficialWarnings } from "@/lib/use-official-warnings";
+import { WarningStatus } from "@/components/weather/WarningStatus";
+import type { WarningResult } from "@/lib/warnings";
+import { severityColor as alertSeverityColor } from "@/lib/alerts";
 import {
   CONVECTIVE_TIERS,
   hazardTier,
@@ -34,7 +40,7 @@ import { CountUp } from "@/components/ui/CountUp";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { ErrorState } from "@/components/ui/ErrorState";
 import { StaleBadge } from "@/components/ui/StaleBadge";
-import { useLocationGate } from "@/lib/location-gate";
+
 
 type T = (k: string) => string;
 
@@ -105,28 +111,42 @@ function fmtWind(kmh: number, units: UnitSystem, tag: string): string {
 
 const capeNorm = (cape: number) => Math.min(100, (cape / 3500) * 100);
 
-export function SevereView() {
+type SevereViewProps = { lang?: string; children?: ReactNode };
+
+export function SevereView({ lang, children }: SevereViewProps) {
+  return (
+    <Suspense fallback={<>
+      <PageHeading titleKey="page.severeTitle" descKey="page.severeDesc" lang={lang} />
+      <div id="local-warnings" className="scroll-mt-24"><Skeleton className="h-44 rounded-3xl glass" /></div>
+      {children}
+    </>}>
+      <SevereLocation lang={lang}>{children}</SevereLocation>
+    </Suspense>
+  );
+}
+
+function SevereLocation({ lang, children }: SevereViewProps) {
+  const params = useSearchParams();
+  const override = useMemo(() => params && readWarningLocation(params), [params]);
+  const content = <>
+    <PageHeading titleKey="page.severeTitle" descKey="page.severeDesc" lang={lang} withPlace />
+    <SevereDetails>{children}</SevereDetails>
+  </>;
+  return override ? <CityLocationProvider place={override}>{content}</CityLocationProvider> : content;
+}
+
+function SevereDetails({ children }: SevereViewProps) {
   const { place, units } = useLocation();
   const { t, tag, code } = useLocale();
   const { data: sv, loading, error, retry, staleTs } = useSevere(place.latitude, place.longitude);
 
-  // Official government warnings (NWS / Meteoalarm) — best-effort, never blocks.
-  const [warnings, setWarnings] = useState<WeatherAlert[]>([]);
-  // Never fetch for the San-Francisco placeholder — wait for the real place.
-  const deferred = useLocationGate(place.latitude, place.longitude);
-
-  useEffect(() => {
-    if (deferred) return;
-    const ctrl = new AbortController();
-    fetchOfficialWarnings(place, code, ctrl.signal)
-      .then((w) => { if (!ctrl.signal.aborted) setWarnings(w); })
-      .catch(() => { if (!ctrl.signal.aborted) setWarnings([]); });
-    return () => ctrl.abort();
-  }, [place, code]);
+  const warningResult = useOfficialWarnings(place, code);
+  const warningPanel = <section id="local-warnings" className="scroll-mt-24" data-local-warnings aria-label={t("sev.warnings")}><Warnings result={warningResult} lang={code} onRetry={warningResult.retry} t={t} tag={tag} /></section>;
 
   if (loading) {
     return (
       <div className="space-y-4 sm:space-y-5">
+        {warningPanel}{children}
         <Skeleton className="h-44 rounded-3xl glass" />
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
           <Skeleton className="h-56 rounded-3xl glass lg:col-span-2" />
@@ -142,7 +162,7 @@ export function SevereView() {
       </div>
     );
   }
-  if (error || !sv) return <ErrorState onRetry={retry} />;
+  if (error || !sv) return <div className="space-y-4">{warningPanel}{children}<ErrorState onRetry={retry} examplePlace={place} /></div>;
 
   // Dieselbe Schwelle, die das Konvektionsband darueber zeigt oder weglaesst: verlaesst in den
   // naechsten zwoelf Stunden keine Stunde das unterste CAPE-Band, gibt es kein Gewitter - und
@@ -156,6 +176,7 @@ export function SevereView() {
           <StaleBadge ts={staleTs} />
         </div>
       )}
+      {warningPanel}{children}
       <ConvectiveOutlook sv={sv} t={t} tag={tag} units={units} />
 
       {/* ZUGBAHN NUR, WENN ES ETWAS ZU ZIEHEN GIBT.
@@ -180,7 +201,6 @@ export function SevereView() {
 
       <SeverityTimeline sv={sv} t={t} tag={tag} />
 
-      <Warnings warnings={warnings} t={t} tag={tag} />
 
       <Notice tone="warn">{t("sev.disclaimer")}</Notice>
     </div>
@@ -341,15 +361,15 @@ function PrecipNowcast({ sv, t, tag, units, wide }: { sv: Severe; t: T; tag: str
   const hhmm = (i: number) => sv.nowcastTimes[i]?.slice(11, 16) ?? "";
   const headline =
     nc.rainingNow && nc.stopsInMin != null
-      ? t("sev.rainStopsIn").replace("{n}", fmtNum(nc.stopsInMin, tag))
+      ? pluralFrom(tag, nc.stopsInMin, t("sev.rainStopsIn"), (n) => fmtNum(n, tag))
       : nc.rainingNow
         ? t("sev.rainNow")
         : nc.startsInMin != null
-          ? t("sev.rainStartsIn").replace("{n}", fmtNum(nc.startsInMin, tag))
+          ? pluralFrom(tag, nc.startsInMin, t("sev.rainStartsIn"), (n) => fmtNum(n, tag))
           : // Dry now but it rained in the observed window → say so, instead of a
             // misleading "no rain" that ignores the shower that just passed.
             nc.stoppedMinAgo != null
-            ? t("sev.rainStoppedAgo").replace("{n}", fmtNum(nc.stoppedMinAgo, tag))
+            ? pluralFrom(tag, nc.stoppedMinAgo, t("sev.rainStoppedAgo"), (n) => fmtNum(n, tag))
             : t("sev.noRain");
   const catColor = nc.category === "violent" ? ACCENTS.extreme : nc.category === "heavy" ? ACCENTS.bad : nc.category === "moderate" ? ACCENTS.warn : nc.category === "light" ? ACCENTS.info : ACCENTS.good;
   // A window without a single wet step gets a statement, not an empty chart of flat stubs.
@@ -679,7 +699,8 @@ function SeverityTimeline({ sv, t, tag }: { sv: Severe; t: T; tag: string }) {
 
 /* -------------------------------- warnings --------------------------------- */
 
-function Warnings({ warnings, t, tag }: { warnings: WeatherAlert[]; t: T; tag: string }) {
+function Warnings({ result, lang, onRetry, t, tag }: { result: WarningResult; lang: string; onRetry: () => void; t: T; tag: string }) {
+  const { warnings } = result;
   const reduce = useReducedMotion();
   return (
     <GlassCard edge="ring">
@@ -697,7 +718,8 @@ function Warnings({ warnings, t, tag }: { warnings: WeatherAlert[]; t: T; tag: s
           </motion.span>
         )}
       </div>
-      {warnings.length === 0 ? (
+      <WarningStatus {...result} lang={lang} onRetry={onRetry} />
+      {warnings.length === 0 && result.status === "ok" ? (
         <div className="mt-3 flex items-center gap-3">
           <IconTile icon={ShieldCheck} color={ACCENTS.good} size="md" />
           <p className="text-sm font-medium text-ink-soft">{t("sev.noWarnings")}</p>

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { NavIcon } from "./NavIcon";
 import { viewIconFor } from "./nav-items";
+import { WeatherExample, type ExamplePlace } from "@/components/weather/WeatherExample";
 
 /**
  * DER KOPF EINER ANSICHT — dieselbe Form wie auf der Wetterseite (22.09.2026).
@@ -28,6 +29,7 @@ export function ViewTitle({
   summary,
   className,
   children,
+  examplePlace,
   speakable = false,
 }: {
   /** `view`-Schluessel ("heatstress") oder Pfad ("/de/hourly-weather") — waehlt das Symbol. */
@@ -37,6 +39,7 @@ export function ViewTitle({
   className?: string;
   /** Weitere Absaetze unter der Beschreibung (eigene <p>), in derselben Spalte wie der Titel. */
   children?: ReactNode;
+  examplePlace?: ExamplePlace;
   /** `data-speakable` auf h1 und Beschreibung (schema.org SpeakableSpecification). */
   speakable?: boolean;
 }) {
@@ -69,6 +72,7 @@ export function ViewTitle({
             Typografie (gemessen 23.09.2026). Lange Absaetze bleiben gedeckelt; die Regel
             gilt fuer Fliesstext, nicht fuer eine Bildunterschrift. */}
         {summary && <p data-speakable={speakable || undefined} className="mt-1.5 text-sm leading-relaxed text-ink-soft text-pretty">{summary}</p>}
+        {examplePlace && <div className="mt-3"><WeatherExample place={examplePlace} refreshRoute /></div>}
         {children}
       </div>
       {/* Die Kachel steht auf der Hoehe der ERSTEN Titelzeile (32 px Zeilenhoehe am Telefon,

@@ -102,7 +102,7 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
     // die es sehr wohl gibt. Beide Ausgaenge kosten keine Netzabfrage.
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6">
-        <ViewTitle view="air-quality" title={ps(lang, "aqi.h1", { city: cityLabel, country })} summary={ps(lang, "aqi.unavailable")} />
+        <ViewTitle view="air-quality" title={ps(lang, "aqi.h1", { city: cityLabel, country })} summary={ps(lang, "aqi.unavailable")} examplePlace={{ latitude: city.lat, longitude: city.lon, timezone: city.timezone }} />
         <section className="rounded-3xl glass p-5">
           <h2 className="text-sm font-semibold text-ink">{ps(lang, "common.moreFor", { city: cityName })}</h2>
           <div className="mt-3 flex flex-wrap gap-2 suggest-row">
@@ -117,6 +117,10 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
   }
 
   const air = ext.current;
+  // Stand der Messung: `air.time` ist eine naive Ortszeit der Quelle und wird VERBATIM
+  // gezeigt (plus Zonenname) — durch Date/Intl geschoben wuerde sie in der Zone des
+  // Servers/Besuchers landen und eine falsche Stunde behaupten.
+  const airZone = air.timezone || city.timezone;
   const band = aqiBand(air.aqi, lang);
 
   // European AQI (CAMS 0–100+ scale) → our shared 0–3 air-quality level, so it reuses the
@@ -542,6 +546,11 @@ export async function AirQuality({ city, lang }: { city: City; lang: PageLang; s
       <AdMobileBanner />
       {/* Source/standard attribution (US-EPA + CAMS) — an E-E-A-T trust cue (K25). */}
       <p className="px-1 text-[11px] text-ink-dim">{ps(lang, "aqi.source")}</p>
+      {air.time && (
+        <p className="tnum px-1 text-[11px] text-ink-dim" dir="ltr">
+          <time dateTime={air.time}>{air.time}</time>{airZone ? ` · ${airZone}` : ""}
+        </p>
+      )}
       <Link href="/about" className="block px-1 py-1 text-[11px] text-ink-dim transition hover:text-ink-soft">{ps(lang, "common.freshness")}</Link>
     </div>
     </AdsAllowedProvider>

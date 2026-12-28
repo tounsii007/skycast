@@ -1,3 +1,4 @@
+import { widgetCopy } from "@/lib/seo/widget-locales";
 // SSR "Explore" section for the homepage. The dashboard above it is client-
 // geolocation-gated (no stable SSR body), so this server-rendered block gives the
 // site's most authoritative URL real, crawlable content: a keyword-relevant intro,
@@ -91,6 +92,7 @@ export async function HomeExplore({ lang }: { lang?: string } = {}) {
           Leser auch — nur nicht noch einmal untereinander auf der Startseite.
           Was von HomeExplore bleibt, ist der Teil, der NICHT anderswo steht: das Raster der
           beliebten Staedte mit echten Deep-Links in den /weather-Baum. */}
+      <Link href={`${prefix}/weather-widget`} className="text-sm text-brand hover:underline">{widgetCopy(l).title}</Link>
     </section>
   );
 }

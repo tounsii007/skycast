@@ -110,9 +110,9 @@ describe("TenDay", () => {
     renderCard();
     // The daylight span (16h 31m) is a duration — timezone-independent — and only
     // exists in the expanded detail, so it cleanly proves the row expands.
-    expect(screen.queryByText(/16h/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/16 hr/)).not.toBeInTheDocument();
     fireEvent.click(screen.getAllByRole("button")[0]); // erste Zeile = morgen
-    expect(screen.getByText(/16h/)).toBeInTheDocument();
+    expect(screen.getByText(/16 hr/)).toBeInTheDocument();
   });
 
   it("falls back to a skeleton of the SAME height as the loaded card", () => {

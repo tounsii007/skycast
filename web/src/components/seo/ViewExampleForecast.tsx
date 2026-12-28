@@ -1,3 +1,4 @@
+import { formatPrecipitationProbability } from "@/lib/precipitation-probability";
 import { getForecastDirect } from "@/lib/forecast-server";
 import { timezoneForCoords } from "@/lib/seo/air-cached";
 import { hasForecastData } from "@/lib/seo/data-quality";
@@ -56,7 +57,7 @@ export async function ViewExampleForecast({
           { key: "cond", label: "Conditions", cell: (d) => conditionLabel(weatherInfo(d.weatherCode).kind, "en") },
           { key: "wind", label: "Wind", cell: (d) => `${Math.round(d.windSpeedMax)} km/h` },
           { key: "gust", label: "Gusts", cell: (d) => `${Math.round(d.windGustsMax)} km/h` },
-          { key: "rain", label: "Rain", cell: (d) => `${Math.round(d.precipitationProbability)}%` },
+          { key: "rain", label: "Rain", cell: (d) => formatPrecipitationProbability(d.precipitationProbability, "en") },
           { key: "uv", label: "UV", cell: (d) => `${Math.round(d.uvIndexMax)}` },
         ]
       : variant === "outlook"
@@ -64,7 +65,7 @@ export async function ViewExampleForecast({
             { key: "cond", label: "Conditions", cell: (d) => conditionLabel(weatherInfo(d.weatherCode).kind, "en") },
             { key: "hi", label: "High", cell: (d) => `${Math.round(d.tempMax)}°` },
             { key: "lo", label: "Low", cell: (d) => `${Math.round(d.tempMin)}°` },
-            { key: "rain", label: "Rain", cell: (d) => `${Math.round(d.precipitationProbability)}%` },
+            { key: "rain", label: "Rain", cell: (d) => formatPrecipitationProbability(d.precipitationProbability, "en") },
           ]
         : [
             { key: "cond", label: "Conditions", cell: (d) => conditionLabel(weatherInfo(d.weatherCode).kind, "en") },

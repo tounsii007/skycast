@@ -6,6 +6,8 @@
 // present as the crawl bridge; the client then localizes names, sorts A–Z by localized country
 // name, and layers on three personal sections — Cities near you (from geolocation), Recently
 // viewed (search history) and Popular cities. The JSON-LD is emitted server-side by the page.
+import { ViewRecovery } from "./ViewRecovery";
+import { reviewCopy } from "@/lib/review-copy";
 import { ViewTitle } from "@/components/shell/ViewTitle";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { tint } from "@/lib/colors";
@@ -30,6 +32,8 @@ import { useLocationGate } from "@/lib/location-gate";
 import { FaqList } from "@/components/seo/FaqList";
 import { SuggestRow } from "@/components/ui/SuggestRow";
 import { SearchField } from "@/components/ui/SearchField";
+import { uniqueCityTargets } from "@/lib/directory-cities";
+import { FavoritesBackup } from "./FavoritesBackup";
 
 export interface DirCity {
   name: string;
@@ -122,7 +126,7 @@ export function CitiesDirectory({ groups, popular, lang, live }: { groups: DirGr
     if (deferred) return;
     const frame = requestAnimationFrame(() => setMounted(true));
     return () => cancelAnimationFrame(frame);
-  }, []);
+  }, [deferred]);
 
   const q = query.trim().toLowerCase();
   const searching = q.length > 0;
@@ -136,13 +140,14 @@ export function CitiesDirectory({ groups, popular, lang, live }: { groups: DirGr
   const labelOf = (cc: string, fallback: string) => localizedCountry(cc, code, fallback);
 
   // All directory cities flattened once (for search + nearby).
-  const allCities = useMemo(() => groups.flatMap((g) => g.cities), [groups]);
+  const allCities = useMemo(() => uniqueCityTargets(groups.flatMap((g) => g.cities)), [groups]);
+  const uniquePopular = useMemo(() => uniqueCityTargets(popular), [popular]);
 
   // Region-filtered, A–Z-by-localized-name country groups.
   const visibleGroups = useMemo(() => {
     const base = groups.filter((g) => region === "worldwide" || inRegion(g.cc, region));
     return base
-      .map((g) => ({ ...g, label: labelOf(g.cc, ccNameFallback(g.cc)) }))
+      .map((g) => ({ ...g, cities: uniqueCityTargets(g.cities), label: labelOf(g.cc, ccNameFallback(g.cc)) }))
       .sort((a, b) => a.label.localeCompare(b.label, tag));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [groups, region, code, tag]);
@@ -199,11 +204,12 @@ export function CitiesDirectory({ groups, popular, lang, live }: { groups: DirGr
       {/* Derselbe Kopf wie jede Ansicht (ViewTitle: Menue-Symbol + h1, die h1 zuerst im DOM), 22.09.2026. */}
       <ViewTitle view="cities" title={h("dir.h1")} summary={h("dir.intro")} />
 
-      {live}
 
       {/* Search */}
       <SearchField value={query} label={h("dir.search")} onChange={(v) => setQuery(v)} />
+      {groups.length === 0 && <ViewRecovery lang={code} message={reviewCopy(code).searchUnavailable} />}
 
+      {live}
       {searching ? (
         <section aria-label={h("dir.h1")}>
           {/* Hoefliche Meldung fuer Screenreader — siehe BeachHubView. */}
@@ -255,14 +261,15 @@ export function CitiesDirectory({ groups, popular, lang, live }: { groups: DirGr
           )}
 
           {/* Recently viewed + favorites */}
-          {favLinks.length > 0 && (
+          {mounted && (
             <section className="rounded-3xl glass p-5" aria-label={t("nav.favorites")}>
               <h2 className="flex items-center gap-2 text-sm font-semibold text-ink"><Star className="size-4" style={{ color: "var(--color-mod)" }} aria-hidden="true" />{t("nav.favorites")}</h2>
-              <SuggestRow className="mt-3 flex flex-wrap gap-2">
+              {favLinks.length > 0 && <SuggestRow className="mt-3 flex flex-wrap gap-2">
                 {favLinks.map((l) => (
                   <Link key={l.key} href={l.href} className="chip">{l.label}</Link>
                 ))}
-              </SuggestRow>
+              </SuggestRow>}
+              <FavoritesBackup />
             </section>
           )}
           {recentLinks.length > 0 && (
@@ -282,14 +289,14 @@ export function CitiesDirectory({ groups, popular, lang, live }: { groups: DirGr
           {/* Popular cities */}
           {/* Only with content: without the city tier the list is empty, and the card stood there as
               a heading over nothing (check of 12.09.2026). */}
-          {popular.length > 0 && (
+          {uniquePopular.length > 0 && (
           <section className="rounded-3xl glass p-5" aria-label={h("dir.popular")}>
             <h2 className="flex items-center gap-2 text-sm font-semibold text-ink"><Star className="size-4" style={{ color: "var(--color-hot)" }} aria-hidden="true" />{h("dir.popular")}</h2>
             <SuggestRow className="mt-3 flex flex-wrap gap-2">
-              {popular.map((c) => (
+              {uniquePopular.map((c) => (
                 <Link
                   key={`pop-${c.cc}-${c.slug}`}
-                  href={c.path}
+                  href={`${seoPrefix}${c.path}`}
                   className="group chip-lead"
                 >
                   <span className="grid size-6 place-items-center rounded-full bg-veil ring-1 ring-white/10"><Flag code={c.cc} label={localizedCountry(c.cc, code, countryName(c.cc))} /></span>
@@ -400,7 +407,7 @@ export function CitiesDirectory({ groups, popular, lang, live }: { groups: DirGr
               left the obvious question ("why isn't my town here?") unanswered and gave the URL
               nothing of its own to rank for. The counts are derived from the groups already
               rendered, so this costs no extra query. */}
-          <section className="rounded-3xl glass p-5" aria-labelledby="dir-about">
+          {groups.length > 0 && <section className="rounded-3xl glass p-5" aria-labelledby="dir-about">
             <h2 id="dir-about" className="text-sm font-semibold text-ink">{h("dir.aboutTitle")}</h2>
             <p className="mt-2 text-sm leading-relaxed text-ink-soft">{h("dir.about")}</p>
             <dl className="mt-4 grid grid-cols-3 gap-2">
@@ -428,7 +435,7 @@ export function CitiesDirectory({ groups, popular, lang, live }: { groups: DirGr
                 </li>
               ))}
             </ul>
-          </section>
+          </section>}
 
           {/* FAQ */}
           <FaqList heading={h("dir.faqTitle")} faqs={[1, 2, 3, 4, 5].map((n) => ({ q: h(`dir.faqQ${n}`), a: h(`dir.faqA${n}`) }))} />

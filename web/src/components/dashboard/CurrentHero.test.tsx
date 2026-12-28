@@ -1,8 +1,10 @@
 // @vitest-environment jsdom
-import { render, screen, cleanup } from "@testing-library/react";
+import { render, screen, cleanup, fireEvent } from "@testing-library/react";
 import { afterEach, describe, it, expect, vi } from "vitest";
 import type { Forecast } from "@/lib/types";
 import { LocaleProvider } from "@/lib/i18n";
+import { exampleForecast } from "@/lib/example-weather";
+import type { HeroResolution } from "@/lib/images/types";
 
 // Render framer-motion elements as their plain tags so animation props don't
 // leak into the DOM or interfere with the assertions.
@@ -67,9 +69,12 @@ const FIXTURE: Forecast = {
   ],
 };
 
+let forecast = FIXTURE;
+let heroImage: HeroResolution = { type: "weather-fallback" };
 vi.mock("@/lib/forecast-context", () => ({
-  useForecastData: () => ({ forecast: FIXTURE, loading: false }),
+  useForecastData: () => ({ forecast, loading: false }),
 }));
+vi.mock("@/lib/images/use-hero", () => ({ useHeroImage: () => heroImage }));
 
 vi.mock("@/lib/location-context", () => ({
   useLocation: () => ({
@@ -99,9 +104,22 @@ const renderHero = () =>
 
 // Globals are not enabled in this project's vitest config, so RTL does not
 // auto-register cleanup — unmount between tests to keep the DOM deterministic.
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  forecast = FIXTURE;
+  heroImage = { type: "weather-fallback" };
+});
 
 describe("CurrentHero", () => {
+  it("keeps the city photo when the displayed temperatures are examples", () => {
+    forecast = exampleForecast(FIXTURE.latitude, FIXTURE.longitude, "America/Los_Angeles", Date.UTC(2026, 10, 23, 18));
+    heroImage = { type: "photo", src: "/api/hero/image/us/san-francisco", place: "San Francisco" };
+    renderHero();
+    expect(screen.getByText(/Example data/)).toBeTruthy();
+    expect(screen.getByRole("img", { name: /San Francisco/ }).getAttribute("src")).toBe(heroImage.src);
+    expect(screen.getByText(String(forecast.current.temperature))).toBeInTheDocument();
+  });
+
   it("renders the city name as the heading", () => {
     renderHero();
     expect(
@@ -136,12 +154,12 @@ describe("CurrentHero", () => {
     expect(screen.getByText(/Feels like/)).toBeInTheDocument();
   });
 
-  it("der Taupunkt steht nicht mehr auf der Uebersicht, und es gibt nichts aufzuklappen", () => {
+  it("keeps dew point in the specialist views and exposes a mobile detail toggle", () => {
     // Wunsch des Betreibers (21.09.2026): die Karte mit Taupunkt und Bewoelkung unter dem Hero
     // faellt weg, die Bewoelkung wandert in den Hero. Der Taupunkt bleibt den Fachansichten.
-    renderHero();
+    render(<LocaleProvider><CurrentHero compact /></LocaleProvider>);
     expect(screen.queryByText("Dew pt")).toBeNull();
-    expect(screen.queryByRole("button", { expanded: false })).toBeNull();
+    expect(screen.getByRole("button", { expanded: false })).toBeInTheDocument();
     expect(screen.queryByRole("button", { expanded: true })).toBeNull();
   });
 
@@ -195,4 +213,17 @@ describe("CurrentHero · keine Modell-Pille", () => {
       expect(screen.queryByText(/Model agreement|confidence/i)).toBeNull();
     });
   }
+});
+
+
+it("offers an accessible mobile detail control in the compact homepage hero", () => {
+  render(<LocaleProvider><CurrentHero compact /></LocaleProvider>);
+  const button = screen.getByRole("button", { name: "Show weather details" });
+  expect(button).toHaveAttribute("aria-expanded", "false");
+  expect(document.getElementById(button.getAttribute("aria-controls")!)).toBeInTheDocument();
+  fireEvent.click(button);
+  expect(button).toHaveAttribute("aria-expanded", "true");
+  expect(button).toHaveAccessibleName("Hide weather details");
+  fireEvent.click(button);
+  expect(button).toHaveAttribute("aria-expanded", "false");
 });

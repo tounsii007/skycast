@@ -90,7 +90,7 @@ export async function WindEnergy({ city, lang }: { city: City; lang: PageLang; s
   if (!data || !hasWindEnergyData(data)) {
     return (
       <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="pb-6">
-        <ViewTitle view="windenergy" title={p("h1", { city: cityLabel, country })} summary={p("unavailable")} />
+        <ViewTitle view="windenergy" title={p("h1", { city: cityLabel, country })} summary={p("unavailable")} examplePlace={{ latitude: city.lat, longitude: city.lon, timezone: city.timezone }} />
       </div>
     );
   }

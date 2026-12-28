@@ -71,6 +71,10 @@ describe("Ahrefs Web Analytics: the CSP permits it", () => {
     // reports as installed, and every measurement it tries to send is blocked.
     expect(directive(await csp(), "connect-src")).toContain(AHREFS_ANALYTICS_ORIGIN);
   });
+
+  it("blocks inline event-handler attributes as a defense-in-depth CSP rule", async () => {
+    expect(directive(await csp(), "script-src-attr")).toEqual(["'none'"]);
+  });
 });
 
 describe("Ahrefs Web Analytics: it is actually mounted", () => {

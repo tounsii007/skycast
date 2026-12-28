@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
+import { pagePlaceStore } from "@/lib/page-place";
 import { m as motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -21,14 +22,29 @@ import { NavIcon } from "./NavIcon";
 import { BrandMark } from "./BrandMark";
 import { NavPending } from "./NavPending";
 import { useIntentPrefetch } from "@/lib/use-intent-prefetch";
-import { localePath } from "@/lib/seo-url";
+import { localePath, localizedNavHref } from "@/lib/seo-url";
+import { localViewPath } from "@/lib/local-view-path";
 import { isPollenCoverage } from "@/lib/pollen-region";
 import { APP_VERSION_LABEL } from "@/lib/version";
+
+const DESKTOP_QUERY = "(min-width: 64rem)";
+function subscribeToDesktopViewport(listener: () => void) {
+  const media = window.matchMedia?.(DESKTOP_QUERY);
+  if (!media) return () => {};
+  media.addEventListener("change", listener);
+  return () => media.removeEventListener("change", listener);
+}
+function isDesktopViewport() {
+  return window.matchMedia?.(DESKTOP_QUERY).matches ?? false;
+}
 
 export function Sidebar() {
   const pathname = usePathname();
   const { place, recents, favorites, setPlace, toggleFavorite, isFavorite, units } = useLocation();
   const { t, code, tag } = useLocale();
+  const viewedPlace = useSyncExternalStore(pagePlaceStore.subscribe, pagePlaceStore.get, () => null);
+  const desktop = useSyncExternalStore(subscribeToDesktopViewport, isDesktopViewport, () => false);
+  const navPlace = viewedPlace?.navigationPlace ?? place;
   const prefetchIntent = useIntentPrefetch();
   // The sidebar's "Mehr" disclosure (the less-used Profi views). Starts closed on every page load.
   const [moreOpen, setMoreOpen] = useState(false);
@@ -41,7 +57,7 @@ export function Sidebar() {
   const coordKey = (lat: number, lon: number) => `${lat.toFixed(3)},${lon.toFixed(3)}`;
   const tempDests: Destination[] = [];
   const seenTemp = new Set<string>();
-  for (const c of [...favorites, ...recents]) {
+  for (const c of desktop ? [...favorites, ...recents] : []) {
     const k = coordKey(c.latitude, c.longitude);
     if (seenTemp.has(k)) continue;
     seenTemp.add(k);
@@ -57,7 +73,7 @@ export function Sidebar() {
   // Override the active place's row with the SAME forecast object CurrentHero
   // shows, so the selected city never disagrees with the big number above it.
   const { forecast: heroForecast } = useForecastData();
-  if (heroForecast) {
+  if (heroForecast && !heroForecast.example) {
     tempByKey.set(coordKey(place.latitude, place.longitude), heroForecast.current.temperature);
   }
 
@@ -136,10 +152,11 @@ export function Sidebar() {
         const renderNavRow = (item: NavItem, i: number, tone: NavTone) => {
           const { href, key, icon } = item;
           const active = isActive(pathname, href);
+          const navHref = localizedNavHref(localViewPath(href, navPlace), code);
           return (
             <Link
               key={href}
-              href={localePath(href, code)}
+              href={navHref}
               // Don't auto-prefetch the vertical routes: the rail is always in the
               // viewport, so the default prefetch pulled EVERY vertical's route tree
               // on page load — e.g. /travel-weather's ~2.9 MB (all-locale i18n +
@@ -149,9 +166,9 @@ export function Sidebar() {
               // …aber bei ABSICHT sehr wohl: Zeiger darüber / Finger aufgesetzt / Fokus holt
               // GENAU diese eine Route vor. Zwischen „Maus über dem Eintrag" und Klick liegen
               // typisch 200–400 ms — genau die Zeit, in der der Bildschirm sonst leer blieb.
-              onMouseEnter={() => prefetchIntent(localePath(href, code))}
-              onTouchStart={() => prefetchIntent(localePath(href, code))}
-              onFocus={() => prefetchIntent(localePath(href, code))}
+              onMouseEnter={() => prefetchIntent(navHref)}
+              onTouchStart={() => prefetchIntent(navHref)}
+              onFocus={() => prefetchIntent(navHref)}
               aria-current={active ? "page" : undefined}
               className={cn(
                 "group animate-rise relative flex items-center gap-3 rounded-2xl px-2.5 py-1.5 text-sm font-medium transition",

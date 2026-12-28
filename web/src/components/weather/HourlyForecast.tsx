@@ -15,7 +15,7 @@
  * Zustand, den nur ein Client-Bauteil haben kann — sie steht weiterhin UNTER dieser Leiste,
  * als `children`. Die Leiste selbst ist auf beiden Flaechen dieselbe.
  */
-import type { ReactNode } from "react";
+import type { ReactNode, KeyboardEvent } from "react";
 
 /** Eine Stunde in der Leiste. Alles fertig formatiert (siehe Docblock). */
 export interface HourCell {
@@ -62,6 +62,21 @@ interface Props {
 
 export function HourlyForecast({ label, hours, moreHref, moreLabel, headerExtra, children }: Props) {
   if (hours.length === 0) return null;
+  const active = hours.findIndex(h => h.onSelect && h.active);
+  const tabStop = active >= 0 ? active : hours.findIndex(h => h.onSelect);
+  const selectByKey = (event: KeyboardEvent<HTMLButtonElement>) => {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    event.preventDefault();
+    const choices = [...event.currentTarget.parentElement!.querySelectorAll<HTMLButtonElement>("button[data-hour-choice]")];
+    const position = choices.indexOf(event.currentTarget);
+    const rtl = getComputedStyle(event.currentTarget).direction === "rtl";
+    const delta = (event.key === "ArrowRight" ? 1 : -1) * (rtl ? -1 : 1);
+    const target = event.key === "Home" ? choices[0] : event.key === "End" ? choices.at(-1)!
+      : choices[(position + delta + choices.length) % choices.length];
+    target.click();
+    target.focus({ preventScroll: true });
+    target.scrollIntoView?.({ block: "nearest", inline: "nearest" });
+  };
 
   /**
    * Die Rolle des Behaelters haengt daran, ob die Stunden BEDIENBAR sind.
@@ -85,8 +100,8 @@ export function HourlyForecast({ label, hours, moreHref, moreLabel, headerExtra,
         ohne diese Zeile zieht sie auf der Uebersicht die ganze Rasterspur auf 1.670 px und die
         Startseite rollt auf dem Telefon waagerecht. Gemessen am 21.09.2026 gegen die
         Live-Seite, die diese Karte noch mit eigenem `overflow-hidden` baute. */
-    <section className="relative overflow-hidden rounded-3xl glass p-5" aria-label={label}>
-      <div className="flex items-center justify-between gap-3">
+    <section className="@container relative min-w-0 overflow-hidden rounded-3xl glass p-5" aria-label={label}>
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-sm font-semibold text-ink">{label}</h2>
         {headerExtra}
         {/* §25: "Minimum Touch Target: ca. 44px." Als blosse Textzeile war dieser Link
@@ -116,13 +131,14 @@ export function HourlyForecast({ label, hours, moreHref, moreLabel, headerExtra,
       */}
       <div
         role={bedienbar ? "group" : "list"}
+        tabIndex={bedienbar ? undefined : 0}
         aria-label={label}
-        className="no-scrollbar -mx-2 mt-3 flex snap-x snap-mandatory gap-1 overflow-x-auto px-2 py-1"
+        className="no-scrollbar -mx-2 mt-3 rounded-lg focus-visible:outline-2 focus-visible:outline-brand flex snap-x snap-mandatory gap-1 overflow-x-auto px-2 py-1"
       >
-        {hours.map((h) => {
+        {hours.map((h, index) => {
           const inhalt = (
             <>
-              <span className="flex items-center gap-1 text-xs font-medium text-ink-soft">
+              <span className="flex items-center gap-1 text-sm font-medium text-ink-soft">
                 {/* Der Live-Punkt pulst, WEIL die Zahl daneben live ist — er ist keine
                     Verzierung, sondern die Begruendung fuer das Wort "Jetzt". Dasselbe
                     Primitiv wie der Live-Zeitpunkt der Wetterkarte (`sc-live-dot`), und
@@ -132,14 +148,14 @@ export function HourlyForecast({ label, hours, moreHref, moreLabel, headerExtra,
                 {h.label}
               </span>
               {h.icon}
-              <span className="tnum text-sm font-semibold text-ink">{h.temp}</span>
+              <span className="tnum text-sm font-semibold text-ink"><bdi dir="ltr">{h.temp}</bdi></span>
               {/* Die Regenzeile steht nur, wenn es etwas zu sagen gibt. Eine Spalte, die in
                   jeder Stunde "0 %" zeigt, ist keine Information, sondern Rauschen — und auf
                   einer 64 px schmalen Kachel kostet sie eine ganze Zeile. */}
               {h.pop && (
-                <span className="tnum flex items-center gap-0.5 text-xs text-brand">
+                <span className="tnum flex items-center gap-0.5 text-sm text-brand">
                   <RainDrop />
-                  {h.pop}
+                  <bdi dir="ltr">{h.pop}</bdi>
                 </span>
               )}
             </>
@@ -168,7 +184,10 @@ export function HourlyForecast({ label, hours, moreHref, moreLabel, headerExtra,
           return h.onSelect ? (
             <button
               key={h.key}
+              data-hour-choice
               type="button"
+              tabIndex={index === tabStop ? 0 : -1}
+              onKeyDown={selectByKey}
               onClick={h.onSelect}
               aria-pressed={h.active}
               aria-label={h.ariaLabel}

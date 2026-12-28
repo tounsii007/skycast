@@ -11,7 +11,9 @@ import { useLocation } from "@/lib/location-context";
 import { pagePlaceStore } from "@/lib/page-place";
 import { isPollenCoverage } from "@/lib/pollen-region";
 import { useLocale } from "@/lib/i18n";
-import { localePath } from "@/lib/seo-url";
+import { OfflineNotice } from "./OfflineNotice";
+import { localizedNavHref } from "@/lib/seo-url";
+import { localViewPath } from "@/lib/local-view-path";
 import { weatherKind } from "@/lib/weather-codes";
 import type { WeatherKind } from "@/lib/types";
 import { BRAND, ACCENTS } from "@/lib/colors";
@@ -51,14 +53,23 @@ function ACCENT_FOR_KIND(kind: WeatherKind, isDay: boolean): string {
 export function AppShell({ children, footer }: { children: ReactNode; footer?: ReactNode }) {
   const { forecast } = useForecastData();
   const { place } = useLocation();
+  const pagePlace = useSyncExternalStore(pagePlaceStore.subscribe, pagePlaceStore.get, () => null);
+  const navPlace = pagePlace?.navigationPlace ?? place;
   // Pollen data is Europe-only — drop the entry from the overflow sheet where there is no coverage.
   // Geographic (lat/lon) pollen coverage, not political: the Canary Islands are Spanish but south
   // of the CAMS domain, so a country check would wrongly surface an always-empty Pollen page.
-  const proGroups = proGroupsFor(isPollenCoverage(place?.latitude, place?.longitude));
+  const proGroups = proGroupsFor(isPollenCoverage(navPlace.latitude, navPlace.longitude));
   // First running index of each group, so the rise-in stagger flows through all sections.
   const offsets = proGroups.map((_, gi) => proGroups.slice(0, gi).reduce((s, g) => s + g.items.length, 0));
   const [searchOpen, setSearchOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
+  const dialogOpen = searchOpen || moreOpen;
+  useEffect(() => {
+    if (!dialogOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = previousOverflow; };
+  }, [dialogOpen]);
   const pathname = usePathname();
   const { t, code } = useLocale();
   const prefetchIntent = useIntentPrefetch();
@@ -73,15 +84,12 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
   const proActive = PRO_NAV.some((it) => isActive(pathname, it.href));
 
   // Modal focus management for the "Mehr" sheet (mirrors CommandSearch): trap Tab,
-  // focus into the sheet on open, restore focus on close, Escape closes, and lock
-  // the background scroll — so it behaves as a proper dialog for keyboard/SR users.
+  // focus into the sheet on open, restore focus on close, and close on Escape.
   const moreDialogRef = useRef<HTMLDivElement>(null);
   const moreRestoreRef = useRef<HTMLElement | null>(null);
   useEffect(() => {
     if (!moreOpen) return;
     moreRestoreRef.current = (document.activeElement as HTMLElement | null) ?? null;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     const focusId = window.setTimeout(() => {
       moreDialogRef.current?.querySelector<HTMLElement>("a[href],button")?.focus();
     }, 20);
@@ -108,7 +116,6 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
     return () => {
       window.clearTimeout(focusId);
       window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prevOverflow;
       moreRestoreRef.current?.focus?.();
     };
   }, [moreOpen]);
@@ -117,7 +124,6 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
   // an SEO page has published it (SetPagePlace), otherwise the visitor's own forecast. So a
   // /weather/<city> page tints the whole shell to THAT city's conditions, and switching place
   // re-tints it. (getServerSnapshot is null → SSR uses the forecast/partly fallback, no mismatch.)
-  const pagePlace = useSyncExternalStore(pagePlaceStore.subscribe, pagePlaceStore.get, () => null);
   const pageWx = pagePlace?.weatherCode != null ? pagePlace.weatherCode : null;
   const kind = pageWx != null ? weatherKind(pageWx) : forecast ? weatherKind(forecast.current.weatherCode) : "partly";
   const isDay = pagePlace?.weatherCode != null ? pagePlace.isDay ?? true : forecast ? forecast.current.isDay : true;
@@ -134,11 +140,17 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
   // moment this shell is interactive we honour it.
   useEffect(() => {
     const w = window as Window & { __wvSearchPending?: boolean; __wvHydrated?: boolean };
+    let active = true;
     w.__wvHydrated = true;
     if (w.__wvSearchPending) {
-      w.__wvSearchPending = false;
-      setSearchOpen(true);
+      queueMicrotask(() => {
+        if (active && w.__wvSearchPending) {
+          w.__wvSearchPending = false;
+          setSearchOpen(true);
+        }
+      });
     }
+    return () => { active = false; };
   }, []);
 
   useEffect(() => {
@@ -178,14 +190,15 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
         >
           {PRIMARY_NAV.map(({ href, shortKey, icon }) => {
             const active = isActive(pathname, href);
+            const navHref = localizedNavHref(localViewPath(href, navPlace), code);
             return (
               <Link
                 key={href}
-                href={localePath(href, code)}
+                href={navHref}
                 prefetch={false}
-                onTouchStart={() => prefetchIntent(localePath(href, code))}
-                onMouseEnter={() => prefetchIntent(localePath(href, code))}
-                onFocus={() => prefetchIntent(localePath(href, code))}
+                onTouchStart={() => prefetchIntent(navHref)}
+                onMouseEnter={() => prefetchIntent(navHref)}
+                onFocus={() => prefetchIntent(navHref)}
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "group relative flex w-full flex-col items-center gap-1 rounded-2xl px-1 py-1.5 text-[10.5px] font-medium transition",
@@ -214,44 +227,50 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
             <span className={cn("w-full truncate text-center leading-tight", (proActive || moreOpen) && "font-semibold")}>{t("nav.more")}</span>
           </button>
         </nav>
-        <div className="flex min-w-0 flex-1 flex-col pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-0">
+        <div className="flex min-w-0 flex-1 flex-col pb-[var(--wv-mobile-nav-clearance)] md:pb-0">
           <TopBar onOpenSearch={() => setSearchOpen(true)} />
           <main id="main-content" tabIndex={-1} className="flex-1 px-4 pb-8 outline-none sm:px-6">
+            <OfflineNotice />
+            {process.env.NEXT_PUBLIC_LOCAL_PREVIEW === "1" && (
+              <div role="note" className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl border border-brand/20 bg-brand/10 px-4 py-2.5 text-xs text-ink-soft">
+                <span className="font-semibold text-brand">Lokale Vorschau</span>
+                <span>Beispieldaten · keine Live-Vorhersage</span>
+              </div>
+            )}
             <PageTransition>{children}</PageTransition>
           </main>
           {footer}
         </div>
       </div>
 
-      {/* Mobile bottom navigation: the 6 everyday views + a "Mehr" tab that opens
-          the Profi/Fach overflow sheet (so the bar never crowds a ~360px phone as
-          more pro views are added). Labels hide on the smallest screens (icon-only,
-          name still announced via aria-label) and surface from `min-[480px]`. */}
+      {/* The fixed phone navigation keeps icons aligned while translated labels wrap. */}
       <nav
+        data-mobile-primary-nav
         aria-label={t("aria.navPrimaryMobile")}
-        className="fixed inset-x-3 bottom-3 z-40 flex items-center justify-around rounded-3xl glass-strong px-1.5 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden"
+        className="fixed inset-x-3 bottom-3 z-40 flex items-stretch justify-around rounded-3xl glass-strong px-1.5 py-2 max-[359px]:px-1 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden"
         style={{ "--accent-now": accentNow } as CSSProperties}
       >
         {PRIMARY_NAV.map(({ href, shortKey, icon: Icon }) => {
           const active = isActive(pathname, href);
           const label = t(shortKey);
+          const navHref = localizedNavHref(localViewPath(href, navPlace), code);
           return (
             <Link
               key={href}
-              href={localePath(href, code)}
+              href={navHref}
               // See Sidebar: the bottom nav is always on screen, so default prefetch
               // pulled every vertical's heavy route tree on load. Load on click instead —
               // aber bei ABSICHT vorab holen (Finger aufgesetzt / Zeiger darüber / Fokus):
               // das ist genau EINE Route statt sechs, und der Vorabruf läuft in der Zeit
               // zwischen Berührung und Loslassen.
               prefetch={false}
-              onTouchStart={() => prefetchIntent(localePath(href, code))}
-              onMouseEnter={() => prefetchIntent(localePath(href, code))}
-              onFocus={() => prefetchIntent(localePath(href, code))}
+              onTouchStart={() => prefetchIntent(navHref)}
+              onMouseEnter={() => prefetchIntent(navHref)}
+              onFocus={() => prefetchIntent(navHref)}
               aria-label={label}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "group relative isolate flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-2xl px-0.5 py-1 text-[10px] font-medium transition",
+                "group relative isolate flex min-w-0 flex-1 flex-col items-center gap-1 rounded-2xl px-0.5 py-1 text-[clamp(0.625rem,3vw,0.6875rem)] font-medium transition max-[359px]:px-0 max-[359px]:basis-auto min-[320px]:max-[359px]:min-w-11",
                 active ? "text-brand" : "text-ink-dim hover:text-ink-soft",
               )}
             >
@@ -259,7 +278,7 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
                   to show five different hues at once, which read as five alerts. The active
                   marker is a pill around the GLYPH only (v1.25.94), one shared element
                   (layoutId) that glides from tab to tab; reduced motion collapses the spring. */}
-              <span className="relative grid h-7 w-12 max-w-full place-items-center">
+              <span className="relative grid h-7 w-12 max-w-full shrink-0 place-items-center max-[359px]:w-10">
                 {active && (
                   <motion.span
                     layoutId="mobileNavActive"
@@ -274,11 +293,7 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
                   aria-hidden="true"
                 />
               </span>
-              {/* tracking-tight: bei 375 px stehen der Beschriftung 52 px zur Verfuegung, das
-                  deutsche "Vorhersage" braucht 54 px und wurde abgeschnitten (gemessen
-                  31.08.2026). Enger gesetzt passt es -- ohne an einer Uebersetzung zu drehen,
-                  die in 34 Sprachen gespiegelt ist, und es hilft jeder langen Beschriftung. */}
-              <span className={cn("w-full truncate text-center leading-none tracking-tight", active && "font-semibold")}>{label}</span>
+              <span className={cn("min-h-[2.4em] w-full whitespace-normal text-center leading-[1.2] hyphens-auto [overflow-wrap:anywhere]", active && "font-semibold")}>{label}</span>
               {/* Wartezustand DIESES Punktes — auf dem Handy ist die untere Leiste der
                   einzige Ort, an dem eine Berührung überhaupt Rückmeldung geben kann. */}
               <NavPending />
@@ -294,11 +309,11 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
           aria-controls="more-sheet"
           aria-current={proActive ? "page" : undefined}
           className={cn(
-            "group relative isolate flex min-w-0 flex-1 flex-col items-center gap-0.5 rounded-2xl px-0.5 py-1 text-[10px] font-medium transition",
+            "group relative isolate flex min-w-0 flex-1 flex-col items-center gap-1 rounded-2xl px-0.5 py-1 text-[clamp(0.625rem,3vw,0.6875rem)] font-medium transition max-[359px]:px-0 max-[359px]:basis-auto min-[320px]:max-[359px]:min-w-11",
             proActive || moreOpen ? "text-brand" : "text-ink-dim hover:text-ink-soft",
           )}
         >
-          <span className="relative grid h-7 w-12 max-w-full place-items-center">
+          <span className="relative grid h-7 w-12 max-w-full shrink-0 place-items-center max-[359px]:w-10">
             {(proActive || moreOpen) && (
               <motion.span
                 layoutId="mobileNavActive"
@@ -313,7 +328,7 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
               aria-hidden="true"
             />
           </span>
-          <span className={cn("w-full truncate text-center leading-none tracking-tight", (proActive || moreOpen) && "font-semibold")}>{t("nav.more")}</span>
+          <span className={cn("min-h-[2.4em] w-full whitespace-normal text-center leading-[1.2] hyphens-auto [overflow-wrap:anywhere]", (proActive || moreOpen) && "font-semibold")}>{t("nav.more")}</span>
         </button>
       </nav>
 
@@ -368,14 +383,15 @@ export function AppShell({ children, footer }: { children: ReactNode; footer?: R
                     <div className="grid grid-cols-2 gap-1.5">
                       {g.items.map(({ href, shortKey, icon }, i) => {
                         const active = isActive(pathname, href);
+                        const navHref = localizedNavHref(localViewPath(href, navPlace), code);
                         return (
                           <Link
                             key={href}
-                            href={localePath(href, code)}
+                            href={navHref}
                             prefetch={false}
-                            onTouchStart={() => prefetchIntent(localePath(href, code))}
-                            onMouseEnter={() => prefetchIntent(localePath(href, code))}
-                            onFocus={() => prefetchIntent(localePath(href, code))}
+                            onTouchStart={() => prefetchIntent(navHref)}
+                            onMouseEnter={() => prefetchIntent(navHref)}
+                            onFocus={() => prefetchIntent(navHref)}
                             aria-current={active ? "page" : undefined}
                             onClick={() => setMoreOpen(false)}
                             className={cn(

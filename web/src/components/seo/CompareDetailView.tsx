@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import { cache } from "react";
 import { clampTitle } from "@/lib/seo/title-clamp";
-import { SKIP_DETAIL_PRERENDER } from "@/lib/build-flags";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { countryName, cityPath, citySlug } from "@/lib/seo/place-format";
@@ -36,6 +36,7 @@ import { allPopularCities } from "@/lib/seo/compare-popular-suggest";
 import { composeMetaDesc } from "@/lib/seo/meta-description";
 import { CompareView, type CompareSide } from "@/components/seo/CompareView";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
+import { WeatherExample } from "@/components/weather/WeatherExample";
 import { FreshnessNote } from "@/components/seo/FreshnessNote";
 import { frInterpolate } from "@/lib/seo/fr-liaison";
 import { ps } from "@/lib/seo/i18n-seo-pages";
@@ -108,15 +109,32 @@ export async function parseComparePair(slug: string): Promise<[City, City] | nul
   return [a, b];
 }
 
+/**
+ * ONE briefs fetch per request, shared by generateMetadata and the view.
+ *
+ * They used to call getBriefsDirect separately, so the thin-content gate and the
+ * rendered body could disagree within the same response: metadata saw data and
+ * allowed indexing, the view hit a transient failure and rendered the
+ * "temporarily unavailable" placeholder — which ISR then held for the whole
+ * revalidate window and crawlers indexed. React cache() memoizes per request,
+ * so the index decision now describes exactly the body that ships.
+ * Errors collapse to [] here so both consumers see the same unavailable state.
+ */
+const getCompareBriefs = cache(
+  async (aLat: number, aLon: number, bLat: number, bLon: number) => {
+    try {
+      return await getBriefsDirect([{ lat: aLat, lon: aLon }, { lat: bLat, lon: bLon }]);
+    } catch {
+      return [];
+    }
+  },
+);
+
 /** Are live briefs available for BOTH cities? Used by the metadata thin-content gate so a
  *  comparison that would render only the "data unavailable" placeholder is not indexed. */
 async function compareDataAvailable(a: City, b: City): Promise<boolean> {
-  try {
-    const briefs = await getBriefsDirect([{ lat: a.lat, lon: a.lon }, { lat: b.lat, lon: b.lon }]);
-    return !!briefs[0] && !!briefs[1];
-  } catch {
-    return false;
-  }
+  const briefs = await getCompareBriefs(a.lat, a.lon, b.lat, b.lon);
+  return !!briefs[0] && !!briefs[1];
 }
 
 export async function compareDetailMetadata(slug: string, lang: PageLang): Promise<Metadata> {
@@ -155,7 +173,10 @@ export async function compareDetailMetadata(slug: string, lang: PageLang): Promi
   // Index ONLY the canonical direction. The reverse and any country-scoped form
   // canonicalize to it but are noindex, so a pair is never indexed in both directions.
   let indexThis = indexedSlug != null && slug === indexedSlug;
-  if (indexThis && !SKIP_DETAIL_PRERENDER && !(await compareDataAvailable(a, b))) {
+  // The build-time prerender flag must NOT gate this: it controls prerendering,
+  // not indexability. With the flag set, getBriefsDirect returns [] and the page
+  // renders the unavailable placeholder — exactly what this gate exists to noindex.
+  if (indexThis && !(await compareDataAvailable(a, b))) {
     indexThis = false;
   }
   return {
@@ -191,12 +212,8 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
     reverseGeocodeDirect(b.lat, b.lon),
   ]).catch(() => [null, null] as [null, null]);
 
-  let briefs: Awaited<ReturnType<typeof getBriefsDirect>> = [];
-  try {
-    briefs = await getBriefsDirect([{ lat: a.lat, lon: a.lon }, { lat: b.lat, lon: b.lon }]);
-  } catch {
-    briefs = [];
-  }
+  // Same per-request fetch the metadata gate used — see getCompareBriefs.
+  const briefs = await getCompareBriefs(a.lat, a.lon, b.lat, b.lon);
   const [ba, bb] = briefs;
 
   // Monthly climate normals for the "When to go?" (Wann & Wo) month-by-month comparison — the SEO
@@ -230,6 +247,10 @@ export async function CompareDetailView({ slug, lang }: { slug: string; lang: Pa
         </nav>
         <h1 className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{aLoc} vs {bLoc}</h1>
         <p className="text-sm text-ink-dim">{tstr(lang, "cmp.unavailable")}</p>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <WeatherExample place={{ name: aLoc, latitude: a.lat, longitude: a.lon, timezone: a.timezone }} refreshRoute />
+          <WeatherExample place={{ name: bLoc, latitude: b.lat, longitude: b.lon, timezone: b.timezone }} />
+        </div>
         <div className="flex gap-2">
           <Link href={cityPath(a)} className="chip">{aLoc}</Link>
           <Link href={cityPath(b)} className="chip">{bLoc}</Link>

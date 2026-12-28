@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useMemo, useRef, useState } from "react";
-import { m as motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 import { smoothPath } from "@/lib/smooth";
 import { fmtTemp, fmtZoned, tempColor, tempInk } from "@/lib/units";
 import { localizedCondition } from "@/lib/weather-codes";
@@ -54,9 +54,8 @@ export interface KurvenStunde {
  *     derselben Rampe, die die Kacheln und Balken der App benutzen. Die Farbe ist damit
  *     keine Dekoration, sondern dieselbe Aussage wie die Zahl.
  *
- * Bewegung: die Linie zeichnet sich EINMAL beim Auftritt (Hausregel: ein inszenierter
- * Moment je Band). Danach antwortet sie nur noch auf Handlung — Zeigen/Wischen nennt die
- * einzelne Stunde. `prefers-reduced-motion` schaltet beides auf sofort.
+ * Linie und Werte sind schon im Server-HTML sichtbar. Zeigen/Wischen nennt die einzelne
+ * Stunde; `prefers-reduced-motion` schaltet die Bewegung des Kurzhinweises auf sofort.
  */
 
 const W = 480;
@@ -64,7 +63,6 @@ const H = 132;
 const PAD_X = 14;
 const PAD_TOP = 24;
 const PLOT_BOTTOM = 104;
-const EASE = [0.2, 0.8, 0.2, 1] as const;
 
 export interface CurveLabels {
   /** "Tief" / "Low" — steht am Tiefstwert. */
@@ -175,22 +173,6 @@ export function NextHoursCurve({
     zeigen(best);
   };
 
-  /**
-   * DER AUFTRITT IST EINE WISCHUNG, KEINE GEZEICHNETE LINIE.
-   *
-   * Erst stand hier framer-motions `pathLength: 0 -> 1`. Das laeuft ueber
-   * `stroke-dasharray`, und die Linie traegt `vectorEffect="non-scaling-stroke"` in einem
-   * ungleich gestreckten viewBox (preserveAspectRatio="none"). Beides zusammen zerlegt das
-   * Strichmuster: nach dem Lauf blieb `stroke-dasharray: 1px, 1px` stehen und die Kurve war
-   * auf der 1.168 px breiten Ortsseite in zwei Stuecke zerschnitten — ein Stueck bis zum
-   * Hoch, dann nichts, dann ein Rest am rechten Rand (gemessen 27.09.2026).
-   *
-   * Eine wandernde Schnittmaske umgeht das Strichmuster ganz. Sie passt hier ohnehin
-   * besser: die Achse IST die Zeit, also laeuft die Aufdeckung von links nach rechts mit
-   * ihr mit, und Flaeche und Linie kommen gemeinsam statt nacheinander.
-   */
-  const wischDauer = reduce ? 0 : 1;
-
   /** Punkt des SVG-Systems als Position in der HTML-Schicht darueber. */
   const at = (px: number, py: number) => ({ left: `${(px / W) * 100}%`, top: `${(py / H) * 100}%` });
 
@@ -265,13 +247,11 @@ export function NextHoursCurve({
             <stop offset="100%" stopColor={tempColor(lo)} stopOpacity="0.02" />
           </linearGradient>
           <clipPath id={`cl${uid}`}>
-            <motion.rect
+            <rect
               x="0"
               y="0"
               height={H}
-              initial={{ width: reduce ? W : 0 }}
-              animate={{ width: W }}
-              transition={{ duration: wischDauer, ease: EASE }}
+              width={W}
             />
           </clipPath>
         </defs>
@@ -313,11 +293,8 @@ export function NextHoursCurve({
 
       {/* Alle Texte als HTML ueber dem SVG: das SVG streckt sich (preserveAspectRatio="none"),
           Text darf das nie — sonst steht er auf dem Telefon verzerrt. */}
-      <motion.div
+      <div
         className="pointer-events-none absolute inset-0"
-        initial={{ opacity: reduce ? 1 : 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: reduce ? 0 : 0.35, delay: reduce ? 0 : wischDauer * 0.7 }}
       >
         {/* Jetzt, Hoch, Tief — die drei Punkte, die ohne Anfassen etwas sagen. Runde Kreise,
             weil sie hier nicht mitskaliert werden. */}
@@ -341,19 +318,19 @@ export function NextHoursCurve({
           />
         )}
         <span
-          className="absolute whitespace-nowrap text-[11px] font-semibold leading-none tabular-nums"
+          className="absolute whitespace-nowrap text-xs font-semibold leading-tight tnum"
           style={{ ...at(x(iHi), y(hi) - 8), translate: ausrichtenOben(x(iHi)), color: tempInk(hi) }}
         >
-          {fmtTemp(hi, units, true, tag)}
+          <bdi dir="ltr">{fmtTemp(hi, units, true, tag)}</bdi>
         </span>
         <span
-          className="absolute whitespace-nowrap text-[11px] font-semibold leading-none tabular-nums"
+          className="absolute whitespace-nowrap text-xs font-semibold leading-tight tnum"
           style={{ ...at(x(iLo), y(lo) + 8), translate: ausrichten(x(iLo)), color: tempInk(lo) }}
         >
-          {fmtTemp(lo, units, true, tag)}
+          <bdi dir="ltr">{fmtTemp(lo, units, true, tag)}</bdi>
         </span>
         <span
-          className="absolute whitespace-nowrap text-[10px] font-medium leading-none text-ink-dim"
+          className="absolute whitespace-nowrap text-xs font-medium leading-tight text-ink-soft"
           style={{ ...at(PAD_X, PLOT_BOTTOM + 8), translate: "0 0" }}
         >
           {labels.now}
@@ -375,15 +352,15 @@ export function NextHoursCurve({
                der Tageswechsel ist weiter zu sehen, nur nicht mehr benannt. 74 Einheiten sind
                die Stelle, an der der Name bei 358 px gerade noch an "Jetzt" stossen wuerde
                (55 px Bedarf x 480 / 358). */
-            className={`absolute whitespace-nowrap text-[10px] font-medium leading-none text-ink-dim${
-              d.x < 74 ? " hidden @[520px]:block" : ""
+            className={`absolute whitespace-nowrap text-xs font-medium leading-tight text-ink-soft${
+              d.x < 100 ? " hidden @min-[35rem]:block" : ""
             }`}
             style={{ ...at(d.x, PLOT_BOTTOM + 8), translate: ausrichten(d.x) }}
           >
             {d.label}
           </span>
         ))}
-      </motion.div>
+      </div>
 
 
       {tip && <ChartTip anchor={anchor} content={tip} reduced={!!reduce} />}

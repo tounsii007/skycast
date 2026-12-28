@@ -346,7 +346,7 @@ export function ClimateRiskFallback({ city, lang = "en" }: { city: City; /** No 
 }
 
 /** Hero: the warming-stripes band (Ed-Hawkins style) + headline warming + risk-summary chips. */
-function WarmingHero({ brief, t, lang, nAdverse, nBenign, cityName }: { brief: ClimateRiskBrief; t: CrStrings; lang: string; nAdverse: number; nBenign: number; cityName: string }) {
+function WarmingHero({ brief, t, nAdverse, nBenign, cityName }: { brief: ClimateRiskBrief; t: CrStrings; lang: string; nAdverse: number; nBenign: number; cityName: string }) {
   const stripes = brief.stripes;
   const baselineStripes = stripes.filter((s) => s.year <= brief.baselinePeriod.end);
   const baseMean = baselineStripes.length ? baselineStripes.reduce((a, s) => a + s.temp, 0) / baselineStripes.length : 0;

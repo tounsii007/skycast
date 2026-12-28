@@ -2,7 +2,9 @@
 // /weather/<country>/<city> route and the localized /<lang>/weather/... route, so
 // there is one implementation. Server component: fetches forecast + air-quality
 // directly (ISR) and renders localized SEO content + an embedded interactive chart.
+import { formatPrecipitationProbability, peakPrecipitationProbability } from "@/lib/precipitation-probability";
 import Link from "next/link";
+import { Suspense, type ReactNode } from "react";
 import { SetPagePlace } from "@/components/seo/SetPagePlace";
 import { countryName, countrySlug, cityPath, citySlug } from "@/lib/seo/place-format";
 import { cityVerticalContext } from "@/lib/seo/city-vertical-context";
@@ -12,7 +14,7 @@ import { getForecastCached } from "@/lib/seo/air-cached";
 import { hasForecastData } from "@/lib/seo/data-quality";
 import { BestWeatherRanking, GROUP_LABEL, SCOPE_LABELS, hasRanking, type BestPool } from "@/components/seo/BestWeatherRanking";
 import { BestWeatherTabs } from "@/components/seo/BestWeatherTabs";
-import { conditionLabel, inlineCondition, popForCode, weatherInfo } from "@/lib/weather-codes";
+import { conditionLabel, inlineCondition, weatherInfo } from "@/lib/weather-codes";
 import { AQ_COLORS, aqLevelLabel } from "@/lib/seo/fact-levels";
 import { aqiBand, compass, fmtNum, fmtPercent, fmtZoned, localizeDigits, speedUnit, tempInk, uvBand } from "@/lib/units";
 import { aqiStandardFor, aqiStandardLabel, eaqiLevel } from "@/lib/weather/aqi-standard";
@@ -38,6 +40,7 @@ import { NextHoursCurve } from "@/components/dashboard/NextHoursCurve";
 import { CityLiveCards } from "@/components/seo/CityLiveCards";
 import { kuerzeFuerLiveKarten } from "@/lib/weather/live-cards-window";
 import { CityWeatherFallback, type FallbackLabels } from "@/components/seo/CityWeatherFallback";
+import { controlledWeatherUi, ControlledWeather } from "@/components/seo/ControlledWeather";
 import { PrecipBars, TempTrend, HourHeatStrip, WindBars } from "@/components/seo/VariantCharts";
 import { DaylightList } from "@/components/seo/DaylightList";
 import { showLessLabel } from "@/lib/disclosure-labels";
@@ -45,6 +48,13 @@ import { cityClimateIntro } from "@/lib/seo/city-climate-intro";
 import { cityDescOverride, cityProfileHeading } from "@/lib/seo/city-desc-overrides";
 import { citySiteParagraph } from "@/lib/seo/city-site-facts";
 import { provenanceText, climateIntroLocalized } from "@/lib/seo/city-page-locales";
+import { forecastHeading, forecastDaysLabel, FORECAST_SOURCES } from "@/lib/forecast-availability";
+import { ForecastAvailability, ForecastCacheNotice, ForecastReading } from "@/components/weather/ForecastAvailability";
+import { safeTimeZone } from "@/lib/intl-cache";
+import { reviewCopy } from "@/lib/review-copy";
+import { logRender } from "@/lib/server-logger";
+import type { Forecast } from "@/lib/types";
+import { optionalWeather, optionalWeatherBudget } from "@/lib/server/optional-weather";
 import { ForecastFeedback } from "@/components/seo/ForecastFeedback";
 import { AnimatedWeatherIcon } from "@/components/ui/AnimatedWeatherIcon";
 import { AirportPlanes } from "./AirportPlanes";
@@ -83,142 +93,36 @@ import { ExploreMore, ExploreGroup } from "@/components/seo/ExploreMore";
 
 const round = (n: number) => Math.round(n);
 
-export async function CityWeather({ city, lang, variant }: { city: City; lang: PageLang; variant?: ForecastVariant }) {
-  const t = seoDict(lang);
-  const bcp = BCP47[lang];
-  const country = countryName(city.countryCode);
-  // Localized city + country for the VISIBLE title/breadcrumb (the English `country`
-  // stays for the SEO leads + JSON-LD that a default-'en' crawler renders).
-  const cityLoc = localizedCity(city.name, lang, city.countryCode);
-  const countryLoc = localizedCountry(city.countryCode, lang, country);
-  // admin1 arrives in English from the place store ("State of Berlin", "Bavaria"), which
-  // left the middle breadcrumb rung untranslated on every localized page.
-  const regionLoc = localizedRegion(city.regionName, lang);
-  // Where another settlement in this country holds the same slug, the bare name is not enough:
-  // both Friedbergs rendered "Weather in Friedberg, Germany". Naming the region tells the visitor
-  // which town this is and stops the two pages reading as duplicates of each other.
-  const cityLabel = cityLabelWithRegion(cityLoc, city, lang);
-  // The BreadcrumbList used to emit the raw English rungs ("Home > Germany > Hesse > Marburg an
-  // der Lahn") on every localized twin, while the VISIBLE trail three rungs below rendered
-  // t.home/countryLoc/regionLoc/cityLoc. Google requires the two to agree — and it is the
-  // JSON-LD one it draws in the result. Same object for all three emit sites.
-  const crumbLabels = { home: t.home, country: countryLoc, region: regionLoc, city: cityLoc };
-  // A region rung that reads exactly like the city ("Startseite / Deutschland / Berlin / Berlin",
-  // live 12.09.2026 — the city-states Berlin, Hamburg, Bremen, Wien, Singapur …) says nothing and
-  // looks like a bug. Dropped from the visible trail AND the BreadcrumbList, which must agree.
-  const showRegionCrumb = !!(city.region && city.regionName && city.regionHubIndexable) &&
-    regionLoc.trim().toLowerCase() !== cityLoc.trim().toLowerCase();
-  const crumbCity = showRegionCrumb ? city : { ...city, regionHubIndexable: false };
-  // Over-fetch a WIDER nearby candidate pool than we show: the geographically
-  // nearest towns are often within ~10 km and share the page city's exact rounded
-  // temperature, which looks broken ("every town shows 33°"). Briefs for this wider
-  // set ride the SAME combined batch (no extra upstream call); below we keep only
-  // towns whose weather DIFFERS, ranked by divergence.
-  const NEAR_SHOW = 12;
+async function loadRelatedWeather(city: City, includeRankings: boolean) {
   const NEAR_CANDIDATES = 36;
-  // Kick off the forecast + air-quality upstream pulls IMMEDIATELY — they only need the city
-  // coords, so they run CONCURRENTLY with the place-pool DB queries below instead of waiting
-  // behind them (latency-audit rec.: fetch the forecast in parallel with resolve, not
-  // sequentially). Promises are awaited together further down.
-  const fcP = getForecastCached(city.lat, city.lon, city.timezone);
-  const airP = getAirQualityDirect(city.lat, city.lon);
-  // Mark as handled so a rejection during the DB await below can't surface as an
-  // unhandledRejection before Promise.allSettled attaches its handler (it still sees the rejection).
-  fcP.catch(() => {});
-  airP.catch(() => {});
-  // Localized pages emit /<lang>/ URLs in their canonical, links AND JSON-LD so the
-  // structured-data URLs match the page's own canonical (en pages use "").
-  const weatherPrefix = lang === "en" ? "" : `/${lang}`;
-  // THE /weather leaf of the RESOLVED place, built ONCE. This is the busiest page of the site and
-  // it rebuilt the same string eleven times per render — the WebPage @id, the breadcrumb, the
-  // variant tabs (×2 rows), the sibling chips and the two EN-only ones — while cityPath() costs
-  // 13.1 us a call (a fresh Intl.DisplayNames per country slug; node 25, measured 30.08.2026).
-  // `enWeatherPath` is the un-prefixed form the catch-all rewrites and the EN-only links need.
-  const enWeatherPath = cityPath(city);
-  const weatherHref = `${weatherPrefix}${enWeatherPath}`;
-  // Naming the region says WHICH Friedberg this is; these links get the visitor to the other
-  // one. They also carry the only real inbound link the shadowed twin's page ever gets.
-  const twins = sameNameTwins(city, lang, weatherPrefix);
-
-  // Internal compare-suggestion links: this city's INDEXABLE curated compare partners, a
-  // rotating window (30-min ISR bucket) so successive renders surface DIFFERENT pairs and
-  // Google keeps discovering more of the compare corpus. Empty for cities with no curated pair
-  // (the section then doesn't render). Un-orphans the compare vertical the same way the
-  // region-hub breadcrumb un-orphaned the region hubs.
-  const cmpLabels = compareSuggestLabels(lang);
-  const cmpSeed = isrRotationSeed();
-  const cmpKey = citySlug(city);
-  let comparePartners = await comparePartnersOf(cmpKey, 8, cmpSeed);
-  if (comparePartners.length === 0 && city.slug && city.slug !== cmpKey) {
-    comparePartners = await comparePartnersOf(city.slug, 8, cmpSeed);
+  // The ranking and nearby links share one weather request. Forecast variants display nearby
+  // links only, so they omit the two global place pools.
+  const budget = optionalWeatherBudget();
+  const optionalCities = (load: () => Promise<City[]>) => budget.run(load).catch(() => []);
+  try {
+    const [nearCandidates, bwWorld, bwEurope] = await Promise.all([
+      // The population floor keeps adjacent districts out of the city links.
+      optionalCities(() => nearbyCities(city, NEAR_CANDIDATES, SECONDARY_CITY_MIN_POP)),
+      includeRankings ? optionalCities(() => topWorldCities(10)) : [],
+      includeRankings ? optionalCities(() => topEuropeCities(10)) : [],
+    ]);
+    const coords = [...bwWorld, ...bwEurope, ...nearCandidates].map(({ lat, lon }) => ({ lat, lon }));
+    const bwBriefs = coords.length ? await budget.run(signal => getBriefsDirect(coords, 1800, signal)).catch(() => []) : [];
+    return { nearCandidates, bwWorld, bwEurope, bwBriefs };
+  } finally {
+    budget.dispose();
   }
-  const prettyPlace = (s: string) => s.replace(/-/g, " ").replace(/(^|\s)\S/g, (c) => c.toUpperCase());
+}
 
-  // "Best weather today" pools — worldwide, Europe and nearby. The three place-pool DB queries are
-  // independent, so run them TOGETHER (not in series). Their conditions come from a SINGLE combined
-  // briefs batch (one upstream call, not three) fetched alongside the main forecast, so the extra
-  // cost is light + 429-safe (getBriefsDirect falls back to met.no).
-  const [nearCandidates, bwWorld, bwEurope] = await Promise.all([
-    // Inhabitants floor, or "nearby" degenerates into the page city's OWN districts. Measured on
-    // 2026-08-27, /weather/italy/florence offered eleven neighbours and every one was a Florence
-    // quarter — Isolotto, Legnaia, Novoli, Soffiano, Torcicoda … Those rows carry population 0, so
-    // each chip is an internal link Google discards as noindex, and "best weather nearby" ranks
-    // twelve readings of the same weather station. With the floor the same page reaches Prato,
-    // Pistoia, Siena, Lucca, Arezzo and Pisa — real towns with their own forecast and their own
-    // indexable page. NearbyInView has done this since v1.23.18; the weather view is the busiest
-    // one that had been left out. The API widens its radius ladder (1.6°→5°→12°) whenever a floor
-    // is set, so a small town still gets neighbours instead of an empty strip.
-    nearbyCities(city, NEAR_CANDIDATES, SECONDARY_CITY_MIN_POP),
-    topWorldCities(10),
-    topEuropeCities(10),
-  ]);
-  const bwPool = [...bwWorld, ...bwEurope, ...nearCandidates];
-
-  const [fcRes, airRes, bwRes] = await Promise.allSettled([
-    fcP,
-    airP,
-    getBriefsDirect(bwPool.map((c) => ({ lat: c.lat, lon: c.lon }))),
-  ]);
-  const fc = fcRes.status === "fulfilled" ? fcRes.value : null;
-  const air = airRes.status === "fulfilled" ? airRes.value : null;
-  const bwBriefs = bwRes.status === "fulfilled" ? bwRes.value : [];
+function rankRelatedWeather(
+  { nearCandidates, bwWorld, bwEurope, bwBriefs }: Awaited<ReturnType<typeof loadRelatedWeather>>,
+  temperature: number,
+  weatherCode: number,
+) {
+  const NEAR_SHOW = 12;
   const bwWorldBriefs = bwBriefs.slice(0, bwWorld.length);
   const bwEuropeBriefs = bwBriefs.slice(bwWorld.length, bwWorld.length + bwEurope.length);
-  const nearCandBriefs = bwBriefs.slice(bwWorld.length + bwEurope.length); // CurrentBrief[], index-aligned with nearCandidates
-
-  if (!fc || !hasForecastData(fc)) {
-    // BOTH upstreams (Open-Meteo + MET Norway) were transiently unavailable at render
-    // time — without a rescue this would render only the <h1> AND ISR would cache that
-    // empty shell for the whole revalidate window. Mount the client fallback: it
-    // live-fetches via /api/forecast (request-time, own MET Norway fallback, NOT the
-    // poisoned full-route cache), so the visitor always sees real weather even when
-    // served a cached-empty page. Crawlers still get the h1 + JSON-LD below.
-    const fbAppStr = (k: string): string => STRINGS[lang]?.[k] ?? EXTRA[lang]?.[k] ?? STRINGS.en[k] ?? EXTRA.en[k] ?? k;
-    const fbLabels: FallbackLabels = {
-      loading: fbAppStr("clim.loading"),
-      error: fbAppStr("error.weather"),
-      retry: fbAppStr("error.retry"),
-      feelsLike: t.facts.feelsLike,
-      humidity: t.facts.humidity,
-      pressure: t.facts.pressure,
-      wind: t.facts.wind,
-      cloud: t.facts.cloud,
-      uv: t.facts.uv,
-      visibility: t.facts.visibility,
-      hourlyForecast: t.hourlyForecast,
-      hourlyAria: t.hourlyAria(cityLoc),
-      forecast16: t.forecast16,
-    };
-    return (
-      <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript([breadcrumbLd(crumbCity, weatherPrefix, crumbLabels), placeLd(city, weatherPrefix, placeLabels(city, lang))]) }} />
-        <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{t.h1(cityLabel, countryLoc)}</h1>
-        <CityWeatherFallback lat={city.lat} lon={city.lon} lang={lang} bcp={bcp} labels={fbLabels} />
-      </div>
-    );
-  }
-
-  const c = fc.current;
+  const nearCandBriefs = bwBriefs.slice(bwWorld.length + bwEurope.length);
 
   // ── Nearby DIVERGENCE ranking ────────────────────────────────────────────────
   // PREFER nearby towns whose weather differs from this page's city (so the list
@@ -228,8 +132,8 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // same-temp neighbours still fill the remaining slots (stable sort keeps them in
   // nearest-first order). This guarantees a full nearby ranking + chip set for every
   // city, including hot spells where most neighbours share the page city's temp.
-  const pageTempR = round(c.temperature);
-  const pageKind = weatherInfo(c.weatherCode).kind;
+  const pageTempR = round(temperature);
+  const pageKind = weatherInfo(weatherCode).kind;
   const nearScored = nearCandidates
     .map((n, i) => ({ n, b: nearCandBriefs[i] }))
     .filter((x) => x.b != null) // tail candidates can be missing under a partial met.no batch
@@ -260,6 +164,137 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     }
     return out;
   })();
+  return { bwWorld, bwEurope, bwWorldBriefs, bwEuropeBriefs, near, bwNearBriefs, briefByCity, nearChips };
+}
+
+async function AfterData<T>({ data, children }: { data: Promise<T>; children: (value: T) => ReactNode }) {
+  return children(await data);
+}
+
+function CityConditions({ forecast, lang }: { forecast: Forecast; lang: PageLang }) {
+  const bcp = BCP47[lang];
+  const { temperature, weatherCode } = forecast.current;
+  return (
+    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+      <strong>{fmtNum(Math.round(temperature), bcp)} °C</strong>
+      <span>{conditionLabel(weatherInfo(weatherCode).kind, lang)}</span>
+      {!forecast.cacheFallback && <span className="text-xs text-ink-dim"><ForecastReading forecast={forecast} lang={bcp} /></span>}
+    </div>
+  );
+}
+
+export async function CityWeather({ city, lang, variant }: { city: City; lang: PageLang; variant?: ForecastVariant }) {
+  const t = seoDict(lang);
+  const bcp = BCP47[lang];
+  const country = countryName(city.countryCode);
+  // Localized city + country for the VISIBLE title/breadcrumb (the English `country`
+  // stays for the SEO leads + JSON-LD that a default-'en' crawler renders).
+  const cityLoc = localizedCity(city.name, lang, city.countryCode);
+  const countryLoc = localizedCountry(city.countryCode, lang, country);
+  // admin1 arrives in English from the place store ("State of Berlin", "Bavaria"), which
+  // left the middle breadcrumb rung untranslated on every localized page.
+  const regionLoc = localizedRegion(city.regionName, lang);
+  // Where another settlement in this country holds the same slug, the bare name is not enough:
+  // both Friedbergs rendered "Weather in Friedberg, Germany". Naming the region tells the visitor
+  // which town this is and stops the two pages reading as duplicates of each other.
+  const cityLabel = cityLabelWithRegion(cityLoc, city, lang);
+  // The BreadcrumbList used to emit the raw English rungs ("Home > Germany > Hesse > Marburg an
+  // der Lahn") on every localized twin, while the VISIBLE trail three rungs below rendered
+  // t.home/countryLoc/regionLoc/cityLoc. Google requires the two to agree — and it is the
+  // JSON-LD one it draws in the result. Same object for all three emit sites.
+  const crumbLabels = { home: t.home, country: countryLoc, region: regionLoc, city: cityLoc };
+  // A region rung that reads exactly like the city ("Startseite / Deutschland / Berlin / Berlin",
+  // live 12.09.2026 — the city-states Berlin, Hamburg, Bremen, Wien, Singapur …) says nothing and
+  // looks like a bug. Dropped from the visible trail AND the BreadcrumbList, which must agree.
+  const showRegionCrumb = !!(city.region && city.regionName && city.regionHubIndexable) &&
+    regionLoc.trim().toLowerCase() !== cityLoc.trim().toLowerCase();
+  const crumbCity = showRegionCrumb ? city : { ...city, regionHubIndexable: false };
+  const forecast = controlledWeatherUi ? null : getForecastCached(city.lat, city.lon, city.timezone).catch(() => null);
+  // Localized pages emit /<lang>/ URLs in their canonical, links AND JSON-LD so the
+  // structured-data URLs match the page's own canonical (en pages use "").
+  const weatherPrefix = lang === "en" ? "" : `/${lang}`;
+  // THE /weather leaf of the RESOLVED place, built ONCE. This is the busiest page of the site and
+  // it rebuilt the same string eleven times per render — the WebPage @id, the breadcrumb, the
+  // variant tabs (×2 rows), the sibling chips and the two EN-only ones — while cityPath() costs
+  // 13.1 us a call (a fresh Intl.DisplayNames per country slug; node 25, measured 30.08.2026).
+  // `enWeatherPath` is the un-prefixed form the catch-all rewrites and the EN-only links need.
+  const enWeatherPath = cityPath(city);
+  const weatherHref = `${weatherPrefix}${enWeatherPath}`;
+  // Naming the region says WHICH Friedberg this is; these links get the visitor to the other
+  // one. They also carry the only real inbound link the shadowed twin's page ever gets.
+  const twins = sameNameTwins(city, lang, weatherPrefix);
+
+  // Internal compare-suggestion links: this city's INDEXABLE curated compare partners, a
+  // rotating window (30-min ISR bucket) so successive renders surface DIFFERENT pairs and
+  // Google keeps discovering more of the compare corpus. Empty for cities with no curated pair
+  // (the section then doesn't render). Un-orphans the compare vertical the same way the
+  // region-hub breadcrumb un-orphaned the region hubs.
+  const cmpLabels = compareSuggestLabels(lang);
+  const cmpSeed = isrRotationSeed();
+  const cmpKey = citySlug(city);
+  const prettyPlace = (s: string) => s.replace(/-/g, " ").replace(/(^|\s)\S/g, (c) => c.toUpperCase());
+  const fc = await forecast;
+  const complete = hasForecastData(fc);
+  const partial = fc && !complete && !fc.example && fc.provenance?.status !== "stale" &&
+    Number.isFinite(fc.current?.temperature) && Number.isFinite(fc.current?.weatherCode) &&
+    safeTimeZone(fc.timezone) && fmtZoned(fc.current.time, bcp, { dateStyle: "short", timeStyle: "short" }, fc.timezone)
+    ? fc : null;
+  const forecastState = complete ? (fc?.cacheFallback ? "saved" : "available") : partial ? "partial" : "unavailable";
+  logRender({ at: "view", view: "city-weather", lang, link: weatherHref,
+    meta: { forecast: forecastState, source: (complete ? fc : partial)?.source ?? "none", variant } });
+
+  if (!fc || !complete) {
+    // Keep the usable reading or an explicit outage message visible in the HTML.
+    // The client can try a fresh API request during the ISR window.
+    const fbLabels: FallbackLabels = {
+      error: partial ? reviewCopy(lang).forecastLimited : reviewCopy(lang).unavailable,
+      retry: tstr(lang, "error.retry"),
+      feelsLike: t.facts.feelsLike,
+      humidity: t.facts.humidity,
+      pressure: t.facts.pressure,
+      wind: t.facts.wind,
+      cloud: t.facts.cloud,
+      uv: t.facts.uv,
+      visibility: t.facts.visibility,
+      hourlyForecast: t.hourlyForecast,
+      hourlyAria: t.hourlyAria(cityLoc),
+    };
+    return (
+      <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6" data-city-forecast={forecastState}>
+        <SetPagePlace name={city.name} countryCode={city.countryCode} navigationPlace={{ seoPath: cityPath(city), latitude: city.lat, longitude: city.lon }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript([breadcrumbLd(crumbCity, weatherPrefix, crumbLabels), placeLd(city, weatherPrefix, placeLabels(city, lang))]) }} />
+        <nav className="flex flex-wrap gap-2 text-xs text-ink-dim" aria-label={t.breadcrumb}>
+          <Link href={weatherPrefix || "/"} className="crumb-link">{t.home}</Link>
+          <span aria-hidden="true">/</span>
+          <Link href={`${weatherPrefix}/country/${countrySlug(city.countryCode)}`} className="crumb-link">{countryLoc}</Link>
+          {showRegionCrumb && <>
+            <span aria-hidden="true">/</span>
+            <Link href={`${weatherPrefix}/weather/${countrySlug(city.countryCode)}/${city.region}`} className="crumb-link">{regionLoc}</Link>
+          </>}
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{cityLoc}</span>
+        </nav>
+        <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{t.h1(cityLabel, countryLoc)}</h1>
+        {controlledWeatherUi
+          ? <ControlledWeather city={city} lang={lang} locale={bcp} variant={variant} unavailable={fbLabels.error} />
+          : <CityWeatherFallback lat={city.lat} lon={city.lon} timezone={city.timezone} lang={lang} bcp={bcp} labels={fbLabels}
+          preview={partial && <CityConditions forecast={partial} lang={lang} />}
+          place={{ name: cityLoc, country: countryLoc, countryCode: city.countryCode, slug: citySlug(city),
+            region: city.regionName, lat: city.lat, lon: city.lon, population: city.pop }} />}
+      </div>
+    );
+  }
+
+  const c = fc.current;
+
+  // The degraded branch has no supplementary panels. Avoid provider and database
+  // fan-out for that response, especially during the same provider outage.
+  const airQuality = optionalWeather(signal => getAirQualityDirect(city.lat, city.lon, 1800, signal), null);
+  const relatedWeather = loadRelatedWeather(city, !variant).then(data => rankRelatedWeather(data, c.temperature, c.weatherCode));
+  const comparisons = optionalWeather(async () => {
+    const partners = await comparePartnersOf(cmpKey, 8, cmpSeed);
+    return partners.length === 0 && city.slug && city.slug !== cmpKey ? comparePartnersOf(city.slug, 8, cmpSeed) : partners;
+  }, []);
 
   const cond = conditionLabel(weatherInfo(c.weatherCode).kind, lang);
   const condInline = inlineCondition(c.weatherCode, lang);
@@ -274,7 +309,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // nichts bekannt, stoesst er die Suche im Hintergrund an und antwortet trotzdem sofort.
   // Diese Seite ist ISR-gerendert; ein blockierender Anbieteraufruf laege hier vor dem
   // ersten Byte (§8/§36).
-  const heroImage = await resolveLocationHero({
+  const heroPhoto = resolveLocationHero({
     placeKey: `${city.countryCode.toLowerCase()}:${citySlug(city)}`,
     name: city.name,
     // Die lokalisierte Schreibweise als ALIAS — nicht als Suchbegriff (die bleiben englisch),
@@ -292,6 +327,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     // (LiveWeatherHero). Siehe lookup-gate.ts.
     lookup: lookupPolicy({ population: city.pop, automated: null }),
   });
+  const [heroImage, air] = await Promise.all([heroPhoto, airQuality]);
   const heroAlt = [cityLoc, countryLoc].filter(Boolean).join(", ");
   const today = fc.daily[0];
 
@@ -447,7 +483,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   const heroHours: HourCell[] = hours.slice(0, 24).map((h, i) => {
     const istJetzt = i === jetztIdx;
     const hLabel = istJetzt ? appS["lbl.now"] : fmtZoned(h.time, bcp, { hour: "numeric" }, fc.timezone);
-    const pop = round(h.precipitationProbability);
+    const pop = h.precipitationProbability;
     // "Jetzt" traegt die Messung — dieselbe Zahl, die der Hero darueber zeigt.
     const grad = istJetzt && Number.isFinite(c.temperature) ? c.temperature : h.temperature;
     return {
@@ -457,7 +493,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       icon: <WeatherIcon code={h.weatherCode} isDay={h.isDay} className="size-8 text-ink-soft" aria-hidden="true" />,
       // Erst ab 20 %: darunter sagt die Zahl nichts, was der Wetterzustand nicht schon sagt,
       // und sie kostet auf einer 64 px schmalen Kachel eine ganze Zeile.
-      pop: pop >= 20 ? fmtPercent(pop, bcp) : undefined,
+      pop: pop != null && pop >= 20 ? formatPrecipitationProbability(pop, bcp) : undefined,
       ariaLabel: `${hLabel}, ${fmtNum(round(grad), bcp)} °C, ${condOf(h.weatherCode)}`,
       now: istJetzt,
     };
@@ -484,15 +520,15 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         { key: "sunrise", label: appS["m.sunrise"], value: fmtClock(today.sunrise), icon: <Sunrise className="size-4" aria-hidden="true" />, accent: ACCENTS.warn },
         { key: "sunset", label: appS["m.sunset"], value: fmtClock(today.sunset), icon: <Sunset className="size-4" aria-hidden="true" />, accent: ACCENTS.hot },
         /* DIE TAGESLAENGE — die einzige Sonnenangabe, die auf dieser Seite nirgends stand.
- 
+
            Die Uebersicht fuehrt sie in ihrer Sonnenbogen-Karte; die Ortsseite hat keine, und
            damit fehlte die Spanne zwischen den beiden Zeiten, die direkt daneben stehen.
            Gemessen trug die Karte 68 Zeichen auf 237 px (1.440 px, 27.09.2026) und war damit
            die duennste der Seite.
- 
+
            Sie steht BEI den beiden Sonnenzeiten, nicht am Ende: die drei gehoeren zusammen,
            und die Tageslaenge ist die Rechnung aus den beiden davor.
- 
+
            Nur wenn beide Zeiten da sind. `daylightStr` gibt sonst "—", und eine Kachel, die
            einen Gedankenstrich zeigt, ist die Art Flaeche, die dieses Haus ausraeumt. */
         ...(today.sunrise && today.sunset && daylightStr(today.sunrise, today.sunset) !== "—"
@@ -516,7 +552,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         {
           key: "rain",
           label: appS["m.rain"],
-          value: fmtPercent(round(today.precipitationProbability), bcp),
+          value: formatPrecipitationProbability(today.precipitationProbability, bcp),
           icon: <Droplets className="size-4" aria-hidden="true" />,
           accent: METRIC.precip,
         },
@@ -550,7 +586,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       // Use the real upstream probability when present; otherwise (far-horizon /
       // met.no, where POP is unavailable and arrives as 0) fall back to a value
       // consistent with the day's weather code, so rain days never show "0%".
-      precipProb: d.precipitationProbability > 0 ? d.precipitationProbability : popForCode(d.weatherCode),
+      precipProb: d.precipitationProbability,
       uvMax: d.uvIndexMax,
       windMin: w ? w.min : d.windSpeedMax,
       windMax: w ? Math.max(w.max, d.windSpeedMax) : d.windSpeedMax,
@@ -590,10 +626,10 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     if (variant === "tomorrow") {
       const d = fc.daily[1];
       vH1 = vt.h1.tomorrow(cityLabel);
-      if (d) {
+      if (d) vDays = [d];
+      if (d?.precipitationProbability != null) {
         vLead = vt.tomorrowLead(cityLoc, countryLoc, cnd(condOf(d.weatherCode)), range(d.tempMin, d.tempMax), `${round(d.precipitationProbability)}`);
         vFaqA = vt.faqA.tomorrow(cityLoc, cnd(condOf(d.weatherCode)), range(d.tempMin, d.tempMax), `${round(d.precipitationProbability)}`);
-        vDays = [d];
       }
     } else if (variant === "weekend") {
       const we = fc.daily.filter((d) => {
@@ -614,11 +650,12 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         vDays = we;
       }
     } else if (variant === "14-days") {
-      const lo = Math.min(...fc.daily.map((d) => d.tempMin));
-      const hi = Math.max(...fc.daily.map((d) => d.tempMax));
-      vH1 = vt.h1["14-days"](cityLabel);
-      vLead = vt.days14Lead(cityLoc, countryLoc, `${round(lo)}`, `${round(hi)}`);
-      vFaqA = vt.faqA["14-days"](cityLoc, `${round(lo)}`, `${round(hi)}`);
+      const lo = Math.min(...fc.daily.slice(0, 14).map((d) => d.tempMin));
+      const hi = Math.max(...fc.daily.slice(0, 14).map((d) => d.tempMax));
+      const windowForecast = { daily: fc.daily.slice(0, 14) };
+      vH1 = `${t.h1(cityLabel, countryLoc)} · ${forecastDaysLabel(windowForecast, bcp)}`;
+      vLead = `${forecastDaysLabel(windowForecast, bcp)} · ${t.facts.temperature}: ${fmtNum(round(lo), bcp)}°…${fmtNum(round(hi), bcp)}°`;
+      vFaqA = vLead;
     } else if (variant === "hourly") {
       vH1 = vt.h1.hourly(cityLabel);
       vLead = vt.hourlyLead(cityLoc, countryLoc, `${round(c.temperature)} °C`, cnd(cond));
@@ -629,7 +666,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     // and the text a crawler reads stay exactly vH1; only a span is added.
     const tpl = vt.h1[variant]("\u0000");
     const at = tpl.indexOf("\u0000");
-    if (at >= 0) vH1Parts = [tpl.slice(0, at), tpl.slice(at + 1)];
+    if (at >= 0 && variant !== "14-days") vH1Parts = [tpl.slice(0, at), tpl.slice(at + 1)];
     // Data-sparse variant (tomorrow/weekend with no matching day in the returned window, e.g.
     // a partial MET Norway fallback): use the 14-day range lead — genuine, URL-unique forecast
     // content — instead of letting `vLead ?? summary` fall back to the base OVERVIEW summary,
@@ -653,18 +690,18 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   const faqs = [
     // `condInline`, not `cond`: these labels land mid-sentence, where a capital is wrong in every
     // Latin-script language — and where German still needs its nouns capitalized.
-    ...(today
+    ...(today?.precipitationProbability != null
       ? [{ q: t.faqWeatherToday(cityLoc), a: localizeDigits(t.faqTodayA(cityLoc, condInline, round(today.tempMin), round(today.tempMax), round(today.precipitationProbability)), lang) }]
       : []),
     { q: t.faqTempNow(cityLoc), a: localizeDigits(t.faqTempA(cityLoc, round(c.temperature), condInline, feels != null ? round(feels) : null), lang) },
   ];
-  if (today) {
+  if (today?.precipitationProbability != null) {
     faqs.push({
       q: t.faqRain(cityLoc),
       a: localizeDigits(t.faqRainA(cityLoc, round(today.precipitationProbability)), lang),
     });
   }
-  if (tomorrow) {
+  if (tomorrow?.precipProb != null) {
     faqs.push({
       q: t.faqTomorrowQ(cityLoc),
       a: localizeDigits(
@@ -673,19 +710,19 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       ),
     });
   }
-  faqs.push({ q: t.faqSourceQ(cityLoc), a: t.faqSourceA(cityLoc) });
-  const updatedIso = new Date().toISOString(); // ISR render/revalidation time
+  faqs.push({ q: t.faqSourceQ(cityLoc), a: fc.source ? `${FORECAST_SOURCES[fc.source]} · ${forecastDaysLabel(fc, bcp)}` : t.faqSourceA(cityLoc) });
+  const updatedIso = fc.cacheFallback ? undefined : new Date().toISOString();
   const ld = jsonLdScript([
     breadcrumbLd(crumbCity, weatherPrefix, crumbLabels),
     placeLd(city, weatherPrefix, placeLabels(city, lang)),
     webPageLd({
       path: weatherHref,
       name: t.h1(cityLabel, countryLoc),
-      description: summary, dateModified: updatedIso,
+      description: fc.cacheFallback ? undefined : summary, dateModified: updatedIso,
       inLanguage: bcp,
       // The headline + lead paragraph carry data-speakable → voice assistants can read
       // the city's current conditions aloud (Speakable rich result).
-      speakable: ["[data-speakable]"],
+      speakable: fc.cacheFallback ? undefined : ["[data-speakable]"],
       // Same per-city card the og:image points at, so the page's primary image = the card.
       // Complete ImageObject (localized caption + intrinsic size) so the card is an eligible
       // image in Google results — the site's image surface WITHOUT a render-blocking hero.
@@ -696,7 +733,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         height: 630,
       },
     }),
-    faqLd(faqs),
+    fc.cacheFallback ? null : faqLd(faqs),
   ]);
 
   // Weather, air-quality, pollen, country and best-weather are all localized, so
@@ -737,9 +774,9 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   const climateText = variant
     ? null
     : lang === "en"
-      ? cityClimateIntro(city.name, country, city.lat, city.lon)
-      : climateIntroLocalized(lang, cityLoc, countryLoc, city.lat, city.lon);
-  const provenance = variant ? null : provenanceText(lang, cityLoc);
+      ? cityClimateIntro(city.name, country, city.lat, city.lon, fc.daily.length)
+      : climateIntroLocalized(lang, cityLoc, countryLoc, city.lat, city.lon, fc.daily.length);
+  const provenance = variant ? null : fc.source ? `${FORECAST_SOURCES[fc.source]} · ${forecastDaysLabel(fc, bcp)}` : provenanceText(lang, cityLoc);
 
   // Hand-written city profile — the tier above the generated intro, present for capitals,
   // metropolises, islands and holiday destinations (lib/seo/city-desc-overrides). Base page only:
@@ -797,7 +834,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   // (internal links + FAQ only — no repeated live-weather blocks). The bespoke,
   // per-variant visualisations are built up across later iterations.
   if (variant) {
-    const vProvenance = provenanceText(lang, cityLoc);
+    const vProvenance = fc.source ? `${FORECAST_SOURCES[fc.source]} · ${forecastDaysLabel(fc, bcp)}` : provenanceText(lang, cityLoc);
     const tomorrow = forecastDays[1];
     const weekendV = forecastDays.filter((d) => { const wd = new Date(`${d.date}T00:00:00Z`).getUTCDay(); return wd === 6 || wd === 0; }).slice(0, 2);
     const localHour = (iso: string) => parseInt(fmtZoned(iso, "en-US", { hour: "2-digit", hour12: false }, fc.timezone) || "0", 10);
@@ -811,7 +848,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     const hourly48 = fc.hourly.slice(startIdx, startIdx + 48);
     // "Next rain pause" (or next rain / dry outlook) for the hourly view — the most
     // actionable takeaway: when does the rain stop, or when does it start.
-    const isRainy = (h: (typeof fc.hourly)[number]) => h.precipitationProbability >= 40;
+    const isRainy = (h: (typeof fc.hourly)[number]) => (h.precipitationProbability ?? 0) >= 40;
     const rainChip = (() => {
       if (!hourly48.length) return null;
       const fill = (s: string, time: string) => s.replace("{time}", time);
@@ -837,7 +874,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     // warmest/coolest day, how many wet days) for content depth / helpful-content.
     const d14lo = Math.min(...days14.map((d) => d.tempMin));
     const d14hi = Math.max(...days14.map((d) => d.tempMax));
-    const wetDays = days14.filter((d) => d.precipProb >= 40).length;
+    const wetDays = days14.filter((d) => (d.precipProb ?? 0) >= 40).length;
     const lz = (n: number) => localizeDigits(String(round(n)), lang);
     const detail14 = variantStrings(lang).detail14(lz(d14lo), lz(d14hi), dHi.dayLabel, lz(dHi.tempMax), dLo.dayLabel, lz(wetDays));
 
@@ -861,13 +898,16 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     const vHeadQ = vs.faqQ[variant](cityLoc);
     const pct = (n: number) => lz(n);
     const peakRain = (hs: typeof hourly48) =>
-      hs.length ? hs.reduce((a, b) => (b.precipitationProbability > a.precipitationProbability ? b : a)) : null;
+      hs.reduce<(typeof hs)[number] | null>((best, hour) => {
+        const value = hour.precipitationProbability;
+        return value != null && value > (best?.precipitationProbability ?? -1) ? hour : best;
+      }, null);
     const vFaqExtras: { q: string; a: string }[] = [];
     const addFaq = (q: string, a: string) => { if (q && a) vFaqExtras.push({ q, a }); };
     if (variant === "tomorrow" && tomorrow) {
       const tHours = hoursForDate(tomorrow.date);
       const wettest = peakRain(tHours);
-      if (wettest) {
+      if (wettest && tomorrow.precipProb != null) {
         addFaq(vs.faqQ2.tomorrow(cityLoc), vs.faqA2.tomorrow({
           c: cityLoc, p: pct(tomorrow.precipProb), when: hClock(wettest.time),
         }));
@@ -878,7 +918,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         }));
       }
     } else if (variant === "weekend" && weekendV.length === 2) {
-      addFaq(vs.faqQ2.weekend(cityLoc), vs.faqA2.weekend({
+      if (weekendV[0].precipProb != null && weekendV[1].precipProb != null) addFaq(vs.faqQ2.weekend(cityLoc), vs.faqA2.weekend({
         c: cityLoc,
         d1: weekendV[0].dayLabel, t1: lz(weekendV[0].tempMax), p1: pct(weekendV[0].precipProb),
         d2: weekendV[1].dayLabel, t2: lz(weekendV[1].tempMax), p2: pct(weekendV[1].precipProb),
@@ -887,7 +927,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       const uv = Math.max(...weekendV.map((d) => d.uvMax));
       addFaq(vs.faqQ3.weekend(cityLoc), vs.faqA3.weekend({ c: cityLoc, wind: lz(wind), uv: lz(uv) }));
     } else if (variant === "14-days") {
-      addFaq(vs.faqQ2["14-days"](cityLoc), vs.faqA2["14-days"]({
+      if (days14.every((day) => day.precipProb != null)) addFaq(vs.faqQ2["14-days"](cityLoc), vs.faqA2["14-days"]({
         c: cityLoc, wet: lz(wetDays), wetDay: dWet.dayLabel,
       }));
       addFaq(vs.faqQ3["14-days"](cityLoc), vs.faqA3["14-days"]({
@@ -898,9 +938,9 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       const wettest = peakRain(next24);
       // 40% is the same threshold the rain chip and the wet-day count use, so the FAQ never
       // contradicts the chip directly above it.
-      addFaq(
+      if (next24.every((hour) => hour.precipitationProbability != null)) addFaq(
         vs.faqQ2.hourly(cityLoc),
-        wettest && wettest.precipitationProbability >= 40
+        wettest?.precipitationProbability != null && wettest.precipitationProbability >= 40
           ? vs.faqA2.hourly({ c: cityLoc, when: hClock(wettest.time), p: pct(wettest.precipitationProbability) })
           : vs.faqA2HourlyDry({ c: cityLoc }),
       );
@@ -928,8 +968,8 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     const vLd = jsonLdScript([
       breadcrumbLd(crumbCity, weatherPrefix, crumbLabels),
       placeLd(city, weatherPrefix, placeLabels(city, lang)),
-      webPageLd({ path: `${weatherHref}/${variant}`, name: vH1 ?? t.h1(cityLoc, countryLoc), description: vLead ?? summary, dateModified: updatedIso, inLanguage: bcp, speakable: ["[data-speakable]"] }),
-      faqLd(vFaqs),
+      webPageLd({ path: `${weatherHref}/${variant}`, name: vH1 ?? t.h1(cityLoc, countryLoc), description: fc.cacheFallback ? undefined : vLead ?? summary, dateModified: updatedIso, inLanguage: bcp, speakable: fc.cacheFallback ? undefined : ["[data-speakable]"] }),
+      fc.cacheFallback ? null : faqLd(vFaqs),
     ]);
     // Minutes-of-day for sunrise/sunset (place-local) → drives the 14-day daylight
     // drift bars, so the sunrise getting earlier / sunset later reads at a glance.
@@ -949,7 +989,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     // practical "when will it rain" strip; hidden when the window stays dry.
     const precipBars = (hs: typeof fc.hourly, key: string) => {
       const vals = hs.map((h) => h.precipitationProbability);
-      if (!vals.some((v) => v > 0)) return null;
+      if (!vals.some((v) => v != null)) return null;
       const labels = hs.map((h) => hLabel(h.time));
       return <PrecipBars key={key} values={vals} labels={labels} label={precipLabel} />;
     };
@@ -957,7 +997,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     const dayHourlySection = (d: DayDetail) => {
       const hs = hoursForDate(d.date);
       if (hs.length < 4) return null;
-      const peak = Math.max(...hs.map((h) => h.precipitationProbability), 0);
+      const peak = peakPrecipitationProbability(hs.map((h) => h.precipitationProbability)) ?? 0;
       return (
         // DER BEREICH HEISST WIE SEINE UEBERSCHRIFT, und das ist hier nicht kosmetisch:
         // `aria-label` gewinnt gegen die sichtbare Ueberschrift, und mit `t.hourlyForecast`
@@ -1012,8 +1052,8 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
     );
 
     return (
-      <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6">
-        <SetPagePlace name={city.name} countryCode={city.countryCode} weatherCode={c.weatherCode} isDay={c.isDay} />
+      <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6" data-city-forecast={forecastState}>
+        <SetPagePlace name={city.name} countryCode={city.countryCode} navigationPlace={{ seoPath: cityPath(city), latitude: city.lat, longitude: city.lon }} weatherCode={c.weatherCode} isDay={c.isDay} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: vLd }} />
         <nav className="text-xs text-ink-dim" aria-label={t.breadcrumb}>
           <Link href={weatherPrefix || "/"} className="crumb-link">{t.home}</Link>
@@ -1043,6 +1083,9 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           </h1>
         </header>
 
+        <ForecastCacheNotice forecast={fc} lang={bcp} />
+        <CityConditions forecast={fc} lang={lang} />
+
         {/* Variant tabs — active state + a back-link to the overview. */}
         <nav className="flex flex-wrap gap-2" aria-label={t.forecastRanges}>
           <Link href={weatherHref} className="chip">{appS["nav.overview"] ?? "Overview"}</Link>
@@ -1069,7 +1112,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
               <dl className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                 {/* Same highlight tiles as the 14-day view (v1.26.8): every tile named — the rain,
                     wind and UV tiles had no label at all — each in its metric's colour. */}
-                {highlightTile(Droplets, ACCENTS.info, precipLabel, `${round(tomorrow.precipProb)}%`, `${round(tomorrow.precipSum ?? 0)} mm`, "p")}
+                {highlightTile(Droplets, ACCENTS.info, precipLabel, formatPrecipitationProbability(tomorrow.precipProb, bcp), `${round(tomorrow.precipSum ?? 0)} mm`, "p")}
                 {highlightTile(Wind, ACCENTS.teal, t.facts.wind, `${round(tomorrow.windMax)} ${kmh}`, `${numRange(round(tomorrow.windMin), round(tomorrow.windMax), lang)} ${kmh}${tmWindDir ? ` · ${tmWindDir}` : ""}`, "w")}
                 {highlightTile(SunMedium, ACCENTS.extreme, t.facts.uv, `${round(tomorrow.uvMax)}`, null, "u")}
                 {/* Only with a value: when the forecast carried no sun times these three tiles
@@ -1120,7 +1163,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
                       </div>
                       <div className="mt-1 truncate text-xs text-ink-soft">{d.condLabel}</div>
                       <div className="mt-2 flex justify-center gap-3 text-xs text-ink-dim tnum">
-                        <span className="inline-flex items-center gap-1"><Droplets className="size-3" aria-hidden="true" />{round(d.precipProb)}%</span>
+                        <span className="inline-flex items-center gap-1"><Droplets className="size-3" aria-hidden="true" />{formatPrecipitationProbability(d.precipProb, bcp)}</span>
                         <span className="inline-flex items-center gap-1"><Wind className="size-3" aria-hidden="true" />{round(d.windMax)} {kmh}</span>
                         <span className="inline-flex items-center gap-1"><SunMedium className="size-3" aria-hidden="true" />{round(d.uvMax)}</span>
                       </div>
@@ -1163,7 +1206,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
                 highLabel={appStr("chart.high")}
                 lowLabel={appStr("chart.low")}
               />
-              {days14.some((d) => d.precipProb > 0) && (
+              {days14.some((d) => d.precipProb != null) && (
                 <PrecipBars values={days14.map((d) => d.precipProb)} labels={days14.map((d) => d.dayLabel)} label={precipLabel} />
               )}
             </section>
@@ -1218,7 +1261,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
             </div>
             {/* Interactive hour-by-hour temperature curve (scrub for time + temp). */}
             <div className="mt-4">
-              <CityHourly times={hourly48.map((h) => h.time)} temps={hourly48.map((h) => h.temperature)} timezone={fc.timezone} ariaLabel={t.hourlyAria(cityLoc)} peakRain={(() => { const mp = Math.max(...hourly48.map((h) => h.precipitationProbability), 0); return mp > 0 ? localizeDigits(t.peakRain(round(mp)), lang) : null; })()} />
+              <CityHourly times={hourly48.map((h) => h.time)} temps={hourly48.map((h) => h.temperature)} timezone={fc.timezone} ariaLabel={t.hourlyAria(cityLoc)} peakRain={(() => { const mp = peakPrecipitationProbability(hourly48.map((h) => h.precipitationProbability)) ?? 0; return mp > 0 ? localizeDigits(t.peakRain(round(mp)), lang) : null; })()} />
             </div>
             {precipBars(hourly48, "pb-48")}
             {/* Exact hour-by-hour table (scrollable): time · temp (feels) · rain% ·
@@ -1238,7 +1281,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
                     <tr key={h.time} className="border-t border-white/[0.06]">
                       <td className="py-1.5 ps-3 text-start tnum text-ink-soft">{hLabel(h.time)}</td>
                       <td className="py-1.5 text-center tnum"><span className="font-semibold text-ink">{round(h.temperature)}°</span> <span className="text-ink-dim">({round(h.apparentTemperature)}°)</span></td>
-                      <td className="py-1.5 text-center tnum text-ink-soft">{round(h.precipitationProbability)}%</td>
+                      <td className="py-1.5 text-center tnum text-ink-soft">{formatPrecipitationProbability(h.precipitationProbability, bcp)}</td>
                       <td className="py-1.5 pe-3 text-center tnum text-ink-soft">{round(h.windSpeed)}{Number.isFinite(h.windDirection) ? ` ${compass(h.windDirection as number, lang)}` : ""}</td>
                     </tr>
                   ))}
@@ -1251,36 +1294,44 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
 
         <AdBanner />
 
-        {comparePartners.length > 0 && (
-        <section className="rounded-3xl glass p-5" aria-label={cmpLabels.weather}>
-          <h2 className="text-sm font-semibold text-ink">{cmpLabels.city.replace("{city}", cityLoc)}</h2>
-          <div className="mt-3 flex flex-wrap gap-2 suggest-row">
-            {comparePartners.map(({ pair, partner }) => (
-              <Link key={pair} href={`${weatherPrefix}/weather-compare/${pair}`} className="chip">
-                {prettyPlace(partner)}
-              </Link>
-            ))}
-          </div>
-        </section>
-        )}
+        <Suspense fallback={null}>
+          <AfterData data={comparisons}>{comparePartners => (
+            comparePartners.length > 0 && (
+              <section className="rounded-3xl glass p-5" aria-label={cmpLabels.weather}>
+                <h2 className="text-sm font-semibold text-ink">{cmpLabels.city.replace("{city}", cityLoc)}</h2>
+                <div className="mt-3 flex flex-wrap gap-2 suggest-row">
+                  {comparePartners.map(({ pair, partner }) => (
+                    <Link key={pair} href={`${weatherPrefix}/weather-compare/${pair}`} className="chip">
+                      {prettyPlace(partner)}
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            )
+          )}</AfterData>
+        </Suspense>
 
-        {nearChips.length > 0 && (
-        <section className="rounded-3xl glass p-5" aria-label={t.nearbyCities}>
-          <h2 className="text-sm font-semibold text-ink">{t.nearbyCities}</h2>
-          <div className="mt-3 flex flex-wrap gap-2 suggest-row">
-            {nearChips.map((n) => {
-              const b = briefByCity.get(n);
-              return (
-                <Link key={`${n.name}-${n.lat}-${n.lon}`} href={`${weatherPrefix}${cityPath(n)}`} className="chip-icon">
-                  <Flag code={n.countryCode} className="-ms-0.5" />
-                  {localizedCity(n.name, lang, n.countryCode)}
-                  {b && <span className={hotCls("tnum font-semibold text-ink", b.temperature)} style={hotStyle(b.temperature)}>{round(b.temperature)}°</span>}
-                </Link>
-              );
-            })}
-          </div>
-        </section>
-        )}
+        <Suspense fallback={null}>
+          <AfterData data={relatedWeather}>{({ nearChips, briefByCity }) => (
+            nearChips.length > 0 && (
+              <section className="rounded-3xl glass p-5" aria-label={t.nearbyCities}>
+                <h2 className="text-sm font-semibold text-ink">{t.nearbyCities}</h2>
+                <div className="mt-3 flex flex-wrap gap-2 suggest-row">
+                  {nearChips.map((n) => {
+                    const b = briefByCity.get(n);
+                    return (
+                      <Link key={`${n.name}-${n.lat}-${n.lon}`} href={`${weatherPrefix}${cityPath(n)}`} className="chip-icon">
+                        <Flag code={n.countryCode} className="-ms-0.5" />
+                        {localizedCity(n.name, lang, n.countryCode)}
+                        {b && <span className={hotCls("tnum font-semibold text-ink", b.temperature)} style={hotStyle(b.temperature)}>{round(b.temperature)}°</span>}
+                      </Link>
+                    );
+                  })}
+                </div>
+              </section>
+            )
+          )}</AfterData>
+        </Suspense>
 
         <SeoWorldStrip lang={lang} heading={worldHeading} tipTemplate={worldTipTemplate} weatherPrefix={weatherPrefix} />
         <AdInArticle />
@@ -1307,8 +1358,8 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
   return (
     // Content direction follows the CONTENT language (not the app shell) so an EN city
     // page renders LTR even under an ar/fa app UI, and the /<lang>/ page renders RTL.
-    <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6">
-      <SetPagePlace name={city.name} countryCode={city.countryCode} weatherCode={c.weatherCode} isDay={c.isDay} />
+    <div dir={isRtlLang(lang) ? "rtl" : "ltr"} className="space-y-4 pb-6" data-city-forecast={forecastState}>
+      <SetPagePlace name={city.name} countryCode={city.countryCode} navigationPlace={{ seoPath: cityPath(city), latitude: city.lat, longitude: city.lon }} weatherCode={c.weatherCode} isDay={c.isDay} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ld }} />
       <nav className="text-xs text-ink-dim" aria-label={t.breadcrumb}>
         <Link href={weatherPrefix || "/"} className="crumb-link">{t.home}</Link>
@@ -1330,6 +1381,8 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           <h1 data-speakable className="text-2xl font-semibold tracking-tight text-ink text-balance hyphens-auto break-words sm:text-3xl">{vH1 ?? t.h1(cityLabel, countryLoc)}</h1>
         </div>
       </header>
+
+      <ForecastCacheNotice forecast={fc} lang={bcp} />
 
       {/* MOBILE HIERARCHY — the current conditions render BEFORE the lead paragraph and the
           variant tabs, not after them. Measured live 30.08.2026 at 375x812: the hero temperature
@@ -1392,6 +1445,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           theme={heroTheme}
           hero={heroImage}
           metrics={heroMetrics}
+          mobileDetailsLabel={appS["nav.more"]}
           livePlace={{
             countryCode: city.countryCode,
             slug: citySlug(city),
@@ -1437,11 +1491,14 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
           theme={heroTheme}
           hero={heroImage}
           metrics={heroMetrics}
+          mobileDetailsLabel={appS["nav.more"]}
           photoAlt={heroImage.type === "photo" ? heroAlt : ""}
           creditLabel={(name, provider) => tstr(lang, "img.photoCredit").replace("{name}", name).replace("{provider}", provider)}
         />
       )}
 
+
+      {!fc.cacheFallback && <p className="text-xs text-ink-dim"><ForecastReading forecast={fc} lang={bcp} /></p>}
 
       {/* DIE VORHERSAGE DIREKT UNTER DEM HERO (§24/§26).
           "Der Nutzer darf nicht 700-900 px scrollen muessen, bevor die eigentliche Vorhersage
@@ -1500,33 +1557,33 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       {!variant && <WeatherInsights insights={weatherInsights} lang={lang} />}
 
       {/* DIE FORM DER NAECHSTEN ZWEI TAGE — hier, nicht hinter der Vier-Tage-Statistik.
- 
+
           Der Abschnitt stand an der Stelle, an der frueher der 24-Stunden-Verlauf lag: hinter
           den Live-Karten, also hinter "Bedingungen im Freien", "Copilot" und der
           "Wetterstatistik · 4 Tage". Gemessen begann er damit bei 2.538 px — NACH der
           groeberen Darstellung. Das Feine nach dem Groben zu zeigen dreht die Leserichtung
           um: erst zwei Tage stuendlich, dann vier Tage im Tagesmittel.
- 
+
           Jetzt folgt er der Reihenfolge der Fragen: je Stunde eine Zahl (Leiste) -> was heute
           gilt (Heute) -> was heute auffaellt -> die FORM der naechsten zwei Tage -> danach
           erst der Ausblick ueber Tage. */}
       {hours.length >= 6 && (() => {
         /* EINE TEMPERATURKURVE AUF DIESER SEITE, NICHT ZWEI.
- 
+
            Hier stand ein 24-Stunden-Verlauf (CityHourly, Sparkline), und rund 1.270 px weiter
            oben stand seit v1.35.51 die 48-Stunden-Kurve der Live-Karten. Dieselbe Groesse,
            dieselbe Form, zweimal — und die untere war die schwaechere: keine Nachtbaender,
            keine beschrifteten Extremwerte, keine Bedingung beim Abtasten.
- 
+
            Die Aufteilung ist jetzt nach der FRAGE geschnitten, nicht nach der Reichweite:
- 
+
              "Stündliche Vorhersage" (oben)   je Stunde eine Zahl und ein Zustand — diskret
              diese Karte                      die FORM der naechsten zwei Tage — durchgehend
- 
+
            Und sie steht SERVERSEITIG. Die Live-Karten sind mount-gated (CityLiveCards gibt
            bis zur Hydration einen Platzhalter zurueck), die Kurve war dort also weder im
            ausgelieferten HTML noch ohne JavaScript zu sehen. An dieser Stelle ist sie es.
- 
+
            Die Ueberschrift ist bewusst `pro.temp48.title` und nicht `hourlyAria` ("Stündliche
            Temperaturvorhersage für Berlin"): letztere traegt zwar den Ortsnamen, stuende aber
            als zweite "Stündliche …"-Ueberschrift derselben Seite direkt neben der Leiste
@@ -1549,7 +1606,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         const hoch = Math.max(...grade);
         // Der Regensatz bleibt — er ist der einzige TEXT dieser Karte und rechnet ueber die
         // ersten 24 Stunden, genau wie seine Vorlage es sagt ("in den naechsten 24 Std.").
-        const spitze = Math.max(...hours.map((h) => h.precipitationProbability), 0);
+        const spitze = peakPrecipitationProbability(hours.map((h) => h.precipitationProbability)) ?? 0;
         const regenSatz = spitze > 0 ? localizeDigits(t.peakRain(round(spitze)), lang) : null;
         return (
         <section className="rounded-3xl glass p-5" aria-label={`${appStr("pro.temp48.title")} — ${cityLoc}`}>
@@ -1571,12 +1628,12 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
               und ein Bild kann man nicht durchblaettern. Sie kam bis v1.35.61 aus der Karte in
               den Live-Karten; mit dem Umzug hierher muss sie mitkommen, sonst haette der
               Abschnitt nur noch seine Zusammenfassung im `aria-label`.
- 
+
               WAS SIE KOSTET, ehrlich gemessen: 15,1 KB auf einer 458-KB-Seite, also 3,3 %.
               (Im DOM sind es 2,9 KB — der Rest ist die RSC-Nutzlast, die denselben Baum ein
               zweites Mal als JSON traegt. Wer hier nur den DOM misst, unterschaetzt den Preis
               um das Fuenffache; die erste Fassung dieses Kommentars tat genau das.)
- 
+
               Warum sie den Preis trotzdem wert ist: das gaengige Muster fuer ein Diagramm ist
               Zusammenfassung PLUS vollstaendige Alternative, und zwar daneben. Die
               Stundenleiste oben fuehrt zwar 24 Stunden als Liste, der zweite Tag steht aber
@@ -1680,7 +1737,7 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
                 <span className="pb-1 text-sm text-ink-soft">{condOf(d.weatherCode)}</span>
               </div>
               <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-dim tnum">
-                <span className="inline-flex items-center gap-1"><Droplets className="size-3.5" aria-hidden="true" />{round(d.precipitationProbability)}%</span>
+                <span className="inline-flex items-center gap-1"><Droplets className="size-3.5" aria-hidden="true" />{formatPrecipitationProbability(d.precipitationProbability, bcp)}</span>
                 <span className="inline-flex items-center gap-1"><SunMedium className="size-3.5" aria-hidden="true" />UV {round(d.uvIndexMax)}</span>
                 <span className="inline-flex items-center gap-1" aria-label={t.facts.wind}><Wind className="size-3.5" aria-hidden="true" />{round(d.windSpeedMax)} {kmh}</span>
               </div>
@@ -1780,8 +1837,9 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       {/* Ad — after the hourly + air/pollen blocks, before the 16-day forecast. */}
       <AdBanner />
 
-      <section className="rounded-3xl glass p-5" aria-label={t.forecast16}>
-        <h2 className="text-sm font-semibold text-ink">{t.forecast16}</h2>
+      <section className="rounded-3xl glass p-5" aria-label={forecastHeading(fc, bcp, appS["nav.outlookShort"])}>
+        <h2 className="text-sm font-semibold text-ink">{forecastHeading(fc, bcp, appS["nav.outlookShort"])}</h2>
+        <ForecastAvailability forecast={fc} lang={bcp} />
         <CityForecastDays days={forecastDays} labels={dayLabels} kmh={kmh} tag={bcp} />
       </section>
 
@@ -1795,20 +1853,24 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
       {/* Ab xl weiter die Dreierreihe, darunter EINE Karte mit Umschalter — die drei stapelten
           sich sonst zu 1.473 px (20 % der Handy-Seite). Das Raster und seine Begruendung sind
           mit umgezogen; `hasRanking` haelt Reiter und Karte an derselben Bedingung. */}
-      <BestWeatherTabs
-        pools={(
-          [
-            hasRanking(bwWorld, bwWorldBriefs) ? "world" : null,
-            hasRanking(bwEurope, bwEuropeBriefs) ? "europe" : null,
-            hasRanking(near, bwNearBriefs) ? "nearby" : null,
-          ] as const
-        ).filter((p): p is BestPool => p !== null)}
-        labels={SCOPE_LABELS[lang]}
-        ariaLabel={GROUP_LABEL[lang]}
-        world={<BestWeatherRanking cities={bwWorld} briefs={bwWorldBriefs} lang={lang} pool="world" />}
-        europe={<BestWeatherRanking cities={bwEurope} briefs={bwEuropeBriefs} lang={lang} pool="europe" />}
-        nearby={<BestWeatherRanking cities={near} briefs={bwNearBriefs} lang={lang} pool="nearby" />}
-      />
+      <Suspense fallback={null}>
+        <AfterData data={relatedWeather}>{({ bwWorld, bwWorldBriefs, bwEurope, bwEuropeBriefs, near, bwNearBriefs }) => (
+          <BestWeatherTabs
+            pools={(
+              [
+                hasRanking(bwWorld, bwWorldBriefs) ? "world" : null,
+                hasRanking(bwEurope, bwEuropeBriefs) ? "europe" : null,
+                hasRanking(near, bwNearBriefs) ? "nearby" : null,
+              ] as const
+            ).filter((p): p is BestPool => p !== null)}
+            labels={SCOPE_LABELS[lang]}
+            ariaLabel={GROUP_LABEL[lang]}
+            world={<BestWeatherRanking cities={bwWorld} briefs={bwWorldBriefs} lang={lang} pool="world" />}
+            europe={<BestWeatherRanking cities={bwEurope} briefs={bwEuropeBriefs} lang={lang} pool="europe" />}
+            nearby={<BestWeatherRanking cities={near} briefs={bwNearBriefs} lang={lang} pool="nearby" />}
+          />
+        )}</AfterData>
+      </Suspense>
 
       {/* Die Verweiskarten (mehr fuer diesen Ort · Vergleich · Umgebung · Flughaefen · weltweit)
           standen erst einzeln und in voller Breite — 1.100-px-Karten fuer je eine Chipzeile —,
@@ -1872,38 +1934,46 @@ export async function CityWeather({ city, lang, variant }: { city: City; lang: P
         </div>
       </ExploreGroup>
 
-      {comparePartners.length > 0 && (
-      <ExploreGroup label={cmpLabels.city.replace("{city}", cityLoc)} raw>
-        <div className="mt-3 flex flex-wrap gap-2 suggest-row">
-          {comparePartners.map(({ pair, partner }) => (
-            <Link key={pair} href={`${weatherPrefix}/weather-compare/${pair}`} className="chip">
-              {prettyPlace(partner)}
-            </Link>
-          ))}
-        </div>
-      </ExploreGroup>
-      )}
+      <Suspense fallback={null}>
+        <AfterData data={comparisons}>{comparePartners => (
+          comparePartners.length > 0 && (
+            <ExploreGroup label={cmpLabels.city.replace("{city}", cityLoc)} raw>
+              <div className="mt-3 flex flex-wrap gap-2 suggest-row">
+                {comparePartners.map(({ pair, partner }) => (
+                  <Link key={pair} href={`${weatherPrefix}/weather-compare/${pair}`} className="chip">
+                    {prettyPlace(partner)}
+                  </Link>
+                ))}
+              </div>
+            </ExploreGroup>
+          )
+        )}</AfterData>
+      </Suspense>
 
-      {nearChips.length > 0 && (
-      <ExploreGroup label={t.nearbyCities} raw>
-        <div className="mt-3 flex flex-wrap gap-2 suggest-row">
-          {nearChips.map((n) => {
-            const b = briefByCity.get(n);
-            return (
-              <Link
-                key={`${n.name}-${n.lat}-${n.lon}`}
-                href={`${weatherPrefix}${cityPath(n)}`}
-                className="chip-icon"
-              >
-                <Flag code={n.countryCode} className="-ms-0.5" />
-                {localizedCity(n.name, lang, n.countryCode)}
-                {b && <span className={hotCls("tnum font-semibold text-ink", b.temperature)} style={hotStyle(b.temperature)}>{round(b.temperature)}°</span>}
-              </Link>
-            );
-          })}
-        </div>
-      </ExploreGroup>
-      )}
+      <Suspense fallback={null}>
+        <AfterData data={relatedWeather}>{({ nearChips, briefByCity }) => (
+          nearChips.length > 0 && (
+            <ExploreGroup label={t.nearbyCities} raw>
+              <div className="mt-3 flex flex-wrap gap-2 suggest-row">
+                {nearChips.map((n) => {
+                  const b = briefByCity.get(n);
+                  return (
+                    <Link
+                      key={`${n.name}-${n.lat}-${n.lon}`}
+                      href={`${weatherPrefix}${cityPath(n)}`}
+                      className="chip-icon"
+                    >
+                      <Flag code={n.countryCode} className="-ms-0.5" />
+                      {localizedCity(n.name, lang, n.countryCode)}
+                      {b && <span className={hotCls("tnum font-semibold text-ink", b.temperature)} style={hotStyle(b.temperature)}>{round(b.temperature)}°</span>}
+                    </Link>
+                  );
+                })}
+              </div>
+            </ExploreGroup>
+          )
+        )}</AfterData>
+      </Suspense>
 
       {/* The airports you fly from — the return half of an edge that only ran one way: the
           /airport-weather/<iata> page has always linked its nearest city, and no city page

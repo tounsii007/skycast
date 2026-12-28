@@ -36,7 +36,10 @@ interface Props {
 }
 
 export function LocationImageCredit({ attribution, label, color }: Props) {
-  const { photographer, photographerUrl, providerName, providerUrl, license, licenseUrl } = attribution;
+  const { photographer: originalPhotographer, photographerUrl, providerName, providerUrl, license, licenseUrl } = attribution;
+  // Some stored Commons credits prefix the author with a technical file title.
+  // Remove only that prefix; retain every author, source link and licence.
+  const photographer = originalPhotographer.replace(/^File:.*?\.(?:jpe?g|png|webp|tiff?|svg)\s*:\s*/i, "");
 
   // Die Zeile wird an den beiden Bausteinen zerlegt, damit genau sie zu Links werden und der
   // uebrige Text aus der Uebersetzung stammt — in jeder Wortstellung.
@@ -48,10 +51,10 @@ export function LocationImageCredit({ attribution, label, color }: Props) {
     // `text-right`: in Arabisch und Persisch ist das Ende der Zeile links, und dort gehoert
     // die Zeile dann auch hin. 10 px ist die Untergrenze — die Angabe muss lesbar bleiben
     // (§10: sie darf nicht entfernt werden, und unlesbar ist nur eine andere Form davon).
-    <p className="text-end text-[10px] leading-tight" style={{ color }}>
+    <p className="text-end text-xs leading-snug [overflow-wrap:anywhere]" style={{ color }}>
       {parts.map((part, i) =>
         part.kind === "photographer" && photographerUrl ? (
-          <a key={i} href={photographerUrl} target="_blank" rel="noopener nofollow" className="underline underline-offset-2 hover:no-underline">
+          <a key={i} title={originalPhotographer !== photographer ? originalPhotographer : undefined} href={photographerUrl} target="_blank" rel="noopener nofollow" className="underline underline-offset-2 hover:no-underline">
             {part.text}
           </a>
         ) : part.kind === "provider" && providerUrl ? (

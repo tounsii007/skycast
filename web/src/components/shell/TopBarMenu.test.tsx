@@ -17,6 +17,7 @@ import { ThemeProvider } from "@/lib/theme-context";
 import { LocationProvider } from "@/lib/location-context";
 import { THEME_COLORS, THEME_STORAGE_KEY } from "@/lib/theme";
 import { TopBarMenu } from "./TopBarMenu";
+import axe from "axe-core";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
 
@@ -50,6 +51,31 @@ const openMenu = async (c: ReturnType<typeof wrap>) => {
 };
 
 describe("TopBarMenu — ein Menü für die ganze Kopfleiste", () => {
+  it("navigates menu actions with arrows, Home and End and restores the selected language", async () => {
+    const c = wrap(); const menu = await openMenu(c);
+    const items = [...menu.querySelectorAll<HTMLElement>('[role^="menuitem"]')];
+    await waitFor(() => expect(document.activeElement).toBe(items[0]));
+    fireEvent.keyDown(items[0], { key: "ArrowDown" });
+    expect(document.activeElement).toBe(items[1]);
+    fireEvent.keyDown(items[1], { key: "End" });
+    expect(document.activeElement).toBe(items.at(-1));
+    fireEvent.keyDown(items.at(-1)!, { key: "Home" });
+    expect(document.activeElement).toBe(items[0]);
+    fireEvent.click(items[1]);
+    const selected = menu.querySelector<HTMLElement>('[role="group"] [aria-checked="true"]')!;
+    await waitFor(() => expect(document.activeElement).toBe(selected));
+    fireEvent.keyDown(selected, { key: "ArrowDown" });
+    expect(document.activeElement).not.toBe(selected);
+    fireEvent.keyDown(window, { key: "Escape" });
+    await waitFor(() => expect(document.activeElement).toBe(menu.querySelector('[data-language-trigger]')));
+  });
+
+  it("has valid ARIA ownership in the language menu", async () => {
+    const c = wrap(); const menu = await openMenu(c);
+    fireEvent.click(menu.querySelector('[data-language-trigger]')!);
+    const result = await axe.run(menu, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa"] }, rules: { "color-contrast": { enabled: false } } });
+    expect(result.violations.map((issue) => issue.id)).toEqual([]);
+  });
   it("ist zu, bis man es öffnet, und meldet den Zustand über aria-expanded", async () => {
     const c = wrap();
     expect(trigger(c).getAttribute("aria-expanded")).toBe("false");
@@ -174,13 +200,27 @@ describe("TopBarMenu — ein Menü für die ganze Kopfleiste", () => {
   });
 
   // ── Sprache: zweite EBENE, kein zweites Overlay ──────────────────────────────────
+  it("reopens the settings root after the trigger closes the language list", async () => {
+    const c = wrap();
+    const menu = await openMenu(c);
+    fireEvent.click(menu.querySelector('[data-language-trigger]')!);
+    expect(menu.querySelector('[role="group"]')).not.toBeNull();
+
+    fireEvent.click(trigger(c));
+    expect(c.container.querySelector('[role="menu"]')).toBeNull();
+
+    const reopened = await openMenu(c);
+    expect(reopened.querySelector('[data-language-trigger]')).not.toBeNull();
+    expect(reopened.querySelector('[role="group"]')).toBeNull();
+  });
+
   it("tauscht den Panel-Inhalt gegen die Sprachliste und wieder zurück", async () => {
     const c = wrap();
     const menu = await openMenu(c);
-    expect(menu.querySelector('[role="listbox"]')).toBeNull();
+    expect(menu.querySelector('[role="group"]')).toBeNull();
 
     const langRow = [...menu.querySelectorAll<HTMLButtonElement>('[role="menuitem"]')].find(
-      (b) => b.getAttribute("aria-haspopup") === "listbox",
+      (b) => b.hasAttribute("data-language-trigger"),
     )!;
     await act(async () => {
       fireEvent.click(langRow);
@@ -188,18 +228,18 @@ describe("TopBarMenu — ein Menü für die ganze Kopfleiste", () => {
 
     // Genau EIN Panel — die Liste ersetzt den Inhalt, sie legt sich nicht darüber.
     expect(document.querySelectorAll('[role="menu"]').length).toBe(1);
-    const list = document.querySelector('[role="listbox"]')!;
+    const list = document.querySelector('[role="group"]')!;
     expect(list).not.toBeNull();
-    const options = list.querySelectorAll('[role="option"]');
+    const options = list.querySelectorAll('[role="menuitemradio"]');
     expect(options.length).toBeGreaterThan(20);
-    expect([...options].filter((o) => o.getAttribute("aria-selected") === "true").length).toBe(1);
+    expect([...options].filter((o) => o.getAttribute("aria-checked") === "true").length).toBe(1);
 
     // Zurück auf die erste Ebene.
     const back = document.querySelector<HTMLButtonElement>('[role="menu"] button')!;
     await act(async () => {
       fireEvent.click(back);
     });
-    expect(document.querySelector('[role="listbox"]')).toBeNull();
+    expect(document.querySelector('[role="group"]')).toBeNull();
   });
 
   // ── Tastatur ─────────────────────────────────────────────────────────────────────
@@ -207,18 +247,18 @@ describe("TopBarMenu — ein Menü für die ganze Kopfleiste", () => {
     const c = wrap();
     const menu = await openMenu(c);
     const langRow = [...menu.querySelectorAll<HTMLButtonElement>('[role="menuitem"]')].find(
-      (b) => b.getAttribute("aria-haspopup") === "listbox",
+      (b) => b.hasAttribute("data-language-trigger"),
     )!;
     await act(async () => {
       fireEvent.click(langRow);
     });
-    expect(document.querySelector('[role="listbox"]')).not.toBeNull();
+    expect(document.querySelector('[role="group"]')).not.toBeNull();
 
     await act(async () => {
       fireEvent.keyDown(window, { key: "Escape" });
     });
     // Erste Escape: zurück zur Wurzel, Menü bleibt offen.
-    expect(document.querySelector('[role="listbox"]')).toBeNull();
+    expect(document.querySelector('[role="group"]')).toBeNull();
     expect(document.querySelector('[role="menu"]')).not.toBeNull();
 
     await act(async () => {

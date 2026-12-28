@@ -30,7 +30,7 @@ import { Flag } from "@/components/ui/Flag";
 import { countryLabel } from "@/lib/seo/ld-place-labels";
 
 export const RECORDS_N = 50;
-const round = (n: number) => Math.round(n);
+
 
 /**
  * A ranked city plus THE two URLs this page names for it, resolved ONCE per country.

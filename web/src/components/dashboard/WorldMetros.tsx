@@ -20,14 +20,13 @@ import { cityWeatherHref } from "@/lib/seo-url";
 import { useDestinationBriefs } from "@/lib/hooks";
 import { localizedCity, localizedCountry } from "@/lib/place-i18n";
 import { fmtTemp } from "@/lib/units";
-import { destinationId } from "@/lib/travel";
+import { suggestedPlace } from "@/lib/suggested-place";
 import { cityWeatherPath } from "@/lib/slug";
 import { LINKABLE_CITIES, type Destination } from "@/lib/travel-data";
 import { SUGGEST_CC } from "@/lib/seo/suggest-scope";
 import { useShownCities, withinKm } from "@/lib/shown-cities";
-import type { GeoPlace } from "@/lib/types";
 import { GlassCard, CardLabel } from "@/components/ui/GlassCard";
-import { Tip } from "@/components/ui/chart-tooltip";
+
 import { CityChip } from "@/components/dashboard/CityChip";
 import { countryName } from "@/lib/seo/place-format";
 import { useSingleRow } from "@/lib/single-row";
@@ -68,18 +67,6 @@ const MAX = 10;
 const WEST_CITIES = LINKABLE_CITIES.filter((c) => SUGGEST_CC.has(c.countryCode));
 const coordKey = (lat: number, lon: number) => `${lat.toFixed(3)},${lon.toFixed(3)}`;
 
-function geoFrom(dest: Destination, timezone: string): GeoPlace {
-  return {
-    id: destinationId(dest.name, dest.lat, dest.lon),
-    name: dest.name,
-    latitude: dest.lat,
-    longitude: dest.lon,
-    country: dest.country,
-    countryCode: dest.countryCode,
-    timezone: timezone || "auto",
-  };
-}
-
 // Fisher–Yates pick of n items. Plain Math.random (client-only, in the mount effect) — no
 // Date/crypto, so it never runs on the server where randomness would break hydration.
 function pickRandom<T>(arr: readonly T[], n: number): T[] {
@@ -119,7 +106,7 @@ function Spur({ children }: { children: ReactNode }) {
 }
 
 export function WorldMetros({ asLane = false }: { asLane?: boolean } = {}) {
-  const { place, setPlace, units } = useLocation();
+  const { setPlace, units } = useLocation();
   const { t, code, tag } = useLocale();
 
   // Exclude metros already offered by the nearby lists so no city appears twice on the overview
@@ -172,7 +159,8 @@ export function WorldMetros({ asLane = false }: { asLane?: boolean } = {}) {
               ? t("tip.currentTemp").replace("{city}", cityName).replace("{temp}", fmtTemp(temp, units, true, tag))
               : cityName;
           // Real crawlable link (SEO + a11y); plain left-click keeps the in-app switch.
-          const href = cityWeatherHref(cityWeatherPath(d.name, d.countryCode), code);
+          const seoPath = cityWeatherPath(d.name, d.countryCode);
+          const href = cityWeatherHref(seoPath, code);
           return (
             <CityChip
               key={`${d.name}-${d.lat}-${d.lon}`}
@@ -189,7 +177,7 @@ export function WorldMetros({ asLane = false }: { asLane?: boolean } = {}) {
               onPick={(e) => {
                 if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                 e.preventDefault();
-                setPlace(geoFrom(d, place.timezone));
+                setPlace(suggestedPlace(d, seoPath));
                 if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
               }}
             />
