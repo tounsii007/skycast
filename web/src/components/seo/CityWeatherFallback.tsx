@@ -9,7 +9,7 @@
 // own MET Norway fallback), so a visitor served a cached-empty page can recover live weather.
 import type { ReactNode } from "react";
 import { RefreshCw } from "lucide-react";
-import { useForecast } from "@/lib/hooks";
+import { useForecast, useRetryCountdown } from "@/lib/hooks";
 import { useHeroImage, type HeroPlace } from "@/lib/images/use-hero";
 import { WeatherHero } from "@/components/weather/WeatherHero";
 import { forecastDaysLabel } from "@/lib/forecast-availability";
@@ -57,7 +57,8 @@ export function CityWeatherFallback({
   place?: HeroPlace;
   preview?: ReactNode;
 }) {
-  const { data, loading, error, stale, retry } = useForecast(lat, lon, timezone);
+  const { data, loading, error, stale, retry, retryAt } = useForecast(lat, lon, timezone);
+  const retryInSeconds = useRetryCountdown(error || data?.example ? retryAt : undefined);
   const candidate = data && !data.example ? data : stale?.forecast;
   const fc = candidate?.example ? undefined : candidate;
   const hero = useHeroImage(place ?? null);
@@ -70,10 +71,13 @@ export function CityWeatherFallback({
         {(error || data?.example) && <button
           type="button"
           onClick={retry}
-          className="mt-3 inline-flex items-center gap-2 rounded-full inset-surface px-4 py-2 text-sm font-medium text-ink transition hover:bg-veil"
+          disabled={loading}
+          aria-busy={loading}
+          className="mt-3 inline-flex items-center gap-2 rounded-full inset-surface px-4 py-2 text-sm font-medium text-ink transition hover:bg-veil disabled:cursor-not-allowed disabled:opacity-60"
         >
-          <RefreshCw className="size-4" aria-hidden="true" />
+          <RefreshCw className={`size-4 ${loading ? "animate-spin" : ""}`} aria-hidden="true" />
           {labels.retry}
+          {retryInSeconds !== undefined && <span className="tnum text-ink-dim">({retryInSeconds}s)</span>}
         </button>}
       </div>
     );
@@ -109,7 +113,7 @@ export function CityWeatherFallback({
     <div className="space-y-5">
       {stale && <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-border bg-veil p-3">
         <StaleBadge ts={stale.ts} />
-        <button type="button" className="chip" onClick={retry} disabled={loading}>{labels.retry}</button>
+        <button type="button" className="chip" onClick={retry} disabled={loading} aria-busy={loading}>{labels.retry}{retryInSeconds !== undefined ? ` (${retryInSeconds}s)` : ""}</button>
       </div>}
       {place && <WeatherHero as="div" place={place.name} placeContext={place.country}
         temperature={`${fmtNum(round(c.temperature), bcp)}°`} condition={cond} rawTemperature={c.temperature}

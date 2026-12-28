@@ -11,7 +11,7 @@ import { PageHeading } from "@/components/shell/PageHeading";
 import { useLocale } from "@/lib/i18n";
 import { pluralFrom } from "@/lib/plural";
 import { wideRange } from "@/lib/i18n-punctuation";
-import { useSevere } from "@/lib/hooks";
+import { useRetryCountdown, useSevere } from "@/lib/hooks";
 import { useOfficialWarnings } from "@/lib/use-official-warnings";
 import { WarningStatus } from "@/components/weather/WarningStatus";
 import type { WarningResult } from "@/lib/warnings";
@@ -138,7 +138,8 @@ function SevereLocation({ lang, children }: SevereViewProps) {
 function SevereDetails({ children }: SevereViewProps) {
   const { place, units } = useLocation();
   const { t, tag, code } = useLocale();
-  const { data: sv, loading, error, retry, staleTs } = useSevere(place.latitude, place.longitude);
+  const { data: sv, loading, error, retry, staleTs, retryAt } = useSevere(place.latitude, place.longitude);
+  const retryInSeconds = useRetryCountdown(error ? retryAt : undefined);
 
   const warningResult = useOfficialWarnings(place, code);
   const warningPanel = <section id="local-warnings" className="scroll-mt-24" data-local-warnings aria-label={t("sev.warnings")}><Warnings result={warningResult} lang={code} onRetry={warningResult.retry} t={t} tag={tag} /></section>;
@@ -162,7 +163,7 @@ function SevereDetails({ children }: SevereViewProps) {
       </div>
     );
   }
-  if (error || !sv) return <div className="space-y-4">{warningPanel}{children}<ErrorState onRetry={retry} examplePlace={place} /></div>;
+  if (error || !sv) return <div className="space-y-4">{warningPanel}{children}<ErrorState onRetry={retry} retrying={loading} retryInSeconds={retryInSeconds} examplePlace={place} /></div>;
 
   // Dieselbe Schwelle, die das Konvektionsband darueber zeigt oder weglaesst: verlaesst in den
   // naechsten zwoelf Stunden keine Stunde das unterste CAPE-Band, gibt es kein Gewitter - und

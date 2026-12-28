@@ -16,8 +16,13 @@ import { useT } from "@/lib/i18n";
  *  (clearly marked stale, with a retry) rather than wiping it out — so a
  *  no-network / 429 session keeps an offline story instead of only retry cards. */
 export function DashboardGate({ children }: { children: ReactNode }) {
-  const { error, retry, stale } = useForecastData();
+  const { error, retry, stale, loading, retryAt, errorKind } = useForecastData();
+  const retryInSeconds = useRetryCountdown(error ? retryAt : undefined);
   const t = useT();
+  // A manual retry flips the fetch back to loading with the error cleared, so
+  // `retrying` mainly covers the brief overlap; the countdown is the visible
+  // signal that an auto-retry is already scheduled (no dead retry button).
+  const retrying = loading && error != null;
 
   if (error && stale) {
     return (
@@ -26,13 +31,18 @@ export function DashboardGate({ children }: { children: ReactNode }) {
           <StaleBadge ts={stale.ts} />
           <button
             onClick={retry}
-            className="flex items-center gap-2 rounded-2xl glass px-4 py-2 text-sm font-medium text-ink transition hover:bg-veil active:scale-95"
+            disabled={retrying}
+            aria-busy={retrying}
+            className="flex items-center gap-2 rounded-2xl glass px-4 py-2 text-sm font-medium text-ink transition hover:bg-veil active:scale-95 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            <RotateCw className="size-4" />
+            <RotateCw className={`size-4 ${retrying ? "animate-spin" : ""}`} />
             {t("error.retry")}
+            {retryInSeconds !== undefined && (
+              <span className="tnum text-ink-dim">({retryInSeconds}s)</span>
+            )}
           </button>
         </div>
-        <StaleForecastProvider stale={stale} retry={retry}>
+        <StaleForecastProvider stale={stale} retry={retry} retryAt={retryAt} errorKind={errorKind}>
           {children}
         </StaleForecastProvider>
       </div>
@@ -43,6 +53,6 @@ export function DashboardGate({ children }: { children: ReactNode }) {
   // 60vh black void. A transient upstream hiccup (e.g. an Open-Meteo 429) then reads as a
   // small "couldn't load, retry" chip, and the page's SSR content below stays visible,
   // instead of a huge empty gap that reads as a broken page.
-  if (error) return <ErrorState onRetry={retry} className="min-h-[220px]" />;
+  if (error) return <ErrorState onRetry={retry} retrying={retrying} retryInSeconds={retryInSeconds} className="min-h-[220px]" />;
   return <>{children}</>;
 }
