@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isLocale, type Locale } from "@/i18n/config";
 import { resolveCity, buildCityMetadata } from "./seo-city";
-import { CityWeather } from "@/components/pages/CityWeather";
+import { CityWeather, cityH1 } from "@/components/pages/CityWeather";
 import { CITIES } from "./cities";
 import { getForecast } from "./api";
 import { codeToLabel } from "./weather";
+import { controlledWeather } from "./controlled-weather";
 
 type P = Promise<{ locale: string; country: string; city: string }>;
 type SP = Promise<Record<string, string | string[] | undefined>>;
@@ -15,6 +16,7 @@ export async function cityMetadata(params: P, searchParams: SP): Promise<Metadat
   if (!isLocale(locale)) return {};
   const ref = await resolveCity(country, city, await searchParams);
   if (!ref) return { title: "Not found" };
+  if (controlledWeather) return buildCityMetadata(ref, locale as Locale, undefined, cityH1(ref.name, locale as Locale));
   // Current conditions for the OG card (same cached fetch the page itself makes).
   let wx: { temp: number; cond: string } | undefined;
   try {

@@ -1,20 +1,23 @@
-# WetterGetter.de (Next.js 15) — Multi-Stage-Build zum Standalone-Laufzeitimage,
+# syntax=docker/dockerfile:1
+# WetterGetter.de (Next.js 16) — Multi-Stage-Build zum Standalone-Laufzeitimage,
 # gleiches Muster wie das Weathervio-Image im Repo-Root. Build-Kontext ist
 # wetter-getter-frontend/ (siehe docker-compose.yml). Die App liest zur LAUFZEIT
 # Postgres (Suche/SEO-Städteseiten) und BACKEND_URL (weathervio-Backend, primäre
 # Wetterquelle) — beides serverseitig, daher reine Runtime-Env, keine Build-Args.
 # Beim Build sind DB/Backend nicht erreichbar; die Datenschicht degradiert dann
 # auf kuratierte Städte + Open-Meteo/Mock, die SSG-Seiten bauen also offline.
-# syntax=docker/dockerfile:1
+
+FROM node:26.14.0-alpine AS base
+RUN npm install --global npm@12.2.3
 
 # --- deps: install with a clean, reproducible lockfile ----------------------
-FROM node:22-alpine AS deps
+FROM base AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 
 # --- build: compile the Next standalone server ------------------------------
-FROM node:22-alpine AS build
+FROM base AS build
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 # ipv4first: next/font/google lädt die Inter-woff2 beim Build von fonts.gstatic.com;
@@ -42,7 +45,7 @@ COPY . .
 RUN npm run build
 
 # --- runner: minimal image, non-root ----------------------------------------
-FROM node:22-alpine AS runner
+FROM base AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1

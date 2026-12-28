@@ -14,18 +14,36 @@ import { HourlyStrip } from "@/components/weather/HourlyStrip";
 import { TempRangeChart } from "@/components/ui/TempRangeChart";
 import { Droplets, Wind, Sun } from "lucide-react";
 import { AdBanner, AdMobileBanner } from "@/components/ads";
+import { ControlledWeatherCard } from "@/components/weather/ControlledWeatherCard";
+import { controlledWeather, readControlledWeather } from "@/lib/controlled-weather";
 
-export const revalidate = 900;
+export const revalidate = 0;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const l = isLocale(locale) ? locale : "de";
   const dict = getDict(l);
+  if (controlledWeather) {
+    const title = l === "de" ? "Wettertrend" : "Weather outlook";
+    return sectionMetadata(l, "14-tage-wetter", title, title);
+  }
   return sectionMetadata(l, "14-tage-wetter", dict.nav.forecast14, dict.pages.forecast14Sub);
 }
 
 export default async function Page({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<Record<string, string>> }) {
   const { locale, dict, city } = await resolvePage(params, searchParams);
+  if (controlledWeather) {
+    const title = locale === "de" ? "Wettertrend" : "Weather outlook";
+    return <div className="mx-auto max-w-5xl space-y-4">
+      <SectionCrumbs locale={locale} overview={dict.nav.overview} items={[{ name: title, path: `/${locale}/14-tage-wetter` }]} />
+      <PageHeader title={`${title} · ${city.name}`} />
+      <ControlledWeatherCard result={await readControlledWeather(city, { days: 14, current: false })} locale={locale}
+        heading={dict.cards.tempRange} showCurrent={false} requestedDays={14} />
+      <AdBanner className="hidden md:block" context={{ pageType: "forecast", position: "after-16day" }} />
+      <AdMobileBanner context={{ pageType: "forecast", position: "after-16day" }} />
+      <AdBanner className="hidden md:block" context={{ pageType: "forecast", position: "before-footer" }} />
+    </div>;
+  }
   const [f, models, ensemble] = await Promise.all([
     getForecast(city.lat, city.lon),
     getModelCompare(city.lat, city.lon),

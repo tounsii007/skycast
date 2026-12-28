@@ -21,6 +21,8 @@ import { SunPathCard, SevereCard, AqiCard, MoonCard, PrecipCard, UvCard } from "
 import { SetActiveLocation } from "@/components/providers/SetActiveLocation";
 import { SECTIONS } from "@/components/shell/nav";
 import { AdBanner, AdSidebar, AdMobileBanner, AdInArticle } from "@/components/ads";
+import { ControlledWeatherCard } from "@/components/weather/ControlledWeatherCard";
+import { controlledWeather, readControlledWeather } from "@/lib/controlled-weather";
 
 // H1 phrasing per the brief: "Wetter Berlin heute" / "Weather in Berlin today".
 export function cityH1(city: string, locale: Locale): string {
@@ -102,6 +104,36 @@ export function cityFaq(city: CityRef, locale: Locale, tempMax: number, tempMin:
 
 export async function CityWeather({ city, locale }: { city: CityRef; locale: Locale }) {
   const dict = getDict(locale);
+  if (controlledWeather) {
+    const forecast = await readControlledWeather(city);
+    const country = countryDisplayName(city.countryCode, locale) ?? city.country;
+    const path = `${SITE}${cityPath(locale, city.countrySlug, city.slug)}`;
+    return <div className="mx-auto max-w-[1400px] space-y-4">
+      <SetActiveLocation name={city.name} lat={city.lat} lon={city.lon} cc={city.countryCode} slug={city.slug} countrySlug={city.countrySlug} />
+      <nav className="flex items-center gap-1.5 text-xs text-ink-muted">
+        <Link href={`/${locale}`}>{dict.nav.overview}</Link><ChevronRight className="size-3" />
+        <Link href={countryPath(locale, city.countrySlug)}>{country}</Link><ChevronRight className="size-3" />
+        <span>{city.name}</span>
+      </nav>
+      <h1 data-speakable className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">{cityH1(city.name, locale)}</h1>
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_340px]">
+        <div className="min-w-0 space-y-4">
+          <ControlledWeatherCard result={forecast} locale={locale} heading={dict.cards.hourly} />
+          <AdInArticle className="hidden md:block" context={{ pageType: "city-weather", position: "after-hourly" }} />
+          <AdBanner className="hidden md:block" context={{ pageType: "city-weather", position: "after-15day" }} />
+          <AdMobileBanner context={{ pageType: "city-weather", position: "after-15day" }} />
+          <AdInArticle className="hidden md:block" context={{ pageType: "city-weather", position: "before-faq" }} />
+        </div>
+        <aside><AdSidebar context={{ pageType: "city-weather", position: "rail" }} /></aside>
+      </div>
+      <AdBanner className="hidden md:block" context={{ pageType: "city-weather", position: "before-footer" }} />
+      <JsonLd data={[
+        breadcrumbLd([{ name: dict.nav.overview, url: `${SITE}/${locale}` }, { name: country, url: `${SITE}${countryPath(locale, city.countrySlug)}` }, { name: city.name, url: path }]),
+        placeLd(city.name, country, city.lat, city.lon, path),
+        ...(forecast ? [webPageLd(path, cityH1(city.name, locale), forecast.checkedAt, locale)] : []),
+      ]} />
+    </div>;
+  }
   const isCity = (city.population ?? 0) >= 15000;
   const forecastPromise = getForecast(city.lat, city.lon);
   const airPromise = getAir(city.lat, city.lon);

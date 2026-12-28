@@ -8,7 +8,8 @@ import { resolveCity } from "@/lib/seo-city";
 import { getForecast, getModelCompare, getEnsemble } from "@/lib/api";
 import { forecastNarrative } from "@/lib/city-content";
 import { SITE, altLanguages, cityPath, countryPath, countryDisplayName, breadcrumbLd } from "@/lib/seo";
-import { cityStaticParams } from "@/lib/city-shared";
+import { ControlledWeatherCard } from "@/components/weather/ControlledWeatherCard";
+import { controlledWeather, readControlledWeather } from "@/lib/controlled-weather";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { DailyList } from "@/components/weather/DailyList";
@@ -19,19 +20,21 @@ import { EnsembleBand } from "@/components/ui/EnsembleBand";
 // Per-place trend page (/14-tage-wetter/{country}/{city}) — the "wettertrend/{ort}"
 // pattern the market leaders use: one indexable URL per place for the strongest
 // long-tail intent ("wetter {ort} 16 tage").
-export const revalidate = 900;
+export const revalidate = 0;
 export const dynamicParams = true;
 
 const SLUG = "14-tage-wetter";
-
-export function generateStaticParams() {
-  return cityStaticParams("de");
-}
 
 type P = Promise<{ locale: string; country: string; city: string }>;
 type SP = Promise<Record<string, string | string[] | undefined>>;
 
 function texts(name: string, locale: Locale) {
+  if (controlledWeather) {
+    const heading = locale === "de" ? `Wettertrend für ${name}` : locale === "fr"
+      ? `Tendance météo à ${name}` : `Weather outlook for ${name}`;
+    return { h1: heading, title: `${heading} | WetterGetter.de`, description: heading,
+      back: locale === "de" ? `Wetter in ${name}` : `Weather in ${name}` };
+  }
   if (locale === "de") return {
     h1: `16-Tage-Wettertrend für ${name}`,
     title: `Wetter ${name} – 16-Tage-Trend & Wettervorhersage | WetterGetter.de`,
@@ -84,6 +87,15 @@ export default async function Page({ params, searchParams }: { params: P; search
   const ref = await resolveCity(country, city, await searchParams);
   if (!ref) notFound();
   const dict = getDict(locale);
+  if (controlledWeather) {
+    const text = texts(ref.name, locale);
+    return <div className="mx-auto max-w-5xl space-y-4">
+      <Link href={cityPath(locale, ref.countrySlug, ref.slug)} className="text-cyan hover:underline">{text.back}</Link>
+      <h1 className="text-2xl font-bold tracking-tight">{text.h1}</h1>
+      <ControlledWeatherCard result={await readControlledWeather(ref, { days: 14, current: false })} locale={locale}
+        heading={dict.cards.tempRange} showCurrent={false} requestedDays={14} />
+    </div>;
+  }
   const [f, models, ensemble] = await Promise.all([
     getForecast(ref.lat, ref.lon),
     getModelCompare(ref.lat, ref.lon),

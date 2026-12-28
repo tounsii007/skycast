@@ -4,7 +4,9 @@ import { isLocale, type Locale } from "@/i18n/config";
 import { getDict } from "@/i18n/dictionaries";
 import { notFound } from "next/navigation";
 import { loadDashboard, loadWorldGrid } from "@/lib/bundle";
-import { DEFAULT_CITY } from "@/lib/cities";
+import { DEFAULT_CITY, worldGrid } from "@/lib/cities";
+import { cityPath } from "@/lib/seo";
+import { controlledWeather, readControlledWeather } from "@/lib/controlled-weather";
 import { resolveCoordPlace, reverseGeocodeAddress } from "@/lib/db";
 import { regionName } from "@/lib/utils";
 import { bestImage } from "@/lib/seo-city";
@@ -21,6 +23,7 @@ import { SetActiveLocation } from "@/components/providers/SetActiveLocation";
 import { GeolocateOnLoad } from "@/components/providers/GeolocateOnLoad";
 import { AdBanner, AdSidebar, AdMobileBanner } from "@/components/ads";
 import { Suspense } from "react";
+import { ControlledWeatherCard } from "@/components/weather/ControlledWeatherCard";
 
 export const revalidate = 1800; // Wetterdaten max. 30 Min alt (siehe api.ts fetch-TTL)
 
@@ -39,6 +42,34 @@ export default async function DashboardPage({ params, searchParams }: { params: 
   // The display then uses DB truth (name, country, slug, parent), never the client text.
   const place = hasCoords ? await resolveCoordPlace(lat, lon, sp.name) : null;
   if (hasCoords && !place) notFound();
+
+  if (controlledWeather) {
+    const forecast = place && await readControlledWeather({ lat, lon, countryCode: place.countryCode });
+    return <div className="mx-auto max-w-[1400px] space-y-4">
+      <Suspense fallback={null}><GeolocateOnLoad locale={locale} /></Suspense>
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1fr_340px]">
+        <div className="min-w-0 space-y-4">
+          {place ? <>
+            <SetActiveLocation name={place.name} lat={lat} lon={lon} cc={place.countryCode} />
+            <h1 className="text-2xl font-bold tracking-tight">{place.name}</h1>
+            <ControlledWeatherCard result={forecast} locale={locale} heading={dict.cards.hourly} />
+          </> : <LocationWelcome locale={locale} />}
+          <section>
+            <h2 className="mb-2.5 text-base font-semibold text-ink">{dict.common.worldwide}</h2>
+            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {worldGrid(8).map(city => <li key={city.slug}>
+                <Link href={cityPath(locale, city.countrySlug, city.slug)} className="text-cyan hover:underline">{city.name}</Link>
+              </li>)}
+            </ul>
+          </section>
+          {place && <AdMobileBanner context={{ pageType: "overview", position: "after-grid" }} />}
+          {place && <AdBanner className="hidden md:block" context={{ pageType: "overview", position: "after-hourly" }} />}
+        </div>
+        {place && <aside><AdSidebar context={{ pageType: "overview", position: "rail" }} /></aside>}
+      </div>
+      {place && <AdBanner className="hidden md:block" context={{ pageType: "overview", position: "before-footer" }} />}
+    </div>;
+  }
 
   // No location known → NEUTRAL welcome, never a Berlin default. The client GeolocateOnLoad
   // detects the position and redirects to /{locale}?lat=… to render the real local weather;

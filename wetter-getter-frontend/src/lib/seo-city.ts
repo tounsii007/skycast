@@ -176,11 +176,12 @@ export async function bestImage(slug: string, name: string, cc?: string, parentN
 export function buildCityMetadata(
   city: CityRef,
   locale: Locale,
-  wx?: { temp: number; cond: string }
+  wx?: { temp: number; cond: string },
+  forecastTitle?: string,
 ): Metadata {
   const dict = getDict(locale);
   const brand = `${dict.brand}.de`;
-  const title = locale === "en" || locale === "en-us"
+  const title = forecastTitle ? `${forecastTitle} | ${brand}` : locale === "en" || locale === "en-us"
     ? `Weather ${city.name} today – 16-day forecast | ${brand}`
     : locale === "fr"
     ? `Météo ${city.name} aujourd’hui – prévisions 16 jours | ${brand}`
@@ -207,7 +208,7 @@ export function buildCityMetadata(
     : locale === "pt"
     ? `Tempo em ${city.name} hoje – previsão a 16 dias | ${brand}`
     : `Wetter ${city.name} heute – 16 Tage Wettervorhersage | ${brand}`;
-  const description = locale === "en" || locale === "en-us"
+  const description = forecastTitle ? `${forecastTitle} · ${countryDisplayName(city.countryCode, locale) ?? city.country}` : locale === "en" || locale === "en-us"
     ? `Current weather in ${city.name} with temperature, rain radar, air quality, UV index, wind and 16-day forecast. Precise weather data on ${brand}.`
     : locale === "fr"
     ? `Météo actuelle à ${city.name} : température, radar de pluie, qualité de l’air, indice UV, vent et prévisions 16 jours. Données précises sur ${brand}.`

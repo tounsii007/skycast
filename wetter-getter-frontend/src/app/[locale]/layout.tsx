@@ -11,6 +11,7 @@ import { Topbar } from "@/components/shell/Topbar";
 import { MobileNav } from "@/components/shell/MobileNav";
 import { SearchBox } from "@/components/shell/SearchBox";
 import { getForecast } from "@/lib/api";
+import { controlledWeather } from "@/lib/controlled-weather";
 import { DEFAULT_CITY } from "@/lib/cities";
 import { codeToLabel, fmtTemp } from "@/lib/weather";
 import { altLanguages, webSiteLd, organizationLd } from "@/lib/seo";
@@ -87,7 +88,7 @@ export default async function LocaleLayout({
 
   // Populate the sidebar "My location" mini-card (default city, cached).
   let loc: { name: string; country: string; temp: string; code: number; isDay: boolean; condition: string } | undefined;
-  try {
+  if (!controlledWeather) try {
     const f = await getForecast(DEFAULT_CITY.lat, DEFAULT_CITY.lon);
     loc = {
       name: DEFAULT_CITY.name,

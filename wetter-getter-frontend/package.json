@@ -1,7 +1,12 @@
 {
   "name": "wetter-getter-frontend",
-  "version": "2.2.183",
+  "version": "2.2.184",
   "private": true,
+  "engines": {
+    "node": "^26.14.0",
+    "npm": "^12.2.3"
+  },
+  "packageManager": "npm@12.2.3",
   "description": "WetterGetter.de — Premium Dark-Luxury Weather Dashboard (Next.js 16)",
   "scripts": {
     "dev": "next dev",
@@ -29,29 +34,30 @@
   "dependencies": {
     "clsx": "2.1.1",
     "leaflet": "^1.9.4",
-    "lucide-react": "0.469.0",
-    "next": "16.2.11",
-    "pg": "8.13.1",
-    "react": "19.2.7",
-    "react-dom": "19.2.7",
-    "recharts": "2.15.0",
-    "sharp": "0.35.0",
-    "tailwind-merge": "2.6.0"
+    "lucide-react": "1.87.0",
+    "next": "16.5.0",
+    "pg": "8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-is": "19.3.1",
+    "recharts": "3.11.3",
+    "sharp": "0.35.6",
+    "tailwind-merge": "3.7.3"
   },
   "devDependencies": {
-    "@playwright/test": "^1.61.1",
-    "@tailwindcss/postcss": "^4.3.2",
-    "@types/leaflet": "^1.9.15",
-    "@types/node": "26.1.0",
-    "@types/pg": "8.11.10",
-    "@types/react": "19.2.17",
-    "@types/react-dom": "19.2.3",
-    "eslint": "^9",
-    "eslint-config-next": "16.2.11",
-    "postcss": "8.5.18",
-    "tailwindcss": "^4.3.2",
+    "@playwright/test": "^1.65.2",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/leaflet": "^1.9.23",
+    "@types/node": "26.6.11",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "^10.16.0",
+    "eslint-config-next": "16.5.0",
+    "postcss": "8.5.34",
+    "tailwindcss": "^4.3.5",
     "typescript": "6.0.3",
-    "vitest": "^4.1.9"
+    "vitest": "^5.1.2"
   },
   "browserslist": [
     "Chrome >= 111",
@@ -60,6 +66,11 @@
     "Safari >= 16.4"
   ],
   "overrides": {
+    "eslint-config-next@16.5.0": {
+      "eslint-plugin-import@2.32.0": { "eslint": "$eslint" },
+      "eslint-plugin-jsx-a11y@6.10.2": { "eslint": "$eslint" },
+      "eslint-plugin-react@7.37.5": { "eslint": "$eslint" }
+    },
     "postcss": "$postcss",
     "sharp": "$sharp"
   }
